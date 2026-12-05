@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { cell, loadGrid, open, selectWord, solveWord } from "./helpers";
+import { cell, loadGrid, open, selectWord, solveWord, stat } from "./helpers";
 
 // Finitions interface (#47 à #50) : saisie et validation
 const g1 = loadGrid("poo", 1);
@@ -40,4 +40,22 @@ test("#49 sur ordinateur, le bouton s'appelle « commit » aux niveaux 1-2 et «
   await open(page, loadGrid("poo", 3));
   await expect(page.getByRole("button", { name: "git merge" })).toBeVisible();
   await expect(page.locator(".keyboard")).toBeHidden();
+});
+
+test("#50 « Linter le mot » : absent au niveau 1, présent et utile aux niveaux 2 et 3", async ({ page }) => {
+  await open(page, g1);
+  await expect(page.locator(".tools")).not.toContainText(/Vérifier|Linter/);
+  for (const level of [2, 3]) {
+    const g = loadGrid("poo", level);
+    await open(page, g);
+    const w = g.words[0];
+    await selectWord(page, g, w);
+    await page.keyboard.type(w.answer[0] + (w.answer[1] === "Z" ? "Y" : "Z")); // 1 juste, 1 fausse
+    const lint = page.getByRole("button", { name: /^Linter le mot/ });
+    await lint.click();
+    const cs = cellsOf(w);
+    await expect(cell(page, ...cs[0])).toHaveClass(/correct/);
+    await expect(cell(page, ...cs[1])).toHaveClass(/wrong/);
+    expect(await stat(page, "erreurs")).toBe(0);
+  }
 });

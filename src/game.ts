@@ -297,7 +297,10 @@ export class Game {
       "div",
       { class: "tools" },
       tool("Révéler la lettre", TOKEN_COST.letter, () => this.revealLetter(), "Affiche la bonne lettre dans la case sélectionnée"),
-      tool("Vérifier le mot", TOKEN_COST.check, () => this.checkCurrent(), "Montre les lettres justes et fausses du mot sélectionné, sans compter d'erreur"),
+      // Niveau 1 : un commit raté montre déjà les lettres fausses, le linter n'apporterait rien
+      this.rules.check === "letter"
+        ? null
+        : tool("Linter le mot", TOKEN_COST.check, () => this.checkCurrent(), "Montre les lettres justes et fausses du mot sélectionné, même incomplet, sans compter d'erreur"),
       tool("Révéler le mot", TOKEN_COST.word, () => this.revealWord(), "Remplit le mot sélectionné (il ne rapporte aucun point)"),
       (this.validateBtn =
         this.rules.check === "merge"
