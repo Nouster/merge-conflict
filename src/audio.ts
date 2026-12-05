@@ -3,6 +3,7 @@
 // - Effets dans l'univers du dev : git push, cloche du terminal, disque dur, modem…
 // Coupé par défaut : le joueur active l'ambiance et/ou les effets, son choix est mémorisé.
 import { IS_DEVELOP } from "./env";
+import { goldStep } from "./fx";
 
 export interface SoundSettings {
   ambiance: boolean;
@@ -13,7 +14,7 @@ export interface SoundSettings {
 const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
 const DEFAULTS: SoundSettings = { ambiance: false, effets: false, asked: false };
 
-export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end";
+export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks";
 
 /** Paliers de l'ambiance : tempo croissant avec le combo (×1 → ×3). */
 export const MUSIC_LEVELS = [72, 84, 98, 112, 128];
@@ -247,6 +248,13 @@ class Sound {
         for (let k = 0; k < 6; k++) this.note(b, k % 2 ? 1300 : 2400, t + 0.6 + k * 0.05, 0.05, "square", 0.02, 4000);
         this.hit(b, t + 0.9, 0.35, 0.07, "bandpass", 1800, 1);
         [72, 76, 79, 83, 84].forEach((m, k) => this.note(b, this.mf(m), t + 1.35 + k * 0.08, 0.35, "triangle", 0.08, 4000));
+        break;
+      }
+      case "checks": {
+        // « All checks have passed » : accord majeur, puis un tintement par case dorée (arg = nombre de cases)
+        [72, 76, 79].forEach((m, k) => this.note(b, this.mf(m), t + k * 0.04, 0.55, "triangle", 0.06, 4000));
+        const n = Math.max(1, arg), st = goldStep(n) / 1000;
+        for (let k = 0; k < n; k++) this.bell(this.mf(84 + [0, 2, 4, 7, 9, 12][k % 6]), t + 0.5 + k * st, 0.045, 0.4);
         break;
       }
       case "end": {

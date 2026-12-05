@@ -3,10 +3,19 @@ import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { sound } from "./audio";
 import { unlockNotion } from "./notions";
 import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
-import { FxLayer, RUN, STEP, reducedMotion, vibrate } from "./fx";
+import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 
 type CellState = "empty" | "filled" | "correct" | "wrong" | "revealed";
+
+/** Icône de pull request (ouverte ou mergée), comme sur GitHub. */
+const prIcon = (merged: boolean) =>
+  h("span", {
+    "aria-hidden": "true",
+    html: merged
+      ? '<svg width="14" height="14" viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="8" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M4 5.5v5M4 5.5c0 2.5 2 2.5 6 2.5" fill="none" stroke="#fff" stroke-width="1.6"/></svg>'
+      : '<svg width="14" height="14" viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M4 5.5v5M12 10.5V6a2 2 0 0 0-2-2H8" fill="none" stroke="#fff" stroke-width="1.6"/></svg>',
+  });
 
 interface Cell {
   key: string;
@@ -73,6 +82,7 @@ export class Game {
   private shownScore = 0;
   private scoreAnim = 0;
   private prevStreak = 0;
+  private prReady?: { pill: HTMLElement; waiting: HTMLElement }; // grille validée : la carte du merge final est une PR qui attend
   private mysteryShown = false; // le mot s'affiche dans les emplacements (après l'animation de la PR)
   private onKey = (e: KeyboardEvent) => this.handleKey(e);
   private unlockSound = () => sound.unlock();
@@ -704,7 +714,7 @@ export class Game {
 
     if (this.words.every((x) => x.solved)) {
       if (this.mysteryFound) this.finish(reducedMotion() ? 900 : end + 900);
-      else this.askMystery();
+      else this.askMystery(reducedMotion() ? 0 : end + 250);
     } else if (!this.finished && this.words[this.current.word].solved) {
       this.nextWord(1);
     }
@@ -860,14 +870,67 @@ export class Game {
     this.mysteryBox.classList.toggle("found", this.mysteryShown);
   }
 
-  /** Grille finie sans merge final : on le demande au joueur, sans jamais donner la réponse. */
-  private askMystery() {
+  /**
+   * Grille validée sans le merge final : vague verte « All checks have passed », cases dorées dans l'ordre,
+   * puis la carte du merge final devient une PR ouverte qui attend la proposition du joueur (jamais la réponse).
+   */
+  private askMystery(delay = 0) {
     this.mysteryBox.classList.add("pending");
-    this.showToast("Grille terminée ! Il reste le <strong>merge final</strong> : relis les cases dorées dans l'ordre des numéros.");
-    this.say("Grille terminée. Propose le merge final.");
-    this.mysteryBox.scrollIntoView({ behavior: "smooth", block: "center" });
-    // Sur ordinateur on place directement le curseur dans le champ ; sur mobile on évite d'ouvrir le clavier sans prévenir
-    if (!matchMedia("(pointer: coarse)").matches) this.mysteryBox.querySelector<HTMLInputElement>(".guess")?.focus({ preventScroll: true });
+    this.say("Grille validée, tous les tests passent. Il reste le merge final.");
+    const n = this.words.length;
+    const boardWrap = this.fx.el.parentElement!;
+    const golds = [...this.cells.values()].filter((c) => c.mystery.length).sort((a, b) => a.mystery[0] - b.mystery[0]);
+    const pill = h("span", { class: "fx-pill open" }, prIcon(false), "Open");
+    const waiting = h("p", { class: "pr-check wait" }, h("span", { class: "pr-spin", "aria-hidden": "true" }), " merge final : en attente de ta proposition");
+    const head = h(
+      "div",
+      { class: "pr-head" },
+      h("div", { class: "fx-prhead" }, h("strong", {}, "feat: merge final ", h("span", { class: "muted" }, "#1")), pill),
+      h("p", { class: "pr-check" }, h("span", { class: "pr-ok" }, "✓"), ` lint · test · build : ${n}/${n} mots validés`),
+      waiting,
+    );
+    this.prReady = { pill, waiting };
+    const banner = h("div", { class: "checks-banner" }, "✓ All checks have passed ", h("small", {}, `· ${n}/${n} mots`));
+    const openPr = () => {
+      if (this.finished || this.mysteryFound) return;
+      this.mysteryBox.prepend(head);
+      this.mysteryBox.classList.add("pr-ready");
+      for (const c of golds) c.el.classList.add("gold-ready");
+      // On ne descend que si la PR est hors de vue, et juste assez pour garder le bas de la grille visible
+      const top = this.mysteryBox.getBoundingClientRect().top;
+      if (top > window.innerHeight * 0.75) window.scrollBy({ top: top - window.innerHeight * 0.45, behavior: reducedMotion() ? "auto" : "smooth" });
+      // Sur ordinateur on place directement le curseur dans le champ ; sur mobile on évite d'ouvrir le clavier sans prévenir
+      if (!matchMedia("(pointer: coarse)").matches) this.mysteryBox.querySelector<HTMLInputElement>(".guess")?.focus({ preventScroll: true });
+    };
+    const chordAt = delay + 400, goldAt = chordAt + 500, step = goldStep(golds.length);
+    sound.sfx("checks", chordAt, golds.length);
+    if (reducedMotion()) {
+      boardWrap.append(banner);
+      return openPr();
+    }
+    // 1. vague verte en diagonale
+    let last = 0;
+    for (const c of this.cells.values()) {
+      const el = c.el, at = delay + (c.r + c.c) * 45;
+      last = Math.max(last, at);
+      this.fx.later(at, () => {
+        const id = this.fx.tag(el);
+        el.classList.add("fx-wave");
+        this.fx.later(700, () => el.dataset.fx === id && el.classList.remove("fx-wave"));
+      });
+    }
+    // 2. bandeau
+    this.fx.later(chordAt, () => !this.finished && boardWrap.append(banner));
+    // 3. cases dorées une à une, dans l'ordre des numéros
+    golds.forEach((c, i) =>
+      this.fx.later(goldAt + i * step, () => {
+        const id = this.fx.tag(c.el);
+        c.el.classList.add("fx-goldon", "gold-ready");
+        this.fx.later(650, () => c.el.dataset.fx === id && c.el.classList.remove("fx-goldon"));
+      }),
+    );
+    // 4. la PR attend le merge final
+    this.fx.later(Math.max(last + 700, goldAt + golds.length * step + 200), openPr);
   }
 
   private guessMystery(raw: string) {
@@ -890,8 +953,9 @@ export class Game {
       this.setFact(`Merge final : ${this.grid.mystery.answer} · +${bonus}`, this.grid.mystery.fact, this.grid.mystery.answer);
       this.say(`Merge final trouvé, bonus ${bonus}.`);
       vibrate([30, 50, 30, 50, 60]);
+      const inBox = Boolean(this.prReady);
       const duration = this.pullRequest(bonus, skipped);
-      sound.sfx("merge", duration ? 1050 : 0);
+      sound.sfx("merge", duration && !inBox ? 1050 : 0);
       if (gridDone) this.finish(duration + 300);
     } else {
       this.score -= SCORE.mysteryWrong;
@@ -1093,26 +1157,47 @@ export class Game {
     this.fx.float(penalty, "#f85149", { x: box.left + 10, y: box.top - 10 }, this.stats.score, 200);
   }
 
+  /** Grille déjà validée : la PR qui attendait dans la carte du merge final passe à Merged. Renvoie la durée. */
+  private mergePrInBox(bonus: number, reveal: () => void): number {
+    const { pill, waiting } = this.prReady!;
+    pill.className = "fx-pill merged";
+    pill.replaceChildren(prIcon(true), "Merged");
+    waiting.className = "pr-check";
+    waiting.replaceChildren(h("span", { class: "pr-ok" }, "✓"), ` merge final : ${this.grid.mystery.answer}`);
+    this.mysteryBox.classList.remove("pr-ready");
+    this.mysteryBox.classList.add("pr-merged");
+    for (const c of this.cells.values()) c.el.classList.remove("gold-ready");
+    reveal();
+    if (reducedMotion()) {
+      this.refreshStats();
+      return 0;
+    }
+    this.slots.forEach((s, i) => {
+      s.style.animationDelay = `${i * 80}ms`;
+      s.classList.add("fx-diff");
+    });
+    this.fx.later(500, () => {
+      const r = this.fx.rel(this.mysteryBox);
+      this.fx.float(`+${bonus}`, "#3fb950", { x: r.left + 20, y: r.top }, this.stats.score);
+    });
+    this.refreshStats(1200);
+    return 1600;
+  }
+
   /** Merge final : une pull request passe de Open à Merged, le mot arrive comme un diff. Renvoie la durée. */
   private pullRequest(bonus: number, skipped: number): number {
     const reveal = () => {
       this.mysteryShown = true;
       this.paintMystery();
     };
+    if (this.prReady) return this.mergePrInBox(bonus, reveal);
     if (reducedMotion()) {
       reveal();
       this.refreshStats();
       return 0;
     }
-    const icon = (merged: boolean) =>
-      h("span", {
-        "aria-hidden": "true",
-        html: merged
-          ? '<svg width="14" height="14" viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="8" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M4 5.5v5M4 5.5c0 2.5 2 2.5 6 2.5" fill="none" stroke="#fff" stroke-width="1.6"/></svg>'
-          : '<svg width="14" height="14" viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M4 5.5v5M12 10.5V6a2 2 0 0 0-2-2H8" fill="none" stroke="#fff" stroke-width="1.6"/></svg>',
-      });
     const theme = THEMES.find((t) => t.id === this.grid.theme);
-    const pill = h("span", { class: "fx-pill open" }, icon(false), "Open");
+    const pill = h("span", { class: "fx-pill open" }, prIcon(false), "Open");
     const action = h("div", { class: "fx-mergebtn" }, "Merge pull request");
     const stats = h("div", { class: "fx-prstats", hidden: true });
     const card = h(
@@ -1132,7 +1217,7 @@ export class Game {
     this.fx.later(700, () => action.classList.add("pressed"));
     this.fx.later(1050, () => {
       pill.className = "fx-pill merged";
-      pill.replaceChildren(icon(true), "Merged");
+      pill.replaceChildren(prIcon(true), "Merged");
       action.className = "fx-merged";
       action.textContent = "Pull request successfully merged and closed";
       reveal();
