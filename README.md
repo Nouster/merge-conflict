@@ -41,6 +41,8 @@ La progression (records, étoiles) reste dans le navigateur du joueur.
 
 Avec le réglage système « réduire les animations », seules les couleurs changent.
 
+**Introduction** : en arrivant sur l'accueil, un conflit git se résout en grille de mots croisés (MERGE et CONFLICT reliés par GIT), puis une pull request est validée (≈ 5,5 s). Elle se joue une fois par visite, se passe d'un toucher ou d'une touche, et n'apparaît ni sur un lien direct vers une grille ni avec « réduire les animations ». Pour la revoir : ajouter `?intro` à l'adresse.
+
 ## Ajouter une grille
 
 1. Crée `content/<thème>/niveau-<N>.json` en copiant un fichier existant : titre, mot mystère, mots avec définition et « Le savais-tu ? ». Réponses en majuscules sans accent.
