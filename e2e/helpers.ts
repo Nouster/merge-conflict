@@ -1,0 +1,56 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { expect, type Page } from "@playwright/test";
+import type { Grid, Word } from "../src/types";
+
+const gridDir = join(process.cwd(), "src", "grids");
+
+export const allGrids = (): Grid[] =>
+  readdirSync(gridDir)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => JSON.parse(readFileSync(join(gridDir, f), "utf8")) as Grid);
+
+export const loadGrid = (theme: string, level: number): Grid =>
+  JSON.parse(readFileSync(join(gridDir, `${theme}-${level}.json`), "utf8")) as Grid;
+
+/** Mots dans l'ordre de la liste des définitions (horizontal puis vertical). */
+export const ordered = (g: Grid): Word[] =>
+  [...g.words].sort((a, b) => (a.dir === b.dir ? a.number - b.number : a.dir === "across" ? -1 : 1));
+
+export async function open(page: Page, g: Grid) {
+  await page.goto(`./#/${g.theme}/${g.level}`);
+  await expect(page.locator(".grid")).toBeVisible();
+}
+
+export const cell = (page: Page, r: number, c: number) =>
+  page.locator(`.cell[data-r="${r}"][data-c="${c}"]`);
+
+/** Sélectionne un mot et place le curseur sur sa première case. */
+export async function selectWord(page: Page, g: Grid, w: Word) {
+  const idx = ordered(g).indexOf(w);
+  await page.locator(".clue-list li").nth(idx).click();
+  const first = cell(page, w.row, w.col);
+  if (!(await first.evaluate((el) => el.classList.contains("selected")))) await first.click();
+}
+
+export async function typeWord(page: Page, g: Grid, w: Word, text = w.answer) {
+  await selectWord(page, g, w);
+  await page.keyboard.type(text);
+}
+
+/** Tape le mot et le valide avec Entrée (niveaux 1 et 2 : valide le mot, niveau 3 : git merge). */
+export async function solveWord(page: Page, g: Grid, w: Word) {
+  await typeWord(page, g, w);
+  await page.keyboard.press("Enter");
+}
+
+export async function guessMystery(page: Page, answer: string) {
+  await page.locator(".guess").fill(answer);
+  await page.locator(".guess-form button").click();
+}
+
+export const stat = async (page: Page, name: "score" | "erreurs") => {
+  const text = await page.locator(".stats").innerText();
+  const m = text.match(new RegExp(`${name}\\s+(-?\\d+)`));
+  return m ? Number(m[1]) : NaN;
+};

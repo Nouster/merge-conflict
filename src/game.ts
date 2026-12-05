@@ -101,7 +101,7 @@ export class Game {
         let cell = this.cells.get(key);
         if (!cell) {
           const letterEl = h("span", { class: "letter" });
-          const el = h("div", { class: "cell", role: "gridcell" }, letterEl);
+          const el = h("div", { class: "cell", role: "gridcell", "data-r": r, "data-c": c }, letterEl);
           el.style.gridRow = String(r + 1);
           el.style.gridColumn = String(c + 1);
           cell = { key, r, c, answer: w.answer[j], value: "", state: "empty", revealed: false, words: [], mystery: [], el, letterEl };

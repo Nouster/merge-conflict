@@ -48,7 +48,10 @@ npm run dev        # serveur local
 npm run grids      # régénère les grilles depuis content/
 npm run validate   # vérifie les grilles
 npm run build      # validation + typage + build dans dist/
+npm run test:e2e   # tests de bout en bout sur le build (Playwright)
 ```
+
+Première fois : `npx playwright install chromium`.
 
 Stack : Vite + TypeScript, sans framework. Site 100 % statique.
 
@@ -58,6 +61,7 @@ Stack : Vite + TypeScript, sans framework. Site 100 % statique.
 1. vérifie que les grilles commitées correspondent au contenu ;
 2. valide chaque grille (croisements, mots accidentels, grille d'un seul tenant, mot mystère) ;
 3. vérifie le typage et construit le site ;
-4. déploie sur GitHub Pages.
+4. lance les tests de bout en bout (`e2e/`) : chaque grille est jouée jusqu'à « Branch merged », puis les règles du jeu sont vérifiées (merge final, anecdotes, validation, clavier mobile) ;
+5. déploie sur GitHub Pages, seulement si tout est vert.
 
-Les pull requests passent par les trois premières étapes, sans déploiement.
+Les pull requests passent par les quatre premières étapes, sans déploiement. En cas d'échec, le rapport Playwright (captures, traces) est téléchargeable depuis le run, dans les artefacts.
