@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { guessMystery, loadGrid, open, ordered, selectWord, stat } from "./helpers";
+import { guessMystery, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
 
 // Sur téléphone : on joue uniquement avec le clavier à l'écran.
 test("niveau 2 jouable au clavier à l'écran, jusqu'à la fin", async ({ page }) => {
@@ -48,4 +48,21 @@ test("intro sur téléphone : la grille du logo et la PR tiennent dans l'écran"
   }
   await intro.locator(".iskip").tap();
   await expect(intro).toHaveCount(0);
+});
+
+test("fiche notion en plein écran sur mobile, croix accessible", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  await solveWord(page, g, g.words.find((w) => w.answer === "HERITAGE")!);
+  await page.locator(".log .gitshow").click();
+  const panel = page.locator(".fiche-panel");
+  const box = (await panel.boundingBox())!;
+  const vp = page.viewportSize()!;
+  expect(box.width).toBeGreaterThanOrEqual(vp.width - 1);
+  const close = page.getByRole("button", { name: "Fermer la fiche" });
+  await expect(close).toBeInViewport();
+  await page.locator(".fiche-overlay").evaluate((el) => el.scrollTo(0, 2000));
+  await expect(close).toBeInViewport();
+  await close.click();
+  await expect(page.locator(".fiche-overlay")).toHaveCount(0);
 });

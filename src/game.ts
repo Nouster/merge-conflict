@@ -2,6 +2,7 @@ import { SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { sound } from "./audio";
 import { unlockNotion } from "./notions";
+import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 
@@ -61,7 +62,7 @@ export class Game {
   private mysteryBox!: HTMLElement;
   private logList!: HTMLElement;
   private toast!: HTMLElement;
-  private fact!: { box: HTMLElement; title: HTMLElement; text: HTMLElement };
+  private fact!: { box: HTMLElement; title: HTMLElement; text: HTMLElement; more: HTMLButtonElement; mot: string };
   private logCount!: HTMLElement;
   private live!: HTMLElement;
   private tokenButtons: HTMLButtonElement[] = [];
@@ -101,6 +102,7 @@ export class Game {
 
   destroy() {
     document.removeEventListener("keydown", this.onKey);
+    closeFiche();
     document.removeEventListener("pointerdown", this.unlockSound);
     document.removeEventListener("keydown", this.unlockSound);
     this.offSound();
@@ -343,14 +345,16 @@ export class Game {
     this.toast = h("div", { class: "toast", role: "status", hidden: true, onclick: () => (this.toast.hidden = true) });
     const factTitle = h("p", { class: "fact-title" });
     const factText = h("p", { class: "fact-text" });
+    const factMore = h("button", { class: "fact-more", type: "button", hidden: true, onclick: () => openFiche(this.grid.theme, this.fact.mot) }, "Voir la fiche →");
     const factBox = h(
       "section",
       { class: "factcard empty", "aria-live": "polite" },
       h("button", { class: "icon close", "aria-label": "Fermer l'anecdote", onclick: () => this.closeFact() }, "×"),
       factTitle,
       factText,
+      factMore,
     );
-    this.fact = { box: factBox, title: factTitle, text: factText };
+    this.fact = { box: factBox, title: factTitle, text: factText, more: factMore, mot: "" };
     this.closeFact();
     this.live = h("div", { class: "sr-only", "aria-live": "polite" });
 
@@ -442,7 +446,7 @@ export class Game {
   }
 
   private handleKey(e: KeyboardEvent) {
-    if (this.finished) return;
+    if (this.finished || isFicheOpen()) return; // la fiche ouverte garde le clavier
     const t = e.target as HTMLElement;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -665,17 +669,33 @@ export class Game {
   private commit(w: WordState, pts: number) {
     this.logList.querySelector(".empty")?.remove();
     const theme = THEMES.find((t) => t.id === this.grid.theme)?.short.toLowerCase() ?? this.grid.theme;
+    const hash = fakeHash();
     const li = h(
       "li",
       {},
       h(
         "div",
         { class: "commit" },
-        h("span", { class: "hash" }, fakeHash()),
+        h("span", { class: "hash" }, hash),
         h("span", {}, `feat(${theme}): ${w.answer}`),
         h("span", { class: pts ? "pts" : "pts zero" }, pts ? `+${pts}` : "+0"),
       ),
       h("p", { class: "fact" }, w.fact),
+      ficheExists(this.grid.theme, w.answer)
+        ? h(
+            "button",
+            {
+              class: "gitshow",
+              type: "button",
+              "aria-label": `Ouvrir la fiche ${w.answer}`,
+              onclick: (e: Event) => {
+                e.stopPropagation();
+                openFiche(this.grid.theme, w.answer);
+              },
+            },
+            `git show ${hash}`,
+          )
+        : null,
     );
     li.addEventListener("click", () => this.showFact(w));
     this.logList.prepend(li);
@@ -816,7 +836,7 @@ export class Game {
       unlockNotion(this.grid.theme, this.grid.mystery.answer);
       this.mysteryBox.classList.remove("pending");
       this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
-      this.setFact(`Merge final : ${this.grid.mystery.answer} · +${bonus}`, this.grid.mystery.fact);
+      this.setFact(`Merge final : ${this.grid.mystery.answer} · +${bonus}`, this.grid.mystery.fact, this.grid.mystery.answer);
       this.say(`Merge final trouvé, bonus ${bonus}.`);
       vibrate([30, 50, 30, 50, 60]);
       const duration = this.pullRequest(bonus, skipped);
@@ -1109,17 +1129,20 @@ export class Game {
   // La carte reste affichée jusqu'à ce que le joueur la ferme ou qu'un autre mot soit trouvé.
 
   private showFact(w: WordState, extra = "") {
-    this.setFact(`${w.answer} · ${w.pts ? `+${w.pts}` : "+0"}${extra}`, w.fact);
+    this.setFact(`${w.answer} · ${w.pts ? `+${w.pts}` : "+0"}${extra}`, w.fact, w.answer);
   }
 
-  private setFact(title: string, text: string) {
+  private setFact(title: string, text: string, mot = "") {
     this.fact.title.innerHTML = `<span class="tag">Le savais-tu ?</span> ${escapeHtml(title)}`;
     this.fact.text.textContent = text;
     this.fact.box.classList.remove("empty");
+    this.fact.mot = mot;
+    this.fact.more.hidden = !mot || !ficheExists(this.grid.theme, mot);
   }
 
   private closeFact() {
     this.fact.box.classList.add("empty");
+    this.fact.more.hidden = true;
     this.fact.title.innerHTML = `<span class="tag">Le savais-tu ?</span>`;
     this.fact.text.textContent = this.words.some((w) => w.solved)
       ? "Touche un mot validé (dans la grille ou la liste) pour relire son anecdote."
