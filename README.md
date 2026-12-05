@@ -80,7 +80,9 @@ docs:
 ## À retenir
 ```
 
-`npm run validate` vérifie chaque fiche (en-tête, sections dans l'ordre, exemple Java, liens `voir_aussi`, liens `https://`). Les mots sans fiche donnent un avertissement ; avec `FICHES_STRICT=1`, une erreur. `npm run test:unit` teste le validateur lui-même.
+`npm run validate` vérifie chaque fiche (en-tête, sections dans l'ordre, exemple Java, liens `voir_aussi`, liens `https://`). Avec `FICHES_STRICT=1` (activé en CI), un mot de grille sans fiche est une erreur. `npm run check:java` compile chaque exemple Java (JDK 17+ requis, `javac --release 17`) ; la CI le fait aussi. `npm run test:unit` teste le validateur lui-même.
+
+Les exemples ne déclarent pas de classe `public` (chaque bloc est compilé seul, dans un fichier `Exemple.java`).
 
 ## Développement
 

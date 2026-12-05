@@ -12,7 +12,8 @@
     "build": "npm run validate && npm run test:unit && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:e2e": "playwright test",
-    "test:unit": "node --test scripts/lib/*.test.mjs"
+    "test:unit": "node --test scripts/lib/*.test.mjs",
+    "check:java": "node scripts/compile-java.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
