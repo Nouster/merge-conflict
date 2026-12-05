@@ -11,7 +11,7 @@
     "name": "Git & versioning",
     "short": "Git",
     "branch": "feature/git",
-    "available": false
+    "available": true
   },
   {
     "id": "sql",
