@@ -1,0 +1,63 @@
+{
+  "theme": "patterns",
+  "level": 2,
+  "title": "Assembler les objets",
+  "seed": 22,
+  "mystery": {
+    "answer": "COMPOSITION",
+    "clue": "« Préférer la ___ à l'héritage » : conseil célèbre du Gang of Four.",
+    "fact": "Ce conseil figure dès le premier chapitre du livre Design Patterns, publié en 1994."
+  },
+  "words": [
+    {
+      "answer": "DECORATEUR",
+      "clue": "Ajoute un comportement à un objet en l'enveloppant, sans modifier sa classe.",
+      "fact": "new BufferedReader(new FileReader(f)) : les flux de java.io empilent des décorateurs."
+    },
+    {
+      "answer": "FACADE",
+      "clue": "Une interface simple devant un sous-système compliqué.",
+      "fact": "Le mot vient de l'architecture : la façade cache la plomberie et l'électricité derrière un mur propre."
+    },
+    {
+      "answer": "COMPOSITE",
+      "clue": "Traite de la même façon un objet seul et un groupe d'objets.",
+      "fact": "Les composants graphiques (un panneau qui contient des boutons et d'autres panneaux) suivent ce patron."
+    },
+    {
+      "answer": "PROXY",
+      "clue": "Intermédiaire qui contrôle l'accès à un autre objet.",
+      "fact": "Hibernate et Spring créent des proxys à la volée pour charger les données à la demande ou ouvrir des transactions."
+    },
+    {
+      "answer": "MONTEUR",
+      "clue": "Construit un objet complexe étape par étape (builder).",
+      "fact": "StringBuilder et HttpRequest.newBuilder() en sont des exemples dans le JDK."
+    },
+    {
+      "answer": "COMMANDE",
+      "clue": "Transforme une action en objet qu'on peut stocker, annuler ou rejouer.",
+      "fact": "Le « annuler / rétablir » des éditeurs de texte s'appuie souvent sur une pile de commandes."
+    },
+    {
+      "answer": "PROTOTYPE",
+      "clue": "Crée un nouvel objet en copiant un objet existant.",
+      "fact": "En Java, la méthode clone() et l'interface Cloneable sont réputées piégeuses : on préfère souvent un constructeur de copie."
+    },
+    {
+      "answer": "PONT",
+      "clue": "Sépare une abstraction de son implémentation pour qu'elles évoluent séparément.",
+      "fact": "JDBC suit ce principe : le même code Java parle à MySQL, PostgreSQL ou Oracle via des pilotes différents."
+    },
+    {
+      "answer": "POIDSMOUCHE",
+      "clue": "Partage des objets identiques pour économiser la mémoire.",
+      "fact": "Integer.valueOf(...) renvoie le même objet pour les valeurs de -128 à 127 : c'est un poids-mouche."
+    },
+    {
+      "answer": "DELEGATION",
+      "clue": "Confier une tâche à un autre objet plutôt que d'en hériter.",
+      "fact": "La délégation est le mécanisme de base de la plupart des patrons de structure."
+    }
+  ]
+}
