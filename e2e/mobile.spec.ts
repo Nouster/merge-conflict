@@ -100,3 +100,44 @@ test("#49 un seul bouton de validation sur téléphone : « commit » (niveaux 1
     await expect(page.locator(".dock .btn.validate, .dock .btn.merge")).toBeHidden();
   }
 });
+
+test("#47 clavier fixé en bas : la case active et la définition restent visibles pendant la saisie", async ({ page }) => {
+  for (const level of [1, 3]) {
+    const g = loadGrid("poo", level);
+    await open(page, g);
+    const typing = page.locator(".typing");
+    await expect(typing).toBeVisible();
+    const vh = page.viewportSize()!.height;
+    const tb = (await typing.boundingBox())!;
+    expect(Math.round(tb.y + tb.height)).toBeGreaterThanOrEqual(vh - 1); // collé au bas de l'écran
+    for (const w of ordered(g).slice(0, 4)) {
+      await selectWord(page, g, w);
+      for (const ch of w.answer) {
+        await page.locator(".typing .key", { hasText: new RegExp(`^${ch}$`) }).tap();
+        const sel = page.locator(".cell.selected");
+        const top = (await typing.boundingBox())!.y;
+        const b = (await sel.boundingBox())!;
+        expect(b.y + b.height).toBeLessThanOrEqual(top); // jamais sous le clavier
+        expect(b.y).toBeGreaterThanOrEqual(0);
+        await expect(page.locator(".typing .clue-text")).toBeInViewport();
+      }
+    }
+  }
+});
+
+test("#47 le clavier s'efface pour le merge final et en fin de partie", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  await page.locator(".guess").focus();
+  await expect(page.locator(".typing")).toBeHidden();
+  await page.locator(".guess").blur();
+  await expect(page.locator(".typing")).toBeVisible();
+  await guessMystery(page, g.mystery.answer);
+  for (const w of ordered(g)) {
+    await selectWord(page, g, w);
+    for (const ch of w.answer) await page.locator(".typing .key", { hasText: new RegExp(`^${ch}$`) }).tap();
+    await page.locator(".key.enter").tap();
+  }
+  await expect(page.locator("dialog.end")).toBeVisible();
+  await expect(page.locator(".typing")).toBeHidden();
+});

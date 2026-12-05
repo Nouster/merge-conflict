@@ -66,6 +66,8 @@ export class Game {
   private logCount!: HTMLElement;
   private live!: HTMLElement;
   private tokenButtons: HTMLButtonElement[] = [];
+  private typing!: HTMLElement;
+  private typingObserver?: ResizeObserver;
   private validateBtn!: HTMLButtonElement;
   private fx!: FxLayer;
   private shownScore = 0;
@@ -103,6 +105,9 @@ export class Game {
   destroy() {
     document.removeEventListener("keydown", this.onKey);
     closeFiche();
+    this.typingObserver?.disconnect();
+    document.documentElement.classList.remove("guessing", "typing-off");
+    document.documentElement.style.removeProperty("--typing-h");
     document.removeEventListener("pointerdown", this.unlockSound);
     document.removeEventListener("keydown", this.unlockSound);
     this.offSound();
@@ -327,6 +332,18 @@ export class Game {
       ),
     );
 
+    // Sur écran tactile, la définition et le clavier forment un bloc fixé en bas de l'écran (voir style.css)
+    this.typing = h("div", { class: "typing" }, clueNav, keyboard);
+    this.typingObserver = new ResizeObserver(() => document.documentElement.style.setProperty("--typing-h", `${this.typing.offsetHeight}px`));
+    this.typingObserver.observe(this.typing);
+    guessInput.addEventListener("focus", () => document.documentElement.classList.add("guessing"));
+    // Retour du clavier un peu après : le tap sur « Valider » doit atteindre le bouton avant que la mise en page ne bouge
+    guessInput.addEventListener("blur", () =>
+      setTimeout(() => {
+        if (document.activeElement !== guessInput) document.documentElement.classList.remove("guessing");
+      }, 300),
+    );
+
     // Définitions
     const list = (dir: Dir, label: string) =>
       h(
@@ -368,7 +385,7 @@ export class Game {
       h(
         "div",
         { class: "layout" },
-        h("section", { class: "board" }, clueNav, h("div", { class: "grid-wrap" }, boardWrap), factBox, h("div", { class: "dock" }, tools, this.toast), keyboard, this.mysteryBox),
+        h("section", { class: "board" }, this.typing, h("div", { class: "grid-wrap" }, boardWrap), factBox, h("div", { class: "dock" }, tools, this.toast), this.mysteryBox),
         h(
           "aside",
           { class: "side" },
@@ -427,6 +444,7 @@ export class Game {
     for (const word of this.words) word.clueEl?.classList.toggle("active", word.index === w.index);
     this.clueBar.innerHTML = `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clueHtml(w.clue)}`;
     this.refreshValidate();
+    this.keepCellVisible();
     // On fait défiler la liste des définitions seulement quand elle a sa propre barre de défilement (écran large),
     // jamais la page entière : sur mobile la grille doit rester visible.
     const side = w.clueEl?.closest<HTMLElement>(".side");
@@ -435,6 +453,18 @@ export class Game {
       if (top < side.scrollTop || top + w.clueEl.offsetHeight > side.scrollTop + side.clientHeight)
         side.scrollTop = top - side.clientHeight / 3;
     }
+  }
+
+  /** Écran tactile : la case active reste visible entre la barre du haut et le clavier fixé en bas. */
+  private keepCellVisible() {
+    if (getComputedStyle(this.typing).position !== "fixed") return;
+    const el = this.cells.get(this.current.cell)?.el;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const top = (this.root.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0) + 8;
+    const bottom = this.typing.getBoundingClientRect().top - 8;
+    if (r.top < top) window.scrollBy({ top: r.top - top, behavior: "instant" });
+    else if (r.bottom > bottom) window.scrollBy({ top: r.bottom - bottom, behavior: "instant" });
   }
 
   private isLocked(key: string) {
@@ -868,6 +898,7 @@ export class Game {
 
   private finish(delay = 900) {
     if (this.finished) return;
+    document.documentElement.classList.add("typing-off"); // partie finie : plus de clavier
     this.finished = true;
     this.score += this.tokens * SCORE.tokenLeft;
     this.score = Math.max(0, this.score);
