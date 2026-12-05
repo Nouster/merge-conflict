@@ -9,6 +9,7 @@ Résous les conflits, trouve le merge final.
 ```
 
 **Jouer :** https://nouster.github.io/merge-conflict/
+**Site de test (branche `develop`) :** https://nouster.github.io/merge-conflict/develop/
 
 ## Le jeu
 
@@ -64,6 +65,22 @@ Première fois : `npx playwright install chromium`.
 
 Stack : Vite + TypeScript, sans framework. Site 100 % statique.
 
+## Parcours d'une modification
+
+```
+branche de travail ──PR──▶ develop ──PR──▶ main
+                           │               │
+                           ▼               ▼
+              /merge-conflict/develop/   /merge-conflict/
+                  (site de test)          (production)
+```
+
+1. Crée une branche depuis `develop` (`fix/…`, `feat/…`) et ouvre une PR **vers `develop`**. La CI vérifie et teste la PR, sans rien publier.
+2. Une fois la PR mergée dans `develop`, le site de test est mis à jour en quelques minutes : bandeau jaune « develop », progression séparée de la production.
+3. Quand tout est validé sur le site de test, ouvre une PR de `develop` vers `main`. Son merge met à jour la production.
+
+GitHub Pages ne publie qu'un site par dépôt : la CI construit donc `main` et `develop` à chaque push sur l'une des deux branches, et publie les deux ensemble (la production à la racine, le site de test dans `/develop/`). Une branche qui n'a pas changé est republiée à l'identique.
+
 ## CI/CD
 
 `.github/workflows/deploy.yml`, à chaque push sur `main` :
@@ -71,6 +88,6 @@ Stack : Vite + TypeScript, sans framework. Site 100 % statique.
 2. valide chaque grille (croisements, mots accidentels, grille d'un seul tenant, mot mystère) ;
 3. vérifie le typage et construit le site ;
 4. lance les tests de bout en bout (`e2e/`) : chaque grille est jouée jusqu'à « Branch merged », puis les règles du jeu sont vérifiées (merge final, anecdotes, validation, clavier mobile) ;
-5. déploie sur GitHub Pages, seulement si tout est vert.
+5. sur `main` et `develop` : construit les deux branches et déploie le site complet sur GitHub Pages, seulement si tout est vert.
 
 Les pull requests passent par les quatre premières étapes, sans déploiement. En cas d'échec, le rapport Playwright (captures, traces) est téléchargeable depuis le run, dans les artefacts.

@@ -1,8 +1,12 @@
 name: CI / déploiement
 
+# Deux environnements publiés ensemble sur GitHub Pages (un seul site par dépôt) :
+#   main    → https://nouster.github.io/merge-conflict/          (production)
+#   develop → https://nouster.github.io/merge-conflict/develop/  (test)
+# Un push sur l'une des deux branches reconstruit les deux : l'autre est republiée à l'identique.
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
   workflow_dispatch:
 
@@ -10,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -53,16 +57,52 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 14
-      - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
+
+  site:
+    name: Assembler le site (production + develop)
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer main
+        uses: actions/checkout@v4
         with:
-          path: dist
+          ref: main
+          path: prod
+      - name: Récupérer develop
+        id: dev
+        continue-on-error: true # tant que la branche develop n'existe pas, on publie la production seule
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+          path: dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Construire la production (main)
+        working-directory: prod
+        run: |
+          npm ci
+          VITE_APP_ENV=production VITE_COMMIT=$(git rev-parse HEAD) npm run build
+      - name: Construire le site de test (develop) dans /develop/
+        if: steps.dev.outcome == 'success'
+        working-directory: dev
+        run: |
+          npm ci
+          VITE_APP_ENV=develop VITE_COMMIT=$(git rev-parse HEAD) npm run build
+          mkdir -p ../prod/dist/develop
+          cp -R dist/. ../prod/dist/develop/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: prod/dist
 
   deploy:
     name: Déployer sur GitHub Pages
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: site
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: true
     permissions:
       pages: write
       id-token: write

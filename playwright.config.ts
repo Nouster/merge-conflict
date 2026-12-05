@@ -15,12 +15,22 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   projects: [
-    { name: "ordinateur", use: { ...devices["Desktop Chrome"] }, testIgnore: /mobile\.spec/ },
+    { name: "ordinateur", use: { ...devices["Desktop Chrome"] }, testIgnore: /(mobile|develop)\.spec/ },
     { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /mobile\.spec/ },
+    { name: "develop", use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:4174/" }, testMatch: /develop\.spec/ },
   ],
-  webServer: {
-    command: "npx vite preview --port 4173 --strictPort",
-    url: "http://localhost:4173/",
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: [
+    {
+      command: "npx vite preview --port 4173 --strictPort",
+      url: "http://localhost:4173/",
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      // Build du site de test (develop), servi à part
+      command: "VITE_APP_ENV=develop VITE_COMMIT=e2e0000 npx vite build --outDir dist-develop --emptyOutDir && npx vite preview --outDir dist-develop --port 4174 --strictPort",
+      url: "http://localhost:4174/",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+  ],
 });

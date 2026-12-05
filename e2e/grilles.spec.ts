@@ -25,3 +25,9 @@ for (const g of allGrids()) {
     expect(errors).toEqual([]);
   });
 }
+
+test("production : pas de bandeau de test", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator(".envbar, .envtag")).toHaveCount(0);
+  await expect(page).not.toHaveTitle(/develop/);
+});
