@@ -80,7 +80,7 @@ docs:
 ## À retenir
 ```
 
-`npm run validate` vérifie chaque fiche (en-tête, sections dans l'ordre, exemple Java, liens `voir_aussi`, liens `https://`). Avec `FICHES_STRICT=1` (activé en CI), un mot de grille sans fiche est une erreur. `npm run check:java` compile chaque exemple Java (JDK 17+ requis, `javac --release 17`) ; la CI le fait aussi. `npm run test:unit` teste le validateur lui-même.
+`npm run validate` vérifie chaque fiche (en-tête, sections dans l'ordre, exemple Java, liens `voir_aussi`, liens `https://`). Avec `FICHES_STRICT=1` (activé en CI), un mot de grille sans fiche est une erreur. La 3e section s'appelle « En Java », ou « En pratique » pour un exemple dans un autre langage (`sql`, `bash`, `yaml`, `dockerfile`). `npm run check:examples` vérifie chaque exemple : Java compilé (JDK 17+, `javac --release 17`, avec JUnit 5, Mockito et AssertJ téléchargés par `npm run java-libs`), SQL exécuté sur SQLite en mémoire, shell relu par `bash -n`, YAML analysé, Dockerfile relu ; la CI le fait aussi. `npm run test:unit` teste le validateur lui-même.
 
 Les exemples ne déclarent pas de classe `public` (chaque bloc est compilé seul, dans un fichier `Exemple.java`).
 

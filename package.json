@@ -13,7 +13,8 @@
     "preview": "vite preview",
     "test:e2e": "playwright test",
     "test:unit": "node --test scripts/lib/*.test.mjs",
-    "check:java": "node scripts/compile-java.mjs"
+    "check:examples": "node scripts/check-examples.mjs",
+    "java-libs": "node scripts/java-libs.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

@@ -50,3 +50,48 @@ test("mode strict : fiche manquante = erreur pour une branche ouverte, avertisse
   assert.ok(!errors.some((e) => e.includes("/git/")));
   assert.ok(warnings.some((e) => e.includes("content/fiches/git/mot.md")));
 });
+
+import { codeBlocks } from "./fiches.mjs";
+const pratique = (code) => `---
+mot: MOT
+titre: Mot
+niveau: 1
+voir_aussi: []
+docs:
+  - titre: Doc
+    url: https://example.org/
+---
+
+## Définition
+
+Texte.
+
+## Analogie
+
+Texte.
+
+## En pratique
+
+${code}
+
+## Pièges courants
+
+- Piège.
+
+## À retenir
+
+- Point.
+`;
+test("#30 « En pratique » accepte un exemple SQL, shell, YAML ou Dockerfile", () => {
+  const words = new Map([["MOT", 1]]);
+  for (const lang of ["sql", "bash", "yaml", "dockerfile"]) {
+    const f = parseFiche(pratique("```" + lang + "\nx\n```"));
+    assert.deepEqual(validateFiche(f, { file: "mot.md", words }), []);
+    assert.equal(codeBlocks(f.sections)[0].lang, lang);
+  }
+});
+test("#30 « En pratique » sans bloc de code, ou dans un langage inconnu, est refusé", () => {
+  const words = new Map([["MOT", 1]]);
+  assert.ok(validateFiche(parseFiche(pratique("Rien.")), { file: "mot.md", words }).some((e) => e.includes("au moins un bloc")));
+  assert.ok(validateFiche(parseFiche(pratique("```cobol\nx\n```")), { file: "mot.md", words }).some((e) => e.includes("cobol")));
+});

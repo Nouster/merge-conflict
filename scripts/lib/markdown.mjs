@@ -41,6 +41,46 @@ export function highlightJava(code) {
   return out + esc(code.slice(last));
 }
 
+/** Colore avec une expression dont les groupes sont, dans l'ordre : commentaire, chaîne, mot-clé, nombre, variable. */
+function highlightWith(code, re, isKeyword = () => true) {
+  let out = "";
+  let last = 0;
+  for (const m of code.matchAll(re)) {
+    out += esc(code.slice(last, m.index));
+    const [tok, comment, str, kw, num, variable] = m;
+    if (comment) out += `<span class="tk-c">${esc(tok)}</span>`;
+    else if (str) out += `<span class="tk-s">${esc(tok)}</span>`;
+    else if (kw && isKeyword(kw)) out += `<span class="tk-k">${esc(tok)}</span>`;
+    else if (num) out += `<span class="tk-n">${esc(tok)}</span>`;
+    else if (variable) out += `<span class="tk-a">${esc(tok)}</span>`;
+    else out += esc(tok);
+    last = m.index + tok.length;
+  }
+  return out + esc(code.slice(last));
+}
+
+const SQL_KEYWORDS = new Set(
+  ("select from where and or not null is in like between insert into values update set delete create table primary key foreign references " +
+    "unique default check index view drop alter add column join inner left right full outer on as group by having order asc desc limit " +
+    "offset distinct union all exists case when then else end begin commit rollback transaction trigger procedure function returns " +
+    "integer int varchar text real numeric date boolean count sum avg min max cascade constraint savepoint grant revoke with").split(" "),
+);
+export const highlightSql = (code) =>
+  highlightWith(code, /(--[^\n]*)|('(?:[^']|'')*')|\b([A-Za-z_][A-Za-z0-9_]*)\b|\b(\d+(?:\.\d+)?)\b|(\?)/g, (w) => SQL_KEYWORDS.has(w.toLowerCase()));
+
+const BASH_KEYWORDS = new Set("git if then else fi for do done while case esac in echo cd export function return exit docker npm mvn java".split(" "));
+export const highlightBash = (code) =>
+  highlightWith(code, /(#[^\n]*)|("(?:[^"\\]|\\.)*"|'[^']*')|(?<![\w-])([a-z][a-z0-9-]*)\b|\b(\d+)\b|(\$\{?[A-Za-z_][A-Za-z0-9_]*\}?|--?[a-z][a-z0-9-]*)/g, (w) => BASH_KEYWORDS.has(w));
+
+export const highlightYaml = (code) =>
+  highlightWith(code, /(#[^\n]*)|("(?:[^"\\]|\\.)*"|'[^']*')|^(\s*-?\s*[A-Za-z_][\w.-]*)(?=:)|\b(\d+(?:\.\d+)?)\b|(\$\{\{[^}]*\}\})/gm);
+
+const DOCKER = new Set("FROM RUN CMD ENTRYPOINT COPY ADD WORKDIR ENV ARG EXPOSE USER VOLUME LABEL HEALTHCHECK AS".split(" "));
+export const highlightDockerfile = (code) =>
+  highlightWith(code, /(#[^\n]*)|("(?:[^"\\]|\\.)*")|\b([A-Z]+)\b|\b(\d+)\b|(\$\{?[A-Za-z_][A-Za-z0-9_]*\}?)/g, (w) => DOCKER.has(w));
+
+const HIGHLIGHT = { java: (c) => highlightJava(c), sql: highlightSql, bash: highlightBash, yaml: highlightYaml, dockerfile: highlightDockerfile };
+
 /** Rend le contenu d'une section en HTML. */
 export function renderMarkdown(md) {
   const lines = md.replace(/\r/g, "").split("\n");
@@ -65,7 +105,7 @@ export function renderMarkdown(md) {
       for (i++; i < lines.length && !/^```\s*$/.test(lines[i]); i++) code.push(lines[i]);
       const src = code.join("\n");
       const lang = fence[1] || "text";
-      html.push(`<pre class="code" data-lang="${esc(lang)}"><code>${lang === "java" ? highlightJava(src) : esc(src)}</code></pre>`);
+      html.push(`<pre class="code" data-lang="${esc(lang)}"><code>${HIGHLIGHT[lang] ? HIGHLIGHT[lang](src) : esc(src)}</code></pre>`);
       continue;
     }
     const item = line.match(/^- (.*)$/);
