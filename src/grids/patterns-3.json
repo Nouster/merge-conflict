@@ -1,0 +1,155 @@
+{
+  "id": "patterns-3",
+  "theme": "patterns",
+  "level": 3,
+  "title": "Architecture",
+  "width": 12,
+  "height": 12,
+  "mystery": {
+    "answer": "ARCHITECTURE",
+    "clue": "Organisation d'ensemble d'une application, au-delà des classes.",
+    "fact": "Les patterns d'architecture (MVC, couches, hexagonale) s'appliquent à toute l'application, là où les patterns du GoF s'appliquent à quelques classes.",
+    "cells": [
+      [
+        10,
+        7
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        5,
+        3
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "MVC",
+      "clue": "`@Controller` d'un côté, gabarit HTML de l'autre, entités au milieu : patron en trois parties.",
+      "fact": "Le MVC a été inventé par Trygve Reenskaug en 1979, pour Smalltalk."
+    },
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 4,
+      "answer": "VISITEUR",
+      "clue": "`void accept(Operation op) { op.traiter(this); }` : le double dispatch.",
+      "fact": "Ce patron permet d'ajouter des opérations à une hiérarchie de classes sans la modifier, grâce au « double dispatch »."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "INJECTION",
+      "clue": "`@Autowired` ou `new Service(depot)` : ___ de dépendances.",
+      "fact": "Martin Fowler a popularisé le terme « Dependency Injection » dans un article de 2004."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "REPOSITORY",
+      "clue": "`Optional<Client> findById(long id); void save(Client c);` : une collection d'objets métier persistants.",
+      "fact": "Spring Data génère automatiquement l'implémentation d'une interface qui hérite de JpaRepository."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 10,
+      "col": 5,
+      "answer": "ETAT",
+      "clue": "`feu = feu.suivant();` : l'objet change de comportement avec son ___ interne.",
+      "fact": "Une machine à café qui attend une pièce, puis une boisson, puis rend la monnaie se modélise bien avec ce patron."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "MEDIATEUR",
+      "clue": "`salon.envoyer(this, message);` : les participants ne se parlent qu'à travers lui.",
+      "fact": "Une tour de contrôle aérienne est l'exemple classique : les avions ne se parlent pas entre eux."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "SOLID",
+      "clue": "Cinq principes : le S est la responsabilité unique, le L porte le nom de Liskov.",
+      "fact": "L'acronyme a été formé par Michael Feathers à partir des principes de Robert C. Martin, au début des années 2000."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "MEMENTO",
+      "clue": "`Sauvegarde s = editeur.sauvegarder(); … editeur.restaurer(s);`",
+      "fact": "Le mot latin memento signifie « souviens-toi ». Le patron capture un état sans exposer les détails internes."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "INTERPRETE",
+      "clue": "`expr.evaluer(contexte)` sur un arbre d'expressions.",
+      "fact": "Les expressions régulières et les petits langages de règles métier s'implémentent souvent avec ce patron."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "CHAINE",
+      "clue": "`gestionnaire.setSuivant(autre);` : ___ de responsabilité.",
+      "fact": "Les filtres de servlet Java (FilterChain) appliquent ce patron à chaque requête HTTP."
+    }
+  ]
+}

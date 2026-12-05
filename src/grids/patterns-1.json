@@ -1,0 +1,147 @@
+{
+  "id": "patterns-1",
+  "theme": "patterns",
+  "level": 1,
+  "title": "Les incontournables",
+  "width": 13,
+  "height": 13,
+  "mystery": {
+    "answer": "CONCEPTION",
+    "clue": "Un design pattern est un patron de ___ : une solution éprouvée à un problème récurrent.",
+    "fact": "L'idée vient de l'architecte Christopher Alexander, qui décrivait en 1977 des « patterns » pour concevoir des villes et des maisons.",
+    "cells": [
+      [
+        12,
+        5
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        12,
+        12
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "STRATEGIE",
+      "clue": "Patron qui rend un algorithme interchangeable.",
+      "fact": "Un Comparator passé à list.sort(...) est une stratégie de tri."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "OBSERVATEUR",
+      "clue": "Patron où des abonnés sont prévenus quand un sujet change.",
+      "fact": "Les écouteurs d'événements (listeners) de Swing et de JavaFX reposent sur ce patron."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 6,
+      "answer": "PATRON",
+      "clue": "Mot français pour pattern, comme le modèle d'une couturière.",
+      "fact": "Le livre du Gang of Four décrit 23 patrons, classés en trois familles."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "STRUCTURE",
+      "clue": "Famille de patrons qui assemble classes et objets.",
+      "fact": "Les sept patrons de structure du GoF : Adaptateur, Pont, Composite, Décorateur, Façade, Poids-mouche et Proxy."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 12,
+      "col": 5,
+      "answer": "CREATION",
+      "clue": "Famille de patrons qui s'occupe de fabriquer les objets.",
+      "fact": "Les cinq patrons de création du GoF : Fabrique abstraite, Monteur, Méthode de fabrique, Prototype et Singleton."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "FABRIQUE",
+      "clue": "Méthode ou classe chargée de créer des objets à la place de new.",
+      "fact": "En Java, List.of(...) et Integer.valueOf(...) sont des méthodes de fabrique statiques."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "ITERATEUR",
+      "clue": "Patron qui parcourt une collection sans exposer sa structure.",
+      "fact": "La boucle for-each de Java fonctionne sur tout objet qui fournit un Iterator."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "SINGLETON",
+      "clue": "Patron qui garantit qu'une classe n'a qu'une seule instance.",
+      "fact": "C'est le patron le plus connu… et le plus critiqué : il cache des dépendances et complique les tests."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "ADAPTATEUR",
+      "clue": "Patron qui fait communiquer deux interfaces incompatibles.",
+      "fact": "Arrays.asList(...) adapte un tableau pour qu'il se comporte comme une List."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 10,
+      "answer": "GOF",
+      "clue": "Surnom des quatre auteurs du livre Design Patterns (1994).",
+      "fact": "Erich Gamma, Richard Helm, Ralph Johnson et John Vlissides : le « Gang of Four ». Erich Gamma a aussi co-écrit JUnit."
+    }
+  ]
+}
