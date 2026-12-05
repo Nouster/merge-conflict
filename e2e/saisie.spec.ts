@@ -31,3 +31,13 @@ test("#48 effacer saute la lettre déjà validée en un seul appui", async ({ pa
   await expect(cell(page, ...cells[i]).locator(".letter")).toHaveText(b.answer[i]); // la lettre validée reste
   await expect(cell(page, ...cells[i - 1])).toHaveClass(/selected/);
 });
+
+test("#49 sur ordinateur, le bouton s'appelle « commit » aux niveaux 1-2 et « git merge » au niveau 3", async ({ page }) => {
+  await open(page, g1);
+  await expect(page.getByRole("button", { name: "commit ⏎" })).toBeVisible();
+  await open(page, loadGrid("poo", 2));
+  await expect(page.getByRole("button", { name: "commit ⏎" })).toBeVisible();
+  await open(page, loadGrid("poo", 3));
+  await expect(page.getByRole("button", { name: "git merge" })).toBeVisible();
+  await expect(page.locator(".keyboard")).toBeHidden();
+});

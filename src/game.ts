@@ -302,7 +302,7 @@ export class Game {
       (this.validateBtn =
         this.rules.check === "merge"
           ? h("button", { class: "btn primary merge", onclick: () => this.validate(), title: "Vérifie tous les mots complets (Entrée)" }, "git merge")
-          : h("button", { class: "btn primary validate", onclick: () => this.validate(), title: "Valide le mot sélectionné (Entrée)" }, "Valider le mot ⏎")),
+          : h("button", { class: "btn primary validate", onclick: () => this.validate(), title: "Commit le mot sélectionné : il est vérifié (Entrée)" }, "commit ⏎")),
     );
 
     // Clavier à l'écran (écrans tactiles)
@@ -315,7 +315,7 @@ export class Game {
           { class: "krow" },
           ...[...row].map((ch) =>
             ch === "⏎"
-              ? h("button", { class: "key enter", tabindex: "-1", onclick: () => this.validate() }, this.rules.check === "merge" ? "merge" : "Valider")
+              ? h("button", { class: "key enter", tabindex: "-1", onclick: () => this.validate() }, this.rules.check === "merge" ? "merge" : "commit")
               : ch === "⌫"
                 ? h("button", { class: "key erase", tabindex: "-1", title: "Effacer la case précédente", onclick: () => this.backspace() }, "⌫")
                 : h("button", { class: "key", tabindex: "-1", onclick: () => this.type(ch) }, ch),
@@ -584,10 +584,10 @@ export class Game {
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
     const cells = w.cells.map((c) => this.cells.get(c)!);
     const missing = cells.filter((c) => !c.value).length;
-    if (missing) return this.showToast(`Complète le mot avant de valider (${missing} lettre${missing > 1 ? "s" : ""} manquante${missing > 1 ? "s" : ""}).`);
+    if (missing) return this.showToast(`Complète le mot avant de le commit (${missing} lettre${missing > 1 ? "s" : ""} manquante${missing > 1 ? "s" : ""}).`);
     const attempt = cells.map((c) => c.value).join("");
     if (attempt === w.answer) return this.solve(w);
-    if (attempt === w.lastAttempt) return this.showToast("Tu as déjà proposé ce mot : modifie-le avant de revalider.");
+    if (attempt === w.lastAttempt) return this.showToast("Tu as déjà proposé ce mot : modifie-le avant un nouveau commit.");
     w.lastAttempt = attempt;
     const label = `${w.number}${w.dir === "across" ? "→" : "↓"}`;
     if (this.rules.check === "letter") {
