@@ -1,0 +1,68 @@
+{
+  "theme": "tests",
+  "level": 2,
+  "title": "Doublures et couverture",
+  "seed": 22,
+  "mystery": {
+    "answer": "ISOLATION",
+    "clue": "Ce que les doublures apportent à un test : il ne dépend plus du reste du système.",
+    "fact": "Un test isolé ne touche ni base de données, ni réseau, ni horloge : il donne le même résultat partout, à chaque fois."
+  },
+  "words": [
+    {
+      "answer": "MOCK",
+      "clue": "Fausse dépendance qui vérifie comment on l'a appelée.",
+      "fact": "Le terme vient de l'article « Endo-Testing: Unit Testing with Mock Objects » présenté à la conférence XP2000."
+    },
+    {
+      "answer": "STUB",
+      "clue": "Fausse dépendance qui renvoie des réponses toutes prêtes, sans rien vérifier.",
+      "fact": "Gerard Meszaros a classé les doublures en cinq familles : dummy, stub, spy, mock et fake."
+    },
+    {
+      "answer": "SPY",
+      "clue": "Doublure qui enveloppe un vrai objet pour observer ses appels.",
+      "fact": "Avec Mockito, un spy appelle les vraies méthodes, sauf celles qu'on a explicitement remplacées."
+    },
+    {
+      "answer": "MOCKITO",
+      "clue": "La bibliothèque de doublures la plus utilisée en Java.",
+      "fact": "Son nom est un jeu de mots sur le mojito. Son logo montre d'ailleurs un verre de cocktail."
+    },
+    {
+      "answer": "BOUCHON",
+      "clue": "Nom français du stub.",
+      "fact": "On parle aussi de simulacre pour le mock. Dans la pratique, les équipes françaises gardent souvent les mots anglais."
+    },
+    {
+      "answer": "COUVERTURE",
+      "clue": "Part du code exécutée par les tests, en pourcentage.",
+      "fact": "Une couverture de 100 % ne prouve pas l'absence de bugs : un test sans assertion couvre du code sans rien vérifier."
+    },
+    {
+      "answer": "FIXTURE",
+      "clue": "État de départ préparé avant chaque test.",
+      "fact": "En JUnit 5, @BeforeEach prépare la fixture avant chaque test et @AfterEach la nettoie après."
+    },
+    {
+      "answer": "PARAMETRE",
+      "clue": "Un test ___ tourne plusieurs fois avec des données différentes.",
+      "fact": "Avec @ParameterizedTest et @CsvSource, une seule méthode peut vérifier des dizaines de cas."
+    },
+    {
+      "answer": "REGRESSION",
+      "clue": "Ce qui marchait hier et ne marche plus aujourd'hui.",
+      "fact": "Les tests de non-régression sont la raison principale d'automatiser : on les relance à chaque modification."
+    },
+    {
+      "answer": "TDD",
+      "clue": "On écrit le test avant le code.",
+      "fact": "Kent Beck dit avoir « redécouvert » le TDD : un vieux livre de programmation conseillait déjà d'écrire la sortie attendue avant le programme."
+    },
+    {
+      "answer": "DOUBLURE",
+      "clue": "Objet qui remplace une vraie dépendance pendant un test.",
+      "fact": "Le terme vient du cinéma : la doublure (stunt double) remplace l'acteur pour les scènes dangereuses."
+    }
+  ]
+}

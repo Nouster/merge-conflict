@@ -1,0 +1,156 @@
+{
+  "id": "tests-1",
+  "theme": "tests",
+  "level": 1,
+  "title": "Premiers tests",
+  "width": 12,
+  "height": 10,
+  "mystery": {
+    "answer": "VALIDATION",
+    "clue": "Vérifier que le programme fait bien ce qu'on attend de lui.",
+    "fact": "En génie logiciel, on distingue la validation (« construit-on le bon produit ? ») de la vérification (« construit-on le produit correctement ? »).",
+    "cells": [
+      [
+        0,
+        5
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        2,
+        8
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 7,
+      "answer": "BUG",
+      "clue": "Défaut dans un programme.",
+      "fact": "En 1947, l'équipe de Grace Hopper a retrouvé un vrai papillon de nuit coincé dans un relais du Mark II, et l'a collé dans le journal de bord."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "ANNOTATION",
+      "clue": "@Test en est une : elle marque une méthode de test.",
+      "fact": "JUnit 3 reconnaissait les tests à leur nom, qui devait commencer par « test ». Les annotations sont arrivées avec JUnit 4, en 2006."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 3,
+      "answer": "ASSERTION",
+      "clue": "Affirmation vérifiée par le test : si elle est fausse, le test échoue.",
+      "fact": "En Java, le mot-clé assert existe aussi, mais il est désactivé par défaut : il faut lancer la JVM avec -ea."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "DEBUG",
+      "clue": "Chercher et corriger la cause d'un défaut.",
+      "fact": "Les points d'arrêt existent depuis les années 1940 : on modifiait physiquement des câbles pour arrêter la machine."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "ECHEC",
+      "clue": "Ce que signale un test dont l'assertion est fausse.",
+      "fact": "JUnit distingue l'échec (une assertion fausse) de l'erreur (une exception inattendue)."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "VERT",
+      "clue": "Couleur d'un test qui passe.",
+      "fact": "Le cycle du TDD se résume en trois mots : rouge, vert, refactor."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "JUNIT",
+      "clue": "Le framework de tests le plus utilisé en Java.",
+      "fact": "JUnit a été écrit en 1997 par Kent Beck et Erich Gamma pendant un vol entre Zurich et Atlanta."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "FAIL",
+      "clue": "Méthode de JUnit qui fait échouer le test à coup sûr.",
+      "fact": "fail() sert par exemple à marquer une branche de code qui ne devrait jamais être atteinte pendant le test."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "UNITAIRE",
+      "clue": "Se dit d'un test qui vérifie une petite partie du code, isolée du reste.",
+      "fact": "Un bon test unitaire tourne en quelques millisecondes : on peut en lancer des milliers à chaque modification."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "ATTENDU",
+      "clue": "Le résultat que le test espère obtenir.",
+      "fact": "Dans assertEquals(attendu, obtenu), l'ordre compte : l'inverser rend les messages d'échec trompeurs."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 10,
+      "answer": "ROUGE",
+      "clue": "Couleur d'un test qui échoue, première étape du TDD.",
+      "fact": "En TDD, on commence volontairement par un test rouge : il prouve que le test sait détecter l'absence de la fonctionnalité."
+    }
+  ]
+}
