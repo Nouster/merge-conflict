@@ -5,6 +5,7 @@
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { validateGrid } from "./lib/grid.mjs";
+import { validateAllFiches } from "./lib/fiches.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const gridDir = join(root, "src", "grids");
@@ -35,4 +36,11 @@ for (const f of files) {
     console.error(`✗ ${f}\n  - ${errors.join("\n  - ")}`);
   } else console.log(`✓ ${f}`);
 }
+
+// Fiches notions. FICHES_STRICT=1 : un mot de grille sans fiche fait échouer la validation.
+const fiches = validateAllFiches(root, { strict: process.env.FICHES_STRICT === "1" });
+for (const e of fiches.errors) console.error(`✗ ${e}`);
+if (fiches.errors.length) failed = true;
+else console.log(`✓ ${fiches.count} fiche${fiches.count > 1 ? "s" : ""} notion valide${fiches.count > 1 ? "s" : ""}`);
+if (fiches.warnings.length) console.warn(`⚠ ${fiches.warnings.length} mot(s) sans fiche (avertissement) : ${fiches.warnings.map((w) => w.split("/").pop()).join(", ")}`);
 process.exit(failed ? 1 : 0);

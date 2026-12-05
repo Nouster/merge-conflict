@@ -58,13 +58,38 @@ Sur iPhone, le mode silencieux est respecté.
 
 Dans une définition, le texte entre `accents graves` s'affiche comme du code.
 
+## Fiches notions
+
+Chaque mot (et chaque merge final) a une fiche détaillée, centrée sur Java : `content/fiches/<thème>/<mot>.md` (nom du fichier = mot en minuscules).
+
+```markdown
+---
+mot: HERITAGE          # réponse de la grille
+titre: Héritage
+niveau: 1              # niveau de la grille où le mot apparaît
+voir_aussi: [REDEFINITION, SUPER]   # autres mots du thème
+docs:
+  - titre: The Java Tutorials – Inheritance
+    url: https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html
+---
+
+## Définition
+## Analogie
+## En Java        (un bloc ```java obligatoire)
+## Pièges courants
+## À retenir
+```
+
+`npm run validate` vérifie chaque fiche (en-tête, sections dans l'ordre, exemple Java, liens `voir_aussi`, liens `https://`). Les mots sans fiche donnent un avertissement ; avec `FICHES_STRICT=1`, une erreur. `npm run test:unit` teste le validateur lui-même.
+
 ## Développement
 
 ```bash
 npm install
 npm run dev        # serveur local
 npm run grids      # régénère les grilles depuis content/
-npm run validate   # vérifie les grilles
+npm run validate   # vérifie les grilles et les fiches
+npm run test:unit  # tests du validateur de fiches
 npm run build      # validation + typage + build dans dist/
 npm run test:e2e   # tests de bout en bout sur le build (Playwright)
 ```
