@@ -80,7 +80,7 @@ test.describe("#3 Validation par bouton", () => {
 
     // Mot incomplet : refusé sans erreur
     await typeWord(page, g, w, w.answer.slice(0, -1));
-    await page.getByRole("button", { name: /Valider le mot/ }).click();
+    await page.getByRole("button", { name: /^commit/ }).click();
     expect(await stat(page, "erreurs")).toBe(0);
 
     // Mot faux validé : 1 erreur, la lettre fausse en rouge ; revalidé tel quel : pas de 2e erreur
