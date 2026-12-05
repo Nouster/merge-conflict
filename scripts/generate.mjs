@@ -1,0 +1,41 @@
+#!/usr/bin/env node
+// Génère les grilles jouables (src/grids/*.json) à partir du contenu (content/<thème>/niveau-N.json).
+// Usage : npm run grids
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { layout, number, pickMysteryCells, validateGrid } from "./lib/grid.mjs";
+
+const root = new URL("..", import.meta.url).pathname;
+const contentDir = join(root, "content");
+const outDir = join(root, "src", "grids");
+mkdirSync(outDir, { recursive: true });
+
+let failed = false;
+for (const theme of readdirSync(contentDir)) {
+  for (const file of readdirSync(join(contentDir, theme)).filter((f) => f.endsWith(".json"))) {
+    const src = JSON.parse(readFileSync(join(contentDir, theme, file), "utf8"));
+    const id = `${src.theme}-${src.level}`;
+    const seed = src.seed ?? 1;
+    const { width, height, placed } = layout(src.words, seed);
+    const words = number(placed).map(({ answer, clue, fact, row, col, dir, number }) => ({ number, dir, row, col, answer, clue, fact }));
+    const grid = {
+      id,
+      theme: src.theme,
+      level: src.level,
+      title: src.title,
+      width,
+      height,
+      mystery: { ...src.mystery, cells: pickMysteryCells(width, height, words, src.mystery.answer, seed) },
+      words,
+    };
+    const errors = validateGrid(grid);
+    if (errors.length) {
+      failed = true;
+      console.error(`✗ ${id}\n  - ${errors.join("\n  - ")}`);
+      continue;
+    }
+    writeFileSync(join(outDir, `${id}.json`), JSON.stringify(grid, null, 2) + "\n");
+    console.log(`✓ ${id} : ${width}×${height}, ${words.length} mots`);
+  }
+}
+process.exit(failed ? 1 : 0);

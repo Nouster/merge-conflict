@@ -1,0 +1,690 @@
+import { SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
+import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
+import type { Dir, Grid, LevelRules, Result } from "./types";
+
+type CellState = "empty" | "filled" | "correct" | "wrong" | "revealed";
+
+interface Cell {
+  key: string;
+  r: number;
+  c: number;
+  answer: string;
+  value: string;
+  state: CellState;
+  revealed: boolean;
+  words: number[];
+  mystery: number[]; // positions dans le mot mystère
+  el: HTMLElement;
+  letterEl: HTMLElement;
+}
+
+interface WordState {
+  index: number;
+  number: number;
+  dir: Dir;
+  answer: string;
+  clue: string;
+  fact: string;
+  cells: string[];
+  solved: boolean;
+  conflict: boolean; // niveau 2 : déjà pénalisé, on ne repénalise pas pendant la correction
+  clueEl?: HTMLElement;
+}
+
+const k = (r: number, c: number) => `${r},${c}`;
+const KEYBOARD = ["AZERTYUIOP", "QSDFGHJKLM", "WXCVBN⌫"];
+
+export class Game {
+  private rules: LevelRules;
+  private cells = new Map<string, Cell>();
+  private words: WordState[] = [];
+  private current = { word: 0, cell: "" };
+
+  private score = 0;
+  private streak = 0;
+  private bestStreak = 0;
+  private errors = 0;
+  private tokens: number;
+  private mysteryFound = false;
+  private mysteryEarly = false;
+  private finished = false;
+
+  // éléments d'interface
+  private root: HTMLElement;
+  private stats!: { score: HTMLElement; combo: HTMLElement; tokens: HTMLElement; errors: HTMLElement };
+  private clueBar!: HTMLElement;
+  private slots: HTMLElement[] = [];
+  private mysteryBox!: HTMLElement;
+  private logList!: HTMLElement;
+  private toast!: HTMLElement;
+  private live!: HTMLElement;
+  private tokenButtons: HTMLButtonElement[] = [];
+  private onKey = (e: KeyboardEvent) => this.handleKey(e);
+
+  constructor(
+    private grid: Grid,
+    private onFinish: (r: Result) => void,
+  ) {
+    this.rules = rulesFor(grid.level);
+    this.tokens = this.rules.tokens;
+    this.root = h("div", { class: "game" });
+    this.build();
+  }
+
+  mount(parent: HTMLElement) {
+    parent.replaceChildren(this.root);
+    document.addEventListener("keydown", this.onKey);
+    this.selectWord(0);
+  }
+
+  destroy() {
+    document.removeEventListener("keydown", this.onKey);
+  }
+
+  // ───────────────────────────── construction de l'interface
+
+  private build() {
+    const g = this.grid;
+    const theme = THEMES.find((t) => t.id === g.theme);
+
+    // Cases
+    g.words.forEach((w, i) => {
+      const ws: WordState = { index: i, number: w.number, dir: w.dir, answer: w.answer, clue: w.clue, fact: w.fact, cells: [], solved: false, conflict: false };
+      for (let j = 0; j < w.answer.length; j++) {
+        const r = w.row + (w.dir === "down" ? j : 0);
+        const c = w.col + (w.dir === "across" ? j : 0);
+        const key = k(r, c);
+        let cell = this.cells.get(key);
+        if (!cell) {
+          const letterEl = h("span", { class: "letter" });
+          const el = h("div", { class: "cell", role: "gridcell" }, letterEl);
+          el.style.gridRow = String(r + 1);
+          el.style.gridColumn = String(c + 1);
+          cell = { key, r, c, answer: w.answer[j], value: "", state: "empty", revealed: false, words: [], mystery: [], el, letterEl };
+          el.addEventListener("click", () => this.clickCell(key));
+          this.cells.set(key, cell);
+        }
+        cell.words.push(i);
+        ws.cells.push(key);
+      }
+      this.words.push(ws);
+    });
+    g.mystery.cells.forEach(([r, c], i) => this.cells.get(k(r, c))!.mystery.push(i));
+
+    const board = h("div", { class: "grid", role: "grid", "aria-label": `Grille ${g.title}` });
+    board.style.setProperty("--cols", String(g.width));
+    board.style.setProperty("--rows", String(g.height));
+    const numbered = new Set<string>();
+    for (const w of this.words) {
+      const first = this.cells.get(w.cells[0])!;
+      if (!numbered.has(first.key)) {
+        first.el.prepend(h("span", { class: "num" }, String(w.number)));
+        numbered.add(first.key);
+      }
+    }
+    for (const cell of this.cells.values()) {
+      if (cell.mystery.length) {
+        cell.el.classList.add("is-mystery");
+        cell.el.append(h("span", { class: "mnum" }, cell.mystery.map((m) => m + 1).join(",")));
+      }
+      board.append(cell.el);
+    }
+
+    // Barre du haut
+    this.stats = {
+      score: h("strong", {}, "0"),
+      combo: h("strong", {}, "×1"),
+      tokens: h("strong", {}, ""),
+      errors: h("strong", {}, "0"),
+    };
+    const top = h(
+      "header",
+      { class: "topbar" },
+      h("a", { href: "#/", class: "back", "aria-label": "Retour à l'accueil" }, "←"),
+      h("div", { class: "branch" }, h("span", { class: "muted" }, "branche "), `${theme?.branch ?? g.theme}/niveau-${g.level}`),
+      h(
+        "div",
+        { class: "stats" },
+        h("span", { class: "stat" }, h("span", { class: "muted" }, "score "), this.stats.score),
+        h("span", { class: "stat combo" }, h("span", { class: "muted" }, "combo "), this.stats.combo),
+        h("span", { class: "stat", title: "Jetons de debug" }, h("span", { class: "muted" }, "jetons "), this.stats.tokens),
+        h("span", { class: "stat" }, h("span", { class: "muted" }, "erreurs "), this.stats.errors),
+      ),
+    );
+
+    // Définition courante
+    this.clueBar = h("p", { class: "clue-text" });
+    const clueNav = h(
+      "div",
+      { class: "cluebar" },
+      h("button", { class: "icon", "aria-label": "Définition précédente", onclick: () => this.nextWord(-1) }, "‹"),
+      this.clueBar,
+      h("button", { class: "icon", "aria-label": "Définition suivante", onclick: () => this.nextWord(1) }, "›"),
+    );
+
+    // Mot mystère
+    this.slots = [...g.mystery.answer].map((_, i) => h("span", { class: "slot", "data-n": String(i + 1) }));
+    const guessInput = h("input", { type: "text", class: "guess", placeholder: "Ta proposition", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", "aria-label": "Proposition pour le merge final" });
+    const guessForm = h(
+      "form",
+      { class: "guess-form" },
+      guessInput,
+      h("button", { type: "submit", class: "btn primary" }, "Valider"),
+    );
+    guessForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      this.guessMystery(guessInput.value);
+      guessInput.value = "";
+    });
+    this.mysteryBox = h(
+      "section",
+      { class: "mystery" },
+      h("div", { class: "mystery-head" }, h("span", { class: "tag" }, "merge final"), h("span", { class: "mystery-clue", html: clueHtml(g.mystery.clue) })),
+      h("div", { class: "slots" }, ...this.slots),
+      guessForm,
+      h("p", { class: "hint muted" }, "Les cases dorées numérotées forment le mot. Trouve-le avant d'avoir fini la grille : plus elle est vide, plus le bonus est gros."),
+    );
+
+    // Outils
+    const tool = (label: string, cost: number, fn: () => void, hint: string) => {
+      const b = h("button", { class: "btn tool", title: hint, onclick: fn }, label, h("span", { class: "cost" }, `◆${cost}`));
+      this.tokenButtons.push(b);
+      b.dataset.cost = String(cost);
+      return b;
+    };
+    const tools = h(
+      "div",
+      { class: "tools" },
+      tool("Révéler la lettre", TOKEN_COST.letter, () => this.revealLetter(), "Affiche la bonne lettre dans la case sélectionnée"),
+      this.rules.check !== "letter" ? tool("Vérifier le mot", TOKEN_COST.check, () => this.checkCurrent(), "Montre les lettres justes et fausses du mot sélectionné") : null,
+      tool("Révéler le mot", TOKEN_COST.word, () => this.revealWord(), "Remplit le mot sélectionné (il ne rapporte aucun point)"),
+      this.rules.check === "merge" ? h("button", { class: "btn primary merge", onclick: () => this.merge() }, "git merge") : null,
+    );
+
+    // Clavier à l'écran (écrans tactiles)
+    const keyboard = h(
+      "div",
+      { class: "keyboard", "aria-hidden": "true" },
+      ...KEYBOARD.map((row) =>
+        h(
+          "div",
+          { class: "krow" },
+          ...[...row].map((ch) =>
+            h("button", { class: ch === "⌫" ? "key wide" : "key", tabindex: "-1", onclick: () => (ch === "⌫" ? this.backspace() : this.type(ch)) }, ch),
+          ),
+        ),
+      ),
+    );
+
+    // Définitions
+    const list = (dir: Dir, label: string) =>
+      h(
+        "div",
+        { class: "clue-list" },
+        h("h3", {}, label),
+        h(
+          "ol",
+          {},
+          ...this.words
+            .filter((w) => w.dir === dir)
+            .map((w) => {
+              const li = h("li", { onclick: () => this.selectWord(w.index) }, h("span", { class: "n" }, String(w.number)), h("span", { html: clueHtml(w.clue) }));
+              w.clueEl = li;
+              return li;
+            }),
+        ),
+      );
+
+    this.logList = h("ol", { class: "log" }, h("li", { class: "muted empty" }, "Aucun commit pour l'instant."));
+    this.toast = h("div", { class: "toast", role: "status", hidden: true, onclick: () => (this.toast.hidden = true) });
+    this.live = h("div", { class: "sr-only", "aria-live": "polite" });
+
+    this.root.append(
+      top,
+      h(
+        "div",
+        { class: "layout" },
+        h("section", { class: "board" }, clueNav, h("div", { class: "grid-wrap" }, board), h("div", { class: "dock" }, tools, this.toast), keyboard, this.mysteryBox),
+        h(
+          "aside",
+          { class: "side" },
+          h("p", { class: "rules muted" }, h("strong", {}, `${this.rules.name} · ${g.title}. `), this.rules.summary),
+          list("across", "Horizontal →"),
+          list("down", "Vertical ↓"),
+          h("div", { class: "log-wrap" }, h("h3", {}, "git log"), this.logList),
+        ),
+      ),
+      this.live,
+    );
+    this.refreshStats();
+  }
+
+  // ───────────────────────────── sélection et saisie
+
+  private clickCell(key: string) {
+    const cell = this.cells.get(key)!;
+    const cur = this.words[this.current.word];
+    if (this.current.cell === key && cell.words.length > 1) {
+      // Deuxième clic sur la même case : on change de sens
+      const other = cell.words.find((i) => i !== cur.index)!;
+      this.current.word = other;
+    } else if (!cell.words.includes(cur.index)) {
+      this.current.word = cell.words.find((i) => !this.words[i].solved) ?? cell.words[0];
+    }
+    this.current.cell = key;
+    this.paintSelection();
+  }
+
+  private selectWord(i: number, cellKey?: string) {
+    const w = this.words[i];
+    this.current.word = i;
+    this.current.cell = cellKey ?? w.cells.find((c) => !this.isLocked(c) && !this.cells.get(c)!.value) ?? w.cells.find((c) => !this.isLocked(c)) ?? w.cells[0];
+    this.paintSelection();
+  }
+
+  private nextWord(step: number) {
+    const n = this.words.length;
+    for (let s = 1; s <= n; s++) {
+      const i = (this.current.word + step * s + n * n) % n;
+      if (!this.words[i].solved) return this.selectWord(i);
+    }
+  }
+
+  private paintSelection() {
+    const w = this.words[this.current.word];
+    for (const cell of this.cells.values()) {
+      cell.el.classList.toggle("in-word", w.cells.includes(cell.key));
+      cell.el.classList.toggle("selected", cell.key === this.current.cell);
+    }
+    for (const word of this.words) word.clueEl?.classList.toggle("active", word.index === w.index);
+    this.clueBar.innerHTML = `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clueHtml(w.clue)}`;
+    w.clueEl?.scrollIntoView({ block: "nearest" });
+  }
+
+  private isLocked(key: string) {
+    const cell = this.cells.get(key)!;
+    return cell.revealed || cell.words.some((i) => this.words[i].solved);
+  }
+
+  private step(delta: number) {
+    const w = this.words[this.current.word];
+    const pos = w.cells.indexOf(this.current.cell);
+    const p = pos + delta;
+    if (p >= 0 && p < w.cells.length) this.current.cell = w.cells[p];
+    this.paintSelection();
+  }
+
+  private handleKey(e: KeyboardEvent) {
+    if (this.finished) return;
+    const t = e.target as HTMLElement;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const key = e.key;
+    if (key === "Backspace" || key === "Delete") {
+      e.preventDefault();
+      this.backspace();
+    } else if (key === "Tab") {
+      e.preventDefault();
+      this.nextWord(e.shiftKey ? -1 : 1);
+    } else if (key === " ") {
+      e.preventDefault();
+      this.clickCell(this.current.cell);
+    } else if (key.startsWith("Arrow")) {
+      e.preventDefault();
+      this.arrow(key);
+    } else if (key === "Enter" && this.rules.check === "merge") {
+      this.merge();
+    } else if (key.length === 1) {
+      const ch = normalize(key);
+      if (ch.length === 1) {
+        e.preventDefault();
+        this.type(ch);
+      }
+    }
+  }
+
+  private arrow(key: string) {
+    const cur = this.cells.get(this.current.cell)!;
+    const [dr, dc] = key === "ArrowUp" ? [-1, 0] : key === "ArrowDown" ? [1, 0] : key === "ArrowLeft" ? [0, -1] : [0, 1];
+    const dir: Dir = dr ? "down" : "across";
+    let r = cur.r + dr, c = cur.c + dc;
+    while (r >= 0 && c >= 0 && r < this.grid.height && c < this.grid.width) {
+      const next = this.cells.get(k(r, c));
+      if (next) {
+        const wi = next.words.find((i) => this.words[i].dir === dir) ?? next.words[0];
+        this.current = { word: wi, cell: next.key };
+        return this.paintSelection();
+      }
+      r += dr; c += dc;
+    }
+  }
+
+  private type(ch: string) {
+    if (this.finished) return;
+    if (this.words[this.current.word].solved) {
+      // Mot déjà validé : on accepte qu'on retape ses lettres, sinon on passe au mot suivant
+      if (this.cells.get(this.current.cell)!.value === ch) return this.step(1);
+      this.nextWord(1);
+    }
+    let key = this.current.cell;
+    if (this.isLocked(key)) {
+      // Case déjà validée : si on retape sa lettre, on avance ; sinon on écrit dans la prochaine case libre du mot
+      if (this.cells.get(key)!.value === ch) return this.step(1);
+      const w = this.words[this.current.word];
+      const free = w.cells.slice(w.cells.indexOf(key) + 1).find((c) => !this.isLocked(c));
+      if (!free) return;
+      key = this.current.cell = free;
+    }
+    const cell = this.cells.get(key)!;
+    cell.value = ch;
+    if (this.rules.check === "letter") {
+      if (ch === cell.answer) cell.state = "correct";
+      else {
+        cell.state = "wrong";
+        this.addError();
+      }
+    } else cell.state = "filled";
+    this.paintCell(cell);
+    const before = this.current.word;
+    this.afterChange(cell);
+    if (!this.finished && this.current.word === before) this.step(1);
+  }
+
+  private backspace() {
+    const key = this.current.cell;
+    const cell = this.cells.get(key)!;
+    if (!this.isLocked(key) && cell.value) this.clearCell(cell);
+    else {
+      this.step(-1);
+      const prev = this.cells.get(this.current.cell)!;
+      if (!this.isLocked(prev.key)) this.clearCell(prev);
+    }
+    this.paintMystery();
+  }
+
+  private clearCell(cell: Cell) {
+    cell.value = "";
+    cell.state = "empty";
+    for (const i of cell.words) this.words[i].conflict = false;
+    this.paintCell(cell);
+  }
+
+  private paintCell(cell: Cell) {
+    cell.letterEl.textContent = cell.value;
+    cell.el.classList.remove("filled", "correct", "wrong", "revealed");
+    if (cell.state !== "empty") cell.el.classList.add(cell.state);
+    cell.el.classList.toggle("locked", this.isLocked(cell.key));
+    cell.el.setAttribute("aria-label", cell.value ? `Lettre ${cell.value}` : "Case vide");
+  }
+
+  private afterChange(cell: Cell) {
+    this.paintMystery();
+    for (const i of cell.words) {
+      const w = this.words[i];
+      if (w.solved) continue;
+      const values = w.cells.map((c) => this.cells.get(c)!.value);
+      if (values.some((v) => !v)) continue;
+      const ok = values.join("") === w.answer;
+      if (this.rules.check === "letter" && ok) this.solve(w);
+      else if (this.rules.check === "word") {
+        if (ok) this.solve(w);
+        else if (!w.conflict) {
+          w.conflict = true;
+          this.addError(SCORE.wordError);
+          this.flash(w, `Conflit sur ${w.number}${w.dir === "across" ? "→" : "↓"} : ce mot n'est pas le bon.`);
+        }
+      }
+    }
+    if (this.rules.check === "merge" && [...this.cells.values()].every((c) => c.value)) {
+      this.say("Grille remplie : lance « git merge » pour vérifier.");
+    }
+  }
+
+  // ───────────────────────────── score, erreurs et résolution
+
+  private addError(penalty = 0) {
+    this.errors++;
+    this.streak = 0;
+    this.score -= penalty;
+    this.refreshStats();
+  }
+
+  private solve(w: WordState, mode: "normal" | "revealed" = "normal") {
+    w.solved = true;
+    const anyRevealed = w.cells.some((c) => this.cells.get(c)!.revealed);
+    let pts = 0;
+    if (mode === "revealed") {
+      this.streak = 0;
+    } else {
+      const base = SCORE.wordBase + SCORE.perLetter * w.answer.length;
+      if (anyRevealed) {
+        this.streak = 0;
+        pts = Math.round(base / 2);
+      } else {
+        this.streak++;
+        this.bestStreak = Math.max(this.bestStreak, this.streak);
+        pts = Math.round(base * this.multiplier());
+      }
+    }
+    this.score += pts;
+    for (const key of w.cells) {
+      const c = this.cells.get(key)!;
+      c.value = c.answer;
+      if (c.state !== "revealed") c.state = "correct";
+      this.paintCell(c);
+    }
+    w.clueEl?.classList.add("done");
+    this.commit(w, pts);
+    this.refreshStats();
+    this.paintMystery();
+
+    if (this.words.every((x) => x.solved)) {
+      if (!this.mysteryFound) {
+        this.mysteryFound = true;
+        this.score += SCORE.mysteryBase;
+        this.paintMystery();
+        this.say(`Grille terminée. Le merge final était ${this.grid.mystery.answer} : +${SCORE.mysteryBase}.`);
+      }
+      this.finish();
+    } else if (!this.finished && this.words[this.current.word].solved) {
+      // Validé en tapant au milieu du mot : on laisse finir la frappe, la touche suivante passera au mot suivant
+      const typingInside = mode === "normal" && this.current.word === w.index && this.current.cell !== w.cells[w.cells.length - 1];
+      if (!typingInside) this.nextWord(1);
+    }
+  }
+
+  private multiplier() {
+    return SCORE.combo[Math.min(this.streak, SCORE.combo.length - 1)];
+  }
+
+  private commit(w: WordState, pts: number) {
+    this.logList.querySelector(".empty")?.remove();
+    const theme = THEMES.find((t) => t.id === this.grid.theme)?.short.toLowerCase() ?? this.grid.theme;
+    const li = h(
+      "li",
+      {},
+      h(
+        "div",
+        { class: "commit" },
+        h("span", { class: "hash" }, fakeHash()),
+        h("span", {}, `feat(${theme}): ${w.answer}`),
+        h("span", { class: pts ? "pts" : "pts zero" }, pts ? `+${pts}` : "+0"),
+      ),
+      h("p", { class: "fact" }, w.fact),
+    );
+    this.logList.prepend(li);
+    const combo = this.streak >= 2 ? ` · combo ×${this.multiplier()}` : "";
+    this.showToast(`<strong>${w.answer}</strong> ${pts ? `+${pts}` : ""}${combo}<br><span class="muted">Le savais-tu ?</span> ${escapeHtml(w.fact)}`);
+    this.say(`${w.answer} trouvé.`);
+  }
+
+  private flash(w: WordState, msg: string) {
+    for (const key of w.cells) {
+      const el = this.cells.get(key)!.el;
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+    }
+    this.showToast(`<span class="danger">${msg}</span>`);
+    this.say(msg);
+  }
+
+  // ───────────────────────────── jetons de debug
+
+  private spend(cost: number): boolean {
+    if (this.finished) return false;
+    if (this.tokens < cost) {
+      this.showToast(`<span class="danger">Plus assez de jetons de debug.</span>`);
+      return false;
+    }
+    this.tokens -= cost;
+    this.refreshStats();
+    return true;
+  }
+
+  private revealLetter() {
+    const cell = this.cells.get(this.current.cell)!;
+    if (this.isLocked(cell.key)) return this.showToast("Cette case est déjà validée : sélectionne-en une autre.");
+    if (!this.spend(TOKEN_COST.letter)) return;
+    cell.value = cell.answer;
+    cell.revealed = true;
+    cell.state = "revealed";
+    this.paintCell(cell);
+    const before = this.current.word;
+    this.afterChange(cell);
+    if (!this.finished && this.current.word === before) this.step(1);
+  }
+
+  private checkCurrent() {
+    const w = this.words[this.current.word];
+    if (w.solved) return this.showToast("Ce mot est déjà validé.");
+    const filled = w.cells.map((c) => this.cells.get(c)!).filter((c) => c.value && !c.revealed);
+    if (!filled.length) return this.showToast("Remplis au moins une lettre avant de vérifier.");
+    if (!this.spend(TOKEN_COST.check)) return;
+    let wrong = 0;
+    for (const c of filled) {
+      c.state = c.value === c.answer ? "correct" : "wrong";
+      if (c.state === "wrong") wrong++;
+      this.paintCell(c);
+    }
+    this.showToast(wrong ? `<span class="danger">${wrong} lettre${wrong > 1 ? "s" : ""} en conflit.</span>` : "Aucune erreur dans ce que tu as tapé.");
+  }
+
+  private revealWord() {
+    const w = this.words[this.current.word];
+    if (w.solved) return this.showToast("Ce mot est déjà validé.");
+    if (!this.spend(TOKEN_COST.word)) return;
+    for (const key of w.cells) {
+      const c = this.cells.get(key)!;
+      if (c.value !== c.answer) {
+        c.value = c.answer;
+        c.revealed = true;
+        c.state = "revealed";
+      }
+    }
+    this.solve(w, "revealed");
+  }
+
+  // ───────────────────────────── niveau 3 : git merge
+
+  private merge() {
+    if (this.finished) return;
+    const candidates = this.words.filter((w) => !w.solved && w.cells.every((c) => this.cells.get(c)!.value));
+    if (!candidates.length) return this.showToast("Rien à merger : complète au moins un mot.");
+    const ok = candidates.filter((w) => w.cells.map((c) => this.cells.get(c)!.value).join("") === w.answer);
+    const bad = candidates.filter((w) => !ok.includes(w));
+    // Les conflits d'abord : ils cassent le combo avant que les bons mots ne comptent
+    for (const w of bad) {
+      this.addError(SCORE.mergeConflict);
+      for (const key of w.cells) {
+        const c = this.cells.get(key)!;
+        if (!this.isLocked(key)) c.state = "wrong";
+        this.paintCell(c);
+      }
+    }
+    for (const w of ok) if (!w.solved) this.solve(w);
+    if (bad.length && !this.finished) {
+      const list = bad.map((w) => `${w.number}${w.dir === "across" ? "→" : "↓"}`).join(", ");
+      this.flash(bad[0], `CONFLICT (content) : ${bad.length} mot${bad.length > 1 ? "s" : ""} en conflit (${list}). −${SCORE.mergeConflict} chacun.`);
+      for (const w of bad.slice(1)) for (const key of w.cells) this.cells.get(key)!.el.classList.add("shake");
+    }
+  }
+
+  // ───────────────────────────── merge final (mot mystère)
+
+  private paintMystery() {
+    const answer = this.grid.mystery.answer;
+    this.grid.mystery.cells.forEach(([r, c], i) => {
+      const cell = this.cells.get(k(r, c))!;
+      const v = this.mysteryFound ? answer[i] : cell.value;
+      this.slots[i].textContent = v;
+      this.slots[i].classList.toggle("on", !!v);
+    });
+    this.mysteryBox.classList.toggle("found", this.mysteryFound);
+  }
+
+  private guessMystery(raw: string) {
+    if (this.finished) return;
+    if (this.mysteryFound) return this.showToast("Merge final déjà trouvé : termine la grille !");
+    const guess = normalize(raw);
+    if (!guess) return;
+    if (guess === this.grid.mystery.answer) {
+      const total = this.cells.size;
+      const open = [...this.cells.values()].filter((c) => !this.isLocked(c.key)).length;
+      const bonus = SCORE.mysteryBase + Math.round(SCORE.mysteryEarlyMax * (open / total));
+      this.score += bonus;
+      this.mysteryFound = true;
+      this.mysteryEarly = true;
+      this.paintMystery();
+      this.refreshStats();
+      this.showToast(`<strong>Merge final : ${this.grid.mystery.answer}</strong> +${bonus}<br><span class="muted">Le savais-tu ?</span> ${escapeHtml(this.grid.mystery.fact)}`);
+      this.say(`Merge final trouvé, bonus ${bonus}.`);
+      this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
+    } else {
+      this.score -= SCORE.mysteryWrong;
+      this.refreshStats();
+      this.showToast(`<span class="danger">${guess} : merge refusé. −${SCORE.mysteryWrong}.</span>`);
+      this.mysteryBox.classList.remove("shake");
+      void this.mysteryBox.offsetWidth;
+      this.mysteryBox.classList.add("shake");
+    }
+  }
+
+  // ───────────────────────────── fin de partie
+
+  private finish() {
+    if (this.finished) return;
+    this.finished = true;
+    this.score += this.tokens * SCORE.tokenLeft;
+    this.score = Math.max(0, this.score);
+    this.refreshStats();
+    const stars = 1 + (this.errors <= 2 ? 1 : 0) + (this.mysteryEarly ? 1 : 0);
+    setTimeout(
+      () => this.onFinish({ score: this.score, stars, errors: this.errors, tokensLeft: this.tokens, mysteryEarly: this.mysteryEarly }),
+      900,
+    );
+  }
+
+  // ───────────────────────────── affichage
+
+  private refreshStats() {
+    this.stats.score.textContent = String(this.score);
+    this.stats.combo.textContent = `×${this.multiplier()}`;
+    this.stats.combo.parentElement!.classList.toggle("hot", this.streak >= 2);
+    this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(this.rules.tokens - this.tokens) || "—";
+    this.stats.errors.textContent = String(this.errors);
+    for (const b of this.tokenButtons) b.disabled = this.finished || Number(b.dataset.cost) > this.tokens;
+  }
+
+  private toastTimer = 0;
+  private showToast(html: string) {
+    this.toast.innerHTML = html;
+    this.toast.hidden = false;
+    clearTimeout(this.toastTimer);
+    this.toastTimer = window.setTimeout(() => (this.toast.hidden = true), 6000);
+  }
+
+  private say(msg: string) {
+    this.live.textContent = msg;
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "theme": "poo",
+  "level": 2,
+  "title": "Les piliers",
+  "seed": 22,
+  "mystery": {
+    "answer": "ENCAPSULATION",
+    "clue": "Cacher l'intérieur, n'exposer que ce qui est utile.",
+    "fact": "L'encapsulation permet de changer l'implémentation d'une classe sans casser le code qui l'utilise."
+  },
+  "words": [
+    { "answer": "POLYMORPHISME", "clue": "Un même appel, des comportements différents.", "fact": "Le mot vient du grec : « plusieurs formes »." },
+    { "answer": "SURCHARGE", "clue": "Même nom, signatures différentes, dans la même classe.", "fact": "Java et C# gèrent la surcharge. PHP et Python non : une seule méthode par nom." },
+    { "answer": "REDEFINITION", "clue": "La classe fille réécrit ce que sa mère faisait déjà.", "fact": "En anglais : override. Java propose l'annotation @Override pour que le compilateur vérifie." },
+    { "answer": "ABSTRAITE", "clue": "Classe qu'on ne peut pas instancier.", "fact": "Une classe abstraite peut contenir du code, contrairement à une interface classique." },
+    { "answer": "STATIQUE", "clue": "Appartient à la classe, pas à ses instances.", "fact": "Une méthode statique n'a pas accès à this : il n'y a pas d'objet courant." },
+    { "answer": "PRIVE", "clue": "Visible seulement depuis l'intérieur de la classe.", "fact": "En Python, rien n'est vraiment privé : le préfixe _ est une convention entre développeurs." },
+    { "answer": "PROTEGE", "clue": "Visible en famille : la classe et ses héritières.", "fact": "En Java, protected donne aussi accès à tout le package, ce qui surprend souvent." },
+    { "answer": "COMPOSITION", "clue": "Relation « a un » : la partie disparaît avec le tout.", "fact": "« Préférer la composition à l'héritage » est un conseil célèbre du livre du Gang of Four (1994)." },
+    { "answer": "AGREGATION", "clue": "Relation « a un » : la partie survit au tout.", "fact": "En UML, l'agrégation se dessine avec un losange vide, la composition avec un losange plein." },
+    { "answer": "ACCESSEUR", "clue": "Méthode qui lit un attribut privé.", "fact": "En anglais : getter. Son partenaire qui modifie la valeur est le mutateur, ou setter." }
+  ]
+}

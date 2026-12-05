@@ -1,0 +1,61 @@
+# Merge Conflict
+
+```
+<<<<<<< HEAD
+Des mots croisés pour développeurs.
+=======
+Résous les conflits, trouve le merge final.
+>>>>>>> feature/toi
+```
+
+**Jouer :** https://nouster.github.io/merge-conflict/
+
+## Le jeu
+
+Chaque thème (une « branche ») propose 3 grilles de difficulté croissante. Les cases dorées numérotées forment le **merge final**, un mot mystère à deviner. Le trouver tôt rapporte un gros bonus.
+
+| Niveau | Définitions | Vérification | Jetons |
+|---|---|---|---|
+| 1 | directes | à chaque lettre | 5 |
+| 2 | détournées | quand le mot est complet | 3 |
+| 3 | en code | seulement au `git merge` | 2 |
+
+**Points**
+- Mot trouvé : 50 + 10 par lettre, multiplié par le combo (jusqu'à ×3 en enchaînant les mots sans erreur).
+- Merge final : 300 + jusqu'à 700 de bonus selon la part de la grille encore vide. Mauvaise proposition : −100.
+- Jetons de debug ◆ : révéler une lettre (1), vérifier un mot (1, niveaux 2 et 3), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points.
+- Erreurs : niveau 2, −20 par mot faux ; niveau 3, −30 par mot en conflit au merge.
+- Étoiles : ★ grille finie · ★ 2 erreurs au plus · ★ merge final trouvé avant la fin de la grille.
+
+La progression (records, étoiles) reste dans le navigateur du joueur.
+
+## Ajouter une grille
+
+1. Crée `content/<thème>/niveau-<N>.json` en copiant un fichier existant : titre, mot mystère, mots avec définition et « Le savais-tu ? ». Réponses en majuscules sans accent.
+2. Lance `npm run grids` : le script place les mots, choisit les cases du mot mystère et écrit `src/grids/<thème>-<N>.json`. Si les mots ne s'emboîtent pas, change le `seed` ou ajoute un mot.
+3. Si c'est un nouveau thème, passe-le à `available: true` dans `src/config.ts`.
+4. Commite le contenu **et** la grille générée.
+
+Dans une définition, le texte entre `accents graves` s'affiche comme du code.
+
+## Développement
+
+```bash
+npm install
+npm run dev        # serveur local
+npm run grids      # régénère les grilles depuis content/
+npm run validate   # vérifie les grilles
+npm run build      # validation + typage + build dans dist/
+```
+
+Stack : Vite + TypeScript, sans framework. Site 100 % statique.
+
+## CI/CD
+
+`.github/workflows/deploy.yml`, à chaque push sur `main` :
+1. vérifie que les grilles commitées correspondent au contenu ;
+2. valide chaque grille (croisements, mots accidentels, grille d'un seul tenant, mot mystère) ;
+3. vérifie le typage et construit le site ;
+4. déploie sur GitHub Pages.
+
+Les pull requests passent par les trois premières étapes, sans déploiement.

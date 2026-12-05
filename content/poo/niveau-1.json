@@ -1,0 +1,23 @@
+{
+  "theme": "poo",
+  "level": 1,
+  "title": "Les fondations",
+  "seed": 11,
+  "mystery": {
+    "answer": "ABSTRACTION",
+    "clue": "Ne garder d'un objet que ce qui compte pour le programme.",
+    "fact": "L'abstraction est souvent citée comme le 4e pilier de la POO, avec l'encapsulation, l'héritage et le polymorphisme."
+  },
+  "words": [
+    { "answer": "CLASSE", "clue": "Le plan de fabrication des objets.", "fact": "Une classe ne prend presque pas de place en mémoire : ce sont ses instances qui en occupent." },
+    { "answer": "OBJET", "clue": "Ce qu'on obtient en fabriquant à partir d'une classe.", "fact": "Simula 67, en Norvège, est le premier langage à objets. Smalltalk a popularisé le terme dans les années 1970." },
+    { "answer": "METHODE", "clue": "Une fonction qui appartient à une classe.", "fact": "En Smalltalk, appeler une méthode se dit « envoyer un message » à un objet." },
+    { "answer": "ATTRIBUT", "clue": "Une donnée rangée dans un objet.", "fact": "On dit aussi propriété, champ ou variable d'instance selon le langage." },
+    { "answer": "INSTANCE", "clue": "Synonyme d'objet, vu depuis sa classe.", "fact": "Une même classe peut avoir des millions d'instances, chacune avec ses propres valeurs d'attributs." },
+    { "answer": "HERITAGE", "clue": "Une classe reprend tout ce qu'a une autre classe.", "fact": "Java n'autorise qu'une seule classe parente. C++ et Python permettent l'héritage multiple." },
+    { "answer": "CONSTRUCTEUR", "clue": "Méthode appelée automatiquement à la création d'un objet.", "fact": "En PHP, il s'appelle __construct ; en Python, __init__ ; en Java, il porte le nom de la classe." },
+    { "answer": "INTERFACE", "clue": "Un contrat : la liste des méthodes à fournir.", "fact": "Une classe Java peut implémenter plusieurs interfaces, c'est la façon de contourner l'absence d'héritage multiple." },
+    { "answer": "THIS", "clue": "Mot-clé qui désigne l'objet courant en Java, PHP ou JavaScript.", "fact": "En Python, l'objet courant s'appelle self, et c'est une simple convention de nommage." },
+    { "answer": "NEW", "clue": "Mot-clé qui crée une instance.", "fact": "Python et Kotlin n'ont pas de new : on appelle directement la classe, comme une fonction." }
+  ]
+}

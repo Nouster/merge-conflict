@@ -1,0 +1,49 @@
+export type Dir = "across" | "down";
+
+export interface Word {
+  number: number;
+  dir: Dir;
+  row: number;
+  col: number;
+  answer: string;
+  clue: string;
+  fact: string;
+}
+
+export interface Grid {
+  id: string;
+  theme: string;
+  level: number;
+  title: string;
+  width: number;
+  height: number;
+  mystery: { answer: string; clue: string; fact: string; cells: [number, number][] };
+  words: Word[];
+}
+
+/** Comment la grille est vérifiée : lettre par lettre, mot par mot, ou seulement au « git merge ». */
+export type CheckMode = "letter" | "word" | "merge";
+
+export interface LevelRules {
+  level: number;
+  name: string;
+  check: CheckMode;
+  tokens: number;
+  summary: string;
+}
+
+export interface Theme {
+  id: string;
+  name: string;
+  short: string;
+  branch: string;
+  available: boolean;
+}
+
+export interface Result {
+  score: number;
+  stars: number;
+  errors: number;
+  tokensLeft: number;
+  mysteryEarly: boolean;
+}

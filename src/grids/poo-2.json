@@ -1,0 +1,159 @@
+{
+  "id": "poo-2",
+  "theme": "poo",
+  "level": 2,
+  "title": "Les piliers",
+  "width": 14,
+  "height": 14,
+  "mystery": {
+    "answer": "ENCAPSULATION",
+    "clue": "Cacher l'intérieur, n'exposer que ce qui est utile.",
+    "fact": "L'encapsulation permet de changer l'implémentation d'une classe sans casser le code qui l'utilise.",
+    "cells": [
+      [
+        9,
+        12
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        11,
+        9
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "ABSTRAITE",
+      "clue": "Classe qu'on ne peut pas instancier.",
+      "fact": "Une classe abstraite peut contenir du code, contrairement à une interface classique."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "SURCHARGE",
+      "clue": "Même nom, signatures différentes, dans la même classe.",
+      "fact": "Java et C# gèrent la surcharge. PHP et Python non : une seule méthode par nom."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "COMPOSITION",
+      "clue": "Relation « a un » : la partie disparaît avec le tout.",
+      "fact": "« Préférer la composition à l'héritage » est un conseil célèbre du livre du Gang of Four (1994)."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "STATIQUE",
+      "clue": "Appartient à la classe, pas à ses instances.",
+      "fact": "Une méthode statique n'a pas accès à this : il n'y a pas d'objet courant."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "POLYMORPHISME",
+      "clue": "Un même appel, des comportements différents.",
+      "fact": "Le mot vient du grec : « plusieurs formes »."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "AGREGATION",
+      "clue": "Relation « a un » : la partie survit au tout.",
+      "fact": "En UML, l'agrégation se dessine avec un losange vide, la composition avec un losange plein."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 13,
+      "col": 1,
+      "answer": "ACCESSEUR",
+      "clue": "Méthode qui lit un attribut privé.",
+      "fact": "En anglais : getter. Son partenaire qui modifie la valeur est le mutateur, ou setter."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "REDEFINITION",
+      "clue": "La classe fille réécrit ce que sa mère faisait déjà.",
+      "fact": "En anglais : override. Java propose l'annotation @Override pour que le compilateur vérifie."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 3,
+      "col": 12,
+      "answer": "PROTEGE",
+      "clue": "Visible en famille : la classe et ses héritières.",
+      "fact": "En Java, protected donne aussi accès à tout le package, ce qui surprend souvent."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 9,
+      "col": 7,
+      "answer": "PRIVE",
+      "clue": "Visible seulement depuis l'intérieur de la classe.",
+      "fact": "En Python, rien n'est vraiment privé : le préfixe _ est une convention entre développeurs."
+    }
+  ]
+}

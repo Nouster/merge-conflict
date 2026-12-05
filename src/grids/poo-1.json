@@ -1,0 +1,151 @@
+{
+  "id": "poo-1",
+  "theme": "poo",
+  "level": 1,
+  "title": "Les fondations",
+  "width": 12,
+  "height": 11,
+  "mystery": {
+    "answer": "ABSTRACTION",
+    "clue": "Ne garder d'un objet que ce qui compte pour le programme.",
+    "fact": "L'abstraction est souvent citée comme le 4e pilier de la POO, avec l'encapsulation, l'héritage et le polymorphisme.",
+    "cells": [
+      [
+        0,
+        6
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "HERITAGE",
+      "clue": "Une classe reprend tout ce qu'a une autre classe.",
+      "fact": "Java n'autorise qu'une seule classe parente. C++ et Python permettent l'héritage multiple."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "CONSTRUCTEUR",
+      "clue": "Méthode appelée automatiquement à la création d'un objet.",
+      "fact": "En PHP, il s'appelle __construct ; en Python, __init__ ; en Java, il porte le nom de la classe."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "CLASSE",
+      "clue": "Le plan de fabrication des objets.",
+      "fact": "Une classe ne prend presque pas de place en mémoire : ce sont ses instances qui en occupent."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "NEW",
+      "clue": "Mot-clé qui crée une instance.",
+      "fact": "Python et Kotlin n'ont pas de new : on appelle directement la classe, comme une fonction."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "ATTRIBUT",
+      "clue": "Une donnée rangée dans un objet.",
+      "fact": "On dit aussi propriété, champ ou variable d'instance selon le langage."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "METHODE",
+      "clue": "Une fonction qui appartient à une classe.",
+      "fact": "En Smalltalk, appeler une méthode se dit « envoyer un message » à un objet."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 11,
+      "answer": "INTERFACE",
+      "clue": "Un contrat : la liste des méthodes à fournir.",
+      "fact": "Une classe Java peut implémenter plusieurs interfaces, c'est la façon de contourner l'absence d'héritage multiple."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "INSTANCE",
+      "clue": "Synonyme d'objet, vu depuis sa classe.",
+      "fact": "Une même classe peut avoir des millions d'instances, chacune avec ses propres valeurs d'attributs."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 1,
+      "answer": "OBJET",
+      "clue": "Ce qu'on obtient en fabriquant à partir d'une classe.",
+      "fact": "Simula 67, en Norvège, est le premier langage à objets. Smalltalk a popularisé le terme dans les années 1970."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 8,
+      "answer": "THIS",
+      "clue": "Mot-clé qui désigne l'objet courant en Java, PHP ou JavaScript.",
+      "fact": "En Python, l'objet courant s'appelle self, et c'est une simple convention de nommage."
+    }
+  ]
+}
