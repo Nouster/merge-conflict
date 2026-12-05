@@ -309,7 +309,7 @@ export class Game {
       tool("Révéler le mot", TOKEN_COST.word, () => this.revealWord(), "Remplit le mot sélectionné (il ne rapporte aucun point)"),
       (this.validateBtn =
         this.rules.check === "merge"
-          ? h("button", { class: "btn primary merge", onclick: () => this.validate(), title: "Vérifie tous les mots complets (Entrée)" }, "git merge")
+          ? h("button", { class: "btn primary merge", onclick: () => this.validate(), title: "Vérifie toute la grille d'un coup, une fois entièrement remplie (Entrée)" }, "git merge")
           : h("button", { class: "btn primary validate", onclick: () => this.validate(), title: "Commit le mot sélectionné : il est vérifié (Entrée)" }, "commit ⏎")),
     );
 
@@ -601,12 +601,20 @@ export class Game {
   /** Le bouton de validation s'allume quand le mot sélectionné est complet. */
   private refreshValidate() {
     if (!this.validateBtn) return;
+    const full = [...this.cells.values()].every((c) => c.value);
     const ready =
       this.rules.check === "merge"
-        ? this.words.some((w) => !w.solved && this.isFull(w))
+        ? full && this.words.some((w) => !w.solved)
         : !this.words[this.current.word].solved && this.isFull(this.words[this.current.word]);
+    const enter = this.root.querySelector(".key.enter");
     this.validateBtn.classList.toggle("ready", ready);
-    this.root.querySelector(".key.enter")?.classList.toggle("ready", ready);
+    enter?.classList.toggle("ready", ready);
+    // Niveau 3 : grisé tant que la grille n'est pas pleine (le bouton reste cliquable pour expliquer pourquoi)
+    const waiting = this.rules.check === "merge" && !full;
+    for (const b of [this.validateBtn, enter]) {
+      b?.classList.toggle("waiting", waiting);
+      b?.setAttribute("aria-disabled", String(waiting));
+    }
   }
 
   /** Validation explicite (bouton ou Entrée) : c'est le seul moment où une erreur peut être comptée. */
@@ -812,8 +820,11 @@ export class Game {
 
   private merge() {
     if (this.finished) return;
-    const candidates = this.words.filter((w) => !w.solved && w.cells.every((c) => this.cells.get(c)!.value));
-    if (!candidates.length) return this.showToast("Rien à merger : complète au moins un mot.");
+    // Un vrai merge : il ne part qu'avec une grille entièrement remplie, et vérifie tout d'un coup
+    const empty = [...this.cells.values()].filter((c) => !c.value).length;
+    if (empty) return this.showToast(`Pas encore de merge : il reste ${empty} case${empty > 1 ? "s" : ""} vide${empty > 1 ? "s" : ""}. Remplis toute la grille, puis lance « git merge ».`);
+    const candidates = this.words.filter((w) => !w.solved);
+    if (!candidates.length) return;
     const ok = candidates.filter((w) => w.cells.map((c) => this.cells.get(c)!.value).join("") === w.answer);
     const bad = candidates.filter((w) => !ok.includes(w));
     // Les conflits d'abord : ils cassent le combo avant que les bons mots ne comptent

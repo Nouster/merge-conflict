@@ -197,6 +197,7 @@ h2::before { content: "## "; color: var(--line); }
 .key.erase { max-width: 4.6rem; flex: 1.9; background: #bd561d; color: #fff; font-size: 1.35rem; margin-right: 0.35rem; }
 .key.erase:active { background: #9b4215; }
 .key.enter { max-width: 5.5rem; flex: 2.2; margin-left: 0.35rem; background: #238636; font-family: var(--sans); font-size: 0.85rem; }
+.btn.merge.waiting, .key.enter.waiting { opacity: 0.45; box-shadow: none; }
 .key.enter.ready, .btn.ready { box-shadow: 0 0 0 3px rgba(46, 160, 67, 0.45); }
 .btn.validate.ready { animation: ready 1s ease-in-out infinite alternate; }
 @keyframes ready { to { box-shadow: 0 0 0 6px rgba(46, 160, 67, 0.15); } }
