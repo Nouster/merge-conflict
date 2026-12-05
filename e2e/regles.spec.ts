@@ -107,15 +107,43 @@ test.describe("#3 Validation par bouton", () => {
     await expect(page.locator(".cell.wrong")).toHaveCount(0);
   });
 
-  test("niveau 3 : Entrée lance le git merge et pénalise les conflits", async ({ page }) => {
+  test("niveau 3 : pas de merge tant que la grille n'est pas pleine", async ({ page }) => {
     const g = loadGrid("poo", 3);
-    const [ok, bad] = ordered(g);
+    const [first] = ordered(g);
     await open(page, g);
-    await typeWord(page, g, ok);
-    await typeWord(page, g, bad, "X".repeat(bad.answer.length));
-    expect(await stat(page, "erreurs")).toBe(0);
+    const btn = page.getByRole("button", { name: "git merge" });
+    await expect(btn).toHaveAttribute("aria-disabled", "true");
+    await typeWord(page, g, first);
     await page.keyboard.press("Enter");
+    await expect(page.locator(".toast")).toContainText("case");
+    await expect(page.locator(".toast")).toContainText("vide");
+    expect(await stat(page, "erreurs")).toBe(0);
+    await expect(page.locator(".clue-list li.done")).toHaveCount(0); // même le mot juste n'est pas validé
+    await expect(page.locator(".log .commit")).toHaveCount(0);
+  });
+
+  test("niveau 3 : grille pleine → un merge, conflits pénalisés, correction et 2e merge", async ({ page }) => {
+    const g = loadGrid("poo", 3);
+    const words = ordered(g);
+    // Un mot faux : on change la lettre d'une case qui n'appartient qu'à lui
+    const key = (r: number, c: number) => `${r},${c}`;
+    const cellsOf = (w: (typeof words)[0]) => [...w.answer].map((_, i) => (w.dir === "across" ? [w.row, w.col + i] : [w.row + i, w.col]) as [number, number]);
+    const count = new Map<string, number>();
+    for (const w of words) for (const c of cellsOf(w)) count.set(key(...c), (count.get(key(...c)) ?? 0) + 1);
+    const bad = words.find((w) => cellsOf(w).some((c) => count.get(key(...c)) === 1))!;
+    const i = cellsOf(bad).findIndex((c) => count.get(key(...c)) === 1);
+    await open(page, g);
+    for (const w of words) await typeWord(page, g, w, w === bad ? bad.answer.slice(0, i) + (bad.answer[i] === "Z" ? "Y" : "Z") + bad.answer.slice(i + 1) : w.answer);
+    const btn = page.getByRole("button", { name: "git merge" });
+    await expect(btn).toHaveAttribute("aria-disabled", "false");
+    await btn.click();
     expect(await stat(page, "erreurs")).toBe(1);
-    await expect(page.locator(".clue-list li").first()).toHaveClass(/done/);
+    await expect(page.locator(".clue-list li.done")).toHaveCount(words.length - 1);
+    await expect(page.locator(".toast")).toContainText("CONFLICT");
+    // correction puis 2e merge
+    await typeWord(page, g, bad);
+    await btn.click();
+    await expect(page.locator(".clue-list li.done")).toHaveCount(words.length);
+    expect(await stat(page, "erreurs")).toBe(1);
   });
 });
