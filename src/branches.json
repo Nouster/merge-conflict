@@ -39,6 +39,6 @@
     "name": "DevOps & CI/CD",
     "short": "DevOps",
     "branch": "feature/devops",
-    "available": false
+    "available": true
   }
 ]
