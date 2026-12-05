@@ -66,3 +66,10 @@ test("fiche notion en plein écran sur mobile, croix accessible", async ({ page 
   await close.click();
   await expect(page.locator(".fiche-overlay")).toHaveCount(0);
 });
+
+test("page Notions lisible sur téléphone", async ({ page }) => {
+  await page.goto("./#/notions");
+  await expect(page.locator(".notion.locked").first()).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});

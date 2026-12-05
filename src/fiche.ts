@@ -8,6 +8,12 @@ let current: { overlay: HTMLElement; opener: Element | null; close: () => void }
 export const ficheExists = (theme: string, mot: string) => Boolean(fiches[theme]?.[mot]);
 export const isFicheOpen = () => current !== null;
 
+/** Toutes les fiches d'un thème (mot, titre, niveau), dans l'ordre des niveaux puis des titres. */
+export const fichesOf = (theme: string) =>
+  Object.values(fiches[theme] ?? {})
+    .map(({ mot, titre, niveau }) => ({ mot, titre, niveau }))
+    .sort((a, b) => a.niveau - b.niveau || a.titre.localeCompare(b.titre, "fr"));
+
 /** Ouvre la fiche si elle existe et si la notion est débloquée. Renvoie false sinon. */
 export function openFiche(theme: string, mot: string): boolean {
   const data = fiches[theme]?.[mot];

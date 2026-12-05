@@ -441,3 +441,16 @@ dialog.end .stars { font-size: 1.8rem; }
   .fiche-body { padding: 8px 16px 24px; }
   .fiche-body h2 { font-size: 1.5rem; }
 }
+
+/* ───────── Page Notions */
+.homenav { margin: 1rem 0 0; }
+.homenav .btn small { margin-left: .3rem; }
+.notions .back { color: var(--muted); text-decoration: none; }
+.notions h1 { font: 800 2.2rem var(--mono); margin: .2rem 0; }
+.notions-empty { border: 1px dashed var(--line); border-radius: 12px; padding: 16px 18px; margin: 1rem 0; }
+.notion-theme h2 small { font: 400 .95rem var(--sans); }
+.notion-level h3 { font: 700 1rem var(--mono); color: var(--gold); margin: 1.2rem 0 .5rem; }
+.notion-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.notion { display: flex; align-items: center; width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); font: 600 15px var(--sans); text-align: left; cursor: pointer; }
+button.notion:hover, button.notion:focus-visible { border-color: var(--gold); }
+.notion.locked { color: var(--muted); border-style: dashed; background: none; cursor: default; font-weight: 400; }
