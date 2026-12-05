@@ -49,6 +49,15 @@ export async function guessMystery(page: Page, answer: string) {
   await page.locator(".guess-form button").click();
 }
 
+/** Score affiché une fois son animation terminée (il défile jusqu'à sa vraie valeur). */
+export async function score(page: Page) {
+  const el = page.locator(".stats .stat strong").first();
+  await expect
+    .poll(async () => (await el.innerText()) === (await el.getAttribute("data-target")), { timeout: 8000 })
+    .toBe(true);
+  return Number(await el.innerText());
+}
+
 export const stat = async (page: Page, name: "score" | "erreurs") => {
   const text = await page.locator(".stats").innerText();
   const m = text.match(new RegExp(`${name}\\s+(-?\\d+)`));

@@ -18,8 +18,19 @@ function route() {
   window.scrollTo(0, 0);
 }
 
-function stars(n: number, max = 3) {
-  return h("span", { class: "stars", "aria-label": `${n} étoile${n > 1 ? "s" : ""} sur ${max}` }, "★".repeat(n) + "☆".repeat(max - n));
+function stars(n: number, max = 3, animateFrom = -1) {
+  const label = `${n} étoile${n > 1 ? "s" : ""} sur ${max}`;
+  if (animateFrom < 0) return h("span", { class: "stars", "aria-label": label }, "★".repeat(n) + "☆".repeat(max - n));
+  // Fin de partie : les étoiles apparaissent une à une
+  return h(
+    "span",
+    { class: "stars", "aria-label": label },
+    ...Array.from({ length: max }, (_, i) => {
+      const s = h("span", { class: "star" }, i < n ? "★" : "☆");
+      s.style.animationDelay = `${animateFrom + i * 300}ms`;
+      return s;
+    }),
+  );
 }
 
 function home() {
@@ -107,27 +118,52 @@ function play(grid: Grid) {
   game.mount(app);
 }
 
+/** Fin de partie façon terminal : git merge, tapé ligne par ligne. */
+function terminal(grid: Grid) {
+  const branch = THEMES.find((t) => t.id === grid.theme)?.branch ?? grid.theme;
+  const n = grid.words.length;
+  const lines: [string, string][] = [
+    ["prompt", `$ git merge ${branch}/niveau-${grid.level}`],
+    ["", `Auto-merging grille-${grid.theme}.txt`],
+    ["", `${n} conflits résolus, 0 restant`],
+    ["", "Merge made by the 'mots-croisés' strategy."],
+  ];
+  return h(
+    "div",
+    { class: "term" },
+    ...lines.map(([cls, text], i) => {
+      const l = h("div", { class: `tl ${cls}` }, text);
+      l.style.animationDelay = `${150 + i * 300}ms`;
+      return l;
+    }),
+    (() => {
+      const l = h("p", { class: "tl merged" }, "✓ Branch merged");
+      l.style.animationDelay = "1450ms";
+      return l;
+    })(),
+  );
+}
+
 function end(grid: Grid, r: Result) {
   const { newBest } = saveResult(grid.id, r);
   const next = gridFor(grid.theme, grid.level + 1);
   const dialog = h(
     "dialog",
     { class: "end" },
-    h("p", { class: "merged" }, "✓ Branch merged"),
-    h("h2", {}, `${grid.title}`),
-    h("p", { class: "big" }, String(r.score), h("small", {}, " points")),
-    stars(r.stars),
-    newBest ? h("p", { class: "best" }, "Nouveau record !") : null,
+    terminal(grid),
+    h("div", { class: "after" }, h("h2", {}, `${grid.title}`), h("p", { class: "big" }, String(r.score), h("small", {}, " points"))),
+    stars(r.stars, 3, 2000),
+    newBest ? h("p", { class: "best after" }, "Nouveau record !") : null,
     h(
       "ul",
-      { class: "recap muted" },
+      { class: "recap muted after" },
       h("li", {}, `Merge final : ${grid.mystery.answer}${r.mysteryEarly ? " (trouvé avant la fin ✓)" : ""}`),
       h("li", {}, `Erreurs : ${r.errors}`),
       h("li", {}, `Jetons gardés : ${r.tokensLeft} (+${r.tokensLeft * SCORE.tokenLeft})`),
     ),
     h(
       "details",
-      { class: "facts" },
+      { class: "facts after" },
       h("summary", {}, `Relire les anecdotes (${grid.words.length + 1})`),
       h(
         "dl",
@@ -139,7 +175,7 @@ function end(grid: Grid, r: Result) {
     ),
     h(
       "div",
-      { class: "actions" },
+      { class: "actions after" },
       next ? h("a", { class: "btn primary", href: `#/${next.theme}/${next.level}` }, `Niveau ${next.level} →`) : null,
       h("button", { class: "btn", onclick: () => { dialog.close(); route(); } }, "Rejouer"),
       h("a", { class: "btn", href: "#/" }, "Accueil"),
