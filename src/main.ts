@@ -144,7 +144,7 @@ function notions() {
         ? h(
             "div",
             { class: "notions-empty" },
-            h("p", {}, "Aucune notion débloquée pour l'instant. Chaque mot trouvé dans une grille débloque sa fiche : définition, analogie, exemple en Java et pièges à éviter."),
+            h("p", {}, "Aucune notion débloquée pour l'instant. Chaque mot trouvé dans une grille débloque sa fiche : définition, analogie, exemple concret (Java, SQL, shell…) et pièges à éviter."),
             first ? h("a", { class: "btn primary", href: `#/${first.theme}/${first.level}` }, "Jouer la première grille →") : null,
           )
         : null,
