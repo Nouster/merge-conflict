@@ -107,7 +107,7 @@ function home() {
       h("li", {}, h("strong", {}, "Commit : "), "tape tes lettres librement, puis fais un « commit » du mot (bouton ou Entrée) : c'est là qu'il est vérifié. Une faute de frappe corrigée avant le commit ne compte pas. Au niveau 3, pas de commit : c'est le « git merge » qui vérifie toute la grille."),
       h("li", {}, h("strong", {}, "Combo : "), "enchaîne les mots validés sans erreur, jusqu'à ×3."),
       h("li", {}, h("strong", {}, "Merge final : "), `à toi de le reconstituer avec les cases dorées : il n'est jamais révélé. ${SCORE.mysteryBase} points, plus jusqu'à ${SCORE.mysteryEarlyMax} de bonus si tu le trouves tôt. Une mauvaise proposition coûte ${SCORE.mysteryWrong}. La grille n'est terminée qu'une fois le merge final trouvé.`),
-      h("li", {}, h("strong", {}, "Jetons de debug ◆ : "), `révéler une lettre (${TOKEN_COST.letter}), vérifier un mot (${TOKEN_COST.check}), révéler un mot (${TOKEN_COST.word}). Chaque jeton gardé vaut ${SCORE.tokenLeft} points à la fin.`),
+      h("li", {}, h("strong", {}, "Jetons de debug ◆ : "), `révéler une lettre (${TOKEN_COST.letter}), linter un mot, aux niveaux 2 et 3 (${TOKEN_COST.check}), révéler un mot (${TOKEN_COST.word}). Chaque jeton gardé vaut ${SCORE.tokenLeft} points à la fin.`),
       h("li", {}, h("strong", {}, "Étoiles : "), "★ grille finie · ★ 2 erreurs au plus · ★ merge final trouvé avant la fin de la grille."),
     ),
     h("p", { class: "muted small" }, "Au clavier : Entrée pour faire le commit du mot (ou le merge au niveau 3), flèches pour se déplacer, Tab pour changer de mot, Espace pour changer de sens."),
