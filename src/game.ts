@@ -27,12 +27,12 @@ interface WordState {
   fact: string;
   cells: string[];
   solved: boolean;
-  conflict: boolean; // niveau 2 : déjà pénalisé, on ne repénalise pas pendant la correction
+  lastAttempt: string; // dernière proposition refusée : la revalider telle quelle ne compte pas une 2e erreur
   clueEl?: HTMLElement;
 }
 
 const k = (r: number, c: number) => `${r},${c}`;
-const KEYBOARD = ["AZERTYUIOP", "QSDFGHJKLM", "WXCVBN⌫"];
+const KEYBOARD = ["AZERTYUIOP", "QSDFGHJKLM", "WXCVBN⌫⏎"];
 
 export class Game {
   private rules: LevelRules;
@@ -59,6 +59,7 @@ export class Game {
   private toast!: HTMLElement;
   private live!: HTMLElement;
   private tokenButtons: HTMLButtonElement[] = [];
+  private validateBtn!: HTMLButtonElement;
   private onKey = (e: KeyboardEvent) => this.handleKey(e);
 
   constructor(
@@ -89,7 +90,7 @@ export class Game {
 
     // Cases
     g.words.forEach((w, i) => {
-      const ws: WordState = { index: i, number: w.number, dir: w.dir, answer: w.answer, clue: w.clue, fact: w.fact, cells: [], solved: false, conflict: false };
+      const ws: WordState = { index: i, number: w.number, dir: w.dir, answer: w.answer, clue: w.clue, fact: w.fact, cells: [], solved: false, lastAttempt: "" };
       for (let j = 0; j < w.answer.length; j++) {
         const r = w.row + (w.dir === "down" ? j : 0);
         const c = w.col + (w.dir === "across" ? j : 0);
@@ -196,9 +197,12 @@ export class Game {
       "div",
       { class: "tools" },
       tool("Révéler la lettre", TOKEN_COST.letter, () => this.revealLetter(), "Affiche la bonne lettre dans la case sélectionnée"),
-      this.rules.check !== "letter" ? tool("Vérifier le mot", TOKEN_COST.check, () => this.checkCurrent(), "Montre les lettres justes et fausses du mot sélectionné") : null,
+      tool("Vérifier le mot", TOKEN_COST.check, () => this.checkCurrent(), "Montre les lettres justes et fausses du mot sélectionné, sans compter d'erreur"),
       tool("Révéler le mot", TOKEN_COST.word, () => this.revealWord(), "Remplit le mot sélectionné (il ne rapporte aucun point)"),
-      this.rules.check === "merge" ? h("button", { class: "btn primary merge", onclick: () => this.merge() }, "git merge") : null,
+      (this.validateBtn =
+        this.rules.check === "merge"
+          ? h("button", { class: "btn primary merge", onclick: () => this.validate(), title: "Vérifie tous les mots complets (Entrée)" }, "git merge")
+          : h("button", { class: "btn primary validate", onclick: () => this.validate(), title: "Valide le mot sélectionné (Entrée)" }, "Valider le mot ⏎")),
     );
 
     // Clavier à l'écran (écrans tactiles)
@@ -210,7 +214,9 @@ export class Game {
           "div",
           { class: "krow" },
           ...[...row].map((ch) =>
-            h("button", { class: ch === "⌫" ? "key wide" : "key", tabindex: "-1", onclick: () => (ch === "⌫" ? this.backspace() : this.type(ch)) }, ch),
+            ch === "⏎"
+              ? h("button", { class: "key enter", tabindex: "-1", onclick: () => this.validate() }, this.rules.check === "merge" ? "merge" : "Valider")
+              : h("button", { class: ch === "⌫" ? "key wide" : "key", tabindex: "-1", onclick: () => (ch === "⌫" ? this.backspace() : this.type(ch)) }, ch),
           ),
         ),
       ),
@@ -298,6 +304,7 @@ export class Game {
     }
     for (const word of this.words) word.clueEl?.classList.toggle("active", word.index === w.index);
     this.clueBar.innerHTML = `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clueHtml(w.clue)}`;
+    this.refreshValidate();
     // On fait défiler la liste des définitions seulement quand elle a sa propre barre de défilement (écran large),
     // jamais la page entière : sur mobile la grille doit rester visible.
     const side = w.clueEl?.closest<HTMLElement>(".side");
@@ -339,8 +346,9 @@ export class Game {
     } else if (key.startsWith("Arrow")) {
       e.preventDefault();
       this.arrow(key);
-    } else if (key === "Enter" && this.rules.check === "merge") {
-      this.merge();
+    } else if (key === "Enter") {
+      e.preventDefault();
+      this.validate();
     } else if (key.length === 1) {
       const ch = normalize(key);
       if (ch.length === 1) {
@@ -383,14 +391,9 @@ export class Game {
       key = this.current.cell = free;
     }
     const cell = this.cells.get(key)!;
+    // Aucune vérification à la frappe : une faute se corrige librement, seule la validation compte
     cell.value = ch;
-    if (this.rules.check === "letter") {
-      if (ch === cell.answer) cell.state = "correct";
-      else {
-        cell.state = "wrong";
-        this.addError();
-      }
-    } else cell.state = "filled";
+    cell.state = "filled";
     this.paintCell(cell);
     const before = this.current.word;
     this.afterChange(cell);
@@ -407,12 +410,12 @@ export class Game {
       if (!this.isLocked(prev.key)) this.clearCell(prev);
     }
     this.paintMystery();
+    this.refreshValidate();
   }
 
   private clearCell(cell: Cell) {
     cell.value = "";
     cell.state = "empty";
-    for (const i of cell.words) this.words[i].conflict = false;
     this.paintCell(cell);
   }
 
@@ -424,26 +427,58 @@ export class Game {
     cell.el.setAttribute("aria-label", cell.value ? `Lettre ${cell.value}` : "Case vide");
   }
 
-  private afterChange(cell: Cell) {
+  private afterChange(_cell: Cell) {
     this.paintMystery();
-    for (const i of cell.words) {
-      const w = this.words[i];
-      if (w.solved) continue;
-      const values = w.cells.map((c) => this.cells.get(c)!.value);
-      if (values.some((v) => !v)) continue;
-      const ok = values.join("") === w.answer;
-      if (this.rules.check === "letter" && ok) this.solve(w);
-      else if (this.rules.check === "word") {
-        if (ok) this.solve(w);
-        else if (!w.conflict) {
-          w.conflict = true;
-          this.addError(SCORE.wordError);
-          this.flash(w, `Conflit sur ${w.number}${w.dir === "across" ? "→" : "↓"} : ce mot n'est pas le bon.`);
-        }
-      }
-    }
+    this.refreshValidate();
     if (this.rules.check === "merge" && [...this.cells.values()].every((c) => c.value)) {
       this.say("Grille remplie : lance « git merge » pour vérifier.");
+    }
+  }
+
+  private isFull(w: WordState) {
+    return w.cells.every((c) => this.cells.get(c)!.value);
+  }
+
+  /** Le bouton de validation s'allume quand le mot sélectionné est complet. */
+  private refreshValidate() {
+    if (!this.validateBtn) return;
+    const ready =
+      this.rules.check === "merge"
+        ? this.words.some((w) => !w.solved && this.isFull(w))
+        : !this.words[this.current.word].solved && this.isFull(this.words[this.current.word]);
+    this.validateBtn.classList.toggle("ready", ready);
+    this.root.querySelector(".key.enter")?.classList.toggle("ready", ready);
+  }
+
+  /** Validation explicite (bouton ou Entrée) : c'est le seul moment où une erreur peut être comptée. */
+  private validate() {
+    if (this.finished) return;
+    if (this.rules.check === "merge") return this.merge();
+    const w = this.words[this.current.word];
+    if (w.solved) return this.showToast("Ce mot est déjà validé.");
+    const cells = w.cells.map((c) => this.cells.get(c)!);
+    const missing = cells.filter((c) => !c.value).length;
+    if (missing) return this.showToast(`Complète le mot avant de valider (${missing} lettre${missing > 1 ? "s" : ""} manquante${missing > 1 ? "s" : ""}).`);
+    const attempt = cells.map((c) => c.value).join("");
+    if (attempt === w.answer) return this.solve(w);
+    if (attempt === w.lastAttempt) return this.showToast("Tu as déjà proposé ce mot : modifie-le avant de revalider.");
+    w.lastAttempt = attempt;
+    const label = `${w.number}${w.dir === "across" ? "→" : "↓"}`;
+    if (this.rules.check === "letter") {
+      // Niveau 1 : on montre les lettres fausses
+      let wrong = 0;
+      for (const c of cells) {
+        if (this.isLocked(c.key)) continue;
+        c.state = c.value === c.answer ? "correct" : "wrong";
+        if (c.state === "wrong") wrong++;
+        this.paintCell(c);
+      }
+      this.addError();
+      this.flash(w, `Conflit sur ${label} : ${wrong} lettre${wrong > 1 ? "s" : ""} en rouge à corriger.`);
+    } else {
+      // Niveau 2 : on dit seulement que le mot est faux
+      this.addError(SCORE.wordError);
+      this.flash(w, `Conflit sur ${label} : ce mot n'est pas le bon. −${SCORE.wordError}.`);
     }
   }
 
@@ -494,9 +529,7 @@ export class Game {
       }
       this.finish();
     } else if (!this.finished && this.words[this.current.word].solved) {
-      // Validé en tapant au milieu du mot : on laisse finir la frappe, la touche suivante passera au mot suivant
-      const typingInside = mode === "normal" && this.current.word === w.index && this.current.cell !== w.cells[w.cells.length - 1];
-      if (!typingInside) this.nextWord(1);
+      this.nextWord(1);
     }
   }
 
