@@ -1,0 +1,63 @@
+{
+  "theme": "git",
+  "level": 1,
+  "title": "Premiers commits",
+  "seed": 11,
+  "mystery": {
+    "answer": "SNAPSHOT",
+    "clue": "Ce que Git enregistre à chaque commit : un instantané complet des fichiers, pas une liste de différences.",
+    "fact": "Pour économiser la place, un fichier qui n'a pas changé n'est pas recopié : le nouveau snapshot pointe vers l'ancienne version."
+  },
+  "words": [
+    {
+      "answer": "COMMIT",
+      "clue": "Enregistrement d'un état du projet, avec un message et un auteur.",
+      "fact": "Chaque commit est identifié par une empreinte de 40 caractères hexadécimaux, calculée à partir de son contenu."
+    },
+    {
+      "answer": "BRANCHE",
+      "clue": "Ligne de développement parallèle, qui ne coûte presque rien à créer.",
+      "fact": "Dans Git, une branche n'est qu'un petit fichier qui contient l'identifiant d'un commit."
+    },
+    {
+      "answer": "DEPOT",
+      "clue": "Dossier suivi par Git, avec tout son historique (repository).",
+      "fact": "L'historique complet est dans le dossier caché .git : le supprimer, c'est perdre tout l'historique local."
+    },
+    {
+      "answer": "CLONE",
+      "clue": "Copier un dépôt distant sur sa machine, historique compris.",
+      "fact": "Avec --depth 1, on ne récupère que le dernier commit : pratique en CI pour aller plus vite."
+    },
+    {
+      "answer": "PUSH",
+      "clue": "Envoyer ses commits vers le dépôt distant.",
+      "fact": "Git refuse un push si le dépôt distant a des commits que vous n'avez pas : il faut d'abord les récupérer."
+    },
+    {
+      "answer": "PULL",
+      "clue": "Récupérer les commits distants et les intégrer à sa branche.",
+      "fact": "Cette commande enchaîne deux opérations : fetch, puis merge (ou rebase selon la configuration)."
+    },
+    {
+      "answer": "ADD",
+      "clue": "Placer une modification dans l'index, prête pour le prochain commit.",
+      "fact": "L'index (staging area) permet de faire un commit avec seulement une partie des modifications en cours."
+    },
+    {
+      "answer": "DIFF",
+      "clue": "Afficher les différences entre deux versions.",
+      "fact": "La commande Unix diff existe depuis 1974 ; Git a repris son format de sortie."
+    },
+    {
+      "answer": "LOG",
+      "clue": "Afficher l'historique des commits.",
+      "fact": "Avec --oneline --graph --all, on voit toutes les branches dessinées en ASCII dans le terminal."
+    },
+    {
+      "answer": "STATUS",
+      "clue": "Commande qui montre les fichiers modifiés, indexés ou non suivis.",
+      "fact": "C'est la commande Git la plus tapée : un réflexe avant chaque add et chaque commit."
+    }
+  ]
+}
