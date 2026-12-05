@@ -3,7 +3,17 @@ import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import YAML from "yaml";
 
+/** Sections d'une fiche, dans l'ordre. La 3e montre la notion en action : « En Java », ou « En pratique » (SQL, shell, YAML…). */
+export const PRACTICE = ["En Java", "En pratique"];
 export const SECTIONS = ["Définition", "Analogie", "En Java", "Pièges courants", "À retenir"];
+export const LANGS = ["java", "sql", "bash", "yaml", "dockerfile"];
+/** Les sections de la fiche dans l'ordre attendu (avec sa propre section pratique). */
+export const sectionsOf = (order = []) => SECTIONS.map((s) => (s === "En Java" && order.includes("En pratique") ? "En pratique" : s));
+/** Les blocs de code d'une fiche : [{ lang, code }]. */
+export function codeBlocks(sections) {
+  const body = PRACTICE.map((s) => sections.get(s) ?? "").join("\n");
+  return [...body.matchAll(/```(\w+)\n([\s\S]+?)\n```/g)].map((m) => ({ lang: m[1], code: m[2] }));
+}
 
 /** Sépare l'en-tête YAML et les sections « ## Titre » d'une fiche. */
 export function parseFiche(text) {
@@ -73,10 +83,13 @@ export function validateFiche(fiche, { file, words }) {
       if (!d?.titre) errors.push("docs : chaque lien a un titre");
       if (typeof d?.url !== "string" || !/^https:\/\/\S+$/.test(d.url)) errors.push(`docs : lien invalide (https:// attendu) : ${d?.url}`);
     }
-  if (JSON.stringify(order) !== JSON.stringify(SECTIONS)) errors.push(`sections attendues, dans l'ordre : ${SECTIONS.join(", ")} (trouvé : ${order.join(", ") || "aucune"})`);
-  for (const s of SECTIONS) if (sections.has(s) && !sections.get(s).trim()) errors.push(`section « ${s} » vide`);
-  const java = sections.get("En Java") ?? "";
-  if (!/```java\n[\s\S]+?\n```/.test(java)) errors.push("section « En Java » : un bloc de code ```java est obligatoire");
+  const expected = sectionsOf(order);
+  if (JSON.stringify(order) !== JSON.stringify(expected)) errors.push(`sections attendues, dans l'ordre : ${SECTIONS.join(", ")} (« En pratique » à la place de « En Java » pour un exemple hors Java) (trouvé : ${order.join(", ") || "aucune"})`);
+  for (const s of expected) if (sections.has(s) && !sections.get(s).trim()) errors.push(`section « ${s} » vide`);
+  const blocks = codeBlocks(sections);
+  if (order.includes("En Java") && !blocks.some((b) => b.lang === "java")) errors.push("section « En Java » : un bloc de code ```java est obligatoire");
+  if (order.includes("En pratique") && !blocks.length) errors.push(`section « En pratique » : au moins un bloc de code (${LANGS.join(", ")})`);
+  for (const b of blocks) if (!LANGS.includes(b.lang)) errors.push(`bloc de code « ${b.lang} » : langages acceptés ${LANGS.join(", ")}`);
   return errors;
 }
 

@@ -40,8 +40,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: Les exemples Java des fiches compilent
-        run: npm run check:java
+      - name: Bibliothèques Java de test (cache)
+        uses: actions/cache@v4
+        with:
+          path: .cache/java-libs
+          key: java-libs-${{ hashFiles('scripts/java-libs.mjs') }}
+      - name: Bibliothèques Java de test
+        run: npm run java-libs
+      - name: Les exemples des fiches compilent ou s'exécutent (Java, SQL, shell, YAML, Dockerfile)
+        env:
+          REQUIRE_JAVA_LIBS: "1"
+        run: npm run check:examples
       - name: Navigateurs Playwright (cache)
         id: pw-cache
         uses: actions/cache@v4
