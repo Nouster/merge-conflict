@@ -404,3 +404,40 @@ dialog.end .stars { font-size: 1.8rem; }
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; background: var(--bg2); border: 1px solid var(--gold);
   border-radius: 12px; padding: 10px 12px; font-weight: 600; animation: fxpop2 0.3s both;
 }
+
+/* ───────── Fiche notion (par-dessus le jeu) */
+.fiche-on body { overflow: hidden; }
+.fiche-overlay {
+  position: fixed; inset: 0; z-index: 90; background: rgba(1, 4, 9, .72); display: flex; justify-content: center; align-items: flex-start;
+  padding: 4vh 16px; overflow-y: auto; animation: fxpop2 0.2s both;
+}
+.fiche-panel {
+  position: relative; width: min(760px, 100%); background: var(--bg2); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .6);
+}
+.fiche-close { position: sticky; top: 0; float: right; margin: 8px 8px 0 0; font-size: 1.9rem; width: 44px; height: 44px; z-index: 2; background: var(--bg2); border-radius: 8px; }
+.fiche-body { padding: 18px 24px 26px; line-height: 1.6; }
+.fiche-kicker { margin: 0; color: var(--muted); font-size: .85rem; }
+.fiche-body h2 { margin: .2rem 0 .6rem; font: 800 1.8rem/1.2 var(--mono); color: var(--text); }
+.fiche-body h2::before { content: none; }
+.fiche-sec h3 { font: 700 .95rem var(--mono); color: var(--gold); margin: 1.3rem 0 .4rem; }
+.fiche-sec p { margin: .4rem 0; }
+.fiche-sec ul { margin: .4rem 0; padding-left: 1.2rem; }
+.fiche-sec li { margin: .25rem 0; }
+.fiche-body pre.code { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font: 13px/1.55 var(--mono); }
+.fiche-body pre.code code { background: none; padding: 0; color: #e6edf3; font-size: inherit; }
+.tk-k { color: #ff7b72; } .tk-s { color: #a5d6ff; } .tk-c { color: #8b949e; font-style: italic; } .tk-a { color: #d2a8ff; } .tk-t { color: #ffa657; } .tk-n { color: #79c0ff; }
+.fiche-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.fiche-chip { font: 600 14px var(--sans); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); background: rgba(240, 180, 41, .08); cursor: pointer; min-height: 40px; }
+.fiche-chip.locked { border-color: var(--line); color: var(--muted); background: none; cursor: default; display: inline-flex; align-items: center; }
+.fiche-docs a { color: var(--info); }
+.gitshow { margin-top: .3rem; font: 12px var(--mono); color: var(--info); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+.gitshow:hover { border-color: var(--info); }
+.fact-more { margin-top: .5rem; background: none; border: 0; padding: 0; color: var(--info); font: 600 .9rem var(--sans); cursor: pointer; }
+.fact-more[hidden] { display: none; }
+@media (max-width: 700px) {
+  .fiche-overlay { padding: 0; }
+  .fiche-panel { min-height: 100%; border-radius: 0; border: 0; }
+  .fiche-body { padding: 8px 16px 24px; }
+  .fiche-body h2 { font-size: 1.5rem; }
+}
