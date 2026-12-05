@@ -1,5 +1,6 @@
 import { SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
+import { FxLayer, RUN, STEP, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 
 type CellState = "empty" | "filled" | "correct" | "wrong" | "revealed";
@@ -63,6 +64,11 @@ export class Game {
   private live!: HTMLElement;
   private tokenButtons: HTMLButtonElement[] = [];
   private validateBtn!: HTMLButtonElement;
+  private fx!: FxLayer;
+  private shownScore = 0;
+  private scoreAnim = 0;
+  private prevStreak = 0;
+  private mysteryShown = false; // le mot s'affiche dans les emplacements (après l'animation de la PR)
   private onKey = (e: KeyboardEvent) => this.handleKey(e);
 
   constructor(
@@ -116,8 +122,11 @@ export class Game {
     g.mystery.cells.forEach(([r, c], i) => this.cells.get(k(r, c))!.mystery.push(i));
 
     const board = h("div", { class: "grid", role: "grid", "aria-label": `Grille ${g.title}` });
-    board.style.setProperty("--cols", String(g.width));
-    board.style.setProperty("--rows", String(g.height));
+    const boardWrap = h("div", { class: "board-wrap" }, board);
+    boardWrap.style.setProperty("--cols", String(g.width));
+    boardWrap.style.setProperty("--rows", String(g.height));
+    this.fx = new FxLayer(boardWrap);
+    boardWrap.append(this.fx.el);
     const numbered = new Set<string>();
     for (const w of this.words) {
       const first = this.cells.get(w.cells[0])!;
@@ -137,7 +146,7 @@ export class Game {
     // Barre du haut
     this.stats = {
       score: h("strong", {}, "0"),
-      combo: h("strong", {}, "×1"),
+      combo: h("strong", { class: "combo-val" }, "×1"),
       tokens: h("strong", {}, ""),
       errors: h("strong", {}, "0"),
     };
@@ -150,7 +159,17 @@ export class Game {
         "div",
         { class: "stats" },
         h("span", { class: "stat" }, h("span", { class: "muted" }, "score "), this.stats.score),
-        h("span", { class: "stat combo" }, h("span", { class: "muted wide-only" }, "combo "), this.stats.combo),
+        h(
+          "span",
+          { class: "stat combo" },
+          h("span", { class: "muted wide-only" }, "combo "),
+          h("span", {
+            class: "flame",
+            "aria-hidden": "true",
+            html: '<svg width="11" height="14" viewBox="0 0 16 20"><path d="M8 1c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 0-3-1-5 1-8z" fill="#f0b429"/></svg>',
+          }),
+          this.stats.combo,
+        ),
         h("span", { class: "stat", title: "Jetons de debug" }, h("span", { class: "muted wide-only" }, "jetons "), this.stats.tokens),
         h("span", { class: "stat" }, h("span", { class: "muted" }, "erreurs "), this.stats.errors),
       ),
@@ -271,7 +290,7 @@ export class Game {
       h(
         "div",
         { class: "layout" },
-        h("section", { class: "board" }, clueNav, h("div", { class: "grid-wrap" }, board), factBox, h("div", { class: "dock" }, tools, this.toast), keyboard, this.mysteryBox),
+        h("section", { class: "board" }, clueNav, h("div", { class: "grid-wrap" }, boardWrap), factBox, h("div", { class: "dock" }, tools, this.toast), keyboard, this.mysteryBox),
         h(
           "aside",
           { class: "side" },
@@ -497,22 +516,26 @@ export class Game {
         if (c.state === "wrong") wrong++;
         this.paintCell(c);
       }
-      this.addError();
-      this.flash(w, `Conflit sur ${label} : ${wrong} lettre${wrong > 1 ? "s" : ""} en rouge à corriger.`);
+      const end = this.pipeline(w, cells.findIndex((c) => c.value !== c.answer));
+      this.addError(0, end);
+      vibrate([40, 30, 40]);
+      this.showToast(`<span class="danger">Build failing sur ${label} : ${wrong} lettre${wrong > 1 ? "s" : ""} en rouge à corriger.</span>`);
+      this.say(`Mot faux : ${wrong} lettre${wrong > 1 ? "s" : ""} à corriger.`);
     } else {
       // Niveau 2 : on dit seulement que le mot est faux
-      this.addError(SCORE.wordError);
+      this.addError(SCORE.wordError, 300);
+      this.conflict(w, `−${SCORE.wordError}`);
       this.flash(w, `Conflit sur ${label} : ce mot n'est pas le bon. −${SCORE.wordError}.`);
     }
   }
 
   // ───────────────────────────── score, erreurs et résolution
 
-  private addError(penalty = 0) {
+  private addError(penalty = 0, delay = 0) {
     this.errors++;
     this.streak = 0;
     this.score -= penalty;
-    this.refreshStats();
+    this.refreshStats(delay);
   }
 
   private solve(w: WordState, mode: "normal" | "revealed" = "normal") {
@@ -541,11 +564,13 @@ export class Game {
     }
     w.clueEl?.classList.add("done");
     this.commit(w, pts);
-    this.refreshStats();
+    const end = mode === "revealed" ? 0 : this.pipeline(w, -1, pts);
+    if (mode !== "revealed") vibrate(25);
+    this.refreshStats(end);
     this.paintMystery();
 
     if (this.words.every((x) => x.solved)) {
-      if (this.mysteryFound) this.finish();
+      if (this.mysteryFound) this.finish(reducedMotion() ? 900 : end + 900);
       else this.askMystery();
     } else if (!this.finished && this.words[this.current.word].solved) {
       this.nextWord(1);
@@ -580,13 +605,7 @@ export class Game {
     this.say(`${w.answer} trouvé.`);
   }
 
-  private flash(w: WordState, msg: string) {
-    for (const key of w.cells) {
-      const el = this.cells.get(key)!.el;
-      el.classList.remove("shake");
-      void el.offsetWidth;
-      el.classList.add("shake");
-    }
+  private flash(_w: WordState, msg: string) {
     this.showToast(`<span class="danger">${msg}</span>`);
     this.say(msg);
   }
@@ -657,18 +676,19 @@ export class Game {
     const bad = candidates.filter((w) => !ok.includes(w));
     // Les conflits d'abord : ils cassent le combo avant que les bons mots ne comptent
     for (const w of bad) {
-      this.addError(SCORE.mergeConflict);
+      this.addError(SCORE.mergeConflict, 300);
       for (const key of w.cells) {
         const c = this.cells.get(key)!;
         if (!this.isLocked(key)) c.state = "wrong";
         this.paintCell(c);
       }
+      this.conflict(w, `−${SCORE.mergeConflict}`);
     }
+    if (bad.length) vibrate([40, 30, 40]);
     for (const w of ok) if (!w.solved) this.solve(w);
     if (bad.length && !this.finished) {
       const list = bad.map((w) => `${w.number}${w.dir === "across" ? "→" : "↓"}`).join(", ");
       this.flash(bad[0], `CONFLICT (content) : ${bad.length} mot${bad.length > 1 ? "s" : ""} en conflit (${list}). −${SCORE.mergeConflict} chacun.`);
-      for (const w of bad.slice(1)) for (const key of w.cells) this.cells.get(key)!.el.classList.add("shake");
     }
   }
 
@@ -678,10 +698,10 @@ export class Game {
   private paintMystery() {
     const answer = this.grid.mystery.answer;
     this.slots.forEach((slot, i) => {
-      slot.textContent = this.mysteryFound ? answer[i] : "";
-      slot.classList.toggle("on", this.mysteryFound);
+      slot.textContent = this.mysteryShown ? answer[i] : "";
+      slot.classList.toggle("on", this.mysteryShown);
     });
-    this.mysteryBox.classList.toggle("found", this.mysteryFound);
+    this.mysteryBox.classList.toggle("found", this.mysteryShown);
   }
 
   /** Grille finie sans merge final : on le demande au joueur, sans jamais donner la réponse. */
@@ -704,19 +724,21 @@ export class Game {
       const open = [...this.cells.values()].filter((c) => !this.isLocked(c.key)).length;
       const bonus = SCORE.mysteryBase + Math.round(SCORE.mysteryEarlyMax * (open / total));
       const gridDone = this.words.every((w) => w.solved);
+      const skipped = this.words.filter((w) => !w.solved).length;
       this.score += bonus;
       this.mysteryFound = true;
       this.mysteryEarly = !gridDone;
       this.mysteryBox.classList.remove("pending");
-      this.paintMystery();
-      this.refreshStats();
+      this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
       this.setFact(`Merge final : ${this.grid.mystery.answer} · +${bonus}`, this.grid.mystery.fact);
       this.say(`Merge final trouvé, bonus ${bonus}.`);
-      this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
-      if (gridDone) this.finish();
+      vibrate([30, 50, 30, 50, 60]);
+      const duration = this.pullRequest(bonus, skipped);
+      if (gridDone) this.finish(duration + 300);
     } else {
       this.score -= SCORE.mysteryWrong;
       this.refreshStats();
+      vibrate([40, 30, 40]);
       this.showToast(`<span class="danger">${guess} : merge refusé. −${SCORE.mysteryWrong}.</span>`);
       this.mysteryBox.classList.remove("shake");
       void this.mysteryBox.offsetWidth;
@@ -726,7 +748,7 @@ export class Game {
 
   // ───────────────────────────── fin de partie
 
-  private finish() {
+  private finish(delay = 900) {
     if (this.finished) return;
     this.finished = true;
     this.score += this.tokens * SCORE.tokenLeft;
@@ -735,19 +757,250 @@ export class Game {
     const stars = 1 + (this.errors <= 2 ? 1 : 0) + (this.mysteryEarly ? 1 : 0);
     setTimeout(
       () => this.onFinish({ score: this.score, stars, errors: this.errors, tokensLeft: this.tokens, mysteryEarly: this.mysteryEarly }),
-      900,
+      delay,
     );
   }
 
   // ───────────────────────────── affichage
 
-  private refreshStats() {
-    this.stats.score.textContent = String(this.score);
-    this.stats.combo.textContent = `×${this.multiplier()}`;
-    this.stats.combo.parentElement!.classList.toggle("hot", this.streak >= 2);
+  /** `delay` : le score affiché attend la fin de l'animation (les points « arrivent » dans le score). */
+  private refreshStats(delay = 0) {
+    this.tweenScore(delay);
+    this.comboFx(delay);
     this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(this.rules.tokens - this.tokens) || "—";
     this.stats.errors.textContent = String(this.errors);
     for (const b of this.tokenButtons) b.disabled = this.finished || Number(b.dataset.cost) > this.tokens;
+  }
+
+  // ───────────────────────────── animations
+
+  /** Le score affiché défile jusqu'à la vraie valeur. */
+  private tweenScore(delay: number) {
+    const id = ++this.scoreAnim;
+    const target = this.score;
+    this.stats.score.dataset.target = String(target); // valeur finale, pendant que l'affichage défile
+    if (reducedMotion()) {
+      this.shownScore = target;
+      this.stats.score.textContent = String(target);
+      return;
+    }
+    window.setTimeout(() => {
+      if (id !== this.scoreAnim) return;
+      const from = this.shownScore;
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        if (id !== this.scoreAnim) return;
+        const k = Math.min(1, (now - t0) / 550);
+        this.shownScore = Math.round(from + (target - from) * (1 - Math.pow(1 - k, 3)));
+        this.stats.score.textContent = String(this.shownScore);
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, delay);
+  }
+
+  /** Combo : il grossit quand il monte (avec une flamme dès ×1.5), il se fissure quand on le perd. */
+  private comboFx(delay: number) {
+    const prev = this.prevStreak;
+    this.prevStreak = this.streak;
+    const val = this.stats.combo;
+    const stat = val.parentElement!;
+    const apply = () => {
+      val.textContent = `×${this.multiplier()}`;
+      stat.classList.toggle("hot", this.multiplier() > 1);
+    };
+    const replay = (cls: string) => {
+      val.classList.remove("pop", "crack");
+      void val.offsetWidth;
+      val.classList.add(cls);
+    };
+    if (prev >= 2 && this.streak === 0 && !reducedMotion()) {
+      replay("crack");
+      window.setTimeout(() => {
+        apply();
+        replay("pop");
+      }, 650);
+    } else if (this.streak > prev && SCORE.combo[Math.min(this.streak, SCORE.combo.length - 1)] > SCORE.combo[Math.min(prev, SCORE.combo.length - 1)]) {
+      window.setTimeout(() => {
+        apply();
+        replay("pop");
+      }, reducedMotion() ? 0 : delay);
+    } else apply();
+  }
+
+  /**
+   * Pipeline de CI sur un mot : chaque lettre est une étape (orange qui tourne, puis ✓ vert).
+   * Avec `failAt`, la pipeline s'arrête en rouge sur cette lettre et les étapes suivantes sont annulées.
+   * Renvoie la durée de l'animation, pour que le score attende la fin.
+   */
+  private pipeline(w: WordState, failAt = -1, pts = 0): number {
+    const cells = w.cells.map((c) => this.cells.get(c)!);
+    const steps = failAt >= 0 ? failAt + 1 : cells.length;
+    const end = (steps - 1) * STEP + RUN;
+    if (reducedMotion()) return 0;
+    cells.forEach((c, i) => {
+      const el = c.el;
+      const id = this.fx.tag(el);
+      el.classList.remove("fx-job", "fx-fail", "fx-skip", "fx-conflict");
+      el.querySelectorAll(".fx-spin, .fx-tick").forEach((n) => n.remove());
+      void el.offsetWidth;
+      if (failAt >= 0 && i > failAt) {
+        el.style.animationDelay = `${end}ms`;
+        el.classList.add("fx-skip");
+      } else {
+        const fail = i === failAt;
+        el.style.animationDelay = `${i * STEP}ms`;
+        el.classList.add("fx-job");
+        if (fail) el.classList.add("fx-fail");
+        const spin = h("span", { class: "fx-spin" });
+        spin.style.animationDelay = `${i * STEP}ms, ${i * STEP}ms`;
+        const tick = h("span", { class: fail ? "fx-tick ko" : "fx-tick" }, fail ? "✗" : "✓");
+        tick.style.animationDelay = `${i * STEP + RUN - 40}ms`;
+        el.append(spin, tick);
+      }
+      this.fx.later(end + 1500, () => {
+        if (el.dataset.fx !== id) return;
+        el.classList.remove("fx-job", "fx-fail", "fx-skip");
+        el.style.animationDelay = "";
+        el.querySelectorAll(".fx-spin, .fx-tick").forEach((n) => n.remove());
+      });
+    });
+
+    // Statut de la CI au bout du mot : « en cours… » puis le badge build passing / failing
+    const box = this.fx.union(cells.map((c) => c.el));
+    const chip = h("div", { class: "fx-chip" }, h("span", { class: "run" }, "● CI · lint › test › build"));
+    this.fx.placeNear(chip, box, w.dir === "across");
+    this.fx.later(end, () => {
+      const ok = failAt < 0;
+      chip.replaceChildren(h("span", { class: "lbl" }, "build"), h("span", { class: ok ? "pass" : "failc" }, ok ? "passing" : "failing"));
+      chip.classList.remove("pop");
+      void chip.offsetWidth;
+      chip.classList.add("pop");
+      const r = this.fx.rel(chip);
+      if (ok && pts) this.fx.float(`+${pts}`, "#3fb950", { x: r.left, y: r.top - 4 }, this.stats.score);
+      if (!ok) this.fx.float("combo perdu", "#f85149", { x: r.left, y: r.top - 4 }, this.stats.combo);
+    });
+    this.fx.later(end + 1500, () => {
+      chip.classList.add("fx-out");
+      this.fx.later(300, () => chip.remove());
+    });
+    return end + 200;
+  }
+
+  /** Conflit git : marqueurs <<<<<<< / >>>>>>> autour du mot, qui tremble et vire au rouge. */
+  private conflict(w: WordState, penalty: string) {
+    if (reducedMotion()) return;
+    const els = w.cells.map((c) => this.cells.get(c)!.el);
+    for (const el of els) {
+      const id = this.fx.tag(el);
+      el.classList.remove("fx-job", "fx-fail", "fx-skip", "fx-conflict");
+      el.style.animationDelay = "";
+      void el.offsetWidth;
+      el.classList.add("fx-conflict");
+      this.fx.later(1000, () => el.dataset.fx === id && el.classList.remove("fx-conflict"));
+    }
+    const box = this.fx.union(els);
+    const W = this.fx.el.clientWidth, H = this.fx.el.clientHeight;
+    const ours = h("div", { class: "fx-marker ours" }, "<<<<<<< HEAD (ta proposition)");
+    const theirs = h("div", { class: "fx-marker theirs" }, ">>>>>>> main (attendu)");
+    for (const [m, above] of [[ours, true], [theirs, false]] as const) {
+      m.style.visibility = "hidden";
+      this.fx.el.append(m);
+      const mw = m.offsetWidth, mh = m.offsetHeight;
+      m.style.left = `${Math.max(0, Math.min(W - mw, box.left))}px`;
+      m.style.top = `${above ? Math.max(0, box.top - mh - 3) : Math.min(H - mh, box.bottom + 3)}px`;
+      if (!above) m.style.animationDelay = "120ms";
+      m.style.visibility = "";
+      this.fx.later(1800, () => {
+        m.classList.add("fx-out");
+        this.fx.later(300, () => m.remove());
+      });
+    }
+    this.fx.float(penalty, "#f85149", { x: box.left + 10, y: box.top - 10 }, this.stats.score, 200);
+  }
+
+  /** Merge final : une pull request passe de Open à Merged, le mot arrive comme un diff. Renvoie la durée. */
+  private pullRequest(bonus: number, skipped: number): number {
+    const reveal = () => {
+      this.mysteryShown = true;
+      this.paintMystery();
+    };
+    if (reducedMotion()) {
+      reveal();
+      this.refreshStats();
+      return 0;
+    }
+    const icon = (merged: boolean) =>
+      h("span", {
+        "aria-hidden": "true",
+        html: merged
+          ? '<svg width="14" height="14" viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="8" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M4 5.5v5M4 5.5c0 2.5 2 2.5 6 2.5" fill="none" stroke="#fff" stroke-width="1.6"/></svg>'
+          : '<svg width="14" height="14" viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M4 5.5v5M12 10.5V6a2 2 0 0 0-2-2H8" fill="none" stroke="#fff" stroke-width="1.6"/></svg>',
+      });
+    const theme = THEMES.find((t) => t.id === this.grid.theme);
+    const pill = h("span", { class: "fx-pill open" }, icon(false), "Open");
+    const action = h("div", { class: "fx-mergebtn" }, "Merge pull request");
+    const stats = h("div", { class: "fx-prstats", hidden: true });
+    const card = h(
+      "div",
+      { class: "fx-pr" },
+      h("div", { class: "fx-prhead" }, h("strong", {}, "feat: merge final ", h("span", { class: "muted" }, "#1")), pill),
+      h("div", { class: "fx-prbranch" }, `${theme?.branch ?? this.grid.theme}/niveau-${this.grid.level} → main · 1 commit`),
+      action,
+      stats,
+    );
+    this.fx.el.append(card);
+    // La carte ne doit pas cacher les emplacements du merge final, où le mot va arriver
+    const mb = this.mysteryBox.getBoundingClientRect();
+    const ch = card.offsetHeight;
+    const topRoom = mb.top - 64;
+    card.style.top = `${topRoom >= ch + 12 ? Math.max(64, mb.top - ch - 12) : Math.min(window.innerHeight - ch - 10, mb.bottom + 12)}px`;
+    this.fx.later(700, () => action.classList.add("pressed"));
+    this.fx.later(1050, () => {
+      pill.className = "fx-pill merged";
+      pill.replaceChildren(icon(true), "Merged");
+      action.className = "fx-merged";
+      action.textContent = "Pull request successfully merged and closed";
+      reveal();
+      this.slots.forEach((s, i) => {
+        s.style.animationDelay = `${i * 80}ms`;
+        s.classList.add("fx-diff");
+      });
+      [...this.cells.values()]
+        .filter((c) => c.mystery.length)
+        .sort((a, b) => a.mystery[0] - b.mystery[0])
+        .forEach((c, i) => {
+          const el = c.el;
+          const id = this.fx.tag(el);
+          el.style.animationDelay = `${i * 120}ms`;
+          el.classList.add("fx-gold");
+          this.fx.later(i * 120 + 900, () => {
+            if (el.dataset.fx !== id) return;
+            el.classList.remove("fx-gold");
+            el.style.animationDelay = "";
+          });
+        });
+    });
+    this.fx.later(1800, () => {
+      stats.hidden = false;
+      stats.append(
+        h("span", {}, h("span", { class: "add" }, `+${bonus}`), " ", h("span", { class: "del" }, "−0"), ...[0, 1, 2, 3, 4].map(() => h("i", { class: "sq" }))),
+        skipped ? h("span", { class: "muted ff" }, `Fast-forward · ${skipped} mot${skipped > 1 ? "s" : ""} sauté${skipped > 1 ? "s" : ""}`) : h("span", { class: "muted ff" }, "Merge"),
+      );
+    });
+    this.fx.later(2300, () => {
+      const r = this.fx.rel(stats);
+      this.fx.float(`+${bonus}`, "#3fb950", { x: r.left, y: r.top }, this.stats.score);
+    });
+    this.refreshStats(2900);
+    this.fx.later(3900, () => {
+      card.classList.add("fx-out");
+      this.fx.later(300, () => {
+        card.remove();
+        this.slots.forEach((s) => s.classList.remove("fx-diff"));
+      });
+    });
+    return 4000;
   }
 
   // ───────────────────────────── « Le savais-tu ? »

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { cell, guessMystery, loadGrid, open, ordered, selectWord, solveWord, stat, typeWord } from "./helpers";
+import { cell, guessMystery, loadGrid, open, ordered, score, selectWord, solveWord, stat, typeWord } from "./helpers";
 
 test.describe("#1 Merge final jamais révélé", () => {
   const g = loadGrid("poo", 1);
@@ -13,9 +13,9 @@ test.describe("#1 Merge final jamais révélé", () => {
     await expect(page.locator(".mystery")).toHaveClass(/pending/);
     await expect(page.locator("dialog.end")).toHaveCount(0);
 
-    const before = await stat(page, "score");
+    const before = await score(page);
     await guessMystery(page, "MAUVAIS");
-    expect(await stat(page, "score")).toBe(before - 100);
+    expect(await score(page)).toBe(before - 100);
 
     await guessMystery(page, g.mystery.answer.toLowerCase());
     await expect(page.locator(".slots")).toContainText(g.mystery.answer.split("").join(""));
@@ -27,7 +27,7 @@ test.describe("#1 Merge final jamais révélé", () => {
   test("trouvé tôt : bonus et 3e étoile", async ({ page }) => {
     await open(page, g);
     await guessMystery(page, g.mystery.answer);
-    expect(await stat(page, "score")).toBeGreaterThan(900);
+    expect(await score(page)).toBeGreaterThan(900);
     for (const w of ordered(g)) await solveWord(page, g, w);
     await expect(page.locator("dialog.end .stars")).toHaveText("★★★");
   });
@@ -103,7 +103,7 @@ test.describe("#3 Validation par bouton", () => {
     expect(await stat(page, "erreurs")).toBe(0);
     await page.keyboard.press("Enter");
     expect(await stat(page, "erreurs")).toBe(1);
-    expect(await stat(page, "score")).toBe(-20);
+    expect(await score(page)).toBe(-20);
     await expect(page.locator(".cell.wrong")).toHaveCount(0);
   });
 

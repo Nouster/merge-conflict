@@ -85,6 +85,14 @@ h2::before { content: "## "; color: var(--line); }
 .stats { display: flex; gap: 1rem; flex-wrap: wrap; }
 .stat strong { color: var(--text); }
 .stat.combo.hot strong { color: var(--gold); text-shadow: 0 0 10px rgba(240, 180, 41, 0.6); }
+.stat.combo .flame { display: none; margin-right: 2px; vertical-align: -1px; }
+.stat.combo.hot .flame { display: inline-block; animation: flicker 0.5s ease-in-out infinite alternate; }
+@keyframes flicker { to { transform: scale(1.15) translateY(-1px); } }
+.combo-val { display: inline-block; }
+.combo-val.pop { animation: cpop 0.5s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes cpop { 50% { transform: scale(1.6); } }
+.combo-val.crack { animation: crack 0.65s both; color: var(--theirs) !important; }
+@keyframes crack { 20% { transform: rotate(-8deg) scale(1.15); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-3deg); opacity: 1; } 100% { transform: translateY(6px); opacity: .2; } }
 .stat [title], .stat strong { letter-spacing: 0.05em; }
 
 .layout { display: grid; gap: 1.5rem; max-width: 1200px; margin: 0 auto; padding: 1rem; grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
@@ -99,7 +107,7 @@ h2::before { content: "## "; color: var(--line); }
 .grid-wrap { display: flex; justify-content: center; }
 .grid {
   container-type: inline-size;
-  display: grid; width: 100%; max-width: min(calc(var(--cols) * 2.9rem), 100%);
+  display: grid; width: 100%;
   grid-template-columns: repeat(var(--cols), 1fr); grid-template-rows: repeat(var(--rows), auto); gap: 2px;
 }
 .cell {
@@ -235,6 +243,74 @@ dialog.end .stars { font-size: 1.8rem; }
   .wide-only { display: none; }
   .grid { gap: 1px; }
 }
+/* ───────── Animations (pipeline, conflit, pull request) */
+.board-wrap { position: relative; width: 100%; max-width: min(calc(var(--cols) * 2.9rem), 100%); }
+.fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.cell.fx-job { animation: fxjob 0.45s both; }
+@keyframes fxjob { 0% { background: #cfe3ff; color: #0d1117; box-shadow: none; } 15%, 75% { background: #fff8c5; color: #0d1117; box-shadow: inset 0 0 0 3px #d29922; } }
+.cell.fx-fail.wrong { box-shadow: inset 0 0 0 2px #cf222e; }
+.cell.fx-skip { animation: fxskip 1.3s both; }
+@keyframes fxskip { 8%, 80% { background: #eaeef2; color: #8c959f; } }
+.fx-spin { position: absolute; top: 7%; right: 7%; width: 24%; height: 24%; box-sizing: border-box; border-radius: 50%; border: 2px solid #d29922; border-top-color: transparent; opacity: 0; animation: fxspin 0.42s linear forwards, fxrot 0.4s linear infinite; }
+@keyframes fxspin { 0%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fxrot { to { transform: rotate(360deg); } }
+.fx-tick { position: absolute; top: 3%; right: 7%; font: 900 max(9px, calc(100cqi / var(--cols) * 0.26)) / 1 var(--sans); color: #1a7f37; animation: fxpop 0.3s cubic-bezier(.3, 1.8, .5, 1) both; }
+.fx-tick.ko { color: #cf222e; }
+@keyframes fxpop { from { opacity: 0; transform: scale(0); } }
+.fx-chip { position: absolute; display: flex; white-space: nowrap; font: 600 12px/1 var(--mono); border-radius: 4px; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); animation: fxpop 0.3s cubic-bezier(.3, 1.8, .5, 1) both; }
+.fx-chip.pop { animation: fxbadge 0.4s cubic-bezier(.3, 1.8, .5, 1) both; }
+@keyframes fxbadge { from { transform: scale(.6); } }
+.fx-chip span { padding: 5px 7px; color: #fff; }
+.fx-chip .run { background: #3b2f0b; color: var(--gold); }
+.fx-chip .lbl { background: #555; }
+.fx-chip .pass { background: #2ea043; }
+.fx-chip .failc { background: #cf222e; }
+.fx-out { animation: fxout 0.3s both !important; }
+@keyframes fxout { to { opacity: 0; } }
+.fx-float { position: absolute; font: 800 22px var(--mono); white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, .7); }
+.fx-marker { position: absolute; font: 700 12px var(--mono); padding: 2px 6px; border-radius: 4px; white-space: nowrap; animation: fxslide 0.3s ease-out both; }
+.fx-marker.ours { background: #2ea043; color: #fff; }
+.fx-marker.theirs { background: #cf222e; color: #fff; }
+@keyframes fxslide { from { opacity: 0; transform: translateX(-30px); } }
+.cell.fx-conflict { animation: fxshake 0.45s both, fxred 0.9s both; }
+@keyframes fxshake { 15%, 55% { transform: translateX(-5px); } 35%, 75% { transform: translateX(5px); } }
+@keyframes fxred { 0%, 60% { background: #ffd7d5; color: #cf222e; } }
+.cell.fx-gold { animation: fxgold 0.7s both; }
+@keyframes fxgold { 40% { transform: scale(1.25); box-shadow: 0 0 0 4px rgba(240, 180, 41, .6), 0 0 22px var(--gold); } }
+.slot.fx-diff { background: rgba(46, 160, 67, .18); color: var(--ours); border-radius: 4px 4px 0 0; animation: fxdiff 0.4s cubic-bezier(.3, 1.8, .5, 1) both; }
+@keyframes fxdiff { from { opacity: 0; transform: translateY(-30px) scale(.4); } }
+.fx-pr {
+  position: fixed; left: 50%; top: 22vh; width: min(92vw, 440px); box-sizing: border-box; background: var(--bg2); border: 1px solid var(--line);
+  border-radius: 12px; padding: 16px 18px; box-shadow: 0 20px 60px rgba(0, 0, 0, .65); z-index: 20; animation: fxprin 0.35s ease-out both; transform: translateX(-50%);
+}
+@keyframes fxprin { from { opacity: 0; transform: translate(-50%, 20px) scale(.96); } }
+.fx-pr.fx-out { animation: fxprout 0.3s both !important; }
+@keyframes fxprout { to { opacity: 0; transform: translate(-50%, -10px); } }
+.fx-prhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 1.1rem; }
+.fx-prbranch { color: var(--muted); font: 13px var(--mono); margin: 4px 0 14px; }
+.fx-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font: 600 13px var(--sans); color: #fff; white-space: nowrap; }
+.fx-pill.open { background: #238636; }
+.fx-pill.merged { background: #8250df; animation: fxbadge 0.45s cubic-bezier(.3, 1.8, .5, 1) both; }
+.fx-mergebtn { display: inline-block; background: #238636; color: #fff; font: 600 14px var(--sans); padding: 9px 16px; border-radius: 6px; }
+.fx-mergebtn.pressed { animation: fxpress 0.3s both; }
+@keyframes fxpress { 50% { transform: scale(.93); filter: brightness(.8); } }
+.fx-merged { background: rgba(130, 80, 223, .15); border: 1px solid #8250df; color: #d2a8ff; font: 600 14px var(--sans); padding: 9px 12px; border-radius: 6px; animation: fxbadge 0.45s cubic-bezier(.3, 1.8, .5, 1) both; }
+.fx-prstats { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; font: 700 16px var(--mono); animation: fxpop 0.3s both; flex-wrap: wrap; }
+.fx-prstats .add { color: var(--ours); }
+.fx-prstats .del { color: var(--theirs); }
+.fx-prstats .sq { display: inline-block; width: 9px; height: 9px; margin-left: 3px; border-radius: 2px; background: #2ea043; }
+.fx-prstats .ff { font-size: 12px; font-weight: 400; }
+
+/* Fenêtre de fin : terminal git merge */
+.term { text-align: left; font: 14px/1.7 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 0 0 0.8rem; }
+.term .tl { animation: typein 0.25s steps(14) both; white-space: pre-wrap; }
+.term .prompt { color: var(--muted); }
+@keyframes typein { from { opacity: 0; clip-path: inset(0 100% 0 0); } }
+.end .after { animation: fxpop2 0.35s both; animation-delay: 1.7s; }
+@keyframes fxpop2 { from { opacity: 0; transform: translateY(8px); } }
+.stars .star { display: inline-block; animation: starpop 0.5s cubic-bezier(.3, 1.9, .5, 1) both; }
+@keyframes starpop { from { opacity: 0; transform: scale(0) rotate(-90deg); } }
+
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 .facts { text-align: left; margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem 0.8rem; }
@@ -242,3 +318,4 @@ dialog.end .stars { font-size: 1.8rem; }
 .facts dl { margin: 0.6rem 0 0; max-height: 40vh; overflow: auto; font-size: 0.88rem; }
 .facts dt { font-family: var(--mono); color: var(--gold); font-weight: 700; margin-top: 0.6rem; }
 .facts dd { margin: 0.1rem 0 0; color: #c9d1d9; }
+.term .merged { font-size: 1.15rem; margin: 4px 0 0; }

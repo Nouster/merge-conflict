@@ -31,6 +31,15 @@ Le joueur tape librement : rien n'est vérifié à la frappe. Une erreur n'est c
 
 La progression (records, étoiles) reste dans le navigateur du joueur.
 
+**Animations** (dans l'univers du dev, sans son) :
+- mot validé : chaque lettre est une étape d'une pipeline de CI qui passe au vert, badge `build | passing` ;
+- lettres fausses (niveau 1) : la pipeline s'arrête en rouge sur la première lettre fausse, badge `build | failing` ;
+- mot faux (niveau 2) et conflits du `git merge` (niveau 3) : marqueurs `<<<<<<<` / `>>>>>>>` autour du mot ;
+- merge final : une pull request passe de *Open* à *Merged*, le mot arrive comme un diff ;
+- fin de grille : un terminal tape le `git merge`, puis les étoiles apparaissent une à une.
+
+Avec le réglage système « réduire les animations », seules les couleurs changent.
+
 ## Ajouter une grille
 
 1. Crée `content/<thème>/niveau-<N>.json` en copiant un fichier existant : titre, mot mystère, mots avec définition et « Le savais-tu ? ». Réponses en majuscules sans accent.
