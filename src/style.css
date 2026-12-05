@@ -129,6 +129,25 @@ h2::before { content: "## "; color: var(--line); }
 .merge { font-family: var(--mono); }
 
 .dock { position: relative; }
+.factcard {
+  position: relative; background: var(--bg2); border: 1px solid var(--gold); border-radius: var(--radius);
+  padding: 0.6rem 2.2rem 0.7rem 0.9rem; min-height: 5.6rem; max-height: 9rem; overflow: auto; font-size: 0.9rem;
+}
+.factcard.empty { border-color: var(--line); border-style: dashed; }
+.factcard.empty .close { display: none; }
+.factcard.empty .fact-text { color: var(--muted); }
+.fact-title { margin: 0 0 0.3rem; font-family: var(--mono); font-weight: 700; }
+.fact-text { margin: 0; }
+.factcard .close { position: absolute; top: 0.3rem; right: 0.3rem; font-size: 1.3rem; }
+.logbtn {
+  font-family: var(--mono); font-size: 0.8rem; background: var(--bg3); border: 1px solid var(--line); border-radius: 6px;
+  padding: 0.2rem 0.5rem; cursor: pointer; color: var(--text);
+}
+.logbtn .badge { color: var(--gold); }
+.log li { cursor: pointer; }
+.log-wrap { scroll-margin-top: 4rem; border-radius: 8px; }
+.log-wrap.flash { animation: flashbg 1.2s; }
+@keyframes flashbg { from { background: rgba(240, 180, 41, 0.18); } }
 .toast {
   position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 4; width: min(100%, 560px); cursor: pointer;
   background: var(--bg2); border: 1px solid var(--gold); border-radius: var(--radius); padding: 0.7rem 0.9rem;
@@ -205,7 +224,15 @@ dialog.end .stars { font-size: 1.8rem; }
   .cluebar { position: sticky; top: 3.1rem; z-index: 3; }
   .topbar { gap: 0.6rem; padding: 0.5rem 0.7rem; }
   .branch { display: none; }
-  .stats { gap: 0.7rem; flex: 1; justify-content: flex-end; }
+  .stats { gap: 0.55rem; flex: 1; justify-content: flex-end; flex-wrap: nowrap; font-size: 0.72rem; white-space: nowrap; }
+  .logbtn { font-size: 0.72rem; padding: 0.15rem 0.4rem; }
+  .wide-only { display: none; }
   .grid { gap: 1px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.facts { text-align: left; margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem 0.8rem; }
+.facts summary { cursor: pointer; font-weight: 600; }
+.facts dl { margin: 0.6rem 0 0; max-height: 40vh; overflow: auto; font-size: 0.88rem; }
+.facts dt { font-family: var(--mono); color: var(--gold); font-weight: 700; margin-top: 0.6rem; }
+.facts dd { margin: 0.1rem 0 0; color: #c9d1d9; }
