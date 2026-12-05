@@ -1,6 +1,8 @@
+import { IS_DEVELOP } from "./env";
 import type { Result } from "./types";
 
-const KEY = "merge-conflict:progress:v1";
+// Le site de test garde sa propre progression : elle ne se mélange pas à celle de la production.
+const KEY = IS_DEVELOP ? "merge-conflict:develop:progress:v1" : "merge-conflict:progress:v1";
 
 export interface Progress {
   [gridId: string]: { best: number; stars: number; plays: number };

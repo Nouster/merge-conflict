@@ -1,6 +1,7 @@
 import "./style.css";
 import { GRIDS, LEVELS, SCORE, THEMES, TOKEN_COST, gridFor } from "./config";
 import { h } from "./dom";
+import { COMMIT, IS_DEVELOP } from "./env";
 import { Game } from "./game";
 import { loadProgress, saveResult } from "./storage";
 import type { Grid, Result } from "./types";
@@ -34,7 +35,7 @@ function stars(n: number, max = 3, animateFrom = -1) {
 }
 
 function home() {
-  document.title = "Merge Conflict · mots croisés pour devs";
+  document.title = `${IS_DEVELOP ? "[develop] " : ""}Merge Conflict · mots croisés pour devs`;
   const progress = loadProgress();
 
   const hero = h(
@@ -113,7 +114,7 @@ function home() {
 }
 
 function play(grid: Grid) {
-  document.title = `${grid.title} · Merge Conflict`;
+  document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Merge Conflict`;
   game = new Game(grid, (r) => end(grid, r));
   game.mount(app);
 }
@@ -187,5 +188,23 @@ function end(grid: Grid, r: Result) {
   dialog.showModal();
 }
 
+/** Site de test : bandeau en haut de page et étiquette toujours visible. */
+function developBanner() {
+  if (!IS_DEVELOP) return;
+  document.documentElement.classList.add("env-develop");
+  document.body.prepend(
+    h(
+      "div",
+      { class: "envbar", role: "note" },
+      h("strong", {}, "Environnement de test · develop"),
+      COMMIT ? h("code", {}, COMMIT) : null,
+      h("span", { class: "muted" }, "Progression séparée de la production."),
+      h("a", { href: "../" }, "Aller à la production →"),
+    ),
+    h("div", { class: "envtag", "aria-hidden": "true" }, "develop"),
+  );
+}
+
 window.addEventListener("hashchange", route);
+developBanner();
 route();
