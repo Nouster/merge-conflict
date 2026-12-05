@@ -37,7 +37,7 @@ interface WordState {
 }
 
 const k = (r: number, c: number) => `${r},${c}`;
-const KEYBOARD = ["AZERTYUIOP", "QSDFGHJKLM", "WXCVBN⌫⏎"];
+const KEYBOARD = ["AZERTYUIOP", "QSDFGHJKLM", "⌫WXCVBN⏎"]; // effacer à gauche, valider à droite : impossible de les confondre
 
 export class Game {
   private rules: LevelRules;
@@ -316,7 +316,9 @@ export class Game {
           ...[...row].map((ch) =>
             ch === "⏎"
               ? h("button", { class: "key enter", tabindex: "-1", onclick: () => this.validate() }, this.rules.check === "merge" ? "merge" : "Valider")
-              : h("button", { class: ch === "⌫" ? "key wide" : "key", tabindex: "-1", onclick: () => (ch === "⌫" ? this.backspace() : this.type(ch)) }, ch),
+              : ch === "⌫"
+                ? h("button", { class: "key erase", tabindex: "-1", title: "Effacer la case précédente", onclick: () => this.backspace() }, "⌫")
+                : h("button", { class: "key", tabindex: "-1", onclick: () => this.type(ch) }, ch),
           ),
         ),
       ),
@@ -524,9 +526,14 @@ export class Game {
     const cell = this.cells.get(key)!;
     if (!this.isLocked(key) && cell.value) this.clearCell(cell);
     else {
-      this.step(-1);
-      const prev = this.cells.get(this.current.cell)!;
-      if (!this.isLocked(prev.key)) this.clearCell(prev);
+      // Recule jusqu'à la dernière case modifiable du mot (les lettres déjà validées sont sautées) et l'efface
+      const w = this.words[this.current.word];
+      const prev = w.cells.slice(0, w.cells.indexOf(key)).reverse().find((c) => !this.isLocked(c));
+      if (prev) {
+        this.current.cell = prev;
+        this.clearCell(this.cells.get(prev)!);
+        this.paintSelection();
+      }
     }
     this.paintMystery();
     this.refreshValidate();
