@@ -32,7 +32,7 @@
     "name": "Tests & qualité",
     "short": "Tests",
     "branch": "feature/tests",
-    "available": false
+    "available": true
   },
   {
     "id": "devops",

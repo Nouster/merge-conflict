@@ -11,7 +11,7 @@ test("page vide : compteur à zéro, tout verrouillé sans titre, lien vers la p
   await expect(page.getByRole("heading", { name: "Notions", level: 1 })).toBeVisible();
   await expect(page.locator("#notion-count")).toHaveText(`0 / ${TOTAL} notions débloquées`);
   await expect(page.locator(".notion.locked")).toHaveCount(TOTAL);
-  await expect(page.locator(".notion-theme")).not.toContainText(/Héritage|Classe|Polymorphisme/);
+  await expect(page.locator("main.notions")).not.toContainText(/Héritage|Classe|Polymorphisme/);
   await page.getByRole("link", { name: "Jouer la première grille →" }).click();
   await expect(page).toHaveURL(/#\/poo\/1$/);
   await expect(page.locator(".grid")).toBeVisible();
