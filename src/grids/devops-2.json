@@ -1,0 +1,152 @@
+{
+  "id": "devops-2",
+  "theme": "devops",
+  "level": 2,
+  "title": "Conteneurs et livrables",
+  "width": 11,
+  "height": 12,
+  "mystery": {
+    "answer": "LIVRAISON",
+    "clue": "Le D de CD : chaque changement validé est prêt à partir en production.",
+    "fact": "Dans le déploiement continu (l'autre sens de CD), il part même en production automatiquement, sans intervention humaine.",
+    "cells": [
+      [
+        4,
+        0
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        6,
+        3
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 4,
+      "answer": "COMPOSE",
+      "clue": "Docker ___ démarre plusieurs conteneurs ensemble à partir d'un seul fichier.",
+      "fact": "Un seul fichier compose.yaml suffit à lancer l'application, sa base de données et son cache d'une commande : docker compose up."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "MAVEN",
+      "clue": "Outil de build Java qui gère aussi les dépendances.",
+      "fact": "Son fichier de configuration s'appelle pom.xml : Project Object Model."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "RUNNER",
+      "clue": "Machine qui exécute les jobs d'une pipeline.",
+      "fact": "GitHub fournit des machines Ubuntu, Windows et macOS, et chacun peut aussi brancher les siennes."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "ARTEFACT",
+      "clue": "Fichier produit par le build : un .jar, une image, un site.",
+      "fact": "On construit l'artefact une seule fois, puis on déploie le même dans chaque environnement."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
+      "answer": "VARIABLE",
+      "clue": "Valeur de configuration passée à l'application ou à la pipeline (d'environnement).",
+      "fact": "La méthode « 12-factor app » recommande de mettre toute la configuration dans des variables d'environnement."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "IMAGE",
+      "clue": "Modèle figé à partir duquel on démarre des conteneurs.",
+      "fact": "Elle est faite de couches : une instruction du Dockerfile, une couche, réutilisée d'un build à l'autre."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "DOCKER",
+      "clue": "L'outil qui a rendu les conteneurs populaires, en 2013.",
+      "fact": "Le logo de Docker est une baleine qui porte des conteneurs : Moby Dock."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "YAML",
+      "clue": "Format de fichier des pipelines GitHub Actions et de Kubernetes.",
+      "fact": "Le sigle se lit « YAML Ain't Markup Language » : un acronyme récursif."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "CONTENEUR",
+      "clue": "Application isolée avec tout ce dont elle a besoin, qui démarre en une seconde.",
+      "fact": "Contrairement à une machine virtuelle, il partage le noyau du système hôte : il est beaucoup plus léger."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "VOLUME",
+      "clue": "Stockage qui survit à l'arrêt d'un conteneur.",
+      "fact": "Sans lui, les données d'une base qui tourne en conteneur disparaissent quand on le supprime."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 7,
+      "col": 9,
+      "answer": "CACHE",
+      "clue": "Garde des fichiers d'un build à l'autre pour aller plus vite.",
+      "fact": "Ce projet met en cache les navigateurs de Playwright et les bibliothèques Java entre deux exécutions de la CI."
+    }
+  ]
+}
