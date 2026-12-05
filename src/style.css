@@ -459,3 +459,18 @@ dialog.end .stars { font-size: 1.8rem; }
 .notion { display: flex; align-items: center; width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); font: 600 15px var(--sans); text-align: left; cursor: pointer; }
 button.notion:hover, button.notion:focus-visible { border-color: var(--gold); }
 .notion.locked { color: var(--muted); border-style: dashed; background: none; cursor: default; font-weight: 400; }
+
+/* ───────── Écran tactile : définition + clavier fixés en bas, la grille reste visible au-dessus */
+@media (pointer: coarse) {
+  .typing {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; flex-direction: column; gap: 0.45rem;
+    padding: 0.5rem 0.4rem calc(0.5rem + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .typing .cluebar { position: static; min-height: 0; padding: 0.3rem 0.2rem; }
+  .typing .clue-text { font-size: 0.95rem; max-height: 3.4em; overflow-y: auto; }
+  .layout { padding-bottom: calc(var(--typing-h, 15rem) + 1rem); }
+  .guessing .typing, .typing-off .typing { display: none; }
+  .guessing .layout, .typing-off .layout { padding-bottom: 1rem; }
+  .envtag { bottom: calc(var(--typing-h, 0px) + 8px); }
+}
