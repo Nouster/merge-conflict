@@ -1,5 +1,6 @@
 import { SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
+import { sound } from "./audio";
 import { FxLayer, RUN, STEP, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 
@@ -70,6 +71,9 @@ export class Game {
   private prevStreak = 0;
   private mysteryShown = false; // le mot s'affiche dans les emplacements (après l'animation de la PR)
   private onKey = (e: KeyboardEvent) => this.handleKey(e);
+  private unlockSound = () => sound.unlock();
+  private offSound: () => void = () => {};
+  private soundBtns!: { ambiance: HTMLButtonElement; effets: HTMLButtonElement };
 
   constructor(
     private grid: Grid,
@@ -85,10 +89,65 @@ export class Game {
     parent.replaceChildren(this.root);
     document.addEventListener("keydown", this.onKey);
     this.selectWord(0);
+    // Le navigateur n'autorise le son qu'après un geste du joueur
+    document.addEventListener("pointerdown", this.unlockSound);
+    document.addEventListener("keydown", this.unlockSound);
+    this.offSound = sound.onChange(() => this.paintSound());
+    sound.setLevel(0);
+    sound.startMusic();
+    if (!sound.settings.asked) this.askSound();
   }
 
   destroy() {
     document.removeEventListener("keydown", this.onKey);
+    document.removeEventListener("pointerdown", this.unlockSound);
+    document.removeEventListener("keydown", this.unlockSound);
+    this.offSound();
+    sound.stopMusic();
+    this.root.querySelector(".soundask")?.remove();
+  }
+
+  // ───────────────────────────── son
+
+  private paintSound() {
+    for (const k of ["ambiance", "effets"] as const) {
+      const on = sound.settings[k];
+      this.soundBtns[k].setAttribute("aria-pressed", String(on));
+      this.soundBtns[k].classList.toggle("on", on);
+    }
+  }
+
+  private toggleSound(k: "ambiance" | "effets") {
+    sound.set({ [k]: !sound.settings[k], asked: true });
+    if (k === "ambiance" && sound.settings.ambiance) {
+      sound.setLevel(this.musicLevel());
+      sound.startMusic();
+    }
+    this.root.querySelector(".soundask")?.remove();
+  }
+
+  private musicLevel() {
+    return Math.max(0, Math.min(this.streak, 5) - 1);
+  }
+
+  /** Une seule fois : proposer d'activer le son (coupé par défaut). */
+  private askSound() {
+    const choose = (ambiance: boolean, effets: boolean) => {
+      sound.set({ ambiance, effets, asked: true });
+      sound.setLevel(this.musicLevel());
+      sound.startMusic();
+      bar.remove();
+    };
+    const bar = h(
+      "div",
+      { class: "soundask", role: "dialog", "aria-label": "Activer le son ?" },
+      h("span", {}, "Activer le son ?"),
+      h("button", { class: "btn primary", onclick: () => choose(true, true) }, "Ambiance + effets"),
+      h("button", { class: "btn", onclick: () => choose(false, true) }, "Effets seuls"),
+      h("button", { class: "btn", onclick: () => choose(false, false) }, "Non merci"),
+    );
+    // Dans la page, au-dessus de la grille : la question ne cache ni la grille ni le clavier
+    this.root.querySelector(".board")?.prepend(bar);
   }
 
   // ───────────────────────────── construction de l'interface
@@ -173,6 +232,15 @@ export class Game {
         h("span", { class: "stat", title: "Jetons de debug" }, h("span", { class: "muted wide-only" }, "jetons "), this.stats.tokens),
         h("span", { class: "stat" }, h("span", { class: "muted" }, "erreurs "), this.stats.errors),
       ),
+      (() => {
+        const mk = (k: "ambiance" | "effets", icon: string, label: string) =>
+          h("button", { class: "sndbtn", type: "button", "aria-pressed": "false", title: `Son : ${label}`, onclick: () => this.toggleSound(k) }, h("span", { "aria-hidden": "true", html: icon }), h("span", { class: "wide-only" }, label));
+        this.soundBtns = {
+          ambiance: mk("ambiance", '<svg width="14" height="14" viewBox="0 0 16 16"><path d="M6 12.5V3l8-2v9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="currentColor"/><circle cx="12" cy="10.5" r="2" fill="currentColor"/></svg>', "ambiance"),
+          effets: mk("effets", '<svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>', "effets"),
+        };
+        return h("div", { class: "sound" }, this.soundBtns.ambiance, this.soundBtns.effets);
+      })(),
       h(
         "button",
         { class: "logbtn", title: "Voir le git log : toutes les anecdotes des mots trouvés", onclick: () => this.showLog() },
@@ -303,6 +371,7 @@ export class Game {
       this.live,
     );
     this.refreshStats();
+    this.paintSound();
   }
 
   // ───────────────────────────── sélection et saisie
@@ -438,12 +507,14 @@ export class Game {
     cell.value = ch;
     cell.state = "filled";
     this.paintCell(cell);
+    sound.sfx("type");
     const before = this.current.word;
     this.afterChange(cell);
     if (!this.finished && this.current.word === before) this.step(1);
   }
 
   private backspace() {
+    sound.sfx("erase");
     const key = this.current.cell;
     const cell = this.cells.get(key)!;
     if (!this.isLocked(key) && cell.value) this.clearCell(cell);
@@ -516,7 +587,10 @@ export class Game {
         if (c.state === "wrong") wrong++;
         this.paintCell(c);
       }
-      const end = this.pipeline(w, cells.findIndex((c) => c.value !== c.answer));
+      const failAt = cells.findIndex((c) => c.value !== c.answer);
+      const end = this.pipeline(w, failAt);
+      this.pipeSounds(failAt + 1);
+      sound.sfx("fail", end);
       this.addError(0, end);
       vibrate([40, 30, 40]);
       this.showToast(`<span class="danger">Build failing sur ${label} : ${wrong} lettre${wrong > 1 ? "s" : ""} en rouge à corriger.</span>`);
@@ -524,6 +598,7 @@ export class Game {
     } else {
       // Niveau 2 : on dit seulement que le mot est faux
       this.addError(SCORE.wordError, 300);
+      sound.sfx("err");
       this.conflict(w, `−${SCORE.wordError}`);
       this.flash(w, `Conflit sur ${label} : ce mot n'est pas le bon. −${SCORE.wordError}.`);
     }
@@ -565,7 +640,11 @@ export class Game {
     w.clueEl?.classList.add("done");
     this.commit(w, pts);
     const end = mode === "revealed" ? 0 : this.pipeline(w, -1, pts);
-    if (mode !== "revealed") vibrate(25);
+    if (mode !== "revealed") {
+      vibrate(25);
+      this.pipeSounds(w.cells.length);
+      sound.sfx("ok", end, this.streak);
+    }
     this.refreshStats(end);
     this.paintMystery();
 
@@ -620,6 +699,7 @@ export class Game {
     }
     this.tokens -= cost;
     this.refreshStats();
+    sound.sfx("dbg");
     return true;
   }
 
@@ -684,7 +764,10 @@ export class Game {
       }
       this.conflict(w, `−${SCORE.mergeConflict}`);
     }
-    if (bad.length) vibrate([40, 30, 40]);
+    if (bad.length) {
+      vibrate([40, 30, 40]);
+      sound.sfx("err");
+    }
     for (const w of ok) if (!w.solved) this.solve(w);
     if (bad.length && !this.finished) {
       const list = bad.map((w) => `${w.number}${w.dir === "across" ? "→" : "↓"}`).join(", ");
@@ -734,10 +817,12 @@ export class Game {
       this.say(`Merge final trouvé, bonus ${bonus}.`);
       vibrate([30, 50, 30, 50, 60]);
       const duration = this.pullRequest(bonus, skipped);
+      sound.sfx("merge", duration ? 1050 : 0);
       if (gridDone) this.finish(duration + 300);
     } else {
       this.score -= SCORE.mysteryWrong;
       this.refreshStats();
+      sound.sfx("err");
       vibrate([40, 30, 40]);
       this.showToast(`<span class="danger">${guess} : merge refusé. −${SCORE.mysteryWrong}.</span>`);
       this.mysteryBox.classList.remove("shake");
@@ -814,6 +899,15 @@ export class Game {
       void val.offsetWidth;
       val.classList.add(cls);
     };
+    // Son et ambiance suivent le combo
+    const mult = (n: number) => SCORE.combo[Math.min(n, SCORE.combo.length - 1)];
+    if (prev >= 2 && this.streak === 0) {
+      sound.sfx("brk", delay);
+      window.setTimeout(() => sound.crash(), delay);
+    } else if (this.streak > prev && mult(this.streak) > mult(prev)) {
+      sound.sfx("up", delay + 700, this.musicLevel());
+      window.setTimeout(() => sound.setLevel(this.musicLevel()), delay);
+    }
     if (prev >= 2 && this.streak === 0 && !reducedMotion()) {
       replay("crack");
       window.setTimeout(() => {
@@ -826,6 +920,11 @@ export class Game {
         replay("pop");
       }, reducedMotion() ? 0 : delay);
     } else apply();
+  }
+
+  /** Un grattement de disque dur par étape de la pipeline, calé sur l'animation. */
+  private pipeSounds(steps: number) {
+    for (let i = 0; i < steps; i++) sound.sfx("pipe", reducedMotion() ? i * 40 : i * STEP + RUN - 40);
   }
 
   /**

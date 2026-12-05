@@ -41,6 +41,12 @@ La progression (records, étoiles) reste dans le navigateur du joueur.
 
 Avec le réglage système « réduire les animations », seules les couleurs changent.
 
+**Son** (coupé par défaut, généré dans le navigateur, sans fichier audio) : une question « Activer le son ? » s'affiche une fois au-dessus de la grille, puis deux boutons dans la barre du haut :
+- **ambiance** : musique lo-fi dont le tempo (72 → 128 BPM) et les instruments suivent le combo ; elle « décroche » quand le combo casse ;
+- **effets** : clic doux à la frappe, disque dur pendant la pipeline, `git push` pour un mot validé, bips de panne de PC pour une lettre fausse, cloche du terminal pour un conflit, barre de progression quand le combo monte, plantage quand il casse, point d'arrêt pour un jeton de debug, modem 56k pour le merge final, bip de démarrage réussi en fin de grille.
+
+Sur iPhone, le mode silencieux est respecté.
+
 **Introduction** : en arrivant sur l'accueil, un conflit git se résout en grille de mots croisés (MERGE et CONFLICT reliés par GIT), puis une pull request est validée (≈ 5,5 s). Elle se joue une fois par visite, se passe d'un toucher ou d'une touche, et n'apparaît ni sur un lien direct vers une grille ni avec « réduire les animations ». Pour la revoir : ajouter `?intro` à l'adresse.
 
 ## Ajouter une grille

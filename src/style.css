@@ -391,3 +391,16 @@ dialog.end .stars { font-size: 1.8rem; }
 .iplay.show { opacity: 1; animation: fxbadge 0.4s cubic-bezier(.3, 1.8, .5, 1) both; }
 .iskip { position: absolute; right: 16px; bottom: 16px; background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 6px; padding: 8px 14px; font: 600 14px var(--sans); cursor: pointer; }
 .iskip:hover, .iskip:focus-visible { color: var(--text); border-color: var(--muted); }
+
+/* ───────── Son */
+.sound { display: flex; gap: 4px; }
+.sndbtn {
+  display: inline-flex; align-items: center; gap: 4px; font: 12px var(--mono); background: transparent; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 6px; padding: 4px 7px; cursor: pointer; min-height: 30px;
+}
+.sndbtn.on { color: var(--gold); border-color: var(--gold); background: rgba(240, 180, 41, .08); }
+.sndbtn:not(.on) svg { opacity: .55; }
+.soundask {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; background: var(--bg2); border: 1px solid var(--gold);
+  border-radius: 12px; padding: 10px 12px; font-weight: 600; animation: fxpop2 0.3s both;
+}
