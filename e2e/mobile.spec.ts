@@ -73,3 +73,22 @@ test("page Notions lisible sur téléphone", async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test("#48 touche effacer bien visible, à l'opposé de la validation", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  const erase = page.locator(".key.erase");
+  const enter = page.locator(".key.enter");
+  await expect(erase).toBeVisible();
+  const [e, v, w] = [await erase.boundingBox(), await enter.boundingBox(), await page.locator(".key", { hasText: /^W$/ }).boundingBox()];
+  expect(e!.x).toBeLessThan(w!.x); // à gauche des lettres
+  expect(v!.x).toBeGreaterThan(w!.x); // la validation à droite
+  expect(e!.width).toBeGreaterThan(w!.width * 1.5);
+  const colors = await Promise.all([erase, enter].map((l) => l.evaluate((el) => getComputedStyle(el).backgroundColor)));
+  expect(colors[0]).not.toBe(colors[1]);
+  const w0 = ordered(g)[0];
+  await selectWord(page, g, w0);
+  await page.locator(".key", { hasText: new RegExp(`^${w0.answer[0]}$`) }).click();
+  await erase.click();
+  await expect(page.locator(".cell.selected .letter")).toHaveText("");
+});
