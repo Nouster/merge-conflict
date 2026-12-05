@@ -5,6 +5,8 @@ import { COMMIT, IS_DEVELOP } from "./env";
 import { playIntro, shouldPlayIntro } from "./intro";
 import { sound } from "./audio";
 import { Game } from "./game";
+import { fichesOf, openFiche } from "./fiche";
+import { isNotionUnlocked } from "./notions";
 import { loadProgress, saveResult } from "./storage";
 import type { Grid, Result } from "./types";
 
@@ -17,6 +19,7 @@ function route() {
   const m = location.hash.match(/^#\/([a-z]+)\/(\d)$/);
   const grid = m ? gridFor(m[1], Number(m[2])) : undefined;
   if (grid) play(grid);
+  else if (location.hash === "#/notions") notions();
   else home();
   window.scrollTo(0, 0);
 }
@@ -53,6 +56,7 @@ function home() {
       h("span", { class: "theirs" }, ">>>>>>> feature/toi"),
     ),
     h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict")),
+    h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount()))),
     h("p", { class: "lead" }, "Des mots croisés pour développeurs. Chaque case où deux mots se croisent est un conflit à résoudre. Les cases dorées cachent le ", h("strong", {}, "merge final"), " : trouve-le avant d'avoir fini la grille."),
   );
 
@@ -112,6 +116,65 @@ function home() {
   app.replaceChildren(
     h("main", { class: "home" }, hero, themes, rules),
     h("footer", { class: "foot muted" }, `${GRIDS.length} grilles · `, h("a", { href: "https://github.com/Nouster/merge-conflict" }, "code source")),
+  );
+}
+
+/** « 12 / 34 » : notions débloquées sur l'ensemble des thèmes disponibles. */
+function notionCount() {
+  const all = THEMES.filter((t) => t.available).flatMap((t) => fichesOf(t.id).map((f) => isNotionUnlocked(t.id, f.mot)));
+  return `${all.filter(Boolean).length} / ${all.length}`;
+}
+
+/** Page Notions : toutes les fiches débloquées pour réviser, les autres verrouillées sans titre. */
+function notions() {
+  document.title = `${IS_DEVELOP ? "[develop] " : ""}Notions · Merge Conflict`;
+  const themes = THEMES.filter((t) => t.available && fichesOf(t.id).length);
+  const total = themes.reduce((n, t) => n + fichesOf(t.id).length, 0);
+  const unlocked = themes.reduce((n, t) => n + fichesOf(t.id).filter((f) => isNotionUnlocked(t.id, f.mot)).length, 0);
+  const first = gridFor("poo", 1);
+
+  app.replaceChildren(
+    h(
+      "main",
+      { class: "home notions" },
+      h("p", {}, h("a", { class: "back", href: "#/" }, "← Accueil")),
+      h("h1", {}, "Notions"),
+      h("p", { class: "lead", id: "notion-count" }, h("strong", {}, `${unlocked} / ${total}`), " notions débloquées"),
+      unlocked === 0
+        ? h(
+            "div",
+            { class: "notions-empty" },
+            h("p", {}, "Aucune notion débloquée pour l'instant. Chaque mot trouvé dans une grille débloque sa fiche : définition, analogie, exemple en Java et pièges à éviter."),
+            first ? h("a", { class: "btn primary", href: `#/${first.theme}/${first.level}` }, "Jouer la première grille →") : null,
+          )
+        : null,
+      ...themes.map((t) =>
+        h(
+          "section",
+          { class: "notion-theme" },
+          h("h2", {}, t.short, " ", h("small", { class: "muted" }, t.name)),
+          ...LEVELS.map((l) => {
+            const list = fichesOf(t.id).filter((f) => f.niveau === l.level);
+            if (!list.length) return null;
+            const got = list.filter((f) => isNotionUnlocked(t.id, f.mot)).length;
+            return h(
+              "div",
+              { class: "notion-level" },
+              h("h3", {}, `Niveau ${l.level}`, h("small", { class: "muted" }, ` · ${got} / ${list.length}`)),
+              h(
+                "ul",
+                { class: "notion-list" },
+                ...list.map((f) =>
+                  isNotionUnlocked(t.id, f.mot)
+                    ? h("li", {}, h("button", { class: "notion", type: "button", onclick: () => openFiche(t.id, f.mot) }, f.titre))
+                    : h("li", {}, h("span", { class: "notion locked" }, "🔒 À débloquer en jouant")),
+                ),
+              ),
+            );
+          }),
+        ),
+      ),
+    ),
   );
 }
 
@@ -182,6 +245,7 @@ function end(grid: Grid, r: Result) {
       { class: "actions after" },
       next ? h("a", { class: "btn primary", href: `#/${next.theme}/${next.level}` }, `Niveau ${next.level} →`) : null,
       h("button", { class: "btn", onclick: () => { dialog.close(); route(); } }, "Rejouer"),
+      h("a", { class: "btn", href: "#/notions" }, "Voir les notions débloquées"),
       h("a", { class: "btn", href: "#/" }, "Accueil"),
     ),
   );
