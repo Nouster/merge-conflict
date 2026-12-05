@@ -876,6 +876,7 @@ export class Game {
    */
   private askMystery(delay = 0) {
     this.mysteryBox.classList.add("pending");
+    document.documentElement.classList.add("typing-off"); // plus rien à taper dans la grille : le clavier laisse la place
     this.say("Grille validée, tous les tests passent. Il reste le merge final.");
     const n = this.words.length;
     const boardWrap = this.fx.el.parentElement!;
