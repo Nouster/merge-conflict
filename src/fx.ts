@@ -22,6 +22,8 @@ export interface Box {
 }
 
 export const STEP = 110; // décalage entre deux étapes de la pipeline (ms)
+/** Écart entre deux cases dorées qui s'allument quand la grille est validée (ms) : 1,5 s au plus pour tout le mot. */
+export const goldStep = (n: number) => Math.min(300, 1500 / Math.max(1, n));
 export const RUN = 420; // durée d'une étape avant son ✓ ou ✗ (ms)
 
 /** Calque d'effets posé sur la grille : il ne capte jamais les clics. */
