@@ -1,0 +1,63 @@
+{
+  "theme": "git",
+  "level": 3,
+  "title": "Réparer l'histoire",
+  "seed": 33,
+  "mystery": {
+    "answer": "PULLREQUEST",
+    "clue": "Demande de fusion qu'on relit et commente avant de l'accepter.",
+    "fact": "GitLab parle de merge request. Sur GitHub, la fonctionnalité existe depuis 2008."
+  },
+  "words": [
+    {
+      "answer": "BISECT",
+      "clue": "`git ___ start`, puis `good` et `bad` : recherche dichotomique du commit fautif.",
+      "fact": "Sur 1 000 commits, une dizaine d'essais suffisent pour trouver celui qui a introduit le bug."
+    },
+    {
+      "answer": "REFLOG",
+      "clue": "`git ___` : le journal de tous les déplacements de HEAD, même des commits « perdus ».",
+      "fact": "Les entrées de ce journal sont conservées 90 jours par défaut : c'est le filet de sécurité de Git."
+    },
+    {
+      "answer": "SQUASH",
+      "clue": "`pick a1b2` devient `s a1b2` dans un rebase interactif : on fusionne des commits.",
+      "fact": "Sur GitHub, l'option « Squash and merge » réunit tous les commits d'une pull request en un seul."
+    },
+    {
+      "answer": "AMEND",
+      "clue": "`git commit --___` : corriger le dernier commit.",
+      "fact": "Comme le commit est recréé, son identifiant change : à éviter s'il a déjà été poussé."
+    },
+    {
+      "answer": "HOOK",
+      "clue": "`.git/hooks/pre-commit` : script lancé automatiquement par Git.",
+      "fact": "Des outils comme Husky (JavaScript) ou pre-commit (Python) partagent ces scripts avec toute l'équipe."
+    },
+    {
+      "answer": "BLAME",
+      "clue": "`git ___ Panier.java` : qui a modifié chaque ligne, et quand.",
+      "fact": "Malgré son nom (« blâmer »), elle sert surtout à retrouver le contexte d'une ligne de code."
+    },
+    {
+      "answer": "RESET",
+      "clue": "`git ___ --hard HEAD~1` : revenir en arrière en effaçant.",
+      "fact": "Trois modes : --soft garde les modifications indexées, --mixed les garde non indexées, --hard les supprime."
+    },
+    {
+      "answer": "REVERT",
+      "clue": "`git ___ a1b2c3` : annuler un commit en créant un commit inverse.",
+      "fact": "C'est la bonne façon d'annuler un commit déjà partagé : l'historique n'est pas réécrit."
+    },
+    {
+      "answer": "SUBMODULE",
+      "clue": "`git ___ add https://…/lib.git lib` : un dépôt dans un dépôt.",
+      "fact": "Après un clone, il faut penser à git submodule update --init, sinon le dossier reste vide."
+    },
+    {
+      "answer": "CHERRYPICK",
+      "clue": "`git ______-____ a1b2c3` : appliquer un seul commit pris sur une autre branche.",
+      "fact": "Très utilisé pour reporter un correctif urgent sur une branche de version déjà publiée."
+    }
+  ]
+}
