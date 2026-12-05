@@ -1,6 +1,7 @@
 import { SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { sound } from "./audio";
+import { unlockNotion } from "./notions";
 import { FxLayer, RUN, STEP, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 
@@ -615,6 +616,7 @@ export class Game {
 
   private solve(w: WordState, mode: "normal" | "revealed" = "normal") {
     w.solved = true;
+    unlockNotion(this.grid.theme, w.answer); // la fiche de ce mot devient consultable
     const anyRevealed = w.cells.some((c) => this.cells.get(c)!.revealed);
     let pts = 0;
     if (mode === "revealed") {
@@ -811,6 +813,7 @@ export class Game {
       this.score += bonus;
       this.mysteryFound = true;
       this.mysteryEarly = !gridDone;
+      unlockNotion(this.grid.theme, this.grid.mystery.answer);
       this.mysteryBox.classList.remove("pending");
       this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
       this.setFact(`Merge final : ${this.grid.mystery.answer} · +${bonus}`, this.grid.mystery.fact);
