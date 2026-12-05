@@ -16,15 +16,17 @@ Chaque thème (une « branche ») propose 3 grilles de difficulté croissante. L
 
 | Niveau | Définitions | Vérification | Jetons |
 |---|---|---|---|
-| 1 | directes | à chaque lettre | 5 |
-| 2 | détournées | quand le mot est complet | 3 |
-| 3 | en code | seulement au `git merge` | 2 |
+| 1 | directes | quand le joueur valide le mot ; les lettres fausses s'affichent | 5 |
+| 2 | détournées | quand le joueur valide le mot ; juste ou faux, sans détail | 3 |
+| 3 | en code | seulement au `git merge`, pour toute la grille | 2 |
+
+Le joueur tape librement : rien n'est vérifié à la frappe. Une erreur n'est comptée qu'à la validation (bouton « Valider » ou touche Entrée), et revalider la même proposition fausse ne compte pas deux fois.
 
 **Points**
 - Mot trouvé : 50 + 10 par lettre, multiplié par le combo (jusqu'à ×3 en enchaînant les mots sans erreur).
 - Merge final : jamais révélé, le joueur le reconstitue avec les cases dorées. 300 + jusqu'à 700 de bonus selon la part de la grille encore vide. Mauvaise proposition : −100. La grille n'est terminée qu'une fois le merge final trouvé.
-- Jetons de debug ◆ : révéler une lettre (1), vérifier un mot (1, niveaux 2 et 3), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points.
-- Erreurs : niveau 2, −20 par mot faux ; niveau 3, −30 par mot en conflit au merge.
+- Jetons de debug ◆ : révéler une lettre (1), vérifier un mot sans compter d'erreur (1), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points.
+- Erreurs (mot validé faux) : niveau 1, combo remis à zéro ; niveau 2, −20 ; niveau 3, −30 par mot en conflit au merge.
 - Étoiles : ★ grille finie · ★ 2 erreurs au plus · ★ merge final trouvé avant la fin de la grille.
 
 La progression (records, étoiles) reste dans le navigateur du joueur.

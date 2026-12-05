@@ -1,8 +1,8 @@
 import type { Grid, LevelRules, Theme } from "./types";
 
 export const LEVELS: LevelRules[] = [
-  { level: 1, name: "Niveau 1", check: "letter", tokens: 5, summary: "Définitions directes. Chaque lettre est vérifiée dès que tu la tapes." },
-  { level: 2, name: "Niveau 2", check: "word", tokens: 3, summary: "Définitions détournées. Un mot est vérifié quand il est complet." },
+  { level: 1, name: "Niveau 1", check: "letter", tokens: 5, summary: "Définitions directes. Quand tu valides un mot faux, les lettres à corriger s'affichent en rouge." },
+  { level: 2, name: "Niveau 2", check: "word", tokens: 3, summary: "Définitions détournées. À la validation, tu sais seulement si le mot est juste ou faux." },
   { level: 3, name: "Niveau 3", check: "merge", tokens: 2, summary: "Définitions en code. Rien n'est vérifié avant ton « git merge »." },
 ];
 

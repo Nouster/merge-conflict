@@ -86,12 +86,13 @@ function home() {
       "ul",
       {},
       h("li", {}, h("strong", {}, "Mots : "), `${SCORE.wordBase} points + ${SCORE.perLetter} par lettre.`),
-      h("li", {}, h("strong", {}, "Combo : "), "enchaîne les mots sans erreur, jusqu'à ×3."),
+      h("li", {}, h("strong", {}, "Validation : "), "tape tes lettres librement, puis valide le mot (bouton ou Entrée). Une faute de frappe corrigée avant de valider ne compte pas. Au niveau 3, c'est le « git merge » qui vérifie toute la grille."),
+      h("li", {}, h("strong", {}, "Combo : "), "enchaîne les mots validés sans erreur, jusqu'à ×3."),
       h("li", {}, h("strong", {}, "Merge final : "), `à toi de le reconstituer avec les cases dorées : il n'est jamais révélé. ${SCORE.mysteryBase} points, plus jusqu'à ${SCORE.mysteryEarlyMax} de bonus si tu le trouves tôt. Une mauvaise proposition coûte ${SCORE.mysteryWrong}. La grille n'est terminée qu'une fois le merge final trouvé.`),
       h("li", {}, h("strong", {}, "Jetons de debug ◆ : "), `révéler une lettre (${TOKEN_COST.letter}), vérifier un mot (${TOKEN_COST.check}), révéler un mot (${TOKEN_COST.word}). Chaque jeton gardé vaut ${SCORE.tokenLeft} points à la fin.`),
       h("li", {}, h("strong", {}, "Étoiles : "), "★ grille finie · ★ 2 erreurs au plus · ★ merge final trouvé avant la fin de la grille."),
     ),
-    h("p", { class: "muted small" }, "Au clavier : flèches pour se déplacer, Tab pour changer de mot, Espace pour changer de sens."),
+    h("p", { class: "muted small" }, "Au clavier : Entrée pour valider le mot, flèches pour se déplacer, Tab pour changer de mot, Espace pour changer de sens."),
   );
 
   app.replaceChildren(
