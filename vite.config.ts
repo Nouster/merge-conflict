@@ -19,7 +19,10 @@ function fiches(): Plugin {
     load(s) {
       if (s !== "\0" + id) return null;
       const out: Record<string, Record<string, unknown>> = {};
-      for (const theme of readdirSync(base)) {
+      // Fiches des seules branches ouvertes : rien d'une branche à venir n'arrive dans le navigateur
+      const open = new Set((JSON.parse(readFileSync(join(__dirname, "src", "branches.json"), "utf8")) as { id: string; available: boolean }[]).filter((t) => t.available).map((t) => t.id));
+      this.addWatchFile(join(__dirname, "src", "branches.json"));
+      for (const theme of readdirSync(base).filter((t) => open.has(t))) {
         out[theme] = {};
         for (const file of readdirSync(join(base, theme)).filter((f) => f.endsWith(".md"))) {
           const path = join(base, theme, file);

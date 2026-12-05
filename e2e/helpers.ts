@@ -5,10 +5,22 @@ import type { Grid, Word } from "../src/types";
 
 const gridDir = join(process.cwd(), "src", "grids");
 
+/** Branches ouvertes aux joueurs : les tests couvrent automatiquement chacune d'elles. */
+export const openThemes = (): string[] =>
+  (JSON.parse(readFileSync(join(process.cwd(), "src", "branches.json"), "utf8")) as { id: string; available: boolean }[])
+    .filter((t) => t.available)
+    .map((t) => t.id);
+
+/** Grilles jouables : celles des branches ouvertes. */
 export const allGrids = (): Grid[] =>
   readdirSync(gridDir)
     .filter((f) => f.endsWith(".json"))
-    .map((f) => JSON.parse(readFileSync(join(gridDir, f), "utf8")) as Grid);
+    .map((f) => JSON.parse(readFileSync(join(gridDir, f), "utf8")) as Grid)
+    .filter((g) => openThemes().includes(g.theme));
+
+/** Nombre total de fiches notions des branches ouvertes. */
+export const ficheCount = (): number =>
+  openThemes().reduce((n, t) => n + readdirSync(join(process.cwd(), "content", "fiches", t)).filter((f) => f.endsWith(".md")).length, 0);
 
 export const loadGrid = (theme: string, level: number): Grid =>
   JSON.parse(readFileSync(join(gridDir, `${theme}-${level}.json`), "utf8")) as Grid;

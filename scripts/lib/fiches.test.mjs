@@ -24,3 +24,29 @@ test("lien de doc non https", () => has(check(ok.replace("https://docs.oracle.co
 test("section manquante", () => has(check(ok.replace("## Analogie", "## Autre")), "sections attendues"));
 test("section vide", () => has(check(ok.replace(/## À retenir[\s\S]*$/, "## À retenir\n\n")), "« À retenir » vide"));
 test("exemple Java obligatoire", () => has(check(ok.replace("```java", "```js")), "```java"));
+
+// #31 Branches pas encore ouvertes : contenu mergé sans bloquer la CI ni être exigé
+import { mkdtempSync, mkdirSync, writeFileSync as write } from "node:fs";
+import { tmpdir } from "node:os";
+import { join as j } from "node:path";
+import { openThemes, validateAllFiches } from "./fiches.mjs";
+
+function fakeRoot() {
+  const root = mkdtempSync(j(tmpdir(), "mc-"));
+  mkdirSync(j(root, "src", "grids"), { recursive: true });
+  write(j(root, "src", "branches.json"), JSON.stringify([{ id: "poo", available: true }, { id: "git", available: false }]));
+  for (const theme of ["poo", "git"])
+    write(j(root, "src", "grids", `${theme}-1.json`), JSON.stringify({ theme, level: 1, words: [{ answer: "MOT" }], mystery: { answer: "MYSTERE" } }));
+  return root;
+}
+
+test("seules les branches « available » sont ouvertes", () => {
+  assert.deepEqual([...openThemes(fakeRoot())], ["poo"]);
+});
+
+test("mode strict : fiche manquante = erreur pour une branche ouverte, avertissement sinon", () => {
+  const { errors, warnings } = validateAllFiches(fakeRoot(), { strict: true });
+  assert.ok(errors.some((e) => e.includes("content/fiches/poo/mot.md")));
+  assert.ok(!errors.some((e) => e.includes("/git/")));
+  assert.ok(warnings.some((e) => e.includes("content/fiches/git/mot.md")));
+});

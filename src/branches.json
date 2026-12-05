@@ -1,0 +1,44 @@
+[
+  {
+    "id": "poo",
+    "name": "Programmation orientée objet",
+    "short": "POO",
+    "branch": "feature/poo",
+    "available": true
+  },
+  {
+    "id": "git",
+    "name": "Git & versioning",
+    "short": "Git",
+    "branch": "feature/git",
+    "available": false
+  },
+  {
+    "id": "sql",
+    "name": "Bases de données & SQL",
+    "short": "SQL",
+    "branch": "feature/sql",
+    "available": false
+  },
+  {
+    "id": "patterns",
+    "name": "Design patterns",
+    "short": "Patterns",
+    "branch": "feature/patterns",
+    "available": false
+  },
+  {
+    "id": "tests",
+    "name": "Tests & qualité",
+    "short": "Tests",
+    "branch": "feature/tests",
+    "available": false
+  },
+  {
+    "id": "devops",
+    "name": "DevOps & CI/CD",
+    "short": "DevOps",
+    "branch": "feature/devops",
+    "available": false
+  }
+]

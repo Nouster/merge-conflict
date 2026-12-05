@@ -1,15 +1,16 @@
 import { expect, test } from "@playwright/test";
-import { guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
+import { ficheCount, guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
 
 // #23 Page Notions : réviser toutes les fiches débloquées
 const g1 = loadGrid("poo", 1);
+const TOTAL = ficheCount();
 
 test("page vide : compteur à zéro, tout verrouillé sans titre, lien vers la première grille", async ({ page }) => {
   await page.goto("./#/notions");
   await expect(page.locator(".intro")).toHaveCount(0); // l'intro ne se joue pas sur #/notions
   await expect(page.getByRole("heading", { name: "Notions", level: 1 })).toBeVisible();
-  await expect(page.locator("#notion-count")).toHaveText("0 / 34 notions débloquées");
-  await expect(page.locator(".notion.locked")).toHaveCount(34);
+  await expect(page.locator("#notion-count")).toHaveText(`0 / ${TOTAL} notions débloquées`);
+  await expect(page.locator(".notion.locked")).toHaveCount(TOTAL);
   await expect(page.locator(".notion-theme")).not.toContainText(/Héritage|Classe|Polymorphisme/);
   await page.getByRole("link", { name: "Jouer la première grille →" }).click();
   await expect(page).toHaveURL(/#\/poo\/1$/);
@@ -19,7 +20,7 @@ test("page vide : compteur à zéro, tout verrouillé sans titre, lien vers la p
 test("lien depuis l'accueil avec compteur", async ({ page }) => {
   await page.goto("./#/");
   const link = page.getByRole("link", { name: /Notions/ });
-  await expect(link).toContainText("0 / 34");
+  await expect(link).toContainText(`0 / ${TOTAL}`);
   await link.click();
   await expect(page).toHaveURL(/#\/notions$/);
   await page.getByRole("link", { name: "← Accueil" }).click();
@@ -37,9 +38,9 @@ test("après une partie : notions débloquées, fiche ouverte depuis la page, li
   await expect(end).toHaveCount(0);
 
   const unlocked = g1.words.length + 1; // les mots + le merge final
-  await expect(page.locator("#notion-count")).toHaveText(`${unlocked} / 34 notions débloquées`);
+  await expect(page.locator("#notion-count")).toHaveText(`${unlocked} / ${TOTAL} notions débloquées`);
   await expect(page.locator("button.notion")).toHaveCount(unlocked);
-  await expect(page.locator(".notion.locked")).toHaveCount(34 - unlocked);
+  await expect(page.locator(".notion.locked")).toHaveCount(TOTAL - unlocked);
   await expect(page.locator(".notions-empty")).toHaveCount(0);
 
   await page.getByRole("button", { name: "Héritage" }).click();
@@ -50,5 +51,5 @@ test("après une partie : notions débloquées, fiche ouverte depuis la page, li
 
   // l'accueil reflète le même compteur
   await page.goto("./#/");
-  await expect(page.getByRole("link", { name: /Notions/ })).toContainText(`${unlocked} / 34`);
+  await expect(page.getByRole("link", { name: /Notions/ })).toContainText(`${unlocked} / ${TOTAL}`);
 });

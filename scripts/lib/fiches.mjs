@@ -30,6 +30,11 @@ export function parseFiche(text) {
   return { meta, sections, order, errors };
 }
 
+/** Identifiants des branches ouvertes aux joueurs (src/branches.json). */
+export function openThemes(root) {
+  return new Set(JSON.parse(readFileSync(join(root, "src", "branches.json"), "utf8")).filter((t) => t.available).map((t) => t.id));
+}
+
 /** Tous les mots des grilles (et merges finaux), par thème : mot → niveau. */
 export function gridWords(root) {
   const dir = join(root, "src", "grids");
@@ -75,11 +80,15 @@ export function validateFiche(fiche, { file, words }) {
   return errors;
 }
 
-/** Vérifie toutes les fiches. `strict` : un mot de grille sans fiche est une erreur (sinon un avertissement). */
+/**
+ * Vérifie toutes les fiches. `strict` : un mot de grille d'une branche ouverte sans fiche est une erreur
+ * (sinon un avertissement). Pour une branche pas encore ouverte, c'est toujours un avertissement.
+ */
 export function validateAllFiches(root, { strict = false } = {}) {
   const errors = [];
   const warnings = [];
   const all = gridWords(root);
+  const open = openThemes(root);
   const base = join(root, "content", "fiches");
   const seen = new Set();
   if (existsSync(base))
@@ -101,6 +110,6 @@ export function validateAllFiches(root, { strict = false } = {}) {
     }
   for (const [theme, words] of all)
     for (const mot of words.keys())
-      if (!seen.has(`${theme}/${mot}`)) (strict ? errors : warnings).push(`fiche manquante : content/fiches/${theme}/${mot.toLowerCase()}.md`);
+      if (!seen.has(`${theme}/${mot}`)) (strict && open.has(theme) ? errors : warnings).push(`fiche manquante : content/fiches/${theme}/${mot.toLowerCase()}.md`);
   return { errors, warnings, count: seen.size };
 }
