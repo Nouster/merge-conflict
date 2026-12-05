@@ -1,3 +1,4 @@
+import BRANCHES from "./branches.json";
 import type { Grid, LevelRules, Theme } from "./types";
 
 export const LEVELS: LevelRules[] = [
@@ -6,14 +7,12 @@ export const LEVELS: LevelRules[] = [
   { level: 3, name: "Niveau 3", check: "merge", tokens: 2, summary: "Définitions en code. Rien n'est vérifié avant ton « git merge », qui ne part qu'avec une grille entièrement remplie : les mots justes sont validés, les faux passent en conflit (−30 chacun). Corrige-les et relance un merge." },
 ];
 
-export const THEMES: Theme[] = [
-  { id: "poo", name: "Programmation orientée objet", short: "POO", branch: "feature/poo", available: true },
-  { id: "git", name: "Git & versioning", short: "Git", branch: "feature/git", available: false },
-  { id: "sql", name: "Bases de données & SQL", short: "SQL", branch: "feature/sql", available: false },
-  { id: "patterns", name: "Design patterns", short: "Patterns", branch: "feature/patterns", available: false },
-  { id: "tests", name: "Tests & qualité", short: "Tests", branch: "feature/tests", available: false },
-  { id: "devops", name: "DevOps & CI/CD", short: "DevOps", branch: "feature/devops", available: false },
-];
+/**
+ * Branches (thèmes), lues aussi par les scripts de validation et par les tests.
+ * Une branche « available: false » peut déjà avoir son contenu mergé : il reste invisible et injouable.
+ */
+export const THEMES: Theme[] = BRANCHES;
+export const isOpen = (theme: string) => THEMES.some((t) => t.id === theme && t.available);
 
 /** Barème */
 export const SCORE = {
@@ -31,7 +30,10 @@ export const SCORE = {
 export const TOKEN_COST = { letter: 1, check: 1, word: 2 };
 
 const modules = import.meta.glob<Grid>("./grids/*.json", { eager: true, import: "default" });
-export const GRIDS: Grid[] = Object.values(modules).sort((a, b) => a.id.localeCompare(b.id));
+// Seules les grilles des branches ouvertes sont jouables
+export const GRIDS: Grid[] = Object.values(modules)
+  .filter((g) => isOpen(g.theme))
+  .sort((a, b) => a.id.localeCompare(b.id));
 
 export const gridFor = (theme: string, level: number) => GRIDS.find((g) => g.theme === theme && g.level === level);
 export const rulesFor = (level: number) => LEVELS.find((l) => l.level === level) ?? LEVELS[0];
