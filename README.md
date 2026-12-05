@@ -22,7 +22,7 @@ Chaque thème (une « branche ») propose 3 grilles de difficulté croissante. L
 
 **Points**
 - Mot trouvé : 50 + 10 par lettre, multiplié par le combo (jusqu'à ×3 en enchaînant les mots sans erreur).
-- Merge final : 300 + jusqu'à 700 de bonus selon la part de la grille encore vide. Mauvaise proposition : −100.
+- Merge final : jamais révélé, le joueur le reconstitue avec les cases dorées. 300 + jusqu'à 700 de bonus selon la part de la grille encore vide. Mauvaise proposition : −100. La grille n'est terminée qu'une fois le merge final trouvé.
 - Jetons de debug ◆ : révéler une lettre (1), vérifier un mot (1, niveaux 2 et 3), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points.
 - Erreurs : niveau 2, −20 par mot faux ; niveau 3, −30 par mot en conflit au merge.
 - Étoiles : ★ grille finie · ★ 2 erreurs au plus · ★ merge final trouvé avant la fin de la grille.

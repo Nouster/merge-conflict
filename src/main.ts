@@ -87,7 +87,7 @@ function home() {
       {},
       h("li", {}, h("strong", {}, "Mots : "), `${SCORE.wordBase} points + ${SCORE.perLetter} par lettre.`),
       h("li", {}, h("strong", {}, "Combo : "), "enchaîne les mots sans erreur, jusqu'à ×3."),
-      h("li", {}, h("strong", {}, "Merge final : "), `${SCORE.mysteryBase} points, plus jusqu'à ${SCORE.mysteryEarlyMax} de bonus si tu le trouves tôt. Une mauvaise proposition coûte ${SCORE.mysteryWrong}.`),
+      h("li", {}, h("strong", {}, "Merge final : "), `à toi de le reconstituer avec les cases dorées : il n'est jamais révélé. ${SCORE.mysteryBase} points, plus jusqu'à ${SCORE.mysteryEarlyMax} de bonus si tu le trouves tôt. Une mauvaise proposition coûte ${SCORE.mysteryWrong}. La grille n'est terminée qu'une fois le merge final trouvé.`),
       h("li", {}, h("strong", {}, "Jetons de debug ◆ : "), `révéler une lettre (${TOKEN_COST.letter}), vérifier un mot (${TOKEN_COST.check}), révéler un mot (${TOKEN_COST.word}). Chaque jeton gardé vaut ${SCORE.tokenLeft} points à la fin.`),
       h("li", {}, h("strong", {}, "Étoiles : "), "★ grille finie · ★ 2 erreurs au plus · ★ merge final trouvé avant la fin de la grille."),
     ),

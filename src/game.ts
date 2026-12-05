@@ -182,7 +182,7 @@ export class Game {
       h("div", { class: "mystery-head" }, h("span", { class: "tag" }, "merge final"), h("span", { class: "mystery-clue", html: clueHtml(g.mystery.clue) })),
       h("div", { class: "slots" }, ...this.slots),
       guessForm,
-      h("p", { class: "hint muted" }, "Les cases dorées numérotées forment le mot. Trouve-le avant d'avoir fini la grille : plus elle est vide, plus le bonus est gros."),
+      h("p", { class: "hint muted" }, "Les cases dorées forment le mot, dans l'ordre de leurs petits numéros. Personne ne te le donnera : propose-le toi-même. Plus la grille est vide quand tu le trouves, plus le bonus est gros, et la grille n'est terminée qu'une fois le merge final trouvé."),
     );
 
     // Outils
@@ -486,13 +486,8 @@ export class Game {
     this.paintMystery();
 
     if (this.words.every((x) => x.solved)) {
-      if (!this.mysteryFound) {
-        this.mysteryFound = true;
-        this.score += SCORE.mysteryBase;
-        this.paintMystery();
-        this.say(`Grille terminée. Le merge final était ${this.grid.mystery.answer} : +${SCORE.mysteryBase}.`);
-      }
-      this.finish();
+      if (this.mysteryFound) this.finish();
+      else this.askMystery();
     } else if (!this.finished && this.words[this.current.word].solved) {
       // Validé en tapant au milieu du mot : on laisse finir la frappe, la touche suivante passera au mot suivant
       const typingInside = mode === "normal" && this.current.word === w.index && this.current.cell !== w.cells[w.cells.length - 1];
@@ -619,15 +614,24 @@ export class Game {
 
   // ───────────────────────────── merge final (mot mystère)
 
+  /** Les emplacements restent vides tant que le joueur n'a pas trouvé le mot : c'est à lui de le reconstituer. */
   private paintMystery() {
     const answer = this.grid.mystery.answer;
-    this.grid.mystery.cells.forEach(([r, c], i) => {
-      const cell = this.cells.get(k(r, c))!;
-      const v = this.mysteryFound ? answer[i] : cell.value;
-      this.slots[i].textContent = v;
-      this.slots[i].classList.toggle("on", !!v);
+    this.slots.forEach((slot, i) => {
+      slot.textContent = this.mysteryFound ? answer[i] : "";
+      slot.classList.toggle("on", this.mysteryFound);
     });
     this.mysteryBox.classList.toggle("found", this.mysteryFound);
+  }
+
+  /** Grille finie sans merge final : on le demande au joueur, sans jamais donner la réponse. */
+  private askMystery() {
+    this.mysteryBox.classList.add("pending");
+    this.showToast("Grille terminée ! Il reste le <strong>merge final</strong> : relis les cases dorées dans l'ordre des numéros.");
+    this.say("Grille terminée. Propose le merge final.");
+    this.mysteryBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    // Sur ordinateur on place directement le curseur dans le champ ; sur mobile on évite d'ouvrir le clavier sans prévenir
+    if (!matchMedia("(pointer: coarse)").matches) this.mysteryBox.querySelector<HTMLInputElement>(".guess")?.focus({ preventScroll: true });
   }
 
   private guessMystery(raw: string) {
@@ -639,14 +643,17 @@ export class Game {
       const total = this.cells.size;
       const open = [...this.cells.values()].filter((c) => !this.isLocked(c.key)).length;
       const bonus = SCORE.mysteryBase + Math.round(SCORE.mysteryEarlyMax * (open / total));
+      const gridDone = this.words.every((w) => w.solved);
       this.score += bonus;
       this.mysteryFound = true;
-      this.mysteryEarly = true;
+      this.mysteryEarly = !gridDone;
+      this.mysteryBox.classList.remove("pending");
       this.paintMystery();
       this.refreshStats();
       this.showToast(`<strong>Merge final : ${this.grid.mystery.answer}</strong> +${bonus}<br><span class="muted">Le savais-tu ?</span> ${escapeHtml(this.grid.mystery.fact)}`);
       this.say(`Merge final trouvé, bonus ${bonus}.`);
       this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
+      if (gridDone) this.finish();
     } else {
       this.score -= SCORE.mysteryWrong;
       this.refreshStats();
