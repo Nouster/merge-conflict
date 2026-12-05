@@ -2,6 +2,7 @@ import "./style.css";
 import { GRIDS, LEVELS, SCORE, THEMES, TOKEN_COST, gridFor } from "./config";
 import { h } from "./dom";
 import { COMMIT, IS_DEVELOP } from "./env";
+import { playIntro, shouldPlayIntro } from "./intro";
 import { Game } from "./game";
 import { loadProgress, saveResult } from "./storage";
 import type { Grid, Result } from "./types";
@@ -208,3 +209,4 @@ function developBanner() {
 window.addEventListener("hashchange", route);
 developBanner();
 route();
+if (shouldPlayIntro()) playIntro();
