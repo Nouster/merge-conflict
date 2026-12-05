@@ -33,3 +33,19 @@ test("niveau 2 jouable au clavier à l'écran, jusqu'à la fin", async ({ page }
   await page.locator(".key", { hasText: /^A$/ }).tap();
   await expect(page.locator(".grid")).toBeInViewport();
 });
+
+test("intro sur téléphone : la grille du logo et la PR tiennent dans l'écran", async ({ page }) => {
+  await page.goto("./");
+  const intro = page.locator(".intro");
+  await expect(intro.locator(".iplay")).toHaveClass(/show/);
+  const vw = page.viewportSize()!.width;
+  const vh = page.viewportSize()!.height;
+  for (const sel of [".igrid", ".ipr", ".iskip"]) {
+    const b = (await intro.locator(sel).boundingBox())!;
+    expect(b.x).toBeGreaterThanOrEqual(0);
+    expect(b.x + b.width).toBeLessThanOrEqual(vw);
+    expect(b.y + b.height).toBeLessThanOrEqual(vh);
+  }
+  await intro.locator(".iskip").tap();
+  await expect(intro).toHaveCount(0);
+});
