@@ -298,7 +298,14 @@ export class Game {
     }
     for (const word of this.words) word.clueEl?.classList.toggle("active", word.index === w.index);
     this.clueBar.innerHTML = `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clueHtml(w.clue)}`;
-    w.clueEl?.scrollIntoView({ block: "nearest" });
+    // On fait défiler la liste des définitions seulement quand elle a sa propre barre de défilement (écran large),
+    // jamais la page entière : sur mobile la grille doit rester visible.
+    const side = w.clueEl?.closest<HTMLElement>(".side");
+    if (side && w.clueEl && side.scrollHeight > side.clientHeight + 1) {
+      const top = w.clueEl.getBoundingClientRect().top - side.getBoundingClientRect().top + side.scrollTop;
+      if (top < side.scrollTop || top + w.clueEl.offsetHeight > side.scrollTop + side.clientHeight)
+        side.scrollTop = top - side.clientHeight / 3;
+    }
   }
 
   private isLocked(key: string) {
