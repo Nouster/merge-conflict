@@ -141,3 +141,20 @@ test("#47 le clavier s'efface pour le merge final et en fin de partie", async ({
   await expect(page.locator("dialog.end")).toBeVisible();
   await expect(page.locator(".typing")).toBeHidden();
 });
+
+test("#58 grille validée : le clavier de la grille disparaît, la PR du merge final est visible", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  await expect(page.locator(".typing")).toBeVisible();
+  for (const w of ordered(g)) {
+    await selectWord(page, g, w);
+    for (const ch of w.answer) await page.locator(".typing .key", { hasText: new RegExp(`^${ch}$`) }).tap();
+    await page.locator(".key.enter").tap();
+  }
+  await expect(page.locator(".typing")).toBeHidden();
+  await expect(page.locator(".mystery .fx-pill")).toHaveText("Open");
+  await expect(page.locator(".mystery .fx-pill")).toBeInViewport();
+  await expect(page.locator(".guess")).not.toBeFocused(); // pas de clavier du téléphone ouvert sans prévenir
+  await guessMystery(page, g.mystery.answer);
+  await expect(page.locator("dialog.end")).toBeVisible();
+});
