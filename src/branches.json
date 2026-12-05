@@ -25,7 +25,7 @@
     "name": "Design patterns",
     "short": "Patterns",
     "branch": "feature/patterns",
-    "available": false
+    "available": true
   },
   {
     "id": "tests",
