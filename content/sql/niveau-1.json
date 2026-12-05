@@ -1,0 +1,63 @@
+{
+  "theme": "sql",
+  "level": 1,
+  "title": "Premières requêtes",
+  "seed": 11,
+  "mystery": {
+    "answer": "RELATIONNEL",
+    "clue": "Modèle de base de données où les informations sont rangées dans des tables liées entre elles.",
+    "fact": "Edgar F. Codd, chercheur chez IBM, a décrit ce modèle en 1970. SQL est né quelques années plus tard, toujours chez IBM."
+  },
+  "words": [
+    {
+      "answer": "TABLE",
+      "clue": "Ensemble de lignes qui ont toutes les mêmes colonnes.",
+      "fact": "Dans la théorie de Codd, une table s'appelle une relation, d'où le nom de base de données relationnelle."
+    },
+    {
+      "answer": "SELECT",
+      "clue": "Mot-clé qui lit des données.",
+      "fact": "C'est de loin l'instruction la plus utilisée : la plupart des applications lisent bien plus qu'elles n'écrivent."
+    },
+    {
+      "answer": "INSERT",
+      "clue": "Mot-clé qui ajoute une ligne.",
+      "fact": "On peut ajouter plusieurs lignes d'un coup : VALUES (…), (…), (…)."
+    },
+    {
+      "answer": "UPDATE",
+      "clue": "Mot-clé qui modifie des lignes existantes.",
+      "fact": "Oublier le WHERE avec cette instruction modifie toute la table : une erreur classique."
+    },
+    {
+      "answer": "DELETE",
+      "clue": "Mot-clé qui supprime des lignes.",
+      "fact": "Sans WHERE, elle vide la table. TRUNCATE fait de même, en général plus vite."
+    },
+    {
+      "answer": "WHERE",
+      "clue": "Clause qui filtre les lignes.",
+      "fact": "Elle s'applique avant le regroupement ; pour filtrer après un GROUP BY, on utilise HAVING."
+    },
+    {
+      "answer": "COLONNE",
+      "clue": "Une information présente dans chaque ligne, avec un type.",
+      "fact": "Dans les sources anglaises, on parle aussi d'attribut ou de champ (field)."
+    },
+    {
+      "answer": "LIGNE",
+      "clue": "Un enregistrement de la table.",
+      "fact": "On dit aussi tuple ou enregistrement (record)."
+    },
+    {
+      "answer": "REQUETE",
+      "clue": "Instruction envoyée à la base de données.",
+      "fact": "SQL signifie Structured Query Language : langage de requête structuré."
+    },
+    {
+      "answer": "CLE",
+      "clue": "Colonne (ou groupe de colonnes) qui identifie une ligne.",
+      "fact": "Une clé primaire ne peut pas être NULL et ne peut pas avoir de doublon."
+    }
+  ]
+}

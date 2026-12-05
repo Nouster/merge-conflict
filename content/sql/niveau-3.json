@@ -1,0 +1,63 @@
+{
+  "theme": "sql",
+  "level": 3,
+  "title": "Fiabilité et sécurité",
+  "seed": 33,
+  "mystery": {
+    "answer": "INTEGRITE",
+    "clue": "Les données restent justes et cohérentes, quoi qu'il arrive.",
+    "fact": "Contraintes, clés étrangères et transactions servent toutes ce même objectif."
+  },
+  "words": [
+    {
+      "answer": "TRANSACTION",
+      "clue": "`BEGIN; … COMMIT;` : tout ou rien.",
+      "fact": "Un virement bancaire est l'exemple classique : débiter un compte sans créditer l'autre serait catastrophique."
+    },
+    {
+      "answer": "ACID",
+      "clue": "Le sigle des quatre garanties d'une transaction fiable.",
+      "fact": "Le sigle a été proposé en 1983 par Theo Härder et Andreas Reuter."
+    },
+    {
+      "answer": "NORMALISATION",
+      "clue": "1NF, 2NF, 3NF : supprimer les redondances.",
+      "fact": "On « dénormalise » parfois volontairement pour accélérer les lectures, en acceptant des doublons."
+    },
+    {
+      "answer": "TRIGGER",
+      "clue": "`CREATE ___ maj_stock AFTER INSERT ON commande …`",
+      "fact": "En français, on parle de déclencheur : du code lancé automatiquement par la base."
+    },
+    {
+      "answer": "VERROU",
+      "clue": "`SELECT … FOR UPDATE` en pose un sur les lignes lues.",
+      "fact": "Deux transactions qui s'attendent mutuellement forment un interblocage (deadlock) ; la base en annule une."
+    },
+    {
+      "answer": "JDBC",
+      "clue": "`DriverManager.getConnection(url, utilisateur, motDePasse)` : l'API Java d'accès aux bases.",
+      "fact": "L'API existe depuis Java 1.1, en 1997. Chaque base fournit son pilote."
+    },
+    {
+      "answer": "INJECTION",
+      "clue": "`\"… WHERE nom = '\" + saisie + \"'\"` : la faille classique.",
+      "fact": "Elle figure depuis des années dans le classement OWASP des risques de sécurité web les plus critiques."
+    },
+    {
+      "answer": "ROLLBACK",
+      "clue": "`___;` : annuler toute la transaction en cours.",
+      "fact": "Un SAVEPOINT permet d'annuler seulement une partie de la transaction."
+    },
+    {
+      "answer": "PROCEDURE",
+      "clue": "`CALL calculer_primes(2026);` : appel d'une ___ stockée.",
+      "fact": "Le code s'exécute dans la base, au plus près des données, sans aller-retour réseau."
+    },
+    {
+      "answer": "CURSEUR",
+      "clue": "`ResultSet rs = st.executeQuery(…); while (rs.next())` : on avance ligne par ligne.",
+      "fact": "Côté base, un curseur parcourt un résultat ligne par ligne au lieu de tout charger en mémoire."
+    }
+  ]
+}
