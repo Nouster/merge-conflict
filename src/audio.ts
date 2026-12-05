@@ -1,0 +1,369 @@
+// Son du jeu, entièrement généré dans le navigateur (Web Audio) : aucun fichier audio.
+// - Ambiance « Lo-fi nocturne » dont le tempo et les instruments suivent le combo.
+// - Effets dans l'univers du dev : git push, cloche du terminal, disque dur, modem…
+// Coupé par défaut : le joueur active l'ambiance et/ou les effets, son choix est mémorisé.
+import { IS_DEVELOP } from "./env";
+
+export interface SoundSettings {
+  ambiance: boolean;
+  effets: boolean;
+  asked: boolean; // la question « Activer le son ? » a déjà été posée
+}
+
+const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
+const DEFAULTS: SoundSettings = { ambiance: false, effets: false, asked: false };
+
+export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end";
+
+/** Paliers de l'ambiance : tempo croissant avec le combo (×1 → ×3). */
+export const MUSIC_LEVELS = [72, 84, 98, 112, 128];
+
+class Sound {
+  settings: SoundSettings = this.load();
+  /** Journal des derniers sons demandés (utilisé par les tests de bout en bout). */
+  readonly log: { events: SoundEvent[]; music: { playing: boolean; level: number; crashes: number } } = {
+    events: [],
+    music: { playing: false, level: 0, crashes: 0 },
+  };
+
+  private ctx: AudioContext | null = null;
+  private master!: GainNode;
+  private musicBus!: GainNode;
+  private musicTone!: BiquadFilterNode;
+  private sfxBus!: GainNode;
+  private noise!: AudioBuffer;
+  private timer = 0;
+  private crackle: AudioBufferSourceNode | null = null;
+  private next = 0;
+  private step = 0;
+  private bpm = 72;
+  private level = 0;
+  private crashing = false;
+  private listeners = new Set<() => void>();
+
+  constructor() {
+    document.addEventListener("visibilitychange", () => {
+      if (!this.ctx) return;
+      if (document.hidden) void this.ctx.suspend();
+      else if (this.settings.ambiance || this.settings.effets) void this.ctx.resume();
+    });
+  }
+
+  // ── Réglages
+
+  private load(): SoundSettings {
+    try {
+      return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<SoundSettings>) };
+    } catch {
+      return { ...DEFAULTS };
+    }
+  }
+
+  set(patch: Partial<SoundSettings>) {
+    const before = this.settings;
+    this.settings = { ...this.settings, ...patch };
+    try {
+      localStorage.setItem(KEY, JSON.stringify(this.settings));
+    } catch {
+      /* navigation privée */
+    }
+    if (this.settings.ambiance || this.settings.effets) this.audio();
+    if (before.ambiance && !this.settings.ambiance) this.stopMusic();
+    this.listeners.forEach((fn) => fn());
+  }
+
+  /** Premier geste du joueur : le navigateur autorise enfin le son. */
+  unlock() {
+    if (!this.settings.ambiance && !this.settings.effets) return;
+    this.audio();
+    if (this.settings.ambiance) this.startMusic();
+  }
+
+  onChange(fn: () => void) {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  // ── Moteur
+
+  /** Crée le contexte audio (uniquement après un geste du joueur, sinon le navigateur le bloque). */
+  private audio(): AudioContext | null {
+    try {
+      if (!this.ctx) {
+        // Sur iPhone : respecter le bouton silencieux (son « d'ambiance », pas de « lecture »)
+        const nav = navigator as Navigator & { audioSession?: { type: string } };
+        if (nav.audioSession) nav.audioSession.type = "ambient";
+        const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        const c = (this.ctx = new AC());
+        const comp = c.createDynamicsCompressor();
+        this.master = c.createGain();
+        this.master.gain.value = 0.5;
+        this.master.connect(comp);
+        comp.connect(c.destination);
+        this.musicBus = c.createGain();
+        this.musicBus.gain.value = 0.55;
+        this.musicTone = c.createBiquadFilter();
+        this.musicTone.type = "lowpass";
+        this.musicTone.frequency.value = 2200;
+        this.musicBus.connect(this.musicTone);
+        this.musicTone.connect(this.master);
+        this.sfxBus = c.createGain();
+        this.sfxBus.gain.value = 0.9;
+        this.sfxBus.connect(this.master);
+        const len = c.sampleRate;
+        this.noise = c.createBuffer(1, len, c.sampleRate);
+        const d = this.noise.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (this.ctx.state === "suspended" && !document.hidden) void this.ctx.resume();
+      return this.ctx;
+    } catch {
+      return null;
+    }
+  }
+
+  private mf = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
+
+  private note(bus: AudioNode, f: number, t: number, dur: number, type: OscillatorType, g: number, cut = 8000, att = 0.005, f2?: number) {
+    const c = this.ctx!, o = c.createOscillator(), v = c.createGain(), lp = c.createBiquadFilter();
+    o.type = type;
+    o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    lp.type = "lowpass";
+    lp.frequency.value = cut;
+    v.gain.setValueAtTime(0.0001, t);
+    v.gain.linearRampToValueAtTime(g, t + att);
+    v.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp).connect(v).connect(bus);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+
+  /** Son carré à volume constant, comme le petit haut-parleur d'un PC. */
+  private beep(f: number, t: number, dur: number, g: number) {
+    const c = this.ctx!, o = c.createOscillator(), v = c.createGain(), lp = c.createBiquadFilter();
+    o.type = "square";
+    o.frequency.value = f;
+    lp.type = "lowpass";
+    lp.frequency.value = 3500;
+    v.gain.setValueAtTime(0.0001, t);
+    v.gain.linearRampToValueAtTime(g, t + 0.004);
+    v.gain.setValueAtTime(g, t + dur - 0.01);
+    v.gain.linearRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp).connect(v).connect(this.sfxBus);
+    o.start(t);
+    o.stop(t + dur + 0.02);
+  }
+
+  private hit(bus: AudioNode, t: number, dur: number, g: number, type: BiquadFilterType, f: number, q = 0.8, f2?: number) {
+    const c = this.ctx!, s = c.createBufferSource(), fl = c.createBiquadFilter(), v = c.createGain();
+    s.buffer = this.noise;
+    fl.type = type;
+    fl.frequency.setValueAtTime(f, t);
+    fl.Q.value = q;
+    if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    v.gain.setValueAtTime(g, t);
+    v.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(fl).connect(v).connect(bus);
+    s.start(t, Math.random() * 0.5);
+    s.stop(t + dur + 0.02);
+  }
+
+  private bell(f: number, t: number, g: number, dur: number) {
+    const b = this.sfxBus;
+    this.note(b, f, t, dur, "sine", g);
+    this.note(b, f * 2.01, t, dur * 0.6, "sine", g * 0.3);
+    this.note(b, f * 3.02, t, dur * 0.3, "sine", g * 0.12);
+  }
+
+  // ── Effets
+
+  /** Joue un effet dans `delay` ms (pour le caler sur une animation). */
+  sfx(ev: SoundEvent, delay = 0, arg = 0) {
+    if (!this.settings.effets) return;
+    this.log.events.push(ev);
+    if (this.log.events.length > 200) this.log.events.shift();
+    const c = this.audio();
+    if (!c) return;
+    const t = c.currentTime + 0.01 + delay / 1000;
+    const b = this.sfxBus;
+    switch (ev) {
+      case "type": // clic doux
+        this.note(b, 900 + Math.random() * 60, t, 0.03, "sine", 0.12);
+        break;
+      case "erase":
+        this.hit(b, t, 0.05, 0.3, "lowpass", 700);
+        break;
+      case "pipe": {
+        // disque dur qui travaille : petits grattements + choc de la tête de lecture
+        const n = 2 + Math.floor(Math.random() * 3);
+        for (let k = 0; k < n; k++) this.hit(b, t + k * 0.018 + Math.random() * 0.01, 0.012, 0.22, "bandpass", 3000 + Math.random() * 1500, 4);
+        this.note(b, 90, t, 0.03, "sine", 0.06);
+        break;
+      }
+      case "ok": {
+        // git push : souffle qui monte, puis « ding » (plus aigu avec le combo)
+        const up = [0, 0, 2, 4, 5, 7][Math.min(arg, 5)];
+        this.hit(b, t, 0.32, 0.25, "bandpass", 350, 1.5, 5000);
+        this.bell(this.mf(88 + up), t + 0.3, 0.09, 0.7);
+        break;
+      }
+      case "fail": // bips de panne au démarrage d'un PC : un long, deux courts
+        this.beep(880, t, 0.5, 0.05);
+        this.beep(880, t + 0.62, 0.13, 0.05);
+        this.beep(880, t + 0.85, 0.13, 0.05);
+        break;
+      case "err": // cloche du terminal
+        this.beep(750, t, 0.14, 0.06);
+        break;
+      case "up": {
+        // barre de progression : tics qui accélèrent, puis une petite validation
+        let d = 0;
+        for (let k = 0; k < 10; k++) {
+          this.note(b, 2200 + arg * 200, t + d, 0.012, "square", 0.025, 5000);
+          d += 0.06 - k * 0.0045;
+        }
+        this.note(b, this.mf(84 + arg * 2), t + d + 0.02, 0.12, "sine", 0.08);
+        break;
+      }
+      case "brk": // plantage qui grésille
+        for (let k = 0; k < 22; k++) {
+          this.note(b, 80 + Math.random() * 1800, t + k * 0.022, 0.03, Math.random() < 0.5 ? "square" : "sawtooth", 0.05 * (1 - k / 26), 4000);
+          if (k % 3 === 0) this.hit(b, t + k * 0.022, 0.02, 0.1, "bandpass", 1000 + Math.random() * 3000, 3);
+        }
+        break;
+      case "dbg": // point d'arrêt : le son ralentit et se fige
+        this.hit(b, t, 0.015, 0.2, "highpass", 4000);
+        this.note(b, 660, t + 0.02, 0.5, "triangle", 0.1, 3000, 0.005, 140);
+        this.note(b, 990, t + 0.02, 0.45, "sine", 0.04, 3000, 0.005, 210);
+        break;
+      case "merge": {
+        // modem 56k (≈ 1 s) puis jingle
+        [[697, 1209], [770, 1336], [852, 1477]].forEach(([a, z], k) => {
+          this.note(b, a, t + k * 0.09, 0.07, "sine", 0.05);
+          this.note(b, z, t + k * 0.09, 0.07, "sine", 0.05);
+        });
+        this.note(b, 2100, t + 0.35, 0.25, "sine", 0.04);
+        for (let k = 0; k < 6; k++) this.note(b, k % 2 ? 1300 : 2400, t + 0.6 + k * 0.05, 0.05, "square", 0.02, 4000);
+        this.hit(b, t + 0.9, 0.35, 0.07, "bandpass", 1800, 1);
+        [72, 76, 79, 83, 84].forEach((m, k) => this.note(b, this.mf(m), t + 1.35 + k * 0.08, 0.35, "triangle", 0.08, 4000));
+        break;
+      }
+      case "end": {
+        // terminal, bip de démarrage réussi, puis une note par étoile
+        for (let k = 0; k < 14; k++) this.note(b, 900 + Math.random() * 60, t + k * 0.05, 0.03, "sine", 0.1);
+        this.beep(1000, t + 1, 0.16, 0.05);
+        const stars = Math.max(1, Math.min(3, arg || 3));
+        [76, 79, 84].slice(0, stars).forEach((m, k) => this.bell(this.mf(m), t + 1.45 + k * 0.3, 0.1, 0.7));
+        break;
+      }
+    }
+  }
+
+  // ── Ambiance
+
+  startMusic() {
+    if (!this.settings.ambiance || this.timer) return;
+    const c = this.audio();
+    if (!c) return;
+    this.crackle = c.createBufferSource();
+    this.crackle.buffer = this.noise;
+    this.crackle.loop = true;
+    const bp = c.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 2500;
+    bp.Q.value = 0.5;
+    const g = c.createGain();
+    g.gain.value = 0.012;
+    this.crackle.connect(bp).connect(g).connect(this.musicBus);
+    this.crackle.start();
+    this.step = 0;
+    this.bpm = MUSIC_LEVELS[this.level];
+    this.next = c.currentTime + 0.08;
+    this.timer = window.setInterval(() => this.schedule(), 40);
+    this.log.music.playing = true;
+  }
+
+  stopMusic() {
+    clearInterval(this.timer);
+    this.timer = 0;
+    try {
+      this.crackle?.stop();
+    } catch {
+      /* déjà arrêté */
+    }
+    this.crackle = null;
+    this.log.music.playing = false;
+  }
+
+  /** Palier de combo : 0 (×1) à 4 (×3). Le tempo y glisse progressivement. */
+  setLevel(level: number) {
+    this.level = Math.max(0, Math.min(MUSIC_LEVELS.length - 1, level));
+    this.log.music.level = this.level;
+  }
+
+  /** Combo cassé : la musique « décroche » (son étouffé, glissando grave) puis repart à ×1. */
+  crash() {
+    this.level = 0;
+    this.log.music.level = 0;
+    if (!this.timer || !this.ctx) return;
+    this.log.music.crashes++;
+    const c = this.ctx, now = c.currentTime;
+    this.crashing = true;
+    const f = this.musicTone.frequency;
+    f.cancelScheduledValues(now);
+    f.setValueAtTime(f.value, now);
+    f.exponentialRampToValueAtTime(180, now + 0.35);
+    f.exponentialRampToValueAtTime(2200, now + 1.6);
+    window.setTimeout(() => (this.crashing = false), 1700);
+    this.note(this.musicBus, 220, now, 0.5, "sawtooth", 0.08, 8000, 0.005, 55);
+    this.bpm = MUSIC_LEVELS[0];
+    this.next = now + 0.5;
+  }
+
+  private schedule() {
+    const c = this.ctx!;
+    const target = MUSIC_LEVELS[this.level];
+    while (this.next < c.currentTime + 0.2) {
+      this.bpm += Math.sign(target - this.bpm) * Math.min(Math.abs(target - this.bpm), 1.5);
+      const sp = 60 / this.bpm / 4;
+      this.bar16(this.step, this.next, sp, this.level);
+      this.next += sp;
+      this.step++;
+    }
+    if (!this.crashing) this.musicTone.frequency.setTargetAtTime(2200 + this.level * 1500, c.currentTime, 0.3);
+  }
+
+  /** Une double-croche du lo-fi ; les instruments s'ajoutent avec le palier L. */
+  private bar16(s: number, t: number, sp: number, L: number) {
+    const m = this.musicBus;
+    const chords = [[57, 60, 64, 67], [50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59]];
+    const bass = [45, 38, 43, 36];
+    const bar = Math.floor(s / 16) % 4, i = s % 16, ch = chords[bar];
+    if (i === 0) ch.forEach((n, k) => this.note(m, this.mf(n), t + k * 0.02, sp * 15, "triangle", 0.05, 1100 + L * 400, 0.06));
+    if (L >= 3 && i === 8) ch.forEach((n) => this.note(m, this.mf(n), t, sp * 7, "triangle", 0.03, 2400, 0.02));
+    if (i === 0 || i === 10 || (L >= 3 && i === 8) || (L >= 4 && i === 14)) this.kick(t, 0.5);
+    if (i === 4 || i === 12) this.hit(m, t, 0.18, 0.12 + L * 0.02, "bandpass", 1800);
+    if (L >= 4 && i >= 13) this.hit(m, t, 0.08, 0.07 + (i - 13) * 0.03, "bandpass", 2200);
+    const hat = L >= 3 ? true : L >= 1 ? i % 2 === 0 : i % 4 === 2;
+    if (hat) this.hit(m, t, 0.04, L >= 3 ? 0.05 : 0.04, "highpass", 7500);
+    if (L >= 2 && (i === 0 || i === 6 || i === 8 || i === 11)) this.note(m, this.mf(bass[bar]), t, sp * 2.5, "sine", 0.22, 600);
+    if (L >= 2 && [2, 5, 9, 13].includes(i)) this.note(m, this.mf(ch[[2, 5, 9, 13].indexOf(i)] + 12), t, sp * 2.5, "sine", 0.06, 3000);
+    if (L >= 4) this.note(m, this.mf(ch[i % 4] + 24), t, sp * 0.8, "square", 0.018, 3500);
+    if (Math.random() < 0.15) this.hit(m, t + Math.random() * sp, 0.01, 0.06, "highpass", 3000);
+  }
+
+  private kick(t: number, g: number) {
+    const c = this.ctx!, o = c.createOscillator(), v = c.createGain();
+    o.frequency.setValueAtTime(140, t);
+    o.frequency.exponentialRampToValueAtTime(42, t + 0.18);
+    v.gain.setValueAtTime(g, t);
+    v.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+    o.connect(v).connect(this.musicBus);
+    o.start(t);
+    o.stop(t + 0.4);
+  }
+}
+
+export const sound = new Sound();
+(window as unknown as { __mcSound: Sound["log"] }).__mcSound = sound.log;

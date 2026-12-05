@@ -3,6 +3,7 @@ import { GRIDS, LEVELS, SCORE, THEMES, TOKEN_COST, gridFor } from "./config";
 import { h } from "./dom";
 import { COMMIT, IS_DEVELOP } from "./env";
 import { playIntro, shouldPlayIntro } from "./intro";
+import { sound } from "./audio";
 import { Game } from "./game";
 import { loadProgress, saveResult } from "./storage";
 import type { Grid, Result } from "./types";
@@ -148,6 +149,7 @@ function terminal(grid: Grid) {
 
 function end(grid: Grid, r: Result) {
   const { newBest } = saveResult(grid.id, r);
+  sound.sfx("end", 0, r.stars);
   const next = gridFor(grid.theme, grid.level + 1);
   const dialog = h(
     "dialog",
