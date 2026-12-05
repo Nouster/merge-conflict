@@ -126,6 +126,18 @@ function end(grid: Grid, r: Result) {
       h("li", {}, `Jetons gardés : ${r.tokensLeft} (+${r.tokensLeft * SCORE.tokenLeft})`),
     ),
     h(
+      "details",
+      { class: "facts" },
+      h("summary", {}, `Relire les anecdotes (${grid.words.length + 1})`),
+      h(
+        "dl",
+        {},
+        h("dt", {}, `Merge final : ${grid.mystery.answer}`),
+        h("dd", {}, grid.mystery.fact),
+        ...grid.words.flatMap((w) => [h("dt", {}, w.answer), h("dd", {}, w.fact)]),
+      ),
+    ),
+    h(
       "div",
       { class: "actions" },
       next ? h("a", { class: "btn primary", href: `#/${next.theme}/${next.level}` }, `Niveau ${next.level} →`) : null,

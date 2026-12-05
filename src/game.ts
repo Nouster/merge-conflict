@@ -27,6 +27,7 @@ interface WordState {
   fact: string;
   cells: string[];
   solved: boolean;
+  pts: number;
   lastAttempt: string; // dernière proposition refusée : la revalider telle quelle ne compte pas une 2e erreur
   clueEl?: HTMLElement;
 }
@@ -57,6 +58,8 @@ export class Game {
   private mysteryBox!: HTMLElement;
   private logList!: HTMLElement;
   private toast!: HTMLElement;
+  private fact!: { box: HTMLElement; title: HTMLElement; text: HTMLElement };
+  private logCount!: HTMLElement;
   private live!: HTMLElement;
   private tokenButtons: HTMLButtonElement[] = [];
   private validateBtn!: HTMLButtonElement;
@@ -90,7 +93,7 @@ export class Game {
 
     // Cases
     g.words.forEach((w, i) => {
-      const ws: WordState = { index: i, number: w.number, dir: w.dir, answer: w.answer, clue: w.clue, fact: w.fact, cells: [], solved: false, lastAttempt: "" };
+      const ws: WordState = { index: i, number: w.number, dir: w.dir, answer: w.answer, clue: w.clue, fact: w.fact, cells: [], solved: false, lastAttempt: "", pts: 0 };
       for (let j = 0; j < w.answer.length; j++) {
         const r = w.row + (w.dir === "down" ? j : 0);
         const c = w.col + (w.dir === "across" ? j : 0);
@@ -147,9 +150,16 @@ export class Game {
         "div",
         { class: "stats" },
         h("span", { class: "stat" }, h("span", { class: "muted" }, "score "), this.stats.score),
-        h("span", { class: "stat combo" }, h("span", { class: "muted" }, "combo "), this.stats.combo),
-        h("span", { class: "stat", title: "Jetons de debug" }, h("span", { class: "muted" }, "jetons "), this.stats.tokens),
+        h("span", { class: "stat combo" }, h("span", { class: "muted wide-only" }, "combo "), this.stats.combo),
+        h("span", { class: "stat", title: "Jetons de debug" }, h("span", { class: "muted wide-only" }, "jetons "), this.stats.tokens),
         h("span", { class: "stat" }, h("span", { class: "muted" }, "erreurs "), this.stats.errors),
+      ),
+      h(
+        "button",
+        { class: "logbtn", title: "Voir le git log : toutes les anecdotes des mots trouvés", onclick: () => this.showLog() },
+        h("span", { class: "wide-only" }, "git "),
+        "log ",
+        (this.logCount = h("span", { class: "badge" }, "0")),
       ),
     );
 
@@ -234,7 +244,7 @@ export class Game {
           ...this.words
             .filter((w) => w.dir === dir)
             .map((w) => {
-              const li = h("li", { onclick: () => this.selectWord(w.index) }, h("span", { class: "n" }, String(w.number)), h("span", { html: clueHtml(w.clue) }));
+              const li = h("li", { onclick: () => (w.solved ? this.showFact(w) : this.selectWord(w.index)) }, h("span", { class: "n" }, String(w.number)), h("span", { html: clueHtml(w.clue) }));
               w.clueEl = li;
               return li;
             }),
@@ -243,6 +253,17 @@ export class Game {
 
     this.logList = h("ol", { class: "log" }, h("li", { class: "muted empty" }, "Aucun commit pour l'instant."));
     this.toast = h("div", { class: "toast", role: "status", hidden: true, onclick: () => (this.toast.hidden = true) });
+    const factTitle = h("p", { class: "fact-title" });
+    const factText = h("p", { class: "fact-text" });
+    const factBox = h(
+      "section",
+      { class: "factcard empty", "aria-live": "polite" },
+      h("button", { class: "icon close", "aria-label": "Fermer l'anecdote", onclick: () => this.closeFact() }, "×"),
+      factTitle,
+      factText,
+    );
+    this.fact = { box: factBox, title: factTitle, text: factText };
+    this.closeFact();
     this.live = h("div", { class: "sr-only", "aria-live": "polite" });
 
     this.root.append(
@@ -250,14 +271,14 @@ export class Game {
       h(
         "div",
         { class: "layout" },
-        h("section", { class: "board" }, clueNav, h("div", { class: "grid-wrap" }, board), h("div", { class: "dock" }, tools, this.toast), keyboard, this.mysteryBox),
+        h("section", { class: "board" }, clueNav, h("div", { class: "grid-wrap" }, board), factBox, h("div", { class: "dock" }, tools, this.toast), keyboard, this.mysteryBox),
         h(
           "aside",
           { class: "side" },
           h("p", { class: "rules muted" }, h("strong", {}, `${this.rules.name} · ${g.title}. `), this.rules.summary),
           list("across", "Horizontal →"),
           list("down", "Vertical ↓"),
-          h("div", { class: "log-wrap" }, h("h3", {}, "git log"), this.logList),
+          h("div", { class: "log-wrap", id: "git-log" }, h("h3", {}, "git log"), this.logList),
         ),
       ),
       this.live,
@@ -279,6 +300,9 @@ export class Game {
     }
     this.current.cell = key;
     this.paintSelection();
+    // Toucher un mot déjà validé rouvre son anecdote
+    const chosen = this.words[this.current.word];
+    if (chosen.solved) this.showFact(chosen);
   }
 
   private selectWord(i: number, cellKey?: string) {
@@ -547,9 +571,12 @@ export class Game {
       ),
       h("p", { class: "fact" }, w.fact),
     );
+    li.addEventListener("click", () => this.showFact(w));
     this.logList.prepend(li);
+    this.logCount.textContent = String(this.words.filter((x) => x.solved).length);
+    w.pts = pts;
     const combo = this.streak >= 2 ? ` · combo ×${this.multiplier()}` : "";
-    this.showToast(`<strong>${w.answer}</strong> ${pts ? `+${pts}` : ""}${combo}<br><span class="muted">Le savais-tu ?</span> ${escapeHtml(w.fact)}`);
+    this.showFact(w, combo);
     this.say(`${w.answer} trouvé.`);
   }
 
@@ -683,7 +710,7 @@ export class Game {
       this.mysteryBox.classList.remove("pending");
       this.paintMystery();
       this.refreshStats();
-      this.showToast(`<strong>Merge final : ${this.grid.mystery.answer}</strong> +${bonus}<br><span class="muted">Le savais-tu ?</span> ${escapeHtml(this.grid.mystery.fact)}`);
+      this.setFact(`Merge final : ${this.grid.mystery.answer} · +${bonus}`, this.grid.mystery.fact);
       this.say(`Merge final trouvé, bonus ${bonus}.`);
       this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
       if (gridDone) this.finish();
@@ -721,6 +748,36 @@ export class Game {
     this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(this.rules.tokens - this.tokens) || "—";
     this.stats.errors.textContent = String(this.errors);
     for (const b of this.tokenButtons) b.disabled = this.finished || Number(b.dataset.cost) > this.tokens;
+  }
+
+  // ───────────────────────────── « Le savais-tu ? »
+  // La carte reste affichée jusqu'à ce que le joueur la ferme ou qu'un autre mot soit trouvé.
+
+  private showFact(w: WordState, extra = "") {
+    this.setFact(`${w.answer} · ${w.pts ? `+${w.pts}` : "+0"}${extra}`, w.fact);
+  }
+
+  private setFact(title: string, text: string) {
+    this.fact.title.innerHTML = `<span class="tag">Le savais-tu ?</span> ${escapeHtml(title)}`;
+    this.fact.text.textContent = text;
+    this.fact.box.classList.remove("empty");
+  }
+
+  private closeFact() {
+    this.fact.box.classList.add("empty");
+    this.fact.title.innerHTML = `<span class="tag">Le savais-tu ?</span>`;
+    this.fact.text.textContent = this.words.some((w) => w.solved)
+      ? "Touche un mot validé (dans la grille ou la liste) pour relire son anecdote."
+      : "Trouve un mot pour débloquer son anecdote.";
+  }
+
+  private showLog() {
+    const wrap = this.root.querySelector<HTMLElement>("#git-log");
+    if (!wrap) return;
+    wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    wrap.classList.remove("flash");
+    void wrap.offsetWidth;
+    wrap.classList.add("flash");
   }
 
   private toastTimer = 0;
