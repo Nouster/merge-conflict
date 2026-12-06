@@ -1,0 +1,151 @@
+{
+  "id": "sql-1",
+  "theme": "sql",
+  "level": 1,
+  "title": "Premières requêtes",
+  "width": 11,
+  "height": 10,
+  "mystery": {
+    "answer": "RELATIONNEL",
+    "clue": "Modèle de base de données où les informations sont rangées dans des tables liées entre elles.",
+    "fact": "Edgar F. Codd, chercheur chez IBM, a décrit ce modèle en 1970. SQL est né quelques années plus tard, toujours chez IBM.",
+    "cells": [
+      [
+        3,
+        10
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        7,
+        3
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "UPDATE",
+      "clue": "Mot-clé qui modifie des lignes existantes.",
+      "fact": "Oublier le WHERE avec cette instruction modifie toute la table : une erreur classique."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 6,
+      "answer": "LIGNE",
+      "clue": "Un enregistrement de la table.",
+      "fact": "On dit aussi tuple ou enregistrement (record)."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 4,
+      "col": 6,
+      "answer": "TABLE",
+      "clue": "Ensemble de lignes qui ont toutes les mêmes colonnes.",
+      "fact": "Dans la théorie de Codd, une table s'appelle une relation, d'où le nom de base de données relationnelle."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "COLONNE",
+      "clue": "Une information présente dans chaque ligne, avec un type.",
+      "fact": "Dans les sources anglaises, on parle aussi d'attribut ou de champ (field)."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "CLE",
+      "clue": "Colonne (ou groupe de colonnes) qui identifie une ligne.",
+      "fact": "Une clé primaire ne peut pas être NULL et ne peut pas avoir de doublon."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "REQUETE",
+      "clue": "Instruction envoyée à la base de données.",
+      "fact": "SQL signifie Structured Query Language : langage de requête structuré."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "DELETE",
+      "clue": "Mot-clé qui supprime des lignes.",
+      "fact": "Sans WHERE, elle vide la table. TRUNCATE fait de même, en général plus vite."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "WHERE",
+      "clue": "Clause qui filtre les lignes.",
+      "fact": "Elle s'applique avant le regroupement ; pour filtrer après un GROUP BY, on utilise HAVING."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "SELECT",
+      "clue": "Mot-clé qui lit des données.",
+      "fact": "C'est de loin l'instruction la plus utilisée : la plupart des applications lisent bien plus qu'elles n'écrivent."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 4,
+      "answer": "INSERT",
+      "clue": "Mot-clé qui ajoute une ligne.",
+      "fact": "On peut ajouter plusieurs lignes d'un coup : VALUES (…), (…), (…)."
+    }
+  ]
+}

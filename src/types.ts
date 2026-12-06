@@ -38,6 +38,8 @@ export interface Theme {
   short: string;
   branch: string;
   available: boolean;
+  /** Couleur de la branche dans le git graph de l'accueil. */
+  color: string;
 }
 
 export interface Result {

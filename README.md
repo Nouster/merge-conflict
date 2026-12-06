@@ -41,6 +41,12 @@ La progression (records, étoiles) reste dans le navigateur du joueur.
 
 Avec le réglage système « réduire les animations », seules les couleurs changent.
 
+**Son** (coupé par défaut, généré dans le navigateur, sans fichier audio) : une question « Activer le son ? » s'affiche une fois au-dessus de la grille, puis deux boutons dans la barre du haut :
+- **ambiance** : musique lo-fi dont le tempo (72 → 128 BPM) et les instruments suivent le combo ; elle « décroche » quand le combo casse ;
+- **effets** : clic doux à la frappe, disque dur pendant la pipeline, `git push` pour un mot validé, bips de panne de PC pour une lettre fausse, cloche du terminal pour un conflit, barre de progression quand le combo monte, plantage quand il casse, point d'arrêt pour un jeton de debug, modem 56k pour le merge final, bip de démarrage réussi en fin de grille.
+
+Sur iPhone, le mode silencieux est respecté.
+
 **Introduction** : en arrivant sur l'accueil, un conflit git se résout en grille de mots croisés (MERGE et CONFLICT reliés par GIT), puis une pull request est validée (≈ 5,5 s). Elle se joue une fois par visite, se passe d'un toucher ou d'une touche, et n'apparaît ni sur un lien direct vers une grille ni avec « réduire les animations ». Pour la revoir : ajouter `?intro` à l'adresse.
 
 ## Ajouter une grille
@@ -52,13 +58,40 @@ Avec le réglage système « réduire les animations », seules les couleurs cha
 
 Dans une définition, le texte entre `accents graves` s'affiche comme du code.
 
+## Fiches notions
+
+Chaque mot (et chaque merge final) a une fiche détaillée, centrée sur Java : `content/fiches/<thème>/<mot>.md` (nom du fichier = mot en minuscules).
+
+```markdown
+---
+mot: HERITAGE          # réponse de la grille
+titre: Héritage
+niveau: 1              # niveau de la grille où le mot apparaît
+voir_aussi: [REDEFINITION, SUPER]   # autres mots du thème
+docs:
+  - titre: The Java Tutorials – Inheritance
+    url: https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html
+---
+
+## Définition
+## Analogie
+## En Java        (un bloc ```java obligatoire)
+## Pièges courants
+## À retenir
+```
+
+`npm run validate` vérifie chaque fiche (en-tête, sections dans l'ordre, exemple Java, liens `voir_aussi`, liens `https://`). Avec `FICHES_STRICT=1` (activé en CI), un mot de grille sans fiche est une erreur. La 3e section s'appelle « En Java », ou « En pratique » pour un exemple dans un autre langage (`sql`, `bash`, `yaml`, `dockerfile`). `npm run check:examples` vérifie chaque exemple : Java compilé (JDK 17+, `javac --release 17`, avec JUnit 5, Mockito et AssertJ téléchargés par `npm run java-libs`), SQL exécuté sur SQLite en mémoire, shell relu par `bash -n`, YAML analysé, Dockerfile relu ; la CI le fait aussi. `npm run test:unit` teste le validateur lui-même.
+
+Les exemples ne déclarent pas de classe `public` (chaque bloc est compilé seul, dans un fichier `Exemple.java`).
+
 ## Développement
 
 ```bash
 npm install
 npm run dev        # serveur local
 npm run grids      # régénère les grilles depuis content/
-npm run validate   # vérifie les grilles
+npm run validate   # vérifie les grilles et les fiches
+npm run test:unit  # tests du validateur de fiches
 npm run build      # validation + typage + build dans dist/
 npm run test:e2e   # tests de bout en bout sur le build (Playwright)
 ```
@@ -93,3 +126,11 @@ GitHub Pages ne publie qu'un site par dépôt : la CI construit donc `main` et `
 5. sur `main` et `develop` : construit les deux branches et déploie le site complet sur GitHub Pages, seulement si tout est vert.
 
 Les pull requests passent par les quatre premières étapes, sans déploiement. En cas d'échec, le rapport Playwright (captures, traces) est téléchargeable depuis le run, dans les artefacts.
+
+## Patch notes
+
+Les nouveautés sont décrites dans [`CHANGELOG.md`](CHANGELOG.md), écrit pour les joueurs (pas la liste des commits), sans dates :
+
+- chaque PR qui change quelque chose pour le joueur ajoute une ligne `- feat: …` ou `- fix: …` dans la section `## À venir · …` ;
+- lors d'une PR `develop → main`, la section « À venir » devient la nouvelle version (`## v1.2.0 · Titre`), et une section « À venir » vide est recréée ;
+- `npm run validate` vérifie le format ; le jeu affiche ces versions dans sa page Patch notes, générée au build.

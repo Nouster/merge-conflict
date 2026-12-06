@@ -1,0 +1,151 @@
+{
+  "id": "git-3",
+  "theme": "git",
+  "level": 3,
+  "title": "Réparer l'histoire",
+  "width": 10,
+  "height": 11,
+  "mystery": {
+    "answer": "PULLREQUEST",
+    "clue": "Demande de fusion qu'on relit et commente avant de l'accepter.",
+    "fact": "GitLab parle de merge request. Sur GitHub, la fonctionnalité existe depuis 2008.",
+    "cells": [
+      [
+        3,
+        6
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        7
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "REFLOG",
+      "clue": "`git ___` : le journal de tous les déplacements de HEAD, même des commits « perdus ».",
+      "fact": "Les entrées de ce journal sont conservées 90 jours par défaut : c'est le filet de sécurité de Git."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "CHERRYPICK",
+      "clue": "`git ______-____ a1b2c3` : appliquer un seul commit pris sur une autre branche.",
+      "fact": "Très utilisé pour reporter un correctif urgent sur une branche de version déjà publiée."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "BLAME",
+      "clue": "`git ___ Panier.java` : qui a modifié chaque ligne, et quand.",
+      "fact": "Malgré son nom (« blâmer »), elle sert surtout à retrouver le contexte d'une ligne de code."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "REVERT",
+      "clue": "`git ___ a1b2c3` : annuler un commit en créant un commit inverse.",
+      "fact": "C'est la bonne façon d'annuler un commit déjà partagé : l'historique n'est pas réécrit."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "SUBMODULE",
+      "clue": "`git ___ add https://…/lib.git lib` : un dépôt dans un dépôt.",
+      "fact": "Après un clone, il faut penser à git submodule update --init, sinon le dossier reste vide."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "RESET",
+      "clue": "`git ___ --hard HEAD~1` : revenir en arrière en effaçant.",
+      "fact": "Trois modes : --soft garde les modifications indexées, --mixed les garde non indexées, --hard les supprime."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "HOOK",
+      "clue": "`.git/hooks/pre-commit` : script lancé automatiquement par Git.",
+      "fact": "Des outils comme Husky (JavaScript) ou pre-commit (Python) partagent ces scripts avec toute l'équipe."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "BISECT",
+      "clue": "`git ___ start`, puis `good` et `bad` : recherche dichotomique du commit fautif.",
+      "fact": "Sur 1 000 commits, une dizaine d'essais suffisent pour trouver celui qui a introduit le bug."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 5,
+      "col": 0,
+      "answer": "SQUASH",
+      "clue": "`pick a1b2` devient `s a1b2` dans un rebase interactif : on fusionne des commits.",
+      "fact": "Sur GitHub, l'option « Squash and merge » réunit tous les commits d'une pull request en un seul."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "AMEND",
+      "clue": "`git commit --___` : corriger le dernier commit.",
+      "fact": "Comme le commit est recréé, son identifiant change : à éviter s'il a déjà été poussé."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "theme": "tests",
+  "level": 3,
+  "title": "Stratégie et qualité",
+  "seed": 33,
+  "mystery": {
+    "answer": "REFACTORING",
+    "clue": "Troisième temps du TDD, après rouge et vert : améliorer le code sans changer ce qu'il fait.",
+    "fact": "Le livre « Refactoring » de Martin Fowler (1999) catalogue des dizaines de transformations, comme « Extract Method »."
+  },
+  "words": [
+    {
+      "answer": "PYRAMIDE",
+      "clue": "Beaucoup de tests unitaires à la base, peu de tests de bout en bout au sommet.",
+      "fact": "La pyramide des tests a été popularisée par Mike Cohn dans « Succeeding with Agile » (2009)."
+    },
+    {
+      "answer": "INTEGRATION",
+      "clue": "`@SpringBootTest` : on teste plusieurs couches ensemble, test d'___.",
+      "fact": "Un test d'intégration est plus lent qu'un test unitaire, mais il trouve les erreurs de branchement entre composants."
+    },
+    {
+      "answer": "MUTATION",
+      "clue": "Test de ___ : on modifie le code exprès pour voir si les tests le remarquent.",
+      "fact": "En Java, l'outil PIT change par exemple un > en >= : si aucun test ne casse, le mutant « survit »."
+    },
+    {
+      "answer": "FLAKY",
+      "clue": "`@RepeatedTest(100)` révèle ce test qui passe ou échoue au hasard.",
+      "fact": "Chez Google, environ 1,5 % des exécutions de tests ont donné un résultat instable, selon une étude interne publiée en 2016."
+    },
+    {
+      "answer": "CONTRAT",
+      "clue": "Test de ___ : le client et le fournisseur d'une API vérifient qu'ils sont d'accord.",
+      "fact": "Pact est un outil répandu pour les tests de contrat entre microservices."
+    },
+    {
+      "answer": "SONAR",
+      "clue": "Plateforme ___Qube : bugs, dette technique et couverture, notés de A à E.",
+      "fact": "SonarQube attribue une note de A à E à la fiabilité, la sécurité et la maintenabilité du code."
+    },
+    {
+      "answer": "LINT",
+      "clue": "`npm run ___` : outil qui repère les erreurs de style et les pièges sans exécuter le code.",
+      "fact": "Le premier lint a été écrit en 1978 par Stephen Johnson pour le langage C, aux Bell Labs."
+    },
+    {
+      "answer": "BDD",
+      "clue": "`Given … When … Then …` : développement piloté par le comportement.",
+      "fact": "Dan North a créé le BDD vers 2006 pour mieux expliquer le TDD : parler de comportements plutôt que de tests."
+    },
+    {
+      "answer": "CHARGE",
+      "clue": "Test de ___ : beaucoup d'utilisateurs en même temps.",
+      "fact": "JMeter et Gatling sont deux outils de test de charge très utilisés dans l'écosystème Java."
+    },
+    {
+      "answer": "ASSERTJ",
+      "clue": "`import static org.___.core.api.Assertions.assertThat;`",
+      "fact": "AssertJ est une bibliothèque d'assertions « fluides » : on enchaîne les vérifications comme une phrase."
+    }
+  ]
+}

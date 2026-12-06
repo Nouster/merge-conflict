@@ -15,10 +15,20 @@ test("site develop : bandeau, titre et progression à part", async ({ page }) =>
   for (const w of ordered(g)) await solveWord(page, g, w);
   await expect(page.locator("dialog.end")).toContainText("Branch merged");
   const keys = await page.evaluate(() => Object.keys(localStorage));
-  expect(keys).toEqual(["merge-conflict:develop:progress:v1"]);
+  expect(keys).toContain("merge-conflict:develop:progress:v1");
+  // Tout ce que le site de test enregistre est à part de la production
+  for (const k of keys) expect(k).toMatch(/^merge-conflict:develop:/);
 });
 
 test("site develop : le lien mène à la production", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator(".envbar a")).toHaveAttribute("href", "../");
+});
+
+test("site develop : notions débloquées gardées à part de la production", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  await guessMystery(page, g.mystery.answer);
+  const keys = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes("notions")));
+  expect(keys).toEqual(["merge-conflict:develop:notions:v1"]);
 });

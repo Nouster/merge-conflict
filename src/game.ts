@@ -1,9 +1,21 @@
 import { SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
-import { FxLayer, RUN, STEP, reducedMotion, vibrate } from "./fx";
+import { sound } from "./audio";
+import { unlockNotion } from "./notions";
+import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
+import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 
 type CellState = "empty" | "filled" | "correct" | "wrong" | "revealed";
+
+/** Icône de pull request (ouverte ou mergée), comme sur GitHub. */
+const prIcon = (merged: boolean) =>
+  h("span", {
+    "aria-hidden": "true",
+    html: merged
+      ? '<svg width="14" height="14" viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="8" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M4 5.5v5M4 5.5c0 2.5 2 2.5 6 2.5" fill="none" stroke="#fff" stroke-width="1.6"/></svg>'
+      : '<svg width="14" height="14" viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M4 5.5v5M12 10.5V6a2 2 0 0 0-2-2H8" fill="none" stroke="#fff" stroke-width="1.6"/></svg>',
+  });
 
 interface Cell {
   key: string;
@@ -34,7 +46,7 @@ interface WordState {
 }
 
 const k = (r: number, c: number) => `${r},${c}`;
-const KEYBOARD = ["AZERTYUIOP", "QSDFGHJKLM", "WXCVBN⌫⏎"];
+const KEYBOARD = ["AZERTYUIOP", "QSDFGHJKLM", "⌫WXCVBN⏎"]; // effacer à gauche, valider à droite : impossible de les confondre
 
 export class Game {
   private rules: LevelRules;
@@ -59,17 +71,23 @@ export class Game {
   private mysteryBox!: HTMLElement;
   private logList!: HTMLElement;
   private toast!: HTMLElement;
-  private fact!: { box: HTMLElement; title: HTMLElement; text: HTMLElement };
+  private fact!: { box: HTMLElement; title: HTMLElement; text: HTMLElement; more: HTMLButtonElement; mot: string };
   private logCount!: HTMLElement;
   private live!: HTMLElement;
   private tokenButtons: HTMLButtonElement[] = [];
+  private typing!: HTMLElement;
+  private typingObserver?: ResizeObserver;
   private validateBtn!: HTMLButtonElement;
   private fx!: FxLayer;
   private shownScore = 0;
   private scoreAnim = 0;
   private prevStreak = 0;
+  private prReady?: { pill: HTMLElement; waiting: HTMLElement }; // grille validée : la carte du merge final est une PR qui attend
   private mysteryShown = false; // le mot s'affiche dans les emplacements (après l'animation de la PR)
   private onKey = (e: KeyboardEvent) => this.handleKey(e);
+  private unlockSound = () => sound.unlock();
+  private offSound: () => void = () => {};
+  private soundBtns!: { ambiance: HTMLButtonElement; effets: HTMLButtonElement };
 
   constructor(
     private grid: Grid,
@@ -85,10 +103,69 @@ export class Game {
     parent.replaceChildren(this.root);
     document.addEventListener("keydown", this.onKey);
     this.selectWord(0);
+    // Le navigateur n'autorise le son qu'après un geste du joueur
+    document.addEventListener("pointerdown", this.unlockSound);
+    document.addEventListener("keydown", this.unlockSound);
+    this.offSound = sound.onChange(() => this.paintSound());
+    sound.setLevel(0);
+    sound.startMusic();
+    if (!sound.settings.asked) this.askSound();
   }
 
   destroy() {
     document.removeEventListener("keydown", this.onKey);
+    closeFiche();
+    this.typingObserver?.disconnect();
+    document.documentElement.classList.remove("guessing", "typing-off");
+    document.documentElement.style.removeProperty("--typing-h");
+    document.removeEventListener("pointerdown", this.unlockSound);
+    document.removeEventListener("keydown", this.unlockSound);
+    this.offSound();
+    sound.stopMusic();
+    this.root.querySelector(".soundask")?.remove();
+  }
+
+  // ───────────────────────────── son
+
+  private paintSound() {
+    for (const k of ["ambiance", "effets"] as const) {
+      const on = sound.settings[k];
+      this.soundBtns[k].setAttribute("aria-pressed", String(on));
+      this.soundBtns[k].classList.toggle("on", on);
+    }
+  }
+
+  private toggleSound(k: "ambiance" | "effets") {
+    sound.set({ [k]: !sound.settings[k], asked: true });
+    if (k === "ambiance" && sound.settings.ambiance) {
+      sound.setLevel(this.musicLevel());
+      sound.startMusic();
+    }
+    this.root.querySelector(".soundask")?.remove();
+  }
+
+  private musicLevel() {
+    return Math.max(0, Math.min(this.streak, 5) - 1);
+  }
+
+  /** Une seule fois : proposer d'activer le son (coupé par défaut). */
+  private askSound() {
+    const choose = (ambiance: boolean, effets: boolean) => {
+      sound.set({ ambiance, effets, asked: true });
+      sound.setLevel(this.musicLevel());
+      sound.startMusic();
+      bar.remove();
+    };
+    const bar = h(
+      "div",
+      { class: "soundask", role: "dialog", "aria-label": "Activer le son ?" },
+      h("span", {}, "Activer le son ?"),
+      h("button", { class: "btn primary", onclick: () => choose(true, true) }, "Ambiance + effets"),
+      h("button", { class: "btn", onclick: () => choose(false, true) }, "Effets seuls"),
+      h("button", { class: "btn", onclick: () => choose(false, false) }, "Non merci"),
+    );
+    // Dans la page, au-dessus de la grille : la question ne cache ni la grille ni le clavier
+    this.root.querySelector(".board")?.prepend(bar);
   }
 
   // ───────────────────────────── construction de l'interface
@@ -173,6 +250,15 @@ export class Game {
         h("span", { class: "stat", title: "Jetons de debug" }, h("span", { class: "muted wide-only" }, "jetons "), this.stats.tokens),
         h("span", { class: "stat" }, h("span", { class: "muted" }, "erreurs "), this.stats.errors),
       ),
+      (() => {
+        const mk = (k: "ambiance" | "effets", icon: string, label: string) =>
+          h("button", { class: "sndbtn", type: "button", "aria-pressed": "false", title: `Son : ${label}`, onclick: () => this.toggleSound(k) }, h("span", { "aria-hidden": "true", html: icon }), h("span", { class: "wide-only" }, label));
+        this.soundBtns = {
+          ambiance: mk("ambiance", '<svg width="14" height="14" viewBox="0 0 16 16"><path d="M6 12.5V3l8-2v9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="currentColor"/><circle cx="12" cy="10.5" r="2" fill="currentColor"/></svg>', "ambiance"),
+          effets: mk("effets", '<svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>', "effets"),
+        };
+        return h("div", { class: "sound" }, this.soundBtns.ambiance, this.soundBtns.effets);
+      })(),
       h(
         "button",
         { class: "logbtn", title: "Voir le git log : toutes les anecdotes des mots trouvés", onclick: () => this.showLog() },
@@ -226,12 +312,15 @@ export class Game {
       "div",
       { class: "tools" },
       tool("Révéler la lettre", TOKEN_COST.letter, () => this.revealLetter(), "Affiche la bonne lettre dans la case sélectionnée"),
-      tool("Vérifier le mot", TOKEN_COST.check, () => this.checkCurrent(), "Montre les lettres justes et fausses du mot sélectionné, sans compter d'erreur"),
+      // Niveau 1 : un commit raté montre déjà les lettres fausses, le linter n'apporterait rien
+      this.rules.check === "letter"
+        ? null
+        : tool("Linter le mot", TOKEN_COST.check, () => this.checkCurrent(), "Montre les lettres justes et fausses du mot sélectionné, même incomplet, sans compter d'erreur"),
       tool("Révéler le mot", TOKEN_COST.word, () => this.revealWord(), "Remplit le mot sélectionné (il ne rapporte aucun point)"),
       (this.validateBtn =
         this.rules.check === "merge"
-          ? h("button", { class: "btn primary merge", onclick: () => this.validate(), title: "Vérifie tous les mots complets (Entrée)" }, "git merge")
-          : h("button", { class: "btn primary validate", onclick: () => this.validate(), title: "Valide le mot sélectionné (Entrée)" }, "Valider le mot ⏎")),
+          ? h("button", { class: "btn primary merge", onclick: () => this.validate(), title: "Vérifie toute la grille d'un coup, une fois entièrement remplie (Entrée)" }, "git merge")
+          : h("button", { class: "btn primary validate", onclick: () => this.validate(), title: "Commit le mot sélectionné : il est vérifié (Entrée)" }, "commit ⏎")),
     );
 
     // Clavier à l'écran (écrans tactiles)
@@ -244,11 +333,25 @@ export class Game {
           { class: "krow" },
           ...[...row].map((ch) =>
             ch === "⏎"
-              ? h("button", { class: "key enter", tabindex: "-1", onclick: () => this.validate() }, this.rules.check === "merge" ? "merge" : "Valider")
-              : h("button", { class: ch === "⌫" ? "key wide" : "key", tabindex: "-1", onclick: () => (ch === "⌫" ? this.backspace() : this.type(ch)) }, ch),
+              ? h("button", { class: "key enter", tabindex: "-1", onclick: () => this.validate() }, this.rules.check === "merge" ? "merge" : "commit")
+              : ch === "⌫"
+                ? h("button", { class: "key erase", tabindex: "-1", title: "Effacer la case précédente", onclick: () => this.backspace() }, "⌫")
+                : h("button", { class: "key", tabindex: "-1", onclick: () => this.type(ch) }, ch),
           ),
         ),
       ),
+    );
+
+    // Sur écran tactile, la définition et le clavier forment un bloc fixé en bas de l'écran (voir style.css)
+    this.typing = h("div", { class: "typing" }, clueNav, keyboard);
+    this.typingObserver = new ResizeObserver(() => document.documentElement.style.setProperty("--typing-h", `${this.typing.offsetHeight}px`));
+    this.typingObserver.observe(this.typing);
+    guessInput.addEventListener("focus", () => document.documentElement.classList.add("guessing"));
+    // Retour du clavier un peu après : le tap sur « Valider » doit atteindre le bouton avant que la mise en page ne bouge
+    guessInput.addEventListener("blur", () =>
+      setTimeout(() => {
+        if (document.activeElement !== guessInput) document.documentElement.classList.remove("guessing");
+      }, 300),
     );
 
     // Définitions
@@ -274,14 +377,16 @@ export class Game {
     this.toast = h("div", { class: "toast", role: "status", hidden: true, onclick: () => (this.toast.hidden = true) });
     const factTitle = h("p", { class: "fact-title" });
     const factText = h("p", { class: "fact-text" });
+    const factMore = h("button", { class: "fact-more", type: "button", hidden: true, onclick: () => openFiche(this.grid.theme, this.fact.mot) }, "Voir la fiche →");
     const factBox = h(
       "section",
       { class: "factcard empty", "aria-live": "polite" },
       h("button", { class: "icon close", "aria-label": "Fermer l'anecdote", onclick: () => this.closeFact() }, "×"),
       factTitle,
       factText,
+      factMore,
     );
-    this.fact = { box: factBox, title: factTitle, text: factText };
+    this.fact = { box: factBox, title: factTitle, text: factText, more: factMore, mot: "" };
     this.closeFact();
     this.live = h("div", { class: "sr-only", "aria-live": "polite" });
 
@@ -290,7 +395,7 @@ export class Game {
       h(
         "div",
         { class: "layout" },
-        h("section", { class: "board" }, clueNav, h("div", { class: "grid-wrap" }, boardWrap), factBox, h("div", { class: "dock" }, tools, this.toast), keyboard, this.mysteryBox),
+        h("section", { class: "board" }, this.typing, h("div", { class: "grid-wrap" }, boardWrap), factBox, h("div", { class: "dock" }, tools, this.toast), this.mysteryBox),
         h(
           "aside",
           { class: "side" },
@@ -303,6 +408,7 @@ export class Game {
       this.live,
     );
     this.refreshStats();
+    this.paintSound();
   }
 
   // ───────────────────────────── sélection et saisie
@@ -348,6 +454,7 @@ export class Game {
     for (const word of this.words) word.clueEl?.classList.toggle("active", word.index === w.index);
     this.clueBar.innerHTML = `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clueHtml(w.clue)}`;
     this.refreshValidate();
+    this.keepCellVisible();
     // On fait défiler la liste des définitions seulement quand elle a sa propre barre de défilement (écran large),
     // jamais la page entière : sur mobile la grille doit rester visible.
     const side = w.clueEl?.closest<HTMLElement>(".side");
@@ -356,6 +463,18 @@ export class Game {
       if (top < side.scrollTop || top + w.clueEl.offsetHeight > side.scrollTop + side.clientHeight)
         side.scrollTop = top - side.clientHeight / 3;
     }
+  }
+
+  /** Écran tactile : la case active reste visible entre la barre du haut et le clavier fixé en bas. */
+  private keepCellVisible() {
+    if (getComputedStyle(this.typing).position !== "fixed") return;
+    const el = this.cells.get(this.current.cell)?.el;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const top = (this.root.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0) + 8;
+    const bottom = this.typing.getBoundingClientRect().top - 8;
+    if (r.top < top) window.scrollBy({ top: r.top - top, behavior: "instant" });
+    else if (r.bottom > bottom) window.scrollBy({ top: r.bottom - bottom, behavior: "instant" });
   }
 
   private isLocked(key: string) {
@@ -372,7 +491,7 @@ export class Game {
   }
 
   private handleKey(e: KeyboardEvent) {
-    if (this.finished) return;
+    if (this.finished || isFicheOpen()) return; // la fiche ouverte garde le clavier
     const t = e.target as HTMLElement;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -438,19 +557,26 @@ export class Game {
     cell.value = ch;
     cell.state = "filled";
     this.paintCell(cell);
+    sound.sfx("type");
     const before = this.current.word;
     this.afterChange(cell);
     if (!this.finished && this.current.word === before) this.step(1);
   }
 
   private backspace() {
+    sound.sfx("erase");
     const key = this.current.cell;
     const cell = this.cells.get(key)!;
     if (!this.isLocked(key) && cell.value) this.clearCell(cell);
     else {
-      this.step(-1);
-      const prev = this.cells.get(this.current.cell)!;
-      if (!this.isLocked(prev.key)) this.clearCell(prev);
+      // Recule jusqu'à la dernière case modifiable du mot (les lettres déjà validées sont sautées) et l'efface
+      const w = this.words[this.current.word];
+      const prev = w.cells.slice(0, w.cells.indexOf(key)).reverse().find((c) => !this.isLocked(c));
+      if (prev) {
+        this.current.cell = prev;
+        this.clearCell(this.cells.get(prev)!);
+        this.paintSelection();
+      }
     }
     this.paintMystery();
     this.refreshValidate();
@@ -485,12 +611,20 @@ export class Game {
   /** Le bouton de validation s'allume quand le mot sélectionné est complet. */
   private refreshValidate() {
     if (!this.validateBtn) return;
+    const full = [...this.cells.values()].every((c) => c.value);
     const ready =
       this.rules.check === "merge"
-        ? this.words.some((w) => !w.solved && this.isFull(w))
+        ? full && this.words.some((w) => !w.solved)
         : !this.words[this.current.word].solved && this.isFull(this.words[this.current.word]);
+    const enter = this.root.querySelector(".key.enter");
     this.validateBtn.classList.toggle("ready", ready);
-    this.root.querySelector(".key.enter")?.classList.toggle("ready", ready);
+    enter?.classList.toggle("ready", ready);
+    // Niveau 3 : grisé tant que la grille n'est pas pleine (le bouton reste cliquable pour expliquer pourquoi)
+    const waiting = this.rules.check === "merge" && !full;
+    for (const b of [this.validateBtn, enter]) {
+      b?.classList.toggle("waiting", waiting);
+      b?.setAttribute("aria-disabled", String(waiting));
+    }
   }
 
   /** Validation explicite (bouton ou Entrée) : c'est le seul moment où une erreur peut être comptée. */
@@ -501,10 +635,10 @@ export class Game {
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
     const cells = w.cells.map((c) => this.cells.get(c)!);
     const missing = cells.filter((c) => !c.value).length;
-    if (missing) return this.showToast(`Complète le mot avant de valider (${missing} lettre${missing > 1 ? "s" : ""} manquante${missing > 1 ? "s" : ""}).`);
+    if (missing) return this.showToast(`Complète le mot avant de le commit (${missing} lettre${missing > 1 ? "s" : ""} manquante${missing > 1 ? "s" : ""}).`);
     const attempt = cells.map((c) => c.value).join("");
     if (attempt === w.answer) return this.solve(w);
-    if (attempt === w.lastAttempt) return this.showToast("Tu as déjà proposé ce mot : modifie-le avant de revalider.");
+    if (attempt === w.lastAttempt) return this.showToast("Tu as déjà proposé ce mot : modifie-le avant un nouveau commit.");
     w.lastAttempt = attempt;
     const label = `${w.number}${w.dir === "across" ? "→" : "↓"}`;
     if (this.rules.check === "letter") {
@@ -516,7 +650,10 @@ export class Game {
         if (c.state === "wrong") wrong++;
         this.paintCell(c);
       }
-      const end = this.pipeline(w, cells.findIndex((c) => c.value !== c.answer));
+      const failAt = cells.findIndex((c) => c.value !== c.answer);
+      const end = this.pipeline(w, failAt);
+      this.pipeSounds(failAt + 1);
+      sound.sfx("fail", end);
       this.addError(0, end);
       vibrate([40, 30, 40]);
       this.showToast(`<span class="danger">Build failing sur ${label} : ${wrong} lettre${wrong > 1 ? "s" : ""} en rouge à corriger.</span>`);
@@ -524,6 +661,7 @@ export class Game {
     } else {
       // Niveau 2 : on dit seulement que le mot est faux
       this.addError(SCORE.wordError, 300);
+      sound.sfx("err");
       this.conflict(w, `−${SCORE.wordError}`);
       this.flash(w, `Conflit sur ${label} : ce mot n'est pas le bon. −${SCORE.wordError}.`);
     }
@@ -540,6 +678,7 @@ export class Game {
 
   private solve(w: WordState, mode: "normal" | "revealed" = "normal") {
     w.solved = true;
+    unlockNotion(this.grid.theme, w.answer); // la fiche de ce mot devient consultable
     const anyRevealed = w.cells.some((c) => this.cells.get(c)!.revealed);
     let pts = 0;
     if (mode === "revealed") {
@@ -565,13 +704,17 @@ export class Game {
     w.clueEl?.classList.add("done");
     this.commit(w, pts);
     const end = mode === "revealed" ? 0 : this.pipeline(w, -1, pts);
-    if (mode !== "revealed") vibrate(25);
+    if (mode !== "revealed") {
+      vibrate(25);
+      this.pipeSounds(w.cells.length);
+      sound.sfx("ok", end, this.streak);
+    }
     this.refreshStats(end);
     this.paintMystery();
 
     if (this.words.every((x) => x.solved)) {
       if (this.mysteryFound) this.finish(reducedMotion() ? 900 : end + 900);
-      else this.askMystery();
+      else this.askMystery(reducedMotion() ? 0 : end + 250);
     } else if (!this.finished && this.words[this.current.word].solved) {
       this.nextWord(1);
     }
@@ -584,17 +727,33 @@ export class Game {
   private commit(w: WordState, pts: number) {
     this.logList.querySelector(".empty")?.remove();
     const theme = THEMES.find((t) => t.id === this.grid.theme)?.short.toLowerCase() ?? this.grid.theme;
+    const hash = fakeHash();
     const li = h(
       "li",
       {},
       h(
         "div",
         { class: "commit" },
-        h("span", { class: "hash" }, fakeHash()),
+        h("span", { class: "hash" }, hash),
         h("span", {}, `feat(${theme}): ${w.answer}`),
         h("span", { class: pts ? "pts" : "pts zero" }, pts ? `+${pts}` : "+0"),
       ),
       h("p", { class: "fact" }, w.fact),
+      ficheExists(this.grid.theme, w.answer)
+        ? h(
+            "button",
+            {
+              class: "gitshow",
+              type: "button",
+              "aria-label": `Ouvrir la fiche ${w.answer}`,
+              onclick: (e: Event) => {
+                e.stopPropagation();
+                openFiche(this.grid.theme, w.answer);
+              },
+            },
+            `git show ${hash}`,
+          )
+        : null,
     );
     li.addEventListener("click", () => this.showFact(w));
     this.logList.prepend(li);
@@ -620,6 +779,7 @@ export class Game {
     }
     this.tokens -= cost;
     this.refreshStats();
+    sound.sfx("dbg");
     return true;
   }
 
@@ -670,8 +830,11 @@ export class Game {
 
   private merge() {
     if (this.finished) return;
-    const candidates = this.words.filter((w) => !w.solved && w.cells.every((c) => this.cells.get(c)!.value));
-    if (!candidates.length) return this.showToast("Rien à merger : complète au moins un mot.");
+    // Un vrai merge : il ne part qu'avec une grille entièrement remplie, et vérifie tout d'un coup
+    const empty = [...this.cells.values()].filter((c) => !c.value).length;
+    if (empty) return this.showToast(`Pas encore de merge : il reste ${empty} case${empty > 1 ? "s" : ""} vide${empty > 1 ? "s" : ""}. Remplis toute la grille, puis lance « git merge ».`);
+    const candidates = this.words.filter((w) => !w.solved);
+    if (!candidates.length) return;
     const ok = candidates.filter((w) => w.cells.map((c) => this.cells.get(c)!.value).join("") === w.answer);
     const bad = candidates.filter((w) => !ok.includes(w));
     // Les conflits d'abord : ils cassent le combo avant que les bons mots ne comptent
@@ -684,7 +847,10 @@ export class Game {
       }
       this.conflict(w, `−${SCORE.mergeConflict}`);
     }
-    if (bad.length) vibrate([40, 30, 40]);
+    if (bad.length) {
+      vibrate([40, 30, 40]);
+      sound.sfx("err");
+    }
     for (const w of ok) if (!w.solved) this.solve(w);
     if (bad.length && !this.finished) {
       const list = bad.map((w) => `${w.number}${w.dir === "across" ? "→" : "↓"}`).join(", ");
@@ -704,14 +870,68 @@ export class Game {
     this.mysteryBox.classList.toggle("found", this.mysteryShown);
   }
 
-  /** Grille finie sans merge final : on le demande au joueur, sans jamais donner la réponse. */
-  private askMystery() {
+  /**
+   * Grille validée sans le merge final : vague verte « All checks have passed », cases dorées dans l'ordre,
+   * puis la carte du merge final devient une PR ouverte qui attend la proposition du joueur (jamais la réponse).
+   */
+  private askMystery(delay = 0) {
     this.mysteryBox.classList.add("pending");
-    this.showToast("Grille terminée ! Il reste le <strong>merge final</strong> : relis les cases dorées dans l'ordre des numéros.");
-    this.say("Grille terminée. Propose le merge final.");
-    this.mysteryBox.scrollIntoView({ behavior: "smooth", block: "center" });
-    // Sur ordinateur on place directement le curseur dans le champ ; sur mobile on évite d'ouvrir le clavier sans prévenir
-    if (!matchMedia("(pointer: coarse)").matches) this.mysteryBox.querySelector<HTMLInputElement>(".guess")?.focus({ preventScroll: true });
+    document.documentElement.classList.add("typing-off"); // plus rien à taper dans la grille : le clavier laisse la place
+    this.say("Grille validée, tous les tests passent. Il reste le merge final.");
+    const n = this.words.length;
+    const boardWrap = this.fx.el.parentElement!;
+    const golds = [...this.cells.values()].filter((c) => c.mystery.length).sort((a, b) => a.mystery[0] - b.mystery[0]);
+    const pill = h("span", { class: "fx-pill open" }, prIcon(false), "Open");
+    const waiting = h("p", { class: "pr-check wait" }, h("span", { class: "pr-spin", "aria-hidden": "true" }), " merge final : en attente de ta proposition");
+    const head = h(
+      "div",
+      { class: "pr-head" },
+      h("div", { class: "fx-prhead" }, h("strong", {}, "feat: merge final ", h("span", { class: "muted" }, "#1")), pill),
+      h("p", { class: "pr-check" }, h("span", { class: "pr-ok" }, "✓"), ` lint · test · build : ${n}/${n} mots validés`),
+      waiting,
+    );
+    this.prReady = { pill, waiting };
+    const banner = h("div", { class: "checks-banner" }, "✓ All checks have passed ", h("small", {}, `· ${n}/${n} mots`));
+    const openPr = () => {
+      if (this.finished || this.mysteryFound) return;
+      this.mysteryBox.prepend(head);
+      this.mysteryBox.classList.add("pr-ready");
+      for (const c of golds) c.el.classList.add("gold-ready");
+      // On ne descend que si la PR est hors de vue, et juste assez pour garder le bas de la grille visible
+      const top = this.mysteryBox.getBoundingClientRect().top;
+      if (top > window.innerHeight * 0.75) window.scrollBy({ top: top - window.innerHeight * 0.45, behavior: reducedMotion() ? "auto" : "smooth" });
+      // Sur ordinateur on place directement le curseur dans le champ ; sur mobile on évite d'ouvrir le clavier sans prévenir
+      if (!matchMedia("(pointer: coarse)").matches) this.mysteryBox.querySelector<HTMLInputElement>(".guess")?.focus({ preventScroll: true });
+    };
+    const chordAt = delay + 400, goldAt = chordAt + 500, step = goldStep(golds.length);
+    sound.sfx("checks", chordAt, golds.length);
+    if (reducedMotion()) {
+      boardWrap.append(banner);
+      return openPr();
+    }
+    // 1. vague verte en diagonale
+    let last = 0;
+    for (const c of this.cells.values()) {
+      const el = c.el, at = delay + (c.r + c.c) * 45;
+      last = Math.max(last, at);
+      this.fx.later(at, () => {
+        const id = this.fx.tag(el);
+        el.classList.add("fx-wave");
+        this.fx.later(700, () => el.dataset.fx === id && el.classList.remove("fx-wave"));
+      });
+    }
+    // 2. bandeau
+    this.fx.later(chordAt, () => !this.finished && boardWrap.append(banner));
+    // 3. cases dorées une à une, dans l'ordre des numéros
+    golds.forEach((c, i) =>
+      this.fx.later(goldAt + i * step, () => {
+        const id = this.fx.tag(c.el);
+        c.el.classList.add("fx-goldon", "gold-ready");
+        this.fx.later(650, () => c.el.dataset.fx === id && c.el.classList.remove("fx-goldon"));
+      }),
+    );
+    // 4. la PR attend le merge final
+    this.fx.later(Math.max(last + 700, goldAt + golds.length * step + 200), openPr);
   }
 
   private guessMystery(raw: string) {
@@ -728,16 +948,20 @@ export class Game {
       this.score += bonus;
       this.mysteryFound = true;
       this.mysteryEarly = !gridDone;
+      unlockNotion(this.grid.theme, this.grid.mystery.answer);
       this.mysteryBox.classList.remove("pending");
       this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
-      this.setFact(`Merge final : ${this.grid.mystery.answer} · +${bonus}`, this.grid.mystery.fact);
+      this.setFact(`Merge final : ${this.grid.mystery.answer} · +${bonus}`, this.grid.mystery.fact, this.grid.mystery.answer);
       this.say(`Merge final trouvé, bonus ${bonus}.`);
       vibrate([30, 50, 30, 50, 60]);
+      const inBox = Boolean(this.prReady);
       const duration = this.pullRequest(bonus, skipped);
+      sound.sfx("merge", duration && !inBox ? 1050 : 0);
       if (gridDone) this.finish(duration + 300);
     } else {
       this.score -= SCORE.mysteryWrong;
       this.refreshStats();
+      sound.sfx("err");
       vibrate([40, 30, 40]);
       this.showToast(`<span class="danger">${guess} : merge refusé. −${SCORE.mysteryWrong}.</span>`);
       this.mysteryBox.classList.remove("shake");
@@ -750,6 +974,7 @@ export class Game {
 
   private finish(delay = 900) {
     if (this.finished) return;
+    document.documentElement.classList.add("typing-off"); // partie finie : plus de clavier
     this.finished = true;
     this.score += this.tokens * SCORE.tokenLeft;
     this.score = Math.max(0, this.score);
@@ -814,6 +1039,15 @@ export class Game {
       void val.offsetWidth;
       val.classList.add(cls);
     };
+    // Son et ambiance suivent le combo
+    const mult = (n: number) => SCORE.combo[Math.min(n, SCORE.combo.length - 1)];
+    if (prev >= 2 && this.streak === 0) {
+      sound.sfx("brk", delay);
+      window.setTimeout(() => sound.crash(), delay);
+    } else if (this.streak > prev && mult(this.streak) > mult(prev)) {
+      sound.sfx("up", delay + 700, this.musicLevel());
+      window.setTimeout(() => sound.setLevel(this.musicLevel()), delay);
+    }
     if (prev >= 2 && this.streak === 0 && !reducedMotion()) {
       replay("crack");
       window.setTimeout(() => {
@@ -826,6 +1060,11 @@ export class Game {
         replay("pop");
       }, reducedMotion() ? 0 : delay);
     } else apply();
+  }
+
+  /** Un grattement de disque dur par étape de la pipeline, calé sur l'animation. */
+  private pipeSounds(steps: number) {
+    for (let i = 0; i < steps; i++) sound.sfx("pipe", reducedMotion() ? i * 40 : i * STEP + RUN - 40);
   }
 
   /**
@@ -919,26 +1158,47 @@ export class Game {
     this.fx.float(penalty, "#f85149", { x: box.left + 10, y: box.top - 10 }, this.stats.score, 200);
   }
 
+  /** Grille déjà validée : la PR qui attendait dans la carte du merge final passe à Merged. Renvoie la durée. */
+  private mergePrInBox(bonus: number, reveal: () => void): number {
+    const { pill, waiting } = this.prReady!;
+    pill.className = "fx-pill merged";
+    pill.replaceChildren(prIcon(true), "Merged");
+    waiting.className = "pr-check";
+    waiting.replaceChildren(h("span", { class: "pr-ok" }, "✓"), ` merge final : ${this.grid.mystery.answer}`);
+    this.mysteryBox.classList.remove("pr-ready");
+    this.mysteryBox.classList.add("pr-merged");
+    for (const c of this.cells.values()) c.el.classList.remove("gold-ready");
+    reveal();
+    if (reducedMotion()) {
+      this.refreshStats();
+      return 0;
+    }
+    this.slots.forEach((s, i) => {
+      s.style.animationDelay = `${i * 80}ms`;
+      s.classList.add("fx-diff");
+    });
+    this.fx.later(500, () => {
+      const r = this.fx.rel(this.mysteryBox);
+      this.fx.float(`+${bonus}`, "#3fb950", { x: r.left + 20, y: r.top }, this.stats.score);
+    });
+    this.refreshStats(1200);
+    return 1600;
+  }
+
   /** Merge final : une pull request passe de Open à Merged, le mot arrive comme un diff. Renvoie la durée. */
   private pullRequest(bonus: number, skipped: number): number {
     const reveal = () => {
       this.mysteryShown = true;
       this.paintMystery();
     };
+    if (this.prReady) return this.mergePrInBox(bonus, reveal);
     if (reducedMotion()) {
       reveal();
       this.refreshStats();
       return 0;
     }
-    const icon = (merged: boolean) =>
-      h("span", {
-        "aria-hidden": "true",
-        html: merged
-          ? '<svg width="14" height="14" viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="8" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M4 5.5v5M4 5.5c0 2.5 2 2.5 6 2.5" fill="none" stroke="#fff" stroke-width="1.6"/></svg>'
-          : '<svg width="14" height="14" viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12.5" r="2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M4 5.5v5M12 10.5V6a2 2 0 0 0-2-2H8" fill="none" stroke="#fff" stroke-width="1.6"/></svg>',
-      });
     const theme = THEMES.find((t) => t.id === this.grid.theme);
-    const pill = h("span", { class: "fx-pill open" }, icon(false), "Open");
+    const pill = h("span", { class: "fx-pill open" }, prIcon(false), "Open");
     const action = h("div", { class: "fx-mergebtn" }, "Merge pull request");
     const stats = h("div", { class: "fx-prstats", hidden: true });
     const card = h(
@@ -958,7 +1218,7 @@ export class Game {
     this.fx.later(700, () => action.classList.add("pressed"));
     this.fx.later(1050, () => {
       pill.className = "fx-pill merged";
-      pill.replaceChildren(icon(true), "Merged");
+      pill.replaceChildren(prIcon(true), "Merged");
       action.className = "fx-merged";
       action.textContent = "Pull request successfully merged and closed";
       reveal();
@@ -1007,17 +1267,20 @@ export class Game {
   // La carte reste affichée jusqu'à ce que le joueur la ferme ou qu'un autre mot soit trouvé.
 
   private showFact(w: WordState, extra = "") {
-    this.setFact(`${w.answer} · ${w.pts ? `+${w.pts}` : "+0"}${extra}`, w.fact);
+    this.setFact(`${w.answer} · ${w.pts ? `+${w.pts}` : "+0"}${extra}`, w.fact, w.answer);
   }
 
-  private setFact(title: string, text: string) {
+  private setFact(title: string, text: string, mot = "") {
     this.fact.title.innerHTML = `<span class="tag">Le savais-tu ?</span> ${escapeHtml(title)}`;
     this.fact.text.textContent = text;
     this.fact.box.classList.remove("empty");
+    this.fact.mot = mot;
+    this.fact.more.hidden = !mot || !ficheExists(this.grid.theme, mot);
   }
 
   private closeFact() {
     this.fact.box.classList.add("empty");
+    this.fact.more.hidden = true;
     this.fact.title.innerHTML = `<span class="tag">Le savais-tu ?</span>`;
     this.fact.text.textContent = this.words.some((w) => w.solved)
       ? "Touche un mot validé (dans la grille ou la liste) pour relire son anecdote."

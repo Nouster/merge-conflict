@@ -1,0 +1,63 @@
+{
+  "theme": "devops",
+  "level": 1,
+  "title": "La chaîne de production",
+  "seed": 11,
+  "mystery": {
+    "answer": "INTEGRATION",
+    "clue": "Le I de CI : fusionner et vérifier le code de chacun plusieurs fois par jour.",
+    "fact": "Le terme « continuous integration » a été popularisé par Kent Beck et l'Extreme Programming à la fin des années 1990."
+  },
+  "words": [
+    {
+      "answer": "BUILD",
+      "clue": "Étape qui compile le code et produit un livrable.",
+      "fact": "Avec Maven, mvn package compile, lance les tests et produit le .jar dans le dossier target."
+    },
+    {
+      "answer": "PIPELINE",
+      "clue": "Suite d'étapes automatiques, du commit jusqu'à la production.",
+      "fact": "Ce site est publié par une pipeline GitHub Actions : vérification, tests, build, puis déploiement."
+    },
+    {
+      "answer": "SERVEUR",
+      "clue": "Machine qui fait tourner l'application pour ses utilisateurs.",
+      "fact": "Aujourd'hui, c'est souvent une machine virtuelle louée à l'heure dans le cloud."
+    },
+    {
+      "answer": "DEPLOIEMENT",
+      "clue": "Mettre une nouvelle version de l'application en service.",
+      "fact": "Les équipes les plus rapides déploient des dizaines de fois par jour, par petits changements."
+    },
+    {
+      "answer": "VERSION",
+      "clue": "Numéro qui identifie une livraison, comme 2.4.1.",
+      "fact": "Avec le versionnage sémantique, le premier nombre change quand la compatibilité est rompue."
+    },
+    {
+      "answer": "LOG",
+      "clue": "Message écrit par l'application pour raconter ce qu'elle fait.",
+      "fact": "En Java, SLF4J avec Logback ou Log4j 2 sont les bibliothèques les plus courantes."
+    },
+    {
+      "answer": "ENVIRONNEMENT",
+      "clue": "Développement, recette, production : chacun en est un.",
+      "fact": "Ce jeu en a deux : la production, et develop pour tester avant de publier."
+    },
+    {
+      "answer": "JOB",
+      "clue": "Ensemble d'étapes d'une pipeline qui tourne sur une même machine.",
+      "fact": "Dans GitHub Actions, plusieurs jobs peuvent tourner en parallèle, ou attendre les uns les autres avec needs."
+    },
+    {
+      "answer": "ETAPE",
+      "clue": "Une commande ou une action à l'intérieur d'un job (step).",
+      "fact": "Si une étape échoue, les suivantes du même job ne sont pas lancées."
+    },
+    {
+      "answer": "RELEASE",
+      "clue": "Version publiée, avec ses notes de changements.",
+      "fact": "Sur GitHub, une release s'appuie sur un tag Git et peut contenir des fichiers à télécharger."
+    }
+  ]
+}

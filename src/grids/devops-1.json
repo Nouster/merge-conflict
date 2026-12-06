@@ -1,0 +1,151 @@
+{
+  "id": "devops-1",
+  "theme": "devops",
+  "level": 1,
+  "title": "La chaîne de production",
+  "width": 9,
+  "height": 13,
+  "mystery": {
+    "answer": "INTEGRATION",
+    "clue": "Le I de CI : fusionner et vérifier le code de chacun plusieurs fois par jour.",
+    "fact": "Le terme « continuous integration » a été popularisé par Kent Beck et l'Extreme Programming à la fin des années 1990.",
+    "cells": [
+      [
+        6,
+        6
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        7,
+        3
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "BUILD",
+      "clue": "Étape qui compile le code et produit un livrable.",
+      "fact": "Avec Maven, mvn package compile, lance les tests et produit le .jar dans le dossier target."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "LOG",
+      "clue": "Message écrit par l'application pour raconter ce qu'elle fait.",
+      "fact": "En Java, SLF4J avec Logback ou Log4j 2 sont les bibliothèques les plus courantes."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "RELEASE",
+      "clue": "Version publiée, avec ses notes de changements.",
+      "fact": "Sur GitHub, une release s'appuie sur un tag Git et peut contenir des fichiers à télécharger."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 10,
+      "col": 2,
+      "answer": "VERSION",
+      "clue": "Numéro qui identifie une livraison, comme 2.4.1.",
+      "fact": "Avec le versionnage sémantique, le premier nombre change quand la compatibilité est rompue."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 12,
+      "col": 2,
+      "answer": "ETAPE",
+      "clue": "Une commande ou une action à l'intérieur d'un job (step).",
+      "fact": "Si une étape échoue, les suivantes du même job ne sont pas lancées."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "ENVIRONNEMENT",
+      "clue": "Développement, recette, production : chacun en est un.",
+      "fact": "Ce jeu en a deux : la production, et develop pour tester avant de publier."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "JOB",
+      "clue": "Ensemble d'étapes d'une pipeline qui tourne sur une même machine.",
+      "fact": "Dans GitHub Actions, plusieurs jobs peuvent tourner en parallèle, ou attendre les uns les autres avec needs."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "DEPLOIEMENT",
+      "clue": "Mettre une nouvelle version de l'application en service.",
+      "fact": "Les équipes les plus rapides déploient des dizaines de fois par jour, par petits changements."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 5,
+      "col": 6,
+      "answer": "PIPELINE",
+      "clue": "Suite d'étapes automatiques, du commit jusqu'à la production.",
+      "fact": "Ce site est publié par une pipeline GitHub Actions : vérification, tests, build, puis déploiement."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 6,
+      "col": 0,
+      "answer": "SERVEUR",
+      "clue": "Machine qui fait tourner l'application pour ses utilisateurs.",
+      "fact": "Aujourd'hui, c'est souvent une machine virtuelle louée à l'heure dans le cloud."
+    }
+  ]
+}

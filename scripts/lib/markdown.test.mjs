@@ -1,0 +1,45 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { renderMarkdown, inline, highlightJava } from "./markdown.mjs";
+
+test("le texte est échappé (pas de HTML injecté)", () => {
+  assert.equal(renderMarkdown("<script>alert(1)</script>"), "<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>");
+});
+test("code en ligne, gras, italique", () => {
+  assert.equal(inline("Le mot-clé `extends` est **important**, *vraiment*."), "Le mot-clé <code>extends</code> est <strong>important</strong>, <em>vraiment</em>.");
+});
+test("pas d'italique ni de gras dans le code en ligne", () => {
+  assert.equal(inline("`a * b * c`"), "<code>a * b * c</code>");
+});
+test("listes à puces et paragraphes", () => {
+  assert.equal(renderMarkdown("Intro.\n\n- un\n- deux\n\nFin."), "<p>Intro.</p>\n<ul><li>un</li><li>deux</li></ul>\n<p>Fin.</p>");
+});
+test("bloc java coloré et échappé", () => {
+  const html = renderMarkdown('```java\nclass A { String s = "<b>"; } // note\n```');
+  assert.match(html, /<pre class="code" data-lang="java">/);
+  assert.match(html, /<span class="tk-k">class<\/span>/);
+  assert.match(html, /<span class="tk-s">&quot;&lt;b&gt;&quot;<\/span>/);
+  assert.match(html, /<span class="tk-c">\/\/ note<\/span>/);
+});
+test("annotations et types", () => {
+  const h = highlightJava("@Override String nom() { return null; }");
+  assert.match(h, /<span class="tk-a">@Override<\/span>/);
+  assert.match(h, /<span class="tk-t">String<\/span>/);
+  assert.match(h, /<span class="tk-k">null<\/span>/);
+});
+
+import { highlightSql, highlightBash, highlightYaml, highlightDockerfile } from "./markdown.mjs";
+test("#30 coloration SQL (mots-clés insensibles à la casse, chaînes échappées)", () => {
+  const h = highlightSql("SELECT nom FROM eleve WHERE nom = '<b>'; -- fin");
+  assert.match(h, /<span class="tk-k">SELECT<\/span>/);
+  assert.match(h, /<span class="tk-s">&#39;&lt;b&gt;&#39;<\/span>/);
+  assert.match(h, /<span class="tk-c">-- fin<\/span>/);
+});
+test("#30 coloration shell, YAML et Dockerfile", () => {
+  assert.match(highlightBash('git commit -m "msg" # ok'), /<span class="tk-k">git<\/span>.*<span class="tk-a">-m<\/span>.*<span class="tk-s">&quot;msg&quot;<\/span>.*<span class="tk-c"># ok<\/span>/);
+  assert.match(highlightYaml("jobs:\n  build:\n    runs-on: ubuntu-latest"), /<span class="tk-k">  build<\/span>/);
+  assert.match(highlightDockerfile("FROM eclipse-temurin:21\nRUN echo ok"), /<span class="tk-k">FROM<\/span>.*<span class="tk-k">RUN<\/span>/s);
+});
+test("#30 un bloc sql est coloré dans le rendu", () => {
+  assert.match(renderMarkdown("```sql\nSELECT 1;\n```"), /<pre class="code" data-lang="sql"><code><span class="tk-k">SELECT<\/span>/);
+});

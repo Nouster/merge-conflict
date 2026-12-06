@@ -1,0 +1,63 @@
+{
+  "theme": "devops",
+  "level": 3,
+  "title": "Production",
+  "seed": 33,
+  "mystery": {
+    "answer": "RESILIENCE",
+    "clue": "Capacité d'un système à continuer à fonctionner malgré les pannes.",
+    "fact": "Netflix a créé Chaos Monkey, un outil qui éteint des serveurs au hasard en production pour vérifier que le service tient le coup."
+  },
+  "words": [
+    {
+      "answer": "KUBERNETES",
+      "clue": "`kubectl apply -f deployment.yaml`",
+      "fact": "Le nom vient du grec : « timonier ». On l'abrège souvent en K8s (8 lettres entre le K et le s)."
+    },
+    {
+      "answer": "ROLLBACK",
+      "clue": "`kubectl rollout undo deployment/api` : revenir à la version précédente.",
+      "fact": "Garder la version précédente prête permet de revenir en arrière en quelques secondes."
+    },
+    {
+      "answer": "CANARY",
+      "clue": "`trafic: 5 %` vers la nouvelle version, 95 % vers l'ancienne.",
+      "fact": "Le nom vient des canaris que les mineurs emportaient : ils détectaient le grisou avant les hommes."
+    },
+    {
+      "answer": "MONITORING",
+      "clue": "Prometheus + Grafana : surveiller en continu CPU, mémoire, erreurs.",
+      "fact": "Les quatre « signaux d'or » de Google : latence, trafic, erreurs et saturation."
+    },
+    {
+      "answer": "SECRET",
+      "clue": "`${{ secrets.TOKEN }}` : valeur sensible jamais écrite dans le code.",
+      "fact": "GitHub masque automatiquement ces valeurs dans les journaux de la pipeline."
+    },
+    {
+      "answer": "ORCHESTRATION",
+      "clue": "Démarrer, répartir, redémarrer et mettre à l'échelle des conteneurs automatiquement.",
+      "fact": "Avant Kubernetes, Google faisait tourner ses services avec un orchestrateur interne appelé Borg."
+    },
+    {
+      "answer": "INFRA",
+      "clue": "`terraform apply` : l'___ décrite dans du code (as code).",
+      "fact": "Décrire ses serveurs dans des fichiers versionnés permet de recréer un environnement à l'identique."
+    },
+    {
+      "answer": "ALERTE",
+      "clue": "`if: erreurs > 5 % pendant 5 min` → on réveille quelqu'un.",
+      "fact": "Trop de notifications inutiles finissent par être ignorées : on parle de fatigue des alertes."
+    },
+    {
+      "answer": "SCALABILITE",
+      "clue": "`replicas: 10` : tenir la charge en ajoutant des machines.",
+      "fact": "On distingue l'échelle horizontale (plus de machines) de l'échelle verticale (une machine plus puissante)."
+    },
+    {
+      "answer": "OBSERVABILITE",
+      "clue": "Logs + métriques + traces : comprendre ce qui se passe de l'extérieur.",
+      "fact": "OpenTelemetry est devenu le standard ouvert pour collecter ces trois types de données."
+    }
+  ]
+}

@@ -33,7 +33,24 @@ jobs:
           npm run grids
           git diff --exit-code src/grids || (echo "::error::Les grilles ne correspondent plus au contenu : lance « npm run grids » et commite le résultat." && exit 1)
       - name: Validation, typage et build
+        env:
+          FICHES_STRICT: "1" # chaque mot de grille doit avoir sa fiche
         run: npm run build
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Bibliothèques Java de test (cache)
+        uses: actions/cache@v4
+        with:
+          path: .cache/java-libs
+          key: java-libs-${{ hashFiles('scripts/java-libs.mjs') }}
+      - name: Bibliothèques Java de test
+        run: npm run java-libs
+      - name: Les exemples des fiches compilent ou s'exécutent (Java, SQL, shell, YAML, Dockerfile)
+        env:
+          REQUIRE_JAVA_LIBS: "1"
+        run: npm run check:examples
       - name: Navigateurs Playwright (cache)
         id: pw-cache
         uses: actions/cache@v4

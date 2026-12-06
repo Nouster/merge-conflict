@@ -1,0 +1,63 @@
+{
+  "theme": "git",
+  "level": 2,
+  "title": "Travailler à plusieurs",
+  "seed": 22,
+  "mystery": {
+    "answer": "MERGE",
+    "clue": "Réunir l'historique de deux branches.",
+    "fact": "Quand la branche cible n'a pas bougé, Git se contente d'avancer son pointeur : c'est un merge « fast-forward », sans commit de fusion."
+  },
+  "words": [
+    {
+      "answer": "REBASE",
+      "clue": "Rejouer ses commits par-dessus une autre branche, pour un historique linéaire.",
+      "fact": "Règle d'or : ne jamais réécrire avec cette commande des commits déjà partagés avec d'autres."
+    },
+    {
+      "answer": "STASH",
+      "clue": "Mettre de côté des modifications en cours sans faire de commit.",
+      "fact": "Les modifications mises de côté forment une pile : on les récupère avec git stash pop."
+    },
+    {
+      "answer": "TAG",
+      "clue": "Étiquette fixe posée sur un commit, souvent pour une version (v1.2.0).",
+      "fact": "Une étiquette annotée (-a) a son propre auteur, sa date et son message, contrairement à une étiquette légère."
+    },
+    {
+      "answer": "FETCH",
+      "clue": "Télécharger les commits distants sans toucher à sa branche.",
+      "fact": "Après cette commande, on peut comparer sa branche avec origin/main avant de décider quoi faire."
+    },
+    {
+      "answer": "REMOTE",
+      "clue": "Dépôt distant enregistré sous un nom, comme origin.",
+      "fact": "Un dépôt peut avoir plusieurs dépôts distants : origin pour le sien, upstream pour le projet d'origine."
+    },
+    {
+      "answer": "HEAD",
+      "clue": "Pointeur vers le commit sur lequel on travaille.",
+      "fact": "En « detached HEAD », il pointe directement sur un commit et plus sur une branche : les nouveaux commits risquent d'être perdus."
+    },
+    {
+      "answer": "CHECKOUT",
+      "clue": "Ancienne commande à tout faire, remplacée par switch et restore depuis Git 2.23.",
+      "fact": "Elle servait à changer de branche, à restaurer un fichier et à se placer sur un commit : trop de rôles pour une seule commande."
+    },
+    {
+      "answer": "FORK",
+      "clue": "Copie d'un dépôt sur son propre compte GitHub, pour proposer des changements.",
+      "fact": "Ce n'est pas une commande Git : c'est une fonctionnalité des plateformes comme GitHub ou GitLab."
+    },
+    {
+      "answer": "ORIGIN",
+      "clue": "Nom donné par défaut au dépôt distant d'où l'on a cloné.",
+      "fact": "Ce n'est qu'une convention : on peut le renommer avec git remote rename."
+    },
+    {
+      "answer": "CONFLIT",
+      "clue": "Deux branches ont modifié les mêmes lignes : Git demande de choisir.",
+      "fact": "Les marqueurs <<<<<<<, ======= et >>>>>>> délimitent les deux versions dans le fichier."
+    }
+  ]
+}
