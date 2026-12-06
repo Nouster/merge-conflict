@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 // @ts-expect-error : modules du build, en JavaScript
@@ -9,6 +10,8 @@ import { renderMarkdown } from "./scripts/lib/markdown.mjs";
 import { parseChangelog } from "./scripts/lib/changelog.mjs";
 // @ts-expect-error : modules du build, en JavaScript
 import { SPLASH_SCREENS, splashMedia } from "./scripts/lib/icon.mjs";
+// @ts-expect-error : modules du build, en JavaScript
+import { serviceWorker } from "./scripts/lib/sw.mjs";
 
 /**
  * Module virtuel `virtual:fiches` : les fiches notions déjà converties en HTML au moment du build.
@@ -119,8 +122,33 @@ function installable(): Plugin {
   };
 }
 
+/**
+ * Jeu hors ligne (#117) : sw.js écrit à la fin du build, avec tous les fichiers du jeu et les icônes.
+ * La version change dès qu'un fichier change : le navigateur voit alors une mise à jour.
+ */
+function offline(): Plugin {
+  const develop = process.env.VITE_APP_ENV === "develop";
+  return {
+    name: "merge-conflict-offline",
+    apply: "build",
+    writeBundle(options, bundle) {
+      const files = [
+        ...Object.keys(bundle).filter((f) => !f.endsWith(".map")),
+        ...readdirSync(join(__dirname, "public", "icons")).map((f) => `icons/${f}`),
+      ].sort();
+      const hash = createHash("sha256");
+      for (const f of Object.keys(bundle).sort()) {
+        const out = bundle[f];
+        hash.update(f).update(out.type === "chunk" ? out.code : typeof out.source === "string" ? out.source : Buffer.from(out.source));
+      }
+      const version = hash.digest("hex").slice(0, 12);
+      writeFileSync(join(options.dir!, "sw.js"), serviceWorker({ files, version, cacheName: develop ? "mc-develop" : "mc-prod" }));
+    },
+  };
+}
+
 // Chemins relatifs : le site fonctionne sous https://<compte>.github.io/merge-conflict/
 export default defineConfig({
   base: "./",
-  plugins: [fiches(), changelog(), installable()],
+  plugins: [fiches(), changelog(), installable(), offline()],
 });

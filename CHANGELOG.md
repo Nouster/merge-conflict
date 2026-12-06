@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Play offline: after a first visit, the game loads and plays without a network, and your progress is less likely to be cleared by the browser
 - feat: Merge Conflict can be installed as an app, with its own launch screen on Android and iPhone (the intro still plays)
 - feat: New app icon: the conflict markers with M on the HEAD side and C on the other side
 
