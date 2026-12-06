@@ -13,7 +13,7 @@ test("site develop : bandeau, titre et progression à part", async ({ page }) =>
   await open(page, g);
   await guessMystery(page, g.mystery.answer);
   for (const w of ordered(g)) await solveWord(page, g, w);
-  await expect(page.locator("dialog.end")).toContainText("Branch merged");
+  await expect(page.locator("dialog.end .ci-pill")).toHaveText(/\d\/3 checks/);
   const keys = await page.evaluate(() => Object.keys(localStorage));
   expect(keys).toContain("merge-conflict:develop:progress:v1");
   // Tout ce que le site de test enregistre est à part de la production

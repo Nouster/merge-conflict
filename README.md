@@ -38,7 +38,7 @@ La progression (records, étoiles) reste dans le navigateur du joueur.
 - mot faux (niveau 2) et conflits du `git merge` (niveau 3) : marqueurs `<<<<<<<` / `>>>>>>>` autour du mot ;
 - merge final : un terminal affiche la sortie du `git push` sur la branche de la grille, puis la pull request passe de *Open* à *Merged* (« Merge pull request » se presse tout seul) et le mot arrive comme un diff ; une mauvaise proposition est refusée dans le même terminal (`! [rejected]`, en rouge) et la carte tremble ;
 - fin de partie (grille complète et merge final trouvé) : un bandeau `✓ Deployed to production` avec le bonus du merge final ; trouvé tôt, le déploiement attend la fin de la grille ;
-- fin de grille : un terminal tape le `git merge`, puis les étoiles apparaissent une à une.
+- écran de fin : un run de CI (`Build #N · titre`), les 3 conditions sont 3 jobs (`grille-finie`, `max-2-erreurs`, `merge-anticipe`) qui passent ou échouent l'un après l'autre, puis le score défile.
 
 Avec le réglage système « réduire les animations », seules les couleurs changent.
 

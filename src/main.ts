@@ -1,5 +1,5 @@
 import "./style.css";
-import { COMBO_TIERS, GRIDS, LEVELS, SCORE, THEMES, TOKEN_COST, gridFor } from "./config";
+import { GRIDS, LEVELS, SCORE, THEMES, TOKEN_COST, gridFor } from "./config";
 import { h } from "./dom";
 import { COMMIT, IS_DEVELOP } from "./env";
 import { playIntro, shouldPlayIntro } from "./intro";
@@ -12,6 +12,7 @@ import { isNotionUnlocked } from "./notions";
 import { getHead, loadProgress, saveResult, setHead } from "./storage";
 import { branchName, identityNotice, profileChip, profilePage } from "./profile";
 import { applyPrefs } from "./settings";
+import { ciRun } from "./endscreen";
 import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
 import type { Grid, Result } from "./types";
@@ -41,19 +42,9 @@ function route() {
   window.scrollTo(0, 0);
 }
 
-function stars(n: number, max = 3, animateFrom = -1) {
+function stars(n: number, max = 3) {
   const label = `${n} étoile${n > 1 ? "s" : ""} sur ${max}`;
-  if (animateFrom < 0) return h("span", { class: "stars", "aria-label": label }, "★".repeat(n) + "☆".repeat(max - n));
-  // Fin de partie : les étoiles apparaissent une à une
-  return h(
-    "span",
-    { class: "stars", "aria-label": label },
-    ...Array.from({ length: max }, (_, i) => {
-      const s = h("span", { class: "star" }, i < n ? "★" : "☆");
-      s.style.animationDelay = `${animateFrom + i * 300}ms`;
-      return s;
-    }),
-  );
+  return h("span", { class: "stars", "aria-label": label }, "★".repeat(n) + "☆".repeat(max - n));
 }
 
 function home() {
@@ -144,18 +135,6 @@ function home() {
   );
 }
 
-/** Écran de fin (#131) : la plus longue série de la partie, avec le palier atteint. */
-function bestStreakLine(n: number) {
-  const tier = COMBO_TIERS[SCORE.combo[Math.min(n, SCORE.combo.length - 1)]];
-  return h(
-    "p",
-    { class: "streak-best after" },
-    "Meilleure série : ",
-    h("strong", {}, n === 0 ? "aucun commit d'affilée" : `${n} commit${n > 1 ? "s" : ""} d'affilée`),
-    tier ? h("span", { class: "cg-tier" }, tier) : null,
-  );
-}
-
 /** « 12 / 34 » : notions débloquées sur l'ensemble des thèmes disponibles. */
 function notionCount() {
   const all = THEMES.filter((t) => t.available).flatMap((t) => fichesOf(t.id).map((f) => isNotionUnlocked(t.id, f.mot)));
@@ -222,65 +201,19 @@ function play(grid: Grid) {
   game.mount(app);
 }
 
-/** Fin de partie façon terminal : git merge, tapé ligne par ligne. */
-function terminal(grid: Grid) {
-  const branch = THEMES.find((t) => t.id === grid.theme)?.branch ?? grid.theme;
-  const n = grid.words.length;
-  const lines: [string, string][] = [
-    ["prompt", `$ git merge ${branch}/niveau-${grid.level}`],
-    ["", `Auto-merging grille-${grid.theme}.txt`],
-    ["", `${n} conflits résolus, 0 restant`],
-    ["", "Merge made by the 'mots-croisés' strategy."],
-  ];
-  return h(
-    "div",
-    { class: "term" },
-    ...lines.map(([cls, text], i) => {
-      const l = h("div", { class: `tl ${cls}` }, text);
-      l.style.animationDelay = `${150 + i * 300}ms`;
-      return l;
-    }),
-    (() => {
-      const l = h("p", { class: "tl merged" }, "✓ Branch merged");
-      l.style.animationDelay = "1450ms";
-      return l;
-    })(),
-  );
-}
-
+/** Écran de fin (#145) : un run de CI dont les 3 jobs sont les 3 checks, puis le récapitulatif et les boutons. */
 function end(grid: Grid, r: Result) {
   const { newBest } = saveResult(grid.id, r);
   sound.sfx("end", 0, r.stars);
   const next = gridFor(grid.theme, grid.level + 1);
-  const dialog = h(
-    "dialog",
-    { class: "end" },
-    terminal(grid),
-    h("div", { class: "after" }, h("h2", {}, `${grid.title}`), h("p", { class: "big" }, String(r.score), h("small", {}, " points"))),
-    stars(r.stars, 3, 2000),
-    newBest ? h("p", { class: "best after" }, "Nouveau record !") : null,
-    h(
-      "ul",
-      { class: "recap after", "aria-label": "Conditions des étoiles" },
-      h("li", { class: "star-ok" }, "★ Grille finie"),
-      h(
-        "li",
-        { class: r.errors <= 2 ? "star-ok" : "star-ko" },
-        r.errors <= 2 ? "★ " : "☆ ",
-        `2 erreurs au plus · tu en as fait ${r.errors}`,
-      ),
-      h(
-        "li",
-        { class: r.mysteryEarly ? "star-ok" : "star-ko" },
-        r.mysteryEarly ? "★ " : "☆ ",
-        `Merge final trouvé avant d'avoir validé tous les mots · ${grid.mystery.answer}${r.mysteryEarly ? "" : " (trouvé après)"}`,
-      ),
-      h("li", {}, `Jetons gardés : ${r.tokensLeft} (+${r.tokensLeft * SCORE.tokenLeft})`),
-    ),
-    bestStreakLine(r.bestStreak),
+  const run = ciRun(grid, r, { build: loadProgress()[grid.id]?.plays ?? 1, newBest });
+  const after = h(
+    "div",
+    { class: "ci-after", hidden: true },
+    run.summary,
     h(
       "details",
-      { class: "facts after" },
+      { class: "facts" },
       h("summary", {}, `Relire les anecdotes (${grid.words.length + 1})`),
       h(
         "dl",
@@ -292,17 +225,21 @@ function end(grid: Grid, r: Result) {
     ),
     h(
       "div",
-      { class: "actions after" },
+      { class: "actions" },
       next ? h("a", { class: "btn primary", href: `#/${next.theme}/${next.level}` }, `Niveau ${next.level} →`) : null,
       h("button", { class: "btn", onclick: () => { dialog.close(); route(); } }, "Rejouer"),
       h("a", { class: "btn", href: "#/notions" }, "Voir les notions débloquées"),
       h("a", { class: "btn", href: "#/" }, "Accueil"),
     ),
   );
+  const dialog = h("dialog", { class: "end", "aria-label": `Fin de partie : ${grid.title}` }, run.el, after);
   dialog.addEventListener("close", () => dialog.remove());
   dialog.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => dialog.close()));
   document.body.append(dialog);
   dialog.showModal();
+  run.play(() => {
+    after.hidden = false;
+  });
 }
 
 /** Site de test : bandeau en haut de page et étiquette toujours visible. */

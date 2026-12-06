@@ -81,16 +81,16 @@ test.describe("#9 Animations", () => {
     expect(await score(page)).toBeGreaterThan(900);
   });
 
-  test("fin de grille : terminal git merge puis les étoiles une à une", async ({ page }) => {
+  test("fin de grille : run de CI, les jobs passent un à un, sans terminal git merge (#145)", async ({ page }) => {
     await open(page, g1);
     await guessMystery(page, g1.mystery.answer);
     for (const w of ordered(g1)) await solveWord(page, g1, w);
     const end = page.locator("dialog.end");
-    await expect(end.locator(".term")).toContainText("$ git merge feature/poo/niveau-1");
-    await expect(end.locator(".term")).toContainText(`${g1.words.length} conflits résolus`);
-    await expect(end.locator(".term")).toContainText("✓ Branch merged");
-    await expect(end.locator(".stars .star")).toHaveCount(3);
-    await expect(end.locator(".stars")).toHaveText("★★★");
+    await expect(end.locator(".ci-pill")).toHaveText("in progress");
+    await expect(end.locator(".ci-job.running")).toHaveCount(1);
+    await expect(end.locator(".ci-pill")).toHaveText("3/3 checks");
+    await expect(end.locator(".ci-check.on")).toHaveCount(3);
+    await expect(end.locator(".term")).toHaveCount(0);
   });
 });
 
@@ -107,7 +107,7 @@ test.describe("#9 Réglage « réduire les animations »", () => {
     await expect(page.locator(".fx-pr")).toHaveCount(0);
     await expect(page.locator(".slots")).toContainText(g1.mystery.answer);
     for (const x of ordered(g1).slice(1)) await solveWord(page, g1, x);
-    await expect(page.locator("dialog.end")).toContainText("Branch merged");
+    await expect(page.locator("dialog.end .ci-pill")).toHaveText("3/3 checks", { timeout: 2000 });
   });
 });
 
