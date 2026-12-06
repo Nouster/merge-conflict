@@ -15,3 +15,4 @@
 ## Patch notes
 - Add a `- feat:` or `- fix:` line under `## Upcoming · …` for every player-facing change, written for players.
 - No dates. Release titles are short and professional (e.g. "Expanded Catalog").
+- GitHub release titles use the same form as the `CHANGELOG.md` heading: `vX.Y.Z · Title` (e.g. `v1.3.0 · Player Profile`).
