@@ -400,6 +400,7 @@ export class Game {
           "aside",
           { class: "side" },
           h("p", { class: "rules muted" }, h("strong", {}, `${this.rules.name} · ${g.title}. `), this.rules.summary),
+          h("p", { class: "rules muted stars-rules" }, "★ grille finie · ★ 2 erreurs au plus · ★ merge final trouvé avant d'avoir validé tous les mots"),
           list("across", "Horizontal →"),
           list("down", "Vertical ↓"),
           h("div", { class: "log-wrap", id: "git-log" }, h("h3", {}, "git log"), this.logList),

@@ -603,3 +603,9 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
   .toast { position: fixed; left: 0.6rem; right: 0.6rem; bottom: calc(var(--typing-h, 0px) + 0.6rem); margin: 0; z-index: 25; pointer-events: none; }
   .typing-off .toast, .guessing .toast { bottom: calc(env(safe-area-inset-bottom) + 0.6rem); }
 }
+/* Fenêtre de fin : chaque étoile avec sa condition (#68) */
+.recap li { margin: .25rem 0; }
+.recap .star-ok { color: var(--text); }
+.recap .star-ok::first-letter { color: var(--gold); }
+.recap .star-ko { color: var(--muted); }
+.stars-rules { margin-top: .3rem; }
