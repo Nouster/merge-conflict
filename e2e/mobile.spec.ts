@@ -283,3 +283,18 @@ test("#141 téléphone : merge final trouvé tôt, le terminal et la PR mergée 
     .toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
+
+test("#143 téléphone : le push refusé reste visible au-dessus du clavier", async ({ page }) => {
+  const g = loadGrid("git", 2);
+  await open(page, g);
+  await guessMystery(page, "ZZZZ");
+  const err = page.locator(".mystery .push-term .pt-line.ko").last();
+  await expect(err).toContainText("error: failed to push some refs");
+  await expect
+    .poll(async () => {
+      const t = (await page.locator(".mystery .push-term").boundingBox())!;
+      const k = await page.locator(".typing").boundingBox();
+      return t.y + t.height <= (k && (await page.locator(".typing").isVisible()) ? k.y : page.viewportSize()!.height) + 1;
+    })
+    .toBe(true);
+});

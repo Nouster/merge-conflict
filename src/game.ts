@@ -1060,11 +1060,7 @@ export class Game {
       this.refreshStats();
       sound.sfx("err");
       vibrate([40, 30, 40]);
-      const ref = this.gridBranch();
-      this.showToast(`<span class="danger">${guess} : push refusé. −${SCORE.mysteryWrong}.</span><code class="push-out">! [rejected] ${ref} -> ${ref}</code>`);
-      this.mysteryBox.classList.remove("shake");
-      void this.mysteryBox.offsetWidth;
-      this.mysteryBox.classList.add("shake");
+      this.rejectedPush(guess);
     }
   }
 
@@ -1470,6 +1466,33 @@ export class Game {
     const bottom = el.getBoundingClientRect().bottom;
     const limit = Math.min(kb, window.innerHeight) - 12;
     if (bottom > limit) window.scrollBy({ top: bottom - limit, behavior: reducedMotion() ? "auto" : "smooth" });
+  }
+
+  /**
+   * #143 Mauvais merge final : le push est refusé dans le terminal (lignes rouges, avec la pénalité),
+   * et la carte du merge final tremble. Même pénalité qu'avant.
+   */
+  private rejectedPush(guess: string) {
+    const ref = this.gridBranch();
+    const still = reducedMotion();
+    const term = this.pushTerminal();
+    const line = (cls: string, at: number, text: string | (Node | string)[]) => {
+      const l = h("div", { class: `pt-line ${cls}` }, ...(typeof text === "string" ? [text] : text));
+      if (still || at === 0) term.append(l);
+      else this.fx.later(at, () => term.isConnected && term.append(l));
+    };
+    line("cmd", 0, ["$ git push origin ", h("b", {}, ref)]);
+    line("dim", 300, "To github.com:dev/merge-conflict.git");
+    line("ko", 550, ` ! [rejected]        ${ref} -> ${ref} (${guess})`);
+    line("ko", 800, `error: failed to push some refs  ·  −${SCORE.mysteryWrong}`);
+    this.say(`${guess} : push refusé, −${SCORE.mysteryWrong}.`);
+    // la carte tremble avec la ligne d'erreur
+    this.fx.later(still ? 0 : 800, () => {
+      if (term.isConnected) this.revealAboveKeyboard(term);
+      this.mysteryBox.classList.remove("shake");
+      void this.mysteryBox.offsetWidth;
+      this.mysteryBox.classList.add("shake");
+    });
   }
 
   /** Terminal du push dans la carte du merge final, sous le formulaire : un seul, remplacé à chaque push. */
