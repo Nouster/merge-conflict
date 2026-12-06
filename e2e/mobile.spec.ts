@@ -178,3 +178,10 @@ test("#81 téléphone : pas de panneau, un appui lance directement le niveau", a
   await expect(page).toHaveURL(/#\/sql\/2$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
+
+test("#85 page Patch notes lisible sur téléphone", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  await page.goto("./#/patch-notes");
+  await expect(page.locator(".pn-card").first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});

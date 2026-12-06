@@ -7,6 +7,7 @@ import { sound } from "./audio";
 import { Game } from "./game";
 import { fichesOf, openFiche } from "./fiche";
 import { gitGraph, nextLevel } from "./graph";
+import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes";
 import { isNotionUnlocked } from "./notions";
 import { getHead, loadProgress, saveResult, setHead } from "./storage";
 import type { Grid, Result } from "./types";
@@ -21,6 +22,10 @@ function route() {
   const grid = m ? gridFor(m[1], Number(m[2])) : undefined;
   if (grid) play(grid);
   else if (location.hash === "#/notions") notions();
+  else if (location.hash === "#/patch-notes") {
+    document.title = `${IS_DEVELOP ? "[develop] " : ""}Patch notes · Merge Conflict`;
+    app.replaceChildren(patchNotesPage());
+  }
   else home();
   window.scrollTo(0, 0);
 }
@@ -57,7 +62,8 @@ function home() {
       h("span", { class: "theirs" }, ">>>>>>> feature/toi"),
     ),
     h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict")),
-    h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount()))),
+    h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount())), patchNotesButton()),
+    patchNotesBanner(),
     h("p", { class: "lead" }, "Des mots croisés pour développeurs. Chaque case où deux mots se croisent est un conflit à résoudre. Les cases dorées cachent le ", h("strong", {}, "merge final"), " : trouve-le avant d'avoir fini la grille."),
   );
 
