@@ -5,6 +5,7 @@ import { unlockNotion } from "./notions";
 import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
+import { avatar, playerName } from "./profile";
 
 type CellState = "empty" | "filled" | "correct" | "wrong" | "revealed";
 
@@ -672,7 +673,7 @@ export class Game {
       this.addError(SCORE.wordError, 300);
       sound.sfx("err");
       this.conflict(w, `−${SCORE.wordError}`);
-      this.markConflict(w);
+      this.markConflict(w, true);
       this.flash(w, `Conflit sur ${label} : ce mot n'est pas le bon. −${SCORE.wordError}.`);
     }
   }
@@ -749,6 +750,7 @@ export class Game {
         h("span", {}, w.conflict ? `fix(${theme}): ${w.answer} · conflict resolved` : `feat(${theme}): ${w.answer}`),
         h("span", { class: pts ? "pts" : "pts zero" }, pts ? `+${pts}` : "+0"),
       ),
+      h("p", { class: "author" }, "Author: ", avatar(16), h("span", {}, playerName())),
       h("p", { class: "fact" }, w.fact),
       ficheExists(this.grid.theme, w.answer)
         ? h(
@@ -777,13 +779,15 @@ export class Game {
 
   // ───────────────────────────── conflits git autour des mots faux (#95)
 
-  private markConflict(w: WordState) {
+  /** `afterFx` : les étiquettes temporaires HEAD/main sont affichées, les marqueurs arrivent après elles (#108). */
+  private markConflict(w: WordState, afterFx = false) {
     const label = `${w.number}${w.dir === "across" ? "→" : "↓"}`;
     if (!w.conflict) {
       const frame = h("div", { class: "cf-frame" });
       const ours = h("span", { class: "cf-mark ours" }, "<<<<<<< HEAD");
-      const theirs = h("span", { class: "cf-mark theirs" }, ">>>>>>> toi");
+      const theirs = h("span", { class: "cf-mark theirs" }, `>>>>>>> ${playerName()}`);
       const pill = h("span", { class: "cf-pill" }, "CONFLICT");
+      if (afterFx) for (const el of [frame, ours, theirs]) el.classList.add("cf-late");
       this.fx.el.append(frame, ours, theirs);
       w.clueEl?.append(pill);
       w.clueEl?.classList.add("conflict");
@@ -914,7 +918,7 @@ export class Game {
         this.paintCell(c);
       }
       this.conflict(w, `−${SCORE.mergeConflict}`);
-      this.markConflict(w);
+      this.markConflict(w, true);
     }
     if (bad.length) {
       vibrate([40, 30, 40]);

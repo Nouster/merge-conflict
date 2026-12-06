@@ -695,3 +695,12 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .pf-reset.armed { background: #da3633; border-color: #da3633; color: #fff; font-family: var(--sans); }
 .pf-reset-out { flex-basis: 100%; margin: 0; font: .8rem var(--mono); color: var(--ours); }
 .pf-reset-out:empty { display: none; }
+.log .author { display: flex; align-items: center; gap: .35rem; margin: .1rem 0 0; font: .75rem var(--mono); color: var(--muted); }
+.log .author .avatar { border-width: 0; }
+.pf-logbox { font: .82rem/1.75 var(--mono); color: var(--muted); }
+.pf-hash { color: #e3b341; }
+.pf-author { display: flex; align-items: center; gap: .4rem; color: var(--text); }
+.pf-msg { padding-left: 1rem; color: var(--ours); }
+/* #108 : les marqueurs persistants arrivent quand les étiquettes HEAD/main temporaires (≈ 2 s) ont disparu */
+.cf-late { animation: cf-in .3s ease-out 2.1s both; }
+@keyframes cf-in { from { opacity: 0; } to { opacity: 1; } }

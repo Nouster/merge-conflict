@@ -46,6 +46,14 @@ export const setAvatar = (avatar: string | undefined) => save({ ...getProfile(),
 /** Le pseudo affiché : celui du joueur, sinon « ghost ». */
 export const playerName = () => getProfile().name || DEFAULT_NAME;
 
+/** Le pseudo en nom de branche git : sans accents ni espaces (« Zoé Martin » → « Zoe-Martin »). */
+export const branchName = () =>
+  playerName()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\w.-]+/g, "-")
+    .replace(/^[-.]+|[-.]+$/g, "") || DEFAULT_NAME;
+
 function hash(s: string) {
   let x = 2166136261;
   for (const ch of s) {
@@ -147,6 +155,7 @@ export function profilePage(): HTMLElement {
     chipName();
   });
   input.addEventListener("blur", () => (input.value = getProfile().name));
+  input.addEventListener("input", () => document.querySelectorAll(".pf-author-name").forEach((el) => (el.textContent = playerName())));
 
   const file = h("input", { type: "file", accept: "image/*", class: "sr-only", id: "pf-file", tabindex: -1 });
   const pick = h("button", { type: "button", class: "btn", onclick: () => file.click() });
@@ -160,6 +169,7 @@ export function profilePage(): HTMLElement {
     remove.hidden = !now.avatar;
     note.textContent = now.avatar ? "" : "identicon généré";
     document.querySelectorAll(".me-chip .avatar").forEach((el) => el.replaceWith(avatar(28, now)));
+    document.querySelectorAll(".pf-author .avatar").forEach((el) => el.replaceWith(avatar(18, now)));
   }
   file.addEventListener("change", async () => {
     const f = file.files?.[0];
@@ -197,7 +207,7 @@ export function profilePage(): HTMLElement {
     "main",
     { class: "home profile" },
     h("p", { class: "pf-top" }, h("a", { class: "back", href: "#/" }, "← Accueil"), h("span", { class: "pf-file" }, "~/.gitconfig")),
-    h("div", { class: "pf-grid" }, h("div", { class: "pf-col" }, user), h("div", { class: "pf-col" }, statsCard(), settingsCard())),
+    h("div", { class: "pf-grid" }, h("div", { class: "pf-col" }, user, authorCard()), h("div", { class: "pf-col" }, statsCard(), settingsCard())),
   );
 }
 
@@ -337,5 +347,22 @@ function resetRow() {
     h("div", {}, "Réinitialiser la progression", h("small", {}, "Records, étoiles et notions. Ton profil et tes réglages restent.")),
     h("div", { class: "pf-reset-btns" }, cancel, btn),
     out,
+  );
+}
+
+/** git log --author : aperçu d'un commit signé du pseudo du joueur. */
+function authorCard() {
+  return h(
+    "section",
+    { class: "pf-card pf-log", "aria-labelledby": "pf-log" },
+    h("h2", { id: "pf-log", class: "pf-sec" }, "git log --author"),
+    h(
+      "div",
+      { class: "pf-logbox" },
+      h("div", { class: "pf-hash" }, "commit a1b2c3d"),
+      h("div", { class: "pf-author" }, "Author: ", avatar(18), h("span", { class: "pf-author-name" }, playerName())),
+      h("div", { class: "pf-msg" }, "feat(poo): HERITAGE"),
+    ),
+    h("p", { class: "muted small" }, "Dans le git log de chaque partie, tes commits sont signés de ton pseudo."),
   );
 }

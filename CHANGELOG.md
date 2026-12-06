@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: Conflict markers no longer overlap the short HEAD/main labels shown right after a wrong word
+- feat: Your name signs your commits in the game's git log and replaces "toi" in conflict markers, on the home page and in the intro
 - feat: Reset your progress from the profile with git reset --hard (after a confirmation); your name, avatar and settings are kept
 - feat: Profile stats: grids finished, stars, notions unlocked, best score, and one square per level like GitHub contributions
 - feat: Profile settings: ambiance music, sound effects, vibrations and reduced animations

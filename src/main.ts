@@ -10,7 +10,7 @@ import { gitGraph, nextLevel } from "./graph";
 import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes";
 import { isNotionUnlocked } from "./notions";
 import { getHead, loadProgress, saveResult, setHead } from "./storage";
-import { identityNotice, profileChip, profilePage } from "./profile";
+import { branchName, identityNotice, profileChip, profilePage } from "./profile";
 import { applyPrefs } from "./settings";
 import type { Grid, Result } from "./types";
 
@@ -67,7 +67,7 @@ function home() {
       "\n",
       h("span", { class: "sep" }, "======="),
       "\n",
-      h("span", { class: "theirs" }, ">>>>>>> feature/toi"),
+      h("span", { class: "theirs" }, `>>>>>>> feature/${branchName()}`),
     ),
     h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict")),
     h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount())), patchNotesButton()),
