@@ -503,3 +503,41 @@ button.notion:hover, button.notion:focus-visible { border-color: var(--gold); }
 .mystery.pr-merged { border-color: #8250df; box-shadow: 0 0 0 1px #8250df, 0 0 30px rgba(130, 80, 223, .25); background: var(--bg2); }
 @media (max-width: 700px) { .checks-banner { font-size: .78rem; padding: .35rem .7rem; } }
 .mystery.pr-ready .mystery-head .tag, .mystery.pr-merged .mystery-head .tag { display: none; } /* le titre de la PR suffit */
+
+/* ───────── Accueil : git graph des branches */
+.gitgraph { --row: 46px; --lane: 22px; --main: 18px; position: relative; border: 1px solid var(--line); border-radius: 12px; padding: 6px 0; background: var(--bg); }
+.gg-lines { position: absolute; inset: 6px 0 auto 0; pointer-events: none; }
+.gg-seg { position: absolute; box-sizing: border-box; width: 0; }
+.gg-list { list-style: none; margin: 0; padding: 0; position: relative; }
+.gg-li { height: var(--row); }
+.gitgraph a.level { display: flex; grid-template-columns: none; border: 0; background: none; transform: none; margin: 0; gap: 0; padding-top: 0; padding-bottom: 0; box-sizing: border-box; }
+.gitgraph a.level.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
+.gg-row { position: relative; display: flex; align-items: center; height: var(--row); padding-left: calc(var(--main) + var(--lane) * 3 + 16px); padding-right: 12px; border-radius: 8px; color: var(--text); text-decoration: none; }
+a.gg-row:hover, a.gg-row:focus-visible { background: var(--bg2); outline: none; box-shadow: inset 0 0 0 1px var(--line); }
+a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
+.gg-node { position: absolute; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; box-sizing: border-box; }
+.gg-node.gg-n-init { width: 12px; height: 12px; background: #8b949e; }
+.gg-node.gg-n-branch { width: 10px; height: 10px; background: var(--c); }
+.gg-node.gg-n-done { width: 14px; height: 14px; background: var(--c); box-shadow: 0 0 0 3px var(--bg); }
+.gg-node.gg-n-todo { width: 14px; height: 14px; background: var(--bg); border: 2px dashed var(--c); }
+.next .gg-node.gg-n-todo { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent); }
+.gg-node.gg-n-merge { width: 16px; height: 16px; background: var(--bg); border: 3px solid var(--c); }
+.gg-txt { display: flex; align-items: center; gap: .5rem; min-width: 0; white-space: nowrap; overflow: hidden; }
+.gg-hash { font: .75rem var(--mono); color: #6e7681; }
+.gg-msg { font: .9rem var(--mono); overflow: hidden; text-overflow: ellipsis; }
+.gg-msg.muted { color: var(--muted); }
+.gg-row:not(.done) .gg-msg { color: #c9d1d9; }
+.gg-pill { font: 700 .7rem var(--mono); padding: 2px 7px; border-radius: 999px; background: #21262d; color: var(--muted); white-space: nowrap; }
+.gg-pill.gg-ref { background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.gg-pill.gg-merged { background: rgba(130, 80, 223, .2); color: #d2a8ff; border: 1px solid #8250df; }
+.gg-branch.locked { opacity: .55; }
+.gg-rec { font: .75rem var(--mono); color: var(--muted); }
+.gg-go { font: 700 .75rem var(--sans); color: #0d1117; background: var(--gold); padding: 3px 9px; border-radius: 999px; animation: ggpulse 1.4s ease-in-out infinite alternate; }
+@keyframes ggpulse { to { box-shadow: 0 0 0 5px rgba(240, 180, 41, .25); } }
+@media (max-width: 700px) {
+  .gitgraph { --row: 56px; --lane: 14px; --main: 14px; }
+  .gg-row { padding-left: calc(var(--main) + var(--lane) * 3 + 12px); }
+  .gg-txt { flex-wrap: wrap; row-gap: 2px; white-space: normal; }
+  .gg-msg { order: -1; flex-basis: 100%; white-space: nowrap; font-size: .85rem; }
+  .gg-prefix { display: none; }
+}

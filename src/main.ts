@@ -6,6 +6,7 @@ import { playIntro, shouldPlayIntro } from "./intro";
 import { sound } from "./audio";
 import { Game } from "./game";
 import { fichesOf, openFiche } from "./fiche";
+import { gitGraph } from "./graph";
 import { isNotionUnlocked } from "./notions";
 import { loadProgress, saveResult } from "./storage";
 import type { Grid, Result } from "./types";
@@ -60,41 +61,7 @@ function home() {
     h("p", { class: "lead" }, "Des mots croisés pour développeurs. Chaque case où deux mots se croisent est un conflit à résoudre. Les cases dorées cachent le ", h("strong", {}, "merge final"), " : trouve-le avant d'avoir fini la grille."),
   );
 
-  const themes = h(
-    "section",
-    { class: "themes" },
-    h("h2", {}, "Branches"),
-    h(
-      "div",
-      { class: "theme-grid" },
-      ...THEMES.map((t) => {
-        if (!t.available)
-          return h("article", { class: "theme locked" }, h("h3", {}, t.short), h("p", { class: "muted" }, t.name), h("p", { class: "soon" }, "🔒 bientôt"));
-        return h(
-          "article",
-          { class: "theme" },
-          h("div", { class: "theme-head" }, h("h3", {}, t.short), h("code", { class: "muted" }, t.branch)),
-          h("p", { class: "muted" }, t.name),
-          h(
-            "div",
-            { class: "levels" },
-            ...LEVELS.map((l) => {
-              const g = gridFor(t.id, l.level);
-              if (!g) return null;
-              const p = progress[g.id];
-              return h(
-                "a",
-                { class: "level", href: `#/${t.id}/${l.level}` },
-                h("span", { class: "lnum" }, `N${l.level}`),
-                h("span", { class: "ltitle" }, g.title, h("small", { class: "muted" }, l.summary)),
-                h("span", { class: "lscore" }, stars(p?.stars ?? 0), p ? h("small", { class: "muted" }, `record ${p.best}`) : h("small", { class: "muted" }, "à jouer")),
-              );
-            }),
-          ),
-        );
-      }),
-    ),
-  );
+  const themes = h("section", { class: "themes" }, h("h2", {}, "Branches"), gitGraph(progress));
 
   const rules = h(
     "section",

@@ -24,7 +24,7 @@ test("lien depuis l'accueil avec compteur", async ({ page }) => {
   await link.click();
   await expect(page).toHaveURL(/#\/notions$/);
   await page.getByRole("link", { name: "← Accueil" }).click();
-  await expect(page.locator(".theme-grid")).toBeVisible();
+  await expect(page.locator(".gitgraph")).toBeVisible();
 });
 
 test("après une partie : notions débloquées, fiche ouverte depuis la page, lien de fin de partie", async ({ page }) => {
