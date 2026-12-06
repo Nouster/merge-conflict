@@ -17,12 +17,13 @@ test("mauvaise proposition : push refusé sur la branche de la grille", async ({
   await expect(page.locator(".toast .push-out")).toHaveText("! [rejected] feature/git/niveau-2 -> feature/git/niveau-2");
 });
 
-test("bonne proposition avec Entrée : push accepté, puis PR vers main", async ({ page }) => {
+test("bonne proposition avec Entrée : sortie du git push dans le terminal, puis PR vers main", async ({ page }) => {
   const g = loadGrid("poo", 1);
   await open(page, g);
   await page.locator(".guess").fill(g.mystery.answer);
   await page.locator(".guess").press("Enter");
-  await expect(page.locator(".toast")).toContainText(`${g.mystery.answer} : push accepté`);
-  await expect(page.locator(".toast .push-out")).toHaveText("feature/poo/niveau-1 -> feature/poo/niveau-1");
-  await expect(page.locator(".fx-prbranch")).toContainText("feature/poo/niveau-1 → main");
+  const term = page.locator(".mystery .push-term");
+  await expect(term).toContainText("$ git push origin feature/poo/niveau-1");
+  await expect(term).toContainText("feature/poo/niveau-1 -> feature/poo/niveau-1");
+  await expect(page.locator(".mystery .pr-branch")).toHaveText("feature/poo/niveau-1 → main · 1 commit");
 });

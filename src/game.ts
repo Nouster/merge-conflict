@@ -49,6 +49,15 @@ interface WordState {
   conflict?: { frame: HTMLElement; ours: HTMLElement; theirs: HTMLElement; pill: HTMLElement };
 }
 
+/** Carte de la pull request du merge final (#57, #141). */
+interface PrCard {
+  head: HTMLElement;
+  pill: HTMLElement;
+  /** Ligne d'état du merge final (grille validée) ou des checks qui attendent la grille (trouvé tôt). */
+  waiting: HTMLElement;
+  button: HTMLElement;
+}
+
 const k = (r: number, c: number) => `${r},${c}`;
 const KEYBOARD = ["AZERTYUIOP", "QSDFGHJKLM", "⌫WXCVBN⏎"]; // effacer à gauche, valider à droite : impossible de les confondre
 
@@ -92,7 +101,8 @@ export class Game {
   private shownScore = 0;
   private scoreAnim = 0;
   private prevStreak = 0;
-  private prReady?: { pill: HTMLElement; waiting: HTMLElement }; // grille validée : la carte du merge final est une PR qui attend
+  /** La PR du merge final dans sa carte : ouverte quand la grille est validée, ou au push si le merge final est trouvé tôt. */
+  private prReady?: PrCard;
   private mysteryShown = false; // le mot s'affiche dans les emplacements (après l'animation de la PR)
   private onKey = (e: KeyboardEvent) => this.handleKey(e);
   private unlockSound = () => sound.unlock();
@@ -977,16 +987,9 @@ export class Game {
     const n = this.words.length;
     const boardWrap = this.fx.el.parentElement!;
     const golds = [...this.cells.values()].filter((c) => c.mystery.length).sort((a, b) => a.mystery[0] - b.mystery[0]);
-    const pill = h("span", { class: "fx-pill open" }, prIcon(false), "Open");
-    const waiting = h("p", { class: "pr-check wait" }, h("span", { class: "pr-spin", "aria-hidden": "true" }), " merge final : en attente de ta proposition");
-    const head = h(
-      "div",
-      { class: "pr-head" },
-      h("div", { class: "fx-prhead" }, h("strong", {}, "feat: merge final ", h("span", { class: "muted" }, "#1")), pill),
-      h("p", { class: "pr-check" }, h("span", { class: "pr-ok" }, "✓"), ` lint · test · build : ${n}/${n} mots validés`),
-      waiting,
-    );
-    this.prReady = { pill, waiting };
+    const pr = this.prCard(true);
+    const { head } = pr;
+    this.prReady = pr;
     const banner = h("div", { class: "checks-banner" }, "✓ All checks have passed ", h("small", {}, `· ${n}/${n} mots`));
     const openPr = () => {
       if (this.finished || this.mysteryFound) return;
@@ -1040,7 +1043,6 @@ export class Game {
       const open = [...this.cells.values()].filter((c) => !this.isLocked(c.key)).length;
       const bonus = SCORE.mysteryBase + Math.round(SCORE.mysteryEarlyMax * (open / total));
       const gridDone = this.words.every((w) => w.solved);
-      const skipped = this.words.filter((w) => !w.solved).length;
       this.score += bonus;
       this.mysteryFound = true;
       this.mysteryEarly = !gridDone;
@@ -1049,12 +1051,9 @@ export class Game {
       this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
       this.setFact(`Merge final : ${this.grid.mystery.answer} · +${bonus}`, this.grid.mystery.fact, this.grid.mystery.answer);
       this.say(`Merge final trouvé, bonus ${bonus}.`);
-      const ref = this.gridBranch();
-      this.showToast(`<span class="ok">${this.grid.mystery.answer} : push accepté. +${bonus}.</span><code class="push-out">${ref} -> ${ref}</code>`);
       vibrate([30, 50, 30, 50, 60]);
-      const inBox = Boolean(this.prReady);
-      const duration = this.pullRequest(bonus, skipped);
-      sound.sfx("merge", duration && !inBox ? 1050 : 0);
+      const duration = this.pushAndMerge(bonus);
+      sound.sfx("merge", 0);
       if (gridDone) this.finish(duration + 300);
     } else {
       this.score -= SCORE.mysteryWrong;
@@ -1356,108 +1355,133 @@ export class Game {
     this.fx.float(penalty, "#f85149", { x: box.left + 10, y: box.top - 10 }, this.stats.score, 200);
   }
 
-  /** Grille déjà validée : la PR qui attendait dans la carte du merge final passe à Merged. Renvoie la durée. */
-  private mergePrInBox(bonus: number, reveal: () => void): number {
-    const { pill, waiting } = this.prReady!;
-    pill.className = "fx-pill merged";
-    pill.replaceChildren(prIcon(true), "Merged");
-    waiting.className = "pr-check";
-    waiting.replaceChildren(h("span", { class: "pr-ok" }, "✓"), ` merge final : ${this.grid.mystery.answer}`);
-    this.mysteryBox.classList.remove("pr-ready");
-    this.mysteryBox.classList.add("pr-merged");
-    for (const c of this.cells.values()) c.el.classList.remove("gold-ready");
-    reveal();
-    if (reducedMotion()) {
-      this.refreshStats();
-      return 0;
-    }
-    this.slots.forEach((s, i) => {
-      s.style.animationDelay = `${i * 80}ms`;
-      s.classList.add("fx-diff");
-    });
-    this.fx.later(500, () => {
-      const r = this.fx.rel(this.mysteryBox);
-      this.fx.float(`+${bonus}`, "#3fb950", { x: r.left + 20, y: r.top }, this.stats.score);
-    });
-    this.refreshStats(1200);
-    return 1600;
+  /**
+   * Carte de la pull request du merge final. Grille validée : la CI est passée, la PR attend la proposition.
+   * Trouvé tôt (#141) : la PR s'ouvre au push et ses checks attendent la fin de la grille.
+   */
+  private prCard(gridDone: boolean): PrCard {
+    const n = this.words.length;
+    const pill = h("span", { class: "fx-pill open" }, prIcon(false), "Open");
+    const waiting = gridDone
+      ? h("p", { class: "pr-check wait" }, h("span", { class: "pr-spin", "aria-hidden": "true" }), " merge final : en attente de ta proposition")
+      : h("p", { class: "pr-check pending" }, h("span", { class: "pr-dot", "aria-hidden": "true" }, "◌"), " Checks en attente : la grille n'est pas finie");
+    const button = h("span", { class: "pr-mergebtn" }, "Merge pull request");
+    const head = h(
+      "div",
+      { class: "pr-head" },
+      h("div", { class: "fx-prhead" }, h("strong", {}, "feat: merge final ", h("span", { class: "muted" }, "#1")), pill),
+      h("p", { class: "pr-branch" }, h("b", {}, this.gridBranch()), " → ", h("b", {}, "main"), " · 1 commit"),
+      gridDone ? h("p", { class: "pr-check" }, h("span", { class: "pr-ok" }, "✓"), ` lint · test · build : ${n}/${n} mots validés`) : null,
+      waiting,
+      button,
+    );
+    return { head, pill, waiting, button };
   }
 
-  /** Merge final : une pull request passe de Open à Merged, le mot arrive comme un diff. Renvoie la durée. */
-  private pullRequest(bonus: number, skipped: number): number {
-    const reveal = () => {
+  /**
+   * #141 Bon merge final : un terminal affiche la sortie de `git push origin <branche de la grille>`, puis la PR
+   * passe de Open à Merged (« Merge pull request » se presse tout seul). Rien n'est rejoué : ni les checks, ni les
+   * cases dorées, qui appartiennent à la grille validée. Renvoie la durée de l'animation.
+   */
+  private pushAndMerge(bonus: number): number {
+    const ref = this.gridBranch();
+    const answer = this.grid.mystery.answer;
+    const n = answer.length;
+    const still = reducedMotion();
+    const term = this.pushTerminal();
+    const line = (cls: string, at: number, ...kids: (Node | string)[]) => {
+      const l = h("div", { class: `pt-line ${cls}` }, ...kids);
+      if (still || at === 0) term.append(l);
+      else this.fx.later(at, () => term.append(l));
+      return l;
+    };
+    line("cmd", 0, "$ git push origin ", h("b", {}, ref));
+    line("dim", 250, `Enumerating objects: ${n}, done.`);
+    const bar = h("i");
+    const pct = h("span", { class: "ok" }, still ? `100% (${n}/${n})` : `0% (0/${n})`);
+    line("progress", 450, "Writing objects: ", h("span", { class: "pt-bar", "aria-hidden": "true" }, bar), pct);
+    if (still) bar.style.width = "100%";
+    else
+      for (let i = 1; i <= 8; i++)
+        this.fx.later(450 + i * 90, () => {
+          const k = Math.round((i / 8) * n);
+          bar.style.width = `${(i / 8) * 100}%`;
+          pct.textContent = `${Math.round((i / 8) * 100)}% (${k}/${n})`;
+        });
+    line("dim", 1250, "To github.com:dev/merge-conflict.git");
+    line("ref", 1250, `   ${fakeHash()}..${fakeHash()}  ${ref} -> ${ref}`);
+
+    // La PR : déjà dans la carte si la grille est validée, ouverte maintenant si le merge final est trouvé tôt
+    const pr = this.prReady ?? this.prCard(false);
+    const early = !this.prReady;
+    this.prReady = pr;
+    const openAt = still ? 0 : 1600, pressAt = still ? 0 : 2100, mergeAt = still ? 0 : 2350;
+    if (early) {
+      const show = () => {
+        term.after(pr.head);
+        pr.head.classList.add("pr-late");
+        this.revealAboveKeyboard(pr.head);
+      };
+      if (still) show();
+      else this.fx.later(openAt, show);
+    }
+    const merge = () => {
+      pr.pill.className = "fx-pill merged";
+      pr.pill.replaceChildren(prIcon(true), "Merged");
+      pr.button.className = "pr-mergebtn done";
+      pr.button.textContent = "Pull request merged";
+      if (!early) {
+        pr.waiting.className = "pr-check";
+        pr.waiting.replaceChildren(h("span", { class: "pr-ok" }, "✓"), ` merge final : ${answer}`);
+      }
+      this.mysteryBox.classList.remove("pr-ready");
+      this.mysteryBox.classList.add("pr-merged");
+      for (const c of this.cells.values()) c.el.classList.remove("gold-ready");
       this.mysteryShown = true;
       this.paintMystery();
+      if (still) return;
+      this.slots.forEach((sl, i) => {
+        sl.style.animationDelay = `${i * 80}ms`;
+        sl.classList.add("fx-diff");
+      });
+      this.fx.later(500, () => {
+        const r = this.fx.rel(this.slots[0].parentElement!);
+        this.fx.float(`+${bonus}`, "#3fb950", { x: r.left + 20, y: r.top }, this.stats.score);
+      });
     };
-    if (this.prReady) return this.mergePrInBox(bonus, reveal);
-    if (reducedMotion()) {
-      reveal();
+    if (still) {
+      merge();
       this.refreshStats();
       return 0;
     }
-    const pill = h("span", { class: "fx-pill open" }, prIcon(false), "Open");
-    const action = h("div", { class: "fx-mergebtn" }, "Merge pull request");
-    const stats = h("div", { class: "fx-prstats", hidden: true });
-    const card = h(
+    this.fx.later(pressAt, () => pr.button.classList.add("press"));
+    this.fx.later(mergeAt, () => {
+      pr.button.classList.remove("press");
+      merge();
+    });
+    this.refreshStats(mergeAt + 1200);
+    return mergeAt + 1300;
+  }
+
+  /** Fait défiler juste assez pour qu'un élément ne soit pas caché par le clavier à l'écran (téléphone) ni sous l'écran. */
+  private revealAboveKeyboard(el: HTMLElement) {
+    const st = getComputedStyle(this.typing);
+    const kb = st.position === "fixed" && st.display !== "none" ? this.typing.getBoundingClientRect().top : window.innerHeight;
+    const bottom = el.getBoundingClientRect().bottom;
+    const limit = Math.min(kb, window.innerHeight) - 12;
+    if (bottom > limit) window.scrollBy({ top: bottom - limit, behavior: reducedMotion() ? "auto" : "smooth" });
+  }
+
+  /** Terminal du push dans la carte du merge final, sous le formulaire : un seul, remplacé à chaque push. */
+  private pushTerminal(): HTMLElement {
+    this.mysteryBox.querySelector(".push-term")?.remove();
+    const term = h(
       "div",
-      { class: "fx-pr" },
-      h("div", { class: "fx-prhead" }, h("strong", {}, "feat: merge final ", h("span", { class: "muted" }, "#1")), pill),
-      h("div", { class: "fx-prbranch" }, `${this.gridBranch()} → main · 1 commit`),
-      action,
-      stats,
+      { class: "push-term", role: "log", "aria-label": "Terminal : git push" },
+      h("div", { class: "pt-ttl", "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("span", {}, "terminal")),
     );
-    this.fx.el.append(card);
-    // La carte ne doit pas cacher les emplacements du merge final, où le mot va arriver
-    const mb = this.mysteryBox.getBoundingClientRect();
-    const ch = card.offsetHeight;
-    const topRoom = mb.top - 64;
-    card.style.top = `${topRoom >= ch + 12 ? Math.max(64, mb.top - ch - 12) : Math.min(window.innerHeight - ch - 10, mb.bottom + 12)}px`;
-    this.fx.later(700, () => action.classList.add("pressed"));
-    this.fx.later(1050, () => {
-      pill.className = "fx-pill merged";
-      pill.replaceChildren(prIcon(true), "Merged");
-      action.className = "fx-merged";
-      action.textContent = "Pull request successfully merged and closed";
-      reveal();
-      this.slots.forEach((s, i) => {
-        s.style.animationDelay = `${i * 80}ms`;
-        s.classList.add("fx-diff");
-      });
-      [...this.cells.values()]
-        .filter((c) => c.mystery.length)
-        .sort((a, b) => a.mystery[0] - b.mystery[0])
-        .forEach((c, i) => {
-          const el = c.el;
-          const id = this.fx.tag(el);
-          el.style.animationDelay = `${i * 120}ms`;
-          el.classList.add("fx-gold");
-          this.fx.later(i * 120 + 900, () => {
-            if (el.dataset.fx !== id) return;
-            el.classList.remove("fx-gold");
-            el.style.animationDelay = "";
-          });
-        });
-    });
-    this.fx.later(1800, () => {
-      stats.hidden = false;
-      stats.append(
-        h("span", {}, h("span", { class: "add" }, `+${bonus}`), " ", h("span", { class: "del" }, "−0"), ...[0, 1, 2, 3, 4].map(() => h("i", { class: "sq" }))),
-        skipped ? h("span", { class: "muted ff" }, `Fast-forward · ${skipped} mot${skipped > 1 ? "s" : ""} sauté${skipped > 1 ? "s" : ""}`) : h("span", { class: "muted ff" }, "Merge"),
-      );
-    });
-    this.fx.later(2300, () => {
-      const r = this.fx.rel(stats);
-      this.fx.float(`+${bonus}`, "#3fb950", { x: r.left, y: r.top }, this.stats.score);
-    });
-    this.refreshStats(2900);
-    this.fx.later(3900, () => {
-      card.classList.add("fx-out");
-      this.fx.later(300, () => {
-        card.remove();
-        this.slots.forEach((s) => s.classList.remove("fx-diff"));
-      });
-    });
-    return 4000;
+    this.mysteryBox.querySelector(".guess-form")!.after(term);
+    return term;
   }
 
   // ───────────────────────────── « Le savais-tu ? »

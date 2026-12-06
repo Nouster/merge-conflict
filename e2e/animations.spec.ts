@@ -68,18 +68,16 @@ test.describe("#9 Animations", () => {
     await expect(page.locator(".clue-list li.done")).toHaveCount(2);
   });
 
-  test("merge final trouvé tôt : la pull request passe de Open à Merged", async ({ page }) => {
+  test("merge final trouvé tôt : la pull request passe de Open à Merged dans la carte", async ({ page }) => {
     await open(page, g1);
     await guessMystery(page, g1.mystery.answer);
-    const pr = page.locator(".fx-pr");
-    await expect(pr).toContainText("Open");
+    const pr = page.locator(".mystery .pr-head");
+    await expect(pr.locator(".fx-pill")).toHaveText("Open");
     // Le mot n'apparaît qu'au moment du merge, comme un diff
-    await expect(pr).toContainText("Merged");
+    await expect(page.locator(".slots")).not.toContainText(g1.mystery.answer);
+    await expect(pr.locator(".fx-pill")).toHaveText("Merged");
     await expect(page.locator(".slot.fx-diff")).toHaveCount(g1.mystery.answer.length);
     await expect(page.locator(".slots")).toContainText(g1.mystery.answer);
-    await expect(pr).toContainText(`Fast-forward · ${g1.words.length} mots sautés`);
-    await expect(pr).toContainText(/\+\d+ −0/);
-    await expect(pr).toHaveCount(0);
     expect(await score(page)).toBeGreaterThan(900);
   });
 
@@ -192,5 +190,65 @@ test.describe("#144 Icône merge sur les cases validées", () => {
     await solveWord(page, g1, w);
     await expect(page.locator(".cell .mi")).toHaveCount(w.answer.length);
     await expect(page.locator(".cell .mi.born")).toHaveCount(0);
+  });
+});
+
+// #141 Merge final : sortie du git push dans un terminal, puis la PR est mergée
+test.describe("#141 git push et merge de la PR", () => {
+  const solveAll = async (page: import("@playwright/test").Page, g: typeof g1) => {
+    for (const w of ordered(g)) await solveWord(page, g, w);
+    await expect(page.locator(".mystery.pr-ready")).toBeVisible();
+    await expect(page.locator(".cell.fx-goldon")).toHaveCount(0);
+  };
+
+  test("grille validée : terminal du push, puis Merge pull request pressé tout seul, sans rejouer les checks", async ({ page }) => {
+    await open(page, g1);
+    await solveAll(page, g1);
+    const n = g1.mystery.answer.length;
+    const waves = await page.locator(".cell.fx-wave").count();
+    // le bouton « Merge pull request » se presse tout seul (le temps d'un instant)
+    await page.evaluate(() => {
+      new MutationObserver(() => {
+        if (document.querySelector(".pr-mergebtn.press")) (window as unknown as { pressed: boolean }).pressed = true;
+      }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
+    });
+    await guessMystery(page, g1.mystery.answer);
+    const term = page.locator(".mystery .push-term");
+    await expect(term.locator(".pt-line").first()).toHaveText("$ git push origin feature/poo/niveau-1");
+    await expect(term).toContainText(`Enumerating objects: ${n}, done.`);
+    await expect(term).toContainText(`Writing objects: 100% (${n}/${n})`);
+    await expect(term).toContainText("To github.com:dev/merge-conflict.git");
+    await expect(term.locator(".pt-line.ref")).toHaveText(/^\s+[0-9a-f]{7}\.\.[0-9a-f]{7}  feature\/poo\/niveau-1 -> feature\/poo\/niveau-1$/);
+    const pr = page.locator(".mystery .pr-head");
+    await expect(pr.locator(".pr-mergebtn")).toHaveText("Merge pull request");
+    await expect(pr.locator(".fx-pill")).toHaveText("Merged");
+    expect(await page.evaluate(() => (window as unknown as { pressed?: boolean }).pressed)).toBe(true);
+    await expect(pr.locator(".pr-mergebtn")).toHaveText("Pull request merged");
+    // rien n'est rejoué : une seule PR, pas de nouvelle vague, pas de cases dorées rallumées
+    await expect(page.locator(".pr-head")).toHaveCount(1);
+    await expect(page.locator(".checks-banner")).toHaveCount(1);
+    await expect(page.locator(".cell.fx-goldon, .cell.fx-gold")).toHaveCount(0);
+    expect(await page.locator(".cell.fx-wave").count()).toBeLessThanOrEqual(waves);
+    await expect(page.locator(".toast")).toBeHidden(); // le terminal remplace le message
+  });
+
+  test("trouvé tôt : la PR s'ouvre et se merge tout de suite, ses checks attendent la grille", async ({ page }) => {
+    await open(page, g1);
+    await guessMystery(page, g1.mystery.answer);
+    const pr = page.locator(".mystery .pr-head");
+    await expect(page.locator(".mystery .push-term")).toContainText("$ git push origin feature/poo/niveau-1");
+    await expect(pr).toContainText("Checks en attente : la grille n'est pas finie");
+    await expect(pr.locator(".fx-pill")).toHaveText("Merged");
+    await expect(pr).not.toContainText("lint · test · build");
+    await expect(page.locator(".cell.fx-gold")).toHaveCount(0);
+  });
+
+  test("animations réduites : état final tout de suite", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, g1);
+    await guessMystery(page, g1.mystery.answer);
+    await expect(page.locator(".mystery .push-term")).toContainText("Writing objects: 100%", { timeout: 300 });
+    await expect(page.locator(".mystery .push-term")).toContainText("feature/poo/niveau-1 -> feature/poo/niveau-1", { timeout: 300 });
+    await expect(page.locator(".mystery .pr-head .fx-pill")).toHaveText("Merged", { timeout: 300 });
   });
 });
