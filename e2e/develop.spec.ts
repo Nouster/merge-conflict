@@ -32,3 +32,12 @@ test("site develop : notions débloquées gardées à part de la production", as
   const keys = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes("notions")));
   expect(keys).toEqual(["merge-conflict:develop:notions:v1"]);
 });
+
+test("#116 develop a son propre manifeste : les deux apps s'installent côte à côte", async ({ page, request }) => {
+  await page.goto("./");
+  const href = await page.locator('link[rel="manifest"]').evaluate((e) => (e as HTMLLinkElement).href);
+  const m = await (await request.get(href)).json();
+  expect(m.name).toBe("Merge Conflict (develop)");
+  expect(m.short_name).toBe("MC develop");
+  await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute("content", "MC develop");
+});
