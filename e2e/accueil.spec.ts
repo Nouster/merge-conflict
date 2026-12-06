@@ -93,3 +93,43 @@ test("HEAD marque le dernier niveau lancé", async ({ page }) => {
   await expect(page.locator(".gg-head")).toHaveCount(1);
   await expect(page.locator('.gitgraph a.level[href="#/patterns/2"] .gg-head')).toHaveText("HEAD");
 });
+
+// #147 Le git graph se dessine à l'ouverture, une fois par visite
+test("#147 le graph se dessine à la première ouverture de la visite, pas à la suivante", async ({ page }) => {
+  await seed(page, { "poo-1": { best: 900, stars: 2, plays: 1 } });
+  await page.goto("./#/");
+  const graph = page.locator(".gitgraph");
+  await expect(graph).toHaveClass(/gg-draw/);
+  await expect(graph.locator(".gg-trunk")).toHaveCount(1);
+  // chaque ligne part après la précédente
+  const delays = await graph.locator(".gg-list > li").evaluateAll((els) => els.map((el) => parseInt((el as HTMLElement).style.getPropertyValue("--dl"))));
+  expect(delays[0]).toBe(0);
+  for (let i = 1; i < delays.length; i++) expect(delays[i]).toBeGreaterThan(delays[i - 1]);
+  expect(delays[delays.length - 1]).toBeLessThanOrEqual(1200);
+  // les niveaux pas encore joués restent en pointillés
+  expect(await graph.locator(".gg-seg.gg-dash").count()).toBeGreaterThan(0);
+  // retour à l'accueil dans la même visite : pas de nouveau dessin
+  await page.goto("./#/notions");
+  await page.goto("./#/");
+  await expect(page.locator(".gitgraph")).not.toHaveClass(/gg-draw/);
+  await page.reload();
+  await expect(page.locator(".gitgraph")).not.toHaveClass(/gg-draw/);
+});
+
+test("#147 animations réduites : le graph s'affiche directement", async ({ page }) => {
+  await seed(page, {});
+  await page.addInitScript(() => localStorage.setItem("merge-conflict:settings:v1", JSON.stringify({ reducedMotion: true })));
+  await page.goto("./#/");
+  await expect(page.locator(".gitgraph a.level").first()).toBeVisible();
+  await expect(page.locator(".gitgraph")).not.toHaveClass(/gg-draw/);
+});
+
+test("#147 pendant l'intro, le dessin attend", async ({ page }) => {
+  await page.goto("./?intro#/");
+  await expect(page.locator(".intro")).toBeVisible();
+  const state = await page.locator(".gitgraph.gg-draw .gg-trunk").evaluate((el) => getComputedStyle(el).animationPlayState);
+  expect(state).toBe("paused");
+  await page.locator(".iskip").click();
+  await expect(page.locator(".intro")).toHaveCount(0);
+  expect(await page.locator(".gitgraph.gg-draw .gg-trunk").evaluate((el) => getComputedStyle(el).animationPlayState)).toBe("running");
+});

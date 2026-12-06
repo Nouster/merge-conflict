@@ -569,6 +569,22 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
   .gg-prefix { display: none; }
 }
 
+/* ───────── Accueil : le git graph se dessine à l'ouverture (#147), une fois par visite.
+   --dl : départ de chaque ligne et de chaque trait ; l'intro, tant qu'elle est affichée, met le dessin en pause. */
+.gitgraph.gg-draw .gg-trunk { animation: ggdrawdown var(--dur) linear both; }
+.gitgraph.gg-draw .gg-seg:not(.gg-trunk) { animation: ggdrawdown .3s ease-out both; animation-delay: var(--dl); }
+.gitgraph.gg-draw .gg-seg.gg-fork { animation-name: ggdrawright; }
+.gitgraph.gg-draw .gg-seg.gg-dash { animation-name: ggfade; animation-duration: .4s; }
+.gitgraph.gg-draw .gg-row > .gg-node, .gitgraph.gg-draw .gg-li .gg-node { animation: ggpop .35s cubic-bezier(.3, 1.8, .5, 1) both; animation-delay: calc(var(--dl) + 100ms); }
+.gitgraph.gg-draw .gg-li > a.level { animation: ggfade .25s ease-out both; animation-delay: var(--dl); }
+.gitgraph.gg-draw .gg-txt { animation: ggslide .35s ease-out both; animation-delay: calc(var(--dl) + 120ms); }
+html.intro-on .gitgraph.gg-draw *, html.intro-on .gitgraph.gg-draw .gg-txt * { animation-play-state: paused; }
+@keyframes ggdrawdown { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes ggdrawright { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes ggfade { from { opacity: 0; } }
+@keyframes ggpop { from { transform: translate(-50%, -50%) scale(0); } to { transform: translate(-50%, -50%) scale(1); } }
+@keyframes ggslide { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+
 /* ───────── Accueil : HEAD et panneau de détail (ordinateur) */
 .gg-pill.gg-head { background: var(--text); color: #0d1117; }
 .gg-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-items: start; }

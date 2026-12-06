@@ -6,7 +6,7 @@ import { playIntro, shouldPlayIntro } from "./intro";
 import { sound } from "./audio";
 import { Game } from "./game";
 import { fichesOf, openFiche } from "./fiche";
-import { gitGraph, nextLevel } from "./graph";
+import { gitGraph, nextLevel, takeGraphDraw } from "./graph";
 import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes";
 import { isNotionUnlocked } from "./notions";
 import { getHead, loadProgress, saveResult, setHead } from "./storage";
@@ -110,6 +110,7 @@ function home() {
   };
   const graph = gitGraph(progress, {
     head: getHead(),
+    draw: takeGraphDraw(),
     onLevel: (theme, level, el, e) => {
       if (!wide() || el.classList.contains("sel")) return; // second clic : on joue
       e.preventDefault();
