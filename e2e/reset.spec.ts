@@ -1,0 +1,55 @@
+import { expect, test, type Page } from "@playwright/test";
+import { allGrids, ficheCount } from "./helpers";
+
+// #102 git reset --hard : effacer la progression depuis le profil
+const seeded = (page: Page) =>
+  page.addInitScript(() => {
+    if (sessionStorage.getItem("seeded")) return;
+    sessionStorage.setItem("seeded", "1");
+    sessionStorage.setItem("merge-conflict:intro-seen", "1");
+    localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ "poo-1": { best: 1240, stars: 3, plays: 2 }, "git-1": { best: 900, stars: 1, plays: 1 } }));
+    localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ poo: ["HERITAGE", "CLASSE"] }));
+    localStorage.setItem("merge-conflict:head:v1", "poo-1");
+    localStorage.setItem("merge-conflict:profile:v1", JSON.stringify({ name: "Nouster" }));
+    localStorage.setItem("merge-conflict:settings:v1", JSON.stringify({ vibrations: false, reducedMotion: true }));
+  });
+
+test("annuler ne touche à rien", async ({ page }) => {
+  await seeded(page);
+  await page.goto("./#/profil");
+  await page.getByRole("button", { name: "git reset --hard" }).click();
+  await expect(page.getByRole("button", { name: "Confirmer : tout effacer" })).toBeVisible();
+  await page.getByRole("button", { name: "Annuler" }).click();
+  await expect(page.getByRole("button", { name: "git reset --hard" })).toBeVisible();
+  await expect(page.locator(".pf-tile.t-grids strong")).toHaveText(`2/${allGrids().length}`);
+  await page.reload();
+  await expect(page.locator(".pf-tile.t-best strong")).toContainText("240");
+});
+
+test("après confirmation : plus de stats, de progression ni de notions ; profil et réglages gardés", async ({ page }) => {
+  await seeded(page);
+  await page.goto("./#/profil");
+  await page.getByRole("button", { name: "git reset --hard" }).click();
+  await page.getByRole("button", { name: "Confirmer : tout effacer" }).click();
+  await expect(page.locator(".pf-reset-out")).toContainText("HEAD is now at");
+  const n = allGrids().length;
+  await expect(page.locator(".pf-tile.t-grids strong")).toHaveText(`0/${n}`);
+  await expect(page.locator(".pf-tile.t-stars strong")).toHaveText(`0/${n * 3}`);
+  await expect(page.locator(".pf-tile.t-notions strong")).toHaveText(`0/${ficheCount()}`);
+  await expect(page.locator(".pf-tile.t-best strong")).toHaveText("0");
+  await expect(page.locator(".pf-sq.done")).toHaveCount(0);
+
+  // gardé : pseudo et réglages
+  await expect(page.getByLabel("name =")).toHaveValue("Nouster");
+  await expect(page.getByRole("switch", { name: "Vibrations" })).toHaveAttribute("aria-checked", "false");
+  await expect(page.getByRole("switch", { name: "Animations réduites" })).toHaveAttribute("aria-checked", "true");
+
+  // effacé partout, même après rechargement
+  await page.reload();
+  await expect(page.locator(".pf-tile.t-grids strong")).toHaveText(`0/${n}`);
+  await page.goto("./#/");
+  await expect(page.locator(".gitgraph a.level.done")).toHaveCount(0);
+  await expect(page.locator(".gg-head")).toHaveCount(0);
+  await expect(page.locator(".homenav")).toContainText(`0 / ${ficheCount()}`);
+  await expect(page.locator(".me-chip")).toHaveText("Nouster");
+});

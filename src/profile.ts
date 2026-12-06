@@ -5,8 +5,8 @@ import { sound } from "./audio";
 import { getPrefs, setPrefs } from "./settings";
 import { GRIDS, THEMES } from "./config";
 import { fichesOf } from "./fiche";
-import { isNotionUnlocked } from "./notions";
-import { loadProgress } from "./storage";
+import { isNotionUnlocked, resetNotions } from "./notions";
+import { loadProgress, resetProgress } from "./storage";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
 
@@ -223,6 +223,7 @@ function settingsCard() {
     toggle("Effets sonores", "Frappe, commits, merge…", () => sound.settings.effets, (on) => sound.set({ effets: on, asked: true })),
     toggle("Vibrations", "Sur les téléphones qui les gèrent", () => getPrefs().vibrations, (on) => setPrefs({ vibrations: on })),
     toggle("Animations réduites", "Moins d'effets à l'écran", () => getPrefs().reducedMotion, (on) => setPrefs({ reducedMotion: on })),
+    resetRow(),
   );
 }
 
@@ -298,5 +299,43 @@ function statsCard() {
       ),
     ),
     h("p", { class: "muted small" }, "Une case par niveau, plus verte avec les étoiles, comme les contributions GitHub."),
+  );
+}
+
+/** git reset --hard : efface la progression après confirmation, garde le profil et les réglages. */
+function resetRow() {
+  const btn = h("button", { type: "button", class: "btn pf-reset" }, "git reset --hard");
+  const cancel = h("button", { type: "button", class: "btn", hidden: true }, "Annuler");
+  const out = h("p", { class: "pf-reset-out", role: "status" });
+  let armed = false;
+  const paint = () => {
+    btn.textContent = armed ? "Confirmer : tout effacer" : "git reset --hard";
+    btn.classList.toggle("armed", armed);
+    cancel.hidden = !armed;
+  };
+  btn.addEventListener("click", () => {
+    if (!armed) {
+      armed = true;
+      out.textContent = "";
+      paint();
+      return;
+    }
+    resetProgress();
+    resetNotions();
+    armed = false;
+    paint();
+    document.querySelector(".pf-stats")?.replaceWith(statsCard());
+    out.textContent = "HEAD is now at 0000000 Initial commit · progression effacée.";
+  });
+  cancel.addEventListener("click", () => {
+    armed = false;
+    paint();
+  });
+  return h(
+    "div",
+    { class: "pf-set pf-danger" },
+    h("div", {}, "Réinitialiser la progression", h("small", {}, "Records, étoiles et notions. Ton profil et tes réglages restent.")),
+    h("div", { class: "pf-reset-btns" }, cancel, btn),
+    out,
   );
 }
