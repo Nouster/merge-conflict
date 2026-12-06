@@ -51,3 +51,13 @@ export function getHead(): string | null {
     return null;
   }
 }
+
+/** git reset --hard : records, étoiles et HEAD effacés (le profil et les réglages restent). */
+export function resetProgress() {
+  try {
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(HEAD_KEY);
+  } catch {
+    /* navigation privée */
+  }
+}

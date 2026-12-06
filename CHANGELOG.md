@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Reset your progress from the profile with git reset --hard (after a confirmation); your name, avatar and settings are kept
 - feat: Profile stats: grids finished, stars, notions unlocked, best score, and one square per level like GitHub contributions
 - feat: Profile settings: ambiance music, sound effects, vibrations and reduced animations
 - feat: Player profile: pick a name (20 characters max) and an avatar, or keep the generated identicon and the default name "ghost"

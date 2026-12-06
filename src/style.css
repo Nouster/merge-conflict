@@ -688,3 +688,10 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .pf-sq.s2 { background: #006d32; border-color: #006d32; }
 .pf-sq.s3 { background: #39d353; border-color: #39d353; }
 @media (max-width: 520px) { .pf-tiles { grid-template-columns: 1fr 1fr; } }
+.pf-danger { flex-wrap: wrap; }
+.pf-danger > div:first-child { color: #ff7b72; }
+.pf-reset-btns { display: flex; gap: .5rem; }
+.pf-reset { border-color: #f8514966; color: #ff7b72; font-family: var(--mono); }
+.pf-reset.armed { background: #da3633; border-color: #da3633; color: #fff; font-family: var(--sans); }
+.pf-reset-out { flex-basis: 100%; margin: 0; font: .8rem var(--mono); color: var(--ours); }
+.pf-reset-out:empty { display: none; }
