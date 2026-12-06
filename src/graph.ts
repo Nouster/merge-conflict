@@ -55,9 +55,17 @@ export function gitGraph(
     onLevel?: (theme: string, level: number, el: HTMLElement, e: MouseEvent) => void;
     /** #147 : le graph se dessine (main, puis chaque branche, commit après commit). */
     draw?: boolean;
+    /**
+     * #148 : niveaux dont le résultat a changé depuis le dernier accueil (`just`), animés sur le graph,
+     * et la progression montrée ce jour-là (`before`) pour savoir si une branche vient d'être terminée.
+     */
+    progressSince?: { just: string[]; before: Progress };
   } = {},
 ): HTMLElement {
   const { head, onLevel, draw } = opts;
+  const just = opts.progressSince?.just ?? [];
+  const before = just.length ? opts.progressSince!.before : null;
+  const merged: string[] = []; // branches que ces niveaux viennent de terminer
   const rows: HTMLElement[] = [];
   const lines: HTMLElement[] = [];
   const next = nextLevel(progress);
@@ -112,7 +120,8 @@ export function gitGraph(
     for (const g of t.available ? grids : []) {
       const p = progress[g.id];
       const k = rows.length;
-      seg(`left: calc(${x(lane)} - 1px); top: ${c(prev)}; height: calc(var(--row) * ${k - prev}); border-left: 2px ${p ? "solid" : "dashed"} ${p ? color : color + "88"}`, k - 0.5, p ? "" : "gg-dash");
+      const isJust = Boolean(p) && just.includes(g.id);
+      seg(`left: calc(${x(lane)} - 1px); top: ${c(prev)}; height: calc(var(--row) * ${k - prev}); border-left: 2px ${p ? "solid" : "dashed"} ${p ? color : color + "88"}`, k - 0.5, p ? (isJust ? "gg-jseg" : "") : "gg-dash");
       const isNext = next?.theme === t.id && next.level === g.level;
       if (p) done++;
       const a = h(
@@ -131,16 +140,19 @@ export function gitGraph(
         ),
       );
       if (onLevel) a.addEventListener("click", (e) => onLevel(t.id, g.level, a, e));
-      row(h("li", { class: "gg-li" }, a));
+      row(h("li", { class: isJust ? "gg-li gg-just" : "gg-li" }, a));
       prev = k;
     }
     if (t.available && grids.length && done === grids.length) {
+      // #148 Branche terminée depuis le dernier accueil : un de ses niveaux n'avait encore jamais été fini
+      const justMerged = Boolean(before) && grids.some((g) => !before![g.id]);
+      if (justMerged) merged.push(t.branch);
       // courbe : voie de la branche → main
-      seg(`left: var(--main); top: ${c(prev)}; width: calc(var(--lane) * ${lane}); height: var(--row); border-bottom: 2px solid ${color}; border-right: 2px solid ${color}; border-bottom-right-radius: 10px`, rows.length - 0.5);
+      seg(`left: var(--main); top: ${c(prev)}; width: calc(var(--lane) * ${lane}); height: var(--row); border-bottom: 2px solid ${color}; border-right: 2px solid ${color}; border-bottom-right-radius: 10px`, rows.length - 0.5, justMerged ? "gg-jmerge" : "");
       row(
         h(
           "li",
-          { class: "gg-row gg-merge", style: `--c: ${color}` },
+          { class: `gg-row gg-merge${justMerged ? " gg-just-merge" : ""}`, style: `--c: ${color}` },
           node(0, "merge", color),
           h(
             "span",
@@ -156,10 +168,18 @@ export function gitGraph(
   // le tronc main, du premier au dernier commit
   lines.unshift(h("span", { class: "gg-seg gg-trunk", style: `--dur: ${Math.round(rows.length * DRAW_STEP)}ms; left: calc(var(--main) - 1px); top: ${c(0)}; height: calc(var(--row) * ${rows.length - 1}); border-left: 2px solid #6e7681` }));
 
-  return h(
+  const graph = h(
     "div",
-    { class: draw ? "gitgraph gg-draw" : "gitgraph" },
+    { class: `gitgraph${draw ? " gg-draw" : ""}${just.length ? " gg-progress" : ""}` },
     h("div", { class: "gg-lines", "aria-hidden": "true" }, ...lines),
     h("ol", { class: "gg-list", "aria-label": "Branches et niveaux" }, ...rows),
+    // #148 Message quand une branche vient d'être mergée dans main
+    ...merged.map((b) => h("p", { class: "gg-toast", role: "status" }, `⇄ ${b} mergée dans main · ${LEVELS.length}/${LEVELS.length} niveaux`)),
   );
+  // Après le dessin d'ouverture (#147), s'il a lieu
+  const pd = draw ? DRAW_MS + 300 : 0;
+  if (just.length) graph.style.setProperty("--pd", `${pd}ms`);
+  // Le message s'efface tout seul (sans animation, il reste le temps de le lire)
+  graph.querySelectorAll(".gg-toast").forEach((t) => window.setTimeout(() => t.remove(), reducedMotion() ? 4000 : pd + 2900 + 3600));
+  return graph;
 }

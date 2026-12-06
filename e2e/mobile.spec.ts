@@ -326,3 +326,20 @@ test("#146 téléphone : les checks du git graph tiennent sur la ligne", async (
   expect(box.x + box.width).toBeLessThanOrEqual(row.x + row.width);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
+
+test("#148 téléphone : le niveau qui vient de changer est amené à l'écran", async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem("merge-conflict:intro-seen", "1");
+    sessionStorage.setItem("merge-conflict:graph-drawn", "1");
+    if (!sessionStorage.getItem("seeded")) {
+      const before = { "poo-1": { best: 1240, stars: 3, plays: 1 }, "poo-2": { best: 980, stars: 2, plays: 1 } };
+      localStorage.setItem("merge-conflict:home-seen:v1", JSON.stringify(before));
+      localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ ...before, "poo-3": { best: 1120, stars: 2, plays: 1 } }));
+      sessionStorage.setItem("seeded", "1");
+    }
+  });
+  await page.goto("./#/");
+  await expect(page.locator(".gg-just")).toBeInViewport();
+  await expect(page.locator(".gg-toast")).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+});

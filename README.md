@@ -33,6 +33,7 @@ Le joueur tape librement : rien n'est vérifié à la frappe. Une erreur n'est c
 La progression (records, checks) reste dans le navigateur du joueur.
 
 **Animations** (dans l'univers du dev, sans son) :
+- accueil : le git graph se dessine à la première ouverture de la visite (main, puis chaque branche) ; au retour d'une partie, le niveau qui vient de changer s'anime (checks un à un, record) et une branche terminée se merge dans main ;
 - mot validé : chaque lettre est une étape d'une pipeline de CI qui passe au vert, badge `build | passing` ; chaque case reçoit l'icône merge de GitHub, qui reste dans son coin ;
 - lettres fausses (niveau 1) : la pipeline s'arrête en rouge sur la première lettre fausse, badge `build | failing` ;
 - mot faux (niveau 2) et conflits du `git merge` (niveau 3) : marqueurs `<<<<<<<` / `>>>>>>>` autour du mot ;
