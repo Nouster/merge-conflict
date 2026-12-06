@@ -9,6 +9,7 @@ test("la chaîne se remplit mot après mot, avec le nom du palier", async ({ pag
   const words = ordered(g);
   await open(page, g);
   await expect(gauge(page).locator(".cg-dot")).toHaveCount(5);
+  await expect(gauge(page).locator(".cg-lbl")).toHaveText("combo"); // #137 on sait ce que mesure la chaîne
   await expect(gauge(page).locator(".cg-dot.on")).toHaveCount(0);
   await expect(gauge(page).locator(".cg-tier")).toBeHidden();
 

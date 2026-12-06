@@ -1120,7 +1120,7 @@ export class Game {
     const dots = Array.from({ length: COMBO_MAX_STREAK }, () => h("span", { class: "cg-dot" }));
     const tier = h("span", { class: "cg-tier" });
     const msg = h("span", { class: "cg-msg", "aria-live": "polite" });
-    const root = h("div", { class: "combo-gauge", role: "img" }, h("span", { class: "cg-chain", "aria-hidden": "true" }, ...dots), tier, msg);
+    const root = h("div", { class: "combo-gauge", role: "img" }, h("span", { class: "cg-lbl", "aria-hidden": "true" }, "combo"), h("span", { class: "cg-chain", "aria-hidden": "true" }, ...dots), tier, msg);
     this.gauge = { root, dots, tier, msg };
     this.paintGauge();
     return root;
