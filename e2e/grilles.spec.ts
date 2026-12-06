@@ -10,7 +10,7 @@ test("l'accueil liste les niveaux de chaque grille", async ({ page }) => {
 
 // Chaque grille doit pouvoir se jouer jusqu'au bout : si une grille ou une règle casse le jeu, la CI échoue.
 for (const g of allGrids()) {
-  test(`grille ${g.id} (${g.title}) jouable jusqu'à « Branch merged »`, async ({ page }) => {
+  test(`grille ${g.id} (${g.title}) jouable jusqu'au run de CI de fin`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await open(page, g);
@@ -21,7 +21,7 @@ for (const g of allGrids()) {
     await guessMystery(page, g.mystery.answer);
     const end = page.locator("dialog.end");
     await expect(end).toBeVisible();
-    await expect(end).toContainText("Branch merged");
+    await expect(end.locator(".ci-pill")).toHaveText(/\d\/3 checks/);
     await expect(end).toContainText(g.mystery.answer);
     expect(errors).toEqual([]);
   });

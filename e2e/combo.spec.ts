@@ -121,8 +121,9 @@ test("écran de fin : la plus longue série de la partie, avec son palier", asyn
   const rest = words.length - 3;
   const best = Math.max(3, rest);
   const tiers: Record<number, string> = { 2: "fast-forward", 3: "--amend", 4: "--no-verify" };
-  const line = page.locator("dialog.end .streak-best");
-  await expect(line).toContainText(`Meilleure série : ${best} commits d'affilée`);
+  const line = page.locator("dialog.end .ci-streak");
+  await expect(line.locator("b")).toContainText(String(best));
+  await expect(line).toContainText("commits d'affilée · meilleure série");
   await expect(line.locator(".cg-tier")).toHaveText(best >= 5 ? "git push --force" : tiers[best]);
 });
 
