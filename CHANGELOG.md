@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Validated cells get GitHub's purple merge icon: it pops in the middle of each cell, then stays in its corner
 - feat: The home git graph draws itself when you open it: main first, then each branch and its commits, once per visit
 - fix: The home page no longer scrolls sideways on 360 px wide phones: long level titles are cut with an ellipsis
 - feat: The combo flame grows with each tier, with sparks at git push --force, and goes out in smoke when you lose your streak

@@ -6,6 +6,7 @@ import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
+import { octicon } from "./octicons";
 
 type CellState = "empty" | "filled" | "correct" | "wrong" | "revealed";
 
@@ -735,6 +736,9 @@ export class Game {
     this.commit(w, pts);
     this.resolveConflict(w);
     const end = mode === "revealed" ? 0 : this.pipeline(w, -1, pts);
+    // #144 L'icône merge remplace le ✓ de la pipeline, case par case, et reste dans le coin
+    const still = mode === "revealed" || reducedMotion();
+    w.cells.forEach((key, i) => this.mergeIcon(this.cells.get(key)!, still ? null : i * STEP + RUN - 40));
     if (mode !== "revealed") {
       vibrate(25);
       this.pipeSounds(w.cells.length);
@@ -1232,6 +1236,24 @@ export class Game {
     } else apply();
   }
 
+  /**
+   * #144 Case d'un mot validé : l'icône git-merge (Octicons) dans le coin, pour toujours. Avec un délai, elle naît
+   * en grand au centre pendant que la lettre s'efface, puis glisse dans le coin. Une case partagée n'en a qu'une.
+   */
+  private mergeIcon(cell: Cell, delay: number | null) {
+    if (cell.el.querySelector(".mi")) return;
+    const icon = h("span", { class: delay === null ? "mi" : "mi born", "aria-hidden": "true", html: octicon("git-merge") });
+    cell.el.append(icon);
+    if (delay === null) return;
+    icon.style.setProperty("--dl", `${delay}ms`);
+    cell.letterEl.style.setProperty("--dl", `${delay}ms`);
+    cell.letterEl.classList.add("mi-hide");
+    this.fx.later(delay + 1100, () => {
+      icon.classList.remove("born");
+      cell.letterEl.classList.remove("mi-hide");
+    });
+  }
+
   /** Un grattement de disque dur par étape de la pipeline, calé sur l'animation. */
   private pipeSounds(steps: number) {
     for (let i = 0; i < steps; i++) sound.sfx("pipe", reducedMotion() ? i * 40 : i * STEP + RUN - 40);
@@ -1262,11 +1284,16 @@ export class Game {
         el.style.animationDelay = `${i * STEP}ms`;
         el.classList.add("fx-job");
         if (fail) el.classList.add("fx-fail");
+        // Mot validé : le ✓ de chaque étape est l'icône merge (#144), posée par solve() ; une case déjà mergée garde la sienne.
+        if (failAt < 0 && el.querySelector(".mi")) return;
         const spin = h("span", { class: "fx-spin" });
         spin.style.animationDelay = `${i * STEP}ms, ${i * STEP}ms`;
-        const tick = h("span", { class: fail ? "fx-tick ko" : "fx-tick" }, fail ? "✗" : "✓");
-        tick.style.animationDelay = `${i * STEP + RUN - 40}ms`;
-        el.append(spin, tick);
+        el.append(spin);
+        if (failAt >= 0) {
+          const tick = h("span", { class: fail ? "fx-tick ko" : "fx-tick" }, fail ? "✗" : "✓");
+          tick.style.animationDelay = `${i * STEP + RUN - 40}ms`;
+          el.append(tick);
+        }
       }
       this.fx.later(end + 1500, () => {
         if (el.dataset.fx !== id) return;
