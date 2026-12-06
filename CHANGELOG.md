@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+## v1.3.0 · Player Profile
+
 - fix: Conflict markers no longer overlap the short HEAD/main labels shown right after a wrong word
 - feat: Your name signs your commits in the game's git log and replaces "toi" in conflict markers, on the home page and in the intro
 - feat: Reset your progress from the profile with git reset --hard (after a confirmation); your name, avatar and settings are kept
@@ -13,7 +15,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: Profile settings: ambiance music, sound effects, vibrations and reduced animations
 - feat: Player profile: pick a name (20 characters max) and an avatar, or keep the generated identicon and the default name "ghost"
 - feat: The final word is sent with a "git push" button to the grid's own branch, with a rejected or accepted push message
-- feat: A wrong word stays marked as a git conflict (<<<<<<< HEAD … >>>>>>> toi) until you fix it, then shows as resolved in the log
+- feat: A wrong word stays marked as a git conflict (<<<<<<< HEAD … >>>>>>> your name) until you fix it, then shows as resolved in the log
 - fix: The end-of-game screen shows each star with its condition, so you know exactly which one you missed
 - fix: Error messages no longer cover the debug token buttons; on mobile they float just above the keyboard
 
