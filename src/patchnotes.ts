@@ -3,7 +3,7 @@ import releases from "virtual:changelog";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
 
-const UPCOMING = "À venir";
+const UPCOMING = "Upcoming";
 const KEY = IS_DEVELOP ? "merge-conflict:develop:patchnotes-seen:v1" : "merge-conflict:patchnotes-seen:v1";
 
 /** Ce qui identifie la dernière nouveauté : la première version et son nombre de lignes. */
@@ -29,7 +29,7 @@ function markSeen() {
 /** Bouton de l'accueil, avec le badge NEW tant que la dernière version n'a pas été vue. */
 export function patchNotesButton(): HTMLElement {
   const fresh = hasNewPatchNotes();
-  return h("a", { class: `btn pn-btn${fresh ? " new" : ""}`, href: "#/patch-notes" }, "📝 Patch notes", fresh ? h("span", { class: "pn-badge", "aria-label": "nouveautés" }, "NEW") : null);
+  return h("a", { class: `btn pn-btn${fresh ? " new" : ""}`, href: "#/patch-notes" }, "📝 Patch notes", fresh ? h("span", { class: "pn-badge", "aria-label": "new release" }, "NEW") : null);
 }
 
 /** Bandeau de l'accueil quand une version n'a pas encore été vue. */
@@ -40,7 +40,7 @@ export function patchNotesBanner(): HTMLElement | null {
     "a",
     { class: "pn-banner", href: "#/patch-notes" },
     h("span", { class: "pn-dot", "aria-hidden": "true" }),
-    h("span", { class: "pn-banner-txt" }, h("strong", {}, r.version === UPCOMING ? "Bientôt" : "Nouvelle version"), ` · ${r.titre}`),
+    h("span", { class: "pn-banner-txt" }, h("strong", {}, r.version === UPCOMING ? "Coming soon" : "New release"), ` · ${r.titre}`),
     h("span", { class: "pn-voir" }, "Voir →"),
   );
 }
@@ -53,7 +53,7 @@ export function patchNotesPage(): HTMLElement {
     { class: "home patchnotes" },
     h("p", {}, h("a", { class: "back", href: "#/" }, "← Accueil")),
     h("h1", {}, "Patch notes"),
-    h("p", { class: "pn-sub" }, "git log --tags · ce qui a changé, version par version"),
+    h("p", { class: "pn-sub" }, "git log --tags · what changed, release by release"),
     h(
       "ol",
       { class: "pn-list" },

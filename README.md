@@ -129,8 +129,10 @@ Les pull requests passent par les quatre premières étapes, sans déploiement. 
 
 ## Patch notes
 
-Les nouveautés sont décrites dans [`CHANGELOG.md`](CHANGELOG.md), écrit pour les joueurs (pas la liste des commits), sans dates :
+Release notes live in [`CHANGELOG.md`](CHANGELOG.md), **in English**, written for players (not a list of commits), with no dates:
 
-- chaque PR qui change quelque chose pour le joueur ajoute une ligne `- feat: …` ou `- fix: …` dans la section `## À venir · …` ;
-- lors d'une PR `develop → main`, la section « À venir » devient la nouvelle version (`## v1.2.0 · Titre`), et une section « À venir » vide est recréée ;
-- `npm run validate` vérifie le format ; le jeu affiche ces versions dans sa page Patch notes, générée au build.
+- every PR that changes something for players adds a `- feat: …` or `- fix: …` line under `## Upcoming · …`;
+- in the release PR (`release/vX.Y.Z` → `main`), the Upcoming section becomes the new version (`## v1.3.0 · Title`) and an empty Upcoming section is recreated;
+- `npm run validate` checks the format; the game shows these releases on its Patch notes page, generated at build time.
+
+Project conventions (language, workflow) are in [`CLAUDE.md`](CLAUDE.md).

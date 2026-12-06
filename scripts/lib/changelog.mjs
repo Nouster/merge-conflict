@@ -1,5 +1,5 @@
-// Lecture de CHANGELOG.md : une section « ## <version> · <titre> », puis des lignes « - feat: … » ou « - fix: … ».
-export const UPCOMING = "À venir";
+// Reads CHANGELOG.md: a "## <version> · <title>" heading, then "- feat: …" or "- fix: …" lines.
+export const UPCOMING = "Upcoming";
 
 /** @returns {{ releases: { version: string, titre: string, items: { kind: "feat" | "fix", text: string }[] }[], errors: string[] }} */
 export function parseChangelog(text) {
