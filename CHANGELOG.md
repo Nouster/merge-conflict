@@ -1,34 +1,36 @@
 # Patch notes
 
-Ce qui change dans Merge Conflict, version par version, écrit pour les joueurs.
-Chaque ligne commence par `feat:` (nouveauté) ou `fix:` (correction).
-La section « À venir » liste ce qui est déjà sur develop et pas encore en production.
+What changes in Merge Conflict, release by release, written for players.
+Each line starts with `feat:` (new feature) or `fix:` (bug fix).
+The "Upcoming" section lists what is already on develop and not yet in production.
 
-## À venir · La grande mise à jour
+## Upcoming · Next release
 
-- feat: 5 nouvelles branches : Git, SQL, Design patterns, Tests et DevOps (15 grilles)
-- feat: Fiches notions : chaque mot trouvé débloque sa fiche (définition, analogie, exemple, pièges)
-- feat: Page Notions : 202 fiches à collectionner
-- feat: Accueil en git graph, avec HEAD et le prochain niveau à jouer
-- feat: Patch notes : cette page, pour suivre les nouveautés
-- feat: Ambiance sonore et effets, coupés par défaut
-- feat: Intro animée : un conflit qui se résout en grille
-- feat: Grille validée : « All checks passed » et une PR qui attend le merge final
-- fix: Niveau 3 : un vrai git merge, seulement quand la grille est pleine
-- fix: Un seul bouton de validation : « commit » aux niveaux 1 et 2, « merge » au niveau 3
-- fix: Téléphone : clavier fixé en bas, touche effacer plus grande et plus visible
+## v1.2.0 · Expanded Catalog
 
-## v1.1.0 · Ça bouge
+- feat: 5 new branches: Git, SQL, Design Patterns, Testing and DevOps (15 grids)
+- feat: Notion cards: every word you find unlocks its card (definition, analogy, example, pitfalls)
+- feat: Notions page: 202 cards to collect
+- feat: Git graph home screen, with HEAD and the next level to play
+- feat: Patch notes: this page, to keep up with what's new
+- feat: Ambient music and sound effects, off by default
+- feat: Animated intro: a merge conflict that resolves into a grid
+- feat: Grid complete: "All checks passed" and a pull request waiting for the final merge
+- fix: Level 3: a real git merge, only once the grid is full
+- fix: A single validation button: "commit" on levels 1 and 2, "merge" on level 3
+- fix: Mobile: keyboard pinned to the bottom, bigger and easier-to-spot erase key
 
-- feat: Animations dans l'univers du dev : pipeline qui passe au vert, conflit, PR mergée, terminal de fin
-- feat: Environnement de test develop
+## v1.1.0 · Animations
 
-## v1.0.1 · Retours des premiers joueurs
+- feat: Developer-themed animations: pipeline turning green, merge conflict, merged pull request, end-of-game terminal
+- feat: develop test environment
 
-- fix: Le merge final n'est plus donné : à toi de le reconstituer
-- fix: « Le savais-tu ? » reste lisible et se relit depuis le git log
-- fix: Les fautes de frappe ne comptent plus : un bouton pour valider chaque mot
+## v1.0.1 · Gameplay Fixes
 
-## v1.0.0 · Initial commit
+- fix: The final merge word is no longer given away: you have to work it out
+- fix: "Did you know?" stays readable and can be reopened from the git log
+- fix: Typos no longer count as errors: a button to validate each word
 
-- feat: Mots croisés POO en 3 niveaux, merge final, combos et jetons de debug
+## v1.0.0 · Initial Commit
+
+- feat: OOP crossword puzzles over 3 levels, with a final merge word, combos and debug tokens
