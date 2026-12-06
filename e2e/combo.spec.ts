@@ -124,3 +124,41 @@ test("écran de fin : la plus longue série de la partie, avec son palier", asyn
   await expect(line).toContainText(`Meilleure série : ${best} commits d'affilée`);
   await expect(line.locator(".cg-tier")).toHaveText(best >= 5 ? "git push --force" : tiers[best]);
 });
+
+// #128 Tenir git push --force pendant 2 mots rend un jeton de debug
+test("2 mots validés à ×3 : +1 jeton, puis le compte repart", async ({ page }) => {
+  const words = ordered(g);
+  await open(page, g);
+  const tokens = page.locator(".stat[title='Jetons de debug'] strong");
+  const count = async () => [...((await tokens.textContent()) ?? "")].filter((c) => c === "◆").length;
+  const start = await count();
+  for (const w of words.slice(0, 5)) await solveWord(page, g, w); // 5ᵉ mot : ×3, 1er mot au sommet
+  await page.waitForTimeout(1500);
+  expect(await count()).toBe(start);
+  await solveWord(page, g, words[5]); // 2ᵉ mot au sommet : jeton
+  await expect(gauge(page).locator(".cg-msg.show")).toHaveText("git push --force tenu 2 mots : +1 jeton ◆");
+  await expect.poll(count).toBe(start + 1);
+  await solveWord(page, g, words[6]); // le compte repart : pas de nouveau jeton
+  await page.waitForTimeout(1500);
+  expect(await count()).toBe(start + 1);
+});
+
+test("une série perdue au sommet remet le compte du jeton à zéro", async ({ page }) => {
+  const words = ordered(g);
+  await open(page, g);
+  const tokens = page.locator(".stat[title='Jetons de debug'] strong");
+  const count = async () => [...((await tokens.textContent()) ?? "")].filter((c) => c === "◆").length;
+  const start = await count();
+  for (const w of words.slice(0, 5)) await solveWord(page, g, w); // 1 mot au sommet
+  await typeWord(page, g, words[5], "X".repeat(words[5].answer.length));
+  await page.keyboard.press("Enter");
+  for (const w of words.slice(6, 8)) await solveWord(page, g, w);
+  await page.waitForTimeout(1500);
+  expect(await count()).toBe(start);
+});
+
+test("la règle est expliquée sur l'accueil", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  await page.goto("./#/");
+  await expect(page.locator(".how")).toContainText("Tiens ×3 pendant 2 mots : +1 jeton de debug ◆");
+});

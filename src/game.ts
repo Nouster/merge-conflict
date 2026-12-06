@@ -1,4 +1,4 @@
-import { COMBO_MAX_STREAK, COMBO_TIERS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
+import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { sound } from "./audio";
 import { unlockNotion } from "./notions";
@@ -62,6 +62,9 @@ export class Game {
   private bestStreak = 0;
   private errors = 0;
   private tokens: number;
+  /** #128 Mots validés d'affilée au palier maximal, depuis le dernier jeton gagné. */
+  private topRun = 0;
+  private tokenEarned = false;
   private mysteryFound = false;
   private mysteryEarly = false;
   private finished = false;
@@ -685,6 +688,7 @@ export class Game {
   private addError(penalty = 0, delay = 0) {
     this.errors++;
     this.streak = 0;
+    this.topRun = 0;
     this.score -= penalty;
     this.refreshStats(delay);
   }
@@ -696,15 +700,23 @@ export class Game {
     let pts = 0;
     if (mode === "revealed") {
       this.streak = 0;
+      this.topRun = 0;
     } else {
       const base = SCORE.wordBase + SCORE.perLetter * w.answer.length;
       if (anyRevealed) {
         this.streak = 0;
+        this.topRun = 0;
         pts = Math.round(base / 2);
       } else {
         this.streak++;
         this.bestStreak = Math.max(this.bestStreak, this.streak);
         pts = Math.round(base * this.multiplier());
+        // #128 Tenir git push --force pendant 2 mots rend un jeton de debug
+        if (this.multiplier() >= SCORE.combo[SCORE.combo.length - 1] && ++this.topRun >= COMBO_TOKEN_WORDS) {
+          this.topRun = 0;
+          this.tokens++;
+          this.tokenEarned = true;
+        }
       }
     }
     this.score += pts;
@@ -1070,7 +1082,7 @@ export class Game {
   private refreshStats(delay = 0) {
     this.tweenScore(delay);
     this.comboFx(delay);
-    this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(this.rules.tokens - this.tokens) || "—";
+    this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(Math.max(0, this.rules.tokens - this.tokens)) || "—";
     this.stats.errors.textContent = String(this.errors);
     for (const b of this.tokenButtons) b.disabled = this.finished || Number(b.dataset.cost) > this.tokens;
   }
@@ -1151,6 +1163,16 @@ export class Game {
       stat.classList.toggle("hot", this.multiplier() > 1);
       this.paintGauge();
     };
+    if (this.tokenEarned) {
+      this.tokenEarned = false;
+      window.setTimeout(() => {
+        this.flashGauge(`git push --force tenu ${COMBO_TOKEN_WORDS} mots : +1 jeton ◆`, "tok");
+        const t = this.stats.tokens;
+        t.classList.remove("tok-gain");
+        void t.offsetWidth;
+        t.classList.add("tok-gain");
+      }, reducedMotion() ? 0 : delay);
+    }
     const replay = (cls: string) => {
       val.classList.remove("pop", "crack");
       void val.offsetWidth;
