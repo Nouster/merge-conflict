@@ -292,7 +292,7 @@ export class Game {
       "form",
       { class: "guess-form" },
       guessInput,
-      h("button", { type: "submit", class: "btn primary" }, "Valider"),
+      h("button", { type: "submit", class: "btn primary push" }, "git push"),
     );
     guessForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -354,7 +354,7 @@ export class Game {
     this.typingObserver = new ResizeObserver(() => document.documentElement.style.setProperty("--typing-h", `${this.typing.offsetHeight}px`));
     this.typingObserver.observe(this.typing);
     guessInput.addEventListener("focus", () => document.documentElement.classList.add("guessing"));
-    // Retour du clavier un peu après : le tap sur « Valider » doit atteindre le bouton avant que la mise en page ne bouge
+    // Retour du clavier un peu après : le tap sur « git push » doit atteindre le bouton avant que la mise en page ne bouge
     guessInput.addEventListener("blur", () =>
       setTimeout(() => {
         if (document.activeElement !== guessInput) document.documentElement.classList.remove("guessing");
@@ -1022,6 +1022,8 @@ export class Game {
       this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
       this.setFact(`Merge final : ${this.grid.mystery.answer} · +${bonus}`, this.grid.mystery.fact, this.grid.mystery.answer);
       this.say(`Merge final trouvé, bonus ${bonus}.`);
+      const ref = this.gridBranch();
+      this.showToast(`<span class="ok">${this.grid.mystery.answer} : push accepté. +${bonus}.</span><code class="push-out">${ref} -> ${ref}</code>`);
       vibrate([30, 50, 30, 50, 60]);
       const inBox = Boolean(this.prReady);
       const duration = this.pullRequest(bonus, skipped);
@@ -1032,7 +1034,8 @@ export class Game {
       this.refreshStats();
       sound.sfx("err");
       vibrate([40, 30, 40]);
-      this.showToast(`<span class="danger">${guess} : merge refusé. −${SCORE.mysteryWrong}.</span>`);
+      const ref = this.gridBranch();
+      this.showToast(`<span class="danger">${guess} : push refusé. −${SCORE.mysteryWrong}.</span><code class="push-out">! [rejected] ${ref} -> ${ref}</code>`);
       this.mysteryBox.classList.remove("shake");
       void this.mysteryBox.offsetWidth;
       this.mysteryBox.classList.add("shake");
@@ -1266,7 +1269,6 @@ export class Game {
       this.refreshStats();
       return 0;
     }
-    const theme = THEMES.find((t) => t.id === this.grid.theme);
     const pill = h("span", { class: "fx-pill open" }, prIcon(false), "Open");
     const action = h("div", { class: "fx-mergebtn" }, "Merge pull request");
     const stats = h("div", { class: "fx-prstats", hidden: true });
@@ -1274,7 +1276,7 @@ export class Game {
       "div",
       { class: "fx-pr" },
       h("div", { class: "fx-prhead" }, h("strong", {}, "feat: merge final ", h("span", { class: "muted" }, "#1")), pill),
-      h("div", { class: "fx-prbranch" }, `${theme?.branch ?? this.grid.theme}/niveau-${this.grid.level} → main · 1 commit`),
+      h("div", { class: "fx-prbranch" }, `${this.gridBranch()} → main · 1 commit`),
       action,
       stats,
     );
@@ -1366,6 +1368,12 @@ export class Game {
   }
 
   private toastTimer = 0;
+  /** La branche de la grille, celle sur laquelle on pousse le merge final : feature/poo/niveau-1. */
+  private gridBranch() {
+    const theme = THEMES.find((t) => t.id === this.grid.theme);
+    return `${theme?.branch ?? this.grid.theme}/niveau-${this.grid.level}`;
+  }
+
   private showToast(html: string) {
     this.toast.innerHTML = html;
     this.toast.hidden = false;
