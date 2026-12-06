@@ -609,3 +609,17 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .recap .star-ok::first-letter { color: var(--gold); }
 .recap .star-ko { color: var(--muted); }
 .stars-rules { margin-top: .3rem; }
+
+/* ───────── Mot faux : conflit git jusqu'à sa résolution (#95) */
+.cf-frame { position: absolute; border: 2px solid #f85149; border-radius: 7px; box-shadow: 0 0 0 3px rgba(248, 81, 73, .15), 0 0 18px rgba(248, 81, 73, .25); pointer-events: none; transition: opacity .5s, border-color .5s; }
+.cf-mark { position: absolute; font: 700 .68rem var(--mono); white-space: nowrap; padding: 1px 5px; border-radius: 4px; pointer-events: none; transition: opacity .4s; z-index: 3; }
+.cf-mark.ours { color: #3fb950; background: #0f2a17; }
+.cf-mark.theirs { color: #58a6ff; background: #0c2033; }
+.cf-gone { opacity: 0; }
+.cf-frame.cf-gone { border-color: #3fb950; }
+.cf-resolved { position: absolute; z-index: 4; font: 800 .75rem var(--mono); color: #3fb950; background: #0f2a17; border: 1px solid #2ea043; padding: 2px 8px; border-radius: 999px; white-space: nowrap; pointer-events: none; animation: cfup 1.4s ease-out both; }
+@keyframes cfup { 0% { opacity: 0; transform: translateY(6px) scale(.8); } 20% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+.cf-pill { margin-left: .4rem; font: 700 .62rem var(--mono); padding: 1px 6px; border-radius: 999px; background: #2d1517; color: #ff7b72; border: 1px solid rgba(248, 81, 73, .4); vertical-align: middle; }
+.cf-pill.ok { background: #0f2a17; color: #3fb950; border-color: rgba(46, 160, 67, .4); }
+.log .conflict-log { color: #ff7b72; font-family: var(--mono); font-size: .78rem; cursor: default; }
+@media (max-width: 700px) { .cf-mark { font-size: .56rem; padding: 0 3px; } }
