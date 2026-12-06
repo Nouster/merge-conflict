@@ -3,6 +3,10 @@ import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { sound } from "./audio";
 import { getPrefs, setPrefs } from "./settings";
+import { GRIDS, THEMES } from "./config";
+import { fichesOf } from "./fiche";
+import { isNotionUnlocked } from "./notions";
+import { loadProgress } from "./storage";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
 
@@ -193,7 +197,7 @@ export function profilePage(): HTMLElement {
     "main",
     { class: "home profile" },
     h("p", { class: "pf-top" }, h("a", { class: "back", href: "#/" }, "← Accueil"), h("span", { class: "pf-file" }, "~/.gitconfig")),
-    h("div", { class: "pf-grid" }, h("div", { class: "pf-col" }, user), h("div", { class: "pf-col" }, settingsCard())),
+    h("div", { class: "pf-grid" }, h("div", { class: "pf-col" }, user), h("div", { class: "pf-col" }, statsCard(), settingsCard())),
   );
 }
 
@@ -219,5 +223,80 @@ function settingsCard() {
     toggle("Effets sonores", "Frappe, commits, merge…", () => sound.settings.effets, (on) => sound.set({ effets: on, asked: true })),
     toggle("Vibrations", "Sur les téléphones qui les gèrent", () => getPrefs().vibrations, (on) => setPrefs({ vibrations: on })),
     toggle("Animations réduites", "Moins d'effets à l'écran", () => getPrefs().reducedMotion, (on) => setPrefs({ reducedMotion: on })),
+  );
+}
+
+export interface Stats {
+  grids: number;
+  gridsTotal: number;
+  stars: number;
+  starsTotal: number;
+  notions: number;
+  notionsTotal: number;
+  best: number;
+  branches: { id: string; branch: string; color: string; levels: { level: number; title: string; stars: number; done: boolean }[] }[];
+}
+
+/** Statistiques du joueur, tirées de la progression et des notions gardées sur l'appareil. */
+export function playerStats(): Stats {
+  const progress = loadProgress();
+  const open = THEMES.filter((t) => t.available);
+  const notions = open.flatMap((t) => fichesOf(t.id).map((f) => isNotionUnlocked(t.id, f.mot)));
+  const played = GRIDS.map((g) => progress[g.id]).filter(Boolean);
+  return {
+    grids: played.length,
+    gridsTotal: GRIDS.length,
+    stars: played.reduce((n, p) => n + p.stars, 0),
+    starsTotal: GRIDS.length * 3,
+    notions: notions.filter(Boolean).length,
+    notionsTotal: notions.length,
+    best: played.reduce((n, p) => Math.max(n, p.best), 0),
+    branches: open.map((t) => ({
+      id: t.id,
+      branch: t.branch,
+      color: t.color,
+      levels: GRIDS.filter((g) => g.theme === t.id)
+        .sort((a, b) => a.level - b.level)
+        .map((g) => ({ level: g.level, title: g.title, stars: progress[g.id]?.stars ?? 0, done: Boolean(progress[g.id]) })),
+    })),
+  };
+}
+
+/** git shortlog --stats : chiffres clés et une case par niveau, plus verte avec les étoiles. */
+function statsCard() {
+  const s = playerStats();
+  const tile = (value: string, label: string, cls: string) => h("div", { class: `pf-tile ${cls}` }, h("strong", {}, value), h("span", {}, label));
+  return h(
+    "section",
+    { class: "pf-card pf-stats", "aria-labelledby": "pf-stats" },
+    h("h2", { id: "pf-stats", class: "pf-sec" }, "git shortlog --stats"),
+    h(
+      "div",
+      { class: "pf-tiles" },
+      tile(`${s.grids}/${s.gridsTotal}`, "grilles terminées", "t-grids"),
+      tile(`${s.stars}/${s.starsTotal}`, "étoiles", "t-stars"),
+      tile(`${s.notions}/${s.notionsTotal}`, "notions débloquées", "t-notions"),
+      tile(s.best.toLocaleString("fr-FR"), "meilleur score", "t-best"),
+    ),
+    h(
+      "div",
+      { class: "pf-contrib" },
+      ...s.branches.map((b) =>
+        h(
+          "div",
+          { class: "pf-crow", "data-theme": b.id },
+          h("span", { class: "pf-cname" }, h("i", { style: `background: ${b.color}` }), b.branch),
+          ...b.levels.map((l) =>
+            h("span", {
+              class: `pf-sq s${l.stars}${l.done ? " done" : ""}`,
+              title: `Niveau ${l.level} · ${l.title} : ${l.done ? `${l.stars} étoile${l.stars > 1 ? "s" : ""}` : "pas encore joué"}`,
+              "aria-label": `${b.branch} niveau ${l.level} : ${l.done ? `${l.stars} étoile${l.stars > 1 ? "s" : ""}` : "pas encore joué"}`,
+              role: "img",
+            }),
+          ),
+        ),
+      ),
+    ),
+    h("p", { class: "muted small" }, "Une case par niveau, plus verte avec les étoiles, comme les contributions GitHub."),
   );
 }
