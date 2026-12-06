@@ -12,10 +12,12 @@ import { isNotionUnlocked } from "./notions";
 import { getHead, loadProgress, saveResult, setHead } from "./storage";
 import { branchName, identityNotice, profileChip, profilePage } from "./profile";
 import { applyPrefs } from "./settings";
+import { startOffline } from "./offline";
 import type { Grid, Result } from "./types";
 
 const app = document.getElementById("app")!;
 applyPrefs();
+startOffline();
 let game: Game | null = null;
 
 function route() {
