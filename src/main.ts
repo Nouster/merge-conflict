@@ -6,9 +6,9 @@ import { playIntro, shouldPlayIntro } from "./intro";
 import { sound } from "./audio";
 import { Game } from "./game";
 import { fichesOf, openFiche } from "./fiche";
-import { gitGraph } from "./graph";
+import { gitGraph, nextLevel } from "./graph";
 import { isNotionUnlocked } from "./notions";
-import { loadProgress, saveResult } from "./storage";
+import { getHead, loadProgress, saveResult, setHead } from "./storage";
 import type { Grid, Result } from "./types";
 
 const app = document.getElementById("app")!;
@@ -61,7 +61,45 @@ function home() {
     h("p", { class: "lead" }, "Des mots croisés pour développeurs. Chaque case où deux mots se croisent est un conflit à résoudre. Les cases dorées cachent le ", h("strong", {}, "merge final"), " : trouve-le avant d'avoir fini la grille."),
   );
 
-  const themes = h("section", { class: "themes" }, h("h2", {}, "Branches"), gitGraph(progress));
+  // Ordinateur : un clic sélectionne le commit et ouvre le détail ; un second clic (ou le bouton) lance le niveau.
+  // Téléphone : pas de panneau, le lien lance directement le niveau.
+  const wide = () => matchMedia("(min-width: 900px)").matches;
+  const detail = h("aside", { class: "gg-detail", "aria-live": "polite" });
+  const select = (theme: string, level: number) => {
+    const g = gridFor(theme, level);
+    const t = THEMES.find((x) => x.id === theme);
+    if (!g || !t) return;
+    graph.querySelectorAll("a.level.sel").forEach((a) => {
+      a.classList.remove("sel");
+      a.removeAttribute("aria-current");
+    });
+    const row = graph.querySelector<HTMLElement>(`a.level[data-theme="${theme}"][data-level="${level}"]`);
+    row?.classList.add("sel");
+    row?.setAttribute("aria-current", "true");
+    const p = progress[g.id];
+    const words = [...g.words.map((w) => w.answer), g.mystery.answer];
+    const unlocked = words.filter((m) => isNotionUnlocked(theme, m)).length;
+    detail.style.setProperty("--c", t.color);
+    detail.replaceChildren(
+      h("p", { class: "gg-d-ref" }, `${t.branch} · ${t.name}`),
+      h("h3", {}, `Niveau ${level} · ${g.title}`),
+      h("p", {}, stars(p?.stars ?? 0), " ", h("small", { class: "muted" }, p ? `record ${p.best} · ${p.plays} partie${p.plays > 1 ? "s" : ""}` : "pas encore joué")),
+      h("p", { class: "muted small" }, LEVELS.find((l) => l.level === level)?.summary ?? ""),
+      h("p", { class: "muted small" }, `${unlocked}/${words.length} notions débloquées sur cette grille`),
+      h("a", { class: "btn primary gg-play", href: `#/${theme}/${level}` }, p ? "Rejouer" : "git checkout → Jouer"),
+    );
+  };
+  const graph = gitGraph(progress, {
+    head: getHead(),
+    onLevel: (theme, level, el, e) => {
+      if (!wide() || el.classList.contains("sel")) return; // second clic : on joue
+      e.preventDefault();
+      select(theme, level);
+    },
+  });
+  const themes = h("section", { class: "themes" }, h("h2", {}, "Branches"), h("div", { class: "gg-layout" }, graph, detail));
+  const start = nextLevel(progress) ?? { theme: THEMES[0].id, level: 1 };
+  select(start.theme, start.level);
 
   const rules = h(
     "section",
@@ -147,6 +185,7 @@ function notions() {
 
 function play(grid: Grid) {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Merge Conflict`;
+  setHead(grid.id);
   game = new Game(grid, (r) => end(grid, r));
   game.mount(app);
 }

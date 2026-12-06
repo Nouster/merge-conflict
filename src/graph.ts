@@ -31,7 +31,11 @@ export function nextLevel(progress: Progress): { theme: string; level: number } 
   return null;
 }
 
-export function gitGraph(progress: Progress, onLevel?: (theme: string, level: number, el: HTMLElement, e: MouseEvent) => void): HTMLElement {
+export function gitGraph(
+  progress: Progress,
+  opts: { head?: string | null; onLevel?: (theme: string, level: number, el: HTMLElement, e: MouseEvent) => void } = {},
+): HTMLElement {
+  const { head, onLevel } = opts;
   const rows: HTMLElement[] = [];
   const lines: HTMLElement[] = [];
   const next = nextLevel(progress);
@@ -82,6 +86,7 @@ export function gitGraph(progress: Progress, onLevel?: (theme: string, level: nu
           "span",
           { class: "gg-txt" },
           h("span", { class: "gg-hash" }, p ? hashOf(g.id) : "·······"),
+          head === g.id ? h("span", { class: "gg-pill gg-head", title: "Dernier niveau joué" }, "HEAD") : null,
           h("span", { class: "gg-msg" }, h("span", { class: "gg-prefix" }, `feat(${t.id}): `), `niveau ${g.level} · ${g.title}`),
           p ? h("span", { class: "stars", "aria-label": `${p.stars} étoile${p.stars > 1 ? "s" : ""} sur 3` }, starText(p.stars)) : null,
           isNext ? null : h("span", { class: "gg-rec" }, p ? `record ${p.best}` : "à jouer"),

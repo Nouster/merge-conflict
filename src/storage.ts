@@ -32,3 +32,22 @@ export function saveResult(gridId: string, r: Result): { newBest: boolean } {
   }
   return { newBest };
 }
+
+// HEAD : le dernier niveau lancé, affiché sur le git graph de l'accueil
+const HEAD_KEY = IS_DEVELOP ? "merge-conflict:develop:head:v1" : "merge-conflict:head:v1";
+
+export function setHead(gridId: string) {
+  try {
+    localStorage.setItem(HEAD_KEY, gridId);
+  } catch {
+    /* navigation privée */
+  }
+}
+
+export function getHead(): string | null {
+  try {
+    return localStorage.getItem(HEAD_KEY);
+  } catch {
+    return null;
+  }
+}

@@ -541,3 +541,22 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
   .gg-msg { order: -1; flex-basis: 100%; white-space: nowrap; font-size: .85rem; }
   .gg-prefix { display: none; }
 }
+
+/* ───────── Accueil : HEAD et panneau de détail (ordinateur) */
+.gg-pill.gg-head { background: var(--text); color: #0d1117; }
+.gg-layout { display: grid; grid-template-columns: 1fr; gap: 1.2rem; align-items: start; }
+.gg-detail { display: none; }
+@media (min-width: 900px) {
+  .gg-layout { grid-template-columns: minmax(0, 1fr) 320px; }
+  .gg-detail {
+    display: flex; flex-direction: column; gap: .4rem; position: sticky; top: 1rem;
+    border: 1px solid var(--line); border-top: 3px solid var(--c, var(--gold)); border-radius: 12px; background: var(--bg2); padding: 1rem 1.1rem;
+  }
+  .gg-detail h3 { margin: 0; font-size: 1.2rem; }
+  .gg-detail p { margin: 0; }
+  .gg-d-ref { font: .8rem var(--mono); color: var(--c, var(--muted)); }
+  .gg-detail .stars { font-size: 1.3rem; }
+  .gg-play { margin-top: .5rem; text-align: center; }
+  .gitgraph a.level.sel { background: var(--bg2); box-shadow: inset 0 0 0 1px var(--line); }
+}
+@media (min-width: 1100px) { main.home { max-width: 1200px; } main.home .lead, main.home .how { max-width: 900px; } }
