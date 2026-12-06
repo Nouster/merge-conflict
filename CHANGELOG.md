@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: Error messages no longer cover the debug token buttons; on mobile they float just above the keyboard
+
 ## v1.2.0 · Expanded Catalog
 
 - feat: 5 new branches: Git, SQL, Design Patterns, Testing and DevOps (15 grids)

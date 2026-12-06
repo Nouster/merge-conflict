@@ -185,3 +185,17 @@ test("#85 page Patch notes lisible sur téléphone", async ({ page }) => {
   await expect(page.locator(".pn-card").first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test("#24 téléphone : le message est visible au-dessus du clavier et ne bloque pas les appuis", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  const w = ordered(g)[0];
+  await selectWord(page, g, w);
+  await page.locator(".typing .key", { hasText: new RegExp(`^${w.answer[0]}$`) }).tap();
+  await page.locator(".key.enter").tap();
+  const toast = page.locator(".toast");
+  await expect(toast).toBeInViewport();
+  const [t, k] = [(await toast.boundingBox())!, (await page.locator(".typing").boundingBox())!];
+  expect(t.y + t.height).toBeLessThanOrEqual(k.y + 1);           // au-dessus du clavier
+  expect(await toast.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe("none");
+});

@@ -156,14 +156,15 @@ h2::before { content: "## "; color: var(--line); }
 .log-wrap { scroll-margin-top: 4rem; border-radius: 8px; }
 .log-wrap.flash { animation: flashbg 1.2s; }
 @keyframes flashbg { from { background: rgba(240, 180, 41, 0.18); } }
+/* Le message s'affiche au-dessus des jetons, dans le flux : il ne recouvre jamais un bouton (#24) */
 .toast {
-  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 4; width: min(100%, 560px); cursor: pointer;
+  position: relative; margin: 0 0 0.6rem; cursor: pointer;
   background: var(--bg2); border: 1px solid var(--gold); border-radius: var(--radius); padding: 0.7rem 0.9rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); font-size: 0.9rem; animation: pop 0.2s ease-out;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); font-size: 0.9rem; animation: pop 0.2s ease-out;
 }
 .toast[hidden] { display: none; }
 .danger { color: var(--theirs); }
-@keyframes pop { from { opacity: 0; transform: translate(-50%, 6px); } }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } }
 
 .mystery { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem; }
 .mystery.found { border-color: var(--gold); background: var(--gold-bg); }
@@ -596,3 +597,9 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .pn-kind.fix { background: rgba(210, 153, 34, .15); color: #e3b341; }
 .pn-titre { color: var(--text); }
 .pn-badge { font-size: .7rem; padding: 2px 7px; }
+
+/* Écran tactile : le message flotte juste au-dessus du clavier fixé, toujours visible, et laisse passer les appuis */
+@media (pointer: coarse) {
+  .toast { position: fixed; left: 0.6rem; right: 0.6rem; bottom: calc(var(--typing-h, 0px) + 0.6rem); margin: 0; z-index: 25; pointer-events: none; }
+  .typing-off .toast, .guessing .toast { bottom: calc(env(safe-area-inset-bottom) + 0.6rem); }
+}
