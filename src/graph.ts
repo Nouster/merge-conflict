@@ -5,12 +5,29 @@ import { h } from "./dom";
 import { fichesOf } from "./fiche";
 import { unlockedNotions } from "./notions";
 import type { Progress } from "./storage";
+import { reducedMotion } from "./fx";
+
+const DRAWN_KEY = "merge-conflict:graph-drawn";
+
+/** #147 : le graph se dessine à la première ouverture de l'accueil de la visite (session), jamais avec « réduire les animations ». */
+export function takeGraphDraw(): boolean {
+  if (reducedMotion()) return false;
+  try {
+    if (sessionStorage.getItem(DRAWN_KEY)) return false;
+    sessionStorage.setItem(DRAWN_KEY, "1");
+  } catch {
+    /* navigation privée : on dessine, sans s'en souvenir */
+  }
+  return true;
+}
 
 const hashOf = (s: string) => {
   let x = 2166136261;
   for (const ch of s + "mc") x = Math.imul(x ^ ch.charCodeAt(0), 16777619) >>> 0;
   return x.toString(16).padStart(8, "0").slice(0, 7);
 };
+/** Ouverture animée (#147) : environ 1,2 s pour poser toutes les lignes, 1,5 s avec les dernières animations. */
+export const DRAW_MS = 1200;
 const starText = (n: number) => "★".repeat(n) + "☆".repeat(3 - n);
 
 /** Lignes du graph, de haut en bas. Exporté pour les tests unitaires de mise en page. */
@@ -33,30 +50,50 @@ export function nextLevel(progress: Progress): { theme: string; level: number } 
 
 export function gitGraph(
   progress: Progress,
-  opts: { head?: string | null; onLevel?: (theme: string, level: number, el: HTMLElement, e: MouseEvent) => void } = {},
+  opts: {
+    head?: string | null;
+    onLevel?: (theme: string, level: number, el: HTMLElement, e: MouseEvent) => void;
+    /** #147 : le graph se dessine (main, puis chaque branche, commit après commit). */
+    draw?: boolean;
+  } = {},
 ): HTMLElement {
-  const { head, onLevel } = opts;
+  const { head, onLevel, draw } = opts;
   const rows: HTMLElement[] = [];
   const lines: HTMLElement[] = [];
   const next = nextLevel(progress);
   const fresh = Object.keys(progress).length === 0;
   const c = (k: number) => `calc(var(--row) * ${k} + var(--row) / 2)`;
   const x = (lane: number) => `calc(var(--main) + var(--lane) * ${lane})`;
-  const seg = (style: string) => lines.push(h("span", { class: "gg-seg", style }));
+  const gridsOf = (theme: string) => LEVELS.map((l) => GRIDS.find((g) => g.theme === theme && g.level === l.level)).filter((g) => g !== undefined);
+  const rowCount =
+    1 +
+    THEMES.reduce((n, t) => {
+      const gs = t.available ? gridsOf(t.id) : [];
+      return n + 1 + gs.length + (gs.length && gs.every((g) => progress[g.id]) ? 1 : 0);
+    }, 0);
+  const DRAW_STEP = DRAW_MS / rowCount;
+  // Ouverture animée (#147) : chaque ligne et chaque trait part à son tour (--dl), le dessin dure DRAW_MS en tout.
+  const at = (k: number) => `--dl: ${Math.round(k * DRAW_STEP)}ms; `;
+  const seg = (style: string, k = 0, kind = "") =>
+    lines.push(h("span", { class: `gg-seg${kind ? ` ${kind}` : ""}`, style: at(k) + style }));
+  const row = (el: HTMLElement) => {
+    el.style.setProperty("--dl", `${Math.round(rows.length * DRAW_STEP)}ms`);
+    rows.push(el);
+  };
   const node = (lane: number, cls: string, color: string) => h("span", { class: `gg-node gg-n-${cls}`, style: `left: ${x(lane)}; --c: ${color}` });
 
-  rows.push(h("li", { class: "gg-row gg-init" }, node(0, "init", "#8b949e"), h("span", { class: "gg-txt" }, h("span", { class: "gg-hash" }, hashOf("init")), h("span", { class: "gg-msg muted" }, "Initial commit · Merge Conflict"))));
+  row(h("li", { class: "gg-row gg-init" }, node(0, "init", "#8b949e"), h("span", { class: "gg-txt" }, h("span", { class: "gg-hash" }, hashOf("init")), h("span", { class: "gg-msg muted" }, "Initial commit · Merge Conflict"))));
 
   THEMES.forEach((t, i) => {
     const lane = 1 + (i % 2);
     const color = t.color;
-    const grids = LEVELS.map((l) => GRIDS.find((g) => g.theme === t.id && g.level === l.level)).filter((g) => g !== undefined);
+    const grids = gridsOf(t.id);
     const forkRow = rows.length;
     // courbe : main → voie de la branche
-    seg(`left: var(--main); top: ${c(forkRow - 1)}; width: calc(var(--lane) * ${lane}); height: var(--row); border-top: 2px solid ${color}; border-right: 2px solid ${color}; border-top-right-radius: 10px`);
+    seg(`left: var(--main); top: ${c(forkRow - 1)}; width: calc(var(--lane) * ${lane}); height: var(--row); border-top: 2px solid ${color}; border-right: 2px solid ${color}; border-top-right-radius: 10px`, forkRow - 0.5, "gg-fork");
     const total = t.available ? fichesOf(t.id).length : 0;
     const unlocked = t.available ? unlockedNotions(t.id).length : 0;
-    rows.push(
+    row(
       h(
         "li",
         { class: `gg-row gg-branch${t.available ? "" : " locked"}`, style: `--c: ${color}` },
@@ -75,7 +112,7 @@ export function gitGraph(
     for (const g of t.available ? grids : []) {
       const p = progress[g.id];
       const k = rows.length;
-      seg(`left: calc(${x(lane)} - 1px); top: ${c(prev)}; height: calc(var(--row) * ${k - prev}); border-left: 2px ${p ? "solid" : "dashed"} ${p ? color : color + "88"}`);
+      seg(`left: calc(${x(lane)} - 1px); top: ${c(prev)}; height: calc(var(--row) * ${k - prev}); border-left: 2px ${p ? "solid" : "dashed"} ${p ? color : color + "88"}`, k - 0.5, p ? "" : "gg-dash");
       const isNext = next?.theme === t.id && next.level === g.level;
       if (p) done++;
       const a = h(
@@ -94,13 +131,13 @@ export function gitGraph(
         ),
       );
       if (onLevel) a.addEventListener("click", (e) => onLevel(t.id, g.level, a, e));
-      rows.push(h("li", { class: "gg-li" }, a));
+      row(h("li", { class: "gg-li" }, a));
       prev = k;
     }
     if (t.available && grids.length && done === grids.length) {
       // courbe : voie de la branche → main
-      seg(`left: var(--main); top: ${c(prev)}; width: calc(var(--lane) * ${lane}); height: var(--row); border-bottom: 2px solid ${color}; border-right: 2px solid ${color}; border-bottom-right-radius: 10px`);
-      rows.push(
+      seg(`left: var(--main); top: ${c(prev)}; width: calc(var(--lane) * ${lane}); height: var(--row); border-bottom: 2px solid ${color}; border-right: 2px solid ${color}; border-bottom-right-radius: 10px`, rows.length - 0.5);
+      row(
         h(
           "li",
           { class: "gg-row gg-merge", style: `--c: ${color}` },
@@ -117,11 +154,11 @@ export function gitGraph(
     }
   });
   // le tronc main, du premier au dernier commit
-  lines.unshift(h("span", { class: "gg-seg", style: `left: calc(var(--main) - 1px); top: ${c(0)}; height: calc(var(--row) * ${rows.length - 1}); border-left: 2px solid #6e7681` }));
+  lines.unshift(h("span", { class: "gg-seg gg-trunk", style: `--dur: ${Math.round(rows.length * DRAW_STEP)}ms; left: calc(var(--main) - 1px); top: ${c(0)}; height: calc(var(--row) * ${rows.length - 1}); border-left: 2px solid #6e7681` }));
 
   return h(
     "div",
-    { class: "gitgraph" },
+    { class: draw ? "gitgraph gg-draw" : "gitgraph" },
     h("div", { class: "gg-lines", "aria-hidden": "true" }, ...lines),
     h("ol", { class: "gg-list", "aria-label": "Branches et niveaux" }, ...rows),
   );
