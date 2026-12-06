@@ -715,3 +715,25 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .install-btn { border-color: #2ea04399; background: #0f2a17; color: var(--ours); }
 .install-btn:hover { border-color: var(--ours); }
 .install-btn[hidden] { display: none; }
+
+/* ───────── Jauge du combo : une chaîne de commits (#127) */
+.clue-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .3rem; }
+.combo-gauge { display: flex; align-items: center; gap: .5rem; font: .72rem var(--mono); color: var(--muted); min-height: 1.1rem; }
+.cg-chain { display: inline-flex; align-items: center; }
+.cg-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #484f58; background: var(--bg); position: relative; flex: none; transition: background .25s, border-color .25s, box-shadow .25s; }
+.cg-dot + .cg-dot { margin-left: 9px; }
+.cg-dot + .cg-dot::before { content: ""; position: absolute; right: 100%; top: 50%; width: 9px; height: 2px; margin: -1px 2px 0 0; background: var(--line); transform: translateX(-0px); }
+.cg-dot.on { border-color: var(--ours); background: var(--ours); box-shadow: 0 0 5px #3fb95088; }
+.cg-dot.on.gold { border-color: var(--gold); background: var(--gold); box-shadow: 0 0 6px #f0b42999; }
+.cg-dot.on.max { border-color: #ff8a3d; background: #ff8a3d; box-shadow: 0 0 8px #ff8a3daa; }
+.cg-dot.on + .cg-dot.on::before { background: var(--ours); }
+.cg-tier { font-weight: 700; padding: 0 .45rem; border-radius: 999px; background: var(--gold-bg); color: #ffcf5c; white-space: nowrap; }
+.cg-tier:empty { display: none; }
+.cg-tier.pop { animation: cpop .5s cubic-bezier(.3, 1.8, .5, 1); }
+.combo-gauge.max .cg-tier { background: #4a1d0c; color: #ffd27a; }
+.cg-msg { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .3s; }
+.cg-msg.show { opacity: 1; animation: cg-in .3s ease-out; }
+.cg-msg.up { color: #ffcf5c; }
+.cg-msg.ko { color: #ff7b72; }
+.cg-msg.tok { color: #79c0ff; }
+@keyframes cg-in { from { transform: translateY(4px); } }

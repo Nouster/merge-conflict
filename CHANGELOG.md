@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: The combo shows as a chain of commits under the clue, with git tiers: fast-forward, --amend, --no-verify, git push --force
 - feat: On Android, an "Installer l'app" button on the home page installs Merge Conflict in one tap
 - feat: When a new version is out, a "Your branch is behind 'origin/main'" banner offers git pull to update; it never shows during a game
 - feat: Play offline: after a first visit, the game loads and plays without a network, and your progress is less likely to be cleared by the browser
