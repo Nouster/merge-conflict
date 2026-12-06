@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: A wrong final word is rejected in the terminal (! [rejected], error: failed to push some refs) and the final-word card shakes
 - feat: Pushing the right final word shows the git push output in a terminal, then its pull request gets merged; found early, the pull request opens and merges right away in the final-word card
 - feat: Validated cells get GitHub's purple merge icon: it pops in the middle of each cell, then stays in its corner
 - feat: The home git graph draws itself when you open it: main first, then each branch and its commits, once per visit
