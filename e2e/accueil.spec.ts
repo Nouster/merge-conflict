@@ -46,3 +46,50 @@ test("niveaux finis, merge de la branche et prochain niveau à jouer", async ({ 
   await expect(page).toHaveURL(/#\/git\/2$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
+
+// #81 HEAD et panneau de détail
+test("ordinateur : le prochain niveau est sélectionné, un clic montre le détail, un second clic lance", async ({ page }) => {
+  await seed(page, {});
+  await page.goto("./#/");
+  const detail = page.locator(".gg-detail");
+  await expect(detail).toBeVisible();
+  await expect(detail.locator("h3")).toHaveText("Niveau 1 · Les fondations");
+  await expect(detail.getByRole("link", { name: "git checkout → Jouer" })).toHaveAttribute("href", "#/poo/1");
+
+  const sql2 = page.locator('.gitgraph a.level[href="#/sql/2"]');
+  await sql2.click();
+  await expect(page).toHaveURL(/#\/$/);                      // pas de navigation au premier clic
+  await expect(sql2).toHaveClass(/sel/);
+  await expect(sql2).toHaveAttribute("aria-current", "true");
+  await expect(detail.locator("h3")).toHaveText("Niveau 2 · Relier les tables");
+  await expect(detail).toContainText("feature/sql");
+  await sql2.click();                                          // second clic : on joue
+  await expect(page).toHaveURL(/#\/sql\/2$/);
+  await expect(page.locator(".grid")).toBeVisible();
+});
+
+test("ordinateur : bouton du panneau et clavier (Entrée pour choisir, Entrée pour jouer)", async ({ page }) => {
+  await seed(page, {});
+  await page.goto("./#/");
+  const git3 = page.locator('.gitgraph a.level[href="#/git/3"]');
+  await git3.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".gg-detail h3")).toHaveText("Niveau 3 · Réparer l'histoire");
+  await expect(page).toHaveURL(/#\/$/);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#\/git\/3$/);
+
+  await page.goto("./#/");
+  await page.locator('.gitgraph a.level[href="#/tests/1"]').click();
+  await page.locator(".gg-detail .gg-play").click();
+  await expect(page).toHaveURL(/#\/tests\/1$/);
+});
+
+test("HEAD marque le dernier niveau lancé", async ({ page }) => {
+  await seed(page, {});
+  await page.goto("./#/patterns/2");
+  await expect(page.locator(".grid")).toBeVisible();
+  await page.goto("./#/");
+  await expect(page.locator(".gg-head")).toHaveCount(1);
+  await expect(page.locator('.gitgraph a.level[href="#/patterns/2"] .gg-head')).toHaveText("HEAD");
+});
