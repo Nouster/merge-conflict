@@ -517,6 +517,15 @@ button.notion:hover, button.notion:focus-visible { border-color: var(--gold); }
 .pr-mergebtn.press { transform: scale(.92); background: #2ea043; }
 .pr-mergebtn.done { background: #8957e5; animation: fxbadge .45s cubic-bezier(.3, 1.8, .5, 1) both; }
 .pr-head.pr-late { margin: .7rem 0 0; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); animation: ptup .25s ease-out both; }
+/* #142 Mise en production : en attente (trouvé tôt), puis le bandeau de fin de partie */
+.deploy-wait { margin: .7rem 0 0; font: .78rem/1.45 var(--mono); color: #d29922; background: #2b2111; border: 1px solid #9e6a0355; border-radius: 8px; padding: .5rem .65rem; animation: ptup .25s ease-out both; }
+.deploy-wait strong { color: #d2a8ff; }
+.deploy { display: flex; align-items: center; gap: .75rem; margin-top: .7rem; padding: .75rem 1rem; border-radius: 12px; background: linear-gradient(90deg, #0f2a17, #12361e); border: 1px solid #2ea043; box-shadow: 0 0 30px rgba(46, 160, 67, .35); animation: dpin .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes dpin { from { opacity: 0; transform: scale(.85); } }
+.deploy .dp-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #2ea043; color: #fff; display: flex; align-items: center; justify-content: center; font: 800 18px var(--sans); }
+.deploy strong { font: 800 1rem var(--mono); color: #3fb950; }
+.deploy .dp-sub { margin: .1rem 0 0; font: .72rem var(--mono); color: var(--muted); }
+.deploy .dp-pts { margin-left: auto; font: 800 1.25rem var(--mono); color: #3fb950; white-space: nowrap; }
 /* Terminal du git push (#141, #143) */
 .push-term { margin-top: .7rem; background: #010409; border: 1px solid var(--line); border-radius: 10px; padding: .6rem .75rem; font: .78rem/1.55 var(--mono); color: #c9d1d9; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); animation: ptup .25s ease-out both; overflow: hidden; }
 @keyframes ptup { from { opacity: 0; transform: translateY(12px); } }
