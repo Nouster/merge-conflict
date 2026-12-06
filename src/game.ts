@@ -1208,6 +1208,7 @@ export class Game {
     const cells = w.cells.map((c) => this.cells.get(c)!);
     const steps = failAt >= 0 ? failAt + 1 : cells.length;
     const end = (steps - 1) * STEP + RUN;
+    const mult = this.multiplier(); // celui de ce mot, même si un autre mot est validé pendant l'animation
     if (reducedMotion()) return 0;
     cells.forEach((c, i) => {
       const el = c.el;
@@ -1248,7 +1249,8 @@ export class Game {
       void chip.offsetWidth;
       chip.classList.add("pop");
       const r = this.fx.rel(chip);
-      if (ok && pts) this.fx.float(`+${pts}`, "#3fb950", { x: r.left, y: r.top - 4 }, this.stats.score);
+      // #129 Les points du mot s'envolent vers le score, avec le multiplicateur du combo
+      if (ok && pts) this.fx.float([`+${pts}`, mult > 1 ? h("span", { class: "fx-mult" }, `×${mult}`) : ""], "#3fb950", { x: r.left, y: r.top - 4 }, this.stats.score);
     });
     this.fx.later(end + 1500, () => {
       chip.classList.add("fx-out");

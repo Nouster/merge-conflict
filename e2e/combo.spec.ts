@@ -87,3 +87,19 @@ test("un mot révélé casse aussi la série", async ({ page }) => {
   await page.getByRole("button", { name: /révéler le mot/i }).click();
   await expect(gauge(page).locator(".cg-msg.show")).toHaveText("git reset --hard · série de 2 perdue");
 });
+
+// #129 Les points s'envolent vers le score, qui défile
+test("les points du mot s'envolent avec le multiplicateur, et le score finit sur le bon total", async ({ page }) => {
+  const [a, b] = ordered(g);
+  await open(page, g);
+  await solveWord(page, g, a);
+  const ptsA = 50 + 10 * a.answer.length;
+  await expect(page.locator(".fx-float", { hasText: `+${ptsA}` })).toBeVisible();
+  await expect(page.locator(".fx-float .fx-mult")).toHaveCount(0); // ×1 : pas de multiplicateur affiché
+  await solveWord(page, g, b);
+  const ptsB = Math.round((50 + 10 * b.answer.length) * 1.5);
+  const fly = page.locator(".fx-float", { hasText: `+${ptsB}` });
+  await expect(fly).toBeVisible();
+  await expect(fly.locator(".fx-mult")).toHaveText("×1.5");
+  await expect(page.locator(".stat", { hasText: "score" }).locator("strong").first()).toHaveText(String(ptsA + ptsB), { timeout: 4000 });
+});

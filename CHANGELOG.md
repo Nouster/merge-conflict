@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: A word's points fly to the score with the combo multiplier (+210 ×1.5), and the score counts up
 - feat: Losing a streak shakes the commit chain and shows "git reset --hard · série de N perdue"
 - feat: The combo shows as a chain of commits under the clue, with git tiers: fast-forward, --amend, --no-verify, git push --force
 - feat: On Android, an "Installer l'app" button on the home page installs Merge Conflict in one tap
