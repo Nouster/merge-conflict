@@ -53,3 +53,37 @@ test("une erreur vide la chaîne", async ({ page }) => {
   await expect(gauge(page).locator(".cg-dot.on")).toHaveCount(0, { timeout: 3000 });
   await expect(gauge(page).locator(".cg-tier")).toBeHidden();
 });
+
+// #130 Série perdue : git reset --hard
+test("série de 2 ou plus perdue : la chaîne tremble, puis « git reset --hard » avec la longueur perdue", async ({ page }) => {
+  const [a, b, c, d] = ordered(g);
+  await open(page, g);
+  for (const w of [a, b, c]) await solveWord(page, g, w);
+  await typeWord(page, g, d, "X".repeat(d.answer.length));
+  await page.keyboard.press("Enter");
+  await expect(gauge(page)).toHaveClass(/broken/);
+  await expect(gauge(page).locator(".cg-msg.show")).toHaveText("git reset --hard · série de 3 perdue");
+  await expect(gauge(page).locator(".cg-dot.on")).toHaveCount(0, { timeout: 3000 });
+  await expect(page.locator(".fx-float", { hasText: "combo perdu" })).toHaveCount(0);
+});
+
+test("un mot faux sans série : pas de message de série perdue", async ({ page }) => {
+  const [a] = ordered(g);
+  await open(page, g);
+  await typeWord(page, g, a, "X".repeat(a.answer.length));
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".cf-frame")).toHaveCount(1);
+  await page.waitForTimeout(800);
+  await expect(gauge(page).locator(".cg-msg.show")).toHaveCount(0);
+  await expect(gauge(page)).not.toHaveClass(/broken/);
+});
+
+test("un mot révélé casse aussi la série", async ({ page }) => {
+  const [a, b, c] = ordered(g);
+  await open(page, g);
+  await solveWord(page, g, a);
+  await solveWord(page, g, b);
+  await page.locator(".clue-list li").nth(2).click();
+  await page.getByRole("button", { name: /révéler le mot/i }).click();
+  await expect(gauge(page).locator(".cg-msg.show")).toHaveText("git reset --hard · série de 2 perdue");
+});

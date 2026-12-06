@@ -1156,6 +1156,16 @@ export class Game {
       void val.offsetWidth;
       val.classList.add(cls);
     };
+    // Série perdue (#130) : la chaîne tremble puis se vide, « git reset --hard »
+    if (prev >= 2 && this.streak === 0) {
+      window.setTimeout(() => {
+        const g = this.gauge.root;
+        g.classList.remove("broken");
+        void g.offsetWidth;
+        if (!reducedMotion()) g.classList.add("broken");
+        this.flashGauge(`git reset --hard · série de ${prev} perdue`, "ko");
+      }, reducedMotion() ? 0 : delay);
+    }
     // Son et ambiance suivent le combo
     const mult = (n: number) => SCORE.combo[Math.min(n, SCORE.combo.length - 1)];
     if (prev >= 2 && this.streak === 0) {
@@ -1239,7 +1249,6 @@ export class Game {
       chip.classList.add("pop");
       const r = this.fx.rel(chip);
       if (ok && pts) this.fx.float(`+${pts}`, "#3fb950", { x: r.left, y: r.top - 4 }, this.stats.score);
-      if (!ok) this.fx.float("combo perdu", "#f85149", { x: r.left, y: r.top - 4 }, this.stats.combo);
     });
     this.fx.later(end + 1500, () => {
       chip.classList.add("fx-out");

@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Losing a streak shakes the commit chain and shows "git reset --hard · série de N perdue"
 - feat: The combo shows as a chain of commits under the clue, with git tiers: fast-forward, --amend, --no-verify, git push --force
 - feat: On Android, an "Installer l'app" button on the home page installs Merge Conflict in one tap
 - feat: When a new version is out, a "Your branch is behind 'origin/main'" banner offers git pull to update; it never shows during a game

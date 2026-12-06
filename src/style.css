@@ -737,3 +737,6 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .cg-msg.ko { color: #ff7b72; }
 .cg-msg.tok { color: #79c0ff; }
 @keyframes cg-in { from { transform: translateY(4px); } }
+.combo-gauge.broken .cg-chain { animation: cg-shake .5s; }
+.combo-gauge.broken .cg-dot.on { border-color: var(--theirs); background: var(--theirs); box-shadow: 0 0 8px #f8514999; }
+@keyframes cg-shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
