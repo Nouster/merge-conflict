@@ -234,3 +234,20 @@ test("#127 téléphone : la jauge du combo tient sous la définition, sans débo
   expect(box.x + box.width).toBeLessThanOrEqual((page.viewportSize()?.width ?? 0) + 1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test("#149 pas de défilement horizontal sur les téléphones de 360 et 320 px", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  for (const width of [360, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ["#/", "#/profil", "#/notions", "#/patch-notes"]) {
+      await page.goto(`./${path}`);
+      await expect(page.locator("main")).toBeVisible();
+      // Comparé à la largeur demandée : quand la page déborde, le navigateur dézoome et innerWidth grandit avec elle.
+      const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(scrollWidth, `${path} à ${width} px`).toBeLessThanOrEqual(width);
+    }
+  }
+  await page.goto("./#/");
+  const msg = page.locator(".gitgraph a.level .gg-msg").first();
+  expect(await msg.evaluate((el) => getComputedStyle(el).textOverflow)).toBe("ellipsis");
+});
