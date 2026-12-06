@@ -48,4 +48,6 @@ export interface Result {
   errors: number;
   tokensLeft: number;
   mysteryEarly: boolean;
+  /** Plus longue série de mots validés d'affilée (#131). */
+  bestStreak: number;
 }

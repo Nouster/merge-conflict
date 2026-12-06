@@ -1,5 +1,5 @@
 import "./style.css";
-import { GRIDS, LEVELS, SCORE, THEMES, TOKEN_COST, gridFor } from "./config";
+import { COMBO_TIERS, GRIDS, LEVELS, SCORE, THEMES, TOKEN_COST, gridFor } from "./config";
 import { h } from "./dom";
 import { COMMIT, IS_DEVELOP } from "./env";
 import { playIntro, shouldPlayIntro } from "./intro";
@@ -143,6 +143,18 @@ function home() {
   );
 }
 
+/** Écran de fin (#131) : la plus longue série de la partie, avec le palier atteint. */
+function bestStreakLine(n: number) {
+  const tier = COMBO_TIERS[SCORE.combo[Math.min(n, SCORE.combo.length - 1)]];
+  return h(
+    "p",
+    { class: "streak-best after" },
+    "Meilleure série : ",
+    h("strong", {}, n === 0 ? "aucun commit d'affilée" : `${n} commit${n > 1 ? "s" : ""} d'affilée`),
+    tier ? h("span", { class: "cg-tier" }, tier) : null,
+  );
+}
+
 /** « 12 / 34 » : notions débloquées sur l'ensemble des thèmes disponibles. */
 function notionCount() {
   const all = THEMES.filter((t) => t.available).flatMap((t) => fichesOf(t.id).map((f) => isNotionUnlocked(t.id, f.mot)));
@@ -264,6 +276,7 @@ function end(grid: Grid, r: Result) {
       ),
       h("li", {}, `Jetons gardés : ${r.tokensLeft} (+${r.tokensLeft * SCORE.tokenLeft})`),
     ),
+    bestStreakLine(r.bestStreak),
     h(
       "details",
       { class: "facts after" },
