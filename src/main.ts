@@ -10,9 +10,12 @@ import { gitGraph, nextLevel } from "./graph";
 import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes";
 import { isNotionUnlocked } from "./notions";
 import { getHead, loadProgress, saveResult, setHead } from "./storage";
+import { branchName, identityNotice, profileChip, profilePage } from "./profile";
+import { applyPrefs } from "./settings";
 import type { Grid, Result } from "./types";
 
 const app = document.getElementById("app")!;
+applyPrefs();
 let game: Game | null = null;
 
 function route() {
@@ -22,6 +25,10 @@ function route() {
   const grid = m ? gridFor(m[1], Number(m[2])) : undefined;
   if (grid) play(grid);
   else if (location.hash === "#/notions") notions();
+  else if (location.hash === "#/profil") {
+    document.title = `${IS_DEVELOP ? "[develop] " : ""}Profil · Merge Conflict`;
+    app.replaceChildren(profilePage());
+  }
   else if (location.hash === "#/patch-notes") {
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Patch notes · Merge Conflict`;
     app.replaceChildren(patchNotesPage());
@@ -52,6 +59,7 @@ function home() {
   const hero = h(
     "header",
     { class: "hero" },
+    profileChip(),
     h(
       "pre",
       { class: "markers", "aria-hidden": "true" },
@@ -59,11 +67,12 @@ function home() {
       "\n",
       h("span", { class: "sep" }, "======="),
       "\n",
-      h("span", { class: "theirs" }, ">>>>>>> feature/toi"),
+      h("span", { class: "theirs" }, `>>>>>>> feature/${branchName()}`),
     ),
     h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict")),
     h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount())), patchNotesButton()),
     patchNotesBanner(),
+    identityNotice(),
     h("p", { class: "lead" }, "Des mots croisés pour développeurs. Chaque case où deux mots se croisent est un conflit à résoudre. Les cases dorées cachent le ", h("strong", {}, "merge final"), " : trouve-le avant d'avoir fini la grille."),
   );
 
@@ -119,7 +128,7 @@ function home() {
       h("li", {}, h("strong", {}, "Combo : "), "enchaîne les mots validés sans erreur, jusqu'à ×3."),
       h("li", {}, h("strong", {}, "Merge final : "), `à toi de le reconstituer avec les cases dorées : il n'est jamais révélé. ${SCORE.mysteryBase} points, plus jusqu'à ${SCORE.mysteryEarlyMax} de bonus si tu le trouves tôt. Une mauvaise proposition coûte ${SCORE.mysteryWrong}. La grille n'est terminée qu'une fois le merge final trouvé.`),
       h("li", {}, h("strong", {}, "Jetons de debug ◆ : "), `révéler une lettre (${TOKEN_COST.letter}), linter un mot, aux niveaux 2 et 3 (${TOKEN_COST.check}), révéler un mot (${TOKEN_COST.word}). Chaque jeton gardé vaut ${SCORE.tokenLeft} points à la fin.`),
-      h("li", {}, h("strong", {}, "Étoiles : "), "★ grille finie · ★ 2 erreurs au plus · ★ merge final trouvé avant la fin de la grille."),
+      h("li", {}, h("strong", {}, "Étoiles : "), "★ grille finie · ★ 2 erreurs au plus (au niveau 1, chaque commit d'un mot faux compte) · ★ merge final trouvé avant d'avoir validé tous les mots."),
     ),
     h("p", { class: "muted small" }, "Au clavier : Entrée pour faire le commit du mot (ou le merge au niveau 3), flèches pour se déplacer, Tab pour changer de mot, Espace pour changer de sens."),
   );
@@ -235,9 +244,20 @@ function end(grid: Grid, r: Result) {
     newBest ? h("p", { class: "best after" }, "Nouveau record !") : null,
     h(
       "ul",
-      { class: "recap muted after" },
-      h("li", {}, `Merge final : ${grid.mystery.answer}${r.mysteryEarly ? " (trouvé avant la fin ✓)" : ""}`),
-      h("li", {}, `Erreurs : ${r.errors}`),
+      { class: "recap after", "aria-label": "Conditions des étoiles" },
+      h("li", { class: "star-ok" }, "★ Grille finie"),
+      h(
+        "li",
+        { class: r.errors <= 2 ? "star-ok" : "star-ko" },
+        r.errors <= 2 ? "★ " : "☆ ",
+        `2 erreurs au plus · tu en as fait ${r.errors}`,
+      ),
+      h(
+        "li",
+        { class: r.mysteryEarly ? "star-ok" : "star-ko" },
+        r.mysteryEarly ? "★ " : "☆ ",
+        `Merge final trouvé avant d'avoir validé tous les mots · ${grid.mystery.answer}${r.mysteryEarly ? "" : " (trouvé après)"}`,
+      ),
       h("li", {}, `Jetons gardés : ${r.tokensLeft} (+${r.tokensLeft * SCORE.tokenLeft})`),
     ),
     h(

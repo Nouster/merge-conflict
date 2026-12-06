@@ -1,14 +1,16 @@
 // Animations du jeu, toutes inspirées du quotidien d'un développeur :
 // pipeline de CI, conflit git, pull request mergée, terminal.
 import { h } from "./dom";
+import { getPrefs } from "./settings";
 
-/** Réglage système « réduire les animations » : on ne garde alors que les changements de couleur. */
-export const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** « Réduire les animations » (réglage du système ou du profil) : on ne garde alors que les changements de couleur. */
+export const reducedMotion = () =>
+  getPrefs().reducedMotion || (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
 /** Vibration courte, seulement sur les téléphones qui la gèrent (pas les iPhone). */
 export function vibrate(pattern: number | number[]) {
   try {
-    if (!reducedMotion()) navigator.vibrate?.(pattern);
+    if (getPrefs().vibrations && !reducedMotion()) navigator.vibrate?.(pattern);
   } catch {
     /* rien */
   }

@@ -8,7 +8,7 @@ test.describe("#13 Introduction", () => {
     const intro = page.locator(".intro");
     await expect(intro).toBeVisible();
     await expect(intro.locator(".il.ours")).toHaveText("<<<<<<< HEAD");
-    await expect(intro.locator(".il.theirs")).toHaveText(">>>>>>> feature/toi");
+    await expect(intro.locator(".il.theirs")).toHaveText(">>>>>>> feature/ghost");
     // Les marqueurs sont supprimés, la grille de mots croisés se forme
     await expect(intro.locator(".il.del")).toHaveCount(3);
     await expect(intro.locator(".icell")).toHaveCount(5 + 1 + 8);

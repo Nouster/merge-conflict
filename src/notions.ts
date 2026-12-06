@@ -31,3 +31,12 @@ export function unlockNotion(theme: string, mot: string) {
 export const isNotionUnlocked = (theme: string, mot: string) => (read()[theme] ?? []).includes(mot);
 
 export const unlockedNotions = (theme: string) => [...(read()[theme] ?? [])];
+
+/** git reset --hard : toutes les notions redeviennent verrouillées. */
+export function resetNotions() {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    /* navigation privée */
+  }
+}

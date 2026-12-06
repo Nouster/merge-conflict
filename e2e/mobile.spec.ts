@@ -185,3 +185,42 @@ test("#85 page Patch notes lisible sur téléphone", async ({ page }) => {
   await expect(page.locator(".pn-card").first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test("#24 téléphone : le message est visible au-dessus du clavier et ne bloque pas les appuis", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  const w = ordered(g)[0];
+  await selectWord(page, g, w);
+  await page.locator(".typing .key", { hasText: new RegExp(`^${w.answer[0]}$`) }).tap();
+  await page.locator(".key.enter").tap();
+  const toast = page.locator(".toast");
+  await expect(toast).toBeInViewport();
+  const [t, k] = [(await toast.boundingBox())!, (await page.locator(".typing").boundingBox())!];
+  expect(t.y + t.height).toBeLessThanOrEqual(k.y + 1);           // au-dessus du clavier
+  expect(await toast.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe("none");
+});
+
+test("#95 téléphone : marqueurs complets lisibles, dans le plateau", async ({ page }) => {
+  const g = loadGrid("poo", 2);
+  await open(page, g);
+  const w = ordered(g)[0];
+  await selectWord(page, g, w);
+  for (const ch of w.answer.slice(0, -1) + (w.answer.endsWith("Z") ? "Y" : "Z")) await page.locator(".typing .key", { hasText: new RegExp(`^${ch}$`) }).tap();
+  await page.locator(".key.enter").tap();
+  await expect(page.locator(".cf-mark.ours")).toHaveText("<<<<<<< HEAD");
+  const wrap = (await page.locator(".board-wrap").boundingBox())!;
+  for (const m of await page.locator(".cf-mark").all()) {
+    const b = (await m.boundingBox())!;
+    expect(b.x + b.width).toBeLessThanOrEqual(wrap.x + wrap.width + 1);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("#99 téléphone : pastille de profil et page de profil sans débordement", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  await page.goto("./#/");
+  await expect(page.locator(".me-chip")).toBeVisible();
+  await page.locator(".me-chip").tap();
+  await expect(page.getByLabel("name =")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
