@@ -59,3 +59,19 @@ test("#50 « Linter le mot » : absent au niveau 1, présent et utile aux niveau
     expect(await stat(page, "erreurs")).toBe(0);
   }
 });
+
+test("#24 juste après un message d'erreur, les jetons restent cliquables", async ({ page }) => {
+  await open(page, g1);
+  const w = g1.words[0];
+  await selectWord(page, g1, w);
+  await page.keyboard.type(w.answer[0]);
+  await page.keyboard.press("Enter");                        // mot incomplet → message
+  const toast = page.locator(".toast");
+  await expect(toast).toBeVisible();
+  const reveal = page.getByRole("button", { name: /^Révéler la lettre/ });
+  // le message ne recouvre pas le bouton
+  const [t, b] = [(await toast.boundingBox())!, (await reveal.boundingBox())!];
+  expect(t.y + t.height <= b.y || b.y + b.height <= t.y).toBe(true);
+  await reveal.click({ timeout: 1000 });                     // pas besoin d'attendre 6 s
+  await expect(cell(page, ...cellsOf(w)[1]).locator(".letter")).toHaveText(w.answer[1]);
+});
