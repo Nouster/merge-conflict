@@ -1,0 +1,17 @@
+# Merge Conflict – project conventions
+
+## Language
+- **English** for everything Git and release related: commit messages, branch names, issue and pull request titles and descriptions, labels, release names, `CHANGELOG.md` (patch notes).
+- **French** for the game itself: user interface, grids, clues, "Did you know?" facts and notion cards (`content/`). Code comments may stay in French.
+
+## Workflow
+1. Every piece of work starts with a GitHub issue (English, labelled, in a milestone).
+2. Branch from `develop`: `feat/<n>-…`, `fix/<n>-…`, `content/<n>-…`, `ci/<n>-…`, `docs/<n>-…`, `chore/<n>-…`.
+3. Open a pull request to `develop` with `Closes #<n>` and a short English summary; add tests (unit and/or Playwright e2e) for any behaviour change.
+4. CI must be green: grid and notion card validation, changelog format, unit tests, typecheck, build, example checks, Playwright.
+5. **Never merge without the owner's explicit approval.** Discuss or mock up UI and gameplay changes before building them.
+6. The owner tests on `/develop/`. Production ships through a release branch `release/vX.Y.Z` → `main` that turns the `Upcoming` section of `CHANGELOG.md` into the new version; then tag `vX.Y.Z`, publish the GitHub release and merge `main` back into `develop`.
+
+## Patch notes
+- Add a `- feat:` or `- fix:` line under `## Upcoming · …` for every player-facing change, written for players.
+- No dates. Release titles are short and professional (e.g. "Expanded Catalog").
