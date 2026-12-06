@@ -11,9 +11,11 @@ import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes
 import { isNotionUnlocked } from "./notions";
 import { getHead, loadProgress, saveResult, setHead } from "./storage";
 import { identityNotice, profileChip, profilePage } from "./profile";
+import { applyPrefs } from "./settings";
 import type { Grid, Result } from "./types";
 
 const app = document.getElementById("app")!;
+applyPrefs();
 let game: Game | null = null;
 
 function route() {

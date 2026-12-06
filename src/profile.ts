@@ -1,6 +1,8 @@
 // Profil du joueur : pseudo et avatar, gardés dans le navigateur (à part pour le site develop).
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
+import { sound } from "./audio";
+import { getPrefs, setPrefs } from "./settings";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
 
@@ -169,31 +171,53 @@ export function profilePage(): HTMLElement {
   });
   refreshAvatar();
 
+  const user = h(
+    "section",
+    { class: "pf-card pf-user", "aria-labelledby": "pf-user" },
+    h("h2", { id: "pf-user", class: "pf-sec" }, "[user]"),
+    h(
+      "div",
+      { class: "pf-user-row" },
+      avatarBox,
+      h(
+        "div",
+        { class: "pf-fields" },
+        h("div", { class: "pf-kv" }, h("label", { class: "pf-k", for: "pf-name" }, "name ="), input, count),
+        h("div", { class: "pf-kv" }, h("span", { class: "pf-k" }, "avatar ="), pick, remove, note, file),
+        err,
+        h("p", { class: "muted small" }, "Image recadrée en carré, réduite à 128 px, gardée sur cet appareil."),
+      ),
+    ),
+  );
   return h(
     "main",
     { class: "home profile" },
     h("p", { class: "pf-top" }, h("a", { class: "back", href: "#/" }, "← Accueil"), h("span", { class: "pf-file" }, "~/.gitconfig")),
-    h(
-      "div",
-      { class: "pf-grid" },
-      h(
-        "section",
-        { class: "pf-card pf-user", "aria-labelledby": "pf-user" },
-        h("h2", { id: "pf-user", class: "pf-sec" }, "[user]"),
-        h(
-          "div",
-          { class: "pf-user-row" },
-          avatarBox,
-          h(
-            "div",
-            { class: "pf-fields" },
-            h("div", { class: "pf-kv" }, h("label", { class: "pf-k", for: "pf-name" }, "name ="), input, count),
-            h("div", { class: "pf-kv" }, h("span", { class: "pf-k" }, "avatar ="), pick, remove, note, file),
-            err,
-            h("p", { class: "muted small" }, "Image recadrée en carré, réduite à 128 px, gardée sur cet appareil."),
-          ),
-        ),
-      ),
-    ),
+    h("div", { class: "pf-grid" }, h("div", { class: "pf-col" }, user), h("div", { class: "pf-col" }, settingsCard())),
+  );
+}
+
+/** Interrupteur accessible (role="switch"). */
+function toggle(label: string, hint: string, get: () => boolean, set: (on: boolean) => void) {
+  const sw = h("button", { type: "button", class: "pf-switch", role: "switch", "aria-label": label });
+  const paint = () => sw.setAttribute("aria-checked", String(get()));
+  sw.addEventListener("click", () => {
+    set(!get());
+    paint();
+  });
+  paint();
+  return h("div", { class: "pf-set" }, h("div", {}, label, h("small", {}, hint)), sw);
+}
+
+/** [core] : son, vibrations, animations réduites. */
+function settingsCard() {
+  return h(
+    "section",
+    { class: "pf-card pf-core", "aria-labelledby": "pf-core" },
+    h("h2", { id: "pf-core", class: "pf-sec" }, "[core]"),
+    toggle("Ambiance", "Musique lo-fi pendant la partie", () => sound.settings.ambiance, (on) => sound.set({ ambiance: on, asked: true })),
+    toggle("Effets sonores", "Frappe, commits, merge…", () => sound.settings.effets, (on) => sound.set({ effets: on, asked: true })),
+    toggle("Vibrations", "Sur les téléphones qui les gèrent", () => getPrefs().vibrations, (on) => setPrefs({ vibrations: on })),
+    toggle("Animations réduites", "Moins d'effets à l'écran", () => getPrefs().reducedMotion, (on) => setPrefs({ reducedMotion: on })),
   );
 }
