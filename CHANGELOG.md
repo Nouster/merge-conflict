@@ -4,7 +4,9 @@ Ce qui change dans Merge Conflict, version par version, écrit pour les joueurs.
 Chaque ligne commence par `feat:` (nouveauté) ou `fix:` (correction).
 La section « À venir » liste ce qui est déjà sur develop et pas encore en production.
 
-## À venir · La grande mise à jour
+## À venir · Prochaine version
+
+## v1.2.0 · La grande mise à jour
 
 - feat: 5 nouvelles branches : Git, SQL, Design patterns, Tests et DevOps (15 grilles)
 - feat: Fiches notions : chaque mot trouvé débloque sa fiche (définition, analogie, exemple, pièges)

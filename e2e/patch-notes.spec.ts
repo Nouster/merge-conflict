@@ -3,7 +3,12 @@ import { expect, test } from "@playwright/test";
 
 // #85 Page Patch notes et badge NEW
 const changelog = readFileSync("CHANGELOG.md", "utf8");
-const versions = [...changelog.matchAll(/^## (.+?) · (.+)$/gm)].map((m) => ({ v: m[1], titre: m[2] }));
+// Versions qui ont au moins une ligne (une section « À venir » vide n'est pas affichée)
+const versions = changelog
+  .split(/^(?=## )/m)
+  .map((s) => ({ m: s.match(/^## (.+?) · (.+)$/m), lignes: (s.match(/^- (feat|fix): /gm) ?? []).length }))
+  .filter((x) => x.m && x.lignes)
+  .map((x) => ({ v: x.m![1], titre: x.m![2] }));
 const lines = (changelog.match(/^- (feat|fix): /gm) ?? []).length;
 
 test.beforeEach(async ({ page }) => {

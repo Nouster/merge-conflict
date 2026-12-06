@@ -6,7 +6,7 @@ import { parseChangelog } from "./changelog.mjs";
 test("le CHANGELOG.md du projet est valide", () => {
   const { releases, errors } = parseChangelog(readFileSync(new URL("../../CHANGELOG.md", import.meta.url), "utf8"));
   assert.deepEqual(errors, []);
-  assert.equal(releases[0].version, "À venir");
+  assert.ok(releases.every((r, i) => r.version !== "À venir" || i === 0)); // « À venir », s'il a des lignes, est en tête
   assert.ok(releases.some((r) => r.version === "v1.0.0"));
 });
 
