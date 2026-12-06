@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: The home page no longer scrolls sideways on 360 px wide phones: long level titles are cut with an ellipsis
 - feat: The combo flame grows with each tier, with sparks at git push --force, and goes out in smoke when you lose your streak
 - feat: The commit chain under the clue is now labelled "combo"
 - feat: Hold git push --force (×3) for 2 words in a row to earn a debug token ◆

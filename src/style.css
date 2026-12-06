@@ -565,13 +565,13 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
   .gitgraph { --row: 56px; --lane: 14px; --main: 14px; }
   .gg-row { padding-left: calc(var(--main) + var(--lane) * 3 + 12px); }
   .gg-txt { flex-wrap: wrap; row-gap: 2px; white-space: normal; }
-  .gg-msg { order: -1; flex-basis: 100%; white-space: nowrap; font-size: .85rem; }
+  .gg-msg { order: -1; flex-basis: 100%; min-width: 0; white-space: nowrap; font-size: .85rem; }
   .gg-prefix { display: none; }
 }
 
 /* ───────── Accueil : HEAD et panneau de détail (ordinateur) */
 .gg-pill.gg-head { background: var(--text); color: #0d1117; }
-.gg-layout { display: grid; grid-template-columns: 1fr; gap: 1.2rem; align-items: start; }
+.gg-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-items: start; }
 .gg-detail { display: none; }
 @media (min-width: 900px) {
   .gg-layout { grid-template-columns: minmax(0, 1fr) 320px; }
