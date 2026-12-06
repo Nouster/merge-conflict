@@ -129,7 +129,7 @@ function home() {
       {},
       h("li", {}, h("strong", {}, "Mots : "), `${SCORE.wordBase} points + ${SCORE.perLetter} par lettre.`),
       h("li", {}, h("strong", {}, "Commit : "), "tape tes lettres librement, puis fais un « commit » du mot (bouton ou Entrée) : c'est là qu'il est vérifié. Une faute de frappe corrigée avant le commit ne compte pas. Au niveau 3, pas de commit : remplis toute la grille, puis un seul « git merge » vérifie tout d'un coup."),
-      h("li", {}, h("strong", {}, "Combo : "), "enchaîne les mots validés sans erreur, jusqu'à ×3."),
+      h("li", {}, h("strong", {}, "Combo : "), "enchaîne les mots validés sans erreur, jusqu'à ×3 (git push --force). Tiens ×3 pendant 2 mots : +1 jeton de debug ◆."),
       h("li", {}, h("strong", {}, "Merge final : "), `à toi de le reconstituer avec les cases dorées : il n'est jamais révélé. ${SCORE.mysteryBase} points, plus jusqu'à ${SCORE.mysteryEarlyMax} de bonus si tu le trouves tôt. Une mauvaise proposition coûte ${SCORE.mysteryWrong}. La grille n'est terminée qu'une fois le merge final trouvé.`),
       h("li", {}, h("strong", {}, "Jetons de debug ◆ : "), `révéler une lettre (${TOKEN_COST.letter}), linter un mot, aux niveaux 2 et 3 (${TOKEN_COST.check}), révéler un mot (${TOKEN_COST.word}). Chaque jeton gardé vaut ${SCORE.tokenLeft} points à la fin.`),
       h("li", {}, h("strong", {}, "Étoiles : "), "★ grille finie · ★ 2 erreurs au plus (au niveau 1, chaque commit d'un mot faux compte) · ★ merge final trouvé avant d'avoir validé tous les mots."),

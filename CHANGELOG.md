@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Hold git push --force (×3) for 2 words in a row to earn a debug token ◆
 - feat: The end-of-game screen shows your best streak and the tier it reached
 - feat: A word's points fly to the score with the combo multiplier (+210 ×1.5), and the score counts up
 - feat: Losing a streak shakes the commit chain and shows "git reset --hard · série de N perdue"

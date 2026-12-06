@@ -744,3 +744,6 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .streak-best { display: flex; align-items: center; justify-content: center; gap: .5rem; flex-wrap: wrap; margin: .2rem 0 .8rem; font: .9rem var(--mono); color: var(--muted); }
 .streak-best strong { color: var(--text); }
 .streak-best .cg-tier { font-size: .75rem; }
+/* #128 Jeton gagné au palier maximal */
+.tok-gain { animation: token-gain .7s cubic-bezier(.3, 1.8, .5, 1); color: #79c0ff; }
+@keyframes token-gain { 40% { transform: scale(1.5); text-shadow: 0 0 10px #58a6ff; } }
