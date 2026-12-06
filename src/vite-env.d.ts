@@ -17,3 +17,13 @@ declare module "virtual:fiches" {
   const fiches: Record<string, Record<string, FicheData>>;
   export default fiches;
 }
+
+declare module "virtual:changelog" {
+  export interface Release {
+    version: string;
+    titre: string;
+    items: { kind: "feat" | "fix"; text: string }[];
+  }
+  const releases: Release[];
+  export default releases;
+}

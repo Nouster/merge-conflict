@@ -126,3 +126,11 @@ GitHub Pages ne publie qu'un site par dépôt : la CI construit donc `main` et `
 5. sur `main` et `develop` : construit les deux branches et déploie le site complet sur GitHub Pages, seulement si tout est vert.
 
 Les pull requests passent par les quatre premières étapes, sans déploiement. En cas d'échec, le rapport Playwright (captures, traces) est téléchargeable depuis le run, dans les artefacts.
+
+## Patch notes
+
+Les nouveautés sont décrites dans [`CHANGELOG.md`](CHANGELOG.md), écrit pour les joueurs (pas la liste des commits), sans dates :
+
+- chaque PR qui change quelque chose pour le joueur ajoute une ligne `- feat: …` ou `- fix: …` dans la section `## À venir · …` ;
+- lors d'une PR `develop → main`, la section « À venir » devient la nouvelle version (`## v1.2.0 · Titre`), et une section « À venir » vide est recréée ;
+- `npm run validate` vérifie le format ; le jeu affiche ces versions dans sa page Patch notes, générée au build.
