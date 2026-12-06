@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: New app icon: the conflict markers with M on the HEAD side and C on the other side
+
 ## v1.3.0 · Player Profile
 
 - fix: Conflict markers no longer overlap the short HEAD/main labels shown right after a wrong word
