@@ -5,6 +5,8 @@ import { defineConfig, type Plugin } from "vite";
 import { parseFiche, sectionsOf } from "./scripts/lib/fiches.mjs";
 // @ts-expect-error : modules du build, en JavaScript
 import { renderMarkdown } from "./scripts/lib/markdown.mjs";
+// @ts-expect-error : modules du build, en JavaScript
+import { parseChangelog } from "./scripts/lib/changelog.mjs";
 
 /**
  * Module virtuel `virtual:fiches` : les fiches notions déjà converties en HTML au moment du build.
@@ -43,8 +45,25 @@ function fiches(): Plugin {
   };
 }
 
+/** Module virtuel `virtual:changelog` : les versions de CHANGELOG.md, prêtes à afficher. */
+function changelog(): Plugin {
+  const id = "virtual:changelog";
+  return {
+    name: "merge-conflict-changelog",
+    resolveId: (s) => (s === id ? "\0" + id : null),
+    load(s) {
+      if (s !== "\0" + id) return null;
+      const path = join(__dirname, "CHANGELOG.md");
+      this.addWatchFile(path);
+      const { releases, errors } = parseChangelog(readFileSync(path, "utf8"));
+      if (errors.length) this.error(`CHANGELOG.md : ${errors.join(" ; ")}`);
+      return `export default ${JSON.stringify(releases)};`;
+    },
+  };
+}
+
 // Chemins relatifs : le site fonctionne sous https://<compte>.github.io/merge-conflict/
 export default defineConfig({
   base: "./",
-  plugins: [fiches()],
+  plugins: [fiches(), changelog()],
 });
