@@ -7,6 +7,7 @@ import { GRIDS, THEMES } from "./config";
 import { fichesOf } from "./fiche";
 import { isNotionUnlocked, resetNotions } from "./notions";
 import { loadProgress, resetProgress } from "./storage";
+import { checksLabel } from "./checks";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
 
@@ -273,7 +274,7 @@ export function playerStats(): Stats {
   };
 }
 
-/** git shortlog --stats : chiffres clés et une case par niveau, plus verte avec les étoiles. */
+/** git shortlog --stats : chiffres clés et une case par niveau, plus verte avec les checks. */
 function statsCard() {
   const s = playerStats();
   const tile = (value: string, label: string, cls: string) => h("div", { class: `pf-tile ${cls}` }, h("strong", {}, value), h("span", {}, label));
@@ -285,7 +286,7 @@ function statsCard() {
       "div",
       { class: "pf-tiles" },
       tile(`${s.grids}/${s.gridsTotal}`, "grilles terminées", "t-grids"),
-      tile(`${s.stars}/${s.starsTotal}`, "étoiles", "t-stars"),
+      tile(`${s.stars}/${s.starsTotal}`, "checks", "t-stars"),
       tile(`${s.notions}/${s.notionsTotal}`, "notions débloquées", "t-notions"),
       tile(s.best.toLocaleString("fr-FR"), "meilleur score", "t-best"),
     ),
@@ -300,15 +301,15 @@ function statsCard() {
           ...b.levels.map((l) =>
             h("span", {
               class: `pf-sq s${l.stars}${l.done ? " done" : ""}`,
-              title: `Niveau ${l.level} · ${l.title} : ${l.done ? `${l.stars} étoile${l.stars > 1 ? "s" : ""}` : "pas encore joué"}`,
-              "aria-label": `${b.branch} niveau ${l.level} : ${l.done ? `${l.stars} étoile${l.stars > 1 ? "s" : ""}` : "pas encore joué"}`,
+              title: `Niveau ${l.level} · ${l.title} : ${l.done ? checksLabel(l.stars) : "pas encore joué"}`,
+              "aria-label": `${b.branch} niveau ${l.level} : ${l.done ? checksLabel(l.stars) : "pas encore joué"}`,
               role: "img",
             }),
           ),
         ),
       ),
     ),
-    h("p", { class: "muted small" }, "Une case par niveau, plus verte avec les étoiles, comme les contributions GitHub."),
+    h("p", { class: "muted small" }, "Une case par niveau, plus verte avec les checks, comme les contributions GitHub."),
   );
 }
 
@@ -344,7 +345,7 @@ function resetRow() {
   return h(
     "div",
     { class: "pf-set pf-danger" },
-    h("div", {}, "Réinitialiser la progression", h("small", {}, "Records, étoiles et notions. Ton profil et tes réglages restent.")),
+    h("div", {}, "Réinitialiser la progression", h("small", {}, "Records, checks et notions. Ton profil et tes réglages restent.")),
     h("div", { class: "pf-reset-btns" }, cancel, btn),
     out,
   );

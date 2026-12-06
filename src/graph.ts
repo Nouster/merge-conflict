@@ -6,6 +6,7 @@ import { fichesOf } from "./fiche";
 import { unlockedNotions } from "./notions";
 import type { Progress } from "./storage";
 import { reducedMotion } from "./fx";
+import { checkRow } from "./checks";
 
 const DRAWN_KEY = "merge-conflict:graph-drawn";
 
@@ -28,7 +29,6 @@ const hashOf = (s: string) => {
 };
 /** Ouverture animée (#147) : environ 1,2 s pour poser toutes les lignes, 1,5 s avec les dernières animations. */
 export const DRAW_MS = 1200;
-const starText = (n: number) => "★".repeat(n) + "☆".repeat(3 - n);
 
 /** Lignes du graph, de haut en bas. Exporté pour les tests unitaires de mise en page. */
 export interface Row {
@@ -125,7 +125,7 @@ export function gitGraph(
           h("span", { class: "gg-hash" }, p ? hashOf(g.id) : "·······"),
           head === g.id ? h("span", { class: "gg-pill gg-head", title: "Dernier niveau joué" }, "HEAD") : null,
           h("span", { class: "gg-msg" }, h("span", { class: "gg-prefix" }, `feat(${t.id}): `), `niveau ${g.level} · ${g.title}`),
-          p ? h("span", { class: "stars", "aria-label": `${p.stars} étoile${p.stars > 1 ? "s" : ""} sur 3` }, starText(p.stars)) : null,
+          p ? checkRow(p.stars) : null,
           isNext ? null : h("span", { class: "gg-rec" }, p ? `record ${p.best}` : "à jouer"),
           isNext ? h("span", { class: "gg-go" }, fresh ? "Commencer ici" : "À jouer") : null,
         ),

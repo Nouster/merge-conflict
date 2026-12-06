@@ -28,9 +28,9 @@ Le joueur tape librement : rien n'est vérifié à la frappe. Une erreur n'est c
 - Merge final : jamais révélé, le joueur le reconstitue avec les cases dorées. 300 + jusqu'à 700 de bonus selon la part de la grille encore vide. Mauvaise proposition : −100. La grille n'est terminée qu'une fois le merge final trouvé.
 - Jetons de debug ◆ : révéler une lettre (1), vérifier un mot sans compter d'erreur (1), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points.
 - Erreurs (mot validé faux) : niveau 1, combo remis à zéro ; niveau 2, −20 ; niveau 3, −30 par mot en conflit au merge.
-- Étoiles : ★ grille finie · ★ 2 erreurs au plus · ★ merge final trouvé avant la fin de la grille.
+- Checks (comme une CI) : ✓ grille finie · ✓ 2 erreurs au plus · ✓ merge final trouvé avant la fin de la grille.
 
-La progression (records, étoiles) reste dans le navigateur du joueur.
+La progression (records, checks) reste dans le navigateur du joueur.
 
 **Animations** (dans l'univers du dev, sans son) :
 - mot validé : chaque lettre est une étape d'une pipeline de CI qui passe au vert, badge `build | passing` ; chaque case reçoit l'icône merge de GitHub, qui reste dans son coin ;

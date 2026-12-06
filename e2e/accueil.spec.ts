@@ -34,7 +34,7 @@ test("niveaux finis, merge de la branche et prochain niveau à jouer", async ({ 
   await expect(page.locator(".gitgraph a.level.done")).toHaveCount(4);
   const poo1 = page.locator('.gitgraph a.level[href="#/poo/1"]');
   await expect(poo1).toContainText("record 1615");
-  await expect(poo1.locator(".stars")).toHaveText("★★★");
+  await expect(poo1.locator(".checks .mck.on")).toHaveCount(3); // #146 des checks à la place des étoiles
   const merge = page.locator(".gg-merge");
   await expect(merge).toHaveCount(1);
   await expect(merge).toContainText("feature/poo");

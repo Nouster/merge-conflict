@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Stars are now checks everywhere: on the home git graph, in the level details, in your profile and in the rules
 - feat: The end screen is now a CI run: your three checks are three jobs (grille-finie, max-2-erreurs, merge-anticipe) that pass or fail one by one, then your score counts up
 - feat: When the grid is complete and the final word found, a "Deployed to production" banner shows your final-word bonus before the end screen; found early, the deploy waits for the grid
 - feat: A wrong final word is rejected in the terminal (! [rejected], error: failed to push some refs) and the final-word card shakes
