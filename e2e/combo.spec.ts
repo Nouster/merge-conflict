@@ -163,3 +163,26 @@ test("la règle est expliquée sur l'accueil", async ({ page }) => {
   await page.goto("./#/");
   await expect(page.locator(".how")).toContainText("Tiens ×3 pendant 2 mots : +1 jeton de debug ◆");
 });
+
+// #138 La flamme grandit avec le palier et s'éteint en fumée
+test("la flamme du combo suit le palier, souffle en montant, fume quand la série est perdue", async ({ page }) => {
+  const words = ordered(g);
+  const stat = page.locator(".stat.combo");
+  await open(page, g);
+  await expect(stat).toHaveClass(/\bt0\b/);
+  const tiers = ["t0", "t1", "t2", "t3", "t4"];
+  for (let i = 0; i < 5; i++) {
+    await solveWord(page, g, words[i]);
+    await expect(stat).toHaveClass(new RegExp(`\\b${tiers[i]}\\b`));
+    if (i >= 1) await expect(stat).toHaveClass(/surge/);
+  }
+  const size = async () => (await stat.locator(".flame").boundingBox())!.height;
+  expect(await size()).toBeGreaterThan(24); // ×3 : grande flamme
+  await expect(stat.locator(".flame .sp")).toHaveCount(3);
+  await typeWord(page, g, words[5], "X".repeat(words[5].answer.length));
+  await page.keyboard.press("Enter");
+  await expect(stat).toHaveClass(/\bout\b/);
+  await expect(stat.locator(".flame .smoke").first()).toHaveCSS("animation-name", "fl-smoke");
+  await expect(stat).not.toHaveClass(/\bout\b/, { timeout: 4000 });
+  await expect(stat).toHaveClass(/\bt0\b/);
+});
