@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
-import { ICON_FILES, iconSvg, pngSize, splashSvg } from "./icon.mjs";
+import { ICON_FILES, SPLASH_SCREENS, iconSvg, pngSize, splashSvg } from "./icon.mjs";
 
 // #115 Icône de l'app
 const dir = join(import.meta.dirname, "..", "..", "public", "icons");
@@ -30,4 +30,11 @@ test("écran de lancement : fond du jeu, icône centrée", () => {
   const svg = splashSvg(1170, 2532);
   assert.match(svg, /viewBox="0 0 1170 2532"/);
   assert.match(svg, /fill="#0d1117"/);
+});
+
+// #116 Écrans de lancement iPhone
+test("un écran de lancement par taille d'iPhone, à la taille de l'écran", () => {
+  const splash = join(dir, "..", "splash");
+  assert.equal(new Set(SPLASH_SCREENS.map((s) => s.file)).size, SPLASH_SCREENS.length);
+  for (const s of SPLASH_SCREENS) assert.deepEqual(pngSize(readFileSync(join(splash, s.file))), { width: s.width * s.ratio, height: s.height * s.ratio }, s.file);
 });
