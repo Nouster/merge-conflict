@@ -78,8 +78,8 @@ export class FxLayer {
   }
 
   /** Un nombre qui s'envole d'un point vers un élément (le score). */
-  float(text: string, color: string, from: { x: number; y: number }, to: Element, delay = 0) {
-    const el = h("div", { class: "fx-float" }, text);
+  float(text: string | (Node | string)[], color: string, from: { x: number; y: number }, to: Element, delay = 0) {
+    const el = h("div", { class: "fx-float" }, ...(typeof text === "string" ? [text] : text));
     el.style.color = color;
     el.style.left = `${from.x}px`;
     el.style.top = `${from.y}px`;

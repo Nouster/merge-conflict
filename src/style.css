@@ -274,7 +274,7 @@ dialog.end .stars { font-size: 1.8rem; }
 .fx-chip .failc { background: #cf222e; }
 .fx-out { animation: fxout 0.3s both !important; }
 @keyframes fxout { to { opacity: 0; } }
-.fx-float { position: absolute; font: 800 22px var(--mono); white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, .7); }
+.fx-float { position: absolute; font: 800 24px var(--mono); z-index: 6; white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, .7); }
 .fx-marker { position: absolute; font: 700 12px var(--mono); padding: 2px 6px; border-radius: 4px; white-space: nowrap; animation: fxslide 0.3s ease-out both; }
 .fx-marker.ours { background: #2ea043; color: #fff; }
 .fx-marker.theirs { background: #cf222e; color: #fff; }
@@ -740,3 +740,4 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .combo-gauge.broken .cg-chain { animation: cg-shake .5s; }
 .combo-gauge.broken .cg-dot.on { border-color: var(--theirs); background: var(--theirs); box-shadow: 0 0 8px #f8514999; }
 @keyframes cg-shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+.fx-float .fx-mult { color: var(--gold); margin-left: .35em; font-size: .85em; }
