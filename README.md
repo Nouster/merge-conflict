@@ -37,6 +37,7 @@ La progression (records, étoiles) reste dans le navigateur du joueur.
 - lettres fausses (niveau 1) : la pipeline s'arrête en rouge sur la première lettre fausse, badge `build | failing` ;
 - mot faux (niveau 2) et conflits du `git merge` (niveau 3) : marqueurs `<<<<<<<` / `>>>>>>>` autour du mot ;
 - merge final : un terminal affiche la sortie du `git push` sur la branche de la grille, puis la pull request passe de *Open* à *Merged* (« Merge pull request » se presse tout seul) et le mot arrive comme un diff ; une mauvaise proposition est refusée dans le même terminal (`! [rejected]`, en rouge) et la carte tremble ;
+- fin de partie (grille complète et merge final trouvé) : un bandeau `✓ Deployed to production` avec le bonus du merge final ; trouvé tôt, le déploiement attend la fin de la grille ;
 - fin de grille : un terminal tape le `git merge`, puis les étoiles apparaissent une à une.
 
 Avec le réglage système « réduire les animations », seules les couleurs changent.

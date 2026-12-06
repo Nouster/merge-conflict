@@ -76,6 +76,9 @@ export class Game {
   private topRun = 0;
   private tokenEarned = false;
   private mysteryFound = false;
+  /** Bonus du merge final, rappelé sur le bandeau « Deployed to production » (#142). */
+  private mysteryBonus = 0;
+  private deployWait?: HTMLElement;
   private mysteryEarly = false;
   private finished = false;
 
@@ -1044,6 +1047,7 @@ export class Game {
       const bonus = SCORE.mysteryBase + Math.round(SCORE.mysteryEarlyMax * (open / total));
       const gridDone = this.words.every((w) => w.solved);
       this.score += bonus;
+      this.mysteryBonus = bonus;
       this.mysteryFound = true;
       this.mysteryEarly = !gridDone;
       unlockNotion(this.grid.theme, this.grid.mystery.answer);
@@ -1074,10 +1078,31 @@ export class Game {
     this.score = Math.max(0, this.score);
     this.refreshStats();
     const stars = 1 + (this.errors <= 2 ? 1 : 0) + (this.mysteryEarly ? 1 : 0);
+    // #142 La partie est vraiment finie (grille complète et merge final trouvé) : mise en production, puis l'écran de fin
+    this.fx.later(delay, () => this.deployBanner());
     setTimeout(
       () => this.onFinish({ score: this.score, stars, errors: this.errors, tokensLeft: this.tokens, mysteryEarly: this.mysteryEarly, bestStreak: this.bestStreak }),
-      delay,
+      delay + (reducedMotion() ? 900 : 1800),
     );
+  }
+
+  /** #142 Bandeau « Deployed to production » avec le bonus du merge final, dans la carte du merge final. */
+  private deployBanner() {
+    if (!this.root.isConnected) return;
+    const banner = h(
+      "div",
+      { class: "deploy", role: "status" },
+      h("span", { class: "dp-ic", "aria-hidden": "true" }, "✓"),
+      h("div", {}, h("strong", {}, "Deployed to production"), h("p", { class: "dp-sub" }, "main · grille complète et merge final trouvé : fin de partie")),
+      h("span", { class: "dp-pts" }, `+${this.mysteryBonus}`),
+    );
+    const anchor = this.deployWait ?? this.mysteryBox.querySelector(".pr-head.pr-late") ?? this.mysteryBox.querySelector(".push-term");
+    if (this.deployWait) this.deployWait.replaceWith(banner);
+    else if (anchor) anchor.after(banner);
+    else this.mysteryBox.append(banner);
+    this.deployWait = undefined;
+    this.say("Deployed to production : partie terminée.");
+    this.revealAboveKeyboard(banner);
   }
 
   // ───────────────────────────── affichage
@@ -1435,6 +1460,12 @@ export class Game {
       for (const c of this.cells.values()) c.el.classList.remove("gold-ready");
       this.mysteryShown = true;
       this.paintMystery();
+      // #142 Trouvé tôt : mergé, mais la mise en production attend la fin de la grille
+      if (early && !this.words.every((w) => w.solved)) {
+        this.deployWait = h("p", { class: "deploy-wait" }, h("strong", {}, "Merged."), " Déploiement en attente : termine la grille pour livrer en production");
+        pr.head.after(this.deployWait);
+        this.revealAboveKeyboard(this.deployWait);
+      }
       if (still) return;
       this.slots.forEach((sl, i) => {
         sl.style.animationDelay = `${i * 80}ms`;
@@ -1465,7 +1496,10 @@ export class Game {
     const kb = st.position === "fixed" && st.display !== "none" ? this.typing.getBoundingClientRect().top : window.innerHeight;
     const bottom = el.getBoundingClientRect().bottom;
     const limit = Math.min(kb, window.innerHeight) - 12;
-    if (bottom > limit) window.scrollBy({ top: bottom - limit, behavior: reducedMotion() ? "auto" : "smooth" });
+    const top = el.getBoundingClientRect().top;
+    const behavior = reducedMotion() ? "auto" : "smooth";
+    if (top < 0) window.scrollBy({ top: top - 12, behavior });
+    else if (bottom > limit) window.scrollBy({ top: Math.min(bottom - limit, top - 12), behavior });
   }
 
   /**

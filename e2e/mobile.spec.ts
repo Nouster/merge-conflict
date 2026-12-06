@@ -298,3 +298,17 @@ test("#143 téléphone : le push refusé reste visible au-dessus du clavier", as
     })
     .toBe(true);
 });
+
+test("#142 téléphone : le bandeau Deployed to production est visible avant l'écran de fin", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  await guessMystery(page, g.mystery.answer);
+  await expect(page.locator(".deploy-wait")).toBeVisible();
+  for (const w of ordered(g)) {
+    await selectWord(page, g, w);
+    for (const ch of w.answer) await page.locator(".typing .key", { hasText: new RegExp(`^${ch}$`) }).tap();
+    await page.locator(".key.enter").tap();
+  }
+  await expect(page.locator(".mystery .deploy")).toBeInViewport();
+  await expect(page.locator("dialog.end")).toBeVisible();
+});
