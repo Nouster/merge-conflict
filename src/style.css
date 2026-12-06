@@ -704,3 +704,9 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
 /* #108 : les marqueurs persistants arrivent quand les étiquettes HEAD/main temporaires (≈ 2 s) ont disparu */
 .cf-late { animation: cf-in .3s ease-out 2.1s both; }
 @keyframes cf-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ───────── Nouvelle version prête (#118) */
+.update-bar { position: fixed; z-index: 50; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(40rem, calc(100% - 1.5rem)); display: flex; gap: .6rem 1rem; align-items: center; flex-wrap: wrap; padding: .7rem .9rem; border-radius: 12px; background: #0c2033; border: 1px solid #1f6feb66; box-shadow: 0 8px 30px rgba(0, 0, 0, .5); font: .85rem/1.45 var(--mono); color: #c9d1d9; animation: update-in .25s ease-out both; }
+.update-bar span { flex: 1; min-width: 14rem; }
+.update-bar b { color: var(--info); }
+@keyframes update-in { from { opacity: 0; transform: translate(-50%, 12px); } }
