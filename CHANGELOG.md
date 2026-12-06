@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: A wrong word stays marked as a git conflict (<<<<<<< HEAD … >>>>>>> toi) until you fix it, then shows as resolved in the log
 - fix: The end-of-game screen shows each star with its condition, so you know exactly which one you missed
 - fix: Error messages no longer cover the debug token buttons; on mobile they float just above the keyboard
 

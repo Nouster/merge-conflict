@@ -199,3 +199,19 @@ test("#24 téléphone : le message est visible au-dessus du clavier et ne bloque
   expect(t.y + t.height).toBeLessThanOrEqual(k.y + 1);           // au-dessus du clavier
   expect(await toast.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe("none");
 });
+
+test("#95 téléphone : marqueurs complets lisibles, dans le plateau", async ({ page }) => {
+  const g = loadGrid("poo", 2);
+  await open(page, g);
+  const w = ordered(g)[0];
+  await selectWord(page, g, w);
+  for (const ch of w.answer.slice(0, -1) + (w.answer.endsWith("Z") ? "Y" : "Z")) await page.locator(".typing .key", { hasText: new RegExp(`^${ch}$`) }).tap();
+  await page.locator(".key.enter").tap();
+  await expect(page.locator(".cf-mark.ours")).toHaveText("<<<<<<< HEAD");
+  const wrap = (await page.locator(".board-wrap").boundingBox())!;
+  for (const m of await page.locator(".cf-mark").all()) {
+    const b = (await m.boundingBox())!;
+    expect(b.x + b.width).toBeLessThanOrEqual(wrap.x + wrap.width + 1);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
