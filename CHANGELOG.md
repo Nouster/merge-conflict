@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Player profile: pick a name (20 characters max) and an avatar, or keep the generated identicon and the default name "ghost"
 - feat: The final word is sent with a "git push" button to the grid's own branch, with a rejected or accepted push message
 - feat: A wrong word stays marked as a git conflict (<<<<<<< HEAD … >>>>>>> toi) until you fix it, then shows as resolved in the log
 - fix: The end-of-game screen shows each star with its condition, so you know exactly which one you missed
