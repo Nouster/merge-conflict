@@ -158,3 +158,14 @@ test("#58 grille validée : le clavier de la grille disparaît, la PR du merge f
   await guessMystery(page, g.mystery.answer);
   await expect(page.locator("dialog.end")).toBeVisible();
 });
+
+test("#80 accueil en git graph lisible sur téléphone", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  await page.goto("./#/");
+  await expect(page.locator(".gitgraph a.level").first()).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+  await expect(page.locator(".gitgraph a.level.next .gg-msg")).toHaveText("niveau 1 · Les fondations", { useInnerText: true }); // préfixe masqué
+  await page.locator(".gitgraph a.level.next").tap();
+  await expect(page.locator(".grid")).toBeVisible();
+});

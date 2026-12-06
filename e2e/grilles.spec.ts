@@ -28,13 +28,13 @@ for (const g of allGrids()) {
 }
 
 // Une branche encore fermée (s'il en reste) : son contenu peut être mergé, il reste invisible
-const closed = (JSON.parse(readFileSync("src/branches.json", "utf8")) as { id: string; short: string; available: boolean }[]).find((t) => !t.available);
+const closed = (JSON.parse(readFileSync("src/branches.json", "utf8")) as { id: string; short: string; name: string; available: boolean }[]).find((t) => !t.available);
 test("#31 une branche pas encore ouverte n'est ni jouable ni listée", async ({ page }) => {
   test.skip(!closed, "toutes les branches sont ouvertes");
   await page.goto(`./#/${closed!.id}/1`);
-  await expect(page.locator(".theme-grid")).toBeVisible(); // retour à l'accueil
+  await expect(page.locator(".gitgraph")).toBeVisible(); // retour à l'accueil
   await expect(page.locator(".grid")).toHaveCount(0);
-  await expect(page.locator(".theme.locked", { hasText: closed!.short })).toContainText("bientôt");
+  await expect(page.locator(".gg-branch.locked", { hasText: closed!.name })).toContainText("bientôt");
   await page.goto("./#/notions");
   await expect(page.locator(".notion-theme h2", { hasText: new RegExp(`^${closed!.short}\\b`) })).toHaveCount(0);
 });
