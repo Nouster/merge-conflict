@@ -319,6 +319,7 @@ dialog.end .stars { font-size: 1.8rem; }
 @keyframes starpop { from { opacity: 0; transform: scale(0) rotate(-90deg); } }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+html.reduce-motion * { animation: none !important; transition: none !important; }
 
 .facts { text-align: left; margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem 0.8rem; }
 .facts summary { cursor: pointer; font-weight: 600; }
@@ -662,3 +663,11 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
   .me-chip { position: static; float: right; margin: 0 0 .5rem .5rem; }
   .pf-k { min-width: 0; }
 }
+.pf-set { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-top: 1px solid var(--bg3); }
+.pf-sec + .pf-set { border-top: 0; }
+.pf-set small { display: block; color: var(--muted); font-size: .8rem; }
+.pf-switch { flex: none; width: 44px; height: 26px; border-radius: 999px; border: 0; background: var(--line); position: relative; cursor: pointer; transition: background .2s; }
+.pf-switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--text); transition: left .2s; }
+.pf-switch[aria-checked="true"] { background: #238636; }
+.pf-switch[aria-checked="true"]::after { left: 22px; }
+.pf-switch:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
