@@ -9,9 +9,10 @@ import { fichesOf, openFiche } from "./fiche";
 import { gitGraph, nextLevel, takeGraphDraw } from "./graph";
 import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes";
 import { isNotionUnlocked } from "./notions";
-import { getHead, loadProgress, saveResult, setHead } from "./storage";
+import { getHead, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profileChip, profilePage } from "./profile";
 import { applyPrefs } from "./settings";
+import { reducedMotion } from "./fx";
 import { ciRun } from "./endscreen";
 import { checkRow } from "./checks";
 import { startOffline } from "./offline";
@@ -98,6 +99,7 @@ function home() {
   const graph = gitGraph(progress, {
     head: getHead(),
     draw: takeGraphDraw(),
+    progressSince: takeHomeChanges(progress),
     onLevel: (theme, level, el, e) => {
       if (!wide() || el.classList.contains("sel")) return; // second clic : on joue
       e.preventDefault();
@@ -124,6 +126,14 @@ function home() {
     ),
     h("p", { class: "muted small" }, "Au clavier : Entrée pour faire le commit du mot (ou le merge au niveau 3), flèches pour se déplacer, Tab pour changer de mot, Espace pour changer de sens."),
   );
+
+  // #148 Le niveau qui vient de changer s'anime : on l'amène à l'écran s'il est plus bas (après le retour en haut de route())
+  const justRow = graph.querySelector<HTMLElement>(".gg-just");
+  if (justRow)
+    requestAnimationFrame(() => {
+      const r = justRow.getBoundingClientRect();
+      if (r.bottom > window.innerHeight || r.top < 0) justRow.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
+    });
 
   app.replaceChildren(
     h("main", { class: "home" }, hero, themes, rules),

@@ -20,6 +20,7 @@ export function checkRow(n: number, max = 3) {
     { class: "checks", role: "img", "aria-label": checksLabel(n, max) },
     ...Array.from({ length: max }, (_, i) => {
       const c = checkIcon("mck");
+      c.style.setProperty("--i", String(i));
       if (i < n) c.classList.add("on");
       return c;
     }),

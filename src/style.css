@@ -651,6 +651,29 @@ html.intro-on .gitgraph.gg-draw *, html.intro-on .gitgraph.gg-draw .gg-txt * { a
 @keyframes ggpop { from { transform: translate(-50%, -50%) scale(0); } to { transform: translate(-50%, -50%) scale(1); } }
 @keyframes ggslide { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 
+/* ───────── Accueil : le niveau qui vient de changer s'anime au retour d'une partie (#148).
+   --pd : départ (après le dessin d'ouverture s'il a lieu). La rangée s'éclaire, le commit pointillé se remplit,
+   les checks arrivent un à un, puis le hash et le record ; une branche terminée se merge dans main. */
+.gg-progress .gg-just > a.level { background: linear-gradient(90deg, #f0b42900, #f0b42914 30%, #f0b42900); animation: ggglow 2.6s ease-out both; animation-delay: calc(var(--pd) + 300ms); }
+@keyframes ggglow { from { background-color: #f0b42933; } to { background-color: transparent; } }
+.gg-progress .gg-just .gg-node.gg-n-done { animation: ggfill .6s ease-out both; animation-delay: calc(var(--pd) + 400ms); }
+@keyframes ggfill {
+  0% { background: var(--bg); border: 2px dashed var(--c); box-shadow: 0 0 0 0 var(--c); }
+  60% { box-shadow: 0 0 0 8px #f0b42944; }
+  100% { background: var(--c); border: 0 solid var(--c); box-shadow: 0 0 0 3px var(--bg); }
+}
+.gg-progress .gg-just .gg-txt { animation: none; }
+.gg-progress .gg-just .checks .mck.on .ck { animation: ggck .4s cubic-bezier(.3, 1.8, .5, 1) both; animation-delay: calc(var(--pd) + 1s + var(--i) * 250ms); }
+.gg-progress .gg-just .checks .mck.on .em { animation: ggck-em .01s both; animation-delay: calc(var(--pd) + 1s + var(--i) * 250ms); }
+@keyframes ggck { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+@keyframes ggck-em { from { opacity: 1; } to { opacity: 0; } }
+.gg-progress .gg-just .gg-hash, .gg-progress .gg-just .gg-rec { animation: ggfade .4s ease-out both; animation-delay: calc(var(--pd) + 1.8s); }
+.gg-progress .gg-seg.gg-jseg { animation: ggdrawdown .5s ease-out both; animation-delay: calc(var(--pd) + 200ms); }
+.gg-progress .gg-seg.gg-jmerge { animation: ggdrawdown .5s ease-out both; animation-delay: calc(var(--pd) + 2.1s); }
+.gg-progress .gg-just-merge > .gg-node, .gg-progress .gg-just-merge > .gg-txt { animation: ggfade .4s ease-out both; animation-delay: calc(var(--pd) + 2.6s); }
+.gg-toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 1rem); z-index: 30; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 2rem); margin: 0; font: .85rem var(--mono); color: #d2a8ff; background: #2a1a4a; border: 1px solid #8250df; border-radius: 10px; padding: .5rem .8rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); pointer-events: none; animation: ggtoast 3.6s ease-out both; animation-delay: calc(var(--pd, 0ms) + 2.9s); }
+@keyframes ggtoast { 0% { opacity: 0; transform: translate(-50%, 8px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
+
 /* ───────── Accueil : HEAD et panneau de détail (ordinateur) */
 .gg-pill.gg-head { background: var(--text); color: #0d1117; }
 .gg-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-items: start; }
