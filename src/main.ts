@@ -13,11 +13,13 @@ import { getHead, loadProgress, saveResult, setHead } from "./storage";
 import { branchName, identityNotice, profileChip, profilePage } from "./profile";
 import { applyPrefs } from "./settings";
 import { startOffline } from "./offline";
+import { installButton, startInstall } from "./install";
 import type { Grid, Result } from "./types";
 
 const app = document.getElementById("app")!;
 applyPrefs();
 startOffline();
+startInstall();
 let game: Game | null = null;
 
 function route() {
@@ -72,7 +74,7 @@ function home() {
       h("span", { class: "theirs" }, `>>>>>>> feature/${branchName()}`),
     ),
     h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict")),
-    h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount())), patchNotesButton()),
+    h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount())), patchNotesButton(), installButton()),
     patchNotesBanner(),
     identityNotice(),
     h("p", { class: "lead" }, "Des mots croisés pour développeurs. Chaque case où deux mots se croisent est un conflit à résoudre. Les cases dorées cachent le ", h("strong", {}, "merge final"), " : trouve-le avant d'avoir fini la grille."),

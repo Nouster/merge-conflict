@@ -710,3 +710,8 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .update-bar span { flex: 1; min-width: 14rem; }
 .update-bar b { color: var(--info); }
 @keyframes update-in { from { opacity: 0; transform: translate(-50%, 12px); } }
+
+/* ───────── Installer l'app, Android seulement (#119) */
+.install-btn { border-color: #2ea04399; background: #0f2a17; color: var(--ours); }
+.install-btn:hover { border-color: var(--ours); }
+.install-btn[hidden] { display: none; }
