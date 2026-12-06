@@ -270,3 +270,16 @@ test("#144 téléphone : l'icône merge tient dans le coin de la case", async ({
     expect(mb.y).toBeGreaterThanOrEqual(cb.y - 0.5);
   }
 });
+
+test("#141 téléphone : merge final trouvé tôt, le terminal et la PR mergée restent au-dessus du clavier", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  await guessMystery(page, g.mystery.answer);
+  const pr = page.locator(".mystery .pr-head");
+  await expect(pr.locator(".fx-pill")).toHaveText("Merged");
+  await expect(page.locator(".typing")).toBeVisible(); // la grille n'est pas finie : le clavier reste
+  await expect
+    .poll(async () => (await pr.boundingBox())!.y + (await pr.boundingBox())!.height <= (await page.locator(".typing").boundingBox())!.y + 1)
+    .toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+});

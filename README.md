@@ -36,7 +36,7 @@ La progression (records, étoiles) reste dans le navigateur du joueur.
 - mot validé : chaque lettre est une étape d'une pipeline de CI qui passe au vert, badge `build | passing` ; chaque case reçoit l'icône merge de GitHub, qui reste dans son coin ;
 - lettres fausses (niveau 1) : la pipeline s'arrête en rouge sur la première lettre fausse, badge `build | failing` ;
 - mot faux (niveau 2) et conflits du `git merge` (niveau 3) : marqueurs `<<<<<<<` / `>>>>>>>` autour du mot ;
-- merge final : une pull request passe de *Open* à *Merged*, le mot arrive comme un diff ;
+- merge final : un terminal affiche la sortie du `git push` sur la branche de la grille, puis la pull request passe de *Open* à *Merged* (« Merge pull request » se presse tout seul) et le mot arrive comme un diff ;
 - fin de grille : un terminal tape le `git merge`, puis les étoiles apparaissent une à une.
 
 Avec le réglage système « réduire les animations », seules les couleurs changent.
