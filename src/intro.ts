@@ -2,6 +2,7 @@
 // puis une pull request est validée. Environ 5,5 s, une fois par visite, toujours passable.
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
+import { branchName } from "./profile";
 
 const SEEN_KEY = "merge-conflict:intro-seen";
 
@@ -49,7 +50,7 @@ export function playIntro() {
     h("div", { class: "il" }, word("Merge", "merge")),
     h("div", { class: "il sep" }, "======="),
     h("div", { class: "il" }, word("Conflict", "conflict")),
-    h("div", { class: "il theirs" }, ">>>>>>> feature/toi"),
+    h("div", { class: "il theirs" }, `>>>>>>> feature/${branchName()}`),
   ];
   lines.forEach((l, i) => (l.style.animationDelay = `${i * 110}ms`));
   const cursor = h("div", { class: "icursor" });

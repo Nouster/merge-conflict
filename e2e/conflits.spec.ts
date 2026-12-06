@@ -18,7 +18,7 @@ for (const level of [1, 2]) {
     await commitWrong(page, g, w);
     await expect(page.locator(".cf-frame")).toHaveCount(1);
     await expect(page.locator(".cf-mark.ours")).toHaveText("<<<<<<< HEAD");
-    await expect(page.locator(".cf-mark.theirs")).toHaveText(">>>>>>> toi");
+    await expect(page.locator(".cf-mark.theirs")).toHaveText(">>>>>>> ghost");
     await expect(page.locator(".clue-list li.conflict .cf-pill")).toHaveText("CONFLICT");
     await expect(page.locator(".log .conflict-log").first()).toHaveText(`CONFLICT (content): Merge conflict in ${label(w)}`);
 
@@ -81,4 +81,15 @@ test("merge final et fin de partie : aucun marqueur ne reste", async ({ page }) 
   for (const w of rest) await solveWord(page, g, w);
   await expect(page.locator("dialog.end")).toBeVisible();
   await expect(page.locator(".cf-frame")).toHaveCount(0, { timeout: 3000 });
+});
+
+test("#108 niveau 2 : les marqueurs arrivent après les étiquettes HEAD/main temporaires", async ({ page }) => {
+  const g = loadGrid("poo", 2);
+  await open(page, g);
+  await commitWrong(page, g, ordered(g)[0]);
+  await expect(page.locator(".fx-marker.ours")).toBeVisible();
+  const opacity = () => page.locator(".cf-mark.ours").evaluate((el) => Number(getComputedStyle(el).opacity));
+  expect(await opacity()).toBeLessThan(0.5);
+  await expect(page.locator(".fx-marker")).toHaveCount(0, { timeout: 4000 });
+  await expect.poll(opacity, { timeout: 3000 }).toBe(1);
 });
