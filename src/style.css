@@ -741,3 +741,6 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .combo-gauge.broken .cg-dot.on { border-color: var(--theirs); background: var(--theirs); box-shadow: 0 0 8px #f8514999; }
 @keyframes cg-shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
 .fx-float .fx-mult { color: var(--gold); margin-left: .35em; font-size: .85em; }
+.streak-best { display: flex; align-items: center; justify-content: center; gap: .5rem; flex-wrap: wrap; margin: .2rem 0 .8rem; font: .9rem var(--mono); color: var(--muted); }
+.streak-best strong { color: var(--text); }
+.streak-best .cg-tier { font-size: .75rem; }

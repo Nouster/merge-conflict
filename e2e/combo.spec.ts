@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
+import { guessMystery, loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
 
 // #127 Jauge du combo : une chaîne de commits et des paliers git
 const g = loadGrid("poo", 2);
@@ -102,4 +102,25 @@ test("les points du mot s'envolent avec le multiplicateur, et le score finit sur
   await expect(fly).toBeVisible();
   await expect(fly.locator(".fx-mult")).toHaveText("×1.5");
   await expect(page.locator(".stat", { hasText: "score" }).locator("strong").first()).toHaveText(String(ptsA + ptsB), { timeout: 4000 });
+});
+
+// #131 Meilleure série sur l'écran de fin
+test("écran de fin : la plus longue série de la partie, avec son palier", async ({ page }) => {
+  const g1 = loadGrid("poo", 1);
+  const words = ordered(g1);
+  await open(page, g1);
+  await solveWord(page, g1, words[0]);
+  await solveWord(page, g1, words[1]);
+  await solveWord(page, g1, words[2]);
+  // une erreur casse la série de 3
+  await typeWord(page, g1, words[3], "X".repeat(words[3].answer.length));
+  await page.keyboard.press("Enter");
+  await guessMystery(page, g1.mystery.answer);
+  for (const w of words.slice(3)) await solveWord(page, g1, w);
+  const rest = words.length - 3;
+  const best = Math.max(3, rest);
+  const tiers: Record<number, string> = { 2: "fast-forward", 3: "--amend", 4: "--no-verify" };
+  const line = page.locator("dialog.end .streak-best");
+  await expect(line).toContainText(`Meilleure série : ${best} commits d'affilée`);
+  await expect(line.locator(".cg-tier")).toHaveText(best >= 5 ? "git push --force" : tiers[best]);
 });
