@@ -69,7 +69,14 @@ h2::before { content: "## "; color: var(--line); }
 .ltitle { display: flex; flex-direction: column; font-weight: 600; }
 .ltitle small { font-weight: 400; }
 .lscore { display: flex; flex-direction: column; align-items: flex-end; }
-.stars { color: var(--gold); letter-spacing: 0.1em; }
+/* #146 Petits checks (ex-étoiles) : ✓✓○ */
+.checks { display: inline-flex; gap: 3px; vertical-align: -2px; }
+.checks .mck { position: relative; display: inline-block; width: 14px; height: 14px; flex: none; }
+.checks .mck svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.checks .mck .ck { color: #3fb950; opacity: 0; }
+.checks .mck .em { color: #484f58; }
+.checks .mck.on .ck { opacity: 1; }
+.checks .mck.on .em { opacity: 0; }
 .how ul { padding-left: 1.2rem; margin: 0; }
 .how li { margin: 0.35rem 0; }
 .foot { text-align: center; padding: 2rem 1rem; font-size: 0.85rem; border-top: 1px solid var(--line); }
@@ -657,7 +664,7 @@ html.intro-on .gitgraph.gg-draw *, html.intro-on .gitgraph.gg-draw .gg-txt * { a
   .gg-detail h3 { margin: 0; font-size: 1.2rem; }
   .gg-detail p { margin: 0; }
   .gg-d-ref { font: .8rem var(--mono); color: var(--c, var(--muted)); }
-  .gg-detail .stars { font-size: 1.3rem; }
+  .gg-d-checks .checks .mck { width: 18px; height: 18px; }
   .gg-play { margin-top: .5rem; text-align: center; }
   .gitgraph a.level.sel { background: var(--bg2); box-shadow: inset 0 0 0 1px var(--line); }
 }
@@ -771,7 +778,7 @@ html.intro-on .gitgraph.gg-draw *, html.intro-on .gitgraph.gg-draw .gg-txt * { a
 .pf-tile { background: var(--bg); border: 1px solid var(--bg3); border-radius: 10px; padding: .6rem .7rem; min-width: 0; }
 .pf-tile strong { display: block; font: 800 1.3rem/1.2 var(--mono); white-space: nowrap; }
 .pf-tile span { font-size: .78rem; color: var(--muted); }
-.pf-tile.t-stars strong { color: var(--gold); }
+.pf-tile.t-stars strong { color: #3fb950; } /* #146 checks */
 .pf-tile.t-notions strong { color: #d2a8ff; }
 .pf-tile.t-best strong { color: var(--ours); }
 .pf-contrib { display: flex; flex-direction: column; gap: 4px; margin: .9rem 0 .4rem; font: .78rem var(--mono); color: var(--muted); }

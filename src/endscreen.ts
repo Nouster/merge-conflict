@@ -4,14 +4,8 @@
 import { COMBO_TIERS, SCORE, THEMES } from "./config";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
-import { octicon } from "./octicons";
+import { checkIcon, checksLabel } from "./checks";
 import type { Grid, Result } from "./types";
-
-/** Le check d'une condition : rond vert coché quand elle passe, rond vide sinon (Octicons). */
-export const checkIcon = (cls: string) =>
-  h("span", { class: cls, "aria-hidden": "true", html: octicon("check-circle-fill").replace("<svg ", '<svg class="ck" ') + octicon("circle").replace("<svg ", '<svg class="em" ') });
-
-export const checksLabel = (n: number) => `${n} check${n > 1 ? "s" : ""} sur 3`;
 
 /** Rythme du run : chaque job tourne JOB_MS avant de passer (ou d'échouer), le récapitulatif suit. */
 const START = 300;

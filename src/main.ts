@@ -13,6 +13,7 @@ import { getHead, loadProgress, saveResult, setHead } from "./storage";
 import { branchName, identityNotice, profileChip, profilePage } from "./profile";
 import { applyPrefs } from "./settings";
 import { ciRun } from "./endscreen";
+import { checkRow } from "./checks";
 import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
 import type { Grid, Result } from "./types";
@@ -40,11 +41,6 @@ function route() {
   }
   else home();
   window.scrollTo(0, 0);
-}
-
-function stars(n: number, max = 3) {
-  const label = `${n} étoile${n > 1 ? "s" : ""} sur ${max}`;
-  return h("span", { class: "stars", "aria-label": label }, "★".repeat(n) + "☆".repeat(max - n));
 }
 
 function home() {
@@ -93,7 +89,7 @@ function home() {
     detail.replaceChildren(
       h("p", { class: "gg-d-ref" }, `${t.branch} · ${t.name}`),
       h("h3", {}, `Niveau ${level} · ${g.title}`),
-      h("p", {}, stars(p?.stars ?? 0), " ", h("small", { class: "muted" }, p ? `record ${p.best} · ${p.plays} partie${p.plays > 1 ? "s" : ""}` : "pas encore joué")),
+      h("p", { class: "gg-d-checks" }, checkRow(p?.stars ?? 0), " ", h("small", { class: "muted" }, p ? `${p.stars}/3 checks · record ${p.best} · ${p.plays} partie${p.plays > 1 ? "s" : ""}` : "pas encore joué")),
       h("p", { class: "muted small" }, LEVELS.find((l) => l.level === level)?.summary ?? ""),
       h("p", { class: "muted small" }, `${unlocked}/${words.length} notions débloquées sur cette grille`),
       h("a", { class: "btn primary gg-play", href: `#/${theme}/${level}` }, p ? "Rejouer" : "git checkout → Jouer"),
@@ -124,7 +120,7 @@ function home() {
       h("li", {}, h("strong", {}, "Combo : "), "enchaîne les mots validés sans erreur, jusqu'à ×3 (git push --force). Tiens ×3 pendant 2 mots : +1 jeton de debug ◆."),
       h("li", {}, h("strong", {}, "Merge final : "), `à toi de le reconstituer avec les cases dorées : il n'est jamais révélé. ${SCORE.mysteryBase} points, plus jusqu'à ${SCORE.mysteryEarlyMax} de bonus si tu le trouves tôt. Une mauvaise proposition coûte ${SCORE.mysteryWrong}. La grille n'est terminée qu'une fois le merge final trouvé.`),
       h("li", {}, h("strong", {}, "Jetons de debug ◆ : "), `révéler une lettre (${TOKEN_COST.letter}), linter un mot, aux niveaux 2 et 3 (${TOKEN_COST.check}), révéler un mot (${TOKEN_COST.word}). Chaque jeton gardé vaut ${SCORE.tokenLeft} points à la fin.`),
-      h("li", {}, h("strong", {}, "Étoiles : "), "★ grille finie · ★ 2 erreurs au plus (au niveau 1, chaque commit d'un mot faux compte) · ★ merge final trouvé avant d'avoir validé tous les mots."),
+      h("li", { class: "rules-checks" }, h("strong", {}, "Checks : "), checkRow(3), " grille finie · 2 erreurs au plus (au niveau 1, chaque commit d'un mot faux compte) · merge final trouvé avant d'avoir validé tous les mots."),
     ),
     h("p", { class: "muted small" }, "Au clavier : Entrée pour faire le commit du mot (ou le merge au niveau 3), flèches pour se déplacer, Tab pour changer de mot, Espace pour changer de sens."),
   );
