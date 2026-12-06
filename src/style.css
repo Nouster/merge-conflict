@@ -627,3 +627,38 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
 /* Merge final envoyé par « git push » (#97) */
 .toast .push-out { display: block; margin-top: .2rem; font: .72rem var(--mono); color: var(--muted, #8b949e); overflow-wrap: anywhere; }
 .toast .ok { color: #3fb950; }
+
+/* ───────── Profil du joueur (#99) */
+.hero { position: relative; }
+.me-chip { position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; gap: .5rem; padding: 3px 12px 3px 3px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); text-decoration: none; font: 600 .85rem var(--mono); max-width: 60vw; }
+.me-chip:hover, .me-chip:focus-visible { border-color: var(--info); }
+.me-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.avatar { --s: 28px; width: var(--s); height: var(--s); flex: none; border-radius: 50%; overflow: hidden; display: inline-grid; place-items: center; background: var(--bg2); border: 1px solid var(--line); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar .identicon { width: 76%; height: 76%; }
+.identity { display: flex; gap: .8rem 1rem; align-items: center; flex-wrap: wrap; margin: 1rem 0 0; padding: .7rem .9rem; border-radius: var(--radius); background: #1c1a10; border: 1px solid #9e6a0366; font: .82rem/1.5 var(--mono); color: #e3b341; }
+.identity p { margin: 0; flex: 1; min-width: 14rem; }
+.identity strong { color: var(--gold); }
+.profile .pf-top { display: flex; align-items: baseline; gap: 1rem; margin: 0 0 1rem; }
+.pf-file { font: 800 1.15rem var(--mono); }
+.pf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.pf-col { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.pf-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; min-width: 0; }
+.pf-sec { font: 700 .85rem var(--mono); color: #d2a8ff; margin: 0 0 .7rem; }
+.pf-user-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.pf-fields { display: flex; flex-direction: column; gap: .6rem; min-width: 0; flex: 1 1 16rem; }
+.profile [hidden] { display: none !important; }
+.pf-fields p { margin: 0; }
+.pf-kv { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; font: .85rem var(--mono); }
+.pf-k { color: #79c0ff; min-width: 4.5rem; }
+.pf-input { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--text); font: 600 .95rem var(--mono); padding: .45rem .6rem; width: 15rem; max-width: 100%; }
+.pf-input:focus { outline: none; border-color: var(--info); box-shadow: 0 0 0 3px #1f6feb33; }
+.pf-count { font: .78rem var(--mono); color: var(--muted); }
+.pf-count.max { color: var(--gold); }
+.pf-err { color: #ff7b72; font-size: .85rem; }
+.pf-err:empty { display: none; }
+@media (max-width: 800px) { .pf-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .me-chip { position: static; float: right; margin: 0 0 .5rem .5rem; }
+  .pf-k { min-width: 0; }
+}
