@@ -288,6 +288,14 @@ dialog.end .stars { font-size: 1.8rem; }
 @keyframes fxrot { to { transform: rotate(360deg); } }
 .fx-tick { position: absolute; top: 3%; right: 7%; font: 900 max(9px, calc(100cqi / var(--cols) * 0.26)) / 1 var(--sans); color: #1a7f37; animation: fxpop 0.3s cubic-bezier(.3, 1.8, .5, 1) both; }
 .fx-tick.ko { color: #cf222e; }
+/* #144 Case d'un mot validé : icône git-merge d'Octicons, violet « merged » de GitHub, dans le coin (en haut à droite, libre) */
+.cell .mi { position: absolute; top: 5%; right: 5%; width: 32%; height: 32%; color: #8957e5; line-height: 0; pointer-events: none; }
+.cell .mi svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cell .mi.born { animation: mi-born .3s cubic-bezier(.3, 1.8, .5, 1) both, mi-corner .5s cubic-bezier(.4, 0, .2, 1) both; animation-delay: var(--dl), calc(var(--dl) + 450ms); }
+.cell .letter.mi-hide { animation: mi-letter .95s both; animation-delay: var(--dl); }
+@keyframes mi-born { from { opacity: 0; transform: scale(.3); } }
+@keyframes mi-corner { from { top: 17%; right: 17%; width: 66%; height: 66%; } }
+@keyframes mi-letter { 10%, 70% { opacity: 0; } }
 @keyframes fxpop { from { opacity: 0; transform: scale(0); } }
 .fx-chip { position: absolute; display: flex; white-space: nowrap; font: 600 12px/1 var(--mono); border-radius: 4px; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); animation: fxpop 0.3s cubic-bezier(.3, 1.8, .5, 1) both; }
 .fx-chip.pop { animation: fxbadge 0.4s cubic-bezier(.3, 1.8, .5, 1) both; }

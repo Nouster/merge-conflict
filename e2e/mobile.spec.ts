@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { guessMystery, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
+import { cell, guessMystery, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
 
 // Sur téléphone : on joue uniquement avec le clavier à l'écran.
 test("niveau 2 jouable au clavier à l'écran, jusqu'à la fin", async ({ page }) => {
@@ -250,4 +250,23 @@ test("#149 pas de défilement horizontal sur les téléphones de 360 et 320 px",
   await page.goto("./#/");
   const msg = page.locator(".gitgraph a.level .gg-msg").first();
   expect(await msg.evaluate((el) => getComputedStyle(el).textOverflow)).toBe("ellipsis");
+});
+
+test("#144 téléphone : l'icône merge tient dans le coin de la case", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  const w = ordered(g)[0];
+  await selectWord(page, g, w);
+  for (const ch of w.answer) await page.locator(".typing .key", { hasText: new RegExp(`^${ch}$`) }).tap();
+  await page.locator(".key.enter").tap();
+  await expect(page.locator(".cell .mi")).toHaveCount(w.answer.length);
+  await expect(page.locator(".cell .mi.born")).toHaveCount(0);
+  for (const i of [0, w.answer.length - 1]) {
+    const c = w.dir === "across" ? cell(page, w.row, w.col + i) : cell(page, w.row + i, w.col);
+    const cb = (await c.boundingBox())!;
+    const mb = (await c.locator(".mi").boundingBox())!;
+    expect(mb.width).toBeGreaterThanOrEqual(8); // lisible
+    expect(mb.x + mb.width).toBeLessThanOrEqual(cb.x + cb.width + 0.5); // dans la case
+    expect(mb.y).toBeGreaterThanOrEqual(cb.y - 0.5);
+  }
 });

@@ -33,7 +33,7 @@ Le joueur tape librement : rien n'est vérifié à la frappe. Une erreur n'est c
 La progression (records, étoiles) reste dans le navigateur du joueur.
 
 **Animations** (dans l'univers du dev, sans son) :
-- mot validé : chaque lettre est une étape d'une pipeline de CI qui passe au vert, badge `build | passing` ;
+- mot validé : chaque lettre est une étape d'une pipeline de CI qui passe au vert, badge `build | passing` ; chaque case reçoit l'icône merge de GitHub, qui reste dans son coin ;
 - lettres fausses (niveau 1) : la pipeline s'arrête en rouge sur la première lettre fausse, badge `build | failing` ;
 - mot faux (niveau 2) et conflits du `git merge` (niveau 3) : marqueurs `<<<<<<<` / `>>>>>>>` autour du mot ;
 - merge final : une pull request passe de *Open* à *Merged*, le mot arrive comme un diff ;
