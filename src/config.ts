@@ -27,6 +27,11 @@ export const SCORE = {
   tokenLeft: 100,
 };
 
+/** Paliers du combo (#127) : de plus en plus osé, du multiplicateur ×1.5 à ×3. */
+export const COMBO_TIERS: Record<number, string> = { 1.5: "fast-forward", 2: "--amend", 2.5: "--no-verify", 3: "git push --force" };
+/** Longueur de la jauge : la série qui mène au palier maximal. */
+export const COMBO_MAX_STREAK = SCORE.combo.length - 1;
+
 export const TOKEN_COST = { letter: 1, check: 1, word: 2 };
 
 const modules = import.meta.glob<Grid>("./grids/*.json", { eager: true, import: "default" });

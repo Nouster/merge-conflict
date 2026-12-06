@@ -1,4 +1,4 @@
-import { SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
+import { COMBO_MAX_STREAK, COMBO_TIERS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { sound } from "./audio";
 import { unlockNotion } from "./notions";
@@ -70,6 +70,8 @@ export class Game {
   private root: HTMLElement;
   private stats!: { score: HTMLElement; combo: HTMLElement; tokens: HTMLElement; errors: HTMLElement };
   private clueBar!: HTMLElement;
+  /** Jauge du combo (#127) : une chaîne de commits sous la définition. */
+  private gauge!: { root: HTMLElement; dots: HTMLElement[]; tier: HTMLElement; msg: HTMLElement };
   private slots: HTMLElement[] = [];
   private mysteryBox!: HTMLElement;
   private logList!: HTMLElement;
@@ -282,7 +284,7 @@ export class Game {
       "div",
       { class: "cluebar" },
       h("button", { class: "icon", "aria-label": "Définition précédente", onclick: () => this.nextWord(-1) }, "‹"),
-      this.clueBar,
+      h("div", { class: "clue-main" }, this.clueBar, this.buildGauge()),
       h("button", { class: "icon", "aria-label": "Définition suivante", onclick: () => this.nextWord(1) }, "›"),
     );
 
@@ -1100,6 +1102,44 @@ export class Game {
     }, delay);
   }
 
+  // ───────────────────────────── jauge du combo (#127)
+
+  private buildGauge() {
+    const dots = Array.from({ length: COMBO_MAX_STREAK }, () => h("span", { class: "cg-dot" }));
+    const tier = h("span", { class: "cg-tier" });
+    const msg = h("span", { class: "cg-msg", "aria-live": "polite" });
+    const root = h("div", { class: "combo-gauge", role: "img" }, h("span", { class: "cg-chain", "aria-hidden": "true" }, ...dots), tier, msg);
+    this.gauge = { root, dots, tier, msg };
+    this.paintGauge();
+    return root;
+  }
+
+  private paintGauge() {
+    const n = Math.min(this.streak, COMBO_MAX_STREAK);
+    const mult = (s: number) => SCORE.combo[Math.min(s, SCORE.combo.length - 1)];
+    this.gauge.dots.forEach((d, i) => {
+      const on = i < n;
+      d.classList.toggle("on", on);
+      d.classList.toggle("gold", on && mult(i + 1) > 1 && mult(i + 1) < 3);
+      d.classList.toggle("max", on && mult(i + 1) >= 3);
+    });
+    const name = COMBO_TIERS[this.multiplier()] ?? "";
+    this.gauge.tier.textContent = name;
+    this.gauge.root.classList.toggle("max", this.multiplier() >= 3);
+    this.gauge.root.setAttribute("aria-label", `Série : ${this.streak} mot${this.streak > 1 ? "s" : ""} d'affilée, combo ×${this.multiplier()}${name ? `, palier ${name}` : ""}`);
+  }
+
+  /** Message court à côté de la jauge, qui disparaît tout seul. */
+  private flashGauge(text: string, kind: "up" | "ko" | "tok") {
+    const m = this.gauge.msg;
+    m.textContent = text;
+    m.className = "cg-msg";
+    void m.offsetWidth;
+    m.classList.add("show", kind);
+    window.clearTimeout(Number(m.dataset.t));
+    m.dataset.t = String(window.setTimeout(() => m.classList.remove("show"), 2200));
+  }
+
   /** Combo : il grossit quand il monte (avec une flamme dès ×1.5), il se fissure quand on le perd. */
   private comboFx(delay: number) {
     const prev = this.prevStreak;
@@ -1109,6 +1149,7 @@ export class Game {
     const apply = () => {
       val.textContent = `×${this.multiplier()}`;
       stat.classList.toggle("hot", this.multiplier() > 1);
+      this.paintGauge();
     };
     const replay = (cls: string) => {
       val.classList.remove("pop", "crack");
@@ -1134,6 +1175,11 @@ export class Game {
       window.setTimeout(() => {
         apply();
         replay("pop");
+        // Le nom du palier est déjà dans la pastille : elle s'anime, le message dit juste le combo
+        this.gauge.tier.classList.remove("pop");
+        void this.gauge.tier.offsetWidth;
+        this.gauge.tier.classList.add("pop");
+        this.flashGauge(`combo ×${this.multiplier()}`, "up");
       }, reducedMotion() ? 0 : delay);
     } else apply();
   }

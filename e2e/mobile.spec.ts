@@ -224,3 +224,13 @@ test("#99 téléphone : pastille de profil et page de profil sans débordement",
   await expect(page.getByLabel("name =")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test("#127 téléphone : la jauge du combo tient sous la définition, sans débordement", async ({ page }) => {
+  const g = loadGrid("poo", 2);
+  await open(page, g);
+  const gauge = page.locator(".typing .combo-gauge");
+  await expect(gauge).toBeVisible();
+  const box = (await gauge.boundingBox())!;
+  expect(box.x + box.width).toBeLessThanOrEqual((page.viewportSize()?.width ?? 0) + 1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
