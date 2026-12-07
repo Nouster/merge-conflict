@@ -10,6 +10,7 @@ import { loadProgress, resetProgress } from "./storage";
 import { checksLabel } from "./checks";
 import { careerCard, rankPill } from "./grades";
 import { askNotificationPermission, resetHotfix } from "./hotfix";
+import { resetWordHistory } from "./wordhistory";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
 
@@ -360,6 +361,7 @@ function resetRow() {
     resetProgress();
     resetNotions();
     resetHotfix();
+    resetWordHistory();
     armed = false;
     paint();
     document.querySelector(".pf-stats")?.replaceWith(statsCard());

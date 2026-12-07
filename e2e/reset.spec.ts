@@ -38,6 +38,8 @@ test("après confirmation : plus de stats, de progression ni de notions ; profil
   await expect(page.locator(".pf-tile.t-notions strong")).toHaveText(`0/${ficheCount()}`);
   await expect(page.locator(".pf-tile.t-best strong")).toHaveText("0");
   await expect(page.locator(".pf-sq.done")).toHaveCount(0);
+  // #176 l'historique par mot (repris des notions débloquées) est vidé aussi
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:word-history:v1")!))).toEqual({});
 
   // gardé : pseudo et réglages
   await expect(page.getByLabel("name =")).toHaveValue("Nouster");
