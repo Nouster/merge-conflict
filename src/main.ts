@@ -1,5 +1,5 @@
 import "./style.css";
-import { GRIDS, LEVELS, SCORE, THEMES, TOKEN_COST, gridFor } from "./config";
+import { GRIDS, LEVELS, THEMES, gridFor } from "./config";
 import { h } from "./dom";
 import { COMMIT, IS_DEVELOP } from "./env";
 import { playIntro, shouldPlayIntro } from "./intro";
@@ -19,6 +19,10 @@ import { ciRun } from "./endscreen";
 import { checkRow } from "./checks";
 import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
+import { helpButton } from "./help";
+import { closeBubble, gameTips } from "./tips";
+import { needsInit, loadOnboarding } from "./onboarding";
+import { playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
 import { HotfixRun, graphIncidents, hotfixHome, markShown, openHotfix, syncHotfix } from "./hotfix";
 import type { Grid, Result } from "./types";
 
@@ -41,6 +45,8 @@ function route() {
   }
   hotfix?.destroy();
   hotfix = null;
+  closeBubble(); // #174 une bulle appartient à son écran
+  document.querySelector(".ib-overlay")?.remove();
   game?.destroy();
   game = null;
   window.clearInterval(homeWatch);
@@ -48,6 +54,7 @@ function route() {
   const m = location.hash.match(/^#\/([a-z]+)\/(\d)$/);
   const grid = m ? gridFor(m[1], Number(m[2])) : undefined;
   if (hf) playHotfix(Number(hf[1]));
+  else if (location.hash === "#/init") init();
   else if (grid) play(grid);
   else if (location.hash === "#/notions") notions();
   else if (location.hash === "#/profil") {
@@ -75,7 +82,27 @@ function playHotfix(n: number) {
   }
 }
 
+/** #174 git init : le tutoriel (premier lancement, ou git init --replay). */
+function init() {
+  document.title = `${IS_DEVELOP ? "[develop] " : ""}git init · Merge Conflict`;
+  game = playInit(app);
+}
+
 function home() {
+  // #174 Premier lancement : git init, après l'intro si elle se joue
+  if (needsInit()) {
+    if (!shouldPlayIntro()) {
+      history.replaceState(null, "", "#/init");
+      return init();
+    }
+    const html = document.documentElement;
+    const mo = new MutationObserver(() => {
+      if (html.classList.contains("intro-on") || shouldPlayIntro()) return;
+      mo.disconnect();
+      if (location.hash === "#/" || location.hash === "") location.hash = "#/init";
+    });
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+  }
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Merge Conflict · mots croisés pour devs`;
   const progress = loadProgress();
   // #173 Incidents de prod : ceux qui viennent de tomber, et une vérification régulière tant que l'accueil est ouvert
@@ -98,7 +125,7 @@ function home() {
       "\n",
       h("span", { class: "theirs" }, `>>>>>>> feature/${branchName()}`),
     ),
-    h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict")),
+    h("div", { class: "hero-title" }, h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict")), helpButton()),
     h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount())), patchNotesButton(), installButton()),
     patchNotesBanner(),
     identityNotice(),
@@ -137,6 +164,7 @@ function home() {
   };
   const graph = gitGraph(progress, {
     head: getHead(),
+    initDone: loadOnboarding().init === "done",
     incidents: graphIncidents(hfState),
     onIncident: (n, el) => {
       if (!wide()) return hf.reopen(n); // téléphone : l'alerte revient, sans lancer le hotfix
@@ -165,23 +193,6 @@ function home() {
   const start = nextLevel(progress) ?? { theme: THEMES[0].id, level: 1 };
   select(start.theme, start.level);
 
-  const rules = h(
-    "section",
-    { class: "how" },
-    h("h2", {}, "Comment marquer des points"),
-    h(
-      "ul",
-      {},
-      h("li", {}, h("strong", {}, "Mots : "), `${SCORE.wordBase} points + ${SCORE.perLetter} par lettre.`),
-      h("li", {}, h("strong", {}, "Commit : "), "tape tes lettres librement, puis fais un « commit » du mot (bouton ou Entrée) : c'est là qu'il est vérifié. Une faute de frappe corrigée avant le commit ne compte pas. Au niveau 3, pas de commit : remplis toute la grille, puis un seul « git merge » vérifie tout d'un coup."),
-      h("li", {}, h("strong", {}, "Combo : "), "enchaîne les mots validés sans erreur, jusqu'à ×3 (git push --force). Tiens ×3 pendant 2 mots : +1 jeton de debug ◆."),
-      h("li", {}, h("strong", {}, "Merge final : "), `à toi de le reconstituer avec les cases dorées : il n'est jamais révélé. ${SCORE.mysteryBase} points, plus jusqu'à ${SCORE.mysteryEarlyMax} de bonus si tu le trouves tôt. Une mauvaise proposition coûte ${SCORE.mysteryWrong}. La grille n'est terminée qu'une fois le merge final trouvé.`),
-      h("li", {}, h("strong", {}, "Jetons de debug ◆ : "), `révéler une lettre (${TOKEN_COST.letter}), linter un mot, aux niveaux 2 et 3 (${TOKEN_COST.check}), révéler un mot (${TOKEN_COST.word}). Chaque jeton gardé vaut ${SCORE.tokenLeft} points à la fin.`),
-      h("li", { class: "rules-checks" }, h("strong", {}, "Checks : "), checkRow(3), " grille finie · 2 erreurs au plus (au niveau 1, chaque commit d'un mot faux compte) · merge final trouvé avant d'avoir validé tous les mots."),
-    ),
-    h("p", { class: "muted small" }, "Au clavier : Entrée pour faire le commit du mot (ou le merge au niveau 3), flèches pour se déplacer, Tab pour changer de mot, Espace pour changer de sens."),
-  );
-
   // #148 Le niveau qui vient de changer s'anime : on l'amène à l'écran s'il est plus bas (après le retour en haut de route())
   const justRow = graph.querySelector<HTMLElement>(".gg-just");
   if (justRow)
@@ -191,9 +202,14 @@ function home() {
     });
 
   app.replaceChildren(
-    h("main", { class: "home" }, hero, themes, rules),
+    h("main", { class: "home" }, hero, themes),
     h("footer", { class: "foot muted" }, `${GRIDS.length} grilles`),
   );
+  // #174 Juste après git init : la dernière bulle désigne le commit initial sur main
+  if (takeInitHomeTip()) {
+    const row = graph.querySelector<HTMLElement>(".gg-init");
+    if (row) showHomeTip(row, () => (location.hash = `#/${start.theme}/${start.level}`));
+  }
 }
 
 /** « 12 / 34 » : notions débloquées sur l'ensemble des thèmes disponibles. */
@@ -211,7 +227,7 @@ function notions() {
 function play(grid: Grid) {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Merge Conflict`;
   setHead(grid.id);
-  game = new Game(grid, (r) => end(grid, r));
+  game = new Game(grid, (r) => end(grid, r), undefined, { topExtra: [helpButton()], onEvent: gameTips(() => game) });
   game.mount(app);
 }
 

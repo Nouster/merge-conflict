@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: First launch opens a short guided game, git init, that teaches typing, combos, tokens and the final merge in 8 hints; later, hint bubbles explain each new rule the first time you meet it, and a git help button replaces the rules block of the home page
 - feat: Hotfix mode: from the Junior grade, a prod incident drops twice a day at unpredictable times; fix 6 words you already know before the clock runs out (+10 s per word, −5 s per error) to ship a patch tag and an SLA grade
 - feat: Career grades, from Intern to Architect: every notion you unlock, on any branch, brings you closer to the next grade, with a promotion card when you reach it; your grade shows next to your name, and your profile shows the full ladder
 - feat: The Notions page shows one branch and one level at a time: pick the branch with git checkout, switch levels with tabs, each with its progress bar; new notions keep a green dot until you read them

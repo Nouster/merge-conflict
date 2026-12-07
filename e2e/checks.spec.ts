@@ -31,9 +31,11 @@ test("accueil : petits checks sur le git graph, détail du niveau et règles", a
   await page.locator('.gitgraph a.level[href="#/poo/2"]').click();
   await expect(page.locator(".gg-detail")).toContainText("2/3 checks · record 980 · 1 partie");
   await expect(page.locator(".gg-detail .checks .mck.on")).toHaveCount(2);
-  // règles
-  await expect(page.locator(".how .rules-checks")).toContainText("Checks : grille finie · 2 erreurs au plus");
-  await expect(page.locator(".how .rules-checks")).toContainText("merge final trouvé avant d'avoir validé tous les mots");
+  // règles (#174 dans git help)
+  await page.getByRole("button", { name: "git help : règles du jeu" }).click();
+  await page.locator('.gh-cmd[data-help="checks"]').click();
+  await expect(page.locator("#gh-checks")).toContainText("grille-finie, max-2-erreurs et merge-anticipe (merge final trouvé avant d'avoir validé tous les mots)");
+  await page.getByRole("button", { name: "Fermer git help" }).click();
   await noStar(page, "accueil");
 });
 

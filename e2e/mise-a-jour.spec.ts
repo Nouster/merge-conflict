@@ -35,7 +35,11 @@ test.afterEach(() => {
 });
 
 test("nouvelle version : bandeau hors partie, git pull recharge sur la nouvelle version", async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  await page.addInitScript(() => {
+    sessionStorage.setItem("merge-conflict:intro-seen", "1");
+    // Serveur sur un port à part : le tutoriel git init (#174) est marqué comme fait ici
+    localStorage.setItem("merge-conflict:onboarding:v1", JSON.stringify({ init: "done", hintsOff: true, tips: [], met: [], read: [] }));
+  });
   await page.goto(base);
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await expect(page.locator(".update-bar")).toHaveCount(0); // première visite : pas de bandeau

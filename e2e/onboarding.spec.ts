@@ -1,0 +1,178 @@
+import { expect, test, type Page } from "@playwright/test";
+import { loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
+
+// #174 Prise en main : tutoriel git init, bulles « hint: » en partie et git help
+test.use({ storageState: { cookies: [], origins: [] } });
+
+const KEY = "merge-conflict:onboarding:v1";
+const noIntro = (page: Page) =>
+  page.addInitScript(() => {
+    sessionStorage.setItem("merge-conflict:intro-seen", "1");
+    localStorage.setItem("merge-conflict:sound:v1", JSON.stringify({ ambiance: false, effets: false, asked: true }));
+  });
+const seedOnce = (page: Page, items: Record<string, unknown>) =>
+  page.addInitScript((it) => {
+    if (sessionStorage.getItem("seeded")) return;
+    sessionStorage.setItem("seeded", "1");
+    for (const [k, v] of Object.entries(it)) localStorage.setItem(k, JSON.stringify(v));
+  }, items);
+const bubble = (page: Page) => page.locator(".tip-bubble");
+const ok = (page: Page) => bubble(page).locator(".tp-ok").click();
+const commit = async (page: Page, text: string) => {
+  await page.keyboard.type(text);
+  await page.keyboard.press("Enter");
+};
+
+test("premier lancement : git init s'ouvre, Passer revient à l'accueil pour de bon", async ({ page }) => {
+  await noIntro(page);
+  await page.goto("./#/");
+  await expect(page).toHaveURL(/#\/init$/);
+  await expect(page.locator(".topbar")).toContainText("main · git init");
+  await expect(bubble(page)).toContainText("hint: Tape le mot au clavier, puis commit pour le valider. Rien n'est vérifié avant.");
+  await expect(bubble(page)).toContainText("1/8");
+  await expect(page.locator(".tip-ring")).toBeVisible();
+  await page.getByRole("button", { name: "Passer" }).click();
+  await expect(page).toHaveURL(/#\/$/);
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  await expect(bubble(page)).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  await expect(page).toHaveURL(/#\/$/);
+  expect((await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), KEY)).init).toBe("skipped");
+});
+
+test("un joueur qui a déjà de la progression n'est pas forcé à faire git init", async ({ page }) => {
+  await noIntro(page);
+  await seedOnce(page, { "merge-conflict:progress:v1": { "poo-1": { best: 500, stars: 2, plays: 1 } } });
+  await page.goto("./#/");
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(/#\/$/);
+});
+
+test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur main", async ({ page }) => {
+  await noIntro(page);
+  await page.goto("./#/init");
+  await expect(bubble(page)).toContainText("1/8");
+  await ok(page);
+  await commit(page, "COMMIT");
+  await expect(bubble(page)).toContainText("Les mots se croisent : le T de COMMIT est déjà en place dans GIT.");
+  await expect(bubble(page)).toContainText("2/8");
+  await ok(page);
+  await commit(page, "GIT");
+  await expect(bubble(page)).toContainText("fast-forward ×1.5");
+  await expect(bubble(page)).toContainText("3/8");
+  await ok(page);
+  await expect(bubble(page)).toContainText("Niveau 1 : les lettres fausses passent en rouge.");
+  await expect(bubble(page)).toContainText("4/8");
+  await ok(page);
+  await commit(page, "BRANCH");
+  await expect(bubble(page)).toContainText("Touche lettre : 1 jeton ◆ par lettre. ×3 sur 2 mots : +1 jeton.");
+  await expect(bubble(page)).toContainText("5/8");
+  await bubble(page).getByRole("button", { name: "Révéler une lettre" }).click();
+  await expect(page.locator(".cell.revealed")).toHaveCount(1);
+  await expect(bubble(page)).toHaveCount(0, { timeout: 3000 });
+  await page.locator(".clue-list li").nth(3).click();
+  await commit(page, "GE");
+  await expect(bubble(page)).toContainText("Les cases dorées forment le merge final : +300, plus jusqu'à +700 selon les cases encore vides.");
+  await expect(bubble(page)).toContainText("6/8");
+  await page.locator(".guess").fill("INIT");
+  await page.locator(".guess-form button").click();
+  const card = page.getByRole("dialog", { name: "Build #1 · git init" });
+  await expect(card).toBeVisible({ timeout: 10_000 });
+  await expect(card.locator(".mck.on")).toHaveCount(3);
+  await expect(card).toContainText("grille-finie");
+  await expect(card).toContainText("max-2-erreurs");
+  await expect(card).toContainText("merge-anticipe");
+  await expect(bubble(page)).toContainText("7/8");
+  await card.getByRole("button", { name: "git checkout main" }).click();
+  await expect(page).toHaveURL(/#\/$/);
+  await expect(page.locator(".gg-init")).toContainText("Initial commit · git init ✓");
+  await expect(bubble(page)).toContainText("8/8");
+  await bubble(page).getByRole("button", { name: "Jouer" }).click();
+  await expect(page).toHaveURL(/#\/poo\/1$/);
+  // le tutoriel n'est jamais rejoué de lui-même, et ses bulles ne reviennent pas en partie
+  const s = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), KEY);
+  expect(s.init).toBe("done");
+  expect(s.tips).toEqual(expect.arrayContaining(["commit", "combo", "conflit"]));
+});
+
+test("git help : règles groupées, formule du merge final, hotfix verrouillé, et git init --replay", async ({ page }) => {
+  await noIntro(page);
+  await seedOnce(page, { [KEY]: { init: "done" } });
+  await page.goto("./#/");
+  await expect(page.locator(".how")).toHaveCount(0); // plus de bloc de règles sur l'accueil
+  const help = page.getByRole("button", { name: "git help : règles du jeu" });
+  const box = (await help.boundingBox())!;
+  expect(box.width).toBeGreaterThanOrEqual(44);
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  await help.click();
+  const term = page.getByRole("dialog", { name: "git help" });
+  await expect(term).toContainText("$ git help -a");
+  for (const g of ["# Grille", "# Niveaux", "# Combo", "# Jetons ◆", "# Merge final", "# Checks", "# Hotfix", "# Bulles en partie"]) await expect(term).toContainText(g);
+  await expect(term.locator("#gh-merge")).toBeHidden();
+  await term.locator('.gh-cmd[data-help="merge"]').click();
+  await expect(term.locator("#gh-merge")).toContainText("300 + 700 × la part des cases encore vides : grille vide +1000, moitié vide +650, grille finie +300");
+  await expect(term.locator('.gh-cmd[data-help="hotfix"]')).toHaveClass(/lock/);
+  await term.locator('.gh-cmd[data-help="hotfix"]').click();
+  await expect(term.locator("#gh-hotfix")).toHaveText("Se débloque au grade Junior.");
+  await expect(term).not.toContainText(/token/i);
+  await page.keyboard.press("Escape");
+  await expect(term).toHaveCount(0);
+  await help.click();
+  await page.getByRole("button", { name: "$ git init --replay" }).click();
+  await expect(page).toHaveURL(/#\/init$/);
+  await expect(bubble(page)).toContainText("1/8");
+});
+
+test("en vraie partie : la bulle du niveau 2 s'affiche une seule fois, et marque l'entrée de git help comme nouvelle", async ({ page }) => {
+  await noIntro(page);
+  await seedOnce(page, { [KEY]: { init: "done" } });
+  const g2 = loadGrid("poo", 2);
+  await open(page, g2);
+  await expect(bubble(page)).toContainText("Niveau 2 : définitions détournées.");
+  await ok(page);
+  await expect(page.locator(".topbar .helpbtn .gh-new")).toBeVisible();
+  await page.locator(".topbar .helpbtn").click();
+  const entry = page.locator('.gh-cmd[data-help="niveau2"]');
+  await expect(entry.locator(".gh-nd")).toBeVisible();
+  await entry.click();
+  await expect(entry.locator(".gh-nd")).toBeHidden();
+  await page.getByRole("button", { name: "Fermer git help" }).click();
+  await expect(page.locator(".topbar .helpbtn .gh-new")).toBeHidden();
+  await page.reload();
+  await expect(page.locator(".grid")).toBeVisible();
+  await page.waitForTimeout(500);
+  await expect(bubble(page)).toHaveCount(0);
+});
+
+test("en vraie partie : le premier conflit au niveau 1 montre sa bulle, une seule fois", async ({ page }) => {
+  await noIntro(page);
+  await seedOnce(page, { [KEY]: { init: "skipped" } });
+  const g1 = loadGrid("poo", 1);
+  const [w0, w1] = ordered(g1);
+  await open(page, g1);
+  await typeWord(page, g1, w0, "Z".repeat(w0.answer.length));
+  await page.keyboard.press("Enter");
+  await expect(bubble(page)).toContainText("Niveau 1 : les lettres fausses passent en rouge.");
+  await ok(page);
+  await typeWord(page, g1, w1, "Z".repeat(w1.answer.length));
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(600);
+  await expect(bubble(page)).toHaveCount(0);
+  await solveWord(page, g1, w0);
+});
+
+test("git config advice.hints false coupe les bulles", async ({ page }) => {
+  await noIntro(page);
+  await seedOnce(page, { [KEY]: { init: "done" } });
+  await page.goto("./#/");
+  await page.getByRole("button", { name: "git help : règles du jeu" }).click();
+  await page.getByRole("button", { name: "$ git config advice.hints false" }).click();
+  await expect(page.locator(".gh-out")).toHaveText("Bulles coupées.");
+  await expect(page.getByRole("button", { name: "$ git config advice.hints true" })).toBeVisible();
+  await page.getByRole("button", { name: "Fermer git help" }).click();
+  await open(page, loadGrid("poo", 2));
+  await page.waitForTimeout(600);
+  await expect(bubble(page)).toHaveCount(0);
+});
