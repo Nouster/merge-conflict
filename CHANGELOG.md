@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Hotfix tension: an incident soundtrack replaces the lo-fi, speeding up and opening up as the clock runs down, with an alarm at 30 s and a heartbeat under 10 s; two red beacons turn in the top corners on the beat, calm down for a second when you fix a bug and turn green when the patch ships
 - feat: Sound is on from the start: music and effects begin at your first tap, and a 🔊 button at the top of the home page, grids, Hotfix and profile cuts everything in one tap without touching your Music and Effects settings; if you had turned sound off, it stays off
 - fix: Clearer clues: no more trivia or two-answer clues, more level 3 clues in code (Tests, DevOps, OOP), and IMMUTABLE replaces a word that OOP level 3 shared with Patterns
 - fix: On small phones, the CI badge that pops up next to a word near the right edge no longer makes the page shift sideways for a moment

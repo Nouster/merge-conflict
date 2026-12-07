@@ -183,7 +183,7 @@ export class Game {
     this.selectWord(0);
     // Le navigateur n'autorise le son qu'après un geste du joueur : la musique part alors (mute.ts)
     sound.setLevel(0);
-    sound.startMusic();
+    if (!this.hotfix) sound.startMusic(); // #204 le Hotfix a sa propre musique
     this.emit({ type: "start", level: this.grid.level });
   }
 

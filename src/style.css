@@ -1041,6 +1041,7 @@ button:focus-visible, a.btn:focus-visible, a.back:focus-visible { outline: 2px s
 .game.hotfix.hot .hf-clock { color: var(--hf); }
 .game.hotfix .cell .num { font-size: max(11px, calc(100cqi / var(--cols) * 0.22)); }
 .game.hotfix .cluebar { position: relative; top: auto; } /* le « top » du bandeau collant décalait la barre sur le clavier */
+.game.hotfix .grid { background: var(--bg); } /* #204 la lueur des gyrophares ne se voit pas entre les cases */
 .hf-ring { position: relative; flex: none; width: 46px; height: 46px; margin: 0 .2rem; animation: hf-beat var(--beat, 1.2s) ease-in-out infinite; }
 .hf-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hf-ring circle { fill: none; stroke-width: 4; }
@@ -1056,6 +1057,25 @@ button:focus-visible, a.btn:focus-visible, a.back:focus-visible { outline: 2px s
 .hf-delta.pos { color: #3fb950; }
 .hf-delta.neg { color: var(--hf); }
 @keyframes hf-up { 0% { opacity: 0; transform: translateY(8px) scale(.8); } 20% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-24px); } }
+/* #204 Gyrophares : derrière le contenu (z-index -1), masqués au centre ; un fin bord rouge de 2 px */
+.hf-glow {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgba(248, 81, 73, .9), inset 0 0 45px 2px rgba(248, 81, 73, .6);
+  -webkit-mask: radial-gradient(ellipse at 50% 50%, transparent 52%, #000 82%); mask: radial-gradient(ellipse at 50% 50%, transparent 52%, #000 82%);
+}
+body:has(.hf-glow) { background: transparent; } /* le fond de la page reste sur html : la lueur passe devant */
+.hf-beam {
+  position: absolute; top: -100vmax; width: 200vmax; height: 200vmax; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 290deg, rgba(248, 81, 73, .15) 320deg, rgba(255, 123, 114, .85) 352deg, transparent 360deg);
+}
+.hf-beam.l { left: -100vmax; }
+.hf-beam.r { right: -100vmax; transform: scaleX(-1); }
+.hf-glow.static .hf-beam { display: none; }
+.hf-glow.static { box-shadow: inset 0 0 0 2px rgba(248, 81, 73, .9), inset 0 0 60px 8px rgba(248, 81, 73, .55); }
+.hf-glow.calm { box-shadow: inset 0 0 0 2px rgba(63, 185, 80, .9), inset 0 0 60px 8px rgba(63, 185, 80, .6); }
+.hf-glow.calm .hf-beam { display: none; }
+html.reduce-motion .hf-beam { display: none; }
+@media (prefers-reduced-motion: reduce) { .hf-beam { display: none; } }
 .hf-layer { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
 .hf-flash {
   position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-3deg); font: 900 2.5rem var(--sans); color: #fff; white-space: nowrap;

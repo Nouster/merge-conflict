@@ -4,6 +4,7 @@ import { GRIDS, LEVELS, THEMES } from "./config";
 import { clueHtml, h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { sound } from "./audio";
+import { Beacon } from "./beacon";
 import { reducedMotion, vibrate } from "./fx";
 import { gradeState } from "./grades";
 import { isNotionUnlocked } from "./notions";
@@ -333,6 +334,8 @@ export class HotfixRun {
   private count: HTMLElement;
   private live = h("div", { class: "sr-only", "aria-live": "assertive" });
   private layer = h("div", { class: "hf-layer", "aria-hidden": "true" });
+  private beacon: Beacon;
+  private lastSec = -1;
 
   constructor(private app: HTMLElement, inc: Incident) {
     this.inc = inc;
@@ -368,10 +371,17 @@ export class HotfixRun {
       onBack: () => this.askQuit(),
     });
     this.last = inc.deadline ? remaining(inc.deadline, Date.now()) : this.start;
+    this.beacon = new Beacon(() => this.rem());
+  }
+
+  /** Temps restant au chrono, en secondes. */
+  private rem() {
+    return this.inc.deadline === undefined ? this.start : remaining(this.inc.deadline, Date.now());
   }
 
   mount() {
     this.game.mount(this.app);
+    this.app.prepend(this.beacon.el);
     this.app.append(this.layer, this.live);
     if (this.found.length) this.game.restore(this.found);
     this.paint(this.last);
@@ -382,6 +392,8 @@ export class HotfixRun {
   destroy() {
     window.clearInterval(this.timer);
     this.timer = 0;
+    sound.stopIncident();
+    this.beacon.destroy();
     this.game.destroy();
     document.querySelector(".hf-overlay")?.remove();
   }
@@ -435,20 +447,28 @@ export class HotfixRun {
   private run() {
     this.tick();
     this.timer = window.setInterval(() => this.tick(), 200);
+    // #204 Musique d'incident ; les gyrophares tournent sur ses temps
+    sound.startIncident(() => this.rem(), (b, ms) => this.beacon.beat(b, ms));
   }
 
   private tick() {
     if (this.ended || this.inc.deadline === undefined) return;
     const rem = remaining(this.inc.deadline, Date.now());
     this.paint(rem);
-    if (crossed(this.last, rem, 30)) this.flash("Ça chauffe !", "Plus que 30 secondes.");
+    // #204 À 30 s, les gyrophares prennent le relais du flash (annonce gardée pour les lecteurs d'écran)
+    if (crossed(this.last, rem, 30)) this.live.textContent = "Plus que 30 secondes.";
     if (crossed(this.last, rem, 10)) this.flash("10 secondes !", "Plus que 10 secondes.");
-    // Sous 30 s, un battement de cœur par seconde
     const sec = Math.ceil(rem);
-    if (rem > 0 && rem <= 30 && sec !== this.lastBeat) {
-      this.lastBeat = sec;
-      sound.sfx("beat");
+    // Sans musique d'incident : un battement de cœur par seconde sous 30 s, une pulsation de gyrophare par seconde
+    if (!sound.incidentPlaying) {
+      if (rem > 0 && rem <= 30 && sec !== this.lastBeat) {
+        this.lastBeat = sec;
+        sound.sfx("beat");
+      }
+      if (sec !== this.lastSec) this.beacon.beat(sec, 1000);
     }
+    if (sec !== this.lastSec) this.beacon.tick();
+    this.lastSec = sec;
     this.last = rem;
     if (rem <= 0) this.lose("timeout");
   }
@@ -478,6 +498,8 @@ export class HotfixRun {
     this.ringEl.setAttribute("aria-label", `${this.found.length} mots sur ${HOTFIX_WORDS}`);
     this.delta(ok ? `+${HOTFIX_BONUS} s` : `−${HOTFIX_PENALTY} s`, ok);
     sound.sfx(ok ? "hit" : "miss");
+    if (ok) this.beacon.hit();
+    else this.beacon.miss();
     if (ok && this.found.length === HOTFIX_WORDS - 1) this.flash("Dernier bug !", "Plus qu'un mot.");
     this.tick();
   }
@@ -572,6 +594,8 @@ export class HotfixRun {
       x.found = [...this.found];
     });
     this.finish();
+    sound.stopIncident();
+    this.beacon.end(true);
     sound.sfx("win");
     this.card(
       "merged",
@@ -595,6 +619,8 @@ export class HotfixRun {
       x.found = [...this.found];
     });
     this.finish();
+    sound.stopIncident();
+    this.beacon.end(false);
     sound.sfx("lose");
     this.card(
       "reverted",
