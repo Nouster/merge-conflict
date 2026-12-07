@@ -325,6 +325,14 @@ dialog.end h2::before { content: none; }
   .stats { gap: 0.55rem; flex: 1; justify-content: flex-end; flex-wrap: nowrap; font-size: 0.72rem; white-space: nowrap; }
   .logbtn { font-size: 0.72rem; padding: 0.15rem 0.4rem; }
   .wide-only { display: none; }
+  .narrow-only { display: inline; }
+  /* #203 bouton muet : 44 px comme « ? », zone de toucher de 48 px */
+  .topbar { gap: 0.45rem; }
+  .topbar .mutebtn { width: 44px; height: 44px; position: relative; }
+  .topbar .mutebtn::after { content: ""; position: absolute; inset: -2px; }
+  /* git init : « Passer » prend la place du git log, pour garder une seule ligne */
+  .topbar:has(.init-skip) .logbtn { display: none; }
+  .topbar:has(.init-skip) .stats { min-width: 0; }
   .grid { gap: 1px; }
 }
 /* ───────── Animations (pipeline, conflit, pull request) */
@@ -459,17 +467,27 @@ html.reduce-motion * { animation: none !important; transition: none !important; 
 .iskip:hover, .iskip:focus-visible { color: var(--text); border-color: var(--muted); }
 
 /* ───────── Son */
-.sound { display: flex; gap: 4px; }
-.sndbtn {
-  display: inline-flex; align-items: center; gap: 4px; font: 12px var(--mono); background: transparent; color: var(--muted);
-  border: 1px solid var(--line); border-radius: 6px; padding: 4px 7px; cursor: pointer; min-height: 30px;
+@media (min-width: 901px) { .narrow-only { display: none; } }
+.mutebtn {
+  flex: none; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
+  background: var(--bg2); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
 }
-.sndbtn.on { color: var(--gold); border-color: var(--gold); background: rgba(240, 180, 41, .08); }
-.sndbtn:not(.on) svg { opacity: .55; }
-.soundask {
-  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; background: var(--bg2); border: 1px solid var(--gold);
-  border-radius: 12px; padding: 10px 12px; font-weight: 600; animation: fxpop2 0.3s both;
+.mutebtn:hover, .mutebtn:focus-visible { border-color: var(--info); }
+.mutebtn.off { color: var(--muted); border-style: dashed; }
+.snd-hint {
+  position: fixed; z-index: 95; pointer-events: none; max-width: min(300px, calc(100vw - 16px)); background: var(--bg); border: 1px solid var(--line);
+  border-left: 3px solid #d29922; border-radius: 8px; padding: 8px 12px; font: 13px/1.45 var(--mono); color: #c9d1d9;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .55); animation: sndhint .3s ease-out both;
 }
+.snd-hint .h { color: #d29922; font-weight: 700; }
+.snd-hint::before {
+  content: ""; position: absolute; top: -7px; right: var(--ax, 18px); width: 12px; height: 12px; background: var(--bg);
+  border-left: 1px solid var(--line); border-top: 1px solid var(--line); transform: rotate(45deg);
+}
+@keyframes sndhint { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes sndfade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .snd-hint { animation: sndfade .3s both; } }
+.profile .pf-top .mutebtn { margin-left: auto; align-self: center; }
 
 /* ───────── Fiche notion (par-dessus le jeu) */
 .fiche-on body { overflow: hidden; }
@@ -826,7 +844,7 @@ html.intro-on .gitgraph.gg-draw *, html.intro-on .gitgraph.gg-draw .gg-txt * { a
 .pf-err:empty { display: none; }
 @media (max-width: 800px) { .pf-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {
-  .me-wrap { position: static; float: right; margin: 0 0 .5rem .5rem; }
+  .me-wrap { position: static; float: none; display: flex; justify-content: flex-end; max-width: none; margin: 0 0 .5rem; }
   .pf-k { min-width: 0; }
 }
 .pf-set { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-top: 1px solid var(--bg3); }

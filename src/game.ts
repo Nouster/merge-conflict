@@ -1,6 +1,7 @@
 import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { sound } from "./audio";
+import { muteButton } from "./mute";
 import { unlockNotion } from "./notions";
 import { recordWord } from "./wordhistory";
 import { checkPromotion } from "./grades";
@@ -161,9 +162,6 @@ export class Game {
   private prReady?: PrCard;
   private mysteryShown = false; // le mot s'affiche dans les emplacements (après l'animation de la PR)
   private onKey = (e: KeyboardEvent) => this.handleKey(e);
-  private unlockSound = () => sound.unlock();
-  private offSound: () => void = () => {};
-  private soundBtns!: { ambiance: HTMLButtonElement; effets: HTMLButtonElement };
 
   constructor(
     private grid: Grid,
@@ -183,13 +181,9 @@ export class Game {
     parent.replaceChildren(this.root);
     document.addEventListener("keydown", this.onKey);
     this.selectWord(0);
-    // Le navigateur n'autorise le son qu'après un geste du joueur
-    document.addEventListener("pointerdown", this.unlockSound);
-    document.addEventListener("keydown", this.unlockSound);
-    this.offSound = sound.onChange(() => this.paintSound());
+    // Le navigateur n'autorise le son qu'après un geste du joueur : la musique part alors (mute.ts)
     sound.setLevel(0);
     sound.startMusic();
-    if (!sound.settings.asked) this.askSound();
     this.emit({ type: "start", level: this.grid.level });
   }
 
@@ -236,11 +230,7 @@ export class Game {
     this.conflictObserver?.disconnect();
     document.documentElement.classList.remove("guessing", "typing-off");
     document.documentElement.style.removeProperty("--typing-h");
-    document.removeEventListener("pointerdown", this.unlockSound);
-    document.removeEventListener("keydown", this.unlockSound);
-    this.offSound();
-    sound.stopMusic();
-    this.root.querySelector(".soundask")?.remove();
+    sound.leaveMusic();
   }
 
   // ───────────────────────────── #173 hotfix
@@ -289,45 +279,8 @@ export class Game {
 
   // ───────────────────────────── son
 
-  private paintSound() {
-    for (const k of ["ambiance", "effets"] as const) {
-      const on = sound.settings[k];
-      this.soundBtns[k].setAttribute("aria-pressed", String(on));
-      this.soundBtns[k].classList.toggle("on", on);
-    }
-  }
-
-  private toggleSound(k: "ambiance" | "effets") {
-    sound.set({ [k]: !sound.settings[k], asked: true });
-    if (k === "ambiance" && sound.settings.ambiance) {
-      sound.setLevel(this.musicLevel());
-      sound.startMusic();
-    }
-    this.root.querySelector(".soundask")?.remove();
-  }
-
   private musicLevel() {
     return Math.max(0, Math.min(this.streak, 5) - 1);
-  }
-
-  /** Une seule fois : proposer d'activer le son (coupé par défaut). */
-  private askSound() {
-    const choose = (ambiance: boolean, effets: boolean) => {
-      sound.set({ ambiance, effets, asked: true });
-      sound.setLevel(this.musicLevel());
-      sound.startMusic();
-      bar.remove();
-    };
-    const bar = h(
-      "div",
-      { class: "soundask", role: "dialog", "aria-label": "Activer le son ?" },
-      h("span", {}, "Activer le son ?"),
-      h("button", { class: "btn primary", onclick: () => choose(true, true) }, "Ambiance + effets"),
-      h("button", { class: "btn", onclick: () => choose(false, true) }, "Effets seuls"),
-      h("button", { class: "btn", onclick: () => choose(false, false) }, "Non merci"),
-    );
-    // Dans la page, au-dessus de la grille : la question ne cache ni la grille ni le clavier
-    this.root.querySelector(".board")?.prepend(bar);
   }
 
   // ───────────────────────────── construction de l'interface
@@ -430,17 +383,9 @@ export class Game {
           this.stats.combo,
         ),
         h("span", { class: "stat", title: "Jetons de debug" }, h("span", { class: "muted wide-only" }, "jetons "), this.stats.tokens),
-        h("span", { class: "stat" }, h("span", { class: "muted" }, "erreurs "), this.stats.errors),
+        h("span", { class: "stat", title: "Erreurs" }, h("span", { class: "muted wide-only" }, "erreurs "), h("span", { class: "muted narrow-only", "aria-hidden": "true" }, "✗ "), this.stats.errors),
       ),
-      (() => {
-        const mk = (k: "ambiance" | "effets", icon: string, label: string) =>
-          h("button", { class: "sndbtn", type: "button", "aria-pressed": "false", title: `Son : ${label}`, onclick: () => this.toggleSound(k) }, h("span", { "aria-hidden": "true", html: icon }), h("span", { class: "wide-only" }, label));
-        this.soundBtns = {
-          ambiance: mk("ambiance", '<svg width="14" height="14" viewBox="0 0 16 16"><path d="M6 12.5V3l8-2v9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="currentColor"/><circle cx="12" cy="10.5" r="2" fill="currentColor"/></svg>', "ambiance"),
-          effets: mk("effets", '<svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>', "effets"),
-        };
-        return h("div", { class: "sound" }, this.soundBtns.ambiance, this.soundBtns.effets);
-      })(),
+      muteButton(),
       h(
         "button",
         { class: "logbtn", title: "Voir le git log : toutes les anecdotes des mots trouvés", onclick: () => this.showLog() },
@@ -600,7 +545,6 @@ export class Game {
       this.live,
     );
     this.refreshStats();
-    this.paintSound();
   }
 
   // ───────────────────────────── sélection et saisie

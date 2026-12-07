@@ -26,11 +26,13 @@ import { playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
 import { HotfixRun, graphIncidents, hotfixHome, markShown, openHotfix, syncHotfix } from "./hotfix";
 import type { Grid, Result } from "./types";
 import { migrateWordHistory } from "./wordhistory";
+import { initSound } from "./mute";
 
 const app = document.getElementById("app")!;
 applyPrefs();
 ensureReadState(); // #169 notions déjà débloquées avant cette version : comptées comme lues
 ensureGradeSeen(); // #170 grade déjà atteint : pas de promotion rejouée
+initSound(); // #203 le son démarre au premier geste
 migrateWordHistory(); // #176 mots déjà débloqués : une entrée d'historique au résultat inconnu
 startOffline();
 startInstall();
@@ -117,7 +119,7 @@ function home() {
   const hero = h(
     "header",
     { class: "hero" },
-    profileChip(),
+    profileChip({ mute: true }),
     h(
       "pre",
       { class: "markers", "aria-hidden": "true" },
