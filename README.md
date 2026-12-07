@@ -138,3 +138,7 @@ Release notes live in [`CHANGELOG.md`](CHANGELOG.md), **in English**, written fo
 - `npm run validate` checks the format; the game shows these releases on its Patch notes page, generated at build time.
 
 Project conventions (language, workflow) are in [`CLAUDE.md`](CLAUDE.md).
+
+## Licence
+
+Merge Conflict est un logiciel propriétaire : tous droits réservés (voir [`LICENSE`](LICENSE)). Le code, les grilles, les anecdotes et les fiches notions ne peuvent pas être copiés, modifiés ni republiés (site, store d'applications ou autre) sans accord écrit. Les composants tiers gardent leur propre licence : voir [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

@@ -137,7 +137,7 @@ function home() {
 
   app.replaceChildren(
     h("main", { class: "home" }, hero, themes, rules),
-    h("footer", { class: "foot muted" }, `${GRIDS.length} grilles · `, h("a", { href: "https://github.com/Nouster/merge-conflict" }, "code source")),
+    h("footer", { class: "foot muted" }, `${GRIDS.length} grilles`),
   );
 }
 

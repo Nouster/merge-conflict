@@ -1,6 +1,7 @@
 {
   "name": "merge-conflict",
   "private": true,
+  "license": "UNLICENSED",
   "version": "0.1.0",
   "description": "Mots croisés pour développeurs : résous les conflits, trouve le merge final.",
   "type": "module",
