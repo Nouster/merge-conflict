@@ -1,0 +1,31 @@
+name: Patch notes
+
+# #179 Toute PR vers develop ajoute sa ligne sous « ## Upcoming » de CHANGELOG.md,
+# sauf si elle porte le label no-changelog (CI, docs, refactor, tests : rien de visible pour les joueurs).
+on:
+  pull_request:
+    branches: [develop]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  changelog:
+    name: Patch notes line
+    runs-on: ubuntu-latest
+    steps:
+      - name: Skipped by the no-changelog label
+        if: contains(github.event.pull_request.labels.*.name, 'no-changelog')
+        run: echo "Label no-changelog — no patch notes line required."
+      - uses: actions/checkout@v4
+        if: "!contains(github.event.pull_request.labels.*.name, 'no-changelog')"
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        if: "!contains(github.event.pull_request.labels.*.name, 'no-changelog')"
+        with:
+          node-version: 22
+      - name: A new line under Upcoming
+        if: "!contains(github.event.pull_request.labels.*.name, 'no-changelog')"
+        run: node scripts/check-changelog.mjs "origin/${{ github.base_ref }}"

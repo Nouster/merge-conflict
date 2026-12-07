@@ -29,3 +29,13 @@ export function parseChangelog(text) {
   if (/\b(19|20)\d\d-\d\d-\d\d\b/.test(text)) errors.push("pas de dates dans les patch notes");
   return { releases: releases.filter((r) => r.items.length), errors };
 }
+
+/**
+ * Lines a pull request adds under "Upcoming" (#179): present in the head CHANGELOG.md, absent from the base one.
+ * @returns {{ kind: "feat" | "fix", text: string }[]}
+ */
+export function addedUpcoming(baseText, headText) {
+  const upcoming = (text) => parseChangelog(text).releases.find((r) => r.version === UPCOMING)?.items ?? [];
+  const before = new Set(upcoming(baseText).map((i) => `${i.kind}: ${i.text}`));
+  return upcoming(headText).filter((i) => !before.has(`${i.kind}: ${i.text}`));
+}
