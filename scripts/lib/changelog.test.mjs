@@ -30,3 +30,16 @@ test("an empty Upcoming section is ignored", () => {
   assert.deepEqual(errors, []);
   assert.equal(releases.length, 1);
 });
+
+test("#179 addedUpcoming : seules les nouvelles lignes sous Upcoming comptent", async () => {
+  const { addedUpcoming } = await import("./changelog.mjs");
+  const base = "# Patch notes\n\n## Upcoming · Next release\n\n- feat: Old line\n\n## v1.0.0 · First\n\n- feat: Launch\n";
+  assert.deepEqual(addedUpcoming(base, base), []);
+  const head = base.replace("- feat: Old line\n", "- fix: New fix for players\n- feat: Old line\n");
+  assert.deepEqual(addedUpcoming(base, head), [{ kind: "fix", text: "New fix for players" }]);
+  // Une ligne ajoutée dans une version déjà publiée ne compte pas
+  assert.deepEqual(addedUpcoming(base, base.replace("- feat: Launch\n", "- feat: Launch\n- fix: Sneaky\n")), []);
+  // Section Upcoming créée par la PR
+  const noUp = "# Patch notes\n\n## v1.0.0 · First\n\n- feat: Launch\n";
+  assert.deepEqual(addedUpcoming(noUp, base), [{ kind: "feat", text: "Old line" }]);
+});
