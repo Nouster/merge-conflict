@@ -115,7 +115,11 @@
       "alt": [
         "Une ___ primaire ne peut être ni NULL ni en double."
       ],
-      "fact": "Une clé primaire ne peut pas être NULL et ne peut pas avoir de doublon."
+      "fact": "Une clé primaire ne peut pas être NULL et ne peut pas avoir de doublon.",
+      "confusion": {
+        "with": "INDEX",
+        "hint": "Ici, c'est une règle : chaque ligne a sa valeur, sans doublon."
+      }
     },
     {
       "number": 10,
@@ -151,7 +155,11 @@
       "alt": [
         "Oublier cette clause dans un DELETE vide toute la table."
       ],
-      "fact": "Elle s'applique avant le regroupement ; pour filtrer après un GROUP BY, on utilise HAVING."
+      "fact": "Elle s'applique avant le regroupement ; pour filtrer après un GROUP BY, on utilise HAVING.",
+      "confusion": {
+        "with": "HAVING",
+        "hint": "Ici, on filtre les lignes une à une, avant tout regroupement."
+      }
     },
     {
       "number": 5,

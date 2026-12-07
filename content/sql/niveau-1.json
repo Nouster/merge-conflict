@@ -41,6 +41,7 @@
     },
     {
       "answer": "WHERE",
+      "confusion": {"with": "HAVING", "hint": "Ici, on filtre les lignes une à une, avant tout regroupement."},
       "clue": "Clause qui filtre les lignes.",
       "alt": ["Oublier cette clause dans un DELETE vide toute la table."],
       "fact": "Elle s'applique avant le regroupement ; pour filtrer après un GROUP BY, on utilise HAVING."
@@ -65,6 +66,7 @@
     },
     {
       "answer": "CLE",
+      "confusion": {"with": "INDEX", "hint": "Ici, c'est une règle : chaque ligne a sa valeur, sans doublon."},
       "clue": "Colonne (ou groupe de colonnes) qui identifie une ligne.",
       "alt": ["Une ___ primaire ne peut être ni NULL ni en double."],
       "fact": "Une clé primaire ne peut pas être NULL et ne peut pas avoir de doublon."

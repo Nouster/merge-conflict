@@ -11,6 +11,7 @@
   "words": [
     {
       "answer": "DECORATEUR",
+      "confusion": {"with": "PROXY", "hint": "Ici, on ajoute un comportement : l'objet enveloppé fait plus que l'original."},
       "clue": "Ajoute un comportement à un objet en l'enveloppant, sans modifier sa classe.",
       "alt": ["`new BufferedReader(new FileReader(f))` : on enveloppe pour enrichir."],
       "fact": "new BufferedReader(new FileReader(f)) : les flux de java.io empilent des décorateurs."
@@ -29,6 +30,7 @@
     },
     {
       "answer": "PROXY",
+      "confusion": {"with": "DECORATEUR", "hint": "Ici, on contrôle l'accès : même travail, mais filtré, retardé ou mis en cache."},
       "clue": "Intermédiaire qui contrôle l'accès à un autre objet.",
       "alt": ["Il se fait passer pour l'objet réel pour le charger tard, le mettre en cache ou le protéger."],
       "fact": "Hibernate et Spring créent des proxys à la volée pour charger les données à la demande ou ouvrir des transactions."

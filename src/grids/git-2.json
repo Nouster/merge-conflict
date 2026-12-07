@@ -107,7 +107,11 @@
       "alt": [
         "Plutôt que de merger, on déplace sa branche au bout de main."
       ],
-      "fact": "Règle d'or : ne jamais réécrire avec cette commande des commits déjà partagés avec d'autres."
+      "fact": "Règle d'or : ne jamais réécrire avec cette commande des commits déjà partagés avec d'autres.",
+      "confusion": {
+        "with": "MERGE",
+        "hint": "Ici, tes commits sont rejoués un par un : l'historique reste en ligne droite."
+      }
     },
     {
       "number": 3,
