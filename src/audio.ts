@@ -14,7 +14,9 @@ export interface SoundSettings {
 const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
 const DEFAULTS: SoundSettings = { ambiance: false, effets: false, asked: false };
 
-export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks" | "promo";
+export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks" | "promo"
+  // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
+  | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose";
 
 /** Paliers de l'ambiance : tempo croissant avec le combo (×1 → ×3). */
 export const MUSIC_LEVELS = [72, 84, 98, 112, 128];
@@ -264,6 +266,36 @@ class Sound {
         this.bell(this.mf(91), t + 0.6, 0.05, 0.8);
         break;
       }
+      case "pager": // bip-bip-bip de pager, deux fois
+        [0, 0.16, 0.32, 0.7, 0.86, 1.02].forEach((d) => this.note(b, 1760, t + d, 0.1, "square", 0.05, 6000));
+        break;
+      case "tick": // compte à rebours
+        this.note(b, 880, t, 0.08, "square", 0.05, 5000);
+        break;
+      case "go": // git checkout -b hotfix
+        this.note(b, 1320, t, 0.12, "square", 0.06, 6000);
+        this.note(b, 1760, t + 0.1, 0.18, "square", 0.06, 6000);
+        break;
+      case "hit": // mot juste : +10 s
+        this.note(b, 660, t, 0.12, "triangle", 0.12);
+        this.note(b, 990, t + 0.07, 0.16, "triangle", 0.1);
+        break;
+      case "miss": // erreur : −5 s, bourdonnement grave
+        this.note(b, 130, t, 0.25, "sawtooth", 0.07, 1200);
+        break;
+      case "beat": // battement de cœur, sous 30 s
+        this.note(b, 62, t, 0.14, "sine", 0.35);
+        this.note(b, 55, t + 0.16, 0.12, "sine", 0.25);
+        break;
+      case "flash":
+        this.note(b, 1046, t, 0.1, "triangle", 0.09);
+        break;
+      case "win": // petite fanfare
+        [523, 659, 784, 1047].forEach((f, k) => this.note(b, f, t + k * 0.09, 0.35, "triangle", 0.1));
+        break;
+      case "lose": // rollback : trois notes qui descendent
+        [392, 330, 262].forEach((f, k) => this.note(b, f, t + k * 0.14, 0.3, "triangle", 0.09));
+        break;
       case "end": {
         // terminal, bip de démarrage réussi, puis une note par étoile
         for (let k = 0; k < 14; k++) this.note(b, 900 + Math.random() * 60, t + k * 0.05, 0.03, "sine", 0.1);

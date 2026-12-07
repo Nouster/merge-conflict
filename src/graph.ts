@@ -7,6 +7,10 @@ import { unlockedNotions } from "./notions";
 import type { Progress } from "./storage";
 import { reducedMotion } from "./fx";
 import { checkRow } from "./checks";
+import type { GraphIncident } from "./hotfix";
+
+const HF_RED = "#f85149";
+const HF_GREY = "#6e7681";
 
 const DRAWN_KEY = "merge-conflict:graph-drawn";
 
@@ -60,6 +64,9 @@ export function gitGraph(
      * et la progression montrée ce jour-là (`before`) pour savoir si une branche vient d'être terminée.
      */
     progressSince?: { just: string[]; before: Progress };
+    /** #173 Incidents hotfix : une branche rouge part du commit du niveau d'origine. */
+    incidents?: GraphIncident[];
+    onIncident?: (n: number, el: HTMLElement, e: MouseEvent) => void;
   } = {},
 ): HTMLElement {
   const { head, onLevel, draw } = opts;
@@ -78,7 +85,8 @@ export function gitGraph(
     THEMES.reduce((n, t) => {
       const gs = t.available ? gridsOf(t.id) : [];
       return n + 1 + gs.length + (gs.length && gs.every((g) => progress[g.id]) ? 1 : 0);
-    }, 0);
+    }, 0) +
+    (opts.incidents?.length ?? 0);
   const DRAW_STEP = DRAW_MS / rowCount;
   // Ouverture animée (#147) : chaque ligne et chaque trait part à son tour (--dl), le dessin dure DRAW_MS en tout.
   const at = (k: number) => `--dl: ${Math.round(k * DRAW_STEP)}ms; `;
@@ -142,8 +150,14 @@ export function gitGraph(
       if (onLevel) a.addEventListener("click", (e) => onLevel(t.id, g.level, a, e));
       row(h("li", { class: isJust ? "gg-li gg-just" : "gg-li" }, a));
       prev = k;
+      for (const inc of opts.incidents ?? []) if (inc.theme === t.id && inc.level === g.level) hotfixRow(inc, lane, k);
     }
     if (t.available && grids.length && done === grids.length) {
+      // Des branches hotfix sous le dernier niveau : la branche descend jusqu'à elles avant de rejoindre main
+      if (rows.length - 1 > prev) {
+        seg(`left: calc(${x(lane)} - 1px); top: ${c(prev)}; height: calc(var(--row) * ${rows.length - 1 - prev}); border-left: 2px solid ${color}`, rows.length - 1);
+        prev = rows.length - 1;
+      }
       // #148 Branche terminée depuis le dernier accueil : un de ses niveaux n'avait encore jamais été fini
       const justMerged = Boolean(before) && grids.some((g) => !before![g.id]);
       if (justMerged) merged.push(t.branch);
@@ -165,6 +179,41 @@ export function gitGraph(
       );
     }
   });
+  /** #173 Branche hotfix/incident-<n>, sur une voie à droite de sa branche, partie du commit du niveau (ligne `from`). */
+  function hotfixRow(inc: GraphIncident, lane: number, from: number) {
+    const k = rows.length;
+    const hl = lane + 1;
+    const col = inc.status === "missed" ? HF_GREY : HF_RED;
+    const fresh = inc.fresh ? " gg-hf-fresh" : "";
+    seg(`left: ${x(lane)}; top: ${c(from)}; width: var(--lane); height: calc(var(--row) * ${k - from}); border-top: 2px solid ${col}; border-right: 2px solid ${col}; border-top-right-radius: 10px`, k - 0.5, "gg-hf-fork");
+    if (inc.status === "won")
+      // mergée : elle revient dans la voie de sa branche
+      seg(`left: ${x(lane)}; top: ${c(k)}; width: var(--lane); height: calc(var(--row) / 2); border-bottom: 2px solid ${col}; border-right: 2px solid ${col}; border-bottom-right-radius: 10px`, k, `gg-hf-merge${fresh}`);
+    const name = `hotfix/incident-${inc.n}`;
+    const nodeCls = inc.status === "pending" ? "hf-pend" : inc.status === "lost" ? "hf-lost" : inc.status === "missed" ? "hf-missed" : "hf-won";
+    const nd = node(hl, nodeCls, col);
+    if (inc.status === "lost") nd.append(h("span", { class: "gg-hf-x", "aria-hidden": "true" }, "×"));
+    let txt: HTMLElement;
+    if (inc.status === "pending")
+      txt = h("span", { class: "gg-txt" }, h("span", { class: "gg-pill gg-hf-chip" }, name), h("span", { class: "gg-rec" }, `niveau ${inc.level} · ${inc.clock}`));
+    else if (inc.status === "won")
+      txt = h(
+        "span",
+        { class: "gg-txt" },
+        h("span", { class: "gg-hash" }, hashOf(name)),
+        h("span", { class: "gg-msg" }, h("span", { class: "gg-prefix" }, "fix(prod): "), h("span", { class: "wide-only" }, "incident "), `#${inc.n}`),
+        h("span", { class: `gg-pill gg-hf-tag${fresh}` }, `${inc.tag} · SLA ${inc.sla}`),
+      );
+    else if (inc.status === "lost")
+      txt = h("span", { class: `gg-txt${fresh}` }, h("s", { class: "gg-msg muted gg-hf-name" }, name), h("span", { class: "gg-pill gg-hf-chip" }, "reverted"));
+    else txt = h("span", { class: "gg-txt" }, h("span", { class: "gg-msg muted gg-hf-name" }, name), h("span", { class: "gg-pill gg-hf-missed" }, "incident manqué"));
+    if (inc.status === "pending" && inc.playable) {
+      const b = h("button", { class: "gg-row gg-hotfix", type: "button", "data-incident": String(inc.n), "aria-label": `Incident #${inc.n} : la prod est tombée ! Niveau ${inc.level}, ${inc.clock} chrono` }, nd, txt);
+      if (opts.onIncident) b.addEventListener("click", (e) => opts.onIncident!(inc.n, b, e));
+      row(h("li", { class: "gg-li gg-hf" }, b));
+    } else row(h("li", { class: `gg-row gg-hf gg-hf-${inc.status}`, "data-incident": String(inc.n) }, nd, txt));
+  }
+
   // le tronc main, du premier au dernier commit
   lines.unshift(h("span", { class: "gg-seg gg-trunk", style: `--dur: ${Math.round(rows.length * DRAW_STEP)}ms; left: calc(var(--main) - 1px); top: ${c(0)}; height: calc(var(--row) * ${rows.length - 1}); border-left: 2px solid #6e7681` }));
 

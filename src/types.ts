@@ -8,6 +8,8 @@ export interface Word {
   answer: string;
   clue: string;
   fact: string;
+  /** #173 Hotfix : branche d'origine du mot (les mots viennent de plusieurs branches). */
+  theme?: string;
 }
 
 export interface Grid {
