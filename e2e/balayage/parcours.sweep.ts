@@ -1,0 +1,92 @@
+import { seedHotfix, startHotfix } from "../hotfix-helpers";
+import { selectWord } from "../helpers";
+import type { Grid } from "../../src/types";
+import { checkScreen, expect, quiet, safeAreas, submit, test, typeText } from "./sweep-helpers";
+
+// #200 Balayage : Hotfix, git init et git help sur chaque taille d'écran
+
+test("hotfix : les 6 mots corrigés, PR mergée", async ({ page }, info) => {
+  await safeAreas(page, info);
+  await seedHotfix(page);
+  await page.goto("./#/");
+  await expect(page.locator(".hf-pager")).toBeVisible();
+  await checkScreen(page, info, "hotfix-alerte", { shot: true });
+  const inc = await startHotfix(page);
+  await checkScreen(page, info, "hotfix-partie", { shot: true });
+  const g = { words: inc.words } as unknown as Grid;
+  for (const [i, w] of inc.words.entries()) {
+    await selectWord(page, g, w);
+    await typeText(page, info, w.answer);
+    await submit(page, info);
+    if (i === 2) await checkScreen(page, info, "hotfix-milieu");
+  }
+  await expect(page.locator(".hf-pr.merged")).toBeVisible();
+  await checkScreen(page, info, "hotfix-merged", { shot: true });
+});
+
+test("git init : le tutoriel joué jusqu'au Build #1", async ({ page }, info) => {
+  await quiet(page);
+  await safeAreas(page, info);
+  await page.context().clearCookies();
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem("sweep-init")) return;
+    sessionStorage.setItem("sweep-init", "1");
+    localStorage.removeItem("merge-conflict:onboarding:v1");
+  });
+  await page.goto("./#/");
+  await expect(page).toHaveURL(/#\/init$/);
+  const bubble = page.locator(".tip-bubble");
+  const ok = () => bubble.locator(".tp-ok").click();
+  await expect(bubble).toContainText("1/8");
+  await checkScreen(page, info, "init-1", { shot: true });
+  await ok();
+  await typeText(page, info, "COMMIT");
+  await submit(page, info);
+  await expect(bubble).toContainText("2/8");
+  await checkScreen(page, info, "init-2");
+  await ok();
+  await typeText(page, info, "GIT");
+  await submit(page, info);
+  await expect(bubble).toContainText("3/8");
+  await ok();
+  await expect(bubble).toContainText("4/8");
+  await checkScreen(page, info, "init-4", { shot: true });
+  await ok();
+  await typeText(page, info, "BRANCH");
+  await submit(page, info);
+  await expect(bubble).toContainText("5/8");
+  await bubble.getByRole("button", { name: "Révéler une lettre" }).click();
+  await expect(bubble).toHaveCount(0, { timeout: 3000 });
+  await page.locator(".clue-list li").nth(3).click();
+  await typeText(page, info, "GE");
+  await submit(page, info);
+  await expect(bubble).toContainText("6/8");
+  await checkScreen(page, info, "init-6", { shot: true });
+  await page.locator(".guess").fill("INIT");
+  await page.locator(".guess-form button").click();
+  const card = page.getByRole("dialog", { name: "Build #1 · git init" });
+  await expect(card).toBeVisible({ timeout: 10_000 });
+  await checkScreen(page, info, "init-build", { shot: true });
+  await card.getByRole("button", { name: "git checkout main" }).click();
+  await expect(page.locator(".gg-init")).toBeVisible();
+  await checkScreen(page, info, "init-accueil", { shot: true });
+});
+
+test("git help : ouvert depuis l'accueil et depuis une partie", async ({ page }, info) => {
+  await quiet(page);
+  await safeAreas(page, info);
+  await page.goto("./#/");
+  const help = page.getByRole("button", { name: "git help : règles du jeu" }).first();
+  await help.click();
+  const term = page.getByRole("dialog", { name: "git help" });
+  await expect(term).toBeVisible();
+  await term.locator('.gh-cmd[data-help="merge"]').click();
+  await checkScreen(page, info, "help-accueil", { shot: true });
+  const close = (await term.getByRole("button", { name: "Fermer git help" }).boundingBox())!;
+  expect(close.x + close.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await page.keyboard.press("Escape");
+  await page.goto("./#/poo/1");
+  await page.locator(".topbar .helpbtn").click();
+  await expect(term).toBeVisible();
+  await checkScreen(page, info, "help-partie", { shot: true });
+});

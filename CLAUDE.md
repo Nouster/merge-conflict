@@ -12,7 +12,7 @@
 2. Branch from `develop`: `feat/<n>-…`, `fix/<n>-…`, `content/<n>-…`, `ci/<n>-…`, `docs/<n>-…`, `chore/<n>-…`.
 3. Open a pull request to `develop` with `Closes #<n>` and a short English summary; add tests (unit and/or Playwright e2e) for any behaviour change.
    Assign it to the owner (`Nouster`) and give it the same labels and milestone as its issue. Issues are assigned to the owner too.
-4. CI must be green: grid and notion card validation, changelog format, unit tests, typecheck, build, example checks, Playwright.
+4. CI must be green: grid and notion card validation, changelog format, unit tests, typecheck, build, example checks, Playwright, and the QA sweep (`npm run test:sweep`: every grid and flow on 5 screen sizes).
 5. Pull requests to `develop` are merged **without asking** once CI is green and no regression was found. Releases to `main` still need the owner's explicit approval.
 6. The owner tests on `/develop/`. Production ships through a release branch `release/vX.Y.Z` → `main` that turns the `Upcoming` section of `CHANGELOG.md` into the new version; then tag `vX.Y.Z`, publish the GitHub release and merge `main` back into `develop`.
 
