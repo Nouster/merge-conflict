@@ -8,6 +8,7 @@ import { fichesOf } from "./fiche";
 import { isNotionUnlocked, resetNotions } from "./notions";
 import { loadProgress, resetProgress } from "./storage";
 import { checksLabel } from "./checks";
+import { careerCard, rankPill } from "./grades";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
 
@@ -113,9 +114,15 @@ export async function resizeAvatar(file: Blob): Promise<string> {
 }
 
 /** Pastille du header : avatar et pseudo, vers la page de profil. */
-export function profileChip() {
+export function profileChip(): HTMLElement {
   const p = getProfile();
-  return h("a", { class: "me-chip", href: "#/profil", "aria-label": `Profil de ${p.name || DEFAULT_NAME}` }, avatar(28, p), h("span", { class: "me-name" }, p.name || DEFAULT_NAME));
+  // #170 le grade est une pastille à côté du lien (un bouton ne peut pas être dans un lien)
+  return h(
+    "span",
+    { class: "me-wrap" },
+    h("a", { class: "me-chip", href: "#/profil", "aria-label": `Profil de ${p.name || DEFAULT_NAME}` }, avatar(28, p), h("span", { class: "me-name" }, p.name || DEFAULT_NAME)),
+    rankPill(),
+  );
 }
 
 /** Tant que le pseudo n'est pas choisi : le message de git quand l'auteur est inconnu. */
@@ -208,7 +215,7 @@ export function profilePage(): HTMLElement {
     "main",
     { class: "home profile" },
     h("p", { class: "pf-top" }, h("a", { class: "back", href: "#/" }, "← Accueil"), h("span", { class: "pf-file" }, "~/.gitconfig")),
-    h("div", { class: "pf-grid" }, h("div", { class: "pf-col" }, user, authorCard()), h("div", { class: "pf-col" }, statsCard(), settingsCard())),
+    h("div", { class: "pf-grid" }, h("div", { class: "pf-col" }, user, careerCard(), authorCard()), h("div", { class: "pf-col" }, statsCard(), settingsCard())),
   );
 }
 
@@ -336,6 +343,7 @@ function resetRow() {
     armed = false;
     paint();
     document.querySelector(".pf-stats")?.replaceWith(statsCard());
+    document.querySelector(".pf-career")?.replaceWith(careerCard());
     out.textContent = "HEAD is now at 0000000 Initial commit · progression effacée.";
   });
   cancel.addEventListener("click", () => {

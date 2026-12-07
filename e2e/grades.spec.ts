@@ -1,0 +1,88 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { expect, test, type Page } from "@playwright/test";
+import { loadGrid, open, ordered, solveWord } from "./helpers";
+
+// #170 Grades de carrière : Stagiaire → Junior → … → Architecte, quelle que soit la branche
+const g1 = loadGrid("poo", 1);
+
+const motsOf = (theme: string, level: number) =>
+  readdirSync(join(process.cwd(), "content", "fiches", theme))
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => readFileSync(join(process.cwd(), "content", "fiches", theme, f), "utf8"))
+    .filter((s) => new RegExp(`^niveau: ${level}$`, "m").test(s))
+    .map((s) => s.match(/^mot: (.*)$/m)![1].trim());
+
+const seed = (page: Page, unlocked: Record<string, string[]>, seen?: number) =>
+  page.addInitScript(
+    ([u, s]) => {
+      if (sessionStorage.getItem("seeded")) return;
+      sessionStorage.setItem("seeded", "1");
+      localStorage.setItem("merge-conflict:notions:v1", JSON.stringify(u));
+      if (s !== null) localStorage.setItem("merge-conflict:grade-seen:v1", String(s));
+    },
+    [unlocked, seen ?? null] as const,
+  );
+
+test("sans notion : pastille « Sans grade », l'info-bulle annonce Stagiaire", async ({ page }) => {
+  await page.goto("./#/");
+  const pill = page.locator(".rank");
+  await expect(pill).toHaveText("Sans grade");
+  await pill.click();
+  await expect(page.locator(".rank-pop")).toContainText("Prochain : Stagiaire, 5 notions débloquées.");
+  await expect(page.locator(".rank-pop")).toContainText("0/5 notions");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".rank-pop")).toHaveCount(0);
+});
+
+test("en jeu : la 5e notion débloquée affiche la promotion Stagiaire, une seule fois", async ({ page }) => {
+  const first = ordered(g1)[0];
+  const others = motsOf("poo", 1).filter((m) => m !== first.answer).slice(0, 4);
+  await seed(page, { poo: others }, -1);
+  await open(page, g1);
+  await solveWord(page, g1, first);
+  const promo = page.locator(".promo");
+  await expect(promo).toBeVisible();
+  await expect(promo).toContainText("PROMOTION");
+  await expect(promo.locator(".promo-new")).toHaveText("Stagiaire");
+  await expect(promo.locator(".promo-old")).toHaveCount(0);
+  await expect(promo).toContainText("5 notions débloquées");
+  await expect(promo).toHaveCount(0, { timeout: 6000 });
+  // le mot suivant ne rejoue pas la promotion
+  await solveWord(page, g1, ordered(g1)[1]);
+  await page.waitForTimeout(400);
+  await expect(page.locator(".promo")).toHaveCount(0);
+  await page.goto("./#/");
+  await expect(page.locator(".rank")).toHaveText("Stagiaire");
+});
+
+test("joueur existant : le grade déjà atteint n'est pas rejoué, il s'affiche sur l'accueil et la page Notions", async ({ page }) => {
+  await seed(page, { poo: motsOf("poo", 1).slice(0, 6), sql: motsOf("sql", 1).slice(0, 4) });
+  await page.goto("./#/");
+  await expect(page.locator(".rank")).toHaveText("Junior");
+  await open(page, g1);
+  await page.waitForTimeout(300);
+  await expect(page.locator(".promo")).toHaveCount(0);
+  await page.goto("./#/notions");
+  await expect(page.locator(".nb-top .rank")).toHaveText("Junior");
+  await page.locator(".nb-top .rank").click();
+  await expect(page.locator(".rank-pop")).toContainText("Prochain : Développeur·se");
+});
+
+test("profil : l'échelle de carrière marque les grades obtenus et la progression du suivant", async ({ page }) => {
+  const l1 = motsOf("poo", 1);
+  await seed(page, { poo: l1 });
+  await page.goto("./#/profil");
+  const steps = page.locator(".career-step");
+  await expect(steps).toHaveCount(7);
+  await expect(steps.nth(6)).toContainText("Architecte");
+  await expect(page.locator(".career-step.done")).toHaveCount(l1.length >= 10 ? 3 : 2);
+  const next = page.locator(".career-step.next");
+  await expect(next).toContainText("Confirmé·e");
+  await expect(next).toContainText(/niveau 2 : 0\/\d+/);
+  // git reset --hard : on repart sans grade
+  await page.getByRole("button", { name: "git reset --hard" }).click();
+  await page.getByRole("button", { name: "Confirmer : tout effacer" }).click();
+  await expect(page.locator(".career-step.done")).toHaveCount(0);
+  await expect(page.locator(".career-step.next")).toContainText("Stagiaire");
+});

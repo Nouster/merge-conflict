@@ -14,7 +14,7 @@ export interface SoundSettings {
 const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
 const DEFAULTS: SoundSettings = { ambiance: false, effets: false, asked: false };
 
-export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks";
+export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks" | "promo";
 
 /** Paliers de l'ambiance : tempo croissant avec le combo (×1 → ×3). */
 export const MUSIC_LEVELS = [72, 84, 98, 112, 128];
@@ -255,6 +255,13 @@ class Sound {
         [72, 76, 79].forEach((m, k) => this.note(b, this.mf(m), t + k * 0.04, 0.55, "triangle", 0.06, 4000));
         const n = Math.max(1, arg), st = goldStep(n) / 1000;
         for (let k = 0; k < n; k++) this.bell(this.mf(84 + [0, 2, 4, 7, 9, 12][k % 6]), t + 0.5 + k * st, 0.045, 0.4);
+        break;
+      }
+      case "promo": {
+        // #170 promotion : petite fanfare montante, puis une cloche
+        [67, 72, 76, 79].forEach((m, k) => this.note(b, this.mf(m), t + k * 0.09, 0.3, "triangle", 0.07, 4000));
+        this.bell(this.mf(84), t + 0.42, 0.1, 0.9);
+        this.bell(this.mf(91), t + 0.6, 0.05, 0.8);
         break;
       }
       case "end": {
