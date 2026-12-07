@@ -1,0 +1,74 @@
+import { expect, type Page } from "@playwright/test";
+import { incidentTimes, endOfDay } from "../src/hotfixcore";
+import type { Grid, Word } from "../src/types";
+import { loadGrid, selectWord } from "./helpers";
+
+// #173 Mode Hotfix : un appareil connu, donc des heures d'incident connues, et un joueur Junior.
+export const DEVICE = "e2e-device";
+export const DAY = "2026-12-07";
+export const [T0, T1] = incidentTimes(DAY, DEVICE);
+export const MIDNIGHT = endOfDay(DAY);
+export const KEY = "merge-conflict:hotfix:v1";
+
+/** 12 notions de niveau 1 (Junior, sans compléter un niveau) ; `few` : 5 notions seulement (Stagiaire). */
+export function notionsFor(few = false) {
+  const poo = loadGrid("poo", 1).words.slice(0, 6).map((w) => w.answer);
+  const sql = loadGrid("sql", 1).words.slice(0, 6).map((w) => w.answer);
+  return few ? { poo: poo.slice(0, 5) } : { poo, sql };
+}
+
+export async function seedHotfix(
+  page: Page,
+  opts: { few?: boolean; at?: number; state?: object; prefs?: object; sound?: boolean } = {},
+) {
+  await page.clock.install({ time: opts.at ?? T0 + 60_000 });
+  await page.clock.resume();
+  await page.addInitScript(
+    ([notions, state, prefs, snd]) => {
+      sessionStorage.setItem("merge-conflict:intro-seen", "1");
+      if (localStorage.getItem("e2e-seeded")) return;
+      localStorage.setItem("e2e-seeded", "1");
+      localStorage.setItem("merge-conflict:notions:v1", JSON.stringify(notions));
+      localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ "poo-1": { best: 500, stars: 2, plays: 1 } }));
+      localStorage.setItem("merge-conflict:hotfix:v1", JSON.stringify(state));
+      localStorage.setItem("merge-conflict:sound:v1", JSON.stringify({ ambiance: false, effets: snd, asked: true }));
+      if (prefs) localStorage.setItem("merge-conflict:settings:v1", JSON.stringify(prefs));
+    },
+    [notionsFor(opts.few), { device: DEVICE, count: 11, patch: 8, incidents: [], slots: [], hintSeen: false, ...opts.state }, opts.prefs ?? null, opts.sound ?? false] as const,
+  );
+}
+
+export interface StoredIncident {
+  n: number;
+  level: number;
+  theme: string;
+  status: string;
+  deadline?: number;
+  words: (Word & { theme: string })[];
+  tag?: string;
+  sla?: string;
+}
+
+export const stored = (page: Page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), KEY);
+export const incident = async (page: Page, n = 12): Promise<StoredIncident> => (await stored(page)).incidents.find((i: StoredIncident) => i.n === n);
+
+/** La grille du hotfix, au format des grilles (pour réutiliser les aides de saisie). */
+export const asGrid = (inc: StoredIncident) => ({ words: inc.words }) as unknown as Grid;
+
+/** Lance le hotfix depuis l'alerte et attend la fin du compte à rebours. */
+export async function startHotfix(page: Page) {
+  await page.locator(".hf-pager .hf-go").click();
+  await expect(page.locator(".hf-cd")).toBeVisible();
+  await expect(page.locator(".hf-cd")).toHaveCount(0, { timeout: 6000 });
+  return incident(page);
+}
+
+export async function commitWord(page: Page, inc: StoredIncident, i: number, text?: string) {
+  const g = asGrid(inc);
+  await selectWord(page, g, inc.words[i]);
+  await page.keyboard.type(text ?? inc.words[i].answer);
+  await page.keyboard.press("Enter");
+}
+
+/** Un mot faux de la bonne longueur. */
+export const wrong = (w: Word) => (w.answer[0] === "Z" ? "Y" : "Z") + w.answer.slice(1);

@@ -7,14 +7,16 @@ const KEY = IS_DEVELOP ? "merge-conflict:develop:settings:v1" : "merge-conflict:
 export interface Prefs {
   vibrations: boolean;
   reducedMotion: boolean;
+  /** #173 Notifications d'incident (opt-in, coupées par défaut). */
+  notifications: boolean;
 }
 
-const DEFAULTS: Prefs = { vibrations: true, reducedMotion: false };
+const DEFAULTS: Prefs = { vibrations: true, reducedMotion: false, notifications: false };
 
 export function getPrefs(): Prefs {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Prefs>;
-    return { vibrations: v.vibrations !== false, reducedMotion: v.reducedMotion === true };
+    return { vibrations: v.vibrations !== false, reducedMotion: v.reducedMotion === true, notifications: v.notifications === true };
   } catch {
     return { ...DEFAULTS };
   }

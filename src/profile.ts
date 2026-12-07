@@ -9,6 +9,7 @@ import { isNotionUnlocked, resetNotions } from "./notions";
 import { loadProgress, resetProgress } from "./storage";
 import { checksLabel } from "./checks";
 import { careerCard, rankPill } from "./grades";
+import { askNotificationPermission, resetHotfix } from "./hotfix";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
 
@@ -231,6 +232,23 @@ function toggle(label: string, hint: string, get: () => boolean, set: (on: boole
   return h("div", { class: "pf-set" }, h("div", {}, label, h("small", {}, hint)), sw);
 }
 
+/**
+ * #173 Notifications d'incident : coupées par défaut. Les activer demande la permission du système ;
+ * refusée, l'interrupteur revient sur « non ».
+ */
+function notificationsRow() {
+  const row = toggle("Notifications d'incident", "Être prévenu quand la prod tombe", () => getPrefs().notifications, (on) => {
+    setPrefs({ notifications: on });
+    if (!on) return;
+    void askNotificationPermission().then((ok) => {
+      if (ok) return;
+      setPrefs({ notifications: false });
+      row.querySelector(".pf-switch")?.setAttribute("aria-checked", "false");
+    });
+  });
+  return row;
+}
+
 /** [core] : son, vibrations, animations réduites. */
 function settingsCard() {
   return h(
@@ -241,6 +259,7 @@ function settingsCard() {
     toggle("Effets sonores", "Frappe, commits, merge…", () => sound.settings.effets, (on) => sound.set({ effets: on, asked: true })),
     toggle("Vibrations", "Sur les téléphones qui les gèrent", () => getPrefs().vibrations, (on) => setPrefs({ vibrations: on })),
     toggle("Animations réduites", "Moins d'effets à l'écran", () => getPrefs().reducedMotion, (on) => setPrefs({ reducedMotion: on })),
+    notificationsRow(),
     resetRow(),
   );
 }
@@ -340,6 +359,7 @@ function resetRow() {
     }
     resetProgress();
     resetNotions();
+    resetHotfix();
     armed = false;
     paint();
     document.querySelector(".pf-stats")?.replaceWith(statsCard());

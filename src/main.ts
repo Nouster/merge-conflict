@@ -19,6 +19,7 @@ import { ciRun } from "./endscreen";
 import { checkRow } from "./checks";
 import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
+import { HotfixRun, graphIncidents, hotfixHome, markShown, openHotfix, syncHotfix } from "./hotfix";
 import type { Grid, Result } from "./types";
 
 const app = document.getElementById("app")!;
@@ -28,13 +29,26 @@ ensureGradeSeen(); // #170 grade déjà atteint : pas de promotion rejouée
 startOffline();
 startInstall();
 let game: Game | null = null;
+let hotfix: HotfixRun | null = null;
+let homeWatch = 0;
 
 function route() {
+  // #173 Quitter un hotfix en cours (retour du navigateur) : confirmation d'abord, on reste sur la partie
+  if (hotfix?.active && location.hash !== hotfixHash) {
+    history.pushState(null, "", hotfixHash);
+    hotfix.guard();
+    return;
+  }
+  hotfix?.destroy();
+  hotfix = null;
   game?.destroy();
   game = null;
+  window.clearInterval(homeWatch);
+  const hf = location.hash.match(/^#\/hotfix\/(\d+)$/);
   const m = location.hash.match(/^#\/([a-z]+)\/(\d)$/);
   const grid = m ? gridFor(m[1], Number(m[2])) : undefined;
-  if (grid) play(grid);
+  if (hf) playHotfix(Number(hf[1]));
+  else if (grid) play(grid);
   else if (location.hash === "#/notions") notions();
   else if (location.hash === "#/profil") {
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Profil · Merge Conflict`;
@@ -48,9 +62,28 @@ function route() {
   window.scrollTo(0, 0);
 }
 
+let hotfixHash = "";
+
+/** #173 Lance le hotfix n ; s'il n'est plus jouable (déjà joué, expiré), retour à l'accueil. */
+function playHotfix(n: number) {
+  document.title = `${IS_DEVELOP ? "[develop] " : ""}Incident #${n} · Merge Conflict`;
+  hotfixHash = `#/hotfix/${n}`;
+  hotfix = openHotfix(app, n);
+  if (!hotfix) {
+    history.replaceState(null, "", "#/");
+    home();
+  }
+}
+
 function home() {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Merge Conflict · mots croisés pour devs`;
   const progress = loadProgress();
+  // #173 Incidents de prod : ceux qui viennent de tomber, et une vérification régulière tant que l'accueil est ouvert
+  const { state: hfState } = syncHotfix();
+  const hf = hotfixHome(hfState);
+  homeWatch = window.setInterval(() => {
+    if (syncHotfix().created.length) route();
+  }, 15_000);
 
   const hero = h(
     "header",
@@ -69,6 +102,7 @@ function home() {
     h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount())), patchNotesButton(), installButton()),
     patchNotesBanner(),
     identityNotice(),
+    hf.top,
     h("p", { class: "lead" }, "Des mots croisés pour développeurs. Chaque case où deux mots se croisent est un conflit à résoudre. Les cases dorées cachent le ", h("strong", {}, "merge final"), " : trouve-le avant d'avoir fini la grille."),
   );
 
@@ -80,7 +114,8 @@ function home() {
     const g = gridFor(theme, level);
     const t = THEMES.find((x) => x.id === theme);
     if (!g || !t) return;
-    graph.querySelectorAll("a.level.sel").forEach((a) => {
+    detail.classList.remove("hf-side");
+    graph.querySelectorAll(".sel").forEach((a) => {
       a.classList.remove("sel");
       a.removeAttribute("aria-current");
     });
@@ -102,6 +137,21 @@ function home() {
   };
   const graph = gitGraph(progress, {
     head: getHead(),
+    incidents: graphIncidents(hfState),
+    onIncident: (n, el) => {
+      if (!wide()) return hf.reopen(n); // téléphone : l'alerte revient, sans lancer le hotfix
+      const card = hf.side(n);
+      if (!card) return;
+      graph.querySelectorAll(".sel").forEach((a) => {
+        a.classList.remove("sel");
+        a.removeAttribute("aria-current");
+      });
+      el.classList.add("sel");
+      el.setAttribute("aria-current", "true");
+      detail.style.setProperty("--c", "#f85149");
+      detail.classList.add("hf-side");
+      detail.replaceChildren(...card);
+    },
     draw: takeGraphDraw(),
     progressSince: takeHomeChanges(progress),
     onLevel: (theme, level, el, e) => {
@@ -110,7 +160,8 @@ function home() {
       select(theme, level);
     },
   });
-  const themes = h("section", { class: "themes" }, h("h2", {}, "Branches"), h("div", { class: "gg-layout" }, graph, detail));
+  markShown(hfState);
+  const themes = h("section", { class: "themes" }, h("h2", {}, "Branches"), h("div", { class: "gg-layout" }, graph, detail), hf.note);
   const start = nextLevel(progress) ?? { theme: THEMES[0].id, level: 1 };
   select(start.theme, start.level);
 
