@@ -25,11 +25,13 @@ import { needsInit, loadOnboarding } from "./onboarding";
 import { playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
 import { HotfixRun, graphIncidents, hotfixHome, markShown, openHotfix, syncHotfix } from "./hotfix";
 import type { Grid, Result } from "./types";
+import { migrateWordHistory } from "./wordhistory";
 
 const app = document.getElementById("app")!;
 applyPrefs();
 ensureReadState(); // #169 notions déjà débloquées avant cette version : comptées comme lues
 ensureGradeSeen(); // #170 grade déjà atteint : pas de promotion rejouée
+migrateWordHistory(); // #176 mots déjà débloqués : une entrée d'historique au résultat inconnu
 startOffline();
 startInstall();
 let game: Game | null = null;

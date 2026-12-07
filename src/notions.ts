@@ -32,6 +32,9 @@ export const isNotionUnlocked = (theme: string, mot: string) => (read()[theme] ?
 
 export const unlockedNotions = (theme: string) => [...(read()[theme] ?? [])];
 
+/** Toutes les notions débloquées, par thème (#176 reprise de l'historique par mot). */
+export const allUnlockedNotions = (): Record<string, string[]> => read();
+
 /** git reset --hard : toutes les notions redeviennent verrouillées. */
 export function resetNotions() {
   try {

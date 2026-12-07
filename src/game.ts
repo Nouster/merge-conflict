@@ -2,6 +2,7 @@ import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, TH
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { sound } from "./audio";
 import { unlockNotion } from "./notions";
+import { recordWord } from "./wordhistory";
 import { checkPromotion } from "./grades";
 import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
@@ -49,6 +50,9 @@ interface WordState {
   solved: boolean;
   pts: number;
   lastAttempt: string; // dernière proposition refusée : la revalider telle quelle ne compte pas une 2e erreur
+  /** #176 Un jeton a servi sur ce mot (lettre révélée, linter) et ses erreurs, pour l'historique par mot. */
+  tokenUsed?: boolean;
+  wordErrors?: number;
   clueEl?: HTMLElement;
   /** Mot refusé : marqueurs de conflit git affichés autour de lui jusqu'à sa résolution (#95). */
   conflict?: { frame: HTMLElement; ours: HTMLElement; theirs: HTMLElement; pill: HTMLElement };
@@ -845,6 +849,7 @@ export class Game {
       this.pipeSounds(failAt + 1);
       sound.sfx("fail", end);
       this.addError(0, end);
+      w.wordErrors = (w.wordErrors ?? 0) + 1;
       this.markConflict(w);
       vibrate([40, 30, 40]);
       this.showToast(`<span class="danger">Build failing sur ${label} : ${wrong} lettre${wrong > 1 ? "s" : ""} en rouge à corriger.</span>`);
@@ -852,6 +857,7 @@ export class Game {
     } else {
       // Niveau 2 : on dit seulement que le mot est faux
       this.addError(SCORE.wordError, 300);
+      w.wordErrors = (w.wordErrors ?? 0) + 1;
       sound.sfx("err");
       this.conflict(w, `−${SCORE.wordError}`);
       this.markConflict(w, true);
@@ -872,9 +878,13 @@ export class Game {
 
   private solve(w: WordState, mode: "normal" | "revealed" = "normal") {
     w.solved = true;
-    if (THEMES.some((t) => t.id === w.theme)) unlockNotion(w.theme, w.answer); // la fiche de ce mot devient consultable
-    checkPromotion(); // #170 monter en grade, tout de suite après le mot
     const anyRevealed = w.cells.some((c) => this.cells.get(c)!.revealed);
+    if (THEMES.some((t) => t.id === w.theme)) {
+      unlockNotion(w.theme, w.answer); // la fiche de ce mot devient consultable
+      // #176 Historique par mot : trouvé seul, avec un jeton, ou révélé
+      recordWord(w.theme, w.answer, mode === "revealed" ? "revealed" : w.tokenUsed || anyRevealed ? "token" : "solo", w.wordErrors ?? 0);
+    }
+    checkPromotion(); // #170 monter en grade, tout de suite après le mot
     let pts = 0;
     if (mode === "revealed") {
       this.streak = 0;
@@ -1068,6 +1078,7 @@ export class Game {
     const cell = this.cells.get(this.current.cell)!;
     if (this.isLocked(cell.key)) return this.showToast("Cette case est déjà validée : sélectionne-en une autre.");
     if (!this.spend(TOKEN_COST.letter)) return;
+    for (const w of this.words) if (!w.solved && w.cells.includes(cell.key)) w.tokenUsed = true;
     cell.value = cell.answer;
     cell.revealed = true;
     cell.state = "revealed";
@@ -1084,6 +1095,7 @@ export class Game {
     const filled = w.cells.map((c) => this.cells.get(c)!).filter((c) => c.value && !c.revealed);
     if (!filled.length) return this.showToast("Remplis au moins une lettre avant de vérifier.");
     if (!this.spend(TOKEN_COST.check)) return;
+    w.tokenUsed = true;
     let wrong = 0;
     for (const c of filled) {
       c.state = c.value === c.answer ? "correct" : "wrong";
@@ -1122,6 +1134,7 @@ export class Game {
     // Les conflits d'abord : ils cassent le combo avant que les bons mots ne comptent
     for (const w of bad) {
       this.addError(SCORE.mergeConflict, 300);
+      w.wordErrors = (w.wordErrors ?? 0) + 1;
       for (const key of w.cells) {
         const c = this.cells.get(key)!;
         if (!this.isLocked(key)) c.state = "wrong";
