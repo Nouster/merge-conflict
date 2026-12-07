@@ -4,6 +4,9 @@
 - **English** for everything Git and release related: commit messages, branch names, issue and pull request titles and descriptions, labels, release names, `CHANGELOG.md` (patch notes).
 - **French** for the game itself: user interface, grids, clues, "Did you know?" facts and notion cards (`content/`). Code comments may stay in French.
 
+## Content
+- Every grid, clue, "Did you know?" fact and notion card follows the content quality guide: [`content/GUIDE.md`](content/GUIDE.md).
+
 ## Workflow
 1. Ideas are discussed first. UI and gameplay work then goes through mockups (see Mockups): **no GitHub issue before the owner approves the mockup**; the issue is created afterwards and holds the approved decisions. Fixes, docs and CI changes start directly with an issue. Issues are in English, labelled, in a milestone.
 2. Branch from `develop`: `feat/<n>-…`, `fix/<n>-…`, `content/<n>-…`, `ci/<n>-…`, `docs/<n>-…`, `chore/<n>-…`.
