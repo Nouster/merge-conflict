@@ -1,7 +1,7 @@
 // Fiche détaillée d'une notion, affichée par-dessus le jeu. Jamais accessible si le mot n'est pas débloqué.
 import fiches from "virtual:fiches";
 import { h } from "./dom";
-import { isNotionUnlocked } from "./notions";
+import { isNotionUnlocked, markNotionRead } from "./notions";
 
 let current: { overlay: HTMLElement; opener: Element | null; close: () => void } | null = null;
 
@@ -22,6 +22,7 @@ export function openFiche(theme: string, mot: string): boolean {
   const body = h("article", { class: "fiche-body" });
   const render = (m: string) => {
     const f = fiches[theme][m];
+    markNotionRead(theme, m); // #169 plus de point « non lue » sur la page Notions
     const parts: (HTMLElement | null)[] = [
       h("p", { class: "fiche-kicker" }, h("span", { class: "tag" }, "fiche"), ` niveau ${f.niveau} · `, h("code", {}, f.mot)),
       h("h2", { id: "fiche-titre" }, f.titre),
@@ -78,6 +79,7 @@ export function openFiche(theme: string, mot: string): boolean {
     document.documentElement.classList.remove("fiche-on");
     current = null;
     if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+    window.dispatchEvent(new CustomEvent("merge-conflict:fiche-closed"));
   };
   closeBtn.addEventListener("click", close);
   overlay.addEventListener("click", (e) => {

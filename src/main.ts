@@ -5,10 +5,11 @@ import { COMMIT, IS_DEVELOP } from "./env";
 import { playIntro, shouldPlayIntro } from "./intro";
 import { sound } from "./audio";
 import { Game } from "./game";
-import { fichesOf, openFiche } from "./fiche";
+import { fichesOf } from "./fiche";
 import { gitGraph, nextLevel, takeGraphDraw } from "./graph";
 import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes";
-import { isNotionUnlocked } from "./notions";
+import { ensureReadState, isNotionUnlocked } from "./notions";
+import { notionsPage, saveBranch } from "./notionspage";
 import { getHead, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profileChip, profilePage } from "./profile";
 import { applyPrefs } from "./settings";
@@ -21,6 +22,7 @@ import type { Grid, Result } from "./types";
 
 const app = document.getElementById("app")!;
 applyPrefs();
+ensureReadState(); // #169 notions déjà débloquées avant cette version : comptées comme lues
 startOffline();
 startInstall();
 let game: Game | null = null;
@@ -147,57 +149,10 @@ function notionCount() {
   return `${all.filter(Boolean).length} / ${all.length}`;
 }
 
-/** Page Notions : toutes les fiches débloquées pour réviser, les autres verrouillées sans titre. */
+/** Page Notions (#169) : une branche et un niveau à la fois. */
 function notions() {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Notions · Merge Conflict`;
-  const themes = THEMES.filter((t) => t.available && fichesOf(t.id).length);
-  const total = themes.reduce((n, t) => n + fichesOf(t.id).length, 0);
-  const unlocked = themes.reduce((n, t) => n + fichesOf(t.id).filter((f) => isNotionUnlocked(t.id, f.mot)).length, 0);
-  const first = gridFor("poo", 1);
-
-  app.replaceChildren(
-    h(
-      "main",
-      { class: "home notions" },
-      h("p", {}, h("a", { class: "back", href: "#/" }, "← Accueil")),
-      h("h1", {}, "Notions"),
-      h("p", { class: "lead", id: "notion-count" }, h("strong", {}, `${unlocked} / ${total}`), " notions débloquées"),
-      unlocked === 0
-        ? h(
-            "div",
-            { class: "notions-empty" },
-            h("p", {}, "Aucune notion débloquée pour l'instant. Chaque mot trouvé dans une grille débloque sa fiche : définition, analogie, exemple concret (Java, SQL, shell…) et pièges à éviter."),
-            first ? h("a", { class: "btn primary", href: `#/${first.theme}/${first.level}` }, "Jouer la première grille →") : null,
-          )
-        : null,
-      ...themes.map((t) =>
-        h(
-          "section",
-          { class: "notion-theme" },
-          h("h2", {}, t.short, " ", h("small", { class: "muted" }, t.name)),
-          ...LEVELS.map((l) => {
-            const list = fichesOf(t.id).filter((f) => f.niveau === l.level);
-            if (!list.length) return null;
-            const got = list.filter((f) => isNotionUnlocked(t.id, f.mot)).length;
-            return h(
-              "div",
-              { class: "notion-level" },
-              h("h3", {}, `Niveau ${l.level}`, h("small", { class: "muted" }, ` · ${got} / ${list.length}`)),
-              h(
-                "ul",
-                { class: "notion-list" },
-                ...list.map((f) =>
-                  isNotionUnlocked(t.id, f.mot)
-                    ? h("li", {}, h("button", { class: "notion", type: "button", onclick: () => openFiche(t.id, f.mot) }, f.titre))
-                    : h("li", {}, h("span", { class: "notion locked" }, "🔒 À débloquer en jouant")),
-                ),
-              ),
-            );
-          }),
-        ),
-      ),
-    ),
-  );
+  app.replaceChildren(notionsPage());
 }
 
 function play(grid: Grid) {
@@ -234,7 +189,7 @@ function end(grid: Grid, r: Result) {
       { class: "actions" },
       next ? h("a", { class: "btn primary", href: `#/${next.theme}/${next.level}` }, `Niveau ${next.level} →`) : null,
       h("button", { class: "btn", onclick: () => { dialog.close(); route(); } }, "Rejouer"),
-      h("a", { class: "btn", href: "#/notions" }, "Voir les notions débloquées"),
+      h("a", { class: "btn", href: "#/notions", onclick: () => saveBranch(grid.theme) }, "Voir les notions débloquées"),
       h("a", { class: "btn", href: "#/" }, "Accueil"),
     ),
   );

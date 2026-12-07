@@ -36,7 +36,63 @@ export const unlockedNotions = (theme: string) => [...(read()[theme] ?? [])];
 export function resetNotions() {
   try {
     localStorage.removeItem(KEY);
+    localStorage.removeItem(READ_KEY);
+    localStorage.removeItem(FULL_KEY);
   } catch {
     /* navigation privée */
+  }
+}
+
+// #169 Fiches lues : une notion débloquée mais jamais ouverte garde un point vert sur la page Notions.
+const READ_KEY = IS_DEVELOP ? "merge-conflict:develop:notions-read:v1" : "merge-conflict:notions-read:v1";
+
+function readSet(): Unlocked | null {
+  try {
+    const raw = localStorage.getItem(READ_KEY);
+    if (raw === null) return null;
+    const v = JSON.parse(raw) as unknown;
+    return v && typeof v === "object" && !Array.isArray(v) ? (v as Unlocked) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeRead(all: Unlocked) {
+  try {
+    localStorage.setItem(READ_KEY, JSON.stringify(all));
+  } catch {
+    /* navigation privée */
+  }
+}
+
+/** Première visite avec cette fonction : les notions déjà débloquées comptent comme lues (pas de points partout). */
+export function ensureReadState() {
+  if (readSet() === null) writeRead(read());
+}
+
+export function markNotionRead(theme: string, mot: string) {
+  const all = readSet() ?? read();
+  const list = new Set(all[theme] ?? []);
+  if (list.has(mot)) return;
+  list.add(mot);
+  all[theme] = [...list];
+  writeRead(all);
+}
+
+export const isNotionRead = (theme: string, mot: string) => ((readSet() ?? read())[theme] ?? []).includes(mot);
+
+// #169 Niveaux vus complets sur la page Notions : un niveau complété depuis la dernière visite brille une fois.
+const FULL_KEY = IS_DEVELOP ? "merge-conflict:develop:notions-full:v1" : "merge-conflict:notions-full:v1";
+
+/** Renvoie les niveaux (« poo-1 ») complets qui ne l'étaient pas à la dernière visite, et retient la liste actuelle. */
+export function takeNewlyFullLevels(full: string[]): string[] {
+  try {
+    const raw = localStorage.getItem(FULL_KEY);
+    localStorage.setItem(FULL_KEY, JSON.stringify(full));
+    if (raw === null) return []; // première visite : rien à faire briller
+    const before = new Set(JSON.parse(raw) as string[]);
+    return full.filter((k) => !before.has(k));
+  } catch {
+    return [];
   }
 }

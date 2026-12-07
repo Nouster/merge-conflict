@@ -30,7 +30,8 @@ test("site develop : notions débloquées gardées à part de la production", as
   await open(page, g);
   await guessMystery(page, g.mystery.answer);
   const keys = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes("notions")));
-  expect(keys).toEqual(["merge-conflict:develop:notions:v1"]);
+  expect(keys).toContain("merge-conflict:develop:notions:v1");
+  for (const k of keys) expect(k).toMatch(/^merge-conflict:develop:/); // #169 notions lues et niveaux complets aussi
 });
 
 test("#116 develop a son propre manifeste : les deux apps s'installent côte à côte", async ({ page, request }) => {
