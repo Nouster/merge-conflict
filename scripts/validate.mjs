@@ -4,7 +4,7 @@
 // Lancé par la CI avant chaque build.
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { validateGrid } from "./lib/grid.mjs";
+import { densityErrors, validateGrid } from "./lib/grid.mjs";
 import { validateAllFiches } from "./lib/fiches.mjs";
 import { parseChangelog } from "./lib/changelog.mjs";
 
@@ -18,6 +18,7 @@ if (!files.length) {
   process.exit(1);
 }
 
+const notDense = [];
 for (const f of files) {
   const grid = JSON.parse(readFileSync(join(gridDir, f), "utf8"));
   const errors = validateGrid(grid);
@@ -32,11 +33,20 @@ for (const f of files) {
       errors.push("la grille ne correspond plus au contenu : lance « npm run grids » et commite le résultat");
   }
 
+  // #182 Densité : erreur pour une grille « dense », simple avertissement pour une grille pas encore densifiée
+  const density = densityErrors(grid);
+  if (grid.dense) errors.push(...density);
+  else if (density.length) notDense.push(grid.id);
+  const srcDense = existsSync(srcPath) && JSON.parse(readFileSync(srcPath, "utf8")).dense;
+  if (!!srcDense !== !!grid.dense) errors.push("la grille ne correspond plus au contenu (dense) : lance « npm run grids »");
+
   if (errors.length) {
     failed = true;
     console.error(`✗ ${f}\n  - ${errors.join("\n  - ")}`);
   } else console.log(`✓ ${f}`);
 }
+
+if (notDense.length) console.warn(`⚠ ${notDense.length} grille(s) pas encore densifiée(s) (14/16/18 mots, 13 colonnes, 45 % rempli) : ${notDense.join(", ")}`);
 
 // Fiches notions. FICHES_STRICT=1 : un mot de grille sans fiche fait échouer la validation.
 const fiches = validateAllFiches(root, { strict: process.env.FICHES_STRICT === "1" });
