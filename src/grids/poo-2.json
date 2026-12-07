@@ -72,6 +72,9 @@
       "col": 1,
       "answer": "ABSTRAITE",
       "clue": "Classe qu'on ne peut pas instancier.",
+      "alt": [
+        "`new Forme()` refusé : Forme est une classe ___."
+      ],
       "fact": "Une classe abstraite peut contenir du code, contrairement à une interface classique."
     },
     {
@@ -81,6 +84,9 @@
       "col": 1,
       "answer": "SURCHARGE",
       "clue": "Même nom, signatures différentes, dans la même classe.",
+      "alt": [
+        "`afficher(int)` et `afficher(String)` côte à côte."
+      ],
       "fact": "Java et C# gèrent la surcharge. PHP et Python non : une seule méthode par nom."
     },
     {
@@ -90,6 +96,9 @@
       "col": 3,
       "answer": "COMPOSITION",
       "clue": "Relation « a un » : la partie disparaît avec le tout.",
+      "alt": [
+        "Une maison et ses pièces : si la maison est détruite, les pièces aussi."
+      ],
       "fact": "« Préférer la composition à l'héritage » est un conseil célèbre du livre du Gang of Four (1994)."
     },
     {
@@ -99,6 +108,9 @@
       "col": 5,
       "answer": "STATIQUE",
       "clue": "Appartient à la classe, pas à ses instances.",
+      "alt": [
+        "On l'appelle par le nom de la classe : `Math.max(a, b)`."
+      ],
       "fact": "Une méthode statique n'a pas accès à this : il n'y a pas d'objet courant."
     },
     {
@@ -108,6 +120,9 @@
       "col": 0,
       "answer": "POLYMORPHISME",
       "clue": "Un même appel, des comportements différents.",
+      "alt": [
+        "`Animal a = new Chat(); a.crier();` : c'est le chat qui miaule."
+      ],
       "fact": "Le mot vient du grec : « plusieurs formes »."
     },
     {
@@ -117,6 +132,9 @@
       "col": 0,
       "answer": "AGREGATION",
       "clue": "Relation « a un » : la partie survit au tout.",
+      "alt": [
+        "Une équipe et ses joueurs : l'équipe dissoute, les joueurs restent."
+      ],
       "fact": "En UML, l'agrégation se dessine avec un losange vide, la composition avec un losange plein."
     },
     {
@@ -126,6 +144,9 @@
       "col": 1,
       "answer": "ACCESSEUR",
       "clue": "Méthode qui lit un attribut privé.",
+      "alt": [
+        "`getNom()` en est un."
+      ],
       "fact": "En anglais : getter. Son partenaire qui modifie la valeur est le mutateur, ou setter."
     },
     {
@@ -135,6 +156,9 @@
       "col": 9,
       "answer": "REDEFINITION",
       "clue": "La classe fille réécrit ce que sa mère faisait déjà.",
+      "alt": [
+        "`@Override` signale ce mécanisme."
+      ],
       "fact": "En anglais : override. Java propose l'annotation @Override pour que le compilateur vérifie."
     },
     {
@@ -144,6 +168,9 @@
       "col": 12,
       "answer": "PROTEGE",
       "clue": "Visible en famille : la classe et ses héritières.",
+      "alt": [
+        "Ni public ni privé : accessible aussi aux classes filles."
+      ],
       "fact": "En Java, protected donne aussi accès à tout le package, ce qui surprend souvent."
     },
     {
@@ -153,6 +180,9 @@
       "col": 7,
       "answer": "PRIVE",
       "clue": "Visible seulement depuis l'intérieur de la classe.",
+      "alt": [
+        "`private` en français."
+      ],
       "fact": "En Python, rien n'est vraiment privé : le préfixe _ est une convention entre développeurs."
     }
   ]

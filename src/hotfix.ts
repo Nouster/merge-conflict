@@ -1,7 +1,7 @@
 // #173 Mode Hotfix : deux incidents de prod par jour, à des heures imprévisibles, à partir du grade Junior.
 // Les règles pures (planning, chrono, SLA, grille) sont dans hotfixcore.ts ; ici, le stockage, l'accueil et la partie.
 import { GRIDS, LEVELS, THEMES } from "./config";
-import { h } from "./dom";
+import { clueHtml, h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { sound } from "./audio";
 import { reducedMotion, vibrate } from "./fx";
@@ -84,7 +84,7 @@ function pools(): LevelPool[] {
     const seen = new Map<string, LevelPool["seen"][number]>();
     for (const g of grids)
       for (const w of g.words)
-        if (!seen.has(w.answer) && isNotionUnlocked(g.theme, w.answer)) seen.set(w.answer, { answer: w.answer, clue: w.clue, fact: w.fact, theme: g.theme });
+        if (!seen.has(w.answer) && isNotionUnlocked(g.theme, w.answer)) seen.set(w.answer, { answer: w.answer, clue: w.clue, fact: w.fact, theme: g.theme, alt: w.alt });
     return { level, played: grids.filter((g) => progress[g.id]).map((g) => g.theme), seen: [...seen.values()] };
   });
 }
@@ -604,7 +604,17 @@ export class HotfixRun {
         "div",
         { class: "hf-pm" },
         h("h3", {}, "## Post-mortem"),
-        ...missed.map((w) => h("div", { class: "hf-pmr" }, h("span", { class: "hf-dot", style: `--c: ${themeColor(w.theme)}`, title: w.theme }), h("b", {}, w.answer), h("span", { class: "muted" }, w.clue))),
+        ...missed.map((w) => {
+          // #177 La définition du hotfix, puis celle d'origine quand c'était une alternative
+          const orig = this.inc.words.find((x) => x.answer === w.answer)?.orig;
+          return h(
+            "div",
+            { class: "hf-pmr" },
+            h("span", { class: "hf-dot", style: `--c: ${themeColor(w.theme)}`, title: w.theme }),
+            h("b", {}, w.answer),
+            h("span", { class: "hf-pmc" }, h("span", { class: "muted", html: clueHtml(w.clue) }), orig ? h("span", { class: "hf-orig" }, "définition d'origine : ", h("span", { html: clueHtml(orig) })) : null),
+          );
+        }),
       ),
     );
   }

@@ -155,3 +155,21 @@ test("tirage : niveau joué avec au moins 6 mots vus, le même tirage pour la m�
   }
   assert.equal(drawIncident(pools.slice(0, 2), 1), null);
 });
+
+test("#177 hotfixClue : l'alternative si elle existe, sinon la définition d'origine", async () => {
+  const { hotfixClue } = await import("../../src/hotfixcore.ts");
+  assert.deepEqual(hotfixClue({ clue: "Origine", alt: ["Autre"] }), { clue: "Autre", orig: "Origine" });
+  assert.deepEqual(hotfixClue({ clue: "Origine" }), { clue: "Origine" });
+  assert.deepEqual(hotfixClue({ clue: "Origine", alt: ["  "] }), { clue: "Origine" });
+});
+
+test("#177 buildCrossword garde la définition d'origine à côté de l'alternative", async () => {
+  const { buildCrossword, rng } = await import("../../src/hotfixcore.ts");
+  const words = ["COMMIT", "MERGE", "BRANCHE", "REBASE"].map((answer) => ({ answer, clue: `def ${answer}`, fact: "f", theme: "git", alt: [`alt ${answer}`] }));
+  const g = buildCrossword(words, rng(7));
+  assert.ok(g);
+  for (const w of g.words) {
+    assert.equal(w.clue, `alt ${w.answer}`);
+    assert.equal(w.orig, `def ${w.answer}`);
+  }
+});

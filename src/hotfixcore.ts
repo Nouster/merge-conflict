@@ -126,6 +126,8 @@ export interface HotfixWord {
   clue: string;
   fact: string;
   theme: string;
+  /** #177 Définition d'origine, gardée pour le post-mortem quand `clue` est une alternative. */
+  orig?: string;
   number: number;
   dir: "across" | "down";
   row: number;
@@ -237,7 +239,15 @@ export interface Candidate {
   clue: string;
   fact: string;
   theme: string;
+  /** #177 Définitions alternatives : en Hotfix, la première remplace la définition d'origine. */
+  alt?: string[];
 }
+
+/** #177 Définition montrée en Hotfix : l'alternative si le mot en a une, sinon la définition d'origine. */
+export const hotfixClue = (w: Pick<Candidate, "clue" | "alt">): { clue: string; orig?: string } => {
+  const alt = w.alt?.find((a) => a.trim());
+  return alt ? { clue: alt, orig: w.clue } : { clue: w.clue };
+};
 
 export interface LevelPool {
   level: number;
@@ -376,7 +386,7 @@ function numbered(placed: Placed[]): HotfixWord[] {
     return ar - zr || ac - zc;
   });
   return list
-    .map((p) => ({ answer: p.w.answer, clue: p.w.clue, fact: p.w.fact, theme: p.w.theme, number: starts.indexOf(key(p.row, p.col)) + 1, dir: p.dir, row: p.row, col: p.col }))
+    .map((p) => ({ answer: p.w.answer, ...hotfixClue(p.w), fact: p.w.fact, theme: p.w.theme, number: starts.indexOf(key(p.row, p.col)) + 1, dir: p.dir, row: p.row, col: p.col }))
     .sort((a, z) => a.number - z.number || (a.dir === z.dir ? 0 : a.dir === "across" ? -1 : 1));
 }
 

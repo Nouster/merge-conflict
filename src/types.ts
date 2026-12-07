@@ -10,6 +10,8 @@ export interface Word {
   fact: string;
   /** #173 Hotfix : branche d'origine du mot (les mots viennent de plusieurs branches). */
   theme?: string;
+  /** #177 Définitions alternatives, montrées en Hotfix à la place de la définition d'origine. */
+  alt?: string[];
 }
 
 export interface Grid {

@@ -60,6 +60,9 @@
       "col": 3,
       "answer": "MONITORING",
       "clue": "Prometheus + Grafana : surveiller en continu CPU, mémoire, erreurs.",
+      "alt": [
+        "Tableaux de bord et métriques qui surveillent la prod en continu."
+      ],
       "fact": "Les quatre « signaux d'or » de Google : latence, trafic, erreurs et saturation."
     },
     {
@@ -69,6 +72,9 @@
       "col": 0,
       "answer": "ORCHESTRATION",
       "clue": "Démarrer, répartir, redémarrer et mettre à l'échelle des conteneurs automatiquement.",
+      "alt": [
+        "Ce que fait Kubernetes : placer, relancer et répartir des conteneurs."
+      ],
       "fact": "Avant Kubernetes, Google faisait tourner ses services avec un orchestrateur interne appelé Borg."
     },
     {
@@ -78,6 +84,9 @@
       "col": 0,
       "answer": "SCALABILITE",
       "clue": "`replicas: 10` : tenir la charge en ajoutant des machines.",
+      "alt": [
+        "Capacité à tenir dix fois plus d'utilisateurs en ajoutant des ressources."
+      ],
       "fact": "On distingue l'échelle horizontale (plus de machines) de l'échelle verticale (une machine plus puissante)."
     },
     {
@@ -87,6 +96,9 @@
       "col": 7,
       "answer": "ALERTE",
       "clue": "`if: erreurs > 5 % pendant 5 min` → on réveille quelqu'un.",
+      "alt": [
+        "Notification envoyée quand une métrique franchit un seuil."
+      ],
       "fact": "Trop de notifications inutiles finissent par être ignorées : on parle de fatigue des alertes."
     },
     {
@@ -96,6 +108,9 @@
       "col": 1,
       "answer": "KUBERNETES",
       "clue": "`kubectl apply -f deployment.yaml`",
+      "alt": [
+        "Abrégé K8s : il fait tourner des pods sur un cluster."
+      ],
       "fact": "Le nom vient du grec : « timonier ». On l'abrège souvent en K8s (8 lettres entre le K et le s)."
     },
     {
@@ -105,6 +120,9 @@
       "col": 4,
       "answer": "OBSERVABILITE",
       "clue": "Logs + métriques + traces : comprendre ce qui se passe de l'extérieur.",
+      "alt": [
+        "Pouvoir répondre à « pourquoi c'est lent ? » grâce aux logs, métriques et traces."
+      ],
       "fact": "OpenTelemetry est devenu le standard ouvert pour collecter ces trois types de données."
     },
     {
@@ -114,6 +132,9 @@
       "col": 12,
       "answer": "INFRA",
       "clue": "`terraform apply` : l'___ décrite dans du code (as code).",
+      "alt": [
+        "Serveurs, réseaux et bases, décrits en code avec Terraform : l'___ as code."
+      ],
       "fact": "Décrire ses serveurs dans des fichiers versionnés permet de recréer un environnement à l'identique."
     },
     {
@@ -123,6 +144,9 @@
       "col": 2,
       "answer": "CANARY",
       "clue": "`trafic: 5 %` vers la nouvelle version, 95 % vers l'ancienne.",
+      "alt": [
+        "Déployer d'abord pour une petite part des utilisateurs, comme l'oiseau des mineurs."
+      ],
       "fact": "Le nom vient des canaris que les mineurs emportaient : ils détectaient le grisou avant les hommes."
     },
     {
@@ -132,6 +156,9 @@
       "col": 7,
       "answer": "ROLLBACK",
       "clue": "`kubectl rollout undo deployment/api` : revenir à la version précédente.",
+      "alt": [
+        "La nouvelle version plante : on revient vite à la précédente."
+      ],
       "fact": "Garder la version précédente prête permet de revenir en arrière en quelques secondes."
     },
     {
@@ -141,6 +168,9 @@
       "col": 10,
       "answer": "SECRET",
       "clue": "`${{ secrets.TOKEN }}` : valeur sensible jamais écrite dans le code.",
+      "alt": [
+        "Mot de passe ou jeton qu'on ne commite jamais."
+      ],
       "fact": "GitHub masque automatiquement ces valeurs dans les journaux de la pipeline."
     }
   ]

@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: In a Hotfix, words you already know come with a different clue, so you recall the notion rather than the sentence; the post-mortem shows both clues
 - fix: OOP level 3 clues are all in Java now, and the Singleton, Factory and Observer clues ask you to spot the pattern in a short code excerpt
 - feat: First launch opens a short guided game, git init, that teaches typing, combos, tokens and the final merge in 8 hints; later, hint bubbles explain each new rule the first time you meet it, and a git help button replaces the rules block of the home page
 - feat: Hotfix mode: from the Junior grade, a prod incident drops twice a day at unpredictable times; fix 6 words you already know before the clock runs out (+10 s per word, −5 s per error) to ship a patch tag and an SLA grade

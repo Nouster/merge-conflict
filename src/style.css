@@ -1103,6 +1103,9 @@ button:focus-visible, a.btn:focus-visible, a.back:focus-visible { outline: 2px s
 .hf-pmr { display: flex; align-items: baseline; gap: 8px; font-size: .82rem; }
 .hf-pmr .hf-dot { align-self: center; margin: 0; }
 .hf-pmr b { font-family: var(--mono); flex: none; }
+.hf-pmc { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hf-orig { font-size: .74rem; color: #8b949e; }
+.hf-orig::before { content: "↳ "; color: #6e7681; }
 .btn.hf-main { align-self: flex-start; min-height: 44px; font-family: var(--mono); font-weight: 700; background: #238636; border-color: #2ea043; }
 
 /* Animations réduites : les entrées deviennent des fondus de 0,3 s, les flashs et les ±s un fondu de 1,1 s, sans pulsation */

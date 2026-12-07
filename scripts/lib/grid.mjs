@@ -197,6 +197,20 @@ export function letterMap(width, height, words) {
   return { map, errors };
 }
 
+const tokens = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().split(/[^A-Z]+/);
+
+/** #177 `alt`, s'il est là : liste non vide de définitions non vides, sans la réponse dedans. */
+export function altErrors(w) {
+  if (w.alt === undefined) return [];
+  if (!Array.isArray(w.alt) || !w.alt.length) return [`${w.answer} : « alt » doit être une liste non vide`];
+  const errors = [];
+  for (const a of w.alt) {
+    if (typeof a !== "string" || !a.trim()) errors.push(`${w.answer} : définition alternative vide`);
+    else if (tokens(a).includes(w.answer)) errors.push(`${w.answer} : la définition alternative contient la réponse`);
+  }
+  return errors;
+}
+
 /** Vérifie une grille générée. Renvoie la liste des problèmes (vide si tout va bien). */
 export function validateGrid(grid) {
   const errors = [];
@@ -209,6 +223,7 @@ export function validateGrid(grid) {
     if (!/^[A-Z]{2,}$/.test(w.answer)) errors.push(`${w.answer} : seulement des majuscules sans accent`);
     if (!w.clue?.trim()) errors.push(`${w.answer} : définition manquante`);
     if (!w.fact?.trim()) errors.push(`${w.answer} : « Le savais-tu ? » manquant`);
+    errors.push(...altErrors(w));
   }
   const answers = words.map((w) => w.answer);
   if (new Set(answers).size !== answers.length) errors.push("mot en double");

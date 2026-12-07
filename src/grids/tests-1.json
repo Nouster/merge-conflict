@@ -60,6 +60,9 @@
       "col": 7,
       "answer": "BUG",
       "clue": "Défaut dans un programme.",
+      "alt": [
+        "Erreur dans le code qui produit un mauvais comportement."
+      ],
       "fact": "En 1947, l'équipe de Grace Hopper a retrouvé un vrai papillon de nuit coincé dans un relais du Mark II, et l'a collé dans le journal de bord."
     },
     {
@@ -69,6 +72,9 @@
       "col": 1,
       "answer": "ANNOTATION",
       "clue": "@Test en est une : elle marque une méthode de test.",
+      "alt": [
+        "`@BeforeEach` en est une."
+      ],
       "fact": "JUnit 3 reconnaissait les tests à leur nom, qui devait commencer par « test ». Les annotations sont arrivées avec JUnit 4, en 2006."
     },
     {
@@ -78,6 +84,9 @@
       "col": 3,
       "answer": "ASSERTION",
       "clue": "Affirmation vérifiée par le test : si elle est fausse, le test échoue.",
+      "alt": [
+        "Sans elle, un test exécute du code mais ne vérifie rien."
+      ],
       "fact": "En Java, le mot-clé assert existe aussi, mais il est désactivé par défaut : il faut lancer la JVM avec -ea."
     },
     {
@@ -87,6 +96,9 @@
       "col": 6,
       "answer": "DEBUG",
       "clue": "Chercher et corriger la cause d'un défaut.",
+      "alt": [
+        "Point d'arrêt, pas à pas, inspection des variables : on ___."
+      ],
       "fact": "Les points d'arrêt existent depuis les années 1940 : on modifiait physiquement des câbles pour arrêter la machine."
     },
     {
@@ -96,6 +108,9 @@
       "col": 0,
       "answer": "ECHEC",
       "clue": "Ce que signale un test dont l'assertion est fausse.",
+      "alt": [
+        "`expected: <4> but was: <5>` : le test signale un ___."
+      ],
       "fact": "JUnit distingue l'échec (une assertion fausse) de l'erreur (une exception inattendue)."
     },
     {
@@ -105,6 +120,9 @@
       "col": 5,
       "answer": "VERT",
       "clue": "Couleur d'un test qui passe.",
+      "alt": [
+        "Couleur du TDD qui suit l'échec : le test passe enfin."
+      ],
       "fact": "Le cycle du TDD se résume en trois mots : rouge, vert, refactor."
     },
     {
@@ -114,6 +132,9 @@
       "col": 8,
       "answer": "JUNIT",
       "clue": "Le framework de tests le plus utilisé en Java.",
+      "alt": [
+        "`import org.___.jupiter.api.Test;`"
+      ],
       "fact": "JUnit a été écrit en 1997 par Kent Beck et Erich Gamma pendant un vol entre Zurich et Atlanta."
     },
     {
@@ -123,6 +144,9 @@
       "col": 1,
       "answer": "FAIL",
       "clue": "Méthode de JUnit qui fait échouer le test à coup sûr.",
+      "alt": [
+        "`___(\"ne devrait pas arriver\");`"
+      ],
       "fact": "fail() sert par exemple à marquer une branche de code qui ne devrait jamais être atteinte pendant le test."
     },
     {
@@ -132,6 +156,9 @@
       "col": 3,
       "answer": "UNITAIRE",
       "clue": "Se dit d'un test qui vérifie une petite partie du code, isolée du reste.",
+      "alt": [
+        "Test rapide d'une seule classe ou d'une seule méthode."
+      ],
       "fact": "Un bon test unitaire tourne en quelques millisecondes : on peut en lancer des milliers à chaque modification."
     },
     {
@@ -141,6 +168,9 @@
       "col": 6,
       "answer": "ATTENDU",
       "clue": "Le résultat que le test espère obtenir.",
+      "alt": [
+        "Dans `assertEquals(a, b)`, le premier argument est la valeur ___."
+      ],
       "fact": "Dans assertEquals(attendu, obtenu), l'ordre compte : l'inverser rend les messages d'échec trompeurs."
     },
     {
@@ -150,6 +180,9 @@
       "col": 10,
       "answer": "ROUGE",
       "clue": "Couleur d'un test qui échoue, première étape du TDD.",
+      "alt": [
+        "Première couleur du cycle TDD : le test vient d'être écrit et il échoue."
+      ],
       "fact": "En TDD, on commence volontairement par un test rouge : il prouve que le test sait détecter l'absence de la fonctionnalité."
     }
   ]
