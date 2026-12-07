@@ -64,6 +64,9 @@
       "col": 1,
       "answer": "REFLOG",
       "clue": "`git ___` : le journal de tous les déplacements de HEAD, même des commits « perdus ».",
+      "alt": [
+        "Le filet de sécurité qui retrouve un commit après un reset malheureux."
+      ],
       "fact": "Les entrées de ce journal sont conservées 90 jours par défaut : c'est le filet de sécurité de Git."
     },
     {
@@ -73,6 +76,9 @@
       "col": 0,
       "answer": "CHERRYPICK",
       "clue": "`git ______-____ a1b2c3` : appliquer un seul commit pris sur une autre branche.",
+      "alt": [
+        "Récupérer un seul commit d'une autre branche, sans tout merger."
+      ],
       "fact": "Très utilisé pour reporter un correctif urgent sur une branche de version déjà publiée."
     },
     {
@@ -82,6 +88,9 @@
       "col": 3,
       "answer": "BLAME",
       "clue": "`git ___ Panier.java` : qui a modifié chaque ligne, et quand.",
+      "alt": [
+        "Afficher, ligne par ligne, le dernier auteur et le commit."
+      ],
       "fact": "Malgré son nom (« blâmer »), elle sert surtout à retrouver le contexte d'une ligne de code."
     },
     {
@@ -91,6 +100,9 @@
       "col": 2,
       "answer": "REVERT",
       "clue": "`git ___ a1b2c3` : annuler un commit en créant un commit inverse.",
+      "alt": [
+        "Annuler un commit déjà poussé sans réécrire l'historique."
+      ],
       "fact": "C'est la bonne façon d'annuler un commit déjà partagé : l'historique n'est pas réécrit."
     },
     {
@@ -100,6 +112,9 @@
       "col": 0,
       "answer": "SUBMODULE",
       "clue": "`git ___ add https://…/lib.git lib` : un dépôt dans un dépôt.",
+      "alt": [
+        "Un dépôt Git inclus dans un autre, figé sur un commit précis."
+      ],
       "fact": "Après un clone, il faut penser à git submodule update --init, sinon le dossier reste vide."
     },
     {
@@ -109,6 +124,9 @@
       "col": 2,
       "answer": "RESET",
       "clue": "`git ___ --hard HEAD~1` : revenir en arrière en effaçant.",
+      "alt": [
+        "Déplacer la branche vers un autre commit, avec --soft, --mixed ou --hard."
+      ],
       "fact": "Trois modes : --soft garde les modifications indexées, --mixed les garde non indexées, --hard les supprime."
     },
     {
@@ -118,6 +136,9 @@
       "col": 9,
       "answer": "HOOK",
       "clue": "`.git/hooks/pre-commit` : script lancé automatiquement par Git.",
+      "alt": [
+        "Script lancé par Git à un moment précis, par exemple avant chaque commit."
+      ],
       "fact": "Des outils comme Husky (JavaScript) ou pre-commit (Python) partagent ces scripts avec toute l'équipe."
     },
     {
@@ -127,6 +148,9 @@
       "col": 7,
       "answer": "BISECT",
       "clue": "`git ___ start`, puis `good` et `bad` : recherche dichotomique du commit fautif.",
+      "alt": [
+        "Trouver le commit qui a introduit un bug en coupant l'historique en deux."
+      ],
       "fact": "Sur 1 000 commits, une dizaine d'essais suffisent pour trouver celui qui a introduit le bug."
     },
     {
@@ -136,6 +160,9 @@
       "col": 0,
       "answer": "SQUASH",
       "clue": "`pick a1b2` devient `s a1b2` dans un rebase interactif : on fusionne des commits.",
+      "alt": [
+        "Réunir plusieurs commits en un seul avant de merger."
+      ],
       "fact": "Sur GitHub, l'option « Squash and merge » réunit tous les commits d'une pull request en un seul."
     },
     {
@@ -145,6 +172,9 @@
       "col": 5,
       "answer": "AMEND",
       "clue": "`git commit --___` : corriger le dernier commit.",
+      "alt": [
+        "Oublié un fichier dans le dernier commit ? On le refait avec cette option."
+      ],
       "fact": "Comme le commit est recréé, son identifiant change : à éviter s'il a déjà été poussé."
     }
   ]

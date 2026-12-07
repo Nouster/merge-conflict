@@ -9,16 +9,16 @@
     "fact": "La loi de Déméter déconseille les chaînes comme a.getB().getC().faire() : chaque objet ne devrait parler qu'à ses voisins directs."
   },
   "words": [
-    { "answer": "SINGLETON", "clue": "`private Config() {}` et `static Config get() { return INSTANCE; }`", "fact": "Le singleton est souvent critiqué : il cache une variable globale et complique les tests." },
-    { "answer": "LISKOV", "clue": "Le L de SOLID porte son nom.", "fact": "Barbara Liskov a formulé ce principe en 1987. Elle a reçu le prix Turing en 2008." },
-    { "answer": "COUPLAGE", "clue": "On le veut faible entre deux classes.", "fact": "Un couplage fort se repère vite : modifier une classe oblige à en modifier plusieurs autres." },
-    { "answer": "COHESION", "clue": "On la veut forte à l'intérieur d'une classe.", "fact": "Une classe cohésive fait une seule chose. C'est le S de SOLID : responsabilité unique." },
-    { "answer": "INJECTION", "clue": "`Commande(Logger logger) { this.logger = logger; }` : ___ de dépendances.", "fact": "Symfony, Spring et Angular reposent tous sur un conteneur d'injection de dépendances." },
-    { "answer": "DELEGATION", "clue": "`demarrer() { return moteur.demarrer(); }`", "fact": "Kotlin a un mot-clé dédié : by, qui délègue toute une interface à un autre objet." },
-    { "answer": "SUPER", "clue": "`___.render()` : on appelle la version du parent.", "fact": "En PHP, l'équivalent s'écrit parent::render()." },
-    { "answer": "FINAL", "clue": "`___ class Money {}` : personne n'en héritera.", "fact": "En Kotlin, toutes les classes sont finales par défaut : il faut écrire open pour autoriser l'héritage." },
-    { "answer": "FABRIQUE", "clue": "`static Forme de(String t) { return t.equals(\"rond\") ? new Cercle() : new Carre(); }`", "fact": "En anglais : Factory. Elle centralise la création d'objets pour éviter les new dispersés partout." },
-    { "answer": "OBSERVATEUR", "clue": "`for (Abonne a : abonnes) a.prevenir(this);`", "fact": "Ce patron est partout : événements du DOM, EventDispatcher de Symfony, RxJS…" },
-    { "answer": "MIXIN", "clue": "On le mélange à une classe pour lui ajouter des comportements, sans être son parent.", "fact": "PHP appelle ça un trait, Ruby un module : le principe est le même." }
+    { "answer": "SINGLETON", "clue": "`private Config() {}` et `static Config get() { return INSTANCE; }`", "alt": ["Deux appels à `Config.get()` renvoient le même objet : `a == b` est toujours vrai."], "fact": "Le singleton est souvent critiqué : il cache une variable globale et complique les tests." },
+    { "answer": "LISKOV", "clue": "Le L de SOLID porte son nom.", "alt": ["Son principe : une sous-classe doit pouvoir remplacer sa classe mère sans surprise."], "fact": "Barbara Liskov a formulé ce principe en 1987. Elle a reçu le prix Turing en 2008." },
+    { "answer": "COUPLAGE", "clue": "On le veut faible entre deux classes.", "alt": ["Degré de dépendance entre deux classes : fort, il rend chaque changement coûteux."], "fact": "Un couplage fort se repère vite : modifier une classe oblige à en modifier plusieurs autres." },
+    { "answer": "COHESION", "clue": "On la veut forte à l'intérieur d'une classe.", "alt": ["Une classe qui ne fait qu'une chose, et la fait bien, en a beaucoup."], "fact": "Une classe cohésive fait une seule chose. C'est le S de SOLID : responsabilité unique." },
+    { "answer": "INJECTION", "clue": "`Commande(Logger logger) { this.logger = logger; }` : ___ de dépendances.", "alt": ["La classe reçoit son dépôt dans le constructeur au lieu de faire `new` : ___ de dépendances."], "fact": "Symfony, Spring et Angular reposent tous sur un conteneur d'injection de dépendances." },
+    { "answer": "DELEGATION", "clue": "`demarrer() { return moteur.demarrer(); }`", "alt": ["Plutôt que d'en hériter, on transmet l'appel à un objet qu'on contient."], "fact": "Kotlin a un mot-clé dédié : by, qui délègue toute une interface à un autre objet." },
+    { "answer": "SUPER", "clue": "`___.render()` : on appelle la version du parent.", "alt": ["`___(nom);` en première ligne d'un constructeur de classe fille."], "fact": "En PHP, l'équivalent s'écrit parent::render()." },
+    { "answer": "FINAL", "clue": "`___ class Money {}` : personne n'en héritera.", "alt": ["`String` est déclarée ainsi : impossible d'en hériter."], "fact": "En Kotlin, toutes les classes sont finales par défaut : il faut écrire open pour autoriser l'héritage." },
+    { "answer": "FABRIQUE", "clue": "`static Forme de(String t) { return t.equals(\"rond\") ? new Cercle() : new Carre(); }`", "alt": ["`List.of(1, 2, 3)` : méthode statique de ___ plutôt qu'un constructeur."], "fact": "En anglais : Factory. Elle centralise la création d'objets pour éviter les new dispersés partout." },
+    { "answer": "OBSERVATEUR", "clue": "`for (Abonne a : abonnes) a.prevenir(this);`", "alt": ["`bouton.addActionListener(e -> …);`"], "fact": "Ce patron est partout : événements du DOM, EventDispatcher de Symfony, RxJS…" },
+    { "answer": "MIXIN", "clue": "On le mélange à une classe pour lui ajouter des comportements, sans être son parent.", "alt": ["Comportement réutilisable qu'on ajoute à une classe sans en être le parent (trait en PHP)."], "fact": "PHP appelle ça un trait, Ruby un module : le principe est le même." }
   ]
 }

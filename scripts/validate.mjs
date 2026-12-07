@@ -26,8 +26,8 @@ for (const f of files) {
   if (!existsSync(srcPath)) errors.push(`fichier de contenu introuvable : ${srcPath}`);
   else {
     const src = JSON.parse(readFileSync(srcPath, "utf8"));
-    const a = JSON.stringify(src.words.map((w) => [w.answer, w.clue, w.fact]).sort());
-    const b = JSON.stringify(grid.words.map((w) => [w.answer, w.clue, w.fact]).sort());
+    const a = JSON.stringify(src.words.map((w) => [w.answer, w.clue, w.fact, w.alt ?? null]).sort());
+    const b = JSON.stringify(grid.words.map((w) => [w.answer, w.clue, w.fact, w.alt ?? null]).sort());
     if (a !== b || src.mystery.answer !== grid.mystery.answer || src.title !== grid.title)
       errors.push("la grille ne correspond plus au contenu : lance « npm run grids » et commite le résultat");
   }

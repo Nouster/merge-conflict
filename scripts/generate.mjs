@@ -17,7 +17,7 @@ for (const theme of readdirSync(contentDir)) {
     const id = `${src.theme}-${src.level}`;
     const seed = src.seed ?? 1;
     const { width, height, placed } = layout(src.words, seed);
-    const words = number(placed).map(({ answer, clue, fact, row, col, dir, number }) => ({ number, dir, row, col, answer, clue, fact }));
+    const words = number(placed).map(({ answer, clue, alt, fact, row, col, dir, number }) => ({ number, dir, row, col, answer, clue, ...(alt ? { alt } : {}), fact }));
     const grid = {
       id,
       theme: src.theme,

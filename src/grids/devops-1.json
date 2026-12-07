@@ -64,6 +64,9 @@
       "col": 1,
       "answer": "BUILD",
       "clue": "Étape qui compile le code et produit un livrable.",
+      "alt": [
+        "Si cette étape échoue, rien ne part en production : le code ne compile pas."
+      ],
       "fact": "Avec Maven, mvn package compile, lance les tests et produit le .jar dans le dossier target."
     },
     {
@@ -73,6 +76,9 @@
       "col": 2,
       "answer": "LOG",
       "clue": "Message écrit par l'application pour raconter ce qu'elle fait.",
+      "alt": [
+        "La trace écrite qu'on relit pour comprendre ce qui s'est passé avant le crash."
+      ],
       "fact": "En Java, SLF4J avec Logback ou Log4j 2 sont les bibliothèques les plus courantes."
     },
     {
@@ -82,6 +88,9 @@
       "col": 0,
       "answer": "RELEASE",
       "clue": "Version publiée, avec ses notes de changements.",
+      "alt": [
+        "Une version publiée pour les utilisateurs, avec son tag et ses notes."
+      ],
       "fact": "Sur GitHub, une release s'appuie sur un tag Git et peut contenir des fichiers à télécharger."
     },
     {
@@ -91,6 +100,9 @@
       "col": 2,
       "answer": "VERSION",
       "clue": "Numéro qui identifie une livraison, comme 2.4.1.",
+      "alt": [
+        "Dans 2.4.1, le 2 change quand on casse la compatibilité : c'est sa majeure."
+      ],
       "fact": "Avec le versionnage sémantique, le premier nombre change quand la compatibilité est rompue."
     },
     {
@@ -100,6 +112,9 @@
       "col": 2,
       "answer": "ETAPE",
       "clue": "Une commande ou une action à l'intérieur d'un job (step).",
+      "alt": [
+        "Une seule ligne `- run: npm test` dans un job."
+      ],
       "fact": "Si une étape échoue, les suivantes du même job ne sont pas lancées."
     },
     {
@@ -109,6 +124,9 @@
       "col": 3,
       "answer": "ENVIRONNEMENT",
       "clue": "Développement, recette, production : chacun en est un.",
+      "alt": [
+        "La recette en est un, la production aussi : chacun a sa config et ses données."
+      ],
       "fact": "Ce jeu en a deux : la production, et develop pour tester avant de publier."
     },
     {
@@ -118,6 +136,9 @@
       "col": 1,
       "answer": "JOB",
       "clue": "Ensemble d'étapes d'une pipeline qui tourne sur une même machine.",
+      "alt": [
+        "Dans GitHub Actions, `build:` et `test:` en sont deux, chacun sur sa propre machine."
+      ],
       "fact": "Dans GitHub Actions, plusieurs jobs peuvent tourner en parallèle, ou attendre les uns les autres avec needs."
     },
     {
@@ -127,6 +148,9 @@
       "col": 8,
       "answer": "DEPLOIEMENT",
       "clue": "Mettre une nouvelle version de l'application en service.",
+      "alt": [
+        "Blue-green, canary, rolling : trois façons de faire un ___."
+      ],
       "fact": "Les équipes les plus rapides déploient des dizaines de fois par jour, par petits changements."
     },
     {
@@ -136,6 +160,9 @@
       "col": 6,
       "answer": "PIPELINE",
       "clue": "Suite d'étapes automatiques, du commit jusqu'à la production.",
+      "alt": [
+        "La chaîne qui se déclenche toute seule à chaque push : build, tests, déploiement."
+      ],
       "fact": "Ce site est publié par une pipeline GitHub Actions : vérification, tests, build, puis déploiement."
     },
     {
@@ -145,6 +172,9 @@
       "col": 0,
       "answer": "SERVEUR",
       "clue": "Machine qui fait tourner l'application pour ses utilisateurs.",
+      "alt": [
+        "Là où tourne la production, loin du poste du développeur."
+      ],
       "fact": "Aujourd'hui, c'est souvent une machine virtuelle louée à l'heure dans le cloud."
     }
   ]
