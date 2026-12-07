@@ -131,9 +131,9 @@
       "row": 0,
       "col": 8,
       "answer": "JUNIT",
-      "clue": "Le framework de tests le plus utilisé en Java.",
+      "clue": "`import org.___.jupiter.api.Test;`",
       "alt": [
-        "`import org.___.jupiter.api.Test;`"
+        "`@Test`, `@BeforeEach` et `assertEquals` viennent de ce framework Java."
       ],
       "fact": "JUnit a été écrit en 1997 par Kent Beck et Erich Gamma pendant un vol entre Zurich et Atlanta."
     },

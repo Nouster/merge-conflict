@@ -2,7 +2,7 @@
 mot: AGREGATION
 titre: Agrégation
 niveau: 2
-voir_aussi: [COMPOSITION, COUPLAGE, INJECTION]
+voir_aussi: [COMPOSITION, COUPLAGE, DELEGATION]
 docs:
   - titre: Wikipédia – Object composition (Aggregation)
     url: https://en.wikipedia.org/wiki/Object_composition

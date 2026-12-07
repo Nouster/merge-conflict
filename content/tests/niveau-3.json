@@ -23,7 +23,7 @@
     },
     {
       "answer": "MUTATION",
-      "clue": "Test de ___ : on modifie le code exprès pour voir si les tests le remarquent.",
+      "clue": "`if (age > 18)` devient `if (age >= 18)` et tous les tests restent verts : test de ___.",
       "alt": ["PIT change un `>` en `>=` : si aucun test n'échoue, ce test de ___ te le dit."],
       "fact": "En Java, l'outil PIT change par exemple un > en >= : si aucun test ne casse, le mutant « survit »."
     },
@@ -35,13 +35,13 @@
     },
     {
       "answer": "CONTRAT",
-      "clue": "Test de ___ : le client et le fournisseur d'une API vérifient qu'ils sont d'accord.",
+      "clue": "L'API renvoie `nom` au lieu de `name` et le front casse en prod : test de ___.",
       "alt": ["Pact vérifie ce type de test entre un client et une API : test de ___."],
       "fact": "Pact est un outil répandu pour les tests de contrat entre microservices."
     },
     {
       "answer": "SONAR",
-      "clue": "Plateforme ___Qube : bugs, dette technique et couverture, notés de A à E.",
+      "clue": "`mvn ___:___` envoie l'analyse ; la PR est bloquée par « Quality Gate failed ».",
       "alt": ["Analyse statique qui donne une note de A à E et parle de dette technique (___Qube)."],
       "fact": "SonarQube attribue une note de A à E à la fiabilité, la sécurité et la maintenabilité du code."
     },
@@ -59,7 +59,7 @@
     },
     {
       "answer": "CHARGE",
-      "clue": "Test de ___ : beaucoup d'utilisateurs en même temps.",
+      "clue": "Le site tient à 10 utilisateurs, tombe à 5 000 : test de ___.",
       "alt": ["Gatling ou JMeter simulent mille utilisateurs : test de ___."],
       "fact": "JMeter et Gatling sont deux outils de test de charge très utilisés dans l'écosystème Java."
     },

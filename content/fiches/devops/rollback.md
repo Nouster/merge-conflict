@@ -30,6 +30,7 @@ kubectl rollout status deployment/api
 - Ne jamais avoir testé le retour arrière.
 - Une migration de base incompatible avec l'ancienne version : le rollback casse tout.
 - Chercher à corriger en production pendant une heure au lieu de revenir en arrière.
+- Ne pas confondre avec le `ROLLBACK` SQL, qui annule une transaction en base : ici, on revient à la version précédente de l'application.
 
 ## À retenir
 

@@ -11,7 +11,7 @@
   "words": [
     {
       "answer": "DOCKER",
-      "clue": "L'outil qui a rendu les conteneurs populaires, en 2013.",
+      "clue": "`___ build -t api .` puis `___ run -p 8080:8080 api`",
       "alt": ["La baleine bleue des conteneurs : `run`, `build` et `ps` sont ses commandes."],
       "fact": "Le logo de Docker est une baleine qui porte des conteneurs : Moby Dock."
     },
