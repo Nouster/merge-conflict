@@ -19,8 +19,9 @@ La colonne « Vérifié par » dit si `npm run validate` (`scripts/validate.mjs`
 - Pas de mot en double dans une grille. *Vérifié.*
 - **3 ou 4 grappes de notions liées** : les mots qui se croisent appartiennent à la même famille (par exemple PUSH, PULL, FETCH, REMOTE). Le joueur retient quelques familles, pas 18 mots isolés.
 - **Le premier mot d'une grille est facile** : il lance le joueur et lui donne des lettres.
+- **Un rythme dans la grille** : en plus du premier mot, 2 ou 3 mots faciles « d'ancrage » répartis dans la grille (un par grappe) pour relancer le combo après un mot difficile. Éviter que 3 mots difficiles se croisent.
 - Un mot déjà présent dans une autre branche n'est gardé que si l'angle diffère vraiment (définition d'un côté, code de l'autre), sinon on le remplace pour élargir le vocabulaire.
-- Le merge final (mot mystère) est une notion centrale de la grille, avec sa fiche. *Fiche : vérifié.*
+- Le merge final (mot mystère) est une notion centrale de la grille, avec sa fiche. Il se devine à partir du thème de la grille avec environ la moitié de ses cases dorées, pour que le bonus de merge anticipé soit vraiment atteignable, et ce n'est pas un mot déjà présent dans la grille. *Fiche : vérifié.*
 
 ## 2. Progression par niveau
 
@@ -59,7 +60,7 @@ Une bonne définition est **exacte, univoque, autoportante, et apprend quelque c
 
 **Paires confusables** (SURCHARGE / REDEFINITION, COMPOSITION / AGREGATION…) : la définition contient le critère qui les distingue. Les bulles et cartes de comparaison viennent de la liste des confusions (#185).
 
-**Variante Hotfix** : chaque mot a une deuxième définition (#177), au même niveau de difficulté mais sous un autre angle (code, situation, contraste), pour que le joueur reconnaisse la notion et pas la phrase. Elle suit les mêmes règles et diffère de la définition principale.
+**Variante Hotfix** : chaque mot a une deuxième définition (#177), au même niveau de difficulté mais sous un autre angle (code, situation, contraste), pour que le joueur reconnaisse la notion et pas la phrase. Elle suit les mêmes règles, diffère de la définition principale et **n'est jamais plus difficile** qu'elle : le chrono du Hotfix ajoute déjà la pression.
 
 ## 4. « Le savais-tu ? »
 
@@ -89,5 +90,5 @@ Règles de relecture :
 4. **Relecture pédagogique** avec ce guide (sections 1 à 5).
 5. **`npm run grids`** : le script place les mots ; changer le `seed` si la grille déplaît ou si les mots ne s'emboîtent pas.
 6. **`npm run validate`** et **`npm run check:examples`**, puis la CI.
-7. **Test chronométré** sur `/develop/` : 70 à 85 % des mots trouvés sans jeton ; 15 à 25 minutes au niveau 1.
+7. **Test chronométré** sur `/develop/` : 70 à 85 % des mots trouvés sans jeton ; environ 15 à 20 minutes au niveau 1, 20 à 25 au niveau 2, 25 à 30 au niveau 3.
 8. **Pull request** `content/<n>-…` vers `develop`.
