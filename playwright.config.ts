@@ -9,6 +9,10 @@ const onboarded = {
   ],
 };
 
+/** Téléphone tactile (Chromium) à la taille donnée. */
+const phone = (width: number, height: number) => ({ ...devices["Pixel 7"], viewport: { width, height }, deviceScaleFactor: 3 });
+const sweep = (name: string, use: object) => [{ name: `balayage-${name}`, use, testDir: "e2e/balayage", testMatch: /\.sweep\.ts$/ }];
+
 // Tests de bout en bout : on joue vraiment les grilles sur le site construit (vite preview).
 export default defineConfig({
   testDir: "e2e",
@@ -29,6 +33,12 @@ export default defineConfig({
     { name: "ordinateur", use: { ...devices["Desktop Chrome"] }, testIgnore: /(mobile|develop)\.spec/ },
     { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /mobile\.spec/ },
     { name: "develop", use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:4174/" }, testMatch: /develop\.spec/ },
+    // #200 Balayage QA (npm run test:sweep, job à part dans la CI) : toutes les grilles et les parcours, par taille d'écran
+    ...sweep("ordinateur", { ...devices["Desktop Chrome"] }),
+    ...sweep("360", phone(360, 740)),
+    ...sweep("iphone-se", phone(375, 667)),
+    ...sweep("iphone17", phone(402, 760)), // Safari : barres d'adresse et d'outils visibles
+    ...sweep("iphone17-app", phone(402, 874)), // signet sur l'écran d'accueil : plein écran, zones de sécurité émulées
   ],
   webServer: [
     {
