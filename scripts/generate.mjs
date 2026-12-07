@@ -11,7 +11,8 @@ const outDir = join(root, "src", "grids");
 mkdirSync(outDir, { recursive: true });
 
 let failed = false;
-for (const theme of readdirSync(contentDir)) {
+// Seuls les dossiers de thème : content/ contient aussi des fichiers (GUIDE.md)
+for (const theme of readdirSync(contentDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
   for (const file of readdirSync(join(contentDir, theme)).filter((f) => f.endsWith(".json"))) {
     const src = JSON.parse(readFileSync(join(contentDir, theme, file), "utf8"));
     const id = `${src.theme}-${src.level}`;
