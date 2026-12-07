@@ -8,7 +8,7 @@
   "mystery": {
     "answer": "DEMETER",
     "clue": "Sa loi : ne parle qu'à tes amis immédiats.",
-    "fact": "La loi de Déméter déconseille les chaînes comme $a->getB()->getC()->faire() : chaque objet ne devrait parler qu'à ses voisins directs.",
+    "fact": "La loi de Déméter déconseille les chaînes comme a.getB().getC().faire() : chaque objet ne devrait parler qu'à ses voisins directs.",
     "cells": [
       [
         10,
@@ -47,7 +47,7 @@
       "row": 0,
       "col": 0,
       "answer": "INJECTION",
-      "clue": "`__construct(private Logger $logger)` : ___ de dépendances.",
+      "clue": "`Commande(Logger logger) { this.logger = logger; }` : ___ de dépendances.",
       "fact": "Symfony, Spring et Angular reposent tous sur un conteneur d'injection de dépendances."
     },
     {
@@ -74,7 +74,7 @@
       "row": 7,
       "col": 1,
       "answer": "OBSERVATEUR",
-      "clue": "`$sujet->attach($listener);`",
+      "clue": "`for (Abonne a : abonnes) a.prevenir(this);`",
       "fact": "Ce patron est partout : événements du DOM, EventDispatcher de Symfony, RxJS…"
     },
     {
@@ -83,7 +83,7 @@
       "row": 10,
       "col": 0,
       "answer": "DELEGATION",
-      "clue": "`return $this->moteur->demarrer();`",
+      "clue": "`demarrer() { return moteur.demarrer(); }`",
       "fact": "Kotlin a un mot-clé dédié : by, qui délègue toute une interface à un autre objet."
     },
     {
@@ -110,7 +110,7 @@
       "row": 2,
       "col": 9,
       "answer": "SINGLETON",
-      "clue": "`private static ?self $instance = null;`",
+      "clue": "`private Config() {}` et `static Config get() { return INSTANCE; }`",
       "fact": "Le singleton est souvent critiqué : il cache une variable globale et complique les tests."
     },
     {
@@ -128,7 +128,7 @@
       "row": 6,
       "col": 7,
       "answer": "FABRIQUE",
-      "clue": "`Forme::creer('cercle')` : patron de conception.",
+      "clue": "`static Forme de(String t) { return t.equals(\"rond\") ? new Cercle() : new Carre(); }`",
       "fact": "En anglais : Factory. Elle centralise la création d'objets pour éviter les new dispersés partout."
     },
     {
