@@ -2,6 +2,8 @@ import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, TH
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
+import { closeCompare, isCompareOpen, openCompare } from "./confusion";
+import { showBubble } from "./tips";
 import { unlockNotion } from "./notions";
 import { recordWord } from "./wordhistory";
 import { checkPromotion } from "./grades";
@@ -54,6 +56,9 @@ interface WordState {
   /** #176 Un jeton a servi sur ce mot (lettre révélée, linter) et ses erreurs, pour l'historique par mot. */
   tokenUsed?: boolean;
   wordErrors?: number;
+  /** #206 Paire « Ne pas confondre » du mot, et sa bulle déjà montrée dans cette partie. */
+  confusion?: { with: string; hint: string };
+  confusionShown?: boolean;
   clueEl?: HTMLElement;
   /** Mot refusé : marqueurs de conflit git affichés autour de lui jusqu'à sa résolution (#95). */
   conflict?: { frame: HTMLElement; ours: HTMLElement; theirs: HTMLElement; pill: HTMLElement };
@@ -231,6 +236,8 @@ export class Game {
     document.documentElement.classList.remove("guessing", "typing-off");
     document.documentElement.style.removeProperty("--typing-h");
     sound.leaveMusic();
+    this.hideConfusion();
+    closeCompare();
   }
 
   // ───────────────────────────── #173 hotfix
@@ -291,7 +298,7 @@ export class Game {
 
     // Cases
     g.words.forEach((w, i) => {
-      const ws: WordState = { index: i, theme: w.theme ?? g.theme, number: w.number, dir: w.dir, answer: w.answer, clue: w.clue, fact: w.fact, cells: [], solved: false, lastAttempt: "", pts: 0 };
+      const ws: WordState = { index: i, theme: w.theme ?? g.theme, number: w.number, dir: w.dir, answer: w.answer, clue: w.clue, fact: w.fact, cells: [], solved: false, lastAttempt: "", pts: 0, confusion: w.confusion };
       for (let j = 0; j < w.answer.length; j++) {
         const r = w.row + (w.dir === "down" ? j : 0);
         const c = w.col + (w.dir === "across" ? j : 0);
@@ -629,7 +636,7 @@ export class Game {
   }
 
   private handleKey(e: KeyboardEvent) {
-    if (this.finished || this.frozen || isFicheOpen() || document.querySelector(".gh-overlay")) return; // la fiche ou git help ouverts gardent le clavier
+    if (this.finished || this.frozen || isFicheOpen() || isCompareOpen() || document.querySelector(".gh-overlay")) return; // la fiche ou git help ouverts gardent le clavier
     const t = e.target as HTMLElement;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -676,6 +683,7 @@ export class Game {
 
   private type(ch: string) {
     if (this.finished || this.frozen) return;
+    this.hideConfusion();
     if (this.words[this.current.word].solved) {
       // Mot déjà validé : on accepte qu'on retape ses lettres, sinon on passe au mot suivant
       if (this.cells.get(this.current.cell)!.value === ch) return this.step(1);
@@ -702,6 +710,7 @@ export class Game {
   }
 
   private backspace() {
+    this.hideConfusion();
     sound.sfx("erase");
     const key = this.current.cell;
     const cell = this.cells.get(key)!;
@@ -808,6 +817,8 @@ export class Game {
       this.flash(w, `Conflit sur ${label} : ce mot n'est pas le bon. −${SCORE.wordError}.`);
     }
     this.hotfix?.onWord(false, w.index);
+    // #206 L'autre mot de la paire tapé : la bulle tout de suite ; sinon au 2e commit faux
+    if (w.confusion && (attempt === w.confusion.with || (w.wordErrors ?? 0) >= 2)) this.confusionHint(w);
   }
 
   // ───────────────────────────── score, erreurs et résolution
@@ -1064,6 +1075,45 @@ export class Game {
     this.solve(w, "revealed");
   }
 
+  // ───────────────────────────── #206 Ne pas confondre
+
+  private confusionBubble: { close: () => void; el: HTMLElement } | null = null;
+
+  /** Bulle hint: pointée sur le mot, une fois par mot et par partie ; jamais en Hotfix (le chrono tourne). */
+  private confusionHint(w: WordState) {
+    if (!w.confusion || w.confusionShown || this.hotfix || this.finished) return;
+    w.confusionShown = true;
+    const other = w.confusion.with;
+    const els = () => w.cells.map((c) => this.cells.get(c)!.el);
+    this.confusionBubble = showBubble({
+      tip: { id: "confusion", help: "", text: [w.confusion.hint] },
+      target: els,
+      avoid: () => [this.anchor("keyboard")],
+      ok: `comparer avec ${other}`,
+      okNarrow: `≠ ${other}`,
+      okAria: `Comparer ${w.answer} et ${other}`,
+      lifeMs: 6000,
+      onOk: () =>
+        openCompare({
+          expected: w.answer,
+          other,
+          fiche: ficheExists(w.theme, w.answer) ? () => openFiche(w.theme, w.answer, { force: true }) : undefined,
+          onDone: () => {
+            if (w.solved || this.finished) return;
+            this.selectWord(w.index);
+            this.cells.get(this.current.cell)?.el.focus({ preventScroll: true });
+          },
+        }),
+    });
+    this.confusionBubble.el.classList.add("cf-hint");
+  }
+
+  /** La bulle disparaît à la touche suivante. */
+  private hideConfusion() {
+    this.confusionBubble?.close();
+    this.confusionBubble = null;
+  }
+
   // ───────────────────────────── niveau 3 : git merge
 
   private merge() {
@@ -1092,6 +1142,9 @@ export class Game {
       sound.sfx("err");
     }
     for (const w of ok) if (!w.solved) this.solve(w);
+    // #206 Niveau 3 : la bulle sur le premier conflit qui appartient à une paire
+    const paired = bad.find((w) => w.confusion && !w.confusionShown);
+    if (paired && !this.finished) window.setTimeout(() => this.confusionHint(paired), 400);
     if (bad.length && !this.finished) {
       const list = bad.map((w) => `${w.number}${w.dir === "across" ? "→" : "↓"}`).join(", ");
       this.flash(bad[0], `CONFLICT (content) : ${bad.length} mot${bad.length > 1 ? "s" : ""} en conflit (${list}). −${SCORE.mergeConflict} chacun.`);

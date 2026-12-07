@@ -139,7 +139,11 @@
       "alt": [
         "`class Canard implements Volant` : Volant en est une."
       ],
-      "fact": "Une classe Java peut implémenter plusieurs interfaces, c'est la façon de contourner l'absence d'héritage multiple."
+      "fact": "Une classe Java peut implémenter plusieurs interfaces, c'est la façon de contourner l'absence d'héritage multiple.",
+      "confusion": {
+        "with": "ABSTRAITE",
+        "hint": "Un contrat pur : une liste de méthodes à fournir, sans état."
+      }
     },
     {
       "number": 6,

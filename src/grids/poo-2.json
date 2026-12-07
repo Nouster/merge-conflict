@@ -75,7 +75,11 @@
       "alt": [
         "`new Forme()` refusé : Forme est une classe ___."
       ],
-      "fact": "Une classe abstraite peut contenir du code, contrairement à une interface classique."
+      "fact": "Une classe abstraite peut contenir du code, contrairement à une interface classique.",
+      "confusion": {
+        "with": "INTERFACE",
+        "hint": "Une classe mère incomplète, qui peut déjà contenir du code et des attributs."
+      }
     },
     {
       "number": 3,
@@ -87,7 +91,11 @@
       "alt": [
         "`afficher(int)` et `afficher(String)` côte à côte."
       ],
-      "fact": "Java et C# gèrent la surcharge. PHP et Python non : une seule méthode par nom."
+      "fact": "Java et C# gèrent la surcharge. PHP et Python non : une seule méthode par nom.",
+      "confusion": {
+        "with": "REDEFINITION",
+        "hint": "Même classe, même nom, paramètres différents : rien n'est remplacé."
+      }
     },
     {
       "number": 5,
@@ -99,7 +107,11 @@
       "alt": [
         "Une maison et ses pièces : si la maison est détruite, les pièces aussi."
       ],
-      "fact": "« Préférer la composition à l'héritage » est un conseil célèbre du livre du Gang of Four (1994)."
+      "fact": "« Préférer la composition à l'héritage » est un conseil célèbre du livre du Gang of Four (1994).",
+      "confusion": {
+        "with": "AGREGATION",
+        "hint": "Ici, la partie meurt avec le tout : c'est le tout qui la crée."
+      }
     },
     {
       "number": 6,
@@ -135,7 +147,11 @@
       "alt": [
         "Une équipe et ses joueurs : l'équipe dissoute, les joueurs restent."
       ],
-      "fact": "En UML, l'agrégation se dessine avec un losange vide, la composition avec un losange plein."
+      "fact": "En UML, l'agrégation se dessine avec un losange vide, la composition avec un losange plein.",
+      "confusion": {
+        "with": "COMPOSITION",
+        "hint": "Ici, la partie vit sans le tout : on la lui prête, elle existe déjà ailleurs."
+      }
     },
     {
       "number": 10,
@@ -159,7 +175,11 @@
       "alt": [
         "`@Override` signale ce mécanisme."
       ],
-      "fact": "En anglais : override. Java propose l'annotation @Override pour que le compilateur vérifie."
+      "fact": "En anglais : override. Java propose l'annotation @Override pour que le compilateur vérifie.",
+      "confusion": {
+        "with": "SURCHARGE",
+        "hint": "Une classe fille, même signature : la méthode du parent est remplacée."
+      }
     },
     {
       "number": 4,

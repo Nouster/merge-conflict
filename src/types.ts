@@ -12,6 +12,8 @@ export interface Word {
   theme?: string;
   /** #177 Définitions alternatives, montrées en Hotfix à la place de la définition d'origine. */
   alt?: string[];
+  /** #206 Notion souvent confondue avec celle-ci, et la bulle hint: à montrer après une erreur. */
+  confusion?: { with: string; hint: string };
 }
 
 export interface Grid {

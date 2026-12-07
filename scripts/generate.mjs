@@ -27,7 +27,7 @@ for (const theme of readdirSync(contentDir, { withFileTypes: true }).filter((d) 
       continue;
     }
     const { width, height, placed } = res;
-    const words = number(placed).map(({ answer, clue, alt, fact, row, col, dir, number }) => ({ number, dir, row, col, answer, clue, ...(alt ? { alt } : {}), fact }));
+    const words = number(placed).map(({ answer, clue, alt, fact, confusion, row, col, dir, number }) => ({ number, dir, row, col, answer, clue, ...(alt ? { alt } : {}), fact, ...(confusion ? { confusion } : {}) }));
     const grid = {
       id,
       theme: src.theme,

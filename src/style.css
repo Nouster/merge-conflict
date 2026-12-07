@@ -475,7 +475,7 @@ html.reduce-motion * { animation: none !important; transition: none !important; 
 .mutebtn:hover, .mutebtn:focus-visible { border-color: var(--info); }
 .mutebtn.off { color: var(--muted); border-style: dashed; }
 .snd-hint {
-  position: fixed; z-index: 95; pointer-events: none; max-width: min(300px, calc(100vw - 16px)); background: var(--bg); border: 1px solid var(--line);
+  position: fixed; z-index: 85; pointer-events: none; max-width: min(300px, calc(100vw - 16px)); background: var(--bg); border: 1px solid var(--line);
   border-left: 3px solid #d29922; border-radius: 8px; padding: 8px 12px; font: 13px/1.45 var(--mono); color: #c9d1d9;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .55); animation: sndhint .3s ease-out both;
 }
@@ -1246,3 +1246,52 @@ html.reduce-motion .hf-pager { box-shadow: 0 0 0 3px rgba(248, 81, 73, .3); }
 /* Animations réduites : des fondus, pas d'anneau qui pulse */
 html.reduce-motion .gh-term, html.reduce-motion .tip-bubble { animation: hf-fade .3s ease-out both !important; }
 @media (prefers-reduced-motion: reduce) { .gh-term, .tip-bubble { animation: hf-fade .3s ease-out both !important; } }
+
+/* ───────── #206 Ne pas confondre : bulle, carte git diff, section de fiche */
+.tip-bubble .tp-life { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #d29922; transform-origin: left; animation: tp-life var(--life, 6s) linear both; }
+@keyframes tp-life { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+html.reduce-motion .tip-bubble .tp-life { display: none; }
+@media (prefers-reduced-motion: reduce) { .tip-bubble .tp-life { display: none; } }
+.tip-bubble { overflow: visible; }
+.cmp-overlay {
+  position: fixed; inset: 0; z-index: 92; background: rgba(1, 4, 9, .72); display: flex; align-items: center; justify-content: center; padding: 16px;
+  animation: hf-fade .2s ease-out both;
+}
+.cmp-sheet {
+  width: min(800px, 100%); max-height: calc(100dvh - 32px); overflow: auto; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .7); animation: cmp-in .3s ease-out both;
+}
+@keyframes cmp-in { from { opacity: 0; transform: translateY(20px); } }
+.cmp-overlay.still .cmp-sheet, html.reduce-motion .cmp-sheet { animation: hf-fade .3s ease-out both; }
+.cmp-h { display: flex; align-items: center; gap: 10px; }
+.cmp-h h2 { flex: 1; margin: 0; font: 800 1rem var(--mono); color: var(--text); }
+.cmp-h h2::before { content: none; }
+.cmp-x { min-width: 44px; min-height: 44px; background: #21262d; border: 1px solid var(--line); color: var(--text); border-radius: 8px; font: 700 15px var(--mono); cursor: pointer; }
+.cmp-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.cmp-acts .btn { min-height: 44px; font-family: var(--mono); }
+.cmp-wrap { display: flex; flex-direction: column; gap: 10px; }
+.cmp-diff { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font: 13px/1.5 var(--mono); background: var(--bg); }
+.cmp-diff .dh { padding: 8px 12px; background: var(--bg2); border-bottom: 1px solid var(--line); color: var(--muted); }
+.cmp-diff .dh b { color: var(--text); }
+.cmp-diff .hk { padding: 4px 12px; background: #1c2330; color: #79c0ff; }
+.cmp-diff .dl { display: flex; gap: 10px; padding: 5px 12px; white-space: pre-wrap; word-break: break-word; }
+.cmp-diff .dl .s { flex: none; width: 12px; font-weight: 800; }
+.cmp-diff .dl .dt { flex: 1; min-width: 0; }
+.cmp-diff .dl.del { background: #f8514926; color: #ffdcd7; }
+.cmp-diff .dl.del .s { color: #ff7b72; }
+.cmp-diff .dl.add { background: #2ea04333; color: #d6f5dc; }
+.cmp-diff .dl.add .s { color: #3fb950; }
+.cmp-diff .dl b { color: #fff; }
+.cmp-diff .dl code { font-family: var(--mono); background: none; padding: 0; color: inherit; }
+.cmp-diff .dl .w { font-weight: 800; }
+.cmp-diff .dl .cmp-tag { flex: none; align-self: flex-start; font: 700 11px var(--mono); opacity: .85; }
+.cmp-key { display: flex; gap: 8px; align-items: flex-start; font: .9rem/1.45 var(--sans); color: var(--text); background: #3b2f0b; border: 1px solid #f0b42955; border-radius: 8px; padding: 8px 10px; }
+.cmp-key > b { color: var(--gold); font-family: var(--mono); flex: none; }
+.cmp-key span b { color: var(--gold); }
+.cmp-key code { font-family: var(--mono); }
+@media (max-width: 600px) {
+  .cmp-overlay { align-items: flex-end; padding: 0; }
+  .cmp-sheet { border-radius: 14px 14px 0 0; max-height: 88dvh; border-bottom: 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .cmp-diff .dl { flex-wrap: wrap; }
+  .cmp-diff .dl .cmp-tag { order: -1; flex-basis: 100%; padding-left: 22px; }
+}

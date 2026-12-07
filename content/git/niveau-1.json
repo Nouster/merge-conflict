@@ -41,6 +41,7 @@
     },
     {
       "answer": "PULL",
+      "confusion": {"with": "FETCH", "hint": "Ici, on télécharge et on intègre à ta branche."},
       "clue": "Récupérer les commits distants et les intégrer à sa branche.",
       "alt": ["En gros, un fetch suivi d'un merge."],
       "fact": "Cette commande enchaîne deux opérations : fetch, puis merge (ou rebase selon la configuration)."
