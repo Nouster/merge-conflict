@@ -10,6 +10,7 @@ import { gitGraph, nextLevel, takeGraphDraw } from "./graph";
 import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
+import { ensureGradeSeen } from "./grades";
 import { getHead, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profileChip, profilePage } from "./profile";
 import { applyPrefs } from "./settings";
@@ -23,6 +24,7 @@ import type { Grid, Result } from "./types";
 const app = document.getElementById("app")!;
 applyPrefs();
 ensureReadState(); // #169 notions déjà débloquées avant cette version : comptées comme lues
+ensureGradeSeen(); // #170 grade déjà atteint : pas de promotion rejouée
 startOffline();
 startInstall();
 let game: Game | null = null;

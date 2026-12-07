@@ -2,6 +2,7 @@ import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, TH
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { sound } from "./audio";
 import { unlockNotion } from "./notions";
+import { checkPromotion } from "./grades";
 import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
@@ -715,6 +716,7 @@ export class Game {
   private solve(w: WordState, mode: "normal" | "revealed" = "normal") {
     w.solved = true;
     unlockNotion(this.grid.theme, w.answer); // la fiche de ce mot devient consultable
+    checkPromotion(); // #170 monter en grade, tout de suite après le mot
     const anyRevealed = w.cells.some((c) => this.cells.get(c)!.revealed);
     let pts = 0;
     if (mode === "revealed") {
@@ -1051,6 +1053,7 @@ export class Game {
       this.mysteryFound = true;
       this.mysteryEarly = !gridDone;
       unlockNotion(this.grid.theme, this.grid.mystery.answer);
+      checkPromotion();
       this.mysteryBox.classList.remove("pending");
       this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
       this.setFact(`Merge final : ${this.grid.mystery.answer} · +${bonus}`, this.grid.mystery.fact, this.grid.mystery.answer);

@@ -796,7 +796,8 @@ html.intro-on .gitgraph.gg-draw *, html.intro-on .gitgraph.gg-draw .gg-txt * { a
 
 /* ───────── Profil du joueur (#99) */
 .hero { position: relative; }
-.me-chip { position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; gap: .5rem; padding: 3px 12px 3px 3px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); text-decoration: none; font: 600 .85rem var(--mono); max-width: 60vw; }
+.me-wrap { position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; gap: .4rem; max-width: 70vw; }
+.me-chip { display: inline-flex; min-width: 0; align-items: center; gap: .5rem; padding: 3px 12px 3px 3px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); text-decoration: none; font: 600 .85rem var(--mono); max-width: 60vw; }
 .me-chip:hover, .me-chip:focus-visible { border-color: var(--info); }
 .me-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .avatar { --s: 28px; width: var(--s); height: var(--s); flex: none; border-radius: 50%; overflow: hidden; display: inline-grid; place-items: center; background: var(--bg2); border: 1px solid var(--line); }
@@ -825,7 +826,7 @@ html.intro-on .gitgraph.gg-draw *, html.intro-on .gitgraph.gg-draw .gg-txt * { a
 .pf-err:empty { display: none; }
 @media (max-width: 800px) { .pf-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {
-  .me-chip { position: static; float: right; margin: 0 0 .5rem .5rem; }
+  .me-wrap { position: static; float: right; margin: 0 0 .5rem .5rem; }
   .pf-k { min-width: 0; }
 }
 .pf-set { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-top: 1px solid var(--bg3); }
@@ -910,3 +911,47 @@ html.intro-on .gitgraph.gg-draw *, html.intro-on .gitgraph.gg-draw .gg-txt * { a
 /* #128 Jeton gagné au palier maximal */
 .tok-gain { animation: token-gain .7s cubic-bezier(.3, 1.8, .5, 1); color: #79c0ff; }
 @keyframes token-gain { 40% { transform: scale(1.5); text-shadow: 0 0 10px #58a6ff; } }
+
+/* ───────── Grades de carrière (#170) */
+.rank-slot { position: relative; display: inline-flex; flex: none; }
+.rank { font: 700 .72rem var(--mono); color: var(--rc); background: color-mix(in srgb, var(--rc) 14%, transparent); border: 1px solid color-mix(in srgb, var(--rc) 55%, transparent); border-radius: 999px; padding: 3px 9px; cursor: pointer; white-space: nowrap; }
+.rank.none { font-weight: 600; opacity: .8; }
+.rank:hover, .rank:focus-visible { border-color: var(--rc); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--rc) 25%, transparent); }
+.rank.pulse { animation: rank-pulse 1.4s ease-out 2; }
+@keyframes rank-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--rc) 70%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
+.rank-pop { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; width: 16rem; padding: .7rem .8rem; border-radius: 10px; background: var(--bg2); border: 1px solid var(--line); box-shadow: 0 10px 30px #0008; font: .8rem/1.5 var(--mono); color: var(--text); display: flex; flex-direction: column; gap: .4rem; text-align: left; }
+.rank-gauge { height: 5px; border-radius: 3px; background: var(--bg3); overflow: hidden; margin: .35rem 0 .2rem; }
+.rank-gauge span { display: block; height: 100%; border-radius: 3px; }
+.nb-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1rem; }
+.nb-top .me-wrap { position: static; }
+
+.career { list-style: none; margin: 0 0 .6rem; padding: 0; display: flex; flex-direction: column; }
+.career-step { display: flex; gap: .7rem; position: relative; padding: 0 0 .7rem; }
+.career-step:not(:last-child)::before { content: ""; position: absolute; left: 11px; top: 24px; bottom: 0; width: 2px; background: var(--bg3); }
+.career-step.done:not(:last-child)::before { background: var(--c); }
+.career-node { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 .7rem var(--mono); border: 2px solid var(--bg3); color: var(--muted); background: var(--bg); }
+.career-step.done .career-node { background: var(--c); border-color: var(--c); color: #0d1117; }
+.career-step.next .career-node { border-color: var(--c); color: var(--c); background: conic-gradient(color-mix(in srgb, var(--c) 35%, transparent) var(--p), var(--bg) 0); }
+.career-txt { display: flex; flex-direction: column; gap: .1rem; min-width: 0; font: .8rem/1.4 var(--mono); }
+.career-name { font-weight: 700; color: var(--muted); display: flex; gap: .5rem; align-items: baseline; }
+.career-step.done .career-name, .career-step.next .career-name { color: var(--c); }
+.career-tag { font-weight: 600; font-size: .7rem; color: var(--muted); border: 1px solid var(--bg3); border-radius: 4px; padding: 0 4px; }
+.career-cond { color: var(--muted); font-size: .75rem; }
+.career-prog { color: var(--text); font-size: .75rem; }
+
+.promo { position: fixed; left: 50%; top: 18%; z-index: 80; transform: translateX(-50%); min-width: 15rem; max-width: 90vw; padding: 1rem 1.4rem 1.1rem; border-radius: 14px; background: var(--bg2); border: 1px solid var(--nc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--nc) 18%, transparent), 0 20px 50px #000a; text-align: center; font-family: var(--mono); animation: promo-in .5s cubic-bezier(.2, 1.4, .4, 1) both; pointer-events: none; }
+.promo.out { animation: promo-out .35s ease-in both; }
+.promo-lab { font: 800 .7rem var(--mono); letter-spacing: .25em; color: var(--nc); }
+.promo-troph svg { width: 38px; height: 38px; fill: var(--nc); margin: .4rem 0 .2rem; animation: promo-troph .8s .15s ease-out both; }
+.promo-swap { display: flex; gap: .6rem; justify-content: center; align-items: baseline; font-size: 1.05rem; }
+.promo-old { color: var(--muted); text-decoration: line-through; }
+.promo-new { color: var(--nc); font-weight: 800; font-size: 1.3rem; }
+.promo-why { margin: .4rem 0 0; font-size: .78rem; color: var(--muted); }
+.promo-spark { position: absolute; left: 50%; top: 45%; width: 6px; height: 6px; border-radius: 50%; background: var(--nc); opacity: 0; animation: promo-spark .9s .2s ease-out both; }
+@keyframes promo-in { from { opacity: 0; transform: translate(-50%, 24px) scale(.85); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes promo-out { to { opacity: 0; transform: translate(-50%, -16px) scale(.95); } }
+@keyframes promo-troph { 0% { transform: scale(.3) rotate(-25deg); } 60% { transform: scale(1.2) rotate(8deg); } 100% { transform: none; } }
+@keyframes promo-spark { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.3); } }
+.reduce-motion .promo, .reduce-motion .promo.out, .reduce-motion .promo-troph svg, .reduce-motion .rank.pulse { animation: none; }
+.reduce-motion .promo-spark { display: none; }
+@media (prefers-reduced-motion: reduce) { .promo, .promo.out, .promo-troph svg, .rank.pulse { animation: none; } .promo-spark { display: none; } }
