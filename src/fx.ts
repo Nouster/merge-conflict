@@ -72,8 +72,12 @@ export class FxLayer {
           [box.right + 8, box.bottom - ht, box.right + 8 + w <= W],
         ];
     const [x, y] = (tries.find((t) => t[2]) ?? [midX, midY]) as [number, number];
-    el.style.left = `${Math.max(0, Math.min(W - w, x))}px`;
+    const left = Math.max(0, Math.min(W - w, x));
+    el.style.left = `${left}px`;
     el.style.top = `${Math.max(-ht, Math.min(H, y))}px`;
+    // Contre un bord : l'animation qui « rebondit » grandit vers l'intérieur, sans dépasser de l'écran
+    if (left + w >= W - 12) el.style.transformOrigin = "right center";
+    else if (left <= 12) el.style.transformOrigin = "left center";
     el.style.visibility = "";
   }
 

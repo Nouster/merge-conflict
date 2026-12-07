@@ -19,10 +19,21 @@ export const quiet = (page: Page) =>
   page.addInitScript(() => {
     sessionStorage.setItem("merge-conflict:intro-seen", "1");
     localStorage.setItem("merge-conflict:sound:v1", JSON.stringify({ ambiance: false, effets: false, asked: true }));
+    // Débordement passager (une animation qui dépasse un instant de l'écran) : le plus large vu entre deux contrôles
+    const w = window as unknown as { __mcMaxScroll: number };
+    w.__mcMaxScroll = 0;
+    const watch = () => {
+      const sw = document.documentElement?.scrollWidth ?? 0;
+      if (sw > w.__mcMaxScroll) w.__mcMaxScroll = sw;
+      requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
   });
 
 export interface Layout {
   scrollWidth: number;
+  /** Le plus large vu depuis le contrôle précédent, animations comprises. */
+  maxScrollWidth: number;
   width: number;
   /** Touches cachées, coupées ou hors de l'écran. */
   keys: string[];
@@ -54,8 +65,12 @@ export const readLayout = (page: Page): Promise<Layout> =>
     const sel = document.querySelector(".cell.selected")?.getBoundingClientRect();
     const tr = typing?.getBoundingClientRect();
     const clue = document.querySelector<HTMLElement>(".clue-text");
+    const ww = window as unknown as { __mcMaxScroll?: number };
+    const maxScrollWidth = Math.max(ww.__mcMaxScroll ?? 0, document.documentElement.scrollWidth);
+    ww.__mcMaxScroll = 0;
     return {
       scrollWidth: document.documentElement.scrollWidth,
+      maxScrollWidth,
       width: W,
       keys,
       cellUnderKeyboard: !!(typingOn && sel && tr && sel.bottom > tr.top + 1),
@@ -67,6 +82,7 @@ export const readLayout = (page: Page): Promise<Layout> =>
 export async function checkScreen(page: Page, info: TestInfo, where: string, { shot = false } = {}) {
   const l = await readLayout(page);
   expect.soft(l.scrollWidth, `${where} : défilement horizontal`).toBeLessThanOrEqual(l.width);
+  expect.soft(l.maxScrollWidth, `${where} : une animation dépasse de l'écran`).toBeLessThanOrEqual(l.width);
   expect.soft(l.keys, `${where} : touches du clavier inaccessibles`).toEqual([]);
   expect.soft(l.cellUnderKeyboard, `${where} : case sélectionnée sous le clavier`).toBe(false);
   if (l.clueOverflow) info.annotations.push({ type: "définition qui déborde", description: where });
