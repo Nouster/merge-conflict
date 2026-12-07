@@ -41,6 +41,7 @@ SELECT count(*) FROM panier;     -- 1
 - Croire qu'un `ROLLBACK` annule ce qui est déjà validé par `COMMIT`.
 - Oublier qu'en auto-commit chaque requête est validée seule : rien à annuler.
 - Annuler sans journaliser la cause de l'erreur.
+- Ne pas confondre avec le rollback d'un déploiement (DevOps), qui remet en service la version précédente de l'application.
 
 ## À retenir
 

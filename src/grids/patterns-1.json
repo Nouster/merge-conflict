@@ -83,9 +83,9 @@
       "row": 6,
       "col": 6,
       "answer": "PATRON",
-      "clue": "Mot français pour pattern, comme le modèle d'une couturière.",
+      "clue": "Solution éprouvée et nommée à un problème de conception récurrent.",
       "alt": [
-        "Solution éprouvée et nommée à un problème de conception récurrent."
+        "Singleton, Stratégie ou Façade : chacun en est un, de conception."
       ],
       "fact": "Le livre du Gang of Four décrit 23 patrons, classés en trois familles."
     },
@@ -167,7 +167,7 @@
       "row": 5,
       "col": 10,
       "answer": "GOF",
-      "clue": "Surnom des quatre auteurs du livre Design Patterns (1994).",
+      "clue": "Les 23 patrons « classiques » viennent du livre de ce quatuor, en sigle anglais.",
       "alt": [
         "Gamma, Helm, Johnson et Vlissides, en trois lettres."
       ],

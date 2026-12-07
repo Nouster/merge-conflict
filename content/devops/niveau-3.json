@@ -29,7 +29,7 @@
     },
     {
       "answer": "MONITORING",
-      "clue": "Prometheus + Grafana : surveiller en continu CPU, mémoire, erreurs.",
+      "clue": "`cpu_usage{pod=\"api\"} 0.93` sur un tableau Grafana : c'est du ___.",
       "alt": ["Tableaux de bord et métriques qui surveillent la prod en continu."],
       "fact": "Les quatre « signaux d'or » de Google : latence, trafic, erreurs et saturation."
     },
@@ -41,7 +41,7 @@
     },
     {
       "answer": "ORCHESTRATION",
-      "clue": "Démarrer, répartir, redémarrer et mettre à l'échelle des conteneurs automatiquement.",
+      "clue": "Un pod meurt, `kubectl get pods` en montre un neuf 5 s plus tard : c'est l'___.",
       "alt": ["Ce que fait Kubernetes : placer, relancer et répartir des conteneurs."],
       "fact": "Avant Kubernetes, Google faisait tourner ses services avec un orchestrateur interne appelé Borg."
     },

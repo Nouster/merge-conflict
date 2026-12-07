@@ -2,7 +2,7 @@
 mot: COUPLAGE
 titre: Couplage
 niveau: 3
-voir_aussi: [COHESION, INJECTION, INTERFACE, DEMETER]
+voir_aussi: [COHESION, INTERFACE, DEMETER]
 docs:
   - titre: Wikipédia – Couplage (informatique)
     url: https://fr.wikipedia.org/wiki/Couplage_(informatique)

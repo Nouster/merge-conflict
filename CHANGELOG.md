@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: Clearer clues: no more trivia or two-answer clues, more level 3 clues in code (Tests, DevOps, OOP), and IMMUTABLE replaces a word that OOP level 3 shared with Patterns
 - fix: On small phones, the CI badge that pops up next to a word near the right edge no longer makes the page shift sideways for a moment
 - fix: On phones, the Hotfix clue bar no longer hides the first row of the keyboard
 - feat: In a Hotfix, words you already know come with a different clue, so you recall the notion rather than the sentence; the post-mortem shows both clues

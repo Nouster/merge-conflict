@@ -147,9 +147,9 @@
       "row": 3,
       "col": 4,
       "answer": "INSTANCE",
-      "clue": "Synonyme d'objet, vu depuis sa classe.",
+      "clue": "Chaque `new Chien()` en produit une nouvelle.",
       "alt": [
-        "Chaque `new Chien()` en produit une nouvelle."
+        "On dit d'un objet qu'il est une ___ de sa classe."
       ],
       "fact": "Une même classe peut avoir des millions d'instances, chacune avec ses propres valeurs d'attributs."
     },
