@@ -65,6 +65,29 @@ interface PrCard {
 
 const k = (r: number, c: number) => `${r},${c}`;
 
+/** #174 Ce qui se passe en partie, pour le tutoriel git init et les bulles « hint: » des vraies parties. */
+export type GameEvent =
+  | { type: "start"; level: number }
+  | { type: "solved"; index: number; revealed: boolean }
+  | { type: "conflict" }
+  | { type: "tier"; mult: number }
+  | { type: "token" }
+  | { type: "reveal" }
+  | { type: "allSolved" }
+  | { type: "mystery" };
+
+/** Éléments de l'interface qu'une bulle peut désigner. */
+export type Anchor = "commit" | "gauge" | "tokens" | "tool" | "mystery" | "board" | "cluebar" | "word" | "keyboard" | "topbar";
+
+export interface GameOptions {
+  onEvent?: (e: GameEvent) => void;
+  /** Tutoriel : nom de branche affiché, jetons de départ. */
+  branch?: string;
+  tokens?: number;
+  /** Boutons ajoutés à la barre du haut (git help, Passer). */
+  topExtra?: (HTMLElement | null)[];
+}
+
 /**
  * #173 Hotfix : la même grille, avec un chrono tenu par hotfix.ts. Pas de merge final : la partie se termine
  * quand les 6 mots sont trouvés (ou quand le chrono s'arrête).
@@ -142,10 +165,11 @@ export class Game {
     private grid: Grid,
     private onFinish: (r: Result) => void,
     private hotfix?: HotfixHooks,
+    private opts: GameOptions = {},
   ) {
     const rules = rulesFor(grid.level);
     // Hotfix : chaque mot est vérifié à son commit (le niveau 3 n'attend pas un merge), jetons selon le grade
-    this.rules = hotfix ? { ...rules, check: rules.check === "merge" ? "word" : rules.check, tokens: hotfix.tokens } : rules;
+    this.rules = hotfix ? { ...rules, check: rules.check === "merge" ? "word" : rules.check, tokens: hotfix.tokens } : opts.tokens !== undefined ? { ...rules, tokens: opts.tokens } : rules;
     this.tokens = this.rules.tokens;
     this.root = h("div", { class: hotfix ? "game hotfix" : "game" });
     this.build();
@@ -162,6 +186,43 @@ export class Game {
     sound.setLevel(0);
     sound.startMusic();
     if (!sound.settings.asked) this.askSound();
+    this.emit({ type: "start", level: this.grid.level });
+  }
+
+  private emit(e: GameEvent) {
+    try {
+      this.opts.onEvent?.(e);
+    } catch {
+      /* une bulle ne doit jamais casser la partie */
+    }
+  }
+
+  /** #174 L'élément de l'interface qu'une bulle désigne (ou à ne pas cacher). */
+  anchor(a: Anchor): HTMLElement | HTMLElement[] | null {
+    switch (a) {
+      case "commit": {
+        // Sur téléphone, le bouton du panneau est masqué : on vise la touche commit du clavier
+        const key = this.typing.querySelector<HTMLElement>(".key.enter");
+        return this.validateBtn.getBoundingClientRect().width || !key ? this.validateBtn : key;
+      }
+      case "gauge": return this.gauge.root;
+      case "tokens": return this.stats.tokens.parentElement;
+      case "tool": return this.tokenButtons[0] ?? null;
+      case "mystery": return this.mysteryBox;
+      case "board": return this.fx.el.parentElement;
+      case "cluebar": return this.root.querySelector<HTMLElement>(".cluebar");
+      case "topbar": return this.root.querySelector<HTMLElement>(".topbar");
+      case "word": return this.words[this.current.word]?.cells.map((c) => this.cells.get(c)!.el) ?? null;
+      case "keyboard": {
+        const st = getComputedStyle(this.typing);
+        return st.position === "fixed" && st.display !== "none" ? this.typing : null;
+      }
+    }
+  }
+
+  /** Case de la grille (tutoriel : la lettre partagée par deux mots). */
+  cellEl(r: number, c: number) {
+    return this.cells.get(k(r, c))?.el ?? null;
   }
 
   destroy() {
@@ -342,7 +403,7 @@ export class Game {
       }, "←"),
       this.hotfix
         ? h("div", { class: "branch hf-branch" }, h("span", { class: "muted" }, "branche "), h("span", { class: "hf-ref" }, this.hotfix.branch))
-        : h("div", { class: "branch" }, h("span", { class: "muted" }, "branche "), `${theme?.branch ?? g.theme}/niveau-${g.level}`),
+        : h("div", { class: "branch" }, h("span", { class: "muted" }, "branche "), this.opts.branch ?? `${theme?.branch ?? g.theme}/niveau-${g.level}`),
       this.hotfix?.clock ?? null,
       h(
         "div",
@@ -383,6 +444,7 @@ export class Game {
         "log ",
         (this.logCount = h("span", { class: "badge" }, "0")),
       ),
+      ...(this.opts.topExtra ?? []),
     );
 
     // Définition courante
@@ -619,7 +681,7 @@ export class Game {
   }
 
   private handleKey(e: KeyboardEvent) {
-    if (this.finished || this.frozen || isFicheOpen()) return; // la fiche ouverte garde le clavier
+    if (this.finished || this.frozen || isFicheOpen() || document.querySelector(".gh-overlay")) return; // la fiche ou git help ouverts gardent le clavier
     const t = e.target as HTMLElement;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -810,7 +872,7 @@ export class Game {
 
   private solve(w: WordState, mode: "normal" | "revealed" = "normal") {
     w.solved = true;
-    unlockNotion(w.theme, w.answer); // la fiche de ce mot devient consultable
+    if (THEMES.some((t) => t.id === w.theme)) unlockNotion(w.theme, w.answer); // la fiche de ce mot devient consultable
     checkPromotion(); // #170 monter en grade, tout de suite après le mot
     const anyRevealed = w.cells.some((c) => this.cells.get(c)!.revealed);
     let pts = 0;
@@ -832,6 +894,7 @@ export class Game {
           this.topRun = 0;
           this.tokens++;
           this.tokenEarned = true;
+          this.emit({ type: "token" });
         }
       }
     }
@@ -856,6 +919,7 @@ export class Game {
     }
     this.refreshStats(end);
     this.paintMystery();
+    this.emit({ type: "solved", index: w.index, revealed: mode === "revealed" });
 
     if (this.hotfix) {
       // #173 Pas de merge final : chaque mot fait gagner du temps, le dernier ferme l'incident
@@ -937,6 +1001,7 @@ export class Game {
       w.clueEl?.classList.add("conflict");
       w.conflict = { frame, ours, theirs, pill };
       this.layoutConflict(w);
+      this.emit({ type: "conflict" });
     }
     this.logList.querySelector(".empty")?.remove();
     this.logList.prepend(h("li", { class: "conflict-log" }, `CONFLICT (content): Merge conflict in ${label}`));
@@ -1007,6 +1072,7 @@ export class Game {
     cell.revealed = true;
     cell.state = "revealed";
     this.paintCell(cell);
+    this.emit({ type: "reveal" });
     const before = this.current.word;
     this.afterChange(cell);
     if (!this.finished && this.current.word === before) this.step(1);
@@ -1092,6 +1158,7 @@ export class Game {
    * puis la carte du merge final devient une PR ouverte qui attend la proposition du joueur (jamais la réponse).
    */
   private askMystery(delay = 0) {
+    this.emit({ type: "allSolved" });
     this.mysteryBox.classList.add("pending");
     document.documentElement.classList.add("typing-off"); // plus rien à taper dans la grille : le clavier laisse la place
     this.say("Grille validée, tous les tests passent. Il reste le merge final.");
@@ -1158,7 +1225,8 @@ export class Game {
       this.mysteryBonus = bonus;
       this.mysteryFound = true;
       this.mysteryEarly = !gridDone;
-      unlockNotion(this.grid.theme, this.grid.mystery.answer);
+      if (THEMES.some((t) => t.id === this.grid.theme)) unlockNotion(this.grid.theme, this.grid.mystery.answer);
+      this.emit({ type: "mystery" });
       checkPromotion();
       this.mysteryBox.classList.remove("pending");
       this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
@@ -1361,6 +1429,7 @@ export class Game {
         void this.gauge.tier.offsetWidth;
         this.gauge.tier.classList.add("pop");
         this.flashGauge(`combo ×${this.multiplier()}`, "up");
+        this.emit({ type: "tier", mult: this.multiplier() });
       }, reducedMotion() ? 0 : delay);
     } else apply();
   }
@@ -1688,6 +1757,7 @@ export class Game {
   /** La branche de la grille, celle sur laquelle on pousse le merge final : feature/poo/niveau-1. */
   private gridBranch() {
     const theme = THEMES.find((t) => t.id === this.grid.theme);
+    if (!theme && this.opts.branch) return "main"; // git init : tout se passe sur main
     return `${theme?.branch ?? this.grid.theme}/niveau-${this.grid.level}`;
   }
 

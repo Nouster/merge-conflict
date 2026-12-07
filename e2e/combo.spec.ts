@@ -159,10 +159,12 @@ test("une série perdue au sommet remet le compte du jeton à zéro", async ({ p
   expect(await count()).toBe(start);
 });
 
-test("la règle est expliquée sur l'accueil", async ({ page }) => {
+test("la règle est expliquée dans git help", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
-  await expect(page.locator(".how")).toContainText("Tiens ×3 pendant 2 mots : +1 jeton de debug ◆");
+  await page.getByRole("button", { name: "git help : règles du jeu" }).click();
+  await page.locator('.gh-cmd[data-help="jetons"]').click();
+  await expect(page.locator("#gh-jetons")).toContainText("Tenir ×3 pendant 2 mots : +1 jeton.");
 });
 
 // #138 La flamme grandit avec le palier et s'éteint en fumée

@@ -67,6 +67,8 @@ export function gitGraph(
     /** #173 Incidents hotfix : une branche rouge part du commit du niveau d'origine. */
     incidents?: GraphIncident[];
     onIncident?: (n: number, el: HTMLElement, e: MouseEvent) => void;
+    /** #174 Tutoriel git init terminé : le commit initial le dit. */
+    initDone?: boolean;
   } = {},
 ): HTMLElement {
   const { head, onLevel, draw } = opts;
@@ -98,7 +100,7 @@ export function gitGraph(
   };
   const node = (lane: number, cls: string, color: string) => h("span", { class: `gg-node gg-n-${cls}`, style: `left: ${x(lane)}; --c: ${color}` });
 
-  row(h("li", { class: "gg-row gg-init" }, node(0, "init", "#8b949e"), h("span", { class: "gg-txt" }, h("span", { class: "gg-hash" }, hashOf("init")), h("span", { class: "gg-msg muted" }, "Initial commit · Merge Conflict"))));
+  row(h("li", { class: "gg-row gg-init" }, node(0, "init", "#8b949e"), h("span", { class: "gg-txt" }, h("span", { class: "gg-hash" }, hashOf("init")), h("span", { class: "gg-msg muted" }, opts.initDone ? "Initial commit · git init ✓" : "Initial commit · Merge Conflict"))));
 
   THEMES.forEach((t, i) => {
     const lane = 1 + (i % 2);
