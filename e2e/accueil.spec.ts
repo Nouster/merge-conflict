@@ -133,3 +133,11 @@ test("#147 pendant l'intro, le dessin attend", async ({ page }) => {
   await expect(page.locator(".intro")).toHaveCount(0);
   expect(await page.locator(".gitgraph.gg-draw .gg-trunk").evaluate((el) => getComputedStyle(el).animationPlayState)).toBe("running");
 });
+
+// #166 Le jeu ne renvoie plus vers le dépôt GitHub
+test("#166 l'accueil n'a plus de lien vers le dépôt", async ({ page }) => {
+  await seed(page, {});
+  await page.goto("./#/");
+  await expect(page.locator("footer.foot")).toHaveText(/^\d+ grilles$/);
+  await expect(page.locator('a[href*="github.com"]')).toHaveCount(0);
+});
