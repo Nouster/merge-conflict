@@ -19,22 +19,22 @@ export function notionsFor(few = false) {
 
 export async function seedHotfix(
   page: Page,
-  opts: { few?: boolean; at?: number; state?: object; prefs?: object; sound?: boolean } = {},
+  opts: { few?: boolean; at?: number; state?: object; prefs?: object; sound?: boolean; music?: boolean } = {},
 ) {
   await page.clock.install({ time: opts.at ?? T0 + 60_000 });
   await page.clock.resume();
   await page.addInitScript(
-    ([notions, state, prefs, snd]) => {
+    ([notions, state, prefs, snd, music]) => {
       sessionStorage.setItem("merge-conflict:intro-seen", "1");
       if (localStorage.getItem("e2e-seeded")) return;
       localStorage.setItem("e2e-seeded", "1");
       localStorage.setItem("merge-conflict:notions:v1", JSON.stringify(notions));
       localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ "poo-1": { best: 500, stars: 2, plays: 1 } }));
       localStorage.setItem("merge-conflict:hotfix:v1", JSON.stringify(state));
-      localStorage.setItem("merge-conflict:sound:v1", JSON.stringify({ ambiance: false, effets: snd, asked: true }));
+      localStorage.setItem("merge-conflict:sound:v1", JSON.stringify({ ambiance: music, effets: snd, asked: true, hinted: true }));
       if (prefs) localStorage.setItem("merge-conflict:settings:v1", JSON.stringify(prefs));
     },
-    [notionsFor(opts.few), { device: DEVICE, count: 11, patch: 8, incidents: [], slots: [], hintSeen: false, ...opts.state }, opts.prefs ?? null, opts.sound ?? false] as const,
+    [notionsFor(opts.few), { device: DEVICE, count: 11, patch: 8, incidents: [], slots: [], hintSeen: false, ...opts.state }, opts.prefs ?? null, opts.sound ?? false, opts.music ?? false] as const,
   );
 }
 
@@ -72,3 +72,6 @@ export async function commitWord(page: Page, inc: StoredIncident, i: number, tex
 
 /** Un mot faux de la bonne longueur. */
 export const wrong = (w: Word) => (w.answer[0] === "Z" ? "Y" : "Z") + w.answer.slice(1);
+
+/** La boîte d'un élément, réduite de 2 px de chaque côté (les captures arrondissent les bords au pixel voisin). */
+export const inside = (b: { x: number; y: number; width: number; height: number }) => ({ x: b.x + 2, y: b.y + 2, width: b.width - 4, height: b.height - 4 });
