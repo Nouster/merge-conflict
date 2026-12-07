@@ -29,6 +29,7 @@
     },
     {
       "answer": "FETCH",
+      "confusion": {"with": "PULL", "hint": "Ici, on télécharge seulement : ta branche ne bouge pas."},
       "clue": "Télécharger les commits distants sans toucher à sa branche.",
       "alt": ["Mettre à jour les branches distantes sans modifier les siennes."],
       "fact": "Après cette commande, on peut comparer sa branche avec origin/main avant de décider quoi faire."

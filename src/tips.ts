@@ -15,7 +15,12 @@ export interface BubbleOpts {
   /** « 3/8 » */
   count?: string;
   ok?: string;
+  /** #206 Libellé court du bouton sur téléphone, et son nom accessible. */
+  okNarrow?: string;
+  okAria?: string;
   onOk?: () => void;
+  /** #206 La bulle se ferme seule après ce délai (fine barre de progression). */
+  lifeMs?: number;
 }
 
 let current: { close: () => void } | null = null;
@@ -39,7 +44,10 @@ export const partsHtml = (parts: Part[]) =>
 /** Affiche une bulle (et ferme la précédente). */
 export function showBubble(o: BubbleOpts) {
   current?.close();
-  const ok = h("button", { class: "tp-ok", type: "button" }, o.ok ?? "Compris");
+  const ok = o.okNarrow
+    ? h("button", { class: "tp-ok", type: "button", "aria-label": o.okAria }, h("span", { class: "wide-only" }, o.ok ?? "Compris"), h("span", { class: "narrow-only" }, o.okNarrow))
+    : h("button", { class: "tp-ok", type: "button", "aria-label": o.okAria }, o.ok ?? "Compris");
+  const life = o.lifeMs ? h("span", { class: "tp-life", "aria-hidden": "true", style: `--life: ${o.lifeMs}ms` }) : null;
   const arrow = h("span", { class: "tp-arr", "aria-hidden": "true" });
   const el = h(
     "div",
@@ -47,6 +55,7 @@ export function showBubble(o: BubbleOpts) {
     arrow,
     h("p", { class: "tp-txt" }, h("b", { class: "tp-h" }, "hint:"), " ", ...partsHtml(o.tip.text)),
     h("div", { class: "tp-row" }, ok, o.count ? h("span", { class: "tp-cnt" }, o.count) : null),
+    life,
   );
   const ring = h("div", { class: "tip-ring", "aria-hidden": "true" });
   document.body.append(ring, el);
@@ -112,10 +121,12 @@ export function showBubble(o: BubbleOpts) {
   place();
   if (!reducedMotion()) el.classList.add("in");
 
+  const lifeTimer = o.lifeMs ? window.setTimeout(() => close(), o.lifeMs) : 0;
   const close = () => {
     if (!alive) return;
     alive = false;
     window.clearTimeout(raf);
+    window.clearTimeout(lifeTimer);
     el.remove();
     ring.remove();
     if (current === handle) current = null;

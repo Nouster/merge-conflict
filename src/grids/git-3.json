@@ -103,7 +103,11 @@
       "alt": [
         "Annuler un commit déjà poussé sans réécrire l'historique."
       ],
-      "fact": "C'est la bonne façon d'annuler un commit déjà partagé : l'historique n'est pas réécrit."
+      "fact": "C'est la bonne façon d'annuler un commit déjà partagé : l'historique n'est pas réécrit.",
+      "confusion": {
+        "with": "RESET",
+        "hint": "Ici, on ajoute un commit qui annule : l'historique est conservé."
+      }
     },
     {
       "number": 10,
@@ -127,7 +131,11 @@
       "alt": [
         "Déplacer la branche vers un autre commit, avec --soft, --mixed ou --hard."
       ],
-      "fact": "Trois modes : --soft garde les modifications indexées, --mixed les garde non indexées, --hard les supprime."
+      "fact": "Trois modes : --soft garde les modifications indexées, --mixed les garde non indexées, --hard les supprime.",
+      "confusion": {
+        "with": "REVERT",
+        "hint": "Ici, on déplace la branche en arrière : l'historique est réécrit."
+      }
     },
     {
       "number": 2,

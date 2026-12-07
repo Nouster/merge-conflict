@@ -91,7 +91,11 @@
       "alt": [
         "En gros, un fetch suivi d'un merge."
       ],
-      "fact": "Cette commande enchaîne deux opérations : fetch, puis merge (ou rebase selon la configuration)."
+      "fact": "Cette commande enchaîne deux opérations : fetch, puis merge (ou rebase selon la configuration).",
+      "confusion": {
+        "with": "FETCH",
+        "hint": "Ici, on télécharge et on intègre à ta branche."
+      }
     },
     {
       "number": 7,

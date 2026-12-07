@@ -1,0 +1,98 @@
+{
+  "_doc": "#206 Paires de notions souvent confondues : la carte « Ne pas confondre » (git diff) et la section du même nom dans la fiche. La bulle hint: de chaque mot est dans content/<branche>/niveau-N.json (champ confusion). **gras**, `code`.",
+  "pairs": [
+    {
+      "words": ["COMPOSITION", "AGREGATION"],
+      "def": {
+        "COMPOSITION": "Le tout **crée** sa partie et la garde pour lui : quand le tout disparaît, la partie disparaît avec lui.",
+        "AGREGATION": "Le tout **reçoit** une partie qui existe déjà : quand le tout disparaît, la partie continue sa vie ailleurs."
+      },
+      "extra": {
+        "label": "qui fait le new ?",
+        "COMPOSITION": "Qui fait le `new` ? **Le tout, à l'intérieur.** UML : losange plein ◆",
+        "AGREGATION": "Qui fait le `new` ? **Quelqu'un d'autre, avant.** UML : losange vide ◇"
+      },
+      "code": {
+        "label": "en Java",
+        "COMPOSITION": ["class Maison {", "  private final Piece salon = new Piece();", "}"],
+        "AGREGATION": ["class Equipe {", "  Equipe(List<Dev> devs) { this.devs = devs; }", "}"]
+      },
+      "memo": "**CO**mposition = **CO**nstruit dedans, **CO**ule avec le tout. **AG**régation = **A**pporté du dehors, **G**arde sa vie."
+    },
+    {
+      "words": ["SURCHARGE", "REDEFINITION"],
+      "def": {
+        "SURCHARGE": "Plusieurs méthodes **du même nom** avec des **paramètres différents**, choisies **à la compilation**.",
+        "REDEFINITION": "Une classe fille **réécrit** une méthode héritée avec **la même signature**, choisie **à l'exécution**."
+      },
+      "code": {
+        "label": "en Java",
+        "SURCHARGE": ["int aire(int c) { … }", "double aire(double r) { … }"],
+        "REDEFINITION": ["class Chat extends Animal {", "  @Override String crier() { return \"Miaou\"; }", "}"]
+      },
+      "memo": "sur**charge** = on **ajoute** une version ; re**définition** = on **remplace** celle du parent. `@Override` ne s'écrit que pour la redéfinition."
+    },
+    {
+      "words": ["STUB", "MOCK"],
+      "def": {
+        "STUB": "Doublure qui **renvoie des réponses toutes prêtes** pour que le test avance ; on vérifie le résultat.",
+        "MOCK": "Doublure **dont on vérifie les appels** : combien de fois, avec quels arguments."
+      },
+      "code": {
+        "label": "en Java",
+        "STUB": ["when(depot.findById(1)).thenReturn(client);"],
+        "MOCK": ["verify(mail).envoyer(\"bienvenue\");"]
+      },
+      "memo": "le stub **souffle** la réponse, le mock **mouchard** rapporte ce qu'on lui a fait."
+    },
+    {
+      "words": ["RESET", "REVERT"],
+      "def": {
+        "RESET": "**Déplace la branche** vers un commit antérieur : les commits suivants sortent de l'historique.",
+        "REVERT": "**Crée un nouveau commit** qui fait l'inverse d'un commit existant : rien n'est effacé."
+      },
+      "extra": {
+        "label": "sur un commit déjà poussé",
+        "RESET": "À éviter : les autres ont encore l'ancien historique.",
+        "REVERT": "Sans danger : c'est fait pour ça."
+      },
+      "code": {
+        "label": "commande",
+        "RESET": ["git reset --hard HEAD~1"],
+        "REVERT": ["git revert a1b2c3"]
+      },
+      "memo": "re**set** = on **efface** et on recommence ; re**vert** = on **verse** un commit inverse par-dessus."
+    },
+    {
+      "words": ["FETCH", "PULL"],
+      "def": {
+        "FETCH": "**Télécharge** les commits distants dans `origin/…`, sans toucher à ta branche.",
+        "PULL": "**Télécharge puis intègre** : un fetch suivi d'un merge (ou d'un rebase)."
+      },
+      "code": {
+        "label": "commande",
+        "FETCH": ["git fetch origin"],
+        "PULL": ["git pull"]
+      },
+      "memo": "pull = fetch + merge. Fetch, c'est **regarder** ; pull, c'est **prendre**."
+    },
+    {
+      "words": ["ABSTRAITE", "INTERFACE"],
+      "def": {
+        "ABSTRAITE": "Classe **qu'on ne peut pas instancier**, qui peut contenir des **attributs** et du **code partagé** ; on en hérite avec `extends`.",
+        "INTERFACE": "**Contrat** listant des méthodes à fournir, **sans attribut d'instance** ; on l'implémente avec `implements`."
+      },
+      "extra": {
+        "label": "combien ?",
+        "ABSTRAITE": "**Une seule** classe mère : « est un » (un Cercle **est une** Forme).",
+        "INTERFACE": "**Plusieurs** à la fois : « sait faire » (un Canard **sait** voler)."
+      },
+      "code": {
+        "label": "en Java",
+        "ABSTRAITE": ["abstract class Forme { abstract double aire(); }"],
+        "INTERFACE": ["interface Volant { void voler(); }"]
+      },
+      "memo": "abstraite = **ce qu'on est** (une famille, un seul parent) ; interface = **ce qu'on sait faire** (des capacités, autant qu'on veut)."
+    }
+  ]
+}

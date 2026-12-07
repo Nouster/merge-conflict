@@ -59,7 +59,11 @@
       "alt": [
         "`verify(depot).save(client);` : on vérifie qu'il a bien été appelé."
       ],
-      "fact": "Le terme vient de l'article « Endo-Testing: Unit Testing with Mock Objects » présenté à la conférence XP2000."
+      "fact": "Le terme vient de l'article « Endo-Testing: Unit Testing with Mock Objects » présenté à la conférence XP2000.",
+      "confusion": {
+        "with": "STUB",
+        "hint": "Celle-ci vérifie comment on l'a appelée."
+      }
     },
     {
       "number": 5,
@@ -71,7 +75,11 @@
       "alt": [
         "`when(depot.findById(1)).thenReturn(client);` sans rien vérifier après."
       ],
-      "fact": "Gerard Meszaros a classé les doublures en cinq familles : dummy, stub, spy, mock et fake."
+      "fact": "Gerard Meszaros a classé les doublures en cinq familles : dummy, stub, spy, mock et fake.",
+      "confusion": {
+        "with": "MOCK",
+        "hint": "Celle-ci répond, mais ne vérifie rien."
+      }
     },
     {
       "number": 7,
