@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: The Notions page shows one branch and one level at a time: pick the branch with git checkout, switch levels with tabs, each with its progress bar; new notions keep a green dot until you read them
 - feat: Back on the home page after a game, the level you just improved lights up on the git graph, and a finished branch merges into main
 - feat: Stars are now checks everywhere: on the home git graph, in the level details, in your profile and in the rules
 - feat: The end screen is now a CI run: your three checks are three jobs (grille-finie, max-2-erreurs, merge-anticipe) that pass or fail one by one, then your score counts up
