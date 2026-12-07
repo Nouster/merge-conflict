@@ -119,7 +119,11 @@
       "alt": [
         "On la construit avec un Dockerfile, puis on la pousse sur un registre."
       ],
-      "fact": "Elle est faite de couches : une instruction du Dockerfile, une couche, réutilisée d'un build à l'autre."
+      "fact": "Elle est faite de couches : une instruction du Dockerfile, une couche, réutilisée d'un build à l'autre.",
+      "confusion": {
+        "with": "CONTENEUR",
+        "hint": "Ici, c'est le modèle figé : on le construit, on ne le lance pas."
+      }
     },
     {
       "number": 2,
@@ -155,7 +159,11 @@
       "alt": [
         "Il partage le noyau de la machine hôte, contrairement à une machine virtuelle."
       ],
-      "fact": "Contrairement à une machine virtuelle, il partage le noyau du système hôte : il est beaucoup plus léger."
+      "fact": "Contrairement à une machine virtuelle, il partage le noyau du système hôte : il est beaucoup plus léger.",
+      "confusion": {
+        "with": "IMAGE",
+        "hint": "Ici, c'est ce qui tourne : une instance lancée à partir d'un modèle."
+      }
     },
     {
       "number": 6,

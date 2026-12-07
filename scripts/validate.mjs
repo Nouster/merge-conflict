@@ -51,12 +51,13 @@ if (notDense.length) console.warn(`⚠ ${notDense.length} grille(s) pas encore d
 
 // #206 Paires « Ne pas confondre »
 {
+  const mysteries = files.map((f) => JSON.parse(readFileSync(join(gridDir, f), "utf8")).mystery.answer);
   const all = files.flatMap((f) => {
     const g = JSON.parse(readFileSync(join(gridDir, f), "utf8"));
     return g.words.map((w) => ({ ...w, theme: g.theme, level: g.level }));
   });
   const { pairs } = JSON.parse(readFileSync(join(root, "content", "confusions.json"), "utf8"));
-  const errs = confusionErrors(all, pairs);
+  const errs = confusionErrors(all, pairs, mysteries);
   for (const e of errs) console.error(`✗ confusions : ${e}`);
   if (errs.length) failed = true;
   else console.log(`✓ ${pairs.length} paires « Ne pas confondre »`);

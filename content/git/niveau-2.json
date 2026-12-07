@@ -11,6 +11,7 @@
   "words": [
     {
       "answer": "REBASE",
+      "confusion": {"with": "MERGE", "hint": "Ici, tes commits sont rejoués un par un : l'historique reste en ligne droite."},
       "clue": "Rejouer ses commits par-dessus une autre branche, pour un historique linéaire.",
       "alt": ["Plutôt que de merger, on déplace sa branche au bout de main."],
       "fact": "Règle d'or : ne jamais réécrire avec cette commande des commits déjà partagés avec d'autres."

@@ -17,12 +17,14 @@
     },
     {
       "answer": "CONTENEUR",
+      "confusion": {"with": "IMAGE", "hint": "Ici, c'est ce qui tourne : une instance lancée à partir d'un modèle."},
       "clue": "Application isolée avec tout ce dont elle a besoin, qui démarre en une seconde.",
       "alt": ["Il partage le noyau de la machine hôte, contrairement à une machine virtuelle."],
       "fact": "Contrairement à une machine virtuelle, il partage le noyau du système hôte : il est beaucoup plus léger."
     },
     {
       "answer": "IMAGE",
+      "confusion": {"with": "CONTENEUR", "hint": "Ici, c'est le modèle figé : on le construit, on ne le lance pas."},
       "clue": "Modèle figé à partir duquel on démarre des conteneurs.",
       "alt": ["On la construit avec un Dockerfile, puis on la pousse sur un registre."],
       "fact": "Elle est faite de couches : une instruction du Dockerfile, une couche, réutilisée d'un build à l'autre."

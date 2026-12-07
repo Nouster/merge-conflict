@@ -67,7 +67,11 @@
       "alt": [
         "Si cette étape échoue, rien ne part en production : le code ne compile pas."
       ],
-      "fact": "Avec Maven, mvn package compile, lance les tests et produit le .jar dans le dossier target."
+      "fact": "Avec Maven, mvn package compile, lance les tests et produit le .jar dans le dossier target.",
+      "confusion": {
+        "with": "RELEASE",
+        "hint": "Ici, on fabrique le livrable à partir du code, à chaque commit."
+      }
     },
     {
       "number": 5,
@@ -91,7 +95,11 @@
       "alt": [
         "Une version publiée pour les utilisateurs, avec son tag et ses notes."
       ],
-      "fact": "Sur GitHub, une release s'appuie sur un tag Git et peut contenir des fichiers à télécharger."
+      "fact": "Sur GitHub, une release s'appuie sur un tag Git et peut contenir des fichiers à télécharger.",
+      "confusion": {
+        "with": "BUILD",
+        "hint": "Ici, on publie une version numérotée pour les utilisateurs."
+      }
     },
     {
       "number": 9,

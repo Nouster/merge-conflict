@@ -99,7 +99,11 @@
       "alt": [
         "`CREATE ___ idx_nom ON client(nom);`"
       ],
-      "fact": "La plupart des bases utilisent des arbres B (B-tree) pour leurs index."
+      "fact": "La plupart des bases utilisent des arbres B (B-tree) pour leurs index.",
+      "confusion": {
+        "with": "CLE",
+        "hint": "Ici, rien n'est garanti : c'est un raccourci pour chercher plus vite."
+      }
     },
     {
       "number": 9,
@@ -123,7 +127,11 @@
       "alt": [
         "`GROUP BY ville ___ COUNT(*) > 10`"
       ],
-      "fact": "WHERE filtre les lignes avant le regroupement, l'autre filtre les groupes après."
+      "fact": "WHERE filtre les lignes avant le regroupement, l'autre filtre les groupes après.",
+      "confusion": {
+        "with": "WHERE",
+        "hint": "Ici, on filtre des groupes, après GROUP BY, souvent sur un COUNT ou une SUM."
+      }
     },
     {
       "number": 2,

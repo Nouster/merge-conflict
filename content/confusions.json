@@ -2,7 +2,10 @@
   "_doc": "#206 Paires de notions souvent confondues : la carte « Ne pas confondre » (git diff) et la section du même nom dans la fiche. La bulle hint: de chaque mot est dans content/<branche>/niveau-N.json (champ confusion). **gras**, `code`.",
   "pairs": [
     {
-      "words": ["COMPOSITION", "AGREGATION"],
+      "words": [
+        "COMPOSITION",
+        "AGREGATION"
+      ],
       "def": {
         "COMPOSITION": "Le tout **crée** sa partie et la garde pour lui : quand le tout disparaît, la partie disparaît avec lui.",
         "AGREGATION": "Le tout **reçoit** une partie qui existe déjà : quand le tout disparaît, la partie continue sa vie ailleurs."
@@ -14,39 +17,67 @@
       },
       "code": {
         "label": "en Java",
-        "COMPOSITION": ["class Maison {", "  private final Piece salon = new Piece();", "}"],
-        "AGREGATION": ["class Equipe {", "  Equipe(List<Dev> devs) { this.devs = devs; }", "}"]
+        "COMPOSITION": [
+          "class Maison {",
+          "  private final Piece salon = new Piece();",
+          "}"
+        ],
+        "AGREGATION": [
+          "class Equipe {",
+          "  Equipe(List<Dev> devs) { this.devs = devs; }",
+          "}"
+        ]
       },
       "memo": "**CO**mposition = **CO**nstruit dedans, **CO**ule avec le tout. **AG**régation = **A**pporté du dehors, **G**arde sa vie."
     },
     {
-      "words": ["SURCHARGE", "REDEFINITION"],
+      "words": [
+        "SURCHARGE",
+        "REDEFINITION"
+      ],
       "def": {
         "SURCHARGE": "Plusieurs méthodes **du même nom** avec des **paramètres différents**, choisies **à la compilation**.",
         "REDEFINITION": "Une classe fille **réécrit** une méthode héritée avec **la même signature**, choisie **à l'exécution**."
       },
       "code": {
         "label": "en Java",
-        "SURCHARGE": ["int aire(int c) { … }", "double aire(double r) { … }"],
-        "REDEFINITION": ["class Chat extends Animal {", "  @Override String crier() { return \"Miaou\"; }", "}"]
+        "SURCHARGE": [
+          "int aire(int c) { … }",
+          "double aire(double r) { … }"
+        ],
+        "REDEFINITION": [
+          "class Chat extends Animal {",
+          "  @Override String crier() { return \"Miaou\"; }",
+          "}"
+        ]
       },
       "memo": "sur**charge** = on **ajoute** une version ; re**définition** = on **remplace** celle du parent. `@Override` ne s'écrit que pour la redéfinition."
     },
     {
-      "words": ["STUB", "MOCK"],
+      "words": [
+        "STUB",
+        "MOCK"
+      ],
       "def": {
         "STUB": "Doublure qui **renvoie des réponses toutes prêtes** pour que le test avance ; on vérifie le résultat.",
         "MOCK": "Doublure **dont on vérifie les appels** : combien de fois, avec quels arguments."
       },
       "code": {
         "label": "en Java",
-        "STUB": ["when(depot.findById(1)).thenReturn(client);"],
-        "MOCK": ["verify(mail).envoyer(\"bienvenue\");"]
+        "STUB": [
+          "when(depot.findById(1)).thenReturn(client);"
+        ],
+        "MOCK": [
+          "verify(mail).envoyer(\"bienvenue\");"
+        ]
       },
       "memo": "le stub **souffle** la réponse, le mock **mouchard** rapporte ce qu'on lui a fait."
     },
     {
-      "words": ["RESET", "REVERT"],
+      "words": [
+        "RESET",
+        "REVERT"
+      ],
       "def": {
         "RESET": "**Déplace la branche** vers un commit antérieur : les commits suivants sortent de l'historique.",
         "REVERT": "**Crée un nouveau commit** qui fait l'inverse d'un commit existant : rien n'est effacé."
@@ -58,26 +89,40 @@
       },
       "code": {
         "label": "commande",
-        "RESET": ["git reset --hard HEAD~1"],
-        "REVERT": ["git revert a1b2c3"]
+        "RESET": [
+          "git reset --hard HEAD~1"
+        ],
+        "REVERT": [
+          "git revert a1b2c3"
+        ]
       },
       "memo": "re**set** = on **efface** et on recommence ; re**vert** = on **verse** un commit inverse par-dessus."
     },
     {
-      "words": ["FETCH", "PULL"],
+      "words": [
+        "FETCH",
+        "PULL"
+      ],
       "def": {
         "FETCH": "**Télécharge** les commits distants dans `origin/…`, sans toucher à ta branche.",
         "PULL": "**Télécharge puis intègre** : un fetch suivi d'un merge (ou d'un rebase)."
       },
       "code": {
         "label": "commande",
-        "FETCH": ["git fetch origin"],
-        "PULL": ["git pull"]
+        "FETCH": [
+          "git fetch origin"
+        ],
+        "PULL": [
+          "git pull"
+        ]
       },
       "memo": "pull = fetch + merge. Fetch, c'est **regarder** ; pull, c'est **prendre**."
     },
     {
-      "words": ["ABSTRAITE", "INTERFACE"],
+      "words": [
+        "ABSTRAITE",
+        "INTERFACE"
+      ],
       "def": {
         "ABSTRAITE": "Classe **qu'on ne peut pas instancier**, qui peut contenir des **attributs** et du **code partagé** ; on en hérite avec `extends`.",
         "INTERFACE": "**Contrat** listant des méthodes à fournir, **sans attribut d'instance** ; on l'implémente avec `implements`."
@@ -89,10 +134,167 @@
       },
       "code": {
         "label": "en Java",
-        "ABSTRAITE": ["abstract class Forme { abstract double aire(); }"],
-        "INTERFACE": ["interface Volant { void voler(); }"]
+        "ABSTRAITE": [
+          "abstract class Forme { abstract double aire(); }"
+        ],
+        "INTERFACE": [
+          "interface Volant { void voler(); }"
+        ]
       },
       "memo": "abstraite = **ce qu'on est** (une famille, un seul parent) ; interface = **ce qu'on sait faire** (des capacités, autant qu'on veut)."
+    },
+    {
+      "words": [
+        "MERGE",
+        "REBASE"
+      ],
+      "def": {
+        "MERGE": "**Crée un commit de fusion** qui réunit deux branches : l'historique garde la trace de la bifurcation.",
+        "REBASE": "**Rejoue tes commits** un par un par-dessus une autre branche : l'historique devient une ligne droite, avec de nouveaux identifiants."
+      },
+      "extra": {
+        "label": "sur une branche partagée",
+        "MERGE": "Sans danger : aucun commit existant n'est réécrit.",
+        "REBASE": "À éviter : les commits rejoués changent d'identifiant, les autres ont encore les anciens."
+      },
+      "code": {
+        "label": "commande",
+        "MERGE": [
+          "git switch main",
+          "git merge feature"
+        ],
+        "REBASE": [
+          "git switch feature",
+          "git rebase main"
+        ]
+      },
+      "memo": "merge = on **noue** les deux branches ; rebase = on **déplace** la base de sa branche. Rebase sur ce qui est à toi, merge sur ce qui est partagé."
+    },
+    {
+      "words": [
+        "INDEX",
+        "CLE"
+      ],
+      "def": {
+        "INDEX": "Structure **à côté de la table** qui accélère les recherches sur une colonne ; elle n'interdit rien, sauf si on la déclare `UNIQUE`.",
+        "CLE": "Colonne (ou groupe de colonnes) qui **identifie chaque ligne** : la base **refuse** les doublons."
+      },
+      "extra": {
+        "label": "ce qui change",
+        "INDEX": "Les lectures vont plus vite, les écritures un peu moins.",
+        "CLE": "Une contrainte : un `INSERT` en double est refusé."
+      },
+      "code": {
+        "label": "en SQL",
+        "INDEX": [
+          "CREATE INDEX idx_client_nom ON client(nom);"
+        ],
+        "CLE": [
+          "CREATE TABLE client (",
+          "  id INT PRIMARY KEY,",
+          "  nom VARCHAR(50)",
+          ");"
+        ]
+      },
+      "memo": "la clé est une **règle** (qui est qui ?), l'index un **raccourci** (où le trouver ?). Une clé primaire crée son index toute seule."
+    },
+    {
+      "words": [
+        "WHERE",
+        "HAVING"
+      ],
+      "def": {
+        "WHERE": "Filtre **les lignes**, **avant** le regroupement : il ne peut pas tester un agrégat comme `COUNT(*)`.",
+        "HAVING": "Filtre **les groupes**, **après** `GROUP BY` : il peut tester un agrégat comme `COUNT(*)` ou `SUM(montant)`."
+      },
+      "code": {
+        "label": "en SQL",
+        "WHERE": [
+          "SELECT * FROM commande",
+          "WHERE montant > 100;"
+        ],
+        "HAVING": [
+          "SELECT client_id, COUNT(*) FROM commande",
+          "GROUP BY client_id",
+          "HAVING COUNT(*) > 5;"
+        ]
+      },
+      "memo": "ordre d'exécution : `WHERE` → `GROUP BY` → `HAVING`. WHERE trie les **lignes**, HAVING les **paquets**."
+    },
+    {
+      "words": [
+        "IMAGE",
+        "CONTENEUR"
+      ],
+      "def": {
+        "IMAGE": "**Modèle en lecture seule** (système, dépendances, code), construit une fois avec `docker build`.",
+        "CONTENEUR": "**Instance qui tourne**, démarrée à partir d'une image, avec sa propre couche modifiable."
+      },
+      "extra": {
+        "label": "combien ?",
+        "IMAGE": "Une image peut lancer **autant de conteneurs** qu'on veut.",
+        "CONTENEUR": "Chaque conteneur a **son propre état** ; le supprimer ne touche pas l'image."
+      },
+      "code": {
+        "label": "commande",
+        "IMAGE": [
+          "docker build -t api:1.0 ."
+        ],
+        "CONTENEUR": [
+          "docker run -d api:1.0"
+        ]
+      },
+      "memo": "image = la **classe**, conteneur = l'**objet** : `docker run` fait le `new`."
+    },
+    {
+      "words": [
+        "DECORATEUR",
+        "PROXY"
+      ],
+      "def": {
+        "DECORATEUR": "Enveloppe un objet pour **lui ajouter** un comportement, avec la même interface ; on peut en empiler plusieurs.",
+        "PROXY": "Se place devant un objet pour **contrôler l'accès** (droits, chargement à la demande, cache), avec la même interface."
+      },
+      "code": {
+        "label": "en Java",
+        "DECORATEUR": [
+          "InputStream in = new BufferedInputStream(",
+          "    new FileInputStream(\"log.txt\")); // + un tampon"
+        ],
+        "PROXY": [
+          "public void afficher() {",
+          "  if (vraie == null) vraie = new VraieImage(fichier); // chargée au 1er appel",
+          "  vraie.afficher();",
+          "}"
+        ]
+      },
+      "memo": "décorateur = **en plus** (on ajoute) ; proxy = **en garde** (on filtre ou on retarde). Même forme, intention différente."
+    },
+    {
+      "words": [
+        "BUILD",
+        "RELEASE"
+      ],
+      "def": {
+        "BUILD": "**Fabrique** un livrable (jar, image, bundle) à partir du code ; la CI en fait un à chaque commit.",
+        "RELEASE": "**Publie** une version choisie de ce livrable, avec un numéro et ses notes de changements."
+      },
+      "extra": {
+        "label": "combien ?",
+        "BUILD": "Des **dizaines** par jour, la plupart jamais publiés.",
+        "RELEASE": "Quelques-unes : chacune a son **tag** (`v1.4.0`)."
+      },
+      "code": {
+        "label": "commande",
+        "BUILD": [
+          "mvn package   # → target/app-1.4.0.jar"
+        ],
+        "RELEASE": [
+          "git tag v1.4.0",
+          "git push origin v1.4.0"
+        ]
+      },
+      "memo": "on **build** souvent, on **release** quand c'est prêt : chaque release vient d'un build, pas l'inverse."
     }
   ]
 }

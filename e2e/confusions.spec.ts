@@ -137,3 +137,23 @@ test("fiche : la section Ne pas confondre se voit aussi depuis l'écran de fin",
   await page.locator(".log .gitshow[aria-label='Ouvrir la fiche STUB']").dispatchEvent("click");
   await expect(page.locator(".fiche-panel .fiche-cmp .dh")).toHaveText("diff --notions a/MOCK b/STUB");
 });
+
+// #185 Six nouvelles paires, dont une avec un mot mystère (REBASE / MERGE)
+test("nouvelles paires : WHERE tapé HAVING, et REBASE comparé à MERGE (mot mystère)", async ({ page }) => {
+  const sql1 = loadGrid("sql", 1);
+  await open(page, sql1);
+  const where = word(sql1, "WHERE");
+  await commit(page, sql1, where, "HAVIN".slice(0, where.answer.length).padEnd(where.answer.length, "G"));
+  await commit(page, sql1, where, wrong(where, 1));
+  await expect(hint(page)).toContainText("hint: Ici, on filtre les lignes une à une, avant tout regroupement.");
+  await hint(page).getByRole("button", { name: "Comparer WHERE et HAVING" }).click();
+  await expect(page.locator(".cmp-sheet")).toContainText("GROUP BY");
+
+  const git2 = loadGrid("git", 2);
+  await open(page, git2);
+  const rebase = word(git2, "REBASE");
+  await commit(page, git2, rebase, wrong(rebase, 0));
+  await commit(page, git2, rebase, wrong(rebase, 1));
+  await hint(page).getByRole("button", { name: "Comparer REBASE et MERGE" }).click();
+  await expect(page.locator(".cmp-sheet")).toContainText("MERGE");
+});

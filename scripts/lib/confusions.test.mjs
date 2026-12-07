@@ -20,6 +20,11 @@ test("partenaire absent des grilles, sens inverse manquant, bulle vide", () => {
   assert.match(confusionErrors([w("STUB", "MOCK", " "), w("MOCK", "STUB")], [pair]).join("\n"), /bulle hint: est vide/);
 });
 
+test("#185 un partenaire qui n'est qu'un mot mystère est accepté", () => {
+  assert.deepEqual(confusionErrors([w("STUB", "MOCK")], [pair], ["MOCK"]), []);
+  assert.match(confusionErrors([w("STUB", "MOCK")], [pair]).join("\n"), /MOCK n'est dans aucune grille/);
+});
+
 test("paire absente de confusions.json ou incomplète", () => {
   assert.match(confusionErrors([w("STUB", "MOCK"), w("MOCK", "STUB")], []).join("\n"), /absente de content\/confusions.json/);
   const bad = { ...pair, def: { STUB: "a" }, memo: "" };
@@ -30,11 +35,11 @@ test("paire absente de confusions.json ou incomplète", () => {
 
 test("le contenu du jeu : 6 paires au moins, sans erreur", () => {
   const dir = join(root, "src", "grids");
-  const words = readdirSync(dir).flatMap((f) => {
-    const g = JSON.parse(readFileSync(join(dir, f), "utf8"));
+  const grids = readdirSync(dir).map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")));
+  const words = grids.flatMap((g) => {
     return g.words.map((x) => ({ ...x, theme: g.theme, level: g.level }));
   });
   const { pairs } = JSON.parse(readFileSync(join(root, "content", "confusions.json"), "utf8"));
-  assert.ok(pairs.length >= 6);
-  assert.deepEqual(confusionErrors(words, pairs), []);
+  assert.ok(pairs.length >= 12);
+  assert.deepEqual(confusionErrors(words, pairs, grids.map((g) => g.mystery.answer)), []);
 });
