@@ -1,0 +1,88 @@
+// #203 Bouton 🔊 / 🔇 dans la barre du haut (accueil, grille, hotfix, profil), et l'indice « son activé » la première fois.
+import { sound } from "./audio";
+import { h } from "./dom";
+import { shouldHint } from "./soundcore";
+
+const ON =
+  '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke-width="1.5"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const OFF =
+  '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke-width="1.5"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+
+const HINT_MS = 5000;
+
+function paint(btn: HTMLButtonElement) {
+  const m = sound.settings.muted;
+  btn.classList.toggle("off", m);
+  btn.setAttribute("aria-pressed", String(m));
+  btn.setAttribute("aria-label", m ? "Remettre le son" : "Couper le son");
+  btn.title = m ? "Remettre le son" : "Couper le son";
+  btn.innerHTML = m ? OFF : ON;
+}
+
+export function muteButton(): HTMLButtonElement {
+  const btn = h("button", { class: "mutebtn", type: "button", onclick: () => (hideHint(), sound.toggleMute()) }) as HTMLButtonElement;
+  paint(btn);
+  const off = sound.onChange(() => {
+    if (!btn.isConnected && btn.dataset.mounted) return void off();
+    paint(btn);
+  });
+  requestAnimationFrame(() => (btn.dataset.mounted = "1"));
+  return btn;
+}
+
+// ── Indice « son activé », une seule fois
+
+let hint: HTMLElement | null = null;
+let hintTimer = 0;
+let watch = 0;
+
+function hideHint() {
+  window.clearTimeout(hintTimer);
+  hint?.remove();
+  hint = null;
+}
+
+/** Bouton visible et rien par-dessus (intro, git init, fenêtre ouverte). */
+function visibleButton(): HTMLElement | null {
+  if (document.documentElement.classList.contains("intro-on")) return null;
+  if (document.querySelector(".gh-overlay, .fiche-overlay, dialog[open], .hf-overlay, [aria-modal='true']")) return null;
+  for (const b of document.querySelectorAll<HTMLElement>(".mutebtn")) {
+    const r = b.getBoundingClientRect();
+    if (r.width && r.height && r.bottom > 0 && r.top < innerHeight) return b;
+  }
+  return null;
+}
+
+function showHint(btn: HTMLElement) {
+  sound.set({ hinted: true });
+  const r = btn.getBoundingClientRect();
+  const right = Math.max(8, innerWidth - r.right);
+  hint = h(
+    "div",
+    { class: "snd-hint", role: "status", style: `top: ${Math.round(r.bottom + 10)}px; right: ${Math.round(right)}px; --ax: ${Math.round(r.width / 2 - 6)}px` },
+    h("span", { class: "h" }, "hint: "),
+    "son activé. Touche 🔊 pour tout couper.",
+  );
+  document.body.append(hint);
+  hintTimer = window.setTimeout(hideHint, HINT_MS);
+}
+
+/** À appeler une fois au démarrage : au premier geste, le son démarre et l'indice attend un bouton visible. */
+export function initSound() {
+  const unlock = () => {
+    sound.unlock();
+    if (!watch && shouldHint(sound.settings)) {
+      watch = window.setInterval(() => {
+        if (!shouldHint(sound.settings)) return void (window.clearInterval(watch), (watch = -1));
+        const b = visibleButton();
+        if (!b) return;
+        window.clearInterval(watch);
+        watch = -1;
+        showHint(b);
+      }, 300);
+    }
+  };
+  document.addEventListener("pointerdown", unlock, true);
+  document.addEventListener("keydown", unlock, true);
+  window.addEventListener("hashchange", hideHint);
+}

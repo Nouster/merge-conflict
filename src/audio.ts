@@ -1,22 +1,21 @@
 // Son du jeu, entièrement généré dans le navigateur (Web Audio) : aucun fichier audio.
 // - Ambiance « Lo-fi nocturne » dont le tempo et les instruments suivent le combo.
 // - Effets dans l'univers du dev : git push, cloche du terminal, disque dur, modem…
-// Coupé par défaut : le joueur active l'ambiance et/ou les effets, son choix est mémorisé.
+// #203 Activé par défaut ; le bouton 🔊 / 🔇 coupe tout sans toucher aux réglages Ambiance / Effets.
 import { IS_DEVELOP } from "./env";
 import { goldStep } from "./fx";
+import { migrateSound, SOUND_DEFAULTS, type SoundSettings } from "./soundcore";
 
-export interface SoundSettings {
-  ambiance: boolean;
-  effets: boolean;
-  asked: boolean; // la question « Activer le son ? » a déjà été posée
-}
+export type { SoundSettings } from "./soundcore";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
-const DEFAULTS: SoundSettings = { ambiance: false, effets: false, asked: false };
+const MASTER = 0.5;
 
 export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks" | "promo"
   // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
-  | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose";
+  | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
+  // #203 son remis
+  | "toggle";
 
 /** Paliers de l'ambiance : tempo croissant avec le combo (×1 → ×3). */
 export const MUSIC_LEVELS = [72, 84, 98, 112, 128];
@@ -24,9 +23,11 @@ export const MUSIC_LEVELS = [72, 84, 98, 112, 128];
 class Sound {
   settings: SoundSettings = this.load();
   /** Journal des derniers sons demandés (utilisé par les tests de bout en bout). */
-  readonly log: { events: SoundEvent[]; music: { playing: boolean; level: number; crashes: number } } = {
+  readonly log: { events: SoundEvent[]; music: { playing: boolean; level: number; crashes: number }; muted: boolean; unlocked: boolean } = {
     events: [],
     music: { playing: false, level: 0, crashes: 0 },
+    muted: false,
+    unlocked: false,
   };
 
   private ctx: AudioContext | null = null;
@@ -50,15 +51,17 @@ class Sound {
       if (document.hidden) void this.ctx.suspend();
       else if (this.settings.ambiance || this.settings.effets) void this.ctx.resume();
     });
+    this.log.muted = this.settings.muted;
   }
 
   // ── Réglages
 
   private load(): SoundSettings {
     try {
-      return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<SoundSettings>) };
+      const raw = localStorage.getItem(KEY);
+      return raw === null ? { ...SOUND_DEFAULTS } : migrateSound(JSON.parse(raw));
     } catch {
-      return { ...DEFAULTS };
+      return { ...SOUND_DEFAULTS };
     }
   }
 
@@ -70,17 +73,38 @@ class Sound {
     } catch {
       /* navigation privée */
     }
-    if (this.settings.ambiance || this.settings.effets) this.audio();
+    if (this.log.unlocked && (this.settings.ambiance || this.settings.effets)) this.audio();
     if (before.ambiance && !this.settings.ambiance) this.stopMusic();
+    if (before.muted !== this.settings.muted) this.applyMute();
+    this.log.muted = this.settings.muted;
     this.listeners.forEach((fn) => fn());
   }
 
-  /** Premier geste du joueur : le navigateur autorise enfin le son. */
+  /** Bouton 🔊 / 🔇 : tout couper ou tout remettre, sans toucher à Ambiance / Effets. */
+  toggleMute() {
+    this.set({ muted: !this.settings.muted });
+    if (!this.settings.muted) this.sfx("toggle");
+  }
+
+  private applyMute() {
+    if (!this.ctx) return;
+    this.master.gain.setTargetAtTime(this.settings.muted ? 0 : MASTER, this.ctx.currentTime, 0.03);
+  }
+
+  /**
+   * Premier geste du joueur (n'importe où, intro comprise) : le navigateur autorise enfin le son.
+   * La musique, elle, ne part que sur une grille (startMusic).
+   */
   unlock() {
+    const first = !this.log.unlocked;
+    this.log.unlocked = true;
     if (!this.settings.ambiance && !this.settings.effets) return;
     this.audio();
-    if (this.settings.ambiance) this.startMusic();
+    if (first && this.wantMusic) this.startMusic();
   }
+
+  /** Une grille est ouverte : la musique doit jouer dès que le son est autorisé. */
+  private wantMusic = false;
 
   onChange(fn: () => void) {
     this.listeners.add(fn);
@@ -100,11 +124,11 @@ class Sound {
         const c = (this.ctx = new AC());
         const comp = c.createDynamicsCompressor();
         this.master = c.createGain();
-        this.master.gain.value = 0.5;
+        this.master.gain.value = this.settings.muted ? 0 : MASTER;
         this.master.connect(comp);
         comp.connect(c.destination);
         this.musicBus = c.createGain();
-        this.musicBus.gain.value = 0.55;
+        this.musicBus.gain.value = 0.4; // la musique reste sous les effets
         this.musicTone = c.createBiquadFilter();
         this.musicTone.type = "lowpass";
         this.musicTone.frequency.value = 2200;
@@ -290,6 +314,9 @@ class Sound {
       case "flash":
         this.note(b, 1046, t, 0.1, "triangle", 0.09);
         break;
+      case "toggle": // son remis : un petit « tic »
+        this.note(b, 1320, t, 0.06, "triangle", 0.05);
+        break;
       case "win": // petite fanfare
         [523, 659, 784, 1047].forEach((f, k) => this.note(b, f, t + k * 0.09, 0.35, "triangle", 0.1));
         break;
@@ -310,7 +337,8 @@ class Sound {
   // ── Ambiance
 
   startMusic() {
-    if (!this.settings.ambiance || this.timer) return;
+    this.wantMusic = true;
+    if (!this.settings.ambiance || this.timer || !this.log.unlocked) return;
     const c = this.audio();
     if (!c) return;
     this.crackle = c.createBufferSource();
@@ -329,6 +357,12 @@ class Sound {
     this.next = c.currentTime + 0.08;
     this.timer = window.setInterval(() => this.schedule(), 40);
     this.log.music.playing = true;
+  }
+
+  /** On quitte la grille : plus de musique, même au prochain geste. */
+  leaveMusic() {
+    this.wantMusic = false;
+    this.stopMusic();
   }
 
   stopMusic() {

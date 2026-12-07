@@ -2,6 +2,7 @@
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { sound } from "./audio";
+import { muteButton } from "./mute";
 import { getPrefs, setPrefs } from "./settings";
 import { GRIDS, THEMES } from "./config";
 import { fichesOf } from "./fiche";
@@ -116,12 +117,13 @@ export async function resizeAvatar(file: Blob): Promise<string> {
 }
 
 /** Pastille du header : avatar et pseudo, vers la page de profil. */
-export function profileChip(): HTMLElement {
+export function profileChip(opts: { mute?: boolean } = {}): HTMLElement {
   const p = getProfile();
   // #170 le grade est une pastille à côté du lien (un bouton ne peut pas être dans un lien)
   return h(
     "span",
     { class: "me-wrap" },
+    opts.mute ? muteButton() : null, // #203 sur l'accueil
     h("a", { class: "me-chip", href: "#/profil", "aria-label": `Profil de ${p.name || DEFAULT_NAME}` }, avatar(28, p), h("span", { class: "me-name" }, p.name || DEFAULT_NAME)),
     rankPill(),
   );
@@ -216,7 +218,7 @@ export function profilePage(): HTMLElement {
   return h(
     "main",
     { class: "home profile" },
-    h("p", { class: "pf-top" }, h("a", { class: "back", href: "#/" }, "← Accueil"), h("span", { class: "pf-file" }, "~/.gitconfig")),
+    h("p", { class: "pf-top" }, h("a", { class: "back", href: "#/" }, "← Accueil"), h("span", { class: "pf-file" }, "~/.gitconfig"), muteButton()),
     h("div", { class: "pf-grid" }, h("div", { class: "pf-col" }, user, careerCard(), authorCard()), h("div", { class: "pf-col" }, statsCard(), settingsCard())),
   );
 }
@@ -258,6 +260,7 @@ function settingsCard() {
     h("h2", { id: "pf-core", class: "pf-sec" }, "[core]"),
     toggle("Ambiance", "Musique lo-fi pendant la partie", () => sound.settings.ambiance, (on) => sound.set({ ambiance: on, asked: true })),
     toggle("Effets sonores", "Frappe, commits, merge…", () => sound.settings.effets, (on) => sound.set({ effets: on, asked: true })),
+    h("p", { class: "muted small pf-mute-note" }, "Le bouton 🔊 en haut coupe tout d'un coup, sans toucher à ces réglages. Sur iPhone, le bouton silencieux est respecté."),
     toggle("Vibrations", "Sur les téléphones qui les gèrent", () => getPrefs().vibrations, (on) => setPrefs({ vibrations: on })),
     toggle("Animations réduites", "Moins d'effets à l'écran", () => getPrefs().reducedMotion, (on) => setPrefs({ reducedMotion: on })),
     notificationsRow(),
