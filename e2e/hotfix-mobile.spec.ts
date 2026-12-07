@@ -41,3 +41,27 @@ test("téléphone : boutons de 44 px au moins, de l'alerte à la fin du hotfix",
   await page.getByRole("button", { name: "git revert" }).tap();
   await big(page.getByRole("button", { name: "git checkout main" }));
 });
+
+// #198 Sur iPhone, la barre de définition du hotfix recouvrait la 1re rangée du clavier
+for (const [name, vp] of [
+  ["360 px", { width: 360, height: 740 }],
+  ["iPhone SE", { width: 320, height: 568 }],
+  ["iPhone 17", { width: 402, height: 874 }],
+] as const) {
+  test(`téléphone ${name} : aucune touche du clavier n'est cachée pendant un hotfix`, async ({ page }) => {
+    await page.setViewportSize(vp);
+    await seedHotfix(page);
+    await page.goto("./#/");
+    const inc = await startHotfix(page);
+    const bar = (await page.locator(".typing .cluebar").boundingBox())!;
+    for (const key of await page.locator(".typing .key").all()) {
+      const k = (await key.boundingBox())!;
+      expect(k.y, await key.innerText()).toBeGreaterThanOrEqual(bar.y + bar.height);
+      expect(k.y + k.height).toBeLessThanOrEqual(vp.height);
+    }
+    // Une touche de la 1re rangée se tape bien
+    expect(inc.words.length).toBeGreaterThan(0);
+    await page.locator(".key", { hasText: /^A$/ }).tap();
+    await expect(page.locator(".cell .letter").filter({ hasText: /^A$/ })).toHaveCount(1);
+  });
+}
