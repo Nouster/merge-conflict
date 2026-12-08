@@ -435,6 +435,26 @@ html.reduce-motion * { animation: none !important; transition: none !important; 
 @keyframes icellin { from { opacity: 0; transform: scale(.3); } to { opacity: 1; } }
 .icell.cross { animation: icellin 0.35s both, icross 0.8s ease-out both !important; }
 @keyframes icross { 40% { transform: scale(1.18); box-shadow: inset 0 0 0 2px var(--gold), 0 0 0 5px rgba(240, 180, 41, .55), 0 0 26px var(--gold); } }
+/* #247 « Jouer → » : les cases convergent sur le I de GIT, l'icône de merge y naît puis file vers le HEAD de l'accueil */
+.intro.go { cursor: default; }
+.intro.go .icell { animation: iconv .45s cubic-bezier(.55, 0, .9, .4) both !important; }
+@keyframes iconv { to { transform: translate(var(--dx), var(--dy)) scale(.35); opacity: 0; } }
+.intro.go .itag, .intro.go .ipr { animation: introout .3s ease-in .55s both; }
+.intro.go .iskip { visibility: hidden; }
+.intro.go .iplay { animation: ipress .18s ease-out both; }
+@keyframes ipress { 50% { transform: scale(.94); } }
+.imerge { position: fixed; z-index: 2; color: #8957e5; line-height: 0; pointer-events: none; opacity: 0;
+  animation: impop .3s cubic-bezier(.3, 1.8, .5, 1) .45s both, imfly .3s cubic-bezier(.5, 0, .75, 0) .9s forwards; }
+.imerge svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 10px rgba(137, 87, 229, .55)); }
+@keyframes impop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes imfly { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(.4); } }
+.itapall { position: fixed; inset: 0; z-index: 3; background: transparent; border: 0; padding: 0; cursor: pointer; }
+.itapall:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .intro.go .icell, .intro.go .iplay { animation: introout .3s ease-in both !important; }
+  .imerge { animation: impop .2s linear .45s both, introout .3s ease-in .9s forwards; }
+  .imerge { transform: none !important; }
+}
 .iletter { font: 800 calc(var(--cs) * 0.56) / 1 var(--mono); color: #0d1117; opacity: 0; }
 .iletter.in { opacity: 1; }
 .iletter.drop { opacity: 1; color: #9a6700; animation: idrop 0.5s cubic-bezier(.3, 1.6, .5, 1) both; }

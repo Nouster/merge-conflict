@@ -6,7 +6,7 @@ import { IS_DEVELOP } from "./env";
 import { goldStep } from "./fx";
 import { migrateSound, SOUND_DEFAULTS, type SoundSettings } from "./soundcore";
 import { eighth, incidentBpm, incidentCutoff, incidentStep, plan } from "./incidentcore";
-import { CROSSFADE, TEMPO, gainOf, glide, tempoOf, toneOf, type TrackId } from "./musiccore";
+import { CROSSFADE, STING, TEMPO, gainOf, glide, tempoOf, toneOf, type TrackId } from "./musiccore";
 import { ECHO, TRACK_FNS, type Synth } from "./tracks";
 
 export type { SoundSettings } from "./soundcore";
@@ -20,7 +20,9 @@ export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up
   // #203 son remis
   | "toggle"
   // #214 +1 ◆ gagnée avec 5 fiches testées
-  | "token";
+  | "token"
+  // #247 sting d'ouverture (clochettes de l'accueil sur « Jouer → »)
+  | "sting";
 
 /** Paliers de l'ambiance de git : tempo croissant avec le combo (×1 → ×3). */
 export const MUSIC_LEVELS = TEMPO.git;
@@ -48,11 +50,14 @@ class Sound {
     music: { playing: boolean; level: number; crashes: number; mode: "track" | "incident" | null; track: TrackId | null; bpm: number; cutoff: number };
     muted: boolean;
     unlocked: boolean;
+    /** #247 Sting d'ouverture joué : instants (s, relatifs au tap) des clochettes et du départ de la piste. */
+    sting: { bells: number[]; trackAt: number } | null;
   } = {
     events: [],
     music: { playing: false, level: 0, crashes: 0, mode: null, track: null, bpm: 0, cutoff: 0 },
     muted: false,
     unlocked: false,
+    sting: null,
   };
 
   private ctx: AudioContext | null = null;
@@ -130,6 +135,42 @@ class Sound {
 
   /** La piste de l'écran (accueil ou branche) : elle doit jouer dès que le son est autorisé. */
   private wantMusic: TrackId | null = null;
+
+  /** #247 Pendant l'intro, la musique attend sa fin : sting sur « Jouer → », fondu sinon. */
+  private held = false;
+
+  /** L'intro commence (`true`) : la musique attend. Elle finit sans « Jouer → » (`false`) : la piste monte en fondu. */
+  holdMusic(on: boolean) {
+    this.held = on;
+    if (!on && this.wantMusic) this.startMusic(this.wantMusic);
+  }
+
+  /**
+   * #247 « Jouer → » : trois clochettes de l'accueil, puis la piste de l'accueil sur son premier temps, sans fondu
+   * ni coupure (même bus, même écho). Muet ou Ambiance coupée : rien ne joue, l'animation reste.
+   */
+  introSting() {
+    this.held = false;
+    const id = this.wantMusic ?? "home";
+    this.wantMusic = id;
+    if (!this.settings.ambiance || !this.log.unlocked || this.incTimer || this.cur?.id === id) return void this.startMusic(id);
+    const c = this.audio();
+    if (!c) return;
+    this.startMusic(id, { at: STING.trackAt, fadeIn: 0 });
+    const tr = this.cur as Playing | null;
+    if (!tr) return;
+    const t = c.currentTime + 0.02;
+    this.note(tr.g, 1320, t, 0.05, "triangle", 0.03, 5000);
+    for (const [m, dt] of STING.bells) {
+      const g = m === 81 ? 0.08 : 0.07;
+      this.note(tr.g, this.mf(m), t + dt, 1.6, "sine", g, 5000, 0.003);
+      this.note(tr.g, this.mf(m) * 3.01, t + dt, 0.5, "sine", g * 0.23, 6000);
+    }
+    if (!this.settings.muted) {
+      this.log.events.push("sting");
+      this.log.sting = { bells: STING.bells.map(([, dt]) => dt), trackAt: Math.round((tr.next - t) * 100) / 100 };
+    }
+  }
 
   onChange(fn: () => void) {
     this.listeners.add(fn);
@@ -391,17 +432,20 @@ class Sound {
   }
 
   /** Joue la piste `id`, en fondu enchaîné avec celle d'avant (jamais de coupure nette). */
-  startMusic(id: TrackId = "git") {
+  startMusic(id: TrackId = "git", opts: { at?: number; fadeIn?: number } = {}) {
     this.wantMusic = id;
-    if (!this.settings.ambiance || !this.log.unlocked || this.incTimer) return;
+    if (!this.settings.ambiance || !this.log.unlocked || this.incTimer || this.held) return;
     if (this.cur?.id === id) return;
     const c = this.audio();
     if (!c) return;
     const now = c.currentTime;
     this.fadeOut(CROSSFADE);
     const g = c.createGain();
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(gainOf(id), now + CROSSFADE);
+    const fade = opts.fadeIn ?? CROSSFADE;
+    if (fade > 0) {
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(gainOf(id), now + fade);
+    } else g.gain.setValueAtTime(gainOf(id), now);
     const tone = c.createBiquadFilter();
     tone.type = "lowpass";
     tone.frequency.value = toneOf(id, this.level);
@@ -428,7 +472,7 @@ class Sound {
     cg.gain.value = 0.01;
     crackle.connect(bp).connect(cg).connect(g);
     crackle.start();
-    const tr: Playing = { id, g, tone, crackle, timer: 0, step: 0, next: now + 0.1, bpm: tempoOf(id, this.level), crashUntil: 0 };
+    const tr: Playing = { id, g, tone, crackle, timer: 0, step: 0, next: now + 0.02 + (opts.at ?? 0.08), bpm: tempoOf(id, this.level), crashUntil: 0 };
     tr.timer = window.setInterval(() => this.schedule(tr), 40);
     this.cur = tr;
     this.log.music.playing = true;

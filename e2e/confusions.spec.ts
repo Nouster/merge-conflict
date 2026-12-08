@@ -31,7 +31,8 @@ test("l'autre mot de la paire tapé : la bulle tout de suite, avec le bouton com
   await expect(hint(page)).toContainText("hint: Celle-ci vérifie comment on l'a appelée.");
   const btn = hint(page).getByRole("button", { name: "Comparer MOCK et STUB" });
   await expect(btn).toHaveText("comparer avec STUB", { useInnerText: true });
-  expect((await btn.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  // arrondie : selon sa position, la boîte flottante d'un bouton de 44 px peut mesurer 43,99997 px (vu sur la CI)
+  expect(Math.round((await btn.boundingBox())!.height)).toBeGreaterThanOrEqual(44);
 });
 
 test("un autre mot faux : rien au 1er commit, la bulle au 2e ; une seule fois par mot et par partie", async ({ page }) => {
