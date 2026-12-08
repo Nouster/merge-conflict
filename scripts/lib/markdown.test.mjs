@@ -1,6 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { renderMarkdown, inline, highlightJava } from "./markdown.mjs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { parseFiche } from "./fiches.mjs";
 
 test("le texte est échappé (pas de HTML injecté)", () => {
   assert.equal(renderMarkdown("<script>alert(1)</script>"), "<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>");
@@ -42,4 +45,21 @@ test("#30 coloration shell, YAML et Dockerfile", () => {
 });
 test("#30 un bloc sql est coloré dans le rendu", () => {
   assert.match(renderMarkdown("```sql\nSELECT 1;\n```"), /<pre class="code" data-lang="sql"><code><span class="tk-k">SELECT<\/span>/);
+});
+
+test("#233 gras autour du code : les ** restent appariés", () => {
+  assert.equal(inline("**`git merge`** réunit (**fast-forward**)."), "<strong><code>git merge</code></strong> réunit (<strong>fast-forward</strong>).");
+  assert.equal(inline("`a*b*c` et *ici*"), "<code>a*b*c</code> et <em>ici</em>");
+});
+
+test("#233 aucune fiche n'affiche de ** ou de * restés bruts", () => {
+  const dir = join(import.meta.dirname, "..", "..", "content", "fiches");
+  for (const t of readdirSync(dir).filter((x) => !x.includes(".")))
+    for (const f of readdirSync(join(dir, t))) {
+      const { sections } = parseFiche(readFileSync(join(dir, t, f), "utf8"));
+      for (const body of sections.values()) {
+        const html = renderMarkdown(body).replace(/<pre[\s\S]*?<\/pre>/g, "").replace(/<code>[^<]*<\/code>/g, "");
+        assert.ok(!html.includes("**"), `${t}/${f} : ** brut`);
+      }
+    }
 });
