@@ -15,6 +15,22 @@ defis:
     reponse: vrai
     explication: "L'historique devient bruyant."
     phrase: "Multiplier les commits de fusion inutiles avec des `git pull` répétés."
+pas_a_pas:
+  commits:
+    - { id: a1, msg: init }
+    - { id: b2, msg: panier }
+    - { id: c3, msg: TTC, voie: 1, parents: [b2] }
+    - { id: d4, msg: promo, parents: [b2] }
+    - { id: e5, msg: Merge, type: fusion, parents: [d4, c3] }
+  modes:
+    - etapes:
+        - legende: "Depuis b2, main et feat/ttc ont chacune avancé : elles ont divergé."
+          caches: [e5]
+          refs: [main@d4, feat/ttc@c3]
+        - legende: "git switch main puis git merge feat/ttc : Git crée e5, un commit de fusion à deux parents."
+          refs: [main@e5, feat/ttc@c3]
+        - legende: "git branch -d feat/ttc : l'étiquette part, mais ses commits restent dans l'historique de main."
+          refs: [main@e5]
 ---
 
 ## Définition

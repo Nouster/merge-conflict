@@ -15,6 +15,21 @@ defis:
     reponse: vrai
     explication: "Le message mentionne l'identifiant source."
     phrase: "`-x` pour garder la trace."
+pas_a_pas:
+  commits:
+    - { id: a1, msg: v1.2 }
+    - { id: b2, msg: export }
+    - { id: c3, msg: correctif }
+    - { id: d4, msg: correctif, type: copie, voie: 1, parents: [a1] }
+  modes:
+    - etapes:
+        - legende: "Le correctif c3 est sur main. release/1.2 est restée sur a1."
+          caches: [d4]
+          refs: [main@c3, release/1.2@a1]
+        - legende: "git switch release/1.2 puis git cherry-pick c3 : d4 reprend les changements de c3."
+          refs: [main@c3, release/1.2@d4]
+        - legende: "b2 ne vient pas avec : seul le correctif passe sur la version 1.2."
+          refs: [main@c3, release/1.2@d4]
 ---
 
 ## Définition

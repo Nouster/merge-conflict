@@ -1355,3 +1355,46 @@ html.reduce-motion .track-toast { animation: none !important; }
 .nb-st.todo { color: var(--gold); }
 @media (prefers-reduced-motion: reduce) { .defi-fly { display: none; } }
 html.reduce-motion .defi-fly { display: none; }
+
+/* #214 Pas à pas (graphe git) sous « En pratique » */
+.pap { margin-top: .6rem; display: flex; flex-direction: column; gap: .6rem; }
+.pap-fold { align-self: flex-start; min-height: 44px; padding: 0 12px; background: none; border: 1px solid var(--line); border-radius: var(--radius); color: var(--info); font: 600 .9rem var(--mono); cursor: pointer; }
+.pap-box { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 10px; animation: pap-in .25s ease-out both; }
+.pap-box[hidden] { display: none; }
+@keyframes pap-in { from { opacity: 0; transform: translateY(6px); } }
+.pap-scroll { overflow-x: auto; }
+.pap-graph { display: block; max-width: 100%; height: auto; margin: 0 auto; overflow: visible; }
+.pap-ln { stroke: var(--ours); stroke-width: 3; transition: opacity .3s; }
+.pap-ln.ghost { opacity: .35; stroke-dasharray: 4 4; }
+.pap-ln.hide, .pap-nd.hide { opacity: 0; }
+.pap-nd { transition: opacity .3s; }
+.pap-nd circle { fill: var(--bg); stroke: var(--ours); stroke-width: 3; }
+.pap-nd.bug circle { stroke: var(--theirs); }
+.pap-nd.inverse circle, .pap-nd.copie circle { stroke: #d2a8ff; }
+.pap-nd.copie circle { stroke-dasharray: 5 3; }
+.pap-nd.fusion circle { stroke: var(--gold); }
+.pap-nd.ghost circle { stroke-dasharray: 4 3; opacity: .45; }
+.pap-nd.ghost .pap-msg { text-decoration: line-through; }
+.pap-id { font: 800 10px var(--mono); fill: var(--text); }
+.pap-nd.bug .pap-id { fill: #ff7b72; }
+.pap-msg { font: 11px var(--mono); fill: var(--muted); }
+.pap-ref rect { fill: #58a6ff22; stroke: var(--info); }
+.pap-ref text { font: 700 10px var(--mono); fill: #79c0ff; }
+.pap-ref.remote rect { fill: #8b949e22; stroke: var(--muted); }
+.pap-ref.remote text { fill: #c9d1d9; }
+.pap-ref.ko rect { fill: #f8514922; stroke: var(--theirs); }
+.pap-ref.ko text { fill: #ff7b72; }
+.pap-capt { margin: 0; min-height: 3em; font: .95rem/1.5 var(--sans); color: #c9d1d9; }
+.pap-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pap-btn { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; background: var(--bg3); border: 1px solid var(--line); color: var(--text); border-radius: var(--radius); font: 700 .88rem var(--mono); cursor: pointer; }
+.pap-btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+.pap-dots { display: flex; gap: 5px; margin-left: auto; }
+.pap-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.pap-dots i.on { background: var(--gold); }
+.pap-seg { display: inline-flex; align-self: flex-start; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.pap-seg button { min-height: 44px; padding: 0 12px; background: var(--bg); border: 0; color: var(--muted); font: 700 .8rem var(--mono); cursor: pointer; }
+.pap-seg button[aria-pressed="true"] { background: var(--bg3); color: var(--text); box-shadow: inset 0 -2px 0 var(--gold); }
+@media (prefers-reduced-motion: reduce) {
+  .pap-box { animation: pap-fade .2s both; }
+  @keyframes pap-fade { from { opacity: 0; } }
+}
