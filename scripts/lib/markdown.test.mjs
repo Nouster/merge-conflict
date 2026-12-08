@@ -31,7 +31,7 @@ test("annotations et types", () => {
   assert.match(h, /<span class="tk-k">null<\/span>/);
 });
 
-import { highlightSql, highlightBash, highlightYaml, highlightDockerfile } from "./markdown.mjs";
+import { highlightSql, highlightBash, highlightYaml, highlightDockerfile, highlightHttp, highlightJson, highlightHtml, highlightJs, highlightIni, highlightHcl } from "./markdown.mjs";
 test("#30 coloration SQL (mots-clés insensibles à la casse, chaînes échappées)", () => {
   const h = highlightSql("SELECT nom FROM eleve WHERE nom = '<b>'; -- fin");
   assert.match(h, /<span class="tk-k">SELECT<\/span>/);
@@ -42,6 +42,25 @@ test("#30 coloration shell, YAML et Dockerfile", () => {
   assert.match(highlightBash('git commit -m "msg" # ok'), /<span class="tk-k">git<\/span>.*<span class="tk-a">-m<\/span>.*<span class="tk-s">&quot;msg&quot;<\/span>.*<span class="tk-c"># ok<\/span>/);
   assert.match(highlightYaml("jobs:\n  build:\n    runs-on: ubuntu-latest"), /<span class="tk-k">  build<\/span>/);
   assert.match(highlightDockerfile("FROM eclipse-temurin:21\nRUN echo ok"), /<span class="tk-k">FROM<\/span>.*<span class="tk-k">RUN<\/span>/s);
+});
+test("#186 coloration HTTP et JSON", () => {
+  const h = highlightHttp('POST /api/commandes HTTP/1.1\nContent-Type: application/json\n\n{"id": 42}');
+  assert.match(h, /<span class="tk-k">POST<\/span>.*<span class="tk-k">HTTP\/1.1<\/span>/);
+  assert.match(h, /<span class="tk-a">Content-Type<\/span>/);
+  assert.match(h, /<span class="tk-s">&quot;id&quot;<\/span>: <span class="tk-n">42<\/span>/);
+  assert.match(highlightHttp("HTTP/1.1 404 Not Found"), /<span class="tk-n">404<\/span>/);
+  const j = highlightJson('{"nom": "Ada", "actif": true, "age": 36}');
+  assert.match(j, /<span class="tk-a">&quot;nom&quot;<\/span>: <span class="tk-s">&quot;Ada&quot;<\/span>/);
+  assert.match(j, /<span class="tk-k">true<\/span>.*<span class="tk-n">36<\/span>/);
+});
+test("#193 coloration HTML et JavaScript (le code est échappé)", () => {
+  const h = highlightHtml('<p class="note">Bonjour</p>');
+  assert.match(h, /&lt;<span class="tk-k">p<\/span> <span class="tk-a">class<\/span>=<span class="tk-s">&quot;note&quot;<\/span>&gt;/);
+  assert.match(h, /&lt;\/<span class="tk-k">p<\/span>&gt;/);
+  const j = highlightJs('const el = document.querySelector("#avis"); // ok\nel.textContent = `${42}`;');
+  assert.match(j, /<span class="tk-k">const<\/span> el/);
+  assert.match(j, /<span class="tk-s">&quot;#avis&quot;<\/span>/);
+  assert.match(j, /<span class="tk-c">\/\/ ok<\/span>/);
 });
 test("#30 un bloc sql est coloré dans le rendu", () => {
   assert.match(renderMarkdown("```sql\nSELECT 1;\n```"), /<pre class="code" data-lang="sql"><code><span class="tk-k">SELECT<\/span>/);
@@ -62,4 +81,14 @@ test("#233 aucune fiche n'affiche de ** ou de * restés bruts", () => {
         assert.ok(!html.includes("**"), `${t}/${f} : ** brut`);
       }
     }
+});
+
+test("#194 coloration INI et HCL", () => {
+  const i = highlightIni("[web]\nweb1.example.com ansible_user=ada\n# commentaire");
+  assert.match(i, /<span class="tk-k">\[web\]<\/span>/);
+  assert.match(i, /<span class="tk-c"># commentaire<\/span>/);
+  const h = highlightHcl('resource "aws_instance" "web" {\n  instance_type = "t3.micro"\n  count = 2\n}');
+  assert.match(h, /<span class="tk-k">resource<\/span>/);
+  assert.match(h, /<span class="tk-a">\s*instance_type<\/span> = <span class="tk-s">&quot;t3.micro&quot;<\/span>/);
+  assert.match(h, /<span class="tk-n">2<\/span>/);
 });

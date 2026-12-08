@@ -1,0 +1,270 @@
+{
+  "id": "securite-3",
+  "theme": "securite",
+  "level": 3,
+  "title": "Audit",
+  "dense": true,
+  "width": 13,
+  "height": 13,
+  "mystery": {
+    "answer": "PRIVILEGE",
+    "clue": "Principe du moindre ___ : chaque compte n'a que les droits dont il a besoin.",
+    "fact": "Un service qui tourne en root transforme la moindre faille en prise de contrôle de toute la machine.",
+    "cells": [
+      [
+        9,
+        1
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        4
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 4,
+      "answer": "INNERHTML",
+      "clue": "`el.___ = commentaire` : le `<img onerror=…>` du commentaire s'exécute.",
+      "alt": [
+        "Propriété du DOM qui interprète du HTML ; textContent, elle, affiche du texte."
+      ],
+      "fact": "Avec les Trusted Types, le navigateur refuse qu'on lui passe une simple chaîne."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 5,
+      "answer": "ROTATION",
+      "clue": "Clé d'API publiée par erreur : on la révoque et on en crée une nouvelle.",
+      "alt": [
+        "Changer régulièrement clés et secrets, pour limiter la durée d'un vol."
+      ],
+      "fact": "Les secrets poussés sur un dépôt public sont souvent testés par des robots en quelques minutes."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "SCOPE",
+      "clue": "`___=lecture:agenda` : l'appli n'aura que ce droit-là sur ton compte.",
+      "alt": [
+        "Périmètre des droits demandés dans un jeton OAuth."
+      ],
+      "fact": "L'écran « Cette appli veut accéder à… » liste justement ces périmètres."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 6,
+      "answer": "HSTS",
+      "clue": "`Strict-Transport-Security: max-age=31536000` : HTTPS obligatoire pendant un an.",
+      "alt": [
+        "En-tête qui interdit au navigateur de revenir en HTTP simple sur ce site."
+      ],
+      "fact": "Les navigateurs ont une liste « preload » de sites qui l'appliquent dès la toute première visite."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "OPENREDIRECT",
+      "clue": "`/connexion?suite=https://site-pirate.fr` : le site renvoie là où on lui dit.",
+      "alt": [
+        "Redirection vers une URL choisie par l'attaquant, qui rend un lien piégé crédible."
+      ],
+      "fact": "Le lien commence par le vrai domaine : il trompe la victime, et parfois les filtres anti-spam."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 11,
+      "col": 7,
+      "answer": "CLAIM",
+      "clue": "`\"sub\": \"42\", \"exp\": 1767225600` : chaque paire est un ___ du jeton.",
+      "alt": [
+        "Information portée par un JWT, comme l'identifiant ou la date d'expiration."
+      ],
+      "fact": "exp, iat, sub : ces noms de trois lettres économisent de la place dans chaque requête."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "PENTEST",
+      "clue": "Rapport : « accès administrateur obtenu en 3 h grâce à un mot de passe par défaut ».",
+      "alt": [
+        "Test d'intrusion : des experts payés pour attaquer ton propre système."
+      ],
+      "fact": "Il se fait toujours avec une autorisation écrite : sans elle, c'est une attaque, punie par la loi."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "TIMING",
+      "clue": "`if (jeton.equals(attendu))` répond plus vite quand le premier caractère est faux.",
+      "alt": [
+        "Attaque qui déduit un secret du temps de réponse du serveur."
+      ],
+      "fact": "La parade : une comparaison en temps constant, comme MessageDigest.isEqual en Java."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "REFRESH",
+      "clue": "Jeton longue durée échangé contre un nouveau jeton d'accès : le ___ token.",
+      "alt": [
+        "Il évite de redemander le mot de passe toutes les 15 minutes."
+      ],
+      "fact": "On le fait tourner : chaque usage l'invalide ; s'il ressert, c'est qu'il a été volé."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "OAUTH",
+      "clue": "`/authorize?response_type=code&client_id=…` : déléguer un accès sans son mot de passe.",
+      "alt": [
+        "Protocole qui laisse une appli agir pour toi chez un autre service, sans ton mot de passe."
+      ],
+      "fact": "Il sert à autoriser, pas à identifier : pour savoir qui est l'utilisateur, on ajoute OpenID Connect."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 4,
+      "answer": "XXE",
+      "clue": "`<!ENTITY x SYSTEM \"file:///etc/passwd\">` dans un XML envoyé au serveur.",
+      "alt": [
+        "Faille d'un analyseur XML qui accepte les entités externes."
+      ],
+      "fact": "La parade est simple : désactiver les DTD et les entités externes dans l'analyseur XML."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 2,
+      "answer": "NONCE",
+      "clue": "`<script ___=\"r4nd0m\">` : seul ce script est autorisé par la CSP.",
+      "alt": [
+        "Valeur aléatoire à usage unique, pour empêcher de rejouer un message."
+      ],
+      "fact": "L'anglais l'explique comme « number used once » : un nombre qui ne sert qu'une fois."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "JWT",
+      "clue": "`eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiJ9.SflKxw…` : en-tête, contenu, signature.",
+      "alt": [
+        "Jeton signé en trois parties encodées en base64, séparées par des points."
+      ],
+      "fact": "Son contenu n'est pas chiffré, seulement encodé : n'importe qui peut le lire."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 11,
+      "answer": "SAST",
+      "clue": "Analyse du code source sans l'exécuter : `semgrep --config auto .` en CI.",
+      "alt": [
+        "Analyse de sécurité statique, lancée sur le code avant le déploiement."
+      ],
+      "fact": "Son pendant, DAST, attaque l'application en marche, de l'extérieur, comme un vrai attaquant."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 7,
+      "answer": "SRI",
+      "clue": "`<script src=\"…\" integrity=\"sha384-oqVu…\">` : refuser le fichier s'il a changé.",
+      "alt": [
+        "Empreinte qui vérifie qu'un script chargé depuis un CDN n'a pas été modifié."
+      ],
+      "fact": "Si le CDN est piraté et le fichier modifié, le navigateur refuse de l'exécuter."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 8,
+      "col": 5,
+      "answer": "REDOS",
+      "clue": "`/^(a+)+$/` sur `aaaaaaaaaaaaaaaaaaaaaaaaaaaa!` : le processeur part à 100 %.",
+      "alt": [
+        "Déni de service par une expression régulière qui s'emballe sur une entrée piégée."
+      ],
+      "fact": "En 2019, une expression régulière de ce type a mis hors service une grande partie de Cloudflare pendant 27 minutes."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 9,
+      "col": 1,
+      "answer": "PKCE",
+      "clue": "`code_challenge=E9Mel…&code_challenge_method=S256` dans l'URL d'autorisation.",
+      "alt": [
+        "Extension d'OAuth qui protège le code d'autorisation des applis mobiles et web."
+      ],
+      "fact": "Ça se prononce « pixie » ; la future version 2.1 d'OAuth la rend obligatoire pour tous les clients."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 9,
+      "col": 9,
+      "answer": "EVAL",
+      "clue": "`___(params.get(\"calcul\"))` : le texte de l'utilisateur est exécuté comme du code.",
+      "alt": [
+        "Fonction JavaScript qui exécute une chaîne de caractères comme du code."
+      ],
+      "fact": "Une CSP sans 'unsafe-eval' l'interdit tout simplement dans la page."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // Mini rendu Markdown des fiches, fait au moment du build (aucun Markdown ni HTML brut n'arrive au navigateur).
 // Gère seulement ce que les fiches utilisent : paragraphes, listes à puces, **gras**, *italique*,
-// `code`, blocs ```java (avec coloration simple). Tout le texte est échappé.
+// `code`, blocs ```java, sql, bash, yaml, dockerfile, http, json, html, javascript, ini, hcl (avec coloration simple). Tout le texte est échappé.
 
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -76,7 +76,30 @@ const DOCKER = new Set("FROM RUN CMD ENTRYPOINT COPY ADD WORKDIR ENV ARG EXPOSE 
 export const highlightDockerfile = (code) =>
   highlightWith(code, /(#[^\n]*)|("(?:[^"\\]|\\.)*")|\b([A-Z]+)\b|\b(\d+)\b|(\$\{?[A-Za-z_][A-Za-z0-9_]*\}?)/g, (w) => DOCKER.has(w));
 
-const HIGHLIGHT = { java: (c) => highlightJava(c), sql: highlightSql, bash: highlightBash, yaml: highlightYaml, dockerfile: highlightDockerfile };
+// #186 HTTP : méthode et version en mot-clé, noms d'en-têtes en variable, codes de statut en nombre, corps JSON
+export const highlightHttp = (code) =>
+  highlightWith(code, /(\u0000)|("(?:[^"\\]|\\.)*")|\b(GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS|HTTP\/(?:1\.1|2|3))(?![\w/])|\b(\d+(?:\.\d+)?)\b|^([A-Za-z][A-Za-z0-9-]*)(?=:)/gm);
+
+export const highlightJson = (code) =>
+  highlightWith(code, /(\u0000)|("(?:[^"\\]|\\.)*")(?!\s*:)|\b(true|false|null)\b|(-?\b\d+(?:\.\d+)?)\b|("(?:[^"\\]|\\.)*")(?=\s*:)/g);
+
+// #194 INI (inventaire Ansible) : sections entre crochets, clés, commentaires ; HCL (Terraform) : blocs, attributs, booléens
+export const highlightIni = (code) =>
+  highlightWith(code, /([#;][^\n]*)|("(?:[^"\\]|\\.)*")|^(\[[^\]\n]+\])|\b(\d+)\b|(?<=\s|^)([A-Za-z_][\w.-]*)(?==)/gm, () => true);
+
+export const highlightHcl = (code) =>
+  highlightWith(code, /(#[^\n]*|\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|\b(resource|variable|output|provider|terraform|data|module|locals|backend|required_providers|import|true|false|null)\b|\b(\d+(?:\.\d+)?)\b|^(\s*[A-Za-z_][\w-]*)(?=\s*=)/gm);
+
+// #193 JavaScript : mots-clés, chaînes (y compris `gabarits`), commentaires, nombres
+const JS_KEYWORDS = new Set("async await break case catch class const continue default delete do else export extends false finally for function if import in instanceof let new null of return switch this throw true try typeof undefined var void while".split(" "));
+export const highlightJs = (code) =>
+  highlightWith(code, /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|\b([A-Za-z_$][\w$]*)\b|\b(\d+(?:\.\d+)?)\b/g, (w) => JS_KEYWORDS.has(w));
+
+// #193 HTML : commentaires, valeurs d'attributs, noms de balises
+export const highlightHtml = (code) =>
+  highlightWith(code, /(<!--[\s\S]*?-->)|("[^"]*"|'[^']*')|(?<=<\/?)([a-zA-Z][a-zA-Z0-9-]*)|(\u0000)|(\b[a-z-]+(?==))/g);
+
+const HIGHLIGHT = { java: (c) => highlightJava(c), sql: highlightSql, bash: highlightBash, yaml: highlightYaml, dockerfile: highlightDockerfile, http: highlightHttp, json: highlightJson, html: highlightHtml, javascript: highlightJs, ini: highlightIni, hcl: highlightHcl };
 
 /** Rend le contenu d'une section en HTML. */
 export function renderMarkdown(md) {

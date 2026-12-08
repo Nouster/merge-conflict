@@ -1,0 +1,238 @@
+{
+  "id": "iac-1",
+  "theme": "iac",
+  "level": 1,
+  "title": "Premiers playbooks",
+  "dense": true,
+  "width": 11,
+  "height": 15,
+  "mystery": {
+    "answer": "CONFIGURATION",
+    "clue": "Régler une machine : paquets, services, fichiers, pour qu'elle serve à quelque chose.",
+    "fact": "Puppet (2005) et Chef (2009) ont précédé Ansible pour remplacer les réglages faits à la main, serveur par serveur.",
+    "cells": [
+      [
+        6,
+        2
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        13,
+        4
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        5,
+        0
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "PLAYBOOK",
+      "clue": "Fichier YAML qui décrit quoi faire, et sur quelles machines.",
+      "alt": [
+        "`ansible-___ site.yml` lance l'automatisation décrite dans ce fichier."
+      ],
+      "fact": "Le nom vient du sport : le cahier de tactiques d'une équipe, rejoué match après match."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 4,
+      "answer": "SCRIPT",
+      "clue": "Suite de commandes enregistrées dans un fichier, exécutées dans l'ordre.",
+      "alt": [
+        "`./deploy.sh` en est un : il dit comment faire, étape par étape."
+      ],
+      "fact": "Rejouer un script naïf peut tout casser : `useradd ada` échoue la deuxième fois. D'où l'idempotence."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 4,
+      "col": 7,
+      "answer": "HOTE",
+      "clue": "Une machine gérée, nommée dans l'inventaire.",
+      "alt": [
+        "Sous `[web]`, chaque ligne comme `web1.example.com` en désigne un."
+      ],
+      "fact": "C'est la ligne `hosts:` d'un play qui choisit sur lesquels agir."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "TACHE",
+      "clue": "Une action unique d'un playbook, comme installer un paquet.",
+      "alt": [
+        "Chaque entrée `- name: …` d'une liste, exécutée dans l'ordre."
+      ],
+      "fact": "Par défaut, une tâche passe sur toutes les machines ciblées avant que la suivante démarre."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
+      "answer": "HCL",
+      "clue": "Langage de configuration de Terraform, fait de blocs et d'accolades.",
+      "alt": [
+        "Syntaxe `resource \"aws_instance\" \"web\" { … }`."
+      ],
+      "fact": "Sigle de « HashiCorp Configuration Language » : pensé pour être lu par des humains, plus que du JSON."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 12,
+      "col": 6,
+      "answer": "PING",
+      "clue": "Module qui vérifie qu'Ansible peut joindre une machine et y lancer Python.",
+      "alt": [
+        "`ansible all -m ___` : la première commande pour tester son installation."
+      ],
+      "fact": "Ce n'est pas un ping réseau (ICMP) : il teste la connexion SSH et la présence de Python."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 13,
+      "col": 1,
+      "answer": "MODULE",
+      "clue": "Brique prête à l'emploi qu'Ansible lance : `apt`, `copy`, `service`…",
+      "alt": [
+        "Dans `ansible all -m ping`, ce que désigne l'option `-m`."
+      ],
+      "fact": "Les collections en contiennent des milliers ; chacun ne fait qu'une seule chose, par exemple copier un fichier."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "ANSIBLE",
+      "clue": "Outil qui configure des machines à distance, sans rien installer dessus.",
+      "alt": [
+        "On écrit ses instructions en YAML et il se connecte en SSH."
+      ],
+      "fact": "Créé par Michael DeHaan en 2012 ; Red Hat a racheté l'entreprise en 2015."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "INVENTAIRE",
+      "clue": "Liste des machines à gérer, rangées par groupes.",
+      "alt": [
+        "Fichier `hosts` ou `inventory.ini` que l'on passe avec `-i`."
+      ],
+      "fact": "Il peut aussi être dynamique : un plugin interroge le cloud pour obtenir la liste à jour."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "PROVISIONING",
+      "clue": "Créer les machines et ressources dont on a besoin, avant de les configurer.",
+      "alt": [
+        "`terraform apply` en est un exemple : créer un serveur, un réseau, une base."
+      ],
+      "fact": "Une ressource oubliée reste facturée à l'heure ou à la seconde : une machine de test inutile coûte quand même."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 10,
+      "answer": "TERRAFORM",
+      "clue": "Outil qui crée serveurs, réseaux et bases chez un fournisseur cloud, depuis des fichiers.",
+      "alt": [
+        "`___ apply` crée les ressources décrites dans les fichiers `.tf`."
+      ],
+      "fact": "Publié par HashiCorp en 2014 ; depuis 2023 sa licence n'est plus open source, d'où le fork OpenTofu."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 8,
+      "col": 6,
+      "answer": "GROUPE",
+      "clue": "Ensemble de machines de l'inventaire, écrit entre crochets : `[web]`.",
+      "alt": [
+        "`hosts: web` cible d'un coup tout cet ensemble."
+      ],
+      "fact": "Deux existent toujours : `all` (toutes les machines) et `ungrouped` (celles sans groupe)."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 9,
+      "col": 2,
+      "answer": "SSH",
+      "clue": "Protocole sécurisé par lequel Ansible se connecte aux machines.",
+      "alt": [
+        "`___ ada@web1` : connexion chiffrée à distance, sur le port 22."
+      ],
+      "fact": "Ansible n'a pas d'agent : il lui suffit de SSH et de Python sur la machine gérée."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 10,
+      "col": 4,
+      "answer": "CLOUD",
+      "clue": "Serveurs et services loués à la demande chez un fournisseur, via internet.",
+      "alt": [
+        "AWS, Azure et Google en sont les trois grands acteurs."
+      ],
+      "fact": "Créer une machine y prend quelques secondes : d'où l'intérêt de la décrire en code plutôt que de cliquer."
+    }
+  ]
+}
