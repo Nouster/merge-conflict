@@ -12,7 +12,7 @@ import { gitGraph, nextLevel, takeGraphDraw } from "./graph";
 import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
-import { ensureGradeSeen } from "./grades";
+import { ensureGradeSeen, nextGradeBlock } from "./grades";
 import { discoverTrack, getHead, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profileChip, profilePage } from "./profile";
 import { applyPrefs } from "./settings";
@@ -212,13 +212,13 @@ function home() {
     });
 
   app.replaceChildren(
-    h("main", { class: "home" }, hero, themes),
+    h("main", { class: "home" }, hero, nextGradeBlock(), themes),
     h("footer", { class: "foot muted" }, `${GRIDS.length} grilles`),
   );
   // #174 Juste après git init : la dernière bulle désigne le commit initial sur main
   if (takeInitHomeTip()) {
     const row = graph.querySelector<HTMLElement>(".gg-init");
-    if (row) showHomeTip(row, () => (location.hash = `#/${start.theme}/${start.level}`));
+    showHomeTip(row, () => (location.hash = `#/${start.theme}/${start.level}`));
   }
 }
 

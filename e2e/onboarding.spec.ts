@@ -88,6 +88,24 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   await card.getByRole("button", { name: "git checkout main" }).click();
   await expect(page).toHaveURL(/#\/$/);
   await expect(page.locator(".gg-init")).toContainText("Initial commit · git init ✓");
+  // #213 la promotion passe d'abord, et attend « Continuer »
+  const promo = page.getByRole("alertdialog");
+  await expect(promo).toContainText("PROMOTION");
+  await expect(promo).toContainText("Promu Stagiaire · v0.1");
+  await expect(promo).toContainText("5 notions débloquées avec git init : COMMIT, GIT, BRANCH, MERGE et INIT.");
+  await expect(bubble(page)).toHaveCount(0);
+  await page.waitForTimeout(4000);
+  await expect(promo).toBeVisible();
+  await expect(promo.getByRole("button", { name: "Continuer" })).toBeFocused();
+  await promo.getByRole("button", { name: "Continuer" }).click();
+  await expect(promo).toHaveCount(0);
+  await expect(page.locator(".rank.pulse")).toContainText("Stagiaire");
+  const next = page.getByRole("region", { name: "Prochain grade" });
+  await expect(next).toContainText("Junior · v0.2");
+  await expect(next).toContainText("5/10 notions");
+  await expect(next.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "5");
+  await expect(next).toContainText("Au grade Junior, la prod commence à tomber…");
+  await expect(bubble(page)).toContainText("Chaque notion débloquée te fait monter en grade, sur toutes les branches. Les règles restent dans git help ?.");
   await expect(bubble(page)).toContainText("8/8");
   await bubble(page).getByRole("button", { name: "Jouer" }).click();
   await expect(page).toHaveURL(/#\/poo\/1$/);
@@ -95,6 +113,28 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   const s = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), KEY);
   expect(s.init).toBe("done");
   expect(s.tips).toEqual(expect.arrayContaining(["commit", "combo", "conflit"]));
+  // #213 les 5 notions sont de vraies fiches Git, et la promotion ne revient pas
+  const notions = await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:notions:v1")!));
+  expect(notions.git.sort()).toEqual(["BRANCHE", "COMMIT", "GIT", "INIT", "MERGE"]);
+  await page.goto("./#/");
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  await page.waitForTimeout(800);
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
+  await expect(page.locator(".promo")).toHaveCount(0);
+  await expect(page.locator(".rank")).toContainText("Stagiaire");
+});
+
+test("Passer git init ne donne pas de grade : bloc « Premier grade » à 0/5", async ({ page }) => {
+  await noIntro(page);
+  await page.goto("./#/init");
+  await page.getByRole("button", { name: "Passer" }).click();
+  await expect(page).toHaveURL(/#\/$/);
+  const first = page.getByRole("region", { name: "Premier grade" });
+  await expect(first).toContainText("Stagiaire · v0.1");
+  await expect(first).toContainText("0/5 notions");
+  await expect(first).not.toContainText("la prod");
+  await expect(page.locator(".rank")).not.toContainText("Stagiaire");
+  await expect(page.locator(".promo")).toHaveCount(0);
 });
 
 test("git help : règles groupées, formule du merge final, hotfix verrouillé, et git init --replay", async ({ page }) => {

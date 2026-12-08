@@ -9,6 +9,9 @@ import { reducedMotion } from "./fx";
 import { sound } from "./audio";
 import { checkIcon } from "./checks";
 import type { Grid, Result } from "./types";
+import { unlockNotion } from "./notions";
+import { ficheExists } from "./fiche";
+import { checkPromotion, type GradeState } from "./grades";
 
 export const INIT_GRID: Grid = {
   id: "init",
@@ -41,9 +44,14 @@ const N = INIT_TIPS.length;
 /** La bulle « main » attend l'accueil, juste après le tutoriel. */
 let homeTipPending = false;
 
+/** #213 Les 5 mots du tutoriel débloquent de vraies fiches de la branche Git (BRANCH : la fiche BRANCHE). */
+export const INIT_NOTIONS: [shown: string, mot: string][] = [["COMMIT", "COMMIT"], ["GIT", "GIT"], ["BRANCH", "BRANCHE"], ["MERGE", "MERGE"], ["INIT", "INIT"]];
+
 /** Le tutoriel est fini : les bulles qu'il a montrées ne reviennent pas en vraie partie, leurs entrées de git help sont lues. */
 function complete() {
   saveOnboarding({ init: "done" });
+  // #213 5 notions débloquées : le grade Stagiaire arrive par la règle normale, sur l'accueil
+  for (const [, mot] of INIT_NOTIONS) if (ficheExists("git", mot)) unlockNotion("git", mot);
   for (const t of INIT_TIPS) {
     markTip(t.id);
     markMet(t.help);
@@ -143,6 +151,15 @@ export function takeInitHomeTip(): boolean {
   return v;
 }
 
-export function showHomeTip(row: HTMLElement, play: () => void) {
-  showBubble({ tip: INIT_TIPS[7], target: () => row, count: `${N}/${N}`, ok: "Jouer", onOk: play });
+export function showHomeTip(row: HTMLElement | null, play: () => void) {
+  const tip = () => row && showBubble({ tip: INIT_TIPS[7], target: () => row, count: `${N}/${N}`, ok: "Jouer", onOk: play });
+  // #213 La promotion passe d'abord (une seule fois : rien sur un git init --replay déjà promu), puis la dernière bulle
+  if (!checkPromotion({ modal: true, why: initWhy, onClose: tip })) tip();
+}
+
+/** « 5 notions débloquées avec git init : COMMIT, GIT, BRANCH, MERGE et INIT. », si elles sont les seules. */
+function initWhy(s: GradeState): string | undefined {
+  if (s.unlocked !== INIT_NOTIONS.length) return undefined;
+  const names = INIT_NOTIONS.map(([shown]) => shown);
+  return `${names.length} notions débloquées avec git init : ${names.slice(0, -1).join(", ")} et ${names.at(-1)}.`;
 }

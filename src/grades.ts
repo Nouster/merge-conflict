@@ -113,6 +113,7 @@ function setSeen(i: number) {
 /** git reset --hard : le grade repart de zéro avec la progression. */
 export function resetGrade() {
   setSeen(-1);
+  resetGradeBar();
 }
 
 /** Première visite avec cette fonction : le grade déjà atteint compte comme vu (pas de promotion rejouée). */
@@ -124,27 +125,43 @@ export function ensureGradeSeen() {
  * Après un déblocage de notion : si le grade monte, la carte « Promotion » s'affiche (une seule fois par grade).
  * Renvoie le nouveau grade, ou null.
  */
-export function checkPromotion(): Grade | null {
+export function checkPromotion(opts: PromoOpts = {}): Grade | null {
   const s = gradeState();
   const before = seen() ?? s.index;
   if (s.index <= before) return null;
   setSeen(s.index);
-  showPromotion(before >= 0 ? GRADES[before] : null, GRADES[s.index], reasonFor(s.index, s));
+  showPromotion(before >= 0 ? GRADES[before] : null, GRADES[s.index], opts.why?.(s) ?? reasonFor(s.index, s), opts);
   return GRADES[s.index];
+}
+
+/**
+ * `modal` : #213 la carte attend « Continuer » (alertdialog, pas de fermeture automatique), puis la pastille pulse.
+ * `why` : la raison affichée, si elle diffère de la règle générale (git init).
+ */
+export interface PromoOpts {
+  modal?: boolean;
+  why?: (s: GradeState) => string | undefined;
+  onClose?: () => void;
 }
 
 const TROPHY = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.217 6.962A3.75 3.75 0 0 1 0 3.25v-.5C0 1.784.784 1 1.75 1h1.356c.228-.585.796-1 1.462-1h6.864c.647 0 1.227.397 1.462 1h1.356c.966 0 1.75.784 1.75 1.75v.5a3.75 3.75 0 0 1-3.217 3.712 5.014 5.014 0 0 1-2.771 3.117l.144 1.446c.005.05.03.12.114.204.086.087.217.17.373.227.283.103.618.274.89.568.285.31.467.723.467 1.226v.75h1.25a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1 0-1.5H4v-.75c0-.503.182-.916.468-1.226.27-.294.606-.465.889-.568.139-.048.266-.126.373-.227.084-.085.109-.153.114-.204l.144-1.446a5.015 5.015 0 0 1-2.77-3.117ZM4.5 1.568V5.5a3.5 3.5 0 1 0 7 0V1.568a.068.068 0 0 0-.068-.068H4.568a.068.068 0 0 0-.068.068Zm2.957 8.902-.12 1.204c-.093.925-.858 1.47-1.467 1.691a.766.766 0 0 0-.3.176c-.037.04-.07.093-.07.21v.75h5v-.75c0-.117-.033-.17-.07-.21a.766.766 0 0 0-.3-.176c-.609-.221-1.374-.766-1.466-1.69l-.12-1.204a5.064 5.064 0 0 1-1.087 0ZM13 2.5v2.872a2.25 2.25 0 0 0 1.5-2.122v-.5a.25.25 0 0 0-.25-.25H13Zm-10 0H1.75a.25.25 0 0 0-.25.25v.5c0 .98.626 1.813 1.5 2.122Z"/></svg>`;
 
 /** Carte « Promotion » : trophée, ancien grade barré → nouveau grade, la raison, quelques étincelles et un son. */
-export function showPromotion(from: Grade | null, to: Grade, why: string) {
+export function showPromotion(from: Grade | null, to: Grade, why: string, opts: PromoOpts = {}) {
   document.querySelector(".promo")?.remove();
+  document.querySelector(".promo-scrim")?.remove();
   const sparks = Array.from({ length: 12 }, (_, i) => {
     const a = (i / 12) * Math.PI * 2;
     return h("span", { class: "promo-spark", style: `--x: ${Math.round(Math.cos(a) * 120)}px; --y: ${Math.round(Math.sin(a) * 70)}px`, "aria-hidden": "true" });
   });
+  const repaintPills = () => document.querySelectorAll(".rank-slot").forEach((slot) => slot.replaceWith(rankPill(true)));
+  const title = opts.modal ? `Promu ${to.name} · ${to.tag}` : to.name;
+  const go = opts.modal ? h("button", { class: "btn primary promo-go", type: "button" }, "Continuer") : null;
   const card = h(
     "div",
-    { class: "promo", role: "status", "aria-live": "polite", style: `--nc: ${to.color}` },
+    opts.modal
+      ? { class: "promo modal", role: "alertdialog", "aria-modal": "true", "aria-labelledby": "promo-t", "aria-describedby": "promo-why", style: `--nc: ${to.color}` }
+      : { class: "promo", role: "status", "aria-live": "polite", style: `--nc: ${to.color}` },
     ...sparks,
     h("div", { class: "promo-lab" }, "PROMOTION"),
     h("div", { class: "promo-troph", html: TROPHY }),
@@ -153,18 +170,41 @@ export function showPromotion(from: Grade | null, to: Grade, why: string) {
       { class: "promo-swap" },
       from ? h("span", { class: "promo-old" }, from.name) : null,
       from ? h("span", { class: "muted", "aria-hidden": "true" }, "→") : null,
-      h("span", { class: "promo-new" }, to.name),
+      h("span", { class: "promo-new", id: "promo-t" }, title),
     ),
-    h("p", { class: "promo-why" }, why),
+    h("p", { class: "promo-why", id: "promo-why" }, why),
+    go,
   );
-  document.body.append(card);
   sound.sfx("promo");
+  if (opts.modal && go) {
+    // #213 Rien ne se ferme tout seul : « Continuer » (ou Échap), puis la pastille du grade pulse une fois
+    const scrim = h("div", { class: "promo-scrim", "aria-hidden": "true" });
+    const opener = document.activeElement as HTMLElement | null;
+    const close = () => {
+      document.removeEventListener("keydown", onKey, true);
+      card.remove();
+      scrim.remove();
+      repaintPills();
+      opener?.focus?.({ preventScroll: true });
+      opts.onClose?.();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      if (e.key === "Tab") { e.preventDefault(); go.focus(); } // un seul bouton : le focus y reste
+    };
+    go.addEventListener("click", close);
+    document.addEventListener("keydown", onKey, true);
+    document.body.append(scrim, card);
+    go.focus({ preventScroll: true });
+    return;
+  }
+  document.body.append(card);
   const stay = reducedMotion() ? 3500 : 3200;
   window.setTimeout(() => card.classList.add("out"), stay);
   window.setTimeout(() => {
     card.remove();
     // la pastille du pseudo prend le nouveau grade
-    document.querySelectorAll(".rank-slot").forEach((slot) => slot.replaceWith(rankPill(true)));
+    repaintPills();
   }, stay + 350);
 }
 
@@ -253,4 +293,55 @@ export function careerCard(): HTMLElement {
     ),
     h("p", { class: "muted small" }, "Chaque notion débloquée, sur n'importe quelle branche, rapproche du grade suivant."),
   );
+}
+
+const BAR_KEY = IS_DEVELOP ? "merge-conflict:develop:grade-bar:v1" : "merge-conflict:grade-bar:v1";
+
+/**
+ * #213 Accueil : le chemin vers le grade suivant, tant qu'on est sous Junior.
+ * Sans grade : « Premier grade Stagiaire · x/5 notions ». Stagiaire : « Prochain grade Junior · x/10 notions »
+ * et le teaser du Hotfix. La barre se remplit une fois, quand le nombre de notions a monté.
+ */
+export function nextGradeBlock(): HTMLElement | null {
+  const s = gradeState();
+  if (s.index > 0) return null;
+  const next = GRADES[s.index + 1];
+  const p = s.progress[s.index + 1];
+  const pct = Math.round((Math.min(p.done, p.total) / p.total) * 100);
+  let before = pct;
+  try {
+    const v = localStorage.getItem(BAR_KEY);
+    before = v === null ? 0 : Math.min(pct, Number(v) || 0);
+    localStorage.setItem(BAR_KEY, String(pct));
+  } catch {
+    /* navigation privée */
+  }
+  const fill = h("span", { style: `width: ${pct}%; --from: ${before}%; background: ${next.color}` });
+  if (before < pct && !reducedMotion()) fill.classList.add("fill");
+  return h(
+    "section",
+    { class: "next-grade", "aria-label": s.index < 0 ? "Premier grade" : "Prochain grade" },
+    h(
+      "div",
+      { class: "ng-row" },
+      h("span", {}, s.index < 0 ? "Premier grade" : "Prochain grade"),
+      h("b", { style: `color: ${s.index < 0 ? "var(--text)" : next.color}` }, `${next.name} · ${next.tag}`),
+      h("span", { class: "muted ng-count" }, `${Math.min(p.done, p.total)}/${p.total} notions`),
+    ),
+    h(
+      "div",
+      { class: "ng-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(p.total), "aria-valuenow": String(Math.min(p.done, p.total)), "aria-label": `${Math.min(p.done, p.total)} notions sur ${p.total} vers ${next.name}` },
+      fill,
+    ),
+    s.index === 0 ? h("p", { class: "ng-teaser" }, "Au grade Junior, la prod commence à tomber…") : null,
+  );
+}
+
+/** git reset --hard : la barre repartira de zéro. */
+export function resetGradeBar() {
+  try {
+    localStorage.removeItem(BAR_KEY);
+  } catch {
+    /* navigation privée */
+  }
 }
