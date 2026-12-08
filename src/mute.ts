@@ -82,7 +82,8 @@ export function initSound() {
       }, 300);
     }
   };
-  document.addEventListener("pointerdown", unlock, true);
-  document.addEventListener("keydown", unlock, true);
+  // Sur window, comme l'intro : son arrêt des touches (stopPropagation) ne doit pas empêcher le son de partir
+  window.addEventListener("pointerdown", unlock, true);
+  window.addEventListener("keydown", unlock, true);
   window.addEventListener("hashchange", hideHint);
 }

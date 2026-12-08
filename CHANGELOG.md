@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: The home music now starts as soon as the intro ends: the intro waits for you to tap "Jouer →" (or skip it), since browsers only allow sound after a first tap
 - feat: Music by branch: each branch now has its own electro track (lo-fi for Git, nu-jazz for SQL, piano house for OOP, echoing synth arps for Design Patterns, minimal techno for Testing, synthwave for DevOps) that speeds up and opens up with your combo, and the git graph has a calm track of its own; tracks crossfade when you switch screens, and the first time you open a branch, a toast tells you a new track is unlocked
 - feat: Denser grids on every branch: OOP, SQL, Testing, Design Patterns and DevOps now have 14, 16 and 18 words per level, like Git, with 87 new notions and their cards (records and sealed classes, LEFT JOIN, window functions with OVER, deadlocks, Mockito captors, property-based tests, Playwright, CQRS, hexagonal architecture, Helm, SLOs, post-mortems…); a few final merges change (COMPOSITION in OOP level 3, NORMALISATION in SQL level 3, ORCHESTRATION in DevOps level 2, SCALABILITE in DevOps level 3), and OBSERVATEUR now lives only in Design Patterns. Notions and grades you earned stay earned
 

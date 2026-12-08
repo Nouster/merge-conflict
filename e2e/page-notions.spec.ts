@@ -42,6 +42,7 @@ test("page vide : compteur à zéro, niveau 1 de POO verrouillé sans titre, lie
 });
 
 test("lien depuis l'accueil avec compteur", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1")); // #221 l'intro attend un geste
   await page.goto("./#/");
   const link = page.getByRole("link", { name: /Notions/ });
   await expect(link).toContainText(`0 / ${TOTAL}`);

@@ -70,6 +70,7 @@ test.describe("#203 Son activé par défaut", () => {
 
   test("le bouton est aussi sur l'accueil", async ({ page }) => {
     await page.goto("./#/");
+    await page.locator(".iskip").click(); // #221 l'intro attend un geste
     await expect(page.locator(".hero .mutebtn")).toBeVisible();
     await page.locator(".hero .mutebtn").click();
     await expect(page.locator(".hero .mutebtn")).toHaveAttribute("aria-pressed", "true");

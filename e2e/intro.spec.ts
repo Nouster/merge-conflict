@@ -21,11 +21,33 @@ test.describe("#13 Introduction", () => {
     await expect(intro.locator(".iapproved")).toHaveClass(/show/);
     await expect(intro.locator(".ipill")).toHaveText("Merged");
     await expect(intro.locator(".iplay")).toHaveClass(/show/);
+    // #221 Elle attend « Jouer → » (le geste qui autorise le son), sans partir seule
+    await expect(intro.locator(".iplay")).toBeFocused();
+    await page.waitForTimeout(1500);
+    await expect(intro).toBeVisible();
+    await intro.locator(".iplay").click();
     // Puis l'accueil
     await expect(intro).toHaveCount(0);
     await expect(page.locator("a.level").first()).toBeVisible();
     await page.locator("a.level").first().click();
     await expect(page.locator(".grid")).toBeVisible();
+  });
+
+  test("#221 la musique de l'accueil part dès la fin de l'intro, qu'on la regarde ou qu'on la passe", async ({ page }) => {
+    const track = () => page.evaluate(() => (window as unknown as { __mcSound: { music: { track: string | null } } }).__mcSound.music.track);
+    // Regardée jusqu'au bout, puis « Jouer → »
+    await page.goto("./");
+    await expect(page.locator(".iplay")).toHaveClass(/show/, { timeout: 8000 });
+    await page.locator(".iplay").click();
+    await expect(page.locator("a.level").first()).toBeVisible();
+    await expect.poll(track).toBe("home");
+    // Passée au clavier
+    await page.goto("./?intro");
+    await page.reload();
+    await expect(page.locator(".intro")).toBeVisible();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".intro")).toHaveCount(0);
+    await expect.poll(track).toBe("home");
   });
 
   test("une seule fois par visite", async ({ page }) => {

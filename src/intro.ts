@@ -1,5 +1,5 @@
 // Page d'introduction : un conflit git se résout en grille de mots croisés (MERGE / GIT / CONFLICT),
-// puis une pull request est validée. Environ 5,5 s, une fois par visite, toujours passable.
+// puis une pull request est validée. Environ 5 s, puis « Jouer → » ; une fois par visite, toujours passable.
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
 import { branchName } from "./profile";
@@ -181,6 +181,10 @@ export function playIntro() {
     pill.className = "ipill merged";
     pill.textContent = "Merged";
   });
-  at(4850, () => play.classList.add("show"));
-  at(5750, () => end());
+  // L'intro attend « Jouer → » : ce geste autorise le son, la piste de l'accueil part aussitôt (#221).
+  // Sans geste, les navigateurs (Safari iOS surtout) bloquent toute musique.
+  at(4850, () => {
+    play.classList.add("show");
+    play.focus({ preventScroll: true });
+  });
 }
