@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: True or false in notion cards: each card now asks one quick true-or-false question whose answer is in the card; a wrong answer costs nothing and the card comes back at your next grid end, and every 5 cards you get right earns a ◆ debug token for your next grid. The end screen offers the cards of the grid to test, and the Notions page can filter cards to test or already tested
 - fix: The UPSTREAM and REMOTE notion cards now agree: upstream is both the branch you track and, in a fork, the name of the original repository
 - fix: On phones, the music now starts on your first tap every time, including after a call or after coming back to the app
 - fix: The home music now starts as soon as the intro ends: the intro waits for you to tap "Jouer →" (or skip it), since browsers only allow sound after a first tap

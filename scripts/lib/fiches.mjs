@@ -59,6 +59,25 @@ export function gridWords(root) {
   return out;
 }
 
+/**
+ * #214 Vrai ou faux : exactement 2 défis, un « vrai » et un « faux », champs remplis,
+ * et `phrase` copiée telle quelle d'une section de la fiche (elle y sera surlignée).
+ */
+export function defisErrors(defis, sections) {
+  if (!Array.isArray(defis) || defis.length !== 2) return ["defis : exactement 2 affirmations attendues"];
+  const errors = [];
+  const body = [...sections.values()].join("\n");
+  defis.forEach((d, i) => {
+    const n = `defis[${i + 1}]`;
+    for (const k of ["affirmation", "explication", "phrase"]) if (typeof d?.[k] !== "string" || !d[k].trim()) errors.push(`${n} : « ${k} » manquant`);
+    if (d?.reponse !== "vrai" && d?.reponse !== "faux") errors.push(`${n} : reponse vaut vrai ou faux`);
+    if (typeof d?.phrase === "string" && d.phrase.trim() && !body.includes(d.phrase)) errors.push(`${n} : phrase introuvable telle quelle dans la fiche : « ${d.phrase} »`);
+  });
+  const r = defis.map((d) => d?.reponse).sort().join(",");
+  if (r !== "faux,vrai") errors.push("defis : une affirmation vraie et une fausse");
+  return errors;
+}
+
 /** Vérifie une fiche. `words` : mot → niveau, pour son thème. Renvoie la liste des problèmes. */
 export function validateFiche(fiche, { file, words }) {
   const errors = [...fiche.errors];
@@ -83,6 +102,7 @@ export function validateFiche(fiche, { file, words }) {
       if (!d?.titre) errors.push("docs : chaque lien a un titre");
       if (typeof d?.url !== "string" || !/^https:\/\/\S+$/.test(d.url)) errors.push(`docs : lien invalide (https:// attendu) : ${d?.url}`);
     }
+  errors.push(...defisErrors(meta.defis, sections));
   const expected = sectionsOf(order);
   if (JSON.stringify(order) !== JSON.stringify(expected)) errors.push(`sections attendues, dans l'ordre : ${SECTIONS.join(", ")} (« En pratique » à la place de « En Java » pour un exemple hors Java) (trouvé : ${order.join(", ") || "aucune"})`);
   for (const s of expected) if (sections.has(s) && !sections.get(s).trim()) errors.push(`section « ${s} » vide`);
