@@ -165,7 +165,8 @@ class Sound {
         const d = this.noise.getChannelData(0);
         for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
       }
-      if (this.ctx.state === "suspended" && !document.hidden) void this.ctx.resume();
+      // « suspended » avant le premier geste ; « interrupted » sur iPhone après un appel ou un passage en arrière-plan
+      if (this.ctx.state !== "running" && !document.hidden) void this.ctx.resume().catch(() => {});
       return this.ctx;
     } catch {
       return null;

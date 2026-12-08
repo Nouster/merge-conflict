@@ -82,8 +82,9 @@ export function initSound() {
       }, 300);
     }
   };
-  // Sur window, comme l'intro : son arrêt des touches (stopPropagation) ne doit pas empêcher le son de partir
-  window.addEventListener("pointerdown", unlock, true);
-  window.addEventListener("keydown", unlock, true);
+  // Sur window, comme l'intro : son arrêt des touches (stopPropagation) ne doit pas empêcher le son de partir.
+  // Au doigt, pointerdown n'autorise pas encore le son (Safari iOS, Chrome Android) : seuls la fin du toucher
+  // et le clic le font. On réessaie donc à chacun de ces gestes, tant que le son n'est pas vraiment parti.
+  for (const ev of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) window.addEventListener(ev, unlock, true);
   window.addEventListener("hashchange", hideHint);
 }
