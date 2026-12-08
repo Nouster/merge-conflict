@@ -18,7 +18,9 @@ export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up
   // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis
-  | "toggle";
+  | "toggle"
+  // #214 +1 ◆ gagnée avec 5 fiches testées
+  | "token";
 
 /** Paliers de l'ambiance de git : tempo croissant avec le combo (×1 → ×3). */
 export const MUSIC_LEVELS = TEMPO.git;
@@ -338,6 +340,12 @@ class Sound {
         break;
       case "flash":
         this.note(b, 1046, t, 0.1, "triangle", 0.09);
+        break;
+      case "token": // #214 carillon montant : +1 ◆
+        [784, 988, 1175, 1568, 1976].forEach((f, k) => {
+          this.note(b, f, t + k * 0.07, 0.5, "triangle", 0.07);
+          this.note(b, f * 2.01, t + k * 0.07, 0.25, "sine", 0.02);
+        });
         break;
       case "toggle": // son remis : un petit « tic »
         this.note(b, 1320, t, 0.06, "triangle", 0.05);
