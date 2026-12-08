@@ -2,7 +2,7 @@
 mot: UPSTREAM
 titre: Upstream (branche suivie)
 niveau: 2
-voir_aussi: [REMOTE, ORIGIN, PUSH, PULL]
+voir_aussi: [REMOTE, ORIGIN, PUSH, PULL, FORK]
 docs:
   - titre: Documentation Git – git branch
     url: https://git-scm.com/docs/git-branch
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-La branche **upstream** d'une branche locale est la branche distante qu'elle **suit**, par exemple `origin/feat/panier`. Une fois définie, `git push` et `git pull` sans argument la visent, et `git status` dit combien de commits on a d'avance ou de retard.
+La branche **upstream** d'une branche locale est la branche distante qu'elle **suit**, par exemple `origin/feat/panier`. Une fois définie, `git push` et `git pull` sans argument la visent, et `git status` dit combien de commits on a d'avance ou de retard. Attention, le mot a un second usage : dans un fork, on nomme aussi `upstream`, par convention, le **dépôt distant** du projet d'origine.
 
 ## Analogie
 
@@ -36,7 +36,7 @@ git branch -vv    # chaque branche locale et sa branche suivie
 ## Pièges courants
 
 - Croire que « ahead by 1 » est à jour en temps réel : le compte vient du dernier `fetch`.
-- Confondre upstream et `origin` : origin est un dépôt distant, upstream est une branche de ce dépôt.
+- Confondre les deux sens du mot : la **branche suivie** (`origin/feat/panier`, celle de `git status`) et le **dépôt distant** qu'on nomme `upstream` par convention dans un fork (`git remote add upstream …`).
 
 ## À retenir
 
