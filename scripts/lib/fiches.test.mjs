@@ -60,6 +60,9 @@ voir_aussi: []
 docs:
   - titre: Doc
     url: https://example.org/
+defis:
+  - { affirmation: "Oui ?", reponse: vrai, explication: "Oui.", phrase: "Texte." }
+  - { affirmation: "Non ?", reponse: faux, explication: "Non.", phrase: "Texte." }
 ---
 
 ## Définition
@@ -94,4 +97,20 @@ test("#30 « En pratique » sans bloc de code, ou dans un langage inconnu, est r
   const words = new Map([["MOT", 1]]);
   assert.ok(validateFiche(parseFiche(pratique("Rien.")), { file: "mot.md", words }).some((e) => e.includes("au moins un bloc")));
   assert.ok(validateFiche(parseFiche(pratique("```cobol\nx\n```")), { file: "mot.md", words }).some((e) => e.includes("cobol")));
+});
+
+// #214 Vrai ou faux : 2 défis par fiche, un vrai et un faux, phrase copiée de la fiche
+test("#214 défis : la fiche d'exemple a ses deux affirmations", () => assert.deepEqual(check(ok), []));
+test("#214 défis manquants ou en trop", () => {
+  has(check(ok.replace(/defis:[\s\S]*?\n---/, "---")), "exactement 2");
+  const one = ok.replace(/(defis:\n  - [\s\S]*?)\n  - [\s\S]*?\n---/, "$1\n---");
+  has(check(one), "exactement 2");
+});
+test("#214 défis : un vrai et un faux, champs remplis", () => {
+  has(check(ok.replace("reponse: faux", "reponse: vrai")), "une affirmation vraie et une fausse");
+  has(check(ok.replace("reponse: faux", "reponse: peut-être")), "vrai ou faux");
+  has(check(ok.replace('explication: "Même sans `extends`."', 'explication: ""')), "« explication » manquant");
+});
+test("#214 défis : la phrase doit être copiée telle quelle de la fiche", () => {
+  has(check(ok.replace('phrase: "Toutes les classes héritent', 'phrase: "Toutes les classes Java héritent')), "phrase introuvable");
 });
