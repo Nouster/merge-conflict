@@ -23,7 +23,11 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     LOG: ["devops-1", "git-1"],
     // #186 Autre angle : la requête SQL en SQL, le message HTTP du client en Web/API
     REQUETE: ["sql-1", "web-1"],
+    // #194 Autre angle : le rôle Ansible (dossier de tâches réutilisable) en IaC, le rôle d'un utilisateur (droits) en Sécurité
+    ROLE: ["iac-2", "securite-1"],
     ROLLBACK: ["devops-3", "sql-3"],
+    // #194 Autre angle : la condition d'une tâche Ansible en IaC, `when(...)` de Mockito en Tests
+    WHEN: ["iac-3", "tests-2"],
     SINGLETON: ["patterns-1", "poo-3"],
   });
 });

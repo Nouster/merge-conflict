@@ -1,0 +1,286 @@
+{
+  "id": "iac-3",
+  "theme": "iac",
+  "level": 3,
+  "title": "Dérive et reprise",
+  "dense": true,
+  "width": 12,
+  "height": 17,
+  "mystery": {
+    "answer": "CONVERGENCE",
+    "clue": "Réduire, passage après passage, l'écart entre l'infrastructure réelle et celle décrite.",
+    "fact": "C'est l'idée des outils déclaratifs : on relance jusqu'à ce que le plan affiche « No changes ».",
+    "cells": [
+      [
+        1,
+        0
+      ],
+      [
+        14,
+        6
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        15,
+        4
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "COMMAND",
+      "clue": "Module qui lance un programme sans shell : `|`, `>` et `$VAR` n'y sont pas interprétés.",
+      "alt": [
+        "`___: cat /etc/hosts | wc -l` échoue : le tube n'est pas compris."
+      ],
+      "fact": "Ni lui ni `shell` ne sont idempotents d'eux-mêmes : on ajoute `creates:` ou `changed_when:`.",
+      "confusion": {
+        "with": "SHELL",
+        "hint": "Ici, pas de shell : les tubes et redirections ne sont pas interprétés."
+      }
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "LOCK",
+      "clue": "Erreur « Error acquiring the state ___ » : un autre `apply` est en cours sur le même état.",
+      "alt": [
+        "Deux `apply` en même temps : ce mécanisme en bloque un, pour protéger l'état."
+      ],
+      "fact": "`terraform force-unlock <ID>` le lève à la main : seulement si le processus qui le tenait est mort."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 6,
+      "answer": "WHEN",
+      "clue": "`___: ansible_os_family == \"Debian\"` : n'exécuter la tâche que si la condition est vraie.",
+      "alt": [
+        "Sans lui, `apt` serait aussi lancé sur les machines Red Hat, et échouerait."
+      ],
+      "fact": "La condition est une expression Jinja2 sans accolades : écrire `{{ }}` autour est une erreur classique."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "OUTPUT",
+      "clue": "`___ \"ip\" { value = aws_instance.web.public_ip }` : exposer une valeur après `apply`.",
+      "alt": [
+        "`terraform ___ ip` affiche l'adresse du serveur créé."
+      ],
+      "fact": "Marquée `sensitive = true`, elle est masquée dans le terminal, mais reste présente dans l'état."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "DERIVE",
+      "clue": "Un collègue modifie un serveur à la main : le code et la réalité ne coïncident plus.",
+      "alt": [
+        "`terraform plan` propose un changement alors que personne n'a touché au code : pourquoi ?"
+      ],
+      "fact": "En anglais « drift ». Rejouer le code régulièrement la corrige et rend visibles les modifications à la main."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 10,
+      "col": 1,
+      "answer": "RESCUE",
+      "clue": "`block:` … `___:` … `always:` : section exécutée quand une tâche du bloc échoue.",
+      "alt": [
+        "Comme un `catch` : si la tâche du `block` échoue, on nettoie ici sans arrêter le play."
+      ],
+      "fact": "La section `always` s'exécute dans tous les cas, comme un `finally`."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 11,
+      "col": 6,
+      "answer": "SERIAL",
+      "clue": "`___: 2` dans un play : mettre à jour deux machines à la fois, puis les deux suivantes.",
+      "alt": [
+        "Mise à jour progressive : si le premier lot casse, les autres machines restent intactes."
+      ],
+      "fact": "Avec `max_fail_percentage`, le déploiement s'arrête si trop de machines d'un lot échouent."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "SHELL",
+      "clue": "Module qui passe par un vrai interpréteur : tubes, `>` et `$VAR` fonctionnent.",
+      "alt": [
+        "`___: grep -c ada /etc/passwd | wc -l` : redirections et tubes autorisés."
+      ],
+      "fact": "Il marque la tâche « changed » à chaque exécution, sauf si l'on règle `changed_when`.",
+      "confusion": {
+        "with": "COMMAND",
+        "hint": "Ici, un vrai shell : tubes, redirections et variables fonctionnent."
+      }
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "IMPORT",
+      "clue": "Un serveur existe, créé à la main : `terraform ___` le rattache à l'état.",
+      "alt": [
+        "`terraform ___ aws_instance.web i-0abc123` : adopter une ressource existante."
+      ],
+      "fact": "Depuis Terraform 1.5, un bloc `import {}` le fait dans le code et se prévisualise avec `plan`."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "TAINT",
+      "clue": "`terraform ___ aws_instance.web` : forcer la recréation de la ressource au prochain apply.",
+      "alt": [
+        "Marquer une machine comme « souillée » : elle sera détruite puis recréée."
+      ],
+      "fact": "Aujourd'hui `terraform apply -replace=…` est préféré : on voit l'effet dans le plan avant d'agir."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "CHANGED",
+      "clue": "`ok=5 ___=2 failed=0` : nombre de tâches qui ont modifié la machine.",
+      "alt": [
+        "Étiquette jaune d'une tâche qui a réellement modifié quelque chose."
+      ],
+      "fact": "Au second passage d'un playbook idempotent, ce compteur doit tomber à 0."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 0,
+      "answer": "NOTIFY",
+      "clue": "`___: redémarrer nginx` : prévient un handler si la tâche a modifié quelque chose.",
+      "alt": [
+        "Après modification de `nginx.conf`, quel mot-clé demande le redémarrage, une seule fois ?"
+      ],
+      "fact": "Pas de changement, pas de notification : si la tâche n'a rien modifié, le handler reste au repos."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 5,
+      "col": 4,
+      "answer": "UNREACHABLE",
+      "clue": "Symptôme : `Failed to connect to the host via ssh`, la machine n'a même pas répondu.",
+      "alt": [
+        "Ni « ok » ni « failed » : le play n'a pas pu joindre la machine (SSH ? inventaire ?)."
+      ],
+      "fact": "Une tâche qui échoue sur une machine joignable est « failed », pas ce statut : la nuance guide le diagnostic."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 7,
+      "col": 2,
+      "answer": "DELEGATE",
+      "clue": "`___` + `_to: localhost` : exécuter la tâche sur une autre machine que la cible.",
+      "alt": [
+        "Pendant la mise à jour de `web1`, le retirer du répartiteur depuis `localhost`."
+      ],
+      "fact": "Avec `run_once: true`, une tâche déléguée ne s'exécute qu'une fois pour tout le groupe."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 9,
+      "col": 6,
+      "answer": "DESTROY",
+      "clue": "`terraform ___` : supprime toutes les ressources gérées par la configuration.",
+      "alt": [
+        "Demande de taper `yes` avant de tout supprimer : à lancer avec prudence."
+      ],
+      "fact": "Utile pour effacer un environnement de test et arrêter la facturation ; jamais à la légère en production."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 10,
+      "col": 8,
+      "answer": "DRYRUN",
+      "clue": "`ansible-playbook site.yml --check` : tout simuler, rien modifier.",
+      "alt": [
+        "`--check --diff` : prévisualiser les changements avant de les appliquer."
+      ],
+      "fact": "Les modules `shell` et `command` ne savent pas le faire : ils sont simplement sautés."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 10,
+      "col": 10,
+      "answer": "BACKEND",
+      "clue": "`___ \"s3\" { bucket = \"tfstate\" }` : où est rangé l'état, partagé par toute l'équipe.",
+      "alt": [
+        "Un état stocké dans un bucket plutôt que sur un poste évite que chacun ait sa version."
+      ],
+      "fact": "Beaucoup de stockages distants gèrent le verrouillage : deux `apply` simultanés ne s'écrasent plus."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 11,
+      "col": 0,
+      "answer": "TAGS",
+      "clue": "`ansible-playbook site.yml --___ nginx` : n'exécuter que les tâches ainsi étiquetées.",
+      "alt": [
+        "Relancer seulement la partie nginx d'un long playbook, sans tout rejouer."
+      ],
+      "fact": "`--skip-tags` fait l'inverse, et une tâche étiquetée `always` tourne même quand on filtre."
+    }
+  ]
+}

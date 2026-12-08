@@ -31,7 +31,7 @@ test("annotations et types", () => {
   assert.match(h, /<span class="tk-k">null<\/span>/);
 });
 
-import { highlightSql, highlightBash, highlightYaml, highlightDockerfile, highlightHttp, highlightJson, highlightHtml, highlightJs } from "./markdown.mjs";
+import { highlightSql, highlightBash, highlightYaml, highlightDockerfile, highlightHttp, highlightJson, highlightHtml, highlightJs, highlightIni, highlightHcl } from "./markdown.mjs";
 test("#30 coloration SQL (mots-clés insensibles à la casse, chaînes échappées)", () => {
   const h = highlightSql("SELECT nom FROM eleve WHERE nom = '<b>'; -- fin");
   assert.match(h, /<span class="tk-k">SELECT<\/span>/);
@@ -81,4 +81,14 @@ test("#233 aucune fiche n'affiche de ** ou de * restés bruts", () => {
         assert.ok(!html.includes("**"), `${t}/${f} : ** brut`);
       }
     }
+});
+
+test("#194 coloration INI et HCL", () => {
+  const i = highlightIni("[web]\nweb1.example.com ansible_user=ada\n# commentaire");
+  assert.match(i, /<span class="tk-k">\[web\]<\/span>/);
+  assert.match(i, /<span class="tk-c"># commentaire<\/span>/);
+  const h = highlightHcl('resource "aws_instance" "web" {\n  instance_type = "t3.micro"\n  count = 2\n}');
+  assert.match(h, /<span class="tk-k">resource<\/span>/);
+  assert.match(h, /<span class="tk-a">\s*instance_type<\/span> = <span class="tk-s">&quot;t3.micro&quot;<\/span>/);
+  assert.match(h, /<span class="tk-n">2<\/span>/);
 });

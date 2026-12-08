@@ -347,6 +347,84 @@
     },
     {
       "words": [
+        "DECLARATIF",
+        "IMPERATIF"
+      ],
+      "def": {
+        "DECLARATIF": "Décrit l'**état final voulu** : l'outil compare avec l'existant et trouve seul les étapes.",
+        "IMPERATIF": "Décrit les **étapes à suivre** une à une : c'est à toi de vérifier l'état avant d'agir."
+      },
+      "extra": {
+        "label": "que décrit-on ?",
+        "DECLARATIF": "**Le résultat.** « nginx est installé. »",
+        "IMPERATIF": "**Le chemin.** « Lance apt, puis copie le fichier, puis redémarre. »"
+      },
+      "code": {
+        "label": "en pratique",
+        "DECLARATIF": [
+          "- ansible.builtin.apt:",
+          "    name: nginx",
+          "    state: present"
+        ],
+        "IMPERATIF": [
+          "apt install nginx",
+          "cp nginx.conf /etc/nginx/"
+        ]
+      },
+      "memo": "**Déclaratif** = la commande au comptoir (« un café »), **impératif** = la recette dictée au barista."
+    },
+    {
+      "words": [
+        "PLAN",
+        "APPLY"
+      ],
+      "def": {
+        "PLAN": "**Prévisualise** ce que Terraform ferait : `+` créer, `~` modifier, `-` supprimer. Rien n'est modifié.",
+        "APPLY": "**Exécute** pour de bon les changements : crée, modifie ou supprime, puis met à jour l'état."
+      },
+      "extra": {
+        "label": "l'infrastructure change-t-elle ?",
+        "PLAN": "**Non.** On relit avant d'agir.",
+        "APPLY": "**Oui.** Les ressources sont réellement touchées."
+      },
+      "code": {
+        "label": "en Terraform",
+        "PLAN": [
+          "terraform plan -out=plan.tfplan"
+        ],
+        "APPLY": [
+          "terraform apply plan.tfplan"
+        ]
+      },
+      "memo": "**Plan** = l'aperçu avant impression, **apply** = le bouton « imprimer »."
+    },
+    {
+      "words": [
+        "COMMAND",
+        "SHELL"
+      ],
+      "def": {
+        "COMMAND": "Lance un programme **sans shell** : ni `|`, ni `>`, ni `$VAR` ne sont interprétés.",
+        "SHELL": "Lance la commande **dans un shell** : tubes, redirections et variables fonctionnent."
+      },
+      "extra": {
+        "label": "un tube `|` fonctionne-t-il ?",
+        "COMMAND": "**Non.** `|` est passé tel quel au programme.",
+        "SHELL": "**Oui.** Le shell l'interprète."
+      },
+      "code": {
+        "label": "en YAML",
+        "COMMAND": [
+          "ansible.builtin.command: /opt/app/init-db.sh"
+        ],
+        "SHELL": [
+          "ansible.builtin.shell: getent passwd | wc -l"
+        ]
+      },
+      "memo": "**Command** exécute à la lettre, **shell** interprète : plus de puissance, plus de risque d'injection."
+    },
+    {
+      "words": [
         "XSS",
         "CSRF"
       ],
