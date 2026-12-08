@@ -1,0 +1,234 @@
+{
+  "id": "securite-1",
+  "theme": "securite",
+  "level": 1,
+  "title": "Premiers réflexes",
+  "dense": true,
+  "width": 9,
+  "height": 15,
+  "mystery": {
+    "answer": "AUTHENTIFIER",
+    "clue": "Vérifier que quelqu'un est bien qui il prétend être.",
+    "fact": "Trois familles de preuves : ce que tu sais (mot de passe), ce que tu as (téléphone), ce que tu es (empreinte).",
+    "cells": [
+      [
+        9,
+        2
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        14,
+        0
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 4,
+      "answer": "HTTPS",
+      "clue": "Version chiffrée de HTTP, signalée par un cadenas dans le navigateur.",
+      "alt": [
+        "Le port 443 lui est réservé par défaut."
+      ],
+      "fact": "Le cadenas prouve que la connexion est chiffrée, pas que le site est honnête : un faux site peut l'avoir."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 5,
+      "answer": "SUDO",
+      "clue": "Commande Linux qui lance une action avec les droits d'administrateur.",
+      "alt": [
+        "`___ apt install nginx` : installer en tant que root."
+      ],
+      "fact": "Chaque usage est journalisé : on sait qui a fait quoi en administrateur, contrairement à un compte root partagé."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 6,
+      "answer": "MFA",
+      "clue": "Connexion qui demande au moins deux preuves différentes, comme un code reçu.",
+      "alt": [
+        "Mot de passe + code à 6 chiffres de l'appli : authentification multifacteur."
+      ],
+      "fact": "Selon Microsoft, elle bloque plus de 99 % des attaques automatisées sur les comptes."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "SSO",
+      "clue": "Se connecter une seule fois pour accéder à plusieurs applications.",
+      "alt": [
+        "« Se connecter avec Google » sur un autre site repose sur ce principe."
+      ],
+      "fact": "Pratique, mais il concentre le risque : un compte central volé ouvre toutes les portes, d'où la MFA."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "HACHAGE",
+      "clue": "Transformer un texte en empreinte de taille fixe, sans retour possible.",
+      "alt": [
+        "On stocke le résultat de cette opération, jamais le mot de passe lui-même."
+      ],
+      "fact": "Changer une seule lettre de l'entrée change complètement l'empreinte : c'est l'effet avalanche."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 12,
+      "col": 6,
+      "answer": "SEL",
+      "clue": "Valeur aléatoire ajoutée à chaque mot de passe avant de le hacher.",
+      "alt": [
+        "Grâce à lui, deux comptes avec le même mot de passe ont des empreintes différentes."
+      ],
+      "fact": "Il n'a pas besoin d'être secret : il est stocké à côté de l'empreinte. Son rôle est d'être unique."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 13,
+      "col": 3,
+      "answer": "ROLE",
+      "clue": "Groupe de droits attribué à un utilisateur : admin, lecteur, éditeur…",
+      "alt": [
+        "On donne « éditeur » à Ada plutôt que vingt droits un par un."
+      ],
+      "fact": "Gérer les droits par ce biais (RBAC) évite d'oublier un accès quand quelqu'un change de poste."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "TLS",
+      "clue": "Protocole de chiffrement qui protège HTTPS, successeur de SSL.",
+      "alt": [
+        "Le S de HTTPS repose aujourd'hui sur lui, en version 1.2 ou 1.3."
+      ],
+      "fact": "On dit encore « certificat SSL » par habitude, mais SSL est abandonné depuis 2015."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "CERTIFICAT",
+      "clue": "Document numérique qui prouve qu'une clé publique appartient bien à un site.",
+      "alt": [
+        "Let's Encrypt en délivre gratuitement pour 90 jours."
+      ],
+      "fact": "Il est signé par une autorité de certification que le navigateur connaît déjà."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "OWASP",
+      "clue": "Fondation qui publie le Top 10 des risques de sécurité des applications web.",
+      "alt": [
+        "Son « Top 10 » est la liste de référence des failles web les plus courantes."
+      ],
+      "fact": "Depuis 2021, le contrôle d'accès défaillant est premier de son Top 10, devant l'injection."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 6,
+      "answer": "MOTDEPASSE",
+      "clue": "Secret que l'utilisateur tape pour prouver qui il est.",
+      "alt": [
+        "`123456` arrive chaque année en tête des pires exemples."
+      ],
+      "fact": "Une phrase de quatre mots au hasard est plus longue, donc plus dure à deviner, que « P@ssw0rd! »."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 7,
+      "col": 0,
+      "answer": "CHIFFRER",
+      "clue": "Rendre un message illisible sans la clé, de façon réversible.",
+      "alt": [
+        "Contrairement au hachage, on peut revenir au texte d'origine avec la clé."
+      ],
+      "fact": "On dit chiffrer, pas « crypter » : sans clé, on décrypte ; avec la clé, on déchiffre."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 8,
+      "col": 8,
+      "answer": "FAILLE",
+      "clue": "Erreur dans un logiciel qu'un attaquant peut exploiter.",
+      "alt": [
+        "Une mise à jour de sécurité vient en corriger une."
+      ],
+      "fact": "Une faille encore inconnue de l'éditeur s'appelle une « zero-day » : il a eu zéro jour pour la corriger."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 10,
+      "col": 4,
+      "answer": "JETON",
+      "clue": "Preuve d'identité temporaire remise après la connexion, envoyée à chaque appel.",
+      "alt": [
+        "Token, en français : on l'envoie dans `Authorization: Bearer …`."
+      ],
+      "fact": "Un jeton volé suffit à se faire passer pour quelqu'un : c'est pour ça qu'il expire vite."
+    }
+  ]
+}
