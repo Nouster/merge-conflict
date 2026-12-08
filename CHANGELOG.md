@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Three new branches are coming: Web & API, Sécurité and Infrastructure as Code now show on the home git graph as locked « bientôt » branches, each with its own colour and soundtrack ready for when they open
 - feat: Finishing the git init tutorial now unlocks its 5 notion cards (COMMIT, GIT, BRANCH, MERGE and INIT) and promotes you to Stagiaire, and the home screen shows how far you are from your next grade, up to Junior
 - fix: Notion cards no longer show stray ** around commands in bold, such as git merge at the start of a definition
 - feat: Step by step in notion cards: on revert, reset, commit, branch, merge, rebase, cherry-pick and amend, a folded « voir pas à pas » button under « En pratique » shows the git graph change in 3 steps you move through yourself, and revert and reset let you compare revert with reset --hard

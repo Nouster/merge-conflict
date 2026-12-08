@@ -44,6 +44,8 @@ export interface Theme {
   short: string;
   branch: string;
   available: boolean;
+  /** Branche en préparation : jouable sur le site de test (/develop/) seulement, invisible en production. */
+  preview?: boolean;
   /** Couleur de la branche dans le git graph de l'accueil. */
   color: string;
 }

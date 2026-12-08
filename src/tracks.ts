@@ -1,4 +1,4 @@
-// #221 Les 7 pistes, famille « électro nocturne » (référence : devops) : nappes en scie désaccordées, basse synthé, kick.
+// #221 Les 10 pistes, famille « électro nocturne » (référence : devops) : nappes en scie désaccordées, basse synthé, kick.
 // Chaque fonction joue une double-croche `s` à l'instant `t` (durée `sp`), au palier de combo `L` (0 à 4).
 // Portées du moteur de la maquette « Musiques » (canevas de maquettes).
 import type { TrackId } from "./musiccore";
@@ -143,7 +143,43 @@ const devops: Track = (y, m, s, t, sp, L) => {
   if (L >= 3 && i === 14) c.forEach((n) => y.note(m, y.mf(n + 12), t, sp * 2, "triangle", 0.03, 3000));
 };
 
-export const TRACK_FNS: Record<TrackId, Track> = { home, git, sql, poo, patterns, tests, devops };
+/** web (#186) : électro funk / french touch, accords hachés filtrés, basse funky en octaves, kick 4/4 dès le palier 2. */
+const web: Track = (y, m, s, t, sp, L) => {
+  const ch = [[57, 60, 64, 67], [50, 54, 57, 60], [53, 57, 60, 64], [52, 56, 59, 62]], rt = [33, 38, 41, 40];
+  const bar = Math.floor(s / 16) % 4, i = s % 16, c = ch[bar];
+  if (L >= 1 ? i % 4 === 0 : i === 0 || i === 8) y.kick(m, t, 0.42);
+  if (L >= 1 && i % 4 === 2) y.hit(m, t, 0.12, 0.04, "highpass", 6500);
+  if ((L >= 1 ? [0, 3, 6, 8, 10, 14] : [0, 8]).includes(i)) sb(y, m, rt[bar] + (i % 2 ? 12 : 0) + 12, t, sp * 1.3, 0.07, 500 + L * 120);
+  if ([2, 7, 10].includes(i)) pad(y, m, c, t, sp * 1.4, 0.016, 800 + L * 350 + (s % 64) * 18, 0.005);
+  if (L >= 2 && (i === 4 || i === 12)) y.hit(m, t, 0.14, 0.09, "bandpass", 1500);
+  if (L >= 3 && i % 2 === 1) y.hit(m, t, 0.03, 0.025, "highpass", 9000);
+  if (L >= 4 && [0, 3, 6, 9, 12].includes(i)) y.note(m, y.mf(c[(i / 3) % 4] + 24), t, sp * 1.5, "square", 0.018, 3000);
+};
+
+/** securite (#193) : darksynth en ré mineur, nappe, basse en scie serrée, grosse caisse claire ; calme au palier 1. */
+const securite: Track = (y, m, s, t, sp, L) => {
+  const ch = [[50, 53, 57], [46, 50, 53], [48, 52, 55], [45, 49, 52]], rt = [26, 22, 24, 21];
+  const bar = Math.floor(s / 16) % 4, i = s % 16, c = ch[bar];
+  if (i === 0) pad(y, m, c, t, sp * 16, 0.015, 700 + L * 200, 0.4);
+  if (i % (L >= 1 ? 1 : 2) === 0) y.note(m, y.mf(rt[bar] + 12), t, sp * 0.9, "sawtooth", 0.06, 300 + L * 150 + (i % 4 === 0 ? 200 : 0), 0.003);
+  if (L >= 2 ? i % 4 === 0 : i === 0 || i === 8) y.kick(m, t, 0.48);
+  if (L >= 1 && (i === 4 || i === 12)) y.hit(m, t, 0.25, 0.1, "bandpass", 1100);
+  if (L >= 3 && i % 2 === 0) y.note(m, y.mf(c[(i / 2) % 3] + 24), t, sp * 1.2, "sawtooth", 0.016, 2000 + L * 300, 0.003);
+  if (L >= 4 && i % 2 === 1) y.hit(m, t, 0.03, 0.03, "highpass", 8000);
+};
+
+/** iac (#194) : Berlin school, séquenceur en doubles-croches au filtre qui s'ouvre lentement, nappe en écho, kick dès le palier 2. */
+const iac: Track = (y, m, s, t, sp, L) => {
+  const rt = [45, 45, 41, 43][Math.floor(s / 16) % 4], i = s % 16, seq = [0, 12, 7, 3, 12, 0, 10, 7, 0, 12, 7, 15, 12, 3, 10, 7];
+  y.note(m, y.mf(rt + seq[i]), t, sp * 0.9, "sawtooth", 0.065, 700 + 900 * (0.5 + 0.5 * Math.sin(s / 10)) + L * 300, 0.002);
+  if (i === 0) pad(y, m, [rt + 12, rt + 19, rt + 24], t, sp * 16, 0.012, 900, 0.6);
+  if (L >= 1 && (L >= 2 ? i % 4 === 0 : i === 0 || i === 8)) y.kick(m, t, 0.4);
+  if (L >= 2 && i % 4 === 2) y.hit(m, t, 0.04, 0.035, "highpass", 7500);
+  if (L >= 3 && i % 2 === 1) y.note(m, y.mf(rt + 24 + seq[(i + 4) % 16]), t, sp * 0.7, "square", 0.015, 2500, 0.002);
+  if (L >= 4 && (i === 4 || i === 12)) y.hit(m, t, 0.14, 0.08, "bandpass", 1600);
+};
+
+export const TRACK_FNS: Record<TrackId, Track> = { home, git, sql, poo, patterns, tests, devops, web, securite, iac };
 
 /** Écho (delay) des pistes qui en ont un : durée en secondes. */
-export const ECHO: Partial<Record<TrackId, number>> = { home: 0.48, patterns: 0.36 };
+export const ECHO: Partial<Record<TrackId, number>> = { home: 0.48, patterns: 0.36, iac: 0.36 };
