@@ -6,6 +6,7 @@ import { fichesOf } from "./fiche";
 import { reducedMotion } from "./fx";
 import { isNotionUnlocked } from "./notions";
 import { sound } from "./audio";
+import { promoBubble, refreshAvatars } from "./appbar";
 
 export interface Grade {
   name: string;
@@ -154,7 +155,10 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
     const a = (i / 12) * Math.PI * 2;
     return h("span", { class: "promo-spark", style: `--x: ${Math.round(Math.cos(a) * 120)}px; --y: ${Math.round(Math.sin(a) * 70)}px`, "aria-hidden": "true" });
   });
-  const repaintPills = () => document.querySelectorAll(".rank-slot").forEach((slot) => slot.replaceWith(rankPill(true)));
+  const repaintPills = () => {
+    document.querySelectorAll(".rank-slot").forEach((slot) => slot.replaceWith(rankPill(true)));
+    refreshAvatars(true); // #239 l'anneau et le badge de l'avatar prennent le nouveau grade
+  };
   const title = opts.modal ? `Promu ${to.name} · ${to.tag}` : to.name;
   const go = opts.modal ? h("button", { class: "btn primary promo-go", type: "button" }, "Continuer") : null;
   const card = h(
@@ -176,6 +180,8 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
     go,
   );
   sound.sfx("promo");
+  // #239 En partie : l'anneau de l'avatar brille et une bulle s'affiche 4 s, la grille reste visible
+  if (!opts.modal && promoBubble(to.name, to.tag, to.color)) return;
   if (opts.modal && go) {
     // #213 Rien ne se ferme tout seul : « Continuer » (ou Échap), puis la pastille du grade pulse une fois
     const scrim = h("div", { class: "promo-scrim", "aria-hidden": "true" });

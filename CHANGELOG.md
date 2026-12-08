@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: New top bar, like an app: back arrow, grid title with the words found, and your avatar with a ring in your grade colour that opens your profile menu (profile, notion cards, git log, give up). Score, combo, tokens and errors sit on their own row and bounce when they change, an error that breaks your combo says so, and a promotion during a grid now shows as a short bubble under your avatar
 - feat: Finishing the git init tutorial now unlocks its 5 notion cards (COMMIT, GIT, BRANCH, MERGE and INIT) and promotes you to Stagiaire, and the home screen shows how far you are from your next grade, up to Junior
 - fix: Notion cards no longer show stray ** around commands in bold, such as git merge at the start of a definition
 - feat: Step by step in notion cards: on revert, reset, commit, branch, merge, rebase, cherry-pick and amend, a folded « voir pas à pas » button under « En pratique » shows the git graph change in 3 steps you move through yourself, and revert and reset let you compare revert with reset --hard

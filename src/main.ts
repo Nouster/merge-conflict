@@ -14,7 +14,9 @@ import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
 import { ensureGradeSeen, nextGradeBlock } from "./grades";
 import { discoverTrack, getHead, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
-import { branchName, identityNotice, profileChip, profilePage } from "./profile";
+import { branchName, identityNotice, profilePage } from "./profile";
+import { closeProfileMenu, homeBar, screenBar } from "./appbar";
+import { muteButton } from "./mute";
 import { applyPrefs } from "./settings";
 import { reducedMotion } from "./fx";
 import { ciRun } from "./endscreen";
@@ -56,6 +58,7 @@ function route() {
   game?.destroy();
   game = null;
   window.clearInterval(homeWatch);
+  closeProfileMenu(); // #239 le menu du profil ne survit pas à un changement d'écran
   const hf = location.hash.match(/^#\/hotfix\/(\d+)$/);
   const m = location.hash.match(/^#\/([a-z]+)\/(\d)$/);
   const grid = m ? gridFor(m[1], Number(m[2])) : undefined;
@@ -66,12 +69,12 @@ function route() {
   else if (location.hash === "#/profil") {
     sound.leaveMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Profil · Merge Conflict`;
-    app.replaceChildren(profilePage());
+    app.replaceChildren(screenBar("Profil", [muteButton()]), profilePage());
   }
   else if (location.hash === "#/patch-notes") {
     sound.leaveMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Patch notes · Merge Conflict`;
-    app.replaceChildren(patchNotesPage());
+    app.replaceChildren(screenBar("Patch notes", [muteButton()]), patchNotesPage());
   }
   else home();
   window.scrollTo(0, 0);
@@ -125,7 +128,6 @@ function home() {
   const hero = h(
     "header",
     { class: "hero" },
-    profileChip({ mute: true }),
     h(
       "pre",
       { class: "markers", "aria-hidden": "true" },
@@ -135,7 +137,7 @@ function home() {
       "\n",
       h("span", { class: "theirs" }, `>>>>>>> feature/${branchName()}`),
     ),
-    h("div", { class: "hero-title" }, h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict")), helpButton()),
+    h("div", { class: "hero-title" }, h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict"))),
     h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount())), patchNotesButton(), installButton()),
     patchNotesBanner(),
     identityNotice(),
@@ -212,6 +214,7 @@ function home() {
     });
 
   app.replaceChildren(
+    homeBar(helpButton(), muteButton()), // #239 barre façon app : logo, git help, son, profil
     h("main", { class: "home" }, hero, nextGradeBlock(), themes),
     h("footer", { class: "foot muted" }, `${GRIDS.length} grilles`),
   );
@@ -232,7 +235,7 @@ function notionCount() {
 function notions() {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Notions · Merge Conflict`;
   sound.leaveMusic();
-  app.replaceChildren(notionsPage());
+  app.replaceChildren(screenBar("Notions", [muteButton()]), notionsPage());
 }
 
 function play(grid: Grid) {

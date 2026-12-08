@@ -54,7 +54,9 @@ test.describe("#2 « Le savais-tu ? » relisible", () => {
     await expect(card).toContainText(w1.fact);
     await page.locator(".clue-list li").nth(1).click();
     await expect(card).toContainText(w2.fact);
-    await expect(page.locator(".logbtn")).toContainText("2");
+    await page.locator(".topbar .ab-av").click();
+    await expect(page.getByRole("menuitem", { name: /git log/ })).toContainText("2 anecdotes");
+    await page.keyboard.press("Escape");
   });
 
   test("toutes les anecdotes se relisent en fin de partie", async ({ page }) => {

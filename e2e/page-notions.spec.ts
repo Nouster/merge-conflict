@@ -48,7 +48,7 @@ test("lien depuis l'accueil avec compteur", async ({ page }) => {
   await expect(link).toContainText(`0 / ${TOTAL}`);
   await link.click();
   await expect(page).toHaveURL(/#\/notions$/);
-  await page.getByRole("link", { name: "← Accueil" }).click();
+  await page.getByRole("link", { name: "Retour à l'accueil" }).click();
   await expect(page.locator(".gitgraph")).toBeVisible();
 });
 
