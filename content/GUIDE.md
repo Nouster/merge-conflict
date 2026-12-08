@@ -16,7 +16,7 @@ La colonne « Vérifié par » dit si `npm run validate` (`scripts/validate.mjs`
 
 - Le remplissage visé était 55 % ; il est fixé à **45 %** (#182) : avec les mots imposés par le contenu et sans mots collés en parallèle, 55 % n'est pas atteignable en 13 colonnes.
 - **Chaque mot est une notion nouvelle, avec sa fiche.** Pas de mot de liaison sans fiche. *Vérifié : fiche obligatoire pour chaque réponse (`FICHES_STRICT=1` en CI).*
-- **Réponses de 3 à 10 lettres**, majuscules sans accent ni espace (`CHERRYPICK`). *Majuscules sans accent : vérifié. Longueur : relecture.*
+- **Réponses de 3 à 10 lettres**, avec **au plus un mot plus long par grille**, jamais plus de 13 lettres (la limite de 13 colonnes). Le merge final suit la même limite de 13 lettres. Majuscules sans accent ni espace (`CHERRYPICK`). *Vérifié : majuscules sans accent, un seul mot de plus de 10 lettres par grille, 13 lettres au plus (mots et merge final).*
 - Pas de mot en double dans une grille. *Vérifié.*
 - **3 ou 4 grappes de notions liées** : les mots qui se croisent appartiennent à la même famille (par exemple PUSH, PULL, FETCH, REMOTE). Le joueur retient quelques familles, pas 18 mots isolés.
 - **Le premier mot d'une grille est facile** : il lance le joueur et lui donne des lettres.
