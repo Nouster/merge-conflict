@@ -422,6 +422,55 @@
         ]
       },
       "memo": "**Command** exécute à la lettre, **shell** interprète : plus de puissance, plus de risque d'injection."
+    },
+    {
+      "words": [
+        "XSS",
+        "CSRF"
+      ],
+      "def": {
+        "XSS": "L'attaquant fait **exécuter son script** dans la page du site, chez la victime.",
+        "CSRF": "Aucun script dans le site : le navigateur de la victime **envoie une requête** piégée, avec ses cookies."
+      },
+      "extra": {
+        "label": "où agit l'attaquant ?",
+        "XSS": "**Dans la page** du site visé.",
+        "CSRF": "**Depuis un autre site**, à travers le navigateur."
+      },
+      "code": {
+        "label": "en HTML",
+        "XSS": [
+          "<p>Super ! <img src=x",
+          "   onerror=\"vol(document.cookie)\"></p>"
+        ],
+        "CSRF": [
+          "<form action=\"https://banque.fr/virement\"",
+          "      method=\"post\"> … </form>"
+        ]
+      },
+      "memo": "**XSS** : un **S**cript dans la page. **CSRF** : une **R**equête **F**orgée depuis ailleurs."
+    },
+    {
+      "words": [
+        "AUTHENTIFIER",
+        "AUTORISATION"
+      ],
+      "def": {
+        "AUTHENTIFIER": "Vérifier **qui** est l'utilisateur : mot de passe, MFA.",
+        "AUTORISATION": "Vérifier **ce qu'il a le droit de faire**, une fois identifié."
+      },
+      "code": {
+        "label": "en HTTP",
+        "AUTHENTIFIER": [
+          "HTTP/1.1 401 Unauthorized",
+          "→ on ne sait pas qui tu es"
+        ],
+        "AUTORISATION": [
+          "HTTP/1.1 403 Forbidden",
+          "→ on le sait, mais c'est interdit"
+        ]
+      },
+      "memo": "Authentifier, c'est le **passeport** (qui es-tu ?) ; l'autorisation, c'est la **carte d'embarquement** (où as-tu le droit d'aller ?)."
     }
   ]
 }

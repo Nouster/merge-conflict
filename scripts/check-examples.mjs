@@ -9,6 +9,8 @@
 //   json       → lu par JSON.parse
 //   ini        → inventaire Ansible : sections [groupe], lignes « hôte clé=valeur », commentaires
 //   hcl        → Terraform : blocs « type "nom" { … } » équilibrés, attributs « clé = valeur », chaînes fermées
+//   javascript → syntaxe (node --check)
+//   html       → balises bien fermées, scripts en ligne relus par node --check
 // Usage : npm run check:examples   (REQUIRE_JAVA_LIBS=1 : échoue si les bibliothèques Java de test manquent)
 import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -86,6 +88,33 @@ function checkHcl(code) {
   if (stack.length) throw new Error(`« ${stack.at(-1)} » jamais fermé`);
 }
 
+// #193 JavaScript : syntaxe seulement (module si le code importe ou exporte)
+function checkJs(code, dir) {
+  mkdirSync(dir, { recursive: true });
+  const file = join(dir, /^\s*(import|export)\b/m.test(code) ? "exemple.mjs" : "exemple.js");
+  writeFileSync(file, code);
+  try {
+    execFileSync(process.execPath, ["--check", file], { stdio: "pipe" });
+  } catch (e) {
+    throw new Error(String(e.stderr).replaceAll(file, "exemple.js"));
+  }
+}
+
+// #193 HTML : chaque balise ouverte est fermée dans l'ordre (sauf les éléments vides), les <script> en ligne sont du JavaScript valide
+const VOID = new Set("area base br col embed hr img input link meta source track wbr".split(" "));
+function checkHtml(code, dir) {
+  const stack = [];
+  for (const m of code.replace(/<!--[\s\S]*?-->/g, "").matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)\b[^>]*?(\/?)>/g)) {
+    const [, close, name, self] = m;
+    const tag = name.toLowerCase();
+    if (VOID.has(tag) || self) continue;
+    if (!close) stack.push(tag);
+    else if (stack.pop() !== tag) throw new Error(`balise </${tag}> sans ouverture correspondante`);
+  }
+  if (stack.length) throw new Error(`balise <${stack.at(-1)}> jamais fermée`);
+  for (const [i, s] of [...code.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].entries()) checkJs(s[1], join(dir, `script${i}`));
+}
+
 let sqlite;
 async function runSql(code) {
   sqlite ??= (await import("node:sqlite")).DatabaseSync;
@@ -136,6 +165,8 @@ for (const theme of readdirSync(base)) {
         else if (lang === "json") JSON.parse(code);
         else if (lang === "ini") checkIni(code);
         else if (lang === "hcl") checkHcl(code);
+        else if (lang === "javascript") checkJs(code, join(work, theme, file.replace(".md", ""), String(i)));
+        else if (lang === "html") checkHtml(code, join(work, theme, file.replace(".md", ""), String(i)));
         else throw new Error(`langage non vérifiable : ${lang}`);
         count[lang] = (count[lang] ?? 0) + 1;
       } catch (e) {

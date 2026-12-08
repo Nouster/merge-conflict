@@ -31,7 +31,7 @@ test("annotations et types", () => {
   assert.match(h, /<span class="tk-k">null<\/span>/);
 });
 
-import { highlightSql, highlightBash, highlightYaml, highlightDockerfile, highlightHttp, highlightJson, highlightIni, highlightHcl } from "./markdown.mjs";
+import { highlightSql, highlightBash, highlightYaml, highlightDockerfile, highlightHttp, highlightJson, highlightHtml, highlightJs, highlightIni, highlightHcl } from "./markdown.mjs";
 test("#30 coloration SQL (mots-clés insensibles à la casse, chaînes échappées)", () => {
   const h = highlightSql("SELECT nom FROM eleve WHERE nom = '<b>'; -- fin");
   assert.match(h, /<span class="tk-k">SELECT<\/span>/);
@@ -52,6 +52,15 @@ test("#186 coloration HTTP et JSON", () => {
   const j = highlightJson('{"nom": "Ada", "actif": true, "age": 36}');
   assert.match(j, /<span class="tk-a">&quot;nom&quot;<\/span>: <span class="tk-s">&quot;Ada&quot;<\/span>/);
   assert.match(j, /<span class="tk-k">true<\/span>.*<span class="tk-n">36<\/span>/);
+});
+test("#193 coloration HTML et JavaScript (le code est échappé)", () => {
+  const h = highlightHtml('<p class="note">Bonjour</p>');
+  assert.match(h, /&lt;<span class="tk-k">p<\/span> <span class="tk-a">class<\/span>=<span class="tk-s">&quot;note&quot;<\/span>&gt;/);
+  assert.match(h, /&lt;\/<span class="tk-k">p<\/span>&gt;/);
+  const j = highlightJs('const el = document.querySelector("#avis"); // ok\nel.textContent = `${42}`;');
+  assert.match(j, /<span class="tk-k">const<\/span> el/);
+  assert.match(j, /<span class="tk-s">&quot;#avis&quot;<\/span>/);
+  assert.match(j, /<span class="tk-c">\/\/ ok<\/span>/);
 });
 test("#30 un bloc sql est coloré dans le rendu", () => {
   assert.match(renderMarkdown("```sql\nSELECT 1;\n```"), /<pre class="code" data-lang="sql"><code><span class="tk-k">SELECT<\/span>/);

@@ -6,7 +6,7 @@ import YAML from "yaml";
 /** Sections d'une fiche, dans l'ordre. La 3e montre la notion en action : « En Java », ou « En pratique » (SQL, shell, YAML…). */
 export const PRACTICE = ["En Java", "En pratique"];
 export const SECTIONS = ["Définition", "Analogie", "En Java", "Pièges courants", "À retenir"];
-export const LANGS = ["java", "sql", "bash", "yaml", "dockerfile", "http", "json", "ini", "hcl"];
+export const LANGS = ["java", "sql", "bash", "yaml", "dockerfile", "http", "json", "html", "javascript", "ini", "hcl"];
 /** Les sections de la fiche dans l'ordre attendu (avec sa propre section pratique). */
 export const sectionsOf = (order = []) => SECTIONS.map((s) => (s === "En Java" && order.includes("En pratique") ? "En pratique" : s));
 /** Les blocs de code d'une fiche : [{ lang, code }]. */
