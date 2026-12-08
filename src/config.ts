@@ -1,4 +1,5 @@
 import BRANCHES from "./branches.json";
+import { IS_DEVELOP } from "./env";
 import type { Grid, LevelRules, Theme } from "./types";
 
 export const LEVELS: LevelRules[] = [
@@ -10,8 +11,9 @@ export const LEVELS: LevelRules[] = [
 /**
  * Branches (thèmes), lues aussi par les scripts de validation et par les tests.
  * Une branche « available: false » peut déjà avoir son contenu mergé : il reste invisible et injouable.
+ * « preview: true » l'ouvre sur le site de test (/develop/) seulement, pour la tester avant de l'ouvrir aux joueurs.
  */
-export const THEMES: Theme[] = BRANCHES;
+export const THEMES: Theme[] = (BRANCHES as Theme[]).map((t) => ({ ...t, available: t.available || (IS_DEVELOP && !!t.preview) }));
 export const isOpen = (theme: string) => THEMES.some((t) => t.id === theme && t.available);
 
 /** Barème */
