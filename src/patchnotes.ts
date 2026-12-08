@@ -51,7 +51,6 @@ export function patchNotesPage(): HTMLElement {
   return h(
     "main",
     { class: "home patchnotes" },
-    h("p", {}, h("a", { class: "back", href: "#/" }, "← Accueil")),
     h("h1", {}, "Patch notes"),
     h("p", { class: "pn-sub" }, "git log --tags · what changed, release by release"),
     h(

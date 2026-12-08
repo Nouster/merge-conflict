@@ -135,9 +135,11 @@ test("#147 pendant l'intro, le dessin attend", async ({ page }) => {
 });
 
 // #166 Le jeu ne renvoie plus vers le dépôt GitHub
-test("#166 l'accueil n'a plus de lien vers le dépôt", async ({ page }) => {
+test("#166 #244 l'accueil n'a plus de lien vers le dépôt, ni de pied de page avec le nombre de grilles", async ({ page }) => {
   await seed(page, {});
   await page.goto("./#/");
-  await expect(page.locator("footer.foot")).toHaveText(/^\d+ grilles$/);
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  await expect(page.locator("footer")).toHaveCount(0);
+  await expect(page.locator("body")).not.toContainText(/\d+ grilles/);
   await expect(page.locator('a[href*="github.com"]')).toHaveCount(0);
 });

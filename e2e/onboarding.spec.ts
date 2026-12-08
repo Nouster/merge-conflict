@@ -99,7 +99,7 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   await expect(promo.getByRole("button", { name: "Continuer" })).toBeFocused();
   await promo.getByRole("button", { name: "Continuer" }).click();
   await expect(promo).toHaveCount(0);
-  await expect(page.locator(".rank.pulse")).toContainText("Stagiaire");
+  await expect(page.locator(".ab-me.glow .ab-rank")).toContainText("Stagiaire");
   const next = page.getByRole("region", { name: "Prochain grade" });
   await expect(next).toContainText("Junior · v0.2");
   await expect(next).toContainText("5/10 notions");
@@ -121,7 +121,7 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   await page.waitForTimeout(800);
   await expect(page.getByRole("alertdialog")).toHaveCount(0);
   await expect(page.locator(".promo")).toHaveCount(0);
-  await expect(page.locator(".rank")).toContainText("Stagiaire");
+  await expect(page.locator(".ab-rank")).toContainText("Stagiaire");
 });
 
 test("Passer git init ne donne pas de grade : bloc « Premier grade » à 0/5", async ({ page }) => {
@@ -133,7 +133,7 @@ test("Passer git init ne donne pas de grade : bloc « Premier grade » à 0/5", 
   await expect(first).toContainText("Stagiaire · v0.1");
   await expect(first).toContainText("0/5 notions");
   await expect(first).not.toContainText("la prod");
-  await expect(page.locator(".rank")).not.toContainText("Stagiaire");
+  await expect(page.locator(".ab-rank")).not.toContainText("Stagiaire");
   await expect(page.locator(".promo")).toHaveCount(0);
 });
 

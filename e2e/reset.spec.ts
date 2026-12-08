@@ -53,5 +53,5 @@ test("après confirmation : plus de stats, de progression ni de notions ; profil
   await expect(page.locator(".gitgraph a.level.done")).toHaveCount(0);
   await expect(page.locator(".gg-head")).toHaveCount(0);
   await expect(page.locator(".homenav")).toContainText(`0 / ${ficheCount()}`);
-  await expect(page.locator(".me-chip")).toHaveText("Nouster");
+  await expect(page.locator(".ab-me .ab-name")).toHaveText("Nouster");
 });
