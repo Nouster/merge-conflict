@@ -2,7 +2,8 @@
   "theme": "patterns",
   "level": 3,
   "title": "Architecture",
-  "seed": 33,
+  "seed": 2,
+  "dense": true,
   "mystery": {
     "answer": "ARCHITECTURE",
     "clue": "Organisation d'ensemble d'une application, au-delà des classes.",
@@ -47,7 +48,7 @@
     },
     {
       "answer": "MVC",
-      "clue": "`@Controller` d'un côté, gabarit HTML de l'autre, entités au milieu : patron en trois parties.",
+      "clue": "`@Controller`, gabarit HTML et entités : patron d'interface en trois parties.",
       "alt": ["Modèle, vue, contrôleur."],
       "fact": "Le MVC a été inventé par Trygve Reenskaug en 1979, pour Smalltalk."
     },
@@ -59,7 +60,7 @@
     },
     {
       "answer": "REPOSITORY",
-      "clue": "`Optional<Client> findById(long id); void save(Client c);` : une collection d'objets métier persistants.",
+      "clue": "`Optional<Client> findById(long id); void save(Client c);` : objets métier persistants.",
       "alt": ["Objet qui donne l'illusion d'une collection en mémoire des entités stockées en base."],
       "fact": "Spring Data génère automatiquement l'implémentation d'une interface qui hérite de JpaRepository."
     },
@@ -68,6 +69,54 @@
       "clue": "`expr.evaluer(contexte)` sur un arbre d'expressions.",
       "alt": ["Représenter une petite grammaire par des classes et évaluer ses phrases."],
       "fact": "Les expressions régulières et les petits langages de règles métier s'implémentent souvent avec ce patron."
+    },
+    {
+      "answer": "TEMPLATE",
+      "clue": "`final void generer() { entete(); corps(); }` : les sous-classes fournissent les étapes.",
+      "alt": ["Patron de méthode, en anglais : ___ Method."],
+      "fact": "JUnit l'applique : il fixe l'ordre BeforeEach, test, AfterEach, et vous écrivez seulement les étapes."
+    },
+    {
+      "answer": "NULLOBJECT",
+      "clue": "`return new ClientAnonyme();` au lieu de `return null;` : un objet qui ne fait rien.",
+      "alt": ["Une remise `AucuneRemise` dont `appliquer(prix)` renvoie le prix tel quel."],
+      "fact": "Il supprime les if (x != null) dispersés dans le code ; Optional répond au même problème autrement."
+    },
+    {
+      "answer": "HEXAGONALE",
+      "clue": "`PaiementPort` dans le domaine, `StripeAdapter` à l'extérieur : le métier au centre.",
+      "alt": ["Ports et adaptateurs : un modèle dessiné en figure à six côtés."],
+      "fact": "Alistair Cockburn l'a proposée en 2005 ; les six côtés n'ont pas de sens, ils laissent juste de la place pour dessiner les ports."
+    },
+    {
+      "answer": "CQRS",
+      "clue": "`passer(commande)` d'un côté, `lister()` de l'autre : écriture et lecture séparées.",
+      "alt": ["Command Query Responsibility Segregation."],
+      "fact": "Bertrand Meyer posait déjà la règle pour une méthode : soit elle modifie l'état, soit elle renvoie une valeur, pas les deux."
+    },
+    {
+      "answer": "CALLBACK",
+      "clue": "`bouton.addActionListener(e -> sauver());` : une fonction confiée pour être rappelée.",
+      "alt": ["Le code qu'on passe à une méthode pour qu'elle l'appelle quand elle a fini."],
+      "fact": "Imbriqués en cascade, ils forment le « callback hell » : CompletableFuture en Java et les promesses en JavaScript l'ont rendu lisible."
+    },
+    {
+      "answer": "LAZY",
+      "clue": "`@OneToMany(fetch = FetchType.___)` : les éléments sont chargés au premier accès.",
+      "alt": ["Chargement paresseux, en anglais : ___ loading."],
+      "fact": "Piège classique de JPA : lire une collection paresseuse après la fermeture de la session lève une LazyInitializationException."
+    },
+    {
+      "answer": "DTO",
+      "clue": "`record ClientDto(String nom, String email) {}` : un objet qui ne fait que transporter.",
+      "alt": ["Ce que l'API renvoie à la place de l'entité JPA elle-même."],
+      "fact": "Renvoyer l'entité JPA telle quelle expose des champs internes, comme un mot de passe haché : il sert de filtre."
+    },
+    {
+      "answer": "DRY",
+      "clue": "`calculerTva()` copiée-collée dans trois classes : le principe que ce code viole.",
+      "alt": ["Chaque connaissance doit avoir une seule représentation dans le système."],
+      "fact": "Formulé dans The Pragmatic Programmer en 1999. L'excès inverse, fusionner du code qui se ressemble par hasard, crée un couplage inutile."
     }
   ]
 }
