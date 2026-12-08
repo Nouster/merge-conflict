@@ -1295,3 +1295,10 @@ html.reduce-motion .tip-bubble .tp-life { display: none; }
   .cmp-diff .dl { flex-wrap: wrap; }
   .cmp-diff .dl .cmp-tag { order: -1; flex-basis: 100%; padding-left: 22px; }
 }
+
+/* #221 Nouvelle piste découverte : en haut de l'écran, 3,5 s, sans bloquer le jeu */
+.track-toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + .75rem); z-index: 40; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 2rem); margin: 0; font: .85rem var(--mono); color: #c9d1d9; background: #0d1117; border: 1px solid #30363d; border-left: 3px solid #d29922; border-radius: 8px; padding: .5rem .8rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); pointer-events: none; animation: tracktoast 3.5s ease-out both; }
+.track-toast b { color: #f0b429; }
+@keyframes tracktoast { 0% { opacity: 0; transform: translate(-50%, -8px); } 9%, 88% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .track-toast { animation: none !important; } }
+html.reduce-motion .track-toast { animation: none !important; }

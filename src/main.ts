@@ -11,7 +11,7 @@ import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
 import { ensureGradeSeen } from "./grades";
-import { getHead, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
+import { discoverTrack, getHead, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profileChip, profilePage } from "./profile";
 import { applyPrefs } from "./settings";
 import { reducedMotion } from "./fx";
@@ -62,10 +62,12 @@ function route() {
   else if (grid) play(grid);
   else if (location.hash === "#/notions") notions();
   else if (location.hash === "#/profil") {
+    sound.leaveMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Profil · Merge Conflict`;
     app.replaceChildren(profilePage());
   }
   else if (location.hash === "#/patch-notes") {
+    sound.leaveMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Patch notes · Merge Conflict`;
     app.replaceChildren(patchNotesPage());
   }
@@ -79,6 +81,7 @@ let hotfixHash = "";
 function playHotfix(n: number) {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Incident #${n} · Merge Conflict`;
   hotfixHash = `#/hotfix/${n}`;
+  sound.leaveMusic(); // #204 le Hotfix a sa propre musique
   hotfix = openHotfix(app, n);
   if (!hotfix) {
     history.replaceState(null, "", "#/");
@@ -108,6 +111,7 @@ function home() {
     mo.observe(html, { attributes: true, attributeFilter: ["class"] });
   }
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Merge Conflict · mots croisés pour devs`;
+  sound.startMusic("home"); // #221 la piste de l'accueil, la plus calme
   const progress = loadProgress();
   // #173 Incidents de prod : ceux qui viennent de tomber, et une vérification régulière tant que l'accueil est ouvert
   const { state: hfState } = syncHotfix();
@@ -225,6 +229,7 @@ function notionCount() {
 /** Page Notions (#169) : une branche et un niveau à la fois. */
 function notions() {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Notions · Merge Conflict`;
+  sound.leaveMusic();
   app.replaceChildren(notionsPage());
 }
 
@@ -233,6 +238,17 @@ function play(grid: Grid) {
   setHead(grid.id);
   game = new Game(grid, (r) => end(grid, r), undefined, { topExtra: [helpButton()], onEvent: gameTips(() => game) });
   game.mount(app);
+  // #221 Première ouverture de la branche : sa piste est découverte
+  const found = discoverTrack(grid.theme);
+  if (found) trackToast(found);
+}
+
+/** #221 « ♪ Nouvelle piste : feature/<branche> » en haut de l'écran, 3,5 s, sans bloquer le jeu. */
+function trackToast(track: string) {
+  document.querySelector(".track-toast")?.remove();
+  const t = h("p", { class: "track-toast", role: "status", "aria-live": "polite" }, "♪ Nouvelle piste : ", h("b", {}, `feature/${track}`));
+  document.body.append(t);
+  window.setTimeout(() => t.remove(), 3500);
 }
 
 /** Écran de fin (#145) : un run de CI dont les 3 jobs sont les 3 checks, puis le récapitulatif et les boutons. */
