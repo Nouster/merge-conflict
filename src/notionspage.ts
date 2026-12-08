@@ -7,7 +7,6 @@ import { fichesOf, openFiche } from "./fiche";
 import { defiStatus } from "./defis";
 import { reducedMotion } from "./fx";
 import { isNotionRead, isNotionUnlocked, takeNewlyFullLevels } from "./notions";
-import { profileChip } from "./profile";
 
 const BRANCH_KEY = IS_DEVELOP ? "merge-conflict:develop:notions-branch" : "merge-conflict:notions-branch";
 
@@ -228,7 +227,6 @@ export function notionsPage(): HTMLElement {
   const page = h(
     "main",
     { class: "home notions" },
-    h("div", { class: "nb-top" }, h("a", { class: "back", href: "#/" }, "← Accueil"), profileChip()),
     h("div", { class: "nb-head" }, h("h1", {}, "Notions"), h("p", { class: "lead", id: "notion-count" }, h("strong", {}, `${unlocked} / ${total}`), " notions débloquées")),
     unlocked === 0
       ? h(

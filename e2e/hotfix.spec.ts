@@ -77,7 +77,7 @@ test("ordinateur : un clic sur la branche ouvre la carte, Fixer la prod lance le
   await expect(page.locator(".hf-cdn")).toHaveText("3");
   await expect(page.locator(".hf-cdn")).toHaveText("git checkout -b hotfix", { timeout: 4000 });
   await expect(page.locator(".hf-cd")).toHaveCount(0, { timeout: 4000 });
-  await expect(page.locator(".topbar")).toContainText("branche hotfix/incident-12");
+  await expect(page.locator(".topbar .hf-ref")).toHaveText("hotfix/incident-12");
   await expect(page.locator(".hf-count")).toHaveText("0/6");
   // une définition par mot, chacune avec la pastille de sa branche
   await expect(page.locator(".clue-list li .hf-dot")).toHaveCount(6);

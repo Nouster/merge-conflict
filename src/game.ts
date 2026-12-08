@@ -4,6 +4,7 @@ import { trackFor } from "./musiccore";
 import { takeBonusTokens } from "./defis";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
+import { avatarButton, closeProfileMenu, type MenuItem } from "./appbar";
 import { closeCompare, isCompareOpen, openCompare } from "./confusion";
 import { showBubble } from "./tips";
 import { unlockNotion } from "./notions";
@@ -155,6 +156,9 @@ export class Game {
   private toast!: HTMLElement;
   private fact!: { box: HTMLElement; title: HTMLElement; text: HTMLElement; more: HTMLButtonElement; mot: string; theme: string };
   private logCount!: HTMLElement;
+  private subCount!: HTMLElement;
+  private topObserver?: ResizeObserver;
+  private hudPrev = { score: 0, tokens: -1, errors: 0 };
   private live!: HTMLElement;
   private tokenButtons: HTMLButtonElement[] = [];
   private typing!: HTMLElement;
@@ -249,6 +253,24 @@ export class Game {
     sound.leaveMusic();
     this.hideConfusion();
     closeCompare();
+    this.topObserver?.disconnect();
+    closeProfileMenu();
+    document.querySelector(".ab-bub")?.remove();
+  }
+
+  /** #239 Menu du profil en partie : profil, notions, git log, abandonner la grille. */
+  private menuItems(): MenuItem[] {
+    const n = this.words.filter((w) => w.solved).length;
+    const leave = () => {
+      if (this.hotfix) this.hotfix.onBack();
+      else location.hash = "#/";
+    };
+    return [
+      { icon: "☺", label: "Mon profil", run: () => (location.hash = "#/profil") },
+      { icon: "▤", label: "Notions", run: () => (location.hash = "#/notions") },
+      { icon: "≡", label: "git log", right: `${n} anecdote${n > 1 ? "s" : ""}`, run: () => this.showLog() },
+      { icon: "⎋", label: "Abandonner la grille", run: leave },
+    ];
   }
 
   // ───────────────────────────── #173 hotfix
@@ -363,56 +385,71 @@ export class Game {
       tokens: h("strong", {}, ""),
       errors: h("strong", {}, "0"),
     };
-    const top = h(
-      "header",
-      { class: "topbar" },
+    // #239 Barre de navigation façon app (‹, titre, ?, son, avatar), puis la ligne HUD de pastilles
+    const total = this.words.length;
+    this.subCount = h("span", { class: "nav-count" }, `0/${total} mots`);
+    const titleEl = this.hotfix
+      ? h("span", { class: "nav-t hf-ref" }, this.hotfix.branch)
+      : this.opts.branch
+        ? h("span", { class: "nav-t" }, g.title)
+        : h(
+            "span",
+            { class: "nav-t" },
+            h("i", { style: `color: ${theme?.color ?? "var(--info)"}` }, g.theme),
+            " · ",
+            h("span", { class: "wide-only" }, "niveau "),
+            h("span", { class: "narrow-only" }, "niv. "),
+            String(g.level),
+          );
+    const subEl = this.hotfix
+      ? this.hotfix.clock
+      : h("span", { class: "nav-s" }, this.opts.branch ?? theme?.branch ?? g.theme, this.opts.branch ? null : " · ", this.opts.branch ? null : this.subCount);
+    const nav = h(
+      "div",
+      { class: "nav-row" },
       h("a", {
         href: "#/",
-        class: "back",
-        "aria-label": "Retour à l'accueil",
+        class: "back nav-b",
+        "aria-label": "Retour au git graph",
         onclick: (e: Event) => {
           if (!this.hotfix) return;
           e.preventDefault();
           this.hotfix.onBack();
         },
-      }, "←"),
-      this.hotfix
-        ? h("div", { class: "branch hf-branch" }, h("span", { class: "muted" }, "branche "), h("span", { class: "hf-ref" }, this.hotfix.branch))
-        : h("div", { class: "branch" }, h("span", { class: "muted" }, "branche "), this.opts.branch ?? `${theme?.branch ?? g.theme}/niveau-${g.level}`),
-      this.hotfix?.clock ?? null,
-      h(
-        "div",
-        { class: "stats" },
-        h("span", { class: "stat" }, h("span", { class: "muted" }, "score "), this.stats.score),
-        h(
-          "span",
-          { class: "stat combo" },
-          h("span", { class: "muted wide-only" }, "combo "),
-          h("span", {
-            class: "flame",
-            "aria-hidden": "true",
-            // #138 Flamme qui grandit avec le palier, étincelles au max, fumée quand la série est perdue
-            html:
-              '<svg class="fl-svg" viewBox="0 0 24 30"><defs><linearGradient id="mc-flg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d14"/><stop offset=".55" stop-color="#ff8a1d"/><stop offset="1" stop-color="#ffd24a"/></linearGradient></defs>' +
-              '<path class="fl-out" fill="url(#mc-flg)" d="M12 1.5c1.8 4.2 6.8 7.6 6.8 14.2A6.8 6.8 0 0 1 5.2 15.7c0-3.6 1.8-5.6 3.3-8 .4 2.2 1.2 3.4 2.4 4.2C11 8.4 10.6 5 12 1.5z"/>' +
-              '<path class="fl-in" d="M12 11c.9 2.2 3.5 3.9 3.5 7.2a3.5 3.5 0 0 1-7 0c0-2 1-3.1 1.8-4.3.2 1.1.6 1.7 1.2 2.1-.1-1.6-.2-3.3.5-5z"/></svg>' +
-              '<i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i>',
-          }),
-          this.stats.combo,
-        ),
-        h("span", { class: "stat", title: "Jetons de debug" }, h("span", { class: "muted wide-only" }, "jetons "), this.stats.tokens),
-        h("span", { class: "stat", title: "Erreurs" }, h("span", { class: "muted wide-only" }, "erreurs "), h("span", { class: "muted narrow-only", "aria-hidden": "true" }, "✗ "), this.stats.errors),
-      ),
-      muteButton(),
-      h(
-        "button",
-        { class: "logbtn", title: "Voir le git log : toutes les anecdotes des mots trouvés", onclick: () => this.showLog() },
-        h("span", { class: "wide-only" }, "git "),
-        "log ",
-        (this.logCount = h("span", { class: "badge" }, "0")),
-      ),
+      }, "‹"),
+      h("div", { class: `nav-ttl${this.hotfix ? " hf-branch" : ""}` }, titleEl, subEl),
       ...(this.opts.topExtra ?? []),
+      muteButton(),
+      avatarButton(() => this.menuItems()),
     );
+    const hud = h(
+      "div",
+      { class: "hud stats", role: "status", "aria-label": "Score, combo, jetons et erreurs" },
+      h("span", { class: "stat hc hc-score" }, h("span", { class: "muted" }, "score "), this.stats.score),
+      h(
+        "span",
+        { class: "stat hc combo" },
+        h("span", {
+          class: "flame",
+          "aria-hidden": "true",
+          // #138 Flamme qui grandit avec le palier, étincelles au max, fumée quand la série est perdue
+          html:
+            '<svg class="fl-svg" viewBox="0 0 24 30"><defs><linearGradient id="mc-flg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d14"/><stop offset=".55" stop-color="#ff8a1d"/><stop offset="1" stop-color="#ffd24a"/></linearGradient></defs>' +
+            '<path class="fl-out" fill="url(#mc-flg)" d="M12 1.5c1.8 4.2 6.8 7.6 6.8 14.2A6.8 6.8 0 0 1 5.2 15.7c0-3.6 1.8-5.6 3.3-8 .4 2.2 1.2 3.4 2.4 4.2C11 8.4 10.6 5 12 1.5z"/>' +
+            '<path class="fl-in" d="M12 11c.9 2.2 3.5 3.9 3.5 7.2a3.5 3.5 0 0 1-7 0c0-2 1-3.1 1.8-4.3.2 1.1.6 1.7 1.2 2.1-.1-1.6-.2-3.3.5-5z"/></svg>' +
+            '<i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i>',
+        }),
+        h("span", { class: "sr-only" }, "combo "),
+        this.stats.combo,
+      ),
+      h("span", { class: "stat hc hc-tok", title: "Jetons de debug" }, h("span", { class: "sr-only" }, "jetons "), this.stats.tokens),
+      h("span", { class: "stat hc hc-err", title: "Erreurs" }, h("span", { "aria-hidden": "true" }, "✗ "), h("span", { class: "sr-only" }, "erreurs "), this.stats.errors),
+    );
+    this.logCount = h("span", {}, "0");
+    const top = h("header", { class: "topbar appbar" }, nav, hud);
+    // La barre de définition colle sous la barre du haut, quelle que soit sa hauteur
+    this.topObserver = new ResizeObserver(() => this.root?.style.setProperty("--top-h", `${top.offsetHeight}px`));
+    this.topObserver.observe(top);
 
     // Définition courante
     this.clueBar = h("p", { class: "clue-text" });
@@ -647,7 +684,7 @@ export class Game {
   }
 
   private handleKey(e: KeyboardEvent) {
-    if (this.finished || this.frozen || isFicheOpen() || isCompareOpen() || document.querySelector(".gh-overlay")) return; // la fiche ou git help ouverts gardent le clavier
+    if (this.finished || this.frozen || isFicheOpen() || isCompareOpen() || document.querySelector(".gh-overlay, .ab-menu")) return; // la fiche, git help ou le menu du profil gardent le clavier
     const t = e.target as HTMLElement;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -955,6 +992,7 @@ export class Game {
     li.addEventListener("click", () => this.showFact(w));
     this.logList.prepend(li);
     this.logCount.textContent = String(this.words.filter((x) => x.solved).length);
+    this.subCount.textContent = `${this.logCount.textContent}/${this.words.length} mots`;
     w.pts = pts;
     const combo = this.streak >= 2 ? ` · combo ×${this.multiplier()}` : "";
     this.showFact(w, combo);
@@ -1307,6 +1345,7 @@ export class Game {
 
   /** `delay` : le score affiché attend la fin de l'animation (les points « arrivent » dans le score). */
   private refreshStats(delay = 0) {
+    this.hudBump(delay); // avant comboFx, qui oublie la série précédente
     this.tweenScore(delay);
     this.comboFx(delay);
     this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(Math.max(0, this.rules.tokens - this.tokens)) || "—";
@@ -1315,6 +1354,32 @@ export class Game {
   }
 
   // ───────────────────────────── animations
+
+  /** #239 Une pastille du HUD qui change rebondit ; une erreur qui casse le combo affiche « ✗ combo cassé ». */
+  private hudBump(delay: number) {
+    const prev = this.hudPrev;
+    const bump = (el: HTMLElement, d = 0) => {
+      if (reducedMotion()) return;
+      window.setTimeout(() => {
+        el.classList.remove("bump");
+        void el.offsetWidth;
+        el.classList.add("bump");
+      }, d);
+    };
+    if (this.score !== prev.score) bump(this.stats.score.parentElement!, delay);
+    if (prev.tokens >= 0 && this.tokens !== prev.tokens) bump(this.stats.tokens.parentElement!);
+    if (this.errors > prev.errors) {
+      const chip = this.stats.errors.parentElement!;
+      bump(chip);
+      if (this.prevStreak >= 1 && this.streak === 0) {
+        const r = chip.getBoundingClientRect();
+        const f = h("span", { class: "hud-pop bad", "aria-hidden": "true", style: `left: ${Math.round(r.left)}px; top: ${Math.round(r.bottom - 4)}px` }, "✗ combo cassé");
+        document.body.append(f);
+        window.setTimeout(() => f.remove(), 1100);
+      }
+    }
+    this.hudPrev = { score: this.score, tokens: this.tokens, errors: this.errors };
+  }
 
   /** Le score affiché défile jusqu'à la vraie valeur. */
   private tweenScore(delay: number) {

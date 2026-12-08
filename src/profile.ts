@@ -219,7 +219,7 @@ export function profilePage(): HTMLElement {
   return h(
     "main",
     { class: "home profile" },
-    h("p", { class: "pf-top" }, h("a", { class: "back", href: "#/" }, "← Accueil"), h("span", { class: "pf-file" }, "~/.gitconfig"), muteButton()),
+    h("p", { class: "pf-top" }, h("span", { class: "pf-file" }, "~/.gitconfig")),
     h("div", { class: "pf-grid" }, h("div", { class: "pf-col" }, user, careerCard(), authorCard()), h("div", { class: "pf-col" }, statsCard(), settingsCard())),
   );
 }

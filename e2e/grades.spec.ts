@@ -24,50 +24,49 @@ const seed = (page: Page, unlocked: Record<string, string[]>, seen?: number) =>
     [unlocked, seen ?? null] as const,
   );
 
-test("sans notion : pastille « Sans grade », l'info-bulle annonce Stagiaire", async ({ page }) => {
+test("sans notion : pastille « Sans grade », le menu du profil montre 0/5 notions", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1")); // #221 l'intro attend un geste
   await page.goto("./#/");
-  const pill = page.locator(".rank");
-  await expect(pill).toHaveText("Sans grade");
+  const pill = page.locator(".ab-me");
+  await expect(pill.locator(".ab-rank")).toHaveText("Sans grade · v0.0");
   await pill.click();
-  await expect(page.locator(".rank-pop")).toContainText("Prochain : Stagiaire, 5 notions débloquées.");
-  await expect(page.locator(".rank-pop")).toContainText("0/5 notions");
+  await expect(page.locator(".ab-menu")).toContainText("Sans grade · v0.0 · 0/5 notions");
   await page.keyboard.press("Escape");
-  await expect(page.locator(".rank-pop")).toHaveCount(0);
+  await expect(page.locator(".ab-menu")).toHaveCount(0);
+  await expect(pill).toBeFocused();
 });
 
-test("en jeu : la 5e notion débloquée affiche la promotion Stagiaire, une seule fois", async ({ page }) => {
+test("en jeu : la 5e notion débloquée annonce Stagiaire (#239 bulle sous l'avatar), une seule fois", async ({ page }) => {
   const first = ordered(g1)[0];
   const others = motsOf("poo", 1).filter((m) => m !== first.answer).slice(0, 4);
   await seed(page, { poo: others }, -1);
   await open(page, g1);
   await solveWord(page, g1, first);
-  const promo = page.locator(".promo");
-  await expect(promo).toBeVisible();
-  await expect(promo).toContainText("PROMOTION");
-  await expect(promo.locator(".promo-new")).toHaveText("Stagiaire");
-  await expect(promo.locator(".promo-old")).toHaveCount(0);
-  await expect(promo).toContainText("5 notions débloquées");
-  await expect(promo).toHaveCount(0, { timeout: 6000 });
+  const bub = page.locator(".ab-bub");
+  await expect(bub).toHaveText("⬆ Promu Stagiaire · v0.1");
+  await expect(page.locator(".promo")).toHaveCount(0);
+  await expect(bub).toHaveCount(0, { timeout: 6000 });
   // le mot suivant ne rejoue pas la promotion
   await solveWord(page, g1, ordered(g1)[1]);
   await page.waitForTimeout(400);
-  await expect(page.locator(".promo")).toHaveCount(0);
+  await expect(page.locator(".ab-bub")).toHaveCount(0);
   await page.goto("./#/");
-  await expect(page.locator(".rank")).toHaveText("Stagiaire");
+  await expect(page.locator(".ab-rank")).toHaveText("Stagiaire · v0.1");
 });
 
 test("joueur existant : le grade déjà atteint n'est pas rejoué, il s'affiche sur l'accueil et la page Notions", async ({ page }) => {
   await seed(page, { poo: motsOf("poo", 1).slice(0, 6), sql: motsOf("sql", 1).slice(0, 4) });
   await page.goto("./#/");
-  await expect(page.locator(".rank")).toHaveText("Junior");
+  await expect(page.locator(".ab-rank")).toHaveText("Junior · v0.2");
   await open(page, g1);
   await page.waitForTimeout(300);
   await expect(page.locator(".promo")).toHaveCount(0);
   await page.goto("./#/notions");
-  await expect(page.locator(".nb-top .rank")).toHaveText("Junior");
-  await page.locator(".nb-top .rank").click();
-  await expect(page.locator(".rank-pop")).toContainText("Prochain : Développeur·se");
+  const av = page.locator(".appnav .ab-av");
+  await expect(av.locator(".ab-gt")).toHaveText("v0.2");
+  await expect(av).toHaveAttribute("aria-label", /Junior v0\.2/);
+  await av.click();
+  await expect(page.locator(".ab-menu")).toContainText(/Junior · v0\.2 · \d+\/\d+/);
 });
 
 test("profil : l'échelle de carrière marque les grades obtenus et la progression du suivant", async ({ page }) => {
@@ -97,5 +96,5 @@ test("#189 une grille qui gagne des notions ne fait pas perdre un grade déjà o
   await expect(page.locator(".career-step.done")).toHaveCount(3);
   await expect(page.locator(".career-step.next")).toContainText("Confirmé·e");
   await page.goto("./#/");
-  await expect(page.locator(".rank")).toHaveText("Développeur·se");
+  await expect(page.locator(".ab-rank")).toHaveText(/^Développeur·se · v1\.0$/);
 });
