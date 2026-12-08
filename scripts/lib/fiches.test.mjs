@@ -87,7 +87,7 @@ ${code}
 `;
 test("#30 « En pratique » accepte un exemple SQL, shell, YAML ou Dockerfile", () => {
   const words = new Map([["MOT", 1]]);
-  for (const lang of ["sql", "bash", "yaml", "dockerfile", "http", "json"]) {
+  for (const lang of ["sql", "bash", "yaml", "dockerfile", "http", "json", "ini", "hcl"]) {
     const f = parseFiche(pratique("```" + lang + "\nx\n```"));
     assert.deepEqual(validateFiche(f, { file: "mot.md", words }), []);
     assert.equal(codeBlocks(f.sections)[0].lang, lang);

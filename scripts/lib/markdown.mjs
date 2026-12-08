@@ -1,6 +1,6 @@
 // Mini rendu Markdown des fiches, fait au moment du build (aucun Markdown ni HTML brut n'arrive au navigateur).
 // Gère seulement ce que les fiches utilisent : paragraphes, listes à puces, **gras**, *italique*,
-// `code`, blocs ```java, sql, bash, yaml, dockerfile, http, json (avec coloration simple). Tout le texte est échappé.
+// `code`, blocs ```java, sql, bash, yaml, dockerfile, http, json, ini, hcl (avec coloration simple). Tout le texte est échappé.
 
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -83,7 +83,14 @@ export const highlightHttp = (code) =>
 export const highlightJson = (code) =>
   highlightWith(code, /(\u0000)|("(?:[^"\\]|\\.)*")(?!\s*:)|\b(true|false|null)\b|(-?\b\d+(?:\.\d+)?)\b|("(?:[^"\\]|\\.)*")(?=\s*:)/g);
 
-const HIGHLIGHT = { java: (c) => highlightJava(c), sql: highlightSql, bash: highlightBash, yaml: highlightYaml, dockerfile: highlightDockerfile, http: highlightHttp, json: highlightJson };
+// #194 INI (inventaire Ansible) : sections entre crochets, clés, commentaires ; HCL (Terraform) : blocs, attributs, booléens
+export const highlightIni = (code) =>
+  highlightWith(code, /([#;][^\n]*)|("(?:[^"\\]|\\.)*")|^(\[[^\]\n]+\])|\b(\d+)\b|(?<=\s|^)([A-Za-z_][\w.-]*)(?==)/gm, () => true);
+
+export const highlightHcl = (code) =>
+  highlightWith(code, /(#[^\n]*|\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|\b(resource|variable|output|provider|terraform|data|module|locals|backend|required_providers|import|true|false|null)\b|\b(\d+(?:\.\d+)?)\b|^(\s*[A-Za-z_][\w-]*)(?=\s*=)/gm);
+
+const HIGHLIGHT = { java: (c) => highlightJava(c), sql: highlightSql, bash: highlightBash, yaml: highlightYaml, dockerfile: highlightDockerfile, http: highlightHttp, json: highlightJson, ini: highlightIni, hcl: highlightHcl };
 
 /** Rend le contenu d'une section en HTML. */
 export function renderMarkdown(md) {

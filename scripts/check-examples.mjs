@@ -7,6 +7,8 @@
 //   dockerfile → chaque instruction est connue
 //   http       → messages HTTP : ligne de requête ou de statut, en-têtes « Nom: valeur », corps JSON lu
 //   json       → lu par JSON.parse
+//   ini        → inventaire Ansible : sections [groupe], lignes « hôte clé=valeur », commentaires
+//   hcl        → Terraform : blocs « type "nom" { … } » équilibrés, attributs « clé = valeur », chaînes fermées
 // Usage : npm run check:examples   (REQUIRE_JAVA_LIBS=1 : échoue si les bibliothèques Java de test manquent)
 import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -48,6 +50,40 @@ function checkHttp(code) {
       }
     }
   }
+}
+
+// #194 Inventaire Ansible (INI) : [groupe], [groupe:children], [groupe:vars], lignes d'hôtes et clé=valeur
+function checkIni(code) {
+  for (const [i, raw] of code.split("\n").entries()) {
+    const l = raw.trim();
+    if (!l || /^[#;]/.test(l)) continue;
+    if (l.startsWith("[")) {
+      if (!/^\[[A-Za-z0-9_.:-]+\]$/.test(l)) throw new Error(`section mal formée (ligne ${i + 1}) : ${l}`);
+    } else if (!/^[A-Za-z0-9_.\-\[\]:]+(\s+[A-Za-z_][\w.]*=\S*)*$/.test(l) && !/^[A-Za-z_][\w.]*\s*=\s*\S.*$/.test(l)) throw new Error(`ligne illisible (ligne ${i + 1}) : ${l}`);
+  }
+}
+
+// #194 Terraform (HCL) : chaînes fermées, accolades/crochets/parenthèses équilibrés, blocs et attributs bien formés
+function checkHcl(code) {
+  const stack = [];
+  for (const [i, raw] of code.split("\n").entries()) {
+    const line = raw.replace(/#.*$|\/\/.*$/, "");
+    const bare = line.replace(/"(?:[^"\\]|\\.)*"/g, "§");
+    if (bare.includes('"')) throw new Error(`chaîne non fermée (ligne ${i + 1}) : ${raw.trim()}`);
+    const l = bare.trim();
+    for (const ch of l) {
+      if ("{[(".includes(ch)) stack.push(ch);
+      else if ("}])".includes(ch)) {
+        const open = stack.pop();
+        if (!open || "{[(".indexOf(open) !== "}])".indexOf(ch)) throw new Error(`« ${ch} » inattendu (ligne ${i + 1})`);
+      }
+    }
+    if (!l || /^[}\])]+,?$/.test(l)) continue;
+    const inMap = stack.at(-1) === "[" || stack.at(-1) === "(";
+    if (inMap) continue;
+    if (!/^[A-Za-z_][\w-]*(\s+§)*\s*\{$/.test(l) && !/^[A-Za-z_][\w.-]*\s*=\s*\S/.test(l)) throw new Error(`ligne ni bloc ni attribut (ligne ${i + 1}) : ${raw.trim()}`);
+  }
+  if (stack.length) throw new Error(`« ${stack.at(-1)} » jamais fermé`);
 }
 
 let sqlite;
@@ -98,6 +134,8 @@ for (const theme of readdirSync(base)) {
           }
         } else if (lang === "http") checkHttp(code);
         else if (lang === "json") JSON.parse(code);
+        else if (lang === "ini") checkIni(code);
+        else if (lang === "hcl") checkHcl(code);
         else throw new Error(`langage non vérifiable : ${lang}`);
         count[lang] = (count[lang] ?? 0) + 1;
       } catch (e) {

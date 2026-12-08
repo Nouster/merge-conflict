@@ -1,0 +1,114 @@
+{
+  "theme": "iac",
+  "level": 2,
+  "title": "Rôles et état voulu",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "IDEMPOTENCE",
+    "clue": "Rejouer l'opération donne le même résultat : la deuxième fois, rien ne change.",
+    "fact": "Le mot vient des maths : f(f(x)) = f(x). `state: present` y obéit, mais `echo … >>` ajoute une ligne à chaque passage."
+  },
+  "words": [
+    {
+      "answer": "ROLE",
+      "clue": "Dossier standard de tâches, modèles et variables, réutilisable d'un playbook à l'autre.",
+      "alt": ["`___s: [nginx]` : appeler un lot de tâches prêt à l'emploi plutôt que le réécrire."],
+      "fact": "Sa structure est imposée : `tasks/`, `handlers/`, `templates/`, `defaults/`… Ansible les trouve seul."
+    },
+    {
+      "answer": "HANDLER",
+      "clue": "Tâche spéciale qui ne s'exécute que si une autre a signalé un changement.",
+      "alt": ["On le déclenche avec `notify` pour redémarrer nginx une seule fois, en fin de play."],
+      "fact": "Notifié dix fois, il ne s'exécute qu'une fois, à la fin du play (sauf `meta: flush_handlers`)."
+    },
+    {
+      "answer": "JINJA",
+      "clue": "Moteur de modèles qui remplace les `{{ variables }}` dans les fichiers.",
+      "alt": ["`{{ port }}` dans un fichier `.j2` : ce moteur le remplace par la valeur."],
+      "fact": "Son nom vient du mot japonais pour « temple », qui ressemble à « template »."
+    },
+    {
+      "answer": "GALAXY",
+      "clue": "Dépôt public où l'on télécharge des contenus Ansible partagés par la communauté.",
+      "alt": ["`ansible-___ role install geerlingguy.nginx` : récupérer un contenu communautaire."],
+      "fact": "Le nom suit le schéma `auteur.nom` : `geerlingguy.nginx` est publié par Jeff Geerling."
+    },
+    {
+      "answer": "COLLECTION",
+      "clue": "Paquet distribuable de modules et plugins, nommé `espace.nom` : `community.general`.",
+      "alt": ["Dans `ansible.builtin.copy`, `ansible.builtin` est celle livrée avec Ansible."],
+      "fact": "Depuis Ansible 2.10 (2020), la plupart des modules ont quitté le cœur pour des paquets mis à jour séparément."
+    },
+    {
+      "answer": "FACTS",
+      "clue": "Infos relevées sur chaque machine avant d'agir : système, IP, mémoire…",
+      "alt": ["`ansible_os_family` vaut `Debian` ou `RedHat` : valeurs relevées au début du play."],
+      "fact": "Désactiver leur collecte avec `gather_facts: false` accélère un play qui n'en a pas besoin."
+    },
+    {
+      "answer": "DECLARATIF",
+      "confusion": {"with": "IMPERATIF", "hint": "Ici, on décrit l'état final voulu, pas la suite d'étapes."},
+      "clue": "Décrire l'état final voulu : l'outil trouve seul les étapes pour y arriver.",
+      "alt": ["`state: present` dit ce qu'on veut, pas comment l'obtenir."],
+      "fact": "Ansible mélange les deux styles : ses modules sont déclaratifs, mais un playbook s'exécute de haut en bas."
+    },
+    {
+      "answer": "IMPERATIF",
+      "confusion": {"with": "DECLARATIF", "hint": "Ici, on décrit les étapes une à une, pas l'état voulu."},
+      "clue": "Décrire les étapes à suivre une à une : l'état final n'en est que la conséquence.",
+      "alt": ["`useradd ada` puis `mkdir /srv/app` : des commandes à exécuter dans l'ordre."],
+      "fact": "Un script shell est impératif : lancé deux fois, il refait tout, et peut échouer la seconde fois."
+    },
+    {
+      "answer": "PROVIDER",
+      "clue": "Plugin Terraform qui sait parler à un service précis : AWS, Azure, GitHub…",
+      "alt": ["`required____s { aws = … }` : ce que Terraform télécharge au `init`."],
+      "fact": "Le registre Terraform en compte des milliers, pour AWS comme pour GitHub, Datadog ou Kubernetes."
+    },
+    {
+      "answer": "STATE",
+      "clue": "Fichier où Terraform note les ressources qu'il a créées, pour les retrouver.",
+      "alt": ["`terraform.tf___` : sans lui, Terraform ne sait plus ce qu'il gère."],
+      "fact": "Il peut contenir des mots de passe en clair : on ne le commite jamais dans Git."
+    },
+    {
+      "answer": "PLAN",
+      "confusion": {"with": "APPLY", "hint": "Ici, on prévisualise : rien n'est modifié."},
+      "clue": "Étape Terraform qui montre ce qui serait créé, modifié ou supprimé, sans rien faire.",
+      "alt": ["`terraform ___` affiche `+` pour créer, `~` pour modifier, `-` pour supprimer."],
+      "fact": "On peut l'enregistrer (`-out`) puis l'appliquer tel quel, pour qu'il ne change pas entre-temps."
+    },
+    {
+      "answer": "APPLY",
+      "confusion": {"with": "PLAN", "hint": "Ici, on exécute pour de bon les changements."},
+      "clue": "Étape Terraform qui crée, modifie ou supprime pour de bon les ressources décrites.",
+      "alt": ["`terraform ___ -auto-approve` : lancer sans demander confirmation."],
+      "fact": "Sans `-auto-approve`, il réaffiche le plan et attend que l'on tape `yes`."
+    },
+    {
+      "answer": "BECOME",
+      "clue": "Mot-clé qui exécute une tâche avec les droits d'un autre utilisateur, root par défaut.",
+      "alt": ["`___: true` devant `apt` : l'équivalent de `sudo` dans un playbook."],
+      "fact": "Il remplace les anciens `sudo:` et `su:` ; la méthode se règle avec `become_method`."
+    },
+    {
+      "answer": "VAULT",
+      "clue": "Chiffre des fichiers ou des valeurs d'un playbook, pour les commiter sans risque.",
+      "alt": ["`ansible-___ encrypt group_vars/all/secrets.yml` : chiffrer un fichier de mots de passe."],
+      "fact": "Il chiffre en AES-256 ; sans le mot de passe du coffre, le fichier est illisible."
+    },
+    {
+      "answer": "BOUCLE",
+      "clue": "Répéter une tâche pour chaque élément d'une liste, avec le mot-clé `loop`.",
+      "alt": ["Installer `git`, `curl` et `vim` avec une seule tâche et `{{ item }}`."],
+      "fact": "`loop` a remplacé les anciens `with_items`, `with_dict`… (encore acceptés)."
+    },
+    {
+      "answer": "REGISTER",
+      "clue": "Mot-clé qui garde le résultat d'une tâche dans une variable pour le réutiliser.",
+      "alt": ["`___: resultat` : capture la sortie, le code retour et l'état `changed` d'une tâche."],
+      "fact": "La variable est un dictionnaire : `resultat.stdout`, `resultat.rc`, `resultat.changed`…"
+    }
+  ]
+}
