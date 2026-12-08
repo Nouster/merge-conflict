@@ -1,7 +1,7 @@
 ---
 mot: ENVIRONNEMENT
 titre: Environnement
-niveau: 1
+niveau: 2
 voir_aussi: [DEPLOIEMENT, VARIABLE, SERVEUR, SECRET]
 docs:
   - titre: The Twelve-Factor App – Configuration

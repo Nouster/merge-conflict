@@ -1,7 +1,7 @@
 ---
 mot: COMPOSITION
 titre: Composition
-niveau: 2
+niveau: 3
 voir_aussi: [AGREGATION, HERITAGE, DELEGATION, COUPLAGE]
 docs:
   - titre: Wikipédia – Object composition

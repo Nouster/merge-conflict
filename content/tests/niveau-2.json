@@ -2,7 +2,8 @@
   "theme": "tests",
   "level": 2,
   "title": "Doublures et couverture",
-  "seed": 22,
+  "seed": 10,
+  "dense": true,
   "mystery": {
     "answer": "ISOLATION",
     "clue": "Ce que les doublures apportent à un test : il ne dépend plus du reste du système.",
@@ -13,26 +14,26 @@
       "answer": "MOCK",
       "confusion": {"with": "STUB", "hint": "Celle-ci vérifie comment on l'a appelée."},
       "clue": "Fausse dépendance qui vérifie comment on l'a appelée.",
-      "alt": ["`verify(depot).save(client);` : on vérifie qu'il a bien été appelé."],
+      "alt": ["Après le test, on lui demande : « as-tu bien été appelé avec ce client ? »"],
       "fact": "Le terme vient de l'article « Endo-Testing: Unit Testing with Mock Objects » présenté à la conférence XP2000."
     },
     {
       "answer": "STUB",
       "confusion": {"with": "MOCK", "hint": "Celle-ci répond, mais ne vérifie rien."},
       "clue": "Fausse dépendance qui renvoie des réponses toutes prêtes, sans rien vérifier.",
-      "alt": ["`when(depot.findById(1)).thenReturn(client);` sans rien vérifier après."],
+      "alt": ["`findById(1)` renvoie toujours le même client, préparé à l'avance."],
       "fact": "Gerard Meszaros a classé les doublures en cinq familles : dummy, stub, spy, mock et fake."
     },
     {
       "answer": "SPY",
-      "clue": "Doublure qui enveloppe un vrai objet pour observer ses appels.",
+      "clue": "Fausse dépendance qui enveloppe un vrai objet pour observer ses appels.",
       "alt": ["Avec Mockito, `___(new ArrayList<>())` : un vrai objet qu'on observe."],
       "fact": "Avec Mockito, un spy appelle les vraies méthodes, sauf celles qu'on a explicitement remplacées."
     },
     {
       "answer": "MOCKITO",
       "clue": "La bibliothèque de doublures la plus utilisée en Java.",
-      "alt": ["`when(…).thenReturn(…)` vient de cette bibliothèque."],
+      "alt": ["La bibliothèque qu'on ajoute à JUnit pour créer de fausses dépendances en une ligne."],
       "fact": "Son nom est un jeu de mots sur le mojito. Son logo montre d'ailleurs un verre de cocktail."
     },
     {
@@ -74,8 +75,38 @@
     {
       "answer": "DOUBLURE",
       "clue": "Objet qui remplace une vraie dépendance pendant un test.",
-      "alt": ["Mock, stub, spy et fake en sont toutes."],
+      "alt": ["Le terme générique pour toutes les fausses dépendances d'un test."],
       "fact": "Le terme vient du cinéma : la doublure (stunt double) remplace l'acteur pour les scènes dangereuses."
+    },
+    {
+      "answer": "FAKE",
+      "clue": "Fausse dépendance avec une vraie implémentation simplifiée, comme une base en mémoire.",
+      "alt": ["Un `HashMap` qui joue le rôle du dépôt pendant les tests."],
+      "fact": "Une base H2 en mémoire à la place de PostgreSQL en est un exemple classique : rapide, mais son SQL n'est pas toujours identique."
+    },
+    {
+      "answer": "DUMMY",
+      "clue": "Fausse dépendance passée seulement pour remplir un argument, jamais utilisée.",
+      "alt": ["Un objet donné au constructeur pour que le code compile, que le test n'appelle jamais."],
+      "fact": "Gerard Meszaros a nommé cinq doublures en 2007 : dummy, stub, spy, mock et fake."
+    },
+    {
+      "answer": "VERIFY",
+      "clue": "Méthode qui contrôle, après le test, qu'une fausse dépendance a bien été appelée.",
+      "alt": ["`___(depot).save(client);`"],
+      "fact": "Avec never(), elle vérifie au contraire qu'un appel n'a jamais eu lieu : utile pour « ne pas envoyer d'email »."
+    },
+    {
+      "answer": "WHEN",
+      "clue": "`___(…).thenReturn(…)` : programmer la réponse d'une fausse dépendance.",
+      "alt": ["Elle ouvre la phrase « quand on t'appelle ainsi, renvoie ceci »."],
+      "fact": "Pour une méthode void, la syntaxe s'inverse : doThrow(…).when(objet).methode()."
+    },
+    {
+      "answer": "CAPTOR",
+      "clue": "Objet qui attrape l'argument reçu par une fausse dépendance, pour l'examiner.",
+      "alt": ["Il récupère l'objet passé à `save()` pour en contrôler les champs."],
+      "fact": "Avec l'extension JUnit 5 de Mockito, l'annotation @Captor le crée sans écrire forClass."
     }
   ]
 }

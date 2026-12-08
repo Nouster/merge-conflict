@@ -3,105 +3,74 @@
   "theme": "sql",
   "level": 3,
   "title": "Fiabilité et sécurité",
+  "dense": true,
   "width": 13,
-  "height": 14,
+  "height": 17,
   "mystery": {
-    "answer": "INTEGRITE",
-    "clue": "Les données restent justes et cohérentes, quoi qu'il arrive.",
-    "fact": "Contraintes, clés étrangères et transactions servent toutes ce même objectif.",
+    "answer": "NORMALISATION",
+    "clue": "1NF, 2NF, 3NF : découper les tables pour qu'une information ne soit stockée qu'une fois.",
+    "fact": "On « dénormalise » parfois volontairement pour accélérer les lectures, en acceptant des doublons.",
     "cells": [
       [
-        11,
-        4
-      ],
-      [
-        2,
-        12
-      ],
-      [
-        9,
+        10,
         9
       ],
       [
-        2,
-        1
+        1,
+        0
       ],
       [
-        11,
-        10
+        1,
+        11
       ],
       [
-        6,
-        2
-      ],
-      [
-        7,
+        8,
         12
       ],
       [
-        9,
-        2
+        5,
+        6
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        16,
+        10
+      ],
+      [
+        5,
+        0
       ],
       [
         12,
+        12
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        1,
         6
+      ],
+      [
+        3,
+        9
       ]
     ]
   },
   "words": [
     {
-      "number": 4,
-      "dir": "across",
-      "row": 2,
-      "col": 0,
-      "answer": "VERROU",
-      "clue": "`SELECT … FOR UPDATE` en pose un sur les lignes lues.",
-      "alt": [
-        "Empêche deux transactions de modifier la même ligne en même temps."
-      ],
-      "fact": "Deux transactions qui s'attendent mutuellement forment un interblocage (deadlock) ; la base en annule une."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 6,
-      "col": 2,
-      "answer": "ROLLBACK",
-      "clue": "`___;` : annuler toute la transaction en cours.",
-      "alt": [
-        "Le contraire de COMMIT."
-      ],
-      "fact": "Un SAVEPOINT permet d'annuler seulement une partie de la transaction."
-    },
-    {
-      "number": 8,
-      "dir": "across",
-      "row": 9,
-      "col": 2,
-      "answer": "TRANSACTION",
-      "clue": "`BEGIN; … COMMIT;` : tout ou rien.",
-      "alt": [
-        "Débiter un compte et créditer l'autre doit se faire dans la même ___."
-      ],
-      "fact": "Un virement bancaire est l'exemple classique : débiter un compte sans créditer l'autre serait catastrophique."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 12,
-      "col": 2,
-      "answer": "PROCEDURE",
-      "clue": "`CALL calculer_primes(2026);` : appel d'une ___ stockée.",
-      "alt": [
-        "Bloc de code SQL enregistré dans la base et appelé par son nom."
-      ],
-      "fact": "Le code s'exécute dans la base, au plus près des données, sans aller-retour réseau."
-    },
-    {
       "number": 1,
-      "dir": "down",
+      "dir": "across",
       "row": 0,
-      "col": 2,
+      "col": 0,
       "answer": "CURSEUR",
       "clue": "`ResultSet rs = st.executeQuery(…); while (rs.next())` : on avance ligne par ligne.",
       "alt": [
@@ -110,22 +79,106 @@
       "fact": "Côté base, un curseur parcourt un résultat ligne par ligne au lieu de tout charger en mémoire."
     },
     {
-      "number": 2,
-      "dir": "down",
+      "number": 6,
+      "dir": "across",
       "row": 1,
-      "col": 4,
-      "answer": "NORMALISATION",
-      "clue": "1NF, 2NF, 3NF : supprimer les redondances.",
+      "col": 6,
+      "answer": "OVER",
+      "clue": "`ROW_NUMBER() ___ (PARTITION BY client ORDER BY date)` : fonction de fenêtre.",
       "alt": [
-        "Découper les tables pour qu'une information ne soit stockée qu'une fois."
+        "Le mot qui transforme un agrégat en fonction de fenêtre, sans regrouper les lignes."
       ],
-      "fact": "On « dénormalise » parfois volontairement pour accélérer les lectures, en acceptant des doublons."
+      "fact": "Contrairement à GROUP BY, une fonction de fenêtre garde chaque ligne : on obtient par exemple un cumul ligne par ligne."
     },
     {
-      "number": 3,
-      "dir": "down",
-      "row": 1,
-      "col": 12,
+      "number": 7,
+      "dir": "across",
+      "row": 2,
+      "col": 9,
+      "answer": "ACID",
+      "clue": "Le sigle des quatre garanties d'une transaction fiable.",
+      "alt": [
+        "Atomicité, cohérence, isolation, durabilité."
+      ],
+      "fact": "Le sigle a été proposé en 1983 par Theo Härder et Andreas Reuter."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "EXPLAIN",
+      "clue": "`___ SELECT * FROM commande WHERE client_id = 7;` : le plan d'exécution.",
+      "alt": [
+        "Elle montre si la base lit toute la table ou passe par un index."
+      ],
+      "fact": "Avec ANALYZE en plus, PostgreSQL exécute vraiment la requête et affiche les temps réels."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 5,
+      "col": 5,
+      "answer": "CASCADE",
+      "clue": "`REFERENCES client(id) ON DELETE ___` : effacer un client efface ses commandes.",
+      "alt": [
+        "Option d'une clé étrangère qui propage la suppression aux lignes liées."
+      ],
+      "fact": "Pratique mais dangereux : un seul DELETE peut effacer des milliers de lignes dans d'autres tables."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "WITH",
+      "clue": "`___ ventes AS (SELECT …) SELECT * FROM ventes;` : une sous-requête nommée.",
+      "alt": [
+        "Common Table Expression : la requête temporaire nommée en tête."
+      ],
+      "fact": "Avec RECURSIVE, elle parcourt un arbre, comme une hiérarchie d'employés, en une seule requête."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "VERROU",
+      "clue": "`SELECT … FOR UPDATE` en pose un sur les lignes lues.",
+      "alt": [
+        "Empêche deux transactions de modifier la même ligne en même temps."
+      ],
+      "fact": "Deux transactions qui s'attendent mutuellement forment un interblocage (deadlock) ; la base en annule une."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 11,
+      "col": 1,
+      "answer": "DEADLOCK",
+      "clue": "Deux transactions s'attendent l'une l'autre : `ERROR: ___ detected`.",
+      "alt": [
+        "A verrouille la ligne 1 puis veut la 2, B fait l'inverse : interblocage."
+      ],
+      "fact": "La base en annule une pour débloquer l'autre ; verrouiller toujours les lignes dans le même ordre l'évite."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 13,
+      "col": 6,
+      "answer": "JDBC",
+      "clue": "`DriverManager.getConnection(url, user, mdp)` : l'API Java d'accès aux bases.",
+      "alt": [
+        "L'API standard qui relie un programme Java à une base SQL."
+      ],
+      "fact": "L'API existe depuis Java 1.1, en 1997. Chaque base fournit son pilote."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 16,
+      "col": 4,
       "answer": "INJECTION",
       "clue": "`\"… WHERE nom = '\" + saisie + \"'\"` : la faille classique.",
       "alt": [
@@ -134,22 +187,58 @@
       "fact": "Elle figure depuis des années dans le classement OWASP des risques de sécurité web les plus critiques."
     },
     {
-      "number": 5,
+      "number": 1,
       "dir": "down",
-      "row": 4,
-      "col": 6,
-      "answer": "JDBC",
-      "clue": "`DriverManager.getConnection(url, utilisateur, motDePasse)` : l'API Java d'accès aux bases.",
+      "row": 0,
+      "col": 0,
+      "answer": "COALESCE",
+      "clue": "`___(telephone, email, 'inconnu')` : la première valeur non NULL.",
       "alt": [
-        "L'API standard qui relie un programme Java à une base SQL."
+        "Remplacer un NULL par une valeur par défaut, en une fonction."
       ],
-      "fact": "L'API existe depuis Java 1.1, en 1997. Chaque base fournit son pilote."
+      "fact": "Elle accepte autant d'arguments qu'on veut, là où IFNULL de MySQL n'en prend que deux."
     },
     {
-      "number": 7,
+      "number": 2,
       "dir": "down",
-      "row": 7,
-      "col": 10,
+      "row": 0,
+      "col": 3,
+      "answer": "SAVEPOINT",
+      "clue": "`___ avant_remise;` : un point où revenir sans tout annuler.",
+      "alt": [
+        "Un point de retour au milieu d'une transaction."
+      ],
+      "fact": "Il permet de rattraper une erreur sans perdre tout le travail déjà fait dans la transaction."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "ROLLBACK",
+      "clue": "`___;` : annuler toute la transaction en cours.",
+      "alt": [
+        "Le contraire de COMMIT."
+      ],
+      "fact": "Un SAVEPOINT permet d'annuler seulement une partie de la transaction."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "TRANSACTION",
+      "clue": "`BEGIN; … COMMIT;` : tout ou rien.",
+      "alt": [
+        "Débiter un compte et créditer l'autre doit se faire dans la même ___."
+      ],
+      "fact": "Un virement bancaire est l'exemple classique : débiter un compte sans créditer l'autre serait catastrophique."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 0,
+      "col": 11,
       "answer": "TRIGGER",
       "clue": "`CREATE ___ maj_stock AFTER INSERT ON commande …`",
       "alt": [
@@ -158,16 +247,40 @@
       "fact": "En français, on parle de déclencheur : du code lancé automatiquement par la base."
     },
     {
-      "number": 9,
+      "number": 11,
       "dir": "down",
-      "row": 9,
-      "col": 7,
-      "answer": "ACID",
-      "clue": "Le sigle des quatre garanties d'une transaction fiable.",
+      "row": 8,
+      "col": 2,
+      "answer": "INTEGRITE",
+      "clue": "`ON DELETE RESTRICT` refuse d'effacer un client qui a des commandes : ___ référentielle.",
       "alt": [
-        "Atomicité, cohérence, isolation, durabilité."
+        "Les données restent justes et cohérentes, quoi qu'il arrive."
       ],
-      "fact": "Le sigle a été proposé en 1983 par Theo Härder et Andreas Reuter."
+      "fact": "Contraintes, clés étrangères et transactions servent toutes ce même objectif."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 8,
+      "col": 7,
+      "answer": "PROCEDURE",
+      "clue": "`CALL calculer_primes(2026);` : appel d'une ___ stockée.",
+      "alt": [
+        "Bloc de code SQL enregistré dans la base et appelé par son nom."
+      ],
+      "fact": "Le code s'exécute dans la base, au plus près des données, sans aller-retour réseau."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 8,
+      "col": 12,
+      "answer": "MIGRATION",
+      "clue": "`V2__ajout_email.sql` appliqué par Flyway : une ___ de schéma.",
+      "alt": [
+        "Script versionné qui fait évoluer le schéma de la base, appliqué une seule fois."
+      ],
+      "fact": "On ne modifie jamais une migration déjà passée en production : on en écrit une nouvelle."
     }
   ]
 }

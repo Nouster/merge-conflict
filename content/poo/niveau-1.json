@@ -2,7 +2,8 @@
   "theme": "poo",
   "level": 1,
   "title": "Les fondations",
-  "seed": 11,
+  "seed": 1,
+  "dense": true,
   "mystery": {
     "answer": "ABSTRACTION",
     "clue": "Ne garder d'un objet que ce qui compte pour le programme.",
@@ -18,6 +19,10 @@
     { "answer": "CONSTRUCTEUR", "clue": "Méthode appelée automatiquement à la création d'un objet.", "alt": ["En Java, il porte le nom de la classe et n'a pas de type de retour."], "fact": "En PHP, il s'appelle __construct ; en Python, __init__ ; en Java, il porte le nom de la classe." },
     { "answer": "INTERFACE", "confusion": {"with": "ABSTRAITE", "hint": "Un contrat pur : une liste de méthodes à fournir, sans état."}, "clue": "Un contrat : la liste des méthodes à fournir.", "alt": ["`class Canard implements Volant` : Volant en est une."], "fact": "Une classe Java peut implémenter plusieurs interfaces, c'est la façon de contourner l'absence d'héritage multiple." },
     { "answer": "THIS", "clue": "Mot-clé qui désigne l'objet courant en Java, PHP ou JavaScript.", "alt": ["`___.nom = nom;` dans un constructeur."], "fact": "En Python, l'objet courant s'appelle self, et c'est une simple convention de nommage." },
-    { "answer": "NEW", "clue": "Mot-clé qui crée une instance.", "alt": ["Mot-clé devant l'appel au constructeur."], "fact": "Python et Kotlin n'ont pas de new : on appelle directement la classe, comme une fonction." }
+    { "answer": "NEW", "clue": "Mot-clé qui crée une instance.", "alt": ["Mot-clé devant l'appel au constructeur."], "fact": "Python et Kotlin n'ont pas de new : on appelle directement la classe, comme une fonction." },
+    { "answer": "RETURN", "clue": "Mot-clé qui renvoie le résultat d'une méthode à l'appelant.", "alt": ["`___ prix * quantite;` : la méthode s'arrête et rend la valeur."], "fact": "Une méthode void peut aussi l'utiliser, sans valeur, pour s'arrêter plus tôt." },
+    { "answer": "PACKAGE", "clue": "Dossier logique qui range les classes Java, comme fr.boutique.panier.", "alt": ["`___ fr.boutique.panier;` : la première ligne du fichier."], "fact": "Par convention, on le nomme avec le domaine du site à l'envers : com.google, fr.boutique." },
+    { "answer": "MAIN", "clue": "Méthode par laquelle démarre un programme Java.", "alt": ["La JVM l'appelle en premier quand on lance la classe."], "fact": "Depuis Java 21 (en aperçu), un simple void main() suffit pour un premier programme." },
+    { "answer": "VOID", "clue": "Type de retour d'une méthode qui ne renvoie rien.", "alt": ["`public ___ afficher()` : elle agit, sans rien rendre."], "fact": "Le mot vient de l'anglais « vide » ; une méthode ainsi déclarée ne peut pas être utilisée dans un calcul." }
   ]
 }

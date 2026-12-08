@@ -35,13 +35,13 @@ test("l'autre mot de la paire tapé : la bulle tout de suite, avec le bouton com
 });
 
 test("un autre mot faux : rien au 1er commit, la bulle au 2e ; une seule fois par mot et par partie", async ({ page }) => {
-  const w = word(poo2, "COMPOSITION");
+  const w = word(poo2, "AGREGATION");
   await open(page, poo2);
   await commit(page, poo2, w, wrong(w, 0));
   await page.waitForTimeout(400);
   await expect(hint(page)).toHaveCount(0);
   await commit(page, poo2, w, wrong(w, 1));
-  await expect(hint(page)).toContainText("hint: Ici, la partie meurt avec le tout : c'est le tout qui la crée.");
+  await expect(hint(page)).toContainText("hint: Ici, la partie vit sans le tout : on la lui prête, elle existe déjà ailleurs.");
   // La bulle disparaît à la touche suivante, et ne revient pas
   await page.keyboard.press("A");
   await expect(hint(page)).toHaveCount(0);
