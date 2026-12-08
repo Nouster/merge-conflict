@@ -3,64 +3,65 @@
   "theme": "poo",
   "level": 2,
   "title": "Les piliers",
-  "width": 14,
-  "height": 14,
+  "dense": true,
+  "width": 13,
+  "height": 17,
   "mystery": {
     "answer": "ENCAPSULATION",
     "clue": "Cacher l'intérieur, n'exposer que ce qui est utile.",
     "fact": "L'encapsulation permet de changer l'implémentation d'une classe sans casser le code qui l'utilise.",
     "cells": [
       [
-        9,
-        12
-      ],
-      [
-        6,
-        9
-      ],
-      [
-        13,
-        2
-      ],
-      [
-        1,
-        1
-      ],
-      [
-        9,
-        0
-      ],
-      [
-        7,
-        5
-      ],
-      [
-        13,
+        11,
         8
       ],
       [
-        9,
+        3,
+        6
+      ],
+      [
+        16,
         2
       ],
       [
-        1,
-        6
+        0,
+        2
       ],
       [
-        11,
+        7,
+        0
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        14,
+        11
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        16,
         6
       ],
       [
         9,
-        9
-      ],
-      [
-        5,
-        12
-      ],
-      [
-        11,
-        9
+        2
       ]
     ]
   },
@@ -68,8 +69,8 @@
     {
       "number": 2,
       "dir": "across",
-      "row": 1,
-      "col": 1,
+      "row": 0,
+      "col": 2,
       "answer": "ABSTRAITE",
       "clue": "Classe qu'on ne peut pas instancier.",
       "alt": [
@@ -82,53 +83,81 @@
       }
     },
     {
-      "number": 3,
-      "dir": "across",
-      "row": 3,
-      "col": 1,
-      "answer": "SURCHARGE",
-      "clue": "Même nom, signatures différentes, dans la même classe.",
-      "alt": [
-        "`afficher(int)` et `afficher(String)` côte à côte."
-      ],
-      "fact": "Java et C# gèrent la surcharge. PHP et Python non : une seule méthode par nom.",
-      "confusion": {
-        "with": "REDEFINITION",
-        "hint": "Même classe, même nom, paramètres différents : rien n'est remplacé."
-      }
-    },
-    {
       "number": 5,
       "dir": "across",
-      "row": 5,
-      "col": 3,
-      "answer": "COMPOSITION",
-      "clue": "Relation « a un » : la partie disparaît avec le tout.",
+      "row": 3,
+      "col": 2,
+      "answer": "EXTENDS",
+      "clue": "Mot-clé d'héritage entre classes, à distinguer de implements.",
       "alt": [
-        "Une maison et ses pièces : si la maison est détruite, les pièces aussi."
+        "`class Chat ___ Animal` : une seule classe mère possible."
       ],
-      "fact": "« Préférer la composition à l'héritage » est un conseil célèbre du livre du Gang of Four (1994).",
-      "confusion": {
-        "with": "AGREGATION",
-        "hint": "Ici, la partie meurt avec le tout : c'est le tout qui la crée."
-      }
+      "fact": "Une interface peut aussi utiliser ce mot-clé, mais pour hériter d'autres interfaces, et de plusieurs à la fois."
     },
     {
-      "number": 6,
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 8,
+      "answer": "CAST",
+      "clue": "Conversion explicite d'un type vers un autre : `(Chat) animal`.",
+      "alt": [
+        "`(int) 3.7` en est un : il vaut 3, la partie décimale est perdue."
+      ],
+      "fact": "Mal utilisé sur un objet, il lève une ClassCastException ; instanceof permet de vérifier avant."
+    },
+    {
+      "number": 9,
       "dir": "across",
       "row": 7,
-      "col": 5,
-      "answer": "STATIQUE",
-      "clue": "Appartient à la classe, pas à ses instances.",
+      "col": 0,
+      "answer": "PRIVE",
+      "clue": "Visible seulement depuis l'intérieur de la classe.",
       "alt": [
-        "On l'appelle par le nom de la classe : `Math.max(a, b)`."
+        "`private` en français."
       ],
-      "fact": "Une méthode statique n'a pas accès à this : il n'y a pas d'objet courant."
+      "fact": "En Python, rien n'est vraiment privé : le préfixe _ est une convention entre développeurs."
     },
     {
-      "number": 7,
+      "number": 13,
       "dir": "across",
-      "row": 9,
+      "row": 12,
+      "col": 0,
+      "answer": "EQUALS",
+      "clue": "Compare le contenu de deux objets, là où == compare leurs adresses.",
+      "alt": [
+        "`a.___(b)` : vrai si les deux chaînes ont les mêmes lettres."
+      ],
+      "fact": "Piège : redéfinir cette méthode sans redéfinir hashCode casse HashMap et HashSet."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 14,
+      "col": 4,
+      "answer": "GENERIQUE",
+      "clue": "Type paramétré par un autre type, comme `List<String>`.",
+      "alt": [
+        "Le `<T>` de `class Boite<T>` en fait un type ___."
+      ],
+      "fact": "Les types de ce genre sont effacés à la compilation : à l'exécution, une List<String> est une simple List."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 16,
+      "col": 4,
+      "answer": "PROTEGE",
+      "clue": "Visible en famille : la classe et ses héritières.",
+      "alt": [
+        "Accessible à la classe et à ses classes filles, pas aux autres."
+      ],
+      "fact": "En Java, protected donne aussi accès à tout le package, ce qui surprend souvent."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
       "col": 0,
       "answer": "POLYMORPHISME",
       "clue": "Un même appel, des comportements différents.",
@@ -138,10 +167,10 @@
       "fact": "Le mot vient du grec : « plusieurs formes »."
     },
     {
-      "number": 9,
-      "dir": "across",
-      "row": 11,
-      "col": 0,
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
       "answer": "AGREGATION",
       "clue": "Relation « a un » : la partie survit au tout.",
       "alt": [
@@ -154,56 +183,92 @@
       }
     },
     {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "STATIQUE",
+      "clue": "Appartient à la classe, pas à ses instances.",
+      "alt": [
+        "On l'appelle par le nom de la classe : `Math.max(a, b)`."
+      ],
+      "fact": "Une méthode statique n'a pas accès à this : il n'y a pas d'objet courant."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "ENUM",
+      "clue": "Type qui n'accepte qu'une liste fixe de valeurs nommées.",
+      "alt": [
+        "`___ Couleur { ROUGE, VERT, BLEU }`"
+      ],
+      "fact": "En Java, c'est une vraie classe : elle peut avoir des attributs, des méthodes et un constructeur."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "SURCHARGE",
+      "clue": "Même nom, signatures différentes, dans la même classe.",
+      "alt": [
+        "`afficher(int)` et `afficher(String)` côte à côte."
+      ],
+      "fact": "Java et C# gèrent la surcharge. PHP et Python non : une seule méthode par nom.",
+      "confusion": {
+        "with": "REDEFINITION",
+        "hint": "Même classe, même nom, paramètres différents : rien n'est remplacé."
+      }
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 10,
+      "answer": "TOSTRING",
+      "clue": "Méthode qui donne la représentation texte d'un objet.",
+      "alt": [
+        "`System.out.println(panier)` l'appelle sans qu'on l'écrive."
+      ],
+      "fact": "Sans redéfinition, elle affiche quelque chose comme Panier@1b6d3586 : le nom de la classe et un code."
+    },
+    {
       "number": 10,
-      "dir": "across",
-      "row": 13,
-      "col": 1,
+      "dir": "down",
+      "row": 7,
+      "col": 12,
+      "answer": "HASHCODE",
+      "clue": "Nombre calculé à partir d'un objet, qui range les clés d'une HashMap.",
+      "alt": [
+        "Deux objets égaux doivent toujours avoir le même."
+      ],
+      "fact": "Deux objets différents peuvent avoir le même : c'est une collision, et la HashMap sait la gérer."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 5,
       "answer": "ACCESSEUR",
-      "clue": "Méthode qui lit un attribut privé.",
+      "clue": "Méthode qui donne accès en lecture à un attribut caché.",
       "alt": [
         "`getNom()` en est un."
       ],
       "fact": "En anglais : getter. Son partenaire qui modifie la valeur est le mutateur, ou setter."
     },
     {
-      "number": 1,
+      "number": 12,
       "dir": "down",
-      "row": 0,
-      "col": 9,
-      "answer": "REDEFINITION",
-      "clue": "La classe fille réécrit ce que sa mère faisait déjà.",
+      "row": 11,
+      "col": 2,
+      "answer": "PUBLIC",
+      "clue": "Visible de partout : n'importe quelle autre classe peut s'en servir.",
       "alt": [
-        "`@Override` signale ce mécanisme."
+        "`___ class Panier` : toute autre classe peut l'utiliser."
       ],
-      "fact": "En anglais : override. Java propose l'annotation @Override pour que le compilateur vérifie.",
-      "confusion": {
-        "with": "SURCHARGE",
-        "hint": "Une classe fille, même signature : la méthode du parent est remplacée."
-      }
-    },
-    {
-      "number": 4,
-      "dir": "down",
-      "row": 3,
-      "col": 12,
-      "answer": "PROTEGE",
-      "clue": "Visible en famille : la classe et ses héritières.",
-      "alt": [
-        "Ni public ni privé : accessible aussi aux classes filles."
-      ],
-      "fact": "En Java, protected donne aussi accès à tout le package, ce qui surprend souvent."
-    },
-    {
-      "number": 8,
-      "dir": "down",
-      "row": 9,
-      "col": 7,
-      "answer": "PRIVE",
-      "clue": "Visible seulement depuis l'intérieur de la classe.",
-      "alt": [
-        "`private` en français."
-      ],
-      "fact": "En Python, rien n'est vraiment privé : le préfixe _ est une convention entre développeurs."
+      "fact": "En Java, une classe de ce genre doit se trouver dans un fichier qui porte exactement son nom."
     }
   ]
 }

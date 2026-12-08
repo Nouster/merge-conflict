@@ -2,23 +2,31 @@
   "theme": "poo",
   "level": 3,
   "title": "Code review",
-  "seed": 33,
+  "seed": 9,
+  "dense": true,
   "mystery": {
-    "answer": "DEMETER",
-    "clue": "Sa loi : ne parle qu'à tes amis immédiats.",
-    "fact": "La loi de Déméter déconseille les chaînes comme a.getB().getC().faire() : chaque objet ne devrait parler qu'à ses voisins directs."
+    "answer": "COMPOSITION",
+    "clue": "`private Moteur moteur = new Moteur();` : la partie naît et meurt avec le tout.",
+    "fact": "« Préférer la composition à l'héritage » est un conseil célèbre du livre du Gang of Four (1994)."
   },
   "words": [
     { "answer": "SINGLETON", "clue": "`private Config() {}` et `static Config get() { return INSTANCE; }`", "alt": ["Deux appels à `Config.get()` renvoient le même objet : `a == b` est toujours vrai."], "fact": "Le singleton est souvent critiqué : il cache une variable globale et complique les tests." },
     { "answer": "LISKOV", "clue": "`Carre extends Rectangle`, et `setLargeur()` casse le calcul d'aire : principe de ___.", "alt": ["Son principe : une sous-classe doit pouvoir remplacer sa classe mère sans surprise."], "fact": "Barbara Liskov a formulé ce principe en 1987. Elle a reçu le prix Turing en 2008." },
     { "answer": "COUPLAGE", "clue": "`new MySqlDepot()` en dur dans `Commande` : changer de base la casse. ___ fort.", "alt": ["Degré de dépendance entre deux classes : fort, il rend chaque changement coûteux."], "fact": "Un couplage fort se repère vite : modifier une classe oblige à en modifier plusieurs autres." },
     { "answer": "COHESION", "clue": "On la veut forte à l'intérieur d'une classe.", "alt": ["Une classe qui ne fait qu'une chose, et la fait bien, en a beaucoup."], "fact": "Une classe cohésive fait une seule chose. C'est le S de SOLID : responsabilité unique." },
-    { "answer": "IMMUABLE", "clue": "`private final int montant;`, aucun setter : une fois créé, l'objet est ___.", "alt": ["Un objet qu'on ne peut plus modifier après sa construction, comme une String."], "fact": "En Java, String est immuable : `s.toUpperCase()` renvoie une nouvelle chaîne au lieu de modifier s." },
+    { "answer": "IMMUABLE", "clue": "Aucun setter, champs figés dès le constructeur : une fois créé, l'objet est ___.", "alt": ["Un objet qu'on ne peut plus modifier après sa construction, comme une String."], "fact": "En Java, String est immuable : `s.toUpperCase()` renvoie une nouvelle chaîne au lieu de modifier s." },
     { "answer": "DELEGATION", "clue": "`demarrer() { return moteur.demarrer(); }`", "alt": ["Plutôt que d'en hériter, on transmet l'appel à un objet qu'on contient."], "fact": "Kotlin a un mot-clé dédié : by, qui délègue toute une interface à un autre objet." },
     { "answer": "SUPER", "clue": "`___.render()` : on appelle la version du parent.", "alt": ["`___(nom);` en première ligne d'un constructeur de classe fille."], "fact": "En PHP, l'équivalent s'écrit parent::render()." },
     { "answer": "FINAL", "clue": "`___ class Money {}` : personne n'en héritera.", "alt": ["`String` est déclarée ainsi : impossible d'en hériter."], "fact": "En Kotlin, toutes les classes sont finales par défaut : il faut écrire open pour autoriser l'héritage." },
     { "answer": "FABRIQUE", "clue": "`static Forme de(String t) { return t.equals(\"rond\") ? new Cercle() : new Carre(); }`", "alt": ["`List.of(1, 2, 3)` : méthode statique de ___ plutôt qu'un constructeur."], "fact": "En anglais : Factory. Elle centralise la création d'objets pour éviter les new dispersés partout." },
-    { "answer": "OBSERVATEUR", "clue": "`for (Abonne a : abonnes) a.prevenir(this);`", "alt": ["`bouton.addActionListener(e -> …);`"], "fact": "Ce patron est partout : événements du DOM, EventDispatcher de Symfony, RxJS…" },
-    { "answer": "MIXIN", "clue": "`interface Journalisable { default void log(String m) {…} }` : greffable à toute classe.", "alt": ["Comportement réutilisable qu'on ajoute à une classe sans en être le parent (trait en PHP)."], "fact": "PHP appelle ça un trait, Ruby un module : le principe est le même." }
+    { "answer": "MIXIN", "clue": "`interface Journalisable { … }` : un comportement greffable à toute classe, sans hériter.", "alt": ["Comportement réutilisable qu'on ajoute à une classe sans en être le parent (trait en PHP)."], "fact": "PHP appelle ça un trait, Ruby un module : le principe est le même." },
+    { "answer": "DEMETER", "clue": "`client.getAdresse().getVille().getNom()` : cette chaîne viole la loi de ___.", "alt": ["Sa loi : ne parle qu'à tes amis immédiats."], "fact": "La loi de Déméter déconseille les chaînes comme a.getB().getC().faire() : chaque objet ne devrait parler qu'à ses voisins directs." },
+    { "answer": "REDEFINITION", "confusion": {"with": "SURCHARGE", "hint": "Une classe fille, même signature : la méthode du parent est remplacée."}, "clue": "`@Override public String toString()` : la fille remplace la méthode de la mère.", "alt": ["`Chat.crier()` remplace `Animal.crier()`, avec la même signature."], "fact": "En anglais : override. Java propose l'annotation @Override pour que le compilateur vérifie." },
+    { "answer": "RECORD", "clue": "`___ Point(int x, int y) {}` : constructeur, equals et toString générés.", "alt": ["Une classe de données en une ligne, aux champs non modifiables, depuis Java 16."], "fact": "Ses champs sont final : pour « modifier » un point, on en crée un nouveau." },
+    { "answer": "SEALED", "clue": "`___ interface Forme permits Cercle, Carre {}` : la liste des sous-types est fermée.", "alt": ["Seules les classes nommées après permits ont le droit d'en hériter."], "fact": "Avec un switch sur ces types, le compilateur vérifie qu'aucun cas n'est oublié." },
+    { "answer": "LAMBDA", "clue": "`liste.forEach(x -> System.out.println(x));` : la fonction anonyme passée.", "alt": ["`(a, b) -> a + b` en est une."], "fact": "Elle ne peut utiliser que des variables locales effectivement final : la modifier ensuite ne compile pas." },
+    { "answer": "DEFAULT", "clue": "`interface Volant { ___ void atterrir() {…} }` : une méthode avec du code.", "alt": ["Le mot-clé qui permet d'ajouter une méthode à une interface sans casser ses implémentations."], "fact": "Il a été ajouté en Java 8 pour faire évoluer les interfaces des collections, comme forEach sur Iterable." },
+    { "answer": "VAR", "clue": "`___ panier = new ArrayList<Article>();` : le compilateur devine le type.", "alt": ["Inférence de type des variables locales, depuis Java 10."], "fact": "Le typage reste statique : la variable garde pour toujours le type déduit à sa création." },
+    { "answer": "STREAM", "clue": "`commandes.___().filter(c -> c.payee()).count()`", "alt": ["Chaîne de filter, map et collect sur une collection."], "fact": "Il est paresseux : rien n'est calculé tant qu'une opération terminale comme count ou collect n'est pas appelée." }
   ]
 }
