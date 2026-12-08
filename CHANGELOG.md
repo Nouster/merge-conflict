@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Denser Git grids: 14, 16 and 18 words per level instead of 10, with 18 new notions and their cards (INIT, .gitignore, SWITCH, UPSTREAM, RESTORE, trunk-based vs Git flow, FIXUP, WORKTREE, Git LFS, RERERE…); MERGE becomes a regular word with its own mix-up hint, and level 2's final merge is now DISTRIBUE. Notions you unlocked stay unlocked, and a grade you earned stays earned even when a grid gains new notions
 - feat: Six more common mix-ups get their hint and comparison card: MERGE and REBASE, INDEX and KEY, WHERE and HAVING, IMAGE and CONTAINER, DECORATOR and PROXY, BUILD and RELEASE
 - feat: Common mix-ups: when you stumble on a word that is often confused with another (STUB and MOCK, RESET and REVERT, COMPOSITION and AGGREGATION…), a short hint points at the difference, and a git diff card compares the two notions side by side; the notion card gets the same "Ne pas confondre" section
 - feat: Hotfix tension: an incident soundtrack replaces the lo-fi, speeding up and opening up as the clock runs down, with an alarm at 30 s and a heartbeat under 10 s; two red beacons turn in the top corners on the beat, calm down for a second when you fix a bug and turn green when the patch ships

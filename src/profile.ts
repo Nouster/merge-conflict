@@ -9,7 +9,7 @@ import { fichesOf } from "./fiche";
 import { isNotionUnlocked, resetNotions } from "./notions";
 import { loadProgress, resetProgress } from "./storage";
 import { checksLabel } from "./checks";
-import { careerCard, rankPill } from "./grades";
+import { careerCard, rankPill, resetGrade } from "./grades";
 import { askNotificationPermission, resetHotfix } from "./hotfix";
 import { resetWordHistory } from "./wordhistory";
 
@@ -363,6 +363,7 @@ function resetRow() {
     }
     resetProgress();
     resetNotions();
+    resetGrade();
     resetHotfix();
     resetWordHistory();
     armed = false;

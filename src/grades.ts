@@ -79,6 +79,9 @@ export function gradeState(): GradeState {
   progress.forEach((p, i) => {
     if (p.total > 0 && p.done >= p.total) index = i;
   });
+  // #189 Un grade obtenu reste acquis : quand une grille gagne des notions (densification), le joueur ne redescend pas.
+  // Seul git reset --hard (resetGrade) le remet à zéro.
+  index = Math.max(index, seen() ?? -1);
   return { index, unlocked, total, progress };
 }
 
@@ -107,6 +110,11 @@ function setSeen(i: number) {
   }
 }
 
+/** git reset --hard : le grade repart de zéro avec la progression. */
+export function resetGrade() {
+  setSeen(-1);
+}
+
 /** Première visite avec cette fonction : le grade déjà atteint compte comme vu (pas de promotion rejouée). */
 export function ensureGradeSeen() {
   if (seen() === null) setSeen(gradeState().index);
@@ -119,10 +127,7 @@ export function ensureGradeSeen() {
 export function checkPromotion(): Grade | null {
   const s = gradeState();
   const before = seen() ?? s.index;
-  if (s.index <= before) {
-    if (s.index < before) setSeen(s.index); // progression effacée : on repart de là
-    return null;
-  }
+  if (s.index <= before) return null;
   setSeen(s.index);
   showPromotion(before >= 0 ? GRADES[before] : null, GRADES[s.index], reasonFor(s.index, s));
   return GRADES[s.index];
