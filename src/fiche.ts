@@ -4,6 +4,7 @@ import { h } from "./dom";
 import { isNotionUnlocked, markNotionRead } from "./notions";
 import { diffBlock, pairsOf } from "./confusion";
 import { bankEl, defiParts, type DefiContext } from "./defis";
+import { pasAPasEl } from "./pasapas";
 
 let current: { overlay: HTMLElement; opener: Element | null; close: () => void } | null = null;
 
@@ -35,7 +36,7 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; d
       h("p", { class: "fiche-kicker" }, h("span", { class: "tag" }, "fiche"), ` niveau ${f.niveau} · `, h("code", {}, f.mot), df?.badge ? " " : null, df?.badge ?? null),
       h("h2", { id: "fiche-titre" }, f.titre),
       df?.question ?? null,
-      ...f.sections.map((s) => h("section", { class: "fiche-sec" }, h("h3", {}, s.titre), h("div", { html: s.html }))),
+      ...f.sections.map((s) => h("section", { class: "fiche-sec" }, h("h3", {}, s.titre), h("div", { html: s.html }), f.pasAPas && (s.titre === "En pratique" || s.titre === "En Java") ? pasAPasEl(f.pasAPas) : null)),
       // #206 Ne pas confondre : le même git diff que dans la partie
       ...pairsOf(f.mot).map((p) => h("section", { class: "fiche-sec fiche-cmp" }, h("h3", {}, "Ne pas confondre"), diffBlock(f.mot, p.words.find((x) => x !== f.mot)!, "cette notion"))),
       f.voirAussi.length

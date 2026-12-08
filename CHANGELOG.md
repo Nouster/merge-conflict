@@ -7,6 +7,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Next release
 
 - fix: Notion cards no longer show stray ** around commands in bold, such as git merge at the start of a definition
+- feat: Step by step in notion cards: on revert, reset, commit, branch, merge, rebase, cherry-pick and amend, a folded « voir pas à pas » button under « En pratique » shows the git graph change in 3 steps you move through yourself, and revert and reset let you compare revert with reset --hard
+- feat: New notion card for Git itself: what a version control system is, and why Git is not GitHub
 - feat: True or false in notion cards: each card now asks one quick true-or-false question whose answer is in the card; a wrong answer costs nothing and the card comes back at your next grid end, and every 5 cards you get right earns a ◆ debug token for your next grid. The end screen offers the cards of the grid to test, and the Notions page can filter cards to test or already tested
 - fix: The UPSTREAM and REMOTE notion cards now agree: upstream is both the branch you track and, in a fork, the name of the original repository
 - fix: On phones, the music now starts on your first tap every time, including after a call or after coming back to the app
