@@ -82,7 +82,7 @@
       "answer": "MOCKITO",
       "clue": "La bibliothèque de doublures la plus utilisée en Java.",
       "alt": [
-        "La bibliothèque qu'on ajoute à JUnit pour créer des doublures en une ligne."
+        "La bibliothèque qu'on ajoute à JUnit pour créer de fausses dépendances en une ligne."
       ],
       "fact": "Son nom est un jeu de mots sur le mojito. Son logo montre d'ailleurs un verre de cocktail."
     },
@@ -116,7 +116,7 @@
       "row": 16,
       "col": 3,
       "answer": "DUMMY",
-      "clue": "Doublure passée seulement pour remplir un paramètre, jamais utilisée.",
+      "clue": "Fausse dépendance passée seulement pour remplir un argument, jamais utilisée.",
       "alt": [
         "Un objet donné au constructeur pour que le code compile, que le test n'appelle jamais."
       ],
@@ -128,7 +128,7 @@
       "row": 0,
       "col": 4,
       "answer": "FAKE",
-      "clue": "Doublure avec une vraie implémentation simplifiée, comme une base en mémoire.",
+      "clue": "Fausse dépendance avec une vraie implémentation simplifiée, comme une base en mémoire.",
       "alt": [
         "Un `HashMap` qui joue le rôle du dépôt pendant les tests."
       ],
@@ -184,9 +184,9 @@
       "row": 1,
       "col": 9,
       "answer": "WHEN",
-      "clue": "Méthode Mockito qui programme la réponse d'une doublure.",
+      "clue": "`___(…).thenReturn(…)` : programmer la réponse d'une fausse dépendance.",
       "alt": [
-        "`___(depot.findById(1)).thenReturn(client);`"
+        "Elle ouvre la phrase « quand on t'appelle ainsi, renvoie ceci »."
       ],
       "fact": "Pour une méthode void, la syntaxe s'inverse : doThrow(…).when(objet).methode()."
     },
@@ -196,7 +196,7 @@
       "row": 5,
       "col": 1,
       "answer": "SPY",
-      "clue": "Doublure qui enveloppe un vrai objet pour observer ses appels.",
+      "clue": "Fausse dépendance qui enveloppe un vrai objet pour observer ses appels.",
       "alt": [
         "Avec Mockito, `___(new ArrayList<>())` : un vrai objet qu'on observe."
       ],
@@ -208,7 +208,7 @@
       "row": 5,
       "col": 4,
       "answer": "CAPTOR",
-      "clue": "Mockito : objet qui attrape l'argument reçu par une doublure, pour l'examiner.",
+      "clue": "Objet qui attrape l'argument reçu par une fausse dépendance, pour l'examiner.",
       "alt": [
         "Il récupère l'objet passé à `save()` pour en contrôler les champs."
       ],
@@ -244,7 +244,7 @@
       "row": 11,
       "col": 7,
       "answer": "VERIFY",
-      "clue": "Méthode Mockito qui contrôle qu'une doublure a bien été appelée.",
+      "clue": "Méthode qui contrôle, après le test, qu'une fausse dépendance a bien été appelée.",
       "alt": [
         "`___(depot).save(client);`"
       ],

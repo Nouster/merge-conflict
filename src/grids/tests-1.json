@@ -194,7 +194,7 @@
       "answer": "BEFOREEACH",
       "clue": "`@___` : méthode lancée avant chaque test pour préparer les données.",
       "alt": [
-        "L'annotation JUnit 5 qui remplace le `@Before` de JUnit 4."
+        "Elle remplace le `@Before` de la version 4 du framework."
       ],
       "fact": "Son pendant @AfterEach nettoie après chaque test ; @BeforeAll ne s'exécute qu'une fois pour toute la classe."
     },
