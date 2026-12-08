@@ -78,3 +78,13 @@ test("#182 densityErrors : colonnes, remplissage et nombre de mots du niveau", (
   assert.ok(e.some((x) => /2 mots, 14 attendus au niveau 1/.test(x)));
   assert.deepEqual(densityErrors({ level: 9, width: 3, height: 3, words }), []); // 5 cases sur 9, niveau sans cible
 });
+
+test("#232 longueur : un seul mot de plus de 10 lettres par grille, 13 au plus", () => {
+  const w = (answer, row) => ({ number: row + 1, dir: "across", row, col: 0, answer, clue: "c", fact: "f" });
+  const base = { width: 15, height: 9, mystery: { answer: "AB", clue: "c", fact: "f", cells: [[0, 0], [0, 1]] } };
+  const errs = (words, mystery = "AB") => validateGrid({ ...base, words, mystery: { ...base.mystery, answer: mystery } }).filter((e) => /lettres/.test(e));
+  assert.deepEqual(errs([w("ABSTRACTION", 0), w("ABC", 2), w("ABCD", 4)]), []);
+  assert.match(errs([w("ABSTRACTION", 0), w("COMPOSITION", 2), w("ABCD", 4)]).join(), /un seul mot de plus de 10 lettres/);
+  assert.match(errs([w("ABCDEFGHIJKLMN", 0), w("ABC", 2), w("ABCD", 4)]).join(), /13 lettres au plus/);
+  assert.match(errs([w("ABC", 0), w("ABCD", 2), w("ABCDE", 4)], "ABCDEFGHIJKLMN").join(), /ABCDEFGHIJKLMN : 13 lettres au plus/);
+});
