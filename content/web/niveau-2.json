@@ -1,0 +1,114 @@
+{
+  "theme": "web",
+  "level": 2,
+  "title": "API REST",
+  "seed": 16,
+  "dense": true,
+  "mystery": {
+    "answer": "STATELESS",
+    "clue": "Principe REST : le serveur ne garde rien entre deux appels, chacun se suffit.",
+    "fact": "C'est ce qui permet d'ajouter des serveurs derrière un répartiteur de charge : n'importe lequel peut répondre."
+  },
+  "words": [
+    {
+      "answer": "REST",
+      "clue": "Style d'API : l'URL désigne une chose, la méthode HTTP dit quoi en faire.",
+      "alt": ["`GET /livres/42` plutôt que `POST /getLivre?id=42` : c'est le style ___."],
+      "fact": "Roy Fielding l'a décrit en 2000 dans sa thèse ; il était aussi l'un des auteurs de la norme HTTP/1.1."
+    },
+    {
+      "answer": "RESSOURCE",
+      "clue": "Ce que nomme une URL dans une API REST : un livre, une commande, un client…",
+      "alt": ["Dans `/clients/7`, le client numéro 7 en est une."],
+      "fact": "On la nomme avec un nom au pluriel, jamais un verbe : /commandes, pas /creerCommande."
+    },
+    {
+      "answer": "ENDPOINT",
+      "clue": "Couple méthode + URL qu'une API accepte, comme `DELETE /paniers/{id}`.",
+      "alt": ["La documentation d'une API les liste un par un, méthode et chemin."],
+      "fact": "Même URL, autre méthode : GET /livres et POST /livres sont deux points d'entrée différents."
+    },
+    {
+      "answer": "CRUD",
+      "clue": "Les quatre opérations de base sur des données : créer, lire, modifier, supprimer.",
+      "alt": ["Create, Read, Update, Delete : l'acronyme."],
+      "fact": "L'acronyme vient des bases de données des années 1980, bien avant les API web."
+    },
+    {
+      "answer": "PUT",
+      "confusion": {"with": "PATCH", "hint": "Ici, on remplace la ressource entière : un champ absent est effacé."},
+      "clue": "Remplacer une ressource entière par la version envoyée, même les champs absents.",
+      "alt": ["`___ /profils/7` avec le profil complet : un champ oublié est effacé."],
+      "fact": "Envoyée deux fois, elle donne le même résultat : un client peut la réessayer sans crainte."
+    },
+    {
+      "answer": "PATCH",
+      "confusion": {"with": "PUT", "hint": "Ici, on ne change que les champs envoyés."},
+      "clue": "Modifier seulement les champs envoyés d'une ressource, sans tout renvoyer.",
+      "alt": ["`___ /profils/7` avec `{\"ville\": \"Lyon\"}` : seule la ville change."],
+      "fact": "Cette méthode n'est arrivée qu'en 2010 (RFC 5789) : avant, on détournait PUT ou POST."
+    },
+    {
+      "answer": "DELETE",
+      "clue": "Méthode HTTP qui supprime une ressource ; la rejouer ne change plus rien.",
+      "alt": ["`___ /commandes/42`, puis la réponse `204 No Content`."],
+      "fact": "Une seconde suppression peut renvoyer 404 : le code change, mais l'état du serveur reste le même."
+    },
+    {
+      "answer": "IDEMPOTENT",
+      "clue": "Se dit d'un appel qui, répété, laisse le serveur dans le même état qu'une fois.",
+      "alt": ["GET, PUT et DELETE le sont ; POST ne l'est pas."],
+      "fact": "En maths, une opération l'est si f(f(x)) = f(x) : la valeur absolue, par exemple."
+    },
+    {
+      "answer": "QUERY",
+      "clue": "Partie d'URL après le « ? » qui filtre ou trie une liste : `?ville=Lyon`.",
+      "alt": ["`/livres?auteur=Hugo` : ce qui suit le point d'interrogation, la ___ string."],
+      "fact": "Les paires y sont séparées par & ; un espace s'y écrit %20 ou +."
+    },
+    {
+      "answer": "PAGINATION",
+      "clue": "Découper une longue liste en morceaux, par exemple 20 éléments à la fois.",
+      "alt": ["`?page=3&taille=20` : on demande le troisième morceau de la liste."],
+      "fact": "Avec des numéros de page, un ajout pendant la lecture décale tout : un curseur évite les doublons."
+    },
+    {
+      "answer": "COOKIE",
+      "confusion": {"with": "SESSION", "hint": "Ici, c'est le navigateur qui garde le texte et le renvoie."},
+      "clue": "Petit texte gardé par le navigateur et renvoyé tout seul au même site.",
+      "alt": ["Il arrive par l'en-tête `Set-___` et repart à chaque appel."],
+      "fact": "Netscape l'a ajouté au Web en 1994 pour retenir un panier d'achat entre deux pages."
+    },
+    {
+      "answer": "SESSION",
+      "confusion": {"with": "COOKIE", "hint": "Ici, c'est le serveur qui garde les données."},
+      "clue": "Données d'un utilisateur gardées côté serveur ; le client n'en a que l'identifiant.",
+      "alt": ["Le panier gardé côté serveur pendant ta visite, retrouvé grâce à un identifiant."],
+      "fact": "Gardée en mémoire, elle n'existe que sur un serveur : avec plusieurs serveurs, il faut la partager."
+    },
+    {
+      "answer": "REDIRECTION",
+      "clue": "Réponse 3xx qui envoie le client vers une autre URL, donnée dans `Location`.",
+      "alt": ["L'ancienne adresse d'un site renvoie un 301 vers la nouvelle."],
+      "fact": "301 est définitive et gardée en cache par le navigateur ; 302 est temporaire : se tromper coûte cher."
+    },
+    {
+      "answer": "OPENAPI",
+      "clue": "Fichier qui décrit tous les points d'entrée d'une API ; on en génère doc et clients.",
+      "alt": ["Anciennement Swagger : le contrat d'une API, en YAML ou en JSON."],
+      "fact": "La spécification s'appelait Swagger jusqu'en 2016 ; le nom reste pour des outils comme Swagger UI."
+    },
+    {
+      "answer": "SERIALISER",
+      "clue": "Transformer un objet en texte, souvent du JSON, pour l'envoyer sur le réseau.",
+      "alt": ["Passer de l'objet Java au JSON ; l'inverse se dit désérialiser."],
+      "fact": "Avec Jackson (Spring), un champ privé sans getter ni annotation n'apparaît pas dans le JSON."
+    },
+    {
+      "answer": "VERSIONING",
+      "clue": "Faire vivre l'ancien contrat d'API à côté du nouveau : `/v1/`, `/v2/`.",
+      "alt": ["Ce qui évite de casser les clients existants lors d'un changement incompatible."],
+      "fact": "Ajouter un champ ne casse en général personne ; en renommer ou en supprimer un, si : c'est là qu'une v2 sert."
+    }
+  ]
+}

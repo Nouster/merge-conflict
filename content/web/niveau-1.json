@@ -1,0 +1,98 @@
+{
+  "theme": "web",
+  "level": 1,
+  "title": "Premières requêtes",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "INTERNET",
+    "clue": "Réseau mondial de réseaux : le Web n'est qu'un des services qui l'utilisent.",
+    "fact": "Il existe depuis 1983 ; le Web n'est arrivé qu'en 1991, par-dessus. Les e-mails, eux, n'utilisent pas le Web."
+  },
+  "words": [
+    {
+      "answer": "HTTP",
+      "clue": "Protocole qu'utilisent le navigateur et le serveur pour échanger pages et données.",
+      "alt": ["Les lettres avant « :// » dans une adresse web non chiffrée."],
+      "fact": "Tim Berners-Lee l'a conçu au CERN entre 1989 et 1991, en même temps que le HTML et les URL."
+    },
+    {
+      "answer": "URL",
+      "clue": "Adresse complète d'une ressource sur le Web, comme https://exemple.fr/livres.",
+      "alt": ["Ce qu'on tape dans la barre d'adresse du navigateur."],
+      "fact": "Tim Berners-Lee a dit regretter les deux barres obliques après « https: » : elles ne servent à rien."
+    },
+    {
+      "answer": "GET",
+      "clue": "Méthode HTTP pour lire une ressource, sans rien modifier sur le serveur.",
+      "alt": ["La méthode qu'envoie le navigateur quand on clique sur un lien."],
+      "fact": "Ses paramètres passent dans l'URL : ils finissent dans l'historique et les journaux. Jamais de mot de passe dedans."
+    },
+    {
+      "answer": "POST",
+      "clue": "Méthode HTTP pour envoyer des données au serveur, par exemple un formulaire.",
+      "alt": ["La méthode d'un formulaire d'inscription quand on clique sur « Envoyer »."],
+      "fact": "Recharger une page obtenue ainsi renvoie le formulaire : d'où l'alerte « Confirmer le renvoi » du navigateur."
+    },
+    {
+      "answer": "NAVIGATEUR",
+      "clue": "Logiciel avec lequel on visite des sites : Firefox, Chrome, Safari…",
+      "alt": ["Il affiche le HTML reçu du serveur et exécute son JavaScript."],
+      "fact": "Le tout premier, écrit par Tim Berners-Lee en 1990, savait aussi modifier les pages qu'il affichait."
+    },
+    {
+      "answer": "REQUETE",
+      "clue": "Message que le client envoie au serveur : une méthode, une URL, des en-têtes.",
+      "alt": ["`GET /livres HTTP/1.1` en est la première ligne."],
+      "fact": "Le navigateur en envoie des dizaines pour une seule page : le HTML, puis chaque image, feuille de style et script."
+    },
+    {
+      "answer": "REPONSE",
+      "clue": "Message que le serveur renvoie au client, avec un code de statut.",
+      "alt": ["`HTTP/1.1 200 OK` en est la première ligne."],
+      "fact": "En HTTP, le serveur ne parle jamais le premier : il attend qu'on lui demande quelque chose."
+    },
+    {
+      "answer": "STATUT",
+      "clue": "Code à trois chiffres qui résume le résultat : 200 réussi, 404 introuvable…",
+      "alt": ["Code de ___ : 2xx succès, 4xx erreur du client, 5xx erreur du serveur."],
+      "fact": "Le code 418 « I'm a teapot » vient d'un poisson d'avril de 1998 ; certains serveurs le renvoient vraiment."
+    },
+    {
+      "answer": "ENTETE",
+      "clue": "Ligne « Nom: valeur » qui accompagne un message HTTP, comme Content-Type.",
+      "alt": ["Header, en français : `Content-Type: text/html` en est un."],
+      "fact": "Leur nom ne tient pas compte des majuscules : content-type et Content-Type désignent le même."
+    },
+    {
+      "answer": "CORPS",
+      "clue": "Partie d'un message HTTP qui transporte les données : la page HTML, le JSON…",
+      "alt": ["Body, en français : il vient après une ligne vide."],
+      "fact": "Une simple ligne vide le sépare des en-têtes : c'est tout ce qui les distingue."
+    },
+    {
+      "answer": "JSON",
+      "clue": "Format texte de données, fait d'objets {…} et de tableaux […].",
+      "alt": ["`{\"nom\": \"Ada\", \"age\": 36}` est écrit dans ce format."],
+      "fact": "Pas de commentaire ni de virgule après le dernier élément : un fichier qui en contient est refusé."
+    },
+    {
+      "answer": "DNS",
+      "clue": "Annuaire qui traduit un nom de domaine en adresse IP.",
+      "alt": ["Sans lui, il faudrait retenir l'adresse IP de chaque site."],
+      "fact": "Un changement peut mettre des heures à se propager : chaque serveur garde l'ancienne réponse en cache pendant sa durée de vie (TTL)."
+    },
+    {
+      "answer": "PORT",
+      "clue": "Numéro qui désigne un service sur une machine : 443 pour HTTPS, 80 pour HTTP.",
+      "alt": ["Le 8080 de `localhost:8080`."],
+      "fact": "Sous Linux, les numéros sous 1024 demandent par défaut des droits d'administrateur : d'où 8080 en développement."
+    },
+    {
+      "answer": "API",
+      "clue": "Ensemble de points d'entrée qu'un programme expose pour que d'autres l'utilisent.",
+      "alt": ["Application Programming Interface : la porte d'un service vers les autres programmes."],
+      "fact": "Une API web renvoie des données, souvent du JSON, plutôt que des pages : c'est une autre appli qui les affiche."
+    }
+  ]
+}

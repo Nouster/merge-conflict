@@ -295,6 +295,55 @@
         ]
       },
       "memo": "on **build** souvent, on **release** quand c'est prêt : chaque release vient d'un build, pas l'inverse."
+    },
+    {
+      "words": [
+        "PUT",
+        "PATCH"
+      ],
+      "def": {
+        "PUT": "**Remplace** toute la ressource par celle envoyée : un champ absent est effacé. Idempotent.",
+        "PATCH": "**Modifie** seulement les champs envoyés : les autres restent tels quels. Pas forcément idempotent."
+      },
+      "code": {
+        "label": "en HTTP",
+        "PUT": [
+          "PUT /profils/7",
+          "{\"nom\": \"Ada\", \"ville\": \"Lyon\"}"
+        ],
+        "PATCH": [
+          "PATCH /profils/7",
+          "{\"ville\": \"Lyon\"}"
+        ]
+      },
+      "memo": "**PUT** pose une ressource entière, **PATCH** rapièce : un *patch*, c'est une pièce cousue sur un trou."
+    },
+    {
+      "words": [
+        "COOKIE",
+        "SESSION"
+      ],
+      "def": {
+        "COOKIE": "Petit texte gardé **par le navigateur**, renvoyé tout seul au même site à chaque requête.",
+        "SESSION": "Données gardées **par le serveur** ; le client n'en a que l'identifiant, souvent dans un cookie."
+      },
+      "extra": {
+        "label": "qui garde les données ?",
+        "COOKIE": "**Le navigateur.** L'utilisateur peut les lire et les modifier.",
+        "SESSION": "**Le serveur.** Le client ne voit que le ticket."
+      },
+      "code": {
+        "label": "en HTTP",
+        "COOKIE": [
+          "Set-Cookie: theme=sombre",
+          "Cookie: theme=sombre"
+        ],
+        "SESSION": [
+          "Set-Cookie: JSESSIONID=8F2A41",
+          "→ panier, profil : côté serveur"
+        ]
+      },
+      "memo": "Le **cookie** est le ticket de vestiaire, la **session** est le manteau resté au comptoir."
     }
   ]
 }

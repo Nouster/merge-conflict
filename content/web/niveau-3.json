@@ -1,0 +1,122 @@
+{
+  "theme": "web",
+  "level": 3,
+  "title": "En production",
+  "seed": 18,
+  "dense": true,
+  "mystery": {
+    "answer": "DISPONIBILITE",
+    "clue": "« 99,9 % » dans le contrat de service : la part du temps où l'API répond.",
+    "fact": "99,9 % autorise encore près de 9 heures de panne par an ; 99,99 %, moins d'une heure."
+  },
+  "words": [
+    {
+      "answer": "ETAG",
+      "clue": "`___: \"33a64df5\"` dans la réponse, puis `If-None-Match` au prochain appel.",
+      "alt": ["Empreinte d'une version : si elle n'a pas changé, le serveur répond 304."],
+      "fact": "Le 304 Not Modified n'a pas de corps : le client réutilise sa copie, le réseau ne transporte presque rien."
+    },
+    {
+      "answer": "CACHE",
+      "clue": "`___-Control: max-age=3600` : réutiliser la réponse une heure sans redemander.",
+      "alt": ["Copie d'une réponse gardée et réutilisée tant qu'elle est fraîche."],
+      "fact": "no-cache n'interdit pas de garder la réponse, il oblige à la revalider : c'est no-store qui interdit."
+    },
+    {
+      "answer": "CORS",
+      "clue": "Console : `blocked by ___ policy: No 'Access-Control-Allow-Origin' header`",
+      "alt": ["Règles qui autorisent une page à appeler une API d'une autre origine."],
+      "fact": "Le blocage a lieu dans le navigateur, pas sur le serveur : curl reçoit la même réponse sans problème."
+    },
+    {
+      "answer": "PREFLIGHT",
+      "clue": "`OPTIONS /api/commandes` envoyé seul par le navigateur avant un `PUT` vers un autre site.",
+      "alt": ["Vérification CORS que le navigateur envoie avant la vraie demande."],
+      "fact": "`Access-Control-Max-Age` permet au navigateur de garder la réponse et d'éviter cet aller-retour à chaque fois."
+    },
+    {
+      "answer": "WEBHOOK",
+      "clue": "`POST https://monsite.fr/paiements` envoyé par le service de paiement quand c'est payé.",
+      "alt": ["Le service t'appelle quand l'événement arrive, au lieu que tu l'interroges en boucle."],
+      "fact": "N'importe qui peut appeler ton URL : on vérifie la signature envoyée dans un en-tête avant d'y croire."
+    },
+    {
+      "answer": "WEBSOCKET",
+      "clue": "`Upgrade: ___`, puis `101 Switching Protocols` : la connexion reste ouverte.",
+      "alt": ["Connexion permanente dans les deux sens, pour un chat ou un jeu en ligne."],
+      "fact": "Elle commence en HTTP puis change de protocole : d'où les adresses ws:// et wss://."
+    },
+    {
+      "answer": "TIMEOUT",
+      "clue": "`AbortSignal.___(5000)` : abandonner l'appel après 5 secondes sans réponse.",
+      "alt": ["Délai maximal d'attente d'une réponse, au-delà duquel on abandonne."],
+      "fact": "Sans lui, un service lent bloque ceux qui l'appellent, qui ralentissent à leur tour : la panne se propage."
+    },
+    {
+      "answer": "RATELIMIT",
+      "clue": "`429 Too Many Requests` : ce client a dépassé son quota d'appels par minute.",
+      "alt": ["Plafond d'appels par minute qu'une API accorde à chaque client."],
+      "fact": "L'en-tête Retry-After dit combien de secondes attendre : le respecter évite d'être bloqué plus longtemps."
+    },
+    {
+      "answer": "GATEWAY",
+      "clue": "`/commandes/*` → service commandes, `/comptes/*` → service comptes, jeton vérifié.",
+      "alt": ["API ___ : point d'entrée unique devant des microservices."],
+      "fact": "Le code 502 Bad Gateway signifie qu'un intermédiaire a reçu une réponse invalide du serveur derrière lui."
+    },
+    {
+      "answer": "GRAPHQL",
+      "clue": "`query { client(id: 7) { nom } }` : le client choisit les champs qu'il reçoit.",
+      "alt": ["Langage de requêtes d'API : un seul point d'entrée, on demande exactement ses champs."],
+      "fact": "Facebook l'a créé en 2012 pour son appli mobile, puis l'a rendu public en 2015."
+    },
+    {
+      "answer": "GZIP",
+      "clue": "`Content-Encoding: ___` : la réponse arrive compressée.",
+      "alt": ["Format de compression qui réduit souvent un JSON de plus de 70 %."],
+      "fact": "Le client annonce ce qu'il sait décompresser avec Accept-Encoding ; le serveur choisit."
+    },
+    {
+      "answer": "MIME",
+      "clue": "`Content-Type: application/json` : la valeur est un type ___.",
+      "alt": ["Type de contenu écrit type/sous-type, comme text/html ou image/png."],
+      "fact": "Le nom vient du courrier électronique (Multipurpose Internet Mail Extensions), bien avant le Web."
+    },
+    {
+      "answer": "REVERSEPROXY",
+      "clue": "`location /api/ { proxy_pass http://app:8080; }` dans la configuration nginx.",
+      "alt": ["Serveur placé devant l'application : il reçoit les appels et les lui transmet."],
+      "fact": "C'est souvent lui qui gère HTTPS : l'application derrière reçoit du HTTP simple et l'en-tête X-Forwarded-Proto."
+    },
+    {
+      "answer": "CDN",
+      "clue": "`x-cache: HIT` : l'image vient d'un serveur proche du visiteur, pas de l'origine.",
+      "alt": ["Réseau de serveurs dans le monde entier qui gardent une copie des fichiers statiques."],
+      "fact": "Même à la vitesse de la lumière dans la fibre, un aller-retour Paris–New York prend au moins 60 ms."
+    },
+    {
+      "answer": "LATENCE",
+      "clue": "`ping api.exemple.fr` : `time=48 ms` pour un aller-retour presque vide.",
+      "alt": ["Temps d'attente avant le premier octet, même pour une réponse minuscule."],
+      "fact": "Le débit dit combien de données passent, elle dit combien de temps met le trajet : une fibre plus rapide ne la réduit pas."
+    },
+    {
+      "answer": "ACCEPT",
+      "clue": "`___: application/json` : le client dit dans quel format il veut la réponse.",
+      "alt": ["En-tête de la négociation de contenu, envoyé par le client."],
+      "fact": "Si le serveur ne sait produire aucun des formats demandés, il peut répondre 406 Not Acceptable."
+    },
+    {
+      "answer": "HATEOAS",
+      "clue": "`\"_links\": {\"payer\": {\"href\": \"/commandes/42/paiement\"}}` dans la réponse.",
+      "alt": ["Principe REST : la réponse contient les liens des actions possibles ensuite."],
+      "fact": "C'est le dernier niveau du modèle de maturité de Richardson ; peu d'API publiques l'atteignent vraiment."
+    },
+    {
+      "answer": "CURL",
+      "clue": "`___ -i https://api.exemple.fr/livres` affiche la réponse et ses en-têtes.",
+      "alt": ["Outil en ligne de commande qui envoie des appels HTTP."],
+      "fact": "Il existe depuis 1998 et tourne dans des milliards d'appareils : voitures, téléviseurs, téléphones."
+    }
+  ]
+}
