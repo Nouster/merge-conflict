@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CROSSFADE, TEMPO, TRACKS, discover, gainOf, glide, parseKnown, tempoOf, toneOf, trackFor } from "../../src/musiccore.ts";
+import { CROSSFADE, STING, TEMPO, TRACKS, discover, gainOf, glide, parseKnown, tempoOf, toneOf, trackFor } from "../../src/musiccore.ts";
 import { ECHO, TRACK_FNS } from "../../src/tracks.ts";
 
 // #221 Musique par branche : une piste par branche, tempo par palier de combo, découverte une seule fois
@@ -64,4 +64,13 @@ test("chaque piste joue sans erreur, à chaque palier", () => {
   for (const id of TRACKS) for (let L = 0; L < 5; L++) for (let s = 0; s < 64; s++) TRACK_FNS[id](y, {}, s, s * 0.1, 0.1, L);
   assert.ok(calls.length > 1000);
   assert.ok(calls.every((a) => a.slice(1).every((x) => typeof x !== "number" || Number.isFinite(x))));
+});
+
+test("#247 sting d'ouverture : do5, mi5, la5 à 0, 0,15 et 0,3 s, puis la piste de l'accueil à 0,45 s", () => {
+  assert.deepEqual(STING.bells.map(([m]) => m), [72, 76, 81]);
+  assert.deepEqual(STING.bells.map(([, t]) => t), [0, 0.15, 0.3]);
+  assert.equal(STING.trackAt, 0.45);
+  // même tonalité et même tempo que l'accueil, qui garde son écho
+  assert.equal(tempoOf("home", 0), 62);
+  assert.equal(ECHO.home, 0.48);
 });

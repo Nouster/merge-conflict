@@ -15,6 +15,12 @@ export const TEMPO: Record<TrackId, readonly number[]> = {
   devops: [84, 92, 100, 110, 122],
 };
 
+/**
+ * #247 Sting d'ouverture, au tap sur « Jouer → » : trois clochettes de l'accueil (do5, mi5, la5, en notes MIDI)
+ * à 0, 0,15 et 0,3 s, puis la piste de l'accueil part sur son premier temps à 0,45 s, au moment du merge.
+ */
+export const STING = { bells: [[72, 0], [76, 0.15], [81, 0.3]] as const, trackAt: 0.45 };
+
 /** Nombre de paliers de combo (×1 → ×3). */
 export const TIERS = 5;
 
