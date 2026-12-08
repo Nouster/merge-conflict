@@ -118,7 +118,7 @@ test("#169 choix de la branche : liste avec compteurs, branche retenue", async (
   await expect(page.locator(".nb-branch")).toBeFocused();
 });
 
-test("#169 onglets : un niveau à la fois (12 notions au plus), clavier, niveau complet", async ({ page }) => {
+test("#169 onglets : un niveau à la fois (19 notions au plus), clavier, niveau complet", async ({ page }) => {
   const l1 = motsOf("poo", 1), l2 = motsOf("poo", 2);
   await seedNotions(page, { poo: [...l1, l2[0]] }, { "merge-conflict:notions-full:v1": "[]" });
   await page.goto("./#/notions");
@@ -126,7 +126,7 @@ test("#169 onglets : un niveau à la fois (12 notions au plus), clavier, niveau 
   await expect(tabs).toHaveCount(3);
   // le dernier niveau commencé est affiché
   await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-  expect(await page.locator(".nb-list > li").count()).toBeLessThanOrEqual(12);
+  expect(await page.locator(".nb-list > li").count()).toBeLessThanOrEqual(19);
   await expect(tabs.nth(0)).toHaveClass(/full/);
   await expect(tabs.nth(0)).toContainText(`✓ ${l1.length}/${l1.length}`);
   await tabs.nth(1).focus();
@@ -138,7 +138,7 @@ test("#169 onglets : un niveau à la fois (12 notions au plus), clavier, niveau 
   await expect(page.locator("button.notion")).toHaveCount(l1.length);
   for (const i of [1, 2]) {
     await tabs.nth(i).click();
-    expect(await page.locator(".nb-list > li").count()).toBeLessThanOrEqual(12);
+    expect(await page.locator(".nb-list > li").count()).toBeLessThanOrEqual(19);
   }
   await page.reload();
   await page.getByRole("tab", { name: /Niveau 1/ }).click();

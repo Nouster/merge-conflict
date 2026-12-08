@@ -17,7 +17,6 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     FABRIQUE: ["patterns-1", "poo-3"],
     INJECTION: ["patterns-3", "sql-3"],
     LOG: ["devops-1", "git-1"],
-    OBSERVATEUR: ["patterns-1", "poo-3"],
     ROLLBACK: ["devops-3", "sql-3"],
     SINGLETON: ["patterns-1", "poo-3"],
   });
