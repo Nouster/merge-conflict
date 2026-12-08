@@ -3,65 +3,78 @@
   "theme": "patterns",
   "level": 2,
   "title": "Assembler les objets",
-  "width": 12,
-  "height": 12,
+  "dense": true,
+  "width": 13,
+  "height": 17,
   "mystery": {
     "answer": "COMPOSITION",
     "clue": "« Préférer la ___ à l'héritage » : conseil célèbre du Gang of Four.",
     "fact": "Ce conseil figure dès le premier chapitre du livre Design Patterns, publié en 1994.",
     "cells": [
       [
-        3,
-        4
-      ],
-      [
-        6,
-        11
-      ],
-      [
-        11,
-        4
-      ],
-      [
-        8,
-        7
-      ],
-      [
-        6,
-        2
+        9,
+        12
       ],
       [
         1,
-        6
+        4
       ],
       [
-        2,
-        2
-      ],
-      [
-        3,
-        8
+        13,
+        5
       ],
       [
         7,
-        9
+        0
       ],
       [
-        5,
-        1
+        15,
+        8
       ],
       [
-        5,
+        2,
+        8
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        6,
         5
+      ],
+      [
+        15,
+        7
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        10,
+        6
       ]
     ]
   },
   "words": [
     {
-      "number": 3,
+      "number": 1,
       "dir": "across",
-      "row": 1,
-      "col": 1,
+      "row": 0,
+      "col": 4,
+      "answer": "PROFONDE",
+      "clue": "Une copie ___ duplique aussi les objets contenus, pas seulement leurs références.",
+      "alt": [
+        "Le contraire d'une copie superficielle."
+      ],
+      "fact": "Piège du Prototype : clone() fait par défaut une copie superficielle, les listes restent partagées."
+    },
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 2,
+      "col": 3,
       "answer": "COMPOSITE",
       "clue": "Traite de la même façon un objet seul et un groupe d'objets.",
       "alt": [
@@ -72,26 +85,10 @@
     {
       "number": 5,
       "dir": "across",
-      "row": 3,
-      "col": 2,
-      "answer": "DECORATEUR",
-      "clue": "Ajoute un comportement à un objet en l'enveloppant, sans modifier sa classe.",
-      "alt": [
-        "`new BufferedReader(new FileReader(f))` : on enveloppe pour enrichir."
-      ],
-      "fact": "new BufferedReader(new FileReader(f)) : les flux de java.io empilent des décorateurs.",
-      "confusion": {
-        "with": "PROXY",
-        "hint": "Ici, on ajoute un comportement : l'objet enveloppé fait plus que l'original."
-      }
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 5,
-      "col": 0,
+      "row": 4,
+      "col": 5,
       "answer": "COMMANDE",
-      "clue": "Transforme une action en objet qu'on peut stocker, annuler ou rejouer.",
+      "clue": "Transforme une action en objet qu'on peut stocker, défaire ou rejouer.",
       "alt": [
         "Chaque action devient un objet : c'est ce qui rend Ctrl+Z possible."
       ],
@@ -100,8 +97,20 @@
     {
       "number": 7,
       "dir": "across",
-      "row": 8,
+      "row": 6,
       "col": 0,
+      "answer": "PROTOTYPE",
+      "clue": "Crée un nouvel objet en copiant un objet existant.",
+      "alt": [
+        "`Mouton dolly = original.clone();`"
+      ],
+      "fact": "En Java, la méthode clone() et l'interface Cloneable sont réputées piégeuses : on préfère souvent un constructeur de copie."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 8,
+      "col": 7,
       "answer": "FACADE",
       "clue": "Une interface simple devant un sous-système compliqué.",
       "alt": [
@@ -110,10 +119,58 @@
       "fact": "Le mot vient de l'architecture : la façade cache la plomberie et l'électricité derrière un mur propre."
     },
     {
-      "number": 8,
+      "number": 11,
       "dir": "across",
-      "row": 8,
-      "col": 7,
+      "row": 10,
+      "col": 2,
+      "answer": "FLUENT",
+      "clue": "Interface ___ : des méthodes chaînables qui renvoient this.",
+      "alt": [
+        "`requete.select(\"nom\").from(\"client\")` se lit comme une phrase."
+      ],
+      "fact": "Le Monteur en utilise souvent une, mais elle peut aussi modifier un objet existant, sans rien construire."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "POIDSMOUCHE",
+      "clue": "Partage des objets identiques pour économiser la mémoire.",
+      "alt": [
+        "Mille arbres dans un jeu partagent une seule texture : patron d'économie mémoire."
+      ],
+      "fact": "Integer.valueOf(...) renvoie le même objet pour les valeurs de -128 à 127 : c'est un poids-mouche."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "DELEGATION",
+      "clue": "Confier une tâche à un autre objet plutôt que d'en hériter.",
+      "alt": [
+        "Plutôt qu'hériter de Moteur, la Voiture lui passe le travail."
+      ],
+      "fact": "La délégation est le mécanisme de base de la plupart des patrons de structure."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "POOL",
+      "clue": "Réserve d'objets coûteux réutilisés au lieu d'être recréés, comme des connexions.",
+      "alt": [
+        "HikariCP en garde un pour les connexions à la base."
+      ],
+      "fact": "Contrairement au Poids-mouche, ses objets ne sont pas partagés en même temps : on les emprunte, puis on les rend."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
       "answer": "PROXY",
       "clue": "Intermédiaire qui contrôle l'accès à un autre objet.",
       "alt": [
@@ -126,9 +183,21 @@
       }
     },
     {
-      "number": 9,
-      "dir": "across",
-      "row": 11,
+      "number": 4,
+      "dir": "down",
+      "row": 3,
+      "col": 0,
+      "answer": "WRAPPER",
+      "clue": "Objet qui en enveloppe un autre : trois patrons de cette famille diffèrent par leur but.",
+      "alt": [
+        "« Emballage » en anglais : un objet autour d'un autre."
+      ],
+      "fact": "Les trois se ressemblent en code ; ce qui les distingue, c'est l'intention : ajouter, traduire ou contrôler."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 5,
       "col": 4,
       "answer": "MONTEUR",
       "clue": "Construit un objet complexe étape par étape (builder).",
@@ -138,46 +207,50 @@
       "fact": "StringBuilder et HttpRequest.newBuilder() en sont des exemples dans le JDK."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 2,
-      "answer": "POIDSMOUCHE",
-      "clue": "Partage des objets identiques pour économiser la mémoire.",
-      "alt": [
-        "Mille arbres dans un jeu partagent une seule texture : patron d'économie mémoire."
-      ],
-      "fact": "Integer.valueOf(...) renvoie le même objet pour les valeurs de -128 à 127 : c'est un poids-mouche."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 9,
-      "answer": "DELEGATION",
-      "clue": "Confier une tâche à un autre objet plutôt que d'en hériter.",
-      "alt": [
-        "Plutôt qu'hériter de Moteur, la Voiture lui passe le travail."
-      ],
-      "fact": "La délégation est le mécanisme de base de la plupart des patrons de structure."
-    },
-    {
-      "number": 4,
-      "dir": "down",
-      "row": 2,
-      "col": 11,
-      "answer": "PROTOTYPE",
-      "clue": "Crée un nouvel objet en copiant un objet existant.",
-      "alt": [
-        "`Mouton dolly = original.clone();`"
-      ],
-      "fact": "En Java, la méthode clone() et l'interface Cloneable sont réputées piégeuses : on préfère souvent un constructeur de copie."
-    },
-    {
       "number": 8,
       "dir": "down",
+      "row": 7,
+      "col": 12,
+      "answer": "DECORATEUR",
+      "clue": "Ajoute un comportement à un objet en l'enveloppant, sans modifier sa classe.",
+      "alt": [
+        "`new BufferedReader(new FileReader(f))` : on enveloppe pour enrichir."
+      ],
+      "fact": "new BufferedReader(new FileReader(f)) : les flux de java.io empilent des décorateurs.",
+      "confusion": {
+        "with": "PROXY",
+        "hint": "Ici, on ajoute un comportement : l'objet enveloppé fait plus que l'original."
+      }
+    },
+    {
+      "number": 10,
+      "dir": "down",
       "row": 8,
-      "col": 7,
+      "col": 10,
+      "answer": "ANNULER",
+      "clue": "Chaque action gardée avec son inverse permet de l'___, comme Ctrl+Z.",
+      "alt": [
+        "`historique.pop().defaire()` : revenir une action en arrière."
+      ],
+      "fact": "Garder aussi une pile des actions défaites permet de les rétablir (Ctrl+Y)."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 10,
+      "col": 2,
+      "answer": "FEUILLE",
+      "clue": "Élément d'un arbre d'objets qui n'a pas d'enfant, comme un fichier dans un dossier.",
+      "alt": [
+        "En bas de l'arbre : elle fait le travail, sans rien contenir."
+      ],
+      "fact": "Elle partage l'interface des nœuds qui la contiennent : le code client ne fait pas la différence."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 12,
+      "col": 6,
       "answer": "PONT",
       "clue": "Sépare une abstraction de son implémentation pour qu'elles évoluent séparément.",
       "alt": [

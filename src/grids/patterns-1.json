@@ -3,82 +3,95 @@
   "theme": "patterns",
   "level": 1,
   "title": "Les incontournables",
+  "dense": true,
   "width": 13,
-  "height": 13,
+  "height": 15,
   "mystery": {
     "answer": "CONCEPTION",
     "clue": "Un design pattern est un patron de ___ : une solution éprouvée à un problème récurrent.",
     "fact": "L'idée vient de l'architecte Christopher Alexander, qui décrivait en 1977 des « patterns » pour concevoir des villes et des maisons.",
     "cells": [
       [
-        12,
+        9,
         5
       ],
       [
-        3,
+        2,
+        9
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        12,
+        7
+      ],
+      [
+        13,
         0
       ],
       [
         6,
         11
-      ],
-      [
-        9,
-        5
-      ],
-      [
-        1,
-        6
-      ],
-      [
-        6,
-        6
-      ],
-      [
-        12,
-        9
-      ],
-      [
-        4,
-        4
-      ],
-      [
-        10,
-        2
-      ],
-      [
-        12,
-        12
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
-      "row": 1,
-      "col": 1,
-      "answer": "STRATEGIE",
-      "clue": "Patron qui rend un algorithme interchangeable.",
-      "alt": [
-        "`panier.setCalculRemise(new RemiseNoel());` : on change d'algorithme à la volée."
-      ],
-      "fact": "Un Comparator passé à list.sort(...) est une stratégie de tri."
-    },
-    {
-      "number": 4,
-      "dir": "across",
-      "row": 3,
+      "row": 0,
       "col": 0,
-      "answer": "OBSERVATEUR",
-      "clue": "Patron où des abonnés sont prévenus quand un sujet change.",
+      "answer": "STRUCTURE",
+      "clue": "Famille de patrons qui assemble classes et objets.",
       "alt": [
-        "Un sujet garde une liste d'abonnés et les prévient à chaque changement."
+        "Adaptateur, Façade et Décorateur appartiennent à cette famille."
       ],
-      "fact": "Les écouteurs d'événements (listeners) de Swing et de JavaFX reposent sur ce patron."
+      "fact": "Les sept patrons de structure du GoF : Adaptateur, Pont, Composite, Décorateur, Façade, Poids-mouche et Proxy."
     },
     {
-      "number": 8,
+      "number": 3,
+      "dir": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "SINGLETON",
+      "clue": "Patron qui garantit qu'une classe n'a qu'une seule instance.",
+      "alt": [
+        "`Config.getInstance()` renvoie toujours le même objet."
+      ],
+      "fact": "C'est le patron le plus connu… et le plus critiqué : il cache des dépendances et complique les tests."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 4,
+      "answer": "KISS",
+      "clue": "Principe : garder la solution la plus simple possible.",
+      "alt": [
+        "Keep It Simple, Stupid."
+      ],
+      "fact": "Il vient de l'aéronautique américaine des années 1960 : un avion devait se réparer avec des outils de base."
+    },
+    {
+      "number": 9,
       "dir": "across",
       "row": 6,
       "col": 6,
@@ -90,21 +103,9 @@
       "fact": "Le livre du Gang of Four décrit 23 patrons, classés en trois familles."
     },
     {
-      "number": 9,
-      "dir": "across",
-      "row": 9,
-      "col": 1,
-      "answer": "STRUCTURE",
-      "clue": "Famille de patrons qui assemble classes et objets.",
-      "alt": [
-        "Adaptateur, Façade et Décorateur appartiennent à cette famille."
-      ],
-      "fact": "Les sept patrons de structure du GoF : Adaptateur, Pont, Composite, Décorateur, Façade, Poids-mouche et Proxy."
-    },
-    {
       "number": 10,
       "dir": "across",
-      "row": 12,
+      "row": 9,
       "col": 5,
       "answer": "CREATION",
       "clue": "Famille de patrons qui s'occupe de fabriquer les objets.",
@@ -114,22 +115,10 @@
       "fact": "Les cinq patrons de création du GoF : Fabrique abstraite, Monteur, Méthode de fabrique, Prototype et Singleton."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 4,
-      "answer": "FABRIQUE",
-      "clue": "Méthode ou classe chargée de créer des objets à la place de new.",
-      "alt": [
-        "`Forme f = Formes.creer(\"cercle\");` : le code appelant ne fait plus de new."
-      ],
-      "fact": "En Java, List.of(...) et Integer.valueOf(...) sont des méthodes de fabrique statiques."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 1,
-      "col": 8,
+      "number": 11,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
       "answer": "ITERATEUR",
       "clue": "Patron qui parcourt une collection sans exposer sa structure.",
       "alt": [
@@ -138,22 +127,82 @@
       "fact": "La boucle for-each de Java fonctionne sur tout objet qui fournit un Iterator."
     },
     {
+      "number": 13,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "FABRIQUE",
+      "clue": "Méthode ou classe chargée de créer des objets à la place de new.",
+      "alt": [
+        "`Forme f = Formes.creer(\"cercle\");` : le code appelant ne fait plus de new."
+      ],
+      "fact": "En Java, List.of(...) et Integer.valueOf(...) sont des méthodes de fabrique statiques."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "STRATEGIE",
+      "clue": "Patron qui rend un algorithme interchangeable.",
+      "alt": [
+        "`panier.setCalculRemise(new RemiseNoel());` : on change d'algorithme à la volée."
+      ],
+      "fact": "Un Comparator passé à list.sort(...) est une stratégie de tri."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "UML",
+      "clue": "Langage de diagrammes pour dessiner les classes et leurs relations.",
+      "alt": [
+        "Ses diagrammes de classes montrent les patrons en boîtes et en flèches."
+      ],
+      "fact": "Ses trois auteurs, Booch, Rumbaugh et Jacobson, étaient surnommés « les trois amigos »."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "OBSERVATEUR",
+      "clue": "Patron où des abonnés sont prévenus quand un sujet change.",
+      "alt": [
+        "Un sujet garde une liste d'abonnés et les prévient à chaque changement."
+      ],
+      "fact": "Les écouteurs d'événements (listeners) de Swing et de JavaFX reposent sur ce patron."
+    },
+    {
       "number": 5,
       "dir": "down",
       "row": 3,
-      "col": 2,
-      "answer": "SINGLETON",
-      "clue": "Patron qui garantit qu'une classe n'a qu'une seule instance.",
+      "col": 11,
+      "answer": "YAGNI",
+      "clue": "Principe : ne pas coder une fonction tant qu'on n'en a pas besoin.",
       "alt": [
-        "`Config.getInstance()` renvoie toujours le même objet."
+        "You Aren't Gonna Need It."
       ],
-      "fact": "C'est le patron le plus connu… et le plus critiqué : il cache des dépendances et complique les tests."
+      "fact": "Il vient de l'Extreme Programming : chaque ligne écrite « au cas où » doit être testée et maintenue pour rien."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "down",
-      "row": 3,
-      "col": 6,
+      "row": 4,
+      "col": 7,
+      "answer": "SPAGHETTI",
+      "clue": "Code emmêlé où tout dépend de tout, sans organisation claire.",
+      "alt": [
+        "Le code ___ : tirer un fil fait bouger toute l'assiette."
+      ],
+      "fact": "C'est un anti-patron : une mauvaise solution récurrente, qu'on apprend à reconnaître comme les bonnes."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 3,
       "answer": "ADAPTATEUR",
       "clue": "Patron qui fait communiquer deux interfaces incompatibles.",
       "alt": [
@@ -162,10 +211,10 @@
       "fact": "Arrays.asList(...) adapte un tableau pour qu'il se comporte comme une List."
     },
     {
-      "number": 7,
+      "number": 12,
       "dir": "down",
-      "row": 5,
-      "col": 10,
+      "row": 12,
+      "col": 0,
       "answer": "GOF",
       "clue": "Les 23 patrons « classiques » viennent du livre de ce quatuor, en sigle anglais.",
       "alt": [

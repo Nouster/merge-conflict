@@ -3,125 +3,78 @@
   "theme": "tests",
   "level": 3,
   "title": "Stratégie et qualité",
+  "dense": true,
   "width": 13,
-  "height": 12,
+  "height": 17,
   "mystery": {
     "answer": "REFACTORING",
-    "clue": "Troisième temps du TDD, après rouge et vert : améliorer le code sans changer ce qu'il fait.",
+    "clue": "Troisième temps du TDD, après rouge et vert : améliorer le code sans changer son effet.",
     "fact": "Le livre « Refactoring » de Martin Fowler (1999) catalogue des dizaines de transformations, comme « Extract Method ».",
     "cells": [
       [
+        13,
+        12
+      ],
+      [
         2,
-        2
+        12
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        12,
+        0
       ],
       [
         8,
         8
       ],
       [
-        3,
-        0
+        15,
+        6
       ],
       [
-        3,
-        10
-      ],
-      [
-        8,
-        3
-      ],
-      [
-        9,
-        12
+        6,
+        11
       ],
       [
         4,
-        12
+        5
       ],
       [
-        5,
-        7
-      ],
-      [
-        5,
-        2
-      ],
-      [
-        7,
+        0,
         10
       ],
       [
-        8,
-        7
+        16,
+        10
+      ],
+      [
+        10,
+        10
       ]
     ]
   },
   "words": [
     {
-      "number": 3,
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 6,
+      "answer": "FUZZING",
+      "clue": "Envoyer des milliers d'entrées aléatoires ou malformées pour faire planter le code.",
+      "alt": [
+        "Technique qui a trouvé des milliers de failles dans les navigateurs."
+      ],
+      "fact": "Le projet OSS-Fuzz de Google tourne en continu sur plus de mille projets open source."
+    },
+    {
+      "number": 5,
       "dir": "across",
       "row": 2,
       "col": 7,
-      "answer": "LINT",
-      "clue": "`npm run ___` : outil qui repère les erreurs de style et les pièges sans exécuter le code.",
-      "alt": [
-        "Analyse statique qui signale une variable inutilisée avant même d'exécuter le code."
-      ],
-      "fact": "Le premier lint a été écrit en 1978 par Stephen Johnson pour le langage C, aux Bell Labs."
-    },
-    {
-      "number": 4,
-      "dir": "across",
-      "row": 3,
-      "col": 0,
-      "answer": "FLAKY",
-      "clue": "`@RepeatedTest(100)` révèle ce test qui passe ou échoue au hasard.",
-      "alt": [
-        "Test instable : vert, rouge, vert, sans changer une ligne."
-      ],
-      "fact": "Chez Google, environ 1,5 % des exécutions de tests ont donné un résultat instable, selon une étude interne publiée en 2016."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 5,
-      "col": 2,
-      "answer": "INTEGRATION",
-      "clue": "`@SpringBootTest` : on teste plusieurs couches ensemble, test d'___.",
-      "alt": [
-        "Test qui vérifie que le code et la vraie base dialoguent bien : test d'___."
-      ],
-      "fact": "Un test d'intégration est plus lent qu'un test unitaire, mais il trouve les erreurs de branchement entre composants."
-    },
-    {
-      "number": 8,
-      "dir": "across",
-      "row": 6,
-      "col": 0,
-      "answer": "BDD",
-      "clue": "`Given … When … Then …` : développement piloté par le comportement.",
-      "alt": [
-        "Les scénarios Cucumber en « Étant donné, Quand, Alors » viennent de cette approche."
-      ],
-      "fact": "Dan North a créé le BDD vers 2006 pour mieux expliquer le TDD : parler de comportements plutôt que de tests."
-    },
-    {
-      "number": 9,
-      "dir": "across",
-      "row": 7,
-      "col": 8,
-      "answer": "SONAR",
-      "clue": "`mvn ___:___` envoie l'analyse ; la PR est bloquée par « Quality Gate failed ».",
-      "alt": [
-        "Analyse statique qui donne une note de A à E et parle de dette technique (___Qube)."
-      ],
-      "fact": "SonarQube attribue une note de A à E à la fiabilité, la sécurité et la maintenabilité du code."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 8,
-      "col": 3,
       "answer": "CHARGE",
       "clue": "Le site tient à 10 utilisateurs, tombe à 5 000 : test de ___.",
       "alt": [
@@ -130,22 +83,22 @@
       "fact": "JMeter et Gatling sont deux outils de test de charge très utilisés dans l'écosystème Java."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 2,
-      "answer": "PYRAMIDE",
-      "clue": "Beaucoup de tests unitaires à la base, peu de tests de bout en bout au sommet.",
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "PLAYWRIGHT",
+      "clue": "`await page.getByRole('button').click()` : tests de bout en bout dans un navigateur.",
       "alt": [
-        "Forme idéale d'une suite de tests : large base unitaire, pointe étroite."
+        "Outil de Microsoft qui pilote Chromium, Firefox et WebKit."
       ],
-      "fact": "La pyramide des tests a été popularisée par Mike Cohn dans « Succeeding with Agile » (2009)."
+      "fact": "Ce jeu est testé avec lui sur cinq tailles d'écran à chaque pull request."
     },
     {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 10,
+      "number": 7,
+      "dir": "across",
+      "row": 6,
+      "col": 5,
       "answer": "MUTATION",
       "clue": "`if (age > 18)` devient `if (age >= 18)` et tous les tests restent verts : test de ___.",
       "alt": [
@@ -154,10 +107,58 @@
       "fact": "En Java, l'outil PIT change par exemple un > en >= : si aucun test ne casse, le mutant « survit »."
     },
     {
-      "number": 5,
-      "dir": "down",
-      "row": 3,
-      "col": 12,
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "BDD",
+      "clue": "`Given … When … Then …` : développement piloté par le comportement.",
+      "alt": [
+        "Les scénarios Cucumber en « Étant donné, Quand, Alors » viennent de cette approche."
+      ],
+      "fact": "Dan North a créé le BDD vers 2006 pour mieux expliquer le TDD : parler de comportements plutôt que de tests."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 11,
+      "col": 6,
+      "answer": "SONAR",
+      "clue": "`mvn ___:___` envoie l'analyse ; la PR est bloquée par « Quality Gate failed ».",
+      "alt": [
+        "Analyse statique qui donne une note de A à E et parle de dette technique (___Qube)."
+      ],
+      "fact": "SonarQube attribue une note de A à E à la fiabilité, la sécurité et la maintenabilité du code."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 13,
+      "col": 2,
+      "answer": "SMOKE",
+      "clue": "Juste après le déploiement, `curl /health` et trois parcours vitaux : ___ test.",
+      "alt": [
+        "Vérification rapide que rien ne prend feu avant de tester plus loin."
+      ],
+      "fact": "Le nom vient de l'électronique : on branche la carte et on regarde si de la fumée s'en échappe."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 14,
+      "col": 9,
+      "answer": "LINT",
+      "clue": "`npm run ___` : outil qui repère les erreurs de style et les pièges sans exécuter le code.",
+      "alt": [
+        "Analyse statique qui signale une variable inutilisée avant même d'exécuter le code."
+      ],
+      "fact": "Le premier lint a été écrit en 1978 par Stephen Johnson pour le langage C, aux Bell Labs."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
       "answer": "CONTRAT",
       "clue": "L'API renvoie `nom` au lieu de `name` et le front casse en prod : test de ___.",
       "alt": [
@@ -166,16 +167,112 @@
       "fact": "Pact est un outil répandu pour les tests de contrat entre microservices."
     },
     {
-      "number": 7,
+      "number": 18,
+      "dir": "across",
+      "row": 16,
+      "col": 6,
+      "answer": "JMH",
+      "clue": "`@Benchmark` et `@Warmup` : l'outil d'OpenJDK pour mesurer un bout de code Java.",
+      "alt": [
+        "Java Microbenchmark Harness."
+      ],
+      "fact": "Un chronométrage fait à la main mesure souvent le JIT qui chauffe, pas le code : il gère cette mise en route."
+    },
+    {
+      "number": 1,
       "dir": "down",
-      "row": 5,
+      "row": 0,
+      "col": 3,
+      "answer": "FLAKY",
+      "clue": "`@RepeatedTest(100)` révèle ce test qui passe ou échoue au hasard.",
+      "alt": [
+        "Test instable : vert, rouge, vert, sans changer une ligne."
+      ],
+      "fact": "Chez Google, environ 1,5 % des exécutions de tests ont donné un résultat instable, selon une étude interne publiée en 2016."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "GHERKIN",
+      "clue": "`Étant donné un panier vide, Quand j'ajoute un livre, Alors…` : la syntaxe des scénarios.",
+      "alt": [
+        "Le langage des fichiers .feature lus par Cucumber."
+      ],
+      "fact": "Il existe en plus de 70 langues : en français, ses mots-clés sont « Soit », « Quand » et « Alors »."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "PYRAMIDE",
+      "clue": "Beaucoup de tests unitaires à la base, peu de tests de bout en bout au sommet.",
+      "alt": [
+        "Forme idéale d'une suite de tests : large base unitaire, pointe étroite."
+      ],
+      "fact": "La pyramide des tests a été popularisée par Mike Cohn dans « Succeeding with Agile » (2009)."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
       "col": 8,
+      "answer": "ARCHUNIT",
+      "clue": "`classes().that().resideInAPackage(\"..domaine..\")…` : l'architecture testée en JUnit.",
+      "alt": [
+        "Bibliothèque Java qui fait échouer un test si une couche dépend de la mauvaise."
+      ],
+      "fact": "Elle transforme une règle d'architecture écrite sur un wiki en test qui casse le build."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 10,
+      "answer": "INTEGRATION",
+      "clue": "`@SpringBootTest` : on teste plusieurs couches ensemble, test d'___.",
+      "alt": [
+        "Test qui vérifie que le code et la vraie base dialoguent bien : test d'___."
+      ],
+      "fact": "Un test d'intégration est plus lent qu'un test unitaire, mais il trouve les erreurs de branchement entre composants."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 12,
+      "answer": "PROPERTY",
+      "clue": "`@ForAll List<Integer> l` : mille entrées au hasard, une règle toujours vraie.",
+      "alt": [
+        "Test ___-based : une règle générale plutôt que des exemples."
+      ],
+      "fact": "QuickCheck l'a popularisé en Haskell en 1999 ; jqwik fait la même chose en Java."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 10,
+      "col": 6,
       "answer": "ASSERTJ",
       "clue": "`import static org.___.core.api.Assertions.assertThat;`",
       "alt": [
         "Bibliothèque Java de vérifications chaînées et lisibles, souvent préférée à Hamcrest."
       ],
       "fact": "AssertJ est une bibliothèque d'assertions « fluides » : on enchaîne les vérifications comme une phrase."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 11,
+      "col": 0,
+      "answer": "JACOCO",
+      "clue": "`mvn test jacoco:report` : l'outil Java qui mesure la couverture des tests.",
+      "alt": [
+        "Il colore en vert et rouge les lignes exécutées ou non par les tests."
+      ],
+      "fact": "Il instrumente le bytecode au chargement des classes : aucun changement dans le code source."
     }
   ]
 }

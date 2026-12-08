@@ -2,10 +2,11 @@
   "theme": "tests",
   "level": 3,
   "title": "Stratégie et qualité",
-  "seed": 33,
+  "seed": 3,
+  "dense": true,
   "mystery": {
     "answer": "REFACTORING",
-    "clue": "Troisième temps du TDD, après rouge et vert : améliorer le code sans changer ce qu'il fait.",
+    "clue": "Troisième temps du TDD, après rouge et vert : améliorer le code sans changer son effet.",
     "fact": "Le livre « Refactoring » de Martin Fowler (1999) catalogue des dizaines de transformations, comme « Extract Method »."
   },
   "words": [
@@ -68,6 +69,54 @@
       "clue": "`import static org.___.core.api.Assertions.assertThat;`",
       "alt": ["Bibliothèque Java de vérifications chaînées et lisibles, souvent préférée à Hamcrest."],
       "fact": "AssertJ est une bibliothèque d'assertions « fluides » : on enchaîne les vérifications comme une phrase."
+    },
+    {
+      "answer": "JACOCO",
+      "clue": "`mvn test jacoco:report` : l'outil Java qui mesure la couverture des tests.",
+      "alt": ["Il colore en vert et rouge les lignes exécutées ou non par les tests."],
+      "fact": "Il instrumente le bytecode au chargement des classes : aucun changement dans le code source."
+    },
+    {
+      "answer": "PLAYWRIGHT",
+      "clue": "`await page.getByRole('button').click()` : tests de bout en bout dans un navigateur.",
+      "alt": ["Outil de Microsoft qui pilote Chromium, Firefox et WebKit."],
+      "fact": "Ce jeu est testé avec lui sur cinq tailles d'écran à chaque pull request."
+    },
+    {
+      "answer": "SMOKE",
+      "clue": "Juste après le déploiement, `curl /health` et trois parcours vitaux : ___ test.",
+      "alt": ["Vérification rapide que rien ne prend feu avant de tester plus loin."],
+      "fact": "Le nom vient de l'électronique : on branche la carte et on regarde si de la fumée s'en échappe."
+    },
+    {
+      "answer": "PROPERTY",
+      "clue": "`@ForAll List<Integer> l` : mille entrées au hasard, une règle toujours vraie.",
+      "alt": ["Test ___-based : une règle générale plutôt que des exemples."],
+      "fact": "QuickCheck l'a popularisé en Haskell en 1999 ; jqwik fait la même chose en Java."
+    },
+    {
+      "answer": "FUZZING",
+      "clue": "Envoyer des milliers d'entrées aléatoires ou malformées pour faire planter le code.",
+      "alt": ["Technique qui a trouvé des milliers de failles dans les navigateurs."],
+      "fact": "Le projet OSS-Fuzz de Google tourne en continu sur plus de mille projets open source."
+    },
+    {
+      "answer": "ARCHUNIT",
+      "clue": "`classes().that().resideInAPackage(\"..domaine..\")…` : l'architecture testée en JUnit.",
+      "alt": ["Bibliothèque Java qui fait échouer un test si une couche dépend de la mauvaise."],
+      "fact": "Elle transforme une règle d'architecture écrite sur un wiki en test qui casse le build."
+    },
+    {
+      "answer": "GHERKIN",
+      "clue": "`Étant donné un panier vide, Quand j'ajoute un livre, Alors…` : la syntaxe des scénarios.",
+      "alt": ["Le langage des fichiers .feature lus par Cucumber."],
+      "fact": "Il existe en plus de 70 langues : en français, ses mots-clés sont « Soit », « Quand » et « Alors »."
+    },
+    {
+      "answer": "JMH",
+      "clue": "`@Benchmark` et `@Warmup` : l'outil d'OpenJDK pour mesurer un bout de code Java.",
+      "alt": ["Java Microbenchmark Harness."],
+      "fact": "Un chronométrage fait à la main mesure souvent le JIT qui chauffe, pas le code : il gère cette mise en route."
     }
   ]
 }

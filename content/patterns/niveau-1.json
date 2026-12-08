@@ -2,7 +2,8 @@
   "theme": "patterns",
   "level": 1,
   "title": "Les incontournables",
-  "seed": 11,
+  "seed": 10,
+  "dense": true,
   "mystery": {
     "answer": "CONCEPTION",
     "clue": "Un design pattern est un patron de ___ : une solution éprouvée à un problème récurrent.",
@@ -68,6 +69,30 @@
       "clue": "Famille de patrons qui assemble classes et objets.",
       "alt": ["Adaptateur, Façade et Décorateur appartiennent à cette famille."],
       "fact": "Les sept patrons de structure du GoF : Adaptateur, Pont, Composite, Décorateur, Façade, Poids-mouche et Proxy."
+    },
+    {
+      "answer": "UML",
+      "clue": "Langage de diagrammes pour dessiner les classes et leurs relations.",
+      "alt": ["Ses diagrammes de classes montrent les patrons en boîtes et en flèches."],
+      "fact": "Ses trois auteurs, Booch, Rumbaugh et Jacobson, étaient surnommés « les trois amigos »."
+    },
+    {
+      "answer": "KISS",
+      "clue": "Principe : garder la solution la plus simple possible.",
+      "alt": ["Keep It Simple, Stupid."],
+      "fact": "Il vient de l'aéronautique américaine des années 1960 : un avion devait se réparer avec des outils de base."
+    },
+    {
+      "answer": "YAGNI",
+      "clue": "Principe : ne pas coder une fonction tant qu'on n'en a pas besoin.",
+      "alt": ["You Aren't Gonna Need It."],
+      "fact": "Il vient de l'Extreme Programming : chaque ligne écrite « au cas où » doit être testée et maintenue pour rien."
+    },
+    {
+      "answer": "SPAGHETTI",
+      "clue": "Code emmêlé où tout dépend de tout, sans organisation claire.",
+      "alt": ["Le code ___ : tirer un fil fait bouger toute l'assiette."],
+      "fact": "C'est un anti-patron : une mauvaise solution récurrente, qu'on apprend à reconnaître comme les bonnes."
     }
   ]
 }
