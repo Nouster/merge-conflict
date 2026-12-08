@@ -53,6 +53,8 @@ function fiches(): Plugin {
               explication: inline(d.explication),
               phrase: plainText(inline(d.phrase)),
             })),
+            // #214 Pas à pas (modèle graphe git), sous « En pratique »
+            pasAPas: meta.pas_a_pas ?? null,
           };
         }
       }
