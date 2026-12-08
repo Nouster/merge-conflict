@@ -1,5 +1,6 @@
 import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
+import { trackFor } from "./musiccore";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
 import { closeCompare, isCompareOpen, openCompare } from "./confusion";
@@ -188,7 +189,7 @@ export class Game {
     this.selectWord(0);
     // Le navigateur n'autorise le son qu'après un geste du joueur : la musique part alors (mute.ts)
     sound.setLevel(0);
-    if (!this.hotfix) sound.startMusic(); // #204 le Hotfix a sa propre musique
+    if (!this.hotfix) sound.startMusic(trackFor(this.grid.theme)); // #221 la piste de la branche ; #204 le Hotfix a sa propre musique
     this.emit({ type: "start", level: this.grid.level });
   }
 

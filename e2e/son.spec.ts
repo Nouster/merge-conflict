@@ -4,7 +4,7 @@ import { guessMystery, loadGrid, open, ordered, selectWord, solveWord, typeWord 
 // #16 Ambiance lo-fi qui suit le combo · #17 Effets sonores « dev »
 // Le jeu tient un journal des sons demandés (window.__mcSound) : on vérifie ce qui est joué, et quand.
 
-type SoundLog = { events: string[]; music: { playing: boolean; level: number; crashes: number } };
+type SoundLog = { events: string[]; music: { playing: boolean; level: number; crashes: number; track: string | null; bpm: number } };
 const log = (page: Page) => page.evaluate(() => (window as unknown as { __mcSound: SoundLog }).__mcSound);
 const events = async (page: Page) => (await log(page)).events;
 const g1 = loadGrid("poo", 1);
@@ -88,12 +88,14 @@ test.describe("#203 Son activé par défaut", () => {
     await expect(hint).toHaveCount(0);
   });
 
-  test("la musique s'arrête en quittant la grille", async ({ page }) => {
+  test("#221 en quittant la grille, la piste de l'accueil prend le relais ; les Notions sont au calme", async ({ page }) => {
     await open(page, g1);
     await page.locator(".clue-list li").first().click();
-    await expect.poll(async () => (await log(page)).music.playing).toBe(true);
+    await expect.poll(async () => (await log(page)).music.track).toBe("poo");
     await page.goto("./#/");
     await expect(page.locator("a.level").first()).toBeVisible();
+    expect((await log(page)).music.track).toBe("home");
+    await page.goto("./#/notions");
     expect((await log(page)).music.playing).toBe(false);
   });
 });
