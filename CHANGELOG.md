@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: The UPSTREAM and REMOTE notion cards now agree: upstream is both the branch you track and, in a fork, the name of the original repository
 - fix: On phones, the music now starts on your first tap every time, including after a call or after coming back to the app
 - fix: The home music now starts as soon as the intro ends: the intro waits for you to tap "Jouer →" (or skip it), since browsers only allow sound after a first tap
 - feat: Music by branch: each branch now has its own electro track (lo-fi for Git, nu-jazz for SQL, piano house for OOP, echoing synth arps for Design Patterns, minimal techno for Testing, synthwave for DevOps) that speeds up and opens up with your combo, and the git graph has a calm track of its own; tracks crossfade when you switch screens, and the first time you open a branch, a toast tells you a new track is unlocked
