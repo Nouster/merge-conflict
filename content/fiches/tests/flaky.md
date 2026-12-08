@@ -8,6 +8,15 @@ docs:
     url: https://martinfowler.com/articles/nonDeterminism.html
   - titre: JUnit 5 User Guide – Repeated Tests
     url: https://docs.junit.org/5.13.0/user-guide/#writing-tests-repeated-tests
+defis:
+  - affirmation: "Un `sleep` plus long corrige un test flaky."
+    reponse: faux
+    explication: "Le test devient lent et reste instable."
+    phrase: "Corriger avec un `sleep` plus long : le test devient lent et reste instable."
+  - affirmation: "Un test instable est un bug à corriger."
+    reponse: vrai
+    explication: "Dans le test ou dans le code."
+    phrase: "Un test instable est un bug à corriger, dans le test ou dans le code."
 ---
 
 ## Définition

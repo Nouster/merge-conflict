@@ -6,6 +6,15 @@ voir_aussi: [ROLLBACK, MONITORING, ALERTE, DEPLOIEMENT]
 docs:
   - titre: Martin Fowler – Canary Release
     url: https://martinfowler.com/bliki/CanaryRelease.html
+defis:
+  - affirmation: "Avec un canary, on décide de passer à plus de trafic selon des métriques."
+    reponse: vrai
+    explication: "Pas à l'aveugle."
+    phrase: "Décider sur des métriques."
+  - affirmation: "Un canary minuscule suffit toujours."
+    reponse: faux
+    explication: "Trop petit, on ne voit rien."
+    phrase: "Un canary trop petit pour voir quoi que ce soit."
 ---
 
 ## Définition

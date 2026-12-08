@@ -6,6 +6,15 @@ voir_aussi: [INTERFACE, STREAM, DELEGATION]
 docs:
   - titre: Tutoriel Java (Oracle) – Lambda Expressions
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html
+defis:
+  - affirmation: "Une variable locale utilisée dans une lambda doit être effectivement `final`."
+    reponse: vrai
+    explication: "On ne peut pas la modifier."
+    phrase: "Variables capturées effectivement final."
+  - affirmation: "Une lambda peut implémenter n'importe quelle interface."
+    reponse: faux
+    explication: "Seulement une interface fonctionnelle (une seule méthode abstraite)."
+    phrase: "Implémente une interface fonctionnelle."
 ---
 
 ## Définition

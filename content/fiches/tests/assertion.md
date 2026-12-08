@@ -8,6 +8,15 @@ docs:
     url: https://docs.junit.org/5.13.0/user-guide/#writing-tests-assertions
   - titre: Javadoc – Assertions (JUnit 5)
     url: https://docs.junit.org/5.13.0/api/org.junit.jupiter.api/org/junit/jupiter/api/Assertions.html
+defis:
+  - affirmation: "Un test sans assertion passe toujours."
+    reponse: vrai
+    explication: "Il ne vérifie rien."
+    phrase: "Écrire un test sans assertion : il passe toujours et ne vérifie rien."
+  - affirmation: "Dans `assertEquals`, on met l'obtenu en premier."
+    reponse: faux
+    explication: "L'attendu d'abord, sinon le message d'échec est trompeur."
+    phrase: "`assertEquals(attendu, obtenu)` : l'attendu d'abord."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [STATUS, ADD, LOG, CONFLIT]
 docs:
   - titre: Documentation Git – git diff
     url: https://git-scm.com/docs/git-diff
+defis:
+  - affirmation: "`git diff` montre aussi les modifications déjà indexées."
+    reponse: faux
+    explication: "Il faut `--staged` pour les voir."
+    phrase: "Ne regarder que `git diff` et oublier ce qui est déjà indexé (`--staged`)."
+  - affirmation: "Dans un diff, `+` marque une ligne ajoutée et `-` une ligne supprimée."
+    reponse: vrai
+    explication: "C'est la convention de lecture."
+    phrase: "`+` ajouté, `-` supprimé."
 ---
 
 ## Définition

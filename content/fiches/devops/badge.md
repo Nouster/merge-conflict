@@ -6,6 +6,15 @@ voir_aussi: [WORKFLOW, PIPELINE, BUILD]
 docs:
   - titre: Documentation GitHub Actions – Ajouter un badge
     url: https://docs.github.com/fr/actions/monitoring-and-troubleshooting-workflows/monitoring-workflows/adding-a-workflow-status-badge
+defis:
+  - affirmation: "Un badge de CI reste correct même si le workflow est renommé."
+    reponse: faux
+    explication: "L'image ne s'affiche plus."
+    phrase: "Pointer vers un workflow renommé : l'image ne s'affiche plus."
+  - affirmation: "Un badge de CI se met à jour tout seul."
+    reponse: vrai
+    explication: "Vert ou rouge selon le dernier run."
+    phrase: "Vert ou rouge, mis à jour tout seul."
 ---
 
 ## Définition

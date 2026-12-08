@@ -6,6 +6,15 @@ voir_aussi: [DEPLOIEMENT, ENVIRONNEMENT, CONTENEUR]
 docs:
   - titre: Wikipédia – Serveur informatique
     url: https://fr.wikipedia.org/wiki/Serveur_informatique
+defis:
+  - affirmation: "Modifier un serveur à la main en production est sans conséquence."
+    reponse: faux
+    explication: "Il devient impossible à recréer."
+    phrase: "Modifier un serveur à la main en production : il devient impossible à recréer."
+  - affirmation: "Un serveur doit être jetable et recréable à l'identique."
+    reponse: vrai
+    explication: "Décrit dans du code."
+    phrase: "Jetable et recréable à l'identique."
 ---
 
 ## Définition

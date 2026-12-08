@@ -6,6 +6,15 @@ voir_aussi: [SELECT, WHERE, JOINTURE]
 docs:
   - titre: Documentation PostgreSQL – Querying a Table
     url: https://www.postgresql.org/docs/current/tutorial-select.html
+defis:
+  - affirmation: "Une requête SQL décrit la méthode à suivre pour trouver le résultat."
+    reponse: faux
+    explication: "Elle décrit le résultat, pas la méthode."
+    phrase: "SQL décrit le résultat, pas la méthode."
+  - affirmation: "Une requête par ligne lancée dans une boucle Java, c'est le problème « N+1 »."
+    reponse: vrai
+    explication: "Une seule requête bien écrite remplace la boucle."
+    phrase: "Écrire des boucles en Java qui lancent une requête par ligne (problème « N+1 »)."
 ---
 
 ## Définition

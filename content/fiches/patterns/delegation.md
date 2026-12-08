@@ -6,6 +6,15 @@ voir_aussi: [COMPOSITION, PROXY, DECORATEUR]
 docs:
   - titre: Wikipedia – Delegation pattern
     url: https://en.wikipedia.org/wiki/Delegation_pattern
+defis:
+  - affirmation: "Hériter d'une classe pour réutiliser deux méthodes n'apporte que ces deux méthodes."
+    reponse: faux
+    explication: "On hérite aussi de toutes les autres."
+    phrase: "Hériter d'une classe juste pour réutiliser deux méthodes : on hérite aussi de toutes les autres."
+  - affirmation: "Exposer l'objet délégué par un getter fait perdre le contrôle."
+    reponse: vrai
+    explication: "On n'expose que ce qui a du sens."
+    phrase: "Exposer l'objet délégué (getter sur la liste interne) : on perd le contrôle."
 ---
 
 ## Définition

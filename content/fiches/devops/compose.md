@@ -6,6 +6,15 @@ voir_aussi: [DOCKER, VOLUME, YAML, CONTENEUR]
 docs:
   - titre: Documentation Docker – Docker Compose
     url: https://docs.docker.com/compose/
+defis:
+  - affirmation: "Entre conteneurs Compose, on utilise le nom du service plutôt que `localhost`."
+    reponse: vrai
+    explication: "Chaque conteneur a son propre localhost."
+    phrase: "Utiliser `localhost` entre conteneurs : chaque conteneur a son propre localhost, on utilise le nom du service."
+  - affirmation: "`depends_on` attend que la base soit prête à répondre."
+    reponse: faux
+    explication: "Il attend seulement qu'elle démarre."
+    phrase: "Croire que `depends_on` attend que la base soit prête : il attend seulement qu'elle démarre."
 ---
 
 ## Définition

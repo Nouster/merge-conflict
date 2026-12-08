@@ -6,6 +6,15 @@ voir_aussi: [PRIVE, HERITAGE, ENCAPSULATION]
 docs:
   - titre: The Java Tutorials – Controlling Access to Members of a Class
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html
+defis:
+  - affirmation: "En Java, `protected` donne aussi accès aux classes du même package."
+    reponse: vrai
+    explication: "Ce point surprend souvent."
+    phrase: "En Java, `protected` donne **aussi** accès à toutes les classes du même package, ce qui surprend souvent."
+  - affirmation: "`protected` est plus restreint que l'absence de modificateur."
+    reponse: faux
+    explication: "Il est plus large : il ajoute les classes filles."
+    phrase: "Plus large que l'absence de modificateur (package seulement), plus restreint que `public`."
 ---
 
 ## Définition

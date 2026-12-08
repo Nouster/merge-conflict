@@ -6,6 +6,15 @@ voir_aussi: [COMMIT, DIFF, ADD]
 docs:
   - titre: Pro Git – Rudiments de Git
     url: https://git-scm.com/book/fr/v2/D%C3%A9marrage-rapide-Rudiments-de-Git
+defis:
+  - affirmation: "Git stocke des instantanés complets, pas des diffs."
+    reponse: vrai
+    explication: "Les diffs sont calculés à la demande."
+    phrase: "Les diffs sont calculés, pas stockés."
+  - affirmation: "Un fichier inchangé est dupliqué à chaque commit."
+    reponse: faux
+    explication: "Les fichiers identiques sont partagés."
+    phrase: "Les fichiers identiques sont partagés."
 ---
 
 ## Définition

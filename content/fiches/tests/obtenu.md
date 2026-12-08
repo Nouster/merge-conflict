@@ -6,6 +6,15 @@ voir_aussi: [ATTENDU, ASSERTION, ECHEC]
 docs:
   - titre: Guide utilisateur JUnit 5
     url: https://junit.org/junit5/docs/current/user-guide/
+defis:
+  - affirmation: "Dans `assertEquals`, l'obtenu est le premier argument."
+    reponse: faux
+    explication: "C'est `assertEquals(attendu, obtenu)`."
+    phrase: "`assertEquals(attendu, obtenu)`."
+  - affirmation: "L'obtenu est ce que le code a vraiment produit."
+    reponse: vrai
+    explication: "À comparer à l'attendu."
+    phrase: "Ce que le code a vraiment produit."
 ---
 
 ## Définition

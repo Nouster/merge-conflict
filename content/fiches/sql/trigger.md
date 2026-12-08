@@ -6,6 +6,15 @@ voir_aussi: [PROCEDURE, TRANSACTION, CONTRAINTE]
 docs:
   - titre: Documentation PostgreSQL – CREATE TRIGGER
     url: https://www.postgresql.org/docs/current/sql-createtrigger.html
+defis:
+  - affirmation: "Un trigger ne ralentit pas les écritures sur la table."
+    reponse: faux
+    explication: "Il s'exécute à chaque écriture."
+    phrase: "Oublier qu'un trigger ralentit chaque écriture sur la table."
+  - affirmation: "Un trigger est invisible quand on lit le code Java."
+    reponse: vrai
+    explication: "D'où l'importance de le documenter."
+    phrase: "À documenter : il est invisible côté application."
 ---
 
 ## Définition

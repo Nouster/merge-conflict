@@ -6,6 +6,15 @@ voir_aussi: [MERGE, SQUASH, PULL, CONFLIT]
 docs:
   - titre: Documentation Git – git rebase
     url: https://git-scm.com/docs/git-rebase
+defis:
+  - affirmation: "`git rebase --abort` ramène à l'état d'avant le rebase."
+    reponse: vrai
+    explication: "Utile en cas de conflit."
+    phrase: "Paniquer pendant un conflit : `git rebase --abort` ramène à l'état de départ."
+  - affirmation: "On peut rebaser une branche partagée sans gêner les collègues."
+    reponse: faux
+    explication: "Leur historique devient incompatible."
+    phrase: "Rebaser une branche partagée : les collègues se retrouvent avec un historique incompatible."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [DOCKER, IMAGE, ORCHESTRATION, VOLUME]
 docs:
   - titre: Documentation Docker – What is a container?
     url: https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/
+defis:
+  - affirmation: "Un conteneur embarque son propre noyau, comme une machine virtuelle."
+    reponse: faux
+    explication: "Il partage le noyau de l'hôte."
+    phrase: "Partage le noyau de l'hôte."
+  - affirmation: "Les changements faits dans un conteneur en cours disparaissent à sa recréation."
+    reponse: vrai
+    explication: "Il est éphémère."
+    phrase: "Modifier un conteneur en cours d'exécution : les changements disparaissent à la recréation."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [PROTOTYPE, FABRIQUE, COMPOSITE]
 docs:
   - titre: Refactoring.Guru – Poids-mouche
     url: https://refactoring.guru/fr/design-patterns/flyweight
+defis:
+  - affirmation: "Comparer deux `Integer` avec `==` est toujours fiable."
+    reponse: faux
+    explication: "Vrai jusqu'à 127, faux au-delà : utiliser `equals()`."
+    phrase: "Comparer des `Integer` avec `==` : vrai jusqu'à 127, faux au-delà."
+  - affirmation: "Les objets partagés d'un Poids-mouche doivent être immuables."
+    reponse: vrai
+    explication: "Sinon, en modifier un les modifie tous."
+    phrase: "Les objets partagés doivent être immuables."
 ---
 
 ## Définition

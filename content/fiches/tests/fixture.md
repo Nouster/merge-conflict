@@ -6,6 +6,15 @@ voir_aussi: [STUB, PARAMETRE, ISOLATION]
 docs:
   - titre: JUnit 5 User Guide – Test Instance Lifecycle
     url: https://docs.junit.org/5.13.0/user-guide/#writing-tests-test-instance-lifecycle
+defis:
+  - affirmation: "Un état `static` modifiable partagé entre tests peut faire influencer un test par un autre."
+    reponse: vrai
+    explication: "Chaque test doit partir du même état."
+    phrase: "Partager un état modifiable entre les tests (`static`) : un test en influence un autre."
+  - affirmation: "`@BeforeAll` est le choix par défaut pour préparer une fixture."
+    reponse: faux
+    explication: "`@BeforeEach` par défaut ; `@BeforeAll` seulement si coûteux et non modifié."
+    phrase: "`@BeforeEach` par défaut, `@BeforeAll` seulement si c'est coûteux et non modifié."
 ---
 
 ## Définition

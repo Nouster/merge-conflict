@@ -8,6 +8,15 @@ docs:
     url: https://sre.google/sre-book/monitoring-distributed-systems/
   - titre: Prometheus – Overview
     url: https://prometheus.io/docs/introduction/overview/
+defis:
+  - affirmation: "Le monitoring mesure ce que vit l'utilisateur, pas seulement le CPU."
+    reponse: vrai
+    explication: "Latence, trafic, erreurs, saturation."
+    phrase: "Mesurer ce que vit l'utilisateur."
+  - affirmation: "Plus il y a de tableaux de bord, meilleur est le monitoring."
+    reponse: faux
+    explication: "Des dizaines que personne ne regarde ne servent à rien."
+    phrase: "Des dizaines de tableaux de bord que personne ne regarde."
 ---
 
 ## Définition

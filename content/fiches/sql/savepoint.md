@@ -6,6 +6,15 @@ voir_aussi: [TRANSACTION, ROLLBACK, ACID]
 docs:
   - titre: Documentation PostgreSQL – SAVEPOINT
     url: https://www.postgresql.org/docs/current/sql-savepoint.html
+defis:
+  - affirmation: "`ROLLBACK TO` termine la transaction."
+    reponse: faux
+    explication: "Il faut encore `COMMIT` ou `ROLLBACK`."
+    phrase: "Croire que `ROLLBACK TO` termine la transaction : il faut encore `COMMIT` ou `ROLLBACK`."
+  - affirmation: "`ROLLBACK TO` annule seulement ce qui suit le point de retour."
+    reponse: vrai
+    explication: "La transaction continue ensuite."
+    phrase: "`ROLLBACK TO` annule seulement la fin."
 ---
 
 ## Définition

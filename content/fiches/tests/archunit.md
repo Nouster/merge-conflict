@@ -6,6 +6,15 @@ voir_aussi: [JUNIT, LINT, SONAR]
 docs:
   - titre: ArchUnit – User Guide
     url: https://www.archunit.org/userguide/html/000_Index.html
+defis:
+  - affirmation: "Une règle ArchUnit qui passe prouve toujours que l'architecture est respectée."
+    reponse: faux
+    explication: "Si elle ne scanne pas les bons paquets, elle ne regarde rien."
+    phrase: "Oublier de scanner les bons paquets : la règle passe parce qu'elle ne regarde rien."
+  - affirmation: "Avec ArchUnit, l'architecture est vérifiée par un test JUnit."
+    reponse: vrai
+    explication: "Une couche interdite casse le build."
+    phrase: "L'architecture vérifiée par un test JUnit."
 ---
 
 ## Définition

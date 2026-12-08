@@ -8,6 +8,15 @@ docs:
     url: https://fr.wikipedia.org/wiki/Singleton_(patron_de_conception)
   - titre: The Java Tutorials – Enum Types
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/enum.html
+defis:
+  - affirmation: "La version paresseuse `if (instance == null) instance = new ...` n'est pas sûre avec plusieurs threads."
+    reponse: vrai
+    explication: "Deux threads peuvent créer deux instances."
+    phrase: "La version paresseuse (`if (instance == null) instance = new ...`) n'est pas sûre avec plusieurs threads."
+  - affirmation: "Un singleton rend les tests plus faciles."
+    reponse: faux
+    explication: "Il cache une variable globale, impossible à remplacer."
+    phrase: "C'est une **variable globale déguisée** : les dépendances sont cachées et les tests deviennent difficiles (impossible de remplacer l'instance)."
 ---
 
 ## Définition

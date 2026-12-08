@@ -6,6 +6,15 @@ voir_aussi: [PATRON, KISS, STRUCTURE]
 docs:
   - titre: Wikipédia – Programmation spaghetti
     url: https://fr.wikipedia.org/wiki/Programmation_spaghetti
+defis:
+  - affirmation: "On démêle un code spaghetti par petits refactorings, avec des tests."
+    reponse: vrai
+    explication: "Pas en réécrivant tout d'un coup."
+    phrase: "Tout réécrire d'un coup : on démêle par petits refactorings, avec des tests."
+  - affirmation: "Ajouter un `if` pour chaque bug garde le code propre."
+    reponse: faux
+    explication: "Le plat s'emmêle."
+    phrase: "Ajouter un `if` de plus « juste pour ce cas » à chaque bug : le plat s'emmêle."
 ---
 
 ## Définition

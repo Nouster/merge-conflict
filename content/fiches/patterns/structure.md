@@ -6,6 +6,15 @@ voir_aussi: [ADAPTATEUR, DECORATEUR, FACADE, CREATION, COMPOSITE]
 docs:
   - titre: Refactoring.Guru – Patrons structurels
     url: https://refactoring.guru/fr/design-patterns/structural-patterns
+defis:
+  - affirmation: "Décorateur et Proxy ont la même forme mais des intentions différentes."
+    reponse: vrai
+    explication: "C'est l'intention qui les distingue."
+    phrase: "Confondre les patrons qui ont la même forme (Décorateur et Proxy) : c'est l'intention qui les distingue."
+  - affirmation: "Les patrons de structure s'appuient surtout sur l'héritage."
+    reponse: faux
+    explication: "Ils assemblent des objets plutôt qu'hériter."
+    phrase: "Assembler des objets plutôt qu'hériter."
 ---
 
 ## Définition

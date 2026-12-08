@@ -8,6 +8,15 @@ docs:
     url: https://refactoring.com/
   - titre: Martin Fowler – Test Driven Development
     url: https://martinfowler.com/bliki/TestDrivenDevelopment.html
+defis:
+  - affirmation: "Les tests restent au vert avant, pendant et après un refactoring."
+    reponse: vrai
+    explication: "Le comportement ne change pas."
+    phrase: "Tests au vert avant, pendant et après."
+  - affirmation: "On peut mélanger refactoring et nouvelle fonctionnalité dans le même commit."
+    reponse: faux
+    explication: "Des petits pas, chacun dans son commit."
+    phrase: "Mélanger refactoring et nouvelle fonctionnalité dans le même commit."
 ---
 
 ## Définition

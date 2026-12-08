@@ -6,6 +6,15 @@ voir_aussi: [FIXTURE, COUVERTURE, REGRESSION]
 docs:
   - titre: JUnit 5 User Guide – Parameterized Tests
     url: https://docs.junit.org/5.13.0/user-guide/#writing-tests-parameterized-tests
+defis:
+  - affirmation: "Ajouter `@Test` en plus de `@ParameterizedTest` fait échouer la méthode."
+    reponse: vrai
+    explication: "Elle est lancée sans arguments."
+    phrase: "Mettre `@Test` en plus de `@ParameterizedTest` : la méthode est lancée sans arguments et échoue."
+  - affirmation: "Un test paramétré peut regrouper des cas qui testent des règles différentes."
+    reponse: faux
+    explication: "Un test paramétré = une seule règle."
+    phrase: "Regrouper des cas qui testent des règles différentes : un test paramétré = une seule règle."
 ---
 
 ## Définition

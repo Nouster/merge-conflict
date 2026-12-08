@@ -8,6 +8,15 @@ docs:
     url: https://docs.junit.org/5.13.0/user-guide/#writing-tests-annotations
   - titre: The Java Tutorials – Annotations
     url: https://docs.oracle.com/javase/tutorial/java/annotations/
+defis:
+  - affirmation: "Une méthode de test sans `@Test` n'est jamais lancée, sans aucun signalement."
+    reponse: vrai
+    explication: "Le test semble absent, pas en échec."
+    phrase: "Oublier `@Test` : la méthode n'est jamais lancée, et rien ne le signale."
+  - affirmation: "`org.junit.Test` est l'annotation de JUnit 5."
+    reponse: faux
+    explication: "C'est celle de JUnit 4 ; JUnit 5 utilise `org.junit.jupiter.api.Test`."
+    phrase: "Importer `org.junit.Test` (JUnit 4) dans un projet JUnit 5."
 ---
 
 ## Définition

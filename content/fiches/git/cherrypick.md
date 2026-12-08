@@ -6,6 +6,15 @@ voir_aussi: [REVERT, REBASE, BRANCHE]
 docs:
   - titre: Documentation Git – git cherry-pick
     url: https://git-scm.com/docs/git-cherry-pick
+defis:
+  - affirmation: "Un commit cueilli garde le même identifiant que l'original."
+    reponse: faux
+    explication: "Il est recréé avec un identifiant différent."
+    phrase: "L'utiliser à la place des fusions : les mêmes changements existent en double avec des identifiants différents."
+  - affirmation: "`cherry-pick -x` garde la trace du commit d'origine."
+    reponse: vrai
+    explication: "Le message mentionne l'identifiant source."
+    phrase: "`-x` pour garder la trace."
 ---
 
 ## Définition

@@ -8,6 +8,15 @@ docs:
     url: https://docs.github.com/en/actions
   - titre: Martin Fowler – Continuous Integration
     url: https://martinfowler.com/articles/continuousIntegration.html
+defis:
+  - affirmation: "Une pipeline se décrit dans un fichier versionné."
+    reponse: vrai
+    explication: "Pas à la main dans une interface."
+    phrase: "Décrite dans un fichier versionné."
+  - affirmation: "On peut fusionner quand la pipeline est rouge si on est pressé."
+    reponse: faux
+    explication: "Elle doit rester au vert sur la branche principale."
+    phrase: "Ignorer une pipeline rouge et fusionner quand même."
 ---
 
 ## Définition

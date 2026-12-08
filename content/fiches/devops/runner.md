@@ -6,6 +6,15 @@ voir_aussi: [JOB, CACHE, PIPELINE]
 docs:
   - titre: GitHub Docs – About GitHub-hosted runners
     url: https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners
+defis:
+  - affirmation: "Un runner hébergé est neuf à chaque job."
+    reponse: vrai
+    explication: "Il ne garde rien d'un job à l'autre."
+    phrase: "Hébergé : neuf à chaque fois."
+  - affirmation: "Un runner auto-hébergé sur un dépôt public est sans danger."
+    reponse: faux
+    explication: "N'importe qui peut y faire tourner du code."
+    phrase: "Un runner auto-hébergé sur un dépôt public : n'importe qui peut y faire tourner du code."
 ---
 
 ## Définition

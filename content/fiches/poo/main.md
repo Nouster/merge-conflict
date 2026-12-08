@@ -6,6 +6,15 @@ voir_aussi: [METHODE, STATIQUE, CLASSE]
 docs:
   - titre: Tutoriel Java (Oracle) – Hello World
     url: https://docs.oracle.com/javase/tutorial/getStarted/application/index.html
+defis:
+  - affirmation: "Sans `static`, la JVM ne trouve pas la méthode `main`."
+    reponse: vrai
+    explication: "Aucun objet n'existe encore au démarrage."
+    phrase: "Oublier `static` : la JVM ne la trouve pas."
+  - affirmation: "Il est conseillé de mettre toute l'application dans `main`."
+    reponse: faux
+    explication: "`main` doit juste lancer le reste."
+    phrase: "Mettre toute l'application dans `main` : elle doit juste lancer le reste."
 ---
 
 ## Définition

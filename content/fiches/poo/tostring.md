@@ -6,6 +6,15 @@ voir_aussi: [EQUALS, HASHCODE, OBJET]
 docs:
   - titre: Javadoc – Object.toString
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#toString()
+defis:
+  - affirmation: "Un mot de passe affiché par `toString` peut finir dans les journaux."
+    reponse: vrai
+    explication: "Ne jamais y mettre de données sensibles."
+    phrase: "Y mettre des données sensibles (mot de passe) : elles finissent dans les journaux."
+  - affirmation: "Comparer deux `toString` est une bonne façon de comparer deux objets."
+    reponse: faux
+    explication: "Il est fait pour être lu, pas analysé."
+    phrase: "S'en servir dans la logique du programme (comparer deux `toString`) : il est fait pour être lu, pas analysé."
 ---
 
 ## Définition

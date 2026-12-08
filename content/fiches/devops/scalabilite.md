@@ -6,6 +6,15 @@ voir_aussi: [KUBERNETES, ORCHESTRATION, MONITORING, RESILIENCE]
 docs:
   - titre: Documentation Kubernetes – Horizontal Pod Autoscaling
     url: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/
+defis:
+  - affirmation: "Une session gardée en mémoire d'une instance n'empêche pas d'ajouter des instances."
+    reponse: faux
+    explication: "Impossible d'en ajouter d'autres sans la perdre."
+    phrase: "Garder la session utilisateur en mémoire d'une instance : impossible d'en ajouter d'autres."
+  - affirmation: "Mettre l'application à l'échelle sans la base peut faire de la base le goulot."
+    reponse: vrai
+    explication: "Toute la chaîne doit suivre."
+    phrase: "Mettre à l'échelle l'application sans la base de données, qui devient le goulot."
 ---
 
 ## Définition

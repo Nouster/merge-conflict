@@ -6,6 +6,15 @@ voir_aussi: [SQUASH, AMEND, REBASE]
 docs:
   - titre: Documentation Git – git commit
     url: https://git-scm.com/docs/git-commit
+defis:
+  - affirmation: "Avec `--autosquash`, un commit fixup se range tout seul au bon endroit."
+    reponse: vrai
+    explication: "Lors d'un rebase interactif."
+    phrase: "`--autosquash` le range tout seul."
+  - affirmation: "`fixup` garde les deux messages, comme `squash`."
+    reponse: faux
+    explication: "`fixup` jette le sien ; c'est `squash` qui garde les deux."
+    phrase: "Le confondre avec `squash`, qui garde les deux messages à fusionner."
 ---
 
 ## Définition

@@ -8,6 +8,15 @@ docs:
     url: https://git-scm.com/docs/git-init
   - titre: Pro Git (en français)
     url: https://git-scm.com/book/fr/v2
+defis:
+  - affirmation: "Supprimer le dossier `.git` efface tout l'historique local."
+    reponse: vrai
+    explication: "Le dépôt, c'est lui."
+    phrase: "Supprimer le dossier `.git` : tout l'historique local disparaît."
+  - affirmation: "Un clone ne contient que la dernière version des fichiers."
+    reponse: faux
+    explication: "Chaque clone est un dépôt complet."
+    phrase: "Chaque clone est un dépôt complet."
 ---
 
 ## Définition

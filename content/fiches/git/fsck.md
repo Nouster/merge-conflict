@@ -6,6 +6,15 @@ voir_aussi: [REFLOG, STASH, RESET]
 docs:
   - titre: Documentation Git – git fsck
     url: https://git-scm.com/docs/git-fsck
+defis:
+  - affirmation: "`git gc` finit par effacer les objets orphelins."
+    reponse: vrai
+    explication: "Il faut agir avant son passage."
+    phrase: "Attendre trop longtemps : le ramasse-miettes (`git gc`) finit par effacer les objets orphelins."
+  - affirmation: "`git fsck` est le premier réflexe pour retrouver un commit perdu."
+    reponse: faux
+    explication: "Le reflog suffit presque toujours ; fsck est le dernier recours."
+    phrase: "Dernier recours après le reflog."
 ---
 
 ## Définition

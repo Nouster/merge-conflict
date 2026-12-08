@@ -6,6 +6,15 @@ voir_aussi: [COMMIT, SQUASH, REFLOG]
 docs:
   - titre: Documentation Git – git commit
     url: https://git-scm.com/docs/git-commit
+defis:
+  - affirmation: "Un commit amendé change d'identifiant."
+    reponse: vrai
+    explication: "Il est recréé, d'où un push refusé s'il était déjà poussé."
+    phrase: "Nouvel identifiant."
+  - affirmation: "Amender un commit déjà poussé et partagé ne pose aucun problème."
+    reponse: faux
+    explication: "Les collègues ont encore l'ancien commit."
+    phrase: "Amender un commit déjà poussé et partagé : les collègues ont l'ancien."
 ---
 
 ## Définition

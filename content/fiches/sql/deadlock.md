@@ -6,6 +6,15 @@ voir_aussi: [VERROU, TRANSACTION, ROLLBACK]
 docs:
   - titre: Documentation PostgreSQL – Deadlocks
     url: https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS
+defis:
+  - affirmation: "Après un deadlock, la base relance toute seule la transaction annulée."
+    reponse: faux
+    explication: "C'est à l'application de la relancer."
+    phrase: "Ne pas prévoir de nouvel essai : la transaction annulée par la base doit être relancée par l'application."
+  - affirmation: "Verrouiller toujours dans le même ordre évite les deadlocks."
+    reponse: vrai
+    explication: "Deux transactions ne s'attendent plus en cercle."
+    phrase: "Verrouiller toujours dans le même ordre."
 ---
 
 ## Définition

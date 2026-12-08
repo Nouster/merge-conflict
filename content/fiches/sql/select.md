@@ -6,6 +6,15 @@ voir_aussi: [WHERE, TRI, JOINTURE, REQUETE]
 docs:
   - titre: Documentation PostgreSQL – SELECT
     url: https://www.postgresql.org/docs/current/sql-select.html
+defis:
+  - affirmation: "`SELECT *` est recommandé dans le code d'une application."
+    reponse: faux
+    explication: "On charge des colonnes inutiles et le code casse si la table change."
+    phrase: "`SELECT *` dans le code d'une application : on charge des colonnes inutiles et le code casse si la table change."
+  - affirmation: "Il vaut mieux filtrer et trier dans la base que dans Java."
+    reponse: vrai
+    explication: "La base est faite pour ça."
+    phrase: "Filtrer et trier dans la base."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [TABLE, LIGNE, SCHEMA]
 docs:
   - titre: Documentation PostgreSQL – Table Basics
     url: https://www.postgresql.org/docs/current/ddl-basics.html
+defis:
+  - affirmation: "Des colonnes `tel1`, `tel2`, `tel3` sont une bonne façon de stocker plusieurs numéros."
+    reponse: faux
+    explication: "Il faut une autre table."
+    phrase: "Créer des colonnes numérotées (`tel1`, `tel2`, `tel3`) : il faut une autre table."
+  - affirmation: "Une colonne ne doit contenir qu'une seule information."
+    reponse: vrai
+    explication: "Pas « Lyon, 69000 » dans la même case."
+    phrase: "Une seule information par colonne."
 ---
 
 ## Définition

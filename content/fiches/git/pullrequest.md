@@ -6,6 +6,15 @@ voir_aussi: [MERGE, FORK, SQUASH, REBASE]
 docs:
   - titre: GitHub Docs – About pull requests
     url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
+defis:
+  - affirmation: "Une pull request énorme est difficile à relire sérieusement."
+    reponse: vrai
+    explication: "Mieux vaut une petite PR liée à un ticket."
+    phrase: "Ouvrir une pull request énorme : personne ne peut la relire sérieusement."
+  - affirmation: "On peut fusionner une pull request avec une CI rouge si la revue est bonne."
+    reponse: faux
+    explication: "On fusionne au vert, après approbation."
+    phrase: "On fusionne au vert, après approbation."
 ---
 
 ## Définition

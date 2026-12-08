@@ -6,6 +6,15 @@ voir_aussi: [HERITAGE, REDEFINITION, ATTRIBUT, STATIQUE]
 docs:
   - titre: The Java Tutorials – Writing Final Classes and Methods
     url: https://docs.oracle.com/javase/tutorial/java/IandI/final.html
+defis:
+  - affirmation: "Une référence `final` vers une liste empêche d'ajouter des éléments à la liste."
+    reponse: faux
+    explication: "Seule la référence est figée, pas le contenu."
+    phrase: "Une référence `final` vers une liste n'empêche pas de modifier la liste : seule la référence est figée."
+  - affirmation: "Une méthode `final` ne peut pas être redéfinie."
+    reponse: vrai
+    explication: "Une classe `final` n'a pas de fille, une variable `final` une seule affectation."
+    phrase: "Classe `final` : pas de fille ; méthode `final` : pas de redéfinition ; variable `final` : une seule affectation."
 ---
 
 ## Définition

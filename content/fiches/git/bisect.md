@@ -6,6 +6,15 @@ voir_aussi: [LOG, REVERT, BLAME]
 docs:
   - titre: Documentation Git – git bisect
     url: https://git-scm.com/docs/git-bisect
+defis:
+  - affirmation: "Après une recherche avec bisect, Git revient tout seul sur la branche de départ."
+    reponse: faux
+    explication: "Il faut `git bisect reset`, sinon on reste en detached HEAD."
+    phrase: "Oublier `git bisect reset` : on reste en detached HEAD."
+  - affirmation: "Sur un commit qui ne compile pas, on peut le passer avec `git bisect skip`."
+    reponse: vrai
+    explication: "Bisect testera un voisin."
+    phrase: "Tester sur un commit qui ne compile pas : utiliser `git bisect skip`."
 ---
 
 ## Définition

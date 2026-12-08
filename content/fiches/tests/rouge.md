@@ -6,6 +6,15 @@ voir_aussi: [VERT, ECHEC, ASSERTION]
 docs:
   - titre: Martin Fowler – Test Driven Development
     url: https://martinfowler.com/bliki/TestDrivenDevelopment.html
+defis:
+  - affirmation: "Un test qu'on n'a jamais vu rouge ne prouve pas qu'il peut échouer."
+    reponse: vrai
+    explication: "D'où le rouge d'abord."
+    phrase: "Écrire le test après le code et ne jamais le voir rouge : on ignore s'il peut échouer."
+  - affirmation: "Un test rouge à cause d'une erreur de compilation vérifie déjà quelque chose."
+    reponse: faux
+    explication: "Il ne teste encore rien."
+    phrase: "Écrire un test rouge à cause d'une erreur de compilation ou de syntaxe, et croire qu'il vérifie quelque chose."
 ---
 
 ## Définition

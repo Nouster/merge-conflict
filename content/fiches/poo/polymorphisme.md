@@ -8,6 +8,15 @@ docs:
     url: https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html
   - titre: Wikipédia – Polymorphisme (informatique)
     url: https://fr.wikipedia.org/wiki/Polymorphisme_(informatique)
+defis:
+  - affirmation: "Avec `Forme f = new Cercle()`, c'est la méthode de Cercle qui s'exécute."
+    reponse: vrai
+    explication: "Le type réel décide, à l'exécution."
+    phrase: "Type déclaré (`Forme`) ≠ type réel (`Cercle`) : la méthode du type réel s'exécute."
+  - affirmation: "Les attributs et les méthodes `static` sont polymorphes."
+    reponse: faux
+    explication: "Seules les méthodes d'instance le sont."
+    phrase: "Croire que les attributs sont polymorphes : seules les méthodes d'instance le sont, pas les attributs ni les méthodes `static`."
 ---
 
 ## Définition

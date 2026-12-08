@@ -6,6 +6,15 @@ voir_aussi: [AGREGAT, WHERE, TRI]
 docs:
   - titre: Documentation PostgreSQL – Table Expressions (WHERE, GROUP BY, HAVING)
     url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+defis:
+  - affirmation: "On peut mettre un agrégat comme `COUNT(*) > 5` dans le `WHERE`."
+    reponse: faux
+    explication: "Erreur : il va dans `HAVING`."
+    phrase: "Mettre un agrégat dans `WHERE` : erreur."
+  - affirmation: "`WHERE` filtre avant le regroupement, `HAVING` après."
+    reponse: vrai
+    explication: "Filtrer le plus tôt possible."
+    phrase: "`WHERE` avant, `HAVING` après le regroupement."
 ---
 
 ## Définition

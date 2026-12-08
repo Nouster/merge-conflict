@@ -6,6 +6,15 @@ voir_aussi: [DELEGATION, DECORATEUR, STRATEGIE]
 docs:
   - titre: Refactoring.Guru – Patrons de conception
     url: https://refactoring.guru/fr/design-patterns
+defis:
+  - affirmation: "Avec la composition, un comportement peut changer à l'exécution."
+    reponse: vrai
+    explication: "On remplace l'objet contenu."
+    phrase: "Comportement changeable à l'exécution."
+  - affirmation: "Préférer la composition veut dire ne jamais utiliser l'héritage."
+    reponse: faux
+    explication: "L'héritage reste adapté à une vraie relation « est un » stable."
+    phrase: "Rejeter tout héritage : il reste adapté à une vraie relation « est un » stable."
 ---
 
 ## Définition

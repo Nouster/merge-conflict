@@ -6,6 +6,15 @@ voir_aussi: [PULL, REMOTE, ORIGIN, COMMIT]
 docs:
   - titre: Documentation Git – git push
     url: https://git-scm.com/docs/git-push
+defis:
+  - affirmation: "Un secret poussé puis supprimé dans un commit suivant disparaît de l'historique."
+    reponse: faux
+    explication: "Il y reste."
+    phrase: "Pousser des secrets : même supprimés ensuite, ils restent dans l'historique."
+  - affirmation: "`--force-with-lease` est plus sûr que `--force`."
+    reponse: vrai
+    explication: "Il n'écrase que si personne n'a poussé entre-temps."
+    phrase: "`--force-with-lease` plutôt que `--force`."
 ---
 
 ## Définition

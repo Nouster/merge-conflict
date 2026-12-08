@@ -6,6 +6,15 @@ voir_aussi: [ALERTE, ROLLBACK, CHAOS]
 docs:
   - titre: Google SRE Book – Postmortem Culture
     url: https://sre.google/sre-book/postmortem-culture/
+defis:
+  - affirmation: "Un postmortem se fait sans chercher de coupable."
+    reponse: vrai
+    explication: "Sinon, personne n'ose raconter ce qui s'est passé."
+    phrase: "Sans coupable."
+  - affirmation: "Un postmortem se termine quand le document est écrit."
+    reponse: faux
+    explication: "Les actions doivent être suivies jusqu'au bout."
+    phrase: "Des actions suivies jusqu'au bout."
 ---
 
 ## Définition

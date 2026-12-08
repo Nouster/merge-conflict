@@ -6,6 +6,15 @@ voir_aussi: [GENERIQUE, FINAL, LAMBDA]
 docs:
   - titre: JEP 286 – Local-Variable Type Inference
     url: https://openjdk.org/jeps/286
+defis:
+  - affirmation: "Avec `var`, le type d'une variable peut changer en cours de route."
+    reponse: faux
+    explication: "Le type est déduit, mais reste statique."
+    phrase: "Type déduit, mais toujours statique."
+  - affirmation: "`var x = null;` ne compile pas."
+    reponse: vrai
+    explication: "Impossible de déduire un type."
+    phrase: "`var x = null;` ou `var x;` : impossible de déduire un type."
 ---
 
 ## Définition

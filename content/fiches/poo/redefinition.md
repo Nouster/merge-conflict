@@ -6,6 +6,15 @@ voir_aussi: [SURCHARGE, POLYMORPHISME, HERITAGE, SUPER]
 docs:
   - titre: The Java Tutorials – Overriding and Hiding Methods
     url: https://docs.oracle.com/javase/tutorial/java/IandI/override.html
+defis:
+  - affirmation: "Une méthode `public` peut être redéfinie en `protected`."
+    reponse: faux
+    explication: "On ne peut pas réduire la visibilité."
+    phrase: "Réduire la visibilité (une méthode `public` redéfinie en `protected`) : interdit."
+  - affirmation: "Sans `@Override`, une faute de frappe crée une nouvelle méthode sans prévenir."
+    reponse: vrai
+    explication: "L'annotation fait vérifier la redéfinition par le compilateur."
+    phrase: "Oublier `@Override` et se tromper d'un caractère dans le nom : on crée une nouvelle méthode sans le savoir."
 ---
 
 ## Définition

@@ -8,6 +8,15 @@ docs:
     url: https://docs.oracle.com/javase/tutorial/essential/concurrency/immutable.html
   - titre: Java Language Specification – Record Classes
     url: https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.10
+defis:
+  - affirmation: "`private final List<String> noms` suffit à rendre la liste immuable."
+    reponse: faux
+    explication: "On ne peut plus remplacer la liste, mais on peut y ajouter ; il faut `List.copyOf`."
+    phrase: "Croire qu'un attribut `final` suffit : `private final List<String> noms` empêche de remplacer la liste, pas d'y ajouter des éléments. Il faut une copie non modifiable (`List.copyOf(noms)`)."
+  - affirmation: "Pour « modifier » un objet immuable, on renvoie un nouvel objet."
+    reponse: vrai
+    explication: "L'original ne change jamais."
+    phrase: "« Modifier » = renvoyer un nouvel objet."
 ---
 
 ## Définition

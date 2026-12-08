@@ -6,6 +6,15 @@ voir_aussi: [BUG, ECHEC, UNITAIRE]
 docs:
   - titre: IntelliJ IDEA – Debug code
     url: https://www.jetbrains.com/help/idea/debugging-code.html
+defis:
+  - affirmation: "Un débogage se termine par un test qui protège contre le retour du bug."
+    reponse: vrai
+    explication: "Sinon, on ne sait pas si c'est vraiment corrigé."
+    phrase: "Finir par un test qui protège contre le retour du bug."
+  - affirmation: "Modifier le code au hasard jusqu'à ce que ça marche est une bonne méthode de débogage."
+    reponse: faux
+    explication: "Il faut comprendre la cause."
+    phrase: "Modifier le code au hasard jusqu'à ce que « ça marche » sans comprendre la cause."
 ---
 
 ## Définition

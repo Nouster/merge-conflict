@@ -6,6 +6,15 @@ voir_aussi: [INTEGRATION, PYRAMIDE, FLAKY]
 docs:
   - titre: Playwright – Documentation
     url: https://playwright.dev/docs/intro
+defis:
+  - affirmation: "`waitForTimeout` rend les tests Playwright plus fiables."
+    reponse: faux
+    explication: "Le test devient lent et instable ; mieux vaut attendre un élément."
+    phrase: "Ajouter des pauses fixes (`waitForTimeout`) : le test devient lent et instable, mieux vaut attendre un élément."
+  - affirmation: "Playwright attend les éléments tout seul."
+    reponse: vrai
+    explication: "Pas besoin de pauses fixes."
+    phrase: "Attend les éléments tout seul."
 ---
 
 ## Définition

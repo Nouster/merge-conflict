@@ -6,6 +6,15 @@ voir_aussi: [EQUALS, TOSTRING, OBJET]
 docs:
   - titre: Javadoc – Object.hashCode
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#hashCode()
+defis:
+  - affirmation: "Deux objets qui ont le même hashCode sont forcément égaux."
+    reponse: faux
+    explication: "Les collisions existent."
+    phrase: "Croire que deux hashCode égaux veulent dire deux objets égaux : les collisions existent."
+  - affirmation: "Deux objets égaux selon `equals` doivent avoir le même hashCode."
+    reponse: vrai
+    explication: "C'est le contrat des collections « hash »."
+    phrase: "Égaux selon `equals` ⇒ même hashCode."
 ---
 
 ## Définition

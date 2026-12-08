@@ -6,6 +6,15 @@ voir_aussi: [ITERATEUR, VISITEUR, DECORATEUR]
 docs:
   - titre: Refactoring.Guru – Composite
     url: https://refactoring.guru/fr/design-patterns/composite
+defis:
+  - affirmation: "Mettre `ajouter()` dans l'interface commune ne gêne pas les feuilles."
+    reponse: faux
+    explication: "Une feuille doit alors lever une exception."
+    phrase: "Mettre `ajouter()` dans l'interface commune : une feuille doit alors lever une exception."
+  - affirmation: "Dans un Composite, les opérations se propagent récursivement aux enfants."
+    reponse: vrai
+    explication: "Feuilles et groupes répondent de la même façon."
+    phrase: "Les opérations se propagent récursivement."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [JOINTURE, LEFT, ETRANGERE]
 docs:
   - titre: Documentation PostgreSQL – Joined Tables
     url: https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN
+defis:
+  - affirmation: "Avec `INNER JOIN`, les clients sans commande disparaissent du résultat."
+    reponse: vrai
+    explication: "Il faut `LEFT JOIN` pour les garder."
+    phrase: "Utiliser `INNER JOIN` pour « tous les clients et leurs commandes » : les clients sans commande manquent."
+  - affirmation: "`JOIN` seul est un `LEFT JOIN`."
+    reponse: faux
+    explication: "C'est un `INNER JOIN`."
+    phrase: "`JOIN` seul = `INNER JOIN`."
 ---
 
 ## Définition

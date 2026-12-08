@@ -6,6 +6,15 @@ voir_aussi: [VERIFY, MOCK, MOCKITO]
 docs:
   - titre: Javadoc – Mockito
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html
+defis:
+  - affirmation: "Un `ArgumentCaptor` sert à programmer une réponse avec `when`."
+    reponse: faux
+    explication: "Il sert à examiner un argument, après coup."
+    phrase: "S'en servir pour programmer une réponse avec `when` : il sert à examiner, après coup."
+  - affirmation: "Quand un simple `equals` suffit, on peut vérifier l'argument sans captor."
+    reponse: vrai
+    explication: "`verify(depot).enregistrer(new Commande(...))`."
+    phrase: "Capturer alors qu'un simple `equals` suffirait : `verify(depot).enregistrer(new Commande(\"Ada\", 42))`."
 ---
 
 ## Définition

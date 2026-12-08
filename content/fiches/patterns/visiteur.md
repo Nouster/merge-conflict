@@ -6,6 +6,15 @@ voir_aussi: [COMPOSITE, INTERPRETE, ITERATEUR]
 docs:
   - titre: Refactoring.Guru – Visiteur
     url: https://refactoring.guru/fr/design-patterns/visitor
+defis:
+  - affirmation: "Le Visiteur convient quand on ajoute souvent de nouvelles classes."
+    reponse: faux
+    explication: "Chaque visiteur doit alors être modifié."
+    phrase: "L'utiliser quand on ajoute souvent de nouvelles classes : chaque visiteur doit alors être modifié."
+  - affirmation: "Le Visiteur ajoute des opérations sans modifier les classes visitées."
+    reponse: vrai
+    explication: "Grâce au double dispatch."
+    phrase: "Ajouter des opérations sans modifier les classes."
 ---
 
 ## Définition

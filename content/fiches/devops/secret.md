@@ -8,6 +8,15 @@ docs:
     url: https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions
   - titre: Documentation Kubernetes – Secrets
     url: https://kubernetes.io/docs/concepts/configuration/secret/
+defis:
+  - affirmation: "Un secret commité, même un instant, doit être changé."
+    reponse: vrai
+    explication: "Il reste dans l'historique."
+    phrase: "Committer un secret, même un instant : il reste dans l'historique et doit être changé."
+  - affirmation: "On peut partager le même secret entre tous les environnements."
+    reponse: faux
+    explication: "Chaque environnement a les siens."
+    phrase: "Partager le même secret entre tous les environnements."
 ---
 
 ## Définition

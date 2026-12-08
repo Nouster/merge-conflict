@@ -6,6 +6,15 @@ voir_aussi: [INTEGRATION, DEPLOIEMENT, ARTEFACT, PIPELINE]
 docs:
   - titre: Martin Fowler – Continuous Delivery
     url: https://martinfowler.com/bliki/ContinuousDelivery.html
+defis:
+  - affirmation: "Livraison continue et déploiement continu, c'est la même chose."
+    reponse: faux
+    explication: "Livrable n'est pas forcément parti tout seul en production."
+    phrase: "Confondre livraison continue (prêt à partir) et déploiement continu (part tout seul)."
+  - affirmation: "En livraison continue, chaque changement validé est livrable."
+    reponse: vrai
+    explication: "La mise en production tient en un clic."
+    phrase: "Chaque changement validé est livrable."
 ---
 
 ## Définition

@@ -8,6 +8,15 @@ docs:
     url: https://www.postgresql.org/docs/current/sql-createprocedure.html
   - titre: The Java Tutorials (JDBC) – Using Stored Procedures
     url: https://docs.oracle.com/javase/tutorial/jdbc/basics/storedprocedures.html
+defis:
+  - affirmation: "Le langage des procédures stockées est le même dans toutes les bases."
+    reponse: faux
+    explication: "Il n'est pas standard : l'application se lie à une base."
+    phrase: "Lier l'application à une base précise (le langage des procédures n'est pas standard)."
+  - affirmation: "En Java, une procédure stockée s'appelle avec `CallableStatement`."
+    reponse: vrai
+    explication: "Via `CALL`."
+    phrase: "`CallableStatement` en Java."
 ---
 
 ## Définition

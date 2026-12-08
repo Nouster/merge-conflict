@@ -6,6 +6,15 @@ voir_aussi: [LOG, MONITORING, ALERTE]
 docs:
   - titre: OpenTelemetry – Documentation
     url: https://opentelemetry.io/docs/
+defis:
+  - affirmation: "Un identifiant de trace commun relie logs, métriques et traces."
+    reponse: vrai
+    explication: "Sans lui, impossible de suivre une requête."
+    phrase: "Un identifiant de trace commun pour tout relier."
+  - affirmation: "Collecter toutes les données sans limite est la bonne pratique."
+    reponse: faux
+    explication: "Les coûts explosent."
+    phrase: "Collecter tout sans limite : coûts qui explosent."
 ---
 
 ## Définition

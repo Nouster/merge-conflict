@@ -6,6 +6,15 @@ voir_aussi: [PIPELINE, BUILD, JOB, LIVRAISON]
 docs:
   - titre: Martin Fowler – Continuous Integration
     url: https://martinfowler.com/articles/continuousIntegration.html
+defis:
+  - affirmation: "Un build rouge est la priorité de toute l'équipe."
+    reponse: vrai
+    explication: "On ne laisse pas la branche cassée."
+    phrase: "Build rouge = priorité de toute l'équipe."
+  - affirmation: "Une CI sans tests vérifie que le code fonctionne."
+    reponse: faux
+    explication: "Elle vérifie seulement que ça compile."
+    phrase: "Une CI sans tests : elle vérifie seulement que ça compile."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [PIPELINE, INTEGRATION, DEPLOIEMENT]
 docs:
   - titre: Atlassian – Qu'est-ce que DevOps ?
     url: https://www.atlassian.com/fr/devops
+defis:
+  - affirmation: "DevOps est une façon de travailler, pas un poste ni un outil."
+    reponse: vrai
+    explication: "Dev et ops travaillent ensemble."
+    phrase: "Croire que c'est un poste ou un outil : c'est une façon de travailler."
+  - affirmation: "Renommer l'équipe d'exploitation « équipe DevOps » suffit à faire du DevOps."
+    reponse: faux
+    explication: "Sans rien changer d'autre, rien ne change."
+    phrase: "Renommer l'équipe d'exploitation « équipe DevOps » sans rien changer d'autre."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [COMPOSITION, COUPLAGE, DELEGATION]
 docs:
   - titre: Wikipédia – Object composition (Aggregation)
     url: https://en.wikipedia.org/wiki/Object_composition
+defis:
+  - affirmation: "En Java, l'agrégation et la composition s'écrivent avec une syntaxe différente."
+    reponse: faux
+    explication: "Les deux s'écrivent avec des attributs : la différence est le cycle de vie."
+    phrase: "La frontière avec la composition est une question de **sens** (cycle de vie), pas de syntaxe : en Java, les deux s'écrivent avec des attributs."
+  - affirmation: "Dans une agrégation, la partie survit à la disparition du tout."
+    reponse: vrai
+    explication: "C'est ce qui la distingue de la composition."
+    phrase: "Composition : la partie meurt avec le tout ; agrégation : elle survit."
 ---
 
 ## Définition

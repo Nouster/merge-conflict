@@ -6,6 +6,15 @@ voir_aussi: [COUVERTURE, REGRESSION, REFACTORING]
 docs:
   - titre: Martin Fowler – Test Driven Development
     url: https://martinfowler.com/bliki/TestDrivenDevelopment.html
+defis:
+  - affirmation: "En TDD, on peut sauter l'étape rouge si le test est simple."
+    reponse: faux
+    explication: "On ne saurait pas si le test peut échouer."
+    phrase: "Sauter l'étape rouge : on ne sait pas si le test peut échouer."
+  - affirmation: "En TDD, le test décrit le comportement avant le code."
+    reponse: vrai
+    explication: "Rouge, vert, refactor."
+    phrase: "Le test décrit le comportement avant le code."
 ---
 
 ## Définition

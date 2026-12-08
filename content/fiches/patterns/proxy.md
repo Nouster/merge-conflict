@@ -6,6 +6,15 @@ voir_aussi: [DECORATEUR, FACADE, DELEGATION]
 docs:
   - titre: Refactoring.Guru – Proxy
     url: https://refactoring.guru/fr/design-patterns/proxy
+defis:
+  - affirmation: "Un proxy Spring n'intercepte pas un appel `this.methode()` : `@Transactional` est alors ignoré."
+    reponse: vrai
+    explication: "L'appel ne passe pas par le proxy."
+    phrase: "Oublier qu'un proxy Spring n'intercepte pas les appels internes (`this.methode()`) : `@Transactional` est alors ignoré."
+  - affirmation: "Proxy et Décorateur ont la même intention."
+    reponse: faux
+    explication: "Le proxy contrôle l'accès, le décorateur ajoute des fonctionnalités."
+    phrase: "Confondre avec le Décorateur : le proxy contrôle l'accès, le décorateur ajoute des fonctionnalités."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [POLYMORPHISME, HERITAGE, GENERIQUE]
 docs:
   - titre: Java Language Specification – Cast Expressions
     url: https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.16
+defis:
+  - affirmation: "Un cast sur un objet transforme l'objet en un autre type."
+    reponse: faux
+    explication: "Il ne change rien à l'objet, seulement le type vu par le compilateur."
+    phrase: "Sur un objet, ne change rien à l'objet."
+  - affirmation: "Caster vers le mauvais type provoque une `ClassCastException` à l'exécution."
+    reponse: vrai
+    explication: "D'où l'intérêt de tester avec `instanceof` d'abord."
+    phrase: "Caster sans vérifier le type : `ClassCastException` à l'exécution."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [KUBERNETES, CONTENEUR, SIDECAR, PROBE]
 docs:
   - titre: Documentation Kubernetes – Pods
     url: https://kubernetes.io/fr/docs/concepts/workloads/pods/
+defis:
+  - affirmation: "On joint un pod de façon fiable par son adresse IP."
+    reponse: faux
+    explication: "Elle change à chaque remplacement : il faut un Service."
+    phrase: "Joindre un pod par son adresse IP : elle change à chaque remplacement, il faut un Service."
+  - affirmation: "Un pod créé à la main n'est recréé par personne s'il disparaît."
+    reponse: vrai
+    explication: "Il faut un Deployment."
+    phrase: "Créer des pods à la main : sans Deployment, personne ne les recrée."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [ORIGIN, FETCH, PUSH, FORK]
 docs:
   - titre: Documentation Git – git remote
     url: https://git-scm.com/docs/git-remote
+defis:
+  - affirmation: "`git remote -v` affiche les dépôts distants et leurs URL."
+    reponse: vrai
+    explication: "Pratique pour vérifier où l'on pousse."
+    phrase: "`git remote -v` pour vérifier."
+  - affirmation: "Un dépôt distant se met à jour tout seul dans ton dépôt local."
+    reponse: faux
+    explication: "Il faut `fetch`."
+    phrase: "Croire qu'un distant est mis à jour automatiquement : il faut `fetch`."
 ---
 
 ## Définition

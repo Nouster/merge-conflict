@@ -6,6 +6,15 @@ voir_aussi: [SINGLETON, FABRIQUE, STRUCTURE, MONTEUR, PROTOTYPE]
 docs:
   - titre: Refactoring.Guru – Patrons de création
     url: https://refactoring.guru/fr/design-patterns/creational-patterns
+defis:
+  - affirmation: "Fabrique et Fabrique abstraite désignent le même patron."
+    reponse: faux
+    explication: "La Fabrique crée un objet, la Fabrique abstraite une famille cohérente."
+    phrase: "Confondre Fabrique (un objet) et Fabrique abstraite (une famille d'objets cohérents)."
+  - affirmation: "Pour des objets simples et stables, `new` suffit."
+    reponse: vrai
+    explication: "Inutile d'ajouter un patron de création."
+    phrase: "`new` reste très bien pour les cas simples."
 ---
 
 ## Définition

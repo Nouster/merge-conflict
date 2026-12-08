@@ -6,6 +6,15 @@ voir_aussi: [SCHEMA, SELECT, JOINTURE]
 docs:
   - titre: Documentation PostgreSQL – CREATE VIEW
     url: https://www.postgresql.org/docs/current/sql-createview.html
+defis:
+  - affirmation: "Une vue simple accélère la requête qu'elle contient."
+    reponse: faux
+    explication: "Elle est réexécutée à chaque fois."
+    phrase: "Croire qu'une vue simple accélère une requête : elle est réexécutée à chaque fois."
+  - affirmation: "Une vue matérialisée peut être périmée."
+    reponse: vrai
+    explication: "Elle est stockée et doit être rafraîchie."
+    phrase: "Matérialisée = stockée, à rafraîchir."
 ---
 
 ## Définition

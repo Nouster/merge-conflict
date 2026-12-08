@@ -6,6 +6,15 @@ voir_aussi: [DEPOT, CLONE, PUSH]
 docs:
   - titre: Git Large File Storage
     url: https://git-lfs.com/
+defis:
+  - affirmation: "Activer LFS retire automatiquement de l'historique les gros fichiers déjà commités."
+    reponse: faux
+    explication: "Ils y restent ; il faut `git lfs migrate`."
+    phrase: "Activer LFS après avoir déjà commité les fichiers : ils restent dans l'historique, il faut `git lfs migrate`."
+  - affirmation: "`git lfs track` écrit sa configuration dans `.gitattributes`."
+    reponse: vrai
+    explication: "Ce fichier doit être commité."
+    phrase: "`track` écrit dans `.gitattributes`."
 ---
 
 ## Définition

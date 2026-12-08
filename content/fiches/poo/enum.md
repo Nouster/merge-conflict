@@ -6,6 +6,15 @@ voir_aussi: [CLASSE, STATIQUE, FINAL]
 docs:
   - titre: Tutoriel Java (Oracle) – Enum Types
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/enum.html
+defis:
+  - affirmation: "Il est sûr d'enregistrer `ordinal()` d'un enum en base."
+    reponse: faux
+    explication: "Ajouter une valeur au milieu décale toutes les autres."
+    phrase: "Enregistrer `ordinal()` en base : ajouter une valeur au milieu décale toutes les autres."
+  - affirmation: "Un enum peut porter des attributs et des méthodes."
+    reponse: vrai
+    explication: "C'est une vraie classe aux valeurs fixes."
+    phrase: "Peut porter des attributs et des méthodes."
 ---
 
 ## Définition

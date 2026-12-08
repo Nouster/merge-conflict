@@ -6,6 +6,15 @@ voir_aussi: [STRATEGIE, ETAT, PROXY]
 docs:
   - titre: Martin Fowler – Special Case
     url: https://martinfowler.com/eaaCatalog/specialCase.html
+defis:
+  - affirmation: "Un Null Object peut cacher une vraie erreur."
+    reponse: vrai
+    explication: "Une donnée manquante doit parfois faire échouer."
+    phrase: "Cacher une vraie erreur derrière un objet qui ne fait rien : une donnée manquante doit parfois faire échouer."
+  - affirmation: "Un Null Object doit lever une exception quand on l'appelle."
+    reponse: faux
+    explication: "Il a la même interface et aucun effet."
+    phrase: "Même interface, aucun effet."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [PIPELINE, ETAPE, RUNNER]
 docs:
   - titre: GitHub Docs – GitHub Actions
     url: https://docs.github.com/en/actions
+defis:
+  - affirmation: "Deux jobs d'une pipeline partagent leurs fichiers."
+    reponse: faux
+    explication: "Chacun a sa machine : il faut des artefacts."
+    phrase: "Supposer que deux jobs partagent leurs fichiers : chacun a sa machine, il faut des artefacts."
+  - affirmation: "Les jobs tournent en parallèle par défaut."
+    reponse: vrai
+    explication: "On les ordonne avec `needs`."
+    phrase: "Parallèles par défaut, ordonnés avec `needs`."
 ---
 
 ## Définition

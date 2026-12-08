@@ -8,6 +8,15 @@ docs:
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/classes.html
   - titre: The Java Tutorials – What Is a Class?
     url: https://docs.oracle.com/javase/tutorial/java/concepts/class.html
+defis:
+  - affirmation: "En Java, un fichier ne contient qu'une seule classe `public`, qui lui donne son nom."
+    reponse: vrai
+    explication: "Par exemple `CompteBancaire.java`."
+    phrase: "En Java, un fichier ne peut contenir qu'une seule classe `public`, et le fichier doit porter son nom (`CompteBancaire.java`)."
+  - affirmation: "La classe et l'objet sont deux mots pour la même chose."
+    reponse: faux
+    explication: "La classe est le modèle, l'objet un exemplaire créé avec `new`."
+    phrase: "Confondre la classe (le modèle) et l'objet (un exemplaire créé avec `new`)."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [WHERE, AGREGAT, CONTRAINTE]
 docs:
   - titre: Documentation PostgreSQL – Comparison Functions and Operators
     url: https://www.postgresql.org/docs/current/functions-comparison.html
+defis:
+  - affirmation: "`NULL` n'est ni 0 ni une chaîne vide."
+    reponse: vrai
+    explication: "C'est une valeur absente ou inconnue."
+    phrase: "Absent ou inconnu, ni 0 ni ''."
+  - affirmation: "`WHERE email = NULL` trouve les lignes sans email."
+    reponse: faux
+    explication: "Il faut `IS NULL`."
+    phrase: "Écrire `= NULL` ou `<> NULL`."
 ---
 
 ## Définition

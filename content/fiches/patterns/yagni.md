@@ -6,6 +6,15 @@ voir_aussi: [KISS, PATRON, SPAGHETTI]
 docs:
   - titre: Martin Fowler – Yagni
     url: https://martinfowler.com/bliki/Yagni.html
+defis:
+  - affirmation: "YAGNI justifie de ne pas écrire de tests."
+    reponse: faux
+    explication: "Les tests servent tout de suite."
+    phrase: "L'utiliser comme excuse pour ne pas écrire de tests : les tests, eux, servent tout de suite."
+  - affirmation: "YAGNI déconseille d'écrire du code « au cas où »."
+    reponse: vrai
+    explication: "On ajoute quand le besoin arrive."
+    phrase: "Pas de code « au cas où »."
 ---
 
 ## Définition

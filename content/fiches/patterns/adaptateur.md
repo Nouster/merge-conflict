@@ -6,6 +6,15 @@ voir_aussi: [FACADE, DECORATEUR, STRUCTURE]
 docs:
   - titre: Refactoring.Guru – Adaptateur
     url: https://refactoring.guru/fr/design-patterns/adapter
+defis:
+  - affirmation: "Un adaptateur est le bon endroit pour mettre de la logique métier."
+    reponse: faux
+    explication: "Il doit seulement traduire."
+    phrase: "Mettre de la logique métier dans l'adaptateur : il doit seulement traduire."
+  - affirmation: "L'adaptateur traduit une interface, la façade simplifie."
+    reponse: vrai
+    explication: "Ne pas les confondre."
+    phrase: "Confondre avec la Façade, qui simplifie plutôt qu'elle ne traduit."
 ---
 
 ## Définition

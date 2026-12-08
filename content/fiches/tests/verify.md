@@ -6,6 +6,15 @@ voir_aussi: [MOCK, MOCKITO, WHEN]
 docs:
   - titre: Javadoc – Mockito
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html
+defis:
+  - affirmation: "Vérifier un appel qu'on a soi-même programmé avec `when` teste Mockito, pas son code."
+    reponse: vrai
+    explication: "Cette vérification n'apporte rien."
+    phrase: "Vérifier un appel qu'on a soi-même programmé avec `when` : on teste Mockito, pas son code."
+  - affirmation: "`verify` ne permet pas de contrôler le nombre d'appels."
+    reponse: faux
+    explication: "`never()` et `times(n)` le permettent."
+    phrase: "`never()`, `times(n)` pour le nombre."
 ---
 
 ## Définition

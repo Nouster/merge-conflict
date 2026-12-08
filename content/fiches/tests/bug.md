@@ -6,6 +6,15 @@ voir_aussi: [DEBUG, REGRESSION, ECHEC, UNITAIRE]
 docs:
   - titre: Wikipédia – Bug (informatique)
     url: https://fr.wikipedia.org/wiki/Bug_(informatique)
+defis:
+  - affirmation: "On commence par reproduire un bug avec un test rouge."
+    reponse: vrai
+    explication: "Puis on corrige."
+    phrase: "Reproduire le bug par un test rouge, puis corriger."
+  - affirmation: "Un programme sans bug connu n'a pas de bug."
+    reponse: faux
+    explication: "Il n'a simplement pas de bug connu."
+    phrase: "Croire qu'un programme sans bug connu n'a pas de bug."
 ---
 
 ## Définition

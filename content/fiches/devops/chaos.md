@@ -6,6 +6,15 @@ voir_aussi: [RESILIENCE, POSTMORTEM, ALERTE]
 docs:
   - titre: Principles of Chaos Engineering
     url: https://principlesofchaos.org/fr/
+defis:
+  - affirmation: "On lance le chaos engineering de préférence la nuit, sans surveillance."
+    reponse: faux
+    explication: "En heures ouvrées, équipe présente, avec de quoi arrêter."
+    phrase: "En heures ouvrées, équipe présente."
+  - affirmation: "Une expérience de chaos part d'une hypothèse et reste petite."
+    reponse: vrai
+    explication: "Avec de quoi arrêter."
+    phrase: "Une hypothèse, une petite expérience, de quoi arrêter."
 ---
 
 ## Définition

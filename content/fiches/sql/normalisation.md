@@ -6,6 +6,15 @@ voir_aussi: [RELATIONNEL, ETRANGERE, INTEGRITE]
 docs:
   - titre: Wikipédia – Forme normale
     url: https://fr.wikipedia.org/wiki/Forme_normale_(bases_de_donn%C3%A9es_relationnelles)
+defis:
+  - affirmation: "Stocker « java,sql,git » dans une seule colonne respecte la normalisation."
+    reponse: faux
+    explication: "Une liste dans une colonne viole la 1NF."
+    phrase: "Stocker des listes dans une colonne (« java,sql,git »)."
+  - affirmation: "On ne dénormalise qu'après avoir mesuré un problème de performance."
+    reponse: vrai
+    explication: "Pas « pour la performance » sans preuve."
+    phrase: "Dénormaliser seulement après mesure."
 ---
 
 ## Définition

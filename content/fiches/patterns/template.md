@@ -6,6 +6,15 @@ voir_aussi: [STRATEGIE, ETAT, SOLID]
 docs:
   - titre: Refactoring.Guru – Patron de méthode
     url: https://refactoring.guru/fr/design-patterns/template-method
+defis:
+  - affirmation: "Dans le patron Template, les sous-classes peuvent changer l'ordre des étapes."
+    reponse: faux
+    explication: "La méthode principale est `final` : la mère fixe l'ordre."
+    phrase: "La mère fixe l'ordre, les filles remplissent les étapes."
+  - affirmation: "Template s'appuie sur l'héritage, Stratégie sur la composition."
+    reponse: vrai
+    explication: "L'héritage lie plus fortement les classes."
+    phrase: "Héritage, là où Stratégie utilise la composition."
 ---
 
 ## Définition

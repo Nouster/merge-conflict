@@ -6,6 +6,15 @@ voir_aussi: [CONFLIT, REBASE, MERGE]
 docs:
   - titre: Documentation Git – git rerere
     url: https://git-scm.com/docs/git-rerere
+defis:
+  - affirmation: "Une résolution rejouée par rerere n'a pas besoin d'être relue."
+    reponse: faux
+    explication: "Elle peut ne plus convenir si le code autour a changé."
+    phrase: "Relire le résultat malgré tout."
+  - affirmation: "rerere s'active avec l'option `rerere.enabled`."
+    reponse: vrai
+    explication: "Il est désactivé par défaut."
+    phrase: "S'active avec `rerere.enabled`."
 ---
 
 ## Définition

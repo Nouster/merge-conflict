@@ -6,6 +6,15 @@ voir_aussi: [TRANSACTION, ACID, ROLLBACK]
 docs:
   - titre: Documentation PostgreSQL – Explicit Locking
     url: https://www.postgresql.org/docs/current/explicit-locking.html
+defis:
+  - affirmation: "Lire puis écrire sans verrou peut faire réserver la même place à deux clients."
+    reponse: vrai
+    explication: "`SELECT … FOR UPDATE` l'évite."
+    phrase: "Lire puis écrire sans verrou : deux clients réservent la même place."
+  - affirmation: "Verrouiller des tables entières vaut mieux que verrouiller des lignes."
+    reponse: faux
+    explication: "On bloque tout le monde pour rien."
+    phrase: "Verrouiller des tables entières au lieu de lignes."
 ---
 
 ## Définition

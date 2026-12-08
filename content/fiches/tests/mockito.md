@@ -8,6 +8,15 @@ docs:
     url: https://site.mockito.org/
   - titre: Javadoc – Mockito
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html
+defis:
+  - affirmation: "Mockito accepte de mélanger valeurs exactes et `any()` dans un même appel."
+    reponse: faux
+    explication: "Mockito refuse."
+    phrase: "Mélanger valeurs exactes et matchers (`any()`) dans un même appel : Mockito refuse."
+  - affirmation: "On ne mocke jamais l'objet qu'on teste."
+    reponse: vrai
+    explication: "Seulement ses collaborateurs."
+    phrase: "Mocker les collaborateurs, jamais l'objet testé."
 ---
 
 ## Définition

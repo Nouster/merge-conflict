@@ -6,6 +6,15 @@ voir_aussi: [PROXY, REPOSITORY, SINGLETON]
 docs:
   - titre: Martin Fowler – Lazy Load
     url: https://martinfowler.com/eaaCatalog/lazyLoad.html
+defis:
+  - affirmation: "Une collection paresseuse JPA se lit sans problème après la fermeture de la session."
+    reponse: faux
+    explication: "`LazyInitializationException`."
+    phrase: "JPA : parcourir une collection paresseuse après la fermeture de la session lève une `LazyInitializationException`."
+  - affirmation: "Un chargement paresseux déclenché dans une boucle peut causer des requêtes N+1."
+    reponse: vrai
+    explication: "Une requête par élément."
+    phrase: "Une boucle qui déclenche un chargement par élément : le problème des requêtes N+1."
 ---
 
 ## Définition

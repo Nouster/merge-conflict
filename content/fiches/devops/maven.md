@@ -6,6 +6,15 @@ voir_aussi: [BUILD, ARTEFACT, VERSION]
 docs:
   - titre: Apache Maven – Introduction to the Build Lifecycle
     url: https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html
+defis:
+  - affirmation: "Ne pas fixer les versions des plugins Maven garde le build stable."
+    reponse: faux
+    explication: "Le build change tout seul."
+    phrase: "Ne pas fixer les versions des plugins : le build change tout seul."
+  - affirmation: "Le wrapper `mvnw` fixe la version de Maven."
+    reponse: vrai
+    explication: "Tout le monde build avec la même."
+    phrase: "Le wrapper `mvnw` fixe la version de Maven."
 ---
 
 ## Définition

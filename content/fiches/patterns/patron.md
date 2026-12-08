@@ -8,6 +8,15 @@ docs:
     url: https://fr.wikipedia.org/wiki/Patron_de_conception
   - titre: Refactoring.Guru – Patrons de conception
     url: https://refactoring.guru/fr/design-patterns
+defis:
+  - affirmation: "Un patron est un plan à adapter, pas du code à copier."
+    reponse: vrai
+    explication: "Chaque contexte est différent."
+    phrase: "Un plan à adapter, pas du code à copier."
+  - affirmation: "On nomme une classe d'après son patron, comme `FooSingletonFactoryImpl`."
+    reponse: faux
+    explication: "On la nomme d'après son rôle métier."
+    phrase: "Nommer une classe d'après le patron (`FooSingletonFactoryImpl`) plutôt que d'après son rôle métier."
 ---
 
 ## Définition

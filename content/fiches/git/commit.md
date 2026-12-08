@@ -8,6 +8,15 @@ docs:
     url: https://git-scm.com/docs/git-commit
   - titre: Pro Git (en français)
     url: https://git-scm.com/book/fr/v2
+defis:
+  - affirmation: "Un bon commit contient un seul changement cohérent."
+    reponse: vrai
+    explication: "Un énorme commit qui mélange tout est difficile à relire et à annuler."
+    phrase: "Un commit = un changement cohérent + un message clair."
+  - affirmation: "« fix » ou « wip » sont de bons messages de commit."
+    reponse: faux
+    explication: "Ils rendent l'historique illisible."
+    phrase: "Écrire des messages vagues (« fix », « wip ») : l'historique devient illisible."
 ---
 
 ## Définition

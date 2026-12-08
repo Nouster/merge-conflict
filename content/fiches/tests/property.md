@@ -6,6 +6,15 @@ voir_aussi: [PARAMETRE, FUZZING, ASSERTJ]
 docs:
   - titre: jqwik – Property-Based Testing in Java
     url: https://jqwik.net/docs/current/user-guide.html
+defis:
+  - affirmation: "Un test de propriétés sans graine rend un échec impossible à rejouer."
+    reponse: vrai
+    explication: "Le hasard doit être reproductible."
+    phrase: "Un hasard sans graine : un échec impossible à rejouer."
+  - affirmation: "Les tests de propriétés remplacent les tests par exemples."
+    reponse: faux
+    explication: "Ils les complètent."
+    phrase: "Complète les tests par exemples, ne les remplace pas."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [REDEFINITION, METHODE, CONSTRUCTEUR]
 docs:
   - titre: The Java Tutorials – Defining Methods (Overloading Methods)
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html
+defis:
+  - affirmation: "La surcharge est choisie à la compilation."
+    reponse: vrai
+    explication: "Contrairement à la redéfinition, choisie à l'exécution."
+    phrase: "Choisie à la compilation."
+  - affirmation: "`int f()` et `double f()` peuvent coexister dans la même classe."
+    reponse: faux
+    explication: "Changer seulement le type de retour ne suffit pas."
+    phrase: "Changer seulement le type de retour ne suffit pas : `int f()` et `double f()` ne compilent pas ensemble."
 ---
 
 ## Définition

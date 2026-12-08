@@ -6,6 +6,15 @@ voir_aussi: [CONSTRUCTEUR, INSTANCE, OBJET, FABRIQUE]
 docs:
   - titre: The Java Tutorials – Creating Objects
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html
+defis:
+  - affirmation: "`Panier p;` crée un objet Panier."
+    reponse: faux
+    explication: "Sans `new`, la variable vaut `null`."
+    phrase: "Déclarer une variable ne crée pas d'objet : `Panier p;` vaut `null` tant qu'on n'a pas fait `new`."
+  - affirmation: "Java n'a pas de `delete` : le garbage collector libère les objets inutilisés."
+    reponse: vrai
+    explication: "On ne libère jamais la mémoire à la main."
+    phrase: "Pas de `delete` en Java : le garbage collector libère les objets inutilisés."
 ---
 
 ## Définition

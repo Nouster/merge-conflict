@@ -8,6 +8,15 @@ docs:
     url: https://git-scm.com/docs/git-branch
   - titre: Documentation Git – git switch
     url: https://git-scm.com/docs/git-switch
+defis:
+  - affirmation: "Plus une branche vit longtemps, plus la fusion est facile."
+    reponse: faux
+    explication: "Plus elle vit, plus les conflits grossissent."
+    phrase: "Garder des branches très longues : plus elles vivent, plus les conflits grossissent."
+  - affirmation: "Une branche n'est qu'un pointeur vers un commit."
+    reponse: vrai
+    explication: "C'est pour ça qu'elle ne coûte presque rien."
+    phrase: "Une branche = un pointeur vers un commit."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [AGREGAT, TRI, HAVING]
 docs:
   - titre: Documentation PostgreSQL – Window Functions
     url: https://www.postgresql.org/docs/current/tutorial-window.html
+defis:
+  - affirmation: "On peut filtrer sur une fonction de fenêtre directement dans le `WHERE`."
+    reponse: faux
+    explication: "Elle n'est pas encore calculée : il faut une sous-requête ou un `WITH`."
+    phrase: "Filtrer sur la fonction de fenêtre dans le `WHERE` : elle n'est pas encore calculée, il faut une sous-requête ou un `WITH`."
+  - affirmation: "`OVER` calcule sur un groupe sans fusionner les lignes."
+    reponse: vrai
+    explication: "Contrairement à `GROUP BY`."
+    phrase: "Calcule sur un groupe sans fusionner les lignes."
 ---
 
 ## Définition

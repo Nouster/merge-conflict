@@ -6,6 +6,15 @@ voir_aussi: [IMAGE, CACHE, DOCKER]
 docs:
   - titre: Documentation Docker – Layers
     url: https://docs.docker.com/build/guide/layers/
+defis:
+  - affirmation: "Un secret supprimé dans une couche suivante reste lisible dans l'image."
+    reponse: vrai
+    explication: "Une couche ne s'efface jamais vraiment."
+    phrase: "Supprimer un secret dans une couche suivante : il reste lisible dans la couche où il a été ajouté."
+  - affirmation: "Ce qui change souvent se place en haut du Dockerfile."
+    reponse: faux
+    explication: "En bas, pour garder le cache des couches du dessus."
+    phrase: "Ce qui change souvent va en bas du Dockerfile."
 ---
 
 ## Définition

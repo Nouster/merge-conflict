@@ -6,6 +6,15 @@ voir_aussi: [FABRIQUE, CREATION, INJECTION]
 docs:
   - titre: Refactoring.Guru – Singleton
     url: https://refactoring.guru/fr/design-patterns/singleton
+defis:
+  - affirmation: "L'état d'un singleton peut survivre d'un test à l'autre."
+    reponse: vrai
+    explication: "Les tests deviennent dépendants entre eux."
+    phrase: "Rendre les tests dépendants les uns des autres, car l'état du singleton survit d'un test à l'autre."
+  - affirmation: "Une `enum` ne peut pas servir de singleton."
+    reponse: faux
+    explication: "Une `enum` à une valeur est une forme recommandée."
+    phrase: "Constructeur privé + accès statique, ou `enum` à une valeur."
 ---
 
 ## Définition

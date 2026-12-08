@@ -6,6 +6,15 @@ voir_aussi: [PROXY, COMPOSITION, ADAPTATEUR]
 docs:
   - titre: Refactoring.Guru – Décorateur
     url: https://refactoring.guru/fr/design-patterns/decorator
+defis:
+  - affirmation: "Un café décoré par du lait n'est plus un `instanceof Cafe`."
+    reponse: vrai
+    explication: "Tester l'identité d'un objet décoré est un piège."
+    phrase: "Tester l'identité (`instanceof Cafe`) d'un objet décoré : il n'est plus un `Cafe`."
+  - affirmation: "Le décorateur oblige à créer une sous-classe par combinaison."
+    reponse: faux
+    explication: "C'est justement l'explosion qu'il évite."
+    phrase: "Créer une sous-classe par combinaison (CaféLaitSirop…) : c'est l'explosion que le décorateur évite."
 ---
 
 ## Définition

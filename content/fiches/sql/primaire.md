@@ -6,6 +6,15 @@ voir_aussi: [CLE, ETRANGERE, UNIQUE]
 docs:
   - titre: Documentation PostgreSQL – Primary Keys
     url: https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS
+defis:
+  - affirmation: "Une table n'a qu'une seule clé primaire."
+    reponse: vrai
+    explication: "Pour une autre colonne unique, on ajoute `UNIQUE`."
+    phrase: "Unique, jamais NULL, une seule par table."
+  - affirmation: "Une donnée métier comme le nom fait une bonne clé primaire."
+    reponse: faux
+    explication: "Elle peut changer."
+    phrase: "Prendre une donnée métier qui peut changer (email, nom) comme clé primaire."
 ---
 
 ## Définition

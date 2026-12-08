@@ -6,6 +6,15 @@ voir_aussi: [JOINTURE, WHERE, "NULL"]
 docs:
   - titre: Documentation PostgreSQL – EXISTS
     url: https://www.postgresql.org/docs/current/functions-subquery.html#FUNCTIONS-SUBQUERY-EXISTS
+defis:
+  - affirmation: "`NOT IN` et `NOT EXISTS` donnent toujours le même résultat."
+    reponse: faux
+    explication: "Avec un NULL dans la sous-requête, `NOT IN` renvoie un résultat vide."
+    phrase: "Écrire `NOT IN (sous-requête)` quand la sous-requête peut contenir NULL : le résultat est vide. `NOT EXISTS` n'a pas ce piège."
+  - affirmation: "`EXISTS` est vrai dès que la sous-requête renvoie au moins une ligne."
+    reponse: vrai
+    explication: "Le contenu des lignes importe peu."
+    phrase: "Vrai si la sous-requête renvoie au moins une ligne."
 ---
 
 ## Définition

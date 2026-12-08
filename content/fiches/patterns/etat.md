@@ -6,6 +6,15 @@ voir_aussi: [STRATEGIE, MEMENTO, COMMANDE]
 docs:
   - titre: Refactoring.Guru – État
     url: https://refactoring.guru/fr/design-patterns/state
+defis:
+  - affirmation: "En Java, le patron État s'écrit souvent avec une `enum` à méthodes abstraites."
+    reponse: vrai
+    explication: "Chaque valeur porte son comportement."
+    phrase: "En Java : souvent une `enum` à méthodes abstraites."
+  - affirmation: "État et Stratégie sont le même patron."
+    reponse: faux
+    explication: "Avec État, l'objet change lui-même d'état au fil du temps."
+    phrase: "Confondre avec la Stratégie : ici, c'est l'objet lui-même qui change d'état au fil du temps."
 ---
 
 ## Définition

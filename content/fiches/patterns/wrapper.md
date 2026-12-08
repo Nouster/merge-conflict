@@ -6,6 +6,15 @@ voir_aussi: [DECORATEUR, ADAPTATEUR, PROXY]
 docs:
   - titre: Refactoring.Guru – Décorateur
     url: https://refactoring.guru/fr/design-patterns/decorator
+defis:
+  - affirmation: "Un wrapper qui traduit une interface est un Adaptateur."
+    reponse: vrai
+    explication: "Ajouter : Décorateur ; contrôler : Proxy."
+    phrase: "Ajouter : Décorateur ; traduire : Adaptateur ; contrôler : Proxy."
+  - affirmation: "C'est la forme du code qui distingue les patrons de type wrapper."
+    reponse: faux
+    explication: "C'est l'intention."
+    phrase: "Nommer un patron d'après la forme du code : c'est l'intention qui le distingue."
 ---
 
 ## Définition

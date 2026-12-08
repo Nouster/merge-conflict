@@ -6,6 +6,15 @@ voir_aussi: [DOCKER, CONTENEUR, ARTEFACT, CACHE]
 docs:
   - titre: Documentation Docker – Dockerfile reference
     url: https://docs.docker.com/reference/dockerfile/
+defis:
+  - affirmation: "Copier tout le code avant le `pom.xml` invalide le cache des dépendances à chaque modification."
+    reponse: vrai
+    explication: "Les dépendances se retéléchargent."
+    phrase: "Copier tout le code avant le `pom.xml` : le cache des dépendances est invalidé à chaque modification."
+  - affirmation: "On reconstruit l'image pour chaque environnement."
+    reponse: faux
+    explication: "Une image versionnée part partout."
+    phrase: "Reconstruire l'image par environnement."
 ---
 
 ## Définition

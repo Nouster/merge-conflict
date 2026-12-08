@@ -6,6 +6,15 @@ voir_aussi: [SOLID, REPOSITORY, SINGLETON]
 docs:
   - titre: Martin Fowler – Inversion of Control Containers and the Dependency Injection pattern
     url: https://martinfowler.com/articles/injection.html
+defis:
+  - affirmation: "L'injection par champ (`@Autowired` sur un attribut privé) est la forme recommandée."
+    reponse: faux
+    explication: "Dépendances cachées ; on préfère le constructeur."
+    phrase: "Injecter par champ (`@Autowired` sur un attribut privé) : dépendances cachées, objet testable seulement avec Spring."
+  - affirmation: "L'injection de dépendances rend le code testable."
+    reponse: vrai
+    explication: "On remplace les dépendances par des doublures."
+    phrase: "Rend le code testable et configurable."
 ---
 
 ## Définition

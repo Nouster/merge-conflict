@@ -6,6 +6,15 @@ voir_aussi: [JOINTURE, INNER, "NULL"]
 docs:
   - titre: Documentation PostgreSQL – Joined Tables
     url: https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN
+defis:
+  - affirmation: "Ajouter `WHERE m.montant > 10` après un `LEFT JOIN` garde les lignes sans correspondance."
+    reponse: faux
+    explication: "Les NULL sont éliminés : on retombe sur un INNER JOIN."
+    phrase: "Ajouter `WHERE m.montant > 10` : les lignes à NULL sont éliminées, on retombe sur un INNER JOIN. Mettre la condition dans le `ON`."
+  - affirmation: "`LEFT JOIN … WHERE m.id IS NULL` trouve les lignes « sans »."
+    reponse: vrai
+    explication: "Par exemple les clients sans commande."
+    phrase: "Pour trouver les « sans » : `WHERE m.id IS NULL`."
 ---
 
 ## Définition

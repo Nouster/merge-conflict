@@ -6,6 +6,15 @@ voir_aussi: [ALERTE, MONITORING, OBSERVABILITE]
 docs:
   - titre: Google SRE Book – Service Level Objectives
     url: https://sre.google/sre-book/service-level-objectives/
+defis:
+  - affirmation: "Un bon SLO vise 100 % de disponibilité."
+    reponse: faux
+    explication: "Impossible, et chaque nouveauté devient interdite."
+    phrase: "Jamais 100 %."
+  - affirmation: "Le SLA est toujours plus souple que le SLO."
+    reponse: vrai
+    explication: "C'est l'engagement contractuel, avec pénalités."
+    phrase: "Le confondre avec le SLA, l'engagement contractuel avec pénalités, toujours plus souple que le SLO."
 ---
 
 ## Définition

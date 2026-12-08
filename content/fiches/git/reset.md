@@ -6,6 +6,15 @@ voir_aussi: [REVERT, REFLOG, HEAD, AMEND]
 docs:
   - titre: Documentation Git – git reset
     url: https://git-scm.com/docs/git-reset
+defis:
+  - affirmation: "`git reset --hard` perd pour de bon les modifications non commitées."
+    reponse: vrai
+    explication: "Aucun reflog ne les garde."
+    phrase: "`--hard` avec des modifications non commitées : elles sont perdues pour de bon."
+  - affirmation: "Pour annuler un commit déjà poussé, `reset` est le bon outil."
+    reponse: faux
+    explication: "On préfère `git revert`."
+    phrase: "Reset sur des commits déjà poussés : préférer `git revert`."
 ---
 
 ## Définition

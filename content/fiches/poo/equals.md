@@ -6,6 +6,15 @@ voir_aussi: [HASHCODE, TOSTRING, OBJET]
 docs:
   - titre: Javadoc – Object.equals
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)
+defis:
+  - affirmation: "Redéfinir `equals` sans `hashCode` empêche les `HashMap` de retrouver les objets."
+    reponse: vrai
+    explication: "Les deux se redéfinissent toujours ensemble."
+    phrase: "Redéfinir `equals` sans `hashCode` : les `HashMap` et `HashSet` ne retrouvent plus les objets."
+  - affirmation: "Pour comparer deux `String`, `==` est fiable."
+    reponse: faux
+    explication: "Il compare les références ; il faut `equals`."
+    phrase: "Comparer des `String` avec `==` : ça marche parfois par hasard, puis échoue."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [YAGNI, PATRON, SPAGHETTI]
 docs:
   - titre: Wikipédia – Principe KISS
     url: https://fr.wikipedia.org/wiki/Principe_KISS
+defis:
+  - affirmation: "Selon KISS, un patron ne se justifie que s'il simplifie."
+    reponse: vrai
+    explication: "Sinon, un `if` suffit."
+    phrase: "Un patron seulement s'il simplifie."
+  - affirmation: "Simple veut dire bâclé."
+    reponse: faux
+    explication: "Simple veut dire sans complication inutile."
+    phrase: "Confondre simple et bâclé : simple veut dire sans complication inutile."
 ---
 
 ## Définition

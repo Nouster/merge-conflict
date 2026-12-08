@@ -6,6 +6,15 @@ voir_aussi: [TABLE, COLONNE, CONTRAINTE, VUE]
 docs:
   - titre: Documentation PostgreSQL – Schemas
     url: https://www.postgresql.org/docs/current/ddl-schemas.html
+defis:
+  - affirmation: "Le schéma décrit la structure, pas les données."
+    reponse: vrai
+    explication: "Tables, colonnes, types, contraintes."
+    phrase: "La structure, pas les données."
+  - affirmation: "Modifier le schéma de production à la main est sans risque."
+    reponse: faux
+    explication: "Les environnements divergent."
+    phrase: "Modifier le schéma de production à la main : les environnements divergent."
 ---
 
 ## Définition

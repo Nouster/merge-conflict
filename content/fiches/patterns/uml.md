@@ -6,6 +6,15 @@ voir_aussi: [PATRON, GOF, STRUCTURE]
 docs:
   - titre: OMG – Unified Modeling Language
     url: https://www.omg.org/spec/UML/
+defis:
+  - affirmation: "Un diagramme jamais mis à jour finit par mentir."
+    reponse: vrai
+    explication: "Il ment plus qu'il n'aide."
+    phrase: "Un diagramme jamais mis à jour : il ment plus qu'il n'aide."
+  - affirmation: "Un diagramme UML doit montrer chaque détail du code."
+    reponse: faux
+    explication: "Il sert à discuter, pas à remplacer le code."
+    phrase: "Dessiner chaque détail : un diagramme sert à discuter, pas à remplacer le code."
 ---
 
 ## Définition

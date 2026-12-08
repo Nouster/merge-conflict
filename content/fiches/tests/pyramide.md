@@ -8,6 +8,15 @@ docs:
     url: https://martinfowler.com/bliki/TestPyramid.html
   - titre: Ham Vocke – The Practical Test Pyramid
     url: https://martinfowler.com/articles/practical-test-pyramid.html
+defis:
+  - affirmation: "N'avoir que des tests unitaires respecte la pyramide."
+    reponse: faux
+    explication: "Les branchements entre composants ne sont jamais vérifiés."
+    phrase: "N'avoir que des tests unitaires : les branchements entre composants ne sont jamais vérifiés."
+  - affirmation: "Chaque règle se teste au niveau le plus bas possible."
+    reponse: vrai
+    explication: "C'est le moins cher."
+    phrase: "Chaque règle testée au niveau le plus bas possible."
 ---
 
 ## Définition

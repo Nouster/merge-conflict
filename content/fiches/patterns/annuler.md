@@ -6,6 +6,15 @@ voir_aussi: [COMMANDE, MEMENTO, PROTOTYPE]
 docs:
   - titre: Refactoring.Guru – Commande
     url: https://refactoring.guru/fr/design-patterns/command
+defis:
+  - affirmation: "Un historique d'annulation sans limite fait grossir la mémoire sans fin."
+    reponse: vrai
+    explication: "Il faut le borner."
+    phrase: "Un historique sans limite : la mémoire grossit sans fin."
+  - affirmation: "Pour annuler, il suffit de garder les actions, pas de savoir les défaire."
+    reponse: faux
+    explication: "Chaque action doit savoir se défaire exactement."
+    phrase: "Chaque action sait se défaire."
 ---
 
 ## Définition

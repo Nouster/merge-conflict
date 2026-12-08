@@ -6,6 +6,15 @@ voir_aussi: [MONTEUR, DECORATEUR, FACADE]
 docs:
   - titre: Martin Fowler – Fluent Interface
     url: https://martinfowler.com/bliki/FluentInterface.html
+defis:
+  - affirmation: "Une interface fluide est un style d'appel, pas un patron de création."
+    reponse: vrai
+    explication: "Le Monteur, lui, construit un nouvel objet."
+    phrase: "Un style d'appel, pas un patron de création."
+  - affirmation: "Une chaîne de vingt appels fluides se débogue facilement."
+    reponse: faux
+    explication: "Une erreur au milieu est difficile à localiser."
+    phrase: "Des chaînes de vingt appels : une erreur au milieu est difficile à localiser."
 ---
 
 ## Définition

@@ -8,6 +8,15 @@ docs:
     url: https://martinfowler.com/bliki/ContractTest.html
   - titre: Pact – Documentation
     url: https://docs.pact.io/
+defis:
+  - affirmation: "Dans un test de contrat, client et fournisseur vérifient chacun le contrat."
+    reponse: vrai
+    explication: "Il est partagé."
+    phrase: "Le contrat est partagé : client et fournisseur le vérifient chacun."
+  - affirmation: "Le contrat doit décrire les détails internes de l'implémentation."
+    reponse: faux
+    explication: "Seulement ce que le client attend."
+    phrase: "Mettre les détails internes d'une implémentation dans le contrat."
 ---
 
 ## Définition

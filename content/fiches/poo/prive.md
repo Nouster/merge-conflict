@@ -6,6 +6,15 @@ voir_aussi: [PROTEGE, ENCAPSULATION, ACCESSEUR, ATTRIBUT]
 docs:
   - titre: The Java Tutorials – Controlling Access to Members of a Class
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html
+defis:
+  - affirmation: "`private` est une protection de sécurité impossible à contourner."
+    reponse: faux
+    explication: "C'est une règle de conception, contournable par réflexion."
+    phrase: "Penser que `private` est une sécurité : c'est une règle de conception, contournable par réflexion."
+  - affirmation: "Des attributs `private` avec un setter sans contrôle pour chacun n'encapsulent presque rien."
+    reponse: vrai
+    explication: "L'encapsulation n'est que de façade."
+    phrase: "Mettre des attributs `private` puis un getter **et un setter** pour chacun sans contrôle : l'encapsulation n'est que de façade."
 ---
 
 ## Définition

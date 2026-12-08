@@ -6,6 +6,15 @@ voir_aussi: [REPOSITORY, COMMANDE, ARCHITECTURE]
 docs:
   - titre: Martin Fowler – CQRS
     url: https://martinfowler.com/bliki/CQRS.html
+defis:
+  - affirmation: "CQRS n'impose pas deux bases de données."
+    reponse: vrai
+    explication: "On peut séparer les modèles sur une seule base."
+    phrase: "Croire qu'il impose deux bases de données : on peut séparer les modèles sur une seule base."
+  - affirmation: "CQRS convient bien à une application CRUD simple."
+    reponse: faux
+    explication: "Deux modèles à maintenir pour rien."
+    phrase: "L'appliquer à une application CRUD simple : deux modèles à maintenir pour rien."
 ---
 
 ## Définition
