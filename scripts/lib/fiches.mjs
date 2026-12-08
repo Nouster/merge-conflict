@@ -45,6 +45,9 @@ export function openThemes(root) {
   return new Set(JSON.parse(readFileSync(join(root, "src", "branches.json"), "utf8")).filter((t) => t.available).map((t) => t.id));
 }
 
+/** Mots du tutoriel git init (src/gitinit.ts) absents des grilles : [thème, mot, niveau]. */
+export const TUTORIAL_WORDS = [["git", "GIT", 1]];
+
 /** Tous les mots des grilles (et merges finaux), par thème : mot → niveau. */
 export function gridWords(root) {
   const dir = join(root, "src", "grids");
@@ -55,6 +58,11 @@ export function gridWords(root) {
     const words = out.get(g.theme);
     for (const w of g.words) words.set(w.answer, g.level);
     words.set(g.mystery.answer, g.level);
+  }
+  // #213 Mots du tutoriel git init qui n'apparaissent dans aucune grille : ils ont quand même leur fiche
+  for (const [theme, mot, level] of TUTORIAL_WORDS) {
+    if (!out.has(theme)) out.set(theme, new Map());
+    if (!out.get(theme).has(mot)) out.get(theme).set(mot, level);
   }
   return out;
 }
