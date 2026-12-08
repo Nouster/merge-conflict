@@ -219,8 +219,9 @@ test("#95 téléphone : marqueurs complets lisibles, dans le plateau", async ({ 
 test("#99 téléphone : pastille de profil et page de profil sans débordement", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
-  await expect(page.locator(".me-chip")).toBeVisible();
-  await page.locator(".me-chip").tap();
+  await expect(page.locator(".ab-me")).toBeVisible();
+  await page.locator(".ab-me").tap();
+  await page.getByRole("menuitem", { name: "Mon profil" }).tap();
   await expect(page.getByLabel("name =")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });

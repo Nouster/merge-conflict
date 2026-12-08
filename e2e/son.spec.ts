@@ -62,18 +62,18 @@ test.describe("#203 Son activé par défaut", () => {
     await page.goto("./#/profil");
     await expect(page.getByRole("switch", { name: "Ambiance" })).toHaveAttribute("aria-checked", "true");
     await expect(page.getByRole("switch", { name: "Effets sonores" })).toHaveAttribute("aria-checked", "true");
-    await expect(page.locator(".pf-top .mutebtn")).toHaveAttribute("aria-pressed", "true");
-    await page.locator(".pf-top .mutebtn").click();
-    await expect(page.locator(".pf-top .mutebtn")).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator(".appnav .mutebtn")).toHaveAttribute("aria-pressed", "true");
+    await page.locator(".appnav .mutebtn").click();
+    await expect(page.locator(".appnav .mutebtn")).toHaveAttribute("aria-pressed", "false");
     expect((await log(page)).muted).toBe(false);
   });
 
   test("le bouton est aussi sur l'accueil", async ({ page }) => {
     await page.goto("./#/");
     await page.locator(".iskip").click(); // #221 l'intro attend un geste
-    await expect(page.locator(".hero .mutebtn")).toBeVisible();
-    await page.locator(".hero .mutebtn").click();
-    await expect(page.locator(".hero .mutebtn")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".appnav .mutebtn")).toBeVisible();
+    await page.locator(".appnav .mutebtn").click();
+    await expect(page.locator(".appnav .mutebtn")).toHaveAttribute("aria-pressed", "true");
   });
 
   test("indice « son activé » : 5 s au premier geste, une seule fois", async ({ page }) => {

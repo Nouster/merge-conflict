@@ -1,0 +1,230 @@
+// #239 Barre du haut façon app : avatar à l'anneau du grade, menu du profil, bulle de promotion en partie.
+import { h } from "./dom";
+import { GRADES, gradeState } from "./grades";
+import { avatar, DEFAULT_NAME, getProfile } from "./profile";
+import { reducedMotion } from "./fx";
+
+export interface MenuItem {
+  icon: string;
+  label: string;
+  /** Petit texte à droite (« 5 anecdotes »). */
+  right?: string;
+  run: () => void;
+}
+
+/** Grade affiché : nom, tag et couleur (« Sans grade » avant Stagiaire). */
+export function gradeInfo() {
+  const s = gradeState();
+  const g = s.index >= 0 ? GRADES[s.index] : null;
+  const next = GRADES[s.index + 1];
+  const p = next ? s.progress[s.index + 1] : null;
+  return {
+    name: g?.name ?? "Sans grade",
+    tag: g?.tag ?? "v0.0",
+    color: g?.color ?? "#6e7681",
+    /** « 7/10 notions » vers le grade suivant (ou ce qui le mesure). */
+    progress: p ? p.where.replace(/^.*: /, "").replace(/^(\d+\/\d+)$/, "$1 notions") : "grade maximal",
+  };
+}
+
+const name = () => getProfile().name || DEFAULT_NAME;
+
+function avatarLabel() {
+  const g = gradeInfo();
+  return `Profil de ${name()}, ${g.name} ${g.tag}, ouvrir le menu`;
+}
+
+let openMenuEl: { close: (focus?: boolean) => void } | null = null;
+
+/** Menu du profil (role="menu"), sous le bouton. Échap ou un clic ailleurs le ferme, le focus revient au bouton. */
+function openMenu(btn: HTMLElement, items: () => MenuItem[]) {
+  openMenuEl?.close(false);
+  const g = gradeInfo();
+  const buttons = items().map((it) =>
+    h(
+      "button",
+      { class: "ab-mi", type: "button", role: "menuitem", tabindex: "-1" },
+      h("span", { class: "ab-ic", "aria-hidden": "true" }, it.icon),
+      h("span", {}, it.label),
+      it.right ? h("span", { class: "ab-r" }, it.right) : null,
+    ),
+  );
+  const menu = h(
+    "div",
+    { class: "ab-menu", role: "menu", "aria-label": `Menu de ${name()}` },
+    h(
+      "div",
+      { class: "ab-mh", style: `--g: ${g.color}`, "aria-hidden": "true" },
+      avatar(40),
+      h("span", {}, h("b", {}, name()), h("span", { class: "ab-rk" }, `${g.name} · ${g.tag} · ${g.progress}`)),
+    ),
+    ...buttons,
+  );
+  const close = (focus = true) => {
+    menu.remove();
+    document.removeEventListener("pointerdown", outside, true);
+    document.removeEventListener("keydown", onKey, true);
+    btn.setAttribute("aria-expanded", "false");
+    btn.classList.remove("on");
+    openMenuEl = null;
+    if (focus) btn.focus({ preventScroll: true });
+  };
+  const outside = (e: Event) => {
+    if (!menu.contains(e.target as Node) && !btn.contains(e.target as Node)) close(false);
+  };
+  const onKey = (e: KeyboardEvent) => {
+    const i = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); buttons[(i + 1) % buttons.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); buttons[(i - 1 + buttons.length) % buttons.length].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); buttons[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); buttons[buttons.length - 1].focus(); }
+    else if (e.key === "Tab") close(false);
+  };
+  const list = items();
+  buttons.forEach((b, i) =>
+    b.addEventListener("click", () => {
+      close(false);
+      list[i].run();
+    }),
+  );
+  // Sous le bouton, aligné à droite de l'écran
+  const r = btn.getBoundingClientRect();
+  menu.style.top = `${Math.round(r.bottom + 6)}px`;
+  menu.style.right = `${Math.max(8, Math.round(innerWidth - r.right))}px`;
+  document.body.append(menu);
+  btn.setAttribute("aria-expanded", "true");
+  btn.classList.add("on");
+  document.addEventListener("pointerdown", outside, true);
+  document.addEventListener("keydown", onKey, true);
+  buttons[0]?.focus({ preventScroll: true });
+  openMenuEl = { close };
+}
+
+/** Ferme le menu du profil s'il est ouvert (changement d'écran). */
+export const closeProfileMenu = () => openMenuEl?.close(false);
+
+function wire(btn: HTMLElement, items: () => MenuItem[]) {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (btn.getAttribute("aria-expanded") === "true") openMenuEl?.close();
+    else openMenu(btn, items);
+  });
+}
+
+/** Avatar 34 px dans une cible de 48 px, anneau couleur du grade et badge du tag (v0.2). */
+export function avatarButton(items: () => MenuItem[]): HTMLElement {
+  const g = gradeInfo();
+  const tag = h("span", { class: "ab-gt" }, g.tag);
+  const btn = h(
+    "button",
+    { class: "ab-av", type: "button", style: `--g: ${g.color}`, "aria-label": avatarLabel(), "aria-haspopup": "menu", "aria-expanded": "false" },
+    avatar(34),
+    tag,
+  );
+  wire(btn, items);
+  return btn;
+}
+
+/** Accueil : la pastille complète (avatar, pseudo sur ordinateur, grade « Junior · v0.2 »). */
+export function profileButton(items: () => MenuItem[]): HTMLElement {
+  const g = gradeInfo();
+  const btn = h(
+    "button",
+    { class: "ab-me", type: "button", style: `--g: ${g.color}`, "aria-label": avatarLabel(), "aria-haspopup": "menu", "aria-expanded": "false" },
+    avatar(32),
+    h("span", { class: "ab-name" }, name()),
+    h("span", { class: "ab-rank" }, `${g.name} · ${g.tag}`),
+  );
+  wire(btn, items);
+  return btn;
+}
+
+/** Repeint les avatars de la barre (nouveau grade) et fait briller leur anneau deux fois. */
+function repaint(glow: boolean) {
+  const g = gradeInfo();
+  for (const b of document.querySelectorAll<HTMLElement>(".ab-av, .ab-me")) {
+    b.style.setProperty("--g", g.color);
+    b.setAttribute("aria-label", avatarLabel());
+    const t = b.querySelector(".ab-gt");
+    if (t) t.textContent = g.tag;
+    const rk = b.querySelector(".ab-rank");
+    if (rk) rk.textContent = `${g.name} · ${g.tag}`;
+    if (glow) {
+      b.classList.remove("glow");
+      void b.offsetWidth;
+      b.classList.add("glow");
+      window.setTimeout(() => b.classList.remove("glow"), reducedMotion() ? 4000 : 3300);
+    }
+  }
+}
+
+/**
+ * Promotion pendant une partie : l'anneau brille deux fois et une bulle sous l'avatar montre
+ * « ⬆ Promu Junior · v0.2 » pendant 4 s. Renvoie false s'il n'y a pas d'avatar à l'écran.
+ */
+export function promoBubble(gradeName: string, gradeTag: string, color: string): boolean {
+  const btn = [...document.querySelectorAll<HTMLElement>(".game .ab-av")].find((b) => b.isConnected && b.getClientRects().length);
+  if (!btn) return false;
+  repaint(true);
+  document.querySelector(".ab-bub")?.remove();
+  const r = btn.getBoundingClientRect();
+  const bub = h(
+    "div",
+    { class: "ab-bub", role: "status", style: `--g: ${color}; top: ${Math.round(r.bottom + 8)}px; right: ${Math.max(8, Math.round(innerWidth - r.right))}px` },
+    "⬆ Promu ",
+    h("b", {}, `${gradeName} · ${gradeTag}`),
+  );
+  document.body.append(bub);
+  window.setTimeout(() => bub.remove(), 4000);
+  return true;
+}
+
+/** Menu du profil hors partie : profil, notions, réglages, patch notes. */
+export function homeMenu(): MenuItem[] {
+  return [
+    { icon: "☺", label: "Mon profil", run: () => (location.hash = "#/profil") },
+    { icon: "▤", label: "Notions", run: () => (location.hash = "#/notions") },
+    {
+      icon: "⚙",
+      label: "Réglages",
+      run: () => {
+        const go = () => document.getElementById("pf-core")?.scrollIntoView({ block: "start" });
+        if (location.hash === "#/profil") go();
+        else {
+          window.addEventListener("hashchange", () => requestAnimationFrame(go), { once: true });
+          location.hash = "#/profil";
+        }
+      },
+    },
+    { icon: "✎", label: "Patch notes", run: () => (location.hash = "#/patch-notes") },
+  ];
+}
+
+/** Repeint les avatars après une promotion (anneau, badge, libellé), avec ou sans lueur. */
+export const refreshAvatars = (glow = false) => repaint(glow);
+
+/** Barre de l'accueil : logo ⎇, git help, son, pastille du profil. */
+export function homeBar(help: HTMLElement, mute: HTMLElement): HTMLElement {
+  return h(
+    "header",
+    { class: "appnav" },
+    h("span", { class: "logo", "aria-hidden": "true" }, h("i", {}, "⎇"), h("span", { class: "logo-name" }, " merge-conflict")),
+    h("span", { class: "sp" }),
+    help,
+    mute,
+    profileButton(homeMenu),
+  );
+}
+
+/** Autres écrans (Notions, profil, patch notes) : ‹ vers l'accueil, titre, son, avatar. */
+export function screenBar(title: string, extra: (HTMLElement | null)[] = []): HTMLElement {
+  return h(
+    "header",
+    { class: "appnav" },
+    h("a", { class: "back nav-b", href: "#/", "aria-label": "Retour à l'accueil" }, "‹"),
+    h("div", { class: "nav-ttl" }, h("span", { class: "nav-t" }, title)),
+    ...extra,
+    avatarButton(homeMenu),
+  );
+}
