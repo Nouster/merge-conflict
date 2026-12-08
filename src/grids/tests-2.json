@@ -3,8 +3,9 @@
   "theme": "tests",
   "level": 2,
   "title": "Doublures et couverture",
-  "width": 12,
-  "height": 12,
+  "dense": true,
+  "width": 10,
+  "height": 17,
   "mystery": {
     "answer": "ISOLATION",
     "clue": "Ce que les doublures apportent à un test : il ne dépend plus du reste du système.",
@@ -12,128 +13,48 @@
     "cells": [
       [
         9,
+        7
+      ],
+      [
+        1,
         2
       ],
       [
-        2,
-        5
-      ],
-      [
-        7,
-        10
-      ],
-      [
-        11,
-        8
-      ],
-      [
-        5,
+        12,
         1
       ],
       [
-        5,
+        12,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        3,
         6
       ],
       [
-        5,
-        10
+        14,
+        7
       ],
       [
-        11,
-        5
+        2,
+        0
       ],
       [
-        11,
-        2
+        4,
+        9
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
+      "number": 6,
       "dir": "across",
-      "row": 0,
-      "col": 5,
-      "answer": "MOCK",
-      "clue": "Fausse dépendance qui vérifie comment on l'a appelée.",
-      "alt": [
-        "`verify(depot).save(client);` : on vérifie qu'il a bien été appelé."
-      ],
-      "fact": "Le terme vient de l'article « Endo-Testing: Unit Testing with Mock Objects » présenté à la conférence XP2000.",
-      "confusion": {
-        "with": "STUB",
-        "hint": "Celle-ci vérifie comment on l'a appelée."
-      }
-    },
-    {
-      "number": 5,
-      "dir": "across",
-      "row": 2,
-      "col": 5,
-      "answer": "STUB",
-      "clue": "Fausse dépendance qui renvoie des réponses toutes prêtes, sans rien vérifier.",
-      "alt": [
-        "`when(depot.findById(1)).thenReturn(client);` sans rien vérifier après."
-      ],
-      "fact": "Gerard Meszaros a classé les doublures en cinq familles : dummy, stub, spy, mock et fake.",
-      "confusion": {
-        "with": "MOCK",
-        "hint": "Celle-ci répond, mais ne vérifie rien."
-      }
-    },
-    {
-      "number": 7,
-      "dir": "across",
-      "row": 5,
+      "row": 3,
       "col": 0,
-      "answer": "PARAMETRE",
-      "clue": "Un test ___ tourne plusieurs fois avec des données différentes.",
-      "alt": [
-        "Un test ___ reçoit ses données d'un `@CsvSource` ou d'un `@ValueSource`."
-      ],
-      "fact": "Avec @ParameterizedTest et @CsvSource, une seule méthode peut vérifier des dizaines de cas."
-    },
-    {
-      "number": 8,
-      "dir": "across",
-      "row": 7,
-      "col": 5,
-      "answer": "BOUCHON",
-      "clue": "Nom français du stub.",
-      "alt": [
-        "Fausse dépendance qui renvoie toujours la même réponse : nom français du stub."
-      ],
-      "fact": "On parle aussi de simulacre pour le mock. Dans la pratique, les équipes françaises gardent souvent les mots anglais."
-    },
-    {
-      "number": 9,
-      "dir": "across",
-      "row": 9,
-      "col": 1,
-      "answer": "FIXTURE",
-      "clue": "État de départ préparé avant chaque test.",
-      "alt": [
-        "Ce que prépare `@BeforeEach` avant chaque test."
-      ],
-      "fact": "En JUnit 5, @BeforeEach prépare la fixture avant chaque test et @AfterEach la nettoie après."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 11,
-      "col": 4,
-      "answer": "DOUBLURE",
-      "clue": "Objet qui remplace une vraie dépendance pendant un test.",
-      "alt": [
-        "Mock, stub, spy et fake en sont toutes."
-      ],
-      "fact": "Le terme vient du cinéma : la doublure (stunt double) remplace l'acteur pour les scènes dangereuses."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 7,
       "answer": "COUVERTURE",
       "clue": "Part du code exécutée par les tests, en pourcentage.",
       "alt": [
@@ -142,22 +63,46 @@
       "fact": "Une couverture de 100 % ne prouve pas l'absence de bugs : un test sans assertion couvre du code sans rien vérifier."
     },
     {
-      "number": 3,
-      "dir": "down",
-      "row": 1,
-      "col": 10,
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "PARAMETRE",
+      "clue": "Un test ___ tourne plusieurs fois avec des données différentes.",
+      "alt": [
+        "Un test ___ reçoit ses données d'un `@CsvSource` ou d'un `@ValueSource`."
+      ],
+      "fact": "Avec @ParameterizedTest et @CsvSource, une seule méthode peut vérifier des dizaines de cas."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 9,
+      "col": 3,
       "answer": "MOCKITO",
       "clue": "La bibliothèque de doublures la plus utilisée en Java.",
       "alt": [
-        "`when(…).thenReturn(…)` vient de cette bibliothèque."
+        "La bibliothèque qu'on ajoute à JUnit pour créer des doublures en une ligne."
       ],
       "fact": "Son nom est un jeu de mots sur le mojito. Son logo montre d'ailleurs un verre de cocktail."
     },
     {
-      "number": 4,
-      "dir": "down",
-      "row": 2,
-      "col": 2,
+      "number": 14,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "DOUBLURE",
+      "clue": "Objet qui remplace une vraie dépendance pendant un test.",
+      "alt": [
+        "Le terme générique pour toutes les fausses dépendances d'un test."
+      ],
+      "fact": "Le terme vient du cinéma : la doublure (stunt double) remplace l'acteur pour les scènes dangereuses."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
       "answer": "REGRESSION",
       "clue": "Ce qui marchait hier et ne marche plus aujourd'hui.",
       "alt": [
@@ -166,10 +111,90 @@
       "fact": "Les tests de non-régression sont la raison principale d'automatiser : on les relance à chaque modification."
     },
     {
-      "number": 6,
+      "number": 16,
+      "dir": "across",
+      "row": 16,
+      "col": 3,
+      "answer": "DUMMY",
+      "clue": "Doublure passée seulement pour remplir un paramètre, jamais utilisée.",
+      "alt": [
+        "Un objet donné au constructeur pour que le code compile, que le test n'appelle jamais."
+      ],
+      "fact": "Gerard Meszaros a nommé cinq doublures en 2007 : dummy, stub, spy, mock et fake."
+    },
+    {
+      "number": 1,
       "dir": "down",
-      "row": 4,
+      "row": 0,
+      "col": 4,
+      "answer": "FAKE",
+      "clue": "Doublure avec une vraie implémentation simplifiée, comme une base en mémoire.",
+      "alt": [
+        "Un `HashMap` qui joue le rôle du dépôt pendant les tests."
+      ],
+      "fact": "Une base H2 en mémoire à la place de PostgreSQL en est un exemple classique : rapide, mais son SQL n'est pas toujours identique."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "FIXTURE",
+      "clue": "État de départ préparé avant chaque test.",
+      "alt": [
+        "Ce que prépare `@BeforeEach` avant chaque test."
+      ],
+      "fact": "En JUnit 5, @BeforeEach prépare la fixture avant chaque test et @AfterEach la nettoie après."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
       "col": 0,
+      "answer": "MOCK",
+      "clue": "Fausse dépendance qui vérifie comment on l'a appelée.",
+      "alt": [
+        "Après le test, on lui demande : « as-tu bien été appelé avec ce client ? »"
+      ],
+      "fact": "Le terme vient de l'article « Endo-Testing: Unit Testing with Mock Objects » présenté à la conférence XP2000.",
+      "confusion": {
+        "with": "STUB",
+        "hint": "Celle-ci vérifie comment on l'a appelée."
+      }
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "STUB",
+      "clue": "Fausse dépendance qui renvoie des réponses toutes prêtes, sans rien vérifier.",
+      "alt": [
+        "`findById(1)` renvoie toujours le même client, préparé à l'avance."
+      ],
+      "fact": "Gerard Meszaros a classé les doublures en cinq familles : dummy, stub, spy, mock et fake.",
+      "confusion": {
+        "with": "MOCK",
+        "hint": "Celle-ci répond, mais ne vérifie rien."
+      }
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "WHEN",
+      "clue": "Méthode Mockito qui programme la réponse d'une doublure.",
+      "alt": [
+        "`___(depot.findById(1)).thenReturn(client);`"
+      ],
+      "fact": "Pour une méthode void, la syntaxe s'inverse : doThrow(…).when(objet).methode()."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 1,
       "answer": "SPY",
       "clue": "Doublure qui enveloppe un vrai objet pour observer ses appels.",
       "alt": [
@@ -178,16 +203,52 @@
       "fact": "Avec Mockito, un spy appelle les vraies méthodes, sauf celles qu'on a explicitement remplacées."
     },
     {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 4,
+      "answer": "CAPTOR",
+      "clue": "Mockito : objet qui attrape l'argument reçu par une doublure, pour l'examiner.",
+      "alt": [
+        "Il récupère l'objet passé à `save()` pour en contrôler les champs."
+      ],
+      "fact": "Avec l'extension JUnit 5 de Mockito, l'annotation @Captor le crée sans écrire forClass."
+    },
+    {
       "number": 10,
       "dir": "down",
-      "row": 9,
-      "col": 4,
+      "row": 8,
+      "col": 9,
+      "answer": "BOUCHON",
+      "clue": "Nom français du stub.",
+      "alt": [
+        "Fausse dépendance qui renvoie toujours la même réponse : nom français du stub."
+      ],
+      "fact": "On parle aussi de simulacre pour le mock. Dans la pratique, les équipes françaises gardent souvent les mots anglais."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 10,
+      "col": 0,
       "answer": "TDD",
       "clue": "On écrit le test avant le code.",
       "alt": [
         "Rouge, vert, refactor : la boucle de ce développement piloté par les tests."
       ],
       "fact": "Kent Beck dit avoir « redécouvert » le TDD : un vieux livre de programmation conseillait déjà d'écrire la sortie attendue avant le programme."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 11,
+      "col": 7,
+      "answer": "VERIFY",
+      "clue": "Méthode Mockito qui contrôle qu'une doublure a bien été appelée.",
+      "alt": [
+        "`___(depot).save(client);`"
+      ],
+      "fact": "Avec never(), elle vérifie au contraire qu'un appel n'a jamais eu lieu : utile pour « ne pas envoyer d'email »."
     }
   ]
 }

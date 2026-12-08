@@ -2,7 +2,8 @@
   "theme": "tests",
   "level": 1,
   "title": "Premiers tests",
-  "seed": 11,
+  "seed": 1,
+  "dense": true,
   "mystery": {
     "answer": "VALIDATION",
     "clue": "Vérifier que le programme fait bien ce qu'on attend de lui.",
@@ -18,7 +19,7 @@
     {
       "answer": "JUNIT",
       "clue": "`import org.___.jupiter.api.Test;`",
-      "alt": ["`@Test`, `@BeforeEach` et `assertEquals` viennent de ce framework Java."],
+      "alt": ["`@Test` et `assertEquals` viennent de ce framework Java."],
       "fact": "JUnit a été écrit en 1997 par Kent Beck et Erich Gamma pendant un vol entre Zurich et Atlanta."
     },
     {
@@ -66,7 +67,7 @@
     {
       "answer": "ANNOTATION",
       "clue": "@Test en est une : elle marque une méthode de test.",
-      "alt": ["`@BeforeEach` en est une."],
+      "alt": ["`@Disabled` en est une : elle met un test de côté."],
       "fact": "JUnit 3 reconnaissait les tests à leur nom, qui devait commencer par « test ». Les annotations sont arrivées avec JUnit 4, en 2006."
     },
     {
@@ -74,6 +75,24 @@
       "clue": "Méthode de JUnit qui fait échouer le test à coup sûr.",
       "alt": ["`___(\"ne devrait pas arriver\");`"],
       "fact": "fail() sert par exemple à marquer une branche de code qui ne devrait jamais être atteinte pendant le test."
+    },
+    {
+      "answer": "OBTENU",
+      "clue": "Le résultat que le code a vraiment produit pendant le test.",
+      "alt": ["Dans `expected: <4> but was: <5>`, c'est le 5."],
+      "fact": "Dans assertEquals, inverser les deux arguments ne change pas le verdict, mais rend le message d'échec trompeur."
+    },
+    {
+      "answer": "BEFOREEACH",
+      "clue": "`@___` : méthode lancée avant chaque test pour préparer les données.",
+      "alt": ["L'annotation JUnit 5 qui remplace le `@Before` de JUnit 4."],
+      "fact": "Son pendant @AfterEach nettoie après chaque test ; @BeforeAll ne s'exécute qu'une fois pour toute la classe."
+    },
+    {
+      "answer": "CAS",
+      "clue": "Un ___ de test : une situation précise à vérifier, avec ses données d'entrée.",
+      "alt": ["Panier vide, panier plein, code promo expiré : trois ___ à tester."],
+      "fact": "Un bon test ne vérifie qu'un seul cas, et son nom le décrit : panierVideCouteZero plutôt que test1."
     }
   ]
 }
