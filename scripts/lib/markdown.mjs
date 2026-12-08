@@ -6,15 +6,12 @@ const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">
 
 /** Mise en forme en ligne : `code`, **gras**, *italique* (le texte est échappé d'abord). */
 export function inline(text) {
-  const parts = text.split(/(`[^`]+`)/g);
-  return parts
-    .map((p) => {
-      if (/^`[^`]+`$/.test(p)) return `<code>${esc(p.slice(1, -1))}</code>`;
-      return esc(p)
-        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-        .replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<em>$2</em>");
-    })
-    .join("");
+  // #233 Le code est mis de côté avant le gras : « **`git merge`** » garde ses deux ** appariés
+  const codes = [];
+  return esc(text.replace(/`([^`]+)`/g, (_, c) => `\u0000${codes.push(c) - 1}\u0000`))
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<em>$2</em>")
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${esc(codes[Number(i)])}</code>`);
 }
 
 const JAVA_KEYWORDS = new Set(
