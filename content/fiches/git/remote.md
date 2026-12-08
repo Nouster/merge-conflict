@@ -2,7 +2,7 @@
 mot: REMOTE
 titre: Dépôt distant
 niveau: 2
-voir_aussi: [ORIGIN, FETCH, PUSH, FORK]
+voir_aussi: [ORIGIN, FETCH, PUSH, FORK, UPSTREAM]
 docs:
   - titre: Documentation Git – git remote
     url: https://git-scm.com/docs/git-remote
@@ -43,5 +43,5 @@ git remote rename origin github
 ## À retenir
 
 - Un distant = un nom + une URL.
-- `origin` par défaut, `upstream` pour l'original.
+- `origin` par défaut ; dans un fork, `upstream` pour l'original (à ne pas confondre avec la branche suivie).
 - `git remote -v` pour vérifier.
