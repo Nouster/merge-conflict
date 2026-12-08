@@ -4,169 +4,73 @@
   "level": 2,
   "title": "Conteneurs et livrables",
   "dense": true,
-  "width": 12,
+  "width": 13,
   "height": 16,
   "mystery": {
-    "answer": "LIVRAISON",
-    "clue": "Le D de CD : chaque changement validé est prêt à partir en production.",
-    "fact": "Dans le déploiement continu (l'autre sens de CD), il part même en production automatiquement, sans intervention humaine.",
+    "answer": "ORCHESTRATION",
+    "clue": "Placer, relancer et répartir automatiquement des conteneurs sur plusieurs machines.",
+    "fact": "Avant Kubernetes, Google faisait tourner ses services avec un orchestrateur interne appelé Borg.",
     "cells": [
       [
-        14,
-        2
-      ],
-      [
-        9,
-        11
-      ],
-      [
-        1,
-        2
+        11,
+        1
       ],
       [
         0,
+        12
+      ],
+      [
+        9,
         7
       ],
       [
+        12,
+        0
+      ],
+      [
+        14,
+        11
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        15,
+        3
+      ],
+      [
         6,
-        5
+        12
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        10
       ],
       [
         13,
         5
       ],
       [
-        12,
-        9
-      ],
-      [
-        4,
-        1
-      ],
-      [
-        3,
-        11
+        15,
+        5
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
-      "dir": "across",
-      "row": 0,
-      "col": 6,
-      "answer": "GRADLE",
-      "clue": "Outil de build Java configuré par un script, souvent build.gradle.kts.",
-      "alt": [
-        "`./gradlew build` : son wrapper fixe la version utilisée."
-      ],
-      "fact": "Android l'a adopté comme outil de build officiel en 2013."
-    },
-    {
-      "number": 5,
-      "dir": "across",
-      "row": 2,
-      "col": 7,
-      "answer": "CACHE",
-      "clue": "Garde des fichiers d'un build à l'autre pour aller plus vite.",
-      "alt": [
-        "Garder `~/.m2` d'un run à l'autre pour ne pas tout retélécharger."
-      ],
-      "fact": "Ce projet met en cache les navigateurs de Playwright et les bibliothèques Java entre deux exécutions de la CI."
-    },
-    {
-      "number": 7,
-      "dir": "across",
-      "row": 4,
-      "col": 0,
-      "answer": "COUCHE",
-      "clue": "Chaque RUN ou COPY d'un Dockerfile en empile une nouvelle, réutilisable.",
-      "alt": [
-        "`docker history api` les liste, de la plus récente à la plus ancienne."
-      ],
-      "fact": "Copier pom.xml et télécharger les dépendances avant de copier le code évite de tout refaire à chaque modification."
-    },
-    {
-      "number": 8,
-      "dir": "across",
-      "row": 6,
-      "col": 4,
-      "answer": "MAVEN",
-      "clue": "Outil de build Java qui gère aussi les dépendances.",
-      "alt": [
-        "Il lit le `pom.xml` et télécharge les dépendances du projet Java."
-      ],
-      "fact": "Son fichier de configuration s'appelle pom.xml : Project Object Model."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 10,
-      "col": 2,
-      "answer": "RUNNER",
-      "clue": "Machine qui exécute les jobs d'une pipeline.",
-      "alt": [
-        "Sur GitHub Actions, `runs-on: ubuntu-latest` choisit lequel exécute le job."
-      ],
-      "fact": "GitHub fournit des machines Ubuntu, Windows et macOS, et chacun peut aussi brancher les siennes."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 11,
-      "col": 8,
-      "answer": "PORT",
-      "clue": "Numéro qui dirige le trafic réseau vers le bon service.",
-      "alt": [
-        "Dans `-p 8080:80`, il y en a deux : celui de l'hôte, puis celui du conteneur."
-      ],
-      "fact": "Inverser les deux nombres de -p est une erreur classique : le premier est toujours celui de la machine hôte."
-    },
-    {
-      "number": 13,
-      "dir": "across",
-      "row": 12,
-      "col": 1,
-      "answer": "YAML",
-      "clue": "Format de fichier des pipelines GitHub Actions et de Kubernetes.",
-      "alt": [
-        "Format où l'indentation compte : une espace en trop et la pipeline casse."
-      ],
-      "fact": "Le sigle se lit « YAML Ain't Markup Language » : un acronyme récursif."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 13,
-      "col": 5,
-      "answer": "IMAGE",
-      "clue": "Modèle figé à partir duquel on démarre des conteneurs.",
-      "alt": [
-        "On la construit avec un Dockerfile, puis on la partage pour la déployer ailleurs."
-      ],
-      "fact": "Elle est faite de couches : une instruction du Dockerfile, une couche, réutilisée d'un build à l'autre.",
-      "confusion": {
-        "with": "CONTENEUR",
-        "hint": "Ici, c'est le modèle figé : on le construit, on ne le lance pas."
-      }
-    },
-    {
-      "number": 15,
-      "dir": "across",
-      "row": 15,
-      "col": 1,
-      "answer": "REGISTRE",
-      "clue": "Serveur qui stocke et distribue les images de conteneurs, comme Docker Hub.",
-      "alt": [
-        "`docker push ghcr.io/acme/api:1.4` l'envoie vers celui de GitHub."
-      ],
-      "fact": "Une image sans adresse explicite vient de Docker Hub : postgres veut dire docker.io/library/postgres."
-    },
-    {
       "number": 2,
-      "dir": "down",
+      "dir": "across",
       "row": 0,
-      "col": 9,
+      "col": 7,
       "answer": "DOCKER",
       "clue": "`___ build -t api .` puis `___ run -p 8080:8080 api`",
       "alt": [
@@ -175,34 +79,70 @@
       "fact": "Le logo de Docker est une baleine qui porte des conteneurs : Moby Dock."
     },
     {
-      "number": 3,
-      "dir": "down",
-      "row": 1,
-      "col": 2,
-      "answer": "VOLUME",
-      "clue": "Stockage qui survit à l'arrêt d'un conteneur.",
-      "alt": [
-        "Sans lui, les données d'une base dans un conteneur disparaissent à sa suppression."
-      ],
-      "fact": "Sans lui, les données d'une base qui tourne en conteneur disparaissent quand on le supprime."
-    },
-    {
-      "number": 4,
-      "dir": "down",
-      "row": 1,
-      "col": 5,
-      "answer": "ARTEFACT",
-      "clue": "Fichier produit par le build : un .jar, une image, un site.",
-      "alt": [
-        "Ce que le build laisse derrière lui et que le déploiement récupère."
-      ],
-      "fact": "On construit l'artefact une seule fois, puis on déploie le même dans chaque environnement."
-    },
-    {
       "number": 5,
-      "dir": "down",
-      "row": 2,
-      "col": 7,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "LIVRAISON",
+      "clue": "Le D de CD : chaque changement validé est prêt à partir en production.",
+      "alt": [
+        "Prête à partir à tout moment, mais un humain appuie sur le bouton."
+      ],
+      "fact": "Dans le déploiement continu (l'autre sens de CD), il part même en production automatiquement, sans intervention humaine."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "ENTRYPOINT",
+      "clue": "Instruction du Dockerfile qui fixe la commande lancée au démarrage.",
+      "alt": [
+        "`___ [\"java\", \"-jar\", \"app.jar\"]`"
+      ],
+      "fact": "CMD donne des arguments par défaut, remplaçables au docker run ; elle ne se remplace qu'avec --entrypoint."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "CACHE",
+      "clue": "Garde des fichiers d'un build à l'autre pour aller plus vite.",
+      "alt": [
+        "Garder `~/.m2` d'un run à l'autre pour ne pas tout retélécharger."
+      ],
+      "fact": "Ce projet met en cache les navigateurs de Playwright et les bibliothèques Java entre deux exécutions de la CI."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "COMPOSE",
+      "clue": "Docker ___ démarre plusieurs conteneurs ensemble à partir d'un seul fichier.",
+      "alt": [
+        "Le fichier `docker-___.yml` décrit l'appli, sa base et leurs liens."
+      ],
+      "fact": "Un seul fichier compose.yaml suffit à lancer l'application, sa base de données et son cache d'une commande : docker compose up."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "ENVIRONNEMENT",
+      "clue": "Développement, recette, production : chacun en est un.",
+      "alt": [
+        "La recette en est un, la production aussi : chacun a sa config et ses données."
+      ],
+      "fact": "Ce jeu en a deux : la production, et develop pour tester avant de publier."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
       "answer": "CONTENEUR",
       "clue": "Application isolée avec tout ce dont elle a besoin, qui démarre en une seconde.",
       "alt": [
@@ -215,40 +155,116 @@
       }
     },
     {
-      "number": 6,
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "VARIABLE",
+      "clue": "Valeur de configuration passée à l'application ou à la pipeline, comme `DATABASE_URL`.",
+      "alt": [
+        "La config change sans toucher au code : on la fixe au lancement."
+      ],
+      "fact": "La méthode « 12-factor app » recommande de mettre toute la configuration dans des variables d'environnement."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "REGISTRE",
+      "clue": "Serveur qui stocke et distribue les images de conteneurs, comme Docker Hub.",
+      "alt": [
+        "`docker push ghcr.io/acme/api:1.4` l'envoie vers celui de GitHub."
+      ],
+      "fact": "Une image sans adresse explicite vient de Docker Hub : postgres veut dire docker.io/library/postgres."
+    },
+    {
+      "number": 4,
       "dir": "down",
       "row": 2,
-      "col": 11,
-      "answer": "ENTRYPOINT",
-      "clue": "Instruction du Dockerfile qui fixe la commande lancée au démarrage.",
+      "col": 3,
+      "answer": "ARTEFACT",
+      "clue": "Fichier produit par le build : un .jar, une image, un site.",
       "alt": [
-        "`___ [\"java\", \"-jar\", \"app.jar\"]`"
+        "Ce que le build laisse derrière lui et que le déploiement récupère."
       ],
-      "fact": "CMD donne des arguments par défaut, remplaçables au docker run ; elle ne se remplace qu'avec --entrypoint."
+      "fact": "On construit l'artefact une seule fois, puis on déploie le même dans chaque environnement."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "VOLUME",
+      "clue": "Stockage qui survit à l'arrêt d'un conteneur.",
+      "alt": [
+        "Sans lui, les données d'une base dans un conteneur disparaissent à sa suppression."
+      ],
+      "fact": "Sans lui, les données d'une base qui tourne en conteneur disparaissent quand on le supprime."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 7,
+      "col": 6,
+      "answer": "IMAGE",
+      "clue": "Modèle figé à partir duquel on démarre des conteneurs.",
+      "alt": [
+        "On la construit avec un Dockerfile, puis on la partage pour la déployer ailleurs."
+      ],
+      "fact": "Elle est faite de couches : une instruction du Dockerfile, une couche, réutilisée d'un build à l'autre.",
+      "confusion": {
+        "with": "CONTENEUR",
+        "hint": "Ici, c'est le modèle figé : on le construit, on ne le lance pas."
+      }
     },
     {
       "number": 9,
       "dir": "down",
-      "row": 7,
-      "col": 9,
-      "answer": "COMPOSE",
-      "clue": "Docker ___ démarre plusieurs conteneurs ensemble à partir d'un seul fichier.",
+      "row": 8,
+      "col": 0,
+      "answer": "COUCHE",
+      "clue": "Chaque RUN ou COPY d'un Dockerfile en empile une nouvelle, réutilisable.",
       "alt": [
-        "Le fichier `docker-___.yml` décrit l'appli, sa base et leurs liens."
+        "`docker history api` les liste, de la plus récente à la plus ancienne."
       ],
-      "fact": "Un seul fichier compose.yaml suffit à lancer l'application, sa base de données et son cache d'une commande : docker compose up."
+      "fact": "Copier pom.xml et télécharger les dépendances avant de copier le code évite de tout refaire à chaque modification."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "down",
-      "row": 8,
-      "col": 2,
-      "answer": "VARIABLE",
-      "clue": "Valeur de configuration passée à l'application ou à la pipeline (d'environnement).",
+      "row": 10,
+      "col": 11,
+      "answer": "RUNNER",
+      "clue": "Machine qui exécute les jobs d'une pipeline.",
       "alt": [
-        "`DATABASE_URL` en est une : la config change sans toucher au code."
+        "Sur GitHub Actions, `runs-on: ubuntu-latest` choisit lequel exécute le job."
       ],
-      "fact": "La méthode « 12-factor app » recommande de mettre toute la configuration dans des variables d'environnement."
+      "fact": "GitHub fournit des machines Ubuntu, Windows et macOS, et chacun peut aussi brancher les siennes."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 11,
+      "col": 2,
+      "answer": "MAVEN",
+      "clue": "Outil de build Java qui gère aussi les dépendances.",
+      "alt": [
+        "Il lit le `pom.xml` et télécharge les dépendances du projet Java."
+      ],
+      "fact": "Son fichier de configuration s'appelle pom.xml : Project Object Model."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 11,
+      "col": 9,
+      "answer": "YAML",
+      "clue": "Format de fichier des pipelines GitHub Actions et de Kubernetes.",
+      "alt": [
+        "Format où l'indentation compte : une espace en trop et la pipeline casse."
+      ],
+      "fact": "Le sigle se lit « YAML Ain't Markup Language » : un acronyme récursif."
     }
   ]
 }

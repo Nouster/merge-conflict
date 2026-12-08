@@ -1,7 +1,7 @@
 ---
 mot: ORCHESTRATION
 titre: Orchestration
-niveau: 3
+niveau: 2
 voir_aussi: [KUBERNETES, SCALABILITE, CONTENEUR, RESILIENCE]
 docs:
   - titre: Kubernetes – Vue d'ensemble

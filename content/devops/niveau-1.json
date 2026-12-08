@@ -2,7 +2,8 @@
   "theme": "devops",
   "level": 1,
   "title": "La chaîne de production",
-  "seed": 11,
+  "seed": 12,
+  "dense": true,
   "mystery": {
     "answer": "INTEGRATION",
     "clue": "Le I de CI : fusionner et vérifier le code de chacun plusieurs fois par jour.",
@@ -47,12 +48,6 @@
       "fact": "En Java, SLF4J avec Logback ou Log4j 2 sont les bibliothèques les plus courantes."
     },
     {
-      "answer": "ENVIRONNEMENT",
-      "clue": "Développement, recette, production : chacun en est un.",
-      "alt": ["La recette en est un, la production aussi : chacun a sa config et ses données."],
-      "fact": "Ce jeu en a deux : la production, et develop pour tester avant de publier."
-    },
-    {
       "answer": "JOB",
       "clue": "Ensemble d'étapes d'une pipeline qui tourne sur une même machine.",
       "alt": ["Dans GitHub Actions, `build:` et `test:` en sont deux, chacun sur sa propre machine."],
@@ -70,6 +65,36 @@
       "clue": "Version publiée, avec ses notes de changements.",
       "alt": ["Une version publiée pour les utilisateurs, avec son tag et ses notes."],
       "fact": "Sur GitHub, une release s'appuie sur un tag Git et peut contenir des fichiers à télécharger."
+    },
+    {
+      "answer": "WORKFLOW",
+      "clue": "Fichier YAML de GitHub Actions qui décrit une automatisation lancée par un push.",
+      "alt": ["`on: push` en tête de ce fichier GitHub Actions."],
+      "fact": "Un dépôt peut en avoir plusieurs : un pour les tests, un pour le déploiement, un planifié chaque nuit."
+    },
+    {
+      "answer": "PRODUCTION",
+      "clue": "Environnement où tournent les vrais utilisateurs.",
+      "alt": ["La « prod » : là où un bug coûte vraiment."],
+      "fact": "On n'y teste jamais en premier : une version y arrive après être passée par la recette."
+    },
+    {
+      "answer": "RECETTE",
+      "clue": "Environnement de vérification, juste avant la mise en ligne (staging).",
+      "alt": ["Le client y valide la nouvelle version avant sa mise en ligne."],
+      "fact": "Plus elle ressemble à la vraie mise en ligne (données, config, versions), moins il y a de surprises."
+    },
+    {
+      "answer": "DEVOPS",
+      "clue": "Culture qui rapproche développement et exploitation pour livrer plus souvent.",
+      "alt": ["Contraction de développement et opérations."],
+      "fact": "Le mot est né en 2009, avec les premières conférences DevOpsDays en Belgique."
+    },
+    {
+      "answer": "BADGE",
+      "clue": "Petite image du README qui montre si la CI est verte ou rouge.",
+      "alt": ["« passing » en vert, tout en haut du README."],
+      "fact": "Il se met à jour à chaque exécution : un rouge visible de tous pousse l'équipe à réparer vite."
     }
   ]
 }

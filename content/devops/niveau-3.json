@@ -2,17 +2,18 @@
   "theme": "devops",
   "level": 3,
   "title": "Production",
-  "seed": 33,
+  "seed": 4,
+  "dense": true,
   "mystery": {
-    "answer": "RESILIENCE",
-    "clue": "Capacité d'un système à continuer à fonctionner malgré les pannes.",
-    "fact": "Netflix a créé Chaos Monkey, un outil qui éteint des serveurs au hasard en production pour vérifier que le service tient le coup."
+    "answer": "SCALABILITE",
+    "clue": "`replicas: 10` : tenir la charge en ajoutant des machines.",
+    "fact": "On distingue l'échelle horizontale (plus de machines) de l'échelle verticale (une machine plus puissante)."
   },
   "words": [
     {
       "answer": "KUBERNETES",
       "clue": "`kubectl apply -f deployment.yaml`",
-      "alt": ["Abrégé K8s : il fait tourner des pods sur un cluster."],
+      "alt": ["Abrégé K8s : il fait tourner des conteneurs sur un cluster."],
       "fact": "Le nom vient du grec : « timonier ». On l'abrège souvent en K8s (8 lettres entre le K et le s)."
     },
     {
@@ -29,7 +30,7 @@
     },
     {
       "answer": "MONITORING",
-      "clue": "`cpu_usage{pod=\"api\"} 0.93` sur un tableau Grafana : c'est du ___.",
+      "clue": "`cpu_usage{app=\"api\"} 0.93` sur un tableau Grafana : c'est du ___.",
       "alt": ["Tableaux de bord et métriques qui surveillent la prod en continu."],
       "fact": "Les quatre « signaux d'or » de Google : latence, trafic, erreurs et saturation."
     },
@@ -38,12 +39,6 @@
       "clue": "`${{ secrets.TOKEN }}` : valeur sensible jamais écrite dans le code.",
       "alt": ["Mot de passe ou jeton qu'on ne commite jamais."],
       "fact": "GitHub masque automatiquement ces valeurs dans les journaux de la pipeline."
-    },
-    {
-      "answer": "ORCHESTRATION",
-      "clue": "Un pod meurt, `kubectl get pods` en montre un neuf 5 s plus tard : c'est l'___.",
-      "alt": ["Ce que fait Kubernetes : placer, relancer et répartir des conteneurs."],
-      "fact": "Avant Kubernetes, Google faisait tourner ses services avec un orchestrateur interne appelé Borg."
     },
     {
       "answer": "INFRA",
@@ -58,16 +53,70 @@
       "fact": "Trop de notifications inutiles finissent par être ignorées : on parle de fatigue des alertes."
     },
     {
-      "answer": "SCALABILITE",
-      "clue": "`replicas: 10` : tenir la charge en ajoutant des machines.",
-      "alt": ["Capacité à tenir dix fois plus d'utilisateurs en ajoutant des ressources."],
-      "fact": "On distingue l'échelle horizontale (plus de machines) de l'échelle verticale (une machine plus puissante)."
+      "answer": "OBSERVABILITE",
+      "clue": "Logs, métriques et suivi des requêtes : comprendre le système de l'extérieur.",
+      "alt": ["Pouvoir répondre à « pourquoi c'est lent ? » sans ajouter de code ni redéployer."],
+      "fact": "OpenTelemetry est devenu le standard ouvert pour collecter ces trois types de données."
     },
     {
-      "answer": "OBSERVABILITE",
-      "clue": "Logs + métriques + traces : comprendre ce qui se passe de l'extérieur.",
-      "alt": ["Pouvoir répondre à « pourquoi c'est lent ? » grâce aux logs, métriques et traces."],
-      "fact": "OpenTelemetry est devenu le standard ouvert pour collecter ces trois types de données."
+      "answer": "RESILIENCE",
+      "clue": "`retry` + disjoncteur + 3 répliques : le système encaisse la panne d'un service.",
+      "alt": ["Capacité d'un système à continuer à fonctionner malgré les pannes."],
+      "fact": "Netflix a créé Chaos Monkey, un outil qui éteint des serveurs au hasard en production pour vérifier que le service tient le coup."
+    },
+    {
+      "answer": "POD",
+      "clue": "`kubectl get ___s` : les plus petites unités déployées, un ou plusieurs conteneurs.",
+      "alt": ["Un ou plusieurs conteneurs qui partagent la même adresse IP."],
+      "fact": "Il est jetable : quand il meurt, un neuf le remplace avec une autre adresse, d'où les Services pour les joindre."
+    },
+    {
+      "answer": "HELM",
+      "clue": "`___ install api ./chart --set replicas=3` : installer une appli packagée.",
+      "alt": ["Ses « charts » sont des modèles de fichiers YAML à paramétrer."],
+      "fact": "Son nom veut dire « barre » de navire : Kubernetes signifie « timonier » en grec."
+    },
+    {
+      "answer": "NAMESPACE",
+      "clue": "`kubectl apply -n recette …` : un espace isolé dans le même cluster.",
+      "alt": ["Partager un cluster entre équipes sans mélanger leurs ressources."],
+      "fact": "Deux ressources peuvent porter le même nom si elles sont dans deux espaces différents."
+    },
+    {
+      "answer": "SIDECAR",
+      "clue": "Conteneur auxiliaire collé à l'appli pour gérer logs, proxy ou certificats.",
+      "alt": ["Comme le side-car d'une moto : il voyage avec, sans conduire."],
+      "fact": "Les service mesh comme Istio en ajoutent un à chaque service pour chiffrer et observer le trafic."
+    },
+    {
+      "answer": "PROBE",
+      "clue": "`httpGet: path: /health` toutes les 10 s : la sonde qui redémarre l'appli figée.",
+      "alt": ["Liveness ou readiness : deux sortes de ___ en anglais."],
+      "fact": "Une readiness en échec retire le conteneur du trafic sans le redémarrer ; une liveness le redémarre."
+    },
+    {
+      "answer": "SLO",
+      "clue": "`99,9 % des requêtes en moins de 300 ms sur 30 jours` : un objectif de service.",
+      "alt": ["Service Level Objective : la cible interne, plus stricte que le contrat."],
+      "fact": "99,9 % de disponibilité laisse environ 43 minutes de panne par mois : c'est le « budget d'erreur »."
+    },
+    {
+      "answer": "TRACE",
+      "clue": "`trace_id=4bf9…` suivi d'un service à l'autre : le parcours d'une requête.",
+      "alt": ["Elle montre où une requête lente perd son temps, service par service."],
+      "fact": "OpenTelemetry est devenu le standard ouvert pour les produire, avec les métriques et les logs."
+    },
+    {
+      "answer": "CHAOS",
+      "clue": "Couper exprès un serveur en prod pour vérifier que tout tient : le ___ engineering.",
+      "alt": ["Netflix lâche un « singe » qui éteint des serveurs au hasard."],
+      "fact": "Le Chaos Monkey de Netflix, publié en 2012, éteint des instances au hasard pendant les heures de bureau."
+    },
+    {
+      "answer": "POSTMORTEM",
+      "clue": "Rapport écrit après un incident : chronologie, causes, actions, sans coupable.",
+      "alt": ["`## Incident du 8/12 · cause racine · actions` : le document de l'après-panne."],
+      "fact": "La règle « blameless » : on cherche ce qui a permis l'erreur, pas qui l'a faite."
     }
   ]
 }

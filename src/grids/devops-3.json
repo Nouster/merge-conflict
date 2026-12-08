@@ -3,51 +3,56 @@
   "theme": "devops",
   "level": 3,
   "title": "Production",
+  "dense": true,
   "width": 13,
-  "height": 13,
+  "height": 17,
   "mystery": {
-    "answer": "RESILIENCE",
-    "clue": "Capacité d'un système à continuer à fonctionner malgré les pannes.",
-    "fact": "Netflix a créé Chaos Monkey, un outil qui éteint des serveurs au hasard en production pour vérifier que le service tient le coup.",
+    "answer": "SCALABILITE",
+    "clue": "`replicas: 10` : tenir la charge en ajoutant des machines.",
+    "fact": "On distingue l'échelle horizontale (plus de machines) de l'échelle verticale (une machine plus puissante).",
     "cells": [
       [
-        3,
-        1
-      ],
-      [
-        12,
+        16,
         9
       ],
       [
-        5,
-        10
-      ],
-      [
-        8,
-        4
-      ],
-      [
-        8,
+        0,
         8
       ],
       [
-        0,
+        8,
+        5
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        14,
         6
       ],
       [
-        12,
+        16,
+        2
+      ],
+      [
+        2,
         4
       ],
       [
-        0,
-        11
+        9,
+        8
       ],
       [
         6,
+        2
+      ],
+      [
+        11,
         1
       ],
       [
-        8,
+        14,
         12
       ]
     ]
@@ -57,59 +62,95 @@
       "number": 1,
       "dir": "across",
       "row": 0,
+      "col": 2,
+      "answer": "ROLLBACK",
+      "clue": "`kubectl rollout undo deployment/api` : revenir à la version précédente.",
+      "alt": [
+        "La nouvelle version plante : on revient vite à la précédente."
+      ],
+      "fact": "Garder la version précédente prête permet de revenir en arrière en quelques secondes."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "RESILIENCE",
+      "clue": "`retry` + disjoncteur + 3 répliques : le système encaisse la panne d'un service.",
+      "alt": [
+        "Capacité d'un système à continuer à fonctionner malgré les pannes."
+      ],
+      "fact": "Netflix a créé Chaos Monkey, un outil qui éteint des serveurs au hasard en production pour vérifier que le service tient le coup."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "SIDECAR",
+      "clue": "Conteneur auxiliaire collé à l'appli pour gérer logs, proxy ou certificats.",
+      "alt": [
+        "Comme le side-car d'une moto : il voyage avec, sans conduire."
+      ],
+      "fact": "Les service mesh comme Istio en ajoutent un à chaque service pour chiffrer et observer le trafic."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "NAMESPACE",
+      "clue": "`kubectl apply -n recette …` : un espace isolé dans le même cluster.",
+      "alt": [
+        "Partager un cluster entre équipes sans mélanger leurs ressources."
+      ],
+      "fact": "Deux ressources peuvent porter le même nom si elles sont dans deux espaces différents."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 10,
       "col": 3,
+      "answer": "POSTMORTEM",
+      "clue": "Rapport écrit après un incident : chronologie, causes, actions, sans coupable.",
+      "alt": [
+        "`## Incident du 8/12 · cause racine · actions` : le document de l'après-panne."
+      ],
+      "fact": "La règle « blameless » : on cherche ce qui a permis l'erreur, pas qui l'a faite."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 12,
+      "col": 2,
       "answer": "MONITORING",
-      "clue": "`cpu_usage{pod=\"api\"} 0.93` sur un tableau Grafana : c'est du ___.",
+      "clue": "`cpu_usage{app=\"api\"} 0.93` sur un tableau Grafana : c'est du ___.",
       "alt": [
         "Tableaux de bord et métriques qui surveillent la prod en continu."
       ],
       "fact": "Les quatre « signaux d'or » de Google : latence, trafic, erreurs et saturation."
     },
     {
-      "number": 4,
+      "number": 15,
       "dir": "across",
-      "row": 3,
+      "row": 14,
       "col": 0,
-      "answer": "ORCHESTRATION",
-      "clue": "Un pod meurt, `kubectl get pods` en montre un neuf 5 s plus tard : c'est l'___.",
+      "answer": "OBSERVABILITE",
+      "clue": "Logs, métriques et suivi des requêtes : comprendre le système de l'extérieur.",
       "alt": [
-        "Ce que fait Kubernetes : placer, relancer et répartir des conteneurs."
+        "Pouvoir répondre à « pourquoi c'est lent ? » sans ajouter de code ni redéployer."
       ],
-      "fact": "Avant Kubernetes, Google faisait tourner ses services avec un orchestrateur interne appelé Borg."
+      "fact": "OpenTelemetry est devenu le standard ouvert pour collecter ces trois types de données."
     },
     {
-      "number": 8,
+      "number": 16,
       "dir": "across",
-      "row": 6,
+      "row": 16,
       "col": 0,
-      "answer": "SCALABILITE",
-      "clue": "`replicas: 10` : tenir la charge en ajoutant des machines.",
-      "alt": [
-        "Capacité à tenir dix fois plus d'utilisateurs en ajoutant des ressources."
-      ],
-      "fact": "On distingue l'échelle horizontale (plus de machines) de l'échelle verticale (une machine plus puissante)."
-    },
-    {
-      "number": 9,
-      "dir": "across",
-      "row": 8,
-      "col": 7,
-      "answer": "ALERTE",
-      "clue": "`if: erreurs > 5 % pendant 5 min` → on réveille quelqu'un.",
-      "alt": [
-        "Notification envoyée quand une métrique franchit un seuil."
-      ],
-      "fact": "Trop de notifications inutiles finissent par être ignorées : on parle de fatigue des alertes."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 12,
-      "col": 1,
       "answer": "KUBERNETES",
       "clue": "`kubectl apply -f deployment.yaml`",
       "alt": [
-        "Abrégé K8s : il fait tourner des pods sur un cluster."
+        "Abrégé K8s : il fait tourner des conteneurs sur un cluster."
       ],
       "fact": "Le nom vient du grec : « timonier ». On l'abrège souvent en K8s (8 lettres entre le K et le s)."
     },
@@ -117,19 +158,19 @@
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 4,
-      "answer": "OBSERVABILITE",
-      "clue": "Logs + métriques + traces : comprendre ce qui se passe de l'extérieur.",
+      "col": 8,
+      "answer": "CANARY",
+      "clue": "`trafic: 5 %` vers la nouvelle version, 95 % vers l'ancienne.",
       "alt": [
-        "Pouvoir répondre à « pourquoi c'est lent ? » grâce aux logs, métriques et traces."
+        "Déployer d'abord pour une petite part des utilisateurs, comme l'oiseau des mineurs."
       ],
-      "fact": "OpenTelemetry est devenu le standard ouvert pour collecter ces trois types de données."
+      "fact": "Le nom vient des canaris que les mineurs emportaient : ils détectaient le grisou avant les hommes."
     },
     {
-      "number": 3,
+      "number": 4,
       "dir": "down",
       "row": 2,
-      "col": 12,
+      "col": 6,
       "answer": "INFRA",
       "clue": "`terraform apply` : l'___ décrite dans du code (as code).",
       "alt": [
@@ -141,37 +182,97 @@
       "number": 5,
       "dir": "down",
       "row": 3,
-      "col": 2,
-      "answer": "CANARY",
-      "clue": "`trafic: 5 %` vers la nouvelle version, 95 % vers l'ancienne.",
+      "col": 12,
+      "answer": "ALERTE",
+      "clue": "`if: erreurs > 5 % pendant 5 min` → on réveille quelqu'un.",
       "alt": [
-        "Déployer d'abord pour une petite part des utilisateurs, comme l'oiseau des mineurs."
+        "Notification envoyée quand une métrique franchit un seuil."
       ],
-      "fact": "Le nom vient des canaris que les mineurs emportaient : ils détectaient le grisou avant les hommes."
+      "fact": "Trop de notifications inutiles finissent par être ignorées : on parle de fatigue des alertes."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 3,
-      "col": 7,
-      "answer": "ROLLBACK",
-      "clue": "`kubectl rollout undo deployment/api` : revenir à la version précédente.",
+      "row": 4,
+      "col": 3,
+      "answer": "POD",
+      "clue": "`kubectl get ___s` : les plus petites unités déployées, un ou plusieurs conteneurs.",
       "alt": [
-        "La nouvelle version plante : on revient vite à la précédente."
+        "Un ou plusieurs conteneurs qui partagent la même adresse IP."
       ],
-      "fact": "Garder la version précédente prête permet de revenir en arrière en quelques secondes."
+      "fact": "Il est jetable : quand il meurt, un neuf le remplace avec une autre adresse, d'où les Services pour les joindre."
     },
     {
       "number": 7,
       "dir": "down",
-      "row": 5,
-      "col": 10,
+      "row": 6,
+      "col": 1,
       "answer": "SECRET",
       "clue": "`${{ secrets.TOKEN }}` : valeur sensible jamais écrite dans le code.",
       "alt": [
         "Mot de passe ou jeton qu'on ne commite jamais."
       ],
       "fact": "GitHub masque automatiquement ces valeurs dans les journaux de la pipeline."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 5,
+      "answer": "CHAOS",
+      "clue": "Couper exprès un serveur en prod pour vérifier que tout tient : le ___ engineering.",
+      "alt": [
+        "Netflix lâche un « singe » qui éteint des serveurs au hasard."
+      ],
+      "fact": "Le Chaos Monkey de Netflix, publié en 2012, éteint des instances au hasard pendant les heures de bureau."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 8,
+      "col": 8,
+      "answer": "SLO",
+      "clue": "`99,9 % des requêtes en moins de 300 ms sur 30 jours` : un objectif de service.",
+      "alt": [
+        "Service Level Objective : la cible interne, plus stricte que le contrat."
+      ],
+      "fact": "99,9 % de disponibilité laisse environ 43 minutes de panne par mois : c'est le « budget d'erreur »."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 10,
+      "col": 3,
+      "answer": "PROBE",
+      "clue": "`httpGet: path: /health` toutes les 10 s : la sonde qui redémarre l'appli figée.",
+      "alt": [
+        "Liveness ou readiness : deux sortes de ___ en anglais."
+      ],
+      "fact": "Une readiness en échec retire le conteneur du trafic sans le redémarrer ; une liveness le redémarre."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 12,
+      "col": 6,
+      "answer": "TRACE",
+      "clue": "`trace_id=4bf9…` suivi d'un service à l'autre : le parcours d'une requête.",
+      "alt": [
+        "Elle montre où une requête lente perd son temps, service par service."
+      ],
+      "fact": "OpenTelemetry est devenu le standard ouvert pour les produire, avec les métriques et les logs."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 13,
+      "col": 12,
+      "answer": "HELM",
+      "clue": "`___ install api ./chart --set replicas=3` : installer une appli packagée.",
+      "alt": [
+        "Ses « charts » sont des modèles de fichiers YAML à paramétrer."
+      ],
+      "fact": "Son nom veut dire « barre » de navire : Kubernetes signifie « timonier » en grec."
     }
   ]
 }
