@@ -79,7 +79,6 @@ h2::before { content: "## "; color: var(--line); }
 .checks .mck.on .em { opacity: 0; }
 .how ul { padding-left: 1.2rem; margin: 0; }
 .how li { margin: 0.35rem 0; }
-.foot { text-align: center; padding: 2rem 1rem; font-size: 0.85rem; border-top: 1px solid var(--line); }
 
 /* ───────── Jeu */
 .topbar {
