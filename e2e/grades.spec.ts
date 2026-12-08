@@ -25,6 +25,7 @@ const seed = (page: Page, unlocked: Record<string, string[]>, seen?: number) =>
   );
 
 test("sans notion : pastille « Sans grade », l'info-bulle annonce Stagiaire", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1")); // #221 l'intro attend un geste
   await page.goto("./#/");
   const pill = page.locator(".rank");
   await expect(pill).toHaveText("Sans grade");

@@ -461,7 +461,7 @@ html.reduce-motion * { animation: none !important; transition: none !important; 
 .icheck.ok .itick { opacity: 1; animation: fxpop 0.3s cubic-bezier(.3, 1.8, .5, 1) both; }
 .iapproved { font: 600 14px var(--sans); color: var(--ours); opacity: 0; }
 .iapproved.show { opacity: 1; animation: fxpop2 0.3s both; }
-.iplay { align-self: flex-start; background: #238636; color: #fff; border: 0; font: 700 15px var(--sans); padding: 9px 18px; border-radius: 6px; opacity: 0; cursor: pointer; }
+.iplay { align-self: flex-start; background: #238636; color: #fff; border: 0; font: 700 15px var(--sans); padding: 9px 18px; min-height: 44px; border-radius: 6px; opacity: 0; cursor: pointer; }
 .iplay.show { opacity: 1; animation: fxbadge 0.4s cubic-bezier(.3, 1.8, .5, 1) both; }
 .iskip { position: absolute; right: 16px; bottom: 16px; background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 6px; padding: 8px 14px; font: 600 14px var(--sans); cursor: pointer; }
 .iskip:hover, .iskip:focus-visible { color: var(--text); border-color: var(--muted); }
