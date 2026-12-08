@@ -15,20 +15,20 @@ const sw = (page: Page, name: string) => page.getByRole("switch", { name });
 
 test("les quatre réglages sont là, avec leurs valeurs par défaut", async ({ page }) => {
   await page.goto("./#/profil");
-  await expect(sw(page, "Ambiance")).toHaveAttribute("aria-checked", "false");
-  await expect(sw(page, "Effets sonores")).toHaveAttribute("aria-checked", "false");
+  await expect(sw(page, "Ambiance")).toHaveAttribute("aria-checked", "true");
+  await expect(sw(page, "Effets sonores")).toHaveAttribute("aria-checked", "true");
   await expect(sw(page, "Vibrations")).toHaveAttribute("aria-checked", "true");
   await expect(sw(page, "Animations réduites")).toHaveAttribute("aria-checked", "false");
 });
 
-test("le son réglé dans le profil est celui du jeu, et ne repose plus la question", async ({ page }) => {
+test("le son réglé dans le profil est celui du jeu, et reste choisi", async ({ page }) => {
   await page.goto("./#/profil");
   await sw(page, "Effets sonores").click();
-  await expect(sw(page, "Effets sonores")).toHaveAttribute("aria-checked", "true");
+  await expect(sw(page, "Effets sonores")).toHaveAttribute("aria-checked", "false");
   const saved = JSON.parse((await page.evaluate(() => localStorage.getItem("merge-conflict:sound:v1")))!);
-  expect(saved).toMatchObject({ effets: true, ambiance: false, asked: true });
+  expect(saved).toMatchObject({ effets: false, ambiance: true, asked: true });
   await page.reload();
-  await expect(sw(page, "Effets sonores")).toHaveAttribute("aria-checked", "true");
+  await expect(sw(page, "Effets sonores")).toHaveAttribute("aria-checked", "false");
   const g = loadGrid("poo", 1);
   await open(page, g);
   await expect(page.locator(".soundask")).toHaveCount(0);

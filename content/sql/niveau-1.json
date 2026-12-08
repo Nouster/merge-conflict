@@ -12,51 +12,63 @@
     {
       "answer": "TABLE",
       "clue": "Ensemble de lignes qui ont toutes les mêmes colonnes.",
+      "alt": ["`CREATE ___ client (…)`"],
       "fact": "Dans la théorie de Codd, une table s'appelle une relation, d'où le nom de base de données relationnelle."
     },
     {
       "answer": "SELECT",
       "clue": "Mot-clé qui lit des données.",
+      "alt": ["`___ * FROM produit;`"],
       "fact": "C'est de loin l'instruction la plus utilisée : la plupart des applications lisent bien plus qu'elles n'écrivent."
     },
     {
       "answer": "INSERT",
       "clue": "Mot-clé qui ajoute une ligne.",
+      "alt": ["`___ INTO client VALUES (…);`"],
       "fact": "On peut ajouter plusieurs lignes d'un coup : VALUES (…), (…), (…)."
     },
     {
       "answer": "UPDATE",
       "clue": "Mot-clé qui modifie des lignes existantes.",
+      "alt": ["`___ produit SET prix = 10 WHERE id = 3;`"],
       "fact": "Oublier le WHERE avec cette instruction modifie toute la table : une erreur classique."
     },
     {
       "answer": "DELETE",
       "clue": "Mot-clé qui supprime des lignes.",
+      "alt": ["`___ FROM panier WHERE id = 7;`"],
       "fact": "Sans WHERE, elle vide la table. TRUNCATE fait de même, en général plus vite."
     },
     {
       "answer": "WHERE",
+      "confusion": {"with": "HAVING", "hint": "Ici, on filtre les lignes une à une, avant tout regroupement."},
       "clue": "Clause qui filtre les lignes.",
+      "alt": ["Oublier cette clause dans un DELETE vide toute la table."],
       "fact": "Elle s'applique avant le regroupement ; pour filtrer après un GROUP BY, on utilise HAVING."
     },
     {
       "answer": "COLONNE",
       "clue": "Une information présente dans chaque ligne, avec un type.",
+      "alt": ["`prix DECIMAL(8,2)` en définit une."],
       "fact": "Dans les sources anglaises, on parle aussi d'attribut ou de champ (field)."
     },
     {
       "answer": "LIGNE",
       "clue": "Un enregistrement de la table.",
+      "alt": ["Un INSERT simple en ajoute une à la table."],
       "fact": "On dit aussi tuple ou enregistrement (record)."
     },
     {
       "answer": "REQUETE",
       "clue": "Instruction envoyée à la base de données.",
+      "alt": ["Ce qu'on écrit en SQL pour interroger la base."],
       "fact": "SQL signifie Structured Query Language : langage de requête structuré."
     },
     {
       "answer": "CLE",
+      "confusion": {"with": "INDEX", "hint": "Ici, c'est une règle : chaque ligne a sa valeur, sans doublon."},
       "clue": "Colonne (ou groupe de colonnes) qui identifie une ligne.",
+      "alt": ["Une ___ primaire ne peut être ni NULL ni en double."],
       "fact": "Une clé primaire ne peut pas être NULL et ne peut pas avoir de doublon."
     }
   ]

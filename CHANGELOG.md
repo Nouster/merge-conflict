@@ -6,6 +6,44 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+## v1.4.0 · Career & Hotfix
+
+- feat: Denser Git grids: 14, 16 and 18 words per level instead of 10, with 18 new notions and their cards (INIT, .gitignore, SWITCH, UPSTREAM, RESTORE, trunk-based vs Git flow, FIXUP, WORKTREE, Git LFS, RERERE…); MERGE becomes a regular word with its own mix-up hint, and level 2's final merge is now DISTRIBUE. Notions you unlocked stay unlocked, and a grade you earned stays earned even when a grid gains new notions
+- feat: Six more common mix-ups get their hint and comparison card: MERGE and REBASE, INDEX and KEY, WHERE and HAVING, IMAGE and CONTAINER, DECORATOR and PROXY, BUILD and RELEASE
+- feat: Common mix-ups: when you stumble on a word that is often confused with another (STUB and MOCK, RESET and REVERT, COMPOSITION and AGGREGATION…), a short hint points at the difference, and a git diff card compares the two notions side by side; the notion card gets the same "Ne pas confondre" section
+- feat: Hotfix tension: an incident soundtrack replaces the lo-fi, speeding up and opening up as the clock runs down, with an alarm at 30 s and a heartbeat under 10 s; two red beacons turn in the top corners on the beat, calm down for a second when you fix a bug and turn green when the patch ships
+- feat: Sound is on from the start: music and effects begin at your first tap, and a 🔊 button at the top of the home page, grids, Hotfix and profile cuts everything in one tap without touching your Music and Effects settings; if you had turned sound off, it stays off
+- fix: Clearer clues: no more trivia or two-answer clues, more level 3 clues in code (Tests, DevOps, OOP), and IMMUTABLE replaces a word that OOP level 3 shared with Patterns
+- fix: On small phones, the CI badge that pops up next to a word near the right edge no longer makes the page shift sideways for a moment
+- fix: On phones, the Hotfix clue bar no longer hides the first row of the keyboard
+- feat: In a Hotfix, words you already know come with a different clue, so you recall the notion rather than the sentence; the post-mortem shows both clues
+- fix: OOP level 3 clues are all in Java now, and the Singleton, Factory and Observer clues ask you to spot the pattern in a short code excerpt
+- feat: First launch opens a short guided game, git init, that teaches typing, combos, tokens and the final merge in 8 hints; later, hint bubbles explain each new rule the first time you meet it, and a git help button replaces the rules block of the home page
+- feat: Hotfix mode: from the Junior grade, a prod incident drops twice a day at unpredictable times; fix 6 words you already know before the clock runs out (+10 s per word, −5 s per error) to ship a patch tag and an SLA grade
+- feat: Career grades, from Intern to Architect: every notion you unlock, on any branch, brings you closer to the next grade, with a promotion card when you reach it; your grade shows next to your name, and your profile shows the full ladder
+- feat: The Notions page shows one branch and one level at a time: pick the branch with git checkout, switch levels with tabs, each with its progress bar; new notions keep a green dot until you read them
+- feat: Back on the home page after a game, the level you just improved lights up on the git graph, and a finished branch merges into main
+- feat: Stars are now checks everywhere: on the home git graph, in the level details, in your profile and in the rules
+- feat: The end screen is now a CI run: your three checks are three jobs (grille-finie, max-2-erreurs, merge-anticipe) that pass or fail one by one, then your score counts up
+- feat: When the grid is complete and the final word found, a "Deployed to production" banner shows your final-word bonus before the end screen; found early, the deploy waits for the grid
+- feat: A wrong final word is rejected in the terminal (! [rejected], error: failed to push some refs) and the final-word card shakes
+- feat: Pushing the right final word shows the git push output in a terminal, then its pull request gets merged; found early, the pull request opens and merges right away in the final-word card
+- feat: Validated cells get GitHub's purple merge icon: it pops in the middle of each cell, then stays in its corner
+- feat: The home git graph draws itself when you open it: main first, then each branch and its commits, once per visit
+- fix: The home page no longer scrolls sideways on 360 px wide phones: long level titles are cut with an ellipsis
+- feat: The combo flame grows with each tier, with sparks at git push --force, and goes out in smoke when you lose your streak
+- feat: The commit chain under the clue is now labelled "combo"
+- feat: Hold git push --force (×3) for 2 words in a row to earn a debug token ◆
+- feat: The end-of-game screen shows your best streak and the tier it reached
+- feat: A word's points fly to the score with the combo multiplier (+210 ×1.5), and the score counts up
+- feat: Losing a streak shakes the commit chain and shows "git reset --hard · série de N perdue"
+- feat: The combo shows as a chain of commits under the clue, with git tiers: fast-forward, --amend, --no-verify, git push --force
+- feat: On Android, an "Installer l'app" button on the home page installs Merge Conflict in one tap
+- feat: When a new version is out, a "Your branch is behind 'origin/main'" banner offers git pull to update; it never shows during a game
+- feat: Play offline: after a first visit, the game loads and plays without a network, and your progress is less likely to be cleared by the browser
+- feat: Merge Conflict can be installed as an app, with its own launch screen on Android and iPhone (the intro still plays)
+- feat: New app icon: the conflict markers with M on the HEAD side and C on the other side
+
 ## v1.3.0 · Player Profile
 
 - fix: Conflict markers no longer overlap the short HEAD/main labels shown right after a wrong word

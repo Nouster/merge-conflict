@@ -64,6 +64,9 @@
       "col": 2,
       "answer": "HERITAGE",
       "clue": "Une classe reprend tout ce qu'a une autre classe.",
+      "alt": [
+        "`class Chien extends Animal` : relation « est un »."
+      ],
       "fact": "Java n'autorise qu'une seule classe parente. C++ et Python permettent l'héritage multiple."
     },
     {
@@ -73,6 +76,9 @@
       "col": 0,
       "answer": "CONSTRUCTEUR",
       "clue": "Méthode appelée automatiquement à la création d'un objet.",
+      "alt": [
+        "En Java, il porte le nom de la classe et n'a pas de type de retour."
+      ],
       "fact": "En PHP, il s'appelle __construct ; en Python, __init__ ; en Java, il porte le nom de la classe."
     },
     {
@@ -82,6 +88,9 @@
       "col": 4,
       "answer": "CLASSE",
       "clue": "Le plan de fabrication des objets.",
+      "alt": [
+        "`___ Voiture { }` : le moule."
+      ],
       "fact": "Une classe ne prend presque pas de place en mémoire : ce sont ses instances qui en occupent."
     },
     {
@@ -91,6 +100,9 @@
       "col": 3,
       "answer": "NEW",
       "clue": "Mot-clé qui crée une instance.",
+      "alt": [
+        "Mot-clé devant l'appel au constructeur."
+      ],
       "fact": "Python et Kotlin n'ont pas de new : on appelle directement la classe, comme une fonction."
     },
     {
@@ -100,6 +112,9 @@
       "col": 6,
       "answer": "ATTRIBUT",
       "clue": "Une donnée rangée dans un objet.",
+      "alt": [
+        "Dans `private int vitesse;`, vitesse en est un."
+      ],
       "fact": "On dit aussi propriété, champ ou variable d'instance selon le langage."
     },
     {
@@ -109,6 +124,9 @@
       "col": 9,
       "answer": "METHODE",
       "clue": "Une fonction qui appartient à une classe.",
+      "alt": [
+        "Dans `voiture.demarrer()`, demarrer en est une."
+      ],
       "fact": "En Smalltalk, appeler une méthode se dit « envoyer un message » à un objet."
     },
     {
@@ -118,7 +136,14 @@
       "col": 11,
       "answer": "INTERFACE",
       "clue": "Un contrat : la liste des méthodes à fournir.",
-      "fact": "Une classe Java peut implémenter plusieurs interfaces, c'est la façon de contourner l'absence d'héritage multiple."
+      "alt": [
+        "`class Canard implements Volant` : Volant en est une."
+      ],
+      "fact": "Une classe Java peut implémenter plusieurs interfaces, c'est la façon de contourner l'absence d'héritage multiple.",
+      "confusion": {
+        "with": "ABSTRAITE",
+        "hint": "Un contrat pur : une liste de méthodes à fournir, sans état."
+      }
     },
     {
       "number": 6,
@@ -126,7 +151,10 @@
       "row": 3,
       "col": 4,
       "answer": "INSTANCE",
-      "clue": "Synonyme d'objet, vu depuis sa classe.",
+      "clue": "Chaque `new Chien()` en produit une nouvelle.",
+      "alt": [
+        "On dit d'un objet qu'il est une ___ de sa classe."
+      ],
       "fact": "Une même classe peut avoir des millions d'instances, chacune avec ses propres valeurs d'attributs."
     },
     {
@@ -136,6 +164,9 @@
       "col": 1,
       "answer": "OBJET",
       "clue": "Ce qu'on obtient en fabriquant à partir d'une classe.",
+      "alt": [
+        "`new Voiture()` en crée un."
+      ],
       "fact": "Simula 67, en Norvège, est le premier langage à objets. Smalltalk a popularisé le terme dans les années 1970."
     },
     {
@@ -145,6 +176,9 @@
       "col": 8,
       "answer": "THIS",
       "clue": "Mot-clé qui désigne l'objet courant en Java, PHP ou JavaScript.",
+      "alt": [
+        "`___.nom = nom;` dans un constructeur."
+      ],
       "fact": "En Python, l'objet courant s'appelle self, et c'est une simple convention de nommage."
     }
   ]

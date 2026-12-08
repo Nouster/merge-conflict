@@ -60,6 +60,9 @@
       "col": 1,
       "answer": "STRATEGIE",
       "clue": "Patron qui rend un algorithme interchangeable.",
+      "alt": [
+        "`panier.setCalculRemise(new RemiseNoel());` : on change d'algorithme à la volée."
+      ],
       "fact": "Un Comparator passé à list.sort(...) est une stratégie de tri."
     },
     {
@@ -69,6 +72,9 @@
       "col": 0,
       "answer": "OBSERVATEUR",
       "clue": "Patron où des abonnés sont prévenus quand un sujet change.",
+      "alt": [
+        "Un sujet garde une liste d'abonnés et les prévient à chaque changement."
+      ],
       "fact": "Les écouteurs d'événements (listeners) de Swing et de JavaFX reposent sur ce patron."
     },
     {
@@ -77,7 +83,10 @@
       "row": 6,
       "col": 6,
       "answer": "PATRON",
-      "clue": "Mot français pour pattern, comme le modèle d'une couturière.",
+      "clue": "Solution éprouvée et nommée à un problème de conception récurrent.",
+      "alt": [
+        "Singleton, Stratégie ou Façade : chacun en est un, de conception."
+      ],
       "fact": "Le livre du Gang of Four décrit 23 patrons, classés en trois familles."
     },
     {
@@ -87,6 +96,9 @@
       "col": 1,
       "answer": "STRUCTURE",
       "clue": "Famille de patrons qui assemble classes et objets.",
+      "alt": [
+        "Adaptateur, Façade et Décorateur appartiennent à cette famille."
+      ],
       "fact": "Les sept patrons de structure du GoF : Adaptateur, Pont, Composite, Décorateur, Façade, Poids-mouche et Proxy."
     },
     {
@@ -96,6 +108,9 @@
       "col": 5,
       "answer": "CREATION",
       "clue": "Famille de patrons qui s'occupe de fabriquer les objets.",
+      "alt": [
+        "Singleton, Fabrique et Monteur appartiennent à cette famille."
+      ],
       "fact": "Les cinq patrons de création du GoF : Fabrique abstraite, Monteur, Méthode de fabrique, Prototype et Singleton."
     },
     {
@@ -105,6 +120,9 @@
       "col": 4,
       "answer": "FABRIQUE",
       "clue": "Méthode ou classe chargée de créer des objets à la place de new.",
+      "alt": [
+        "`Forme f = Formes.creer(\"cercle\");` : le code appelant ne fait plus de new."
+      ],
       "fact": "En Java, List.of(...) et Integer.valueOf(...) sont des méthodes de fabrique statiques."
     },
     {
@@ -114,6 +132,9 @@
       "col": 8,
       "answer": "ITERATEUR",
       "clue": "Patron qui parcourt une collection sans exposer sa structure.",
+      "alt": [
+        "`while (it.hasNext()) it.next();` : parcourir sans connaître la structure."
+      ],
       "fact": "La boucle for-each de Java fonctionne sur tout objet qui fournit un Iterator."
     },
     {
@@ -123,6 +144,9 @@
       "col": 2,
       "answer": "SINGLETON",
       "clue": "Patron qui garantit qu'une classe n'a qu'une seule instance.",
+      "alt": [
+        "`Config.getInstance()` renvoie toujours le même objet."
+      ],
       "fact": "C'est le patron le plus connu… et le plus critiqué : il cache des dépendances et complique les tests."
     },
     {
@@ -132,6 +156,9 @@
       "col": 6,
       "answer": "ADAPTATEUR",
       "clue": "Patron qui fait communiquer deux interfaces incompatibles.",
+      "alt": [
+        "Comme une prise de voyage : il branche une interface sur une autre."
+      ],
       "fact": "Arrays.asList(...) adapte un tableau pour qu'il se comporte comme une List."
     },
     {
@@ -140,7 +167,10 @@
       "row": 5,
       "col": 10,
       "answer": "GOF",
-      "clue": "Surnom des quatre auteurs du livre Design Patterns (1994).",
+      "clue": "Les 23 patrons « classiques » viennent du livre de ce quatuor, en sigle anglais.",
+      "alt": [
+        "Gamma, Helm, Johnson et Vlissides, en trois lettres."
+      ],
       "fact": "Erich Gamma, Richard Helm, Ralph Johnson et John Vlissides : le « Gang of Four ». Erich Gamma a aussi co-écrit JUnit."
     }
   ]

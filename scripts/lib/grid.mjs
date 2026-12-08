@@ -120,6 +120,129 @@ function attempt(words, rand, maxSize) {
   return { cells, placed };
 }
 
+// ───────────────────────────── #182 grilles denses
+
+/** Cibles des grilles denses : nombre de mots par niveau, colonnes au plus, remplissage minimal. */
+export const DENSE = { words: { 1: 14, 2: 16, 3: 18 }, maxCols: 13, maxRows: 17, minFill: 0.45 };
+
+/** Taux de remplissage : cases portant une lettre / cases de la grille. */
+export function fillRate(width, height, words) {
+  return letterMap(width, height, words).map.size / (width * height);
+}
+
+function cloneState(s) {
+  const cells = new Map();
+  for (const [k, v] of s.cells) cells.set(k, { letter: v.letter, dirs: new Set(v.dirs) });
+  return { cells, placed: [...s.placed], box: { ...s.box }, crossings: s.crossings, left: s.left };
+}
+
+const boxArea = (b) => (b.r1 - b.r0 + 1) * (b.c1 - b.c0 + 1);
+
+/** Toutes les façons de poser `w` en croisant la grille, sans sortir du cadre. */
+function placements(s, w, maxRows, maxCols) {
+  const out = [];
+  const seen = new Set();
+  for (const [k, cell] of s.cells) {
+    const [r, c] = k.split(",").map(Number);
+    for (let i = 0; i < w.answer.length; i++) {
+      if (w.answer[i] !== cell.letter) continue;
+      for (const dir of ["across", "down"]) {
+        if (cell.dirs.has(dir)) continue;
+        const [dr, dc] = DIRS[dir];
+        const row = r - dr * i, col = c - dc * i;
+        const id = `${row},${col},${dir}`;
+        if (seen.has(id)) continue;
+        seen.add(id);
+        const crossings = canPlace(s.cells, w.answer, row, col, dir);
+        if (crossings < 1) continue;
+        const box = {
+          r0: Math.min(s.box.r0, row),
+          c0: Math.min(s.box.c0, col),
+          r1: Math.max(s.box.r1, row + dr * (w.answer.length - 1)),
+          c1: Math.max(s.box.c1, col + dc * (w.answer.length - 1)),
+        };
+        if (box.r1 - box.r0 + 1 > maxRows || box.c1 - box.c0 + 1 > maxCols) continue;
+        out.push({ row, col, dir, crossings, box });
+      }
+    }
+  }
+  return out;
+}
+
+/** Recherche en faisceau : à chaque étape, tous les mots restants sont essayés partout ; on garde les grilles les plus remplies. */
+function beamSearch(words, rand, { maxCols, maxRows, width }) {
+  const [first, ...rest] = words;
+  let states = ["across", "down"].map((dir) => {
+    const s = { cells: new Map(), placed: [], box: { r0: 0, c0: 0, r1: 0, c1: 0 }, crossings: 0, left: rest };
+    put(s.cells, first.answer, 0, 0, dir);
+    const [dr, dc] = DIRS[dir];
+    s.box = { r0: 0, c0: 0, r1: dr * (first.answer.length - 1), c1: dc * (first.answer.length - 1) };
+    s.placed.push({ ...first, row: 0, col: 0, dir });
+    return s;
+  }).filter((s) => s.box.r1 < maxRows && s.box.c1 < maxCols);
+  for (let step = 1; step < words.length && states.length; step++) {
+    const next = [];
+    for (const s of states)
+      for (const w of s.left)
+        for (const p of placements(s, w, maxRows, maxCols)) {
+          const n = cloneState(s);
+          put(n.cells, w.answer, p.row, p.col, p.dir);
+          n.placed.push({ ...w, row: p.row, col: p.col, dir: p.dir });
+          n.box = p.box;
+          n.crossings += p.crossings;
+          n.left = s.left.filter((x) => x !== w);
+          n.score = (n.cells.size / boxArea(n.box)) * 100 + n.crossings * 2 + rand() * 3;
+          next.push(n);
+        }
+    next.sort((a, b) => b.score - a.score);
+    const sigs = new Set();
+    states = [];
+    for (const n of next) {
+      const sig = n.placed.map((p) => `${p.answer}${p.row},${p.col}${p.dir[0]}`).sort().join("|");
+      if (sigs.has(sig)) continue;
+      sigs.add(sig);
+      states.push(n);
+      if (states.length >= width) break;
+    }
+  }
+  let best = null;
+  for (const s of states) {
+    const fill = s.cells.size / boxArea(s.box);
+    if (!best || fill > best.fill) best = { ...s, fill };
+  }
+  return best;
+}
+
+/**
+ * #182 Grille dense : tous les mots, au plus `maxCols` colonnes et `maxRows` lignes, au moins `minFill` de cases remplies.
+ * Plusieurs graines à partir de `seed` ; renvoie la meilleure grille et son taux, ou lève une erreur qui nomme la grille.
+ */
+export function denseLayout(words, seed, { maxCols = DENSE.maxCols, maxRows = DENSE.maxRows, minFill = DENSE.minFill, width = 40, seeds = 4, name = "grille" } = {}) {
+  const sorted = [...words].sort((a, b) => b.answer.length - a.answer.length);
+  let best = null;
+  for (let k = 0; k < seeds; k++) {
+    const res = beamSearch(sorted, rng(seed + k * 7919), { maxCols, maxRows, width });
+    if (res && (!best || res.fill > best.fill)) best = res;
+    if (best && best.fill >= minFill) break;
+  }
+  if (!best) throw new Error(`${name} : impossible de placer les ${words.length} mots en ${maxCols} colonnes et ${maxRows} lignes au plus (change de graine ou de mots).`);
+  if (best.fill < minFill)
+    throw new Error(`${name} : ${Math.round(best.fill * 100)} % des cases remplies au mieux, il en faut ${Math.round(minFill * 100)} % (change de graine ou de mots).`);
+  const { r0, c0, r1, c1 } = best.box;
+  return { width: c1 - c0 + 1, height: r1 - r0 + 1, fill: best.fill, placed: best.placed.map((w) => ({ ...w, row: w.row - r0, col: w.col - c0 })) };
+}
+
+/** #182 Contrôle des grilles denses : colonnes, remplissage et nombre de mots du niveau. */
+export function densityErrors(grid, { maxCols = DENSE.maxCols, minFill = DENSE.minFill } = {}) {
+  const errors = [];
+  if (grid.width > maxCols) errors.push(`${grid.width} colonnes, ${maxCols} au plus`);
+  const fill = fillRate(grid.width, grid.height, grid.words);
+  if (fill < minFill) errors.push(`${Math.round(fill * 100)} % des cases remplies, il en faut ${Math.round(minFill * 100)} %`);
+  const want = DENSE.words[grid.level];
+  if (want && grid.words.length !== want) errors.push(`${grid.words.length} mots, ${want} attendus au niveau ${grid.level}`);
+  return errors;
+}
+
 /** Place tous les mots ; essaie de nombreuses fois et garde la grille la plus compacte. */
 export function layout(words, seed, { tries = 4000, maxSize = 15 } = {}) {
   const rand = rng(seed);
@@ -197,6 +320,20 @@ export function letterMap(width, height, words) {
   return { map, errors };
 }
 
+const tokens = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().split(/[^A-Z]+/);
+
+/** #177 `alt`, s'il est là : liste non vide de définitions non vides, sans la réponse dedans. */
+export function altErrors(w) {
+  if (w.alt === undefined) return [];
+  if (!Array.isArray(w.alt) || !w.alt.length) return [`${w.answer} : « alt » doit être une liste non vide`];
+  const errors = [];
+  for (const a of w.alt) {
+    if (typeof a !== "string" || !a.trim()) errors.push(`${w.answer} : définition alternative vide`);
+    else if (tokens(a).includes(w.answer)) errors.push(`${w.answer} : la définition alternative contient la réponse`);
+  }
+  return errors;
+}
+
 /** Vérifie une grille générée. Renvoie la liste des problèmes (vide si tout va bien). */
 export function validateGrid(grid) {
   const errors = [];
@@ -209,6 +346,7 @@ export function validateGrid(grid) {
     if (!/^[A-Z]{2,}$/.test(w.answer)) errors.push(`${w.answer} : seulement des majuscules sans accent`);
     if (!w.clue?.trim()) errors.push(`${w.answer} : définition manquante`);
     if (!w.fact?.trim()) errors.push(`${w.answer} : « Le savais-tu ? » manquant`);
+    errors.push(...altErrors(w));
   }
   const answers = words.map((w) => w.answer);
   if (new Set(answers).size !== answers.length) errors.push("mot en double");

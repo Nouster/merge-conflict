@@ -1,7 +1,8 @@
 // Fiche détaillée d'une notion, affichée par-dessus le jeu. Jamais accessible si le mot n'est pas débloqué.
 import fiches from "virtual:fiches";
 import { h } from "./dom";
-import { isNotionUnlocked } from "./notions";
+import { isNotionUnlocked, markNotionRead } from "./notions";
+import { diffBlock, pairsOf } from "./confusion";
 
 let current: { overlay: HTMLElement; opener: Element | null; close: () => void } | null = null;
 
@@ -15,17 +16,21 @@ export const fichesOf = (theme: string) =>
     .sort((a, b) => a.niveau - b.niveau || a.titre.localeCompare(b.titre, "fr"));
 
 /** Ouvre la fiche si elle existe et si la notion est débloquée. Renvoie false sinon. */
-export function openFiche(theme: string, mot: string): boolean {
+export function openFiche(theme: string, mot: string, opts: { force?: boolean } = {}): boolean {
   const data = fiches[theme]?.[mot];
-  if (!data || !isNotionUnlocked(theme, mot)) return false;
+  // #206 « Voir la fiche » depuis la carte Ne pas confondre : la carte vient déjà de montrer le mot
+  if (!data || (!opts.force && !isNotionUnlocked(theme, mot))) return false;
 
   const body = h("article", { class: "fiche-body" });
   const render = (m: string) => {
     const f = fiches[theme][m];
+    if (isNotionUnlocked(theme, m)) markNotionRead(theme, m); // #169 plus de point « non lue » sur la page Notions
     const parts: (HTMLElement | null)[] = [
       h("p", { class: "fiche-kicker" }, h("span", { class: "tag" }, "fiche"), ` niveau ${f.niveau} · `, h("code", {}, f.mot)),
       h("h2", { id: "fiche-titre" }, f.titre),
       ...f.sections.map((s) => h("section", { class: "fiche-sec" }, h("h3", {}, s.titre), h("div", { html: s.html }))),
+      // #206 Ne pas confondre : le même git diff que dans la partie
+      ...pairsOf(f.mot).map((p) => h("section", { class: "fiche-sec fiche-cmp" }, h("h3", {}, "Ne pas confondre"), diffBlock(f.mot, p.words.find((x) => x !== f.mot)!, "cette notion"))),
       f.voirAussi.length
         ? h(
             "section",
@@ -78,6 +83,7 @@ export function openFiche(theme: string, mot: string): boolean {
     document.documentElement.classList.remove("fiche-on");
     current = null;
     if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+    window.dispatchEvent(new CustomEvent("merge-conflict:fiche-closed"));
   };
   closeBtn.addEventListener("click", close);
   overlay.addEventListener("click", (e) => {

@@ -1,11 +1,19 @@
-import { SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
+import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { sound } from "./audio";
+import { muteButton } from "./mute";
+import { closeCompare, isCompareOpen, openCompare } from "./confusion";
+import { showBubble } from "./tips";
 import { unlockNotion } from "./notions";
+import { recordWord } from "./wordhistory";
+import { checkPromotion } from "./grades";
 import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
+import { octicon } from "./octicons";
+
+const themeColor = (id: string) => THEMES.find((t) => t.id === id)?.color ?? "#8b949e";
 
 type CellState = "empty" | "filled" | "correct" | "wrong" | "revealed";
 
@@ -34,6 +42,8 @@ interface Cell {
 
 interface WordState {
   index: number;
+  /** Branche du mot : celle de la grille, ou la sienne dans un hotfix (#173), où les mots viennent de plusieurs branches. */
+  theme: string;
   number: number;
   dir: Dir;
   answer: string;
@@ -43,12 +53,69 @@ interface WordState {
   solved: boolean;
   pts: number;
   lastAttempt: string; // dernière proposition refusée : la revalider telle quelle ne compte pas une 2e erreur
+  /** #176 Un jeton a servi sur ce mot (lettre révélée, linter) et ses erreurs, pour l'historique par mot. */
+  tokenUsed?: boolean;
+  wordErrors?: number;
+  /** #206 Paire « Ne pas confondre » du mot, et sa bulle déjà montrée dans cette partie. */
+  confusion?: { with: string; hint: string };
+  confusionShown?: boolean;
   clueEl?: HTMLElement;
   /** Mot refusé : marqueurs de conflit git affichés autour de lui jusqu'à sa résolution (#95). */
   conflict?: { frame: HTMLElement; ours: HTMLElement; theirs: HTMLElement; pill: HTMLElement };
 }
 
+/** Carte de la pull request du merge final (#57, #141). */
+interface PrCard {
+  head: HTMLElement;
+  pill: HTMLElement;
+  /** Ligne d'état du merge final (grille validée) ou des checks qui attendent la grille (trouvé tôt). */
+  waiting: HTMLElement;
+  button: HTMLElement;
+}
+
 const k = (r: number, c: number) => `${r},${c}`;
+
+/** #174 Ce qui se passe en partie, pour le tutoriel git init et les bulles « hint: » des vraies parties. */
+export type GameEvent =
+  | { type: "start"; level: number }
+  | { type: "solved"; index: number; revealed: boolean }
+  | { type: "conflict" }
+  | { type: "tier"; mult: number }
+  | { type: "token" }
+  | { type: "reveal" }
+  | { type: "allSolved" }
+  | { type: "mystery" };
+
+/** Éléments de l'interface qu'une bulle peut désigner. */
+export type Anchor = "commit" | "gauge" | "tokens" | "tool" | "mystery" | "board" | "cluebar" | "word" | "keyboard" | "topbar";
+
+export interface GameOptions {
+  onEvent?: (e: GameEvent) => void;
+  /** Tutoriel : nom de branche affiché, jetons de départ. */
+  branch?: string;
+  tokens?: number;
+  /** Boutons ajoutés à la barre du haut (git help, Passer). */
+  topExtra?: (HTMLElement | null)[];
+}
+
+/**
+ * #173 Hotfix : la même grille, avec un chrono tenu par hotfix.ts. Pas de merge final : la partie se termine
+ * quand les 6 mots sont trouvés (ou quand le chrono s'arrête).
+ */
+export interface HotfixHooks {
+  /** hotfix/incident-12 */
+  branch: string;
+  /** Jetons de debug du hotfix (selon le grade). */
+  tokens: number;
+  /** Chrono affiché dans la barre du haut et anneau autour du compteur de mots, dans la barre de définition. */
+  clock: HTMLElement;
+  ring: HTMLElement;
+  /** Mot validé (`ok`) ou erreur au commit. */
+  onWord: (ok: boolean, index: number) => void;
+  onSolved: () => void;
+  /** Retour à l'accueil demandé (flèche) : hotfix.ts demande confirmation. */
+  onBack: () => void;
+}
 const KEYBOARD = ["AZERTYUIOP", "QSDFGHJKLM", "⌫WXCVBN⏎"]; // effacer à gauche, valider à droite : impossible de les confondre
 
 export class Game {
@@ -62,19 +129,29 @@ export class Game {
   private bestStreak = 0;
   private errors = 0;
   private tokens: number;
+  /** #128 Mots validés d'affilée au palier maximal, depuis le dernier jeton gagné. */
+  private topRun = 0;
+  private tokenEarned = false;
   private mysteryFound = false;
+  /** Bonus du merge final, rappelé sur le bandeau « Deployed to production » (#142). */
+  private mysteryBonus = 0;
+  private deployWait?: HTMLElement;
   private mysteryEarly = false;
   private finished = false;
+  /** #173 Saisie bloquée (compte à rebours, carte ouverte). */
+  private frozen = false;
 
   // éléments d'interface
-  private root: HTMLElement;
+  readonly root: HTMLElement;
   private stats!: { score: HTMLElement; combo: HTMLElement; tokens: HTMLElement; errors: HTMLElement };
   private clueBar!: HTMLElement;
+  /** Jauge du combo (#127) : une chaîne de commits sous la définition. */
+  private gauge!: { root: HTMLElement; dots: HTMLElement[]; tier: HTMLElement; msg: HTMLElement };
   private slots: HTMLElement[] = [];
   private mysteryBox!: HTMLElement;
   private logList!: HTMLElement;
   private toast!: HTMLElement;
-  private fact!: { box: HTMLElement; title: HTMLElement; text: HTMLElement; more: HTMLButtonElement; mot: string };
+  private fact!: { box: HTMLElement; title: HTMLElement; text: HTMLElement; more: HTMLButtonElement; mot: string; theme: string };
   private logCount!: HTMLElement;
   private live!: HTMLElement;
   private tokenButtons: HTMLButtonElement[] = [];
@@ -86,20 +163,22 @@ export class Game {
   private shownScore = 0;
   private scoreAnim = 0;
   private prevStreak = 0;
-  private prReady?: { pill: HTMLElement; waiting: HTMLElement }; // grille validée : la carte du merge final est une PR qui attend
+  /** La PR du merge final dans sa carte : ouverte quand la grille est validée, ou au push si le merge final est trouvé tôt. */
+  private prReady?: PrCard;
   private mysteryShown = false; // le mot s'affiche dans les emplacements (après l'animation de la PR)
   private onKey = (e: KeyboardEvent) => this.handleKey(e);
-  private unlockSound = () => sound.unlock();
-  private offSound: () => void = () => {};
-  private soundBtns!: { ambiance: HTMLButtonElement; effets: HTMLButtonElement };
 
   constructor(
     private grid: Grid,
     private onFinish: (r: Result) => void,
+    private hotfix?: HotfixHooks,
+    private opts: GameOptions = {},
   ) {
-    this.rules = rulesFor(grid.level);
+    const rules = rulesFor(grid.level);
+    // Hotfix : chaque mot est vérifié à son commit (le niveau 3 n'attend pas un merge), jetons selon le grade
+    this.rules = hotfix ? { ...rules, check: rules.check === "merge" ? "word" : rules.check, tokens: hotfix.tokens } : opts.tokens !== undefined ? { ...rules, tokens: opts.tokens } : rules;
     this.tokens = this.rules.tokens;
-    this.root = h("div", { class: "game" });
+    this.root = h("div", { class: hotfix ? "game hotfix" : "game" });
     this.build();
   }
 
@@ -107,13 +186,46 @@ export class Game {
     parent.replaceChildren(this.root);
     document.addEventListener("keydown", this.onKey);
     this.selectWord(0);
-    // Le navigateur n'autorise le son qu'après un geste du joueur
-    document.addEventListener("pointerdown", this.unlockSound);
-    document.addEventListener("keydown", this.unlockSound);
-    this.offSound = sound.onChange(() => this.paintSound());
+    // Le navigateur n'autorise le son qu'après un geste du joueur : la musique part alors (mute.ts)
     sound.setLevel(0);
-    sound.startMusic();
-    if (!sound.settings.asked) this.askSound();
+    if (!this.hotfix) sound.startMusic(); // #204 le Hotfix a sa propre musique
+    this.emit({ type: "start", level: this.grid.level });
+  }
+
+  private emit(e: GameEvent) {
+    try {
+      this.opts.onEvent?.(e);
+    } catch {
+      /* une bulle ne doit jamais casser la partie */
+    }
+  }
+
+  /** #174 L'élément de l'interface qu'une bulle désigne (ou à ne pas cacher). */
+  anchor(a: Anchor): HTMLElement | HTMLElement[] | null {
+    switch (a) {
+      case "commit": {
+        // Sur téléphone, le bouton du panneau est masqué : on vise la touche commit du clavier
+        const key = this.typing.querySelector<HTMLElement>(".key.enter");
+        return this.validateBtn.getBoundingClientRect().width || !key ? this.validateBtn : key;
+      }
+      case "gauge": return this.gauge.root;
+      case "tokens": return this.stats.tokens.parentElement;
+      case "tool": return this.tokenButtons[0] ?? null;
+      case "mystery": return this.mysteryBox;
+      case "board": return this.fx.el.parentElement;
+      case "cluebar": return this.root.querySelector<HTMLElement>(".cluebar");
+      case "topbar": return this.root.querySelector<HTMLElement>(".topbar");
+      case "word": return this.words[this.current.word]?.cells.map((c) => this.cells.get(c)!.el) ?? null;
+      case "keyboard": {
+        const st = getComputedStyle(this.typing);
+        return st.position === "fixed" && st.display !== "none" ? this.typing : null;
+      }
+    }
+  }
+
+  /** Case de la grille (tutoriel : la lettre partagée par deux mots). */
+  cellEl(r: number, c: number) {
+    return this.cells.get(k(r, c))?.el ?? null;
   }
 
   destroy() {
@@ -123,54 +235,59 @@ export class Game {
     this.conflictObserver?.disconnect();
     document.documentElement.classList.remove("guessing", "typing-off");
     document.documentElement.style.removeProperty("--typing-h");
-    document.removeEventListener("pointerdown", this.unlockSound);
-    document.removeEventListener("keydown", this.unlockSound);
-    this.offSound();
-    sound.stopMusic();
-    this.root.querySelector(".soundask")?.remove();
+    sound.leaveMusic();
+    this.hideConfusion();
+    closeCompare();
+  }
+
+  // ───────────────────────────── #173 hotfix
+
+  /** Bloque ou rend la saisie (compte à rebours, carte de confirmation). */
+  freeze(on: boolean) {
+    this.frozen = on;
+  }
+
+  /** Fin de partie imposée de l'extérieur (chrono écoulé, git revert) : plus rien ne se tape. */
+  stop() {
+    if (this.finished) return;
+    this.finished = true;
+    document.documentElement.classList.add("typing-off");
+    this.refreshStats();
+  }
+
+  /** Mots trouvés (indices dans la grille), pour reprendre un hotfix après un rechargement. */
+  solvedWords() {
+    return this.words.filter((w) => w.solved).map((w) => w.index);
+  }
+
+  /** Reprise : ces mots sont déjà trouvés, sans animation ni son, sans points. */
+  restore(indices: number[]) {
+    for (const i of indices) {
+      const w = this.words[i];
+      if (!w || w.solved) continue;
+      w.solved = true;
+      for (const key of w.cells) {
+        const c = this.cells.get(key)!;
+        c.value = c.answer;
+        c.state = "correct";
+        this.paintCell(c);
+        this.mergeIcon(c, null);
+      }
+      w.clueEl?.classList.add("done");
+    }
+    const next = this.words.find((w) => !w.solved);
+    if (next) this.selectWord(next.index);
+  }
+
+  /** Mots pas trouvés, pour le post-mortem. */
+  missedWords() {
+    return this.words.filter((w) => !w.solved).map((w) => ({ answer: w.answer, clue: w.clue, theme: w.theme }));
   }
 
   // ───────────────────────────── son
 
-  private paintSound() {
-    for (const k of ["ambiance", "effets"] as const) {
-      const on = sound.settings[k];
-      this.soundBtns[k].setAttribute("aria-pressed", String(on));
-      this.soundBtns[k].classList.toggle("on", on);
-    }
-  }
-
-  private toggleSound(k: "ambiance" | "effets") {
-    sound.set({ [k]: !sound.settings[k], asked: true });
-    if (k === "ambiance" && sound.settings.ambiance) {
-      sound.setLevel(this.musicLevel());
-      sound.startMusic();
-    }
-    this.root.querySelector(".soundask")?.remove();
-  }
-
   private musicLevel() {
     return Math.max(0, Math.min(this.streak, 5) - 1);
-  }
-
-  /** Une seule fois : proposer d'activer le son (coupé par défaut). */
-  private askSound() {
-    const choose = (ambiance: boolean, effets: boolean) => {
-      sound.set({ ambiance, effets, asked: true });
-      sound.setLevel(this.musicLevel());
-      sound.startMusic();
-      bar.remove();
-    };
-    const bar = h(
-      "div",
-      { class: "soundask", role: "dialog", "aria-label": "Activer le son ?" },
-      h("span", {}, "Activer le son ?"),
-      h("button", { class: "btn primary", onclick: () => choose(true, true) }, "Ambiance + effets"),
-      h("button", { class: "btn", onclick: () => choose(false, true) }, "Effets seuls"),
-      h("button", { class: "btn", onclick: () => choose(false, false) }, "Non merci"),
-    );
-    // Dans la page, au-dessus de la grille : la question ne cache ni la grille ni le clavier
-    this.root.querySelector(".board")?.prepend(bar);
   }
 
   // ───────────────────────────── construction de l'interface
@@ -181,7 +298,7 @@ export class Game {
 
     // Cases
     g.words.forEach((w, i) => {
-      const ws: WordState = { index: i, number: w.number, dir: w.dir, answer: w.answer, clue: w.clue, fact: w.fact, cells: [], solved: false, lastAttempt: "", pts: 0 };
+      const ws: WordState = { index: i, theme: w.theme ?? g.theme, number: w.number, dir: w.dir, answer: w.answer, clue: w.clue, fact: w.fact, cells: [], solved: false, lastAttempt: "", pts: 0, confusion: w.confusion };
       for (let j = 0; j < w.answer.length; j++) {
         const r = w.row + (w.dir === "down" ? j : 0);
         const c = w.col + (w.dir === "across" ? j : 0);
@@ -238,8 +355,20 @@ export class Game {
     const top = h(
       "header",
       { class: "topbar" },
-      h("a", { href: "#/", class: "back", "aria-label": "Retour à l'accueil" }, "←"),
-      h("div", { class: "branch" }, h("span", { class: "muted" }, "branche "), `${theme?.branch ?? g.theme}/niveau-${g.level}`),
+      h("a", {
+        href: "#/",
+        class: "back",
+        "aria-label": "Retour à l'accueil",
+        onclick: (e: Event) => {
+          if (!this.hotfix) return;
+          e.preventDefault();
+          this.hotfix.onBack();
+        },
+      }, "←"),
+      this.hotfix
+        ? h("div", { class: "branch hf-branch" }, h("span", { class: "muted" }, "branche "), h("span", { class: "hf-ref" }, this.hotfix.branch))
+        : h("div", { class: "branch" }, h("span", { class: "muted" }, "branche "), this.opts.branch ?? `${theme?.branch ?? g.theme}/niveau-${g.level}`),
+      this.hotfix?.clock ?? null,
       h(
         "div",
         { class: "stats" },
@@ -251,22 +380,19 @@ export class Game {
           h("span", {
             class: "flame",
             "aria-hidden": "true",
-            html: '<svg width="11" height="14" viewBox="0 0 16 20"><path d="M8 1c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 0-3-1-5 1-8z" fill="#f0b429"/></svg>',
+            // #138 Flamme qui grandit avec le palier, étincelles au max, fumée quand la série est perdue
+            html:
+              '<svg class="fl-svg" viewBox="0 0 24 30"><defs><linearGradient id="mc-flg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d14"/><stop offset=".55" stop-color="#ff8a1d"/><stop offset="1" stop-color="#ffd24a"/></linearGradient></defs>' +
+              '<path class="fl-out" fill="url(#mc-flg)" d="M12 1.5c1.8 4.2 6.8 7.6 6.8 14.2A6.8 6.8 0 0 1 5.2 15.7c0-3.6 1.8-5.6 3.3-8 .4 2.2 1.2 3.4 2.4 4.2C11 8.4 10.6 5 12 1.5z"/>' +
+              '<path class="fl-in" d="M12 11c.9 2.2 3.5 3.9 3.5 7.2a3.5 3.5 0 0 1-7 0c0-2 1-3.1 1.8-4.3.2 1.1.6 1.7 1.2 2.1-.1-1.6-.2-3.3.5-5z"/></svg>' +
+              '<i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i>',
           }),
           this.stats.combo,
         ),
         h("span", { class: "stat", title: "Jetons de debug" }, h("span", { class: "muted wide-only" }, "jetons "), this.stats.tokens),
-        h("span", { class: "stat" }, h("span", { class: "muted" }, "erreurs "), this.stats.errors),
+        h("span", { class: "stat", title: "Erreurs" }, h("span", { class: "muted wide-only" }, "erreurs "), h("span", { class: "muted narrow-only", "aria-hidden": "true" }, "✗ "), this.stats.errors),
       ),
-      (() => {
-        const mk = (k: "ambiance" | "effets", icon: string, label: string) =>
-          h("button", { class: "sndbtn", type: "button", "aria-pressed": "false", title: `Son : ${label}`, onclick: () => this.toggleSound(k) }, h("span", { "aria-hidden": "true", html: icon }), h("span", { class: "wide-only" }, label));
-        this.soundBtns = {
-          ambiance: mk("ambiance", '<svg width="14" height="14" viewBox="0 0 16 16"><path d="M6 12.5V3l8-2v9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="currentColor"/><circle cx="12" cy="10.5" r="2" fill="currentColor"/></svg>', "ambiance"),
-          effets: mk("effets", '<svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>', "effets"),
-        };
-        return h("div", { class: "sound" }, this.soundBtns.ambiance, this.soundBtns.effets);
-      })(),
+      muteButton(),
       h(
         "button",
         { class: "logbtn", title: "Voir le git log : toutes les anecdotes des mots trouvés", onclick: () => this.showLog() },
@@ -274,6 +400,7 @@ export class Game {
         "log ",
         (this.logCount = h("span", { class: "badge" }, "0")),
       ),
+      ...(this.opts.topExtra ?? []),
     );
 
     // Définition courante
@@ -282,7 +409,8 @@ export class Game {
       "div",
       { class: "cluebar" },
       h("button", { class: "icon", "aria-label": "Définition précédente", onclick: () => this.nextWord(-1) }, "‹"),
-      this.clueBar,
+      this.hotfix?.ring ?? null,
+      h("div", { class: "clue-main" }, this.clueBar, this.buildGauge()),
       h("button", { class: "icon", "aria-label": "Définition suivante", onclick: () => this.nextWord(1) }, "›"),
     );
 
@@ -374,7 +502,14 @@ export class Game {
           ...this.words
             .filter((w) => w.dir === dir)
             .map((w) => {
-              const li = h("li", { onclick: () => (w.solved ? this.showFact(w) : this.selectWord(w.index)) }, h("span", { class: "n" }, String(w.number)), h("span", { html: clueHtml(w.clue) }));
+              const li = h(
+                "li",
+                { onclick: () => (w.solved ? this.showFact(w) : this.selectWord(w.index)) },
+                h("span", { class: "n" }, String(w.number)),
+                // #173 Hotfix : chaque définition porte la couleur et l'identifiant de sa branche
+                this.hotfix ? h("span", { class: "hf-dot", style: `--c: ${themeColor(w.theme)}`, title: w.theme, "aria-hidden": "true" }) : null,
+                h("span", { html: clueHtml(w.clue) }),
+              );
               w.clueEl = li;
               return li;
             }),
@@ -385,7 +520,7 @@ export class Game {
     this.toast = h("div", { class: "toast", role: "status", hidden: true, onclick: () => (this.toast.hidden = true) });
     const factTitle = h("p", { class: "fact-title" });
     const factText = h("p", { class: "fact-text" });
-    const factMore = h("button", { class: "fact-more", type: "button", hidden: true, onclick: () => openFiche(this.grid.theme, this.fact.mot) }, "Voir la fiche →");
+    const factMore = h("button", { class: "fact-more", type: "button", hidden: true, onclick: () => openFiche(this.fact.theme, this.fact.mot) }, "Voir la fiche →");
     const factBox = h(
       "section",
       { class: "factcard empty", "aria-live": "polite" },
@@ -394,7 +529,7 @@ export class Game {
       factText,
       factMore,
     );
-    this.fact = { box: factBox, title: factTitle, text: factText, more: factMore, mot: "" };
+    this.fact = { box: factBox, title: factTitle, text: factText, more: factMore, mot: "", theme: g.theme };
     this.closeFact();
     this.live = h("div", { class: "sr-only", "aria-live": "polite" });
 
@@ -403,12 +538,12 @@ export class Game {
       h(
         "div",
         { class: "layout" },
-        h("section", { class: "board" }, this.typing, h("div", { class: "grid-wrap" }, boardWrap), factBox, h("div", { class: "dock" }, this.toast, tools), this.mysteryBox),
+        h("section", { class: "board" }, this.typing, h("div", { class: "grid-wrap" }, boardWrap), factBox, h("div", { class: "dock" }, this.toast, tools), this.hotfix ? null : this.mysteryBox),
         h(
           "aside",
           { class: "side" },
-          h("p", { class: "rules muted" }, h("strong", {}, `${this.rules.name} · ${g.title}. `), this.rules.summary),
-          h("p", { class: "rules muted stars-rules" }, "★ grille finie · ★ 2 erreurs au plus · ★ merge final trouvé avant d'avoir validé tous les mots"),
+          this.hotfix ? null : h("p", { class: "rules muted" }, h("strong", {}, `${this.rules.name} · ${g.title}. `), this.rules.summary),
+          this.hotfix ? null : h("p", { class: "rules muted stars-rules" }, h("strong", {}, "Checks : "), "grille finie · 2 erreurs au plus · merge final trouvé avant d'avoir validé tous les mots"),
           list("across", "Horizontal →"),
           list("down", "Vertical ↓"),
           h("div", { class: "log-wrap", id: "git-log" }, h("h3", {}, "git log"), this.logList),
@@ -417,7 +552,6 @@ export class Game {
       this.live,
     );
     this.refreshStats();
-    this.paintSound();
   }
 
   // ───────────────────────────── sélection et saisie
@@ -461,7 +595,9 @@ export class Game {
       cell.el.classList.toggle("selected", cell.key === this.current.cell);
     }
     for (const word of this.words) word.clueEl?.classList.toggle("active", word.index === w.index);
-    this.clueBar.innerHTML = `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clueHtml(w.clue)}`;
+    this.clueBar.innerHTML = this.hotfix
+      ? `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> <span class="hf-clue"><span class="hf-th" style="--c: ${themeColor(w.theme)}">${escapeHtml(w.theme)}</span>${clueHtml(w.clue)}</span>`
+      : `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clueHtml(w.clue)}`;
     this.refreshValidate();
     this.keepCellVisible();
     // On fait défiler la liste des définitions seulement quand elle a sa propre barre de défilement (écran large),
@@ -500,7 +636,7 @@ export class Game {
   }
 
   private handleKey(e: KeyboardEvent) {
-    if (this.finished || isFicheOpen()) return; // la fiche ouverte garde le clavier
+    if (this.finished || this.frozen || isFicheOpen() || isCompareOpen() || document.querySelector(".gh-overlay")) return; // la fiche ou git help ouverts gardent le clavier
     const t = e.target as HTMLElement;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -546,7 +682,8 @@ export class Game {
   }
 
   private type(ch: string) {
-    if (this.finished) return;
+    if (this.finished || this.frozen) return;
+    this.hideConfusion();
     if (this.words[this.current.word].solved) {
       // Mot déjà validé : on accepte qu'on retape ses lettres, sinon on passe au mot suivant
       if (this.cells.get(this.current.cell)!.value === ch) return this.step(1);
@@ -573,6 +710,7 @@ export class Game {
   }
 
   private backspace() {
+    this.hideConfusion();
     sound.sfx("erase");
     const key = this.current.cell;
     const cell = this.cells.get(key)!;
@@ -638,7 +776,7 @@ export class Game {
 
   /** Validation explicite (bouton ou Entrée) : c'est le seul moment où une erreur peut être comptée. */
   private validate() {
-    if (this.finished) return;
+    if (this.finished || this.frozen) return;
     if (this.rules.check === "merge") return this.merge();
     const w = this.words[this.current.word];
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
@@ -664,6 +802,7 @@ export class Game {
       this.pipeSounds(failAt + 1);
       sound.sfx("fail", end);
       this.addError(0, end);
+      w.wordErrors = (w.wordErrors ?? 0) + 1;
       this.markConflict(w);
       vibrate([40, 30, 40]);
       this.showToast(`<span class="danger">Build failing sur ${label} : ${wrong} lettre${wrong > 1 ? "s" : ""} en rouge à corriger.</span>`);
@@ -671,11 +810,15 @@ export class Game {
     } else {
       // Niveau 2 : on dit seulement que le mot est faux
       this.addError(SCORE.wordError, 300);
+      w.wordErrors = (w.wordErrors ?? 0) + 1;
       sound.sfx("err");
       this.conflict(w, `−${SCORE.wordError}`);
       this.markConflict(w, true);
       this.flash(w, `Conflit sur ${label} : ce mot n'est pas le bon. −${SCORE.wordError}.`);
     }
+    this.hotfix?.onWord(false, w.index);
+    // #206 L'autre mot de la paire tapé : la bulle tout de suite ; sinon au 2e commit faux
+    if (w.confusion && (attempt === w.confusion.with || (w.wordErrors ?? 0) >= 2)) this.confusionHint(w);
   }
 
   // ───────────────────────────── score, erreurs et résolution
@@ -683,26 +826,41 @@ export class Game {
   private addError(penalty = 0, delay = 0) {
     this.errors++;
     this.streak = 0;
+    this.topRun = 0;
     this.score -= penalty;
     this.refreshStats(delay);
   }
 
   private solve(w: WordState, mode: "normal" | "revealed" = "normal") {
     w.solved = true;
-    unlockNotion(this.grid.theme, w.answer); // la fiche de ce mot devient consultable
     const anyRevealed = w.cells.some((c) => this.cells.get(c)!.revealed);
+    if (THEMES.some((t) => t.id === w.theme)) {
+      unlockNotion(w.theme, w.answer); // la fiche de ce mot devient consultable
+      // #176 Historique par mot : trouvé seul, avec un jeton, ou révélé
+      recordWord(w.theme, w.answer, mode === "revealed" ? "revealed" : w.tokenUsed || anyRevealed ? "token" : "solo", w.wordErrors ?? 0);
+    }
+    checkPromotion(); // #170 monter en grade, tout de suite après le mot
     let pts = 0;
     if (mode === "revealed") {
       this.streak = 0;
+      this.topRun = 0;
     } else {
       const base = SCORE.wordBase + SCORE.perLetter * w.answer.length;
       if (anyRevealed) {
         this.streak = 0;
+        this.topRun = 0;
         pts = Math.round(base / 2);
       } else {
         this.streak++;
         this.bestStreak = Math.max(this.bestStreak, this.streak);
         pts = Math.round(base * this.multiplier());
+        // #128 Tenir git push --force pendant 2 mots rend un jeton de debug
+        if (this.multiplier() >= SCORE.combo[SCORE.combo.length - 1] && ++this.topRun >= COMBO_TOKEN_WORDS) {
+          this.topRun = 0;
+          this.tokens++;
+          this.tokenEarned = true;
+          this.emit({ type: "token" });
+        }
       }
     }
     this.score += pts;
@@ -716,6 +874,9 @@ export class Game {
     this.commit(w, pts);
     this.resolveConflict(w);
     const end = mode === "revealed" ? 0 : this.pipeline(w, -1, pts);
+    // #144 L'icône merge remplace le ✓ de la pipeline, case par case, et reste dans le coin
+    const still = mode === "revealed" || reducedMotion();
+    w.cells.forEach((key, i) => this.mergeIcon(this.cells.get(key)!, still ? null : i * STEP + RUN - 40));
     if (mode !== "revealed") {
       vibrate(25);
       this.pipeSounds(w.cells.length);
@@ -723,7 +884,19 @@ export class Game {
     }
     this.refreshStats(end);
     this.paintMystery();
+    this.emit({ type: "solved", index: w.index, revealed: mode === "revealed" });
 
+    if (this.hotfix) {
+      // #173 Pas de merge final : chaque mot fait gagner du temps, le dernier ferme l'incident
+      if (mode !== "revealed") this.hotfix.onWord(true, w.index);
+      if (this.words.every((x) => x.solved)) {
+        this.finished = true;
+        document.documentElement.classList.add("typing-off");
+        this.refreshStats(end);
+        this.hotfix.onSolved();
+      } else if (this.words[this.current.word].solved) this.nextWord(1);
+      return;
+    }
     if (this.words.every((x) => x.solved)) {
       if (this.mysteryFound) this.finish(reducedMotion() ? 900 : end + 900);
       else this.askMystery(reducedMotion() ? 0 : end + 250);
@@ -738,7 +911,7 @@ export class Game {
 
   private commit(w: WordState, pts: number) {
     this.logList.querySelector(".empty")?.remove();
-    const theme = THEMES.find((t) => t.id === this.grid.theme)?.short.toLowerCase() ?? this.grid.theme;
+    const theme = THEMES.find((t) => t.id === w.theme)?.short.toLowerCase() ?? w.theme;
     const hash = fakeHash();
     const li = h(
       "li",
@@ -752,7 +925,7 @@ export class Game {
       ),
       h("p", { class: "author" }, "Author: ", avatar(16), h("span", {}, playerName())),
       h("p", { class: "fact" }, w.fact),
-      ficheExists(this.grid.theme, w.answer)
+      ficheExists(w.theme, w.answer)
         ? h(
             "button",
             {
@@ -761,7 +934,7 @@ export class Game {
               "aria-label": `Ouvrir la fiche ${w.answer}`,
               onclick: (e: Event) => {
                 e.stopPropagation();
-                openFiche(this.grid.theme, w.answer);
+                openFiche(w.theme, w.answer);
               },
             },
             `git show ${hash}`,
@@ -793,6 +966,7 @@ export class Game {
       w.clueEl?.classList.add("conflict");
       w.conflict = { frame, ours, theirs, pill };
       this.layoutConflict(w);
+      this.emit({ type: "conflict" });
     }
     this.logList.querySelector(".empty")?.remove();
     this.logList.prepend(h("li", { class: "conflict-log" }, `CONFLICT (content): Merge conflict in ${label}`));
@@ -859,10 +1033,12 @@ export class Game {
     const cell = this.cells.get(this.current.cell)!;
     if (this.isLocked(cell.key)) return this.showToast("Cette case est déjà validée : sélectionne-en une autre.");
     if (!this.spend(TOKEN_COST.letter)) return;
+    for (const w of this.words) if (!w.solved && w.cells.includes(cell.key)) w.tokenUsed = true;
     cell.value = cell.answer;
     cell.revealed = true;
     cell.state = "revealed";
     this.paintCell(cell);
+    this.emit({ type: "reveal" });
     const before = this.current.word;
     this.afterChange(cell);
     if (!this.finished && this.current.word === before) this.step(1);
@@ -874,6 +1050,7 @@ export class Game {
     const filled = w.cells.map((c) => this.cells.get(c)!).filter((c) => c.value && !c.revealed);
     if (!filled.length) return this.showToast("Remplis au moins une lettre avant de vérifier.");
     if (!this.spend(TOKEN_COST.check)) return;
+    w.tokenUsed = true;
     let wrong = 0;
     for (const c of filled) {
       c.state = c.value === c.answer ? "correct" : "wrong";
@@ -898,6 +1075,45 @@ export class Game {
     this.solve(w, "revealed");
   }
 
+  // ───────────────────────────── #206 Ne pas confondre
+
+  private confusionBubble: { close: () => void; el: HTMLElement } | null = null;
+
+  /** Bulle hint: pointée sur le mot, une fois par mot et par partie ; jamais en Hotfix (le chrono tourne). */
+  private confusionHint(w: WordState) {
+    if (!w.confusion || w.confusionShown || this.hotfix || this.finished) return;
+    w.confusionShown = true;
+    const other = w.confusion.with;
+    const els = () => w.cells.map((c) => this.cells.get(c)!.el);
+    this.confusionBubble = showBubble({
+      tip: { id: "confusion", help: "", text: [w.confusion.hint] },
+      target: els,
+      avoid: () => [this.anchor("keyboard")],
+      ok: `comparer avec ${other}`,
+      okNarrow: `≠ ${other}`,
+      okAria: `Comparer ${w.answer} et ${other}`,
+      lifeMs: 6000,
+      onOk: () =>
+        openCompare({
+          expected: w.answer,
+          other,
+          fiche: ficheExists(w.theme, w.answer) ? () => openFiche(w.theme, w.answer, { force: true }) : undefined,
+          onDone: () => {
+            if (w.solved || this.finished) return;
+            this.selectWord(w.index);
+            this.cells.get(this.current.cell)?.el.focus({ preventScroll: true });
+          },
+        }),
+    });
+    this.confusionBubble.el.classList.add("cf-hint");
+  }
+
+  /** La bulle disparaît à la touche suivante. */
+  private hideConfusion() {
+    this.confusionBubble?.close();
+    this.confusionBubble = null;
+  }
+
   // ───────────────────────────── niveau 3 : git merge
 
   private merge() {
@@ -912,6 +1128,7 @@ export class Game {
     // Les conflits d'abord : ils cassent le combo avant que les bons mots ne comptent
     for (const w of bad) {
       this.addError(SCORE.mergeConflict, 300);
+      w.wordErrors = (w.wordErrors ?? 0) + 1;
       for (const key of w.cells) {
         const c = this.cells.get(key)!;
         if (!this.isLocked(key)) c.state = "wrong";
@@ -925,6 +1142,9 @@ export class Game {
       sound.sfx("err");
     }
     for (const w of ok) if (!w.solved) this.solve(w);
+    // #206 Niveau 3 : la bulle sur le premier conflit qui appartient à une paire
+    const paired = bad.find((w) => w.confusion && !w.confusionShown);
+    if (paired && !this.finished) window.setTimeout(() => this.confusionHint(paired), 400);
     if (bad.length && !this.finished) {
       const list = bad.map((w) => `${w.number}${w.dir === "across" ? "→" : "↓"}`).join(", ");
       this.flash(bad[0], `CONFLICT (content) : ${bad.length} mot${bad.length > 1 ? "s" : ""} en conflit (${list}). −${SCORE.mergeConflict} chacun.`);
@@ -948,22 +1168,16 @@ export class Game {
    * puis la carte du merge final devient une PR ouverte qui attend la proposition du joueur (jamais la réponse).
    */
   private askMystery(delay = 0) {
+    this.emit({ type: "allSolved" });
     this.mysteryBox.classList.add("pending");
     document.documentElement.classList.add("typing-off"); // plus rien à taper dans la grille : le clavier laisse la place
     this.say("Grille validée, tous les tests passent. Il reste le merge final.");
     const n = this.words.length;
     const boardWrap = this.fx.el.parentElement!;
     const golds = [...this.cells.values()].filter((c) => c.mystery.length).sort((a, b) => a.mystery[0] - b.mystery[0]);
-    const pill = h("span", { class: "fx-pill open" }, prIcon(false), "Open");
-    const waiting = h("p", { class: "pr-check wait" }, h("span", { class: "pr-spin", "aria-hidden": "true" }), " merge final : en attente de ta proposition");
-    const head = h(
-      "div",
-      { class: "pr-head" },
-      h("div", { class: "fx-prhead" }, h("strong", {}, "feat: merge final ", h("span", { class: "muted" }, "#1")), pill),
-      h("p", { class: "pr-check" }, h("span", { class: "pr-ok" }, "✓"), ` lint · test · build : ${n}/${n} mots validés`),
-      waiting,
-    );
-    this.prReady = { pill, waiting };
+    const pr = this.prCard(true);
+    const { head } = pr;
+    this.prReady = pr;
     const banner = h("div", { class: "checks-banner" }, "✓ All checks have passed ", h("small", {}, `· ${n}/${n} mots`));
     const openPr = () => {
       if (this.finished || this.mysteryFound) return;
@@ -1017,32 +1231,27 @@ export class Game {
       const open = [...this.cells.values()].filter((c) => !this.isLocked(c.key)).length;
       const bonus = SCORE.mysteryBase + Math.round(SCORE.mysteryEarlyMax * (open / total));
       const gridDone = this.words.every((w) => w.solved);
-      const skipped = this.words.filter((w) => !w.solved).length;
       this.score += bonus;
+      this.mysteryBonus = bonus;
       this.mysteryFound = true;
       this.mysteryEarly = !gridDone;
-      unlockNotion(this.grid.theme, this.grid.mystery.answer);
+      if (THEMES.some((t) => t.id === this.grid.theme)) unlockNotion(this.grid.theme, this.grid.mystery.answer);
+      this.emit({ type: "mystery" });
+      checkPromotion();
       this.mysteryBox.classList.remove("pending");
       this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
       this.setFact(`Merge final : ${this.grid.mystery.answer} · +${bonus}`, this.grid.mystery.fact, this.grid.mystery.answer);
       this.say(`Merge final trouvé, bonus ${bonus}.`);
-      const ref = this.gridBranch();
-      this.showToast(`<span class="ok">${this.grid.mystery.answer} : push accepté. +${bonus}.</span><code class="push-out">${ref} -> ${ref}</code>`);
       vibrate([30, 50, 30, 50, 60]);
-      const inBox = Boolean(this.prReady);
-      const duration = this.pullRequest(bonus, skipped);
-      sound.sfx("merge", duration && !inBox ? 1050 : 0);
+      const duration = this.pushAndMerge(bonus);
+      sound.sfx("merge", 0);
       if (gridDone) this.finish(duration + 300);
     } else {
       this.score -= SCORE.mysteryWrong;
       this.refreshStats();
       sound.sfx("err");
       vibrate([40, 30, 40]);
-      const ref = this.gridBranch();
-      this.showToast(`<span class="danger">${guess} : push refusé. −${SCORE.mysteryWrong}.</span><code class="push-out">! [rejected] ${ref} -> ${ref}</code>`);
-      this.mysteryBox.classList.remove("shake");
-      void this.mysteryBox.offsetWidth;
-      this.mysteryBox.classList.add("shake");
+      this.rejectedPush(guess);
     }
   }
 
@@ -1056,10 +1265,31 @@ export class Game {
     this.score = Math.max(0, this.score);
     this.refreshStats();
     const stars = 1 + (this.errors <= 2 ? 1 : 0) + (this.mysteryEarly ? 1 : 0);
+    // #142 La partie est vraiment finie (grille complète et merge final trouvé) : mise en production, puis l'écran de fin
+    this.fx.later(delay, () => this.deployBanner());
     setTimeout(
-      () => this.onFinish({ score: this.score, stars, errors: this.errors, tokensLeft: this.tokens, mysteryEarly: this.mysteryEarly }),
-      delay,
+      () => this.onFinish({ score: this.score, stars, errors: this.errors, tokensLeft: this.tokens, mysteryEarly: this.mysteryEarly, bestStreak: this.bestStreak }),
+      delay + (reducedMotion() ? 900 : 1800),
     );
+  }
+
+  /** #142 Bandeau « Deployed to production » avec le bonus du merge final, dans la carte du merge final. */
+  private deployBanner() {
+    if (!this.root.isConnected) return;
+    const banner = h(
+      "div",
+      { class: "deploy", role: "status" },
+      h("span", { class: "dp-ic", "aria-hidden": "true" }, "✓"),
+      h("div", {}, h("strong", {}, "Deployed to production"), h("p", { class: "dp-sub" }, "main · grille complète et merge final trouvé : fin de partie")),
+      h("span", { class: "dp-pts" }, `+${this.mysteryBonus}`),
+    );
+    const anchor = this.deployWait ?? this.mysteryBox.querySelector(".pr-head.pr-late") ?? this.mysteryBox.querySelector(".push-term");
+    if (this.deployWait) this.deployWait.replaceWith(banner);
+    else if (anchor) anchor.after(banner);
+    else this.mysteryBox.append(banner);
+    this.deployWait = undefined;
+    this.say("Deployed to production : partie terminée.");
+    this.revealAboveKeyboard(banner);
   }
 
   // ───────────────────────────── affichage
@@ -1068,7 +1298,7 @@ export class Game {
   private refreshStats(delay = 0) {
     this.tweenScore(delay);
     this.comboFx(delay);
-    this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(this.rules.tokens - this.tokens) || "—";
+    this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(Math.max(0, this.rules.tokens - this.tokens)) || "—";
     this.stats.errors.textContent = String(this.errors);
     for (const b of this.tokenButtons) b.disabled = this.finished || Number(b.dataset.cost) > this.tokens;
   }
@@ -1100,6 +1330,44 @@ export class Game {
     }, delay);
   }
 
+  // ───────────────────────────── jauge du combo (#127)
+
+  private buildGauge() {
+    const dots = Array.from({ length: COMBO_MAX_STREAK }, () => h("span", { class: "cg-dot" }));
+    const tier = h("span", { class: "cg-tier" });
+    const msg = h("span", { class: "cg-msg", "aria-live": "polite" });
+    const root = h("div", { class: "combo-gauge", role: "img" }, h("span", { class: "cg-lbl", "aria-hidden": "true" }, "combo"), h("span", { class: "cg-chain", "aria-hidden": "true" }, ...dots), tier, msg);
+    this.gauge = { root, dots, tier, msg };
+    this.paintGauge();
+    return root;
+  }
+
+  private paintGauge() {
+    const n = Math.min(this.streak, COMBO_MAX_STREAK);
+    const mult = (s: number) => SCORE.combo[Math.min(s, SCORE.combo.length - 1)];
+    this.gauge.dots.forEach((d, i) => {
+      const on = i < n;
+      d.classList.toggle("on", on);
+      d.classList.toggle("gold", on && mult(i + 1) > 1 && mult(i + 1) < 3);
+      d.classList.toggle("max", on && mult(i + 1) >= 3);
+    });
+    const name = COMBO_TIERS[this.multiplier()] ?? "";
+    this.gauge.tier.textContent = name;
+    this.gauge.root.classList.toggle("max", this.multiplier() >= 3);
+    this.gauge.root.setAttribute("aria-label", `Série : ${this.streak} mot${this.streak > 1 ? "s" : ""} d'affilée, combo ×${this.multiplier()}${name ? `, palier ${name}` : ""}`);
+  }
+
+  /** Message court à côté de la jauge, qui disparaît tout seul. */
+  private flashGauge(text: string, kind: "up" | "ko" | "tok") {
+    const m = this.gauge.msg;
+    m.textContent = text;
+    m.className = "cg-msg";
+    void m.offsetWidth;
+    m.classList.add("show", kind);
+    window.clearTimeout(Number(m.dataset.t));
+    m.dataset.t = String(window.setTimeout(() => m.classList.remove("show"), 2200));
+  }
+
   /** Combo : il grossit quand il monte (avec une flamme dès ×1.5), il se fissure quand on le perd. */
   private comboFx(delay: number) {
     const prev = this.prevStreak;
@@ -1109,12 +1377,41 @@ export class Game {
     const apply = () => {
       val.textContent = `×${this.multiplier()}`;
       stat.classList.toggle("hot", this.multiplier() > 1);
+      this.paintGauge();
+      const tier = Object.keys(COMBO_TIERS).map(Number).filter((m) => this.multiplier() >= m).length; // 0 à 4
+      for (let i = 0; i <= 4; i++) stat.classList.toggle(`t${i}`, i === tier);
     };
+    if (this.tokenEarned) {
+      this.tokenEarned = false;
+      window.setTimeout(() => {
+        this.flashGauge(`git push --force tenu ${COMBO_TOKEN_WORDS} mots : +1 jeton ◆`, "tok");
+        const t = this.stats.tokens;
+        t.classList.remove("tok-gain");
+        void t.offsetWidth;
+        t.classList.add("tok-gain");
+      }, reducedMotion() ? 0 : delay);
+    }
     const replay = (cls: string) => {
       val.classList.remove("pop", "crack");
       void val.offsetWidth;
       val.classList.add(cls);
     };
+    // Série perdue (#130) : la chaîne tremble puis se vide, « git reset --hard »
+    if (prev >= 2 && this.streak === 0) {
+      window.setTimeout(() => {
+        const g = this.gauge.root;
+        g.classList.remove("broken");
+        void g.offsetWidth;
+        if (!reducedMotion()) {
+          g.classList.add("broken");
+          stat.classList.remove("out");
+          void stat.offsetWidth;
+          stat.classList.add("out");
+          window.setTimeout(() => stat.classList.remove("out"), 1900);
+        }
+        this.flashGauge(`git reset --hard · série de ${prev} perdue`, "ko");
+      }, reducedMotion() ? 0 : delay);
+    }
     // Son et ambiance suivent le combo
     const mult = (n: number) => SCORE.combo[Math.min(n, SCORE.combo.length - 1)];
     if (prev >= 2 && this.streak === 0) {
@@ -1134,8 +1431,35 @@ export class Game {
       window.setTimeout(() => {
         apply();
         replay("pop");
+        // Le nom du palier est déjà dans la pastille : elle s'anime, le message dit juste le combo
+        stat.classList.remove("surge");
+        void stat.offsetWidth;
+        stat.classList.add("surge");
+        this.gauge.tier.classList.remove("pop");
+        void this.gauge.tier.offsetWidth;
+        this.gauge.tier.classList.add("pop");
+        this.flashGauge(`combo ×${this.multiplier()}`, "up");
+        this.emit({ type: "tier", mult: this.multiplier() });
       }, reducedMotion() ? 0 : delay);
     } else apply();
+  }
+
+  /**
+   * #144 Case d'un mot validé : l'icône git-merge (Octicons) dans le coin, pour toujours. Avec un délai, elle naît
+   * en grand au centre pendant que la lettre s'efface, puis glisse dans le coin. Une case partagée n'en a qu'une.
+   */
+  private mergeIcon(cell: Cell, delay: number | null) {
+    if (cell.el.querySelector(".mi")) return;
+    const icon = h("span", { class: delay === null ? "mi" : "mi born", "aria-hidden": "true", html: octicon("git-merge") });
+    cell.el.append(icon);
+    if (delay === null) return;
+    icon.style.setProperty("--dl", `${delay}ms`);
+    cell.letterEl.style.setProperty("--dl", `${delay}ms`);
+    cell.letterEl.classList.add("mi-hide");
+    this.fx.later(delay + 1100, () => {
+      icon.classList.remove("born");
+      cell.letterEl.classList.remove("mi-hide");
+    });
   }
 
   /** Un grattement de disque dur par étape de la pipeline, calé sur l'animation. */
@@ -1152,6 +1476,7 @@ export class Game {
     const cells = w.cells.map((c) => this.cells.get(c)!);
     const steps = failAt >= 0 ? failAt + 1 : cells.length;
     const end = (steps - 1) * STEP + RUN;
+    const mult = this.multiplier(); // celui de ce mot, même si un autre mot est validé pendant l'animation
     if (reducedMotion()) return 0;
     cells.forEach((c, i) => {
       const el = c.el;
@@ -1167,11 +1492,16 @@ export class Game {
         el.style.animationDelay = `${i * STEP}ms`;
         el.classList.add("fx-job");
         if (fail) el.classList.add("fx-fail");
+        // Mot validé : le ✓ de chaque étape est l'icône merge (#144), posée par solve() ; une case déjà mergée garde la sienne.
+        if (failAt < 0 && el.querySelector(".mi")) return;
         const spin = h("span", { class: "fx-spin" });
         spin.style.animationDelay = `${i * STEP}ms, ${i * STEP}ms`;
-        const tick = h("span", { class: fail ? "fx-tick ko" : "fx-tick" }, fail ? "✗" : "✓");
-        tick.style.animationDelay = `${i * STEP + RUN - 40}ms`;
-        el.append(spin, tick);
+        el.append(spin);
+        if (failAt >= 0) {
+          const tick = h("span", { class: fail ? "fx-tick ko" : "fx-tick" }, fail ? "✗" : "✓");
+          tick.style.animationDelay = `${i * STEP + RUN - 40}ms`;
+          el.append(tick);
+        }
       }
       this.fx.later(end + 1500, () => {
         if (el.dataset.fx !== id) return;
@@ -1192,8 +1522,8 @@ export class Game {
       void chip.offsetWidth;
       chip.classList.add("pop");
       const r = this.fx.rel(chip);
-      if (ok && pts) this.fx.float(`+${pts}`, "#3fb950", { x: r.left, y: r.top - 4 }, this.stats.score);
-      if (!ok) this.fx.float("combo perdu", "#f85149", { x: r.left, y: r.top - 4 }, this.stats.combo);
+      // #129 Les points du mot s'envolent vers le score, avec le multiplicateur du combo
+      if (ok && pts) this.fx.float([`+${pts}`, mult > 1 ? h("span", { class: "fx-mult" }, `×${mult}`) : ""], "#3fb950", { x: r.left, y: r.top - 4 }, this.stats.score);
     });
     this.fx.later(end + 1500, () => {
       chip.classList.add("fx-out");
@@ -1234,123 +1564,185 @@ export class Game {
     this.fx.float(penalty, "#f85149", { x: box.left + 10, y: box.top - 10 }, this.stats.score, 200);
   }
 
-  /** Grille déjà validée : la PR qui attendait dans la carte du merge final passe à Merged. Renvoie la durée. */
-  private mergePrInBox(bonus: number, reveal: () => void): number {
-    const { pill, waiting } = this.prReady!;
-    pill.className = "fx-pill merged";
-    pill.replaceChildren(prIcon(true), "Merged");
-    waiting.className = "pr-check";
-    waiting.replaceChildren(h("span", { class: "pr-ok" }, "✓"), ` merge final : ${this.grid.mystery.answer}`);
-    this.mysteryBox.classList.remove("pr-ready");
-    this.mysteryBox.classList.add("pr-merged");
-    for (const c of this.cells.values()) c.el.classList.remove("gold-ready");
-    reveal();
-    if (reducedMotion()) {
-      this.refreshStats();
-      return 0;
-    }
-    this.slots.forEach((s, i) => {
-      s.style.animationDelay = `${i * 80}ms`;
-      s.classList.add("fx-diff");
-    });
-    this.fx.later(500, () => {
-      const r = this.fx.rel(this.mysteryBox);
-      this.fx.float(`+${bonus}`, "#3fb950", { x: r.left + 20, y: r.top }, this.stats.score);
-    });
-    this.refreshStats(1200);
-    return 1600;
+  /**
+   * Carte de la pull request du merge final. Grille validée : la CI est passée, la PR attend la proposition.
+   * Trouvé tôt (#141) : la PR s'ouvre au push et ses checks attendent la fin de la grille.
+   */
+  private prCard(gridDone: boolean): PrCard {
+    const n = this.words.length;
+    const pill = h("span", { class: "fx-pill open" }, prIcon(false), "Open");
+    const waiting = gridDone
+      ? h("p", { class: "pr-check wait" }, h("span", { class: "pr-spin", "aria-hidden": "true" }), " merge final : en attente de ta proposition")
+      : h("p", { class: "pr-check pending" }, h("span", { class: "pr-dot", "aria-hidden": "true" }, "◌"), " Checks en attente : la grille n'est pas finie");
+    const button = h("span", { class: "pr-mergebtn" }, "Merge pull request");
+    const head = h(
+      "div",
+      { class: "pr-head" },
+      h("div", { class: "fx-prhead" }, h("strong", {}, "feat: merge final ", h("span", { class: "muted" }, "#1")), pill),
+      h("p", { class: "pr-branch" }, h("b", {}, this.gridBranch()), " → ", h("b", {}, "main"), " · 1 commit"),
+      gridDone ? h("p", { class: "pr-check" }, h("span", { class: "pr-ok" }, "✓"), ` lint · test · build : ${n}/${n} mots validés`) : null,
+      waiting,
+      button,
+    );
+    return { head, pill, waiting, button };
   }
 
-  /** Merge final : une pull request passe de Open à Merged, le mot arrive comme un diff. Renvoie la durée. */
-  private pullRequest(bonus: number, skipped: number): number {
-    const reveal = () => {
+  /**
+   * #141 Bon merge final : un terminal affiche la sortie de `git push origin <branche de la grille>`, puis la PR
+   * passe de Open à Merged (« Merge pull request » se presse tout seul). Rien n'est rejoué : ni les checks, ni les
+   * cases dorées, qui appartiennent à la grille validée. Renvoie la durée de l'animation.
+   */
+  private pushAndMerge(bonus: number): number {
+    const ref = this.gridBranch();
+    const answer = this.grid.mystery.answer;
+    const n = answer.length;
+    const still = reducedMotion();
+    const term = this.pushTerminal();
+    const line = (cls: string, at: number, ...kids: (Node | string)[]) => {
+      const l = h("div", { class: `pt-line ${cls}` }, ...kids);
+      if (still || at === 0) term.append(l);
+      else this.fx.later(at, () => term.append(l));
+      return l;
+    };
+    line("cmd", 0, "$ git push origin ", h("b", {}, ref));
+    line("dim", 250, `Enumerating objects: ${n}, done.`);
+    const bar = h("i");
+    const pct = h("span", { class: "ok" }, still ? `100% (${n}/${n})` : `0% (0/${n})`);
+    line("progress", 450, "Writing objects: ", h("span", { class: "pt-bar", "aria-hidden": "true" }, bar), pct);
+    if (still) bar.style.width = "100%";
+    else
+      for (let i = 1; i <= 8; i++)
+        this.fx.later(450 + i * 90, () => {
+          const k = Math.round((i / 8) * n);
+          bar.style.width = `${(i / 8) * 100}%`;
+          pct.textContent = `${Math.round((i / 8) * 100)}% (${k}/${n})`;
+        });
+    line("dim", 1250, "To github.com:dev/merge-conflict.git");
+    line("ref", 1250, `   ${fakeHash()}..${fakeHash()}  ${ref} -> ${ref}`);
+
+    // La PR : déjà dans la carte si la grille est validée, ouverte maintenant si le merge final est trouvé tôt
+    const pr = this.prReady ?? this.prCard(false);
+    const early = !this.prReady;
+    this.prReady = pr;
+    const openAt = still ? 0 : 1600, pressAt = still ? 0 : 2100, mergeAt = still ? 0 : 2350;
+    if (early) {
+      const show = () => {
+        term.after(pr.head);
+        pr.head.classList.add("pr-late");
+        this.revealAboveKeyboard(pr.head);
+      };
+      if (still) show();
+      else this.fx.later(openAt, show);
+    }
+    const merge = () => {
+      pr.pill.className = "fx-pill merged";
+      pr.pill.replaceChildren(prIcon(true), "Merged");
+      pr.button.className = "pr-mergebtn done";
+      pr.button.textContent = "Pull request merged";
+      if (!early) {
+        pr.waiting.className = "pr-check";
+        pr.waiting.replaceChildren(h("span", { class: "pr-ok" }, "✓"), ` merge final : ${answer}`);
+      }
+      this.mysteryBox.classList.remove("pr-ready");
+      this.mysteryBox.classList.add("pr-merged");
+      for (const c of this.cells.values()) c.el.classList.remove("gold-ready");
       this.mysteryShown = true;
       this.paintMystery();
+      // #142 Trouvé tôt : mergé, mais la mise en production attend la fin de la grille
+      if (early && !this.words.every((w) => w.solved)) {
+        this.deployWait = h("p", { class: "deploy-wait" }, h("strong", {}, "Merged."), " Déploiement en attente : termine la grille pour livrer en production");
+        pr.head.after(this.deployWait);
+        this.revealAboveKeyboard(this.deployWait);
+      }
+      if (still) return;
+      this.slots.forEach((sl, i) => {
+        sl.style.animationDelay = `${i * 80}ms`;
+        sl.classList.add("fx-diff");
+      });
+      this.fx.later(500, () => {
+        const r = this.fx.rel(this.slots[0].parentElement!);
+        this.fx.float(`+${bonus}`, "#3fb950", { x: r.left + 20, y: r.top }, this.stats.score);
+      });
     };
-    if (this.prReady) return this.mergePrInBox(bonus, reveal);
-    if (reducedMotion()) {
-      reveal();
+    if (still) {
+      merge();
       this.refreshStats();
       return 0;
     }
-    const pill = h("span", { class: "fx-pill open" }, prIcon(false), "Open");
-    const action = h("div", { class: "fx-mergebtn" }, "Merge pull request");
-    const stats = h("div", { class: "fx-prstats", hidden: true });
-    const card = h(
+    this.fx.later(pressAt, () => pr.button.classList.add("press"));
+    this.fx.later(mergeAt, () => {
+      pr.button.classList.remove("press");
+      merge();
+    });
+    this.refreshStats(mergeAt + 1200);
+    return mergeAt + 1300;
+  }
+
+  /** Fait défiler juste assez pour qu'un élément ne soit pas caché par le clavier à l'écran (téléphone) ni sous l'écran. */
+  private revealAboveKeyboard(el: HTMLElement) {
+    const st = getComputedStyle(this.typing);
+    const kb = st.position === "fixed" && st.display !== "none" ? this.typing.getBoundingClientRect().top : window.innerHeight;
+    const bottom = el.getBoundingClientRect().bottom;
+    const limit = Math.min(kb, window.innerHeight) - 12;
+    const top = el.getBoundingClientRect().top;
+    const behavior = reducedMotion() ? "auto" : "smooth";
+    if (top < 0) window.scrollBy({ top: top - 12, behavior });
+    else if (bottom > limit) window.scrollBy({ top: Math.min(bottom - limit, top - 12), behavior });
+  }
+
+  /**
+   * #143 Mauvais merge final : le push est refusé dans le terminal (lignes rouges, avec la pénalité),
+   * et la carte du merge final tremble. Même pénalité qu'avant.
+   */
+  private rejectedPush(guess: string) {
+    const ref = this.gridBranch();
+    const still = reducedMotion();
+    const term = this.pushTerminal();
+    const line = (cls: string, at: number, text: string | (Node | string)[]) => {
+      const l = h("div", { class: `pt-line ${cls}` }, ...(typeof text === "string" ? [text] : text));
+      if (still || at === 0) term.append(l);
+      else this.fx.later(at, () => term.isConnected && term.append(l));
+    };
+    line("cmd", 0, ["$ git push origin ", h("b", {}, ref)]);
+    line("dim", 300, "To github.com:dev/merge-conflict.git");
+    line("ko", 550, ` ! [rejected]        ${ref} -> ${ref} (${guess})`);
+    line("ko", 800, `error: failed to push some refs  ·  −${SCORE.mysteryWrong}`);
+    this.say(`${guess} : push refusé, −${SCORE.mysteryWrong}.`);
+    // la carte tremble avec la ligne d'erreur
+    this.fx.later(still ? 0 : 800, () => {
+      if (term.isConnected) this.revealAboveKeyboard(term);
+      this.mysteryBox.classList.remove("shake");
+      void this.mysteryBox.offsetWidth;
+      this.mysteryBox.classList.add("shake");
+    });
+  }
+
+  /** Terminal du push dans la carte du merge final, sous le formulaire : un seul, remplacé à chaque push. */
+  private pushTerminal(): HTMLElement {
+    this.mysteryBox.querySelector(".push-term")?.remove();
+    const term = h(
       "div",
-      { class: "fx-pr" },
-      h("div", { class: "fx-prhead" }, h("strong", {}, "feat: merge final ", h("span", { class: "muted" }, "#1")), pill),
-      h("div", { class: "fx-prbranch" }, `${this.gridBranch()} → main · 1 commit`),
-      action,
-      stats,
+      { class: "push-term", role: "log", "aria-label": "Terminal : git push" },
+      h("div", { class: "pt-ttl", "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("span", {}, "terminal")),
     );
-    this.fx.el.append(card);
-    // La carte ne doit pas cacher les emplacements du merge final, où le mot va arriver
-    const mb = this.mysteryBox.getBoundingClientRect();
-    const ch = card.offsetHeight;
-    const topRoom = mb.top - 64;
-    card.style.top = `${topRoom >= ch + 12 ? Math.max(64, mb.top - ch - 12) : Math.min(window.innerHeight - ch - 10, mb.bottom + 12)}px`;
-    this.fx.later(700, () => action.classList.add("pressed"));
-    this.fx.later(1050, () => {
-      pill.className = "fx-pill merged";
-      pill.replaceChildren(prIcon(true), "Merged");
-      action.className = "fx-merged";
-      action.textContent = "Pull request successfully merged and closed";
-      reveal();
-      this.slots.forEach((s, i) => {
-        s.style.animationDelay = `${i * 80}ms`;
-        s.classList.add("fx-diff");
-      });
-      [...this.cells.values()]
-        .filter((c) => c.mystery.length)
-        .sort((a, b) => a.mystery[0] - b.mystery[0])
-        .forEach((c, i) => {
-          const el = c.el;
-          const id = this.fx.tag(el);
-          el.style.animationDelay = `${i * 120}ms`;
-          el.classList.add("fx-gold");
-          this.fx.later(i * 120 + 900, () => {
-            if (el.dataset.fx !== id) return;
-            el.classList.remove("fx-gold");
-            el.style.animationDelay = "";
-          });
-        });
-    });
-    this.fx.later(1800, () => {
-      stats.hidden = false;
-      stats.append(
-        h("span", {}, h("span", { class: "add" }, `+${bonus}`), " ", h("span", { class: "del" }, "−0"), ...[0, 1, 2, 3, 4].map(() => h("i", { class: "sq" }))),
-        skipped ? h("span", { class: "muted ff" }, `Fast-forward · ${skipped} mot${skipped > 1 ? "s" : ""} sauté${skipped > 1 ? "s" : ""}`) : h("span", { class: "muted ff" }, "Merge"),
-      );
-    });
-    this.fx.later(2300, () => {
-      const r = this.fx.rel(stats);
-      this.fx.float(`+${bonus}`, "#3fb950", { x: r.left, y: r.top }, this.stats.score);
-    });
-    this.refreshStats(2900);
-    this.fx.later(3900, () => {
-      card.classList.add("fx-out");
-      this.fx.later(300, () => {
-        card.remove();
-        this.slots.forEach((s) => s.classList.remove("fx-diff"));
-      });
-    });
-    return 4000;
+    this.mysteryBox.querySelector(".guess-form")!.after(term);
+    return term;
   }
 
   // ───────────────────────────── « Le savais-tu ? »
   // La carte reste affichée jusqu'à ce que le joueur la ferme ou qu'un autre mot soit trouvé.
 
   private showFact(w: WordState, extra = "") {
-    this.setFact(`${w.answer} · ${w.pts ? `+${w.pts}` : "+0"}${extra}`, w.fact, w.answer);
+    this.setFact(`${w.answer} · ${w.pts ? `+${w.pts}` : "+0"}${extra}`, w.fact, w.answer, w.theme);
   }
 
-  private setFact(title: string, text: string, mot = "") {
+  private setFact(title: string, text: string, mot = "", theme = this.grid.theme) {
+    this.fact.theme = theme;
     this.fact.title.innerHTML = `<span class="tag">Le savais-tu ?</span> ${escapeHtml(title)}`;
     this.fact.text.textContent = text;
     this.fact.box.classList.remove("empty");
     this.fact.mot = mot;
-    this.fact.more.hidden = !mot || !ficheExists(this.grid.theme, mot);
+    this.fact.more.hidden = !mot || !ficheExists(theme, mot);
   }
 
   private closeFact() {
@@ -1375,6 +1767,7 @@ export class Game {
   /** La branche de la grille, celle sur laquelle on pousse le merge final : feature/poo/niveau-1. */
   private gridBranch() {
     const theme = THEMES.find((t) => t.id === this.grid.theme);
+    if (!theme && this.opts.branch) return "main"; // git init : tout se passe sur main
     return `${theme?.branch ?? this.grid.theme}/niveau-${this.grid.level}`;
   }
 

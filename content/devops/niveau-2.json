@@ -11,57 +11,70 @@
   "words": [
     {
       "answer": "DOCKER",
-      "clue": "L'outil qui a rendu les conteneurs populaires, en 2013.",
+      "clue": "`___ build -t api .` puis `___ run -p 8080:8080 api`",
+      "alt": ["La baleine bleue des conteneurs : `run`, `build` et `ps` sont ses commandes."],
       "fact": "Le logo de Docker est une baleine qui porte des conteneurs : Moby Dock."
     },
     {
       "answer": "CONTENEUR",
+      "confusion": {"with": "IMAGE", "hint": "Ici, c'est ce qui tourne : une instance lancée à partir d'un modèle."},
       "clue": "Application isolée avec tout ce dont elle a besoin, qui démarre en une seconde.",
+      "alt": ["Il partage le noyau de la machine hôte, contrairement à une machine virtuelle."],
       "fact": "Contrairement à une machine virtuelle, il partage le noyau du système hôte : il est beaucoup plus léger."
     },
     {
       "answer": "IMAGE",
+      "confusion": {"with": "CONTENEUR", "hint": "Ici, c'est le modèle figé : on le construit, on ne le lance pas."},
       "clue": "Modèle figé à partir duquel on démarre des conteneurs.",
+      "alt": ["On la construit avec un Dockerfile, puis on la pousse sur un registre."],
       "fact": "Elle est faite de couches : une instruction du Dockerfile, une couche, réutilisée d'un build à l'autre."
     },
     {
       "answer": "ARTEFACT",
       "clue": "Fichier produit par le build : un .jar, une image, un site.",
+      "alt": ["Ce que le build laisse derrière lui et que le déploiement récupère."],
       "fact": "On construit l'artefact une seule fois, puis on déploie le même dans chaque environnement."
     },
     {
       "answer": "MAVEN",
       "clue": "Outil de build Java qui gère aussi les dépendances.",
+      "alt": ["Il lit le `pom.xml` et télécharge les dépendances du projet Java."],
       "fact": "Son fichier de configuration s'appelle pom.xml : Project Object Model."
     },
     {
       "answer": "YAML",
       "clue": "Format de fichier des pipelines GitHub Actions et de Kubernetes.",
+      "alt": ["Format où l'indentation compte : une espace en trop et la pipeline casse."],
       "fact": "Le sigle se lit « YAML Ain't Markup Language » : un acronyme récursif."
     },
     {
       "answer": "RUNNER",
       "clue": "Machine qui exécute les jobs d'une pipeline.",
+      "alt": ["Sur GitHub Actions, `runs-on: ubuntu-latest` choisit lequel exécute le job."],
       "fact": "GitHub fournit des machines Ubuntu, Windows et macOS, et chacun peut aussi brancher les siennes."
     },
     {
       "answer": "VOLUME",
       "clue": "Stockage qui survit à l'arrêt d'un conteneur.",
+      "alt": ["Sans lui, les données d'une base dans un conteneur disparaissent à sa suppression."],
       "fact": "Sans lui, les données d'une base qui tourne en conteneur disparaissent quand on le supprime."
     },
     {
       "answer": "CACHE",
       "clue": "Garde des fichiers d'un build à l'autre pour aller plus vite.",
+      "alt": ["Garder `~/.m2` d'un run à l'autre pour ne pas tout retélécharger."],
       "fact": "Ce projet met en cache les navigateurs de Playwright et les bibliothèques Java entre deux exécutions de la CI."
     },
     {
       "answer": "VARIABLE",
       "clue": "Valeur de configuration passée à l'application ou à la pipeline (d'environnement).",
+      "alt": ["`DATABASE_URL` en est une : la config change sans toucher au code."],
       "fact": "La méthode « 12-factor app » recommande de mettre toute la configuration dans des variables d'environnement."
     },
     {
       "answer": "COMPOSE",
       "clue": "Docker ___ démarre plusieurs conteneurs ensemble à partir d'un seul fichier.",
+      "alt": ["Le fichier `docker-___.yml` décrit l'appli, sa base et leurs liens."],
       "fact": "Un seul fichier compose.yaml suffit à lancer l'application, sa base de données et son cache d'une commande : docker compose up."
     }
   ]

@@ -75,6 +75,49 @@ jobs:
             test-results/
           retention-days: 14
 
+  sweep:
+    # #200 Balayage QA : toutes les grilles et les parcours (Hotfix, git init, git help) sur 5 tailles d'écran,
+    # en 4 morceaux parallèles ; les captures d'écran sont gardées en artefact.
+    name: Balayage QA (${{ matrix.shard }}/4)
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx vite build
+      - name: Navigateurs Playwright (cache)
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Installer Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Dépendances système de Chromium
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - name: Balayage (toutes les grilles, 5 tailles d'écran)
+        run: npx playwright test --project='balayage-*' --shard=${{ matrix.shard }}/4
+      - name: Captures d'écran du balayage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: balayage-captures-${{ matrix.shard }}
+          path: |
+            balayage-captures/
+            test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
   site:
     name: Assembler le site (production + develop)
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')

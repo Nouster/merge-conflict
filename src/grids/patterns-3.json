@@ -68,6 +68,9 @@
       "col": 0,
       "answer": "MVC",
       "clue": "`@Controller` d'un côté, gabarit HTML de l'autre, entités au milieu : patron en trois parties.",
+      "alt": [
+        "Modèle, vue, contrôleur."
+      ],
       "fact": "Le MVC a été inventé par Trygve Reenskaug en 1979, pour Smalltalk."
     },
     {
@@ -77,6 +80,9 @@
       "col": 4,
       "answer": "VISITEUR",
       "clue": "`void accept(Operation op) { op.traiter(this); }` : le double dispatch.",
+      "alt": [
+        "Ajouter une opération à une hiérarchie de classes sans modifier ces classes."
+      ],
       "fact": "Ce patron permet d'ajouter des opérations à une hiérarchie de classes sans la modifier, grâce au « double dispatch »."
     },
     {
@@ -86,6 +92,9 @@
       "col": 0,
       "answer": "INJECTION",
       "clue": "`@Autowired` ou `new Service(depot)` : ___ de dépendances.",
+      "alt": [
+        "La classe reçoit ses dépendances au lieu de les créer : ___ de dépendances."
+      ],
       "fact": "Martin Fowler a popularisé le terme « Dependency Injection » dans un article de 2004."
     },
     {
@@ -95,6 +104,9 @@
       "col": 0,
       "answer": "REPOSITORY",
       "clue": "`Optional<Client> findById(long id); void save(Client c);` : une collection d'objets métier persistants.",
+      "alt": [
+        "Objet qui donne l'illusion d'une collection en mémoire des entités stockées en base."
+      ],
       "fact": "Spring Data génère automatiquement l'implémentation d'une interface qui hérite de JpaRepository."
     },
     {
@@ -104,6 +116,9 @@
       "col": 5,
       "answer": "ETAT",
       "clue": "`feu = feu.suivant();` : l'objet change de comportement avec son ___ interne.",
+      "alt": [
+        "Un distributeur se comporte différemment selon qu'il attend une pièce ou un choix."
+      ],
       "fact": "Une machine à café qui attend une pièce, puis une boisson, puis rend la monnaie se modélise bien avec ce patron."
     },
     {
@@ -113,6 +128,9 @@
       "col": 0,
       "answer": "MEDIATEUR",
       "clue": "`salon.envoyer(this, message);` : les participants ne se parlent qu'à travers lui.",
+      "alt": [
+        "Comme une tour de contrôle : les avions ne se parlent pas directement."
+      ],
       "fact": "Une tour de contrôle aérienne est l'exemple classique : les avions ne se parlent pas entre eux."
     },
     {
@@ -122,6 +140,9 @@
       "col": 6,
       "answer": "SOLID",
       "clue": "Cinq principes : le S est la responsabilité unique, le L porte le nom de Liskov.",
+      "alt": [
+        "Cinq lettres pour cinq principes de conception orientée objet."
+      ],
       "fact": "L'acronyme a été formé par Michael Feathers à partir des principes de Robert C. Martin, au début des années 2000."
     },
     {
@@ -131,6 +152,9 @@
       "col": 3,
       "answer": "MEMENTO",
       "clue": "`Sauvegarde s = editeur.sauvegarder(); … editeur.restaurer(s);`",
+      "alt": [
+        "Capturer l'état d'un objet pour le restaurer plus tard, sans exposer ses détails."
+      ],
       "fact": "Le mot latin memento signifie « souviens-toi ». Le patron capture un état sans exposer les détails internes."
     },
     {
@@ -140,6 +164,9 @@
       "col": 8,
       "answer": "INTERPRETE",
       "clue": "`expr.evaluer(contexte)` sur un arbre d'expressions.",
+      "alt": [
+        "Représenter une petite grammaire par des classes et évaluer ses phrases."
+      ],
       "fact": "Les expressions régulières et les petits langages de règles métier s'implémentent souvent avec ce patron."
     },
     {
@@ -149,6 +176,9 @@
       "col": 5,
       "answer": "CHAINE",
       "clue": "`gestionnaire.setSuivant(autre);` : ___ de responsabilité.",
+      "alt": [
+        "Chaque gestionnaire traite la demande ou la passe au suivant : ___ de responsabilité."
+      ],
       "fact": "Les filtres de servlet Java (FilterChain) appliquent ce patron à chaque requête HTTP."
     }
   ]

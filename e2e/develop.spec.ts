@@ -13,7 +13,7 @@ test("site develop : bandeau, titre et progression à part", async ({ page }) =>
   await open(page, g);
   await guessMystery(page, g.mystery.answer);
   for (const w of ordered(g)) await solveWord(page, g, w);
-  await expect(page.locator("dialog.end")).toContainText("Branch merged");
+  await expect(page.locator("dialog.end .ci-pill")).toHaveText(/\d\/3 checks/);
   const keys = await page.evaluate(() => Object.keys(localStorage));
   expect(keys).toContain("merge-conflict:develop:progress:v1");
   // Tout ce que le site de test enregistre est à part de la production
@@ -30,5 +30,15 @@ test("site develop : notions débloquées gardées à part de la production", as
   await open(page, g);
   await guessMystery(page, g.mystery.answer);
   const keys = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes("notions")));
-  expect(keys).toEqual(["merge-conflict:develop:notions:v1"]);
+  expect(keys).toContain("merge-conflict:develop:notions:v1");
+  for (const k of keys) expect(k).toMatch(/^merge-conflict:develop:/); // #169 notions lues et niveaux complets aussi
+});
+
+test("#116 develop a son propre manifeste : les deux apps s'installent côte à côte", async ({ page, request }) => {
+  await page.goto("./");
+  const href = await page.locator('link[rel="manifest"]').evaluate((e) => (e as HTMLLinkElement).href);
+  const m = await (await request.get(href)).json();
+  expect(m.name).toBe("Merge Conflict (develop)");
+  expect(m.short_name).toBe("MC develop");
+  await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute("content", "MC develop");
 });

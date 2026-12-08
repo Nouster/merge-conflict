@@ -1,20 +1,22 @@
 // Son du jeu, entièrement généré dans le navigateur (Web Audio) : aucun fichier audio.
 // - Ambiance « Lo-fi nocturne » dont le tempo et les instruments suivent le combo.
 // - Effets dans l'univers du dev : git push, cloche du terminal, disque dur, modem…
-// Coupé par défaut : le joueur active l'ambiance et/ou les effets, son choix est mémorisé.
+// #203 Activé par défaut ; le bouton 🔊 / 🔇 coupe tout sans toucher aux réglages Ambiance / Effets.
 import { IS_DEVELOP } from "./env";
 import { goldStep } from "./fx";
+import { migrateSound, SOUND_DEFAULTS, type SoundSettings } from "./soundcore";
+import { eighth, incidentBpm, incidentCutoff, incidentStep, plan } from "./incidentcore";
 
-export interface SoundSettings {
-  ambiance: boolean;
-  effets: boolean;
-  asked: boolean; // la question « Activer le son ? » a déjà été posée
-}
+export type { SoundSettings } from "./soundcore";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
-const DEFAULTS: SoundSettings = { ambiance: false, effets: false, asked: false };
+const MASTER = 0.5;
 
-export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks";
+export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks" | "promo"
+  // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
+  | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
+  // #203 son remis
+  | "toggle";
 
 /** Paliers de l'ambiance : tempo croissant avec le combo (×1 → ×3). */
 export const MUSIC_LEVELS = [72, 84, 98, 112, 128];
@@ -22,9 +24,16 @@ export const MUSIC_LEVELS = [72, 84, 98, 112, 128];
 class Sound {
   settings: SoundSettings = this.load();
   /** Journal des derniers sons demandés (utilisé par les tests de bout en bout). */
-  readonly log: { events: SoundEvent[]; music: { playing: boolean; level: number; crashes: number } } = {
+  readonly log: {
+    events: SoundEvent[];
+    music: { playing: boolean; level: number; crashes: number; mode: "lofi" | "incident" | null; bpm: number; cutoff: number };
+    muted: boolean;
+    unlocked: boolean;
+  } = {
     events: [],
-    music: { playing: false, level: 0, crashes: 0 },
+    music: { playing: false, level: 0, crashes: 0, mode: null, bpm: 0, cutoff: 0 },
+    muted: false,
+    unlocked: false,
   };
 
   private ctx: AudioContext | null = null;
@@ -48,15 +57,17 @@ class Sound {
       if (document.hidden) void this.ctx.suspend();
       else if (this.settings.ambiance || this.settings.effets) void this.ctx.resume();
     });
+    this.log.muted = this.settings.muted;
   }
 
   // ── Réglages
 
   private load(): SoundSettings {
     try {
-      return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<SoundSettings>) };
+      const raw = localStorage.getItem(KEY);
+      return raw === null ? { ...SOUND_DEFAULTS } : migrateSound(JSON.parse(raw));
     } catch {
-      return { ...DEFAULTS };
+      return { ...SOUND_DEFAULTS };
     }
   }
 
@@ -68,17 +79,40 @@ class Sound {
     } catch {
       /* navigation privée */
     }
-    if (this.settings.ambiance || this.settings.effets) this.audio();
+    if (this.log.unlocked && (this.settings.ambiance || this.settings.effets)) this.audio();
     if (before.ambiance && !this.settings.ambiance) this.stopMusic();
+    if (before.muted !== this.settings.muted) this.applyMute();
+    this.log.muted = this.settings.muted;
     this.listeners.forEach((fn) => fn());
   }
 
-  /** Premier geste du joueur : le navigateur autorise enfin le son. */
+  /** Bouton 🔊 / 🔇 : tout couper ou tout remettre, sans toucher à Ambiance / Effets. */
+  toggleMute() {
+    this.set({ muted: !this.settings.muted });
+    if (!this.settings.muted) this.sfx("toggle");
+  }
+
+  private applyMute() {
+    if (!this.ctx) return;
+    this.master.gain.setTargetAtTime(this.settings.muted ? 0 : MASTER, this.ctx.currentTime, 0.03);
+  }
+
+  /**
+   * Premier geste du joueur (n'importe où, intro comprise) : le navigateur autorise enfin le son.
+   * La musique, elle, ne part que sur une grille (startMusic).
+   */
   unlock() {
+    const first = !this.log.unlocked;
+    this.log.unlocked = true;
     if (!this.settings.ambiance && !this.settings.effets) return;
     this.audio();
-    if (this.settings.ambiance) this.startMusic();
+    if (first && this.wantMusic) this.startMusic();
+    // #204 Hotfix repris après un rechargement : la musique d'incident attendait ce geste
+    if (first && this.incBeat && !this.incTimer) this.startIncident(this.incRem, this.incBeat);
   }
+
+  /** Une grille est ouverte : la musique doit jouer dès que le son est autorisé. */
+  private wantMusic = false;
 
   onChange(fn: () => void) {
     this.listeners.add(fn);
@@ -98,11 +132,11 @@ class Sound {
         const c = (this.ctx = new AC());
         const comp = c.createDynamicsCompressor();
         this.master = c.createGain();
-        this.master.gain.value = 0.5;
+        this.master.gain.value = this.settings.muted ? 0 : MASTER;
         this.master.connect(comp);
         comp.connect(c.destination);
         this.musicBus = c.createGain();
-        this.musicBus.gain.value = 0.55;
+        this.musicBus.gain.value = 0.4; // la musique reste sous les effets
         this.musicTone = c.createBiquadFilter();
         this.musicTone.type = "lowpass";
         this.musicTone.frequency.value = 2200;
@@ -257,6 +291,62 @@ class Sound {
         for (let k = 0; k < n; k++) this.bell(this.mf(84 + [0, 2, 4, 7, 9, 12][k % 6]), t + 0.5 + k * st, 0.045, 0.4);
         break;
       }
+      case "promo": {
+        // #170 promotion : petite fanfare montante, puis une cloche
+        [67, 72, 76, 79].forEach((m, k) => this.note(b, this.mf(m), t + k * 0.09, 0.3, "triangle", 0.07, 4000));
+        this.bell(this.mf(84), t + 0.42, 0.1, 0.9);
+        this.bell(this.mf(91), t + 0.6, 0.05, 0.8);
+        break;
+      }
+      case "pager": // bip-bip-bip de pager, deux fois
+        [0, 0.16, 0.32, 0.7, 0.86, 1.02].forEach((d) => this.note(b, 1760, t + d, 0.1, "square", 0.05, 6000));
+        break;
+      case "tick": // compte à rebours
+        this.note(b, 880, t, 0.08, "square", 0.05, 5000);
+        break;
+      case "go": // git checkout -b hotfix
+        this.note(b, 1320, t, 0.12, "square", 0.06, 6000);
+        this.note(b, 1760, t + 0.1, 0.18, "square", 0.06, 6000);
+        break;
+      case "hit": // mot juste : +10 s
+        this.note(b, 660, t, 0.12, "triangle", 0.12);
+        this.note(b, 990, t + 0.07, 0.16, "triangle", 0.1);
+        break;
+      case "miss": // erreur : −5 s, bourdonnement grave
+        this.note(b, 130, t, 0.25, "sawtooth", 0.07, 1200);
+        break;
+      case "beat": // battement de cœur, sous 30 s
+        this.note(b, 62, t, 0.14, "sine", 0.35);
+        this.note(b, 55, t + 0.16, 0.12, "sine", 0.25);
+        break;
+      case "flash":
+        this.note(b, 1046, t, 0.1, "triangle", 0.09);
+        break;
+      case "toggle": // son remis : un petit « tic »
+        this.note(b, 1320, t, 0.06, "triangle", 0.05);
+        break;
+      case "win": // #204 après la coupure nette : un accord Cmaj9 qui se résout
+        [60, 64, 67, 71, 74].forEach((m, k) => this.note(b, this.mf(m), t + 0.4 + k * 0.06, 2.6, "triangle", 0.05, 3000, 0.15));
+        this.note(b, this.mf(84), t + 0.9, 1.2, "sine", 0.03, 6000, 0.01);
+        break;
+      case "lose": {
+        // #204 rollback : « power down », de 220 à 28 Hz, puis le déclic
+        const c2 = this.ctx!, o = c2.createOscillator(), f = c2.createBiquadFilter(), g = c2.createGain(), t0 = t + 0.4;
+        o.type = "sawtooth";
+        o.frequency.setValueAtTime(220, t0);
+        o.frequency.exponentialRampToValueAtTime(28, t0 + 1.4);
+        f.type = "lowpass";
+        f.frequency.setValueAtTime(3000, t0);
+        f.frequency.exponentialRampToValueAtTime(80, t0 + 1.4);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(0.1, t0 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.5);
+        o.connect(f).connect(g).connect(b);
+        o.start(t0);
+        o.stop(t0 + 1.6);
+        this.hit(b, t0 + 1.5, 0.04, 0.08, "highpass", 600);
+        break;
+      }
       case "end": {
         // terminal, bip de démarrage réussi, puis une note par étoile
         for (let k = 0; k < 14; k++) this.note(b, 900 + Math.random() * 60, t + k * 0.05, 0.03, "sine", 0.1);
@@ -271,7 +361,8 @@ class Sound {
   // ── Ambiance
 
   startMusic() {
-    if (!this.settings.ambiance || this.timer) return;
+    this.wantMusic = true;
+    if (!this.settings.ambiance || this.timer || !this.log.unlocked) return;
     const c = this.audio();
     if (!c) return;
     this.crackle = c.createBufferSource();
@@ -290,6 +381,13 @@ class Sound {
     this.next = c.currentTime + 0.08;
     this.timer = window.setInterval(() => this.schedule(), 40);
     this.log.music.playing = true;
+    this.log.music.mode = "lofi";
+  }
+
+  /** On quitte la grille : plus de musique, même au prochain geste. */
+  leaveMusic() {
+    this.wantMusic = false;
+    this.stopMusic();
   }
 
   stopMusic() {
@@ -302,6 +400,7 @@ class Sound {
     }
     this.crackle = null;
     this.log.music.playing = false;
+    this.log.music.mode = null;
   }
 
   /** Palier de combo : 0 (×1) à 4 (×3). Le tempo y glisse progressivement. */
@@ -327,6 +426,111 @@ class Sound {
     this.note(this.musicBus, 220, now, 0.5, "sawtooth", 0.08, 8000, 0.005, 55);
     this.bpm = MUSIC_LEVELS[0];
     this.next = now + 0.5;
+  }
+
+  // ── #204 Musique d'incident (Hotfix)
+
+  private incTimer = 0;
+  private incNext = 0;
+  private incStep = 0;
+  private incRem: () => number = () => 60;
+  private incBeat: ((beat: number, ms: number) => void) | null = null;
+  private beatTimers: number[] = [];
+
+  /** La musique d'incident joue (même coupée par le bouton 🔊 : les gyrophares restent sur le temps). */
+  get incidentPlaying() {
+    return this.incTimer !== 0;
+  }
+
+  /**
+   * Remplace le lo-fi pendant un Hotfix. `rem` donne le temps restant (lu à chaque croche) ;
+   * `onBeat` est appelé sur chaque temps, calé sur le son.
+   */
+  startIncident(rem: () => number, onBeat: (beat: number, ms: number) => void) {
+    this.stopIncident();
+    this.stopMusic();
+    this.wantMusic = false;
+    this.incRem = rem;
+    this.incBeat = onBeat;
+    if (!this.settings.ambiance || !this.log.unlocked) return;
+    const c = this.audio();
+    if (!c) return;
+    const now = c.currentTime;
+    this.musicTone.frequency.cancelScheduledValues(now);
+    this.musicTone.frequency.setValueAtTime(incidentCutoff(rem()), now);
+    this.musicBus.gain.cancelScheduledValues(now);
+    this.musicBus.gain.setValueAtTime(0.5, now);
+    this.incNext = now + 0.08;
+    this.incStep = 0;
+    this.incTimer = window.setInterval(() => this.scheduleIncident(), 25);
+    this.log.music.playing = true;
+    this.log.music.mode = "incident";
+  }
+
+  /** Coupure nette : plus rien sur le bus musique. */
+  stopIncident() {
+    window.clearInterval(this.incTimer);
+    this.incTimer = 0;
+    this.beatTimers.forEach((id) => window.clearTimeout(id));
+    this.beatTimers = [];
+    this.incBeat = null;
+    if (this.ctx && this.log.music.mode === "incident") {
+      const t = this.ctx.currentTime;
+      this.musicBus.gain.cancelScheduledValues(t);
+      this.musicBus.gain.setValueAtTime(0, t);
+      this.musicBus.gain.setValueAtTime(0.4, t + 0.35); // prêt pour le lo-fi suivant, après la fin des notes en cours
+      this.musicTone.frequency.setValueAtTime(2200, t);
+      this.log.music.playing = false;
+      this.log.music.mode = null;
+    }
+  }
+
+  private scheduleIncident() {
+    const c = this.ctx;
+    if (!c) return;
+    const rem = this.incRem();
+    this.musicTone.frequency.setTargetAtTime(incidentCutoff(rem), c.currentTime, 0.3);
+    // Le temps restant à l'instant t (le chrono avance d'une seconde par seconde)
+    const remAt = (t: number) => rem - (t - c.currentTime);
+    const p = plan(this.incNext, this.incStep, c.currentTime + 0.12, remAt);
+    for (const st of p.steps) {
+      this.incidentNotes(st.t, st.s, st.rem);
+      if (st.s % 2 === 0 && this.incBeat) {
+        const beatMs = 60000 / incidentBpm(st.rem);
+        const cb = this.incBeat, beat = st.s / 2;
+        const id = window.setTimeout(() => {
+          this.beatTimers = this.beatTimers.filter((x) => x !== id);
+          cb(beat, beatMs);
+        }, Math.max(0, (st.t - c.currentTime) * 1000));
+        this.beatTimers.push(id);
+      }
+    }
+    this.incNext = p.next;
+    this.incStep = p.step;
+    this.log.music.bpm = Math.round(incidentBpm(rem));
+    this.log.music.cutoff = incidentCutoff(rem);
+  }
+
+  private incidentNotes(t: number, s: number, rem: number) {
+    const b = this.musicBus, sd = eighth(rem);
+    const bass = [28, 28, 28, 31, 28, 28, 26, 28][s % 8];
+    for (const v of incidentStep(s, rem)) {
+      if (v === "bass") this.note(b, this.mf(bass), t, sd * 0.9, "sawtooth", rem <= 10 ? 0.07 : 0.1, 6000, 0.004);
+      if (v === "octave") this.note(b, this.mf(bass + 24), t, sd * 0.5, "square", 0.025, 6000);
+      if (v === "click") this.hit(b, t + Math.random() * sd * 0.5, 0.012, 0.09, "highpass", 3500);
+      if (v === "ping") {
+        this.note(b, 1320, t, 0.3, "sine", 0.03, 5000, 0.005);
+        this.note(b, 1320, t + 0.18, 0.25, "sine", 0.01, 5000);
+      }
+      if (v === "alarm") {
+        this.note(b, 880, t, 0.55, "triangle", 0.035, 1500, 0.12);
+        this.note(b, 660, t + 0.6, 0.55, "triangle", 0.035, 1500, 0.12);
+      }
+      if (v === "heart") {
+        this.note(b, 62, t, 0.14, "sine", 0.35);
+        this.note(b, 55, t + 0.16, 0.12, "sine", 0.25);
+      }
+    }
   }
 
   private schedule() {

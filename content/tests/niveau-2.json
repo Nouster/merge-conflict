@@ -11,57 +11,70 @@
   "words": [
     {
       "answer": "MOCK",
+      "confusion": {"with": "STUB", "hint": "Celle-ci vérifie comment on l'a appelée."},
       "clue": "Fausse dépendance qui vérifie comment on l'a appelée.",
+      "alt": ["`verify(depot).save(client);` : on vérifie qu'il a bien été appelé."],
       "fact": "Le terme vient de l'article « Endo-Testing: Unit Testing with Mock Objects » présenté à la conférence XP2000."
     },
     {
       "answer": "STUB",
+      "confusion": {"with": "MOCK", "hint": "Celle-ci répond, mais ne vérifie rien."},
       "clue": "Fausse dépendance qui renvoie des réponses toutes prêtes, sans rien vérifier.",
+      "alt": ["`when(depot.findById(1)).thenReturn(client);` sans rien vérifier après."],
       "fact": "Gerard Meszaros a classé les doublures en cinq familles : dummy, stub, spy, mock et fake."
     },
     {
       "answer": "SPY",
       "clue": "Doublure qui enveloppe un vrai objet pour observer ses appels.",
+      "alt": ["Avec Mockito, `___(new ArrayList<>())` : un vrai objet qu'on observe."],
       "fact": "Avec Mockito, un spy appelle les vraies méthodes, sauf celles qu'on a explicitement remplacées."
     },
     {
       "answer": "MOCKITO",
       "clue": "La bibliothèque de doublures la plus utilisée en Java.",
+      "alt": ["`when(…).thenReturn(…)` vient de cette bibliothèque."],
       "fact": "Son nom est un jeu de mots sur le mojito. Son logo montre d'ailleurs un verre de cocktail."
     },
     {
       "answer": "BOUCHON",
       "clue": "Nom français du stub.",
+      "alt": ["Fausse dépendance qui renvoie toujours la même réponse : nom français du stub."],
       "fact": "On parle aussi de simulacre pour le mock. Dans la pratique, les équipes françaises gardent souvent les mots anglais."
     },
     {
       "answer": "COUVERTURE",
       "clue": "Part du code exécutée par les tests, en pourcentage.",
+      "alt": ["80 % ne veut pas dire 80 % de bugs en moins, mais 80 % du code exécuté."],
       "fact": "Une couverture de 100 % ne prouve pas l'absence de bugs : un test sans assertion couvre du code sans rien vérifier."
     },
     {
       "answer": "FIXTURE",
       "clue": "État de départ préparé avant chaque test.",
+      "alt": ["Ce que prépare `@BeforeEach` avant chaque test."],
       "fact": "En JUnit 5, @BeforeEach prépare la fixture avant chaque test et @AfterEach la nettoie après."
     },
     {
       "answer": "PARAMETRE",
       "clue": "Un test ___ tourne plusieurs fois avec des données différentes.",
+      "alt": ["Un test ___ reçoit ses données d'un `@CsvSource` ou d'un `@ValueSource`."],
       "fact": "Avec @ParameterizedTest et @CsvSource, une seule méthode peut vérifier des dizaines de cas."
     },
     {
       "answer": "REGRESSION",
       "clue": "Ce qui marchait hier et ne marche plus aujourd'hui.",
+      "alt": ["Les tests automatiques la détectent quand un changement casse l'existant."],
       "fact": "Les tests de non-régression sont la raison principale d'automatiser : on les relance à chaque modification."
     },
     {
       "answer": "TDD",
       "clue": "On écrit le test avant le code.",
+      "alt": ["Rouge, vert, refactor : la boucle de ce développement piloté par les tests."],
       "fact": "Kent Beck dit avoir « redécouvert » le TDD : un vieux livre de programmation conseillait déjà d'écrire la sortie attendue avant le programme."
     },
     {
       "answer": "DOUBLURE",
       "clue": "Objet qui remplace une vraie dépendance pendant un test.",
+      "alt": ["Mock, stub, spy et fake en sont toutes."],
       "fact": "Le terme vient du cinéma : la doublure (stunt double) remplace l'acteur pour les scènes dangereuses."
     }
   ]

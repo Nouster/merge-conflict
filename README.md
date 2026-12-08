@@ -28,16 +28,18 @@ Le joueur tape librement : rien n'est vérifié à la frappe. Une erreur n'est c
 - Merge final : jamais révélé, le joueur le reconstitue avec les cases dorées. 300 + jusqu'à 700 de bonus selon la part de la grille encore vide. Mauvaise proposition : −100. La grille n'est terminée qu'une fois le merge final trouvé.
 - Jetons de debug ◆ : révéler une lettre (1), vérifier un mot sans compter d'erreur (1), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points.
 - Erreurs (mot validé faux) : niveau 1, combo remis à zéro ; niveau 2, −20 ; niveau 3, −30 par mot en conflit au merge.
-- Étoiles : ★ grille finie · ★ 2 erreurs au plus · ★ merge final trouvé avant la fin de la grille.
+- Checks (comme une CI) : ✓ grille finie · ✓ 2 erreurs au plus · ✓ merge final trouvé avant la fin de la grille.
 
-La progression (records, étoiles) reste dans le navigateur du joueur.
+La progression (records, checks) reste dans le navigateur du joueur.
 
 **Animations** (dans l'univers du dev, sans son) :
-- mot validé : chaque lettre est une étape d'une pipeline de CI qui passe au vert, badge `build | passing` ;
+- accueil : le git graph se dessine à la première ouverture de la visite (main, puis chaque branche) ; au retour d'une partie, le niveau qui vient de changer s'anime (checks un à un, record) et une branche terminée se merge dans main ;
+- mot validé : chaque lettre est une étape d'une pipeline de CI qui passe au vert, badge `build | passing` ; chaque case reçoit l'icône merge de GitHub, qui reste dans son coin ;
 - lettres fausses (niveau 1) : la pipeline s'arrête en rouge sur la première lettre fausse, badge `build | failing` ;
 - mot faux (niveau 2) et conflits du `git merge` (niveau 3) : marqueurs `<<<<<<<` / `>>>>>>>` autour du mot ;
-- merge final : une pull request passe de *Open* à *Merged*, le mot arrive comme un diff ;
-- fin de grille : un terminal tape le `git merge`, puis les étoiles apparaissent une à une.
+- merge final : un terminal affiche la sortie du `git push` sur la branche de la grille, puis la pull request passe de *Open* à *Merged* (« Merge pull request » se presse tout seul) et le mot arrive comme un diff ; une mauvaise proposition est refusée dans le même terminal (`! [rejected]`, en rouge) et la carte tremble ;
+- fin de partie (grille complète et merge final trouvé) : un bandeau `✓ Deployed to production` avec le bonus du merge final ; trouvé tôt, le déploiement attend la fin de la grille ;
+- écran de fin : un run de CI (`Build #N · titre`), les 3 conditions sont 3 jobs (`grille-finie`, `max-2-erreurs`, `merge-anticipe`) qui passent ou échouent l'un après l'autre, puis le score défile.
 
 Avec le réglage système « réduire les animations », seules les couleurs changent.
 
@@ -136,3 +138,7 @@ Release notes live in [`CHANGELOG.md`](CHANGELOG.md), **in English**, written fo
 - `npm run validate` checks the format; the game shows these releases on its Patch notes page, generated at build time.
 
 Project conventions (language, workflow) are in [`CLAUDE.md`](CLAUDE.md).
+
+## Licence
+
+Merge Conflict est un logiciel propriétaire : tous droits réservés (voir [`LICENSE`](LICENSE)). Le code, les grilles, les anecdotes et les fiches notions ne peuvent pas être copiés, modifiés ni republiés (site, store d'applications ou autre) sans accord écrit. Les composants tiers gardent leur propre licence : voir [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

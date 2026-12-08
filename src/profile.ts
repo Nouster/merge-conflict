@@ -2,11 +2,16 @@
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { sound } from "./audio";
+import { muteButton } from "./mute";
 import { getPrefs, setPrefs } from "./settings";
 import { GRIDS, THEMES } from "./config";
 import { fichesOf } from "./fiche";
 import { isNotionUnlocked, resetNotions } from "./notions";
 import { loadProgress, resetProgress } from "./storage";
+import { checksLabel } from "./checks";
+import { careerCard, rankPill, resetGrade } from "./grades";
+import { askNotificationPermission, resetHotfix } from "./hotfix";
+import { resetWordHistory } from "./wordhistory";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
 
@@ -112,9 +117,16 @@ export async function resizeAvatar(file: Blob): Promise<string> {
 }
 
 /** Pastille du header : avatar et pseudo, vers la page de profil. */
-export function profileChip() {
+export function profileChip(opts: { mute?: boolean } = {}): HTMLElement {
   const p = getProfile();
-  return h("a", { class: "me-chip", href: "#/profil", "aria-label": `Profil de ${p.name || DEFAULT_NAME}` }, avatar(28, p), h("span", { class: "me-name" }, p.name || DEFAULT_NAME));
+  // #170 le grade est une pastille à côté du lien (un bouton ne peut pas être dans un lien)
+  return h(
+    "span",
+    { class: "me-wrap" },
+    opts.mute ? muteButton() : null, // #203 sur l'accueil
+    h("a", { class: "me-chip", href: "#/profil", "aria-label": `Profil de ${p.name || DEFAULT_NAME}` }, avatar(28, p), h("span", { class: "me-name" }, p.name || DEFAULT_NAME)),
+    rankPill(),
+  );
 }
 
 /** Tant que le pseudo n'est pas choisi : le message de git quand l'auteur est inconnu. */
@@ -206,8 +218,8 @@ export function profilePage(): HTMLElement {
   return h(
     "main",
     { class: "home profile" },
-    h("p", { class: "pf-top" }, h("a", { class: "back", href: "#/" }, "← Accueil"), h("span", { class: "pf-file" }, "~/.gitconfig")),
-    h("div", { class: "pf-grid" }, h("div", { class: "pf-col" }, user, authorCard()), h("div", { class: "pf-col" }, statsCard(), settingsCard())),
+    h("p", { class: "pf-top" }, h("a", { class: "back", href: "#/" }, "← Accueil"), h("span", { class: "pf-file" }, "~/.gitconfig"), muteButton()),
+    h("div", { class: "pf-grid" }, h("div", { class: "pf-col" }, user, careerCard(), authorCard()), h("div", { class: "pf-col" }, statsCard(), settingsCard())),
   );
 }
 
@@ -223,6 +235,23 @@ function toggle(label: string, hint: string, get: () => boolean, set: (on: boole
   return h("div", { class: "pf-set" }, h("div", {}, label, h("small", {}, hint)), sw);
 }
 
+/**
+ * #173 Notifications d'incident : coupées par défaut. Les activer demande la permission du système ;
+ * refusée, l'interrupteur revient sur « non ».
+ */
+function notificationsRow() {
+  const row = toggle("Notifications d'incident", "Être prévenu quand la prod tombe", () => getPrefs().notifications, (on) => {
+    setPrefs({ notifications: on });
+    if (!on) return;
+    void askNotificationPermission().then((ok) => {
+      if (ok) return;
+      setPrefs({ notifications: false });
+      row.querySelector(".pf-switch")?.setAttribute("aria-checked", "false");
+    });
+  });
+  return row;
+}
+
 /** [core] : son, vibrations, animations réduites. */
 function settingsCard() {
   return h(
@@ -231,8 +260,10 @@ function settingsCard() {
     h("h2", { id: "pf-core", class: "pf-sec" }, "[core]"),
     toggle("Ambiance", "Musique lo-fi pendant la partie", () => sound.settings.ambiance, (on) => sound.set({ ambiance: on, asked: true })),
     toggle("Effets sonores", "Frappe, commits, merge…", () => sound.settings.effets, (on) => sound.set({ effets: on, asked: true })),
+    h("p", { class: "muted small pf-mute-note" }, "Le bouton 🔊 en haut coupe tout d'un coup, sans toucher à ces réglages. Sur iPhone, le bouton silencieux est respecté."),
     toggle("Vibrations", "Sur les téléphones qui les gèrent", () => getPrefs().vibrations, (on) => setPrefs({ vibrations: on })),
     toggle("Animations réduites", "Moins d'effets à l'écran", () => getPrefs().reducedMotion, (on) => setPrefs({ reducedMotion: on })),
+    notificationsRow(),
     resetRow(),
   );
 }
@@ -273,7 +304,7 @@ export function playerStats(): Stats {
   };
 }
 
-/** git shortlog --stats : chiffres clés et une case par niveau, plus verte avec les étoiles. */
+/** git shortlog --stats : chiffres clés et une case par niveau, plus verte avec les checks. */
 function statsCard() {
   const s = playerStats();
   const tile = (value: string, label: string, cls: string) => h("div", { class: `pf-tile ${cls}` }, h("strong", {}, value), h("span", {}, label));
@@ -285,7 +316,7 @@ function statsCard() {
       "div",
       { class: "pf-tiles" },
       tile(`${s.grids}/${s.gridsTotal}`, "grilles terminées", "t-grids"),
-      tile(`${s.stars}/${s.starsTotal}`, "étoiles", "t-stars"),
+      tile(`${s.stars}/${s.starsTotal}`, "checks", "t-stars"),
       tile(`${s.notions}/${s.notionsTotal}`, "notions débloquées", "t-notions"),
       tile(s.best.toLocaleString("fr-FR"), "meilleur score", "t-best"),
     ),
@@ -300,15 +331,15 @@ function statsCard() {
           ...b.levels.map((l) =>
             h("span", {
               class: `pf-sq s${l.stars}${l.done ? " done" : ""}`,
-              title: `Niveau ${l.level} · ${l.title} : ${l.done ? `${l.stars} étoile${l.stars > 1 ? "s" : ""}` : "pas encore joué"}`,
-              "aria-label": `${b.branch} niveau ${l.level} : ${l.done ? `${l.stars} étoile${l.stars > 1 ? "s" : ""}` : "pas encore joué"}`,
+              title: `Niveau ${l.level} · ${l.title} : ${l.done ? checksLabel(l.stars) : "pas encore joué"}`,
+              "aria-label": `${b.branch} niveau ${l.level} : ${l.done ? checksLabel(l.stars) : "pas encore joué"}`,
               role: "img",
             }),
           ),
         ),
       ),
     ),
-    h("p", { class: "muted small" }, "Une case par niveau, plus verte avec les étoiles, comme les contributions GitHub."),
+    h("p", { class: "muted small" }, "Une case par niveau, plus verte avec les checks, comme les contributions GitHub."),
   );
 }
 
@@ -332,9 +363,13 @@ function resetRow() {
     }
     resetProgress();
     resetNotions();
+    resetGrade();
+    resetHotfix();
+    resetWordHistory();
     armed = false;
     paint();
     document.querySelector(".pf-stats")?.replaceWith(statsCard());
+    document.querySelector(".pf-career")?.replaceWith(careerCard());
     out.textContent = "HEAD is now at 0000000 Initial commit · progression effacée.";
   });
   cancel.addEventListener("click", () => {
@@ -344,7 +379,7 @@ function resetRow() {
   return h(
     "div",
     { class: "pf-set pf-danger" },
-    h("div", {}, "Réinitialiser la progression", h("small", {}, "Records, étoiles et notions. Ton profil et tes réglages restent.")),
+    h("div", {}, "Réinitialiser la progression", h("small", {}, "Records, checks et notions. Ton profil et tes réglages restent.")),
     h("div", { class: "pf-reset-btns" }, cancel, btn),
     out,
   );

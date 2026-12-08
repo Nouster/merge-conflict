@@ -2,7 +2,7 @@
 mot: SINGLETON
 titre: Singleton
 niveau: 3
-voir_aussi: [STATIQUE, INJECTION, FABRIQUE, COUPLAGE]
+voir_aussi: [STATIQUE, FABRIQUE, COUPLAGE]
 docs:
   - titre: Wikipédia – Singleton (patron de conception)
     url: https://fr.wikipedia.org/wiki/Singleton_(patron_de_conception)

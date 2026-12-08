@@ -8,6 +8,12 @@ export interface Word {
   answer: string;
   clue: string;
   fact: string;
+  /** #173 Hotfix : branche d'origine du mot (les mots viennent de plusieurs branches). */
+  theme?: string;
+  /** #177 Définitions alternatives, montrées en Hotfix à la place de la définition d'origine. */
+  alt?: string[];
+  /** #206 Notion souvent confondue avec celle-ci, et la bulle hint: à montrer après une erreur. */
+  confusion?: { with: string; hint: string };
 }
 
 export interface Grid {
@@ -48,4 +54,6 @@ export interface Result {
   errors: number;
   tokensLeft: number;
   mysteryEarly: boolean;
+  /** Plus longue série de mots validés d'affilée (#131). */
+  bestStreak: number;
 }

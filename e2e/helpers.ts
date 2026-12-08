@@ -72,6 +72,7 @@ export async function score(page: Page) {
 
 export const stat = async (page: Page, name: "score" | "erreurs") => {
   const text = await page.locator(".stats").innerText();
-  const m = text.match(new RegExp(`${name}\\s+(-?\\d+)`));
+  // #203 sur téléphone, « erreurs » devient « ✗ »
+  const m = text.match(new RegExp(`${name === "erreurs" ? "(?:erreurs|✗)" : name}\\s+(-?\\d+)`));
   return m ? Number(m[1]) : NaN;
 };

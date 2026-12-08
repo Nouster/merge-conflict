@@ -57,7 +57,32 @@ export function resetProgress() {
   try {
     localStorage.removeItem(KEY);
     localStorage.removeItem(HEAD_KEY);
+    localStorage.setItem(SEEN_KEY, "{}");
   } catch {
     /* navigation privée */
   }
+}
+
+// #148 Ce que l'accueil a montré la dernière fois : le git graph anime les niveaux dont le résultat a changé depuis
+const SEEN_KEY = IS_DEVELOP ? "merge-conflict:develop:home-seen:v1" : "merge-conflict:home-seen:v1";
+
+/**
+ * Les niveaux dont le résultat a changé (premier passage, plus de checks ou nouveau record) depuis le dernier accueil,
+ * et la progression montrée ce jour-là. L'accueil courant devient la nouvelle référence.
+ */
+export function takeHomeChanges(progress: Progress): { just: string[]; before: Progress } {
+  let seen: Progress | null = null;
+  try {
+    const raw = localStorage.getItem(SEEN_KEY);
+    seen = raw ? (JSON.parse(raw) as Progress) : null;
+    localStorage.setItem(SEEN_KEY, JSON.stringify(progress));
+  } catch {
+    return { just: [], before: progress };
+  }
+  if (!seen) return { just: [], before: progress }; // premier accueil avec cette fonction : rien à rejouer
+  const just = Object.keys(progress).filter((id) => {
+    const now = progress[id], before = seen![id];
+    return !before || now.stars > before.stars || now.best > before.best;
+  });
+  return { just, before: seen };
 }

@@ -38,12 +38,13 @@ test("animations réduites : bandeau et PR tout de suite, sans mouvement", async
   await expect(page.locator(".cell.fx-wave")).toHaveCount(0);
 });
 
-test("merge final trouvé tôt : rien ne change (PR flottante, pas de bandeau)", async ({ page }) => {
+test("merge final trouvé tôt : la PR s'ouvre dans la carte, sans bandeau ni checks rejoués", async ({ page }) => {
   const g = loadGrid("poo", 1);
   await open(page, g);
   await guessMystery(page, g.mystery.answer);
-  await expect(page.locator(".fx-pr")).toBeVisible();
+  await expect(page.locator(".mystery .pr-head .fx-pill")).toHaveText("Merged");
+  await expect(page.locator(".fx-pr")).toHaveCount(0); // plus de carte flottante
   for (const w of ordered(g)) await solveWord(page, g, w);
   await expect(page.locator("dialog.end")).toBeVisible();
-  await expect(page.locator(".checks-banner, .pr-head")).toHaveCount(0);
+  await expect(page.locator(".checks-banner")).toHaveCount(0);
 });

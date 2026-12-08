@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { guessMystery, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
+import { cell, guessMystery, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
 
 // Sur téléphone : on joue uniquement avec le clavier à l'écran.
 test("niveau 2 jouable au clavier à l'écran, jusqu'à la fin", async ({ page }) => {
@@ -223,4 +223,135 @@ test("#99 téléphone : pastille de profil et page de profil sans débordement",
   await page.locator(".me-chip").tap();
   await expect(page.getByLabel("name =")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("#127 téléphone : la jauge du combo tient sous la définition, sans débordement", async ({ page }) => {
+  const g = loadGrid("poo", 2);
+  await open(page, g);
+  const gauge = page.locator(".typing .combo-gauge");
+  await expect(gauge).toBeVisible();
+  const box = (await gauge.boundingBox())!;
+  expect(box.x + box.width).toBeLessThanOrEqual((page.viewportSize()?.width ?? 0) + 1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("#149 pas de défilement horizontal sur les téléphones de 360 et 320 px", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  for (const width of [360, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ["#/", "#/profil", "#/notions", "#/patch-notes"]) {
+      await page.goto(`./${path}`);
+      await expect(page.locator("main")).toBeVisible();
+      // Comparé à la largeur demandée : quand la page déborde, le navigateur dézoome et innerWidth grandit avec elle.
+      const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(scrollWidth, `${path} à ${width} px`).toBeLessThanOrEqual(width);
+    }
+  }
+  await page.goto("./#/");
+  const msg = page.locator(".gitgraph a.level .gg-msg").first();
+  expect(await msg.evaluate((el) => getComputedStyle(el).textOverflow)).toBe("ellipsis");
+});
+
+test("#144 téléphone : l'icône merge tient dans le coin de la case", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  const w = ordered(g)[0];
+  await selectWord(page, g, w);
+  for (const ch of w.answer) await page.locator(".typing .key", { hasText: new RegExp(`^${ch}$`) }).tap();
+  await page.locator(".key.enter").tap();
+  await expect(page.locator(".cell .mi")).toHaveCount(w.answer.length);
+  await expect(page.locator(".cell .mi.born")).toHaveCount(0);
+  for (const i of [0, w.answer.length - 1]) {
+    const c = w.dir === "across" ? cell(page, w.row, w.col + i) : cell(page, w.row + i, w.col);
+    const cb = (await c.boundingBox())!;
+    const mb = (await c.locator(".mi").boundingBox())!;
+    expect(mb.width).toBeGreaterThanOrEqual(8); // lisible
+    expect(mb.x + mb.width).toBeLessThanOrEqual(cb.x + cb.width + 0.5); // dans la case
+    expect(mb.y).toBeGreaterThanOrEqual(cb.y - 0.5);
+  }
+});
+
+test("#141 téléphone : merge final trouvé tôt, le terminal et la PR mergée restent au-dessus du clavier", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  await guessMystery(page, g.mystery.answer);
+  const pr = page.locator(".mystery .pr-head");
+  await expect(pr.locator(".fx-pill")).toHaveText("Merged");
+  await expect(page.locator(".typing")).toBeVisible(); // la grille n'est pas finie : le clavier reste
+  await expect
+    .poll(async () => (await pr.boundingBox())!.y + (await pr.boundingBox())!.height <= (await page.locator(".typing").boundingBox())!.y + 1)
+    .toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
+test("#143 téléphone : le push refusé reste visible au-dessus du clavier", async ({ page }) => {
+  const g = loadGrid("git", 2);
+  await open(page, g);
+  await guessMystery(page, "ZZZZ");
+  const err = page.locator(".mystery .push-term .pt-line.ko").last();
+  await expect(err).toContainText("error: failed to push some refs");
+  await expect
+    .poll(async () => {
+      const t = (await page.locator(".mystery .push-term").boundingBox())!;
+      const k = await page.locator(".typing").boundingBox();
+      return t.y + t.height <= (k && (await page.locator(".typing").isVisible()) ? k.y : page.viewportSize()!.height) + 1;
+    })
+    .toBe(true);
+});
+
+test("#142 téléphone : le bandeau Deployed to production est visible avant l'écran de fin", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  await guessMystery(page, g.mystery.answer);
+  await expect(page.locator(".deploy-wait")).toBeVisible();
+  for (const w of ordered(g)) {
+    await selectWord(page, g, w);
+    for (const ch of w.answer) await page.locator(".typing .key", { hasText: new RegExp(`^${ch}$`) }).tap();
+    await page.locator(".key.enter").tap();
+  }
+  await expect(page.locator(".mystery .deploy")).toBeInViewport();
+  await expect(page.locator("dialog.end")).toBeVisible();
+});
+
+test("#146 téléphone : les checks du git graph tiennent sur la ligne", async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem("merge-conflict:intro-seen", "1");
+    localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ "poo-1": { best: 1240, stars: 2, plays: 1 } }));
+  });
+  await page.goto("./#/");
+  const checks = page.locator('.gitgraph a.level[href="#/poo/1"] .checks');
+  await expect(checks.locator(".mck.on")).toHaveCount(2);
+  const row = (await page.locator('.gitgraph a.level[href="#/poo/1"]').boundingBox())!;
+  const box = (await checks.boundingBox())!;
+  expect(box.x + box.width).toBeLessThanOrEqual(row.x + row.width);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
+test("#148 téléphone : le niveau qui vient de changer est amené à l'écran", async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem("merge-conflict:intro-seen", "1");
+    sessionStorage.setItem("merge-conflict:graph-drawn", "1");
+    if (!sessionStorage.getItem("seeded")) {
+      const before = { "poo-1": { best: 1240, stars: 3, plays: 1 }, "poo-2": { best: 980, stars: 2, plays: 1 } };
+      localStorage.setItem("merge-conflict:home-seen:v1", JSON.stringify(before));
+      localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ ...before, "poo-3": { best: 1120, stars: 2, plays: 1 } }));
+      sessionStorage.setItem("seeded", "1");
+    }
+  });
+  await page.goto("./#/");
+  await expect(page.locator(".gg-just")).toBeInViewport();
+  await expect(page.locator(".gg-toast")).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
+test("#169 téléphone : page Notions sur une colonne, onglets côte à côte, sans défilement horizontal", async ({ page }) => {
+  await page.goto("./#/notions");
+  const items = page.locator(".nb-list > li");
+  const a = (await items.nth(0).boundingBox())!, b = (await items.nth(1).boundingBox())!;
+  expect(b.y).toBeGreaterThan(a.y); // une seule colonne
+  const tabs = page.getByRole("tab");
+  const t0 = (await tabs.nth(0).boundingBox())!, t2 = (await tabs.nth(2).boundingBox())!;
+  expect(Math.abs(t0.y - t2.y)).toBeLessThan(2); // les trois onglets sur une ligne
+  expect((await page.locator(".nb-branch").boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
 });

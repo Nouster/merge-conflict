@@ -72,14 +72,18 @@ export class FxLayer {
           [box.right + 8, box.bottom - ht, box.right + 8 + w <= W],
         ];
     const [x, y] = (tries.find((t) => t[2]) ?? [midX, midY]) as [number, number];
-    el.style.left = `${Math.max(0, Math.min(W - w, x))}px`;
+    const left = Math.max(0, Math.min(W - w, x));
+    el.style.left = `${left}px`;
     el.style.top = `${Math.max(-ht, Math.min(H, y))}px`;
+    // Contre un bord : l'animation qui « rebondit » grandit vers l'intérieur, sans dépasser de l'écran
+    if (left + w >= W - 12) el.style.transformOrigin = "right center";
+    else if (left <= 12) el.style.transformOrigin = "left center";
     el.style.visibility = "";
   }
 
   /** Un nombre qui s'envole d'un point vers un élément (le score). */
-  float(text: string, color: string, from: { x: number; y: number }, to: Element, delay = 0) {
-    const el = h("div", { class: "fx-float" }, text);
+  float(text: string | (Node | string)[], color: string, from: { x: number; y: number }, to: Element, delay = 0) {
+    const el = h("div", { class: "fx-float" }, ...(typeof text === "string" ? [text] : text));
     el.style.color = color;
     el.style.left = `${from.x}px`;
     el.style.top = `${from.y}px`;

@@ -4,9 +4,10 @@
 // Lancé par la CI avant chaque build.
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { validateGrid } from "./lib/grid.mjs";
+import { densityErrors, validateGrid } from "./lib/grid.mjs";
 import { validateAllFiches } from "./lib/fiches.mjs";
 import { parseChangelog } from "./lib/changelog.mjs";
+import { confusionErrors } from "./lib/confusions.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const gridDir = join(root, "src", "grids");
@@ -18,6 +19,7 @@ if (!files.length) {
   process.exit(1);
 }
 
+const notDense = [];
 for (const f of files) {
   const grid = JSON.parse(readFileSync(join(gridDir, f), "utf8"));
   const errors = validateGrid(grid);
@@ -26,16 +28,39 @@ for (const f of files) {
   if (!existsSync(srcPath)) errors.push(`fichier de contenu introuvable : ${srcPath}`);
   else {
     const src = JSON.parse(readFileSync(srcPath, "utf8"));
-    const a = JSON.stringify(src.words.map((w) => [w.answer, w.clue, w.fact]).sort());
-    const b = JSON.stringify(grid.words.map((w) => [w.answer, w.clue, w.fact]).sort());
+    const a = JSON.stringify(src.words.map((w) => [w.answer, w.clue, w.fact, w.alt ?? null, w.confusion ?? null]).sort());
+    const b = JSON.stringify(grid.words.map((w) => [w.answer, w.clue, w.fact, w.alt ?? null, w.confusion ?? null]).sort());
     if (a !== b || src.mystery.answer !== grid.mystery.answer || src.title !== grid.title)
       errors.push("la grille ne correspond plus au contenu : lance « npm run grids » et commite le résultat");
   }
+
+  // #182 Densité : erreur pour une grille « dense », simple avertissement pour une grille pas encore densifiée
+  const density = densityErrors(grid);
+  if (grid.dense) errors.push(...density);
+  else if (density.length) notDense.push(grid.id);
+  const srcDense = existsSync(srcPath) && JSON.parse(readFileSync(srcPath, "utf8")).dense;
+  if (!!srcDense !== !!grid.dense) errors.push("la grille ne correspond plus au contenu (dense) : lance « npm run grids »");
 
   if (errors.length) {
     failed = true;
     console.error(`✗ ${f}\n  - ${errors.join("\n  - ")}`);
   } else console.log(`✓ ${f}`);
+}
+
+if (notDense.length) console.warn(`⚠ ${notDense.length} grille(s) pas encore densifiée(s) (14/16/18 mots, 13 colonnes, 45 % rempli) : ${notDense.join(", ")}`);
+
+// #206 Paires « Ne pas confondre »
+{
+  const mysteries = files.map((f) => JSON.parse(readFileSync(join(gridDir, f), "utf8")).mystery.answer);
+  const all = files.flatMap((f) => {
+    const g = JSON.parse(readFileSync(join(gridDir, f), "utf8"));
+    return g.words.map((w) => ({ ...w, theme: g.theme, level: g.level }));
+  });
+  const { pairs } = JSON.parse(readFileSync(join(root, "content", "confusions.json"), "utf8"));
+  const errs = confusionErrors(all, pairs, mysteries);
+  for (const e of errs) console.error(`✗ confusions : ${e}`);
+  if (errs.length) failed = true;
+  else console.log(`✓ ${pairs.length} paires « Ne pas confondre »`);
 }
 
 // Fiches notions. FICHES_STRICT=1 : un mot de grille sans fiche fait échouer la validation.

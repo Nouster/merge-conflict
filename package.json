@@ -1,6 +1,7 @@
 {
   "name": "merge-conflict",
   "private": true,
+  "license": "UNLICENSED",
   "version": "0.1.0",
   "description": "Mots croisés pour développeurs : résous les conflits, trouve le merge final.",
   "type": "module",
@@ -8,16 +9,20 @@
     "dev": "vite",
     "grids": "node scripts/generate.mjs",
     "validate": "node scripts/validate.mjs",
+    "check:changelog": "node scripts/check-changelog.mjs origin/develop",
     "typecheck": "tsc --noEmit",
     "build": "npm run validate && npm run test:unit && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --project=ordinateur --project=mobile --project=develop",
+    "test:sweep": "playwright test --project='balayage-*'",
     "test:unit": "node --test scripts/lib/*.test.mjs",
     "check:examples": "node scripts/check-examples.mjs",
-    "java-libs": "node scripts/java-libs.mjs"
+    "java-libs": "node scripts/java-libs.mjs",
+    "icons": "node scripts/icons.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
+    "@resvg/resvg-js": "^2.6.2",
     "typescript": "^5.6.0",
     "vite": "^6.0.0",
     "yaml": "^2.9.1"

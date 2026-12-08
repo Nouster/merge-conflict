@@ -12,51 +12,63 @@
     {
       "answer": "JOINTURE",
       "clue": "Opération qui combine les lignes de deux tables.",
+      "alt": ["`… JOIN commande ON commande.client_id = client.id`"],
       "fact": "INNER, LEFT, RIGHT, FULL : le type choisi décide du sort des lignes qui n'ont pas de correspondance."
     },
     {
       "answer": "INDEX",
+      "confusion": {"with": "CLE", "hint": "Ici, rien n'est garanti : c'est un raccourci pour chercher plus vite."},
       "clue": "Structure qui accélère les recherches, comme celui d'un livre.",
+      "alt": ["`CREATE ___ idx_nom ON client(nom);`"],
       "fact": "La plupart des bases utilisent des arbres B (B-tree) pour leurs index."
     },
     {
       "answer": "HAVING",
+      "confusion": {"with": "WHERE", "hint": "Ici, on filtre des groupes, après GROUP BY, souvent sur un COUNT ou une SUM."},
       "clue": "Clause qui filtre les groupes après GROUP BY.",
+      "alt": ["`GROUP BY ville ___ COUNT(*) > 10`"],
       "fact": "WHERE filtre les lignes avant le regroupement, l'autre filtre les groupes après."
     },
     {
       "answer": "VUE",
       "clue": "Requête enregistrée qu'on interroge comme une table.",
+      "alt": ["`CREATE VIEW` en crée une."],
       "fact": "Une vue ne stocke pas de données, sauf la vue matérialisée, qui garde le résultat."
     },
     {
       "answer": "UNION",
       "clue": "Mot-clé qui empile les résultats de deux requêtes.",
+      "alt": ["Empile deux SELECT aux mêmes colonnes et retire les doublons."],
       "fact": "Il supprime les doublons ; sa variante ALL les garde, et elle est plus rapide."
     },
     {
       "answer": "ETRANGERE",
       "clue": "Une clé ___ pointe vers la clé primaire d'une autre table.",
+      "alt": ["`REFERENCES client(id)` : clé ___."],
       "fact": "Elle garantit qu'une commande ne référence jamais un client qui n'existe pas."
     },
     {
       "answer": "NULL",
       "clue": "Marque une valeur absente ou inconnue.",
+      "alt": ["`WHERE email IS ___` : la valeur manque."],
       "fact": "x = NULL n'est jamais vrai : il faut écrire x IS NULL."
     },
     {
       "answer": "AGREGAT",
       "clue": "COUNT, SUM, AVG, MIN ou MAX : une fonction qui résume plusieurs lignes.",
+      "alt": ["`SUM(montant)` en est un."],
       "fact": "COUNT(*) compte toutes les lignes, COUNT(colonne) ignore les NULL."
     },
     {
       "answer": "TRI",
       "clue": "Ce que fait ORDER BY.",
+      "alt": ["`ORDER BY prix DESC` en fait un."],
       "fact": "Sans cette clause, l'ordre des résultats n'est pas garanti, même s'il semble stable."
     },
     {
       "answer": "SCHEMA",
       "clue": "Description de la structure : tables, colonnes, types, contraintes.",
+      "alt": ["Le plan de la base : ses tables, leurs colonnes et leurs contraintes."],
       "fact": "Des outils comme Flyway ou Liquibase versionnent les changements de structure, comme Git le fait pour le code."
     }
   ]

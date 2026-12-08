@@ -21,15 +21,15 @@ test.describe("#1 Merge final jamais révélé", () => {
     await expect(page.locator(".slots")).toContainText(g.mystery.answer.split("").join(""));
     const end = page.locator("dialog.end");
     await expect(end).toBeVisible();
-    await expect(end.locator(".stars")).toHaveText("★★☆"); // pas trouvé avant la fin
+    await expect(end.locator(".ci-pill")).toHaveText("2/3 checks"); // pas trouvé avant la fin
   });
 
-  test("trouvé tôt : bonus et 3e étoile", async ({ page }) => {
+  test("trouvé tôt : bonus et 3e check", async ({ page }) => {
     await open(page, g);
     await guessMystery(page, g.mystery.answer);
     expect(await score(page)).toBeGreaterThan(900);
     for (const w of ordered(g)) await solveWord(page, g, w);
-    await expect(page.locator("dialog.end .stars")).toHaveText("★★★");
+    await expect(page.locator("dialog.end .ci-pill")).toHaveText("3/3 checks");
   });
 });
 
