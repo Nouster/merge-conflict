@@ -1,6 +1,7 @@
 import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { trackFor } from "./musiccore";
+import { takeBonusTokens } from "./defis";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
 import { closeCompare, isCompareOpen, openCompare } from "./confusion";
@@ -179,6 +180,11 @@ export class Game {
     // Hotfix : chaque mot est vérifié à son commit (le niveau 3 n'attend pas un merge), jetons selon le grade
     this.rules = hotfix ? { ...rules, check: rules.check === "merge" ? "word" : rules.check, tokens: hotfix.tokens } : opts.tokens !== undefined ? { ...rules, tokens: opts.tokens } : rules;
     this.tokens = this.rules.tokens;
+    // #214 Les ◆ gagnées avec les fiches testées s'ajoutent aux jetons de la grille suivante (ni Hotfix, ni git init)
+    if (!hotfix && opts.tokens === undefined) {
+      this.bonusTokens = takeBonusTokens();
+      this.tokens += this.bonusTokens;
+    }
     this.root = h("div", { class: hotfix ? "game hotfix" : "game" });
     this.build();
   }
@@ -191,7 +197,11 @@ export class Game {
     sound.setLevel(0);
     if (!this.hotfix) sound.startMusic(trackFor(this.grid.theme)); // #221 la piste de la branche ; #204 le Hotfix a sa propre musique
     this.emit({ type: "start", level: this.grid.level });
+    if (this.bonusTokens) this.flashGauge(`fiches testées : +${this.bonusTokens} jeton${this.bonusTokens > 1 ? "s" : ""} ◆`, "tok");
   }
+
+  /** #214 Jetons ◆ gagnés avec les fiches testées, ajoutés à cette grille. */
+  private bonusTokens = 0;
 
   private emit(e: GameEvent) {
     try {
@@ -521,7 +531,7 @@ export class Game {
     this.toast = h("div", { class: "toast", role: "status", hidden: true, onclick: () => (this.toast.hidden = true) });
     const factTitle = h("p", { class: "fact-title" });
     const factText = h("p", { class: "fact-text" });
-    const factMore = h("button", { class: "fact-more", type: "button", hidden: true, onclick: () => openFiche(this.fact.theme, this.fact.mot) }, "Voir la fiche →");
+    const factMore = h("button", { class: "fact-more", type: "button", hidden: true, onclick: () => openFiche(this.fact.theme, this.fact.mot, this.hotfix ? {} : { defi: { from: "grid" } }) }, "Voir la fiche →");
     const factBox = h(
       "section",
       { class: "factcard empty", "aria-live": "polite" },
@@ -935,7 +945,7 @@ export class Game {
               "aria-label": `Ouvrir la fiche ${w.answer}`,
               onclick: (e: Event) => {
                 e.stopPropagation();
-                openFiche(w.theme, w.answer);
+                openFiche(w.theme, w.answer, this.hotfix ? {} : { defi: { from: "grid" } });
               },
             },
             `git show ${hash}`,

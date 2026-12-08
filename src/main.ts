@@ -5,7 +5,9 @@ import { COMMIT, IS_DEVELOP } from "./env";
 import { playIntro, shouldPlayIntro } from "./intro";
 import { sound } from "./audio";
 import { Game } from "./game";
-import { fichesOf } from "./fiche";
+import { ficheExists, fichesOf, openFiche } from "./fiche";
+import { loadDefis, releaseDefis } from "./defis";
+import { ctaText, gridSummary } from "./defiscore";
 import { gitGraph, nextLevel, takeGraphDraw } from "./graph";
 import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
@@ -255,12 +257,14 @@ function trackToast(track: string) {
 function end(grid: Grid, r: Result) {
   const { newBest } = saveResult(grid.id, r);
   sound.sfx("end", 0, r.stars);
+  releaseDefis(); // #214 les fiches ratées reviennent à cette fin de grille
   const next = gridFor(grid.theme, grid.level + 1);
   const run = ciRun(grid, r, { build: loadProgress()[grid.id]?.plays ?? 1, newBest });
   const after = h(
     "div",
     { class: "ci-after", hidden: true },
     run.summary,
+    defisCta(grid),
     h(
       "details",
       { class: "facts" },
@@ -290,6 +294,30 @@ function end(grid: Grid, r: Result) {
   run.play(() => {
     after.hidden = false;
   });
+}
+
+/** #214 Fin de grille : « ◆ N fiches à tester › » ouvre les fiches de la grille, une après l'autre. */
+function defisCta(grid: Grid): HTMLElement | null {
+  const keys = [...grid.words.map((w) => w.answer), grid.mystery.answer]
+    .filter((m, i, a) => a.indexOf(m) === i && ficheExists(grid.theme, m) && isNotionUnlocked(grid.theme, m))
+    .map((m) => `${grid.theme}/${m}`);
+  const box = h("div", { class: "defi-cta-box" });
+  const paint = () => {
+    if (!box.isConnected && box.dataset.on) return window.removeEventListener("merge-conflict:fiche-closed", paint);
+    box.dataset.on = "1";
+    const sum = gridSummary(loadDefis(), keys);
+    const txt = ctaText(sum);
+    if (!txt) return box.replaceChildren();
+    const open = (key: string) => openFiche(grid.theme, key.split("/")[1], { defi: { from: "fin", keys, open } });
+    box.replaceChildren(
+      sum.todo.length
+        ? h("button", { class: "btn defi-cta", type: "button", onclick: () => open(sum.todo[0]) }, `${txt} ›`)
+        : h("p", { class: "defi-cta done" }, txt),
+    );
+  };
+  paint();
+  window.addEventListener("merge-conflict:fiche-closed", paint);
+  return box;
 }
 
 /** Site de test : bandeau en haut de page et étiquette toujours visible. */

@@ -10,6 +10,7 @@ import { isNotionUnlocked, resetNotions } from "./notions";
 import { loadProgress, resetProgress } from "./storage";
 import { checksLabel } from "./checks";
 import { careerCard, rankPill, resetGrade } from "./grades";
+import { resetDefis } from "./defis";
 import { askNotificationPermission, resetHotfix } from "./hotfix";
 import { resetWordHistory } from "./wordhistory";
 
@@ -366,6 +367,7 @@ function resetRow() {
     resetGrade();
     resetHotfix();
     resetWordHistory();
+    resetDefis();
     armed = false;
     paint();
     document.querySelector(".pf-stats")?.replaceWith(statsCard());

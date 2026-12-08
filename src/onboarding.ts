@@ -111,6 +111,17 @@ export const HELP: HelpGroup[] = [
     items: [{ id: "checks", k: "checks", short: "Les 3 jobs de la CI", text: "grille-finie, max-2-erreurs et merge-anticipe (merge final trouvé avant d'avoir validé tous les mots), comme une CI." }],
   },
   {
+    name: "Vrai ou faux des fiches",
+    items: [
+      {
+        id: "defis",
+        k: "vrai ou faux",
+        short: "Une affirmation par fiche",
+        text: "Chaque fiche commence par une affirmation : vrai ou faux ? La réponse est dans la fiche. Réponds en bas de la fiche, quand tu veux, sans chrono. Bonne réponse : la fiche passe ✓ testée. Toutes les 5 fiches testées : +1 jeton ◆ pour ta prochaine grille. Mauvaise réponse : aucune pénalité, la fiche revient à ta prochaine fin de grille. Pas de vrai ou faux pendant un Hotfix.",
+      },
+    ],
+  },
+  {
     name: "Hotfix",
     items: [{ id: "hotfix", k: "hotfix", short: "Incidents de prod (Junior)", text: "Dès le grade Junior : deux incidents par jour, 6 mots contre la montre. Mot juste +10 s, erreur −5 s." }],
   },

@@ -1302,3 +1302,56 @@ html.reduce-motion .tip-bubble .tp-life { display: none; }
 @keyframes tracktoast { 0% { opacity: 0; transform: translate(-50%, -8px); } 9%, 88% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
 @media (prefers-reduced-motion: reduce) { .track-toast { animation: none !important; } }
 html.reduce-motion .track-toast { animation: none !important; }
+
+/* #214 Vrai ou faux dans la fiche : question sous le titre, réponse à la fin, sans chrono */
+.defi-top { border-top: 2px solid var(--line); margin: .2rem 0 .6rem; padding-top: .55rem; transition: border-color .3s; }
+.defi-top.ok { border-top-color: #3fb950; }
+.defi-top.ko { border-top-color: #f85149; }
+.defi-q { margin: 0; font-size: 1rem; line-height: 1.5; }
+.defi-q b { color: var(--gold); font-family: var(--mono); }
+.defi-mark { color: var(--gold); }
+.defi-hint { margin: .45rem 0 0; font: .85rem var(--mono); color: #c9d1d9; background: #161b22; border: 1px solid #30363d; border-left: 3px solid var(--gold); border-radius: 8px; padding: .45rem .7rem; }
+.defi-hint .h { color: var(--gold); font-weight: 700; }
+.defi-badge { display: inline-block; margin-left: .3rem; font: 700 .75rem var(--mono); color: #3fb950; border: 1px solid #3fb95088; border-radius: 999px; padding: 1px 8px; }
+.defi-badge[hidden] { display: none; }
+.defi-a { border-top: 1px solid var(--line); margin-top: 1.4rem; }
+.defi-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.defi-vf { min-height: 48px; min-width: 120px; font-weight: 700; }
+.defi-vf[aria-disabled="true"] { opacity: .55; cursor: default; }
+.defi-vf.picked { opacity: 1; }
+.defi-vf.good { border-color: #3fb950; color: #3fb950; }
+.defi-vf.bad { border-color: #f85149; color: #f85149; }
+.defi-res:empty { display: none; }
+.defi-res { margin: .7rem 0 .3rem; font: .92rem/1.5 var(--sans); }
+.defi-res b { font-family: var(--mono); }
+.defi-res.ok b { color: #3fb950; }
+.defi-res.ko b { color: #f85149; }
+.defi-see { display: block; margin-top: .35rem; background: none; border: 0; padding: 6px 0; min-height: 44px; color: var(--info, #58a6ff); font: .88rem var(--mono); cursor: pointer; text-align: left; }
+.defi-hl { background: rgba(240, 180, 41, .16); box-shadow: inset 3px 0 0 var(--gold); border-radius: 4px; padding: 2px 6px; transition: background .4s; }
+.defi-gauge { margin: .4rem 0; font: .88rem var(--mono); color: #3fb950; }
+.defi-dots { letter-spacing: 2px; color: #3fb950; }
+.defi-dots .new { animation: defidot .6s ease-out both; display: inline-block; }
+@keyframes defidot { from { transform: scale(1.8); opacity: .3; } }
+.defi-later { margin: .4rem 0; color: var(--muted); font-size: .88rem; }
+.defi-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: .7rem; }
+.defi-nav .btn { min-height: 44px; }
+.defi-sum { margin: 0; flex-basis: 100%; font: .9rem var(--mono); color: var(--muted); }
+.defi-bank { position: sticky; top: 0; float: right; margin: 16px 6px 0 0; font: 700 .95rem var(--mono); color: var(--gold); z-index: 2; }
+.defi-bank[hidden] { display: none; }
+.defi-bank.bump { animation: defibump .6s cubic-bezier(.3, 1.8, .5, 1) both; }
+@keyframes defibump { 40% { transform: scale(1.5); } }
+.defi-fly { position: fixed; z-index: 60; font: 700 1.4rem var(--mono); color: var(--gold); pointer-events: none; transform: translate(-50%, -50%); animation: defifly 1s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes defifly { to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.7); } }
+.defi-toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + .75rem); transform: translateX(-50%); z-index: 60; margin: 0; width: max-content; max-width: calc(100vw - 2rem); font: .85rem var(--mono); color: #c9d1d9; background: #0d1117; border: 1px solid #30363d; border-left: 3px solid var(--gold); border-radius: 8px; padding: .5rem .8rem; pointer-events: none; animation: tracktoast 2.6s ease-out both; }
+.defi-cta-box:empty { display: none; }
+.defi-cta-box { margin: .8rem 0; }
+.defi-cta { min-height: 48px; border-color: var(--gold); color: var(--gold); font-weight: 700; }
+.defi-cta.done { margin: 0; color: var(--muted); font: .9rem var(--mono); }
+.nb-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.nb-filter .fc { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); font: 600 .85rem var(--mono); cursor: pointer; }
+.nb-filter .fc.on { color: var(--gold); border-color: var(--gold); background: rgba(240, 180, 41, .08); }
+.nb-st { position: absolute; top: 3px; right: 6px; font: 700 .72rem var(--mono); color: var(--muted); line-height: 1; }
+.nb-st.tested { color: #3fb950; }
+.nb-st.todo { color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .defi-fly { display: none; } }
+html.reduce-motion .defi-fly { display: none; }
