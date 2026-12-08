@@ -1,5 +1,5 @@
 import "./style.css";
-import { GRIDS, LEVELS, THEMES, gridFor } from "./config";
+import { LEVELS, THEMES, gridFor } from "./config";
 import { h } from "./dom";
 import { COMMIT, IS_DEVELOP } from "./env";
 import { playIntro, shouldPlayIntro } from "./intro";
@@ -216,7 +216,6 @@ function home() {
   app.replaceChildren(
     homeBar(helpButton(), muteButton()), // #239 barre façon app : logo, git help, son, profil
     h("main", { class: "home" }, hero, nextGradeBlock(), themes),
-    h("footer", { class: "foot muted" }, `${GRIDS.length} grilles`),
   );
   // #174 Juste après git init : la dernière bulle désigne le commit initial sur main
   if (takeInitHomeTip()) {
