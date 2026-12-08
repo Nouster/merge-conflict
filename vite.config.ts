@@ -30,8 +30,10 @@ function fiches(): Plugin {
     load(s) {
       if (s !== "\0" + id) return null;
       const out: Record<string, Record<string, unknown>> = {};
-      // Fiches des seules branches ouvertes : rien d'une branche à venir n'arrive dans le navigateur
-      const open = new Set((JSON.parse(readFileSync(join(__dirname, "src", "branches.json"), "utf8")) as { id: string; available: boolean }[]).filter((t) => t.available).map((t) => t.id));
+      // Fiches des seules branches ouvertes : rien d'une branche à venir n'arrive dans le navigateur.
+      // Le site de test (/develop/) ouvre aussi les branches en préparation (« preview »).
+      const develop = process.env.VITE_APP_ENV === "develop";
+      const open = new Set((JSON.parse(readFileSync(join(__dirname, "src", "branches.json"), "utf8")) as { id: string; available: boolean; preview?: boolean }[]).filter((t) => t.available || (develop && t.preview)).map((t) => t.id));
       this.addWatchFile(join(__dirname, "src", "branches.json"));
       for (const theme of readdirSync(base).filter((t) => open.has(t))) {
         out[theme] = {};

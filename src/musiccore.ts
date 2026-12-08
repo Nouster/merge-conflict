@@ -1,7 +1,7 @@
 // #221 Musique par branche : une piste électro par branche, qui monte avec le combo (testé par node --test).
 
 /** Les pistes : l'accueil (git graph) et une par branche. */
-export const TRACKS = ["home", "git", "sql", "poo", "patterns", "tests", "devops"] as const;
+export const TRACKS = ["home", "git", "sql", "poo", "patterns", "tests", "devops", "web", "securite", "iac"] as const;
 export type TrackId = (typeof TRACKS)[number];
 
 /** Tempo (bpm) de chaque piste pour les 5 paliers de combo. L'accueil n'a pas de paliers. */
@@ -13,6 +13,9 @@ export const TEMPO: Record<TrackId, readonly number[]> = {
   patterns: [76, 84, 94, 104, 116],
   tests: [88, 98, 110, 120, 132],
   devops: [84, 92, 100, 110, 122],
+  web: [86, 96, 106, 116, 124],
+  securite: [84, 94, 104, 114, 124],
+  iac: [80, 90, 100, 110, 122],
 };
 
 /** Nombre de paliers de combo (×1 → ×3). */
