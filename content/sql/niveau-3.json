@@ -2,11 +2,12 @@
   "theme": "sql",
   "level": 3,
   "title": "Fiabilité et sécurité",
-  "seed": 33,
+  "seed": 12,
+  "dense": true,
   "mystery": {
-    "answer": "INTEGRITE",
-    "clue": "Les données restent justes et cohérentes, quoi qu'il arrive.",
-    "fact": "Contraintes, clés étrangères et transactions servent toutes ce même objectif."
+    "answer": "NORMALISATION",
+    "clue": "1NF, 2NF, 3NF : découper les tables pour qu'une information ne soit stockée qu'une fois.",
+    "fact": "On « dénormalise » parfois volontairement pour accélérer les lectures, en acceptant des doublons."
   },
   "words": [
     {
@@ -22,12 +23,6 @@
       "fact": "Le sigle a été proposé en 1983 par Theo Härder et Andreas Reuter."
     },
     {
-      "answer": "NORMALISATION",
-      "clue": "1NF, 2NF, 3NF : supprimer les redondances.",
-      "alt": ["Découper les tables pour qu'une information ne soit stockée qu'une fois."],
-      "fact": "On « dénormalise » parfois volontairement pour accélérer les lectures, en acceptant des doublons."
-    },
-    {
       "answer": "TRIGGER",
       "clue": "`CREATE ___ maj_stock AFTER INSERT ON commande …`",
       "alt": ["Code lancé automatiquement par la base après un INSERT, un UPDATE ou un DELETE."],
@@ -41,7 +36,7 @@
     },
     {
       "answer": "JDBC",
-      "clue": "`DriverManager.getConnection(url, utilisateur, motDePasse)` : l'API Java d'accès aux bases.",
+      "clue": "`DriverManager.getConnection(url, user, mdp)` : l'API Java d'accès aux bases.",
       "alt": ["L'API standard qui relie un programme Java à une base SQL."],
       "fact": "L'API existe depuis Java 1.1, en 1997. Chaque base fournit son pilote."
     },
@@ -68,6 +63,60 @@
       "clue": "`ResultSet rs = st.executeQuery(…); while (rs.next())` : on avance ligne par ligne.",
       "alt": ["Pointeur qui parcourt le résultat d'une requête ligne par ligne."],
       "fact": "Côté base, un curseur parcourt un résultat ligne par ligne au lieu de tout charger en mémoire."
+    },
+    {
+      "answer": "INTEGRITE",
+      "clue": "`ON DELETE RESTRICT` refuse d'effacer un client qui a des commandes : ___ référentielle.",
+      "alt": ["Les données restent justes et cohérentes, quoi qu'il arrive."],
+      "fact": "Contraintes, clés étrangères et transactions servent toutes ce même objectif."
+    },
+    {
+      "answer": "EXPLAIN",
+      "clue": "`___ SELECT * FROM commande WHERE client_id = 7;` : le plan d'exécution.",
+      "alt": ["Elle montre si la base lit toute la table ou passe par un index."],
+      "fact": "Avec ANALYZE en plus, PostgreSQL exécute vraiment la requête et affiche les temps réels."
+    },
+    {
+      "answer": "DEADLOCK",
+      "clue": "Deux transactions s'attendent l'une l'autre : `ERROR: ___ detected`.",
+      "alt": ["A verrouille la ligne 1 puis veut la 2, B fait l'inverse : interblocage."],
+      "fact": "La base en annule une pour débloquer l'autre ; verrouiller toujours les lignes dans le même ordre l'évite."
+    },
+    {
+      "answer": "SAVEPOINT",
+      "clue": "`___ avant_remise;` : un point où revenir sans tout annuler.",
+      "alt": ["Un point de retour au milieu d'une transaction."],
+      "fact": "Il permet de rattraper une erreur sans perdre tout le travail déjà fait dans la transaction."
+    },
+    {
+      "answer": "CASCADE",
+      "clue": "`REFERENCES client(id) ON DELETE ___` : effacer un client efface ses commandes.",
+      "alt": ["Option d'une clé étrangère qui propage la suppression aux lignes liées."],
+      "fact": "Pratique mais dangereux : un seul DELETE peut effacer des milliers de lignes dans d'autres tables."
+    },
+    {
+      "answer": "WITH",
+      "clue": "`___ ventes AS (SELECT …) SELECT * FROM ventes;` : une sous-requête nommée.",
+      "alt": ["Common Table Expression : la requête temporaire nommée en tête."],
+      "fact": "Avec RECURSIVE, elle parcourt un arbre, comme une hiérarchie d'employés, en une seule requête."
+    },
+    {
+      "answer": "OVER",
+      "clue": "`ROW_NUMBER() ___ (PARTITION BY client ORDER BY date)` : fonction de fenêtre.",
+      "alt": ["Le mot qui transforme un agrégat en fonction de fenêtre, sans regrouper les lignes."],
+      "fact": "Contrairement à GROUP BY, une fonction de fenêtre garde chaque ligne : on obtient par exemple un cumul ligne par ligne."
+    },
+    {
+      "answer": "COALESCE",
+      "clue": "`___(telephone, email, 'inconnu')` : la première valeur non NULL.",
+      "alt": ["Remplacer un NULL par une valeur par défaut, en une fonction."],
+      "fact": "Elle accepte autant d'arguments qu'on veut, là où IFNULL de MySQL n'en prend que deux."
+    },
+    {
+      "answer": "MIGRATION",
+      "clue": "`V2__ajout_email.sql` appliqué par Flyway : une ___ de schéma.",
+      "alt": ["Script versionné qui fait évoluer le schéma de la base, appliqué une seule fois."],
+      "fact": "On ne modifie jamais une migration déjà passée en production : on en écrit une nouvelle."
     }
   ]
 }
