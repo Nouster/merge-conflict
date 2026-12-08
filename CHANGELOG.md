@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: New notion card for Git itself: what a version control system is, and why Git is not GitHub
 - fix: The UPSTREAM and REMOTE notion cards now agree: upstream is both the branch you track and, in a fork, the name of the original repository
 - fix: On phones, the music now starts on your first tap every time, including after a call or after coming back to the app
 - fix: The home music now starts as soon as the intro ends: the intro waits for you to tap "Jouer →" (or skip it), since browsers only allow sound after a first tap
