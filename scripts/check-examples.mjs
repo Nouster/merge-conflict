@@ -5,6 +5,8 @@
 //   bash       → syntaxe (bash -n)
 //   yaml       → lu par un analyseur YAML
 //   dockerfile → chaque instruction est connue
+//   http       → messages HTTP : ligne de requête ou de statut, en-têtes « Nom: valeur », corps JSON lu
+//   json       → lu par JSON.parse
 // Usage : npm run check:examples   (REQUIRE_JAVA_LIBS=1 : échoue si les bibliothèques Java de test manquent)
 import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -21,6 +23,32 @@ const libs = JARS.map((j) => join(root, LIB_DIR, j.file));
 const haveLibs = libs.every((f) => existsSync(f));
 const needsLibs = (code) => /\borg\.(junit|mockito|assertj)\b/.test(code);
 const DOCKER = /^(FROM|RUN|CMD|ENTRYPOINT|COPY|ADD|WORKDIR|ENV|ARG|EXPOSE|USER|VOLUME|LABEL|HEALTHCHECK|SHELL|STOPSIGNAL|ONBUILD)\b/;
+
+// #186 Messages HTTP : un bloc peut enchaîner plusieurs messages (une requête puis sa réponse), séparés par une ligne vide
+const HTTP_REQUEST = /^(GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS) \S+ HTTP\/(1\.1|2|3)$/;
+const HTTP_STATUS = /^HTTP\/(1\.1|2|3) [1-5]\d\d( \S.*)?$/;
+const HTTP_HEADER = /^[A-Za-z][A-Za-z0-9-]*: \S.*$/;
+function checkHttp(code) {
+  const lines = code.split("\n");
+  const starts = lines.flatMap((l, i) => ((HTTP_REQUEST.test(l) || HTTP_STATUS.test(l)) && (i === 0 || lines[i - 1] === "") ? [i] : []));
+  if (starts[0] !== 0) throw new Error(`première ligne : requête (« GET /chemin HTTP/1.1 ») ou statut (« HTTP/1.1 200 OK ») attendu : ${lines[0]}`);
+  for (const [k, start] of starts.entries()) {
+    const msg = lines.slice(start, starts[k + 1] ?? lines.length);
+    while (msg.length && msg.at(-1) === "") msg.pop();
+    const blank = msg.indexOf("");
+    const headers = msg.slice(1, blank < 0 ? msg.length : blank);
+    for (const h of headers) if (!HTTP_HEADER.test(h)) throw new Error(`en-tête mal formé : ${h}`);
+    const body = blank < 0 ? "" : msg.slice(blank + 1).join("\n");
+    const type = headers.find((h) => /^content-type:/i.test(h)) ?? "";
+    if (body && /json/i.test(type)) {
+      try {
+        JSON.parse(body);
+      } catch (e) {
+        throw new Error(`corps JSON illisible après « ${msg[0]} » : ${e.message}`);
+      }
+    }
+  }
+}
 
 let sqlite;
 async function runSql(code) {
@@ -68,7 +96,9 @@ for (const theme of readdirSync(base)) {
             if (!cont && l && !l.startsWith("#") && !DOCKER.test(l)) throw new Error(`instruction inconnue : ${l}`);
             cont = l.endsWith("\\");
           }
-        } else throw new Error(`langage non vérifiable : ${lang}`);
+        } else if (lang === "http") checkHttp(code);
+        else if (lang === "json") JSON.parse(code);
+        else throw new Error(`langage non vérifiable : ${lang}`);
         count[lang] = (count[lang] ?? 0) + 1;
       } catch (e) {
         failed++;

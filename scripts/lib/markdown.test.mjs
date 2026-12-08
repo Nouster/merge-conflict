@@ -31,7 +31,7 @@ test("annotations et types", () => {
   assert.match(h, /<span class="tk-k">null<\/span>/);
 });
 
-import { highlightSql, highlightBash, highlightYaml, highlightDockerfile } from "./markdown.mjs";
+import { highlightSql, highlightBash, highlightYaml, highlightDockerfile, highlightHttp, highlightJson } from "./markdown.mjs";
 test("#30 coloration SQL (mots-clés insensibles à la casse, chaînes échappées)", () => {
   const h = highlightSql("SELECT nom FROM eleve WHERE nom = '<b>'; -- fin");
   assert.match(h, /<span class="tk-k">SELECT<\/span>/);
@@ -42,6 +42,16 @@ test("#30 coloration shell, YAML et Dockerfile", () => {
   assert.match(highlightBash('git commit -m "msg" # ok'), /<span class="tk-k">git<\/span>.*<span class="tk-a">-m<\/span>.*<span class="tk-s">&quot;msg&quot;<\/span>.*<span class="tk-c"># ok<\/span>/);
   assert.match(highlightYaml("jobs:\n  build:\n    runs-on: ubuntu-latest"), /<span class="tk-k">  build<\/span>/);
   assert.match(highlightDockerfile("FROM eclipse-temurin:21\nRUN echo ok"), /<span class="tk-k">FROM<\/span>.*<span class="tk-k">RUN<\/span>/s);
+});
+test("#186 coloration HTTP et JSON", () => {
+  const h = highlightHttp('POST /api/commandes HTTP/1.1\nContent-Type: application/json\n\n{"id": 42}');
+  assert.match(h, /<span class="tk-k">POST<\/span>.*<span class="tk-k">HTTP\/1.1<\/span>/);
+  assert.match(h, /<span class="tk-a">Content-Type<\/span>/);
+  assert.match(h, /<span class="tk-s">&quot;id&quot;<\/span>: <span class="tk-n">42<\/span>/);
+  assert.match(highlightHttp("HTTP/1.1 404 Not Found"), /<span class="tk-n">404<\/span>/);
+  const j = highlightJson('{"nom": "Ada", "actif": true, "age": 36}');
+  assert.match(j, /<span class="tk-a">&quot;nom&quot;<\/span>: <span class="tk-s">&quot;Ada&quot;<\/span>/);
+  assert.match(j, /<span class="tk-k">true<\/span>.*<span class="tk-n">36<\/span>/);
 });
 test("#30 un bloc sql est coloré dans le rendu", () => {
   assert.match(renderMarkdown("```sql\nSELECT 1;\n```"), /<pre class="code" data-lang="sql"><code><span class="tk-k">SELECT<\/span>/);

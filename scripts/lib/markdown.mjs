@@ -1,6 +1,6 @@
 // Mini rendu Markdown des fiches, fait au moment du build (aucun Markdown ni HTML brut n'arrive au navigateur).
 // Gère seulement ce que les fiches utilisent : paragraphes, listes à puces, **gras**, *italique*,
-// `code`, blocs ```java (avec coloration simple). Tout le texte est échappé.
+// `code`, blocs ```java, sql, bash, yaml, dockerfile, http, json (avec coloration simple). Tout le texte est échappé.
 
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -76,7 +76,14 @@ const DOCKER = new Set("FROM RUN CMD ENTRYPOINT COPY ADD WORKDIR ENV ARG EXPOSE 
 export const highlightDockerfile = (code) =>
   highlightWith(code, /(#[^\n]*)|("(?:[^"\\]|\\.)*")|\b([A-Z]+)\b|\b(\d+)\b|(\$\{?[A-Za-z_][A-Za-z0-9_]*\}?)/g, (w) => DOCKER.has(w));
 
-const HIGHLIGHT = { java: (c) => highlightJava(c), sql: highlightSql, bash: highlightBash, yaml: highlightYaml, dockerfile: highlightDockerfile };
+// #186 HTTP : méthode et version en mot-clé, noms d'en-têtes en variable, codes de statut en nombre, corps JSON
+export const highlightHttp = (code) =>
+  highlightWith(code, /(\u0000)|("(?:[^"\\]|\\.)*")|\b(GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS|HTTP\/(?:1\.1|2|3))(?![\w/])|\b(\d+(?:\.\d+)?)\b|^([A-Za-z][A-Za-z0-9-]*)(?=:)/gm);
+
+export const highlightJson = (code) =>
+  highlightWith(code, /(\u0000)|("(?:[^"\\]|\\.)*")(?!\s*:)|\b(true|false|null)\b|(-?\b\d+(?:\.\d+)?)\b|("(?:[^"\\]|\\.)*")(?=\s*:)/g);
+
+const HIGHLIGHT = { java: (c) => highlightJava(c), sql: highlightSql, bash: highlightBash, yaml: highlightYaml, dockerfile: highlightDockerfile, http: highlightHttp, json: highlightJson };
 
 /** Rend le contenu d'une section en HTML. */
 export function renderMarkdown(md) {
