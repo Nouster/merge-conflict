@@ -76,7 +76,7 @@
       "row": 1,
       "col": 6,
       "answer": "DEMETER",
-      "clue": "`client.getAdresse().getVille().getNom()` : cette chaîne viole la loi de ___.",
+      "clue": "`client.getAdresse().getVille()` : cette chaîne viole la loi de ___.",
       "alt": [
         "Sa loi : ne parle qu'à tes amis immédiats."
       ],

@@ -220,7 +220,7 @@
       "row": 6,
       "col": 8,
       "answer": "ARCHUNIT",
-      "clue": "`classes().that().resideInAPackage(\"..domaine..\")…` : l'architecture testée en JUnit.",
+      "clue": "`noClasses().should()…` : une règle d'architecture testée en JUnit.",
       "alt": [
         "Bibliothèque Java qui fait échouer un test si une couche dépend de la mauvaise."
       ],
