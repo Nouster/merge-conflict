@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Denser grids on every branch: OOP, SQL, Testing, Design Patterns and DevOps now have 14, 16 and 18 words per level, like Git, with 87 new notions and their cards (records and sealed classes, LEFT JOIN, window functions with OVER, deadlocks, Mockito captors, property-based tests, Playwright, CQRS, hexagonal architecture, Helm, SLOs, post-mortems…); a few final merges change (COMPOSITION in OOP level 3, NORMALISATION in SQL level 3, ORCHESTRATION in DevOps level 2, SCALABILITE in DevOps level 3), and OBSERVATEUR now lives only in Design Patterns. Notions and grades you earned stay earned
+
 ## v1.4.0 · Career & Hotfix
 
 - feat: Denser Git grids: 14, 16 and 18 words per level instead of 10, with 18 new notions and their cards (INIT, .gitignore, SWITCH, UPSTREAM, RESTORE, trunk-based vs Git flow, FIXUP, WORKTREE, Git LFS, RERERE…); MERGE becomes a regular word with its own mix-up hint, and level 2's final merge is now DISTRIBUE. Notions you unlocked stay unlocked, and a grade you earned stays earned even when a grid gains new notions
