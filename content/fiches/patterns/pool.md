@@ -6,6 +6,15 @@ voir_aussi: [POIDSMOUCHE, SINGLETON, FABRIQUE]
 docs:
   - titre: Wikipédia – Object pool
     url: https://en.wikipedia.org/wiki/Object_pool_pattern
+defis:
+  - affirmation: "Un objet rendu au pool avec une transaction ouverte ne gêne personne."
+    reponse: faux
+    explication: "Le client suivant en hérite."
+    phrase: "Rendre un objet dans un état sale (transaction ouverte) : le client suivant en hérite."
+  - affirmation: "Oublier de rendre un objet emprunté peut bloquer l'application."
+    reponse: vrai
+    explication: "Le pool se vide."
+    phrase: "Oublier de rendre l'objet : le pool se vide et l'application se bloque."
 ---
 
 ## Définition

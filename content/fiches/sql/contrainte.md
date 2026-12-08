@@ -6,6 +6,15 @@ voir_aussi: [CLE, ETRANGERE, "NULL", INTEGRITE]
 docs:
   - titre: Documentation PostgreSQL – Constraints
     url: https://www.postgresql.org/docs/current/ddl-constraints.html
+defis:
+  - affirmation: "Une règle vérifiée seulement par l'application peut être contournée par un import."
+    reponse: vrai
+    explication: "La base, elle, vérifie à chaque écriture."
+    phrase: "Ne valider les règles que dans l'application : un import ou un script contourne tout."
+  - affirmation: "Les contraintes ne sont vérifiées qu'à la création de la table."
+    reponse: faux
+    explication: "Elles le sont à chaque écriture."
+    phrase: "Vérifiées par la base à chaque écriture."
 ---
 
 ## Définition

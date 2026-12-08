@@ -6,6 +6,15 @@ voir_aussi: [MUTATION, BDD, CONTRAT]
 docs:
   - titre: AssertJ – Documentation
     url: https://assertj.github.io/doc/
+defis:
+  - affirmation: "`assertThat(x);` seul vérifie que x est correct."
+    reponse: faux
+    explication: "Sans méthode de vérification enchaînée, il ne vérifie rien."
+    phrase: "Oublier la vérification : `assertThat(x);` seul ne vérifie rien."
+  - affirmation: "Avec AssertJ, tout commence par `assertThat(...)`."
+    reponse: vrai
+    explication: "On enchaîne ensuite les vérifications."
+    phrase: "Tout commence par `assertThat(...)`."
 ---
 
 ## Définition

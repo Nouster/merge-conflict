@@ -8,6 +8,15 @@ docs:
     url: https://martinfowler.com/bliki/GivenWhenThen.html
   - titre: Cucumber – Behaviour-Driven Development
     url: https://cucumber.io/docs/bdd/
+defis:
+  - affirmation: "Un bon scénario BDD décrit les clics à l'écran."
+    reponse: faux
+    explication: "Il décrit le comportement, avec les mots du métier."
+    phrase: "Décrire les clics à l'écran plutôt que le comportement (« quand je clique sur le bouton bleu »)."
+  - affirmation: "En BDD, un scénario décrit un seul comportement."
+    reponse: vrai
+    explication: "Pas plusieurs When et Then."
+    phrase: "Un scénario = un comportement."
 ---
 
 ## Définition

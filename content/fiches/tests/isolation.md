@@ -6,6 +6,15 @@ voir_aussi: [DOUBLURE, FIXTURE, BOUCHON]
 docs:
   - titre: Martin Fowler – Eradicating Non-Determinism in Tests
     url: https://martinfowler.com/articles/nonDeterminism.html
+defis:
+  - affirmation: "Appeler `LocalDate.now()` dans le code testé n'affecte pas les tests."
+    reponse: faux
+    explication: "Le résultat change selon la date ; on injecte un `Clock`."
+    phrase: "Appeler `LocalDate.now()` directement : le test change de résultat selon la date."
+  - affirmation: "Un test isolé donne le même résultat dans n'importe quel ordre."
+    reponse: vrai
+    explication: "Partout, à chaque fois."
+    phrase: "Même résultat partout, à chaque fois, dans n'importe quel ordre."
 ---
 
 ## Définition

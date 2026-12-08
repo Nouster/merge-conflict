@@ -8,6 +8,15 @@ docs:
     url: https://www.postgresql.org/docs/current/tutorial-transactions.html
   - titre: The Java Tutorials (JDBC) – Using Transactions
     url: https://docs.oracle.com/javase/tutorial/jdbc/basics/transactions.html
+defis:
+  - affirmation: "Garder une transaction ouverte pendant une saisie utilisateur est sans effet."
+    reponse: faux
+    explication: "Elle bloque les autres."
+    phrase: "Garder une transaction ouverte longtemps (pendant une saisie utilisateur) : elle bloque les autres."
+  - affirmation: "En auto-commit, une panne au milieu peut laisser des données incohérentes."
+    reponse: vrai
+    explication: "Chaque requête est validée seule."
+    phrase: "Laisser l'auto-commit : chaque requête est validée seule, une panne au milieu laisse des données incohérentes."
 ---
 
 ## Définition

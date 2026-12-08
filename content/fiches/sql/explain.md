@@ -6,6 +6,15 @@ voir_aussi: [INDEX, TRANSACTION, CURSEUR]
 docs:
   - titre: Documentation PostgreSQL – Using EXPLAIN
     url: https://www.postgresql.org/docs/current/using-explain.html
+defis:
+  - affirmation: "Un plan lu sur dix lignes peut différer de celui sur un million."
+    reponse: vrai
+    explication: "La base choisit selon le volume."
+    phrase: "Lire le plan sur une table de dix lignes : la base choisit autrement quand il y en a un million."
+  - affirmation: "`EXPLAIN` exécute la requête et la rend plus rapide."
+    reponse: faux
+    explication: "Il montre le plan ; `EXPLAIN ANALYZE` donne les temps réels."
+    phrase: "Montre comment la base exécute la requête."
 ---
 
 ## Définition

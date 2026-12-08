@@ -6,6 +6,15 @@ voir_aussi: [LOG, DIFF, TAG, BLAME]
 docs:
   - titre: Documentation Git – git show
     url: https://git-scm.com/docs/git-show
+defis:
+  - affirmation: "`git show` et `git log` affichent la même chose."
+    reponse: faux
+    explication: "`log` liste plusieurs commits ; `show` détaille un objet."
+    phrase: "Confondre avec `log`, qui liste plusieurs commits sans leur diff par défaut."
+  - affirmation: "`git show v1.2.0:pom.xml` affiche le fichier tel qu'il était à cette version."
+    reponse: vrai
+    explication: "La syntaxe `version:chemin`."
+    phrase: "`version:chemin` pour un fichier passé."
 ---
 
 ## Définition

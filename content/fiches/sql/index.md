@@ -6,6 +6,15 @@ voir_aussi: [CLE, WHERE, JOINTURE, TRI]
 docs:
   - titre: Documentation PostgreSQL – Indexes
     url: https://www.postgresql.org/docs/current/indexes.html
+defis:
+  - affirmation: "Filtrer avec `lower(ville) = …` empêche d'utiliser l'index sur ville."
+    reponse: vrai
+    explication: "La fonction masque la colonne."
+    phrase: "Filtrer avec une fonction (`lower(ville) = …`) : l'index n'est pas utilisé."
+  - affirmation: "Indexer toutes les colonnes n'a aucun inconvénient."
+    reponse: faux
+    explication: "Les écritures ralentissent pour rien."
+    phrase: "Indexer toutes les colonnes : les écritures ralentissent pour rien."
 ---
 
 ## Définition

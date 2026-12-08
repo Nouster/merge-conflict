@@ -6,6 +6,15 @@ voir_aussi: [ASSERTION, UNITAIRE, ATTENDU]
 docs:
   - titre: Guide utilisateur JUnit 5
     url: https://junit.org/junit5/docs/current/user-guide/
+defis:
+  - affirmation: "Les bugs se cachent souvent dans les cas limites : vide, zéro, négatif."
+    reponse: vrai
+    explication: "Pas seulement le cas qui marche."
+    phrase: "Tester seulement le cas qui marche : les bugs se cachent dans les cas limites (vide, zéro, négatif)."
+  - affirmation: "Vérifier dix cas dans un seul test rend le diagnostic plus facile."
+    reponse: faux
+    explication: "Au premier échec, on ne sait pas lequel."
+    phrase: "Vérifier dix cas dans un seul test : au premier échec, on ne sait pas lequel."
 ---
 
 ## Définition

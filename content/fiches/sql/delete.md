@@ -6,6 +6,15 @@ voir_aussi: [WHERE, UPDATE, ETRANGERE]
 docs:
   - titre: Documentation PostgreSQL – DELETE
     url: https://www.postgresql.org/docs/current/sql-delete.html
+defis:
+  - affirmation: "Un `DELETE` sans `WHERE` supprime toutes les lignes."
+    reponse: vrai
+    explication: "Vérifier d'abord avec un `SELECT`."
+    phrase: "Vérifier avec un `SELECT` avant."
+  - affirmation: "Les clés étrangères n'ont aucun effet sur un `DELETE`."
+    reponse: faux
+    explication: "Elles peuvent le bloquer ou le propager."
+    phrase: "Ignorer les clés étrangères qui bloquent ou propagent la suppression."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [ADD, DIFF, DEPOT, STASH]
 docs:
   - titre: Documentation Git – git status
     url: https://git-scm.com/docs/git-status
+defis:
+  - affirmation: "On peut ignorer « Your branch is behind » sans conséquence."
+    reponse: faux
+    explication: "On travaille alors sur une base périmée."
+    phrase: "Ignorer « Your branch is behind » : on travaille sur une base périmée."
+  - affirmation: "`git status` dit si ta branche est en avance ou en retard sur le distant."
+    reponse: vrai
+    explication: "D'après le dernier fetch."
+    phrase: "Avance ou retard sur le distant."
 ---
 
 ## Définition

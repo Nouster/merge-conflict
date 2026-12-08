@@ -6,6 +6,15 @@ voir_aussi: [RECETTE, DEPLOIEMENT, SERVEUR]
 docs:
   - titre: Martin Fowler – Deployment Pipeline
     url: https://martinfowler.com/bliki/DeploymentPipeline.html
+defis:
+  - affirmation: "Une correction faite directement sur le serveur de prod finira par disparaître."
+    reponse: vrai
+    explication: "Elle n'est dans aucun dépôt."
+    phrase: "Corriger directement sur le serveur de prod : la correction n'est dans aucun dépôt et disparaîtra."
+  - affirmation: "La production est le bon endroit pour tester une nouveauté pour la première fois."
+    reponse: faux
+    explication: "On y arrive après la recette."
+    phrase: "On y arrive après la recette."
 ---
 
 ## Définition

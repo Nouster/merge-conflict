@@ -6,6 +6,15 @@ voir_aussi: [REMOTE, ORIGIN, PUSH, PULL]
 docs:
   - titre: Documentation Git – git branch
     url: https://git-scm.com/docs/git-branch
+defis:
+  - affirmation: "« ahead by 1 » est calculé en temps réel avec le serveur."
+    reponse: faux
+    explication: "Le compte vient du dernier `fetch`."
+    phrase: "Croire que « ahead by 1 » est à jour en temps réel : le compte vient du dernier `fetch`."
+  - affirmation: "`git push -u` au premier push définit la branche suivie."
+    reponse: vrai
+    explication: "Ensuite, `git push` suffit."
+    phrase: "`-u` au premier push la définit."
 ---
 
 ## Définition

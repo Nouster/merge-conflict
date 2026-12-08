@@ -6,6 +6,15 @@ voir_aussi: [PULL, REMOTE, ORIGIN, MERGE]
 docs:
   - titre: Documentation Git – git fetch
     url: https://git-scm.com/docs/git-fetch
+defis:
+  - affirmation: "`git fetch` modifie les fichiers de ta branche."
+    reponse: faux
+    explication: "Il ne touche qu'aux branches distantes (`origin/…`)."
+    phrase: "Croire que `fetch` modifie les fichiers : il ne touche qu'aux branches distantes."
+  - affirmation: "`--prune` retire les branches distantes supprimées sur le serveur."
+    reponse: vrai
+    explication: "Sinon, elles restent affichées."
+    phrase: "Oublier `--prune` : des branches distantes supprimées restent affichées."
 ---
 
 ## Définition

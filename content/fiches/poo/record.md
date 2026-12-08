@@ -6,6 +6,15 @@ voir_aussi: [IMMUABLE, FINAL, DELEGATION]
 docs:
   - titre: Tutoriel Java (Oracle) – Record Classes
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/records.html
+defis:
+  - affirmation: "Un `record` génère `equals`, `hashCode` et `toString`."
+    reponse: vrai
+    explication: "Pas besoin de les écrire."
+    phrase: "equals, hashCode et toString générés."
+  - affirmation: "Un `record` convient bien à une entité JPA."
+    reponse: faux
+    explication: "JPA a besoin d'un constructeur vide et de setters."
+    phrase: "L'utiliser pour une entité JPA, qui a besoin d'un constructeur vide et de setters."
 ---
 
 ## Définition

@@ -8,6 +8,15 @@ docs:
     url: https://jmeter.apache.org/
   - titre: Gatling – Documentation
     url: https://docs.gatling.io/
+defis:
+  - affirmation: "Un test de charge sur un poste de développeur reflète la production."
+    reponse: faux
+    explication: "Les chiffres ne disent rien de la production."
+    phrase: "Tester la charge sur un poste de développeur : les chiffres ne disent rien de la production."
+  - affirmation: "En test de charge, on regarde les percentiles, pas seulement la moyenne."
+    reponse: vrai
+    explication: "Le 95e et le 99e montrent les utilisateurs lents."
+    phrase: "Regarder les percentiles, pas seulement la moyenne."
 ---
 
 ## Définition

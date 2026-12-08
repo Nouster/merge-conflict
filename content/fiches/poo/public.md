@@ -6,6 +6,15 @@ voir_aussi: [PRIVE, PROTEGE, ENCAPSULATION]
 docs:
   - titre: Tutoriel Java (Oracle) – Controlling Access
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html
+defis:
+  - affirmation: "Mettre tout en `public` « au cas où » ne coûte rien."
+    reponse: faux
+    explication: "Chaque élément public devient un engagement difficile à retirer."
+    phrase: "Tout mettre en `public` « au cas où » : chaque élément public devient un engagement difficile à retirer."
+  - affirmation: "La bonne pratique : méthodes publiques, attributs privés."
+    reponse: vrai
+    explication: "On ouvre le moins possible."
+    phrase: "Méthodes publiques, attributs privés."
 ---
 
 ## Définition

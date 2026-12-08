@@ -6,6 +6,15 @@ voir_aussi: [ADAPTATEUR, STRATEGIE, COMPOSITION]
 docs:
   - titre: Refactoring.Guru – Pont
     url: https://refactoring.guru/fr/design-patterns/bridge
+defis:
+  - affirmation: "Le Pont se pense dès la conception, l'Adaptateur répare après coup."
+    reponse: vrai
+    explication: "Leurs intentions diffèrent."
+    phrase: "Pensé dès la conception (l'Adaptateur, lui, répare après coup)."
+  - affirmation: "Le Pont est utile même quand une seule dimension varie."
+    reponse: faux
+    explication: "Une interface simple suffit alors."
+    phrase: "L'utiliser quand une seule dimension varie : une interface simple suffit."
 ---
 
 ## Définition

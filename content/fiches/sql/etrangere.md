@@ -6,6 +6,15 @@ voir_aussi: [CLE, JOINTURE, CONTRAINTE, DELETE]
 docs:
   - titre: Documentation PostgreSQL – Constraints (Foreign Keys)
     url: https://www.postgresql.org/docs/current/ddl-constraints.html
+defis:
+  - affirmation: "Il faut penser à indexer une colonne de clé étrangère."
+    reponse: vrai
+    explication: "Elle sert dans les jointures."
+    phrase: "Oublier d'indexer la colonne de clé étrangère."
+  - affirmation: "Mettre `ON DELETE CASCADE` sur toutes les clés étrangères est sans risque."
+    reponse: faux
+    explication: "Une suppression peut effacer bien plus que prévu."
+    phrase: "Mettre `ON DELETE CASCADE` partout : une suppression peut effacer beaucoup plus que prévu."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [DOUBLURE, STUB, MOCK]
 docs:
   - titre: Martin Fowler – Mocks Aren't Stubs
     url: https://martinfowler.com/articles/mocksArentStubs.html
+defis:
+  - affirmation: "Un fake et un stub sont la même doublure."
+    reponse: faux
+    explication: "Le fake implémente vraiment, le stub renvoie des réponses figées."
+    phrase: "Le confondre avec un stub, qui renvoie des réponses figées sans rien implémenter."
+  - affirmation: "Un fake est une vraie implémentation simplifiée, sans base ni réseau."
+    reponse: vrai
+    explication: "Par exemple un dépôt en mémoire."
+    phrase: "Une vraie implémentation, simplifiée."
 ---
 
 ## Définition

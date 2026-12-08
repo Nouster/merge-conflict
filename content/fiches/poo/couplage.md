@@ -6,6 +6,15 @@ voir_aussi: [COHESION, INTERFACE, DEMETER]
 docs:
   - titre: Wikipédia – Couplage (informatique)
     url: https://fr.wikipedia.org/wiki/Couplage_(informatique)
+defis:
+  - affirmation: "Les `new` de classes concrètes au cœur du code métier augmentent le couplage."
+    reponse: vrai
+    explication: "On dépend alors d'une implémentation précise."
+    phrase: "Les `new` d'une classe concrète au cœur du code métier."
+  - affirmation: "On cherche un couplage fort et une cohésion faible."
+    reponse: faux
+    explication: "C'est l'inverse : couplage faible, cohésion forte."
+    phrase: "Objectif : **couplage faible, cohésion forte**."
 ---
 
 ## Définition

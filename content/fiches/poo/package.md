@@ -6,6 +6,15 @@ voir_aussi: [CLASSE, PUBLIC, MAIN]
 docs:
   - titre: Tutoriel Java (Oracle) – Packages
     url: https://docs.oracle.com/javase/tutorial/java/package/index.html
+defis:
+  - affirmation: "Le nom du package n'a pas besoin de correspondre au dossier sur le disque."
+    reponse: faux
+    explication: "Sinon, la compilation échoue."
+    phrase: "Un dossier sur le disque qui ne correspond pas au nom du package : la compilation échoue."
+  - affirmation: "Un package se nomme en domaine inversé, comme `fr.boutique`."
+    reponse: vrai
+    explication: "Ça évite les collisions de noms."
+    phrase: "Nom en domaine inversé : `fr.boutique`."
 ---
 
 ## Définition

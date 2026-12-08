@@ -6,6 +6,15 @@ voir_aussi: [VISITEUR, COMPOSITE, ARCHITECTURE]
 docs:
   - titre: Wikipedia – Interpreter pattern
     url: https://en.wikipedia.org/wiki/Interpreter_pattern
+defis:
+  - affirmation: "Pour un langage complexe, un vrai analyseur comme ANTLR vaut mieux qu'un Interprète."
+    reponse: vrai
+    explication: "Le patron est réservé aux petits langages."
+    phrase: "L'utiliser pour un langage complexe : un vrai analyseur (ANTLR) est plus adapté."
+  - affirmation: "Le patron Interprète n'a rien à voir avec le Composite."
+    reponse: faux
+    explication: "C'est un arbre d'objets, proche du Composite."
+    phrase: "Proche du Composite."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [WHERE, INSERT, DELETE]
 docs:
   - titre: Documentation PostgreSQL – UPDATE
     url: https://www.postgresql.org/docs/current/sql-update.html
+defis:
+  - affirmation: "Un `UPDATE` sans `WHERE` ne modifie que la première ligne."
+    reponse: faux
+    explication: "Il modifie toute la table."
+    phrase: "Oublier le `WHERE` : toute la table est modifiée."
+  - affirmation: "On teste le `WHERE` d'un `UPDATE` avec un `SELECT` d'abord."
+    reponse: vrai
+    explication: "On voit quelles lignes seront touchées."
+    phrase: "Tester le `WHERE` avec un `SELECT` d'abord."
 ---
 
 ## Définition

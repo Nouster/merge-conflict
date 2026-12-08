@@ -6,6 +6,15 @@ voir_aussi: [STATUS, ADD, DEPOT]
 docs:
   - titre: Documentation Git – gitignore
     url: https://git-scm.com/docs/gitignore
+defis:
+  - affirmation: "Ajouter un fichier déjà commité au `.gitignore` ne suffit pas à le retirer du suivi."
+    reponse: vrai
+    explication: "Il faut d'abord `git rm --cached fichier`."
+    phrase: "Croire qu'il retire un fichier déjà commité : il faut d'abord `git rm --cached fichier`."
+  - affirmation: "Le `.gitignore` agit aussi sur les fichiers déjà suivis."
+    reponse: faux
+    explication: "Seulement sur ceux qui ne sont pas encore suivis."
+    phrase: "N'agit que sur les fichiers pas encore suivis."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [DOUBLURE, STUB, FAKE]
 docs:
   - titre: Martin Fowler – Mocks Aren't Stubs
     url: https://martinfowler.com/articles/mocksArentStubs.html
+defis:
+  - affirmation: "Un dummy remplit un paramètre mais n'est jamais utilisé."
+    reponse: vrai
+    explication: "La plus simple des doublures."
+    phrase: "Remplit un paramètre, jamais utilisé."
+  - affirmation: "Un dummy à qui l'on programme des réponses reste un dummy."
+    reponse: faux
+    explication: "C'est alors un stub."
+    phrase: "Programmer des réponses sur un dummy : c'est alors un stub."
 ---
 
 ## Définition

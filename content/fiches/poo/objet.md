@@ -8,6 +8,15 @@ docs:
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/objects.html
   - titre: The Java Tutorials – What Is an Object?
     url: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
+defis:
+  - affirmation: "`c = a` ne copie pas l'objet : les deux variables désignent le même."
+    reponse: vrai
+    explication: "Une variable contient une référence."
+    phrase: "Une variable ne contient pas l'objet mais une **référence** vers lui : `c = a` ne copie pas l'objet."
+  - affirmation: "`==` compare le contenu de deux objets."
+    reponse: faux
+    explication: "Il compare les références ; `equals` compare le contenu."
+    phrase: "Comparer deux objets avec `==` compare les références, pas le contenu : utiliser `equals`."
 ---
 
 ## Définition

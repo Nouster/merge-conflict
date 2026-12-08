@@ -6,6 +6,15 @@ voir_aussi: [OBSERVATEUR, STRATEGIE, COMMANDE]
 docs:
   - titre: Documentation Java – Lambda Expressions
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html
+defis:
+  - affirmation: "Des callbacks imbriqués en cascade rendent le code illisible."
+    reponse: vrai
+    explication: "`CompletableFuture` enchaîne plus proprement."
+    phrase: "Les imbriquer en cascade : le code devient illisible (callback hell) ; `CompletableFuture` enchaîne plus proprement."
+  - affirmation: "Un callback s'exécute toujours sur le thread de l'interface graphique."
+    reponse: faux
+    explication: "Il faut savoir sur quel thread il tourne, sinon l'interface plante."
+    phrase: "Oublier sur quel thread le callback s'exécute : modifier une interface graphique hors de son thread plante."
 ---
 
 ## Définition

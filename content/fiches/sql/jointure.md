@@ -6,6 +6,15 @@ voir_aussi: [ETRANGERE, UNION, INDEX]
 docs:
   - titre: Documentation PostgreSQL – Joins Between Tables
     url: https://www.postgresql.org/docs/current/tutorial-join.html
+defis:
+  - affirmation: "Une jointure sans condition `ON` donne un produit cartésien."
+    reponse: vrai
+    explication: "Chaque ligne avec chaque ligne."
+    phrase: "Oublier la condition `ON` : produit cartésien (chaque ligne avec chaque ligne)."
+  - affirmation: "`LEFT JOIN` ne garde que les lignes qui correspondent des deux côtés."
+    reponse: faux
+    explication: "C'est `INNER` ; `LEFT` garde tout à gauche."
+    phrase: "`LEFT` : tout à gauche, `NULL` sinon."
 ---
 
 ## Définition

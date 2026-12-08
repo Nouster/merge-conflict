@@ -6,6 +6,15 @@ voir_aussi: [LINT, COUVERTURE, REFACTORING]
 docs:
   - titre: SonarQube – SonarSource
     url: https://www.sonarsource.com/products/sonarqube/
+defis:
+  - affirmation: "Sans les rapports de couverture, Sonar affiche 0 % de couverture."
+    reponse: vrai
+    explication: "Il ne lance pas les tests lui-même."
+    phrase: "Lancer l'analyse sans les rapports de couverture : la couverture affichée est de 0 %."
+  - affirmation: "La quality gate doit viser surtout l'ancien code."
+    reponse: faux
+    explication: "Elle vise surtout le nouveau code."
+    phrase: "Fixer une quality gate impossible sur l'ancien code : on vise surtout le nouveau code."
 ---
 
 ## Définition

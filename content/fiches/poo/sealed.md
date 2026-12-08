@@ -6,6 +6,15 @@ voir_aussi: [HERITAGE, FINAL, LISKOV]
 docs:
   - titre: Java Language Specification – Sealed Classes
     url: https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.1.1.2
+defis:
+  - affirmation: "Ajouter un `default` à un switch sur un type `sealed` est la meilleure pratique."
+    reponse: faux
+    explication: "On perd l'erreur de compilation quand un nouveau sous-type apparaît."
+    phrase: "Ajouter un `default` au switch : on perd l'erreur de compilation quand un nouveau sous-type apparaît."
+  - affirmation: "Une interface `sealed` liste ses sous-types autorisés avec `permits`."
+    reponse: vrai
+    explication: "La liste est fermée."
+    phrase: "Liste fermée de sous-types (`permits`)."
 ---
 
 ## Définition

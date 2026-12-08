@@ -6,6 +6,15 @@ voir_aussi: [PRODUCTION, DEPLOIEMENT, VERSION]
 docs:
   - titre: Martin Fowler – Deployment Pipeline
     url: https://martinfowler.com/bliki/DeploymentPipeline.html
+defis:
+  - affirmation: "On reconstruit la version entre la recette et la prod."
+    reponse: faux
+    explication: "Ce ne serait plus ce qui a été validé."
+    phrase: "Reconstruire la version entre recette et prod : ce n'est plus ce qui a été validé."
+  - affirmation: "Une recette trop différente de la prod laisse passer des bugs."
+    reponse: vrai
+    explication: "Ils n'apparaissent qu'en prod."
+    phrase: "Une recette trop différente de la prod (autres versions, données vides) : les bugs n'apparaissent qu'en prod."
 ---
 
 ## Définition

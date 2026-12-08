@@ -6,6 +6,15 @@ voir_aussi: [COMPOSITE, ITERATEUR, DELEGATION]
 docs:
   - titre: Refactoring.Guru – Composite
     url: https://refactoring.guru/fr/design-patterns/composite
+defis:
+  - affirmation: "Tester `instanceof Fichier` partout est la bonne façon d'utiliser un Composite."
+    reponse: faux
+    explication: "On perd l'intérêt du patron."
+    phrase: "Tester `instanceof Fichier` partout : on perd l'intérêt du patron."
+  - affirmation: "Une feuille partage la même interface que les composites."
+    reponse: vrai
+    explication: "C'est un élément sans enfant."
+    phrase: "Même interface que les composites."
 ---
 
 ## Définition

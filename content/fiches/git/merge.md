@@ -6,6 +6,15 @@ voir_aussi: [CONFLIT, REBASE, BRANCHE, PULLREQUEST]
 docs:
   - titre: Documentation Git – git merge
     url: https://git-scm.com/docs/git-merge
+defis:
+  - affirmation: "Une fusion crée toujours un commit de fusion."
+    reponse: faux
+    explication: "Elle peut aussi se faire en fast-forward."
+    phrase: "Fast-forward ou commit de fusion."
+  - affirmation: "Des `git pull` répétés peuvent multiplier les commits de fusion inutiles."
+    reponse: vrai
+    explication: "L'historique devient bruyant."
+    phrase: "Multiplier les commits de fusion inutiles avec des `git pull` répétés."
 ---
 
 ## Définition

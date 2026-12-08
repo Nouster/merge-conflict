@@ -6,6 +6,15 @@ voir_aussi: [KUBERNETES, POD, SECRET]
 docs:
   - titre: Documentation Kubernetes – Namespaces
     url: https://kubernetes.io/fr/docs/concepts/overview/working-with-objects/namespaces/
+defis:
+  - affirmation: "Un namespace isole le réseau à lui seul."
+    reponse: faux
+    explication: "Sans règles réseau, ses pods joignent ceux des autres."
+    phrase: "Pas une isolation réseau à lui seul."
+  - affirmation: "Les droits et quotas se définissent par namespace."
+    reponse: vrai
+    explication: "C'est un espace isolé du cluster."
+    phrase: "Noms, droits et quotas par namespace."
 ---
 
 ## Définition

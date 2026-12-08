@@ -6,6 +6,15 @@ voir_aussi: [PIPELINE, JOB, ETAPE, BADGE]
 docs:
   - titre: Documentation GitHub Actions – Workflows
     url: https://docs.github.com/fr/actions/writing-workflows/about-workflows
+defis:
+  - affirmation: "Un workflow GitHub Actions se range dans `.github/workflows/`."
+    reponse: vrai
+    explication: "Un fichier YAML."
+    phrase: "Un fichier YAML dans `.github/workflows/`."
+  - affirmation: "Un seul workflow géant est plus robuste."
+    reponse: faux
+    explication: "Un échec bloque tout."
+    phrase: "Tout mettre dans un seul workflow géant : un échec bloque tout."
 ---
 
 ## Définition

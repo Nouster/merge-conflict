@@ -6,6 +6,15 @@ voir_aussi: [DEPOT, REMOTE, ORIGIN, PULL]
 docs:
   - titre: Documentation Git – git clone
     url: https://git-scm.com/docs/git-clone
+defis:
+  - affirmation: "Pour mettre à jour un projet, on le clone à nouveau."
+    reponse: faux
+    explication: "On fait `git pull` ; le clone, c'est une fois par machine."
+    phrase: "Cloner à nouveau pour se mettre à jour au lieu de faire `git pull`."
+  - affirmation: "Après un clone, le dépôt distant s'appelle `origin`."
+    reponse: vrai
+    explication: "C'est le nom par défaut."
+    phrase: "Le distant s'appelle `origin`."
 ---
 
 ## Définition

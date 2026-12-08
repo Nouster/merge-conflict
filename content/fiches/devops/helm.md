@@ -6,6 +6,15 @@ voir_aussi: [KUBERNETES, YAML, SECRET]
 docs:
   - titre: Documentation Helm
     url: https://helm.sh/fr/docs/
+defis:
+  - affirmation: "On peut mettre des secrets en clair dans un `values.yaml` commité."
+    reponse: faux
+    explication: "Ils seraient dans Git."
+    phrase: "Mettre des secrets en clair dans `values.yaml` commité."
+  - affirmation: "`helm template` montre ce qui sera réellement déployé."
+    reponse: vrai
+    explication: "Utile quand les modèles ont beaucoup de conditions."
+    phrase: "Des modèles truffés de conditions : plus personne ne sait ce qui sera déployé (`helm template` pour le voir)."
 ---
 
 ## Définition

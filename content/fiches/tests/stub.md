@@ -8,6 +8,15 @@ docs:
     url: https://martinfowler.com/articles/mocksArentStubs.html
   - titre: Martin Fowler – Test Double
     url: https://martinfowler.com/bliki/TestDouble.html
+defis:
+  - affirmation: "Avec un stub, on vérifie le résultat du code testé, pas le stub."
+    reponse: vrai
+    explication: "Vérifier les appels, c'est le rôle du mock."
+    phrase: "On vérifie le résultat du code testé, pas le stub."
+  - affirmation: "Vérifier les appels faits à un stub est son rôle."
+    reponse: faux
+    explication: "C'est le rôle d'un mock."
+    phrase: "Vérifier les appels faits à un stub : c'est le rôle d'un mock, pas d'un stub."
 ---
 
 ## Définition

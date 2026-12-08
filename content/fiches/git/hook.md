@@ -8,6 +8,15 @@ docs:
     url: https://git-scm.com/book/fr/v2/Personnalisation-de-Git-Crochets-Git
   - titre: Documentation Git – githooks
     url: https://git-scm.com/docs/githooks
+defis:
+  - affirmation: "Les hooks Git rendent la CI inutile."
+    reponse: faux
+    explication: "Chacun peut les contourner ; la CI reste indispensable."
+    phrase: "Croire que les hooks protègent le projet : chacun peut les contourner, la CI reste indispensable."
+  - affirmation: "Si un hook échoue, Git annule l'opération."
+    reponse: vrai
+    explication: "Par exemple, un pre-commit en échec bloque le commit."
+    phrase: "Un échec annule l'opération."
 ---
 
 ## Définition

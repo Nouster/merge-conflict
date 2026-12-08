@@ -6,6 +6,15 @@ voir_aussi: [RESET, BISECT, CHERRYPICK]
 docs:
   - titre: Documentation Git – git revert
     url: https://git-scm.com/docs/git-revert
+defis:
+  - affirmation: "`git revert` préserve l'historique."
+    reponse: vrai
+    explication: "Il ajoute un commit inverse."
+    phrase: "Historique préservé."
+  - affirmation: "Pour refusionner une branche dont on a annulé le merge, il suffit de la refusionner."
+    reponse: faux
+    explication: "Il faut d'abord « revert le revert »."
+    phrase: "Oublier qu'annuler un merge puis le refusionner demande de « revert le revert »."
 ---
 
 ## Définition

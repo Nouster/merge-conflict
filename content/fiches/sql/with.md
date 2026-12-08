@@ -6,6 +6,15 @@ voir_aussi: [VUE, JOINTURE, AGREGAT]
 docs:
   - titre: Documentation PostgreSQL – WITH Queries
     url: https://www.postgresql.org/docs/current/queries-with.html
+defis:
+  - affirmation: "Une CTE (`WITH`) est toujours calculée une seule fois puis mise en cache."
+    reponse: faux
+    explication: "Cela dépend de la base et de la version."
+    phrase: "Croire qu'elle est toujours calculée une seule fois et mise en cache : cela dépend de la base et de la version."
+  - affirmation: "`WITH RECURSIVE` permet de parcourir des arbres."
+    reponse: vrai
+    explication: "Comme une hiérarchie de catégories."
+    phrase: "`RECURSIVE` pour les arbres."
 ---
 
 ## Définition

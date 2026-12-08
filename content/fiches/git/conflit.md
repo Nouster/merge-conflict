@@ -8,6 +8,15 @@ docs:
     url: https://git-scm.com/book/fr/v2/Les-branches-avec-Git-Branches-et-fusions%C2%A0%3A-les-bases
   - titre: Documentation Git – git merge
     url: https://git-scm.com/docs/git-merge
+defis:
+  - affirmation: "On peut commiter un fichier qui contient encore `<<<<<<<` : Git les retire tout seul."
+    reponse: faux
+    explication: "Les marqueurs restent dans le code, à retirer soi-même."
+    phrase: "Commiter en laissant les marqueurs `<<<<<<<` dans le fichier."
+  - affirmation: "`--abort` annule une fusion en conflit et revient en arrière."
+    reponse: vrai
+    explication: "On retrouve l'état d'avant la fusion."
+    phrase: "`--abort` pour revenir en arrière."
 ---
 
 ## Définition

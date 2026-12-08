@@ -6,6 +6,15 @@ voir_aussi: [SELECT, HAVING, "NULL", INDEX]
 docs:
   - titre: Documentation PostgreSQL – Table Expressions (WHERE, GROUP BY, HAVING)
     url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+defis:
+  - affirmation: "`WHERE` filtre les lignes avant le `GROUP BY`."
+    reponse: vrai
+    explication: "`HAVING` filtre après."
+    phrase: "Filtre les lignes, avant `GROUP BY`."
+  - affirmation: "Mélanger `AND` et `OR` sans parenthèses est toujours sans ambiguïté."
+    reponse: faux
+    explication: "Il faut des parenthèses."
+    phrase: "Parenthèses dès qu'on mélange `AND` et `OR`."
 ---
 
 ## Définition

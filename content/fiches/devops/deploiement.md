@@ -6,6 +6,15 @@ voir_aussi: [PIPELINE, ENVIRONNEMENT, ROLLBACK, CANARY]
 docs:
   - titre: Martin Fowler – Continuous Delivery
     url: https://martinfowler.com/bliki/ContinuousDelivery.html
+defis:
+  - affirmation: "Un gros lot de changements le vendredi soir est un bon moment pour déployer."
+    reponse: faux
+    explication: "Petits changements, souvent."
+    phrase: "Déployer le vendredi soir un gros lot de changements."
+  - affirmation: "Un déploiement doit toujours prévoir un chemin de retour."
+    reponse: vrai
+    explication: "Pour revenir vite en cas de problème."
+    phrase: "Toujours un chemin de retour."
 ---
 
 ## Définition

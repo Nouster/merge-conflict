@@ -6,6 +6,15 @@ voir_aussi: [POD, CONTENEUR, OBSERVABILITE]
 docs:
   - titre: Documentation Kubernetes – Sidecar Containers
     url: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+defis:
+  - affirmation: "Un sidecar vit et meurt avec son pod."
+    reponse: vrai
+    explication: "S'il plante en boucle, l'application est touchée."
+    phrase: "Oublier qu'il vit et meurt avec le pod : s'il plante en boucle, l'application est touchée aussi."
+  - affirmation: "Ajouter un sidecar par besoin ne coûte presque rien."
+    reponse: faux
+    explication: "Chaque pod consomme vite deux fois plus de mémoire."
+    phrase: "En ajouter un par besoin : chaque pod consomme vite deux fois plus de mémoire."
 ---
 
 ## Définition

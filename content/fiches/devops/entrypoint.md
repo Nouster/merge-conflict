@@ -6,6 +6,15 @@ voir_aussi: [IMAGE, CONTENEUR, DOCKER]
 docs:
   - titre: Référence Dockerfile – ENTRYPOINT
     url: https://docs.docker.com/reference/dockerfile/#entrypoint
+defis:
+  - affirmation: "Avec la forme texte d'`ENTRYPOINT`, l'application ne reçoit pas le signal d'arrêt."
+    reponse: vrai
+    explication: "Un shell s'intercale ; on utilise la forme tableau."
+    phrase: "La forme texte (`ENTRYPOINT java -jar app.jar`) lance un shell : l'application ne reçoit pas le signal d'arrêt et s'arrête brutalement."
+  - affirmation: "Les arguments de `docker run` s'ajoutent à la commande définie dans `CMD`."
+    reponse: faux
+    explication: "Ils remplacent toute la commande."
+    phrase: "Mettre la commande dans `CMD` puis passer des arguments au `docker run` : ils remplacent toute la commande."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [MONITORING, OBSERVABILITE, ALERTE]
 docs:
   - titre: SLF4J – User manual
     url: https://www.slf4j.org/manual.html
+defis:
+  - affirmation: "On n'écrit jamais de secrets dans les logs."
+    reponse: vrai
+    explication: "Ni mots de passe, ni données personnelles."
+    phrase: "Jamais de secrets dedans."
+  - affirmation: "Tout loguer en `DEBUG` en production ne coûte rien."
+    reponse: faux
+    explication: "Le coût et le bruit sont énormes."
+    phrase: "Tout loguer en `DEBUG` en production : coût et bruit énormes."
 ---
 
 ## Définition

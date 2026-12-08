@@ -8,6 +8,15 @@ docs:
     url: https://fr.wikipedia.org/wiki/Coh%C3%A9sion_(informatique)
   - titre: Wikipédia – SOLID (informatique)
     url: https://fr.wikipedia.org/wiki/SOLID_(informatique)
+defis:
+  - affirmation: "Plus on découpe en petites classes, meilleure est toujours la cohésion."
+    reponse: faux
+    explication: "Des dizaines de classes d'une ligne nuisent aussi à la lisibilité."
+    phrase: "Découper à l'excès : des dizaines de classes d'une ligne nuisent aussi à la lisibilité."
+  - affirmation: "Une classe cohésive n'a qu'une seule raison de changer."
+    reponse: vrai
+    explication: "C'est le principe de responsabilité unique."
+    phrase: "Une classe, une raison de changer."
 ---
 
 ## Définition

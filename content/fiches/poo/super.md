@@ -6,6 +6,15 @@ voir_aussi: [HERITAGE, REDEFINITION, CONSTRUCTEUR, THIS]
 docs:
   - titre: The Java Tutorials – Using the Keyword super
     url: https://docs.oracle.com/javase/tutorial/java/IandI/super.html
+defis:
+  - affirmation: "`super.super.methode()` appelle la méthode de la grand-mère."
+    reponse: faux
+    explication: "Ça n'existe pas : on ne remonte que d'un niveau."
+    phrase: "`super.super.methode()` n'existe pas : on ne remonte que d'un niveau."
+  - affirmation: "Sans `super(...)` explicite, Java appelle `super()` tout seul."
+    reponse: vrai
+    explication: "D'où l'erreur si la mère n'a pas de constructeur sans paramètre."
+    phrase: "Sans `super(...)` explicite, Java appelle `super()` tout seul."
 ---
 
 ## Définition

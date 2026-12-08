@@ -6,6 +6,15 @@ voir_aussi: [INTEGRATION, PYRAMIDE, CHARGE]
 docs:
   - titre: Wikipédia – Smoke testing
     url: https://en.wikipedia.org/wiki/Smoke_testing_(software)
+defis:
+  - affirmation: "Un smoke test remplace une recette complète."
+    reponse: faux
+    explication: "Il dit seulement que rien ne prend feu."
+    phrase: "Le prendre pour une recette complète : il dit seulement que rien ne prend feu."
+  - affirmation: "Un smoke test doit durer quelques secondes."
+    reponse: vrai
+    explication: "Il vérifie les fonctions vitales."
+    phrase: "Y mettre trop de cas : un smoke test doit durer quelques secondes."
 ---
 
 ## Définition

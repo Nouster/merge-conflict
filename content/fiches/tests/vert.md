@@ -6,6 +6,15 @@ voir_aussi: [ROUGE, ASSERTION, ATTENDU]
 docs:
   - titre: Martin Fowler – Test Driven Development
     url: https://martinfowler.com/bliki/TestDrivenDevelopment.html
+defis:
+  - affirmation: "Pour passer au vert, on peut modifier le test."
+    reponse: faux
+    explication: "On corrige le code, jamais le test pour le faire passer."
+    phrase: "Ne jamais changer le test pour le faire passer."
+  - affirmation: "Après le vert vient le refactoring."
+    reponse: vrai
+    explication: "Sinon, le code se dégrade."
+    phrase: "Après le vert vient le refactoring."
 ---
 
 ## Définition

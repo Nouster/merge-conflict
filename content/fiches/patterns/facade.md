@@ -6,6 +6,15 @@ voir_aussi: [ADAPTATEUR, PROXY, MEDIATEUR]
 docs:
   - titre: Refactoring.Guru – Façade
     url: https://refactoring.guru/fr/design-patterns/facade
+defis:
+  - affirmation: "Derrière une façade, le sous-système reste accessible."
+    reponse: vrai
+    explication: "Pour les usages avancés."
+    phrase: "Le sous-système reste accessible."
+  - affirmation: "La façade réimplémente la logique du sous-système."
+    reponse: faux
+    explication: "Elle orchestre, elle ne réimplémente pas."
+    phrase: "Elle orchestre, elle ne réimplémente pas."
 ---
 
 ## Définition

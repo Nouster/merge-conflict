@@ -6,6 +6,15 @@ voir_aussi: [PYRAMIDE, CONTRAT, ISOLATION]
 docs:
   - titre: Martin Fowler – Integration Test
     url: https://martinfowler.com/bliki/IntegrationTest.html
+defis:
+  - affirmation: "Les tests d'intégration sont moins nombreux que les tests unitaires."
+    reponse: vrai
+    explication: "Ils sont plus lents."
+    phrase: "Moins nombreux que les unitaires."
+  - affirmation: "Toutes les règles métier se testent de préférence en intégration."
+    reponse: faux
+    explication: "C'est lent et un échec est difficile à localiser."
+    phrase: "Tester toutes les règles métier en intégration : lent, et un échec est difficile à localiser."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [REPOSITORY, MVC, FACADE]
 docs:
   - titre: Martin Fowler – Data Transfer Object
     url: https://martinfowler.com/eaaCatalog/dataTransferObject.html
+defis:
+  - affirmation: "Renvoyer l'entité JPA telle quelle dans une API est une bonne pratique."
+    reponse: faux
+    explication: "On expose des champs internes et des relations paresseuses."
+    phrase: "Renvoyer l'entité JPA telle quelle : champs internes exposés et sérialisation des relations paresseuses."
+  - affirmation: "Un `record` Java suffit souvent pour un DTO."
+    reponse: vrai
+    explication: "Il transporte des données, sans logique."
+    phrase: "Un `record` Java suffit souvent."
 ---
 
 ## Définition

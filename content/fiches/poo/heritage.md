@@ -8,6 +8,15 @@ docs:
     url: https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html
   - titre: The Java Tutorials – Overriding and Hiding Methods
     url: https://docs.oracle.com/javase/tutorial/java/IandI/override.html
+defis:
+  - affirmation: "Toutes les classes Java héritent implicitement de `Object`."
+    reponse: vrai
+    explication: "Même sans `extends`."
+    phrase: "Toutes les classes héritent implicitement de `Object`."
+  - affirmation: "Une classe fille accède directement aux attributs `private` de sa mère."
+    reponse: faux
+    explication: "Il faut `protected` ou des accesseurs."
+    phrase: "Oublier que les membres `private` de la mère ne sont pas accessibles dans la fille : utiliser `protected` ou des accesseurs."
 ---
 
 ## Définition

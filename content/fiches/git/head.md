@@ -6,6 +6,15 @@ voir_aussi: [BRANCHE, CHECKOUT, RESET, REFLOG]
 docs:
   - titre: Pro Git – Les branches en bref
     url: https://git-scm.com/book/fr/v2/Les-branches-avec-Git-Les-branches-en-bref
+defis:
+  - affirmation: "`git reflog` retrouve des commits « perdus » en detached HEAD."
+    reponse: vrai
+    explication: "Pas de panique."
+    phrase: "Paniquer : `git reflog` retrouve les commits « perdus »."
+  - affirmation: "`HEAD^2` désigne le commit d'il y a deux commits."
+    reponse: faux
+    explication: "C'est `HEAD~2` ; `HEAD^2` est le second parent d'un merge."
+    phrase: "Confondre `HEAD~1` (parent) et `HEAD^2` (second parent d'un merge)."
 ---
 
 ## Définition

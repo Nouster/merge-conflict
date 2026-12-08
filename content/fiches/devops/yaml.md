@@ -6,6 +6,15 @@ voir_aussi: [PIPELINE, KUBERNETES, COMPOSE]
 docs:
   - titre: Spécification YAML
     url: https://yaml.org/spec/1.2.2/
+defis:
+  - affirmation: "En YAML, `1.10` sans guillemets reste `1.10`."
+    reponse: faux
+    explication: "Il devient `1.1`."
+    phrase: "Oublier les guillemets : `1.10` devient `1.1`, et en YAML 1.1 `no` peut devenir `false`."
+  - affirmation: "L'indentation YAML se fait avec des espaces."
+    reponse: vrai
+    explication: "Mélanger avec des tabulations casse la lecture."
+    phrase: "Indentation par espaces."
 ---
 
 ## Définition

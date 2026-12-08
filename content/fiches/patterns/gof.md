@@ -8,6 +8,15 @@ docs:
     url: https://fr.wikipedia.org/wiki/Patron_de_conception
   - titre: Refactoring.Guru – Catalogue des patrons
     url: https://refactoring.guru/fr/design-patterns/catalog
+defis:
+  - affirmation: "Les patrons du Gang of Four sont propres à Java."
+    reponse: faux
+    explication: "Ils viennent de Smalltalk et C++."
+    phrase: "Penser que les patrons sont propres à Java : ils viennent de Smalltalk et C++."
+  - affirmation: "Les lambdas et les `enum` ont rendu certains patrons inutiles."
+    reponse: vrai
+    explication: "Le langage fait le travail."
+    phrase: "Oublier que certains sont devenus inutiles grâce au langage (lambdas, `enum`)."
 ---
 
 ## Définition

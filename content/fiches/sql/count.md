@@ -6,6 +6,15 @@ voir_aussi: [SELECT, "NULL", DISTINCT]
 docs:
   - titre: Documentation PostgreSQL – Aggregate Functions
     url: https://www.postgresql.org/docs/current/functions-aggregate.html
+defis:
+  - affirmation: "`COUNT(colonne)` compte toutes les lignes, même les `NULL`."
+    reponse: faux
+    explication: "C'est `COUNT(*)` ; `COUNT(colonne)` ignore les NULL."
+    phrase: "`COUNT(colonne)` : sans les NULL."
+  - affirmation: "Compter dans la base vaut mieux que ramener toutes les lignes en Java."
+    reponse: vrai
+    explication: "Une seule valeur voyage."
+    phrase: "Ramener toutes les lignes dans l'application pour les compter en Java."
 ---
 
 ## Définition

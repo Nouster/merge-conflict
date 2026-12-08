@@ -6,6 +6,15 @@ voir_aussi: [REMOTE, ORIGIN, PULLREQUEST, CLONE]
 docs:
   - titre: GitHub Docs – About forks
     url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-forks
+defis:
+  - affirmation: "Fork et clone désignent la même copie."
+    reponse: faux
+    explication: "Le fork est une copie sur la plateforme, le clone une copie locale."
+    phrase: "Confondre fork (copie sur la plateforme) et clone (copie locale)."
+  - affirmation: "On contribue depuis un fork par une pull request."
+    reponse: vrai
+    explication: "Sans avoir les droits d'écriture sur l'original."
+    phrase: "On contribue par pull request."
 ---
 
 ## Définition

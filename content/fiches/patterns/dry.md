@@ -6,6 +6,15 @@ voir_aussi: [SOLID, INJECTION, REPOSITORY]
 docs:
   - titre: The Pragmatic Programmer – DRY
     url: https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/
+defis:
+  - affirmation: "Fusionner deux codes qui se ressemblent par hasard crée un couplage."
+    reponse: vrai
+    explication: "Ils évolueront différemment."
+    phrase: "Ne pas fusionner ce qui se ressemble par hasard."
+  - affirmation: "DRY ne concerne que le code."
+    reponse: faux
+    explication: "Une règle dupliquée dans la base et la doc viole aussi DRY."
+    phrase: "Croire qu'il ne concerne que le code : une règle dupliquée dans la base, la doc et le code viole aussi DRY."
 ---
 
 ## Définition

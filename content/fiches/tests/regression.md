@@ -6,6 +6,15 @@ voir_aussi: [COUVERTURE, TDD, PARAMETRE]
 docs:
   - titre: Wikipédia – Test de régression
     url: https://fr.wikipedia.org/wiki/Test_de_r%C3%A9gression
+defis:
+  - affirmation: "Ne lancer que les tests du code modifié suffit à attraper les régressions."
+    reponse: faux
+    explication: "Elles apparaissent souvent ailleurs."
+    phrase: "Ne lancer que les tests liés au code modifié : les régressions apparaissent souvent ailleurs."
+  - affirmation: "Chaque bug corrigé laisse un test derrière lui."
+    reponse: vrai
+    explication: "Pour empêcher son retour."
+    phrase: "Chaque bug corrigé laisse un test derrière lui."
 ---
 
 ## Définition

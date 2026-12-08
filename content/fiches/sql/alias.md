@@ -6,6 +6,15 @@ voir_aussi: [JOINTURE, SELECT, VUE]
 docs:
   - titre: Documentation PostgreSQL – Table and Column Aliases
     url: https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-TABLE-ALIASES
+defis:
+  - affirmation: "L'alias d'une colonne est utilisable dans le `WHERE` de la même requête."
+    reponse: faux
+    explication: "Il n'existe pas encore à ce moment-là."
+    phrase: "Utiliser l'alias d'une colonne dans le `WHERE` de la même requête : il n'existe pas encore à ce moment-là."
+  - affirmation: "Un alias est indispensable pour joindre une table avec elle-même."
+    reponse: vrai
+    explication: "Sinon, impossible de distinguer les deux côtés."
+    phrase: "Indispensable pour joindre une table avec elle-même."
 ---
 
 ## Définition

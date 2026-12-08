@@ -6,6 +6,15 @@ voir_aussi: [SELECT, WHERE, COUNT]
 docs:
   - titre: Documentation PostgreSQL – LIMIT et OFFSET
     url: https://www.postgresql.org/docs/current/queries-limit.html
+defis:
+  - affirmation: "`TOP 3` fonctionne en PostgreSQL et SQLite."
+    reponse: faux
+    explication: "C'est la syntaxe de SQL Server."
+    phrase: "Écrire `TOP 3` : c'est la syntaxe de SQL Server, pas celle de PostgreSQL ou SQLite."
+  - affirmation: "`LIMIT` sans `ORDER BY` peut garder des lignes différentes à chaque exécution."
+    reponse: vrai
+    explication: "Il faut toujours trier."
+    phrase: "Toujours avec un `ORDER BY`."
 ---
 
 ## Définition

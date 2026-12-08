@@ -8,6 +8,15 @@ docs:
     url: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
   - titre: The Java Tutorials (JDBC) – Using Prepared Statements
     url: https://docs.oracle.com/javase/tutorial/jdbc/basics/prepared.html
+defis:
+  - affirmation: "JPA protège toujours de l'injection SQL."
+    reponse: faux
+    explication: "Une requête JPQL concaténée est aussi vulnérable."
+    phrase: "Croire que JPA protège toujours : une requête JPQL concaténée est aussi vulnérable."
+  - affirmation: "Un nom de colonne dynamique se contrôle par une liste blanche."
+    reponse: vrai
+    explication: "Les paramètres `?` ne marchent que pour les valeurs."
+    phrase: "Liste blanche pour les noms de colonnes dynamiques."
 ---
 
 ## Définition

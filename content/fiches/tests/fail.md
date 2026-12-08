@@ -6,6 +6,15 @@ voir_aussi: [ECHEC, ASSERTION, JUNIT]
 docs:
   - titre: JUnit 5 User Guide – Assertions
     url: https://docs.junit.org/5.13.0/user-guide/#writing-tests-assertions
+defis:
+  - affirmation: "Pour tester une exception, `assertThrows` vaut mieux que `try … fail() … catch`."
+    reponse: vrai
+    explication: "Plus court et plus clair."
+    phrase: "Utiliser `try { … ; fail(); } catch` pour tester une exception : `assertThrows` fait mieux."
+  - affirmation: "`fail()` sans message suffit à expliquer l'échec."
+    reponse: faux
+    explication: "Toujours un message qui explique pourquoi."
+    phrase: "Toujours un message qui explique pourquoi."
 ---
 
 ## Définition

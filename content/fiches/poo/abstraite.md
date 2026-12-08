@@ -6,6 +6,15 @@ voir_aussi: [INTERFACE, HERITAGE, POLYMORPHISME, ABSTRACTION]
 docs:
   - titre: The Java Tutorials – Abstract Methods and Classes
     url: https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html
+defis:
+  - affirmation: "`new Employe(\"Ana\")` compile si Employe est une classe abstraite."
+    reponse: faux
+    explication: "On ne peut pas instancier une classe abstraite."
+    phrase: "`new Employe(\"Ana\")` ne compile pas."
+  - affirmation: "Une classe abstraite peut avoir un constructeur, des attributs et du code."
+    reponse: vrai
+    explication: "Seul `new` lui est interdit ; ses filles concrètes utilisent son constructeur."
+    phrase: "`abstract class` : pas de `new`, mais peut avoir constructeur, attributs et code."
 ---
 
 ## Définition

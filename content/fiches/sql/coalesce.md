@@ -6,6 +6,15 @@ voir_aussi: ["NULL", SELECT, AGREGAT]
 docs:
   - titre: Documentation PostgreSQL – COALESCE
     url: https://www.postgresql.org/docs/current/functions-conditional.html#FUNCTIONS-COALESCE-NVL-IFNULL
+defis:
+  - affirmation: "`NULL = NULL` n'est pas vrai en SQL."
+    reponse: vrai
+    explication: "Il faut `IS NULL`."
+    phrase: "Croire que `NULL = NULL` est vrai : il faut `IS NULL`, ou `COALESCE` pour comparer."
+  - affirmation: "`COALESCE` n'accepte que deux arguments."
+    reponse: faux
+    explication: "Autant d'arguments qu'on veut."
+    phrase: "Autant d'arguments qu'on veut."
 ---
 
 ## Définition

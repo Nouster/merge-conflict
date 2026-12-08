@@ -6,6 +6,15 @@ voir_aussi: [AGREGATION, HERITAGE, DELEGATION, COUPLAGE]
 docs:
   - titre: Wikipédia – Object composition
     url: https://en.wikipedia.org/wiki/Object_composition
+defis:
+  - affirmation: "Hériter pour réutiliser du code alors que la relation est « a un » est une erreur : c'est de la composition."
+    reponse: vrai
+    explication: "L'héritage exprime « est un »."
+    phrase: "Utiliser l'héritage pour réutiliser du code alors que la relation est « a un » : c'est un cas de composition."
+  - affirmation: "Dans une composition, la partie survit à la disparition du tout."
+    reponse: faux
+    explication: "Elle meurt avec lui ; c'est l'agrégation où elle survit."
+    phrase: "Différence avec l'agrégation : ici, la partie ne survit pas au tout."
 ---
 
 ## Définition

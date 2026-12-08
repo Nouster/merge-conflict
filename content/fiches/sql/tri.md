@@ -6,6 +6,15 @@ voir_aussi: [SELECT, INDEX, AGREGAT]
 docs:
   - titre: Documentation PostgreSQL – Sorting Rows (ORDER BY)
     url: https://www.postgresql.org/docs/current/queries-order.html
+defis:
+  - affirmation: "Paginer avec `LIMIT … OFFSET` sans tri stable peut afficher une ligne deux fois."
+    reponse: vrai
+    explication: "Il faut un ordre garanti."
+    phrase: "Paginer avec `LIMIT … OFFSET` sans tri stable : des lignes apparaissent deux fois."
+  - affirmation: "Sans `ORDER BY`, les lignes sortent dans l'ordre d'insertion."
+    reponse: faux
+    explication: "Aucun ordre n'est garanti."
+    phrase: "Pas d'`ORDER BY`, pas d'ordre garanti."
 ---
 
 ## Définition

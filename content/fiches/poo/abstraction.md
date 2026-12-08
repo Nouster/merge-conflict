@@ -8,6 +8,15 @@ docs:
     url: https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html
   - titre: Wikipédia – Abstraction (informatique)
     url: https://fr.wikipedia.org/wiki/Abstraction_(informatique)
+defis:
+  - affirmation: "Abstraction et encapsulation désignent exactement la même chose."
+    reponse: faux
+    explication: "Elles vont ensemble, mais l'abstraction choisit ce qu'on expose, l'encapsulation protège l'état."
+    phrase: "Confondre abstraction (choisir ce qu'on expose) et encapsulation (protéger l'état interne) : elles vont ensemble mais ne sont pas la même chose."
+  - affirmation: "Créer une interface pour une seule implémentation qui n'en aura jamais d'autre complique le code."
+    reponse: vrai
+    explication: "Abstraire trop tôt ajoute une couche sans bénéfice."
+    phrase: "Abstraire trop tôt : créer une interface pour une seule implémentation qui n'en aura jamais d'autre complique le code."
 ---
 
 ## Définition

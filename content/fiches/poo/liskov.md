@@ -8,6 +8,15 @@ docs:
     url: https://fr.wikipedia.org/wiki/Principe_de_substitution_de_Liskov
   - titre: Wikipédia – SOLID (informatique)
     url: https://fr.wikipedia.org/wiki/SOLID_(informatique)
+defis:
+  - affirmation: "Une fille peut redéfinir une méthode pour lancer `UnsupportedOperationException` sans violer Liskov."
+    reponse: faux
+    explication: "Elle ne respecte plus le contrat de la mère."
+    phrase: "Redéfinir une méthode pour lancer `UnsupportedOperationException` : la fille ne respecte plus le contrat de la mère."
+  - affirmation: "Des `instanceof` pour traiter une fille à part signalent une violation de Liskov."
+    reponse: vrai
+    explication: "La fille devrait être utilisable partout où la mère l'est."
+    phrase: "Signe d'alerte : des `instanceof` pour traiter une fille à part."
 ---
 
 ## Définition

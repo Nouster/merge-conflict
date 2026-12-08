@@ -6,6 +6,15 @@ voir_aussi: [MVC, SOLID, REPOSITORY, INJECTION]
 docs:
   - titre: Wikipédia – Architecture logicielle
     url: https://fr.wikipedia.org/wiki/Architecture_logicielle
+defis:
+  - affirmation: "Les microservices sont le meilleur choix, même pour un petit projet."
+    reponse: faux
+    explication: "La complexité dépasse alors le bénéfice."
+    phrase: "Choisir les microservices pour un petit projet : la complexité dépasse le bénéfice."
+  - affirmation: "Un repository qui appelle le contrôleur fait remonter les dépendances dans le mauvais sens."
+    reponse: vrai
+    explication: "Elles doivent aller vers le métier."
+    phrase: "Laisser les dépendances remonter (le repository qui appelle le contrôleur)."
 ---
 
 ## Définition

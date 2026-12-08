@@ -6,6 +6,15 @@ voir_aussi: [COUPLAGE, ENCAPSULATION, DELEGATION]
 docs:
   - titre: Wikipédia – Loi de Déméter
     url: https://fr.wikipedia.org/wiki/Loi_de_D%C3%A9m%C3%A9ter
+defis:
+  - affirmation: "`stream().filter().map()` viole la loi de Déméter."
+    reponse: faux
+    explication: "Ces chaînes ne traversent pas l'intérieur d'objets métier."
+    phrase: "L'appliquer à l'aveugle aux flux et aux objets de données (`stream().filter().map()`, `record`) : ce n'est pas une violation, ces chaînes ne traversent pas l'intérieur d'objets métier."
+  - affirmation: "`a.getB().getC().faire()` expose des détails internes."
+    reponse: vrai
+    explication: "Chaque `get` révèle la structure d'un autre objet."
+    phrase: "Les « trains d'appels » `a.getB().getC().faire()` : chaque `get` expose un détail interne."
 ---
 
 ## Définition

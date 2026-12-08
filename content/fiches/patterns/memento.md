@@ -6,6 +6,15 @@ voir_aussi: [COMMANDE, ETAT, PROTOTYPE]
 docs:
   - titre: Refactoring.Guru – Mémento
     url: https://refactoring.guru/fr/design-patterns/memento
+defis:
+  - affirmation: "Le code extérieur peut modifier un memento."
+    reponse: faux
+    explication: "Le memento est immuable et opaque."
+    phrase: "Le memento est immuable et opaque."
+  - affirmation: "Sauvegarder des objets modifiables par référence fait changer la sauvegarde avec l'objet."
+    reponse: vrai
+    explication: "Il faut copier l'état."
+    phrase: "Sauvegarder des objets modifiables par référence : la sauvegarde change avec l'objet."
 ---
 
 ## Définition

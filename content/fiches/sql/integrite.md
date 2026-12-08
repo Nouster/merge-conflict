@@ -6,6 +6,15 @@ voir_aussi: [CONTRAINTE, TRANSACTION, ETRANGERE, ACID]
 docs:
   - titre: Documentation PostgreSQL – Constraints
     url: https://www.postgresql.org/docs/current/ddl-constraints.html
+defis:
+  - affirmation: "L'intégrité doit être garantie par la base elle-même."
+    reponse: vrai
+    explication: "Pas seulement par l'application."
+    phrase: "Garantie par la base elle-même."
+  - affirmation: "Désactiver les clés étrangères pour un import est une bonne simplification."
+    reponse: faux
+    explication: "On risque des données incohérentes."
+    phrase: "Désactiver les clés étrangères pour « simplifier » un import."
 ---
 
 ## Définition

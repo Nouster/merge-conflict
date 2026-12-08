@@ -6,6 +6,15 @@ voir_aussi: [INJECTION, MVC, ARCHITECTURE]
 docs:
   - titre: Martin Fowler – Repository (Catalog of Patterns of Enterprise Application Architecture)
     url: https://martinfowler.com/eaaCatalog/repository.html
+defis:
+  - affirmation: "Un repository peut exposer des `ResultSet` dans son interface."
+    reponse: faux
+    explication: "Les détails de stockage doivent rester cachés."
+    phrase: "Laisser fuir des détails de stockage (requêtes SQL, `ResultSet`) dans l'interface."
+  - affirmation: "Un repository se remplace facilement par une version en mémoire dans les tests."
+    reponse: vrai
+    explication: "Le métier dépend de son interface."
+    phrase: "Facile à remplacer par une version en mémoire dans les tests."
 ---
 
 ## Définition

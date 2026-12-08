@@ -6,6 +6,15 @@ voir_aussi: [LAMBDA, DELEGATION, IMMUABLE]
 docs:
   - titre: Javadoc – java.util.stream
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html
+defis:
+  - affirmation: "Réutiliser un stream déjà consommé lève une `IllegalStateException`."
+    reponse: vrai
+    explication: "Un stream ne sert qu'une fois."
+    phrase: "Réutiliser un stream déjà consommé : `IllegalStateException`."
+  - affirmation: "Un stream exécute `filter` et `map` même sans opération terminale."
+    reponse: faux
+    explication: "Il est paresseux : rien ne tourne sans terminale."
+    phrase: "Paresseux : rien ne tourne sans terminale."
 ---
 
 ## Définition

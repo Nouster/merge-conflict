@@ -6,6 +6,15 @@ voir_aussi: [COUVERTURE, SONAR, MUTATION]
 docs:
   - titre: JaCoCo – Java Code Coverage Library
     url: https://www.jacoco.org/jacoco/
+defis:
+  - affirmation: "Pour JaCoCo, une ligne rouge n'a jamais été exécutée par les tests."
+    reponse: vrai
+    explication: "Vert : exécutée."
+    phrase: "Vert : exécuté ; rouge : jamais exécuté."
+  - affirmation: "100 % de couverture JaCoCo garantit que tout est vérifié."
+    reponse: faux
+    explication: "Une ligne exécutée n'est pas une ligne vérifiée."
+    phrase: "Viser 100 % : une ligne exécutée n'est pas une ligne vérifiée, il faut des assertions."
 ---
 
 ## Définition

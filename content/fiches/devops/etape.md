@@ -6,6 +6,15 @@ voir_aussi: [JOB, PIPELINE, BUILD]
 docs:
   - titre: GitHub Docs – GitHub Actions
     url: https://docs.github.com/en/actions
+defis:
+  - affirmation: "`|| true` peut masquer l'erreur d'une étape."
+    reponse: vrai
+    explication: "L'échec passe inaperçu."
+    phrase: "Masquer une erreur avec `|| true`."
+  - affirmation: "Une action tierce s'utilise sans fixer sa version."
+    reponse: faux
+    explication: "On fixe toujours la version."
+    phrase: "Utiliser une action tierce sans fixer sa version."
 ---
 
 ## Définition

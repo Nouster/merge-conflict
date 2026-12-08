@@ -6,6 +6,15 @@ voir_aussi: [CLASSE, PRIVE, ACCESSEUR, STATIQUE, FINAL]
 docs:
   - titre: The Java Tutorials – Declaring Member Variables
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/variables.html
+defis:
+  - affirmation: "Modifier un attribut `static` depuis un objet le modifie pour tous les objets."
+    reponse: vrai
+    explication: "Il est partagé par toute la classe."
+    phrase: "Un attribut `static` est partagé par tous les objets : le modifier depuis un objet le modifie pour tous."
+  - affirmation: "Les attributs sont `public` par défaut, et c'est la bonne pratique."
+    reponse: faux
+    explication: "On les déclare `private` pour garder l'objet cohérent."
+    phrase: "`private` par défaut, `final` quand la valeur ne doit plus changer."
 ---
 
 ## Définition

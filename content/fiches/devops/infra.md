@@ -6,6 +6,15 @@ voir_aussi: [ENVIRONNEMENT, SERVEUR, KUBERNETES]
 docs:
   - titre: HashiCorp – What is Terraform?
     url: https://developer.hashicorp.com/terraform/intro
+defis:
+  - affirmation: "Modifier l'infrastructure dans la console garde le code à jour."
+    reponse: faux
+    explication: "Le code ne décrit plus la réalité."
+    phrase: "Modifier l'infrastructure à la main dans la console : le code ne décrit plus la réalité."
+  - affirmation: "On relit le plan avant de l'appliquer."
+    reponse: vrai
+    explication: "Pour voir ce qui va changer."
+    phrase: "Plan relu, puis appliqué."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [ARCHITECTURE, OBSERVATEUR, REPOSITORY]
 docs:
   - titre: Wikipédia – Modèle-vue-contrôleur
     url: https://fr.wikipedia.org/wiki/Mod%C3%A8le-vue-contr%C3%B4leur
+defis:
+  - affirmation: "Dans MVC, le modèle connaît la vue qui l'affiche."
+    reponse: faux
+    explication: "Il ne connaît ni la vue ni le contrôleur."
+    phrase: "Le modèle ne connaît ni la vue ni le contrôleur."
+  - affirmation: "Mettre les règles métier dans le contrôleur donne un « contrôleur obèse »."
+    reponse: vrai
+    explication: "Contrôleurs minces, services riches."
+    phrase: "Mettre des règles métier dans le contrôleur (« contrôleur obèse »)."
 ---
 
 ## Définition

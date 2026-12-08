@@ -6,6 +6,15 @@ voir_aussi: [NEW, INTERFACE, COUPLAGE, SINGLETON]
 docs:
   - titre: Wikipédia – Fabrique (patron de conception)
     url: https://fr.wikipedia.org/wiki/Fabrique_(patron_de_conception)
+defis:
+  - affirmation: "`List.of(...)` et `LocalDate.of(...)` sont des méthodes de fabrique."
+    reponse: vrai
+    explication: "Le JDK en est plein."
+    phrase: "Le JDK en est plein : `List.of(...)`, `Optional.of(...)`, `LocalDate.of(...)`."
+  - affirmation: "Une fabrique est utile même pour une seule classe qui ne changera jamais."
+    reponse: faux
+    explication: "Elle ajoute alors une complexité inutile."
+    phrase: "Créer une fabrique pour une seule classe qui ne changera jamais : complexité inutile."
 ---
 
 ## Définition

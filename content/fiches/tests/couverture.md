@@ -8,6 +8,15 @@ docs:
     url: https://www.jacoco.org/jacoco/
   - titre: Martin Fowler – Test Coverage
     url: https://martinfowler.com/bliki/TestCoverage.html
+defis:
+  - affirmation: "Une ligne couverte par un test est une ligne vérifiée."
+    reponse: faux
+    explication: "Un test sans assertion couvre sans rien prouver."
+    phrase: "Croire qu'une ligne couverte est vérifiée : un test sans assertion couvre sans rien prouver."
+  - affirmation: "La couverture des branches révèle plus que celle des lignes."
+    reponse: vrai
+    explication: "Un `if` peut être couvert d'un seul côté."
+    phrase: "Regarder les branches, pas seulement les lignes."
 ---
 
 ## Définition

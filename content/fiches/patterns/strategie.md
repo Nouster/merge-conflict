@@ -6,6 +6,15 @@ voir_aussi: [FABRIQUE, ETAT, OBSERVATEUR]
 docs:
   - titre: Refactoring.Guru – Stratégie
     url: https://refactoring.guru/fr/design-patterns/strategy
+defis:
+  - affirmation: "Une stratégie demande toujours une hiérarchie de classes."
+    reponse: faux
+    explication: "En Java moderne, souvent une lambda suffit."
+    phrase: "En Java moderne : souvent une lambda."
+  - affirmation: "Un `switch` sur le type d'algorithme est ce que la Stratégie remplace."
+    reponse: vrai
+    explication: "On passe la stratégie au lieu de tester."
+    phrase: "Garder un `switch` sur le type d'algorithme au lieu de passer la stratégie."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [COLONNE, LIGNE, CLE, RELATIONNEL]
 docs:
   - titre: Documentation PostgreSQL – CREATE TABLE
     url: https://www.postgresql.org/docs/current/sql-createtable.html
+defis:
+  - affirmation: "Des nombres stockés en texte se trient mal."
+    reponse: vrai
+    explication: "« 10 » passe avant « 9 »."
+    phrase: "Choisir un type texte pour des nombres ou des dates : tris et calculs faux."
+  - affirmation: "Une table peut se passer de clé primaire sans conséquence."
+    reponse: faux
+    explication: "Toujours une clé primaire."
+    phrase: "Toujours une clé primaire."
 ---
 
 ## Définition

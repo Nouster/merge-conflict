@@ -6,6 +6,15 @@ voir_aussi: [HERITAGE, INTERFACE, ABSTRAITE]
 docs:
   - titre: Tutoriel Java (Oracle) – Inheritance
     url: https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html
+defis:
+  - affirmation: "Une classe Java peut faire `extends` de plusieurs classes."
+    reponse: faux
+    explication: "Héritage d'une seule classe ; les interfaces passent par `implements`."
+    phrase: "Héritage d'une seule classe."
+  - affirmation: "`extends` exprime une relation « est un »."
+    reponse: vrai
+    explication: "Pour « a un », on préfère la composition."
+    phrase: "Relation « est un »."
 ---
 
 ## Définition

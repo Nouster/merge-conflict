@@ -6,6 +6,15 @@ voir_aussi: [ANNOTATION, JUNIT, FIXTURE]
 docs:
   - titre: Guide utilisateur JUnit 5
     url: https://junit.org/junit5/docs/current/user-guide/
+defis:
+  - affirmation: "`@BeforeEach` est lancée avant chaque test."
+    reponse: vrai
+    explication: "Chaque test part d'un état neuf."
+    phrase: "Lancée avant chaque test."
+  - affirmation: "`@BeforeEach` et `@BeforeAll` font la même chose."
+    reponse: faux
+    explication: "`@BeforeAll` est lancée une seule fois pour toute la classe."
+    phrase: "Confondre avec `@BeforeAll`, lancé une seule fois pour toute la classe."
 ---
 
 ## Définition

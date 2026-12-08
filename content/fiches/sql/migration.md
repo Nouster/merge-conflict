@@ -6,6 +6,15 @@ voir_aussi: [SCHEMA, TRANSACTION, INTEGRITE]
 docs:
   - titre: Documentation Flyway – Migrations
     url: https://documentation.red-gate.com/fd/migrations-271585107.html
+defis:
+  - affirmation: "Modifier une migration déjà appliquée en production fait refuser le démarrage à Flyway."
+    reponse: vrai
+    explication: "On en ajoute une nouvelle."
+    phrase: "Modifier une migration déjà appliquée en production : les bases ne sont plus identiques, Flyway refuse de démarrer."
+  - affirmation: "Une migration peut être modifiée après avoir été appliquée."
+    reponse: faux
+    explication: "Jamais : on en ajoute une."
+    phrase: "Jamais modifiée après coup : on en ajoute une."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [CONTRAINTE, PRIMAIRE, INDEX]
 docs:
   - titre: Documentation PostgreSQL – Constraints
     url: https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS
+defis:
+  - affirmation: "Une contrainte `UNIQUE` accepte en général plusieurs `NULL`."
+    reponse: vrai
+    explication: "NULL n'est égal à rien."
+    phrase: "Oublier que plusieurs NULL sont en général acceptés."
+  - affirmation: "Vérifier les doublons dans le code Java suffit, même avec des accès simultanés."
+    reponse: faux
+    explication: "Deux requêtes simultanées passent quand même."
+    phrase: "Vérifier les doublons seulement dans le code Java : deux requêtes simultanées passent quand même."
 ---
 
 ## Définition

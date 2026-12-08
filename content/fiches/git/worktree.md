@@ -6,6 +6,15 @@ voir_aussi: [BRANCHE, STASH, SWITCH]
 docs:
   - titre: Documentation Git – git worktree
     url: https://git-scm.com/docs/git-worktree
+defis:
+  - affirmation: "Une même branche ne peut pas être ouverte dans deux worktrees."
+    reponse: vrai
+    explication: "Git refuse."
+    phrase: "Ouvrir la même branche dans deux dossiers : Git refuse, une branche n'a qu'un worktree."
+  - affirmation: "Supprimer le dossier d'un worktree à la main suffit à le fermer."
+    reponse: faux
+    explication: "La référence reste : `git worktree prune` ou `remove`."
+    phrase: "Supprimer le dossier à la main : la référence reste, il faut `git worktree prune`."
 ---
 
 ## Définition

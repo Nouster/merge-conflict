@@ -8,6 +8,15 @@ docs:
     url: https://martinfowler.com/articles/mocksArentStubs.html
   - titre: Javadoc – Mockito
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html
+defis:
+  - affirmation: "Mocker une bibliothèque qu'on ne possède pas est un piège."
+    reponse: vrai
+    explication: "On passe par un adaptateur à soi."
+    phrase: "Mocker des classes qu'on ne possède pas (une bibliothèque) au lieu d'un adaptateur à soi."
+  - affirmation: "On mocke aussi les objets valeur comme `String` ou `LocalDate`."
+    reponse: faux
+    explication: "On utilise les vrais."
+    phrase: "Mocker des objets valeur simples (`String`, `LocalDate`) : utiliser les vrais."
 ---
 
 ## Définition

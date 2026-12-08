@@ -6,6 +6,15 @@ voir_aussi: [STUB, MOCKITO, VERIFY]
 docs:
   - titre: Javadoc – Mockito
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html
+defis:
+  - affirmation: "Sans `when`, un mock Mockito renvoie 0, null ou false."
+    reponse: vrai
+    explication: "Des valeurs par défaut."
+    phrase: "Oublier de programmer une réponse : un mock Mockito renvoie 0, null ou false par défaut."
+  - affirmation: "`when(...)` s'utilise aussi sur une méthode `void`."
+    reponse: faux
+    explication: "Il faut `doThrow(...).when(objet).methode()`."
+    phrase: "Écrire `when(...)` sur une méthode `void` : il faut `doThrow(...).when(objet).methode()`."
 ---
 
 ## Définition

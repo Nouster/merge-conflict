@@ -6,6 +6,15 @@ voir_aussi: [RUNNER, IMAGE, MAVEN]
 docs:
   - titre: GitHub Docs – Caching dependencies to speed up workflows
     url: https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows
+defis:
+  - affirmation: "Une clé de cache qui ne change jamais est idéale."
+    reponse: faux
+    explication: "On garde des dépendances périmées."
+    phrase: "Une clé qui ne change jamais : on garde des dépendances périmées."
+  - affirmation: "On peut jeter un cache sans risque."
+    reponse: vrai
+    explication: "Il évite seulement de refaire un travail."
+    phrase: "Un cache se jette sans risque."
 ---
 
 ## Définition

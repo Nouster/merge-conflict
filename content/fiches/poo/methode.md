@@ -6,6 +6,15 @@ voir_aussi: [CLASSE, SURCHARGE, REDEFINITION, STATIQUE]
 docs:
   - titre: The Java Tutorials – Defining Methods
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html
+defis:
+  - affirmation: "Le type de retour fait partie de la signature d'une méthode."
+    reponse: faux
+    explication: "Signature = nom + types des paramètres."
+    phrase: "Signature = nom + types des paramètres (pas le type de retour)."
+  - affirmation: "Réaffecter un paramètre dans une méthode ne change pas la variable de l'appelant."
+    reponse: vrai
+    explication: "Java passe les paramètres par valeur."
+    phrase: "Les paramètres sont passés **par valeur** : réaffecter un paramètre dans la méthode ne change pas la variable de l'appelant (mais modifier l'objet référencé, si)."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [BDD, CONTRAT, INTEGRATION]
 docs:
   - titre: Cucumber – Gherkin Reference
     url: https://cucumber.io/docs/gherkin/reference/
+defis:
+  - affirmation: "Les scénarios Gherkin s'écrivent seul, sans le métier."
+    reponse: faux
+    explication: "Leur valeur, c'est d'être relus avec le métier."
+    phrase: "Écrire les scénarios seul dans son coin : leur valeur, c'est d'être relus avec le métier."
+  - affirmation: "Les scénarios Gherkin sont exécutés par Cucumber."
+    reponse: vrai
+    explication: "Lisibles par tous, exécutables."
+    phrase: "Des scénarios lisibles par tous, exécutés par Cucumber."
 ---
 
 ## Définition

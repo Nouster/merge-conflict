@@ -8,6 +8,15 @@ docs:
     url: https://martinfowler.com/bliki/TestDouble.html
   - titre: Martin Fowler – Mocks Aren't Stubs
     url: https://martinfowler.com/articles/mocksArentStubs.html
+defis:
+  - affirmation: "« Mock » est le bon nom pour toutes les doublures."
+    reponse: faux
+    explication: "Il y a cinq familles : dummy, stub, spy, mock, fake."
+    phrase: "Cinq familles : dummy, stub, spy, mock, fake."
+  - affirmation: "Remplacer trop de dépendances peut faire qu'un test ne vérifie plus rien de réel."
+    reponse: vrai
+    explication: "Choisir la doublure la plus simple qui suffit."
+    phrase: "Remplacer tant de dépendances que le test ne vérifie plus rien de réel."
 ---
 
 ## Définition

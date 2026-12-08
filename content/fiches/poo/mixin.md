@@ -8,6 +8,15 @@ docs:
     url: https://fr.wikipedia.org/wiki/Trait_(programmation)
   - titre: The Java Tutorials – Default Methods
     url: https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html
+defis:
+  - affirmation: "En Java, un mixin s'écrit avec une interface et des méthodes `default`."
+    reponse: vrai
+    explication: "PHP parle de trait, Ruby de module."
+    phrase: "En Java : interfaces + méthodes `default`."
+  - affirmation: "Un mixin Java peut stocker son propre état dans des attributs d'instance."
+    reponse: faux
+    explication: "Une interface n'en a pas ; il s'appuie sur des méthodes que la classe fournit."
+    phrase: "Une interface ne peut pas avoir d'attributs d'instance : le mixin s'appuie sur des méthodes abstraites (`creeLe()`) que la classe fournit."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [TRUNK, BRANCHE, MERGE, TAG]
 docs:
   - titre: A successful Git branching model (Vincent Driessen)
     url: https://nvie.com/posts/a-successful-git-branching-model/
+defis:
+  - affirmation: "Git flow est idéal pour une application livrée dix fois par jour."
+    reponse: faux
+    explication: "Ses branches longues créent des conflits ; il convient aux livraisons par versions."
+    phrase: "L'appliquer à une application livrée dix fois par jour : les branches longues créent des conflits."
+  - affirmation: "Dans Git flow, un `hotfix/` doit aussi être reporté dans `develop`."
+    reponse: vrai
+    explication: "Sinon, le bug revient à la version suivante."
+    phrase: "Oublier de reporter un `hotfix/` dans `develop` : le bug revient à la version suivante."
 ---
 
 ## Définition

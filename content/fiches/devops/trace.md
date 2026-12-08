@@ -6,6 +6,15 @@ voir_aussi: [OBSERVABILITE, LOG, MONITORING]
 docs:
   - titre: Documentation OpenTelemetry – Traces
     url: https://opentelemetry.io/docs/concepts/signals/traces/
+defis:
+  - affirmation: "Un service qui ne transmet pas l'en-tête coupe la trace en deux."
+    reponse: vrai
+    explication: "L'identifiant doit passer à chaque appel."
+    phrase: "Un service qui ne transmet pas l'en-tête : la trace se coupe en deux."
+  - affirmation: "Sur un gros trafic, on trace 100 % des requêtes."
+    reponse: faux
+    explication: "On échantillonne."
+    phrase: "Tout tracer à 100 % sur un gros trafic : on échantillonne."
 ---
 
 ## Définition

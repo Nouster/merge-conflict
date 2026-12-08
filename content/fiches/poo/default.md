@@ -6,6 +6,15 @@ voir_aussi: [INTERFACE, MIXIN, ABSTRAITE]
 docs:
   - titre: Tutoriel Java (Oracle) – Default Methods
     url: https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html
+defis:
+  - affirmation: "Une méthode `default` permet de donner des attributs d'instance à une interface."
+    reponse: faux
+    explication: "Une interface ne peut toujours pas avoir d'état."
+    phrase: "S'en servir pour donner un état à une interface : elle ne peut toujours pas avoir d'attribut d'instance."
+  - affirmation: "Une classe qui implémente deux interfaces avec la même méthode `default` doit la redéfinir."
+    reponse: vrai
+    explication: "Sinon, l'appel serait ambigu."
+    phrase: "Une classe qui implémente deux interfaces avec la même méthode `default` doit la redéfinir."
 ---
 
 ## Définition

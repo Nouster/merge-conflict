@@ -6,6 +6,15 @@ voir_aussi: [PROPERTY, MUTATION, CHARGE]
 docs:
   - titre: Google – OSS-Fuzz
     url: https://google.github.io/oss-fuzz/
+defis:
+  - affirmation: "Le fuzzing trouve en tournant longtemps, en continu."
+    reponse: vrai
+    explication: "Pas en une seule exécution."
+    phrase: "Le lancer une seule fois : le fuzzing trouve en tournant longtemps, en continu."
+  - affirmation: "Vérifier que le code ne plante pas suffit en fuzzing."
+    reponse: faux
+    explication: "Les mauvaises réponses silencieuses passent alors."
+    phrase: "Ne vérifier que « ça ne plante pas » : les mauvaises réponses silencieuses passent."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [INJECTION, REPOSITORY, ADAPTATEUR]
 docs:
   - titre: Alistair Cockburn – Hexagonal Architecture
     url: https://alistair.cockburn.us/hexagonal-architecture/
+defis:
+  - affirmation: "En architecture hexagonale, le domaine se teste sans base ni réseau."
+    reponse: vrai
+    explication: "Il ne dépend d'aucun framework."
+    phrase: "Le domaine se teste sans base ni réseau."
+  - affirmation: "Une annotation JPA dans le domaine respecte l'architecture hexagonale."
+    reponse: faux
+    explication: "La dépendance repart dans le mauvais sens."
+    phrase: "Importer une classe du framework (annotation JPA, client HTTP) dans le domaine : la dépendance repart dans le mauvais sens."
 ---
 
 ## Définition

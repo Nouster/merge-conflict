@@ -8,6 +8,15 @@ docs:
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html
   - titre: Martin Fowler – Test Double
     url: https://martinfowler.com/bliki/TestDouble.html
+defis:
+  - affirmation: "`when(spy.get(0))` n'appelle pas la vraie méthode."
+    reponse: faux
+    explication: "Elle est appelée pendant la préparation : utiliser `doReturn(...).when(spy)`."
+    phrase: "Écrire `when(spy.get(0))` : la vraie méthode est appelée pendant la préparation et peut lever une exception. Utiliser `doReturn(...).when(spy)`."
+  - affirmation: "Un spy travaille sur une copie de l'objet passé."
+    reponse: vrai
+    explication: "Pas sur l'objet lui-même."
+    phrase: "Oublier qu'un spy travaille sur une copie de l'objet passé."
 ---
 
 ## Définition

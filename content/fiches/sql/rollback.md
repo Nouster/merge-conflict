@@ -8,6 +8,15 @@ docs:
     url: https://www.postgresql.org/docs/current/sql-rollback.html
   - titre: Documentation PostgreSQL – SAVEPOINT
     url: https://www.postgresql.org/docs/current/sql-savepoint.html
+defis:
+  - affirmation: "En auto-commit, il n'y a rien à annuler avec `ROLLBACK`."
+    reponse: vrai
+    explication: "Chaque requête est déjà validée seule."
+    phrase: "Oublier qu'en auto-commit chaque requête est validée seule : rien à annuler."
+  - affirmation: "`ROLLBACK` peut annuler ce qui a déjà été validé par `COMMIT`."
+    reponse: faux
+    explication: "Impossible après `COMMIT`."
+    phrase: "Impossible après `COMMIT`."
 ---
 
 ## Définition

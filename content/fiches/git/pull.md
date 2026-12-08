@@ -6,6 +6,15 @@ voir_aussi: [FETCH, PUSH, MERGE, REBASE]
 docs:
   - titre: Documentation Git – git pull
     url: https://git-scm.com/docs/git-pull
+defis:
+  - affirmation: "`git pull` ne peut pas créer de conflit."
+    reponse: faux
+    explication: "Il fait un merge (ou un rebase), qui peut en créer."
+    phrase: "Ne pas savoir que `pull` peut créer des conflits."
+  - affirmation: "`git pull --rebase` garde un historique linéaire."
+    reponse: vrai
+    explication: "Pas de commit de fusion."
+    phrase: "`--rebase` pour un historique linéaire."
 ---
 
 ## Définition

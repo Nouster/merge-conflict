@@ -6,6 +6,15 @@ voir_aussi: [ETRANGERE, INTEGRITE, DELETE]
 docs:
   - titre: Documentation PostgreSQL – Foreign Keys
     url: https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK
+defis:
+  - affirmation: "Un seul `DELETE` en cascade peut vider des tables entières."
+    reponse: vrai
+    explication: "D'où la prudence."
+    phrase: "La mettre partout par confort : un seul `DELETE` peut vider des tables entières."
+  - affirmation: "`CASCADE` est le comportement par défaut d'une clé étrangère."
+    reponse: faux
+    explication: "Le défaut est `RESTRICT`."
+    phrase: "Sinon `RESTRICT`, le comportement par défaut."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [COMMIT, DIFF, REFLOG, BLAME]
 docs:
   - titre: Documentation Git – git log
     url: https://git-scm.com/docs/git-log
+defis:
+  - affirmation: "`git log --oneline --graph` donne une vue d'ensemble de l'historique."
+    reponse: vrai
+    explication: "Une ligne par commit, avec les branches."
+    phrase: "`--oneline --graph` pour une vue d'ensemble."
+  - affirmation: "`git log` montre les commits supprimés par un reset."
+    reponse: faux
+    explication: "C'est le rôle de `reflog`."
+    phrase: "Croire que `git log` montre les commits supprimés par un reset : c'est le rôle de `reflog`."
 ---
 
 ## Définition

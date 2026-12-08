@@ -6,6 +6,15 @@ voir_aussi: [INJECTION, STRATEGIE, ARCHITECTURE]
 docs:
   - titre: Wikipédia – SOLID (informatique)
     url: https://fr.wikipedia.org/wiki/SOLID_(informatique)
+defis:
+  - affirmation: "Inversion de dépendances et injection de dépendances, c'est la même chose."
+    reponse: faux
+    explication: "L'une est un principe, l'autre une technique."
+    phrase: "Confondre inversion de dépendances (principe) et injection de dépendances (technique)."
+  - affirmation: "SOLID se dose selon la taille du projet."
+    reponse: vrai
+    explication: "Appliqué de façon dogmatique, il multiplie les interfaces."
+    phrase: "Avec mesure, selon la taille du projet."
 ---
 
 ## Définition

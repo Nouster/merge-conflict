@@ -6,6 +6,15 @@ voir_aussi: [CHARGE, JUNIT, MUTATION]
 docs:
   - titre: OpenJDK – JMH
     url: https://github.com/openjdk/jmh
+defis:
+  - affirmation: "`System.nanoTime()` dans un `main` donne une mesure fiable."
+    reponse: faux
+    explication: "On mesure le JIT qui chauffe."
+    phrase: "Chronométrer avec `System.nanoTime()` dans un `main` : on mesure le JIT qui chauffe."
+  - affirmation: "Si le résultat calculé n'est pas utilisé, la JVM peut supprimer le code mesuré."
+    reponse: vrai
+    explication: "La mesure tombe à zéro."
+    phrase: "Ne pas utiliser le résultat calculé : la JVM peut supprimer le code, et la mesure tombe à zéro."
 ---
 
 ## Définition

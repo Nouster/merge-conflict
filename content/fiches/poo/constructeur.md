@@ -6,6 +6,15 @@ voir_aussi: [NEW, THIS, SUPER, SURCHARGE]
 docs:
   - titre: The Java Tutorials – Providing Constructors for Your Classes
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html
+defis:
+  - affirmation: "`void Commande(...)` déclare un constructeur de la classe Commande."
+    reponse: faux
+    explication: "Avec un type de retour, c'est une méthode ordinaire."
+    phrase: "Écrire `void Commande(...)` : ce n'est plus un constructeur mais une méthode ordinaire."
+  - affirmation: "Dès qu'on écrit un constructeur avec paramètres, Java ne fournit plus le constructeur sans paramètre."
+    reponse: vrai
+    explication: "Il faut l'écrire soi-même si on en a besoin."
+    phrase: "Dès qu'on écrit un constructeur avec paramètres, Java ne fournit plus le constructeur sans paramètre par défaut."
 ---
 
 ## Définition

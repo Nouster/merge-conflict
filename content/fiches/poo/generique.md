@@ -6,6 +6,15 @@ voir_aussi: [CLASSE, CAST, INTERFACE]
 docs:
   - titre: Tutoriel Java (Oracle) – Generics
     url: https://docs.oracle.com/javase/tutorial/java/generics/index.html
+defis:
+  - affirmation: "Le type générique est effacé à l'exécution : `new T()` est impossible."
+    reponse: vrai
+    explication: "Il n'existe qu'à la compilation."
+    phrase: "Croire que le type existe à l'exécution : il est effacé, on ne peut pas faire `new T()`."
+  - affirmation: "Utiliser `List` sans `<…>` garde les mêmes vérifications qu'avec `List<String>`."
+    reponse: faux
+    explication: "Le type brut perd toutes les vérifications."
+    phrase: "Utiliser le type brut `List` sans `<…>` : on perd toutes les vérifications."
 ---
 
 ## Définition

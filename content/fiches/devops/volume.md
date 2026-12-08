@@ -6,6 +6,15 @@ voir_aussi: [CONTENEUR, DOCKER, COMPOSE]
 docs:
   - titre: Documentation Docker – Volumes
     url: https://docs.docker.com/engine/storage/volumes/
+defis:
+  - affirmation: "Une base en conteneur sans volume garde ses données après suppression du conteneur."
+    reponse: faux
+    explication: "Tout est perdu."
+    phrase: "Lancer une base en conteneur sans volume : tout est perdu à la suppression."
+  - affirmation: "Un volume se sauvegarde comme n'importe quelle donnée."
+    reponse: vrai
+    explication: "Il survit au conteneur, pas à une panne disque."
+    phrase: "À sauvegarder comme n'importe quelle donnée."
 ---
 
 ## Définition

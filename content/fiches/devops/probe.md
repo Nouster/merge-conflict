@@ -6,6 +6,15 @@ voir_aussi: [POD, KUBERNETES, RESILIENCE]
 docs:
   - titre: Documentation Kubernetes – Liveness, Readiness and Startup Probes
     url: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+defis:
+  - affirmation: "Une liveness probe doit vérifier la base de données."
+    reponse: faux
+    explication: "Si la base tombe, tous les pods redémarrent en boucle."
+    phrase: "Une liveness qui vérifie la base de données : la base tombe, tous les pods redémarrent en boucle."
+  - affirmation: "La readiness empêche d'envoyer du trafic à un pod pas encore prêt."
+    reponse: vrai
+    explication: "La liveness, elle, redémarre ce qui est figé."
+    phrase: "Readiness : pas de trafic avant d'être prêt."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [COLONNE, TABLE, "NULL"]
 docs:
   - titre: Documentation PostgreSQL – Data Types
     url: https://www.postgresql.org/docs/current/datatype.html
+defis:
+  - affirmation: "En `REAL`, 0.1 + 0.2 ne fait pas exactement 0.3."
+    reponse: vrai
+    explication: "Pour l'argent, `DECIMAL`."
+    phrase: "Stocker un prix en `REAL` (virgule flottante) : 0.1 + 0.2 n'y fait pas exactement 0.3."
+  - affirmation: "Stocker des dates en `TEXT` ne change rien aux tris."
+    reponse: faux
+    explication: "Les tris et calculs de dates deviennent faux."
+    phrase: "Mettre des dates dans une colonne `TEXT` : le tri et les calculs de dates deviennent faux."
 ---
 
 ## Définition

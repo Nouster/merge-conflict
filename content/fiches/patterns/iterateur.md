@@ -8,6 +8,15 @@ docs:
     url: https://refactoring.guru/fr/design-patterns/iterator
   - titre: Javadoc – Iterator
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Iterator.html
+defis:
+  - affirmation: "On peut supprimer un élément de la collection pendant un for-each sans risque."
+    reponse: faux
+    explication: "`ConcurrentModificationException` ; il faut `iterator.remove()`."
+    phrase: "Modifier la collection pendant le parcours : `ConcurrentModificationException`."
+  - affirmation: "Une classe `Iterable` peut être parcourue avec une boucle for-each."
+    reponse: vrai
+    explication: "`Iterable` + `Iterator` = for-each."
+    phrase: "`Iterable` + `Iterator` = boucle `for-each`."
 ---
 
 ## Définition

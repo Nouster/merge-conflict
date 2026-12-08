@@ -6,6 +6,15 @@ voir_aussi: [PROTOTYPE, COMPOSITE, FABRIQUE]
 docs:
   - titre: Refactoring.Guru – Prototype
     url: https://refactoring.guru/fr/design-patterns/prototype
+defis:
+  - affirmation: "Par défaut, `clone()` fait une copie superficielle."
+    reponse: vrai
+    explication: "Les objets contenus sont partagés."
+    phrase: "Compter sur `clone()` : par défaut, il fait une copie superficielle."
+  - affirmation: "Il faut copier en profondeur même les objets immuables."
+    reponse: faux
+    explication: "Inutile : on peut les partager."
+    phrase: "Copier en profondeur des objets immuables : inutile, on peut les partager."
 ---
 
 ## Définition
