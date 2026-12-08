@@ -3,77 +3,102 @@
   "theme": "git",
   "level": 3,
   "title": "Réparer l'histoire",
-  "width": 10,
-  "height": 11,
+  "dense": true,
+  "width": 13,
+  "height": 14,
   "mystery": {
     "answer": "PULLREQUEST",
     "clue": "Demande de fusion qu'on relit et commente avant de l'accepter.",
     "fact": "GitLab parle de merge request. Sur GitHub, la fonctionnalité existe depuis 2008.",
     "cells": [
       [
-        3,
-        6
-      ],
-      [
         9,
         1
       ],
       [
-        9,
-        7
-      ],
-      [
-        1,
-        4
-      ],
-      [
         0,
-        2
+        8
       ],
       [
-        7,
+        12,
+        9
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        12,
         3
       ],
       [
         6,
-        0
+        8
       ],
       [
-        9,
-        6
-      ],
-      [
-        3,
-        2
-      ],
-      [
-        4,
-        7
+        0,
+        3
       ],
       [
         7,
-        7
+        5
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        11,
+        5
       ]
     ]
   },
   "words": [
     {
-      "number": 3,
+      "number": 2,
       "dir": "across",
-      "row": 1,
-      "col": 1,
-      "answer": "REFLOG",
-      "clue": "`git ___` : le journal de tous les déplacements de HEAD, même des commits « perdus ».",
+      "row": 0,
+      "col": 2,
+      "answer": "SUBMODULE",
+      "clue": "`git ___ add https://…/lib.git lib` : un dépôt dans un dépôt.",
       "alt": [
-        "Le filet de sécurité qui retrouve un commit après un reset malheureux."
+        "Un dépôt Git inclus dans un autre, figé sur un commit précis."
       ],
-      "fact": "Les entrées de ce journal sont conservées 90 jours par défaut : c'est le filet de sécurité de Git."
+      "fact": "Après un clone, il faut penser à git submodule update --init, sinon le dossier reste vide."
     },
     {
-      "number": 5,
+      "number": 6,
+      "dir": "across",
+      "row": 2,
+      "col": 4,
+      "answer": "AMEND",
+      "clue": "`git commit --___` : corriger le dernier commit.",
+      "alt": [
+        "Oublié un fichier dans le dernier commit ? On le refait avec cette option."
+      ],
+      "fact": "Comme le commit est recréé, son identifiant change : à éviter s'il a déjà été poussé."
+    },
+    {
+      "number": 7,
       "dir": "across",
       "row": 3,
       "col": 0,
+      "answer": "LFS",
+      "clue": "`git ___ track \"*.psd\"` : les gros fichiers binaires sont stockés hors du dépôt.",
+      "alt": [
+        "Dans l'historique, un `.psd` de 300 Mo devient un petit fichier pointeur."
+      ],
+      "fact": "GitHub refuse un fichier de plus de 100 Mo dans un push : au-delà, il faut passer par cette extension."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 2,
       "answer": "CHERRYPICK",
       "clue": "`git ______-____ a1b2c3` : appliquer un seul commit pris sur une autre branche.",
       "alt": [
@@ -82,22 +107,22 @@
       "fact": "Très utilisé pour reporter un correctif urgent sur une branche de version déjà publiée."
     },
     {
-      "number": 7,
+      "number": 13,
       "dir": "across",
-      "row": 5,
-      "col": 3,
-      "answer": "BLAME",
-      "clue": "`git ___ Panier.java` : qui a modifié chaque ligne, et quand.",
+      "row": 6,
+      "col": 7,
+      "answer": "SQUASH",
+      "clue": "`pick a1b2` devient `s a1b2` dans un rebase interactif : on fusionne des commits.",
       "alt": [
-        "Afficher, ligne par ligne, le dernier auteur et le commit."
+        "Réunir plusieurs commits en un seul avant de merger."
       ],
-      "fact": "Malgré son nom (« blâmer »), elle sert surtout à retrouver le contexte d'une ligne de code."
+      "fact": "Sur GitHub, l'option « Squash and merge » réunit tous les commits d'une pull request en un seul."
     },
     {
-      "number": 9,
+      "number": 15,
       "dir": "across",
-      "row": 7,
-      "col": 2,
+      "row": 8,
+      "col": 0,
       "answer": "REVERT",
       "clue": "`git ___ a1b2c3` : annuler un commit en créant un commit inverse.",
       "alt": [
@@ -110,22 +135,94 @@
       }
     },
     {
-      "number": 10,
+      "number": 17,
       "dir": "across",
-      "row": 9,
-      "col": 0,
-      "answer": "SUBMODULE",
-      "clue": "`git ___ add https://…/lib.git lib` : un dépôt dans un dépôt.",
+      "row": 11,
+      "col": 1,
+      "answer": "WORKTREE",
+      "clue": "`git ___ add ../urgence main` : une 2e branche ouverte dans un autre dossier.",
       "alt": [
-        "Un dépôt Git inclus dans un autre, figé sur un commit précis."
+        "Travailler sur deux branches à la fois, sans stash ni second clone."
       ],
-      "fact": "Après un clone, il faut penser à git submodule update --init, sinon le dossier reste vide."
+      "fact": "Tous les dossiers partagent le même .git : un commit fait dans l'un est aussitôt visible dans l'autre."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 12,
+      "col": 8,
+      "answer": "CLEAN",
+      "clue": "`git ___ -fd` : supprimer les fichiers et dossiers non suivis.",
+      "alt": [
+        "`git ___ -n` : voir ce qui serait supprimé, sans rien toucher."
+      ],
+      "fact": "Piège : ces fichiers n'ont jamais été commités, aucun reflog ne peut les rendre. Toujours lancer -n d'abord."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
+      "col": 0,
+      "answer": "REFLOG",
+      "clue": "`git ___` : le journal de tous les déplacements de HEAD, même des commits « perdus ».",
+      "alt": [
+        "Le filet de sécurité qui retrouve un commit après un reset malheureux."
+      ],
+      "fact": "Les entrées de ce journal sont conservées 90 jours par défaut : c'est le filet de sécurité de Git."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "BLAME",
+      "clue": "`git ___ Panier.java` : qui a modifié chaque ligne, et quand.",
+      "alt": [
+        "Afficher, ligne par ligne, le dernier auteur et le commit."
+      ],
+      "fact": "Malgré son nom (« blâmer »), elle sert surtout à retrouver le contexte d'une ligne de code."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 11,
+      "answer": "HOOK",
+      "clue": "`.git/hooks/pre-commit` : script lancé automatiquement par Git.",
+      "alt": [
+        "Script lancé par Git à un moment précis, par exemple avant chaque commit."
+      ],
+      "fact": "Des outils comme Husky (JavaScript) ou pre-commit (Python) partagent ces scripts avec toute l'équipe."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
       "col": 2,
+      "answer": "FSCK",
+      "clue": "`git ___ --lost-found` : retrouver les commits orphelins (dangling).",
+      "alt": [
+        "Vérifier l'intégrité de tous les objets du dossier .git."
+      ],
+      "fact": "Le reflog suffit souvent, mais elle retrouve aussi ce qu'aucun journal ne mentionne, comme un stash supprimé par erreur."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "FIXUP",
+      "clue": "`git commit --___ a1b2c3` : un correctif à fondre dans a1b2c3 au prochain rebase.",
+      "alt": [
+        "Dans un rebase -i, `f a1b2c3` : fusionner ce commit en jetant son message."
+      ],
+      "fact": "Avec git rebase -i --autosquash, les commits « fixup! » se rangent tout seuls derrière le commit qu'ils corrigent."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 4,
+      "col": 5,
       "answer": "RESET",
       "clue": "`git ___ --hard HEAD~1` : revenir en arrière en effaçant.",
       "alt": [
@@ -138,52 +235,52 @@
       }
     },
     {
-      "number": 2,
+      "number": 11,
       "dir": "down",
-      "row": 0,
-      "col": 9,
-      "answer": "HOOK",
-      "clue": "`.git/hooks/pre-commit` : script lancé automatiquement par Git.",
+      "row": 5,
+      "col": 12,
+      "answer": "SHOW",
+      "clue": "`git ___ a1b2c3` : le message, l'auteur et le diff d'un commit.",
       "alt": [
-        "Script lancé par Git à un moment précis, par exemple avant chaque commit."
+        "`git ___ v1.2.0:pom.xml` : le contenu d'un fichier dans une ancienne version."
       ],
-      "fact": "Des outils comme Husky (JavaScript) ou pre-commit (Python) partagent ces scripts avec toute l'équipe."
+      "fact": "Elle affiche n'importe quel objet Git : commit, tag annoté, arbre ou fichier d'une version passée."
     },
     {
-      "number": 4,
+      "number": 12,
       "dir": "down",
-      "row": 2,
-      "col": 7,
+      "row": 6,
+      "col": 1,
+      "answer": "GREP",
+      "clue": "`git ___ -n \"TODO\"` : chercher un texte dans les fichiers suivis.",
+      "alt": [
+        "`git ___ \"tva\" v1.2.0` : chercher dans le code d'une ancienne version."
+      ],
+      "fact": "Elle ignore d'office tout ce que .gitignore exclut, comme node_modules : bien plus rapide sur un gros projet."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 7,
+      "col": 3,
+      "answer": "RERERE",
+      "clue": "`git config ___.enabled true` : rejouer une résolution de conflit déjà faite.",
+      "alt": [
+        "Son nom abrège « reuse recorded resolution »."
+      ],
+      "fact": "Utile quand on rebase souvent une longue branche : le même conflit n'est résolu qu'une seule fois."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 8,
       "answer": "BISECT",
       "clue": "`git ___ start`, puis `good` et `bad` : recherche dichotomique du commit fautif.",
       "alt": [
         "Trouver le commit qui a introduit un bug en coupant l'historique en deux."
       ],
       "fact": "Sur 1 000 commits, une dizaine d'essais suffisent pour trouver celui qui a introduit le bug."
-    },
-    {
-      "number": 6,
-      "dir": "down",
-      "row": 5,
-      "col": 0,
-      "answer": "SQUASH",
-      "clue": "`pick a1b2` devient `s a1b2` dans un rebase interactif : on fusionne des commits.",
-      "alt": [
-        "Réunir plusieurs commits en un seul avant de merger."
-      ],
-      "fact": "Sur GitHub, l'option « Squash and merge » réunit tous les commits d'une pull request en un seul."
-    },
-    {
-      "number": 8,
-      "dir": "down",
-      "row": 5,
-      "col": 5,
-      "answer": "AMEND",
-      "clue": "`git commit --___` : corriger le dernier commit.",
-      "alt": [
-        "Oublié un fichier dans le dernier commit ? On le refait avec cette option."
-      ],
-      "fact": "Comme le commit est recréé, son identifiant change : à éviter s'il a déjà été poussé."
     }
   ]
 }

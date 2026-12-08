@@ -15,6 +15,13 @@ const commit = async (page: Page, g: Grid, w: Word, text: string) => {
 };
 /** Un mot faux de la bonne longueur, différent à chaque essai. */
 const wrong = (w: Word, n = 0) => String.fromCharCode(90 - n).repeat(w.answer.length);
+/** Faux seulement hors des croisements : les mots voisins restent justes, quelle que soit la disposition de la grille. */
+const wrongAlone = (g: Grid, w: Word) => {
+  const cells = new Set(
+    g.words.filter((o) => o !== w).flatMap((o) => [...o.answer].map((_, i) => (o.dir === "across" ? `${o.row},${o.col + i}` : `${o.row + i},${o.col}`))),
+  );
+  return [...w.answer].map((ch, i) => (cells.has(w.dir === "across" ? `${w.row},${w.col + i}` : `${w.row + i},${w.col}`) ? ch : ch === "Z" ? "Y" : "Z")).join("");
+};
 
 test("l'autre mot de la paire tapé : la bulle tout de suite, avec le bouton comparer", async ({ page }) => {
   await open(page, tests2);
@@ -125,7 +132,7 @@ test("le fond de la carte la ferme", async ({ page }) => {
 test("niveau 3 : la bulle sur le premier conflit d'une paire après git merge", async ({ page }) => {
   await open(page, git3);
   const reset = word(git3, "RESET");
-  for (const w of ordered(git3)) await typeWord(page, git3, w, w === reset ? wrong(w) : w.answer);
+  for (const w of ordered(git3)) await typeWord(page, git3, w, w === reset ? wrongAlone(git3, w) : w.answer);
   await page.keyboard.press("Enter");
   await expect(hint(page)).toContainText("hint: Ici, on déplace la branche en arrière : l'historique est réécrit.");
   await expect(hint(page).getByRole("button", { name: "Comparer RESET et REVERT" })).toBeVisible();
@@ -139,7 +146,7 @@ test("fiche : la section Ne pas confondre se voit aussi depuis l'écran de fin",
 });
 
 // #185 Six nouvelles paires, dont une avec un mot mystère (REBASE / MERGE)
-test("nouvelles paires : WHERE tapé HAVING, et REBASE comparé à MERGE (mot mystère)", async ({ page }) => {
+test("nouvelles paires : WHERE tapé HAVING, REBASE comparé à MERGE, et MERGE devenu mot de grille (#189)", async ({ page }) => {
   const sql1 = loadGrid("sql", 1);
   await open(page, sql1);
   const where = word(sql1, "WHERE");
@@ -156,4 +163,11 @@ test("nouvelles paires : WHERE tapé HAVING, et REBASE comparé à MERGE (mot my
   await commit(page, git2, rebase, wrong(rebase, 1));
   await hint(page).getByRole("button", { name: "Comparer REBASE et MERGE" }).click();
   await expect(page.locator(".cmp-sheet")).toContainText("MERGE");
+  await page.keyboard.press("Escape");
+
+  const merge = word(git2, "MERGE");
+  await commit(page, git2, merge, wrong(merge, 0));
+  await commit(page, git2, merge, wrong(merge, 1));
+  await expect(hint(page)).toContainText("hint: Ici, l'histoire des deux branches est gardée");
+  await expect(hint(page).getByRole("button", { name: "Comparer MERGE et REBASE" })).toBeVisible();
 });

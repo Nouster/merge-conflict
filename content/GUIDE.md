@@ -10,10 +10,11 @@ La colonne « Vérifié par » dit si `npm run validate` (`scripts/validate.mjs`
 
 | Règle | Niveau 1 | Niveau 2 | Niveau 3 | Vérifié par |
 |---|---|---|---|---|
-| Nombre de mots | 14 | 16 | 18 | relecture (générateur : #182) |
-| Largeur maximale | 13 colonnes | 13 colonnes | 13 colonnes | relecture (générateur : #182) |
-| Remplissage (cases avec une lettre) | ≥ 55 % | ≥ 55 % | ≥ 55 % | relecture (générateur : #182) |
+| Nombre de mots | 14 | 16 | 18 | vérifié pour une grille `"dense": true` (#182) |
+| Largeur maximale | 13 colonnes | 13 colonnes | 13 colonnes | vérifié pour une grille `"dense": true` (#182) |
+| Remplissage (cases avec une lettre) | ≥ 45 % | ≥ 45 % | ≥ 45 % | vérifié pour une grille `"dense": true` (#182) |
 
+- Le remplissage visé était 55 % ; il est fixé à **45 %** (#182) : avec les mots imposés par le contenu et sans mots collés en parallèle, 55 % n'est pas atteignable en 13 colonnes.
 - **Chaque mot est une notion nouvelle, avec sa fiche.** Pas de mot de liaison sans fiche. *Vérifié : fiche obligatoire pour chaque réponse (`FICHES_STRICT=1` en CI).*
 - **Réponses de 3 à 10 lettres**, majuscules sans accent ni espace (`CHERRYPICK`). *Majuscules sans accent : vérifié. Longueur : relecture.*
 - Pas de mot en double dans une grille. *Vérifié.*

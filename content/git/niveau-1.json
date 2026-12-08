@@ -2,7 +2,8 @@
   "theme": "git",
   "level": 1,
   "title": "Premiers commits",
-  "seed": 11,
+  "seed": 5,
+  "dense": true,
   "mystery": {
     "answer": "SNAPSHOT",
     "clue": "Ce que Git enregistre à chaque commit : un instantané complet des fichiers, pas une liste de différences.",
@@ -11,14 +12,14 @@
   "words": [
     {
       "answer": "COMMIT",
-      "clue": "Enregistrement d'un état du projet, avec un message et un auteur.",
+      "clue": "Enregistrement d'un état du projet, avec son auteur et sa date.",
       "alt": ["`git ___ -m \"fix: panier vide\"`"],
       "fact": "Chaque commit est identifié par une empreinte de 40 caractères hexadécimaux, calculée à partir de son contenu."
     },
     {
       "answer": "BRANCHE",
       "clue": "Ligne de développement parallèle, qui ne coûte presque rien à créer.",
-      "alt": ["`git switch -c ma-feature` en crée une."],
+      "alt": ["`git branch` les liste toutes ; une étoile marque la courante."],
       "fact": "Dans Git, une branche n'est qu'un petit fichier qui contient l'identifiant d'un commit."
     },
     {
@@ -69,6 +70,30 @@
       "clue": "Commande qui montre les fichiers modifiés, indexés ou non suivis.",
       "alt": ["`git ___` : « Changes not staged for commit »."],
       "fact": "C'est la commande Git la plus tapée : un réflexe avant chaque add et chaque commit."
+    },
+    {
+      "answer": "INIT",
+      "clue": "Créer un dépôt Git vide dans le dossier courant.",
+      "alt": ["`git ___` : la toute première commande d'un nouveau projet."],
+      "fact": "Elle crée le dossier caché .git. Depuis Git 2.28, l'option --initial-branch choisit le nom de la première branche, souvent main."
+    },
+    {
+      "answer": "GITIGNORE",
+      "clue": "Fichier qui liste ce que Git ne doit jamais suivre, comme node_modules ou .env.",
+      "alt": ["`echo \"*.log\" >> .___` : plus aucun log dans `git status`."],
+      "fact": "Piège : il n'agit que sur les fichiers pas encore suivis. Un fichier déjà commité reste suivi tant qu'on n'a pas fait git rm --cached."
+    },
+    {
+      "answer": "SWITCH",
+      "clue": "Commande dédiée au changement de branche, apparue avec Git 2.23.",
+      "alt": ["`git ___ -c feat/panier` : créer une branche et s'y placer."],
+      "fact": "Elle est née en 2019 pour alléger checkout, qui servait à la fois à changer de branche et à restaurer des fichiers."
+    },
+    {
+      "answer": "MESSAGE",
+      "clue": "Texte d'un commit qui explique ce qui change et pourquoi.",
+      "alt": ["« fix: panier vide au rechargement » en est un bon exemple."],
+      "fact": "Avec la convention Conventional Commits, un préfixe feat:, fix: ou docs: permet de générer les notes de version automatiquement."
     }
   ]
 }

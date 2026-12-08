@@ -86,3 +86,15 @@ test("profil : l'échelle de carrière marque les grades obtenus et la progressi
   await expect(page.locator(".career-step.done")).toHaveCount(0);
   await expect(page.locator(".career-step.next")).toContainText("Stagiaire");
 });
+
+test("#189 une grille qui gagne des notions ne fait pas perdre un grade déjà obtenu", async ({ page }) => {
+  // Un joueur Développeur·se (index 2) avait fini git niveau 1 avant la densification : 4 notions sont nouvelles
+  const nouvelles = ["INIT", "GITIGNORE", "SWITCH", "MESSAGE"];
+  const avant = motsOf("git", 1).filter((m) => !nouvelles.includes(m));
+  await seed(page, { git: avant }, 2);
+  await page.goto("./#/profil");
+  await expect(page.locator(".career-step.done")).toHaveCount(3);
+  await expect(page.locator(".career-step.next")).toContainText("Confirmé·e");
+  await page.goto("./#/");
+  await expect(page.locator(".rank")).toHaveText("Développeur·se");
+});
