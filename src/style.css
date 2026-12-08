@@ -1398,3 +1398,21 @@ html.reduce-motion .defi-fly { display: none; }
   .pap-box { animation: pap-fade .2s both; }
   @keyframes pap-fade { from { opacity: 0; } }
 }
+
+/* #213 Promotion de git init : la carte attend « Continuer » */
+.promo-scrim { position: fixed; inset: 0; z-index: 79; background: rgba(1, 4, 9, .6); animation: hf-fade .25s ease-out both; }
+.promo.modal { pointer-events: auto; width: min(360px, calc(100vw - 32px)); min-width: 0; box-sizing: border-box; }
+.promo.modal .promo-new { font-size: 1.1rem; }
+.promo.modal .promo-why { font: .88rem/1.45 var(--sans); }
+.promo-go { margin-top: .9rem; min-height: 44px; padding: 0 1.2rem; }
+
+/* #213 Accueil : le chemin vers le grade suivant */
+.next-grade { max-width: 760px; margin: 0 auto 1rem; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font: .82rem var(--mono); box-sizing: border-box; }
+.ng-row { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.ng-count { margin-left: auto; }
+.ng-bar { height: 6px; border-radius: 3px; background: var(--bg3); overflow: hidden; }
+.ng-bar span { display: block; height: 100%; }
+.ng-bar span.fill { animation: ng-fill .9s ease-out both; }
+@keyframes ng-fill { from { width: var(--from); } }
+.ng-teaser { margin: 0; color: #ff7b72; font: 600 .8rem var(--mono); }
+@media (prefers-reduced-motion: reduce) { .promo-scrim { animation: none; } .ng-bar span.fill { animation: none; } }
