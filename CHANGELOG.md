@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: POO level 3 now has 5 grids instead of 1 (generics and functional style, copy and identity, concurrency, reading someone else's code), with 40 new notion cards. Each grid mixes new notions with a few you have already met, clued from a different angle
 - feat: Each level of the POO branch is now a set of grids that unfolds on the git graph. A ring shows how many you have played (2/5 grilles), every grid of an open level can be played in any order, and the next level opens once all of them are finished: the level merges back with a short arpeggio and a single message
 - feat: Each notion card title is animated when it opens, with a different effect for each level: typewriter for level 1, a git diff line for level 2 and hex decoding for level 3. The first time you open a card the effect is longer and the sections follow; after that it is short. « niveau N » lights up in gold with the title, a short sound goes with it when the sound is on, and a tap on the card skips it
 - feat: Related notions at the bottom of a notion card now show as a mini git graph: the card is HEAD and its neighbours a side branch, with locked ones telling you where to find them (never the word), tested ones ticked, a ≠ shortcut to « Ne pas confondre », « $ git checkout » to jump to a neighbour and « ‹ git checkout - » to come back. Unlock them all and the branch merges back into the card with its own two-bell sound
