@@ -2,12 +2,13 @@
 // Vérifie les grilles de src/grids : cohérence des croisements, mot mystère, contenu.
 // Vérifie aussi que chaque grille correspond encore à son fichier de contenu.
 // Lancé par la CI avant chaque build.
-import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { densityErrors, validateGrid } from "./lib/grid.mjs";
 import { validateAllFiches } from "./lib/fiches.mjs";
 import { parseChangelog } from "./lib/changelog.mjs";
 import { confusionErrors } from "./lib/confusions.mjs";
+import { readContentGrids, repeatErrors } from "./lib/content.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const gridDir = join(root, "src", "grids");
@@ -19,15 +20,31 @@ if (!files.length) {
   process.exit(1);
 }
 
+// #260 Contenu : une ou plusieurs grilles par niveau
+const contentGrids = readContentGrids(root);
+const contentById = new Map(contentGrids.map((c) => [c.id, c]));
+for (const c of contentGrids) {
+  const errs = [...c.errors];
+  if (!errs.length && contentGrids.filter((x) => x.id === c.id).length > 1) errs.push(`identifiant « ${c.id} » en double`);
+  if (!errs.length && !files.includes(`${c.id}.json`)) errs.push(`grille générée manquante : lance « npm run grids » et commite le résultat (src/grids/${c.id}.json)`);
+  if (errs.length) {
+    failed = true;
+    console.error(`✗ ${c.rel}\n  - ${errs.join("\n  - ")}`);
+  }
+}
+const repeats = repeatErrors(contentGrids);
+for (const e of repeats) console.error(`✗ répétition : ${e}`);
+if (repeats.length) failed = true;
+
 const notDense = [];
 for (const f of files) {
   const grid = JSON.parse(readFileSync(join(gridDir, f), "utf8"));
   const errors = validateGrid(grid);
 
-  const srcPath = join(root, "content", grid.theme, `niveau-${grid.level}.json`);
-  if (!existsSync(srcPath)) errors.push(`fichier de contenu introuvable : ${srcPath}`);
+  const content = contentById.get(grid.id);
+  if (!content) errors.push(`fichier de contenu introuvable pour la grille « ${grid.id} »`);
   else {
-    const src = JSON.parse(readFileSync(srcPath, "utf8"));
+    const src = content.src;
     const a = JSON.stringify(src.words.map((w) => [w.answer, w.clue, w.fact, w.alt ?? null, w.confusion ?? null]).sort());
     const b = JSON.stringify(grid.words.map((w) => [w.answer, w.clue, w.fact, w.alt ?? null, w.confusion ?? null]).sort());
     if (a !== b || src.mystery.answer !== grid.mystery.answer || src.title !== grid.title)
@@ -38,8 +55,7 @@ for (const f of files) {
   const density = densityErrors(grid);
   if (grid.dense) errors.push(...density);
   else if (density.length) notDense.push(grid.id);
-  const srcDense = existsSync(srcPath) && JSON.parse(readFileSync(srcPath, "utf8")).dense;
-  if (!!srcDense !== !!grid.dense) errors.push("la grille ne correspond plus au contenu (dense) : lance « npm run grids »");
+  if (content && !!content.src.dense !== !!grid.dense) errors.push("la grille ne correspond plus au contenu (dense) : lance « npm run grids »");
 
   if (errors.length) {
     failed = true;

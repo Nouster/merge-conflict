@@ -1,16 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
 
 // #184 Mots présents dans plusieurs branches : seulement ceux décidés, avec des notions ou des niveaux différents
-const root = new URL("../../content/", import.meta.url);
-const grids = readdirSync(root, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && d.name !== "fiches")
-  .flatMap((d) => readdirSync(new URL(`${d.name}/`, root)).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(new URL(`${d.name}/${f}`, root), "utf8"))));
+import { readContentGrids } from "./content.mjs";
+// #260 Toutes les grilles du contenu (grille 1 et grilles suivantes d'un niveau)
+const grids = readContentGrids(new URL("../../", import.meta.url).pathname).map((g) => ({ ...g.src, id: g.id }));
 
 test("#184 un mot n'est partagé entre branches que s'il a été décidé", () => {
+  // #260 Un mot peut revenir dans plusieurs grilles d'une même branche (révision) : on compte les branches, avec la première grille de chacune
   const where = new Map();
-  for (const g of grids) for (const w of g.words) where.set(w.answer, [...(where.get(w.answer) ?? []), `${g.theme}-${g.level}`]);
+  for (const g of grids) for (const w of g.words) if (!(where.get(w.answer) ?? []).some((id) => id.startsWith(`${g.theme}-`))) where.set(w.answer, [...(where.get(w.answer) ?? []), g.id]);
   const shared = Object.fromEntries([...where].filter(([, l]) => l.length > 1).map(([a, l]) => [a, l.sort()]));
   assert.deepEqual(shared, {
     // #186 Autre angle : cache de CI en DevOps, cache HTTP (Cache-Control) en Web/API
@@ -34,6 +33,6 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
 
 test("#184 les définitions ne dépassent pas 90 caractères (hors code)", () => {
   const long = [];
-  for (const g of grids) for (const w of g.words) if (!w.clue.includes("`") && w.clue.length > 90) long.push(`${g.theme}-${g.level} ${w.answer}`);
+  for (const g of grids) for (const w of g.words) if (!w.clue.includes("`") && w.clue.length > 90) long.push(`${g.id} ${w.answer}`);
   assert.deepEqual(long, []);
 });

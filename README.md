@@ -58,6 +58,8 @@ Sur iPhone, le mode silencieux est respecté.
 3. Si c'est un nouveau thème, passe-le à `available: true` dans `src/config.ts`.
 4. Commite le contenu **et** la grille générée.
 
+Plusieurs grilles par niveau : la grille 1 reste `niveau-<N>.json` ; les suivantes sont `content/<thème>/niveau-<N>/grille-<K>.json` (K ≥ 2) et génèrent `src/grids/<thème>-<N>-<K>.json`. Un mot peut revenir dans plusieurs grilles d'une branche, 3 fois au plus.
+
 Dans une définition, le texte entre `accents graves` s'affiche comme du code.
 
 ## Fiches notions

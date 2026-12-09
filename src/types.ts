@@ -20,6 +20,8 @@ export interface Grid {
   id: string;
   theme: string;
   level: number;
+  /** #260 Numéro de la grille dans son niveau (absent : grille 1). */
+  grid?: number;
   title: string;
   width: number;
   height: number;

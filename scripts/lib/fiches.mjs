@@ -48,7 +48,7 @@ export function openThemes(root) {
 /** Mots du tutoriel git init (src/gitinit.ts) absents des grilles : [thème, mot, niveau]. */
 export const TUTORIAL_WORDS = [["git", "GIT", 1]];
 
-/** Tous les mots des grilles (et merges finaux), par thème : mot → niveau. */
+/** Tous les mots des grilles (et merges finaux), par thème : mot → niveau de sa première apparition. */
 export function gridWords(root) {
   const dir = join(root, "src", "grids");
   const out = new Map();
@@ -56,8 +56,8 @@ export function gridWords(root) {
     const g = JSON.parse(readFileSync(join(dir, f), "utf8"));
     if (!out.has(g.theme)) out.set(g.theme, new Map());
     const words = out.get(g.theme);
-    for (const w of g.words) words.set(w.answer, g.level);
-    words.set(g.mystery.answer, g.level);
+    // #260 Un mot peut figurer dans plusieurs grilles d'une branche : sa fiche porte le niveau de sa première apparition
+    for (const mot of [...g.words.map((w) => w.answer), g.mystery.answer]) words.set(mot, Math.min(g.level, words.get(mot) ?? Infinity));
   }
   // #213 Mots du tutoriel git init qui n'apparaissent dans aucune grille : ils ont quand même leur fiche
   for (const [theme, mot, level] of TUTORIAL_WORDS) {
@@ -164,7 +164,9 @@ export function validateFiche(fiche, { file, words }) {
   if (!Array.isArray(meta.voir_aussi)) errors.push("voir_aussi : liste attendue (peut être vide : [])");
   else
     for (const v of meta.voir_aussi) {
-      if (v === mot) errors.push("voir_aussi : la fiche ne peut pas se citer elle-même");
+      if (v === null) errors.push("voir_aussi : une valeur vide, souvent NULL, NO, ON ou OFF que YAML lit comme null ou booléen : écrire le mot entre guillemets (\"NULL\")");
+      else if (typeof v !== "string") errors.push(`voir_aussi : « ${v} » n'est pas un mot (écrire le mot entre guillemets)`);
+      else if (v === mot) errors.push("voir_aussi : la fiche ne peut pas se citer elle-même");
       else if (!words.has(v)) errors.push(`voir_aussi : « ${v} » n'est pas un mot des grilles de ce thème`);
     }
   if (!Array.isArray(meta.docs) || meta.docs.length === 0) errors.push("docs : au moins un lien de documentation");

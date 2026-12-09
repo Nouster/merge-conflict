@@ -86,7 +86,7 @@ Règles de relecture :
 ## 6. Fabriquer une grille
 
 1. **Choisir les notions** : 14, 16 ou 18 selon le niveau, ordonnées par prérequis et groupées en 3 ou 4 grappes.
-2. **Écrire** `content/<thème>/niveau-N.json` : définitions, variantes Hotfix, « Le savais-tu ? », merge final.
+2. **Écrire** `content/<thème>/niveau-N.json` (grille 1) ou `content/<thème>/niveau-N/grille-K.json` (grilles 2 et suivantes, #260) : définitions, variantes Hotfix, « Le savais-tu ? », merge final. Un mot peut revenir dans plusieurs grilles de la branche (3 fois au plus), avec une autre définition.
 3. **Écrire les fiches** dans `content/fiches/<thème>/`.
 4. **Relecture pédagogique** avec ce guide (sections 1 à 5).
 5. **`npm run grids`** : le script place les mots ; changer le `seed` si la grille déplaît ou si les mots ne s'emboîtent pas.
