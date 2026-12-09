@@ -14,7 +14,7 @@ const motsOf = (theme: string, level: number) =>
     .filter((f) => f.endsWith(".md"))
     .map((f) => readFileSync(join(process.cwd(), "content", "fiches", theme, f), "utf8"))
     .filter((s) => new RegExp(`^niveau: ${level}$`, "m").test(s))
-    .map((s) => s.match(/^mot: (.*)$/m)![1].trim());
+    .map((s) => s.match(/^mot: (.*)$/m)![1].trim().replace(/^"(.*)"$/, "$1")); // #260 « "NULL" » : YAML lit NULL non guillemeté comme vide
 
 const seedNotions = (page: Page, unlocked: Record<string, string[]>, extra: Record<string, string> = {}) =>
   page.addInitScript(

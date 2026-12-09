@@ -1,0 +1,231 @@
+{
+  "id": "poo-1-3",
+  "theme": "poo",
+  "level": 1,
+  "grid": 3,
+  "title": "Compiler et lancer",
+  "dense": true,
+  "width": 12,
+  "height": 14,
+  "mystery": {
+    "answer": "PORTABILITE",
+    "clue": "Un même programme tourne sans modification sur Windows, Linux ou macOS.",
+    "fact": "Le slogan de Sun en 1995 : « Write once, run anywhere », écrire une fois, exécuter partout.",
+    "cells": [
+      [
+        5,
+        11
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        13,
+        7
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "BYTECODE",
+      "clue": "Code intermédiaire des fichiers `.class`, identique sur tous les systèmes.",
+      "alt": [
+        "`javap -c Chat` l'affiche : des instructions comme `aload_0`."
+      ],
+      "fact": "C'est lui qui rend possible le « écrire une fois, exécuter partout »."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "JVM",
+      "clue": "Machine virtuelle qui exécute les programmes Java, quel que soit le système.",
+      "alt": [
+        "Une par système (Windows, Linux, macOS) : la commande `java` la lance."
+      ],
+      "fact": "D'autres langages tournent dessus : Kotlin, Scala, Groovy."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 8,
+      "answer": "THIS",
+      "clue": "`___.nom = nom;` : sépare l'attribut du paramètre qui porte le même nom.",
+      "alt": [
+        "Dans une méthode, il désigne l'objet sur lequel on l'a appelée."
+      ],
+      "fact": "Il est interdit dans une méthode `static` : il n'y a alors aucun objet courant."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "VOID",
+      "clue": "Type de retour de la méthode qui agit sans rien rendre, contrairement à `int`.",
+      "alt": [
+        "Une méthode ainsi déclarée ne peut pas servir dans `int x = m();`."
+      ],
+      "fact": "Le mot vient de l'anglais « vide » ; le langage C l'emploie dans le même sens."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "IMPORT",
+      "clue": "Ligne qui permet d'utiliser une classe d'un autre package sans écrire son nom complet.",
+      "alt": [
+        "`___ java.util.List;` en tête de fichier."
+      ],
+      "fact": "Les classes du package `java.lang`, comme `String`, sont importées automatiquement."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 11,
+      "col": 1,
+      "answer": "INTERFACE",
+      "clue": "Contrat que des classes signent avec `implements` ; on ne peut pas l'instancier.",
+      "alt": [
+        "`___ Volant { void voler(); }` : une liste de méthodes sans corps."
+      ],
+      "fact": "Une classe peut en implémenter plusieurs, alors qu'elle n'hérite que d'une seule classe."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "INSTANCE",
+      "clue": "Un objet vu comme exemplaire d'une classe : `felix` en est un de `Chat`.",
+      "alt": [
+        "Chaque `new Chat()` en crée une, avec ses propres attributs."
+      ],
+      "fact": "`instanceof` teste si un objet appartient à ce type."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "answer": "JDK",
+      "clue": "Kit à installer pour développer en Java : compilateur, outils, bibliothèques.",
+      "alt": [
+        "`javac` et `jar` viennent avec lui ; un simple environnement d'exécution ne suffit pas."
+      ],
+      "fact": "Depuis Java 11, Oracle ne distribue plus d'environnement d'exécution séparé."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 11,
+      "answer": "CLASSPATH",
+      "clue": "Liste des dossiers et `.jar` où Java cherche les classes à charger.",
+      "alt": [
+        "`java -cp lib/*:. Chat` : l'option `-cp` en règle la valeur."
+      ],
+      "fact": "Une `ClassNotFoundException` signale souvent qu'une bibliothèque manque de cette liste."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "COMPILATEUR",
+      "clue": "Programme qui traduit le code source en code exécutable, ou signale les erreurs.",
+      "alt": [
+        "`javac Chat.java` lance celui de Java."
+      ],
+      "fact": "Il repère des erreurs avant l'exécution, par exemple du texte affecté à un entier."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "JAVADOC",
+      "clue": "Commentaire `/** … */` dont un outil tire la documentation en pages HTML.",
+      "alt": [
+        "`/** Calcule la TVA. @param prix … */` : ce commentaire devient de la documentation."
+      ],
+      "fact": "La documentation officielle de la bibliothèque standard Java est produite ainsi."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "HERITAGE",
+      "clue": "Évite de recopier : `Chien` n'écrit pas `manger()`, il l'a reçue d'`Animal`.",
+      "alt": [
+        "Relation « est un » : un `Chien` est un `Animal`."
+      ],
+      "fact": "Toutes les classes Java descendent de `Object`, même sans l'écrire."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 0,
+      "answer": "MAIN",
+      "clue": "`public static void ___(String[] args)` : le point d'entrée du programme.",
+      "alt": [
+        "Sans elle, `java Chat` refuse de démarrer la classe."
+      ],
+      "fact": "Son paramètre `args` reçoit les mots tapés après le nom de la classe sur la ligne de commande."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 7,
+      "col": 7,
+      "answer": "PACKAGE",
+      "clue": "`___ fr.boutique.panier;` en première ligne : la classe y est rangée.",
+      "alt": [
+        "Les dossiers du disque suivent ses points : `fr/boutique/panier/`."
+      ],
+      "fact": "Par convention, son nom est le domaine de l'entreprise à l'envers : `fr.boutique`."
+    }
+  ]
+}

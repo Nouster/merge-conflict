@@ -1,0 +1,211 @@
+{
+  "id": "poo-1-4",
+  "theme": "poo",
+  "level": 1,
+  "grid": 4,
+  "title": "Données en série",
+  "dense": true,
+  "width": 9,
+  "height": 17,
+  "mystery": {
+    "answer": "CLASSE",
+    "clue": "Le plan à partir duquel `new` fabrique des objets, avec ses attributs et ses méthodes.",
+    "fact": "Son nom commence par une majuscule en Java : `Compte`, `Chat`.",
+    "cells": [
+      [
+        10,
+        6
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        13,
+        2
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "ARRAYLIST",
+      "clue": "Liste Java qui s'agrandit toute seule quand on y ajoute des éléments.",
+      "alt": [
+        "`new ___<>()` : la liste que l'on crée presque toujours."
+      ],
+      "fact": "Quand elle est pleine, elle recopie ses éléments dans un espace d'environ 1,5 fois plus grand."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "PARAMETRE",
+      "clue": "`void saluer(String nom)` : `nom` reçoit la valeur donnée à l'appel `saluer(\"Ada\")`.",
+      "alt": [
+        "Ce qu'on écrit entre parenthèses à la déclaration d'une méthode."
+      ],
+      "fact": "À l'appel, la valeur passée s'appelle plutôt « argument » ; on emploie souvent les deux mots l'un pour l'autre."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "LISTE",
+      "clue": "Collection ordonnée qui accepte les doublons, comme `List<String>`.",
+      "alt": [
+        "Les éléments y ont une position : le premier, le deuxième…"
+      ],
+      "fact": "En Java, `List` est une interface : ArrayList en est l'implémentation la plus courante."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "TABLEAU",
+      "clue": "Suite de cases de même type, de taille fixée à la création : `new int[5]`.",
+      "alt": [
+        "`int[] notes = new int[5];` : cinq entiers rangés côte à côte."
+      ],
+      "fact": "Sa taille ne change jamais ; pour une collection qui grandit, on prend une ArrayList."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 11,
+      "col": 4,
+      "answer": "NULL",
+      "clue": "Le programme plante quand on appelle une méthode sur une référence qui ne pointe sur rien.",
+      "alt": [
+        "Valeur par défaut d'un attribut de type objet qu'on n'a pas initialisé."
+      ],
+      "fact": "Depuis Java 14, le message d'erreur précise quelle variable vaut cette valeur."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "CONSTANTE",
+      "clue": "Valeur qui ne change plus après son initialisation, déclarée avec `final`.",
+      "alt": [
+        "`static final double TVA = 0.2;` : par convention, nom tout en majuscules."
+      ],
+      "fact": "Écrire `final` devant une variable fait refuser tout changement par le compilateur."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "VARIABLE",
+      "clue": "`int total = 0; total = total + 5;` : `total` est une ___ dont la valeur évolue.",
+      "alt": [
+        "Elle a un nom, un type, et une valeur qui peut changer."
+      ],
+      "fact": "Java exige une valeur avant lecture, sinon : « variable might not have been initialized »."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "SETTER",
+      "clue": "Pour changer le nom d'un `Compte` sans toucher à l'attribut privé, on appelle celui-ci.",
+      "alt": [
+        "`compte.setNom(\"Ada\")` : un appel typique."
+      ],
+      "fact": "Un objet immuable n'en a aucun : tout est fixé par le constructeur."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "INT",
+      "clue": "Pour compter 12 ou 37, on prend ce type plutôt que `double`, qui garde les décimales.",
+      "alt": [
+        "`7 / 2` donne 3 avec ce type : la partie décimale est coupée."
+      ],
+      "fact": "Java ne convertit pas un `double` en `int` sans cast explicite."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 6,
+      "col": 4,
+      "answer": "TYPE",
+      "clue": "Le compilateur refuse `int age = \"trente\";` : la valeur n'a pas le bon ___.",
+      "alt": [
+        "`String` ou `int`, placés devant le nom d'une variable."
+      ],
+      "fact": "Depuis Java 10, `var` laisse le compilateur le deviner ; il reste ensuite fixé."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 7,
+      "col": 6,
+      "answer": "BOUCLE",
+      "clue": "Structure qui répète des instructions : `for`, `while`.",
+      "alt": [
+        "`for (int i = 0; i < 5; i++) { … }` en est une."
+      ],
+      "fact": "Oublier d'incrémenter `i` en fabrique une infinie : le programme ne s'arrête plus."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 8,
+      "col": 0,
+      "answer": "STRING",
+      "clue": "Pour afficher un nom ou un message, on a besoin de ce type : `\"Bonjour\"`.",
+      "alt": [
+        "On en assemble avec `+` : `\"Bonjour \" + nom`."
+      ],
+      "fact": "Les comparer avec `==` est un piège : on utilise `equals`."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 9,
+      "col": 2,
+      "answer": "BOOLEEN",
+      "clue": "Type qui ne vaut que `true` ou `false`.",
+      "alt": [
+        "Résultat d'une comparaison comme `age >= 18`."
+      ],
+      "fact": "Le mot vient du mathématicien George Boole, qui a formalisé la logique au XIXe siècle."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 12,
+      "col": 8,
+      "answer": "INDEX",
+      "clue": "Position d'un élément dans un tableau ou une liste, en commençant à 0.",
+      "alt": [
+        "Dans `notes[0]`, le 0 désigne le premier élément."
+      ],
+      "fact": "En sortir lève `ArrayIndexOutOfBoundsException`, l'une des erreurs les plus courantes."
+    }
+  ]
+}

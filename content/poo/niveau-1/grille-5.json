@@ -1,0 +1,98 @@
+{
+  "theme": "poo",
+  "level": 1,
+  "title": "Familles de classes",
+  "seed": 7,
+  "dense": true,
+  "mystery": {
+    "answer": "INSTANCE",
+    "clue": "Un attribut non `static` s'appelle une variable d'___ : chaque objet a la sienne.",
+    "fact": "Le verbe « instancier » veut dire créer un exemplaire d'une classe."
+  },
+  "words": [
+    {
+      "answer": "SUPERCLASSE",
+      "clue": "Classe mère dont une autre hérite : `Animal` dans `class Chien extends Animal`.",
+      "alt": ["Aussi appelée classe parente : celle qui se trouve après `extends`."],
+      "fact": "En Java, une classe n'en a qu'une seule directe."
+    },
+    {
+      "answer": "SOUSCLASSE",
+      "clue": "Classe fille qui hérite d'une autre : `Chien` dans `class Chien extends Animal`.",
+      "alt": ["Elle peut ajouter des méthodes et redéfinir celles de sa mère."],
+      "fact": "Elle ne peut pas lire les membres `private` de sa mère, même si elle en hérite."
+    },
+    {
+      "answer": "OBJECT",
+      "clue": "Classe racine de Java : toutes les autres en descendent.",
+      "alt": ["`equals`, `hashCode` et `toString` viennent d'elle."],
+      "fact": "Même une classe écrite sans `extends` en hérite automatiquement."
+    },
+    {
+      "answer": "SIGNATURE",
+      "clue": "Nom d'une méthode et types de ses paramètres, sans le corps.",
+      "alt": ["`calculer(int, double)` : cet en-tête distingue deux méthodes de même nom."],
+      "fact": "Le type de retour n'en fait pas partie : on ne peut pas surcharger sur lui seul."
+    },
+    {
+      "answer": "MEMBRE",
+      "clue": "Élément d'une classe : un attribut ou une méthode.",
+      "alt": ["Le point permet d'accéder à ceux qui sont visibles : `chat.nom`."],
+      "fact": "Les constructeurs n'en font pas partie : ils ne sont pas hérités."
+    },
+    {
+      "answer": "VISIBILITE",
+      "clue": "Qui peut voir un membre : `public`, `protected`, `private`, ou rien (package).",
+      "alt": ["Un attribut `private` a la plus restreinte."],
+      "fact": "Sans mot devant, l'accès est limité au package : c'est le niveau « package-private »."
+    },
+    {
+      "answer": "PORTEE",
+      "clue": "Zone du code où une variable existe : un bloc `{ }`, une méthode, une classe.",
+      "alt": ["Une variable déclarée dans une boucle `for` n'existe plus après elle."],
+      "fact": "Java interdit de redéclarer, dans un bloc, une variable locale déjà visible."
+    },
+    {
+      "answer": "HERITAGE",
+      "clue": "`class Chat extends Animal` : le mot `extends` met en place ce principe.",
+      "alt": ["Un `Chat` reçoit `manger()` sans le réécrire."],
+      "fact": "Java n'a pas d'héritage multiple de classes, mais une classe peut implémenter plusieurs interfaces."
+    },
+    {
+      "answer": "INTERFACE",
+      "clue": "Liste de méthodes à fournir : on l'implémente, alors qu'on hérite d'une classe.",
+      "alt": ["`class Chat implements Animal` : la classe signe ce contrat."],
+      "fact": "Elle peut même contenir du code, avec le mot-clé `default`."
+    },
+    {
+      "answer": "ATTRIBUT",
+      "clue": "Ce qui distingue deux chats entre eux : leur nom, leur âge, leur couleur.",
+      "alt": ["Une variable déclarée dans la classe, hors de toute méthode."],
+      "fact": "Sans initialisation, il vaut 0, `false` ou `null` : Java lui donne une valeur par défaut."
+    },
+    {
+      "answer": "METHODE",
+      "clue": "Action d'un objet, contrairement à un attribut qui est une donnée.",
+      "alt": ["`chat.manger()` : on l'appelle avec un point et des parenthèses."],
+      "fact": "En Java, aucune n'existe seule : chacune appartient à une classe ou à une interface."
+    },
+    {
+      "answer": "NEW",
+      "clue": "`Chat c = ___ Chat(\"Félix\");` : réserve la place de l'objet, puis lance son constructeur.",
+      "alt": ["Chaque appel crée un nouvel objet, même avec les mêmes valeurs."],
+      "fact": "`new Chat() == new Chat()` vaut `false` : deux objets distincts, au contenu identique."
+    },
+    {
+      "answer": "PACKAGE",
+      "clue": "Évite que deux classes `Date` de même nom se mélangent : chacune a son espace.",
+      "alt": ["`java.util.Date` et `java.sql.Date` cohabitent grâce à lui."],
+      "fact": "Le nom du dossier sur le disque doit refléter le nom du package."
+    },
+    {
+      "answer": "IMPORT",
+      "clue": "Permet d'écrire `List` au lieu de `java.util.List` ; inutile pour `String`.",
+      "alt": ["Ne pas confondre avec `package` : l'un range la classe, l'autre en va chercher une."],
+      "fact": "`import static` permet d'utiliser une méthode statique sans préfixe, comme `max(a, b)`."
+    }
+  ]
+}
