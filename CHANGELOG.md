@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Related notions at the bottom of a notion card now show as a mini git graph: the card is HEAD and its neighbours a side branch, with locked ones telling you where to find them (never the word), tested ones ticked, a ≠ shortcut to « Ne pas confondre », « $ git checkout » to jump to a neighbour and « ‹ git checkout - » to come back. Unlock them all and the branch merges back into the card with its own two-bell sound
 - fix: Cleaner home bar: the green ⎇ logo, which looked like a button but did nothing, is gone
 - feat: A short merge jingle now opens the game: tap « Jouer → » and the MERGE / CONFLICT letters merge into one, three bells ring and the home music starts right on the merge
 - feat: Three new branches are coming: Web & API, Sécurité and Infrastructure as Code now show on the home git graph as locked « bientôt » branches, each with its own colour and soundtrack ready for when they open

@@ -568,7 +568,7 @@ export class Game {
     this.toast = h("div", { class: "toast", role: "status", hidden: true, onclick: () => (this.toast.hidden = true) });
     const factTitle = h("p", { class: "fact-title" });
     const factText = h("p", { class: "fact-text" });
-    const factMore = h("button", { class: "fact-more", type: "button", hidden: true, onclick: () => openFiche(this.fact.theme, this.fact.mot, this.hotfix ? {} : { defi: { from: "grid" } }) }, "Voir la fiche →");
+    const factMore = h("button", { class: "fact-more", type: "button", hidden: true, onclick: () => openFiche(this.fact.theme, this.fact.mot, this.hotfix ? { hotfix: true } : { defi: { from: "grid" } }) }, "Voir la fiche →");
     const factBox = h(
       "section",
       { class: "factcard empty", "aria-live": "polite" },
@@ -982,7 +982,7 @@ export class Game {
               "aria-label": `Ouvrir la fiche ${w.answer}`,
               onclick: (e: Event) => {
                 e.stopPropagation();
-                openFiche(w.theme, w.answer, this.hotfix ? {} : { defi: { from: "grid" } });
+                openFiche(w.theme, w.answer, this.hotfix ? { hotfix: true } : { defi: { from: "grid" } });
               },
             },
             `git show ${hash}`,
@@ -1146,7 +1146,7 @@ export class Game {
         openCompare({
           expected: w.answer,
           other,
-          fiche: ficheExists(w.theme, w.answer) ? () => openFiche(w.theme, w.answer, { force: true }) : undefined,
+          fiche: ficheExists(w.theme, w.answer) ? () => openFiche(w.theme, w.answer, { force: true, hotfix: Boolean(this.hotfix) }) : undefined,
           onDone: () => {
             if (w.solved || this.finished) return;
             this.selectWord(w.index);

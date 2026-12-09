@@ -11,6 +11,7 @@ import { loadProgress, resetProgress } from "./storage";
 import { checksLabel } from "./checks";
 import { careerCard, rankPill, resetGrade } from "./grades";
 import { resetDefis } from "./defis";
+import { resetNgraph } from "./ngraph";
 import { askNotificationPermission, resetHotfix } from "./hotfix";
 import { resetWordHistory } from "./wordhistory";
 
@@ -368,6 +369,7 @@ function resetRow() {
     resetHotfix();
     resetWordHistory();
     resetDefis();
+    resetNgraph();
     armed = false;
     paint();
     document.querySelector(".pf-stats")?.replaceWith(statsCard());

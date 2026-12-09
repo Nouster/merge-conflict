@@ -22,7 +22,9 @@ export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up
   // #214 +1 ◆ gagnée avec 5 fiches testées
   | "token"
   // #247 sting d'ouverture (clochettes de l'accueil sur « Jouer → »)
-  | "sting";
+  | "sting"
+  // #255 branche des notions voisines mergée dans la fiche
+  | "ngmerge";
 
 /** Paliers de l'ambiance de git : tempo croissant avec le combo (×1 → ×3). */
 export const MUSIC_LEVELS = TEMPO.git;
@@ -387,6 +389,11 @@ class Sound {
           this.note(b, f, t + k * 0.07, 0.5, "triangle", 0.07);
           this.note(b, f * 2.01, t + k * 0.07, 0.25, "sine", 0.02);
         });
+        break;
+      case "ngmerge": // #255 deux clochettes (sol 5, do 6) et leur écho
+        [[79, 0, 0.08], [84, 0.09, 0.1]].forEach(([m, dt, g]) =>
+          [0, 0.48, 0.96].forEach((e, k) => this.note(b, this.mf(m), t + dt + e, 1.4, "sine", g * 0.3 ** k, 8000, 0.004)),
+        );
         break;
       case "toggle": // son remis : un petit « tic »
         this.note(b, 1320, t, 0.06, "triangle", 0.05);
