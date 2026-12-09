@@ -11,12 +11,12 @@ export const openThemes = (): string[] =>
     .filter((t) => t.available)
     .map((t) => t.id);
 
-/** Grilles jouables : celles des branches ouvertes. */
+/** Grilles jouables : celles des branches ouvertes. Le jeu ne montre que la grille 1 de chaque niveau (#260) : les grilles suivantes n'ont pas encore d'écran. */
 export const allGrids = (): Grid[] =>
   readdirSync(gridDir)
     .filter((f) => f.endsWith(".json"))
     .map((f) => JSON.parse(readFileSync(join(gridDir, f), "utf8")) as Grid)
-    .filter((g) => openThemes().includes(g.theme));
+    .filter((g) => openThemes().includes(g.theme) && (g.grid ?? 1) === 1);
 
 /** Nombre total de fiches notions des branches ouvertes. */
 export const ficheCount = (): number =>
