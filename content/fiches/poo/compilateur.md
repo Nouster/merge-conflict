@@ -1,8 +1,8 @@
 ---
-mot: "COMPILATEUR"
-titre: "Compilateur"
+mot: COMPILATEUR
+titre: Compilateur
 niveau: 1
-voir_aussi: ["BYTECODE", "JDK", "JVM"]
+voir_aussi: [BYTECODE, JDK, JVM]
 docs:
   - titre: Documentation Java – javac
     url: https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html

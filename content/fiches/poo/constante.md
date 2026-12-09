@@ -1,8 +1,8 @@
 ---
-mot: "CONSTANTE"
-titre: "Constante"
+mot: CONSTANTE
+titre: Constante
 niveau: 1
-voir_aussi: ["VARIABLE", "TYPE", "ATTRIBUT"]
+voir_aussi: [VARIABLE, TYPE, ATTRIBUT]
 docs:
   - titre: The Java Tutorials – Variables de classe et constantes
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html

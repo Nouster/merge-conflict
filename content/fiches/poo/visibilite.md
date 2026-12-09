@@ -1,8 +1,8 @@
 ---
-mot: "VISIBILITE"
-titre: "Visibilité"
+mot: VISIBILITE
+titre: Visibilité
 niveau: 1
-voir_aussi: ["ATTRIBUT", "METHODE", "MEMBRE"]
+voir_aussi: [ATTRIBUT, METHODE, MEMBRE]
 docs:
   - titre: The Java Tutorials – Contrôler l'accès aux membres d'une classe
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html

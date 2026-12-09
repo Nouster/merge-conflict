@@ -1,8 +1,8 @@
 ---
-mot: "SIGNATURE"
-titre: "Signature"
+mot: SIGNATURE
+titre: Signature
 niveau: 1
-voir_aussi: ["METHODE", "PARAMETRE", "SURCHARGE"]
+voir_aussi: [METHODE, PARAMETRE, SURCHARGE]
 docs:
   - titre: The Java Tutorials – Définir des méthodes
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html

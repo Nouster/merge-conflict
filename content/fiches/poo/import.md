@@ -1,8 +1,8 @@
 ---
-mot: "IMPORT"
-titre: "import"
+mot: IMPORT
+titre: import
 niveau: 1
-voir_aussi: ["PACKAGE", "CLASSPATH"]
+voir_aussi: [PACKAGE, CLASSPATH]
 docs:
   - titre: The Java Tutorials – Utiliser les membres d'un package
     url: https://docs.oracle.com/javase/tutorial/java/package/usepkgs.html

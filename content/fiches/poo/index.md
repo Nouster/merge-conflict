@@ -1,8 +1,8 @@
 ---
-mot: "INDEX"
-titre: "Index"
+mot: INDEX
+titre: Index
 niveau: 1
-voir_aussi: ["TABLEAU", "LISTE", "BOUCLE"]
+voir_aussi: [TABLEAU, LISTE, BOUCLE]
 docs:
   - titre: The Java Tutorials – Tableaux
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html

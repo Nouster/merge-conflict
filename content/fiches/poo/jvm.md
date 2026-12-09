@@ -1,8 +1,8 @@
 ---
-mot: "JVM"
-titre: "JVM"
+mot: JVM
+titre: JVM
 niveau: 1
-voir_aussi: ["BYTECODE", "JDK", "COMPILATEUR", "PORTABILITE"]
+voir_aussi: [BYTECODE, JDK, COMPILATEUR, PORTABILITE]
 docs:
   - titre: Spécification de la machine virtuelle Java
     url: https://docs.oracle.com/javase/specs/jvms/se21/html/index.html

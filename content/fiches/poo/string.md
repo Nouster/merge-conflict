@@ -1,8 +1,8 @@
 ---
-mot: "STRING"
-titre: "String"
+mot: STRING
+titre: String
 niveau: 1
-voir_aussi: ["TYPE", "VARIABLE", "NULL"]
+voir_aussi: [TYPE, VARIABLE, "NULL"]
 docs:
   - titre: The Java Tutorials – Strings
     url: https://docs.oracle.com/javase/tutorial/java/data/strings.html

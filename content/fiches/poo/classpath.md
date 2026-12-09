@@ -1,8 +1,8 @@
 ---
-mot: "CLASSPATH"
-titre: "Classpath"
+mot: CLASSPATH
+titre: Classpath
 niveau: 1
-voir_aussi: ["JVM", "PACKAGE", "IMPORT"]
+voir_aussi: [JVM, PACKAGE, IMPORT]
 docs:
   - titre: The Java Tutorials – Le chemin des classes (PATH et CLASSPATH)
     url: https://docs.oracle.com/javase/tutorial/essential/environment/paths.html

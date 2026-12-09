@@ -1,8 +1,8 @@
 ---
-mot: "ARRAYLIST"
-titre: "ArrayList"
+mot: ARRAYLIST
+titre: ArrayList
 niveau: 1
-voir_aussi: ["LISTE", "TABLEAU", "INDEX"]
+voir_aussi: [LISTE, TABLEAU, INDEX]
 docs:
   - titre: API Java – ArrayList
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html

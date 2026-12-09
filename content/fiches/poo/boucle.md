@@ -1,8 +1,8 @@
 ---
-mot: "BOUCLE"
-titre: "Boucle"
+mot: BOUCLE
+titre: Boucle
 niveau: 1
-voir_aussi: ["INDEX", "TABLEAU", "BOOLEEN"]
+voir_aussi: [INDEX, TABLEAU, BOOLEEN]
 docs:
   - titre: The Java Tutorials – L'instruction for
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html

@@ -1,8 +1,8 @@
 ---
-mot: "TYPE"
-titre: "Type"
+mot: TYPE
+titre: Type
 niveau: 1
-voir_aussi: ["VARIABLE", "INT", "STRING", "BOOLEEN"]
+voir_aussi: [VARIABLE, INT, STRING, BOOLEEN]
 docs:
   - titre: The Java Tutorials – Types de données primitifs
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html

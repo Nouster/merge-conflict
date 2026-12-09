@@ -1,8 +1,8 @@
 ---
-mot: "MEMBRE"
-titre: "Membre"
+mot: MEMBRE
+titre: Membre
 niveau: 1
-voir_aussi: ["ATTRIBUT", "METHODE", "SOUSCLASSE"]
+voir_aussi: [ATTRIBUT, METHODE, SOUSCLASSE]
 docs:
   - titre: The Java Tutorials – Classes
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/classes.html

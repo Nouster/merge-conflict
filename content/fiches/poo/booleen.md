@@ -1,8 +1,8 @@
 ---
-mot: "BOOLEEN"
-titre: "boolean"
+mot: BOOLEEN
+titre: boolean
 niveau: 1
-voir_aussi: ["TYPE", "BOUCLE", "INT"]
+voir_aussi: [TYPE, BOUCLE, INT]
 docs:
   - titre: The Java Tutorials – Types de données primitifs
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html

@@ -2,7 +2,7 @@
 mot: "NULL"
 titre: "null"
 niveau: 1
-voir_aussi: ["STRING", "VARIABLE", "ATTRIBUT"]
+voir_aussi: [STRING, VARIABLE, ATTRIBUT]
 docs:
   - titre: The Java Tutorials – Types de données primitifs
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html

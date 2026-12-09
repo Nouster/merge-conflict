@@ -1,8 +1,8 @@
 ---
-mot: "TABLEAU"
-titre: "Tableau"
+mot: TABLEAU
+titre: Tableau
 niveau: 1
-voir_aussi: ["INDEX", "LISTE", "ARRAYLIST", "BOUCLE"]
+voir_aussi: [INDEX, LISTE, ARRAYLIST, BOUCLE]
 docs:
   - titre: The Java Tutorials – Tableaux
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html

@@ -1,8 +1,8 @@
 ---
-mot: "PARAMETRE"
-titre: "Paramètre"
+mot: PARAMETRE
+titre: Paramètre
 niveau: 1
-voir_aussi: ["METHODE", "SIGNATURE", "VARIABLE"]
+voir_aussi: [METHODE, SIGNATURE, VARIABLE]
 docs:
   - titre: The Java Tutorials – Passer des informations à une méthode
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html

@@ -1,8 +1,8 @@
 ---
-mot: "PORTEE"
-titre: "Portée"
+mot: PORTEE
+titre: Portée
 niveau: 1
-voir_aussi: ["VARIABLE", "BOUCLE", "ATTRIBUT"]
+voir_aussi: [VARIABLE, BOUCLE, ATTRIBUT]
 docs:
   - titre: The Java Tutorials – Variables
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html

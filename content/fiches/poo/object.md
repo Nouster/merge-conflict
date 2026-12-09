@@ -1,8 +1,8 @@
 ---
-mot: "OBJECT"
-titre: "Object"
+mot: OBJECT
+titre: Object
 niveau: 1
-voir_aussi: ["SUPERCLASSE", "HERITAGE", "CLASSE"]
+voir_aussi: [SUPERCLASSE, HERITAGE, CLASSE]
 docs:
   - titre: The Java Tutorials – La classe Object
     url: https://docs.oracle.com/javase/tutorial/java/IandI/objectclass.html

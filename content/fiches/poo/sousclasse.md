@@ -1,8 +1,8 @@
 ---
-mot: "SOUSCLASSE"
-titre: "Sous-classe"
+mot: SOUSCLASSE
+titre: Sous-classe
 niveau: 1
-voir_aussi: ["SUPERCLASSE", "HERITAGE", "MEMBRE"]
+voir_aussi: [SUPERCLASSE, HERITAGE, MEMBRE]
 docs:
   - titre: The Java Tutorials – Héritage
     url: https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html

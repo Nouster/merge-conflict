@@ -1,8 +1,8 @@
 ---
-mot: "PORTABILITE"
-titre: "Portabilité"
+mot: PORTABILITE
+titre: Portabilité
 niveau: 1
-voir_aussi: ["JVM", "BYTECODE", "COMPILATEUR"]
+voir_aussi: [JVM, BYTECODE, COMPILATEUR]
 docs:
   - titre: Documentation Java – JDK
     url: https://docs.oracle.com/en/java/javase/21/install/overview-jdk-installation.html

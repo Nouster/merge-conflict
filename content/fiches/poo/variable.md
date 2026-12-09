@@ -1,8 +1,8 @@
 ---
-mot: "VARIABLE"
-titre: "Variable"
+mot: VARIABLE
+titre: Variable
 niveau: 1
-voir_aussi: ["TYPE", "STRING", "INT", "CONSTANTE"]
+voir_aussi: [TYPE, STRING, INT, CONSTANTE]
 docs:
   - titre: The Java Tutorials – Variables
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html
