@@ -9,7 +9,7 @@ import { ficheExists, fichesOf, openFiche } from "./fiche";
 import { loadDefis, releaseDefis } from "./defis";
 import { ctaText, gridSummary } from "./defiscore";
 import { gitGraph, nextLevel, takeGraphDraw } from "./graph";
-import { levelInfo, levelUnlocked } from "./levelcore";
+import { levelInfo, levelUnlocked, ringLabel } from "./levelcore";
 import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
@@ -169,6 +169,18 @@ function home() {
     const words = [...g.words.map((w) => w.answer), g.mystery.answer];
     const unlocked = words.filter((m) => isNotionUnlocked(theme, m)).length;
     detail.style.setProperty("--c", t.color);
+    const lv = levelInfo(gridsOf(theme, level).map((x) => x.id), (id) => Boolean(progress[id]));
+    const levelLines = (th: string, l: number): HTMLElement[] => {
+      const out: (HTMLElement | null)[] = [];
+      if (!multi) return [];
+      const nextInfo = gridsOf(th, l + 1).length ? levelInfo(gridsOf(th, l + 1).map((x) => x.id), (id) => Boolean(progress[id])) : null;
+      out.push(
+        h("p", { class: "gg-d-gauge", role: "img", "aria-label": ringLabel(lv) }, ...lv.ids.map((_, i) => h("span", { class: i < lv.done ? "on" : "" }))),
+        h("p", { class: "muted small" }, `${lv.done}/${lv.total} grilles jouées`),
+        nextInfo ? h("p", { class: "muted small" }, levelUnlocked(lv, nextInfo) ? `Niveau ${l + 1} débloqué` : `Niveau ${l + 1} : encore ${lv.total - lv.done} grille${lv.total - lv.done > 1 ? "s" : ""} de ce niveau`) : null,
+      );
+      return out.filter((x): x is HTMLElement => x !== null);
+    };
     const href = k > 1 ? `#/${theme}/${level}/${k}` : `#/${theme}/${level}`;
     detail.replaceChildren(
       h("p", { class: "gg-d-ref" }, `${t.branch} · ${t.name}`),
@@ -176,7 +188,8 @@ function home() {
       h("p", { class: "gg-d-checks" }, checkRow(p?.stars ?? 0), " ", h("small", { class: "muted" }, p ? `${p.stars}/3 checks · record ${p.best} · ${p.plays} partie${p.plays > 1 ? "s" : ""}` : "pas encore joué")),
       h("p", { class: "muted small" }, LEVELS.find((l) => l.level === level)?.summary ?? ""),
       h("p", { class: "muted small" }, `${unlocked}/${words.length} notions débloquées sur cette grille`),
-      h("a", { class: "btn primary gg-play", href }, p ? "Rejouer" : "git checkout → Jouer"),
+      ...levelLines(theme, level),
+      h("a", { class: "btn primary gg-play", href }, p ? "Rejouer" : multi && lv.next === k - 1 ? `Jouer la suivante · grille ${k}` : "git checkout → Jouer"),
     );
   };
   // #262 Niveaux dépliés sur le graph : par défaut, le niveau en cours

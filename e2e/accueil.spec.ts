@@ -54,7 +54,7 @@ test("ordinateur : le prochain niveau est sélectionné, un clic montre le déta
   const detail = page.locator(".gg-detail");
   await expect(detail).toBeVisible();
   await expect(detail.locator("h3")).toHaveText(/^Niveau 1 · (grille 1 · )?Les fondations$/);
-  await expect(detail.getByRole("link", { name: "git checkout → Jouer" })).toHaveAttribute("href", "#/poo/1");
+  await expect(detail.getByRole("link", { name: /Jouer/ })).toHaveAttribute("href", "#/poo/1");
 
   const sql2 = page.locator('.gitgraph a.level[href="#/sql/2"]');
   await sql2.click();

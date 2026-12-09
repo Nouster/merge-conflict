@@ -1,9 +1,6 @@
 // #262 Plusieurs grilles par niveau (pilote POO) : règles de déblocage, anneau de progression, événements.
 // La logique pure, sans navigateur (testée par node --test).
 
-/** Grilles à finir dans un niveau pour débloquer le suivant. */
-export const UNLOCK_AFTER = 3;
-
 export interface LevelInfo {
   /** Identifiants des grilles du niveau, dans l'ordre. */
   ids: string[];
@@ -26,32 +23,26 @@ export function levelInfo(ids: readonly string[], finished: (id: string) => bool
 /** Un niveau à plusieurs grilles se déplie sur le graph ; un niveau à une seule grille reste une simple ligne. */
 export const isMulti = (info: LevelInfo) => info.total > 1;
 
-/** Une grille se débloque dans l'ordre : la première est libre, les autres demandent la précédente. Une grille déjà finie se rejoue. */
-export const gridUnlocked = (info: LevelInfo, k: number, finished: (id: string) => boolean) => k <= 0 || finished(info.ids[k - 1]) || finished(info.ids[k]);
-
-/** Grilles à finir dans le niveau précédent (3, ou moins si le niveau en a moins). */
-export const needed = (prev: LevelInfo) => Math.min(UNLOCK_AFTER, prev.total);
+/** Toutes les grilles d'un niveau ouvert se jouent et se rejouent, dans le désordre. */
+export const gridUnlocked = (_info: LevelInfo, _k: number, _finished: (id: string) => boolean) => true;
 
 /**
- * Le niveau N+1 reste verrouillé tant que 3 grilles du niveau N ne sont pas finies. Seuls les niveaux à plusieurs grilles verrouillent.
- * Un niveau déjà entamé reste ouvert (les joueurs d'avant ce système ne perdent rien).
+ * Le niveau N+1 reste verrouillé tant que TOUTES les grilles du niveau N ne sont pas finies (les checks n'y changent rien).
+ * Seuls les niveaux à plusieurs grilles verrouillent. Un niveau déjà entamé reste ouvert (les joueurs d'avant ne perdent rien).
  */
 export function levelUnlocked(prev: LevelInfo | null, own: LevelInfo): boolean {
   if (!prev || !isMulti(prev)) return true;
-  return prev.done >= needed(prev) || own.done > 0;
+  return prev.full || own.done > 0;
 }
 
-/** « 🔒 encore 2 grilles » : ce qu'il manque dans le niveau précédent. */
+/** « 🔒 encore 2 grilles » : les grilles qui restent dans le niveau précédent. */
 export function lockText(prev: LevelInfo): string {
-  const k = Math.max(0, needed(prev) - prev.done);
+  const k = prev.total - prev.done;
   return `🔒 encore ${k} grille${k > 1 ? "s" : ""}`;
 }
 
 /** Texte de la pastille d'un niveau : « 2/5 grilles ». */
 export const pillText = (info: LevelInfo) => `${info.done}/${info.total} grilles`;
-
-/** Raison donnée à une grille verrouillée : « après la grille 2 ». */
-export const afterText = (k: number) => `🔒 après la grille ${k}`;
 
 /**
  * Lignes montrées sous un niveau déplié : jamais toutes les grilles d'un coup.
@@ -68,13 +59,11 @@ export function visibleGrids(info: LevelInfo, showAll: boolean): number[] {
 export const summaryText = (done: number) => `✓ ${done} grille${done > 1 ? "s" : ""} jouée${done > 1 ? "s" : ""}`;
 
 /**
- * Ce qui vient de changer sur un niveau entre deux visites de l'accueil :
- * `merge` quand toutes ses grilles sont finies (la sous-branche revient dans le niveau), `unlock` quand le niveau
- * lui-même vient de se débloquer (3 grilles du précédent), `grid` quand une grille de plus est finie.
+ * Ce qui vient de changer sur un niveau entre deux visites de l'accueil : `merge` quand toutes ses grilles sont finies
+ * (la sous-branche revient dans le niveau, et le niveau suivant se débloque en même temps), `grid` quand une grille de plus est finie.
  */
-export function levelEvent(prev: LevelInfo | null, before: LevelInfo, after: LevelInfo, prevBefore: LevelInfo | null): "merge" | "unlock" | "grid" | null {
+export function levelEvent(before: LevelInfo, after: LevelInfo): "merge" | "grid" | null {
   if (after.full && !before.full && isMulti(after)) return "merge";
-  if (prev && isMulti(prev) && prevBefore && !levelUnlocked(prevBefore, before) && levelUnlocked(prev, after) && prevBefore.done < needed(prev)) return "unlock";
   if (after.done > before.done) return "grid";
   return null;
 }
