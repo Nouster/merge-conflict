@@ -51,7 +51,7 @@ test("après confirmation : plus de stats, de progression ni de notions ; profil
   await expect(page.locator(".pf-tile.t-grids strong")).toHaveText(`0/${n}`);
   await page.goto("./#/");
   await expect(page.locator(".gitgraph a.level.done")).toHaveCount(0);
-  await expect(page.locator(".gg-head")).toHaveCount(0);
+  await expect(page.locator(".gg-headrow")).toHaveCount(1); // HEAD revient sur le premier niveau
   await expect(page.locator(".homenav")).toContainText(`0 / ${ficheCount()}`);
   await expect(page.locator(".ab-me .ab-name")).toHaveText("Nouster");
 });

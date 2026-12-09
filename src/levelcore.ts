@@ -81,3 +81,9 @@ export function arcPath(i: number, total: number, r = 9, c = 12): string {
 
 /** Libellé de l'anneau pour les lecteurs d'écran. */
 export const ringLabel = (info: LevelInfo) => `${info.done} grille${info.done > 1 ? "s" : ""} sur ${info.total}`;
+
+/**
+ * #267 Où se pose HEAD dans un niveau : sur la grille à jouer quand le niveau à plusieurs grilles est déplié et qu'il en reste une,
+ * sinon sur la ligne du niveau (replié, tout fini, ou niveau à une seule grille).
+ */
+export const headOn = (info: LevelInfo, open: boolean): "grid" | "level" => (isMulti(info) && open && info.next >= 0 ? "grid" : "level");

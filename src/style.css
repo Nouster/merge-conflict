@@ -781,8 +781,6 @@ a.gg-row.next { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .gg-pill.gg-merged { background: rgba(130, 80, 223, .2); color: #d2a8ff; border: 1px solid #8250df; }
 .gg-branch.locked { opacity: .55; }
 .gg-rec { font: .75rem var(--mono); color: var(--muted); }
-.gg-go { font: 700 .75rem var(--sans); color: #0d1117; background: var(--gold); padding: 3px 9px; border-radius: 999px; animation: ggpulse 1.4s ease-in-out infinite alternate; }
-@keyframes ggpulse { to { box-shadow: 0 0 0 5px rgba(240, 180, 41, .25); } }
 @media (max-width: 700px) {
   .gitgraph { --row: 56px; --lane: 14px; --main: 14px; }
   .gg-row { padding-left: calc(var(--main) + var(--lane) * 3 + 12px); }
@@ -857,7 +855,19 @@ html.intro-on .gitgraph.gg-draw *, html.intro-on .gitgraph.gg-draw .gg-txt * { a
 @keyframes ggarc { from { stroke-width: 7; opacity: .3; } to { stroke-width: 3; opacity: 1; } }
 html.reduce-motion .gg-ring .arc.new { animation: none; }
 @media (prefers-reduced-motion: reduce) { .gg-ring .arc.new { animation: none; } }
-.gg-pill.gg-head { background: var(--text); color: #0d1117; }
+/* #267 HEAD : une seule ligne blanche, ce qu'il reste à jouer */
+.gitgraph .gg-row.gg-headrow, .gitgraph a.level.sel.gg-headrow { background: rgba(230, 237, 243, .08); box-shadow: inset 3px 0 0 #e6edf3, 0 0 0 1px rgba(230, 237, 243, .45); min-height: 48px; }
+.gitgraph .gg-headrow .gg-node { background: #e6edf3; border-color: #e6edf3; }
+.gitgraph .gg-headrow .gg-node.gg-n-ring { background: var(--bg); }
+.gg-headbtn { margin-left: auto; font: 700 .75rem var(--sans); color: #0d1117; background: #e6edf3; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.gitgraph .gg-headrow .gg-txt { flex: 1; }
+.gg-progress .gg-head-moved { animation: gghead-drop .6s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--pd, 0ms) + 300ms); }
+.gg-progress .gg-head-moved .gg-node { animation: gghead-ring 1s ease-out 2 both; animation-delay: calc(var(--pd, 0ms) + 900ms); }
+@keyframes gghead-drop { from { transform: translateY(-34px); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes gghead-ring { from { box-shadow: 0 0 0 0 rgba(230, 237, 243, .6); } to { box-shadow: 0 0 0 12px rgba(230, 237, 243, 0); } }
+@media (max-width: 899px) { .gg-headbtn { order: 5; margin-left: 0; } }
+html.reduce-motion .gg-progress .gg-head-moved, html.reduce-motion .gg-progress .gg-head-moved .gg-node { animation: hf-fade .3s ease-out both !important; }
+@media (prefers-reduced-motion: reduce) { .gg-progress .gg-head-moved, .gg-progress .gg-head-moved .gg-node { animation: hf-fade .3s ease-out both !important; } }
 .gg-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-items: start; }
 .gg-detail { display: none; }
 @media (min-width: 900px) {

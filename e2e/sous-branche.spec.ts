@@ -31,7 +31,8 @@ test("niveau à plusieurs grilles : anneau, grille suivante, suivante libre, niv
   await expect(l1.locator(".gg-ring .arc.on")).toHaveCount(0);
   const first = page.locator('.gitgraph a.level[data-theme="poo"][data-level="1"]');
   await expect(first).toHaveCount(2); // la grille 1 et la suivante non jouée : toutes deux jouables, jamais toutes les grilles d'un coup
-  await expect(first.first()).toContainText("Commencer ici");
+  await expect(first.first()).toContainText("HEAD · Jouer");
+  await expect(first.first()).toHaveClass(/gg-headrow/);
   await expect(page.locator(".gg-gridlock")).toHaveCount(0); // plus de verrou dans un niveau ouvert
   await expect(first.nth(1)).toHaveAttribute("href", "#/poo/1/2");
   await expect(page.locator('.gg-lvlock[data-theme="poo"][data-level="2"]')).toContainText("🔒 encore 5 grilles");
@@ -121,4 +122,35 @@ test("animations réduites : l'arc de la dernière grille ne s'anime pas", async
   const arc = lvl(page, 1).locator(".gg-ring .arc.new");
   await expect(arc).toHaveCount(1);
   expect(await arc.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+});
+
+// #267 HEAD sur la grille à jouer
+test("HEAD suit la grille suivante, passe au niveau quand il est replié, au dernier niveau quand tout est fini", async ({ page }) => {
+  await seed(page, done(2));
+  await page.goto("./#/");
+  await expect(page.locator(".gg-headrow")).toHaveCount(1);
+  await expect(page.locator(".gg-headrow")).toHaveAttribute("href", "#/poo/1/3");
+  await expect(page.locator(".gg-headrow")).toHaveAttribute("aria-label", "HEAD · Jouer grille 3 du niveau 1");
+  await lvl(page, 1).click(); // replié : HEAD monte sur la ligne du niveau
+  await expect(page.locator(".gg-headrow")).toHaveCount(1);
+  await expect(lvl(page, 1)).toHaveClass(/gg-headrow/);
+  await expect(lvl(page, 1).locator(".gg-headbtn")).toContainText("HEAD");
+});
+
+test("#267 animations réduites : HEAD change de ligne sans chute", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await seed(page, done(2), done(1));
+  await page.goto("./#/");
+  const head = page.locator(".gg-headrow");
+  await expect(head).toHaveCount(1);
+  await expect(head).toHaveClass(/gg-head-moved/);
+  expect(await head.evaluate((el) => getComputedStyle(el).animationName)).toBe("hf-fade");
+});
+
+test("#267 HEAD tombe d'une ligne quand une grille vient d'être finie", async ({ page }) => {
+  await seed(page, done(2), done(1));
+  await page.goto("./#/");
+  const head = page.locator(".gg-headrow");
+  await expect(head).toHaveClass(/gg-head-moved/);
+  expect(await head.evaluate((el) => getComputedStyle(el).animationName)).toBe("gghead-drop");
 });
