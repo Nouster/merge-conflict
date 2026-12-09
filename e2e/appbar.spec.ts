@@ -90,7 +90,8 @@ test("accueil et autres écrans : pastille complète, menu Réglages et Patch no
   await seed(page, { poo: motsOf("poo", 1).slice(0, 6), sql: motsOf("sql", 1).slice(0, 4) });
   await page.goto("./#/");
   const bar = page.locator(".appnav");
-  await expect(bar.locator(".logo")).toContainText("⎇ merge-conflict");
+  await expect(bar.locator(".logo")).toHaveCount(0); // #252 plus de logo ⎇ : les boutons restent à droite
+  expect((await bar.locator(".helpbtn").boundingBox())!.x).toBeGreaterThan(600);
   await expect(bar.locator(".helpbtn")).toBeVisible();
   await expect(bar.locator(".mutebtn")).toBeVisible();
   const me = bar.locator(".ab-me");

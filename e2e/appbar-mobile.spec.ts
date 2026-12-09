@@ -34,12 +34,21 @@ test("partie : barre de 52 px, titre court, HUD sous la barre, menu de l'avatar"
   await noOverflow(page);
 });
 
-test("accueil : logo seul, pastille sans pseudo, grade écrit, sans débordement", async ({ page }) => {
+test("accueil : sans logo (#252), ?, son et pastille utilisables, pastille sans pseudo, grade écrit, sans débordement", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
   const bar = page.locator(".appnav");
   expect(Math.round((await bar.boundingBox())!.height)).toBe(52);
-  await expect(bar.locator(".logo-name")).toBeHidden();
+  await expect(bar.locator(".logo")).toHaveCount(0);
+  for (const sel of [".helpbtn", ".mutebtn", ".ab-me"]) {
+    const b = (await bar.locator(sel).boundingBox())!;
+    expect(b.height).toBeGreaterThanOrEqual(44);
+    expect(b.x + b.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  }
+  await bar.locator(".mutebtn").tap();
+  await expect(bar.locator(".mutebtn")).toHaveAttribute("aria-pressed", "true");
+  await bar.locator(".ab-me").tap();
+  await expect(page.getByRole("menu")).toBeVisible();
   await expect(bar.locator(".ab-name")).toBeHidden();
   await expect(bar.locator(".ab-rank")).toBeVisible();
   await noOverflow(page);
