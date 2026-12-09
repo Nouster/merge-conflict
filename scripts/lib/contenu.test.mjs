@@ -13,6 +13,14 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
   const shared = Object.fromEntries([...where].filter(([, l]) => l.length > 1).map(([a, l]) => [a, l.sort()]));
   assert.deepEqual(shared, {
     // #186 Autre angle : cache de CI en DevOps, cache HTTP (Cache-Control) en Web/API
+    // #178 POO niveau 1 : notions de base de Java, déjà vues sous un autre angle ailleurs (Ansible, SQL, Tests, DevOps)
+    BOUCLE: ["iac-2", "poo-1-4"],
+    IMPORT: ["iac-3", "poo-1-3"],
+    INDEX: ["poo-1-4", "sql-2"],
+    NULL: ["poo-1-2", "sql-2"],
+    PARAMETRE: ["poo-1-2", "tests-2"],
+    TYPE: ["poo-1-2", "sql-1"],
+    VARIABLE: ["devops-2", "poo-1-2"],
     CACHE: ["devops-2", "web-3"],
     DELEGATION: ["patterns-2", "poo-3"],
     // #186 Autre angle : l'instruction SQL en SQL, la méthode HTTP idempotente en Web/API
