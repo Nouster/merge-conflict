@@ -54,7 +54,8 @@ test("menu de l'avatar en partie : 4 entrées, flèches, Échap rend le focus, g
   const menu = page.getByRole("menu");
   await expect(menu).toBeVisible();
   await expect(av).toHaveAttribute("aria-expanded", "true");
-  await expect(menu.getByRole("menuitem")).toHaveText([/Mon profil/, /Notions/, /git log.*1 anecdote$/, /Abandonner la grille/]);
+  await expect(menu.getByRole("menuitem")).toHaveText([/^Mon profil$/, /^Notions$/, /^git log.*1 anecdote$/, /^Abandonner la grille$/]);
+  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(4); // #254
   await expect(menu.getByRole("menuitem").first()).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await expect(menu.getByRole("menuitem", { name: /Notions/ })).toBeFocused();
@@ -100,7 +101,9 @@ test("accueil et autres écrans : pastille complète, menu Réglages et Patch no
   await me.click();
   const menu = page.getByRole("menu");
   await expect(menu).toContainText(/Junior · v0\.2 · \d+\/\d+ notions/);
-  await expect(menu.getByRole("menuitem")).toHaveText([/Mon profil/, /Notions/, /Réglages/, /Patch notes/]);
+  await expect(menu.getByRole("menuitem")).toHaveText([/^Mon profil$/, /^Notions$/, /^Réglages$/, /^Patch notes$/]);
+  // #254 des Octicons, sans glyphe Unicode
+  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(4);
   await menu.getByRole("menuitem", { name: /Réglages/ }).click();
   await expect(page).toHaveURL(/#\/profil$/);
   await expect(page.locator("#pf-core")).toBeInViewport();

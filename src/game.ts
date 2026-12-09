@@ -266,10 +266,10 @@ export class Game {
       else location.hash = "#/";
     };
     return [
-      { icon: "☺", label: "Mon profil", run: () => (location.hash = "#/profil") },
-      { icon: "▤", label: "Notions", run: () => (location.hash = "#/notions") },
-      { icon: "≡", label: "git log", right: `${n} anecdote${n > 1 ? "s" : ""}`, run: () => this.showLog() },
-      { icon: "⎋", label: "Abandonner la grille", run: leave },
+      { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
+      { icon: "book", label: "Notions", run: () => (location.hash = "#/notions") },
+      { icon: "history", label: "git log", right: `${n} anecdote${n > 1 ? "s" : ""}`, run: () => this.showLog() },
+      { icon: "sign-out", label: "Abandonner la grille", run: leave },
     ];
   }
 
