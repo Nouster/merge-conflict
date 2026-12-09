@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+## v1.5.0 · Soundtracks & Notions
+
 - feat: A short merge jingle now opens the game: tap « Jouer → » and the MERGE / CONFLICT letters merge into one, three bells ring and the home music starts right on the merge
 - feat: Three new branches are coming: Web & API, Sécurité and Infrastructure as Code now show on the home git graph as locked « bientôt » branches, each with its own colour and soundtrack ready for when they open
 - feat: The home screen no longer ends with the number of grids, so it stops at the last branch
