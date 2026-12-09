@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { cell, guessMystery, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
+import { singleGridThemes, cell, guessMystery, levelIds, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
 
 // Sur téléphone : on joue uniquement avec le clavier à l'écran.
 test("niveau 2 jouable au clavier à l'écran, jusqu'à la fin", async ({ page }) => {
@@ -165,7 +165,7 @@ test("#80 accueil en git graph lisible sur téléphone", async ({ page }) => {
   await expect(page.locator(".gitgraph a.level").first()).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
-  await expect(page.locator(".gitgraph a.level.next .gg-msg")).toHaveText("niveau 1 · Les fondations", { useInnerText: true }); // préfixe masqué
+  await expect(page.locator(".gitgraph a.level.next .gg-msg")).toHaveText(/^(niveau|grille) 1 · Les fondations$/, { useInnerText: true }); // préfixe masqué
   await page.locator(".gitgraph a.level.next").tap();
   await expect(page.locator(".grid")).toBeVisible();
 });
@@ -315,30 +315,32 @@ test("#142 téléphone : le bandeau Deployed to production est visible avant l'�
 });
 
 test("#146 téléphone : les checks du git graph tiennent sur la ligne", async ({ page }) => {
-  await page.addInitScript(() => {
+  const [T] = singleGridThemes(); // #262 une branche à une grille par niveau : une ligne par niveau
+  await page.addInitScript((id) => {
     sessionStorage.setItem("merge-conflict:intro-seen", "1");
-    localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ "poo-1": { best: 1240, stars: 2, plays: 1 } }));
-  });
+    localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ [id]: { best: 1240, stars: 2, plays: 1 } }));
+  }, `${T}-1`);
   await page.goto("./#/");
-  const checks = page.locator('.gitgraph a.level[href="#/poo/1"] .checks');
+  const checks = page.locator(`.gitgraph a.level[href="#/${T}/1"] .checks`);
   await expect(checks.locator(".mck.on")).toHaveCount(2);
-  const row = (await page.locator('.gitgraph a.level[href="#/poo/1"]').boundingBox())!;
+  const row = (await page.locator(`.gitgraph a.level[href="#/${T}/1"]`).boundingBox())!;
   const box = (await checks.boundingBox())!;
   expect(box.x + box.width).toBeLessThanOrEqual(row.x + row.width);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
 
 test("#148 téléphone : le niveau qui vient de changer est amené à l'écran", async ({ page }) => {
-  await page.addInitScript(() => {
+  const [T] = singleGridThemes();
+  await page.addInitScript((t) => {
     sessionStorage.setItem("merge-conflict:intro-seen", "1");
     sessionStorage.setItem("merge-conflict:graph-drawn", "1");
     if (!sessionStorage.getItem("seeded")) {
-      const before = { "poo-1": { best: 1240, stars: 3, plays: 1 }, "poo-2": { best: 980, stars: 2, plays: 1 } };
+      const before = { [`${t}-1`]: { best: 1240, stars: 3, plays: 1 }, [`${t}-2`]: { best: 980, stars: 2, plays: 1 } };
       localStorage.setItem("merge-conflict:home-seen:v1", JSON.stringify(before));
-      localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ ...before, "poo-3": { best: 1120, stars: 2, plays: 1 } }));
+      localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ ...before, [`${t}-3`]: { best: 1120, stars: 2, plays: 1 } }));
       sessionStorage.setItem("seeded", "1");
     }
-  });
+  }, T);
   await page.goto("./#/");
   await expect(page.locator(".gg-just")).toBeInViewport();
   await expect(page.locator(".gg-toast")).toBeInViewport();
@@ -355,4 +357,25 @@ test("#169 téléphone : page Notions sur une colonne, onglets côte à côte, s
   expect(Math.abs(t0.y - t2.y)).toBeLessThan(2); // les trois onglets sur une ligne
   expect((await page.locator(".nb-branch").boundingBox())!.height).toBeGreaterThanOrEqual(44);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
+// #262 Accueil d'un niveau à plusieurs grilles sur téléphone : la sous-branche se déplie dans la liste, sans débordement
+test("accueil : niveau à plusieurs grilles, la grille suivante se lance d'un toucher", async ({ page }) => {
+  const ids = levelIds("poo", 1);
+  await page.addInitScript((p) => {
+    sessionStorage.setItem("merge-conflict:intro-seen", "1");
+    sessionStorage.setItem("merge-conflict:graph-drawn", "1");
+    localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(p));
+  }, Object.fromEntries(ids.slice(0, 2).map((id) => [id, { best: 900, stars: 2, plays: 1 }])));
+  await page.goto("./#/");
+  const l1 = page.locator('.gg-lvl[data-theme="poo"][data-level="1"]');
+  await expect(l1).toContainText("2/5 grilles");
+  await expect(page.locator(".gg-sum")).toContainText("✓ 2 grilles jouées");
+  await expect(page.locator('.gg-lvlock[data-level="2"]')).toContainText("🔒 encore 1 grille");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  const box = await page.locator(".gitgraph a.level.next").boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(44); // zone tactile
+  await page.locator(".gitgraph a.level.next").tap();
+  await expect(page).toHaveURL(/#\/poo\/1\/3$/);
+  await expect(page.locator(".grid")).toBeVisible();
 });

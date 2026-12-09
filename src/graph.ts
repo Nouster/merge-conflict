@@ -1,6 +1,6 @@
 // Accueil : les branches et leurs niveaux dessinés comme un git graph.
 // Le dessin (lignes, courbes) est décoratif ; la liste et ses liens portent tout le sens.
-import { GRIDS, LEVELS, THEMES } from "./config";
+import { LEVELS, THEMES, gridsOf } from "./config";
 import { h } from "./dom";
 import { fichesOf } from "./fiche";
 import { unlockedNotions } from "./notions";
@@ -8,6 +8,7 @@ import type { Progress } from "./storage";
 import { reducedMotion } from "./fx";
 import { checkRow } from "./checks";
 import type { GraphIncident } from "./hotfix";
+import { afterText, arcPath, gridUnlocked, levelEvent, levelInfo, levelUnlocked, lockText, pillText, ringLabel, summaryText, visibleGrids, isMulti, type LevelInfo } from "./levelcore";
 
 const HF_RED = "#f85149";
 const HF_GREY = "#6e7681";
@@ -42,13 +43,22 @@ export interface Row {
   lane: number;
 }
 
-/** Le prochain niveau à jouer : le premier niveau pas encore terminé, dans l'ordre des branches. */
-export function nextLevel(progress: Progress): { theme: string; level: number } | null {
-  for (const t of THEMES.filter((x) => x.available))
-    for (const l of LEVELS) {
-      const g = GRIDS.find((x) => x.theme === t.id && x.level === l.level);
-      if (g && !progress[g.id]) return { theme: t.id, level: l.level };
+/** L'état de chaque niveau d'une branche (#262) : les grilles terminées, dans l'ordre des niveaux. Les niveaux sans grille sont ignorés. */
+export function levelsOf(theme: string, finished: (id: string) => boolean): { level: number; grids: ReturnType<typeof gridsOf>; info: LevelInfo }[] {
+  return LEVELS.map((l) => ({ level: l.level, grids: gridsOf(theme, l.level) }))
+    .filter((l) => l.grids.length)
+    .map((l) => ({ ...l, info: levelInfo(l.grids.map((g) => g.id), finished) }));
+}
+
+/** Le prochain niveau à jouer : la première grille pas encore terminée d'un niveau débloqué, dans l'ordre des branches. `grid` : son numéro (1, 2, …). */
+export function nextLevel(progress: Progress): { theme: string; level: number; grid: number } | null {
+  for (const t of THEMES.filter((x) => x.available)) {
+    let prev: LevelInfo | null = null;
+    for (const l of levelsOf(t.id, (id) => Boolean(progress[id]))) {
+      if (levelUnlocked(prev, l.info) && l.info.next >= 0) return { theme: t.id, level: l.level, grid: l.info.next + 1 };
+      prev = l.info;
     }
+  }
   return null;
 }
 
@@ -56,7 +66,7 @@ export function gitGraph(
   progress: Progress,
   opts: {
     head?: string | null;
-    onLevel?: (theme: string, level: number, el: HTMLElement, e: MouseEvent) => void;
+    onLevel?: (theme: string, level: number, el: HTMLElement, e: MouseEvent, grid: number) => void;
     /** #147 : le graph se dessine (main, puis chaque branche, commit après commit). */
     draw?: boolean;
     /**
@@ -69,6 +79,10 @@ export function gitGraph(
     onIncident?: (n: number, el: HTMLElement, e: MouseEvent) => void;
     /** #174 Tutoriel git init terminé : le commit initial le dit. */
     initDone?: boolean;
+    /** #262 Niveaux dépliés (« theme:niveau ») et niveaux dont toutes les grilles jouées sont montrées. Par défaut : le niveau en cours. */
+    open?: ReadonlySet<string>;
+    showAll?: ReadonlySet<string>;
+    onToggle?: (key: string, what: "open" | "all") => void;
   } = {},
 ): HTMLElement {
   const { head, onLevel, draw } = opts;
@@ -81,12 +95,17 @@ export function gitGraph(
   const fresh = Object.keys(progress).length === 0;
   const c = (k: number) => `calc(var(--row) * ${k} + var(--row) / 2)`;
   const x = (lane: number) => `calc(var(--main) + var(--lane) * ${lane})`;
-  const gridsOf = (theme: string) => LEVELS.map((l) => GRIDS.find((g) => g.theme === theme && g.level === l.level)).filter((g) => g !== undefined);
+  const keyOf = (theme: string, level: number) => `${theme}:${level}`;
+  const isOpen = (theme: string, level: number) => (opts.open ? opts.open.has(keyOf(theme, level)) : next?.theme === theme && next.level === level);
+  const events: string[] = []; // #262 ce qui vient de changer sur un niveau (merge, unlock), pour le son
+  const levelToasts: string[] = [];
+  // Estimation du nombre de lignes, pour étaler le dessin d'ouverture
   const rowCount =
     1 +
     THEMES.reduce((n, t) => {
-      const gs = t.available ? gridsOf(t.id) : [];
-      return n + 1 + gs.length + (gs.length && gs.every((g) => progress[g.id]) ? 1 : 0);
+      if (!t.available) return n + 1;
+      const ls = levelsOf(t.id, (id) => Boolean(progress[id]));
+      return n + 2 + ls.reduce((m, l) => m + 1 + (isMulti(l.info) && isOpen(t.id, l.level) ? 3 : 0), 0);
     }, 0) +
     (opts.incidents?.length ?? 0);
   const DRAW_STEP = DRAW_MS / rowCount;
@@ -105,7 +124,7 @@ export function gitGraph(
   THEMES.forEach((t, i) => {
     const lane = 1 + (i % 2);
     const color = t.color;
-    const grids = gridsOf(t.id);
+    const levels = t.available ? levelsOf(t.id, (id) => Boolean(progress[id])) : [];
     const forkRow = rows.length;
     // courbe : main → voie de la branche
     seg(`left: var(--main); top: ${c(forkRow - 1)}; width: calc(var(--lane) * ${lane}); height: var(--row); border-top: 2px solid ${color}; border-right: 2px solid ${color}; border-top-right-radius: 10px`, forkRow - 0.5, "gg-fork");
@@ -126,42 +145,185 @@ export function gitGraph(
       ),
     );
     let prev = forkRow;
-    let done = 0;
-    for (const g of t.available ? grids : []) {
-      const p = progress[g.id];
+    let prevInfo: LevelInfo | null = null;
+    let prevBefore: LevelInfo | null = null;
+    for (const lv of levels) {
+      const { info } = lv;
+      const key = keyOf(t.id, lv.level);
+      const infoBefore = levelInfo(info.ids, (id) => Boolean(before ? before[id] : progress[id]));
+      const open = isMulti(info) && isOpen(t.id, lv.level);
+      const unlockedLevel = levelUnlocked(prevInfo, info);
+      const ev = before ? levelEvent(prevInfo, infoBefore, info, prevBefore) : null;
       const k = rows.length;
-      const isJust = Boolean(p) && just.includes(g.id);
-      seg(`left: calc(${x(lane)} - 1px); top: ${c(prev)}; height: calc(var(--row) * ${k - prev}); border-left: 2px ${p ? "solid" : "dashed"} ${p ? color : color + "88"}`, k - 0.5, p ? (isJust ? "gg-jseg" : "") : "gg-dash");
-      const isNext = next?.theme === t.id && next.level === g.level;
-      if (p) done++;
-      const a = h(
-        "a",
-        { class: `level gg-row${p ? " done" : ""}${isNext ? " next" : ""}`, href: `#/${t.id}/${g.level}`, "data-theme": t.id, "data-level": String(g.level), style: `--c: ${color}` },
-        node(lane, p ? "done" : "todo", color),
-        h(
-          "span",
-          { class: "gg-txt" },
-          h("span", { class: "gg-hash" }, p ? hashOf(g.id) : "·······"),
-          head === g.id ? h("span", { class: "gg-pill gg-head", title: "Dernier niveau joué" }, "HEAD") : null,
-          h("span", { class: "gg-msg" }, h("span", { class: "gg-prefix" }, `feat(${t.id}): `), `niveau ${g.level} · ${g.title}`),
-          p ? checkRow(p.stars) : null,
-          isNext ? null : h("span", { class: "gg-rec" }, p ? `record ${p.best}` : "à jouer"),
-          isNext ? h("span", { class: "gg-go" }, fresh ? "Commencer ici" : "À jouer") : null,
-        ),
-      );
-      if (onLevel) a.addEventListener("click", (e) => onLevel(t.id, g.level, a, e));
-      row(h("li", { class: isJust ? "gg-li gg-just" : "gg-li" }, a));
-      prev = k;
-      for (const inc of opts.incidents ?? []) if (inc.theme === t.id && inc.level === g.level) hotfixRow(inc, lane, k);
+      const own = info.done > 0;
+      seg(`left: calc(${x(lane)} - 1px); top: ${c(prev)}; height: calc(var(--row) * ${k - prev}); border-left: 2px ${own ? "solid" : "dashed"} ${own ? color : color + "88"}`, k - 0.5, own ? (ev ? "gg-jseg" : "") : "gg-dash");
+      const isNextLevel = next?.theme === t.id && next.level === lv.level;
+      if (!unlockedLevel) {
+        // #262 niveau verrouillé : il manque des grilles dans le précédent
+        row(
+          h(
+            "li",
+            { class: "gg-row gg-lvlock", "data-theme": t.id, "data-level": String(lv.level), "data-locked": "true", style: `--c: ${color}` },
+            node(lane, "todo", color),
+            h("span", { class: "gg-txt" }, h("span", { class: "gg-hash" }, "·······"), h("span", { class: "gg-msg" }, h("span", { class: "gg-prefix" }, `feat(${t.id}): `), `niveau ${lv.level}`), h("span", { class: "gg-pill lockp" }, lockText(prevInfo!))),
+          ),
+        );
+      } else if (!isMulti(info)) {
+        // un niveau à une seule grille reste une simple ligne
+        const g = lv.grids[0];
+        const p = progress[g.id];
+        const isJust = Boolean(p) && just.includes(g.id);
+        const a = h(
+          "a",
+          { class: `level gg-row${p ? " done" : ""}${isNextLevel ? " next" : ""}`, href: `#/${t.id}/${lv.level}`, "data-theme": t.id, "data-level": String(lv.level), style: `--c: ${color}` },
+          node(lane, p ? "done" : "todo", color),
+          h(
+            "span",
+            { class: "gg-txt" },
+            h("span", { class: "gg-hash" }, p ? hashOf(g.id) : "·······"),
+            head === g.id ? h("span", { class: "gg-pill gg-head", title: "Dernier niveau joué" }, "HEAD") : null,
+            h("span", { class: "gg-msg" }, h("span", { class: "gg-prefix" }, `feat(${t.id}): `), `niveau ${g.level} · ${g.title}`),
+            p ? checkRow(p.stars) : null,
+            isNextLevel ? null : h("span", { class: "gg-rec" }, p ? `record ${p.best}` : "à jouer"),
+            isNextLevel ? h("span", { class: "gg-go" }, fresh ? "Commencer ici" : "À jouer") : null,
+          ),
+        );
+        if (onLevel) a.addEventListener("click", (e) => onLevel(t.id, g.level, a, e, 1));
+        row(h("li", { class: isJust ? "gg-li gg-just" : "gg-li" }, a));
+      } else {
+        // #262 niveau à plusieurs grilles : un anneau (une arche par grille), qui se déplie en sous-branche
+        const ring = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        ring.setAttribute("viewBox", "0 0 24 24");
+        ring.setAttribute("class", "gg-ring");
+        ring.setAttribute("aria-hidden", "true");
+        for (let j = 0; j < info.total; j++) {
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", arcPath(j, info.total));
+          path.setAttribute("class", `arc${j < info.done ? " on" : ""}${ev === "grid" && j === info.done - 1 ? " new" : ""}`);
+          ring.append(path);
+        }
+        const centre = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        centre.setAttribute("cx", "12");
+        centre.setAttribute("cy", "12");
+        centre.setAttribute("r", "4");
+        centre.setAttribute("class", `c${info.full ? " on" : ""}`);
+        ring.append(centre);
+        const nd = h("span", { class: "gg-node gg-n-ring", style: `left: ${x(lane)}; --c: ${color}` }, ring);
+        const btn = h(
+          "button",
+          { class: `gg-row gg-lvl${open ? " open" : ""}${isNextLevel ? " next" : ""}`, type: "button", "aria-expanded": String(open), "data-theme": t.id, "data-level": String(lv.level), "aria-label": `Niveau ${lv.level} : ${ringLabel(info)}`, style: `--c: ${color}` },
+          nd,
+          h(
+            "span",
+            { class: "gg-txt" },
+            own ? h("span", { class: "gg-hash" }, hashOf(`${t.id}${lv.level}`)) : h("span", { class: "gg-hash" }, "·······"),
+            h("span", { class: "gg-msg" }, h("span", { class: "gg-prefix" }, `feat(${t.id}): `), `niveau ${lv.level}`),
+            info.full ? h("span", { class: "gg-pill mrg" }, `✓ merged ${info.done}/${info.total}`) : h("span", { class: `gg-pill${own ? " gold" : ""}` }, pillText(info)),
+            h("span", { class: "gg-caret", "aria-hidden": "true" }, open ? "▾" : "▸"),
+          ),
+        );
+        btn.addEventListener("click", () => opts.onToggle?.(key, "open"));
+        row(h("li", { class: ev === "merge" || ev === "unlock" ? "gg-li gg-just gg-ev" : "gg-li" }, btn));
+        if (ev === "merge") {
+          events.push("merge");
+          levelToasts.push(`⇄ niveau ${lv.level} mergé · ${info.total}/${info.total} grilles`);
+        } else if (ev === "unlock") {
+          events.push("unlock");
+          levelToasts.push(`🔓 niveau ${lv.level} débloqué`);
+        }
+        if (open) {
+          const all = opts.showAll?.has(key) ?? false;
+          const idxs = visibleGrids(info, all);
+          const shown = idxs.length ? idxs : [];
+          let last = k; // dernière ligne de la sous-branche
+          let lastDone = true;
+          const sub = (idx: number | null, el: HTMLElement, isDone: boolean) => {
+            const kk = rows.length;
+            if (last === k)
+              // courbe : la voie du niveau → la sous-branche
+              seg(`left: ${x(lane)}; top: ${c(k)}; width: var(--lane); height: calc(var(--row) * ${kk - k}); border-top: 2px solid ${color}; border-right: 2px solid ${color}; border-top-right-radius: 10px`, kk - 0.5, "gg-fork");
+            else seg(`left: calc(${x(lane + 1)} - 1px); top: ${c(last)}; height: calc(var(--row) * ${kk - last}); border-left: 2px ${isDone ? "solid" : "dashed"} ${isDone ? color : color + "88"}`, kk - 0.5, isDone ? "" : "gg-dash");
+            row(el);
+            last = kk;
+            lastDone = isDone;
+            void idx;
+          };
+          // la ligne de résumé : les grilles jouées sont repliées
+          if (!info.full && info.done > 0 && (all || shown[0] > 0)) {
+            const s = h(
+              "button",
+              { class: "gg-row gg-sum", type: "button", "aria-expanded": String(all), style: `--c: ${color}` },
+              h("span", { class: "gg-txt" }, h("span", { class: "gg-msg muted" }, all ? "▴ masquer les grilles jouées" : `${summaryText(info.done)} ▾`)),
+            );
+            s.addEventListener("click", () => opts.onToggle?.(key, "all"));
+            sub(null, h("li", { class: "gg-li" }, s), true);
+          }
+          for (const idx of shown) {
+            const g = lv.grids[idx];
+            const kg = idx + 1;
+            const p = progress[g.id];
+            if (!gridUnlocked(info, idx, (id) => Boolean(progress[id]))) {
+              const li = h(
+                "li",
+                { class: "gg-row gg-gridlock", "data-theme": t.id, "data-level": String(lv.level), "data-grid": String(kg), "data-locked": "true", style: `--c: ${color}` },
+                node(lane + 1, "todo", color),
+                h("span", { class: "gg-txt" }, h("span", { class: "gg-hash" }, "·······"), h("span", { class: "gg-msg muted" }, `grille ${kg}`), h("span", { class: "gg-pill lockp" }, afterText(idx))),
+              );
+              li.querySelector(".gg-node")?.classList.add("gg-sub");
+              sub(idx, li, false);
+              continue;
+            }
+            const isJust = Boolean(p) && just.includes(g.id);
+            const isNextGrid = isNextLevel && info.next === idx;
+            const nd2 = node(lane + 1, p ? "done" : "todo", color);
+            nd2.classList.add("gg-sub");
+            const a = h(
+              "a",
+              { class: `level gg-row sgrid${p ? " done" : ""}${isNextGrid ? " next" : ""}`, href: kg > 1 ? `#/${t.id}/${lv.level}/${kg}` : `#/${t.id}/${lv.level}`, "data-theme": t.id, "data-level": String(lv.level), "data-grid": String(kg), style: `--c: ${color}` },
+              nd2,
+              h(
+                "span",
+                { class: "gg-txt" },
+                h("span", { class: "gg-hash" }, p ? hashOf(g.id) : "·······"),
+                head === g.id ? h("span", { class: "gg-pill gg-head", title: "Dernière grille jouée" }, "HEAD") : null,
+                h("span", { class: "gg-msg" }, `grille ${kg} · ${g.title}`),
+                p ? checkRow(p.stars) : null,
+                isNextGrid ? null : h("span", { class: "gg-rec" }, p ? `record ${p.best}` : "à jouer"),
+                isNextGrid ? h("span", { class: "gg-go" }, info.done === 0 && fresh ? "Commencer ici" : kg > 1 && !p ? "Jouer la suivante" : "À jouer") : null,
+              ),
+            );
+            if (onLevel) a.addEventListener("click", (e) => onLevel(t.id, g.level, a, e, kg));
+            sub(idx, h("li", { class: isJust ? "gg-li gg-just" : "gg-li" }, a), Boolean(p));
+          }
+          void lastDone;
+          if (info.full) {
+            const kM = rows.length;
+            // courbe : la sous-branche revient dans la voie du niveau
+            seg(`left: ${x(lane)}; top: ${c(last)}; width: var(--lane); height: calc(var(--row) * ${kM - last}); border-bottom: 2px solid ${color}; border-right: 2px solid ${color}; border-bottom-right-radius: 10px`, kM - 0.5, ev === "merge" ? "gg-jmerge" : "");
+            row(
+              h(
+                "li",
+                { class: `gg-row gg-lvmerge${ev === "merge" ? " gg-just-merge" : ""}`, style: `--c: ${color}` },
+                node(lane, "merge", color),
+                h("span", { class: "gg-txt" }, h("span", { class: "gg-hash" }, hashOf(`merge${t.id}${lv.level}`)), h("span", { class: "gg-pill gg-merged" }, "✓ merged"), h("span", { class: "gg-msg" }, `Merge niveau-${lv.level} · ${info.total}/${info.total} grilles`)),
+              ),
+            );
+          }
+        }
+      }
+      prev = rows.length - 1 === k || !open || !info.full ? k : rows.length - 1;
+      prevInfo = info;
+      prevBefore = infoBefore;
+      for (const inc of opts.incidents ?? []) if (inc.theme === t.id && inc.level === lv.level) hotfixRow(inc, lane, rows.length - 1);
     }
-    if (t.available && grids.length && done === grids.length) {
+    if (t.available && levels.length && levels.every((l) => l.info.full)) {
       // Des branches hotfix sous le dernier niveau : la branche descend jusqu'à elles avant de rejoindre main
       if (rows.length - 1 > prev) {
         seg(`left: calc(${x(lane)} - 1px); top: ${c(prev)}; height: calc(var(--row) * ${rows.length - 1 - prev}); border-left: 2px solid ${color}`, rows.length - 1);
         prev = rows.length - 1;
       }
       // #148 Branche terminée depuis le dernier accueil : un de ses niveaux n'avait encore jamais été fini
-      const justMerged = Boolean(before) && grids.some((g) => !before![g.id]);
+      const justMerged = Boolean(before) && levels.some((l) => l.grids.some((g) => !before![g.id]));
       if (justMerged) merged.push(t.branch);
       // courbe : voie de la branche → main
       seg(`left: var(--main); top: ${c(prev)}; width: calc(var(--lane) * ${lane}); height: var(--row); border-bottom: 2px solid ${color}; border-right: 2px solid ${color}; border-bottom-right-radius: 10px`, rows.length - 0.5, justMerged ? "gg-jmerge" : "");
@@ -225,8 +387,9 @@ export function gitGraph(
     h("div", { class: "gg-lines", "aria-hidden": "true" }, ...lines),
     h("ol", { class: "gg-list", "aria-label": "Branches et niveaux" }, ...rows),
     // #148 Message quand une branche vient d'être mergée dans main
-    ...merged.map((b) => h("p", { class: "gg-toast", role: "status" }, `⇄ ${b} mergée dans main · ${LEVELS.length}/${LEVELS.length} niveaux`)),
+    ...[...merged.map((b) => `⇄ ${b} mergée dans main · ${LEVELS.length}/${LEVELS.length} niveaux`), ...levelToasts].slice(0, 1).map((m) => h("p", { class: "gg-toast", role: "status" }, m)),
   );
+  if (events.length || merged.length) graph.dataset.events = [...events, ...(merged.length ? ["branch"] : [])].join(" ");
   // Après le dessin d'ouverture (#147), s'il a lieu
   const pd = draw ? DRAW_MS + 300 : 0;
   if (just.length) graph.style.setProperty("--pd", `${pd}ms`);

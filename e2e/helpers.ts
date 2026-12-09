@@ -18,6 +18,18 @@ export const allGrids = (): Grid[] =>
     .map((f) => JSON.parse(readFileSync(join(gridDir, f), "utf8")) as Grid)
     .filter((g) => openThemes().includes(g.theme) && (g.grid ?? 1) === 1);
 
+/** #262 Branches dont chaque niveau n'a qu'une grille : leur accueil reste une ligne par niveau (les autres se dépliées en sous-branche). */
+export const singleGridThemes = (): string[] =>
+  openThemes().filter((t) => !allGridsEvery().some((g) => g.theme === t && (g.grid ?? 1) > 1));
+const allGridsEvery = (): Grid[] =>
+  readdirSync(gridDir)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => JSON.parse(readFileSync(join(gridDir, f), "utf8")) as Grid);
+
+/** #262 Les identifiants des grilles d'un niveau (poo-1, poo-1-2, …). */
+export const levelIds = (theme: string, level: number): string[] =>
+  allGridsEvery().filter((g) => g.theme === theme && g.level === level).sort((a, b) => (a.grid ?? 1) - (b.grid ?? 1)).map((g) => g.id);
+
 /** Nombre total de fiches notions des branches ouvertes. */
 export const ficheCount = (): number =>
   openThemes().reduce((n, t) => n + readdirSync(join(process.cwd(), "content", "fiches", t)).filter((f) => f.endsWith(".md")).length, 0);

@@ -14,7 +14,7 @@ export type { SoundSettings } from "./soundcore";
 const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
 const MASTER = 0.5;
 
-export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks" | "promo"
+export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks" | "promo" | "lvmerge"
   // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis
@@ -360,6 +360,12 @@ class Sound {
         [67, 72, 76, 79].forEach((m, k) => this.note(b, this.mf(m), t + k * 0.09, 0.3, "triangle", 0.07, 4000));
         this.bell(this.mf(84), t + 0.42, 0.1, 0.9);
         this.bell(this.mf(91), t + 0.6, 0.05, 0.8);
+        break;
+      }
+      case "lvmerge": {
+        // #262 niveau mergé : petit arpège montant (sol, si, ré, sol)
+        [[392, 0], [494, 0.08], [587, 0.16]].forEach(([f, d]) => this.note(b, f, t + d, 0.25, "triangle", 0.07, 4000));
+        this.note(b, 784, t + 0.3, 0.6, "sine", 0.08, 5000);
         break;
       }
       case "pager": // bip-bip-bip de pager, deux fois
