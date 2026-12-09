@@ -1,11 +1,13 @@
 // #239 Barre du haut façon app : avatar à l'anneau du grade, menu du profil, bulle de promotion en partie.
 import { h } from "./dom";
+import { octicon, type Octicon } from "./octicons";
 import { GRADES, gradeState } from "./grades";
 import { avatar, DEFAULT_NAME, getProfile } from "./profile";
 import { reducedMotion } from "./fx";
 
 export interface MenuItem {
-  icon: string;
+  /** #254 Icône Octicons 16 px (couleur du texte), jamais un caractère Unicode. */
+  icon: Octicon;
   label: string;
   /** Petit texte à droite (« 5 anecdotes »). */
   right?: string;
@@ -44,7 +46,7 @@ function openMenu(btn: HTMLElement, items: () => MenuItem[]) {
     h(
       "button",
       { class: "ab-mi", type: "button", role: "menuitem", tabindex: "-1" },
-      h("span", { class: "ab-ic", "aria-hidden": "true" }, it.icon),
+      h("span", { class: "ab-ic", "aria-hidden": "true", html: octicon(it.icon) }),
       h("span", {}, it.label),
       it.right ? h("span", { class: "ab-r" }, it.right) : null,
     ),
@@ -183,10 +185,10 @@ export function promoBubble(gradeName: string, gradeTag: string, color: string):
 /** Menu du profil hors partie : profil, notions, réglages, patch notes. */
 export function homeMenu(): MenuItem[] {
   return [
-    { icon: "☺", label: "Mon profil", run: () => (location.hash = "#/profil") },
-    { icon: "▤", label: "Notions", run: () => (location.hash = "#/notions") },
+    { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
+    { icon: "book", label: "Notions", run: () => (location.hash = "#/notions") },
     {
-      icon: "⚙",
+      icon: "gear",
       label: "Réglages",
       run: () => {
         const go = () => document.getElementById("pf-core")?.scrollIntoView({ block: "start" });
@@ -197,19 +199,18 @@ export function homeMenu(): MenuItem[] {
         }
       },
     },
-    { icon: "✎", label: "Patch notes", run: () => (location.hash = "#/patch-notes") },
+    { icon: "note", label: "Patch notes", run: () => (location.hash = "#/patch-notes") },
   ];
 }
 
 /** Repeint les avatars après une promotion (anneau, badge, libellé), avec ou sans lueur. */
 export const refreshAvatars = (glow = false) => repaint(glow);
 
-/** Barre de l'accueil : logo ⎇, git help, son, pastille du profil. */
+/** Barre de l'accueil : git help, son, pastille du profil, alignés à droite (#252 plus de logo). */
 export function homeBar(help: HTMLElement, mute: HTMLElement): HTMLElement {
   return h(
     "header",
     { class: "appnav" },
-    h("span", { class: "logo", "aria-hidden": "true" }, h("i", {}, "⎇"), h("span", { class: "logo-name" }, " merge-conflict")),
     h("span", { class: "sp" }),
     help,
     mute,

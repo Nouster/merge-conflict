@@ -48,21 +48,22 @@ test("« Voir la fiche » depuis la carte Le savais-tu ? (mot et merge final)", 
   await expect(page.locator(".fiche-panel h2")).toHaveText("Abstraction");
 });
 
-test("« Voir aussi » : verrouillé sans spoiler, puis débloqué", async ({ page }) => {
+test("notions voisines : verrouillées sans spoiler, puis débloquées (#255)", async ({ page }) => {
   await open(page, g1);
   await solveWord(page, g1, byAnswer("CLASSE"));
   await page.locator(".log .gitshow").click();
-  const links = page.locator(".fiche-links");
-  // OBJET, ATTRIBUT, METHODE, CONSTRUCTEUR : rien de trouvé → tout verrouillé, aucun titre affiché
-  await expect(links.locator(".locked")).toHaveCount(4);
-  await expect(links).not.toContainText(/Objet|Attribut|Méthode|Constructeur/);
+  const graph = page.locator(".ngraph");
+  // OBJET, ATTRIBUT, METHODE, CONSTRUCTEUR : rien de trouvé → tout verrouillé, aucun mot ni titre affiché
+  await expect(graph.locator(".nv-row.locked")).toHaveCount(4);
+  await expect(graph).not.toContainText(/OBJET|ATTRIBUT|METHODE|CONSTRUCTEUR|Objet|Attribut|Méthode|Constructeur/);
   await page.keyboard.press("Escape");
   await solveWord(page, g1, byAnswer("OBJET"));
   await page.locator(".log li").last().locator(".gitshow").click(); // commit de CLASSE (le plus ancien)
   await expect(page.locator(".fiche-panel h2")).toHaveText("Classe");
-  await links.getByRole("button", { name: "Objet" }).click();
+  await graph.locator('.nv-row[data-mot="OBJET"]').click();
   await expect(page.locator(".fiche-panel h2")).toHaveText("Objet");
-  await expect(links.locator(".locked")).toHaveCount(3); // CLASSE trouvé, INSTANCE, NEW, ATTRIBUT non
+  await expect(page.locator(".nv-cmd")).toHaveText("$ git checkout OBJET");
+  await expect(graph.locator(".nv-row.locked")).toHaveCount(3); // CLASSE trouvé, INSTANCE, NEW, ATTRIBUT non
 });
 
 test("pendant la fiche, le clavier ne touche pas la grille ; la partie reprend à l'identique", async ({ page }) => {

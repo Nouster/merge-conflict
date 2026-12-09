@@ -54,7 +54,8 @@ test("menu de l'avatar en partie : 4 entrées, flèches, Échap rend le focus, g
   const menu = page.getByRole("menu");
   await expect(menu).toBeVisible();
   await expect(av).toHaveAttribute("aria-expanded", "true");
-  await expect(menu.getByRole("menuitem")).toHaveText([/Mon profil/, /Notions/, /git log.*1 anecdote$/, /Abandonner la grille/]);
+  await expect(menu.getByRole("menuitem")).toHaveText([/^Mon profil$/, /^Notions$/, /^git log.*1 anecdote$/, /^Abandonner la grille$/]);
+  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(4); // #254
   await expect(menu.getByRole("menuitem").first()).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await expect(menu.getByRole("menuitem", { name: /Notions/ })).toBeFocused();
@@ -90,7 +91,8 @@ test("accueil et autres écrans : pastille complète, menu Réglages et Patch no
   await seed(page, { poo: motsOf("poo", 1).slice(0, 6), sql: motsOf("sql", 1).slice(0, 4) });
   await page.goto("./#/");
   const bar = page.locator(".appnav");
-  await expect(bar.locator(".logo")).toContainText("⎇ merge-conflict");
+  await expect(bar.locator(".logo")).toHaveCount(0); // #252 plus de logo ⎇ : les boutons restent à droite
+  expect((await bar.locator(".helpbtn").boundingBox())!.x).toBeGreaterThan(600);
   await expect(bar.locator(".helpbtn")).toBeVisible();
   await expect(bar.locator(".mutebtn")).toBeVisible();
   const me = bar.locator(".ab-me");
@@ -99,7 +101,9 @@ test("accueil et autres écrans : pastille complète, menu Réglages et Patch no
   await me.click();
   const menu = page.getByRole("menu");
   await expect(menu).toContainText(/Junior · v0\.2 · \d+\/\d+ notions/);
-  await expect(menu.getByRole("menuitem")).toHaveText([/Mon profil/, /Notions/, /Réglages/, /Patch notes/]);
+  await expect(menu.getByRole("menuitem")).toHaveText([/^Mon profil$/, /^Notions$/, /^Réglages$/, /^Patch notes$/]);
+  // #254 des Octicons, sans glyphe Unicode
+  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(4);
   await menu.getByRole("menuitem", { name: /Réglages/ }).click();
   await expect(page).toHaveURL(/#\/profil$/);
   await expect(page.locator("#pf-core")).toBeInViewport();

@@ -34,13 +34,34 @@ test("partie : barre de 52 px, titre court, HUD sous la barre, menu de l'avatar"
   await noOverflow(page);
 });
 
-test("accueil : logo seul, pastille sans pseudo, grade écrit, sans débordement", async ({ page }) => {
+test("accueil : sans logo (#252), ?, son et pastille utilisables, pastille sans pseudo, grade écrit, sans débordement", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
   const bar = page.locator(".appnav");
   expect(Math.round((await bar.boundingBox())!.height)).toBe(52);
-  await expect(bar.locator(".logo-name")).toBeHidden();
+  await expect(bar.locator(".logo")).toHaveCount(0);
+  for (const sel of [".helpbtn", ".mutebtn", ".ab-me"]) {
+    const b = (await bar.locator(sel).boundingBox())!;
+    expect(b.height).toBeGreaterThanOrEqual(44);
+    expect(b.x + b.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  }
+  await bar.locator(".mutebtn").tap();
+  await expect(bar.locator(".mutebtn")).toHaveAttribute("aria-pressed", "true");
   await expect(bar.locator(".ab-name")).toBeHidden();
   await expect(bar.locator(".ab-rank")).toBeVisible();
   await noOverflow(page);
+  await bar.locator(".ab-me").tap();
+  const menu = page.getByRole("menu");
+  await expect(menu).toBeVisible();
+  // #254 Octicons de 16 px dans la colonne de 22 px, puis chaque entrée mène à son écran
+  await expect(menu.locator(".ab-ic svg")).toHaveCount(4);
+  await page.waitForTimeout(300); // fin de l'ouverture (mise à l'échelle)
+  const ic = (await menu.locator(".ab-ic svg").first().boundingBox())!;
+  expect(Math.round(ic.width)).toBe(16);
+  await page.keyboard.press("Escape");
+  for (const [name, url] of [["Notions", /#\/notions$/], ["Patch notes", /#\/patch-notes$/], ["Réglages", /#\/profil$/], ["Mon profil", /#\/profil$/]] as const) {
+    await page.locator(".appnav .ab-av, .appnav .ab-me").first().tap();
+    await page.getByRole("menuitem", { name }).tap();
+    await expect(page).toHaveURL(url);
+  }
 });
