@@ -519,10 +519,36 @@ html.reduce-motion * { animation: none !important; transition: none !important; 
   box-shadow: 0 24px 80px rgba(0, 0, 0, .6);
 }
 .fiche-close { position: sticky; top: 0; float: right; margin: 8px 8px 0 0; font-size: 1.9rem; width: 44px; height: 44px; z-index: 2; background: var(--bg2); border-radius: 8px; }
-.fiche-body { padding: 18px 24px 26px; line-height: 1.6; }
+.fiche-body { padding: 18px 24px 26px; line-height: 1.6; position: relative; }
 .fiche-kicker { margin: 0; color: var(--muted); font-size: .85rem; }
 .fiche-body h2 { margin: .2rem 0 .6rem; font: 800 1.8rem/1.2 var(--mono); color: var(--text); }
+
+/* #257 Titre animé par niveau : un calque aria-hidden posé sur le h2 (transparent pendant l'animation) */
 .fiche-body h2::before { content: none; }
+.fiche-body.tt-run > h2 { color: transparent; }
+.tt-fx { position: absolute; margin: 0; font: 800 1.8rem/1.2 var(--mono); color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; pointer-events: none; z-index: 1; box-sizing: border-box; }
+@media (max-width: 700px) { .tt-fx { font-size: 1.5rem; } }
+.tt-cur { display: inline-block; width: .55em; height: 1.05em; background: var(--info); vertical-align: -.15em; margin-left: 2px; animation: ttblink .5s steps(1) infinite; }
+@keyframes ttblink { 50% { opacity: 0; } }
+.tt-diff { padding: 0 8px 0 4px; margin-left: -4px; border-radius: 4px; background: rgba(46, 160, 67, .35); animation: ttdbg .6s ease-out both; }
+.tt-diff.long { animation-duration: 1s; }
+.tt-diff .tt-pl { color: #3fb950; display: inline-block; width: 1.2ch; animation: ttdpl .6s ease-out both; }
+.tt-diff.long .tt-pl { animation-duration: 1s; }
+.tt-diff .tt-tx { display: inline-block; animation: ttdtx .25s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes ttdbg { 0%, 5% { background: rgba(46, 160, 67, .35); } 55% { background: rgba(46, 160, 67, .25); } 100% { background: transparent; } }
+@keyframes ttdpl { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ttdtx { from { opacity: 0; transform: translateX(-14px); } }
+.tt-pulse { display: inline-block; border-radius: 4px; padding: 0 3px; animation: ttlv .6s ease-out both; }
+@keyframes ttlv { 0% { color: var(--gold); background: rgba(240, 180, 41, .25); transform: scale(1); } 35% { transform: scale(1.12); } 100% { color: inherit; background: transparent; transform: scale(1); } }
+/* version longue : rubriques et paragraphes */
+.tt-h { animation-delay: var(--tt-delay, 0ms); animation-fill-mode: both; }
+.tt-h-typewriter, .tt-h-decode { animation-name: tthreveal; animation-duration: var(--tt-dur, 400ms); animation-timing-function: steps(var(--tt-n, 10), end); }
+.tt-h-diff { animation-name: tthdiff; animation-duration: var(--tt-dur, 350ms); }
+@keyframes tthreveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tthdiff { 0% { opacity: 0; background: rgba(46, 160, 67, .3); } 30% { opacity: 1; } 100% { background: transparent; } }
+.tt-p { animation: ttfade .35s ease-out var(--tt-delay, 0ms) both; }
+@keyframes ttfade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tt-fx { display: none; } }
 .fiche-sec h3 { font: 700 .95rem var(--mono); color: var(--gold); margin: 1.3rem 0 .4rem; }
 .fiche-sec p { margin: .4rem 0; }
 .fiche-sec ul { margin: .4rem 0; padding-left: 1.2rem; }
