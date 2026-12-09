@@ -831,6 +831,31 @@ html.intro-on .gitgraph.gg-draw *, html.intro-on .gitgraph.gg-draw .gg-txt * { a
 @keyframes ggtoast { 0% { opacity: 0; transform: translate(-50%, 8px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
 
 /* ───────── Accueil : HEAD et panneau de détail (ordinateur) */
+/* #262 Niveau à plusieurs grilles : anneau, sous-branche, verrous */
+.gitgraph button.gg-row { all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; width: 100%; height: var(--row); min-height: 44px; padding-left: calc(var(--main) + var(--lane) * 3 + 16px); padding-right: 12px; border-radius: 8px; cursor: pointer; color: var(--text); }
+.gitgraph button.gg-row:hover, .gitgraph button.gg-row:focus-visible { background: var(--bg2); box-shadow: inset 0 0 0 1px var(--line); }
+.gitgraph .gg-li { min-height: 44px; }
+.gg-node.gg-n-ring { width: 26px; height: 26px; background: var(--bg); box-shadow: 0 0 0 3px var(--bg); }
+.gg-ring { display: block; width: 100%; height: 100%; }
+.gg-ring .arc { fill: none; stroke: color-mix(in srgb, var(--c) 30%, transparent); stroke-width: 3; stroke-linecap: round; }
+.gg-ring .arc.on { stroke: var(--c); }
+.gg-ring .arc.new { animation: ggarc .6s ease-out both; animation-delay: var(--pd, 0ms); }
+.gg-ring .c { fill: var(--bg); stroke: var(--c); stroke-width: 2; }
+.gg-ring .c.on { fill: var(--c); }
+.gg-node.gg-sub { width: 10px; height: 10px; }
+.gg-node.gg-sub.gg-n-done { box-shadow: 0 0 0 2px var(--bg); }
+.gg-pill.gold { background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--gold); border: 1px solid var(--gold); }
+.gg-pill.mrg { background: rgba(130, 80, 223, .2); color: #d2a8ff; border: 1px solid #8250df; }
+.gg-pill.lockp { background: #21262d; color: var(--muted); }
+.gg-caret { color: var(--muted); font: .8rem var(--mono); }
+.gg-lvlock, .gg-gridlock { opacity: .7; }
+.gg-lvlock .gg-msg, .gg-gridlock .gg-msg { color: var(--muted); }
+.gg-sum .gg-msg { font-size: .8rem; }
+.gg-lvmerge .gg-hash { color: #8250df; }
+.gg-progress .gg-ev > button.gg-lvl { animation: ggglow 2.6s ease-out both; animation-delay: calc(var(--pd) + 300ms); }
+@keyframes ggarc { from { stroke-width: 7; opacity: .3; } to { stroke-width: 3; opacity: 1; } }
+html.reduce-motion .gg-ring .arc.new { animation: none; }
+@media (prefers-reduced-motion: reduce) { .gg-ring .arc.new { animation: none; } }
 .gg-pill.gg-head { background: var(--text); color: #0d1117; }
 .gg-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-items: start; }
 .gg-detail { display: none; }

@@ -50,4 +50,6 @@ export const GRIDS: Grid[] = ALL_GRIDS.filter((g) => (g.grid ?? 1) === 1).sort((
 export const gridsOf = (theme: string, level: number) => ALL_GRIDS.filter((g) => g.theme === theme && g.level === level);
 
 export const gridFor = (theme: string, level: number) => GRIDS.find((g) => g.theme === theme && g.level === level);
+/** #262 La grille `k` (1, 2, …) d'un niveau. */
+export const gridAt = (theme: string, level: number, k = 1) => ALL_GRIDS.find((g) => g.theme === theme && g.level === level && (g.grid ?? 1) === k);
 export const rulesFor = (level: number) => LEVELS.find((l) => l.level === level) ?? LEVELS[0];

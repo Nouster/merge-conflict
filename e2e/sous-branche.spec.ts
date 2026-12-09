@@ -1,0 +1,128 @@
+import { expect, test, type Page } from "@playwright/test";
+import { levelIds } from "./helpers";
+
+// #262 Un niveau de la branche poo est un ensemble de grilles qui se déplie sur le git graph
+const ids = levelIds("poo", 1);
+const res = (n = 0) => ({ best: 1000 + n, stars: 2, plays: 1 });
+const done = (count: number) => Object.fromEntries(ids.slice(0, count).map((id, i) => [id, res(i)]));
+const seed = (page: Page, progress: Record<string, unknown>, seen?: Record<string, unknown>) =>
+  page.addInitScript(
+    ([p, s]) => {
+      sessionStorage.setItem("merge-conflict:intro-seen", "1");
+      sessionStorage.setItem("merge-conflict:graph-drawn", "1");
+      if (!sessionStorage.getItem("seeded")) {
+        localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(p));
+        if (s) localStorage.setItem("merge-conflict:home-seen:v1", JSON.stringify(s));
+        sessionStorage.setItem("seeded", "1");
+      }
+    },
+    [progress, seen ?? null] as const,
+  );
+const lvl = (page: Page, n: number) => page.locator(`.gitgraph .gg-lvl[data-theme="poo"][data-level="${n}"]`);
+
+test("niveau à plusieurs grilles : anneau, grille suivante, suivante verrouillée, niveau d'après verrouillé", async ({ page }) => {
+  expect(ids.length).toBe(5);
+  await seed(page, {});
+  await page.goto("./#/");
+  const l1 = lvl(page, 1);
+  await expect(l1).toHaveAttribute("aria-expanded", "true"); // le niveau en cours est déplié
+  await expect(l1).toContainText("0/5 grilles");
+  await expect(l1.locator(".gg-ring .arc")).toHaveCount(5);
+  await expect(l1.locator(".gg-ring .arc.on")).toHaveCount(0);
+  const first = page.locator('.gitgraph a.level[data-theme="poo"][data-level="1"]');
+  await expect(first).toHaveCount(1); // la grille 1 ; la 2 est montrée mais verrouillée
+  await expect(first).toContainText("Commencer ici");
+  await expect(page.locator('.gg-gridlock[data-grid="2"]')).toContainText("🔒 après la grille 1");
+  await expect(page.locator('.gg-gridlock[data-grid="3"]')).toHaveCount(0); // jamais toutes les grilles d'un coup
+  await expect(page.locator('.gg-lvlock[data-theme="poo"][data-level="2"]')).toContainText("🔒 encore 3 grilles");
+  await expect(page.locator('.gitgraph a.level[href="#/poo/2"]')).toHaveCount(0);
+});
+
+test("grilles jouées repliées, la suivante à jouer, le niveau d'après se débloque à 3 grilles", async ({ page }) => {
+  await seed(page, done(2));
+  await page.goto("./#/");
+  await expect(lvl(page, 1)).toContainText("2/5 grilles");
+  await expect(lvl(page, 1).locator(".gg-ring .arc.on")).toHaveCount(2);
+  const sum = page.locator(".gg-sum");
+  await expect(sum).toContainText("✓ 2 grilles jouées");
+  const next = page.locator(".gitgraph a.level.next");
+  await expect(next).toHaveAttribute("href", "#/poo/1/3");
+  await expect(next).toContainText("grille 3 · ");
+  await expect(page.locator('.gg-lvlock[data-level="2"]')).toContainText("🔒 encore 1 grille");
+  await sum.click(); // on montre toutes les grilles jouées
+  await expect(page.locator('.gitgraph a.level.done[data-theme="poo"][data-level="1"]')).toHaveCount(2);
+  await page.locator(".gg-sum").click();
+  await expect(page.locator('.gitgraph a.level.done[data-theme="poo"][data-level="1"]')).toHaveCount(0);
+
+  // 3 grilles : le niveau 2 s'ouvre, le niveau 1 reste à finir
+  await page.evaluate((p) => localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(p)), done(3));
+  await page.reload();
+  await expect(page.locator('.gg-lvlock[data-level="2"]')).toHaveCount(0);
+  await expect(lvl(page, 2)).toContainText("0/5 grilles"); // le niveau 2 est ouvert (replié)
+  await expect(page.locator(".gitgraph a.level.next")).toHaveAttribute("href", "#/poo/1/4");
+});
+
+test("un clic sur l'en-tête du niveau plie et déplie ses grilles", async ({ page }) => {
+  await seed(page, done(1));
+  await page.goto("./#/");
+  const l1 = lvl(page, 1);
+  await l1.click();
+  await expect(l1).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator('.gitgraph a.level[data-theme="poo"][data-level="1"]')).toHaveCount(0);
+  await l1.click();
+  await expect(l1).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator('.gitgraph a.level.next[data-theme="poo"]')).toHaveAttribute("href", "#/poo/1/2");
+});
+
+test("ordinateur : la grille suivante est déjà choisie ; un clic sur une autre grille montre son détail, un second la lance", async ({ page }) => {
+  await seed(page, done(1));
+  await page.goto("./#/");
+  const next = page.locator(".gitgraph a.level.next");
+  await expect(next).toHaveClass(/sel/);
+  await expect(page.locator(".gg-detail h3")).toContainText("Niveau 1 · grille 2 · ");
+  await page.locator(".gg-sum").click();
+  const g1 = page.locator('.gitgraph a.level[data-grid="1"][data-theme="poo"][data-level="1"]');
+  await g1.click();
+  await expect(page).toHaveURL(/#\/$/); // pas de navigation au premier clic
+  await expect(page.locator(".gg-detail h3")).toContainText("Niveau 1 · grille 1 · ");
+  await expect(g1).toHaveAttribute("aria-current", "true");
+  await g1.click();
+  await expect(page).toHaveURL(/#\/poo\/1$/);
+  await expect(page.locator(".grid")).toBeVisible();
+});
+
+test("les 5 grilles finies : la sous-branche revient dans le niveau (merge), le message et le son", async ({ page }) => {
+  await seed(page, done(5), done(4));
+  await page.goto("./#/");
+  await expect(lvl(page, 1)).toContainText("✓ merged 5/5");
+  await expect(page.locator(".gg-toast")).toHaveText("⇄ niveau 1 mergé · 5/5 grilles");
+  await expect(page.locator(".gitgraph")).toHaveAttribute("data-events", /merge/);
+  await expect(page.locator('.gg-lvlock[data-level="2"]')).toHaveCount(0); // le niveau 2 est ouvert
+  await lvl(page, 1).click();
+  await expect(page.locator(".gg-lvmerge")).toContainText("Merge niveau-1 · 5/5 grilles");
+  await expect(page.locator('.gitgraph a.level.done[data-theme="poo"][data-level="1"]')).toHaveCount(5);
+});
+
+test("le niveau d'après se débloque : message « débloqué »", async ({ page }) => {
+  await seed(page, done(3), done(2));
+  await page.goto("./#/");
+  await expect(page.locator(".gg-toast")).toHaveText("🔓 niveau 2 débloqué");
+});
+
+test("grille 3 d'un niveau lançable par son adresse", async ({ page }) => {
+  await seed(page, {});
+  await page.goto("./#/poo/1/3");
+  await expect(page.locator(".grid")).toBeVisible();
+  await expect(page).toHaveTitle(new RegExp(ids.length ? "Merge Conflict" : ""));
+  await page.goto("./#/poo/1/9");
+  await expect(page.locator(".gitgraph")).toBeVisible(); // pas de grille 9 : retour à l'accueil
+});
+
+test("animations réduites : l'arc de la dernière grille ne s'anime pas", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await seed(page, done(2), done(1));
+  await page.goto("./#/");
+  const arc = lvl(page, 1).locator(".gg-ring .arc.new");
+  await expect(arc).toHaveCount(1);
+  expect(await arc.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+});

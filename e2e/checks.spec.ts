@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { allGrids, guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
 
 // #146 Les étoiles deviennent des checks partout ; la progression enregistrée reste un nombre de 0 à 3
-const progress = { "poo-1": { best: 1240, stars: 3, plays: 2 }, "poo-2": { best: 980, stars: 2, plays: 1 }, "git-1": { best: 700, stars: 1, plays: 1 } };
+const progress = { "poo-1": { best: 1240, stars: 3, plays: 2 }, "sql-2": { best: 980, stars: 2, plays: 1 }, "git-1": { best: 700, stars: 1, plays: 1 } };
 const seed = (page: Page) =>
   page.addInitScript((p) => {
     sessionStorage.setItem("merge-conflict:intro-seen", "1");
@@ -19,16 +19,17 @@ const noStar = async (page: Page, where: string) => {
 test("accueil : petits checks sur le git graph, détail du niveau et règles", async ({ page }) => {
   await seed(page);
   await page.goto("./#/");
-  for (const [id, n] of [["poo/1", 3], ["poo/2", 2], ["git/1", 1]] as const) {
+  await page.locator(".gg-sum").click(); // #262 la grille déjà jouée est repliée sous « ✓ 1 grille jouée »
+  for (const [id, n] of [["poo/1", 3], ["sql/2", 2], ["git/1", 1]] as const) {
     const row = page.locator(`.gitgraph a.level[href="#/${id}"] .checks`);
     await expect(row).toHaveAttribute("aria-label", `${n} check${n > 1 ? "s" : ""} sur 3`);
     await expect(row.locator(".mck")).toHaveCount(3);
     await expect(row.locator(".mck.on")).toHaveCount(n);
     await expect(row.locator(".mck.on svg.ck path")).toHaveCount(n);
   }
-  await expect(page.locator('.gitgraph a.level[href="#/poo/3"] .checks')).toHaveCount(0); // pas encore joué
+  await expect(page.locator('.gitgraph a.level[href="#/sql/3"] .checks')).toHaveCount(0); // pas encore joué
   // panneau de détail (ordinateur)
-  await page.locator('.gitgraph a.level[href="#/poo/2"]').click();
+  await page.locator('.gitgraph a.level[href="#/sql/2"]').click();
   await expect(page.locator(".gg-detail")).toContainText("2/3 checks · record 980 · 1 partie");
   await expect(page.locator(".gg-detail .checks .mck.on")).toHaveCount(2);
   // règles (#174 dans git help)
@@ -63,5 +64,6 @@ test("partie et écran de fin : aucune étoile, et le nombre de checks est enreg
   const saved = JSON.parse((await page.evaluate(() => localStorage.getItem("merge-conflict:progress:v1")))!);
   expect(saved["poo-1"].stars).toBe(3);
   await page.locator("dialog.end").getByRole("link", { name: "Accueil" }).click();
+  await page.locator(".gg-sum").click();
   await expect(page.locator('.gitgraph a.level[href="#/poo/1"] .checks .mck.on')).toHaveCount(3);
 });
