@@ -21,6 +21,9 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     PARAMETRE: ["poo-1-2", "tests-2"],
     TYPE: ["poo-1-2", "sql-1"],
     VARIABLE: ["devops-2", "poo-1-2"],
+    // #178 POO niveau 2 : la collection Java (interface), la classe interne (`INNER JOIN` en SQL)
+    COLLECTION: ["iac-2", "poo-2-4"],
+    INNER: ["poo-2-5", "sql-2"],
     CACHE: ["devops-2", "web-3"],
     DELEGATION: ["patterns-2", "poo-3"],
     // #186 Autre angle : l'instruction SQL en SQL, la méthode HTTP idempotente en Web/API

@@ -1,0 +1,110 @@
+{
+  "theme": "poo",
+  "level": 2,
+  "title": "Exceptions",
+  "seed": 49,
+  "dense": true,
+  "mystery": {
+    "answer": "ROBUSTESSE",
+    "clue": "Capacité d'un programme à continuer de fonctionner malgré des erreurs.",
+    "fact": "Une exception bien gérée évite qu'une erreur isolée ne fasse tomber tout le programme."
+  },
+  "words": [
+    {
+      "answer": "EXCEPTION",
+      "clue": "Objet qui signale qu'un problème est survenu et interrompt le déroulement normal.",
+      "alt": ["Elle remonte de méthode en méthode tant que personne ne l'attrape."],
+      "fact": "En Java, c'est une classe : on peut créer les siennes en héritant de l'une d'elles."
+    },
+    {
+      "answer": "TRY",
+      "clue": "Bloc qui entoure le code risqué dont les erreurs seront attrapées plus bas.",
+      "alt": ["`___ { lire(); } catch (IOException e) { }`"],
+      "fact": "Seul, il est interdit : il faut un `catch`, un `finally` ou des ressources."
+    },
+    {
+      "answer": "CATCH",
+      "clue": "Bloc qui reçoit l'erreur lancée dans le `try` et décide quoi en faire.",
+      "alt": ["`} ___ (IOException e) { … }`"],
+      "fact": "On peut en enchaîner plusieurs, du plus précis au plus général, ou grouper des types avec `|`."
+    },
+    {
+      "answer": "THROW",
+      "clue": "Instruction qui lance une erreur précise : `___ new IllegalStateException();`",
+      "alt": ["Elle interrompt la méthode, comme un `return` qui part vers le `catch`."],
+      "fact": "On peut lancer n'importe quel objet de type `Throwable`, pas seulement une exception."
+    },
+    {
+      "answer": "THROWS",
+      "clue": "Mot de la signature qui annonce les exceptions qu'une méthode laisse passer.",
+      "alt": ["`void lire() ___ IOException` : l'appelant doit alors réagir."],
+      "fact": "Une exception vérifiée ni attrapée ni déclarée ainsi empêche la compilation."
+    },
+    {
+      "answer": "FINALLY",
+      "clue": "Bloc exécuté dans tous les cas, erreur ou non : sert à fermer un fichier.",
+      "alt": ["`} ___ { fichier.close(); }`"],
+      "fact": "Même un `return` dans le `try` ne l'empêche pas de s'exécuter (sauf arrêt de la JVM)."
+    },
+    {
+      "answer": "CHECKED",
+      "clue": "Exception que le compilateur oblige à attraper ou à déclarer, comme `IOException`.",
+      "alt": ["À l'opposé des erreurs d'exécution : ici, ne rien faire est une erreur de compilation."],
+      "fact": "Elles sont discutées : beaucoup de bibliothèques récentes préfèrent les exceptions non vérifiées."
+    },
+    {
+      "answer": "STACKTRACE",
+      "clue": "Liste des appels en cours à l'instant de l'erreur, affichée si elle n'est pas attrapée.",
+      "alt": ["La première ligne donne le type d'erreur, puis chaque `at …` remonte d'un appel."],
+      "fact": "Elle se lit de haut en bas : l'endroit où l'erreur est née est en haut, le `main` en bas."
+    },
+    {
+      "answer": "RUNTIME",
+      "clue": "`___Exception` : erreurs de programmation que le compilateur ne force pas à gérer.",
+      "alt": ["`NullPointerException` et `IllegalArgumentException` en descendent."],
+      "fact": "Les erreurs de la JVM (`OutOfMemoryError`) sont d'une autre famille : `Error`, qu'on n'attrape pas en général."
+    },
+    {
+      "answer": "NULL",
+      "clue": "Référence qui ne pointe vers rien : l'utiliser plante le programme à l'exécution.",
+      "alt": ["Valeur par défaut des champs de type objet."],
+      "fact": "Son usage a conduit à créer `Optional` en Java 8."
+    },
+    {
+      "answer": "RETURN",
+      "clue": "`try { ___ 1; } finally { … }` : le `finally` s'exécute malgré ce mot-clé.",
+      "alt": ["Dans un `finally`, en mettre un écrase celui du `try` : à éviter."],
+      "fact": "Il fait aussi disparaître une exception en cours : c'est un piège classique."
+    },
+    {
+      "answer": "PARAMETRE",
+      "clue": "Dans `catch (IOException e)`, `e` en est un : il reçoit l'exception attrapée.",
+      "alt": ["`void lire(String chemin)` : `chemin` en est un."],
+      "fact": "Un `catch` n'en accepte qu'un seul, mais il peut regrouper plusieurs types avec `|`."
+    },
+    {
+      "answer": "PUBLIC",
+      "clue": "`___ static void main(String[] args) throws Exception` : visible de partout, JVM comprise.",
+      "alt": ["Niveau de visibilité le plus ouvert."],
+      "fact": "Une classe qui l'est doit porter le nom de son fichier."
+    },
+    {
+      "answer": "CAST",
+      "clue": "Conversion explicite `(Chat) animal` d'un `Chien` : le programme plante à l'exécution.",
+      "alt": ["`instanceof` permet de l'éviter."],
+      "fact": "Le compilateur l'accepte si les types sont de la même famille ; seule l'exécution tranche."
+    },
+    {
+      "answer": "EXTENDS",
+      "clue": "`class ErreurMetier ___ Exception { }` : pour créer sa propre exception.",
+      "alt": ["Avec lui, la nouvelle classe reçoit le comportement de la classe mère."],
+      "fact": "Hériter de l'exception d'exécution rend la sienne non contrôlée."
+    },
+    {
+      "answer": "STRING",
+      "clue": "`e.getMessage()` renvoie ce type, que l'on affiche ou journalise.",
+      "alt": ["Les messages d'erreur sont des objets de ce type."],
+      "fact": "Un message sans contexte (« erreur ») ne sert à rien : mieux vaut dire quoi, et avec quelle valeur."
+    }
+  ]
+}

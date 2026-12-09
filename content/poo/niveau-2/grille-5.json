@@ -1,0 +1,110 @@
+{
+  "theme": "poo",
+  "level": 2,
+  "title": "Types et mémoire",
+  "seed": 3,
+  "dense": true,
+  "mystery": {
+    "answer": "CLASSE",
+    "clue": "`Chat c = new Chat();` : `Chat` est le plan, `c` une référence vers un objet sur le tas.",
+    "fact": "Au chargement, la JVM lit sa description et la garde en mémoire une seule fois."
+  },
+  "words": [
+    {
+      "answer": "AUTOBOXING",
+      "clue": "Conversion automatique entre `int` et `Integer`, faite par le compilateur.",
+      "alt": ["`liste.add(5)` : le 5 devient un objet sans qu'on l'écrive."],
+      "fact": "Piège : `Integer a = 1000, b = 1000;` donne `a == b` faux, alors que `a.equals(b)` est vrai."
+    },
+    {
+      "answer": "PRIMITIF",
+      "clue": "Type qui contient directement sa valeur, sans objet : `int`, `double`, `boolean`.",
+      "alt": ["Il en existe huit en Java, et aucun n'accepte `null`."],
+      "fact": "Ses enveloppes (`Integer`, `Double`…) sont des objets, avec une valeur possible `null`."
+    },
+    {
+      "answer": "REFERENCE",
+      "clue": "Variable qui contient l'adresse d'un objet, pas l'objet : la copier copie l'adresse.",
+      "alt": ["`Chat b = a;` : `a` et `b` désignent le même objet."],
+      "fact": "Modifier l'objet via l'une est visible via l'autre : source de bien des bugs."
+    },
+    {
+      "answer": "PILE",
+      "clue": "Zone mémoire où vivent les variables locales et les appels de méthodes en cours.",
+      "alt": ["Une récursion infinie la remplit : `StackOverflowError`."],
+      "fact": "Chaque thread a la sienne ; sa taille est limitée et se règle avec `-Xss`."
+    },
+    {
+      "answer": "TAS",
+      "clue": "Zone mémoire où `new` range les objets, libérée par le ramasse-miettes.",
+      "alt": ["`OutOfMemoryError: Java heap space` signale qu'il est plein."],
+      "fact": "Sa taille maximale se règle avec `-Xmx`."
+    },
+    {
+      "answer": "GARBAGE",
+      "clue": "Mot qui précède « collector » : le mécanisme libère les objets devenus inaccessibles.",
+      "alt": ["On ne libère jamais soi-même un objet en Java : ce mécanisme s'en charge."],
+      "fact": "On ne choisit pas son moment : `System.gc()` n'est qu'une suggestion."
+    },
+    {
+      "answer": "VARARGS",
+      "clue": "Paramètre noté `String... noms` : la méthode accepte autant d'arguments qu'on veut.",
+      "alt": ["`printf` en utilise un."],
+      "fact": "À l'intérieur, il se comporte comme un tableau, et doit être le dernier paramètre."
+    },
+    {
+      "answer": "INNER",
+      "clue": "Classe déclarée à l'intérieur d'une autre, qui voit les membres de sa classe englobante.",
+      "alt": ["`Moteur` définie dans `Voiture` et liée à une instance de `Voiture`."],
+      "fact": "Déclarée `static`, elle perd ce lien avec l'instance englobante : on parle de « statique imbriquée »."
+    },
+    {
+      "answer": "ANONYME",
+      "clue": "Classe sans nom, définie et instanciée en une seule expression : `new Runnable() { … }`.",
+      "alt": ["Elle remplace une classe qu'on n'utilisera qu'une fois."],
+      "fact": "Les lambdas l'ont souvent remplacée, quand l'interface n'a qu'une méthode."
+    },
+    {
+      "answer": "THIS",
+      "clue": "Désigne l'objet courant : `___.nom = nom;` dans un constructeur.",
+      "alt": ["Il distingue l'attribut du paramètre qui porte le même nom."],
+      "fact": "Il n'existe pas dans une méthode `static`, qui n'a pas d'objet courant."
+    },
+    {
+      "answer": "INSTANCE",
+      "clue": "Ce qui vit sur le tas, par opposition à la classe, qui n'est qu'un plan.",
+      "alt": ["Ses attributs propres sont stockés avec elle, pas dans la classe."],
+      "fact": "Sa durée de vie dure tant qu'une référence y mène."
+    },
+    {
+      "answer": "TYPE",
+      "clue": "La variable contient une valeur ou une adresse selon sa famille : primitive ou objet.",
+      "alt": ["`int` et `Integer` : même idée, mais pas le même, l'un primitif, l'autre objet."],
+      "fact": "`var` ne change pas le sien : il le fixe à partir de la valeur initiale."
+    },
+    {
+      "answer": "STATIQUE",
+      "clue": "Appartient à la classe : une seule copie, partagée, même sans objet créé.",
+      "alt": ["`Math.max(3, 5)` s'appelle sans `new`."],
+      "fact": "Une méthode qui l'est ne voit pas `this` : elle ne lit pas directement les attributs d'instance."
+    },
+    {
+      "answer": "CAST",
+      "clue": "`double d = 3.9; int n = (int) d;` : conversion explicite qui coupe la partie décimale.",
+      "alt": ["Obligatoire quand on rétrécit un type, par exemple de `double` à `int`."],
+      "fact": "Sur un `double` vers `int`, le résultat est tronqué, pas arrondi : 3,9 donne 3."
+    },
+    {
+      "answer": "VARIABLE",
+      "clue": "Une locale vit sur la pile et disparaît avec sa méthode ; un attribut vit avec son objet.",
+      "alt": ["Elle ne contient que la valeur ou l'adresse, jamais l'objet lui-même."],
+      "fact": "Une locale n'a pas de valeur par défaut, contrairement à un attribut."
+    },
+    {
+      "answer": "PRIVE",
+      "clue": "Un attribut ainsi déclaré reste dans l'objet : aucune autre classe ne le lit directement.",
+      "alt": ["`private double solde;` : on passe par une méthode pour y toucher."],
+      "fact": "Il n'empêche pas deux instances de la même classe de lire le champ privé l'une de l'autre."
+    }
+  ]
+}
