@@ -844,6 +844,7 @@ html.intro-on .gitgraph.gg-draw *, html.intro-on .gitgraph.gg-draw .gg-txt * { a
 .gg-ring .c.on { fill: var(--c); }
 .gg-node.gg-sub { width: 10px; height: 10px; }
 .gg-node.gg-sub.gg-n-done { box-shadow: 0 0 0 2px var(--bg); }
+.gg-d-gauge { display: flex; gap: 3px; } .gg-d-gauge span { flex: 1; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--c) 25%, transparent); } .gg-d-gauge span.on { background: var(--c); }
 .gg-pill.gold { background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--gold); border: 1px solid var(--gold); }
 .gg-pill.mrg { background: rgba(130, 80, 223, .2); color: #d2a8ff; border: 1px solid #8250df; }
 .gg-pill.lockp { background: #21262d; color: var(--muted); }

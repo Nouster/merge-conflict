@@ -8,7 +8,7 @@ import type { Progress } from "./storage";
 import { reducedMotion } from "./fx";
 import { checkRow } from "./checks";
 import type { GraphIncident } from "./hotfix";
-import { afterText, arcPath, gridUnlocked, levelEvent, levelInfo, levelUnlocked, lockText, pillText, ringLabel, summaryText, visibleGrids, isMulti, type LevelInfo } from "./levelcore";
+import { arcPath, levelEvent, levelInfo, levelUnlocked, lockText, pillText, ringLabel, summaryText, visibleGrids, isMulti, type LevelInfo } from "./levelcore";
 
 const HF_RED = "#f85149";
 const HF_GREY = "#6e7681";
@@ -146,14 +146,13 @@ export function gitGraph(
     );
     let prev = forkRow;
     let prevInfo: LevelInfo | null = null;
-    let prevBefore: LevelInfo | null = null;
     for (const lv of levels) {
       const { info } = lv;
       const key = keyOf(t.id, lv.level);
       const infoBefore = levelInfo(info.ids, (id) => Boolean(before ? before[id] : progress[id]));
       const open = isMulti(info) && isOpen(t.id, lv.level);
       const unlockedLevel = levelUnlocked(prevInfo, info);
-      const ev = before ? levelEvent(prevInfo, infoBefore, info, prevBefore) : null;
+      const ev = before ? levelEvent(infoBefore, info) : null;
       const k = rows.length;
       const own = info.done > 0;
       seg(`left: calc(${x(lane)} - 1px); top: ${c(prev)}; height: calc(var(--row) * ${k - prev}); border-left: 2px ${own ? "solid" : "dashed"} ${own ? color : color + "88"}`, k - 0.5, own ? (ev ? "gg-jseg" : "") : "gg-dash");
@@ -223,13 +222,12 @@ export function gitGraph(
           ),
         );
         btn.addEventListener("click", () => opts.onToggle?.(key, "open"));
-        row(h("li", { class: ev === "merge" || ev === "unlock" ? "gg-li gg-just gg-ev" : "gg-li" }, btn));
+        row(h("li", { class: ev === "merge" ? "gg-li gg-just gg-ev" : "gg-li" }, btn));
         if (ev === "merge") {
           events.push("merge");
-          levelToasts.push(`⇄ niveau ${lv.level} mergé · ${info.total}/${info.total} grilles`);
-        } else if (ev === "unlock") {
-          events.push("unlock");
-          levelToasts.push(`🔓 niveau ${lv.level} débloqué`);
+          // un seul message : le merge du niveau et le déblocage du suivant
+          const nl = levels[levels.indexOf(lv) + 1];
+          levelToasts.push(`⇄ niveau ${lv.level} mergé · ${info.total}/${info.total}${nl ? ` · 🔓 niveau ${nl.level} débloqué` : ""}`);
         }
         if (open) {
           const all = opts.showAll?.has(key) ?? false;
@@ -262,17 +260,6 @@ export function gitGraph(
             const g = lv.grids[idx];
             const kg = idx + 1;
             const p = progress[g.id];
-            if (!gridUnlocked(info, idx, (id) => Boolean(progress[id]))) {
-              const li = h(
-                "li",
-                { class: "gg-row gg-gridlock", "data-theme": t.id, "data-level": String(lv.level), "data-grid": String(kg), "data-locked": "true", style: `--c: ${color}` },
-                node(lane + 1, "todo", color),
-                h("span", { class: "gg-txt" }, h("span", { class: "gg-hash" }, "·······"), h("span", { class: "gg-msg muted" }, `grille ${kg}`), h("span", { class: "gg-pill lockp" }, afterText(idx))),
-              );
-              li.querySelector(".gg-node")?.classList.add("gg-sub");
-              sub(idx, li, false);
-              continue;
-            }
             const isJust = Boolean(p) && just.includes(g.id);
             const isNextGrid = isNextLevel && info.next === idx;
             const nd2 = node(lane + 1, p ? "done" : "todo", color);
@@ -289,7 +276,7 @@ export function gitGraph(
                 h("span", { class: "gg-msg" }, `grille ${kg} · ${g.title}`),
                 p ? checkRow(p.stars) : null,
                 isNextGrid ? null : h("span", { class: "gg-rec" }, p ? `record ${p.best}` : "à jouer"),
-                isNextGrid ? h("span", { class: "gg-go" }, info.done === 0 && fresh ? "Commencer ici" : kg > 1 && !p ? "Jouer la suivante" : "À jouer") : null,
+                isNextGrid ? h("span", { class: "gg-go" }, fresh ? "Commencer ici" : "Jouer la suivante") : null,
               ),
             );
             if (onLevel) a.addEventListener("click", (e) => onLevel(t.id, g.level, a, e, kg));
@@ -313,7 +300,6 @@ export function gitGraph(
       }
       prev = rows.length - 1 === k || !open || !info.full ? k : rows.length - 1;
       prevInfo = info;
-      prevBefore = infoBefore;
       for (const inc of opts.incidents ?? []) if (inc.theme === t.id && inc.level === lv.level) hotfixRow(inc, lane, rows.length - 1);
     }
     if (t.available && levels.length && levels.every((l) => l.info.full)) {
