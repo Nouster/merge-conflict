@@ -44,7 +44,7 @@ test("page vide : compteur à zéro, niveau 1 de POO verrouillé sans titre, lie
 test("lien depuis l'accueil avec compteur", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1")); // #221 l'intro attend un geste
   await page.goto("./#/");
-  const link = page.getByRole("link", { name: /Notions/ });
+  const link = page.getByRole("link", { name: /^📚 Notions/ });
   await expect(link).toContainText(`0 / ${TOTAL}`);
   await link.click();
   await expect(page).toHaveURL(/#\/notions$/);
@@ -88,7 +88,7 @@ test("après une partie : notions débloquées et non lues, fiche ouverte depuis
 
   // l'accueil reflète le même compteur
   await page.goto("./#/");
-  await expect(page.getByRole("link", { name: /Notions/ })).toContainText(`${unlocked} / ${TOTAL}`);
+  await expect(page.getByRole("link", { name: /^📚 Notions/ })).toContainText(`${unlocked} / ${TOTAL}`);
 });
 
 test("#169 choix de la branche : liste avec compteurs, branche retenue", async ({ page }) => {
