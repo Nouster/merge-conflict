@@ -24,7 +24,9 @@ export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up
   // #247 sting d'ouverture (clochettes de l'accueil sur « Jouer → »)
   | "sting"
   // #255 branche des notions voisines mergée dans la fiche
-  | "ngmerge";
+  | "ngmerge"
+  // #257 titre de fiche animé : clics de clavier (niveau 1), pop (2), bips et note claire (3)
+  | "title1" | "title2" | "title3";
 
 /** Paliers de l'ambiance de git : tempo croissant avec le combo (×1 → ×3). */
 export const MUSIC_LEVELS = TEMPO.git;
@@ -394,6 +396,18 @@ class Sound {
         [[79, 0, 0.08], [84, 0.09, 0.1]].forEach(([m, dt, g]) =>
           [0, 0.48, 0.96].forEach((e, k) => this.note(b, this.mf(m), t + dt + e, 1.4, "sine", g * 0.3 ** k, 8000, 0.004)),
         );
+        break;
+      case "title1": // #257 touches de clavier, une par caractère
+        for (let k = 0; k < Math.min(60, Math.max(1, arg)); k++) this.hit(b, t + (k * Math.min(0.035, 0.56 / Math.max(1, arg))), 0.025, 0.18, "bandpass", 3800 + Math.random() * 1200, 2.5);
+        break;
+      case "title2": // un « pop »
+        this.note(b, 660, t, 0.12, "triangle", 0.08);
+        this.note(b, 1320, t + 0.01, 0.08, "sine", 0.02);
+        break;
+      case "title3": // bips de décodage, puis une note claire
+        for (let k = 0; k < 10; k++) this.note(b, 1200 + ((k * 7) % 9) * 140, t + k * 0.045, 0.03, "square", 0.025, 6000);
+        this.note(b, 1568, t + 0.5, 0.4, "sine", 0.05);
+        this.note(b, 2093, t + 0.55, 0.4, "sine", 0.035);
         break;
       case "toggle": // son remis : un petit « tic »
         this.note(b, 1320, t, 0.06, "triangle", 0.05);

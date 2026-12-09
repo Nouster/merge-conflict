@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Each notion card title is animated when it opens, with a different effect for each level: typewriter for level 1, a git diff line for level 2 and hex decoding for level 3. The first time you open a card the effect is longer and the sections follow; after that it is short. « niveau N » lights up in gold with the title, a short sound goes with it when the sound is on, and a tap on the card skips it
 - feat: Related notions at the bottom of a notion card now show as a mini git graph: the card is HEAD and its neighbours a side branch, with locked ones telling you where to find them (never the word), tested ones ticked, a ≠ shortcut to « Ne pas confondre », « $ git checkout » to jump to a neighbour and « ‹ git checkout - » to come back. Unlock them all and the branch merges back into the card with its own two-bell sound
 - fix: Cleaner home bar: the green ⎇ logo, which looked like a button but did nothing, is gone
 - fix: Cleaner icons in the profile menu, the same on every device (no more emoji on iPhone)

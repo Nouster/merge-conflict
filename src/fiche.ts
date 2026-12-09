@@ -7,6 +7,7 @@ import { bankEl, defiParts, type DefiContext } from "./defis";
 import { pasAPasEl } from "./pasapas";
 import { ngraphEl } from "./ngraph";
 import { reducedMotion } from "./fx";
+import { animateTitle, endTitleAnim } from "./title";
 
 let current: { overlay: HTMLElement; opener: Element | null; close: () => void } | null = null;
 
@@ -51,7 +52,10 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
       body.classList.add(how === "in" ? "nv-in" : "nv-back");
     }
     (body.querySelector<HTMLElement>(".nv-backbtn") ?? closeBtn).focus({ preventScroll: true });
+    play(m);
   };
+  // #257 le titre s'anime selon le niveau de la fiche affichée (longue la première fois, courte ensuite)
+  const play = (m: string) => animateTitle(body, panel, { theme, mot: m, niveau: fiches[theme][m].niveau });
   const render = (m: string) => {
     const f = fiches[theme][m];
     if (isNotionUnlocked(theme, m)) markNotionRead(theme, m); // #169 plus de point « non lue » sur la page Notions
@@ -66,7 +70,7 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
             h("button", { class: "nv-backbtn", type: "button", "aria-label": `Revenir à la fiche ${prev}`, onclick: () => go(stack.pop()!, "back") }, "‹ git checkout -"),
           )
         : null,
-      h("p", { class: "fiche-kicker" }, h("span", { class: "tag" }, "fiche"), ` niveau ${f.niveau} · `, h("code", {}, f.mot), df?.badge ? " " : null, df?.badge ?? null),
+      h("p", { class: "fiche-kicker" }, h("span", { class: "tag" }, "fiche"), " ", h("span", { class: "lv" }, `niveau ${f.niveau}`), " · ", h("code", {}, f.mot), df?.badge ? " " : null, df?.badge ?? null),
       h("h2", { id: "fiche-titre" }, f.titre),
       df?.question ?? null,
       ...f.sections.map((s) => h("section", { class: "fiche-sec" }, h("h3", {}, s.titre), h("div", { html: s.html }), f.pasAPas && (s.titre === "En pratique" || s.titre === "En Java") ? pasAPasEl(f.pasAPas) : null)),
@@ -128,6 +132,7 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
     e.stopPropagation(); // le jeu ne reçoit pas les touches tant que la fiche est ouverte
   };
   const close = () => {
+    endTitleAnim();
     window.clearTimeout(toastTimer);
     document.removeEventListener("keydown", onKey, true);
     overlay.remove();
@@ -146,6 +151,7 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
   document.documentElement.classList.add("fiche-on");
   current = { overlay, opener, close };
   closeBtn.focus({ preventScroll: true });
+  play(mot);
   return true;
 }
 

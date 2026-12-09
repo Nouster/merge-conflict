@@ -12,6 +12,7 @@ import { checksLabel } from "./checks";
 import { careerCard, rankPill, resetGrade } from "./grades";
 import { resetDefis } from "./defis";
 import { resetNgraph } from "./ngraph";
+import { resetTitles } from "./title";
 import { askNotificationPermission, resetHotfix } from "./hotfix";
 import { resetWordHistory } from "./wordhistory";
 
@@ -370,6 +371,7 @@ function resetRow() {
     resetWordHistory();
     resetDefis();
     resetNgraph();
+    resetTitles();
     armed = false;
     paint();
     document.querySelector(".pf-stats")?.replaceWith(statsCard());
