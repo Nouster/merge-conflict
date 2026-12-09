@@ -47,9 +47,21 @@ test("accueil : sans logo (#252), ?, son et pastille utilisables, pastille sans 
   }
   await bar.locator(".mutebtn").tap();
   await expect(bar.locator(".mutebtn")).toHaveAttribute("aria-pressed", "true");
-  await bar.locator(".ab-me").tap();
-  await expect(page.getByRole("menu")).toBeVisible();
   await expect(bar.locator(".ab-name")).toBeHidden();
   await expect(bar.locator(".ab-rank")).toBeVisible();
   await noOverflow(page);
+  await bar.locator(".ab-me").tap();
+  const menu = page.getByRole("menu");
+  await expect(menu).toBeVisible();
+  // #254 Octicons de 16 px dans la colonne de 22 px, puis chaque entrée mène à son écran
+  await expect(menu.locator(".ab-ic svg")).toHaveCount(4);
+  await page.waitForTimeout(300); // fin de l'ouverture (mise à l'échelle)
+  const ic = (await menu.locator(".ab-ic svg").first().boundingBox())!;
+  expect(Math.round(ic.width)).toBe(16);
+  await page.keyboard.press("Escape");
+  for (const [name, url] of [["Notions", /#\/notions$/], ["Patch notes", /#\/patch-notes$/], ["Réglages", /#\/profil$/], ["Mon profil", /#\/profil$/]] as const) {
+    await page.locator(".appnav .ab-av, .appnav .ab-me").first().tap();
+    await page.getByRole("menuitem", { name }).tap();
+    await expect(page).toHaveURL(url);
+  }
 });

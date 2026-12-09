@@ -1536,7 +1536,8 @@ html.reduce-motion .defi-fly { display: none; }
 .ab-mi { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 12px; border-radius: 8px; background: none; border: 0; color: var(--text); font: .95rem var(--sans); cursor: pointer; text-align: left; }
 .ab-mi:hover, .ab-mi:focus-visible { background: #262c36; outline: none; }
 .ab-mi:focus-visible { box-shadow: inset 0 0 0 2px var(--info); }
-.ab-ic { width: 22px; text-align: center; }
+.ab-ic { width: 22px; flex: none; display: flex; align-items: center; justify-content: center; line-height: 0; }
+.ab-ic svg { display: block; width: 16px; height: 16px; }
 .ab-r { margin-left: auto; font: 700 .75rem var(--mono); color: var(--muted); }
 
 /* accueil et autres écrans : la même barre */
