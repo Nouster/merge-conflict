@@ -5,6 +5,8 @@ import { isNotionUnlocked, markNotionRead } from "./notions";
 import { diffBlock, pairsOf } from "./confusion";
 import { bankEl, defiParts, type DefiContext } from "./defis";
 import { pasAPasEl } from "./pasapas";
+import { ngraphEl } from "./ngraph";
+import { reducedMotion } from "./fx";
 
 let current: { overlay: HTMLElement; opener: Element | null; close: () => void } | null = null;
 
@@ -22,39 +24,78 @@ export const fichesOf = (theme: string) =>
  * `defi` : #214 la fiche pose son vrai ou faux (jamais pendant un Hotfix : on ne le passe pas).
  * `keys` / `open` : en fin de grille, « Fiche suivante » enchaîne les fiches de la grille.
  */
-export function openFiche(theme: string, mot: string, opts: { force?: boolean; defi?: Omit<DefiContext, "back"> } = {}): boolean {
+/** `hotfix` : #255 pas de carte des notions voisines pendant un Hotfix. */
+export function openFiche(theme: string, mot: string, opts: { force?: boolean; hotfix?: boolean; defi?: Omit<DefiContext, "back"> } = {}): boolean {
   const data = fiches[theme]?.[mot];
   // #206 « Voir la fiche » depuis la carte Ne pas confondre : la carte vient déjà de montrer le mot
   if (!data || (!opts.force && !isNotionUnlocked(theme, mot))) return false;
 
   const body = h("article", { class: "fiche-body" });
+  // #255 « $ git checkout mot » : pile des fiches ouvertes depuis la carte, « ‹ git checkout - » revient
+  const stack: string[] = [];
+  let toastTimer = 0;
+  const toast = (msg: string) => {
+    panel.querySelector(".nv-toast")?.remove();
+    window.clearTimeout(toastTimer);
+    const t = h("div", { class: "nv-toast", role: "status", "aria-live": "polite" }, msg);
+    panel.append(t);
+    toastTimer = window.setTimeout(() => t.remove(), 2600);
+  };
+  const go = (m: string, how: "in" | "back" | null) => {
+    render(m);
+    body.scrollTop = 0;
+    overlay.scrollTop = 0;
+    body.classList.remove("nv-in", "nv-back");
+    if (how && !reducedMotion()) {
+      void body.offsetWidth;
+      body.classList.add(how === "in" ? "nv-in" : "nv-back");
+    }
+    (body.querySelector<HTMLElement>(".nv-backbtn") ?? closeBtn).focus({ preventScroll: true });
+  };
   const render = (m: string) => {
     const f = fiches[theme][m];
     if (isNotionUnlocked(theme, m)) markNotionRead(theme, m); // #169 plus de point « non lue » sur la page Notions
     const df = opts.defi ? defiParts(theme, f, { ...opts.defi, ...(m === mot ? {} : { keys: undefined }), back: closeFiche }, body) : null;
+    const prev = stack[stack.length - 1];
     const parts: (HTMLElement | null)[] = [
+      prev
+        ? h(
+            "div",
+            { class: "nv-co" },
+            h("p", { class: "nv-cmd" }, `$ git checkout ${m}`),
+            h("button", { class: "nv-backbtn", type: "button", "aria-label": `Revenir à la fiche ${prev}`, onclick: () => go(stack.pop()!, "back") }, "‹ git checkout -"),
+          )
+        : null,
       h("p", { class: "fiche-kicker" }, h("span", { class: "tag" }, "fiche"), ` niveau ${f.niveau} · `, h("code", {}, f.mot), df?.badge ? " " : null, df?.badge ?? null),
       h("h2", { id: "fiche-titre" }, f.titre),
       df?.question ?? null,
       ...f.sections.map((s) => h("section", { class: "fiche-sec" }, h("h3", {}, s.titre), h("div", { html: s.html }), f.pasAPas && (s.titre === "En pratique" || s.titre === "En Java") ? pasAPasEl(f.pasAPas) : null)),
       // #206 Ne pas confondre : le même git diff que dans la partie
-      ...pairsOf(f.mot).map((p) => h("section", { class: "fiche-sec fiche-cmp" }, h("h3", {}, "Ne pas confondre"), diffBlock(f.mot, p.words.find((x) => x !== f.mot)!, "cette notion"))),
-      f.voirAussi.length
-        ? h(
-            "section",
-            { class: "fiche-sec" },
-            h("h3", {}, "Voir aussi"),
-            h(
-              "div",
-              { class: "fiche-links" },
-              ...f.voirAussi.map((v) =>
-                isNotionUnlocked(theme, v) && fiches[theme][v]
-                  ? h("button", { class: "fiche-chip", type: "button", onclick: () => { render(v); body.scrollTop = 0; } }, fiches[theme][v].titre)
-                  : h("span", { class: "fiche-chip locked", title: "Trouve ce mot en jouant pour débloquer sa fiche" }, "🔒 À débloquer"),
-              ),
-            ),
-          )
-        : null,
+      ...pairsOf(f.mot).map((p) => {
+        const other = p.words.find((x) => x !== f.mot)!;
+        return h("section", { class: "fiche-sec fiche-cmp", "data-other": other }, h("h3", {}, "Ne pas confondre"), diffBlock(f.mot, other, "cette notion"));
+      }),
+      // #255 « Voir aussi » devient la carte des notions voisines (jamais pendant un Hotfix)
+      opts.hotfix
+        ? null
+        : ngraphEl({
+            theme,
+            mot: f.mot,
+            voirAussi: f.voirAussi,
+            checkout: (v) => {
+              stack.push(m);
+              go(v, "in");
+            },
+            toast,
+            compare: (other) => {
+              const sec = body.querySelector<HTMLElement>(`.fiche-cmp[data-other="${other}"]`);
+              if (!sec) return;
+              sec.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
+              sec.classList.remove("nv-flash");
+              void sec.offsetWidth;
+              sec.classList.add("nv-flash");
+            },
+          }),
       h(
         "section",
         { class: "fiche-sec" },
@@ -87,6 +128,7 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; d
     e.stopPropagation(); // le jeu ne reçoit pas les touches tant que la fiche est ouverte
   };
   const close = () => {
+    window.clearTimeout(toastTimer);
     document.removeEventListener("keydown", onKey, true);
     overlay.remove();
     document.documentElement.classList.remove("fiche-on");

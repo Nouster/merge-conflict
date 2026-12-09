@@ -530,9 +530,63 @@ html.reduce-motion * { animation: none !important; transition: none !important; 
 .fiche-body pre.code { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font: 13px/1.55 var(--mono); }
 .fiche-body pre.code code { background: none; padding: 0; color: #e6edf3; font-size: inherit; }
 .tk-k { color: #ff7b72; } .tk-s { color: #a5d6ff; } .tk-c { color: #8b949e; font-style: italic; } .tk-a { color: #d2a8ff; } .tk-t { color: #ffa657; } .tk-n { color: #79c0ff; }
-.fiche-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.fiche-chip { font: 600 14px var(--sans); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); background: rgba(240, 180, 41, .08); cursor: pointer; min-height: 40px; }
-.fiche-chip.locked { border-color: var(--line); color: var(--muted); background: none; cursor: default; display: inline-flex; align-items: center; }
+/* #255 notions voisines en mini git graph : HEAD, une branche latérale, puis le merge */
+.ngraph h3 { display: flex; align-items: baseline; gap: 8px; color: var(--muted); font-weight: 600; }
+.nv-cnt { margin-left: auto; font: 700 12px var(--mono); color: var(--muted); white-space: nowrap; }
+.nv-cnt.full { color: #3fb950; }
+.nv-graph { position: relative; }
+.nv-lane { position: absolute; left: 0; top: 0; pointer-events: none; fill: none; stroke: var(--ng); stroke-width: 2; }
+.nv-main { opacity: .5; }
+.nv-row { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; height: 52px; padding: 0 8px 0 60px; box-sizing: border-box;
+  background: none; border: 0; border-radius: 8px; color: var(--text); text-align: left; cursor: pointer; font: 14px var(--sans); overflow: hidden; }
+.nv-row:hover, .nv-row:focus-visible { background: var(--bg3); outline: none; }
+.nv-row:focus-visible { box-shadow: inset 0 0 0 2px var(--info); }
+.nv-row.static { cursor: default; }
+.nv-row.static:hover { background: none; }
+.nv-row.has-neq { padding-right: var(--neq-w, 150px); }
+.nv-item { position: relative; }
+.nv-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.nv-l1 { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.nv-w { font: 800 14px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nv-s { font: 12px var(--sans); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.nv-row.locked .nv-w { color: #6e7681; }
+.nv-tst { font: 700 11px var(--mono); color: #3fb950; white-space: nowrap; }
+.nv-pill { font: 700 10px var(--mono); border-radius: 999px; padding: 1px 6px; background: var(--ng); color: var(--bg); }
+.nv-node { position: absolute; top: 26px; width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; transform: translate(-50%, -50%); }
+.n-head { background: var(--ng); box-shadow: 0 0 0 3px var(--bg2), 0 0 0 5px var(--ng); }
+.n-on { background: var(--ng); }
+.n-tst { background: #3fb950; color: var(--bg); font: 900 9px/14px var(--sans); text-align: center; }
+.n-off { border: 2px dashed #6e7681; background: var(--bg2); }
+.n-mg { width: 22px; height: 22px; color: #8957e5; background: var(--bg2); }
+.n-mg svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 6px rgba(137, 87, 229, .6)); }
+.nv-mw { color: #a371f7; }
+.nv-row > .nv-w, .nv-row > .nv-pill { flex: none; }
+.nv-neq { position: absolute; right: 6px; top: 6px; max-width: calc(var(--neq-w, 150px) - 14px); min-width: 44px; min-height: 40px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg3); color: var(--text); font: 700 12px var(--mono); cursor: pointer; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nv-neq b { color: #3fb950; }
+.nv-neq i { color: #f85149; font-style: normal; }
+.nv-mpath { stroke-dasharray: 80; }
+.nv-graph.merging .nv-mpath { stroke-dashoffset: 80; animation: ngdraw .45s ease-out forwards; }
+.nv-graph.merging .nv-mrow { animation: ngmin .4s ease-out .35s both; }
+.nv-graph.merging .n-mg { animation: ngpop .35s cubic-bezier(.3, 1.8, .5, 1) .35s both; }
+@keyframes ngdraw { to { stroke-dashoffset: 0; } }
+@keyframes ngmin { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes ngpop { from { transform: translate(-50%, -50%) scale(0); } }
+.nv-toast { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 95; background: var(--bg3); border: 1px solid var(--line);
+  border-radius: 8px; padding: 10px 14px; font: 13px var(--mono); color: var(--text); white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .6); animation: ngtin .2s ease-out both; }
+@keyframes ngtin { from { opacity: 0; transform: translate(-50%, 6px); } }
+.nv-co { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 8px; }
+.nv-cmd { margin: 0; font: 13px var(--mono); color: #3fb950; }
+.nv-backbtn { min-height: 44px; background: var(--bg3); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 8px 12px; font: 600 13px var(--mono); cursor: pointer; }
+.fiche-body.nv-in { animation: ngslide .28s cubic-bezier(.3, .8, .3, 1) both; }
+.fiche-body.nv-back { animation: ngfade .2s both; }
+@keyframes ngslide { from { transform: translateX(100%); } }
+@keyframes ngfade { from { opacity: 0; } }
+.fiche-panel { overflow-x: clip; }
+.fiche-cmp.nv-flash { animation: ngflash 1.2s ease-out; border-radius: 8px; }
+@keyframes ngflash { from { box-shadow: 0 0 0 2px #f85149; } to { box-shadow: 0 0 0 2px transparent; } }
+
 .fiche-docs a { color: var(--info); }
 .gitshow { margin-top: .3rem; font: 12px var(--mono); color: var(--info); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; cursor: pointer; }
 .gitshow:hover { border-color: var(--info); }
