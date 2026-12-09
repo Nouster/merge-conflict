@@ -204,12 +204,11 @@ export function homeMenu(): MenuItem[] {
 /** Repeint les avatars après une promotion (anneau, badge, libellé), avec ou sans lueur. */
 export const refreshAvatars = (glow = false) => repaint(glow);
 
-/** Barre de l'accueil : logo ⎇, git help, son, pastille du profil. */
+/** Barre de l'accueil : git help, son, pastille du profil, alignés à droite (#252 plus de logo). */
 export function homeBar(help: HTMLElement, mute: HTMLElement): HTMLElement {
   return h(
     "header",
     { class: "appnav" },
-    h("span", { class: "logo", "aria-hidden": "true" }, h("i", {}, "⎇"), h("span", { class: "logo-name" }, " merge-conflict")),
     h("span", { class: "sp" }),
     help,
     mute,
