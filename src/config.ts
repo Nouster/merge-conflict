@@ -40,9 +40,14 @@ export const TOKEN_COST = { letter: 1, check: 1, word: 2 };
 
 const modules = import.meta.glob<Grid>("./grids/*.json", { eager: true, import: "default" });
 // Seules les grilles des branches ouvertes sont jouables
-export const GRIDS: Grid[] = Object.values(modules)
+/** #260 Toutes les grilles des branches ouvertes, y compris les grilles 2 et suivantes d'un niveau. */
+export const ALL_GRIDS: Grid[] = Object.values(modules)
   .filter((g) => isOpen(g.theme))
-  .sort((a, b) => a.id.localeCompare(b.id));
+  .sort((a, b) => a.theme.localeCompare(b.theme) || a.level - b.level || (a.grid ?? 1) - (b.grid ?? 1));
+/** La grille 1 de chaque niveau : celle que le jeu propose aujourd'hui (une seule grille par niveau). */
+export const GRIDS: Grid[] = ALL_GRIDS.filter((g) => (g.grid ?? 1) === 1).sort((a, b) => a.id.localeCompare(b.id));
+/** #260 Les grilles d'un niveau, dans l'ordre (grille 1 d'abord). */
+export const gridsOf = (theme: string, level: number) => ALL_GRIDS.filter((g) => g.theme === theme && g.level === level);
 
 export const gridFor = (theme: string, level: number) => GRIDS.find((g) => g.theme === theme && g.level === level);
 export const rulesFor = (level: number) => LEVELS.find((l) => l.level === level) ?? LEVELS[0];
