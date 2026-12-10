@@ -133,7 +133,10 @@ export function ensureGradeSeen() {
 export function checkPromotion(opts: PromoOpts = {}): Grade | null {
   const s = gradeState();
   const before = seen() ?? s.index;
-  if (s.index <= before) return null;
+  if (s.index <= before) {
+    refreshAvatars(false); // #272 la version de la puce avance à chaque notion
+    return null;
+  }
   setSeen(s.index);
   showPromotion(before >= 0 ? GRADES[before] : null, GRADES[s.index], opts.why?.(s) ?? reasonFor(s.index, s), opts);
   return GRADES[s.index];
@@ -274,34 +277,72 @@ export function rankPill(pulse = false): HTMLElement {
   return slot;
 }
 
-/** Profil : « Carrière », chaque grade est un tag sur la branche du joueur (git log --tags). */
+/** « encore 27 notions maîtrisées » */
+const left = (k: number, i: number) => `encore ${k} notion${k > 1 ? "s" : ""}${i >= FIRST_MASTERED_GRADE ? " maîtrisées" : ""}`;
+
+/**
+ * Profil : « Carrière » lue comme `git tag --list` (#272). Par défaut trois lignes : le tag en cours (version, grade,
+ * jauge, prochain tag) et le prochain tag en pointillé ; les grades passés et à venir sont repliés (« tout voir »).
+ */
 export function careerCard(): HTMLElement {
   const s = gradeState();
+  const cur = s.index >= 0 ? GRADES[s.index] : null;
+  const nextI = s.index + 1;
+  const next = GRADES[nextI];
+  const count = s.index < FIRST_MASTERED_GRADE ? s.unlocked : s.mastered;
+  const row = (i: number, kind: "past" | "next" | "fut") => {
+    const g = GRADES[i];
+    const at = s.progress[i].total;
+    return h(
+      "li",
+      { class: `career-step ${kind === "past" ? "done" : kind}`, style: `--c: ${g.color}`, "aria-label": `${g.name} : ${kind === "past" ? "obtenu" : g.cond}`, hidden: kind !== "next" },
+      h("span", { class: "career-ic", "aria-hidden": "true" }),
+      h("span", { class: "career-name" }, g.name),
+      h("span", { class: "career-tag" }, gradeTag(g)),
+      h("span", { class: "career-at" }, i === LAST ? "toutes" : `${at} notions`),
+    );
+  };
+  const past = GRADES.slice(0, Math.max(0, s.index)).map((_, i) => row(i, "past"));
+  const fut = GRADES.slice(nextI + 1).map((_, k) => row(nextI + 1 + k, "fut"));
+  // le tag en cours : version, grade, compteur, jauge et ce qui manque pour le prochain
+  const pct = next ? Math.max(0, Math.min(100, Math.round(((count - (cur?.at ?? 0)) / (s.progress[nextI].total - (cur?.at ?? 0))) * 100))) : 100;
+  const curRow = h(
+    "li",
+    { class: "career-step cur", style: `--c: ${cur?.color ?? "#6e7681"}; --nc: ${next?.color ?? cur?.color ?? "#6e7681"}`, "aria-current": "true", "aria-label": `Tag en cours : ${cur?.name ?? "sans grade"}, version ${s.version}` },
+    h("span", { class: "career-ic", "aria-hidden": "true" }),
+    h("span", { class: "career-ver" }, s.version),
+    h("span", { class: "career-name" }, cur?.name ?? "Sans grade"),
+    h("span", { class: "career-at" }, `${count} notion${count > 1 ? "s" : ""} ${s.unit}`),
+    h("div", { class: "career-gauge", "aria-hidden": "true" }, h("i", { style: `width: ${pct}%` })),
+    h("span", { class: "career-nxt" }, ...(next ? ["Prochain tag : ", h("b", { style: `color: ${next.color}` }, next.name), ` à ${s.progress[nextI].total} · ${left(s.progress[nextI].total - count, nextI)}`] : ["Tu as atteint le plus haut grade."])),
+  );
+  const nextRow = next ? row(nextI, "next") : null;
+  const pastFold = h("button", { class: "career-fold", type: "button", "aria-expanded": "false" }, `✓ ${past.length} grade${past.length > 1 ? "s" : ""} passé${past.length > 1 ? "s" : ""} · tout voir`);
+  const futFold = h("button", { class: "career-fold", type: "button", "aria-expanded": "false" }, `🔒 ${fut.length} grade${fut.length > 1 ? "s" : ""} à venir`);
+  const list = h("ol", { class: "career", "aria-label": "Grades de carrière" }, ...past, curRow, nextRow, ...fut);
+  const pastLis = [...list.querySelectorAll<HTMLElement>(".career-step.done")];
+  const futLis = [...list.querySelectorAll<HTMLElement>(".career-step.fut")];
+  let open = false;
+  const toggle = () => {
+    open = !open;
+    for (const li of [...pastLis, ...futLis]) li.hidden = !open;
+    for (const b of [pastFold, futFold]) b.setAttribute("aria-expanded", String(open));
+    pastFold.textContent = open ? "replier" : `✓ ${past.length} grade${past.length > 1 ? "s" : ""} passé${past.length > 1 ? "s" : ""} · tout voir`;
+    futFold.hidden = open;
+    pastFold.hidden = past.length === 0 && !open;
+  };
+  pastFold.addEventListener("click", toggle);
+  futFold.addEventListener("click", toggle);
+  pastFold.hidden = past.length === 0;
+  futFold.hidden = fut.length === 0;
   return h(
     "section",
     { class: "pf-card pf-career", "aria-labelledby": "pf-career" },
-    h("h2", { id: "pf-career", class: "pf-sec" }, "git log --tags"),
-    h(
-      "ol",
-      { class: "career", "aria-label": "Grades de carrière" },
-      ...GRADES.map((g, i) => {
-        const done = i <= s.index, next = i === s.index + 1;
-        const p = s.progress[i];
-        return h(
-          "li",
-          { class: `career-step${done ? " done" : next ? " next" : ""}`, style: `--c: ${g.color}; --p: ${Math.round((p.done / p.total) * 100)}%`, "aria-label": `${g.name} : ${done ? "obtenu" : g.cond}` },
-          h("span", { class: "career-node", "aria-hidden": "true" }, h("b", {}, done ? "✓" : String(i + 1))),
-          h(
-            "span",
-            { class: "career-txt" },
-            h("span", { class: "career-name" }, g.name, h("span", { class: "career-tag" }, gradeTag(g))),
-            h("span", { class: "career-cond" }, g.cond),
-            next ? h("span", { class: "career-prog" }, p.where) : null,
-          ),
-        );
-      }),
-    ),
-    h("p", { class: "muted small" }, "Chaque notion débloquée, sur n'importe quelle branche, rapproche du grade suivant."),
+    h("h2", { id: "pf-career", class: "pf-sec" }, '$ git tag --list "carriere/*"'),
+    pastFold,
+    list,
+    futFold,
+    h("p", { class: "muted small" }, "Chaque notion, sur n'importe quelle branche, fait avancer ta version."),
   );
 }
 

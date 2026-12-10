@@ -114,10 +114,32 @@ function wire(btn: HTMLElement, items: () => MenuItem[]) {
   });
 }
 
+/**
+ * #272 Écrit « prefix + vX.Y.Z » : les chiffres qui ont changé depuis le dernier affichage montent en vert (0,5 s).
+ * Le texte reste identique pour les lecteurs d'écran ; sans animation (mouvement réduit), rien ne bouge.
+ */
+function setVersion(el: Element, prefix: string, version: string) {
+  const before = (el as HTMLElement).dataset.v;
+  (el as HTMLElement).dataset.v = version;
+  const nums = version.slice(1).split(".");
+  const old = before?.slice(1).split(".");
+  el.textContent = prefix;
+  el.append("v");
+  nums.forEach((d, i) => {
+    if (i) el.append(".");
+    const up = old && old[i] !== d && !reducedMotion();
+    if (!up) return el.append(d);
+    const span = h("span", { class: "dg up" }, d);
+    window.setTimeout(() => span.classList.remove("up"), 900);
+    el.append(span);
+  });
+}
+
 /** Avatar 34 px dans une cible de 48 px, anneau couleur du grade et badge de la version (v2.0.0). */
 export function avatarButton(items: () => MenuItem[]): HTMLElement {
   const g = gradeInfo();
-  const tag = h("span", { class: "ab-gt" }, g.tag);
+  const tag = h("span", { class: "ab-gt" });
+  setVersion(tag, "", g.tag);
   const btn = h(
     "button",
     { class: "ab-av", type: "button", style: `--g: ${g.color}`, "aria-label": avatarLabel(), "aria-haspopup": "menu", "aria-expanded": "false" },
@@ -131,12 +153,14 @@ export function avatarButton(items: () => MenuItem[]): HTMLElement {
 /** Accueil : la pastille complète (avatar, pseudo sur ordinateur, grade « Alternant·e · v2.0.0 »). */
 export function profileButton(items: () => MenuItem[]): HTMLElement {
   const g = gradeInfo();
+  const rank = h("span", { class: "ab-rank" });
+  setVersion(rank, `${g.name} · `, g.tag);
   const btn = h(
     "button",
     { class: "ab-me", type: "button", style: `--g: ${g.color}`, "aria-label": avatarLabel(), "aria-haspopup": "menu", "aria-expanded": "false" },
     avatar(32),
     h("span", { class: "ab-name" }, name()),
-    h("span", { class: "ab-rank" }, `${g.name} · ${g.tag}`),
+    rank,
   );
   wire(btn, items);
   return btn;
@@ -149,9 +173,9 @@ function repaint(glow: boolean) {
     b.style.setProperty("--g", g.color);
     b.setAttribute("aria-label", avatarLabel());
     const t = b.querySelector(".ab-gt");
-    if (t) t.textContent = g.tag;
+    if (t) setVersion(t, "", g.tag);
     const rk = b.querySelector(".ab-rank");
-    if (rk) rk.textContent = `${g.name} · ${g.tag}`;
+    if (rk) setVersion(rk, `${g.name} · `, g.tag);
     if (glow) {
       b.classList.remove("glow");
       void b.offsetWidth;

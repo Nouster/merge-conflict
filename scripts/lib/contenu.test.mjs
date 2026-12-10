@@ -70,6 +70,8 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     DEPENDANCE: ["poo-2-2", "sql-2-5"],
     MARQUEUR: ["git-2-2", "sql-3-5"],
     POOL: ["patterns-2", "sql-3-5"],
+    // #178 Patterns niveau 3 : le jeton lu par l'Interprète (analyse lexicale), le jeton d'authentification en Sécurité
+    JETON: ["patterns-3-2", "securite-1"],
   });
 });
 

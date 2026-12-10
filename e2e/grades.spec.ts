@@ -69,22 +69,35 @@ test("joueur existant : le grade déjà atteint n'est pas rejoué, il s'affiche 
   await expect(page.locator(".ab-menu")).toContainText(/Stagiaire · v1\.0\.5 · 10\/25 notions/);
 });
 
-test("profil : l'échelle de carrière marque les grades obtenus et la progression du suivant", async ({ page }) => {
+test("profil : l'échelle git tag montre le tag en cours et le suivant, le reste est replié (#272)", async ({ page }) => {
   const l1 = motsOf("poo", 1).slice(0, 10);
   await seed(page, { poo: l1 });
   await page.goto("./#/profil");
+  await expect(page.locator("#pf-career")).toHaveText('$ git tag --list "carriere/*"');
   const steps = page.locator(".career-step");
   await expect(steps).toHaveCount(13);
+  // par défaut : le tag en cours et le suivant (en pointillé)
+  await expect(page.locator(".career-step:visible")).toHaveCount(2);
+  const cur = page.locator(".career-step.cur");
+  await expect(cur).toContainText("v1.0.5");
+  await expect(cur).toContainText("Stagiaire");
+  await expect(cur).toContainText("10 notions découvertes");
+  await expect(cur).toContainText("Prochain tag : Alternant·e à 25 · encore 15 notions");
+  await expect(page.locator(".career-step.next")).toContainText("Alternant·e");
+  const fold = page.getByRole("button", { name: /11 grades à venir/ });
+  await expect(page.locator(".career-fold:visible")).toHaveCount(1);
+  await fold.click();
+  await expect(page.locator(".career-step:visible")).toHaveCount(13);
   await expect(steps.nth(12)).toContainText("Core maintainer");
-  await expect(page.locator(".career-step.done")).toHaveCount(1);
-  const next = page.locator(".career-step.next");
-  await expect(next).toContainText("Alternant·e");
-  await expect(next).toContainText(`${l1.length}/25 notions`);
+  await expect(page.getByRole("button", { name: "replier" })).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("button", { name: "replier" }).first().click();
+  await expect(page.locator(".career-step:visible")).toHaveCount(2);
   // git reset --hard : on repart sans grade
   await page.getByRole("button", { name: "git reset --hard" }).click();
   await page.getByRole("button", { name: "Confirmer : tout effacer" }).click();
+  await expect(page.locator(".career-step.cur")).toContainText("Sans grade");
+  await expect(page.locator(".career-step.cur")).toContainText("Prochain tag : Stagiaire à 5");
   await expect(page.locator(".career-step.done")).toHaveCount(0);
-  await expect(page.locator(".career-step.next")).toContainText("Stagiaire");
 });
 
 test("#189 une grille qui gagne des notions ne fait pas perdre un grade déjà obtenu", async ({ page }) => {
@@ -94,8 +107,25 @@ test("#189 une grille qui gagne des notions ne fait pas perdre un grade déjà o
   await seed(page, { git: avant }, 2);
   await page.goto("./#/profil");
   // #272 l'ancien grade Développeur·se devient le grade de même nom de l'échelle à 13, sans rétrograder
-  await expect(page.locator(".career-step.done")).toHaveCount(4);
+  await expect(page.locator(".career-step.done")).toHaveCount(3);
+  await expect(page.getByRole("button", { name: "✓ 3 grades passés · tout voir" })).toBeVisible();
+  await expect(page.locator(".career-step.cur")).toContainText("v4.0.0");
+  await expect(page.locator(".career-step.cur")).toContainText("Développeur·se");
   await expect(page.locator(".career-step.next")).toContainText("Confirmé·e");
   await page.goto("./#/");
   await expect(page.locator(".ab-rank")).toHaveText(/^Développeur·se · v4\.0\.0$/);
+});
+
+test("#272 en jeu : chaque notion fait avancer la version de la puce, le chiffre qui change monte en vert", async ({ page }) => {
+  const first = ordered(g1)[0];
+  await seed(page, { poo: motsOf("poo", 1).filter((m) => m !== first.answer).slice(0, 10) }, 0);
+  await open(page, g1);
+  const gt = page.locator(".topbar .ab-av .ab-gt");
+  await expect(gt).toHaveText("v1.0.5");
+  await expect(gt.locator(".dg")).toHaveCount(0);
+  await solveWord(page, g1, first);
+  await expect(gt).toHaveText("v1.0.6");
+  await expect(gt.locator(".dg.up")).toHaveText("6");
+  await expect(gt.locator(".dg.up")).toHaveCount(0, { timeout: 3000 });
+  await expect(page.locator(".ab-bub")).toHaveCount(0); // pas de promotion : seule la version bouge
 });
