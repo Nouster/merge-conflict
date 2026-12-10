@@ -1,0 +1,239 @@
+{
+  "id": "git-2-5",
+  "theme": "git",
+  "level": 2,
+  "grid": 5,
+  "title": "Choisir sa stratégie de branches",
+  "dense": true,
+  "width": 12,
+  "height": 14,
+  "mystery": {
+    "answer": "BRANCHE",
+    "clue": "Ligne de commits parallèle : une stratégie décide lesquelles existent et leur rôle.",
+    "fact": "Plus les branches vivent longtemps, plus elles divergent et plus la fusion devient pénible.",
+    "cells": [
+      [
+        7,
+        4
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "DEVELOP",
+      "clue": "Branche d'intégration de Gitflow : les fonctionnalités terminées s'y retrouvent.",
+      "alt": [
+        "Plus instable que `main`, qui ne porte que des versions publiées."
+      ],
+      "fact": "Dans le développement en tronc commun, on s'en passe : tout va directement dans `main`."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 5,
+      "answer": "GITFLOW",
+      "clue": "Modèle à `main`, `develop`, branches de fonctionnalité, de release et de hotfix.",
+      "alt": [
+        "Lourd mais clair pour les logiciels livrés par versions numérotées."
+      ],
+      "fact": "Pour du déploiement continu, ses nombreuses branches deviennent un frein."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "HOTFIX",
+      "clue": "Correctif urgent d'un bug en production, publié sans attendre la prochaine version.",
+      "alt": [
+        "Branche créée depuis `main` : on corrige, puis on fusionne vers `main` et `develop`."
+      ],
+      "fact": "Le piège : oublier de reporter le correctif ailleurs, et retrouver le bug à la version suivante."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "BACKPORT",
+      "clue": "Reporter un correctif récent vers une ancienne version encore maintenue.",
+      "alt": [
+        "`git cherry-pick` sur la branche `release/1.2` suffit souvent pour le faire."
+      ],
+      "fact": "On ne le fait que pour les bugs graves : les nouveautés restent dans la dernière version."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "RELEASE",
+      "clue": "Branche qui prépare une version : on n'y corrige que des bugs, plus de nouveautés.",
+      "alt": [
+        "`___/1.4.0` : on la fige, on la teste, on la fusionne dans `main`, puis on la tague."
+      ],
+      "fact": "Pendant qu'elle existe, les nouveautés continuent sur `develop` sans la gêner."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 11,
+      "col": 3,
+      "answer": "CHANGELOG",
+      "clue": "Fichier qui liste, version par version, ce qui a été ajouté, corrigé ou supprimé.",
+      "alt": [
+        "On l'écrit pour les utilisateurs, pas un copier-coller de `git log`."
+      ],
+      "fact": "Une section « Unreleased » en haut accueille les changements en attendant la prochaine version."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 13,
+      "col": 5,
+      "answer": "HEAD",
+      "clue": "Pointeur vers l'endroit où l'on se trouve : `___~2` remonte de deux commits.",
+      "alt": [
+        "Quand il pointe sur un commit et non sur une branche, on est en « detached »."
+      ],
+      "fact": "Les commits faits dans cet état se perdent facilement : on crée une branche avant de partir."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "FLAG",
+      "clue": "Interrupteur qui active une fonction sans nouveau déploiement : un `feature ___`.",
+      "alt": [
+        "Permet de fusionner tôt dans `main` du code inachevé, caché derrière un interrupteur."
+      ],
+      "fact": "Il faut les retirer une fois la fonction généralisée, sinon le code devient illisible."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "DEPLOY",
+      "clue": "Mettre en production une version : un tag ou un commit précis, jamais « la branche ».",
+      "alt": [
+        "Peut se déclencher automatiquement quand un tag `v*` est poussé."
+      ],
+      "fact": "Garder le commit déployé en tête permet de revenir vite à la version précédente."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 10,
+      "answer": "PROD",
+      "clue": "Environnement réel, utilisé par les clients : ce qui s'y casse se voit tout de suite.",
+      "alt": [
+        "On n'y teste pas : on passe d'abord par un environnement intermédiaire."
+      ],
+      "fact": "Une branche `main` qui reflète toujours ce qui est ici rend les erreurs faciles à retracer."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "TRUNK",
+      "clue": "Développement « sur le tronc » : on fusionne vite dans `main`, sans longue branche.",
+      "alt": [
+        "Demande des tests solides et des drapeaux de fonction pour cacher ce qui n'est pas fini."
+      ],
+      "fact": "C'est la méthode des équipes qui déploient plusieurs fois par jour."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 7,
+      "col": 8,
+      "answer": "PRUNE",
+      "clue": "Retire les références vers des branches distantes qui n'existent plus : `fetch --___`.",
+      "alt": [
+        "Après la fusion d'une PR, la branche est supprimée sur le serveur, mais pas dans ta copie."
+      ],
+      "fact": "`git remote ___ origin` fait le même ménage, sans rien télécharger."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 10,
+      "answer": "RESTORE",
+      "clue": "`git ___ --source=v1.2.0 fichier` : récupère un fichier tel qu'il était dans une version.",
+      "alt": [
+        "Pour retrouver l'ancienne version d'un seul fichier sans changer de branche."
+      ],
+      "fact": "Sans `--staged`, il ne touche que l'arbre de travail, pas l'index."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 8,
+      "col": 1,
+      "answer": "SEMVER",
+      "clue": "Numérotation `MAJEUR.MINEUR.CORRECTIF` : `2.4.1` annonce ce qui a changé.",
+      "alt": [
+        "Une rupture de compatibilité fait passer de `1.9.3` à `2.0.0`."
+      ],
+      "fact": "Elle permet à celui qui dépend de ton code de savoir si une mise à jour est sans risque."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 3,
+      "answer": "FETCH",
+      "clue": "`git ___ --prune` : rapporte les nouveautés du serveur et nettoie les branches supprimées.",
+      "alt": [
+        "Ne modifie pas ton travail : on regarde d'abord, on décide ensuite."
+      ],
+      "fact": "Avant une release, on le lance pour voir si `main` a bougé pendant qu'on préparait."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 9,
+      "col": 5,
+      "answer": "STASH",
+      "clue": "`git ___ push -m \"idée\"` : met de côté ce qui n'est pas validé, pour changer de branche.",
+      "alt": [
+        "Pratique quand un hotfix arrive en plein travail : on met de côté, on corrige, on reprend."
+      ],
+      "fact": "`git ___ pop` le restitue ; oublié trop longtemps, il devient difficile à rejouer."
+    }
+  ]
+}

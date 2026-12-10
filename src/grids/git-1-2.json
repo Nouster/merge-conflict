@@ -1,0 +1,215 @@
+{
+  "id": "git-1-2",
+  "theme": "git",
+  "level": 1,
+  "grid": 2,
+  "title": "Préparer un commit",
+  "dense": true,
+  "width": 13,
+  "height": 11,
+  "mystery": {
+    "answer": "BRANCHE",
+    "clue": "Ligne de travail parallèle : on y essaie sans toucher à la version principale.",
+    "fact": "Créer une branche ne coûte presque rien : Git ne copie pas les fichiers.",
+    "cells": [
+      [
+        6,
+        7
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        9,
+        9
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "COMMIT",
+      "clue": "Instantané enregistré dans l'historique, avec un message et une empreinte.",
+      "alt": [
+        "`git ___ -m \"Corrige le titre\"` : la commande qui valide ce qu'il y a dans l'index."
+      ],
+      "fact": "Un commit petit et fréquent vaut mieux qu'un énorme : on peut en défaire un sans le reste."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 0,
+      "col": 9,
+      "answer": "HASH",
+      "clue": "Empreinte de 40 caractères qui identifie un commit, du genre `a1b2c3d`.",
+      "alt": [
+        "On peut n'en donner que les premiers caractères pour désigner un commit."
+      ],
+      "fact": "Elle dépend du contenu : changer un seul caractère change toute l'empreinte."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "STAGED",
+      "clue": "Fichier prêt à être validé : ses changements sont dans l'index.",
+      "alt": [
+        "`git status` le liste en vert, sous « Changes to be committed »."
+      ],
+      "fact": "Un fichier modifié après `git add` est à la fois « staged » et modifié : la deuxième version n'est pas prise."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 4,
+      "col": 7,
+      "answer": "AUTEUR",
+      "clue": "La personne qui a écrit un changement, enregistrée avec chaque commit.",
+      "alt": [
+        "`git log` affiche son nom et son e-mail sous chaque commit."
+      ],
+      "fact": "Elle peut différer de celle qui a validé le commit (le « committer »)."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "LOG",
+      "clue": "`git ___ --oneline` : liste les commits passés, un par ligne.",
+      "alt": [
+        "Il affiche l'historique du plus récent au plus ancien."
+      ],
+      "fact": "`git ___ --graph` dessine les branches avec des traits dans le terminal."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "UNTRACKED",
+      "clue": "Fichier nouveau que Git ne suit pas encore : `git status` le liste en rouge.",
+      "alt": [
+        "Il passe sous suivi dès qu'on lance `git add` dessus."
+      ],
+      "fact": "Git ne le sauvegarde dans aucun commit tant qu'on ne l'a pas ajouté."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 10,
+      "col": 2,
+      "answer": "INDEX",
+      "clue": "Zone où l'on range les changements choisis, avant de les valider.",
+      "alt": [
+        "`git add` y envoie un fichier : c'est la salle d'attente du prochain commit."
+      ],
+      "fact": "On l'appelle aussi « staging area » : c'est un fichier caché dans `.git`."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 10,
+      "col": 9,
+      "answer": "DIFF",
+      "clue": "`git ___` : montre ligne par ligne ce qui a changé, `+` en vert, `-` en rouge.",
+      "alt": [
+        "Pour voir ce qui est déjà dans l'index, on ajoute `--staged`."
+      ],
+      "fact": "Sans option, elle ne montre que les changements pas encore ajoutés à l'index."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "MESSAGE",
+      "clue": "Phrase courte qui explique pourquoi un commit existe : « Corrige le total du panier ».",
+      "alt": [
+        "`-m \"...\"` : la partie de la commande où on l'écrit, entre guillemets."
+      ],
+      "fact": "Dans six mois, c'est lui qu'on lira pour comprendre : mieux vaut expliquer le pourquoi."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 11,
+      "answer": "STATUS",
+      "clue": "Commande qui montre ce qui est modifié, préparé ou pas suivi.",
+      "alt": [
+        "`git ___` : le premier réflexe quand on ne sait plus où on en est."
+      ],
+      "fact": "Elle ne modifie rien : on peut la lancer autant qu'on veut."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "GITIGNORE",
+      "clue": "Fichier qui liste ce que Git doit laisser de côté : `node_modules/`, `*.log`.",
+      "alt": [
+        "On y met les fichiers générés et les secrets, pour ne jamais les valider."
+      ],
+      "fact": "Il n'agit que sur les fichiers pas encore suivis : un fichier déjà validé y reste."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "ARBRE",
+      "clue": "Les fichiers tels que tu les vois et les modifies sur ton disque : l'___ de travail.",
+      "alt": [
+        "Dossier qui contient tes fichiers à côté de `.git`, où tu modifies avant de valider."
+      ],
+      "fact": "Il ne garde que la version courante : l'historique, lui, est dans `.git`."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "TRACKED",
+      "clue": "Se dit d'un fichier que Git suit déjà, parce qu'il est dans le dernier commit.",
+      "alt": [
+        "Un fichier créé mais jamais ajouté ne l'est pas : `git status` le liste à part."
+      ],
+      "fact": "Ajouter un fichier à `.gitignore` ne l'arrête pas de l'être s'il l'est déjà."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 12,
+      "answer": "ADD",
+      "clue": "`git ___ fichier.txt` : met un changement dans l'index, sans l'enregistrer encore.",
+      "alt": [
+        "Dire à Git quoi inclure dans le prochain commit, avant de le valider."
+      ],
+      "fact": "`git ___ -p` permet de choisir morceau par morceau ce qu'on prépare."
+    }
+  ]
+}

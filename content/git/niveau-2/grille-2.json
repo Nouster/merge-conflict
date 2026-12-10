@@ -1,0 +1,110 @@
+{
+  "theme": "git",
+  "level": 2,
+  "title": "Fusionner et résoudre",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "CONFLIT",
+    "clue": "Deux branches ont changé les mêmes lignes : Git ne choisit pas, c'est à toi de trancher.",
+    "fact": "Un conflit n'est pas un bug : c'est Git qui refuse de deviner entre deux versions."
+  },
+  "words": [
+    {
+      "answer": "FASTFORWARD",
+      "clue": "Fusion sans commit de fusion : la branche avance simplement jusqu'au bout de l'autre.",
+      "alt": ["Possible seulement si `main` n'a pas avancé depuis la création de la branche."],
+      "fact": "`git merge --no-ff` la refuse, pour garder une trace visible de la branche."
+    },
+    {
+      "answer": "ANCETRE",
+      "clue": "Dernier commit que deux branches ont en commun : le point où elles se sont séparées.",
+      "alt": ["`git merge-base a b` l'affiche : c'est le point de départ d'une fusion à trois voies."],
+      "fact": "Sans lui, Git ne saurait pas quel côté a changé : il compare chaque branche avec lui."
+    },
+    {
+      "answer": "OURS",
+      "clue": "Dans un conflit, `git checkout --___ fichier` garde la version de la branche où tu es.",
+      "alt": ["Stratégie de fusion qui garde ton côté et ignore l'autre : `git merge -s ___`."],
+      "fact": "Dans un `rebase`, le sens s'inverse : « ours » désigne la branche sur laquelle on rejoue."
+    },
+    {
+      "answer": "THEIRS",
+      "clue": "Dans un conflit, `git checkout --___ fichier` prend la version de l'autre branche.",
+      "alt": ["Elle désigne le côté qu'on est en train d'intégrer dans le sien."],
+      "fact": "Dans un `rebase`, elle correspond à tes propres commits : le sens est inversé."
+    },
+    {
+      "answer": "MARQUEUR",
+      "clue": "Lignes `<<<<<<<`, `=======` et `>>>>>>>` ajoutées par Git dans un fichier en conflit.",
+      "alt": ["Il faut les retirer à la main avant de valider : sinon elles partent dans le dépôt."],
+      "fact": "Un commit qui en contient encore casse souvent la compilation."
+    },
+    {
+      "answer": "MERGETOOL",
+      "clue": "`git ___` : ouvre un outil graphique à trois colonnes pour régler un conflit.",
+      "alt": ["Montre ta version, celle de l'autre et l'ancêtre, pour construire le résultat."],
+      "fact": "Il laisse des fichiers `.orig` : on peut s'en passer avec `mergetool.keepBackup false`."
+    },
+    {
+      "answer": "ABORT",
+      "clue": "`git merge --___` : annule une fusion en cours de conflit et revient à l'état d'avant.",
+      "alt": ["Le bon réflexe quand le conflit paraît trop gros pour être réglé tout de suite."],
+      "fact": "Existe aussi pour `rebase` et `cherry-pick` : on peut toujours revenir en arrière."
+    },
+    {
+      "answer": "BASE",
+      "clue": "Point de départ d'une branche : le commit sur lequel on rejoue ses commits.",
+      "alt": ["Version d'origine d'un fichier, avant que chaque branche ne le modifie."],
+      "fact": "Le rebase change la ___ de ta branche, la fusion ne la change pas."
+    },
+    {
+      "answer": "DIVERGENCE",
+      "clue": "Situation où deux branches ont chacune des commits que l'autre n'a pas.",
+      "alt": ["`git status` annonce : « have diverged, and have 2 and 3 different commits each »."],
+      "fact": "Elle ne se règle ni par `push` seul ni par `pull` simple : il faut fusionner ou rebaser."
+    },
+    {
+      "answer": "STAGED",
+      "clue": "`git restore --___ fichier` : retire un fichier de l'index sans perdre ses changements.",
+      "alt": ["Après un `merge` réussi sans commit, tout ce qui est résolu est dans cet état."],
+      "fact": "Un fichier de conflit résolu doit passer par `git add` pour être dans cet état."
+    },
+    {
+      "answer": "PARENT",
+      "clue": "Un commit de fusion en a deux : `HEAD^1` désigne le premier, `HEAD^2` le second.",
+      "alt": ["Le premier est la branche où tu étais, le second celle que tu as fusionnée."],
+      "fact": "Un `fast-forward` n'en crée aucun nouveau : il avance seulement le pointeur."
+    },
+    {
+      "answer": "GRAPHE",
+      "clue": "`git log --oneline --graph` le dessine : une fusion y fait se rejoindre deux traits.",
+      "alt": ["Un `rebase` le rend linéaire, une fusion y garde la forme d'un losange."],
+      "fact": "Les deux manières de rejoindre des branches donnent le même code, mais pas le même ___."
+    },
+    {
+      "answer": "ACTIVE",
+      "clue": "`git merge idee` fusionne `idee` dans cette branche : celle où tu te trouves.",
+      "alt": ["Le sens compte : on se place sur celle qui reçoit, puis on fusionne l'autre dedans."],
+      "fact": "Se tromper de sens donne le même contenu, mais pas le même historique."
+    },
+    {
+      "answer": "MAIN",
+      "clue": "`git merge ___` : met ta branche à jour avec les derniers changements de la principale.",
+      "alt": ["Nom de la branche principale : sa fusion dans la tienne évite les gros conflits à la fin."],
+      "fact": "Ses commits récents peuvent causer des conflits quand ta branche a trop traîné."
+    },
+    {
+      "answer": "LOCAL",
+      "clue": "`git merge origin/main` fusionne la copie ___ de la branche distante, pas la branche.",
+      "alt": ["Après un `fetch`, la branche distante existe sur ta machine, mais n'a pas bougé du tout."],
+      "fact": "Avant de fusionner, un `fetch` met à jour cette copie : sans lui, on fusionne du vieux."
+    },
+    {
+      "answer": "DISTANT",
+      "clue": "`git fetch` le consulte sans toucher à ton travail : la fusion se décide ensuite.",
+      "alt": ["Quand ce dépôt a des commits que tu n'as pas, `push` est refusé."],
+      "fact": "`git pull` = `fetch` + `merge`, ce qui peut créer un conflit sans prévenir."
+    }
+  ]
+}

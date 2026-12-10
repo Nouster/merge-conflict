@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { allGrids, levelIds } from "./helpers";
+import { allGrids, levelIds, loadGrid } from "./helpers";
 
 // #80 Accueil en git graph
 const seed = (page: import("@playwright/test").Page, progress: Record<string, unknown>) =>
@@ -27,7 +27,7 @@ test("un commit (lien) par grille jouable, tout à jouer pour un nouveau joueur"
 test("niveaux finis, merge de la branche et prochain niveau à jouer", async ({ page }) => {
   await seed(page, {
     ...Object.fromEntries([1, 2, 3].flatMap((l) => levelIds("poo", l).map((id, i) => [id, { best: l === 1 ? 1615 - i : 980 + l, stars: l === 1 ? 3 : 2, plays: 1 }]))),
-    "git-1": { best: 1120, stars: 2, plays: 1 },
+    ...Object.fromEntries(levelIds("git", 1).map((id) => [id, { best: 1120, stars: 2, plays: 1 }])),
   });
   await page.goto("./#/");
   await expect(page.locator('.gitgraph a.level.done[data-theme="poo"]')).toHaveCount(0); // les trois niveaux de poo, entièrement finis, restent repliés
@@ -41,7 +41,7 @@ test("niveaux finis, merge de la branche et prochain niveau à jouer", async ({ 
   await expect(merge).toContainText("feature/poo");
   await expect(merge).toContainText("✓ merged");
   const next = page.locator(".gitgraph a.level.next");
-  await expect(next).toHaveAttribute("href", "#/git/2");
+  await expect(next).toHaveAttribute("href", "#/git/2"); // Git niveau 1 fini : le niveau 2 est le prochain
   await expect(next).toContainText("HEAD · Jouer");
   await next.click();
   await expect(page).toHaveURL(/#\/git\/2$/);
@@ -72,13 +72,13 @@ test("ordinateur : le prochain niveau est sélectionné, un clic montre le déta
 test("ordinateur : bouton du panneau et clavier (Entrée pour choisir, Entrée pour jouer)", async ({ page }) => {
   await seed(page, {});
   await page.goto("./#/");
-  const git3 = page.locator('.gitgraph a.level[href="#/git/3"]');
+  const git3 = page.locator('.gitgraph a.level[href="#/tests/3"]');
   await git3.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator(".gg-detail h3")).toHaveText("Niveau 3 · Réparer l'histoire");
+  await expect(page.locator(".gg-detail h3")).toHaveText(`Niveau 3 · ${loadGrid("tests", 3).title}`);
   await expect(page).toHaveURL(/#\/$/);
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#\/git\/3$/);
+  await expect(page).toHaveURL(/#\/tests\/3$/);
 
   await page.goto("./#/");
   await page.locator('.gitgraph a.level[href="#/tests/1"]').click();
