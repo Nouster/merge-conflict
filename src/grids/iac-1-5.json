@@ -1,0 +1,235 @@
+{
+  "id": "iac-1-5",
+  "theme": "iac",
+  "level": 1,
+  "grid": 5,
+  "title": "Pourquoi coder son infrastructure",
+  "dense": true,
+  "width": 13,
+  "height": 16,
+  "mystery": {
+    "answer": "RECONSTRUIRE",
+    "clue": "Après une panne totale, tout remonter à l'identique depuis le code, en une commande.",
+    "fact": "Une infrastructure codée se rebâtit en minutes ; une infrastructure montée à la main, en semaines.",
+    "cells": [
+      [
+        4,
+        2
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        7,
+        12
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 3,
+      "answer": "SNOWFLAKE",
+      "clue": "Serveur flocon de neige : unique, retouché à la main, impossible à reproduire.",
+      "alt": [
+        "La machine que personne n'ose redémarrer, car personne ne sait la refaire."
+      ],
+      "fact": "Martin Fowler a popularisé l'image en 2012."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 2,
+      "col": 4,
+      "answer": "RELECTURE",
+      "clue": "Une pull request permet celle d'un changement d'infrastructure avant de l'appliquer.",
+      "alt": [
+        "Un collègue lit le code et le plan avant tout changement : c'est elle."
+      ],
+      "fact": "Elle attrape les erreurs avant qu'elles touchent la production."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "SSH",
+      "clue": "Se connecter à la main à chaque serveur par ce protocole : ce que l'IaC évite.",
+      "alt": [
+        "Port 22 : la porte d'entrée des serveurs Linux."
+      ],
+      "fact": "Moins on s'y connecte à la main, moins les serveurs dérivent."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "TRACABLE",
+      "clue": "Grâce à Git, on sait qui a changé quoi dans l'infrastructure, et pourquoi.",
+      "alt": [
+        "Chaque modification a un auteur, une date et un message : l'infrastructure devient ___."
+      ],
+      "fact": "En cas d'audit, l'historique des commits sert de journal des changements."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "CONFIGURATION",
+      "clue": "Paquets, fichiers et services réglés sur une machine : Ansible la gère.",
+      "alt": [
+        "Gestion de ___ : garder chaque serveur dans l'état voulu."
+      ],
+      "fact": "Chef, Puppet et Salt font le même métier qu'Ansible."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 13,
+      "col": 3,
+      "answer": "CLOUD",
+      "clue": "AWS, Azure ou Scaleway : on y loue des serveurs créés par API.",
+      "alt": [
+        "Là où l'IaC prend tout son sens : tout s'y crée par appel d'API."
+      ],
+      "fact": "Chaque bouton de sa console correspond à un appel d'API."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 15,
+      "col": 2,
+      "answer": "DUPLIQUER",
+      "clue": "Créer un environnement de test identique à la production, depuis le même code.",
+      "alt": [
+        "Copier tout un environnement en changeant seulement quelques variables."
+      ],
+      "fact": "Un environnement de test fidèle évite les « ça marchait en recette »."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "ARTISANAL",
+      "clue": "Monté à la main, serveur par serveur, avec des notes dans un wiki.",
+      "alt": [
+        "Fait main, unique et non reproductible : ce mode de gestion que l'IaC remplace."
+      ],
+      "fact": "Une procédure écrite dans un wiki vieillit plus vite que le serveur qu'elle décrit."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "CROSSPLANE",
+      "clue": "Projet qui gère l'infrastructure distante depuis Kubernetes, avec des fichiers YAML.",
+      "alt": [
+        "Il transforme Kubernetes en panneau de contrôle de toute l'infrastructure."
+      ],
+      "fact": "Il compare sans cesse l'état réel à l'état voulu et corrige les écarts."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "BETAIL",
+      "clue": "« Du ___, pas des animaux de compagnie » : des serveurs interchangeables.",
+      "alt": [
+        "Cattle en anglais : on remplace un serveur malade au lieu de le soigner."
+      ],
+      "fact": "L'image oppose des serveurs choyés un par un à un troupeau géré en masse."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 6,
+      "col": 11,
+      "answer": "PLAYBOOK",
+      "clue": "Document YAML d'Ansible qui remplace une procédure de wiki.",
+      "alt": [
+        "`ansible-___ site.yml` rejoue la même installation partout."
+      ],
+      "fact": "Il se relit et se versionne comme du code applicatif."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 8,
+      "col": 0,
+      "answer": "CLICKOPS",
+      "clue": "Gérer ses serveurs en cliquant dans la console web du fournisseur.",
+      "alt": [
+        "Le contraire de l'IaC : des réglages faits à la souris, sans trace."
+      ],
+      "fact": "Le mot, ironique, mêle « click » et « ops »."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 10,
+      "col": 6,
+      "answer": "PULUMI",
+      "clue": "Outil d'IaC où l'on décrit l'infrastructure en TypeScript, Python ou Go.",
+      "alt": [
+        "Comme Terraform, mais avec un vrai langage de programmation au lieu de HCL."
+      ],
+      "fact": "Il garde lui aussi un fichier d'état pour savoir ce qui existe déjà."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 11,
+      "col": 9,
+      "answer": "TACHE",
+      "clue": "Dans un scénario Ansible, chaque étape nommée en est une.",
+      "alt": [
+        "`- name: Créer le dossier` en ouvre une."
+      ],
+      "fact": "Bien nommée, elle sert aussi de documentation."
+    }
+  ]
+}

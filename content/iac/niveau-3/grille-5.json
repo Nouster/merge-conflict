@@ -1,0 +1,122 @@
+{
+  "theme": "iac",
+  "level": 3,
+  "title": "Gouvernance et coûts",
+  "seed": 3,
+  "dense": true,
+  "mystery": {
+    "answer": "GOUVERNANCE",
+    "clue": "Règles, droits et budgets qui encadrent tout le cloud d'une organisation.",
+    "fact": "Elle s'écrit en code elle aussi : garde-fous, étiquettes obligatoires, droits minimaux."
+  },
+  "words": [
+    {
+      "answer": "SOPS",
+      "clue": "`___ -d secrets.enc.yaml` : déchiffrer un fichier dont seules les valeurs sont chiffrées.",
+      "alt": ["Outil de Mozilla qui chiffre les valeurs d'un YAML et laisse les clés lisibles."],
+      "fact": "Le fichier chiffré se versionne et ses diffs restent compréhensibles."
+    },
+    {
+      "answer": "KMS",
+      "clue": "`arn:aws:___:eu-west-3:…:key/…` : la clé maîtresse gérée par le cloud.",
+      "alt": ["Service géré de clés de chiffrement, en sigle."],
+      "fact": "La clé ne sort jamais du service : on lui demande de chiffrer pour nous."
+    },
+    {
+      "answer": "IAM",
+      "clue": "`AccessDenied: not authorized to perform s3:PutObject` : revoir la politique ___.",
+      "alt": ["Gestion des identités et des droits d'accès, en sigle."],
+      "fact": "Principe du moindre privilège : chaque rôle n'a que ce dont il a besoin."
+    },
+    {
+      "answer": "INFRACOST",
+      "clue": "`Monthly cost will increase by $412` : commentaire posté par cet outil sur la PR.",
+      "alt": ["Outil qui estime le coût d'un changement Terraform avant de l'appliquer."],
+      "fact": "Voir le prix dans la pull request change souvent la taille des machines choisies."
+    },
+    {
+      "answer": "TAGGING",
+      "clue": "`default_tags { tags = { equipe = \"paie\" } }` : cette pratique, en anglais.",
+      "alt": ["Poser des étiquettes sur chaque ressource : équipe, projet, environnement."],
+      "fact": "Sans étiquettes, impossible de savoir à qui imputer une dépense."
+    },
+    {
+      "answer": "LANDINGZONE",
+      "clue": "Socle prêt à l'emploi : réseau, journaux et droits posés avant la première appli.",
+      "alt": ["Environnement cloud de départ, multi-comptes et déjà sécurisé, en anglais."],
+      "fact": "AWS Control Tower en déploie une automatiquement."
+    },
+    {
+      "answer": "FACTURE",
+      "clue": "`+300 %` ce mois-ci : une machine GPU oubliée l'a fait exploser.",
+      "alt": ["Ce que le fournisseur cloud envoie à la fin du mois."],
+      "fact": "Des alertes de budget la surveillent avant qu'il soit trop tard."
+    },
+    {
+      "answer": "CONFORMITE",
+      "clue": "`CIS Benchmark: 87 % passed` : le score de ___ du cloud.",
+      "alt": ["Respect des normes et règles imposées : RGPD, ISO 27001, règles internes."],
+      "fact": "Vérifiée en continu par des règles écrites en code, plus seulement à l'audit."
+    },
+    {
+      "answer": "SCP",
+      "clue": "`\"Effect\": \"Deny\", \"Action\": \"ec2:*\"` hors région `eu-*` : garde-fou de l'organisation.",
+      "alt": ["Service Control Policy, en sigle : un plafond de droits pour toute une organisation AWS."],
+      "fact": "Même un administrateur du compte ne peut pas la contourner."
+    },
+    {
+      "answer": "CLOUDTRAIL",
+      "clue": "`eventName: DeleteBucket, userIdentity: alice` : ce journal AWS a tout noté.",
+      "alt": ["Service AWS qui enregistre chaque appel d'API : qui, quoi, quand."],
+      "fact": "On le centralise dans un espace d'archive que personne ne peut effacer."
+    },
+    {
+      "answer": "ASSUMEROLE",
+      "clue": "`aws sts assume-role` : endosser temporairement les droits d'un autre rôle.",
+      "alt": ["Action STS qui donne des identifiants temporaires pour un rôle."],
+      "fact": "Terraform l'utilise pour déployer dans plusieurs comptes avec une seule identité."
+    },
+    {
+      "answer": "FINOPS",
+      "clue": "Pratique qui réunit finance et ingénieurs pour piloter la dépense cloud.",
+      "alt": ["Discipline : rendre visible, optimiser, puis piloter les coûts du cloud."],
+      "fact": "Chaque équipe voit ce qu'elle dépense et devient responsable de sa note."
+    },
+    {
+      "answer": "VAULT",
+      "clue": "`___ kv get secret/db` : lire un secret dans le coffre de HashiCorp.",
+      "alt": ["Coffre-fort qui délivre des secrets dynamiques à durée limitée."],
+      "fact": "Un mot de passe de base créé à la demande expire tout seul."
+    },
+    {
+      "answer": "BECOME",
+      "clue": "`___: true` puis `___user: postgres` : élever ses privilèges pour une tâche.",
+      "alt": ["Mot-clé qui exécute une tâche avec les droits d'un autre utilisateur."],
+      "fact": "On le limite aux tâches qui en ont vraiment besoin."
+    },
+    {
+      "answer": "SENSITIVE",
+      "clue": "`password = (___ value)` dans un plan : la variable porte cet attribut.",
+      "alt": ["Attribut qui masque une valeur dans l'affichage de Terraform."],
+      "fact": "La valeur reste en clair dans l'état : il faut aussi protéger celui-ci."
+    },
+    {
+      "answer": "BUCKET",
+      "clue": "`Block Public Access` activé sur chaque ___ S3 de l'organisation.",
+      "alt": ["Conteneur de stockage d'objets, souvent public par erreur."],
+      "fact": "Une règle d'organisation peut interdire tout accès public d'un coup."
+    },
+    {
+      "answer": "COMPTE",
+      "clue": "Un ___ AWS par équipe et par environnement : la frontière la plus solide.",
+      "alt": ["Unité d'isolation et de facturation chez un fournisseur cloud."],
+      "fact": "Séparer en plusieurs limite le rayon d'action d'une erreur ou d'une fuite."
+    },
+    {
+      "answer": "CROSSPLANE",
+      "clue": "`kind: RDSInstance` appliqué avec `kubectl` : ce projet crée la base dans le cloud.",
+      "alt": ["Projet CNCF qui gère le cloud depuis Kubernetes, par des ressources déclaratives."],
+      "fact": "Une équipe plateforme y publie des modèles validés que les autres réutilisent."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "theme": "iac",
+  "level": 3,
+  "title": "GitOps et pipelines",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "GITOPS",
+    "clue": "Le dépôt Git est la seule source de vérité : un merge déploie, un revert annule.",
+    "fact": "Un contrôleur compare sans cesse le dépôt et la réalité, et rapproche la réalité du dépôt."
+  },
+  "words": [
+    {
+      "answer": "ATLANTIS",
+      "clue": "Commentaire `___ unlock` sur la pull request : ce serveur libère le dossier verrouillé.",
+      "alt": ["Serveur open source qui pilote Terraform depuis les pull requests."],
+      "fact": "Il verrouille chaque dossier tant que la pull request n'est pas fusionnée."
+    },
+    {
+      "answer": "ARGOCD",
+      "clue": "`OutOfSync` en jaune dans son interface : le cluster ne suit plus le dépôt.",
+      "alt": ["Contrôleur Kubernetes de la CNCF qui synchronise depuis Git, avec une interface web."],
+      "fact": "Son statut `Synced` ou `OutOfSync` se lit d'un coup d'œil pour chaque application."
+    },
+    {
+      "answer": "FLUXCD",
+      "clue": "`flux reconcile kustomization apps` : forcer cet outil à relire le dépôt tout de suite.",
+      "alt": ["Contrôleur GitOps de la CNCF, sans interface, piloté par des ressources Kubernetes."],
+      "fact": "Il peut aussi mettre à jour les images dans le dépôt quand une nouvelle version sort."
+    },
+    {
+      "answer": "APPROBATION",
+      "clue": "`Waiting for review` : le pipeline attend ce feu vert humain avant de déployer.",
+      "alt": ["Accord explicite d'un responsable avant d'appliquer un changement sensible."],
+      "fact": "En production, on exige souvent deux personnes : celle qui écrit et celle qui valide."
+    },
+    {
+      "answer": "PLANFILE",
+      "clue": "`terraform show tfplan` : relire ce fichier binaire produit par `-out`.",
+      "alt": ["Fichier figé du changement prévu, appliqué tel quel plus tard."],
+      "fact": "Appliquer ce fichier garantit qu'on déploie exactement ce qui a été relu."
+    },
+    {
+      "answer": "SPACELIFT",
+      "clue": "Plateforme commerciale qui orchestre Terraform, Pulumi et Ansible avec des règles OPA.",
+      "alt": ["Service payant d'automatisation d'infrastructure, concurrent de Terraform Cloud."],
+      "fact": "Ses « stacks » s'enchaînent : une sortie de l'une alimente l'autre."
+    },
+    {
+      "answer": "OIDC",
+      "clue": "`permissions: id-token: write` : le pipeline obtient un jeton court par ce protocole.",
+      "alt": ["Fédération d'identité qui évite de stocker des clés cloud dans la CI."],
+      "fact": "Le jeton dure quelques minutes : une fuite ne sert presque à rien."
+    },
+    {
+      "answer": "DRIFTCTL",
+      "clue": "`Found 3 resource(s) not covered by IaC` : cet outil de Snyk l'a détecté.",
+      "alt": ["Ancien outil open source qui listait les ressources cloud non gérées par le code."],
+      "fact": "Il a été arrêté en 2023, mais l'idée reste : chercher ce qui échappe au code."
+    },
+    {
+      "answer": "AGENT",
+      "clue": "Mode pull : un ___ dans le cluster va chercher le dépôt, la CI n'a aucun accès.",
+      "alt": ["Programme installé côté cible qui tire les changements au lieu de les recevoir."],
+      "fact": "Aucun identifiant de production ne quitte alors le cluster."
+    },
+    {
+      "answer": "AUTOMERGE",
+      "clue": "Renovate fusionne seul une mise à jour mineure de provider si les tests passent.",
+      "alt": ["Fusion automatique d'une pull request dès que les contrôles sont verts."],
+      "fact": "On la réserve aux changements à faible risque, comme un correctif de version."
+    },
+    {
+      "answer": "VALIDEUR",
+      "clue": "`Review required: 1 approving review` : il manque l'accord de ce rôle.",
+      "alt": ["Personne qui relit et accepte la pull request avant fusion."],
+      "fact": "Il ne doit pas être l'auteur : quatre yeux valent mieux que deux."
+    },
+    {
+      "answer": "LOCK",
+      "clue": "`Error acquiring the ___` sur l'état : un autre pipeline tourne déjà.",
+      "alt": ["Verrou posé sur l'état pendant une modification."],
+      "fact": "`force-unlock` ne se lance que si l'on est sûr que l'autre exécution est morte."
+    },
+    {
+      "answer": "PLAN",
+      "clue": "`2 to add, 1 to change, 0 to destroy` : le résumé de cette étape, à relire.",
+      "alt": ["Aperçu `+ ~ -` des changements, calculé sans rien toucher."],
+      "fact": "En GitOps, il s'affiche dans la pull request pour la relecture."
+    },
+    {
+      "answer": "APPLY",
+      "clue": "`Resources: 2 added, 0 changed, 0 destroyed.` : fin de cette commande.",
+      "alt": ["Commande qui exécute réellement les changements prévus."],
+      "fact": "En GitOps, elle ne se lance qu'après fusion, jamais depuis un poste."
+    },
+    {
+      "answer": "STATE",
+      "clue": "`terraform ___ list` : les ressources que Terraform croit gérer.",
+      "alt": ["Fichier où Terraform mémorise la correspondance code et cloud."],
+      "fact": "En pipeline, il vit dans un stockage partagé et verrouillé."
+    },
+    {
+      "answer": "RELECTURE",
+      "clue": "`+ destroy` repéré dans la pull request : cette étape humaine a évité la casse.",
+      "alt": ["Lecture du changement par un pair avant fusion."],
+      "fact": "Un plan court et lisible se relit mieux qu'un énorme diff."
+    },
+    {
+      "answer": "TRACABLE",
+      "clue": "`git log` dit qui a changé le pare-feu, quand et pourquoi : le changement est ___.",
+      "alt": ["Dont on retrouve l'auteur, la date et la raison."],
+      "fact": "Avec GitOps, l'historique Git sert de journal d'audit."
+    },
+    {
+      "answer": "BOUCLE",
+      "clue": "Le contrôleur compare dépôt et cluster toutes les trois minutes, sans fin.",
+      "alt": ["Cycle de réconciliation : observer, comparer, corriger, recommencer."],
+      "fact": "Une modification faite à la main est écrasée au tour suivant."
+    }
+  ]
+}
