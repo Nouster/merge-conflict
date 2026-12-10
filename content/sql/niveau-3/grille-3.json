@@ -1,0 +1,122 @@
+{
+  "theme": "sql",
+  "level": 3,
+  "title": "Transactions et concurrence",
+  "seed": 29,
+  "dense": true,
+  "mystery": {
+    "answer": "ISOLATION",
+    "clue": "Le « I » d'ACID : des transactions simultanées ne se voient pas à moitié faites.",
+    "fact": "Elle a plusieurs niveaux, du plus permissif (`READ UNCOMMITTED`) au plus strict (`SERIALIZABLE`)."
+  },
+  "words": [
+    {
+      "answer": "ATOMICITE",
+      "clue": "Le « A » d'ACID : tout ou rien, la transaction ne s'applique jamais à moitié.",
+      "alt": ["Propriété qui garantit qu'un virement débite et crédite, ou ne fait aucun des deux."],
+      "fact": "Si la base plante en plein milieu, elle défait au redémarrage ce qui était commencé."
+    },
+    {
+      "answer": "COHERENCE",
+      "clue": "Le « C » d'ACID : après la transaction, toutes les contraintes sont encore respectées.",
+      "alt": ["Propriété qui fait passer la base d'un état valide à un autre état valide."],
+      "fact": "Elle repose en partie sur toi : la base ne vérifie que les règles qu'on lui a déclarées."
+    },
+    {
+      "answer": "DURABILITE",
+      "clue": "Le « D » d'ACID : une fois validée, la modification survit à une panne.",
+      "alt": ["Propriété qui garantit qu'un commit confirmé ne se perd pas, même si le courant saute."],
+      "fact": "La base écrit d'abord dans un journal sur disque avant de dire « c'est fait »."
+    },
+    {
+      "answer": "BEGIN",
+      "clue": "`___; UPDATE ...; UPDATE ...; COMMIT;` : le mot qui ouvre une transaction.",
+      "alt": ["Mot-clé qui démarre une transaction : ce qui suit ne sera visible qu'à la validation."],
+      "fact": "Sans lui, la plupart des bases valident chaque instruction toute seule."
+    },
+    {
+      "answer": "COMMIT",
+      "clue": "Mot-clé SQL qui valide la transaction : ses changements deviennent visibles et durables.",
+      "alt": ["Le contraire de `ROLLBACK` : on garde tout ce qui a été fait depuis `BEGIN`."],
+      "fact": "Tant qu'il n'est pas lancé, les autres connexions ne voient pas tes changements."
+    },
+    {
+      "answer": "WAL",
+      "clue": "Mode SQLite où l'on écrit d'abord dans un fichier à part, sans bloquer les lectures.",
+      "alt": ["« Write-ahead log » : `PRAGMA journal_mode = ___` l'active dans SQLite."],
+      "fact": "Il laisse lire pendant qu'on écrit, mais crée deux fichiers de plus à côté de la base."
+    },
+    {
+      "answer": "FANTOME",
+      "clue": "Lecture ___ : une même requête relancée voit apparaître une nouvelle ligne.",
+      "alt": ["Ligne qui surgit entre deux lectures parce qu'une autre transaction l'a insérée."],
+      "fact": "Seul le niveau d'isolation le plus strict l'empêche à coup sûr."
+    },
+    {
+      "answer": "MVCC",
+      "clue": "Technique où chaque transaction lit une version des lignes, sans bloquer les écritures.",
+      "alt": ["Contrôle de concurrence multiversion : les lecteurs ne bloquent pas les écrivains."],
+      "fact": "PostgreSQL l'utilise : un `UPDATE` crée une nouvelle version de la ligne."
+    },
+    {
+      "answer": "OPTIMISTE",
+      "clue": "Verrouillage ___ : on lit sans bloquer, et on vérifie une version au moment d'écrire.",
+      "alt": ["Stratégie qui parie qu'il n'y aura pas de conflit, et le détecte au moment de valider."],
+      "fact": "`UPDATE ... WHERE id = 1 AND version = 3` : 0 ligne touchée veut dire « quelqu'un est passé avant »."
+    },
+    {
+      "answer": "NIVEAU",
+      "clue": "`READ COMMITTED`, `SERIALIZABLE` : chacun est un ___ d'isolation.",
+      "alt": ["Réglage qui dit ce qu'une transaction peut voir des autres transactions en cours."],
+      "fact": "Plus il est strict, moins il y a d'anomalies, et plus les transactions s'attendent."
+    },
+    {
+      "answer": "JOURNAL",
+      "clue": "Fichier où la base note chaque changement avant de l'appliquer, pour survivre à une panne.",
+      "alt": ["Registre des écritures que la base tient sur disque, à côté des données."],
+      "fact": "Au redémarrage, la base le relit pour refaire ou défaire ce qui était en cours."
+    },
+    {
+      "answer": "TRANSACTION",
+      "clue": "Groupe d'instructions validé en bloc : tout passe, ou rien.",
+      "alt": ["Ensemble d'ordres SQL entre `BEGIN` et `COMMIT`, traité comme une seule opération."],
+      "fact": "La garder courte évite de bloquer longtemps les autres."
+    },
+    {
+      "answer": "ACID",
+      "clue": "Les quatre garanties d'une transaction : atomicité, cohérence, isolation, durabilité.",
+      "alt": ["Sigle de quatre lettres qui résume ce qu'une base relationnelle promet."],
+      "fact": "Beaucoup de bases NoSQL en relâchent une partie pour gagner en vitesse."
+    },
+    {
+      "answer": "VERROU",
+      "clue": "Ce que pose une transaction sur une ligne pour que les autres attendent leur tour.",
+      "alt": ["Mécanisme qui empêche deux transactions de modifier la même donnée en même temps."],
+      "fact": "SQLite le pose sur toute la base pour écrire ; PostgreSQL, ligne par ligne."
+    },
+    {
+      "answer": "ROLLBACK",
+      "clue": "Après une erreur au milieu d'un virement, cette commande défait tout depuis `BEGIN`.",
+      "alt": ["Annulation de la transaction : rien de ce qu'elle a fait n'est gardé."],
+      "fact": "Avec `TO` et un nom, elle ne défait que jusqu'à un point de sauvegarde."
+    },
+    {
+      "answer": "DEADLOCK",
+      "clue": "A attend une ligne bloquée par B, qui attend une ligne bloquée par A.",
+      "alt": ["Interblocage : deux transactions qui s'attendent l'une l'autre pour toujours."],
+      "fact": "La base en tue une ; prendre les lignes toujours dans le même ordre l'évite."
+    },
+    {
+      "answer": "SAVEPOINT",
+      "clue": "Point nommé dans une transaction, vers lequel on peut revenir sans tout annuler.",
+      "alt": ["`___ etape1;` puis `ROLLBACK TO etape1` : défait seulement la fin de la transaction."],
+      "fact": "Pratique pour un import : une ligne fautive annulée, les autres gardées."
+    },
+    {
+      "answer": "JDBC",
+      "clue": "En Java, son `Connection.setAutoCommit(false)` ouvre une transaction à la main.",
+      "alt": ["API Java d'accès aux bases : `commit()` et `rollback()` y valident ou annulent."],
+      "fact": "On ferme connexion et requêtes avec try-with-resources, même en cas d'erreur."
+    }
+  ]
+}

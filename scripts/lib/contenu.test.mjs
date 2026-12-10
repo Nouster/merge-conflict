@@ -43,6 +43,14 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     // #194 Autre angle : la condition d'une tâche Ansible en IaC, `when(...)` de Mockito en Tests
     WHEN: ["iac-3", "tests-2"],
     SINGLETON: ["patterns-1", "poo-3"],
+    // SQL, grilles 2 à 5 : le type booléen d'une colonne, `CAST` de SQL (conversion de type Java en POO), le `COMMIT` d'une transaction (`git commit`), le CRUD en SQL (opérations HTTP en Web/API), `DEFAULT` d'une colonne (méthode `default` en POO), la dépendance fonctionnelle (dépendance d'une classe en POO), le pool de connexions (pool d'objets en Patterns)
+    BOOLEEN: ["poo-1-4", "sql-1-3"],
+    CAST: ["poo-2", "sql-2-2"],
+    COMMIT: ["git-1", "sql-3-3"],
+    CRUD: ["sql-1-5", "web-2"],
+    DEFAULT: ["poo-3", "sql-1-3"],
+    DEPENDANCE: ["poo-2-2", "sql-2-5"],
+    POOL: ["patterns-2", "sql-3-5"],
   });
 });
 
