@@ -14,7 +14,7 @@ import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
 import { ensureGradeSeen, nextGradeBlock } from "./grades";
-import { discoverTrack, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
+import { clearGridSave, discoverTrack, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
 import { muteButton } from "./mute";
@@ -286,7 +286,7 @@ function notions() {
 function play(grid: Grid) {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Merge Conflict`;
   setHead(grid.id);
-  game = new Game(grid, (r) => end(grid, r), undefined, { topExtra: [helpButton()], onEvent: gameTips(() => game) });
+  game = new Game(grid, (r) => end(grid, r), undefined, { topExtra: [helpButton()], onEvent: gameTips(() => game), resume: true });
   game.mount(app);
   // #221 Première ouverture de la branche : sa piste est découverte
   const found = discoverTrack(grid.theme);
@@ -303,6 +303,7 @@ function trackToast(track: string) {
 
 /** Écran de fin (#145) : un run de CI dont les 3 jobs sont les 3 checks, puis le récapitulatif et les boutons. */
 function end(grid: Grid, r: Result) {
+  clearGridSave(grid.id); // #273 grille finie : plus rien à reprendre
   const { newBest } = saveResult(grid.id, r);
   sound.sfx("end", 0, r.stars);
   releaseDefis(); // #214 les fiches ratées reviennent à cette fin de grille

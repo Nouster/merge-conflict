@@ -41,7 +41,7 @@ test("3/3 : en-tête du run, trois jobs verts, trois checks allumés, récapitul
   await expect(end.locator(".ci-check svg.ck path").first()).toHaveAttribute("d", /^M8 16A8 8 0 1 1 8 0/); // check-circle-fill d'Octicons
   // récapitulatif : score qui défile jusqu'au score de la partie, jetons gardés, record, meilleure série
   const total = Number(await page.locator(".stats .stat strong").first().getAttribute("data-target"));
-  const tokens = ((await page.locator(".stats .stat[title='Jetons de debug'] strong").innerText()).match(/◆/g) ?? []).length;
+  const tokens = ((await page.locator(".stats .stat[title^='Jetons de debug'] strong").innerText()).match(/◆/g) ?? []).length;
   const score = end.locator(".ci-score");
   await expect(score).toHaveText(String(total));
   await expect(end.locator(".ci-tile.score")).toContainText(`points · dont +${tokens * 100} de jetons gardés`);
