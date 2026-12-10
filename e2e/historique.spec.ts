@@ -9,6 +9,8 @@ const cellsOf = (w: Word) => [...w.answer].map((_, i) => (w.dir === "across" ? `
 
 test("chaque mot validé est noté : seul, avec un jeton, révélé, et ses erreurs", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  // #277 Le niveau 2 démarre avec 2 jetons : un ◆ des fiches testées complète les 3 dont le test a besoin (1 lettre + 1 mot)
+  await page.addInitScript(() => localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, tested: 0, bonus: 1, hinted: false, failNoted: false })));
   const g = loadGrid("poo", 2);
   const words = ordered(g);
   const tok = words[0];
