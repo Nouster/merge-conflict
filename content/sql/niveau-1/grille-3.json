@@ -1,0 +1,98 @@
+{
+  "theme": "sql",
+  "level": 1,
+  "title": "Créer ses tables",
+  "seed": 11,
+  "dense": true,
+  "mystery": {
+    "answer": "TABLE",
+    "clue": "Ensemble de lignes qui partagent les mêmes colonnes, comme un tableau.",
+    "fact": "On la crée une fois, puis on y ajoute autant de lignes qu'on veut."
+  },
+  "words": [
+    {
+      "answer": "CREATE",
+      "clue": "`___ TABLE client (id INTEGER, nom TEXT)` : fabrique une nouvelle table.",
+      "alt": ["Mot-clé qui fabrique une table, une vue ou un index qui n'existait pas."],
+      "fact": "`IF NOT EXISTS` évite l'erreur quand la table est déjà là."
+    },
+    {
+      "answer": "DROP",
+      "clue": "`___ TABLE client` : supprime la table entière, structure et données.",
+      "alt": ["Mot-clé qui détruit un objet de la base : la table disparaît, pas seulement ses lignes."],
+      "fact": "Sans sauvegarde, il n'y a pas de retour : tout le contenu part avec."
+    },
+    {
+      "answer": "ALTER",
+      "clue": "`___ TABLE client ADD COLUMN email TEXT` : change une table existante.",
+      "alt": ["Mot-clé qui modifie la structure d'une table sans la recréer."],
+      "fact": "Les lignes déjà présentes reçoivent `NULL` (ou la valeur par défaut) dans la nouvelle colonne."
+    },
+    {
+      "answer": "ENTIER",
+      "clue": "Type `INTEGER` : un nombre sans virgule, comme un âge ou un identifiant.",
+      "alt": ["Nombre sans partie décimale : 42 en est un, 4,2 n'en est pas un."],
+      "fact": "En SQL, `7 / 2` entre deux de ces nombres donne 3 : la division les tronque."
+    },
+    {
+      "answer": "TEXTE",
+      "clue": "Type `TEXT` : une chaîne de caractères, comme un nom ou une adresse.",
+      "alt": ["Valeur écrite entre apostrophes, comme `'Lyon'`."],
+      "fact": "Un numéro de téléphone se range dans ce type : on ne calcule pas avec, et le 0 initial compte."
+    },
+    {
+      "answer": "VARCHAR",
+      "clue": "`___(100)` : type texte de longueur variable, avec une taille maximale.",
+      "alt": ["Type de chaîne qui ne prend que la place utilisée, jusqu'à la limite donnée."],
+      "fact": "SQLite accepte ce type mais ne vérifie pas la longueur ; PostgreSQL la vérifie."
+    },
+    {
+      "answer": "DEFAULT",
+      "clue": "`statut TEXT ___ 'actif'` : la valeur mise si l'on n'en donne aucune.",
+      "alt": ["Mot-clé qui fixe la valeur d'une colonne quand un `INSERT` ne la précise pas."],
+      "fact": "`CURRENT_TIMESTAMP` en est un choix courant pour une date de création."
+    },
+    {
+      "answer": "DATE",
+      "clue": "Type pour un jour du calendrier, écrit `'2026-12-10'` au format ISO.",
+      "alt": ["Valeur comme `'2026-01-31'` : année, mois puis jour, pour que le tri marche."],
+      "fact": "Écrite année-mois-jour, elle se trie bien même rangée comme du texte."
+    },
+    {
+      "answer": "INSERT",
+      "clue": "`___ INTO client (nom) VALUES ('Ada')` : remplit la table qu'on vient de créer.",
+      "alt": ["Instruction qui ajoute une ligne : sans elle, une table neuve reste vide."],
+      "fact": "Les colonnes non citées reçoivent leur valeur par défaut, ou `NULL`."
+    },
+    {
+      "answer": "CLE",
+      "clue": "Colonne déclarée `PRIMARY KEY` : sa valeur désigne une seule ligne.",
+      "alt": ["Identifiant unique d'une ligne, souvent un nombre : `id INTEGER PRIMARY ___`."],
+      "fact": "Deux lignes ne peuvent jamais partager la même valeur dans cette colonne."
+    },
+    {
+      "answer": "TYPE",
+      "clue": "`INTEGER`, `TEXT`, `REAL` : ce qu'on écrit après le nom de chaque colonne.",
+      "alt": ["Dans `prix REAL`, le mot `REAL` est celui de la colonne."],
+      "fact": "Il dit quelles valeurs la colonne accepte et comment elles se trient."
+    },
+    {
+      "answer": "UPDATE",
+      "clue": "`___ client SET email = 'ada@ex.fr' WHERE id = 1` : change une ligne existante.",
+      "alt": ["Instruction qui modifie des valeurs déjà enregistrées."],
+      "fact": "Sans `WHERE`, elle modifie toutes les lignes de la table."
+    },
+    {
+      "answer": "DELETE",
+      "clue": "`___ FROM client WHERE id = 3` : retire une ligne mais garde la table.",
+      "alt": ["Instruction qui efface des lignes, sans toucher à la structure de la table."],
+      "fact": "Contrairement à `DROP`, la table vide reste là, prête à recevoir des lignes."
+    },
+    {
+      "answer": "BOOLEEN",
+      "clue": "Type pour une valeur vrai ou faux, comme `actif` ou `paye`.",
+      "alt": ["Valeur qui ne connaît que deux états : vrai ou faux."],
+      "fact": "SQLite le range comme un entier : 1 pour vrai, 0 pour faux."
+    }
+  ]
+}

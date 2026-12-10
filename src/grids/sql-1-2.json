@@ -1,0 +1,207 @@
+{
+  "id": "sql-1-2",
+  "theme": "sql",
+  "level": 1,
+  "grid": 2,
+  "title": "Filtrer les lignes",
+  "dense": true,
+  "width": 12,
+  "height": 13,
+  "mystery": {
+    "answer": "WHERE",
+    "clue": "Clause qui filtre les lignes d'une requête selon une condition.",
+    "fact": "Elle s'écrit après `FROM` et avant `ORDER BY`.",
+    "cells": [
+      [
+        10,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        6,
+        5
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "COMPARAISON",
+      "clue": "`=`, `<>`, `<`, `>`, `<=`, `>=` : les opérateurs de ce type.",
+      "alt": [
+        "Opération qui confronte deux valeurs et répond vrai ou faux, comme `prix >= 10`."
+      ],
+      "fact": "En SQL, « différent de » s'écrit `<>` ; `!=` marche aussi dans la plupart des bases."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "PREDICAT",
+      "clue": "Condition qui vaut vrai ou faux pour chaque ligne, comme `prix > 10`.",
+      "alt": [
+        "Ce que l'on écrit après `WHERE` : une expression évaluée ligne par ligne."
+      ],
+      "fact": "En SQL, il peut valoir vrai, faux… ou inconnu, quand une valeur est `NULL`."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "LIGNE",
+      "clue": "`WHERE` décide pour chacune d'elles si elle reste dans le résultat.",
+      "alt": [
+        "Un enregistrement de la table, gardé ou écarté selon la condition."
+      ],
+      "fact": "Le filtre est appliqué à chacune, une par une, avant tout affichage."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "APOSTROPHE",
+      "clue": "Dans `WHERE ville = 'Lyon'`, le texte est entouré de ce signe, une de chaque côté.",
+      "alt": [
+        "Signe qui délimite un texte en SQL : `'Lyon'`, alors que `\"ville\"` désigne une colonne."
+      ],
+      "fact": "Pour en mettre une dans un texte, on la double : `'l''hôtel'`."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 10,
+      "col": 5,
+      "answer": "BETWEEN",
+      "clue": "`WHERE age ___ 18 AND 25` : garde les valeurs comprises dans cet intervalle.",
+      "alt": [
+        "Mot-clé qui teste si une valeur est entre deux bornes, bornes comprises."
+      ],
+      "fact": "Il inclut les deux bornes : c'est `>=` et `<=`, pas `>` et `<`."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 12,
+      "col": 2,
+      "answer": "DISTINCT",
+      "clue": "`SELECT ___ ville FROM client` : chaque ville n'apparaît qu'une fois.",
+      "alt": [
+        "Mot-clé placé juste après `SELECT` pour retirer les lignes en double du résultat."
+      ],
+      "fact": "Il s'applique à toute la ligne choisie, pas seulement à la première colonne."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "JOKER",
+      "clue": "Le `%` dans `LIKE 'A%'` : il remplace n'importe quelle suite de caractères.",
+      "alt": [
+        "Caractère spécial de `LIKE` : `_` en vaut un seul, `%` en vaut zéro ou plusieurs."
+      ],
+      "fact": "Pour chercher un vrai `%`, il faut l'échapper avec `ESCAPE`."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "LIMIT",
+      "clue": "`... ORDER BY prix DESC ___ 3` : les trois produits les plus chers.",
+      "alt": [
+        "Mot-clé qui coupe le résultat après un nombre donné de lignes."
+      ],
+      "fact": "Sans tri, les lignes gardées sont au hasard du moteur : on trie d'abord."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "COUNT",
+      "clue": "`SELECT ___(*) FROM client WHERE ville = 'Lyon'` : combien de clients à Lyon.",
+      "alt": [
+        "Fonction qui renvoie le nombre de lignes qui passent le filtre."
+      ],
+      "fact": "Avec une colonne entre parenthèses, elle ignore les lignes où cette colonne est vide."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "LIKE",
+      "clue": "`WHERE nom ___ 'Du%'` : compare un texte à un motif.",
+      "alt": [
+        "Mot-clé qui cherche un texte selon un modèle, avec `%` et `_` comme jokers."
+      ],
+      "fact": "En SQLite, il ignore la casse des lettres non accentuées : 'a' et 'A' sont égaux."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "AND",
+      "clue": "`WHERE prix > 10 ___ stock > 0` : les deux conditions doivent être vraies.",
+      "alt": [
+        "Mot-clé qui relie deux conditions : la ligne passe seulement si toutes deux sont vraies."
+      ],
+      "fact": "Il est évalué avant `OR` : mettre des parenthèses évite les surprises."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 11,
+      "answer": "COLONNE",
+      "clue": "Dans `WHERE prix > 10`, `prix` en est une : on filtre sur sa valeur.",
+      "alt": [
+        "Le nom placé à gauche d'une condition, comme `ville` dans `ville = 'Paris'`."
+      ],
+      "fact": "On peut filtrer sur elle sans l'afficher dans le `SELECT`."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 4,
+      "answer": "NOT",
+      "clue": "`WHERE ___ actif` : garde les lignes où la condition est fausse.",
+      "alt": [
+        "Mot-clé qui inverse une condition : vrai devient faux, faux devient vrai."
+      ],
+      "fact": "Sur une valeur `NULL`, l'inverser donne encore `NULL` : la ligne n'est pas gardée."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 7,
+      "col": 9,
+      "answer": "SELECT",
+      "clue": "`___ nom, prix FROM produit` : la liste des colonnes à afficher.",
+      "alt": [
+        "Mot-clé qui commence une requête de lecture, sans rien modifier."
+      ],
+      "fact": "C'est le seul ordre de base qui ne change aucune donnée."
+    }
+  ]
+}

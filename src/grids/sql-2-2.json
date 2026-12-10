@@ -1,0 +1,239 @@
+{
+  "id": "sql-2-2",
+  "theme": "sql",
+  "level": 2,
+  "grid": 2,
+  "title": "Regrouper et calculer",
+  "dense": true,
+  "width": 13,
+  "height": 10,
+  "mystery": {
+    "answer": "AGREGAT",
+    "clue": "`COUNT`, `SUM`, `AVG`, `MIN` ou `MAX` : une fonction qui résume plusieurs lignes.",
+    "fact": "Avec `GROUP BY`, on en obtient un par groupe au lieu d'un seul pour tout le résultat.",
+    "cells": [
+      [
+        7,
+        0
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        4
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 3,
+      "answer": "NULLIF",
+      "clue": "`___(stock, 0)` : renvoie `NULL` si le stock vaut 0, sinon le stock.",
+      "alt": [
+        "Fonction qui transforme une valeur précise en absence de valeur."
+      ],
+      "fact": "`total / ___(nb, 0)` évite la division par zéro : le résultat devient vide."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "GROUP",
+      "clue": "`___ BY ville` : rassemble les lignes qui ont la même ville, un résultat par ville.",
+      "alt": [
+        "Avec `BY`, mot-clé qui forme des paquets de lignes pour calculer un total par paquet."
+      ],
+      "fact": "Toute colonne du `SELECT` doit y figurer, ou être dans une fonction comme `SUM`."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "SUM",
+      "clue": "`SELECT ville, ___(montant) FROM vente GROUP BY ville` : un total par ville.",
+      "alt": [
+        "Fonction qui additionne une colonne, pour tout le résultat ou pour chaque groupe."
+      ],
+      "fact": "Avec `CASE` dedans, elle compte sous condition : `___(CASE WHEN paye THEN 1 ELSE 0 END)`."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 4,
+      "answer": "REPLACE",
+      "clue": "`___(tel, ' ', '')` : enlève tous les espaces d'un numéro.",
+      "alt": [
+        "Fonction qui remplace chaque occurrence d'un texte par un autre."
+      ],
+      "fact": "Elle respecte la casse : chercher 'a' ne touche pas aux 'A'."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "CONCATENATION",
+      "clue": "`prenom || ' ' || nom` : coller des textes bout à bout.",
+      "alt": [
+        "Opération qui assemble deux chaînes en une seule, avec `||` en SQL."
+      ],
+      "fact": "Si un des morceaux est `NULL`, tout le résultat devient `NULL`."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "SUBSTR",
+      "clue": "`___(code, 1, 2)` : les deux premiers caractères d'un texte.",
+      "alt": [
+        "Fonction qui extrait un morceau de texte à partir d'une position et d'une longueur."
+      ],
+      "fact": "En SQL, la première position vaut 1, pas 0 comme dans beaucoup de langages."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 9,
+      "col": 9,
+      "answer": "MAX",
+      "clue": "`SELECT client, ___(date) ... GROUP BY client` : la dernière commande de chacun.",
+      "alt": [
+        "Fonction qui renvoie la plus grande valeur, du résultat ou de chaque groupe."
+      ],
+      "fact": "Pour la ligne entière qui contient cette valeur, il faut une sous-requête ou une jointure."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "AVG",
+      "clue": "`SELECT classe, ___(note) ... GROUP BY classe` : une moyenne par classe.",
+      "alt": [
+        "Fonction qui calcule une moyenne ; les valeurs vides n'y comptent pas."
+      ],
+      "fact": "Une note `NULL` n'est pas un zéro : elle ne compte ni au total ni dans le nombre."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "UPPER",
+      "clue": "`___('ada')` renvoie `'ADA'` : passe un texte en majuscules.",
+      "alt": [
+        "Fonction qui met toutes les lettres en capitales ; `LOWER` fait l'inverse."
+      ],
+      "fact": "Comparer `___(nom) = 'DUPONT'` trouve Dupont quelle que soit la casse saisie."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 10,
+      "answer": "TYPE",
+      "clue": "`CAST(x AS INTEGER)` change celui d'une valeur : texte, entier, réel…",
+      "alt": [
+        "Ce que l'on donne après `AS` dans une conversion : `INTEGER`, `TEXT`, `REAL`."
+      ],
+      "fact": "Le mauvais choisi trie mal : en texte, '10' passe avant '9'."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 12,
+      "answer": "ROUND",
+      "clue": "`___(AVG(note), 1)` : une moyenne affichée avec une seule décimale.",
+      "alt": [
+        "Fonction qui arrondit, souvent posée autour d'une moyenne ou d'un calcul."
+      ],
+      "fact": "On arrondit à l'affichage, pas avant le calcul : sinon les erreurs s'additionnent."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 4,
+      "col": 2,
+      "answer": "MIN",
+      "clue": "Avec `GROUP BY rayon`, `___(prix)` donne le produit le moins cher de chaque rayon.",
+      "alt": [
+        "Fonction qui renvoie la plus petite valeur, du résultat ou de chaque groupe."
+      ],
+      "fact": "On ne peut pas l'écrire dans un `WHERE` : on filtre les groupes avec `HAVING`."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "LENGTH",
+      "clue": "`___('Ada')` renvoie 3 : le nombre de caractères d'un texte.",
+      "alt": [
+        "Fonction qui mesure la longueur d'une chaîne."
+      ],
+      "fact": "Sur `NULL`, elle renvoie `NULL`, pas 0."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 6,
+      "col": 0,
+      "answer": "CAST",
+      "clue": "`___('42' AS INTEGER)` : convertit une valeur dans un autre type.",
+      "alt": [
+        "Fonction de conversion explicite : texte vers nombre, nombre vers texte…"
+      ],
+      "fact": "Convertir `'3,5'` en nombre échoue ou donne 3 : SQL attend un point décimal."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
+      "col": 3,
+      "answer": "CASE",
+      "clue": "`___ WHEN note >= 10 THEN 'reçu' ELSE 'refusé' END` : un « si » dans une requête.",
+      "alt": [
+        "Expression conditionnelle de SQL, avec `WHEN`, `THEN`, `ELSE` et `END`."
+      ],
+      "fact": "Sans `ELSE`, une ligne qui ne correspond à aucun `WHEN` reçoit `NULL`."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "TRIM",
+      "clue": "`___('  Ada  ')` donne `'Ada'` : retire les espaces au début et à la fin.",
+      "alt": [
+        "Fonction qui nettoie un texte de ses espaces en trop, aux deux bouts."
+      ],
+      "fact": "Une saisie `'Lyon '` avec une espace finale n'est pas égale à `'Lyon'` sans elle."
+    }
+  ]
+}

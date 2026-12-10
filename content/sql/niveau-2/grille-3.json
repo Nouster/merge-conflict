@@ -1,0 +1,110 @@
+{
+  "theme": "sql",
+  "level": 2,
+  "title": "Toutes les jointures",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "JOINTURE",
+    "clue": "Opération qui assemble les lignes de deux tables grâce à une colonne commune.",
+    "fact": "`INNER`, `LEFT`, `RIGHT`, `FULL`, `CROSS` : elle existe en plusieurs saveurs."
+  },
+  "words": [
+    {
+      "answer": "RIGHT",
+      "clue": "`A ___ JOIN B` : garde toutes les lignes de B, même sans partenaire dans A.",
+      "alt": ["Jointure qui garde toute la table de droite, avec `NULL` à gauche si rien ne correspond."],
+      "fact": "On l'écrit rarement : inverser les tables et prendre `LEFT JOIN` revient au même."
+    },
+    {
+      "answer": "FULL",
+      "clue": "`___ OUTER JOIN` : garde les lignes des deux tables, appariées ou non.",
+      "alt": ["Jointure qui ne perd aucune ligne, ni à gauche ni à droite."],
+      "fact": "SQLite ne la propose que depuis la version 3.39 ; avant, on combinait deux `LEFT JOIN`."
+    },
+    {
+      "answer": "CROSS",
+      "clue": "`___ JOIN` : associe chaque ligne de A à chaque ligne de B, sans condition.",
+      "alt": ["Jointure sans `ON` : toutes les combinaisons possibles des deux tables."],
+      "fact": "Pratique pour générer toutes les tailles de toutes les couleurs d'un vêtement."
+    },
+    {
+      "answer": "PRODUIT",
+      "clue": "Toutes les combinaisons de deux tables : 10 lignes × 20 lignes = 200 lignes.",
+      "alt": ["Le ___ cartésien : ce qu'on obtient en oubliant la condition d'une jointure."],
+      "fact": "Oublier le `ON` d'une jointure le fabrique par accident : le résultat explose."
+    },
+    {
+      "answer": "AUTOJOINTURE",
+      "clue": "Joindre une table à elle-même : `employe e JOIN employe chef ON e.chef_id = chef.id`.",
+      "alt": ["Jointure d'une table avec elle-même, grâce à deux alias différents."],
+      "fact": "Elle sert pour les hiérarchies : employé et chef, catégorie et sous-catégorie."
+    },
+    {
+      "answer": "USING",
+      "clue": "`JOIN commande ___ (client_id)` : joint sur la colonne qui porte le même nom.",
+      "alt": ["Raccourci de `ON` quand la colonne de jointure a le même nom des deux côtés."],
+      "fact": "La colonne commune n'apparaît qu'une fois dans le résultat de `SELECT *`."
+    },
+    {
+      "answer": "NATURAL",
+      "clue": "`___ JOIN` : joint sur toutes les colonnes qui portent le même nom.",
+      "alt": ["Jointure qui devine seule ses colonnes communes, sans `ON` ni `USING`."],
+      "fact": "Dangereuse : une colonne `nom` ajoutée des deux côtés change la jointure en silence."
+    },
+    {
+      "answer": "LIAISON",
+      "clue": "Table `eleve_cours (eleve_id, cours_id)` : elle relie deux tables plusieurs à plusieurs.",
+      "alt": ["Table de ___ : deux clés étrangères, une par table reliée."],
+      "fact": "Sa clé primaire est souvent le couple des deux clés étrangères."
+    },
+    {
+      "answer": "ORPHELIN",
+      "clue": "Ligne dont la clé étrangère pointe vers une ligne qui n'existe plus.",
+      "alt": ["Une commande dont le client a été supprimé en est un."],
+      "fact": "`LEFT JOIN ... WHERE parent.id IS NULL` les retrouve."
+    },
+    {
+      "answer": "OUTER",
+      "clue": "`LEFT ___ JOIN` : la forme longue d'une jointure qui garde les lignes sans partenaire.",
+      "alt": ["Mot facultatif de `LEFT JOIN`, qui dit qu'on garde aussi les lignes non appariées."],
+      "fact": "On peut l'omettre : `LEFT JOIN` et sa forme longue sont identiques."
+    },
+    {
+      "answer": "INNER",
+      "clue": "`___ JOIN` : ne garde que les lignes qui ont un partenaire des deux côtés.",
+      "alt": ["Jointure par défaut : un simple `JOIN` sans précision est de ce type."],
+      "fact": "Un client sans commande disparaît du résultat : c'est voulu, ou c'est un bug."
+    },
+    {
+      "answer": "LEFT",
+      "clue": "`client ___ JOIN commande` : tous les clients, même ceux sans commande.",
+      "alt": ["Jointure qui garde toute la table de gauche, et met `NULL` là où rien ne correspond."],
+      "fact": "Un filtre `WHERE` sur la table de droite peut l'annuler : mettre la condition dans `ON`."
+    },
+    {
+      "answer": "ETRANGERE",
+      "clue": "`commande.client_id` en est une : elle pointe vers la clé d'une autre table.",
+      "alt": ["Clé ___ : la colonne qui sert de pont dans une jointure."],
+      "fact": "SQLite ne la vérifie qu'après `PRAGMA foreign_keys = ON`."
+    },
+    {
+      "answer": "PRIMAIRE",
+      "clue": "`client.id`, la clé ___ : la cible de toutes les jointures vers les clients.",
+      "alt": ["Clé qui identifie chaque ligne ; les clés étrangères pointent vers elle."],
+      "fact": "Elle est unique et jamais `NULL` : une jointure sur elle trouve au plus une ligne."
+    },
+    {
+      "answer": "NULL",
+      "clue": "Après un `LEFT JOIN`, les colonnes de droite valent ceci quand rien ne correspond.",
+      "alt": ["Marque d'absence que la jointure met à la place des colonnes sans partenaire."],
+      "fact": "On le teste avec `IS`, jamais avec `=` : `x = ___` n'est jamais vrai."
+    },
+    {
+      "answer": "INDEX",
+      "clue": "À poser sur une clé étrangère pour qu'une jointure ne lise pas toute la table.",
+      "alt": ["Structure qui accélère la recherche des lignes partenaires d'une jointure."],
+      "fact": "La clé primaire en a un automatiquement ; la clé étrangère, souvent pas."
+    }
+  ]
+}
