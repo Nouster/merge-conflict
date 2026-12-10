@@ -23,6 +23,8 @@ export interface GameSave {
   tokens: number;
   topRun: number;
   tokenEarned: boolean;
+  /** #277 Le jeton de combo de la grille est déjà tombé. */
+  comboToken?: boolean;
   mysteryFound: boolean;
   mysteryBonus: number;
   mysteryEarly: boolean;
@@ -79,6 +81,7 @@ export function parseSave(raw: unknown, cellKeys: readonly string[], wordCount: 
       tokens: s.tokens as number,
       topRun: s.topRun as number,
       tokenEarned: s.tokenEarned as boolean,
+      comboToken: s.comboToken === true,
       mysteryFound: s.mysteryFound as boolean,
       mysteryBonus: s.mysteryBonus as number,
       mysteryEarly: s.mysteryEarly as boolean,
