@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { arcPath, gridUnlocked, isMulti, levelEvent, levelInfo, levelUnlocked, lockText, pillText, ringLabel, summaryText, visibleGrids } from "../../src/levelcore.ts";
+import { arcPath, gridUnlocked, isMulti, levelEvent, levelInfo, levelUnlocked, lockText, headOn, pillText, ringLabel, summaryText, visibleGrids } from "../../src/levelcore.ts";
 
 // #262 Plusieurs grilles par niveau : déblocage, anneau, lignes visibles, événements
 const ids = (l, n) => Array.from({ length: n }, (_, i) => (i ? `poo-${l}-${i + 1}` : `poo-${l}`));
@@ -65,4 +65,11 @@ test("anneau : un arc par grille, chemins SVG sur un cercle de rayon 9", () => {
   assert.equal(new Set(arcs).size, 5);
   for (const a of arcs) assert.match(a, /^M[\d. ]+ A9 9 0 [01] 1 [\d. ]+$/);
   assert.match(arcPath(0, 1), /A9 9 0 1 1/);
+});
+
+test("#267 HEAD : sur la grille à jouer quand le niveau est déplié, sur le niveau sinon", () => {
+  assert.equal(headOn(info(1, 5, "poo-1"), true), "grid");
+  assert.equal(headOn(info(1, 5, "poo-1"), false), "level"); // replié
+  assert.equal(headOn(info(1, 5, ...ids(1, 5)), true), "level"); // tout fini
+  assert.equal(headOn(info(1, 1), false), "level"); // une seule grille : la ligne du niveau
 });

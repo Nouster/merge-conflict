@@ -18,7 +18,8 @@ test("un commit (lien) par grille jouable, tout à jouer pour un nouveau joueur"
   const first = page.locator(".gitgraph a.level.next");
   await expect(first).toHaveCount(1);
   await expect(first).toContainText(/(niveau|grille) 1 · /);
-  await expect(first).toContainText("Commencer ici");
+  await expect(first).toContainText("HEAD · Jouer");
+  await expect(page.locator(".gg-headrow")).toHaveCount(1); // un seul marqueur HEAD
   await expect(first).toHaveAttribute("href", "#/poo/1");
   await expect(page.locator(".gg-lines")).toHaveAttribute("aria-hidden", "true");
 });
@@ -41,7 +42,7 @@ test("niveaux finis, merge de la branche et prochain niveau à jouer", async ({ 
   await expect(merge).toContainText("✓ merged");
   const next = page.locator(".gitgraph a.level.next");
   await expect(next).toHaveAttribute("href", "#/git/2");
-  await expect(next).toContainText("À jouer");
+  await expect(next).toContainText("HEAD · Jouer");
   await next.click();
   await expect(page).toHaveURL(/#\/git\/2$/);
   await expect(page.locator(".grid")).toBeVisible();
@@ -85,13 +86,15 @@ test("ordinateur : bouton du panneau et clavier (Entrée pour choisir, Entrée p
   await expect(page).toHaveURL(/#\/tests\/1$/);
 });
 
-test("HEAD marque le dernier niveau lancé", async ({ page }) => {
+test("#267 HEAD marque ce qu'il reste à jouer, un seul marqueur, y compris quand tout est fini", async ({ page }) => {
   await seed(page, {});
-  await page.goto("./#/patterns/2");
-  await expect(page.locator(".grid")).toBeVisible();
   await page.goto("./#/");
-  await expect(page.locator(".gg-head")).toHaveCount(1);
-  await expect(page.locator('.gitgraph a.level[href="#/patterns/2"] .gg-head')).toHaveText("HEAD");
+  await expect(page.locator(".gg-headrow")).toHaveCount(1);
+  await expect(page.locator(".gg-headrow .gg-headbtn")).toHaveText("HEAD · Jouer ▸");
+  await expect(page.locator(".gg-headrow")).toHaveAttribute("aria-label", /^HEAD · Jouer grille 1 du niveau 1$/);
+  await expect(page.locator(".gg-pill.gg-head, .gg-go")).toHaveCount(0); // l'ancienne pastille HEAD et les pastilles dorées ont disparu
+  const bg = await page.locator(".gg-headrow").evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(bg).toBe("rgba(230, 237, 243, 0.08)");
 });
 
 // #147 Le git graph se dessine à l'ouverture, une fois par visite

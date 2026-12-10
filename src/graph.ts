@@ -8,7 +8,7 @@ import type { Progress } from "./storage";
 import { reducedMotion } from "./fx";
 import { checkRow } from "./checks";
 import type { GraphIncident } from "./hotfix";
-import { arcPath, levelEvent, levelInfo, levelUnlocked, lockText, pillText, ringLabel, summaryText, visibleGrids, isMulti, type LevelInfo } from "./levelcore";
+import { arcPath, headOn, levelEvent, levelInfo, levelUnlocked, lockText, pillText, ringLabel, summaryText, visibleGrids, isMulti, type LevelInfo } from "./levelcore";
 
 const HF_RED = "#f85149";
 const HF_GREY = "#6e7681";
@@ -65,7 +65,6 @@ export function nextLevel(progress: Progress): { theme: string; level: number; g
 export function gitGraph(
   progress: Progress,
   opts: {
-    head?: string | null;
     onLevel?: (theme: string, level: number, el: HTMLElement, e: MouseEvent, grid: number) => void;
     /** #147 : le graph se dessine (main, puis chaque branche, commit après commit). */
     draw?: boolean;
@@ -85,14 +84,21 @@ export function gitGraph(
     onToggle?: (key: string, what: "open" | "all") => void;
   } = {},
 ): HTMLElement {
-  const { head, onLevel, draw } = opts;
+  const { onLevel, draw } = opts;
   const just = opts.progressSince?.just ?? [];
   const before = just.length ? opts.progressSince!.before : null;
   const merged: string[] = []; // branches que ces niveaux viennent de terminer
   const rows: HTMLElement[] = [];
   const lines: HTMLElement[] = [];
   const next = nextLevel(progress);
-  const fresh = Object.keys(progress).length === 0;
+  // #267 HEAD : ce qu'il reste à jouer ; quand tout est fini, le dernier niveau de la dernière branche
+  const lastTheme = THEMES.filter((x) => x.available && levelsOf(x.id, () => false).length).at(-1);
+  const lastLevel = lastTheme ? levelsOf(lastTheme.id, () => false).at(-1)!.level : 0;
+  const headAt = next ?? (lastTheme ? { theme: lastTheme.id, level: lastLevel, grid: 0 } : null);
+  const headKey = (n: { theme: string; level: number; grid: number } | null) => (n ? `${n.theme}:${n.level}:${n.grid}` : "");
+  const headMoved = Boolean(before) && headKey(nextLevel(before!)) !== headKey(next);
+  /** La pastille de HEAD : un seul marqueur, bouton blanc en fin de ligne (sous le titre sur téléphone). */
+  const headBtn = (label: string) => h("span", { class: "gg-headbtn", "aria-hidden": "true" }, label);
   const c = (k: number) => `calc(var(--row) * ${k} + var(--row) / 2)`;
   const x = (lane: number) => `calc(var(--main) + var(--lane) * ${lane})`;
   const keyOf = (theme: string, level: number) => `${theme}:${level}`;
@@ -157,6 +163,7 @@ export function gitGraph(
       const own = info.done > 0;
       seg(`left: calc(${x(lane)} - 1px); top: ${c(prev)}; height: calc(var(--row) * ${k - prev}); border-left: 2px ${own ? "solid" : "dashed"} ${own ? color : color + "88"}`, k - 0.5, own ? (ev ? "gg-jseg" : "") : "gg-dash");
       const isNextLevel = next?.theme === t.id && next.level === lv.level;
+      const isHeadLevel = headAt?.theme === t.id && headAt.level === lv.level;
       if (!unlockedLevel) {
         // #262 niveau verrouillé : il manque des grilles dans le précédent
         row(
@@ -174,17 +181,16 @@ export function gitGraph(
         const isJust = Boolean(p) && just.includes(g.id);
         const a = h(
           "a",
-          { class: `level gg-row${p ? " done" : ""}${isNextLevel ? " next" : ""}`, href: `#/${t.id}/${lv.level}`, "data-theme": t.id, "data-level": String(lv.level), style: `--c: ${color}` },
+          { class: `level gg-row${p ? " done" : ""}${isNextLevel ? " next" : ""}${isHeadLevel ? ` gg-headrow${headMoved ? " gg-head-moved" : ""}` : ""}`, href: `#/${t.id}/${lv.level}`, "data-theme": t.id, "data-level": String(lv.level), style: `--c: ${color}`, ...(isHeadLevel ? { "aria-label": `HEAD · ${next ? "Jouer" : "Rejouer"} niveau ${lv.level}` } : {}) },
           node(lane, p ? "done" : "todo", color),
           h(
             "span",
             { class: "gg-txt" },
             h("span", { class: "gg-hash" }, p ? hashOf(g.id) : "·······"),
-            head === g.id ? h("span", { class: "gg-pill gg-head", title: "Dernier niveau joué" }, "HEAD") : null,
             h("span", { class: "gg-msg" }, h("span", { class: "gg-prefix" }, `feat(${t.id}): `), `niveau ${g.level} · ${g.title}`),
             p ? checkRow(p.stars) : null,
-            isNextLevel ? null : h("span", { class: "gg-rec" }, p ? `record ${p.best}` : "à jouer"),
-            isNextLevel ? h("span", { class: "gg-go" }, fresh ? "Commencer ici" : "À jouer") : null,
+            isHeadLevel ? null : h("span", { class: "gg-rec" }, p ? `record ${p.best}` : "à jouer"),
+            isHeadLevel ? headBtn(next ? "HEAD · Jouer ▸" : "HEAD · Rejouer ▸") : null,
           ),
         );
         if (onLevel) a.addEventListener("click", (e) => onLevel(t.id, g.level, a, e, 1));
@@ -208,9 +214,10 @@ export function gitGraph(
         centre.setAttribute("class", `c${info.full ? " on" : ""}`);
         ring.append(centre);
         const nd = h("span", { class: "gg-node gg-n-ring", style: `left: ${x(lane)}; --c: ${color}` }, ring);
+        const onLevelRow = isHeadLevel && (!next || headOn(info, open) === "level");
         const btn = h(
           "button",
-          { class: `gg-row gg-lvl${open ? " open" : ""}${isNextLevel ? " next" : ""}`, type: "button", "aria-expanded": String(open), "data-theme": t.id, "data-level": String(lv.level), "aria-label": `Niveau ${lv.level} : ${ringLabel(info)}`, style: `--c: ${color}` },
+          { class: `gg-row gg-lvl${open ? " open" : ""}${isNextLevel ? " next" : ""}${onLevelRow ? ` gg-headrow${headMoved ? " gg-head-moved" : ""}` : ""}`, type: "button", "aria-expanded": String(open), "data-theme": t.id, "data-level": String(lv.level), "aria-label": `${onLevelRow ? "HEAD · " : ""}Niveau ${lv.level} : ${ringLabel(info)}`, style: `--c: ${color}` },
           nd,
           h(
             "span",
@@ -219,6 +226,7 @@ export function gitGraph(
             h("span", { class: "gg-msg" }, h("span", { class: "gg-prefix" }, `feat(${t.id}): `), `niveau ${lv.level}`),
             info.full ? h("span", { class: "gg-pill mrg" }, `✓ merged ${info.done}/${info.total}`) : h("span", { class: `gg-pill${own ? " gold" : ""}` }, pillText(info)),
             h("span", { class: "gg-caret", "aria-hidden": "true" }, open ? "▾" : "▸"),
+            onLevelRow ? headBtn(next ? "HEAD · Ouvrir ▸" : "HEAD") : null,
           ),
         );
         btn.addEventListener("click", () => opts.onToggle?.(key, "open"));
@@ -262,21 +270,21 @@ export function gitGraph(
             const p = progress[g.id];
             const isJust = Boolean(p) && just.includes(g.id);
             const isNextGrid = isNextLevel && info.next === idx;
+            const isHeadGrid = Boolean(next) && isHeadLevel && headOn(info, open) === "grid" && info.next === idx;
             const nd2 = node(lane + 1, p ? "done" : "todo", color);
             nd2.classList.add("gg-sub");
             const a = h(
               "a",
-              { class: `level gg-row sgrid${p ? " done" : ""}${isNextGrid ? " next" : ""}`, href: kg > 1 ? `#/${t.id}/${lv.level}/${kg}` : `#/${t.id}/${lv.level}`, "data-theme": t.id, "data-level": String(lv.level), "data-grid": String(kg), style: `--c: ${color}` },
+              { class: `level gg-row sgrid${p ? " done" : ""}${isNextGrid ? " next" : ""}${isHeadGrid ? ` gg-headrow${headMoved ? " gg-head-moved" : ""}` : ""}`, href: kg > 1 ? `#/${t.id}/${lv.level}/${kg}` : `#/${t.id}/${lv.level}`, "data-theme": t.id, "data-level": String(lv.level), "data-grid": String(kg), style: `--c: ${color}`, ...(isHeadGrid ? { "aria-label": `HEAD · Jouer grille ${kg} du niveau ${lv.level}` } : {}) },
               nd2,
               h(
                 "span",
                 { class: "gg-txt" },
                 h("span", { class: "gg-hash" }, p ? hashOf(g.id) : "·······"),
-                head === g.id ? h("span", { class: "gg-pill gg-head", title: "Dernière grille jouée" }, "HEAD") : null,
                 h("span", { class: "gg-msg" }, `grille ${kg} · ${g.title}`),
                 p ? checkRow(p.stars) : null,
-                isNextGrid ? null : h("span", { class: "gg-rec" }, p ? `record ${p.best}` : "à jouer"),
-                isNextGrid ? h("span", { class: "gg-go" }, fresh ? "Commencer ici" : "Jouer la suivante") : null,
+                isHeadGrid ? null : h("span", { class: "gg-rec" }, p ? `record ${p.best}` : "à jouer"),
+                isHeadGrid ? headBtn("HEAD · Jouer ▸") : null,
               ),
             );
             if (onLevel) a.addEventListener("click", (e) => onLevel(t.id, g.level, a, e, kg));

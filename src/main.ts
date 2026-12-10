@@ -14,7 +14,7 @@ import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
 import { ensureGradeSeen, nextGradeBlock } from "./grades";
-import { discoverTrack, getHead, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
+import { discoverTrack, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
 import { muteButton } from "./mute";
@@ -201,7 +201,6 @@ function home() {
   let since = takeHomeChanges(progress);
   const build = (): HTMLElement =>
     gitGraph(progress, {
-      head: getHead(),
       initDone: loadOnboarding().init === "done",
       incidents: graphIncidents(hfState),
       onIncident: (n, el) => {
