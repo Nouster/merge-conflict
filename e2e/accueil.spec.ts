@@ -57,15 +57,15 @@ test("ordinateur : le prochain niveau est sélectionné, un clic montre le déta
   await expect(detail.locator("h3")).toHaveText(/^Niveau 1 · (grille 1 · )?Les fondations$/);
   await expect(detail.getByRole("link", { name: /Jouer/ })).toHaveAttribute("href", "#/poo/1");
 
-  const sql2 = page.locator('.gitgraph a.level[href="#/sql/2"]');
-  await sql2.click();
+  const devops2 = page.locator('.gitgraph a.level[href="#/devops/2"]');
+  await devops2.click();
   await expect(page).toHaveURL(/#\/$/);                      // pas de navigation au premier clic
-  await expect(sql2).toHaveClass(/sel/);
-  await expect(sql2).toHaveAttribute("aria-current", "true");
-  await expect(detail.locator("h3")).toHaveText("Niveau 2 · Relier les tables");
-  await expect(detail).toContainText("feature/sql");
-  await sql2.click();                                          // second clic : on joue
-  await expect(page).toHaveURL(/#\/sql\/2$/);
+  await expect(devops2).toHaveClass(/sel/);
+  await expect(devops2).toHaveAttribute("aria-current", "true");
+  await expect(detail.locator("h3")).toHaveText("Niveau 2 · Conteneurs et livrables");
+  await expect(detail).toContainText("feature/devops");
+  await devops2.click();                                          // second clic : on joue
+  await expect(page).toHaveURL(/#\/devops\/2$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
 

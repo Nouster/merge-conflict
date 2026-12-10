@@ -1,0 +1,110 @@
+{
+  "theme": "sql",
+  "level": 2,
+  "title": "Concevoir le modèle",
+  "seed": 9,
+  "dense": true,
+  "mystery": {
+    "answer": "MODELISATION",
+    "clue": "Étape qui transforme le métier en entités, liens puis tables, avant d'écrire le SQL.",
+    "fact": "Une bonne s'appuie sur des exemples réels : une commande, un client, une facture."
+  },
+  "words": [
+    {
+      "answer": "ENTITE",
+      "clue": "Client, Produit, Commande : chaque « chose » du métier que l'on veut décrire.",
+      "alt": ["Objet du réel que le modèle représente et qui deviendra une table."],
+      "fact": "Dans un schéma conceptuel, elle se dessine comme un rectangle avec ses propriétés."
+    },
+    {
+      "answer": "TUPLE",
+      "clue": "Nom savant d'une ligne de table dans la théorie relationnelle.",
+      "alt": ["Suite ordonnée de valeurs, une par colonne : `(1, 'Ada', 'Lyon')`."],
+      "fact": "En théorie, une relation n'a pas deux exemplaires identiques de cette suite."
+    },
+    {
+      "answer": "DOMAINE",
+      "clue": "Ensemble des valeurs permises pour une colonne : les entiers de 0 à 20 pour une note.",
+      "alt": ["En modélisation, ce que peut contenir un attribut : type et règles réunis."],
+      "fact": "En SQL, un `CHECK` et un type le traduisent dans la table."
+    },
+    {
+      "answer": "CARDINALITE",
+      "clue": "« Un client passe 0 ou plusieurs commandes » : on note 0,n de ce côté.",
+      "alt": ["Nombre minimum et maximum de liens entre deux entités : 1,1 ou 0,n."],
+      "fact": "Elle décide du schéma : un-à-plusieurs donne une clé étrangère, plusieurs-à-plusieurs une table."
+    },
+    {
+      "answer": "MERISE",
+      "clue": "Méthode française de conception, avec MCD, MLD et MPD.",
+      "alt": ["Méthode de modélisation née en France dans les années 1970, encore enseignée."],
+      "fact": "Ailleurs, on parle plutôt de diagramme entité-association ou de diagramme UML."
+    },
+    {
+      "answer": "RELATION",
+      "clue": "Dans la théorie de Codd, le nom mathématique d'une table.",
+      "alt": ["Ensemble de lignes de même forme : le modèle de Codd tient son nom d'elle."],
+      "fact": "Elle ne veut pas dire « lien entre tables » : ce sens-là est un abus courant."
+    },
+    {
+      "answer": "DIAGRAMME",
+      "clue": "Dessin du modèle : des boîtes pour les entités, des traits pour les liens.",
+      "alt": ["Schéma visuel qui montre tables et relations avant d'écrire le SQL."],
+      "fact": "On le fait au tableau avant de coder : une erreur y coûte un coup de gomme."
+    },
+    {
+      "answer": "PROPRIETE",
+      "clue": "Le nom, l'e-mail d'un client : une information qui décrit une entité.",
+      "alt": ["Caractéristique d'une entité dans un MCD ; elle deviendra une colonne."],
+      "fact": "Si elle a plusieurs valeurs (plusieurs téléphones), elle devient souvent une table à part."
+    },
+    {
+      "answer": "MCD",
+      "clue": "Modèle conceptuel de données : entités et associations, sans parler de SQL.",
+      "alt": ["Premier modèle de Merise, dessiné avant de penser aux tables."],
+      "fact": "Il se traduit ensuite en MLD (tables, clés), puis en vrai SQL."
+    },
+    {
+      "answer": "DEPENDANCE",
+      "clue": "Le code postal détermine la ville : une ___ fonctionnelle.",
+      "alt": ["Lien entre colonnes : connaître A suffit pour connaître B."],
+      "fact": "C'est l'outil de base de la normalisation : chaque colonne doit dépendre de la clé."
+    },
+    {
+      "answer": "SCHEMA",
+      "clue": "Plan de la base : la liste des tables, de leurs colonnes et de leurs liens.",
+      "alt": ["Description de la structure sans les données : tables, colonnes, types et liens."],
+      "fact": "Il naît d'une modélisation : on le change plus difficilement que les données."
+    },
+    {
+      "answer": "UNIQUE",
+      "clue": "Contrainte qui traduit « un e-mail par client » dans la table.",
+      "alt": ["Contrainte qui interdit deux fois la même valeur dans une colonne, sans en faire la clé."],
+      "fact": "Contrairement à la clé primaire, elle accepte plusieurs `NULL`."
+    },
+    {
+      "answer": "PRIMAIRE",
+      "clue": "L'identifiant d'une entité devient la clé ___ de sa table.",
+      "alt": ["Clé qui désigne une ligne et une seule, choisie pour chaque table."],
+      "fact": "Une table sans elle laisse passer des doublons parfaits, impossibles à distinguer."
+    },
+    {
+      "answer": "ETRANGERE",
+      "clue": "Une association un-à-plusieurs devient une clé ___ côté plusieurs.",
+      "alt": ["Clé qui traduit un lien du modèle : elle pointe vers la clé d'une autre table."],
+      "fact": "Elle va toujours du côté « plusieurs » : la commande pointe vers le client, pas l'inverse."
+    },
+    {
+      "answer": "VARCHAR",
+      "clue": "`nom ___(80)` : un texte limité, traduction d'un domaine dans la table.",
+      "alt": ["Type de texte avec une longueur maximale, souvent choisi pendant la modélisation."],
+      "fact": "La limite se choisit pour le métier, pas au hasard : un code postal français tient en 5."
+    },
+    {
+      "answer": "LIAISON",
+      "clue": "Le plusieurs-à-plusieurs entre élèves et cours devient une table de ___.",
+      "alt": ["Table qui relie deux entités quand chacune peut avoir plusieurs partenaires."],
+      "fact": "Elle peut porter ses propres colonnes : la note d'un élève dans un cours."
+    }
+  ]
+}
