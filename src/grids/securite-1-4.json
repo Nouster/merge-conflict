@@ -1,0 +1,223 @@
+{
+  "id": "securite-1-4",
+  "theme": "securite",
+  "level": 1,
+  "grid": 4,
+  "title": "Logiciels malveillants",
+  "dense": true,
+  "width": 12,
+  "height": 14,
+  "mystery": {
+    "answer": "MISEAJOUR",
+    "clue": "Installer la nouvelle version qui corrige les failles connues.",
+    "fact": "La plupart des attaques réussies visent des failles déjà corrigées, mais pas encore installées.",
+    "cells": [
+      [
+        5,
+        5
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        13,
+        9
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        0,
+        5
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 0,
+      "col": 7,
+      "answer": "SUDO",
+      "clue": "Commande Linux qui installe les mises à jour avec les droits d'administration.",
+      "alt": [
+        "`___ apt upgrade` : installer en tant qu'administrateur."
+      ],
+      "fact": "Elle demande ton propre secret, pas celui de root."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "OWASP",
+      "clue": "Fondation qui recommande de ne pas garder de composants vulnérables ou périmés.",
+      "alt": [
+        "Son Top 10 liste les risques les plus courants des applis web."
+      ],
+      "fact": "« Composants vulnérables et obsolètes » figure dans son Top 10."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "ZERODAY",
+      "clue": "Faille connue des attaquants avant que l'éditeur ait publié un correctif.",
+      "alt": [
+        "« Jour zéro » : les défenseurs ont eu zéro jour pour se préparer."
+      ],
+      "fact": "Elles se revendent très cher, parfois plus d'un million d'euros pour un téléphone."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "PAREFEU",
+      "clue": "Filtre qui laisse passer ou bloque le trafic réseau selon des règles.",
+      "alt": [
+        "Firewall en anglais : il décide quels ports et quelles machines peuvent parler."
+      ],
+      "fact": "Le nom vient du bâtiment : un mur qui empêche l'incendie de passer d'une pièce à l'autre."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 9,
+      "col": 9,
+      "answer": "VER",
+      "clue": "Programme qui se copie tout seul de machine en machine, sans aide humaine.",
+      "alt": [
+        "WannaCry en était un : il se propageait seul par une faille réseau."
+      ],
+      "fact": "Le premier célèbre, Morris, a touché environ un dixième d'Internet en 1988."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 11,
+      "col": 4,
+      "answer": "MALWARE",
+      "clue": "Tout logiciel conçu pour nuire : virus, espion, rançon…",
+      "alt": [
+        "Logiciel malveillant, en un mot anglais."
+      ],
+      "fact": "Le mot réunit malicious et software."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "TROJAN",
+      "clue": "Cheval de Troie : un programme qui cache une fonction malveillante derrière une utile.",
+      "alt": [
+        "Le faux jeu gratuit qui ouvre en douce un accès à distance."
+      ],
+      "fact": "Le nom vient de la ruse grecque : un cadeau qui cache des soldats."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "MOTDEPASSE",
+      "clue": "Ce qu'un enregistreur de frappe cherche à capturer.",
+      "alt": [
+        "Ce qu'on tape pour se connecter, à ne jamais réutiliser."
+      ],
+      "fact": "Après une infection, on change tous ceux tapés sur la machine."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "RANSOMWARE",
+      "clue": "Il chiffre les fichiers puis exige une rançon pour les rendre.",
+      "alt": [
+        "Rançongiciel : hôpitaux et mairies en sont des cibles fréquentes."
+      ],
+      "fact": "Une sauvegarde hors ligne et testée reste la meilleure parade."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "answer": "SPYWARE",
+      "clue": "Logiciel espion : il observe et envoie en douce ce que tu fais.",
+      "alt": [
+        "Pegasus en est un, installé sur des téléphones sans même un clic."
+      ],
+      "fact": "Certains enregistrent les touches tapées pour voler des identifiants."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 11,
+      "answer": "CHIFFRER",
+      "clue": "Ce que fait le rançongiciel aux fichiers, pour les rendre illisibles.",
+      "alt": [
+        "Rendre un contenu illisible sans la bonne clé."
+      ],
+      "fact": "La même technique protège ou prend en otage : tout dépend de qui a la clé."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "ANTIVIRUS",
+      "clue": "Logiciel qui repère et bloque les programmes malveillants connus.",
+      "alt": [
+        "Windows Defender en est un, installé par défaut."
+      ],
+      "fact": "Les modernes observent aussi les comportements, pas seulement des signatures."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 7,
+      "col": 0,
+      "answer": "EXPLOIT",
+      "clue": "Programme ou méthode qui tire parti d'une faille pour en prendre le contrôle.",
+      "alt": [
+        "La faille est la porte mal fermée ; lui, c'est le pied-de-biche."
+      ],
+      "fact": "Des outils comme Metasploit en rassemblent des milliers pour les tests d'intrusion."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 11,
+      "col": 4,
+      "answer": "MFA",
+      "clue": "Un espion qui vole les identifiants bute encore sur elle.",
+      "alt": [
+        "Un second facteur, en plus du secret."
+      ],
+      "fact": "Les codes d'une appli valent mieux que ceux reçus par SMS."
+    }
+  ]
+}

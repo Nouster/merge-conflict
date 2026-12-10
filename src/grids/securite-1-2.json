@@ -1,0 +1,235 @@
+{
+  "id": "securite-1-2",
+  "theme": "securite",
+  "level": 1,
+  "grid": 2,
+  "title": "Protéger ses comptes",
+  "dense": true,
+  "width": 12,
+  "height": 15,
+  "mystery": {
+    "answer": "GESTIONNAIRE",
+    "clue": "Logiciel qui crée, retient et remplit un secret différent pour chaque site.",
+    "fact": "Bitwarden, KeePassXC ou celui du navigateur : un seul secret à retenir, celui qui ouvre tout.",
+    "cells": [
+      [
+        12,
+        9
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        14,
+        8
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        9,
+        8
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 6,
+      "answer": "OUBLI",
+      "clue": "Le trou de mémoire qui mène au lien de récupération : une porte à bien protéger.",
+      "alt": [
+        "Une procédure de récupération faible annule un secret fort."
+      ],
+      "fact": "Le lien envoyé doit expirer vite et ne servir qu'une fois."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "PHRASE",
+      "clue": "« cheval-agrafe-batterie-correct » : plusieurs mots au hasard, faciles à retenir.",
+      "alt": [
+        "Une ___ de passe : quatre ou cinq mots tirés au sort valent mieux qu'un mot tordu."
+      ],
+      "fact": "Quatre mots tirés dans un lexique de 7 776 donnent déjà plus de 50 bits de hasard."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 8,
+      "answer": "SSO",
+      "clue": "Une seule connexion pour toutes les applis de l'entreprise : moins de secrets à retenir.",
+      "alt": [
+        "« Se connecter avec le compte de l'école » : l'authentification unique."
+      ],
+      "fact": "Quand on quitte l'entreprise, couper ce compte ferme toutes les portes d'un coup."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "SEL",
+      "clue": "Valeur aléatoire ajoutée avant de hacher, différente pour chaque compte.",
+      "alt": [
+        "Grâce à lui, deux personnes au même secret n'ont pas la même empreinte."
+      ],
+      "fact": "Il rend inutiles les tables précalculées d'empreintes."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "MFA",
+      "clue": "Un code reçu sur le téléphone en plus du secret : c'est elle.",
+      "alt": [
+        "Même si le secret fuit, l'attaquant n'a pas ton téléphone."
+      ],
+      "fact": "Microsoft estime qu'elle bloque plus de 99 % des piratages de comptes automatisés."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 12,
+      "col": 4,
+      "answer": "HACHAGE",
+      "clue": "Le site garde son résultat, jamais le secret en clair.",
+      "alt": [
+        "Une empreinte à sens unique : on ne remonte pas au secret."
+      ],
+      "fact": "À la connexion, le site recalcule l'empreinte et compare les deux."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 14,
+      "col": 2,
+      "answer": "REUTILISER",
+      "clue": "Prendre le même secret pour plusieurs sites : une fuite ouvre tous les comptes.",
+      "alt": [
+        "La faute la plus courante : le secret du forum sert aussi pour la banque."
+      ],
+      "fact": "Les sites de vérification de fuites montrent que la plupart des gens ont déjà été exposés."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "ENTROPIE",
+      "clue": "Mesure en bits de l'imprévisibilité d'un secret.",
+      "alt": [
+        "40 bits de ___ : environ mille milliards de combinaisons à essayer."
+      ],
+      "fact": "Un secret choisi par un humain en a bien moins qu'il ne croit : on suit des habitudes."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "COFFRE",
+      "clue": "Fichier chiffré qui garde tous tes secrets, ouvert par un seul secret maître.",
+      "alt": [
+        "Le ___-fort numérique d'un gestionnaire : tout y est chiffré sur ton appareil."
+      ],
+      "fact": "Perdre le secret maître, c'est souvent perdre le contenu : personne ne peut l'ouvrir."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "MOTDEPASSE",
+      "clue": "Ce qu'on sait, par opposition à ce qu'on a ou ce qu'on est.",
+      "alt": [
+        "« 123456 » reste en tête des plus utilisés, chaque année."
+      ],
+      "fact": "Le premier facteur d'authentification, et le plus souvent volé."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 10,
+      "answer": "DICTIONNAIRE",
+      "clue": "Attaque qui essaie d'abord les mots et secrets les plus courants.",
+      "alt": [
+        "Soleil2024! y tombe vite : l'attaquant essaie les mots connus et leurs variantes."
+      ],
+      "fact": "Les listes utilisées viennent des fuites passées : des milliards de vrais secrets."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "PASSKEY",
+      "clue": "Connexion sans secret : une clé gardée sur l'appareil, débloquée par empreinte.",
+      "alt": [
+        "Clé d'accès FIDO2 liée au site : un faux site ne peut pas la récupérer."
+      ],
+      "fact": "Apple, Google et Microsoft la proposent depuis 2022 ; le secret ne quitte jamais l'appareil."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 0,
+      "answer": "STUFFING",
+      "clue": "Credential ___ : essayer en masse sur un site les identifiants volés ailleurs.",
+      "alt": [
+        "Attaque qui rejoue des couples e-mail et secret issus d'une fuite."
+      ],
+      "fact": "Elle marche à cause d'une seule habitude : le même secret partout."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 7,
+      "col": 2,
+      "answer": "LONGUEUR",
+      "clue": "Le critère qui compte le plus : chaque caractère en plus multiplie les essais.",
+      "alt": [
+        "L'ANSSI conseille au moins 12 caractères : c'est sur elle qu'on gagne le plus."
+      ],
+      "fact": "Passer de 8 à 12 caractères multiplie par des millions le nombre de combinaisons."
+    }
+  ]
+}

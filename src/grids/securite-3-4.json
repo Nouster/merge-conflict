@@ -1,0 +1,259 @@
+{
+  "id": "securite-3-4",
+  "theme": "securite",
+  "level": 3,
+  "grid": 4,
+  "title": "Modéliser les menaces",
+  "dense": true,
+  "width": 12,
+  "height": 17,
+  "mystery": {
+    "answer": "STRIDE",
+    "clue": "Méthode de Microsoft : six familles de menaces, une par lettre de son nom.",
+    "fact": "Usurpation, altération, répudiation, fuite d'information, déni de service, élévation de privilèges.",
+    "cells": [
+      [
+        8,
+        6
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "DREAD",
+      "clue": "Ancienne grille de Microsoft pour noter les menaces de 1 à 10 sur cinq critères.",
+      "alt": [
+        "Dommages, reproductibilité, exploitabilité, utilisateurs touchés, découvrabilité."
+      ],
+      "fact": "Jugée trop subjective, elle a été abandonnée par Microsoft lui-même."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 5,
+      "answer": "IMPACT",
+      "clue": "Les dégâts si la menace se réalise : argent, données, image.",
+      "alt": [
+        "La gravité des conséquences, l'un des deux axes de l'évaluation."
+      ],
+      "fact": "Une fuite de dix lignes et une fuite de dix millions n'ont pas le même."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 6,
+      "answer": "CSRF",
+      "clue": "Un site tiers fait agir ton navigateur à ta place, avec ta session.",
+      "alt": [
+        "Requête forcée intersite, en sigle."
+      ],
+      "fact": "Un formulaire caché sur un site piège suffit."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "PERIMETRE",
+      "clue": "Ce qui est dans le champ de l'analyse, et ce qui n'y est pas.",
+      "alt": [
+        "On fixe d'abord ce ___ : quelle appli, quels flux, quels utilisateurs."
+      ],
+      "fact": "La sécurité « de ___ » seul ne suffit plus quand tout est dans le cloud."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "RESIDUEL",
+      "clue": "Ce qui reste du danger une fois toutes les mesures en place.",
+      "alt": [
+        "Ce qui demeure après traitement, et qu'on décide d'accepter en connaissance de cause."
+      ],
+      "fact": "Il doit être accepté par quelqu'un qui a l'autorité pour le faire."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "ELEVATION",
+      "clue": "Le E du modèle : obtenir plus de droits que prévu.",
+      "alt": [
+        "___ de privilèges : passer de simple utilisateur à administrateur."
+      ],
+      "fact": "Elle suit souvent une première intrusion modeste."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "ATTAQUANT",
+      "clue": "Qui voudrait nuire, avec quels moyens et quelles motivations : on le décrit d'abord.",
+      "alt": [
+        "Un adolescent curieux, un concurrent ou un État : ce profil change tout."
+      ],
+      "fact": "On modélise ses objectifs plutôt que ses outils, qui changent sans cesse."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "USURPATION",
+      "clue": "Le S du modèle : se faire passer pour un autre.",
+      "alt": [
+        "Spoofing, en français."
+      ],
+      "fact": "Une authentification forte en est la parade principale."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 16,
+      "col": 3,
+      "answer": "SURFACE",
+      "clue": "___ d'attaque : l'ensemble des points d'entrée d'un système.",
+      "alt": [
+        "Chaque adresse d'API, champ de formulaire ou port ouvert l'agrandit."
+      ],
+      "fact": "Supprimer une fonction inutilisée la réduit sans rien coûter."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "RISQUE",
+      "clue": "Probabilité d'une menace multipliée par la gravité de ses conséquences.",
+      "alt": [
+        "On le classe pour décider quoi traiter en premier."
+      ],
+      "fact": "On peut le réduire, le transférer, l'éviter ou l'accepter, en le notant."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "HMAC",
+      "clue": "Contre l'altération d'un message : une empreinte calculée avec une clé.",
+      "alt": [
+        "Code d'authentification de message à clé."
+      ],
+      "fact": "Sans la clé, impossible de recalculer une empreinte valide."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "SSRF",
+      "clue": "Le serveur appelle une adresse interne fournie par un visiteur malveillant.",
+      "alt": [
+        "Falsification de requête côté serveur, en sigle."
+      ],
+      "fact": "L'adresse 169.254.169.254 des clouds en est la cible favorite."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "PENTEST",
+      "clue": "Il vérifie en vrai les menaces imaginées sur le papier.",
+      "alt": [
+        "Test d'intrusion, en un mot anglais."
+      ],
+      "fact": "Il se fait toujours avec un accord écrit et un périmètre défini."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 0,
+      "answer": "PARADE",
+      "clue": "Mesure prévue en face de chaque menace pour la réduire.",
+      "alt": [
+        "Contre la menace « vol de session », on note cette contre-mesure."
+      ],
+      "fact": "Chaque menace retenue doit en avoir une, ou une acceptation écrite."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 11,
+      "answer": "KILLCHAIN",
+      "clue": "Les étapes d'une attaque, de la reconnaissance à l'action finale.",
+      "alt": [
+        "Modèle de Lockheed Martin en sept maillons : casser un seul suffit à stopper l'attaque."
+      ],
+      "fact": "MITRE ATT&CK la détaille en centaines de techniques observées."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 9,
+      "col": 2,
+      "answer": "VECTEUR",
+      "clue": "Chemin d'attaque : par où la menace passe, comme un e-mail ou une API publique.",
+      "alt": [
+        "___ d'attaque : la voie utilisée pour atteindre la cible."
+      ],
+      "fact": "Le CVSS note aussi ce critère : réseau, local ou accès physique."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 12,
+      "col": 0,
+      "answer": "ABUS",
+      "clue": "Cas d'___ : le scénario d'utilisation écrit du point de vue du fraudeur.",
+      "alt": [
+        "« En tant que fraudeur, je veux rejouer un code promo » : un cas d'___."
+      ],
+      "fact": "Il complète les récits utilisateurs par leur version malveillante."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 12,
+      "col": 6,
+      "answer": "ACTIF",
+      "clue": "Ce qui a de la valeur et mérite protection : données clients, clés, réputation.",
+      "alt": [
+        "On commence par lister ces biens précieux avant de chercher les menaces."
+      ],
+      "fact": "Sans savoir ce qu'on protège, on ne sait pas combien dépenser pour le protéger."
+    }
+  ]
+}
