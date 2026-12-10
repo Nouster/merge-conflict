@@ -1,0 +1,122 @@
+{
+  "theme": "tests",
+  "level": 3,
+  "title": "Chasser les tests instables",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "FLAKY",
+    "clue": "Se dit d'un test qui passe ou échoue au hasard, sans que le code ait changé.",
+    "fact": "Chez Google, environ 1,5 % des exécutions de tests seraient touchées par ce problème."
+  },
+  "words": [
+    {
+      "answer": "ATTENTE",
+      "clue": "Explicite, elle guette un état précis ; fixe, elle espère que trois secondes suffiront.",
+      "alt": ["En test d'interface, celle d'un élément visible remplace avantageusement une pause fixe."],
+      "fact": "Playwright en fait une automatique avant chaque clic : l'élément doit être prêt."
+    },
+    {
+      "answer": "SLEEP",
+      "clue": "`Thread.___(2000)` dans un test : une pause fixe, trop courte ici, trop longue là.",
+      "alt": ["Pause d'une durée fixe, souvent à l'origine des tests instables."],
+      "fact": "Elle rend la suite lente partout et ne règle rien sur une machine chargée."
+    },
+    {
+      "answer": "QUARANTAINE",
+      "clue": "Mettre un test instable à l'écart, sans bloquer la CI, le temps de le réparer.",
+      "alt": ["Zone d'isolement pour les tests peu fiables, avec un ticket pour chacun."],
+      "fact": "Sans date de sortie, elle devient un cimetière de tests oubliés."
+    },
+    {
+      "answer": "RETRY",
+      "clue": "Relancer un test qui a échoué : ça masque l'instabilité, ça ne la corrige pas.",
+      "alt": ["Nouvelle tentative automatique d'un test raté."],
+      "fact": "Playwright le propose avec `retries: 2` et marque « flaky » un test réussi au deuxième essai."
+    },
+    {
+      "answer": "SELECTEUR",
+      "clue": "`getByRole('button')` plutôt que `div > span:nth-child(3)` : un ___ robuste.",
+      "alt": ["Expression qui désigne un élément de la page dans un test d'interface."],
+      "fact": "S'appuyer sur ce que voit l'utilisateur (rôle, texte) casse moins qu'une position dans la page."
+    },
+    {
+      "answer": "CLOCK",
+      "clue": "`___.fixed(…)` : en Java, l'heure figée qu'on injecte pour des tests stables.",
+      "alt": ["Classe de `java.time` qu'on passe en paramètre au lieu d'appeler `now()`."],
+      "fact": "Avec elle, un test lancé à minuit ne change plus de jour en cours de route."
+    },
+    {
+      "answer": "HASARD",
+      "clue": "Source d'instabilité quand un test tire des données sans point de départ fixe.",
+      "alt": ["Ce qui rend un résultat imprévisible d'une exécution à l'autre."],
+      "fact": "On le garde pour explorer, mais on doit toujours pouvoir rejouer le même tirage."
+    },
+    {
+      "answer": "FUSEAU",
+      "clue": "Test vert à Paris, rouge sur le serveur de CI réglé en UTC : la faute au ___ horaire.",
+      "alt": ["Réglage d'heure propre à une région, qui change la date affichée."],
+      "fact": "On le fixe dans les tests, ou on travaille en `Instant`, qui n'en dépend pas."
+    },
+    {
+      "answer": "LOCALE",
+      "clue": "`String.format(\"%.2f\", 3.5)` donne « 3,50 » en France : la ___ change le résultat.",
+      "alt": ["Réglage de langue et de pays qui change le format des nombres et des dates."],
+      "fact": "On peut la fixer pour toute la JVM avec `-Duser.language=fr -Duser.country=FR`."
+    },
+    {
+      "answer": "COURSE",
+      "clue": "Condition de ___ : deux fils d'exécution, et le résultat dépend de qui arrive en premier.",
+      "alt": ["Bug de concurrence où l'ordre d'exécution change le résultat."],
+      "fact": "Elle peut passer mille fois en local et échouer une fois sur la CI."
+    },
+    {
+      "answer": "PARALLELE",
+      "clue": "Lancer les tests en ___ va plus vite, mais révèle ceux qui partagent un état.",
+      "alt": ["Exécution simultanée de plusieurs tests, sur plusieurs fils ou processus."],
+      "fact": "JUnit 5 l'active avec `junit.jupiter.execution.parallel.enabled=true`."
+    },
+    {
+      "answer": "RESIDU",
+      "clue": "Donnée laissée en base par un test précédent, qui fait échouer le suivant.",
+      "alt": ["Trace oubliée par un test qui ne nettoie pas derrière lui."],
+      "fact": "Le test fautif passe toujours : c'est son voisin qui échoue, selon l'ordre d'exécution."
+    },
+    {
+      "answer": "GRAINE",
+      "clue": "L'afficher quand un test aléatoire échoue permet de rejouer exactement le même cas.",
+      "alt": ["Nombre de départ d'un générateur pseudo-aléatoire."],
+      "fact": "jqwik et JUnit l'affichent dans le message d'échec, prête à être recopiée."
+    },
+    {
+      "answer": "ALEATOIRE",
+      "clue": "Ordre ___ des tests : JUnit peut les mélanger pour révéler leurs dépendances cachées.",
+      "alt": ["Se dit d'un tirage imprévisible, utile pour débusquer des tests liés entre eux."],
+      "fact": "`@TestMethodOrder(MethodOrderer.Random.class)` mélange les tests d'une classe."
+    },
+    {
+      "answer": "AFTEREACH",
+      "clue": "Méthode qui remet tout à zéro après chaque test : sans elle, les résidus s'accumulent.",
+      "alt": ["Annotation JUnit d'une méthode de nettoyage lancée à la fin de chaque test."],
+      "fact": "Elle tourne même quand le test échoue : idéal pour effacer ce qu'il a créé."
+    },
+    {
+      "answer": "CAUSE",
+      "clue": "D'un test instable, elle est souvent l'heure, l'ordre, le réseau ou un état partagé.",
+      "alt": ["L'origine réelle du problème, à trouver avant d'appliquer un correctif."],
+      "fact": "Relancer le test jusqu'au vert ne la supprime pas."
+    },
+    {
+      "answer": "DEBUG",
+      "clue": "Pour un test instable, on relance cent fois en local afin de le ___ avec des journaux.",
+      "alt": ["Chercher et corriger la raison d'un défaut."],
+      "fact": "`@RepeatedTest(100)` aide à faire réapparaître un échec rare pour l'examiner."
+    },
+    {
+      "answer": "HYPOTHESE",
+      "clue": "« Il échoue seulement après tel autre test » : on la vérifie en changeant l'ordre.",
+      "alt": ["Explication supposée d'un bug, que l'on confirme ou rejette par une expérience."],
+      "fact": "Pour un test instable, en noter plusieurs et les éliminer une à une fait gagner du temps."
+    }
+  ]
+}

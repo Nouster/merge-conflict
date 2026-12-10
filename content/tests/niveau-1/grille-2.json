@@ -1,0 +1,98 @@
+{
+  "theme": "tests",
+  "level": 1,
+  "title": "Écrire son premier test",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "ASSERTION",
+    "clue": "Ce que vérifie chaque test : une affirmation sur le résultat, vraie ou fausse.",
+    "fact": "Un test sans elle passe toujours : il exécute du code, mais ne vérifie rien."
+  },
+  "words": [
+    {
+      "answer": "ARRANGE",
+      "clue": "Premier A du motif AAA : préparer les objets et les données du test.",
+      "alt": ["`// ___` : le commentaire qui ouvre souvent un test, avant l'appel testé."],
+      "fact": "Le motif « Arrange, Act, Assert » a été popularisé par Bill Wake en 2001."
+    },
+    {
+      "answer": "ACT",
+      "clue": "Deuxième A du motif AAA : appeler la méthode que l'on teste, une seule fois.",
+      "alt": ["Étape du milieu d'un test : on lance le code testé, entre préparation et vérification."],
+      "fact": "Si cette étape contient plusieurs appels, le test vérifie sans doute trop de choses à la fois."
+    },
+    {
+      "answer": "ASSERTEQUALS",
+      "clue": "`___(4, calc.ajouter(2, 2))` : vérifie que deux valeurs sont égales.",
+      "alt": ["L'assertion la plus utilisée : la valeur espérée d'abord, la valeur réelle ensuite."],
+      "fact": "Inverser ses deux arguments ne change pas le résultat, mais rend le message d'échec trompeur."
+    },
+    {
+      "answer": "ASSERTTRUE",
+      "clue": "`___(panier.estVide())` : vérifie qu'une condition est vraie.",
+      "alt": ["Assertion qui attend un booléen égal à `true`."],
+      "fact": "En cas d'échec, son message dit seulement « expected true » : on lui ajoute souvent une explication."
+    },
+    {
+      "answer": "ASSERTALL",
+      "clue": "`___(() -> …, () -> …)` : lance plusieurs vérifications et les signale toutes.",
+      "alt": ["Groupe des vérifications sans s'arrêter à la première qui échoue."],
+      "fact": "Sans elle, la première assertion fausse arrête le test et cache les suivantes."
+    },
+    {
+      "answer": "NOMMAGE",
+      "clue": "`totalVideVautZero()` plutôt que `test1()` : soigner celui des tests aide à les lire.",
+      "alt": ["Choisir pour chaque test un nom qui dit la situation et le résultat espéré."],
+      "fact": "Un bon nom de test se lit comme une phrase dans le rapport d'exécution."
+    },
+    {
+      "answer": "ENTREE",
+      "clue": "Valeur donnée à la méthode testée : la donnée de départ d'un cas de test.",
+      "alt": ["Ce qu'on passe à la fonction testée, par opposition à ce qu'elle renvoie."],
+      "fact": "Pour chaque valeur de ce type, on se demande : que doit renvoyer le code ?"
+    },
+    {
+      "answer": "DELTA",
+      "clue": "`…(0.3, 0.1 + 0.2, 0.0001)` : le troisième argument, l'écart toléré.",
+      "alt": ["Tolérance donnée quand on compare deux nombres à virgule."],
+      "fact": "En Java, `0.1 + 0.2` vaut 0.30000000000000004 : sans tolérance, le test échoue."
+    },
+    {
+      "answer": "EGALITE",
+      "clue": "L'assertion la plus courante la vérifie entre deux valeurs, avec `equals()`.",
+      "alt": ["Entre deux objets, elle se teste avec `equals()`, pas avec `==`."],
+      "fact": "Si une classe ne redéfinit pas `equals()`, deux objets identiques en apparence restent différents."
+    },
+    {
+      "answer": "JUNIT",
+      "clue": "Le framework de test le plus utilisé en Java, dans sa version 5 dite « Jupiter ».",
+      "alt": ["`@Test` vient de ce framework, présent dans presque tout projet Java."],
+      "fact": "Maven et Gradle lancent ses tests automatiquement à chaque construction du projet."
+    },
+    {
+      "answer": "ATTENDU",
+      "clue": "Premier argument de l'assertion d'égalité : la valeur que le test espère.",
+      "alt": ["Résultat écrit à l'avance dans le test, auquel on compare ce que le code renvoie."],
+      "fact": "L'écrire à la main, et pas en recopiant la sortie du programme, évite de valider un bug."
+    },
+    {
+      "answer": "OBTENU",
+      "clue": "Dans un message d'échec, la valeur après « but was » : ce que le code a renvoyé.",
+      "alt": ["Le résultat réel du code testé, comparé à la valeur espérée."],
+      "fact": "Dans un message d'échec JUnit, il apparaît après « but was »."
+    },
+    {
+      "answer": "ANNOTATION",
+      "clue": "`@Test` en est une : posée sur une méthode, elle la déclare comme test.",
+      "alt": ["Marque en `@…` que le framework lit pour savoir quelles méthodes lancer."],
+      "fact": "Une méthode de test oubliée sans `@Test` ne tourne jamais, et personne ne s'en aperçoit."
+    },
+    {
+      "answer": "CAS",
+      "clue": "Une situation précise à vérifier : une entrée et le résultat qu'on attend.",
+      "alt": ["Panier vide, panier plein, remise négative : chacun en est un pour le même code."],
+      "fact": "On en écrit un pour le cas normal, puis pour les limites et les erreurs."
+    }
+  ]
+}

@@ -72,18 +72,18 @@ test("ordinateur : le prochain niveau est sélectionné, un clic montre le déta
 test("ordinateur : bouton du panneau et clavier (Entrée pour choisir, Entrée pour jouer)", async ({ page }) => {
   await seed(page, {});
   await page.goto("./#/");
-  const git3 = page.locator('.gitgraph a.level[href="#/tests/3"]');
+  const git3 = page.locator('.gitgraph a.level[href="#/devops/3"]');
   await git3.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator(".gg-detail h3")).toHaveText(`Niveau 3 · ${loadGrid("tests", 3).title}`);
+  await expect(page.locator(".gg-detail h3")).toHaveText(`Niveau 3 · ${loadGrid("devops", 3).title}`);
   await expect(page).toHaveURL(/#\/$/);
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#\/tests\/3$/);
+  await expect(page).toHaveURL(/#\/devops\/3$/);
 
   await page.goto("./#/");
-  await page.locator('.gitgraph a.level[href="#/tests/1"]').click();
+  await page.locator('.gitgraph a.level[href="#/devops/1"]').click();
   await page.locator(".gg-detail .gg-play").click();
-  await expect(page).toHaveURL(/#\/tests\/1$/);
+  await expect(page).toHaveURL(/#\/devops\/1$/);
 });
 
 test("#267 HEAD marque ce qu'il reste à jouer, un seul marqueur, y compris quand tout est fini", async ({ page }) => {

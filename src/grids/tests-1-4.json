@@ -1,0 +1,207 @@
+{
+  "id": "tests-1-4",
+  "theme": "tests",
+  "level": 1,
+  "grid": 4,
+  "title": "Organiser ses tests",
+  "dense": true,
+  "width": 11,
+  "height": 17,
+  "mystery": {
+    "answer": "SUITE",
+    "clue": "Ensemble de tests lancés ensemble, comme tous ceux d'un projet ou d'une classe.",
+    "fact": "Dans JUnit 5, `@Suite` regroupe plusieurs classes de test en une seule exécution.",
+    "cells": [
+      [
+        6,
+        9
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        11,
+        7
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "answer": "ANNOTATION",
+      "clue": "`@Tag`, `@Timeout`, `@Order` : chacune règle comment les tests sont lancés.",
+      "alt": [
+        "Marque commençant par @ qui donne une consigne au framework."
+      ],
+      "fact": "Java les a ajoutées en 2004, avec la version 5 du langage."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "DISPLAYNAME",
+      "clue": "`@___(\"Un panier vide coûte 0 €\")` : le titre affiché à l'exécution.",
+      "alt": [
+        "Donne à un test un titre en français, espaces compris."
+      ],
+      "fact": "Le titre peut contenir des emojis : JUnit l'affiche tel quel dans l'éditeur."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "BEFOREEACH",
+      "clue": "`@___` : prépare un objet neuf avant chaque test, pour qu'aucun ne gêne l'autre.",
+      "alt": [
+        "Méthode lancée avant chacun des tests de la classe."
+      ],
+      "fact": "Avec elle, chaque test part d'un état propre, même s'ils tournent dans le désordre."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 3,
+      "answer": "JUNIT",
+      "clue": "Dans ce framework, une classe de test n'a pas besoin d'être publique depuis la version 5.",
+      "alt": [
+        "Framework de test Java dont la version 5 s'appelle aussi « Jupiter »."
+      ],
+      "fact": "JUnit 5 sait aussi lancer les anciens tests JUnit 4 grâce au moteur « Vintage »."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "ETIQUETTE",
+      "clue": "`@Tag(\"lent\")` lui en colle une : on lance ensuite seulement certains tests.",
+      "alt": [
+        "Marque posée sur un test pour le ranger dans une catégorie : rapide, lent, réseau…"
+      ],
+      "fact": "Maven peut lancer ou exclure une catégorie : `mvn test -Dgroups=rapide`."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
+      "answer": "BEFOREALL",
+      "clue": "`@___` : méthode lancée une seule fois, avant tous les tests de la classe.",
+      "alt": [
+        "Préparation coûteuse faite une fois pour toute la classe, comme ouvrir une connexion."
+      ],
+      "fact": "Par défaut, la méthode doit être `static` : elle tourne avant qu'aucun objet de test n'existe."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 14,
+      "col": 4,
+      "answer": "RAPPORT",
+      "clue": "Après `mvn test`, il liste les tests passés, échoués et ignorés.",
+      "alt": [
+        "Document produit après les tests : combien ont réussi, lesquels ont échoué, et pourquoi."
+      ],
+      "fact": "Maven les écrit dans `target/surefire-reports`, en XML et en texte."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "AFTEREACH",
+      "clue": "`@___` : méthode lancée après chaque test, pour nettoyer.",
+      "alt": [
+        "Méthode qui remet les choses en ordre à la fin de chaque test."
+      ],
+      "fact": "Elle tourne même si le test a échoué : c'est l'endroit pour effacer un fichier temporaire."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "NESTED",
+      "clue": "`@___` : une classe de test dans une autre, pour grouper les cas d'une situation.",
+      "alt": [
+        "Range les tests en sous-groupes : « quand le panier est vide »…"
+      ],
+      "fact": "Chaque sous-groupe peut avoir sa propre préparation, en plus de celle de la classe parente."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "ARRANGE",
+      "clue": "Partie de test souvent déplacée dans une méthode commune quand elle se répète.",
+      "alt": [
+        "Première étape d'un test : on met en place les objets et les données."
+      ],
+      "fact": "Quand elle devient très longue, c'est souvent que la classe testée a trop de dépendances."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "CAS",
+      "clue": "Une classe imbriquée regroupe ceux d'une même situation de départ.",
+      "alt": [
+        "Une entrée et son résultat attendu : l'unité que vérifie un test."
+      ],
+      "fact": "Un test vérifie un seul de ceux-ci : s'il échoue, on sait tout de suite lequel."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 0,
+      "answer": "AFTERALL",
+      "clue": "`@___` : méthode lancée une seule fois, à la fin de tous les tests de la classe.",
+      "alt": [
+        "Méthode finale qui ferme ce qui a été ouvert une seule fois au départ."
+      ],
+      "fact": "Elle fait la paire avec l'annotation qui prépare une fois pour toutes, au début."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 2,
+      "answer": "DISABLED",
+      "clue": "`@___(\"en attente du correctif #42\")` : ce test ne sera pas lancé.",
+      "alt": [
+        "Marque qui met un test de côté, avec la raison."
+      ],
+      "fact": "Un test mis de côté sans raison ni ticket est souvent oublié pour toujours."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 10,
+      "col": 5,
+      "answer": "NOMMAGE",
+      "clue": "`quand…_alors…` : une convention de ___ que l'équipe suit pour tous ses tests.",
+      "alt": [
+        "Règle commune pour donner un nom aux méthodes et classes de test."
+      ],
+      "fact": "La classe de test porte souvent le nom de la classe testée suivi de « Test »."
+    }
+  ]
+}

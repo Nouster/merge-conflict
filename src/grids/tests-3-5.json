@@ -1,0 +1,267 @@
+{
+  "id": "tests-3-5",
+  "theme": "tests",
+  "level": 3,
+  "grid": 5,
+  "title": "Tester les tests",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "MUTATION",
+    "clue": "Test de ___ : modifier le code exprès et vérifier qu'au moins un test échoue.",
+    "fact": "Si tous les tests restent verts après une modification du code, ils ne vérifiaient pas cette ligne.",
+    "cells": [
+      [
+        6,
+        6
+      ],
+      [
+        15,
+        8
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        1,
+        6
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "SHRINKING",
+      "clue": "Après un échec, réduire l'exemple aléatoire au plus petit cas qui échoue encore.",
+      "alt": [
+        "Ce que fait l'outil d'un contre-exemple : il le simplifie avant de l'afficher."
+      ],
+      "fact": "Une liste de 200 nombres peut ainsi se réduire à `[0, -1]`."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "SURVIVANT",
+      "clue": "Se dit d'une version altérée du code que les tests n'ont pas détectée.",
+      "alt": [
+        "Code modifié que personne n'a remarqué : signe d'un trou dans les assertions."
+      ],
+      "fact": "Chacun pointe une ligne exécutée mais mal vérifiée."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "FORALL",
+      "clue": "`@___ int a, @___ int b` : l'outil tire des valeurs au hasard pour ces paramètres.",
+      "alt": [
+        "Annotation : « pour toutes » les valeurs d'un paramètre, la propriété doit tenir."
+      ],
+      "fact": "Par défaut, jqwik essaie chaque propriété avec 1 000 combinaisons."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 6,
+      "col": 6,
+      "answer": "MUTANT",
+      "clue": "Copie du code avec une petite modification, comme `>` changé en `>=`.",
+      "alt": [
+        "Version altérée du programme que les tests doivent détecter."
+      ],
+      "fact": "Un outil en génère des centaines ; chacun est testé avec toute la suite."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "EQUIVALENT",
+      "clue": "Code altéré ___ : modifié, mais il se comporte exactement comme l'original.",
+      "alt": [
+        "Se dit d'une modification qu'aucun test ne peut détecter, car elle ne change rien."
+      ],
+      "fact": "Ils faussent le score : il faut les repérer à la main."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "SNAPSHOT",
+      "clue": "Test de ___ : on compare la sortie à une copie enregistrée la première fois.",
+      "alt": [
+        "Instantané d'un résultat (JSON, HTML) gardé comme référence pour les prochaines fois."
+      ],
+      "fact": "Le piège : accepter la nouvelle version sans la relire, et valider un bug."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 14,
+      "col": 2,
+      "answer": "REFACTORING",
+      "clue": "Des tests solides contre les mutants rendent ce remaniement du code sans risque.",
+      "alt": [
+        "Améliorer la structure du code sans changer son comportement."
+      ],
+      "fact": "Ce sont les tests qui le rendent sûr : sans eux, on change à l'aveugle."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 16,
+      "col": 2,
+      "answer": "PROPERTY",
+      "clue": "Test « ___-based » : une règle vérifiée sur des centaines d'entrées générées.",
+      "alt": [
+        "Mot anglais des tests par propriétés, comme « inverser deux fois rend la liste »."
+      ],
+      "fact": "L'approche vient de QuickCheck, créé pour Haskell en 1999."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "VISUEL",
+      "clue": "Test ___ : comparer des captures d'écran au pixel près.",
+      "alt": [
+        "Se dit d'un test qui détecte un bouton décalé ou une couleur changée."
+      ],
+      "fact": "Playwright le fait avec `expect(page).toHaveScreenshot()`."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 3,
+      "col": 12,
+      "answer": "TDD",
+      "clue": "Avec lui, peu de modifications passent inaperçues : chaque ligne naît pour un test.",
+      "alt": [
+        "Méthode où le test est écrit avant le code."
+      ],
+      "fact": "Le test de mutation est un bon moyen de vérifier qu'il est bien pratiqué."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "GOLDEN",
+      "clue": "Fichier ___ (master) : la sortie de référence, relue par un humain, à laquelle on compare.",
+      "alt": [
+        "Se dit du fichier de sortie attendu, gardé dans le dépôt."
+      ],
+      "fact": "Très utilisé pour tester les compilateurs et les générateurs de documents."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 8,
+      "answer": "TUE",
+      "clue": "Un code altéré est ___ quand au moins un test échoue contre lui.",
+      "alt": [
+        "Se dit d'un code altéré détecté : un test est passé au rouge."
+      ],
+      "fact": "Le score de mutation est la part des mutants ainsi éliminés."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 4,
+      "answer": "PITEST",
+      "clue": "Outil Java de test de mutation, lancé par `mvn …:mutationCoverage`.",
+      "alt": [
+        "Outil qui modifie le bytecode Java et rejoue les tests contre chaque version altérée."
+      ],
+      "fact": "On l'appelle aussi PIT ; il produit un rapport HTML proche de celui de JaCoCo."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 12,
+      "answer": "FUZZING",
+      "clue": "Bombarder un programme d'entrées malformées pour le faire planter.",
+      "alt": [
+        "Technique qui cherche surtout des failles de sécurité et des plantages."
+      ],
+      "fact": "Jazzer apporte cette technique à la JVM, guidée par la couverture du code."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 10,
+      "col": 0,
+      "answer": "ASSERTJ",
+      "clue": "`assertThat(liste).containsExactly(1, 2)` : la bibliothèque d'assertions fluides.",
+      "alt": [
+        "Bibliothèque d'assertions Java qui produit des messages d'échec très lisibles."
+      ],
+      "fact": "Ses assertions s'enchaînent comme une phrase : `isNotNull().startsWith(\"A\")`."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 11,
+      "col": 6,
+      "answer": "ORACLE",
+      "clue": "Ce qui dit si un résultat est juste : une valeur attendue, une règle, un autre programme.",
+      "alt": [
+        "Source de vérité d'un test, parfois difficile à trouver pour un calcul complexe."
+      ],
+      "fact": "Quand il manque, on compare deux versions du programme entre elles."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 11,
+      "col": 10,
+      "answer": "JQWIK",
+      "clue": "Bibliothèque de tests par propriétés pour JUnit 5, au nom imprononçable.",
+      "alt": [
+        "Moteur JUnit 5 qui génère les entrées et réduit les contre-exemples."
+      ],
+      "fact": "Son nom se prononce comme « quick », un clin d'œil à QuickCheck."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 13,
+      "col": 8,
+      "answer": "COUT",
+      "clue": "Celui de cette technique est élevé : toute la suite rejouée pour chaque code altéré.",
+      "alt": [
+        "Prix en temps de calcul, qui pousse à limiter les mutations au code modifié."
+      ],
+      "fact": "Pitest peut ne traiter que les fichiers changés dans la pull request."
+    }
+  ]
+}

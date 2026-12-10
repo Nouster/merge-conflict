@@ -1,0 +1,223 @@
+{
+  "id": "tests-2-5",
+  "theme": "tests",
+  "level": 2,
+  "grid": 5,
+  "title": "Écrire le test d'abord",
+  "dense": true,
+  "width": 12,
+  "height": 17,
+  "mystery": {
+    "answer": "TDD",
+    "clue": "Développement piloté par les tests : un test qui échoue, le code, puis le ménage.",
+    "fact": "Kent Beck l'a popularisé dans son livre « Test-Driven Development by Example » (2002).",
+    "cells": [
+      [
+        5,
+        5
+      ],
+      [
+        16,
+        6
+      ],
+      [
+        10,
+        11
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "CLASSIQUE",
+      "clue": "École ___ (ou de Chicago) : le TDD qui vérifie surtout l'état, avec peu de mocks.",
+      "alt": [
+        "Style de TDD qui préfère les vrais objets et vérifie les résultats."
+      ],
+      "fact": "Martin Fowler oppose ce style au style « mockiste » dans « Mocks Aren't Stubs »."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "OUTSIDEIN",
+      "clue": "Approche du TDD qui part de l'interface et descend vers les détails.",
+      "alt": [
+        "On commence par le contrôleur et on simule ce qui n'existe pas encore."
+      ],
+      "fact": "Elle utilise beaucoup de doublures pour les classes pas encore écrites."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "KATA",
+      "clue": "Petit exercice de code refait souvent pour s'entraîner, comme FizzBuzz.",
+      "alt": [
+        "Entraînement court et répété, emprunté aux arts martiaux, pour pratiquer le TDD."
+      ],
+      "fact": "Le « Bowling Game » de Robert C. Martin est un des plus connus."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "FAIL",
+      "clue": "`___(\"à écrire\")` : un test qui échoue exprès, pour ne pas oublier un cas.",
+      "alt": [
+        "Méthode de JUnit qui fait échouer un test à coup sûr."
+      ],
+      "fact": "Certains la mettent dans une liste de tests à écrire, pour garder le fil."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 10,
+      "col": 2,
+      "answer": "ROUGE",
+      "clue": "Première étape du cycle : écrire un test qui échoue, pour la bonne raison.",
+      "alt": [
+        "On s'assure d'abord que le nouveau test échoue, avant d'écrire le code."
+      ],
+      "fact": "Un test qui passe tout de suite ne prouve pas qu'il teste quelque chose."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 10,
+      "col": 8,
+      "answer": "ATDD",
+      "clue": "Variante du TDD où l'on écrit d'abord un test d'acceptation, avec le client.",
+      "alt": [
+        "Sigle : développement piloté par les tests d'acceptation."
+      ],
+      "fact": "Elle forme une double boucle : un test d'acceptation dehors, des tests unitaires dedans."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 13,
+      "col": 4,
+      "answer": "VERT",
+      "clue": "Deuxième étape : le code le plus simple qui fait passer le test, même maladroit.",
+      "alt": [
+        "Étape où l'on cherche à faire passer le test, sans viser l'élégance."
+      ],
+      "fact": "La propreté vient juste après, une fois le test passé."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 16,
+      "col": 3,
+      "answer": "LONDRES",
+      "clue": "École de ___ : le TDD avec beaucoup de mocks, qui vérifie les échanges entre objets.",
+      "alt": [
+        "Ville qui donne son nom au style de TDD « mockiste »."
+      ],
+      "fact": "Son livre de référence est « Growing Object-Oriented Software, Guided by Tests » (2009)."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "CONCEPTION",
+      "clue": "Le TDD l'oriente : écrire le test d'abord montre si une classe est facile à utiliser.",
+      "alt": [
+        "Manière d'organiser les classes, guidée par les tests qu'on écrit avant."
+      ],
+      "fact": "Un test difficile à écrire signale souvent une classe mal découpée."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "EVIDENTE",
+      "clue": "Implémentation ___ : on écrit directement le vrai code quand on le connaît.",
+      "alt": [
+        "Se dit d'une solution assez simple pour être écrite d'un coup, sans petits pas."
+      ],
+      "fact": "Si le test échoue quand même, on revient à des pas plus petits."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "MINIMAL",
+      "clue": "Le code écrit à l'étape verte doit l'être : juste assez pour passer le test.",
+      "alt": [
+        "Se dit d'un code qui fait le strict nécessaire, rien de plus."
+      ],
+      "fact": "Ce qui n'est pas demandé par un test n'est pas encore écrit."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "MOCK",
+      "clue": "Il remplace une classe pas encore écrite et vérifie qu'on l'appelle comme prévu.",
+      "alt": [
+        "Fausse dépendance qui vérifie comment on l'a appelée."
+      ],
+      "fact": "En TDD « outside-in », il remplace les classes qu'on n'a pas encore écrites."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "TRIANGULER",
+      "clue": "Ajouter un deuxième exemple pour forcer un code général au lieu d'une valeur en dur.",
+      "alt": [
+        "Écrire un autre cas qui casse la solution trop facile, pour faire émerger la vraie règle."
+      ],
+      "fact": "Avec un seul exemple, `return 4;` suffit ; avec deux, il faut vraiment calculer."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 2,
+      "answer": "ASSERTION",
+      "clue": "En TDD, on l'écrit souvent en premier, puis on remonte vers la préparation.",
+      "alt": [
+        "La ligne qui dit ce qu'on attend : le cœur de chaque nouveau test."
+      ],
+      "fact": "Kent Beck conseille de commencer un test par elle : on sait où on va."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 8,
+      "col": 9,
+      "answer": "PETITSPAS",
+      "clue": "Avancer à ___ : un test, quelques lignes, on relance, et on recommence.",
+      "alt": [
+        "Rythme du TDD : des changements minuscules, vérifiés un par un."
+      ],
+      "fact": "Quand on se perd, on annule le dernier changement et on refait un pas plus petit."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 11,
+      "col": 7,
+      "answer": "RETOUR",
+      "clue": "Ce que donne le TDD toutes les deux minutes : on sait tout de suite si ça marche.",
+      "alt": [
+        "Information rapide sur l'effet d'un changement, ce que les tests fournissent sans cesse."
+      ],
+      "fact": "Plus la boucle est courte, plus une erreur est facile à retrouver."
+    }
+  ]
+}
