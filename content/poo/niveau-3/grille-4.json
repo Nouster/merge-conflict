@@ -1,0 +1,122 @@
+{
+  "theme": "poo",
+  "level": 3,
+  "title": "Concurrence",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "CONCURRENCE",
+    "clue": "Plusieurs tâches progressent en même temps et se partagent des données.",
+    "fact": "Les bugs de ce genre dépendent du timing : un test qui passe cent fois peut échouer à la cent unième."
+  },
+  "words": [
+    {
+      "answer": "THREAD",
+      "clue": "`new ___(() -> calcul()).start();` : un fil d'exécution qui tourne en parallèle du `main`.",
+      "alt": ["Plusieurs fils partagent la même mémoire : c'est ce qui rend la concurrence délicate."],
+      "fact": "Appeler `run()` au lieu de `start()` exécute le code dans le fil courant, sans parallélisme."
+    },
+    {
+      "answer": "RUNNABLE",
+      "clue": "Interface à une méthode `run()` : la tâche qu'on confie à un fil.",
+      "alt": ["`() -> System.out.println(\"Salut\")` en est une, écrite sous forme de lambda."],
+      "fact": "Sa méthode ne renvoie rien et ne peut pas lancer d'exception vérifiée."
+    },
+    {
+      "answer": "SYNCHRONIZED",
+      "clue": "Mot-clé qui laisse un seul fil à la fois entrer dans une méthode ou un bloc.",
+      "alt": ["`public ___ void incrementer()` : les autres fils attendent leur tour."],
+      "fact": "Il protège contre les accès simultanés, mais ralentit si le bloc est trop large."
+    },
+    {
+      "answer": "VOLATILE",
+      "clue": "Mot-clé d'un attribut dont chaque lecture voit la dernière écriture, d'où qu'elle vienne.",
+      "alt": ["`private ___ boolean arret;` : un fil voit le changement fait par un autre."],
+      "fact": "Il garantit la visibilité, mais pas l'atomicité de `compteur++`."
+    },
+    {
+      "answer": "RACE",
+      "clue": "`compteur++` depuis deux fils : le résultat dépend de l'ordre. Une `___ condition`.",
+      "alt": ["Bug qui apparaît une fois sur mille, selon le moment où les fils se croisent."],
+      "fact": "Elle se corrige en protégeant l'accès partagé, pas en ajoutant des pauses."
+    },
+    {
+      "answer": "THREADSAFE",
+      "clue": "Qualifie une classe qu'on peut appeler depuis plusieurs fils sans corrompre ses données.",
+      "alt": ["`StringBuffer` l'est, `StringBuilder` non : c'est pourquoi le second est plus rapide."],
+      "fact": "Une classe immuable l'est naturellement, puisque rien ne change."
+    },
+    {
+      "answer": "ATOMIC",
+      "clue": "`___Integer.incrementAndGet()` : lire et écrire en une seule opération indivisible.",
+      "alt": ["Évite `synchronized` pour un simple compteur partagé."],
+      "fact": "Elle s'appuie sur des instructions du processeur, sans verrou."
+    },
+    {
+      "answer": "EXECUTOR",
+      "clue": "`newFixedThreadPool(4)` : il réutilise quelques fils pour beaucoup de tâches.",
+      "alt": ["On lui soumet des tâches ; c'est lui qui choisit quel fil les exécute."],
+      "fact": "Créer un fil par tâche coûte cher : il évite d'en créer des milliers."
+    },
+    {
+      "answer": "FUTURE",
+      "clue": "Résultat d'un calcul lancé dans un autre fil : `get()` l'attend s'il le faut.",
+      "alt": ["`___<Integer> r = executor.submit(() -> 42);` : une promesse de valeur."],
+      "fact": "`get()` bloque le fil appelant : à n'utiliser que quand on a besoin du résultat."
+    },
+    {
+      "answer": "MONITEUR",
+      "clue": "Verrou intégré à chaque objet Java : `synchronized` s'en sert pour faire attendre.",
+      "alt": ["`wait()` et `notify()` s'appellent sur lui, à l'intérieur d'un bloc synchronisé."],
+      "fact": "Appeler `wait()` hors d'un bloc synchronisé lève `IllegalMonitorStateException`."
+    },
+    {
+      "answer": "SINGLETON",
+      "clue": "Classe à une seule instance, partagée par tout le programme : à surveiller en multi-fils.",
+      "alt": ["Dans sa version paresseuse, deux fils peuvent chacun créer l'instance."],
+      "fact": "Un état modifiable global la rend difficile à tester."
+    },
+    {
+      "answer": "LAMBDA",
+      "clue": "`() -> compte.incrementer()` : on la passe à un `Thread` sans écrire de classe.",
+      "alt": ["Elle peut lire des variables locales, à condition qu'elles ne changent plus ensuite."],
+      "fact": "Elle capture ses variables : une variable modifiée dans la boucle ne passe pas."
+    },
+    {
+      "answer": "STREAM",
+      "clue": "`liste.parallel___()` : traite les éléments en parallèle, sans qu'on écrive de fil.",
+      "alt": ["`liste.___().filter(...).map(...)` : une chaîne d'opérations sur une collection."],
+      "fact": "En parallèle, l'ordre n'est plus garanti, et les effets de bord y sont dangereux."
+    },
+    {
+      "answer": "EXCEPTION",
+      "clue": "Lancée dans un fil, elle ne remonte pas jusqu'à `main` : seul ce fil s'arrête.",
+      "alt": ["Si personne ne l'attrape dans un fil, elle s'affiche et le fil meurt, le reste continue."],
+      "fact": "Un `ExecutorService` la garde dans le `Future` : on la découvre au `get()`."
+    },
+    {
+      "answer": "TRY",
+      "clue": "`___ (var in = ouvrir()) { ... }` : ferme la ressource même en cas d'erreur.",
+      "alt": ["Avec un verrou, on met `unlock()` dans le `finally` de ce bloc."],
+      "fact": "Le `try` avec ressources évite d'oublier de fermer un flux."
+    },
+    {
+      "answer": "PILE",
+      "clue": "Chaque fil a la sienne : variables locales et appels y sont privés.",
+      "alt": ["Les variables locales n'ont pas besoin de `synchronized`, car chaque fil a la sienne."],
+      "fact": "Une récursion trop profonde la remplit : `StackOverflowError`."
+    },
+    {
+      "answer": "TAS",
+      "clue": "Zone mémoire partagée entre tous les fils : là où les accès concurrents font des dégâts.",
+      "alt": ["Les objets y vivent : deux fils qui tiennent la même référence s'en disputent un."],
+      "fact": "Les attributs d'un objet partagé sont dans cette zone, pas dans les variables locales."
+    },
+    {
+      "answer": "INNER",
+      "clue": "`new Thread(new Runnable() { ... })` : en écrire une anonyme évite un fichier de plus.",
+      "alt": ["Classe écrite dans une autre : elle voit les attributs privés de sa classe englobante."],
+      "fact": "Si elle capture un attribut modifiable, deux fils peuvent le modifier en même temps."
+    }
+  ]
+}

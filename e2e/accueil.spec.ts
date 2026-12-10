@@ -30,7 +30,7 @@ test("niveaux finis, merge de la branche et prochain niveau à jouer", async ({ 
     "git-1": { best: 1120, stars: 2, plays: 1 },
   });
   await page.goto("./#/");
-  await expect(page.locator('.gitgraph a.level.done[data-theme="poo"]')).toHaveCount(1); // poo-3 (une grille) ; les niveaux 1 et 2, entièrement finis, restent repliés
+  await expect(page.locator('.gitgraph a.level.done[data-theme="poo"]')).toHaveCount(0); // les trois niveaux de poo, entièrement finis, restent repliés
   await expect(page.locator('.gitgraph .gg-lvl[data-theme="poo"][data-level="1"]')).toContainText("✓ merged");
   await page.locator('.gitgraph .gg-lvl[data-theme="poo"][data-level="1"]').click();
   const poo1 = page.locator('.gitgraph a.level[href="#/poo/1"]');
