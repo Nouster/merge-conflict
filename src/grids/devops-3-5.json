@@ -1,0 +1,279 @@
+{
+  "id": "devops-3-5",
+  "theme": "devops",
+  "level": 3,
+  "grid": 5,
+  "title": "Tenir la charge",
+  "dense": true,
+  "width": 13,
+  "height": 16,
+  "mystery": {
+    "answer": "AUTOSCALING",
+    "clue": "Ajouter ou retirer des instances automatiquement selon la charge.",
+    "fact": "Il faut que l'appli démarre vite, sinon le renfort arrive après le pic.",
+    "cells": [
+      [
+        13,
+        10
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        13,
+        5
+      ],
+      [
+        15,
+        8
+      ],
+      [
+        4,
+        2
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "answer": "RESILIENCE",
+      "clue": "Encaisser la perte d'un centre de données sans que l'utilisateur le voie.",
+      "alt": [
+        "Délais d'attente, nouvelles tentatives, repli : les outils de cette qualité."
+      ],
+      "fact": "On la prouve en provoquant des pannes, pas en l'espérant."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "PROBE",
+      "clue": "Readiness : tant qu'elle échoue, l'instance ne reçoit aucune requête.",
+      "alt": [
+        "Sonde que le répartiteur consulte pour éviter les instances pas prêtes."
+      ],
+      "fact": "Une sonde trop sévère peut faire tomber toutes les instances d'un coup sous la charge."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "INGRESS",
+      "clue": "Point d'entrée unique devant Kubernetes, qui encaisse tout le trafic web.",
+      "alt": [
+        "Son contrôleur doit lui-même tourner en plusieurs exemplaires."
+      ],
+      "fact": "Il peut aussi limiter le débit par client, avant même l'appli."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "POD",
+      "clue": "L'autoscaler en ajoute ou en retire selon la charge.",
+      "alt": [
+        "Il ne reçoit des requêtes que quand sa sonde readiness passe."
+      ],
+      "fact": "Le planificateur le place sur un nœud qui a assez de ressources libres."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "FAILOVER",
+      "clue": "Bascule automatique vers un secours quand le principal tombe.",
+      "alt": [
+        "La base principale meurt, la copie de secours prend le relais : un ___."
+      ],
+      "fact": "Il faut éviter que les deux se croient principales en même temps : le « split brain »."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "THROTTLING",
+      "clue": "Ralentir volontairement les requêtes d'un client trop gourmand.",
+      "alt": [
+        "Réponse `429 Too Many Requests` : on limite le débit."
+      ],
+      "fact": "Il protège le service de ses propres clients un peu trop enthousiastes."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
+      "answer": "REPLIQUE",
+      "clue": "Copie identique d'une appli : `replicas: 3` en lance trois.",
+      "alt": [
+        "Avoir plusieurs copies, c'est survivre à la perte de l'une d'elles."
+      ],
+      "fact": "Trois est un nombre courant : on garde une marge pendant une mise à jour."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 13,
+      "col": 2,
+      "answer": "HORIZONTAL",
+      "clue": "Scaling ___ : ajouter des machines identiques.",
+      "alt": [
+        "Grandir en largeur, possible seulement si l'appli est sans état."
+      ],
+      "fact": "C'est ce que fait l'autoscaler de pods de Kubernetes."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "LOADBALANCER",
+      "clue": "Répartiteur qui distribue les requêtes entre plusieurs serveurs.",
+      "alt": [
+        "Il envoie chaque requête à une instance saine, à tour de rôle."
+      ],
+      "fact": "Il retire de la rotation les instances qui ne répondent plus aux sondes."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "SLO",
+      "clue": "Objectif de latence à tenir même au pic : on ajoute des copies pour le respecter.",
+      "alt": [
+        "Si on le rate au pic, le budget d'erreur fond."
+      ],
+      "fact": "Ajouter des machines coûte : il aide à choisir jusqu'où aller."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "CHAOS",
+      "clue": "Couper exprès un centre de données un mardi à 10 h, pour voir si tout tient.",
+      "alt": [
+        "Engineering qui injecte des pannes contrôlées."
+      ],
+      "fact": "On commence petit, en recette, avant d'oser la prod."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "REGION",
+      "clue": "`eu-west-3` (Paris) en est une, chez AWS.",
+      "alt": [
+        "Groupe de centres de données d'un fournisseur cloud, dans une même ville."
+      ],
+      "fact": "Déployer dans deux d'entre elles protège même d'une catastrophe locale."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "SPOF",
+      "clue": "Single Point Of Failure : la pièce unique dont la panne arrête tout.",
+      "alt": [
+        "Une seule base, sans copie : c'est lui."
+      ],
+      "fact": "Il se cache souvent là où on ne regarde pas : DNS, certificat, un seul admin."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 11,
+      "answer": "VERTICAL",
+      "clue": "Scaling ___ : une machine plus grosse, plus de CPU et de RAM.",
+      "alt": [
+        "Grandir sans ajouter de machine : la limite, c'est le plus gros serveur."
+      ],
+      "fact": "Simple, mais il demande souvent un redémarrage."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 7,
+      "col": 0,
+      "answer": "UPTIME",
+      "clue": "Temps pendant lequel le service est disponible, en pourcentage.",
+      "alt": [
+        "99,99 % de ce chiffre : moins d'une heure d'arrêt par an."
+      ],
+      "fact": "La commande Unix du même nom affiche depuis quand la machine tourne."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 8,
+      "col": 3,
+      "answer": "ZONE",
+      "clue": "De disponibilité, elle a son courant et son réseau propres.",
+      "alt": [
+        "Répartir les pods sur trois d'entre elles survit à l'incendie d'un centre."
+      ],
+      "fact": "Les latences entre elles, dans une même région, restent de l'ordre de la milliseconde."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 11,
+      "col": 7,
+      "answer": "QUOTA",
+      "clue": "Limite de ressources par namespace : pas plus de 20 CPU pour cette équipe.",
+      "alt": [
+        "Plafond fixé par l'admin pour qu'une équipe ne prenne pas toutes les machines."
+      ],
+      "fact": "Avec lui, chaque pod doit déclarer ses besoins en CPU et en mémoire."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 13,
+      "col": 2,
+      "answer": "HPA",
+      "clue": "Objet Kubernetes qui ajuste le nombre de copies d'une appli selon le CPU.",
+      "alt": [
+        "Trois lettres : `minReplicas: 2`, `maxReplicas: 10`, cible 70 % de CPU."
+      ],
+      "fact": "Il vérifie les métriques toutes les 15 secondes par défaut."
+    }
+  ]
+}

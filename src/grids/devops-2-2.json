@@ -1,0 +1,255 @@
+{
+  "id": "devops-2-2",
+  "theme": "devops",
+  "level": 2,
+  "grid": 2,
+  "title": "Configurer l'application",
+  "dense": true,
+  "width": 11,
+  "height": 17,
+  "mystery": {
+    "answer": "PARAMETRAGE",
+    "clue": "Réglages extérieurs au code : adresse de la base, clés, options, lus au démarrage.",
+    "fact": "La méthode des douze facteurs demande de le ranger dans les variables d'environnement.",
+    "cells": [
+      [
+        5,
+        3
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        16,
+        1
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        14,
+        9
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        13,
+        4
+      ],
+      [
+        16,
+        5
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "PREPROD",
+      "clue": "Environnement qui doit avoir les mêmes réglages que la prod, sauf les secrets.",
+      "alt": [
+        "Si ses réglages diffèrent de la prod, ses tests ne prouvent plus grand-chose."
+      ],
+      "fact": "D'un environnement à l'autre, on change seulement les variables, jamais le paquet."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 8,
+      "answer": "LOG",
+      "clue": "11e facteur : le traiter comme un flux d'événements, pas comme un fichier.",
+      "alt": [
+        "Ligne horodatée écrite par l'appli à chaque événement important."
+      ],
+      "fact": "Un format JSON par ligne le rend facile à chercher dans un outil centralisé."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "STDOUT",
+      "clue": "L'appli écrit ses journaux ici, simplement, et la plateforme les collecte.",
+      "alt": [
+        "La sortie standard : `System.out` en Java, numéro 1 sous Unix."
+      ],
+      "fact": "Rediriger vers un fichier, archiver, faire tourner : c'est le travail de la plateforme."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "PROPRIETES",
+      "clue": "Fichier `.properties` de Spring : des paires clé=valeur pour régler l'appli.",
+      "alt": [
+        "`server.port=8080` : une ligne d'un fichier de ce type, au format clé=valeur."
+      ],
+      "fact": "Une variable d'environnement `SERVER_PORT` l'emporte sur la valeur écrite dans ce fichier."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "DEFAUT",
+      "clue": "Valeur utilisée quand rien n'est fourni : `${PORT:8080}` en Spring.",
+      "alt": [
+        "Valeur de repli, prévue dans le code, si la variable n'existe pas."
+      ],
+      "fact": "Un mot de passe ne doit jamais avoir de valeur de repli : mieux vaut refuser de démarrer."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "DOTENV",
+      "clue": "Fichier `.env` local qui charge des variables, jamais commité.",
+      "alt": [
+        "`DB_URL=…` ligne par ligne, dans un fichier caché à la racine du projet."
+      ],
+      "fact": "Docker Compose lit automatiquement ce fichier s'il se trouve à côté du fichier compose."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 12,
+      "col": 3,
+      "answer": "SANSETAT",
+      "clue": "Se dit d'une appli qui ne garde rien en mémoire entre deux requêtes (stateless).",
+      "alt": [
+        "Une instance peut mourir à tout moment : les sessions vont dans Redis, pas en mémoire."
+      ],
+      "fact": "C'est ce qui permet d'ajouter ou de retirer des copies de l'appli sans rien perdre."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 16,
+      "col": 1,
+      "answer": "RELEASE",
+      "clue": "5e facteur : build, ___, run. Le paquet plus les réglages d'un environnement.",
+      "alt": [
+        "Étape qui associe un paquet et ses réglages, avec un numéro unique."
+      ],
+      "fact": "On ne la modifie jamais : on en crée une nouvelle à chaque changement."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "VERSION",
+      "clue": "Chaque paquet en a une unique, pour savoir exactement ce qui tourne.",
+      "alt": [
+        "`/actuator/info` l'affiche : elle dit quel paquet est déployé."
+      ],
+      "fact": "L'afficher dans l'appli aide beaucoup pendant un incident."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "PROCESSUS",
+      "clue": "6e facteur : lancer l'appli comme un ou plusieurs ___ sans état.",
+      "alt": [
+        "Programme en cours d'exécution, avec son PID, que le système peut arrêter."
+      ],
+      "fact": "La commande `ps` liste ceux qui tournent sur une machine Linux."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "DOUZE",
+      "clue": "The ___-Factor App : la méthode de Heroku pour des applis prêtes pour le cloud.",
+      "alt": [
+        "Nombre de règles (facteurs) d'une méthode célèbre de 2011 pour le SaaS."
+      ],
+      "fact": "Adam Wiggins, cofondateur de Heroku, l'a publiée en 2011."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 7,
+      "col": 0,
+      "answer": "CODEBASE",
+      "clue": "1er facteur : une seule base de code suivie dans Git, déployée partout.",
+      "alt": [
+        "Un dépôt, plusieurs déploiements : c'est la règle du premier facteur."
+      ],
+      "fact": "Deux applis qui partagent du code en font une bibliothèque, pas un dépôt commun."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 5,
+      "answer": "DEV",
+      "clue": "Profil `___` : les réglages du poste local, avec une base de test.",
+      "alt": [
+        "L'environnement où les journaux sont bavards et les données fausses."
+      ],
+      "fact": "Spring active un profil avec `spring.profiles.active`."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 7,
+      "col": 7,
+      "answer": "FREEZE",
+      "clue": "Gel des changements : pendant cette période, même les réglages ne bougent plus.",
+      "alt": [
+        "Période sans mise en ligne, avant un gros événement commercial."
+      ],
+      "fact": "Une correction urgente peut passer quand même, avec une validation renforcée."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 11,
+      "col": 4,
+      "answer": "PARITE",
+      "clue": "Garder les environnements semblables : même base, mêmes versions, livraisons fréquentes.",
+      "alt": [
+        "Le 10e facteur : réduire l'écart entre là où l'on code et là où ça tourne."
+      ],
+      "fact": "Utiliser H2 en local et PostgreSQL en prod est l'exemple classique d'écart à éviter."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 12,
+      "col": 9,
+      "answer": "ADMIN",
+      "clue": "12e facteur : les tâches d'___ (migration, script) tournent comme l'appli.",
+      "alt": [
+        "Tâche ponctuelle, comme une migration de base, lancée avec le même code que l'appli."
+      ],
+      "fact": "On évite ainsi un script lancé à la main avec une ancienne version du code."
+    }
+  ]
+}

@@ -72,18 +72,20 @@ test("ordinateur : le prochain niveau est sélectionné, un clic montre le déta
 test("ordinateur : bouton du panneau et clavier (Entrée pour choisir, Entrée pour jouer)", async ({ page }) => {
   await seed(page, {});
   await page.goto("./#/");
-  const git3 = page.locator('.gitgraph a.level[href="#/tests/3"]');
-  await git3.focus();
+  // Une branche dont le niveau 3 tient encore en une seule grille (les branches à 5 grilles par niveau le verrouillent)
+  const niveau3 = page.locator('.gitgraph a.level:not(.sgrid)[href$="/3"]').first();
+  const theme = (await niveau3.getAttribute("data-theme"))!;
+  await niveau3.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator(".gg-detail h3")).toHaveText(`Niveau 3 · ${loadGrid("tests", 3).title}`);
+  await expect(page.locator(".gg-detail h3")).toHaveText(`Niveau 3 · ${loadGrid(theme, 3).title}`);
   await expect(page).toHaveURL(/#\/$/);
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#\/tests\/3$/);
+  await expect(page).toHaveURL(new RegExp(`#/${theme}/3$`));
 
   await page.goto("./#/");
-  await page.locator('.gitgraph a.level[href="#/tests/1"]').click();
+  await page.locator(`.gitgraph a.level[href="#/${theme}/1"]`).click();
   await page.locator(".gg-detail .gg-play").click();
-  await expect(page).toHaveURL(/#\/tests\/1$/);
+  await expect(page).toHaveURL(new RegExp(`#/${theme}/1$`));
 });
 
 test("#267 HEAD marque ce qu'il reste à jouer, un seul marqueur, y compris quand tout est fini", async ({ page }) => {
