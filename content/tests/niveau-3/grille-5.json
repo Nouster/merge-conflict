@@ -1,0 +1,122 @@
+{
+  "theme": "tests",
+  "level": 3,
+  "title": "Tester les tests",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "MUTATION",
+    "clue": "Test de ___ : modifier le code exprès et vérifier qu'au moins un test échoue.",
+    "fact": "Si tous les tests restent verts après une modification du code, ils ne vérifiaient pas cette ligne."
+  },
+  "words": [
+    {
+      "answer": "MUTANT",
+      "clue": "Copie du code avec une petite modification, comme `>` changé en `>=`.",
+      "alt": ["Version altérée du programme que les tests doivent détecter."],
+      "fact": "Un outil en génère des centaines ; chacun est testé avec toute la suite."
+    },
+    {
+      "answer": "PITEST",
+      "clue": "Outil Java de test de mutation, lancé par `mvn …:mutationCoverage`.",
+      "alt": ["Outil qui modifie le bytecode Java et rejoue les tests contre chaque version altérée."],
+      "fact": "On l'appelle aussi PIT ; il produit un rapport HTML proche de celui de JaCoCo."
+    },
+    {
+      "answer": "SURVIVANT",
+      "clue": "Se dit d'une version altérée du code que les tests n'ont pas détectée.",
+      "alt": ["Code modifié que personne n'a remarqué : signe d'un trou dans les assertions."],
+      "fact": "Chacun pointe une ligne exécutée mais mal vérifiée."
+    },
+    {
+      "answer": "SNAPSHOT",
+      "clue": "Test de ___ : on compare la sortie à une copie enregistrée la première fois.",
+      "alt": ["Instantané d'un résultat (JSON, HTML) gardé comme référence pour les prochaines fois."],
+      "fact": "Le piège : accepter la nouvelle version sans la relire, et valider un bug."
+    },
+    {
+      "answer": "GOLDEN",
+      "clue": "Fichier ___ (master) : la sortie de référence, relue par un humain, à laquelle on compare.",
+      "alt": ["Se dit du fichier de sortie attendu, gardé dans le dépôt."],
+      "fact": "Très utilisé pour tester les compilateurs et les générateurs de documents."
+    },
+    {
+      "answer": "ORACLE",
+      "clue": "Ce qui dit si un résultat est juste : une valeur attendue, une règle, un autre programme.",
+      "alt": ["Source de vérité d'un test, parfois difficile à trouver pour un calcul complexe."],
+      "fact": "Quand il manque, on compare deux versions du programme entre elles."
+    },
+    {
+      "answer": "SHRINKING",
+      "clue": "Après un échec, réduire l'exemple aléatoire au plus petit cas qui échoue encore.",
+      "alt": ["Ce que fait l'outil d'un contre-exemple : il le simplifie avant de l'afficher."],
+      "fact": "Une liste de 200 nombres peut ainsi se réduire à `[0, -1]`."
+    },
+    {
+      "answer": "VISUEL",
+      "clue": "Test ___ : comparer des captures d'écran au pixel près.",
+      "alt": ["Se dit d'un test qui détecte un bouton décalé ou une couleur changée."],
+      "fact": "Playwright le fait avec `expect(page).toHaveScreenshot()`."
+    },
+    {
+      "answer": "FORALL",
+      "clue": "`@___ int a, @___ int b` : l'outil tire des valeurs au hasard pour ces paramètres.",
+      "alt": ["Annotation : « pour toutes » les valeurs d'un paramètre, la propriété doit tenir."],
+      "fact": "Par défaut, jqwik essaie chaque propriété avec 1 000 combinaisons."
+    },
+    {
+      "answer": "TUE",
+      "clue": "Un code altéré est ___ quand au moins un test échoue contre lui.",
+      "alt": ["Se dit d'un code altéré détecté : un test est passé au rouge."],
+      "fact": "Le score de mutation est la part des mutants ainsi éliminés."
+    },
+    {
+      "answer": "JQWIK",
+      "clue": "Bibliothèque de tests par propriétés pour JUnit 5, au nom imprononçable.",
+      "alt": ["Moteur JUnit 5 qui génère les entrées et réduit les contre-exemples."],
+      "fact": "Son nom se prononce comme « quick », un clin d'œil à QuickCheck."
+    },
+    {
+      "answer": "EQUIVALENT",
+      "clue": "Code altéré ___ : modifié, mais il se comporte exactement comme l'original.",
+      "alt": ["Se dit d'une modification qu'aucun test ne peut détecter, car elle ne change rien."],
+      "fact": "Ils faussent le score : il faut les repérer à la main."
+    },
+    {
+      "answer": "PROPERTY",
+      "clue": "Test « ___-based » : une règle vérifiée sur des centaines d'entrées générées.",
+      "alt": ["Mot anglais des tests par propriétés, comme « inverser deux fois rend la liste »."],
+      "fact": "L'approche vient de QuickCheck, créé pour Haskell en 1999."
+    },
+    {
+      "answer": "FUZZING",
+      "clue": "Bombarder un programme d'entrées malformées pour le faire planter.",
+      "alt": ["Technique qui cherche surtout des failles de sécurité et des plantages."],
+      "fact": "Jazzer apporte cette technique à la JVM, guidée par la couverture du code."
+    },
+    {
+      "answer": "ASSERTJ",
+      "clue": "`assertThat(liste).containsExactly(1, 2)` : la bibliothèque d'assertions fluides.",
+      "alt": ["Bibliothèque d'assertions Java qui produit des messages d'échec très lisibles."],
+      "fact": "Ses assertions s'enchaînent comme une phrase : `isNotNull().startsWith(\"A\")`."
+    },
+    {
+      "answer": "COUT",
+      "clue": "Celui de cette technique est élevé : toute la suite rejouée pour chaque code altéré.",
+      "alt": ["Prix en temps de calcul, qui pousse à limiter les mutations au code modifié."],
+      "fact": "Pitest peut ne traiter que les fichiers changés dans la pull request."
+    },
+    {
+      "answer": "REFACTORING",
+      "clue": "Des tests solides contre les mutants rendent ce remaniement du code sans risque.",
+      "alt": ["Améliorer la structure du code sans changer son comportement."],
+      "fact": "Ce sont les tests qui le rendent sûr : sans eux, on change à l'aveugle."
+    },
+    {
+      "answer": "TDD",
+      "clue": "Avec lui, peu de modifications passent inaperçues : chaque ligne naît pour un test.",
+      "alt": ["Méthode où le test est écrit avant le code."],
+      "fact": "Le test de mutation est un bon moyen de vérifier qu'il est bien pratiqué."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "theme": "sql",
+  "level": 3,
+  "title": "Requêtes avancées",
+  "seed": 4,
+  "dense": true,
+  "mystery": {
+    "answer": "WITH",
+    "clue": "Mot-clé qui nomme une sous-requête avant de l'utiliser, comme une table temporaire.",
+    "fact": "On appelle ce bloc une CTE, pour « common table expression »."
+  },
+  "words": [
+    {
+      "answer": "RECURSIVE",
+      "clue": "`WITH ___ ...` : une requête qui se rappelle pour parcourir un arbre ou une hiérarchie.",
+      "alt": ["Mot-clé de `WITH` qui permet à une requête nommée de se lire elle-même, étage par étage."],
+      "fact": "Sans condition d'arrêt, elle boucle : on limite la profondeur ou on vise une fin."
+    },
+    {
+      "answer": "PARTITION",
+      "clue": "`OVER (___ BY ville)` : le calcul repart de zéro pour chaque ville.",
+      "alt": ["Découpage des lignes en groupes pour une fonction de fenêtre, sans les fusionner."],
+      "fact": "Contrairement à `GROUP BY`, chaque ligne reste dans le résultat."
+    },
+    {
+      "answer": "RANK",
+      "clue": "`___() OVER (ORDER BY score DESC)` : 1, 2, 2, 4… les ex-aequo partagent leur place.",
+      "alt": ["Fonction de fenêtre qui classe les lignes et laisse un trou après une égalité."],
+      "fact": "`DENSE_RANK` ne laisse pas de trou : 1, 2, 2, 3."
+    },
+    {
+      "answer": "LAG",
+      "clue": "`___(prix) OVER (ORDER BY jour)` : le prix de la ligne précédente.",
+      "alt": ["Fonction de fenêtre qui lit une valeur de la ligne d'avant, pour calculer une variation."],
+      "fact": "Sur la première ligne, il n'y a rien avant : elle renvoie `NULL`."
+    },
+    {
+      "answer": "LEAD",
+      "clue": "`___(date) OVER (ORDER BY date)` : la date de la ligne suivante.",
+      "alt": ["Fonction de fenêtre qui regarde la ligne d'après, sans auto-jointure."],
+      "fact": "Son second argument dit de combien de lignes avancer : 1 par défaut."
+    },
+    {
+      "answer": "FENETRE",
+      "clue": "Fonction de ___ : `SUM(x) OVER (...)` calcule sur des lignes voisines sans les regrouper.",
+      "alt": ["Ensemble de lignes que voit une fonction `OVER`, autour de la ligne courante."],
+      "fact": "On la règle dans `OVER (...)` : partition, ordre et bornes."
+    },
+    {
+      "answer": "CUMUL",
+      "clue": "`SUM(montant) OVER (ORDER BY jour)` : le total qui grandit jour après jour.",
+      "alt": ["Somme courante : chaque ligne ajoute sa valeur au total des lignes précédentes."],
+      "fact": "Avec `ORDER BY` dans `OVER`, `SUM` devient ce total progressif."
+    },
+    {
+      "answer": "INTERSECT",
+      "clue": "Entre deux `SELECT`, ne garde que les lignes présentes dans les deux.",
+      "alt": ["Opérateur d'ensemble : ce que deux résultats ont en commun."],
+      "fact": "Les deux requêtes doivent avoir le même nombre de colonnes, de types compatibles."
+    },
+    {
+      "answer": "EXCEPT",
+      "clue": "`SELECT id FROM client ___ SELECT client_id FROM commande` : les clients sans commande.",
+      "alt": ["Opérateur d'ensemble : les lignes du premier résultat absentes du second."],
+      "fact": "Oracle l'appelle `MINUS` ; il retire aussi les doublons."
+    },
+    {
+      "answer": "CORRELEE",
+      "clue": "Sous-requête ___ : elle utilise une colonne de la requête principale, ligne par ligne.",
+      "alt": ["Se dit d'une sous-requête qui dépend de la ligne courante de la requête qui l'entoure."],
+      "fact": "Elle peut être relancée pour chaque ligne : on la remplace souvent par une jointure."
+    },
+    {
+      "answer": "SOUSREQUETE",
+      "clue": "`WHERE prix > (SELECT AVG(prix) FROM produit)` : un `SELECT` dans un autre.",
+      "alt": ["Requête placée entre parenthèses à l'intérieur d'une autre requête."],
+      "fact": "Dans un `IN`, si elle renvoie un `NULL`, un `NOT IN` ne garde plus aucune ligne."
+    },
+    {
+      "answer": "GROUP",
+      "clue": "Avec `BY`, il fusionne les lignes ; `OVER` calcule sans fusionner.",
+      "alt": ["`___ BY` : une ligne par paquet, là où une fenêtre garde chaque ligne."],
+      "fact": "On peut l'utiliser avant une fenêtre : `RANK() OVER (ORDER BY SUM(x))`."
+    },
+    {
+      "answer": "CASE",
+      "clue": "`SUM(___ WHEN statut = 'payé' THEN montant END)` : un total sous condition.",
+      "alt": ["Expression `WHEN ... THEN ... END` utilisée pour un tableau croisé."],
+      "fact": "Placée dans un agrégat, elle sert à faire pivoter des lignes en colonnes."
+    },
+    {
+      "answer": "SUM",
+      "clue": "`___(x) OVER (PARTITION BY y)` : le total du groupe, recopié sur chaque ligne.",
+      "alt": ["Fonction d'agrégat qui devient fonction de fenêtre avec `OVER`."],
+      "fact": "Pour une part en pourcentage : `x * 100.0 / ___(x) OVER ()`."
+    },
+    {
+      "answer": "AVG",
+      "clue": "`___(note) OVER (PARTITION BY classe)` : la moyenne de la classe sur chaque ligne d'élève.",
+      "alt": ["Moyenne qui, avec `OVER`, s'affiche à côté de chaque ligne au lieu de les fusionner."],
+      "fact": "Une moyenne glissante sur 7 jours : `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`."
+    },
+    {
+      "answer": "ORPHELIN",
+      "clue": "`EXCEPT` ou `NOT EXISTS` le retrouvent : une ligne dont le parent a disparu.",
+      "alt": ["Enfant dont la clé étrangère ne correspond plus à aucune ligne parente."],
+      "fact": "Une clé étrangère activée l'empêche de naître."
+    },
+    {
+      "answer": "UNION",
+      "clue": "Opérateur qui empile deux résultats ; avec `ALL`, il garde les doublons.",
+      "alt": ["Entre deux `SELECT`, il additionne les lignes au lieu de les croiser."],
+      "fact": "Sans `ALL`, il trie pour retirer les doublons : c'est plus lent."
+    },
+    {
+      "answer": "WINDOW",
+      "clue": "`___ w AS (PARTITION BY ville)` : nomme une fenêtre pour la réutiliser.",
+      "alt": ["Clause qui donne un nom à un `OVER (...)` utilisé par plusieurs fonctions."],
+      "fact": "Elle se place après `HAVING` et avant `ORDER BY`."
+    }
+  ]
+}

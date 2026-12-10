@@ -1,0 +1,223 @@
+{
+  "id": "tests-1-2",
+  "theme": "tests",
+  "level": 1,
+  "grid": 2,
+  "title": "Écrire son premier test",
+  "dense": true,
+  "width": 13,
+  "height": 14,
+  "mystery": {
+    "answer": "ASSERTION",
+    "clue": "Ce que vérifie chaque test : une affirmation sur le résultat, vraie ou fausse.",
+    "fact": "Un test sans elle passe toujours : il exécute du code, mais ne vérifie rien.",
+    "cells": [
+      [
+        11,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        11,
+        7
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "ASSERTTRUE",
+      "clue": "`___(panier.estVide())` : vérifie qu'une condition est vraie.",
+      "alt": [
+        "Assertion qui attend un booléen égal à `true`."
+      ],
+      "fact": "En cas d'échec, son message dit seulement « expected true » : on lui ajoute souvent une explication."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 5,
+      "col": 6,
+      "answer": "ATTENDU",
+      "clue": "Premier argument de l'assertion d'égalité : la valeur que le test espère.",
+      "alt": [
+        "Résultat écrit à l'avance dans le test, auquel on compare ce que le code renvoie."
+      ],
+      "fact": "L'écrire à la main, et pas en recopiant la sortie du programme, évite de valider un bug."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "NOMMAGE",
+      "clue": "`totalVideVautZero()` plutôt que `test1()` : soigner celui des tests aide à les lire.",
+      "alt": [
+        "Choisir pour chaque test un nom qui dit la situation et le résultat espéré."
+      ],
+      "fact": "Un bon nom de test se lit comme une phrase dans le rapport d'exécution."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "ANNOTATION",
+      "clue": "`@Test` en est une : posée sur une méthode, elle la déclare comme test.",
+      "alt": [
+        "Marque en `@…` que le framework lit pour savoir quelles méthodes lancer."
+      ],
+      "fact": "Une méthode de test oubliée sans `@Test` ne tourne jamais, et personne ne s'en aperçoit."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 11,
+      "col": 3,
+      "answer": "ARRANGE",
+      "clue": "Premier A du motif AAA : préparer les objets et les données du test.",
+      "alt": [
+        "`// ___` : le commentaire qui ouvre souvent un test, avant l'appel testé."
+      ],
+      "fact": "Le motif « Arrange, Act, Assert » a été popularisé par Bill Wake en 2001."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 13,
+      "col": 1,
+      "answer": "ASSERTEQUALS",
+      "clue": "`___(4, calc.ajouter(2, 2))` : vérifie que deux valeurs sont égales.",
+      "alt": [
+        "L'assertion la plus utilisée : la valeur espérée d'abord, la valeur réelle ensuite."
+      ],
+      "fact": "Inverser ses deux arguments ne change pas le résultat, mais rend le message d'échec trompeur."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "OBTENU",
+      "clue": "Dans un message d'échec, la valeur après « but was » : ce que le code a renvoyé.",
+      "alt": [
+        "Le résultat réel du code testé, comparé à la valeur espérée."
+      ],
+      "fact": "Dans un message d'échec JUnit, il apparaît après « but was »."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "JUNIT",
+      "clue": "Le framework de test le plus utilisé en Java, dans sa version 5 dite « Jupiter ».",
+      "alt": [
+        "`@Test` vient de ce framework, présent dans presque tout projet Java."
+      ],
+      "fact": "Maven et Gradle lancent ses tests automatiquement à chaque construction du projet."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "ASSERTALL",
+      "clue": "`___(() -> …, () -> …)` : lance plusieurs vérifications et les signale toutes.",
+      "alt": [
+        "Groupe des vérifications sans s'arrêter à la première qui échoue."
+      ],
+      "fact": "Sans elle, la première assertion fausse arrête le test et cache les suivantes."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 5,
+      "col": 2,
+      "answer": "DELTA",
+      "clue": "`…(0.3, 0.1 + 0.2, 0.0001)` : le troisième argument, l'écart toléré.",
+      "alt": [
+        "Tolérance donnée quand on compare deux nombres à virgule."
+      ],
+      "fact": "En Java, `0.1 + 0.2` vaut 0.30000000000000004 : sans tolérance, le test échoue."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "EGALITE",
+      "clue": "L'assertion la plus courante la vérifie entre deux valeurs, avec `equals()`.",
+      "alt": [
+        "Entre deux objets, elle se teste avec `equals()`, pas avec `==`."
+      ],
+      "fact": "Si une classe ne redéfinit pas `equals()`, deux objets identiques en apparence restent différents."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 8,
+      "col": 4,
+      "answer": "ENTREE",
+      "clue": "Valeur donnée à la méthode testée : la donnée de départ d'un cas de test.",
+      "alt": [
+        "Ce qu'on passe à la fonction testée, par opposition à ce qu'elle renvoie."
+      ],
+      "fact": "Pour chaque valeur de ce type, on se demande : que doit renvoyer le code ?"
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 11,
+      "col": 6,
+      "answer": "ACT",
+      "clue": "Deuxième A du motif AAA : appeler la méthode que l'on teste, une seule fois.",
+      "alt": [
+        "Étape du milieu d'un test : on lance le code testé, entre préparation et vérification."
+      ],
+      "fact": "Si cette étape contient plusieurs appels, le test vérifie sans doute trop de choses à la fois."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 11,
+      "col": 12,
+      "answer": "CAS",
+      "clue": "Une situation précise à vérifier : une entrée et le résultat qu'on attend.",
+      "alt": [
+        "Panier vide, panier plein, remise négative : chacun en est un pour le même code."
+      ],
+      "fact": "On en écrit un pour le cas normal, puis pour les limites et les erreurs."
+    }
+  ]
+}

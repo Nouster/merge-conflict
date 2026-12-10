@@ -1,0 +1,279 @@
+{
+  "id": "tests-3-2",
+  "theme": "tests",
+  "level": 3,
+  "grid": 2,
+  "title": "Tester avec les vrais services",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "INTEGRATION",
+    "clue": "Test d'___ : vérifier que plusieurs parties marchent ensemble, base comprise.",
+    "fact": "Plus lent qu'un test unitaire, il attrape ce que les doublures cachent : SQL faux, configuration oubliée.",
+    "cells": [
+      [
+        2,
+        7
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        12,
+        11
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        12,
+        1
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "DEMARRAGE",
+      "clue": "Celui du contexte Spring prend des secondes : on évite de le refaire à chaque classe.",
+      "alt": [
+        "Phase lente d'un test d'intégration : lancer l'application et ses services."
+      ],
+      "fact": "Changer de configuration d'une classe à l'autre oblige Spring à tout relancer."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "CONTAINERS",
+      "clue": "Test___ : la bibliothèque qui lance une vraie base PostgreSQL dans Docker.",
+      "alt": [
+        "Ceux de Docker, démarrés pour la durée d'un test puis jetés."
+      ],
+      "fact": "La bibliothèque existe aussi pour Kafka, Redis, Elasticsearch et des dizaines d'autres services."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "NETTOYAGE",
+      "clue": "Vider les tables entre deux tests, pour que l'un ne voie pas les données de l'autre.",
+      "alt": [
+        "Remise à zéro des données après un test qui écrit en base."
+      ],
+      "fact": "Une transaction annulée à la fin de chaque test fait ce travail sans effort."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "EMBARQUEE",
+      "clue": "Base ___ : H2 tourne dans la même JVM que les tests, en mémoire.",
+      "alt": [
+        "Se dit d'une base lancée à l'intérieur de l'application, sans serveur à part."
+      ],
+      "fact": "Pratique mais trompeuse : son SQL diffère parfois de celui de la vraie base."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "WIREMOCK",
+      "clue": "Faux serveur HTTP qui répond ce qu'on lui dit, pour simuler une API externe.",
+      "alt": [
+        "`stubFor(get(\"/meteo\").willReturn(ok(…)))` : programmer ce faux serveur."
+      ],
+      "fact": "Il peut aussi simuler une API lente ou en panne, pour tester les délais d'attente."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 12,
+      "col": 5,
+      "answer": "FIXTURE",
+      "clue": "Les données de départ chargées en base avant un test d'intégration.",
+      "alt": [
+        "Jeu de données fixe préparé pour que chaque test parte du même état."
+      ],
+      "fact": "On les écrit souvent en SQL, avec `@Sql(\"/jeu-de-donnees.sql\")`."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "TRANCHE",
+      "clue": "Test de ___ : `@DataJpaTest` ne démarre que la couche d'accès aux données.",
+      "alt": [
+        "Morceau de l'application chargé seul, plus vite que le contexte entier."
+      ],
+      "fact": "Spring Boot en propose pour le web, JPA, JSON, Redis… chacune avec sa propre annotation."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "MOCKMVC",
+      "clue": "Outil Spring qui envoie de fausses requêtes HTTP au contrôleur, sans vrai serveur.",
+      "alt": [
+        "`perform(get(\"/clients/1\")).andExpect(status().isOk())`, c'est lui."
+      ],
+      "fact": "Il passe par toute la chaîne Spring MVC : filtres, conversion JSON, validation."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "DOUBLURE",
+      "clue": "Un test d'intégration en utilise moins qu'un test isolé : il veut du vrai.",
+      "alt": [
+        "Remplaçant d'une dépendance réelle pendant un test."
+      ],
+      "fact": "On garde souvent la vraie base mais on simule les services externes payants."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "MOCK",
+      "clue": "Spring sait en placer un dans son contexte, à la place d'un vrai service.",
+      "alt": [
+        "Fausse dépendance programmée, même au milieu d'un test d'intégration."
+      ],
+      "fact": "Trop en utiliser dans un test d'intégration lui fait perdre son intérêt."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "TEST",
+      "clue": "`@SpringBoot___` : l'annotation qui démarre toute l'application Spring.",
+      "alt": [
+        "Avec `@SpringBoot___`, le contexte Spring entier est chargé avant la classe."
+      ],
+      "fact": "Le contexte démarré est mis en cache : les classes qui ont la même configuration le partagent."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 10,
+      "answer": "RESEAU",
+      "clue": "Ce que les tests d'intégration traversent, avec ses lenteurs et ses pannes.",
+      "alt": [
+        "Ce qui sépare l'appli d'une API externe, et qu'un faux serveur HTTP remplace en test."
+      ],
+      "fact": "Un test qui l'utilise vers Internet peut échouer un jour sans que le code ait changé."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 3,
+      "answer": "JETABLE",
+      "clue": "Se dit d'une base créée pour un test et détruite juste après.",
+      "alt": [
+        "Environnement qu'on peut casser sans regret : il sera recréé neuf."
+      ],
+      "fact": "Les conteneurs Docker rendent ces bases gratuites à créer et à détruire."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "FAKE",
+      "clue": "Une base en mémoire en est un : réaliste, mais pas tout à fait la vraie.",
+      "alt": [
+        "Implémentation simplifiée qui fonctionne vraiment, faite pour les tests."
+      ],
+      "fact": "Il évite le réseau, mais peut se comporter un peu différemment du vrai service."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 7,
+      "col": 6,
+      "answer": "UNITAIRE",
+      "clue": "Plus rapide, il ne vérifie pas que les classes marchent ensemble.",
+      "alt": [
+        "Test d'une classe seule, l'opposé du test qui assemble plusieurs couches."
+      ],
+      "fact": "Une base de ces tests rapides, quelques tests d'intégration au-dessus : c'est la pyramide."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 9,
+      "col": 1,
+      "answer": "SCENARIO",
+      "clue": "Suite d'étapes d'un vrai usage : créer un compte, se connecter, commander.",
+      "alt": [
+        "Parcours complet qu'un test d'intégration rejoue de bout en bout."
+      ],
+      "fact": "Peu nombreux mais précieux, ils vérifient les chemins vitaux de l'application."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 11,
+      "col": 8,
+      "answer": "STUB",
+      "clue": "Un faux serveur HTTP qui renvoie toujours la même réponse joue ce rôle.",
+      "alt": [
+        "Fausse dépendance qui renvoie des réponses toutes prêtes, sans rien vérifier."
+      ],
+      "fact": "Les outils de faux serveurs HTTP appellent d'ailleurs « stubs » leurs réponses programmées."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 11,
+      "col": 10,
+      "answer": "PROFIL",
+      "clue": "Spring en active un au démarrage, avec sa propre configuration : dev, test ou prod.",
+      "alt": [
+        "Jeu de réglages choisi au lancement ; `application-test.yml` va avec le sien."
+      ],
+      "fact": "Le fichier `application-test.yml` n'est lu que lorsque celui-ci est actif."
+    }
+  ]
+}
