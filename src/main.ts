@@ -13,6 +13,7 @@ import { levelInfo, levelUnlocked, ringLabel } from "./levelcore";
 import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
+import { nextBadgeLine } from "./badges";
 import { ensureGradeSeen, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
 import { clearGridSave, discoverTrack, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage } from "./profile";
@@ -189,6 +190,7 @@ function home() {
       h("p", { class: "muted small" }, LEVELS.find((l) => l.level === level)?.summary ?? ""),
       h("p", { class: "muted small" }, `${unlocked}/${words.length} notions débloquées sur cette grille`),
       ...levelLines(theme, level),
+      ...[nextBadgeLine(theme) ?? []].flat(),
       h("a", { class: "btn primary gg-play", href }, p ? "Rejouer" : multi && lv.next === k - 1 ? `Jouer la suivante · grille ${k}` : "git checkout → Jouer"),
     );
   };
