@@ -371,7 +371,7 @@ test("accueil : niveau à plusieurs grilles, la grille suivante se lance d'un to
   const l1 = page.locator('.gg-lvl[data-theme="poo"][data-level="1"]');
   await expect(l1).toContainText("2/5 grilles");
   await expect(page.locator(".gg-sum")).toContainText("✓ 2 grilles jouées");
-  await expect(page.locator('.gg-lvlock[data-level="2"]')).toContainText("🔒 encore 3 grilles");
+  await expect(page.locator('.gg-lvlock[data-theme="poo"][data-level="2"]')).toContainText("🔒 encore 3 grilles");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   const box = await page.locator(".gitgraph a.level.next").boundingBox();
   expect(box!.height).toBeGreaterThanOrEqual(44); // zone tactile

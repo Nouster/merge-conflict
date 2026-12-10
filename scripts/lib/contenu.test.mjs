@@ -16,16 +16,31 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     // #178 POO niveau 1 : notions de base de Java, déjà vues sous un autre angle ailleurs (Ansible, SQL, Tests, DevOps)
     BOUCLE: ["iac-2", "poo-1-4"],
     IMPORT: ["iac-3", "poo-1-3"],
-    INDEX: ["poo-1-4", "sql-2"],
+    INDEX: ["git-1-2", "poo-1-4", "sql-2"],
     NULL: ["poo-1-2", "sql-2"],
     PARAMETRE: ["poo-1-2", "tests-2"],
     TYPE: ["poo-1-2", "sql-1"],
     VARIABLE: ["devops-2", "poo-1-2"],
+    // #178 Git niveau 1 : vocabulaire de base déjà vu sous un autre angle (SQL, Web/API, IaC, Sécurité, DevOps, POO)
+    ALIAS: ["git-1-5", "poo-3-3", "sql-2"],
+    HOTE: ["git-1-4", "iac-1"],
+    HTTPS: ["git-1-4", "securite-1"],
+    MAIN: ["git-1-3", "poo-1"],
+    PATCH: ["git-1-5", "web-2"],
+    SERVEUR: ["devops-1", "git-1-4"],
+    SSH: ["git-1-4", "iac-1"],
+    VERSION: ["devops-1", "git-1-5"],
+    // #178 Git niveaux 2 et 3 : une release (DevOps), un modèle (patterns), une clé (SQL), un secret ou une rotation (DevOps, Sécurité), une signature (POO)
+    CLE: ["git-3-4", "sql-1"],
+    RELEASE: ["devops-1", "git-2-5"],
+    ROTATION: ["git-3-4", "securite-3"],
+    SECRET: ["devops-3", "git-3-4"],
+    SIGNATURE: ["git-3-4", "poo-1-5"],
+    TEMPLATE: ["git-2-3", "patterns-3"],
     // #178 POO niveau 2 : la collection Java (interface), la classe interne (`INNER JOIN` en SQL)
     COLLECTION: ["iac-2", "poo-2-4"],
     INNER: ["poo-2-5", "sql-2"],
     // #178 POO niveau 3 : l'alias de deux références (`AS` en SQL), `clone()` d'un objet (`git clone`), le contrat d'une méthode (contrat de test)
-    ALIAS: ["poo-3-3", "sql-2"],
     CLONE: ["git-1", "poo-3-3"],
     CONTRAT: ["poo-3-5", "tests-3"],
     CACHE: ["devops-2", "web-3"],

@@ -49,7 +49,7 @@ test("grilles jouées repliées, la suivante à jouer, le niveau d'après reste 
   const next = page.locator(".gitgraph a.level.next");
   await expect(next).toHaveAttribute("href", "#/poo/1/3");
   await expect(next).toContainText("grille 3 · ");
-  await expect(page.locator('.gg-lvlock[data-level="2"]')).toContainText("🔒 encore 3 grilles");
+  await expect(page.locator('.gg-lvlock[data-theme="poo"][data-level="2"]')).toContainText("🔒 encore 3 grilles");
   await sum.click(); // on montre toutes les grilles jouées
   await expect(page.locator('.gitgraph a.level.done[data-theme="poo"][data-level="1"]')).toHaveCount(2);
   await page.locator(".gg-sum").click();
@@ -58,10 +58,10 @@ test("grilles jouées repliées, la suivante à jouer, le niveau d'après reste 
   // 4 grilles sur 5 : le niveau 2 reste verrouillé, les checks n'y changent rien
   await page.evaluate((p) => localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(p)), Object.fromEntries(ids.slice(0, 4).map((id) => [id, { best: 100, stars: 3, plays: 1 }])));
   await page.reload();
-  await expect(page.locator('.gg-lvlock[data-level="2"]')).toContainText("🔒 encore 1 grille");
+  await expect(page.locator('.gg-lvlock[data-theme="poo"][data-level="2"]')).toContainText("🔒 encore 1 grille");
   await page.evaluate((p) => localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(p)), done(5));
   await page.reload();
-  await expect(page.locator('.gg-lvlock[data-level="2"]')).toHaveCount(0);
+  await expect(page.locator('.gg-lvlock[data-theme="poo"][data-level="2"]')).toHaveCount(0);
   await expect(lvl(page, 2)).toContainText("0/5 grilles");
 });
 
@@ -100,7 +100,7 @@ test("les 5 grilles finies : la sous-branche revient dans le niveau (merge), le 
   await expect(lvl(page, 1)).toContainText("✓ merged 5/5");
   await expect(page.locator(".gg-toast")).toHaveText("⇄ niveau 1 mergé · 5/5 · 🔓 niveau 2 débloqué"); // un seul message
   await expect(page.locator(".gitgraph")).toHaveAttribute("data-events", /merge/);
-  await expect(page.locator('.gg-lvlock[data-level="2"]')).toHaveCount(0); // le niveau 2 est ouvert
+  await expect(page.locator('.gg-lvlock[data-theme="poo"][data-level="2"]')).toHaveCount(0); // le niveau 2 est ouvert
   await lvl(page, 1).click();
   await expect(page.locator(".gg-lvmerge")).toContainText("Merge niveau-1 · 5/5 grilles");
   await expect(page.locator('.gitgraph a.level.done[data-theme="poo"][data-level="1"]')).toHaveCount(5);

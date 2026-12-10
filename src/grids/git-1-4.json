@@ -1,0 +1,207 @@
+{
+  "id": "git-1-4",
+  "theme": "git",
+  "level": 1,
+  "grid": 4,
+  "title": "Partager son code",
+  "dense": true,
+  "width": 8,
+  "height": 16,
+  "mystery": {
+    "answer": "DEPOT",
+    "clue": "Le dossier suivi par Git : copie locale et copie distante partagent le même historique.",
+    "fact": "Un dépôt peut vivre sur plusieurs machines : chacun en possède une copie complète.",
+    "cells": [
+      [
+        4,
+        6
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        15,
+        2
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "HTTPS",
+      "clue": "Adresse de dépôt qui commence par `___://github.com/...` : simple, passe partout.",
+      "alt": [
+        "Il demande un jeton au lieu d'un mot de passe, depuis que GitHub a supprimé ce dernier."
+      ],
+      "fact": "Les deux adresses mènent au même dépôt : seule l'authentification change."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "LOG",
+      "clue": "Journal des commits : `git ___ origin/main` montre ce qui est déjà publié.",
+      "alt": [
+        "Pratique pour voir ce que les autres ont ajouté avant de se mettre au travail."
+      ],
+      "fact": "Avec `--author=\"Ada\"`, on filtre les commits d'une seule personne."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 4,
+      "col": 5,
+      "answer": "ADD",
+      "clue": "`git ___ .` : prépare tous les changements du dossier, avec un point.",
+      "alt": [
+        "Oublier ce geste avant de valider : le commit ne contient rien de nouveau."
+      ],
+      "fact": "`git ___ .` prépare aussi les nouveaux fichiers, pas seulement les modifiés."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "HOTE",
+      "clue": "Plateforme qui héberge ton dépôt et ajoute issues, revues et CI : GitHub, GitLab.",
+      "alt": [
+        "Elle n'est pas Git : c'est un service construit autour de Git."
+      ],
+      "fact": "On peut changer d'___ sans perdre l'historique, grâce à `git remote`."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "LICENCE",
+      "clue": "Fichier qui dit ce que les autres ont le droit de faire avec ton code.",
+      "alt": [
+        "Sans elle, personne n'a le droit de réutiliser un projet, même public."
+      ],
+      "fact": "MIT est très permissive ; GPL oblige à partager aussi les modifications."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 11,
+      "col": 3,
+      "answer": "TOKEN",
+      "clue": "Jeton d'accès à créer sur GitHub, qui remplace le mot de passe pour `git push`.",
+      "alt": [
+        "Chaîne secrète à copier une seule fois : on ne peut plus la relire après."
+      ],
+      "fact": "On lui donne une durée de vie et des droits limités : s'il fuit, on le révoque."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 15,
+      "col": 1,
+      "answer": "STATUS",
+      "clue": "Commande qui dit si ta branche est en avance ou en retard sur celle du serveur.",
+      "alt": [
+        "Sa première ligne dit sur quelle branche on est et par rapport à `origin`."
+      ],
+      "fact": "Après un push réussi, elle indique « à jour avec origin/main »."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "SSH",
+      "clue": "Protocole sécurisé qui parle au dépôt distant avec une clé, sans mot de passe.",
+      "alt": [
+        "`git@github.com:equipe/projet.git` : l'adresse qui l'utilise commence par `git@`."
+      ],
+      "fact": "On crée une paire de clés : la publique va sur GitHub, la privée ne quitte jamais ta machine."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "GITIGNORE",
+      "clue": "Liste des fichiers à ne jamais envoyer : clés, mots de passe, dossiers de build.",
+      "alt": [
+        "Pour qu'un secret ne parte pas sur le serveur : il y figure avant le premier commit."
+      ],
+      "fact": "Un secret déjà envoyé reste dans l'historique : il faut le changer, pas seulement le retirer."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "MESSAGE",
+      "clue": "Texte qui accompagne un commit : l'équipe le lit dans l'historique du serveur.",
+      "alt": [
+        "« fix » seul ne dit rien : on écrit ce qui a changé et pourquoi."
+      ],
+      "fact": "Une première ligne de 50 caractères reste lisible dans la plupart des outils."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "README",
+      "clue": "Fichier d'accueil qui explique le projet : à quoi il sert, comment l'installer.",
+      "alt": [
+        "`___.md` s'affiche automatiquement sur la page du dépôt."
+      ],
+      "fact": "Le premier fichier qu'un visiteur lit : un projet sans lui paraît abandonné."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 1,
+      "answer": "DIFF",
+      "clue": "`git ___ origin/main` : compare ton travail à la version du serveur.",
+      "alt": [
+        "Permet de relire ce qu'on s'apprête à publier avant de l'envoyer."
+      ],
+      "fact": "Un coup d'œil à ce que fait cette commande avant `push` évite des erreurs bêtes."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 7,
+      "col": 6,
+      "answer": "SERVEUR",
+      "clue": "Machine qui héberge le dépôt partagé : GitHub, GitLab ou la tienne.",
+      "alt": [
+        "C'est là que `push` envoie les commits et que `pull` les récupère."
+      ],
+      "fact": "Git fonctionne très bien sans lui, mais on ne peut plus partager."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 10,
+      "col": 4,
+      "answer": "COMMIT",
+      "clue": "`git ___ -m \"Ajoute le logo\"` : valide ce qui a été préparé.",
+      "alt": [
+        "Ce qu'un `push` envoie : chaque unité de travail enregistrée dans l'historique."
+      ],
+      "fact": "Tant qu'il n'est pas envoyé, il n'existe que sur ta machine."
+    }
+  ]
+}
