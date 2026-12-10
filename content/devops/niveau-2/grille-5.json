@@ -1,0 +1,110 @@
+{
+  "theme": "devops",
+  "level": 2,
+  "title": "Livrer en continu",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "BLUEGREEN",
+    "clue": "Deux environnements identiques : on prépare l'un, puis tout le trafic y passe d'un coup.",
+    "fact": "Revenir en arrière prend une seconde : l'ancien environnement est encore là."
+  },
+  "words": [
+    {
+      "answer": "ROLLOUT",
+      "clue": "Déploiement d'une version, pas à pas, instance après instance.",
+      "alt": ["`kubectl ___ status` : suivre l'avancée d'une mise à jour."],
+      "fact": "S'il se passe mal, on peut le mettre en pause ou l'annuler."
+    },
+    {
+      "answer": "FEATUREFLAG",
+      "clue": "Interrupteur dans le code : livrer une fonction cachée, l'activer plus tard.",
+      "alt": ["`if (flags.isOn(\"paiement-v2\"))` : allumer une fonction sans redéployer."],
+      "fact": "Il faut les retirer une fois inutiles, sinon le code se remplit de branches mortes."
+    },
+    {
+      "answer": "FEUVERT",
+      "clue": "Validation humaine avant le passage en prod : sans lui, le job attend.",
+      "alt": ["Accord donné par un responsable dans la pipeline avant de livrer."],
+      "fact": "GitHub le gère avec des « environnements protégés » et des relecteurs obligatoires."
+    },
+    {
+      "answer": "DIGEST",
+      "clue": "`sha256:9f2c…` : l'empreinte unique d'une image, contrairement au tag.",
+      "alt": ["Déployer `api@sha256:…` garantit que c'est exactement le même contenu."],
+      "fact": "Un tag comme `latest` peut changer de contenu, cette empreinte jamais."
+    },
+    {
+      "answer": "BASCULE",
+      "clue": "Passer le trafic de l'ancienne version à la nouvelle, d'un geste.",
+      "alt": ["Switch en anglais : le moment où le répartiteur change de cible."],
+      "fact": "Elle se fait souvent au niveau du répartiteur de charge ou du DNS."
+    },
+    {
+      "answer": "SBOM",
+      "clue": "Liste de tous les composants d'un livrable, pour savoir s'il contient une faille.",
+      "alt": ["Software Bill of Materials : la nomenclature d'un logiciel, en quatre lettres."],
+      "fact": "Après la faille Log4Shell, beaucoup d'équipes ont regretté de ne pas en avoir."
+    },
+    {
+      "answer": "PROGRESSIF",
+      "clue": "Livrer d'abord à 1 %, puis 10 %, puis 100 % des utilisateurs.",
+      "alt": ["Se dit d'un déploiement qui avance par paliers en surveillant les erreurs."],
+      "fact": "On l'arrête automatiquement si le taux d'erreur dépasse un seuil."
+    },
+    {
+      "answer": "DORA",
+      "clue": "Recherche qui a défini 4 mesures des équipes : fréquence, délai, échecs, reprise.",
+      "alt": ["Ses quatre métriques classent les équipes, de l'élite à la faible performance."],
+      "fact": "Le livre « Accelerate » (2018) en présente les résultats."
+    },
+    {
+      "answer": "LEADTIME",
+      "clue": "Temps entre le commit et sa mise en production.",
+      "alt": ["Chez les meilleures équipes, il se compte en heures, pas en semaines."],
+      "fact": "Le réduire passe par des lots plus petits et des tests automatisés."
+    },
+    {
+      "answer": "FREQUENCE",
+      "clue": "Combien de fois par jour ou par semaine une équipe met en production.",
+      "alt": ["Celle des déploiements : plus elle est haute, plus chaque mise en ligne est petite."],
+      "fact": "Les équipes d'élite déploient à la demande, plusieurs fois par jour."
+    },
+    {
+      "answer": "LIVRAISON",
+      "clue": "Continue, elle rend chaque commit validé prêt à partir en un clic.",
+      "alt": ["Différente du déploiement continu : ici, un humain décide quand partir."],
+      "fact": "Jez Humble et David Farley l'ont popularisée dans leur livre de 2010."
+    },
+    {
+      "answer": "ARTEFACT",
+      "clue": "Construit une seule fois, il est promu d'environnement en environnement.",
+      "alt": ["Le .jar ou l'image produite par la CI, gardée avec un numéro."],
+      "fact": "Le reconstruire pour la prod, c'est risquer de livrer autre chose que ce qui a été testé."
+    },
+    {
+      "answer": "REGISTRE",
+      "clue": "Là où la CI pousse l'image, et d'où la prod la tire.",
+      "alt": ["Docker Hub, GHCR ou Harbor : un dépôt d'images."],
+      "fact": "On peut y lancer un scan de vulnérabilités à chaque nouvelle image."
+    },
+    {
+      "answer": "RUNNER",
+      "clue": "Machine de CI qui construit et publie le livrable.",
+      "alt": ["`runs-on` choisit lequel exécute le job de publication."],
+      "fact": "Pour déployer dans un réseau privé, on en installe parfois un à l'intérieur."
+    },
+    {
+      "answer": "PROMOTION",
+      "clue": "Faire monter une version déjà testée d'un étage, sans la reconstruire.",
+      "alt": ["Le même tag, de la recette à la prod : rien n'est recompilé."],
+      "fact": "Certains registres la gèrent avec des dépôts séparés : dev, recette, prod."
+    },
+    {
+      "answer": "PREPROD",
+      "clue": "Dernier environnement où l'on répète la mise en ligne avant le vrai trafic.",
+      "alt": ["Copie de la prod où l'on teste aussi le geste de déploiement lui-même."],
+      "fact": "Y rejouer une migration de base sur des données réalistes évite bien des surprises."
+    }
+  ]
+}

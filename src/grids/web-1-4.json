@@ -1,0 +1,207 @@
+{
+  "id": "web-1-4",
+  "theme": "web",
+  "level": 1,
+  "grid": 4,
+  "title": "Le navigateur au travail",
+  "dense": true,
+  "width": 10,
+  "height": 14,
+  "mystery": {
+    "answer": "RENDU",
+    "clue": "Ce que fait le navigateur avec HTML et CSS : dessiner la page à l'écran.",
+    "fact": "Le moteur de Chrome s'appelle Blink, celui de Firefox Gecko, celui de Safari WebKit.",
+    "cells": [
+      [
+        4,
+        6
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "FORMULAIRE",
+      "clue": "`<form>` : des champs à remplir puis à envoyer au serveur.",
+      "alt": [
+        "Il envoie ses données au serveur quand on clique sur le bouton d'envoi."
+      ],
+      "fact": "Sans JavaScript, il fonctionne quand même : c'est du HTML pur."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "HTML",
+      "clue": "Langage de balises qui structure une page : titres, paragraphes, liens.",
+      "alt": [
+        "`<h1>`, `<p>`, `<a>` : les balises de ce langage."
+      ],
+      "fact": "Tim Berners-Lee l'a créé en 1991, avec une vingtaine de balises."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 6,
+      "answer": "POST",
+      "clue": "Méthode d'une inscription, pour ne pas mettre le mot de passe dans l'adresse.",
+      "alt": [
+        "Après un envoi de ce type, actualiser la page propose de renvoyer les données."
+      ],
+      "fact": "Le motif « POST, puis redirection, puis GET » évite d'envoyer deux fois une commande."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "JAVASCRIPT",
+      "clue": "Langage exécuté par le navigateur pour rendre une page interactive.",
+      "alt": [
+        "Rien à voir avec Java, malgré son nom : il est né en dix jours chez Netscape."
+      ],
+      "fact": "Brendan Eich l'a écrit en 1995 ; son premier nom était Mocha."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "CONSOLE",
+      "clue": "Onglet où s'affichent les erreurs de script et les messages de débogage.",
+      "alt": [
+        "`___.log(\"ici\")` y écrit son message."
+      ],
+      "fact": "On peut aussi y taper du code JavaScript pour tester une idée."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "DNS",
+      "clue": "Première étape avant d'afficher un site : trouver l'adresse IP du serveur.",
+      "alt": [
+        "Le navigateur garde ses réponses un moment pour ne pas les redemander."
+      ],
+      "fact": "Une panne de ce service rend des sites entiers injoignables, même s'ils vont bien."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "CHARGEMENT",
+      "clue": "Le temps qu'il faut pour que la page s'affiche entièrement.",
+      "alt": [
+        "La barre bleue qui avance en haut de l'onglet pendant ce moment."
+      ],
+      "fact": "Au-delà de trois secondes, une bonne partie des visiteurs mobiles abandonne."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 13,
+      "col": 1,
+      "answer": "DEVTOOLS",
+      "clue": "Outils ouverts avec F12 : éléments, réseau, performances.",
+      "alt": [
+        "Les outils de développement du navigateur, en un mot anglais."
+      ],
+      "fact": "L'onglet Réseau y montre chaque requête, sa durée et son code."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "URL",
+      "clue": "La barre en haut de la fenêtre l'affiche et la modifie.",
+      "alt": [
+        "Le navigateur la découpe pour savoir à quel serveur parler."
+      ],
+      "fact": "Elle change même sans recharger la page, grâce à l'API History."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "ENTETE",
+      "clue": "`User-Agent: Mozilla/5.0…` : le navigateur se présente dans celui-ci.",
+      "alt": [
+        "Ligne « Nom: valeur » envoyée avec chaque requête, sans que l'on la voie."
+      ],
+      "fact": "L'onglet Réseau des outils de développement les liste tous."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "CSS",
+      "clue": "Langage qui met en forme une page : couleurs, tailles, mise en page.",
+      "alt": [
+        "`h1 { color: navy; }` : une règle de ce langage de styles."
+      ],
+      "fact": "Le C veut dire « cascade » : plusieurs règles se combinent selon leur priorité."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 7,
+      "answer": "LIEN",
+      "clue": "`<a href=\"/livres\">` : un clic, et le navigateur demande une nouvelle page.",
+      "alt": [
+        "Hypertexte : un mot souligné qui mène à une autre page."
+      ],
+      "fact": "Le tout premier site web, de 1991, était surtout une liste d'entre eux."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 9,
+      "col": 6,
+      "answer": "DOM",
+      "clue": "Arbre d'objets construit par le navigateur à partir des balises.",
+      "alt": [
+        "`document.querySelector(\"h1\")` le parcourt pour trouver un élément."
+      ],
+      "fact": "Le modifier en JavaScript change la page sans la recharger."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 11,
+      "col": 4,
+      "answer": "GET",
+      "clue": "Taper une adresse puis Entrée : le navigateur envoie une requête de ce type.",
+      "alt": [
+        "Méthode utilisée pour chaque image d'une page."
+      ],
+      "fact": "Le bouton Retour la rejoue sans demander de confirmation."
+    }
+  ]
+}

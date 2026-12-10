@@ -1,0 +1,122 @@
+{
+  "theme": "devops",
+  "level": 3,
+  "title": "Mesurer la production",
+  "seed": 8,
+  "dense": true,
+  "mystery": {
+    "answer": "TELEMETRIE",
+    "clue": "Collecte automatique des métriques, logs et traces envoyés par l'appli.",
+    "fact": "OpenTelemetry est devenu le standard ouvert pour la collecter."
+  },
+  "words": [
+    {
+      "answer": "PROMETHEUS",
+      "clue": "Outil qui interroge les applis toutes les 15 s et stocke leurs métriques.",
+      "alt": ["Son langage de requête s'appelle PromQL."],
+      "fact": "Né chez SoundCloud en 2012, il a été le 2e projet accueilli par la CNCF, après Kubernetes."
+    },
+    {
+      "answer": "GRAFANA",
+      "clue": "Outil de tableaux de bord qui dessine des courbes à partir des métriques.",
+      "alt": ["Il affiche des graphiques, souvent à partir de requêtes PromQL."],
+      "fact": "Il sait lire des dizaines de sources : bases SQL, logs, traces…"
+    },
+    {
+      "answer": "DASHBOARD",
+      "clue": "Écran qui regroupe les courbes clés d'un service.",
+      "alt": ["Tableau de bord en anglais, affiché en grand dans l'open space."],
+      "fact": "Trop de courbes noient l'info : on garde celles qui aident à décider."
+    },
+    {
+      "answer": "JAUGE",
+      "clue": "Métrique qui monte et descend : mémoire utilisée, connexions ouvertes.",
+      "alt": ["Gauge en anglais, contrairement au compteur qui ne fait que monter."],
+      "fact": "Pour un nombre de requêtes, on utilise un compteur et on calcule un débit."
+    },
+    {
+      "answer": "SLI",
+      "clue": "Indicateur mesuré : `% de requêtes en moins de 300 ms`.",
+      "alt": ["Service Level Indicator : le chiffre réel qu'on compare à l'objectif."],
+      "fact": "Un bon indicateur se mesure du point de vue de l'utilisateur."
+    },
+    {
+      "answer": "SLA",
+      "clue": "Contrat avec le client : 99,9 % de disponibilité, sinon des pénalités.",
+      "alt": ["Service Level Agreement : l'engagement écrit, moins strict que l'objectif interne."],
+      "fact": "Il prévoit souvent un avoir pour le client si l'engagement n'est pas tenu."
+    },
+    {
+      "answer": "BUDGET",
+      "clue": "D'erreur, il vaut 0,1 % pour un objectif à 99,9 % : 43 minutes par mois.",
+      "alt": ["Une fois épuisé, on gèle les nouveautés pour fiabiliser."],
+      "fact": "Il transforme la fiabilité en ressource à dépenser : livrer vite ou stabiliser."
+    },
+    {
+      "answer": "PERCENTILE",
+      "clue": "p99 = 800 ms : 99 % des requêtes vont plus vite que ça.",
+      "alt": ["Mesure plus honnête que la moyenne pour juger d'une latence."],
+      "fact": "La moyenne cache les utilisateurs les plus lents, souvent les plus gros clients."
+    },
+    {
+      "answer": "SATURATION",
+      "clue": "Signal d'or : à quel point une ressource est pleine (CPU, disque, file).",
+      "alt": ["Un des quatre signaux d'or de Google, avec la latence, les erreurs et le débit."],
+      "fact": "Les problèmes commencent souvent bien avant 100 % : vers 80 %, les files s'allongent."
+    },
+    {
+      "answer": "TRAFIC",
+      "clue": "Signal d'or : la demande reçue, en requêtes par seconde.",
+      "alt": ["Il double le jour des soldes : il faut le prévoir."],
+      "fact": "On le mesure côté serveur, mais aussi côté navigateur pour voir l'utilisateur réel."
+    },
+    {
+      "answer": "SCRAPE",
+      "clue": "Action de venir lire `/metrics` sur chaque cible, à intervalle fixe.",
+      "alt": ["Modèle « pull » : le collecteur passe les ramasser, l'appli ne les envoie pas."],
+      "fact": "`scrape_interval: 15s` est la valeur la plus courante."
+    },
+    {
+      "answer": "EXPORTER",
+      "clue": "Petit programme qui traduit les stats d'une base ou d'un OS en métriques.",
+      "alt": ["Le `node_…` en est un : il expose CPU, disque et réseau d'un serveur."],
+      "fact": "Il en existe pour PostgreSQL, Redis, Nginx et des centaines d'autres outils."
+    },
+    {
+      "answer": "MONITORING",
+      "clue": "Surveiller des signaux connus à l'avance et prévenir s'ils dérapent.",
+      "alt": ["Répond à « est-ce que ça marche ? », l'observabilité à « pourquoi ? »."],
+      "fact": "Il s'appuie sur des seuils fixés à l'avance."
+    },
+    {
+      "answer": "OBSERVABILITE",
+      "clue": "Pouvoir poser des questions nouvelles à son système, sans redéployer.",
+      "alt": ["Ses trois piliers : logs, métriques et traces."],
+      "fact": "Le terme vient de la théorie du contrôle, en automatique."
+    },
+    {
+      "answer": "SLO",
+      "clue": "Objectif interne : 99,9 % des requêtes réussies sur 30 jours.",
+      "alt": ["Plus strict que le contrat client, il laisse une marge avant les pénalités."],
+      "fact": "Viser 100 % est une erreur : chaque neuf de plus coûte beaucoup plus cher."
+    },
+    {
+      "answer": "TRACE",
+      "clue": "Le parcours d'une requête à travers tous les services, avec ses durées.",
+      "alt": ["Composée de spans : un par service ou opération traversée."],
+      "fact": "L'en-tête `traceparent` la fait suivre d'un service à l'autre."
+    },
+    {
+      "answer": "ALERTE",
+      "clue": "Elle doit être actionnable : si personne ne peut rien faire, on la supprime.",
+      "alt": ["Elle réveille l'astreinte quand un objectif de service est en danger."],
+      "fact": "Trop de notifications inutiles et l'équipe finit par toutes les ignorer."
+    },
+    {
+      "answer": "STDOUT",
+      "clue": "Où l'appli écrit ses logs, que l'agent de collecte vient lire.",
+      "alt": ["Le flux numéro 1, lu par la plateforme pour centraliser les journaux."],
+      "fact": "Écrire un JSON par ligne permet de filtrer ensuite par champ."
+    }
+  ]
+}

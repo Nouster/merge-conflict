@@ -1,0 +1,110 @@
+{
+  "theme": "devops",
+  "level": 2,
+  "title": "Écrire un Dockerfile",
+  "seed": 3,
+  "dense": true,
+  "mystery": {
+    "answer": "DOCKERFILE",
+    "clue": "Fichier texte d'instructions, à la racine du projet, lu par `docker build`.",
+    "fact": "Chaque instruction crée une couche : leur ordre change la vitesse des constructions suivantes."
+  },
+  "words": [
+    {
+      "answer": "DISTROLESS",
+      "clue": "Base de Google sans shell ni gestionnaire de paquets, juste le runtime.",
+      "alt": ["Moins d'outils dans le conteneur, moins de failles possibles : c'est son principe."],
+      "fact": "Sans shell, impossible de faire `docker exec … sh` : on débogue autrement."
+    },
+    {
+      "answer": "RUN",
+      "clue": "Instruction qui exécute une commande pendant la construction.",
+      "alt": ["`___ apt-get update && apt-get install -y curl` : les deux en une seule ligne."],
+      "fact": "Enchaîner les commandes avec `&&` réduit le nombre de couches."
+    },
+    {
+      "answer": "COPY",
+      "clue": "`___ pom.xml .` : place un fichier du poste dans le conteneur en construction.",
+      "alt": ["Instruction préférée à ADD : elle ne fait que transférer des fichiers locaux."],
+      "fact": "ADD sait aussi décompresser des archives et télécharger des URL, d'où des surprises."
+    },
+    {
+      "answer": "CMD",
+      "clue": "`___ [\"java\", \"-jar\", \"app.jar\"]` : commande par défaut, remplaçable au lancement.",
+      "alt": ["Instruction remplacée si l'on tape une commande après `docker run api`."],
+      "fact": "Avec ENTRYPOINT, elle ne fournit plus que les arguments par défaut."
+    },
+    {
+      "answer": "EXPOSE",
+      "clue": "`___ 8080` : documente le port écouté par l'application.",
+      "alt": ["Instruction informative : elle ne publie aucun port toute seule."],
+      "fact": "Il faut toujours `-p 8080:8080` au lancement pour joindre le port depuis l'hôte."
+    },
+    {
+      "answer": "WORKDIR",
+      "clue": "`___ /app` : le dossier courant pour les instructions suivantes.",
+      "alt": ["Comme un `cd`, mais qui crée aussi le dossier s'il n'existe pas."],
+      "fact": "Il évite les `RUN cd … && …` difficiles à lire."
+    },
+    {
+      "answer": "ALPINE",
+      "clue": "Distribution Linux de 5 Mo, base très répandue pour des conteneurs légers.",
+      "alt": ["`eclipse-temurin:21-jre-___` : le suffixe des variantes les plus petites."],
+      "fact": "Elle utilise musl au lieu de glibc, ce qui gêne parfois certains programmes."
+    },
+    {
+      "answer": "PLATEFORME",
+      "clue": "`--platform=linux/arm64` : choisir le processeur visé par la construction.",
+      "alt": ["Construit sur Mac M1, lancé sur un serveur x86 : il faut préciser celle visée."],
+      "fact": "`docker buildx` sait produire plusieurs variantes en une seule commande."
+    },
+    {
+      "answer": "USER",
+      "clue": "`___ app` : ne plus tourner en root dans le conteneur.",
+      "alt": ["Instruction qui change le compte utilisé pour la suite et au démarrage."],
+      "fact": "Une faille dans une appli lancée en root donne bien plus de pouvoir à l'attaquant."
+    },
+    {
+      "answer": "MULTISTAGE",
+      "clue": "Plusieurs `FROM` : compiler avec le JDK, puis ne garder que le résultat sur un JRE.",
+      "alt": ["Le résultat final ne contient ni Maven ni le code source : juste ce qu'il faut."],
+      "fact": "L'image finale peut passer de 700 Mo à moins de 200 Mo."
+    },
+    {
+      "answer": "DOCKERIGNORE",
+      "clue": "Fichier qui exclut `.git` et `node_modules` du contexte envoyé au build.",
+      "alt": ["Comme un `.gitignore`, mais pour le contexte de `docker build`."],
+      "fact": "Sans lui, un `COPY . .` peut embarquer des secrets ou des gigaoctets inutiles."
+    },
+    {
+      "answer": "IMAGE",
+      "clue": "Résultat de `docker build` : un modèle prêt à lancer.",
+      "alt": ["Taguée `api:1.4`, elle est poussée vers un registre."],
+      "fact": "Elle est immuable : la changer, c'est en construire une nouvelle."
+    },
+    {
+      "answer": "COUCHE",
+      "clue": "Chaque instruction qui modifie les fichiers en ajoute une, empilée sur la précédente.",
+      "alt": ["Strate en lecture seule, partagée par toutes les variantes construites dessus."],
+      "fact": "Supprimer un fichier dans une instruction suivante ne réduit pas la taille : il reste dessous."
+    },
+    {
+      "answer": "ENTRYPOINT",
+      "clue": "Instruction fixe : la commande toujours lancée, à qui l'on passe des arguments.",
+      "alt": ["`docker run api --debug` ajoute `--debug` à la commande qu'elle définit."],
+      "fact": "On peut quand même la remplacer, avec une option dédiée de `docker run`."
+    },
+    {
+      "answer": "CACHE",
+      "clue": "`docker build` le réutilise si rien n'a changé : copier `pom.xml` avant le code l'aide.",
+      "alt": ["Un changement dans une instruction invalide celle-ci et toutes les suivantes."],
+      "fact": "`--no-cache` force à tout reconstruire."
+    },
+    {
+      "answer": "TARGET",
+      "clue": "Dossier Maven où le paquet attend d'être copié dans le conteneur.",
+      "alt": ["`--___ build` : choisir l'étape d'une construction en plusieurs étapes."],
+      "fact": "Il faut l'exclure du contexte quand la compilation Maven se fait dans le conteneur."
+    }
+  ]
+}

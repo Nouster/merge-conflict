@@ -1,0 +1,98 @@
+{
+  "theme": "devops",
+  "level": 1,
+  "title": "Construire le livrable",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "LIVRABLE",
+    "clue": "Ce qu'un build produit pour le déploiement : un .jar, une archive, une image.",
+    "fact": "On le construit une seule fois, puis on déploie le même partout : recette comme prod."
+  },
+  "words": [
+    {
+      "answer": "JAR",
+      "clue": "Le fichier `.___` : les classes Java compilées, zippées en un seul paquet.",
+      "alt": ["Un fichier zip renommé, avec un MANIFEST qui indique la classe `main`."],
+      "fact": "Spring Boot en produit un « fat » qui embarque aussi toutes les dépendances."
+    },
+    {
+      "answer": "GRADLE",
+      "clue": "Concurrent de Maven, configuré en Groovy ou en Kotlin plutôt qu'en XML.",
+      "alt": ["`./___w test` : l'outil de construction d'Android, aussi courant en Java."],
+      "fact": "Il réutilise les résultats des tâches déjà faites : un second build peut prendre quelques secondes."
+    },
+    {
+      "answer": "POM",
+      "clue": "`___.xml` : le fichier qui décrit un projet Maven et ses dépendances.",
+      "alt": ["Project Object Model : trois lettres pour le fichier central de Maven."],
+      "fact": "Un projet peut hériter d'un parent, comme `spring-boot-starter-parent`."
+    },
+    {
+      "answer": "INSTALL",
+      "clue": "`mvn ___` : construit le projet et le copie dans le dépôt local `~/.m2`.",
+      "alt": ["Commande Maven qui range le module construit dans `~/.m2`, pour d'autres projets locaux."],
+      "fact": "Pour publier vers un dépôt partagé, c'est `mvn deploy`, pas celle-ci."
+    },
+    {
+      "answer": "PHASE",
+      "clue": "`compile`, `test`, `package` : chacune est une ___ du cycle de vie Maven.",
+      "alt": ["Étape du cycle de vie Maven : lancer la quatrième exécute les trois d'avant."],
+      "fact": "Le cycle par défaut en compte plus de vingt, dont `validate`, `verify` et `deploy`."
+    },
+    {
+      "answer": "TARGET",
+      "clue": "Dossier où Maven range ce qu'il produit : classes compilées, rapports, paquet final.",
+      "alt": ["`mvn clean` le supprime ; on l'ajoute toujours au `.gitignore`."],
+      "fact": "Gradle range les mêmes choses dans un dossier nommé `build/`."
+    },
+    {
+      "answer": "PLUGIN",
+      "clue": "`maven-surefire-___` lance les tests pendant `mvn test`.",
+      "alt": ["Maven ne sait presque rien faire seul : chaque tâche est confiée à l'un d'eux."],
+      "fact": "Même la compilation passe par l'un d'eux : maven-compiler."
+    },
+    {
+      "answer": "COMPILER",
+      "clue": "Traduire le code source en bytecode : la première étape d'une construction Java.",
+      "alt": ["Ce que fait `javac` : transformer des `.java` en `.class`."],
+      "fact": "Une erreur à ce stade arrête tout : pas de tests, pas de livraison."
+    },
+    {
+      "answer": "ARCHIVE",
+      "clue": "Fichier unique qui regroupe et compresse beaucoup d'autres, comme un zip.",
+      "alt": ["`.tar.gz`, `.zip` ou `.war` : ces formats en sont tous."],
+      "fact": "Le fichier .war est le cousin web du paquet Java : il se déploie dans Tomcat."
+    },
+    {
+      "answer": "BUILD",
+      "clue": "`mvn package` : traduire, tester et empaqueter d'un coup.",
+      "alt": ["S'il casse, on dit que la CI est rouge : il ne passe plus."],
+      "fact": "Un bon build est reproductible : même code, même résultat, sur n'importe quelle machine."
+    },
+    {
+      "answer": "VERSION",
+      "clue": "`1.4.0-SNAPSHOT` : celle d'un projet encore en cours de développement.",
+      "alt": ["Numéro écrit dans le `pom.xml` et repris dans le nom du paquet produit."],
+      "fact": "Le suffixe SNAPSHOT dit à Maven que le contenu peut encore changer."
+    },
+    {
+      "answer": "RELEASE",
+      "clue": "Paquet définitif, sans `-SNAPSHOT`, qu'on ne republiera jamais sous ce numéro.",
+      "alt": ["Publication stable : tag, paquet final et notes de changements."],
+      "fact": "Les dépôts comme Maven Central refusent d'écraser une version déjà publiée."
+    },
+    {
+      "answer": "LOG",
+      "clue": "`[ERROR] Failed to execute goal` : on le lit pour comprendre l'échec.",
+      "alt": ["Le texte affiché pendant la construction, qu'on relit en cas d'erreur."],
+      "fact": "`mvn -X` le rend très bavard, utile pour comprendre un problème de dépendance."
+    },
+    {
+      "answer": "SERVEUR",
+      "clue": "Où le paquet construit finit par tourner, pour de vrais utilisateurs.",
+      "alt": ["La machine distante qui reçoit le paquet et le lance."],
+      "fact": "Un même paquet doit tourner pareil sur le poste du développeur et sur cette machine."
+    }
+  ]
+}
