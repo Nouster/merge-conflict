@@ -1,6 +1,7 @@
 import { IS_DEVELOP } from "./env";
 import { discover, parseKnown, type TrackId } from "./musiccore";
 import type { Result } from "./types";
+import { withSave, withoutSave, type GameSave, type Saves } from "./savecore";
 
 // Le site de test garde sa propre progression : elle ne se mélange pas à celle de la production.
 const KEY = IS_DEVELOP ? "merge-conflict:develop:progress:v1" : "merge-conflict:progress:v1";
@@ -53,11 +54,39 @@ export function getHead(): string | null {
   }
 }
 
+// #273 Grilles quittées avant la fin : un état par grille, repris à la réouverture
+const SAVES_KEY = IS_DEVELOP ? "merge-conflict:develop:grid-saves:v1" : "merge-conflict:grid-saves:v1";
+
+function readSaves(): Saves {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVES_KEY) ?? "{}");
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Saves) : {};
+  } catch {
+    return {};
+  }
+}
+function writeSaves(s: Saves) {
+  try {
+    if (Object.keys(s).length) localStorage.setItem(SAVES_KEY, JSON.stringify(s));
+    else localStorage.removeItem(SAVES_KEY);
+  } catch {
+    /* navigation privée : on ne garde rien */
+  }
+}
+/** L'état gardé de cette grille (à valider avec parseSave), ou undefined. */
+export const loadGridSave = (gridId: string): unknown => readSaves()[gridId];
+export const saveGridState = (gridId: string, save: GameSave) => writeSaves(withSave(readSaves(), gridId, save));
+export const clearGridSave = (gridId: string) => {
+  const s = readSaves();
+  if (gridId in s) writeSaves(withoutSave(s, gridId));
+};
+
 /** git reset --hard : records, étoiles et HEAD effacés (le profil et les réglages restent). */
 export function resetProgress() {
   try {
     localStorage.removeItem(KEY);
     localStorage.removeItem(HEAD_KEY);
+    localStorage.removeItem(SAVES_KEY);
     localStorage.removeItem(TRACKS_KEY);
     localStorage.setItem(SEEN_KEY, "{}");
   } catch {
