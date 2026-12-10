@@ -35,7 +35,7 @@ test("partie : barre ‹ titre ? son avatar, sous-titre de la branche et compteu
   await expect(nav.locator(".nav-s")).toContainText(`0/${total} mots`);
   await expect(nav.locator(".helpbtn")).toBeVisible();
   await expect(nav.locator(".mutebtn")).toHaveAttribute("aria-pressed", "false");
-  await expect(nav.locator(".ab-av")).toHaveAttribute("aria-label", /^Profil de ghost, Sans grade v0\.0, ouvrir le menu$/);
+  await expect(nav.locator(".ab-av")).toHaveAttribute("aria-label", /^Profil de ghost, Sans grade v0\.0\.0, ouvrir le menu$/);
   // le son se coupe depuis la barre
   await nav.locator(".mutebtn").click();
   await expect(nav.locator(".mutebtn")).toHaveAttribute("aria-pressed", "true");
@@ -97,10 +97,10 @@ test("accueil et autres écrans : pastille complète, menu Réglages et Patch no
   await expect(bar.locator(".mutebtn")).toBeVisible();
   const me = bar.locator(".ab-me");
   await expect(me.locator(".ab-name")).toHaveText("ghost");
-  await expect(me.locator(".ab-rank")).toHaveText("Junior · v0.2");
+  await expect(me.locator(".ab-rank")).toHaveText("Stagiaire · v1.0.5");
   await me.click();
   const menu = page.getByRole("menu");
-  await expect(menu).toContainText(/Junior · v0\.2 · \d+\/\d+ notions/);
+  await expect(menu).toContainText(/Stagiaire · v1\.0\.5 · 10\/25 notions/);
   await expect(menu.getByRole("menuitem")).toHaveText([/^Mon profil$/, /^Notions$/, /^Réglages$/, /^Patch notes$/]);
   // #254 des Octicons, sans glyphe Unicode
   await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(4);
@@ -138,20 +138,28 @@ test("HUD : score, combo, jetons et erreurs se mettent à jour ; une erreur apr�
   await expect(page.locator(".hud-pop.bad")).toHaveCount(0, { timeout: 3000 });
 });
 
-test("promotion en partie : bulle « ⬆ Promu Junior · v0.2 » sous l'avatar 4 s, badge mis à jour, pas de carte", async ({ page }) => {
+test("promotion en partie : bulle « ⬆ Promu Alternant·e · v2.0.0 » sous l'avatar 4 s, badge mis à jour, pas de carte", async ({ page }) => {
   const first = ordered(g1)[0];
-  const nine = [...motsOf("poo", 1).filter((m) => m !== first.answer).slice(0, 5), ...motsOf("sql", 1).slice(0, 4)];
-  await seed(page, { poo: nine.slice(0, 5), sql: nine.slice(5) }, 0);
+  // 24 notions : la 25e (le mot résolu) fait passer Alternant·e
+  const unlocked: Record<string, string[]> = {};
+  let left = 24;
+  for (const theme of ["poo", "sql", "git"]) {
+    const list = motsOf(theme, 1).filter((m) => m !== first.answer).slice(0, left);
+    unlocked[theme] = list;
+    left -= list.length;
+  }
+  expect(left).toBe(0);
+  await seed(page, unlocked, 0);
   await open(page, g1);
   const av = page.locator(".topbar .ab-av");
-  await expect(av.locator(".ab-gt")).toHaveText("v0.1");
+  await expect(av.locator(".ab-gt")).toHaveText("v1.1.9");
   await solveWord(page, g1, first);
   const bub = page.locator(".ab-bub");
   await expect(bub).toHaveAttribute("role", "status");
-  await expect(bub).toHaveText("⬆ Promu Junior · v0.2");
-  await expect(av.locator(".ab-gt")).toHaveText("v0.2");
+  await expect(bub).toHaveText("⬆ Promu Alternant·e · v2.0.0");
+  await expect(av.locator(".ab-gt")).toHaveText("v2.0.0");
   await expect(av).toHaveClass(/glow/);
-  await expect(av).toHaveAttribute("aria-label", /Junior v0\.2/);
+  await expect(av).toHaveAttribute("aria-label", /Alternant·e v2\.0\.0/);
   await expect(page.locator(".promo")).toHaveCount(0);
   // la bulle est sous l'avatar, alignée à droite
   const [ab, bb] = await Promise.all([av.boundingBox(), bub.boundingBox()]);

@@ -91,7 +91,7 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   // #213 la promotion passe d'abord, et attend « Continuer »
   const promo = page.getByRole("alertdialog");
   await expect(promo).toContainText("PROMOTION");
-  await expect(promo).toContainText("Promu Stagiaire · v0.1");
+  await expect(promo).toContainText("Promu Stagiaire · v1.0.0");
   await expect(promo).toContainText("5 notions débloquées avec git init : COMMIT, GIT, BRANCH, MERGE et INIT.");
   await expect(bubble(page)).toHaveCount(0);
   await page.waitForTimeout(4000);
@@ -101,10 +101,10 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   await expect(promo).toHaveCount(0);
   await expect(page.locator(".ab-me.glow .ab-rank")).toContainText("Stagiaire");
   const next = page.getByRole("region", { name: "Prochain grade" });
-  await expect(next).toContainText("Junior · v0.2");
-  await expect(next).toContainText("5/10 notions");
+  await expect(next).toContainText("Alternant·e · v2.0.0");
+  await expect(next).toContainText("5/25 notions");
   await expect(next.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "5");
-  await expect(next).toContainText("Au grade Junior, la prod commence à tomber…");
+  await expect(next).toContainText("Au grade Alternant·e, la prod commence à tomber…");
   await expect(bubble(page)).toContainText("Chaque notion débloquée te fait monter en grade, sur toutes les branches. Les règles restent dans git help ?.");
   await expect(bubble(page)).toContainText("8/8");
   await bubble(page).getByRole("button", { name: "Jouer" }).click();
@@ -130,7 +130,7 @@ test("Passer git init ne donne pas de grade : bloc « Premier grade » à 0/5", 
   await page.getByRole("button", { name: "Passer" }).click();
   await expect(page).toHaveURL(/#\/$/);
   const first = page.getByRole("region", { name: "Premier grade" });
-  await expect(first).toContainText("Stagiaire · v0.1");
+  await expect(first).toContainText("Stagiaire · v1.0.0");
   await expect(first).toContainText("0/5 notions");
   await expect(first).not.toContainText("la prod");
   await expect(page.locator(".ab-rank")).not.toContainText("Stagiaire");
@@ -155,7 +155,7 @@ test("git help : règles groupées, formule du merge final, hotfix verrouillé, 
   await expect(term.locator("#gh-merge")).toContainText("300 + 700 × la part des cases encore vides : grille vide +1000, moitié vide +650, grille finie +300");
   await expect(term.locator('.gh-cmd[data-help="hotfix"]')).toHaveClass(/lock/);
   await term.locator('.gh-cmd[data-help="hotfix"]').click();
-  await expect(term.locator("#gh-hotfix")).toHaveText("Se débloque au grade Junior.");
+  await expect(term.locator("#gh-hotfix")).toHaveText("Se débloque au grade Alternant·e.");
   await expect(term).not.toContainText(/token/i);
   await page.keyboard.press("Escape");
   await expect(term).toHaveCount(0);

@@ -3,18 +3,17 @@ import { incidentTimes, endOfDay } from "../src/hotfixcore";
 import type { Grid, Word } from "../src/types";
 import { loadGrid, selectWord } from "./helpers";
 
-// #173 Mode Hotfix : un appareil connu, donc des heures d'incident connues, et un joueur Junior.
+// #173 Mode Hotfix : un appareil connu, donc des heures d'incident connues, et un joueur Alternant·e.
 export const DEVICE = "e2e-device";
 export const DAY = "2026-12-07";
 export const [T0, T1] = incidentTimes(DAY, DEVICE);
 export const MIDNIGHT = endOfDay(DAY);
 export const KEY = "merge-conflict:hotfix:v1";
 
-/** 12 notions de niveau 1 (Junior, sans compléter un niveau) ; `few` : 5 notions seulement (Stagiaire). */
+/** 28 notions de niveau 1 (Alternant·e : 25 notions, sans compléter un niveau) ; `few` : 5 notions seulement (Stagiaire). */
 export function notionsFor(few = false) {
-  const poo = loadGrid("poo", 1).words.slice(0, 6).map((w) => w.answer);
-  const sql = loadGrid("sql", 1).words.slice(0, 6).map((w) => w.answer);
-  return few ? { poo: poo.slice(0, 5) } : { poo, sql };
+  const of = (theme: string, n: number) => loadGrid(theme, 1).words.slice(0, n).map((w) => w.answer);
+  return few ? { poo: of("poo", 5) } : { poo: of("poo", 7), sql: of("sql", 7), git: of("git", 7), tests: of("tests", 7) };
 }
 
 export async function seedHotfix(
