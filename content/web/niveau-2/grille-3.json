@@ -1,0 +1,110 @@
+{
+  "theme": "web",
+  "level": 2,
+  "title": "Formats et en-têtes",
+  "seed": 2,
+  "dense": true,
+  "mystery": {
+    "answer": "NEGOCIATION",
+    "clue": "Client et serveur s'accordent sur le format, la langue ou la compression de la réponse.",
+    "fact": "Le client propose avec les en-têtes `Accept…`, le serveur choisit et le dit dans sa réponse."
+  },
+  "words": [
+    {
+      "answer": "CONTENTTYPE",
+      "clue": "`___: text/csv` : le format du corps envoyé.",
+      "alt": ["En-tête qui dit comment lire les données qui suivent."],
+      "fact": "Oublié dans un POST, il pousse souvent le serveur à répondre 415."
+    },
+    {
+      "answer": "LOCATION",
+      "clue": "`___: /livres/42` dans une réponse 201 ou 301.",
+      "alt": ["En-tête qui donne l'adresse d'une ressource créée ou déplacée."],
+      "fact": "Le navigateur le suit tout seul lors d'une redirection."
+    },
+    {
+      "answer": "IFMATCH",
+      "clue": "`___: \"v7\"` : ne modifier que si la version n'a pas changé entre-temps.",
+      "alt": ["En-tête qui évite d'écraser la modification d'un autre utilisateur."],
+      "fact": "Si la version a changé, le serveur répond 412 Precondition Failed."
+    },
+    {
+      "answer": "CHARSET",
+      "clue": "`text/html; ___=utf-8` : le jeu de caractères du texte.",
+      "alt": ["Paramètre qui dit comment transformer les octets en lettres."],
+      "fact": "Mal réglé, il change « é » en « Ã© » à l'écran."
+    },
+    {
+      "answer": "USERAGENT",
+      "clue": "En-tête où le client dit qui il est : navigateur, version, système.",
+      "alt": ["`Mozilla/5.0 (Macintosh…)` : la valeur de cet en-tête."],
+      "fact": "Presque tous les navigateurs commencent encore le leur par « Mozilla », par héritage."
+    },
+    {
+      "answer": "REFERER",
+      "clue": "En-tête qui donne la page d'où vient la requête.",
+      "alt": ["Il porte une faute d'orthographe historique, gardée dans la norme."],
+      "fact": "Le mot anglais correct est « referrer », avec deux r."
+    },
+    {
+      "answer": "RANGE",
+      "clue": "`___: bytes=0-1023` : demander seulement une partie d'un fichier.",
+      "alt": ["En-tête qui permet de reprendre un téléchargement interrompu."],
+      "fact": "Le serveur répond alors 206 Partial Content."
+    },
+    {
+      "answer": "ALLOW",
+      "clue": "`___: GET, POST` : les méthodes acceptées sur cette adresse.",
+      "alt": ["En-tête qui accompagne une erreur 405."],
+      "fact": "Il répond aussi à une requête OPTIONS."
+    },
+    {
+      "answer": "VARY",
+      "clue": "`___: Accept-Language` : la réponse change selon cet en-tête de la requête.",
+      "alt": ["En-tête qui prévient les caches qu'une adresse a plusieurs versions."],
+      "fact": "Sans lui, un cache peut servir la page en anglais à un visiteur français."
+    },
+    {
+      "answer": "LANGUE",
+      "clue": "`Accept-Language: fr-FR` : celle préférée par le client.",
+      "alt": ["Ce que choisit le serveur grâce à la préférence `fr`, `en`…"],
+      "fact": "Le serveur peut l'ignorer : un choix explicite de l'utilisateur doit primer."
+    },
+    {
+      "answer": "ENTETE",
+      "clue": "Ligne « Nom: valeur » insensible à la casse de son nom.",
+      "alt": ["`Content-Type` et `content-type` désignent le même."],
+      "fact": "En HTTP/2, leurs noms voyagent toujours en minuscules."
+    },
+    {
+      "answer": "COOKIE",
+      "clue": "En-tête renvoyé tout seul par le navigateur au même site.",
+      "alt": ["`Set-___: id=ab12; HttpOnly` : le serveur le dépose."],
+      "fact": "`SameSite` limite son envoi depuis d'autres sites."
+    },
+    {
+      "answer": "SESSION",
+      "clue": "Son identifiant voyage souvent dans un petit texte renvoyé par le navigateur.",
+      "alt": ["État d'un visiteur gardé côté serveur entre deux requêtes."],
+      "fact": "Le serveur doit l'expirer après un temps d'inactivité."
+    },
+    {
+      "answer": "REQUETE",
+      "clue": "Elle porte `Accept`, `Accept-Language` et `Accept-Encoding`.",
+      "alt": ["Le message qui exprime les préférences du client."],
+      "fact": "La première ligne donne la méthode, le chemin et la version."
+    },
+    {
+      "answer": "JSON",
+      "clue": "`application/___` : le type le plus courant d'une API web.",
+      "alt": ["Format que l'on demande avec `Accept: application/…`."],
+      "fact": "Son type officiel a été enregistré en 2006."
+    },
+    {
+      "answer": "XML",
+      "clue": "`application/___` : le format à balises que des API plus anciennes renvoient.",
+      "alt": ["Format de données à balises, plus bavard que l'autre format courant des API."],
+      "fact": "Les services SOAP l'utilisent pour tous leurs messages."
+    }
+  ]
+}

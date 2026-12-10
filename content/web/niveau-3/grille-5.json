@@ -1,0 +1,122 @@
+{
+  "theme": "web",
+  "level": 3,
+  "title": "Traitements longs et messages",
+  "seed": 3,
+  "dense": true,
+  "mystery": {
+    "answer": "MESSAGERIE",
+    "clue": "Système qui transporte des messages entre services, sans qu'ils s'attendent.",
+    "fact": "Kafka a été créé chez LinkedIn pour faire circuler des milliards d'événements par jour."
+  },
+  "words": [
+    {
+      "answer": "ACCEPTED",
+      "clue": "202 ___ : la demande est reçue, le travail se fera plus tard.",
+      "alt": ["Code qui dit « c'est noté » sans que le travail soit fini."],
+      "fact": "On renvoie souvent avec lui une adresse où suivre l'avancement."
+    },
+    {
+      "answer": "RAPPEL",
+      "clue": "Adresse fournie par le client, que le serveur appellera une fois le travail fini.",
+      "alt": ["Callback en français : « ne m'attendez pas, on vous recontacte »."],
+      "fact": "Il évite au client de redemander sans cesse si c'est prêt."
+    },
+    {
+      "answer": "KAFKA",
+      "clue": "Plateforme de journal d'événements distribuée, née chez LinkedIn.",
+      "alt": ["Ses messages restent stockés : plusieurs lecteurs peuvent les relire."],
+      "fact": "Elle porte le nom de l'écrivain Franz Kafka, choisi pour un système « optimisé pour écrire »."
+    },
+    {
+      "answer": "TOPIC",
+      "clue": "Fil nommé où l'on publie des messages d'un même type.",
+      "alt": ["`commandes-payees` : le nom de ce fil dans un système de messages."],
+      "fact": "Il est découpé en partitions pour être lu en parallèle."
+    },
+    {
+      "answer": "PRODUCTEUR",
+      "clue": "Programme qui publie des messages dans un fil.",
+      "alt": ["Celui qui écrit, de l'autre côté de celui qui lit."],
+      "fact": "Il peut attendre la confirmation de plusieurs serveurs avant de continuer."
+    },
+    {
+      "answer": "LECTEUR",
+      "clue": "Programme qui lit les messages d'un fil et les traite.",
+      "alt": ["Consommateur : il retient où il en est pour reprendre après un arrêt."],
+      "fact": "Plusieurs d'entre eux d'un même groupe se partagent le travail."
+    },
+    {
+      "answer": "AMQP",
+      "clue": "Protocole ouvert de messagerie utilisé par RabbitMQ.",
+      "alt": ["Quatre lettres pour Advanced Message Queuing Protocol."],
+      "fact": "Il est né dans une banque, JPMorgan, en 2003."
+    },
+    {
+      "answer": "RETENTION",
+      "clue": "Durée pendant laquelle les messages restent stockés, par exemple sept jours.",
+      "alt": ["Réglage qui fixe quand les vieux messages sont effacés."],
+      "fact": "Avec une durée longue, on peut rejouer l'historique pour un nouveau service."
+    },
+    {
+      "answer": "DLQ",
+      "clue": "Dead Letter… : là où finissent les messages impossibles à traiter.",
+      "alt": ["File des messages en échec, mis de côté pour être examinés."],
+      "fact": "Il faut une alerte dessus : sinon personne ne la regarde."
+    },
+    {
+      "answer": "BROKER",
+      "clue": "Serveur intermédiaire qui reçoit et distribue les messages.",
+      "alt": ["Le courtier entre ceux qui écrivent et ceux qui lisent."],
+      "fact": "On le fait tourner en plusieurs exemplaires pour ne rien perdre."
+    },
+    {
+      "answer": "QUEUE",
+      "clue": "File d'attente où chaque message est lu par un seul destinataire.",
+      "alt": ["Premier arrivé, premier servi : le principe de cette file."],
+      "fact": "Un fil d'abonnement, lui, donne une copie à chaque abonné."
+    },
+    {
+      "answer": "POISON",
+      "clue": "Message ___ : il fait planter le programme qui le lit à chaque tentative.",
+      "alt": ["Se dit du message qui bloque toute la file en échouant sans fin."],
+      "fact": "On le met de côté après quelques essais pour laisser passer les autres."
+    },
+    {
+      "answer": "WEBHOOK",
+      "clue": "Notification HTTP envoyée une fois le traitement long terminé.",
+      "alt": ["On l'enregistre auprès d'un service pour être prévenu au lieu de demander."],
+      "fact": "Le service le renvoie plusieurs fois s'il n'obtient pas de réponse 2xx."
+    },
+    {
+      "answer": "IDEMPOTENT",
+      "clue": "Un message peut arriver deux fois : son traitement doit l'être.",
+      "alt": ["Se dit d'un traitement qu'on peut rejouer sans doubler l'effet."],
+      "fact": "On garde souvent l'identifiant des messages déjà vus pour ignorer les doublons."
+    },
+    {
+      "answer": "RATELIMIT",
+      "clue": "Limite d'appels qui pousse à passer par une file plutôt qu'en direct.",
+      "alt": ["Plafond de requêtes par minute imposé à un client."],
+      "fact": "Un en-tête indique souvent combien d'appels il reste."
+    },
+    {
+      "answer": "TIMEOUT",
+      "clue": "Un traitement de dix minutes le dépasse : on passe en asynchrone.",
+      "alt": ["Délai maximal d'attente d'une réponse HTTP."],
+      "fact": "Un répartiteur coupe souvent au-delà de 60 secondes."
+    },
+    {
+      "answer": "GATEWAY",
+      "clue": "Point d'entrée qui peut répondre 202 et déposer la demande dans une file.",
+      "alt": ["Porte d'entrée unique devant plusieurs services."],
+      "fact": "Elle vérifie souvent le jeton avant de transmettre."
+    },
+    {
+      "answer": "STATELESS",
+      "clue": "Le consommateur doit l'être : n'importe quelle copie reprend le message suivant.",
+      "alt": ["Sans état gardé en mémoire entre deux messages."],
+      "fact": "C'est ce qui permet d'ajouter des lecteurs quand la file s'allonge."
+    }
+  ]
+}
