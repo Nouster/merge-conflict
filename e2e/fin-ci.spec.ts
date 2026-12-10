@@ -88,3 +88,24 @@ test("animations réduites : état final tout de suite", async ({ page }) => {
   const total = await page.locator(".stats .stat strong").first().getAttribute("data-target");
   await expect(end.locator(".ci-score")).toHaveText(total!, { timeout: 300 });
 });
+
+test("#272 fin de grille : « release vA → vB » montre la version d'avant barrée et celle d'après en vert", async ({ page }) => {
+  const end = await play(page);
+  const rel = end.locator(".ci-release");
+  await expect(rel).toBeVisible({ timeout: 8000 });
+  await expect(rel).toContainText(/^release v0\.0\.0 → v1\.\d+\.\d+$/);
+  await expect(rel.locator("s.old")).toHaveText("v0.0.0");
+  await expect(rel.locator("b.new")).toHaveText(/^v1\.\d+\.\d+$/);
+});
+
+test("#272 rien à annoncer quand aucune notion nouvelle n'a été trouvée : pas de ligne release", async ({ page }) => {
+  // toutes les notions de la grille sont déjà connues : la version ne bouge pas
+  await page.addInitScript((words) => {
+    if (sessionStorage.getItem("seeded")) return;
+    sessionStorage.setItem("seeded", "1");
+    localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ poo: words }));
+  }, [...g.words.map((w) => w.answer), g.mystery.answer]);
+  const end = await play(page);
+  await expect(end.locator(".ci-after")).toBeVisible({ timeout: 8000 });
+  await expect(end.locator(".ci-release")).toHaveCount(0);
+});
