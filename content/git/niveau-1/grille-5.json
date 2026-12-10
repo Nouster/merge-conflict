@@ -1,0 +1,98 @@
+{
+  "theme": "git",
+  "level": 1,
+  "title": "Régler et retrouver son chemin",
+  "seed": 2,
+  "dense": true,
+  "mystery": {
+    "answer": "SNAPSHOT",
+    "clue": "Photo de l'état du projet à un instant : c'est ce que Git enregistre à chaque commit.",
+    "fact": "Git ne stocke pas des différences, mais des instantanés : les fichiers inchangés sont réutilisés."
+  },
+  "words": [
+    {
+      "answer": "CONFIG",
+      "clue": "`git ___ --global user.name \"Ada\"` : règle ton nom, pour signer chaque commit.",
+      "alt": ["Réglages de Git, au niveau du dépôt, de l'utilisateur ou de la machine."],
+      "fact": "Le niveau le plus proche l'emporte : celui du dépôt écrase celui de l'utilisateur."
+    },
+    {
+      "answer": "ALIAS",
+      "clue": "Raccourci qu'on invente : `git st` au lieu de `git status`.",
+      "alt": ["Se définit dans la configuration : `git config --global ___.st status`."],
+      "fact": "Pratique pour les longues commandes, à condition que l'équipe les connaisse aussi."
+    },
+    {
+      "answer": "PATCH",
+      "clue": "Fichier qui contient des changements, qu'on envoie par e-mail ou qu'on applique ailleurs.",
+      "alt": ["`git format-___` en crée un par commit, `git apply` le met en place."],
+      "fact": "Méthode historique du noyau Linux, avant les pull requests."
+    },
+    {
+      "answer": "VERSION",
+      "clue": "`git --___` : affiche le numéro de Git installé sur la machine.",
+      "alt": ["Utile pour savoir si une commande récente, comme `switch`, existe chez toi."],
+      "fact": "`switch` et `restore` sont apparues avec la 2.23 de Git."
+    },
+    {
+      "answer": "CHEMIN",
+      "clue": "Adresse d'un fichier dans le dépôt : `src/app/index.html`.",
+      "alt": ["Toujours relatif à la racine du dépôt : `/` seul n'a pas le même sens."],
+      "fact": "Renommer un fichier change ce chemin, mais Git retrouve l'historique."
+    },
+    {
+      "answer": "RACINE",
+      "clue": "Le dossier du dépôt, celui qui contient `.git` : les chemins partent de là.",
+      "alt": ["Commande qui permet de s'y rendre : `cd $(git rev-parse --show-toplevel)`."],
+      "fact": "On peut lancer Git depuis n'importe quel sous-dossier : il remonte jusqu'à elle."
+    },
+    {
+      "answer": "DOTGIT",
+      "clue": "Dossier caché `.git` à la racine : tout l'historique y est rangé.",
+      "alt": ["Le supprimer ne retire aucun fichier du dossier, mais perd tout l'historique."],
+      "fact": "Ne jamais y toucher à la main : c'est Git qui le gère."
+    },
+    {
+      "answer": "BRANCHE",
+      "clue": "Pointeur mobile vers un commit : elle avance à chaque nouveau commit.",
+      "alt": ["`git branch -d vieille-idee` : supprime celle qu'on n'utilise plus."],
+      "fact": "La supprimer ne supprime pas les commits tant qu'une autre les atteint."
+    },
+    {
+      "answer": "SWITCH",
+      "clue": "`git ___ -c essai` : crée une branche et s'y place d'un coup.",
+      "alt": ["Ancienne façon : `git checkout -b essai`, qui faisait aussi autre chose."],
+      "fact": "Si ton arbre n'est pas propre, il peut refuser de changer."
+    },
+    {
+      "answer": "DEPOT",
+      "clue": "Là où Git range tes fichiers et tout leur passé, dans `.git`.",
+      "alt": ["On le copie en entier avec `git clone`, pas fichier par fichier."],
+      "fact": "Un dossier sans lui n'est pas suivi : `git status` répond « not a git repository »."
+    },
+    {
+      "answer": "CLONE",
+      "clue": "Erreur « fatal: destination path already exists » : on l'a lancé dans un dossier plein.",
+      "alt": ["`git ___ projet.git mon-dossier` : choisit le nom du dossier de destination."],
+      "fact": "Avec `--depth 1`, on ne récupère que le dernier commit : plus rapide pour les gros projets."
+    },
+    {
+      "answer": "PUSH",
+      "clue": "Erreur « rejected, non-fast-forward » : on l'a tenté alors que le serveur a avancé.",
+      "alt": ["`git ___ -u origin main` : envoie et mémorise la branche distante pour la suite."],
+      "fact": "Forcer avec `--force` écrase le travail des autres : on l'évite sur une branche partagée."
+    },
+    {
+      "answer": "PULL",
+      "clue": "`git ___ --rebase` : récupère le travail du serveur et remet tes commits par-dessus.",
+      "alt": ["Ne met à jour que la branche courante, pas les autres."],
+      "fact": "Sans `--rebase`, elle crée un commit de fusion à chaque fois que le serveur a avancé."
+    },
+    {
+      "answer": "INIT",
+      "clue": "Erreur « fatal: not a git repository » : on a oublié de lancer `git ___` d'abord.",
+      "alt": ["`git ___ projet` crée un dossier neuf et son `.git` d'un coup."],
+      "fact": "Inutile après un `git clone` : le dépôt existe déjà."
+    }
+  ]
+}
