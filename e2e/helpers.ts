@@ -37,6 +37,10 @@ export const ficheCount = (): number =>
 export const loadGrid = (theme: string, level: number): Grid =>
   JSON.parse(readFileSync(join(gridDir, `${theme}-${level}.json`), "utf8")) as Grid;
 
+/** #262 La grille k d'un niveau (poo-2-3) ; la grille 1 s'appelle poo-2. */
+export const loadGridK = (theme: string, level: number, k: number): Grid =>
+  JSON.parse(readFileSync(join(gridDir, k > 1 ? `${theme}-${level}-${k}.json` : `${theme}-${level}.json`), "utf8")) as Grid;
+
 /** Mots dans l'ordre de la liste des définitions (horizontal puis vertical). */
 export const ordered = (g: Grid): Word[] =>
   [...g.words].sort((a, b) => (a.dir === b.dir ? a.number - b.number : a.dir === "across" ? -1 : 1));

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { singleGridThemes, cell, guessMystery, levelIds, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
+import { cell, guessMystery, levelIds, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
 
 // Sur téléphone : on joue uniquement avec le clavier à l'écran.
 test("niveau 2 jouable au clavier à l'écran, jusqu'à la fin", async ({ page }) => {
@@ -174,8 +174,8 @@ test("#81 téléphone : pas de panneau, un appui lance directement le niveau", a
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
   await expect(page.locator(".gg-detail")).toBeHidden();
-  await page.locator('.gitgraph a.level[href="#/devops/2"]').tap();
-  await expect(page).toHaveURL(/#\/devops\/2$/);
+  await page.locator('.gitgraph a.level[href="#/poo/1/2"]').tap(); // #288 la grille 2 du premier niveau, dépliée par défaut
+  await expect(page).toHaveURL(/#\/poo\/1\/2$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
 
@@ -315,12 +315,13 @@ test("#142 téléphone : le bandeau Deployed to production est visible avant l'�
 });
 
 test("#146 téléphone : les checks du git graph tiennent sur la ligne", async ({ page }) => {
-  const [T] = singleGridThemes(); // #262 une branche à une grille par niveau : une ligne par niveau
+  const T = "poo"; // #288 le test ne dépend plus du nombre de grilles par niveau d'une branche
   await page.addInitScript((id) => {
     sessionStorage.setItem("merge-conflict:intro-seen", "1");
     localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ [id]: { best: 1240, stars: 2, plays: 1 } }));
   }, `${T}-1`);
   await page.goto("./#/");
+  await page.locator(".gg-sum").click(); // la grille déjà jouée est repliée
   const checks = page.locator(`.gitgraph a.level[href="#/${T}/1"] .checks`);
   await expect(checks.locator(".mck.on")).toHaveCount(2);
   const row = (await page.locator(`.gitgraph a.level[href="#/${T}/1"]`).boundingBox())!;
@@ -330,17 +331,20 @@ test("#146 téléphone : les checks du git graph tiennent sur la ligne", async (
 });
 
 test("#148 téléphone : le niveau qui vient de changer est amené à l'écran", async ({ page }) => {
-  const [T] = singleGridThemes();
-  await page.addInitScript((t) => {
+  // #288 POO : le niveau 1 est fini ; il manquait une grille au niveau 2, terminée depuis la dernière visite (merge du niveau)
+  const done = (ids: string[], best: number, stars: number) => Object.fromEntries(ids.map((id) => [id, { best, stars, plays: 1 }]));
+  const l2 = levelIds("poo", 2);
+  const before = { ...done(levelIds("poo", 1), 1240, 3), ...done(l2.slice(0, -1), 980, 2) };
+  const now = { ...before, ...done(l2.slice(-1), 1120, 2) };
+  await page.addInitScript(([b, n]) => {
     sessionStorage.setItem("merge-conflict:intro-seen", "1");
     sessionStorage.setItem("merge-conflict:graph-drawn", "1");
     if (!sessionStorage.getItem("seeded")) {
-      const before = { [`${t}-1`]: { best: 1240, stars: 3, plays: 1 }, [`${t}-2`]: { best: 980, stars: 2, plays: 1 } };
-      localStorage.setItem("merge-conflict:home-seen:v1", JSON.stringify(before));
-      localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ ...before, [`${t}-3`]: { best: 1120, stars: 2, plays: 1 } }));
+      localStorage.setItem("merge-conflict:home-seen:v1", JSON.stringify(b));
+      localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(n));
       sessionStorage.setItem("seeded", "1");
     }
-  }, T);
+  }, [before, now] as const);
   await page.goto("./#/");
   await expect(page.locator(".gg-just")).toBeInViewport();
   await expect(page.locator(".gg-toast")).toBeInViewport();
