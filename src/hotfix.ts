@@ -1,4 +1,4 @@
-// #173 Mode Hotfix : deux incidents de prod par jour, à des heures imprévisibles, à partir du grade Junior.
+// #173 Mode Hotfix : deux incidents de prod par jour, à des heures imprévisibles, à partir du grade Alternant·e.
 // Les règles pures (planning, chrono, SLA, grille) sont dans hotfixcore.ts ; ici, le stockage, l'accueil et la partie.
 import { GRIDS, LEVELS, THEMES } from "./config";
 import { clueHtml, h } from "./dom";

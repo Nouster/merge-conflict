@@ -10,7 +10,7 @@ export const HOTFIX_PENALTY = 5;
 export const HOTFIX_WORDS = 6;
 /** Deux incidents par jour. */
 export const INCIDENTS_PER_DAY = 2;
-/** Grade à partir duquel le mode est ouvert (indice dans GRADES : Junior). */
+/** Grade à partir duquel le mode est ouvert (indice dans GRADES : Alternant·e). */
 export const HOTFIX_GRADE = 1;
 /** Fenêtre où un incident peut tomber (heures locales) et écart minimal entre les deux incidents d'un jour. */
 export const WINDOW = { from: 8 * 60, to: 21 * 60, gap: 2 * 60 };
@@ -27,10 +27,10 @@ export function slaFor(seconds: number): "P1" | "P2" | "P3" {
   return seconds <= 60 ? "P1" : seconds <= 90 ? "P2" : "P3";
 }
 
-/** Jetons de debug d'un hotfix : 0 avant Junior, puis +1 par grade, 3 au plus. */
+/** Jetons de debug d'un hotfix : 0 avant Alternant·e, puis +1 par grade, 3 au plus. */
 export const hotfixTokens = (gradeIndex: number) => (gradeIndex < HOTFIX_GRADE ? 0 : Math.min(3, gradeIndex));
 
-/** Le mode est ouvert à partir du grade Junior. */
+/** Le mode est ouvert à partir du grade Alternant·e (2e grade). */
 export const hotfixUnlocked = (gradeIndex: number) => gradeIndex >= HOTFIX_GRADE;
 
 /** Tag du patch : v1.0.<p>. */

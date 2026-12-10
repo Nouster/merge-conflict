@@ -22,7 +22,7 @@ export function gradeInfo() {
   const p = next ? s.progress[s.index + 1] : null;
   return {
     name: g?.name ?? "Sans grade",
-    tag: g?.tag ?? "v0.0",
+    tag: s.version,
     color: g?.color ?? "#6e7681",
     /** « 7/10 notions » vers le grade suivant (ou ce qui le mesure). */
     progress: p ? p.where.replace(/^.*: /, "").replace(/^(\d+\/\d+)$/, "$1 notions") : "grade maximal",
@@ -114,7 +114,7 @@ function wire(btn: HTMLElement, items: () => MenuItem[]) {
   });
 }
 
-/** Avatar 34 px dans une cible de 48 px, anneau couleur du grade et badge du tag (v0.2). */
+/** Avatar 34 px dans une cible de 48 px, anneau couleur du grade et badge de la version (v2.0.0). */
 export function avatarButton(items: () => MenuItem[]): HTMLElement {
   const g = gradeInfo();
   const tag = h("span", { class: "ab-gt" }, g.tag);
@@ -128,7 +128,7 @@ export function avatarButton(items: () => MenuItem[]): HTMLElement {
   return btn;
 }
 
-/** Accueil : la pastille complète (avatar, pseudo sur ordinateur, grade « Junior · v0.2 »). */
+/** Accueil : la pastille complète (avatar, pseudo sur ordinateur, grade « Alternant·e · v2.0.0 »). */
 export function profileButton(items: () => MenuItem[]): HTMLElement {
   const g = gradeInfo();
   const btn = h(
@@ -163,7 +163,7 @@ function repaint(glow: boolean) {
 
 /**
  * Promotion pendant une partie : l'anneau brille deux fois et une bulle sous l'avatar montre
- * « ⬆ Promu Junior · v0.2 » pendant 4 s. Renvoie false s'il n'y a pas d'avatar à l'écran.
+ * « ⬆ Promu Alternant·e · v2.0.0 » pendant 4 s. Renvoie false s'il n'y a pas d'avatar à l'écran.
  */
 export function promoBubble(gradeName: string, gradeTag: string, color: string): boolean {
   const btn = [...document.querySelectorAll<HTMLElement>(".game .ab-av")].find((b) => b.isConnected && b.getClientRects().length);
