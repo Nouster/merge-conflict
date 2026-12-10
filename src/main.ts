@@ -13,7 +13,7 @@ import { levelInfo, levelUnlocked, ringLabel } from "./levelcore";
 import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
-import { ensureGradeSeen, nextGradeBlock } from "./grades";
+import { ensureGradeSeen, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
 import { clearGridSave, discoverTrack, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
@@ -286,6 +286,7 @@ function notions() {
 function play(grid: Grid) {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Merge Conflict`;
   setHead(grid.id);
+  markGridStart(); // #272 version de départ, pour « release vA → vB » à la fin
   game = new Game(grid, (r) => end(grid, r), undefined, { topExtra: [helpButton()], onEvent: gameTips(() => game), resume: true });
   game.mount(app);
   // #221 Première ouverture de la branche : sa piste est découverte
@@ -313,7 +314,7 @@ function end(grid: Grid, r: Result) {
   const prog = loadProgress();
   const lvInfo = levelInfo(gridsOf(grid.theme, grid.level).map((x) => x.id), (id) => Boolean(prog[id]));
   const nextLvlOpen = nextLvl ? levelUnlocked(lvInfo, levelInfo(gridsOf(grid.theme, grid.level + 1).map((x) => x.id), (id) => Boolean(prog[id]))) : false;
-  const run = ciRun(grid, r, { build: loadProgress()[grid.id]?.plays ?? 1, newBest });
+  const run = ciRun(grid, r, { build: loadProgress()[grid.id]?.plays ?? 1, newBest, release: takeVersionBump() });
   const after = h(
     "div",
     { class: "ci-after", hidden: true },

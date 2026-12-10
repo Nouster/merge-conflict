@@ -1,0 +1,247 @@
+{
+  "id": "patterns-2-3",
+  "theme": "patterns",
+  "level": 2,
+  "grid": 3,
+  "title": "Arbres et partage",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "COMPOSITE",
+    "clue": "Patron qui traite de la même façon un objet seul et un groupe d'objets, rangés en arbre.",
+    "fact": "Les composants graphiques de Swing en sont un exemple : un panneau contient d'autres composants.",
+    "cells": [
+      [
+        12,
+        7
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        16,
+        10
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        12,
+        12
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 1,
+      "col": 7,
+      "answer": "TAILLE",
+      "clue": "La ___ d'un dossier : la somme de celles de ses fichiers et sous-dossiers.",
+      "alt": [
+        "Calcul typique d'un Composite : chaque nœud additionne ce que lui donnent ses enfants."
+      ],
+      "fact": "La feuille donne la sienne ; le composite fait la somme."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "CONTENANT",
+      "clue": "Le dossier en est un : un composite qui garde d'autres éléments.",
+      "alt": [
+        "Objet qui en regroupe d'autres et transmet les appels à chacun."
+      ],
+      "fact": "Il peut contenir d'autres objets comme lui : c'est ce qui crée la profondeur."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "PROFONDE",
+      "clue": "Copie ___ : on duplique l'objet et tout ce qu'il contient, sans rien partager.",
+      "alt": [
+        "Se dit d'une copie complètement indépendante de l'original."
+      ],
+      "fact": "Avec des objets qui se référencent en boucle, il faut éviter de copier sans fin."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "HIERARCHIE",
+      "clue": "Dossiers dans des dossiers, menus dans des menus : une ___ que le Composite représente.",
+      "alt": [
+        "Organisation en niveaux emboîtés, du tout vers les parties."
+      ],
+      "fact": "Le Composite la parcourt sans `if` sur le type de chaque élément."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 10,
+      "col": 3,
+      "answer": "DELEGATION",
+      "clue": "Le composite ne fait rien lui-même : il confie l'appel à chacun de ses enfants.",
+      "alt": [
+        "Confier une tâche à un autre objet plutôt que de la faire soi-même."
+      ],
+      "fact": "Elle est au cœur de beaucoup de patrons : Composite, Décorateur, Stratégie."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "SUPERFICIELLE",
+      "clue": "Copie ___ : on copie l'objet, mais ses listes restent partagées avec l'original.",
+      "alt": [
+        "Se dit d'une copie qui duplique les références sans dupliquer les objets visés."
+      ],
+      "fact": "Par défaut, `clone()` en Java en fait une : modifier la liste copiée change l'originale."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "PROTOTYPE",
+      "clue": "`modele.clone()` puis on change deux champs : un objet neuf sans tout reconstruire.",
+      "alt": [
+        "Patron de création qui fabrique un objet en copiant un exemplaire existant."
+      ],
+      "fact": "Utile quand la création est coûteuse, ou quand la classe exacte n'est connue qu'à l'exécution."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 16,
+      "col": 6,
+      "answer": "MEMOIRE",
+      "clue": "Ce que le Poids-mouche économise : des milliers de lettres partagent leur police.",
+      "alt": [
+        "Ressource que l'on épargne en partageant les objets identiques."
+      ],
+      "fact": "On mesure avant d'optimiser : le patron n'aide que s'il y a vraiment des milliers d'objets."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "PARTAGE",
+      "clue": "Le Poids-mouche économise la mémoire grâce à lui : un seul objet pour mille usages.",
+      "alt": [
+        "Réemploi d'un même objet par plusieurs autres, au lieu d'en créer un chacun."
+      ],
+      "fact": "Un objet partagé doit être immuable, sinon un changement touche tous ceux qui l'utilisent."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 12,
+      "answer": "ENFANT",
+      "clue": "Dans un Composite, chaque élément contenu par un nœud : fichier ou sous-dossier.",
+      "alt": [
+        "Élément rattaché à un nœud parent dans un arbre."
+      ],
+      "fact": "Le composite les garde dans une liste et leur délègue le travail."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "RECURSIF",
+      "clue": "`taille()` d'un dossier appelle `taille()` de chaque enfant : un appel de ce genre.",
+      "alt": [
+        "Se dit d'un traitement qui s'appelle lui-même sur les parties d'une structure."
+      ],
+      "fact": "Il s'arrête sur les feuilles : sans elles, il tournerait sans fin."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "UNIFORME",
+      "clue": "Traitement ___ : le client appelle `afficher()` sur un fichier comme sur un dossier.",
+      "alt": [
+        "Se dit d'un traitement identique pour un élément seul et pour un groupe."
+      ],
+      "fact": "C'est tout l'intérêt du Composite : plus de `instanceof` dans le code client."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 7,
+      "col": 10,
+      "answer": "FEUILLE",
+      "clue": "Un fichier dans l'arbre des dossiers : l'élément qui n'a pas d'enfant.",
+      "alt": [
+        "Nœud terminal d'un Composite, qui fait le vrai travail."
+      ],
+      "fact": "C'est sur elle que s'arrête un parcours récursif."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 10,
+      "col": 12,
+      "answer": "NOEUD",
+      "clue": "Élément d'un arbre d'objets : une feuille ou un composite qui en contient d'autres.",
+      "alt": [
+        "Point d'un arbre, relié à son parent et, s'il en a, à ses enfants."
+      ],
+      "fact": "Dans le Composite, tous partagent la même interface, qu'ils aient des enfants ou non."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 12,
+      "col": 2,
+      "answer": "POOL",
+      "clue": "Réserve d'objets prêts à resservir, prêtés puis rendus au lieu d'être recréés.",
+      "alt": [
+        "Comme le Poids-mouche, il évite de créer sans cesse des objets coûteux."
+      ],
+      "fact": "Un objet rendu sale (mal remis à zéro) contamine l'emprunteur suivant."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 12,
+      "col": 7,
+      "answer": "COPIE",
+      "clue": "Le Prototype en crée une à partir d'un modèle, au lieu de tout reconstruire.",
+      "alt": [
+        "Nouvel objet obtenu en dupliquant un objet existant."
+      ],
+      "fact": "Il faut choisir jusqu'où elle va : seulement l'objet, ou aussi ce qu'il contient."
+    }
+  ]
+}

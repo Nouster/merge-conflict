@@ -1,0 +1,231 @@
+{
+  "id": "patterns-1-5",
+  "theme": "patterns",
+  "level": 1,
+  "grid": 5,
+  "title": "Garder le code simple",
+  "dense": true,
+  "width": 12,
+  "height": 16,
+  "mystery": {
+    "answer": "ANTIPATTERN",
+    "clue": "Solution courante mais nuisible : elle a l'air d'aider et crée plus de problèmes.",
+    "fact": "Le mot est né en 1995 ; on lui donne un nom, comme aux patrons, pour mieux le repérer.",
+    "cells": [
+      [
+        14,
+        7
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        14,
+        11
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "PREMATURE",
+      "clue": "Optimisation ___ : rendre rapide un code dont on ne sait pas encore s'il est lent.",
+      "alt": [
+        "Se dit d'une optimisation faite trop tôt, avant toute mesure."
+      ],
+      "fact": "Donald Knuth l'a qualifiée de « racine de tous les maux »."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "LISIBLE",
+      "clue": "Se dit d'un code que l'on comprend vite, même six mois après l'avoir écrit.",
+      "alt": [
+        "Qualité d'un code facile à lire : bons noms, petites méthodes, peu de surprises."
+      ],
+      "fact": "On lit le code bien plus souvent qu'on ne l'écrit : c'est elle qu'on soigne."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "ADAPTATEUR",
+      "clue": "Il isole un vieux code bancal derrière une interface propre.",
+      "alt": [
+        "Patron qui enveloppe une classe pour lui donner l'interface attendue."
+      ],
+      "fact": "Pratique pour remplacer peu à peu un code ancien sans tout réécrire."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "UML",
+      "clue": "Un diagramme dans ce langage aide à voir une classe qui dépend de toutes les autres.",
+      "alt": [
+        "Langage graphique standard pour dessiner classes, objets et échanges."
+      ],
+      "fact": "Normalisé par l'OMG en 1997 : on n'en dessine souvent qu'une petite partie."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 12,
+      "col": 2,
+      "answer": "ITERATEUR",
+      "clue": "Il cache si la collection est une liste, un arbre ou une table : on avance, c'est tout.",
+      "alt": [
+        "Patron qui offre une façon uniforme de parcourir une collection."
+      ],
+      "fact": "Il évite de recopier la même boucle d'accès pour chaque structure."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 14,
+      "col": 1,
+      "answer": "DUPLICATION",
+      "clue": "Le même bloc de code copié à trois endroits : un bug corrigé ici reste là-bas.",
+      "alt": [
+        "Répétition d'une même logique à plusieurs endroits du code."
+      ],
+      "fact": "La règle de trois : au troisième copier-coller, on factorise."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "SPAGHETTI",
+      "clue": "Anti-patron de code emmêlé, plein de sauts et de dépendances croisées.",
+      "alt": [
+        "Code dont le chemin ressemble à une assiette de pâtes."
+      ],
+      "fact": "Le terme date des années 1970, contre l'usage abusif de `goto`."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "YAGNI",
+      "clue": "« You aren't gonna need it » : ne code pas aujourd'hui l'option de demain.",
+      "alt": [
+        "Principe contre les fonctions ajoutées « au cas où »."
+      ],
+      "fact": "Le code jamais utilisé coûte quand même : il faut le lire, le tester, le maintenir."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 11,
+      "answer": "STRUCTURE",
+      "clue": "Façade et Adaptateur, patrons de cette famille, aident à ranger un code désordonné.",
+      "alt": [
+        "Famille de patrons qui organise les liens entre objets."
+      ],
+      "fact": "Ses patrons servent souvent à remettre de l'ordre dans un code existant."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "DETTE",
+      "clue": "___ technique : les raccourcis d'aujourd'hui qu'on paiera en temps demain.",
+      "alt": [
+        "Coût futur d'un code bâclé, qui grossit comme des intérêts tant qu'on ne le rembourse pas."
+      ],
+      "fact": "Ward Cunningham a inventé l'image en 1992 ; on la rembourse en refactorisant."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 6,
+      "col": 4,
+      "answer": "LASAGNE",
+      "clue": "Code en ___ : tant de couches empilées qu'un simple changement les traverse toutes.",
+      "alt": [
+        "Plat qui a donné son nom au code découpé en trop de couches."
+      ],
+      "fact": "C'est l'excès inverse du spaghetti : trop d'organisation plutôt que pas assez."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 9,
+      "col": 2,
+      "answer": "MAGIQUE",
+      "clue": "Nombre ___ : un `0.196` perdu dans le code, sans nom ni explication.",
+      "alt": [
+        "Se dit d'une valeur écrite en dur dont personne ne sait d'où elle vient."
+      ],
+      "fact": "Une constante nommée, comme `TAUX_TVA`, la rend lisible et modifiable en un seul endroit."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 9,
+      "col": 7,
+      "answer": "MARTEAU",
+      "clue": "Anti-patron du ___ doré : utiliser le même outil pour tout, même quand il ne convient pas.",
+      "alt": [
+        "« Quand on n'a que cet outil, tout ressemble à un clou. »"
+      ],
+      "fact": "On le voit chez celui qui vient de découvrir un patron et en met partout."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 10,
+      "col": 10,
+      "answer": "CARGO",
+      "clue": "Programmation ___ : copier un code ou un rituel sans comprendre pourquoi il marche.",
+      "alt": [
+        "Culte du ___ : reproduire les gestes sans en saisir la raison."
+      ],
+      "fact": "Le nom vient d'îles du Pacifique où l'on imitait des pistes d'avion pour faire revenir les cargaisons."
+    }
+  ]
+}

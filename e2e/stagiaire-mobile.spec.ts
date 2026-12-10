@@ -36,7 +36,8 @@ test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, 
   await page.getByRole("button", { name: "git checkout main" }).tap({ timeout: 10_000 });
 
   const promo = page.getByRole("alertdialog");
-  await expect(promo).toContainText("Promu Stagiaire · v1.0.0");
+  await expect(promo).toContainText("RELEASE MAJEURE v1.0.0");
+  await expect(promo).toContainText("BREAKING tu passes Stagiaire");
   await page.waitForTimeout(1200); // fin de l'entrée animée
   const box = (await promo.boundingBox())!;
   expect(box.x).toBeGreaterThanOrEqual(0);

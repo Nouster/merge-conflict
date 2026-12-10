@@ -17,7 +17,7 @@ interface Job {
   ok: boolean;
 }
 
-export function ciRun(grid: Grid, r: Result, opts: { build: number; newBest: boolean }) {
+export function ciRun(grid: Grid, r: Result, opts: { build: number; newBest: boolean; release?: { from: string; to: string } | null }) {
   const theme = THEMES.find((t) => t.id === grid.theme);
   const branch = `${theme?.branch ?? grid.theme}/niveau-${grid.level}`;
   const jobs: Job[] = [
@@ -57,10 +57,16 @@ export function ciRun(grid: Grid, r: Result, opts: { build: number; newBest: boo
   const tokenPts = r.tokensLeft * SCORE.tokenLeft;
   const scoreEl = h("b", { class: "ci-score", "data-target": String(r.score) }, "0");
   const tier = COMBO_TIERS[SCORE.combo[Math.min(r.bestStreak, SCORE.combo.length - 1)]];
+  // #272 « release v1.0.5 → v1.0.9 » : l'ancienne version barrée, la nouvelle en vert, 1,5 s (fixe avec le mouvement réduit)
+  const release = opts.release
+    ? h("p", { class: "ci-release", role: "status" }, "release ", h("s", { class: "old" }, opts.release.from), " → ", h("b", { class: "new" }, opts.release.to))
+    : null;
+  if (release && !reducedMotion()) window.setTimeout(() => release.classList.add("out"), 1500 + START + JOB_MS * 3 + 300);
   const summary = h(
     "div",
     { class: "ci-summary" },
     opts.newBest ? h("p", { class: "best ci-best" }, "🏆 Nouveau record sur cette grille") : null,
+    release,
     h(
       "div",
       { class: "ci-sum" },

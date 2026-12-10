@@ -90,8 +90,11 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   await expect(page.locator(".gg-init")).toContainText("Initial commit · git init ✓");
   // #213 la promotion passe d'abord, et attend « Continuer »
   const promo = page.getByRole("alertdialog");
-  await expect(promo).toContainText("PROMOTION");
-  await expect(promo).toContainText("Promu Stagiaire · v1.0.0");
+  await expect(promo).toContainText("RELEASE MAJEURE v1.0.0");
+  await expect(promo).toContainText("BREAKING tu passes Stagiaire");
+  await expect(promo).toContainText("feat nouveau titre sur ton profil");
+  await expect(promo).toContainText("next Prochain : Alternant·e à 25 notions découvertes");
+  await expect(promo).toContainText("$ git tag carriere/v1.0.0");
   await expect(promo).toContainText("5 notions débloquées avec git init : COMMIT, GIT, BRANCH, MERGE et INIT.");
   await expect(bubble(page)).toHaveCount(0);
   await page.waitForTimeout(4000);

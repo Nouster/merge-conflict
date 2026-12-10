@@ -1,0 +1,243 @@
+{
+  "id": "patterns-2-4",
+  "theme": "patterns",
+  "level": 2,
+  "grid": 4,
+  "title": "Actions et annulation",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "COMMANDE",
+    "clue": "Patron qui transforme une action en objet : on peut la lancer, la stocker ou l'annuler.",
+    "fact": "C'est lui qui rend possibles les menus « Annuler » et « Refaire » des éditeurs.",
+    "cells": [
+      [
+        14,
+        3
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        9,
+        10
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 6,
+      "answer": "REFAIRE",
+      "clue": "Ctrl+Y : rejouer une action qu'on vient d'annuler.",
+      "alt": [
+        "Le contraire d'annuler : la commande défaite est exécutée à nouveau."
+      ],
+      "fact": "Une nouvelle action après une annulation vide en général cette pile."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "VARIANTE",
+      "clue": "Pizza fine ou épaisse, avec ou sans fromage : le Monteur fabrique chaque ___.",
+      "alt": [
+        "Version d'un même objet qui diffère par ses options."
+      ],
+      "fact": "Sans Monteur, chacune demanderait son constructeur."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 9,
+      "answer": "FILE",
+      "clue": "Les commandes peuvent y attendre leur tour, pour être exécutées plus tard ou ailleurs.",
+      "alt": [
+        "Actions mises en attente et traitées dans leur ordre d'arrivée."
+      ],
+      "fact": "Une commande étant un objet, on peut la stocker, l'envoyer ou la différer."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "MACRO",
+      "clue": "Commande faite d'autres commandes, exécutées d'un coup : « mettre en forme le titre ».",
+      "alt": [
+        "Suite d'actions enregistrées et rejouées en une seule fois."
+      ],
+      "fact": "C'est un Composite de commandes : elle s'exécute comme une seule."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "EXECUTER",
+      "clue": "`commande.___()` : la seule méthode qu'une commande montre à celui qui la lance.",
+      "alt": [
+        "Méthode qui déclenche l'action rangée dans l'objet Commande."
+      ],
+      "fact": "Celui qui l'appelle ne sait pas ce qu'elle fait : imprimer, enregistrer, envoyer…"
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 11,
+      "col": 4,
+      "answer": "FAMILLE",
+      "clue": "Couper, copier, coller : une ___ de commandes qui partagent la même interface.",
+      "alt": [
+        "Groupe d'objets de même nature, interchangeables pour celui qui les utilise."
+      ],
+      "fact": "Ajouter une commande à la ___ ne change ni les boutons ni les menus."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 14,
+      "col": 1,
+      "answer": "RECEVEUR",
+      "clue": "Dans le patron Commande, l'objet qui fait le vrai travail, comme le document à imprimer.",
+      "alt": [
+        "Objet sur lequel la commande agit quand on l'exécute."
+      ],
+      "fact": "La commande le garde en champ et lui délègue l'action."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "OPTIONNEL",
+      "clue": "Se dit d'un paramètre qu'on peut omettre : le Monteur les rend faciles à gérer.",
+      "alt": [
+        "Qui n'est pas obligatoire : on le donne seulement si on en a besoin."
+      ],
+      "fact": "Avec un Monteur, chaque option a sa méthode : on n'appelle que celles qu'on veut."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "CONCRET",
+      "clue": "`ImprimerCommande` est une commande ___ : elle implémente `executer()` pour de vrai.",
+      "alt": [
+        "Se dit de la classe réelle qui implémente l'interface Commande."
+      ],
+      "fact": "Il en existe une par action : imprimer, enregistrer, envoyer."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "CREATEUR",
+      "clue": "Le Monteur en est un : il assemble un objet complexe étape par étape.",
+      "alt": [
+        "Rôle de l'objet chargé de fabriquer un autre objet."
+      ],
+      "fact": "Séparer la fabrication de l'objet final évite un constructeur géant."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "HISTORIQUE",
+      "clue": "Pile des commandes exécutées, que l'on remonte pour tout défaire pas à pas.",
+      "alt": [
+        "Liste des actions passées qui permet l'annulation sur plusieurs niveaux."
+      ],
+      "fact": "On le borne souvent : garder un million d'actions coûte de la mémoire."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 12,
+      "answer": "ECOUTEUR",
+      "clue": "En Swing, un `ActionListener` sur un bouton joue souvent le rôle d'invoqueur.",
+      "alt": [
+        "Objet averti d'un clic et qui réagit en lançant une action."
+      ],
+      "fact": "Un même écouteur peut lancer des commandes différentes selon le bouton."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "INVOQUEUR",
+      "clue": "Le bouton ou le menu qui déclenche une commande sans savoir ce qu'elle fait.",
+      "alt": [
+        "Rôle de l'objet qui lance les commandes, comme une télécommande."
+      ],
+      "fact": "On peut lui donner n'importe quelle commande : il n'en connaît que l'interface."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "CHAINAGE",
+      "clue": "`monteur.taille(30).fromage().cuire()` : des appels mis bout à bout.",
+      "alt": [
+        "Style où chaque méthode renvoie l'objet lui-même pour appeler la suivante."
+      ],
+      "fact": "Il suffit que chaque méthode se termine par `return this`."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 2,
+      "answer": "EVENEMENT",
+      "clue": "Un clic sur « Enregistrer » est un ___ qui déclenche une commande.",
+      "alt": [
+        "Ce qui se produit dans l'interface et lance une action."
+      ],
+      "fact": "Plusieurs peuvent mener à la même commande : un bouton, un raccourci, un menu."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 8,
+      "col": 8,
+      "answer": "BUILDER",
+      "clue": "`Pizza.___` : la classe imbriquée qui sert de monteur, idiome d'« Effective Java ».",
+      "alt": [
+        "Nom anglais du Monteur, souvent donné à sa classe imbriquée : `Pizza.___`."
+      ],
+      "fact": "Lombok le génère avec une simple annotation `@___`."
+    }
+  ]
+}

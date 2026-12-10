@@ -1,0 +1,122 @@
+{
+  "theme": "patterns",
+  "level": 3,
+  "title": "Injecter et inverser",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "INJECTION",
+    "clue": "Donner à un objet ses dépendances de l'extérieur : ___ de dépendances.",
+    "fact": "Par constructeur, c'est la forme la plus simple et la plus testable."
+  },
+  "words": [
+    {
+      "answer": "INVERSION",
+      "clue": "___ de dépendance : le métier définit l'interface, les détails techniques l'implémentent.",
+      "alt": ["Le D de SOLID : dépendre d'abstractions plutôt que de classes concrètes."],
+      "fact": "Ce n'est pas la même chose que l'injection : l'injection est un moyen de l'obtenir."
+    },
+    {
+      "answer": "HOLLYWOOD",
+      "clue": "Principe « ne nous appelez pas, nous vous appellerons » : le framework appelle ton code.",
+      "alt": ["Principe qui résume l'inversion de contrôle, d'après la réponse faite aux acteurs."],
+      "fact": "La méthode modèle et les callbacks l'appliquent aussi."
+    },
+    {
+      "answer": "IOC",
+      "clue": "Sigle anglais de l'inversion de contrôle : le framework mène, ton code est appelé.",
+      "alt": ["Trois lettres pour « inversion of control »."],
+      "fact": "Le conteneur de Spring est souvent appelé « conteneur ___ »."
+    },
+    {
+      "answer": "CABLAGE",
+      "clue": "Relier les objets entre eux au démarrage : qui reçoit quelle implémentation.",
+      "alt": ["Le « branchement » des dépendances, fait à la main ou par un conteneur."],
+      "fact": "Fait à la main dans `main()`, il reste lisible tant que l'application est petite."
+    },
+    {
+      "answer": "BEAN",
+      "clue": "Dans Spring, un objet créé et géré par le conteneur, prêt à être injecté.",
+      "alt": ["Objet géré par Spring, déclaré par exemple avec `@Component`."],
+      "fact": "Par défaut, Spring n'en crée qu'un par type : une sorte de singleton sans ses défauts."
+    },
+    {
+      "answer": "CHAMP",
+      "clue": "Injection par ___ : `@Autowired private Depot depot;`, pratique mais déconseillée.",
+      "alt": ["Attribut rempli directement par le framework, sans passer par le constructeur."],
+      "fact": "On lui préfère le constructeur : les dépendances se voient, et l'objet se teste sans Spring."
+    },
+    {
+      "answer": "CYCLE",
+      "clue": "A a besoin de B, qui a besoin de A : un ___ de dépendances que l'injection révèle.",
+      "alt": ["Boucle de dépendances entre deux classes ou plus."],
+      "fact": "Avec l'injection par constructeur, Spring le refuse au démarrage : c'est un signal utile."
+    },
+    {
+      "answer": "FACTICE",
+      "clue": "Un faux dépôt en mémoire, injecté à la place du vrai pour tester un service.",
+      "alt": ["Se dit d'un objet de remplacement, simple, utilisé dans un test."],
+      "fact": "L'injection rend ce remplacement trivial : on passe le faux au constructeur."
+    },
+    {
+      "answer": "SPRING",
+      "clue": "Le framework Java le plus utilisé pour l'injection de dépendances.",
+      "alt": ["Framework Java dont le conteneur crée et relie les objets de l'application."],
+      "fact": "Né en 2003 pour simplifier Java EE, il a popularisé l'injection de dépendances."
+    },
+    {
+      "answer": "EXTENSION",
+      "clue": "Le O de SOLID : ouvert à l'___, fermé à la modification.",
+      "alt": ["Ajout d'un comportement par une nouvelle classe, sans toucher aux anciennes."],
+      "fact": "Stratégie, Décorateur et Observateur sont des points d'___ prévus d'avance."
+    },
+    {
+      "answer": "POJO",
+      "clue": "Objet Java simple, sans dépendance à un framework : Spring sait l'injecter tel quel.",
+      "alt": ["« Plain old Java object » : une classe ordinaire, sans héritage imposé."],
+      "fact": "Le sigle a été inventé en 2000 par Martin Fowler et deux collègues, pour faire envie."
+    },
+    {
+      "answer": "SOLID",
+      "clue": "Cinq principes de conception objet, réunis sous ce sigle par Robert C. Martin.",
+      "alt": ["Responsabilité unique, ouvert/fermé, Liskov, ségrégation, inversion : le sigle."],
+      "fact": "Le sigle a été proposé par Michael Feathers, à partir des principes de Robert C. Martin."
+    },
+    {
+      "answer": "DRY",
+      "clue": "« Don't repeat yourself » : chaque connaissance a une seule source de vérité.",
+      "alt": ["Principe : une règle métier ne doit exister qu'à un seul endroit."],
+      "fact": "Deux codes qui se ressemblent par hasard ne violent pas ce principe : seul le même savoir compte."
+    },
+    {
+      "answer": "CALLBACK",
+      "clue": "Fonction confiée à un autre code, qui la rappellera au bon moment.",
+      "alt": ["`bouton.onClick(() -> sauver())` : on donne une fonction à appeler plus tard."],
+      "fact": "C'est une forme d'inversion de contrôle : on ne décide pas quand elle s'exécute."
+    },
+    {
+      "answer": "LAZY",
+      "clue": "Se dit d'une dépendance créée seulement au premier usage, pas au démarrage.",
+      "alt": ["Paresseux, en anglais : initialisation retardée jusqu'au premier besoin."],
+      "fact": "Spring peut créer un bean de cette façon avec `@___`."
+    },
+    {
+      "answer": "TEMPLATE",
+      "clue": "Patron de la méthode modèle : le framework fixe l'algorithme, tu remplis des étapes.",
+      "alt": ["Patron où une classe mère appelle des méthodes que les sous-classes redéfinissent."],
+      "fact": "`JdbcTemplate` de Spring porte son nom : il gère connexion et erreurs, tu écris la requête."
+    },
+    {
+      "answer": "CHAINE",
+      "clue": "Spring Security fait passer chaque requête dans une ___ de filtres injectés.",
+      "alt": ["___ de responsabilité : une suite d'objets dont chacun traite ou passe la demande."],
+      "fact": "On ajoute un maillon sans toucher aux autres : c'est ouvert à l'extension."
+    },
+    {
+      "answer": "MVC",
+      "clue": "Modèle, vue, contrôleur : Spring injecte les services dans le contrôleur de ce patron.",
+      "alt": ["Patron qui sépare les données, l'affichage et la gestion des actions."],
+      "fact": "Il est né en 1979 chez Xerox, pour le langage Smalltalk."
+    }
+  ]
+}

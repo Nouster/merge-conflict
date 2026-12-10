@@ -1,0 +1,251 @@
+{
+  "id": "patterns-2-2",
+  "theme": "patterns",
+  "level": 2,
+  "grid": 2,
+  "title": "Envelopper un objet",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "DECORATEUR",
+    "clue": "Patron qui ajoute un comportement à un objet en l'enveloppant, sans modifier sa classe.",
+    "fact": "Les flux de `java.io` en sont l'exemple le plus connu.",
+    "cells": [
+      [
+        2,
+        3
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        13,
+        5
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        13,
+        7
+      ],
+      [
+        14,
+        10
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "answer": "PROBLEME",
+      "clue": "Ajouter des options sans exploser en sous-classes : celui que résout le Décorateur.",
+      "alt": [
+        "Situation à régler qui justifie l'emploi d'un patron."
+      ],
+      "fact": "On le décrit avant la solution : sans lui, le patron n'a pas de raison d'être."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 2,
+      "col": 5,
+      "answer": "VIRTUEL",
+      "clue": "Proxy ___ : il ne crée l'objet coûteux qu'au premier vrai besoin.",
+      "alt": [
+        "Se dit d'un proxy qui retarde le chargement d'une grosse image ou d'une donnée."
+      ],
+      "fact": "Hibernate en fabrique pour charger une relation seulement quand on la lit."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "INTERCEPTEUR",
+      "clue": "Objet qui s'interpose avant ou après un appel, pour journaliser ou vérifier un droit.",
+      "alt": [
+        "Code exécuté autour d'un appel, sans que la méthode appelée le sache."
+      ],
+      "fact": "Les frameworks Java en fabriquent avec des proxys générés à l'exécution."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 3,
+      "answer": "CONTEXTE",
+      "clue": "Proxy distant, virtuel, de protection : le même patron, selon lui, n'a pas le même rôle.",
+      "alt": [
+        "Situation d'usage qui décide de la forme exacte que prend un patron."
+      ],
+      "fact": "Le patron reste le même ; son code s'adapte à la situation."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 3,
+      "answer": "VARIANTE",
+      "clue": "Sucre, lait, chantilly : chaque option du café est une ___ ajoutée par décorateur.",
+      "alt": [
+        "Option qu'on combine aux autres au lieu de créer une sous-classe par combinaison."
+      ],
+      "fact": "Avec 5 options, l'héritage demanderait 32 sous-classes ; les décorateurs en demandent 5."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "INTENTION",
+      "clue": "Proxy et Décorateur se ressemblent ; seule elle diffère : contrôler ou enrichir.",
+      "alt": [
+        "Ce qui distingue deux patrons à la structure identique."
+      ],
+      "fact": "Le livre du GoF l'écrit en tête de chaque patron."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 13,
+      "col": 2,
+      "answer": "SURCOUCHE",
+      "clue": "Couche ajoutée par-dessus un objet ou un système, sans le changer.",
+      "alt": [
+        "Ce qu'ajoute un décorateur : une ___ de comportement autour de l'objet."
+      ],
+      "fact": "Trop de couches d'enveloppes rendent le débogage pénible : la pile d'appels s'allonge."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 16,
+      "col": 4,
+      "answer": "INVISIBLE",
+      "clue": "Se dit d'un proxy que le client utilise sans savoir qu'il n'a pas l'objet réel.",
+      "alt": [
+        "Qu'on ne remarque pas : l'appelant croit parler à l'objet d'origine."
+      ],
+      "fact": "C'est possible parce que l'enveloppe a exactement la même interface."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "ORDRE",
+      "clue": "Compresser puis chiffrer, ou l'inverse : avec des décorateurs, il change le résultat.",
+      "alt": [
+        "Suite dans laquelle les enveloppes sont posées, de l'intérieur vers l'extérieur."
+      ],
+      "fact": "L'enveloppe la plus extérieure agit en premier à l'appel, en dernier au retour."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 11,
+      "answer": "FILTRE",
+      "clue": "Un `BufferedReader` autour d'un `FileReader` : les flux Java en sont de ce genre.",
+      "alt": [
+        "Flux ___ : un flux qui en décore un autre pour transformer les données au passage."
+      ],
+      "fact": "`java.io` est l'exemple classique du Décorateur : `InputStream` et ses enveloppes."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "LISIBLE",
+      "clue": "Trois décorateurs bien nommés restent ___ ; dix enveloppes anonymes, beaucoup moins.",
+      "alt": [
+        "Se dit d'un code que l'on suit sans effort, même avec des enveloppes."
+      ],
+      "fact": "Un bon nom de classe dit l'effet ajouté : `ChiffrementFlux`, pas `Wrapper2`."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "OUVERT",
+      "clue": "Principe ___/fermé : on ajoute un comportement sans modifier la classe existante.",
+      "alt": [
+        "Une classe devrait l'être à l'extension tout en restant fermée à la modification."
+      ],
+      "fact": "Le Décorateur l'applique : nouvelles fonctions, aucune ligne de l'ancienne classe touchée."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "CONCRET",
+      "clue": "Le décorateur enveloppe un composant ___, ou un autre décorateur.",
+      "alt": [
+        "Se dit de la classe réelle au cœur des enveloppes, celle qui fait le vrai travail."
+      ],
+      "fact": "Le client manipule l'interface, jamais lui directement."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 10,
+      "answer": "EMPILER",
+      "clue": "`new Gzip(new Chiffre(new Fichier()))` : on peut ___ les décorateurs.",
+      "alt": [
+        "Poser plusieurs décorateurs les uns sur les autres, chacun ajoutant son effet."
+      ],
+      "fact": "L'ordre compte : compresser puis chiffrer ne donne pas la même chose que l'inverse."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 8,
+      "col": 12,
+      "answer": "ENVELOPPE",
+      "clue": "Décorateur et Proxy en sont une : un objet qui en entoure un autre et relaie ses appels.",
+      "alt": [
+        "Objet qui contient un autre objet de même interface et lui transmet les appels."
+      ],
+      "fact": "On dit aussi « wrapper » ; plusieurs patrons de structure partagent cette forme."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 12,
+      "col": 8,
+      "answer": "ACCES",
+      "clue": "Proxy de protection : il vérifie les droits de l'appelant avant de laisser passer.",
+      "alt": [
+        "Contrôle d'___ : ce qu'un proxy peut filtrer avant d'appeler l'objet réel."
+      ],
+      "fact": "Le vrai objet n'a pas à savoir qui a le droit : le proxy s'en charge."
+    }
+  ]
+}
