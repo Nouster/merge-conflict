@@ -9,6 +9,7 @@ import { fichesOf } from "./fiche";
 import { reducedMotion } from "./fx";
 import { isNotionUnlocked } from "./notions";
 import { sound } from "./audio";
+import { HOTFIX_GRADE } from "./hotfixcore";
 import { promoBubble, refreshAvatars } from "./appbar";
 
 export interface Grade {
@@ -84,6 +85,19 @@ export function gradeState(): GradeState {
 function reasonFor(i: number, s: GradeState) {
   if (i === LAST) return `Les ${s.total} notions maîtrisées`;
   return `${GRADES[i].at} notions ${i < FIRST_MASTERED_GRADE ? "découvertes" : "maîtrisées"}`;
+}
+
+/** #272 Version au début d'une grille, pour la ligne « release vA → vB » de l'écran de fin. */
+let gridStartVersion: string | null = null;
+export const markGridStart = () => {
+  gridStartVersion = gradeState().version;
+};
+/** La version a bougé depuis le début de la grille : { from, to }, sinon null. À appeler une fois, à la fin. */
+export function takeVersionBump(): { from: string; to: string } | null {
+  const to = gradeState().version;
+  const from = gridStartVersion;
+  gridStartVersion = null;
+  return from && from !== to ? { from, to } : null;
 }
 
 /** Version d'arrivée à un grade : vN.0.0. */
@@ -166,7 +180,12 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
     document.querySelectorAll(".rank-slot").forEach((slot) => slot.replaceWith(rankPill(true)));
     refreshAvatars(true); // #239 l'anneau et le badge de l'avatar prennent le nouveau grade
   };
-  const title = opts.modal ? `Promu ${to.name} · ${gradeTag(to)}` : to.name;
+  // #272 Notes de release majeure : BREAKING (tu passes <grade>), feat (ce qui s'ouvre), next (le prochain objectif)
+  const idx = GRADES.indexOf(to);
+  const tag = gradeTag(to);
+  const nx = GRADES[idx + 1];
+  const feat = idx === HOTFIX_GRADE ? "mode Hotfix débloqué" : "nouveau titre sur ton profil";
+  const goal = nx ? `Prochain : ${nx.name} à ${nx.cond}` : "Tu as tout débloqué. Chaque nouvelle branche rouvre Core maintainer.";
   const go = opts.modal ? h("button", { class: "btn primary promo-go", type: "button" }, "Continuer") : null;
   const card = h(
     "div",
@@ -174,16 +193,24 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
       ? { class: "promo modal", role: "alertdialog", "aria-modal": "true", "aria-labelledby": "promo-t", "aria-describedby": "promo-why", style: `--nc: ${to.color}` }
       : { class: "promo", role: "status", "aria-live": "polite", style: `--nc: ${to.color}` },
     ...sparks,
-    h("div", { class: "promo-lab" }, "PROMOTION"),
+    h("div", { class: "promo-lab", id: "promo-t" }, `RELEASE MAJEURE ${tag}`),
     h("div", { class: "promo-troph", html: TROPHY }),
     h(
       "div",
       { class: "promo-swap" },
       from ? h("span", { class: "promo-old" }, from.name) : null,
       from ? h("span", { class: "muted", "aria-hidden": "true" }, "→") : null,
-      h("span", { class: "promo-new", id: "promo-t" }, title),
+      h("span", { class: "promo-new" }, to.name),
     ),
-    h("p", { class: "promo-why", id: "promo-why" }, why),
+    h(
+      "ul",
+      { class: "promo-notes", id: "promo-why" },
+      h("li", {}, h("b", {}, "BREAKING"), ` tu passes ${to.name}`),
+      h("li", {}, h("b", {}, "feat"), ` ${feat}`),
+      h("li", {}, h("b", {}, "next"), ` ${goal}`),
+    ),
+    why ? h("p", { class: "promo-why" }, why) : null,
+    h("div", { class: "promo-tagl", "aria-hidden": "true" }, h("span", { class: "promo-typ" }, `$ git tag carriere/${tag}`)),
     go,
   );
   sound.sfx("promo");
