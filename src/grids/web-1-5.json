@@ -1,0 +1,215 @@
+{
+  "id": "web-1-5",
+  "theme": "web",
+  "level": 1,
+  "grid": 5,
+  "title": "Écrire du JSON",
+  "dense": true,
+  "width": 12,
+  "height": 15,
+  "mystery": {
+    "answer": "SYNTAXE",
+    "clue": "Règles d'écriture d'un format : une virgule de trop et le JSON est refusé.",
+    "fact": "Le JSON est volontairement strict : pas de commentaires, pas de virgule finale.",
+    "cells": [
+      [
+        11,
+        11
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        2,
+        10
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 2,
+      "col": 5,
+      "answer": "NOMBRE",
+      "clue": "`42` ou `3.14`, écrits tels quels : ce type de valeur.",
+      "alt": [
+        "Type de valeur qui, ici, ne distingue pas entiers et décimaux."
+      ],
+      "fact": "Les très grands identifiants perdent de la précision en JavaScript : on les envoie en texte."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "ANTISLASH",
+      "clue": "`\\n` ou `\\\"` : le caractère qui annonce un caractère spécial dans une chaîne.",
+      "alt": [
+        "Signe `\\` qui permet d'écrire un guillemet à l'intérieur d'une chaîne."
+      ],
+      "fact": "Sous Windows, les chemins de fichiers en sont pleins, et il faut tous les doubler."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "REPONSE",
+      "clue": "`200 OK` suivi de données : celle d'un service qui va bien.",
+      "alt": [
+        "Message du serveur, avec un code et souvent des données."
+      ],
+      "fact": "Son en-tête `Content-Type: application/json` annonce le format."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "API",
+      "clue": "Elle reçoit et renvoie des données pour que les programmes se parlent.",
+      "alt": [
+        "Interface qu'un service offre aux autres programmes, et non aux humains."
+      ],
+      "fact": "Le mot vient d'« Application Programming Interface »."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "IMBRIQUE",
+      "clue": "Se dit d'un objet placé dans un autre : `{\"client\": {\"nom\": \"Léa\"}}`.",
+      "alt": [
+        "Rangé à l'intérieur d'un autre objet ou d'un tableau."
+      ],
+      "fact": "Trop de niveaux rendent un document difficile à lire et à parcourir."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
+      "answer": "GUILLEMETS",
+      "clue": "Les clés d'un objet en ont toujours, et les doubles seulement.",
+      "alt": [
+        "`'nom'` est refusé : il faut ces signes doubles autour du texte."
+      ],
+      "fact": "En JavaScript, les simples suffisent ; en JSON, non."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 14,
+      "col": 1,
+      "answer": "DEUXPOINTS",
+      "clue": "Le signe `:` qui sépare une clé de sa valeur dans un objet.",
+      "alt": [
+        "`\"nom\" ___ \"Léa\"` : la ponctuation qui manque au milieu."
+      ],
+      "fact": "En YAML aussi, il sépare une clé de sa valeur."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "PAYLOAD",
+      "clue": "Les données utiles d'une requête, sans l'enveloppe des en-têtes.",
+      "alt": [
+        "Mot anglais pour la « charge utile » d'un message."
+      ],
+      "fact": "Le mot vient du transport : ce qu'on paie pour faire voyager."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "CORPS",
+      "clue": "Dans une requête POST, c'est lui qui transporte les données.",
+      "alt": [
+        "Partie du message placée après les en-têtes et une ligne vide."
+      ],
+      "fact": "`Content-Length` dit combien d'octets il fait."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "HTTP",
+      "clue": "Les données d'une API web voyagent dans des messages de ce protocole.",
+      "alt": [
+        "Protocole texte qui transporte des pages, des images et des données."
+      ],
+      "fact": "Le JSON est arrivé bien après lui, mais l'a rendu bien plus utilisé par les API."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 4,
+      "col": 0,
+      "answer": "ACCOLADE",
+      "clue": "`{` et `}` : elles ouvrent et ferment un objet.",
+      "alt": [
+        "Signe qui entoure les paires clé-valeur d'un objet."
+      ],
+      "fact": "Les crochets `[ ]`, eux, entourent les tableaux."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "JSON",
+      "clue": "JavaScript Object Notation : le format le plus courant des API web.",
+      "alt": [
+        "Format texte avec des objets `{}`, des tableaux `[]`, et rien d'autre de compliqué."
+      ],
+      "fact": "Douglas Crockford dit l'avoir « découvert » plutôt qu'inventé, au début des années 2000."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 7,
+      "answer": "PARSER",
+      "clue": "Lire un texte pour en faire des objets : `.parse()` le fait.",
+      "alt": [
+        "Analyser du texte pour le transformer en données utilisables par un programme."
+      ],
+      "fact": "S'il rencontre une erreur, il indique souvent la ligne et la colonne fautives."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 8,
+      "col": 2,
+      "answer": "VIRGULE",
+      "clue": "Elle sépare deux paires dans un objet, mais jamais après la dernière.",
+      "alt": [
+        "Signe oublié entre deux éléments d'un tableau : le document est rejeté."
+      ],
+      "fact": "Celle en trop à la fin est l'erreur de syntaxe la plus courante."
+    }
+  ]
+}

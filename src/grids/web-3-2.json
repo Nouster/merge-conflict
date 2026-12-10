@@ -1,0 +1,279 @@
+{
+  "id": "web-3-2",
+  "theme": "web",
+  "level": 3,
+  "grid": 2,
+  "title": "Accélérer le Web",
+  "dense": true,
+  "width": 13,
+  "height": 16,
+  "mystery": {
+    "answer": "PERFORMANCE",
+    "clue": "Vitesse d'affichage et de réponse d'un site, mesurée et améliorée.",
+    "fact": "Des études d'Amazon et de Google ont relié quelques dixièmes de seconde de lenteur à une baisse des ventes.",
+    "cells": [
+      [
+        4,
+        6
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        13,
+        6
+      ],
+      [
+        12,
+        3
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 8,
+      "answer": "POIDS",
+      "clue": "Le total en octets d'une page et de tout ce qu'elle charge.",
+      "alt": [
+        "Les images en représentent souvent plus de la moitié."
+      ],
+      "fact": "Une page moyenne dépasse aujourd'hui les 2 Mo sur mobile."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "CHARGEMENT",
+      "clue": "`loading=\"lazy\"` : différer celui des images hors de l'écran.",
+      "alt": [
+        "Moment que l'on cherche à raccourcir : de l'adresse tapée à la page utilisable."
+      ],
+      "fact": "La cascade de l'onglet Réseau le montre requête par requête."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "MULTIPLEXAGE",
+      "clue": "Plusieurs requêtes en même temps sur une seule connexion HTTP/2.",
+      "alt": [
+        "Fini d'attendre qu'une réponse se termine pour envoyer la suivante."
+      ],
+      "fact": "Il a rendu inutile l'astuce de répartir les images sur plusieurs domaines."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "QUIC",
+      "clue": "Protocole de transport sur UDP qui porte HTTP/3.",
+      "alt": [
+        "Né chez Google, il établit une connexion chiffrée en un seul aller-retour."
+      ],
+      "fact": "Il survit au passage du Wi-Fi à la 4G sans couper la connexion."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 7,
+      "col": 8,
+      "answer": "HTML",
+      "clue": "Le premier fichier téléchargé : tout le reste en dépend.",
+      "alt": [
+        "Le document de base, envoyé avant les styles et les scripts."
+      ],
+      "fact": "Le servir tôt, même partiel, accélère l'affichage."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "VITALS",
+      "clue": "Core Web ___ : LCP, INP et CLS, les mesures de Google.",
+      "alt": [
+        "Signaux de vitesse et de stabilité d'affichage, pris en compte par Google."
+      ],
+      "fact": "Ils sont mesurés chez de vrais visiteurs, pas seulement en laboratoire."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 10,
+      "col": 5,
+      "answer": "DOM",
+      "clue": "Trop gros, il ralentit chaque modification de la page.",
+      "alt": [
+        "L'arbre des éléments que le navigateur garde en mémoire."
+      ],
+      "fact": "Lighthouse signale un arbre de plus de 1 400 éléments."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 12,
+      "col": 2,
+      "answer": "KEEPALIVE",
+      "clue": "Garder la connexion TCP ouverte pour les requêtes suivantes.",
+      "alt": [
+        "`Connection: keep-alive` : ne pas raccrocher après la première réponse."
+      ],
+      "fact": "C'est le comportement par défaut depuis HTTP/1.1."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 14,
+      "col": 3,
+      "answer": "LIGHTHOUSE",
+      "clue": "Outil de Google intégré à Chrome qui note la performance d'une page sur 100.",
+      "alt": [
+        "Audit qui donne des scores de vitesse, d'accessibilité et de bonnes pratiques."
+      ],
+      "fact": "Son nom veut dire « phare » : il éclaire ce qui ralentit la page."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "PREFETCH",
+      "clue": "`<link rel=\"___\">` : télécharger en avance une page qu'on visitera sans doute.",
+      "alt": [
+        "Charger à l'avance, pendant que le visiteur lit encore."
+      ],
+      "fact": "Mal utilisé, il gaspille les données mobiles du visiteur."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "BROTLI",
+      "clue": "Algorithme de compression de Google, souvent meilleur que gzip pour le texte.",
+      "alt": [
+        "`Content-Encoding: br` : la réponse est compressée avec lui."
+      ],
+      "fact": "Il porte le nom d'une petite brioche suisse, comme son cousin Zopfli."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "WEBP",
+      "clue": "Format d'image de Google, plus léger que JPEG à qualité égale.",
+      "alt": [
+        "`<source type=\"image/___\">` : proposer ce format plus compact."
+      ],
+      "fact": "AVIF, plus récent, compresse souvent encore mieux."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 12,
+      "answer": "LIEN",
+      "clue": "`<link rel=\"preload\">` en est un : il annonce une ressource à charger tôt.",
+      "alt": [
+        "Balise `<link>` ou `<a>` : un ___ vers une autre ressource."
+      ],
+      "fact": "Un survol de la souris suffit à certains sites pour commencer à charger la page visée."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 6,
+      "col": 0,
+      "answer": "DEVTOOLS",
+      "clue": "Leur onglet Performance enregistre ce que fait le navigateur, image par image.",
+      "alt": [
+        "Outils du navigateur où l'on peut simuler une connexion 3G lente."
+      ],
+      "fact": "Ils permettent de désactiver le cache pour mesurer une première visite."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 5,
+      "answer": "CSS",
+      "clue": "Il bloque l'affichage tant qu'il n'est pas téléchargé.",
+      "alt": [
+        "Feuille de style qu'on charge tôt dans la page."
+      ],
+      "fact": "On met souvent en ligne le strict nécessaire pour le haut de la page."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 7,
+      "col": 10,
+      "answer": "MAXAGE",
+      "clue": "`Cache-Control: ___=31536000` : garder la réponse un an.",
+      "alt": [
+        "Directive qui dit combien de secondes une réponse reste fraîche."
+      ],
+      "fact": "Pour un fichier qui ne change jamais, on ajoute souvent `immutable`."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 8,
+      "col": 12,
+      "answer": "MINIFIER",
+      "clue": "Retirer espaces, commentaires et noms longs d'un fichier JS ou CSS.",
+      "alt": [
+        "Réduire la taille d'un script sans changer ce qu'il fait."
+      ],
+      "fact": "Terser et esbuild le font pendant la construction du site."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 9,
+      "col": 6,
+      "answer": "NOCACHE",
+      "clue": "`Cache-Control: ___` : on peut garder, mais il faut revérifier à chaque fois.",
+      "alt": [
+        "Directive qui oblige à redemander au serveur si la copie est encore bonne."
+      ],
+      "fact": "Son nom trompe : c'est `no-store` qui interdit vraiment de garder."
+    }
+  ]
+}
