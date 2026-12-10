@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { allGrids, levelIds, loadGrid } from "./helpers";
+import { allGrids, levelIds, loadGrid, loadGridK } from "./helpers";
 
 // #80 Accueil en git graph
 const seed = (page: import("@playwright/test").Page, progress: Record<string, unknown>) =>
@@ -57,33 +57,36 @@ test("ordinateur : le prochain niveau est sélectionné, un clic montre le déta
   await expect(detail.locator("h3")).toHaveText(/^Niveau 1 · (grille 1 · )?Les fondations$/);
   await expect(detail.getByRole("link", { name: /Jouer/ })).toHaveAttribute("href", "#/poo/1");
 
-  const devops2 = page.locator('.gitgraph a.level[href="#/devops/2"]');
-  await devops2.click();
+  // #288 une grille d'un niveau à plusieurs grilles : le premier clic la choisit, le second la lance
+  const row = page.locator('.gitgraph a.level[href="#/poo/1/2"]');
+  await row.click();
   await expect(page).toHaveURL(/#\/$/);                      // pas de navigation au premier clic
-  await expect(devops2).toHaveClass(/sel/);
-  await expect(devops2).toHaveAttribute("aria-current", "true");
-  await expect(detail.locator("h3")).toHaveText("Niveau 2 · Conteneurs et livrables");
-  await expect(detail).toContainText("feature/devops");
-  await devops2.click();                                          // second clic : on joue
-  await expect(page).toHaveURL(/#\/devops\/2$/);
+  await expect(row).toHaveClass(/sel/);
+  await expect(row).toHaveAttribute("aria-current", "true");
+  await expect(detail.locator("h3")).toHaveText(`Niveau 1 · grille 2 · ${loadGridK("poo", 1, 2).title}`);
+  await expect(detail).toContainText("feature/poo");
+  await row.click();                                              // second clic : on joue
+  await expect(page).toHaveURL(/#\/poo\/1\/2$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
 
 test("ordinateur : bouton du panneau et clavier (Entrée pour choisir, Entrée pour jouer)", async ({ page }) => {
-  await seed(page, {});
+  await seed(page, Object.fromEntries([...levelIds("poo", 1), ...levelIds("poo", 2)].map((id) => [id, { best: 900, stars: 2, plays: 1 }])));
   await page.goto("./#/");
-  const git3 = page.locator('.gitgraph a.level[href="#/devops/3"]');
-  await git3.focus();
+  // #288 niveau 3 ouvert (les niveaux 1 et 2 sont finis) : on choisit la grille 2 au clavier
+  const g2 = page.locator('.gitgraph a.level[href="#/poo/3/2"]');
+  await g2.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator(".gg-detail h3")).toHaveText(`Niveau 3 · ${loadGrid("devops", 3).title}`);
+  await expect(page.locator(".gg-detail h3")).toHaveText(`Niveau 3 · grille 2 · ${loadGridK("poo", 3, 2).title}`);
   await expect(page).toHaveURL(/#\/$/);
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#\/devops\/3$/);
+  await expect(page).toHaveURL(/#\/poo\/3\/2$/);
 
   await page.goto("./#/");
-  await page.locator('.gitgraph a.level[href="#/devops/1"]').click();
+  await page.reload();
+  await page.locator('.gitgraph a.level[href="#/poo/3/2"]').click();
   await page.locator(".gg-detail .gg-play").click();
-  await expect(page).toHaveURL(/#\/devops\/1$/);
+  await expect(page).toHaveURL(/#\/poo\/3\/2$/);
 });
 
 test("#267 HEAD marque ce qu'il reste à jouer, un seul marqueur, y compris quand tout est fini", async ({ page }) => {
