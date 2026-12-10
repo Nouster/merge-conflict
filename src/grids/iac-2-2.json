@@ -1,0 +1,251 @@
+{
+  "id": "iac-2-2",
+  "theme": "iac",
+  "level": 2,
+  "grid": 2,
+  "title": "Variables Ansible",
+  "dense": true,
+  "width": 12,
+  "height": 17,
+  "mystery": {
+    "answer": "SURCHARGER",
+    "clue": "Redéfinir une variable à un niveau plus prioritaire pour remplacer sa valeur.",
+    "fact": "Ansible compte plus de vingt niveaux de priorité pour les variables.",
+    "cells": [
+      [
+        11,
+        0
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        14,
+        9
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        16,
+        1
+      ],
+      [
+        12,
+        4
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 6,
+      "answer": "PING",
+      "clue": "`ansible web -m ___ -e x=1` : tester la connexion en passant une variable.",
+      "alt": [
+        "Module de test qui répond `pong`."
+      ],
+      "fact": "Il ne teste pas ICMP : il vérifie SSH et Python."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 8,
+      "answer": "HOTE",
+      "clue": "Une variable propre à lui l'emporte sur celle de ses ensembles.",
+      "alt": [
+        "Machine cible : `web1` dans la liste."
+      ],
+      "fact": "On range ses variables dans un dossier à son nom."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "GROUPE",
+      "clue": "Une variable de celui-ci perd face à la même variable définie pour l'hôte.",
+      "alt": [
+        "Ensemble de machines nommé entre crochets dans la liste d'hôtes."
+      ],
+      "fact": "Quand une machine est dans deux d'entre eux, l'ordre alphabétique départage."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 8,
+      "answer": "VARS",
+      "clue": "`___:` dans un jeu : des variables définies directement dans le playbook.",
+      "alt": [
+        "Mot clé YAML qui ouvre une liste de variables, au niveau d'un jeu ou d'une tâche."
+      ],
+      "fact": "Elles l'emportent sur celles d'un inventaire, mais pas sur celles passées en ligne de commande."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "ITEM",
+      "clue": "`{{ ___ }}` : l'élément en cours dans une boucle `loop`.",
+      "alt": [
+        "Variable spéciale qui prend tour à tour chaque valeur de la liste parcourue."
+      ],
+      "fact": "`loop_control: loop_var` permet de lui donner un autre nom."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 11,
+      "col": 4,
+      "answer": "DEFAULTS",
+      "clue": "Dossier d'un rôle avec les valeurs les plus faibles, faites pour être remplacées.",
+      "alt": [
+        "`roles/web/___/main.yml` : les réglages par défaut d'un rôle."
+      ],
+      "fact": "C'est le niveau le plus bas de toutes les priorités."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 14,
+      "col": 2,
+      "answer": "MANDATORY",
+      "clue": "`{{ port | ___ }}` : échouer clairement si la variable n'existe pas.",
+      "alt": [
+        "Filtre Jinja qui rend une variable obligatoire."
+      ],
+      "fact": "Mieux vaut une erreur claire qu'un fichier rempli avec une valeur vide."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "SETFACT",
+      "clue": "`___: port=8080` : créer une variable pendant l'exécution.",
+      "alt": [
+        "Module qui fabrique une variable en cours de route, pour la suite du playbook."
+      ],
+      "fact": "La variable créée vit le temps de l'exécution sur cette machine."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "LOOKUP",
+      "clue": "`{{ ___('file', 'cle.pub') }}` : lire une donnée sur la machine qui lance Ansible.",
+      "alt": [
+        "Plugin qui va chercher une valeur ailleurs : fichier, variable d'environnement, coffre."
+      ],
+      "fact": "Il s'exécute sur la machine de contrôle, pas sur la cible."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "PRECEDENCE",
+      "clue": "Ordre de priorité qui décide quelle valeur gagne quand une variable est définie deux fois.",
+      "alt": [
+        "Une variable définie à deux endroits : c'est cet ordre qui tranche."
+      ],
+      "fact": "La documentation d'Ansible en donne une liste de plus de vingt niveaux."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "GROUPVARS",
+      "clue": "`group_vars/web.yml` : où ranger le port commun aux serveurs web.",
+      "alt": [
+        "Dossier de variables partagées par plusieurs machines."
+      ],
+      "fact": "`all.yml` dans ce dossier s'applique à toutes les machines."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "EXTRAVARS",
+      "clue": "`-e version=2.4` : ces variables passées en ligne de commande gagnent toujours.",
+      "alt": [
+        "Les valeurs passées avec `-e`, au sommet des priorités."
+      ],
+      "fact": "Pratiques pour un essai, dangereuses si elles deviennent la norme."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 11,
+      "answer": "HOSTVARS",
+      "clue": "`___['db1']['ip']` : lire une variable d'une autre machine.",
+      "alt": [
+        "Variable magique qui donne accès aux variables de toutes les machines."
+      ],
+      "fact": "Elle sert à écrire l'adresse d'une base dans la configuration des serveurs web."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 4,
+      "answer": "CHILDREN",
+      "clue": "Les variables de l'ensemble parent s'appliquent aussi à ces sous-ensembles.",
+      "alt": [
+        "Clé YAML qui imbrique des groupes d'hôtes."
+      ],
+      "fact": "Un sous-groupe peut redéfinir une valeur héritée de son parent."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 8,
+      "col": 0,
+      "answer": "VARSFILES",
+      "clue": "`vars_files: [secrets.yml]` : charger des variables depuis d'autres fichiers.",
+      "alt": [
+        "Clé de jeu qui inclut des fichiers de variables."
+      ],
+      "fact": "On y place souvent un fichier chiffré avec ansible-vault."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 11,
+      "col": 2,
+      "answer": "PROMPT",
+      "clue": "`vars____` : demander une valeur à l'utilisateur au lancement.",
+      "alt": [
+        "Question posée dans le terminal avant de jouer le playbook."
+      ],
+      "fact": "Il bloque les lancements automatiques : on lui préfère souvent un coffre."
+    }
+  ]
+}
