@@ -27,7 +27,7 @@ test("un commit (lien) par grille jouable, tout à jouer pour un nouveau joueur"
 test("niveaux finis, merge de la branche et prochain niveau à jouer", async ({ page }) => {
   await seed(page, {
     ...Object.fromEntries([1, 2, 3].flatMap((l) => levelIds("poo", l).map((id, i) => [id, { best: l === 1 ? 1615 - i : 980 + l, stars: l === 1 ? 3 : 2, plays: 1 }]))),
-    "git-1": { best: 1120, stars: 2, plays: 1 },
+    ...Object.fromEntries(levelIds("git", 1).map((id) => [id, { best: 1120, stars: 2, plays: 1 }])),
   });
   await page.goto("./#/");
   await expect(page.locator('.gitgraph a.level.done[data-theme="poo"]')).toHaveCount(1); // poo-3 (une grille) ; les niveaux 1 et 2, entièrement finis, restent repliés
