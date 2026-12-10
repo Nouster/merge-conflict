@@ -58,6 +58,8 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     // #194 Autre angle : la condition d'une tâche Ansible en IaC, `when(...)` de Mockito en Tests
     WHEN: ["iac-3", "tests-2"],
     SINGLETON: ["patterns-1", "poo-3"],
+    // #178 Patterns niveau 3 : le jeton lu par l'Interprète (analyse lexicale), le jeton d'authentification en Sécurité
+    JETON: ["patterns-3-2", "securite-1"],
   });
 });
 

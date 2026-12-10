@@ -1,0 +1,211 @@
+{
+  "id": "patterns-1-2",
+  "theme": "patterns",
+  "level": 1,
+  "grid": 2,
+  "title": "Anatomie d'un patron",
+  "dense": true,
+  "width": 13,
+  "height": 15,
+  "mystery": {
+    "answer": "PATRON",
+    "clue": "Solution éprouvée et nommée à un problème de conception qui revient souvent.",
+    "fact": "En anglais, on dit « design pattern » ; le mot français vient du patron de couture.",
+    "cells": [
+      [
+        7,
+        10
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        14,
+        8
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "CATALOGUE",
+      "clue": "Le livre du GoF en est un : 23 patrons rangés par famille, chacun décrit pareil.",
+      "alt": [
+        "Recueil de patrons classés, où l'on cherche celui qui convient à son problème."
+      ],
+      "fact": "Le site Refactoring.Guru en propose un en français, avec des exemples en Java."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 4,
+      "col": 5,
+      "answer": "FABRIQUE",
+      "clue": "Patron de création : une méthode décide quelle classe instancier.",
+      "alt": [
+        "Patron qui sépare le code qui crée les objets du code qui les utilise."
+      ],
+      "fact": "Le livre du GoF en distingue deux : la méthode de fabrique et la fabrique abstraite."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "KISS",
+      "clue": "« Keep it simple » : face à deux solutions, on garde la plus simple qui marche.",
+      "alt": [
+        "Principe qui rappelle qu'un patron n'a de valeur que s'il simplifie."
+      ],
+      "fact": "Il met en garde contre l'excès de patrons autant que contre le code brouillon."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "SINGLETON",
+      "clue": "Le patron le plus connu, et le plus critiqué : une seule instance pour toute l'appli.",
+      "alt": [
+        "Patron de création souvent cité comme anti-patron quand il sert de variable globale."
+      ],
+      "fact": "Il complique les tests : on ne peut pas facilement remplacer l'instance unique."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "STRATEGIE",
+      "clue": "Patron de comportement : un algorithme qu'on remplace par un autre sans toucher au code.",
+      "alt": [
+        "Patron où plusieurs façons de faire partagent une interface et s'échangent."
+      ],
+      "fact": "En Java moderne, une simple lambda suffit souvent à l'écrire."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "INTENTION",
+      "clue": "Première rubrique d'un patron dans le livre du GoF : en une phrase, ce qu'il permet.",
+      "alt": [
+        "Le « à quoi ça sert » d'un patron, résumé en une phrase."
+      ],
+      "fact": "Deux patrons au code presque identique peuvent différer seulement par elle : Proxy et Décorateur."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "CONSEQUENCE",
+      "clue": "Avantages et inconvénients d'un patron, listés pour décider s'il vaut le coup.",
+      "alt": [
+        "Rubrique qui dit ce qu'un patron coûte : plus de classes, plus d'indirection…"
+      ],
+      "fact": "Tout patron en a : souplesse gagnée contre complexité ajoutée."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "CREATION",
+      "clue": "Une des trois familles du GoF, avec structure et comportement.",
+      "alt": [
+        "Famille des patrons qui s'occupent de fabriquer les objets."
+      ],
+      "fact": "Singleton, Fabrique, Monteur et Prototype en font partie."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "CONTEXTE",
+      "clue": "La situation dans laquelle un patron s'applique, et celle où il ne s'applique pas.",
+      "alt": [
+        "Les conditions d'usage d'un patron : taille du projet, besoins de changement…"
+      ],
+      "fact": "Un bon patron dans un mauvais contexte devient un anti-patron."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "GOF",
+      "clue": "Gamma, Helm, Johnson et Vlissides : la « bande des quatre », en sigle anglais.",
+      "alt": [
+        "Sigle du « Gang of Four », les quatre auteurs du livre de référence de 1994."
+      ],
+      "fact": "Leur livre est l'un des plus cités de l'informatique."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "JARGON",
+      "clue": "« On met un Observateur » : les patrons donnent aux équipes ce vocabulaire commun.",
+      "alt": [
+        "Ensemble de noms partagés qui permet de décrire une conception en deux mots."
+      ],
+      "fact": "C'est un de leurs grands apports : on se comprend plus vite en revue de code."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 4,
+      "answer": "SOLUTION",
+      "clue": "Dans un patron, la partie qui décrit les classes, leurs rôles et leurs liens.",
+      "alt": [
+        "La réponse générique d'un patron, à adapter à chaque projet."
+      ],
+      "fact": "Ce n'est pas du code à copier : c'est un plan qu'on adapte au contexte."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 10,
+      "answer": "PROBLEME",
+      "clue": "Ce qu'un patron résout : une difficulté de conception qui revient d'un projet à l'autre.",
+      "alt": [
+        "Sans lui, appliquer un patron n'a pas de sens : on cherche d'abord ce qui coince."
+      ],
+      "fact": "Partir de lui, et pas du patron, évite d'en mettre partout « pour faire propre »."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 9,
+      "col": 7,
+      "answer": "IDIOME",
+      "clue": "Tournure propre à un langage, plus petite qu'un patron, comme try-with-resources en Java.",
+      "alt": [
+        "Façon habituelle d'écrire une chose dans un langage donné."
+      ],
+      "fact": "Un patron se transpose d'un langage à l'autre ; lui reste attaché au sien."
+    }
+  ]
+}

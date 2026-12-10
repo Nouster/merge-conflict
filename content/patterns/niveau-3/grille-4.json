@@ -1,0 +1,122 @@
+{
+  "theme": "patterns",
+  "level": 3,
+  "title": "Organiser une application",
+  "seed": 2,
+  "dense": true,
+  "mystery": {
+    "answer": "HEXAGONALE",
+    "clue": "Architecture « ports et adaptateurs » : le métier au centre, la technique autour.",
+    "fact": "Alistair Cockburn l'a proposée en 2005 ; l'hexagone n'est qu'un dessin, six côtés n'ont rien d'obligatoire."
+  },
+  "words": [
+    {
+      "answer": "OIGNON",
+      "clue": "Architecture en ___ : des cercles autour du domaine, et tout dépend du centre.",
+      "alt": ["Architecture en couches concentriques proposée par Jeffrey Palermo en 2008."],
+      "fact": "Comme l'hexagonale, elle protège le métier des détails techniques."
+    },
+    {
+      "answer": "MONOLITHE",
+      "clue": "Application déployée d'un seul bloc, avec tout son code dans un même processus.",
+      "alt": ["Le contraire des microservices : un seul programme qui fait tout."],
+      "fact": "Bien découpé en modules, il reste souvent le meilleur choix pour commencer."
+    },
+    {
+      "answer": "MODULAIRE",
+      "clue": "Monolithe ___ : un seul déploiement, mais des modules aux frontières nettes.",
+      "alt": ["Découpé en parties indépendantes qui ne communiquent que par des interfaces."],
+      "fact": "C'est souvent l'étape avant les microservices, et parfois la bonne destination."
+    },
+    {
+      "answer": "FRONTIERE",
+      "clue": "Limite entre deux parties d'un système, qu'on ne traverse que par une interface.",
+      "alt": ["Ligne qui sépare le métier de la technique, ou deux modules entre eux."],
+      "fact": "Bien placée, elle permet de changer un côté sans toucher à l'autre."
+    },
+    {
+      "answer": "MICROSERVICE",
+      "clue": "Petit service déployé seul, avec ses propres données, qui parle aux autres par le réseau.",
+      "alt": ["Architecture où l'application est découpée en services indépendants."],
+      "fact": "Chacun garde sa base de données : partager les tables recrée un monolithe déguisé."
+    },
+    {
+      "answer": "BUS",
+      "clue": "___ d'événements : les services y publient des messages sans connaître les lecteurs.",
+      "alt": ["Canal partagé par lequel transitent les messages entre composants."],
+      "fact": "C'est l'Observateur à l'échelle d'un système entier."
+    },
+    {
+      "answer": "SAGA",
+      "clue": "Transactions locales enchaînées entre services, chacune compensée si une étape échoue.",
+      "alt": ["Patron qui remplace une transaction répartie par des étapes annulables."],
+      "fact": "Il n'y a pas de rollback global : chaque étape prévoit comment se défaire."
+    },
+    {
+      "answer": "METIER",
+      "clue": "Les règles de l'entreprise : ce que l'architecture hexagonale place au centre.",
+      "alt": ["Logique propre au domaine, indépendante de la base de données ou du web."],
+      "fact": "Il ne devrait importer aucune classe de framework."
+    },
+    {
+      "answer": "ENTRANT",
+      "clue": "Port ___ : ce que l'extérieur appelle pour utiliser le métier, comme `PasserCommande`.",
+      "alt": ["Se dit d'un port par lequel une requête entre dans l'hexagone."],
+      "fact": "Un contrôleur web ou un test l'appellent de la même façon."
+    },
+    {
+      "answer": "SORTANT",
+      "clue": "Port ___ : l'interface dont le métier a besoin, comme `DepotCommandes`.",
+      "alt": ["Se dit d'un port par lequel le métier appelle l'extérieur : base, mail, paiement."],
+      "fact": "Le métier le déclare, l'infrastructure l'implémente : c'est l'inversion de dépendance."
+    },
+    {
+      "answer": "COEUR",
+      "clue": "Le ___ de l'hexagone : le domaine, qui ne dépend de rien d'extérieur.",
+      "alt": ["Centre d'une architecture propre, où vivent les règles métier."],
+      "fact": "On doit pouvoir le tester sans base de données ni serveur web."
+    },
+    {
+      "answer": "CLIENT",
+      "clue": "L'extérieur de l'hexagone : un navigateur, une autre appli, un test.",
+      "alt": ["Ce qui appelle l'application par un port entrant."],
+      "fact": "Le métier ne sait pas qui il est : web, ligne de commande ou test, c'est pareil."
+    },
+    {
+      "answer": "EXTERNE",
+      "clue": "Base de données, service de paiement, envoi d'e-mails : tout ce qui est ___ au domaine.",
+      "alt": ["Se dit d'un système en dehors du cœur métier, branché par un adaptateur."],
+      "fact": "Le remplacer ne demande qu'un nouvel adaptateur."
+    },
+    {
+      "answer": "MASQUER",
+      "clue": "L'adaptateur de sortie le fait avec la base : le métier ne voit que le port.",
+      "alt": ["Cacher les détails techniques derrière une interface."],
+      "fact": "Une exception SQL qui remonte jusqu'au métier est une fuite de ce qui devait être caché."
+    },
+    {
+      "answer": "ACCES",
+      "clue": "Couche d'___ aux données : là où vivent les dépôts et les requêtes SQL.",
+      "alt": ["Partie du code chargée de lire et d'écrire dans la base."],
+      "fact": "Dans l'hexagonale, c'est un adaptateur de sortie comme un autre."
+    },
+    {
+      "answer": "FILE",
+      "clue": "Les microservices s'envoient souvent des messages par une ___ d'attente comme RabbitMQ.",
+      "alt": ["Tampon où les messages attendent d'être traités, même si le destinataire est occupé."],
+      "fact": "Elle découple dans le temps : l'émetteur n'attend pas la réponse."
+    },
+    {
+      "answer": "PUBLIER",
+      "clue": "Un service annonce `CommandePayee` sur le bus sans savoir qui écoute.",
+      "alt": ["Émettre un événement à destination de tous les intéressés."],
+      "fact": "Ajouter un abonné ne demande aucun changement chez celui qui émet."
+    },
+    {
+      "answer": "ABONNE",
+      "clue": "Le service de facturation en est un : il écoute les commandes payées sur le bus.",
+      "alt": ["Composant inscrit pour recevoir certains messages."],
+      "fact": "S'il tombe, la file garde les messages jusqu'à son retour."
+    }
+  ]
+}
