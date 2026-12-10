@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: The career on your profile now reads like `git tag --list`: your current tag (version, grade, notions, gauge and what is left for the next tag) and the next one, with the grades behind and ahead folded away, and the version on your avatar moves with every notion, the digits that change rolling up in green
 - feat: Your career now has 13 grades, from Stagiaire to Core maintainer, each with a version number (v3.2.3) that moves with every notion you learn: major is your grade, minor is tens of notions since it, patch is units. Up to Junior every notion you discover counts, from Développeur·se only notions found without help. Hotfix mode now opens at Alternant·e (25 notions). Existing players keep at least the grade of the same name
 - feat: Fewer debug tokens: you start a grid with 3, 2 or 1 tokens depending on the level, holding ×3 for 2 words gives one token per grid (the next times give +100 points) and you can hold 5 at most, the extra turns into +100 points each
 - fix: A grid you leave before finishing is now saved and resumes where you left it: found words, letters, score, combo, tokens and errors are back, with a short « Grille reprise ». Finishing the grid or choosing « Abandonner la grille » clears it
