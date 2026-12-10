@@ -1,0 +1,279 @@
+{
+  "id": "iac-3-5",
+  "theme": "iac",
+  "level": 3,
+  "grid": 5,
+  "title": "Gouvernance et coûts",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "GOUVERNANCE",
+    "clue": "Règles, droits et budgets qui encadrent tout le cloud d'une organisation.",
+    "fact": "Elle s'écrit en code elle aussi : garde-fous, étiquettes obligatoires, droits minimaux.",
+    "cells": [
+      [
+        6,
+        6
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        16,
+        5
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "answer": "CROSSPLANE",
+      "clue": "`kind: RDSInstance` appliqué avec `kubectl` : ce projet crée la base dans le cloud.",
+      "alt": [
+        "Projet CNCF qui gère le cloud depuis Kubernetes, par des ressources déclaratives."
+      ],
+      "fact": "Une équipe plateforme y publie des modèles validés que les autres réutilisent."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 4,
+      "col": 4,
+      "answer": "INFRACOST",
+      "clue": "`Monthly cost will increase by $412` : commentaire posté par cet outil sur la PR.",
+      "alt": [
+        "Outil qui estime le coût d'un changement Terraform avant de l'appliquer."
+      ],
+      "fact": "Voir le prix dans la pull request change souvent la taille des machines choisies."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "TAGGING",
+      "clue": "`default_tags { tags = { equipe = \"paie\" } }` : cette pratique, en anglais.",
+      "alt": [
+        "Poser des étiquettes sur chaque ressource : équipe, projet, environnement."
+      ],
+      "fact": "Sans étiquettes, impossible de savoir à qui imputer une dépense."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 7,
+      "col": 7,
+      "answer": "FINOPS",
+      "clue": "Pratique qui réunit finance et ingénieurs pour piloter la dépense cloud.",
+      "alt": [
+        "Discipline : rendre visible, optimiser, puis piloter les coûts du cloud."
+      ],
+      "fact": "Chaque équipe voit ce qu'elle dépense et devient responsable de sa note."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 10,
+      "col": 10,
+      "answer": "IAM",
+      "clue": "`AccessDenied: not authorized to perform s3:PutObject` : revoir la politique ___.",
+      "alt": [
+        "Gestion des identités et des droits d'accès, en sigle."
+      ],
+      "fact": "Principe du moindre privilège : chaque rôle n'a que ce dont il a besoin."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "BUCKET",
+      "clue": "`Block Public Access` activé sur chaque ___ S3 de l'organisation.",
+      "alt": [
+        "Conteneur de stockage d'objets, souvent public par erreur."
+      ],
+      "fact": "Une règle d'organisation peut interdire tout accès public d'un coup."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 14,
+      "col": 4,
+      "answer": "SOPS",
+      "clue": "`___ -d secrets.enc.yaml` : déchiffrer un fichier dont seules les valeurs sont chiffrées.",
+      "alt": [
+        "Outil de Mozilla qui chiffre les valeurs d'un YAML et laisse les clés lisibles."
+      ],
+      "fact": "Le fichier chiffré se versionne et ses diffs restent compréhensibles."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 15,
+      "col": 7,
+      "answer": "COMPTE",
+      "clue": "Un ___ AWS par équipe et par environnement : la frontière la plus solide.",
+      "alt": [
+        "Unité d'isolation et de facturation chez un fournisseur cloud."
+      ],
+      "fact": "Séparer en plusieurs limite le rayon d'action d'une erreur ou d'une fuite."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "SENSITIVE",
+      "clue": "`password = (___ value)` dans un plan : la variable porte cet attribut.",
+      "alt": [
+        "Attribut qui masque une valeur dans l'affichage de Terraform."
+      ],
+      "fact": "La valeur reste en clair dans l'état : il faut aussi protéger celui-ci."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "VAULT",
+      "clue": "`___ kv get secret/db` : lire un secret dans le coffre de HashiCorp.",
+      "alt": [
+        "Coffre-fort qui délivre des secrets dynamiques à durée limitée."
+      ],
+      "fact": "Un mot de passe de base créé à la demande expire tout seul."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "CLOUDTRAIL",
+      "clue": "`eventName: DeleteBucket, userIdentity: alice` : ce journal AWS a tout noté.",
+      "alt": [
+        "Service AWS qui enregistre chaque appel d'API : qui, quoi, quand."
+      ],
+      "fact": "On le centralise dans un espace d'archive que personne ne peut effacer."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "LANDINGZONE",
+      "clue": "Socle prêt à l'emploi : réseau, journaux et droits posés avant la première appli.",
+      "alt": [
+        "Environnement cloud de départ, multi-comptes et déjà sécurisé, en anglais."
+      ],
+      "fact": "AWS Control Tower en déploie une automatiquement."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 10,
+      "answer": "CONFORMITE",
+      "clue": "`CIS Benchmark: 87 % passed` : le score de ___ du cloud.",
+      "alt": [
+        "Respect des normes et règles imposées : RGPD, ISO 27001, règles internes."
+      ],
+      "fact": "Vérifiée en continu par des règles écrites en code, plus seulement à l'audit."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 12,
+      "answer": "ASSUMEROLE",
+      "clue": "`aws sts assume-role` : endosser temporairement les droits d'un autre rôle.",
+      "alt": [
+        "Action STS qui donne des identifiants temporaires pour un rôle."
+      ],
+      "fact": "Terraform l'utilise pour déployer dans plusieurs comptes avec une seule identité."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 2,
+      "answer": "FACTURE",
+      "clue": "`+300 %` ce mois-ci : une machine GPU oubliée l'a fait exploser.",
+      "alt": [
+        "Ce que le fournisseur cloud envoie à la fin du mois."
+      ],
+      "fact": "Des alertes de budget la surveillent avant qu'il soit trop tard."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 11,
+      "col": 5,
+      "answer": "BECOME",
+      "clue": "`___: true` puis `___user: postgres` : élever ses privilèges pour une tâche.",
+      "alt": [
+        "Mot-clé qui exécute une tâche avec les droits d'un autre utilisateur."
+      ],
+      "fact": "On le limite aux tâches qui en ont vraiment besoin."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 14,
+      "col": 7,
+      "answer": "SCP",
+      "clue": "`\"Effect\": \"Deny\", \"Action\": \"ec2:*\"` hors région `eu-*` : garde-fou de l'organisation.",
+      "alt": [
+        "Service Control Policy, en sigle : un plafond de droits pour toute une organisation AWS."
+      ],
+      "fact": "Même un administrateur du compte ne peut pas la contourner."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 14,
+      "col": 9,
+      "answer": "KMS",
+      "clue": "`arn:aws:___:eu-west-3:…:key/…` : la clé maîtresse gérée par le cloud.",
+      "alt": [
+        "Service géré de clés de chiffrement, en sigle."
+      ],
+      "fact": "La clé ne sort jamais du service : on lui demande de chiffrer pour nous."
+    }
+  ]
+}

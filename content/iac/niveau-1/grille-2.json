@@ -1,0 +1,98 @@
+{
+  "theme": "iac",
+  "level": 1,
+  "title": "Écrire un playbook",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "ADMINISTRER",
+    "clue": "Installer, configurer et surveiller des serveurs : le métier qu'Ansible automatise.",
+    "fact": "Un administrateur qui gère dix serveurs à la main peut en gérer mille avec un playbook."
+  },
+  "words": [
+    {
+      "answer": "APT",
+      "clue": "Brique Ansible qui installe un paquet sur Debian ou Ubuntu.",
+      "alt": ["`___: name=nginx` : installer nginx sur Ubuntu."],
+      "fact": "Sur Red Hat, son équivalent s'appelle dnf."
+    },
+    {
+      "answer": "SYSTEMD",
+      "clue": "Gestionnaire de services de Linux, qu'Ansible pilote sous le même nom.",
+      "alt": ["`systemctl restart nginx` passe par lui."],
+      "fact": "Il démarre les services au boot et les relance s'ils plantent."
+    },
+    {
+      "answer": "LINEINFILE",
+      "clue": "Garantit qu'une ligne précise figure dans un document de configuration.",
+      "alt": ["Changer une seule ligne de `sshd_config` sans tout réécrire."],
+      "fact": "Pour un fichier entier, on préfère un gabarit : plus lisible et plus sûr."
+    },
+    {
+      "answer": "PRESENT",
+      "clue": "`state: ___` : le paquet doit être installé, sans forcer la dernière version.",
+      "alt": ["État voulu par défaut pour un paquet : installé, quelle que soit sa version."],
+      "fact": "`latest` met à jour à chaque passage ; lui ne touche plus rien une fois installé."
+    },
+    {
+      "answer": "ABSENT",
+      "clue": "`state: ___` : le paquet ne doit pas être installé.",
+      "alt": ["L'état qui fait supprimer une chose si elle est là."],
+      "fact": "Supprimer une tâche du playbook ne désinstalle rien : il faut écrire cet état."
+    },
+    {
+      "answer": "STARTED",
+      "clue": "`state: ___` : le service doit tourner maintenant.",
+      "alt": ["État d'un service en marche, côté Ansible."],
+      "fact": "Il ne relance pas un service déjà démarré : pour cela, on écrit `restarted`."
+    },
+    {
+      "answer": "ENABLED",
+      "clue": "`___: true` : le service démarrera tout seul au prochain redémarrage.",
+      "alt": ["Option qui inscrit un service au démarrage de la machine."],
+      "fact": "Démarré n'implique pas lui : un serveur qui redémarre perd sinon ses services."
+    },
+    {
+      "answer": "FICHIER",
+      "clue": "`ansible.builtin.file` crée ou supprime ce genre d'objet, avec ses droits.",
+      "alt": ["`/etc/nginx/nginx.conf` en est un : `copy` le dépose sur la cible."],
+      "fact": "Les droits s'écrivent entre guillemets, `mode: \"0644\"`, sinon YAML lit un nombre octal."
+    },
+    {
+      "answer": "COMPTE",
+      "clue": "`user: name=lea` crée celui de Léa sur les serveurs.",
+      "alt": ["Utilisateur Linux, avec son nom, son groupe et son dossier personnel."],
+      "fact": "Le désactiver au départ d'un employé se fait aussi avec `state: absent`."
+    },
+    {
+      "answer": "PLAYBOOK",
+      "clue": "Document YAML qui liste, dans l'ordre, ce qu'Ansible doit faire sur quelles machines.",
+      "alt": ["`ansible-___ site.yml` le lance."],
+      "fact": "Il commence toujours par `hosts:`, la cible, puis ses tâches."
+    },
+    {
+      "answer": "TACHE",
+      "clue": "`- name: Installer nginx` ouvre l'une d'elles dans la liste `tasks`.",
+      "alt": ["Une étape d'un scénario Ansible, avec un nom et une action."],
+      "fact": "Chaque tâche s'exécute sur toutes les machines avant de passer à la suivante."
+    },
+    {
+      "answer": "MODULE",
+      "clue": "`apt`, `copy`, `user` : chaque tâche en appelle un.",
+      "alt": ["Petit programme qu'Ansible envoie et exécute sur la cible."],
+      "fact": "Il en existe des milliers, rangés en collections."
+    },
+    {
+      "answer": "HOTE",
+      "clue": "Une machine cible : `web1.exemple.fr` dans l'inventaire.",
+      "alt": ["Ansible s'y connecte pour exécuter les tâches."],
+      "fact": "Il n'a besoin d'aucun agent installé, seulement de Python."
+    },
+    {
+      "answer": "SSH",
+      "clue": "Le protocole par lequel Ansible se connecte aux machines Linux.",
+      "alt": ["Port 22 : Ansible passe par lui, sans agent."],
+      "fact": "Avec une clé, aucune saisie de mot de passe n'est nécessaire."
+    }
+  ]
+}

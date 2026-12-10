@@ -1,0 +1,211 @@
+{
+  "id": "iac-1-3",
+  "theme": "iac",
+  "level": 1,
+  "grid": 3,
+  "title": "L'inventaire",
+  "dense": true,
+  "width": 10,
+  "height": 16,
+  "mystery": {
+    "answer": "CIBLER",
+    "clue": "Choisir sur quelles machines un playbook va agir.",
+    "fact": "`hosts: web` dans un playbook, ou `--limit web1` en ligne de commande : deux façons de le faire.",
+    "cells": [
+      [
+        8,
+        2
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        15,
+        6
+      ],
+      [
+        14,
+        1
+      ],
+      [
+        10,
+        9
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 4,
+      "answer": "MOTIF",
+      "clue": "`web*:!web3` : ce ___ vise les serveurs web sauf web3.",
+      "alt": [
+        "Expression qui choisit des machines : un nom, une étoile, une exclusion."
+      ],
+      "fact": "`&` garde l'intersection de deux groupes : `web:&prod`."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "INVENTAIRE",
+      "clue": "Fichier qui liste les machines gérées et les range en groupes.",
+      "alt": [
+        "`-i prod.ini` lui donne son chemin."
+      ],
+      "fact": "Il peut aussi être généré à la volée depuis un cloud."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "GROUPVARS",
+      "clue": "Dossier `group_vars` : les variables communes à plusieurs machines.",
+      "alt": [
+        "`___/web.yml` : les réglages de tous les serveurs web."
+      ],
+      "fact": "Ansible le cherche à côté de l'inventaire et à côté du playbook."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "ANSIBLE",
+      "clue": "Outil d'automatisation de Red Hat qui lit des playbooks.",
+      "alt": [
+        "Il se connecte en SSH, sans agent sur les machines."
+      ],
+      "fact": "Son nom vient d'un appareil de communication instantanée dans la science-fiction."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 2,
+      "answer": "CHILDREN",
+      "clue": "Mot clé d'imbrication : `prod` contient `web` et `db`.",
+      "alt": [
+        "`[prod:___]` : les sous-ensembles de prod."
+      ],
+      "fact": "Une machine d'un sous-groupe hérite des variables du groupe parent."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "HOSTVARS",
+      "clue": "Dossier `host_vars` : les variables d'une seule machine.",
+      "alt": [
+        "`___/db1.yml` : le réglage qui ne vaut que pour db1."
+      ],
+      "fact": "C'est aussi le nom de la variable qui permet de lire celles d'une autre machine."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 15,
+      "col": 5,
+      "answer": "CLOUD",
+      "clue": "Une liste dynamique de machines interroge son API à chaque lancement.",
+      "alt": [
+        "Machines louées à la demande chez AWS, Azure ou Scaleway."
+      ],
+      "fact": "Les machines y naissent et meurent vite : un inventaire figé ne suit pas."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "FORKS",
+      "clue": "`--___ 20` : traiter 20 machines en parallèle.",
+      "alt": [
+        "Nombre de machines traitées en même temps ; 5 par défaut."
+      ],
+      "fact": "L'augmenter accélère, mais charge la machine qui lance Ansible."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "PING",
+      "clue": "`-m ___` : vérifier que chaque machine répond.",
+      "alt": [
+        "Module de test qui répond `pong`."
+      ],
+      "fact": "Il teste la connexion SSH et Python, pas le réseau ICMP comme la commande du même nom."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 6,
+      "answer": "ALL",
+      "clue": "Nom qui désigne d'un coup toutes les machines connues.",
+      "alt": [
+        "Ensemble implicite toujours présent, même si on ne l'a jamais écrit."
+      ],
+      "fact": "Il existe toujours, même si on ne l'a jamais écrit."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 4,
+      "answer": "INI",
+      "clue": "Format avec des `[sections]` entre crochets et une machine par ligne.",
+      "alt": [
+        "La liste de machines la plus simple s'écrit dans ce format, l'autre étant YAML."
+      ],
+      "fact": "Le même format sert aux fichiers de configuration de Windows depuis les années 1980."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 9,
+      "answer": "UNGROUPED",
+      "clue": "Ensemble implicite des machines rangées nulle part.",
+      "alt": [
+        "Une machine listée tout en haut, avant la première section, y tombe."
+      ],
+      "fact": "Avec `all`, c'est l'un des deux groupes qu'Ansible crée tout seul."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 3,
+      "answer": "HOSTS",
+      "clue": "La première ligne d'un jeu : `- ___: web` dit où agir.",
+      "alt": [
+        "Clé YAML d'un playbook qui désigne les machines cibles."
+      ],
+      "fact": "Elle accepte un groupe, une machine ou un motif."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 9,
+      "col": 1,
+      "answer": "GROUPE",
+      "clue": "`[web]` en ouvre un, avec les serveurs listés dessous.",
+      "alt": [
+        "Ensemble de machines qu'on vise d'un seul nom."
+      ],
+      "fact": "Une machine peut appartenir à plusieurs à la fois."
+    }
+  ]
+}
