@@ -1,0 +1,122 @@
+{
+  "theme": "patterns",
+  "level": 3,
+  "title": "Comportements avancés",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "COMPORTEMENT",
+    "clue": "Troisième famille du GoF : les patrons qui organisent les échanges et les responsabilités.",
+    "fact": "Observateur, Stratégie, État, Visiteur, Commande et Memento en font partie."
+  },
+  "words": [
+    {
+      "answer": "DISPATCH",
+      "clue": "Double ___ : le Visiteur choisit la méthode selon deux types, l'élément et l'opération.",
+      "alt": ["Choix de la méthode à exécuter selon le type réel d'un objet."],
+      "fact": "Java ne fait ce choix que sur l'objet appelé ; le Visiteur ajoute le second par un rappel."
+    },
+    {
+      "answer": "ACCEPTER",
+      "clue": "`element.accept(visiteur)` : la méthode que chaque élément expose au Visiteur.",
+      "alt": ["Méthode d'un élément qui reçoit un visiteur et le rappelle avec `this`."],
+      "fact": "Elle tient en une ligne : `visiteur.visiter(this);`."
+    },
+    {
+      "answer": "CONTEXTE",
+      "clue": "Dans le patron État, l'objet qui garde son état courant et lui délègue chaque action.",
+      "alt": ["Objet dont le comportement change avec l'état qu'il contient."],
+      "fact": "Il expose les mêmes méthodes quel que soit l'état : c'est l'état qui répond."
+    },
+    {
+      "answer": "AUTOMATE",
+      "clue": "Machine à états : un feu tricolore en est un, avec ses états et ses passages.",
+      "alt": ["Modèle fait d'états et de transitions, que le patron État traduit en classes."],
+      "fact": "On le dessine avant de le coder : un diagramme d'états suffit."
+    },
+    {
+      "answer": "COPIE",
+      "clue": "Le Memento en garde une : l'état d'un objet à un instant, pour y revenir.",
+      "alt": ["Double de l'état d'un objet, rangé pour pouvoir le restaurer."],
+      "fact": "Elle doit être profonde si l'état contient des listes, sinon elles bougent avec l'original."
+    },
+    {
+      "answer": "GARDIEN",
+      "clue": "Dans le Memento, l'objet qui conserve les sauvegardes sans jamais regarder dedans.",
+      "alt": ["Rôle de celui qui stocke les mementos, comme l'historique d'un éditeur."],
+      "fact": "Le GoF l'appelle « caretaker »."
+    },
+    {
+      "answer": "MAILLON",
+      "clue": "Dans une chaîne de responsabilité, chaque gestionnaire en est un : il traite ou passe.",
+      "alt": ["Élément d'une chaîne qui connaît seulement le suivant."],
+      "fact": "Si le dernier ne traite pas la demande, elle se perd : on prévoit un cas par défaut."
+    },
+    {
+      "answer": "REGLE",
+      "clue": "L'Interprète en traduit chacune en classe : `Addition`, `Nombre`, `Variable`…",
+      "alt": ["Élément d'une grammaire, qui dit comment une expression est construite."],
+      "fact": "Une classe par ___ : le patron ne convient qu'aux petits langages."
+    },
+    {
+      "answer": "CROCHET",
+      "clue": "Méthode vide qu'une sous-classe peut redéfinir pour s'insérer dans un algorithme.",
+      "alt": ["Point d'extension facultatif d'une méthode modèle, en anglais « hook »."],
+      "fact": "Contrairement à une étape abstraite, la sous-classe n'est pas obligée de le redéfinir."
+    },
+    {
+      "answer": "OPERANDE",
+      "clue": "Dans `2 + 3`, le 2 et le 3 en sont : les valeurs sur lesquelles l'opérateur agit.",
+      "alt": ["Valeur ou sous-expression qu'un nœud d'opération évalue avant de calculer."],
+      "fact": "Dans un arbre d'expression, ce sont les enfants du nœud opérateur."
+    },
+    {
+      "answer": "ENFANT",
+      "clue": "Dans l'arbre de `(2 + 3) * 4`, le `+` est un ___ du `*`.",
+      "alt": ["Sous-élément d'un nœud, visité ou évalué avant son parent."],
+      "fact": "Le Visiteur descend vers lui en appelant `accept` à son tour."
+    },
+    {
+      "answer": "HISTORIQUE",
+      "clue": "Une pile de mementos : chaque Ctrl+Z en reprend un.",
+      "alt": ["Suite des états passés, gardée pour pouvoir revenir en arrière."],
+      "fact": "Commande et Memento s'y combinent : l'une rejoue, l'autre restaure."
+    },
+    {
+      "answer": "REFAIRE",
+      "clue": "Après une restauration par Memento, rejouer l'état qu'on vient de quitter.",
+      "alt": ["Action qui annule une annulation."],
+      "fact": "Il demande de garder aussi les états défaits, dans une seconde pile."
+    },
+    {
+      "answer": "RECURSIF",
+      "clue": "Le Visiteur et l'Interprète parcourent un arbre de cette façon, nœud après nœud.",
+      "alt": ["Se dit d'un parcours qui descend dans les sous-éléments de la même manière."],
+      "fact": "Une expression `(2 + 3) * 4` s'évalue ainsi : chaque nœud évalue ses enfants."
+    },
+    {
+      "answer": "NOEUD",
+      "clue": "Dans l'arbre d'une expression, `+` en est un, avec deux opérandes pour enfants.",
+      "alt": ["Élément d'un arbre visité par un Visiteur ou évalué par un Interprète."],
+      "fact": "Chaque type a sa méthode `visiter` dans le Visiteur."
+    },
+    {
+      "answer": "MACRO",
+      "clue": "Commande faite d'autres commandes : on la sauvegarde et la rejoue d'un bloc.",
+      "alt": ["Suite d'actions rejouée d'un coup, souvent annulée d'un seul Ctrl+Z."],
+      "fact": "Annuler une ___ revient à annuler ses commandes dans l'ordre inverse."
+    },
+    {
+      "answer": "FILTRE",
+      "clue": "Ceux des servlets Java forment une chaîne : chacun traite la requête puis la passe.",
+      "alt": ["Maillon qui examine ou modifie une requête avant de la transmettre."],
+      "fact": "`chain.doFilter(requete, reponse)` passe au suivant."
+    },
+    {
+      "answer": "JETON",
+      "clue": "L'Interprète lit `2 + 3` en trois : le nombre, l'opérateur, le nombre.",
+      "alt": ["Plus petit morceau d'une expression : mot, nombre ou symbole."],
+      "fact": "On découpe d'abord le texte en ___s, puis on construit l'arbre."
+    }
+  ]
+}

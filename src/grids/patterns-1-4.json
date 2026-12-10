@@ -1,0 +1,219 @@
+{
+  "id": "patterns-1-4",
+  "theme": "patterns",
+  "level": 1,
+  "grid": 4,
+  "title": "Fabriquer sans new",
+  "dense": true,
+  "width": 12,
+  "height": 17,
+  "mystery": {
+    "answer": "CREATION",
+    "clue": "Famille de patrons qui fabriquent les objets : Fabrique, Monteur, Prototype…",
+    "fact": "Ces patrons cachent quel objet est créé, et comment.",
+    "cells": [
+      [
+        9,
+        11
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        14,
+        6
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        2,
+        5
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "ALGORITHME",
+      "clue": "Dans le patron Stratégie, ce qu'on rend interchangeable : un calcul, un tri, un tarif.",
+      "alt": [
+        "Suite d'étapes pour résoudre un problème, comme une méthode de tri."
+      ],
+      "fact": "Le mot vient du mathématicien persan al-Khwârizmî."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "CONCRET",
+      "clue": "Se dit de la classe réelle créée par une fabrique, cachée derrière une interface.",
+      "alt": [
+        "Le contraire d'abstrait : la classe qu'on peut vraiment instancier."
+      ],
+      "fact": "Le code client ne devrait jamais avoir à le nommer : c'est le rôle de la fabrique."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "VARIANTE",
+      "clue": "Livraison standard, express, en point relais : chacune est une stratégie.",
+      "alt": [
+        "Une des façons possibles de faire la même chose, choisie à l'exécution."
+      ],
+      "fact": "Quand elles se multiplient dans un `switch`, la Stratégie les range dans des classes."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 6,
+      "col": 7,
+      "answer": "GOF",
+      "clue": "Le livre « Design Patterns » de 1994, signé par ces quatre auteurs.",
+      "alt": [
+        "Les quatre auteurs du catalogue des 23 patrons classiques."
+      ],
+      "fact": "Ils ont rangé les patrons en trois familles : création, structure, comportement."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "KISS",
+      "clue": "Une fabrique pour une seule classe ? Ce principe dit qu'un simple `new` suffit.",
+      "alt": [
+        "Principe qui invite à ne pas compliquer : le plus simple qui marche."
+      ],
+      "fact": "Il rappelle qu'un patron mal choisi coûte plus qu'il ne rapporte."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "DESACCOUPLER",
+      "clue": "Séparer deux parties du code pour qu'on puisse changer l'une sans toucher l'autre.",
+      "alt": [
+        "Réduire les liens entre classes : la fabrique le fait entre création et usage."
+      ],
+      "fact": "On teste plus facilement : chaque partie peut être remplacée par une doublure."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "STRATEGIE",
+      "clue": "`panier.setTarif(new TarifEtudiant())` : on change la façon de calculer.",
+      "alt": [
+        "Patron qui range chaque variante d'un calcul dans sa propre classe."
+      ],
+      "fact": "Elle remplace un long `if` ou `switch` sur le type de calcul."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 14,
+      "col": 1,
+      "answer": "SINGLETON",
+      "clue": "`Config.getInstance()` : la seule porte d'accès à l'objet unique.",
+      "alt": [
+        "Patron dont le constructeur est privé et l'instance unique rangée dans un champ statique."
+      ],
+      "fact": "En Java, une énumération à une seule valeur en donne un sûr, même entre threads."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 16,
+      "col": 2,
+      "answer": "INSTANCIER",
+      "clue": "Créer un objet à partir d'une classe : c'est ce que fait `new`.",
+      "alt": [
+        "Fabriquer un objet d'une classe donnée, avec son constructeur."
+      ],
+      "fact": "Le faire partout avec `new` attache le code à une classe précise."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "GLOBAL",
+      "clue": "Se dit d'un état accessible de partout : le reproche fait au Singleton.",
+      "alt": [
+        "Visible et modifiable depuis n'importe quel endroit du programme."
+      ],
+      "fact": "Un état de ce genre rend les tests fragiles : un test en influence un autre."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "FABRIQUE",
+      "clue": "Patron de création : une méthode ou une classe crée les objets à la place de `new`.",
+      "alt": [
+        "Patron où le code qui utilise un objet ne connaît que son interface, pas sa classe."
+      ],
+      "fact": "Le livre du GoF en distingue deux : la méthode de fabrique et la fabrique abstraite."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "FAMILLE",
+      "clue": "Une fabrique abstraite crée des objets assortis : boutons et menus d'un même thème.",
+      "alt": [
+        "Groupe d'objets prévus pour fonctionner ensemble, créés par la même fabrique abstraite."
+      ],
+      "fact": "Elle garantit qu'on ne mélange pas un bouton clair et un menu sombre."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 9,
+      "col": 3,
+      "answer": "PATRON",
+      "clue": "Fabrique ou Stratégie en est un : une solution nommée à un problème récurrent.",
+      "alt": [
+        "Modèle de conception réutilisable, décrit avec un nom, un problème et une solution."
+      ],
+      "fact": "On parle aussi de « motif de conception » ou de « design pattern »."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 9,
+      "col": 11,
+      "answer": "CREATEUR",
+      "clue": "Dans la méthode de fabrique, la classe qui déclare `creerProduit()` sans dire quoi créer.",
+      "alt": [
+        "Rôle de la classe qui fabrique les objets à la place du code client."
+      ],
+      "fact": "Ses sous-classes choisissent le produit concret ; lui ne connaît que l'interface."
+    }
+  ]
+}

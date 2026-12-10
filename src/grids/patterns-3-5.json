@@ -1,0 +1,251 @@
+{
+  "id": "patterns-3-5",
+  "theme": "patterns",
+  "level": 3,
+  "grid": 5,
+  "title": "Écrire et lire séparément",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "CQRS",
+    "clue": "Patron qui sépare le modèle qui écrit (commandes) du modèle qui lit (requêtes).",
+    "fact": "Greg Young l'a nommé vers 2010 ; il va souvent de pair avec l'Event Sourcing, sans l'imposer.",
+    "cells": [
+      [
+        3,
+        10
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        1,
+        4
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 6,
+      "answer": "MAPPER",
+      "clue": "Data ___ : couche qui passe les données des objets à la base, sans qu'ils se connaissent.",
+      "alt": [
+        "Objet qui convertit un objet métier en ligne de table, ou en DTO, et l'inverse."
+      ],
+      "fact": "MapStruct en génère en Java à partir d'une simple interface."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "LAZY",
+      "clue": "Une projection peut être calculée de cette façon : seulement quand quelqu'un la demande.",
+      "alt": [
+        "Paresseux, en anglais : on ne calcule qu'au premier besoin."
+      ],
+      "fact": "Le premier lecteur paie le calcul ; les suivants profitent du résultat."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 2,
+      "col": 6,
+      "answer": "DTO",
+      "clue": "Objet plat renvoyé par le côté lecture, taillé pour un écran.",
+      "alt": [
+        "Objet de transfert de données, sans comportement."
+      ],
+      "fact": "Exposer directement l'objet métier à la place fuit des champs et lie l'API au modèle."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 4,
+      "answer": "COPIE",
+      "clue": "Une vue de lecture en est une, rangée autrement : on peut la jeter et la refaire.",
+      "alt": [
+        "Duplicata des données, gardé pour lire vite, jamais pour décider."
+      ],
+      "fact": "Si elle diverge de la source, c'est elle qu'on reconstruit, jamais l'inverse."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 6,
+      "col": 7,
+      "answer": "ETAT",
+      "clue": "En Event Sourcing, on ne le stocke pas : on le recalcule à partir des événements.",
+      "alt": [
+        "Valeurs courantes d'un objet à un instant donné."
+      ],
+      "fact": "Dans un CRUD classique, chaque `UPDATE` écrase l'ancien ; ici, rien ne s'efface."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "OUTBOX",
+      "clue": "Table où l'on écrit un message dans la transaction des données, pour l'envoyer ensuite.",
+      "alt": [
+        "Patron qui garantit qu'un message part si, et seulement si, la donnée est enregistrée."
+      ],
+      "fact": "Il évite d'enregistrer en base puis de planter avant d'avoir prévenu les autres services."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 8,
+      "col": 7,
+      "answer": "SOURCE",
+      "clue": "Event ___ing : on stocke les événements, pas l'état ; l'état s'en déduit.",
+      "alt": [
+        "___ de vérité : le seul endroit qui fait foi quand deux copies divergent."
+      ],
+      "fact": "En Event Sourcing, c'est le journal d'événements qui fait foi, pas les tables de lecture."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 11,
+      "col": 5,
+      "answer": "REJOUER",
+      "clue": "En Event Sourcing, relire tous les événements pour reconstruire l'état d'un objet.",
+      "alt": [
+        "Repasser les événements passés un à un pour retrouver un état."
+      ],
+      "fact": "Sur une longue histoire, on part d'un instantané pour ne pas tout relire."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "EVENEMENT",
+      "clue": "`CommandeExpediee` : un fait passé, stocké pour ne jamais être modifié.",
+      "alt": [
+        "Fait métier qui s'est produit, nommé au passé."
+      ],
+      "fact": "Les autres parties du système s'y abonnent pour mettre à jour leurs propres vues."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 15,
+      "col": 3,
+      "answer": "HISTORIQUE",
+      "clue": "En Event Sourcing, on le garde en entier : chaque changement est un événement conservé.",
+      "alt": [
+        "Suite complète des changements, qui permet de savoir comment on est arrivé là."
+      ],
+      "fact": "Il rend l'audit gratuit : on sait qui a fait quoi, et quand."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "ASYNCHRONE",
+      "clue": "Se dit d'une mise à jour faite plus tard, sans faire attendre celui qui a écrit.",
+      "alt": [
+        "Qui ne se fait pas tout de suite : l'appelant continue sans attendre la fin."
+      ],
+      "fact": "Les vues de lecture le sont souvent : elles ont un petit retard sur l'écriture."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "PROJECTION",
+      "clue": "Vue de lecture calculée à partir des événements, rangée exprès pour un écran.",
+      "alt": [
+        "Côté lecture de CQRS : des données préparées pour être lues vite, sans calcul."
+      ],
+      "fact": "On peut la jeter et la reconstruire en rejouant les événements."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 12,
+      "answer": "DECALAGE",
+      "clue": "Le court retard entre une écriture et son apparition dans la vue de lecture.",
+      "alt": [
+        "Temps pendant lequel lecture et écriture ne montrent pas encore la même chose."
+      ],
+      "fact": "On le cache à l'écran en affichant tout de suite ce que l'utilisateur vient d'envoyer."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 10,
+      "answer": "ECRITURE",
+      "clue": "Côté de CQRS qui reçoit les commandes, vérifie les règles et change l'état.",
+      "alt": [
+        "Opération qui modifie les données, soumise aux règles métier."
+      ],
+      "fact": "Elle ne renvoie presque rien : un accusé, ou une erreur."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 4,
+      "col": 2,
+      "answer": "LECTURE",
+      "clue": "Côté de CQRS qui ne modifie rien : il sert les écrans, vite, sans règle métier.",
+      "alt": [
+        "Opération qui consulte les données sans les changer."
+      ],
+      "fact": "On peut l'optimiser à part : une table aplatie, un cache, une autre base."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 0,
+      "answer": "COMMANDE",
+      "clue": "Côté écriture de CQRS, `Expedier` en est une : une intention, qui peut être refusée.",
+      "alt": [
+        "Demande de changement envoyée au système, nommée à l'impératif."
+      ],
+      "fact": "Elle peut échouer ; l'événement qui en résulte, lui, est un fait accompli."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 10,
+      "col": 6,
+      "answer": "MEMENTO",
+      "clue": "Comme lui, un instantané d'Event Sourcing fige l'état pour éviter de tout rejouer.",
+      "alt": [
+        "Patron qui sauvegarde l'état d'un objet pour le restaurer plus tard."
+      ],
+      "fact": "L'objet sauvegardé garde son encapsulation : personne d'autre ne lit la sauvegarde."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 13,
+      "col": 11,
+      "answer": "FLUX",
+      "clue": "Suite ordonnée d'événements d'un même objet, comme toutes les étapes d'une commande.",
+      "alt": [
+        "___ d'événements : l'historique qu'on lit dans l'ordre pour reconstruire un état."
+      ],
+      "fact": "On n'y modifie jamais rien : on ajoute un événement correctif."
+    }
+  ]
+}

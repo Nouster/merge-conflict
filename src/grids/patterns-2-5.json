@@ -1,0 +1,263 @@
+{
+  "id": "patterns-2-5",
+  "theme": "patterns",
+  "level": 2,
+  "grid": 5,
+  "title": "Simplifier l'accès",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "INTERMEDIAIRE",
+    "clue": "Façade, Proxy, Adaptateur et Pont en placent un entre le client et ce qu'il utilise.",
+    "fact": "Un niveau d'indirection de plus : c'est le prix de la souplesse.",
+    "cells": [
+      [
+        3,
+        6
+      ],
+      [
+        13,
+        9
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        16,
+        8
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "answer": "PONT",
+      "clue": "Patron qui sépare une abstraction de son implémentation pour qu'elles varient chacune.",
+      "alt": [
+        "Forme et rendu reliés par composition : ce patron évite les sous-classes croisées."
+      ],
+      "fact": "On le prévoit souvent dès la conception ; l'Adaptateur, lui, arrive après coup."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "EXPLOSION",
+      "clue": "Formes × couleurs × rendus : l'___ du nombre de sous-classes que le Pont évite.",
+      "alt": [
+        "Multiplication des sous-classes quand on combine plusieurs variations par héritage."
+      ],
+      "fact": "3 formes et 4 rendus : 12 sous-classes par héritage, 7 classes avec un Pont."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "DELEGATION",
+      "clue": "Le Pont la met en œuvre : la forme confie le dessin à son moteur de rendu.",
+      "alt": [
+        "Transmettre un appel à un autre objet au lieu d'hériter de son code."
+      ],
+      "fact": "« Préférer la composition à l'héritage » : la délégation en est l'outil."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "RACCOURCI",
+      "clue": "`lecteur.jouer(fichier)` au lieu de six appels : la façade en offre un.",
+      "alt": [
+        "Chemin plus court vers un résultat courant, sans retirer les autres chemins."
+      ],
+      "fact": "Les cas rares passent encore par les classes d'origine."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "PASSERELLE",
+      "clue": "Objet qui encapsule l'accès à un système extérieur, comme une API de paiement.",
+      "alt": [
+        "Point de passage unique vers un service extérieur, souvent appelé « gateway »."
+      ],
+      "fact": "Martin Fowler la décrit comme une façade spécialisée pour une ressource externe."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 14,
+      "col": 3,
+      "answer": "ORCHESTRER",
+      "clue": "La façade le fait : appeler dans le bon ordre les classes d'un sous-système.",
+      "alt": [
+        "Coordonner plusieurs objets pour mener une tâche à bien."
+      ],
+      "fact": "`commander()` peut appeler stock, paiement et livraison : le client n'en voit qu'une méthode."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "SOUSSYSTEME",
+      "clue": "Groupe de classes qui travaillent ensemble, qu'une façade cache derrière une porte simple.",
+      "alt": [
+        "Partie d'un logiciel faite de plusieurs classes, vue de l'extérieur comme un bloc."
+      ],
+      "fact": "La façade ne l'empêche pas d'être utilisé directement par ceux qui en ont besoin."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "PROXY",
+      "clue": "Remplaçant qui contrôle l'accès à un objet, avec la même interface que lui.",
+      "alt": [
+        "Patron du mandataire : il se fait passer pour l'objet réel."
+      ],
+      "fact": "Un proxy distant fait croire qu'un objet sur un autre serveur est là, en local."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "EXTERNE",
+      "clue": "Bibliothèque ___ : on la cache derrière une façade pour pouvoir en changer.",
+      "alt": [
+        "Qui vient d'ailleurs que de son propre code, comme une bibliothèque tierce."
+      ],
+      "fact": "Si elle change de version, seule la façade ou l'adaptateur est à reprendre."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 10,
+      "answer": "UNIFIEE",
+      "clue": "Interface ___ : une seule entrée pour tout un ensemble de classes.",
+      "alt": [
+        "Se dit d'une interface qui regroupe plusieurs interfaces en une seule."
+      ],
+      "fact": "Le livre du GoF décrit la Façade comme une interface de ce type."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "DIMENSION",
+      "clue": "Le Pont sépare deux axes de variation : chacun devient une ___ indépendante.",
+      "alt": [
+        "Axe sur lequel une classe peut varier, comme la forme ou le moteur de rendu."
+      ],
+      "fact": "Quand deux d'entre elles se croisent dans une même hiérarchie, le Pont les sépare."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 7,
+      "col": 4,
+      "answer": "FACADE",
+      "clue": "`Ordinateur.demarrer()` appelle processeur, mémoire et disque à ta place.",
+      "alt": [
+        "Patron qui offre une porte d'entrée simple vers un ensemble de classes."
+      ],
+      "fact": "Elle tend à grossir : on la découpe quand elle devient une classe qui fait tout."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 8,
+      "col": 0,
+      "answer": "WRAPPER",
+      "clue": "Mot anglais commun à l'Adaptateur, au Décorateur et au Proxy.",
+      "alt": [
+        "Enveloppe, en anglais : un objet autour d'un autre objet."
+      ],
+      "fact": "Le nom ne dit pas l'intention : traduire, enrichir ou contrôler."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 8,
+      "col": 12,
+      "answer": "MASQUER",
+      "clue": "Ce que fait une façade avec la complexité d'un sous-système.",
+      "alt": [
+        "Cacher les détails internes derrière une interface plus simple."
+      ],
+      "fact": "Cacher n'est pas interdire : la façade n'empêche pas l'accès direct."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 9,
+      "col": 9,
+      "answer": "CLIENT",
+      "clue": "Dans les diagrammes du GoF, le code qui utilise le patron sans connaître ses détails.",
+      "alt": [
+        "Rôle de la classe qui appelle la façade, le proxy ou l'adaptateur."
+      ],
+      "fact": "Chaque patron cherche à lui simplifier la vie, ou à le protéger des changements."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 11,
+      "col": 7,
+      "answer": "FLUENT",
+      "clue": "Interface ___ : des appels enchaînés qui se lisent comme une phrase.",
+      "alt": [
+        "Style d'interface où chaque méthode renvoie l'objet pour continuer la phrase."
+      ],
+      "fact": "Martin Fowler et Eric Evans ont nommé ce style en 2005."
+    }
+  ]
+}
