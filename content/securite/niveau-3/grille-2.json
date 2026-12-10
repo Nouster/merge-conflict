@@ -1,0 +1,122 @@
+{
+  "theme": "securite",
+  "level": 3,
+  "title": "Sécuriser ses dépendances",
+  "seed": 63,
+  "dense": true,
+  "mystery": {
+    "answer": "PROVENANCE",
+    "clue": "Preuve vérifiable de l'origine d'un paquet : quel code, quelle machine, quelle recette.",
+    "fact": "Le registre npm affiche un badge quand un paquet publie cette preuve, signée à la construction."
+  },
+  "words": [
+    {
+      "answer": "TYPOSQUAT",
+      "clue": "Paquet `reqeusts` publié pour piéger ceux qui tapent mal `requests`.",
+      "alt": ["Nom presque identique à un paquet connu, pour profiter d'une faute de frappe."],
+      "fact": "Des centaines sont retirés chaque mois des registres publics."
+    },
+    {
+      "answer": "LOCKFILE",
+      "clue": "`package-lock.json` ou `poetry.lock` : il fige la version exacte de chaque paquet.",
+      "alt": ["Fichier qui garantit que tout le monde installe exactement les mêmes versions."],
+      "fact": "Il contient aussi l'empreinte de chaque archive, vérifiée à l'installation."
+    },
+    {
+      "answer": "SIGSTORE",
+      "clue": "`cosign sign` vient de ce projet : signer une image sans garder de clé privée.",
+      "alt": ["Projet ouvert pour signer des artefacts sans gérer de clé à long terme."],
+      "fact": "Chaque signature est inscrite dans un journal public consultable."
+    },
+    {
+      "answer": "SLSA",
+      "clue": "Cadre en quatre niveaux pour sécuriser la chaîne de fabrication logicielle.",
+      "alt": ["Supply-chain Levels for Software Artifacts, en sigle."],
+      "fact": "On le prononce « salsa »."
+    },
+    {
+      "answer": "SCA",
+      "clue": "`trivy fs .` liste les failles connues de tes paquets tiers : cette analyse, en sigle.",
+      "alt": ["Software Composition Analysis, en sigle."],
+      "fact": "Snyk, OWASP Dependency-Check ou Trivy en font."
+    },
+    {
+      "answer": "BACKDOOR",
+      "clue": "Accès caché glissé dans un logiciel pour y revenir plus tard.",
+      "alt": ["Porte dérobée, en anglais."],
+      "fact": "Celle de xz-utils, en 2024, a été trouvée par hasard à cause d'une demi-seconde de lenteur."
+    },
+    {
+      "answer": "CONFUSION",
+      "clue": "Dependency ___ : un paquet public prend la place d'un paquet interne du même nom.",
+      "alt": ["Attaque où le gestionnaire de paquets préfère la version publique au paquet privé."],
+      "fact": "En 2021, un chercheur l'a utilisée pour entrer chez Apple, Microsoft et PayPal."
+    },
+    {
+      "answer": "EPINGLER",
+      "clue": "Fixer une version exacte ou une empreinte, plutôt que « la dernière ».",
+      "alt": ["`uses: actions/checkout@8f4b7f8…` : ___ une action à son commit."],
+      "fact": "Une étiquette comme `v4` peut être déplacée ; une empreinte, non."
+    },
+    {
+      "answer": "MIROIR",
+      "clue": "Copie interne d'un registre de paquets, filtrée et contrôlée par l'entreprise.",
+      "alt": ["Dépôt local qui reflète le registre public, avec seulement les paquets approuvés."],
+      "fact": "Il garde aussi les builds possibles si le registre public tombe."
+    },
+    {
+      "answer": "CVE",
+      "clue": "Log4Shell y porte le numéro 2021-44228 : ce catalogue public de failles.",
+      "alt": ["Identifiant public unique d'une faille connue."],
+      "fact": "Le catalogue est tenu par l'organisme MITRE depuis 1999."
+    },
+    {
+      "answer": "ZERODAY",
+      "clue": "Dans une dépendance, personne n'a encore de correctif à installer.",
+      "alt": ["Faille exploitée avant toute correction."],
+      "fact": "Seule la défense en profondeur limite alors les dégâts."
+    },
+    {
+      "answer": "EXPLOIT",
+      "clue": "Publié pour Log4Shell en quelques heures, il visait des millions de serveurs.",
+      "alt": ["Code qui tire parti d'une faille."],
+      "fact": "Son arrivée publique transforme une faille théorique en urgence."
+    },
+    {
+      "answer": "TROJAN",
+      "clue": "Paquet utile en apparence, qui vole en douce les variables d'environnement.",
+      "alt": ["Cheval de Troie."],
+      "fact": "Les jetons de cloud dans les variables d'environnement sont sa cible favorite."
+    },
+    {
+      "answer": "VER",
+      "clue": "En 2025, Shai-Hulud se recopiait de paquet npm en paquet npm.",
+      "alt": ["Programme qui se propage tout seul."],
+      "fact": "Il volait les jetons des mainteneurs pour publier de nouvelles versions infectées."
+    },
+    {
+      "answer": "RSA",
+      "clue": "Algorithme à deux clés possible pour signer une archive de paquet.",
+      "alt": ["Chiffrement à clé publique de 1977."],
+      "fact": "Les clés de signature modernes utilisent plutôt des courbes elliptiques, plus courtes."
+    },
+    {
+      "answer": "DEPENDABOT",
+      "clue": "Robot de GitHub qui ouvre des pull requests pour mettre à jour les paquets.",
+      "alt": ["Il signale les failles connues dans tes paquets et propose la version corrigée."],
+      "fact": "Renovate fait le même travail, sur plus de plateformes."
+    },
+    {
+      "answer": "MAINTENEUR",
+      "clue": "Celui qui publie un paquet : son compte volé infecte tous les utilisateurs.",
+      "alt": ["Personne qui entretient un projet libre, souvent bénévole."],
+      "fact": "La double authentification est désormais imposée à ceux des paquets les plus utilisés."
+    },
+    {
+      "answer": "POSTINSTALL",
+      "clue": "Script npm lancé tout seul après l'installation d'un paquet.",
+      "alt": ["`npm install --ignore-scripts` empêche ce script de s'exécuter."],
+      "fact": "C'est la porte d'entrée de la plupart des paquets malveillants."
+    }
+  ]
+}

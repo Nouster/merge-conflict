@@ -1,0 +1,110 @@
+{
+  "theme": "securite",
+  "level": 2,
+  "title": "Les injections",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "ASSAINIR",
+    "clue": "Nettoyer une entrée avant usage : retirer ou neutraliser ce qui est dangereux.",
+    "fact": "On assainit pour un contexte précis : ce qui est sûr en HTML ne l'est pas forcément en SQL."
+  },
+  "words": [
+    {
+      "answer": "SQLI",
+      "clue": "`' OR 1=1 --` dans le champ identifiant : l'abréviation de cette attaque.",
+      "alt": ["Injection dans une requête de base de données, en quatre lettres."],
+      "fact": "Elle figure parmi les grands risques du Web depuis le premier classement, en 2003."
+    },
+    {
+      "answer": "NOSQL",
+      "clue": "`{\"$ne\": null}` envoyé comme mot de passe à une base MongoDB : injection de ce type.",
+      "alt": ["Les bases de documents ont aussi leurs injections : celles-ci."],
+      "fact": "Passer un objet là où l'on attend un texte suffit parfois à tout contourner."
+    },
+    {
+      "answer": "LDAP",
+      "clue": "Annuaire d'entreprise interrogé avec des filtres comme `(uid=*)`, injectable lui aussi.",
+      "alt": ["Protocole d'annuaire dont les filtres de recherche peuvent être détournés."],
+      "fact": "Un `*` mal échappé dans un filtre peut renvoyer tous les comptes de l'annuaire."
+    },
+    {
+      "answer": "SSTI",
+      "clue": "`{{7*7}}` affiche 49 : le moteur de modèles exécute ce que l'utilisateur a écrit.",
+      "alt": ["Injection dans un moteur de gabarits côté serveur, en sigle."],
+      "fact": "Dans Thymeleaf ou Jinja, elle peut aller jusqu'à exécuter des commandes."
+    },
+    {
+      "answer": "XPATH",
+      "clue": "Langage de requête sur des documents XML, injectable comme SQL.",
+      "alt": ["`//user[name='...']` : ce langage interroge un fichier XML."],
+      "fact": "Il n'a pas de requêtes préparées partout : il faut encoder les valeurs à la main."
+    },
+    {
+      "answer": "CRLF",
+      "clue": "`%0d%0a` dans un paramètre ajoute un faux en-tête HTTP à la réponse.",
+      "alt": ["Retour chariot et saut de ligne : injectés, ils découpent une réponse HTTP."],
+      "fact": "Ces deux caractères terminent chaque ligne d'en-tête ; en glisser un permet d'en inventer."
+    },
+    {
+      "answer": "PLACEHOLDER",
+      "clue": "Le `?` d'une requête préparée : la valeur viendra séparément, jamais collée au SQL.",
+      "alt": ["Emplacement réservé dans une requête, rempli plus tard par une valeur."],
+      "fact": "La base reçoit d'abord la structure, puis les valeurs : elles ne peuvent plus changer le sens."
+    },
+    {
+      "answer": "DENYLIST",
+      "clue": "Liste de motifs interdits : toujours incomplète, un attaquant trouve une variante.",
+      "alt": ["Bloquer `<script>` mais oublier `<img onerror=…>` : le défaut de cette approche."],
+      "fact": "On la préfère en complément, jamais comme seule défense."
+    },
+    {
+      "answer": "CANONIQUE",
+      "clue": "Forme ___ : décoder et normaliser une entrée avant de la vérifier.",
+      "alt": ["`..%2f` et `../` doivent être ramenés à la même forme avant le contrôle."],
+      "fact": "Vérifier avant de décoder laisse passer les doubles encodages."
+    },
+    {
+      "answer": "CONCATENER",
+      "clue": "Coller une saisie dans une chaîne SQL : la cause de presque toutes les injections.",
+      "alt": ["`\"... WHERE nom = '\" + nom + \"'\"` : ce qu'il ne faut jamais faire."],
+      "fact": "Un ORM n'en protège pas si l'on écrit soi-même des requêtes en assemblant des textes."
+    },
+    {
+      "answer": "WAF",
+      "clue": "Pare-feu applicatif qui filtre les requêtes HTTP suspectes devant le site.",
+      "alt": ["Web Application Firewall, en sigle."],
+      "fact": "Il gagne du temps face à une faille connue, mais ne remplace pas un code correct."
+    },
+    {
+      "answer": "AVEUGLE",
+      "clue": "Injection ___ : rien ne s'affiche, on devine la réponse au temps ou au comportement.",
+      "alt": ["`SLEEP(5)` injecté : si la page met cinq secondes, la brèche existe."],
+      "fact": "On extrait ainsi une base entière, un bit à la fois."
+    },
+    {
+      "answer": "OWASP",
+      "clue": "Communauté qui classe l'injection parmi les risques majeurs du Web.",
+      "alt": ["Son Top 10 est la référence des risques des applications web."],
+      "fact": "Elle publie aussi des aide-mémoire gratuits, les Cheat Sheets."
+    },
+    {
+      "answer": "FAILLE",
+      "clue": "Une injection en est une : le code mélange données et instructions.",
+      "alt": ["Erreur de conception ou de code qui ouvre une brèche."],
+      "fact": "Chaque nouvelle reçoit un identifiant public quand elle est connue."
+    },
+    {
+      "answer": "EXPLOIT",
+      "clue": "sqlmap en génère pour toi, une fois l'injection trouvée.",
+      "alt": ["Méthode prête à l'emploi pour tirer parti d'un défaut."],
+      "fact": "En publier un sans prévenir l'éditeur met tous ses clients en danger."
+    },
+    {
+      "answer": "PAREFEU",
+      "clue": "Le réseau seul ne bloque pas une injection : elle passe sur le port 443 autorisé.",
+      "alt": ["Filtre réseau qui autorise ou bloque des connexions."],
+      "fact": "Il ne lit pas le contenu applicatif d'une requête HTTPS."
+    }
+  ]
+}
