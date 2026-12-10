@@ -160,10 +160,12 @@ class Sound {
     if (!this.settings.ambiance || !this.log.unlocked || this.incTimer || this.cur?.id === id) return void this.startMusic(id);
     const c = this.audio();
     if (!c) return;
-    this.startMusic(id, { at: STING.trackAt, fadeIn: 0 });
+    // Une seule origine de temps pour les clochettes et la piste : relire currentTime après startMusic
+    // décalait la piste de quelques ms sous charge (#247, test instable en CI)
+    const t = c.currentTime + 0.02;
+    this.startMusic(id, { at: STING.trackAt, fadeIn: 0, t0: t });
     const tr = this.cur as Playing | null;
     if (!tr) return;
-    const t = c.currentTime + 0.02;
     this.note(tr.g, 1320, t, 0.05, "triangle", 0.03, 5000);
     for (const [m, dt] of STING.bells) {
       const g = m === 81 ? 0.08 : 0.07;
@@ -459,7 +461,7 @@ class Sound {
   }
 
   /** Joue la piste `id`, en fondu enchaîné avec celle d'avant (jamais de coupure nette). */
-  startMusic(id: TrackId = "git", opts: { at?: number; fadeIn?: number } = {}) {
+  startMusic(id: TrackId = "git", opts: { at?: number; fadeIn?: number; t0?: number } = {}) {
     this.wantMusic = id;
     if (!this.settings.ambiance || !this.log.unlocked || this.incTimer || this.held) return;
     if (this.cur?.id === id) return;
@@ -499,7 +501,7 @@ class Sound {
     cg.gain.value = 0.01;
     crackle.connect(bp).connect(cg).connect(g);
     crackle.start();
-    const tr: Playing = { id, g, tone, crackle, timer: 0, step: 0, next: now + 0.02 + (opts.at ?? 0.08), bpm: tempoOf(id, this.level), crashUntil: 0 };
+    const tr: Playing = { id, g, tone, crackle, timer: 0, step: 0, next: (opts.t0 ?? now + 0.02) + (opts.at ?? 0.08), bpm: tempoOf(id, this.level), crashUntil: 0 };
     tr.timer = window.setInterval(() => this.schedule(tr), 40);
     this.cur = tr;
     this.log.music.playing = true;
