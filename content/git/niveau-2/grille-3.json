@@ -1,0 +1,110 @@
+{
+  "theme": "git",
+  "level": 2,
+  "title": "Travailler en pull request",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "COLLABORATION",
+    "clue": "Plusieurs personnes avancent ensemble : revues, discussions et décisions partagées.",
+    "fact": "Ce qui fait la force de Git n'est pas la technique mais la manière dont on s'organise à plusieurs."
+  },
+  "words": [
+    {
+      "answer": "REVIEWER",
+      "clue": "Personne qui relit une pull request et dit si elle peut être fusionnée.",
+      "alt": ["On peut en demander un ou plusieurs ; GitHub les prévient automatiquement."],
+      "fact": "Une revue de dix lignes est vite faite : un bon `reviewer` préfère les petites PR."
+    },
+    {
+      "answer": "DRAFT",
+      "clue": "Pull request ouverte « en brouillon » : visible, mais pas encore prête à être fusionnée.",
+      "alt": ["Le bouton de fusion est grisé tant qu'on ne l'a pas marquée « Ready for review »."],
+      "fact": "Pratique pour montrer un travail en cours et recueillir des avis tôt."
+    },
+    {
+      "answer": "LABEL",
+      "clue": "Étiquette colorée sur une PR ou un ticket : `bug`, `docs`, `urgent`.",
+      "alt": ["Permet de trier et de filtrer les tickets ouverts en un clic."],
+      "fact": "Une dizaine bien choisie vaut mieux que cinquante : elles servent à retrouver, pas à décorer."
+    },
+    {
+      "answer": "MILESTONE",
+      "clue": "Regroupement de tickets et de PR pour une échéance : « v1.2 », « sprint 14 ».",
+      "alt": ["Affiche une barre d'avancement : combien de tickets fermés sur le total."],
+      "fact": "Pratique pour préparer une release : tout ce qui y est rattaché doit être fini."
+    },
+    {
+      "answer": "CODEOWNERS",
+      "clue": "Fichier qui dit qui doit relire quoi : `/docs/ @equipe-docs`.",
+      "alt": ["Placé dans `.github/`, il demande automatiquement une revue des bonnes personnes."],
+      "fact": "Avec la protection de branche, la revue du propriétaire devient obligatoire."
+    },
+    {
+      "answer": "TEMPLATE",
+      "clue": "Texte pré-rempli à l'ouverture d'une PR : « Quoi ? Pourquoi ? Comment tester ? »",
+      "alt": ["Se place dans le dossier `.github/`, sous forme de fichier Markdown."],
+      "fact": "Il rappelle les questions à se poser : les PR deviennent plus faciles à relire."
+    },
+    {
+      "answer": "MENTION",
+      "clue": "`@marie` dans un commentaire : GitHub prévient Marie et l'invite à la discussion.",
+      "alt": ["Fonctionne aussi pour une équipe : `@organisation/equipe-securite`."],
+      "fact": "À utiliser avec modération : chaque personne ainsi nommée reçoit une notification."
+    },
+    {
+      "answer": "CHECKS",
+      "clue": "Vérifications automatiques d'une PR : tests, lint, build, qui passent au vert ou au rouge.",
+      "alt": ["Le bouton de fusion peut rester bloqué tant qu'elles n'ont pas toutes réussi."],
+      "fact": "Une vérification instable qu'on relance « pour voir » finit par ne plus rien valoir."
+    },
+    {
+      "answer": "PROTECTION",
+      "clue": "Règle qui interdit de pousser directement sur `main` : tout passe par une PR relue.",
+      "alt": ["On peut exiger des revues, des vérifications au vert et un historique linéaire."],
+      "fact": "Les administrateurs peuvent la contourner : l'activer pour eux aussi est plus sûr."
+    },
+    {
+      "answer": "MERGE",
+      "clue": "`git ___ idee` : intègre les commits de `idee` dans la branche où l'on se trouve.",
+      "alt": ["Crée un commit à deux parents, sauf s'il suffit d'avancer le pointeur."],
+      "fact": "Sur GitHub, le bouton vert qui clôt la PR fait cette opération côté serveur."
+    },
+    {
+      "answer": "FORK",
+      "clue": "Copie personnelle d'un dépôt d'un autre, sur ton compte, pour proposer des changements.",
+      "alt": ["Dans les projets ouverts, on la crée, on y travaille, puis on propose une PR."],
+      "fact": "Elle ne se met pas à jour toute seule : on ajoute le dépôt d'origine en `upstream`."
+    },
+    {
+      "answer": "ORIGIN",
+      "clue": "Nom par défaut du dépôt distant d'où l'on a cloné : `git push ___ main`.",
+      "alt": ["Un simple nom, que l'on peut changer ; on peut en avoir plusieurs."],
+      "fact": "Sur un fork, c'est ta copie ; le dépôt d'origine s'appelle souvent `upstream`."
+    },
+    {
+      "answer": "REMOTE",
+      "clue": "`git ___ -v` : liste les dépôts distants configurés, avec leurs adresses.",
+      "alt": ["`git ___ add upstream URL` : ajoute un second dépôt, pour suivre l'original d'un fork."],
+      "fact": "Un dépôt peut en avoir plusieurs, chacun avec son nom."
+    },
+    {
+      "answer": "CONFLIT",
+      "clue": "Git s'arrête et demande de choisir : deux personnes ont modifié les mêmes lignes.",
+      "alt": ["Apparaît souvent dans une PR quand `main` a avancé depuis qu'on a créé sa branche."],
+      "fact": "Le régler tôt, en mettant sa branche à jour souvent, évite les gros conflits."
+    },
+    {
+      "answer": "TAG",
+      "clue": "Étiquette fixe posée sur un commit : `v1.2.0` marque une version publiée.",
+      "alt": ["Contrairement à une branche, elle ne bouge pas quand on ajoute des commits."],
+      "fact": "`git push --tags` : ils ne partent pas avec un `push` ordinaire."
+    },
+    {
+      "answer": "REBASE",
+      "clue": "`git ___ main` : rejoue tes commits par-dessus ceux de `main`, pour une histoire droite.",
+      "alt": ["Alternative à la fusion pour mettre une branche à jour avant la revue."],
+      "fact": "À ne jamais faire sur des commits déjà partagés : cela réécrit l'historique."
+    }
+  ]
+}

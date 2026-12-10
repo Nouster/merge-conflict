@@ -1,0 +1,122 @@
+{
+  "theme": "git",
+  "level": 3,
+  "title": "Gros dépôts",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "DEPOT",
+    "clue": "Dossier suivi par Git : à très grande échelle, sa taille devient le premier problème.",
+    "fact": "Les techniques pour gros dépôts consistent surtout à ne charger que ce dont on a besoin."
+  },
+  "words": [
+    {
+      "answer": "MONOREPO",
+      "clue": "Un seul dépôt pour tous les projets d'une entreprise : Google et Meta en ont des géants.",
+      "alt": ["Facilite les changements qui traversent plusieurs projets, mais pose des défis de taille."],
+      "fact": "Pour le tenir rapide, on combine clone partiel, sparse checkout et surveillance du système de fichiers."
+    },
+    {
+      "answer": "PARTIAL",
+      "clue": "`git clone --filter=blob:none` : un clone ___, qui prend les fichiers à la demande.",
+      "alt": ["L'historique est là, mais les fichiers ne sont récupérés qu'au moment d'en avoir besoin."],
+      "fact": "Nécessite un serveur qui sait servir des objets à la demande ; GitHub et GitLab le font."
+    },
+    {
+      "answer": "REPACK",
+      "clue": "`git ___ -a -d` : regroupe tous les objets en un seul packfile et supprime les anciens.",
+      "alt": ["Pratique sur un dépôt qui a beaucoup d'objets isolés, ou après de nombreuses réécritures."],
+      "fact": "Une opération lourde en mémoire : sur un gros dépôt, on la planifie."
+    },
+    {
+      "answer": "BUNDLE",
+      "clue": "Fichier unique qui contient des commits et leurs références, à transporter sans réseau.",
+      "alt": ["`git ___ create dépôt.pack --all` : l'envoyer par clé USB et le cloner de l'autre côté."],
+      "fact": "Pratique pour un site isolé, ou pour sauvegarder un dépôt dans un seul fichier."
+    },
+    {
+      "answer": "SUBTREE",
+      "clue": "Inclut un autre dépôt dans un sous-dossier, en copiant son historique dans le tien.",
+      "alt": ["Contrairement à un sous-module, tout le monde reçoit le code avec un simple `clone`."],
+      "fact": "Mettre à jour demande `git ___ pull`, plus lourd à manier qu'une simple version épinglée."
+    },
+    {
+      "answer": "SCALAR",
+      "clue": "Outil livré avec Git qui configure d'un coup tout ce qu'il faut pour un très gros dépôt.",
+      "alt": ["`___ clone URL` active clone partiel, sparse checkout et maintenance en arrière-plan."],
+      "fact": "Créé par Microsoft pour les énormes dépôts Windows, puis intégré à Git."
+    },
+    {
+      "answer": "ALTERNATES",
+      "clue": "Fichier `.git/objects/info/___` : un dépôt y réutilise les objets d'un autre, sans copie.",
+      "alt": ["Évite de dupliquer des objets quand de nombreux clones vivent sur le même serveur."],
+      "fact": "Dangereux : si le dépôt source supprime des objets, l'autre dépôt devient corrompu."
+    },
+    {
+      "answer": "MAINTENANCE",
+      "clue": "`git ___ start` : planifie l'entretien du dépôt en arrière-plan, comme `gc`.",
+      "alt": ["Garde les gros dépôts rapides, sans avoir à y penser."],
+      "fact": "S'appuie sur le planificateur du système : cron, launchd ou le planificateur de tâches."
+    },
+    {
+      "answer": "GRAFT",
+      "clue": "Faux lien de parenté : on relie artificiellement deux historiques, après une migration.",
+      "alt": ["`git replace --___ <commit> <parent>` : un commit « adopte » un autre comme parent."],
+      "fact": "Permet de recoller un historique ancien à un dépôt neuf sans réécrire les hash."
+    },
+    {
+      "answer": "FSMONITOR",
+      "clue": "Démon qui surveille le disque pour que `git status` ne parcoure pas tous les fichiers.",
+      "alt": ["`core.___ = true` : sur un énorme dépôt, `git status` devient bien plus rapide."],
+      "fact": "Git peut utiliser le service natif du système, ou le programme Watchman."
+    },
+    {
+      "answer": "BLAME",
+      "clue": "`git ___ fichier` : montre, ligne par ligne, qui a modifié ce passage en dernier.",
+      "alt": ["`-w` ignore les espaces, `-C` suit le code déplacé d'un fichier à l'autre."],
+      "fact": "`.git-blame-ignore-revs` écarte un gros commit de reformatage, pour qu'il ne masque pas l'auteur réel."
+    },
+    {
+      "answer": "SHOW",
+      "clue": "`git ___ <hash>` : affiche un commit, son message et ses changements.",
+      "alt": ["Pour voir le contenu d'un fichier à une date : `git ___ HEAD~3:chemin/fichier`."],
+      "fact": "Marche aussi sur un tag, un tree ou un blob : tout ce qui est un objet."
+    },
+    {
+      "answer": "GREP",
+      "clue": "`git ___ -n \"TODO\"` : cherche une chaîne dans les fichiers suivis.",
+      "alt": ["Avec un hash en plus, la recherche se fait dans une ancienne version."],
+      "fact": "Ignore par défaut les fichiers non suivis et ceux de `.gitignore`."
+    },
+    {
+      "answer": "HOOK",
+      "clue": "Script que Git lance à un moment précis : avant un commit, avant un push.",
+      "alt": ["Les scripts vivent dans `.git/___s/` et ne sont pas versionnés avec le projet."],
+      "fact": "Pour les partager, on règle `core.hooksPath` ou on utilise un outil comme `pre-commit`."
+    },
+    {
+      "answer": "LFS",
+      "clue": "Extension qui range les gros fichiers (images, vidéos) hors du dépôt, avec un pointeur.",
+      "alt": ["`git ___ track \"*.psd\"` : ces fichiers sont stockés à part, le dépôt reste léger."],
+      "fact": "Un dépôt cloné sans lui télécharge seulement les pointeurs, pas les gros fichiers."
+    },
+    {
+      "answer": "FSCK",
+      "clue": "`git ___` : vérifie que tous les objets du dépôt sont intacts et liés entre eux.",
+      "alt": ["Retrouve aussi les objets « dangling » que plus aucune branche n'atteint."],
+      "fact": "À lancer quand un message d'erreur évoque un objet corrompu ou manquant."
+    },
+    {
+      "answer": "SUBMODULE",
+      "clue": "Dépôt imbriqué : le projet garde seulement le commit exact de l'autre dépôt à utiliser.",
+      "alt": ["Après un `clone`, il faut `git ___ update --init` pour récupérer son contenu."],
+      "fact": "Souvent oublié : le dossier est vide et le build échoue, faute d'avoir fait cette étape."
+    },
+    {
+      "answer": "WORKTREE",
+      "clue": "Plusieurs dossiers de travail pour un seul dépôt : une branche différente dans chacun.",
+      "alt": ["`git ___ add ../hotfix main` : corriger un bug sans quitter la branche où l'on travaille."],
+      "fact": "Plus léger qu'un second clone : l'historique est partagé."
+    }
+  ]
+}

@@ -30,6 +30,13 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     SERVEUR: ["devops-1", "git-1-4"],
     SSH: ["git-1-4", "iac-1"],
     VERSION: ["devops-1", "git-1-5"],
+    // #178 Git niveaux 2 et 3 : une release (DevOps), un modèle (patterns), une clé (SQL), un secret ou une rotation (DevOps, Sécurité), une signature (POO)
+    CLE: ["git-3-4", "sql-1"],
+    RELEASE: ["devops-1", "git-2-5"],
+    ROTATION: ["git-3-4", "securite-3"],
+    SECRET: ["devops-3", "git-3-4"],
+    SIGNATURE: ["git-3-4", "poo-1-5"],
+    TEMPLATE: ["git-2-3", "patterns-3"],
     // #178 POO niveau 2 : la collection Java (interface), la classe interne (`INNER JOIN` en SQL)
     COLLECTION: ["iac-2", "poo-2-4"],
     INNER: ["poo-2-5", "sql-2"],
