@@ -379,3 +379,20 @@ test("accueil : niveau à plusieurs grilles, la grille suivante se lance d'un to
   await expect(page).toHaveURL(/#\/poo\/1\/3$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
+
+// #273 Téléphone : une grille quittée est reprise
+test("grille quittée avant la fin, reprise au clavier à l'écran", async ({ page }) => {
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  const [first] = ordered(g);
+  await selectWord(page, g, first);
+  for (const ch of first.answer) await page.locator(".key", { hasText: new RegExp(`^${ch}$`) }).tap();
+  await page.locator(".key.enter").tap();
+  await expect(page.locator(".clue-list li.done")).toHaveCount(1);
+  await page.goto("./#/");
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  await page.goto("./#/poo/1");
+  await expect(page.locator(".clue-list li.done")).toHaveCount(1);
+  await expect(page.locator(".cg-msg.show")).toHaveText("Grille reprise");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
