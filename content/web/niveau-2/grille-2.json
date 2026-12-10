@@ -1,0 +1,110 @@
+{
+  "theme": "web",
+  "level": 2,
+  "title": "Concevoir ses URL d'API",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "IDENTIFIANT",
+    "clue": "`42` dans `/livres/42` : la valeur qui désigne un élément précis.",
+    "fact": "Un numéro qui se suit (1, 2, 3…) laisse deviner combien d'éléments existent et lesquels essayer."
+  },
+  "words": [
+    {
+      "answer": "PLURIEL",
+      "clue": "`/livres` plutôt que `/livre` : on nomme les collections ainsi.",
+      "alt": ["La règle la plus répandue pour nommer une collection dans une adresse d'API."],
+      "fact": "Garder la même règle partout compte plus que le choix lui-même."
+    },
+    {
+      "answer": "SLUG",
+      "clue": "`/articles/mon-premier-billet` : la fin lisible tirée du titre.",
+      "alt": ["Version d'un titre en minuscules, sans accents, avec des tirets."],
+      "fact": "Le mot vient de l'imprimerie, où il désignait un court titre de travail."
+    },
+    {
+      "answer": "VERBE",
+      "clue": "`/creerLivre` en contient un : la méthode HTTP fait déjà ce travail.",
+      "alt": ["Mot d'action à éviter dans le chemin d'une ressource."],
+      "fact": "Exception admise : une action qui n'est pas une ressource, comme `/commandes/42/annuler`."
+    },
+    {
+      "answer": "KEBAB",
+      "clue": "`/bons-de-commande` : cette casse avec des tirets entre les mots.",
+      "alt": ["Casse « en brochette » : des mots en minuscules reliés par des tirets."],
+      "fact": "On la préfère dans les adresses : les moteurs de recherche lisent les tirets comme des espaces."
+    },
+    {
+      "answer": "FILTRAGE",
+      "clue": "`?statut=paye&ville=Lyon` : ne garder que certains éléments d'une liste.",
+      "alt": ["Réduire une collection avec des paramètres après le `?`."],
+      "fact": "Trop de filtres possibles finissent par réinventer un langage de requête."
+    },
+    {
+      "answer": "UUID",
+      "clue": "`550e8400-e29b-41d4-a716-446655440000` : un numéro unique impossible à deviner.",
+      "alt": ["Identifiant de 128 bits qu'on peut créer partout sans se concerter."],
+      "fact": "La version 7, récente, commence par l'heure : les nouveaux s'écrivent dans l'ordre."
+    },
+    {
+      "answer": "RECHERCHE",
+      "clue": "`GET /livres?q=dune` : chercher un texte dans une collection.",
+      "alt": ["Le paramètre `q` sert souvent à ça, dans une barre en haut du site."],
+      "fact": "Pour du texte libre à grande échelle, on s'appuie sur un moteur dédié."
+    },
+    {
+      "answer": "SLASH",
+      "clue": "Le `/` qui sépare chaque morceau du chemin.",
+      "alt": ["`/livres/` ou `/livres` : celui de la fin peut changer l'adresse."],
+      "fact": "Certains serveurs redirigent vers la version avec, d'autres non : il faut choisir."
+    },
+    {
+      "answer": "MINUSCULE",
+      "clue": "`/Livres` et `/livres` peuvent être deux adresses différentes : on écrit tout ainsi.",
+      "alt": ["Casse conseillée pour tout le chemin d'une adresse d'API."],
+      "fact": "Le nom de domaine, lui, ne fait jamais la différence entre les deux casses."
+    },
+    {
+      "answer": "CONVENTION",
+      "clue": "Règle commune de nommage, la même pour toutes les adresses de l'API.",
+      "alt": ["Mêmes formes partout : en suivre une rend une API devinable."],
+      "fact": "Beaucoup d'entreprises publient leur guide de style d'API."
+    },
+    {
+      "answer": "SEGMENT",
+      "clue": "`/clients/7/commandes` en compte trois : la collection, l'élément, la sous-collection.",
+      "alt": ["Chaque morceau entre deux barres d'un chemin d'API."],
+      "fact": "Au-delà de deux niveaux d'emboîtement, les adresses deviennent difficiles à lire."
+    },
+    {
+      "answer": "PROTOCOLE",
+      "clue": "Une API publique l'impose sécurisé : jamais `http://` en clair.",
+      "alt": ["Premier morceau de l'adresse d'une API, avant `://`."],
+      "fact": "Les navigateurs marquent désormais les sites en clair comme « non sécurisés »."
+    },
+    {
+      "answer": "ENCODAGE",
+      "clue": "`?q=caf%C3%A9` : le « é » d'un mot cherché passe par là.",
+      "alt": ["Transformation des caractères spéciaux d'un paramètre avant l'envoi."],
+      "fact": "`encodeURIComponent` le fait en JavaScript."
+    },
+    {
+      "answer": "POST",
+      "clue": "`___ /livres` : ajouter un élément à la collection.",
+      "alt": ["Méthode qui crée, sur l'adresse de la collection et non sur celle d'un élément."],
+      "fact": "Le serveur choisit alors l'identifiant du nouvel élément."
+    },
+    {
+      "answer": "RELATIVE",
+      "clue": "Un lien `\"/livres/42\"` dans une réponse : adresse sans domaine.",
+      "alt": ["Adresse qui suppose qu'on reste sur le même serveur."],
+      "fact": "Le client doit la compléter avec l'adresse de base de l'API."
+    },
+    {
+      "answer": "FRAGMENT",
+      "clue": "Il n'arrive jamais au serveur : inutile dans l'adresse d'une API.",
+      "alt": ["Partie après `#` que le navigateur garde pour lui."],
+      "fact": "Il sert aux pages, pas aux échanges entre programmes."
+    }
+  ]
+}

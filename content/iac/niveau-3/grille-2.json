@@ -1,0 +1,122 @@
+{
+  "theme": "iac",
+  "level": 3,
+  "title": "Tester son infrastructure",
+  "seed": 3,
+  "dense": true,
+  "mystery": {
+    "answer": "VERIFIER",
+    "clue": "S'assurer que l'infrastructure réelle est conforme au code et aux règles.",
+    "fact": "On teste l'infrastructure comme du code : analyse statique, tests unitaires, tests de bout en bout."
+  },
+  "words": [
+    {
+      "answer": "LINTER",
+      "clue": "`[no-changed-when] Commands should not change things` : ce message vient de lui.",
+      "alt": ["Outil d'analyse qui relit le code sans l'exécuter et signale les mauvaises pratiques."],
+      "fact": "On le lance en premier : il est rapide et attrape les erreurs bêtes."
+    },
+    {
+      "answer": "OPA",
+      "clue": "`___ eval` : ce moteur de règles généraliste, en sigle, évalue une requête.",
+      "alt": ["Moteur de règles généraliste de la CNCF, en trois lettres."],
+      "fact": "Il sert aussi aux autorisations de Kubernetes et des API."
+    },
+    {
+      "answer": "CONFTEST",
+      "clue": "`___ test plan.json` : vérifier un plan JSON avec des règles déclaratives.",
+      "alt": ["Outil qui applique des règles OPA à des fichiers YAML, JSON ou HCL."],
+      "fact": "Il échoue en intégration continue si une règle est violée."
+    },
+    {
+      "answer": "FORMAT",
+      "clue": "`fmt -check` échoue : un fichier n'a pas le bon ___.",
+      "alt": ["Ce que vérifie en premier l'intégration continue d'un dépôt `.tf`."],
+      "fact": "Un style unique évite des diffs pleins d'espaces."
+    },
+    {
+      "answer": "DIFFMODE",
+      "clue": "`--diff` : afficher les lignes qui changeraient dans chaque fichier géré.",
+      "alt": ["Option qui montre l'avant et l'après d'un fichier géré."],
+      "fact": "Combinée à `--check`, elle donne un aperçu complet sans rien modifier."
+    },
+    {
+      "answer": "TESTINFRA",
+      "clue": "`def test_nginx(host): assert host.service(\"nginx\").is_running` : ce framework Python.",
+      "alt": ["Bibliothèque pytest pour vérifier l'état réel d'un serveur."],
+      "fact": "Molecule peut l'utiliser comme vérificateur après avoir joué le rôle."
+    },
+    {
+      "answer": "REGO",
+      "clue": "`deny[msg] { input.resource.public == true }` : une règle écrite dans ce langage.",
+      "alt": ["Langage déclaratif des règles d'OPA."],
+      "fact": "Il se lit comme des requêtes : la règle est vraie si toutes ses lignes le sont."
+    },
+    {
+      "answer": "KITCHEN",
+      "clue": "Test ___ : l'ancien outil de test de Chef, réutilisé pour Terraform.",
+      "alt": ["Outil de test venu du monde Chef, avec ses recettes et ses livres."],
+      "fact": "Son nom suit la métaphore culinaire de Chef : recettes, livres de cuisine."
+    },
+    {
+      "answer": "CHECKOV",
+      "clue": "`Check: CKV_AWS_20: \"S3 Bucket has an ACL defined which allows public READ\"`.",
+      "alt": ["Scanner de Bridgecrew qui cherche les erreurs de sécurité dans le code d'infrastructure."],
+      "fact": "Il connaît plus d'un millier de règles toutes prêtes."
+    },
+    {
+      "answer": "VALIDATE",
+      "clue": "`Error: Unsupported argument` dès cette étape, sans contacter le cloud.",
+      "alt": ["Sous-commande qui vérifie la cohérence des fichiers `.tf`."],
+      "fact": "Elle demande un `init` préalable pour connaître les providers."
+    },
+    {
+      "answer": "MOLECULE",
+      "clue": "`converge`, `verify`, `destroy` : les étapes de cet outil de test de rôles.",
+      "alt": ["Cadre de test de rôles, dans des conteneurs jetables."],
+      "fact": "Son étape d'idempotence rejoue le rôle et échoue si quelque chose change."
+    },
+    {
+      "answer": "POLICY",
+      "clue": "___ as code : des règles de conformité écrites et testées comme du code.",
+      "alt": ["Règle automatisée : « aucun bucket public », « toujours des tags »."],
+      "fact": "Elle bloque l'erreur avant le déploiement plutôt qu'à l'audit."
+    },
+    {
+      "answer": "SENTINEL",
+      "clue": "Langage de règles payant de HashiCorp, exécuté entre plan et apply.",
+      "alt": ["Il refuse un plan qui crée une machine trop chère dans Terraform Cloud."],
+      "fact": "Ses règles peuvent être consultatives, souples ou strictes."
+    },
+    {
+      "answer": "ANSIBLE",
+      "clue": "`___-playbook --syntax-check` : premier test de cet outil.",
+      "alt": ["Outil de Red Hat sans agent, qui pilote les machines par SSH."],
+      "fact": "Son mode vérification simule les changements sans les faire."
+    },
+    {
+      "answer": "TFLINT",
+      "clue": "`Warning: \"t1.2xlarge\" is an invalid value as instance_type` : cet outil le signale.",
+      "alt": ["Analyseur pour Terraform qui connaît les règles propres à chaque cloud."],
+      "fact": "Il attrape un type de machine inexistant, ce que `validate` ne voit pas."
+    },
+    {
+      "answer": "TERRATEST",
+      "clue": "Bibliothèque Go qui déploie pour de vrai, vérifie, puis détruit.",
+      "alt": ["`terraform.InitAndApply(t, opts)` dans un test écrit en Go."],
+      "fact": "Ses tests coûtent du temps et de l'argent : on les garde pour l'essentiel."
+    },
+    {
+      "answer": "IDEMPOTENCE",
+      "clue": "Second passage : `changed=0`. Le rôle respecte cette propriété.",
+      "alt": ["Rejouer donne le même résultat, sans changement inutile."],
+      "fact": "Une tâche `shell` sans `creates` ni `changed_when` la casse souvent."
+    },
+    {
+      "answer": "CHECKMODE",
+      "clue": "`--check` : simuler un playbook sans rien modifier.",
+      "alt": ["Mode d'essai à blanc de l'outil de Red Hat."],
+      "fact": "Certaines tâches, comme `shell`, ne savent pas prédire leur effet dans ce mode."
+    }
+  ]
+}

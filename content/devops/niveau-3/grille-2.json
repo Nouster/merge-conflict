@@ -1,0 +1,122 @@
+{
+  "theme": "devops",
+  "level": 3,
+  "title": "Kubernetes au quotidien",
+  "seed": 52,
+  "dense": true,
+  "mystery": {
+    "answer": "CLUSTER",
+    "clue": "Ensemble de machines pilotées comme une seule par Kubernetes.",
+    "fact": "Un plan de contrôle décide, des nœuds de travail exécutent."
+  },
+  "words": [
+    {
+      "answer": "KUBECTL",
+      "clue": "`___ get pods` : l'outil en ligne de commande pour parler à Kubernetes.",
+      "alt": ["Prononcé « kube-control » ou « kube-cuttle », selon les équipes."],
+      "fact": "Il ne fait qu'appeler l'API du cluster : tout ce qu'il fait passe par elle."
+    },
+    {
+      "answer": "SERVICE",
+      "clue": "Adresse stable devant des pods qui changent : `kind: ___`.",
+      "alt": ["Il répartit les requêtes entre les pods qui portent la bonne étiquette."],
+      "fact": "Chacun reçoit un nom DNS interne, comme `api.recette.svc`."
+    },
+    {
+      "answer": "INGRESS",
+      "clue": "Porte d'entrée HTTP : `api.acme.fr` → la bonne appli à l'intérieur.",
+      "alt": ["Il route les requêtes externes selon le nom de domaine et le chemin."],
+      "fact": "Il faut un contrôleur, comme NGINX ou Traefik, pour qu'il fonctionne."
+    },
+    {
+      "answer": "CONFIGMAP",
+      "clue": "Objet qui stocke les réglages non secrets et les injecte dans les pods.",
+      "alt": ["`kind: ___` : des paires clé-valeur montées en fichier ou en variables."],
+      "fact": "Le modifier ne redémarre pas les pods : il faut souvent les relancer."
+    },
+    {
+      "answer": "WORKER",
+      "clue": "Nœud qui fait tourner les pods, par opposition au plan de contrôle.",
+      "alt": ["Machine de travail : elle exécute, elle ne décide pas."],
+      "fact": "On peut en ajouter ou en retirer sans tout arrêter."
+    },
+    {
+      "answer": "SELECTOR",
+      "clue": "`matchLabels: app: api` : il désigne quels pods sont concernés.",
+      "alt": ["Filtre sur les étiquettes qui relie un objet à ses pods."],
+      "fact": "Une faute de frappe dans l'étiquette et plus aucun pod ne reçoit de trafic."
+    },
+    {
+      "answer": "MANIFESTE",
+      "clue": "Fichier déclaratif qui décrit l'état voulu d'un objet Kubernetes.",
+      "alt": ["On le versionne dans Git, puis on l'applique à Kubernetes."],
+      "fact": "Kubernetes compare en continu ce fichier à la réalité, et corrige l'écart."
+    },
+    {
+      "answer": "NODEPORT",
+      "clue": "Type qui ouvre le même port, au-dessus de 30000, sur chaque nœud.",
+      "alt": ["Le plus simple pour sortir de Kubernetes : `type: ___`."],
+      "fact": "En prod, on lui préfère souvent un LoadBalancer ou un Ingress."
+    },
+    {
+      "answer": "CRONJOB",
+      "clue": "Objet qui lance un pod à heure fixe, par exemple un export chaque nuit.",
+      "alt": ["`schedule: \"0 3 * * *\"` dans un objet Kubernetes : une tâche planifiée."],
+      "fact": "`concurrencyPolicy: Forbid` empêche deux exécutions en même temps."
+    },
+    {
+      "answer": "DAEMONSET",
+      "clue": "Objet qui place un pod sur chaque nœud, par exemple un collecteur de logs.",
+      "alt": ["Un nœud de plus ? Il y démarre automatiquement sa copie."],
+      "fact": "Les agents de monitoring et de réseau sont souvent déployés ainsi."
+    },
+    {
+      "answer": "ETCD",
+      "clue": "Base clé-valeur où Kubernetes garde tout son état.",
+      "alt": ["Si on la perd sans sauvegarde, Kubernetes oublie tout ce qu'il gérait."],
+      "fact": "Elle utilise l'algorithme Raft pour rester cohérente entre plusieurs machines."
+    },
+    {
+      "answer": "KUBELET",
+      "clue": "Agent sur chaque nœud qui démarre les conteneurs demandés.",
+      "alt": ["Il lance les sondes et remonte l'état des pods au plan de contrôle."],
+      "fact": "Il ne gère que les pods que Kubernetes lui a confiés."
+    },
+    {
+      "answer": "CONTENEUR",
+      "clue": "Un pod en contient au moins un.",
+      "alt": ["Sous `containers:`, on décrit chacun avec son nom et ses ports."],
+      "fact": "Kubernetes peut les faire tourner avec containerd, sans Docker."
+    },
+    {
+      "answer": "IMAGE",
+      "clue": "`ghcr.io/acme/api:1.4` : ce que le nœud télécharge avant de démarrer un pod.",
+      "alt": ["Si son tag n'existe pas dans le registre, le pod reste en attente."],
+      "fact": "Préférer un tag précis, ou une empreinte, à `latest`."
+    },
+    {
+      "answer": "ROLLOUT",
+      "clue": "`… ___ undo deployment/api` : revenir à la révision précédente.",
+      "alt": ["Remplacement progressif des pods, quelques-uns à la fois."],
+      "fact": "`maxUnavailable` et `maxSurge` règlent sa vitesse."
+    },
+    {
+      "answer": "DOCKER",
+      "clue": "Kubernetes l'a abandonné comme moteur en 2022, mais ses images marchent toujours.",
+      "alt": ["Outil du poste de dev qui construit les images ensuite déployées par Kubernetes."],
+      "fact": "Le changement s'appelait le retrait de « dockershim », dans Kubernetes 1.24."
+    },
+    {
+      "answer": "MAPPING",
+      "clue": "`port: 80` → `targetPort: 8080` : la correspondance faite devant les pods.",
+      "alt": ["Correspondance entre le port exposé et le port réel de l'appli."],
+      "fact": "Un `targetPort` faux donne des erreurs 503 alors que les pods vont bien."
+    },
+    {
+      "answer": "YAML",
+      "clue": "Format des manifestes : `apiVersion`, `kind`, `metadata`, `spec`.",
+      "alt": ["Format où un tiret commence chaque élément d'une liste."],
+      "fact": "`---` sépare plusieurs documents dans un même fichier."
+    }
+  ]
+}

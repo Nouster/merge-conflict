@@ -1,0 +1,110 @@
+{
+  "theme": "poo",
+  "level": 2,
+  "title": "Contrats et héritage",
+  "seed": 52,
+  "dense": true,
+  "mystery": {
+    "answer": "ABSTRACTION",
+    "clue": "Dans `Forme`, on ne retient que `aire()` et `perimetre()`, pas la façon de les calculer.",
+    "fact": "Interfaces et classes abstraites sont les deux outils de Java pour la pratiquer."
+  },
+  "words": [
+    {
+      "answer": "IMPLEMENTS",
+      "clue": "Mot-clé par lequel une classe signe un contrat d'interface, à distinguer d'`extends`.",
+      "alt": ["`class Canard ___ Volant, Nageur` : on peut en lister plusieurs."],
+      "fact": "Une classe étend au plus une classe, mais implémente autant d'interfaces qu'elle veut."
+    },
+    {
+      "answer": "OVERRIDE",
+      "clue": "Annotation qui fait vérifier au compilateur qu'une méthode redéfinit bien celle du parent.",
+      "alt": ["`@___ public String toString()` : si le nom est faux, la compilation échoue."],
+      "fact": "Sans elle, une faute de frappe crée une nouvelle méthode au lieu de redéfinir, sans erreur."
+    },
+    {
+      "answer": "INSTANCEOF",
+      "clue": "`if (animal ___ Chat c)` : teste le type réel de l'objet, à l'exécution.",
+      "alt": ["Évite un `ClassCastException` avant une conversion vers `Chat`."],
+      "fact": "Depuis Java 16, il peut déclarer la variable : `animal instanceof Chat c`."
+    },
+    {
+      "answer": "UPCAST",
+      "clue": "Conversion vers le type parent, implicite et toujours sûre : `Animal a = new Chat();`.",
+      "alt": ["Un `Chat` rangé dans une variable `Animal` : on ne voit plus que ce qu'`Animal` propose."],
+      "fact": "Elle ne change pas l'objet : seule la vue qu'on a de lui devient plus restreinte."
+    },
+    {
+      "answer": "DOWNCAST",
+      "clue": "Conversion vers un type fils, qui peut échouer : `(Chat) animal`.",
+      "alt": ["À protéger avec `instanceof` pour éviter une `ClassCastException`."],
+      "fact": "Le compilateur ne garantit rien ici : le contrôle se fait à l'exécution."
+    },
+    {
+      "answer": "DIAMANT",
+      "clue": "Ambiguïté si une classe héritait de deux classes ayant la même méthode.",
+      "alt": ["Raison pour laquelle Java interdit l'héritage multiple de classes."],
+      "fact": "Avec `default`, un cas voisin existe : la classe doit alors choisir quelle version appeler."
+    },
+    {
+      "answer": "ASSOCIATION",
+      "clue": "Lien le plus faible entre deux classes : l'une garde une référence vers l'autre.",
+      "alt": ["Un `Professeur` enseigne à des `Eleves` : chacun existe sans l'autre."],
+      "fact": "L'agrégation et la composition en sont des cas plus forts, avec un tout et des parties."
+    },
+    {
+      "answer": "DEPENDANCE",
+      "clue": "Lien le plus léger : une classe n'en utilise une autre que le temps d'une méthode.",
+      "alt": ["Un paramètre ou une variable locale d'un autre type suffit à la créer."],
+      "fact": "Plus il y en a, plus le code est couplé : c'est ce qu'on cherche à réduire."
+    },
+    {
+      "answer": "DYNAMIQUE",
+      "clue": "Liaison ___ : la méthode appelée est choisie à l'exécution selon le type réel de l'objet.",
+      "alt": ["`Animal a = new Chat(); a.crier();` appelle la version de `Chat`."],
+      "fact": "Elle ne vaut que pour les méthodes d'instance : pour `static` et les champs, le choix se fait à la compilation."
+    },
+    {
+      "answer": "ABSTRAITE",
+      "clue": "Classe qu'on ne peut pas instancier : elle sert de modèle à ses sous-classes.",
+      "alt": ["`___ class Forme { }` : `new Forme()` est refusé par le compilateur."],
+      "fact": "Elle peut mêler des méthodes sans corps et des méthodes complètes."
+    },
+    {
+      "answer": "OBJECT",
+      "clue": "Type racine qui accepte n'importe quelle instance : `___ o = \"texte\";`.",
+      "alt": ["Sa méthode `toString` est celle qu'on redéfinit pour un bel affichage."],
+      "fact": "Les types primitifs n'en descendent pas, mais Java les enveloppe au besoin."
+    },
+    {
+      "answer": "OBJET",
+      "clue": "Ce que `new` renvoie : un exemplaire avec son propre état.",
+      "alt": ["Plusieurs peuvent partager la même classe, aucun ne partage ses attributs."],
+      "fact": "Deux de même contenu ne sont pas forcément le même : c'est la différence entre `equals` et `==`."
+    },
+    {
+      "answer": "CLASSE",
+      "clue": "`abstract class Forme { }` : un plan qu'on ne peut pas instancier directement.",
+      "alt": ["Ce qui est déclaré après le mot `class`."],
+      "fact": "Elle peut en contenir d'autres : on parle alors de classes internes."
+    },
+    {
+      "answer": "PROTEGE",
+      "clue": "Niveau de visibilité ouvert aux classes filles et au même paquetage.",
+      "alt": ["`___ int age;` : visible dans les sous-classes, caché du reste du monde."],
+      "fact": "Moins strict que `private`, plus strict que `public`."
+    },
+    {
+      "answer": "MEMBRE",
+      "clue": "`String nom;` et `void crier() { }` : deux des siens pour la classe qui les déclare.",
+      "alt": ["Attributs et méthodes, mais pas les constructeurs."],
+      "fact": "Une classe interne est aussi l'un d'eux pour sa classe englobante."
+    },
+    {
+      "answer": "SIGNATURE",
+      "clue": "`void crier(int fois)` : `crier(int)` en est la ___, sans le type de retour.",
+      "alt": ["Deux méthodes de même nom doivent différer par la leur."],
+      "fact": "Redéfinir exige la même, surcharger en exige une différente."
+    }
+  ]
+}

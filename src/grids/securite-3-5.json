@@ -1,0 +1,283 @@
+{
+  "id": "securite-3-5",
+  "theme": "securite",
+  "level": 3,
+  "grid": 5,
+  "title": "Durcir une application",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "DURCISSEMENT",
+    "clue": "Réduire la surface d'attaque d'un serveur : retirer, fermer, restreindre.",
+    "fact": "Les guides CIS Benchmarks listent des centaines de réglages pour chaque système.",
+    "cells": [
+      [
+        3,
+        0
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        14,
+        6
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        5,
+        3
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "CLICKJACKING",
+      "clue": "Page piégée qui cache ton site dans une iframe invisible pour te faire cliquer.",
+      "alt": [
+        "Détournement de clic : bloqué par `frame-ancestors` ou `X-Frame-Options`."
+      ],
+      "fact": "Le bouton « Supprimer mon compte » placé sous un faux bouton « Jouer »."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 2,
+      "col": 9,
+      "answer": "HSTS",
+      "clue": "En-tête qui oblige le navigateur à toujours utiliser HTTPS sur ce domaine.",
+      "alt": [
+        "`Strict-Transport-Security`, en sigle."
+      ],
+      "fact": "La liste de préchargement des navigateurs l'applique dès la toute première visite."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "DEBOGAGE",
+      "clue": "Mode à couper en production : il affiche des détails internes en cas d'erreur.",
+      "alt": [
+        "Le mode verbeux d'un framework, utile en local, dangereux en ligne."
+      ],
+      "fact": "La console Werkzeug laissée active a permis d'exécuter du code à distance."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "LISTING",
+      "clue": "Directory ___ : le serveur affiche la liste des fichiers d'un dossier.",
+      "alt": [
+        "Index automatique d'un dossier web, à désactiver."
+      ],
+      "fact": "On y trouve parfois des sauvegardes `.bak` ou des `.env` oubliés."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 8,
+      "answer": "WAF",
+      "clue": "Pare-feu applicatif placé devant le site, en attendant le correctif.",
+      "alt": [
+        "Il filtre les requêtes HTTP suspectes, en sigle."
+      ],
+      "fact": "Cloudflare et AWS en proposent avec des règles toutes prêtes."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 8,
+      "col": 10,
+      "answer": "CSP",
+      "clue": "En-tête qui dit d'où une page peut charger ses scripts.",
+      "alt": [
+        "Content Security Policy, en sigle."
+      ],
+      "fact": "Sa directive `frame-ancestors` dit aussi qui peut afficher la page dans un cadre."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "PAREFEU",
+      "clue": "Seuls les ports 443 et 22 restent ouverts : il ferme tout le reste.",
+      "alt": [
+        "Filtre réseau à règles."
+      ],
+      "fact": "Sur Linux, `nftables` a remplacé `iptables`."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 11,
+      "col": 5,
+      "answer": "ACTUATOR",
+      "clue": "Module Spring Boot de supervision : `/env` ou `/heapdump` ne doivent pas être publics.",
+      "alt": [
+        "`/___/health` : la seule adresse de ce module à exposer en général."
+      ],
+      "fact": "Un `heapdump` exposé peut contenir des mots de passe en mémoire."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "MINIMISER",
+      "clue": "Retirer paquets, services et comptes inutiles du serveur.",
+      "alt": [
+        "Moins de logiciels installés, moins de failles possibles."
+      ],
+      "fact": "Les images de conteneur « distroless » n'ont même pas de shell."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "CHROOT",
+      "clue": "Enfermer un programme dans un dossier qu'il prend pour la racine.",
+      "alt": [
+        "Ancêtre des conteneurs, apparu dans Unix en 1979."
+      ],
+      "fact": "Il isole les fichiers, mais pas les processus ni le réseau."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "NOSNIFF",
+      "clue": "`X-Content-Type-Options: ___` : le navigateur ne devine plus le type d'un fichier.",
+      "alt": [
+        "Valeur d'en-tête qui interdit au navigateur de deviner le format."
+      ],
+      "fact": "Sans elle, un fichier texte envoyé par un utilisateur pourrait être exécuté comme script."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "SELINUX",
+      "clue": "Contrôle d'accès obligatoire du noyau Linux, conçu par la NSA.",
+      "alt": [
+        "Sur Red Hat, `setenforce 0` le désactive : mauvaise idée en production."
+      ],
+      "fact": "Chaque fichier et processus y porte une étiquette de sécurité."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "BANNIERE",
+      "clue": "`Server: Apache/2.4.29` : cette ___ annonce une version précise à l'attaquant.",
+      "alt": [
+        "Message d'accueil d'un service qui trahit son logiciel et sa version."
+      ],
+      "fact": "La masquer ne corrige rien, mais retarde le repérage automatique."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 12,
+      "answer": "SECCOMP",
+      "clue": "Filtre Linux sur les appels système qu'un processus a le droit de faire.",
+      "alt": [
+        "Docker bloque ainsi une quarantaine d'appels système dangereux."
+      ],
+      "fact": "Le nom vient de secure computing."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 10,
+      "answer": "CAPTCHA",
+      "clue": "Il freine les robots sur le formulaire de connexion.",
+      "alt": [
+        "Test pour distinguer un humain d'un robot."
+      ],
+      "fact": "Le nom est un acronyme : test de Turing public et automatique."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 9,
+      "col": 0,
+      "answer": "APPARMOR",
+      "clue": "Module Linux qui limite ce qu'un programme peut lire ou exécuter, par profil.",
+      "alt": [
+        "Ubuntu l'active par défaut pour confiner les services."
+      ],
+      "fact": "Docker applique un de ses profils à chaque conteneur par défaut."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 9,
+      "col": 2,
+      "answer": "PLAFOND",
+      "clue": "Taille maximale d'une requête ou d'un envoi de fichier : au-delà, refus.",
+      "alt": [
+        "Limite haute qui empêche d'épuiser mémoire ou disque."
+      ],
+      "fact": "`spring.servlet.multipart.max-file-size` en fixe un pour les envois."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 11,
+      "col": 12,
+      "answer": "ROLE",
+      "clue": "Le compte de service de l'appli n'a que celui-ci : lecture sur sa base, rien d'autre.",
+      "alt": [
+        "Ensemble de droits donné à une fonction."
+      ],
+      "fact": "Un compte de service avec un rôle administrateur est une cible de choix."
+    }
+  ]
+}

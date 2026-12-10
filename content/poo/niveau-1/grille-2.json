@@ -1,0 +1,98 @@
+{
+  "theme": "poo",
+  "level": 1,
+  "title": "Écrire une classe",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "HERITAGE",
+    "clue": "`class Chien extends Animal` : Chien reprend tout ce qu'Animal sait faire.",
+    "fact": "Java n'autorise qu'une seule classe mère : pas d'héritage multiple de classes."
+  },
+  "words": [
+    {
+      "answer": "VARIABLE",
+      "clue": "Case nommée de la mémoire qui garde une valeur et peut en changer.",
+      "alt": ["`int age = 36;` : `age` en est une."],
+      "fact": "En Java, il faut déclarer son type avant de l'utiliser : le langage est dit « typé statiquement »."
+    },
+    {
+      "answer": "TYPE",
+      "clue": "Dit quelles valeurs une variable peut contenir : entier, texte, vrai ou faux…",
+      "alt": ["Dans `String nom;`, c'est `String`."],
+      "fact": "Java en distingue deux familles : les types primitifs (`int`, `boolean`…) et les types objets (`String`, `Chat`…)."
+    },
+    {
+      "answer": "STRING",
+      "clue": "Type Java d'un texte, comme `\"bonjour\"`.",
+      "alt": ["Il s'écrit avec une majuscule, car c'est une classe et non un type primitif."],
+      "fact": "Une String est immuable : `texte.toUpperCase()` renvoie une nouvelle chaîne, l'originale ne change pas."
+    },
+    {
+      "answer": "INT",
+      "clue": "Type primitif Java des nombres entiers, d'environ -2 à +2 milliards.",
+      "alt": ["`___ age = 36;` : un entier sur 32 bits."],
+      "fact": "Au-delà de 2 147 483 647, le nombre repart en négatif : c'est le dépassement."
+    },
+    {
+      "answer": "PARAMETRE",
+      "clue": "Valeur reçue par une méthode, déclarée entre les parenthèses de sa signature.",
+      "alt": ["Dans `void saluer(String nom)`, `nom` en est un."],
+      "fact": "Java passe toujours les arguments par valeur : pour un objet, c'est la référence qui est copiée."
+    },
+    {
+      "answer": "SETTER",
+      "clue": "Méthode qui modifie un attribut privé, souvent nommée `setNom`.",
+      "alt": ["`public void setAge(int age) { this.age = age; }`"],
+      "fact": "Il peut refuser une valeur invalide : c'est tout l'intérêt de ne pas laisser l'attribut public."
+    },
+    {
+      "answer": "NULL",
+      "clue": "Valeur d'une référence qui ne pointe vers aucun objet.",
+      "alt": ["`String nom = ___;` puis `nom.length()` : le programme plante."],
+      "fact": "Son inventeur, Tony Hoare, l'a appelé son « erreur à un milliard de dollars »."
+    },
+    {
+      "answer": "CLASSE",
+      "clue": "`public class Chat { }` : ce fichier décrit un type d'objet.",
+      "alt": ["Le fichier `Chat.java` doit en contenir une publique, du même nom."],
+      "fact": "Tout, en Java, vit dans l'une d'elles, même la méthode `main`."
+    },
+    {
+      "answer": "OBJET",
+      "clue": "Un exemplaire concret, alors que la classe n'est que le plan.",
+      "alt": ["`Chat felix = new Chat();` : `felix` désigne l'un d'eux."],
+      "fact": "Plusieurs créés à partir de la même classe ont chacun leurs propres valeurs d'attributs."
+    },
+    {
+      "answer": "METHODE",
+      "clue": "Ce que sait faire un objet : `chien.aboyer()` en appelle une.",
+      "alt": ["Une action rangée dans une classe, avec un nom, des parenthèses et un corps."],
+      "fact": "Si elle porte le nom de la classe et n'a pas de type de retour, c'est en fait un constructeur."
+    },
+    {
+      "answer": "ATTRIBUT",
+      "clue": "`private String nom;` dans une classe : ce que l'objet garde en mémoire.",
+      "alt": ["L'état d'un objet : son nom, son solde, sa vitesse…"],
+      "fact": "On les déclare presque toujours `private`, pour ne les modifier que par des méthodes."
+    },
+    {
+      "answer": "NEW",
+      "clue": "`Chat felix = ___ Chat();` : le mot qui fabrique l'objet.",
+      "alt": ["Sans lui, la référence reste vide : aucun objet n'est créé."],
+      "fact": "Il réserve la place de l'objet en mémoire, puis lance le constructeur."
+    },
+    {
+      "answer": "RETURN",
+      "clue": "« missing ___ statement » : la méthode promet une valeur mais ne la rend jamais.",
+      "alt": ["`int doubler(int n) { ___ n * 2; }`"],
+      "fact": "Une méthode `void` peut l'utiliser seul pour s'arrêter plus tôt : `return;`."
+    },
+    {
+      "answer": "CONSTRUCTEUR",
+      "clue": "`Chat(String nom) { this.nom = nom; }` : pas de type de retour, nom de la classe.",
+      "alt": ["Appelé par `new` pour mettre l'objet dans un état de départ valide."],
+      "fact": "Sans aucun écrit par toi, Java en fournit un par défaut, sans paramètre."
+    }
+  ]
+}

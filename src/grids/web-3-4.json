@@ -1,0 +1,275 @@
+{
+  "id": "web-3-4",
+  "theme": "web",
+  "level": 3,
+  "grid": 4,
+  "title": "Déboguer une API",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "DIAGNOSTIC",
+    "clue": "Trouver ce qui cloche entre client et serveur, à partir des faits observés.",
+    "fact": "La plupart des bugs d'API se lisent dans les en-têtes avant même le corps.",
+    "cells": [
+      [
+        3,
+        8
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        12,
+        7
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        3,
+        12
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "MITMPROXY",
+      "clue": "Proxy de débogage qui intercepte et modifie le trafic HTTPS.",
+      "alt": [
+        "Outil qui se place entre client et serveur pour lire leurs échanges."
+      ],
+      "fact": "Il faut installer son certificat sur l'appareil pour lire le chiffré."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "POSTMAN",
+      "clue": "Application où l'on rejoue une requête en changeant un en-tête à la fois.",
+      "alt": [
+        "Outil graphique qui garde l'historique de vos requêtes d'essai."
+      ],
+      "fact": "On peut y définir des variables par environnement : dev, recette, prod."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 8,
+      "answer": "DIG",
+      "clue": "`___ api.exemple.fr` : interroger le DNS en ligne de commande.",
+      "alt": [
+        "Commande qui montre la réponse DNS, avec son TTL."
+      ],
+      "fact": "Son nom veut dire Domain Information Groper."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 5,
+      "col": 6,
+      "answer": "CORS",
+      "clue": "Erreur rouge du navigateur alors que la requête a bien atteint le serveur.",
+      "alt": [
+        "Règle du navigateur qui bloque la lecture d'une réponse venue d'un autre site."
+      ],
+      "fact": "curl ne la voit jamais : c'est une règle des navigateurs, pas du serveur."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "VERBOSE",
+      "clue": "Option `-v` : le mode bavard qui affiche tout l'échange.",
+      "alt": [
+        "Mode qui montre les en-têtes envoyés et reçus, ligne par ligne."
+      ],
+      "fact": "Les lignes qui commencent par `>` partent, celles par `<` arrivent."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "CAPTURE",
+      "clue": "Enregistrer le trafic pour l'analyser ensuite.",
+      "alt": [
+        "`tcpdump -w trace.pcap` en fait une, à ouvrir plus tard."
+      ],
+      "fact": "En HTTPS, elle ne montre que du chiffré sans les clés de session."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "HAR",
+      "clue": "Fichier JSON qui enregistre toutes les requêtes d'une page, exporté par le navigateur.",
+      "alt": [
+        "HTTP Archive : trois lettres pour une trace complète de l'onglet Réseau."
+      ],
+      "fact": "Il contient aussi les cookies : on le nettoie avant de le partager."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 11,
+      "col": 6,
+      "answer": "PAQUET",
+      "clue": "Petit morceau de données qui voyage sur le réseau.",
+      "alt": [
+        "Unité de transport qu'un analyseur de trafic liste un par un."
+      ],
+      "fact": "Sur Ethernet, il dépasse rarement 1 500 octets."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 13,
+      "col": 2,
+      "answer": "HTTPIE",
+      "clue": "`http GET api.exemple.fr/livres` : un client en ligne de commande lisible.",
+      "alt": [
+        "Client en ligne de commande avec des couleurs et du JSON mis en forme."
+      ],
+      "fact": "Il devine tout seul le JSON quand on écrit `nom=Léa`."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 15,
+      "col": 2,
+      "answer": "REPRODUIRE",
+      "clue": "Refaire exactement la requête qui pose problème, pour la voir échouer.",
+      "alt": [
+        "Première étape d'un débogage : obtenir l'erreur à volonté."
+      ],
+      "fact": "Chrome peut copier une requête au format curl en un clic."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "STATUT",
+      "clue": "Premier indice : 4xx accuse le client, 5xx le serveur.",
+      "alt": [
+        "Code à trois chiffres qu'on regarde avant tout le reste."
+      ],
+      "fact": "Un 200 avec un message d'erreur dans le corps trompe tous les outils."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 3,
+      "col": 0,
+      "answer": "PREFLIGHT",
+      "clue": "Requête OPTIONS envoyée avant la vraie : si elle échoue, rien ne part.",
+      "alt": [
+        "Contrôle préalable du navigateur avant une requête « non simple »."
+      ],
+      "fact": "`Access-Control-Max-Age` permet au navigateur de garder sa réponse un moment."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "INSPECTEUR",
+      "clue": "Outil du navigateur qui montre le HTML réel de la page et ses styles.",
+      "alt": [
+        "Clic droit, puis « Inspecter » : il s'ouvre sur l'élément visé."
+      ],
+      "fact": "On peut y modifier la page en direct, juste pour soi."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 12,
+      "answer": "CONSOLE",
+      "clue": "Onglet où le navigateur écrit les erreurs de réseau et de script.",
+      "alt": [
+        "On y lit en rouge pourquoi une requête a été bloquée."
+      ],
+      "fact": "Un filtre permet de n'y garder que les erreurs."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "HORODATAGE",
+      "clue": "Date et heure précises de chaque ligne de journal.",
+      "alt": [
+        "Sans lui, impossible de relier l'erreur du client à celle du serveur."
+      ],
+      "fact": "On l'écrit en UTC, format ISO 8601, pour comparer facilement."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 4,
+      "answer": "NETCAT",
+      "clue": "`nc -vz api.exemple.fr 443` : tester si un port est ouvert.",
+      "alt": [
+        "Le couteau suisse du réseau, abrégé `nc`."
+      ],
+      "fact": "Il sait aussi bien écouter qu'envoyer, en TCP comme en UDP."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 2,
+      "answer": "WIRESHARK",
+      "clue": "Outil graphique qui enregistre et décode tout le trafic réseau.",
+      "alt": [
+        "Il affiche le trafic couche par couche, du câble jusqu'à HTTP."
+      ],
+      "fact": "Il s'appelait Ethereal jusqu'en 2006."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 13,
+      "col": 10,
+      "answer": "CURL",
+      "clue": "`___ -i` affiche la réponse avec ses en-têtes.",
+      "alt": [
+        "Outil en ligne de commande qui parle plus de vingt protocoles."
+      ],
+      "fact": "Daniel Stenberg le maintient depuis 1998."
+    }
+  ]
+}

@@ -131,7 +131,7 @@ test("écran de fin : la plus longue série de la partie, avec son palier", asyn
 test("2 mots validés à ×3 : +1 jeton, puis le compte repart", async ({ page }) => {
   const words = ordered(g);
   await open(page, g);
-  const tokens = page.locator(".stat[title='Jetons de debug'] strong");
+  const tokens = page.locator(".stat[title^='Jetons de debug'] strong");
   const count = async () => [...((await tokens.textContent()) ?? "")].filter((c) => c === "◆").length;
   const start = await count();
   for (const w of words.slice(0, 5)) await solveWord(page, g, w); // 5ᵉ mot : ×3, 1er mot au sommet
@@ -148,7 +148,7 @@ test("2 mots validés à ×3 : +1 jeton, puis le compte repart", async ({ page }
 test("une série perdue au sommet remet le compte du jeton à zéro", async ({ page }) => {
   const words = ordered(g);
   await open(page, g);
-  const tokens = page.locator(".stat[title='Jetons de debug'] strong");
+  const tokens = page.locator(".stat[title^='Jetons de debug'] strong");
   const count = async () => [...((await tokens.textContent()) ?? "")].filter((c) => c === "◆").length;
   const start = await count();
   for (const w of words.slice(0, 5)) await solveWord(page, g, w); // 1 mot au sommet
@@ -164,7 +164,7 @@ test("la règle est expliquée dans git help", async ({ page }) => {
   await page.goto("./#/");
   await page.getByRole("button", { name: "git help : règles du jeu" }).click();
   await page.locator('.gh-cmd[data-help="jetons"]').click();
-  await expect(page.locator("#gh-jetons")).toContainText("Tenir ×3 pendant 2 mots : +1 jeton.");
+  await expect(page.locator("#gh-jetons")).toContainText("Tenir ×3 pendant 2 mots : +1 jeton, une fois par grille");
 });
 
 // #138 La flamme grandit avec le palier et s'éteint en fumée

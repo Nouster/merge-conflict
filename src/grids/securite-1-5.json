@@ -1,0 +1,235 @@
+{
+  "id": "securite-1-5",
+  "theme": "securite",
+  "level": 1,
+  "grid": 5,
+  "title": "Données personnelles",
+  "dense": true,
+  "width": 13,
+  "height": 14,
+  "mystery": {
+    "answer": "CONFIDENTIEL",
+    "clue": "Réservé aux seules personnes autorisées : le C de la triade CIA.",
+    "fact": "La triade CIA de la sécurité : confidentialité, intégrité, disponibilité.",
+    "cells": [
+      [
+        0,
+        2
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        12,
+        7
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        11,
+        5
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "CONSENTEMENT",
+      "clue": "Accord libre, éclairé et explicite : la case à cocher ne doit pas être précochée.",
+      "alt": [
+        "Le bandeau de cookies doit le demander avant de déposer les traceurs publicitaires."
+      ],
+      "fact": "Refuser doit être aussi simple qu'accepter."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "FINALITE",
+      "clue": "Le but précis pour lequel une donnée est collectée, annoncé à l'avance.",
+      "alt": [
+        "Une adresse prise pour livrer ne sert pas à démarcher : chaque collecte a la sienne."
+      ],
+      "fact": "Changer de but en cours de route demande souvent un nouvel accord."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "HACHAGE",
+      "clue": "Il pseudonymise un e-mail, mais une liste d'adresses connues le retrouve vite.",
+      "alt": [
+        "Fonction à sens unique qui transforme une donnée en empreinte."
+      ],
+      "fact": "Une empreinte d'e-mail reste une donnée personnelle."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 8,
+      "col": 8,
+      "answer": "RGPD",
+      "clue": "Règlement européen de 2018 qui encadre l'usage des données personnelles.",
+      "alt": [
+        "Le GDPR, en version française."
+      ],
+      "fact": "Les amendes peuvent atteindre 4 % du chiffre d'affaires mondial."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 10,
+      "col": 2,
+      "answer": "OPPOSITION",
+      "clue": "Droit de refuser un traitement, par exemple la prospection commerciale.",
+      "alt": [
+        "Le lien « se désabonner » en bas d'un courriel publicitaire l'exerce."
+      ],
+      "fact": "Pour la prospection, il s'applique sans avoir à se justifier."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "EFFACEMENT",
+      "clue": "Droit à l'oubli : obtenir la suppression de ses données.",
+      "alt": [
+        "Le droit qui oblige un service à supprimer un compte et ses données."
+      ],
+      "fact": "Il a des limites : une facture doit être gardée dix ans pour la comptabilité."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "COFFRE",
+      "clue": "Les données de santé y vont : chiffrées, isolées, accès tracés.",
+      "alt": [
+        "Lieu chiffré où l'on garde ce qui est le plus sensible."
+      ],
+      "fact": "Un accès tracé permet de savoir qui a consulté quoi, et quand."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "CNIL",
+      "clue": "Autorité française qui contrôle le respect de la vie privée et peut sanctionner.",
+      "alt": [
+        "Commission nationale de l'informatique et des libertés, en sigle."
+      ],
+      "fact": "Elle existe depuis 1978, bien avant le règlement européen."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "RECTIFIER",
+      "clue": "Droit de faire corriger une donnée fausse ou périmée.",
+      "alt": [
+        "Faire corriger une adresse erronée dans un fichier client."
+      ],
+      "fact": "Le service doit répondre en un mois au plus."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "SEL",
+      "clue": "Ajouté avant de hacher un e-mail, il empêche de le retrouver avec une simple liste.",
+      "alt": [
+        "Valeur aléatoire mélangée avant de calculer une empreinte."
+      ],
+      "fact": "Pour pseudonymiser, il doit rester secret, comme une clé."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 12,
+      "answer": "TLS",
+      "clue": "Il chiffre les données personnelles pendant leur trajet sur le réseau.",
+      "alt": [
+        "Le protocole qui met le S de HTTPS."
+      ],
+      "fact": "Il protège le transport, pas le stockage : la base doit être protégée à part."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 4,
+      "col": 11,
+      "answer": "PSEUDONYME",
+      "clue": "Remplacer le nom par un code : la donnée reste liée à quelqu'un, mais pas directement.",
+      "alt": [
+        "Une donnée ainsi traitée reste personnelle : on peut remonter à la personne."
+      ],
+      "fact": "Contrairement à l'anonymisation, l'opération est réversible avec la table de correspondance."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 5,
+      "col": 0,
+      "answer": "MINIMISER",
+      "clue": "Ne collecter que le nécessaire : pas de date de naissance pour une newsletter.",
+      "alt": [
+        "Le meilleur moyen de protéger une donnée : ne pas la demander."
+      ],
+      "fact": "Une donnée jamais collectée ne peut pas fuiter."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 9,
+      "col": 5,
+      "answer": "ROLE",
+      "clue": "Seul celui de RH voit les salaires : l'accès suit la fonction.",
+      "alt": [
+        "Admin, éditeur, lecteur : chacun donne des droits différents."
+      ],
+      "fact": "On attribue des droits à un groupe de fonctions, pas à chaque personne."
+    }
+  ]
+}

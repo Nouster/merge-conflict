@@ -1,0 +1,251 @@
+{
+  "id": "sql-2-4",
+  "theme": "sql",
+  "level": 2,
+  "grid": 4,
+  "title": "Garder des données propres",
+  "dense": true,
+  "width": 13,
+  "height": 16,
+  "mystery": {
+    "answer": "CONTRAINTE",
+    "clue": "Règle posée sur une table : la base refuse toute ligne qui la viole.",
+    "fact": "`NOT NULL`, `UNIQUE`, `CHECK`, `PRIMARY KEY`, `FOREIGN KEY` : les plus courantes.",
+    "cells": [
+      [
+        4,
+        3
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        11,
+        10
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "DOUBLON",
+      "clue": "Deux clients avec le même e-mail : `UNIQUE` sur la colonne l'aurait empêché.",
+      "alt": [
+        "Donnée présente deux fois là où elle devrait être seule."
+      ],
+      "fact": "Mieux vaut l'empêcher à l'entrée que le traquer après coup."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "ANOMALIE",
+      "clue": "Erreur de mise à jour due aux doublons : une adresse changée ici, pas là.",
+      "alt": [
+        "Incohérence née d'une donnée en double : on corrige une copie, pas l'autre."
+      ],
+      "fact": "La normalisation sert d'abord à les éviter."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "CREATE",
+      "clue": "`___ UNIQUE INDEX ...` : pose une règle « pas de doublon » sur une colonne.",
+      "alt": [
+        "Mot-clé qui fabrique une table ou un index, avec ses règles."
+      ],
+      "fact": "Les contraintes se déclarent au mieux ici, dès la naissance de la table."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "AUTOINCREMENT",
+      "clue": "`id INTEGER PRIMARY KEY ___` : la base choisit le numéro suivant toute seule.",
+      "alt": [
+        "Mot-clé qui fait générer les identifiants par la base, sans jamais réutiliser un ancien."
+      ],
+      "fact": "En SQLite, `INTEGER PRIMARY KEY` numérote déjà : ce mot-clé interdit en plus le réemploi."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "DEFAULT",
+      "clue": "`date_creation TEXT ___ CURRENT_TIMESTAMP` : remplie seule à chaque `INSERT`.",
+      "alt": [
+        "Valeur posée par la base quand l'insertion ne précise pas la colonne."
+      ],
+      "fact": "Un `NULL` écrit exprès ne la déclenche pas : elle ne vaut que si la colonne est omise."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "RETURNING",
+      "clue": "`INSERT ... ___ id` : renvoie l'identifiant de la ligne qu'on vient de créer.",
+      "alt": [
+        "Clause qui fait renvoyer les lignes modifiées par `INSERT`, `UPDATE` ou `DELETE`."
+      ],
+      "fact": "SQLite l'accepte depuis la version 3.35, PostgreSQL depuis longtemps."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 15,
+      "col": 2,
+      "answer": "COMPOSEE",
+      "clue": "Clé ___ : `PRIMARY KEY (eleve_id, cours_id)`, faite de plusieurs colonnes.",
+      "alt": [
+        "Se dit d'une clé formée de deux colonnes ou plus, unique seulement en combinaison."
+      ],
+      "fact": "L'ordre de ses colonnes compte pour l'index : la première sert seule, pas la seconde."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "BOOLEEN",
+      "clue": "`actif INTEGER CHECK (actif IN (0, 1))` : une colonne vrai ou faux bien protégée.",
+      "alt": [
+        "Valeur vrai ou faux ; sans contrainte, rien n'empêche d'y mettre 2."
+      ],
+      "fact": "SQLite le range en entier : sans `CHECK`, `'oui'` ou 7 passent aussi."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "CHECK",
+      "clue": "`prix REAL ___ (prix >= 0)` : refuse toute ligne au prix négatif.",
+      "alt": [
+        "Contrainte qui vérifie une condition à chaque insertion ou modification."
+      ],
+      "fact": "Une condition qui vaut `NULL` passe : `___ (prix >= 0)` laisse entrer un prix vide."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "SUBSTITUT",
+      "clue": "Clé de ___ : un numéro `id` sans signification, créé par la base.",
+      "alt": [
+        "Identifiant artificiel, souvent un entier qui s'incrémente, sans lien avec les données."
+      ],
+      "fact": "Il ne change jamais, même quand le client change d'e-mail ou de nom."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "ALTER",
+      "clue": "`___ TABLE ... ADD COLUMN` : ajouter une colonne à une table qui a déjà des lignes.",
+      "alt": [
+        "Mot-clé qui modifie la structure d'une table existante."
+      ],
+      "fact": "SQLite ne sait pas tout faire avec : pour certaines contraintes, il faut recréer la table."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "NATURELLE",
+      "clue": "Clé ___ : une donnée du monde réel qui identifie déjà, comme un numéro ISBN.",
+      "alt": [
+        "Se dit d'une clé tirée des données elles-mêmes, pas inventée par la base."
+      ],
+      "fact": "Elle peut changer (un e-mail, une plaque) : on lui préfère souvent un simple numéro."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 8,
+      "col": 3,
+      "answer": "VALUES",
+      "clue": "`INSERT INTO t (a, b) ___ (1, 2)` : la ligne que les contraintes vont vérifier.",
+      "alt": [
+        "Mot-clé qui suit la liste des colonnes dans un `INSERT`."
+      ],
+      "fact": "Si une seule ligne viole une contrainte, toute l'instruction est refusée."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 8,
+      "col": 10,
+      "answer": "UPSERT",
+      "clue": "`INSERT ... ON CONFLICT DO UPDATE` : ajoute la ligne, ou la modifie si elle existe.",
+      "alt": [
+        "Mot-valise de « update » et « insert » : insérer ou mettre à jour en une instruction."
+      ],
+      "fact": "Il évite le duo « je cherche, puis j'insère », qui laisse un trou entre les deux."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 10,
+      "col": 8,
+      "answer": "IGNORE",
+      "clue": "`INSERT OR ___ INTO ...` : saute la ligne en silence si elle viole une contrainte.",
+      "alt": [
+        "Mot de SQLite qui fait passer une insertion en conflit sans erreur ni effet."
+      ],
+      "fact": "Pratique pour un import, dangereux ailleurs : on ne sait plus ce qui a été rejeté."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 11,
+      "col": 0,
+      "answer": "ROWID",
+      "clue": "Numéro caché que SQLite donne à chaque ligne : `SELECT ___, * FROM client`.",
+      "alt": [
+        "Identifiant interne de SQLite, présent même quand on ne déclare aucune clé."
+      ],
+      "fact": "Une colonne `INTEGER PRIMARY KEY` en devient simplement un autre nom."
+    }
+  ]
+}

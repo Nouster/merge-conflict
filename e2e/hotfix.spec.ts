@@ -4,7 +4,7 @@ import { endOfDay } from "../src/hotfixcore";
 
 // #173 Mode Hotfix : incidents de prod, grille de 6 mots chronométrée (ordinateur)
 
-test("pas de hotfix avant le grade Junior", async ({ page }) => {
+test("pas de hotfix avant le grade Alternant·e", async ({ page }) => {
   await seedHotfix(page, { few: true, at: T1 + 60_000 });
   await page.goto("./#/");
   await expect(page.locator(".gitgraph")).toBeVisible();
@@ -195,11 +195,11 @@ test("incident manqué à minuit : branche grise « incident manqué », ni vict
   expect(endOfDay(DAY)).toBe(MIDNIGHT);
 });
 
-test("jetons de debug du hotfix : 1 au grade Junior", async ({ page }) => {
+test("jetons de debug du hotfix : 1 au grade Alternant·e", async ({ page }) => {
   await seedHotfix(page);
   await page.goto("./#/");
   await startHotfix(page);
-  await expect(page.locator(".stats .stat[title='Jetons de debug'] strong")).toHaveText("◆");
+  await expect(page.locator(".stats .stat[title^='Jetons de debug'] strong")).toHaveText("◆");
 });
 
 test("animations réduites : le flash et le −5 s disparaissent après 1,5 s", async ({ page }) => {

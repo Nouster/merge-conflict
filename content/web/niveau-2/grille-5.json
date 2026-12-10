@@ -1,0 +1,110 @@
+{
+  "theme": "web",
+  "level": 2,
+  "title": "Documenter son API",
+  "seed": 5,
+  "dense": true,
+  "mystery": {
+    "answer": "DOCUMENTATION",
+    "clue": "Ce qui permet d'utiliser une API sans lire son code : adresses, exemples, erreurs.",
+    "fact": "Stripe est souvent cité en modèle : chaque page montre un exemple prêt à copier."
+  },
+  "words": [
+    {
+      "answer": "SWAGGER",
+      "clue": "Nom d'origine de la spécification de description d'API, et de son interface web.",
+      "alt": ["`/___-ui.html` : la page qui liste les adresses d'une API Spring et permet de les essayer."],
+      "fact": "La spécification a été donnée à la Linux Foundation en 2015 et renommée OpenAPI."
+    },
+    {
+      "answer": "POSTMAN",
+      "clue": "Application pour composer des requêtes, les ranger en collections et les partager.",
+      "alt": ["Le facteur, en anglais : l'outil qui envoie vos requêtes d'essai."],
+      "fact": "Ses collections peuvent tourner en CI avec l'outil en ligne de commande Newman."
+    },
+    {
+      "answer": "EXEMPLE",
+      "clue": "Une requête et sa réponse réelles, prêtes à copier : la partie la plus lue d'une doc.",
+      "alt": ["Ce que cherchent d'abord les développeurs dans une doc, avant le texte."],
+      "fact": "OpenAPI permet d'en attacher plusieurs à chaque réponse."
+    },
+    {
+      "answer": "DEPRECIE",
+      "clue": "`deprecated: true` : encore là, mais à ne plus utiliser.",
+      "alt": ["Se dit d'une adresse qu'on garde un temps avant de la retirer."],
+      "fact": "On l'annonce avec une date de retrait pour laisser le temps de migrer."
+    },
+    {
+      "answer": "COMPATIBLE",
+      "clue": "Ajouter un champ facultatif l'est ; en renommer un ne l'est pas.",
+      "alt": ["Se dit d'un changement qui ne casse aucun client existant."],
+      "fact": "Les clients doivent ignorer les champs qu'ils ne connaissent pas pour que ça marche."
+    },
+    {
+      "answer": "CODEGEN",
+      "clue": "Générer un client Java ou TypeScript à partir du fichier de description.",
+      "alt": ["Abréviation de « génération de code », à partir d'une description d'API."],
+      "fact": "Le code généré ne se modifie pas à la main : on le régénère."
+    },
+    {
+      "answer": "SANDBOX",
+      "clue": "Environnement d'essai d'une API : de faux paiements, de fausses données.",
+      "alt": ["Bac à sable, en anglais : on y teste sans risque."],
+      "fact": "Les API de paiement fournissent des numéros de carte de test pour y jouer."
+    },
+    {
+      "answer": "PORTAIL",
+      "clue": "Site qui réunit la doc, les clés et les exemples d'une API publique.",
+      "alt": ["La vitrine d'une API pour les développeurs qui l'utilisent."],
+      "fact": "On y crée souvent sa clé d'accès en quelques clics."
+    },
+    {
+      "answer": "SUNSET",
+      "clue": "En-tête qui annonce la date à laquelle une adresse disparaîtra.",
+      "alt": ["« Coucher de soleil » : le nom de l'en-tête de fin de vie d'une adresse."],
+      "fact": "Il est décrit dans la RFC 8594, publiée en 2019."
+    },
+    {
+      "answer": "CASSANT",
+      "clue": "Se dit d'un changement qui oblige les clients à modifier leur code.",
+      "alt": ["Breaking change, en français : renommer un champ en est un."],
+      "fact": "On le réserve à une nouvelle version majeure de l'API."
+    },
+    {
+      "answer": "OPENAPI",
+      "clue": "Fichier YAML ou JSON qui décrit chaque adresse, paramètre et réponse.",
+      "alt": ["La spécification standard pour décrire une API REST."],
+      "fact": "On peut l'écrire avant le code : c'est l'approche « contract first »."
+    },
+    {
+      "answer": "VERSIONING",
+      "clue": "`/v1/` puis `/v2/` : faire évoluer l'API sans casser les anciens clients.",
+      "alt": ["Garder plusieurs versions d'une API en service en même temps."],
+      "fact": "Certaines API le font par en-tête ou par date plutôt que dans l'adresse."
+    },
+    {
+      "answer": "ENDPOINT",
+      "clue": "Chaque entrée de la doc en décrit un : méthode, chemin, réponses.",
+      "alt": ["`GET /livres/{id}` : un ___ documenté."],
+      "fact": "Un bon titre dit ce qu'il fait, pas seulement son chemin."
+    },
+    {
+      "answer": "RESSOURCE",
+      "clue": "La doc la décrit avec son schéma : ses champs et leurs types.",
+      "alt": ["Livre, commande, client : ce que nomme une adresse d'API."],
+      "fact": "Elle n'a pas à ressembler à une table de la base de données."
+    },
+    {
+      "answer": "SLUG",
+      "clue": "La doc précise s'il peut changer quand le titre change.",
+      "alt": ["Morceau d'adresse lisible, tiré d'un titre."],
+      "fact": "S'il change, on garde l'ancien en redirection pour ne pas casser les liens."
+    },
+    {
+      "answer": "UUID",
+      "clue": "La doc montre son format : 36 caractères avec des tirets.",
+      "alt": ["Identifiant aléatoire de 128 bits."],
+      "fact": "On le valide côté serveur avant de chercher en base."
+    }
+  ]
+}

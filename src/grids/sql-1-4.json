@@ -1,0 +1,207 @@
+{
+  "id": "sql-1-4",
+  "theme": "sql",
+  "level": 1,
+  "grid": 4,
+  "title": "Compter et trier",
+  "dense": true,
+  "width": 7,
+  "height": 16,
+  "mystery": {
+    "answer": "COUNT",
+    "clue": "Fonction qui renvoie le nombre de lignes d'un résultat.",
+    "fact": "`COUNT(*)` compte toutes les lignes, même celles qui contiennent des `NULL`.",
+    "cells": [
+      [
+        6,
+        6
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        9,
+        5
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "ASC",
+      "clue": "`ORDER BY nom ___` : du plus petit au plus grand, de A à Z.",
+      "alt": [
+        "Sens de tri croissant : c'est celui qu'on obtient quand on n'en précise aucun."
+      ],
+      "fact": "Comme c'est le sens par défaut, on l'écrit surtout pour être explicite."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "LIMIT",
+      "clue": "`ORDER BY score DESC ___ 10` : le top 10 des scores.",
+      "alt": [
+        "Mot-clé qui fixe le nombre maximum de lignes renvoyées."
+      ],
+      "fact": "Il s'applique en dernier, après le tri : sinon le top 10 serait au hasard."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "MIN",
+      "clue": "`SELECT ___(prix) FROM produit` : le prix le plus bas.",
+      "alt": [
+        "Fonction qui renvoie la plus petite valeur d'une colonne."
+      ],
+      "fact": "Sur du texte, elle renvoie le premier mot dans l'ordre alphabétique."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "SELECT",
+      "clue": "`___ AVG(prix) FROM produit` : une requête qui renvoie une seule valeur.",
+      "alt": [
+        "Le mot-clé de lecture : on y place colonnes, calculs et fonctions à afficher."
+      ],
+      "fact": "On peut y calculer : `prix * 1.2` y donne une colonne qui n'existe pas dans la table."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "OFFSET",
+      "clue": "`LIMIT 10 ___ 20` : saute les 20 premières lignes puis en garde 10.",
+      "alt": [
+        "Mot-clé qui ignore un nombre de lignes au début du résultat, pour afficher une page."
+      ],
+      "fact": "Sur une grande table, sauter beaucoup de lignes reste lent : la base les lit quand même."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 11,
+      "col": 3,
+      "answer": "MAX",
+      "clue": "`SELECT ___(date_commande) FROM commande` : la commande la plus récente.",
+      "alt": [
+        "Fonction qui renvoie la plus grande valeur d'une colonne."
+      ],
+      "fact": "Elle marche aussi sur des dates et du texte, pas seulement sur des nombres."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 13,
+      "col": 2,
+      "answer": "LIGNE",
+      "clue": "Une fonction comme `SUM` en résume des centaines en un seul résultat.",
+      "alt": [
+        "Un enregistrement : sans regroupement, `AVG` les rassemble toutes en une seule."
+      ],
+      "fact": "`LIMIT 1` n'en renvoie qu'une, même quand plusieurs sont à égalité."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "DISTINCT",
+      "clue": "`COUNT(___ ville)` : compte les villes différentes, sans doublon.",
+      "alt": [
+        "Mot-clé qui ne garde qu'un exemplaire de chaque valeur."
+      ],
+      "fact": "Dans un comptage, il change tout : 100 clients, mais peut-être 12 villes."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "COLONNE",
+      "clue": "`ORDER BY` en prend une ou plusieurs pour décider de l'ordre des lignes.",
+      "alt": [
+        "Ce que l'on donne à `SUM` ou `AVG` entre parenthèses : `AVG(prix)`."
+      ],
+      "fact": "On peut trier sur elle même si on ne l'affiche pas."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 5,
+      "col": 4,
+      "answer": "WHERE",
+      "clue": "`SELECT AVG(prix) FROM produit ___ stock > 0` : moyenne des produits en stock.",
+      "alt": [
+        "Clause qui écarte des lignes avant le calcul d'un total ou d'une moyenne."
+      ],
+      "fact": "Le filtre passe avant le calcul : la moyenne ne voit que les lignes gardées."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 8,
+      "col": 0,
+      "answer": "ROUND",
+      "clue": "`___(prix * 1.2, 2)` : arrondit le prix TTC à deux décimales.",
+      "alt": [
+        "Fonction qui arrondit un nombre au nombre de décimales demandé."
+      ],
+      "fact": "Sans second argument, elle arrondit à l'entier le plus proche."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 9,
+      "col": 3,
+      "answer": "SUM",
+      "clue": "`SELECT ___(montant) FROM vente` : additionne tous les montants.",
+      "alt": [
+        "Fonction qui donne le total d'une colonne de nombres."
+      ],
+      "fact": "Elle ignore les cases vides ; sur zéro ligne, elle renvoie `NULL` et pas 0."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 11,
+      "col": 4,
+      "answer": "AVG",
+      "clue": "`SELECT ___(note) FROM eleve` : la moyenne des notes.",
+      "alt": [
+        "Fonction qui renvoie la moyenne d'une colonne de nombres."
+      ],
+      "fact": "Son nom vient de l'anglais « average » ; les cases vides ne comptent pas dans le calcul."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 12,
+      "col": 6,
+      "answer": "DESC",
+      "clue": "`ORDER BY prix ___` : les plus chers en premier.",
+      "alt": [
+        "Mot-clé qui trie du plus grand au plus petit."
+      ],
+      "fact": "Il ne vaut que pour la colonne qu'il suit : `ORDER BY a ___, b` trie `b` en croissant."
+    }
+  ]
+}

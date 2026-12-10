@@ -1,0 +1,215 @@
+{
+  "id": "devops-1-4",
+  "theme": "devops",
+  "level": 1,
+  "grid": 4,
+  "title": "Mettre en ligne",
+  "dense": true,
+  "width": 12,
+  "height": 15,
+  "mystery": {
+    "answer": "PREPROD",
+    "clue": "Copie fidèle de l'environnement réel, dernier arrêt avant la mise en ligne.",
+    "fact": "Plus il ressemble à la prod (données, réseau, versions), moins on a de surprises.",
+    "cells": [
+      [
+        0,
+        1
+      ],
+      [
+        12,
+        6
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        0,
+        9
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 5,
+      "answer": "CRENEAU",
+      "clue": "Plage horaire réservée à une mise à jour, souvent la nuit ou le week-end.",
+      "alt": [
+        "Fenêtre de maintenance : le ___ prévu pour intervenir sans gêner."
+      ],
+      "fact": "On le choisit quand le trafic est le plus faible, ce que les métriques montrent."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "JOB",
+      "clue": "Dans une chaîne de mise en ligne, `deploy:` en est un, lancé après `test:`.",
+      "alt": [
+        "Bloc de la chaîne qui tourne sur sa propre machine, avec ses étapes."
+      ],
+      "fact": "On peut le protéger : il attend alors qu'une personne autorisée l'approuve."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 5,
+      "answer": "COUPURE",
+      "clue": "Interruption de service pendant une mise à jour : on cherche à l'éviter.",
+      "alt": [
+        "« Service indisponible de 22 h à 23 h » : on prévient les utilisateurs."
+      ],
+      "fact": "Les déploiements modernes visent zéro interruption, en remplaçant les serveurs un par un."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "PIPELINE",
+      "clue": "Chaîne automatique qui emmène une version jusqu'aux utilisateurs.",
+      "alt": [
+        "Si elle est rouge, rien ne part en ligne."
+      ],
+      "fact": "Ses dernières étapes peuvent attendre une validation humaine avant d'aller plus loin."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 9,
+      "col": 7,
+      "answer": "FUMEE",
+      "clue": "Test de ___ : vérifier en deux minutes que l'appli démarre et répond.",
+      "alt": [
+        "On allume et on regarde si ça fume : premier test rapide après une mise en ligne."
+      ],
+      "fact": "Le nom viendrait de l'électronique : on branche la carte et on regarde si elle fume."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 12,
+      "col": 2,
+      "answer": "VENDREDI",
+      "clue": "Jour où l'on évite de mettre en ligne, pour ne pas réparer pendant le week-end.",
+      "alt": [
+        "« Pas de mise en prod le ___ » : règle répandue dans beaucoup d'équipes."
+      ],
+      "fact": "Une équipe qui livre souvent et sans peur finit par pouvoir livrer ce jour-là aussi."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 14,
+      "col": 1,
+      "answer": "ANNONCE",
+      "clue": "Message aux utilisateurs avant une intervention : date, durée, impact.",
+      "alt": [
+        "« Maintenance samedi de 2 h à 4 h » : l'___ affichée en bandeau sur le site."
+      ],
+      "fact": "Une page de statut publique centralise ces messages et rassure les clients."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "PRODUCTION",
+      "clue": "L'environnement final : une erreur ici touche de vrais clients.",
+      "alt": [
+        "Là où la version testée arrive en dernier, pour tout le monde."
+      ],
+      "fact": "On y limite les accès : peu de personnes peuvent s'y connecter directement."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "DEV",
+      "clue": "Environnement du développeur : on y casse tout sans gêner personne.",
+      "alt": [
+        "Abrégé de développement : l'environnement où l'on code et essaie."
+      ],
+      "fact": "On le remet souvent à zéro : rien de ce qu'il contient n'est précieux."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "CHECKLIST",
+      "clue": "Liste des points à vérifier, cochés un par un, avant de mettre en ligne.",
+      "alt": [
+        "Les pilotes en suivent une avant chaque décollage ; les équipes aussi avant une livraison."
+      ],
+      "fact": "Le chirurgien Atul Gawande a montré qu'une simple liste à cocher réduit les erreurs à l'hôpital."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 11,
+      "answer": "DEPLOIEMENT",
+      "clue": "Copier la nouvelle version sur les serveurs et la démarrer.",
+      "alt": [
+        "Il peut être manuel, avec un script, ou automatique au bout de la chaîne."
+      ],
+      "fact": "Les équipes les plus rapides en font plusieurs par jour, chacun petit."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 6,
+      "col": 3,
+      "answer": "RECETTE",
+      "clue": "Environnement où le métier valide les fonctionnalités avant leur sortie.",
+      "alt": [
+        "Le client teste ici la nouvelle version et donne son accord."
+      ],
+      "fact": "En anglais, on parle souvent d'UAT : User Acceptance Testing."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "PROMOTION",
+      "clue": "Faire passer la même version d'un environnement au suivant, sans la reconstruire.",
+      "alt": [
+        "Le paquet testé monte d'un étage : on ne refait pas le build, on le déplace."
+      ],
+      "fact": "C'est ce qui garantit que la prod tourne exactement ce qui a été testé."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 9,
+      "col": 7,
+      "answer": "FREEZE",
+      "clue": "Code ___ : plus aucune mise en ligne autorisée, par exemple avant les fêtes.",
+      "alt": [
+        "Période de gel : on ne livre plus rien, sauf correction urgente."
+      ],
+      "fact": "Les sites marchands en font souvent un avant le Black Friday."
+    }
+  ]
+}

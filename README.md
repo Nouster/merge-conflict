@@ -26,7 +26,7 @@ Le joueur tape librement : rien n'est vérifié à la frappe. Une erreur n'est c
 **Points**
 - Mot trouvé : 50 + 10 par lettre, multiplié par le combo (jusqu'à ×3 en enchaînant les mots sans erreur).
 - Merge final : jamais révélé, le joueur le reconstitue avec les cases dorées. 300 + jusqu'à 700 de bonus selon la part de la grille encore vide. Mauvaise proposition : −100. La grille n'est terminée qu'une fois le merge final trouvé.
-- Jetons de debug ◆ : révéler une lettre (1), vérifier un mot sans compter d'erreur (1), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points.
+- Jetons de debug ◆ : révéler une lettre (1), vérifier un mot sans compter d'erreur (1), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points. On part avec 3, 2 ou 1 jeton selon le niveau ; tenir ×3 pendant 2 mots en rapporte un par grille (ensuite +100 points) ; 5 jetons au maximum, le surplus devient des points.
 - Erreurs (mot validé faux) : niveau 1, combo remis à zéro ; niveau 2, −20 ; niveau 3, −30 par mot en conflit au merge.
 - Checks (comme une CI) : ✓ grille finie · ✓ 2 erreurs au plus · ✓ merge final trouvé avant la fin de la grille.
 
@@ -57,6 +57,8 @@ Sur iPhone, le mode silencieux est respecté.
 2. Lance `npm run grids` : le script place les mots, choisit les cases du mot mystère et écrit `src/grids/<thème>-<N>.json`. Si les mots ne s'emboîtent pas, change le `seed` ou ajoute un mot.
 3. Si c'est un nouveau thème, passe-le à `available: true` dans `src/config.ts`.
 4. Commite le contenu **et** la grille générée.
+
+Plusieurs grilles par niveau : la grille 1 reste `niveau-<N>.json` ; les suivantes sont `content/<thème>/niveau-<N>/grille-<K>.json` (K ≥ 2) et génèrent `src/grids/<thème>-<N>-<K>.json`. Un mot peut revenir dans plusieurs grilles d'une branche, 3 fois au plus.
 
 Dans une définition, le texte entre `accents graves` s'affiche comme du code.
 

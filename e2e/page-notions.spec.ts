@@ -14,7 +14,7 @@ const motsOf = (theme: string, level: number) =>
     .filter((f) => f.endsWith(".md"))
     .map((f) => readFileSync(join(process.cwd(), "content", "fiches", theme, f), "utf8"))
     .filter((s) => new RegExp(`^niveau: ${level}$`, "m").test(s))
-    .map((s) => s.match(/^mot: (.*)$/m)![1].trim());
+    .map((s) => s.match(/^mot: (.*)$/m)![1].trim().replace(/^"(.*)"$/, "$1")); // #260 « "NULL" » : YAML lit NULL non guillemeté comme vide
 
 const seedNotions = (page: Page, unlocked: Record<string, string[]>, extra: Record<string, string> = {}) =>
   page.addInitScript(
@@ -119,7 +119,7 @@ test("#169 choix de la branche : liste avec compteurs, branche retenue", async (
   await expect(page.locator(".nb-branch")).toBeFocused();
 });
 
-test("#169 onglets : un niveau à la fois (19 notions au plus), clavier, niveau complet", async ({ page }) => {
+test("#169 onglets : un niveau à la fois, clavier, niveau complet", async ({ page }) => {
   const l1 = motsOf("poo", 1), l2 = motsOf("poo", 2);
   await seedNotions(page, { poo: [...l1, l2[0]] }, { "merge-conflict:notions-full:v1": "[]" });
   await page.goto("./#/notions");
@@ -127,7 +127,8 @@ test("#169 onglets : un niveau à la fois (19 notions au plus), clavier, niveau 
   await expect(tabs).toHaveCount(3);
   // le dernier niveau commencé est affiché
   await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-  expect(await page.locator(".nb-list > li").count()).toBeLessThanOrEqual(19);
+  // #178 un niveau à la fois : seules les notions du niveau affiché (la POO en a plus de 19 depuis ses grilles 2 à 5)
+  await expect(page.locator(".nb-list > li")).toHaveCount(l2.length);
   await expect(tabs.nth(0)).toHaveClass(/full/);
   await expect(tabs.nth(0)).toContainText(`✓ ${l1.length}/${l1.length}`);
   await tabs.nth(1).focus();
@@ -137,9 +138,10 @@ test("#169 onglets : un niveau à la fois (19 notions au plus), clavier, niveau 
   // niveau complété depuis la dernière visite : son onglet brille une fois
   await expect(tabs.nth(0)).toHaveClass(/shine/);
   await expect(page.locator("button.notion")).toHaveCount(l1.length);
-  for (const i of [1, 2]) {
+  const l3 = motsOf("poo", 3);
+  for (const [i, n] of [[1, l2.length], [2, l3.length]]) {
     await tabs.nth(i).click();
-    expect(await page.locator(".nb-list > li").count()).toBeLessThanOrEqual(19);
+    await expect(page.locator(".nb-list > li")).toHaveCount(n);
   }
   await page.reload();
   await page.getByRole("tab", { name: /Niveau 1/ }).click();

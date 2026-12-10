@@ -1,0 +1,122 @@
+{
+  "theme": "sql",
+  "level": 3,
+  "title": "Aller plus vite",
+  "seed": 18,
+  "dense": true,
+  "mystery": {
+    "answer": "EXPLAIN",
+    "clue": "Mot-clé qui montre le plan d'exécution d'une requête, sans la lancer.",
+    "fact": "En SQLite, `___ QUERY PLAN` dit si la base lit toute la table ou passe par un index."
+  },
+  "words": [
+    {
+      "answer": "SCAN",
+      "clue": "Lecture de toute la table, ligne après ligne, faute d'index utilisable.",
+      "alt": ["Parcours complet d'une table, signalé en tête de ligne dans un plan SQLite."],
+      "fact": "Sur une petite table, il est souvent plus rapide qu'un index : le planificateur le sait."
+    },
+    {
+      "answer": "BTREE",
+      "clue": "Arbre équilibré qui range les clés triées : la structure de la plupart des index.",
+      "alt": ["Structure d'index qui trouve une valeur en quelques sauts, même parmi des millions."],
+      "fact": "Comme elle est triée, elle sert aussi pour `ORDER BY`, `<` et `BETWEEN`."
+    },
+    {
+      "answer": "COUVRANT",
+      "clue": "Index ___ : il contient toutes les colonnes demandées, la table n'est même pas lue.",
+      "alt": ["Se dit d'un index qui suffit à répondre seul à la requête."],
+      "fact": "Dans un plan SQLite, on le reconnaît à « USING COVERING INDEX »."
+    },
+    {
+      "answer": "SELECTIVITE",
+      "clue": "Part des lignes qu'une condition garde : plus elle est faible, plus l'index aide.",
+      "alt": ["Mesure qui dit si un index vaut le coup : `WHERE sexe = 'F'` en a peu."],
+      "fact": "Un index sur une colonne à deux valeurs aide rarement : il en garde une moitié."
+    },
+    {
+      "answer": "ANALYZE",
+      "clue": "Commande qui collecte des statistiques sur les tables pour aider le planificateur.",
+      "alt": ["Sans elle, la base devine la taille des tables et choisit parfois un mauvais plan."],
+      "fact": "À relancer après un gros import : les chiffres d'avant ne valent plus rien."
+    },
+    {
+      "answer": "VACUUM",
+      "clue": "Commande SQLite qui reconstruit le fichier de la base et récupère la place libérée.",
+      "alt": ["Après beaucoup de `DELETE`, elle compacte la base pour qu'elle reprenne moins de place."],
+      "fact": "PostgreSQL l'a aussi : il y recycle les anciennes versions des lignes."
+    },
+    {
+      "answer": "SHARDING",
+      "clue": "Découper une très grosse base en morceaux répartis sur plusieurs serveurs.",
+      "alt": ["Partitionnement horizontal entre machines : les clients A à M ici, N à Z là."],
+      "fact": "Une requête qui touche tous les morceaux devient lente : la clé de découpe compte."
+    },
+    {
+      "answer": "REPLICA",
+      "clue": "Copie en lecture seule d'une base, tenue à jour, qui absorbe les `SELECT`.",
+      "alt": ["Serveur secondaire qui reçoit les changements du principal pour répartir les lectures."],
+      "fact": "Elle peut avoir un léger retard : ce qu'on vient d'écrire n'y est pas toujours."
+    },
+    {
+      "answer": "NPLUSUN",
+      "clue": "Problème N+1 : une requête pour la liste, puis une par élément.",
+      "alt": ["Le piège de l'ORM qui charge 100 clients puis lance 100 requêtes pour leurs commandes."],
+      "fact": "Une jointure ou un `IN (...)` le remplace par une ou deux requêtes."
+    },
+    {
+      "answer": "KEYSET",
+      "clue": "Pagination par clé : `WHERE id > 120 ORDER BY id LIMIT 20`, sans `OFFSET`.",
+      "alt": ["Pagination qui part de la dernière clé vue au lieu de sauter des lignes."],
+      "fact": "Elle reste rapide à la page 1 000, et ne saute pas de ligne si on en insère une."
+    },
+    {
+      "answer": "LOT",
+      "clue": "Insertion par ___ : 1 000 lignes dans une seule transaction plutôt qu'une à une.",
+      "alt": ["Paquet d'opérations envoyé d'un coup pour éviter un aller-retour par ligne."],
+      "fact": "En JDBC, `addBatch()` puis `executeBatch()` les envoient en une fois."
+    },
+    {
+      "answer": "INDEX",
+      "clue": "`CREATE ___ idx_client_email ON client(email)` : la recherche par e-mail devient rapide.",
+      "alt": ["Structure qui évite de lire toute la table, au prix d'écritures un peu plus lentes."],
+      "fact": "Chaque index ralentit les `INSERT` : on n'en pose que là où on cherche."
+    },
+    {
+      "answer": "COMPOSEE",
+      "clue": "Un index sur `(ville, nom)` : il sert pour `ville` seule, pas pour `nom` seul.",
+      "alt": ["Se dit d'un index ou d'une clé faits de plusieurs colonnes, dans un ordre précis."],
+      "fact": "On met en premier la colonne testée par égalité, ensuite celle triée ou comparée."
+    },
+    {
+      "answer": "ROWID",
+      "clue": "En SQLite, la recherche par ce numéro interne est la plus rapide qui soit.",
+      "alt": ["Numéro caché de chaque ligne SQLite ; une clé `INTEGER PRIMARY KEY` en est l'alias."],
+      "fact": "Une table `WITHOUT ___` range plutôt ses lignes selon la clé primaire."
+    },
+    {
+      "answer": "OFFSET",
+      "clue": "`LIMIT 20 ___ 20000` : la base lit 20 020 lignes pour en montrer 20.",
+      "alt": ["Mot-clé de pagination qui saute des lignes, de plus en plus lent au fil des pages."],
+      "fact": "La pagination par clé le remplace quand les pages deviennent nombreuses."
+    },
+    {
+      "answer": "UNIQUE",
+      "clue": "Un index ___ accélère la recherche et interdit les doublons en même temps.",
+      "alt": ["Contrainte qui crée en coulisses un index sur la colonne."],
+      "fact": "Chercher un client par e-mail profite de cet index sans en créer un autre."
+    },
+    {
+      "answer": "JOINTURE",
+      "clue": "Sans index sur la colonne commune, elle relit toute une table pour chaque ligne.",
+      "alt": ["Opération entre deux tables qu'un index sur la clé étrangère rend rapide."],
+      "fact": "Le planificateur choisit l'ordre des tables : `EXPLAIN` montre lequel."
+    },
+    {
+      "answer": "TRI",
+      "clue": "`ORDER BY` sans index adapté : la base fabrique un arbre temporaire pour le faire.",
+      "alt": ["Opération que `ORDER BY` demande, gratuite si un index donne déjà le bon ordre."],
+      "fact": "Avec `LIMIT 10`, un index dans le bon ordre évite de tout lire pour 10 lignes."
+    }
+  ]
+}

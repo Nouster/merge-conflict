@@ -1,0 +1,235 @@
+{
+  "id": "git-2-4",
+  "theme": "git",
+  "level": 2,
+  "grid": 4,
+  "title": "Maîtriser les dépôts distants",
+  "dense": true,
+  "width": 11,
+  "height": 14,
+  "mystery": {
+    "answer": "REMOTE",
+    "clue": "Dépôt hébergé ailleurs, avec un nom court pour l'atteindre : `origin`, `upstream`.",
+    "fact": "On peut en avoir plusieurs, par exemple pour suivre un fork et son projet d'origine.",
+    "cells": [
+      [
+        6,
+        10
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        12,
+        8
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 3,
+      "answer": "HTTPS",
+      "clue": "`git remote set-url origin ___://...` : repasse un dépôt sur cette adresse.",
+      "alt": [
+        "Utile derrière un pare-feu qui bloque le port 22 du protocole concurrent."
+      ],
+      "fact": "Un gestionnaire d'identifiants mémorise le jeton pour ne pas le retaper."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 1,
+      "col": 7,
+      "answer": "HOTE",
+      "clue": "Service qui propose le dépôt, les PR, les tickets et la CI : GitHub ou GitLab.",
+      "alt": [
+        "Passer de l'un à l'autre : `git remote set-url`, puis `git push --mirror`."
+      ],
+      "fact": "Ses règles de protection de branche s'ajoutent à celles de Git."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "SPARSE",
+      "clue": "Un `checkout` de ce type ne remplit que certains dossiers : utile pour un énorme dépôt.",
+      "alt": [
+        "`git ___-checkout set src/api` : on ne voit que ce sous-dossier sur le disque."
+      ],
+      "fact": "L'historique complet est là, seul l'arbre de travail est réduit."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "REFS",
+      "clue": "Pointeurs de Git : branches, tags et dépôts distants, rangés dans `.git/___/`.",
+      "alt": [
+        "Chaque branche est un fichier contenant le hash d'un commit."
+      ],
+      "fact": "`git show-ref` les liste toutes d'un coup."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "MIRROR",
+      "clue": "`git clone --___` ou `push --___` : copie exacte du dépôt, branches et tags compris.",
+      "alt": [
+        "Sert à sauvegarder un dépôt ou à migrer d'un hébergeur à un autre."
+      ],
+      "fact": "Écrase tout ce qui existe côté destination, y compris les branches supprimées."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "BARE",
+      "clue": "Dépôt sans dossier de travail, uniquement le contenu de `.git` : celui d'un serveur.",
+      "alt": [
+        "Créé avec `git init --___` : on y pousse, mais on n'y modifie pas de fichiers."
+      ],
+      "fact": "C'est ce qu'on trouve sur GitHub ou sur un serveur maison."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "CONFIG",
+      "clue": "`git ___ --get remote.origin.url` : lit l'adresse du dépôt distant dans les réglages.",
+      "alt": [
+        "Les remotes sont stockés dans `.git/___`, sous `[remote \"origin\"]`."
+      ],
+      "fact": "`git ___ --list --show-origin` dit de quel fichier vient chaque réglage."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 13,
+      "col": 1,
+      "answer": "SSH",
+      "clue": "Pour pousser sans retaper de mot de passe, on ajoute une clé ___ à son compte.",
+      "alt": [
+        "`git remote set-url origin git@...` bascule un dépôt déjà cloné en HTTPS vers lui."
+      ],
+      "fact": "Un agent charge la clé une fois : `ssh-add`."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "TOKEN",
+      "clue": "`remote: Invalid username or password` : le jeton a expiré ou n'a pas les bons droits.",
+      "alt": [
+        "À régénérer sur la plateforme, en lui donnant seulement la portée `repo`."
+      ],
+      "fact": "En intégration continue, on le range dans les secrets, jamais dans le fichier du workflow."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "answer": "SHALLOW",
+      "clue": "`git clone --depth 1` produit un dépôt de ce type : historique tronqué, plus rapide.",
+      "alt": [
+        "Pratique en intégration continue, où seul le dernier état compte."
+      ],
+      "fact": "On peut le compléter plus tard avec `git fetch --unshallow`."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "SERVEUR",
+      "clue": "Côté `___`, des hooks refusent un push qui ne respecte pas les règles de l'équipe.",
+      "alt": [
+        "Il peut exécuter des vérifications avant d'accepter un `push`."
+      ],
+      "fact": "C'est lui qui décide, pas ta machine : une règle posée là s'impose à tous."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "LEASE",
+      "clue": "`--force-with-___` refuse d'écraser si le serveur a changé depuis ton `fetch`.",
+      "alt": [
+        "Moins risquée qu'un push forcé : elle vérifie ce que tu crois que le serveur contient."
+      ],
+      "fact": "Sans `fetch` récent, elle peut refuser : c'est voulu, elle t'oblige à regarder."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "FORCEPUSH",
+      "clue": "`git push --force` : écrase l'historique du serveur avec le tien, même s'il est différent.",
+      "alt": [
+        "Dangereux sur une branche partagée : les commits des collègues disparaissent du serveur."
+      ],
+      "fact": "Le plus sûr est `--force-with-lease`, qui refuse si quelqu'un d'autre a poussé entre-temps."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 5,
+      "answer": "TRACKING",
+      "clue": "Lien entre ta branche locale et sa branche distante, créé par `git push -u`.",
+      "alt": [
+        "Grâce à lui, un simple `git pull` sait d'où récupérer, sans arguments."
+      ],
+      "fact": "`git branch -vv` montre, pour chaque branche, celle qu'elle suit et l'avance ou le retard."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 8,
+      "answer": "REFSPEC",
+      "clue": "Règle `+refs/heads/*:refs/remotes/origin/*` qui dit quoi récupérer et où le ranger.",
+      "alt": [
+        "Dans les réglages du dépôt distant : elle décide ce que `fetch` rapporte."
+      ],
+      "fact": "On peut en écrire une pour ne suivre qu'une seule branche d'un gros dépôt."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 9,
+      "col": 1,
+      "answer": "ALIAS",
+      "clue": "`git config ___.pushf \"push --force-with-lease\"` crée un raccourci : `git pushf`.",
+      "alt": [
+        "Un bon moyen de rendre une option sûre plus facile à taper qu'une option risquée."
+      ],
+      "fact": "Attention : un raccourci précédé d'un `!` lance une commande du terminal, pas de Git."
+    }
+  ]
+}

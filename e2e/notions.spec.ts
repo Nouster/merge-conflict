@@ -50,6 +50,7 @@ test("les records et étoiles existants ne sont pas touchés", async ({ page }) 
   const progress = await page.evaluate(() => localStorage.getItem("merge-conflict:progress:v1"));
   expect(JSON.parse(progress!)).toEqual({ "poo-1": { best: 1234, stars: 2, plays: 3 } });
   await page.goto("./#/");
+  await page.locator(".gg-sum").click(); // #262 la grille jouée est repliée
   await expect(page.locator("a.level").first()).toContainText("record 1234");
 });
 

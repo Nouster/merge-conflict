@@ -1,0 +1,110 @@
+{
+  "theme": "poo",
+  "level": 2,
+  "title": "Collections",
+  "seed": 2,
+  "dense": true,
+  "mystery": {
+    "answer": "ENCAPSULATION",
+    "clue": "Une `ArrayList` cache son tableau interne : on passe par `add` et `get`.",
+    "fact": "Un objet qui expose ses attributs ne peut plus changer sa structure interne sans casser ses utilisateurs."
+  },
+  "words": [
+    {
+      "answer": "COLLECTION",
+      "clue": "Interface racine des structures qui regroupent des éléments : listes, ensembles, files.",
+      "alt": ["Les listes et les ensembles en héritent ; les tables associatives, non."],
+      "fact": "Une table associative n'en est pas une, car elle range des paires clé-valeur."
+    },
+    {
+      "answer": "SET",
+      "clue": "Collection sans doublons : ajouter deux fois le même élément n'en garde qu'un.",
+      "alt": ["Pratique pour dédoublonner : on y verse une liste, les doublons disparaissent."],
+      "fact": "Elle ne garantit pas toujours l'ordre ; `LinkedHashSet` le conserve."
+    },
+    {
+      "answer": "MAP",
+      "clue": "Structure qui associe une clé unique à une valeur : `\"fr\"` donne `\"France\"`.",
+      "alt": ["On y cherche par clé, pas par position : `pays.get(\"fr\")`."],
+      "fact": "Elle n'est pas une `Collection` : elle range des paires."
+    },
+    {
+      "answer": "HASHMAP",
+      "clue": "Table qui range ses clés selon leur code de hachage, sans garantir l'ordre.",
+      "alt": ["`new ___<>()` : l'implémentation de table la plus utilisée."],
+      "fact": "Son accès est en temps constant en moyenne, si `hashCode` est bien écrit."
+    },
+    {
+      "answer": "TREEMAP",
+      "clue": "Table qui garde ses clés triées, au prix d'un accès plus lent.",
+      "alt": ["Parcourir ses clés donne l'ordre alphabétique ou numérique."],
+      "fact": "Elle repose sur un arbre rouge-noir : l'accès coûte un temps logarithmique."
+    },
+    {
+      "answer": "COMPARABLE",
+      "clue": "Interface dont la méthode `compareTo` donne à une classe son ordre naturel.",
+      "alt": ["`class Eleve implements ___<Eleve>` : une seule façon de trier, définie dans la classe."],
+      "fact": "`String` et `Integer` l'implémentent : c'est pourquoi on peut les trier directement."
+    },
+    {
+      "answer": "COMPARATOR",
+      "clue": "Objet extérieur à la classe qui définit un ordre de tri, parmi d'autres possibles.",
+      "alt": ["`___.comparing(Eleve::nom)` : trier par nom, sans modifier `Eleve`."],
+      "fact": "On peut en enchaîner plusieurs avec `thenComparing`."
+    },
+    {
+      "answer": "ITERATOR",
+      "clue": "Objet qui parcourt une collection élément par élément : `hasNext()` puis `next()`.",
+      "alt": ["La boucle `for (x : liste)` en utilise un en coulisses."],
+      "fact": "Seul lui permet de supprimer un élément en parcourant, sans `ConcurrentModificationException`."
+    },
+    {
+      "answer": "LINKEDLIST",
+      "clue": "Liste chaînée : insérer au début est rapide, lire le milieu est lent.",
+      "alt": ["`get(i)` doit y parcourir les éléments un à un, contrairement à `ArrayList`."],
+      "fact": "En pratique, `ArrayList` est presque toujours plus rapide, même pour insérer."
+    },
+    {
+      "answer": "GENERIQUE",
+      "clue": "`List<String>` : le `<String>` fixe le type des éléments dès la compilation.",
+      "alt": ["Sans lui, `List` renvoie des `Object` et il faut convertir à la main."],
+      "fact": "Les types sont effacés à l'exécution : la JVM ne voit plus `<String>`."
+    },
+    {
+      "answer": "EQUALS",
+      "clue": "Test d'égalité entre objets ; avec `hashCode`, il fait fonctionner une `HashMap`.",
+      "alt": ["Par défaut, il compare les adresses, comme `==`."],
+      "fact": "Si on le redéfinit, il faut aussi redéfinir `hashCode`."
+    },
+    {
+      "answer": "HASHCODE",
+      "clue": "Premier étage de la recherche dans un `HashSet` : il désigne la case où chercher.",
+      "alt": ["Deux objets égaux doivent renvoyer le même."],
+      "fact": "S'il est mal écrit, tout finit dans la même case et la recherche devient lente."
+    },
+    {
+      "answer": "TOSTRING",
+      "clue": "`System.out.println(liste)` affiche `[Ada, Alan]` grâce à celle de chaque élément.",
+      "alt": ["Sans l'écrire, on obtient `Chat@1b6d3586`."],
+      "fact": "Elle est appelée automatiquement dès qu'on concatène un objet avec un texte."
+    },
+    {
+      "answer": "ENUM",
+      "clue": "`___Map<Jour, String>` : clés prises dans une liste fixe de constantes.",
+      "alt": ["Il évite d'écrire des textes ou des nombres magiques pour représenter un choix."],
+      "fact": "`___Map` est plus compacte et plus rapide qu'une `HashMap` pour ces clés."
+    },
+    {
+      "answer": "TABLEAU",
+      "clue": "Taille fixe, accès direct par index, contrairement à une `ArrayList` qui grandit.",
+      "alt": ["`int[] notes` en est un ; `List<Integer>`, non."],
+      "fact": "Il peut contenir des types primitifs, ce qu'une collection ne peut pas."
+    },
+    {
+      "answer": "LISTE",
+      "clue": "Garde l'ordre et accepte les doublons, contrairement à un ensemble.",
+      "alt": ["On y accède par position : `get(0)`."],
+      "fact": "`List.of(...)` en crée une non modifiable depuis Java 9."
+    }
+  ]
+}

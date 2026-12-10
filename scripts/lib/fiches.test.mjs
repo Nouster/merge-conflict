@@ -26,6 +26,15 @@ test("section vide", () => has(check(ok.replace(/## À retenir[\s\S]*$/, "## À 
 test("exemple Java obligatoire", () => has(check(ok.replace("```java", "```js")), "```java"));
 
 // #31 Branches pas encore ouvertes : contenu mergé sans bloquer la CI ni être exigé
+// #260 NULL, NO, ON, OFF non guillemetés dans voir_aussi : YAML les lit comme null ou booléen
+test("#260 voir_aussi : NULL non guillemeté donne un message clair, entre guillemets il est accepté", () => {
+  const words2 = new Map([...words, ["NULL", 1]]);
+  const run = (v) => validateFiche(parseFiche(ok.replace("voir_aussi: [SUPER, COMPOSITION]", `voir_aussi: [${v}]`)), { file: "heritage.md", words: words2 });
+  has(run("SUPER, NULL"), "entre guillemets");
+  has(run("SUPER, NO"), "n'est pas un mot");
+  assert.deepEqual(run('SUPER, "NULL"'), []);
+});
+
 import { mkdtempSync, mkdirSync, writeFileSync as write } from "node:fs";
 import { tmpdir } from "node:os";
 import { join as j } from "node:path";

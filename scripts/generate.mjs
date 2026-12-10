@@ -1,21 +1,24 @@
 #!/usr/bin/env node
-// Génère les grilles jouables (src/grids/*.json) à partir du contenu (content/<thème>/niveau-N.json).
+// Génère les grilles jouables (src/grids/*.json) à partir du contenu (content/<thème>/niveau-N.json, niveau-N/grille-K.json).
 // Usage : npm run grids
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { denseLayout, fillRate, layout, number, pickMysteryCells, validateGrid } from "./lib/grid.mjs";
+import { readContentGrids } from "./lib/content.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
-const contentDir = join(root, "content");
 const outDir = join(root, "src", "grids");
 mkdirSync(outDir, { recursive: true });
 
 let failed = false;
-// Seuls les dossiers de thème : content/ contient aussi des fichiers (GUIDE.md)
-for (const theme of readdirSync(contentDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
-  for (const file of readdirSync(join(contentDir, theme)).filter((f) => f.endsWith(".json"))) {
-    const src = JSON.parse(readFileSync(join(contentDir, theme, file), "utf8"));
-    const id = `${src.theme}-${src.level}`;
+// #260 Une ou plusieurs grilles par niveau : content/<thème>/niveau-N.json (grille 1) et content/<thème>/niveau-N/grille-K.json
+for (const { src, id, grid: gridNumber, rel, errors: nameErrors } of readContentGrids(root)) {
+  {
+    if (nameErrors.length) {
+      failed = true;
+      console.error(`✗ ${rel}\n  - ${nameErrors.join("\n  - ")}`);
+      continue;
+    }
     const seed = src.seed ?? 1;
     // #182 « dense » : 14/16/18 mots, 13 colonnes au plus, 45 % de cases remplies au moins ; sinon le placement d'origine
     let res;
@@ -32,6 +35,7 @@ for (const theme of readdirSync(contentDir, { withFileTypes: true }).filter((d) 
       id,
       theme: src.theme,
       level: src.level,
+      ...(gridNumber > 1 ? { grid: gridNumber } : {}),
       title: src.title,
       ...(src.dense ? { dense: true } : {}),
       width,

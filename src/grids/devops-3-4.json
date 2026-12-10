@@ -1,0 +1,267 @@
+{
+  "id": "devops-3-4",
+  "theme": "devops",
+  "level": 3,
+  "grid": 4,
+  "title": "Gérer un incident",
+  "dense": true,
+  "width": 12,
+  "height": 17,
+  "mystery": {
+    "answer": "INCIDENT",
+    "clue": "Événement imprévu qui gêne le service : on le détecte, on le gère, on en tire des leçons.",
+    "fact": "Beaucoup d'équipes nomment un « commandant » qui coordonne sans réparer lui-même.",
+    "cells": [
+      [
+        9,
+        3
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        13,
+        4
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "DEGRADE",
+      "clue": "Mode ___ : le service tourne encore, mais sans certaines fonctions.",
+      "alt": [
+        "Sans recommandations mais avec le paiement : un fonctionnement réduit et voulu."
+      ],
+      "fact": "Prévoir ce mode à l'avance évite une panne totale."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "ACK",
+      "clue": "Accuser réception d'une alerte pour dire « je m'en occupe ».",
+      "alt": [
+        "Trois lettres envoyées depuis le téléphone pour que l'alerte n'aille pas plus loin."
+      ],
+      "fact": "Sans réponse, l'outil passe à la personne suivante de la liste."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "RUNBOOK",
+      "clue": "Fiche pas à pas pour réagir à une alerte précise.",
+      "alt": [
+        "« Si la file dépasse 10 000 : 1. vérifier… 2. relancer… » : un ___."
+      ],
+      "fact": "Chaque alerte devrait pointer vers le sien."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "DORA",
+      "clue": "Ses métriques incluent le temps de rétablissement et le taux d'échec des changements.",
+      "alt": [
+        "Programme de recherche de Google Cloud sur la performance des équipes."
+      ],
+      "fact": "Son rapport « State of DevOps » paraît chaque année."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "ROLLBACK",
+      "clue": "Premier réflexe si la panne suit un déploiement : revenir en arrière.",
+      "alt": [
+        "Remettre la version précédente avant même d'avoir compris la cause."
+      ],
+      "fact": "Il est délicat si la nouvelle version a déjà modifié la base."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "PRIORITE",
+      "clue": "P1, P2, P3 : le niveau qui dit quoi traiter d'abord.",
+      "alt": [
+        "Un P1 réveille quelqu'un la nuit, un P3 attend lundi."
+      ],
+      "fact": "On la fixe selon l'impact client, pas selon la difficulté."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "POSTMORTEM",
+      "clue": "Écrit après la panne, il liste des actions avec un responsable chacune.",
+      "alt": [
+        "Document qu'on partage largement pour que d'autres équipes apprennent."
+      ],
+      "fact": "Il se publie quelques jours après, une fois les faits vérifiés."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 13,
+      "col": 2,
+      "answer": "ASTREINTE",
+      "clue": "Être joignable hors des heures de bureau pour réagir aux pannes.",
+      "alt": [
+        "On-call en anglais : la semaine où l'on garde son téléphone allumé la nuit."
+      ],
+      "fact": "Elle tourne dans l'équipe pour que personne ne s'épuise."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 16,
+      "col": 4,
+      "answer": "KUBECTL",
+      "clue": "`___ logs api-7f9 --previous` : lire ce qu'a écrit le pod avant de planter.",
+      "alt": [
+        "`___ describe pod` : ses événements disent pourquoi il ne démarre pas."
+      ],
+      "fact": "`get events --sort-by=.lastTimestamp` montre les derniers événements du cluster."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "ESCALADE",
+      "clue": "Appeler un niveau au-dessus quand on ne s'en sort pas seul.",
+      "alt": [
+        "Après 15 min sans réponse, l'alerte passe à la personne suivante."
+      ],
+      "fact": "Une politique écrite évite d'hésiter à réveiller quelqu'un."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "COUPABLE",
+      "clue": "Une revue d'incident sans ___ : on cherche ce qui a échoué, pas qui.",
+      "alt": [
+        "Le chercher pousse les gens à cacher leurs erreurs."
+      ],
+      "fact": "Google, Etsy et d'autres ont popularisé cette culture « blameless »."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 10,
+      "answer": "BASCULE",
+      "clue": "Passer sur le site de secours quand le principal tombe.",
+      "alt": [
+        "Elle envoie tout le trafic vers l'autre centre pendant la panne."
+      ],
+      "fact": "Il faut la répéter régulièrement, sinon elle échoue le jour J."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 4,
+      "answer": "WARROOM",
+      "clue": "Salle (ou canal) où l'équipe se réunit pendant une grosse panne.",
+      "alt": [
+        "Salle de crise en anglais, souvent un canal Slack dédié."
+      ],
+      "fact": "On y désigne qui parle aux clients, pour que les autres puissent réparer."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 6,
+      "answer": "PALLIER",
+      "clue": "Contourner vite le problème, avant la vraie correction.",
+      "alt": [
+        "Couper une fonction ou rediriger le trafic : on limite les dégâts d'abord."
+      ],
+      "fact": "« Atténuer d'abord, comprendre ensuite » est une règle courante."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 9,
+      "col": 2,
+      "answer": "RESTART",
+      "clue": "`… rollout ___ deployment/api` : relancer tous les pods un par un.",
+      "alt": [
+        "Relancer l'appli : soulage vite, mais efface parfois les indices."
+      ],
+      "fact": "Faire une copie de la mémoire (heap dump) avant aide à comprendre ensuite."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 11,
+      "col": 0,
+      "answer": "PAGER",
+      "clue": "Bipeur d'autrefois ; aujourd'hui, l'appli qui sonne la nuit pour une alerte.",
+      "alt": [
+        "Le bipeur des médecins, devenu le nom d'outils qui réveillent l'équipe de garde."
+      ],
+      "fact": "Les premiers tenaient dans la poche et affichaient juste un numéro à rappeler."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 11,
+      "col": 7,
+      "answer": "TRIAGE",
+      "clue": "Trier les problèmes selon l'urgence et l'impact, comme aux urgences.",
+      "alt": [
+        "Premier réflexe : qui est touché, depuis quand, à quel point ?"
+      ],
+      "fact": "Le mot vient de la médecine de guerre."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 11,
+      "col": 9,
+      "answer": "MTTR",
+      "clue": "Temps moyen pour rétablir le service après une panne.",
+      "alt": [
+        "Mean Time To Restore : on veut le voir baisser."
+      ],
+      "fact": "Le réduire compte souvent plus qu'éviter toutes les pannes."
+    }
+  ]
+}

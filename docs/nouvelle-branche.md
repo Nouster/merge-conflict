@@ -12,7 +12,7 @@ Une branche n'est ouverte aux joueurs (`available: true`) que lorsque toutes les
 
 ## 1. Contenu : grilles (par niveau 1, 2, 3)
 
-Fichier : `content/<thème>/niveau-N.json`.
+Fichier : `content/<thème>/niveau-N.json`. Une branche qui a **plusieurs grilles par niveau** garde ce fichier comme grille 1 et met les suivantes dans `content/<thème>/niveau-N/grille-K.json` (K ≥ 2) : voir « Plusieurs grilles par niveau » plus bas.
 
 - [ ] **14 mots au niveau 1, 16 au niveau 2, 18 au niveau 3.**
 - [ ] Réponses de **3 à 10 lettres**, avec **au plus un mot plus long par grille**, jamais plus de **13 lettres** (limite de 13 colonnes). Majuscules sans accent ni espace.
@@ -24,7 +24,15 @@ Fichier : `content/<thème>/niveau-N.json`.
 - [ ] Chaque mot a : `clue` (90 caractères maximum, une seule réponse possible), `fact` (« Le savais-tu ? », une ou deux phrases) et `alt` (variante Hotfix, même difficulté, autre angle, jamais plus dure que la définition).
 - [ ] **Merge final** par niveau (`mystery`) : une notion centrale avec sa fiche, absente de la grille, devinable à partir du thème avec environ la moitié de ses cases dorées, et respectant la limite de 13 lettres.
 - [ ] Définitions dans le **même langage que la fiche** (Java en POO, SQL en SQL, HTTP/JSON en Web/API, bash, YAML, Dockerfile en Git et DevOps).
-- [ ] `npm run grids` place les mots en format dense : 13 colonnes au plus, 17 lignes au plus, **remplissage ≥ 45 %**. Changer le `seed` si besoin. La grille générée `src/grids/<thème>-N.json` est committée.
+- [ ] `npm run grids` place les mots en format dense : 13 colonnes au plus, 17 lignes au plus, **remplissage ≥ 45 %**. Changer le `seed` si besoin. La grille générée `src/grids/<thème>-N.json` (`<thème>-N-K.json` pour une grille K ≥ 2) est committée.
+
+### Plusieurs grilles par niveau (#260)
+
+- Grille 1 : `content/<thème>/niveau-N.json`, inchangé, identifiant `<thème>-N`. Grilles 2 et suivantes : `content/<thème>/niveau-N/grille-K.json`, identifiant `<thème>-N-K`, générée dans `src/grids/<thème>-N-K.json` avec un champ `grid`. Le numéro vient du nom du fichier ; `theme` et `level` du dossier. `niveau-N/grille-1.json` est accepté seulement si `niveau-N.json` n'existe pas.
+- Même format de fichier que la grille 1 (titre, `seed`, `dense`, `mystery`, `words`).
+- **Un mot peut figurer dans plusieurs grilles de la même branche** (révision espacée, avec une autre définition) : au plus une fois par grille et **3 fois par branche** (le merge final ne compte pas). Sa fiche est unique et porte le niveau de sa première apparition. `npm run validate` vérifie ces règles et que chaque grille générée correspond à son fichier.
+- Dans le jeu, seule la grille 1 de chaque niveau est jouable pour l'instant ; les autres grilles sont chargées (`ALL_GRIDS`, `gridsOf`) en attendant leur écran.
+- Pièges YAML dans `voir_aussi` des fiches : `NULL`, `NO`, `ON`, `OFF` s'écrivent entre guillemets (`"NULL"`).
 
 ## 2. Contenu : fiches notions
 
@@ -72,7 +80,7 @@ Dossier : `content/fiches/<thème>/`, un fichier par mot et par merge final.
 
 | Étape | Commande ou fichier |
 |---|---|
-| Grilles | `content/<thème>/niveau-N.json`, puis `npm run grids` |
+| Grilles | `content/<thème>/niveau-N.json` (+ `niveau-N/grille-K.json`), puis `npm run grids` |
 | Fiches | `content/fiches/<thème>/*.md` |
 | Vérifier | `npm run validate`, `npm run check:examples`, `npm run check:changelog` |
 | Branche dans le jeu | `src/branches.json`, `src/tracks.ts`, `src/musiccore.ts` |

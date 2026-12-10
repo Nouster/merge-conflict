@@ -1,0 +1,110 @@
+{
+  "theme": "tests",
+  "level": 2,
+  "title": "Programmer une doublure",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "MOCKITO",
+    "clue": "Bibliothèque Java qui crée des doublures en une ligne et vérifie leurs appels.",
+    "fact": "Son logo est un cocktail : le nom joue sur « mojito » et « mock »."
+  },
+  "words": [
+    {
+      "answer": "THENRETURN",
+      "clue": "`when(depot.trouver(1)).___(client)` : la réponse toute prête de la doublure.",
+      "alt": ["Méthode qui dit quoi renvoyer quand la fausse dépendance est appelée."],
+      "fact": "On peut lui passer plusieurs valeurs : elle les renverra dans l'ordre, un appel après l'autre."
+    },
+    {
+      "answer": "ANY",
+      "clue": "`when(depot.trouver(___()))` : accepte n'importe quelle valeur en argument.",
+      "alt": ["Argument joker qui laisse passer toute valeur, quelle qu'elle soit."],
+      "fact": "Il existe des versions typées : `anyInt()`, `anyString()`, `any(Client.class)`…"
+    },
+    {
+      "answer": "MATCHER",
+      "clue": "`eq(5)`, `any()`, `argThat(…)` : chacun est un ___ d'argument.",
+      "alt": ["Objet qui décide si un argument reçu par la doublure convient."],
+      "fact": "Règle piège : si un argument en utilise un, tous les autres de l'appel doivent en utiliser aussi."
+    },
+    {
+      "answer": "TIMES",
+      "clue": "`verify(mail, ___(2)).envoyer(…)` : vérifier le nombre exact d'appels.",
+      "alt": ["Mode de vérification qui compte combien de fois une méthode a été appelée."],
+      "fact": "Sans précision, `verify` vérifie un appel et un seul."
+    },
+    {
+      "answer": "NEVER",
+      "clue": "`verify(banque, ___()).debiter(…)` : on s'assure que l'appel n'a pas eu lieu.",
+      "alt": ["Mode de vérification qui exige zéro appel."],
+      "fact": "Utile pour un cas d'erreur : un paiement refusé ne doit jamais débiter le compte."
+    },
+    {
+      "answer": "INORDER",
+      "clue": "Objet Mockito qui vérifie que des appels ont eu lieu dans le bon ordre.",
+      "alt": ["Avec lui, « réserver le stock puis débiter » se vérifie dans cette séquence précise."],
+      "fact": "Utile quand l'ordre compte vraiment : réserver le stock avant de débiter, par exemple."
+    },
+    {
+      "answer": "THENTHROW",
+      "clue": "`when(api.appeler()).___(new IOException())` : la doublure lève une erreur.",
+      "alt": ["Programmer une fausse dépendance pour qu'elle échoue, et tester la réaction du code."],
+      "fact": "C'est le moyen le plus simple de tester un cas d'erreur réseau sans couper le réseau."
+    },
+    {
+      "answer": "ANSWER",
+      "clue": "`then___(invocation -> …)` : une réponse calculée à partir des arguments reçus.",
+      "alt": ["Interface Mockito pour une réponse dynamique, quand une valeur fixe ne suffit pas."],
+      "fact": "Exemple courant : renvoyer l'objet reçu en argument, comme le ferait un vrai dépôt."
+    },
+    {
+      "answer": "INJECTMOCKS",
+      "clue": "`@___` : crée l'objet testé et lui passe les doublures annotées `@Mock`.",
+      "alt": ["Annotation Mockito qui construit la classe testée avec ses fausses dépendances."],
+      "fact": "Elle échoue en silence si elle ne trouve pas de constructeur adapté : un piège connu."
+    },
+    {
+      "answer": "STRICT",
+      "clue": "Mode ___ de Mockito : une réponse programmée mais jamais utilisée fait échouer le test.",
+      "alt": ["Réglage par défaut de l'extension Mockito pour JUnit 5 : il signale les stubs inutiles."],
+      "fact": "Il attrape les tests qui ne vérifient plus ce qu'ils croient vérifier."
+    },
+    {
+      "answer": "ASSERTION",
+      "clue": "À côté de `verify`, elle contrôle le résultat renvoyé par l'objet testé.",
+      "alt": ["Vérification d'état : on regarde ce que le code a produit, pas qui il a appelé."],
+      "fact": "Préférer vérifier le résultat plutôt que les appels rend les tests moins fragiles."
+    },
+    {
+      "answer": "UNITAIRE",
+      "clue": "Test ___ : les doublures remplacent les dépendances pour tester une classe seule.",
+      "alt": ["Se dit d'un test qui vérifie une seule classe, ses dépendances étant simulées."],
+      "fact": "Avec des doublures, il ne touche ni base, ni réseau, ni disque."
+    },
+    {
+      "answer": "ARRANGE",
+      "clue": "Étape où l'on programme les réponses des doublures, avant l'appel testé.",
+      "alt": ["Première partie d'un test Mockito : créer et programmer les fausses dépendances."],
+      "fact": "Si elle déborde de doublures, la classe testée a sans doute trop de dépendances."
+    },
+    {
+      "answer": "ATTENDU",
+      "clue": "Avec `verify`, c'est un appel qui l'est : la doublure devait le recevoir.",
+      "alt": ["Se dit de ce que le test espère, valeur renvoyée ou appel reçu."],
+      "fact": "Écrire d'abord ce qui l'est, avant le code, aide à penser au comportement."
+    },
+    {
+      "answer": "ECHEC",
+      "clue": "`verify` en signale un si l'appel n'a pas eu lieu, avec la liste des vrais appels.",
+      "alt": ["Ce qu'affiche JUnit quand une vérification de doublure ne passe pas."],
+      "fact": "Mockito y indique les appels réellement reçus : précieux pour comprendre l'écart."
+    },
+    {
+      "answer": "BEFOREEACH",
+      "clue": "Méthode où l'on recrée les doublures avant chaque test, pour repartir à neuf.",
+      "alt": ["Annotation de la méthode qui prépare un état propre avant chaque test."],
+      "fact": "Partager une doublure entre deux tests sans la recréer mélange leurs appels."
+    }
+  ]
+}

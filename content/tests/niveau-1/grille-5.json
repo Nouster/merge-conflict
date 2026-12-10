@@ -1,0 +1,98 @@
+{
+  "theme": "tests",
+  "level": 1,
+  "title": "De bons tests",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "UNITAIRE",
+    "clue": "Se dit d'un test rapide qui vérifie une petite partie du code, seule.",
+    "fact": "Un projet en compte souvent des centaines, lancés en quelques secondes."
+  },
+  "words": [
+    {
+      "answer": "FIRST",
+      "clue": "Acronyme des bons tests : rapides, indépendants, répétables, auto-vérifiés, à temps.",
+      "alt": ["Fast, Independent, Repeatable, Self-validating, Timely : les initiales forment ce mot."],
+      "fact": "Ces cinq qualités ont été popularisées par le livre « Clean Code » de Robert C. Martin."
+    },
+    {
+      "answer": "RAPIDE",
+      "clue": "Un test lent finit par ne plus être lancé : il doit être ___.",
+      "alt": ["Première qualité des bons tests : quelques millisecondes chacun."],
+      "fact": "Des milliers de tests unitaires doivent tourner en moins d'une minute."
+    },
+    {
+      "answer": "AUTOMATISER",
+      "clue": "Écrire un programme qui lance les tests à notre place, à chaque changement.",
+      "alt": ["Ce qu'on fait des tests pour ne plus cliquer partout à la main."],
+      "fact": "Un test automatique se lance mille fois sans fatigue ; un humain, non."
+    },
+    {
+      "answer": "MANUEL",
+      "clue": "Se dit d'un test fait à la main, en cliquant dans l'appli.",
+      "alt": ["Test lent et répétitif quand un humain le refait à chaque version."],
+      "fact": "Il reste utile pour juger ce qu'une machine voit mal : l'ergonomie, le ressenti."
+    },
+    {
+      "answer": "CONFIANCE",
+      "clue": "Ce que donnent des tests verts : oser modifier le code sans peur.",
+      "alt": ["Sentiment de sécurité qu'apporte une bonne batterie de tests avant une livraison."],
+      "fact": "Des tests qui échouent au hasard la détruisent vite : on finit par les ignorer."
+    },
+    {
+      "answer": "EXIGENCE",
+      "clue": "Besoin que le logiciel doit satisfaire, d'où l'on tire les cas de test.",
+      "alt": ["« Le panier refuse une quantité négative » en est une : chaque test en vérifie une."],
+      "fact": "Relier chaque test à une d'elles montre ce qui est couvert et ce qui ne l'est pas."
+    },
+    {
+      "answer": "FILET",
+      "clue": "Les tests sont un ___ de sécurité : une erreur de refactoring est rattrapée.",
+      "alt": ["Comme sous un trapéziste, il rattrape les chutes : ici, les régressions."],
+      "fact": "Plus il est serré, plus on peut changer le code avec audace."
+    },
+    {
+      "answer": "COUT",
+      "clue": "Celui d'un bug grimpe quand on le trouve tard, chez le client plutôt qu'en test.",
+      "alt": ["Prix à payer pour corriger un défaut, qui dépend du moment où on le découvre."],
+      "fact": "Un bug trouvé en production peut coûter des dizaines de fois plus cher qu'en développement."
+    },
+    {
+      "answer": "VALIDATION",
+      "clue": "« Construit-on le bon produit ? » : la question qu'elle pose.",
+      "alt": ["Vérifier que le logiciel répond au vrai besoin de ses utilisateurs."],
+      "fact": "Un code peut passer tous ses tests et échouer ici : il fait bien la mauvaise chose."
+    },
+    {
+      "answer": "CORRECTIF",
+      "clue": "Livré avec un test qui reproduit le bug, il ne laisse pas le défaut revenir.",
+      "alt": ["La réparation d'un défaut, idéalement accompagnée de son test."],
+      "fact": "Sans test, le même bug revient souvent quelques versions plus tard."
+    },
+    {
+      "answer": "SYMPTOME",
+      "clue": "Un test bien nommé le décrit dès qu'il échoue : « total faux pour un panier vide ».",
+      "alt": ["Ce qu'on observe quand quelque chose ne va pas, avant d'en connaître l'origine."],
+      "fact": "Un bon message d'échec décrit ce qu'on voit, pour gagner du temps au débogage."
+    },
+    {
+      "answer": "ENTREE",
+      "clue": "Un bon test choisit la sienne exprès : vide, limite, négative, très grande.",
+      "alt": ["Donnée fournie au code testé pour un cas précis."],
+      "fact": "Les valeurs aux bords (0, -1, la taille maximale) attrapent le plus de bugs."
+    },
+    {
+      "answer": "CAUSE",
+      "clue": "Un test unitaire qui échoue pointe vite vers elle : il ne couvre qu'un petit morceau.",
+      "alt": ["Origine précise d'un défaut, ce qu'un petit test aide à localiser."],
+      "fact": "Plus un test couvre de code, plus elle est longue à retrouver quand il échoue."
+    },
+    {
+      "answer": "OBTENU",
+      "clue": "Résultat réel du code, qu'un test auto-vérifié compare seul à l'attendu.",
+      "alt": ["La valeur que le code a vraiment produite pendant le test."],
+      "fact": "Un bon test le compare lui-même : personne n'a besoin de lire la console."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "theme": "git",
+  "level": 3,
+  "title": "Réécrire l'histoire proprement",
+  "seed": 2,
+  "dense": true,
+  "mystery": {
+    "answer": "REECRITURE",
+    "clue": "Modifier des commits déjà faits : leur message, leur contenu, leur ordre ou leur auteur.",
+    "fact": "Tout commit réécrit reçoit un nouveau hash : plus c'est ancien, plus la réécriture touche de monde."
+  },
+  "words": [
+    {
+      "answer": "AUTOSQUASH",
+      "clue": "`git rebase -i --___` : range les commits `fixup!` sous celui qu'ils corrigent.",
+      "alt": ["Marche avec `git commit --fixup <hash>` : l'ordre est préparé, on n'a plus qu'à valider."],
+      "fact": "Active par défaut avec `rebase.autoSquash true` : on n'a plus à taper l'option."
+    },
+    {
+      "answer": "ONTO",
+      "clue": "`git rebase --___ main A B` : rejoue les commits de `A` à `B` sur `main`.",
+      "alt": ["Pratique pour déplacer une branche qui a été créée à partir de la mauvaise base."],
+      "fact": "Sans elle, un rebase rejoue tout ce qui diffère de la nouvelle base."
+    },
+    {
+      "answer": "REWORD",
+      "clue": "Action d'un rebase interactif qui garde le commit mais en change le message.",
+      "alt": ["Dans `git rebase -i`, on remplace `pick` par `r` (ou ___) sur la ligne du commit."],
+      "fact": "Le contenu ne change pas, mais le hash change quand même, puisque le message en fait partie."
+    },
+    {
+      "answer": "DROP",
+      "clue": "Action d'un rebase interactif qui supprime un commit de l'historique.",
+      "alt": ["On l'obtient en remplaçant `pick` par `d`, ou en effaçant la ligne."],
+      "fact": "Supprimer une ligne par erreur supprime le commit : `reflog` permet de le retrouver."
+    },
+    {
+      "answer": "ORPHAN",
+      "clue": "`git checkout --___ nouvelle` : crée une branche sans parent, avec une histoire vierge.",
+      "alt": ["Souvent utilisée pour la branche `gh-pages`, qui ne contient que le site publié."],
+      "fact": "Elle repart de zéro : aucun lien avec l'historique du reste du dépôt."
+    },
+    {
+      "answer": "FILTER",
+      "clue": "`git ___-repo` retire un fichier de tout l'historique, comme un secret commité.",
+      "alt": ["Remplace avantageusement `git ___-branch`, lent et fragile."],
+      "fact": "Réécrit tous les commits concernés : toute l'équipe doit recloner ensuite."
+    },
+    {
+      "answer": "NOTES",
+      "clue": "`git ___ add -m \"Testé\" <hash>` : attache un texte à un commit sans le modifier.",
+      "alt": ["Le hash ne change pas, puisqu'elles sont rangées à part, sous `refs/___`."],
+      "fact": "Elles ne sont pas poussées par défaut : il faut le demander avec une refspec."
+    },
+    {
+      "answer": "TRAILER",
+      "clue": "Ligne « Clé: valeur » en fin de message : `Co-authored-by: Ada <ada@exemple.fr>`.",
+      "alt": ["`git commit --___ \"Reviewed-by: Marie\"` en ajoute une à la fin du message."],
+      "fact": "GitHub s'en sert pour afficher les co-auteurs d'un commit."
+    },
+    {
+      "answer": "SIGNOFF",
+      "clue": "`git commit -s` ajoute la ligne `Signed-off-by:` : le certificat d'origine du développeur.",
+      "alt": ["Exigé par certains projets, comme Linux, pour attester qu'on a le droit de contribuer."],
+      "fact": "Ce n'est pas une signature cryptographique, juste une mention dans le message."
+    },
+    {
+      "answer": "MAILMAP",
+      "clue": "Fichier `.___` : rattache les différentes adresses d'une personne à un seul nom.",
+      "alt": ["Corrige l'affichage de `git log` et `git shortlog` sans réécrire l'historique."],
+      "fact": "Pratique quand quelqu'un a commité avec plusieurs e-mails au fil du temps."
+    },
+    {
+      "answer": "SQUASH",
+      "clue": "Action d'un rebase interactif qui fusionne un commit dans le précédent.",
+      "alt": ["Transforme dix petits commits « wip » en un commit propre avant d'ouvrir la PR."],
+      "fact": "Sur GitHub, « Squash and merge » fait la même chose en une seule étape."
+    },
+    {
+      "answer": "AMEND",
+      "clue": "`git commit --___` : remplace le dernier commit par un nouveau, avec le contenu en plus.",
+      "alt": ["Pratique pour corriger une coquille juste après avoir validé, avant de pousser."],
+      "fact": "Change le hash du commit : le pousser ensuite demande un push forcé."
+    },
+    {
+      "answer": "FIXUP",
+      "clue": "`git commit --___ <hash>` : prépare un commit destiné à être absorbé dans un autre.",
+      "alt": ["Avec `--autosquash`, il rejoint automatiquement le commit visé lors du rebase."],
+      "fact": "Un correctif de relecture reste ainsi invisible dans l'historique final."
+    },
+    {
+      "answer": "REFLOG",
+      "clue": "Journal local des mouvements de `HEAD` : le filet de sécurité quand on a tout cassé.",
+      "alt": ["`git ___` retrouve un commit après un `reset --hard` ou un rebase raté."],
+      "fact": "Il est local et expire : les entrées disparaissent après 90 jours."
+    },
+    {
+      "answer": "RESET",
+      "clue": "`git ___ --hard HEAD~1` : recule la branche et jette les changements du dossier.",
+      "alt": ["Contrairement à `revert`, il réécrit l'historique au lieu d'ajouter un commit inverse."],
+      "fact": "`--soft` garde les changements dans l'index, `--mixed` les laisse dans les fichiers."
+    },
+    {
+      "answer": "REVERT",
+      "clue": "`git ___ <hash>` : crée un nouveau commit qui annule celui qu'on désigne.",
+      "alt": ["La bonne méthode pour annuler un commit déjà poussé : l'historique n'est pas réécrit."],
+      "fact": "Annuler une fusion demande `-m 1` pour indiquer quel parent garder."
+    },
+    {
+      "answer": "CHERRYPICK",
+      "clue": "Copie un commit isolé d'une branche sur une autre, sans fusionner le reste.",
+      "alt": ["Le commit copié a un nouveau hash : il n'est plus identique à l'original."],
+      "fact": "Sert pour un backport, mais un excès brouille l'historique : on ne sait plus d'où vient quoi."
+    },
+    {
+      "answer": "CLEAN",
+      "clue": "`git ___ -fd` : supprime les fichiers et dossiers non suivis du dossier de travail.",
+      "alt": ["Toujours lancer `git ___ -n` d'abord : il montre ce qui serait supprimé, sans le faire."],
+      "fact": "Les fichiers supprimés ne passent pas par une corbeille : ils sont perdus."
+    }
+  ]
+}
