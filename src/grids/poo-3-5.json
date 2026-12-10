@@ -1,0 +1,271 @@
+{
+  "id": "poo-3-5",
+  "theme": "poo",
+  "level": 3,
+  "grid": 5,
+  "title": "Lire le code d'un autre",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "INTERFACE",
+    "clue": "Elle décrit ce qu'un objet sait faire, sans dire comment.",
+    "fact": "Dépendre d'elle plutôt que d'une classe concrète rend le code plus facile à tester et à faire évoluer.",
+    "cells": [
+      [
+        8,
+        10
+      ],
+      [
+        14,
+        5
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        12,
+        11
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        12
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 2,
+      "answer": "REFLEXION",
+      "clue": "API qui lit une classe à l'exécution : noms, méthodes, attributs, même privés.",
+      "alt": [
+        "`Class.forName(\"Chat\")` : charger une classe à partir d'un simple texte."
+      ],
+      "fact": "Elle contourne la visibilité et le compilateur : puissante, lente, et fragile au renommage."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "LISKOV",
+      "clue": "`Carre extends Rectangle` casse la substitution : fixer la largeur change la hauteur.",
+      "alt": [
+        "Une sous-classe doit pouvoir remplacer sa mère sans que le programme change."
+      ],
+      "fact": "Lancer `UnsupportedOperationException` dans une redéfinition est un signe de sa violation."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 7,
+      "col": 6,
+      "answer": "CONTRAT",
+      "clue": "Ce qu'une méthode promet en échange de ce qu'on lui garantit en entrée.",
+      "alt": [
+        "L'interface le décrit ; chaque classe qui l'implémente doit le respecter."
+      ],
+      "fact": "Une redéfinition peut promettre plus qu'avant, jamais moins."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 10,
+      "col": 4,
+      "answer": "ANEMIQUE",
+      "clue": "Modèle dont les objets n'ont que des attributs et des accesseurs, sans comportement.",
+      "alt": [
+        "Toute la logique est ailleurs, dans des services qui manipulent des objets sans méthodes."
+      ],
+      "fact": "Ça ressemble à de la POO, mais c'est de la programmation procédurale avec des classes."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 12,
+      "col": 2,
+      "answer": "SMELL",
+      "clue": "`Code ___` : signe qui pousse à refaire le code, sans être un bug en soi.",
+      "alt": [
+        "Méthode de 200 lignes, liste de 12 paramètres : le code marche, mais il sent mauvais."
+      ],
+      "fact": "Le code smell se détecte à la lecture ; on le corrige en refactorisant, sans changer le comportement."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "PRECONDITION",
+      "clue": "Ce que l'appelant doit garantir avant l'appel : `diviseur != 0`.",
+      "alt": [
+        "Si elle est fausse, c'est la faute de l'appelant, pas de la méthode."
+      ],
+      "fact": "Une sous-classe ne doit pas en exiger plus que sa classe mère : sinon, elle casse Liskov."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 16,
+      "col": 2,
+      "answer": "TESTABLE",
+      "clue": "Se dit d'un code qu'on peut vérifier isolément, sans base de données ni réseau.",
+      "alt": [
+        "Un `new` caché dans une méthode, ou un singleton, la rend difficile."
+      ],
+      "fact": "Dépendre d'interfaces plutôt que de classes concrètes la rend facile à obtenir."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "INVARIANT",
+      "clue": "Condition qui reste vraie pour un objet tout au long de sa vie : « le solde est positif ».",
+      "alt": [
+        "Le constructeur l'établit, et chaque méthode publique doit la laisser vraie."
+      ],
+      "fact": "Les attributs `private` la protègent : personne d'autre ne peut la casser."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "GODCLASS",
+      "clue": "Classe énorme qui sait tout et fait tout : des milliers de lignes, des dizaines de rôles.",
+      "alt": [
+        "Anti-patron : une classe `Gestionnaire` qui gère clients, factures et mails."
+      ],
+      "fact": "On la découpe en classes plus petites, chacune avec une seule raison de changer."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "COHESION",
+      "clue": "`Utilitaires` contient `envoyerMail`, `calculerTva` et `lireFichier` : elle est faible.",
+      "alt": [
+        "Plus les méthodes d'une classe servent un même but, plus elle est forte."
+      ],
+      "fact": "Elle va de pair avec un couplage faible : on les vise ensemble."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 12,
+      "answer": "DEMETER",
+      "clue": "`a.getB().getC().faire()` : chaîne d'appels qui enfreint la loi de celle-ci.",
+      "alt": [
+        "Loi de ce nom : on ne parle qu'à ses voisins immédiats, pas aux amis de ses amis."
+      ],
+      "fact": "La chaîne d'appels avec point, `getB().getC()`, est son signe le plus visible."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 10,
+      "answer": "FABRIQUE",
+      "clue": "`Forme.creer(\"carre\")` : une méthode qui choisit quelle classe instancier à ta place.",
+      "alt": [
+        "On évite d'écrire `new` partout : le choix de la classe est centralisé."
+      ],
+      "fact": "Le code appelant ne connaît que l'interface, pas la classe créée."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 4,
+      "answer": "COUPLAGE",
+      "clue": "Une classe appelle dix autres : changer l'une casse les autres. Un fort `___`.",
+      "alt": [
+        "Plus il est fort, plus modifier une classe oblige à en modifier d'autres."
+      ],
+      "fact": "Dépendre d'interfaces plutôt que de classes concrètes le réduit."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 9,
+      "col": 6,
+      "answer": "TELL",
+      "clue": "`Don't ask, ___` : on dit à l'objet quoi faire au lieu de lui demander son état.",
+      "alt": [
+        "`compte.debiter(10)` plutôt que `if (compte.getSolde() > 10) compte.setSolde(...)`."
+      ],
+      "fact": "Elle garde la logique près des données et réduit les accesseurs."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 11,
+      "col": 2,
+      "answer": "ASSERT",
+      "clue": "`___ age >= 0 : \"âge négatif\";` : vérifie une hypothèse, mais seulement si on l'a activé.",
+      "alt": [
+        "À l'exécution, il faut lancer la JVM avec `-ea`, sinon le contrôle est ignoré."
+      ],
+      "fact": "Il vérifie les erreurs de programmation, pas les entrées d'un utilisateur."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 12,
+      "col": 0,
+      "answer": "SUPER",
+      "clue": "`___.demarrer();` : appelle la version de la classe mère dans une redéfinition.",
+      "alt": [
+        "Dans un constructeur, `___(nom);` appelle celui de la classe mère, en première ligne."
+      ],
+      "fact": "Oublier de l'appeler dans une redéfinition peut faire sauter le travail de la classe mère."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 12,
+      "col": 9,
+      "answer": "PRIVE",
+      "clue": "Attribut visible dans sa seule classe : les autres passent par des méthodes.",
+      "alt": [
+        "`___ int solde;` : protège l'invariant, car personne ne peut y toucher de l'extérieur."
+      ],
+      "fact": "Une sous-classe ne le voit pas non plus : elle doit passer par un accesseur."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 12,
+      "col": 11,
+      "answer": "FINAL",
+      "clue": "Une classe qui ne veut pas être étendue porte ce mot : `___ class Utilitaire { }`.",
+      "alt": [
+        "Sur une méthode, il interdit la redéfinition : la sous-classe ne peut pas la changer."
+      ],
+      "fact": "`String` en est un : personne ne peut hériter de `String`."
+    }
+  ]
+}

@@ -15,7 +15,7 @@ La colonne « Vérifié par » dit si `npm run validate` (`scripts/validate.mjs`
 | Remplissage (cases avec une lettre) | ≥ 45 % | ≥ 45 % | ≥ 45 % | vérifié pour une grille `"dense": true` (#182) |
 
 - Le remplissage visé était 55 % ; il est fixé à **45 %** (#182) : avec les mots imposés par le contenu et sans mots collés en parallèle, 55 % n'est pas atteignable en 13 colonnes.
-- **Chaque mot est une notion nouvelle, avec sa fiche.** Pas de mot de liaison sans fiche. *Vérifié : fiche obligatoire pour chaque réponse (`FICHES_STRICT=1` en CI).*
+- **Chaque grille mêle environ 60 % de notions nouvelles et 40 % de notions déjà vues** (révision espacée). Une notion nouvelle a sa fiche ; une notion révisée réutilise sa fiche mais **change de définition** (angle : code, contraste, symptôme ou usage) et reste compréhensible comme première rencontre, car les grilles d'un niveau ouvert se jouent dans n'importe quel ordre. Un mot paraît **au plus 3 fois dans une branche** et une seule fois par grille. Pas de mot de liaison sans fiche. *Vérifié : fiche obligatoire pour chaque réponse (`FICHES_STRICT=1` en CI) et limite de répétition par branche (`npm run test:unit`).*
 - **Réponses de 3 à 10 lettres**, avec **au plus un mot plus long par grille**, jamais plus de 13 lettres (la limite de 13 colonnes). Le merge final suit la même limite de 13 lettres. Majuscules sans accent ni espace (`CHERRYPICK`). *Vérifié : majuscules sans accent, un seul mot de plus de 10 lettres par grille, 13 lettres au plus (mots et merge final).*
 - Pas de mot en double dans une grille. *Vérifié.*
 - **3 ou 4 grappes de notions liées** : les mots qui se croisent appartiennent à la même famille (par exemple PUSH, PULL, FETCH, REMOTE). Le joueur retient quelques familles, pas 18 mots isolés.

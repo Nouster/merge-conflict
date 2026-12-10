@@ -22,7 +22,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     TYPE: ["poo-1-2", "sql-1"],
     VARIABLE: ["devops-2", "poo-1-2"],
     // #178 Git niveau 1 : vocabulaire de base déjà vu sous un autre angle (SQL, Web/API, IaC, Sécurité, DevOps, POO)
-    ALIAS: ["git-1-5", "sql-2"],
+    ALIAS: ["git-1-5", "poo-3-3", "sql-2"],
     HOTE: ["git-1-4", "iac-1"],
     HTTPS: ["git-1-4", "securite-1"],
     MAIN: ["git-1-3", "poo-1"],
@@ -40,6 +40,9 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     // #178 POO niveau 2 : la collection Java (interface), la classe interne (`INNER JOIN` en SQL)
     COLLECTION: ["iac-2", "poo-2-4"],
     INNER: ["poo-2-5", "sql-2"],
+    // #178 POO niveau 3 : l'alias de deux références (`AS` en SQL), `clone()` d'un objet (`git clone`), le contrat d'une méthode (contrat de test)
+    CLONE: ["git-1", "poo-3-3"],
+    CONTRAT: ["poo-3-5", "tests-3"],
     CACHE: ["devops-2", "web-3"],
     DELEGATION: ["patterns-2", "poo-3"],
     // #186 Autre angle : l'instruction SQL en SQL, la méthode HTTP idempotente en Web/API
