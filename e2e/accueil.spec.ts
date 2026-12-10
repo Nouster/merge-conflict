@@ -27,6 +27,7 @@ test("un commit (lien) par grille jouable, tout à jouer pour un nouveau joueur"
 test("niveaux finis, merge de la branche et prochain niveau à jouer", async ({ page }) => {
   await seed(page, {
     ...Object.fromEntries([1, 2, 3].flatMap((l) => levelIds("poo", l).map((id, i) => [id, { best: l === 1 ? 1615 - i : 980 + l, stars: l === 1 ? 3 : 2, plays: 1 }]))),
+    ...Object.fromEntries(levelIds("git", 1).map((id) => [id, { best: 1120, stars: 2, plays: 1 }])),
   });
   await page.goto("./#/");
   await expect(page.locator('.gitgraph a.level.done[data-theme="poo"]')).toHaveCount(0); // les trois niveaux de poo, entièrement finis, restent repliés
@@ -40,10 +41,10 @@ test("niveaux finis, merge de la branche et prochain niveau à jouer", async ({ 
   await expect(merge).toContainText("feature/poo");
   await expect(merge).toContainText("✓ merged");
   const next = page.locator(".gitgraph a.level.next");
-  await expect(next).toHaveAttribute("href", "#/git/1"); // la branche suivante : Git (niveau à plusieurs grilles, grille 1)
+  await expect(next).toHaveAttribute("href", "#/git/2"); // Git niveau 1 fini : le niveau 2 est le prochain
   await expect(next).toContainText("HEAD · Jouer");
   await next.click();
-  await expect(page).toHaveURL(/#\/git\/1$/);
+  await expect(page).toHaveURL(/#\/git\/2$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
 
