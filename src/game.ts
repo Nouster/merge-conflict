@@ -14,6 +14,8 @@ import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
+import { SAVE_VERSION, parseSave, worthSaving, type GameSave } from "./savecore";
+import { clearGridSave, loadGridSave, saveGridState } from "./storage";
 import { octicon } from "./octicons";
 
 const themeColor = (id: string) => THEMES.find((t) => t.id === id)?.color ?? "#8b949e";
@@ -99,6 +101,8 @@ export interface GameOptions {
   tokens?: number;
   /** Boutons ajoutés à la barre du haut (git help, Passer). */
   topExtra?: (HTMLElement | null)[];
+  /** #273 Grille normale du joueur : elle est gardée quand on la quitte avant la fin, et reprise à la réouverture. */
+  resume?: boolean;
 }
 
 /**
@@ -197,11 +201,108 @@ export class Game {
     parent.replaceChildren(this.root);
     document.addEventListener("keydown", this.onKey);
     this.selectWord(0);
+    // #273 Fermer l'onglet ou recharger garde aussi la grille en cours
+    if (this.opts.resume && !this.hotfix) window.addEventListener("pagehide", this.persist);
+    const saved = this.opts.resume && !this.hotfix ? parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length) : null;
+    if (saved) this.applySave(saved);
     // Le navigateur n'autorise le son qu'après un geste du joueur : la musique part alors (mute.ts)
     sound.setLevel(0);
     if (!this.hotfix) sound.startMusic(trackFor(this.grid.theme)); // #221 la piste de la branche ; #204 le Hotfix a sa propre musique
     this.emit({ type: "start", level: this.grid.level });
     if (this.bonusTokens) this.flashGauge(`fiches testées : +${this.bonusTokens} jeton${this.bonusTokens > 1 ? "s" : ""} ◆`, "tok");
+  }
+
+  /** #273 « Abandonner la grille » : on ne garde rien. */
+  private discarded = false;
+
+  /** #273 L'état de la grille en cours. */
+  private snapshot(): GameSave {
+    const cells: GameSave["cells"] = {};
+    for (const [k, c] of this.cells) cells[k] = [c.value, c.state, c.revealed ? 1 : 0];
+    return {
+      v: SAVE_VERSION,
+      score: this.score,
+      streak: this.streak,
+      bestStreak: this.bestStreak,
+      errors: this.errors,
+      tokens: this.tokens,
+      topRun: this.topRun,
+      tokenEarned: this.tokenEarned,
+      mysteryFound: this.mysteryFound,
+      mysteryBonus: this.mysteryBonus,
+      mysteryEarly: this.mysteryEarly,
+      current: { ...this.current },
+      cells,
+      words: this.words.map((w) => ({ solved: w.solved, pts: w.pts ?? 0, lastAttempt: w.lastAttempt ?? "", wordErrors: w.wordErrors ?? 0, tokenUsed: Boolean(w.tokenUsed) })),
+    };
+  }
+
+  /** #273 Garde la grille quand on la quitte avant la fin (jamais Hotfix, ni le tutoriel, ni une grille finie ou abandonnée). */
+  private persist = () => {
+    if (!this.opts.resume || this.hotfix || this.finished || this.discarded) return;
+    try {
+      const s = this.snapshot();
+      if (worthSaving(s)) saveGridState(this.grid.id, s);
+    } catch {
+      /* rien à garder */
+    }
+  };
+
+  /** #273 Remet la grille comme le joueur l'avait laissée, sans animation ni points. */
+  private applySave(s: GameSave) {
+    this.score = s.score;
+    this.streak = s.streak;
+    this.bestStreak = s.bestStreak;
+    this.errors = s.errors;
+    this.tokens = s.tokens + this.bonusTokens; // les ◆ gagnées depuis s'ajoutent
+    this.topRun = s.topRun;
+    this.tokenEarned = s.tokenEarned;
+    this.mysteryBonus = s.mysteryBonus;
+    this.mysteryEarly = s.mysteryEarly;
+    s.words.forEach((sw, i) => {
+      const w = this.words[i];
+      w.solved = sw.solved;
+      w.pts = sw.pts;
+      w.lastAttempt = sw.lastAttempt;
+      w.wordErrors = sw.wordErrors;
+      w.tokenUsed = sw.tokenUsed;
+    });
+    for (const [k, [value, state, revealed]] of Object.entries(s.cells)) {
+      const c = this.cells.get(k)!;
+      c.value = value;
+      c.state = state as CellState;
+      c.revealed = revealed === 1;
+    }
+    for (const c of this.cells.values()) this.paintCell(c);
+    const streak = this.streak;
+    this.streak = 0; // le texte « combo » d'un commit ne dépend pas de la série reprise
+    for (const w of this.words)
+      if (w.solved) {
+        w.clueEl?.classList.add("done");
+        for (const key of w.cells) this.mergeIcon(this.cells.get(key)!, null);
+        this.commit(w, w.pts);
+      }
+    this.streak = streak;
+    this.shownScore = this.score;
+    this.prevStreak = this.streak;
+    this.hudPrev = { score: this.score, tokens: this.tokens, errors: this.errors };
+    this.refreshStats();
+    this.paintGauge();
+    if (s.mysteryFound) {
+      this.mysteryFound = true;
+      this.mysteryShown = true;
+      this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
+      this.setFact(`Merge final : ${this.grid.mystery.answer} · +${s.mysteryBonus}`, this.grid.mystery.fact, this.grid.mystery.answer);
+      this.paintMystery();
+    }
+    this.refreshValidate();
+    const cur = this.words[s.current.word];
+    if (this.words.every((w) => w.solved)) {
+      if (this.mysteryFound) this.finish(0);
+      else this.askMystery(0);
+    } else if (cur) this.selectWord(cur.solved ? (this.words.find((w) => !w.solved)?.index ?? 0) : cur.index, cur.cells.includes(s.current.cell) ? s.current.cell : undefined);
+    this.flashGauge("Grille reprise", "up");
+    this.say("Grille reprise là où tu l'avais laissée.");
   }
 
   /** #214 Jetons ◆ gagnés avec les fiches testées, ajoutés à cette grille. */
@@ -244,6 +345,8 @@ export class Game {
   }
 
   destroy() {
+    this.persist();
+    window.removeEventListener("pagehide", this.persist);
     document.removeEventListener("keydown", this.onKey);
     closeFiche();
     this.typingObserver?.disconnect();
@@ -263,7 +366,12 @@ export class Game {
     const n = this.words.filter((w) => w.solved).length;
     const leave = () => {
       if (this.hotfix) this.hotfix.onBack();
-      else location.hash = "#/";
+      else {
+        // #273 « Abandonner la grille » est la remise à zéro voulue : rien n'est gardé
+        this.discarded = true;
+        clearGridSave(this.grid.id);
+        location.hash = "#/";
+      }
     };
     return [
       { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
