@@ -42,7 +42,7 @@ export function openHelp(opener?: HTMLElement) {
   };
   const item = (it: HelpItem) => {
     const lock = locked(it);
-    const det = h("div", { class: "gh-det", id: `gh-${it.id}`, hidden: true }, lock ? "Se débloque au grade Junior." : it.text);
+    const det = h("div", { class: "gh-det", id: `gh-${it.id}`, hidden: true }, lock ? "Se débloque au grade Alternant·e." : it.text);
     const dot = h("span", { class: "gh-nd", "aria-label": "nouveau", hidden: !isNew(it) });
     const b = h(
       "button",
