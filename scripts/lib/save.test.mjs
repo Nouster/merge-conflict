@@ -13,6 +13,7 @@ const base = () => ({
   tokens: 3,
   topRun: 0,
   tokenEarned: false,
+  comboToken: false,
   mysteryFound: false,
   mysteryBonus: 0,
   mysteryEarly: false,
