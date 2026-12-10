@@ -14,6 +14,7 @@ import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
+import { TOKEN_POINTS, comboReward, openingTokens } from "./tokencore";
 import { SAVE_VERSION, parseSave, worthSaving, type GameSave } from "./savecore";
 import { clearGridSave, loadGridSave, saveGridState } from "./storage";
 import { octicon } from "./octicons";
@@ -191,7 +192,11 @@ export class Game {
     // #214 Les ◆ gagnées avec les fiches testées s'ajoutent aux jetons de la grille suivante (ni Hotfix, ni git init)
     if (!hotfix && opts.tokens === undefined) {
       this.bonusTokens = takeBonusTokens();
-      this.tokens += this.bonusTokens;
+      // #277 Plafond de 5 en main : l'excédent des fiches testées devient des points
+      const o = openingTokens(this.tokens, this.bonusTokens);
+      this.tokens = o.tokens;
+      this.openingPoints = o.points;
+      this.bonusKept = Math.max(0, o.tokens - this.rules.tokens);
     }
     this.root = h("div", { class: hotfix ? "game hotfix" : "game" });
     this.build();
@@ -205,11 +210,19 @@ export class Game {
     if (this.opts.resume && !this.hotfix) window.addEventListener("pagehide", this.persist);
     const saved = this.opts.resume && !this.hotfix ? parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length) : null;
     if (saved) this.applySave(saved);
+    else if (this.openingPoints) {
+      this.score += this.openingPoints;
+      this.shownScore = this.score;
+      this.refreshStats();
+    }
     // Le navigateur n'autorise le son qu'après un geste du joueur : la musique part alors (mute.ts)
     sound.setLevel(0);
     if (!this.hotfix) sound.startMusic(trackFor(this.grid.theme)); // #221 la piste de la branche ; #204 le Hotfix a sa propre musique
     this.emit({ type: "start", level: this.grid.level });
-    if (this.bonusTokens) this.flashGauge(`fiches testées : +${this.bonusTokens} jeton${this.bonusTokens > 1 ? "s" : ""} ◆`, "tok");
+    if (this.bonusTokens) {
+      const kept = this.bonusKept, extra = this.openingPoints;
+      this.flashGauge(extra ? `◆ plein : ${kept ? `+${kept} jeton${kept > 1 ? "s" : ""} et ` : ""}+${extra} points` : `fiches testées : +${kept} jeton${kept > 1 ? "s" : ""} ◆`, "tok");
+    }
   }
 
   /** #273 « Abandonner la grille » : on ne garde rien. */
@@ -228,6 +241,7 @@ export class Game {
       tokens: this.tokens,
       topRun: this.topRun,
       tokenEarned: this.tokenEarned,
+      comboToken: this.comboTokenGiven,
       mysteryFound: this.mysteryFound,
       mysteryBonus: this.mysteryBonus,
       mysteryEarly: this.mysteryEarly,
@@ -254,7 +268,11 @@ export class Game {
     this.streak = s.streak;
     this.bestStreak = s.bestStreak;
     this.errors = s.errors;
-    this.tokens = s.tokens + this.bonusTokens; // les ◆ gagnées depuis s'ajoutent
+    // les ◆ gagnées depuis s'ajoutent, sous le plafond ; l'excédent devient des points
+    const o = openingTokens(s.tokens, this.bonusTokens);
+    this.tokens = o.tokens;
+    this.score += o.points;
+    this.comboTokenGiven = s.comboToken === true;
     this.topRun = s.topRun;
     this.tokenEarned = s.tokenEarned;
     this.mysteryBonus = s.mysteryBonus;
@@ -307,6 +325,11 @@ export class Game {
 
   /** #214 Jetons ◆ gagnés avec les fiches testées, ajoutés à cette grille. */
   private bonusTokens = 0;
+  /** #277 Ceux qui tiennent sous le plafond, et les points de l'excédent. */
+  private bonusKept = 0;
+  private openingPoints = 0;
+  /** #277 Le jeton de combo de la grille est déjà tombé (les séries suivantes rapportent des points). */
+  private comboTokenGiven = false;
 
   private emit(e: GameEvent) {
     try {
@@ -550,7 +573,7 @@ export class Game {
         h("span", { class: "sr-only" }, "combo "),
         this.stats.combo,
       ),
-      h("span", { class: "stat hc hc-tok", title: "Jetons de debug" }, h("span", { class: "sr-only" }, "jetons "), this.stats.tokens),
+      h("span", { class: "stat hc hc-tok", title: "Jetons de debug · 5 au maximum, le surplus devient +100" }, h("span", { class: "sr-only" }, "jetons "), this.stats.tokens),
       h("span", { class: "stat hc hc-err", title: "Erreurs" }, h("span", { "aria-hidden": "true" }, "✗ "), h("span", { class: "sr-only" }, "erreurs "), this.stats.errors),
     );
     this.logCount = h("span", {}, "0");
@@ -1013,9 +1036,7 @@ export class Game {
         // #128 Tenir git push --force pendant 2 mots rend un jeton de debug
         if (this.multiplier() >= SCORE.combo[SCORE.combo.length - 1] && ++this.topRun >= COMBO_TOKEN_WORDS) {
           this.topRun = 0;
-          this.tokens++;
-          this.tokenEarned = true;
-          this.emit({ type: "token" });
+          this.comboReward();
         }
       }
     }
@@ -1060,6 +1081,22 @@ export class Game {
       this.nextWord(1);
     }
   }
+
+  /** #277 Série tenue à ×3 : un jeton par grille (sous le plafond de 5), ensuite +100 points. */
+  private comboReward() {
+    const r = comboReward(this.tokens, this.comboTokenGiven);
+    this.comboTokenGiven = true;
+    if (r === "token") {
+      this.tokens++;
+      this.tokenEarned = true;
+      this.emit({ type: "token" });
+      return;
+    }
+    this.score += TOKEN_POINTS;
+    this.pointsMsg = r === "full" ? `◆ plein · +${TOKEN_POINTS}` : `série tenue · +${TOKEN_POINTS}`;
+  }
+  /** Message de la jauge pour des points de combo, montré avec le reste du combo. */
+  private pointsMsg = "";
 
   private multiplier() {
     return SCORE.combo[Math.min(this.streak, SCORE.combo.length - 1)];
@@ -1573,6 +1610,19 @@ export class Game {
         t.classList.remove("tok-gain");
         void t.offsetWidth;
         t.classList.add("tok-gain");
+      }, reducedMotion() ? 0 : delay);
+    }
+    if (this.pointsMsg) {
+      const msg = this.pointsMsg;
+      this.pointsMsg = "";
+      window.setTimeout(() => {
+        this.flashGauge(msg, "tok");
+        try {
+          const r = this.fx.rel(this.stats.tokens);
+          this.fx.float(`+${TOKEN_POINTS}`, "#f0b429", { x: r.left, y: r.top }, this.stats.score);
+        } catch {
+          /* le flottant est un plus */
+        }
       }, reducedMotion() ? 0 : delay);
     }
     const replay = (cls: string) => {

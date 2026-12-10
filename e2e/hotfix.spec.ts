@@ -199,7 +199,7 @@ test("jetons de debug du hotfix : 1 au grade Junior", async ({ page }) => {
   await seedHotfix(page);
   await page.goto("./#/");
   await startHotfix(page);
-  await expect(page.locator(".stats .stat[title='Jetons de debug'] strong")).toHaveText("◆");
+  await expect(page.locator(".stats .stat[title^='Jetons de debug'] strong")).toHaveText("◆");
 });
 
 test("animations réduites : le flash et le −5 s disparaissent après 1,5 s", async ({ page }) => {

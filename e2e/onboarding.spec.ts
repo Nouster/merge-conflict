@@ -67,7 +67,7 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   await expect(bubble(page)).toContainText("4/8");
   await ok(page);
   await commit(page, "BRANCH");
-  await expect(bubble(page)).toContainText("Touche lettre : 1 jeton ◆ par lettre. ×3 sur 2 mots : +1 jeton.");
+  await expect(bubble(page)).toContainText("Touche lettre : 1 jeton ◆ par lettre. ×3 sur 2 mots : +1 jeton (une fois par grille, 5 au plus).");
   await expect(bubble(page)).toContainText("5/8");
   await bubble(page).getByRole("button", { name: "Révéler une lettre" }).click();
   await expect(page.locator(".cell.revealed")).toHaveCount(1);

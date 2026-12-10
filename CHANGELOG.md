@@ -7,6 +7,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Next release
 
 - feat: SQL now has 5 grids per level instead of 1 (filtering, creating tables, counting and sorting, joins of every kind, clean data, data modelling, window functions, transactions, performance, security), with 123 new notion cards. Each grid mixes new notions with a few you have already met, clued from a different angle
+- feat: Fewer debug tokens: you start a grid with 3, 2 or 1 tokens depending on the level, holding ×3 for 2 words gives one token per grid (the next times give +100 points) and you can hold 5 at most, the extra turns into +100 points each
 - fix: A grid you leave before finishing is now saved and resumes where you left it: found words, letters, score, combo, tokens and errors are back, with a short « Grille reprise ». Finishing the grid or choosing « Abandonner la grille » clears it
 - feat: Git now has 5 grids per level instead of 1 (levels 1 to 3: preparing a commit, branches, sharing code, merging and conflicts, pull requests, remotes, branching strategies, repository internals, rewriting history, signing and security, large repositories), with 107 new notion cards. Each grid mixes new notions with a few you have already met, clued from a different angle
 - feat: POO level 3 now has 5 grids instead of 1 (generics and functional style, copy and identity, concurrency, reading someone else's code), with 40 new notion cards. Each grid mixes new notions with a few you have already met, clued from a different angle
