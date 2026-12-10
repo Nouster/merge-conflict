@@ -174,10 +174,8 @@ test("#81 téléphone : pas de panneau, un appui lance directement le niveau", a
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
   await expect(page.locator(".gg-detail")).toBeHidden();
-  const niveau2 = page.locator('.gitgraph a.level:not(.sgrid)[href$="/2"]').first(); // un niveau 2 encore en une seule grille
-  const theme = (await niveau2.getAttribute("data-theme"))!;
-  await niveau2.tap();
-  await expect(page).toHaveURL(new RegExp(`#/${theme}/2$`));
+  await page.locator('.gitgraph a.level[href="#/devops/2"]').tap();
+  await expect(page).toHaveURL(/#\/devops\/2$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
 

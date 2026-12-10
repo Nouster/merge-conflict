@@ -57,37 +57,33 @@ test("ordinateur : le prochain niveau est sélectionné, un clic montre le déta
   await expect(detail.locator("h3")).toHaveText(/^Niveau 1 · (grille 1 · )?Les fondations$/);
   await expect(detail.getByRole("link", { name: /Jouer/ })).toHaveAttribute("href", "#/poo/1");
 
-  // Une branche dont le niveau 2 tient encore en une seule grille (les branches à 5 grilles par niveau le verrouillent)
-  const niveau2 = page.locator('.gitgraph a.level:not(.sgrid)[href$="/2"]').first();
-  const theme = (await niveau2.getAttribute("data-theme"))!;
-  await niveau2.click();
+  const devops2 = page.locator('.gitgraph a.level[href="#/devops/2"]');
+  await devops2.click();
   await expect(page).toHaveURL(/#\/$/);                      // pas de navigation au premier clic
-  await expect(niveau2).toHaveClass(/sel/);
-  await expect(niveau2).toHaveAttribute("aria-current", "true");
-  await expect(detail.locator("h3")).toHaveText(`Niveau 2 · ${loadGrid(theme, 2).title}`);
-  await expect(detail).toContainText(`feature/${theme}`);
-  await niveau2.click();                                          // second clic : on joue
-  await expect(page).toHaveURL(new RegExp(`#/${theme}/2$`));
+  await expect(devops2).toHaveClass(/sel/);
+  await expect(devops2).toHaveAttribute("aria-current", "true");
+  await expect(detail.locator("h3")).toHaveText("Niveau 2 · Conteneurs et livrables");
+  await expect(detail).toContainText("feature/devops");
+  await devops2.click();                                          // second clic : on joue
+  await expect(page).toHaveURL(/#\/devops\/2$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
 
 test("ordinateur : bouton du panneau et clavier (Entrée pour choisir, Entrée pour jouer)", async ({ page }) => {
   await seed(page, {});
   await page.goto("./#/");
-  // Une branche dont le niveau 3 tient encore en une seule grille (les branches à 5 grilles par niveau le verrouillent)
-  const niveau3 = page.locator('.gitgraph a.level:not(.sgrid)[href$="/3"]').first();
-  const theme = (await niveau3.getAttribute("data-theme"))!;
-  await niveau3.focus();
+  const git3 = page.locator('.gitgraph a.level[href="#/devops/3"]');
+  await git3.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator(".gg-detail h3")).toHaveText(`Niveau 3 · ${loadGrid(theme, 3).title}`);
+  await expect(page.locator(".gg-detail h3")).toHaveText(`Niveau 3 · ${loadGrid("devops", 3).title}`);
   await expect(page).toHaveURL(/#\/$/);
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(new RegExp(`#/${theme}/3$`));
+  await expect(page).toHaveURL(/#\/devops\/3$/);
 
   await page.goto("./#/");
-  await page.locator(`.gitgraph a.level[href="#/${theme}/1"]`).click();
+  await page.locator('.gitgraph a.level[href="#/devops/1"]').click();
   await page.locator(".gg-detail .gg-play").click();
-  await expect(page).toHaveURL(new RegExp(`#/${theme}/1$`));
+  await expect(page).toHaveURL(/#\/devops\/1$/);
 });
 
 test("#267 HEAD marque ce qu'il reste à jouer, un seul marqueur, y compris quand tout est fini", async ({ page }) => {
