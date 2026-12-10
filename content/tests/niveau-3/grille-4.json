@@ -1,0 +1,122 @@
+{
+  "theme": "tests",
+  "level": 3,
+  "title": "Analyser sans exécuter",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "ANALYSE",
+    "clue": "___ statique : examiner le code sans l'exécuter, pour y repérer des bugs.",
+    "fact": "Le compilateur en fait déjà une petite : il refuse un type incompatible avant toute exécution."
+  },
+  "words": [
+    {
+      "answer": "COMPLEXITE",
+      "clue": "___ cyclomatique : le nombre de chemins dans une méthode ; au-delà de 10, on découpe.",
+      "alt": ["Mesure de la difficulté d'un code : plus de `if` et de boucles, plus elle monte."],
+      "fact": "Elle donne aussi le nombre minimal de tests pour passer par chaque chemin."
+    },
+    {
+      "answer": "CHECKSTYLE",
+      "clue": "Outil Java qui vérifie la forme : indentation, noms, longueur des lignes.",
+      "alt": ["Plugin Maven qui fait échouer la construction si le code ne suit pas les règles de forme."],
+      "fact": "Il fournit les règles de Google et de Sun prêtes à l'emploi."
+    },
+    {
+      "answer": "SPOTBUGS",
+      "clue": "Outil qui cherche des bugs probables dans le bytecode Java, comme un `null` oublié.",
+      "alt": ["Successeur de FindBugs : il lit les `.class` et signale les erreurs classiques."],
+      "fact": "Il repère par exemple un `equals` redéfini sans `hashCode`."
+    },
+    {
+      "answer": "PMD",
+      "clue": "Analyseur Java de trois lettres : variables inutiles, blocs `catch` vides, copier-coller.",
+      "alt": ["Outil qui repère le code inutilisé, les `catch` vides et les duplications."],
+      "fact": "Son module CPD (Copy/Paste Detector) détecte le code dupliqué."
+    },
+    {
+      "answer": "FORMATAGE",
+      "clue": "Indentation, espaces, retours à la ligne : un outil l'applique tout seul.",
+      "alt": ["Mise en forme du code, à confier à un outil plutôt qu'à des débats en relecture."],
+      "fact": "Un format automatique supprime les différences de style des diffs."
+    },
+    {
+      "answer": "REVUE",
+      "clue": "___ de code : un collègue relit la modification avant qu'elle soit fusionnée.",
+      "alt": ["Relecture humaine d'une pull request, complément des outils automatiques."],
+      "fact": "Les outils traitent la forme : elle peut alors se concentrer sur le fond."
+    },
+    {
+      "answer": "GATE",
+      "clue": "Quality ___ : la barrière qui bloque une PR si les critères de qualité ne sont pas tenus.",
+      "alt": ["Mot anglais de la « porte » de qualité : nouveaux bugs, duplication, tests manquants."],
+      "fact": "Elle juge surtout le nouveau code, pour ne pas bloquer à cause de l'ancien."
+    },
+    {
+      "answer": "HOTSPOT",
+      "clue": "Security ___ : code sensible à relire par un humain, sans être forcément une faille.",
+      "alt": ["Zone de code signalée comme sensible pour la sécurité, à vérifier à la main."],
+      "fact": "Un mot de passe dans le code ou une regex trop gourmande en sont des exemples."
+    },
+    {
+      "answer": "SPOTLESS",
+      "clue": "Plugin Maven et Gradle qui reformate le code : `mvn ___:apply`.",
+      "alt": ["Outil qui applique le format choisi et fait échouer la CI s'il n'est pas respecté."],
+      "fact": "Il peut utiliser google-java-format, Prettier ou d'autres moteurs."
+    },
+    {
+      "answer": "SEVERITE",
+      "clue": "Bloquant, critique, majeur, mineur : la ___ d'un problème signalé par l'analyse.",
+      "alt": ["Niveau de gravité d'une alerte, pour traiter d'abord le plus urgent."],
+      "fact": "Trop d'alertes mineures noient les importantes : on règle les outils."
+    },
+    {
+      "answer": "STYLE",
+      "clue": "Guide de ___ : règles communes de nommage et de mise en forme pour toute l'équipe.",
+      "alt": ["Manière d'écrire le code ; un outil vérifie qu'elle est la même partout."],
+      "fact": "Google publie le sien pour Java, souvent repris tel quel par les équipes."
+    },
+    {
+      "answer": "SONAR",
+      "clue": "Plateforme qui réunit bugs, failles, duplication et tests sur un tableau de bord.",
+      "alt": ["Plateforme d'analyse branchée sur chaque pull request, qui note le code de A à E."],
+      "fact": "Elle note le code de A à E sur la fiabilité, la sécurité et la maintenabilité."
+    },
+    {
+      "answer": "LINT",
+      "clue": "Outil d'analyse qui signale les erreurs probables et les écarts de forme.",
+      "alt": ["Le nom vient d'un outil Unix de 1978 qui « épluchait » le code C."],
+      "fact": "ESLint pour JavaScript et Checkstyle pour Java en sont des descendants."
+    },
+    {
+      "answer": "COUVERTURE",
+      "clue": "La plateforme de qualité l'affiche, mais ne la calcule pas : elle lit le rapport.",
+      "alt": ["Pourcentage de code exécuté par les tests, souvent exigé sur le nouveau code."],
+      "fact": "La Quality Gate par défaut de SonarQube demande 80 % sur le code nouveau."
+    },
+    {
+      "answer": "SEUIL",
+      "clue": "Valeur limite d'une règle : au-delà de 15 en complexité cognitive, alerte.",
+      "alt": ["Limite chiffrée qui déclenche une alerte ou bloque la PR."],
+      "fact": "Trop strict, il pousse à contourner la règle ; trop lâche, il ne sert à rien."
+    },
+    {
+      "answer": "MORT",
+      "clue": "Code ___ : un analyseur repère la méthode privée que rien n'appelle.",
+      "alt": ["Se dit d'un code jamais appelé, que l'analyse statique sait détecter."],
+      "fact": "Le supprimer réduit le code à lire, à tester et à maintenir."
+    },
+    {
+      "answer": "JACOCO",
+      "clue": "Il compte les lignes exécutées par les tests ; la plateforme de qualité lit son rapport.",
+      "alt": ["Agent Java qui instrumente le bytecode pour compter les lignes exécutées."],
+      "fact": "Son nom vient de « Java Code Coverage »."
+    },
+    {
+      "answer": "METRIQUE",
+      "clue": "Duplication, complexité, dette : chaque indicateur suivi par l'analyse en est une.",
+      "alt": ["Valeur mesurée sur le code, à suivre dans le temps plutôt qu'à un instant."],
+      "fact": "La tendance compte plus que le chiffre : une dette qui baisse est une bonne nouvelle."
+    }
+  ]
+}
