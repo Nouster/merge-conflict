@@ -247,6 +247,8 @@ h2::before { content: "## "; color: var(--line); }
 .clue-list li:hover { background: var(--bg2); }
 .clue-list li.active { background: var(--bg3); border-left-color: var(--info); }
 .clue-list li.done { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ours); }
+/* #297 un jeton (JWT, hash) en code dans une définition passe à la ligne au lieu d'élargir la page sur 320 px */
+.clue-list li code, .clue-text code { overflow-wrap: anywhere; }
 .log { list-style: none; padding: 0; margin: 0; font-size: 0.82rem; }
 .log li { border-left: 2px solid var(--ours); padding: 0.2rem 0 0.4rem 0.6rem; margin-bottom: 0.4rem; }
 .commit { display: flex; gap: 0.5rem; font-family: var(--mono); align-items: baseline; }

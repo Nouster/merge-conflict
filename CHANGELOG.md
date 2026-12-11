@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Three new branches are open: Web & API, Sécurité and Infrastructure as Code, each with 3 levels of 5 grids, their notion cards and their own soundtrack
 - fix: On a busy device, the intro chimes and the home music now stay exactly in time when you tap « Jouer → »
 - feat: IaC now has 5 grids per level instead of 1 (writing a playbook, the inventory, first steps with Terraform, why code your infrastructure, Ansible variables, organising a role, Terraform state, modules and variables, testing your infrastructure, images and environments, GitOps and pipelines, governance and costs), with 135 new notion cards. Each grid mixes new notions with a few you have already met, clued from a different angle
 - feat: SQL now has 5 grids per level instead of 1 (filtering, creating tables, counting and sorting, joins of every kind, clean data, data modelling, window functions, transactions, performance, security), with 123 new notion cards. Each grid mixes new notions with a few you have already met, clued from a different angle
