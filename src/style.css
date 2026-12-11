@@ -333,10 +333,7 @@ dialog.end h2::before { content: none; }
   .logbtn { font-size: 0.72rem; padding: 0.15rem 0.4rem; }
   .wide-only { display: none; }
   .narrow-only { display: inline; }
-  /* #203 bouton muet : 44 px comme « ? », zone de toucher de 48 px */
   .topbar { gap: 0.45rem; }
-  .topbar .mutebtn { width: 44px; height: 44px; position: relative; }
-  .topbar .mutebtn::after { content: ""; position: absolute; inset: -2px; }
   /* git init : « Passer » prend la place du git log, pour garder une seule ligne */
   .topbar:has(.init-skip) .logbtn { display: none; }
   .topbar:has(.init-skip) .stats { min-width: 0; }
@@ -1587,7 +1584,7 @@ html.reduce-motion .defi-fly { display: none; }
 .nav-t i { font-style: normal; }
 .nav-s { font: .78rem var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav-ttl .hf-clock { font-size: .9rem; }
-.nav-row .helpbtn, .nav-row .mutebtn { width: 48px; height: 48px; flex: none; }
+.nav-row .helpbtn { width: 48px; height: 48px; flex: none; }
 .hud { display: flex; gap: 6px; align-items: center; justify-content: flex-start; padding: 0 20px 8px; flex-wrap: nowrap; font-size: .85rem; }
 .hud .hc { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 11px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); font: 700 .88rem var(--mono); white-space: nowrap; }
 .hud .hc .muted { font-weight: 500; font-size: .75rem; }
@@ -1634,17 +1631,16 @@ html.reduce-motion .defi-fly { display: none; }
 /* accueil et autres écrans : la même barre */
 .appnav { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 4px; height: 64px; padding: 0 12px; padding-top: env(safe-area-inset-top); background: rgba(13, 17, 23, .94); backdrop-filter: blur(8px); border-bottom: 1px solid #21262d; }
 .appnav .sp { flex: 1; }
-.appnav .helpbtn, .appnav .mutebtn { width: 48px; height: 48px; flex: none; }
+.appnav .helpbtn { width: 48px; height: 48px; flex: none; }
 .appnav .nav-ttl { padding-left: 4px; }
 
 @media (max-width: 900px) {
-  .nav-row { height: 52px; padding: 0 4px; gap: 0; }
+  .nav-row { height: 52px; padding: 0 12px 0 4px; gap: 0; }
   .nav-ttl { align-items: center; padding-left: 0; }
   .hud { justify-content: center; padding: 0 8px 6px; gap: 5px; flex: none; font-size: .8rem; }
   .hud .hc { height: 30px; padding: 0 9px; font-size: .82rem; }
-  .appnav { height: 52px; padding: 0 4px; gap: 0; }
+  .appnav { height: 52px; padding: 0 12px 0 4px; gap: 0; }
   .ab-name { display: none; }
-  .topbar.appbar .mutebtn { width: 48px; height: 48px; }
 }
 @media (max-width: 360px) {
   .hud .hc { padding: 0 7px; }
@@ -1657,6 +1653,27 @@ html.reduce-motion .defi-fly { display: none; }
   .ab-av.glow .avatar, .ab-me.glow .avatar { animation: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 5px var(--g), 0 0 18px var(--g); }
 }
 @keyframes ab-fade { 0%, 100% { opacity: 0; } 30%, 70% { opacity: 1; } }
+
+/* #304 Capsule son | profil : une seule forme ronde à droite de chaque barre */
+.ab-cap { display: flex; align-items: center; flex: none; box-sizing: border-box; height: 48px; margin-left: 4px; padding: 0 4px 0 2px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2); }
+.ab-cap .mutebtn { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--text); }
+.ab-cap .mutebtn.off { color: var(--muted); }
+.ab-cap .mutebtn:hover, .ab-cap .ab-av:hover, .ab-cap .ab-me:hover { background: var(--bg3); }
+.ab-cap .mutebtn:focus-visible, .ab-cap .ab-av:focus-visible, .ab-cap .ab-me:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--info); }
+.ab-sep { flex: none; width: 1px; height: 24px; margin: 0 2px; background: var(--line); }
+.ab-cap .ab-av { width: 52px; height: 44px; border-radius: 999px; }
+.ab-cap .ab-av .avatar { width: 32px; height: 32px; box-shadow: 0 0 0 2px var(--bg2), 0 0 0 4px var(--g); }
+.ab-cap .ab-av.on .avatar { box-shadow: 0 0 0 2px var(--bg2), 0 0 0 4px var(--g), 0 0 14px var(--g); }
+.ab-cap .ab-gt { background: var(--bg2); }
+.ab-cap .ab-me { min-height: 44px; height: 44px; border: 0; background: none; padding: 0 8px 0 6px; }
+.mutebtn.tap .w1 { animation: snd-wv .3s ease-out both; }
+.mutebtn.tap .w2 { animation: snd-wv .3s ease-out .12s both; }
+.mutebtn.tap .x { animation: snd-x .25s ease-out both; }
+@keyframes snd-wv { from { opacity: 0; stroke: var(--gold); } 60% { opacity: 1; stroke: var(--gold); } }
+@keyframes snd-x { from { opacity: 0; } }
+.ab-cap.tap { animation: cap-glow .5s ease-out both; }
+@keyframes cap-glow { 0% { border-color: var(--line); } 40% { border-color: var(--gold); box-shadow: 0 0 12px rgba(240, 180, 41, .45); } 100% { border-color: var(--line); } }
+@media (prefers-reduced-motion: reduce) { .mutebtn.tap path, .ab-cap.tap { animation: none; } }
 
 /* #272 Stickers de branche */
 .srow { display: flex; align-items: center; gap: 14px; min-height: 66px; }

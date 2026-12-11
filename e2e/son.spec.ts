@@ -50,8 +50,8 @@ test.describe("#203 Son activé par défaut", () => {
     await expect(b).toHaveAttribute("aria-pressed", "false");
     await expect(b).toHaveAccessibleName("Couper le son");
     const box = await b.boundingBox();
-    expect(box!.width).toBeGreaterThanOrEqual(48);
-    expect(box!.height).toBeGreaterThanOrEqual(48);
+    expect(box!.width).toBeGreaterThanOrEqual(44); // #304 rond de 44 px dans la capsule
+    expect(box!.height).toBeGreaterThanOrEqual(44);
     await b.click();
     await expect(b).toHaveAttribute("aria-pressed", "true");
     await expect(b).toHaveAccessibleName("Remettre le son");

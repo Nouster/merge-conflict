@@ -76,12 +76,12 @@ function route() {
     sound.leaveMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}${title} · Merge Conflict`;
     const main = page(); // d'abord l'écran (stickers vus), puis la barre et le point de l'avatar
-    app.replaceChildren(screenBar(title, [muteButton()]), main);
+    app.replaceChildren(screenBar(title, muteButton()), main);
   }
   else if (location.hash === "#/patch-notes") {
     sound.leaveMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Patch notes · Merge Conflict`;
-    app.replaceChildren(screenBar("Patch notes", [muteButton()]), patchNotesPage());
+    app.replaceChildren(screenBar("Patch notes", muteButton()), patchNotesPage());
   }
   else home();
   window.scrollTo(0, 0);
@@ -293,7 +293,7 @@ function notionCount() {
 function notions() {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Notions · Merge Conflict`;
   sound.leaveMusic();
-  app.replaceChildren(screenBar("Notions", [muteButton()]), notionsPage());
+  app.replaceChildren(screenBar("Notions", muteButton()), notionsPage());
 }
 
 function play(grid: Grid) {
