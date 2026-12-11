@@ -4,6 +4,9 @@ import { IS_DEVELOP } from "./env";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
 import { getPrefs, setPrefs } from "./settings";
+import { reducedMotion } from "./fx";
+import { rollAt, rollFrom, type Seen } from "./seencore";
+import { loadOnboarding, saveOnboarding } from "./onboarding";
 import { GRIDS, THEMES } from "./config";
 import { fichesOf } from "./fiche";
 import { isNotionUnlocked, resetNotions } from "./notions";
@@ -18,6 +21,34 @@ import { askNotificationPermission, resetHotfix } from "./hotfix";
 import { resetWordHistory } from "./wordhistory";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
+/** #300 Valeurs vues à la dernière visite (tuiles de Stats, jauge de grade du profil). */
+const SEEN_KEY = IS_DEVELOP ? "merge-conflict:develop:seen-values:v1" : "merge-conflict:seen-values:v1";
+
+function loadSeen(): Seen | null {
+  try {
+    const raw = localStorage.getItem(SEEN_KEY);
+    return raw === null ? null : (JSON.parse(raw) as Seen);
+  } catch {
+    return null;
+  }
+}
+
+function saveSeen(patch: Seen) {
+  try {
+    localStorage.setItem(SEEN_KEY, JSON.stringify({ ...loadSeen(), ...patch }));
+  } catch {
+    /* navigation privée */
+  }
+}
+
+/** git reset --hard : plus rien de vu, rien ne défile à la prochaine visite. */
+function resetSeen() {
+  try {
+    localStorage.removeItem(SEEN_KEY);
+  } catch {
+    /* navigation privée */
+  }
+}
 
 export const NAME_MAX = 20;
 /** Nom par défaut, comme le compte GitHub qui remplace un auteur inconnu. */
@@ -223,13 +254,37 @@ export function profilePage(): HTMLElement {
     "main",
     { class: "home profile" },
     h("p", { class: "pf-top" }, h("span", { class: "pf-file" }, "~/.gitconfig")),
-    h("div", { class: "pf-grid" }, h("div", { class: "pf-col" }, user, careerCard(), badgesCard(), authorCard()), h("div", { class: "pf-col" }, statsCard(), settingsCard())),
+    h("div", { class: "pf-one" }, user, gradeCard(), authorCard()),
   );
 }
 
+/** #300 Carrière : la jauge du tag en cours se remplit depuis la dernière visite. */
+function gradeCard() {
+  const prev = loadSeen();
+  return careerCard((pct) => {
+    saveSeen({ grade: pct });
+    return rollFrom(prev, { grade: pct }).grade.from;
+  });
+}
+
+/** #300 Écran Stickers : les stickers par branche ; un nouveau se décolle à l'ouverture. */
+export function stickersPage(): HTMLElement {
+  return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, badgesCard()));
+}
+
+/** #300 Écran Stats : git shortlog --stats, les compteurs défilent depuis la dernière visite. */
+export function statsPage(): HTMLElement {
+  return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, statsCard(true)));
+}
+
+/** #300 Écran Réglages : son, confort, aide, notifications, danger. */
+export function settingsPage(): HTMLElement {
+  return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, ...settingsCards()));
+}
+
 /** Interrupteur accessible (role="switch"). */
-function toggle(label: string, hint: string, get: () => boolean, set: (on: boolean) => void) {
-  const sw = h("button", { type: "button", class: "pf-switch", role: "switch", "aria-label": label });
+function toggle(label: string, hint: string, get: () => boolean, set: (on: boolean) => void, aria = label) {
+  const sw = h("button", { type: "button", class: "pf-switch", role: "switch", "aria-label": aria });
   const paint = () => sw.setAttribute("aria-checked", String(get()));
   sw.addEventListener("click", () => {
     set(!get());
@@ -244,7 +299,7 @@ function toggle(label: string, hint: string, get: () => boolean, set: (on: boole
  * refusée, l'interrupteur revient sur « non ».
  */
 function notificationsRow() {
-  const row = toggle("Notifications d'incident", "Être prévenu quand la prod tombe", () => getPrefs().notifications, (on) => {
+  const row = toggle("Incidents en prod", "Être prévenu·e quand un hotfix tombe", () => getPrefs().notifications, (on) => {
     setPrefs({ notifications: on });
     if (!on) return;
     void askNotificationPermission().then((ok) => {
@@ -252,24 +307,33 @@ function notificationsRow() {
       setPrefs({ notifications: false });
       row.querySelector(".pf-switch")?.setAttribute("aria-checked", "false");
     });
-  });
+  }, "Notifications d'incident");
   return row;
 }
 
-/** [core] : son, vibrations, animations réduites. */
-function settingsCard() {
-  return h(
-    "section",
-    { class: "pf-card pf-core", "aria-labelledby": "pf-core" },
-    h("h2", { id: "pf-core", class: "pf-sec" }, "[core]"),
-    toggle("Ambiance", "Musique lo-fi pendant la partie", () => sound.settings.ambiance, (on) => sound.set({ ambiance: on, asked: true })),
-    toggle("Effets sonores", "Frappe, commits, merge…", () => sound.settings.effets, (on) => sound.set({ effets: on, asked: true })),
-    h("p", { class: "muted small pf-mute-note" }, "Le bouton 🔊 en haut coupe tout d'un coup, sans toucher à ces réglages. Sur iPhone, le bouton silencieux est respecté."),
-    toggle("Vibrations", "Sur les téléphones qui les gèrent", () => getPrefs().vibrations, (on) => setPrefs({ vibrations: on })),
-    toggle("Animations réduites", "Moins d'effets à l'écran", () => getPrefs().reducedMotion, (on) => setPrefs({ reducedMotion: on })),
-    notificationsRow(),
-    resetRow(),
-  );
+const card = (id: string, title: string, ...rows: HTMLElement[]) =>
+  h("section", { class: `pf-card pf-${id}`, "aria-labelledby": `pf-${id}` }, h("h2", { id: `pf-${id}`, class: "pf-sec" }, title), ...rows);
+
+/** #300 Réglages : [son], [confort], [aide], [notifications], [danger]. */
+function settingsCards() {
+  return [
+    card(
+      "son",
+      "[son]",
+      toggle("Ambiance", "Musique lo-fi pendant la partie", () => sound.settings.ambiance, (on) => sound.set({ ambiance: on, asked: true })),
+      toggle("Effets sonores", "Frappe, commits, merge…", () => sound.settings.effets, (on) => sound.set({ effets: on, asked: true })),
+    ),
+    card(
+      "confort",
+      "[confort]",
+      toggle("Vibrations", "Sur les téléphones qui les gèrent", () => getPrefs().vibrations, (on) => setPrefs({ vibrations: on })),
+      toggle("Animations réduites", "Moins d'effets à l'écran", () => getPrefs().reducedMotion, (on) => setPrefs({ reducedMotion: on })),
+    ),
+    // #300 venu de git help (git config advice.hints)
+    card("aide", "[aide]", toggle("Bulles d'aide en partie", "Une bulle hint: la première fois qu'une mécanique arrive", () => !loadOnboarding().hintsOff, (on) => saveOnboarding({ hintsOff: !on }))),
+    card("notifications", "[notifications]", notificationsRow()),
+    h("section", { class: "pf-card pf-danger-card", "aria-labelledby": "pf-danger" }, h("h2", { id: "pf-danger", class: "pf-sec" }, "[danger]"), resetRow()),
+  ];
 }
 
 export interface Stats {
@@ -309,9 +373,30 @@ export function playerStats(): Stats {
 }
 
 /** git shortlog --stats : chiffres clés et une case par niveau, plus verte avec les checks. */
-function statsCard() {
+function statsCard(roll = false) {
   const s = playerStats();
+  const now = { grids: s.grids, stars: s.stars, notions: s.notions };
+  const from = rollFrom(roll ? loadSeen() : null, now);
+  if (roll) saveSeen(now);
   const tile = (value: string, label: string, cls: string) => h("div", { class: `pf-tile ${cls}` }, h("strong", {}, value), h("span", {}, label));
+  // #300 « 9/18 » : le nombre défile depuis la dernière visite (1,2 s) ; le texte final est posé tout de suite pour les lecteurs d'écran
+  const rolling = (k: keyof typeof now, total: number, label: string, cls: string) => {
+    const el = tile(`${now[k]}/${total}`, label, cls);
+    const { from: a, to: b } = from[k];
+    if (a === b || reducedMotion()) return el;
+    const strong = el.querySelector("strong")!;
+    strong.setAttribute("aria-label", `${b}/${total}`);
+    const num = h("span", { class: "roll", "aria-hidden": "true" }, String(a));
+    strong.replaceChildren(num, h("span", { "aria-hidden": "true" }, `/${total}`));
+    const t0 = performance.now();
+    const step = (t: number) => {
+      const k2 = (t - t0) / 1200;
+      num.textContent = String(rollAt(a, b, k2));
+      if (k2 < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    return el;
+  };
   return h(
     "section",
     { class: "pf-card pf-stats", "aria-labelledby": "pf-stats" },
@@ -319,10 +404,11 @@ function statsCard() {
     h(
       "div",
       { class: "pf-tiles" },
-      tile(`${s.grids}/${s.gridsTotal}`, "grilles terminées", "t-grids"),
-      tile(`${s.stars}/${s.starsTotal}`, "checks", "t-stars"),
-      tile(`${s.notions}/${s.notionsTotal}`, "notions débloquées", "t-notions"),
+      rolling("grids", s.gridsTotal, "grilles terminées", "t-grids"),
+      rolling("stars", s.starsTotal, "checks", "t-stars"),
+      rolling("notions", s.notionsTotal, "notions débloquées", "t-notions"),
       tile(s.best.toLocaleString("fr-FR"), "meilleur score", "t-best"),
+      roll ? tile("—", "série de la grille du jour", "t-soon") : null,
     ),
     h(
       "div",
@@ -374,11 +460,9 @@ function resetRow() {
     resetDefis();
     resetNgraph();
     resetTitles();
+    resetSeen();
     armed = false;
     paint();
-    document.querySelector(".pf-stats")?.replaceWith(statsCard());
-    document.querySelector(".pf-career")?.replaceWith(careerCard());
-    document.querySelector(".pf-badges")?.replaceWith(badgesCard());
     out.textContent = "HEAD is now at 0000000 Initial commit · progression effacée.";
   });
   cancel.addEventListener("click", () => {

@@ -76,8 +76,9 @@ test("git help : ouvert depuis l'accueil et depuis une partie", async ({ page },
   await quiet(page);
   await safeAreas(page, info);
   await page.goto("./#/");
-  const help = page.getByRole("button", { name: "git help : règles du jeu" }).first();
-  await help.click();
+  // #300 git help s'ouvre depuis le menu de l'avatar
+  await page.locator(".appnav .ab-me").click();
+  await page.getByRole("menuitem", { name: "git help" }).click();
   const term = page.getByRole("dialog", { name: "git help" });
   await expect(term).toBeVisible();
   await term.locator('.gh-cmd[data-help="merge"]').click();
@@ -86,7 +87,8 @@ test("git help : ouvert depuis l'accueil et depuis une partie", async ({ page },
   expect(close.x + close.width).toBeLessThanOrEqual(page.viewportSize()!.width);
   await page.keyboard.press("Escape");
   await page.goto("./#/poo/1");
-  await page.locator(".topbar .helpbtn").click();
+  await page.locator(".topbar .ab-av").click();
+  await page.getByRole("menuitem", { name: "git help" }).click();
   await expect(term).toBeVisible();
   await checkScreen(page, info, "help-partie", { shot: true });
 });

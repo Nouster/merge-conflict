@@ -311,7 +311,7 @@ const left = (k: number, i: number) => `encore ${k} notion${k > 1 ? "s" : ""}${i
  * Profil : « Carrière » lue comme `git tag --list` (#272). Par défaut trois lignes : le tag en cours (version, grade,
  * jauge, prochain tag) et le prochain tag en pointillé ; les grades passés et à venir sont repliés (« tout voir »).
  */
-export function careerCard(): HTMLElement {
+export function careerCard(fillFrom?: (pct: number) => number): HTMLElement {
   const s = gradeState();
   const cur = s.index >= 0 ? GRADES[s.index] : null;
   const nextI = s.index + 1;
@@ -333,6 +333,14 @@ export function careerCard(): HTMLElement {
   const fut = GRADES.slice(nextI + 1).map((_, k) => row(nextI + 1 + k, "fut"));
   // le tag en cours : version, grade, compteur, jauge et ce qui manque pour le prochain
   const pct = next ? Math.max(0, Math.min(100, Math.round(((count - (cur?.at ?? 0)) / (s.progress[nextI].total - (cur?.at ?? 0))) * 100))) : 100;
+  // #300 La jauge se remplit depuis la valeur vue à la dernière visite (mouvement réduit : valeur finale)
+  const from = fillFrom ? fillFrom(pct) : pct;
+  const bar = h("i", { style: `width: ${from}%` });
+  const gauge = h("div", { class: "career-gauge", "aria-hidden": "true" }, bar);
+  if (from !== pct) {
+    if (reducedMotion()) bar.style.width = `${pct}%`;
+    else requestAnimationFrame(() => requestAnimationFrame(() => (bar.style.width = `${pct}%`)));
+  }
   const curRow = h(
     "li",
     { class: "career-step cur", style: `--c: ${cur?.color ?? "#6e7681"}; --nc: ${next?.color ?? cur?.color ?? "#6e7681"}`, "aria-current": "true", "aria-label": `Tag en cours : ${cur?.name ?? "sans grade"}, version ${s.version}` },
@@ -340,7 +348,7 @@ export function careerCard(): HTMLElement {
     h("span", { class: "career-ver" }, s.version),
     h("span", { class: "career-name" }, cur?.name ?? "Sans grade"),
     h("span", { class: "career-at" }, `${count} notion${count > 1 ? "s" : ""} ${s.unit}`),
-    h("div", { class: "career-gauge", "aria-hidden": "true" }, h("i", { style: `width: ${pct}%` })),
+    gauge,
     h("span", { class: "career-nxt" }, ...(next ? ["Prochain tag : ", h("b", { style: `color: ${next.color}` }, next.name), ` à ${s.progress[nextI].total} · ${left(s.progress[nextI].total - count, nextI)}`] : ["Tu as atteint le plus haut grade."])),
   );
   const nextRow = next ? row(nextI, "next") : null;

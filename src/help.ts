@@ -1,8 +1,8 @@
-// #174 git help : toutes les règles dans une fenêtre de terminal, à un tap du bouton « ? » (accueil et partie).
+// #174 git help : toutes les règles dans une fenêtre de terminal, ouverte depuis le menu de l'avatar (#300).
 import { h } from "./dom";
 import { gradeState } from "./grades";
 import { HOTFIX_GRADE } from "./hotfixcore";
-import { HELP, HELP_CHANGE, loadOnboarding, markRead, saveOnboarding, type HelpItem } from "./onboarding";
+import { HELP, HELP_CHANGE, loadOnboarding, markRead, type HelpItem } from "./onboarding";
 import { branchName } from "./profile";
 
 const CHANGE = HELP_CHANGE;
@@ -17,20 +17,6 @@ export function isNew(it: HelpItem) {
 }
 
 export const hasNew = () => HELP.some((g) => g.items.some(isNew));
-
-/** Bouton « ? » (44 px), avec un point vert quand une entrée est nouvelle. */
-export function helpButton(): HTMLElement {
-  const dot = h("span", { class: "gh-new", "aria-hidden": "true" });
-  const btn = h("button", { class: "helpbtn", type: "button", "aria-label": "git help : règles du jeu", title: "git help : règles du jeu" }, h("span", { "aria-hidden": "true" }, "?"), dot);
-  const paint = () => {
-    dot.hidden = !hasNew();
-  };
-  paint();
-  btn.addEventListener("click", () => openHelp(btn));
-  const on = () => (btn.isConnected ? paint() : document.removeEventListener(CHANGE, on));
-  document.addEventListener(CHANGE, on);
-  return btn;
-}
 
 /** La fenêtre git help -a. */
 export function openHelp(opener?: HTMLElement) {
@@ -64,18 +50,6 @@ export function openHelp(opener?: HTMLElement) {
     });
     return h("li", {}, b, det);
   };
-  const hintsBtn = h("button", { class: "gh-run", type: "button" });
-  const paintHints = () => {
-    hintsBtn.textContent = `$ git config advice.hints ${loadOnboarding().hintsOff ? "true" : "false"}`;
-  };
-  paintHints();
-  const hintsOut = h("p", { class: "gh-out", role: "status" });
-  hintsBtn.addEventListener("click", () => {
-    const off = !loadOnboarding().hintsOff;
-    saveOnboarding({ hintsOff: off });
-    hintsOut.textContent = off ? "Bulles coupées." : "Bulles réactivées.";
-    paintHints();
-  });
   const closeBtn = h("button", { class: "gh-close", type: "button", "aria-label": "Fermer git help" }, "✕");
   closeBtn.addEventListener("click", close);
   const overlay = h(
@@ -91,14 +65,7 @@ export function openHelp(opener?: HTMLElement) {
         h("p", { class: "gh-p" }, "$ git help -a"),
         h("p", { class: "gh-intro" }, "Commandes de Merge Conflict (touche une ligne pour la lire)"),
         ...HELP.flatMap((g) => [h("p", { class: "gh-grp" }, `# ${g.name}`), h("ul", { class: "gh-list" }, ...g.items.map(item))]),
-        h("p", { class: "gh-grp" }, "# Bulles en partie"),
-        h(
-          "p",
-          { class: "gh-txt" },
-          "Une bulle hint: apparaît une seule fois, la première fois qu'une mécanique arrive en vraie partie (premier conflit, premier palier de combo, premier jeton gagné, premier niveau 2 ou 3).",
-        ),
-        hintsBtn,
-        hintsOut,
+        h("p", { class: "gh-grp" }, "# Tutoriel"),
         h(
           "button",
           {
