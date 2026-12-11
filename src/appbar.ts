@@ -270,19 +270,22 @@ export function homeBar(mute: HTMLElement): HTMLElement {
     "header",
     { class: "appnav" },
     h("span", { class: "sp" }),
-    mute,
-    profileButton(homeMenu),
+    capsule(mute, profileButton(homeMenu)),
   );
 }
 
+/** #304 Capsule de la barre du haut : son | profil. Deux boutons séparés ; la capsule n'est qu'un décor. */
+export function capsule(mute: HTMLElement | null, profile: HTMLElement): HTMLElement {
+  return h("div", { class: "ab-cap" }, mute, mute ? h("span", { class: "ab-sep", "aria-hidden": "true" }) : null, profile);
+}
+
 /** Autres écrans (Notions, profil, patch notes) : ‹ vers l'accueil, titre, son, avatar. */
-export function screenBar(title: string, extra: (HTMLElement | null)[] = []): HTMLElement {
+export function screenBar(title: string, mute: HTMLElement | null = null): HTMLElement {
   return h(
     "header",
     { class: "appnav" },
     h("a", { class: "back nav-b", href: "#/", "aria-label": "Retour à l'accueil" }, "‹"),
     h("div", { class: "nav-ttl" }, h("span", { class: "nav-t" }, title)),
-    ...extra,
-    avatarButton(homeMenu),
+    capsule(mute, avatarButton(homeMenu)),
   );
 }

@@ -4,7 +4,7 @@ import { trackFor } from "./musiccore";
 import { takeBonusTokens } from "./defis";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
-import { avatarButton, closeProfileMenu, helpItem, type MenuItem } from "./appbar";
+import { avatarButton, capsule, closeProfileMenu, helpItem, type MenuItem } from "./appbar";
 import { closeCompare, isCompareOpen, openCompare } from "./confusion";
 import { showBubble } from "./tips";
 import { unlockNotion } from "./notions";
@@ -551,8 +551,7 @@ export class Game {
       }, "‹"),
       h("div", { class: `nav-ttl${this.hotfix ? " hf-branch" : ""}` }, titleEl, subEl),
       ...(this.opts.topExtra ?? []),
-      muteButton(),
-      avatarButton(() => this.menuItems()),
+      capsule(muteButton(), avatarButton(() => this.menuItems())), // #304
     );
     const hud = h(
       "div",
