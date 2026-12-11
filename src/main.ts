@@ -21,6 +21,7 @@ import { closeProfileMenu, homeBar, screenBar } from "./appbar";
 import { muteButton } from "./mute";
 import { applyPrefs } from "./settings";
 import { reducedMotion } from "./fx";
+import { octicon } from "./octicons";
 import { ciRun } from "./endscreen";
 import { checkRow } from "./checks";
 import { startOffline } from "./offline";
@@ -151,11 +152,11 @@ function home() {
       h("span", { class: "theirs" }, `>>>>>>> feature/${branchName()}`),
     ),
     h("div", { class: "hero-title" }, h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict"))),
+    tagline(),
     h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount())), patchNotesButton(), installButton()),
     patchNotesBanner(),
     identityNotice(),
     hf.top,
-    h("p", { class: "lead" }, "Des mots croisés pour développeurs. Chaque case où deux mots se croisent est un conflit à résoudre. Les cases dorées cachent le ", h("strong", {}, "merge final"), " : trouve-le avant d'avoir fini la grille."),
   );
 
   // Ordinateur : un clic sélectionne le commit et ouvre le détail ; un second clic (ou le bouton) lance le niveau.
@@ -409,3 +410,27 @@ window.addEventListener("hashchange", route);
 developBanner();
 route();
 if (shouldPlayIntro()) playIntro();
+
+// #302 Accroche animée de l'accueil : « conflits » se résout, « merge » s'allume, une seule fois puis statique
+function tagline(): HTMLElement {
+  const box = h(
+    "div",
+    { class: "tagline" },
+    h("p", { class: "tl-kicker" }, "mots croisés · pour devs"),
+    h(
+      "p",
+      { class: "tl-line" },
+      "Résous les ",
+      h("span", { class: "tl-conf" }, h("span", { class: "tl-mk", "aria-hidden": "true" }, "<<<"), h("span", { class: "tl-w" }, "conflits"), h("span", { class: "tl-mk", "aria-hidden": "true" }, ">>>"), h("span", { class: "tl-ok", "aria-hidden": "true" }, " ✓")),
+      ", trouve le ",
+      h("span", { class: "tl-merge" }, "merge", h("span", { class: "tl-ico", "aria-hidden": "true", html: octicon("git-merge") })),
+      ".",
+    ),
+  );
+  if (reducedMotion()) box.classList.add("tl-done", "tl-static");
+  else {
+    box.classList.add("tl-play");
+    window.setTimeout(() => box.classList.replace("tl-play", "tl-done"), 2500);
+  }
+  return box;
+}
