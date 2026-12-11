@@ -108,14 +108,21 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   await expect(next).toContainText("5/25 notions");
   await expect(next.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "5");
   await expect(next).toContainText("Au grade Alternant·e, la prod commence à tomber…");
-  await expect(bubble(page)).toContainText("Chaque notion débloquée te fait monter en grade, sur toutes les branches. Les règles restent dans git help ?.");
+  // #300 la bulle hint: désigne l'avatar, une seule fois, avant la dernière bulle
+  await expect(bubble(page)).toHaveText(/hint: git help, ton profil et tes réglages sont dans ce menu\./);
+  await expect(bubble(page)).toHaveAttribute("aria-live", "polite");
+  const ring = (await page.locator(".tip-ring").boundingBox())!;
+  const av = (await page.locator(".appnav .ab-me").boundingBox())!;
+  expect(Math.abs(ring.x + 4 - av.x)).toBeLessThan(2);
+  await bubble(page).getByRole("button", { name: "Compris" }).click();
+  await expect(bubble(page)).toContainText("Chaque notion débloquée te fait monter en grade, sur toutes les branches. Les règles restent dans git help.");
   await expect(bubble(page)).toContainText("8/8");
   await bubble(page).getByRole("button", { name: "Jouer" }).click();
   await expect(page).toHaveURL(/#\/poo\/1$/);
   // le tutoriel n'est jamais rejoué de lui-même, et ses bulles ne reviennent pas en partie
   const s = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), KEY);
   expect(s.init).toBe("done");
-  expect(s.tips).toEqual(expect.arrayContaining(["commit", "combo", "conflit"]));
+  expect(s.tips).toEqual(expect.arrayContaining(["commit", "combo", "conflit", "menu"]));
   // #213 les 5 notions sont de vraies fiches Git, et la promotion ne revient pas
   const notions = await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:notions:v1")!));
   expect(notions.git.sort()).toEqual(["BRANCHE", "COMMIT", "GIT", "INIT", "MERGE"]);
@@ -145,14 +152,15 @@ test("git help : règles groupées, formule du merge final, hotfix verrouillé, 
   await seedOnce(page, { [KEY]: { init: "done" } });
   await page.goto("./#/");
   await expect(page.locator(".how")).toHaveCount(0); // plus de bloc de règles sur l'accueil
-  const help = page.getByRole("button", { name: "git help : règles du jeu" });
-  const box = (await help.boundingBox())!;
-  expect(box.width).toBeGreaterThanOrEqual(44);
-  expect(box.height).toBeGreaterThanOrEqual(44);
-  await help.click();
+  // #300 git help s'ouvre depuis le menu de l'avatar
+  const help = async () => {
+    await page.locator(".appnav .ab-me").click();
+    await page.getByRole("menuitem", { name: "git help" }).click();
+  };
+  await help();
   const term = page.getByRole("dialog", { name: "git help" });
   await expect(term).toContainText("$ git help -a");
-  for (const g of ["# Grille", "# Niveaux", "# Combo", "# Jetons ◆", "# Merge final", "# Checks", "# Hotfix", "# Bulles en partie"]) await expect(term).toContainText(g);
+  for (const g of ["# Grille", "# Niveaux", "# Combo", "# Jetons ◆", "# Merge final", "# Checks", "# Hotfix", "# Tutoriel"]) await expect(term).toContainText(g);
   await expect(term.locator("#gh-merge")).toBeHidden();
   await term.locator('.gh-cmd[data-help="merge"]').click();
   await expect(term.locator("#gh-merge")).toContainText("300 + 700 × la part des cases encore vides : grille vide +1000, moitié vide +650, grille finie +300");
@@ -162,7 +170,7 @@ test("git help : règles groupées, formule du merge final, hotfix verrouillé, 
   await expect(term).not.toContainText(/token/i);
   await page.keyboard.press("Escape");
   await expect(term).toHaveCount(0);
-  await help.click();
+  await help();
   await page.getByRole("button", { name: "$ git init --replay" }).click();
   await expect(page).toHaveURL(/#\/init$/);
   await expect(bubble(page)).toContainText("1/8");
@@ -175,14 +183,19 @@ test("en vraie partie : la bulle du niveau 2 s'affiche une seule fois, et marque
   await open(page, g2);
   await expect(bubble(page)).toContainText("Niveau 2 : définitions détournées.");
   await ok(page);
-  await expect(page.locator(".topbar .helpbtn .gh-new")).toBeVisible();
-  await page.locator(".topbar .helpbtn").click();
+  // #300 le point de nouveauté passe sur l'avatar et sur l'entrée git help du menu
+  await expect(page.locator(".topbar .ab-av .ab-dot")).toBeVisible();
+  await expect(page.locator(".topbar .ab-av")).toHaveAttribute("aria-label", /nouveauté dans git help/);
+  await page.locator(".topbar .ab-av").click();
+  await expect(page.getByRole("menuitem", { name: /git help/ }).locator(".ab-pd")).toBeVisible();
+  await page.getByRole("menuitem", { name: /git help/ }).click();
   const entry = page.locator('.gh-cmd[data-help="niveau2"]');
   await expect(entry.locator(".gh-nd")).toBeVisible();
   await entry.click();
   await expect(entry.locator(".gh-nd")).toBeHidden();
   await page.getByRole("button", { name: "Fermer git help" }).click();
-  await expect(page.locator(".topbar .helpbtn .gh-new")).toBeHidden();
+  await expect(page.locator(".topbar .ab-av .ab-dot")).toBeHidden();
+  await expect(page.locator(".topbar .ab-av")).not.toHaveAttribute("aria-label", /nouveauté/);
   await page.reload();
   await expect(page.locator(".grid")).toBeVisible();
   await page.waitForTimeout(500);
@@ -206,15 +219,16 @@ test("en vraie partie : le premier conflit au niveau 1 montre sa bulle, une seul
   await solveWord(page, g1, w0);
 });
 
-test("git config advice.hints false coupe les bulles", async ({ page }) => {
+test("Réglages : Bulles d'aide en partie coupées, plus aucune bulle (#300)", async ({ page }) => {
   await noIntro(page);
   await seedOnce(page, { [KEY]: { init: "done" } });
-  await page.goto("./#/");
-  await page.getByRole("button", { name: "git help : règles du jeu" }).click();
-  await page.getByRole("button", { name: "$ git config advice.hints false" }).click();
-  await expect(page.locator(".gh-out")).toHaveText("Bulles coupées.");
-  await expect(page.getByRole("button", { name: "$ git config advice.hints true" })).toBeVisible();
-  await page.getByRole("button", { name: "Fermer git help" }).click();
+  await page.goto("./#/reglages");
+  const sw = page.getByRole("switch", { name: "Bulles d'aide en partie" });
+  await expect(sw).toHaveAttribute("aria-checked", "true");
+  await sw.click();
+  await expect(sw).toHaveAttribute("aria-checked", "false");
+  await page.reload();
+  await expect(sw).toHaveAttribute("aria-checked", "false");
   await open(page, loadGrid("poo", 2));
   await page.waitForTimeout(600);
   await expect(bubble(page)).toHaveCount(0);

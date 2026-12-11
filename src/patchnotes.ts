@@ -9,6 +9,9 @@ const KEY = IS_DEVELOP ? "merge-conflict:develop:patchnotes-seen:v1" : "merge-co
 /** Ce qui identifie la dernière nouveauté : la première version et son nombre de lignes. */
 const signature = () => (releases[0] ? `${releases[0].version}:${releases[0].items.length}` : "");
 
+/** #300 La dernière version publiée (« v1.5.0 »), à droite de Patch notes dans le menu de l'avatar. */
+export const latestVersion = () => releases.find((r) => r.version !== UPCOMING)?.version;
+
 export function hasNewPatchNotes(): boolean {
   if (!releases.length) return false;
   try {

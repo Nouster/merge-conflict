@@ -151,7 +151,8 @@ test("page Notions : filtres toutes / à tester / testées", async ({ page }) =>
 test("git help : la section Vrai ou faux des fiches", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
-  await page.locator(".helpbtn").first().click();
+  await page.locator(".appnav .ab-me").click();
+  await page.getByRole("menuitem", { name: "git help" }).click();
   await expect(page.locator(".gh-grp", { hasText: "Vrai ou faux des fiches" })).toBeVisible();
 });
 

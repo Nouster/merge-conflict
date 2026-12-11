@@ -4,7 +4,7 @@ import { trackFor } from "./musiccore";
 import { takeBonusTokens } from "./defis";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
-import { avatarButton, closeProfileMenu, type MenuItem } from "./appbar";
+import { avatarButton, capsule, closeProfileMenu, helpItem, type MenuItem } from "./appbar";
 import { closeCompare, isCompareOpen, openCompare } from "./confusion";
 import { showBubble } from "./tips";
 import { unlockNotion } from "./notions";
@@ -384,7 +384,7 @@ export class Game {
     document.querySelector(".ab-bub")?.remove();
   }
 
-  /** #239 Menu du profil en partie : profil, notions, git log, abandonner la grille. */
+  /** #239 Menu du profil en partie : profil, notions, git log, git help, abandonner la grille. */
   private menuItems(): MenuItem[] {
     const n = this.words.filter((w) => w.solved).length;
     const leave = () => {
@@ -400,6 +400,7 @@ export class Game {
       { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
       { icon: "book", label: "Notions", run: () => (location.hash = "#/notions") },
       { icon: "history", label: "git log", right: `${n} anecdote${n > 1 ? "s" : ""}`, run: () => this.showLog() },
+      helpItem(), // #300 git help quitte la barre du haut
       { icon: "sign-out", label: "Abandonner la grille", run: leave },
     ];
   }
@@ -550,8 +551,7 @@ export class Game {
       }, "‹"),
       h("div", { class: `nav-ttl${this.hotfix ? " hf-branch" : ""}` }, titleEl, subEl),
       ...(this.opts.topExtra ?? []),
-      muteButton(),
-      avatarButton(() => this.menuItems()),
+      capsule(muteButton(), avatarButton(() => this.menuItems())), // #304
     );
     const hud = h(
       "div",

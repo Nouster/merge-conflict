@@ -13,19 +13,19 @@ import { levelInfo, levelUnlocked, ringLabel } from "./levelcore";
 import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
-import { nextBadgeLine } from "./badges";
+import { ensureStickersSeen, nextBadgeLine } from "./badges";
 import { ensureGradeSeen, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
 import { clearGridSave, discoverTrack, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
-import { branchName, identityNotice, profilePage } from "./profile";
+import { branchName, identityNotice, profilePage, settingsPage, statsPage, stickersPage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
 import { muteButton } from "./mute";
 import { applyPrefs } from "./settings";
 import { reducedMotion } from "./fx";
+import { octicon } from "./octicons";
 import { ciRun } from "./endscreen";
 import { checkRow } from "./checks";
 import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
-import { helpButton } from "./help";
 import { closeBubble, gameTips } from "./tips";
 import { needsInit, loadOnboarding } from "./onboarding";
 import { playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
@@ -38,6 +38,7 @@ const app = document.getElementById("app")!;
 applyPrefs();
 ensureReadState(); // #169 notions déjà débloquées avant cette version : comptées comme lues
 ensureGradeSeen(); // #170 grade déjà atteint : pas de promotion rejouée
+ensureStickersSeen(); // #300 stickers déjà gagnés : pas de « +N » d'un coup
 initSound(); // #203 le son démarre au premier geste
 migrateWordHistory(); // #176 mots déjà débloqués : une entrée d'historique au résultat inconnu
 startOffline();
@@ -69,21 +70,31 @@ function route() {
   else if (location.hash === "#/init") init();
   else if (grid) play(grid);
   else if (location.hash === "#/notions") notions();
-  else if (location.hash === "#/profil") {
+  else if (SCREENS[location.hash]) {
+    // #300 Profil, Stickers, Stats, Réglages : un écran court chacun, depuis le menu de l'avatar
+    const [title, page] = SCREENS[location.hash];
     sound.leaveMusic();
-    document.title = `${IS_DEVELOP ? "[develop] " : ""}Profil · Merge Conflict`;
-    app.replaceChildren(screenBar("Profil", [muteButton()]), profilePage());
+    document.title = `${IS_DEVELOP ? "[develop] " : ""}${title} · Merge Conflict`;
+    const main = page(); // d'abord l'écran (stickers vus), puis la barre et le point de l'avatar
+    app.replaceChildren(screenBar(title, muteButton()), main);
   }
   else if (location.hash === "#/patch-notes") {
     sound.leaveMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Patch notes · Merge Conflict`;
-    app.replaceChildren(screenBar("Patch notes", [muteButton()]), patchNotesPage());
+    app.replaceChildren(screenBar("Patch notes", muteButton()), patchNotesPage());
   }
   else home();
   window.scrollTo(0, 0);
 }
 
 let hotfixHash = "";
+
+const SCREENS: Record<string, [string, () => HTMLElement]> = {
+  "#/profil": ["Profil", profilePage],
+  "#/stickers": ["Stickers", stickersPage],
+  "#/stats": ["Stats", statsPage],
+  "#/reglages": ["Réglages", settingsPage],
+};
 
 /** #173 Lance le hotfix n ; s'il n'est plus jouable (déjà joué, expiré), retour à l'accueil. */
 function playHotfix(n: number) {
@@ -141,11 +152,11 @@ function home() {
       h("span", { class: "theirs" }, `>>>>>>> feature/${branchName()}`),
     ),
     h("div", { class: "hero-title" }, h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict"))),
+    tagline(),
     h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount())), patchNotesButton(), installButton()),
     patchNotesBanner(),
     identityNotice(),
     hf.top,
-    h("p", { class: "lead" }, "Des mots croisés pour développeurs. Chaque case où deux mots se croisent est un conflit à résoudre. Les cases dorées cachent le ", h("strong", {}, "merge final"), " : trouve-le avant d'avoir fini la grille."),
   );
 
   // Ordinateur : un clic sélectionne le commit et ouvre le détail ; un second clic (ou le bouton) lance le niveau.
@@ -262,7 +273,7 @@ function home() {
     });
 
   app.replaceChildren(
-    homeBar(helpButton(), muteButton()), // #239 barre façon app : logo, git help, son, profil
+    homeBar(muteButton()), // #239 #300 barre façon app : son et profil
     h("main", { class: "home" }, hero, nextGradeBlock(), themes),
   );
   // #174 Juste après git init : la dernière bulle désigne le commit initial sur main
@@ -282,14 +293,14 @@ function notionCount() {
 function notions() {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Notions · Merge Conflict`;
   sound.leaveMusic();
-  app.replaceChildren(screenBar("Notions", [muteButton()]), notionsPage());
+  app.replaceChildren(screenBar("Notions", muteButton()), notionsPage());
 }
 
 function play(grid: Grid) {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Merge Conflict`;
   setHead(grid.id);
   markGridStart(); // #272 version de départ, pour « release vA → vB » à la fin
-  game = new Game(grid, (r) => end(grid, r), undefined, { topExtra: [helpButton()], onEvent: gameTips(() => game), resume: true });
+  game = new Game(grid, (r) => end(grid, r), undefined, { onEvent: gameTips(() => game), resume: true });
   game.mount(app);
   // #221 Première ouverture de la branche : sa piste est découverte
   const found = discoverTrack(grid.theme);
@@ -399,3 +410,27 @@ window.addEventListener("hashchange", route);
 developBanner();
 route();
 if (shouldPlayIntro()) playIntro();
+
+// #302 Accroche animée de l'accueil : « conflits » se résout, « merge » s'allume, une seule fois puis statique
+function tagline(): HTMLElement {
+  const box = h(
+    "div",
+    { class: "tagline" },
+    h("p", { class: "tl-kicker" }, "mots croisés · pour devs"),
+    h(
+      "p",
+      { class: "tl-line" },
+      "Résous les ",
+      h("span", { class: "tl-conf" }, h("span", { class: "tl-mk", "aria-hidden": "true" }, "<<<"), h("span", { class: "tl-w" }, "conflits"), h("span", { class: "tl-mk", "aria-hidden": "true" }, ">>>"), h("span", { class: "tl-ok", "aria-hidden": "true" }, " ✓")),
+      ", trouve le ",
+      h("span", { class: "tl-merge" }, "merge", h("span", { class: "tl-ico", "aria-hidden": "true", html: octicon("git-merge") })),
+      ".",
+    ),
+  );
+  if (reducedMotion()) box.classList.add("tl-done", "tl-static");
+  else {
+    box.classList.add("tl-play");
+    window.setTimeout(() => box.classList.replace("tl-play", "tl-done"), 2500);
+  }
+  return box;
+}

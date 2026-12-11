@@ -3,8 +3,7 @@
 import { h } from "./dom";
 import { Game } from "./game";
 import { closeBubble, showBubble } from "./tips";
-import { helpButton } from "./help";
-import { INIT_TIPS, loadOnboarding, markMet, markRead, markTip, saveOnboarding } from "./onboarding";
+import { INIT_TIPS, MENU_TIP, loadOnboarding, markMet, markRead, markTip, saveOnboarding } from "./onboarding";
 import { reducedMotion } from "./fx";
 import { sound } from "./audio";
 import { checkIcon } from "./checks";
@@ -90,7 +89,7 @@ export function playInit(app: HTMLElement): Game {
   game = new Game(INIT_GRID, onFinish, undefined, {
     branch: "main · git init",
     tokens: 3,
-    topExtra: [helpButton(), skip],
+    topExtra: [skip],
     onEvent: (e) => {
       if (e.type === "start") show(0, () => game.anchor("commit"));
       if (e.type === "solved") {
@@ -152,7 +151,8 @@ export function takeInitHomeTip(): boolean {
 }
 
 export function showHomeTip(row: HTMLElement | null, play: () => void) {
-  const tip = () => row && showBubble({ tip: INIT_TIPS[7], target: () => row, count: `${N}/${N}`, ok: "Jouer", onOk: play });
+  const last = () => row?.isConnected && showBubble({ tip: INIT_TIPS[7], target: () => row, count: `${N}/${N}`, ok: "Jouer", onOk: play });
+  const tip = () => menuHint(last);
   // #213 La promotion passe d'abord (une seule fois : rien sur un git init --replay déjà promu), puis la dernière bulle
   if (!checkPromotion({ modal: true, why: initWhy, onClose: tip })) tip();
 }
@@ -162,4 +162,25 @@ function initWhy(s: GradeState): string | undefined {
   if (s.unlocked !== INIT_NOTIONS.length) return undefined;
   const names = INIT_NOTIONS.map(([shown]) => shown);
   return `${names.length} notions débloquées avec git init : ${names.slice(0, -1).join(", ")} et ${names.at(-1)}.`;
+}
+
+const MENU_HINT_MS = 6000;
+
+/**
+ * #300 Fin de git init, une seule fois : la bulle hint: désigne l'avatar (git help, profil et réglages sont dans son menu),
+ * environ 6 s ou jusqu'à « Compris », puis la suite.
+ */
+function menuHint(next: () => void) {
+  const av = document.querySelector<HTMLElement>(".appnav .ab-me, .appnav .ab-av");
+  if (!av || loadOnboarding().tips.includes(MENU_TIP.id)) return void next();
+  markTip(MENU_TIP.id);
+  let done = false;
+  const go = () => {
+    if (done) return;
+    done = true;
+    window.clearTimeout(timer);
+    next();
+  };
+  const timer = window.setTimeout(go, MENU_HINT_MS);
+  showBubble({ tip: MENU_TIP, target: () => av, lifeMs: MENU_HINT_MS, onOk: go });
 }

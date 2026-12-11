@@ -148,8 +148,11 @@ export const INIT_TIPS: Tip[] = [
   { id: "jetons", help: "jetons", text: ["Touche ", ["lettre", "k"], " : 1 jeton ◆ par lettre. ×3 sur 2 mots : +1 jeton (une fois par grille, 5 au plus)."] },
   { id: "merge", help: "merge", text: ["Les cases dorées forment le merge final : ", ["+300", "g"], ", plus jusqu'à ", ["+700", "g"], " selon les cases encore vides. Tape-le puis ", ["git push", "k"], "."] },
   { id: "checks", help: "checks", text: ["Ta CI vérifie 3 checks : ", ["grille-finie", "v"], ", ", ["max-2-erreurs", "v"], ", ", ["merge-anticipe", "v"], "."] },
-  { id: "main", help: "saisie", text: ["Chaque notion débloquée te fait monter en ", ["grade", "g"], ", sur toutes les branches. Les règles restent dans ", ["git help ?", "k"], "."] },
+  { id: "main", help: "saisie", text: ["Chaque notion débloquée te fait monter en ", ["grade", "g"], ", sur toutes les branches. Les règles restent dans ", ["git help", "k"], "."] },
 ];
+
+/** #300 Fin de git init : une seule fois, sur l'avatar. */
+export const MENU_TIP: Tip = { id: "menu", help: "saisie", text: [["git help", "k"], ", ton profil et tes réglages sont dans ce menu."] };
 
 /** Bulles des vraies parties : une seule fois, la première fois que la mécanique arrive. */
 export const GAME_TIPS: Record<string, Tip> = {

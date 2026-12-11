@@ -2,8 +2,12 @@
 import { h } from "./dom";
 import { octicon, type Octicon } from "./octicons";
 import { GRADES, gradeState } from "./grades";
-import { avatar, DEFAULT_NAME, getProfile } from "./profile";
+import { avatar, DEFAULT_NAME, getProfile, playerStats } from "./profile";
 import { reducedMotion } from "./fx";
+import { hasNew, openHelp } from "./help";
+import { HELP_CHANGE } from "./onboarding";
+import { unseenStickerCount } from "./badges";
+import { latestVersion } from "./patchnotes";
 
 export interface MenuItem {
   /** #254 Icône Octicons 16 px (couleur du texte), jamais un caractère Unicode. */
@@ -11,6 +15,10 @@ export interface MenuItem {
   label: string;
   /** Petit texte à droite (« 5 anecdotes »). */
   right?: string;
+  /** #300 Pastille dorée qui saute (« +1 ») : quelque chose de nouveau derrière l'entrée. */
+  badge?: string;
+  /** #300 Point doré : nouvelle entrée de git help. */
+  dot?: boolean;
   run: () => void;
 }
 
@@ -31,9 +39,32 @@ export function gradeInfo() {
 
 const name = () => getProfile().name || DEFAULT_NAME;
 
+/** #300 Ce qui est nouveau derrière le menu : stickers pas encore vus, entrée de git help pas lue. */
+function news(): string[] {
+  const out: string[] = [];
+  const n = unseenStickerCount();
+  if (n) out.push(n > 1 ? `${n} nouveaux stickers` : "nouveau sticker");
+  if (hasNew()) out.push("nouveauté dans git help");
+  return out;
+}
+
 function avatarLabel() {
   const g = gradeInfo();
-  return `Profil de ${name()}, ${g.name} ${g.tag}, ouvrir le menu`;
+  const n = news();
+  return `Profil de ${name()}, ${g.name} ${g.tag}${n.length ? `, ${n.join(", ")}` : ""}, ouvrir le menu`;
+}
+
+/** Le point doré de l'avatar, tenu à jour quand une entrée de git help est lue. */
+function newsDot(btn: HTMLElement) {
+  const dot = h("span", { class: "ab-dot", "aria-hidden": "true" });
+  const paint = () => {
+    dot.hidden = news().length === 0;
+    btn.setAttribute("aria-label", avatarLabel());
+  };
+  const on = () => (btn.isConnected ? paint() : document.removeEventListener(HELP_CHANGE, on));
+  document.addEventListener(HELP_CHANGE, on);
+  btn.append(dot);
+  paint();
 }
 
 let openMenuEl: { close: (focus?: boolean) => void } | null = null;
@@ -48,6 +79,8 @@ function openMenu(btn: HTMLElement, items: () => MenuItem[]) {
       { class: "ab-mi", type: "button", role: "menuitem", tabindex: "-1" },
       h("span", { class: "ab-ic", "aria-hidden": "true", html: octicon(it.icon) }),
       h("span", {}, it.label),
+      it.badge ? h("span", { class: "ab-new" }, it.badge) : null,
+      it.dot ? h("span", { class: "ab-pd", role: "img", "aria-label": "nouveau" }) : null,
       it.right ? h("span", { class: "ab-r" }, it.right) : null,
     ),
   );
@@ -146,6 +179,7 @@ export function avatarButton(items: () => MenuItem[]): HTMLElement {
     avatar(34),
     tag,
   );
+  newsDot(btn);
   wire(btn, items);
   return btn;
 }
@@ -162,6 +196,7 @@ export function profileButton(items: () => MenuItem[]): HTMLElement {
     h("span", { class: "ab-name" }, name()),
     rank,
   );
+  newsDot(btn);
   wire(btn, items);
   return btn;
 }
@@ -172,6 +207,7 @@ function repaint(glow: boolean) {
   for (const b of document.querySelectorAll<HTMLElement>(".ab-av, .ab-me")) {
     b.style.setProperty("--g", g.color);
     b.setAttribute("aria-label", avatarLabel());
+    b.querySelector<HTMLElement>(".ab-dot")?.toggleAttribute("hidden", news().length === 0);
     const t = b.querySelector(".ab-gt");
     if (t) setVersion(t, "", g.tag);
     const rk = b.querySelector(".ab-rank");
@@ -206,50 +242,50 @@ export function promoBubble(gradeName: string, gradeTag: string, color: string):
   return true;
 }
 
-/** Menu du profil hors partie : profil, notions, réglages, patch notes. */
+/** #300 Entrée git help du menu : ouvre la fenêtre git help (avec git init --replay), point doré si nouveau. */
+export const helpItem = (): MenuItem => ({ icon: "question", label: "git help", dot: hasNew(), run: () => openHelp(document.querySelector<HTMLElement>(".ab-av, .ab-me") ?? undefined) });
+
+/** #300 Menu de l'avatar hors partie : chaque entrée mène à un écran court. */
 export function homeMenu(): MenuItem[] {
+  const st = unseenStickerCount();
+  const s = playerStats();
+  const v = latestVersion();
   return [
     { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
+    { icon: "tag", label: "Stickers", badge: st ? `+${st}` : undefined, run: () => (location.hash = "#/stickers") },
+    { icon: "graph", label: "Stats", right: `${s.grids}/${s.gridsTotal}`, run: () => (location.hash = "#/stats") },
     { icon: "book", label: "Notions", run: () => (location.hash = "#/notions") },
-    {
-      icon: "gear",
-      label: "Réglages",
-      run: () => {
-        const go = () => document.getElementById("pf-core")?.scrollIntoView({ block: "start" });
-        if (location.hash === "#/profil") go();
-        else {
-          window.addEventListener("hashchange", () => requestAnimationFrame(go), { once: true });
-          location.hash = "#/profil";
-        }
-      },
-    },
-    { icon: "note", label: "Patch notes", run: () => (location.hash = "#/patch-notes") },
+    helpItem(),
+    { icon: "gear", label: "Réglages", run: () => (location.hash = "#/reglages") },
+    { icon: "note", label: "Patch notes", right: v, run: () => (location.hash = "#/patch-notes") },
   ];
 }
 
 /** Repeint les avatars après une promotion (anneau, badge, libellé), avec ou sans lueur. */
 export const refreshAvatars = (glow = false) => repaint(glow);
 
-/** Barre de l'accueil : git help, son, pastille du profil, alignés à droite (#252 plus de logo). */
-export function homeBar(help: HTMLElement, mute: HTMLElement): HTMLElement {
+/** Barre de l'accueil : son et pastille du profil, alignés à droite (#300 git help passe dans le menu). */
+export function homeBar(mute: HTMLElement): HTMLElement {
   return h(
     "header",
     { class: "appnav" },
     h("span", { class: "sp" }),
-    help,
-    mute,
-    profileButton(homeMenu),
+    capsule(mute, profileButton(homeMenu)),
   );
 }
 
+/** #304 Capsule de la barre du haut : son | profil. Deux boutons séparés ; la capsule n'est qu'un décor. */
+export function capsule(mute: HTMLElement | null, profile: HTMLElement): HTMLElement {
+  return h("div", { class: "ab-cap" }, mute, mute ? h("span", { class: "ab-sep", "aria-hidden": "true" }) : null, profile);
+}
+
 /** Autres écrans (Notions, profil, patch notes) : ‹ vers l'accueil, titre, son, avatar. */
-export function screenBar(title: string, extra: (HTMLElement | null)[] = []): HTMLElement {
+export function screenBar(title: string, mute: HTMLElement | null = null): HTMLElement {
   return h(
     "header",
     { class: "appnav" },
     h("a", { class: "back nav-b", href: "#/", "aria-label": "Retour à l'accueil" }, "‹"),
     h("div", { class: "nav-ttl" }, h("span", { class: "nav-t" }, title)),
-    ...extra,
-    avatarButton(homeMenu),
+    capsule(mute, avatarButton(homeMenu)),
   );
 }

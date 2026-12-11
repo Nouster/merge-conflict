@@ -50,8 +50,8 @@ test.describe("#203 Son activé par défaut", () => {
     await expect(b).toHaveAttribute("aria-pressed", "false");
     await expect(b).toHaveAccessibleName("Couper le son");
     const box = await b.boundingBox();
-    expect(box!.width).toBeGreaterThanOrEqual(48);
-    expect(box!.height).toBeGreaterThanOrEqual(48);
+    expect(box!.width).toBeGreaterThanOrEqual(44); // #304 rond de 44 px dans la capsule
+    expect(box!.height).toBeGreaterThanOrEqual(44);
     await b.click();
     await expect(b).toHaveAttribute("aria-pressed", "true");
     await expect(b).toHaveAccessibleName("Remettre le son");
@@ -59,7 +59,7 @@ test.describe("#203 Son activé par défaut", () => {
     expect(await stored(page)).toMatchObject({ muted: true, ambiance: true, effets: true });
     await page.reload();
     await expect(mute(page)).toHaveAttribute("aria-pressed", "true");
-    await page.goto("./#/profil");
+    await page.goto("./#/reglages");
     await expect(page.getByRole("switch", { name: "Ambiance" })).toHaveAttribute("aria-checked", "true");
     await expect(page.getByRole("switch", { name: "Effets sonores" })).toHaveAttribute("aria-checked", "true");
     await expect(page.locator(".appnav .mutebtn")).toHaveAttribute("aria-pressed", "true");
