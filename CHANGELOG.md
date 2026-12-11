@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+## v1.6.0 · Player Spaces
+
 - fix: The sound button and your profile now share one round capsule in the top bar. Tapping the sound lights its waves one by one and the capsule glows gold for a moment
 - feat: The home page now opens on a short animated tagline, « Résous les conflits, trouve le merge. », instead of the long intro paragraph
 - feat: Your profile, stickers, stats and settings are now separate screens, reached from your avatar menu. Stats roll up from your last visit, your grade bar fills up and a « +1 » tells you a new sticker is waiting. Git help moves to the menu, and in-game hint bubbles can be turned off in the settings
