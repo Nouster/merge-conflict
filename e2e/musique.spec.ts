@@ -53,7 +53,7 @@ test("chaque branche joue sa piste ; le tempo suit le combo ; l'accueil a la sie
 test("git reset --hard : les pistes sont à redécouvrir", async ({ page }) => {
   await open(page, tests1);
   await expect(toast(page)).toBeVisible();
-  await page.goto("./#/profil");
+  await page.goto("./#/reglages");
   await page.getByRole("button", { name: "git reset --hard" }).click();
   await page.getByRole("button", { name: "Confirmer : tout effacer" }).click();
   await open(page, tests1);

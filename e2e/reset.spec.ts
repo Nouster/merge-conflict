@@ -16,11 +16,12 @@ const seeded = (page: Page) =>
 
 test("annuler ne touche à rien", async ({ page }) => {
   await seeded(page);
-  await page.goto("./#/profil");
+  await page.goto("./#/reglages");
   await page.getByRole("button", { name: "git reset --hard" }).click();
   await expect(page.getByRole("button", { name: "Confirmer : tout effacer" })).toBeVisible();
   await page.getByRole("button", { name: "Annuler" }).click();
   await expect(page.getByRole("button", { name: "git reset --hard" })).toBeVisible();
+  await page.goto("./#/stats");
   await expect(page.locator(".pf-tile.t-grids strong")).toHaveText(`2/${allGrids().length}`);
   await page.reload();
   await expect(page.locator(".pf-tile.t-best strong")).toContainText("240");
@@ -28,10 +29,14 @@ test("annuler ne touche à rien", async ({ page }) => {
 
 test("après confirmation : plus de stats, de progression ni de notions ; profil et réglages gardés", async ({ page }) => {
   await seeded(page);
-  await page.goto("./#/profil");
+  await page.goto("./#/reglages");
   await page.getByRole("button", { name: "git reset --hard" }).click();
   await page.getByRole("button", { name: "Confirmer : tout effacer" }).click();
   await expect(page.locator(".pf-reset-out")).toContainText("HEAD is now at");
+  // gardé : réglages
+  await expect(page.getByRole("switch", { name: "Vibrations" })).toHaveAttribute("aria-checked", "false");
+  await expect(page.getByRole("switch", { name: "Animations réduites" })).toHaveAttribute("aria-checked", "true");
+  await page.goto("./#/stats");
   const n = allGrids().length;
   await expect(page.locator(".pf-tile.t-grids strong")).toHaveText(`0/${n}`);
   await expect(page.locator(".pf-tile.t-stars strong")).toHaveText(`0/${n * 3}`);
@@ -41,12 +46,12 @@ test("après confirmation : plus de stats, de progression ni de notions ; profil
   // #176 l'historique par mot (repris des notions débloquées) est vidé aussi
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:word-history:v1")!))).toEqual({});
 
-  // gardé : pseudo et réglages
+  // gardé : pseudo
+  await page.goto("./#/profil");
   await expect(page.getByLabel("name =")).toHaveValue("Nouster");
-  await expect(page.getByRole("switch", { name: "Vibrations" })).toHaveAttribute("aria-checked", "false");
-  await expect(page.getByRole("switch", { name: "Animations réduites" })).toHaveAttribute("aria-checked", "true");
 
   // effacé partout, même après rechargement
+  await page.goto("./#/stats");
   await page.reload();
   await expect(page.locator(".pf-tile.t-grids strong")).toHaveText(`0/${n}`);
   await page.goto("./#/");

@@ -16,7 +16,7 @@ const tile = (page: import("@playwright/test").Page, cls: string) => page.locato
 
 test("nouveau joueur : tout à zéro, une case vide par niveau", async ({ page }) => {
   await seed(page, {}, {});
-  await page.goto("./#/profil");
+  await page.goto("./#/stats");
   const n = allGrids().length;
   await expect(tile(page, "t-grids")).toHaveText(`0/${n}`);
   await expect(tile(page, "t-stars")).toHaveText(`0/${n * 3}`);
@@ -33,7 +33,7 @@ test("les chiffres suivent la progression sauvegardée", async ({ page }) => {
     { "poo-1": { best: 1240, stars: 3, plays: 2 }, "poo-2": { best: 800, stars: 1, plays: 1 }, "git-1": { best: 950, stars: 0, plays: 1 } },
     { poo: ["HERITAGE", "CLASSE"], git: ["COMMIT"] },
   );
-  await page.goto("./#/profil");
+  await page.goto("./#/stats");
   await expect(tile(page, "t-grids")).toHaveText(`3/${allGrids().length}`);
   await expect(tile(page, "t-stars")).toHaveText(`4/${allGrids().length * 3}`);
   await expect(tile(page, "t-notions")).toHaveText(`3/${ficheCount()}`);

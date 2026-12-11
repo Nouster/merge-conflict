@@ -16,7 +16,7 @@ const total = () => openThemes().length * 3;
 
 test("profil sans progression : tous les stickers sont verrouillés, avec leur nom", async ({ page }) => {
   await seed(page, {});
-  await page.goto("./#/profil");
+  await page.goto("./#/stickers");
   await expect(page.locator("#pf-badges")).toHaveText(`STICKERS DE BRANCHE · 0/${total()}`);
   await expect(page.locator(".stw")).toHaveCount(total());
   await expect(page.locator(".stw.off")).toHaveCount(total());
@@ -26,7 +26,7 @@ test("profil sans progression : tous les stickers sont verrouillés, avec leur n
 
 test("un niveau mergé : Contributeur·rice gagné, sans « nouveau » à la première visite", async ({ page }) => {
   await seed(page, done(levelIds("poo", 1)));
-  await page.goto("./#/profil");
+  await page.goto("./#/stickers");
   await expect(page.locator("#pf-badges")).toHaveText(`STICKERS DE BRANCHE · 1/${total()}`);
   await expect(page.getByRole("img", { name: "Contributeur·rice · feature/poo", exact: true })).toBeVisible();
   await expect(page.getByRole("img", { name: "Reviewer · feature/poo (verrouillé)" })).toBeVisible();
@@ -35,7 +35,7 @@ test("un niveau mergé : Contributeur·rice gagné, sans « nouveau » à la pre
 
 test("un badge gagné ensuite « se colle » avec une étiquette « nouveau », une seule fois", async ({ page }) => {
   await seed(page, done(levelIds("poo", 1)));
-  await page.goto("./#/profil");
+  await page.goto("./#/stickers");
   await expect(page.locator("#pf-badges")).toHaveText(`STICKERS DE BRANCHE · 1/${total()}`);
   await page.evaluate((ids) => {
     const p = JSON.parse(localStorage.getItem("merge-conflict:progress:v1") ?? "{}");
@@ -53,7 +53,7 @@ test("un badge gagné ensuite « se colle » avec une étiquette « nouveau », 
 
 test("toute la branche mergée : les trois stickers, dont l'écusson Owner", async ({ page }) => {
   await seed(page, done([1, 2, 3].flatMap((l) => levelIds("poo", l))));
-  await page.goto("./#/profil");
+  await page.goto("./#/stickers");
   await expect(page.locator("#pf-badges")).toHaveText(`STICKERS DE BRANCHE · 3/${total()}`);
   await expect(page.getByRole("img", { name: "Owner · feature/poo", exact: true })).toBeVisible();
 });
@@ -66,9 +66,11 @@ test("détail d'un niveau : « ◉ Badge Reviewer de POO : encore K grilles »",
 
 test("git reset --hard efface aussi les stickers", async ({ page }) => {
   await seed(page, done(levelIds("poo", 1)));
-  await page.goto("./#/profil");
+  await page.goto("./#/stickers");
   await expect(page.locator("#pf-badges")).toHaveText(`STICKERS DE BRANCHE · 1/${total()}`);
+  await page.goto("./#/reglages");
   await page.getByRole("button", { name: "git reset --hard" }).click();
   await page.getByRole("button", { name: "Confirmer : tout effacer" }).click();
+  await page.goto("./#/stickers");
   await expect(page.locator("#pf-badges")).toHaveText(`STICKERS DE BRANCHE · 0/${total()}`);
 });

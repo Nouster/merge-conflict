@@ -26,14 +26,14 @@ const seed = (page: Page, unlocked: Record<string, string[]>, seen?: number) =>
     [unlocked, seen ?? null] as const,
   );
 
-test("partie : barre ‹ titre ? son avatar, sous-titre de la branche et compteur de mots", async ({ page }) => {
+test("partie : barre ‹ titre son avatar (#300 plus de « ? »), sous-titre de la branche et compteur de mots", async ({ page }) => {
   await open(page, g1);
   const nav = page.locator(".topbar .nav-row");
   await expect(nav.getByRole("link", { name: "Retour au git graph" })).toBeVisible();
   await expect(nav.locator(".nav-t")).toContainText("poo · niveau 1", { useInnerText: true });
   const total = g1.words.length;
   await expect(nav.locator(".nav-s")).toContainText(`0/${total} mots`);
-  await expect(nav.locator(".helpbtn")).toBeVisible();
+  await expect(page.locator(".helpbtn")).toHaveCount(0); // #300 git help passe dans le menu
   await expect(nav.locator(".mutebtn")).toHaveAttribute("aria-pressed", "false");
   await expect(nav.locator(".ab-av")).toHaveAttribute("aria-label", /^Profil de ghost, Sans grade v0\.0\.0, ouvrir le menu$/);
   // le son se coupe depuis la barre
@@ -46,7 +46,7 @@ test("partie : barre ‹ titre ? son avatar, sous-titre de la branche et compteu
   expect(h).toBeGreaterThanOrEqual(63);
 });
 
-test("menu de l'avatar en partie : 4 entrées, flèches, Échap rend le focus, git log et Abandonner", async ({ page }) => {
+test("menu de l'avatar en partie : 5 entrées, flèches, Échap rend le focus, git log et Abandonner", async ({ page }) => {
   await open(page, g1);
   await solveWord(page, g1, ordered(g1)[0]);
   const av = page.locator(".topbar .ab-av");
@@ -54,8 +54,8 @@ test("menu de l'avatar en partie : 4 entrées, flèches, Échap rend le focus, g
   const menu = page.getByRole("menu");
   await expect(menu).toBeVisible();
   await expect(av).toHaveAttribute("aria-expanded", "true");
-  await expect(menu.getByRole("menuitem")).toHaveText([/^Mon profil$/, /^Notions$/, /^git log.*1 anecdote$/, /^Abandonner la grille$/]);
-  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(4); // #254
+  await expect(menu.getByRole("menuitem")).toHaveText([/^Mon profil$/, /^Notions$/, /^git log.*1 anecdote$/, /^git help$/, /^Abandonner la grille$/]);
+  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(5); // #254
   await expect(menu.getByRole("menuitem").first()).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await expect(menu.getByRole("menuitem", { name: /Notions/ })).toBeFocused();
@@ -92,8 +92,8 @@ test("accueil et autres écrans : pastille complète, menu Réglages et Patch no
   await page.goto("./#/");
   const bar = page.locator(".appnav");
   await expect(bar.locator(".logo")).toHaveCount(0); // #252 plus de logo ⎇ : les boutons restent à droite
-  expect((await bar.locator(".helpbtn").boundingBox())!.x).toBeGreaterThan(600);
-  await expect(bar.locator(".helpbtn")).toBeVisible();
+  expect((await bar.locator(".mutebtn").boundingBox())!.x).toBeGreaterThan(600);
+  await expect(page.locator(".helpbtn")).toHaveCount(0); // #300
   await expect(bar.locator(".mutebtn")).toBeVisible();
   const me = bar.locator(".ab-me");
   await expect(me.locator(".ab-name")).toHaveText("ghost");
@@ -101,13 +101,13 @@ test("accueil et autres écrans : pastille complète, menu Réglages et Patch no
   await me.click();
   const menu = page.getByRole("menu");
   await expect(menu).toContainText(/Stagiaire · v1\.0\.5 · 10\/25 notions/);
-  await expect(menu.getByRole("menuitem")).toHaveText([/^Mon profil$/, /^Notions$/, /^Réglages$/, /^Patch notes$/]);
+  await expect(menu.getByRole("menuitem")).toHaveText([/^Mon profil$/, /^Stickers$/, /^Stats\s*0\/\d+$/, /^Notions$/, /^git help$/, /^Réglages$/, /^Patch notes\s*v\d+\.\d+\.\d+$/]);
   // #254 des Octicons, sans glyphe Unicode
-  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(4);
+  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(7);
   await menu.getByRole("menuitem", { name: /Réglages/ }).click();
-  await expect(page).toHaveURL(/#\/profil$/);
-  await expect(page.locator("#pf-core")).toBeInViewport();
-  await expect(page.locator(".appnav .nav-t")).toHaveText("Profil");
+  await expect(page).toHaveURL(/#\/reglages$/);
+  await expect(page.locator("#pf-son")).toBeInViewport();
+  await expect(page.locator(".appnav .nav-t")).toHaveText("Réglages");
   await page.locator(".appnav .ab-av").click();
   await menu.getByRole("menuitem", { name: /Patch notes/ }).click();
   await expect(page).toHaveURL(/#\/patch-notes$/);

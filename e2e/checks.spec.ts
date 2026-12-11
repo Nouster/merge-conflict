@@ -35,7 +35,8 @@ test("accueil : petits checks sur le git graph, détail du niveau et règles", a
   await expect(page.locator(".gg-detail")).toContainText("2/3 checks · record 980 · 1 partie");
   await expect(page.locator(".gg-detail .checks .mck.on")).toHaveCount(2);
   // règles (#174 dans git help)
-  await page.getByRole("button", { name: "git help : règles du jeu" }).click();
+  await page.locator(".appnav .ab-me").click(); // #300 git help est dans le menu de l'avatar
+  await page.getByRole("menuitem", { name: "git help" }).click();
   await page.locator('.gh-cmd[data-help="checks"]').click();
   await expect(page.locator("#gh-checks")).toContainText("grille-finie, max-2-erreurs et merge-anticipe (merge final trouvé avant d'avoir validé tous les mots)");
   await page.getByRole("button", { name: "Fermer git help" }).click();
@@ -44,7 +45,7 @@ test("accueil : petits checks sur le git graph, détail du niveau et règles", a
 
 test("profil : checks au lieu d'étoiles, progression enregistrée inchangée", async ({ page }) => {
   await seed(page, profileProgress);
-  await page.goto("./#/profil");
+  await page.goto("./#/stats");
   const tile = page.locator(".pf-tile.t-stars");
   await expect(tile.locator("strong")).toHaveText(`6/${allGrids().length * 3}`);
   await expect(tile).toContainText("checks");

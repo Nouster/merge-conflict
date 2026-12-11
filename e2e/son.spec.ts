@@ -59,7 +59,7 @@ test.describe("#203 Son activé par défaut", () => {
     expect(await stored(page)).toMatchObject({ muted: true, ambiance: true, effets: true });
     await page.reload();
     await expect(mute(page)).toHaveAttribute("aria-pressed", "true");
-    await page.goto("./#/profil");
+    await page.goto("./#/reglages");
     await expect(page.getByRole("switch", { name: "Ambiance" })).toHaveAttribute("aria-checked", "true");
     await expect(page.getByRole("switch", { name: "Effets sonores" })).toHaveAttribute("aria-checked", "true");
     await expect(page.locator(".appnav .mutebtn")).toHaveAttribute("aria-pressed", "true");

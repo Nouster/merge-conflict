@@ -3,6 +3,7 @@ import { THEMES, gridsOf } from "./config";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { badgeKey, earnedTiers, nextBadge, TIERS } from "./badgecore";
+import { unseenStickers } from "./seencore";
 import { loadProgress } from "./storage";
 
 const SEEN_KEY = IS_DEVELOP ? "merge-conflict:develop:badges-seen:v1" : "merge-conflict:badges-seen:v1";
@@ -31,13 +32,30 @@ function seen(): Set<string> | null {
   }
 }
 
-/** git reset --hard : les badges repartent de zéro. */
-export function resetBadges() {
+function writeSeen(keys: string[]) {
   try {
-    localStorage.removeItem(SEEN_KEY);
+    localStorage.setItem(SEEN_KEY, JSON.stringify(keys));
   } catch {
     /* navigation privée */
   }
+}
+
+/** Clés des stickers gagnés (« poo:contrib »). */
+function earnedKeys(progress = loadProgress()): string[] {
+  return openThemes().flatMap((t) => earnedTiers(remainingByLevel(t.id, progress)).map((i) => badgeKey(t.id, i)));
+}
+
+/** #300 Stickers gagnés pas encore vus : « +1 » sur Stickers dans le menu de l'avatar. */
+export const unseenStickerCount = () => unseenStickers(seen() && [...seen()!], earnedKeys()).length;
+
+/** #300 Au démarrage, la première fois : les stickers déjà gagnés comptent comme vus (pas de « +5 » d'un coup). */
+export function ensureStickersSeen() {
+  if (seen() === null) writeSeen(earnedKeys());
+}
+
+/** git reset --hard : les badges repartent de zéro (les prochains seront nouveaux). */
+export function resetBadges() {
+  writeSeen([]);
 }
 
 /** « ◉ Badge Reviewer de POO : encore 2 grilles », ou rien quand tous les badges de la branche sont gagnés. */
@@ -54,7 +72,7 @@ export function nextBadgeLine(theme: string): HTMLElement | null {
   );
 }
 
-/** Profil : « STICKERS DE BRANCHE · n/12 », trois stickers par branche (rond, hexagone, écusson doré). */
+/** Écran Stickers (#300, avant sur le profil) : « STICKERS DE BRANCHE · n/12 », trois stickers par branche (rond, hexagone, écusson doré). */
 export function badgesCard(): HTMLElement {
   const themes = openThemes();
   const progress = loadProgress();
@@ -62,12 +80,8 @@ export function badgesCard(): HTMLElement {
   const keys = earned.flatMap((e) => e.tiers.map((i) => badgeKey(e.t.id, i)));
   const before = seen();
   // première visite avec les badges : ceux déjà gagnés ne « pèlent » pas tous d'un coup
-  const fresh = new Set(before ? keys.filter((k) => !before.has(k)) : []);
-  try {
-    localStorage.setItem(SEEN_KEY, JSON.stringify(keys));
-  } catch {
-    /* navigation privée */
-  }
+  const fresh = new Set(unseenStickers(before && [...before], keys));
+  writeSeen(keys);
   const total = themes.length * TIERS.length;
   return h(
     "section",

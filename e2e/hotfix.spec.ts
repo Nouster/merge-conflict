@@ -233,7 +233,7 @@ test("git reset --hard remet les compteurs d'incident à zéro", async ({ page }
   await seedHotfix(page);
   await page.goto("./#/");
   await expect(page.locator(".hf-pager")).toBeVisible();
-  await page.goto("./#/profil");
+  await page.goto("./#/reglages");
   await page.locator(".pf-reset").click();
   await page.locator(".pf-reset").click();
   const s = await stored(page);
@@ -253,7 +253,7 @@ test("notifications d'incident : coupées par défaut, la permission n'est deman
       return Promise.resolve("denied");
     }) as typeof Notification.requestPermission;
   });
-  await page.goto("./#/profil");
+  await page.goto("./#/reglages");
   const sw = page.getByRole("switch", { name: "Notifications d'incident" });
   await expect(sw).toHaveAttribute("aria-checked", "false");
   expect(await page.evaluate(() => (window as unknown as { __asked: number }).__asked)).toBe(0);

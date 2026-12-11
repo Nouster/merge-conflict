@@ -162,7 +162,8 @@ test("une série perdue au sommet remet le compte du jeton à zéro", async ({ p
 test("la règle est expliquée dans git help", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
-  await page.getByRole("button", { name: "git help : règles du jeu" }).click();
+  await page.locator(".appnav .ab-me").click(); // #300 git help est dans le menu de l'avatar
+  await page.getByRole("menuitem", { name: "git help" }).click();
   await page.locator('.gh-cmd[data-help="jetons"]').click();
   await expect(page.locator("#gh-jetons")).toContainText("Tenir ×3 pendant 2 mots : +1 jeton, une fois par grille");
 });

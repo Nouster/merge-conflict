@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
 const sw = (page: Page, name: string) => page.getByRole("switch", { name });
 
 test("les quatre réglages sont là, avec leurs valeurs par défaut", async ({ page }) => {
-  await page.goto("./#/profil");
+  await page.goto("./#/reglages");
   await expect(sw(page, "Ambiance")).toHaveAttribute("aria-checked", "true");
   await expect(sw(page, "Effets sonores")).toHaveAttribute("aria-checked", "true");
   await expect(sw(page, "Vibrations")).toHaveAttribute("aria-checked", "true");
@@ -22,7 +22,7 @@ test("les quatre réglages sont là, avec leurs valeurs par défaut", async ({ p
 });
 
 test("le son réglé dans le profil est celui du jeu, et reste choisi", async ({ page }) => {
-  await page.goto("./#/profil");
+  await page.goto("./#/reglages");
   await sw(page, "Effets sonores").click();
   await expect(sw(page, "Effets sonores")).toHaveAttribute("aria-checked", "false");
   const saved = JSON.parse((await page.evaluate(() => localStorage.getItem("merge-conflict:sound:v1")))!);
@@ -41,7 +41,7 @@ test("vibrations coupées : plus aucune vibration en jeu", async ({ page }) => {
   await solveWord(page, g, w);
   await expect.poll(() => page.evaluate(() => (window as unknown as { vibrations: unknown[] }).vibrations.length)).toBeGreaterThan(0);
 
-  await page.goto("./#/profil");
+  await page.goto("./#/reglages");
   await sw(page, "Vibrations").click();
   await page.reload();
   await open(page, g);
@@ -51,7 +51,7 @@ test("vibrations coupées : plus aucune vibration en jeu", async ({ page }) => {
 });
 
 test("animations réduites : appliquées partout et gardées", async ({ page }) => {
-  await page.goto("./#/profil");
+  await page.goto("./#/reglages");
   await sw(page, "Animations réduites").click();
   await expect(page.locator("html")).toHaveClass(/reduce-motion/);
   const g = loadGrid("poo", 2);

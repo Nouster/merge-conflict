@@ -92,9 +92,11 @@ test("profil : l'échelle git tag montre le tag en cours et le suivant, le reste
   await expect(page.getByRole("button", { name: "replier" })).toHaveAttribute("aria-expanded", "true");
   await page.getByRole("button", { name: "replier" }).first().click();
   await expect(page.locator(".career-step:visible")).toHaveCount(2);
-  // git reset --hard : on repart sans grade
+  // git reset --hard (#300 dans Réglages) : on repart sans grade
+  await page.goto("./#/reglages");
   await page.getByRole("button", { name: "git reset --hard" }).click();
   await page.getByRole("button", { name: "Confirmer : tout effacer" }).click();
+  await page.goto("./#/profil");
   await expect(page.locator(".career-step.cur")).toContainText("Sans grade");
   await expect(page.locator(".career-step.cur")).toContainText("Prochain tag : Stagiaire à 5");
   await expect(page.locator(".career-step.done")).toHaveCount(0);
