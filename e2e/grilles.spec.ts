@@ -5,7 +5,7 @@ import { allGrids, guessMystery, open, ordered, solveWord } from "./helpers";
 test("l'accueil liste les niveaux de chaque grille", async ({ page }) => {
   await page.goto("./");
   await expect(page.getByRole("heading", { name: /Merge\s+Conflict/ })).toBeVisible();
-  await expect(page.locator("a.level")).toHaveCount(allGrids().length);
+  await expect(page.locator(".gitgraph .gg-row[data-level]:not([data-grid])")).toHaveCount(allGrids().length);
 });
 
 // Chaque grille doit pouvoir se jouer jusqu'au bout : si une grille ou une règle casse le jeu, la CI échoue.

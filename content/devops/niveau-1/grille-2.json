@@ -1,0 +1,98 @@
+{
+  "theme": "devops",
+  "level": 1,
+  "title": "Écrire un workflow",
+  "seed": 9,
+  "dense": true,
+  "mystery": {
+    "answer": "DECLENCHEUR",
+    "clue": "`on: push` : l'événement qui met un workflow en route, comme un push ou une PR.",
+    "fact": "Un même workflow peut en écouter plusieurs à la fois : push, pull request, horaire, bouton manuel."
+  },
+  "words": [
+    {
+      "answer": "USES",
+      "clue": "`- ___: actions/checkout@v4` : réutiliser un module tout fait dans une étape.",
+      "alt": ["Mot-clé d'une étape qui appelle une action publiée, plutôt qu'une commande."],
+      "fact": "Épingler l'action sur une version (`@v4`) ou une empreinte évite qu'une mise à jour casse la CI."
+    },
+    {
+      "answer": "RUNSON",
+      "clue": "`___: windows-latest` : choisit le système de la machine qui exécute le job.",
+      "alt": ["Clé obligatoire de chaque job : sur quel type de machine le lancer."],
+      "fact": "Une machine neuve est fournie à chaque job : rien ne reste du précédent."
+    },
+    {
+      "answer": "NEEDS",
+      "clue": "`___: build` : ce job attend que le job build ait réussi.",
+      "alt": ["Sans cette clé, les jobs d'un même fichier tournent tous en parallèle."],
+      "fact": "Si le job attendu échoue, le suivant est sauté, sauf condition contraire."
+    },
+    {
+      "answer": "CRON",
+      "clue": "`'0 6 * * 1'` : la syntaxe qui lance une automatisation chaque lundi à 6 h (UTC).",
+      "alt": ["Cinq champs : minute, heure, jour du mois, mois, jour de la semaine."],
+      "fact": "Le nom viendrait de Chronos, le temps en grec ; l'outil existe sous Unix depuis les années 1970."
+    },
+    {
+      "answer": "MATRICE",
+      "clue": "`java: [17, 21]` × `os: [linux, windows]` : quatre jobs lancés d'un coup.",
+      "alt": ["Rejouer le même job sur plusieurs versions ou systèmes, combinés entre eux."],
+      "fact": "`fail-fast: false` laisse finir toutes les combinaisons même si l'une échoue."
+    },
+    {
+      "answer": "SETUPJAVA",
+      "clue": "`…/___@v4` avec `java-version: 21` : installe le JDK sur la machine du job.",
+      "alt": ["Action officielle qui prépare le JDK, et peut aussi garder le cache Maven."],
+      "fact": "Elle propose plusieurs distributions du JDK : Temurin, Zulu, Corretto…"
+    },
+    {
+      "answer": "UBUNTU",
+      "clue": "Système Linux des machines fournies par GitHub dans la plupart des workflows.",
+      "alt": ["`___-latest` : la valeur la plus courante pour choisir la machine d'un job."],
+      "fact": "Les machines Linux démarrent plus vite et coûtent moins de minutes que Windows ou macOS."
+    },
+    {
+      "answer": "ACTIONS",
+      "clue": "GitHub ___ : le service d'intégration continue intégré à GitHub.",
+      "alt": ["L'onglet d'un dépôt GitHub où l'on voit tourner les workflows."],
+      "fact": "Le service est sorti en 2019 ; il est gratuit pour les dépôts publics."
+    },
+    {
+      "answer": "SCHEDULE",
+      "clue": "`on: ___` : lancer une automatisation à heure fixe, sans attendre un push.",
+      "alt": ["Événement GitHub pour une tâche planifiée, comme un build de nuit."],
+      "fact": "GitHub peut retarder ces lancements aux heures chargées, et les coupe sur un dépôt inactif."
+    },
+    {
+      "answer": "INDENTATION",
+      "clue": "En YAML, c'est elle qui range une clé sous une autre : deux espaces de trop et ça casse.",
+      "alt": ["Les espaces en début de ligne qui donnent sa structure à un fichier YAML."],
+      "fact": "YAML interdit les tabulations pour ça : seuls les espaces comptent."
+    },
+    {
+      "answer": "WORKFLOW",
+      "clue": "Fichier YAML rangé dans le dossier `.github/` : une automatisation complète.",
+      "alt": ["Il contient un ou plusieurs jobs et dit quand les lancer."],
+      "fact": "Un dépôt peut en avoir plusieurs : un pour les tests, un autre pour publier."
+    },
+    {
+      "answer": "JOB",
+      "clue": "Un fichier GitHub en contient un ou plusieurs ; chacun a sa propre machine.",
+      "alt": ["Groupe d'étapes qui tourne sur une même machine, du début à la fin."],
+      "fact": "Deux d'entre eux ne partagent pas de fichiers : il faut passer par un artefact."
+    },
+    {
+      "answer": "ETAPE",
+      "clue": "`steps:` en liste plusieurs, exécutées dans l'ordre, l'une après l'autre.",
+      "alt": ["Si l'une d'elles échoue, les suivantes du même job ne sont pas lancées."],
+      "fact": "Chacune peut avoir un nom (`name:`) qui s'affiche dans les logs."
+    },
+    {
+      "answer": "PIPELINE",
+      "clue": "Le chemin automatique du code : compiler, tester, puis livrer.",
+      "alt": ["Toute la chaîne de jobs qu'un push met en route."],
+      "fact": "Le mot vient de l'industrie pétrolière : un tuyau où le produit avance d'étape en étape."
+    }
+  ]
+}

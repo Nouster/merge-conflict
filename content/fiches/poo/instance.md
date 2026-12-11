@@ -6,6 +6,15 @@ voir_aussi: [OBJET, CLASSE, NEW, STATIQUE]
 docs:
   - titre: The Java Tutorials – Understanding Class Members
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html
+defis:
+  - affirmation: "Chaque instance a sa propre valeur pour un attribut d'instance."
+    reponse: vrai
+    explication: "Seul un attribut `static` est partagé."
+    phrase: "Croire qu'un attribut d'instance est partagé : chaque instance a le sien."
+  - affirmation: "Une méthode `static` peut appeler une méthode d'instance sans objet."
+    reponse: faux
+    explication: "Erreur : « non-static method cannot be referenced from a static context »."
+    phrase: "Appeler une méthode d'instance depuis une méthode `static` sans objet : « non-static method cannot be referenced from a static context »."
 ---
 
 ## Définition

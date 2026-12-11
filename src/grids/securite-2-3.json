@@ -1,0 +1,255 @@
+{
+  "id": "securite-2-3",
+  "theme": "securite",
+  "level": 2,
+  "grid": 3,
+  "title": "Sessions et cookies",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "DECONNEXION",
+    "clue": "Le bouton qui doit vraiment fermer la session côté serveur, pas seulement l'écran.",
+    "fact": "Supprimer le cookie dans le navigateur ne suffit pas : le serveur doit oublier la session.",
+    "cells": [
+      [
+        12,
+        1
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        16,
+        11
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        12,
+        7
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "INACTIVITE",
+      "clue": "Sans clic depuis 15 minutes : la session se ferme d'elle-même.",
+      "alt": [
+        "Délai d'___ : on ferme la session d'un poste laissé sans surveillance."
+      ],
+      "fact": "On la combine avec une durée maximale absolue, même pour un utilisateur actif."
+    },
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "HTTPONLY",
+      "clue": "Avec cet attribut, `document.cookie` ne voit plus le cookie de session.",
+      "alt": [
+        "Attribut qui cache un cookie au JavaScript."
+      ],
+      "fact": "Il limite les dégâts d'une injection de script, sans l'empêcher."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "LOCALSTORAGE",
+      "clue": "Stockage du navigateur lu par tout script : mauvais endroit pour un secret de session.",
+      "alt": [
+        "`window.___.setItem(…)` : pratique, mais exposé à la moindre faille XSS."
+      ],
+      "fact": "Contrairement à un cookie HttpOnly, n'importe quel JavaScript de la page peut le lire."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "FIXATION",
+      "clue": "L'attaquant impose son identifiant de session à la victime avant qu'elle se connecte.",
+      "alt": [
+        "Attaque contrée en changeant l'identifiant de session à la connexion."
+      ],
+      "fact": "Si l'identifiant ne change pas, l'attaquant hérite de la session ouverte."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "SSO",
+      "clue": "À la sortie, on doit aussi fermer la session centrale, sinon on reste connecté ailleurs.",
+      "alt": [
+        "Authentification unique pour plusieurs applications."
+      ],
+      "fact": "Une sortie globale prévient chaque application connectée."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 10,
+      "col": 7,
+      "answer": "SECURE",
+      "clue": "Attribut de cookie : il ne voyage que sur une connexion chiffrée.",
+      "alt": [
+        "`Set-Cookie: id=…; ___` : jamais envoyé en HTTP simple."
+      ],
+      "fact": "Sans lui, un réseau Wi-Fi public peut lire le cookie en clair."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "DETOURNER",
+      "clue": "Voler un cookie de session pour se faire passer pour l'utilisateur.",
+      "alt": [
+        "___ une session : l'attaquant rejoue le cookie volé."
+      ],
+      "fact": "En anglais session hijacking."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 16,
+      "col": 2,
+      "answer": "EXPIRATION",
+      "clue": "Au bout de 30 minutes, la session n'est plus valable.",
+      "alt": [
+        "Durée de vie maximale d'une session ou d'un cookie."
+      ],
+      "fact": "Courte pour une banque, plus longue pour un réseau social : elle dépend du risque."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "INVALIDER",
+      "clue": "Rendre une session inutilisable côté serveur, même si le cookie existe encore.",
+      "alt": [
+        "`session.invalidate()` : ce que fait une vraie sortie de compte."
+      ],
+      "fact": "Avec des jetons sans état, c'est plus dur : il faut une liste de révocation."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "PATH",
+      "clue": "Attribut de cookie qui limite son envoi à une partie du site.",
+      "alt": [
+        "`; ___=/admin` : le cookie n'est envoyé que sous ce chemin."
+      ],
+      "fact": "Ce n'est pas une frontière de sécurité : une page du même site peut quand même le lire."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 3,
+      "col": 11,
+      "answer": "JETON",
+      "clue": "Volé dans le stockage du navigateur, il ouvre la session à l'attaquant.",
+      "alt": [
+        "Petite chaîne aléatoire qui prouve qu'on est connecté."
+      ],
+      "fact": "Il doit être imprévisible : un compteur se devine."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 2,
+      "answer": "CSRF",
+      "clue": "Un formulaire caché sur un autre site déclenche un virement avec ta session.",
+      "alt": [
+        "Requête forcée intersite, en sigle."
+      ],
+      "fact": "Une valeur secrète propre au formulaire, vérifiée par le serveur, la bloque."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "RENOUVELER",
+      "clue": "Changer l'identifiant de session après la connexion ou un changement de droits.",
+      "alt": [
+        "Spring Security le fait seul à chaque connexion réussie."
+      ],
+      "fact": "On le fait aussi quand un utilisateur devient administrateur."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 4,
+      "answer": "XSS",
+      "clue": "Script injecté qui lit le stockage local et envoie la session à l'attaquant.",
+      "alt": [
+        "Injection de script dans une page, en sigle."
+      ],
+      "fact": "Une seule faille de ce type suffit à lire tout ce que JavaScript peut lire."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 8,
+      "col": 12,
+      "answer": "PREFIXE",
+      "clue": "`__Host-` en tête du nom d'un cookie : le navigateur impose alors des règles strictes.",
+      "alt": [
+        "`__Secure-` ou `__Host-` : le navigateur vérifie les règles annoncées par ce début de nom."
+      ],
+      "fact": "Un sous-domaine compromis ne peut plus écraser un cookie qui le porte."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 9,
+      "col": 2,
+      "answer": "SAMESITE",
+      "clue": "`Lax` par défaut dans Chrome : le cookie n'accompagne plus les envois venus d'ailleurs.",
+      "alt": [
+        "Attribut de cookie : Strict, Lax ou None."
+      ],
+      "fact": "`None` impose aussi l'attribut Secure."
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "id": "sql-3-5",
+  "theme": "sql",
+  "level": 3,
+  "grid": 5,
+  "title": "Sécuriser et exploiter",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "INJECTION",
+    "clue": "Attaque où une saisie piégée, collée dans le SQL, change la requête.",
+    "fact": "`' OR '1'='1` en est l'exemple classique ; les requêtes préparées la bloquent.",
+    "cells": [
+      [
+        6,
+        0
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "CASCADE",
+      "clue": "`ON DELETE ___` : effacer un client efface aussi toutes ses commandes.",
+      "alt": [
+        "Option de clé étrangère qui propage la suppression aux lignes enfants."
+      ],
+      "fact": "Puissante et dangereuse : un seul `DELETE` peut vider plusieurs tables."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "SAUVEGARDE",
+      "clue": "Copie de la base mise à l'abri, à faire régulièrement et à tester en la restaurant.",
+      "alt": [
+        "Copie de sécurité des données, gardée ailleurs que sur le serveur de la base."
+      ],
+      "fact": "Une copie jamais restaurée n'est qu'une hypothèse : on teste la remise en place."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "PREPAREE",
+      "clue": "Requête ___ : le SQL part d'abord avec des `?`, les valeurs suivent à part.",
+      "alt": [
+        "Se dit d'une requête compilée une fois, puis lancée avec des paramètres séparés du code."
+      ],
+      "fact": "En Java, c'est `PreparedStatement` : la meilleure parade contre l'injection SQL."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 8,
+      "col": 2,
+      "answer": "MIGRATION",
+      "clue": "Script versionné qui fait évoluer le schéma, joué dans le même ordre partout.",
+      "alt": [
+        "Changement de schéma rangé dans un fichier numéroté, comme `V3__ajoute_email.sql`."
+      ],
+      "fact": "Une fois partie en production, on ne la modifie plus : on en écrit une nouvelle."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 10,
+      "col": 1,
+      "answer": "PROCEDURE",
+      "clue": "Code stocké dans la base et lancé par `CALL` : on peut l'autoriser sans ouvrir les tables.",
+      "alt": [
+        "Programme enregistré côté serveur qu'on lance par son nom avec des paramètres."
+      ],
+      "fact": "SQLite n'en a pas ; PostgreSQL et MySQL, oui."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "POOL",
+      "clue": "Réserve de connexions déjà ouvertes que l'application emprunte puis rend.",
+      "alt": [
+        "Groupe de connexions réutilisables : HikariCP en gère un pour Java."
+      ],
+      "fact": "Une connexion jamais rendue l'épuise : l'application finit par attendre pour rien."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 12,
+      "col": 6,
+      "answer": "TRIGGER",
+      "clue": "Il remplit seul une colonne `modifie_le` à chaque `UPDATE`, sans toucher à l'appli.",
+      "alt": [
+        "Code lancé tout seul par la base avant ou après un `INSERT`, `UPDATE` ou `DELETE`."
+      ],
+      "fact": "Invisible depuis l'application : bien le documenter évite des surprises."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 14,
+      "col": 1,
+      "answer": "MARQUEUR",
+      "clue": "Le `?` dans `WHERE email = ?` : la place réservée d'une valeur fournie à part.",
+      "alt": [
+        "Emplacement de paramètre dans une requête préparée, `?` ou `:nom`."
+      ],
+      "fact": "Il remplace une valeur, jamais un nom de table ou de colonne."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "ECHAPPEMENT",
+      "clue": "Doubler l'apostrophe de `l'hôtel` pour qu'elle reste du texte : c'est ce geste.",
+      "alt": [
+        "Neutraliser les caractères spéciaux d'un texte avant de le coller dans du SQL."
+      ],
+      "fact": "Le faire à la main est fragile : les requêtes préparées s'en chargent mieux."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "CONNEXION",
+      "clue": "Lien ouvert entre l'application et la base, par lequel passent les requêtes.",
+      "alt": [
+        "`DriverManager.getConnection(url)` en ouvre une en Java."
+      ],
+      "fact": "Une ouverture coûte cher : on la réutilise, et on la ferme toujours."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "CURSEUR",
+      "clue": "En JDBC, le `ResultSet` en est un : `next()` avance d'une ligne à la fois.",
+      "alt": [
+        "Pointeur qui parcourt le résultat d'une requête ligne par ligne."
+      ],
+      "fact": "Il garde des ressources ouvertes : on le ferme dès qu'on a fini."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 2,
+      "col": 11,
+      "answer": "JDBC",
+      "clue": "API Java dont `PreparedStatement` protège des injections SQL.",
+      "alt": [
+        "L'interface standard de Java pour parler aux bases relationnelles."
+      ],
+      "fact": "Son `setString(1, email)` envoie la valeur à part, jamais collée dans le SQL."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "REVOKE",
+      "clue": "`___ DELETE ON client FROM appli` : retire un droit déjà accordé.",
+      "alt": [
+        "Commande qui reprend une permission donnée avec `GRANT`."
+      ],
+      "fact": "L'application qui ne fait que lire ne devrait jamais avoir le droit d'effacer."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 8,
+      "col": 6,
+      "answer": "AUDIT",
+      "clue": "Trace de qui a lu ou modifié quoi, et quand : on la garde pour enquêter après coup.",
+      "alt": [
+        "Journal des accès et des changements, utile après un incident de sécurité."
+      ],
+      "fact": "Il ne doit pas pouvoir être modifié par ceux qu'il surveille."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 11,
+      "col": 12,
+      "answer": "DRIVER",
+      "clue": "Bibliothèque qui traduit les appels JDBC pour une base précise : SQLite, PostgreSQL…",
+      "alt": [
+        "Pilote propre à chaque base, chargé par l'URL de connexion `jdbc:sqlite:...`."
+      ],
+      "fact": "Sans le bon dans le projet, Java répond « No suitable driver found »."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 12,
+      "col": 1,
+      "answer": "ORM",
+      "clue": "Outil qui fait correspondre classes et tables, comme Hibernate ou JPA.",
+      "alt": [
+        "Couche qui change des objets en lignes de table, et l'inverse."
+      ],
+      "fact": "Il écrit le SQL à ta place, mais il faut lire ce qu'il génère : gare au N+1."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 12,
+      "col": 10,
+      "answer": "GRANT",
+      "clue": "`___ SELECT ON client TO lecteur` : donne un droit à un utilisateur.",
+      "alt": [
+        "Commande qui accorde des permissions sur une table ou une base."
+      ],
+      "fact": "SQLite ne l'a pas : ses droits sont ceux du fichier sur le disque."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 13,
+      "col": 5,
+      "answer": "DUMP",
+      "clue": "Fichier texte de `CREATE` et d'`INSERT` qui permet de recréer toute la base.",
+      "alt": [
+        "Export complet en SQL : la commande `.d___` de l'outil `sqlite3` le produit."
+      ],
+      "fact": "Lisible et portable, mais lent à recharger pour une très grosse base."
+    }
+  ]
+}

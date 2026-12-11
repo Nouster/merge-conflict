@@ -6,6 +6,15 @@ voir_aussi: [ORCHESTRATION, SCALABILITE, ROLLBACK, SECRET]
 docs:
   - titre: Kubernetes – Vue d'ensemble
     url: https://kubernetes.io/fr/docs/concepts/overview/what-is-kubernetes/
+defis:
+  - affirmation: "Avec Kubernetes, on déclare l'état voulu et il l'atteint."
+    reponse: vrai
+    explication: "Plutôt que de donner des ordres."
+    phrase: "On déclare l'état voulu, Kubernetes l'atteint."
+  - affirmation: "`kubectl edit` est la bonne façon de modifier les ressources."
+    reponse: faux
+    explication: "On modifie les fichiers YAML versionnés."
+    phrase: "Modifier les ressources à la main (`kubectl edit`) au lieu des fichiers versionnés."
 ---
 
 ## Définition

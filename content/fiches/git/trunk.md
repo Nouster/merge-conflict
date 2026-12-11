@@ -6,6 +6,15 @@ voir_aussi: [GITFLOW, BRANCHE, MERGE]
 docs:
   - titre: Trunk Based Development
     url: https://trunkbaseddevelopment.com/
+defis:
+  - affirmation: "En trunk-based, une fonction pas finie est cachée par un feature flag."
+    reponse: vrai
+    explication: "Elle peut ainsi être fusionnée tôt."
+    phrase: "Branches courtes, feature flags."
+  - affirmation: "Des branches d'une semaine sont compatibles avec le trunk-based."
+    reponse: faux
+    explication: "Les conflits reviennent ; on intègre chaque jour."
+    phrase: "Garder des branches d'une semaine en disant faire du trunk-based : les conflits reviennent."
 ---
 
 ## Définition

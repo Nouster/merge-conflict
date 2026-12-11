@@ -6,6 +6,15 @@ voir_aussi: [RESET, HEAD, LOG, AMEND]
 docs:
   - titre: Documentation Git – git reflog
     url: https://git-scm.com/docs/git-reflog
+defis:
+  - affirmation: "Le reflog est partagé avec le serveur et les collègues."
+    reponse: faux
+    explication: "Il est local à ta machine."
+    phrase: "Oublier que le reflog est local : il n'existe pas sur le serveur ni chez les collègues."
+  - affirmation: "Le reflog retrouve des commits après un `reset --hard`."
+    reponse: vrai
+    explication: "Les commits déjà faits ne sont pas perdus."
+    phrase: "Retrouve les commits « perdus »."
 ---
 
 ## Définition

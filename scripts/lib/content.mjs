@@ -1,0 +1,86 @@
+// #260 Lecture de l'arbre de contenu : une ou plusieurs grilles par niveau.
+//   content/<thème>/niveau-N.json            → grille 1 du niveau N (format d'origine, inchangé)
+//   content/<thème>/niveau-N/grille-K.json   → grille K du niveau N (K ≥ 2 ; K = 1 accepté si niveau-N.json n'existe pas)
+// Identifiant : <thème>-<niveau> pour la grille 1, <thème>-<niveau>-<K> au-delà.
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+/** Identifiant d'une grille. */
+export const gridId = (theme, level, grid = 1) => (grid > 1 ? `${theme}-${level}-${grid}` : `${theme}-${level}`);
+
+/** Maximum d'apparitions d'un mot dans une branche (la fois où il est nouveau, plus deux révisions). */
+export const MAX_APPEARANCES = 3;
+
+const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
+
+/**
+ * Toutes les grilles du contenu : [{ theme, level, grid, id, path, rel, src, errors }].
+ * `errors` : problèmes de nommage ou d'incohérence entre le nom du fichier et son contenu.
+ */
+export function readContentGrids(root) {
+  const contentDir = join(root, "content");
+  const out = [];
+  const themes = readdirSync(contentDir, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "fiches");
+  for (const t of themes) {
+    const dir = join(contentDir, t.name);
+    for (const e of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      let level, grid, path;
+      const errors = [];
+      if (e.isFile() && e.name.endsWith(".json")) {
+        const m = e.name.match(/^niveau-(\d+)\.json$/);
+        if (!m) {
+          out.push({ theme: t.name, level: NaN, grid: 1, id: `${t.name}/${e.name}`, path: join(dir, e.name), rel: `${t.name}/${e.name}`, src: readJson(join(dir, e.name)), errors: [`nom de fichier attendu : niveau-N.json (ou niveau-N/grille-K.json)`] });
+          continue;
+        }
+        level = Number(m[1]);
+        grid = 1;
+        path = join(dir, e.name);
+        out.push(make(t.name, level, grid, path, `${t.name}/${e.name}`, errors));
+      } else if (e.isDirectory() && /^niveau-\d+$/.test(e.name)) {
+        level = Number(e.name.slice(7));
+        for (const f of readdirSync(join(dir, e.name)).filter((x) => x.endsWith(".json")).sort()) {
+          const gm = f.match(/^grille-(\d+)\.json$/);
+          const rel = `${t.name}/${e.name}/${f}`;
+          if (!gm || Number(gm[1]) < 1) {
+            out.push({ theme: t.name, level, grid: NaN, id: rel, path: join(dir, e.name, f), rel, src: readJson(join(dir, e.name, f)), errors: ["nom de fichier attendu : grille-K.json (K ≥ 1)"] });
+            continue;
+          }
+          const errs = [];
+          if (Number(gm[1]) === 1 && existsSync(join(dir, `${e.name}.json`))) errs.push(`grille 1 en double : ${t.name}/${e.name}.json existe déjà`);
+          out.push(make(t.name, level, Number(gm[1]), join(dir, e.name, f), rel, errs));
+        }
+      }
+    }
+  }
+  return out.sort((a, b) => a.theme.localeCompare(b.theme) || a.level - b.level || a.grid - b.grid);
+}
+
+function make(theme, level, grid, path, rel, errors) {
+  const src = readJson(path);
+  if (src.theme !== undefined && src.theme !== theme) errors.push(`theme « ${src.theme} » ≠ dossier « ${theme} »`);
+  if (src.level !== undefined && src.level !== level) errors.push(`level ${src.level} ≠ niveau du fichier (${level})`);
+  if (src.grid !== undefined && src.grid !== grid) errors.push(`grid ${src.grid} ≠ numéro du fichier (${grid})`);
+  return { theme, level, grid, id: gridId(theme, level, grid), path, rel, src: { ...src, theme, level }, errors };
+}
+
+/**
+ * Règles de répétition d'un mot dans une branche (grilles du contenu). Le merge final n'entre pas dans le compte.
+ * Renvoie une liste de problèmes : mot en double dans une grille, mot présent plus de MAX_APPEARANCES fois.
+ */
+export function repeatErrors(grids) {
+  const errors = [];
+  const byTheme = new Map();
+  for (const g of grids) {
+    const seen = new Set();
+    for (const w of g.src.words ?? []) {
+      if (seen.has(w.answer)) errors.push(`${g.id} : « ${w.answer} » deux fois dans la même grille`);
+      seen.add(w.answer);
+      const m = byTheme.get(g.theme) ?? new Map();
+      m.set(w.answer, [...(m.get(w.answer) ?? []), g.id]);
+      byTheme.set(g.theme, m);
+    }
+  }
+  for (const [theme, words] of byTheme)
+    for (const [mot, ids] of words) if (ids.length > MAX_APPEARANCES) errors.push(`${theme} : « ${mot} » dans ${ids.length} grilles (${ids.join(", ")}), ${MAX_APPEARANCES} au plus par branche`);
+  return errors;
+}

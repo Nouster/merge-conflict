@@ -8,6 +8,15 @@ docs:
     url: https://en.wikipedia.org/wiki/Mutator_method
   - titre: Java Language Updates – Record Classes
     url: https://docs.oracle.com/en/java/javase/17/language/records.html
+defis:
+  - affirmation: "Un getter qui renvoie la liste interne permet à l'appelant de la modifier."
+    reponse: vrai
+    explication: "Il faut renvoyer une copie."
+    phrase: "Renvoyer une collection interne depuis un getter : l'appelant peut la modifier. Renvoyer une copie."
+  - affirmation: "Les accesseurs d'un `record` s'appellent `getNom()`."
+    reponse: faux
+    explication: "Ils portent le nom du champ : `nom()`."
+    phrase: "Les accesseurs d'un `record` s'appellent `nom()`, pas `getNom()`."
 ---
 
 ## Définition

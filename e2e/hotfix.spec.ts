@@ -4,7 +4,7 @@ import { endOfDay } from "../src/hotfixcore";
 
 // #173 Mode Hotfix : incidents de prod, grille de 6 mots chronométrée (ordinateur)
 
-test("pas de hotfix avant le grade Junior", async ({ page }) => {
+test("pas de hotfix avant le grade Alternant·e", async ({ page }) => {
   await seedHotfix(page, { few: true, at: T1 + 60_000 });
   await page.goto("./#/");
   await expect(page.locator(".gitgraph")).toBeVisible();
@@ -77,7 +77,7 @@ test("ordinateur : un clic sur la branche ouvre la carte, Fixer la prod lance le
   await expect(page.locator(".hf-cdn")).toHaveText("3");
   await expect(page.locator(".hf-cdn")).toHaveText("git checkout -b hotfix", { timeout: 4000 });
   await expect(page.locator(".hf-cd")).toHaveCount(0, { timeout: 4000 });
-  await expect(page.locator(".topbar")).toContainText("branche hotfix/incident-12");
+  await expect(page.locator(".topbar .hf-ref")).toHaveText("hotfix/incident-12");
   await expect(page.locator(".hf-count")).toHaveText("0/6");
   // une définition par mot, chacune avec la pastille de sa branche
   await expect(page.locator(".clue-list li .hf-dot")).toHaveCount(6);
@@ -195,11 +195,11 @@ test("incident manqué à minuit : branche grise « incident manqué », ni vict
   expect(endOfDay(DAY)).toBe(MIDNIGHT);
 });
 
-test("jetons de debug du hotfix : 1 au grade Junior", async ({ page }) => {
+test("jetons de debug du hotfix : 1 au grade Alternant·e", async ({ page }) => {
   await seedHotfix(page);
   await page.goto("./#/");
   await startHotfix(page);
-  await expect(page.locator(".stats .stat[title='Jetons de debug'] strong")).toHaveText("◆");
+  await expect(page.locator(".stats .stat[title^='Jetons de debug'] strong")).toHaveText("◆");
 });
 
 test("animations réduites : le flash et le −5 s disparaissent après 1,5 s", async ({ page }) => {

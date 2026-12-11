@@ -6,6 +6,15 @@ voir_aussi: [PIPELINE, ARTEFACT, MAVEN, ETAPE]
 docs:
   - titre: Apache Maven – Getting Started
     url: https://maven.apache.org/guides/getting-started/
+defis:
+  - affirmation: "Des dépendances sans version fixe font différer deux builds du même commit."
+    reponse: vrai
+    explication: "Le build n'est plus reproductible."
+    phrase: "Des dépendances sans version fixe : deux builds du même commit diffèrent."
+  - affirmation: "Sauter les tests dans le build est une bonne façon d'aller plus vite."
+    reponse: faux
+    explication: "Les tests font partie du build."
+    phrase: "Les tests font partie du build."
 ---
 
 ## Définition

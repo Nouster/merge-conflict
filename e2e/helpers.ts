@@ -11,12 +11,24 @@ export const openThemes = (): string[] =>
     .filter((t) => t.available)
     .map((t) => t.id);
 
-/** Grilles jouables : celles des branches ouvertes. */
+/** Grilles jouables : celles des branches ouvertes. Le jeu ne montre que la grille 1 de chaque niveau (#260) : les grilles suivantes n'ont pas encore d'écran. */
 export const allGrids = (): Grid[] =>
   readdirSync(gridDir)
     .filter((f) => f.endsWith(".json"))
     .map((f) => JSON.parse(readFileSync(join(gridDir, f), "utf8")) as Grid)
-    .filter((g) => openThemes().includes(g.theme));
+    .filter((g) => openThemes().includes(g.theme) && (g.grid ?? 1) === 1);
+
+/** #262 Branches dont chaque niveau n'a qu'une grille : leur accueil reste une ligne par niveau (les autres se dépliées en sous-branche). */
+export const singleGridThemes = (): string[] =>
+  openThemes().filter((t) => !allGridsEvery().some((g) => g.theme === t && (g.grid ?? 1) > 1));
+const allGridsEvery = (): Grid[] =>
+  readdirSync(gridDir)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => JSON.parse(readFileSync(join(gridDir, f), "utf8")) as Grid);
+
+/** #262 Les identifiants des grilles d'un niveau (poo-1, poo-1-2, …). */
+export const levelIds = (theme: string, level: number): string[] =>
+  allGridsEvery().filter((g) => g.theme === theme && g.level === level).sort((a, b) => (a.grid ?? 1) - (b.grid ?? 1)).map((g) => g.id);
 
 /** Nombre total de fiches notions des branches ouvertes. */
 export const ficheCount = (): number =>
@@ -25,12 +37,16 @@ export const ficheCount = (): number =>
 export const loadGrid = (theme: string, level: number): Grid =>
   JSON.parse(readFileSync(join(gridDir, `${theme}-${level}.json`), "utf8")) as Grid;
 
+/** #262 La grille k d'un niveau (poo-2-3) ; la grille 1 s'appelle poo-2. */
+export const loadGridK = (theme: string, level: number, k: number): Grid =>
+  JSON.parse(readFileSync(join(gridDir, k > 1 ? `${theme}-${level}-${k}.json` : `${theme}-${level}.json`), "utf8")) as Grid;
+
 /** Mots dans l'ordre de la liste des définitions (horizontal puis vertical). */
 export const ordered = (g: Grid): Word[] =>
   [...g.words].sort((a, b) => (a.dir === b.dir ? a.number - b.number : a.dir === "across" ? -1 : 1));
 
 export async function open(page: Page, g: Grid) {
-  await page.goto(`./#/${g.theme}/${g.level}`);
+  await page.goto(`./#/${g.theme}/${g.level}${(g.grid ?? 1) > 1 ? `/${g.grid}` : ""}`); // #288 grille k d'un niveau : #/poo/1/2
   await expect(page.locator(".grid")).toBeVisible();
 }
 

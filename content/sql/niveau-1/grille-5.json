@@ -1,0 +1,98 @@
+{
+  "theme": "sql",
+  "level": 1,
+  "title": "Le monde des bases",
+  "seed": 6,
+  "dense": true,
+  "mystery": {
+    "answer": "SGBD",
+    "clue": "Logiciel qui stocke les bases de données et exécute les requêtes : SQLite, PostgreSQL…",
+    "fact": "Le sigle de « système de gestion de base de données »."
+  },
+  "words": [
+    {
+      "answer": "BASE",
+      "clue": "Ensemble organisé de tables, rangé dans un seul fichier en SQLite : la ___ de données.",
+      "alt": ["On en crée une par application, puis on y ajoute ses tables."],
+      "fact": "En SQLite, elle tient dans un seul fichier ; ailleurs, un serveur la garde."
+    },
+    {
+      "answer": "CRUD",
+      "clue": "Créer, lire, modifier, supprimer : les quatre opérations de base sur les données.",
+      "alt": ["Sigle anglais de Create, Read, Update, Delete."],
+      "fact": "En SQL, ses quatre lettres deviennent `INSERT`, `SELECT`, `UPDATE` et `DELETE`."
+    },
+    {
+      "answer": "VALUES",
+      "clue": "`INSERT INTO client (nom) ___ ('Ada'), ('Alan')` : les lignes à ajouter.",
+      "alt": ["Mot-clé qui donne, entre parenthèses, les valeurs des lignes à insérer."],
+      "fact": "Une seule instruction peut ajouter plusieurs lignes : on sépare les parenthèses par des virgules."
+    },
+    {
+      "answer": "SQL",
+      "clue": "Langage normalisé pour interroger et modifier une base relationnelle.",
+      "alt": ["Les trois lettres du langage de `SELECT`, `INSERT` et `CREATE TABLE`."],
+      "fact": "Né chez IBM dans les années 1970, il est normalisé par l'ISO depuis 1987."
+    },
+    {
+      "answer": "ETOILE",
+      "clue": "`SELECT * FROM client` : ce signe demande toutes les colonnes.",
+      "alt": ["Le signe `*` après `SELECT`, pratique pour explorer une table."],
+      "fact": "Dans un vrai programme, on liste plutôt les colonnes : une colonne ajoutée ne casse rien."
+    },
+    {
+      "answer": "DOUBLON",
+      "clue": "Ligne identique à une autre : `DISTINCT` les fait disparaître du résultat.",
+      "alt": ["Valeur présente deux fois là où elle devrait être unique, comme un e-mail."],
+      "fact": "Une contrainte `UNIQUE` les empêche à l'insertion, au lieu de les nettoyer après."
+    },
+    {
+      "answer": "FROM",
+      "clue": "`SELECT nom ___ client` : indique la table où lire.",
+      "alt": ["Mot-clé qui suit la liste des colonnes et nomme la table interrogée."],
+      "fact": "La base l'évalue avant le `SELECT` : elle choisit d'abord la table, puis les colonnes."
+    },
+    {
+      "answer": "GUILLEMET",
+      "clue": "`\"date commande\"` : ce signe double entoure un nom de colonne, pas un texte.",
+      "alt": ["Signe double qui protège un nom de colonne contenant un espace ou un mot réservé."],
+      "fact": "Un texte s'écrit entre apostrophes : `'Lyon'` ; avec ce signe, la base cherche une colonne."
+    },
+    {
+      "answer": "TABLE",
+      "clue": "`FROM` en nomme une : c'est là que les lignes sont rangées.",
+      "alt": ["Objet de la base qui range les données en lignes et en colonnes."],
+      "fact": "Chaque ligne y a les mêmes colonnes, dans le même ordre."
+    },
+    {
+      "answer": "INSERT",
+      "clue": "Le « C » de CRUD en SQL : l'instruction qui ajoute des lignes.",
+      "alt": ["`___ INTO` : le début de l'instruction qui crée une nouvelle ligne."],
+      "fact": "Elle échoue si la ligne viole une règle de la table, comme une clé déjà prise."
+    },
+    {
+      "answer": "UPDATE",
+      "clue": "Le « U » de CRUD en SQL : l'instruction qui modifie des lignes.",
+      "alt": ["Instruction qui change des valeurs existantes, avec `SET`."],
+      "fact": "On teste d'abord son `WHERE` dans un `SELECT` pour voir quelles lignes elle touchera."
+    },
+    {
+      "answer": "DELETE",
+      "clue": "Le « D » de CRUD en SQL : l'instruction qui efface des lignes.",
+      "alt": ["Instruction qui retire des lignes ; la table, elle, reste."],
+      "fact": "Sans `WHERE`, elle vide la table entière d'un coup."
+    },
+    {
+      "answer": "CLE",
+      "clue": "`WHERE id = 42` : on retrouve un client sans risque d'erreur grâce à elle.",
+      "alt": ["Colonne dont la valeur identifie une seule ligne de la table."],
+      "fact": "Choisie une fois pour toutes, elle ne devrait jamais changer."
+    },
+    {
+      "answer": "COMMENTAIRE",
+      "clue": "Texte après `--` dans une requête : la base l'ignore, il sert au lecteur.",
+      "alt": ["`-- ceci n'est pas exécuté` : une note laissée dans le code SQL."],
+      "fact": "Sur plusieurs lignes, on l'écrit entre `/*` et `*/`."
+    }
+  ]
+}

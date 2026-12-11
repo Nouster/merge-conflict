@@ -1,11 +1,20 @@
 ---
 mot: ORCHESTRATION
 titre: Orchestration
-niveau: 3
+niveau: 2
 voir_aussi: [KUBERNETES, SCALABILITE, CONTENEUR, RESILIENCE]
 docs:
   - titre: Kubernetes – Vue d'ensemble
     url: https://kubernetes.io/fr/docs/concepts/overview/what-is-kubernetes/
+defis:
+  - affirmation: "Un conteneur qui garde un état local se déplace facilement."
+    reponse: faux
+    explication: "Il ne peut pas être déplacé."
+    phrase: "Lancer des conteneurs qui gardent un état local : ils ne peuvent pas être déplacés."
+  - affirmation: "Il faut définir des limites de mémoire et de CPU aux conteneurs."
+    reponse: vrai
+    explication: "L'orchestrateur peut alors les répartir."
+    phrase: "Ne pas définir de limites de mémoire et de CPU."
 ---
 
 ## Définition

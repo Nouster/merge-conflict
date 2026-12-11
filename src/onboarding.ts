@@ -91,7 +91,7 @@ export const HELP: HelpGroup[] = [
         id: "jetons",
         k: "jetons",
         short: "Jetons de debug ◆",
-        text: "Révéler une lettre : 1 jeton ◆. Linter un mot (niveaux 2 et 3) : 1 jeton ◆. Révéler un mot : 2 jetons ◆ (il ne rapporte rien). Tenir ×3 pendant 2 mots : +1 jeton. Chaque jeton gardé à la fin : +100.",
+        text: "Révéler une lettre : 1 jeton ◆. Linter un mot (niveaux 2 et 3) : 1 jeton ◆. Révéler un mot : 2 jetons ◆ (il ne rapporte rien). Tenir ×3 pendant 2 mots : +1 jeton, une fois par grille (ensuite +100 points). 5 jetons au maximum : le surplus devient des points. Chaque jeton gardé à la fin : +100.",
       },
     ],
   },
@@ -111,8 +111,19 @@ export const HELP: HelpGroup[] = [
     items: [{ id: "checks", k: "checks", short: "Les 3 jobs de la CI", text: "grille-finie, max-2-erreurs et merge-anticipe (merge final trouvé avant d'avoir validé tous les mots), comme une CI." }],
   },
   {
+    name: "Vrai ou faux des fiches",
+    items: [
+      {
+        id: "defis",
+        k: "vrai ou faux",
+        short: "Une affirmation par fiche",
+        text: "Chaque fiche commence par une affirmation : vrai ou faux ? La réponse est dans la fiche. Réponds en bas de la fiche, quand tu veux, sans chrono. Bonne réponse : la fiche passe ✓ testée. Toutes les 5 fiches testées : +1 jeton ◆ pour ta prochaine grille. Mauvaise réponse : aucune pénalité, la fiche revient à ta prochaine fin de grille. Pas de vrai ou faux pendant un Hotfix.",
+      },
+    ],
+  },
+  {
     name: "Hotfix",
-    items: [{ id: "hotfix", k: "hotfix", short: "Incidents de prod (Junior)", text: "Dès le grade Junior : deux incidents par jour, 6 mots contre la montre. Mot juste +10 s, erreur −5 s." }],
+    items: [{ id: "hotfix", k: "hotfix", short: "Incidents de prod (Alternant·e)", text: "Dès le grade Alternant·e : deux incidents par jour, 6 mots contre la montre. Mot juste +10 s, erreur −5 s." }],
   },
 ];
 
@@ -134,10 +145,10 @@ export const INIT_TIPS: Tip[] = [
   { id: "grille", help: "croisement", text: ["Les mots se croisent : le ", ["T", "k"], " de COMMIT est déjà en place dans GIT."] },
   { id: "combo", help: "combo", text: ["2 mots sans erreur : ", ["fast-forward ×1.5", "g"], ". Enchaîne jusqu'à ", ["git push --force ×3", "g"], "."] },
   { id: "conflit", help: "erreur", text: ["Niveau 1 : les lettres fausses passent en ", ["rouge", "r"], ". Corrige et recommite. Une erreur remet le combo à zéro."] },
-  { id: "jetons", help: "jetons", text: ["Touche ", ["lettre", "k"], " : 1 jeton ◆ par lettre. ×3 sur 2 mots : +1 jeton."] },
+  { id: "jetons", help: "jetons", text: ["Touche ", ["lettre", "k"], " : 1 jeton ◆ par lettre. ×3 sur 2 mots : +1 jeton (une fois par grille, 5 au plus)."] },
   { id: "merge", help: "merge", text: ["Les cases dorées forment le merge final : ", ["+300", "g"], ", plus jusqu'à ", ["+700", "g"], " selon les cases encore vides. Tape-le puis ", ["git push", "k"], "."] },
   { id: "checks", help: "checks", text: ["Ta CI vérifie 3 checks : ", ["grille-finie", "v"], ", ", ["max-2-erreurs", "v"], ", ", ["merge-anticipe", "v"], "."] },
-  { id: "main", help: "saisie", text: ["git init est mergé dans main. Ta première branche t'attend, et les règles restent dans ", ["git help ?", "k"], "."] },
+  { id: "main", help: "saisie", text: ["Chaque notion débloquée te fait monter en ", ["grade", "g"], ", sur toutes les branches. Les règles restent dans ", ["git help ?", "k"], "."] },
 ];
 
 /** Bulles des vraies parties : une seule fois, la première fois que la mécanique arrive. */

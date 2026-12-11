@@ -6,6 +6,15 @@ voir_aussi: [STATUS, ADD, CHECKOUT]
 docs:
   - titre: Documentation Git – git stash
     url: https://git-scm.com/docs/git-stash
+defis:
+  - affirmation: "Les fichiers non suivis ne sont pas mis de côté par `git stash` sans `-u`."
+    reponse: vrai
+    explication: "Il faut l'ajouter."
+    phrase: "Croire que les fichiers non suivis sont mis de côté : il faut `-u`."
+  - affirmation: "`stash` est plus sûr qu'un commit de travail sur une branche."
+    reponse: faux
+    explication: "C'est l'inverse."
+    phrase: "Utiliser stash au lieu d'un commit de travail sur une branche : moins sûr."
 ---
 
 ## Définition

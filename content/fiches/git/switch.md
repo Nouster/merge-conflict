@@ -6,6 +6,15 @@ voir_aussi: [BRANCHE, CHECKOUT, HEAD]
 docs:
   - titre: Documentation Git – git switch
     url: https://git-scm.com/docs/git-switch
+defis:
+  - affirmation: "`git switch ma-branche` crée la branche si elle n'existe pas."
+    reponse: faux
+    explication: "Sans `-c`, elle doit déjà exister."
+    phrase: "Confondre `-c` (créer) et le nom seul : sans `-c`, la branche doit déjà exister."
+  - affirmation: "`git switch -` revient à la branche précédente."
+    reponse: vrai
+    explication: "Comme `cd -`."
+    phrase: "`-c` pour créer, `-` pour revenir."
 ---
 
 ## Définition

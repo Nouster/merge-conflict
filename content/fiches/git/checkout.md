@@ -10,6 +10,15 @@ docs:
     url: https://git-scm.com/docs/git-switch
   - titre: Documentation Git – git restore
     url: https://git-scm.com/docs/git-restore
+defis:
+  - affirmation: "`git checkout -- fichier` efface les modifications du fichier sans confirmation."
+    reponse: vrai
+    explication: "Elles sont perdues."
+    phrase: "`git checkout -- fichier` efface les modifications sans confirmation."
+  - affirmation: "`checkout` ne fonctionne plus depuis l'arrivée de `switch` et `restore`."
+    reponse: faux
+    explication: "Il reste valable, mais fait trop de choses."
+    phrase: "`checkout` reste valable mais fait trop de choses."
 ---
 
 ## Définition

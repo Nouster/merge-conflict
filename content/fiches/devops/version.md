@@ -6,6 +6,15 @@ voir_aussi: [RELEASE, BUILD, ARTEFACT]
 docs:
   - titre: Gestion sémantique de version (SemVer)
     url: https://semver.org/lang/fr/
+defis:
+  - affirmation: "Un numéro de version publié ne change plus jamais."
+    reponse: vrai
+    explication: "On ne republie pas le même numéro."
+    phrase: "Un numéro publié ne change plus jamais."
+  - affirmation: "On peut déployer une version `-SNAPSHOT` en production."
+    reponse: faux
+    explication: "C'est une version en cours, à éviter en prod."
+    phrase: "Déployer en production une version `-SNAPSHOT`."
 ---
 
 ## Définition

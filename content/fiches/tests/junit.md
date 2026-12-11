@@ -8,6 +8,15 @@ docs:
     url: https://docs.junit.org/5.13.0/user-guide/
   - titre: Site officiel de JUnit
     url: https://junit.org/
+defis:
+  - affirmation: "JUnit ne garantit pas l'ordre d'exécution des tests."
+    reponse: vrai
+    explication: "Un test ne doit pas dépendre d'un autre."
+    phrase: "Faire dépendre un test d'un autre : JUnit ne garantit pas l'ordre d'exécution."
+  - affirmation: "En JUnit 5, les classes de test doivent être `public`."
+    reponse: faux
+    explication: "Elles n'en ont plus besoin."
+    phrase: "Oublier que les classes de test n'ont plus besoin d'être `public` en JUnit 5."
 ---
 
 ## Définition

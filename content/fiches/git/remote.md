@@ -2,10 +2,19 @@
 mot: REMOTE
 titre: Dépôt distant
 niveau: 2
-voir_aussi: [ORIGIN, FETCH, PUSH, FORK]
+voir_aussi: [ORIGIN, FETCH, PUSH, FORK, UPSTREAM]
 docs:
   - titre: Documentation Git – git remote
     url: https://git-scm.com/docs/git-remote
+defis:
+  - affirmation: "`git remote -v` affiche les dépôts distants et leurs URL."
+    reponse: vrai
+    explication: "Pratique pour vérifier où l'on pousse."
+    phrase: "`git remote -v` pour vérifier."
+  - affirmation: "Un dépôt distant se met à jour tout seul dans ton dépôt local."
+    reponse: faux
+    explication: "Il faut `fetch`."
+    phrase: "Croire qu'un distant est mis à jour automatiquement : il faut `fetch`."
 ---
 
 ## Définition
@@ -34,5 +43,5 @@ git remote rename origin github
 ## À retenir
 
 - Un distant = un nom + une URL.
-- `origin` par défaut, `upstream` pour l'original.
+- `origin` par défaut ; dans un fork, `upstream` pour l'original (à ne pas confondre avec la branche suivie).
 - `git remote -v` pour vérifier.

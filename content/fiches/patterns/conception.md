@@ -6,6 +6,15 @@ voir_aussi: [PATRON, GOF, CREATION]
 docs:
   - titre: Wikipédia – Patron de conception
     url: https://fr.wikipedia.org/wiki/Patron_de_conception
+defis:
+  - affirmation: "Une bonne conception choisit ses patrons avant de comprendre le problème."
+    reponse: faux
+    explication: "Les patrons sont des outils, pas un but."
+    phrase: "Choisir les patrons avant d'avoir compris le problème."
+  - affirmation: "Tout concevoir dans le détail à l'avance est risqué : le besoin changera."
+    reponse: vrai
+    explication: "On vise du code facile à changer."
+    phrase: "Concevoir tout à l'avance dans le détail : le besoin changera."
 ---
 
 ## Définition

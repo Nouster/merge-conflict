@@ -1,0 +1,98 @@
+{
+  "theme": "iac",
+  "level": 1,
+  "title": "Pourquoi coder son infrastructure",
+  "seed": 5,
+  "dense": true,
+  "mystery": {
+    "answer": "RECONSTRUIRE",
+    "clue": "Après une panne totale, tout remonter à l'identique depuis le code, en une commande.",
+    "fact": "Une infrastructure codée se rebâtit en minutes ; une infrastructure montée à la main, en semaines."
+  },
+  "words": [
+    {
+      "answer": "PULUMI",
+      "clue": "Outil d'IaC où l'on décrit l'infrastructure en TypeScript, Python ou Go.",
+      "alt": ["Comme Terraform, mais avec un vrai langage de programmation au lieu de HCL."],
+      "fact": "Il garde lui aussi un fichier d'état pour savoir ce qui existe déjà."
+    },
+    {
+      "answer": "TRACABLE",
+      "clue": "Grâce à Git, on sait qui a changé quoi dans l'infrastructure, et pourquoi.",
+      "alt": ["Chaque modification a un auteur, une date et un message : l'infrastructure devient ___."],
+      "fact": "En cas d'audit, l'historique des commits sert de journal des changements."
+    },
+    {
+      "answer": "DUPLIQUER",
+      "clue": "Créer un environnement de test identique à la production, depuis le même code.",
+      "alt": ["Copier tout un environnement en changeant seulement quelques variables."],
+      "fact": "Un environnement de test fidèle évite les « ça marchait en recette »."
+    },
+    {
+      "answer": "CLICKOPS",
+      "clue": "Gérer ses serveurs en cliquant dans la console web du fournisseur.",
+      "alt": ["Le contraire de l'IaC : des réglages faits à la souris, sans trace."],
+      "fact": "Le mot, ironique, mêle « click » et « ops »."
+    },
+    {
+      "answer": "SNOWFLAKE",
+      "clue": "Serveur flocon de neige : unique, retouché à la main, impossible à reproduire.",
+      "alt": ["La machine que personne n'ose redémarrer, car personne ne sait la refaire."],
+      "fact": "Martin Fowler a popularisé l'image en 2012."
+    },
+    {
+      "answer": "RELECTURE",
+      "clue": "Une pull request permet celle d'un changement d'infrastructure avant de l'appliquer.",
+      "alt": ["Un collègue lit le code et le plan avant tout changement : c'est elle."],
+      "fact": "Elle attrape les erreurs avant qu'elles touchent la production."
+    },
+    {
+      "answer": "BETAIL",
+      "clue": "« Du ___, pas des animaux de compagnie » : des serveurs interchangeables.",
+      "alt": ["Cattle en anglais : on remplace un serveur malade au lieu de le soigner."],
+      "fact": "L'image oppose des serveurs choyés un par un à un troupeau géré en masse."
+    },
+    {
+      "answer": "TACHE",
+      "clue": "Dans un scénario Ansible, chaque étape nommée en est une.",
+      "alt": ["`- name: Créer le dossier` en ouvre une."],
+      "fact": "Bien nommée, elle sert aussi de documentation."
+    },
+    {
+      "answer": "CROSSPLANE",
+      "clue": "Projet qui gère l'infrastructure distante depuis Kubernetes, avec des fichiers YAML.",
+      "alt": ["Il transforme Kubernetes en panneau de contrôle de toute l'infrastructure."],
+      "fact": "Il compare sans cesse l'état réel à l'état voulu et corrige les écarts."
+    },
+    {
+      "answer": "ARTISANAL",
+      "clue": "Monté à la main, serveur par serveur, avec des notes dans un wiki.",
+      "alt": ["Fait main, unique et non reproductible : ce mode de gestion que l'IaC remplace."],
+      "fact": "Une procédure écrite dans un wiki vieillit plus vite que le serveur qu'elle décrit."
+    },
+    {
+      "answer": "CONFIGURATION",
+      "clue": "Paquets, fichiers et services réglés sur une machine : Ansible la gère.",
+      "alt": ["Gestion de ___ : garder chaque serveur dans l'état voulu."],
+      "fact": "Chef, Puppet et Salt font le même métier qu'Ansible."
+    },
+    {
+      "answer": "PLAYBOOK",
+      "clue": "Document YAML d'Ansible qui remplace une procédure de wiki.",
+      "alt": ["`ansible-___ site.yml` rejoue la même installation partout."],
+      "fact": "Il se relit et se versionne comme du code applicatif."
+    },
+    {
+      "answer": "SSH",
+      "clue": "Se connecter à la main à chaque serveur par ce protocole : ce que l'IaC évite.",
+      "alt": ["Port 22 : la porte d'entrée des serveurs Linux."],
+      "fact": "Moins on s'y connecte à la main, moins les serveurs dérivent."
+    },
+    {
+      "answer": "CLOUD",
+      "clue": "AWS, Azure ou Scaleway : on y loue des serveurs créés par API.",
+      "alt": ["Là où l'IaC prend tout son sens : tout s'y crée par appel d'API."],
+      "fact": "Chaque bouton de sa console correspond à un appel d'API."
+    }
+  ]
+}

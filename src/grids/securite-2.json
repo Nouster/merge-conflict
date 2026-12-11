@@ -1,0 +1,274 @@
+{
+  "id": "securite-2",
+  "theme": "securite",
+  "level": 2,
+  "title": "Attaques et parades",
+  "dense": true,
+  "width": 12,
+  "height": 16,
+  "mystery": {
+    "answer": "VULNERABILITE",
+    "clue": "Faiblesse qu'un attaquant peut exploiter ; le Top 10 OWASP en liste les familles.",
+    "fact": "On note sa gravité de 0 à 10 avec le score CVSS : à partir de 9, elle est critique.",
+    "cells": [
+      [
+        5,
+        11
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        15,
+        6
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        13,
+        9
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 4,
+      "answer": "BCRYPT",
+      "clue": "Fonction de hachage volontairement lente, faite pour les mots de passe.",
+      "alt": [
+        "`$2b$12$…` : une empreinte de mot de passe produite par cet algorithme."
+      ],
+      "fact": "Son coût est réglable : +1 double le temps de calcul, pour suivre la puissance des machines."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "DDOS",
+      "clue": "Saturer un service avec des millions d'appels venus de nombreuses machines.",
+      "alt": [
+        "Déni de service distribué : des milliers de machines piratées frappent ensemble."
+      ],
+      "fact": "Les plus grosses dépassent plusieurs térabits par seconde : on s'en protège en amont, chez l'hébergeur ou un CDN."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "SAMESITE",
+      "clue": "Attribut de cookie qui le retient quand la requête vient d'un autre site.",
+      "alt": [
+        "`Set-Cookie: id=42; ___=Strict`"
+      ],
+      "fact": "Depuis 2020, Chrome applique Lax par défaut aux cookies qui ne précisent rien."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "AUTORISATION",
+      "clue": "Vérifier ce qu'un utilisateur déjà identifié a le droit de faire.",
+      "alt": [
+        "Ada est bien connectée, mais a-t-elle le droit de supprimer ce compte ?"
+      ],
+      "fact": "Un 401 signale un problème d'identité ; un 403, un problème de droits.",
+      "confusion": {
+        "with": "AUTHENTIFIER",
+        "hint": "Ici, on sait déjà qui tu es : on vérifie ce que tu as le droit de faire."
+      }
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
+      "answer": "BRUTEFORCE",
+      "clue": "Essayer toutes les combinaisons jusqu'à tomber sur le bon mot de passe.",
+      "alt": [
+        "Attaque qui teste aaaa, aaab, aaac… sans réfléchir."
+      ],
+      "fact": "8 minuscules, c'est 200 milliards d'essais ; 12 minuscules, 95 millions de milliards."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 13,
+      "col": 3,
+      "answer": "ECHAPPER",
+      "clue": "Transformer `<` en `&lt;` pour qu'une donnée s'affiche au lieu de s'exécuter.",
+      "alt": [
+        "Ce que fait un bon moteur de templates sur chaque variable affichée."
+      ],
+      "fact": "Les règles dépendent du contexte : HTML, attribut, URL et JavaScript ont chacun les leurs."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 15,
+      "col": 1,
+      "answer": "HTTPONLY",
+      "clue": "Attribut de cookie qui le rend illisible pour le JavaScript de la page.",
+      "alt": [
+        "`Set-Cookie: session=a3f9; ___; Secure`"
+      ],
+      "fact": "Il n'empêche pas l'injection de script, mais il empêche ce script de voler le cookie de session."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "ALLOWLIST",
+      "clue": "Liste de ce qui est autorisé, tout le reste étant refusé.",
+      "alt": [
+        "Accepter seulement png, jpg et gif, plutôt que refuser exe et bat."
+      ],
+      "fact": "On disait whitelist ; le terme allowlist, plus clair, s'est imposé dans la plupart des projets."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "CAPTCHA",
+      "clue": "Test que réussit un humain mais pas un robot, avant d'envoyer un formulaire.",
+      "alt": [
+        "« Cochez les cases contenant des feux de circulation. »"
+      ],
+      "fact": "Le sigle signifie « test de Turing public et automatique pour distinguer ordinateurs et humains »."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "XSS",
+      "clue": "Injecter du JavaScript dans une page vue par d'autres, via une donnée non échappée.",
+      "alt": [
+        "Un commentaire contenant `<script>` qui s'exécute chez chaque lecteur."
+      ],
+      "fact": "Le X remplace le C de « Cross-Site Scripting » pour ne pas confondre avec CSS.",
+      "confusion": {
+        "with": "CSRF",
+        "hint": "Ici, l'attaquant fait exécuter son script dans la page."
+      }
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 11,
+      "answer": "CVE",
+      "clue": "Numéro public attribué à une faille connue, comme celle de Log4Shell en 2021.",
+      "alt": [
+        "`___-2021-44228` : l'identifiant de Log4Shell."
+      ],
+      "fact": "Le catalogue existe depuis 1999 ; plus de 40 000 failles y ont été ajoutées pour la seule année 2024."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 6,
+      "col": 0,
+      "answer": "TRAVERSAL",
+      "clue": "`../../etc/passwd` pour sortir du dossier autorisé : path ___.",
+      "alt": [
+        "Remonter les dossiers avec « ../ » pour lire un fichier interdit."
+      ],
+      "fact": "Les attaquants encodent souvent les points et les barres (%2e%2e%2f) pour passer les filtres naïfs."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 4,
+      "answer": "SSRF",
+      "clue": "Pousser le serveur à appeler une adresse interne choisie par l'attaquant.",
+      "alt": [
+        "`?image=http://169.254.169.254/` : le serveur va chercher à ta place."
+      ],
+      "fact": "En 2019, une faille de ce type a permis de voler les données de 100 millions de clients de Capital One."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 8,
+      "col": 9,
+      "answer": "IDOR",
+      "clue": "Changer `/factures/41` en `/factures/42` et lire la facture d'un autre client.",
+      "alt": [
+        "Accéder à l'objet d'un autre par son identifiant, faute de vérification des droits."
+      ],
+      "fact": "C'est une forme du contrôle d'accès défaillant, premier risque du Top 10 OWASP."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 11,
+      "col": 10,
+      "answer": "CSRF",
+      "clue": "Faire envoyer par le navigateur de la victime une requête qu'elle n'a pas voulue.",
+      "alt": [
+        "Un site piégé poste un formulaire vers ta banque, avec tes cookies."
+      ],
+      "fact": "Le navigateur joint tout seul les cookies du site visé : c'est ce que l'attaque exploite.",
+      "confusion": {
+        "with": "XSS",
+        "hint": "Ici, aucun script injecté : le navigateur envoie une requête avec tes cookies."
+      }
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 13,
+      "col": 4,
+      "answer": "CSP",
+      "clue": "En-tête qui dit au navigateur quels scripts il a le droit d'exécuter.",
+      "alt": [
+        "`Content-Security-Policy: script-src 'self'` en est un exemple."
+      ],
+      "fact": "Elle n'empêche pas l'injection, elle en limite les dégâts : c'est une seconde ligne de défense."
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "id": "web-2-4",
+  "theme": "web",
+  "level": 2,
+  "grid": 4,
+  "title": "Coder une API en Java",
+  "dense": true,
+  "width": 13,
+  "height": 16,
+  "mystery": {
+    "answer": "CONTROLEUR",
+    "clue": "Classe Spring qui reçoit les requêtes HTTP et renvoie les réponses.",
+    "fact": "Il reste mince : il traduit HTTP et délègue le travail à un service.",
+    "cells": [
+      [
+        8,
+        11
+      ],
+      [
+        15,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "answer": "GETMAPPING",
+      "clue": "`@___(\"/livres/{id}\")` : cette méthode répond aux lectures.",
+      "alt": [
+        "Annotation Spring qui relie une méthode à une adresse en lecture."
+      ],
+      "fact": "Elle a des sœurs pour chaque méthode : Post, Put, Patch et Delete."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "RESTCLIENT",
+      "clue": "Client HTTP de Spring 6.1, à l'écriture fluide : `.get().uri(…).retrieve()`.",
+      "alt": [
+        "Successeur moderne de RestTemplate pour appeler une API depuis Spring."
+      ],
+      "fact": "Il partage sa configuration avec le WebClient réactif."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 7,
+      "answer": "VALID",
+      "clue": "`@___ Livre livre` en paramètre : faire vérifier les contraintes.",
+      "alt": [
+        "Annotation qui fait vérifier les contraintes d'un objet reçu."
+      ],
+      "fact": "Elle vient de Jakarta Bean Validation, pas de Spring."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "JSONIGNORE",
+      "clue": "`@___ private String motDePasse;` : ce champ ne sort jamais.",
+      "alt": [
+        "Annotation qui retire un champ du JSON produit."
+      ],
+      "fact": "Un DTO dédié est souvent plus sûr que de cacher des champs un à un."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
+      "answer": "JACKSON",
+      "clue": "Bibliothèque qui transforme objets Java et JSON dans Spring.",
+      "alt": [
+        "Son `ObjectMapper` lit et écrit le JSON."
+      ],
+      "fact": "Le nom vient de Michael Jackson, choisi pour rimer avec JSON… à peu près."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 13,
+      "col": 3,
+      "answer": "HTTPCLIENT",
+      "clue": "Classe du JDK, depuis Java 11, pour appeler une autre API.",
+      "alt": [
+        "`java.net.http` : sa classe principale pour appeler une API sans bibliothèque."
+      ],
+      "fact": "Elle sait parler HTTP/2 et faire des appels asynchrones."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "REQUESTBODY",
+      "clue": "`@___ Livre livre` : Spring remplit ce paramètre avec le JSON reçu.",
+      "alt": [
+        "Annotation qui lit le corps de la requête et le transforme en objet."
+      ],
+      "fact": "Sans elle, Spring cherche les valeurs dans les paramètres de l'adresse."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "NOTNULL",
+      "clue": "`@___ String titre` : la valeur doit être fournie.",
+      "alt": [
+        "Contrainte de validation qui refuse une valeur absente."
+      ],
+      "fact": "Combinée à `@Valid`, elle fait répondre 400 sans écrire un seul `if`."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "CRUD",
+      "clue": "Les quatre opérations qu'un contrôleur expose le plus souvent.",
+      "alt": [
+        "Create, Read, Update, Delete : l'acronyme."
+      ],
+      "fact": "Une API qui ne fait que ça ressemble souvent trop à sa base de données."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "CREE",
+      "clue": "`ResponseEntity.created(uri)` renvoie ce statut.",
+      "alt": [
+        "201 : ce que répond une méthode POST réussie."
+      ],
+      "fact": "Avec lui, le client connaît l'adresse du nouvel élément."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 11,
+      "answer": "ADVICE",
+      "clue": "`@Controller___` : la classe qui gère les erreurs de tous les contrôleurs.",
+      "alt": [
+        "`@RestController___` : un seul endroit pour traduire les exceptions en codes HTTP."
+      ],
+      "fact": "Il évite de répéter des `try/catch` dans chaque méthode."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 0,
+      "answer": "SERIALISER",
+      "clue": "Spring le fait quand une méthode renvoie un objet : il devient du JSON.",
+      "alt": [
+        "Transformer un objet en texte pour la réponse."
+      ],
+      "fact": "Un cycle entre deux objets fait boucler ce processus à l'infini."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 8,
+      "col": 4,
+      "answer": "TOMCAT",
+      "clue": "Serveur web embarqué par défaut dans une appli Spring Boot.",
+      "alt": [
+        "Le chat de la fondation Apache qui écoute sur le port 8080."
+      ],
+      "fact": "Il existe depuis 1999 ; Jetty et Undertow sont ses concurrents."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 11,
+      "col": 10,
+      "answer": "QUERY",
+      "clue": "`@RequestParam` lit les paramètres de cette partie de l'adresse.",
+      "alt": [
+        "La partie `?page=2&taille=20` d'une adresse."
+      ],
+      "fact": "Ses valeurs arrivent toujours en texte : Spring les convertit."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 11,
+      "col": 12,
+      "answer": "PATCH",
+      "clue": "`@___Mapping` : modifier quelques champs seulement.",
+      "alt": [
+        "Méthode HTTP de modification partielle."
+      ],
+      "fact": "Son format le plus simple, le « merge patch », envoie juste les champs changés."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 13,
+      "col": 6,
+      "answer": "PUT",
+      "clue": "`@___Mapping(\"/livres/{id}\")` : remplacer un livre entier.",
+      "alt": [
+        "Méthode HTTP de remplacement complet."
+      ],
+      "fact": "Rejouée deux fois, elle donne le même résultat."
+    }
+  ]
+}

@@ -6,6 +6,15 @@ voir_aussi: [MONTEUR, CREATION, POIDSMOUCHE]
 docs:
   - titre: Refactoring.Guru – Prototype
     url: https://refactoring.guru/fr/design-patterns/prototype
+defis:
+  - affirmation: "En Java, `clone()` est la meilleure façon d'écrire un Prototype."
+    reponse: faux
+    explication: "On préfère un constructeur de copie."
+    phrase: "En Java : constructeur de copie plutôt que `clone()`."
+  - affirmation: "Après une copie superficielle, la copie et l'original partagent les mêmes listes."
+    reponse: vrai
+    explication: "Modifier l'une modifie l'autre."
+    phrase: "Faire une copie superficielle : la copie et l'original partagent les mêmes listes."
 ---
 
 ## Définition

@@ -4,9 +4,9 @@ import { LEVELS, THEMES, gridFor } from "./config";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { fichesOf, openFiche } from "./fiche";
+import { defiStatus } from "./defis";
 import { reducedMotion } from "./fx";
 import { isNotionRead, isNotionUnlocked, takeNewlyFullLevels } from "./notions";
-import { profileChip } from "./profile";
 
 const BRANCH_KEY = IS_DEVELOP ? "merge-conflict:develop:notions-branch" : "merge-conflict:notions-branch";
 
@@ -155,15 +155,33 @@ export function notionsPage(): HTMLElement {
     tabs.querySelectorAll<HTMLButtonElement>(".nb-tab")[level]?.focus();
   });
 
+  let filter: "all" | "todo" | "done" = "all";
+  /** #214 Coin de la notion : ✓ testée, ◆ à tester, ↻ à retenter (texte lu par les lecteurs d'écran). */
+  const stBadge = (s: ReturnType<typeof defiStatus>) => {
+    const label = s === "tested" ? "testée" : s === "waiting" ? "à retenter" : "à tester";
+    return h("span", { class: `nb-st ${s}`, title: `Vrai ou faux : ${label}` }, h("span", { "aria-hidden": "true" }, s === "tested" ? "✓" : s === "waiting" ? "↻" : "◆"), h("span", { class: "sr-only" }, ` · ${label}`));
+  };
   const unreadDot = () => h("span", { class: "nb-unread", title: "Pas encore lue", "aria-label": "pas encore lue" });
 
   const renderPanel = (list: ReturnType<typeof fichesOf>) => {
     panel.setAttribute("aria-label", `${branch.branch} · niveau ${level + 1}`);
+    // #214 Filtre des fiches débloquées : toutes / à tester / testées (« à tester » seulement s'il en reste)
+    const open = list.filter((f) => isNotionUnlocked(branch.id, f.mot));
+    const st = (m: string) => defiStatus(branch.id, m);
+    const nDone = open.filter((f) => st(f.mot) === "tested").length, nTodo = open.length - nDone;
+    if (filter === "todo" && !nTodo) filter = "all";
+    const chip = (id: typeof filter, label: string) =>
+      h("button", { class: `fc${filter === id ? " on" : ""}`, type: "button", "aria-pressed": String(filter === id), onclick: () => { filter = id; renderPanel(list); } }, label);
+    const chips = open.length
+      ? h("div", { class: "nb-filter", role: "group", "aria-label": "Filtrer les fiches" }, chip("all", `toutes (${open.length})`), nTodo ? chip("todo", `à tester (${nTodo})`) : null, chip("done", `testées (${nDone})`))
+      : null;
+    const shown = list.filter((f) => !isNotionUnlocked(branch.id, f.mot) ? filter === "all" : filter === "all" || (filter === "done") === (st(f.mot) === "tested"));
     panel.replaceChildren(
+      ...(chips ? [chips] : []),
       h(
         "ul",
         { class: "nb-list" },
-        ...list.map((f) => {
+        ...shown.map((f) => {
           if (!isNotionUnlocked(branch.id, f.mot))
             return h("li", {}, h("span", { class: "notion locked", "aria-label": "Notion verrouillée : trouve-la en jouant" }, h("span", { html: LOCK }), "? ? ? ? ?"));
           const btn = h(
@@ -172,9 +190,10 @@ export function notionsPage(): HTMLElement {
             h("span", { class: "nb-t" }, f.titre),
             h("code", { class: "nb-file" }, `${f.mot.toLowerCase()}.md`),
             isNotionRead(branch.id, f.mot) ? null : unreadDot(),
+            stBadge(st(f.mot)),
           );
           btn.addEventListener("click", () => {
-            openFiche(branch.id, f.mot);
+            openFiche(branch.id, f.mot, { defi: { from: "notions" } });
             btn.querySelector(".nb-unread")?.remove();
           });
           return h("li", {}, btn);
@@ -188,6 +207,8 @@ export function notionsPage(): HTMLElement {
     if (!page.isConnected) return window.removeEventListener("merge-conflict:fiche-closed", refreshDots);
     page.querySelectorAll<HTMLButtonElement>("button.notion[data-mot]").forEach((b) => {
       if (isNotionRead(b.dataset.theme!, b.dataset.mot!)) b.querySelector(".nb-unread")?.remove();
+      // #214 statut du vrai ou faux
+      b.querySelector(".nb-st")?.replaceWith(stBadge(defiStatus(b.dataset.theme!, b.dataset.mot!)));
     });
   };
   window.addEventListener("merge-conflict:fiche-closed", refreshDots);
@@ -206,7 +227,6 @@ export function notionsPage(): HTMLElement {
   const page = h(
     "main",
     { class: "home notions" },
-    h("div", { class: "nb-top" }, h("a", { class: "back", href: "#/" }, "← Accueil"), profileChip()),
     h("div", { class: "nb-head" }, h("h1", {}, "Notions"), h("p", { class: "lead", id: "notion-count" }, h("strong", {}, `${unlocked} / ${total}`), " notions débloquées")),
     unlocked === 0
       ? h(

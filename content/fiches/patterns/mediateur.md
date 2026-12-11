@@ -6,6 +6,15 @@ voir_aussi: [OBSERVATEUR, FACADE, CHAINE]
 docs:
   - titre: Refactoring.Guru – Médiateur
     url: https://refactoring.guru/fr/design-patterns/mediator
+defis:
+  - affirmation: "Un médiateur peut grossir jusqu'à devenir une « classe Dieu »."
+    reponse: vrai
+    explication: "Surveiller sa taille."
+    phrase: "Laisser le médiateur grossir jusqu'à devenir une « classe Dieu »."
+  - affirmation: "Le médiateur diffuse les événements, comme l'Observateur."
+    reponse: faux
+    explication: "Le médiateur coordonne, l'observateur diffuse."
+    phrase: "Confondre avec l'Observateur : le médiateur coordonne, l'observateur diffuse."
 ---
 
 ## Définition

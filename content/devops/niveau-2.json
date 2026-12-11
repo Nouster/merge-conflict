@@ -2,11 +2,12 @@
   "theme": "devops",
   "level": 2,
   "title": "Conteneurs et livrables",
-  "seed": 22,
+  "seed": 5,
+  "dense": true,
   "mystery": {
-    "answer": "LIVRAISON",
-    "clue": "Le D de CD : chaque changement validé est prêt à partir en production.",
-    "fact": "Dans le déploiement continu (l'autre sens de CD), il part même en production automatiquement, sans intervention humaine."
+    "answer": "ORCHESTRATION",
+    "clue": "Placer, relancer et répartir automatiquement des conteneurs sur plusieurs machines.",
+    "fact": "Avant Kubernetes, Google faisait tourner ses services avec un orchestrateur interne appelé Borg."
   },
   "words": [
     {
@@ -26,7 +27,7 @@
       "answer": "IMAGE",
       "confusion": {"with": "CONTENEUR", "hint": "Ici, c'est le modèle figé : on le construit, on ne le lance pas."},
       "clue": "Modèle figé à partir duquel on démarre des conteneurs.",
-      "alt": ["On la construit avec un Dockerfile, puis on la pousse sur un registre."],
+      "alt": ["On la construit avec un Dockerfile, puis on la partage pour la déployer ailleurs."],
       "fact": "Elle est faite de couches : une instruction du Dockerfile, une couche, réutilisée d'un build à l'autre."
     },
     {
@@ -67,8 +68,8 @@
     },
     {
       "answer": "VARIABLE",
-      "clue": "Valeur de configuration passée à l'application ou à la pipeline (d'environnement).",
-      "alt": ["`DATABASE_URL` en est une : la config change sans toucher au code."],
+      "clue": "Valeur de configuration passée à l'application ou à la pipeline, comme `DATABASE_URL`.",
+      "alt": ["La config change sans toucher au code : on la fixe au lancement."],
       "fact": "La méthode « 12-factor app » recommande de mettre toute la configuration dans des variables d'environnement."
     },
     {
@@ -76,6 +77,36 @@
       "clue": "Docker ___ démarre plusieurs conteneurs ensemble à partir d'un seul fichier.",
       "alt": ["Le fichier `docker-___.yml` décrit l'appli, sa base et leurs liens."],
       "fact": "Un seul fichier compose.yaml suffit à lancer l'application, sa base de données et son cache d'une commande : docker compose up."
+    },
+    {
+      "answer": "REGISTRE",
+      "clue": "Serveur qui stocke et distribue les images de conteneurs, comme Docker Hub.",
+      "alt": ["`docker push ghcr.io/acme/api:1.4` l'envoie vers celui de GitHub."],
+      "fact": "Une image sans adresse explicite vient de Docker Hub : postgres veut dire docker.io/library/postgres."
+    },
+    {
+      "answer": "COUCHE",
+      "clue": "Chaque RUN ou COPY d'un Dockerfile en empile une nouvelle, réutilisable.",
+      "alt": ["`docker history api` les liste, de la plus récente à la plus ancienne."],
+      "fact": "Copier pom.xml et télécharger les dépendances avant de copier le code évite de tout refaire à chaque modification."
+    },
+    {
+      "answer": "ENTRYPOINT",
+      "clue": "Instruction du Dockerfile qui fixe la commande lancée au démarrage.",
+      "alt": ["`___ [\"java\", \"-jar\", \"app.jar\"]`"],
+      "fact": "CMD donne des arguments par défaut, remplaçables au docker run ; elle ne se remplace qu'avec --entrypoint."
+    },
+    {
+      "answer": "ENVIRONNEMENT",
+      "clue": "Développement, recette, production : chacun en est un.",
+      "alt": ["La recette en est un, la production aussi : chacun a sa config et ses données."],
+      "fact": "Ce jeu en a deux : la production, et develop pour tester avant de publier."
+    },
+    {
+      "answer": "LIVRAISON",
+      "clue": "Le D de CD : chaque changement validé est prêt à partir en production.",
+      "alt": ["Prête à partir à tout moment, mais un humain appuie sur le bouton."],
+      "fact": "Dans le déploiement continu (l'autre sens de CD), il part même en production automatiquement, sans intervention humaine."
     }
   ]
 }

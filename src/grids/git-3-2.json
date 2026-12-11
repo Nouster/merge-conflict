@@ -1,0 +1,267 @@
+{
+  "id": "git-3-2",
+  "theme": "git",
+  "level": 3,
+  "grid": 2,
+  "title": "Sous le capot",
+  "dense": true,
+  "width": 12,
+  "height": 17,
+  "mystery": {
+    "answer": "SNAPSHOT",
+    "clue": "Photo complète du projet à un instant : Git la compose d'objets liés entre eux.",
+    "fact": "Git ne stocke pas des différences : chaque commit pointe vers un instantané complet.",
+    "cells": [
+      [
+        15,
+        4
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        8,
+        4
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 7,
+      "answer": "DAG",
+      "clue": "Historique de Git : un graphe orienté sans cycle, chaque commit pointant vers ses parents.",
+      "alt": [
+        "On ne peut jamais remonter d'un commit à lui-même : aucun cycle."
+      ],
+      "fact": "C'est ce qui permet à Git de calculer vite un ancêtre commun."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "PLUMBING",
+      "clue": "Commandes de bas niveau de Git, comme `cat-file`, que les scripts utilisent.",
+      "alt": [
+        "Par opposition aux commandes courantes, elles ont une sortie stable pour les programmes."
+      ],
+      "fact": "Les commandes de tous les jours reposent toutes sur elles."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "PICKAXE",
+      "clue": "`git log -S\"mot\"` : cherche les commits qui ont ajouté ou retiré cette chaîne.",
+      "alt": [
+        "On l'appelle la « pioche » : elle fouille l'historique plutôt que les fichiers actuels."
+      ],
+      "fact": "`-G` fait la même chose avec une expression régulière."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 8,
+      "answer": "TREE",
+      "clue": "Objet Git qui représente un dossier : des noms vers des blobs et des sous-dossiers.",
+      "alt": [
+        "`git ls-___ HEAD` affiche celui du dernier commit."
+      ],
+      "fact": "Un commit pointe vers un seul, celui du dossier racine."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 7,
+      "col": 6,
+      "answer": "REFS",
+      "clue": "Fichiers de hash : `.git/___/heads/main` est le pointeur de la branche.",
+      "alt": [
+        "Branches, tags et dépôts distants ne sont que des noms qui désignent un commit."
+      ],
+      "fact": "`git update-ref` les modifie directement, sans passer par `branch`."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 8,
+      "answer": "BARE",
+      "clue": "Dépôt sans arbre de travail : il ne contient que les objets et les références.",
+      "alt": [
+        "On le crée avec `git init --___`, pour un serveur qui reçoit sans modifier de fichiers."
+      ],
+      "fact": "Il est identique au contenu du dossier `.git` d'un dépôt ordinaire."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 11,
+      "col": 8,
+      "answer": "BLOB",
+      "clue": "Objet Git qui contient le contenu d'un fichier, sans son nom ni son dossier.",
+      "alt": [
+        "`git cat-file -p` en affiche le contenu : deux fichiers identiques partagent le même."
+      ],
+      "fact": "Son nom vient de « binary large object » : Git ne stocke que le contenu, pas le nom."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "DANGLING",
+      "clue": "Se dit d'un commit ou d'un objet que plus aucune branche ni tag n'atteint.",
+      "alt": [
+        "`git fsck --lost-found` les retrouve : ils survivent un temps avant le nettoyage."
+      ],
+      "fact": "Ce qui reste dans cet état est retrouvable avec `reflog` tant que `gc` ne l'a pas supprimé."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "MIRROR",
+      "clue": "Copie complète des références d'un dépôt, y compris les branches de suivi.",
+      "alt": [
+        "`git clone --___` crée un dépôt nu avec toutes les références."
+      ],
+      "fact": "Un `push --___` écrase tout ce qui existe à destination."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 16,
+      "col": 1,
+      "answer": "DIVERGENCE",
+      "clue": "Deux branches qui ont chacune des commits que l'autre n'a pas, après leur ancêtre commun.",
+      "alt": [
+        "Dans le graphe, elle forme un « Y » : une tige, puis deux branches."
+      ],
+      "fact": "`git rev-list --left-right --count A...B` compte les commits de chaque côté."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "REFSPEC",
+      "clue": "`+refs/heads/*:refs/remotes/origin/*` : règle qui dit quoi copier et où le ranger.",
+      "alt": [
+        "Enregistrée dans `.git/config`, elle guide chaque `git fetch`."
+      ],
+      "fact": "Le `+` initial autorise les mises à jour qui ne sont pas des avances rapides."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "ANNOTE",
+      "clue": "Tag complet, avec auteur, date et message : `git tag -a v1.0 -m \"Première version\"`.",
+      "alt": [
+        "Contrairement au tag léger, c'est un objet à part entière, que l'on peut signer."
+      ],
+      "fact": "`git describe` ne voit par défaut que ceux-là, pas les tags légers."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 11,
+      "answer": "PORCELAINE",
+      "clue": "Commandes de haut niveau de Git, faites pour les humains : `commit`, `status`, `switch`.",
+      "alt": [
+        "Leur sortie peut changer d'une version à l'autre : on ne la lit pas depuis un script."
+      ],
+      "fact": "Beaucoup acceptent `--porcelain` pour obtenir un format stable quand même."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "PACKFILE",
+      "clue": "Fichier unique où Git regroupe et compresse de nombreux objets pour gagner de la place.",
+      "alt": [
+        "Dans `.git/objects/pack/` : les objets proches y sont stockés comme des différences."
+      ],
+      "fact": "`git gc` les crée ; un `push` ou un `fetch` en envoie un aussi."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 4,
+      "answer": "ANCETRE",
+      "clue": "`git merge-base A B` le trouve : le dernier commit que les deux branches partagent.",
+      "alt": [
+        "Dans le graphe, c'est le point d'où partent les deux lignes."
+      ],
+      "fact": "Sans lui, une fusion ne saurait pas qui a modifié quelle ligne."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 6,
+      "answer": "TRACKING",
+      "clue": "Lien entre une branche locale et la branche distante qu'elle suit : `branch.main.remote`.",
+      "alt": [
+        "Enregistré dans `.git/config`, il permet à `git pull` de savoir d'où récupérer."
+      ],
+      "fact": "`git branch -vv` montre l'avance ou le retard par rapport à elle."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 7,
+      "col": 9,
+      "answer": "SHALLOW",
+      "clue": "Dépôt à l'historique tronqué : un fichier `.git/___` liste les commits où il s'arrête.",
+      "alt": [
+        "On le crée avec `--depth` ; on peut ensuite récupérer tout le reste."
+      ],
+      "fact": "Les commits à la frontière n'ont plus de parents dans ce dépôt."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 12,
+      "col": 4,
+      "answer": "LOOSE",
+      "clue": "Objet Git rangé seul dans un fichier, avant d'être regroupé dans un packfile.",
+      "alt": [
+        "Dans `.git/objects/ab/cdef...` : les deux premiers caractères du hash forment le dossier."
+      ],
+      "fact": "Un dépôt qui en a trop devient lent : `git gc` les regroupe."
+    }
+  ]
+}

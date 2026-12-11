@@ -8,6 +8,15 @@ docs:
     url: https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html
   - titre: The Java Tutorials – Default Methods
     url: https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html
+defis:
+  - affirmation: "Une interface peut avoir des attributs d'instance."
+    reponse: faux
+    explication: "Seulement des constantes (`static final`)."
+    phrase: "Une interface n'a pas d'attributs d'instance : seulement des constantes (`static final`)."
+  - affirmation: "Une classe peut implémenter plusieurs interfaces mais n'avoir qu'une classe mère."
+    reponse: vrai
+    explication: "C'est le moyen de combiner plusieurs contrats."
+    phrase: "Plusieurs interfaces par classe, mais une seule classe mère."
 ---
 
 ## Définition

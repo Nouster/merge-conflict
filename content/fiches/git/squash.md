@@ -6,6 +6,15 @@ voir_aussi: [REBASE, AMEND, PULLREQUEST]
 docs:
   - titre: Documentation Git – git rebase
     url: https://git-scm.com/docs/git-rebase
+defis:
+  - affirmation: "On peut squasher des commits déjà sur `main` sans risque."
+    reponse: faux
+    explication: "L'historique partagé est réécrit."
+    phrase: "Squasher des commits déjà sur `main` : l'historique partagé est réécrit."
+  - affirmation: "« Squash and merge » réunit tous les commits d'une branche en un seul."
+    reponse: vrai
+    explication: "Sur GitHub, à la fusion."
+    phrase: "`rebase -i` ou « Squash and merge »."
 ---
 
 ## Définition

@@ -1,11 +1,20 @@
 ---
 mot: ENVIRONNEMENT
 titre: Environnement
-niveau: 1
+niveau: 2
 voir_aussi: [DEPLOIEMENT, VARIABLE, SERVEUR, SECRET]
 docs:
   - titre: The Twelve-Factor App – Configuration
     url: https://12factor.net/fr/config
+defis:
+  - affirmation: "On utilise de vraies données clients en développement pour être réaliste."
+    reponse: faux
+    explication: "C'est à éviter."
+    phrase: "Utiliser des données réelles de clients en développement."
+  - affirmation: "D'un environnement à l'autre, l'artefact est le même, seule la configuration change."
+    reponse: vrai
+    explication: "On déploie ce qu'on a testé."
+    phrase: "Même artefact, configuration différente."
 ---
 
 ## Définition

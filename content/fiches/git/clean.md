@@ -6,6 +6,15 @@ voir_aussi: [GITIGNORE, STATUS, RESET]
 docs:
   - titre: Documentation Git – git clean
     url: https://git-scm.com/docs/git-clean
+defis:
+  - affirmation: "Il faut lancer `git clean -n` avant de supprimer pour de bon."
+    reponse: vrai
+    explication: "`-n` montre ce qui serait supprimé."
+    phrase: "Toujours `-n` d'abord."
+  - affirmation: "Le reflog permet de récupérer les fichiers supprimés par `git clean`."
+    reponse: faux
+    explication: "Ces fichiers n'étaient pas suivis : aucun reflog ne les rend."
+    phrase: "Aucun reflog ne les rend."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [VERSION, ARTEFACT, DEPLOIEMENT]
 docs:
   - titre: GitHub Docs – About releases
     url: https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
+defis:
+  - affirmation: "Des notes de version listent les commits."
+    reponse: faux
+    explication: "Elles expliquent les changements aux utilisateurs."
+    phrase: "Des notes de version qui listent les commits au lieu d'expliquer les changements."
+  - affirmation: "On ne modifie pas une release déjà publiée : on en crée une nouvelle."
+    reponse: vrai
+    explication: "Une version publiée est figée."
+    phrase: "Modifier une release déjà publiée au lieu d'en créer une nouvelle."
 ---
 
 ## Définition

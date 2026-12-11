@@ -6,6 +6,15 @@ voir_aussi: [HAVING, "NULL", TRI]
 docs:
   - titre: Documentation PostgreSQL – Aggregate Functions
     url: https://www.postgresql.org/docs/current/functions-aggregate.html
+defis:
+  - affirmation: "`AVG` ignore les `NULL` au lieu de les compter comme des zéros."
+    reponse: vrai
+    explication: "Seul `COUNT(*)` compte toutes les lignes."
+    phrase: "Croire que `AVG` compte les `NULL` comme des zéros."
+  - affirmation: "On peut sélectionner une colonne ni groupée ni agrégée avec `GROUP BY`."
+    reponse: faux
+    explication: "C'est une erreur."
+    phrase: "Sélectionner une colonne qui n'est ni groupée ni agrégée."
 ---
 
 ## Définition

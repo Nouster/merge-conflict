@@ -1,0 +1,181 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { expect, test, type Page } from "@playwright/test";
+import { cell, loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
+import { seedHotfix, startHotfix } from "./hotfix-helpers";
+
+// #239 Barre du haut façon app : navigation, ligne HUD, menu de l'avatar, bulle de promotion en partie
+const g1 = loadGrid("poo", 1);
+
+const motsOf = (theme: string, level: number) =>
+  readdirSync(join(process.cwd(), "content", "fiches", theme))
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => readFileSync(join(process.cwd(), "content", "fiches", theme, f), "utf8"))
+    .filter((s) => new RegExp(`^niveau: ${level}$`, "m").test(s))
+    .map((s) => s.match(/^mot: (.*)$/m)![1].trim().replace(/^"(.*)"$/, "$1")); // #260 « "NULL" » : YAML lit NULL non guillemeté comme vide
+
+const seed = (page: Page, unlocked: Record<string, string[]>, seen?: number) =>
+  page.addInitScript(
+    ([u, s]) => {
+      sessionStorage.setItem("merge-conflict:intro-seen", "1");
+      if (sessionStorage.getItem("seeded")) return;
+      sessionStorage.setItem("seeded", "1");
+      localStorage.setItem("merge-conflict:notions:v1", JSON.stringify(u));
+      if (s !== null) localStorage.setItem("merge-conflict:grade-seen:v1", String(s));
+    },
+    [unlocked, seen ?? null] as const,
+  );
+
+test("partie : barre ‹ titre ? son avatar, sous-titre de la branche et compteur de mots", async ({ page }) => {
+  await open(page, g1);
+  const nav = page.locator(".topbar .nav-row");
+  await expect(nav.getByRole("link", { name: "Retour au git graph" })).toBeVisible();
+  await expect(nav.locator(".nav-t")).toContainText("poo · niveau 1", { useInnerText: true });
+  const total = g1.words.length;
+  await expect(nav.locator(".nav-s")).toContainText(`0/${total} mots`);
+  await expect(nav.locator(".helpbtn")).toBeVisible();
+  await expect(nav.locator(".mutebtn")).toHaveAttribute("aria-pressed", "false");
+  await expect(nav.locator(".ab-av")).toHaveAttribute("aria-label", /^Profil de ghost, Sans grade v0\.0\.0, ouvrir le menu$/);
+  // le son se coupe depuis la barre
+  await nav.locator(".mutebtn").click();
+  await expect(nav.locator(".mutebtn")).toHaveAttribute("aria-pressed", "true");
+  await solveWord(page, g1, ordered(g1)[0]);
+  await expect(nav.locator(".nav-s")).toContainText(`1/${total} mots`);
+  // la barre reste en haut quand la page défile
+  const h = await nav.evaluate((el) => el.getBoundingClientRect().height);
+  expect(h).toBeGreaterThanOrEqual(63);
+});
+
+test("menu de l'avatar en partie : 4 entrées, flèches, Échap rend le focus, git log et Abandonner", async ({ page }) => {
+  await open(page, g1);
+  await solveWord(page, g1, ordered(g1)[0]);
+  const av = page.locator(".topbar .ab-av");
+  await av.click();
+  const menu = page.getByRole("menu");
+  await expect(menu).toBeVisible();
+  await expect(av).toHaveAttribute("aria-expanded", "true");
+  await expect(menu.getByRole("menuitem")).toHaveText([/^Mon profil$/, /^Notions$/, /^git log.*1 anecdote$/, /^Abandonner la grille$/]);
+  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(4); // #254
+  await expect(menu.getByRole("menuitem").first()).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(menu.getByRole("menuitem", { name: /Notions/ })).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(menu.getByRole("menuitem", { name: /Abandonner/ })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(menu.getByRole("menuitem", { name: /Mon profil/ })).toBeFocused();
+  // une lettre tapée menu ouvert ne remplit pas la grille
+  const w = ordered(g1)[1];
+  await page.keyboard.press("Escape");
+  await expect(menu).toHaveCount(0);
+  await expect(av).toBeFocused();
+  await expect(av).toHaveAttribute("aria-expanded", "false");
+  // clic ailleurs : fermé
+  await av.click();
+  await expect(menu).toBeVisible();
+  await page.mouse.click(5, 400);
+  await expect(menu).toHaveCount(0);
+  // git log : la liste des anecdotes
+  await av.click();
+  await menu.getByRole("menuitem", { name: /git log/ }).click();
+  await expect(page.locator("#git-log")).toHaveClass(/flash/);
+  await expect(page.locator("#git-log")).toBeInViewport();
+  // Abandonner : retour au git graph
+  await av.click();
+  await menu.getByRole("menuitem", { name: /Abandonner la grille/ }).click();
+  await expect(page).toHaveURL(/#\/$/);
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  await expect(cell(page, w.row, w.col)).toHaveCount(0);
+});
+
+test("accueil et autres écrans : pastille complète, menu Réglages et Patch notes, barre ‹ titre avatar", async ({ page }) => {
+  await seed(page, { poo: motsOf("poo", 1).slice(0, 6), sql: motsOf("sql", 1).slice(0, 4) });
+  await page.goto("./#/");
+  const bar = page.locator(".appnav");
+  await expect(bar.locator(".logo")).toHaveCount(0); // #252 plus de logo ⎇ : les boutons restent à droite
+  expect((await bar.locator(".helpbtn").boundingBox())!.x).toBeGreaterThan(600);
+  await expect(bar.locator(".helpbtn")).toBeVisible();
+  await expect(bar.locator(".mutebtn")).toBeVisible();
+  const me = bar.locator(".ab-me");
+  await expect(me.locator(".ab-name")).toHaveText("ghost");
+  await expect(me.locator(".ab-rank")).toHaveText("Stagiaire · v1.0.5");
+  await me.click();
+  const menu = page.getByRole("menu");
+  await expect(menu).toContainText(/Stagiaire · v1\.0\.5 · 10\/25 notions/);
+  await expect(menu.getByRole("menuitem")).toHaveText([/^Mon profil$/, /^Notions$/, /^Réglages$/, /^Patch notes$/]);
+  // #254 des Octicons, sans glyphe Unicode
+  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(4);
+  await menu.getByRole("menuitem", { name: /Réglages/ }).click();
+  await expect(page).toHaveURL(/#\/profil$/);
+  await expect(page.locator("#pf-core")).toBeInViewport();
+  await expect(page.locator(".appnav .nav-t")).toHaveText("Profil");
+  await page.locator(".appnav .ab-av").click();
+  await menu.getByRole("menuitem", { name: /Patch notes/ }).click();
+  await expect(page).toHaveURL(/#\/patch-notes$/);
+  await expect(page.locator(".appnav .nav-t")).toHaveText("Patch notes");
+  await page.locator(".appnav .ab-av").click();
+  await menu.getByRole("menuitem", { name: /Notions/ }).click();
+  await expect(page.locator(".appnav .nav-t")).toHaveText("Notions");
+  await page.getByRole("link", { name: "Retour à l'accueil" }).click();
+  await expect(page.locator(".gitgraph")).toBeVisible();
+});
+
+test("HUD : score, combo, jetons et erreurs se mettent à jour ; une erreur après un mot casse le combo", async ({ page }) => {
+  await open(page, g1);
+  const hud = page.locator(".topbar .hud");
+  await expect(hud).toHaveAttribute("role", "status");
+  await expect(hud.locator(".hc-score strong")).toHaveText("0");
+  await expect(hud.locator(".hc-err strong")).toHaveText("0");
+  const [a, b] = ordered(g1);
+  await solveWord(page, g1, a);
+  await expect(hud.locator(".hc-score")).toHaveClass(/bump/);
+  await expect(hud.locator(".hc-score strong")).not.toHaveText("0", { timeout: 4000 });
+  await expect(hud.locator(".combo")).toBeVisible();
+  await expect(hud.locator(".hc-tok strong")).not.toHaveText("");
+  await typeWord(page, g1, b, "Z".repeat(b.answer.length));
+  await page.keyboard.press("Enter");
+  await expect(hud.locator(".hc-err strong")).toHaveText("1");
+  await expect(page.locator(".hud-pop.bad")).toHaveText("✗ combo cassé");
+  await expect(page.locator(".hud-pop.bad")).toHaveCount(0, { timeout: 3000 });
+});
+
+test("promotion en partie : bulle « ⬆ Promu Alternant·e · v2.0.0 » sous l'avatar 4 s, badge mis à jour, pas de carte", async ({ page }) => {
+  const first = ordered(g1)[0];
+  // 24 notions : la 25e (le mot résolu) fait passer Alternant·e
+  const unlocked: Record<string, string[]> = {};
+  let left = 24;
+  for (const theme of ["poo", "sql", "git"]) {
+    const list = motsOf(theme, 1).filter((m) => m !== first.answer).slice(0, left);
+    unlocked[theme] = list;
+    left -= list.length;
+  }
+  expect(left).toBe(0);
+  await seed(page, unlocked, 0);
+  await open(page, g1);
+  const av = page.locator(".topbar .ab-av");
+  await expect(av.locator(".ab-gt")).toHaveText("v1.1.9");
+  await solveWord(page, g1, first);
+  const bub = page.locator(".ab-bub");
+  await expect(bub).toHaveAttribute("role", "status");
+  await expect(bub).toHaveText("⬆ Promu Alternant·e · v2.0.0");
+  await expect(av.locator(".ab-gt")).toHaveText("v2.0.0");
+  await expect(av).toHaveClass(/glow/);
+  await expect(av).toHaveAttribute("aria-label", /Alternant·e v2\.0\.0/);
+  await expect(page.locator(".promo")).toHaveCount(0);
+  // la bulle est sous l'avatar, alignée à droite
+  const [ab, bb] = await Promise.all([av.boundingBox(), bub.boundingBox()]);
+  expect(bb!.y).toBeGreaterThan(ab!.y + ab!.height - 1);
+  await expect(bub).toHaveCount(0, { timeout: 5000 });
+});
+
+test("Hotfix : le chrono remplace le sous-titre dans la barre, ‹ propose d'abandonner", async ({ page }) => {
+  await seedHotfix(page);
+  await page.goto("./#/");
+  await startHotfix(page);
+  const nav = page.locator(".topbar .nav-row");
+  await expect(nav.locator(".hf-ref")).toHaveText("hotfix/incident-12");
+  await expect(nav.locator(".hf-clock")).toHaveAttribute("role", "timer");
+  await expect(nav.locator(".nav-s")).toHaveCount(0);
+  await expect(nav.locator(".ab-av")).toBeVisible();
+  await nav.getByRole("link", { name: "Retour au git graph" }).click();
+  await expect(page.getByRole("alertdialog")).toContainText("Abandonner le hotfix ?");
+});

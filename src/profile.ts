@@ -10,6 +10,10 @@ import { isNotionUnlocked, resetNotions } from "./notions";
 import { loadProgress, resetProgress } from "./storage";
 import { checksLabel } from "./checks";
 import { careerCard, rankPill, resetGrade } from "./grades";
+import { badgesCard, resetBadges } from "./badges";
+import { resetDefis } from "./defis";
+import { resetNgraph } from "./ngraph";
+import { resetTitles } from "./title";
 import { askNotificationPermission, resetHotfix } from "./hotfix";
 import { resetWordHistory } from "./wordhistory";
 
@@ -218,8 +222,8 @@ export function profilePage(): HTMLElement {
   return h(
     "main",
     { class: "home profile" },
-    h("p", { class: "pf-top" }, h("a", { class: "back", href: "#/" }, "← Accueil"), h("span", { class: "pf-file" }, "~/.gitconfig"), muteButton()),
-    h("div", { class: "pf-grid" }, h("div", { class: "pf-col" }, user, careerCard(), authorCard()), h("div", { class: "pf-col" }, statsCard(), settingsCard())),
+    h("p", { class: "pf-top" }, h("span", { class: "pf-file" }, "~/.gitconfig")),
+    h("div", { class: "pf-grid" }, h("div", { class: "pf-col" }, user, careerCard(), badgesCard(), authorCard()), h("div", { class: "pf-col" }, statsCard(), settingsCard())),
   );
 }
 
@@ -364,12 +368,17 @@ function resetRow() {
     resetProgress();
     resetNotions();
     resetGrade();
+    resetBadges();
     resetHotfix();
     resetWordHistory();
+    resetDefis();
+    resetNgraph();
+    resetTitles();
     armed = false;
     paint();
     document.querySelector(".pf-stats")?.replaceWith(statsCard());
     document.querySelector(".pf-career")?.replaceWith(careerCard());
+    document.querySelector(".pf-badges")?.replaceWith(badgesCard());
     out.textContent = "HEAD is now at 0000000 Initial commit · progression effacée.";
   });
   cancel.addEventListener("click", () => {

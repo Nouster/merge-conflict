@@ -6,6 +6,15 @@ voir_aussi: [CONTENEUR, IMAGE, VOLUME, COMPOSE]
 docs:
   - titre: Documentation Docker – Get started
     url: https://docs.docker.com/get-started/
+defis:
+  - affirmation: "L'étiquette `latest` est recommandée en production."
+    reponse: faux
+    explication: "On ne sait plus quelle version tourne."
+    phrase: "Utiliser l'étiquette `latest` en production : on ne sait plus quelle version tourne."
+  - affirmation: "On évite de faire tourner un conteneur en `root`."
+    reponse: vrai
+    explication: "Utilisateur non root."
+    phrase: "Versions explicites, utilisateur non root."
 ---
 
 ## Définition

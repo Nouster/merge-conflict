@@ -1,0 +1,215 @@
+{
+  "id": "web-1-2",
+  "theme": "web",
+  "level": 1,
+  "grid": 2,
+  "title": "Lire une URL",
+  "dense": true,
+  "width": 10,
+  "height": 17,
+  "mystery": {
+    "answer": "ADRESSE",
+    "clue": "Ce qu'une URL donne au navigateur : où trouver une ressource sur le Web.",
+    "fact": "Avant le Web, Tim Berners-Lee voulait déjà qu'un document puisse être désigné par une seule ligne de texte.",
+    "cells": [
+      [
+        5,
+        3
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        3,
+        7
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 6,
+      "answer": "HTTP",
+      "clue": "Les lettres avant `://` dans la plupart des adresses du Web.",
+      "alt": [
+        "Sans le S, les échanges passent en clair sur le réseau."
+      ],
+      "fact": "Sa première version, en 1991, ne connaissait qu'une seule méthode : GET."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "POURCENT",
+      "clue": "Le caractère qui commence chaque code d'échappement dans une URL.",
+      "alt": [
+        "Symbole de `%2F`, `%3F` ou `%26` au milieu d'une adresse."
+      ],
+      "fact": "Lui-même doit s'écrire `%25` quand on veut le garder tel quel."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "ABSOLUE",
+      "clue": "Se dit d'une URL complète, de `https://` jusqu'au chemin.",
+      "alt": [
+        "`https://exemple.fr/livres` en est une ; `/livres` n'en est pas une."
+      ],
+      "fact": "On la préfère dans un e-mail : il n'y a pas de page autour pour compléter."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "URL",
+      "clue": "Uniform Resource Locator : l'adresse tapée dans la barre du navigateur.",
+      "alt": [
+        "Domaine, chemin et paramètres : elle les réunit tous en une ligne."
+      ],
+      "fact": "Tim Berners-Lee a regretté les deux barres après `http:`, inutiles selon lui."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "DNS",
+      "clue": "Il traduit `exemple.fr` en adresse IP avant même que la requête parte.",
+      "alt": [
+        "Système de noms qui transforme un domaine lisible en numéro de machine."
+      ],
+      "fact": "Les réponses sont gardées en cache un temps fixé, le TTL."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 11,
+      "col": 7,
+      "answer": "GET",
+      "clue": "Méthode utilisée quand on tape une adresse et qu'on appuie sur Entrée.",
+      "alt": [
+        "Ses paramètres voyagent dans l'adresse, après le `?`."
+      ],
+      "fact": "Une requête de ce type peut être mise en cache et rejouée sans danger."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "RELATIVE",
+      "clue": "Se dit de `../images/logo.png` : une URL qui dépend de la page où elle est écrite.",
+      "alt": [
+        "Adresse incomplète, complétée par le navigateur à partir de la page courante."
+      ],
+      "fact": "Pratique dans un site : on peut le déplacer sans réécrire tous les liens."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "FRAGMENT",
+      "clue": "`#avis` à la fin d'une adresse : il désigne une section de la page.",
+      "alt": [
+        "La partie après `#` : le navigateur la garde pour lui, le serveur ne la reçoit jamais."
+      ],
+      "fact": "Les applis d'une seule page s'en servent souvent pour leurs écrans, comme `#/profil`."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "PORT",
+      "clue": "`:8080` dans une adresse : le numéro du service visé sur la machine.",
+      "alt": [
+        "Absent de l'adresse, il vaut 443 pour un site sécurisé."
+      ],
+      "fact": "Les numéros sous 1024 demandent souvent des droits d'administrateur sur Linux."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "LOCALHOST",
+      "clue": "Nom qui désigne sa propre machine : `___:8080` pendant le développement.",
+      "alt": [
+        "Il pointe toujours vers 127.0.0.1 : la requête ne quitte pas l'ordinateur."
+      ],
+      "fact": "« There's no place like 127.0.0.1 » : une blague de développeurs imprimée sur des tee-shirts."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "SOUSDOMAINE",
+      "clue": "`api` dans `api.exemple.fr` : une partie du nom placée devant le domaine.",
+      "alt": [
+        "`www`, `blog` ou `shop` devant le nom principal d'un site."
+      ],
+      "fact": "Le propriétaire du domaine en crée autant qu'il veut, sans rien racheter."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 6,
+      "col": 1,
+      "answer": "ENCODAGE",
+      "clue": "`%20` à la place d'une espace dans une adresse : c'est son rôle.",
+      "alt": [
+        "Transformer les caractères interdits d'une URL en `%` suivi de deux chiffres hexadécimaux."
+      ],
+      "fact": "« é » devient `%C3%A9` : ses deux octets en UTF-8."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 8,
+      "col": 9,
+      "answer": "PROTOCOLE",
+      "clue": "`https` dans `https://exemple.fr` : la façon dont client et serveur vont se parler.",
+      "alt": [
+        "Partie d'une adresse placée avant `://`."
+      ],
+      "fact": "`ftp`, `mailto` ou `file` en sont d'autres : chacun dit comment ouvrir la ressource."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 9,
+      "col": 7,
+      "answer": "SEGMENT",
+      "clue": "`livres` puis `42` dans `/livres/42` : chaque morceau du chemin entre deux `/`.",
+      "alt": [
+        "Morceau de chemin qui désigne souvent une collection, puis un élément."
+      ],
+      "fact": "Un framework web lit chacun d'eux pour trouver le bon code à appeler."
+    }
+  ]
+}

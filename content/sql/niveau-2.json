@@ -2,10 +2,11 @@
   "theme": "sql",
   "level": 2,
   "title": "Relier les tables",
-  "seed": 22,
+  "seed": 1,
+  "dense": true,
   "mystery": {
     "answer": "CONTRAINTE",
-    "clue": "Règle imposée aux données : NOT NULL, UNIQUE, CHECK, clé primaire…",
+    "clue": "Règle imposée aux données, comme NOT NULL ou CHECK.",
     "fact": "Une contrainte est vérifiée par la base elle-même : même un script mal écrit ne peut pas la contourner."
   },
   "words": [
@@ -43,7 +44,7 @@
     },
     {
       "answer": "ETRANGERE",
-      "clue": "Une clé ___ pointe vers la clé primaire d'une autre table.",
+      "clue": "Une clé ___ référence une ligne d'une autre table.",
       "alt": ["`REFERENCES client(id)` : clé ___."],
       "fact": "Elle garantit qu'une commande ne référence jamais un client qui n'existe pas."
     },
@@ -70,6 +71,42 @@
       "clue": "Description de la structure : tables, colonnes, types, contraintes.",
       "alt": ["Le plan de la base : ses tables, leurs colonnes et leurs contraintes."],
       "fact": "Des outils comme Flyway ou Liquibase versionnent les changements de structure, comme Git le fait pour le code."
+    },
+    {
+      "answer": "INNER",
+      "clue": "Jointure qui ne garde que les lignes ayant une correspondance des deux côtés.",
+      "alt": ["`client ___ JOIN commande` : un client sans commande disparaît."],
+      "fact": "C'est la jointure par défaut : écrire JOIN tout court revient au même."
+    },
+    {
+      "answer": "LEFT",
+      "clue": "Jointure qui garde toutes les lignes de la première table, même sans correspondance.",
+      "alt": ["`client ___ JOIN commande` : un client sans commande reste, avec des NULL."],
+      "fact": "Piège : un WHERE sur la table de droite annule son effet, car il élimine les lignes complétées par NULL."
+    },
+    {
+      "answer": "UNIQUE",
+      "clue": "Règle qui interdit deux fois la même valeur dans une colonne.",
+      "alt": ["`email TEXT ___` : un seul compte par adresse."],
+      "fact": "Elle crée un index en coulisse ; la plupart des bases y acceptent pourtant plusieurs NULL."
+    },
+    {
+      "answer": "PRIMAIRE",
+      "clue": "La clé ___ identifie chaque ligne : jamais NULL, jamais en double.",
+      "alt": ["Celle de la table client est souvent sa colonne id."],
+      "fact": "Une table n'en a qu'une, mais elle peut porter sur plusieurs colonnes à la fois (clé composée)."
+    },
+    {
+      "answer": "ALIAS",
+      "clue": "Nom court donné à une table ou une colonne le temps d'une requête.",
+      "alt": ["`SELECT c.nom FROM client AS c` : c en est un."],
+      "fact": "Indispensable pour joindre une table avec elle-même, par exemple un employé et son manager."
+    },
+    {
+      "answer": "EXISTS",
+      "clue": "Teste si une sous-requête renvoie au moins une ligne.",
+      "alt": ["`WHERE ___ (SELECT 1 FROM commande WHERE …)`"],
+      "fact": "Souvent plus rapide que IN sur une grosse sous-requête : la base s'arrête à la première ligne trouvée."
     }
   ]
 }

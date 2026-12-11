@@ -6,6 +6,15 @@ voir_aussi: [TABLE, UPDATE, CLE]
 docs:
   - titre: Documentation PostgreSQL – INSERT
     url: https://www.postgresql.org/docs/current/sql-insert.html
+defis:
+  - affirmation: "Omettre la liste des colonnes dans un `INSERT` ne pose jamais problème."
+    reponse: faux
+    explication: "L'insertion casse quand on ajoute une colonne."
+    phrase: "Omettre la liste des colonnes : l'insertion casse quand on ajoute une colonne."
+  - affirmation: "Insérer des milliers de lignes hors transaction est très lent."
+    reponse: vrai
+    explication: "Une transaction les regroupe."
+    phrase: "Insérer ligne par ligne des milliers de données sans transaction : très lent."
 ---
 
 ## Définition

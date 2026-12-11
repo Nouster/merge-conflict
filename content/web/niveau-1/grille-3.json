@@ -1,0 +1,98 @@
+{
+  "theme": "web",
+  "level": 1,
+  "title": "Les codes de statut",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "INTROUVABLE",
+    "clue": "Ce que dit un 404 : l'adresse demandée ne correspond à aucune ressource.",
+    "fact": "Beaucoup de sites soignent leur page 404 avec humour, pour ne pas perdre le visiteur."
+  },
+  "words": [
+    {
+      "answer": "CREE",
+      "clue": "201 : la ressource vient d'être ___ (Created).",
+      "alt": ["Code renvoyé après un ajout réussi, avec l'adresse du nouvel élément."],
+      "fact": "Il vient souvent avec l'en-tête `Location`, qui pointe vers ce qui vient de naître."
+    },
+    {
+      "answer": "NOCONTENT",
+      "clue": "204 : tout s'est bien passé, mais il n'y a rien à renvoyer.",
+      "alt": ["Code fréquent après une suppression réussie : la réponse est vide."],
+      "fact": "Le navigateur reste sur la page courante quand un formulaire reçoit cette réponse."
+    },
+    {
+      "answer": "DEPLACE",
+      "clue": "301 : la ressource a déménagé pour de bon, voici sa nouvelle adresse.",
+      "alt": ["« Moved Permanently » : les moteurs de recherche retiennent la nouvelle adresse."],
+      "fact": "Le 302, lui, dit que le changement est seulement provisoire."
+    },
+    {
+      "answer": "BADREQUEST",
+      "clue": "400 : la requête est mal formée, par exemple un JSON cassé.",
+      "alt": ["Code envoyé quand le client a envoyé des données incompréhensibles."],
+      "fact": "Le corps de la réponse devrait dire ce qui ne va pas, pas juste « erreur »."
+    },
+    {
+      "answer": "INTERDIT",
+      "clue": "403 : on sait qui vous êtes, mais vous n'avez pas le droit.",
+      "alt": ["« Forbidden » : se connecter de nouveau n'y changera rien."],
+      "fact": "Le 401, lui, veut dire qu'il faut d'abord prouver qui l'on est."
+    },
+    {
+      "answer": "TEAPOT",
+      "clue": "418 : « I'm a ___ », une blague du 1er avril 1998.",
+      "alt": ["Code fantaisiste : un serveur qui refuse de faire du café parce qu'il est une théière."],
+      "fact": "Une tentative de le retirer en 2017 a provoqué une campagne « Save 418 »."
+    },
+    {
+      "answer": "INTERNE",
+      "clue": "500 : erreur ___ du serveur, le code a planté.",
+      "alt": ["Ce que dit un 500 : le problème vient du serveur, pas du client."],
+      "fact": "On ne montre jamais la pile d'erreur au visiteur : elle reste dans les journaux."
+    },
+    {
+      "answer": "INDISPONIBLE",
+      "clue": "503 : service ___, souvent pendant une maintenance ou une surcharge.",
+      "alt": ["Code qui dit « revenez plus tard », parfois avec `Retry-After`."],
+      "fact": "Les répartiteurs le renvoient quand plus aucun serveur ne répond derrière eux."
+    },
+    {
+      "answer": "CENTAINE",
+      "clue": "Le chiffre des ___ d'un code dit sa famille : 2 réussi, 4 erreur client, 5 erreur serveur.",
+      "alt": ["2xx, 3xx, 4xx, 5xx : les codes se rangent par ___."],
+      "fact": "Il existe aussi les 1xx, des réponses d'information rarement vues."
+    },
+    {
+      "answer": "STATUT",
+      "clue": "Le nombre à trois chiffres en haut de chaque réponse.",
+      "alt": ["`HTTP/1.1 200 OK` : le code de ___ est au milieu."],
+      "fact": "Les outils de développement du navigateur l'affichent en couleur pour chaque requête."
+    },
+    {
+      "answer": "REPONSE",
+      "clue": "Elle commence toujours par la version du protocole et un code.",
+      "alt": ["Ce que le serveur renvoie, réussite ou erreur, avec ses en-têtes."],
+      "fact": "Il y en a exactement une par requête en HTTP/1.1."
+    },
+    {
+      "answer": "REQUETE",
+      "clue": "Le message qui provoque un code : méthode, adresse, en-têtes.",
+      "alt": ["Si elle est mal formée, le serveur répond 400."],
+      "fact": "Le navigateur en envoie des dizaines pour afficher une seule page."
+    },
+    {
+      "answer": "NAVIGATEUR",
+      "clue": "Il affiche sa propre page d'erreur quand le serveur ne répond pas du tout.",
+      "alt": ["Logiciel qui suit tout seul les 301 et 302 sans que vous le voyiez."],
+      "fact": "Ses outils de développement montrent le code de chaque échange."
+    },
+    {
+      "answer": "CORPS",
+      "clue": "Dans une réponse d'erreur, il explique ce qui ne va pas.",
+      "alt": ["Partie de la réponse absente avec un 204."],
+      "fact": "Un format standard existe pour les erreurs d'API : le « problem details » en JSON."
+    }
+  ]
+}

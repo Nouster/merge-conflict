@@ -1,0 +1,110 @@
+{
+  "theme": "securite",
+  "level": 2,
+  "title": "Cryptographie appliquée",
+  "seed": 20,
+  "dense": true,
+  "mystery": {
+    "answer": "CRYPTOGRAPHIE",
+    "clue": "Science des codes secrets : chiffrer, signer, vérifier l'intégrité.",
+    "fact": "Règle d'or : ne jamais inventer son propre algorithme, utiliser une bibliothèque éprouvée."
+  },
+  "words": [
+    {
+      "answer": "AES",
+      "clue": "Le chiffrement symétrique standard, choisi par le NIST en 2001.",
+      "alt": ["Advanced Encryption Standard, en sigle."],
+      "fact": "Il vient de l'algorithme Rijndael, conçu par deux Belges."
+    },
+    {
+      "answer": "RSA",
+      "clue": "Algorithme à deux clés de 1977, du nom de ses trois inventeurs.",
+      "alt": ["Rivest, Shamir et Adleman, en sigle."],
+      "fact": "Sa sûreté repose sur la difficulté de factoriser un très grand nombre."
+    },
+    {
+      "answer": "SYMETRIQUE",
+      "clue": "Chiffrement où la même clé sert dans les deux sens.",
+      "alt": ["Rapide, mais il faut partager la clé à l'avance."],
+      "fact": "On l'utilise pour les gros volumes, après avoir échangé la clé autrement."
+    },
+    {
+      "answer": "CLEPUBLIQUE",
+      "clue": "Celle qu'on peut donner à tout le monde, pour recevoir des messages chiffrés.",
+      "alt": ["Elle sert à vérifier une signature, ou à envoyer un secret à son propriétaire."],
+      "fact": "Elle est souvent publiée dans un certificat."
+    },
+    {
+      "answer": "CLEPRIVEE",
+      "clue": "Celle qu'on ne donne jamais : elle déchiffre et signe.",
+      "alt": ["La moitié secrète d'une paire de clés."],
+      "fact": "La perdre, c'est permettre à quelqu'un de signer à ta place."
+    },
+    {
+      "answer": "ECHANGE",
+      "clue": "___ de clés Diffie-Hellman : s'accorder sur un secret sans jamais l'envoyer.",
+      "alt": ["La première étape d'une connexion chiffrée : se mettre d'accord sur une clé."],
+      "fact": "Deux inconnus peuvent ainsi partager un secret sous les yeux d'un espion."
+    },
+    {
+      "answer": "GCM",
+      "clue": "Mode de chiffrement qui protège à la fois le secret et l'intégrité : AES-___.",
+      "alt": ["Galois/Counter Mode, en sigle."],
+      "fact": "Réutiliser deux fois le même vecteur d'initialisation avec la même clé le casse."
+    },
+    {
+      "answer": "ECB",
+      "clue": "Mode de chiffrement à éviter : deux blocs identiques donnent le même résultat.",
+      "alt": ["Le mode qui laisse voir la silhouette d'une image chiffrée."],
+      "fact": "L'image du manchot Tux chiffrée dans ce mode reste parfaitement reconnaissable."
+    },
+    {
+      "answer": "HMAC",
+      "clue": "Empreinte calculée avec une clé secrète : prouve qu'un message n'a pas été modifié.",
+      "alt": ["Code d'authentification de message par hachage, en sigle."],
+      "fact": "Les webhooks de GitHub ou Stripe en ajoutent un dans un en-tête pour être vérifiés."
+    },
+    {
+      "answer": "PADDING",
+      "clue": "Octets ajoutés pour compléter le dernier bloc d'un message.",
+      "alt": ["Remplissage : PKCS#7 en est un."],
+      "fact": "Des messages d'erreur différents sur lui ont permis de déchiffrer des données entières."
+    },
+    {
+      "answer": "CHIFFRER",
+      "clue": "Transformer un message pour qu'il soit illisible sans la clé.",
+      "alt": ["Ce que fait AES à un fichier."],
+      "fact": "On dit chiffrer : « crypter » sans clé n'a pas de sens en français."
+    },
+    {
+      "answer": "TLS",
+      "clue": "Il combine échange de clés, chiffrement symétrique et certificats.",
+      "alt": ["Protocole qui sécurise les connexions web."],
+      "fact": "La version 1.3, de 2018, a retiré les algorithmes faibles."
+    },
+    {
+      "answer": "BCRYPT",
+      "clue": "Fonction lente pour stocker les secrets de connexion, sans retour possible.",
+      "alt": ["Hachage lent à facteur de coût, né en 1999."],
+      "fact": "Son facteur de coût s'augmente quand les machines deviennent plus rapides."
+    },
+    {
+      "answer": "ENTROPIE",
+      "clue": "Une clé de 128 bits en a besoin d'autant, tirée par un générateur sûr.",
+      "alt": ["Quantité de hasard réel derrière une clé."],
+      "fact": "`Math.random()` n'en fournit pas assez : on utilise `SecureRandom`."
+    },
+    {
+      "answer": "HTTPS",
+      "clue": "Ouvrir ce cadenas fait jouer RSA ou ECDHE, AES et un certificat.",
+      "alt": ["HTTP protégé par chiffrement."],
+      "fact": "Il protège aussi l'intégrité : un intermédiaire ne peut pas modifier la page."
+    },
+    {
+      "answer": "COFFRE",
+      "clue": "Où garder les clés de chiffrement d'une appli : pas dans le code source.",
+      "alt": ["Service chiffré qui garde clés et secrets."],
+      "fact": "Les clouds en proposent un, souvent appuyé sur un boîtier matériel."
+    }
+  ]
+}

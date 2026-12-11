@@ -1,7 +1,10 @@
 import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
+import { trackFor } from "./musiccore";
+import { takeBonusTokens } from "./defis";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
+import { avatarButton, closeProfileMenu, type MenuItem } from "./appbar";
 import { closeCompare, isCompareOpen, openCompare } from "./confusion";
 import { showBubble } from "./tips";
 import { unlockNotion } from "./notions";
@@ -11,6 +14,9 @@ import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
+import { TOKEN_POINTS, comboReward, openingTokens } from "./tokencore";
+import { SAVE_VERSION, parseSave, worthSaving, type GameSave } from "./savecore";
+import { clearGridSave, loadGridSave, saveGridState } from "./storage";
 import { octicon } from "./octicons";
 
 const themeColor = (id: string) => THEMES.find((t) => t.id === id)?.color ?? "#8b949e";
@@ -96,6 +102,8 @@ export interface GameOptions {
   tokens?: number;
   /** Boutons ajoutés à la barre du haut (git help, Passer). */
   topExtra?: (HTMLElement | null)[];
+  /** #273 Grille normale du joueur : elle est gardée quand on la quitte avant la fin, et reprise à la réouverture. */
+  resume?: boolean;
 }
 
 /**
@@ -153,6 +161,9 @@ export class Game {
   private toast!: HTMLElement;
   private fact!: { box: HTMLElement; title: HTMLElement; text: HTMLElement; more: HTMLButtonElement; mot: string; theme: string };
   private logCount!: HTMLElement;
+  private subCount!: HTMLElement;
+  private topObserver?: ResizeObserver;
+  private hudPrev = { score: 0, tokens: -1, errors: 0 };
   private live!: HTMLElement;
   private tokenButtons: HTMLButtonElement[] = [];
   private typing!: HTMLElement;
@@ -178,6 +189,15 @@ export class Game {
     // Hotfix : chaque mot est vérifié à son commit (le niveau 3 n'attend pas un merge), jetons selon le grade
     this.rules = hotfix ? { ...rules, check: rules.check === "merge" ? "word" : rules.check, tokens: hotfix.tokens } : opts.tokens !== undefined ? { ...rules, tokens: opts.tokens } : rules;
     this.tokens = this.rules.tokens;
+    // #214 Les ◆ gagnées avec les fiches testées s'ajoutent aux jetons de la grille suivante (ni Hotfix, ni git init)
+    if (!hotfix && opts.tokens === undefined) {
+      this.bonusTokens = takeBonusTokens();
+      // #277 Plafond de 5 en main : l'excédent des fiches testées devient des points
+      const o = openingTokens(this.tokens, this.bonusTokens);
+      this.tokens = o.tokens;
+      this.openingPoints = o.points;
+      this.bonusKept = Math.max(0, o.tokens - this.rules.tokens);
+    }
     this.root = h("div", { class: hotfix ? "game hotfix" : "game" });
     this.build();
   }
@@ -186,11 +206,130 @@ export class Game {
     parent.replaceChildren(this.root);
     document.addEventListener("keydown", this.onKey);
     this.selectWord(0);
+    // #273 Fermer l'onglet ou recharger garde aussi la grille en cours
+    if (this.opts.resume && !this.hotfix) window.addEventListener("pagehide", this.persist);
+    const saved = this.opts.resume && !this.hotfix ? parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length) : null;
+    if (saved) this.applySave(saved);
+    else if (this.openingPoints) {
+      this.score += this.openingPoints;
+      this.shownScore = this.score;
+      this.refreshStats();
+    }
     // Le navigateur n'autorise le son qu'après un geste du joueur : la musique part alors (mute.ts)
     sound.setLevel(0);
-    if (!this.hotfix) sound.startMusic(); // #204 le Hotfix a sa propre musique
+    if (!this.hotfix) sound.startMusic(trackFor(this.grid.theme)); // #221 la piste de la branche ; #204 le Hotfix a sa propre musique
     this.emit({ type: "start", level: this.grid.level });
+    if (this.bonusTokens) {
+      const kept = this.bonusKept, extra = this.openingPoints;
+      this.flashGauge(extra ? `◆ plein : ${kept ? `+${kept} jeton${kept > 1 ? "s" : ""} et ` : ""}+${extra} points` : `fiches testées : +${kept} jeton${kept > 1 ? "s" : ""} ◆`, "tok");
+    }
   }
+
+  /** #273 « Abandonner la grille » : on ne garde rien. */
+  private discarded = false;
+
+  /** #273 L'état de la grille en cours. */
+  private snapshot(): GameSave {
+    const cells: GameSave["cells"] = {};
+    for (const [k, c] of this.cells) cells[k] = [c.value, c.state, c.revealed ? 1 : 0];
+    return {
+      v: SAVE_VERSION,
+      score: this.score,
+      streak: this.streak,
+      bestStreak: this.bestStreak,
+      errors: this.errors,
+      tokens: this.tokens,
+      topRun: this.topRun,
+      tokenEarned: this.tokenEarned,
+      comboToken: this.comboTokenGiven,
+      mysteryFound: this.mysteryFound,
+      mysteryBonus: this.mysteryBonus,
+      mysteryEarly: this.mysteryEarly,
+      current: { ...this.current },
+      cells,
+      words: this.words.map((w) => ({ solved: w.solved, pts: w.pts ?? 0, lastAttempt: w.lastAttempt ?? "", wordErrors: w.wordErrors ?? 0, tokenUsed: Boolean(w.tokenUsed) })),
+    };
+  }
+
+  /** #273 Garde la grille quand on la quitte avant la fin (jamais Hotfix, ni le tutoriel, ni une grille finie ou abandonnée). */
+  private persist = () => {
+    if (!this.opts.resume || this.hotfix || this.finished || this.discarded) return;
+    try {
+      const s = this.snapshot();
+      if (worthSaving(s)) saveGridState(this.grid.id, s);
+    } catch {
+      /* rien à garder */
+    }
+  };
+
+  /** #273 Remet la grille comme le joueur l'avait laissée, sans animation ni points. */
+  private applySave(s: GameSave) {
+    this.score = s.score;
+    this.streak = s.streak;
+    this.bestStreak = s.bestStreak;
+    this.errors = s.errors;
+    // les ◆ gagnées depuis s'ajoutent, sous le plafond ; l'excédent devient des points
+    const o = openingTokens(s.tokens, this.bonusTokens);
+    this.tokens = o.tokens;
+    this.score += o.points;
+    this.comboTokenGiven = s.comboToken === true;
+    this.topRun = s.topRun;
+    this.tokenEarned = s.tokenEarned;
+    this.mysteryBonus = s.mysteryBonus;
+    this.mysteryEarly = s.mysteryEarly;
+    s.words.forEach((sw, i) => {
+      const w = this.words[i];
+      w.solved = sw.solved;
+      w.pts = sw.pts;
+      w.lastAttempt = sw.lastAttempt;
+      w.wordErrors = sw.wordErrors;
+      w.tokenUsed = sw.tokenUsed;
+    });
+    for (const [k, [value, state, revealed]] of Object.entries(s.cells)) {
+      const c = this.cells.get(k)!;
+      c.value = value;
+      c.state = state as CellState;
+      c.revealed = revealed === 1;
+    }
+    for (const c of this.cells.values()) this.paintCell(c);
+    const streak = this.streak;
+    this.streak = 0; // le texte « combo » d'un commit ne dépend pas de la série reprise
+    for (const w of this.words)
+      if (w.solved) {
+        w.clueEl?.classList.add("done");
+        for (const key of w.cells) this.mergeIcon(this.cells.get(key)!, null);
+        this.commit(w, w.pts);
+      }
+    this.streak = streak;
+    this.shownScore = this.score;
+    this.prevStreak = this.streak;
+    this.hudPrev = { score: this.score, tokens: this.tokens, errors: this.errors };
+    this.refreshStats();
+    this.paintGauge();
+    if (s.mysteryFound) {
+      this.mysteryFound = true;
+      this.mysteryShown = true;
+      this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
+      this.setFact(`Merge final : ${this.grid.mystery.answer} · +${s.mysteryBonus}`, this.grid.mystery.fact, this.grid.mystery.answer);
+      this.paintMystery();
+    }
+    this.refreshValidate();
+    const cur = this.words[s.current.word];
+    if (this.words.every((w) => w.solved)) {
+      if (this.mysteryFound) this.finish(0);
+      else this.askMystery(0);
+    } else if (cur) this.selectWord(cur.solved ? (this.words.find((w) => !w.solved)?.index ?? 0) : cur.index, cur.cells.includes(s.current.cell) ? s.current.cell : undefined);
+    this.flashGauge("Grille reprise", "up");
+    this.say("Grille reprise là où tu l'avais laissée.");
+  }
+
+  /** #214 Jetons ◆ gagnés avec les fiches testées, ajoutés à cette grille. */
+  private bonusTokens = 0;
+  /** #277 Ceux qui tiennent sous le plafond, et les points de l'excédent. */
+  private bonusKept = 0;
+  private openingPoints = 0;
+  /** #277 Le jeton de combo de la grille est déjà tombé (les séries suivantes rapportent des points). */
+  private comboTokenGiven = false;
 
   private emit(e: GameEvent) {
     try {
@@ -229,6 +368,8 @@ export class Game {
   }
 
   destroy() {
+    this.persist();
+    window.removeEventListener("pagehide", this.persist);
     document.removeEventListener("keydown", this.onKey);
     closeFiche();
     this.typingObserver?.disconnect();
@@ -238,6 +379,29 @@ export class Game {
     sound.leaveMusic();
     this.hideConfusion();
     closeCompare();
+    this.topObserver?.disconnect();
+    closeProfileMenu();
+    document.querySelector(".ab-bub")?.remove();
+  }
+
+  /** #239 Menu du profil en partie : profil, notions, git log, abandonner la grille. */
+  private menuItems(): MenuItem[] {
+    const n = this.words.filter((w) => w.solved).length;
+    const leave = () => {
+      if (this.hotfix) this.hotfix.onBack();
+      else {
+        // #273 « Abandonner la grille » est la remise à zéro voulue : rien n'est gardé
+        this.discarded = true;
+        clearGridSave(this.grid.id);
+        location.hash = "#/";
+      }
+    };
+    return [
+      { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
+      { icon: "book", label: "Notions", run: () => (location.hash = "#/notions") },
+      { icon: "history", label: "git log", right: `${n} anecdote${n > 1 ? "s" : ""}`, run: () => this.showLog() },
+      { icon: "sign-out", label: "Abandonner la grille", run: leave },
+    ];
   }
 
   // ───────────────────────────── #173 hotfix
@@ -352,56 +516,71 @@ export class Game {
       tokens: h("strong", {}, ""),
       errors: h("strong", {}, "0"),
     };
-    const top = h(
-      "header",
-      { class: "topbar" },
+    // #239 Barre de navigation façon app (‹, titre, ?, son, avatar), puis la ligne HUD de pastilles
+    const total = this.words.length;
+    this.subCount = h("span", { class: "nav-count" }, `0/${total} mots`);
+    const titleEl = this.hotfix
+      ? h("span", { class: "nav-t hf-ref" }, this.hotfix.branch)
+      : this.opts.branch
+        ? h("span", { class: "nav-t" }, g.title)
+        : h(
+            "span",
+            { class: "nav-t" },
+            h("i", { style: `color: ${theme?.color ?? "var(--info)"}` }, g.theme),
+            " · ",
+            h("span", { class: "wide-only" }, "niveau "),
+            h("span", { class: "narrow-only" }, "niv. "),
+            String(g.level),
+          );
+    const subEl = this.hotfix
+      ? this.hotfix.clock
+      : h("span", { class: "nav-s" }, this.opts.branch ?? theme?.branch ?? g.theme, this.opts.branch ? null : " · ", this.opts.branch ? null : this.subCount);
+    const nav = h(
+      "div",
+      { class: "nav-row" },
       h("a", {
         href: "#/",
-        class: "back",
-        "aria-label": "Retour à l'accueil",
+        class: "back nav-b",
+        "aria-label": "Retour au git graph",
         onclick: (e: Event) => {
           if (!this.hotfix) return;
           e.preventDefault();
           this.hotfix.onBack();
         },
-      }, "←"),
-      this.hotfix
-        ? h("div", { class: "branch hf-branch" }, h("span", { class: "muted" }, "branche "), h("span", { class: "hf-ref" }, this.hotfix.branch))
-        : h("div", { class: "branch" }, h("span", { class: "muted" }, "branche "), this.opts.branch ?? `${theme?.branch ?? g.theme}/niveau-${g.level}`),
-      this.hotfix?.clock ?? null,
-      h(
-        "div",
-        { class: "stats" },
-        h("span", { class: "stat" }, h("span", { class: "muted" }, "score "), this.stats.score),
-        h(
-          "span",
-          { class: "stat combo" },
-          h("span", { class: "muted wide-only" }, "combo "),
-          h("span", {
-            class: "flame",
-            "aria-hidden": "true",
-            // #138 Flamme qui grandit avec le palier, étincelles au max, fumée quand la série est perdue
-            html:
-              '<svg class="fl-svg" viewBox="0 0 24 30"><defs><linearGradient id="mc-flg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d14"/><stop offset=".55" stop-color="#ff8a1d"/><stop offset="1" stop-color="#ffd24a"/></linearGradient></defs>' +
-              '<path class="fl-out" fill="url(#mc-flg)" d="M12 1.5c1.8 4.2 6.8 7.6 6.8 14.2A6.8 6.8 0 0 1 5.2 15.7c0-3.6 1.8-5.6 3.3-8 .4 2.2 1.2 3.4 2.4 4.2C11 8.4 10.6 5 12 1.5z"/>' +
-              '<path class="fl-in" d="M12 11c.9 2.2 3.5 3.9 3.5 7.2a3.5 3.5 0 0 1-7 0c0-2 1-3.1 1.8-4.3.2 1.1.6 1.7 1.2 2.1-.1-1.6-.2-3.3.5-5z"/></svg>' +
-              '<i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i>',
-          }),
-          this.stats.combo,
-        ),
-        h("span", { class: "stat", title: "Jetons de debug" }, h("span", { class: "muted wide-only" }, "jetons "), this.stats.tokens),
-        h("span", { class: "stat", title: "Erreurs" }, h("span", { class: "muted wide-only" }, "erreurs "), h("span", { class: "muted narrow-only", "aria-hidden": "true" }, "✗ "), this.stats.errors),
-      ),
-      muteButton(),
-      h(
-        "button",
-        { class: "logbtn", title: "Voir le git log : toutes les anecdotes des mots trouvés", onclick: () => this.showLog() },
-        h("span", { class: "wide-only" }, "git "),
-        "log ",
-        (this.logCount = h("span", { class: "badge" }, "0")),
-      ),
+      }, "‹"),
+      h("div", { class: `nav-ttl${this.hotfix ? " hf-branch" : ""}` }, titleEl, subEl),
       ...(this.opts.topExtra ?? []),
+      muteButton(),
+      avatarButton(() => this.menuItems()),
     );
+    const hud = h(
+      "div",
+      { class: "hud stats", role: "status", "aria-label": "Score, combo, jetons et erreurs" },
+      h("span", { class: "stat hc hc-score" }, h("span", { class: "muted" }, "score "), this.stats.score),
+      h(
+        "span",
+        { class: "stat hc combo" },
+        h("span", {
+          class: "flame",
+          "aria-hidden": "true",
+          // #138 Flamme qui grandit avec le palier, étincelles au max, fumée quand la série est perdue
+          html:
+            '<svg class="fl-svg" viewBox="0 0 24 30"><defs><linearGradient id="mc-flg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d14"/><stop offset=".55" stop-color="#ff8a1d"/><stop offset="1" stop-color="#ffd24a"/></linearGradient></defs>' +
+            '<path class="fl-out" fill="url(#mc-flg)" d="M12 1.5c1.8 4.2 6.8 7.6 6.8 14.2A6.8 6.8 0 0 1 5.2 15.7c0-3.6 1.8-5.6 3.3-8 .4 2.2 1.2 3.4 2.4 4.2C11 8.4 10.6 5 12 1.5z"/>' +
+            '<path class="fl-in" d="M12 11c.9 2.2 3.5 3.9 3.5 7.2a3.5 3.5 0 0 1-7 0c0-2 1-3.1 1.8-4.3.2 1.1.6 1.7 1.2 2.1-.1-1.6-.2-3.3.5-5z"/></svg>' +
+            '<i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i>',
+        }),
+        h("span", { class: "sr-only" }, "combo "),
+        this.stats.combo,
+      ),
+      h("span", { class: "stat hc hc-tok", title: "Jetons de debug · 5 au maximum, le surplus devient +100" }, h("span", { class: "sr-only" }, "jetons "), this.stats.tokens),
+      h("span", { class: "stat hc hc-err", title: "Erreurs" }, h("span", { "aria-hidden": "true" }, "✗ "), h("span", { class: "sr-only" }, "erreurs "), this.stats.errors),
+    );
+    this.logCount = h("span", {}, "0");
+    const top = h("header", { class: "topbar appbar" }, nav, hud);
+    // La barre de définition colle sous la barre du haut, quelle que soit sa hauteur
+    this.topObserver = new ResizeObserver(() => this.root?.style.setProperty("--top-h", `${top.offsetHeight}px`));
+    this.topObserver.observe(top);
 
     // Définition courante
     this.clueBar = h("p", { class: "clue-text" });
@@ -520,7 +699,7 @@ export class Game {
     this.toast = h("div", { class: "toast", role: "status", hidden: true, onclick: () => (this.toast.hidden = true) });
     const factTitle = h("p", { class: "fact-title" });
     const factText = h("p", { class: "fact-text" });
-    const factMore = h("button", { class: "fact-more", type: "button", hidden: true, onclick: () => openFiche(this.fact.theme, this.fact.mot) }, "Voir la fiche →");
+    const factMore = h("button", { class: "fact-more", type: "button", hidden: true, onclick: () => openFiche(this.fact.theme, this.fact.mot, this.hotfix ? { hotfix: true } : { defi: { from: "grid" } }) }, "Voir la fiche →");
     const factBox = h(
       "section",
       { class: "factcard empty", "aria-live": "polite" },
@@ -636,7 +815,7 @@ export class Game {
   }
 
   private handleKey(e: KeyboardEvent) {
-    if (this.finished || this.frozen || isFicheOpen() || isCompareOpen() || document.querySelector(".gh-overlay")) return; // la fiche ou git help ouverts gardent le clavier
+    if (this.finished || this.frozen || isFicheOpen() || isCompareOpen() || document.querySelector(".gh-overlay, .ab-menu")) return; // la fiche, git help ou le menu du profil gardent le clavier
     const t = e.target as HTMLElement;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -857,9 +1036,7 @@ export class Game {
         // #128 Tenir git push --force pendant 2 mots rend un jeton de debug
         if (this.multiplier() >= SCORE.combo[SCORE.combo.length - 1] && ++this.topRun >= COMBO_TOKEN_WORDS) {
           this.topRun = 0;
-          this.tokens++;
-          this.tokenEarned = true;
-          this.emit({ type: "token" });
+          this.comboReward();
         }
       }
     }
@@ -905,6 +1082,22 @@ export class Game {
     }
   }
 
+  /** #277 Série tenue à ×3 : un jeton par grille (sous le plafond de 5), ensuite +100 points. */
+  private comboReward() {
+    const r = comboReward(this.tokens, this.comboTokenGiven);
+    this.comboTokenGiven = true;
+    if (r === "token") {
+      this.tokens++;
+      this.tokenEarned = true;
+      this.emit({ type: "token" });
+      return;
+    }
+    this.score += TOKEN_POINTS;
+    this.pointsMsg = r === "full" ? `◆ plein · +${TOKEN_POINTS}` : `série tenue · +${TOKEN_POINTS}`;
+  }
+  /** Message de la jauge pour des points de combo, montré avec le reste du combo. */
+  private pointsMsg = "";
+
   private multiplier() {
     return SCORE.combo[Math.min(this.streak, SCORE.combo.length - 1)];
   }
@@ -934,7 +1127,7 @@ export class Game {
               "aria-label": `Ouvrir la fiche ${w.answer}`,
               onclick: (e: Event) => {
                 e.stopPropagation();
-                openFiche(w.theme, w.answer);
+                openFiche(w.theme, w.answer, this.hotfix ? { hotfix: true } : { defi: { from: "grid" } });
               },
             },
             `git show ${hash}`,
@@ -944,6 +1137,7 @@ export class Game {
     li.addEventListener("click", () => this.showFact(w));
     this.logList.prepend(li);
     this.logCount.textContent = String(this.words.filter((x) => x.solved).length);
+    this.subCount.textContent = `${this.logCount.textContent}/${this.words.length} mots`;
     w.pts = pts;
     const combo = this.streak >= 2 ? ` · combo ×${this.multiplier()}` : "";
     this.showFact(w, combo);
@@ -1097,7 +1291,7 @@ export class Game {
         openCompare({
           expected: w.answer,
           other,
-          fiche: ficheExists(w.theme, w.answer) ? () => openFiche(w.theme, w.answer, { force: true }) : undefined,
+          fiche: ficheExists(w.theme, w.answer) ? () => openFiche(w.theme, w.answer, { force: true, hotfix: Boolean(this.hotfix) }) : undefined,
           onDone: () => {
             if (w.solved || this.finished) return;
             this.selectWord(w.index);
@@ -1296,6 +1490,7 @@ export class Game {
 
   /** `delay` : le score affiché attend la fin de l'animation (les points « arrivent » dans le score). */
   private refreshStats(delay = 0) {
+    this.hudBump(delay); // avant comboFx, qui oublie la série précédente
     this.tweenScore(delay);
     this.comboFx(delay);
     this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(Math.max(0, this.rules.tokens - this.tokens)) || "—";
@@ -1304,6 +1499,32 @@ export class Game {
   }
 
   // ───────────────────────────── animations
+
+  /** #239 Une pastille du HUD qui change rebondit ; une erreur qui casse le combo affiche « ✗ combo cassé ». */
+  private hudBump(delay: number) {
+    const prev = this.hudPrev;
+    const bump = (el: HTMLElement, d = 0) => {
+      if (reducedMotion()) return;
+      window.setTimeout(() => {
+        el.classList.remove("bump");
+        void el.offsetWidth;
+        el.classList.add("bump");
+      }, d);
+    };
+    if (this.score !== prev.score) bump(this.stats.score.parentElement!, delay);
+    if (prev.tokens >= 0 && this.tokens !== prev.tokens) bump(this.stats.tokens.parentElement!);
+    if (this.errors > prev.errors) {
+      const chip = this.stats.errors.parentElement!;
+      bump(chip);
+      if (this.prevStreak >= 1 && this.streak === 0) {
+        const r = chip.getBoundingClientRect();
+        const f = h("span", { class: "hud-pop bad", "aria-hidden": "true", style: `left: ${Math.round(r.left)}px; top: ${Math.round(r.bottom - 4)}px` }, "✗ combo cassé");
+        document.body.append(f);
+        window.setTimeout(() => f.remove(), 1100);
+      }
+    }
+    this.hudPrev = { score: this.score, tokens: this.tokens, errors: this.errors };
+  }
 
   /** Le score affiché défile jusqu'à la vraie valeur. */
   private tweenScore(delay: number) {
@@ -1389,6 +1610,19 @@ export class Game {
         t.classList.remove("tok-gain");
         void t.offsetWidth;
         t.classList.add("tok-gain");
+      }, reducedMotion() ? 0 : delay);
+    }
+    if (this.pointsMsg) {
+      const msg = this.pointsMsg;
+      this.pointsMsg = "";
+      window.setTimeout(() => {
+        this.flashGauge(msg, "tok");
+        try {
+          const r = this.fx.rel(this.stats.tokens);
+          this.fx.float(`+${TOKEN_POINTS}`, "#f0b429", { x: r.left, y: r.top }, this.stats.score);
+        } catch {
+          /* le flottant est un plus */
+        }
       }, reducedMotion() ? 0 : delay);
     }
     const replay = (cls: string) => {

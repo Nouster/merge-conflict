@@ -1,0 +1,251 @@
+{
+  "id": "securite-2-4",
+  "theme": "securite",
+  "level": 2,
+  "grid": 4,
+  "title": "Contrôle d'accès",
+  "dense": true,
+  "width": 12,
+  "height": 17,
+  "mystery": {
+    "answer": "CLOISONNER",
+    "clue": "Séparer données et droits pour qu'une brèche dans une partie ne donne pas accès au reste.",
+    "fact": "Comme les compartiments étanches d'un navire : une voie d'eau n'envoie pas tout par le fond.",
+    "cells": [
+      [
+        8,
+        3
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        15,
+        11
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        3,
+        5
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 4,
+      "answer": "MOINDRE",
+      "clue": "Principe du ___ privilège : chacun n'a que les droits strictement nécessaires.",
+      "alt": [
+        "Le stagiaire n'a pas besoin d'accéder à la paie : ce principe le dit."
+      ],
+      "fact": "Il limite les dégâts d'un compte volé."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "PASSKEY",
+      "clue": "Elle prouve qui tu es ; ce que tu peux faire reste à vérifier à chaque requête.",
+      "alt": [
+        "Clé d'accès sans secret à retenir, liée à l'appareil."
+      ],
+      "fact": "Une identité forte ne remplace pas le contrôle des droits."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "REFUS",
+      "clue": "___ par défaut : tout ce qui n'est pas explicitement permis est interdit.",
+      "alt": [
+        "Le comportement sûr quand aucune règle ne s'applique."
+      ],
+      "fact": "Une nouvelle adresse oubliée dans la configuration reste ainsi fermée."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "RBAC",
+      "clue": "Contrôle d'accès fondé sur la fonction : on donne des droits à « comptable », pas à Paul.",
+      "alt": [
+        "Role-Based Access Control, en sigle."
+      ],
+      "fact": "Simple à auditer, mais le nombre de fonctions explose vite dans une grande entreprise."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 5,
+      "answer": "HASROLE",
+      "clue": "`___('ADMIN')` dans une règle Spring Security.",
+      "alt": [
+        "Expression Spring qui teste si l'utilisateur possède une fonction donnée."
+      ],
+      "fact": "Spring ajoute le préfixe `ROLE_` tout seul, source classique de confusion."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 10,
+      "col": 2,
+      "answer": "IDOR",
+      "clue": "Changer `/factures/41` en `/factures/42` et voir la facture d'un autre client.",
+      "alt": [
+        "Référence directe à un objet sans contrôle, en sigle."
+      ],
+      "fact": "Un identifiant aléatoire la rend moins facile, mais seul le contrôle la corrige."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 13,
+      "col": 4,
+      "answer": "TENANT",
+      "clue": "Client d'une appli SaaS dont les données doivent rester séparées des autres.",
+      "alt": [
+        "Multi-___ : une même appli sert plusieurs entreprises clientes, chacune isolée."
+      ],
+      "fact": "Oublier le filtre `client_id` dans une seule requête suffit à mélanger deux clients."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "ABAC",
+      "clue": "Contrôle d'accès fondé sur des attributs : service, heure, pays, propriétaire du document.",
+      "alt": [
+        "« Les managers de la région Ouest, en semaine » : ce modèle sait l'exprimer."
+      ],
+      "fact": "Plus fin que les rôles, mais plus dur à relire et à tester."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 16,
+      "col": 1,
+      "answer": "ELEVATION",
+      "clue": "___ de privilèges : un simple utilisateur obtient des droits d'administrateur.",
+      "alt": [
+        "Passer d'un compte normal à un compte puissant grâce à une faille."
+      ],
+      "fact": "Verticale quand on monte en droits, horizontale quand on prend ceux d'un pair."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "DETENTEUR",
+      "clue": "Propriétaire d'une ressource : seul lui peut modifier sa commande.",
+      "alt": [
+        "Vérifier que la facture appartient bien à celui qui la demande : contrôle du ___."
+      ],
+      "fact": "Le contrôle le plus souvent oublié dans les API."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "PREAUTHORIZE",
+      "clue": "`@___(\"isAuthenticated()\")` : Spring vérifie la règle avant d'appeler la méthode.",
+      "alt": [
+        "Annotation Spring Security qui contrôle l'accès à une méthode Java."
+      ],
+      "fact": "Elle doit être activée avec `@EnableMethodSecurity`, sinon elle est ignorée en silence."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "USURPATION",
+      "clue": "Agir sous l'identité d'un autre utilisateur grâce à un contrôle manquant.",
+      "alt": [
+        "Se faire passer pour quelqu'un d'autre."
+      ],
+      "fact": "Les outils d'assistance qui permettent d'agir « en tant que » doivent être tracés."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 7,
+      "col": 0,
+      "answer": "TRAVERSAL",
+      "clue": "`../../etc/passwd` dans un nom de fichier : on sort du dossier autorisé.",
+      "alt": [
+        "Path ___ : remonter l'arborescence avec des `../`."
+      ],
+      "fact": "On la bloque en résolvant le chemin réel puis en vérifiant qu'il reste dans le dossier prévu."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 7,
+      "col": 11,
+      "answer": "PERMISSION",
+      "clue": "Droit élémentaire comme `facture:lire` ou `facture:supprimer`.",
+      "alt": [
+        "Une action précise autorisée sur une ressource."
+      ],
+      "fact": "On les regroupe dans des rôles plutôt que de les donner une à une."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 8,
+      "col": 7,
+      "answer": "SUDO",
+      "clue": "Un fichier de configuration dit qui peut l'utiliser, et pour quelles commandes.",
+      "alt": [
+        "Commande Linux pour agir avec les droits d'un autre compte."
+      ],
+      "fact": "On peut le limiter à une seule commande, sans donner tous les droits."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 14,
+      "col": 2,
+      "answer": "ACL",
+      "clue": "Liste attachée à une ressource : qui peut lire, écrire ou supprimer.",
+      "alt": [
+        "Access Control List, en sigle."
+      ],
+      "fact": "Les droits `rwx` d'un fichier Linux en sont une forme simple."
+    }
+  ]
+}

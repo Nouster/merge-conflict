@@ -6,6 +6,15 @@ voir_aussi: [CLONE, REMOTE, PUSH, FETCH]
 docs:
   - titre: Pro Git – À propos de la gestion de version
     url: https://git-scm.com/book/fr/v2/D%C3%A9marrage-rapide-%C3%80-propos-de-la-gestion-de-version
+defis:
+  - affirmation: "Un commit local n'existe que sur la machine tant qu'il n'est pas poussé."
+    reponse: vrai
+    explication: "Le serveur ne le voit pas encore."
+    phrase: "Croire qu'un commit local est sauvegardé sur le serveur : tant qu'il n'est pas poussé, il n'existe que sur la machine."
+  - affirmation: "Sans GitHub, Git ne peut pas fonctionner."
+    reponse: faux
+    explication: "GitHub n'est qu'un dépôt distant parmi d'autres."
+    phrase: "Croire que GitHub est indispensable : c'est un dépôt distant parmi d'autres."
 ---
 
 ## Définition

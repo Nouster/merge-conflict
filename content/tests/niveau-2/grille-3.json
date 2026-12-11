@@ -1,0 +1,110 @@
+{
+  "theme": "tests",
+  "level": 2,
+  "title": "Mesurer la couverture",
+  "seed": 3,
+  "dense": true,
+  "mystery": {
+    "answer": "COUVERTURE",
+    "clue": "Part du code exécutée pendant les tests, mesurée en pourcentage.",
+    "fact": "Elle dit ce qui a tourné, pas ce qui a été vérifié : un test sans assertion la fait monter."
+  },
+  "words": [
+    {
+      "answer": "SEUIL",
+      "clue": "Minimum de couverture sous lequel la construction échoue, par exemple 80 %.",
+      "alt": ["Limite fixée dans l'outil de mesure : en dessous, la CI refuse le code."],
+      "fact": "Le monter d'un coup pousse à écrire des tests vides : on l'augmente doucement."
+    },
+    {
+      "answer": "TAUX",
+      "clue": "Le ___ de couverture : 73 % des lignes exécutées par les tests.",
+      "alt": ["Pourcentage affiché en tête des résultats de couverture."],
+      "fact": "Un même code peut afficher 90 % pour les lignes et 60 % pour les branches."
+    },
+    {
+      "answer": "MORT",
+      "clue": "Code ___ : du code que rien n'appelle jamais, ni l'appli ni les tests.",
+      "alt": ["Se dit d'un code inutile que la mesure de couverture aide à repérer."],
+      "fact": "Plutôt que de le tester, on le supprime : Git le garde de toute façon."
+    },
+    {
+      "answer": "PARTIELLE",
+      "clue": "Couverture ___ : un `if` dont on n'a testé que le cas vrai, en jaune.",
+      "alt": ["Se dit d'un `if` dont un seul des deux chemins a été exécuté."],
+      "fact": "Les rapports la colorent en jaune, entre le vert (couvert) et le rouge (jamais exécuté)."
+    },
+    {
+      "answer": "METRIQUE",
+      "clue": "Mesure chiffrée du code ou des tests, comme la couverture ou la complexité.",
+      "alt": ["Nombre qui sert d'indicateur de qualité, à lire avec prudence."],
+      "fact": "Loi de Goodhart : quand elle devient un objectif, elle cesse d'être une bonne mesure."
+    },
+    {
+      "answer": "CIBLE",
+      "clue": "80 % est une ___ courante : un objectif, pas une garantie de qualité.",
+      "alt": ["Objectif de couverture qu'une équipe se fixe."],
+      "fact": "Google conseille de viser haut sur le code critique, sans chercher le même chiffre partout."
+    },
+    {
+      "answer": "EXCLURE",
+      "clue": "Retirer du calcul de couverture le code généré ou les classes de configuration.",
+      "alt": ["Ce qu'on fait des getters générés pour ne pas fausser la mesure."],
+      "fact": "En abuser gonfle le chiffre sans rien améliorer."
+    },
+    {
+      "answer": "DECISION",
+      "clue": "Couverture de ___ : chaque `if` a été vrai au moins une fois et faux au moins une fois.",
+      "alt": ["Plus exigeant que les lignes : chaque embranchement parcouru dans les deux sens."],
+      "fact": "Dans l'aviation, la norme DO-178C l'exige pour les logiciels les plus critiques."
+    },
+    {
+      "answer": "CONDITION",
+      "clue": "Dans `if (a && b)`, `a` et `b` en sont deux, chacune à tester vraie et fausse.",
+      "alt": ["Expression booléenne élémentaire, à l'intérieur d'un test `if`."],
+      "fact": "Couvrir chacune séparément demande plus de cas que couvrir la décision entière."
+    },
+    {
+      "answer": "CENT",
+      "clue": "Viser ___ % de couverture coûte cher et ne prouve pas l'absence de bug.",
+      "alt": ["Couverture totale, que peu d'équipes visent pour tout le code."],
+      "fact": "Un code couvert à ce chiffre peut contenir des bugs : rien n'oblige les tests à bien vérifier."
+    },
+    {
+      "answer": "TDD",
+      "clue": "Avec lui, la couverture vient toute seule : aucun code n'est écrit sans test.",
+      "alt": ["Méthode où chaque ligne naît pour faire passer un test qui échouait."],
+      "fact": "Les équipes qui le pratiquent dépassent souvent 90 % sans le chercher."
+    },
+    {
+      "answer": "REGRESSION",
+      "clue": "Les tests la repèrent seulement dans le code qu'ils couvrent.",
+      "alt": ["Un ancien comportement qui casse après un changement."],
+      "fact": "Une zone non couverte est une zone où elle passera inaperçue."
+    },
+    {
+      "answer": "PARAMETRE",
+      "clue": "Un test ___ couvre vite plusieurs branches avec un jeu de valeurs.",
+      "alt": ["Se dit d'un test lancé plusieurs fois avec des données différentes."],
+      "fact": "`@ValueSource(ints = {-1, 0, 1})` lance le même test trois fois."
+    },
+    {
+      "answer": "VALIDATION",
+      "clue": "La couverture ne la remplace pas : du code exécuté n'est pas du code juste.",
+      "alt": ["Vérifier que le logiciel répond bien au besoin réel."],
+      "fact": "Un test peut exécuter une ligne sans rien vérifier : il ne prouve rien."
+    },
+    {
+      "answer": "BUG",
+      "clue": "Une ligne en rouge, jamais exécutée par les tests, peut en cacher un.",
+      "alt": ["Défaut du programme, qu'une zone non testée laisse passer."],
+      "fact": "Les bugs se concentrent souvent dans le code le plus complexe : à couvrir en priorité."
+    },
+    {
+      "answer": "RAPPORT",
+      "clue": "Celui de JaCoCo colore chaque ligne : vert couverte, rouge jamais exécutée.",
+      "alt": ["Page HTML produite après les tests, ligne par ligne."],
+      "fact": "On l'ouvre souvent dans `target/site/jacoco/index.html`."
+    }
+  ]
+}

@@ -6,6 +6,33 @@ voir_aussi: [MERGE, SQUASH, PULL, CONFLIT]
 docs:
   - titre: Documentation Git – git rebase
     url: https://git-scm.com/docs/git-rebase
+defis:
+  - affirmation: "`git rebase --abort` ramène à l'état d'avant le rebase."
+    reponse: vrai
+    explication: "Utile en cas de conflit."
+    phrase: "Paniquer pendant un conflit : `git rebase --abort` ramène à l'état de départ."
+  - affirmation: "On peut rebaser une branche partagée sans gêner les collègues."
+    reponse: faux
+    explication: "Leur historique devient incompatible."
+    phrase: "Rebaser une branche partagée : les collègues se retrouvent avec un historique incompatible."
+pas_a_pas:
+  commits:
+    - { id: a1, msg: init }
+    - { id: b2, msg: panier }
+    - { id: c3, msg: TTC, voie: 1, parents: [b2] }
+    - { id: d4, msg: promo, parents: [b2] }
+    - { id: e5, msg: TTC rejoué, type: copie }
+  modes:
+    - etapes:
+        - legende: "feat/ttc part de b2, mais main a avancé depuis avec d4."
+          caches: [e5]
+          refs: [main@d4, feat/ttc@c3]
+        - legende: "git rebase main : c3 est rejoué par-dessus d4. La copie e5 a un nouvel identifiant."
+          fantomes: [c3]
+          refs: [main@d4, feat/ttc@e5]
+        - legende: "L'historique est linéaire et c3 est abandonné : ne rebase jamais un commit déjà partagé."
+          caches: [c3]
+          refs: [main@d4, feat/ttc@e5]
 ---
 
 ## Définition

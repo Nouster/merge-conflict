@@ -6,6 +6,15 @@ voir_aussi: [CONSTRUCTEUR, ATTRIBUT, SUPER, INSTANCE]
 docs:
   - titre: The Java Tutorials – Using the this Keyword
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html
+defis:
+  - affirmation: "Dans un constructeur, `x = x;` affecte le paramètre à l'attribut."
+    reponse: faux
+    explication: "Il affecte le paramètre à lui-même ; il faut `this.x = x;`."
+    phrase: "Écrire `x = x;` dans le constructeur : on affecte le paramètre à lui-même, l'attribut reste à 0."
+  - affirmation: "`this(...)` appelle un autre constructeur de la même classe."
+    reponse: vrai
+    explication: "Il doit être en première ligne."
+    phrase: "`this(...)` : un autre constructeur, en première ligne."
 ---
 
 ## Définition

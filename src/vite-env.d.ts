@@ -13,6 +13,9 @@ declare module "virtual:fiches" {
     voirAussi: string[];
     docs: { titre: string; url: string }[];
     sections: { titre: string; html: string }[];
+    /** #214 Les 2 affirmations vrai/faux (HTML) et la phrase de la fiche qui porte la réponse (texte brut). */
+    defis: { affirmation: string; reponse: "vrai" | "faux"; explication: string; phrase: string }[];
+    pasAPas: import("./pasapascore").PasAPas | null;
   }
   const fiches: Record<string, Record<string, FicheData>>;
   export default fiches;

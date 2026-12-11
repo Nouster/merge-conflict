@@ -46,5 +46,29 @@
     "branch": "feature/devops",
     "available": true,
     "color": "#39c5cf"
+  },
+  {
+    "id": "web",
+    "name": "Web & API",
+    "short": "Web/API",
+    "branch": "feature/web",
+    "available": true,
+    "color": "#f778ba"
+  },
+  {
+    "id": "securite",
+    "name": "Sécurité",
+    "short": "Sécurité",
+    "branch": "feature/securite",
+    "available": true,
+    "color": "#ffa657"
+  },
+  {
+    "id": "iac",
+    "name": "Infrastructure as Code",
+    "short": "IaC",
+    "branch": "feature/iac",
+    "available": true,
+    "color": "#a2d955"
   }
 ]

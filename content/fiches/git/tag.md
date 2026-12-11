@@ -6,6 +6,15 @@ voir_aussi: [COMMIT, PUSH, HEAD]
 docs:
   - titre: Documentation Git – git tag
     url: https://git-scm.com/docs/git-tag
+defis:
+  - affirmation: "Les tags ne sont pas envoyés par un simple `git push`."
+    reponse: vrai
+    explication: "Il faut les pousser explicitement."
+    phrase: "Oublier de pousser ses tags : ils restent locaux."
+  - affirmation: "Pour une version, un tag léger suffit."
+    reponse: faux
+    explication: "On préfère un tag annoté, avec date et message."
+    phrase: "Tags annotés pour les versions."
 ---
 
 ## Définition

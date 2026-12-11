@@ -1,18 +1,24 @@
 import "./style.css";
-import { GRIDS, LEVELS, THEMES, gridFor } from "./config";
+import { LEVELS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
 import { COMMIT, IS_DEVELOP } from "./env";
 import { playIntro, shouldPlayIntro } from "./intro";
 import { sound } from "./audio";
 import { Game } from "./game";
-import { fichesOf } from "./fiche";
+import { ficheExists, fichesOf, openFiche } from "./fiche";
+import { loadDefis, releaseDefis } from "./defis";
+import { ctaText, gridSummary } from "./defiscore";
 import { gitGraph, nextLevel, takeGraphDraw } from "./graph";
+import { levelInfo, levelUnlocked, ringLabel } from "./levelcore";
 import { patchNotesBanner, patchNotesButton, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
-import { ensureGradeSeen } from "./grades";
-import { getHead, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
-import { branchName, identityNotice, profileChip, profilePage } from "./profile";
+import { nextBadgeLine } from "./badges";
+import { ensureGradeSeen, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
+import { clearGridSave, discoverTrack, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
+import { branchName, identityNotice, profilePage } from "./profile";
+import { closeProfileMenu, homeBar, screenBar } from "./appbar";
+import { muteButton } from "./mute";
 import { applyPrefs } from "./settings";
 import { reducedMotion } from "./fx";
 import { ciRun } from "./endscreen";
@@ -54,20 +60,24 @@ function route() {
   game?.destroy();
   game = null;
   window.clearInterval(homeWatch);
+  closeProfileMenu(); // #239 le menu du profil ne survit pas à un changement d'écran
   const hf = location.hash.match(/^#\/hotfix\/(\d+)$/);
-  const m = location.hash.match(/^#\/([a-z]+)\/(\d)$/);
-  const grid = m ? gridFor(m[1], Number(m[2])) : undefined;
+  // #262 #/<branche>/<niveau> (grille 1) ou #/<branche>/<niveau>/<grille>
+  const m = location.hash.match(/^#\/([a-z]+)\/(\d)(?:\/(\d+))?$/);
+  const grid = m ? gridAt(m[1], Number(m[2]), m[3] ? Number(m[3]) : 1) : undefined;
   if (hf) playHotfix(Number(hf[1]));
   else if (location.hash === "#/init") init();
   else if (grid) play(grid);
   else if (location.hash === "#/notions") notions();
   else if (location.hash === "#/profil") {
+    sound.leaveMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Profil · Merge Conflict`;
-    app.replaceChildren(profilePage());
+    app.replaceChildren(screenBar("Profil", [muteButton()]), profilePage());
   }
   else if (location.hash === "#/patch-notes") {
+    sound.leaveMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Patch notes · Merge Conflict`;
-    app.replaceChildren(patchNotesPage());
+    app.replaceChildren(screenBar("Patch notes", [muteButton()]), patchNotesPage());
   }
   else home();
   window.scrollTo(0, 0);
@@ -79,6 +89,7 @@ let hotfixHash = "";
 function playHotfix(n: number) {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Incident #${n} · Merge Conflict`;
   hotfixHash = `#/hotfix/${n}`;
+  sound.leaveMusic(); // #204 le Hotfix a sa propre musique
   hotfix = openHotfix(app, n);
   if (!hotfix) {
     history.replaceState(null, "", "#/");
@@ -108,6 +119,7 @@ function home() {
     mo.observe(html, { attributes: true, attributeFilter: ["class"] });
   }
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Merge Conflict · mots croisés pour devs`;
+  sound.startMusic("home"); // #221 la piste de l'accueil, la plus calme
   const progress = loadProgress();
   // #173 Incidents de prod : ceux qui viennent de tomber, et une vérification régulière tant que l'accueil est ouvert
   const { state: hfState } = syncHotfix();
@@ -119,7 +131,6 @@ function home() {
   const hero = h(
     "header",
     { class: "hero" },
-    profileChip({ mute: true }),
     h(
       "pre",
       { class: "markers", "aria-hidden": "true" },
@@ -129,7 +140,7 @@ function home() {
       "\n",
       h("span", { class: "theirs" }, `>>>>>>> feature/${branchName()}`),
     ),
-    h("div", { class: "hero-title" }, h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict")), helpButton()),
+    h("div", { class: "hero-title" }, h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict"))),
     h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount())), patchNotesButton(), installButton()),
     patchNotesBanner(),
     identityNotice(),
@@ -141,8 +152,8 @@ function home() {
   // Téléphone : pas de panneau, le lien lance directement le niveau.
   const wide = () => matchMedia("(min-width: 900px)").matches;
   const detail = h("aside", { class: "gg-detail", "aria-live": "polite" });
-  const select = (theme: string, level: number) => {
-    const g = gridFor(theme, level);
+  const select = (theme: string, level: number, k = 1) => {
+    const g = gridAt(theme, level, k);
     const t = THEMES.find((x) => x.id === theme);
     if (!g || !t) return;
     detail.classList.remove("hf-side");
@@ -150,52 +161,97 @@ function home() {
       a.classList.remove("sel");
       a.removeAttribute("aria-current");
     });
-    const row = graph.querySelector<HTMLElement>(`a.level[data-theme="${theme}"][data-level="${level}"]`);
+    const multi = gridsOf(theme, level).length > 1;
+    const row = graph.querySelector<HTMLElement>(`a.level[data-theme="${theme}"][data-level="${level}"]${multi ? `[data-grid="${k}"]` : ""}`);
     row?.classList.add("sel");
     row?.setAttribute("aria-current", "true");
+    selected = { theme, level, k };
     const p = progress[g.id];
     const words = [...g.words.map((w) => w.answer), g.mystery.answer];
     const unlocked = words.filter((m) => isNotionUnlocked(theme, m)).length;
     detail.style.setProperty("--c", t.color);
+    const lv = levelInfo(gridsOf(theme, level).map((x) => x.id), (id) => Boolean(progress[id]));
+    const levelLines = (th: string, l: number): HTMLElement[] => {
+      const out: (HTMLElement | null)[] = [];
+      if (!multi) return [];
+      const nextInfo = gridsOf(th, l + 1).length ? levelInfo(gridsOf(th, l + 1).map((x) => x.id), (id) => Boolean(progress[id])) : null;
+      out.push(
+        h("p", { class: "gg-d-gauge", role: "img", "aria-label": ringLabel(lv) }, ...lv.ids.map((_, i) => h("span", { class: i < lv.done ? "on" : "" }))),
+        h("p", { class: "muted small" }, `${lv.done}/${lv.total} grilles jouées`),
+        nextInfo ? h("p", { class: "muted small" }, levelUnlocked(lv, nextInfo) ? `Niveau ${l + 1} débloqué` : `Niveau ${l + 1} : encore ${lv.total - lv.done} grille${lv.total - lv.done > 1 ? "s" : ""} de ce niveau`) : null,
+      );
+      return out.filter((x): x is HTMLElement => x !== null);
+    };
+    const href = k > 1 ? `#/${theme}/${level}/${k}` : `#/${theme}/${level}`;
     detail.replaceChildren(
       h("p", { class: "gg-d-ref" }, `${t.branch} · ${t.name}`),
-      h("h3", {}, `Niveau ${level} · ${g.title}`),
+      h("h3", {}, multi ? `Niveau ${level} · grille ${k} · ${g.title}` : `Niveau ${level} · ${g.title}`),
       h("p", { class: "gg-d-checks" }, checkRow(p?.stars ?? 0), " ", h("small", { class: "muted" }, p ? `${p.stars}/3 checks · record ${p.best} · ${p.plays} partie${p.plays > 1 ? "s" : ""}` : "pas encore joué")),
       h("p", { class: "muted small" }, LEVELS.find((l) => l.level === level)?.summary ?? ""),
       h("p", { class: "muted small" }, `${unlocked}/${words.length} notions débloquées sur cette grille`),
-      h("a", { class: "btn primary gg-play", href: `#/${theme}/${level}` }, p ? "Rejouer" : "git checkout → Jouer"),
+      ...levelLines(theme, level),
+      ...[nextBadgeLine(theme) ?? []].flat(),
+      h("a", { class: "btn primary gg-play", href }, p ? "Rejouer" : multi && lv.next === k - 1 ? `Jouer la suivante · grille ${k}` : "git checkout → Jouer"),
     );
   };
-  const graph = gitGraph(progress, {
-    head: getHead(),
-    initDone: loadOnboarding().init === "done",
-    incidents: graphIncidents(hfState),
-    onIncident: (n, el) => {
-      if (!wide()) return hf.reopen(n); // téléphone : l'alerte revient, sans lancer le hotfix
-      const card = hf.side(n);
-      if (!card) return;
-      graph.querySelectorAll(".sel").forEach((a) => {
-        a.classList.remove("sel");
-        a.removeAttribute("aria-current");
-      });
-      el.classList.add("sel");
-      el.setAttribute("aria-current", "true");
-      detail.style.setProperty("--c", "#f85149");
-      detail.classList.add("hf-side");
-      detail.replaceChildren(...card);
-    },
-    draw: takeGraphDraw(),
-    progressSince: takeHomeChanges(progress),
-    onLevel: (theme, level, el, e) => {
-      if (!wide() || el.classList.contains("sel")) return; // second clic : on joue
-      e.preventDefault();
-      select(theme, level);
-    },
-  });
+  // #262 Niveaux dépliés sur le graph : par défaut, le niveau en cours
+  const first = nextLevel(progress);
+  const open = new Set<string>(first ? [`${first.theme}:${first.level}`] : []);
+  const showAll = new Set<string>();
+  let selected = { theme: first?.theme ?? THEMES[0].id, level: first?.level ?? 1, k: first?.grid ?? 1 };
+  let drawNow = takeGraphDraw();
+  let since = takeHomeChanges(progress);
+  const build = (): HTMLElement =>
+    gitGraph(progress, {
+      initDone: loadOnboarding().init === "done",
+      incidents: graphIncidents(hfState),
+      onIncident: (n, el) => {
+        if (!wide()) return hf.reopen(n); // téléphone : l'alerte revient, sans lancer le hotfix
+        const card = hf.side(n);
+        if (!card) return;
+        graph.querySelectorAll(".sel").forEach((a) => {
+          a.classList.remove("sel");
+          a.removeAttribute("aria-current");
+        });
+        el.classList.add("sel");
+        el.setAttribute("aria-current", "true");
+        detail.style.setProperty("--c", "#f85149");
+        detail.classList.add("hf-side");
+        detail.replaceChildren(...card);
+      },
+      draw: drawNow,
+      progressSince: since,
+      open,
+      showAll,
+      onToggle: (key, what) => {
+        const set = what === "open" ? open : showAll;
+        if (!set.delete(key)) set.add(key);
+        // le graph se redessine sans rejouer l'ouverture ni les animations de progression
+        drawNow = false;
+        since = { just: [], before: progress };
+        const y = window.scrollY;
+        const fresh = build();
+        graph.replaceWith(fresh);
+        graph = fresh;
+        window.scrollTo({ top: y });
+        const [t, l] = key.split(":");
+        graph.querySelector<HTMLElement>(`button.gg-lvl[data-theme="${t}"][data-level="${l}"]`)?.focus();
+        select(selected.theme, selected.level, selected.k);
+      },
+      onLevel: (theme, level, el, e, k) => {
+        if (!wide() || el.classList.contains("sel")) return; // second clic : on joue
+        e.preventDefault();
+        select(theme, level, k);
+      },
+    });
+  let graph = build();
   markShown(hfState);
   const themes = h("section", { class: "themes" }, h("h2", {}, "Branches"), h("div", { class: "gg-layout" }, graph, detail), hf.note);
-  const start = nextLevel(progress) ?? { theme: THEMES[0].id, level: 1 };
-  select(start.theme, start.level);
+  const start = nextLevel(progress) ?? { theme: THEMES[0].id, level: 1, grid: 1 };
+  select(start.theme, start.level, start.grid);
+  // #262 Un niveau ou une branche vient de se terminer : le petit arpège
+  const evs = (graph.dataset.events ?? "").split(" ");
+  if (evs.includes("merge") || evs.includes("branch")) sound.sfx("lvmerge", 1);
 
   // #148 Le niveau qui vient de changer s'anime : on l'amène à l'écran s'il est plus bas (après le retour en haut de route())
   const justRow = graph.querySelector<HTMLElement>(".gg-just");
@@ -206,13 +262,13 @@ function home() {
     });
 
   app.replaceChildren(
-    h("main", { class: "home" }, hero, themes),
-    h("footer", { class: "foot muted" }, `${GRIDS.length} grilles`),
+    homeBar(helpButton(), muteButton()), // #239 barre façon app : logo, git help, son, profil
+    h("main", { class: "home" }, hero, nextGradeBlock(), themes),
   );
   // #174 Juste après git init : la dernière bulle désigne le commit initial sur main
   if (takeInitHomeTip()) {
     const row = graph.querySelector<HTMLElement>(".gg-init");
-    if (row) showHomeTip(row, () => (location.hash = `#/${start.theme}/${start.level}`));
+    showHomeTip(row, () => (location.hash = `#/${start.theme}/${start.level}${start.grid > 1 ? `/${start.grid}` : ""}`));
   }
 }
 
@@ -225,26 +281,47 @@ function notionCount() {
 /** Page Notions (#169) : une branche et un niveau à la fois. */
 function notions() {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Notions · Merge Conflict`;
-  app.replaceChildren(notionsPage());
+  sound.leaveMusic();
+  app.replaceChildren(screenBar("Notions", [muteButton()]), notionsPage());
 }
 
 function play(grid: Grid) {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Merge Conflict`;
   setHead(grid.id);
-  game = new Game(grid, (r) => end(grid, r), undefined, { topExtra: [helpButton()], onEvent: gameTips(() => game) });
+  markGridStart(); // #272 version de départ, pour « release vA → vB » à la fin
+  game = new Game(grid, (r) => end(grid, r), undefined, { topExtra: [helpButton()], onEvent: gameTips(() => game), resume: true });
   game.mount(app);
+  // #221 Première ouverture de la branche : sa piste est découverte
+  const found = discoverTrack(grid.theme);
+  if (found) trackToast(found);
+}
+
+/** #221 « ♪ Nouvelle piste : feature/<branche> » en haut de l'écran, 3,5 s, sans bloquer le jeu. */
+function trackToast(track: string) {
+  document.querySelector(".track-toast")?.remove();
+  const t = h("p", { class: "track-toast", role: "status", "aria-live": "polite" }, "♪ Nouvelle piste : ", h("b", {}, `feature/${track}`));
+  document.body.append(t);
+  window.setTimeout(() => t.remove(), 3500);
 }
 
 /** Écran de fin (#145) : un run de CI dont les 3 jobs sont les 3 checks, puis le récapitulatif et les boutons. */
 function end(grid: Grid, r: Result) {
+  clearGridSave(grid.id); // #273 grille finie : plus rien à reprendre
   const { newBest } = saveResult(grid.id, r);
   sound.sfx("end", 0, r.stars);
-  const next = gridFor(grid.theme, grid.level + 1);
-  const run = ciRun(grid, r, { build: loadProgress()[grid.id]?.plays ?? 1, newBest });
+  releaseDefis(); // #214 les fiches ratées reviennent à cette fin de grille
+  // #262 Grille suivante du niveau, ou premier niveau suivant s'il est débloqué
+  const nextGrid = gridAt(grid.theme, grid.level, (grid.grid ?? 1) + 1);
+  const nextLvl = gridAt(grid.theme, grid.level + 1, 1);
+  const prog = loadProgress();
+  const lvInfo = levelInfo(gridsOf(grid.theme, grid.level).map((x) => x.id), (id) => Boolean(prog[id]));
+  const nextLvlOpen = nextLvl ? levelUnlocked(lvInfo, levelInfo(gridsOf(grid.theme, grid.level + 1).map((x) => x.id), (id) => Boolean(prog[id]))) : false;
+  const run = ciRun(grid, r, { build: loadProgress()[grid.id]?.plays ?? 1, newBest, release: takeVersionBump() });
   const after = h(
     "div",
     { class: "ci-after", hidden: true },
     run.summary,
+    defisCta(grid),
     h(
       "details",
       { class: "facts" },
@@ -260,7 +337,8 @@ function end(grid: Grid, r: Result) {
     h(
       "div",
       { class: "actions" },
-      next ? h("a", { class: "btn primary", href: `#/${next.theme}/${next.level}` }, `Niveau ${next.level} →`) : null,
+      nextGrid ? h("a", { class: "btn primary", href: `#/${nextGrid.theme}/${nextGrid.level}/${nextGrid.grid ?? 2}` }, `Grille ${nextGrid.grid ?? 2} →`) : null,
+      nextLvl && nextLvlOpen ? h("a", { class: nextGrid ? "btn" : "btn primary", href: `#/${nextLvl.theme}/${nextLvl.level}` }, `Niveau ${nextLvl.level} →`) : null,
       h("button", { class: "btn", onclick: () => { dialog.close(); route(); } }, "Rejouer"),
       h("a", { class: "btn", href: "#/notions", onclick: () => saveBranch(grid.theme) }, "Voir les notions débloquées"),
       h("a", { class: "btn", href: "#/" }, "Accueil"),
@@ -274,6 +352,30 @@ function end(grid: Grid, r: Result) {
   run.play(() => {
     after.hidden = false;
   });
+}
+
+/** #214 Fin de grille : « ◆ N fiches à tester › » ouvre les fiches de la grille, une après l'autre. */
+function defisCta(grid: Grid): HTMLElement | null {
+  const keys = [...grid.words.map((w) => w.answer), grid.mystery.answer]
+    .filter((m, i, a) => a.indexOf(m) === i && ficheExists(grid.theme, m) && isNotionUnlocked(grid.theme, m))
+    .map((m) => `${grid.theme}/${m}`);
+  const box = h("div", { class: "defi-cta-box" });
+  const paint = () => {
+    if (!box.isConnected && box.dataset.on) return window.removeEventListener("merge-conflict:fiche-closed", paint);
+    box.dataset.on = "1";
+    const sum = gridSummary(loadDefis(), keys);
+    const txt = ctaText(sum);
+    if (!txt) return box.replaceChildren();
+    const open = (key: string) => openFiche(grid.theme, key.split("/")[1], { defi: { from: "fin", keys, open } });
+    box.replaceChildren(
+      sum.todo.length
+        ? h("button", { class: "btn defi-cta", type: "button", onclick: () => open(sum.todo[0]) }, `${txt} ›`)
+        : h("p", { class: "defi-cta done" }, txt),
+    );
+  };
+  paint();
+  window.addEventListener("merge-conflict:fiche-closed", paint);
+  return box;
 }
 
 /** Site de test : bandeau en haut de page et étiquette toujours visible. */

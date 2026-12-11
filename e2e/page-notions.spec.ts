@@ -14,7 +14,7 @@ const motsOf = (theme: string, level: number) =>
     .filter((f) => f.endsWith(".md"))
     .map((f) => readFileSync(join(process.cwd(), "content", "fiches", theme, f), "utf8"))
     .filter((s) => new RegExp(`^niveau: ${level}$`, "m").test(s))
-    .map((s) => s.match(/^mot: (.*)$/m)![1].trim());
+    .map((s) => s.match(/^mot: (.*)$/m)![1].trim().replace(/^"(.*)"$/, "$1")); // #260 « "NULL" » : YAML lit NULL non guillemeté comme vide
 
 const seedNotions = (page: Page, unlocked: Record<string, string[]>, extra: Record<string, string> = {}) =>
   page.addInitScript(
@@ -42,12 +42,13 @@ test("page vide : compteur à zéro, niveau 1 de POO verrouillé sans titre, lie
 });
 
 test("lien depuis l'accueil avec compteur", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1")); // #221 l'intro attend un geste
   await page.goto("./#/");
-  const link = page.getByRole("link", { name: /Notions/ });
+  const link = page.getByRole("link", { name: /^📚 Notions/ });
   await expect(link).toContainText(`0 / ${TOTAL}`);
   await link.click();
   await expect(page).toHaveURL(/#\/notions$/);
-  await page.getByRole("link", { name: "← Accueil" }).click();
+  await page.getByRole("link", { name: "Retour à l'accueil" }).click();
   await expect(page.locator(".gitgraph")).toBeVisible();
 });
 
@@ -87,7 +88,7 @@ test("après une partie : notions débloquées et non lues, fiche ouverte depuis
 
   // l'accueil reflète le même compteur
   await page.goto("./#/");
-  await expect(page.getByRole("link", { name: /Notions/ })).toContainText(`${unlocked} / ${TOTAL}`);
+  await expect(page.getByRole("link", { name: /^📚 Notions/ })).toContainText(`${unlocked} / ${TOTAL}`);
 });
 
 test("#169 choix de la branche : liste avec compteurs, branche retenue", async ({ page }) => {
@@ -118,7 +119,7 @@ test("#169 choix de la branche : liste avec compteurs, branche retenue", async (
   await expect(page.locator(".nb-branch")).toBeFocused();
 });
 
-test("#169 onglets : un niveau à la fois (12 notions au plus), clavier, niveau complet", async ({ page }) => {
+test("#169 onglets : un niveau à la fois, clavier, niveau complet", async ({ page }) => {
   const l1 = motsOf("poo", 1), l2 = motsOf("poo", 2);
   await seedNotions(page, { poo: [...l1, l2[0]] }, { "merge-conflict:notions-full:v1": "[]" });
   await page.goto("./#/notions");
@@ -126,7 +127,8 @@ test("#169 onglets : un niveau à la fois (12 notions au plus), clavier, niveau 
   await expect(tabs).toHaveCount(3);
   // le dernier niveau commencé est affiché
   await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-  expect(await page.locator(".nb-list > li").count()).toBeLessThanOrEqual(12);
+  // #178 un niveau à la fois : seules les notions du niveau affiché (la POO en a plus de 19 depuis ses grilles 2 à 5)
+  await expect(page.locator(".nb-list > li")).toHaveCount(l2.length);
   await expect(tabs.nth(0)).toHaveClass(/full/);
   await expect(tabs.nth(0)).toContainText(`✓ ${l1.length}/${l1.length}`);
   await tabs.nth(1).focus();
@@ -136,9 +138,10 @@ test("#169 onglets : un niveau à la fois (12 notions au plus), clavier, niveau 
   // niveau complété depuis la dernière visite : son onglet brille une fois
   await expect(tabs.nth(0)).toHaveClass(/shine/);
   await expect(page.locator("button.notion")).toHaveCount(l1.length);
-  for (const i of [1, 2]) {
+  const l3 = motsOf("poo", 3);
+  for (const [i, n] of [[1, l2.length], [2, l3.length]]) {
     await tabs.nth(i).click();
-    expect(await page.locator(".nb-list > li").count()).toBeLessThanOrEqual(12);
+    await expect(page.locator(".nb-list > li")).toHaveCount(n);
   }
   await page.reload();
   await page.getByRole("tab", { name: /Niveau 1/ }).click();

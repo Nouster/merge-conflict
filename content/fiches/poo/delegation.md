@@ -6,6 +6,15 @@ voir_aussi: [COMPOSITION, HERITAGE, COHESION, MIXIN]
 docs:
   - titre: Wikipédia – Delegation pattern
     url: https://en.wikipedia.org/wiki/Delegation_pattern
+defis:
+  - affirmation: "La délégation est une alternative souple à l'héritage."
+    reponse: vrai
+    explication: "On confie le travail à un composant au lieu d'hériter de lui."
+    phrase: "Alternative souple à l'héritage, combinée à la composition."
+  - affirmation: "Java a un mot-clé dédié à la délégation, comme Kotlin."
+    reponse: faux
+    explication: "Kotlin a `by` ; en Java, on l'écrit à la main."
+    phrase: "Kotlin a un mot-clé dédié (`by`) ; en Java, on l'écrit à la main."
 ---
 
 ## Définition

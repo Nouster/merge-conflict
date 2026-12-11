@@ -1,0 +1,110 @@
+{
+  "theme": "tests",
+  "level": 2,
+  "title": "Préparer les données",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "LIMITE",
+    "clue": "Valeur ___ : 0, -1 ou la taille maximale, là où les bugs se cachent le plus.",
+    "fact": "L'analyse des valeurs limites teste juste avant, sur et juste après chaque frontière."
+  },
+  "words": [
+    {
+      "answer": "CSVSOURCE",
+      "clue": "`@___({\"1, 1\", \"2, 4\"})` : chaque ligne donne les arguments d'un essai.",
+      "alt": ["Source de données JUnit écrite en lignes séparées par des virgules."],
+      "fact": "On peut aussi lire un vrai fichier avec `@CsvFileSource(resources = \"/cas.csv\")`."
+    },
+    {
+      "answer": "EQUIVALENCE",
+      "clue": "Classe d'___ : des entrées traitées pareil, dont un seul exemple suffit.",
+      "alt": ["Regrouper les valeurs qui donnent le même comportement, pour tester une de chaque groupe."],
+      "fact": "Pour un âge, trois groupes : négatif (invalide), mineur, majeur."
+    },
+    {
+      "answer": "ALEATOIRE",
+      "clue": "Se dit de données tirées au hasard, utiles mais à rendre reproductibles.",
+      "alt": ["Données générées au hasard pour varier les cas testés."],
+      "fact": "Si un tel test échoue, il faut pouvoir rejouer exactement le même tirage."
+    },
+    {
+      "answer": "GRAINE",
+      "clue": "`new Random(42)` : avec une ___ fixe, le hasard donne toujours la même suite.",
+      "alt": ["Nombre de départ d'un générateur pseudo-aléatoire."],
+      "fact": "L'afficher quand un test échoue permet de rejouer exactement le même cas."
+    },
+    {
+      "answer": "ANONYMISER",
+      "clue": "Retirer noms et e-mails réels d'une copie de la base avant de s'en servir en test.",
+      "alt": ["Ce qu'on fait aux données de production avant de les utiliser hors production."],
+      "fact": "Le RGPD interdit d'utiliser librement des données personnelles réelles dans les tests."
+    },
+    {
+      "answer": "VIDE",
+      "clue": "Liste ___, chaîne ___ : les premières entrées à tester, souvent oubliées.",
+      "alt": ["Se dit d'une collection sans élément, cas limite classique."],
+      "fact": "Une moyenne sur une liste sans élément divise par zéro : un bug très courant."
+    },
+    {
+      "answer": "TEMPDIR",
+      "clue": "`@___ Path dossier` : JUnit fournit un dossier jetable, effacé après le test.",
+      "alt": ["Annotation JUnit 5 qui donne un dossier temporaire neuf à chaque test."],
+      "fact": "Plus besoin de nettoyer à la main : JUnit supprime tout à la fin."
+    },
+    {
+      "answer": "HORLOGE",
+      "clue": "`Clock.fixed(…)` : une ___ figée pour tester un code qui dépend de la date.",
+      "alt": ["On l'injecte au lieu d'appeler `LocalDate.now()`, pour maîtriser le temps."],
+      "fact": "Un test qui dépend du jour réel peut échouer seulement le 29 février."
+    },
+    {
+      "answer": "MERE",
+      "clue": "Objet ___ (Object Mother) : une classe qui fabrique des données de test prêtes à l'emploi.",
+      "alt": ["Patron de test : `ClientsDeTest.majeur()` donne un client valide en un appel."],
+      "fact": "L'idée vient de ThoughtWorks ; on la combine souvent avec un monteur de données."
+    },
+    {
+      "answer": "BORD",
+      "clue": "Cas de ___ : la valeur pile sur la frontière, comme 18 ans pour la majorité.",
+      "alt": ["Se dit d'un cas juste à la frontière entre deux comportements."],
+      "fact": "Les erreurs « < au lieu de <= » se trouvent exactement là."
+    },
+    {
+      "answer": "DOUBLURE",
+      "clue": "Une fausse dépendance qui fournit au test les données dont il a besoin.",
+      "alt": ["Objet de remplacement, mis à la place d'une vraie base ou d'un vrai service."],
+      "fact": "Mock, stub, fake, spy et dummy en sont cinq sortes."
+    },
+    {
+      "answer": "STUB",
+      "clue": "Il renvoie des données toutes prêtes : `trouver(1)` donne toujours le même client.",
+      "alt": ["Fausse dépendance qui fournit des réponses fixes, sans rien vérifier."],
+      "fact": "C'est la doublure la plus simple pour donner des données d'entrée au code testé."
+    },
+    {
+      "answer": "DUMMY",
+      "clue": "Argument obligatoire mais inutile pour ce test : on passe un objet de remplissage.",
+      "alt": ["Fausse dépendance jamais utilisée, passée seulement parce que la signature l'exige."],
+      "fact": "Souvent un simple `null` ou un objet vide fait l'affaire."
+    },
+    {
+      "answer": "FAKE",
+      "clue": "Un dépôt en mémoire, rempli de données de test : une vraie implémentation simplifiée.",
+      "alt": ["Fausse dépendance qui marche vraiment, mais en plus simple, comme une `HashMap`."],
+      "fact": "Plus réaliste qu'un stub, il permet d'enregistrer puis de relire des données."
+    },
+    {
+      "answer": "ENTREE",
+      "clue": "Valeur donnée au code testé ; on la choisit dans chaque classe de valeurs.",
+      "alt": ["Donnée de départ d'un cas de test."],
+      "fact": "Chaque valeur de ce genre doit avoir une raison d'être dans le test."
+    },
+    {
+      "answer": "FIXTURE",
+      "clue": "Données de départ chargées avant chaque test, toujours dans le même état.",
+      "alt": ["Jeu de données fixe préparé pour que le test parte d'un état connu."],
+      "fact": "Le mot vient de l'électronique : un support qui tient la pièce pendant qu'on la teste."
+    }
+  ]
+}

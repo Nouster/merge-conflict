@@ -6,6 +6,15 @@ voir_aussi: [TRANSACTION, VERROU, INTEGRITE]
 docs:
   - titre: Wikipédia – Propriétés ACID
     url: https://fr.wikipedia.org/wiki/Propri%C3%A9t%C3%A9s_ACID
+defis:
+  - affirmation: "Toutes les bases sont ACID par défaut, quelle que soit leur configuration."
+    reponse: faux
+    explication: "Ça dépend de la base et de sa configuration."
+    phrase: "Croire que toutes les bases sont ACID par défaut, dans toutes les configurations."
+  - affirmation: "Le niveau d'isolation d'une transaction se règle."
+    reponse: vrai
+    explication: "C'est le I d'ACID."
+    phrase: "L'isolation se règle (niveaux d'isolation)."
 ---
 
 ## Définition

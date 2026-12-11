@@ -8,6 +8,15 @@ docs:
     url: https://docs.oracle.com/javase/tutorial/jdbc/basics/retrieving.html
   - titre: Documentation PostgreSQL – Cursors
     url: https://www.postgresql.org/docs/current/plpgsql-cursors.html
+defis:
+  - affirmation: "Charger un million de lignes dans une `List` peut provoquer `OutOfMemoryError`."
+    reponse: vrai
+    explication: "Un curseur les parcourt une par une."
+    phrase: "Charger un million de lignes dans une `List` : `OutOfMemoryError`."
+  - affirmation: "Une requête par ligne dans la boucle est une bonne pratique."
+    reponse: faux
+    explication: "C'est le problème N+1."
+    phrase: "Faire une requête par ligne dans la boucle (problème N+1)."
 ---
 
 ## Définition

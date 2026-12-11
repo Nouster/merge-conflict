@@ -15,8 +15,8 @@ La colonne « Vérifié par » dit si `npm run validate` (`scripts/validate.mjs`
 | Remplissage (cases avec une lettre) | ≥ 45 % | ≥ 45 % | ≥ 45 % | vérifié pour une grille `"dense": true` (#182) |
 
 - Le remplissage visé était 55 % ; il est fixé à **45 %** (#182) : avec les mots imposés par le contenu et sans mots collés en parallèle, 55 % n'est pas atteignable en 13 colonnes.
-- **Chaque mot est une notion nouvelle, avec sa fiche.** Pas de mot de liaison sans fiche. *Vérifié : fiche obligatoire pour chaque réponse (`FICHES_STRICT=1` en CI).*
-- **Réponses de 3 à 10 lettres**, majuscules sans accent ni espace (`CHERRYPICK`). *Majuscules sans accent : vérifié. Longueur : relecture.*
+- **Chaque grille mêle environ 60 % de notions nouvelles et 40 % de notions déjà vues** (révision espacée). Une notion nouvelle a sa fiche ; une notion révisée réutilise sa fiche mais **change de définition** (angle : code, contraste, symptôme ou usage) et reste compréhensible comme première rencontre, car les grilles d'un niveau ouvert se jouent dans n'importe quel ordre. Un mot paraît **au plus 3 fois dans une branche** et une seule fois par grille. Pas de mot de liaison sans fiche. *Vérifié : fiche obligatoire pour chaque réponse (`FICHES_STRICT=1` en CI) et limite de répétition par branche (`npm run test:unit`).*
+- **Réponses de 3 à 10 lettres**, avec **au plus un mot plus long par grille**, jamais plus de 13 lettres (la limite de 13 colonnes). Le merge final suit la même limite de 13 lettres. Majuscules sans accent ni espace (`CHERRYPICK`). *Vérifié : majuscules sans accent, un seul mot de plus de 10 lettres par grille, 13 lettres au plus (mots et merge final).*
 - Pas de mot en double dans une grille. *Vérifié.*
 - **3 ou 4 grappes de notions liées** : les mots qui se croisent appartiennent à la même famille (par exemple PUSH, PULL, FETCH, REMOTE). Le joueur retient quelques familles, pas 18 mots isolés.
 - **Le premier mot d'une grille est facile** : il lance le joueur et lui donne des lettres.
@@ -86,7 +86,7 @@ Règles de relecture :
 ## 6. Fabriquer une grille
 
 1. **Choisir les notions** : 14, 16 ou 18 selon le niveau, ordonnées par prérequis et groupées en 3 ou 4 grappes.
-2. **Écrire** `content/<thème>/niveau-N.json` : définitions, variantes Hotfix, « Le savais-tu ? », merge final.
+2. **Écrire** `content/<thème>/niveau-N.json` (grille 1) ou `content/<thème>/niveau-N/grille-K.json` (grilles 2 et suivantes, #260) : définitions, variantes Hotfix, « Le savais-tu ? », merge final. Un mot peut revenir dans plusieurs grilles de la branche (3 fois au plus), avec une autre définition.
 3. **Écrire les fiches** dans `content/fiches/<thème>/`.
 4. **Relecture pédagogique** avec ce guide (sections 1 à 5).
 5. **`npm run grids`** : le script place les mots ; changer le `seed` si la grille déplaît ou si les mots ne s'emboîtent pas.

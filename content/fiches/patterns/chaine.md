@@ -6,6 +6,15 @@ voir_aussi: [COMMANDE, MEDIATEUR, DECORATEUR]
 docs:
   - titre: Refactoring.Guru – Chaîne de responsabilité
     url: https://refactoring.guru/fr/design-patterns/chain-of-responsibility
+defis:
+  - affirmation: "Dans une chaîne de responsabilité, l'émetteur choisit le maillon qui traitera la demande."
+    reponse: faux
+    explication: "Il ne connaît pas le destinataire final."
+    phrase: "L'émetteur ne connaît pas le destinataire final."
+  - affirmation: "Une chaîne circulaire provoque une boucle infinie."
+    reponse: vrai
+    explication: "La demande tourne sans fin."
+    phrase: "Construire une chaîne circulaire : boucle infinie."
 ---
 
 ## Définition

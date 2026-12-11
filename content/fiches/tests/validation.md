@@ -6,6 +6,15 @@ voir_aussi: [ASSERTION, UNITAIRE, ATTENDU]
 docs:
   - titre: Wikipédia – Vérification et validation
     url: https://fr.wikipedia.org/wiki/V%C3%A9rification_et_validation
+defis:
+  - affirmation: "Du code bien vérifié est forcément utile."
+    reponse: faux
+    explication: "Il peut répondre parfaitement à la mauvaise question."
+    phrase: "Croire que du code bien vérifié est forcément utile : il peut répondre parfaitement à la mauvaise question."
+  - affirmation: "La validation demande si l'on fait le bon produit."
+    reponse: vrai
+    explication: "La vérification, s'il est bien fait."
+    phrase: "Validation : le bon produit."
 ---
 
 ## Définition

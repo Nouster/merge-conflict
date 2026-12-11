@@ -6,6 +6,15 @@ voir_aussi: [ASSERTION, ECHEC, VERT]
 docs:
   - titre: JUnit 5 User Guide – Assertions
     url: https://docs.junit.org/5.13.0/user-guide/#writing-tests-assertions
+defis:
+  - affirmation: "Calculer l'attendu avec le code testé empêche le test de détecter quoi que ce soit."
+    reponse: vrai
+    explication: "L'attendu se fixe à la main."
+    phrase: "Calculer l'attendu avec le même code que celui qu'on teste : le test ne peut plus rien détecter."
+  - affirmation: "`assertNotNull` est un bon attendu quand on connaît la valeur exacte."
+    reponse: faux
+    explication: "Un attendu précis rend le test utile."
+    phrase: "Choisir un attendu trop vague (`assertNotNull`) quand on connaît la valeur exacte."
 ---
 
 ## Définition

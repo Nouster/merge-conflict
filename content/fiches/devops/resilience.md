@@ -6,6 +6,15 @@ voir_aussi: [ORCHESTRATION, SCALABILITE, ROLLBACK, MONITORING]
 docs:
   - titre: Google SRE Book – Addressing Cascading Failures
     url: https://sre.google/sre-book/addressing-cascading-failures/
+defis:
+  - affirmation: "Un appel sans délai d'attente peut tout bloquer si le service est lent."
+    reponse: vrai
+    explication: "D'où les timeouts."
+    phrase: "Appeler un service sans délai d'attente : un service lent bloque tout."
+  - affirmation: "Réessayer sans limite aide un service en panne à se rétablir."
+    reponse: faux
+    explication: "On aggrave sa panne."
+    phrase: "Réessayer sans limite : on aggrave la panne du service distant."
 ---
 
 ## Définition

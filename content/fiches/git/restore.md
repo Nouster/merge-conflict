@@ -6,6 +6,15 @@ voir_aussi: [CHECKOUT, RESET, STASH]
 docs:
   - titre: Documentation Git – git restore
     url: https://git-scm.com/docs/git-restore
+defis:
+  - affirmation: "`git restore --staged` efface les modifications du fichier."
+    reponse: faux
+    explication: "Il sort le fichier de l'index sans rien perdre."
+    phrase: "`--staged` : sortir de l'index sans rien perdre."
+  - affirmation: "`restore` agit sur des fichiers, pas sur l'historique."
+    reponse: vrai
+    explication: "C'est `reset` qui déplace la branche."
+    phrase: "Agit sur des fichiers, pas sur l'historique."
 ---
 
 ## Définition

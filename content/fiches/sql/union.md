@@ -6,6 +6,15 @@ voir_aussi: [JOINTURE, SELECT, TRI]
 docs:
   - titre: Documentation PostgreSQL – Combining Queries (UNION, INTERSECT, EXCEPT)
     url: https://www.postgresql.org/docs/current/queries-union.html
+defis:
+  - affirmation: "`UNION ALL` retire les doublons."
+    reponse: faux
+    explication: "C'est `UNION` ; `UNION ALL` garde tout et va plus vite."
+    phrase: "`UNION` dédoublonne, `UNION ALL` non."
+  - affirmation: "`UNION` empile des lignes, `JOIN` assemble des colonnes."
+    reponse: vrai
+    explication: "Ne pas les confondre."
+    phrase: "Confondre `UNION` (lignes) et `JOIN` (colonnes)."
 ---
 
 ## Définition

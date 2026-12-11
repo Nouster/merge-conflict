@@ -4,7 +4,7 @@ import { guessMystery, loadGrid, open, ordered, selectWord, solveWord, typeWord 
 // #16 Ambiance lo-fi qui suit le combo · #17 Effets sonores « dev »
 // Le jeu tient un journal des sons demandés (window.__mcSound) : on vérifie ce qui est joué, et quand.
 
-type SoundLog = { events: string[]; music: { playing: boolean; level: number; crashes: number } };
+type SoundLog = { events: string[]; music: { playing: boolean; level: number; crashes: number; track: string | null; bpm: number } };
 const log = (page: Page) => page.evaluate(() => (window as unknown as { __mcSound: SoundLog }).__mcSound);
 const events = async (page: Page) => (await log(page)).events;
 const g1 = loadGrid("poo", 1);
@@ -62,17 +62,18 @@ test.describe("#203 Son activé par défaut", () => {
     await page.goto("./#/profil");
     await expect(page.getByRole("switch", { name: "Ambiance" })).toHaveAttribute("aria-checked", "true");
     await expect(page.getByRole("switch", { name: "Effets sonores" })).toHaveAttribute("aria-checked", "true");
-    await expect(page.locator(".pf-top .mutebtn")).toHaveAttribute("aria-pressed", "true");
-    await page.locator(".pf-top .mutebtn").click();
-    await expect(page.locator(".pf-top .mutebtn")).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator(".appnav .mutebtn")).toHaveAttribute("aria-pressed", "true");
+    await page.locator(".appnav .mutebtn").click();
+    await expect(page.locator(".appnav .mutebtn")).toHaveAttribute("aria-pressed", "false");
     expect((await log(page)).muted).toBe(false);
   });
 
   test("le bouton est aussi sur l'accueil", async ({ page }) => {
     await page.goto("./#/");
-    await expect(page.locator(".hero .mutebtn")).toBeVisible();
-    await page.locator(".hero .mutebtn").click();
-    await expect(page.locator(".hero .mutebtn")).toHaveAttribute("aria-pressed", "true");
+    await page.locator(".iskip").click(); // #221 l'intro attend un geste
+    await expect(page.locator(".appnav .mutebtn")).toBeVisible();
+    await page.locator(".appnav .mutebtn").click();
+    await expect(page.locator(".appnav .mutebtn")).toHaveAttribute("aria-pressed", "true");
   });
 
   test("indice « son activé » : 5 s au premier geste, une seule fois", async ({ page }) => {
@@ -88,12 +89,14 @@ test.describe("#203 Son activé par défaut", () => {
     await expect(hint).toHaveCount(0);
   });
 
-  test("la musique s'arrête en quittant la grille", async ({ page }) => {
+  test("#221 en quittant la grille, la piste de l'accueil prend le relais ; les Notions sont au calme", async ({ page }) => {
     await open(page, g1);
     await page.locator(".clue-list li").first().click();
-    await expect.poll(async () => (await log(page)).music.playing).toBe(true);
+    await expect.poll(async () => (await log(page)).music.track).toBe("poo");
     await page.goto("./#/");
     await expect(page.locator("a.level").first()).toBeVisible();
+    expect((await log(page)).music.track).toBe("home");
+    await page.goto("./#/notions");
     expect((await log(page)).music.playing).toBe(false);
   });
 });

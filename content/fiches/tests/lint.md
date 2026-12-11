@@ -8,6 +8,15 @@ docs:
     url: https://checkstyle.org/
   - titre: Wikipédia – Lint (software)
     url: https://en.wikipedia.org/wiki/Lint_(software)
+defis:
+  - affirmation: "Activer toutes les règles d'un coup sur un vieux projet est la bonne approche."
+    reponse: faux
+    explication: "Des milliers d'alertes que personne ne lit."
+    phrase: "Activer toutes les règles d'un coup sur un vieux projet : des milliers d'alertes que personne ne lit."
+  - affirmation: "Un linter analyse le code sans l'exécuter."
+    reponse: vrai
+    explication: "Au fil de l'écriture."
+    phrase: "Analyse sans exécution, au fil de l'écriture."
 ---
 
 ## Définition

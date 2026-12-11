@@ -6,6 +6,15 @@ voir_aussi: [INJECTION, CURSEUR, TRANSACTION]
 docs:
   - titre: The Java Tutorials (JDBC) – JDBC Basics
     url: https://docs.oracle.com/javase/tutorial/jdbc/basics/index.html
+defis:
+  - affirmation: "Ouvrir une connexion par requête est conseillé dans une application web."
+    reponse: faux
+    explication: "On utilise un pool comme HikariCP."
+    phrase: "Ouvrir une connexion par requête sans pool (HikariCP) dans une application web."
+  - affirmation: "try-with-resources ferme connexions et `ResultSet` automatiquement."
+    reponse: vrai
+    explication: "Sinon, la base finit par refuser les connexions."
+    phrase: "Toujours try-with-resources."
 ---
 
 ## Définition

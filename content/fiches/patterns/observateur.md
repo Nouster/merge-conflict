@@ -6,6 +6,15 @@ voir_aussi: [STRATEGIE, MEDIATEUR, COMMANDE]
 docs:
   - titre: Refactoring.Guru – Observateur
     url: https://refactoring.guru/fr/design-patterns/observer
+defis:
+  - affirmation: "Un abonné qui oublie de se désabonner est libéré par le garbage collector."
+    reponse: faux
+    explication: "Il reste en mémoire tant que le sujet existe."
+    phrase: "Oublier de se désabonner : l'abonné reste en mémoire tant que le sujet existe."
+  - affirmation: "Le sujet ne connaît pas les classes de ses abonnés."
+    reponse: vrai
+    explication: "Il passe par une interface."
+    phrase: "Le sujet ne connaît pas les classes des abonnés."
 ---
 
 ## Définition

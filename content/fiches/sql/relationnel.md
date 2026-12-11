@@ -6,6 +6,15 @@ voir_aussi: [TABLE, ETRANGERE, JOINTURE, NORMALISATION]
 docs:
   - titre: Wikipédia – Modèle relationnel
     url: https://fr.wikipedia.org/wiki/Mod%C3%A8le_relationnel
+defis:
+  - affirmation: "Recopier la même information dans plusieurs tables la fait finir par diverger."
+    reponse: vrai
+    explication: "Chaque information à un seul endroit."
+    phrase: "Recopier les mêmes informations dans plusieurs tables : elles finissent par diverger."
+  - affirmation: "On relie les tables par des noms plutôt que par des clés."
+    reponse: faux
+    explication: "On les relie par des clés."
+    phrase: "Relier les tables par des noms plutôt que par des clés."
 ---
 
 ## Définition

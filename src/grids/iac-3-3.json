@@ -1,0 +1,271 @@
+{
+  "id": "iac-3-3",
+  "theme": "iac",
+  "level": 3,
+  "grid": 3,
+  "title": "Images et environnements",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "REMPLACER",
+    "clue": "Infrastructure immuable : on ne répare pas un serveur, on le ___ par un neuf.",
+    "fact": "Une nouvelle version, c'est une nouvelle image et de nouvelles machines, jamais une retouche.",
+    "cells": [
+      [
+        3,
+        7
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        16,
+        10
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        1,
+        3
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "OVERLAY",
+      "clue": "Kustomize : une base commune et une ___ par environnement qui change quelques valeurs.",
+      "alt": [
+        "Couche qui modifie une configuration de base sans la copier."
+      ],
+      "fact": "On ne réécrit que ce qui diffère : réplicas, ressources, noms."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "STACK",
+      "clue": "Ensemble de ressources déployées et détruites ensemble, avec son propre état.",
+      "alt": [
+        "`dev`, `prod` : Pulumi appelle ainsi chaque instance d'un projet."
+      ],
+      "fact": "Découper en petites unités réduit le rayon d'action d'une erreur."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 9,
+      "answer": "AMI",
+      "clue": "`___-0abc123` : l'identifiant d'une image de machine chez AWS.",
+      "alt": [
+        "Amazon Machine Image, en sigle."
+      ],
+      "fact": "Chaque région AWS a ses propres identifiants d'images."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 6,
+      "answer": "BLOC",
+      "clue": "`source \"amazon-ebs\" \"ubuntu\" { … }` : les images aussi s'écrivent en HCL, par ___.",
+      "alt": [
+        "Unité de base du langage HCL, entre accolades."
+      ],
+      "fact": "Packer, Terraform et Nomad partagent cette syntaxe."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "STAGING",
+      "clue": "Environnement de préproduction, copie fidèle de la production.",
+      "alt": [
+        "`envs/___/main.tf` : la copie où l'on essaie avant la prod."
+      ],
+      "fact": "Plus il ressemble à la production, plus ses tests valent quelque chose."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
+      "answer": "PHOENIX",
+      "clue": "Serveur ___ : détruit et reconstruit régulièrement depuis le code.",
+      "alt": [
+        "L'oiseau qui renaît de ses cendres : un serveur recréé à neuf."
+      ],
+      "fact": "La reconstruction régulière empêche toute dérive de s'installer."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 13,
+      "col": 2,
+      "answer": "CLOUDINIT",
+      "clue": "`#cloud-config` en première ligne : cet outil s'exécute au premier démarrage.",
+      "alt": [
+        "Outil standard qui configure une machine cloud à sa naissance."
+      ],
+      "fact": "Il lit ses consignes dans les données utilisateur de l'instance."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 15,
+      "col": 7,
+      "answer": "SCRIPT",
+      "clue": "`provisioner \"shell\" { ___ = \"setup.sh\" }` : lancé pendant la construction de l'image.",
+      "alt": [
+        "Suite de commandes exécutée pendant la construction."
+      ],
+      "fact": "On le garde idempotent pour pouvoir reconstruire l'image sans surprise."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "WORKSPACE",
+      "clue": "`terraform.___` vaut `prod` : on l'utilise pour nommer les ressources.",
+      "alt": [
+        "Un état par environnement, avec le même code et le même stockage."
+      ],
+      "fact": "HashiCorp déconseille d'y séparer des environnements aux droits différents."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "TERRAGRUNT",
+      "clue": "`___.hcl` dans chaque répertoire d'environnement : cet outil évite la répétition.",
+      "alt": [
+        "Surcouche de Terraform qui factorise l'état distant et les variables."
+      ],
+      "fact": "`run-all apply` déploie tous les modules dans l'ordre des dépendances."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "BAKE",
+      "clue": "Tout installer dans l'image avant le déploiement, plutôt qu'au démarrage.",
+      "alt": [
+        "« Cuire » l'image : le serveur démarre déjà prêt."
+      ],
+      "fact": "Le démarrage est plus rapide et identique à chaque fois."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 11,
+      "answer": "DOSSIER",
+      "clue": "`envs/dev/` et `envs/prod/` : un ___ par environnement, chacun avec son état.",
+      "alt": [
+        "Séparer les environnements par répertoire du dépôt."
+      ],
+      "fact": "Un dossier par environnement rend visible ce qui diffère entre eux."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "ROLLING",
+      "clue": "Mise à jour ___ : remplacer les machines une par une, sans coupure.",
+      "alt": [
+        "Les serveurs passent à la nouvelle image par vagues."
+      ],
+      "fact": "Un contrôle de santé arrête la vague si les nouvelles machines échouent."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "BACKEND",
+      "clue": "`___ \"s3\" { key = \"prod/terraform.tfstate\" }` : où ranger l'état.",
+      "alt": [
+        "Lieu de stockage partagé de l'état, avec verrou."
+      ],
+      "fact": "Un état par environnement évite qu'un apply de test touche la production."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 6,
+      "col": 5,
+      "answer": "DERIVE",
+      "clue": "`ssh` en prod pour « juste un petit réglage » : la cause classique de cet écart.",
+      "alt": [
+        "Écart entre le code et la réalité, apparu avec le temps."
+      ],
+      "fact": "Des serveurs remplacés souvent n'ont pas le temps d'en accumuler."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 9,
+      "col": 12,
+      "answer": "USERDATA",
+      "clue": "`user_data = file(\"init.sh\")` : ce qu'on passe à la machine au démarrage.",
+      "alt": [
+        "Données utilisateur fournies à une instance, lues par cloud-init."
+      ],
+      "fact": "Elles ne sont pas secrètes : on n'y met pas de mot de passe."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 11,
+      "col": 2,
+      "answer": "PACKER",
+      "clue": "`___ build ubuntu.pkr.hcl` : fabriquer une image de machine prête à démarrer.",
+      "alt": [
+        "Outil de HashiCorp qui construit des images de machines virtuelles."
+      ],
+      "fact": "Il peut lancer Ansible pendant la construction de l'image."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 11,
+      "col": 10,
+      "answer": "BETAIL",
+      "clue": "Des serveurs identiques et remplaçables, sans nom propre.",
+      "alt": [
+        "Le troupeau plutôt que l'animal de compagnie."
+      ],
+      "fact": "On numérote les machines au lieu de leur donner des noms de planètes."
+    }
+  ]
+}

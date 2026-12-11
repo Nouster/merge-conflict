@@ -335,6 +335,9 @@ export function altErrors(w) {
 }
 
 /** Vérifie une grille générée. Renvoie la liste des problèmes (vide si tout va bien). */
+/** #232 Longueur des réponses (content/GUIDE.md) : 10 lettres, un seul mot plus long par grille, 13 au plus. */
+export const LONG_WORD = 10, MAX_WORD = 13;
+
 export function validateGrid(grid) {
   const errors = [];
   const { width, height, words, mystery } = grid;
@@ -350,6 +353,10 @@ export function validateGrid(grid) {
   }
   const answers = words.map((w) => w.answer);
   if (new Set(answers).size !== answers.length) errors.push("mot en double");
+  // #232 Longueur : 3 à 10 lettres, au plus un mot plus long par grille, jamais plus de 13 (merge final compris)
+  const long = answers.filter((a) => a.length > LONG_WORD);
+  if (long.length > 1) errors.push(`un seul mot de plus de ${LONG_WORD} lettres par grille (ici : ${long.join(", ")})`);
+  for (const a of [...answers, mystery?.answer ?? ""]) if (a.length > MAX_WORD) errors.push(`${a} : ${MAX_WORD} lettres au plus`);
 
   const { map, errors: mapErrors } = letterMap(width, height, words);
   errors.push(...mapErrors);

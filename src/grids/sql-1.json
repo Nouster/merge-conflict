@@ -3,8 +3,9 @@
   "theme": "sql",
   "level": 1,
   "title": "Premières requêtes",
-  "width": 11,
-  "height": 10,
+  "dense": true,
+  "width": 10,
+  "height": 14,
   "mystery": {
     "answer": "RELATIONNEL",
     "clue": "Modèle de base de données où les informations sont rangées dans des tables liées entre elles.",
@@ -12,15 +13,23 @@
     "cells": [
       [
         3,
-        10
+        9
       ],
       [
-        6,
-        2
+        13,
+        0
       ],
       [
-        2,
+        5,
+        1
+      ],
+      [
+        9,
         6
+      ],
+      [
+        13,
+        8
       ],
       [
         1,
@@ -28,31 +37,23 @@
       ],
       [
         8,
-        9
-      ],
-      [
-        4,
-        4
-      ],
-      [
-        5,
-        1
-      ],
-      [
-        2,
-        9
-      ],
-      [
-        5,
-        5
-      ],
-      [
-        8,
-        5
+        0
       ],
       [
         7,
         3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        2,
+        7
       ]
     ]
   },
@@ -61,55 +62,31 @@
       "number": 3,
       "dir": "across",
       "row": 1,
-      "col": 1,
-      "answer": "UPDATE",
-      "clue": "Mot-clé qui modifie des lignes existantes.",
+      "col": 4,
+      "answer": "INSERT",
+      "clue": "Mot-clé qui ajoute une ligne.",
       "alt": [
-        "`___ produit SET prix = 10 WHERE id = 3;`"
+        "`___ INTO client VALUES (…);`"
       ],
-      "fact": "Oublier le WHERE avec cette instruction modifie toute la table : une erreur classique."
+      "fact": "On peut ajouter plusieurs lignes d'un coup : VALUES (…), (…), (…)."
     },
     {
       "number": 4,
       "dir": "across",
-      "row": 2,
-      "col": 6,
-      "answer": "LIGNE",
-      "clue": "Un enregistrement de la table.",
+      "row": 3,
+      "col": 4,
+      "answer": "TYPE",
+      "clue": "Ce que chaque colonne impose à ses valeurs : INTEGER, TEXT, DATE…",
       "alt": [
-        "Un INSERT simple en ajoute une à la table."
+        "`prix DECIMAL(8,2)` : DECIMAL en est un."
       ],
-      "fact": "On dit aussi tuple ou enregistrement (record)."
+      "fact": "Piège : SQLite accepte presque n'importe quelle valeur dans une colonne, alors que PostgreSQL refuse un texte dans un INTEGER."
     },
     {
-      "number": 7,
+      "number": 6,
       "dir": "across",
       "row": 4,
-      "col": 6,
-      "answer": "TABLE",
-      "clue": "Ensemble de lignes qui ont toutes les mêmes colonnes.",
-      "alt": [
-        "`CREATE ___ client (…)`"
-      ],
-      "fact": "Dans la théorie de Codd, une table s'appelle une relation, d'où le nom de base de données relationnelle."
-    },
-    {
-      "number": 8,
-      "dir": "across",
-      "row": 5,
-      "col": 0,
-      "answer": "COLONNE",
-      "clue": "Une information présente dans chaque ligne, avec un type.",
-      "alt": [
-        "`prix DECIMAL(8,2)` en définit une."
-      ],
-      "fact": "Dans les sources anglaises, on parle aussi d'attribut ou de champ (field)."
-    },
-    {
-      "number": 9,
-      "dir": "across",
-      "row": 7,
-      "col": 2,
+      "col": 7,
       "answer": "CLE",
       "clue": "Colonne (ou groupe de colonnes) qui identifie une ligne.",
       "alt": [
@@ -122,34 +99,46 @@
       }
     },
     {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "LIGNE",
+      "clue": "Un enregistrement de la table.",
+      "alt": [
+        "Un INSERT simple en ajoute une à la table."
+      ],
+      "fact": "On dit aussi tuple ou enregistrement (record)."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "COUNT",
+      "clue": "Fonction qui compte les lignes d'un résultat.",
+      "alt": [
+        "`SELECT ___(*) FROM commande;` : combien de commandes ?"
+      ],
+      "fact": "COUNT(*) compte toutes les lignes, COUNT(email) seulement celles où email n'est pas NULL."
+    },
+    {
       "number": 10,
       "dir": "across",
-      "row": 8,
-      "col": 4,
-      "answer": "REQUETE",
-      "clue": "Instruction envoyée à la base de données.",
+      "row": 9,
+      "col": 5,
+      "answer": "TABLE",
+      "clue": "Ensemble de lignes qui ont toutes les mêmes colonnes.",
       "alt": [
-        "Ce qu'on écrit en SQL pour interroger la base."
+        "`CREATE ___ client (…)`"
       ],
-      "fact": "SQL signifie Structured Query Language : langage de requête structuré."
+      "fact": "Dans la théorie de Codd, une table s'appelle une relation, d'où le nom de base de données relationnelle."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 6,
-      "answer": "DELETE",
-      "clue": "Mot-clé qui supprime des lignes.",
-      "alt": [
-        "`___ FROM panier WHERE id = 7;`"
-      ],
-      "fact": "Sans WHERE, elle vide la table. TRUNCATE fait de même, en général plus vite."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 10,
+      "number": 12,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
       "answer": "WHERE",
       "clue": "Clause qui filtre les lignes.",
       "alt": [
@@ -162,10 +151,34 @@
       }
     },
     {
-      "number": 5,
+      "number": 13,
+      "dir": "across",
+      "row": 13,
+      "col": 4,
+      "answer": "DELETE",
+      "clue": "Mot-clé qui supprime des lignes.",
+      "alt": [
+        "`___ FROM panier WHERE id = 7;`"
+      ],
+      "fact": "Sans WHERE, elle vide la table. TRUNCATE fait de même, en général plus vite."
+    },
+    {
+      "number": 1,
       "dir": "down",
-      "row": 3,
-      "col": 2,
+      "row": 0,
+      "col": 4,
+      "answer": "DISTINCT",
+      "clue": "Mot-clé qui retire les lignes en double d'un résultat.",
+      "alt": [
+        "`SELECT ___ ville FROM client;` : chaque ville une seule fois."
+      ],
+      "fact": "Il porte sur toute la ligne du résultat, pas sur la première colonne seulement."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
       "answer": "SELECT",
       "clue": "Mot-clé qui lit des données.",
       "alt": [
@@ -174,16 +187,52 @@
       "fact": "C'est de loin l'instruction la plus utilisée : la plupart des applications lisent bien plus qu'elles n'écrivent."
     },
     {
-      "number": 6,
+      "number": 5,
       "dir": "down",
-      "row": 4,
-      "col": 4,
-      "answer": "INSERT",
-      "clue": "Mot-clé qui ajoute une ligne.",
+      "row": 3,
+      "col": 9,
+      "answer": "REQUETE",
+      "clue": "Instruction envoyée à la base de données.",
       "alt": [
-        "`___ INTO client VALUES (…);`"
+        "Ce qu'on écrit en SQL pour interroger la base."
       ],
-      "fact": "On peut ajouter plusieurs lignes d'un coup : VALUES (…), (…), (…)."
+      "fact": "SQL signifie Structured Query Language : langage de requête structuré."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 6,
+      "answer": "UPDATE",
+      "clue": "Mot-clé qui modifie des lignes existantes.",
+      "alt": [
+        "`___ produit SET prix = 10 WHERE id = 3;`"
+      ],
+      "fact": "Oublier le WHERE avec cette instruction modifie toute la table : une erreur classique."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 0,
+      "answer": "COLONNE",
+      "clue": "Une information présente dans chaque ligne, sous un nom fixe.",
+      "alt": [
+        "`prix DECIMAL(8,2)` en définit une."
+      ],
+      "fact": "Dans les sources anglaises, on parle aussi d'attribut ou de champ (field)."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 9,
+      "col": 8,
+      "answer": "LIMIT",
+      "clue": "Mot-clé qui garde seulement les N premières lignes du résultat.",
+      "alt": [
+        "`… ORDER BY prix DESC ___ 3;` : les trois plus chers."
+      ],
+      "fact": "Sans ORDER BY, les lignes gardées sont imprévisibles : la base les rend dans l'ordre qui l'arrange."
     }
   ]
 }

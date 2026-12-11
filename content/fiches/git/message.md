@@ -6,6 +6,15 @@ voir_aussi: [COMMIT, LOG, AMEND]
 docs:
   - titre: Conventional Commits 1.0.0
     url: https://www.conventionalcommits.org/fr/v1.0.0/
+defis:
+  - affirmation: "Un bon message dit ce qui change et pourquoi."
+    reponse: vrai
+    explication: "Le « pourquoi » est ce qu'on oublie le plus vite."
+    phrase: "Dire ce qui change et pourquoi."
+  - affirmation: "« modifs » est un message suffisant si le diff est clair."
+    reponse: faux
+    explication: "Deux semaines plus tard, on ne sait plus rien."
+    phrase: "« correction », « wip », « modifs » : on ne sait plus rien deux semaines plus tard."
 ---
 
 ## Définition

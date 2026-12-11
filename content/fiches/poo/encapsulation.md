@@ -8,6 +8,15 @@ docs:
     url: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
   - titre: Wikipédia – Encapsulation (programmation)
     url: https://fr.wikipedia.org/wiki/Encapsulation_(programmation)
+defis:
+  - affirmation: "Des getters et setters sur tous les attributs privés annulent la protection de l'objet."
+    reponse: vrai
+    explication: "Les attributs sont privés, mais modifiables de partout."
+    phrase: "Des getters et setters partout : on a des attributs privés, mais l'objet n'est plus protégé."
+  - affirmation: "L'encapsulation empêche de changer l'intérieur d'une classe sans casser ses utilisateurs."
+    reponse: faux
+    explication: "Elle permet justement de le changer sans casser l'extérieur."
+    phrase: "Permet de changer l'intérieur sans casser l'extérieur."
 ---
 
 ## Définition

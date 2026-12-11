@@ -3,8 +3,9 @@
   "theme": "patterns",
   "level": 3,
   "title": "Architecture",
-  "width": 12,
-  "height": 12,
+  "dense": true,
+  "width": 13,
+  "height": 17,
   "mystery": {
     "answer": "ARCHITECTURE",
     "clue": "Organisation d'ensemble d'une application, au-delà des classes.",
@@ -12,156 +13,72 @@
     "cells": [
       [
         10,
-        7
-      ],
-      [
-        0,
-        11
-      ],
-      [
-        3,
-        4
-      ],
-      [
-        6,
-        5
-      ],
-      [
-        2,
         8
       ],
       [
-        5,
-        0
-      ],
-      [
-        8,
-        1
+        14,
+        3
       ],
       [
         0,
-        2
+        3
       ],
       [
-        8,
-        6
+        1,
+        3
+      ],
+      [
+        16,
+        10
+      ],
+      [
+        3,
+        11
       ],
       [
         7,
         0
       ],
       [
-        6,
-        8
+        8,
+        6
       ],
       [
-        5,
-        3
+        13,
+        6
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        11,
+        1
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
-      "dir": "across",
-      "row": 0,
-      "col": 0,
-      "answer": "MVC",
-      "clue": "`@Controller` d'un côté, gabarit HTML de l'autre, entités au milieu : patron en trois parties.",
-      "alt": [
-        "Modèle, vue, contrôleur."
-      ],
-      "fact": "Le MVC a été inventé par Trygve Reenskaug en 1979, pour Smalltalk."
-    },
-    {
-      "number": 2,
-      "dir": "across",
-      "row": 0,
-      "col": 4,
-      "answer": "VISITEUR",
-      "clue": "`void accept(Operation op) { op.traiter(this); }` : le double dispatch.",
-      "alt": [
-        "Ajouter une opération à une hiérarchie de classes sans modifier ces classes."
-      ],
-      "fact": "Ce patron permet d'ajouter des opérations à une hiérarchie de classes sans la modifier, grâce au « double dispatch »."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 3,
-      "col": 0,
-      "answer": "INJECTION",
-      "clue": "`@Autowired` ou `new Service(depot)` : ___ de dépendances.",
-      "alt": [
-        "La classe reçoit ses dépendances au lieu de les créer : ___ de dépendances."
-      ],
-      "fact": "Martin Fowler a popularisé le terme « Dependency Injection » dans un article de 2004."
-    },
-    {
-      "number": 8,
-      "dir": "across",
-      "row": 8,
-      "col": 0,
-      "answer": "REPOSITORY",
-      "clue": "`Optional<Client> findById(long id); void save(Client c);` : une collection d'objets métier persistants.",
-      "alt": [
-        "Objet qui donne l'illusion d'une collection en mémoire des entités stockées en base."
-      ],
-      "fact": "Spring Data génère automatiquement l'implémentation d'une interface qui hérite de JpaRepository."
-    },
-    {
-      "number": 9,
-      "dir": "across",
-      "row": 10,
-      "col": 5,
-      "answer": "ETAT",
-      "clue": "`feu = feu.suivant();` : l'objet change de comportement avec son ___ interne.",
-      "alt": [
-        "Un distributeur se comporte différemment selon qu'il attend une pièce ou un choix."
-      ],
-      "fact": "Une machine à café qui attend une pièce, puis une boisson, puis rend la monnaie se modélise bien avec ce patron."
-    },
-    {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 0,
-      "answer": "MEDIATEUR",
-      "clue": "`salon.envoyer(this, message);` : les participants ne se parlent qu'à travers lui.",
-      "alt": [
-        "Comme une tour de contrôle : les avions ne se parlent pas directement."
-      ],
-      "fact": "Une tour de contrôle aérienne est l'exemple classique : les avions ne se parlent pas entre eux."
-    },
-    {
       "number": 3,
-      "dir": "down",
-      "row": 0,
-      "col": 6,
-      "answer": "SOLID",
-      "clue": "Cinq principes : le S est la responsabilité unique, le L porte le nom de Liskov.",
+      "dir": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "HEXAGONALE",
+      "clue": "`PaiementPort` dans le domaine, `StripeAdapter` à l'extérieur : le métier au centre.",
       "alt": [
-        "Cinq lettres pour cinq principes de conception orientée objet."
+        "Ports et adaptateurs : un modèle dessiné en figure à six côtés."
       ],
-      "fact": "L'acronyme a été formé par Michael Feathers à partir des principes de Robert C. Martin, au début des années 2000."
+      "fact": "Alistair Cockburn l'a proposée en 2005 ; les six côtés n'ont pas de sens, ils laissent juste de la place pour dessiner les ports."
     },
     {
       "number": 4,
-      "dir": "down",
-      "row": 2,
+      "dir": "across",
+      "row": 3,
       "col": 3,
-      "answer": "MEMENTO",
-      "clue": "`Sauvegarde s = editeur.sauvegarder(); … editeur.restaurer(s);`",
-      "alt": [
-        "Capturer l'état d'un objet pour le restaurer plus tard, sans exposer ses détails."
-      ],
-      "fact": "Le mot latin memento signifie « souviens-toi ». Le patron capture un état sans exposer les détails internes."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 2,
-      "col": 8,
       "answer": "INTERPRETE",
       "clue": "`expr.evaluer(contexte)` sur un arbre d'expressions.",
       "alt": [
@@ -171,15 +88,195 @@
     },
     {
       "number": 7,
+      "dir": "across",
+      "row": 6,
+      "col": 7,
+      "answer": "SOLID",
+      "clue": "Cinq principes : le S est la responsabilité unique, le L porte le nom de Liskov.",
+      "alt": [
+        "Cinq lettres pour cinq principes de conception orientée objet."
+      ],
+      "fact": "L'acronyme a été formé par Michael Feathers à partir des principes de Robert C. Martin, au début des années 2000."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "CALLBACK",
+      "clue": "`bouton.addActionListener(e -> sauver());` : une fonction confiée pour être rappelée.",
+      "alt": [
+        "Le code qu'on passe à une méthode pour qu'elle l'appelle quand elle a fini."
+      ],
+      "fact": "Imbriqués en cascade, ils forment le « callback hell » : CompletableFuture en Java et les promesses en JavaScript l'ont rendu lisible."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 10,
+      "col": 4,
+      "answer": "MEDIATEUR",
+      "clue": "`salon.envoyer(this, message);` : les participants ne se parlent qu'à travers lui.",
+      "alt": [
+        "Comme une tour de contrôle : les avions ne se parlent pas directement."
+      ],
+      "fact": "Une tour de contrôle aérienne est l'exemple classique : les avions ne se parlent pas entre eux."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "MVC",
+      "clue": "`@Controller`, gabarit HTML et entités : patron d'interface en trois parties.",
+      "alt": [
+        "Modèle, vue, contrôleur."
+      ],
+      "fact": "Le MVC a été inventé par Trygve Reenskaug en 1979, pour Smalltalk."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 12,
+      "col": 6,
+      "answer": "DRY",
+      "clue": "`calculerTva()` copiée-collée dans trois classes : le principe que ce code viole.",
+      "alt": [
+        "Chaque connaissance doit avoir une seule représentation dans le système."
+      ],
+      "fact": "Formulé dans The Pragmatic Programmer en 1999. L'excès inverse, fusionner du code qui se ressemble par hasard, crée un couplage inutile."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 14,
+      "col": 3,
+      "answer": "REPOSITORY",
+      "clue": "`Optional<Client> findById(long id); void save(Client c);` : objets métier persistants.",
+      "alt": [
+        "Objet qui donne l'illusion d'une collection en mémoire des entités stockées en base."
+      ],
+      "fact": "Spring Data génère automatiquement l'implémentation d'une interface qui hérite de JpaRepository."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 16,
+      "col": 4,
+      "answer": "INJECTION",
+      "clue": "`@Autowired` ou `new Service(depot)` : ___ de dépendances.",
+      "alt": [
+        "La classe reçoit ses dépendances au lieu de les créer : ___ de dépendances."
+      ],
+      "fact": "Martin Fowler a popularisé le terme « Dependency Injection » dans un article de 2004."
+    },
+    {
+      "number": 1,
       "dir": "down",
-      "row": 5,
-      "col": 5,
+      "row": 0,
+      "col": 0,
+      "answer": "NULLOBJECT",
+      "clue": "`return new ClientAnonyme();` au lieu de `return null;` : un objet qui ne fait rien.",
+      "alt": [
+        "Une remise `AucuneRemise` dont `appliquer(prix)` renvoie le prix tel quel."
+      ],
+      "fact": "Il supprime les if (x != null) dispersés dans le code ; Optional répond au même problème autrement."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
       "answer": "CHAINE",
       "clue": "`gestionnaire.setSuivant(autre);` : ___ de responsabilité.",
       "alt": [
         "Chaque gestionnaire traite la demande ou la passe au suivant : ___ de responsabilité."
       ],
       "fact": "Les filtres de servlet Java (FilterChain) appliquent ce patron à chaque requête HTTP."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "TEMPLATE",
+      "clue": "`final void generer() { entete(); corps(); }` : les sous-classes fournissent les étapes.",
+      "alt": [
+        "Patron de méthode, en anglais : ___ Method."
+      ],
+      "fact": "JUnit l'applique : il fixe l'ordre BeforeEach, test, AfterEach, et vous écrivez seulement les étapes."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 5,
+      "col": 10,
+      "answer": "VISITEUR",
+      "clue": "`void accept(Operation op) { op.traiter(this); }` : le double dispatch.",
+      "alt": [
+        "Ajouter une opération à une hiérarchie de classes sans modifier ces classes."
+      ],
+      "fact": "Ce patron permet d'ajouter des opérations à une hiérarchie de classes sans la modifier, grâce au « double dispatch »."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 9,
+      "col": 8,
+      "answer": "LAZY",
+      "clue": "`@OneToMany(fetch = FetchType.___)` : les éléments sont chargés au premier accès.",
+      "alt": [
+        "Chargement paresseux, en anglais : ___ loading."
+      ],
+      "fact": "Piège classique de JPA : lire une collection paresseuse après la fermeture de la session lève une LazyInitializationException."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 10,
+      "col": 1,
+      "answer": "MEMENTO",
+      "clue": "`Sauvegarde s = editeur.sauvegarder(); … editeur.restaurer(s);`",
+      "alt": [
+        "Capturer l'état d'un objet pour le restaurer plus tard, sans exposer ses détails."
+      ],
+      "fact": "Le mot latin memento signifie « souviens-toi ». Le patron capture un état sans exposer les détails internes."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 12,
+      "col": 3,
+      "answer": "CQRS",
+      "clue": "`passer(commande)` d'un côté, `lister()` de l'autre : écriture et lecture séparées.",
+      "alt": [
+        "Command Query Responsibility Segregation."
+      ],
+      "fact": "Bertrand Meyer posait déjà la règle pour une méthode : soit elle modifie l'état, soit elle renvoie une valeur, pas les deux."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 12,
+      "col": 6,
+      "answer": "DTO",
+      "clue": "`record ClientDto(String nom, String email) {}` : un objet qui ne fait que transporter.",
+      "alt": [
+        "Ce que l'API renvoie à la place de l'entité JPA elle-même."
+      ],
+      "fact": "Renvoyer l'entité JPA telle quelle expose des champs internes, comme un mot de passe haché : il sert de filtre."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 13,
+      "col": 9,
+      "answer": "ETAT",
+      "clue": "`feu = feu.suivant();` : l'objet change de comportement avec son ___ interne.",
+      "alt": [
+        "Un distributeur se comporte différemment selon qu'il attend une pièce ou un choix."
+      ],
+      "fact": "Une machine à café qui attend une pièce, puis une boisson, puis rend la monnaie se modélise bien avec ce patron."
     }
   ]
 }

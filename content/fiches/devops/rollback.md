@@ -6,6 +6,15 @@ voir_aussi: [CANARY, DEPLOIEMENT, ALERTE, KUBERNETES]
 docs:
   - titre: Documentation Kubernetes – Deployments
     url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+defis:
+  - affirmation: "Une migration de base incompatible avec l'ancienne version ne gêne pas le rollback."
+    reponse: faux
+    explication: "Le rollback casse tout."
+    phrase: "Une migration de base incompatible avec l'ancienne version : le rollback casse tout."
+  - affirmation: "Un rollback se prépare et se teste à l'avance."
+    reponse: vrai
+    explication: "Pas le jour de la panne."
+    phrase: "Préparé et testé à l'avance."
 ---
 
 ## Définition

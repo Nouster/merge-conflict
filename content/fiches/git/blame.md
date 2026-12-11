@@ -6,6 +6,15 @@ voir_aussi: [LOG, BISECT, DIFF]
 docs:
   - titre: Documentation Git – git blame
     url: https://git-scm.com/docs/git-blame
+defis:
+  - affirmation: "`--ignore-rev` permet de sauter un commit de reformatage dans blame."
+    reponse: vrai
+    explication: "Sinon, toutes les lignes pointent vers lui."
+    phrase: "S'arrêter au commit de reformatage qui a touché toutes les lignes : utiliser `--ignore-rev`."
+  - affirmation: "`git blame` sert surtout à trouver un coupable."
+    reponse: faux
+    explication: "Il sert à retrouver le contexte d'une ligne."
+    phrase: "Pour retrouver le contexte, pas un coupable."
 ---
 
 ## Définition

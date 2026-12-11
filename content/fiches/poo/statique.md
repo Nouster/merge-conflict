@@ -6,6 +6,15 @@ voir_aussi: [ATTRIBUT, METHODE, INSTANCE, SINGLETON]
 docs:
   - titre: The Java Tutorials – Understanding Class Members
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html
+defis:
+  - affirmation: "Une méthode `static` peut utiliser `this`."
+    reponse: faux
+    explication: "Il n'y a pas d'objet courant."
+    phrase: "Utiliser `this` ou un attribut d'instance dans une méthode `static` : erreur de compilation."
+  - affirmation: "Une méthode `static` ne se redéfinit pas : elle est masquée."
+    reponse: vrai
+    explication: "Elle n'est pas polymorphe."
+    phrase: "Une méthode `static` ne se redéfinit pas : elle est masquée, pas polymorphe."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [FETCH, REMOTE, ORIGIN]
 docs:
   - titre: Documentation Git – git fetch
     url: https://git-scm.com/docs/git-fetch
+defis:
+  - affirmation: "`git fetch --prune` ne touche pas aux branches locales."
+    reponse: vrai
+    explication: "Seules les références `origin/…` disparaissent."
+    phrase: "Ne touche pas aux branches locales."
+  - affirmation: "`git fetch --prune` et `git prune` font la même chose."
+    reponse: faux
+    explication: "`git prune` nettoie des objets internes, qu'on n'a presque jamais à lancer."
+    phrase: "La confondre avec `git prune`, qui nettoie des objets internes et qu'on n'a presque jamais à lancer."
 ---
 
 ## Définition

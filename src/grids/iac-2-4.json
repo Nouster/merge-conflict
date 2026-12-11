@@ -1,0 +1,255 @@
+{
+  "id": "iac-2-4",
+  "theme": "iac",
+  "level": 2,
+  "grid": 4,
+  "title": "L'état Terraform",
+  "dense": true,
+  "width": 12,
+  "height": 17,
+  "mystery": {
+    "answer": "VERROUILLER",
+    "clue": "Empêcher deux personnes de modifier l'état Terraform en même temps.",
+    "fact": "Avec un backend distant, l'outil pose un verrou avant chaque apply et le retire après.",
+    "cells": [
+      [
+        13,
+        4
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        15,
+        4
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "answer": "REFRESHONLY",
+      "clue": "`-___` : mettre l'état à jour sans rien modifier.",
+      "alt": [
+        "Mode qui recopie la réalité dans le fichier d'état, sans toucher à l'infrastructure."
+      ],
+      "fact": "Utile après une modification faite à la main, pour voir l'écart sans le corriger."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "DECLARATIF",
+      "clue": "On écrit l'état final ; l'outil calcule les étapes.",
+      "alt": [
+        "Style de HCL : « trois serveurs », pas « crée un serveur, trois fois »."
+      ],
+      "fact": "Relancer le même code ne recrée rien si tout est déjà là."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "DEPENDSON",
+      "clue": "`depends_on = [aws_iam_role.app]` : une dépendance écrite à la main.",
+      "alt": [
+        "Argument qui force l'ordre quand Terraform ne peut pas le deviner."
+      ],
+      "fact": "On l'utilise en dernier recours : les références suffisent le plus souvent."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 7,
+      "answer": "PLAN",
+      "clue": "`+ 2 to add, ~ 1 to change, - 0 to destroy` : la fin de sa sortie.",
+      "alt": [
+        "Aperçu des changements, calculé avant d'appliquer."
+      ],
+      "fact": "On le relit toujours avant d'appliquer."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "IMPLICITE",
+      "clue": "`subnet_id = aws_subnet.a.id` crée une dépendance de ce type.",
+      "alt": [
+        "Dépendance déduite d'une référence, sans `depends_on`."
+      ],
+      "fact": "C'est la façon normale d'ordonner les ressources."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 10,
+      "col": 3,
+      "answer": "LIFECYCLE",
+      "clue": "Bloc `___ { prevent_destroy = true }` : régler la vie d'une ressource.",
+      "alt": [
+        "Bloc qui contient `create_before_destroy` ou `ignore_changes`."
+      ],
+      "fact": "`prevent_destroy` fait échouer tout plan qui supprimerait la ressource."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "REMOVED",
+      "clue": "Bloc `___ { from = … }` : retirer une ressource de l'état sans la détruire.",
+      "alt": [
+        "Il fait oublier une ressource à l'outil, qui la laisse vivre dans le cloud."
+      ],
+      "fact": "Il remplace la commande `state rm`, en passant par la relecture du code."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 15,
+      "col": 3,
+      "answer": "BUCKET",
+      "clue": "Un stockage S3 accueille souvent l'état partagé d'une équipe.",
+      "alt": [
+        "Conteneur de fichiers d'un stockage objet."
+      ],
+      "fact": "On y active le versionnement pour pouvoir revenir à un état précédent."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "RECREER",
+      "clue": "`-/+` dans l'aperçu : la ressource va être détruite puis ___.",
+      "alt": [
+        "Ce qu'impose un changement de nom de disque : supprimer puis refaire."
+      ],
+      "fact": "Certains arguments ne peuvent pas changer sur place : le plan les marque « forces replacement »."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "STATE",
+      "clue": "`terraform ___ list` : afficher toutes les ressources suivies.",
+      "alt": [
+        "La mémoire de l'outil : le lien entre le code et les vraies ressources."
+      ],
+      "fact": "Sans lui, l'outil ne saurait pas ce qui existe déjà."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "TFSTATE",
+      "clue": "`terraform.___` : le fichier JSON où Terraform note tout ce qu'il a créé.",
+      "alt": [
+        "Fichier d'état local, à ne jamais committer : il peut contenir des secrets."
+      ],
+      "fact": "Le perdre, c'est faire oublier à Terraform tout ce qu'il gère."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "PROVIDER",
+      "clue": "Plugin qui traduit les ressources en appels d'API, comme `hashicorp/aws`.",
+      "alt": [
+        "`required____s` fixe sa version dans le bloc `terraform`."
+      ],
+      "fact": "Chaque type de ressource commence par son nom."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 3,
+      "answer": "APPLY",
+      "clue": "`terraform ___` : exécuter les changements, après confirmation.",
+      "alt": [
+        "La sous-commande qui crée, modifie ou détruit pour de vrai."
+      ],
+      "fact": "`-auto-approve` saute la confirmation : réservé à l'intégration continue."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 7,
+      "col": 11,
+      "answer": "MOVED",
+      "clue": "Bloc `___ { from = … to = … }` : renommer une ressource sans la recréer.",
+      "alt": [
+        "Il dit à l'outil qu'une ressource a changé d'adresse dans le code."
+      ],
+      "fact": "Sans lui, un simple renommage détruit puis recrée la ressource."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 10,
+      "col": 5,
+      "answer": "FOREACH",
+      "clue": "`for_each = toset([\"a\", \"b\"])` : créer une ressource par élément.",
+      "alt": [
+        "Méta-argument qui crée une instance par clé d'une map ou d'un set."
+      ],
+      "fact": "Contrairement à `count`, retirer un élément du milieu ne décale pas les autres."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 12,
+      "col": 0,
+      "answer": "GRAPH",
+      "clue": "`terraform ___ | dot -Tpng` : dessiner les dépendances entre ressources.",
+      "alt": [
+        "Structure que l'outil construit pour savoir quoi créer en premier."
+      ],
+      "fact": "Les ressources sans lien entre elles sont créées en parallèle."
+    }
+  ]
+}

@@ -6,6 +6,15 @@ voir_aussi: [DEPOT, CLONE, GITIGNORE]
 docs:
   - titre: Documentation Git – git init
     url: https://git-scm.com/docs/git-init
+defis:
+  - affirmation: "Pour un projet qui a déjà un dépôt distant, on fait `clone`, pas `init`."
+    reponse: vrai
+    explication: "`init` sert à un projet neuf."
+    phrase: "Projet neuf : `init` ; projet existant : `clone`."
+  - affirmation: "`git init` dans son dossier personnel est sans risque."
+    reponse: faux
+    explication: "Git suivrait tout le disque."
+    phrase: "Lancer `git init` dans un dossier qui est déjà un dépôt, ou dans son dossier personnel : Git suivrait tout le disque."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [TABLE, COLONNE, CLE, INSERT]
 docs:
   - titre: Documentation PostgreSQL – Table Basics
     url: https://www.postgresql.org/docs/current/ddl-basics.html
+defis:
+  - affirmation: "Sans `ORDER BY`, l'ordre des lignes n'est pas garanti."
+    reponse: vrai
+    explication: "Même l'ordre d'insertion."
+    phrase: "Pas d'ordre sans `ORDER BY`."
+  - affirmation: "On identifie une ligne de façon fiable par sa position dans la table."
+    reponse: faux
+    explication: "On l'identifie par sa clé primaire."
+    phrase: "Identifier une ligne par sa position plutôt que par sa clé."
 ---
 
 ## Définition

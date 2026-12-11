@@ -1,0 +1,122 @@
+{
+  "theme": "web",
+  "level": 3,
+  "title": "Le temps réel",
+  "seed": 2,
+  "dense": true,
+  "mystery": {
+    "answer": "STREAMING",
+    "clue": "Envoyer les données au fil de l'eau, sans attendre d'avoir tout préparé.",
+    "fact": "Les réponses des assistants d'IA s'affichent mot à mot grâce à cette technique."
+  },
+  "words": [
+    {
+      "answer": "SSE",
+      "clue": "Server-Sent Events : un flux texte du serveur vers le navigateur, sur HTTP.",
+      "alt": ["`Content-Type: text/event-stream` : la réponse ne se termine pas."],
+      "fact": "Le navigateur s'y reconnecte tout seul si la connexion tombe."
+    },
+    {
+      "answer": "POLLING",
+      "clue": "Redemander toutes les cinq secondes « du nouveau ? ».",
+      "alt": ["Interroger le serveur à intervalle fixe, même quand rien n'a changé."],
+      "fact": "Simple et robuste, il gaspille des requêtes quand il ne se passe rien."
+    },
+    {
+      "answer": "LONGPOLLING",
+      "clue": "La requête reste ouverte jusqu'à ce qu'il y ait du nouveau.",
+      "alt": ["Variante patiente : le serveur ne répond que lorsqu'il a quelque chose à dire."],
+      "fact": "Les premières messageries web l'utilisaient avant l'arrivée des WebSockets."
+    },
+    {
+      "answer": "HEARTBEAT",
+      "clue": "Petit message régulier pour prouver que la connexion est vivante.",
+      "alt": ["Battement de cœur : sans lui, un proxy coupe une connexion trop silencieuse."],
+      "fact": "En SSE, une simple ligne de commentaire `:` suffit."
+    },
+    {
+      "answer": "BACKOFF",
+      "clue": "Attendre 1 s, puis 2, puis 4 avant de se reconnecter.",
+      "alt": ["Allonger le délai entre deux tentatives pour ne pas écraser le serveur."],
+      "fact": "On y ajoute un peu de hasard pour que tous les clients ne reviennent pas en même temps."
+    },
+    {
+      "answer": "CANAL",
+      "clue": "`/topic/chat-42` : le fil de messages auquel on s'abonne.",
+      "alt": ["Sujet nommé qui regroupe les messages d'une même conversation."],
+      "fact": "Slack et Discord en ont fait le cœur de leur interface."
+    },
+    {
+      "answer": "ABONNEMENT",
+      "clue": "`SUBSCRIBE /topic/scores` : recevoir désormais chaque message de ce sujet.",
+      "alt": ["S'inscrire à un fil pour recevoir ses messages sans les demander."],
+      "fact": "Il faut le retirer quand l'écran se ferme, sinon les messages s'accumulent."
+    },
+    {
+      "answer": "STOMP",
+      "clue": "Petit protocole texte souvent posé sur les WebSockets avec Spring.",
+      "alt": ["`CONNECT`, `SUBSCRIBE`, `SEND` : ses commandes."],
+      "fact": "Son nom veut dire Simple Text Oriented Messaging Protocol."
+    },
+    {
+      "answer": "BROADCAST",
+      "clue": "Envoyer le même message à tous les clients connectés.",
+      "alt": ["Diffusion générale : une notification qui part vers tout le monde."],
+      "fact": "À grande échelle, on le confie à un service de messagerie."
+    },
+    {
+      "answer": "CHUNK",
+      "clue": "`Transfer-Encoding: ___ed` : la réponse arrive par morceaux.",
+      "alt": ["Morceau de réponse envoyé avant que la suite soit prête."],
+      "fact": "Le dernier morceau, de taille zéro, annonce la fin."
+    },
+    {
+      "answer": "FRAME",
+      "clue": "Unité de message d'une connexion ouverte dans les deux sens : texte, binaire, ping…",
+      "alt": ["Trame, en anglais : chaque message échangé sur la connexion ouverte."],
+      "fact": "Celles envoyées par le navigateur sont masquées, pour gêner certains proxys mal faits."
+    },
+    {
+      "answer": "DATA",
+      "clue": "`___: {\"score\": 3}` : le champ qui porte le contenu d'un événement SSE.",
+      "alt": ["Champ d'un flux d'événements, suivi d'une ligne vide."],
+      "fact": "Plusieurs lignes de ce champ se collent en un seul message."
+    },
+    {
+      "answer": "WEBSOCKET",
+      "clue": "Connexion ouverte dans les deux sens, après un `101 Switching Protocols`.",
+      "alt": ["`wss://` : le préfixe d'adresse de cette connexion chiffrée."],
+      "fact": "Les jeux en ligne dans le navigateur l'utilisent pour échanger des dizaines de messages par seconde."
+    },
+    {
+      "answer": "WEBHOOK",
+      "clue": "Appel HTTP envoyé par un service tiers quand un événement arrive.",
+      "alt": ["Le temps réel entre serveurs : on donne une adresse, le service l'appelle."],
+      "fact": "On vérifie sa signature avant de croire ce qu'il dit."
+    },
+    {
+      "answer": "TIMEOUT",
+      "clue": "Délai au-delà duquel un proxy coupe une connexion muette.",
+      "alt": ["Souvent 60 secondes chez les répartiteurs : il faut parler avant."],
+      "fact": "Il explique bien des déconnexions « mystérieuses » en temps réel."
+    },
+    {
+      "answer": "SESSION",
+      "clue": "Une connexion temps réel doit savoir à quel utilisateur elle appartient.",
+      "alt": ["Identifiant d'un visiteur, vérifié à l'ouverture de la connexion."],
+      "fact": "Quand elle expire, il faut aussi fermer la connexion ouverte."
+    },
+    {
+      "answer": "CDN",
+      "clue": "Certains acceptent les WebSockets, d'autres coupent les longues connexions.",
+      "alt": ["Réseau de serveurs proches des visiteurs."],
+      "fact": "Il peut aussi diffuser des vidéos en direct découpées en petits fichiers."
+    },
+    {
+      "answer": "LATENCE",
+      "clue": "En temps réel, c'est elle qu'on chasse : quelques millisecondes comptent.",
+      "alt": ["Délai entre l'envoi d'un message et sa réception."],
+      "fact": "La distance physique compte : la lumière met environ 40 ms pour un aller-retour Paris–New York dans la fibre."
+    }
+  ]
+}

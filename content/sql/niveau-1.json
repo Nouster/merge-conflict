@@ -2,7 +2,8 @@
   "theme": "sql",
   "level": 1,
   "title": "Premières requêtes",
-  "seed": 11,
+  "seed": 4,
+  "dense": true,
   "mystery": {
     "answer": "RELATIONNEL",
     "clue": "Modèle de base de données où les informations sont rangées dans des tables liées entre elles.",
@@ -48,7 +49,7 @@
     },
     {
       "answer": "COLONNE",
-      "clue": "Une information présente dans chaque ligne, avec un type.",
+      "clue": "Une information présente dans chaque ligne, sous un nom fixe.",
       "alt": ["`prix DECIMAL(8,2)` en définit une."],
       "fact": "Dans les sources anglaises, on parle aussi d'attribut ou de champ (field)."
     },
@@ -70,6 +71,30 @@
       "clue": "Colonne (ou groupe de colonnes) qui identifie une ligne.",
       "alt": ["Une ___ primaire ne peut être ni NULL ni en double."],
       "fact": "Une clé primaire ne peut pas être NULL et ne peut pas avoir de doublon."
+    },
+    {
+      "answer": "TYPE",
+      "clue": "Ce que chaque colonne impose à ses valeurs : INTEGER, TEXT, DATE…",
+      "alt": ["`prix DECIMAL(8,2)` : DECIMAL en est un."],
+      "fact": "Piège : SQLite accepte presque n'importe quelle valeur dans une colonne, alors que PostgreSQL refuse un texte dans un INTEGER."
+    },
+    {
+      "answer": "DISTINCT",
+      "clue": "Mot-clé qui retire les lignes en double d'un résultat.",
+      "alt": ["`SELECT ___ ville FROM client;` : chaque ville une seule fois."],
+      "fact": "Il porte sur toute la ligne du résultat, pas sur la première colonne seulement."
+    },
+    {
+      "answer": "LIMIT",
+      "clue": "Mot-clé qui garde seulement les N premières lignes du résultat.",
+      "alt": ["`… ORDER BY prix DESC ___ 3;` : les trois plus chers."],
+      "fact": "Sans ORDER BY, les lignes gardées sont imprévisibles : la base les rend dans l'ordre qui l'arrange."
+    },
+    {
+      "answer": "COUNT",
+      "clue": "Fonction qui compte les lignes d'un résultat.",
+      "alt": ["`SELECT ___(*) FROM commande;` : combien de commandes ?"],
+      "fact": "COUNT(*) compte toutes les lignes, COUNT(email) seulement celles où email n'est pas NULL."
     }
   ]
 }

@@ -6,6 +6,15 @@ voir_aussi: [PROTOTYPE, COMPOSITION, CREATION]
 docs:
   - titre: Refactoring.Guru – Monteur
     url: https://refactoring.guru/fr/design-patterns/builder
+defis:
+  - affirmation: "Un monteur permet de construire des objets immuables."
+    reponse: vrai
+    explication: "Tout est fixé au `build()`."
+    phrase: "Permet des objets immuables."
+  - affirmation: "Un monteur est utile même pour une classe à deux champs."
+    reponse: faux
+    explication: "Un constructeur suffit."
+    phrase: "Écrire un monteur pour une classe à deux champs : un constructeur suffit."
 ---
 
 ## Définition

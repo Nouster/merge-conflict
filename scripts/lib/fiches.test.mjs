@@ -26,6 +26,15 @@ test("section vide", () => has(check(ok.replace(/## À retenir[\s\S]*$/, "## À 
 test("exemple Java obligatoire", () => has(check(ok.replace("```java", "```js")), "```java"));
 
 // #31 Branches pas encore ouvertes : contenu mergé sans bloquer la CI ni être exigé
+// #260 NULL, NO, ON, OFF non guillemetés dans voir_aussi : YAML les lit comme null ou booléen
+test("#260 voir_aussi : NULL non guillemeté donne un message clair, entre guillemets il est accepté", () => {
+  const words2 = new Map([...words, ["NULL", 1]]);
+  const run = (v) => validateFiche(parseFiche(ok.replace("voir_aussi: [SUPER, COMPOSITION]", `voir_aussi: [${v}]`)), { file: "heritage.md", words: words2 });
+  has(run("SUPER, NULL"), "entre guillemets");
+  has(run("SUPER, NO"), "n'est pas un mot");
+  assert.deepEqual(run('SUPER, "NULL"'), []);
+});
+
 import { mkdtempSync, mkdirSync, writeFileSync as write } from "node:fs";
 import { tmpdir } from "node:os";
 import { join as j } from "node:path";
@@ -60,6 +69,9 @@ voir_aussi: []
 docs:
   - titre: Doc
     url: https://example.org/
+defis:
+  - { affirmation: "Oui ?", reponse: vrai, explication: "Oui.", phrase: "Texte." }
+  - { affirmation: "Non ?", reponse: faux, explication: "Non.", phrase: "Texte." }
 ---
 
 ## Définition
@@ -84,7 +96,7 @@ ${code}
 `;
 test("#30 « En pratique » accepte un exemple SQL, shell, YAML ou Dockerfile", () => {
   const words = new Map([["MOT", 1]]);
-  for (const lang of ["sql", "bash", "yaml", "dockerfile"]) {
+  for (const lang of ["sql", "bash", "yaml", "dockerfile", "http", "json", "html", "javascript", "ini", "hcl"]) {
     const f = parseFiche(pratique("```" + lang + "\nx\n```"));
     assert.deepEqual(validateFiche(f, { file: "mot.md", words }), []);
     assert.equal(codeBlocks(f.sections)[0].lang, lang);
@@ -94,4 +106,20 @@ test("#30 « En pratique » sans bloc de code, ou dans un langage inconnu, est r
   const words = new Map([["MOT", 1]]);
   assert.ok(validateFiche(parseFiche(pratique("Rien.")), { file: "mot.md", words }).some((e) => e.includes("au moins un bloc")));
   assert.ok(validateFiche(parseFiche(pratique("```cobol\nx\n```")), { file: "mot.md", words }).some((e) => e.includes("cobol")));
+});
+
+// #214 Vrai ou faux : 2 défis par fiche, un vrai et un faux, phrase copiée de la fiche
+test("#214 défis : la fiche d'exemple a ses deux affirmations", () => assert.deepEqual(check(ok), []));
+test("#214 défis manquants ou en trop", () => {
+  has(check(ok.replace(/defis:[\s\S]*?\n---/, "---")), "exactement 2");
+  const one = ok.replace(/(defis:\n  - [\s\S]*?)\n  - [\s\S]*?\n---/, "$1\n---");
+  has(check(one), "exactement 2");
+});
+test("#214 défis : un vrai et un faux, champs remplis", () => {
+  has(check(ok.replace("reponse: faux", "reponse: vrai")), "une affirmation vraie et une fausse");
+  has(check(ok.replace("reponse: faux", "reponse: peut-être")), "vrai ou faux");
+  has(check(ok.replace('explication: "Même sans `extends`."', 'explication: ""')), "« explication » manquant");
+});
+test("#214 défis : la phrase doit être copiée telle quelle de la fiche", () => {
+  has(check(ok.replace('phrase: "Toutes les classes héritent', 'phrase: "Toutes les classes Java héritent')), "phrase introuvable");
 });

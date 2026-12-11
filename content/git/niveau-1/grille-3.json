@@ -1,0 +1,98 @@
+{
+  "theme": "git",
+  "level": 1,
+  "title": "Les branches",
+  "seed": 9,
+  "dense": true,
+  "mystery": {
+    "answer": "VERSIONNING",
+    "clue": "Garder la trace de chaque changement, pour revenir en arrière ou travailler à plusieurs.",
+    "fact": "Git n'est pas le seul outil : il y a eu Subversion avant lui, mais Git est devenu le standard."
+  },
+  "words": [
+    {
+      "answer": "MAIN",
+      "clue": "Nom de la branche principale d'un dépôt récent, celle qui porte la version stable.",
+      "alt": ["Elle remplace « master » comme nom par défaut sur GitHub depuis 2020."],
+      "fact": "Ce n'est qu'un nom : Git n'a aucune branche spéciale."
+    },
+    {
+      "answer": "FEATURE",
+      "clue": "Branche créée pour une nouvelle fonctionnalité : `___/panier`, par exemple.",
+      "alt": ["On la crée à partir de la principale, puis on la fusionne une fois la fonction terminée."],
+      "fact": "Une branche de ce genre qui dure des semaines devient dure à fusionner."
+    },
+    {
+      "answer": "LOCAL",
+      "clue": "Se dit d'une branche qui n'existe que sur ton ordinateur, pas encore sur le serveur.",
+      "alt": ["Par opposition au dépôt distant, c'est celui que tu as sur ton disque."],
+      "fact": "Un commit qui reste là n'est pas sauvegardé ailleurs : un `push` le partage."
+    },
+    {
+      "answer": "DISTANT",
+      "clue": "Dépôt hébergé ailleurs, sur GitHub ou GitLab, avec lequel on échange.",
+      "alt": ["`origin/main` désigne la copie de `main` qui se trouve sur ce dépôt."],
+      "fact": "Ta copie locale ne se met à jour que si tu récupères ses changements."
+    },
+    {
+      "answer": "GRAPHE",
+      "clue": "L'historique vu comme un dessin de points reliés, où des branches se rejoignent.",
+      "alt": ["`git log --___` dessine l'historique avec des traits dans le terminal."],
+      "fact": "Chaque commit pointe vers son parent : c'est ce qui forme cette structure."
+    },
+    {
+      "answer": "PARENT",
+      "clue": "Le commit juste avant un autre : chaque commit en garde la trace.",
+      "alt": ["Un commit de fusion en a deux : c'est ce qui lie deux branches."],
+      "fact": "Le premier commit d'un dépôt est le seul à n'en avoir aucun."
+    },
+    {
+      "answer": "ACTIVE",
+      "clue": "Se dit de la branche sur laquelle tu te trouves : les nouveaux commits y arrivent.",
+      "alt": ["`git branch` l'affiche avec une étoile `*` devant son nom."],
+      "fact": "Changer de ___ ne perd rien : chaque branche garde ses propres commits."
+    },
+    {
+      "answer": "BRANCHE",
+      "clue": "`git ___ idee` : crée une ligne de travail parallèle sans toucher à l'autre.",
+      "alt": ["Elle n'est qu'un petit pointeur vers un commit : en créer une est quasi gratuit."],
+      "fact": "Pour la nommer, on évite les espaces : `corrige-titre`, pas `corrige titre`."
+    },
+    {
+      "answer": "SWITCH",
+      "clue": "`git ___ idee` : passe sur une autre branche, tes fichiers changent aussitôt.",
+      "alt": ["Plus clair que `checkout`, il ne sert qu'à changer de branche."],
+      "fact": "Il refuse de partir si des changements non validés risquent d'être écrasés."
+    },
+    {
+      "answer": "DEPOT",
+      "clue": "Le dossier suivi par Git, avec tout l'historique caché dans `.git`.",
+      "alt": ["Ce qu'on crée avec `git init` : un dossier prêt à enregistrer son histoire."],
+      "fact": "On peut en avoir plusieurs sur la même machine : chacun a son propre historique."
+    },
+    {
+      "answer": "CLONE",
+      "clue": "`git ___ https://...` : copie un dépôt complet, historique compris, sur ta machine.",
+      "alt": ["À ne pas confondre avec un téléchargement : on obtient tout l'historique."],
+      "fact": "Il règle tout seul `origin` pour pointer vers le dépôt d'origine."
+    },
+    {
+      "answer": "PUSH",
+      "clue": "`git ___ origin main` : envoie tes commits vers le dépôt distant.",
+      "alt": ["Refusé si quelqu'un d'autre a déjà publié sur la même branche : il faut d'abord récupérer."],
+      "fact": "Rien n'est partagé avec l'équipe avant cette commande."
+    },
+    {
+      "answer": "PULL",
+      "clue": "`git ___` : récupère les changements du serveur et les fusionne dans ta branche.",
+      "alt": ["Combine deux gestes : récupérer, puis fusionner."],
+      "fact": "Si le résultat a des conflits, Git s'arrête et te demande de les régler."
+    },
+    {
+      "answer": "INIT",
+      "clue": "`git ___` : la toute première commande, qui prépare un dossier à être suivi.",
+      "alt": ["Elle crée le dossier caché `.git`, où Git range tout l'historique."],
+      "fact": "On ne l'exécute qu'une fois par projet : relancer ne fait rien de grave."
+    }
+  ]
+}

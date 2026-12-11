@@ -8,6 +8,15 @@ docs:
     url: https://git-scm.com/docs/git-submodule
   - titre: Pro Git – Sous-modules
     url: https://git-scm.com/book/fr/v2/Utilitaires-Git-Sous-modules
+defis:
+  - affirmation: "Sans `--recurse-submodules`, le dossier d'un sous-module est vide après le clone."
+    reponse: vrai
+    explication: "Il faut aussi récupérer les sous-modules."
+    phrase: "Cloner sans `--recurse-submodules` : le dossier du sous-module est vide."
+  - affirmation: "Un sous-module suit toujours la dernière version de son dépôt."
+    reponse: faux
+    explication: "Il est figé sur un commit précis."
+    phrase: "Un dépôt dans un dépôt, figé sur un commit."
 ---
 
 ## Définition

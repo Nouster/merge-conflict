@@ -6,6 +6,31 @@ voir_aussi: [COMMIT, SQUASH, REFLOG]
 docs:
   - titre: Documentation Git – git commit
     url: https://git-scm.com/docs/git-commit
+defis:
+  - affirmation: "Un commit amendé change d'identifiant."
+    reponse: vrai
+    explication: "Il est recréé, d'où un push refusé s'il était déjà poussé."
+    phrase: "Nouvel identifiant."
+  - affirmation: "Amender un commit déjà poussé et partagé ne pose aucun problème."
+    reponse: faux
+    explication: "Les collègues ont encore l'ancien commit."
+    phrase: "Amender un commit déjà poussé et partagé : les collègues ont l'ancien."
+pas_a_pas:
+  commits:
+    - { id: a1, msg: init }
+    - { id: b2, msg: totla TTC, type: bug }
+    - { id: c3, msg: total TTC, voie: 1, parents: [a1] }
+  modes:
+    - etapes:
+        - legende: "Le message de b2 a une faute de frappe : « totla TTC »."
+          caches: [c3]
+          refs: [main@b2]
+        - legende: "git commit --amend : Git crée c3, corrigé, avec le même parent a1. main passe sur c3."
+          fantomes: [b2]
+          refs: [main@c3]
+        - legende: "b2 n'est plus sur la branche et c3 a un nouvel identifiant : n'amende pas un commit déjà poussé."
+          caches: [b2]
+          refs: [main@c3]
 ---
 
 ## Définition

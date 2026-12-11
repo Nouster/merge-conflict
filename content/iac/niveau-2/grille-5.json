@@ -1,0 +1,110 @@
+{
+  "theme": "iac",
+  "level": 2,
+  "title": "Modules et variables Terraform",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "COMPOSER",
+    "clue": "Assembler de petits modules pour bâtir une infrastructure complète.",
+    "fact": "Un module réseau, un module base, un module appli : chacun testé à part, réunis à la racine."
+  },
+  "words": [
+    {
+      "answer": "REGISTRY",
+      "clue": "Catalogue public de modules et de plugins, tenu par HashiCorp.",
+      "alt": ["`source = \"terraform-aws-modules/vpc/aws\"` télécharge depuis ce catalogue."],
+      "fact": "On y lit le nombre de téléchargements et la date de mise à jour avant de choisir."
+    },
+    {
+      "answer": "LOCALS",
+      "clue": "Bloc `___ { nom = \"${var.env}-web\" }` : des valeurs calculées une fois.",
+      "alt": ["Valeurs internes d'un module, lues avec `local.nom`."],
+      "fact": "Elles évitent de répéter la même expression partout."
+    },
+    {
+      "answer": "SENSITIVE",
+      "clue": "`___ = true` : la valeur est masquée dans le plan et les sorties.",
+      "alt": ["Option d'une variable ou d'une sortie qui cache sa valeur à l'écran."],
+      "fact": "La valeur reste en clair dans le fichier d'état : il faut aussi le protéger."
+    },
+    {
+      "answer": "WORKSPACE",
+      "clue": "`terraform ___ new staging` : un deuxième état pour le même code.",
+      "alt": ["Espace qui garde un état séparé, sélectionné avec `___ select`."],
+      "fact": "Pratique pour des essais, risqué pour séparer production et test."
+    },
+    {
+      "answer": "CHILD",
+      "clue": "Module ___ : appelé par un bloc `module` depuis un autre module.",
+      "alt": ["Module appelé par le module racine, en anglais."],
+      "fact": "Il ne voit que les variables qu'on lui passe."
+    },
+    {
+      "answer": "ROOT",
+      "clue": "Module ___ : le dossier où l'on lance `terraform apply`.",
+      "alt": ["Le module principal, en anglais, celui qui appelle tous les autres."],
+      "fact": "Lui seul a un backend et un état."
+    },
+    {
+      "answer": "NULLABLE",
+      "clue": "`___ = false` : la variable refuse la valeur `null`.",
+      "alt": ["Option d'une variable qui interdit qu'on lui passe une valeur nulle."],
+      "fact": "Avec lui à faux, passer `null` remet la valeur par défaut."
+    },
+    {
+      "answer": "INPUT",
+      "clue": "Variable d'entrée d'un module, déclarée par un bloc `variable`.",
+      "alt": ["Ce qu'un module reçoit de l'extérieur, en anglais."],
+      "fact": "Bien typée et documentée, elle rend le module facile à utiliser."
+    },
+    {
+      "answer": "TILDE",
+      "clue": "`version = \"~> 5.0\"` : l'opérateur ___ accepte les 5.x, pas la 6.0.",
+      "alt": ["Signe `~` d'une contrainte de version pessimiste."],
+      "fact": "Il autorise les correctifs sans risquer une version majeure cassante."
+    },
+    {
+      "answer": "DATASOURCE",
+      "clue": "Bloc `data` : lire une ressource existante sans la gérer.",
+      "alt": ["`data \"aws_ami\" \"ubuntu\"` en est une : on lit, on ne crée rien."],
+      "fact": "Utile pour récupérer l'identifiant d'un réseau créé par une autre équipe."
+    },
+    {
+      "answer": "TFVARS",
+      "clue": "`dev.___` et `prod.___` : les mêmes modules, des valeurs différentes.",
+      "alt": ["Fichier de valeurs passé avec `-var-file`."],
+      "fact": "On n'y met pas de secrets s'il est commité."
+    },
+    {
+      "answer": "ARGUMENT",
+      "clue": "`cidr = \"10.0.0.0/16\"` passé dans l'appel d'un module.",
+      "alt": ["Paire nom = valeur dans un bloc."],
+      "fact": "Un argument inconnu fait échouer la validation."
+    },
+    {
+      "answer": "HCL",
+      "clue": "Les fichiers `variables.tf` et `outputs.tf` sont écrits dans ce langage.",
+      "alt": ["Langage de HashiCorp aux blocs et accolades."],
+      "fact": "Il propose aussi des fonctions comme `cidrsubnet` ou `lookup`."
+    },
+    {
+      "answer": "VAULT",
+      "clue": "Outil de HashiCorp qui fournit les secrets au lieu de les écrire en clair.",
+      "alt": ["Coffre à secrets, lu par un `data` au moment du plan."],
+      "fact": "Il peut créer des identifiants qui expirent tout seuls."
+    },
+    {
+      "answer": "RESOURCE",
+      "clue": "Un module en regroupe plusieurs, créées ensemble.",
+      "alt": ["Bloc qui déclare un objet géré par l'outil."],
+      "fact": "Son adresse complète inclut le chemin du module : `module.reseau.aws_vpc.main`."
+    },
+    {
+      "answer": "OPENTOFU",
+      "clue": "Ce fork libre lit les mêmes modules et le même registre.",
+      "alt": ["Alternative libre à l'outil de HashiCorp."],
+      "fact": "Il a ajouté le chiffrement natif du fichier d'état."
+    }
+  ]
+}

@@ -6,6 +6,15 @@ voir_aussi: [STUB, DOUBLURE, ISOLATION]
 docs:
   - titre: Martin Fowler – Test Double
     url: https://martinfowler.com/bliki/TestDouble.html
+defis:
+  - affirmation: "On peut facilement boucher une dépendance déclarée comme classe concrète."
+    reponse: faux
+    explication: "Il faut une interface."
+    phrase: "Faire dépendre le code d'une classe concrète : impossible de la boucher, il faut une interface."
+  - affirmation: "Utiliser un bouchon ne dispense pas de tester la vraie dépendance ailleurs."
+    reponse: vrai
+    explication: "Par un test d'intégration."
+    phrase: "La vraie dépendance se teste à part."
 ---
 
 ## Définition

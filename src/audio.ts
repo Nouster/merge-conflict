@@ -1,39 +1,67 @@
 // Son du jeu, entièrement généré dans le navigateur (Web Audio) : aucun fichier audio.
-// - Ambiance « Lo-fi nocturne » dont le tempo et les instruments suivent le combo.
+// - #221 Une piste électro par branche (et une pour l'accueil) dont le tempo et les instruments suivent le combo.
 // - Effets dans l'univers du dev : git push, cloche du terminal, disque dur, modem…
 // #203 Activé par défaut ; le bouton 🔊 / 🔇 coupe tout sans toucher aux réglages Ambiance / Effets.
 import { IS_DEVELOP } from "./env";
 import { goldStep } from "./fx";
 import { migrateSound, SOUND_DEFAULTS, type SoundSettings } from "./soundcore";
 import { eighth, incidentBpm, incidentCutoff, incidentStep, plan } from "./incidentcore";
+import { CROSSFADE, STING, TEMPO, gainOf, glide, tempoOf, toneOf, type TrackId } from "./musiccore";
+import { ECHO, TRACK_FNS, type Synth } from "./tracks";
 
 export type { SoundSettings } from "./soundcore";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
 const MASTER = 0.5;
 
-export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks" | "promo"
+export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks" | "promo" | "lvmerge"
   // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis
-  | "toggle";
+  | "toggle"
+  // #214 +1 ◆ gagnée avec 5 fiches testées
+  | "token"
+  // #247 sting d'ouverture (clochettes de l'accueil sur « Jouer → »)
+  | "sting"
+  // #255 branche des notions voisines mergée dans la fiche
+  | "ngmerge"
+  // #257 titre de fiche animé : clics de clavier (niveau 1), pop (2), bips et note claire (3)
+  | "title1" | "title2" | "title3";
 
-/** Paliers de l'ambiance : tempo croissant avec le combo (×1 → ×3). */
-export const MUSIC_LEVELS = [72, 84, 98, 112, 128];
+/** Paliers de l'ambiance de git : tempo croissant avec le combo (×1 → ×3). */
+export const MUSIC_LEVELS = TEMPO.git;
+
+/** Une piste qui joue (ou qui s'efface pendant un fondu). */
+interface Playing {
+  id: TrackId;
+  /** Volume de la piste (fondus). */
+  g: GainNode;
+  /** Passe-bas de la piste : s'ouvre avec le palier, plonge quand le combo casse. */
+  tone: BiquadFilterNode;
+  crackle: AudioBufferSourceNode;
+  timer: number;
+  step: number;
+  next: number;
+  bpm: number;
+  crashUntil: number;
+}
 
 class Sound {
   settings: SoundSettings = this.load();
   /** Journal des derniers sons demandés (utilisé par les tests de bout en bout). */
   readonly log: {
     events: SoundEvent[];
-    music: { playing: boolean; level: number; crashes: number; mode: "lofi" | "incident" | null; bpm: number; cutoff: number };
+    music: { playing: boolean; level: number; crashes: number; mode: "track" | "incident" | null; track: TrackId | null; bpm: number; cutoff: number };
     muted: boolean;
     unlocked: boolean;
+    /** #247 Sting d'ouverture joué : instants (s, relatifs au tap) des clochettes et du départ de la piste. */
+    sting: { bells: number[]; trackAt: number } | null;
   } = {
     events: [],
-    music: { playing: false, level: 0, crashes: 0, mode: null, bpm: 0, cutoff: 0 },
+    music: { playing: false, level: 0, crashes: 0, mode: null, track: null, bpm: 0, cutoff: 0 },
     muted: false,
     unlocked: false,
+    sting: null,
   };
 
   private ctx: AudioContext | null = null;
@@ -42,13 +70,10 @@ class Sound {
   private musicTone!: BiquadFilterNode;
   private sfxBus!: GainNode;
   private noise!: AudioBuffer;
-  private timer = 0;
-  private crackle: AudioBufferSourceNode | null = null;
-  private next = 0;
-  private step = 0;
-  private bpm = 72;
+  /** #221 La piste en cours ; celles qui s'effacent finissent seules. */
+  private cur: Playing | null = null;
+  private fading = new Set<Playing>();
   private level = 0;
-  private crashing = false;
   private listeners = new Set<() => void>();
 
   constructor() {
@@ -81,6 +106,7 @@ class Sound {
     }
     if (this.log.unlocked && (this.settings.ambiance || this.settings.effets)) this.audio();
     if (before.ambiance && !this.settings.ambiance) this.stopMusic();
+    if (!before.ambiance && this.settings.ambiance && this.wantMusic) this.startMusic(this.wantMusic);
     if (before.muted !== this.settings.muted) this.applyMute();
     this.log.muted = this.settings.muted;
     this.listeners.forEach((fn) => fn());
@@ -106,13 +132,51 @@ class Sound {
     this.log.unlocked = true;
     if (!this.settings.ambiance && !this.settings.effets) return;
     this.audio();
-    if (first && this.wantMusic) this.startMusic();
+    if (first && this.wantMusic) this.startMusic(this.wantMusic);
     // #204 Hotfix repris après un rechargement : la musique d'incident attendait ce geste
     if (first && this.incBeat && !this.incTimer) this.startIncident(this.incRem, this.incBeat);
   }
 
-  /** Une grille est ouverte : la musique doit jouer dès que le son est autorisé. */
-  private wantMusic = false;
+  /** La piste de l'écran (accueil ou branche) : elle doit jouer dès que le son est autorisé. */
+  private wantMusic: TrackId | null = null;
+
+  /** #247 Pendant l'intro, la musique attend sa fin : sting sur « Jouer → », fondu sinon. */
+  private held = false;
+
+  /** L'intro commence (`true`) : la musique attend. Elle finit sans « Jouer → » (`false`) : la piste monte en fondu. */
+  holdMusic(on: boolean) {
+    this.held = on;
+    if (!on && this.wantMusic) this.startMusic(this.wantMusic);
+  }
+
+  /**
+   * #247 « Jouer → » : trois clochettes de l'accueil, puis la piste de l'accueil sur son premier temps, sans fondu
+   * ni coupure (même bus, même écho). Muet ou Ambiance coupée : rien ne joue, l'animation reste.
+   */
+  introSting() {
+    this.held = false;
+    const id = this.wantMusic ?? "home";
+    this.wantMusic = id;
+    if (!this.settings.ambiance || !this.log.unlocked || this.incTimer || this.cur?.id === id) return void this.startMusic(id);
+    const c = this.audio();
+    if (!c) return;
+    // Une seule origine de temps pour les clochettes et la piste : relire currentTime après startMusic
+    // décalait la piste de quelques ms sous charge (#247, test instable en CI)
+    const t = c.currentTime + 0.02;
+    this.startMusic(id, { at: STING.trackAt, fadeIn: 0, t0: t });
+    const tr = this.cur as Playing | null;
+    if (!tr) return;
+    this.note(tr.g, 1320, t, 0.05, "triangle", 0.03, 5000);
+    for (const [m, dt] of STING.bells) {
+      const g = m === 81 ? 0.08 : 0.07;
+      this.note(tr.g, this.mf(m), t + dt, 1.6, "sine", g, 5000, 0.003);
+      this.note(tr.g, this.mf(m) * 3.01, t + dt, 0.5, "sine", g * 0.23, 6000);
+    }
+    if (!this.settings.muted) {
+      this.log.events.push("sting");
+      this.log.sting = { bells: STING.bells.map(([, dt]) => dt), trackAt: Math.round((tr.next - t) * 100) / 100 };
+    }
+  }
 
   onChange(fn: () => void) {
     this.listeners.add(fn);
@@ -150,7 +214,8 @@ class Sound {
         const d = this.noise.getChannelData(0);
         for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
       }
-      if (this.ctx.state === "suspended" && !document.hidden) void this.ctx.resume();
+      // « suspended » avant le premier geste ; « interrupted » sur iPhone après un appel ou un passage en arrière-plan
+      if (this.ctx.state !== "running" && !document.hidden) void this.ctx.resume().catch(() => {});
       return this.ctx;
     } catch {
       return null;
@@ -159,10 +224,11 @@ class Sound {
 
   private mf = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
 
-  private note(bus: AudioNode, f: number, t: number, dur: number, type: OscillatorType, g: number, cut = 8000, att = 0.005, f2?: number) {
+  private note(bus: AudioNode, f: number, t: number, dur: number, type: OscillatorType, g: number, cut = 8000, att = 0.005, f2?: number, det = 0) {
     const c = this.ctx!, o = c.createOscillator(), v = c.createGain(), lp = c.createBiquadFilter();
     o.type = type;
     o.frequency.setValueAtTime(f, t);
+    if (det) o.detune.value = det;
     if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
     lp.type = "lowpass";
     lp.frequency.value = cut;
@@ -298,6 +364,12 @@ class Sound {
         this.bell(this.mf(91), t + 0.6, 0.05, 0.8);
         break;
       }
+      case "lvmerge": {
+        // #262 niveau mergé : petit arpège montant (sol, si, ré, sol)
+        [[392, 0], [494, 0.08], [587, 0.16]].forEach(([f, d]) => this.note(b, f, t + d, 0.25, "triangle", 0.07, 4000));
+        this.note(b, 784, t + 0.3, 0.6, "sine", 0.08, 5000);
+        break;
+      }
       case "pager": // bip-bip-bip de pager, deux fois
         [0, 0.16, 0.32, 0.7, 0.86, 1.02].forEach((d) => this.note(b, 1760, t + d, 0.1, "square", 0.05, 6000));
         break;
@@ -321,6 +393,29 @@ class Sound {
         break;
       case "flash":
         this.note(b, 1046, t, 0.1, "triangle", 0.09);
+        break;
+      case "token": // #214 carillon montant : +1 ◆
+        [784, 988, 1175, 1568, 1976].forEach((f, k) => {
+          this.note(b, f, t + k * 0.07, 0.5, "triangle", 0.07);
+          this.note(b, f * 2.01, t + k * 0.07, 0.25, "sine", 0.02);
+        });
+        break;
+      case "ngmerge": // #255 deux clochettes (sol 5, do 6) et leur écho
+        [[79, 0, 0.08], [84, 0.09, 0.1]].forEach(([m, dt, g]) =>
+          [0, 0.48, 0.96].forEach((e, k) => this.note(b, this.mf(m), t + dt + e, 1.4, "sine", g * 0.3 ** k, 8000, 0.004)),
+        );
+        break;
+      case "title1": // #257 touches de clavier, une par caractère
+        for (let k = 0; k < Math.min(60, Math.max(1, arg)); k++) this.hit(b, t + (k * Math.min(0.035, 0.56 / Math.max(1, arg))), 0.025, 0.18, "bandpass", 3800 + Math.random() * 1200, 2.5);
+        break;
+      case "title2": // un « pop »
+        this.note(b, 660, t, 0.12, "triangle", 0.08);
+        this.note(b, 1320, t + 0.01, 0.08, "sine", 0.02);
+        break;
+      case "title3": // bips de décodage, puis une note claire
+        for (let k = 0; k < 10; k++) this.note(b, 1200 + ((k * 7) % 9) * 140, t + k * 0.045, 0.03, "square", 0.025, 6000);
+        this.note(b, 1568, t + 0.5, 0.4, "sine", 0.05);
+        this.note(b, 2093, t + 0.55, 0.4, "sine", 0.035);
         break;
       case "toggle": // son remis : un petit « tic »
         this.note(b, 1320, t, 0.06, "triangle", 0.05);
@@ -358,49 +453,108 @@ class Sound {
     }
   }
 
-  // ── Ambiance
+  // ── #221 Ambiance : une piste par branche, une pour l'accueil
 
-  startMusic() {
-    this.wantMusic = true;
-    if (!this.settings.ambiance || this.timer || !this.log.unlocked) return;
+  /** La piste qui joue (null si aucune). */
+  get track(): TrackId | null {
+    return this.cur?.id ?? null;
+  }
+
+  /** Joue la piste `id`, en fondu enchaîné avec celle d'avant (jamais de coupure nette). */
+  startMusic(id: TrackId = "git", opts: { at?: number; fadeIn?: number; t0?: number } = {}) {
+    this.wantMusic = id;
+    if (!this.settings.ambiance || !this.log.unlocked || this.incTimer || this.held) return;
+    if (this.cur?.id === id) return;
     const c = this.audio();
     if (!c) return;
-    this.crackle = c.createBufferSource();
-    this.crackle.buffer = this.noise;
-    this.crackle.loop = true;
+    const now = c.currentTime;
+    this.fadeOut(CROSSFADE);
+    const g = c.createGain();
+    const fade = opts.fadeIn ?? CROSSFADE;
+    if (fade > 0) {
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(gainOf(id), now + fade);
+    } else g.gain.setValueAtTime(gainOf(id), now);
+    const tone = c.createBiquadFilter();
+    tone.type = "lowpass";
+    tone.frequency.value = toneOf(id, this.level);
+    g.connect(tone).connect(this.master);
+    const echo = ECHO[id];
+    if (echo) {
+      const dl = c.createDelay(1), fb = c.createGain(), wet = c.createGain();
+      dl.delayTime.value = echo;
+      fb.gain.value = 0.38;
+      wet.gain.value = 0.45;
+      g.connect(dl);
+      dl.connect(fb).connect(dl);
+      dl.connect(wet).connect(tone);
+    }
+    // Léger craquement de vinyle
+    const crackle = c.createBufferSource();
+    crackle.buffer = this.noise;
+    crackle.loop = true;
     const bp = c.createBiquadFilter();
     bp.type = "bandpass";
     bp.frequency.value = 2500;
     bp.Q.value = 0.5;
-    const g = c.createGain();
-    g.gain.value = 0.012;
-    this.crackle.connect(bp).connect(g).connect(this.musicBus);
-    this.crackle.start();
-    this.step = 0;
-    this.bpm = MUSIC_LEVELS[this.level];
-    this.next = c.currentTime + 0.08;
-    this.timer = window.setInterval(() => this.schedule(), 40);
+    const cg = c.createGain();
+    cg.gain.value = 0.01;
+    crackle.connect(bp).connect(cg).connect(g);
+    crackle.start();
+    const tr: Playing = { id, g, tone, crackle, timer: 0, step: 0, next: (opts.t0 ?? now + 0.02) + (opts.at ?? 0.08), bpm: tempoOf(id, this.level), crashUntil: 0 };
+    tr.timer = window.setInterval(() => this.schedule(tr), 40);
+    this.cur = tr;
     this.log.music.playing = true;
-    this.log.music.mode = "lofi";
+    this.log.music.mode = "track";
+    this.log.music.track = id;
+    this.log.music.bpm = tr.bpm;
   }
 
-  /** On quitte la grille : plus de musique, même au prochain geste. */
+  /** On quitte l'écran : la piste s'efface, et rien ne repart au prochain geste. */
   leaveMusic() {
-    this.wantMusic = false;
-    this.stopMusic();
+    this.wantMusic = null;
+    this.fadeOut(CROSSFADE);
   }
 
-  stopMusic() {
-    clearInterval(this.timer);
-    this.timer = 0;
+  /** La piste en cours s'efface en `sec` secondes, puis s'arrête. */
+  private fadeOut(sec: number) {
+    const old = this.cur;
+    this.cur = null;
+    this.log.music.playing = false;
+    this.log.music.mode = this.incTimer ? "incident" : null;
+    this.log.music.track = null;
+    if (!old || !this.ctx) return;
+    const t = this.ctx.currentTime;
+    old.g.gain.cancelScheduledValues(t);
+    old.g.gain.setValueAtTime(old.g.gain.value, t);
+    old.g.gain.linearRampToValueAtTime(0.0001, t + sec);
+    this.fading.add(old);
+    window.setTimeout(() => this.kill(old), sec * 1000 + 200);
+  }
+
+  private kill(tr: Playing) {
+    window.clearInterval(tr.timer);
     try {
-      this.crackle?.stop();
+      tr.crackle.stop();
     } catch {
       /* déjà arrêté */
     }
-    this.crackle = null;
+    try {
+      tr.g.disconnect();
+    } catch {
+      /* déjà débranché */
+    }
+    this.fading.delete(tr);
+  }
+
+  /** Coupure immédiate de toutes les pistes (Ambiance coupée, Hotfix). */
+  stopMusic() {
+    if (this.cur) this.kill(this.cur);
+    this.fading.forEach((tr) => this.kill(tr));
+    this.cur = null;
     this.log.music.playing = false;
-    this.log.music.mode = null;
+    this.log.music.mode = this.incTimer ? "incident" : null;
+    this.log.music.track = null;
   }
 
   /** Palier de combo : 0 (×1) à 4 (×3). Le tempo y glisse progressivement. */
@@ -413,19 +567,57 @@ class Sound {
   crash() {
     this.level = 0;
     this.log.music.level = 0;
-    if (!this.timer || !this.ctx) return;
+    const tr = this.cur;
+    if (!tr || !this.ctx) return;
     this.log.music.crashes++;
     const c = this.ctx, now = c.currentTime;
-    this.crashing = true;
-    const f = this.musicTone.frequency;
+    const f = tr.tone.frequency;
     f.cancelScheduledValues(now);
     f.setValueAtTime(f.value, now);
     f.exponentialRampToValueAtTime(180, now + 0.35);
-    f.exponentialRampToValueAtTime(2200, now + 1.6);
-    window.setTimeout(() => (this.crashing = false), 1700);
-    this.note(this.musicBus, 220, now, 0.5, "sawtooth", 0.08, 8000, 0.005, 55);
-    this.bpm = MUSIC_LEVELS[0];
-    this.next = now + 0.5;
+    f.exponentialRampToValueAtTime(toneOf(tr.id, 0), now + 1.6);
+    tr.crashUntil = now + 1.7;
+    this.note(tr.g, 220, now, 0.5, "sawtooth", 0.08, 8000, 0.005, 55);
+    tr.bpm = tempoOf(tr.id, 0);
+    tr.next = now + 0.5;
+  }
+
+  /** Les instruments de base, pour les pistes (tracks.ts). */
+  private synth: Synth = {
+    mf: (m) => this.mf(m),
+    note: (bus, f, t, dur, type, g, cut = 8000, att = 0.005, det = 0) => this.note(bus, f, t, dur, type, g, cut, att, undefined, det),
+    hit: (bus, t, dur, g, type, f) => this.hit(bus, t, dur, g, type, f, 1),
+    kick: (bus, t, g) => this.kick(bus, t, g),
+  };
+
+  private schedule(tr: Playing) {
+    const c = this.ctx;
+    if (!c) return;
+    const L = tr.id === "home" ? 0 : this.level;
+    const target = tempoOf(tr.id, L);
+    while (tr.next < c.currentTime + 0.2) {
+      tr.bpm = glide(tr.bpm, target);
+      const sp = 60 / tr.bpm / 4;
+      TRACK_FNS[tr.id](this.synth, tr.g, tr.step, tr.next, sp, L);
+      tr.next += sp;
+      tr.step++;
+    }
+    if (!(tr.crashUntil > c.currentTime)) tr.tone.frequency.setTargetAtTime(toneOf(tr.id, L), c.currentTime, 0.3);
+    if (tr === this.cur) {
+      this.log.music.bpm = Math.round(tr.bpm);
+      this.log.music.cutoff = toneOf(tr.id, L);
+    }
+  }
+
+  private kick(bus: AudioNode, t: number, g: number) {
+    const c = this.ctx!, o = c.createOscillator(), v = c.createGain();
+    o.frequency.setValueAtTime(110, t);
+    o.frequency.exponentialRampToValueAtTime(42, t + 0.18);
+    v.gain.setValueAtTime(g, t);
+    v.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+    o.connect(v).connect(bus);
+    o.start(t);
+    o.stop(t + 0.35);
   }
 
   // ── #204 Musique d'incident (Hotfix)
@@ -449,7 +641,7 @@ class Sound {
   startIncident(rem: () => number, onBeat: (beat: number, ms: number) => void) {
     this.stopIncident();
     this.stopMusic();
-    this.wantMusic = false;
+    this.wantMusic = null;
     this.incRem = rem;
     this.incBeat = onBeat;
     if (!this.settings.ambiance || !this.log.unlocked) return;
@@ -478,7 +670,7 @@ class Sound {
       const t = this.ctx.currentTime;
       this.musicBus.gain.cancelScheduledValues(t);
       this.musicBus.gain.setValueAtTime(0, t);
-      this.musicBus.gain.setValueAtTime(0.4, t + 0.35); // prêt pour le lo-fi suivant, après la fin des notes en cours
+      this.musicBus.gain.setValueAtTime(0.4, t + 0.35); // bus d'incident prêt pour le prochain Hotfix, après la fin des notes en cours
       this.musicTone.frequency.setValueAtTime(2200, t);
       this.log.music.playing = false;
       this.log.music.mode = null;
@@ -531,49 +723,6 @@ class Sound {
         this.note(b, 55, t + 0.16, 0.12, "sine", 0.25);
       }
     }
-  }
-
-  private schedule() {
-    const c = this.ctx!;
-    const target = MUSIC_LEVELS[this.level];
-    while (this.next < c.currentTime + 0.2) {
-      this.bpm += Math.sign(target - this.bpm) * Math.min(Math.abs(target - this.bpm), 1.5);
-      const sp = 60 / this.bpm / 4;
-      this.bar16(this.step, this.next, sp, this.level);
-      this.next += sp;
-      this.step++;
-    }
-    if (!this.crashing) this.musicTone.frequency.setTargetAtTime(2200 + this.level * 1500, c.currentTime, 0.3);
-  }
-
-  /** Une double-croche du lo-fi ; les instruments s'ajoutent avec le palier L. */
-  private bar16(s: number, t: number, sp: number, L: number) {
-    const m = this.musicBus;
-    const chords = [[57, 60, 64, 67], [50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59]];
-    const bass = [45, 38, 43, 36];
-    const bar = Math.floor(s / 16) % 4, i = s % 16, ch = chords[bar];
-    if (i === 0) ch.forEach((n, k) => this.note(m, this.mf(n), t + k * 0.02, sp * 15, "triangle", 0.05, 1100 + L * 400, 0.06));
-    if (L >= 3 && i === 8) ch.forEach((n) => this.note(m, this.mf(n), t, sp * 7, "triangle", 0.03, 2400, 0.02));
-    if (i === 0 || i === 10 || (L >= 3 && i === 8) || (L >= 4 && i === 14)) this.kick(t, 0.5);
-    if (i === 4 || i === 12) this.hit(m, t, 0.18, 0.12 + L * 0.02, "bandpass", 1800);
-    if (L >= 4 && i >= 13) this.hit(m, t, 0.08, 0.07 + (i - 13) * 0.03, "bandpass", 2200);
-    const hat = L >= 3 ? true : L >= 1 ? i % 2 === 0 : i % 4 === 2;
-    if (hat) this.hit(m, t, 0.04, L >= 3 ? 0.05 : 0.04, "highpass", 7500);
-    if (L >= 2 && (i === 0 || i === 6 || i === 8 || i === 11)) this.note(m, this.mf(bass[bar]), t, sp * 2.5, "sine", 0.22, 600);
-    if (L >= 2 && [2, 5, 9, 13].includes(i)) this.note(m, this.mf(ch[[2, 5, 9, 13].indexOf(i)] + 12), t, sp * 2.5, "sine", 0.06, 3000);
-    if (L >= 4) this.note(m, this.mf(ch[i % 4] + 24), t, sp * 0.8, "square", 0.018, 3500);
-    if (Math.random() < 0.15) this.hit(m, t + Math.random() * sp, 0.01, 0.06, "highpass", 3000);
-  }
-
-  private kick(t: number, g: number) {
-    const c = this.ctx!, o = c.createOscillator(), v = c.createGain();
-    o.frequency.setValueAtTime(140, t);
-    o.frequency.exponentialRampToValueAtTime(42, t + 0.18);
-    v.gain.setValueAtTime(g, t);
-    v.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
-    o.connect(v).connect(this.musicBus);
-    o.start(t);
-    o.stop(t + 0.4);
   }
 }
 

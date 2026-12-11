@@ -6,6 +6,15 @@ voir_aussi: [BUILD, IMAGE, MAVEN, RELEASE]
 docs:
   - titre: GitHub Docs – Storing workflow data as artifacts
     url: https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts
+defis:
+  - affirmation: "Un artefact se construit une fois puis se déploie partout."
+    reponse: vrai
+    explication: "On ne reconstruit pas par environnement."
+    phrase: "Construit une fois, déployé partout."
+  - affirmation: "On reconstruit l'artefact pour chaque environnement."
+    reponse: faux
+    explication: "On ne testerait pas ce qu'on déploie."
+    phrase: "Reconstruire pour chaque environnement."
 ---
 
 ## Définition

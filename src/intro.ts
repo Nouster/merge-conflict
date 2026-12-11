@@ -1,7 +1,9 @@
 // Page d'introduction : un conflit git se résout en grille de mots croisés (MERGE / GIT / CONFLICT),
-// puis une pull request est validée. Environ 5,5 s, une fois par visite, toujours passable.
+// puis une pull request est validée. Environ 5 s, puis « Jouer → » ; une fois par visite, toujours passable.
+import { sound } from "./audio";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
+import { octicon } from "./octicons";
 import { branchName } from "./profile";
 
 const SEEN_KEY = "merge-conflict:intro-seen";
@@ -93,32 +95,69 @@ export function playIntro() {
   );
 
   const skip = h("button", { class: "iskip", type: "button" }, "Passer ›");
+  // #247 Pendant le merge final, un tap n'importe où mène à l'accueil tout de suite (vrai bouton, pour le clavier aussi)
+  const tapall = h("button", { class: "itapall", type: "button", "aria-label": "Aller à l'accueil" });
+  const icon = h("span", { class: "imerge", "aria-hidden": "true", html: octicon("git-merge") });
   const stage = h("div", { class: "istage" }, area, tagline, card);
   stage.style.width = `${W}px`;
   const overlay = h("div", { class: "intro", role: "dialog", "aria-label": "Introduction de Merge Conflict" }, stage, skip);
   document.body.append(overlay);
   document.documentElement.classList.add("intro-on");
 
+  sound.holdMusic(true); // #247 la musique de l'accueil attend la fin de l'intro
+
   // ── Fin de l'intro (normale, passée, ou navigation vers une grille)
   let ended = false;
+  let merging = false;
   const end = (fast = false) => {
     if (ended) return;
     ended = true;
     timers.forEach(clearTimeout);
     window.removeEventListener("keydown", onKey, true);
     window.removeEventListener("hashchange", onHash);
+    if (!merging) sound.holdMusic(false); // passée : la piste de l'accueil monte en fondu, sans clochettes
     overlay.classList.add(fast ? "leave-fast" : "leave");
     document.documentElement.classList.remove("intro-on");
     window.setTimeout(() => overlay.remove(), fast ? 250 : 450);
   };
+
+  // ── #247 « Jouer → » : les 13 cases convergent sur la case du I de GIT, l'icône de merge y naît (0,45 s)
+  // puis s'envole vers le HEAD du git graph ; le sting part avec le geste, l'accueil s'affiche à 1,2 s.
+  const go = () => {
+    if (merging || ended) return;
+    merging = true;
+    sound.introSting();
+    const hub = cells.find((p) => p.r === 1)!.cell.getBoundingClientRect();
+    for (const p of cells) {
+      const r = p.cell.getBoundingClientRect();
+      p.cell.style.setProperty("--dx", `${Math.round(hub.left - r.left)}px`);
+      p.cell.style.setProperty("--dy", `${Math.round(hub.top - r.top)}px`);
+    }
+    // Cible : le HEAD du git graph de l'accueil (déjà dessiné sous l'intro), sinon le haut du graph, sinon le coin haut gauche
+    const head = document.querySelector(".gitgraph .gg-head") ?? document.querySelector(".gitgraph");
+    const hr = head?.getBoundingClientRect();
+    const tx = hr ? Math.max(16, Math.min(innerWidth - 16, hr.left + 12)) : 32;
+    const ty = hr ? Math.max(16, Math.min(innerHeight - 16, hr.top + 12)) : 24;
+    const s = Math.round(hub.width);
+    icon.style.cssText = `left: ${Math.round(hub.left)}px; top: ${Math.round(hub.top)}px; width: ${s}px; height: ${s}px; --fx: ${Math.round(tx - hub.left - s / 2)}px; --fy: ${Math.round(ty - hub.top - s / 2)}px`;
+    overlay.append(icon, tapall);
+    overlay.classList.add("go");
+    tapall.focus({ preventScroll: true });
+    at(1200, () => end(true));
+  };
   const onKey = (e: KeyboardEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (!merging && e.target === play && (e.key === "Enter" || e.key === " ")) return go();
     end(true);
   };
   const onHash = () => end(true);
   window.addEventListener("keydown", onKey, true);
   window.addEventListener("hashchange", onHash);
+  play.addEventListener("click", (e) => {
+    e.stopPropagation();
+    go();
+  });
   overlay.addEventListener("click", () => end(true));
   skip.focus({ preventScroll: true });
 
@@ -181,6 +220,10 @@ export function playIntro() {
     pill.className = "ipill merged";
     pill.textContent = "Merged";
   });
-  at(4850, () => play.classList.add("show"));
-  at(5750, () => end());
+  // L'intro attend « Jouer → » : ce geste autorise le son, la piste de l'accueil part aussitôt (#221).
+  // Sans geste, les navigateurs (Safari iOS surtout) bloquent toute musique.
+  at(4850, () => {
+    play.classList.add("show");
+    play.focus({ preventScroll: true });
+  });
 }

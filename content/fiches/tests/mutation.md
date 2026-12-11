@@ -8,6 +8,15 @@ docs:
     url: https://pitest.org/
   - titre: PIT – Mutators
     url: https://pitest.org/quickstart/mutators/
+defis:
+  - affirmation: "Un mutant qui survit révèle un trou dans les tests."
+    reponse: vrai
+    explication: "Aucun test n'a vu le changement."
+    phrase: "Mutant tué = tests utiles ; mutant survivant = trou dans les tests."
+  - affirmation: "Il faut viser 100 % de mutants tués."
+    reponse: faux
+    explication: "Certains mutants sont équivalents au code d'origine."
+    phrase: "Viser 100 % de mutants tués : certains mutants sont équivalents au code d'origine."
 ---
 
 ## Définition

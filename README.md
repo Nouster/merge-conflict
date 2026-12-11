@@ -26,7 +26,7 @@ Le joueur tape librement : rien n'est vérifié à la frappe. Une erreur n'est c
 **Points**
 - Mot trouvé : 50 + 10 par lettre, multiplié par le combo (jusqu'à ×3 en enchaînant les mots sans erreur).
 - Merge final : jamais révélé, le joueur le reconstitue avec les cases dorées. 300 + jusqu'à 700 de bonus selon la part de la grille encore vide. Mauvaise proposition : −100. La grille n'est terminée qu'une fois le merge final trouvé.
-- Jetons de debug ◆ : révéler une lettre (1), vérifier un mot sans compter d'erreur (1), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points.
+- Jetons de debug ◆ : révéler une lettre (1), vérifier un mot sans compter d'erreur (1), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points. On part avec 3, 2 ou 1 jeton selon le niveau ; tenir ×3 pendant 2 mots en rapporte un par grille (ensuite +100 points) ; 5 jetons au maximum, le surplus devient des points.
 - Erreurs (mot validé faux) : niveau 1, combo remis à zéro ; niveau 2, −20 ; niveau 3, −30 par mot en conflit au merge.
 - Checks (comme une CI) : ✓ grille finie · ✓ 2 erreurs au plus · ✓ merge final trouvé avant la fin de la grille.
 
@@ -58,6 +58,8 @@ Sur iPhone, le mode silencieux est respecté.
 3. Si c'est un nouveau thème, passe-le à `available: true` dans `src/config.ts`.
 4. Commite le contenu **et** la grille générée.
 
+Plusieurs grilles par niveau : la grille 1 reste `niveau-<N>.json` ; les suivantes sont `content/<thème>/niveau-<N>/grille-<K>.json` (K ≥ 2) et génèrent `src/grids/<thème>-<N>-<K>.json`. Un mot peut revenir dans plusieurs grilles d'une branche, 3 fois au plus.
+
 Dans une définition, le texte entre `accents graves` s'affiche comme du code.
 
 ## Fiches notions
@@ -82,7 +84,7 @@ docs:
 ## À retenir
 ```
 
-`npm run validate` vérifie chaque fiche (en-tête, sections dans l'ordre, exemple Java, liens `voir_aussi`, liens `https://`). Avec `FICHES_STRICT=1` (activé en CI), un mot de grille sans fiche est une erreur. La 3e section s'appelle « En Java », ou « En pratique » pour un exemple dans un autre langage (`sql`, `bash`, `yaml`, `dockerfile`). `npm run check:examples` vérifie chaque exemple : Java compilé (JDK 17+, `javac --release 17`, avec JUnit 5, Mockito et AssertJ téléchargés par `npm run java-libs`), SQL exécuté sur SQLite en mémoire, shell relu par `bash -n`, YAML analysé, Dockerfile relu ; la CI le fait aussi. `npm run test:unit` teste le validateur lui-même.
+`npm run validate` vérifie chaque fiche (en-tête, sections dans l'ordre, exemple Java, liens `voir_aussi`, liens `https://`). Avec `FICHES_STRICT=1` (activé en CI), un mot de grille sans fiche est une erreur. La 3e section s'appelle « En Java », ou « En pratique » pour un exemple dans un autre langage (`sql`, `bash`, `yaml`, `dockerfile`, `http`, `json`, `html`, `javascript`, `ini`, `hcl`). `npm run check:examples` vérifie chaque exemple : Java compilé (JDK 17+, `javac --release 17`, avec JUnit 5, Mockito et AssertJ téléchargés par `npm run java-libs`), SQL exécuté sur SQLite en mémoire, shell relu par `bash -n`, YAML analysé, Dockerfile relu, messages HTTP relus (ligne de requête ou de statut, en-têtes, corps JSON analysé), JSON analysé, inventaire INI et Terraform HCL relus (sections, blocs, accolades), JavaScript relu par `node --check`, HTML relu (balises fermées, scripts en ligne) ; la CI le fait aussi. `npm run test:unit` teste le validateur lui-même.
 
 Les exemples ne déclarent pas de classe `public` (chaque bloc est compilé seul, dans un fichier `Exemple.java`).
 

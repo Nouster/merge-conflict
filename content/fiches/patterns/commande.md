@@ -6,6 +6,15 @@ voir_aussi: [MEMENTO, OBSERVATEUR, CHAINE]
 docs:
   - titre: Refactoring.Guru – Commande
     url: https://refactoring.guru/fr/design-patterns/command
+defis:
+  - affirmation: "`Runnable` est une commande minimale."
+    reponse: vrai
+    explication: "Une action devenue objet."
+    phrase: "`Runnable` est une commande minimale."
+  - affirmation: "Une commande annulable n'a pas besoin de mémoriser l'ancien état."
+    reponse: faux
+    explication: "Sans lui, impossible d'annuler."
+    phrase: "Oublier de stocker ce qu'il faut pour annuler (l'ancien état) au moment de l'exécution."
 ---
 
 ## Définition

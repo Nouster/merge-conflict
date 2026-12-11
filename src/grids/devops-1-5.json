@@ -1,0 +1,215 @@
+{
+  "id": "devops-1-5",
+  "theme": "devops",
+  "level": 1,
+  "grid": 5,
+  "title": "La culture DevOps",
+  "dense": true,
+  "width": 13,
+  "height": 10,
+  "mystery": {
+    "answer": "CULTURE",
+    "clue": "DevOps est d'abord ça : des habitudes et des valeurs partagées, avant les outils.",
+    "fact": "« La ___ mange la stratégie au petit-déjeuner » : phrase souvent attribuée à Peter Drucker.",
+    "cells": [
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        0,
+        12
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 0,
+      "col": 5,
+      "answer": "SILO",
+      "clue": "Équipe enfermée dans son coin, qui parle peu avec les autres.",
+      "alt": [
+        "Comme ceux à grain : chaque service garde ses infos pour lui."
+      ],
+      "fact": "Casser ces cloisons entre développement et exploitation est l'idée de départ de DevOps."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "DEVOPS",
+      "clue": "Démarche qui fait travailler ensemble ceux qui codent et ceux qui exploitent.",
+      "alt": [
+        "Mot né en 2009, lors d'une conférence organisée à Gand par Patrick Debois."
+      ],
+      "fact": "Ce n'est ni un poste ni un outil, même si beaucoup d'offres d'emploi l'utilisent ainsi."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "FEEDBACK",
+      "clue": "Retour rapide sur ce qu'on vient de faire : la CI le donne en quelques minutes.",
+      "alt": [
+        "La deuxième des « trois voies » du Phoenix Project : écouter vite ce que dit la prod."
+      ],
+      "fact": "Un bug trouvé en quelques minutes coûte bien moins cher qu'un bug trouvé en prod."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "TOIL",
+      "clue": "Travail manuel, répétitif, sans valeur durable : à automatiser (mot anglais).",
+      "alt": [
+        "Relancer un serveur à la main chaque matin : un exemple typique, selon Google."
+      ],
+      "fact": "Les SRE de Google visent à y consacrer moins de la moitié de leur temps."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 7,
+      "col": 7,
+      "answer": "MESURE",
+      "clue": "Le M des cinq piliers : décider sur des chiffres, pas sur des impressions.",
+      "alt": [
+        "Délai de livraison, taux d'échec : sans elle, impossible de savoir si l'on progresse."
+      ],
+      "fact": "Les quatre métriques DORA en sont l'exemple le plus connu."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "CRON",
+      "clue": "Tâche planifiée : l'automatisation la plus ancienne des admins Unix.",
+      "alt": [
+        "`0 2 * * *` : lancer un script chaque nuit à 2 h."
+      ],
+      "fact": "Une crontab contient une tâche par ligne, avec ses cinq champs de date."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "WORKFLOW",
+      "clue": "Ce qu'on automatise d'abord : un fichier qui lance les tests à chaque push.",
+      "alt": [
+        "Une automatisation GitHub qu'on lit et modifie comme du code."
+      ],
+      "fact": "Le garder dans le dépôt permet de le relire en revue, comme le reste du code."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "BADGE",
+      "clue": "Image « passing » en tête du README : l'état de la CI, visible par tous.",
+      "alt": [
+        "Petit signe de transparence : chacun voit si la branche principale est verte ou rouge."
+      ],
+      "fact": "Un badge rouge depuis des jours en dit long sur l'attention que l'équipe porte à sa CI."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "OPS",
+      "clue": "Les équipes d'exploitation, en abrégé anglais : l'autre moitié du duo.",
+      "alt": [
+        "Serveurs, réseau, astreintes : leur métier, à côté des développeurs."
+      ],
+      "fact": "On parle aussi de « sysadmins » ou d'« exploitants »."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "EMPATHIE",
+      "clue": "Se mettre à la place de l'équipe qui sera réveillée la nuit par son code.",
+      "alt": [
+        "Comprendre les contraintes des autres équipes avant de les juger."
+      ],
+      "fact": "Les devs qui participent aux astreintes écrivent souvent du code plus facile à exploiter."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "BUILD",
+      "clue": "Automatisé, il met fin au « ça marche sur ma machine ».",
+      "alt": [
+        "Étape qu'une équipe rend rapide, car on la lance des dizaines de fois par jour."
+      ],
+      "fact": "L'Extreme Programming conseille qu'il dure moins de dix minutes."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "CALMS",
+      "clue": "Acronyme de cinq lettres qui résume les piliers de la démarche, du C au S.",
+      "alt": [
+        "Il sert de grille pour évaluer où en est une équipe, lettre par lettre."
+      ],
+      "fact": "Jez Humble l'a proposé en ajoutant le L de Lean au CAMS de Damon Edwards et John Willis."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 6,
+      "col": 3,
+      "answer": "LEAN",
+      "clue": "Méthode venue de Toyota : chasser le gaspillage, livrer par petits lots.",
+      "alt": [
+        "Hérité de l'industrie japonaise : réduire les stocks et le travail inutile."
+      ],
+      "fact": "Le système de production de Toyota l'a inspiré dès les années 1950."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
+      "col": 10,
+      "answer": "MUR",
+      "clue": "Celui de la confusion : les devs lancent le code par-dessus, l'exploitation le rattrape.",
+      "alt": [
+        "Celui de la confusion sépare ceux qui écrivent le code de ceux qui le font tourner."
+      ],
+      "fact": "En face, DevOps propose une seule équipe responsable du code jusqu'à la prod."
+    }
+  ]
+}

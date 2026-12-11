@@ -6,6 +6,15 @@ voir_aussi: [ASSERTION, ROUGE, FAIL, BUG]
 docs:
   - titre: JUnit 5 User Guide – Failed Assertions
     url: https://docs.junit.org/5.13.0/user-guide/#writing-tests-assertions
+defis:
+  - affirmation: "Échec et erreur d'un test désignent la même chose."
+    reponse: faux
+    explication: "Échec = assertion fausse ; erreur = exception imprévue."
+    phrase: "Échec = assertion fausse ; erreur = exception imprévue."
+  - affirmation: "Des tests rouges laissés sur la branche principale cachent les nouveaux échecs."
+    reponse: vrai
+    explication: "On ne les voit plus."
+    phrase: "Laisser des tests rouges dans la branche principale : on ne voit plus les nouveaux échecs."
 ---
 
 ## Définition

@@ -1,0 +1,98 @@
+{
+  "theme": "patterns",
+  "level": 1,
+  "title": "Être prévenu",
+  "seed": 7,
+  "dense": true,
+  "mystery": {
+    "answer": "OBSERVATEUR",
+    "clue": "Patron où des abonnés sont prévenus automatiquement quand un sujet change.",
+    "fact": "On l'appelle aussi « publier-s'abonner » quand un intermédiaire relaie les messages."
+  },
+  "words": [
+    {
+      "answer": "SUJET",
+      "clue": "Dans l'Observateur, l'objet surveillé, qui garde la liste de ceux qu'il doit prévenir.",
+      "alt": ["Objet observé : quand son état change, il prévient tous ses abonnés."],
+      "fact": "Il ne connaît d'eux qu'une interface : il ignore leur classe exacte."
+    },
+    {
+      "answer": "ABONNE",
+      "clue": "Objet inscrit auprès d'un sujet pour être prévenu de ses changements.",
+      "alt": ["Celui qui s'inscrit avec `ajouter(this)` et reçoit les nouvelles."],
+      "fact": "S'il oublie de se désinscrire, le sujet le garde en mémoire : une fuite classique."
+    },
+    {
+      "answer": "NOTIFIER",
+      "clue": "Ce que fait le sujet quand il change : appeler `miseAJour()` sur chaque abonné.",
+      "alt": ["Prévenir tous les objets inscrits qu'un changement vient d'avoir lieu."],
+      "fact": "Le faire au milieu d'une modification peut montrer un état à moitié fini."
+    },
+    {
+      "answer": "EVENEMENT",
+      "clue": "Un clic, une commande payée : ce qui arrive et qu'on annonce aux abonnés.",
+      "alt": ["Fait qui vient de se produire, transmis aux objets qui l'écoutent."],
+      "fact": "On le nomme au passé : `CommandePayee`, pas `PayerCommande`."
+    },
+    {
+      "answer": "ECOUTEUR",
+      "clue": "En Java Swing, `ActionListener` en est un : il réagit à un clic.",
+      "alt": ["Nom courant de l'abonné dans les interfaces graphiques : il attend un événement."],
+      "fact": "`addActionListener` l'inscrit : c'est l'Observateur, sous un autre nom."
+    },
+    {
+      "answer": "PUBLIER",
+      "clue": "Envoyer un message sans savoir qui le lira : le côté émetteur d'un bus d'événements.",
+      "alt": ["Dans « ___-s'abonner », l'action de l'émetteur."],
+      "fact": "L'émetteur ne connaît pas ses lecteurs : on peut en ajouter sans le toucher."
+    },
+    {
+      "answer": "PARCOURS",
+      "clue": "Visiter un à un les éléments d'une collection : ce que l'Itérateur rend facile.",
+      "alt": ["Passage sur chaque élément d'une liste, d'un arbre ou d'un ensemble."],
+      "fact": "Un arbre en a plusieurs : en largeur, en profondeur…"
+    },
+    {
+      "answer": "SUIVANT",
+      "clue": "`it.next()` le renvoie : l'élément d'après dans le parcours.",
+      "alt": ["Ce que l'Itérateur donne à chaque appel, tant qu'il en reste."],
+      "fact": "On teste `hasNext()` avant de le demander, sinon une exception tombe à la fin."
+    },
+    {
+      "answer": "ITERATEUR",
+      "clue": "`for (Produit p : panier)` en utilise un sans le montrer.",
+      "alt": ["Objet qui parcourt une collection élément par élément, avec `hasNext()` et `next()`."],
+      "fact": "Modifier la liste pendant son parcours lève une ConcurrentModificationException."
+    },
+    {
+      "answer": "UML",
+      "clue": "Langage de diagrammes où une flèche en pointillés dit qu'une classe en utilise une autre.",
+      "alt": ["Les diagrammes de classes et de séquence de l'Observateur s'y dessinent."],
+      "fact": "Le livre du GoF décrit chaque patron avec un diagramme de ce type (OMT à l'époque)."
+    },
+    {
+      "answer": "YAGNI",
+      "clue": "« Tu n'en auras pas besoin » : n'ajoute pas un Observateur pour un seul abonné.",
+      "alt": ["Principe qui freine l'envie d'ajouter des patrons « au cas où »."],
+      "fact": "On ajoutera le patron le jour où le deuxième besoin arrive vraiment."
+    },
+    {
+      "answer": "SPAGHETTI",
+      "clue": "Code où chaque classe appelle toutes les autres : les événements aident à le démêler.",
+      "alt": ["Plat de pâtes emmêlées : le surnom d'un code sans organisation."],
+      "fact": "Le désordre vient souvent de petits ajouts rapides, jamais rangés."
+    },
+    {
+      "answer": "STRUCTURE",
+      "clue": "Famille de patrons qui assemble les objets : Adaptateur, Façade, Composite…",
+      "alt": ["Une des trois familles du GoF, celle qui organise classes et objets entre eux."],
+      "fact": "Ses patrons parlent de liens entre objets plutôt que de leur création."
+    },
+    {
+      "answer": "ADAPTATEUR",
+      "clue": "Il branche une bibliothèque externe sur l'interface que ton code attend.",
+      "alt": ["Patron qui traduit les appels d'une interface vers une autre."],
+      "fact": "Il évite de laisser l'interface d'une bibliothèque se répandre dans tout le code."
+    }
+  ]
+}

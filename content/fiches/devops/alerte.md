@@ -6,6 +6,15 @@ voir_aussi: [MONITORING, OBSERVABILITE, ROLLBACK, LOG]
 docs:
   - titre: Google SRE Book – Monitoring Distributed Systems
     url: https://sre.google/sre-book/monitoring-distributed-systems/
+defis:
+  - affirmation: "Alerter sur chaque pic de CPU rend l'équipe plus réactive."
+    reponse: faux
+    explication: "On provoque la fatigue des alertes."
+    phrase: "Alerter sur chaque pic de CPU : fatigue des alertes."
+  - affirmation: "Chaque alerte devrait avoir sa procédure."
+    reponse: vrai
+    explication: "Sinon, on est réveillé sans savoir quoi faire."
+    phrase: "Une procédure pour chaque alerte."
 ---
 
 ## Définition

@@ -6,6 +6,15 @@ voir_aussi: [ENVIRONNEMENT, SECRET, YAML]
 docs:
   - titre: The Twelve-Factor App – Configuration
     url: https://12factor.net/fr/config
+defis:
+  - affirmation: "Committer un `.env` avec des mots de passe est sans risque s'il est privé."
+    reponse: faux
+    explication: "On ne commite jamais de secrets."
+    phrase: "Committer un fichier `.env` avec des mots de passe."
+  - affirmation: "On vérifie au démarrage qu'une variable obligatoire est présente."
+    reponse: vrai
+    explication: "Plutôt qu'échouer plus tard."
+    phrase: "Vérifiée au démarrage."
 ---
 
 ## Définition

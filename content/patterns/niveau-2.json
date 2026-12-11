@@ -2,7 +2,8 @@
   "theme": "patterns",
   "level": 2,
   "title": "Assembler les objets",
-  "seed": 22,
+  "seed": 4,
+  "dense": true,
   "mystery": {
     "answer": "COMPOSITION",
     "clue": "« Préférer la ___ à l'héritage » : conseil célèbre du Gang of Four.",
@@ -43,7 +44,7 @@
     },
     {
       "answer": "COMMANDE",
-      "clue": "Transforme une action en objet qu'on peut stocker, annuler ou rejouer.",
+      "clue": "Transforme une action en objet qu'on peut stocker, défaire ou rejouer.",
       "alt": ["Chaque action devient un objet : c'est ce qui rend Ctrl+Z possible."],
       "fact": "Le « annuler / rétablir » des éditeurs de texte s'appuie souvent sur une pile de commandes."
     },
@@ -70,6 +71,42 @@
       "clue": "Confier une tâche à un autre objet plutôt que d'en hériter.",
       "alt": ["Plutôt qu'hériter de Moteur, la Voiture lui passe le travail."],
       "fact": "La délégation est le mécanisme de base de la plupart des patrons de structure."
+    },
+    {
+      "answer": "WRAPPER",
+      "clue": "Objet qui en enveloppe un autre : trois patrons de cette famille diffèrent par leur but.",
+      "alt": ["« Emballage » en anglais : un objet autour d'un autre."],
+      "fact": "Les trois se ressemblent en code ; ce qui les distingue, c'est l'intention : ajouter, traduire ou contrôler."
+    },
+    {
+      "answer": "FLUENT",
+      "clue": "Interface ___ : des méthodes chaînables qui renvoient this.",
+      "alt": ["`requete.select(\"nom\").from(\"client\")` se lit comme une phrase."],
+      "fact": "Le Monteur en utilise souvent une, mais elle peut aussi modifier un objet existant, sans rien construire."
+    },
+    {
+      "answer": "FEUILLE",
+      "clue": "Élément d'un arbre d'objets qui n'a pas d'enfant, comme un fichier dans un dossier.",
+      "alt": ["En bas de l'arbre : elle fait le travail, sans rien contenir."],
+      "fact": "Elle partage l'interface des nœuds qui la contiennent : le code client ne fait pas la différence."
+    },
+    {
+      "answer": "ANNULER",
+      "clue": "Chaque action gardée avec son inverse permet de l'___, comme Ctrl+Z.",
+      "alt": ["`historique.pop().defaire()` : revenir une action en arrière."],
+      "fact": "Garder aussi une pile des actions défaites permet de les rétablir (Ctrl+Y)."
+    },
+    {
+      "answer": "POOL",
+      "clue": "Réserve d'objets coûteux réutilisés au lieu d'être recréés, comme des connexions.",
+      "alt": ["HikariCP en garde un pour les connexions à la base."],
+      "fact": "Contrairement au Poids-mouche, ses objets ne sont pas partagés en même temps : on les emprunte, puis on les rend."
+    },
+    {
+      "answer": "PROFONDE",
+      "clue": "Une copie ___ duplique aussi les objets contenus, pas seulement leurs références.",
+      "alt": ["Le contraire d'une copie superficielle."],
+      "fact": "Piège du Prototype : clone() fait par défaut une copie superficielle, les listes restent partagées."
     }
   ]
 }

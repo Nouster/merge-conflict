@@ -1,0 +1,207 @@
+{
+  "id": "tests-1-3",
+  "theme": "tests",
+  "level": 1,
+  "grid": 3,
+  "title": "Traquer un bug",
+  "dense": true,
+  "width": 12,
+  "height": 15,
+  "mystery": {
+    "answer": "DEBUG",
+    "clue": "Chercher pas à pas la cause d'un défaut, puis la corriger.",
+    "fact": "Le mot vient de « bug » : on retire la bestiole du programme.",
+    "cells": [
+      [
+        2,
+        8
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        8,
+        8
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 3,
+      "answer": "SYMPTOME",
+      "clue": "Ce qu'on voit d'un bug, comme un total faux, et non son origine.",
+      "alt": [
+        "Signe visible d'un défaut : un message d'erreur, un écran vide, un chiffre bizarre."
+      ],
+      "fact": "Corriger seulement lui, par un `if` de rattrapage, laisse le vrai défaut en place."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "CANARD",
+      "clue": "Expliquer son code ligne à ligne à un ___ en plastique : on trouve souvent le bug.",
+      "alt": [
+        "Méthode de débogage : raconter son code à un jouet de bain, à voix haute."
+      ],
+      "fact": "L'idée vient du livre « The Pragmatic Programmer » (1999)."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 5,
+      "col": 7,
+      "answer": "ROUGE",
+      "clue": "Couleur d'un test qui ne passe pas dans l'éditeur ou la CI.",
+      "alt": [
+        "Couleur de la barre de tests quand au moins un test échoue."
+      ],
+      "fact": "Une barre de cette couleur n'est pas une mauvaise nouvelle : le test a fait son travail."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "VERT",
+      "clue": "Couleur d'un test qui passe : le bug est corrigé, et rien d'autre n'a cassé.",
+      "alt": [
+        "Couleur de la barre de tests quand tout passe."
+      ],
+      "fact": "Après un correctif, on relance tous les tests, pas seulement le nouveau."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "BUG",
+      "clue": "Défaut dans le code : le programme ne fait pas ce qu'on attend.",
+      "alt": [
+        "On le signale dans un ticket avec les étapes, le résultat attendu et le résultat obtenu."
+      ],
+      "fact": "Un bug corrigé sans test qui le couvre a de bonnes chances de revenir."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 11,
+      "col": 5,
+      "answer": "PRINTLN",
+      "clue": "`System.out.___(x)` : afficher une variable pour voir ce qui se passe.",
+      "alt": [
+        "Le débogage le plus simple en Java : écrire une valeur dans la console."
+      ],
+      "fact": "Pratique pour un coup d'œil, mais à retirer avant de livrer le code."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 13,
+      "col": 4,
+      "answer": "FAIL",
+      "clue": "`___(\"ne doit pas arriver\")` : fait échouer le test à coup sûr.",
+      "alt": [
+        "Méthode de JUnit qui marque le test en échec, avec un message."
+      ],
+      "fact": "On la place souvent dans une branche de code qui ne devrait jamais être atteinte."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 14,
+      "col": 7,
+      "answer": "ECHEC",
+      "clue": "Un test en ___ : son assertion était fausse, il signale un problème.",
+      "alt": [
+        "Résultat d'un test dont la vérification ne tient pas."
+      ],
+      "fact": "Le message de JUnit donne la valeur attendue, la valeur obtenue et la ligne fautive."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "HYPOTHESE",
+      "clue": "« Le prix est faux parce que la remise s'applique deux fois » : on la teste.",
+      "alt": [
+        "Idée sur l'origine d'un bug, que l'on confirme ou rejette par une expérience."
+      ],
+      "fact": "Déboguer, c'est un peu la méthode scientifique : on en fait une, on la vérifie, on recommence."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "MINIMAL",
+      "clue": "Exemple ___ : le plus petit code qui reproduit encore le bug.",
+      "alt": [
+        "Se dit d'un cas réduit à l'essentiel, sans rien d'inutile autour du défaut."
+      ],
+      "fact": "En le construisant, on trouve souvent la cause avant d'avoir fini."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "CORRECTIF",
+      "clue": "Modification du code qui répare un bug.",
+      "alt": [
+        "Le changement que l'on livre une fois l'origine du défaut trouvée."
+      ],
+      "fact": "Bonne pratique : écrire d'abord un test qui échoue à cause du bug, puis lui."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "REPRODUCTIBLE",
+      "clue": "Se dit d'un bug qui se produit à chaque fois avec les mêmes étapes.",
+      "alt": [
+        "Un bug l'est quand on sait le faire réapparaître sur demande."
+      ],
+      "fact": "Un bug qui ne l'est pas est le pire à corriger : on ne sait jamais s'il a vraiment disparu."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "CAUSE",
+      "clue": "L'origine réelle d'un bug, souvent loin de l'endroit où il se voit.",
+      "alt": [
+        "Ce qu'on cherche à trouver derrière le symptôme, pour corriger au bon endroit."
+      ],
+      "fact": "La technique des « cinq pourquoi » remonte pas à pas jusqu'à elle."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 11,
+      "answer": "BREAKPOINT",
+      "clue": "Point d'arrêt posé sur une ligne : le programme s'y fige dans le débogueur.",
+      "alt": [
+        "Clic dans la marge de l'éditeur : l'exécution s'arrêtera ici, variables visibles."
+      ],
+      "fact": "On peut le rendre conditionnel : il ne s'arrête que si `i == 42`, par exemple."
+    }
+  ]
+}

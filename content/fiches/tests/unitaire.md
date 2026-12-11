@@ -8,6 +8,15 @@ docs:
     url: https://docs.junit.org/5.13.0/user-guide/
   - titre: Martin Fowler – Unit Test
     url: https://martinfowler.com/bliki/UnitTest.html
+defis:
+  - affirmation: "Un test unitaire qui touche une vraie base devient lent et fragile."
+    reponse: vrai
+    explication: "Il doit rester isolé."
+    phrase: "Toucher une vraie base ou le réseau : le test devient lent et fragile."
+  - affirmation: "Un test unitaire doit vérifier les détails internes plutôt que le comportement visible."
+    reponse: faux
+    explication: "Le moindre refactoring casserait les tests."
+    phrase: "Tester les détails internes au lieu du comportement visible : le moindre refactoring casse les tests."
 ---
 
 ## Définition

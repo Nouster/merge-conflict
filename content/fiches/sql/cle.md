@@ -6,6 +6,15 @@ voir_aussi: [ETRANGERE, INDEX, TABLE, LIGNE]
 docs:
   - titre: Documentation PostgreSQL – Constraints
     url: https://www.postgresql.org/docs/current/ddl-constraints.html
+defis:
+  - affirmation: "Un e-mail fait une bonne clé primaire."
+    reponse: faux
+    explication: "Il peut changer ; on préfère un identifiant technique stable."
+    phrase: "Utiliser une donnée qui peut changer (e-mail, numéro de téléphone) comme clé primaire."
+  - affirmation: "Une clé primaire est unique et jamais `NULL`."
+    reponse: vrai
+    explication: "C'est ce qui identifie la ligne."
+    phrase: "Unique, jamais `NULL`."
 ---
 
 ## Définition

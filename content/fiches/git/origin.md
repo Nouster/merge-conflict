@@ -6,6 +6,15 @@ voir_aussi: [REMOTE, CLONE, PUSH, FETCH]
 docs:
   - titre: Documentation Git – git remote
     url: https://git-scm.com/docs/git-remote
+defis:
+  - affirmation: "`origin` est un mot-clé spécial de Git."
+    reponse: faux
+    explication: "C'est une simple convention, renommable."
+    phrase: "Une simple convention, renommable."
+  - affirmation: "Dans un fork cloné, `origin` désigne le fork, pas le projet original."
+    reponse: vrai
+    explication: "L'original s'appelle souvent `upstream`."
+    phrase: "Supposer que `origin` est le projet d'origine dans un fork : c'est le fork."
 ---
 
 ## Définition

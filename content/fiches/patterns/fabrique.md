@@ -6,6 +6,15 @@ voir_aussi: [CREATION, SINGLETON, STRATEGIE]
 docs:
   - titre: Refactoring.Guru – Fabrique
     url: https://refactoring.guru/fr/design-patterns/factory-method
+defis:
+  - affirmation: "Une fabrique doit renvoyer `null` pour un type inconnu."
+    reponse: faux
+    explication: "Mieux vaut lever une exception claire."
+    phrase: "Renvoyer `null` pour un type inconnu au lieu de lever une exception claire."
+  - affirmation: "Avec une fabrique, l'appelant dépend de l'interface, pas des classes concrètes."
+    reponse: vrai
+    explication: "On peut changer d'implémentation sans le toucher."
+    phrase: "L'appelant dépend de l'interface, pas des classes concrètes."
 ---
 
 ## Définition

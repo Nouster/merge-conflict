@@ -1,0 +1,243 @@
+{
+  "id": "devops-2-4",
+  "theme": "devops",
+  "level": 2,
+  "grid": 4,
+  "title": "Lancer des conteneurs",
+  "dense": true,
+  "width": 13,
+  "height": 14,
+  "mystery": {
+    "answer": "EPHEMERE",
+    "clue": "Un conteneur l'est : supprimé, il emporte avec lui tout ce qu'il a écrit.",
+    "fact": "On le traite comme du bétail, pas comme un animal de compagnie : il est remplaçable.",
+    "cells": [
+      [
+        6,
+        9
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        13,
+        7
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        5,
+        12
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "answer": "MAPPING",
+      "clue": "`-p 8080:80` : relier un port de l'hôte à un port interne.",
+      "alt": [
+        "Correspondance entre le port de la machine et celui de l'appli isolée."
+      ],
+      "fact": "À gauche le port de l'hôte, à droite celui de l'intérieur : on les inverse souvent."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 2,
+      "col": 7,
+      "answer": "VOLUME",
+      "clue": "Seul endroit où écrire les données à garder quand l'instance est recréée.",
+      "alt": [
+        "`-v pgdata:/var/lib/postgresql/data` : un ___ nommé."
+      ],
+      "fact": "Docker le range sous `/var/lib/docker/volumes` sur l'hôte."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "STDOUT",
+      "clue": "`logs` affiche ce que l'appli écrit sur ce flux de sortie.",
+      "alt": [
+        "La sortie standard ; un fichier de log interne, lui, reste invisible de l'extérieur."
+      ],
+      "fact": "La sortie d'erreur, `stderr`, est collectée de la même façon."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "CGROUP",
+      "clue": "Mécanisme du noyau Linux qui plafonne le CPU et la mémoire d'un processus isolé.",
+      "alt": [
+        "`--memory 512m` s'appuie dessus pour plafonner la RAM."
+      ],
+      "fact": "Les namespaces isolent ce qu'on voit, celui-ci limite ce qu'on consomme."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 5,
+      "answer": "SANSETAT",
+      "clue": "Une appli conçue ainsi peut être tuée et relancée sans rien perdre.",
+      "alt": [
+        "Stateless en anglais : aucune donnée locale importante."
+      ],
+      "fact": "Les données vivent ailleurs : base, cache partagé, stockage objet."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "INSPECT",
+      "clue": "`___ api` : tout le détail en JSON : adresse IP, variables, réseau.",
+      "alt": [
+        "Commande qui affiche la configuration complète d'une image ou d'un réseau."
+      ],
+      "fact": "`--format '{{.State.Status}}'` en extrait un seul champ."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "HEALTHCHECK",
+      "clue": "Instruction qui teste régulièrement si l'appli répond : healthy ou unhealthy.",
+      "alt": [
+        "`--health-cmd \"curl -f localhost/health\"` : un contrôle de santé intégré."
+      ],
+      "fact": "Compose peut attendre qu'un service soit sain avant de démarrer le suivant."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 13,
+      "col": 1,
+      "answer": "CONTENEUR",
+      "clue": "Processus isolé, qui croit être seul sur la machine.",
+      "alt": [
+        "On en lance dix depuis la même image, chacun avec ses propres fichiers."
+      ],
+      "fact": "Il partage le noyau de l'hôte : il démarre bien plus vite qu'une machine virtuelle."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "MONTAGE",
+      "clue": "`-v $(pwd):/app` : partager un dossier de l'hôte avec l'intérieur.",
+      "alt": [
+        "Bind mount en anglais : un dossier local visible à l'intérieur."
+      ],
+      "fact": "Pratique en dev pour voir ses modifications sans tout reconstruire."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "COMPOSE",
+      "clue": "`up -d` lance tous les services décrits dans son fichier YAML.",
+      "alt": [
+        "Outil pour décrire l'appli, sa base et son cache dans un seul fichier."
+      ],
+      "fact": "Depuis la v2, on l'appelle avec `docker compose`, sans tiret."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 4,
+      "col": 12,
+      "answer": "DETACHE",
+      "clue": "Mode `-d` : lancé en arrière-plan, il rend la main au terminal.",
+      "alt": [
+        "Option qui lance l'appli sans bloquer le terminal."
+      ],
+      "fact": "Pour revoir ce qu'il affiche, on utilise `docker logs -f`."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "PS",
+      "clue": "`___ -a` liste tout ce qui tourne, et aussi ce qui s'est arrêté.",
+      "alt": [
+        "Deux lettres, comme la commande Unix qui liste les processus."
+      ],
+      "fact": "Ajouter `--format` permet de n'afficher que les colonnes utiles."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 6,
+      "answer": "ATTACH",
+      "clue": "`___ api` : rebrancher son terminal sur une appli lancée en arrière-plan.",
+      "alt": [
+        "Le contraire de `-d` : voir en direct ce que l'appli affiche."
+      ],
+      "fact": "Ctrl+P puis Ctrl+Q permet de repartir sans arrêter le conteneur."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 7,
+      "col": 4,
+      "answer": "RESTART",
+      "clue": "`--___ unless-stopped` : relancer l'appli si elle plante.",
+      "alt": [
+        "Politique qui relance automatiquement un processus arrêté tout seul."
+      ],
+      "fact": "`on-failure:5` limite à cinq tentatives."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 8,
+      "col": 9,
+      "answer": "DOCKER",
+      "clue": "L'outil qui a rendu les conteneurs populaires en 2013.",
+      "alt": [
+        "Sa ligne de commande dialogue avec un démon qui fait le vrai travail."
+      ],
+      "fact": "Il est né chez dotCloud, une petite société d'hébergement."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 10,
+      "col": 1,
+      "answer": "EXEC",
+      "clue": "`___ -it api sh` : ouvrir un shell dans l'appli qui tourne.",
+      "alt": [
+        "Lancer une commande de plus à l'intérieur d'une instance déjà démarrée."
+      ],
+      "fact": "Ce qu'on y change à la main disparaît au prochain redémarrage."
+    }
+  ]
+}

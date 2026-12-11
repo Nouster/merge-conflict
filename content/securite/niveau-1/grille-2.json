@@ -1,0 +1,98 @@
+{
+  "theme": "securite",
+  "level": 1,
+  "title": "Protéger ses comptes",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "GESTIONNAIRE",
+    "clue": "Logiciel qui crée, retient et remplit un secret différent pour chaque site.",
+    "fact": "Bitwarden, KeePassXC ou celui du navigateur : un seul secret à retenir, celui qui ouvre tout."
+  },
+  "words": [
+    {
+      "answer": "PHRASE",
+      "clue": "« cheval-agrafe-batterie-correct » : plusieurs mots au hasard, faciles à retenir.",
+      "alt": ["Une ___ de passe : quatre ou cinq mots tirés au sort valent mieux qu'un mot tordu."],
+      "fact": "Quatre mots tirés dans un lexique de 7 776 donnent déjà plus de 50 bits de hasard."
+    },
+    {
+      "answer": "LONGUEUR",
+      "clue": "Le critère qui compte le plus : chaque caractère en plus multiplie les essais.",
+      "alt": ["L'ANSSI conseille au moins 12 caractères : c'est sur elle qu'on gagne le plus."],
+      "fact": "Passer de 8 à 12 caractères multiplie par des millions le nombre de combinaisons."
+    },
+    {
+      "answer": "COFFRE",
+      "clue": "Fichier chiffré qui garde tous tes secrets, ouvert par un seul secret maître.",
+      "alt": ["Le ___-fort numérique d'un gestionnaire : tout y est chiffré sur ton appareil."],
+      "fact": "Perdre le secret maître, c'est souvent perdre le contenu : personne ne peut l'ouvrir."
+    },
+    {
+      "answer": "ENTROPIE",
+      "clue": "Mesure en bits de l'imprévisibilité d'un secret.",
+      "alt": ["40 bits de ___ : environ mille milliards de combinaisons à essayer."],
+      "fact": "Un secret choisi par un humain en a bien moins qu'il ne croit : on suit des habitudes."
+    },
+    {
+      "answer": "DICTIONNAIRE",
+      "clue": "Attaque qui essaie d'abord les mots et secrets les plus courants.",
+      "alt": ["Soleil2024! y tombe vite : l'attaquant essaie les mots connus et leurs variantes."],
+      "fact": "Les listes utilisées viennent des fuites passées : des milliards de vrais secrets."
+    },
+    {
+      "answer": "PASSKEY",
+      "clue": "Connexion sans secret : une clé gardée sur l'appareil, débloquée par empreinte.",
+      "alt": ["Clé d'accès FIDO2 liée au site : un faux site ne peut pas la récupérer."],
+      "fact": "Apple, Google et Microsoft la proposent depuis 2022 ; le secret ne quitte jamais l'appareil."
+    },
+    {
+      "answer": "OUBLI",
+      "clue": "Le trou de mémoire qui mène au lien de récupération : une porte à bien protéger.",
+      "alt": ["Une procédure de récupération faible annule un secret fort."],
+      "fact": "Le lien envoyé doit expirer vite et ne servir qu'une fois."
+    },
+    {
+      "answer": "REUTILISER",
+      "clue": "Prendre le même secret pour plusieurs sites : une fuite ouvre tous les comptes.",
+      "alt": ["La faute la plus courante : le secret du forum sert aussi pour la banque."],
+      "fact": "Les sites de vérification de fuites montrent que la plupart des gens ont déjà été exposés."
+    },
+    {
+      "answer": "STUFFING",
+      "clue": "Credential ___ : essayer en masse sur un site les identifiants volés ailleurs.",
+      "alt": ["Attaque qui rejoue des couples e-mail et secret issus d'une fuite."],
+      "fact": "Elle marche à cause d'une seule habitude : le même secret partout."
+    },
+    {
+      "answer": "MOTDEPASSE",
+      "clue": "Ce qu'on sait, par opposition à ce qu'on a ou ce qu'on est.",
+      "alt": ["« 123456 » reste en tête des plus utilisés, chaque année."],
+      "fact": "Le premier facteur d'authentification, et le plus souvent volé."
+    },
+    {
+      "answer": "HACHAGE",
+      "clue": "Le site garde son résultat, jamais le secret en clair.",
+      "alt": ["Une empreinte à sens unique : on ne remonte pas au secret."],
+      "fact": "À la connexion, le site recalcule l'empreinte et compare les deux."
+    },
+    {
+      "answer": "MFA",
+      "clue": "Un code reçu sur le téléphone en plus du secret : c'est elle.",
+      "alt": ["Même si le secret fuit, l'attaquant n'a pas ton téléphone."],
+      "fact": "Microsoft estime qu'elle bloque plus de 99 % des piratages de comptes automatisés."
+    },
+    {
+      "answer": "SEL",
+      "clue": "Valeur aléatoire ajoutée avant de hacher, différente pour chaque compte.",
+      "alt": ["Grâce à lui, deux personnes au même secret n'ont pas la même empreinte."],
+      "fact": "Il rend inutiles les tables précalculées d'empreintes."
+    },
+    {
+      "answer": "SSO",
+      "clue": "Une seule connexion pour toutes les applis de l'entreprise : moins de secrets à retenir.",
+      "alt": ["« Se connecter avec le compte de l'école » : l'authentification unique."],
+      "fact": "Quand on quitte l'entreprise, couper ce compte ferme toutes les portes d'un coup."
+    }
+  ]
+}

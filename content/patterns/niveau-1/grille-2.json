@@ -1,0 +1,98 @@
+{
+  "theme": "patterns",
+  "level": 1,
+  "title": "Anatomie d'un patron",
+  "seed": 78,
+  "dense": true,
+  "mystery": {
+    "answer": "PATRON",
+    "clue": "Solution éprouvée et nommée à un problème de conception qui revient souvent.",
+    "fact": "En anglais, on dit « design pattern » ; le mot français vient du patron de couture."
+  },
+  "words": [
+    {
+      "answer": "INTENTION",
+      "clue": "Première rubrique d'un patron dans le livre du GoF : en une phrase, ce qu'il permet.",
+      "alt": ["Le « à quoi ça sert » d'un patron, résumé en une phrase."],
+      "fact": "Deux patrons au code presque identique peuvent différer seulement par elle : Proxy et Décorateur."
+    },
+    {
+      "answer": "PROBLEME",
+      "clue": "Ce qu'un patron résout : une difficulté de conception qui revient d'un projet à l'autre.",
+      "alt": ["Sans lui, appliquer un patron n'a pas de sens : on cherche d'abord ce qui coince."],
+      "fact": "Partir de lui, et pas du patron, évite d'en mettre partout « pour faire propre »."
+    },
+    {
+      "answer": "SOLUTION",
+      "clue": "Dans un patron, la partie qui décrit les classes, leurs rôles et leurs liens.",
+      "alt": ["La réponse générique d'un patron, à adapter à chaque projet."],
+      "fact": "Ce n'est pas du code à copier : c'est un plan qu'on adapte au contexte."
+    },
+    {
+      "answer": "CONSEQUENCE",
+      "clue": "Avantages et inconvénients d'un patron, listés pour décider s'il vaut le coup.",
+      "alt": ["Rubrique qui dit ce qu'un patron coûte : plus de classes, plus d'indirection…"],
+      "fact": "Tout patron en a : souplesse gagnée contre complexité ajoutée."
+    },
+    {
+      "answer": "CONTEXTE",
+      "clue": "La situation dans laquelle un patron s'applique, et celle où il ne s'applique pas.",
+      "alt": ["Les conditions d'usage d'un patron : taille du projet, besoins de changement…"],
+      "fact": "Un bon patron dans un mauvais contexte devient un anti-patron."
+    },
+    {
+      "answer": "CATALOGUE",
+      "clue": "Le livre du GoF en est un : 23 patrons rangés par famille, chacun décrit pareil.",
+      "alt": ["Recueil de patrons classés, où l'on cherche celui qui convient à son problème."],
+      "fact": "Le site Refactoring.Guru en propose un en français, avec des exemples en Java."
+    },
+    {
+      "answer": "JARGON",
+      "clue": "« On met un Observateur » : les patrons donnent aux équipes ce vocabulaire commun.",
+      "alt": ["Ensemble de noms partagés qui permet de décrire une conception en deux mots."],
+      "fact": "C'est un de leurs grands apports : on se comprend plus vite en revue de code."
+    },
+    {
+      "answer": "IDIOME",
+      "clue": "Tournure propre à un langage, plus petite qu'un patron, comme try-with-resources en Java.",
+      "alt": ["Façon habituelle d'écrire une chose dans un langage donné."],
+      "fact": "Un patron se transpose d'un langage à l'autre ; lui reste attaché au sien."
+    },
+    {
+      "answer": "GOF",
+      "clue": "Gamma, Helm, Johnson et Vlissides : la « bande des quatre », en sigle anglais.",
+      "alt": ["Sigle du « Gang of Four », les quatre auteurs du livre de référence de 1994."],
+      "fact": "Leur livre est l'un des plus cités de l'informatique."
+    },
+    {
+      "answer": "KISS",
+      "clue": "« Keep it simple » : face à deux solutions, on garde la plus simple qui marche.",
+      "alt": ["Principe qui rappelle qu'un patron n'a de valeur que s'il simplifie."],
+      "fact": "Il met en garde contre l'excès de patrons autant que contre le code brouillon."
+    },
+    {
+      "answer": "SINGLETON",
+      "clue": "Le patron le plus connu, et le plus critiqué : une seule instance pour toute l'appli.",
+      "alt": ["Patron de création souvent cité comme anti-patron quand il sert de variable globale."],
+      "fact": "Il complique les tests : on ne peut pas facilement remplacer l'instance unique."
+    },
+    {
+      "answer": "FABRIQUE",
+      "clue": "Patron de création : une méthode décide quelle classe instancier.",
+      "alt": ["Patron qui sépare le code qui crée les objets du code qui les utilise."],
+      "fact": "Le livre du GoF en distingue deux : la méthode de fabrique et la fabrique abstraite."
+    },
+    {
+      "answer": "STRATEGIE",
+      "clue": "Patron de comportement : un algorithme qu'on remplace par un autre sans toucher au code.",
+      "alt": ["Patron où plusieurs façons de faire partagent une interface et s'échangent."],
+      "fact": "En Java moderne, une simple lambda suffit souvent à l'écrire."
+    },
+    {
+      "answer": "CREATION",
+      "clue": "Une des trois familles du GoF, avec structure et comportement.",
+      "alt": ["Famille des patrons qui s'occupent de fabriquer les objets."],
+      "fact": "Singleton, Fabrique, Monteur et Prototype en font partie."
+    }
+  ]
+}
