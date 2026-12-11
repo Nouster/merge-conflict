@@ -52,8 +52,7 @@
     "name": "Web & API",
     "short": "Web/API",
     "branch": "feature/web",
-    "available": false,
-    "preview": true,
+    "available": true,
     "color": "#f778ba"
   },
   {
@@ -61,8 +60,7 @@
     "name": "Sécurité",
     "short": "Sécurité",
     "branch": "feature/securite",
-    "available": false,
-    "preview": true,
+    "available": true,
     "color": "#ffa657"
   },
   {
@@ -70,8 +68,7 @@
     "name": "Infrastructure as Code",
     "short": "IaC",
     "branch": "feature/iac",
-    "available": false,
-    "preview": true,
+    "available": true,
     "color": "#a2d955"
   }
 ]

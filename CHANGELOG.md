@@ -6,12 +6,9 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
-- feat: IaC now has 5 grids per level instead of 1 (writing a playbook, the inventory, first steps with Terraform, why code your infrastructure, Ansible variables, organising a role, Terraform state, modules and variables, testing your infrastructure, images and environments, GitOps and pipelines, governance and costs), with 135 new notion cards. Each grid mixes new notions with a few you have already met, clued from a different angle
-- feat: Sécurité now has 5 grids per level instead of 1 (levels 1 to 3: protecting your accounts, spotting scams, malicious software, personal data, injections, sessions and cookies, access control, applied cryptography, securing dependencies, responding to an intrusion, threat modelling, hardening an application), with 138 new notion cards. Each grid mixes new notions with a few you have already met, clued from a different angle
-- feat: Web now has 5 grids per level instead of 1 (levels 1 to 3: reading an address, status codes, the browser at work, JSON syntax, designing API URLs, formats and headers, coding an API in Java, documenting an API, performance, real-time streams, network debugging, long tasks and messaging), with 137 new notion cards. Each grid mixes new notions with a few you have already met, clued from a different angle
-
 ## v1.5.0 · Grid Sets & Career
 
+- feat: Three new branches are open: Web & API, Sécurité and Infrastructure as Code, each with 3 levels of 5 grids (from reading a web address to real-time streams, from protecting your accounts to threat modelling, from a first playbook to GitOps), their notion cards and their own soundtrack
 - fix: On a busy device, the intro chimes and the home music now stay exactly in time when you tap « Jouer → »
 - feat: SQL now has 5 grids per level instead of 1 (filtering, creating tables, counting and sorting, joins of every kind, clean data, data modelling, window functions, transactions, performance, security), with 123 new notion cards. Each grid mixes new notions with a few you have already met, clued from a different angle
 - feat: Branch stickers on your profile: a round Contributeur·rice sticker for a merged level, a Reviewer hexagon for two, a golden Owner shield for the whole branch, each labelled « merged » and peeling on with a « nouveau » tag when you earn it. The level details tell you how many grids are left for your next badge
@@ -32,7 +29,6 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - fix: Cleaner home bar: the green ⎇ logo, which looked like a button but did nothing, is gone
 - fix: Cleaner icons in the profile menu, the same on every device (no more emoji on iPhone)
 - feat: A short merge jingle now opens the game: tap « Jouer → » and the MERGE / CONFLICT letters merge into one, three bells ring and the home music starts right on the merge
-- feat: Three new branches are coming: Web & API, Sécurité and Infrastructure as Code now show on the home git graph as locked « bientôt » branches, each with its own colour and soundtrack ready for when they open
 - feat: The home screen no longer ends with the number of grids, so it stops at the last branch
 - feat: New top bar, like an app: back arrow, grid title with the words found, and your avatar with a ring in your grade colour that opens your profile menu (profile, notion cards, git log, give up). Score, combo, tokens and errors sit on their own row and bounce when they change, an error that breaks your combo says so, and a promotion during a grid now shows as a short bubble under your avatar
 - feat: Finishing the git init tutorial now unlocks its 5 notion cards (COMMIT, GIT, BRANCH, MERGE and INIT) and promotes you to Stagiaire, and the home screen shows how far you are from your next grade, up to Junior
