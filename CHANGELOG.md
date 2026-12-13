@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: Finding the final merge word before finishing the grid no longer skips the end effect: the green wave, the gold cells and « All checks have passed » now play when you complete the grid
 - feat: The Patch notes page is shorter: only the latest release is open, older ones fold away under their title and unfold with a tap, and a « Tout déplier / Tout replier » button opens or closes them all
 
 - feat: Tap or hover the score, combo, tokens and errors in the top bar to see what each one means (combo ladder, what your tokens can buy, how many errors you can still make). One bubble at a time, Esc or a second tap closes it

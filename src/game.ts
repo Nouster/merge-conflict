@@ -1078,8 +1078,7 @@ export class Game {
       return;
     }
     if (this.words.every((x) => x.solved)) {
-      if (this.mysteryFound) this.finish(reducedMotion() ? 900 : end + 900);
-      else this.askMystery(reducedMotion() ? 0 : end + 250);
+      this.askMystery(reducedMotion() ? 0 : end + 250);
     } else if (!this.finished && this.words[this.current.word].solved) {
       this.nextWord(1);
     }
@@ -1366,19 +1365,21 @@ export class Game {
    */
   private askMystery(delay = 0) {
     this.emit({ type: "allSolved" });
-    this.mysteryBox.classList.add("pending");
+    const early = this.mysteryFound; // merge final déjà trouvé : on joue quand même l'effet, puis on termine
+    if (!early) this.mysteryBox.classList.add("pending");
     document.documentElement.classList.add("typing-off"); // plus rien à taper dans la grille : le clavier laisse la place
-    this.say("Grille validée, tous les tests passent. Il reste le merge final.");
+    this.say(early ? "Grille validée, tous les tests passent." : "Grille validée, tous les tests passent. Il reste le merge final.");
     const n = this.words.length;
     const boardWrap = this.fx.el.parentElement!;
     const golds = [...this.cells.values()].filter((c) => c.mystery.length).sort((a, b) => a.mystery[0] - b.mystery[0]);
-    const pr = this.prCard(true);
-    const { head } = pr;
-    this.prReady = pr;
+    const pr = early ? null : this.prCard(true);
+    const head = pr?.head;
+    if (pr) this.prReady = pr;
     const banner = h("div", { class: "checks-banner" }, "✓ All checks have passed ", h("small", {}, `· ${n}/${n} mots`));
     const openPr = () => {
-      if (this.finished || this.mysteryFound) return;
-      this.mysteryBox.prepend(head);
+      if (this.finished) return;
+      if (early) return this.finish(300);
+      this.mysteryBox.prepend(head!);
       this.mysteryBox.classList.add("pr-ready");
       for (const c of golds) c.el.classList.add("gold-ready");
       // On ne descend que si la PR est hors de vue, et juste assez pour garder le bas de la grille visible
