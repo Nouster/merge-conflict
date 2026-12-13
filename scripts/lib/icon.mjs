@@ -1,45 +1,13 @@
-// Icône de l'app (#115) : les marqueurs de conflit, M du côté HEAD, C du côté theirs.
-//   <<< M
-//   ===
-//   >>> C
-// Dessinée en formes géométriques (pas de police) : le rendu est le même partout.
+// Icône de l'app (#115) : logo « cellule fusion », rendu en trois variantes.
 
 const BG = "#0d1117";
-const OURS = "#3fb950";
-const SEP = "#8b949e";
-const THEIRS = "#f85149";
-const TEXT = "#e6edf3";
-const GOLD = "#f0b429";
 
-const ROWS = [150, 256, 362]; // centres des trois lignes
-const line = (d, color, w) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-
-/** Trois chevrons « < » ou « > » à partir de x, centrés sur y. */
-function chevrons(x, y, dir, color) {
-  const w = 44, h = 66, gap = 14;
-  return [0, 1, 2]
-    .map((i) => {
-      const x0 = x + i * (w + gap);
-      return dir === "<"
-        ? line(`M${x0 + w} ${y - h / 2} L${x0} ${y} L${x0 + w} ${y + h / 2}`, color, 17)
-        : line(`M${x0} ${y - h / 2} L${x0 + w} ${y} L${x0} ${y + h / 2}`, color, 17);
-    })
-    .join("");
-}
-
-/** « === » : trois signes égal. */
-function equals(x, y) {
-  const pitch = 58, w = 30; // traits courts : les bouts arrondis ne se touchent pas
-  return [0, 1, 2].map((i) => line(`M${x + 7 + i * pitch} ${y - 13} h${w} M${x + 7 + i * pitch} ${y + 13} h${w}`, SEP, 14)).join("");
-}
+// Logo « cellule fusion » validé (project-files/logo/logo-icone.svg), sans son fond.
+const ARTWORK = "<rect x=\"60\" y=\"60\" width=\"120\" height=\"120\" rx=\"24\" fill=\"#161b22\" stroke=\"#30363d\" stroke-width=\"6\"/><rect x=\"60\" y=\"196\" width=\"120\" height=\"120\" rx=\"24\" fill=\"#161b22\" stroke=\"#30363d\" stroke-width=\"6\"/><rect x=\"60\" y=\"332\" width=\"120\" height=\"120\" rx=\"24\" fill=\"#161b22\" stroke=\"#30363d\" stroke-width=\"6\"/><rect x=\"196\" y=\"60\" width=\"120\" height=\"120\" rx=\"24\" fill=\"#161b22\" stroke=\"#30363d\" stroke-width=\"6\"/><rect x=\"196\" y=\"196\" width=\"120\" height=\"120\" rx=\"24\" fill=\"#161b22\" stroke=\"#30363d\" stroke-width=\"6\"/><rect x=\"196\" y=\"332\" width=\"120\" height=\"120\" rx=\"24\" fill=\"#161b22\" stroke=\"#30363d\" stroke-width=\"6\"/><rect x=\"332\" y=\"60\" width=\"120\" height=\"120\" rx=\"24\" fill=\"#161b22\" stroke=\"#30363d\" stroke-width=\"6\"/><rect x=\"332\" y=\"196\" width=\"120\" height=\"120\" rx=\"24\" fill=\"#161b22\" stroke=\"#30363d\" stroke-width=\"6\"/><rect x=\"332\" y=\"332\" width=\"120\" height=\"120\" rx=\"24\" fill=\"#161b22\" stroke=\"#30363d\" stroke-width=\"6\"/><g fill=\"none\" stroke-width=\"20\" stroke-linecap=\"round\"><path d=\"M120 120 C120 210 256 170 256 256\" stroke=\"#3fb950\"/><path d=\"M392 120 C392 210 256 170 256 256\" stroke=\"#f85149\"/><path d=\"M256 256 V392\" stroke=\"#f0b429\"/></g><circle cx=\"120\" cy=\"120\" r=\"24\" fill=\"#3fb950\"/><circle cx=\"392\" cy=\"120\" r=\"24\" fill=\"#f85149\"/><circle cx=\"256\" cy=\"256\" r=\"30\" fill=\"#f0b429\" stroke=\"#0d1117\" stroke-width=\"8\"/><circle cx=\"256\" cy=\"392\" r=\"24\" fill=\"#f0b429\"/>";
 
 /** Le dessin, dans un carré de 512. */
 export function artwork() {
-  const x = 70;
-  const m = `M300 ${ROWS[0] + 56} V${ROWS[0] - 56} L356 ${ROWS[0] + 10} L412 ${ROWS[0] - 56} V${ROWS[0] + 56}`;
-  const cy = ROWS[2];
-  const c = `M${426} ${cy - 34} A56 58 0 1 0 ${426} ${cy + 34}`;
-  return [chevrons(x, ROWS[0], "<", OURS), line(m, TEXT, 26), equals(x, ROWS[1]), chevrons(x, ROWS[2], ">", THEIRS), line(c, GOLD, 26)].join("");
+  return ARTWORK;
 }
 
 /**
