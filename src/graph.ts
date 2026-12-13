@@ -18,7 +18,6 @@ const DRAWN_KEY = "merge-conflict:graph-drawn";
 
 /** #147 : le graph se dessine à la première ouverture de l'accueil de la visite (session), jamais avec « réduire les animations ». */
 export function takeGraphDraw(): boolean {
-  if (reducedMotion()) return false;
   try {
     if (sessionStorage.getItem(DRAWN_KEY)) return false;
     sessionStorage.setItem(DRAWN_KEY, "1");
@@ -34,7 +33,7 @@ const hashOf = (s: string) => {
   return x.toString(16).padStart(8, "0").slice(0, 7);
 };
 /** Ouverture animée (#147) : environ 1,2 s pour poser toutes les lignes, 1,5 s avec les dernières animations. */
-export const DRAW_MS = 1200;
+export const DRAW_MS = 2400; // PROTOTYPE : durée de l'ouverture animée (ggintro.ts)
 
 /** Lignes du graph, de haut en bas. Exporté pour les tests unitaires de mise en page. */
 export interface Row {
@@ -212,6 +211,7 @@ export function gitGraph(
         for (let j = 0; j < info.total; j++) {
           const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
           path.setAttribute("d", arcPath(j, info.total));
+          path.setAttribute("pathLength", "1");
           path.setAttribute("class", `arc${j < info.done ? " on" : ""}${ev === "grid" && j === info.done - 1 ? " new" : ""}`);
           ring.append(path);
         }
@@ -387,7 +387,7 @@ export function gitGraph(
 
   const graph = h(
     "div",
-    { class: `gitgraph${draw ? " gg-draw" : ""}${just.length ? " gg-progress" : ""}` },
+    { class: `gitgraph${draw ? " gg-motion" : ""}${just.length ? " gg-progress" : ""}` },
     h("div", { class: "gg-lines", "aria-hidden": "true" }, ...lines),
     h("ol", { class: "gg-list", "aria-label": "Branches et niveaux" }, ...rows),
     // #148 Message quand une branche vient d'être mergée dans main

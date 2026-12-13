@@ -1814,3 +1814,12 @@ html.reduce-motion .gg-spark, html.reduce-motion .gg-pulse3 { display: none; ani
   .gg-spark { display: none; }
   .gg-pulse3 { animation: none !important; }
 }
+
+/* PROTOTYPE · ouverture animée du git graph (src/ggintro.ts) : état de départ, Motion amène chaque pièce à sa place */
+.gitgraph.gg-motion .gg-seg:not(.gg-dash) { clip-path: inset(0 0 100% 0); }
+.gitgraph.gg-motion .gg-seg.gg-dash, .gitgraph.gg-motion .gg-txt, .gitgraph.gg-motion .gg-headbtn { opacity: 0; }
+.gitgraph.gg-motion .gg-row > .gg-node { transform: translate(-50%, -50%) scale(0); }
+.gitgraph.gg-motion .gg-ring .arc.on { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.gg-ring { transform-origin: 50% 50%; transform-box: fill-box; }
+.proto-bar { position: fixed; right: 12px; bottom: 12px; z-index: 50; display: flex; gap: 6px; }
+.proto-bar button { font: 700 .75rem var(--sans); padding: 8px 12px; border-radius: 999px; border: 1px solid #30363d; background: #161b22e6; color: #e6edf3; cursor: pointer; }
