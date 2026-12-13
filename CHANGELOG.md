@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: The Patch notes page is shorter: only the latest release is open, older ones fold away under their title and unfold with a tap, and a « Tout déplier / Tout replier » button opens or closes them all
+
 - feat: Tap or hover the score, combo, tokens and errors in the top bar to see what each one means (combo ladder, what your tokens can buy, how many errors you can still make). One bubble at a time, Esc or a second tap closes it
 - fix: The HEAD level on the home page no longer sits in a translucent white box. Its pill and white side bar stay
 - fix: The home page no longer shows the « Deux incidents par jour » line at the bottom
