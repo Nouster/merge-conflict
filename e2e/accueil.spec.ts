@@ -97,7 +97,7 @@ test("#267 HEAD marque ce qu'il reste à jouer, un seul marqueur, y compris quan
   await expect(page.locator(".gg-headrow")).toHaveAttribute("aria-label", /^HEAD · Jouer grille 1 du niveau 1$/);
   await expect(page.locator(".gg-pill.gg-head, .gg-go")).toHaveCount(0); // l'ancienne pastille HEAD et les pastilles dorées ont disparu
   const bg = await page.locator(".gg-headrow").evaluate((el) => getComputedStyle(el).backgroundColor);
-  expect(bg).toBe("rgba(230, 237, 243, 0.08)");
+  expect(bg).toBe("rgba(0, 0, 0, 0)"); // #311 : plus de cadre translucide autour de la ligne HEAD
 });
 
 // #147 Le git graph se dessine à l'ouverture, une fois par visite
