@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: The HEAD level on the home page no longer sits in a translucent white box. Its pill and white side bar stay
 - fix: The home page no longer shows the « Deux incidents par jour » line at the bottom
 - fix: The sound button and your profile now share one round capsule in the top bar. Tapping the sound lights its waves one by one and the capsule glows gold for a moment
 - feat: The home page now opens on a short animated tagline, « Résous les conflits, trouve le merge. », instead of the long intro paragraph
