@@ -15,6 +15,7 @@ import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
 import { TOKEN_POINTS, comboReward, openingTokens } from "./tokencore";
+import { comboTip, errorsTip, scoreTip, tokensTip, type HudTip } from "./hudtipcore";
 import { SAVE_VERSION, parseSave, worthSaving, type GameSave } from "./savecore";
 import { clearGridSave, loadGridSave, saveGridState } from "./storage";
 import { octicon } from "./octicons";
@@ -371,6 +372,7 @@ export class Game {
     this.persist();
     window.removeEventListener("pagehide", this.persist);
     document.removeEventListener("keydown", this.onKey);
+    this.hudTipCleanup?.();
     closeFiche();
     this.typingObserver?.disconnect();
     this.conflictObserver?.disconnect();
@@ -556,10 +558,10 @@ export class Game {
     const hud = h(
       "div",
       { class: "hud stats", role: "status", "aria-label": "Score, combo, jetons et erreurs" },
-      h("span", { class: "stat hc hc-score" }, h("span", { class: "muted" }, "score "), this.stats.score),
+      h("button", { type: "button", class: "stat hc hc-score", "data-tip": "score" }, h("span", { class: "muted" }, "score "), this.stats.score),
       h(
-        "span",
-        { class: "stat hc combo" },
+        "button",
+        { type: "button", class: "stat hc combo", "data-tip": "combo" },
         h("span", {
           class: "flame",
           "aria-hidden": "true",
@@ -573,9 +575,10 @@ export class Game {
         h("span", { class: "sr-only" }, "combo "),
         this.stats.combo,
       ),
-      h("span", { class: "stat hc hc-tok", title: "Jetons de debug · 5 au maximum, le surplus devient +100" }, h("span", { class: "sr-only" }, "jetons "), this.stats.tokens),
-      h("span", { class: "stat hc hc-err", title: "Erreurs" }, h("span", { "aria-hidden": "true" }, "✗ "), h("span", { class: "sr-only" }, "erreurs "), this.stats.errors),
+      h("button", { type: "button", class: "stat hc hc-tok", "data-tip": "tokens" }, h("span", { class: "sr-only" }, "jetons "), this.stats.tokens),
+      h("button", { type: "button", class: "stat hc hc-err", "data-tip": "errors" }, h("span", { "aria-hidden": "true" }, "✗ "), h("span", { class: "sr-only" }, "erreurs "), this.stats.errors),
     );
+    this.setupHudTips(hud);
     this.logCount = h("span", {}, "0");
     const top = h("header", { class: "topbar appbar" }, nav, hud);
     // La barre de définition colle sous la barre du haut, quelle que soit sa hauteur
@@ -1486,6 +1489,92 @@ export class Game {
     this.revealAboveKeyboard(banner);
   }
 
+  // ───────────────────────────── infobulles de la barre du haut (#310)
+
+  private hudTipCleanup?: () => void;
+  private hudTip?: { chip: HTMLElement; pinned: boolean };
+  private hudBubble?: HTMLElement;
+
+  private hudTipData(kind: string): HudTip {
+    switch (kind) {
+      case "combo": return comboTip(this.multiplier());
+      case "tokens": return tokensTip(this.tokens);
+      case "errors": return errorsTip(this.errors);
+      default: return scoreTip(this.score);
+    }
+  }
+
+  /** Remplit la bulle et les aria-label des pastilles avec les valeurs réelles. */
+  private refreshHudTip() {
+    const hud = this.hudBubble?.parentElement;
+    if (!hud || !this.hudBubble) return;
+    for (const chip of hud.querySelectorAll<HTMLElement>("[data-tip]")) {
+      const d = this.hudTipData(chip.dataset.tip!);
+      chip.setAttribute("aria-label", d.label);
+    }
+    const cur = this.hudTip;
+    if (!cur) return;
+    const d = this.hudTipData(cur.chip.dataset.tip!);
+    const b = this.hudBubble;
+    b.replaceChildren(h("strong", { class: "ht-t" }, d.title));
+    if (d.pips) b.append(h("span", { class: "ht-pips", "aria-hidden": "true" }, ...d.pips.map((on) => h("i", { class: on ? "on" : "" }, on ? "✗" : ""))));
+    b.append(h("p", { class: "ht-x" }, d.text));
+    if (d.ladder) b.append(h("p", { class: "ht-ladder" }, ...d.ladder.map((l) => h("span", { class: l.state }, l.v))));
+    if (d.rows?.length) b.append(h("ul", { class: "ht-rows" }, ...d.rows.map((r) => h("li", { class: r.dim ? "dim" : "" }, r.text))));
+  }
+
+  private setupHudTips(hud: HTMLElement) {
+    const bubble = h("div", { class: "hud-tip", role: "tooltip", id: "hud-tip", hidden: true });
+    this.hudBubble = bubble;
+    hud.append(bubble);
+    const chips = [...hud.querySelectorAll<HTMLElement>("[data-tip]")];
+    const phone = () => window.matchMedia("(max-width: 640px)").matches;
+    const close = () => {
+      this.hudTip = undefined;
+      bubble.classList.remove("show");
+      bubble.hidden = true;
+      for (const c of chips) { c.setAttribute("aria-expanded", "false"); c.removeAttribute("aria-describedby"); }
+    };
+    const open = (chip: HTMLElement, pinned: boolean) => {
+      this.hudTip = { chip, pinned };
+      this.refreshHudTip();
+      const kind = chip.dataset.tip;
+      const right = kind === "errors" || (kind === "tokens" && phone());
+      bubble.classList.toggle("right", right);
+      bubble.hidden = false;
+      const hr = hud.getBoundingClientRect();
+      const cr = chip.getBoundingClientRect();
+      bubble.style.setProperty("--ax", `${Math.round(cr.left + cr.width / 2 - hr.left)}px`);
+      bubble.style.setProperty("--ax-r", `${Math.round(hr.right - (cr.left + cr.width / 2))}px`);
+      requestAnimationFrame(() => bubble.classList.add("show"));
+      for (const c of chips) c.setAttribute("aria-expanded", String(c === chip));
+      chip.setAttribute("aria-describedby", "hud-tip");
+    };
+    for (const chip of chips) {
+      chip.setAttribute("aria-expanded", "false");
+      chip.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && !this.hudTip?.pinned) open(chip, false); });
+      chip.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && this.hudTip && !this.hudTip.pinned) close(); });
+      chip.addEventListener("focus", () => { if (chip.matches(":focus-visible") && !this.hudTip?.pinned) open(chip, false); });
+      chip.addEventListener("blur", () => { if (this.hudTip && !this.hudTip.pinned) close(); });
+      chip.addEventListener("click", () => {
+        if (this.hudTip?.chip === chip && this.hudTip.pinned) close();
+        else open(chip, true);
+      });
+    }
+    const onDown = (e: Event) => {
+      if (this.hudTip && !(e.target as Element).closest?.("[data-tip], .hud-tip")) close();
+    };
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && this.hudTip) { close(); e.stopPropagation(); }
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onEsc, true);
+    this.hudTipCleanup = () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onEsc, true);
+    };
+  }
+
   // ───────────────────────────── affichage
 
   /** `delay` : le score affiché attend la fin de l'animation (les points « arrivent » dans le score). */
@@ -1495,6 +1584,7 @@ export class Game {
     this.comboFx(delay);
     this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(Math.max(0, this.rules.tokens - this.tokens)) || "—";
     this.stats.errors.textContent = String(this.errors);
+    this.refreshHudTip();
     for (const b of this.tokenButtons) b.disabled = this.finished || Number(b.dataset.cost) > this.tokens;
   }
 

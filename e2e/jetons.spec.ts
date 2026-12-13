@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { loadGrid, open, ordered, score, solveWord } from "./helpers";
 
 // #277 Jetons : départ 3 / 2 / 1, un jeton de combo par grille, 5 au plus (le surplus : +100 points)
-const tokens = (page: Page) => page.locator(".stat[title^='Jetons de debug'] strong");
+const tokens = (page: Page) => page.locator(".hc-tok strong");
 const count = async (page: Page) => [...((await tokens(page).textContent()) ?? "")].filter((c) => c === "◆").length;
 const bank = (page: Page, n: number) =>
   page.addInitScript((b) => localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, tested: 0, bonus: b, hinted: false, failNoted: false })), n);
