@@ -1,4 +1,4 @@
-// Page Patch notes : les versions de CHANGELOG.md, façon « git log --tags », et le badge « NEW » de l'accueil.
+// Page Patch notes : les versions de CHANGELOG.md, façon « git log --tags », et le bandeau de l'accueil.
 import releases from "virtual:changelog";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
@@ -27,12 +27,6 @@ function markSeen() {
   } catch {
     /* navigation privée */
   }
-}
-
-/** Bouton de l'accueil, avec le badge NEW tant que la dernière version n'a pas été vue. */
-export function patchNotesButton(): HTMLElement {
-  const fresh = hasNewPatchNotes();
-  return h("a", { class: `btn pn-btn${fresh ? " new" : ""}`, href: "#/patch-notes" }, "📝 Patch notes", fresh ? h("span", { class: "pn-badge", "aria-label": "new release" }, "NEW") : null);
 }
 
 /** Bandeau de l'accueil quand une version n'a pas encore été vue. */
