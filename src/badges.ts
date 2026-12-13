@@ -110,6 +110,5 @@ export function badgesCard(): HTMLElement {
         }),
       ),
     ),
-    h("p", { class: "muted small" }, "Rond : un niveau mergé · hexagone : deux niveaux · écusson doré : toute la branche."),
   );
 }
