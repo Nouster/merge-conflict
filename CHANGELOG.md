@@ -9,6 +9,9 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: Tap or hover the score, combo, tokens and errors in the top bar to see what each one means (combo ladder, what your tokens can buy, how many errors you can still make). One bubble at a time, Esc or a second tap closes it
 - fix: The HEAD level on the home page no longer sits in a translucent white box. Its pill and white side bar stay
 - fix: The home page no longer shows the « Deux incidents par jour » line at the bottom
+
+## v1.6.0 · Player Spaces
+
 - fix: The sound button and your profile now share one round capsule in the top bar. Tapping the sound lights its waves one by one and the capsule glows gold for a moment
 - feat: The home page now opens on a short animated tagline, « Résous les conflits, trouve le merge. », instead of the long intro paragraph
 - feat: Your profile, stickers, stats and settings are now separate screens, reached from your avatar menu. Stats roll up from your last visit, your grade bar fills up and a « +1 » tells you a new sticker is waiting. Git help moves to the menu, and in-game hint bubbles can be turned off in the settings
