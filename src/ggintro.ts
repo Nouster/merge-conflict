@@ -27,6 +27,82 @@ const waitIntro = () =>
     mo.observe(html, { attributes: true, attributeFilter: ["class"] });
   });
 
+const GLYPHS = "abcdef0123456789<>/{}#*=+_";
+const rnd = (set: string) => set[Math.floor(Math.random() * set.length)];
+type Go = (el: Element, kf: Record<string, unknown>, o: Record<string, unknown>) => void;
+
+/** Un texte se déchiffre de gauche à droite : les lettres pas encore posées défilent en caractères de code. */
+function scramble(node: Text, delay: number, dur: number, hex = false) {
+  const final = node.data;
+  const chars = [...final];
+  const set = hex ? "0123456789abcdef" : GLYPHS;
+  const blank = chars.map((c) => (c === " " ? " " : "\u00a0")).join("");
+  node.data = blank;
+  // Motion anime une valeur : on recompose le texte à chaque image
+  const ctl = animate(0, 1, {
+    duration: dur,
+    delay,
+    ease: [0.25, 1, 0.5, 1],
+    onUpdate: (p: number) => {
+      const n = Math.floor(p * chars.length);
+      node.data = chars.map((c, i) => (i < n || c === " " ? c : i < n + 4 ? rnd(set) : "\u00a0")).join("");
+    },
+    onComplete: () => {
+      node.data = final;
+    },
+  });
+  extra.push(ctl as unknown as Ctl);
+}
+
+/** Un compteur « 3/5 » ou « 12/157 » défile de 0 jusqu'à sa valeur. */
+function countUp(node: Text, delay: number, dur: number) {
+  const final = node.data;
+  const nums = [...final.matchAll(/\d+/g)];
+  if (!nums.length) return;
+  const first = Number(nums[0][0]);
+  if (!first || nums.length < 2) return; // seul le premier nombre (le fait) défile, le total reste
+  const render = (v: number) => final.replace(/\d+/, String(v));
+  node.data = render(0);
+  const ctl = animate(0, first, {
+    duration: dur,
+    delay,
+    ease: [0.16, 1, 0.3, 1],
+    onUpdate: (v: number) => {
+      node.data = render(Math.round(v));
+    },
+    onComplete: () => {
+      node.data = final;
+    },
+  });
+  extra.push(ctl as unknown as Ctl);
+}
+
+let extra: Ctl[] = [];
+
+/** Les textes d'une ligne : hash déchiffré, message tapé en se déchiffrant, pastilles qui éclosent et comptent. */
+function animateTexts(txt: HTMLElement, t: number, go: Go) {
+  const texts = (el: Element) => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const out: Text[] = [];
+    while (w.nextNode()) if ((w.currentNode as Text).data.trim()) out.push(w.currentNode as Text);
+    return out;
+  };
+  txt.querySelectorAll(".gg-hash").forEach((h) => texts(h).forEach((n) => scramble(n, t, 0.45, true)));
+  let k = 0;
+  txt.querySelectorAll(".gg-msg").forEach((m) =>
+    texts(m).forEach((n) => {
+      const len = n.data.length;
+      scramble(n, t + 0.05 + k * 0.03, Math.min(0.25 + len * 0.022, 0.75));
+      k++;
+    }),
+  );
+  txt.querySelectorAll<HTMLElement>(".gg-pill").forEach((p, i) => {
+    const d = t + 0.3 + i * 0.08;
+    go(p, { opacity: [0, 1], scale: [0.4, 1] }, { type: "spring", bounce: 0.55, visualDuration: 0.35, delay: d });
+    texts(p).forEach((n) => countUp(n, d, 0.7));
+  });
+}
+
 /** Joue l'ouverture sur un graph construit avec la classe `gg-motion` ; résout quand tout est posé (ou passé). */
 export async function playGraphIntro(graph: HTMLElement, reduced: boolean): Promise<void> {
   try {
@@ -62,6 +138,7 @@ export async function playGraphIntro(graph: HTMLElement, reduced: boolean): Prom
     io.observe(graph);
   });
   const ctl: Ctl[] = [];
+  extra = ctl;
   const done = () => graph.classList.remove("gg-motion");
   if (reduced) {
     done();
@@ -103,7 +180,10 @@ export async function playGraphIntro(graph: HTMLElement, reduced: boolean): Prom
     const node = row.querySelector<HTMLElement>(":scope > .gg-node");
     const txt = row.querySelector<HTMLElement>(":scope > .gg-txt");
     if (node) go(node, { x: "-50%", y: "-50%", scale: [0, 1] }, { ...POP, delay: t + 0.05 });
-    if (txt) go(txt, { opacity: [0, 1], x: [-10, 0] }, { duration: 0.5, delay: t + 0.1, ease: EASE_OUT });
+    if (txt) {
+      go(txt, { opacity: [0, 1], x: [-10, 0] }, { duration: 0.5, delay: t + 0.1, ease: EASE_OUT });
+      animateTexts(txt, t + 0.1, go);
+    }
 
     // 4. l'anneau se remplit d'un seul trait (vite puis lentement), puis se ferme avec une impulsion
     const arcs = [...row.querySelectorAll<SVGPathElement>(".gg-ring .arc.on")];
