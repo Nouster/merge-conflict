@@ -124,32 +124,41 @@ export async function playGraphIntro(
   graph: HTMLElement,
   reduced: boolean,
 ): Promise<void> {
+  // un clic ou une touche, même avant le départ, pose tout : l'écouteur est actif dès l'appel
+  let skipped = false;
+  let skipFn: (() => void) | null = null;
+  const onSkip = () => {
+    skipped = true;
+    skipFn?.();
+    stopEarly();
+  };
+  const stopEarly = () => {
+    window.removeEventListener("click", onSkip, true);
+    window.removeEventListener("keydown", onSkip, true);
+  };
+  window.addEventListener("click", onSkip, { capture: true });
+  window.addEventListener("keydown", onSkip, { capture: true });
   await waitIntro();
   await new Promise(requestAnimationFrame); // le graph est dans la page : on peut mesurer
-  // l'ouverture part quand le graph arrive à l'écran, pas pendant qu'il est plus bas ;
-  // un clic ou une touche avant ce moment pose tout directement
-  let skipped = false;
-  await new Promise<void>((res) => {
-    const io = new IntersectionObserver(
-      (es) => {
-        if (es.some((e) => e.isIntersecting)) end();
-      },
-      { rootMargin: "0px 0px -45% 0px" },
-    );
-    const early = () => {
-      skipped = true;
-      end();
-    };
-    const end = () => {
-      io.disconnect();
-      window.removeEventListener("click", early, true);
-      window.removeEventListener("keydown", early, true);
-      res();
-    };
-    window.addEventListener("click", early, { once: true, capture: true });
-    window.addEventListener("keydown", early, { once: true, capture: true });
-    io.observe(graph);
-  });
+  // l'ouverture part quand le graph arrive à l'écran, pas pendant qu'il est plus bas
+  if (!skipped)
+    await new Promise<void>((res) => {
+      const io = new IntersectionObserver(
+        (es) => {
+          if (es.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            res();
+          }
+        },
+        { rootMargin: "0px 0px -45% 0px" },
+      );
+      skipFn = () => {
+        io.disconnect();
+        res();
+      };
+      io.observe(graph);
+    });
+  skipFn = null;
   if (skipped) {
     graph.classList.remove("gg-motion");
     return;
@@ -158,6 +167,7 @@ export async function playGraphIntro(
   extra = ctl;
   const done = () => graph.classList.remove("gg-motion");
   if (reduced) {
+    stopEarly();
     done();
     const a = animate(
       graph,
@@ -336,7 +346,21 @@ export async function playGraphIntro(
     trunkTo(full, 0.01);
     allIn();
     ctl.forEach((c) => c.complete());
+    window.setTimeout(finalize, 200); // sécurité : on ne dépend pas d'une promesse d'animation
+    settled();
   };
+  let settled: () => void = () => undefined;
+  const skippedP = new Promise<void>((r) => (settled = r));
+  const finalize = () => {
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("click", skip, { capture: true });
+    window.removeEventListener("keydown", skip, { capture: true });
+    done();
+    graph.querySelectorAll<SVGPathElement>(".gg-ring .arc").forEach((a) => {
+      a.style.strokeDashoffset = "";
+    });
+  };
+  stopEarly();
   window.addEventListener("click", skip, { once: true, capture: true }); // un clic, pas un appui : faire défiler ne passe pas l'animation
   window.addEventListener("keydown", skip, { once: true, capture: true });
   // la suite (au défilement) continue en arrière-plan : on rend la main quand le premier écran est posé (l'étincelle de HEAD part alors)
@@ -345,17 +369,11 @@ export async function playGraphIntro(
   );
   void (async () => {
     await revealed;
-    window.removeEventListener("scroll", onScroll);
     for (let n = -1; n !== ctl.length; ) {
       n = ctl.length;
       await Promise.all(ctl.map((c) => c.finished.catch(() => undefined)));
     }
-    window.removeEventListener("click", skip, { capture: true });
-    window.removeEventListener("keydown", skip, { capture: true });
-    done();
-    graph.querySelectorAll<SVGPathElement>(".gg-ring .arc").forEach((a) => {
-      a.style.strokeDashoffset = "";
-    });
+    finalize();
   })();
-  await firstDone;
+  await Promise.race([firstDone, skippedP]);
 }
