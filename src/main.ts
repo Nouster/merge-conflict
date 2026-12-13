@@ -1,5 +1,5 @@
 import "./style.css";
-import { LEVELS, THEMES, gridAt, gridsOf } from "./config";
+import { ALL_GRIDS, LEVELS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
 import { COMMIT, IS_DEVELOP } from "./env";
 import { playIntro, shouldPlayIntro } from "./intro";
@@ -8,14 +8,15 @@ import { Game } from "./game";
 import { ficheExists, fichesOf, openFiche } from "./fiche";
 import { loadDefis, releaseDefis } from "./defis";
 import { ctaText, gridSummary } from "./defiscore";
-import { gitGraph, nextLevel, takeGraphDraw } from "./graph";
-import { levelInfo, levelUnlocked, ringLabel } from "./levelcore";
+import { gitGraph, headSpark, levelsOf, nextLevel, takeGraphDraw } from "./graph";
+import { resolveHead, posKey } from "./headcore";
+import { levelInfo, levelUnlocked, ringLabel, visibleGrids } from "./levelcore";
 import { patchNotesBanner, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
 import { ensureStickersSeen, nextBadgeLine } from "./badges";
 import { ensureGradeSeen, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
-import { clearGridSave, discoverTrack, loadProgress, saveResult, setHead, takeHomeChanges } from "./storage";
+import { clearGridSave, discoverTrack, getHead, loadProgress, saveResult, setHead, takeHeadShown, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage, settingsPage, statsPage, stickersPage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
 import { muteButton } from "./mute";
@@ -206,9 +207,21 @@ function home() {
     );
   };
   // #262 Niveaux dépliés sur le graph : par défaut, le niveau en cours
-  const first = nextLevel(progress);
+  // #319 HEAD : la dernière grille jouée (repli : la prochaine à jouer, pour les anciennes sauvegardes)
+  const headInfo = resolveHead(getHead(), ALL_GRIDS, nextLevel(progress), (t, l) => {
+    const ls = levelsOf(t, (id) => Boolean(progress[id]));
+    const i = ls.findIndex((x) => x.level === l);
+    return i >= 0 && levelUnlocked(i > 0 ? ls[i - 1].info : null, ls[i].info);
+  });
+  const first = headInfo.pos;
+  let headFrom: string | null = takeHeadShown(posKey(first));
   const open = new Set<string>(first ? [`${first.theme}:${first.level}`] : []);
   const showAll = new Set<string>();
+  // la grille de HEAD est déjà jouée et repliée dans le résumé : on la montre
+  if (first) {
+    const hi = levelInfo(gridsOf(first.theme, first.level).map((x) => x.id), (id) => Boolean(progress[id]));
+    if (hi.total > 1 && !visibleGrids(hi, false).includes(first.grid - 1)) showAll.add(`${first.theme}:${first.level}`);
+  }
   let selected = { theme: first?.theme ?? THEMES[0].id, level: first?.level ?? 1, k: first?.grid ?? 1 };
   let drawNow = takeGraphDraw();
   let since = takeHomeChanges(progress);
@@ -231,6 +244,7 @@ function home() {
         detail.replaceChildren(...card);
       },
       draw: drawNow,
+      head: { ...headInfo, from: headFrom },
       progressSince: since,
       open,
       showAll,
@@ -239,6 +253,7 @@ function home() {
         if (!set.delete(key)) set.add(key);
         // le graph se redessine sans rejouer l'ouverture ni les animations de progression
         drawNow = false;
+        headFrom = null; // le déplacement de HEAD ne se rejoue pas
         since = { just: [], before: progress };
         const y = window.scrollY;
         const fresh = build();
@@ -258,7 +273,7 @@ function home() {
   let graph = build();
   markShown(hfState);
   const themes = h("section", { class: "themes" }, h("h2", {}, "Branches"), h("div", { class: "gg-layout" }, graph, detail));
-  const start = nextLevel(progress) ?? { theme: THEMES[0].id, level: 1, grid: 1 };
+  const start = first ?? { theme: THEMES[0].id, level: 1, grid: 1 };
   select(start.theme, start.level, start.grid);
   // #262 Un niveau ou une branche vient de se terminer : le petit arpège
   const evs = (graph.dataset.events ?? "").split(" ");
@@ -276,6 +291,7 @@ function home() {
     homeBar(muteButton()), // #239 #300 barre façon app : son et profil
     h("main", { class: "home" }, hero, nextGradeBlock(), themes),
   );
+  headSpark(graph, headFrom); // #319 l'étincelle suit le chemin de HEAD, de l'ancienne grille à la nouvelle
   // #174 Juste après git init : la dernière bulle désigne le commit initial sur main
   if (takeInitHomeTip()) {
     const row = graph.querySelector<HTMLElement>(".gg-init");
@@ -298,7 +314,7 @@ function notions() {
 
 function play(grid: Grid) {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Merge Conflict`;
-  setHead(grid.id);
+  setHead(grid.id, grid.theme);
   markGridStart(); // #272 version de départ, pour « release vA → vB » à la fin
   game = new Game(grid, (r) => end(grid, r), undefined, { onEvent: gameTips(() => game), resume: true });
   game.mount(app);

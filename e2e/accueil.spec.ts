@@ -84,9 +84,10 @@ test("ordinateur : bouton du panneau et clavier (Entrée pour choisir, Entrée p
 
   await page.goto("./#/");
   await page.reload();
-  await page.locator('.gitgraph a.level[href="#/poo/3/2"]').click();
+  // #319 HEAD est sur la grille jouée en dernier, déjà choisie : on prend une autre grille pour passer par le bouton du panneau
+  await page.locator('.gitgraph a.level[href="#/poo/3"]').click();
   await page.locator(".gg-detail .gg-play").click();
-  await expect(page).toHaveURL(/#\/poo\/3\/2$/);
+  await expect(page).toHaveURL(/#\/poo\/3$/);
 });
 
 test("#267 HEAD marque ce qu'il reste à jouer, un seul marqueur, y compris quand tout est fini", async ({ page }) => {

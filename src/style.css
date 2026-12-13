@@ -866,13 +866,8 @@ html.reduce-motion .gg-ring .arc.new { animation: none; }
 .gitgraph .gg-headrow .gg-node.gg-n-ring { background: var(--bg); }
 .gg-headbtn { margin-left: auto; font: 700 .75rem var(--sans); color: #0d1117; background: #e6edf3; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 .gitgraph .gg-headrow .gg-txt { flex: 1; }
-.gg-progress .gg-head-moved { animation: gghead-drop .6s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--pd, 0ms) + 300ms); }
-.gg-progress .gg-head-moved .gg-node { animation: gghead-ring 1s ease-out 2 both; animation-delay: calc(var(--pd, 0ms) + 900ms); }
-@keyframes gghead-drop { from { transform: translateY(-34px); opacity: .4; } to { transform: none; opacity: 1; } }
 @keyframes gghead-ring { from { box-shadow: 0 0 0 0 rgba(230, 237, 243, .6); } to { box-shadow: 0 0 0 12px rgba(230, 237, 243, 0); } }
 @media (max-width: 899px) { .gg-headbtn { order: 5; margin-left: 0; } }
-html.reduce-motion .gg-progress .gg-head-moved, html.reduce-motion .gg-progress .gg-head-moved .gg-node { animation: hf-fade .3s ease-out both !important; }
-@media (prefers-reduced-motion: reduce) { .gg-progress .gg-head-moved, .gg-progress .gg-head-moved .gg-node { animation: hf-fade .3s ease-out both !important; } }
 .gg-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-items: start; }
 .gg-detail { display: none; }
 @media (min-width: 900px) {
@@ -1776,3 +1771,26 @@ html.reduce-motion .defi-fly { display: none; }
 @media (max-width: 640px) { .hud-tip { width: 236px; } }
 @media (prefers-reduced-motion: reduce) { .hud-tip { transition: none; } }
 .reduce-motion .hud-tip { transition: none; }
+
+/* #319 HEAD suit la dernière grille jouée : déplacement (étincelle), arrivée, et pulsations de la ligne « suivante » */
+.gitgraph { position: relative; }
+.gitgraph .gg-head-moved .gg-headbtn { animation: gghead-unfold .55s cubic-bezier(.3, 1.6, .5, 1) .5s both; transform-origin: left center; }
+.gitgraph .gg-head-moved { box-shadow: inset 3px 0 0 #e6edf3; animation: gghead-bar .45s cubic-bezier(.3, 1.6, .5, 1) .5s both; }
+.gitgraph .gg-head-moved .gg-node { animation: gghead-ring .75s ease-out .5s 1 both, gghead-pulse2 1.2s ease-out 1.05s 1 both; }
+@keyframes gghead-unfold { from { transform: scaleX(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes gghead-bar { from { box-shadow: inset 0 0 0 #e6edf3; } to { box-shadow: inset 3px 0 0 #e6edf3; } }
+@keyframes gghead-pulse2 { 0%, 50% { transform: scale(1); } 25%, 75% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.gg-spark { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 3; }
+.gg-spark-trail { fill: none; stroke: #f0b429; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px #f0b429); }
+.gg-spark-dot { fill: #fff3c4; filter: drop-shadow(0 0 6px #f0b429); }
+.gg-spark-fade { animation: ggfade-out .55s ease-out forwards; }
+@keyframes ggfade-out { to { opacity: 0; } }
+.gg-pulse3 { animation: gghead-pulse3 1.6s ease-in-out .85s 1 both; }
+@keyframes gghead-pulse3 { 0%, 100% { transform: scale(1); } 17%, 50%, 83% { transform: scale(1.45); } 33%, 67% { transform: scale(1); } }
+html.reduce-motion .gitgraph .gg-head-moved, html.reduce-motion .gitgraph .gg-head-moved .gg-headbtn, html.reduce-motion .gitgraph .gg-head-moved .gg-node { animation: hf-fade .3s ease-out both !important; }
+html.reduce-motion .gg-spark, html.reduce-motion .gg-pulse3 { display: none; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .gitgraph .gg-head-moved, .gitgraph .gg-head-moved .gg-headbtn, .gitgraph .gg-head-moved .gg-node { animation: hf-fade .3s ease-out both !important; }
+  .gg-spark { display: none; }
+  .gg-pulse3 { animation: none !important; }
+}

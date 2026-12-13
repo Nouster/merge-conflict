@@ -1,6 +1,7 @@
 import { IS_DEVELOP } from "./env";
 import { discover, parseKnown, type TrackId } from "./musiccore";
 import type { Result } from "./types";
+import { parseByTheme } from "./headcore";
 import { withSave, withoutSave, type GameSave, type Saves } from "./savecore";
 
 // Le site de test garde sa propre progression : elle ne se mélange pas à celle de la production.
@@ -38,8 +39,32 @@ export function saveResult(gridId: string, r: Result): { newBest: boolean } {
 // HEAD : le dernier niveau lancé, affiché sur le git graph de l'accueil
 const HEAD_KEY = IS_DEVELOP ? "merge-conflict:develop:head:v1" : "merge-conflict:head:v1";
 
-export function setHead(gridId: string) {
+// #319 Dernière grille jouée de chaque branche (pour changer de branche), et HEAD tel que l'accueil l'a montré (animation de déplacement)
+const HEAD_BY_KEY = IS_DEVELOP ? "merge-conflict:develop:head-by:v1" : "merge-conflict:head-by:v1";
+const HEAD_SHOWN_KEY = IS_DEVELOP ? "merge-conflict:develop:head-shown:v1" : "merge-conflict:head-shown:v1";
+
+export function getHeadByTheme(): Record<string, string> {
   try {
+    return parseByTheme(JSON.parse(localStorage.getItem(HEAD_BY_KEY) ?? "{}"));
+  } catch {
+    return {};
+  }
+}
+
+/** HEAD montré par l'accueil la dernière fois, et le nouveau (« posKey ») : renvoie l'ancien. */
+export function takeHeadShown(now: string): string | null {
+  try {
+    const was = localStorage.getItem(HEAD_SHOWN_KEY);
+    localStorage.setItem(HEAD_SHOWN_KEY, now);
+    return was;
+  } catch {
+    return null;
+  }
+}
+
+export function setHead(gridId: string, theme?: string) {
+  try {
+    if (theme) localStorage.setItem(HEAD_BY_KEY, JSON.stringify({ ...getHeadByTheme(), [theme]: gridId }));
     localStorage.setItem(HEAD_KEY, gridId);
   } catch {
     /* navigation privée */
@@ -86,6 +111,8 @@ export function resetProgress() {
   try {
     localStorage.removeItem(KEY);
     localStorage.removeItem(HEAD_KEY);
+    localStorage.removeItem(HEAD_BY_KEY);
+    localStorage.removeItem(HEAD_SHOWN_KEY);
     localStorage.removeItem(SAVES_KEY);
     localStorage.removeItem(TRACKS_KEY);
     localStorage.setItem(SEEN_KEY, "{}");
