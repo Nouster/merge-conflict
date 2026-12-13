@@ -1823,3 +1823,5 @@ html.reduce-motion .gg-spark, html.reduce-motion .gg-pulse3 { display: none; ani
 .gg-ring { transform-origin: 50% 50%; transform-box: fill-box; }
 .proto-bar { position: fixed; right: 12px; bottom: 12px; z-index: 50; display: flex; gap: 6px; }
 .proto-bar button { font: 700 .75rem var(--sans); padding: 8px 12px; border-radius: 999px; border: 1px solid #30363d; background: #161b22e6; color: #e6edf3; cursor: pointer; }
+/* PROTOTYPE : pendant et après l'ouverture animée, c'est elle qui pose HEAD (pas le dépliage de #319) */
+.gitgraph.gg-motion-played .gg-head-moved, .gitgraph.gg-motion-played .gg-head-moved .gg-headbtn, .gitgraph.gg-motion-played .gg-head-moved .gg-node { animation: none !important; }

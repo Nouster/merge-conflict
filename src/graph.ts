@@ -387,7 +387,7 @@ export function gitGraph(
 
   const graph = h(
     "div",
-    { class: `gitgraph${draw ? " gg-motion" : ""}${just.length ? " gg-progress" : ""}` },
+    { class: `gitgraph${draw ? " gg-motion gg-motion-played" : ""}${just.length ? " gg-progress" : ""}` },
     h("div", { class: "gg-lines", "aria-hidden": "true" }, ...lines),
     h("ol", { class: "gg-list", "aria-label": "Branches et niveaux" }, ...rows),
     // #148 Message quand une branche vient d'être mergée dans main

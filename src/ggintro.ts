@@ -9,8 +9,8 @@ import { animate } from "motion";
 type Ctl = { complete(): void; finished: Promise<unknown> };
 
 /** Le tronc avance en ease-out quart : la ligne à la hauteur f est atteinte au temps T · (1 − (1 − f)^¼). */
-const TRUNK = 1.5;
-const reach = (f: number) => TRUNK * (1 - Math.pow(1 - Math.min(Math.max(f, 0), 1), 0.25));
+const TRUNK = 2.1;
+const reach = (f: number) => TRUNK * (1 - Math.sqrt(1 - Math.min(Math.max(f, 0), 1)));
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const POP = { type: "spring", bounce: 0.45, visualDuration: 0.38 } as const;
 
@@ -29,8 +29,38 @@ const waitIntro = () =>
 
 /** Joue l'ouverture sur un graph construit avec la classe `gg-motion` ; résout quand tout est posé (ou passé). */
 export async function playGraphIntro(graph: HTMLElement, reduced: boolean): Promise<void> {
+  try {
+    // PROTOTYPE : « Rejouer » amène directement au graph
+    if (sessionStorage.getItem("proto-scroll")) {
+      sessionStorage.removeItem("proto-scroll");
+      // après le chargement : le navigateur remet la page à sa position d'avant le rechargement
+      if (document.readyState !== "complete") await new Promise((r) => window.addEventListener("load", r, { once: true }));
+      await new Promise((r) => setTimeout(r, 80));
+      const t = graph.closest(".themes");
+      const to = () => t && window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 56, behavior: "instant" });
+      await document.fonts?.ready;
+      to();
+      await new Promise((r) => setTimeout(r, 250)); // la page au-dessus peut encore bouger (polices, accroche)
+      to();
+    }
+  } catch {
+    /* rien */
+  }
   await waitIntro();
   await new Promise(requestAnimationFrame); // le graph est dans la page : on peut mesurer
+  // l'ouverture part quand le graph arrive à l'écran, pas pendant qu'il est plus bas
+  await new Promise<void>((res) => {
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          res();
+        }
+      },
+      { rootMargin: "0px 0px -45% 0px" },
+    );
+    io.observe(graph);
+  });
   const ctl: Ctl[] = [];
   const done = () => graph.classList.remove("gg-motion");
   if (reduced) {
@@ -39,16 +69,22 @@ export async function playGraphIntro(graph: HTMLElement, reduced: boolean): Prom
     await a.finished;
     return;
   }
-  const H = Math.max(graph.offsetHeight, 1);
-  const top = (el: HTMLElement) => {
-    const r = el.getBoundingClientRect();
-    return (r.top - graph.getBoundingClientRect().top) / H;
-  };
+  // le rythme se cale sur la partie du graph visible à l'écran : ce qui est plus bas se pose à la fin
+  const g = graph.getBoundingClientRect();
+  const full = Math.max(g.height, 1);
+  const H = Math.max(Math.min(full, window.innerHeight - g.top), 120);
+  const vis = Math.min(H / full, 1);
+  const top = (el: HTMLElement) => (el.getBoundingClientRect().top - g.top) / H;
   const go = (el: Element, kf: Record<string, unknown>, o: Record<string, unknown>) => ctl.push(animate(el as HTMLElement, kf as never, o as never) as unknown as Ctl);
 
   // 1. le tronc main : il file, puis ralentit en bas
   const trunk = graph.querySelector(".gg-trunk");
-  if (trunk) go(trunk, { clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] }, { duration: TRUNK, ease: [0.25, 1, 0.5, 1] });
+  if (trunk)
+    go(
+      trunk,
+      { clipPath: ["inset(0 0 100% 0)", `inset(0 0 ${((1 - vis) * 100).toFixed(1)}% 0)`, "inset(0 0 0% 0)"] },
+      { duration: TRUNK + 0.05, times: [0, TRUNK / (TRUNK + 0.05), 1], ease: [[0.33, 1, 0.68, 1], "linear"] },
+    );
 
   // 2. les traits des branches partent quand le tronc arrive à leur hauteur
   graph.querySelectorAll<HTMLElement>(".gg-seg:not(.gg-trunk)").forEach((s) => {
@@ -95,14 +131,14 @@ export async function playGraphIntro(graph: HTMLElement, reduced: boolean): Prom
 
   // 5. HEAD se pose en dernier, avec un rebond
   const head = graph.querySelector<HTMLElement>(".gg-headbtn");
-  if (head) go(head, { opacity: [0, 1], y: [-14, 0], scale: [0.6, 1] }, { type: "spring", bounce: 0.5, visualDuration: 0.45, delay: Math.max(last, TRUNK) + 0.1 });
+  if (head) go(head, { opacity: [0, 1], y: [-14, 0], scale: [0.6, 1] }, { type: "spring", bounce: 0.5, visualDuration: 0.45, delay: Math.min(Math.max(last, TRUNK), TRUNK + 0.4) + 0.1 });
 
   // un tap ou une touche : tout se pose tout de suite
   const skip = () => ctl.forEach((c) => c.complete());
-  window.addEventListener("pointerdown", skip, { once: true, capture: true });
+  window.addEventListener("click", skip, { once: true, capture: true }); // un clic, pas un appui : faire défiler ne passe pas l'animation
   window.addEventListener("keydown", skip, { once: true, capture: true });
   await Promise.all(ctl.map((c) => c.finished.catch(() => undefined)));
-  window.removeEventListener("pointerdown", skip, { capture: true });
+  window.removeEventListener("click", skip, { capture: true });
   window.removeEventListener("keydown", skip, { capture: true });
   done();
   graph.querySelectorAll<SVGPathElement>(".gg-ring .arc").forEach((a) => {
@@ -128,10 +164,15 @@ export function protoBar(): HTMLElement {
     try {
       sessionStorage.removeItem("merge-conflict:graph-drawn");
       sessionStorage.setItem("merge-conflict:intro-seen", "1");
+      sessionStorage.setItem("proto-scroll", "1");
     } catch {
       /* rien */
     }
-    location.hash = "#/";
+    try {
+      history.scrollRestoration = "manual";
+    } catch {
+      /* rien */
+    }
     location.reload();
   };
   btn("↻ Rejouer", replay);
