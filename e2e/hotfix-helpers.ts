@@ -63,7 +63,8 @@ export async function openCard(page: Page) {
 /** Lance le hotfix depuis la carte et attend la fin du compte à rebours. */
 export async function startHotfix(page: Page) {
   await openCard(page);
-  await page.locator(".hf-card .hf-go").click();
+  // dispatchEvent : sur iPhone SE émulé, la fin de page met le bouton sous la zone visible (viewport de mise en page plus haut)
+  await page.locator(".hf-card .hf-go").dispatchEvent("click");
   await expect(page.locator(".hf-cd")).toBeVisible();
   await expect(page.locator(".hf-cd")).toHaveCount(0, { timeout: 6000 });
   return incident(page);

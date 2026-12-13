@@ -248,7 +248,7 @@ function home() {
         detail.style.setProperty("--c", "#f85149");
         detail.classList.add("hf-side");
         detail.replaceChildren(card);
-        if (!wide()) detail.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
+        if (!wide()) detail.scrollIntoView({ block: "center" });
         card.querySelector<HTMLElement>(".hf-go")?.focus({ preventScroll: true });
       },
       draw: drawNow,
