@@ -198,7 +198,6 @@ export function hotfixHome(state: HotfixState) {
   const now = Date.now();
   const inc = playable(state, now);
   const slot = h("div", { class: "hf-slot" });
-  const note = inc ? h("p", { class: "hf-note muted" }, "Deux incidents par jour, à des heures imprévisibles. Disponible jusqu'à minuit.") : null;
 
   const showPager = (i: Incident, calm: boolean) => {
     slot.replaceChildren(pager(i, calm, () => slot.replaceChildren()));
@@ -228,7 +227,6 @@ export function hotfixHome(state: HotfixState) {
 
   return {
     top: slot,
-    note,
     /** Téléphone : toucher la branche rouvre l'alerte (calme, sans buzz) ; seul « Fixer la prod » lance le hotfix. */
     reopen(n: number) {
       const i = state.incidents.find((x) => x.n === n && isPlayable(x, Date.now()));
