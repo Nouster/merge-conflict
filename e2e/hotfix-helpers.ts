@@ -54,9 +54,16 @@ export const incident = async (page: Page, n = 12): Promise<StoredIncident> => (
 /** La grille du hotfix, au format des grilles (pour réutiliser les aides de saisie). */
 export const asGrid = (inc: StoredIncident) => ({ words: inc.words }) as unknown as Grid;
 
-/** Lance le hotfix depuis l'alerte et attend la fin du compte à rebours. */
+/** #323 Ouvre la carte de l'incident en touchant la branche hotfix du graph. */
+export async function openCard(page: Page) {
+  await page.locator("button.gg-hotfix").click();
+  await expect(page.locator(".hf-card")).toBeVisible();
+}
+
+/** Lance le hotfix depuis la carte et attend la fin du compte à rebours. */
 export async function startHotfix(page: Page) {
-  await page.locator(".hf-pager .hf-go").click();
+  await openCard(page);
+  await page.locator(".hf-card .hf-go").click();
   await expect(page.locator(".hf-cd")).toBeVisible();
   await expect(page.locator(".hf-cd")).toHaveCount(0, { timeout: 6000 });
   return incident(page);

@@ -230,8 +230,14 @@ function home() {
       initDone: loadOnboarding().init === "done",
       incidents: graphIncidents(hfState),
       onIncident: (n, el) => {
-        if (!wide()) return hf.reopen(n); // téléphone : l'alerte revient, sans lancer le hotfix
-        const card = hf.side(n);
+        const card = hf.card(n, () => {
+          detail.classList.remove("hf-side");
+          if (wide()) select(selected.theme, selected.level, selected.k);
+          else detail.replaceChildren();
+          el.classList.remove("sel");
+          el.removeAttribute("aria-current");
+          el.focus({ preventScroll: true });
+        });
         if (!card) return;
         graph.querySelectorAll(".sel").forEach((a) => {
           a.classList.remove("sel");
@@ -241,7 +247,9 @@ function home() {
         el.setAttribute("aria-current", "true");
         detail.style.setProperty("--c", "#f85149");
         detail.classList.add("hf-side");
-        detail.replaceChildren(...card);
+        detail.replaceChildren(card);
+        if (!wide()) detail.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
+        card.querySelector<HTMLElement>(".hf-go")?.focus({ preventScroll: true });
       },
       draw: drawNow,
       head: { ...headInfo, from: headFrom },
@@ -259,6 +267,7 @@ function home() {
         const fresh = build();
         graph.replaceWith(fresh);
         graph = fresh;
+        hf.watch();
         window.scrollTo({ top: y });
         const [t, l] = key.split(":");
         graph.querySelector<HTMLElement>(`button.gg-lvl[data-theme="${t}"][data-level="${l}"]`)?.focus();
@@ -288,9 +297,10 @@ function home() {
     });
 
   app.replaceChildren(
-    homeBar(muteButton()), // #239 #300 barre façon app : son et profil
+    homeBar(muteButton(), hf.pill), // #239 #300 barre façon app : son et profil
     h("main", { class: "home" }, hero, nextGradeBlock(), themes),
   );
+  hf.watch();
   headSpark(graph, headFrom); // #319 l'étincelle suit le chemin de HEAD, de l'ancienne grille à la nouvelle
   // #174 Juste après git init : la dernière bulle désigne le commit initial sur main
   if (takeInitHomeTip()) {

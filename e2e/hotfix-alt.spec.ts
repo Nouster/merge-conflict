@@ -41,7 +41,7 @@ test("post-mortem : la définition du hotfix puis la définition d'origine", asy
 test("un incident sans alternative garde la définition d'origine, sans ligne d'origine au post-mortem", async ({ page }) => {
   await seedHotfix(page);
   await page.goto("./#/");
-  await expect(page.locator(".hf-pager .hf-go")).toBeVisible();
+  await expect(page.locator("button.gg-hotfix")).toBeVisible();
   // Incident enregistré avant #177 : pas d'« orig », la définition est celle d'origine
   await page.evaluate(() => {
     const s = JSON.parse(localStorage.getItem("merge-conflict:hotfix:v1")!);

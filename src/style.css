@@ -1135,23 +1135,27 @@ button:focus-visible, a.btn:focus-visible, a.back:focus-visible { outline: 2px s
 /* Accueil : alerte (pager) */
 .hf-slot { display: flex; flex-direction: column; gap: .6rem; }
 .hf-slot:empty { display: none; }
-.hf-pager {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border: 1px solid var(--hf); border-radius: 12px;
-  background: #1d1214; padding: 10px 14px; text-align: left; animation: hf-glow 2.4s ease-in-out infinite;
-}
-.hf-pager.ring { animation: hf-buzz 1s ease-in-out 3, hf-glow 2.4s ease-in-out 3s infinite; }
 .hf-bell { width: 24px; height: 24px; color: var(--hf); flex: none; }
 .hf-bell svg { width: 100%; height: 100%; display: block; }
-.hf-ptxt { flex: 1 1 220px; min-width: 0; }
 .hf-plab { font: 800 .7rem var(--mono); letter-spacing: .14em; color: var(--hf); }
-.hf-ptitle { font-weight: 800; font-size: .95rem; }
-.hf-psub { font-size: .82rem; }
-.hf-pbtns { display: flex; gap: 12px; margin-left: auto; }
-.hf-pbtns .btn, .hf-go { min-height: 44px; min-width: 44px; padding: .55em 1em; }
+.hf-go { min-height: 44px; min-width: 44px; padding: .55em 1em; }
 .btn.hf-go, .hf-go { background: #da3633; border: 1px solid var(--hf); color: #fff; font-weight: 700; border-radius: 8px; cursor: pointer; }
 .btn.hf-go:hover:not(:disabled) { background: #f85149; }
-@keyframes hf-buzz { 0%, 60%, 100% { transform: none; } 64% { transform: translateX(-4px) rotate(-.6deg); } 70% { transform: translateX(4px) rotate(.6deg); } 76% { transform: translateX(-3px); } 82% { transform: translateX(2px); } }
-@keyframes hf-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(248, 81, 73, 0); } 50% { box-shadow: 0 0 0 5px rgba(248, 81, 73, .22); } }
+/* #323 Carte de l'incident (sous le graph sur téléphone, à côté sur ordinateur) et pastille de repli */
+.hf-card { display: flex; flex-direction: column; gap: .4rem; text-align: left; }
+.hf-card h3 { margin: 0; font-size: 1.1rem; }
+.hf-card p { margin: 0; }
+.hf-cardtop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hf-close { all: unset; box-sizing: border-box; width: 44px; height: 44px; margin: -10px -10px -10px 0; display: grid; place-items: center; cursor: pointer; color: var(--muted); font-size: 1.5rem; border-radius: 8px; }
+.hf-close:hover { color: var(--text); }
+.hf-pill { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; margin-right: 4px; cursor: pointer; border: 1px solid var(--hf); border-radius: 999px; background: rgba(248, 81, 73, .12); color: #ff7b72; font: 700 .8rem var(--mono); }
+.hf-pill[hidden] { display: none; }
+.hf-pill .hf-bell { width: 16px; height: 16px; }
+.hf-pill.ping { animation: hf-ping 1s ease-out 3; }
+@keyframes hf-ping { 0% { box-shadow: 0 0 0 0 rgba(248, 81, 73, .55); } 100% { box-shadow: 0 0 0 10px rgba(248, 81, 73, 0); } }
+@media (max-width: 899px) {
+  .gg-detail.hf-side { display: flex; flex-direction: column; border: 1px solid var(--line); border-top: 3px solid var(--hf); border-radius: 12px; background: var(--bg2); padding: .9rem 1rem; scroll-margin-bottom: 1rem; }
+}
 
 /* Conseil du premier incident, comme les lignes « hint: » de git */
 .hf-hint {
@@ -1168,12 +1172,13 @@ button:focus-visible, a.btn:focus-visible, a.back:focus-visible { outline: 2px s
 .gitgraph button.gg-row.gg-hotfix { all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; width: 100%; height: var(--row); min-height: 48px; padding-left: calc(var(--main) + var(--lane) * 3 + 16px); padding-right: 12px; border-radius: 8px; cursor: pointer; }
 .gitgraph .gg-li.gg-hf { height: max(var(--row), 48px); }
 .gitgraph button.gg-row.gg-hotfix:hover, .gitgraph button.gg-row.gg-hotfix.sel { background: rgba(248, 81, 73, .08); box-shadow: inset 0 0 0 1px rgba(248, 81, 73, .35); }
-.gg-node.gg-n-hf-pend { width: 14px; height: 14px; background: var(--hf); animation: hf-pend 1.1s ease-in-out infinite; }
+.gg-node.gg-n-hf-pend { width: 14px; height: 14px; background: var(--hf); }
+.gitgraph .gg-hotfix.hf-beat .gg-node.gg-n-hf-pend { animation: hf-pend .9s ease-in-out 3; }
 .gg-node.gg-n-hf-won { width: 12px; height: 12px; background: var(--hf); }
 .gg-node.gg-n-hf-missed { width: 12px; height: 12px; background: var(--bg); border: 2px solid #6e7681; }
 .gg-node.gg-n-hf-lost { width: 16px; height: 16px; background: var(--bg); }
 .gg-hf-x { position: absolute; inset: 0; display: grid; place-items: center; color: var(--hf); font: 900 18px/1 var(--sans); }
-@keyframes hf-pend { 50% { transform: translate(-50%, -50%) scale(1.5); opacity: .55; } }
+@keyframes hf-pend { 40% { transform: translate(-50%, -50%) scale(1.6); box-shadow: 0 0 0 7px rgba(248, 81, 73, .28); } }
 .gg-pill.gg-hf-chip { background: rgba(248, 81, 73, .15); color: #ff7b72; border: 1px solid var(--hf); }
 .gg-pill.gg-hf-tag { background: rgba(240, 180, 41, .15); color: var(--gold); border: 1px solid var(--gold); }
 .gg-pill.gg-hf-missed { background: #21262d; color: var(--muted); border: 1px solid #6e7681; }
@@ -1183,7 +1188,6 @@ button:focus-visible, a.btn:focus-visible, a.back:focus-visible { outline: 2px s
 @keyframes hf-drop { 0% { transform: translateY(-14px); opacity: 0; } }
 .gg-detail.hf-side { --c: var(--hf); }
 .gg-detail .hf-go { margin-top: .5rem; }
-.hf-origin { color: #ff7b72 !important; }
 
 /* Partie */
 .game.hotfix { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
@@ -1304,19 +1308,17 @@ html.reduce-motion .hf-beam { display: none; }
 html.reduce-motion .hf-pr, html.reduce-motion .hf-quit, html.reduce-motion .hf-badge.merged, html.reduce-motion .hf-ck, html.reduce-motion .hf-pm,
 html.reduce-motion .hf-hint, html.reduce-motion .hf-cdn, html.reduce-motion .gg-hf-fresh, html.reduce-motion .gg-detail.hf-side { animation: hf-fade .3s ease-out both !important; }
 html.reduce-motion .hf-flash, html.reduce-motion .hf-delta { animation: hf-blink 1.1s linear both !important; }
-html.reduce-motion .hf-pager { box-shadow: 0 0 0 3px rgba(248, 81, 73, .3); }
+html.reduce-motion .gg-hotfix.hf-beat .gg-node, html.reduce-motion .hf-pill.ping { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .hf-pr, .hf-quit, .hf-badge.merged, .hf-ck, .hf-pm, .hf-hint, .hf-cdn, .gg-hf-fresh { animation: hf-fade .3s ease-out both !important; }
   .hf-flash, .hf-delta { animation: hf-blink 1.1s linear both !important; }
-  .hf-pager { box-shadow: 0 0 0 3px rgba(248, 81, 73, .3); }
+  .gg-hotfix.hf-beat .gg-node, .hf-pill.ping { animation: none !important; }
 }
 @media (max-width: 700px) {
   .game.hotfix .branch.hf-branch { display: block; order: 99; flex: 1 1 auto; min-width: 0; font-size: .75rem; }
   .game.hotfix .branch.hf-branch .muted { display: none; }
   .hf-clue { display: inline; }
   .hf-th { margin-right: .4em; }
-  .hf-pbtns { width: 100%; }
-  .hf-pbtns .btn { flex: 1; }
   .hf-flash { font-size: 2rem; }
   .game.hotfix .hf-ring { width: 42px; height: 42px; }
 }

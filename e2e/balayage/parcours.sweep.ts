@@ -9,7 +9,9 @@ test("hotfix : les 6 mots corrigés, PR mergée", async ({ page }, info) => {
   await safeAreas(page, info);
   await seedHotfix(page);
   await page.goto("./#/");
-  await expect(page.locator(".hf-pager")).toBeVisible();
+  await expect(page.locator("button.gg-hotfix")).toBeVisible();
+  await page.locator("button.gg-hotfix").click();
+  await expect(page.locator(".hf-card")).toBeVisible();
   await checkScreen(page, info, "hotfix-alerte", { shot: true });
   const inc = await startHotfix(page);
   await checkScreen(page, info, "hotfix-partie", { shot: true });
