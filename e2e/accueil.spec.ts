@@ -101,44 +101,58 @@ test("#267 HEAD marque ce qu'il reste à jouer, un seul marqueur, y compris quan
   expect(bg).toBe("rgba(0, 0, 0, 0)"); // #311 : plus de cadre translucide autour de la ligne HEAD
 });
 
-// #147 Le git graph se dessine à l'ouverture, une fois par visite
-test("#147 le graph se dessine à la première ouverture de la visite, pas à la suivante", async ({ page }) => {
+const MOTION = /(^| )gg-motion( |$)/;
+const toGraph = (page: import("@playwright/test").Page) => page.locator(".gitgraph").evaluate((el) => el.scrollIntoView({ block: "start" }));
+
+// #147 #331 Le git graph s'ouvre en animation (Motion), une fois par visite
+test("#331 le graph s'ouvre en animation à la première ouverture de la visite, pas à la suivante", async ({ page }) => {
   await seed(page, { "poo-1": { best: 900, stars: 2, plays: 1 } });
   await page.goto("./#/");
   const graph = page.locator(".gitgraph");
-  await expect(graph).toHaveClass(/gg-draw/);
+  await expect(graph).toHaveClass(MOTION);
   await expect(graph.locator(".gg-trunk")).toHaveCount(1);
-  // chaque ligne part après la précédente
-  const delays = await graph.locator(".gg-list > li").evaluateAll((els) => els.map((el) => parseInt((el as HTMLElement).style.getPropertyValue("--dl"))));
-  expect(delays[0]).toBe(0);
-  for (let i = 1; i < delays.length; i++) expect(delays[i]).toBeGreaterThan(delays[i - 1]);
-  expect(delays[delays.length - 1]).toBeLessThanOrEqual(1200);
   // les niveaux pas encore joués restent en pointillés
   expect(await graph.locator(".gg-seg.gg-dash").count()).toBeGreaterThan(0);
-  // retour à l'accueil dans la même visite : pas de nouveau dessin
+  // retour à l'accueil dans la même visite : pas de nouvelle ouverture
   await page.goto("./#/notions");
   await page.goto("./#/");
-  await expect(page.locator(".gitgraph")).not.toHaveClass(/gg-draw/);
+  await expect(page.locator(".gitgraph")).not.toHaveClass(MOTION);
   await page.reload();
-  await expect(page.locator(".gitgraph")).not.toHaveClass(/gg-draw/);
+  await expect(page.locator(".gitgraph")).not.toHaveClass(MOTION);
 });
 
-test("#147 animations réduites : le graph s'affiche directement", async ({ page }) => {
-  await seed(page, {});
-  await page.addInitScript(() => localStorage.setItem("merge-conflict:settings:v1", JSON.stringify({ reducedMotion: true })));
-  await page.goto("./#/");
-  await expect(page.locator(".gitgraph a.level").first()).toBeVisible();
-  await expect(page.locator(".gitgraph")).not.toHaveClass(/gg-draw/);
-});
-
-test("#147 pendant l'intro, le dessin attend", async ({ page }) => {
+test("#331 pendant l'intro, l'ouverture attend le départ", async ({ page }) => {
   await page.goto("./?intro#/");
   await expect(page.locator(".intro")).toBeVisible();
-  const state = await page.locator(".gitgraph.gg-draw .gg-trunk").evaluate((el) => getComputedStyle(el).animationPlayState);
-  expect(state).toBe("paused");
+  await expect(page.locator(".gitgraph.gg-motion .gg-trunk")).toHaveCount(1);
+  // le tronc n'a pas commencé à se tracer
+  expect(await page.locator(".gitgraph .gg-trunk").evaluate((el) => getComputedStyle(el).clipPath)).toContain("100%");
   await page.locator(".iskip").click();
   await expect(page.locator(".intro")).toHaveCount(0);
-  expect(await page.locator(".gitgraph.gg-draw .gg-trunk").evaluate((el) => getComputedStyle(el).animationPlayState)).toBe("running");
+  await toGraph(page); // l'ouverture part quand le graph arrive à l'écran
+  await expect.poll(() => page.locator(".gitgraph .gg-trunk").evaluate((el) => getComputedStyle(el).clipPath)).not.toContain("100%");
+});
+
+test("#331 un clic pose tout le graph tout de suite", async ({ page }) => {
+  await seed(page, { "poo-1": { best: 900, stars: 2, plays: 1 } });
+  await page.goto("./#/");
+  const graph = page.locator(".gitgraph");
+  await expect(graph).toHaveClass(MOTION);
+  await toGraph(page);
+  await page.mouse.click(5, 5);
+  await expect(graph).not.toHaveClass(MOTION, { timeout: 5000 });
+  await expect(graph.locator(".gg-row > .gg-node").first()).toBeVisible();
+});
+
+test("#331 avec « réduire les animations », le graph apparaît en simple fondu", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await seed(page, { "poo-1": { best: 900, stars: 2, plays: 1 } });
+  await page.goto("./#/");
+  const graph = page.locator(".gitgraph");
+  await toGraph(page);
+  await expect(graph).not.toHaveClass(MOTION, { timeout: 2000 });
+  await expect(graph.locator(".gg-trunk")).toBeVisible();
+  expect(await graph.locator(".gg-trunk").evaluate((el) => getComputedStyle(el).clipPath)).not.toContain("100%");
 });
 
 // #166 Le jeu ne renvoie plus vers le dépôt GitHub
