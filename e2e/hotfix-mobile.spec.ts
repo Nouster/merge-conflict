@@ -9,26 +9,45 @@ const big = async (l: Locator) => {
   expect((await l.boundingBox())!.width).toBeGreaterThanOrEqual(44);
 };
 
-test("téléphone : toucher la branche rouvre l'alerte sans lancer le hotfix", async ({ page }) => {
+test("téléphone : toucher la branche ouvre la carte sous le graph sans lancer le hotfix", async ({ page }) => {
   await seedHotfix(page);
   await page.goto("./#/");
-  await page.locator(".hf-snooze").tap();
   await expect(page.locator(".hf-pager")).toHaveCount(0);
+  await expect(page.locator(".hf-card")).toHaveCount(0);
   await page.locator("button.gg-hotfix").tap();
-  await expect(page.locator(".hf-pager")).toBeVisible();
+  await expect(page.locator(".hf-card")).toBeVisible();
   await expect(page).toHaveURL(/#\/$/);
-  await expect(page.locator(".hf-hint")).toHaveCount(0);
-  await page.locator(".hf-pager .hf-go").tap();
+  const g = (await page.locator(".gitgraph").boundingBox())!;
+  const c = (await page.locator(".hf-card").boundingBox())!;
+  expect(c.y).toBeGreaterThanOrEqual(g.y + g.height - 1);
+  await page.locator(".hf-card .hf-go").tap();
   await expect(page).toHaveURL(/#\/hotfix\/12$/);
+});
+
+test("téléphone : la pastille Incident apparaît quand la branche est hors de l'écran et ouvre la carte", async ({ page }) => {
+  await seedHotfix(page);
+  await page.goto("./#/");
+  const pill = page.locator(".hf-pill");
+  await expect(page.locator("button.gg-hotfix")).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const inView = await page.locator("button.gg-hotfix").evaluate((el) => el.getBoundingClientRect().bottom < innerHeight);
+  if (inView) await expect(pill).toBeHidden();
+  else {
+    await expect(pill).toBeVisible();
+    await expect(pill).toContainText("Incident");
+    await expect(pill).toHaveAttribute("aria-label", "Ouvrir l'incident");
+    await big(pill);
+    await pill.tap();
+    await expect(page.locator(".hf-card")).toBeVisible();
+  }
 });
 
 test("téléphone : boutons de 44 px au moins, de l'alerte à la fin du hotfix", async ({ page }) => {
   await seedHotfix(page);
   await page.goto("./#/");
-  await big(page.locator(".hf-snooze"));
-  await big(page.locator(".hf-pager .hf-go"));
-  const gap = await page.locator(".hf-pbtns").evaluate((el) => getComputedStyle(el).columnGap);
-  expect(gap).toBe("12px");
+  await page.locator("button.gg-hotfix").tap();
+  await big(page.locator(".hf-card .hf-go"));
+  await big(page.locator(".hf-close"));
   const inc = await startHotfix(page);
   await big(page.locator(".topbar .back"));
   await big(page.locator(".key.enter"));

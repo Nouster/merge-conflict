@@ -8,7 +8,7 @@ test("pas de hotfix avant le grade Alternant·e", async ({ page }) => {
   await seedHotfix(page, { few: true, at: T1 + 60_000 });
   await page.goto("./#/");
   await expect(page.locator(".gitgraph")).toBeVisible();
-  await expect(page.locator(".hf-pager")).toHaveCount(0);
+  await expect(page.locator("button.gg-hotfix")).toHaveCount(0);
   await expect(page.locator(".gg-hf")).toHaveCount(0);
   await expect(page.locator(".hf-note")).toHaveCount(0);
   expect((await stored(page)).count).toBe(11);
@@ -18,27 +18,33 @@ test("rien avant l'heure de l'incident, puis l'alerte apparaît sur l'accueil ou
   await seedHotfix(page, { at: T0 - 5_000 });
   await page.goto("./#/");
   await expect(page.locator(".gitgraph")).toBeVisible();
-  await expect(page.locator(".hf-pager")).toHaveCount(0);
+  await expect(page.locator("button.gg-hotfix")).toHaveCount(0);
   await page.clock.fastForward(20_000);
-  await expect(page.locator(".hf-pager")).toBeVisible();
+  await expect(page.locator("button.gg-hotfix")).toBeVisible();
 });
 
-test("alerte : texte, Snooze, la branche reste jusqu'à minuit, et la ligne sous le graph", async ({ page }) => {
+test("alerte sobre : plus de bandeau, la branche porte l'incident, la carte donne le texte, la branche reste jusqu'à minuit", async ({ page }) => {
   await seedHotfix(page);
   await page.goto("./#/");
-  const pager = page.locator(".hf-pager");
-  await expect(pager).toBeVisible();
-  await expect(pager).toHaveAttribute("role", "alert");
-  await expect(pager).toContainText("ALERTE PROD");
-  await expect(pager).toContainText("Incident #12 : la prod est tombée !");
+  await expect(page.locator(".hf-pager")).toHaveCount(0);
   const inc = await incident(page);
   const clock = { 1: "2:00", 2: "1:45", 3: "1:30" }[inc.level];
-  await expect(pager).toContainText(`Niveau ${inc.level} · 6 bugs à corriger, ${clock} chrono.`);
   const row = page.locator("button.gg-hotfix");
   await expect(row).toContainText("hotfix/incident-12");
   await expect(row).toContainText(`niveau ${inc.level} · ${clock}`);
-  await page.locator(".hf-snooze").click();
-  await expect(pager).toHaveCount(0);
+  await expect(row).toHaveAttribute("aria-label", /Incident #12/);
+  await expect(page.locator(".hf-card")).toHaveCount(0);
+  await row.click();
+  const card = page.locator(".hf-card");
+  await expect(card).toHaveAttribute("role", "alert");
+  await expect(card).toContainText("INCIDENT EN PROD");
+  await expect(card).toContainText("Incident #12 : la prod est tombée !");
+  await expect(card).toContainText(`Niveau ${inc.level} · 6 mots à corriger · ${clock}. Disponible jusqu'à minuit.`);
+  await expect(card).toContainText("Deux incidents par jour au maximum.");
+  await expect(card.getByRole("button")).toHaveCount(2); // fermer + Fixer la prod : plus de Snooze
+  await expect(page.locator(".hf-snooze")).toHaveCount(0);
+  await card.getByRole("button", { name: "Fermer" }).click();
+  await expect(card).toHaveCount(0);
   await expect(row).toBeVisible();
   await page.reload();
   await expect(page.locator(".gitgraph")).toBeVisible();
@@ -47,30 +53,47 @@ test("alerte : texte, Snooze, la branche reste jusqu'à minuit, et la ligne sous
   expect(await page.content()).not.toMatch(/astreinte/i);
 });
 
+test("arrivée : le nœud bat 3 fois puis reste immobile ; animations réduites : nœud statique", async ({ page }) => {
+  await seedHotfix(page, { sound: true });
+  await page.goto("./#/");
+  const node = page.locator("button.gg-hotfix .gg-node");
+  await expect(page.locator("button.gg-hotfix")).toHaveClass(/hf-beat/);
+  expect(await node.evaluate((el) => getComputedStyle(el).animationIterationCount)).toBe("3");
+  await page.clock.fastForward(3_500);
+  await expect(page.locator("button.gg-hotfix")).not.toHaveClass(/hf-beat/);
+  expect(await node.evaluate((el) => getComputedStyle(el).animationName)).not.toContain("hf-pend");
+});
+
+test("animations réduites : pas de battement du nœud", async ({ page }) => {
+  await seedHotfix(page, { prefs: { reducedMotion: true } });
+  await page.goto("./#/");
+  await expect(page.locator("button.gg-hotfix")).toBeVisible();
+  expect(await page.locator("button.gg-hotfix .gg-node").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+});
+
 test("conseil « hint: » au premier incident seulement, et git config advice.hotfix false le masque", async ({ page }) => {
   await seedHotfix(page);
   await page.goto("./#/");
   const hint = page.locator(".hf-hint");
   await expect(hint).toBeVisible();
-  await expect(hint).toContainText("hint: Les incidents tombent sans prévenir, deux fois par jour.");
+  await expect(hint).toContainText("hint: Les incidents tombent sans prévenir : touche la branche rouge du graph.");
   await expect(hint).toContainText("hint: Mot juste +10 s, erreur −5 s. Merge avant la fin du chrono !");
   await expect(hint).toContainText("hint: Le hotfix part d'un niveau déjà joué : plus il est haut, moins tu as de temps.");
   await hint.getByRole("button", { name: "git config advice.hotfix false" }).click();
   await expect(hint).toHaveCount(0);
   await page.reload();
-  await expect(page.locator(".hf-pager")).toBeVisible();
+  await expect(page.locator("button.gg-hotfix")).toBeVisible();
   await expect(page.locator(".hf-hint")).toHaveCount(0);
 });
 
 test("ordinateur : un clic sur la branche ouvre la carte, Fixer la prod lance le compte à rebours", async ({ page }) => {
   await seedHotfix(page);
   await page.goto("./#/");
-  await page.locator(".hf-snooze").click();
   await page.locator("button.gg-hotfix").click();
   const side = page.locator(".gg-detail");
   const inc = await incident(page);
   await expect(side).toContainText("Incident #12 : la prod est tombée !");
-  await expect(side).toContainText(`hotfix/incident-12 · depuis feat(${inc.theme}): niveau ${inc.level}`);
+  await expect(side).toContainText("INCIDENT EN PROD");
   await side.getByRole("button", { name: "Fixer la prod" }).click();
   await expect(page).toHaveURL(/#\/hotfix\/12$/);
   await expect(page.locator(".hf-cdn")).toHaveText("3");
@@ -122,7 +145,7 @@ test("victoire : PR mergée, tag et SLA, puis la branche mergée sur le graph", 
   const row = page.locator(".gg-hf-won");
   await expect(row).toContainText("fix(prod): incident #12");
   await expect(row).toContainText("v1.0.9 · SLA P1");
-  await expect(page.locator(".hf-pager")).toHaveCount(0);
+  await expect(page.locator("button.gg-hotfix")).toHaveCount(0);
   const s = await stored(page);
   expect(s.patch).toBe(9);
   expect(s.count).toBe(12);
@@ -152,7 +175,7 @@ test("chrono écoulé : PR annulée avec post-mortem, croix sur le graph, pas de
   await page.goto("./#/hotfix/12");
   await expect(page).toHaveURL(/#\/$/);
   await expect(page.locator(".gitgraph")).toBeVisible();
-  await expect(page.locator(".hf-pager")).toHaveCount(0);
+  await expect(page.locator("button.gg-hotfix")).toHaveCount(0);
 });
 
 test("retour pendant le hotfix : confirmation, le chrono continue ; git revert donne la défaite", async ({ page }) => {
@@ -182,11 +205,11 @@ test("retour pendant le hotfix : confirmation, le chrono continue ; git revert d
 test("incident manqué à minuit : branche grise « incident manqué », ni victoire ni défaite", async ({ page }) => {
   await seedHotfix(page, { at: T0 + 60_000 });
   await page.goto("./#/");
-  await expect(page.locator(".hf-pager")).toBeVisible();
+  await expect(page.locator("button.gg-hotfix")).toBeVisible();
   await page.clock.setSystemTime(MIDNIGHT + 60_000);
   await page.reload();
   await expect(page.locator(".gitgraph")).toBeVisible();
-  await expect(page.locator(".hf-pager")).toHaveCount(0);
+  await expect(page.locator("button.gg-hotfix")).toHaveCount(0);
   await expect(page.locator(".gg-hf-missed").first()).toContainText("incident manqué");
   const s = await stored(page);
   expect(s.incidents.every((i: { status: string }) => i.status === "missed")).toBe(true);
@@ -218,9 +241,9 @@ test("animations réduites : le flash et le −5 s disparaissent après 1,5 s", 
 test("anneau de focus visible au clavier sur les boutons", async ({ page }) => {
   await seedHotfix(page);
   await page.goto("./#/");
-  await page.locator(".hf-snooze").focus();
-  await page.keyboard.press("Tab");
-  const go = page.locator(".hf-pager .hf-go");
+  await page.locator("button.gg-hotfix").focus();
+  await page.keyboard.press("Enter");
+  const go = page.locator(".hf-card .hf-go");
   await expect(go).toBeFocused();
   const outline = await go.evaluate((el) => getComputedStyle(el));
   expect(outline.outlineStyle).toBe("solid");
@@ -231,7 +254,7 @@ test("anneau de focus visible au clavier sur les boutons", async ({ page }) => {
 test("git reset --hard remet les compteurs d'incident à zéro", async ({ page }) => {
   await seedHotfix(page);
   await page.goto("./#/");
-  await expect(page.locator(".hf-pager")).toBeVisible();
+  await expect(page.locator("button.gg-hotfix")).toBeVisible();
   await page.goto("./#/reglages");
   await page.locator(".pf-reset").click();
   await page.locator(".pf-reset").click();
