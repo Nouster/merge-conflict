@@ -21,8 +21,8 @@ test("les icônes livrées correspondent au dessin (npm run icons après un chan
 });
 
 test("les trois variantes : coins arrondis, carré plein, version maskable réduite", () => {
-  assert.match(iconSvg("any"), /rx="112"/);
-  assert.doesNotMatch(iconSvg("full"), /rx=/);
+  assert.match(iconSvg("any"), /<rect width="512" height="512" rx="112"/);
+  assert.doesNotMatch(iconSvg("full"), /<rect width="512" height="512" rx=/);
   assert.match(iconSvg("maskable"), /scale\(0\.7\)/);
 });
 

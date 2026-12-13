@@ -67,6 +67,5 @@ test("partie et écran de fin : aucune étoile, et le nombre de checks est enreg
   const saved = JSON.parse((await page.evaluate(() => localStorage.getItem("merge-conflict:progress:v1")))!);
   expect(saved["poo-1"].stars).toBe(3);
   await page.locator("dialog.end").getByRole("link", { name: "Accueil" }).click();
-  await page.locator(".gg-sum").click();
   await expect(page.locator('.gitgraph a.level[href="#/poo/1"] .checks .mck.on')).toHaveCount(3);
 });

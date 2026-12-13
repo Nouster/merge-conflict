@@ -1,4 +1,4 @@
-// Page Patch notes : les versions de CHANGELOG.md, façon « git log --tags », et le badge « NEW » de l'accueil.
+// Page Patch notes : les versions de CHANGELOG.md, façon « git log --tags », et le bandeau de l'accueil.
 import releases from "virtual:changelog";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
@@ -29,12 +29,6 @@ function markSeen() {
   }
 }
 
-/** Bouton de l'accueil, avec le badge NEW tant que la dernière version n'a pas été vue. */
-export function patchNotesButton(): HTMLElement {
-  const fresh = hasNewPatchNotes();
-  return h("a", { class: `btn pn-btn${fresh ? " new" : ""}`, href: "#/patch-notes" }, "📝 Patch notes", fresh ? h("span", { class: "pn-badge", "aria-label": "new release" }, "NEW") : null);
-}
-
 /** Bandeau de l'accueil quand une version n'a pas encore été vue. */
 export function patchNotesBanner(): HTMLElement | null {
   if (!hasNewPatchNotes()) return null;
@@ -51,11 +45,26 @@ export function patchNotesBanner(): HTMLElement | null {
 export function patchNotesPage(): HTMLElement {
   markSeen();
   const latest = releases.find((r) => r.version !== UPCOMING)?.version;
+  // Seule la dernière version (et Upcoming s'il contient des lignes) est dépliée ; les autres se replient une à une.
+  const open = (r: (typeof releases)[number]) => r.version === latest || (r.version === UPCOMING && r.items.length > 0);
+  const all = h("button", { class: "btn pn-all", type: "button" }, "Tout déplier") as HTMLButtonElement;
+  const details = (): HTMLDetailsElement[] => [...document.querySelectorAll<HTMLDetailsElement>(".pn-card")];
+  const sync = () => {
+    if (!details().length) return;
+    all.textContent = details().every((d) => d.open) ? "Tout replier" : "Tout déplier";
+  };
+  all.onclick = () => {
+    const ds = details();
+    const to = !ds.every((d) => d.open);
+    ds.forEach((d) => (d.open = to));
+    sync();
+  };
   return h(
     "main",
     { class: "home patchnotes" },
     h("h1", {}, "Patch notes"),
     h("p", { class: "pn-sub" }, "git log --tags · what changed, release by release"),
+    all,
     h(
       "ol",
       { class: "pn-list" },
@@ -66,14 +75,19 @@ export function patchNotesPage(): HTMLElement {
           { class: `pn-rel${next ? " next" : ""}` },
           h("span", { class: "pn-knot", "aria-hidden": "true" }),
           h(
-            "article",
-            { class: "pn-card" },
+            "details",
+            { class: "pn-card", ...(open(r) ? { open: "" } : {}), ontoggle: sync },
             h(
-              "h2",
+              "summary",
               {},
-              h("span", { class: `pn-tag${next ? " upcoming" : ""}` }, r.version),
-              r.version === latest ? h("span", { class: "pn-tag latest" }, "Latest") : null,
-              h("span", { class: "pn-titre" }, r.titre),
+              h(
+                "h2",
+                {},
+                h("span", { class: `pn-tag${next ? " upcoming" : ""}` }, r.version),
+                r.version === latest ? h("span", { class: "pn-tag latest" }, "Latest") : null,
+                h("span", { class: "pn-titre" }, r.titre),
+              ),
+              h("span", { class: "pn-chev", "aria-hidden": "true" }, "▸"),
             ),
             h("ul", {}, ...r.items.map((it) => h("li", {}, h("span", { class: `pn-kind ${it.kind}` }, it.kind), h("span", {}, it.text)))),
           ),

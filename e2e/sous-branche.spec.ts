@@ -137,8 +137,11 @@ test("HEAD suit la grille suivante, passe au niveau quand il est replié, au der
   await expect(lvl(page, 1).locator(".gg-headbtn")).toContainText("HEAD");
 });
 
-test("#267 animations réduites : HEAD change de ligne sans chute", async ({ page }) => {
+const shownBefore = (page: Page) => page.addInitScript(() => { if (!sessionStorage.getItem("shown")) { sessionStorage.setItem("shown", "1"); localStorage.setItem("merge-conflict:head-shown:v1", "poo:1:1"); } });
+
+test("#267 #319 animations réduites : HEAD change de ligne par un simple fondu", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await shownBefore(page);
   await seed(page, done(2), done(1));
   await page.goto("./#/");
   const head = page.locator(".gg-headrow");
@@ -147,10 +150,11 @@ test("#267 animations réduites : HEAD change de ligne sans chute", async ({ pag
   expect(await head.evaluate((el) => getComputedStyle(el).animationName)).toBe("hf-fade");
 });
 
-test("#267 HEAD tombe d'une ligne quand une grille vient d'être finie", async ({ page }) => {
+test("#319 HEAD se déplace sur la nouvelle ligne : la barre se déploie", async ({ page }) => {
+  await shownBefore(page);
   await seed(page, done(2), done(1));
   await page.goto("./#/");
   const head = page.locator(".gg-headrow");
   await expect(head).toHaveClass(/gg-head-moved/);
-  expect(await head.evaluate((el) => getComputedStyle(el).animationName)).toBe("gghead-drop");
+  expect(await head.evaluate((el) => getComputedStyle(el).animationName)).toBe("gghead-bar");
 });

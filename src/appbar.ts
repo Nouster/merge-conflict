@@ -265,11 +265,12 @@ export function homeMenu(): MenuItem[] {
 export const refreshAvatars = (glow = false) => repaint(glow);
 
 /** Barre de l'accueil : son et pastille du profil, alignés à droite (#300 git help passe dans le menu). */
-export function homeBar(mute: HTMLElement): HTMLElement {
+export function homeBar(mute: HTMLElement, pill?: HTMLElement): HTMLElement {
   return h(
     "header",
     { class: "appnav" },
     h("span", { class: "sp" }),
+    pill ?? null,
     capsule(mute, profileButton(homeMenu)),
   );
 }

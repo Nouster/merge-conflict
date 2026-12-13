@@ -6,6 +6,23 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+## v1.7.0 · Home Polish
+
+- fix: The badge screen no longer shows the legend line under the stickers, the shapes speak for themselves
+
+- feat: The Branches title on the home screen now draws a small git fork when the page opens
+- feat: The game now uses the new Merge Conflict logo as its icon: browser tab, home screen shortcut on iPhone and Android, and installed app
+- feat: Calmer Hotfix alert on the home page: no more red banner, the incident appears as a branch of your graph whose node beats three times, and a tap opens its card with a single « Fixer la prod » button
+- feat: HEAD on the home graph now follows the last grid you opened or played, on any branch. It shows Jouer, Reprendre or Rejouer, moves with a gold spark along the graph, and the next grid pulses three times when you finish one
+- fix: Finding the final merge word before finishing the grid no longer skips the end effect: the green wave, the gold cells and « All checks have passed » now play when you complete the grid
+- feat: The home page no longer has a Patch notes button. Open them from the profile menu, which shows the latest version next to the entry
+
+- feat: The Patch notes page is shorter: only the latest release is open, older ones fold away under their title and unfold with a tap, and a « Tout déplier / Tout replier » button opens or closes them all
+
+- feat: Tap or hover the score, combo, tokens and errors in the top bar to see what each one means (combo ladder, what your tokens can buy, how many errors you can still make). One bubble at a time, Esc or a second tap closes it
+- fix: The HEAD level on the home page no longer sits in a translucent white box. Its pill and white side bar stay
+- fix: The home page no longer shows the « Deux incidents par jour » line at the bottom
+
 ## v1.6.0 · Player Spaces
 
 - fix: The sound button and your profile now share one round capsule in the top bar. Tapping the sound lights its waves one by one and the capsule glows gold for a moment
