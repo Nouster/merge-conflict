@@ -49,6 +49,24 @@ button { font: inherit; color: inherit; }
 .lead { font-size: 1.1rem; max-width: 60ch; color: #c9d1d9; }
 h2 { font-family: var(--mono); font-size: 1.1rem; color: var(--muted); font-weight: 500; margin: 2.2rem 0 0.8rem; }
 h2::before { content: "## "; color: var(--line); }
+/* Titre Branches : picto fork animé une fois à la place du préfixe « ## » */
+h2.forkTitle { display: flex; align-items: center; gap: 12px; font-size: 1.75rem; color: var(--text); }
+h2.forkTitle::before { content: none; }
+.fk-svg { width: 78px; height: 56px; flex: none; overflow: visible; }
+.fk-svg path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; }
+.fk-node { fill: #0d1117; stroke-width: 2.5; }
+.fk-head { fill: #f0b429; }
+.fk-svg circle { transform-box: fill-box; transform-origin: center; }
+.fk-main { animation: fk-draw 250ms ease-out both; }
+.fk-red { animation: fk-draw 380ms ease-out 240ms both; }
+.fk-node.n1 { animation: fk-pop 200ms ease-out 450ms both; }
+.fk-node.n2 { animation: fk-pop 200ms ease-out 530ms both; }
+.fk-head { animation: fk-pop 200ms ease-out 610ms both; }
+.fk-word { animation: fk-slide 300ms ease-out 500ms both; }
+@keyframes fk-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fk-pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes fk-slide { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 600px) { h2.forkTitle { font-size: 1.5rem; } .fk-svg { width: 62px; height: 44px; } }
 
 .theme-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .theme { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
