@@ -9,6 +9,7 @@ import { Game } from "./game";
 import { ficheExists, fichesOf, openFiche } from "./fiche";
 import { loadDefis, releaseDefis } from "./defis";
 import { ctaText, gridSummary } from "./defiscore";
+import { playGraphIntro } from "./ggintro";
 import { gitGraph, headSpark, levelsOf, nextLevel, takeGraphDraw } from "./graph";
 import { resolveHead, posKey } from "./headcore";
 import { levelInfo, levelUnlocked, ringLabel, visibleGrids } from "./levelcore";
@@ -302,7 +303,10 @@ function home() {
     h("main", { class: "home" }, hero, nextGradeBlock(), themes),
   );
   hf.watch();
-  headSpark(graph, headFrom); // #319 l'étincelle suit le chemin de HEAD, de l'ancienne grille à la nouvelle
+  // #331 ouverture animée (Motion), puis l'étincelle de HEAD (#319) une fois le premier écran posé
+  const intro = graph.classList.contains("gg-motion") ? playGraphIntro(graph, reducedMotion()) : Promise.resolve();
+  const g0 = graph;
+  void intro.then(() => g0.isConnected && headSpark(g0, headFrom)); // #319 l'étincelle suit le chemin de HEAD, de l'ancienne grille à la nouvelle
   // #174 Juste après git init : la dernière bulle désigne le commit initial sur main
   if (takeInitHomeTip()) {
     const row = graph.querySelector<HTMLElement>(".gg-init");
