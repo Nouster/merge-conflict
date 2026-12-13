@@ -163,7 +163,8 @@ test("Hotfix : pas de vrai ou faux, et les ◆ gagnées attendent une vraie gril
     if (!localStorage.getItem("merge-conflict:defis:v1")) localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, bonus: 1, hinted: true }));
   });
   await page.goto("./#/");
-  await page.locator(".hf-pager .hf-go").click();
+  await page.locator("button.gg-hotfix").click();
+  await page.locator(".hf-card .hf-go").click();
   await expect(page.locator(".game.hotfix")).toBeVisible();
   expect((await stored(page)).bonus).toBe(1);
   await expect(page.locator(".cg-msg")).not.toHaveText(/fiches testées/);

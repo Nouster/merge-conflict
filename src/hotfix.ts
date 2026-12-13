@@ -109,8 +109,7 @@ function update(n: number, patch: (inc: Incident, s: HotfixState) => void) {
 
 const label = (n: number) => `hotfix/incident-${n}`;
 const title = (n: number) => `Incident #${n} : la prod est tombée !`;
-const summary = (inc: Incident) => `Niveau ${inc.level} · ${HOTFIX_WORDS} bugs à corriger, ${fmtClock(clockFor(inc.level))} chrono.`;
-const origin = (inc: Incident) => `${label(inc.n)} · depuis feat(${inc.theme}): niveau ${inc.level}`;
+const summary = (inc: Incident) => `Niveau ${inc.level} · ${HOTFIX_WORDS} mots à corriger · ${fmtClock(clockFor(inc.level))}. Disponible jusqu'à minuit.`;
 const themeColor = (id: string) => THEMES.find((t) => t.id === id)?.color ?? "#8b949e";
 
 // ───────────────────────────── notifications (opt-in)
@@ -191,34 +190,48 @@ const start = (n: number) => {
 const playable = (state: HotfixState, now = Date.now()) => state.incidents.find((i) => isPlayable(i, now));
 
 /**
- * Accueil : l'alerte (pager) en haut de page, le conseil « hint: » du premier incident, la ligne sous le graph,
- * et ce qui se passe quand on touche la branche hotfix sur le graph.
+ * Accueil (#323) : plus de bandeau rouge. L'incident est une branche du git graph ; à l'arrivée son nœud bat 3 fois
+ * (son et vibration du pager), puis reste immobile. Toucher la branche ouvre la carte « Fixer la prod ».
+ * Repli : une pastille « Incident » dans la barre du haut quand la branche est hors de l'écran.
  */
 export function hotfixHome(state: HotfixState) {
   const now = Date.now();
   const inc = playable(state, now);
   const slot = h("div", { class: "hf-slot" });
+  const pill = h(
+    "button",
+    { class: "hf-pill", type: "button", hidden: true, "aria-label": "Ouvrir l'incident" },
+    h("span", { class: "hf-bell", html: BELL }),
+    "Incident",
+  );
+  let io: IntersectionObserver | null = null;
+  const row = () => document.querySelector<HTMLElement>("button.gg-hotfix");
+  pill.addEventListener("click", () => {
+    const r = row();
+    if (!r) return;
+    r.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
+    r.click();
+  });
 
-  const showPager = (i: Incident, calm: boolean) => {
-    slot.replaceChildren(pager(i, calm, () => slot.replaceChildren()));
+  if (inc) {
     if (!state.hintSeen) {
       // Premier incident seulement : le conseil s'affiche une fois
       slot.append(hint());
       state.hintSeen = true;
-      update(i.n, (_x, s) => (s.hintSeen = true));
+      update(inc.n, (_x, s) => (s.hintSeen = true));
     }
-  };
-  if (inc && !inc.snoozed) {
-    const first = !inc.alerted;
-    showPager(inc, true);
-    if (first) {
+    if (!inc.alerted) {
       update(inc.n, (x) => (x.alerted = true));
-      // Le pager sonne une fois, quand l'intro de l'accueil a fini de se jouer
+      // Le nœud bat 3 fois et le pager sonne une fois, quand l'intro de l'accueil a fini de se jouer
       afterIntro(() => {
-        const el = slot.querySelector(".hf-pager");
-        if (!el?.isConnected) return;
-        el.classList.remove("calm");
-        el.classList.add("ring");
+        const r = row();
+        if (!r?.isConnected) return;
+        r.classList.add("hf-beat");
+        window.setTimeout(() => r.classList.remove("hf-beat"), 3200);
+        if (!pill.hidden) {
+          pill.classList.add("ping");
+          window.setTimeout(() => pill.classList.remove("ping"), 3200);
+        }
         sound.sfx("pager");
         vibrate([180, 90, 180, 90, 180]);
       });
@@ -227,24 +240,32 @@ export function hotfixHome(state: HotfixState) {
 
   return {
     top: slot,
-    /** Téléphone : toucher la branche rouvre l'alerte (calme, sans buzz) ; seul « Fixer la prod » lance le hotfix. */
-    reopen(n: number) {
-      const i = state.incidents.find((x) => x.n === n && isPlayable(x, Date.now()));
-      if (!i) return;
-      slot.replaceChildren(pager(i, true, () => slot.replaceChildren()));
-      slot.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
-      slot.querySelector<HTMLElement>(".hf-go")?.focus({ preventScroll: true });
+    pill,
+    /** À rappeler quand le graph est reconstruit : la pastille n'apparaît que si la branche est hors de l'écran. */
+    watch() {
+      io?.disconnect();
+      const r = row();
+      pill.hidden = true;
+      if (!r || typeof IntersectionObserver === "undefined") return;
+      io = new IntersectionObserver((es) => {
+        const e = es[es.length - 1];
+        pill.hidden = e.isIntersecting;
+      });
+      io.observe(r);
     },
-    /** Ordinateur : la carte de côté, comme pour un niveau. */
-    side(n: number): HTMLElement[] | null {
+    /** La carte de l'incident : à côté du graph sur ordinateur, sous le graph sur téléphone. */
+    card(n: number, close: () => void): HTMLElement | null {
       const i = state.incidents.find((x) => x.n === n);
       if (!i || !isPlayable(i, Date.now())) return null;
-      return [
-        h("p", { class: "gg-d-ref hf-origin" }, origin(i)),
+      return h(
+        "div",
+        { class: "hf-card", role: "alert" },
+        h("div", { class: "hf-cardtop" }, h("div", { class: "hf-plab" }, "INCIDENT EN PROD"), h("button", { class: "hf-close", type: "button", "aria-label": "Fermer", onclick: close }, "×")),
         h("h3", {}, title(i.n)),
         h("p", { class: "muted small" }, summary(i)),
+        h("p", { class: "muted small" }, "Deux incidents par jour au maximum."),
         h("button", { class: "btn hf-go", type: "button", onclick: () => start(i.n) }, "Fixer la prod"),
-      ];
+      );
     },
   };
 }
@@ -262,41 +283,12 @@ function afterIntro(fn: () => void) {
   mo.observe(html, { attributes: true, attributeFilter: ["class"] });
 }
 
-/** Carte d'alerte : bord rouge, cloche, bip de pager et 3 secousses, puis une lueur rouge qui pulse doucement. */
-function pager(inc: Incident, calm: boolean, close: () => void) {
-  return h(
-    "div",
-    { class: `hf-pager${calm ? " calm" : ""}`, role: "alert" },
-    h("span", { class: "hf-bell", html: BELL }),
-    h(
-      "div",
-      { class: "hf-ptxt" },
-      h("div", { class: "hf-plab" }, "ALERTE PROD"),
-      h("div", { class: "hf-ptitle" }, title(inc.n)),
-      h("div", { class: "hf-psub muted" }, summary(inc)),
-    ),
-    h(
-      "span",
-      { class: "hf-pbtns" },
-      h("button", {
-        class: "btn hf-snooze",
-        type: "button",
-        onclick: () => {
-          update(inc.n, (x) => (x.snoozed = true));
-          close();
-        },
-      }, "Snooze"),
-      h("button", { class: "btn hf-go", type: "button", onclick: () => start(inc.n) }, "Fixer la prod"),
-    ),
-  );
-}
-
 /** Conseil du premier incident, dans le style des lignes `hint:` de git. */
 function hint() {
   const el = h(
     "div",
     { class: "hf-hint", role: "note" },
-    h("span", {}, h("b", {}, "hint:"), " Les incidents tombent sans prévenir, deux fois par jour."),
+    h("span", {}, h("b", {}, "hint:"), " Les incidents tombent sans prévenir : touche la branche rouge du graph."),
     h("span", {}, h("b", {}, "hint:"), " Mot juste ", h("i", { class: "pos" }, `+${HOTFIX_BONUS} s`), ", erreur ", h("i", { class: "neg" }, `−${HOTFIX_PENALTY} s`), ". Merge avant la fin du chrono !"),
     h("span", {}, h("b", {}, "hint:"), " Le hotfix part d'un niveau déjà joué : plus il est haut, moins tu as de temps."),
     h("span", {}, h("b", {}, "hint:"), " Pour masquer ce message : ", h("button", { class: "hf-hbtn", type: "button", onclick: () => el.remove() }, "git config advice.hotfix false")),
