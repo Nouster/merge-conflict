@@ -129,8 +129,20 @@ test("#331 pendant l'intro, l'ouverture attend le départ", async ({ page }) => 
   expect(await page.locator(".gitgraph .gg-trunk").evaluate((el) => getComputedStyle(el).clipPath)).toContain("100%");
   await page.locator(".iskip").click();
   await expect(page.locator(".intro")).toHaveCount(0);
+  // #333 le clic qui ferme l'intro ne passe pas l'ouverture du graph
+  await expect(page.locator(".gitgraph")).toHaveClass(MOTION);
   await toGraph(page); // l'ouverture part quand le graph arrive à l'écran
-  await expect.poll(() => page.locator(".gitgraph .gg-trunk").evaluate((el) => getComputedStyle(el).clipPath)).not.toContain("100%");
+  await expect.poll(() => page.locator(".gitgraph .gg-trunk").evaluate((el) => getComputedStyle(el).clipPath)).toMatch(/inset\((?!0px 0px 100%)/);
+});
+
+test("#333 « Jouer → » sur l'intro lance l'ouverture animée du graph", async ({ page }) => {
+  await page.goto("./?intro#/");
+  await page.locator(".intro .iplay").click();
+  await expect(page.locator(".intro")).toHaveCount(0);
+  const graph = page.locator(".gitgraph");
+  await expect(graph).toHaveClass(MOTION);
+  await toGraph(page);
+  await expect.poll(() => graph.locator(".gg-trunk").evaluate((el) => getComputedStyle(el).clipPath)).toMatch(/inset\((?!0px 0px 100%)/);
 });
 
 test("#331 un clic pose tout le graph tout de suite", async ({ page }) => {

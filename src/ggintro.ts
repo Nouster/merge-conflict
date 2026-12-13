@@ -128,6 +128,8 @@ export async function playGraphIntro(
   let skipped = false;
   let skipFn: (() => void) | null = null;
   const onSkip = () => {
+    // le geste qui ferme l'intro du logo (« Jouer → », Passer, une touche) n'est pas un « passer l'animation » (#333)
+    if (document.documentElement.classList.contains("intro-on")) return;
     skipped = true;
     skipFn?.();
     stopEarly();
