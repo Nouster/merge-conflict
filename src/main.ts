@@ -1,6 +1,7 @@
 import "./style.css";
 import { ALL_GRIDS, LEVELS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
+import { forkIcon } from "./forkicon";
 import { COMMIT, IS_DEVELOP } from "./env";
 import { playIntro, shouldPlayIntro } from "./intro";
 import { sound } from "./audio";
@@ -281,7 +282,7 @@ function home() {
     });
   let graph = build();
   markShown(hfState);
-  const themes = h("section", { class: "themes" }, h("h2", {}, "Branches"), h("div", { class: "gg-layout" }, graph, detail));
+  const themes = h("section", { class: "themes" }, h("h2", { class: "forkTitle" }, forkIcon(), h("span", { class: "fk-word" }, "Branches")), h("div", { class: "gg-layout" }, graph, detail));
   const start = first ?? { theme: THEMES[0].id, level: 1, grid: 1 };
   select(start.theme, start.level, start.grid);
   // #262 Un niveau ou une branche vient de se terminer : le petit arpège

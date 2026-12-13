@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: The Branches title on the home screen now draws a small git fork when the page opens
 - feat: The game now uses the new Merge Conflict logo as its icon: browser tab, home screen shortcut on iPhone and Android, and installed app
 - feat: Calmer Hotfix alert on the home page: no more red banner, the incident appears as a branch of your graph whose node beats three times, and a tap opens its card with a single « Fixer la prod » button
 - feat: HEAD on the home graph now follows the last grid you opened or played, on any branch. It shows Jouer, Reprendre or Rejouer, moves with a gold spark along the graph, and the next grid pulses three times when you finish one
