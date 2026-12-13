@@ -861,7 +861,7 @@ html.intro-on .gitgraph.gg-draw *, html.intro-on .gitgraph.gg-draw .gg-txt * { a
 html.reduce-motion .gg-ring .arc.new { animation: none; }
 @media (prefers-reduced-motion: reduce) { .gg-ring .arc.new { animation: none; } }
 /* #267 HEAD : une seule ligne blanche, ce qu'il reste à jouer */
-.gitgraph .gg-row.gg-headrow, .gitgraph a.level.sel.gg-headrow { background: rgba(230, 237, 243, .08); box-shadow: inset 3px 0 0 #e6edf3, 0 0 0 1px rgba(230, 237, 243, .45); min-height: 48px; }
+.gitgraph .gg-row.gg-headrow, .gitgraph a.level.sel.gg-headrow { background: none; box-shadow: inset 3px 0 0 #e6edf3; min-height: 48px; }
 .gitgraph .gg-headrow .gg-node { background: #e6edf3; border-color: #e6edf3; }
 .gitgraph .gg-headrow .gg-node.gg-n-ring { background: var(--bg); }
 .gg-headbtn { margin-left: auto; font: 700 .75rem var(--sans); color: #0d1117; background: #e6edf3; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
