@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+## v1.7.0 · Home Polish
+
 - fix: The badge screen no longer shows the legend line under the stickers, the shapes speak for themselves
 
 - feat: The Branches title on the home screen now draws a small git fork when the page opens
