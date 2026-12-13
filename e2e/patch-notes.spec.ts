@@ -15,20 +15,18 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
 });
 
-test("badge NEW et bandeau tant que la dernière version n'a pas été vue, puis plus rien", async ({ page }) => {
+test("bandeau tant que la dernière version n'a pas été vue, puis plus rien", async ({ page }) => {
   await page.goto("./#/");
-  const btn = page.getByRole("link", { name: /Patch notes/ });
-  await expect(btn.locator(".pn-badge")).toHaveText("NEW");
+  await expect(page.getByRole("link", { name: /Patch notes/ })).toHaveCount(0);
   const banner = page.locator(".pn-banner");
   await expect(banner).toContainText(versions[0].titre);
   await banner.click();
   await expect(page).toHaveURL(/#\/patch-notes$/);
   await page.getByRole("link", { name: "Retour à l'accueil" }).click();
   await expect(page.locator(".gitgraph")).toBeVisible();
-  await expect(page.locator(".pn-badge")).toHaveCount(0);
   await expect(page.locator(".pn-banner")).toHaveCount(0);
   await page.reload();
-  await expect(page.locator(".pn-badge")).toHaveCount(0);
+  await expect(page.locator(".pn-banner")).toHaveCount(0);
 });
 
 test("la page liste chaque version du CHANGELOG, sans date, avec Latest and Upcoming", async ({ page }) => {
