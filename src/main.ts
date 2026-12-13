@@ -257,7 +257,7 @@ function home() {
     });
   let graph = build();
   markShown(hfState);
-  const themes = h("section", { class: "themes" }, h("h2", {}, "Branches"), h("div", { class: "gg-layout" }, graph, detail), hf.note);
+  const themes = h("section", { class: "themes" }, h("h2", {}, "Branches"), h("div", { class: "gg-layout" }, graph, detail));
   const start = nextLevel(progress) ?? { theme: THEMES[0].id, level: 1, grid: 1 };
   select(start.theme, start.level, start.grid);
   // #262 Un niveau ou une branche vient de se terminer : le petit arpège

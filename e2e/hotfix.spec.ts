@@ -37,7 +37,6 @@ test("alerte : texte, Snooze, la branche reste jusqu'à minuit, et la ligne sous
   const row = page.locator("button.gg-hotfix");
   await expect(row).toContainText("hotfix/incident-12");
   await expect(row).toContainText(`niveau ${inc.level} · ${clock}`);
-  await expect(page.locator(".hf-note")).toHaveText("Deux incidents par jour, à des heures imprévisibles. Disponible jusqu'à minuit.");
   await page.locator(".hf-snooze").click();
   await expect(pager).toHaveCount(0);
   await expect(row).toBeVisible();

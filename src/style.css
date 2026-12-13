@@ -1166,8 +1166,6 @@ button:focus-visible, a.btn:focus-visible, a.back:focus-visible { outline: 2px s
 .hf-hint .neg { color: var(--hf); }
 .hf-hbtn { all: unset; cursor: pointer; color: var(--info); text-decoration: underline; text-underline-offset: 2px; display: inline-block; padding: 12px 0; margin: -12px 0; }
 @keyframes hf-hintin { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-.hf-note { font: .72rem var(--mono); margin: .6rem 0 0; }
-
 /* Git graph : la branche hotfix/incident-<n> */
 .gitgraph button.gg-row.gg-hotfix { all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; width: 100%; height: var(--row); min-height: 48px; padding-left: calc(var(--main) + var(--lane) * 3 + 16px); padding-right: 12px; border-radius: 8px; cursor: pointer; }
 .gitgraph .gg-li.gg-hf { height: max(var(--row), 48px); }
