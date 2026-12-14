@@ -6,9 +6,14 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+## v1.8.0 · Animated Home
+
 - feat: A soft two-note bell now rings on the home screen when the merge icon lights up in the tagline, once per visit and only with sound effects on
 - feat: The home git graph now opens with a smooth animation: the main trunk draws down the screen, branches and commits pop in with a little bounce, names and hashes decode as they appear, rings fill in one stroke and pulse when complete, then HEAD lands and the gold spark sets off. Rows further down play as you scroll, and a click or key press shows everything at once
 - fix: The home git graph opening now plays after the logo intro instead of being skipped by the tap on "Jouer →"
+
+## v1.7.0 · Home Polish
+
 - fix: The badge screen no longer shows the legend line under the stickers, the shapes speak for themselves
 
 - feat: The Branches title on the home screen now draws a small git fork when the page opens
