@@ -14,7 +14,7 @@ export type { SoundSettings } from "./soundcore";
 const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
 const MASTER = 0.5;
 
-export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks" | "promo" | "lvmerge"
+export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks" | "promo" | "lvmerge" | "tagline"
   // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis
@@ -222,6 +222,11 @@ class Sound {
     }
   }
 
+  /** Vrai si l'audio est déjà débloqué (sans le créer ni le relancer). */
+  unlocked(): boolean {
+    return this.ctx?.state === "running";
+  }
+
   private mf = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
 
   private note(bus: AudioNode, f: number, t: number, dur: number, type: OscillatorType, g: number, cut = 8000, att = 0.005, f2?: number, det = 0) {
@@ -364,6 +369,12 @@ class Sound {
         this.bell(this.mf(91), t + 0.6, 0.05, 0.8);
         break;
       }
+      case "tagline": // #337 clochette de l'accroche : sol 5, do 6, puis une queue de do 6 (variante C)
+        [[79, 0, 0.07], [84, 0.1, 0.09], [84, 0.5, 0.03]].forEach(([m, d, g]) => {
+          this.note(b, this.mf(m), t + d, 1.3, "sine", g, 8000, 0.003);
+          this.note(b, this.mf(m) * 3.01, t + d, 0.4, "sine", g * 0.23, 8000, 0.003);
+        });
+        break;
       case "lvmerge": {
         // #262 niveau mergé : petit arpège montant (sol, si, ré, sol)
         [[392, 0], [494, 0.08], [587, 0.16]].forEach(([f, d]) => this.note(b, f, t + d, 0.25, "triangle", 0.07, 4000));
