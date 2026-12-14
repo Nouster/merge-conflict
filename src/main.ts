@@ -443,6 +443,7 @@ route();
 if (shouldPlayIntro()) playIntro();
 
 // #302 Accroche animée de l'accueil : « conflits » se résout, « merge » s'allume, une seule fois puis statique
+let taglineBell = false;
 function tagline(): HTMLElement {
   const box = h(
     "div",
@@ -462,6 +463,13 @@ function tagline(): HTMLElement {
   else {
     box.classList.add("tl-play");
     window.setTimeout(() => box.classList.replace("tl-play", "tl-done"), 2500);
+    // #337 clochette quand l'icône merge apparaît : une fois par session, effets activés et audio débloqué
+    if (!taglineBell)
+      window.setTimeout(() => {
+        if (taglineBell || !box.isConnected || !sound.unlocked()) return;
+        taglineBell = true;
+        sound.sfx("tagline");
+      }, 2325);
   }
   return box;
 }
