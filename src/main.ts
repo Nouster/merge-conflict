@@ -437,13 +437,13 @@ function developBanner() {
   );
 }
 
+let taglineBell = false; // #337 (avant le premier route())
 window.addEventListener("hashchange", route);
 developBanner();
 route();
 if (shouldPlayIntro()) playIntro();
 
 // #302 Accroche animée de l'accueil : « conflits » se résout, « merge » s'allume, une seule fois puis statique
-let taglineBell = false;
 function tagline(): HTMLElement {
   const box = h(
     "div",
