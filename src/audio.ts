@@ -25,6 +25,8 @@ export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up
   | "sting"
   // #255 branche des notions voisines mergée dans la fiche
   | "ngmerge"
+  // #335 clochette discrète quand l'icône merge apparaît dans l'accroche de l'accueil
+  | "tlbell"
   // #257 titre de fiche animé : clics de clavier (niveau 1), pop (2), bips et note claire (3)
   | "title1" | "title2" | "title3";
 
@@ -404,6 +406,12 @@ class Sound {
         [[79, 0, 0.08], [84, 0.09, 0.1]].forEach(([m, dt, g]) =>
           [0, 0.48, 0.96].forEach((e, k) => this.note(b, this.mf(m), t + dt + e, 1.4, "sine", g * 0.3 ** k, 8000, 0.004)),
         );
+        break;
+      case "tlbell": // #335 une petite clochette (mi 6) et son écho léger
+        [0, 0.4].forEach((e, k) => {
+          this.note(b, this.mf(88), t + e, 1.2, "sine", 0.07 * 0.35 ** k, 8000, 0.003);
+          this.note(b, this.mf(88) * 3.01, t + e, 0.4, "sine", 0.016 * 0.35 ** k, 8000);
+        });
         break;
       case "title1": // #257 touches de clavier, une par caractère
         for (let k = 0; k < Math.min(60, Math.max(1, arg)); k++) this.hit(b, t + (k * Math.min(0.035, 0.56 / Math.max(1, arg))), 0.025, 0.18, "bandpass", 3800 + Math.random() * 1200, 2.5);

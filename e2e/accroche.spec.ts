@@ -31,3 +31,15 @@ test("360 px : l'accroche tient sans débordement", async ({ page }) => {
   const w = await page.locator(".tl-line").evaluate((e) => [e.scrollWidth, e.clientWidth]);
   expect(w[0]).toBeLessThanOrEqual(w[1]);
 });
+
+// #335 clochette quand l'icône merge apparaît
+test("clochette jouée une fois quand l'icône merge apparaît", async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem("merge-conflict:intro-seen", "1");
+    localStorage.setItem("merge-conflict:sound:v1", JSON.stringify({ ambiance: false, effets: true, asked: true, hinted: true }));
+  });
+  await page.goto("./#/");
+  await page.mouse.click(5, 5);
+  const ev = () => page.evaluate(() => (window as unknown as { __mcSound: { events: string[] } }).__mcSound.events.filter((e) => e === "tlbell").length);
+  await expect.poll(ev, { timeout: 5000 }).toBe(1);
+});

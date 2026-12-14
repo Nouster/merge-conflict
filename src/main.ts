@@ -462,6 +462,8 @@ function tagline(): HTMLElement {
   else {
     box.classList.add("tl-play");
     window.setTimeout(() => box.classList.replace("tl-play", "tl-done"), 2500);
+    // #335 clochette quand l'icône merge apparaît (93 % de l'animation)
+    window.setTimeout(() => sound.sfx("tlbell"), 2325);
   }
   return box;
 }
