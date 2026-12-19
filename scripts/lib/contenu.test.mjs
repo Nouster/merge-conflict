@@ -12,6 +12,31 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
   for (const g of grids) for (const w of g.words) if (!(where.get(w.answer) ?? []).some((id) => id.startsWith(`${g.theme}-`))) where.set(w.answer, [...(where.get(w.answer) ?? []), g.id]);
   const shared = Object.fromEntries([...where].filter(([, l]) => l.length > 1).map(([a, l]) => [a, l.sort()]));
   assert.deepEqual(shared, {
+    // Spring Boot niveau 1 : le vocabulaire de Spring, vu sous un autre angle (le framework, pas le concept général)
+    ARTEFACT: ["devops-2", "spring-1"],
+    MAVEN: ["devops-2", "spring-1"],
+    YAML: ["devops-2", "spring-1-4"],
+    ENVIRONNEMENT: ["devops-2", "spring-1-4"],
+    MAPPING: ["devops-2-4", "spring-1-3"],
+    SERVICE: ["devops-3-2", "spring-1-2"],
+    DATASOURCE: ["iac-2-5", "spring-1-5"],
+    CONTEXTE: ["patterns-1-2", "spring-1"],
+    REPOSITORY: ["patterns-3", "spring-1-5"],
+    IOC: ["patterns-3-3", "spring-1-2"],
+    BEAN: ["patterns-3-3", "spring-1"],
+    SPRING: ["patterns-3-3", "spring-1"],
+    ACTUATOR: ["securite-3-5", "spring-1-4"],
+    TOMCAT: ["spring-1", "web-2-4"],
+    ANNOTATION: ["spring-1", "tests-1"],
+    SCAN: ["spring-1-2", "sql-3-4"],
+    ENDPOINT: ["spring-1-3", "web-2"],
+    REST: ["spring-1-3", "web-2"],
+    JSON: ["spring-1-3", "web-1"],
+    STATUT: ["spring-1-3", "web-1"],
+    CORPS: ["spring-1-3", "web-1"],
+    PROFIL: ["spring-1-4", "tests-3-2"],
+    DEVTOOLS: ["spring-1-4", "web-1-4"],
+    TABLE: ["spring-1-5", "sql-1"],
     // #186 Autre angle : cache de CI en DevOps, cache HTTP (Cache-Control) en Web/API
     // #178 POO niveau 1 : notions de base de Java, déjà vues sous un autre angle ailleurs (Ansible, SQL, Tests, DevOps)
     BOUCLE: ["iac-2", "poo-1-4"],
@@ -48,7 +73,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     // #186 Autre angle : l'instruction SQL en SQL, la méthode HTTP idempotente en Web/API
     DELETE: ["sql-1", "web-2"],
     FABRIQUE: ["patterns-1", "poo-3"],
-    INJECTION: ["patterns-3", "sql-3"],
+    INJECTION: ["patterns-3", "spring-1-2", "sql-3"],
     LOG: ["devops-1", "git-1"],
     // #186 Autre angle : la requête SQL en SQL, le message HTTP du client en Web/API
     REQUETE: ["sql-1", "web-1"],
@@ -64,7 +89,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     BOOLEEN: ["poo-1-4", "sql-1-3"],
     CAST: ["poo-2", "sql-2-2"],
     COMMIT: ["git-1", "sql-3-3"],
-    CRUD: ["sql-1-5", "web-2"],
+    CRUD: ["spring-1-5", "sql-1-5", "web-2"],
     DEFAULT: ["poo-3", "sql-1-3"],
     DROP: ["git-3-3", "sql-1-3"],
     DEPENDANCE: ["poo-2-2", "sql-2-5"],

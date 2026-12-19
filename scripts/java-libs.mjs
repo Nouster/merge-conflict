@@ -19,6 +19,16 @@ export const JARS = [
   mvn("org.mockito", "mockito-core", "5.14.2"),
   mvn("org.mockito", "mockito-junit-jupiter", "5.14.2"),
   mvn("org.assertj", "assertj-core", "3.26.3"),
+  // Branche Spring Boot : annotations et interfaces des exemples (compilation seulement)
+  mvn("org.springframework", "spring-core", "6.2.1"),
+  mvn("org.springframework", "spring-beans", "6.2.1"),
+  mvn("org.springframework", "spring-context", "6.2.1"),
+  mvn("org.springframework", "spring-web", "6.2.1"),
+  mvn("org.springframework.boot", "spring-boot", "3.4.1"),
+  mvn("org.springframework.boot", "spring-boot-autoconfigure", "3.4.1"),
+  mvn("org.springframework.data", "spring-data-commons", "3.4.1"),
+  mvn("org.springframework.data", "spring-data-jpa", "3.4.1"),
+  mvn("jakarta.persistence", "jakarta.persistence-api", "3.1.0"),
 ];
 
 if (import.meta.url === `file://${process.argv[1]}`) {

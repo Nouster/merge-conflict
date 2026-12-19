@@ -70,5 +70,14 @@
     "branch": "feature/iac",
     "available": true,
     "color": "#a2d955"
+  },
+  {
+    "id": "spring",
+    "name": "Spring Boot",
+    "short": "Spring",
+    "branch": "feature/spring",
+    "available": false,
+    "preview": true,
+    "color": "#6db33f"
   }
 ]

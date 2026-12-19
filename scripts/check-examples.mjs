@@ -25,7 +25,23 @@ const base = join(root, "content", "fiches");
 const work = mkdtempSync(join(tmpdir(), "fiches-exemples-"));
 const libs = JARS.map((j) => join(root, LIB_DIR, j.file));
 const haveLibs = libs.every((f) => existsSync(f));
-const needsLibs = (code) => /\borg\.(junit|mockito|assertj)\b/.test(code);
+const needsLibs = (code, theme) => theme === "spring" || /\borg\.(junit|mockito|assertj)\b/.test(code);
+// Spring Boot : les exemples de fiche omettent les imports pour rester courts ; on les ajoute à la compilation
+const SPRING_IMPORTS = ["java.util.*", "org.springframework.boot.*", "org.springframework.boot.autoconfigure.*", "org.springframework.beans.factory.annotation.*", "org.springframework.stereotype.*", "org.springframework.context.annotation.*", "org.springframework.web.bind.annotation.*", "org.springframework.data.jpa.repository.*", "jakarta.persistence.*"].map((i) => `import ${i};`).join("\n");
+function springSource(code, asMembers = false) {
+  const body = code.replace(/^public (?=(class|interface|record|enum)\b)/gm, "");
+  const hasType = /^\s*(@[\w.]+(\([^)]*\))?\s*)*(abstract |final )*(class|interface|record|enum)\b/m.test(body);
+  const src = hasType ? body : asMembers ? `class Exemple {\n${body}\n}` : `class Exemple { void exemple() throws Exception {\n${body}\n} }`;
+  return /^\s*import /m.test(src) ? src : `${SPRING_IMPORTS}\n${src}`;
+}
+function springErrors(err) {
+  const blocks = err.split(/(?=^Exemple\.java:\d+: error)/m).filter((b) => b.startsWith("Exemple.java"));
+  const real = blocks.filter((b) => {
+    const [head, line = ""] = b.split("\n");
+    return !(/cannot find symbol|does not exist/.test(head) && !line.trim().startsWith("@"));
+  });
+  return real.join("\n");
+}
 const DOCKER = /^(FROM|RUN|CMD|ENTRYPOINT|COPY|ADD|WORKDIR|ENV|ARG|EXPOSE|USER|VOLUME|LABEL|HEALTHCHECK|SHELL|STOPSIGNAL|ONBUILD)\b/;
 
 // #186 Messages HTTP : un bloc peut enchaîner plusieurs messages (une requête puis sa réponse), séparés par une ligne vide
@@ -62,6 +78,23 @@ function checkIni(code) {
     if (l.startsWith("[")) {
       if (!/^\[[A-Za-z0-9_.:-]+\]$/.test(l)) throw new Error(`section mal formée (ligne ${i + 1}) : ${l}`);
     } else if (!/^[A-Za-z0-9_.\-\[\]:]+(\s+[A-Za-z_][\w.]*=\S*)*$/.test(l) && !/^[A-Za-z_][\w.]*\s*=\s*\S.*$/.test(l)) throw new Error(`ligne illisible (ligne ${i + 1}) : ${l}`);
+  }
+}
+
+// Spring Boot : pom.xml (balises équilibrées) et application.properties (clé=valeur ou commentaire)
+function checkXml(code) {
+  const stack = [];
+  for (const m of code.replace(/<!--[\s\S]*?-->/g, "").matchAll(/<(\/?)([A-Za-z][\w.:-]*)[^>]*?(\/?)>/g)) {
+    if (m[3]) continue;
+    if (!m[1]) stack.push(m[2]);
+    else if (stack.pop() !== m[2]) throw new Error(`balise fermante inattendue : </${m[2]}>`);
+  }
+  if (stack.length) throw new Error(`balise non fermée : <${stack.at(-1)}>`);
+}
+function checkProperties(code) {
+  for (const [i, raw] of code.split("\n").entries()) {
+    const l = raw.trim();
+    if (l && !/^[#!]/.test(l) && !/^[\w.\-\[\]]+\s*[=:]/.test(l)) throw new Error(`ligne illisible (ligne ${i + 1}) : ${l}`);
   }
 }
 
@@ -128,7 +161,7 @@ async function runSql(code) {
 
 const count = {}, skipped = [];
 let failed = 0;
-for (const theme of readdirSync(base)) {
+for (const theme of readdirSync(base).filter((t) => !process.env.ONLY_THEME || t === process.env.ONLY_THEME)) {
   for (const file of readdirSync(join(base, theme)).filter((f) => f.endsWith(".md"))) {
     const { sections } = parseFiche(readFileSync(join(base, theme, file), "utf8"));
     const blocks = codeBlocks(sections);
@@ -136,20 +169,31 @@ for (const theme of readdirSync(base)) {
       const where = `content/fiches/${theme}/${file} (exemple ${i + 1}, ${lang})`;
       try {
         if (lang === "java") {
-          if (needsLibs(code) && !haveLibs) {
+          if (needsLibs(code, theme) && !haveLibs) {
             if (process.env.REQUIRE_JAVA_LIBS === "1") throw new Error(`bibliothèques Java manquantes dans ${LIB_DIR} : npm run java-libs`);
             skipped.push(where);
             continue;
           }
           const dir = join(work, theme, file.replace(".md", ""), String(i));
           mkdirSync(dir, { recursive: true });
-          writeFileSync(join(dir, "Exemple.java"), code);
           const cp = haveLibs ? ["-cp", libs.join(delimiter)] : [];
-          try {
-            execFileSync("javac", ["--release", "17", "-Xlint:none", ...cp, "-d", join(dir, "out"), join(dir, "Exemple.java")], { stdio: "pipe" });
-          } catch (e) {
-            throw new Error(String(e.stderr).replaceAll(join(dir, "Exemple.java"), "Exemple.java"));
+          // Spring : un extrait est parfois du code d'une méthode, parfois des membres de classe ; on essaie les deux formes
+          const attempts = theme === "spring" ? [springSource(code), springSource(code, true)] : [code];
+          let last = "";
+          for (const source of attempts) {
+            writeFileSync(join(dir, "Exemple.java"), source);
+            try {
+              execFileSync("javac", ["--release", "17", "-Xlint:none", ...cp, "-d", join(dir, "out"), join(dir, "Exemple.java")], { stdio: "pipe" });
+              last = "";
+              break;
+            } catch (e) {
+              const err = String(e.stderr).replaceAll(join(dir, "Exemple.java"), "Exemple.java");
+              // Spring : un extrait peut citer des classes du projet (Chat, Horloge…) qu'il ne définit pas ; seules les annotations et la syntaxe sont vérifiées
+              last = theme === "spring" ? springErrors(err) : err;
+              if (!last) break;
+            }
           }
+          if (last) throw new Error(last);
         } else if (lang === "sql") await runSql(code);
         else if (lang === "bash") execFileSync("bash", ["-n"], { input: code, stdio: ["pipe", "pipe", "pipe"] });
         else if (lang === "yaml") {
@@ -165,6 +209,9 @@ for (const theme of readdirSync(base)) {
         else if (lang === "json") JSON.parse(code);
         else if (lang === "ini") checkIni(code);
         else if (lang === "hcl") checkHcl(code);
+        else if (lang === "xml") checkXml(code);
+        else if (lang === "properties") checkProperties(code);
+        else if (lang === "text") { /* sortie de console ou schéma : rien à vérifier */ }
         else if (lang === "javascript") checkJs(code, join(work, theme, file.replace(".md", ""), String(i)));
         else if (lang === "html") checkHtml(code, join(work, theme, file.replace(".md", ""), String(i)));
         else throw new Error(`langage non vérifiable : ${lang}`);
