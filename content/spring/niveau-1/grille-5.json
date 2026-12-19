@@ -1,0 +1,98 @@
+{
+  "theme": "spring",
+  "level": 1,
+  "title": "Données",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "ORM",
+    "clue": "Outil qui traduit objets Java en lignes de table, et inversement.",
+    "fact": "On parle de « décalage d'impédance » entre modèle objet et modèle relationnel : cet outil le cache."
+  },
+  "words": [
+    {
+      "answer": "JPA",
+      "clue": "Spécification Java qui décrit comment ranger des objets dans une base relationnelle.",
+      "alt": ["Sigle de la norme Java de persistance, devenue Jakarta Persistence."],
+      "fact": "Depuis Jakarta EE 9, ses classes sont dans `jakarta.persistence` et plus `javax.persistence`."
+    },
+    {
+      "answer": "ENTITY",
+      "clue": "Classe annotée dont chaque objet correspond à une ligne d'une table.",
+      "alt": ["`@___ class Chat { @Id Long id; }` : classe suivie par JPA."],
+      "fact": "Elle a besoin d'un constructeur sans paramètre et d'un champ `@Id` : JPA ne devine pas sa clé."
+    },
+    {
+      "answer": "REPOSITORY",
+      "clue": "Interface qui donne `save`, `findById`… sans écrire de SQL, générée par Spring Data.",
+      "alt": ["`ChatRepo extends Jpa___<Chat, Long>` : l'interface aux méthodes toutes faites."],
+      "fact": "Tu n'écris jamais la classe qui l'implémente : Spring la fabrique au démarrage."
+    },
+    {
+      "answer": "CRUD",
+      "clue": "Les quatre opérations de base sur des données : créer, lire, mettre à jour, supprimer.",
+      "alt": ["`POST` crée, `GET` lit, `PUT` modifie, `DELETE` supprime : à ces quatre actions."],
+      "fact": "Un écran de gestion (liste, formulaire, suppression) n'est le plus souvent que ces quatre actions."
+    },
+    {
+      "answer": "DATASOURCE",
+      "clue": "Objet qui sait ouvrir des connexions vers la base, configuré par `spring.___.url`.",
+      "alt": ["Fournit les connexions JDBC à la base, souvent avec un pool, dans le conteneur."],
+      "fact": "Boot en crée une tout seul dès que la base est déclarée dans la configuration."
+    },
+    {
+      "answer": "HIBERNATE",
+      "clue": "Fournisseur JPA le plus courant : il traduit les entités en requêtes SQL.",
+      "alt": ["`spring-boot-starter-data-jpa` l'amène : c'est lui qui écrit le SQL."],
+      "fact": "Créé par Gavin King vers 2001 pour alléger l'accès aux bases en Java."
+    },
+    {
+      "answer": "TABLE",
+      "clue": "Grille de lignes et de colonnes d'une base relationnelle ; une entité s'y range.",
+      "alt": ["`CREATE ___ chat (id BIGINT, nom VARCHAR(50));`"],
+      "fact": "Hibernate peut la créer depuis tes entités, mais en production on préfère des scripts de migration."
+    },
+    {
+      "answer": "SERVICE",
+      "clue": "Couche des règles métier, entre le contrôleur et l'accès aux données.",
+      "alt": ["Il appelle le repository et ne sait rien de HTTP."],
+      "fact": "Il peut être appelé par un contrôleur, mais aussi par une tâche planifiée ou un message."
+    },
+    {
+      "answer": "INJECTION",
+      "clue": "`UnsatisfiedDependencyException` : cette opération du conteneur échoue, faute de bean.",
+      "alt": ["« Parameter 0 of constructor required a bean » : l'erreur vient de cette étape."],
+      "fact": "Le message nomme la dépendance manquante : lis-le, il indique presque toujours la cause."
+    },
+    {
+      "answer": "JSON",
+      "clue": "`@RequestBody Chat chat` : Spring convertit ce format texte en objet.",
+      "alt": ["`{ \"id\": 1, \"nom\": \"Felix\" }` : ce que renvoie `GET /chats/1`."],
+      "fact": "Les dates n'y ont pas de type : on les écrit en texte, souvent au format ISO `2026-12-19`."
+    },
+    {
+      "answer": "CONTROLLER",
+      "clue": "Il reçoit l'appel, demande au service et renvoie la réponse HTTP. Rien de plus.",
+      "alt": ["Fin mince : il traduit HTTP vers le service, puis le résultat vers HTTP."],
+      "fact": "Un contrôleur « mince » est plus facile à tester : la logique vit dans le service."
+    },
+    {
+      "answer": "COMPONENT",
+      "clue": "« required a bean of type… » : ajoute `@___` sur la classe pour la déclarer.",
+      "alt": ["`@Repository`, `@Service` et `@Controller` sont tous construits sur lui."],
+      "fact": "Les interfaces de repository n'en ont pas besoin : Spring Data les détecte lui-même."
+    },
+    {
+      "answer": "YAML",
+      "clue": "`datasource:` indenté sous `spring:` : le format de ce fichier de configuration.",
+      "alt": ["`.yml` ou `.___` : deux extensions possibles pour ce format."],
+      "fact": "Plusieurs profils peuvent cohabiter dans un seul fichier, séparés par `---`."
+    },
+    {
+      "answer": "PROFIL",
+      "clue": "Activé en test, il remplace la base réelle par une base en mémoire sans toucher au code.",
+      "alt": ["`@___(\"dev\")` : réserve un bean à ce jeu de réglages."],
+      "fact": "Un profil `test` évite de dépendre d'une vraie base pendant les tests."
+    }
+  ]
+}

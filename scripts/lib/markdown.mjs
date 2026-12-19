@@ -1,6 +1,6 @@
 // Mini rendu Markdown des fiches, fait au moment du build (aucun Markdown ni HTML brut n'arrive au navigateur).
 // Gère seulement ce que les fiches utilisent : paragraphes, listes à puces, **gras**, *italique*,
-// `code`, blocs ```java, sql, bash, yaml, dockerfile, http, json, html, javascript, ini, hcl (avec coloration simple). Tout le texte est échappé.
+// `code`, blocs ```java, sql, bash, yaml, dockerfile, http, json, html, javascript, ini, hcl, xml, properties, text (avec coloration simple). Tout le texte est échappé.
 
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -99,7 +99,7 @@ export const highlightJs = (code) =>
 export const highlightHtml = (code) =>
   highlightWith(code, /(<!--[\s\S]*?-->)|("[^"]*"|'[^']*')|(?<=<\/?)([a-zA-Z][a-zA-Z0-9-]*)|(\u0000)|(\b[a-z-]+(?==))/g);
 
-const HIGHLIGHT = { java: (c) => highlightJava(c), sql: highlightSql, bash: highlightBash, yaml: highlightYaml, dockerfile: highlightDockerfile, http: highlightHttp, json: highlightJson, html: highlightHtml, javascript: highlightJs, ini: highlightIni, hcl: highlightHcl };
+const HIGHLIGHT = { java: (c) => highlightJava(c), sql: highlightSql, bash: highlightBash, yaml: highlightYaml, dockerfile: highlightDockerfile, http: highlightHttp, json: highlightJson, html: highlightHtml, javascript: highlightJs, ini: highlightIni, hcl: highlightHcl, xml: highlightHtml, properties: highlightIni };
 
 /** Rend le contenu d'une section en HTML. */
 export function renderMarkdown(md) {

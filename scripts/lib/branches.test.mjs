@@ -23,3 +23,13 @@ test("chaque branche a une couleur à elle et un identifiant unique", () => {
   assert.equal(new Set(branches.map((t) => t.id)).size, branches.length);
   for (const t of branches) assert.match(t.color, /^#[0-9a-f]{6}$/i);
 });
+
+test("Spring Boot : branche en préparation (develop seulement), couleur verte, grilles du niveau 1", () => {
+  const b = branches.find((t) => t.id === "spring");
+  assert.ok(b);
+  assert.equal(b.color, "#6db33f");
+  assert.equal(b.branch, "feature/spring");
+  assert.equal(b.available, false);
+  assert.equal(b.preview, true);
+  for (const g of ["spring-1", "spring-1-2", "spring-1-3", "spring-1-4", "spring-1-5"]) assert.ok(existsSync(new URL(`../../src/grids/${g}.json`, import.meta.url)), g);
+});

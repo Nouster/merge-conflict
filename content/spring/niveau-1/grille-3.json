@@ -1,0 +1,126 @@
+{
+  "theme": "spring",
+  "level": 1,
+  "title": "Premier service web",
+  "seed": 9,
+  "dense": true,
+  "mystery": {
+    "answer": "REQUETE",
+    "clue": "Message HTTP qu'un client envoie au serveur : méthode, URL, en-têtes, parfois un corps.",
+    "fact": "Le navigateur en envoie souvent des dizaines pour afficher une seule page : HTML, images, scripts…"
+  },
+  "words": [
+    {
+      "answer": "CONTROLLER",
+      "clue": "Classe annotée qui reçoit les appels HTTP et renvoie une réponse.",
+      "alt": [
+        "`@Rest___ class ChatApi { }` : la porte d'entrée de l'API."
+      ],
+      "fact": "Il fait partie du patron MVC (Modèle-Vue-Contrôleur) : lui seul parle au client."
+    },
+    {
+      "answer": "ENDPOINT",
+      "clue": "Adresse d'une API à laquelle un client envoie un appel, comme `GET /chats`.",
+      "alt": [
+        "`/chats/42` en est un : une URL précise qui répond."
+      ],
+      "fact": "Une même URL peut en cacher plusieurs : `GET /chats` lit, `POST /chats` crée."
+    },
+    {
+      "answer": "REST",
+      "clue": "Style d'API web où chaque ressource a une URL et où la méthode HTTP dit l'action.",
+      "alt": [
+        "`GET`, `POST`, `PUT`, `DELETE` appliqués à des URL de ressources, comme `/chats`."
+      ],
+      "fact": "Roy Fielding l'a défini dans sa thèse de doctorat, en 2000."
+    },
+    {
+      "answer": "JSON",
+      "clue": "Format texte d'échange `{ \"nom\": \"Felix\" }` que les API renvoient le plus souvent.",
+      "alt": [
+        "Spring le fabrique à partir d'un objet Java grâce à la bibliothèque Jackson."
+      ],
+      "fact": "Il vient de JavaScript mais se lit partout : `{}` pour un objet, `[]` pour une liste."
+    },
+    {
+      "answer": "STATUT",
+      "clue": "Nombre qui résume la réponse HTTP : 200 réussi, 404 introuvable, 500 erreur serveur.",
+      "alt": [
+        "`ResponseEntity.status(404)` : on y choisit ce code."
+      ],
+      "fact": "Les codes sont classés par centaine : 2xx succès, 4xx faute du client, 5xx faute du serveur."
+    },
+    {
+      "answer": "MAPPING",
+      "clue": "Lien posé entre une URL et la méthode Java qui la traite : `@Get___(\"/chats\")`.",
+      "alt": [
+        "`@Request___(\"/api\")` sur la classe : préfixe commun à toutes ses URL."
+      ],
+      "fact": "`@GetMapping` n'est qu'un raccourci de `@RequestMapping(method = GET)`."
+    },
+    {
+      "answer": "CORPS",
+      "clue": "Partie de la requête ou de la réponse HTTP qui porte les données, souvent du JSON.",
+      "alt": [
+        "`@RequestBody` lit le JSON de cette partie du message."
+      ],
+      "fact": "Un `GET` n'en a normalement pas ; c'est `POST` et `PUT` qui en envoient un."
+    },
+    {
+      "answer": "ANNOTATION",
+      "clue": "Retirer celle de ta classe : Spring ne la voit plus et l'URL répond 404.",
+      "alt": [
+        "`@GetMapping`, `@PostMapping` : ce sont des exemples de ce mécanisme."
+      ],
+      "fact": "Une même étiquette peut en cacher d'autres : `@RestController` regroupe `@Controller` et `@ResponseBody`."
+    },
+    {
+      "answer": "BEAN",
+      "clue": "Ce que Spring injecte dans les constructeurs : un objet déjà créé et partagé.",
+      "alt": [
+        "Dans `@RestController`, la classe elle-même en devient un."
+      ],
+      "fact": "Un même bean peut servir des milliers de requêtes : il ne doit donc pas garder d'état propre à l'une d'elles."
+    },
+    {
+      "answer": "SERVICE",
+      "clue": "`@___ class Tarifs { double prix(int qte) { ... } }` : la logique métier ici.",
+      "alt": [
+        "Le contrôleur lui délègue le travail et se contente d'envoyer le résultat."
+      ],
+      "fact": "Un même exemplaire peut être appelé par plusieurs contrôleurs : on y met ce qu'on veut réutiliser."
+    },
+    {
+      "answer": "EMBARQUE",
+      "clue": "Opposé au serveur externe où l'on dépose un WAR : ici, le serveur est dans le jar.",
+      "alt": [
+        "Un `.war` se déploie dans un serveur externe ; ici, plus besoin : le serveur est ___."
+      ],
+      "fact": "Ce choix rend le déploiement identique en local et en production : même jar, même serveur."
+    },
+    {
+      "answer": "INJECTION",
+      "clue": "`ChatController(ChatService s) { this.s = s; }` : Spring fournit `s` par ce moyen.",
+      "alt": [
+        "Le paramètre du constructeur est rempli sans qu'aucun `new` ne soit écrit."
+      ],
+      "fact": "Elle rend le test facile : on peut passer un faux objet à la place du vrai."
+    },
+    {
+      "answer": "COMPONENT",
+      "clue": "Version générique, sans rôle précis, de `@Service` ou `@Controller`.",
+      "alt": [
+        "`@___ class Util { }` : un bean sans couche précise."
+      ],
+      "fact": "`@RestController` en contient une : c'est pourquoi la classe est détectée au scan."
+    },
+    {
+      "answer": "APPLICATION",
+      "clue": "`@SpringBoot___` coiffe la classe qui contient `main`.",
+      "alt": [
+        "Initializr génère `Demo___.java` pour le `main`."
+      ],
+      "fact": "Cette annotation en réunit trois autres, dont celle qui lance la configuration automatique."
+    }
+  ]
+}

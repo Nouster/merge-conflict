@@ -1,0 +1,98 @@
+{
+  "theme": "spring",
+  "level": 1,
+  "title": "Injection",
+  "seed": 1,
+  "dense": true,
+  "mystery": {
+    "answer": "INVERSION",
+    "clue": "Ce que fait l'IoC au contrôle du programme : le framework prend la main, pas ton code.",
+    "fact": "Martin Fowler a popularisé « injection de dépendances » en 2004 pour nommer précisément cette technique."
+  },
+  "words": [
+    {
+      "answer": "AUTOWIRED",
+      "clue": "Demande à Spring de fournir l'objet dont une classe a besoin, sans écrire `new`.",
+      "alt": ["Mot anglais pour « câblé » : le conteneur branche lui-même la dépendance."],
+      "fact": "Depuis Spring 4.3, un constructeur unique est injecté sans même cette annotation."
+    },
+    {
+      "answer": "COMPONENT",
+      "clue": "Annotation générique qui dit au conteneur : crée un bean de cette classe.",
+      "alt": ["`@___ class Horloge { }` : Spring la découvre au scan."],
+      "fact": "`@Service` et `@Repository` en sont des variantes : même idée, nom plus précis."
+    },
+    {
+      "answer": "STEREOTYPE",
+      "clue": "Famille d'annotations (`@Component`, `@Service`…) qui dit le rôle d'une classe.",
+      "alt": ["Paquet `org.springframework.___` : celui de `@Service` et `@Controller`."],
+      "fact": "Leurs noms évoquent les couches classiques : présentation, métier, accès aux données."
+    },
+    {
+      "answer": "SCAN",
+      "clue": "Parcours des paquets au démarrage pour trouver les classes annotées et en faire des beans.",
+      "alt": ["`@Component___` : fixe les paquets à explorer."],
+      "fact": "`@SpringBootApplication` l'active déjà : il explore le paquet de la classe de départ et ses sous-paquets."
+    },
+    {
+      "answer": "SERVICE",
+      "clue": "Annotation d'une classe de logique métier, entre contrôleur et accès aux données.",
+      "alt": ["`@___ class Facturation { }` : classe métier gérée par le conteneur."],
+      "fact": "Techniquement, elle ne fait rien de plus que `@Component` : c'est un marqueur de lisibilité."
+    },
+    {
+      "answer": "INJECTION",
+      "clue": "Le conteneur remet à une classe les objets dont elle dépend, au lieu qu'elle les crée.",
+      "alt": ["Par constructeur ou par champ : deux de ses formes."],
+      "fact": "Par constructeur, c'est la forme conseillée : dépendances obligatoires, champ `final` possible."
+    },
+    {
+      "answer": "IOC",
+      "clue": "Sigle du principe où le framework crée et appelle tes objets, plutôt que l'inverse.",
+      "alt": ["Principe d'Hollywood : « ne nous appelez pas, nous vous appelons »."],
+      "fact": "Le conteneur met en œuvre ce principe ; l'injection de dépendances en est la technique la plus courante."
+    },
+    {
+      "answer": "BEAN",
+      "clue": "`@___ Horloge horloge() { ... }` : l'objet renvoyé est géré par le conteneur.",
+      "alt": ["Objet créé par le conteneur : `@Component class Chat {}` en devient un."],
+      "fact": "Ils sont uniques par défaut (singletons) : une seule instance pour toute l'application."
+    },
+    {
+      "answer": "CONTEXTE",
+      "clue": "Magasin des beans vivants ; leurs classes ne sont que les plans.",
+      "alt": ["Rendu par `SpringApplication.run(...)` : il contient les beans de l'application."],
+      "fact": "Il est fermé à l'arrêt : c'est là que les beans sont détruits."
+    },
+    {
+      "answer": "ANNOTATION",
+      "clue": "`@Component`, `@Autowired`, `@Override` : trois d'entre elles.",
+      "alt": ["`@interface Log { }` : la façon de déclarer la tienne."],
+      "fact": "Elles se lisent par réflexion : Spring parcourt les classes et agit selon celles qu'il trouve."
+    },
+    {
+      "answer": "STARTER",
+      "clue": "Une ligne `spring-boot-___-data-jpa` dans le pom ajoute JPA et ses dépendances.",
+      "alt": ["Au lieu de lister dix bibliothèques, on ajoute ce paquet cohérent."],
+      "fact": "Il fixe aussi des versions compatibles entre elles : plus de conflits de versions."
+    },
+    {
+      "answer": "PROPERTIES",
+      "clue": "`server.port=9090` : on l'écrit dans `application.___`.",
+      "alt": ["Format de fichier de clés `a.b.c=valeur`, une par ligne."],
+      "fact": "Les valeurs n'ont pas besoin de guillemets : le texte entier après le `=` en fait partie."
+    },
+    {
+      "answer": "MAVEN",
+      "clue": "« `mvn: command not found` » : il manque cet outil de build sur la machine.",
+      "alt": ["Sans lui, `pom.xml` n'est qu'un fichier XML inerte : rien ne se télécharge ni ne compile."],
+      "fact": "Le wrapper `mvnw` du projet télécharge la bonne version : pas besoin de l'installer soi-même."
+    },
+    {
+      "answer": "TOMCAT",
+      "clue": "Il écoute le port 8080 et passe chaque requête HTTP reçue à ton code.",
+      "alt": ["`___ started on port 8080` dans la console : le serveur est prêt."],
+      "fact": "Le port se change avec `server.port` : utile quand le 8080 est déjà pris."
+    }
+  ]
+}

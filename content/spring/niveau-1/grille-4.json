@@ -1,0 +1,126 @@
+{
+  "theme": "spring",
+  "level": 1,
+  "title": "Configurer et surveiller",
+  "seed": 2,
+  "dense": true,
+  "mystery": {
+    "answer": "PORT",
+    "clue": "`server.___=8081` : le numéro qui dit sur quelle porte l'appli écoute.",
+    "fact": "En dessous de 1024, ces numéros sont réservés : écouter dessus demande des droits d'administrateur sous Linux."
+  },
+  "words": [
+    {
+      "answer": "PROFIL",
+      "clue": "Jeu de réglages nommé (`dev`, `prod`) qu'on active selon l'endroit où tourne l'appli.",
+      "alt": [
+        "`application-prod.yml` ne s'applique que si celui-ci est actif."
+      ],
+      "fact": "On l'active avec `spring.profiles.active=prod`, ou la variable `SPRING_PROFILES_ACTIVE`."
+    },
+    {
+      "answer": "YAML",
+      "clue": "Format de fichier de config à indentation, lu comme `application.yml`.",
+      "alt": [
+        "`server:` puis, indenté, `port: 8081` : c'est sa syntaxe."
+      ],
+      "fact": "Son nom signifie « YAML Ain't Markup Language » ; une tabulation à la place des espaces casse le fichier."
+    },
+    {
+      "answer": "VALUE",
+      "clue": "Annotation qui lit une clé du fichier de config et la place dans un champ.",
+      "alt": [
+        "`@___(\"${app.nom}\") String nom;` lit la clé `app.nom`."
+      ],
+      "fact": "On peut donner un défaut : `${app.nom:Inconnu}` s'utilise si la clé est absente."
+    },
+    {
+      "answer": "ENVIRONNEMENT",
+      "clue": "Lieu où tourne l'appli (poste, test, production) et qui donne ses variables.",
+      "alt": [
+        "`DB_PASSWORD` : une de ses variables, lue sans toucher au fichier de config."
+      ],
+      "fact": "Une variable `SERVER_PORT` remplace la clé `server.port` du fichier : l'environnement prime."
+    },
+    {
+      "answer": "LOGGER",
+      "clue": "Objet qui écrit les messages du programme avec un niveau : INFO, WARN, ERROR…",
+      "alt": [
+        "`log.info(\"Commande {} reçue\", id)` : `log` est de ce type."
+      ],
+      "fact": "Préfère-le à `System.out.println` : on filtre par niveau, on horodate, on envoie vers un fichier."
+    },
+    {
+      "answer": "DEVTOOLS",
+      "clue": "Dépendance de confort qui redémarre l'appli dès qu'une classe change.",
+      "alt": [
+        "`spring-boot-___` : actif en développement, retiré du jar final."
+      ],
+      "fact": "Il ne relance que les classes de ton projet, pas celles des bibliothèques : le redémarrage est rapide."
+    },
+    {
+      "answer": "ACTUATOR",
+      "clue": "Module qui expose l'état de l'appli (santé, métriques) via des URL comme `/health`.",
+      "alt": [
+        "`/___/health` répond `{\"status\":\"UP\"}` si l'appli va bien."
+      ],
+      "fact": "Par défaut seul `health` est exposé sur le web : les autres endpoints se déclarent exprès."
+    },
+    {
+      "answer": "PROPERTIES",
+      "clue": "Format de config à clés plates, face au YAML indenté.",
+      "alt": [
+        "On y répète `spring.datasource.` sur chaque ligne, sans indentation."
+      ],
+      "fact": "Si les deux fichiers existent, le `.properties` l'emporte sur le `.yml`."
+    },
+    {
+      "answer": "STARTER",
+      "clue": "« package ...web.bind does not exist » : il manque `spring-boot-___-web` dans le pom.",
+      "alt": [
+        "Il manque ce lot de dépendances « tout-en-un » : les classes web sont introuvables."
+      ],
+      "fact": "Un seul oubli peut faire échouer toute la compilation : c'est la première chose à vérifier."
+    },
+    {
+      "answer": "BANNER",
+      "clue": "`spring.main.___-mode=off` : coupe le dessin de démarrage dans la console.",
+      "alt": [
+        "Le premier bloc affiché à chaque lancement, avant les lignes de log."
+      ],
+      "fact": "On le coupe souvent dans les tests pour garder des sorties lisibles."
+    },
+    {
+      "answer": "CONTEXTE",
+      "clue": "`ctx.getBean(Chat.class)` : `ctx` est ce registre, qu'on réclame à la main.",
+      "alt": [
+        "On peut y lire la liste des beans : utile pour déboguer un bean introuvable."
+      ],
+      "fact": "Dans les tests Spring, il est mis en cache et réutilisé : démarrer le contexte coûte cher."
+    },
+    {
+      "answer": "AUTOWIRED",
+      "clue": "`@___ private Horloge horloge;` : le conteneur remplit ce champ.",
+      "alt": [
+        "`@___ public Chat(Gamelle g)` : annotation d'un constructeur d'injection."
+      ],
+      "fact": "Sur un champ privé, Spring utilise la réflexion : en test, il vaut mieux passer par le constructeur."
+    },
+    {
+      "answer": "SCAN",
+      "clue": "`NoSuchBeanDefinitionException` : la classe est hors des paquets que le ___ explore.",
+      "alt": [
+        "Classe annotée oubliée : son paquet n'est pas sous celui du `main`, donc non détectée."
+      ],
+      "fact": "On peut l'élargir avec `scanBasePackages` dans `@SpringBootApplication`."
+    },
+    {
+      "answer": "MAVEN",
+      "clue": "`<dependency>` dans le `pom.xml` : cet outil la télécharge depuis un dépôt central.",
+      "alt": [
+        "`./mvnw spring-boot:run` : démarre l'appli via cet outil."
+      ],
+      "fact": "Son dépôt central héberge des millions d'artefacts, dont tous les starters de Boot."
+    }
+  ]
+}
