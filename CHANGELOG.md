@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: When your profile name can't be used online, Settings now tell you that you appear as « ghost » and link to the profile to change it
 - feat: First step towards online play: you now get an anonymous online name like ghost#4821, with no sign-up. Settings show it, explain what is sent to the server, and a « Supprimer mes données en ligne » button erases your name, runs and duels from the server while your progress on this device stays
 
 ## v1.9.0 · New Spring Boot Branch

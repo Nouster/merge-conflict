@@ -1,5 +1,7 @@
 // Profil du joueur : pseudo et avatar, gardés dans le navigateur (à part pour le site develop).
 import { h } from "./dom";
+import { pseudoRefusal } from "./pseudocore";
+import BLOCKLIST from "./pseudo-blocklist.json";
 import { IS_DEVELOP } from "./env";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
@@ -315,7 +317,7 @@ function notificationsRow() {
   return row;
 }
 
-const card = (id: string, title: string, ...rows: HTMLElement[]) =>
+const card = (id: string, title: string, ...rows: (HTMLElement | null)[]) =>
   h("section", { class: `pf-card pf-${id}`, "aria-labelledby": `pf-${id}` }, h("h2", { id: `pf-${id}`, class: "pf-sec" }, title), ...rows);
 
 /** #300 Réglages : [son], [confort], [aide], [notifications], [danger]. */
@@ -456,6 +458,17 @@ function storedHandle(): string | null {
  */
 function onlineCard() {
   const value = h("span", { class: "pf-online-handle", "aria-live": "polite" }, storedHandle() ?? "…");
+  // #356 Nom refusé en ligne : le joueur reste ghost, on lui dit pourquoi (message court)
+  const name = getProfile().name;
+  const refusal = name ? pseudoRefusal(name, BLOCKLIST) : null;
+  const why = refusal
+    ? h(
+        "p",
+        { class: "pf-online-why" },
+        "Ce nom ne peut pas être utilisé en ligne : tu apparais en ghost. ",
+        h("a", { href: "#/profil" }, "Changer de nom"),
+      )
+    : null;
   const out = h("p", { class: "pf-online-out", role: "status" });
   const del = h("button", { type: "button", class: "btn pf-online-del" }, "Supprimer mes données en ligne");
   const online = () => import("./online");
@@ -507,6 +520,7 @@ function onlineCard() {
     "online",
     "[données en ligne]",
     h("div", { class: "pf-set" }, h("div", {}, "Pseudo", h("small", {}, "Ton nom de profil, suivi d'un numéro tiré au sort")), value),
+    why,
     h("div", { class: "pf-online-danger" }, del, h("small", {}, "Efface ton pseudo, tes runs et tes duels du serveur. Ta progression locale reste."), out),
     h("p", { class: "muted small pf-online-note" }, "Envoyé au serveur : un identifiant anonyme, ton pseudo et tes parties (score, temps). Ton avatar et ta progression restent sur cet appareil."),
   );

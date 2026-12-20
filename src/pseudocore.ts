@@ -50,4 +50,11 @@ export const pseudoFor = (name: string, list: Blocklist) => {
   return p && isPseudoAllowed(p, list) ? p : DEFAULT_PSEUDO;
 };
 
+/** Pourquoi un nom de profil n'est pas repris en ligne : trop court, refusé (réservé ou liste noire), ou null s'il passe. */
+export function pseudoRefusal(name: string, list: Blocklist): "short" | "refused" | null {
+  const p = toPseudo(name);
+  if (!p) return "short";
+  return isPseudoAllowed(p, list) ? null : "refused";
+}
+
 export const handle = (pseudo: string, tag: string) => `${pseudo}#${tag}`;
