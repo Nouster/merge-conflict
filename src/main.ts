@@ -36,6 +36,8 @@ import { HotfixRun, graphIncidents, hotfixHome, markShown, openHotfix, syncHotfi
 import type { Grid, Result } from "./types";
 import { migrateWordHistory } from "./wordhistory";
 import { initSound } from "./mute";
+import { loadRunQueue, queueResult } from "./runqueue";
+import { rebaseMessage } from "./runcore";
 
 const app = document.getElementById("app")!;
 applyPrefs();
@@ -350,6 +352,8 @@ function trackToast(track: string) {
 function end(grid: Grid, r: Result) {
   clearGridSave(grid.id); // #273 grille finie : plus rien à reprendre
   const { newBest } = saveResult(grid.id, r);
+  const sent = queueResult(grid.id, r); // #347 le run part au classement (gardé hors ligne s'il ne peut pas partir)
+  const lb = { rebase: 0 };
   sound.sfx("end", 0, r.stars);
   releaseDefis(); // #214 les fiches ratées reviennent à cette fin de grille
   // #262 Grille suivante du niveau, ou premier niveau suivant s'il est débloqué
@@ -381,6 +385,7 @@ function end(grid: Grid, r: Result) {
       { class: "actions" },
       nextGrid ? h("a", { class: "btn primary", href: `#/${nextGrid.theme}/${nextGrid.level}/${nextGrid.grid ?? 2}` }, `Grille ${nextGrid.grid ?? 2} →`) : null,
       nextLvl && nextLvlOpen ? h("a", { class: nextGrid ? "btn" : "btn primary", href: `#/${nextLvl.theme}/${nextLvl.level}` }, `Niveau ${nextLvl.level} →`) : null,
+      sent ? h("button", { class: "btn", type: "button", onclick: () => void import("./leaderboard").then((m) => m.openLeaderboard(grid, { rebase: lb.rebase })) }, "Classement") : null,
       h("button", { class: "btn", onclick: () => { dialog.close(); route(); } }, "Rejouer"),
       h("a", { class: "btn", href: "#/notions", onclick: () => saveBranch(grid.theme) }, "Voir les notions débloquées"),
       h("a", { class: "btn", href: "#/" }, "Accueil"),
@@ -394,7 +399,33 @@ function end(grid: Grid, r: Result) {
   run.play(() => {
     after.hidden = false;
   });
+  if (sent) announceRun(dialog, sent.clientId, lb);
 }
+
+/**
+ * #347 Envoie les runs en attente (le serveur n'est chargé qu'ici). Un premier essai qui double des joueurs affiche
+ * « rebase +N ↑ tu doubles <pseudo> » quelques secondes ; le classement ouvert ensuite fait remonter la ligne.
+ */
+function announceRun(dialog: HTMLDialogElement, clientId: string, lb: { rebase: number }) {
+  void import("./online")
+    .then((m) => m.flushRuns())
+    .then((sent) => {
+      const mine = sent.find((s) => s.run.clientId === clientId);
+      const text = mine && rebaseMessage(mine.reply);
+      if (!mine || !text || !dialog.isConnected) return;
+      lb.rebase = mine.reply.beaten ?? 0;
+      const toast = h("p", { class: "rebase-toast", role: "status", "aria-live": "polite" }, text);
+      dialog.append(toast);
+      window.setTimeout(() => toast.remove(), 2400);
+    })
+    .catch(() => undefined);
+}
+
+/** #347 Runs restés en file (hors ligne) : envoyés au retour du réseau et à l'ouverture du jeu. */
+function flushQueuedRuns() {
+  if (loadRunQueue().length) void import("./online").then((m) => m.flushRuns()).catch(() => undefined);
+}
+window.addEventListener("online", flushQueuedRuns);
 
 /** #214 Fin de grille : « ◆ N fiches à tester › » ouvre les fiches de la grille, une après l'autre. */
 function defisCta(grid: Grid): HTMLElement | null {
@@ -441,6 +472,7 @@ let taglineBell = false; // #337 (avant le premier route())
 window.addEventListener("hashchange", route);
 developBanner();
 route();
+flushQueuedRuns();
 if (shouldPlayIntro()) playIntro();
 
 // #302 Accroche animée de l'accueil : « conflits » se résout, « merge » s'allume, une seule fois puis statique

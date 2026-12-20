@@ -7,3 +7,7 @@ psql() { command psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -o /dev/null "$@"; }
 psql -f tests/stub-auth.sql
 for f in migrations/*.sql; do psql -f "$f"; psql -f "$f"; done
 psql -f tests/rls.test.sql
+psql -f tests/runs.test.sql
+# grids.sql (généré depuis src/grids, #351) : valide et rejouable ; vidé ensuite pour ne pas gêner les tests ci-dessus
+psql -f grids.sql
+psql -f grids.sql

@@ -61,3 +61,11 @@ test("un état par grille : en garder un ne touche pas les autres, l'effacer non
   assert.equal(saves["poo-1-2"].score, 5);
   assert.deepEqual(withoutSave({}, "x"), {});
 });
+
+// #347 Le chronomètre et les heures de mots survivent à une reprise (durée du run envoyé au classement)
+test("temps de jeu, heure du merge final et heures des mots sont gardés ; valeurs abîmées ignorées", () => {
+  const timed = { ...base(), elapsedMs: 91_000, mysteryMs: 80_000, wordTimesMs: [5000, 12_000] };
+  assert.deepEqual(parseSave(JSON.parse(JSON.stringify(timed)), keys, 2), timed);
+  const bad = parseSave({ ...base(), elapsedMs: -5, mysteryMs: "tôt", wordTimesMs: [1, "x"] }, keys, 2);
+  assert.deepEqual(bad, base(), "ancienne sauvegarde sans chrono : toujours reprise");
+});

@@ -32,6 +32,8 @@ jobs:
         run: |
           npm run grids
           git diff --exit-code src/grids || (echo "::error::Les grilles ne correspondent plus au contenu : lance « npm run grids » et commite le résultat." && exit 1)
+      - name: Table grids de Supabase à jour avec les grilles
+        run: node scripts/grids-sql.mjs --check
       - name: Validation, typage et build
         env:
           FICHES_STRICT: "1" # chaque mot de grille doit avoir sa fiche
