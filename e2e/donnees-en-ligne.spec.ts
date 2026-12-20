@@ -76,3 +76,21 @@ test("sans autorisation du test, aucune requête ne part vers le serveur", async
   await expect(page.locator(".pf-online-handle")).toHaveText("hors ligne");
   expect(hits).toBe(0);
 });
+
+test("#356 nom de profil réservé : ghost#NNNN et un message court qui dit pourquoi", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("merge-conflict:profile:v1", JSON.stringify({ name: "Momo" })));
+  const server = await fakeSupabase(page);
+  await page.goto("./#/reglages");
+  await expect(page.locator(".pf-online-handle")).toHaveText("ghost#4821");
+  expect(server.calls[1].body).toEqual({ p_pseudo: "ghost" });
+  await expect(page.locator(".pf-online-why")).toContainText("« Momo » est un nom réservé ou refusé en ligne : tu restes ghost.");
+  await page.locator(".pf-online-why").getByRole("link", { name: "Changer de nom" }).click();
+  await expect(page).toHaveURL(/#\/profil$/);
+});
+
+test("#356 nom accepté ou absent : pas de message", async ({ page }) => {
+  await fakeSupabase(page);
+  await page.goto("./#/reglages");
+  await expect(page.locator(".pf-online-handle")).toHaveText("ghost#4821");
+  await expect(page.locator(".pf-online-why")).toHaveCount(0);
+});
