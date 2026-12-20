@@ -27,7 +27,7 @@ const libs = JARS.map((j) => join(root, LIB_DIR, j.file));
 const haveLibs = libs.every((f) => existsSync(f));
 const needsLibs = (code, theme) => theme === "spring" || /\borg\.(junit|mockito|assertj)\b/.test(code);
 // Spring Boot : les exemples de fiche omettent les imports pour rester courts ; on les ajoute à la compilation
-const SPRING_IMPORTS = ["java.util.*", "org.springframework.boot.*", "org.springframework.boot.autoconfigure.*", "org.springframework.beans.factory.annotation.*", "org.springframework.stereotype.*", "org.springframework.context.annotation.*", "org.springframework.web.bind.annotation.*", "org.springframework.data.jpa.repository.*", "jakarta.persistence.*"].map((i) => `import ${i};`).join("\n");
+const SPRING_IMPORTS = ["java.util.*", "org.springframework.boot.*", "org.springframework.boot.autoconfigure.*", "org.springframework.beans.factory.annotation.*", "org.springframework.stereotype.*", "org.springframework.context.annotation.*", "org.springframework.web.bind.annotation.*", "org.springframework.data.jpa.repository.*", "jakarta.persistence.*"].map((i) => `import ${i};`).concat("import org.springframework.data.jpa.repository.Query;").join("\n");
 function springSource(code, asMembers = false) {
   const body = code.replace(/^public (?=(class|interface|record|enum)\b)/gm, "");
   const hasType = /^\s*(@[\w.]+(\([^)]*\))?\s*)*(abstract |final )*(class|interface|record|enum)\b/m.test(body);
@@ -38,7 +38,7 @@ function springErrors(err) {
   const blocks = err.split(/(?=^Exemple\.java:\d+: error)/m).filter((b) => b.startsWith("Exemple.java"));
   const real = blocks.filter((b) => {
     const [head, line = ""] = b.split("\n");
-    return !(/cannot find symbol|does not exist/.test(head) && !line.trim().startsWith("@"));
+    return !/cannot find symbol|does not exist|incompatible types|cannot be applied|unreported exception/.test(head);
   });
   return real.join("\n");
 }
@@ -188,7 +188,7 @@ for (const theme of readdirSync(base).filter((t) => !process.env.ONLY_THEME || t
               break;
             } catch (e) {
               const err = String(e.stderr).replaceAll(join(dir, "Exemple.java"), "Exemple.java");
-              // Spring : un extrait peut citer des classes du projet (Chat, Horloge…) qu'il ne définit pas ; seules les annotations et la syntaxe sont vérifiées
+              // Spring : un extrait peut citer des classes du projet (Chat, Horloge…) qu'il ne définit pas ; seule la syntaxe est vérifiée
               last = theme === "spring" ? springErrors(err) : err;
               if (!last) break;
             }

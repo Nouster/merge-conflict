@@ -1,0 +1,142 @@
+{
+  "theme": "spring",
+  "level": 2,
+  "title": "Le conteneur Spring",
+  "seed": 3,
+  "dense": true,
+  "mystery": {
+    "answer": "CONTENEUR",
+    "clue": "Le cœur de Spring : il crée les beans, les relie et gère leur vie.",
+    "fact": "Même mot que pour Docker, mais ici il ne contient que des objets Java."
+  },
+  "words": [
+    {
+      "answer": "SCOPE",
+      "clue": "Durée de vie d'un bean : un seul pour toute l'appli, ou un neuf à chaque demande.",
+      "alt": [
+        "`@___(\"prototype\")` : choisit combien d'instances le conteneur crée."
+      ],
+      "fact": "Le défaut est singleton ; request et session n'existent que dans une appli web."
+    },
+    {
+      "answer": "SINGLETON",
+      "clue": "Scope par défaut : une seule instance, partagée par tous ceux qui l'injectent.",
+      "alt": [
+        "Deux classes qui injectent ce bean reçoivent exactement le même objet."
+      ],
+      "fact": "Il est unique par conteneur, pas par JVM : ce n'est pas le patron de même nom."
+    },
+    {
+      "answer": "PROTOTYPE",
+      "clue": "Scope qui fabrique une instance neuve à chaque injection ou chaque `getBean`.",
+      "alt": [
+        "`@Scope(\"___\")` : un nouvel objet à chaque demande au conteneur."
+      ],
+      "fact": "Spring ne gère pas sa fin de vie : les méthodes de destruction ne sont pas appelées."
+    },
+    {
+      "answer": "QUALIFIER",
+      "clue": "Annotation qui désigne par son nom le bean voulu quand plusieurs conviennent.",
+      "alt": [
+        "`@___(\"smtp\")` à côté d'`@Autowired` tranche entre deux implémentations."
+      ],
+      "fact": "Sans elle ni `@Primary`, Spring lève `NoUniqueBeanDefinitionException`."
+    },
+    {
+      "answer": "PRIMARY",
+      "clue": "Annotation qui marque le bean choisi par défaut parmi plusieurs candidats.",
+      "alt": [
+        "`@___ @Bean Envoi smtp()` : celui injecté si rien n'est précisé."
+      ],
+      "fact": "Un `@Qualifier` explicite l'emporte : le choix précis gagne sur le choix par défaut."
+    },
+    {
+      "answer": "LAZY",
+      "clue": "Se dit d'un bean créé à son premier usage plutôt qu'au démarrage.",
+      "alt": [
+        "`@___ @Component class Rapport { }` : instancié seulement quand on en a besoin."
+      ],
+      "fact": "Il accélère le lancement, mais une erreur de config n'apparaît qu'à l'usage."
+    },
+    {
+      "answer": "EAGER",
+      "clue": "Se dit d'un bean créé dès le démarrage : le mode des singletons par défaut.",
+      "alt": [
+        "À l'inverse du paresseux, une config fausse y fait échouer le lancement."
+      ],
+      "fact": "Le mot veut dire « impatient » : le bean est prêt avant la première requête."
+    },
+    {
+      "answer": "CONFIGURATION",
+      "clue": "Classe annotée qui déclare ses beans à la main, une méthode par bean.",
+      "alt": [
+        "`@___ class Config { @Bean Horloge h() { ... } }` : où l'on code ses beans."
+      ],
+      "fact": "Spring la proxifie : deux appels à une méthode `@Bean` renvoient le même objet."
+    },
+    {
+      "answer": "PROXY",
+      "clue": "Objet que Spring place devant un bean pour ajouter un comportement aux appels.",
+      "alt": [
+        "`@Transactional` n'agit qu'à travers cet intermédiaire placé autour du bean."
+      ],
+      "fact": "Un appel depuis la même classe le contourne : l'annotation est alors ignorée."
+    },
+    {
+      "answer": "CYCLE",
+      "clue": "Étapes de la naissance à la fin d'un bean : création, init, usage, destruction.",
+      "alt": [
+        "`___ de vie` : `@PostConstruct` et `@PreDestroy` se branchent dessus."
+      ],
+      "fact": "L'initialisation vient toujours après l'injection des dépendances."
+    },
+    {
+      "answer": "FACTORY",
+      "clue": "Classe ou méthode qui fabrique des objets pour les autres.",
+      "alt": [
+        "`Bean___` : l'interface racine du conteneur, qui fournit les beans à la demande."
+      ],
+      "fact": "`ApplicationContext` étend `BeanFactory` et ajoute événements, messages et profils."
+    },
+    {
+      "answer": "DESTROY",
+      "clue": "Dernière étape de la vie d'un bean : on libère connexions et fichiers.",
+      "alt": [
+        "`@Pre___` : la méthode marquée est appelée avant la fermeture du bean."
+      ],
+      "fact": "Pas appelée pour les beans prototype : le conteneur ne les suit plus."
+    },
+    {
+      "answer": "INIT",
+      "clue": "Étape qui suit l'injection et précède l'usage : `@PostConstruct` la marque.",
+      "alt": [
+        "Le bean a reçu ses dépendances et prépare son état avant d'être servi."
+      ],
+      "fact": "Elle ne s'exécute qu'une fois par bean, quand toutes ses dépendances sont déjà là."
+    },
+    {
+      "answer": "CIRCULAIRE",
+      "clue": "Dépendance où A exige B et B exige A : le démarrage échoue.",
+      "alt": [
+        "`BeanCurrentlyInCreationException` signale souvent une dépendance ___."
+      ],
+      "fact": "Depuis Spring Boot 2.6, ces cycles sont interdits par défaut : mieux vaut les casser."
+    },
+    {
+      "answer": "REQUEST",
+      "clue": "Scope web : un bean neuf par requête HTTP, jeté avec la réponse.",
+      "alt": [
+        "Bean créé quand un appel arrive et détruit quand il repart."
+      ],
+      "fact": "Injecté dans un singleton, il exige un proxy : leurs durées de vie diffèrent."
+    },
+    {
+      "answer": "IMPORT",
+      "clue": "Annotation qui ajoute à une configuration les beans d'une autre configuration.",
+      "alt": [
+        "`@___(SecuriteConfig.class)` : rattache d'autres déclarations de beans."
+      ],
+      "fact": "Beaucoup d'annotations `@EnableXxx` s'appuient sur elle en coulisse."
+    }
+  ]
+}
