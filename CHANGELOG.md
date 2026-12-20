@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: The Spring Boot preview branch now has level 2, with 5 grids on the container, REST APIs, JPA and transactions, Spring Security and testing, and a notion card for every new word
 - feat: A new Spring Boot branch is being tested on the preview site: level 1 with 5 grids, from starting a project to injection, a first web service, configuration and data, with a notion card for every word
 - feat: A soft two-note bell now rings on the home screen when the merge icon lights up in the tagline, once per visit and only with sound effects on
 - feat: The home git graph now opens with a smooth animation: the main trunk draws down the screen, branches and commits pop in with a little bounce, names and hashes decode as they appear, rings fill in one stroke and pulse when complete, then HEAD lands and the gold spark sets off. Rows further down play as you scroll, and a click or key press shows everything at once

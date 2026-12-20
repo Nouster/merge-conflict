@@ -1,0 +1,142 @@
+{
+  "theme": "spring",
+  "level": 2,
+  "title": "Spring Security",
+  "seed": 177,
+  "dense": true,
+  "mystery": {
+    "answer": "SECURITY",
+    "clue": "Module qui protège les accès : authentification, puis autorisation.",
+    "fact": "Dès qu'on l'ajoute, tout est protégé et un mot de passe temporaire est affiché au démarrage."
+  },
+  "words": [
+    {
+      "answer": "PRINCIPAL",
+      "clue": "L'utilisateur actuellement authentifié, lisible depuis la requête en cours.",
+      "alt": [
+        "Paramètre d'une méthode de contrôleur qui dit qui fait l'appel."
+      ],
+      "fact": "`p.getName()` donne son identifiant de connexion."
+    },
+    {
+      "answer": "ROLE",
+      "clue": "Étiquette de droits comme ADMIN ou USER, attribuée à un utilisateur.",
+      "alt": [
+        "Chaque utilisateur en porte au moins une : ADMIN ouvre plus que USER."
+      ],
+      "fact": "Spring ajoute le préfixe `ROLE_` en interne : `ADMIN` devient `ROLE_ADMIN`."
+    },
+    {
+      "answer": "TOKEN",
+      "clue": "Chaîne signée remise après connexion, renvoyée à chaque appel à la place du mot de passe.",
+      "alt": [
+        "`Authorization: Bearer eyJ...` : voilà ce que contient l'en-tête."
+      ],
+      "fact": "Un JWT a trois parties séparées par des points : en-tête, charge utile, signature."
+    },
+    {
+      "answer": "ENCODER",
+      "clue": "Objet qui transforme un mot de passe en empreinte irréversible avant stockage.",
+      "alt": [
+        "`BCryptPassword___` : le choix usuel pour hacher les mots de passe."
+      ],
+      "fact": "Il sale chaque mot de passe : deux utilisateurs identiques ont des empreintes différentes."
+    },
+    {
+      "answer": "SESSION",
+      "clue": "Mémoire côté serveur qui retient l'utilisateur connecté entre deux requêtes.",
+      "alt": [
+        "Un cookie renvoyé à chaque appel permet de retrouver cet état gardé par le serveur."
+      ],
+      "fact": "C'est l'opposé d'une API sans état, qui ne garde rien."
+    },
+    {
+      "answer": "STATELESS",
+      "clue": "Mode où le serveur ne retient rien d'un appel à l'autre : tout vient dans la requête.",
+      "alt": [
+        "`SessionCreationPolicy.___` : aucune session n'est créée côté serveur."
+      ],
+      "fact": "Il convient aux API à jeton : n'importe quel serveur du groupe peut répondre."
+    },
+    {
+      "answer": "FILTERCHAIN",
+      "clue": "Suite de filtres que traverse chaque requête avant d'atteindre un contrôleur.",
+      "alt": [
+        "Chaîne ordonnée de contrôles : authentification, autorisation, protection CSRF."
+      ],
+      "fact": "La première règle qui correspond à l'URL est celle qui s'applique."
+    },
+    {
+      "answer": "AUTHORITY",
+      "clue": "Droit précis accordé à un utilisateur, comme `READ_CHATS`, plus fin qu'un rôle.",
+      "alt": [
+        "Un rôle est une forme de ce droit, préfixée par `ROLE_`."
+      ],
+      "fact": "En interne, un rôle est simplement un droit dont le nom commence par `ROLE_`."
+    },
+    {
+      "answer": "LOGIN",
+      "clue": "Étape où l'utilisateur prouve son identité par identifiant et mot de passe.",
+      "alt": [
+        "Spring Security en génère une page par défaut, avant toute configuration."
+      ],
+      "fact": "Sa page de connexion par défaut est servie par Spring Security lui-même, sans fichier HTML."
+    },
+    {
+      "answer": "ENDPOINT",
+      "clue": "Avec Spring Security, chaque URL de ce type est protégée par défaut.",
+      "alt": [
+        "On lui associe une règle : `requestMatchers(\"/admin/**\").hasRole(\"ADMIN\")`."
+      ],
+      "fact": "Tout est protégé dès que le starter de sécurité est présent."
+    },
+    {
+      "answer": "ACTUATOR",
+      "clue": "Il expose `/health` et `/metrics` : à protéger avant la mise en production.",
+      "alt": [
+        "Starter qui ajoute des points de supervision : santé, métriques."
+      ],
+      "fact": "`management.endpoints.web.exposure.include` choisit ce qui est visible."
+    },
+    {
+      "answer": "PROFIL",
+      "clue": "`dev` ou `prod` : le même code peut avoir d'autres règles de sécurité selon lui.",
+      "alt": [
+        "`application-prod.yml` ne s'applique que lorsque `prod` est activé."
+      ],
+      "fact": "Un profil peut désactiver la sécurité en test : jamais en production."
+    },
+    {
+      "answer": "YAML",
+      "clue": "Fichier de configuration où l'indentation exprime la hiérarchie des clés.",
+      "alt": [
+        "`security:` puis `oauth2:` indenté dessous : une clé sous l'autre."
+      ],
+      "fact": "Une tabulation à la place des espaces le rend illisible."
+    },
+    {
+      "answer": "VALUE",
+      "clue": "`@___(\"${jwt.secret}\")` : injecte dans un champ une valeur de la configuration.",
+      "alt": [
+        "Annotation qui lit la clé de signature des jetons depuis la configuration."
+      ],
+      "fact": "Un secret ne s'écrit pas dans le dépôt : on le lit de l'environnement."
+    },
+    {
+      "answer": "DEVTOOLS",
+      "clue": "Outils de développement : rechargement à chaud, à retirer de la version livrée.",
+      "alt": [
+        "Starter `spring-boot-___` : redémarre vite, mais ne doit pas partir en production."
+      ],
+      "fact": "Il est désactivé automatiquement quand l'application tourne depuis un jar exécutable."
+    },
+    {
+      "answer": "SCAN",
+      "clue": "Parcours des paquets au démarrage : une classe de sécurité hors du paquet n'est pas vue.",
+      "alt": [
+        "`@Component___` : fixe les paquets explorés pour trouver les classes annotées."
+      ],
+      "fact": "`@SpringBootApplication` l'active déjà pour son paquet et ses sous-paquets."
+    }
+  ]
+}
