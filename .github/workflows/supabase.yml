@@ -1,0 +1,31 @@
+name: Supabase
+
+# #346 Base du multijoueur : la migration SQL est testée sur un Postgres vide (bouchon auth de Supabase) :
+# RLS refuse toute écriture directe, set_pseudo et delete_me font leur travail.
+on:
+  pull_request:
+    paths: ["supabase/**", ".github/workflows/supabase.yml"]
+  push:
+    branches: [develop, main]
+    paths: ["supabase/**", ".github/workflows/supabase.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  sql:
+    name: SQL migration and RLS tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Migration (twice) and tests
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+        run: supabase/tests/run.sh

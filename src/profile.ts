@@ -202,6 +202,10 @@ export function profilePage(): HTMLElement {
     chipName();
   });
   input.addEventListener("blur", () => (input.value = getProfile().name));
+  // #346 Nom changé : le pseudo en ligne suit, seulement si le joueur a déjà un compte en ligne
+  input.addEventListener("change", () => {
+    if (storedHandle()) void import("./online").then((m) => m.syncPseudo()).catch(() => undefined);
+  });
   input.addEventListener("input", () => document.querySelectorAll(".pf-author-name").forEach((el) => (el.textContent = playerName())));
 
   const file = h("input", { type: "file", accept: "image/*", class: "sr-only", id: "pf-file", tabindex: -1 });
@@ -332,6 +336,7 @@ function settingsCards() {
     // #300 venu de git help (git config advice.hints)
     card("aide", "[aide]", toggle("Bulles d'aide en partie", "Une bulle hint: la première fois qu'une mécanique arrive", () => !loadOnboarding().hintsOff, (on) => saveOnboarding({ hintsOff: !on }))),
     card("notifications", "[notifications]", notificationsRow()),
+    onlineCard(),
     h("section", { class: "pf-card pf-danger-card", "aria-labelledby": "pf-danger" }, h("h2", { id: "pf-danger", class: "pf-sec" }, "[danger]"), resetRow()),
   ];
 }
@@ -430,6 +435,80 @@ function statsCard(roll = false) {
       ),
     ),
     h("p", { class: "muted small" }, "Une case par niveau, plus verte avec les checks, comme les contributions GitHub."),
+  );
+}
+
+export const ONLINE_KEY = IS_DEVELOP ? "merge-conflict:develop:online:v1" : "merge-conflict:online:v1";
+
+/** pseudo#tag gardé sur l'appareil, sans charger le client en ligne. */
+function storedHandle(): string | null {
+  try {
+    const s = JSON.parse(localStorage.getItem(ONLINE_KEY) ?? "{}") as { pseudo?: string; tag?: string };
+    return s.pseudo && s.tag ? `${s.pseudo}#${s.tag}` : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * #346 Réglages · données en ligne : pseudo#tag (compte anonyme créé sans rien demander),
+ * ce qui est envoyé, et « Supprimer mes données en ligne » avec confirmation (alertdialog).
+ */
+function onlineCard() {
+  const value = h("span", { class: "pf-online-handle", "aria-live": "polite" }, storedHandle() ?? "…");
+  const out = h("p", { class: "pf-online-out", role: "status" });
+  const del = h("button", { type: "button", class: "btn pf-online-del" }, "Supprimer mes données en ligne");
+  const online = () => import("./online");
+  void online()
+    .then((m) => m.ensureAccount())
+    .then((hd) => (value.textContent = hd ?? "—"))
+    .catch(() => (value.textContent = storedHandle() ?? "hors ligne"));
+
+  let dialog: HTMLElement | null = null;
+  const close = () => {
+    dialog?.remove();
+    dialog = null;
+    del.focus();
+  };
+  del.addEventListener("click", () => {
+    if (dialog) return;
+    const cancel = h("button", { type: "button", class: "btn", onclick: close }, "Annuler");
+    const confirm = h("button", { type: "button", class: "btn pf-online-go" }, "Supprimer");
+    confirm.addEventListener("click", () => {
+      confirm.setAttribute("disabled", "");
+      void online()
+        .then((m) => m.deleteOnlineData())
+        .then(() => {
+          value.textContent = "—";
+          out.textContent = "Données en ligne supprimées. Ta progression locale reste.";
+          out.classList.remove("ko");
+        })
+        .catch(() => {
+          out.textContent = "Serveur injoignable : rien n'a été supprimé. Réessaie plus tard.";
+          out.classList.add("ko");
+        })
+        .finally(close);
+    });
+    dialog = h(
+      "div",
+      { class: "pf-online-confirm", role: "alertdialog", "aria-modal": "true", "aria-labelledby": "pf-del-t", "aria-describedby": "pf-del-d" },
+      h("strong", { id: "pf-del-t" }, "Supprimer tes données en ligne\u00a0?"),
+      h("p", { id: "pf-del-d" }, "Ton pseudo, tes runs et tes duels seront effacés du serveur. Ta progression locale reste."),
+      h("div", { class: "pf-reset-btns" }, cancel, confirm),
+    );
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+    });
+    del.after(dialog);
+    cancel.focus();
+  });
+
+  return card(
+    "online",
+    "[données en ligne]",
+    h("div", { class: "pf-set" }, h("div", {}, "Pseudo", h("small", {}, "Ton nom de profil, suivi d'un numéro tiré au sort")), value),
+    h("div", { class: "pf-online-danger" }, del, h("small", {}, "Efface ton pseudo, tes runs et tes duels du serveur. Ta progression locale reste."), out),
+    h("p", { class: "muted small pf-online-note" }, "Envoyé au serveur : un identifiant anonyme, ton pseudo et tes parties (score, temps). Ton avatar et ta progression restent sur cet appareil."),
   );
 }
 
