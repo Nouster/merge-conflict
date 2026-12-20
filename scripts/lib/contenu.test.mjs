@@ -13,6 +13,23 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
   const shared = Object.fromEntries([...where].filter(([, l]) => l.length > 1).map(([a, l]) => [a, l.sort()]));
   assert.deepEqual(shared, {
     // Spring Boot niveaux suivants : vocabulaire vu sous un autre angle (le framework, pas le concept général)
+    RUNNER: ["devops-2", "spring-3"],
+    PROBE: ["devops-3", "spring-3-5"],
+    TRACE: ["devops-3", "spring-3-2"],
+    CONFIGMAP: ["devops-3-2", "spring-3-5"],
+    TAG: ["git-2", "spring-3-2"],
+    DEFAULTS: ["iac-2-2", "spring-3"],
+    ORDRE: ["patterns-2-2", "spring-3"],
+    SOURCE: ["patterns-3-5", "spring-3"],
+    FLUX: ["patterns-3-5", "spring-3-3"],
+    CLASSPATH: ["poo-1-3", "spring-3"],
+    THREAD: ["poo-3-4", "spring-3-3"],
+    EXECUTOR: ["poo-3-4", "spring-3-3"],
+    BACKOFF: ["spring-3", "web-3-3"],
+    PORT: ["spring-3", "web-1"],
+    DEBUG: ["spring-3", "tests-1"],
+    DEADLOCK: ["spring-3-4", "sql-3"],
+    // Spring Boot niveaux suivants : vocabulaire vu sous un autre angle (le framework, pas le concept général)
     INIT: ["git-1", "spring-2"],
     TOKEN: ["git-1-4", "spring-2-4"],
     FETCH: ["git-2", "spring-2-3"],
@@ -95,7 +112,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     // #178 POO niveau 3 : l'alias de deux références (`AS` en SQL), `clone()` d'un objet (`git clone`), le contrat d'une méthode (contrat de test)
     CLONE: ["git-1", "poo-3-3"],
     CONTRAT: ["poo-3-5", "spring-2-2", "tests-3"],
-    CACHE: ["devops-2", "web-3"],
+    CACHE: ["devops-2", "spring-3-4", "web-3"],
     DELEGATION: ["patterns-2", "poo-3"],
     // #186 Autre angle : l'instruction SQL en SQL, la méthode HTTP idempotente en Web/API
     DELETE: ["sql-1", "web-2"],
@@ -106,7 +123,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     REQUETE: ["sql-1", "web-1"],
     // #194 Autre angle : le rôle Ansible (dossier de tâches réutilisable) en IaC, le rôle d'un utilisateur (droits) en Sécurité
     ROLE: ["iac-2", "securite-1", "spring-2-4"],
-    ROLLBACK: ["devops-3", "sql-3"],
+    ROLLBACK: ["devops-3", "spring-3-4", "sql-3"],
     // #194 Autre angle : la condition d'une tâche Ansible en IaC, `when(...)` de Mockito en Tests
     WHEN: ["iac-3", "tests-2"],
     SINGLETON: ["patterns-1", "poo-3", "spring-2"],
@@ -121,7 +138,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     DROP: ["git-3-3", "sql-1-3"],
     DEPENDANCE: ["poo-2-2", "sql-2-5"],
     MARQUEUR: ["git-2-2", "sql-3-5"],
-    POOL: ["patterns-2", "sql-3-5"],
+    POOL: ["patterns-2", "spring-3-4", "sql-3-5"],
     // #178 Patterns niveau 3 : le jeton lu par l'Interprète (analyse lexicale), le jeton d'authentification en Sécurité
     JETON: ["patterns-3-2", "securite-1"],
   });

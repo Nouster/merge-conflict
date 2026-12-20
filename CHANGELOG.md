@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: The Spring Boot preview branch now has level 3 (auto-configuration, observability, async and reactive, performance and transactions, packaging and deployment) and its own music track, "Printemps", a bright plucked-arpeggio theme that grows with your combo
 - feat: The Spring Boot preview branch now has level 2, with 5 grids on the container, REST APIs, JPA and transactions, Spring Security and testing, and a notion card for every new word
 - feat: A new Spring Boot branch is being tested on the preview site: level 1 with 5 grids, from starting a project to injection, a first web service, configuration and data, with a notion card for every word
 - feat: A soft two-note bell now rings on the home screen when the merge icon lights up in the tagline, once per visit and only with sound effects on

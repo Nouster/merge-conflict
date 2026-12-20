@@ -1,0 +1,275 @@
+{
+  "id": "spring-3-4",
+  "theme": "spring",
+  "level": 3,
+  "grid": 4,
+  "title": "Performance et transactions",
+  "dense": true,
+  "width": 13,
+  "height": 17,
+  "mystery": {
+    "answer": "CONTENTION",
+    "clue": "Concurrence pour une ressource partagée : verrou, connexion, ligne.",
+    "fact": "Elle limite le débit bien avant le processeur : c'est souvent la vraie cause de lenteur.",
+    "cells": [
+      [
+        2,
+        10
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        14,
+        7
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "FLYWAY",
+      "clue": "Une migration qui ajoute un index sur une grosse table peut la verrouiller longtemps.",
+      "alt": [
+        "Scripts `V3__index.sql` appliqués dans l'ordre au démarrage."
+      ],
+      "fact": "Certaines bases créent les index sans bloquer les écritures : à privilégier en production."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 0,
+      "col": 7,
+      "answer": "FETCH",
+      "clue": "`join ___` dans une requête JPQL évite de lire les relations une à une.",
+      "alt": [
+        "`@ManyToOne(___ = LAZY)` : stratégie de chargement de la relation."
+      ],
+      "fact": "Lire 100 entités puis leurs relations une à une peut produire 101 requêtes : le problème N+1."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 2,
+      "col": 8,
+      "answer": "CACHE",
+      "clue": "`@___able(\"chats\")` : le résultat d'une méthode est mémorisé pour les appels suivants.",
+      "alt": [
+        "Mémoire rapide qui évite de refaire un calcul ou une requête déjà faits."
+      ],
+      "fact": "Sans expiration ni invalidation, elle sert des données périmées."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "TABLE",
+      "clue": "Un index sur une colonne de cette structure évite de la parcourir en entier.",
+      "alt": [
+        "`@___(name = \"chats\")` : où l'entité est stockée."
+      ],
+      "fact": "Sans index, une recherche lit chaque ligne : le temps croît avec la taille."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 6,
+      "col": 6,
+      "answer": "BATCH",
+      "clue": "Regrouper plusieurs insertions en un seul aller-retour vers la base.",
+      "alt": [
+        "`saveAll(liste)` avec une taille de groupe réglée : moins d'allers-retours."
+      ],
+      "fact": "Avec une clé auto-incrémentée, Hibernate désactive ce groupement des insertions."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "DEADLOCK",
+      "clue": "Deux transactions attendent chacune le verrou que l'autre détient : aucune n'avance.",
+      "alt": [
+        "La base détecte l'impasse et annule l'une des deux transactions."
+      ],
+      "fact": "Prendre les verrous toujours dans le même ordre en évite beaucoup."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 9,
+      "col": 8,
+      "answer": "POOL",
+      "clue": "Réserve de connexions réutilisées plutôt que rouvertes à chaque requête.",
+      "alt": [
+        "`spring.datasource.hikari.maximum-___-size=10` : au plus 10 connexions à la fois."
+      ],
+      "fact": "Un trop petit fait attendre les requêtes, un trop grand sature la base."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "ISOLATION",
+      "clue": "`@Transactional(___ = SERIALIZABLE)` : règle ce que voit une transaction des autres.",
+      "alt": [
+        "`READ_COMMITTED` ou `SERIALIZABLE` : plus il est strict, plus on attend."
+      ],
+      "fact": "Plus le niveau est strict, moins il y a d'anomalies, mais plus le débit baisse."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 14,
+      "col": 3,
+      "answer": "PAGINATION",
+      "clue": "`Pageable` : limite le nombre de lignes lues pour ne pas charger toute la table.",
+      "alt": [
+        "`?page=0&size=20` : seule cette tranche est lue."
+      ],
+      "fact": "Le décalage ralentit sur de très grandes pages ; la pagination par curseur y remédie."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 16,
+      "col": 6,
+      "answer": "CASCADE",
+      "clue": "`@OneToMany(___ = ALL)` : effacer un parent efface ses enfants, parfois par milliers.",
+      "alt": [
+        "Propagation d'une opération aux entités liées."
+      ],
+      "fact": "Les suppressions en cascade ralentissent quand les enfants sont nombreux."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "AUTOAPPEL",
+      "clue": "Une méthode `@Transactional` appelée depuis sa propre classe : le proxy est contourné.",
+      "alt": [
+        "`this.autre()` ne passe pas par le proxy : l'annotation est ignorée."
+      ],
+      "fact": "On le corrige en déplaçant la méthode dans un autre bean."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "TRANSACTION",
+      "clue": "Une `RuntimeException` non attrapée l'annule : tout est défait, rien n'est validé.",
+      "alt": [
+        "Unité de travail en base : tout est validé, ou tout est annulé."
+      ],
+      "fact": "Plus elle dure, plus elle garde de verrous et bloque les autres."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 12,
+      "answer": "REQUIRED",
+      "clue": "Propagation par défaut : rejoint la transaction en cours, ou en crée une sinon.",
+      "alt": [
+        "`@Transactional(propagation = Propagation.___)` : valeur par défaut."
+      ],
+      "fact": "`REQUIRES_NEW` suspend la transaction courante et en ouvre une indépendante."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "ROLLBACK",
+      "clue": "Annulation de tous les changements de la transaction, par défaut sur `RuntimeException`.",
+      "alt": [
+        "Une `IOException` ne la provoque pas par défaut : il faut le demander."
+      ],
+      "fact": "Une exception attrapée dans la méthode ne l'annule pas : la transaction réussit."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 5,
+      "col": 2,
+      "answer": "RELATION",
+      "clue": "Lien `@OneToMany` : le charger en `LAZY` évite de tirer tout le graphe.",
+      "alt": [
+        "Lien entre deux entités qui se traduit par une clé étrangère."
+      ],
+      "fact": "Une relation bidirectionnelle mal gérée peut boucler à la sérialisation JSON."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 9,
+      "col": 11,
+      "answer": "LAZYLOAD",
+      "clue": "Chargement à la demande d'une relation : lire hors transaction lève une exception.",
+      "alt": [
+        "`@OneToMany` se charge ainsi par défaut : ses éléments ne sont lus qu'au premier accès."
+      ],
+      "fact": "L'open-in-view le masque dans les contrôleurs, au prix de requêtes dans la vue."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 10,
+      "col": 0,
+      "answer": "HIKARI",
+      "clue": "Pool de connexions utilisé par défaut avec Spring Boot.",
+      "alt": [
+        "`spring.datasource.___.maximum-pool-size` : le réglage principal de ce pool."
+      ],
+      "fact": "Son nom signifie « lumière » en japonais."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 13,
+      "col": 3,
+      "answer": "JPQL",
+      "clue": "`join fetch` dans ce langage de requête évite le problème N+1 des relations.",
+      "alt": [
+        "`@Query` accepte ce langage ou du SQL natif."
+      ],
+      "fact": "Une jointure mal écrite peut renvoyer le produit cartésien de deux listes."
+    }
+  ]
+}

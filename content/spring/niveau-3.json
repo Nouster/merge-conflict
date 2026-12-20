@@ -1,0 +1,158 @@
+{
+  "theme": "spring",
+  "level": 3,
+  "title": "L'auto-configuration sous le capot",
+  "seed": 145,
+  "dense": true,
+  "mystery": {
+    "answer": "DETECTION",
+    "clue": "Ce que fait Boot au lancement : repérer ce qui est présent pour décider quoi configurer.",
+    "fact": "Il lit le classpath, jamais ton intention : si une bibliothèque est présente, il la configure."
+  },
+  "words": [
+    {
+      "answer": "AUTOCONFIG",
+      "clue": "Mécanisme qui déduit les beans à créer d'après les bibliothèques présentes dans le projet.",
+      "alt": [
+        "`--debug` affiche son rapport : ce qui a été configuré, et ce qui a été écarté."
+      ],
+      "fact": "Chaque bibliothèque de Boot apporte des classes qui ne s'activent que si elle est présente."
+    },
+    {
+      "answer": "CONDITIONAL",
+      "clue": "`@___OnClass(DataSource.class)` : la config ne s'active que si cette classe est présente.",
+      "alt": [
+        "`@___OnMissingBean` : ne s'applique que si tu n'as pas défini le bean toi-même."
+      ],
+      "fact": "C'est ce qui laisse ta propre configuration prendre le pas sur celle de Boot."
+    },
+    {
+      "answer": "STARTUP",
+      "clue": "`Started DemoApplication in 1.9 seconds` : la ligne qui annonce la fin de cette phase.",
+      "alt": [
+        "Phase où le conteneur crée ses singletons : plus il y en a, plus elle dure."
+      ],
+      "fact": "`spring.main.lazy-initialization=true` la raccourcit, au prix d'erreurs tardives."
+    },
+    {
+      "answer": "CLASSPATH",
+      "clue": "`ClassNotFoundException` au lancement : un jar manque sur ce chemin de classes.",
+      "alt": [
+        "Liste des jars et dossiers où la JVM cherche les classes au lancement."
+      ],
+      "fact": "Un starter ajoute des jars à ce chemin : c'est ce qui déclenche l'auto-configuration."
+    },
+    {
+      "answer": "EXCLUDE",
+      "clue": "`@SpringBootApplication(___ = X.class)` : écarte une auto-configuration.",
+      "alt": [
+        "`spring.autoconfigure.___=...` : liste des configurations à ne pas appliquer."
+      ],
+      "fact": "Utile pour un test sans base de données, alors que JPA est présent."
+    },
+    {
+      "answer": "BACKOFF",
+      "clue": "Principe : l'auto-configuration s'efface devant ton bean au lieu d'entrer en conflit.",
+      "alt": [
+        "Tu définis un `DataSource` : celui de Boot n'est pas créé, il se retire."
+      ],
+      "fact": "En anglais, « to back off » veut dire reculer."
+    },
+    {
+      "answer": "RUNNER",
+      "clue": "`CommandLine___` : interface dont `run(args)` s'exécute juste après le démarrage.",
+      "alt": [
+        "Bean qui exécute du code une seule fois, quand le contexte est prêt."
+      ],
+      "fact": "`ApplicationRunner` est son cousin : il reçoit les arguments déjà analysés."
+    },
+    {
+      "answer": "LISTENER",
+      "clue": "Bean qui réagit à un événement du cycle de démarrage, comme `ApplicationReadyEvent`.",
+      "alt": [
+        "Méthode annotée `@Event___` : appelée quand l'événement attendu est publié."
+      ],
+      "fact": "Les événements du démarrage sont publiés dans un ordre fixe, de `starting` à `ready`."
+    },
+    {
+      "answer": "FAILURE",
+      "clue": "Au démarrage raté, un analyseur de cette cause affiche « Description » puis « Action ».",
+      "alt": [
+        "Rapport qui suit un démarrage raté : le problème, puis quoi faire."
+      ],
+      "fact": "Boot convertit les erreurs courantes (port occupé, bean manquant) en message lisible."
+    },
+    {
+      "answer": "BINDING",
+      "clue": "`@ConfigurationProperties(\"mail\")` : lie les clés `mail.*` aux champs d'une classe.",
+      "alt": [
+        "Conversion de `mail.port=25` en entier typé dans un objet Java."
+      ],
+      "fact": "Un `port=abc` pour un `int` provoque une `BindException` au démarrage."
+    },
+    {
+      "answer": "RELAXED",
+      "clue": "Règles souples : `MAIL_HOST`, `mail.host` et `mail-host` sont reconnus comme la même clé.",
+      "alt": [
+        "Variable `SERVER_PORT` : elle remplace `server.port` grâce à ces règles de liaison."
+      ],
+      "fact": "Dans les fichiers, la forme `mail-host` est la recommandée."
+    },
+    {
+      "answer": "ORDRE",
+      "clue": "Dans quel ... les sources s'appliquent : la ligne de commande passe devant le fichier.",
+      "alt": [
+        "`@Order(1)` règle cette priorité entre deux composants du même type."
+      ],
+      "fact": "Une variable d'environnement prime sur `application.properties`."
+    },
+    {
+      "answer": "PORT",
+      "clue": "`server.___=0` : choisit un numéro libre au hasard, pratique pour les tests.",
+      "alt": [
+        "Numéro d'entrée du serveur : 8080 tant qu'on ne le change pas."
+      ],
+      "fact": "Avec le numéro 0, le test lit le vrai numéro choisi grâce à `@LocalServerPort`."
+    },
+    {
+      "answer": "SPRING",
+      "clue": "`META-INF/___.factories` : fichier historique qui listait les configurations à charger.",
+      "alt": [
+        "`AutoConfiguration.imports` l'a remplacé pour l'auto-configuration depuis Boot 2.7."
+      ],
+      "fact": "Le fichier existe toujours pour d'autres extensions, mais plus pour les auto-configurations."
+    },
+    {
+      "answer": "METADATA",
+      "clue": "Fichier `spring-configuration-___.json` : décrit chaque propriété pour l'IDE.",
+      "alt": [
+        "Il vient de `spring-boot-configuration-processor` et alimente l'autocomplétion."
+      ],
+      "fact": "Sans lui, l'IDE ne connaît pas tes propriétés personnalisées."
+    },
+    {
+      "answer": "SOURCE",
+      "clue": "Origine d'une valeur de configuration : fichier, variable d'environnement, argument.",
+      "alt": [
+        "Le point d'accès `/actuator/env` indique de laquelle vient chaque propriété."
+      ],
+      "fact": "Actuator peut montrer laquelle a fourni la valeur finale."
+    },
+    {
+      "answer": "DEFAULTS",
+      "clue": "Valeurs que Boot choisit quand tu ne précises rien : le port est 8080, par exemple.",
+      "alt": [
+        "`server.port` absent du fichier : l'application écoute quand même sur 8080."
+      ],
+      "fact": "Boot est « opinionated » : il choisit pour toi, mais chaque choix se remplace."
+    },
+    {
+      "answer": "DEBUG",
+      "clue": "`--___` : option de lancement qui affiche le rapport d'auto-configuration.",
+      "alt": [
+        "Niveau de journal plus bavard que `info`, mais moins que `trace`."
+      ],
+      "fact": "Le rapport s'appelle « Conditions Evaluation Report » et liste positive et negative matches."
+    }
+  ]
+}
