@@ -28,10 +28,12 @@ Une annonce dans un haut-parleur : celui qui parle ne sait pas qui l'écoute.
 ## En Java
 
 ```java
-publisher.publishEvent(new CommandePassee(42));
+class Commandes {
+    void passe() { publisher.publishEvent(new CommandePassee(42)); }
 
-@EventListener
-void envoieMail(CommandePassee e) { /* réagit */ }
+    @EventListener
+    void envoieMail(CommandePassee e) { /* réagit */ }
+}
 ```
 
 ## Pièges courants

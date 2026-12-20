@@ -27,7 +27,7 @@ const libs = JARS.map((j) => join(root, LIB_DIR, j.file));
 const haveLibs = libs.every((f) => existsSync(f));
 const needsLibs = (code, theme) => theme === "spring" || /\borg\.(junit|mockito|assertj)\b/.test(code);
 // Spring Boot : les exemples de fiche omettent les imports pour rester courts ; on les ajoute à la compilation
-const SPRING_IMPORTS = ["java.util.*", "org.springframework.boot.*", "org.springframework.boot.autoconfigure.*", "org.springframework.beans.factory.annotation.*", "org.springframework.stereotype.*", "org.springframework.context.annotation.*", "org.springframework.web.bind.annotation.*", "org.springframework.data.jpa.repository.*", "jakarta.persistence.*"].map((i) => `import ${i};`).concat("import org.springframework.data.jpa.repository.Query;").join("\n");
+const SPRING_IMPORTS = ["java.util.*", "org.springframework.boot.*", "org.springframework.boot.autoconfigure.*", "org.springframework.beans.factory.annotation.*", "org.springframework.stereotype.*", "org.springframework.context.annotation.*", "org.springframework.web.bind.annotation.*", "org.springframework.data.jpa.repository.*", "jakarta.persistence.*"].map((i) => `import ${i};`).concat("import org.springframework.data.jpa.repository.Query;", "import org.springframework.cache.annotation.Cacheable;", "import org.springframework.cache.annotation.CacheEvict;").join("\n");
 function springSource(code, asMembers = false) {
   const body = code.replace(/^public (?=(class|interface|record|enum)\b)/gm, "");
   const hasType = /^\s*(@[\w.]+(\([^)]*\))?\s*)*(abstract |final )*(class|interface|record|enum)\b/m.test(body);

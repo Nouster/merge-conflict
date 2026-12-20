@@ -28,11 +28,13 @@ Un carnet où l'on note une réponse déjà trouvée pour ne pas refaire le calc
 ## En Java
 
 ```java
-@Cacheable("chats")                  // une seule lecture pour un même id
-Chat lit(long id) { return repo.findById(id).orElseThrow(); }
+class ChatService {
+    @Cacheable("chats")                  // une seule lecture pour un même id
+    Chat lit(long id) { return repo.findById(id).orElseThrow(); }
 
-@CacheEvict("chats")                 // vide l'entrée quand elle change
-void modifie(Chat c) { repo.save(c); }
+    @CacheEvict("chats")                 // vide l'entrée quand elle change
+    void modifie(Chat c) { repo.save(c); }
+}
 ```
 
 ## Pièges courants
