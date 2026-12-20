@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { BOARD, fakeSupabase } from "./online-helpers";
-import { RUN_KEYS, grid, playToEnd } from "./classement-helpers";
+import { RUN_KEYS, SCOPE_RUNS, grid, playToEnd } from "./classement-helpers";
 
 // #347 Envoi des runs, classement d'une grille (git log --rank), historique (git reflog), file hors ligne
 test.beforeEach(async ({ page }) => {
@@ -184,4 +184,52 @@ test("git reset --hard efface aussi la file d'envoi", async ({ page }) => {
   await page.getByRole("button", { name: "git reset --hard" }).click();
   await page.getByRole("button", { name: "Confirmer : tout effacer" }).click();
   await expect.poll(async () => (await queue(page)).length).toBe(0);
+});
+
+// #348 Classements Branche et Général
+test("onglets Grille, Branche, Général : roles, sommes, ligne du joueur, métriques", async ({ page }) => {
+  const server = await fakeSupabase(page, { runs: { ...SCOPE_RUNS, board: { score: BOARD } } });
+  const end = await playToEnd(page);
+  await end.getByRole("button", { name: "Classement" }).click();
+  const lb = page.locator("dialog.lb");
+  const tabs = lb.getByRole("tab");
+  await expect(tabs).toHaveText(["Grille", "Branche", "Général"]);
+  await expect(lb.getByRole("tab", { name: "Grille" })).toHaveAttribute("aria-selected", "true");
+
+  await lb.getByRole("tab", { name: "Branche" }).click();
+  await expect(lb.getByRole("tab", { name: "Branche" })).toHaveAttribute("aria-selected", "true");
+  await expect(lb.getByRole("tab", { name: "Grille" })).toHaveAttribute("aria-selected", "false");
+  await expect(lb.locator(".lb-sub").first()).toContainText("Branche POO · 5 grilles · 412 joueur·se·s");
+  await expect(lb.locator(".lb-row.p1")).toContainText("segfault#1111");
+  await expect(lb.locator(".lb-row.p1")).toContainText("12\u202f015");
+  await expect(lb.locator(".lb-row.me")).toContainText("ghost#4821 (toi)");
+  expect(server.calls.filter((c) => c.path.endsWith("scope_leaderboard")).at(-1)?.body).toMatchObject({ p_branch: grid.theme, p_metric: "score" });
+
+  await lb.getByRole("button", { name: "Temps" }).click(); // la métrique reste choisie en changeant d'onglet
+  await expect(lb.locator(".lb-row").first()).toContainText("kernel_panic#5555");
+  await expect(lb.locator(".lb-row").first()).toContainText("10:10");
+
+  await lb.getByRole("button", { name: "Score" }).click();
+  await lb.getByRole("tab", { name: "Général" }).click();
+  await expect(lb.locator(".lb-sub").first()).toContainText("Toutes les branches · 1\u202f306 joueur·se·s");
+  await expect(lb.locator(".lb-row").first()).toContainText("41\u202f200");
+  expect(server.calls.filter((c) => c.path.endsWith("scope_leaderboard")).at(-1)?.body).toMatchObject({ p_branch: null });
+
+  await lb.getByRole("tab", { name: "Grille" }).click();
+  await expect(lb.locator(".lb-row").first()).toContainText("segfault#1111");
+  await expect(lb.locator(".lb-row").first()).toContainText("2\u202f480");
+});
+
+test("onglets : flèches du clavier, onglet vide et serveur indisponible", async ({ page }) => {
+  await fakeSupabase(page, { runs: { board: { score: BOARD }, scope: { branch: { score: [] } } } });
+  const end = await playToEnd(page);
+  await end.getByRole("button", { name: "Classement" }).click();
+  const lb = page.locator("dialog.lb");
+  await lb.getByRole("tab", { name: "Grille" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(lb.getByRole("tab", { name: "Branche" })).toHaveAttribute("aria-selected", "true");
+  await expect(lb.getByRole("tab", { name: "Branche" })).toBeFocused();
+  await expect(lb.getByText("Personne n'est encore classé ici")).toBeVisible();
+  await page.keyboard.press("ArrowLeft");
+  await expect(lb.getByRole("tab", { name: "Grille" })).toHaveAttribute("aria-selected", "true");
 });

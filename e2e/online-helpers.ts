@@ -11,6 +11,8 @@ export interface FakeRuns {
   submit?: { reply?: object; status?: number; body?: string };
   /** grid_leaderboard : lignes par métrique (score, time, mystery). */
   board?: Partial<Record<"score" | "time" | "mystery", object[]>>;
+  /** #348 scope_leaderboard (Branche, Général) : lignes par métrique ; `branch` null = Général. */
+  scope?: { branch?: Partial<Record<"score" | "time" | "mystery", object[]>>; overall?: Partial<Record<"score" | "time" | "mystery", object[]>> };
   /** my_runs : essais du joueur. */
   history?: object[];
 }
@@ -42,6 +44,11 @@ export async function fakeSupabase(page: Page, opts: { down?: boolean; runs?: Fa
     if (runs && path === "/rest/v1/rpc/grid_leaderboard") {
       const metric = (req.postDataJSON() as { p_metric: "score" | "time" | "mystery" }).p_metric;
       return json(runs.board?.[metric] ?? runs.board?.score ?? []);
+    }
+    if (runs && path === "/rest/v1/rpc/scope_leaderboard") {
+      const q = req.postDataJSON() as { p_branch: string | null; p_metric: "score" | "time" | "mystery" };
+      const set = q.p_branch === null ? runs.scope?.overall : runs.scope?.branch;
+      return json(set?.[q.p_metric] ?? set?.score ?? []);
     }
     if (runs && path === "/rest/v1/rpc/my_runs") return json(runs.history ?? []);
     return route.fulfill({ status: 404, body: "" });

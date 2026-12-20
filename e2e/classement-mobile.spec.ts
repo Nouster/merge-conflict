@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { BOARD, fakeSupabase } from "./online-helpers";
-import { playToEnd } from "./classement-helpers";
+import { SCOPE_RUNS, playToEnd } from "./classement-helpers";
 
 // #347 Classement et historique sur téléphone : lisibles à 360 px, cibles tactiles de 44 px au moins
 test.use({ viewport: { width: 360, height: 740 } });
@@ -33,4 +33,22 @@ test("classement et historique tiennent à 360 px, boutons de 44 px", async ({ p
   await expect(lb.locator(".lb-row").first()).toContainText("HEAD@{0} Essai 2");
   await expect(lb.locator(".lb-row").nth(1).locator(".lb-tag")).toHaveText(["classé"]);
   expect(await fits()).toBe(true);
+});
+
+// #348 Onglets Branche et Général à 360 px
+test("onglets Branche et Général tiennent à 360 px, cibles de 44 px", async ({ page }) => {
+  await fakeSupabase(page, { runs: { ...SCOPE_RUNS, board: { score: BOARD } } });
+  const end = await playToEnd(page);
+  await end.getByRole("button", { name: "Classement" }).click();
+  const lb = page.locator("dialog.lb");
+  const fits = () => lb.evaluate((el) => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= window.innerWidth);
+  for (const t of ["Grille", "Branche", "Général"]) {
+    const tab = lb.getByRole("tab", { name: t });
+    expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    await expect(lb.locator(".lb-row.me")).toBeVisible();
+    expect(await fits()).toBe(true);
+  }
+  await expect(lb.locator(".lb-sub").first()).toContainText("Toutes les branches");
 });

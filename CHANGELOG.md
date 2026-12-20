@@ -10,6 +10,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: First step towards online play: you now get an anonymous online name like ghost#4821, with no sign-up. Settings show it, explain what is sent to the server, and a « Supprimer mes données en ligne » button erases your name, runs and duels from the server while your progress on this device stays
 - feat: Your runs now go to the leaderboard: every finished grid sends its score, time and final merge time (kept and sent later if you are offline). A new « Classement » button on the end screen shows the grid ranking as a git log, sortable by score, time or final merge, and when your first try beats other players a « rebase +3 ↑ tu doubles … » message shows up
 - feat: « Voir mon historique » lists every attempt you made on a grid like a git reflog, with your time, final merge time and score, and tags your ranked first try and your personal record. Only the first attempt counts in the ranking, all your tries are kept
+- feat: The leaderboard now has « Branche » and « Général » tabs next to « Grille »: see how you rank on a whole branch (the sum of your first tries on each of its grids) and across all branches, sortable by score, time or final merge
 
 ## v1.9.0 · New Spring Boot Branch
 

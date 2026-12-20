@@ -3,7 +3,7 @@
 import { THEMES } from "./config";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
-import { fmtMetric, fmtTime, fmtNumber, METRICS, reflog, type Metric } from "./runcore";
+import { fmtMetric, fmtTime, fmtNumber, METRICS, SCOPES, reflog, scopeSub, type Metric, type Scope } from "./runcore";
 import { loadRunQueue } from "./storage";
 import type { Grid } from "./types";
 
@@ -21,6 +21,7 @@ export function openLeaderboard(grid: Grid, opts: LeaderboardOptions = {}) {
   const where = `${theme?.short ?? grid.theme} · grille ${grid.grid ?? 1}`;
   let view = opts.view ?? "rank";
   let metric: Metric = "score";
+  let scope: Scope = "grid";
   let rebase = opts.rebase ?? 0;
   let run = 0; // une réponse tardive d'un ancien affichage est ignorée
 
@@ -54,7 +55,7 @@ export function openLeaderboard(grid: Grid, opts: LeaderboardOptions = {}) {
       const next = view === "rank" ? await rankView(online) : await reflogView(online);
       if (mine !== run) return;
       body.replaceChildren(...next);
-      if (view === "rank" && first > 0 && metric === "score") {
+      if (view === "rank" && first > 0 && metric === "score" && scope === "grid") {
         rebase = 0;
         slideUp(body.querySelector<HTMLElement>(".lb-row.me"), first);
       }
@@ -64,7 +65,14 @@ export function openLeaderboard(grid: Grid, opts: LeaderboardOptions = {}) {
   }
 
   async function rankView(online: typeof import("./online")): Promise<HTMLElement[]> {
-    const rows = await online.fetchLeaderboard(grid.id, metric);
+    const rows = scope === "grid" ? await online.fetchLeaderboard(grid.id, metric) : await online.fetchScope(scope === "branch" ? grid.theme : null, metric);
+    const tabs = h(
+      "div",
+      { class: "lb-tabs", role: "tablist", "aria-label": "Périmètre du classement" },
+      ...SCOPES.map((t) =>
+        h("button", { type: "button", role: "tab", class: "lb-tab", "aria-selected": String(t.id === scope), tabindex: t.id === scope ? "0" : "-1", onclick: () => ((scope = t.id), paint()), onkeydown: tabKeys as EventListener }, t.label),
+      ),
+    );
     const chips = h(
       "div",
       { class: "lb-chips", role: "group", "aria-label": "Classer par" },
@@ -75,8 +83,8 @@ export function openLeaderboard(grid: Grid, opts: LeaderboardOptions = {}) {
     const waiting = loadRunQueue().some((r) => r.gridId === grid.id);
     const note = waiting ? h("p", { class: "lb-sub" }, "Ton dernier essai sera envoyé au retour du réseau.") : null;
     if (!rows.length)
-      return [chips, h("p", { class: "lb-sub" }, "Personne n'a encore classé cette grille. Sois le premier·ère !"), note ?? ""].filter(Boolean) as HTMLElement[];
-    const sub = h("p", { class: "lb-sub" }, `${where} · ${rows[0].total} joueur·se${rows[0].total > 1 ? "·s" : ""} · premier essai`);
+      return [tabs, chips, h("p", { class: "lb-sub" }, scope === "grid" ? "Personne n'a encore classé cette grille. Sois le premier·ère !" : "Personne n'est encore classé ici. Sois le premier·ère !"), note ?? ""].filter(Boolean) as HTMLElement[];
+    const sub = h("p", { class: "lb-sub" }, scopeSub(scope, { where, branch: theme?.short ?? grid.theme, grids: rows[0].gridsTotal ?? 0, players: rows[0].total, metric }));
     const items: HTMLElement[] = [];
     rows.forEach((r, i) => {
       // Le joueur est plus bas que la liste : une ligne de coupure avant la sienne
@@ -92,7 +100,17 @@ export function openLeaderboard(grid: Grid, opts: LeaderboardOptions = {}) {
         ),
       );
     });
-    return [chips, sub, h("ol", { class: "lb-log", "aria-label": "Classement" }, ...items), note ?? ""].filter(Boolean) as HTMLElement[];
+    return [tabs, chips, sub, h("ol", { class: "lb-log", "aria-label": scope === "grid" ? "Classement" : `Classement ${scope === "branch" ? "de la branche" : "général"}` }, ...items), note ?? ""].filter(Boolean) as HTMLElement[];
+  }
+
+  /** Flèches gauche/droite entre les onglets (rôle tablist). */
+  function tabKeys(e: KeyboardEvent) {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const i = SCOPES.findIndex((t) => t.id === scope);
+    scope = SCOPES[(i + d + SCOPES.length) % SCOPES.length].id;
+    void paint().then(() => body.querySelector<HTMLElement>('.lb-tab[aria-selected="true"]')?.focus());
   }
 
   async function reflogView(online: typeof import("./online")): Promise<HTMLElement[]> {

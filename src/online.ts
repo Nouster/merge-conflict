@@ -191,6 +191,9 @@ export function flushRuns(): Promise<Sent[]> {
 }
 
 export interface Row {
+  /** #348 Classements Branche et Général : grilles jouées dans le périmètre et grilles du périmètre. */
+  played?: number;
+  gridsTotal?: number;
   rank: number;
   hash: string;
   pseudo: string;
@@ -205,6 +208,13 @@ export async function fetchLeaderboard(gridId: string, metric: Metric): Promise<
   await ensureAccount(true);
   const rows = await rpc<{ rank: number; hash: string; pseudo: string; tag: string; value: number; is_me: boolean; total: number }[]>("grid_leaderboard", { p_grid_id: gridId, p_metric: metric, p_limit: 50 });
   return rows.map((r) => ({ rank: r.rank, hash: r.hash, pseudo: r.pseudo, tag: r.tag, value: r.value, isMe: r.is_me, total: r.total }));
+}
+
+/** #348 Classement d'une branche (somme des meilleurs premiers essais) ou général (`branch` null : somme des branches). */
+export async function fetchScope(branch: string | null, metric: Metric): Promise<Row[]> {
+  await ensureAccount(true);
+  const rows = await rpc<{ rank: number; hash: string; pseudo: string; tag: string; value: number; is_me: boolean; total: number; played: number; grids_total: number }[]>("scope_leaderboard", { p_branch: branch, p_metric: metric, p_limit: 50 });
+  return rows.map((r) => ({ rank: r.rank, hash: r.hash, pseudo: r.pseudo, tag: r.tag, value: r.value, isMe: r.is_me, total: r.total, played: r.played, gridsTotal: r.grids_total }));
 }
 
 /** Tous les essais du joueur sur la grille, suivis de ceux encore en attente d'envoi. */
