@@ -1,0 +1,158 @@
+{
+  "theme": "spring",
+  "level": 3,
+  "title": "Observabilité et production",
+  "seed": 11,
+  "dense": true,
+  "mystery": {
+    "answer": "SUPERVISION",
+    "clue": "Observer l'application en continu : santé, mesures et traces.",
+    "fact": "Les trois piliers d'observabilité sont souvent résumés par logs, métriques et traces."
+  },
+  "words": [
+    {
+      "answer": "MICROMETER",
+      "clue": "Façade de métriques de Boot : `registre.counter(\"commandes\").increment()`.",
+      "alt": [
+        "Bibliothèque derrière `/actuator/metrics` : compteurs, jauges et minuteurs."
+      ],
+      "fact": "C'est aux mesures ce que SLF4J est aux journaux : une façade vers Prometheus, Datadog…"
+    },
+    {
+      "answer": "COMPTEUR",
+      "clue": "Mesure qui ne fait qu'augmenter, comme le nombre de requêtes servies depuis le démarrage.",
+      "alt": [
+        "`counter(\"commandes\").increment()` : ce type de mesure compte des événements."
+      ],
+      "fact": "Une valeur qui monte et descend (mémoire utilisée) est une jauge, pas celle-ci."
+    },
+    {
+      "answer": "HEALTH",
+      "clue": "`GET /actuator/___` renvoie `{\"status\":\"UP\"}` quand l'application va bien.",
+      "alt": [
+        "Indicateurs de base, disque, broker : un seul `DOWN` rend le résultat global `DOWN`."
+      ],
+      "fact": "Par défaut, seul le statut global est visible : les détails demandent `show-details`."
+    },
+    {
+      "answer": "LIVENESS",
+      "clue": "Sonde Kubernetes : si elle échoue, le conteneur est redémarré car l'appli est bloquée.",
+      "alt": [
+        "`/actuator/health/___` répond à « l'application est-elle vivante ? »."
+      ],
+      "fact": "Elle ne doit pas dépendre de la base : une panne externe ne justifie pas de tuer le pod."
+    },
+    {
+      "answer": "READINESS",
+      "clue": "Sonde Kubernetes : si elle échoue, le pod reste en vie mais ne reçoit plus de trafic.",
+      "alt": [
+        "`/actuator/health/___` : « l'application peut-elle servir des requêtes ? »."
+      ],
+      "fact": "À l'arrêt en douceur, elle passe à `OUT_OF_SERVICE` avant la fermeture."
+    },
+    {
+      "answer": "TRACE",
+      "clue": "Identifiant qui suit une requête de bout en bout, d'un service à l'autre.",
+      "alt": [
+        "Un en-tête normalisé W3C transporte cet identifiant d'un appel HTTP au suivant."
+      ],
+      "fact": "Dans Boot 3, Micrometer Tracing a remplacé Spring Cloud Sleuth."
+    },
+    {
+      "answer": "GRACEFUL",
+      "clue": "`server.shutdown=___` : le serveur termine les requêtes en cours avant de s'arrêter.",
+      "alt": [
+        "Arrêt qui laisse finir les appels commencés, dans la limite d'un délai."
+      ],
+      "fact": "Le délai se règle avec `spring.lifecycle.timeout-per-shutdown-phase`."
+    },
+    {
+      "answer": "SHUTDOWN",
+      "clue": "`SIGTERM` : la JVM lance cette phase, qui ferme le contexte et détruit les beans.",
+      "alt": [
+        "Un hook de la JVM déclenche la fermeture du contexte à la réception de `SIGTERM`."
+      ],
+      "fact": "Avec `kill -9`, la fermeture propre n'a pas lieu : le processus est tué net."
+    },
+    {
+      "answer": "EXPOSURE",
+      "clue": "`management.endpoints.web.___.include=health` : choisit les endpoints visibles par HTTP.",
+      "alt": [
+        "Par défaut, seul `health` est visible sur le web."
+      ],
+      "fact": "`include=*` les expose tous : à éviter en production sans protection."
+    },
+    {
+      "answer": "TAG",
+      "clue": "Étiquette `application=boutique` attachée à une mesure pour la filtrer ou la regrouper.",
+      "alt": [
+        "Paire clé/valeur ajoutée à une mesure : `uri=/chats`, `status=200`."
+      ],
+      "fact": "Trop de valeurs différentes (un identifiant d'utilisateur) fait exploser le nombre de séries."
+    },
+    {
+      "answer": "ACTUATOR",
+      "clue": "Starter qui ajoute `/health`, `/metrics` et `/info` à une application déployée.",
+      "alt": [
+        "`spring-boot-starter-___` dans le pom : active la supervision par HTTP."
+      ],
+      "fact": "Il s'accompagne de Micrometer pour les métriques."
+    },
+    {
+      "answer": "TOKEN",
+      "clue": "`Authorization: Bearer ...` : une valeur qu'un journal ne doit jamais contenir.",
+      "alt": [
+        "Chaîne signée remise après connexion : à ne jamais écrire dans les traces."
+      ],
+      "fact": "Masquer les valeurs sensibles dans les journaux est une règle de base de la supervision."
+    },
+    {
+      "answer": "DESTROY",
+      "clue": "Pendant l'arrêt en douceur, la méthode `@Pre___` libère les ressources du bean.",
+      "alt": [
+        "Dernière étape du cycle de vie d'un bean : fermer connexions et fichiers."
+      ],
+      "fact": "Une méthode lente retarde l'arrêt : le délai de grâce peut être dépassé."
+    },
+    {
+      "answer": "REQUEST",
+      "clue": "Un `traceId` naît avec chaque appel HTTP entrant et suit les appels sortants.",
+      "alt": [
+        "Bean de ce scope : un par appel entrant, détruit à la réponse."
+      ],
+      "fact": "`http.server.requests` mesure le temps de chacune dans Actuator."
+    },
+    {
+      "answer": "BANNER",
+      "clue": "Texte ASCII affiché au démarrage ; `spring.main.___-mode=off` le retire du journal.",
+      "alt": [
+        "Le logo de Spring qui précède les premières lignes du journal."
+      ],
+      "fact": "Utile pour afficher la version déployée dans les logs."
+    },
+    {
+      "answer": "HEADER",
+      "clue": "L'en-tête `traceparent` porte l'identifiant de trace d'un service vers le suivant.",
+      "alt": [
+        "`Content-Type: application/json` : une ligne de ce genre accompagne chaque message."
+      ],
+      "fact": "Sans propagation de cet en-tête, la trace est coupée entre deux services."
+    },
+    {
+      "answer": "DEVTOOLS",
+      "clue": "À retirer en production : il redémarre l'appli à chaque changement du classpath.",
+      "alt": [
+        "Starter `spring-boot-___` : rechargement automatique, réservé au développement."
+      ],
+      "fact": "Il se désactive tout seul quand on lance un jar entièrement packagé."
+    },
+    {
+      "answer": "PROXY",
+      "clue": "`@Timed` mesure une méthode grâce à cet objet interposé autour du bean.",
+      "alt": [
+        "`@Observed` agit par cet intermédiaire : un appel interne n'est donc pas mesuré."
+      ],
+      "fact": "Un appel depuis la même classe contourne l'intermédiaire : la méthode n'est pas mesurée."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "theme": "spring",
+  "level": 3,
+  "title": "Packager et déployer",
+  "seed": 115,
+  "dense": true,
+  "mystery": {
+    "answer": "LIVRAISON",
+    "clue": "Étape où l'application part du build vers l'endroit où elle tourne.",
+    "fact": "Boot embarque son serveur : un seul jar suffit à livrer une application web."
+  },
+  "words": [
+    {
+      "answer": "LAYER",
+      "clue": "Étage d'une image Docker : seul celui dont le contenu change est reconstruit et renvoyé.",
+      "alt": [
+        "Jar découpé en tranches (dépendances, code) : Docker réutilise celles inchangées."
+      ],
+      "fact": "Les dépendances changent rarement, le code souvent : on les range dans des étages séparés."
+    },
+    {
+      "answer": "BUILDPACK",
+      "clue": "Construit une image de conteneur sans Dockerfile : `./mvnw spring-boot:build-image`.",
+      "alt": [
+        "Technologie Paketo derrière `build-image` : détecte le projet et fabrique l'image."
+      ],
+      "fact": "L'image obtenue contient un JRE choisi et réglé pour les conteneurs."
+    },
+    {
+      "answer": "NATIVE",
+      "clue": "Image compilée en avance avec GraalVM : démarre en millisecondes, sans JVM à l'exécution.",
+      "alt": [
+        "Profil Maven `-P___` : compile l'application en exécutable sans JVM."
+      ],
+      "fact": "Les classes chargées par réflexion doivent être déclarées à la compilation."
+    },
+    {
+      "answer": "GRAALVM",
+      "clue": "Machine virtuelle et compilateur qui produisent un exécutable natif d'une appli Spring.",
+      "alt": [
+        "`native-image` en fait partie : il compile le bytecode en binaire."
+      ],
+      "fact": "La compilation est longue : on la garde pour la livraison, pas pour le développement."
+    },
+    {
+      "answer": "AOT",
+      "clue": "Compilation en avance : Spring analyse les beans au build au lieu du démarrage.",
+      "alt": [
+        "Phase `process-___` : génère le code de configuration avant l'exécution."
+      ],
+      "fact": "Elle fige certaines conditions : tout ne peut plus changer au démarrage."
+    },
+    {
+      "answer": "JIB",
+      "clue": "Plugin de Google qui construit et pousse une image de conteneur sans démon Docker.",
+      "alt": [
+        "`mvn compile ___:build` : produit l'image directement depuis Maven."
+      ],
+      "fact": "Il range dépendances et classes dans des couches séparées automatiquement."
+    },
+    {
+      "answer": "CONFIGMAP",
+      "clue": "Objet Kubernetes qui porte la configuration d'une application, en variables ou fichier.",
+      "alt": [
+        "Un fichier `application.yml` peut y être placé et lu sans reconstruire l'image."
+      ],
+      "fact": "Un changement ne met pas toujours l'application à jour : un redémarrage est souvent nécessaire."
+    },
+    {
+      "answer": "PROBE",
+      "clue": "Test régulier de Kubernetes pour savoir si le pod vit, peut servir ou a fini de démarrer.",
+      "alt": [
+        "Elle peut être de type `liveness`, `readiness` ou `startup`."
+      ],
+      "fact": "Celle de démarrage laisse le temps à une application lente avant de juger."
+    },
+    {
+      "answer": "FATJAR",
+      "clue": "Un seul jar exécutable qui contient l'application et toutes ses dépendances.",
+      "alt": [
+        "`java -jar app.jar` suffit : Boot sait lire les jars imbriqués."
+      ],
+      "fact": "Le plugin Boot de Maven ou Gradle le produit : un jar ordinaire n'est pas exécutable seul."
+    },
+    {
+      "answer": "DOCKERFILE",
+      "clue": "Fichier de recette d'une image : `FROM eclipse-temurin:21`, `COPY app.jar`, `ENTRYPOINT`.",
+      "alt": [
+        "Instructions lues de haut en bas, une couche par instruction."
+      ],
+      "fact": "L'ordre compte : une ligne modifiée invalide le cache de toutes celles qui suivent."
+    },
+    {
+      "answer": "EMBARQUE",
+      "clue": "Serveur intégré au jar : pas besoin d'en installer un sur la machine cible.",
+      "alt": [
+        "Tomcat inclus dans le jar : `java -jar` suffit."
+      ],
+      "fact": "Le même jar tourne partout où Java est installé."
+    },
+    {
+      "answer": "ARTEFACT",
+      "clue": "Le fichier produit par le build : `demo-0.0.1.jar` dans `target/`.",
+      "alt": [
+        "Livrable publié dans un dépôt Maven avec son groupId et sa version."
+      ],
+      "fact": "Une version en `SNAPSHOT` signale un artefact encore en développement."
+    },
+    {
+      "answer": "TOMCAT",
+      "clue": "Serveur HTTP intégré par défaut dans le jar de `spring-boot-starter-web`.",
+      "alt": [
+        "Il écoute sur le port 8080 tant qu'on ne change rien."
+      ],
+      "fact": "On peut le remplacer par Jetty ou Undertow en excluant le starter."
+    },
+    {
+      "answer": "LIVENESS",
+      "clue": "Sonde `/actuator/health/___` : un échec fait redémarrer le conteneur.",
+      "alt": [
+        "Question posée : « l'application est-elle vivante ? »."
+      ],
+      "fact": "Elle ne doit jamais dépendre d'un service externe."
+    },
+    {
+      "answer": "READINESS",
+      "clue": "Sonde `/actuator/health/___` : un échec retire le pod du trafic sans le redémarrer.",
+      "alt": [
+        "Question posée : « puis-je recevoir des requêtes ? »."
+      ],
+      "fact": "Elle passe à indisponible pendant l'arrêt en douceur."
+    },
+    {
+      "answer": "TAG",
+      "clue": "Étiquette d'une image : `boutique:1.0`, ce qui suit les deux-points.",
+      "alt": [
+        "`latest` en est une, déconseillée en production car elle bouge."
+      ],
+      "fact": "Une étiquette précise (`1.0`) garantit de redéployer exactement la même image."
+    },
+    {
+      "answer": "HEALTH",
+      "clue": "`/actuator/___` : l'endpoint que lisent les sondes de Kubernetes.",
+      "alt": [
+        "Résumé `UP` ou `DOWN` de la base, du disque et du reste."
+      ],
+      "fact": "Les groupes `liveness` et `readiness` en sont des sous-ensembles."
+    },
+    {
+      "answer": "PORT",
+      "clue": "`EXPOSE 8080` dans un Dockerfile documente ce numéro d'entrée du serveur.",
+      "alt": [
+        "Numéro sur lequel le conteneur écoute : 8080 par défaut avec Boot."
+      ],
+      "fact": "Un `EXPOSE` ne publie rien : c'est `-p` ou le service Kubernetes qui ouvre le passage."
+    }
+  ]
+}

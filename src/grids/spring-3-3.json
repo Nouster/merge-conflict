@@ -1,0 +1,263 @@
+{
+  "id": "spring-3-3",
+  "theme": "spring",
+  "level": 3,
+  "grid": 3,
+  "title": "Asynchrone et réactif",
+  "dense": true,
+  "width": 13,
+  "height": 16,
+  "mystery": {
+    "answer": "REACTIF",
+    "clue": "Style non bloquant, fondé sur des flux de données et la contre-pression.",
+    "fact": "Le Reactive Manifesto date de 2014 ; Project Reactor a donné Mono et Flux à Spring.",
+    "cells": [
+      [
+        10,
+        8
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        12,
+        5
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 4,
+      "answer": "THREAD",
+      "clue": "Fil d'exécution : `@Async` en lance un autre pour ne pas bloquer l'appelant.",
+      "alt": [
+        "`new ___(() -> ...).start()` : crée un fil qui tourne en parallèle."
+      ],
+      "fact": "Plusieurs fils partagent la même mémoire : d'où les conflits d'accès."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "SESSION",
+      "clue": "Mémoire serveur par utilisateur : difficile à partager entre threads et serveurs.",
+      "alt": [
+        "Cookie de ce type : le serveur y retrouve l'état de l'utilisateur."
+      ],
+      "fact": "Spring Session la sort du serveur pour la mettre dans Redis."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "EXECUTOR",
+      "clue": "`ThreadPoolTask___` : réserve de threads qui exécute les méthodes `@Async`.",
+      "alt": [
+        "Bean `Task___` à déclarer pour régler la taille du pool des tâches asynchrones."
+      ],
+      "fact": "Sans réglage, la file de ce pool par défaut n'a pas de limite."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "SCOPE",
+      "clue": "`@___(\"request\")` : le thread d'une tâche asynchrone ne voit pas ce bean de requête.",
+      "alt": [
+        "Durée de vie d'un bean ; un autre thread n'hérite pas de celui de la requête d'origine."
+      ],
+      "fact": "Il faut passer les valeurs nécessaires en paramètre à la méthode asynchrone."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 10,
+      "col": 6,
+      "answer": "VIRTUAL",
+      "clue": "`spring.threads.___.enabled=true` : requêtes servies par des threads légers de Java 21.",
+      "alt": [
+        "Fils peu coûteux de Java 21 : un par requête, même bloquante, sans saturer la machine."
+      ],
+      "fact": "Ils rendent souvent le style réactif inutile pour des appels bloquants."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 12,
+      "col": 5,
+      "answer": "FLUX",
+      "clue": "Type réactif qui émet de zéro à plusieurs valeurs au fil du temps : `___<Chat>`.",
+      "alt": [
+        "Équivalent réactif d'une liste dont les éléments arrivent au fil du temps."
+      ],
+      "fact": "Il peut être infini : un flux d'événements en direct ne se termine jamais."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "EVENT",
+      "clue": "Objet diffusé à tous les écouteurs intéressés, sans que l'émetteur les connaisse.",
+      "alt": [
+        "Objet publié dans le conteneur : les `@___Listener` concernés sont appelés."
+      ],
+      "fact": "Par défaut, les écouteurs s'exécutent dans le thread de l'émetteur, l'un après l'autre."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "DESTROY",
+      "clue": "À l'arrêt, `@Pre___` doit attendre ou annuler les tâches asynchrones en cours.",
+      "alt": [
+        "Étape finale : fermer proprement le pool de threads."
+      ],
+      "fact": "Un pool non fermé peut garder la JVM en vie après l'arrêt."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "ASYNC",
+      "clue": "`@___` sur une méthode : l'appel rend la main, le travail tourne dans un autre thread.",
+      "alt": [
+        "Sans `@Enable___` sur une configuration, l'annotation reste sans effet."
+      ],
+      "fact": "Elle agit par un proxy : un appel depuis la même classe reste synchrone."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "BACKPRESSURE",
+      "clue": "Mécanisme par lequel un consommateur lent demande au producteur de ralentir.",
+      "alt": [
+        "`request(n)` : l'abonné annonce combien d'éléments il peut traiter."
+      ],
+      "fact": "Sans elle, un producteur rapide sature la mémoire d'un consommateur lent."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "SINGLETON",
+      "clue": "Bean de ce scope : partagé par tous les threads, son état modifiable doit être protégé.",
+      "alt": [
+        "Une seule instance pour tout le conteneur, appelée en parallèle par chaque requête."
+      ],
+      "fact": "Un champ `int total` non protégé y produit des résultats faux sous charge."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "SCHEDULED",
+      "clue": "`@___(fixedRate = 5000)` : exécute la méthode toutes les 5 secondes.",
+      "alt": [
+        "Tâche périodique : elle exige `@EnableScheduling` pour être prise en compte."
+      ],
+      "fact": "Avec plusieurs instances de l'application, chacune l'exécute : il faut un verrou."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 5,
+      "col": 6,
+      "answer": "MONO",
+      "clue": "Type réactif qui émet zéro ou une valeur, puis se termine : `___<Chat>`.",
+      "alt": [
+        "Équivalent réactif d'un `Optional` asynchrone : une valeur à venir, ou aucune."
+      ],
+      "fact": "Rien ne se passe tant qu'on ne s'y abonne pas."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 5,
+      "col": 10,
+      "answer": "WEBFLUX",
+      "clue": "`spring-boot-starter-___` : pile web non bloquante, Netty par défaut, `Mono` et `Flux`.",
+      "alt": [
+        "Alternative réactive à Spring MVC pour tenir beaucoup de connexions."
+      ],
+      "fact": "Il ne sert pas à aller plus vite, mais à tenir plus de connexions avec peu de threads."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 5,
+      "col": 12,
+      "answer": "STATELESS",
+      "clue": "Un service sans état partagé entre appels se parallélise sans verrou.",
+      "alt": [
+        "API qui ne garde rien entre deux requêtes : utilisable depuis n'importe quel thread."
+      ],
+      "fact": "C'est le point de départ de la montée en charge horizontale."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 9,
+      "col": 8,
+      "answer": "PROXY",
+      "clue": "`@Async` ne fonctionne que si l'appel passe par cet objet interposé autour du bean.",
+      "alt": [
+        "Appel depuis la même classe : l'intermédiaire est contourné, l'exécution reste synchrone."
+      ],
+      "fact": "C'est le même piège que pour `@Transactional`."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 12,
+      "col": 3,
+      "answer": "INIT",
+      "clue": "Étape juste après l'injection : on y démarre un thread ou un consommateur de file.",
+      "alt": [
+        "`@PostConstruct` : c'est là qu'on lance une tâche de fond liée au bean."
+      ],
+      "fact": "Une tâche lancée sans pool propre n'est pas arrêtée proprement."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 12,
+      "col": 6,
+      "answer": "LAZY",
+      "clue": "`@___` : bean créé à son premier usage, ce qui retarde un coûteux pool de connexions.",
+      "alt": [
+        "Initialisation à la demande : le premier appel paie le coût de création du bean."
+      ],
+      "fact": "Dans un pool de threads, le premier appel peut être plus lent."
+    }
+  ]
+}

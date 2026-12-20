@@ -1,0 +1,227 @@
+{
+  "id": "spring-2-5",
+  "theme": "spring",
+  "level": 2,
+  "grid": 5,
+  "title": "Tester",
+  "dense": true,
+  "width": 12,
+  "height": 16,
+  "mystery": {
+    "answer": "MOCK",
+    "clue": "Doublure d'un objet réel, programmée pour répondre comme le test l'a prévu.",
+    "fact": "Mockito, présente dans le starter de test, est l'outil standard pour en créer.",
+    "cells": [
+      [
+        0,
+        2
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        15,
+        6
+      ],
+      [
+        4,
+        5
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 1,
+      "col": 4,
+      "answer": "SPYBEAN",
+      "clue": "Annotation de test qui enveloppe le vrai bean : il garde son code, mais on l'observe.",
+      "alt": [
+        "`@___ Horloge horloge;` : on vérifie les appels sans remplacer le comportement."
+      ],
+      "fact": "Le code réel s'exécute, sauf pour la méthode qu'on choisit de contourner."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "MOCKBEAN",
+      "clue": "Annotation de test qui remplace un bean du contexte par une doublure Mockito.",
+      "alt": [
+        "`@___ ChatService service;` : le contrôleur reçoit cette fausse version."
+      ],
+      "fact": "Depuis Spring Boot 3.4, elle est dépréciée au profit de `@MockitoBean`."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 6,
+      "col": 6,
+      "answer": "ADVICE",
+      "clue": "`@RestController___` d'erreurs : un test vérifie qu'elle renvoie le statut prévu.",
+      "alt": [
+        "Classe d'erreurs communes : un test envoie une mauvaise requête pour la déclencher."
+      ],
+      "fact": "Tester l'erreur évite qu'une exception devienne une page 500 inattendue."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "REPOSITORY",
+      "clue": "On le teste avec `@DataJpaTest` : une base en mémoire, sans le web.",
+      "alt": [
+        "Interface de données dont on vérifie `save` puis `findById`."
+      ],
+      "fact": "Tester une requête dérivée évite une faute de nom de méthode en production."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "HIBERNATE",
+      "clue": "Il traduit les entités en SQL ; avec `@DataJpaTest`, il tourne sur une base en mémoire.",
+      "alt": [
+        "Implémentation de JPA dont on teste les requêtes générées."
+      ],
+      "fact": "Une propriété `show-sql` affiche les requêtes qu'il génère pendant le test."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "DATAJPATEST",
+      "clue": "Annotation qui ne charge que les entités et dépôts, sur une base en mémoire.",
+      "alt": [
+        "Test de tranche données : chaque test est annulé à sa fin."
+      ],
+      "fact": "Chaque test tourne dans une transaction annulée : la base reste vierge."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 15,
+      "col": 1,
+      "answer": "WEBMVCTEST",
+      "clue": "Annotation qui ne charge que la couche web : contrôleurs, filtres, conversions JSON.",
+      "alt": [
+        "Test de tranche web : les services doivent être remplacés par des doublures."
+      ],
+      "fact": "Sans les beans de service, le contexte échoue : on les remplace par un mock."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "MOCKMVC",
+      "clue": "Outil qui simule des requêtes HTTP vers les contrôleurs, sans lancer de vrai serveur.",
+      "alt": [
+        "`perform(get(\"/chats\")).andExpect(status().isOk())` : un appel simulé, vérifié."
+      ],
+      "fact": "Il teste la couche web seule : mappings, conversions JSON, statuts."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "SLICE",
+      "clue": "Test qui ne charge qu'une tranche de l'application : le web, ou les données.",
+      "alt": [
+        "`@WebMvcTest` ou `@DataJpaTest` : deux tests de ce genre."
+      ],
+      "fact": "Il démarre bien plus vite qu'un `@SpringBootTest`, qui charge tout."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 2,
+      "col": 11,
+      "answer": "LOGGER",
+      "clue": "On peut capturer ses messages dans un test avec `OutputCaptureExtension`.",
+      "alt": [
+        "Objet de traces : un test peut vérifier qu'une erreur y a bien été écrite."
+      ],
+      "fact": "Vérifier un message exact rend le test fragile : mieux vaut viser le niveau et l'événement."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 3,
+      "col": 0,
+      "answer": "FIXTURE",
+      "clue": "Jeu de données de départ monté avant chaque test pour qu'il parte d'un état connu.",
+      "alt": [
+        "`@BeforeEach` prépare cette base commune avant chaque test."
+      ],
+      "fact": "Une base partagée et modifiée entre tests donne des échecs qui dépendent de l'ordre."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "ENTITY",
+      "clue": "On la construit dans un test (fixture), on la sauvegarde puis on la relit.",
+      "alt": [
+        "Classe liée à une table, dont on teste l'enregistrement."
+      ],
+      "fact": "Un test de persistance relit l'objet : il vérifie ce que la base a vraiment gardé."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 7,
+      "answer": "DTO",
+      "clue": "Dans un test web, on compare le JSON renvoyé aux champs de cet objet d'échange.",
+      "alt": [
+        "Objet d'échange dont on compare les champs avec `jsonPath`."
+      ],
+      "fact": "Un champ ajouté par erreur à l'API se voit dans un test de contrat."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 7,
+      "col": 4,
+      "answer": "ASSERTJ",
+      "clue": "Bibliothèque de vérifications en chaîne, incluse dans le starter de test de Spring Boot.",
+      "alt": [
+        "`org.___.core.api` : le paquet de cette bibliothèque, fournie avec le starter de test."
+      ],
+      "fact": "Ses messages d'échec sont plus détaillés que ceux d'un simple test d'égalité."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 9,
+      "col": 10,
+      "answer": "JUNIT",
+      "clue": "Cadre de tests Java : `@Test` marque une méthode à exécuter et à vérifier.",
+      "alt": [
+        "`org.___.jupiter.api.Test` : le paquet de l'annotation de test."
+      ],
+      "fact": "Spring Boot l'inclut dans `spring-boot-starter-test`, avec Mockito et AssertJ."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 10,
+      "col": 7,
+      "answer": "STATUT",
+      "clue": "`status().isNotFound()` : ce que l'on vérifie d'abord dans un test web.",
+      "alt": [
+        "Code `404` attendu quand la ressource n'existe pas."
+      ],
+      "fact": "Ne tester que le 200 laisse les erreurs sans vérification."
+    }
+  ]
+}

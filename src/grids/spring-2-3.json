@@ -1,0 +1,255 @@
+{
+  "id": "spring-2-3",
+  "theme": "spring",
+  "level": 2,
+  "grid": 3,
+  "title": "JPA et transactions",
+  "dense": true,
+  "width": 13,
+  "height": 16,
+  "mystery": {
+    "answer": "PERSISTANCE",
+    "clue": "Conserver les données au-delà de la vie du programme, dans une base.",
+    "fact": "JPA signifie « Java Persistence API » : le mot est dans son nom.",
+    "cells": [
+      [
+        11,
+        2
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        15,
+        6
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        12,
+        6
+      ],
+      [
+        5,
+        2
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 3,
+      "answer": "DATASOURCE",
+      "clue": "Objet qui fournit les connexions à la base : URL, utilisateur, mot de passe.",
+      "alt": [
+        "`spring.___.url=jdbc:h2:mem:test` : sa propriété d'URL."
+      ],
+      "fact": "Spring Boot le configure seul à partir des propriétés `spring.datasource.*`."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "CASCADE",
+      "clue": "Propagation d'une opération d'une entité à ses entités liées : `persist`, `remove`.",
+      "alt": [
+        "`@OneToMany(___ = ALL)` : sauver le parent sauve aussi ses enfants."
+      ],
+      "fact": "`ALL` mal placé peut supprimer bien plus que prévu."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "REPOSITORY",
+      "clue": "Interface qui offre `save` et `findById` sans écrire une ligne de SQL.",
+      "alt": [
+        "Spring Data génère l'implémentation de cette interface au démarrage."
+      ],
+      "fact": "Spring Data fabrique l'implémentation au démarrage : aucune classe à écrire."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 7,
+      "col": 9,
+      "answer": "JPQL",
+      "clue": "Langage de requête de JPA qui interroge les entités, pas les tables.",
+      "alt": [
+        "`SELECT c FROM Chat c WHERE c.age > 3` : requête sur des classes."
+      ],
+      "fact": "Il s'écrit avec des noms de classes et d'attributs Java, pas de colonnes."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "FLYWAY",
+      "clue": "Outil de migration : applique dans l'ordre des scripts SQL versionnés `V1__...sql`.",
+      "alt": [
+        "Dossier `db/migration` : il y lit `V1__init.sql`, `V2__ajout.sql`."
+      ],
+      "fact": "Il refuse de démarrer si on modifie un script déjà appliqué."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "FETCH",
+      "clue": "Stratégie de chargement d'une relation : tout de suite ou à la demande.",
+      "alt": [
+        "`@ManyToOne(___ = LAZY)` : quand charger l'entité liée."
+      ],
+      "fact": "`@ManyToOne` charge tout de suite par défaut, `@OneToMany` à la demande."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "TRANSACTION",
+      "clue": "Ensemble d'opérations en base qui réussissent toutes ou sont toutes annulées.",
+      "alt": [
+        "Un virement débite un compte et en crédite un autre : les deux, ou rien."
+      ],
+      "fact": "`@Transactional` s'appuie sur un proxy : un appel interne le contourne."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 15,
+      "col": 2,
+      "answer": "HIBERNATE",
+      "clue": "Implémentation de JPA par défaut dans Spring Boot : elle traduit les entités en SQL.",
+      "alt": [
+        "`spring.jpa.___.ddl-auto=update` : réglage qui crée ou modifie les tables."
+      ],
+      "fact": "`ddl-auto=update` aide en développement, mais déconseillé en production."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "AUDITING",
+      "clue": "Suivi automatique de qui a créé ou modifié une ligne, et quand : `@CreatedDate`.",
+      "alt": [
+        "`@EnableJpa___` active le remplissage des dates de création et de modification."
+      ],
+      "fact": "`@LastModifiedBy` demande de fournir l'utilisateur courant."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 11,
+      "answer": "CRUD",
+      "clue": "Les quatre opérations de base sur une donnée : créer, lire, modifier, supprimer.",
+      "alt": [
+        "`save`, `findById`, `deleteById` : trois d'entre elles."
+      ],
+      "fact": "Le sigle reprend les quatre mots anglais : Create, Read, Update, Delete."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "MAPPEDBY",
+      "clue": "Attribut qui désigne, côté inverse d'une relation, le champ qui porte la clé étrangère.",
+      "alt": [
+        "`@OneToMany(___ = \"proprietaire\")` : l'autre côté tient la clé étrangère."
+      ],
+      "fact": "Sans lui, JPA crée une table de jointure en trop."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "PROJECTION",
+      "clue": "Ne lire que certains champs d'une entité : une interface ou un record les décrit.",
+      "alt": [
+        "`interface ChatNom { String getNom(); }` : seule la colonne `nom` est lue."
+      ],
+      "fact": "Évite de charger une entité entière quand deux colonnes suffisent."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 8,
+      "col": 7,
+      "answer": "RELATION",
+      "clue": "Lien entre deux entités : `@OneToMany`, `@ManyToOne`, `@ManyToMany`.",
+      "alt": [
+        "Un chat a un propriétaire, un propriétaire a plusieurs chats."
+      ],
+      "fact": "Une relation bidirectionnelle a un côté propriétaire, qui porte la clé étrangère."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 10,
+      "col": 0,
+      "answer": "ENTITY",
+      "clue": "Classe `@___` dont chaque instance correspond à une ligne de table.",
+      "alt": [
+        "Elle doit avoir un identifiant `@Id` et un constructeur sans argument."
+      ],
+      "fact": "Jusqu'à Spring Boot 2, ses annotations venaient de `javax.persistence`, puis de `jakarta`."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 10,
+      "col": 2,
+      "answer": "JPA",
+      "clue": "Spécification Java de la persistance : on annote des classes qui se lient à la base.",
+      "alt": [
+        "`jakarta.persistence` : le paquet de ses annotations."
+      ],
+      "fact": "Hibernate en est l'implémentation par défaut dans Spring Boot."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 11,
+      "col": 5,
+      "answer": "TABLE",
+      "clue": "Structure de la base dont chaque ligne est une instance d'une entité.",
+      "alt": [
+        "`@___(name = \"chats\")` : nomme la structure liée à l'entité."
+      ],
+      "fact": "Sans cette annotation, son nom vient de celui de la classe."
+    }
+  ]
+}

@@ -179,7 +179,25 @@ const iac: Track = (y, m, s, t, sp, L) => {
   if (L >= 4 && (i === 4 || i === 12)) y.hit(m, t, 0.14, 0.08, "bandpass", 1600);
 };
 
-export const TRACK_FNS: Record<TrackId, Track> = { home, git, sql, poo, patterns, tests, devops, web, securite, iac };
+/** spring : « Printemps », arpèges pentatoniques pincés en majeur, basse ronde, nappe aérienne en écho, caisse claire dès le palier 4. */
+const spring: Track = (y, m, s, t, sp, L) => {
+  const ch = [[55, 59, 62, 67], [52, 55, 59, 64], [48, 52, 55, 60], [50, 54, 57, 62]], root = [43, 40, 36, 38];
+  const bar = Math.floor(s / 16) % 4, i = s % 16, c = ch[bar], seq = [0, 2, 1, 3, 2, 3, 1, 2];
+  if (i % 2 === 0 || L >= 2) y.note(m, y.mf(c[seq[i % 8]] + (i % 8 >= 4 ? 12 : 0)), t, sp * 2.6, "triangle", i % 2 ? 0.03 : 0.05, 3200, 0.004);
+  if (i === 0) pad(y, m, c.slice(0, 3).map((n) => n - 12), t, sp * 16, 0.011, 900, 0.5);
+  if (i % 8 === 0) y.note(m, y.mf(root[bar]), t, sp * 3.2, "sine", 0.11, 420, 0.01);
+  if (L >= 1 && (i === 6 || i === 14)) y.note(m, y.mf(root[bar] + 12), t, sp * 1.4, "sine", 0.06, 600, 0.01);
+  if (L >= 1 && (i === 0 || i === 8)) y.kick(m, t, 0.26);
+  if (L >= 2 && i % 4 === 2) y.hit(m, t, 0.05, 0.03, "highpass", 8500);
+  if (L >= 3 && i % 2 === 1) y.hit(m, t, 0.025, 0.02, "highpass", 9500);
+  if (L >= 3 && (i === 4 || i === 12)) y.hit(m, t, 0.1, 0.06, "bandpass", 1500);
+  if (L >= 4 && (i === 0 || i === 6 || i === 10)) {
+    y.note(m, y.mf(c[3] + 24), t, sp * 3, "sine", 0.03, 6000, 0.003);
+    y.note(m, y.mf(c[3] + 24) * 3.01, t, sp * 1.2, "sine", 0.007, 7000, 0.003);
+  }
+};
+
+export const TRACK_FNS: Record<TrackId, Track> = { home, git, sql, poo, patterns, tests, devops, web, securite, iac, spring };
 
 /** Écho (delay) des pistes qui en ont un : durée en secondes. */
-export const ECHO: Partial<Record<TrackId, number>> = { home: 0.48, patterns: 0.36, iac: 0.36 };
+export const ECHO: Partial<Record<TrackId, number>> = { home: 0.48, patterns: 0.36, iac: 0.36, spring: 0.36 };

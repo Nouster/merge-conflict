@@ -6,6 +6,11 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+## v1.9.0 · New Spring Boot Branch
+
+- feat: A new Spring Boot branch is being tested on the preview site, with 3 levels of 5 grids, from starting a project and injection to REST APIs, JPA, security, auto-configuration and deployment, with a notion card for every word
+- feat: Spring Boot has its own soundtrack, "Printemps", a bright plucked-arpeggio theme that grows with your combo
+
 ## v1.8.0 · Animated Home
 
 - feat: A soft two-note bell now rings on the home screen when the merge icon lights up in the tagline, once per visit and only with sound effects on

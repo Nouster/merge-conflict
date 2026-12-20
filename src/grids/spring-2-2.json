@@ -1,0 +1,227 @@
+{
+  "id": "spring-2-2",
+  "theme": "spring",
+  "level": 2,
+  "grid": 2,
+  "title": "API REST solide",
+  "dense": true,
+  "width": 12,
+  "height": 17,
+  "mystery": {
+    "answer": "REST",
+    "clue": "Style d'API web : chaque ressource a une URL et se manipule avec les verbes HTTP.",
+    "fact": "Roy Fielding l'a défini dans sa thèse de doctorat, en 2000.",
+    "cells": [
+      [
+        3,
+        9
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        15,
+        9
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 2,
+      "dir": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "STATUT",
+      "clue": "Code `201`, `404` ou `500` : la première chose que lit le client dans la réponse.",
+      "alt": [
+        "Un `POST` qui crée devrait renvoyer 201 ; une ressource absente, 404."
+      ],
+      "fact": "Les 4xx sont des erreurs du client, les 5xx des erreurs du serveur."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "CONTROLLER",
+      "clue": "`@Rest___` : classe dont les méthodes renvoient directement des données JSON.",
+      "alt": [
+        "Reçoit l'appel HTTP, délègue au service, renvoie la réponse."
+      ],
+      "fact": "Elle doit rester mince : la logique métier appartient au service."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "PAGINATION",
+      "clue": "Renvoyer une longue liste par tranches : `page` et `size` dans l'URL.",
+      "alt": [
+        "`GET /chats?page=2&size=20` : on ne lit que 20 lignes à la fois."
+      ],
+      "fact": "Sans elle, une table de millions de lignes serait chargée à chaque appel."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 8,
+      "col": 2,
+      "answer": "RESPONSE",
+      "clue": "`___Entity<T>` : fixe le statut, les en-têtes et le corps de la réponse HTTP.",
+      "alt": [
+        "Ce que le serveur renvoie au client : statut, en-têtes et corps."
+      ],
+      "fact": "Renvoyer un simple objet donne toujours un statut 200 : cet objet permet d'en choisir un autre."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 10,
+      "col": 9,
+      "answer": "DTO",
+      "clue": "Sigle : objet réduit à ce qu'on échange avec le client, distinct de l'entité.",
+      "alt": [
+        "`record ChatReponse(String nom)` : ce que l'API expose à la place de l'entité JPA."
+      ],
+      "fact": "Exposer l'entité telle quelle peut fuiter des champs sensibles et lie l'API à la base."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
+      "answer": "LOGGER",
+      "clue": "Objet qui écrit les traces de l'application avec un niveau (`info`, `error`).",
+      "alt": [
+        "`log.warn(\"stock bas\")` : la ligne écrite passe par cet objet."
+      ],
+      "fact": "Spring Boot utilise Logback par défaut."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 13,
+      "col": 2,
+      "answer": "HEADER",
+      "clue": "Ligne `Content-Type: application/json` : métadonnée placée avant le corps.",
+      "alt": [
+        "`Authorization: Bearer abc` : une ligne de ce type porte le jeton."
+      ],
+      "fact": "Les noms ne sont pas sensibles à la casse : `content-type` vaut `Content-Type`."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "CONTRAT",
+      "clue": "Accord écrit entre serveur et client sur routes, formats et statuts d'une API.",
+      "alt": [
+        "Un fichier OpenAPI décrit cet accord avant d'écrire le moindre code."
+      ],
+      "fact": "Le fixer d'abord permet de développer client et serveur en parallèle."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "JSON",
+      "clue": "Format texte `{\"nom\": \"Felix\"}` dans lequel Spring convertit les objets renvoyés.",
+      "alt": [
+        "Jackson transforme un objet Java en ce format, et inversement."
+      ],
+      "fact": "Spring Boot embarque Jackson : aucun code de conversion à écrire."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 2,
+      "col": 11,
+      "answer": "VALIDATION",
+      "clue": "Contrôle des données reçues par des contraintes comme `@NotBlank` ou `@Size`.",
+      "alt": [
+        "`@NotBlank String nom` : la contrainte est vérifiée avant que le contrôleur agisse."
+      ],
+      "fact": "En cas de violation, Spring répond 400 sans entrer dans la logique métier."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 3,
+      "col": 0,
+      "answer": "CORPS",
+      "clue": "Partie d'un message HTTP qui transporte les données, après les en-têtes.",
+      "alt": [
+        "`@RequestBody Chat chat` : l'objet vient de cette partie JSON de la requête."
+      ],
+      "fact": "Un `GET` n'en porte normalement pas ; `POST` et `PUT` si."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "MAPPING",
+      "clue": "Lien entre une URL, un verbe HTTP et la méthode Java qui traite l'appel.",
+      "alt": [
+        "`@Get___(\"/chats\")` : relie `GET /chats` à la méthode qui suit."
+      ],
+      "fact": "`@RequestMapping` est la forme générale ; `@GetMapping` en est un raccourci."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "CORS",
+      "clue": "Règle du navigateur qui bloque les appels vers un autre domaine, sauf accord du serveur.",
+      "alt": [
+        "En-tête `Access-Control-Allow-Origin` : le serveur autorise un autre domaine."
+      ],
+      "fact": "Le blocage vient du navigateur : un `curl` n'est jamais bloqué."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 6,
+      "col": 3,
+      "answer": "IDEMPOTENT",
+      "clue": "Se dit d'un appel qu'on peut répéter : l'état final est le même qu'une seule fois.",
+      "alt": [
+        "`PUT` et `DELETE` ont cette propriété, pas `POST`."
+      ],
+      "fact": "Un `DELETE` répété peut renvoyer 404, mais l'état du serveur ne change plus."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 8,
+      "col": 9,
+      "answer": "ENDPOINT",
+      "clue": "URL plus verbe HTTP qui exposent une opération : `GET /chats/3`.",
+      "alt": [
+        "Chaque méthode annotée `@GetMapping` en crée un."
+      ],
+      "fact": "Actuator en ajoute plusieurs, comme `/actuator/health`."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 11,
+      "col": 0,
+      "answer": "ADVICE",
+      "clue": "`@Controller___` : classe qui traite à un seul endroit les erreurs de tous les contrôleurs.",
+      "alt": [
+        "`@RestController___` + `@ExceptionHandler` : transforme une exception en réponse propre."
+      ],
+      "fact": "Sans elle, chaque contrôleur répète son propre `try/catch`."
+    }
+  ]
+}

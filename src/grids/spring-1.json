@@ -1,0 +1,226 @@
+{
+  "id": "spring-1",
+  "theme": "spring",
+  "level": 1,
+  "title": "Démarrer un projet",
+  "dense": true,
+  "width": 12,
+  "height": 17,
+  "mystery": {
+    "answer": "SPRINGBOOT",
+    "clue": "Surcouche du framework qui configure presque tout seul : un `main` suffit pour démarrer.",
+    "fact": "Sorti en 2014, il a mis fin aux longues configurations XML des projets Spring.",
+    "cells": [
+      [
+        1,
+        1
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        14,
+        5
+      ],
+      [
+        1,
+        5
+      ]
+    ]
+  },
+  "words": [
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "STARTER",
+      "clue": "Dépendance Maven « tout-en-un » qui amène un lot de bibliothèques, comme pour le web.",
+      "alt": [
+        "`spring-boot-___-web` : un seul ajout dans le `pom.xml` pour tout le web."
+      ],
+      "fact": "Son nom suit toujours `spring-boot-starter-…` ; Boot en propose des dizaines (web, data-jpa, test…)."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 6,
+      "answer": "SPRING",
+      "clue": "Framework Java qui crée et relie les objets de l'application à ta place.",
+      "alt": [
+        "`import org.___framework.stereotype.Service;` : le début du paquet."
+      ],
+      "fact": "Son nom évoque le printemps après l'« hiver » des lourds serveurs Java EE de l'époque."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "TOMCAT",
+      "clue": "Serveur web Java choisi par défaut par Boot pour exécuter l'application.",
+      "alt": [
+        "Projet de la fondation Apache, tournant dans le même processus que ton code."
+      ],
+      "fact": "Boot peut le remplacer par Jetty ou Undertow en changeant une dépendance."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
+      "answer": "INITIALIZR",
+      "clue": "Site `start.spring.io` qui génère un projet prêt à ouvrir après quelques cases cochées.",
+      "alt": [
+        "On y choisit Java, Maven et les dépendances, puis on télécharge un zip."
+      ],
+      "fact": "Les IDE comme IntelliJ ou VS Code l'appellent en coulisses pour leur assistant « nouveau projet »."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 14,
+      "col": 4,
+      "answer": "CONTEXTE",
+      "clue": "Registre où le conteneur range tous ses objets gérés pendant l'exécution.",
+      "alt": [
+        "Il naît au démarrage de l'application et disparaît à son arrêt."
+      ],
+      "fact": "On peut l'interroger à la main avec `getBean`, mais on l'évite en général."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 16,
+      "col": 4,
+      "answer": "MAVEN",
+      "clue": "Outil qui lit le `pom.xml`, télécharge les dépendances et compile le projet.",
+      "alt": [
+        "`./mvnw package` : la commande qui construit le jar avec cet outil."
+      ],
+      "fact": "Gradle est l'alternative : même rôle, avec un script `build.gradle` au lieu d'un XML."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "answer": "PROPERTIES",
+      "clue": "Fichier `application.___` de clés et valeurs où l'on règle le port, la base, les logs.",
+      "alt": [
+        "`server.port=8081` s'écrit dans ce type de fichier."
+      ],
+      "fact": "Boot lit aussi `application.yml` : même rôle, autre syntaxe."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "BANNER",
+      "clue": "Dessin en lettres qui s'affiche dans la console au démarrage de l'application.",
+      "alt": [
+        "Un fichier `___.txt` dans `resources` le remplace par le tien."
+      ],
+      "fact": "Le dessin par défaut affiche la version de Boot utilisée : pratique pour la repérer d'un coup d'œil."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "APPLICATION",
+      "clue": "Programme complet que Boot démarre depuis une classe contenant `main`.",
+      "alt": [
+        "Ce que livre ton projet : un jar exécutable avec `java -jar`."
+      ],
+      "fact": "Une seule classe annotée suffit à la lancer : plus de fichier XML de démarrage."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "ANNOTATION",
+      "clue": "Étiquette commençant par `@` qui ajoute une information à une classe ou une méthode.",
+      "alt": [
+        "`@Override`, `@Deprecated` : deux exemples livrés avec Java."
+      ],
+      "fact": "Sans effet seule : c'est un programme (compilateur, Spring) qui lit l'étiquette et agit."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "ARTEFACT",
+      "clue": "Nom du livrable produit par le build, comme `demo` dans `demo-0.0.1.jar`.",
+      "alt": [
+        "Le `demo` de `demo-0.0.1.jar` : le nom du livrable construit."
+      ],
+      "fact": "Avec le groupId et la version, il identifie de façon unique une bibliothèque dans Maven."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "GROUPID",
+      "clue": "Identifiant de l'organisation dans un projet Maven, écrit comme un nom de domaine inversé.",
+      "alt": [
+        "`com.exemple` dans le `pom.xml` : il dit qui publie le projet."
+      ],
+      "fact": "Par convention, il sert aussi de paquet Java racine, d'où sa forme `com.exemple`."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 7,
+      "col": 11,
+      "answer": "EMBARQUE",
+      "clue": "Se dit d'un serveur intégré au programme : pas d'installation séparée.",
+      "alt": [
+        "`java -jar app.jar` suffit : le serveur est ___ dans le jar."
+      ],
+      "fact": "Avant, on déposait un fichier WAR dans un serveur installé à part ; Boot a inversé la logique."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 13,
+      "col": 8,
+      "answer": "BEAN",
+      "clue": "Objet que le conteneur crée, garde et fournit aux classes qui en ont besoin.",
+      "alt": [
+        "Une classe annotée `@Component` en devient un au démarrage."
+      ],
+      "fact": "Le mot vient de JavaBeans (« grain de café ») ; chez Spring, il désigne tout objet géré par le conteneur."
+    }
+  ]
+}

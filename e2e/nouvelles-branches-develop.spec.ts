@@ -6,9 +6,10 @@ const NEW = [
   { id: "web", name: "Web & API", branch: "feature/web", color: "rgb(247, 120, 186)" },
   { id: "securite", name: "Sécurité", branch: "feature/securite", color: "rgb(255, 166, 87)" },
   { id: "iac", name: "Infrastructure as Code", branch: "feature/iac", color: "rgb(162, 217, 85)" },
+  { id: "spring", name: "Spring Boot", branch: "feature/spring", color: "rgb(109, 179, 63)" },
 ];
 
-test("develop : les 3 nouvelles branches sont sur le git graph, avec leur nom et leur couleur", async ({ page }) => {
+test("develop : les nouvelles branches sont sur le git graph, avec leur nom et leur couleur", async ({ page }) => {
   await page.goto("./");
   for (const b of NEW) {
     const row = page.locator(".gg-branch", { hasText: b.name });
@@ -19,7 +20,7 @@ test("develop : les 3 nouvelles branches sont sur le git graph, avec leur nom et
   }
 });
 
-test("develop : page Notions, le sélecteur propose les 3 branches", async ({ page }) => {
+test("develop : page Notions, le sélecteur propose les nouvelles branches", async ({ page }) => {
   await page.goto("./#/notions");
   await page.locator(".nb-branch").click();
   for (const b of NEW) await expect(page.getByRole("option", { name: new RegExp(b.branch) })).toBeVisible();
