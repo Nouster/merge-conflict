@@ -6,7 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
-## v1.9.0 · Spring Boot
+## v1.9.0 · New Spring Boot Branch
 
 - feat: A new Spring Boot branch is being tested on the preview site, with 3 levels of 5 grids, from starting a project and injection to REST APIs, JPA, security, auto-configuration and deployment, with a notion card for every word
 - feat: Spring Boot has its own soundtrack, "Printemps", a bright plucked-arpeggio theme that grows with your combo
