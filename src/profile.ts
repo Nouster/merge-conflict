@@ -465,7 +465,7 @@ function onlineCard() {
     ? h(
         "p",
         { class: "pf-online-why" },
-        refusal === "short" ? `« ${name} » est trop court en ligne (3 caractères minimum) : tu restes ghost. ` : `« ${name} » est un nom réservé ou refusé en ligne : tu restes ghost. `,
+        "Ce nom ne peut pas être utilisé en ligne : tu apparais en ghost. ",
         h("a", { href: "#/profil" }, "Changer de nom"),
       )
     : null;

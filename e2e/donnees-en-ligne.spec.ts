@@ -83,7 +83,7 @@ test("#356 nom de profil réservé : ghost#NNNN et un message court qui dit pour
   await page.goto("./#/reglages");
   await expect(page.locator(".pf-online-handle")).toHaveText("ghost#4821");
   expect(server.calls[1].body).toEqual({ p_pseudo: "ghost" });
-  await expect(page.locator(".pf-online-why")).toContainText("« Momo » est un nom réservé ou refusé en ligne : tu restes ghost.");
+  await expect(page.locator(".pf-online-why")).toHaveText("Ce nom ne peut pas être utilisé en ligne : tu apparais en ghost. Changer de nom");
   await page.locator(".pf-online-why").getByRole("link", { name: "Changer de nom" }).click();
   await expect(page).toHaveURL(/#\/profil$/);
 });
