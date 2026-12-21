@@ -1975,3 +1975,61 @@ html.reduce-motion .dl, html.reduce-motion .verdict { transition: none !importan
 .lb-du .r.w { background: var(--ours); } .lb-du .r.l { background: var(--theirs); } .lb-du .r.d { background: var(--muted); }
 .lb-rematch { min-height: 52px; }
 html.reduce-motion .lb-chase .bar i { transition: none; }
+/* #362 Écran de fin : 4 zones en bas (principal, Défier un ami, Classement + Rejouer, lien des notions) */
+.end-home { margin-left: .5rem; flex: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); color: var(--text); font: 700 1.3rem var(--sans); text-decoration: none; }
+.end-home:hover { border-color: var(--muted); }
+.end-actions { display: flex; flex-direction: column; gap: .6rem; margin-top: .8rem; }
+.end-actions .end-primary { display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; min-height: 54px; font-size: 1.05rem; text-decoration: none; }
+.end-challenge { position: relative; overflow: hidden; display: flex; align-items: center; gap: .75rem; width: 100%; box-sizing: border-box; min-height: 72px; padding: .6rem .9rem; border: 1px solid var(--info); border-radius: 12px; background: linear-gradient(135deg, #12306b, #3a2a82); color: var(--text); font: 700 1.05rem var(--sans); cursor: pointer; text-align: left; transition: transform .12s; }
+.end-challenge:hover { transform: translateY(-2px); }
+.end-challenge:active { transform: scale(.97); }
+.ec-ico { flex: none; display: inline-flex; }
+.ec-lab { flex: 1; min-width: 0; }
+.ec-score { flex: none; display: flex; flex-direction: column; align-items: center; padding: .25rem .7rem; border-radius: 999px; background: var(--gold-bg); border: 1px solid var(--gold); color: var(--gold); line-height: 1.1; }
+.ec-score small { font: 700 .62rem var(--mono); letter-spacing: .08em; }
+.ec-score b { font: 800 1.1rem var(--mono); }
+.ec-main, .ec-br { fill: none; stroke-width: 2; stroke-linecap: round; }
+.ec-main { stroke: #6e7bd8; }
+.ec-br { stroke: var(--info); stroke-dasharray: 4 4; }
+.ec-c0 { fill: var(--info); }
+.ec-node { fill: var(--info); transform-box: fill-box; transform-origin: center; }
+.ec-dot { fill: var(--gold); offset-distance: 0%; }
+.end-challenge.fx .ec-br { animation: ecflow .8s linear infinite; }
+.end-challenge.fx .ec-dot { animation: ecdot 2.4s ease-in-out infinite; }
+.end-challenge.fx .ec-node { animation: ecnode 2.4s ease-out infinite; }
+.end-challenge.fx::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%); transform: translateX(-120%); animation: ecshine 1s ease-out 3; pointer-events: none; }
+.end-challenge.fx::after { content: ""; position: absolute; inset: 0; border-radius: 12px; box-shadow: 0 0 0 0 rgba(88, 166, 255, .6); animation: ecring 1.2s ease-out 3; pointer-events: none; }
+@keyframes ecflow { to { stroke-dashoffset: -8; } }
+@keyframes ecdot { 0% { offset-distance: 0%; opacity: 1; } 75% { offset-distance: 100%; opacity: 1; } 76%, 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes ecnode { 0%, 70% { transform: scale(1); } 80% { transform: scale(1.7); } 100% { transform: scale(1); } }
+@keyframes ecshine { to { transform: translateX(120%); } }
+@keyframes ecring { to { box-shadow: 0 0 0 12px rgba(88, 166, 255, 0); } }
+.end-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.end-tiles > :only-child { grid-column: 1 / -1; }
+.end-tile { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; min-height: 68px; padding: .5rem; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; background: var(--bg2); color: var(--text); font: 700 1rem var(--sans); cursor: pointer; transition: transform .12s, border-color .15s; }
+.end-tile:hover { transform: translateY(-2px); border-color: var(--muted); }
+.end-tile:active { transform: scale(.97); }
+.end-rank.pop .et-lab { animation: etpop .5s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes etpop { 40% { transform: scale(1.25); } }
+.end-dots { display: flex; gap: .35rem; }
+.end-dot { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font: 800 .7rem var(--sans); color: #fff; transition: background .15s; }
+.end-dot.ok { background: #238636; }
+.end-dot.ko { background: #da3633; }
+.end-bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+.end-replay.restart { border-color: var(--gold); }
+.end-replay.restart .end-bar { animation: etbar 1.2s linear forwards; }
+.end-replay.restart .end-dot { animation: etdot .5s ease-out forwards; animation-delay: calc(var(--i, 0) * .18s); }
+.end-replay.restart .end-dot:nth-child(2) { --i: 1; }
+.end-replay.restart .end-dot:nth-child(3) { --i: 2; }
+@keyframes etbar { to { transform: scaleX(1); } }
+@keyframes etdot { 40% { background: var(--gold); color: transparent; } 100% { background: #484f58; color: transparent; } }
+.end-notions { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; color: var(--gold); font: 700 .95rem var(--mono); text-decoration: none; }
+.end-notions i { font-style: normal; min-width: 1.5rem; padding: 0 .4rem; box-sizing: border-box; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--gold); color: #1b1400; font: 800 .8rem var(--mono); animation: ennote 2.4s ease-in-out infinite; }
+@keyframes ennote { 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) {
+  .end-challenge::before, .end-challenge::after { display: none; }
+  .end-challenge .ec-br, .end-challenge .ec-node, .end-challenge .ec-dot, .end-notions i { animation: none; }
+  .end-challenge .ec-dot { display: none; }
+  .end-tile, .end-challenge { transition: none; }
+}
+.reduce-motion .end-challenge::before, .reduce-motion .end-challenge::after, .reduce-motion .end-notions i { display: none; animation: none; }

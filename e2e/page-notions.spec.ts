@@ -58,7 +58,7 @@ test("après une partie : notions débloquées et non lues, fiche ouverte depuis
   await guessMystery(page, g1.mystery.answer);
   const end = page.locator("dialog.end");
   await expect(end).toBeVisible();
-  await end.getByRole("link", { name: "Voir les notions débloquées" }).click();
+  await end.getByRole("link", { name: /nouvelles? notions?/ }).click();
   await expect(page).toHaveURL(/#\/notions$/);
   await expect(end).toHaveCount(0);
 
