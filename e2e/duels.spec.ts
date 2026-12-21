@@ -27,6 +27,7 @@ test("le lien ouvre la bonne grille avec la bande fantôme : deux rails, accroch
   await expect(band.locator(".rail.me .who")).toHaveText("toi");
   await expect(band.locator(".rail.me .dot")).toHaveCount(grid.words.length);
   await expect(band.locator(".rail.me .gem")).toHaveCount(1);
+  await expect(band.locator(".rail.ghost .dot").first()).toHaveCSS("color", "rgb(163, 113, 247)"); // violet, comme le pseudo
   await expect(page.locator(".ghost-msg")).toHaveText("Face au fantôme de @rebase_queen · son run rejoué à l'identique. Bats-le.");
   await page.clock.runFor(3_500);
   await expect(page.locator(".ghost-msg")).toHaveText("");

@@ -1846,7 +1846,7 @@ html.reduce-motion .rebase-toast { animation: lbfade 2.4s linear forwards !impor
 .rail .who { width: var(--who, 3ch); flex: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rail.me { color: var(--ours); }
 .rail.ghost { color: #a371f7; }
-.rail .pts { position: relative; flex: 1; display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.rail .pts { position: relative; margin-left: 0; color: inherit; flex: 1; display: flex; align-items: center; justify-content: space-between; height: 100%; }
 .rail .pts::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dotted currentColor; opacity: .4; }
 .rail .dot { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; box-sizing: border-box; background: var(--bg2); border: 1.5px solid currentColor; opacity: .5; }
 .rail .dot.on { background: currentColor; opacity: 1; }
