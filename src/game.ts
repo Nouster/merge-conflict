@@ -1,3 +1,4 @@
+import type { DuelHud } from "./duel";
 import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { trackFor } from "./musiccore";
@@ -105,6 +106,8 @@ export interface GameOptions {
   topExtra?: (HTMLElement | null)[];
   /** #273 Grille normale du joueur : elle est gardée quand on la quitte avant la fin, et reprise à la réouverture. */
   resume?: boolean;
+  /** #349 Duel par lien : les pistes « toi » et fantôme au-dessus de la grille. */
+  duel?: DuelHud;
 }
 
 /**
@@ -225,6 +228,7 @@ export class Game {
     sound.setLevel(0);
     if (!this.hotfix) sound.startMusic(trackFor(this.grid.theme)); // #221 la piste de la branche ; #204 le Hotfix a sa propre musique
     this.emit({ type: "start", level: this.grid.level });
+    this.opts.duel?.start(this.elapsedMs);
     if (this.bonusTokens) {
       const kept = this.bonusKept, extra = this.openingPoints;
       this.flashGauge(extra ? `◆ plein : ${kept ? `+${kept} jeton${kept > 1 ? "s" : ""} et ` : ""}+${extra} points` : `fiches testées : +${kept} jeton${kept > 1 ? "s" : ""} ◆`, "tok");
@@ -387,6 +391,7 @@ export class Game {
     window.removeEventListener("pagehide", this.persist);
     document.removeEventListener("keydown", this.onKey);
     this.hudTipCleanup?.();
+    this.opts.duel?.stop();
     closeFiche();
     this.typingObserver?.disconnect();
     this.conflictObserver?.disconnect();
@@ -731,6 +736,7 @@ export class Game {
 
     this.root.append(
       top,
+      ...(this.opts.duel ? [this.opts.duel.el] : []),
       h(
         "div",
         { class: "layout" },
@@ -1030,6 +1036,7 @@ export class Game {
   private solve(w: WordState, mode: "normal" | "revealed" = "normal") {
     w.solved = true;
     if (mode === "normal") this.wordTimesMs.push(this.elapsedMs());
+    this.opts.duel?.me(this.words.filter((x) => x.solved).length);
     const anyRevealed = w.cells.some((c) => this.cells.get(c)!.revealed);
     if (THEMES.some((t) => t.id === w.theme)) {
       unlockNotion(w.theme, w.answer); // la fiche de ce mot devient consultable
@@ -1476,6 +1483,7 @@ export class Game {
     document.documentElement.classList.add("typing-off"); // partie finie : plus de clavier
     this.finished = true;
     const durationMs = this.elapsedMs();
+    this.opts.duel?.stop();
     this.score += this.tokens * SCORE.tokenLeft;
     this.score = Math.max(0, this.score);
     this.refreshStats();

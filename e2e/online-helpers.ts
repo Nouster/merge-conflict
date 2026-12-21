@@ -15,7 +15,17 @@ export interface FakeRuns {
   scope?: { branch?: Partial<Record<"score" | "time" | "mystery", object[]>>; overall?: Partial<Record<"score" | "time" | "mystery", object[]>> };
   /** my_runs : essais du joueur. */
   history?: object[];
+  /** #349 Duels : get_duel (run figé ou refus), create_duel, close_duel. */
+  duel?: { get?: object; create?: object; close?: object };
 }
+
+/** #349 Le run figé d'un ami (rebase_queen) sur la grille poo-1 : 8 mots, merge final à 0:20. */
+export const DUEL_OPEN = {
+  status: "open", code: "K7Q2M", grid_id: "poo-1", version: 1, owner: "rebase_queen#2222",
+  score: 2310, duration_ms: 90_000, mystery_ms: 20_000,
+  word_times_ms: [3000, 6000, 10_000, 15_000, 25_000, 40_000, 55_000, 70_000], expires_at: "2027-01-01T00:00:00Z",
+};
+export const DUEL_DONE = { status: "ok", diff: -170, winner: "guest", owner: "rebase_queen#2222", owner_score: 2310, owner_duration_ms: 90_000, owner_mystery_ms: 20_000, guest_score: 2480, guest_duration_ms: 70_000, guest_mystery_ms: 15_000 };
 
 export const BOARD = [
   { rank: 1, hash: "a3f9c1e", pseudo: "segfault", tag: "1111", value: 2480, is_me: false, total: 128 },
@@ -50,6 +60,9 @@ export async function fakeSupabase(page: Page, opts: { down?: boolean; runs?: Fa
       const set = q.p_branch === null ? runs.scope?.overall : runs.scope?.branch;
       return json(set?.[q.p_metric] ?? set?.score ?? []);
     }
+    if (runs?.duel && path === "/rest/v1/rpc/get_duel") return json(runs.duel.get ?? { status: "unknown" });
+    if (runs?.duel && path === "/rest/v1/rpc/create_duel") return json(runs.duel.create ?? { code: "K7Q2M", grid_id: "poo-1", expires_at: "2027-01-01T00:00:00Z" });
+    if (runs?.duel && path === "/rest/v1/rpc/close_duel") return json(runs.duel.close ?? DUEL_DONE);
     if (runs && path === "/rest/v1/rpc/my_runs") return json(runs.history ?? []);
     return route.fulfill({ status: 404, body: "" });
   });

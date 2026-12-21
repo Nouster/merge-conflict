@@ -1875,3 +1875,35 @@ html.reduce-motion .rebase-toast { animation: lbfade 2.4s linear forwards !impor
 
 .pf-online-why { margin: 0 0 .6rem; font-size: .8rem; line-height: 1.5; color: #d29922; }
 .pf-online-why a { color: inherit; text-decoration: underline; display: inline-block; padding: .35rem 0; }
+
+/* #349 Duel par lien : carte d'en-tête, deux pistes (toi / fantôme), message d'un lien qui n'ouvre rien */
+.duel-hud { margin: .4rem 0 .6rem; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg2); display: flex; flex-direction: column; gap: .4rem; }
+.duel-card { margin: 0; font: .85rem var(--mono); }
+.duel-card b { color: var(--info); }
+.duel-sub { margin: 0; font-size: .78rem; color: var(--muted); }
+.race { display: flex; flex-direction: column; gap: .5rem; }
+.lane { display: grid; grid-template-columns: 4.2rem 1fr 3rem; align-items: center; gap: .5rem; font: .75rem var(--mono); min-height: 1.6rem; }
+.lane .who { display: flex; align-items: center; gap: .25rem; color: var(--muted); }
+.lane .gh { width: 1rem; height: 1rem; }
+.lane .cnt { text-align: right; color: var(--muted); }
+.lane .track { position: relative; height: 1.1rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--bg3); }
+.lane .fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px; transition: width .5s ease; }
+.lane.me .fill { background: var(--ours); }
+.lane.ghost .fill { background: repeating-linear-gradient(90deg, #8b949e55 0 6px, #8b949e22 6px 12px); border: 1px dashed var(--muted); }
+.lane .mark { position: absolute; top: -.4rem; width: 3px; height: 1.9rem; margin-left: -1px; background: var(--gold); border-radius: 2px; opacity: 0; }
+.lane .mark.on { opacity: 1; }
+.ghostpop { margin: 0; min-height: 1.1rem; font: 700 .75rem var(--mono); opacity: 0; }
+.ghostpop.show { animation: ghostpop 3s ease forwards; }
+@keyframes ghostpop { 0%, 100% { opacity: 0; } 10%, 85% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lane .fill { transition: none; } .ghostpop.show { animation: none; opacity: 1; } }
+html.reduce-motion .lane .fill { transition: none !important; }
+html.reduce-motion .ghostpop.show { animation: none !important; opacity: 1; }
+.duel-msg { max-width: 34rem; margin: 2rem auto; padding: 0 1rem; display: flex; flex-direction: column; gap: .8rem; }
+.duel-msg h2 { margin: 0; font: 800 1.1rem var(--mono); }
+.duel-msg p { margin: 0; }
+.duel-out { margin: .2rem 0; font: 700 .85rem var(--mono); color: var(--ours); overflow-wrap: anywhere; }
+.duel-out:empty { display: none; }
+.duel-link { color: var(--info); }
+.duel-link { overflow-wrap: anywhere; word-break: break-all; }
+.duel-msg .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.duel-msg .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }

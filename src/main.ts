@@ -1,6 +1,9 @@
 import "./style.css";
 import { ALL_GRIDS, LEVELS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
+import { duelHash, parseDuelHash, type DuelLookup, type Ghost } from "./duelcore";
+import { duelHud, duelLine, duelLoadingScreen, duelMessageScreen, shareDuel } from "./duel";
+import { GRID_VERSION } from "./scorecore";
 import { forkIcon } from "./forkicon";
 import { COMMIT, IS_DEVELOP } from "./env";
 import { playIntro, shouldPlayIntro } from "./intro";
@@ -71,7 +74,9 @@ function route() {
   // #262 #/<branche>/<niveau> (grille 1) ou #/<branche>/<niveau>/<grille>
   const m = location.hash.match(/^#\/([a-z]+)\/(\d)(?:\/(\d+))?$/);
   const grid = m ? gridAt(m[1], Number(m[2]), m[3] ? Number(m[3]) : 1) : undefined;
+  const duelCode = parseDuelHash(location.hash);
   if (hf) playHotfix(Number(hf[1]));
+  else if (duelCode) openDuel(duelCode);
   else if (location.hash === "#/init") init();
   else if (grid) play(grid);
   else if (location.hash === "#/notions") notions();
@@ -93,6 +98,23 @@ function route() {
 }
 
 let hotfixHash = "";
+let duelSeq = 0;
+
+/** #349 Un lien de duel `#/pr/<code>` : charge le run de l'ami·e, puis ouvre la grille avec son fantôme. */
+function openDuel(code: string) {
+  const mine = ++duelSeq;
+  document.title = `${IS_DEVELOP ? "[develop] " : ""}Duel · Merge Conflict`;
+  sound.leaveMusic();
+  app.replaceChildren(...duelLoadingScreen(muteButton()));
+  const show = (r: DuelLookup) => {
+    if (mine !== duelSeq || location.hash !== duelHash(code)) return; // le joueur est parti ailleurs entre-temps
+    if (r.status !== "open") return void app.replaceChildren(screenBar("Duel", muteButton()), duelMessageScreen(r.status, r.owner, () => openDuel(code)));
+    const grid = ALL_GRIDS.find((g) => g.id === r.ghost.gridId);
+    if (!grid || r.ghost.version !== GRID_VERSION) return show({ status: "outdated" });
+    play(grid, r.ghost);
+  };
+  void import("./online").then((m) => m.fetchDuel(code)).then(show, () => show({ status: "offline" }));
+}
 
 const SCREENS: Record<string, [string, () => HTMLElement]> = {
   "#/profil": ["Profil", profilePage],
@@ -329,11 +351,12 @@ function notions() {
   app.replaceChildren(screenBar("Notions", muteButton()), notionsPage());
 }
 
-function play(grid: Grid) {
+function play(grid: Grid, ghost?: Ghost) {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Merge Conflict`;
   setHead(grid.id, grid.theme);
   markGridStart(); // #272 version de départ, pour « release vA → vB » à la fin
-  game = new Game(grid, (r) => end(grid, r), undefined, { onEvent: gameTips(() => game), resume: true });
+  // #349 Duel : pas de reprise (le chrono repart de zéro, comme celui du fantôme) et les pistes au-dessus de la grille
+  game = new Game(grid, (r) => end(grid, r, ghost?.code), undefined, ghost ? { onEvent: gameTips(() => game), duel: duelHud(ghost, grid.words.length) } : { onEvent: gameTips(() => game), resume: true });
   game.mount(app);
   // #221 Première ouverture de la branche : sa piste est découverte
   const found = discoverTrack(grid.theme);
@@ -349,10 +372,10 @@ function trackToast(track: string) {
 }
 
 /** Écran de fin (#145) : un run de CI dont les 3 jobs sont les 3 checks, puis le récapitulatif et les boutons. */
-function end(grid: Grid, r: Result) {
-  clearGridSave(grid.id); // #273 grille finie : plus rien à reprendre
+function end(grid: Grid, r: Result, duelCode?: string) {
+  if (!duelCode) clearGridSave(grid.id); // #273 grille finie : plus rien à reprendre (un duel ne touche pas à la partie en cours)
   const { newBest } = saveResult(grid.id, r);
-  const sent = queueResult(grid.id, r); // #347 le run part au classement (gardé hors ligne s'il ne peut pas partir)
+  const sent = queueResult(grid.id, r, duelCode); // #347 le run part au classement (gardé hors ligne s'il ne peut pas partir)
   const lb = { rebase: 0 };
   sound.sfx("end", 0, r.stars);
   releaseDefis(); // #214 les fiches ratées reviennent à cette fin de grille
@@ -363,10 +386,12 @@ function end(grid: Grid, r: Result) {
   const lvInfo = levelInfo(gridsOf(grid.theme, grid.level).map((x) => x.id), (id) => Boolean(prog[id]));
   const nextLvlOpen = nextLvl ? levelUnlocked(lvInfo, levelInfo(gridsOf(grid.theme, grid.level + 1).map((x) => x.id), (id) => Boolean(prog[id]))) : false;
   const run = ciRun(grid, r, { build: loadProgress()[grid.id]?.plays ?? 1, newBest, release: takeVersionBump() });
+  const duelOut = h("p", { class: "duel-out", role: "status", "aria-live": "polite" });
   const after = h(
     "div",
     { class: "ci-after", hidden: true },
     run.summary,
+    duelOut,
     defisCta(grid),
     h(
       "details",
@@ -385,6 +410,7 @@ function end(grid: Grid, r: Result) {
       { class: "actions" },
       nextGrid ? h("a", { class: "btn primary", href: `#/${nextGrid.theme}/${nextGrid.level}/${nextGrid.grid ?? 2}` }, `Grille ${nextGrid.grid ?? 2} →`) : null,
       nextLvl && nextLvlOpen ? h("a", { class: nextGrid ? "btn" : "btn primary", href: `#/${nextLvl.theme}/${nextLvl.level}` }, `Niveau ${nextLvl.level} →`) : null,
+      sent && !duelCode ? h("button", { class: "btn", type: "button", onclick: () => void shareDuel(sent.clientId, duelOut) }, "Défier un ami") : null,
       sent ? h("button", { class: "btn", type: "button", onclick: () => void import("./leaderboard").then((m) => m.openLeaderboard(grid, { rebase: lb.rebase })) }, "Classement") : null,
       h("button", { class: "btn", onclick: () => { dialog.close(); route(); } }, "Rejouer"),
       h("a", { class: "btn", href: "#/notions", onclick: () => saveBranch(grid.theme) }, "Voir les notions débloquées"),
@@ -399,18 +425,19 @@ function end(grid: Grid, r: Result) {
   run.play(() => {
     after.hidden = false;
   });
-  if (sent) announceRun(dialog, sent.clientId, lb);
+  if (sent) announceRun(dialog, sent.clientId, lb, duelOut);
 }
 
 /**
  * #347 Envoie les runs en attente (le serveur n'est chargé qu'ici). Un premier essai qui double des joueurs affiche
  * « rebase +N ↑ tu doubles <pseudo> » quelques secondes ; le classement ouvert ensuite fait remonter la ligne.
  */
-function announceRun(dialog: HTMLDialogElement, clientId: string, lb: { rebase: number }) {
+function announceRun(dialog: HTMLDialogElement, clientId: string, lb: { rebase: number }, duelOut: HTMLElement) {
   void import("./online")
     .then((m) => m.flushRuns())
     .then((sent) => {
       const mine = sent.find((s) => s.run.clientId === clientId);
+      if (mine?.duel) duelOut.textContent = duelLine(mine.duel);
       const text = mine && rebaseMessage(mine.reply);
       if (!mine || !text || !dialog.isConnected) return;
       lb.rebase = mine.reply.beaten ?? 0;
