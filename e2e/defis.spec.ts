@@ -97,28 +97,14 @@ test("5e fiche testée : +1 ◆, ajouté aux jetons de la grille suivante", asyn
   expect((await stored(page)).bonus).toBe(0);
 });
 
-test("fin de grille : « ◆ N fiches à tester », fiche suivante de la grille, puis le résumé", async ({ page }) => {
+test("fin de grille : plus de bloc « fiches à tester » (#362), les fiches se testent depuis les notions", async ({ page }) => {
   const g = loadGrid("poo", 1);
-  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await open(page, g);
-  for (const w of ordered(g)) await solveWord(page, g, w);
   await guessMystery(page, g.mystery.answer);
+  for (const w of ordered(g)) await solveWord(page, g, w);
   const end = page.locator("dialog.end");
-  const cta = end.locator(".defi-cta");
-  const n = g.words.length + 1;
-  await expect(cta).toHaveText(`◆ ${n} fiches à tester ›`, { timeout: 15000 });
-  await cta.click();
-  await expect(end.locator(".fiche-panel")).toBeVisible();
-  // une bonne réponse, puis « Fiche suivante › »
-  const mot1 = await end.locator(".fiche-kicker code").innerText();
-  const c1 = await choiceFor(page, "poo", mot1);
-  await page.getByRole("button", { name: c1.label, exact: true }).click();
-  await page.getByRole("button", { name: "Fiche suivante ›" }).click();
-  const mot2 = await end.locator(".fiche-kicker code").innerText();
-  expect(mot2).not.toBe(mot1);
-  expect([...g.words.map((w) => w.answer), g.mystery.answer]).toContain(mot2);
-  await page.getByRole("button", { name: "Fermer la fiche" }).click();
-  await expect(cta).toHaveText(`◆ ${n - 1} fiches à tester ›`);
+  await expect(end.locator(".end-notions")).toBeVisible({ timeout: 15000 });
+  await expect(end.locator(".defi-cta")).toHaveCount(0);
 });
 
 test("fiche ouverte en pleine grille : la question, et « Retour à la grille »", async ({ page }) => {
