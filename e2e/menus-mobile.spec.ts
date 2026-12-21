@@ -4,13 +4,13 @@ import { expect, test } from "@playwright/test";
 const noOverflow = async (page: import("@playwright/test").Page) =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 
-test("menu de l'avatar : 7 entrées de 48 px dans l'écran, chaque écran sans débordement", async ({ page }) => {
+test("menu de l'avatar : 8 entrées de 48 px dans l'écran, chaque écran sans débordement", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
   await expect(page.locator(".helpbtn")).toHaveCount(0);
   await page.locator(".appnav .ab-me").tap();
   const menu = page.getByRole("menu");
-  await expect(menu.getByRole("menuitem")).toHaveCount(7);
+  await expect(menu.getByRole("menuitem")).toHaveCount(8);
   await page.waitForTimeout(300);
   const m = (await menu.boundingBox())!;
   expect(m.y + m.height).toBeLessThanOrEqual(page.viewportSize()!.height);
