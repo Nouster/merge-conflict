@@ -177,7 +177,7 @@ begin
   -- Merge final : seuls les runs avec un temps de merge comptent
   assert (select count(*) from public.scope_leaderboard('lbx', 'mystery')) = 3, 'mystery lists players with a merge time';
   assert (select value from public.scope_leaderboard('lbx', 'mystery') where pseudo = 'segfault') = 20000, 'mystery ignores runs without a merge time';
-  assert (select count(*) from public.scope_leaderboard('lbx', 'score', 1)) = 2, 'limit 1 + own row below';
+  assert (select count(*) from public.scope_leaderboard('lbx', 'score', 1)) = 3, 'limit 1 + own row and its neighbours (#364)';
   assert (select count(*) from public.scope_leaderboard('nope', 'score')) = 0, 'unknown branch is empty';
   reset role;
   -- masqué par la modération : sort des sommes
