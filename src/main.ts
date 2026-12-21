@@ -1,8 +1,8 @@
 import "./style.css";
 import { ALL_GRIDS, LEVELS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
-import { duelHash, parseDuelHash, type DuelLookup, type Ghost } from "./duelcore";
-import { duelHud, duelLine, duelLoadingScreen, duelMessageScreen, shareDuel } from "./duel";
+import { duelHash, parseDuelHash, type DuelLookup, type DuelResult, type Ghost } from "./duelcore";
+import { duelEnd, duelHud, duelLoadingScreen, duelMessageScreen, shareDuel, shareResult } from "./duel";
 import { GRID_VERSION } from "./scorecore";
 import { forkIcon } from "./forkicon";
 import { COMMIT, IS_DEVELOP } from "./env";
@@ -386,7 +386,7 @@ function end(grid: Grid, r: Result, duelCode?: string) {
   const lvInfo = levelInfo(gridsOf(grid.theme, grid.level).map((x) => x.id), (id) => Boolean(prog[id]));
   const nextLvlOpen = nextLvl ? levelUnlocked(lvInfo, levelInfo(gridsOf(grid.theme, grid.level + 1).map((x) => x.id), (id) => Boolean(prog[id]))) : false;
   const run = ciRun(grid, r, { build: loadProgress()[grid.id]?.plays ?? 1, newBest, release: takeVersionBump() });
-  const duelOut = h("p", { class: "duel-out", role: "status", "aria-live": "polite" });
+  const duelOut = h("div", { class: "duel-out", role: "status", "aria-live": "polite" }, duelCode ? "Résultat du duel…" : "");
   const after = h(
     "div",
     { class: "ci-after", hidden: true },
@@ -425,19 +425,19 @@ function end(grid: Grid, r: Result, duelCode?: string) {
   run.play(() => {
     after.hidden = false;
   });
-  if (sent) announceRun(dialog, sent.clientId, lb, duelOut);
+  if (sent) announceRun(dialog, sent.clientId, lb, duelOut, duelCode);
 }
 
 /**
  * #347 Envoie les runs en attente (le serveur n'est chargé qu'ici). Un premier essai qui double des joueurs affiche
  * « rebase +N ↑ tu doubles <pseudo> » quelques secondes ; le classement ouvert ensuite fait remonter la ligne.
  */
-function announceRun(dialog: HTMLDialogElement, clientId: string, lb: { rebase: number }, duelOut: HTMLElement) {
+function announceRun(dialog: HTMLDialogElement, clientId: string, lb: { rebase: number }, duelOut: HTMLElement, duelCode?: string) {
   void import("./online")
     .then((m) => m.flushRuns())
     .then((sent) => {
       const mine = sent.find((s) => s.run.clientId === clientId);
-      if (mine?.duel) duelOut.textContent = duelLine(mine.duel);
+      if (duelCode) void showDuelEnd(duelOut, clientId, duelCode, mine?.duel, Boolean(mine));
       const text = mine && rebaseMessage(mine.reply);
       if (!mine || !text || !dialog.isConnected) return;
       lb.rebase = mine.reply.beaten ?? 0;
@@ -446,6 +446,18 @@ function announceRun(dialog: HTMLDialogElement, clientId: string, lb: { rebase: 
       window.setTimeout(() => toast.remove(), 2400);
     })
     .catch(() => undefined);
+}
+
+/** #350 Le diff de fin de duel (ou pourquoi il n'est pas là : refusé par le serveur, ou en attente de réseau). */
+async function showDuelEnd(out: HTMLElement, clientId: string, code: string, result: DuelResult | null | undefined, reached: boolean) {
+  if (!result) {
+    out.textContent = reached ? "Ce duel n'a pas pu être enregistré : le lien a expiré ou a déjà été joué." : "Duel gardé : le résultat s'affichera dès que le réseau revient.";
+    return;
+  }
+  const online = await import("./online");
+  const summary = await online.fetchDuelSummary(code);
+  const note = h("p", { class: "duel-rematch", role: "status", "aria-live": "polite" });
+  out.replaceChildren(duelEnd(result, summary, { rematch: () => void shareDuel(clientId, note), share: () => void shareResult(result, note) }), note);
 }
 
 /** #347 Runs restés en file (hors ligne) : envoyés au retour du réseau et à l'ouverture du jeu. */

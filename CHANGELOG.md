@@ -12,6 +12,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: « Voir mon historique » lists every attempt you made on a grid like a git reflog, with your time, final merge time and score, and tags your ranked first try and your personal record. Only the first attempt counts in the ranking, all your tries are kept
 - feat: The leaderboard now has « Branche » and « Général » tabs next to « Grille »: see how you rank on a whole branch (the sum of your first tries on each of its grids) and across all branches, sortable by score, time or final merge
 - feat: Challenge a friend on the same grid: « Défier un ami » on the end screen creates a link (valid 7 days, one play) and shares or copies it. Whoever opens it plays the grid against your frozen run as a ghost: two lanes above the grid show your words and theirs, and a gold mark with a short line tells you when the ghost finds the final merge. An expired, already played or unknown link says so clearly
+- feat: A duel now ends with a diff screen: Score, Time and Final merge side by side with your friend, a + or − on each line, the total gap, and the verdict « Approved · victoire au score » or « Changes requested · défaite ». It also shows your head-to-head with that friend and your overall duel record, with « Revanche » to challenge them back and « Partager » to share the result
+- feat: The leaderboard has a new « Duels » tab ranking players by wins, then by total score gap, with your wins, losses and cumulative gap at the bottom
 
 ## v1.9.0 · New Spring Boot Branch
 

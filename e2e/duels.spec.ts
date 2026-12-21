@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { DUEL_OPEN, calls, createLink, finishGrid, playDuel } from "./duels-helpers";
+import { fakeSupabase } from "./online-helpers";
 import { grid } from "./classement-helpers";
 
 // #349 Duels par lien : créer le lien, l'ouvrir, jouer contre le fantôme, liens qui n'ouvrent rien
@@ -44,7 +45,9 @@ test("jouer contre le fantôme : ta piste avance, le fantôme annonce le merge f
   await expect(page.locator(".lane.me .cnt")).toHaveText(`${grid.words.length}/${grid.words.length}`);
   expect(calls(server, "submit_run")).toHaveLength(1);
   expect(calls(server, "close_duel")[0].body).toMatchObject({ p_code: "K7Q2M" });
-  await expect(end.locator(".duel-out")).toContainText("Approved · victoire contre rebase_queen · écart +170");
+  const duel = end.locator(".duel-end");
+  await expect(duel.locator(".dh")).toHaveText("diff --duel rebase_queen..toi");
+  await expect(duel.locator(".verdict")).toContainText("Approved · victoire au score");
   await expect(end.getByRole("button", { name: "Défier un ami" })).toHaveCount(0); // un run de duel ne relance pas de lien
 });
 
@@ -80,4 +83,98 @@ test("serveur injoignable : message et « Réessayer »", async ({ page }) => {
   await page.goto("./#/pr/K7Q2M");
   await expect(page.locator(".duel-msg p[role=status]")).toContainText("serveur");
   await expect(page.getByRole("button", { name: "Réessayer" })).toBeVisible();
+});
+
+// #350 Écran de fin : diff, verdict, bilans, Revanche, Partager, onglet Duels
+test("fin de duel : diff Score / Temps / Merge final avec + et −, écart, verdict, bilans", async ({ page }) => {
+  const server = await playDuel(page);
+  const end = await finishGrid(page);
+  const duel = end.locator(".duel-end");
+  const lines = duel.locator(".dl:not(.tot)");
+  await expect(lines).toHaveCount(3);
+  // fixtures : toi 2 480 / 1:10 / 0:15 contre rebase_queen 2 310 / 1:30 / 0:20 → tout en mieux
+  await expect(lines.nth(0)).toContainText("Score");
+  await expect(lines.nth(0)).toContainText("2\u202f310");
+  await expect(lines.nth(0)).toContainText("2\u202f480");
+  await expect(lines.nth(0).locator(".s")).toHaveText("+");
+  await expect(lines.nth(1)).toContainText("1:30");
+  await expect(lines.nth(1)).toContainText("1:10");
+  await expect(lines.nth(1).locator(".s")).toHaveText("+");
+  await expect(lines.nth(2)).toContainText("Merge final");
+  await expect(lines.nth(2).locator(".s")).toHaveText("+");
+  await expect(duel.locator(".dl.tot")).toContainText("Écart A − B");
+  await expect(duel.locator(".dl.tot")).toContainText("+170");
+  await expect(duel.locator(".verdict")).toHaveClass(/win/);
+  await expect(duel.locator(".verdict")).toContainText("Approved · victoire au score");
+  await expect(duel.locator(".duel-rec")).toContainText("Contre rebase_queen : 3 V – 1 D · écart +420");
+  await expect(duel.locator(".duel-rec")).toContainText("Bilan des duels : 9 V · 4 D · écart +1\u202f840");
+  expect(calls(server, "duel_summary")[0].body).toEqual({ p_code: "K7Q2M" });
+  await expect(duel.getByRole("button", { name: "Revanche" })).toHaveClass(/primary/);
+  await expect(duel.getByRole("button", { name: "Partager" })).toBeVisible();
+});
+
+test("défaite : − rouge, « Changes requested · défaite », écart négatif", async ({ page }) => {
+  const lost = { status: "ok", diff: 400, winner: "owner", owner: "rebase_queen#2222", owner_score: 2310, owner_duration_ms: 90_000, owner_mystery_ms: 20_000, guest_score: 1910, guest_duration_ms: 120_000, guest_mystery_ms: null };
+  await fakeSupabase(page, { runs: { duel: { get: DUEL_OPEN, close: lost } } });
+  await page.goto("./#/pr/K7Q2M");
+  const end = await finishGrid(page);
+  const lines = end.locator(".duel-end .dl:not(.tot)");
+  await expect(lines.nth(0).locator(".s")).toHaveText("\u2212");
+  await expect(lines.nth(0)).toHaveClass(/del/);
+  await expect(lines.nth(1).locator(".s")).toHaveText("\u2212");
+  await expect(lines.nth(2)).toContainText("\u2014"); // merge final inconnu : pas de signe
+  await expect(end.locator(".dl.tot")).toContainText("\u2212400");
+  await expect(end.locator(".verdict")).toHaveClass(/lose/);
+  await expect(end.locator(".verdict")).toContainText("Changes requested · défaite");
+});
+
+test("Revanche crée un nouveau lien depuis ton run du duel", async ({ page }) => {
+  const server = await playDuel(page);
+  const end = await finishGrid(page);
+  await end.getByRole("button", { name: "Revanche" }).click();
+  await expect(end.locator(".duel-rematch .duel-link")).toHaveAttribute("href", /#\/pr\/K7Q2M$/);
+  const run = (calls(server, "submit_run")[0].body as { p_client_id: string }).p_client_id;
+  expect(calls(server, "create_duel")[0].body).toEqual({ p_client_id: run });
+});
+
+test("mouvement réduit : diff et verdict apparaissent d'un coup", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await playDuel(page);
+  const end = await finishGrid(page);
+  await expect(end.locator(".verdict")).toHaveClass(/sh/);
+  await expect(end.locator(".dl.tot")).toHaveClass(/sh/);
+  await expect(end.locator(".dl:not(.tot)").first()).toHaveClass(/sh/);
+});
+
+test("onglet Duels : victoires puis écart, bilan, ligne du joueur, sans pastilles de métrique", async ({ page }) => {
+  const server = await fakeSupabase(page, { runs: { duel: {} } });
+  await page.goto(`./#/${grid.theme}/${grid.level}`);
+  const end = await finishGrid(page);
+  await end.getByRole("button", { name: "Classement" }).click();
+  const lb = page.locator("dialog.lb");
+  await expect(lb.locator(".lb-tab")).toHaveText(["Grille", "Branche", "Général", "Duels"]);
+  await lb.getByRole("tab", { name: "Duels" }).click();
+  await expect(lb.getByRole("tab", { name: "Duels" })).toHaveAttribute("aria-selected", "true");
+  await expect(lb.locator(".lb-chips")).toHaveCount(0);
+  await expect(lb.locator(".lb-sub").first()).toContainText("victoires, puis écart cumulé");
+  const rows = lb.locator(".lb-log .lb-row");
+  await expect(rows).toHaveCount(4);
+  await expect(rows.nth(0)).toContainText("rebase_queen#2222");
+  await expect(rows.nth(0)).toContainText("14 V · +3\u202f120");
+  await expect(rows.nth(3)).toContainText("6 V · \u2212210");
+  await expect(lb.locator(".lb-row.me")).toContainText("ghost#4821 (toi)");
+  await expect(lb.locator(".lb-bil")).toContainText("9");
+  await expect(lb.locator(".lb-bil")).toContainText("victoires");
+  await expect(lb.locator(".lb-bil")).toContainText("défaites");
+  await expect(lb.locator(".lb-bil")).toContainText("+1\u202f840");
+  expect(calls(server, "duel_leaderboard")[0].body).toEqual({ p_limit: 50 });
+});
+
+test("onglet Duels vide : invitation à défier un ami", async ({ page }) => {
+  await fakeSupabase(page, { runs: { duel: { board: [], summary: { wins: 0, losses: 0, gap: 0, vs: null } } } });
+  await page.goto(`./#/${grid.theme}/${grid.level}`);
+  const end = await finishGrid(page);
+  await end.getByRole("button", { name: "Classement" }).click();
+  await page.locator("dialog.lb").getByRole("tab", { name: "Duels" }).click();
+  await expect(page.locator("dialog.lb .lb-sub")).toContainText("Aucun duel joué");
 });
