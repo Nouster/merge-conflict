@@ -14,6 +14,8 @@ export interface LeaderboardOptions {
   /** Joueurs doublés par ce premier essai : la ligne du joueur remonte (rebase) à l'ouverture. */
   rebase?: number;
   view?: "rank" | "reflog";
+  /** #366 Onglet de départ (le menu ouvre « Général »). */
+  scope?: Scope;
   /** Identifiant d'envoi du run qui vient d'être joué : sert à « Revanche · Défier … » (lien de duel). */
   clientId?: string;
 }
@@ -28,7 +30,7 @@ export function openLeaderboard(grid: Grid, opts: LeaderboardOptions = {}) {
   const where = `${theme?.short ?? grid.theme} · grille ${grid.grid ?? 1}`;
   let view = opts.view ?? "rank";
   let metric: Metric = "score";
-  let scope: Scope = "grid";
+  let scope: Scope = opts.scope ?? "grid";
   let sub: "friend" | "all" | null = null; // onglet Duels : détail d'un adversaire, ou classement de tous les duels
   let friend = ""; // pseudo#tag de l'adversaire ouvert
   let intro = true; // décompte et barre à l'ouverture et au changement d'onglet

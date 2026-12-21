@@ -471,7 +471,7 @@ function endActions(
       : null;
 
   const rank = o.sent
-    ? h("button", { class: "end-tile end-rank", type: "button" }, h("span", { class: "et-lab" }, "🏆 Classement"))
+    ? h("button", { class: "end-tile end-rank", type: "button" }, h("span", { class: "et-lab" }, h("span", { class: "et-ic", "aria-hidden": "true", html: octicon("bar-chart") }), " Classement"))
     : null;
   rank?.addEventListener("click", () => {
     if (rank.classList.contains("pop")) return;

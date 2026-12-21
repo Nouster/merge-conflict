@@ -2012,6 +2012,7 @@ html.reduce-motion .lb-chase .bar i { transition: none; }
 .end-tile:hover { transform: translateY(-2px); border-color: var(--muted); }
 .end-tile:active { transform: scale(.97); }
 .end-rank.pop .et-lab { animation: etpop .5s cubic-bezier(.3, 1.8, .5, 1); }
+.et-ic { display: inline-flex; vertical-align: -.15em; } .et-ic svg { width: 1em; height: 1em; }
 @keyframes etpop { 40% { transform: scale(1.25); } }
 .end-dots { display: flex; gap: .35rem; }
 .end-dot { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font: 800 .7rem var(--sans); color: #fff; transition: background .15s; }
