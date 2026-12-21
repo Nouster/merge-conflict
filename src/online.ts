@@ -8,7 +8,7 @@ import { handle, pseudoFor } from "./pseudocore";
 import BLOCKLIST from "./pseudo-blocklist.json";
 import { parseOpponents, type Opponent } from "./rankcore";
 import { duelLink, parseDuel, parseDuelResult, parseSummary, type DuelLookup, type DuelResult, type DuelSummary } from "./duelcore";
-import { dequeue, withPending, type Attempt, type Metric, type Run, type SubmitReply } from "./runcore";
+import { dequeue, type Run, type SubmitReply } from "./runcore";
 import { loadRunQueue, saveRunQueue } from "./storage";
 
 /** Projets Supabase (clé publishable : publique par nature, la sécurité est dans les règles SQL). */
@@ -195,41 +195,6 @@ export function flushRuns(): Promise<Sent[]> {
   return flushing;
 }
 
-export interface Row {
-  /** #348 Classements Branche et Général : grilles jouées dans le périmètre et grilles du périmètre. */
-  played?: number;
-  gridsTotal?: number;
-  rank: number;
-  hash: string;
-  pseudo: string;
-  tag: string;
-  value: number;
-  isMe: boolean;
-  total: number;
-}
-
-/** #364 Classement d'une grille, en liste courte : le premier, le joueur et ses deux voisins de chaque côté. */
-export async function fetchLeaderboard(gridId: string, metric: Metric): Promise<Row[]> {
-  await ensureAccount(true);
-  const rows = await rpc<{ rank: number; hash: string; pseudo: string; tag: string; value: number; is_me: boolean; total: number }[]>("grid_leaderboard", { p_grid_id: gridId, p_metric: metric, p_limit: 1 });
-  return rows.map((r) => ({ rank: r.rank, hash: r.hash, pseudo: r.pseudo, tag: r.tag, value: r.value, isMe: r.is_me, total: r.total }));
-}
-
-/** #348 Classement d'une branche (somme des meilleurs premiers essais) ou général (`branch` null : somme des branches). */
-export async function fetchScope(branch: string | null, metric: Metric): Promise<Row[]> {
-  await ensureAccount(true);
-  const rows = await rpc<{ rank: number; hash: string; pseudo: string; tag: string; value: number; is_me: boolean; total: number; played: number; grids_total: number }[]>("scope_leaderboard", { p_branch: branch, p_metric: metric, p_limit: 1 });
-  return rows.map((r) => ({ rank: r.rank, hash: r.hash, pseudo: r.pseudo, tag: r.tag, value: r.value, isMe: r.is_me, total: r.total, played: r.played, gridsTotal: r.grids_total }));
-}
-
-/** Tous les essais du joueur sur la grille, suivis de ceux encore en attente d'envoi. */
-export async function fetchHistory(gridId: string): Promise<Attempt[]> {
-  await ensureAccount(true);
-  const rows = await rpc<{ attempt: number; score: number; duration_ms: number; mystery_ms: number | null; is_duel: boolean }[]>("my_runs", { p_grid_id: gridId });
-  const server: Attempt[] = rows.map((r) => ({ attempt: r.attempt, score: r.score, durationMs: r.duration_ms, mysteryMs: r.mystery_ms, isDuel: r.is_duel }));
-  return withPending(server.sort((a, b) => a.attempt - b.attempt), loadRunQueue(), gridId);
-}
-
 // ── #349 Duels par lien ────────────────────────────────────────────────────────────────
 
 /** Clôt le duel avec le run joué (null : le serveur le refuse, lien expiré ou déjà joué : rien à renvoyer). */
@@ -275,25 +240,6 @@ export async function fetchDuelSummary(code?: string): Promise<DuelSummary | nul
   } catch {
     return null;
   }
-}
-
-export interface DuelRow {
-  rank: number;
-  hash: string;
-  pseudo: string;
-  tag: string;
-  wins: number;
-  losses: number;
-  gap: number;
-  isMe: boolean;
-  total: number;
-}
-
-/** Classement des duels : victoires, puis écart cumulé. */
-export async function fetchDuelBoard(): Promise<DuelRow[]> {
-  await ensureAccount(true);
-  const rows = await rpc<{ rank: number; hash: string; pseudo: string; tag: string; wins: number; losses: number; gap: number; is_me: boolean; total: number }[]>("duel_leaderboard", { p_limit: 50 });
-  return rows.map((r) => ({ rank: r.rank, hash: r.hash, pseudo: r.pseudo, tag: r.tag, wins: r.wins, losses: r.losses, gap: r.gap, isMe: r.is_me, total: r.total }));
 }
 
 /** #364 Mes adversaires de duel, avec leurs 5 derniers résultats et le détail de chaque duel. */

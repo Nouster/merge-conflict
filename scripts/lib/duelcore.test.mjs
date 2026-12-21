@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { diffLines, duelValue, fmtSigned, headToHead, myGap, parseSummary, shareText, verdict, duelHash, duelLink, duelMessage, ghostFound, ghostMark, ghostMysteryReached, laneFill, mysteryLine, parseDuel, parseDuelHash, parseDuelResult, shortName } from "../../src/duelcore.ts";
+import { diffLines, fmtSigned, headToHead, myGap, parseSummary, shareText, verdict, duelHash, duelLink, duelMessage, ghostFound, ghostMark, ghostMysteryReached, laneFill, mysteryLine, parseDuel, parseDuelHash, parseDuelResult, shortName } from "../../src/duelcore.ts";
 import { buildRun, parseQueue } from "../../src/runcore.ts";
 
 // #349 Duels par lien : lien, run figé (fantôme), messages, course
@@ -110,11 +110,9 @@ test("verdict : victoire au score, défaite, victoire au temps à égalité, ég
   assert.equal(verdict(done({ winner: null })).win, null);
 });
 
-test("bilans : face-à-face, classement, partage", () => {
+test("bilans : face-à-face, partage", () => {
   const s = parseSummary({ wins: 9, losses: 4, gap: 1840, vs: { pseudo: "rebase_queen#2222", wins: 3, losses: 1, gap: 420 } });
   assert.equal(headToHead(s.vs), "3 V \u2013 1 D \u00b7 \u00e9cart +420");
-  assert.equal(duelValue(s.wins, s.gap), "9 V \u00b7 +1\u202f840");
-  assert.equal(duelValue(6, -210), "6 V \u00b7 \u2212210");
   assert.equal(parseSummary({ wins: 1, losses: 0, gap: 5, vs: null }).vs, null);
   assert.equal(parseSummary({ wins: "x" }), null);
   assert.match(shareText(done()), /J'ai battu rebase_queen en duel.*écart \+170/);
