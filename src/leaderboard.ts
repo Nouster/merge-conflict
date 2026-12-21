@@ -3,6 +3,7 @@
 import { THEMES } from "./config";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
+import { duelValue, fmtSigned } from "./duelcore";
 import { fmtMetric, fmtTime, fmtNumber, METRICS, SCOPES, reflog, scopeSub, type Metric, type Scope } from "./runcore";
 import { loadRunQueue } from "./storage";
 import type { Grid } from "./types";
@@ -65,14 +66,9 @@ export function openLeaderboard(grid: Grid, opts: LeaderboardOptions = {}) {
   }
 
   async function rankView(online: typeof import("./online")): Promise<HTMLElement[]> {
+    if (scope === "duels") return duelsView(online);
     const rows = scope === "grid" ? await online.fetchLeaderboard(grid.id, metric) : await online.fetchScope(scope === "branch" ? grid.theme : null, metric);
-    const tabs = h(
-      "div",
-      { class: "lb-tabs", role: "tablist", "aria-label": "Périmètre du classement" },
-      ...SCOPES.map((t) =>
-        h("button", { type: "button", role: "tab", class: "lb-tab", "aria-selected": String(t.id === scope), tabindex: t.id === scope ? "0" : "-1", onclick: () => ((scope = t.id), paint()), onkeydown: tabKeys as EventListener }, t.label),
-      ),
-    );
+    const tabs = scopeTabs();
     const chips = h(
       "div",
       { class: "lb-chips", role: "group", "aria-label": "Classer par" },
@@ -101,6 +97,48 @@ export function openLeaderboard(grid: Grid, opts: LeaderboardOptions = {}) {
       );
     });
     return [tabs, chips, sub, h("ol", { class: "lb-log", "aria-label": scope === "grid" ? "Classement" : `Classement ${scope === "branch" ? "de la branche" : "général"}` }, ...items), note ?? ""].filter(Boolean) as HTMLElement[];
+  }
+
+  const scopeTabs = () =>
+    h(
+      "div",
+      { class: "lb-tabs", role: "tablist", "aria-label": "Périmètre du classement" },
+      ...SCOPES.map((t) =>
+        h("button", { type: "button", role: "tab", class: "lb-tab", "aria-selected": String(t.id === scope), tabindex: t.id === scope ? "0" : "-1", onclick: () => ((scope = t.id), paint()), onkeydown: tabKeys as EventListener }, t.label),
+      ),
+    );
+
+  /** #350 Onglet Duels : victoires, puis écart cumulé ; les pastilles de métrique n'ont pas de sens ici (masquées). */
+  async function duelsView(online: typeof import("./online")): Promise<HTMLElement[]> {
+    const [rows, mine] = await Promise.all([online.fetchDuelBoard(), online.fetchDuelSummary()]);
+    const tabs = scopeTabs();
+    if (!rows.length)
+      return [tabs, h("p", { class: "lb-sub" }, "Aucun duel joué pour l'instant. Défie un·e ami·e avec « Défier un ami » à la fin d'une grille.")];
+    const tiles = mine
+      ? h(
+          "div",
+          { class: "lb-bil", role: "group", "aria-label": "Ton bilan de duels" },
+          h("div", { class: "g" }, h("b", {}, String(mine.wins)), "victoires"),
+          h("div", {}, h("b", {}, String(mine.losses)), "défaites"),
+          h("div", { class: mine.gap > 0 ? "g" : mine.gap < 0 ? "r" : "" }, h("b", {}, fmtSigned(mine.gap)), "écart cumulé"),
+        )
+      : null;
+    const sub = h("p", { class: "lb-sub" }, scopeSub("duels", { where, branch: "", grids: 0, players: rows[0].total, metric }));
+    const items: HTMLElement[] = [];
+    rows.forEach((r, i) => {
+      if (r.isMe && i > 0 && r.rank > rows[i - 1].rank + 1) items.push(h("li", { class: "lb-row gap", "aria-hidden": "true" }, h("span", {}), h("span", {}, "⋮ plus bas")));
+      items.push(
+        h(
+          "li",
+          { class: `lb-row${r.isMe ? " me" : ""}${r.rank === 1 ? " p1" : ""}` },
+          h("span", { class: "lb-dot", "aria-hidden": "true" }),
+          h("span", { class: "lb-rk" }, `#${r.rank}`),
+          h("span", { class: "lb-name" }, h("span", { class: "lb-hash" }, r.hash), `${r.pseudo}#${r.tag}`, r.isMe ? h("span", { class: "lb-you" }, " (toi)") : null),
+          h("span", { class: "lb-v" }, duelValue(r.wins, r.gap)),
+        ),
+      );
+    });
+    return [tabs, sub, h("ol", { class: "lb-log", "aria-label": "Classement des duels" }, ...items), ...(tiles ? [tiles] : [])];
   }
 
   /** Flèches gauche/droite entre les onglets (rôle tablist). */

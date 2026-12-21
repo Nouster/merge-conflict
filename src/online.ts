@@ -6,7 +6,7 @@ import { IS_DEVELOP } from "./env";
 import { ONLINE_KEY, playerName } from "./profile";
 import { handle, pseudoFor } from "./pseudocore";
 import BLOCKLIST from "./pseudo-blocklist.json";
-import { duelLink, parseDuel, parseDuelResult, type DuelLookup, type DuelResult } from "./duelcore";
+import { duelLink, parseDuel, parseDuelResult, parseSummary, type DuelLookup, type DuelResult, type DuelSummary } from "./duelcore";
 import { dequeue, withPending, type Attempt, type Metric, type Run, type SubmitReply } from "./runcore";
 import { loadRunQueue, saveRunQueue } from "./storage";
 
@@ -262,4 +262,35 @@ export async function fetchDuel(code: string): Promise<DuelLookup> {
   } catch {
     return { status: "offline" };
   }
+}
+
+// ── #350 Bilan et classement des duels ─────────────────────────────────────────────────
+
+/** Mon bilan de duels ; avec le code d'un duel que j'ai joué : le face-à-face avec cet adversaire. null si indisponible. */
+export async function fetchDuelSummary(code?: string): Promise<DuelSummary | null> {
+  try {
+    await ensureAccount(true);
+    return parseSummary(await rpc<unknown>("duel_summary", { p_code: code ?? null }));
+  } catch {
+    return null;
+  }
+}
+
+export interface DuelRow {
+  rank: number;
+  hash: string;
+  pseudo: string;
+  tag: string;
+  wins: number;
+  losses: number;
+  gap: number;
+  isMe: boolean;
+  total: number;
+}
+
+/** Classement des duels : victoires, puis écart cumulé. */
+export async function fetchDuelBoard(): Promise<DuelRow[]> {
+  await ensureAccount(true);
+  const rows = await rpc<{ rank: number; hash: string; pseudo: string; tag: string; wins: number; losses: number; gap: number; is_me: boolean; total: number }[]>("duel_leaderboard", { p_limit: 50 });
+  return rows.map((r) => ({ rank: r.rank, hash: r.hash, pseudo: r.pseudo, tag: r.tag, wins: r.wins, losses: r.losses, gap: r.gap, isMe: r.is_me, total: r.total }));
 }

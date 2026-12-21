@@ -193,7 +193,7 @@ test("onglets Grille, Branche, Général : roles, sommes, ligne du joueur, métr
   await end.getByRole("button", { name: "Classement" }).click();
   const lb = page.locator("dialog.lb");
   const tabs = lb.getByRole("tab");
-  await expect(tabs).toHaveText(["Grille", "Branche", "Général"]);
+  await expect(tabs).toHaveText(["Grille", "Branche", "Général", "Duels"]);
   await expect(lb.getByRole("tab", { name: "Grille" })).toHaveAttribute("aria-selected", "true");
 
   await lb.getByRole("tab", { name: "Branche" }).click();

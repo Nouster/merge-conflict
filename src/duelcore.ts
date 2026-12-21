@@ -105,11 +105,104 @@ export interface DuelResult {
   owner: string;
   ownerScore: number;
   guestScore: number;
+  ownerDurationMs: number;
+  guestDurationMs: number;
+  ownerMysteryMs: number | null;
+  guestMysteryMs: number | null;
 }
 
 export function parseDuelResult(raw: unknown): DuelResult | null {
   if (typeof raw !== "object" || raw === null) return null;
   const r = raw as Record<string, unknown>;
-  if (r.status !== "ok" || typeof r.diff !== "number" || typeof r.owner !== "string" || typeof r.owner_score !== "number" || typeof r.guest_score !== "number") return null;
-  return { diff: r.diff, winner: r.winner === "owner" || r.winner === "guest" ? r.winner : null, owner: r.owner, ownerScore: r.owner_score, guestScore: r.guest_score };
+  const n = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+  if (r.status !== "ok" || !n(r.diff) || typeof r.owner !== "string" || !n(r.owner_score) || !n(r.guest_score)) return null;
+  return {
+    diff: r.diff,
+    winner: r.winner === "owner" || r.winner === "guest" ? r.winner : null,
+    owner: r.owner,
+    ownerScore: r.owner_score,
+    guestScore: r.guest_score,
+    ownerDurationMs: n(r.owner_duration_ms) ? r.owner_duration_ms : 0,
+    guestDurationMs: n(r.guest_duration_ms) ? r.guest_duration_ms : 0,
+    ownerMysteryMs: n(r.owner_mystery_ms) ? r.owner_mystery_ms : null,
+    guestMysteryMs: n(r.guest_mystery_ms) ? r.guest_mystery_ms : null,
+  };
+}
+
+// ── #350 Écran de fin : diff, verdict, bilans ──────────────────────────────────────────
+
+/** +420, −170, 0 (vrai signe moins) : la couleur ne porte jamais seule le sens. */
+export const fmtSigned = (n: number) => (n > 0 ? `+${spaced(n)}` : n < 0 ? `\u2212${spaced(-n)}` : "0");
+const spaced = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+const clock = (ms: number) => `${Math.floor(Math.round(ms / 1000) / 60)}:${String(Math.round(ms / 1000) % 60).padStart(2, "0")}`;
+
+export interface DiffLine {
+  label: string;
+  /** Valeur de l'ami·e (A) et la tienne (B), déjà formatées. */
+  a: string;
+  b: string;
+  /** « + » vert si tu fais mieux, « − » rouge si moins bien, « = » si pareil ou si une valeur manque. */
+  sign: "+" | "\u2212" | "=";
+}
+
+/** Les trois lignes du diff : score (plus haut = mieux), temps et merge final (plus bas = mieux). */
+export function diffLines(r: DuelResult): DiffLine[] {
+  const line = (label: string, a: number | null, b: number | null, fmt: (n: number) => string, higherIsBetter: boolean): DiffLine => {
+    const text = (v: number | null) => (v === null ? "\u2014" : fmt(v));
+    if (a === null || b === null || a === b) return { label, a: text(a), b: text(b), sign: "=" };
+    return { label, a: text(a), b: text(b), sign: (b > a) === higherIsBetter ? "+" : "\u2212" };
+  };
+  return [
+    line("Score", r.ownerScore, r.guestScore, spaced, true),
+    line("Temps", r.ownerDurationMs, r.guestDurationMs, clock, false),
+    line("Merge final", r.ownerMysteryMs, r.guestMysteryMs, clock, false),
+  ];
+}
+
+/** Écart du point de vue du joueur : ton score − celui de l'ami·e (diff est A − B, vu du lien). */
+export const myGap = (r: DuelResult) => r.guestScore - r.ownerScore;
+
+export interface Verdict {
+  /** true : victoire, false : défaite, null : égalité parfaite. */
+  win: boolean | null;
+  text: string;
+}
+
+/** Gagne le score le plus haut ; à égalité, le temps le plus court. */
+export function verdict(r: DuelResult): Verdict {
+  if (r.winner === "guest") return { win: true, text: r.guestScore === r.ownerScore ? "Approved · victoire au temps" : "Approved · victoire au score" };
+  if (r.winner === "owner") return { win: false, text: r.guestScore === r.ownerScore ? "Changes requested · défaite au temps" : "Changes requested · défaite" };
+  return { win: null, text: "Égalité parfaite" };
+}
+
+export interface DuelSummary {
+  wins: number;
+  losses: number;
+  gap: number;
+  /** Face-à-face avec l'adversaire du duel demandé. */
+  vs: { pseudo: string; wins: number; losses: number; gap: number } | null;
+}
+
+export function parseSummary(raw: unknown): DuelSummary | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const r = raw as Record<string, unknown>;
+  const n = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+  if (!n(r.wins) || !n(r.losses) || !n(r.gap)) return null;
+  const v = r.vs as Record<string, unknown> | null;
+  const vs = v && typeof v.pseudo === "string" && n(v.wins) && n(v.losses) && n(v.gap) ? { pseudo: v.pseudo, wins: v.wins, losses: v.losses, gap: v.gap } : null;
+  return { wins: r.wins, losses: r.losses, gap: r.gap, vs };
+}
+
+/** « 3 V – 1 D · écart +420 » */
+export const headToHead = (v: { wins: number; losses: number; gap: number }) => `${v.wins} V \u2013 ${v.losses} D \u00b7 \u00e9cart ${fmtSigned(v.gap)}`;
+
+/** « 9 V · +1 840 » : la valeur d'une ligne du classement des duels. */
+export const duelValue = (wins: number, gap: number) => `${wins} V \u00b7 ${fmtSigned(gap)}`;
+
+/** Une phrase à partager à la fin d'un duel. */
+export function shareText(r: DuelResult): string {
+  const who = shortName(r.owner);
+  const v = verdict(r);
+  const outcome = v.win === true ? `J'ai battu ${who}` : v.win === false ? `${who} m'a battu·e` : `Égalité avec ${who}`;
+  return `${outcome} en duel sur Merge Conflict : ${spaced(r.guestScore)} contre ${spaced(r.ownerScore)} (écart ${fmtSigned(myGap(r))}).`;
 }

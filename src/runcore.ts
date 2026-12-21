@@ -153,17 +153,19 @@ export const fmtMetric = (metric: Metric, v: number) => (metric === "score" ? fm
 
 // ── #348 Classements Branche et Général ───────────────────────────────────────────────
 
-export type Scope = "grid" | "branch" | "overall";
+export type Scope = "grid" | "branch" | "overall" | "duels";
 export const SCOPES: { id: Scope; label: string }[] = [
   { id: "grid", label: "Grille" },
   { id: "branch", label: "Branche" },
   { id: "overall", label: "Général" },
+  { id: "duels", label: "Duels" },
 ];
 
 /** Ligne de sous-titre d'un classement : périmètre, nombre de grilles, de joueur·se·s. Les temps sont classés par grilles jouées d'abord. */
 export function scopeSub(scope: Scope, p: { where: string; branch: string; grids: number; players: number; metric: Metric }): string {
   const players = `${fmtNumber(p.players)} joueur·se${p.players > 1 ? "·s" : ""}`;
   if (scope === "grid") return `${p.where} · ${players} · premier essai`;
+  if (scope === "duels") return `Duels · victoires, puis écart cumulé (score A − score B) · ${players}`;
   const head = scope === "branch" ? `Branche ${p.branch} · ${p.grids} grille${p.grids > 1 ? "s" : ""}` : "Toutes les branches";
   const tail = p.metric === "score" ? "somme des premiers essais" : "plus de grilles jouées d'abord, puis temps cumulé";
   return `${head} · ${players} · ${tail}`;

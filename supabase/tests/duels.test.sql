@@ -129,6 +129,58 @@ begin
   perform pg_temp.refused(format($q$select public.close_duel(%L, 'cb-3')$q$, cd), 'expired');
 end $$;
 
+-- #350 Bilan et classement des duels. Duels joués plus haut : (A=rebase_queen vs B=segfault) B gagne de 150 ;
+-- (A vs C) égalité de score, C plus rapide : C gagne, écart 0. Ajout : A bat B (score 900 vs 800), duel de revanche.
+do $$
+declare
+  a text := 'a1111111-1111-1111-1111-111111111111';
+  b text := 'a2222222-2222-2222-2222-222222222222';
+  c text := 'a3333333-3333-3333-3333-333333333333';
+  cd text; s jsonb; n integer;
+begin
+  perform pg_temp.sub(b);
+  set local role authenticated;
+  perform public.submit_run('du-2', 1, 500, 70000, null, 0, null, 't', 'cb-9');
+  cd := public.create_duel('cb-9')->>'code';
+  reset role;
+  perform pg_temp.sub(a);
+  set local role authenticated;
+  perform public.submit_run('du-2', 1, 600, 70000, null, 0, null, 't', 'ca-9');
+  perform public.close_duel(cd, 'ca-9'); -- A gagne de 100 contre B
+  reset role;
+
+  -- Bilan de B : 1 V (premier duel) et 1 D (revanche), écart +150 − 100 = +50 ; face-à-face avec A identique
+  perform pg_temp.sub(b);
+  set local role authenticated;
+  s := public.duel_summary(cd);
+  reset role;
+  assert (s->>'wins')::int = 1 and (s->>'losses')::int = 1 and (s->>'gap')::int = 50, 'summary b';
+  assert (s->'vs'->>'wins')::int = 1 and (s->'vs'->>'losses')::int = 1 and (s->'vs'->>'gap')::int = 50, 'head to head';
+  assert s->'vs'->>'pseudo' like 'rebase_queen#%', 'vs pseudo';
+  -- Un code qui n'est pas à moi : pas de face-à-face
+  perform pg_temp.sub(c);
+  set local role authenticated;
+  s := public.duel_summary(cd);
+  reset role;
+  assert s->'vs' = 'null'::jsonb, 'no vs for strangers';
+  -- C : 1 victoire à l'égalité de score (écart 0)
+  assert (s->>'wins')::int = 1 and (s->>'losses')::int = 0 and (s->>'gap')::int = 0, 'summary c';
+
+  -- Classement : A 1 V (écart −150+100 = −50)... A a perdu contre B (+150 pour B), battu B (+100) → A : 1 V · −50 ; B : 1 V · +50 ; C : 1 V · 0
+  set local role authenticated;
+  assert (select count(*) from public.duel_leaderboard(50)) = 3, 'three players ranked';
+  assert (select pseudo from public.duel_leaderboard(50) where rank = 1) = 'segfault', 'B first (wins tie, best gap)';
+  assert (select count(*) from public.duel_leaderboard(1) where is_me) = 1, 'own row kept below the limit';
+  assert (select is_me from public.duel_leaderboard(50) order by rank desc limit 1) is not null, 'rows';
+  reset role;
+  -- Un run masqué sort du bilan
+  update public.runs set hidden = true where client_id = 'ca-9';
+  set local role authenticated;
+  assert (select count(*) from public.duel_leaderboard(50)) = 3, 'players remain with other duels';
+  reset role;
+  update public.runs set hidden = false where client_id = 'ca-9';
+end $$;
+
 -- anon n'a accès à rien
 do $$ begin
   set local role anon;
