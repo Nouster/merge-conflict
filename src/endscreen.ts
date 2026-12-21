@@ -4,6 +4,7 @@
 import { COMBO_TIERS, SCORE, THEMES } from "./config";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
+import { octicon } from "./octicons";
 import { checkIcon, checksLabel } from "./checks";
 import type { Grid, Result } from "./types";
 
@@ -65,7 +66,7 @@ export function ciRun(grid: Grid, r: Result, opts: { build: number; newBest: boo
   const summary = h(
     "div",
     { class: "ci-summary" },
-    opts.newBest ? h("p", { class: "best ci-best" }, "🏆 Nouveau record sur cette grille") : null,
+    opts.newBest ? h("p", { class: "best ci-best" }, h("span", { class: "best-ic", "aria-hidden": "true", html: octicon("trophy") }), " Nouveau record sur cette grille") : null,
     release,
     h(
       "div",
