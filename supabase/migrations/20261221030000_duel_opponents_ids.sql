@@ -1,17 +1,17 @@
--- #370 Classement face-à-face : duel_opponents renvoie aussi l'identifiant du duel (le client n'en garde que 7 caractères,
+-- #370 Classement face-à-face : duel_opponents renvoie aussi un identifiant court du duel (7 caractères du md5 de son code, comme les autres hash,
 -- le « hash » du log) et jusqu'à 50 duels par adversaire (« Voir les duels précédents »). Même forme sinon : un client ancien reste servi.
 -- À exécuter après 20261221020000_leaderboard_neighbours.sql, dans l'éditeur SQL de chaque projet Supabase. Rejouable sans risque.
 
 create or replace function public.duel_opponents() returns jsonb
 language sql stable security definer set search_path = '' as $$
   with sides as (
-    select d.id, d.owner_id as me, d.guest_id as opp, d.grid_id, ro.score as mine, rg.score as theirs, d.winner_id, rg.created_at as played_at
+    select left(md5(d.code), 7) as id, d.owner_id as me, d.guest_id as opp, d.grid_id, ro.score as mine, rg.score as theirs, d.winner_id, rg.created_at as played_at
     from public.duels d
     join public.runs ro on ro.id = d.owner_run_id and not ro.hidden
     join public.runs rg on rg.id = d.guest_run_id and not rg.hidden
     where d.guest_id is not null
     union all
-    select d.id, d.guest_id, d.owner_id, d.grid_id, rg.score, ro.score, d.winner_id, rg.created_at
+    select left(md5(d.code), 7) as id, d.guest_id, d.owner_id, d.grid_id, rg.score, ro.score, d.winner_id, rg.created_at
     from public.duels d
     join public.runs ro on ro.id = d.owner_run_id and not ro.hidden
     join public.runs rg on rg.id = d.guest_run_id and not rg.hidden
