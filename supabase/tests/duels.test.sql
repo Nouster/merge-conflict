@@ -181,6 +181,20 @@ begin
   update public.runs set hidden = false where client_id = 'ca-9';
 end $$;
 
+-- #364 Mes adversaires : un objet par adversaire, 5 derniers résultats, détail des duels, aucun identifiant
+do $$
+declare o jsonb;
+begin
+  perform pg_temp.sub('a1111111-1111-1111-1111-111111111111');
+  set local role authenticated;
+  o := public.duel_opponents();
+  reset role;
+  assert jsonb_array_length(o) = 2, 'two opponents';
+  assert (select count(*) from jsonb_array_elements(o) x where x->>'pseudo' = 'segfault' and jsonb_array_length(x->'duels') >= 2 and jsonb_array_length(x->'last') >= 2) = 1, 'detail of the rematch';
+  assert (select bool_and(x->'last'->>0 in ('w', 'l', 'd')) from jsonb_array_elements(o) x), 'results are w, l or d';
+  assert o::text !~ 'a2222222', 'no player id leaks';
+end $$;
+
 -- anon n'a accès à rien
 do $$ begin
   set local role anon;

@@ -24,12 +24,13 @@ test("classement et historique tiennent à 360 px, boutons de 44 px", async ({ p
   await expect(lb.locator(".lb-row.me")).toContainText("ghost#4821 (toi)");
   const fits = () => lb.evaluate((el) => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= window.innerWidth);
   expect(await fits()).toBe(true);
-  for (const b of [lb.getByRole("button", { name: "Retour" }), lb.getByRole("button", { name: "Score" }), lb.getByRole("button", { name: "Temps" }), lb.getByRole("button", { name: "Merge final" }), lb.getByRole("button", { name: /Voir mon historique/ })]) {
+  await lb.getByRole("button", { name: /^Score ▾/ }).click();
+  for (const b of [lb.getByRole("button", { name: "Retour" }), lb.getByRole("button", { name: /^Score ▾/ }), lb.getByRole("button", { name: "Temps" }), lb.getByRole("button", { name: "Merge final" }), lb.getByRole("button", { name: "Mes essais (historique)" })]) {
     const box = (await b.boundingBox())!;
     expect(box.height).toBeGreaterThanOrEqual(44);
     expect(box.width).toBeGreaterThanOrEqual(44);
   }
-  await lb.getByRole("button", { name: /Voir mon historique/ }).click();
+  await lb.getByRole("button", { name: "Mes essais (historique)" }).click();
   await expect(lb.locator(".lb-row").first()).toContainText("HEAD@{0} Essai 2");
   await expect(lb.locator(".lb-row").nth(1).locator(".lb-tag")).toHaveText(["classé"]);
   expect(await fits()).toBe(true);
@@ -50,5 +51,5 @@ test("onglets Branche et Général tiennent à 360 px, cibles de 44 px", async (
     await expect(lb.locator(".lb-row.me")).toBeVisible();
     expect(await fits()).toBe(true);
   }
-  await expect(lb.locator(".lb-sub").first()).toContainText("Toutes les branches");
+  await expect(lb.locator(".lb-metric")).toContainText("somme des 1ers essais");
 });

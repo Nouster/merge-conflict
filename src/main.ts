@@ -475,7 +475,7 @@ function endActions(
     : null;
   rank?.addEventListener("click", () => {
     if (rank.classList.contains("pop")) return;
-    const open = () => void import("./leaderboard").then((m) => m.openLeaderboard(grid, { rebase: o.lb.rebase }));
+    const open = () => void import("./leaderboard").then((m) => m.openLeaderboard(grid, { rebase: o.lb.rebase, clientId: o.clientId }));
     if (still) return open();
     rank.classList.add("pop");
     window.setTimeout(() => { rank.classList.remove("pop"); open(); }, 500);

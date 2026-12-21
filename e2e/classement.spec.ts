@@ -26,7 +26,7 @@ test("la partie finie envoie son run : score, durée, merge final, heure de chaq
   expect(await queue(page)).toEqual([]); // envoyé : la file est vide
 });
 
-test("classement : lignes en commits, ligne du joueur en vert, #1 doré, trois métriques", async ({ page }) => {
+test("classement : place, joueur à doubler, liste courte, #1 doré, trois métriques", async ({ page }) => {
   const server = await fakeSupabase(page, {
     runs: {
       board: {
@@ -39,31 +39,51 @@ test("classement : lignes en commits, ligne du joueur en vert, #1 doré, trois m
   const end = await playToEnd(page);
   await end.getByRole("button", { name: "Classement" }).click();
   const lb = page.locator("dialog.lb");
-  await expect(lb.getByRole("heading", { name: "git log --rank" })).toBeVisible();
-  await expect(lb.locator(".lb-sub").first()).toContainText("128 joueur·se·s · premier essai");
+  await expect(lb.getByRole("heading", { name: "Classement" })).toBeVisible();
+  await expect(lb.getByRole("status").filter({ hasText: "Ta place" })).toContainText("Ta place : 5e sur 128, Top 4 %");
+  await expect(lb.locator(".lb-chase")).toContainText("À doubler : null_ptr#3333");
+  await expect(lb.locator(".lb-chase")).toContainText("Plus que 320 pts");
+  await expect(lb.locator(".lb-metric")).toContainText("Classé par Score");
+  await expect(lb.locator(".lb-metric")).toContainText("1er essai");
   const rows = lb.locator(".lb-log .lb-row");
-  await expect(rows).toHaveCount(5); // 4 lignes + coupure « plus bas » avant la ligne du joueur
-  await expect(rows.nth(0)).toContainText("#1");
+  await expect(rows).toHaveCount(5); // 1er, ⋮, null_ptr (à doubler), toi + coupure
+  await expect(rows.nth(0)).toContainText("🥇");
   await expect(rows.nth(0)).toContainText("segfault#1111");
   await expect(rows.nth(0)).toContainText("2\u202f480");
   await expect(rows.nth(0)).toHaveClass(/p1/);
-  await expect(lb.locator(".lb-row.gap")).toContainText("plus bas");
+  await expect(lb.locator(".lb-row.gap")).toContainText("⋮");
+  await expect(lb.locator(".lb-row.rival")).toContainText("null_ptr#3333");
+  await expect(lb.locator(".lb-row.rival")).toContainText("◂ à doubler");
   await expect(lb.locator(".lb-row.me")).toContainText("ghost#4821 (toi)");
   expect(await server.calls.filter((c) => c.path.endsWith("grid_leaderboard")).at(-1)?.body).toMatchObject({ p_grid_id: grid.id, p_metric: "score" });
 
-  // chips : aria-pressed, Temps (m:ss) puis Merge final
-  const score = lb.getByRole("button", { name: "Score" }), time = lb.getByRole("button", { name: "Temps" }), mystery = lb.getByRole("button", { name: "Merge final" });
+  // puce « Classé par » : ouvre les trois métriques, Temps (m:ss) puis Merge final
+  const chip = lb.getByRole("button", { name: /^Score ▾/ });
+  await expect(chip).toHaveAttribute("aria-expanded", "false");
+  await chip.click();
+  await expect(chip).toHaveAttribute("aria-expanded", "true");
+  const score = lb.getByRole("button", { name: "Score", exact: true }), time = lb.getByRole("button", { name: "Temps" }), mystery = lb.getByRole("button", { name: "Merge final" });
   await expect(score).toHaveAttribute("aria-pressed", "true");
   await time.click();
-  await expect(time).toHaveAttribute("aria-pressed", "true");
-  await expect(score).toHaveAttribute("aria-pressed", "false");
+  await expect(lb.getByRole("button", { name: /^Temps ▾/ })).toBeVisible();
   await expect(lb.locator(".lb-row").first()).toContainText("kernel_panic#5555");
   await expect(lb.locator(".lb-row").first()).toContainText("2:05");
+  await lb.getByRole("button", { name: /^Temps ▾/ }).click();
   await mystery.click();
   await expect(lb.locator(".lb-row").first()).toContainText("0:44");
 
   await lb.getByRole("button", { name: "Retour" }).click();
   await expect(lb).toHaveCount(0);
+});
+
+test("classement : premier du classement, « Tu es en tête » à la place du joueur à doubler", async ({ page }) => {
+  await fakeSupabase(page, { runs: { board: { score: [{ rank: 1, hash: "5d2a6f1", pseudo: "ghost", tag: "4821", value: 2900, is_me: true, total: 128 }, { rank: 2, hash: "a3f9c1e", pseudo: "segfault", tag: "1111", value: 2480, is_me: false, total: 128 }] } } });
+  const end = await playToEnd(page);
+  await end.getByRole("button", { name: "Classement" }).click();
+  const lb = page.locator("dialog.lb");
+  await expect(lb.getByRole("status").filter({ hasText: "Ta place" })).toContainText("Ta place : 1er sur 128, Top 1 %");
+  await expect(lb.locator(".lb-chase.lead")).toHaveText("Tu es en tête");
+  await expect(lb.locator(".lb-row.rival")).toHaveCount(0);
 });
 
 test("rebase : un premier essai qui double des joueurs affiche le toast, la ligne remonte", async ({ page }) => {
@@ -108,8 +128,8 @@ test("historique : HEAD@{n}, étiquettes classé, record et duel, texte d'explic
   const end = await playToEnd(page);
   await end.getByRole("button", { name: "Classement" }).click();
   const lb = page.locator("dialog.lb");
-  await lb.getByRole("button", { name: /Voir mon historique/ }).click();
-  await expect(lb.getByRole("heading", { name: /git reflog · .* grille 1/ })).toBeVisible();
+  await lb.getByRole("button", { name: "Mes essais (historique)" }).click();
+  await expect(lb.getByRole("heading", { name: /Mes essais · .* grille 1/ })).toBeVisible();
   await expect(lb.locator(".lb-sub").first()).toHaveText("Tous tes essais sont gardés. Le classement de la grille retient le premier, ton record reste visible ici.");
   const rows = lb.locator(".lb-log .lb-row");
   await expect(rows).toHaveCount(4);
@@ -121,8 +141,8 @@ test("historique : HEAD@{n}, étiquettes classé, record et duel, texte d'explic
   await expect(rows.nth(1).locator(".lb-tag")).toHaveText(["duel"]);
   await expect(rows.nth(3).locator(".lb-tag")).toHaveText(["classé"]);
   await expect(rows.nth(3)).toContainText("merge final —");
-  await lb.getByRole("button", { name: /Voir le classement/ }).click();
-  await expect(lb.getByRole("heading", { name: "git log --rank" })).toBeVisible();
+  await lb.getByRole("button", { name: "Retour" }).click();
+  await expect(lb.getByRole("heading", { name: "Classement" })).toBeVisible();
 });
 
 test("hors ligne : le run reste en file, part au retour du réseau, une seule fois", async ({ page }) => {
@@ -132,7 +152,7 @@ test("hors ligne : le run reste en file, part au retour du réseau, une seule fo
   expect((await queue(page)).map((r) => r.gridId)).toEqual([grid.id]);
   // Le classement le dit : l'essai est en attente (et l'historique l'affiche numéroté, « en attente »)
   await end.getByRole("button", { name: "Classement" }).click();
-  await page.locator("dialog.lb").getByRole("button", { name: /Voir mon historique/ }).click();
+  await page.locator("dialog.lb").getByRole("button", { name: "Mes essais (historique)" }).click();
   await expect(page.locator("dialog.lb .lb-row").first()).toContainText("HEAD@{0} Essai 1");
   await expect(page.locator("dialog.lb .lb-tag.wait")).toHaveText("en attente");
   const first = (submits(server)[0].body as { p_client_id: string }).p_client_id;
@@ -199,19 +219,22 @@ test("onglets Grille, Branche, Général : roles, sommes, ligne du joueur, métr
   await lb.getByRole("tab", { name: "Branche" }).click();
   await expect(lb.getByRole("tab", { name: "Branche" })).toHaveAttribute("aria-selected", "true");
   await expect(lb.getByRole("tab", { name: "Grille" })).toHaveAttribute("aria-selected", "false");
-  await expect(lb.locator(".lb-sub").first()).toContainText("Branche POO · 5 grilles · 412 joueur·se·s");
+  await expect(lb.getByRole("status").filter({ hasText: "Ta place" })).toContainText("5e sur 412");
+  await expect(lb.locator(".lb-metric")).toContainText("somme des 1ers essais");
   await expect(lb.locator(".lb-row.p1")).toContainText("segfault#1111");
   await expect(lb.locator(".lb-row.p1")).toContainText("12\u202f015");
   await expect(lb.locator(".lb-row.me")).toContainText("ghost#4821 (toi)");
   expect(server.calls.filter((c) => c.path.endsWith("scope_leaderboard")).at(-1)?.body).toMatchObject({ p_branch: grid.theme, p_metric: "score" });
 
+  await lb.getByRole("button", { name: /^Score ▾/ }).click();
   await lb.getByRole("button", { name: "Temps" }).click(); // la métrique reste choisie en changeant d'onglet
   await expect(lb.locator(".lb-row").first()).toContainText("kernel_panic#5555");
   await expect(lb.locator(".lb-row").first()).toContainText("10:10");
 
-  await lb.getByRole("button", { name: "Score" }).click();
+  await lb.getByRole("button", { name: /^Temps ▾/ }).click();
+  await lb.getByRole("button", { name: "Score", exact: true }).click();
   await lb.getByRole("tab", { name: "Général" }).click();
-  await expect(lb.locator(".lb-sub").first()).toContainText("Toutes les branches · 1\u202f306 joueur·se·s");
+  await expect(lb.getByRole("status").filter({ hasText: "Ta place" })).toContainText("4e sur 1\u202f306");
   await expect(lb.locator(".lb-row").first()).toContainText("41\u202f200");
   expect(server.calls.filter((c) => c.path.endsWith("scope_leaderboard")).at(-1)?.body).toMatchObject({ p_branch: null });
 
@@ -232,4 +255,41 @@ test("onglets : flèches du clavier, onglet vide et serveur indisponible", async
   await expect(lb.getByText("Personne n'est encore classé ici")).toBeVisible();
   await page.keyboard.press("ArrowLeft");
   await expect(lb.getByRole("tab", { name: "Grille" })).toHaveAttribute("aria-selected", "true");
+});
+
+// #364 Carte de place et joueur à doubler sur chaque portée, animation à l'ouverture, mouvement réduit
+test("Grille, Branche, Général : carte de place et joueur à doubler partout", async ({ page }) => {
+  await fakeSupabase(page, { runs: { ...SCOPE_RUNS, board: { score: BOARD } } });
+  const end = await playToEnd(page);
+  await end.getByRole("button", { name: "Classement" }).click();
+  const lb = page.locator("dialog.lb");
+  for (const t of ["Grille", "Branche", "Général"]) {
+    await lb.getByRole("tab", { name: t }).click();
+    await expect(lb.getByRole("tab", { name: t })).toHaveAttribute("aria-selected", "true");
+    await expect(lb.locator(".lb-hero")).toBeVisible();
+    await expect(lb.locator(".lb-chase")).toBeVisible();
+    await expect(lb.locator(".lb-row.me")).toBeVisible();
+  }
+  await expect(lb.locator(".lb-chase")).toContainText("Plus que"); // Général : écart en points
+});
+
+test("ouverture : la place décompte vers le rang et la barre se remplit ; mouvement réduit : tout est déjà là", async ({ page }) => {
+  await fakeSupabase(page, { runs: { board: { score: BOARD } } });
+  const end = await playToEnd(page);
+  await end.getByRole("button", { name: "Classement" }).click();
+  const lb = page.locator("dialog.lb");
+  await expect(lb.locator(".lb-cnt")).toHaveText("5", { timeout: 3000 });
+  await expect.poll(() => lb.locator(".lb-chase .bar i").evaluate((el) => el.getBoundingClientRect().width), { timeout: 3000 }).toBeGreaterThan(20);
+});
+
+test("mouvement réduit : place et barre apparaissent d'un coup", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await fakeSupabase(page, { runs: { board: { score: BOARD } } });
+  const end = await playToEnd(page);
+  await end.getByRole("button", { name: "Classement" }).click();
+  const lb = page.locator("dialog.lb");
+  await expect(lb.locator(".lb-cnt")).toHaveText("5");
+  const bar = lb.locator(".lb-chase .bar i");
+  await expect(bar).toHaveAttribute("style", /width:\s*\d+%/);
+  expect(await bar.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe("0s");
 });

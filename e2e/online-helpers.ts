@@ -16,7 +16,7 @@ export interface FakeRuns {
   /** my_runs : essais du joueur. */
   history?: object[];
   /** #349 Duels : get_duel (run figé ou refus), create_duel, close_duel. */
-  duel?: { get?: object; create?: object; close?: object; summary?: object; board?: object[] };
+  duel?: { get?: object; create?: object; close?: object; summary?: object; board?: object[]; opponents?: object[] };
 }
 
 /** #349 Le run figé d'un ami (rebase_queen) sur la grille poo-1 : 8 mots, merge final à 0:20. */
@@ -29,6 +29,14 @@ export const DUEL_OPEN = {
 export const DUEL_SUMMARY = { wins: 9, losses: 4, gap: 1840, vs: { pseudo: "rebase_queen#2222", wins: 3, losses: 1, gap: 420 } };
 const drow = (rank: number, hash: string, pseudo: string, tag: string, wins: number, losses: number, gap: number, me = false) => ({ rank, hash, pseudo, tag, wins, losses, gap, is_me: me, total: 52 });
 export const DUEL_BOARD = [drow(1, "a3f9c1e", "rebase_queen", "2222", 14, 2, 3120), drow(2, "7be2d04", "segfault", "1111", 11, 3, 2480), drow(3, "c41f8aa", "ghost", "4821", 9, 4, 1840, true), drow(4, "e09d3b7", "tabs>spaces", "3333", 6, 5, -210)];
+/** #364 Adversaires : kira#4242 (3 – 2, devant), lin#8800 (1 – 2, derrière), bob#1100 (2 – 0). */
+const opp = (pseudo: string, tag: string, wins: number, losses: number, last: string[], duels: object[]) => ({ pseudo, tag, wins, losses, gap: 120 * (wins - losses), last, duels });
+const duelAt = (res: string, mine: number, theirs: number, days: number, grid_id = "poo-1") => ({ grid_id, res, mine, theirs, at: new Date(Date.now() - days * 86_400_000).toISOString() });
+export const DUEL_OPPONENTS = [
+  opp("kira", "4242", 3, 2, ["w", "l", "w", "w", "l"], [duelAt("l", 4100, 4380, 1), duelAt("w", 4900, 4200, 4, "git-1"), duelAt("w", 5430, 5120, 9)]),
+  opp("lin", "8800", 1, 2, ["l", "l", "w"], [duelAt("l", 5430, 5500, 2), duelAt("w", 3900, 3500, 11)]),
+  opp("bob", "1100", 2, 0, ["w", "w"], [duelAt("w", 5430, 4800, 6)]),
+];
 export const DUEL_DONE = { status: "ok", diff: -170, winner: "guest", owner: "rebase_queen#2222", owner_score: 2310, owner_duration_ms: 90_000, owner_mystery_ms: 20_000, guest_score: 2480, guest_duration_ms: 70_000, guest_mystery_ms: 15_000 };
 
 export const BOARD = [
@@ -67,6 +75,7 @@ export async function fakeSupabase(page: Page, opts: { down?: boolean; runs?: Fa
     if (runs?.duel && path === "/rest/v1/rpc/get_duel") return json(runs.duel.get ?? { status: "unknown" });
     if (runs?.duel && path === "/rest/v1/rpc/create_duel") return json(runs.duel.create ?? { code: "K7Q2M", grid_id: "poo-1", expires_at: "2027-01-01T00:00:00Z" });
     if (runs?.duel && path === "/rest/v1/rpc/duel_summary") return json(runs.duel.summary ?? DUEL_SUMMARY);
+    if (runs?.duel && path === "/rest/v1/rpc/duel_opponents") return json(runs.duel.opponents ?? DUEL_OPPONENTS);
     if (runs?.duel && path === "/rest/v1/rpc/duel_leaderboard") return json(runs.duel.board ?? DUEL_BOARD);
     if (runs?.duel && path === "/rest/v1/rpc/close_duel") return json(runs.duel.close ?? DUEL_DONE);
     if (runs && path === "/rest/v1/rpc/my_runs") return json(runs.history ?? []);
