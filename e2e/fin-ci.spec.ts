@@ -45,7 +45,7 @@ test("3/3 : en-tête du run, trois jobs verts, trois checks allumés, récapitul
   const score = end.locator(".ci-score");
   await expect(score).toHaveText(String(total));
   await expect(end.locator(".ci-tile.score")).toContainText(`points · dont +${tokens * 100} de jetons gardés`);
-  await expect(end.locator(".ci-best")).toHaveText("🏆 Nouveau record sur cette grille");
+  await expect(end.locator(".ci-best")).toHaveText("Nouveau record sur cette grille"); // icône Octicons trophy (aria-hidden)
   await expect(end.locator(".ci-streak b")).toContainText(String(g.words.length));
   await expect(end.locator(".facts")).toHaveCount(0); // #362 anecdotes et fiches : depuis l'écran des notions
   await expect(end.getByRole("button", { name: "Rejouer" })).toBeVisible();
