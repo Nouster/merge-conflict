@@ -1,7 +1,7 @@
 // #349 Duels par lien : la course contre le fantôme (deux pistes au-dessus de la grille), l'écran d'un lien qui
 // n'ouvre rien, et « Défier un ami » à la fin d'une grille. La logique pure est dans duelcore.ts.
 import { screenBar } from "./appbar";
-import { diffLines, duelMessage, GHOST_DOTS, ghostDots, ghostFound, ghostMysteryReached, mysteryLine, shortName, type DuelResult, type DuelStatus, type DuelSummary, type Ghost, fmtSigned, headToHead, myGap, shareText, verdict } from "./duelcore";
+import { diffLines, duelMessage, ghostFound, ghostMysteryReached, mysteryLine, shortName, type DuelResult, type DuelStatus, type DuelSummary, type Ghost, fmtSigned, headToHead, myGap, shareText, verdict } from "./duelcore";
 import { reducedMotion } from "./fx";
 import { h } from "./dom";
 import { fmtTime } from "./runcore";
@@ -21,29 +21,30 @@ export interface DuelHud {
 const DIAMOND = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 .6 11.4 6 6 11.4.6 6z"/></svg>';
 
 /**
- * #372 La bande fantôme : 40 px sous les pastilles score / combo, deux rails git (le fantôme `rq` en violet, `HEAD` toi en
- * vert), 4 points de mots et un losange or (le merge final), un « ? ». Le reste est éphémère : accroche 3 s, dépassements 2 s.
+ * #372 La bande fantôme : 40 px sous les pastilles score / combo, deux rails git (le pseudo de l'ami·e en violet, « toi » en
+ * vert), un point par mot et un losange or (le merge final), un « ? ». Le reste est éphémère : accroche 3 s, dépassements 2 s.
  */
 export function duelHud(ghost: Ghost, total: number): DuelHud {
   const name = shortName(ghost.owner);
-  const tag = name.slice(0, 2).toLowerCase();
   const rail = (cls: string, label: string, aria: string) => {
-    const dots = Array.from({ length: GHOST_DOTS }, () => h("i", { class: "dot" }));
+    const dots = Array.from({ length: total }, () => h("i", { class: "dot" }));
     const gem = h("i", { class: "gem", html: DIAMOND });
     const el = h("div", { class: `rail ${cls}`, role: "img", "aria-label": aria }, h("span", { class: "who" }, label), h("span", { class: "pts", "aria-hidden": "true" }, ...dots, gem));
     return { el, dots, gem };
   };
-  const me = rail("me", "HEAD", `toi : 0 mot sur ${total}`);
-  const gh = rail("ghost", tag, `${name} : 0 mot sur ${total}`);
+  const me = rail("me", "toi", `toi : 0 mot sur ${total}`);
+  const gh = rail("ghost", name, `${name} : 0 mot sur ${total}`);
   const msg = h("p", { class: "ghost-msg", role: "status", "aria-live": "polite" });
-  const help = h("p", { class: "ghost-help", id: "ghost-help", hidden: "" }, `Le fantôme est le run enregistré de @${name}, rejoué à l'identique. Un point = un quart des mots trouvés, le losange = le merge final.`);
+  const help = h("p", { class: "ghost-help", id: "ghost-help", hidden: "" }, `Le fantôme est le run enregistré de @${name}, rejoué à l'identique. Un point = un mot trouvé, le losange = le merge final.`);
   const ask = h("button", { class: "ghost-ask", type: "button", "aria-label": "Qu'est-ce que le fantôme ?", "aria-controls": "ghost-help", "aria-expanded": "false" }, "?");
   const toggle = (open: boolean) => {
     help.toggleAttribute("hidden", !open);
     ask.setAttribute("aria-expanded", String(open));
   };
   ask.addEventListener("click", () => toggle(help.hasAttribute("hidden")));
-  const el = h("section", { class: "ghost-band", "aria-label": "Fantôme" }, h("div", { class: "rails" }, gh.el, me.el), ask, msg, help);
+  // Police à chasse fixe : les deux noms prennent la même largeur, les rails restent alignés
+  const width = `--who: ${Math.min(14, Math.max(3, [...name].length))}ch`;
+  const el = h("section", { class: "ghost-band", "aria-label": "Fantôme", style: width }, h("div", { class: "rails" }, gh.el, me.el), ask, msg, help);
   el.addEventListener("keydown", (e) => {
     if ((e as KeyboardEvent).key === "Escape") toggle(false);
   });
@@ -65,23 +66,21 @@ export function duelHud(ghost: Ghost, total: number): DuelHud {
     }, ms);
   };
 
-  const state = { me: 0, ghost: 0, lead: 0, dots: { me: 0, ghost: 0 } };
-  const paint = (r: typeof me, key: "me" | "ghost", found: number, who: string) => {
-    const lit = ghostDots(found, total);
+  const state = { me: 0, ghost: 0, lead: 0 };
+  const paint = (r: typeof me, found: number, who: string) => {
     r.dots.forEach((d, i) => {
-      const on = i < lit;
-      if (on && !d.classList.contains("on") && state.dots[key] !== lit) d.classList.add("new");
+      const on = i < found;
+      if (on && !d.classList.contains("on")) d.classList.add("new");
       d.classList.toggle("on", on);
       if (!on) d.classList.remove("new");
     });
-    state.dots[key] = lit;
     r.el.setAttribute("aria-label", `${who} : ${found} mot${found > 1 ? "s" : ""} sur ${total}`);
   };
   const lead = () => {
     const next = Math.sign(state.me - state.ghost);
     if (next !== state.lead) {
       if (next > 0) say("rebase : tu passes devant", "me", 2000);
-      else if (next < 0 && state.lead > 0) say(`${tag} repasse devant`, "ghost", 2000);
+      else if (next < 0 && state.lead > 0) say(`${name} repasse devant`, "ghost", 2000);
       state.lead = next;
     }
   };
@@ -94,7 +93,7 @@ export function duelHud(ghost: Ghost, total: number): DuelHud {
     const found = ghostFound(ghost, t);
     if (found !== state.ghost) {
       state.ghost = found;
-      paint(gh, "ghost", found, name);
+      paint(gh, found, name);
       lead();
     }
     if (!announced && ghostMysteryReached(ghost, t)) {
@@ -108,7 +107,7 @@ export function duelHud(ghost: Ghost, total: number): DuelHud {
     el,
     me(found) {
       state.me = found;
-      paint(me, "me", found, "toi");
+      paint(me, found, "toi");
       lead();
     },
     mystery() {

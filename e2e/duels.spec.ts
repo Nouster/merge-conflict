@@ -23,10 +23,11 @@ test("le lien ouvre la bonne grille avec la bande fantôme : deux rails, accroch
   const band = page.locator(".ghost-band");
   expect((await band.boundingBox())!.height).toBe(40);
   await expect(band.locator(".rail")).toHaveCount(2);
-  await expect(band.locator(".rail.ghost .who")).toHaveText("re");
-  await expect(band.locator(".rail.me .who")).toHaveText("HEAD");
-  await expect(band.locator(".rail.me .dot")).toHaveCount(4);
+  await expect(band.locator(".rail.ghost .who")).toHaveText("rebase_queen");
+  await expect(band.locator(".rail.me .who")).toHaveText("toi");
+  await expect(band.locator(".rail.me .dot")).toHaveCount(grid.words.length);
   await expect(band.locator(".rail.me .gem")).toHaveCount(1);
+  await expect(band.locator(".rail.ghost .dot").first()).toHaveCSS("color", "rgb(163, 113, 247)"); // violet, comme le pseudo
   await expect(page.locator(".ghost-msg")).toHaveText("Face au fantôme de @rebase_queen · son run rejoué à l'identique. Bats-le.");
   await page.clock.runFor(3_500);
   await expect(page.locator(".ghost-msg")).toHaveText("");
@@ -41,18 +42,17 @@ test("jouer contre le fantôme : il avance à l'instant de word_times_ms, annonc
   const server = await playDuel(page);
   await expect(page.locator(".grid")).toBeVisible();
   const ghostDots = page.locator(".rail.ghost .dot.on");
-  const n = grid.words.length;
   await page.clock.runFor(2_000);
   await expect(ghostDots).toHaveCount(0);
-  await page.clock.runFor(9_000); // 0:11 : 3 mots du fantôme sur n
-  await expect(ghostDots).toHaveCount(Math.floor((3 / n) * 4));
+  await page.clock.runFor(9_000); // 0:11 : 3 mots du fantôme
+  await expect(ghostDots).toHaveCount(3);
   await page.clock.runFor(10_000); // 0:21 : merge final du fantôme à 0:20
   await expect(page.locator(".ghost-msg")).toHaveText("rebase_queen a trouvé le merge final (0:20)");
   await expect(page.locator(".ghost-msg")).toHaveAttribute("aria-live", "polite");
   await expect(page.locator(".rail.ghost .gem")).toHaveClass(/on/);
   await page.clock.resume();
   const end = await finishGrid(page);
-  await expect(page.locator(".rail.me .dot.on")).toHaveCount(4);
+  await expect(page.locator(".rail.me .dot.on")).toHaveCount(grid.words.length);
   await expect(page.locator(".rail.me .gem")).toHaveClass(/on/);
   expect(calls(server, "submit_run")).toHaveLength(1);
   expect(calls(server, "close_duel")[0].body).toMatchObject({ p_code: "K7Q2M" });
