@@ -18,6 +18,20 @@ test("la bande fantôme et ses deux rails tiennent à 360 px sans cacher la gril
   expect(box!.x + box!.width).toBeLessThanOrEqual(360);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await expect(page.locator(".rail")).toHaveCount(2);
+  // Pseudo entier, et rails alignés même avec 18 points par ligne (la plus grande grille)
+  expect(await page.locator(".rail.ghost .who").evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
+  await page.locator(".rail .pts").evaluateAll((all) => all.forEach((p) => {
+    while (p.querySelectorAll(".dot").length < 18) p.prepend(p.querySelector(".dot")!.cloneNode());
+  }));
+  const fit = await page.locator(".rail .pts").evaluateAll((all) => all.map((p) => {
+    const xs = [...p.querySelectorAll(".dot")].map((d) => d.getBoundingClientRect());
+    return { left: xs[0].left, gap: xs[1].left - xs[0].right, over: p.scrollWidth > p.clientWidth };
+  }));
+  expect(fit[0].left).toBe(fit[1].left);
+  for (const f of fit) {
+    expect(f.gap).toBeGreaterThanOrEqual(2);
+    expect(f.over).toBe(false);
+  }
   const grid0 = await page.locator(".grid").boundingBox();
   expect(grid0!.y + 40).toBeLessThan(740); // la grille reste en vue : elle est l'élément principal
 });
