@@ -6,6 +6,7 @@ import { IS_DEVELOP } from "./env";
 import { ONLINE_KEY, playerName } from "./profile";
 import { handle, pseudoFor } from "./pseudocore";
 import BLOCKLIST from "./pseudo-blocklist.json";
+import { parseOpponents, type Opponent } from "./rankcore";
 import { duelLink, parseDuel, parseDuelResult, parseSummary, type DuelLookup, type DuelResult, type DuelSummary } from "./duelcore";
 import { dequeue, withPending, type Attempt, type Metric, type Run, type SubmitReply } from "./runcore";
 import { loadRunQueue, saveRunQueue } from "./storage";
@@ -207,17 +208,17 @@ export interface Row {
   total: number;
 }
 
-/** Classement d'une grille : les premiers essais, plus la ligne du joueur s'il est plus bas. */
+/** #364 Classement d'une grille, en liste courte : le premier, le joueur et ses deux voisins de chaque côté. */
 export async function fetchLeaderboard(gridId: string, metric: Metric): Promise<Row[]> {
   await ensureAccount(true);
-  const rows = await rpc<{ rank: number; hash: string; pseudo: string; tag: string; value: number; is_me: boolean; total: number }[]>("grid_leaderboard", { p_grid_id: gridId, p_metric: metric, p_limit: 50 });
+  const rows = await rpc<{ rank: number; hash: string; pseudo: string; tag: string; value: number; is_me: boolean; total: number }[]>("grid_leaderboard", { p_grid_id: gridId, p_metric: metric, p_limit: 1 });
   return rows.map((r) => ({ rank: r.rank, hash: r.hash, pseudo: r.pseudo, tag: r.tag, value: r.value, isMe: r.is_me, total: r.total }));
 }
 
 /** #348 Classement d'une branche (somme des meilleurs premiers essais) ou général (`branch` null : somme des branches). */
 export async function fetchScope(branch: string | null, metric: Metric): Promise<Row[]> {
   await ensureAccount(true);
-  const rows = await rpc<{ rank: number; hash: string; pseudo: string; tag: string; value: number; is_me: boolean; total: number; played: number; grids_total: number }[]>("scope_leaderboard", { p_branch: branch, p_metric: metric, p_limit: 50 });
+  const rows = await rpc<{ rank: number; hash: string; pseudo: string; tag: string; value: number; is_me: boolean; total: number; played: number; grids_total: number }[]>("scope_leaderboard", { p_branch: branch, p_metric: metric, p_limit: 1 });
   return rows.map((r) => ({ rank: r.rank, hash: r.hash, pseudo: r.pseudo, tag: r.tag, value: r.value, isMe: r.is_me, total: r.total, played: r.played, gridsTotal: r.grids_total }));
 }
 
@@ -293,4 +294,10 @@ export async function fetchDuelBoard(): Promise<DuelRow[]> {
   await ensureAccount(true);
   const rows = await rpc<{ rank: number; hash: string; pseudo: string; tag: string; wins: number; losses: number; gap: number; is_me: boolean; total: number }[]>("duel_leaderboard", { p_limit: 50 });
   return rows.map((r) => ({ rank: r.rank, hash: r.hash, pseudo: r.pseudo, tag: r.tag, wins: r.wins, losses: r.losses, gap: r.gap, isMe: r.is_me, total: r.total }));
+}
+
+/** #364 Mes adversaires de duel, avec leurs 5 derniers résultats et le détail de chaque duel. */
+export async function fetchDuelOpponents(): Promise<Opponent[]> {
+  await ensureAccount(true);
+  return parseOpponents(await rpc<unknown>("duel_opponents", {}));
 }

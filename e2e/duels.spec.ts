@@ -146,7 +146,7 @@ test("mouvement réduit : diff et verdict apparaissent d'un coup", async ({ page
   await expect(end.locator(".dl:not(.tot)").first()).toHaveClass(/sh/);
 });
 
-test("onglet Duels : victoires puis écart, bilan, ligne du joueur, sans pastilles de métrique", async ({ page }) => {
+test("onglet Duels : tous les duels (victoires puis écart), bilan, ligne du joueur", async ({ page }) => {
   const server = await fakeSupabase(page, { runs: { duel: {} } });
   await page.goto(`./#/${grid.theme}/${grid.level}`);
   const end = await finishGrid(page);
@@ -156,7 +156,9 @@ test("onglet Duels : victoires puis écart, bilan, ligne du joueur, sans pastill
   await lb.getByRole("tab", { name: "Duels" }).click();
   await expect(lb.getByRole("tab", { name: "Duels" })).toHaveAttribute("aria-selected", "true");
   await expect(lb.locator(".lb-chips")).toHaveCount(0);
-  await expect(lb.locator(".lb-sub").first()).toContainText("victoires, puis écart cumulé");
+  await lb.getByRole("button", { name: "Classement de tous les duels ›" }).click();
+  await expect(lb.getByRole("heading", { name: "Classement des duels" })).toBeVisible();
+  await expect(lb.locator(".lb-sub").first()).toContainText("Victoires, puis écart cumulé");
   const rows = lb.locator(".lb-log .lb-row");
   await expect(rows).toHaveCount(4);
   await expect(rows.nth(0)).toContainText("rebase_queen#2222");
@@ -168,13 +170,49 @@ test("onglet Duels : victoires puis écart, bilan, ligne du joueur, sans pastill
   await expect(lb.locator(".lb-bil")).toContainText("défaites");
   await expect(lb.locator(".lb-bil")).toContainText("+1\u202f840");
   expect(calls(server, "duel_leaderboard")[0].body).toEqual({ p_limit: 50 });
+  await lb.getByRole("button", { name: "Retour" }).click(); // retour à la liste des adversaires, pas à la fermeture
+  await expect(lb.getByRole("button", { name: /kira#4242/ })).toBeVisible();
+});
+
+// #364 Adversaires : liste, détail, revanche
+test("onglet Duels : adversaires les plus serrés d'abord, détail, revanche ouvre le lien de duel", async ({ page }) => {
+  const server = await fakeSupabase(page, { runs: { duel: {} } });
+  await page.goto(`./#/${grid.theme}/${grid.level}`);
+  const end = await finishGrid(page);
+  await end.getByRole("button", { name: "Classement" }).click();
+  const lb = page.locator("dialog.lb");
+  await lb.getByRole("tab", { name: "Duels" }).click();
+  const rows = lb.locator(".lb-rv");
+  await expect(rows).toHaveCount(3);
+  // lin 1–2 (écart 1), kira 3–2 (écart 1, plus récent : hier), bob 2–0 (écart 2)
+  await expect(rows.nth(0)).toHaveAttribute("aria-label", "kira#4242, 3 victoires, 2 défaites");
+  await expect(rows.nth(1)).toHaveAttribute("aria-label", "lin#8800, 1 victoire, 2 défaites");
+  await expect(rows.nth(1)).toContainText("revanche ?");
+  await expect(rows.nth(0).locator(".lb-dots i")).toHaveText(["✓", "✗", "✓", "✓", "✗"]);
+  expect(calls(server, "duel_opponents")).toHaveLength(1);
+  await rows.nth(0).click();
+  await expect(lb.getByRole("heading", { name: "Duels · kira#4242" })).toBeVisible();
+  await expect(lb.locator(".lb-vs")).toContainText("toi");
+  await expect(lb.locator(".lb-vs .n.w")).toHaveText("3");
+  await expect(lb.locator(".lb-vs .n.l")).toHaveText("2");
+  const lines = lb.locator(".lb-du");
+  await expect(lines).toHaveCount(3);
+  await expect(lines.nth(0)).toContainText("4\u202f100 vs 4\u202f380");
+  await expect(lines.nth(0)).toContainText("hier");
+  await expect(lines.nth(0).locator(".r")).toHaveAttribute("aria-label", "Défaite");
+  await lb.getByRole("button", { name: "Revanche · Défier kira#4242" }).click();
+  await expect(lb.locator(".duel-link, .lb-sub a")).toHaveAttribute("href", /#\/pr\/K7Q2M$/);
+  expect(calls(server, "create_duel")).toHaveLength(1);
+  await lb.getByRole("button", { name: "Retour" }).click();
+  await expect(lb.locator(".lb-rv")).toHaveCount(3);
 });
 
 test("onglet Duels vide : invitation à défier un ami", async ({ page }) => {
-  await fakeSupabase(page, { runs: { duel: { board: [], summary: { wins: 0, losses: 0, gap: 0, vs: null } } } });
+  await fakeSupabase(page, { runs: { duel: { opponents: [], board: [], summary: { wins: 0, losses: 0, gap: 0, vs: null } } } });
   await page.goto(`./#/${grid.theme}/${grid.level}`);
   const end = await finishGrid(page);
   await end.getByRole("button", { name: "Classement" }).click();
   await page.locator("dialog.lb").getByRole("tab", { name: "Duels" }).click();
   await expect(page.locator("dialog.lb .lb-sub")).toContainText("Aucun duel joué");
+  await expect(page.locator("dialog.lb").getByRole("button", { name: "Classement de tous les duels ›" })).toBeVisible();
 });

@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: The leaderboard is easier to read: it now opens on your rank (« 12e / 248 », Top 5 %) with the player to overtake and how many points are missing, then a short list around you. The « Duels » tab shows your head-to-heads friend by friend (last five results, score, every duel) with a one-tap rematch, and the full duel ranking is one tap away
 - fix: When your profile name can't be used online, Settings now tell you that you appear as « ghost » and link to the profile to change it
 - feat: First step towards online play: you now get an anonymous online name like ghost#4821, with no sign-up. Settings show it, explain what is sent to the server, and a « Supprimer mes données en ligne » button erases your name, runs and duels from the server while your progress on this device stays
 - feat: Your runs now go to the leaderboard: every finished grid sends its score, time and final merge time (kept and sent later if you are offline). A new « Classement » button on the end screen shows the grid ranking as a git log, sortable by score, time or final merge, and when your first try beats other players a « rebase +3 ↑ tu doubles … » message shows up

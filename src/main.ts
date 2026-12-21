@@ -411,7 +411,7 @@ function end(grid: Grid, r: Result, duelCode?: string) {
       nextGrid ? h("a", { class: "btn primary", href: `#/${nextGrid.theme}/${nextGrid.level}/${nextGrid.grid ?? 2}` }, `Grille ${nextGrid.grid ?? 2} →`) : null,
       nextLvl && nextLvlOpen ? h("a", { class: nextGrid ? "btn" : "btn primary", href: `#/${nextLvl.theme}/${nextLvl.level}` }, `Niveau ${nextLvl.level} →`) : null,
       sent && !duelCode ? h("button", { class: "btn", type: "button", onclick: () => void shareDuel(sent.clientId, duelOut) }, "Défier un ami") : null,
-      sent ? h("button", { class: "btn", type: "button", onclick: () => void import("./leaderboard").then((m) => m.openLeaderboard(grid, { rebase: lb.rebase })) }, "Classement") : null,
+      sent ? h("button", { class: "btn", type: "button", onclick: () => void import("./leaderboard").then((m) => m.openLeaderboard(grid, { rebase: lb.rebase, clientId: sent.clientId })) }, "Classement") : null,
       h("button", { class: "btn", onclick: () => { dialog.close(); route(); } }, "Rejouer"),
       h("a", { class: "btn", href: "#/notions", onclick: () => saveBranch(grid.theme) }, "Voir les notions débloquées"),
       h("a", { class: "btn", href: "#/" }, "Accueil"),
