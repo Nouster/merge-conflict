@@ -1455,6 +1455,7 @@ export class Game {
       this.mysteryBonus = bonus;
       this.mysteryFound = true;
       this.mysteryMs = this.elapsedMs();
+      this.opts.duel?.mystery();
       this.mysteryEarly = !gridDone;
       if (THEMES.some((t) => t.id === this.grid.theme)) unlockNotion(this.grid.theme, this.grid.mystery.answer);
       this.emit({ type: "mystery" });

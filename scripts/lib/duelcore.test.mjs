@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { diffLines, fmtSigned, headToHead, myGap, parseSummary, shareText, verdict, duelHash, duelLink, duelMessage, ghostFound, ghostMark, ghostMysteryReached, laneFill, mysteryLine, parseDuel, parseDuelHash, parseDuelResult, shortName } from "../../src/duelcore.ts";
+import { diffLines, fmtSigned, headToHead, myGap, parseSummary, shareText, verdict, duelHash, duelLink, duelMessage, ghostFound, ghostDots, ghostMysteryReached, mysteryLine, parseDuel, parseDuelHash, parseDuelResult, shortName } from "../../src/duelcore.ts";
 import { buildRun, parseQueue } from "../../src/runcore.ts";
 
 // #349 Duels par lien : lien, run figé (fantôme), messages, course
@@ -52,13 +52,10 @@ test("course : mots du fantôme à l'heure enregistrée, merge final signalé", 
   assert.equal(ghostFound(ghost, 10 ** 9), 8);
   assert.equal(ghostMysteryReached(ghost, 64999), false);
   assert.equal(ghostMysteryReached(ghost, 65000), true);
-  assert.equal(ghostMark(ghost, 8), 3 / 8);
-  assert.equal(ghostMark({ ...ghost, mysteryMs: null }, 8), null);
   assert.equal(ghostMysteryReached({ ...ghost, mysteryMs: null }, 10 ** 9), false);
   assert.equal(mysteryLine(ghost, "1:05"), "rebase_queen a trouvé le merge final (1:05)");
-  assert.equal(laneFill(4, 8), 0.5);
-  assert.equal(laneFill(9, 8), 1);
-  assert.equal(laneFill(1, 0), 0);
+  assert.deepEqual([0, 3, 4, 7, 8, 12, 16, 99].map((f) => ghostDots(f, 16)), [0, 0, 1, 1, 2, 3, 4, 4]);
+  assert.equal(ghostDots(1, 0), 0);
   assert.equal(shortName("rebase_queen#2222"), "rebase_queen");
 });
 

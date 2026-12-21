@@ -1839,27 +1839,38 @@ html.reduce-motion .rebase-toast { animation: lbfade 2.4s linear forwards !impor
 .pf-online-why a { color: inherit; text-decoration: underline; display: inline-block; padding: .35rem 0; }
 
 /* #349 Duel par lien : carte d'en-tête, deux pistes (toi / fantôme), message d'un lien qui n'ouvre rien */
-.duel-hud { margin: .4rem 0 .6rem; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg2); display: flex; flex-direction: column; gap: .4rem; }
-.duel-card { margin: 0; font: .85rem var(--mono); }
-.duel-card b { color: var(--info); }
-.duel-sub { margin: 0; font-size: .78rem; color: var(--muted); }
-.race { display: flex; flex-direction: column; gap: .5rem; }
-.lane { display: grid; grid-template-columns: 4.2rem 1fr 3rem; align-items: center; gap: .5rem; font: .75rem var(--mono); min-height: 1.6rem; }
-.lane .who { display: flex; align-items: center; gap: .25rem; color: var(--muted); }
-.lane .gh { width: 1rem; height: 1rem; }
-.lane .cnt { text-align: right; color: var(--muted); }
-.lane .track { position: relative; height: 1.1rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--bg3); }
-.lane .fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px; transition: width .5s ease; }
-.lane.me .fill { background: var(--ours); }
-.lane.ghost .fill { background: repeating-linear-gradient(90deg, #8b949e55 0 6px, #8b949e22 6px 12px); border: 1px dashed var(--muted); }
-.lane .mark { position: absolute; top: -.4rem; width: 3px; height: 1.9rem; margin-left: -1px; background: var(--gold); border-radius: 2px; opacity: 0; }
-.lane .mark.on { opacity: 1; }
-.ghostpop { margin: 0; min-height: 1.1rem; font: 700 .75rem var(--mono); opacity: 0; }
-.ghostpop.show { animation: ghostpop 3s ease forwards; }
-@keyframes ghostpop { 0%, 100% { opacity: 0; } 10%, 85% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .lane .fill { transition: none; } .ghostpop.show { animation: none; opacity: 1; } }
-html.reduce-motion .lane .fill { transition: none !important; }
-html.reduce-motion .ghostpop.show { animation: none !important; opacity: 1; }
+/* #372 Bande fantôme : 40 px, deux rails git, 4 points + 1 losange or ; messages éphémères par-dessus */
+.ghost-band { position: relative; box-sizing: border-box; height: 40px; margin: .3rem 0 .4rem; display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg2); transition: box-shadow .3s; }
+.ghost-band .rails { flex: 1; min-width: 0; display: grid; grid-template-rows: 1fr 1fr; padding: 0 .6rem; }
+.rail { display: flex; align-items: center; gap: .5rem; font: 700 .68rem var(--mono); }
+.rail .who { width: 2.6rem; flex: none; }
+.rail.me { color: var(--ours); }
+.rail.ghost { color: #a371f7; }
+.rail .pts { position: relative; flex: 1; display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.rail .pts::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dotted currentColor; opacity: .4; }
+.rail .dot { position: relative; width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; background: var(--bg2); border: 2px solid currentColor; opacity: .5; }
+.rail .dot.on { background: currentColor; opacity: 1; }
+.rail .dot.new { animation: ghostring .6s ease-out; }
+.rail .gem { position: relative; width: 12px; height: 12px; color: var(--muted); opacity: .6; display: inline-flex; }
+.rail .gem svg { width: 100%; height: 100%; }
+.rail .gem.on { color: var(--gold); opacity: 1; }
+@keyframes ghostring { 0% { box-shadow: 0 0 0 0 currentColor; } 100% { box-shadow: 0 0 0 7px transparent; } }
+.ghost-ask { flex: none; width: 44px; border: 0; border-left: 1px solid var(--line); border-radius: 0 var(--radius) var(--radius) 0; background: transparent; color: var(--muted); font: 800 .85rem var(--mono); cursor: pointer; }
+.ghost-ask:focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }
+.ghost-msg { position: absolute; inset: 0; margin: 0; padding: 0 .6rem; display: none; align-items: center; border-radius: var(--radius); background: var(--bg2); font: 700 .72rem/1.15 var(--mono); }
+.ghost-msg.show { display: flex; animation: ghostmsg .25s ease-out; }
+.ghost-msg.me { color: var(--ours); }
+.ghost-msg.ghost { color: #a371f7; }
+.ghost-msg.gem { color: var(--gold); }
+.ghost-msg.intro { color: var(--info); }
+@keyframes ghostmsg { from { opacity: 0; } to { opacity: 1; } }
+.ghost-band.flash-me { box-shadow: 0 0 0 2px var(--ours); }
+.ghost-band.flash-ghost { box-shadow: 0 0 0 2px #a371f7; }
+.ghost-help { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg2); font-size: .78rem; box-shadow: 0 4px 14px #0006; }
+.ghost-help[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .rail .dot.new, .ghost-msg.show { animation: none; } .ghost-band { transition: none; } }
+html.reduce-motion .rail .dot.new, html.reduce-motion .ghost-msg.show { animation: none !important; }
+html.reduce-motion .ghost-band { transition: none !important; }
 .duel-msg { max-width: 34rem; margin: 2rem auto; padding: 0 1rem; display: flex; flex-direction: column; gap: .8rem; }
 .duel-msg h2 { margin: 0; font: 800 1.1rem var(--mono); }
 .duel-msg p { margin: 0; }
