@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { QUEUE_MAX, buildRun, dequeue, enqueue, fmtMetric, fmtNumber, fmtTime, newClientId, parseQueue, rebaseMessage, reflog, withPending } from "../../src/runcore.ts";
+import { QUEUE_MAX, buildRun, dequeue, enqueue, fmtMetric, fmtNumber, fmtTime, newClientId, parseQueue, rebaseMessage, reflog, scopeSub, withPending } from "../../src/runcore.ts";
 
 // #347 Envoi des runs, file hors ligne, historique des essais
 const result = { score: 1870, stars: 2, durationMs: 262_400, mysteryMs: 115_000, wordTimesMs: [5000, 12_000, 300_000] };
@@ -75,4 +75,13 @@ test("formats : nombres et temps", () => {
   assert.equal(fmtTime(0), "0:00");
   assert.equal(fmtMetric("score", 1870), "1\u202f870");
   assert.equal(fmtMetric("time", 262_400), "4:22");
+});
+
+// #348 Classements Branche et Général : sous-titres
+test("sous-titre du classement selon le périmètre", () => {
+  const p = { where: "Git · grille 3", branch: "Git", grids: 5, players: 1306, metric: "score" };
+  assert.equal(scopeSub("grid", p), "Git · grille 3 · 1\u202f306 joueur·se·s · premier essai");
+  assert.equal(scopeSub("branch", p), "Branche Git · 5 grilles · 1\u202f306 joueur·se·s · somme des premiers essais");
+  assert.equal(scopeSub("overall", { ...p, players: 1 }), "Toutes les branches · 1 joueur·se · somme des premiers essais");
+  assert.match(scopeSub("branch", { ...p, grids: 1, metric: "time" }), /1 grille · .*plus de grilles jouées d'abord/);
 });

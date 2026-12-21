@@ -1837,6 +1837,10 @@ dialog.lb[open] { display: flex; }
 .lb-chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .lb-chip { min-height: 44px; padding: 0 .9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg3); color: var(--text); font: 700 .78rem var(--mono); cursor: pointer; }
 .lb-chip[aria-pressed="true"] { border-color: var(--info); color: var(--info); background: #58a6ff14; }
+.lb-tabs { display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: var(--bg3); border: 1px solid var(--line); }
+.lb-tab { flex: 1; min-height: 44px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: 700 .8rem var(--mono); cursor: pointer; }
+.lb-tab[aria-selected="true"] { background: #58a6ff22; color: var(--info); box-shadow: inset 0 0 0 1px var(--info); }
+.lb-tab:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
 .lb-status { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; color: var(--muted); font-size: .9rem; }
 .lb-status p { margin: 0; }
 .lb-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; position: relative; font: .82rem var(--mono); }
