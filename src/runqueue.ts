@@ -16,9 +16,9 @@ const deleted = () => {
   }
 };
 
-export function queueResult(gridId: string, r: Result): Run | null {
+export function queueResult(gridId: string, r: Result, duelCode?: string): Run | null {
   if (deleted()) return null;
-  const run = buildRun(gridId, GRID_VERSION, r, COMMIT || "dev", newClientId());
+  const run = buildRun(gridId, GRID_VERSION, r, COMMIT || "dev", newClientId(), duelCode);
   if (run) queueRun(run);
   return run;
 }

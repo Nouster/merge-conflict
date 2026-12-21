@@ -13,6 +13,8 @@ export interface Run {
   checks: number;
   wordTimesMs: number[];
   appVersion: string;
+  /** #349 Run joué contre le fantôme d'un lien de duel : le duel est clos (close_duel) une fois le run envoyé. */
+  duelCode?: string;
 }
 
 /** Un run prêt à être envoyé, d'après le résultat de la partie ; null si la durée manque (grille reprise d'une ancienne sauvegarde). */
@@ -22,6 +24,7 @@ export function buildRun(
   r: { score: number; stars: number; durationMs?: number; mysteryMs?: number; wordTimesMs?: number[] },
   appVersion: string,
   clientId: string,
+  duelCode?: string,
 ): Run | null {
   if (r.durationMs === undefined || !Number.isFinite(r.durationMs)) return null;
   const duration = Math.max(0, Math.round(r.durationMs));
@@ -35,6 +38,7 @@ export function buildRun(
     checks: Math.min(3, Math.max(0, r.stars)),
     wordTimesMs: (r.wordTimesMs ?? []).slice(0, 40).map((t) => Math.min(duration, Math.max(0, Math.round(t)))),
     appVersion,
+    ...(duelCode ? { duelCode } : {}),
   };
 }
 
@@ -54,7 +58,8 @@ const isRun = (x: unknown): x is Run => {
     typeof r.clientId === "string" && r.clientId.length > 0 && r.clientId.length <= 64 &&
     typeof r.gridId === "string" && r.gridId.length > 0 && r.gridId.length <= 64 &&
     n(r.version) && n(r.score) && n(r.durationMs) && (r.mysteryMs === null || n(r.mysteryMs)) && n(r.checks) && (r.checks as number) <= 3 &&
-    Array.isArray(r.wordTimesMs) && r.wordTimesMs.every(n) && typeof r.appVersion === "string"
+    Array.isArray(r.wordTimesMs) && r.wordTimesMs.every(n) && typeof r.appVersion === "string" &&
+    (r.duelCode === undefined || (typeof r.duelCode === "string" && /^[A-Z0-9]{5}$/.test(r.duelCode)))
   );
 };
 

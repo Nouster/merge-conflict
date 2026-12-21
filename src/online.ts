@@ -6,6 +6,7 @@ import { IS_DEVELOP } from "./env";
 import { ONLINE_KEY, playerName } from "./profile";
 import { handle, pseudoFor } from "./pseudocore";
 import BLOCKLIST from "./pseudo-blocklist.json";
+import { duelLink, parseDuel, parseDuelResult, type DuelLookup, type DuelResult } from "./duelcore";
 import { dequeue, withPending, type Attempt, type Metric, type Run, type SubmitReply } from "./runcore";
 import { loadRunQueue, saveRunQueue } from "./storage";
 
@@ -132,6 +133,8 @@ export async function deleteOnlineData(): Promise<void> {
 export interface Sent {
   run: Run;
   reply: SubmitReply;
+  /** #349 Le run jouait un duel : son résultat (écart A − B, vainqueur), null si le duel n'a pas pu être clos. */
+  duel?: DuelResult | null;
 }
 
 const rpc = <T>(fn: string, body: unknown) => token().then((t) => call<T>(`/rest/v1/rpc/${fn}`, body, t));
@@ -176,7 +179,8 @@ export function flushRuns(): Promise<Sent[]> {
       if (!(await ensureAccount())) return sent;
       for (const run of loadRunQueue()) {
         try {
-          sent.push({ run, reply: await submit(run) });
+          const reply = await submit(run);
+          sent.push({ run, reply, ...(run.duelCode ? { duel: await closeDuel(run.duelCode, run.clientId) } : {}) });
         } catch (e) {
           if (!(e instanceof HttpError && e.status === 400)) throw e;
         }
@@ -223,4 +227,39 @@ export async function fetchHistory(gridId: string): Promise<Attempt[]> {
   const rows = await rpc<{ attempt: number; score: number; duration_ms: number; mystery_ms: number | null; is_duel: boolean }[]>("my_runs", { p_grid_id: gridId });
   const server: Attempt[] = rows.map((r) => ({ attempt: r.attempt, score: r.score, durationMs: r.duration_ms, mysteryMs: r.mystery_ms, isDuel: r.is_duel }));
   return withPending(server.sort((a, b) => a.attempt - b.attempt), loadRunQueue(), gridId);
+}
+
+// ── #349 Duels par lien ────────────────────────────────────────────────────────────────
+
+/** Clôt le duel avec le run joué (null : le serveur le refuse, lien expiré ou déjà joué : rien à renvoyer). */
+async function closeDuel(code: string, clientId: string): Promise<DuelResult | null> {
+  try {
+    return parseDuelResult(await rpc<unknown>("close_duel", { p_code: code, p_client_id: clientId }));
+  } catch (e) {
+    if (e instanceof HttpError && e.status === 400) return null;
+    throw e;
+  }
+}
+
+/** Le lien d'un duel pour un de mes runs (déjà envoyé au serveur) ; null si le run n'est pas encore arrivé. */
+export async function createDuel(clientId: string): Promise<{ code: string; link: string } | null> {
+  await flushRuns();
+  await ensureAccount(true);
+  try {
+    const r = await rpc<{ code: string }>("create_duel", { p_client_id: clientId });
+    return { code: r.code, link: duelLink(location.href, r.code) };
+  } catch (e) {
+    if (e instanceof HttpError && e.status === 400) return null;
+    throw e;
+  }
+}
+
+/** Ouvre un lien de duel : le run figé de l'ami·e, ou la raison pour laquelle il ne s'ouvre pas. */
+export async function fetchDuel(code: string): Promise<DuelLookup> {
+  try {
+    await ensureAccount(true);
+    return parseDuel(await rpc<unknown>("get_duel", { p_code: code }));
+  } catch {
+    return { status: "offline" };
+  }
 }

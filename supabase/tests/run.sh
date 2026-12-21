@@ -8,6 +8,7 @@ psql -f tests/stub-auth.sql
 for f in migrations/*.sql; do psql -f "$f"; psql -f "$f"; done
 psql -f tests/rls.test.sql
 psql -f tests/runs.test.sql
+psql -f tests/duels.test.sql
 # grids.sql (généré depuis src/grids, #351) : valide et rejouable ; vidé ensuite pour ne pas gêner les tests ci-dessus
 psql -f grids.sql
 psql -f grids.sql
