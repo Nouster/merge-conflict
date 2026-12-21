@@ -3,6 +3,7 @@ import { discover, parseKnown, type TrackId } from "./musiccore";
 import type { Result } from "./types";
 import { parseByTheme } from "./headcore";
 import { withSave, withoutSave, type GameSave, type Saves } from "./savecore";
+import { enqueue, parseQueue, type Run } from "./runcore";
 
 // Le site de test garde sa propre progression : elle ne se mélange pas à celle de la production.
 const KEY = IS_DEVELOP ? "merge-conflict:develop:progress:v1" : "merge-conflict:progress:v1";
@@ -106,6 +107,25 @@ export const clearGridSave = (gridId: string) => {
   if (gridId in s) writeSaves(withoutSave(s, gridId));
 };
 
+// #347 Runs en attente d'envoi (hors ligne) : envoyés au retour du réseau
+const RUNS_KEY = IS_DEVELOP ? "merge-conflict:develop:runs-queue:v1" : "merge-conflict:runs-queue:v1";
+export function loadRunQueue(): Run[] {
+  try {
+    return parseQueue(JSON.parse(localStorage.getItem(RUNS_KEY) ?? "[]"));
+  } catch {
+    return [];
+  }
+}
+export function saveRunQueue(queue: Run[]) {
+  try {
+    if (queue.length) localStorage.setItem(RUNS_KEY, JSON.stringify(queue));
+    else localStorage.removeItem(RUNS_KEY);
+  } catch {
+    /* navigation privée */
+  }
+}
+export const queueRun = (run: Run) => saveRunQueue(enqueue(loadRunQueue(), run));
+
 /** git reset --hard : records, étoiles et HEAD effacés (le profil et les réglages restent). */
 export function resetProgress() {
   try {
@@ -115,6 +135,7 @@ export function resetProgress() {
     localStorage.removeItem(HEAD_SHOWN_KEY);
     localStorage.removeItem(SAVES_KEY);
     localStorage.removeItem(TRACKS_KEY);
+    localStorage.removeItem(RUNS_KEY);
     localStorage.setItem(SEEN_KEY, "{}");
   } catch {
     /* navigation privée */

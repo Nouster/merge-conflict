@@ -4,7 +4,7 @@ import { TOKEN_CAP, TOKEN_POINTS, comboReward, openingTokens } from "../../src/t
 import { readFileSync } from "node:fs";
 
 // config.ts dépend de Vite : on lit ses valeurs dans le source
-const config = readFileSync(new URL("../../src/config.ts", import.meta.url), "utf8");
+const config = readFileSync(new URL("../../src/config.ts", import.meta.url), "utf8") + readFileSync(new URL("../../src/scorecore.ts", import.meta.url), "utf8"); // le barème vit dans scorecore.ts
 
 // #277 Économie des jetons
 test("jetons de départ par niveau : 3, 2, 1", () => {

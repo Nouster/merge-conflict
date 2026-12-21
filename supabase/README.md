@@ -9,6 +9,11 @@
 3. Vérifier : nouvelle requête `select public.ping();` → `pong`.
 4. L'URL du projet et sa clé publishable vont dans `src/online.ts` (`PROJECTS`) et `.github/workflows/supabase-weekly.yml`.
 
+## Grilles et classement (#347, #351)
+- `grids.sql` : généré par `npm run grids:sql` depuis `src/grids` (id, branche, version, `max_score`, `min_duration_ms`) ; la CI échoue s'il est périmé. `submit_run` s'en sert pour refuser un score impossible. À rejouer à chaque nouvelle grille : la CI le fait toute seule après un push sur `develop` ou `main` si le secret `SUPABASE_DB_URL` existe (Settings → Secrets and variables → Actions ; même chaîne **Session pooler** que l'export), sinon on le colle dans l'éditeur SQL.
+- Fonctions du classement : `submit_run` (bornes, 30 envois / heure, rejouable grâce à `client_id`), `grid_leaderboard` (premiers essais seulement, métriques `score` / `time` / `mystery`), `my_runs` (historique du joueur). Aucune table n'est lisible directement.
+- Version d'une grille : `GRID_VERSION` (`src/scorecore.ts`). La monter si le contenu d'une grille change ses points : les clients qui ont l'ancienne version sont alors refusés.
+
 ## Export hebdomadaire (facultatif)
 Secrets du dépôt (Settings → Secrets and variables → Actions) :
 - `SUPABASE_DB_URL` : Supabase → **Connect → Session pooler** (chaîne `postgresql://…`, mot de passe de la base inclus).

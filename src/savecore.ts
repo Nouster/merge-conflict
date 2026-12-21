@@ -28,6 +28,10 @@ export interface GameSave {
   mysteryFound: boolean;
   mysteryBonus: number;
   mysteryEarly: boolean;
+  /** #347 Temps de jeu écoulé (ms), l'heure du merge final et celle de chaque mot trouvé : le run envoyé garde sa vraie durée après une reprise. */
+  elapsedMs?: number;
+  mysteryMs?: number;
+  wordTimesMs?: number[];
   /** Mot et case sélectionnés. */
   current: { word: number; cell: string };
   cells: Record<string, SavedCell>;
@@ -85,6 +89,9 @@ export function parseSave(raw: unknown, cellKeys: readonly string[], wordCount: 
       mysteryFound: s.mysteryFound as boolean,
       mysteryBonus: s.mysteryBonus as number,
       mysteryEarly: s.mysteryEarly as boolean,
+      ...(nat(s.elapsedMs) ? { elapsedMs: s.elapsedMs as number } : {}),
+      ...(nat(s.mysteryMs) ? { mysteryMs: s.mysteryMs as number } : {}),
+      ...(Array.isArray(s.wordTimesMs) && s.wordTimesMs.length <= 60 && s.wordTimesMs.every(nat) ? { wordTimesMs: s.wordTimesMs as number[] } : {}),
       current: { word: cur.word as number, cell: cur.cell },
       cells: outCells,
       words: outWords,

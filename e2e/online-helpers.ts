@@ -5,7 +5,24 @@ export interface FakeServer {
   calls: { path: string; body: unknown; auth?: string }[];
 }
 
-export async function fakeSupabase(page: Page, opts: { down?: boolean } = {}): Promise<FakeServer> {
+/** #347 Réponses du faux serveur pour l'envoi des runs, le classement et l'historique. */
+export interface FakeRuns {
+  /** submit_run : réponse (défaut : premier essai, rang 1) ; `status` ≠ 200 : le serveur refuse ou ne répond pas. */
+  submit?: { reply?: object; status?: number; body?: string };
+  /** grid_leaderboard : lignes par métrique (score, time, mystery). */
+  board?: Partial<Record<"score" | "time" | "mystery", object[]>>;
+  /** my_runs : essais du joueur. */
+  history?: object[];
+}
+
+export const BOARD = [
+  { rank: 1, hash: "a3f9c1e", pseudo: "segfault", tag: "1111", value: 2480, is_me: false, total: 128 },
+  { rank: 2, hash: "7be2d04", pseudo: "rebase_queen", tag: "2222", value: 2310, is_me: false, total: 128 },
+  { rank: 3, hash: "c41f8aa", pseudo: "null_ptr", tag: "3333", value: 2190, is_me: false, total: 128 },
+  { rank: 5, hash: "5d2a6f1", pseudo: "ghost", tag: "4821", value: 1870, is_me: true, total: 128 },
+];
+
+export async function fakeSupabase(page: Page, opts: { down?: boolean; runs?: FakeRuns } = {}): Promise<FakeServer> {
   const server: FakeServer = { calls: [] };
   await page.addInitScript(() => ((window as unknown as { __MC_ONLINE__: boolean }).__MC_ONLINE__ = true));
   await page.route("https://*.supabase.co/**", async (route) => {
@@ -17,6 +34,16 @@ export async function fakeSupabase(page: Page, opts: { down?: boolean } = {}): P
     if (path === "/auth/v1/signup") return json({ access_token: "jwt-1", refresh_token: "r-1", expires_in: 3600 });
     if (path === "/rest/v1/rpc/set_pseudo") return json({ pseudo: (req.postDataJSON() as { p_pseudo: string }).p_pseudo, tag: "4821", accepted: true });
     if (path === "/rest/v1/rpc/delete_me") return route.fulfill({ status: 204, body: "" });
+    const runs = opts.runs;
+    if (runs && path === "/rest/v1/rpc/submit_run") {
+      if (runs.submit?.status && runs.submit.status !== 200) return route.fulfill({ status: runs.submit.status, contentType: "application/json", body: runs.submit.body ?? "" });
+      return json(runs.submit?.reply ?? { attempt: 1, ranked: true, rank: 1, total: 1, beaten: 0, nearest: null });
+    }
+    if (runs && path === "/rest/v1/rpc/grid_leaderboard") {
+      const metric = (req.postDataJSON() as { p_metric: "score" | "time" | "mystery" }).p_metric;
+      return json(runs.board?.[metric] ?? runs.board?.score ?? []);
+    }
+    if (runs && path === "/rest/v1/rpc/my_runs") return json(runs.history ?? []);
     return route.fulfill({ status: 404, body: "" });
   });
   return server;

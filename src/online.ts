@@ -6,6 +6,8 @@ import { IS_DEVELOP } from "./env";
 import { ONLINE_KEY, playerName } from "./profile";
 import { handle, pseudoFor } from "./pseudocore";
 import BLOCKLIST from "./pseudo-blocklist.json";
+import { dequeue, withPending, type Attempt, type Metric, type Run, type SubmitReply } from "./runcore";
+import { loadRunQueue, saveRunQueue } from "./storage";
 
 /** Projets Supabase (clé publishable : publique par nature, la sécurité est dans les règles SQL). */
 const PROJECTS = {
@@ -53,6 +55,13 @@ export const onlineHandle = (s = loadOnline()) => (s.pseudo && s.tag ? handle(s.
  */
 const blockedInTests = () => navigator.webdriver && !(window as { __MC_ONLINE__?: boolean }).__MC_ONLINE__;
 
+/** Réponse d'erreur du serveur : un 400 (règle SQL refusée) ne sert à rien de le renvoyer. */
+export class HttpError extends Error {
+  constructor(path: string, readonly status: number, readonly body = "") {
+    super(`${path}: ${status}`);
+  }
+}
+
 async function call<T>(path: string, body: unknown, token?: string): Promise<T> {
   if (blockedInTests()) throw new Error("online disabled in automated tests");
   const res = await fetch(`${URL_}${path}`, {
@@ -60,8 +69,8 @@ async function call<T>(path: string, body: unknown, token?: string): Promise<T> 
     headers: { apikey: KEY, "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(`${path}: ${res.status}`);
   const text = await res.text();
+  if (!res.ok) throw new HttpError(path, res.status, text);
   return (text ? JSON.parse(text) : null) as T;
 }
 
@@ -113,5 +122,95 @@ export async function ensureAccount(force = false): Promise<string | null> {
 export async function deleteOnlineData(): Promise<void> {
   const s = loadOnline();
   if (s.session) await call("/rest/v1/rpc/delete_me", {}, await token());
+  saveRunQueue([]); // rien ne doit repartir au serveur après l'effacement
   saveOnline({ deleted: true });
+}
+
+// ── #347 Envoi des runs, classement, historique ────────────────────────────────────────
+
+/** Résultat d'envoi d'un run (premier essai classé : rang et joueurs doublés). */
+export interface Sent {
+  run: Run;
+  reply: SubmitReply;
+}
+
+const rpc = <T>(fn: string, body: unknown) => token().then((t) => call<T>(`/rest/v1/rpc/${fn}`, body, t));
+
+async function submit(run: Run): Promise<SubmitReply> {
+  const body = {
+    p_grid_id: run.gridId,
+    p_grid_version: run.version,
+    p_score: run.score,
+    p_duration_ms: run.durationMs,
+    p_mystery_ms: run.mysteryMs,
+    p_checks: run.checks,
+    p_word_times_ms: run.wordTimesMs,
+    p_app_version: run.appVersion,
+    p_client_id: run.clientId,
+  };
+  try {
+    return await rpc<SubmitReply>("submit_run", body);
+  } catch (e) {
+    // Joueur effacé côté serveur (ou jamais créé) : on le recrée, puis un seul nouvel essai
+    if (e instanceof HttpError && e.status === 400 && e.body.includes("unknown player")) {
+      await syncPseudo();
+      return rpc<SubmitReply>("submit_run", body);
+    }
+    throw e;
+  }
+}
+
+let flushing: Promise<Sent[]> | null = null;
+
+/**
+ * Envoie les runs en attente, dans l'ordre (le serveur numérote les essais dans l'ordre d'arrivée).
+ * Réseau coupé ou serveur en panne : la file est gardée pour plus tard. Run refusé par une règle du serveur
+ * (400) : abandonné. Joueur qui a supprimé ses données : rien n'est envoyé.
+ */
+export function flushRuns(): Promise<Sent[]> {
+  if (flushing) return flushing;
+  flushing = (async () => {
+    const sent: Sent[] = [];
+    if (!loadRunQueue().length || loadOnline().deleted) return sent;
+    try {
+      if (!(await ensureAccount())) return sent;
+      for (const run of loadRunQueue()) {
+        try {
+          sent.push({ run, reply: await submit(run) });
+        } catch (e) {
+          if (!(e instanceof HttpError && e.status === 400)) throw e;
+        }
+        saveRunQueue(dequeue(loadRunQueue(), run.clientId));
+      }
+    } catch {
+      /* hors ligne ou serveur indisponible : la file est gardée, nouvel essai plus tard */
+    }
+    return sent;
+  })().finally(() => (flushing = null));
+  return flushing;
+}
+
+export interface Row {
+  rank: number;
+  hash: string;
+  pseudo: string;
+  tag: string;
+  value: number;
+  isMe: boolean;
+  total: number;
+}
+
+/** Classement d'une grille : les premiers essais, plus la ligne du joueur s'il est plus bas. */
+export async function fetchLeaderboard(gridId: string, metric: Metric): Promise<Row[]> {
+  await ensureAccount(true);
+  const rows = await rpc<{ rank: number; hash: string; pseudo: string; tag: string; value: number; is_me: boolean; total: number }[]>("grid_leaderboard", { p_grid_id: gridId, p_metric: metric, p_limit: 50 });
+  return rows.map((r) => ({ rank: r.rank, hash: r.hash, pseudo: r.pseudo, tag: r.tag, value: r.value, isMe: r.is_me, total: r.total }));
+}
+
+/** Tous les essais du joueur sur la grille, suivis de ceux encore en attente d'envoi. */
+export async function fetchHistory(gridId: string): Promise<Attempt[]> {
+  await ensureAccount(true);
+  const rows = await rpc<{ attempt: number; score: number; duration_ms: number; mystery_ms: number | null; is_duel: boolean }[]>("my_runs", { p_grid_id: gridId });
+  const server: Attempt[] = rows.map((r) => ({ attempt: r.attempt, score: r.score, durationMs: r.duration_ms, mysteryMs: r.mystery_ms, isDuel: r.is_duel }));
+  return withPending(server.sort((a, b) => a.attempt - b.attempt), loadRunQueue(), gridId);
 }

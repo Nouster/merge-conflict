@@ -1,5 +1,6 @@
 import BRANCHES from "./branches.json";
 import { IS_DEVELOP } from "./env";
+import { SCORE } from "./scorecore";
 import type { Grid, LevelRules, Theme } from "./types";
 
 export const LEVELS: LevelRules[] = [
@@ -16,18 +17,8 @@ export const LEVELS: LevelRules[] = [
 export const THEMES: Theme[] = (BRANCHES as Theme[]).map((t) => ({ ...t, available: t.available || (IS_DEVELOP && !!t.preview) }));
 export const isOpen = (theme: string) => THEMES.some((t) => t.id === theme && t.available);
 
-/** Barème */
-export const SCORE = {
-  wordBase: 50,
-  perLetter: 10,
-  combo: [1, 1, 1.5, 2, 2.5, 3], // multiplicateur selon le nombre de mots réussis d'affilée
-  wordError: 20, // niveau 2 : mot complet mais faux
-  mergeConflict: 30, // niveau 3 : chaque mot faux au moment du merge
-  mysteryBase: 300,
-  mysteryEarlyMax: 700, // bonus maximal si le merge final est trouvé avec la grille vide
-  mysteryWrong: 100,
-  tokenLeft: 100,
-};
+/** Barème (défini dans scorecore.ts : lu aussi par les scripts, sans navigateur) */
+export { SCORE };
 
 /** Paliers du combo (#127) : de plus en plus osé, du multiplicateur ×1.5 à ×3. */
 export const COMBO_TIERS: Record<number, string> = { 1.5: "fast-forward", 2: "--amend", 2.5: "--no-verify", 3: "git push --force" };

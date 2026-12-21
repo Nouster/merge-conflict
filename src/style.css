@@ -1825,5 +1825,49 @@ html.reduce-motion .gg-spark, html.reduce-motion .gg-pulse3 { display: none; ani
 .pf-online-confirm p { margin: .3rem 0 .6rem; font-size: .85rem; line-height: 1.5; color: var(--muted); }
 .pf-online-confirm .btn { min-height: 44px; }
 .pf-online-note { margin: .4rem 0 0; }
+
+/* #347 Classement (git log --rank) et historique (git reflog) */
+dialog.lb { width: min(94vw, 480px); max-height: min(92vh, 720px); padding: 1rem; display: flex; flex-direction: column; gap: .7rem; }
+dialog.lb[open] { display: flex; }
+.lb-top { display: flex; align-items: center; gap: .5rem; }
+.lb-top h2 { margin: 0; font: 800 1rem var(--mono); flex: 1; }
+.lb-back { all: unset; box-sizing: border-box; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; border-radius: 9px; border: 1px solid var(--line); background: var(--bg3); color: var(--text); font: 700 1.1rem var(--mono); }
+.lb-body { display: flex; flex-direction: column; gap: .6rem; overflow: auto; min-height: 8rem; }
+.lb-sub { margin: 0; font: .78rem/1.4 var(--mono); color: var(--muted); }
+.lb-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.lb-chip { min-height: 44px; padding: 0 .9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg3); color: var(--text); font: 700 .78rem var(--mono); cursor: pointer; }
+.lb-chip[aria-pressed="true"] { border-color: var(--info); color: var(--info); background: #58a6ff14; }
+.lb-status { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; color: var(--muted); font-size: .9rem; }
+.lb-status p { margin: 0; }
+.lb-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; position: relative; font: .82rem var(--mono); }
+.lb-log::before { content: ""; position: absolute; left: 16px; top: 22px; bottom: 22px; width: 2px; background: var(--line); }
+.lb-row { display: grid; grid-template-columns: 22px 38px 1fr auto; gap: 8px; align-items: center; min-height: 44px; padding: 0 6px; border-radius: 8px; position: relative; }
+.lb-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); justify-self: center; background: var(--bg2); position: relative; z-index: 1; }
+.lb-rk { color: var(--muted); font-size: .75rem; }
+.lb-hash { color: var(--gold); font-size: .72rem; margin-right: 6px; }
+.lb-name { min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 420px) { .lb-hash { display: block; margin: 0; } .lb-row { grid-template-columns: 18px 30px 1fr auto; gap: 6px; } }
+.lb-v { font-weight: 700; white-space: nowrap; }
+.lb-row.me { background: #3fb9501a; outline: 1px solid #3fb95066; }
+.lb-row.me .lb-dot { border-color: var(--ours); background: var(--ours); }
+.lb-row.p1 .lb-dot { border-color: var(--gold); background: var(--gold); }
+.lb-row.gap { min-height: 26px; color: var(--muted); grid-template-columns: 22px 1fr; }
+.lb-rebase { position: relative; z-index: 2; background: #0d1117; }
+.lb-ref { grid-template-columns: 22px 1fr auto; padding-block: .35rem; }
+.lb-mu { color: var(--muted); font-size: .72rem; }
+.lb-tag { font: 800 .6rem var(--mono); padding: 1px 6px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.lb-tag.rk { color: #0d1117; background: var(--info); }
+.lb-tag.pb { color: #0d1117; background: var(--gold); }
+.lb-tag.du { color: var(--ours); border: 1px solid var(--ours); }
+.lb-tag.wait { color: var(--muted); border: 1px dashed var(--muted); }
+.lb-foot { display: flex; justify-content: center; }
+.lb-switch { min-height: 44px; }
+.lb-chip:focus-visible, .lb-back:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+/* « rebase +N ↑ tu doubles … » : puce en bas de l'écran de fin, ~2,4 s (role="status") */
+.rebase-toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 5; margin: 0; max-width: 92vw; font: 800 .85rem var(--mono); background: #0d1117; border: 1px solid var(--ours); color: var(--ours); padding: .5rem .9rem; border-radius: 999px; pointer-events: none; animation: lbtoast 2.4s ease forwards; }
+@keyframes lbtoast { 0% { opacity: 0; transform: translate(-50%, 10px); } 12%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .rebase-toast { animation: lbfade 2.4s linear forwards !important; } @keyframes lbfade { 0%, 100% { opacity: 0; } 12%, 80% { opacity: 1; } } }
+html.reduce-motion .rebase-toast { animation: lbfade 2.4s linear forwards !important; }
+
 .pf-online-why { margin: 0 0 .6rem; font-size: .8rem; line-height: 1.5; color: #d29922; }
 .pf-online-why a { color: inherit; text-decoration: underline; display: inline-block; padding: .35rem 0; }
