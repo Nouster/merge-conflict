@@ -47,7 +47,7 @@ test("3/3 : en-tête du run, trois jobs verts, trois checks allumés, récapitul
   await expect(end.locator(".ci-tile.score")).toContainText(`points · dont +${tokens * 100} de jetons gardés`);
   await expect(end.locator(".ci-best")).toHaveText("🏆 Nouveau record sur cette grille");
   await expect(end.locator(".ci-streak b")).toContainText(String(g.words.length));
-  await expect(end.locator(".facts summary")).toHaveText(`Relire les anecdotes (${g.words.length + 1})`);
+  await expect(end.locator(".facts")).toHaveCount(0); // #362 anecdotes et fiches : depuis l'écran des notions
   await expect(end.getByRole("button", { name: "Rejouer" })).toBeVisible();
   await expect(end.locator(".term")).toHaveCount(0); // plus de terminal git merge
 
