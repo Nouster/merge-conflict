@@ -81,6 +81,9 @@ export function gitGraph(
     /** #262 Niveaux dépliés (« theme:niveau ») et niveaux dont toutes les grilles jouées sont montrées. Par défaut : le niveau en cours. */
     open?: ReadonlySet<string>;
     showAll?: ReadonlySet<string>;
+    /** #374 Branches pliées : elles ne gardent que leur en-tête, qui les plie ou les déplie. */
+    folded?: ReadonlySet<string>;
+    onFold?: (theme: string) => void;
     onToggle?: (key: string, what: "open" | "all") => void;
     /** #319 Où se pose HEAD (la dernière grille jouée) ; `from` : la position montrée la dernière fois, pour animer le déplacement. */
     head?: { pos: HeadPos | null; fromHistory: boolean; from?: string | null };
@@ -117,6 +120,7 @@ export function gitGraph(
     1 +
     THEMES.reduce((n, t) => {
       if (!t.available) return n + 1;
+      if (opts.folded?.has(t.id)) return n + 1;
       const ls = levelsOf(t.id, (id) => Boolean(progress[id]));
       return n + 2 + ls.reduce((m, l) => m + 1 + (isMulti(l.info) && isOpen(t.id, l.level) ? 3 : 0), 0);
     }, 0) +
@@ -139,27 +143,41 @@ export function gitGraph(
     const color = t.color;
     const levels = t.available ? levelsOf(t.id, (id) => Boolean(progress[id])) : [];
     const forkRow = rows.length;
+    const lineStart = lines.length;
+    const folded = t.available && Boolean(opts.folded?.has(t.id));
+    const doneLevels = levels.filter((l) => l.info.full).length;
+    const complete = levels.length > 0 && doneLevels === levels.length;
     // courbe : main → voie de la branche
     seg(`left: var(--main); top: ${c(forkRow - 1)}; width: calc(var(--lane) * ${lane}); height: var(--row); border-top: 2px solid ${color}; border-right: 2px solid ${color}; border-top-right-radius: 10px`, forkRow - 0.5, "gg-fork");
     const total = t.available ? fichesOf(t.id).length : 0;
     const unlocked = t.available ? unlockedNotions(t.id).length : 0;
-    row(
-      h(
-        "li",
-        { class: `gg-row gg-branch${t.available ? "" : " locked"}`, style: `--c: ${color}` },
-        node(lane, "branch", color),
-        h(
-          "span",
-          { class: "gg-txt" },
-          h("span", { class: "gg-msg muted" }, t.name),
-          h("span", { class: "gg-pill gg-ref" }, t.branch),
-          t.available ? h("span", { class: "gg-pill" }, `${unlocked}/${total} notions`) : h("span", { class: "gg-pill" }, "🔒 bientôt"),
-        ),
-      ),
+    const status = !t.available
+      ? h("span", { class: "gg-pill" }, "🔒 bientôt")
+      : !folded
+        ? h("span", { class: "gg-pill" }, `${unlocked}/${total} notions`)
+        : complete
+          ? h("span", { class: "gg-pill mrg" }, `✓ merged ${doneLevels}/${levels.length}`)
+          : h("span", { class: "gg-pill" }, `${doneLevels}/${levels.length} niveaux`);
+    const label = h(
+      "span",
+      { class: "gg-txt" },
+      h("span", { class: "gg-msg muted" }, t.name),
+      h("span", { class: "gg-pill gg-ref" }, t.branch),
+      status,
+      t.available ? h("span", { class: "gg-caret", "aria-hidden": "true" }, folded ? "▸" : "▾") : null,
     );
+    const head = node(lane, folded && complete ? "done" : "branch", color);
+    if (t.available) {
+      // #374 toute la ligne de titre plie ou déplie la branche
+      const btn = h("button", { class: "gg-row gg-branch", type: "button", "aria-expanded": String(!folded), style: `--c: ${color}` }, head, label);
+      btn.addEventListener("click", () => opts.onFold?.(t.id));
+      const li = h("li", { class: "gg-li gg-bhead" }, btn);
+      li.dataset.head = t.id;
+      row(li);
+    } else row(h("li", { class: "gg-row gg-branch locked", style: `--c: ${color}` }, head, label));
     let prev = forkRow;
     let prevInfo: LevelInfo | null = null;
-    for (const lv of levels) {
+    for (const lv of folded ? [] : levels) {
       const { info } = lv;
       const key = keyOf(t.id, lv.level);
       const infoBefore = levelInfo(info.ids, (id) => Boolean(before ? before[id] : progress[id]));
@@ -320,7 +338,7 @@ export function gitGraph(
       prevInfo = info;
       for (const inc of opts.incidents ?? []) if (inc.theme === t.id && inc.level === lv.level) hotfixRow(inc, lane, rows.length - 1);
     }
-    if (t.available && levels.length && levels.every((l) => l.info.full)) {
+    if (!folded && complete && t.available) {
       // Des branches hotfix sous le dernier niveau : la branche descend jusqu'à elles avant de rejoindre main
       if (rows.length - 1 > prev) {
         seg(`left: calc(${x(lane)} - 1px); top: ${c(prev)}; height: calc(var(--row) * ${rows.length - 1 - prev}); border-left: 2px solid ${color}`, rows.length - 1);
@@ -346,6 +364,12 @@ export function gitGraph(
         ),
       );
     }
+    // #374 à quelle branche appartient chaque pièce (pour les animations de pliage)
+    rows.slice(forkRow).forEach((r) => (r.dataset.br = t.id));
+    lines.slice(lineStart).forEach((l, n) => {
+      l.dataset.br = t.id;
+      if (n === 0) l.dataset.fork = "1";
+    });
   });
   /** #173 Branche hotfix/incident-<n>, sur une voie à droite de sa branche, partie du commit du niveau (ligne `from`). */
   function hotfixRow(inc: GraphIncident, lane: number, from: number) {

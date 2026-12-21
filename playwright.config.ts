@@ -1,11 +1,16 @@
+import { readFileSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
 const done = JSON.stringify({ init: "done", hintsOff: true, tips: [], met: [], read: [] });
+// #374 Les tests partent avec toutes les branches dépliées (branches.spec teste le pliage)
+const folds = JSON.stringify(
+  Object.fromEntries((JSON.parse(readFileSync("src/branches.json", "utf8")) as { id: string }[]).map((b) => [b.id, false])),
+);
 const onboarded = {
   cookies: [],
   origins: [
-    { origin: "http://localhost:4173", localStorage: [{ name: "merge-conflict:onboarding:v1", value: done }] },
-    { origin: "http://localhost:4174", localStorage: [{ name: "merge-conflict:develop:onboarding:v1", value: done }] },
+    { origin: "http://localhost:4173", localStorage: [{ name: "merge-conflict:onboarding:v1", value: done }, { name: "merge-conflict:folds:v1", value: folds }] },
+    { origin: "http://localhost:4174", localStorage: [{ name: "merge-conflict:develop:onboarding:v1", value: done }, { name: "merge-conflict:develop:folds:v1", value: folds }] },
   ],
 };
 

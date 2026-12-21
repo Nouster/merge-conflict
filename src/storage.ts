@@ -1,4 +1,5 @@
 import { IS_DEVELOP } from "./env";
+import { parseFolds, type Folds } from "./foldcore";
 import { discover, parseKnown, type TrackId } from "./musiccore";
 import type { Result } from "./types";
 import { parseByTheme } from "./headcore";
@@ -126,6 +127,25 @@ export function saveRunQueue(queue: Run[]) {
 }
 export const queueRun = (run: Run) => saveRunQueue(enqueue(loadRunQueue(), run));
 
+// #374 Branches pliées du git graph (« thème → pliée »)
+const FOLDS_KEY = IS_DEVELOP ? "merge-conflict:develop:folds:v1" : "merge-conflict:folds:v1";
+
+export function loadFolds(): Folds {
+  try {
+    return parseFolds(JSON.parse(localStorage.getItem(FOLDS_KEY) ?? "{}"));
+  } catch {
+    return {};
+  }
+}
+
+export function saveFolds(folds: Folds) {
+  try {
+    localStorage.setItem(FOLDS_KEY, JSON.stringify(folds));
+  } catch {
+    /* navigation privée */
+  }
+}
+
 /** git reset --hard : records, étoiles et HEAD effacés (le profil et les réglages restent). */
 export function resetProgress() {
   try {
@@ -136,6 +156,7 @@ export function resetProgress() {
     localStorage.removeItem(SAVES_KEY);
     localStorage.removeItem(TRACKS_KEY);
     localStorage.removeItem(RUNS_KEY);
+    localStorage.removeItem(FOLDS_KEY);
     localStorage.setItem(SEEN_KEY, "{}");
   } catch {
     /* navigation privée */

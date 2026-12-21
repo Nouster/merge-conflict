@@ -13,6 +13,8 @@ import { ficheExists, fichesOf } from "./fiche";
 import { releaseDefis } from "./defis";
 import { checkDots, notionsLinkText, replayLabel } from "./endcore";
 import { playGraphIntro } from "./ggintro";
+import { bounce, collapse, expand } from "./fold";
+import { initFolds } from "./foldcore";
 import { gitGraph, headSpark, levelsOf, nextLevel, takeGraphDraw } from "./graph";
 import { resolveHead, posKey } from "./headcore";
 import { levelInfo, levelUnlocked, ringLabel, visibleGrids } from "./levelcore";
@@ -21,7 +23,7 @@ import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
 import { ensureStickersSeen, nextBadgeLine } from "./badges";
 import { ensureGradeSeen, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
-import { clearGridSave, discoverTrack, getHead, loadProgress, saveResult, setHead, takeHeadShown, takeHomeChanges } from "./storage";
+import { clearGridSave, discoverTrack, getHead, loadFolds, loadProgress, saveFolds, saveResult, setHead, takeHeadShown, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage, settingsPage, statsPage, stickersPage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
 import { muteButton } from "./mute";
@@ -251,10 +253,24 @@ function home() {
   let selected = { theme: first?.theme ?? THEMES[0].id, level: first?.level ?? 1, k: first?.grid ?? 1 };
   let drawNow = takeGraphDraw();
   let since = takeHomeChanges(progress);
+  // #374 Branches pliables : seule celle de HEAD est dépliée au départ, puis chaque branche garde son état
+  const branches = THEMES.filter((t) => t.available && levelsOf(t.id, () => false).length).map((t) => t.id);
+  const folds = initFolds(loadFolds(), branches, first?.theme);
+  saveFolds(folds);
+  const incidents = graphIncidents(hfState);
+  // un incident à corriger ou à voir se merger : sa branche reste montrée le temps de cette visite
+  const forced = new Set(incidents.filter((i) => i.playable || i.fresh).map((i) => i.theme));
+  const isFolded = (id: string) => folds[id] && !forced.has(id);
+  // grille gagnée dans une branche pliée : elle se déplie toute seule
+  const wonIn = branches.filter((id) => isFolded(id) && since.just.some((g) => ALL_GRIDS.some((x) => x.id === g && x.theme === id)));
   const build = (): HTMLElement =>
     gitGraph(progress, {
       initDone: loadOnboarding().init === "done",
       incidents: graphIncidents(hfState),
+      folded: new Set(branches.filter(isFolded)),
+      onFold: (id) => {
+        void setFolded([id], !isFolded(id)).then(() => graph.querySelector<HTMLElement>(`[data-head="${id}"] button`)?.focus({ preventScroll: true }));
+      },
       onIncident: (n, el) => {
         const card = hf.card(n, () => {
           detail.classList.remove("hf-side");
@@ -307,7 +323,59 @@ function home() {
     });
   let graph = build();
   markShown(hfState);
-  const themes = h("section", { class: "themes" }, h("h2", { class: "forkTitle" }, forkIcon(), h("span", { class: "fk-word" }, "Branches")), h("div", { class: "gg-layout" }, graph, detail));
+  /** Redessine le graph sans rejouer l'ouverture (`keep` : en gardant l'animation du niveau qui vient de changer). */
+  const redraw = (keep = false) => {
+    drawNow = false;
+    headFrom = null;
+    if (!keep) since = { just: [], before: progress };
+    const y = window.scrollY;
+    const fresh = build();
+    graph.replaceWith(fresh);
+    graph = fresh;
+    hf.watch();
+    window.scrollTo({ top: y });
+    select(selected.theme, selected.level, selected.k);
+    paintFoldAll();
+  };
+  let folding = false;
+  const setFolded = async (ids: string[], fold: boolean, keep = false) => {
+    const set = new Set(ids.filter((id) => isFolded(id) !== fold));
+    if (!set.size || folding) return;
+    folding = true;
+    try {
+      const reduced = reducedMotion();
+      if (fold && !reduced) await collapse(graph, set);
+      if (!graph.isConnected) return; // on a quitté l'accueil pendant l'animation
+      set.forEach((id) => {
+        folds[id] = fold;
+        forced.delete(id);
+      });
+      saveFolds(folds);
+      redraw(keep);
+      if (reduced) graph.animate([{ opacity: 0 }, { opacity: 1 }], 250);
+      else if (fold) bounce(graph, set);
+      else await expand(graph, set);
+    } finally {
+      folding = false;
+    }
+  };
+  const foldAll = h("button", { class: "gg-foldall", type: "button" });
+  const paintFoldAll = () => {
+    const any = branches.some((id) => !isFolded(id));
+    foldAll.innerHTML = octicon(any ? "fold" : "unfold");
+    foldAll.setAttribute("aria-label", any ? "Tout plier" : "Tout déplier");
+  };
+  paintFoldAll();
+  foldAll.addEventListener("click", () => {
+    if (folding) return;
+    const any = branches.some((id) => !isFolded(id));
+    document.querySelector(".stash-toast")?.remove();
+    const toast = h("p", { class: "rebase-toast stash-toast", role: "status" }, any ? "git stash" : "git stash pop");
+    document.body.append(toast);
+    window.setTimeout(() => toast.remove(), 1600);
+    void setFolded(branches, any);
+  });
+  const themes = h("section", { class: "themes" }, h("div", { class: "branches-head" }, h("h2", { class: "forkTitle" }, forkIcon(), h("span", { class: "fk-word" }, "Branches")), foldAll), h("div", { class: "gg-layout" }, graph, detail));
   const start = first ?? { theme: THEMES[0].id, level: 1, grid: 1 };
   select(start.theme, start.level, start.grid);
   // #262 Un niveau ou une branche vient de se terminer : le petit arpège
@@ -330,6 +398,13 @@ function home() {
   // #331 ouverture animée (Motion), puis l'étincelle de HEAD (#319) une fois le premier écran posé
   const intro = graph.classList.contains("gg-motion") ? playGraphIntro(graph, reducedMotion()) : Promise.resolve();
   const g0 = graph;
+  if (wonIn.length)
+    void intro.then(() =>
+      window.setTimeout(() => {
+        if (!g0.isConnected) return;
+        void setFolded(wonIn, false, true).then(() => graph.querySelector(".gg-just")?.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" }));
+      }, 500),
+    );
   void intro.then(() => g0.isConnected && headSpark(g0, headFrom)); // #319 l'étincelle suit le chemin de HEAD, de l'ancienne grille à la nouvelle
   // #174 Juste après git init : la dernière bulle désigne le commit initial sur main
   if (takeInitHomeTip()) {
