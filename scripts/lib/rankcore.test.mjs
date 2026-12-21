@@ -1,49 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chaseOf, gapSeconds, opponentHint, opponentLabel, parseOpponents, relativeDay, shortList, sortOpponents, topPercent } from "../../src/rankcore.ts";
+import { DUEL_PAGE, diffSquares, lastFive, opponentHint, opponentLabel, parseOpponents, relativeDay, shortHash, sortOpponents, sumOpponents, visibleDuels } from "../../src/rankcore.ts";
 
-// #364 Refonte du classement : écart, rang 1, Top %, adversaires de duel
-const line = (rank, value, isMe = false, pseudo = `p${rank}`) => ({ rank, pseudo, tag: "0001", value, isMe, total: 248 });
-
-test("Top % : arrondi vers le haut, jamais 0 ni plus de 100", () => {
-  assert.equal(topPercent(12, 248), 5);
-  assert.equal(topPercent(1, 248), 1);
-  assert.equal(topPercent(1, 100_000), 1);
-  assert.equal(topPercent(248, 248), 100);
-  assert.equal(topPercent(1, 0), 100);
-});
-
-test("écart au joueur à doubler : points au score, millisecondes au temps", () => {
-  const rows = [line(1, 5200), line(10, 5100), line(11, 5000, false, "kira"), line(12, 4820, true), line(13, 4790)];
-  const c = chaseOf(rows, "score");
-  assert.equal(c.rival.pseudo, "kira");
-  assert.equal(c.gap, 180);
-  assert.ok(Math.abs(c.ratio - 4820 / 5000) < 1e-9);
-  const t = chaseOf([line(1, 60_000), line(4, 90_000, false, "lin"), line(5, 97_400, true)], "time");
-  assert.equal(t.gap, 7400);
-  assert.equal(gapSeconds(t.gap), 8);
-  assert.ok(t.ratio < 1 && t.ratio > 0.9);
-  assert.equal(gapSeconds(0), 1);
-});
-
-test("premier du classement, ou absent : rien à doubler", () => {
-  assert.equal(chaseOf([line(1, 5000, true), line(2, 4000)], "score"), null);
-  assert.equal(chaseOf([line(1, 5000), line(2, 4000)], "score"), null);
-  assert.equal(chaseOf([line(3, 5000, true)], "score"), null, "aucun voisin devant dans la liste");
-});
-
-test("à égalité de rang, le rival est le plus proche avec un meilleur rang", () => {
-  const rows = [line(3, 900, false, "a"), line(4, 800, false, "b"), line(4, 800, false, "c"), line(4, 800, true, "me")];
-  assert.equal(chaseOf(rows, "score").rival.pseudo, "a");
-  assert.equal(chaseOf(rows, "score").gap, 100);
-});
-
-test("liste courte : une coupure là où les rangs ne se suivent pas", () => {
-  const rows = [line(1, 9), line(10, 8), line(11, 7), line(12, 6, true), line(13, 5)];
-  assert.deepEqual(shortList(rows).map((r) => (r ? r.rank : "⋮")), [1, "⋮", 10, 11, 12, 13]);
-  assert.deepEqual(shortList([line(1, 9, true), line(2, 8)]).map((r) => r.rank), [1, 2]);
-});
-
+// #364 #370 Classement face-à-face : adversaires, diffstat, indice, pagination, hash court
 const raw = (pseudo, wins, losses, last, duels = []) => ({ pseudo, tag: "0042", wins, losses, gap: 10, last, duels });
 test("adversaires : lecture défensive, 5 derniers résultats, entrées abîmées ignorées", () => {
   const list = parseOpponents([raw("kira", 3, 2, ["w", "l", "w", "w", "l", "w"], [{ grid_id: "git-1", res: "w", mine: 5, theirs: 4, at: "2026-12-20T10:00:00Z" }, { grid_id: 1 }]), { pseudo: 3 }, null, raw("lin", 1, 2, ["x", "l"])]);
@@ -60,7 +19,7 @@ test("adversaires : les plus serrés d'abord, puis les plus récents ; indice et
   assert.deepEqual(sortOpponents(a).map((o) => o.pseudo), ["new", "old", "kira", "far"]);
   assert.equal(opponentHint(a[0]), "");
   assert.equal(opponentHint(parseOpponents([raw("x", 1, 2, [])])[0]), "revanche ?");
-  assert.equal(opponentHint(a[1]), "à doubler");
+  assert.equal(opponentHint(a[1]), "à égalité");
   assert.equal(opponentLabel(a[3]), "kira#0042, 3 victoires, 2 défaites");
   assert.equal(opponentLabel(parseOpponents([raw("z", 1, 1, [])])[0]), "z#0042, 1 victoire, 1 défaite");
 });
@@ -71,4 +30,37 @@ test("date relative", () => {
   assert.equal(relativeDay("2026-12-20T08:00:00Z", now), "hier");
   assert.equal(relativeDay("2026-12-18T08:00:00Z", now), "il y a 3 j");
   assert.equal(relativeDay("", now), "");
+});
+
+test("diffstat : 5 carrés vert / rouge au prorata, au moins un de chaque côté quand les deux existent", () => {
+  assert.deepEqual(diffSquares(3, 2), { w: 3, l: 2 });
+  assert.deepEqual(diffSquares(1, 0), { w: 5, l: 0 });
+  assert.deepEqual(diffSquares(0, 4), { w: 0, l: 5 });
+  assert.deepEqual(diffSquares(1, 30), { w: 1, l: 4 });
+  assert.deepEqual(diffSquares(30, 1), { w: 4, l: 1 });
+  assert.deepEqual(diffSquares(0, 0), { w: 0, l: 0 });
+});
+
+test("résumé : somme des victoires et défaites", () => {
+  assert.deepEqual(sumOpponents(parseOpponents([raw("a", 3, 2, []), raw("b", 1, 2, [])])), { wins: 4, losses: 4 });
+});
+
+test("graphe : 5 derniers duels seulement, même avec 50 duels", () => {
+  const o = parseOpponents([raw("a", 30, 20, Array.from({ length: 50 }, (_, i) => (i % 2 ? "w" : "l")))])[0];
+  assert.equal(lastFive(o).length, 5);
+});
+
+test("détail : 10 duels, puis 10 de plus, jamais plus que le total", () => {
+  assert.equal(DUEL_PAGE, 10);
+  assert.equal(visibleDuels(25, 1), 10);
+  assert.equal(visibleDuels(25, 2), 20);
+  assert.equal(visibleDuels(25, 3), 25);
+  assert.equal(visibleDuels(4, 1), 4);
+});
+
+test("hash court : 7 premiers caractères de l'identifiant, repli stable sans identifiant", () => {
+  const [o] = parseOpponents([raw("a", 1, 0, ["w"], [{ id: "5d2a6f1e-aaaa-bbbb-cccc-000000000000", grid_id: "git-1", res: "w", mine: 2, theirs: 1, at: "2026-12-20T10:00:00Z" }, { grid_id: "git-1", res: "w", mine: 2, theirs: 1, at: "2026-12-20T10:00:00Z" }])]);
+  assert.equal(shortHash(o.duels[0]), "5d2a6f1");
+  assert.match(shortHash(o.duels[1]), /^[0-9a-f]{7}$/);
+  assert.equal(shortHash(o.duels[1]), shortHash({ ...o.duels[1] }));
 });

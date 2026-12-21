@@ -1,4 +1,4 @@
-// #347 Envoi des runs, classement d'une grille et historique des essais (git reflog).
+// #347 Envoi des runs (file hors ligne, message de rebase) et formats des nombres et des temps.
 // La logique pure, sans navigateur (testée par node --test) : file d'envoi hors ligne, numéro d'essai,
 // étiquettes de l'historique, message de rebase, formats.
 
@@ -75,51 +75,6 @@ export function enqueue(queue: Run[], run: Run): Run[] {
 /** Retire de la file un run envoyé (ou refusé pour de bon par le serveur). */
 export const dequeue = (queue: Run[], clientId: string): Run[] => queue.filter((q) => q.clientId !== clientId);
 
-// ── Historique d'une grille (git reflog) ───────────────────────────────────────────────
-
-export interface Attempt {
-  attempt: number;
-  score: number;
-  durationMs: number;
-  mysteryMs: number | null;
-  isDuel: boolean;
-  /** Envoi encore en attente de réseau. */
-  pending?: boolean;
-}
-export type Tag = "classé" | "record" | "duel";
-
-/**
- * Les essais du serveur, puis ceux encore en file : le serveur numérote dans l'ordre d'arrivée, donc les
- * runs en attente prennent les numéros suivants (1 si le joueur n'a encore rien envoyé sur cette grille).
- */
-export function withPending(server: Attempt[], queued: Run[], gridId: string): Attempt[] {
-  let next = server.reduce((m, a) => Math.max(m, a.attempt), 0);
-  const waiting = queued.filter((q) => q.gridId === gridId).map((q): Attempt => ({ attempt: ++next, score: q.score, durationMs: q.durationMs, mysteryMs: q.mysteryMs, isDuel: false, pending: true }));
-  return [...server, ...waiting];
-}
-
-/** Du plus récent au plus ancien, avec les étiquettes : « classé » (essai 1), « record » (meilleur score, le premier atteint), « duel ». */
-export function reflog(attempts: Attempt[]): { index: number; attempt: Attempt; tags: Tag[] }[] {
-  const sorted = [...attempts].sort((a, b) => b.attempt - a.attempt);
-  const best = attempts.reduce<Attempt | null>((b, a) => (!b || a.score > b.score || (a.score === b.score && a.attempt < b.attempt) ? a : b), null);
-  return sorted.map((a, index) => {
-    const tags: Tag[] = [];
-    if (a.attempt === 1) tags.push("classé");
-    if (best && a.attempt === best.attempt) tags.push("record");
-    if (a.isDuel) tags.push("duel");
-    return { index, attempt: a, tags };
-  });
-}
-
-// ── Classement ─────────────────────────────────────────────────────────────────────────
-
-export type Metric = "score" | "time" | "mystery";
-export const METRICS: { id: Metric; label: string }[] = [
-  { id: "score", label: "Score" },
-  { id: "time", label: "Temps" },
-  { id: "mystery", label: "Merge final" },
-];
-
 /** Réponse de submit_run pour un premier essai classé. */
 export interface SubmitReply {
   attempt: number;
@@ -146,27 +101,4 @@ export function fmtTime(ms: number): string {
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
   const two = (n: number) => String(n).padStart(2, "0");
   return h ? `${h}:${two(m)}:${two(sec)}` : `${m}:${two(sec)}`;
-}
-
-/** La valeur d'une ligne selon la métrique choisie. */
-export const fmtMetric = (metric: Metric, v: number) => (metric === "score" ? fmtNumber(v) : fmtTime(v));
-
-// ── #348 Classements Branche et Général ───────────────────────────────────────────────
-
-export type Scope = "grid" | "branch" | "overall" | "duels";
-export const SCOPES: { id: Scope; label: string }[] = [
-  { id: "grid", label: "Grille" },
-  { id: "branch", label: "Branche" },
-  { id: "overall", label: "Général" },
-  { id: "duels", label: "Duels" },
-];
-
-/** Ligne de sous-titre d'un classement : périmètre, nombre de grilles, de joueur·se·s. Les temps sont classés par grilles jouées d'abord. */
-export function scopeSub(scope: Scope, p: { where: string; branch: string; grids: number; players: number; metric: Metric }): string {
-  const players = `${fmtNumber(p.players)} joueur·se${p.players > 1 ? "·s" : ""}`;
-  if (scope === "grid") return `${p.where} · ${players} · premier essai`;
-  if (scope === "duels") return `Duels · victoires, puis écart cumulé (score A − score B) · ${players}`;
-  const head = scope === "branch" ? `Branche ${p.branch} · ${p.grids} grille${p.grids > 1 ? "s" : ""}` : "Toutes les branches";
-  const tail = p.metric === "score" ? "somme des premiers essais" : "plus de grilles jouées d'abord, puis temps cumulé";
-  return `${head} · ${players} · ${tail}`;
 }

@@ -196,8 +196,6 @@ export function parseSummary(raw: unknown): DuelSummary | null {
 /** « 3 V – 1 D · écart +420 » */
 export const headToHead = (v: { wins: number; losses: number; gap: number }) => `${v.wins} V \u2013 ${v.losses} D \u00b7 \u00e9cart ${fmtSigned(v.gap)}`;
 
-/** « 9 V · +1 840 » : la valeur d'une ligne du classement des duels. */
-export const duelValue = (wins: number, gap: number) => `${wins} V \u00b7 ${fmtSigned(gap)}`;
 
 /** Une phrase à partager à la fin d'un duel. */
 export function shareText(r: DuelResult): string {

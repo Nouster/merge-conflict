@@ -45,27 +45,3 @@ test("jouer le duel jusqu'au bout sur téléphone", async ({ page }) => {
   expect(box!.x + box!.width).toBeLessThanOrEqual(360);
   for (const name of ["Revanche", "Partager"]) expect((await done.getByRole("button", { name }).boundingBox())!.height).toBeGreaterThanOrEqual(44);
 });
-
-test("onglet Duels à 360 px : lisible, rien ne déborde, onglets de 44 px", async ({ page }) => {
-  await fakeSupabase(page, { runs: { duel: {} } });
-  await page.goto("./#/poo/1");
-  const end = await finishGrid(page);
-  await end.getByRole("button", { name: "Classement" }).click();
-  const lb = page.locator("dialog.lb");
-  await lb.getByRole("tab", { name: "Duels" }).click();
-  const fits = () => lb.evaluate((el) => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= window.innerWidth);
-  await expect(lb.locator(".lb-rv")).toHaveCount(3);
-  expect(await fits()).toBe(true);
-  for (const t of await lb.getByRole("tab").all()) expect((await t.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  for (const r of await lb.locator(".lb-rv").all()) expect((await r.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  await lb.locator(".lb-rv").first().click();
-  await expect(lb.locator(".lb-du")).toHaveCount(3);
-  expect(await fits()).toBe(true);
-  const revanche = lb.getByRole("button", { name: /^Revanche · Défier/ });
-  await revanche.scrollIntoViewIfNeeded();
-  expect((await revanche.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  await lb.getByRole("button", { name: "Retour" }).click();
-  await lb.getByRole("button", { name: "Classement de tous les duels ›" }).click();
-  await expect(lb.locator(".lb-row.me")).toContainText("ghost#4821 (toi)");
-  expect(await fits()).toBe(true);
-});

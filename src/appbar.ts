@@ -245,31 +245,9 @@ export function promoBubble(gradeName: string, gradeTag: string, color: string):
 /** #300 Entrée git help du menu : ouvre la fenêtre git help (avec git init --replay), point doré si nouveau. */
 export const helpItem = (): MenuItem => ({ icon: "question", label: "git help", dot: hasNew(), run: () => openHelp(document.querySelector<HTMLElement>(".ab-av, .ab-me") ?? undefined) });
 
-/** #366 Rang général affiché à droite de « Classement » (« 12e ») : gardé en mémoire, rafraîchi à l'ouverture du menu si le joueur a déjà un compte en ligne. */
-let rank = 0;
-const rankText = () => {
-  void refreshRank();
-  return rank ? `${rank}${rank === 1 ? "er" : "e"}` : undefined;
-};
-async function refreshRank() {
-  try {
-    const online = await import("./online");
-    if (!online.onlineHandle()) return;
-    const me = (await online.fetchScope(null, "score")).find((r) => r.isMe);
-    if (!me) return;
-    rank = me.rank;
-    const t = `${rank}${rank === 1 ? "er" : "e"}`;
-    for (const b of document.querySelectorAll<HTMLElement>(".ab-menu .ab-mi")) {
-      if (b.textContent?.startsWith("Classement") && !b.querySelector(".ab-r")) b.append(h("span", { class: "ab-r" }, t));
-      else if (b.textContent?.startsWith("Classement")) b.querySelector(".ab-r")!.textContent = t;
-    }
-  } catch {
-    /* hors ligne : pas de rang */
-  }
-}
-/** #366 Ouvre le classement sur l'onglet Général (Duels est à un tap). */
-function openGeneralRanking() {
-  void Promise.all([import("./leaderboard"), import("./config")]).then(([m, c]) => m.openLeaderboard(c.ALL_GRIDS[0], { scope: "overall" }));
+/** #370 Ouvre le classement face-à-face (un seul écran, sans onglets). */
+function openRanking() {
+  void import("./leaderboard").then((m) => m.openLeaderboard());
 }
 
 /** #300 Menu de l'avatar hors partie : chaque entrée mène à un écran court. */
@@ -281,7 +259,7 @@ export function homeMenu(): MenuItem[] {
     { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
     { icon: "tag", label: "Stickers", badge: st ? `+${st}` : undefined, run: () => (location.hash = "#/stickers") },
     { icon: "graph", label: "Stats", right: `${s.grids}/${s.gridsTotal}`, run: () => (location.hash = "#/stats") },
-    { icon: "bar-chart", label: "Classement", right: rankText(), run: openGeneralRanking },
+    { icon: "bar-chart", label: "Classement", run: openRanking },
     { icon: "book", label: "Notions", run: () => (location.hash = "#/notions") },
     helpItem(),
     { icon: "gear", label: "Réglages", run: () => (location.hash = "#/reglages") },

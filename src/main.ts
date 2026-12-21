@@ -376,7 +376,6 @@ function end(grid: Grid, r: Result, duelCode?: string) {
   if (!duelCode) clearGridSave(grid.id); // #273 grille finie : plus rien à reprendre (un duel ne touche pas à la partie en cours)
   const { newBest } = saveResult(grid.id, r);
   const sent = queueResult(grid.id, r, duelCode); // #347 le run part au classement (gardé hors ligne s'il ne peut pas partir)
-  const lb = { rebase: 0 };
   sound.sfx("end", 0, r.stars);
   releaseDefis(); // #214 les fiches ratées reviennent à cette fin de grille
   // #262 Grille suivante du niveau, ou premier niveau suivant s'il est débloqué
@@ -392,7 +391,7 @@ function end(grid: Grid, r: Result, duelCode?: string) {
     { class: "ci-after", hidden: true },
     run.summary,
     duelOut,
-    endActions(grid, r, { nextGrid, nextLvl: nextLvl && nextLvlOpen ? nextLvl : null, sent: Boolean(sent), duelCode, duelOut, close: () => dialog.close(), clientId: sent?.clientId, lb }),
+    endActions(grid, r, { nextGrid, nextLvl: nextLvl && nextLvlOpen ? nextLvl : null, sent: Boolean(sent), duelCode, duelOut, close: () => dialog.close(), clientId: sent?.clientId }),
   );
   // #362 « ⌂ » : l'accueil passe dans l'en-tête (plus de bouton « Accueil » en bas)
   run.el.querySelector(".ci-run")?.append(h("a", { class: "end-home", href: "#/", "aria-label": "Accueil" }, "⌂"));
@@ -404,14 +403,14 @@ function end(grid: Grid, r: Result, duelCode?: string) {
   run.play(() => {
     after.hidden = false;
   });
-  if (sent) announceRun(dialog, sent.clientId, lb, duelOut, duelCode);
+  if (sent) announceRun(dialog, sent.clientId, duelOut, duelCode);
 }
 
 /**
  * #347 Envoie les runs en attente (le serveur n'est chargé qu'ici). Un premier essai qui double des joueurs affiche
- * « rebase +N ↑ tu doubles <pseudo> » quelques secondes ; le classement ouvert ensuite fait remonter la ligne.
+ * « rebase +N ↑ tu doubles <pseudo> » quelques secondes.
  */
-function announceRun(dialog: HTMLDialogElement, clientId: string, lb: { rebase: number }, duelOut: HTMLElement, duelCode?: string) {
+function announceRun(dialog: HTMLDialogElement, clientId: string, duelOut: HTMLElement, duelCode?: string) {
   void import("./online")
     .then((m) => m.flushRuns())
     .then((sent) => {
@@ -419,7 +418,6 @@ function announceRun(dialog: HTMLDialogElement, clientId: string, lb: { rebase: 
       if (duelCode) void showDuelEnd(duelOut, clientId, duelCode, mine?.duel, Boolean(mine));
       const text = mine && rebaseMessage(mine.reply);
       if (!mine || !text || !dialog.isConnected) return;
-      lb.rebase = mine.reply.beaten ?? 0;
       const toast = h("p", { class: "rebase-toast", role: "status", "aria-live": "polite" }, text);
       dialog.append(toast);
       window.setTimeout(() => toast.remove(), 2400);
@@ -449,7 +447,7 @@ window.addEventListener("online", flushQueuedRuns);
 function endActions(
   grid: Grid,
   r: Result,
-  o: { nextGrid: Grid | null | undefined; nextLvl: Grid | null | undefined; sent: boolean; duelCode?: string; duelOut: HTMLElement; close: () => void; clientId?: string; lb: { rebase: number } },
+  o: { nextGrid: Grid | null | undefined; nextLvl: Grid | null | undefined; sent: boolean; duelCode?: string; duelOut: HTMLElement; close: () => void; clientId?: string },
 ): HTMLElement {
   const dots = checkDots(r);
   const primary = o.nextGrid
@@ -475,7 +473,7 @@ function endActions(
     : null;
   rank?.addEventListener("click", () => {
     if (rank.classList.contains("pop")) return;
-    const open = () => void import("./leaderboard").then((m) => m.openLeaderboard(grid, { rebase: o.lb.rebase, clientId: o.clientId }));
+    const open = () => void import("./leaderboard").then((m) => m.openLeaderboard({ clientId: o.clientId, score: r.score }));
     if (still) return open();
     rank.classList.add("pop");
     window.setTimeout(() => { rank.classList.remove("pop"); open(); }, 500);
