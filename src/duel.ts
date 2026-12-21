@@ -1,81 +1,127 @@
 // #349 Duels par lien : la course contre le fantôme (deux pistes au-dessus de la grille), l'écran d'un lien qui
 // n'ouvre rien, et « Défier un ami » à la fin d'une grille. La logique pure est dans duelcore.ts.
 import { screenBar } from "./appbar";
-import { diffLines, duelMessage, ghostFound, ghostMark, ghostMysteryReached, laneFill, mysteryLine, shortName, type DuelResult, type DuelStatus, type DuelSummary, type Ghost, fmtSigned, headToHead, myGap, shareText, verdict } from "./duelcore";
+import { diffLines, duelMessage, GHOST_DOTS, ghostDots, ghostFound, ghostMysteryReached, mysteryLine, shortName, type DuelResult, type DuelStatus, type DuelSummary, type Ghost, fmtSigned, headToHead, myGap, shareText, verdict } from "./duelcore";
 import { reducedMotion } from "./fx";
 import { h } from "./dom";
 import { fmtTime } from "./runcore";
-
-const GHOST_ICON =
-  '<svg class="gh" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1a5 5 0 0 0-5 5v8l2-1.5L6.5 14 8 12.5 9.5 14l1.5-1.5L13 14V6a5 5 0 0 0-5-5Zm-2 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm4 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>';
 
 /** Ce que le jeu branche sur une partie contre un fantôme. */
 export interface DuelHud {
   el: HTMLElement;
   /** Mots trouvés par le joueur. */
   me(found: number): void;
+  /** Le joueur a trouvé le merge final. */
+  mystery(): void;
   /** Lance le fantôme ; `elapsed` donne le temps de jeu (ms). */
   start(elapsed: () => number): void;
   stop(): void;
 }
 
-/** La carte d'en-tête et les deux pistes : « toi » (remplie en vert) et le fantôme (hachuré gris). */
+const DIAMOND = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 .6 11.4 6 6 11.4.6 6z"/></svg>';
+
+/**
+ * #372 La bande fantôme : 40 px sous les pastilles score / combo, deux rails git (le fantôme `rq` en violet, `HEAD` toi en
+ * vert), 4 points de mots et un losange or (le merge final), un « ? ». Le reste est éphémère : accroche 3 s, dépassements 2 s.
+ */
 export function duelHud(ghost: Ghost, total: number): DuelHud {
   const name = shortName(ghost.owner);
-  const lane = (cls: string, label: Node | string, aria: string) => {
-    const fill = h("div", { class: "fill" });
-    const cnt = h("span", { class: "cnt" }, `0/${total}`);
-    const track = h("div", { class: "track" }, fill);
-    const el = h("div", { class: `lane ${cls}`, role: "img", "aria-label": aria }, h("span", { class: "who" }, label), track, cnt);
-    return { el, fill, cnt, track };
+  const tag = name.slice(0, 2).toLowerCase();
+  const rail = (cls: string, label: string, aria: string) => {
+    const dots = Array.from({ length: GHOST_DOTS }, () => h("i", { class: "dot" }));
+    const gem = h("i", { class: "gem", html: DIAMOND });
+    const el = h("div", { class: `rail ${cls}`, role: "img", "aria-label": aria }, h("span", { class: "who" }, label), h("span", { class: "pts", "aria-hidden": "true" }, ...dots, gem));
+    return { el, dots, gem };
   };
-  const me = lane("me", "toi", `toi : 0 mot sur ${total}`);
-  const gh = lane("ghost", h("span", { html: GHOST_ICON }), `${name} : 0 mot sur ${total}`);
-  gh.el.querySelector(".who")!.append(name.slice(0, 2));
-  const mark = h("span", { class: "mark" });
-  const markAt = ghostMark(ghost, total);
-  if (markAt !== null) mark.style.left = `${markAt * 100}%`;
-  gh.track.append(mark);
-  const pop = h("p", { class: "ghostpop", role: "status", "aria-live": "polite" });
-  const el = h(
-    "section",
-    { class: "duel-hud", "aria-label": "Duel" },
-    h("p", { class: "duel-card" }, h("b", {}, `@${name}`), " te propose un duel · Review request"),
-    h("p", { class: "duel-sub" }, "Son run est figé. Même grille, à toi de jouer."),
-    h("div", { class: "race" }, me.el, gh.el),
-    pop,
-  );
+  const me = rail("me", "HEAD", `toi : 0 mot sur ${total}`);
+  const gh = rail("ghost", tag, `${name} : 0 mot sur ${total}`);
+  const msg = h("p", { class: "ghost-msg", role: "status", "aria-live": "polite" });
+  const help = h("p", { class: "ghost-help", id: "ghost-help", hidden: "" }, `Le fantôme est le run enregistré de @${name}, rejoué à l'identique. Un point = un quart des mots trouvés, le losange = le merge final.`);
+  const ask = h("button", { class: "ghost-ask", type: "button", "aria-label": "Qu'est-ce que le fantôme ?", "aria-controls": "ghost-help", "aria-expanded": "false" }, "?");
+  const toggle = (open: boolean) => {
+    help.toggleAttribute("hidden", !open);
+    ask.setAttribute("aria-expanded", String(open));
+  };
+  ask.addEventListener("click", () => toggle(help.hasAttribute("hidden")));
+  const el = h("section", { class: "ghost-band", "aria-label": "Fantôme" }, h("div", { class: "rails" }, gh.el, me.el), ask, msg, help);
+  el.addEventListener("keydown", (e) => {
+    if ((e as KeyboardEvent).key === "Escape") toggle(false);
+  });
 
-  const paint = (l: typeof me, found: number, who: string) => {
-    l.fill.style.width = `${laneFill(found, total) * 100}%`;
-    l.cnt.textContent = `${found}/${total}`;
-    l.el.setAttribute("aria-label", `${who} : ${found} mot${found > 1 ? "s" : ""} sur ${total}`);
+  let msgTimer = 0;
+  const say = (text: string, kind: "intro" | "me" | "ghost" | "gem", ms: number) => {
+    window.clearTimeout(msgTimer);
+    el.classList.remove("flash-me", "flash-ghost");
+    msg.className = `ghost-msg show ${kind}`;
+    msg.textContent = text;
+    if (kind === "me" || kind === "ghost") {
+      void el.offsetWidth;
+      el.classList.add(`flash-${kind}`);
+    }
+    msgTimer = window.setTimeout(() => {
+      msg.className = "ghost-msg";
+      msg.textContent = "";
+      el.classList.remove("flash-me", "flash-ghost");
+    }, ms);
   };
+
+  const state = { me: 0, ghost: 0, lead: 0, dots: { me: 0, ghost: 0 } };
+  const paint = (r: typeof me, key: "me" | "ghost", found: number, who: string) => {
+    const lit = ghostDots(found, total);
+    r.dots.forEach((d, i) => {
+      const on = i < lit;
+      if (on && !d.classList.contains("on") && state.dots[key] !== lit) d.classList.add("new");
+      d.classList.toggle("on", on);
+      if (!on) d.classList.remove("new");
+    });
+    state.dots[key] = lit;
+    r.el.setAttribute("aria-label", `${who} : ${found} mot${found > 1 ? "s" : ""} sur ${total}`);
+  };
+  const lead = () => {
+    const next = Math.sign(state.me - state.ghost);
+    if (next !== state.lead) {
+      if (next > 0) say("rebase : tu passes devant", "me", 2000);
+      else if (next < 0 && state.lead > 0) say(`${tag} repasse devant`, "ghost", 2000);
+      state.lead = next;
+    }
+  };
+
   let timer = 0;
-  let shown = -1;
   let announced = false;
+  let started = false;
   const tick = (elapsed: () => number) => {
     const t = elapsed();
     const found = ghostFound(ghost, t);
-    if (found !== shown) {
-      shown = found;
-      paint(gh, found, name);
+    if (found !== state.ghost) {
+      state.ghost = found;
+      paint(gh, "ghost", found, name);
+      lead();
     }
     if (!announced && ghostMysteryReached(ghost, t)) {
       announced = true;
-      mark.classList.add("on");
-      pop.textContent = mysteryLine(ghost, fmtTime(ghost.mysteryMs ?? 0));
-      pop.classList.remove("show");
-      void pop.offsetWidth;
-      pop.classList.add("show");
-      window.setTimeout(() => pop.classList.remove("show"), 3000);
+      gh.gem.classList.add("on");
+      say(mysteryLine(ghost, fmtTime(ghost.mysteryMs ?? 0)), "gem", 3000);
     }
   };
+  let clock: () => number = () => 0;
   return {
     el,
-    me: (found) => paint(me, found, "toi"),
+    me(found) {
+      state.me = found;
+      paint(me, "me", found, "toi");
+      lead();
+    },
+    mystery() {
+      me.gem.classList.add("on");
+      say(`merge final trouvé (${fmtTime(clock())})`, "gem", 3000);
+    },
     start(elapsed) {
+      clock = elapsed;
       window.clearInterval(timer);
+      if (!started) {
+        started = true;
+        say(`Face au fantôme de @${name} · son run rejoué à l'identique. Bats-le.`, "intro", 3000);
+      }
       tick(elapsed);
       timer = window.setInterval(() => tick(elapsed), 250);
     },

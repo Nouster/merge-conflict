@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: In a duel, a slim ghost band under your score shows the race as two git branches: your friend's ghost in purple against HEAD in green, with four dots and a gold diamond for the final merge. The ghost moves at the exact moment your friend found each word. Short messages tell you when you take the lead (« rebase : tu passes devant ») or lose it, and a « ? » explains the ghost
 - feat: A new « Classement » screen shows your head-to-head duels: a diffstat summary (+wins −losses), then one line per friend you dueled, closest rivalry first, with your last five duels as a small git graph (✓ ✗ =), the score and a « revanche ? » or « à égalité » tag. Tap a friend for the 10 latest duels, « Voir les … duels précédents » for more, and « Revanche · Défier » to challenge again. It opens from the menu (under Stats, with its own icon) and from the end screen « Classement » tile; with no duel yet it invites you to challenge a friend. There are no more per-grid, branch or overall rankings
 - feat: The « Nouveau record sur cette grille » banner now shows a gold Octicons trophy instead of an emoji
 - feat: The end screen is simpler: under your stats, just « Grille N → », a new « Défier un ami » card showing your score, « Classement » and « Rejouer » side by side (with a ✓/✗ for each of your 3 checks, and a quick CI restart animation when you replay), and a gold link to your new notions. « Accueil » is now a ⌂ button in the header

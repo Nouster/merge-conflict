@@ -8,16 +8,16 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
 });
 
-test("le fantôme et ses deux pistes tiennent à 360 px sans cacher la grille", async ({ page }) => {
+test("la bande fantôme et ses deux rails tiennent à 360 px sans cacher la grille", async ({ page }) => {
   await playDuel(page);
   await expect(page.locator(".grid")).toBeVisible();
-  const hud = page.locator(".duel-hud");
+  const hud = page.locator(".ghost-band");
   await expect(hud).toBeVisible();
   const box = await hud.boundingBox();
   expect(box!.x).toBeGreaterThanOrEqual(0);
   expect(box!.x + box!.width).toBeLessThanOrEqual(360);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await expect(page.locator(".lane")).toHaveCount(2);
+  await expect(page.locator(".rail")).toHaveCount(2);
   const grid0 = await page.locator(".grid").boundingBox();
   expect(grid0!.y + 40).toBeLessThan(740); // la grille reste en vue : elle est l'élément principal
 });

@@ -15,34 +15,45 @@ test("« Défier un ami » crée le lien du run envoyé", async ({ page }) => {
   expect((calls(server, "submit_run")[0].body as { p_client_id: string }).p_client_id).toBe((calls(server, "create_duel")[0].body as { p_client_id: string }).p_client_id);
 });
 
-test("le lien ouvre la bonne grille avec le fantôme : en-tête, deux pistes, compteurs", async ({ page }) => {
-  const server = await playDuel(page);
-  await expect(page.locator(".grid")).toBeVisible();
-  expect(calls(server, "get_duel")[0].body).toEqual({ p_code: "K7Q2M" });
-  await expect(page.locator(".duel-card")).toContainText("@rebase_queen te propose un duel · Review request");
-  await expect(page.locator(".duel-sub")).toHaveText("Son run est figé. Même grille, à toi de jouer.");
-  await expect(page.getByLabel(`Grille ${grid.title}`)).toBeVisible();
-  const total = grid.words.length;
-  await expect(page.locator(".lane.me .cnt")).toHaveText(`0/${total}`);
-  await expect(page.locator(".lane.ghost .cnt")).toBeVisible();
-});
-
-test("jouer contre le fantôme : ta piste avance, le fantôme annonce le merge final, le duel est clos", async ({ page }) => {
+test("le lien ouvre la bonne grille avec la bande fantôme : deux rails, accroche de 3 s, « ? »", async ({ page }) => {
   await page.clock.install();
   const server = await playDuel(page);
   await expect(page.locator(".grid")).toBeVisible();
+  expect(calls(server, "get_duel")[0].body).toEqual({ p_code: "K7Q2M" });
+  const band = page.locator(".ghost-band");
+  expect((await band.boundingBox())!.height).toBe(40);
+  await expect(band.locator(".rail")).toHaveCount(2);
+  await expect(band.locator(".rail.ghost .who")).toHaveText("re");
+  await expect(band.locator(".rail.me .who")).toHaveText("HEAD");
+  await expect(band.locator(".rail.me .dot")).toHaveCount(4);
+  await expect(band.locator(".rail.me .gem")).toHaveCount(1);
+  await expect(page.locator(".ghost-msg")).toHaveText("Face au fantôme de @rebase_queen · son run rejoué à l'identique. Bats-le.");
+  await page.clock.runFor(3_500);
+  await expect(page.locator(".ghost-msg")).toHaveText("");
+  await expect(page.getByLabel(`Grille ${grid.title}`)).toBeVisible();
+  await band.getByRole("button", { name: "Qu'est-ce que le fantôme ?" }).click();
+  await expect(page.locator(".ghost-help")).toContainText("run enregistré de @rebase_queen");
+  await page.keyboard.press("Escape");
+});
+
+test("jouer contre le fantôme : il avance à l'instant de word_times_ms, annonce le merge final, le duel est clos", async ({ page }) => {
+  await page.clock.install();
+  const server = await playDuel(page);
+  await expect(page.locator(".grid")).toBeVisible();
+  const ghostDots = page.locator(".rail.ghost .dot.on");
+  const n = grid.words.length;
   await page.clock.runFor(2_000);
-  await expect(page.locator(".lane.ghost .cnt")).toHaveText(`0/${grid.words.length}`);
-  await page.clock.runFor(9_000); // 0:11 : 3 mots du fantôme
-  await expect(page.locator(".lane.ghost .cnt")).toHaveText(`3/${grid.words.length}`);
-  await expect(page.locator(".ghostpop")).toHaveText("");
+  await expect(ghostDots).toHaveCount(0);
+  await page.clock.runFor(9_000); // 0:11 : 3 mots du fantôme sur n
+  await expect(ghostDots).toHaveCount(Math.floor((3 / n) * 4));
   await page.clock.runFor(10_000); // 0:21 : merge final du fantôme à 0:20
-  await expect(page.locator(".ghostpop")).toHaveText("rebase_queen a trouvé le merge final (0:20)");
-  await expect(page.locator(".ghostpop")).toHaveAttribute("aria-live", "polite");
-  await expect(page.locator(".lane.ghost .mark")).toHaveClass(/on/);
+  await expect(page.locator(".ghost-msg")).toHaveText("rebase_queen a trouvé le merge final (0:20)");
+  await expect(page.locator(".ghost-msg")).toHaveAttribute("aria-live", "polite");
+  await expect(page.locator(".rail.ghost .gem")).toHaveClass(/on/);
   await page.clock.resume();
   const end = await finishGrid(page);
-  await expect(page.locator(".lane.me .cnt")).toHaveText(`${grid.words.length}/${grid.words.length}`);
+  await expect(page.locator(".rail.me .dot.on")).toHaveCount(4);
+  await expect(page.locator(".rail.me .gem")).toHaveClass(/on/);
   expect(calls(server, "submit_run")).toHaveLength(1);
   expect(calls(server, "close_duel")[0].body).toMatchObject({ p_code: "K7Q2M" });
   const duel = end.locator(".duel-end");
@@ -51,10 +62,17 @@ test("jouer contre le fantôme : ta piste avance, le fantôme annonce le merge f
   await expect(end.getByRole("button", { name: "Défier un ami" })).toHaveCount(0); // un run de duel ne relance pas de lien
 });
 
-test("mouvement réduit : les pistes sautent sans transition", async ({ page }) => {
+test("la bande n'existe pas en solo", async ({ page }) => {
+  await page.goto(`./#/${grid.theme}/${grid.level}`);
+  await expect(page.locator(".grid")).toBeVisible();
+  await expect(page.locator(".ghost-band")).toHaveCount(0);
+});
+
+test("mouvement réduit : pas de pulsation ni d'anneau sur les points", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await playDuel(page);
-  await expect(page.locator(".lane.me .fill")).toHaveCSS("transition-duration", "0s");
+  await expect(page.locator(".ghost-band")).toHaveCSS("transition-duration", "0s");
+  await expect(page.locator(".ghost-msg")).toHaveCSS("animation-name", "none");
 });
 
 for (const [status, text] of [
