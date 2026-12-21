@@ -328,6 +328,8 @@ dialog.end .ci-title h2 { margin: 0; font: 700 .95rem var(--sans); }
 .ci-release.out { opacity: 0; }
 @keyframes bin { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .ci-release { animation: none; transition: none; } }
+.best-ic { display: inline-flex; vertical-align: -3px; margin-right: .35rem; }
+.best-ic svg { width: 16px; height: 16px; fill: currentColor; }
 .best.ci-best { margin: 0 0 .5rem; font: 700 .8rem var(--mono); color: var(--gold); background: #3b2f0b; border: 1px solid #f0b42955; border-radius: 8px; padding: .4rem .65rem; }
 .ci-sum { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .8rem; }
 .ci-tile { background: var(--bg); border: 1px solid #21262d; border-radius: 10px; padding: .5rem .65rem; min-width: 0; }
