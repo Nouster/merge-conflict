@@ -87,12 +87,6 @@ export const ghostFound = (g: Ghost, t: number) => g.wordTimesMs.filter((w) => w
 /** Le fantôme a-t-il trouvé le merge final à l'instant t ? */
 export const ghostMysteryReached = (g: Ghost, t: number) => g.mysteryMs !== null && t >= g.mysteryMs;
 
-/** Points de mots sur chaque rail de la bande fantôme (#372) ; le losange du merge final s'y ajoute. */
-export const GHOST_DOTS = 4;
-
-/** Points allumés (0 à GHOST_DOTS) quand `found` mots sur `total` sont trouvés : un point par quart. */
-export const ghostDots = (found: number, total: number) => (total < 1 ? 0 : Math.max(0, Math.min(GHOST_DOTS, Math.floor((found / total) * GHOST_DOTS))));
-
 /** « rebase_queen a trouvé le merge final (1:05) » */
 export const mysteryLine = (g: Ghost, time: string) => `${shortName(g.owner)} a trouvé le merge final (${time})`;
 
