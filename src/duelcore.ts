@@ -123,7 +123,7 @@ export function parseDuelResult(raw: unknown): DuelResult | null {
   };
 }
 
-// ── #350 Écran de fin : diff, verdict, bilans ──────────────────────────────────────────
+// ── #350 Écran de fin : diff, verdict ──────────────────────────────────────────
 
 /** +420, −170, 0 (vrai signe moins) : la couleur ne porte jamais seule le sens. */
 export const fmtSigned = (n: number) => (n > 0 ? `+${spaced(n)}` : n < 0 ? `\u2212${spaced(-n)}` : "0");
@@ -153,7 +153,7 @@ export function diffLines(r: DuelResult): DiffLine[] {
   ];
 }
 
-/** Écart du point de vue du joueur : ton score − celui de l'ami·e (diff est A − B, vu du lien). */
+/** Écart du point de vue du joueur : ton score − celui de l'ami·e. */
 export const myGap = (r: DuelResult) => r.guestScore - r.ownerScore;
 
 export interface Verdict {
@@ -168,28 +168,6 @@ export function verdict(r: DuelResult): Verdict {
   if (r.winner === "owner") return { win: false, text: r.guestScore === r.ownerScore ? "Changes requested · défaite au temps" : "Changes requested · défaite" };
   return { win: null, text: "Égalité parfaite" };
 }
-
-export interface DuelSummary {
-  wins: number;
-  losses: number;
-  gap: number;
-  /** Face-à-face avec l'adversaire du duel demandé. */
-  vs: { pseudo: string; wins: number; losses: number; gap: number } | null;
-}
-
-export function parseSummary(raw: unknown): DuelSummary | null {
-  if (typeof raw !== "object" || raw === null) return null;
-  const r = raw as Record<string, unknown>;
-  const n = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
-  if (!n(r.wins) || !n(r.losses) || !n(r.gap)) return null;
-  const v = r.vs as Record<string, unknown> | null;
-  const vs = v && typeof v.pseudo === "string" && n(v.wins) && n(v.losses) && n(v.gap) ? { pseudo: v.pseudo, wins: v.wins, losses: v.losses, gap: v.gap } : null;
-  return { wins: r.wins, losses: r.losses, gap: r.gap, vs };
-}
-
-/** « 3 V – 1 D · écart +420 » */
-export const headToHead = (v: { wins: number; losses: number; gap: number }) => `${v.wins} V \u2013 ${v.losses} D \u00b7 \u00e9cart ${fmtSigned(v.gap)}`;
-
 
 /** Une phrase à partager à la fin d'un duel. */
 export function shareText(r: DuelResult): string {

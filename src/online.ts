@@ -7,7 +7,7 @@ import { ONLINE_KEY, playerName } from "./profile";
 import { handle, pseudoFor } from "./pseudocore";
 import BLOCKLIST from "./pseudo-blocklist.json";
 import { parseOpponents, type Opponent } from "./rankcore";
-import { duelLink, parseDuel, parseDuelResult, parseSummary, type DuelLookup, type DuelResult, type DuelSummary } from "./duelcore";
+import { duelLink, parseDuel, parseDuelResult, type DuelLookup, type DuelResult } from "./duelcore";
 import { dequeue, type Run, type SubmitReply } from "./runcore";
 import { loadRunQueue, saveRunQueue } from "./storage";
 
@@ -231,16 +231,6 @@ export async function fetchDuel(code: string): Promise<DuelLookup> {
 }
 
 // ── #350 Bilan et classement des duels ─────────────────────────────────────────────────
-
-/** Mon bilan de duels ; avec le code d'un duel que j'ai joué : le face-à-face avec cet adversaire. null si indisponible. */
-export async function fetchDuelSummary(code?: string): Promise<DuelSummary | null> {
-  try {
-    await ensureAccount(true);
-    return parseSummary(await rpc<unknown>("duel_summary", { p_code: code ?? null }));
-  } catch {
-    return null;
-  }
-}
 
 /** #364 Mes adversaires de duel, avec leurs 5 derniers résultats et le détail de chaque duel. */
 export async function fetchDuelOpponents(): Promise<Opponent[]> {

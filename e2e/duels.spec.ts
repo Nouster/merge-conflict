@@ -141,7 +141,7 @@ test("serveur injoignable : message et « Réessayer »", async ({ page }) => {
 });
 
 // #350 Écran de fin : diff, verdict, bilans, Revanche, Partager, onglet Duels
-test("fin de duel : diff Score / Temps / Merge final avec + et −, écart, verdict, bilans", async ({ page }) => {
+test("fin de duel : diff Score / Temps / Merge final avec + et −, écart, verdict", async ({ page }) => {
   const server = await playDuel(page);
   const end = await finishGrid(page);
   const duel = end.locator(".duel-end");
@@ -157,13 +157,11 @@ test("fin de duel : diff Score / Temps / Merge final avec + et −, écart, verd
   await expect(lines.nth(1).locator(".s")).toHaveText("+");
   await expect(lines.nth(2)).toContainText("Merge final");
   await expect(lines.nth(2).locator(".s")).toHaveText("+");
-  await expect(duel.locator(".dl.tot")).toContainText("Écart A − B");
+  await expect(duel.locator(".dl.tot")).toContainText("Écart");
   await expect(duel.locator(".dl.tot")).toContainText("+170");
   await expect(duel.locator(".verdict")).toHaveClass(/win/);
   await expect(duel.locator(".verdict")).toContainText("Approved · victoire au score");
-  await expect(duel.locator(".duel-rec")).toContainText("Contre rebase_queen : 3 V – 1 D · écart +420");
-  await expect(duel.locator(".duel-rec")).toContainText("Bilan des duels : 9 V · 4 D · écart +1\u202f840");
-  expect(calls(server, "duel_summary")[0].body).toEqual({ p_code: "K7Q2M" });
+  await expect(duel).not.toContainText("Bilan des duels");
   await expect(duel.getByRole("button", { name: "Revanche" })).toHaveClass(/primary/);
   await expect(duel.getByRole("button", { name: "Partager" })).toBeVisible();
 });

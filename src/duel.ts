@@ -1,7 +1,7 @@
 // #349 Duels par lien : la course contre le fantôme (deux pistes au-dessus de la grille), l'écran d'un lien qui
 // n'ouvre rien, et « Défier un ami » à la fin d'une grille. La logique pure est dans duelcore.ts.
 import { screenBar } from "./appbar";
-import { diffLines, duelMessage, ghostFound, ghostMysteryReached, mysteryLine, shortName, type DuelResult, type DuelStatus, type DuelSummary, type Ghost, fmtSigned, headToHead, myGap, shareText, verdict } from "./duelcore";
+import { diffLines, duelMessage, ghostFound, ghostMysteryReached, mysteryLine, shortName, type DuelResult, type DuelStatus, type Ghost, fmtSigned, myGap, shareText, verdict } from "./duelcore";
 import { reducedMotion } from "./fx";
 import { h } from "./dom";
 import { fmtTime } from "./runcore";
@@ -142,11 +142,11 @@ export function duelMessageScreen(status: DuelStatus, owner: string | undefined,
 export const duelLoadingScreen = (mute: HTMLElement | null) => [screenBar("Duel", mute), h("main", { class: "duel-msg" }, h("p", { role: "status" }, "Chargement du duel…"))];
 
 /**
- * #350 Fin du duel : `diff --duel <ami>..toi` (Score, Temps, Merge final), l'écart A − B, le verdict, le face-à-face
- * avec cet ami·e et ton bilan. Les lignes arrivent une à une ; avec le mouvement réduit, tout apparaît d'un coup.
+ * #350 Fin du duel : `diff --duel <ami>..toi` (Score, Temps, Merge final), l'écart et le verdict.
+ * Les lignes arrivent une à une ; avec le mouvement réduit, tout apparaît d'un coup.
  * Le signe + / − et le texte V / D portent le sens : la couleur ne le porte jamais seule.
  */
-export function duelEnd(r: DuelResult, summary: DuelSummary | null, actions: { rematch: () => void; share: () => void }): HTMLElement {
+export function duelEnd(r: DuelResult, actions: { rematch: () => void; share: () => void }): HTMLElement {
   const who = shortName(r.owner);
   const lines = diffLines(r).map((l) =>
     h(
@@ -160,24 +160,16 @@ export function duelEnd(r: DuelResult, summary: DuelSummary | null, actions: { r
     ),
   );
   const gap = myGap(r);
-  const tot = h("div", { class: "dl tot" }, h("span", { class: "s" }), h("span", {}, "Écart A − B"), h("span", {}), h("span", { class: `b ${gap > 0 ? "up" : gap < 0 ? "down" : ""}` }, fmtSigned(gap)));
+  const tot = h("div", { class: "dl tot" }, h("span", { class: "s" }), h("span", {}, "Écart"), h("span", {}), h("span", { class: `b ${gap > 0 ? "up" : gap < 0 ? "down" : ""}` }, fmtSigned(gap)));
   const v = verdict(r);
   const verdictEl = h("div", { class: `verdict ${v.win === true ? "win" : v.win === false ? "lose" : "tie"}`, role: "status" }, h("span", { "aria-hidden": "true" }, v.win === true ? "✓" : v.win === false ? "✗" : "="), h("span", {}, v.text));
-  const record = summary
-    ? h(
-        "p",
-        { class: "duel-rec" },
-        ...(summary.vs ? ["Contre ", h("b", {}, shortName(summary.vs.pseudo)), " : ", h("b", {}, headToHead(summary.vs)), ". "] : []),
-        `Bilan des duels : ${summary.wins} V · ${summary.losses} D · écart ${fmtSigned(summary.gap)}`,
-      )
-    : null;
   const buttons = h(
     "div",
     { class: "duel-btns" },
     h("button", { class: "btn primary", type: "button", onclick: actions.rematch }, "Revanche"),
     h("button", { class: "btn", type: "button", onclick: actions.share }, "Partager"),
   );
-  const root = h("section", { class: "duel-end", "aria-label": `Résultat du duel contre ${who}` }, h("div", { class: "diff" }, h("div", { class: "dh" }, `diff --duel ${who}..toi`), ...lines, tot), verdictEl, record, buttons);
+  const root = h("section", { class: "duel-end", "aria-label": `Résultat du duel contre ${who}` }, h("div", { class: "diff" }, h("div", { class: "dh" }, `diff --duel ${who}..toi`), ...lines, tot), verdictEl, buttons);
   const steps: HTMLElement[] = [...lines, tot, verdictEl];
   if (reducedMotion()) steps.forEach((e) => e.classList.add("sh"));
   else steps.forEach((e, i) => window.setTimeout(() => e.classList.add("sh"), 250 + i * 320 + (i === steps.length - 1 ? 30 : 0)));
