@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: The game, or a challenge link, no longer opens on a blank page right after a new version comes out
 - fix: A challenge result that came in before you updated the game is no longer skipped: its sealed « commit entrant » shows up on your next visit
 - feat: Merge Conflict has its own address: merge-conflict.dev. The old link still works and takes you there
 - feat: You now see how your challenges end. When a friend finishes your grid, a sealed « commit entrant » waits on the home screen: « git pull » merges their branch into your graph, replays the race word by word, then reveals both scores and the verdict, with « Revanche » one tap away. « Plus tard » keeps a gold badge on your avatar, and a small ✓, ✗ or = stays next to the grid
