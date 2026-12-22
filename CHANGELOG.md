@@ -6,6 +6,21 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+## v2.0.0 · Multiplayer
+
+- feat: Challenge a friend on the same grid: share your score with a link (valid 7 days, one play) and race them
+- feat: In a duel, a ghost band shows the race as two git branches, you in green against your friend in purple, word by word
+- feat: A duel ends with a diff of score, time and final merge, and the verdict. When a friend finishes your challenge, a sealed « commit entrant » waits on the home screen: « git pull » replays the race
+- feat: A new « Classement » screen keeps your head-to-head record with each friend, with a one-tap rematch
+- feat: Online play needs no sign-up: you get an anonymous name, your runs are saved (and sent later if you are offline), and Settings let you delete your online data
+- feat: « Voir mon historique » lists every attempt on a grid like a git reflog
+- feat: The end screen is simpler, with a clear way to the next grid, a challenge card, « Classement » and « Rejouer »
+- feat: The branches on the home graph now fold, one by one or all at once (« git stash »)
+- feat: The « nouveau record » banner now shows a gold trophy
+- fix: The game, or a challenge link, no longer opens on a blank page right after a new version comes out
+- fix: Settings now tell you when your profile name can't be used online
+- feat: The Spring Boot branch is now open to everyone: 3 levels of 5 grids, with a notion card for every word
+
 ## v1.9.0 · New Spring Boot Branch
 
 - feat: A new Spring Boot branch is being tested on the preview site, with 3 levels of 5 grids, from starting a project and injection to REST APIs, JPA, security, auto-configuration and deployment, with a notion card for every word

@@ -123,7 +123,7 @@ function installable(): Plugin {
       this.emitFile({ type: "asset", fileName: "manifest.webmanifest", source: json() });
     },
     transformIndexHtml: () => [
-      { tag: "link", attrs: { rel: "manifest", href: "./manifest.webmanifest" }, injectTo: "head" },
+      { tag: "link", attrs: { rel: "manifest", href: "./manifest.webmanifest", ...(develop ? { crossorigin: "use-credentials" } : {}) }, injectTo: "head" },
       { tag: "meta", attrs: { name: "mobile-web-app-capable", content: "yes" }, injectTo: "head" },
       { tag: "meta", attrs: { name: "apple-mobile-web-app-capable", content: "yes" }, injectTo: "head" },
       { tag: "meta", attrs: { name: "apple-mobile-web-app-status-bar-style", content: "black" }, injectTo: "head" },
@@ -162,7 +162,7 @@ function offline(): Plugin {
   };
 }
 
-// Chemins relatifs : le site fonctionne sous https://<compte>.github.io/merge-conflict/
+// Chemins relatifs : le site fonctionne à la racine (merge-conflict.dev) comme dans un sous-dossier (/develop/)
 export default defineConfig({
   base: "./",
   plugins: [fiches(), changelog(), installable(), offline()],

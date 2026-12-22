@@ -14,8 +14,22 @@ const scope = new URL(self.registration.scope);
 const URLS = new Set(FILES.map((f) => new URL(f, scope).href));
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
+  event.waitUntil(install());
 });
+
+// Toujours depuis le serveur : le cache HTTP du navigateur peut encore garder la page de la version d'avant (10 min sur
+// GitHub Pages), qui demande un script disparu (page vide). Page et fichiers ne vont pas ensemble : on n'installe pas,
+// la version en place continue et le navigateur réessaiera.
+async function install() {
+  const fresh = (f) => new Request(new URL(f, scope), { cache: "reload" });
+  const page = await fetch(fresh("./"));
+  const html = await page.clone().text();
+  const assets = [...html.matchAll(/(?:src|href)="(?:\\.\\/)?(assets\\/[^"]+)"/g)].map((m) => m[1]);
+  if (!page.ok || !assets.length || !assets.every((f) => FILES.includes(f))) throw new Error("page d'une autre version");
+  const cache = await caches.open(CACHE);
+  await cache.addAll(FILES.filter((f) => f !== "./").map(fresh));
+  await cache.put(new URL("./", scope), page);
+}
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(

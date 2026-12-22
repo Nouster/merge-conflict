@@ -12,8 +12,8 @@ type Ctl = { complete(): void; finished: Promise<unknown> };
 const TRUNK = 2.1;
 const reach = (f: number) =>
   TRUNK * (1 - Math.sqrt(1 - Math.min(Math.max(f, 0), 1)));
-const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
-const POP = { type: "spring", bounce: 0.45, visualDuration: 0.38 } as const;
+export const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
+export const POP = { type: "spring", bounce: 0.45, visualDuration: 0.38 } as const;
 
 const waitIntro = () =>
   new Promise<void>((res) => {
@@ -89,7 +89,7 @@ function countUp(node: Text, delay: number, dur: number) {
 let extra: Ctl[] = [];
 
 /** Les textes d'une ligne : hash déchiffré, message tapé en se déchiffrant, pastilles qui éclosent et comptent. */
-function animateTexts(txt: HTMLElement, t: number, go: Go) {
+export function animateTexts(txt: HTMLElement, t: number, go: Go) {
   const texts = (el: Element) => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const out: Text[] = [];

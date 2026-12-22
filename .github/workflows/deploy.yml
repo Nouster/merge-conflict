@@ -1,9 +1,8 @@
 name: CI / déploiement
 
-# Deux environnements publiés ensemble sur GitHub Pages (un seul site par dépôt) :
-#   main    → https://nouster.github.io/merge-conflict/          (production)
-#   develop → https://nouster.github.io/merge-conflict/develop/  (test)
-# Un push sur l'une des deux branches reconstruit les deux : l'autre est republiée à l'identique.
+# Deux environnements :
+#   main    → https://merge-conflict.dev/          (production)
+#   develop → Cloudflare Pages, projet merge-conflict-develop (test, privé)
 on:
   push:
     branches: [main, develop]
@@ -32,10 +31,24 @@ jobs:
         run: |
           npm run grids
           git diff --exit-code src/grids || (echo "::error::Les grilles ne correspondent plus au contenu : lance « npm run grids » et commite le résultat." && exit 1)
+      - name: Table grids de Supabase à jour avec les grilles
+        run: node scripts/grids-sql.mjs --check
       - name: Validation, typage et build
         env:
           FICHES_STRICT: "1" # chaque mot de grille doit avoir sa fiche
         run: npm run build
+
+  # Les exemples, les tests de bout en bout et le balayage QA tournent à côté, en parallèle
+  examples:
+    name: Exemples des fiches
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -51,35 +64,9 @@ jobs:
         env:
           REQUIRE_JAVA_LIBS: "1"
         run: npm run check:examples
-      - name: Navigateurs Playwright (cache)
-        id: pw-cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      - name: Installer Chromium
-        if: steps.pw-cache.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps chromium
-      - name: Dépendances système de Chromium
-        if: steps.pw-cache.outputs.cache-hit == 'true'
-        run: npx playwright install-deps chromium
-      - name: Tests de bout en bout (on joue les grilles)
-        run: npm run test:e2e
-      - name: Rapport des tests en cas d'échec
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: rapport-playwright
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 14
 
-  sweep:
-    # #200 Balayage QA : toutes les grilles et les parcours (Hotfix, git init, git help) sur 5 tailles d'écran,
-    # en 4 morceaux parallèles ; les captures d'écran sont gardées en artefact.
-    name: Balayage QA (${{ matrix.shard }}/4)
-    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/develop'
+  e2e:
+    name: Tests de bout en bout (${{ matrix.shard }}/4)
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -105,8 +92,50 @@ jobs:
       - name: Dépendances système de Chromium
         if: steps.pw-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
+      - name: Tests de bout en bout (on joue les grilles)
+        run: npm run test:e2e -- --shard=${{ matrix.shard }}/4
+      - name: Rapport des tests en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-playwright-${{ matrix.shard }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+  sweep:
+    # #200 Balayage QA : toutes les grilles et les parcours (Hotfix, git init, git help) sur 5 tailles d'écran,
+    # en 6 morceaux parallèles ; les captures d'écran sont gardées en artefact.
+    name: Balayage QA (${{ matrix.shard }}/6)
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx vite build
+      - name: Navigateurs Playwright (cache)
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Installer Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Dépendances système de Chromium
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
       - name: Balayage (toutes les grilles, 5 tailles d'écran)
-        run: npx playwright test --project='balayage-*' --shard=${{ matrix.shard }}/4
+        run: npx playwright test --project='balayage-*' --shard=${{ matrix.shard }}/6
       - name: Captures d'écran du balayage
         if: always()
         uses: actions/upload-artifact@v4
@@ -118,10 +147,21 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+  # Check unique exigé par la protection de develop et main : son nom ne change pas quand la CI évolue.
+  ci-ok:
+    name: CI OK
+    if: always()
+    needs: [build, examples, e2e, sweep]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Aucun job en échec ou annulé
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
+
   site:
-    name: Assembler le site (production + develop)
+    name: Assembler le site de production
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
-    needs: build
+    needs: [build, examples, e2e]
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer main
@@ -129,13 +169,6 @@ jobs:
         with:
           ref: main
           path: prod
-      - name: Récupérer develop
-        id: dev
-        continue-on-error: true # tant que la branche develop n'existe pas, on publie la production seule
-        uses: actions/checkout@v4
-        with:
-          ref: develop
-          path: dev
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -144,14 +177,6 @@ jobs:
         run: |
           npm ci
           VITE_APP_ENV=production VITE_COMMIT=$(git rev-parse HEAD) npm run build
-      - name: Construire le site de test (develop) dans /develop/
-        if: steps.dev.outcome == 'success'
-        working-directory: dev
-        run: |
-          npm ci
-          VITE_APP_ENV=develop VITE_COMMIT=$(git rev-parse HEAD) npm run build
-          mkdir -p ../prod/dist/develop
-          cp -R dist/. ../prod/dist/develop/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: prod/dist
@@ -172,3 +197,38 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Site de test privé : Cloudflare Pages, protégé par Cloudflare Access (code par e-mail).
+  test-site:
+    name: Publier le site de test (develop)
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
+    needs: [build, examples, e2e]
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Construire
+        run: VITE_APP_ENV=develop VITE_COMMIT=$GITHUB_SHA npm run build
+      - name: Publier sur Cloudflare Pages
+        run: |
+          set -o pipefail
+          npx --yes wrangler@4 pages project create merge-conflict-develop --production-branch=main || true
+          npx --yes wrangler@4 pages deploy dist --project-name=merge-conflict-develop --branch=develop | tee deploy.log
+      - name: Vérifier que le site de test n'est pas public
+        run: |
+          url=$(grep -oE 'https://develop\.[a-z0-9-]+\.pages\.dev' deploy.log | head -1)
+          test -n "$url" || { echo "::error::Adresse du site de test introuvable."; exit 1; }
+          echo "Site de test : $url" >> "$GITHUB_STEP_SUMMARY"
+          sleep 20
+          target=$(curl -s -o /dev/null -w '%{redirect_url}' "$url")
+          case "$target" in
+            *.cloudflareaccess.com/*) echo "Protégé par Cloudflare Access : $url" ;;
+            *) echo "::error::$url est accessible sans connexion : active « Access policy » sur le projet Cloudflare Pages."; exit 1 ;;
+          esac

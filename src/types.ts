@@ -60,4 +60,8 @@ export interface Result {
   mysteryEarly: boolean;
   /** Plus longue série de mots validés d'affilée (#131). */
   bestStreak: number;
+  /** #347 Durée de la partie, heure du merge final et heure de chaque mot trouvé (ms depuis le début) : envoyés au classement. */
+  durationMs?: number;
+  mysteryMs?: number;
+  wordTimesMs?: number[];
 }

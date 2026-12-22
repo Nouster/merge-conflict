@@ -58,15 +58,6 @@ test.describe("#2 « Le savais-tu ? » relisible", () => {
     await expect(page.getByRole("menuitem", { name: /git log/ })).toContainText("2 anecdotes");
     await page.keyboard.press("Escape");
   });
-
-  test("toutes les anecdotes se relisent en fin de partie", async ({ page }) => {
-    await open(page, g);
-    await guessMystery(page, g.mystery.answer);
-    for (const w of ordered(g)) await solveWord(page, g, w);
-    const facts = page.locator("dialog.end .facts");
-    await facts.locator("summary").click();
-    await expect(facts.locator("dt")).toHaveCount(g.words.length + 1);
-  });
 });
 
 test.describe("#3 Validation par bouton", () => {

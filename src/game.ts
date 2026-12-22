@@ -1,3 +1,4 @@
+import type { DuelHud } from "./duel";
 import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { trackFor } from "./musiccore";
@@ -105,6 +106,8 @@ export interface GameOptions {
   topExtra?: (HTMLElement | null)[];
   /** #273 Grille normale du joueur : elle est gardée quand on la quitte avant la fin, et reprise à la réouverture. */
   resume?: boolean;
+  /** #349 Duel par lien : les pistes « toi » et fantôme au-dessus de la grille. */
+  duel?: DuelHud;
 }
 
 /**
@@ -146,6 +149,11 @@ export class Game {
   private mysteryBonus = 0;
   private deployWait?: HTMLElement;
   private mysteryEarly = false;
+  /** #347 Chronomètre de la partie (reprise comprise), heure du merge final et de chaque mot trouvé. */
+  private startedAt = performance.now();
+  private elapsedBase = 0;
+  private mysteryMs?: number;
+  private wordTimesMs: number[] = [];
   private finished = false;
   /** #173 Saisie bloquée (compte à rebours, carte ouverte). */
   private frozen = false;
@@ -220,6 +228,7 @@ export class Game {
     sound.setLevel(0);
     if (!this.hotfix) sound.startMusic(trackFor(this.grid.theme)); // #221 la piste de la branche ; #204 le Hotfix a sa propre musique
     this.emit({ type: "start", level: this.grid.level });
+    this.opts.duel?.start(this.elapsedMs);
     if (this.bonusTokens) {
       const kept = this.bonusKept, extra = this.openingPoints;
       this.flashGauge(extra ? `◆ plein : ${kept ? `+${kept} jeton${kept > 1 ? "s" : ""} et ` : ""}+${extra} points` : `fiches testées : +${kept} jeton${kept > 1 ? "s" : ""} ◆`, "tok");
@@ -228,6 +237,9 @@ export class Game {
 
   /** #273 « Abandonner la grille » : on ne garde rien. */
   private discarded = false;
+
+  /** #347 Temps de jeu depuis l'ouverture de la grille, reprises comprises (ms). */
+  private elapsedMs = () => Math.round(this.elapsedBase + performance.now() - this.startedAt);
 
   /** #273 L'état de la grille en cours. */
   private snapshot(): GameSave {
@@ -246,6 +258,9 @@ export class Game {
       mysteryFound: this.mysteryFound,
       mysteryBonus: this.mysteryBonus,
       mysteryEarly: this.mysteryEarly,
+      elapsedMs: this.elapsedMs(),
+      ...(this.mysteryMs !== undefined ? { mysteryMs: this.mysteryMs } : {}),
+      wordTimesMs: [...this.wordTimesMs],
       current: { ...this.current },
       cells,
       words: this.words.map((w) => ({ solved: w.solved, pts: w.pts ?? 0, lastAttempt: w.lastAttempt ?? "", wordErrors: w.wordErrors ?? 0, tokenUsed: Boolean(w.tokenUsed) })),
@@ -278,6 +293,9 @@ export class Game {
     this.tokenEarned = s.tokenEarned;
     this.mysteryBonus = s.mysteryBonus;
     this.mysteryEarly = s.mysteryEarly;
+    this.elapsedBase = s.elapsedMs ?? 0;
+    this.mysteryMs = s.mysteryMs;
+    this.wordTimesMs = s.wordTimesMs ?? [];
     s.words.forEach((sw, i) => {
       const w = this.words[i];
       w.solved = sw.solved;
@@ -373,6 +391,7 @@ export class Game {
     window.removeEventListener("pagehide", this.persist);
     document.removeEventListener("keydown", this.onKey);
     this.hudTipCleanup?.();
+    this.opts.duel?.stop();
     closeFiche();
     this.typingObserver?.disconnect();
     this.conflictObserver?.disconnect();
@@ -717,6 +736,7 @@ export class Game {
 
     this.root.append(
       top,
+      ...(this.opts.duel ? [this.opts.duel.el] : []),
       h(
         "div",
         { class: "layout" },
@@ -1015,6 +1035,8 @@ export class Game {
 
   private solve(w: WordState, mode: "normal" | "revealed" = "normal") {
     w.solved = true;
+    if (mode === "normal") this.wordTimesMs.push(this.elapsedMs());
+    this.opts.duel?.me(this.words.filter((x) => x.solved).length);
     const anyRevealed = w.cells.some((c) => this.cells.get(c)!.revealed);
     if (THEMES.some((t) => t.id === w.theme)) {
       unlockNotion(w.theme, w.answer); // la fiche de ce mot devient consultable
@@ -1432,6 +1454,8 @@ export class Game {
       this.score += bonus;
       this.mysteryBonus = bonus;
       this.mysteryFound = true;
+      this.mysteryMs = this.elapsedMs();
+      this.opts.duel?.mystery();
       this.mysteryEarly = !gridDone;
       if (THEMES.some((t) => t.id === this.grid.theme)) unlockNotion(this.grid.theme, this.grid.mystery.answer);
       this.emit({ type: "mystery" });
@@ -1459,6 +1483,8 @@ export class Game {
     if (this.finished) return;
     document.documentElement.classList.add("typing-off"); // partie finie : plus de clavier
     this.finished = true;
+    const durationMs = this.elapsedMs();
+    this.opts.duel?.stop();
     this.score += this.tokens * SCORE.tokenLeft;
     this.score = Math.max(0, this.score);
     this.refreshStats();
@@ -1466,7 +1492,7 @@ export class Game {
     // #142 La partie est vraiment finie (grille complète et merge final trouvé) : mise en production, puis l'écran de fin
     this.fx.later(delay, () => this.deployBanner());
     setTimeout(
-      () => this.onFinish({ score: this.score, stars, errors: this.errors, tokensLeft: this.tokens, mysteryEarly: this.mysteryEarly, bestStreak: this.bestStreak }),
+      () => this.onFinish({ score: this.score, stars, errors: this.errors, tokensLeft: this.tokens, mysteryEarly: this.mysteryEarly, bestStreak: this.bestStreak, durationMs, mysteryMs: this.mysteryMs, wordTimesMs: [...this.wordTimesMs] }),
       delay + (reducedMotion() ? 900 : 1800),
     );
   }

@@ -13,13 +13,15 @@
 //   html       → balises bien fermées, scripts en ligne relus par node --check
 // Usage : npm run check:examples   (REQUIRE_JAVA_LIBS=1 : échoue si les bibliothèques Java de test manquent)
 import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { availableParallelism, tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
+import { promisify } from "node:util";
 import YAML from "yaml";
 import { codeBlocks, parseFiche } from "./lib/fiches.mjs";
 import { LIB_DIR, JARS } from "./java-libs.mjs";
 
+const execFileAsync = promisify(execFile);
 const root = new URL("..", import.meta.url).pathname;
 const base = join(root, "content", "fiches");
 const work = mkdtempSync(join(tmpdir(), "fiches-exemples-"));
@@ -161,68 +163,77 @@ async function runSql(code) {
 
 const count = {}, skipped = [];
 let failed = 0;
+const tasks = [];
 for (const theme of readdirSync(base).filter((t) => !process.env.ONLY_THEME || t === process.env.ONLY_THEME)) {
   for (const file of readdirSync(join(base, theme)).filter((f) => f.endsWith(".md"))) {
     const { sections } = parseFiche(readFileSync(join(base, theme, file), "utf8"));
     const blocks = codeBlocks(sections);
-    for (const [i, { lang, code }] of blocks.entries()) {
-      const where = `content/fiches/${theme}/${file} (exemple ${i + 1}, ${lang})`;
-      try {
-        if (lang === "java") {
-          if (needsLibs(code, theme) && !haveLibs) {
-            if (process.env.REQUIRE_JAVA_LIBS === "1") throw new Error(`bibliothèques Java manquantes dans ${LIB_DIR} : npm run java-libs`);
-            skipped.push(where);
-            continue;
-          }
-          const dir = join(work, theme, file.replace(".md", ""), String(i));
-          mkdirSync(dir, { recursive: true });
-          const cp = haveLibs ? ["-cp", libs.join(delimiter)] : [];
-          // Spring : un extrait est parfois du code d'une méthode, parfois des membres de classe ; on essaie les deux formes
-          const attempts = theme === "spring" ? [springSource(code), springSource(code, true)] : [code];
-          let last = "";
-          for (const source of attempts) {
-            writeFileSync(join(dir, "Exemple.java"), source);
-            try {
-              execFileSync("javac", ["--release", "17", "-Xlint:none", ...cp, "-d", join(dir, "out"), join(dir, "Exemple.java")], { stdio: "pipe" });
-              last = "";
-              break;
-            } catch (e) {
-              const err = String(e.stderr).replaceAll(join(dir, "Exemple.java"), "Exemple.java");
-              // Spring : un extrait peut citer des classes du projet (Chat, Horloge…) qu'il ne définit pas ; seule la syntaxe est vérifiée
-              last = theme === "spring" ? springErrors(err) : err;
-              if (!last) break;
-            }
-          }
-          if (last) throw new Error(last);
-        } else if (lang === "sql") await runSql(code);
-        else if (lang === "bash") execFileSync("bash", ["-n"], { input: code, stdio: ["pipe", "pipe", "pipe"] });
-        else if (lang === "yaml") {
-          for (const doc of YAML.parseAllDocuments(code)) if (doc.errors.length) throw new Error(doc.errors[0].message);
-        } else if (lang === "dockerfile") {
-          let cont = false;
-          for (const line of code.split("\n")) {
-            const l = line.trim();
-            if (!cont && l && !l.startsWith("#") && !DOCKER.test(l)) throw new Error(`instruction inconnue : ${l}`);
-            cont = l.endsWith("\\");
-          }
-        } else if (lang === "http") checkHttp(code);
-        else if (lang === "json") JSON.parse(code);
-        else if (lang === "ini") checkIni(code);
-        else if (lang === "hcl") checkHcl(code);
-        else if (lang === "xml") checkXml(code);
-        else if (lang === "properties") checkProperties(code);
-        else if (lang === "text") { /* sortie de console ou schéma : rien à vérifier */ }
-        else if (lang === "javascript") checkJs(code, join(work, theme, file.replace(".md", ""), String(i)));
-        else if (lang === "html") checkHtml(code, join(work, theme, file.replace(".md", ""), String(i)));
-        else throw new Error(`langage non vérifiable : ${lang}`);
-        count[lang] = (count[lang] ?? 0) + 1;
-      } catch (e) {
-        failed++;
-        console.error(`✗ ${where}\n${e.stderr ? String(e.stderr) : e.message}`);
-      }
-    }
+    for (const [i, { lang, code }] of blocks.entries()) tasks.push({ theme, file, i, lang, code });
   }
 }
+
+async function check({ theme, file, i, lang, code }) {
+  const where = `content/fiches/${theme}/${file} (exemple ${i + 1}, ${lang})`;
+  try {
+    if (lang === "java") {
+      if (needsLibs(code, theme) && !haveLibs) {
+        if (process.env.REQUIRE_JAVA_LIBS === "1") throw new Error(`bibliothèques Java manquantes dans ${LIB_DIR} : npm run java-libs`);
+        skipped.push(where);
+        return;
+      }
+      const dir = join(work, theme, file.replace(".md", ""), String(i));
+      mkdirSync(dir, { recursive: true });
+      const cp = haveLibs ? ["-cp", libs.join(delimiter)] : [];
+      // Spring : un extrait est parfois du code d'une méthode, parfois des membres de classe ; on essaie les deux formes
+      const attempts = theme === "spring" ? [springSource(code), springSource(code, true)] : [code];
+      let last = "";
+      for (const source of attempts) {
+        writeFileSync(join(dir, "Exemple.java"), source);
+        try {
+          await execFileAsync("javac", ["-J-XX:TieredStopAtLevel=1", "-J-XX:+UseSerialGC", "--release", "17", "-Xlint:none", ...cp, "-d", join(dir, "out"), join(dir, "Exemple.java")]);
+          last = "";
+          break;
+        } catch (e) {
+          const err = String(e.stderr).replaceAll(join(dir, "Exemple.java"), "Exemple.java");
+          // Spring : un extrait peut citer des classes du projet (Chat, Horloge…) qu'il ne définit pas ; seule la syntaxe est vérifiée
+          last = theme === "spring" ? springErrors(err) : err;
+          if (!last) break;
+        }
+      }
+      if (last) throw new Error(last);
+    } else if (lang === "sql") await runSql(code);
+    else if (lang === "bash") execFileSync("bash", ["-n"], { input: code, stdio: ["pipe", "pipe", "pipe"] });
+    else if (lang === "yaml") {
+      for (const doc of YAML.parseAllDocuments(code)) if (doc.errors.length) throw new Error(doc.errors[0].message);
+    } else if (lang === "dockerfile") {
+      let cont = false;
+      for (const line of code.split("\n")) {
+        const l = line.trim();
+        if (!cont && l && !l.startsWith("#") && !DOCKER.test(l)) throw new Error(`instruction inconnue : ${l}`);
+        cont = l.endsWith("\\");
+      }
+    } else if (lang === "http") checkHttp(code);
+    else if (lang === "json") JSON.parse(code);
+    else if (lang === "ini") checkIni(code);
+    else if (lang === "hcl") checkHcl(code);
+    else if (lang === "xml") checkXml(code);
+    else if (lang === "properties") checkProperties(code);
+    else if (lang === "text") { /* sortie de console ou schéma : rien à vérifier */ }
+    else if (lang === "javascript") checkJs(code, join(work, theme, file.replace(".md", ""), String(i)));
+    else if (lang === "html") checkHtml(code, join(work, theme, file.replace(".md", ""), String(i)));
+    else throw new Error(`langage non vérifiable : ${lang}`);
+    count[lang] = (count[lang] ?? 0) + 1;
+  } catch (e) {
+    failed++;
+    console.error(`✗ ${where}\n${e.stderr ? String(e.stderr) : e.message}`);
+  }
+}
+
+// javac est lancé une fois par exemple Java : on en mène autant de front que la machine a de cœurs
+let next = 0;
+await Promise.all(Array.from({ length: availableParallelism() }, async () => {
+  while (next < tasks.length) await check(tasks[next++]);
+}));
 rmSync(work, { recursive: true, force: true });
 for (const s of skipped) console.warn(`⚠ non compilé (bibliothèques Java de test absentes, npm run java-libs) : ${s}`);
 if (failed) process.exit(1);

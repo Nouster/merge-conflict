@@ -245,6 +245,11 @@ export function promoBubble(gradeName: string, gradeTag: string, color: string):
 /** #300 Entrée git help du menu : ouvre la fenêtre git help (avec git init --replay), point doré si nouveau. */
 export const helpItem = (): MenuItem => ({ icon: "question", label: "git help", dot: hasNew(), run: () => openHelp(document.querySelector<HTMLElement>(".ab-av, .ab-me") ?? undefined) });
 
+/** #370 Ouvre le classement face-à-face (un seul écran, sans onglets). */
+function openRanking() {
+  void import("./leaderboard").then((m) => m.openLeaderboard());
+}
+
 /** #300 Menu de l'avatar hors partie : chaque entrée mène à un écran court. */
 export function homeMenu(): MenuItem[] {
   const st = unseenStickerCount();
@@ -254,6 +259,7 @@ export function homeMenu(): MenuItem[] {
     { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
     { icon: "tag", label: "Stickers", badge: st ? `+${st}` : undefined, run: () => (location.hash = "#/stickers") },
     { icon: "graph", label: "Stats", right: `${s.grids}/${s.gridsTotal}`, run: () => (location.hash = "#/stats") },
+    { icon: "bar-chart", label: "Classement", run: openRanking },
     { icon: "book", label: "Notions", run: () => (location.hash = "#/notions") },
     helpItem(),
     { icon: "gear", label: "Réglages", run: () => (location.hash = "#/reglages") },

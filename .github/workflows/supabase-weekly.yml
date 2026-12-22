@@ -1,0 +1,45 @@
+name: Supabase weekly
+
+# #346 Un projet Supabase gratuit se met en pause après 7 jours sans activité : une requête par semaine
+# le garde éveillé. Même Action : export des données (pas de sauvegarde automatique en gratuit),
+# chiffré car le dépôt est public, seulement si les secrets SUPABASE_DB_URL et SUPABASE_EXPORT_PASSPHRASE existent.
+on:
+  schedule:
+    - cron: "17 6 * * 1" # lundi, 6 h 17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keepalive:
+    name: Keep-alive and export
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep-alive (rpc ping)
+        env:
+          # Clé publishable : publique, déjà dans le site
+          URL: https://mielkpvzofnwrbiexvtr.supabase.co
+          KEY: sb_publishable_jK7jNJ3vMs2nGWHwOH3_Ew_W2KiYD3D
+        run: |
+          curl -fsS -X POST "$URL/rest/v1/rpc/ping" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'
+      - name: Export (encrypted)
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PASSPHRASE: ${{ secrets.SUPABASE_EXPORT_PASSPHRASE }}
+        run: |
+          if [ -z "$DB_URL" ] || [ -z "$PASSPHRASE" ]; then
+            echo "::notice::SUPABASE_DB_URL or SUPABASE_EXPORT_PASSPHRASE not set: export skipped."
+            exit 0
+          fi
+          # pg_dump de la même version majeure que Supabase (17)
+          docker run --rm -e DB_URL postgres:17 sh -c 'pg_dump "$DB_URL" --data-only --schema=public --no-owner' > export.sql
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$PASSPHRASE" -c -o export.sql.gpg export.sql
+          rm export.sql
+          echo "EXPORT=1" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        if: env.EXPORT == '1'
+        with:
+          name: supabase-export
+          path: export.sql.gpg
+          retention-days: 30

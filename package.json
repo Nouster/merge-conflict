@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite",
     "grids": "node scripts/generate.mjs",
+    "grids:sql": "node scripts/grids-sql.mjs",
     "validate": "node scripts/validate.mjs",
     "check:changelog": "node scripts/check-changelog.mjs origin/develop",
     "typecheck": "tsc --noEmit",

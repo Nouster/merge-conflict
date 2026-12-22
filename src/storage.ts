@@ -1,8 +1,11 @@
 import { IS_DEVELOP } from "./env";
+import { parseFolds, type Folds } from "./foldcore";
 import { discover, parseKnown, type TrackId } from "./musiccore";
 import type { Result } from "./types";
+import { parseDuelNews, type DuelNews } from "./duelresultcore";
 import { parseByTheme } from "./headcore";
 import { withSave, withoutSave, type GameSave, type Saves } from "./savecore";
+import { enqueue, parseQueue, type Run } from "./runcore";
 
 // Le site de test garde sa propre progression : elle ne se mélange pas à celle de la production.
 const KEY = IS_DEVELOP ? "merge-conflict:develop:progress:v1" : "merge-conflict:progress:v1";
@@ -106,6 +109,65 @@ export const clearGridSave = (gridId: string) => {
   if (gridId in s) writeSaves(withoutSave(s, gridId));
 };
 
+// #347 Runs en attente d'envoi (hors ligne) : envoyés au retour du réseau
+const RUNS_KEY = IS_DEVELOP ? "merge-conflict:develop:runs-queue:v1" : "merge-conflict:runs-queue:v1";
+export function loadRunQueue(): Run[] {
+  try {
+    return parseQueue(JSON.parse(localStorage.getItem(RUNS_KEY) ?? "[]"));
+  } catch {
+    return [];
+  }
+}
+export function saveRunQueue(queue: Run[]) {
+  try {
+    if (queue.length) localStorage.setItem(RUNS_KEY, JSON.stringify(queue));
+    else localStorage.removeItem(RUNS_KEY);
+  } catch {
+    /* navigation privée */
+  }
+}
+export const queueRun = (run: Run) => saveRunQueue(enqueue(loadRunQueue(), run));
+
+// #374 Branches pliées du git graph (« thème → pliée »)
+const FOLDS_KEY = IS_DEVELOP ? "merge-conflict:develop:folds:v1" : "merge-conflict:folds:v1";
+
+export function loadFolds(): Folds {
+  try {
+    return parseFolds(JSON.parse(localStorage.getItem(FOLDS_KEY) ?? "{}"));
+  } catch {
+    return {};
+  }
+}
+
+export function saveFolds(folds: Folds) {
+  try {
+    localStorage.setItem(FOLDS_KEY, JSON.stringify(folds));
+  } catch {
+    /* navigation privée */
+  }
+}
+
+// #384 Résultats de défi : duels déjà vus, et la marque ✓ ✗ = laissée sur chaque grille du graph
+const DUEL_NEWS_KEY = IS_DEVELOP ? "merge-conflict:develop:duel-news:v1" : "merge-conflict:duel-news:v1";
+
+/** null : jamais enregistré (premier passage avec cette version, ou données en ligne supprimées). */
+export function loadDuelNews(): DuelNews | null {
+  try {
+    return parseDuelNews(JSON.parse(localStorage.getItem(DUEL_NEWS_KEY) ?? "null"));
+  } catch {
+    return null;
+  }
+}
+
+export function saveDuelNews(news: DuelNews | null) {
+  try {
+    if (news) localStorage.setItem(DUEL_NEWS_KEY, JSON.stringify(news));
+    else localStorage.removeItem(DUEL_NEWS_KEY);
+  } catch {
+    /* navigation privée */
+  }
+}
+
 /** git reset --hard : records, étoiles et HEAD effacés (le profil et les réglages restent). */
 export function resetProgress() {
   try {
@@ -115,7 +177,12 @@ export function resetProgress() {
     localStorage.removeItem(HEAD_SHOWN_KEY);
     localStorage.removeItem(SAVES_KEY);
     localStorage.removeItem(TRACKS_KEY);
+    localStorage.removeItem(RUNS_KEY);
+    localStorage.removeItem(FOLDS_KEY);
     localStorage.setItem(SEEN_KEY, "{}");
+    // les marques partent avec la progression ; les duels déjà vus le restent, sinon ils reviendraient tous
+    const news = loadDuelNews();
+    if (news) saveDuelNews({ ...news, marks: {} });
   } catch {
     /* navigation privée */
   }

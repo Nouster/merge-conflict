@@ -50,10 +50,10 @@ test("chaque entrée du menu mène à son écran, ‹ revient à l'accueil, plus
   await expect(page.getByText("Le bouton 🔊 en haut coupe tout")).toHaveCount(0);
 });
 
-test("Réglages : cinq sections, interrupteurs role=switch gardés après rechargement", async ({ page }) => {
+test("Réglages : six sections, interrupteurs role=switch gardés après rechargement", async ({ page }) => {
   await seed(page, {});
   await page.goto("./#/reglages");
-  await expect(page.locator(".pf-sec")).toHaveText(["[son]", "[confort]", "[aide]", "[notifications]", "[danger]"]);
+  await expect(page.locator(".pf-sec")).toHaveText(["[son]", "[confort]", "[aide]", "[notifications]", "[données en ligne]", "[danger]"]);
   await expect(page.getByRole("switch")).toHaveCount(6);
   await page.getByRole("switch", { name: "Ambiance" }).click();
   await page.getByRole("switch", { name: "Vibrations" }).click();

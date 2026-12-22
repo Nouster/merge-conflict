@@ -8,8 +8,8 @@ Résous les conflits, trouve le merge final.
 >>>>>>> feature/toi
 ```
 
-**Jouer :** https://nouster.github.io/merge-conflict/
-**Site de test (branche `develop`) :** https://nouster.github.io/merge-conflict/develop/
+**Jouer :** https://merge-conflict.dev/
+**Site de test (branche `develop`) :** privé, sur Cloudflare Pages (connexion par code envoyé par e-mail).
 
 ## Le jeu
 
@@ -110,15 +110,17 @@ Stack : Vite + TypeScript, sans framework. Site 100 % statique.
 branche de travail ──PR──▶ develop ──PR──▶ main
                            │               │
                            ▼               ▼
-              /merge-conflict/develop/   /merge-conflict/
-                  (site de test)          (production)
+                Cloudflare Pages        merge-conflict.dev/
+                  (test, privé)           (production)
 ```
 
 1. Crée une branche depuis `develop` (`fix/…`, `feat/…`) et ouvre une PR **vers `develop`**. La CI vérifie et teste la PR, sans rien publier.
 2. Une fois la PR mergée dans `develop`, le site de test est mis à jour en quelques minutes : bandeau jaune « develop », progression séparée de la production.
 3. Quand tout est validé sur le site de test, ouvre une PR de `develop` vers `main`. Son merge met à jour la production.
 
-GitHub Pages ne publie qu'un site par dépôt : la CI construit donc `main` et `develop` à chaque push sur l'une des deux branches, et publie les deux ensemble (la production à la racine, le site de test dans `/develop/`). Une branche qui n'a pas changé est republiée à l'identique.
+La production (`main`) est publiée sur GitHub Pages. Le site de test (`develop`) est publié sur Cloudflare Pages (projet `merge-conflict-develop`), protégé par Cloudflare Access. La CI a besoin des secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`, et échoue si le site de test est accessible sans connexion.
+
+**Domaine :** `merge-conflict.dev` est acheté et géré chez Cloudflare. Les enregistrements CNAME `@` et `www` pointent vers `nouster.github.io` en « DNS only » (sans proxy, pour que GitHub renouvelle le certificat HTTPS), et le TXT `_github-pages-challenge-Nouster` prouve à GitHub que le domaine nous appartient : ne pas le supprimer. L'ancienne adresse `nouster.github.io/merge-conflict` redirige vers la nouvelle.
 
 ## CI/CD
 
@@ -127,7 +129,7 @@ GitHub Pages ne publie qu'un site par dépôt : la CI construit donc `main` et `
 2. valide chaque grille (croisements, mots accidentels, grille d'un seul tenant, mot mystère) ;
 3. vérifie le typage et construit le site ;
 4. lance les tests de bout en bout (`e2e/`) : chaque grille est jouée jusqu'à « Branch merged », puis les règles du jeu sont vérifiées (merge final, anecdotes, validation, clavier mobile) ;
-5. sur `main` et `develop` : construit les deux branches et déploie le site complet sur GitHub Pages, seulement si tout est vert.
+5. seulement si tout est vert, publie la production (GitHub Pages) et, sur `develop`, le site de test (Cloudflare Pages).
 
 Les pull requests passent par les quatre premières étapes, sans déploiement. En cas d'échec, le rapport Playwright (captures, traces) est téléchargeable depuis le run, dans les artefacts.
 

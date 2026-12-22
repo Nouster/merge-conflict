@@ -55,7 +55,7 @@ test("accueil : sans logo (#252), son et pastille utilisables, pastille sans pse
   const menu = page.getByRole("menu");
   await expect(menu).toBeVisible();
   // #254 Octicons de 16 px dans la colonne de 22 px, puis chaque entrée mène à son écran
-  await expect(menu.locator(".ab-ic svg")).toHaveCount(7);
+  await expect(menu.locator(".ab-ic svg")).toHaveCount(8);
   await page.waitForTimeout(300); // fin de l'ouverture (mise à l'échelle)
   const ic = (await menu.locator(".ab-ic svg").first().boundingBox())!;
   expect(Math.round(ic.width)).toBe(16);

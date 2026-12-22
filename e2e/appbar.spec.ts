@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { cell, loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
 import { seedHotfix, startHotfix } from "./hotfix-helpers";
+import { fakeSupabase } from "./online-helpers";
 
 // #239 Barre du haut façon app : navigation, ligne HUD, menu de l'avatar, bulle de promotion en partie
 const g1 = loadGrid("poo", 1);
@@ -101,9 +102,9 @@ test("accueil et autres écrans : pastille complète, menu Réglages et Patch no
   await me.click();
   const menu = page.getByRole("menu");
   await expect(menu).toContainText(/Stagiaire · v1\.0\.5 · 10\/25 notions/);
-  await expect(menu.getByRole("menuitem")).toHaveText([/^Mon profil$/, /^Stickers$/, /^Stats\s*0\/\d+$/, /^Notions$/, /^git help$/, /^Réglages$/, /^Patch notes\s*v\d+\.\d+\.\d+$/]);
+  await expect(menu.getByRole("menuitem")).toHaveText([/^Mon profil$/, /^Stickers$/, /^Stats\s*0\/\d+$/, /^Classement$/, /^Notions$/, /^git help$/, /^Réglages$/, /^Patch notes\s*v\d+\.\d+\.\d+$/]);
   // #254 des Octicons, sans glyphe Unicode
-  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(7);
+  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(8);
   await menu.getByRole("menuitem", { name: /Réglages/ }).click();
   await expect(page).toHaveURL(/#\/reglages$/);
   await expect(page.locator("#pf-son")).toBeInViewport();
@@ -178,4 +179,18 @@ test("Hotfix : le chrono remplace le sous-titre dans la barre, ‹ propose d'aba
   await expect(nav.locator(".ab-av")).toBeVisible();
   await nav.getByRole("link", { name: "Retour au git graph" }).click();
   await expect(page.getByRole("alertdialog")).toContainText("Abandonner le hotfix ?");
+});
+
+// #370 « Classement » dans le menu : ouvre le classement face-à-face (sans onglets, sans bouton de défi)
+test("Menu : « Classement » ouvre le classement face-à-face", async ({ page }) => {
+  await fakeSupabase(page, { runs: { duel: { opponents: [] } } });
+  await seed(page, { poo: motsOf("poo", 1).slice(0, 6) });
+  await page.goto("./#/");
+  await page.locator(".appnav .ab-me").click();
+  await page.getByRole("menuitem", { name: /Classement/ }).click();
+  const lb = page.locator("dialog.lb");
+  await expect(lb.getByRole("heading", { name: "Classement" })).toBeVisible();
+  await expect(lb.getByRole("tab")).toHaveCount(0);
+  await expect(lb.getByText("0 duel")).toBeVisible();
+  await expect(lb.getByRole("button", { name: /Défier un ami/ })).toHaveCount(0);
 });
