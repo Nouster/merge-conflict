@@ -97,6 +97,33 @@ test("#392 page de la version d'avant encore dans le cache HTTP : git pull ouvre
   await expect(page.locator(`script[src*="${next}"]`)).toHaveCount(1);
 });
 
+test("git pull déjà fait dans un autre onglet : celui resté ouvert recharge au lieu de rester sur « Updating »", async ({ page, context }) => {
+  await seedHome(page);
+  await page.goto(base);
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  const other = await context.newPage();
+  await seedHome(other);
+  await other.goto(base);
+  await expect.poll(() => other.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+
+  appendFileSync(join(dir, "sw.js"), "\n// v2\n");
+  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())!.update());
+  await expect(page.locator(".update-bar")).toBeVisible();
+  await expect(other.locator(".update-bar")).toBeVisible();
+
+  await other.locator(".update-bar").getByRole("button", { name: "git pull" }).click();
+  await other.waitForEvent("load");
+  // La nouvelle version est déjà en place : le premier onglet n'attend plus rien, mais ne recharge pas tout seul
+  await expect.poll(() => page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration())!.waiting))).toBe(false);
+  await expect(page.locator(".update-bar")).toBeVisible();
+
+  const reloaded = page.waitForEvent("load", { timeout: 10_000 });
+  await page.locator(".update-bar").getByRole("button", { name: "git pull" }).click();
+  await reloaded;
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  await expect(page.locator(".update-bar")).toHaveCount(0);
+});
+
 /** « Déploie » une version dont le script principal n'est pas encore là : l'hébergeur renvoie la page du jeu à sa place (200). */
 function deployHalf() {
   const old = readFileSync(join(dir, "index.html"), "utf8").match(/assets\/(index-[^"]+\.js)/)![1];
