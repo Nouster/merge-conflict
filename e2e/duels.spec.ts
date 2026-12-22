@@ -92,6 +92,7 @@ test("jouer contre le fantôme : il avance à l'instant de word_times_ms, annonc
   await expect(page.locator(".rail.me .dot.on")).toHaveCount(grid.words.length);
   await expect(page.locator(".rail.me .gem")).toHaveClass(/on/);
   expect(calls(server, "submit_run")).toHaveLength(1);
+  await expect.poll(() => calls(server, "close_duel").length).toBe(1); // part après la réponse de submit_run
   expect(calls(server, "close_duel")[0].body).toMatchObject({ p_code: "K7Q2M" });
   const duel = end.locator(".duel-end");
   await expect(duel.locator(".dh")).toHaveText("diff --duel rebase_queen..toi");

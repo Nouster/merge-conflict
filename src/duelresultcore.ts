@@ -28,8 +28,14 @@ export function parseDuelNews(raw: unknown): DuelNews | null {
   return { seen: r.seen.filter((x): x is string => typeof x === "string"), marks: Object.fromEntries(marks) };
 }
 
-/** Tous les duels déjà finis au premier passage : ils comptent comme vus. */
-export const allSeen = (list: Opponent[]): DuelNews => ({ seen: list.flatMap((o) => o.duels.flatMap((d) => d.id ?? [])), marks: {} });
+/** Mise en ligne des résultats de défi (#384). */
+export const RELEASED_AT = "2026-12-22T08:25:00Z";
+
+/**
+ * Premier passage : les duels finis avant la mise en ligne comptent comme vus. #390 Les suivants non : un joueur qui met
+ * le jeu à jour plus tard ne doit pas perdre les résultats arrivés entre-temps.
+ */
+export const firstNews = (list: Opponent[]): DuelNews => ({ seen: list.flatMap((o) => o.duels.flatMap((d) => (d.id && !(Date.parse(d.at) >= Date.parse(RELEASED_AT)) ? d.id : []))), marks: {} });
 
 /** Un résultat scellé, avec le bilan contre cet adversaire à l'instant du duel. */
 export interface SealedResult {
