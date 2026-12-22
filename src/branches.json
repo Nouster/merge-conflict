@@ -76,8 +76,7 @@
     "name": "Spring Boot",
     "short": "Spring",
     "branch": "feature/spring",
-    "available": false,
-    "preview": true,
+    "available": true,
     "color": "#6db33f"
   }
 ]

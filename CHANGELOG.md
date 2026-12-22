@@ -6,24 +6,20 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+## v2.0.0 · Multiplayer
+
+- feat: Challenge a friend on the same grid: share your score with a link (valid 7 days, one play) and race them
+- feat: In a duel, a ghost band shows the race as two git branches, you in green against your friend in purple, word by word
+- feat: A duel ends with a diff of score, time and final merge, and the verdict. When a friend finishes your challenge, a sealed « commit entrant » waits on the home screen: « git pull » replays the race
+- feat: A new « Classement » screen keeps your head-to-head record with each friend, with a one-tap rematch
+- feat: Online play needs no sign-up: you get an anonymous name, your runs are saved (and sent later if you are offline), and Settings let you delete your online data
+- feat: « Voir mon historique » lists every attempt on a grid like a git reflog
+- feat: The end screen is simpler, with a clear way to the next grid, a challenge card, « Classement » and « Rejouer »
+- feat: The branches on the home graph now fold, one by one or all at once (« git stash »)
+- feat: The « nouveau record » banner now shows a gold trophy
 - fix: The game, or a challenge link, no longer opens on a blank page right after a new version comes out
-- fix: A challenge result that came in before you updated the game is no longer skipped: its sealed « commit entrant » shows up on your next visit
-- feat: Merge Conflict has its own address: merge-conflict.dev. The old link still works and takes you there
-- feat: You now see how your challenges end. When a friend finishes your grid, a sealed « commit entrant » waits on the home screen: « git pull » merges their branch into your graph, replays the race word by word, then reveals both scores and the verdict, with « Revanche » one tap away. « Plus tard » keeps a gold badge on your avatar, and a small ✓, ✗ or = stays next to the grid
-- feat: « Défier un ami » no longer prints a long link on the end screen. Once your challenge is shared or copied, your score flies off, becomes the gold commit, merges into the branch and comes back as « À BATTRE ». The message you send now carries your score: « J'ai fait 4610 sur POO niv. 1. Tu me bats ? »
-- fix: The duel end screen is cleaner: the gap line now simply reads « Écart », and the duel record below the verdict is gone (it lives in « Classement »)
-- feat: The branches on the home graph now fold: tap a branch title to close or open it (only the branch you are playing starts open, and your choice is remembered), or use the new button next to « Branches » to fold them all (« git stash »). A folded branch shows how far you got, and it reopens on its own when you win one of its grids
-- fix: The ghost band in duels is easier to read: your friend's full name instead of two letters, « toi » for your own line, and one dot that lights up for every word found, and your friend's dots are now purple like their name
-- feat: In a duel, a slim ghost band under your score shows the race as two git branches: your friend's ghost in purple against you in green, with one dot per word and a gold diamond for the final merge. The ghost moves at the exact moment your friend found each word. Short messages tell you when you take the lead (« rebase : tu passes devant ») or lose it, and a « ? » explains the ghost
-- feat: A new « Classement » screen shows your head-to-head duels: a diffstat summary (+wins −losses), then one line per friend you dueled, closest rivalry first, with your last five duels as a small git graph (✓ ✗ =), the score and a « revanche ? » or « à égalité » tag. Tap a friend for the 10 latest duels, « Voir les … duels précédents » for more, and « Revanche · Défier » to challenge again. It opens from the menu (under Stats, with its own icon) and from the end screen « Classement » tile; with no duel yet it invites you to challenge a friend. There are no more per-grid, branch or overall rankings
-- feat: The « Nouveau record sur cette grille » banner now shows a gold Octicons trophy instead of an emoji
-- feat: The end screen is simpler: under your stats, just « Grille N → », a new « Défier un ami » card showing your score, « Classement » and « Rejouer » side by side (with a ✓/✗ for each of your 3 checks, and a quick CI restart animation when you replay), and a gold link to your new notions. « Accueil » is now a ⌂ button in the header
-- fix: When your profile name can't be used online, Settings now tell you that you appear as « ghost » and link to the profile to change it
-- feat: First step towards online play: you now get an anonymous online name like ghost#4821, with no sign-up. Settings show it, explain what is sent to the server, and a « Supprimer mes données en ligne » button erases your name, runs and duels from the server while your progress on this device stays
-- feat: Your runs are now saved online: every finished grid sends its score, time and final merge time (kept and sent later if you are offline), and a « rebase +3 ↑ tu doubles … » message shows up when your first try beats other players
-- feat: « Voir mon historique » lists every attempt you made on a grid like a git reflog, with your time, final merge time and score, and tags your ranked first try and your personal record. Only the first attempt counts in the ranking, all your tries are kept
-- feat: Challenge a friend on the same grid: « Défier un ami » on the end screen creates a link (valid 7 days, one play) and shares or copies it. Whoever opens it plays the grid against your frozen run as a ghost: two lanes above the grid show your words and theirs, and a gold mark with a short line tells you when the ghost finds the final merge. An expired, already played or unknown link says so clearly
-- feat: A duel now ends with a diff screen: Score, Time and Final merge side by side with your friend, a + or − on each line, the total gap, and the verdict « Approved · victoire au score » or « Changes requested · défaite ». It also shows your head-to-head with that friend and your overall duel record, with « Revanche » to challenge them back and « Partager » to share the result
+- fix: Settings now tell you when your profile name can't be used online
+- feat: The Spring Boot branch is now open to everyone: 3 levels of 5 grids, with a notion card for every word
 
 ## v1.9.0 · New Spring Boot Branch
 
