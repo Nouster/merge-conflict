@@ -8,6 +8,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 - fix: The privacy policy now opens offline, like the rest of the game
 - fix: With the game open in two tabs, `git pull` no longer stays stuck on « Updating » in the second one
+- fix: When your session has expired, `git reset --hard` now warns that it erases your progress on all your devices
 
 ## v2.1.0 · Cloud Save
 

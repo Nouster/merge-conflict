@@ -61,6 +61,9 @@ export function stamp(key: StampKey, now = Date.now()) {
   writeJson(NAME, { ...s, stamps: { ...s.stamps, [key]: now } });
 }
 
+/** git reset --hard effacera-t-il aussi le compte ? Oui sur un appareil synchronisé, même si la session a expiré (#429). */
+export const resetsAccount = () => signedIn() || Boolean(loadSync().uid);
+
 /** git reset --hard : le compteur ne monte que sur un appareil synchronisé, sinon il effacerait le compte rejoint plus tard. */
 export function countReset() {
   const s = loadSync();
