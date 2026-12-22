@@ -9,14 +9,9 @@ import BLOCKLIST from "./pseudo-blocklist.json";
 import { parseOpponents, type Opponent } from "./rankcore";
 import { duelLink, parseDuel, parseDuelResult, type DuelLookup, type DuelResult } from "./duelcore";
 import { dequeue, type Run, type SubmitReply } from "./runcore";
+import { PROJECTS } from "./onlineprojects";
 import { loadRunQueue, saveDuelNews, saveRunQueue } from "./storage";
 
-/** Projets Supabase (clé publishable : publique par nature, la sécurité est dans les règles SQL). */
-const PROJECTS = {
-  prod: { url: "https://mielkpvzofnwrbiexvtr.supabase.co", key: "sb_publishable_jK7jNJ3vMs2nGWHwOH3_Ew_W2KiYD3D" },
-  // Projet develop à part : à renseigner quand il existera (même projet en attendant).
-  develop: { url: "https://mielkpvzofnwrbiexvtr.supabase.co", key: "sb_publishable_jK7jNJ3vMs2nGWHwOH3_Ew_W2KiYD3D" },
-};
 const { url: URL_, key: KEY } = IS_DEVELOP ? PROJECTS.develop : PROJECTS.prod;
 
 interface Session {
