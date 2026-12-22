@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: The privacy policy now opens offline, like the rest of the game
 - fix: With the game open in two tabs, `git pull` no longer stays stuck on « Updating » in the second one
 
 ## v2.1.0 · Cloud Save
