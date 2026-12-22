@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createLink, finishGrid, playDuel } from "./duels-helpers";
+import { createLink, finishGrid, playDuel, sharedBy, stubShare } from "./duels-helpers";
 import { fakeSupabase } from "./online-helpers";
 
 // #349 Duels sur téléphone : lisibles à 360 px, rien qui déborde, cibles de 44 px
@@ -43,11 +43,18 @@ test("lien expiré à 360 px : message lisible, bouton de 44 px", async ({ page 
   expect(b!.height).toBeGreaterThanOrEqual(44);
 });
 
-test("créer le lien sur téléphone", async ({ page }) => {
-  const { end } = await createLink(page);
-  await expect(end.locator(".duel-link")).toBeVisible();
-  const out = await end.locator(".duel-out").boundingBox();
-  expect(out!.x + out!.width).toBeLessThanOrEqual(360); // le lien long passe à la ligne
+test("#382 défier sur téléphone : feuille de partage avec le score, puis « Défi envoyé »", async ({ page }) => {
+  await stubShare(page, "ok");
+  const { end } = await createLink(page, { label: "Défi envoyé ✓" });
+  const score = await end.locator(".ec-score b").innerText();
+  const { shared, copied } = await sharedBy(page);
+  expect(shared).toHaveLength(1);
+  expect(shared[0].text).toBe(`J'ai fait ${score} sur POO niv. 1. Tu me bats ?`);
+  expect(shared[0].url).toMatch(/#\/pr\/K7Q2M$/);
+  expect(copied).toHaveLength(0);
+  const box = await end.locator(".end-challenge").boundingBox();
+  expect(box!.x + box!.width).toBeLessThanOrEqual(360);
+  expect(await end.locator(".ec-lab").evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
 });
 
 test("jouer le duel jusqu'au bout sur téléphone", async ({ page }) => {

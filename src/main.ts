@@ -1,8 +1,8 @@
 import "./style.css";
 import { ALL_GRIDS, LEVELS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
-import { duelHash, parseDuelHash, type DuelLookup, type DuelResult, type Ghost } from "./duelcore";
-import { duelEnd, duelHud, duelLoadingScreen, duelMessageScreen, shareDuel, shareResult } from "./duel";
+import { challengeText, duelHash, parseDuelHash, type DuelLookup, type DuelResult, type Ghost } from "./duelcore";
+import { challengeFriend, duelEnd, duelHud, duelLoadingScreen, duelMessageScreen, shareDuel, shareResult } from "./duel";
 import { GRID_VERSION } from "./scorecore";
 import { forkIcon } from "./forkicon";
 import { COMMIT, IS_DEVELOP } from "./env";
@@ -532,13 +532,14 @@ function endActions(
       : null;
 
   const still = reducedMotion();
-  const challenge =
+  const themeName = THEMES.find((t) => t.id === grid.theme)?.short ?? grid.theme;
+  const challenge: HTMLElement | null =
     o.sent && !o.duelCode && o.clientId
       ? h(
           "button",
-          { class: `end-challenge${still ? "" : " fx"}`, type: "button", onclick: () => void shareDuel(o.clientId!, o.duelOut) },
+          { class: `end-challenge${still ? "" : " fx"}`, type: "button", onclick: () => void challengeFriend(o.clientId!, challengeText(r.score, themeName, grid.level), challenge!, o.duelOut) },
           h("span", { class: "ec-ico", "aria-hidden": "true", html: mergeLoop(!still) }),
-          h("span", { class: "ec-lab" }, "Défier un ami"),
+          h("span", { class: "ec-lab", "aria-live": "polite" }, "Défier un ami"),
           h("span", { class: "ec-score" }, h("small", {}, "TON SCORE"), h("b", {}, String(r.score))),
         )
       : null;

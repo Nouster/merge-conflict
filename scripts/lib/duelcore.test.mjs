@@ -113,3 +113,8 @@ test("bilans : face-à-face, partage", () => {
   assert.match(shareText(done()), /J'ai battu rebase_queen en duel.*écart \+170/);
   assert.match(shareText(done({ winner: "owner", guest_score: 1910 })), /rebase_queen m'a battu·e/);
 });
+
+test("#382 le message de défi porte le score et la grille", async () => {
+  const { challengeText } = await import("../../src/duelcore.ts");
+  assert.equal(challengeText(4610, "POO", 1), "J'ai fait 4610 sur POO niv. 1. Tu me bats ?");
+});
