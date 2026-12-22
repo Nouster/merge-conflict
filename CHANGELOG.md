@@ -6,11 +6,10 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
-- fix: Settings are shorter about your online data and now link to a privacy policy
-- fix: Deleting your online data with an expired session now asks you to sign in again instead of reporting success
+## v2.1.0 · Cloud Save
+
 - feat: Save your progress with Google or GitHub: grids, notions, grade and settings are kept online and follow you. It is optional, and the game still plays offline
-- feat: Your unsaved grids show up on the home screen as commits ahead of `origin`; a small cloud on the git graph shows how far your save has got
-- fix: The `origin` badge no longer appears on each grid of the branch list, the cloud indicator is enough
+- feat: A new cloud button on the home screen signs you in and carries a small dot while your progress is not saved; grids still to be sent show up as commits ahead of `origin`
 - feat: « J'ai déjà une sauvegarde » brings your progress back on a new device. If you already played there, you choose: merge both, or keep only your account
 - feat: Your runs and duels follow you when you join your account from another device
 - feat: Sign out from Settings: what is left is sent first, then the device starts from zero
@@ -19,8 +18,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - fix: A server hiccup no longer swaps your online account for a brand-new anonymous one: your name, runs and duels stay yours
 - fix: Updating while a new version is still being published no longer leaves the game on a black screen; a game already stuck repairs itself at the next update
 - fix: The « git pull » update banner no longer covers the keyboard during a game; it waits for you on the home screen
-- fix: « J'ai déjà une sauvegarde » moved from the home screen into the cloud button, which now carries a small dot while your progress is not saved
-- fix: The cloud button stands apart from the sound and profile buttons, and getting your progress back shows a short message instead of a window
+- fix: Settings are shorter about your online data and now link to a privacy policy
+- fix: Deleting your online data with an expired session now asks you to sign in again instead of reporting success
 
 ## v2.0.0 · Multiplayer
 
