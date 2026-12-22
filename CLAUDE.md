@@ -14,7 +14,7 @@
    Assign it to the owner (`Nouster`) and give it the same labels and milestone as its issue. Issues are assigned to the owner too.
 4. CI must be green: grid and notion card validation, changelog format, unit tests, typecheck, build, example checks, Playwright, and the QA sweep (`npm run test:sweep`: every grid and flow on 5 screen sizes).
 5. Pull requests to `develop` are merged **without asking** once CI is green and no regression was found. Releases to `main` still need the owner's explicit approval.
-6. The owner tests on `/develop/`. Production ships through a release branch `release/vX.Y.Z` → `main` that turns the `Upcoming` section of `CHANGELOG.md` into the new version; then tag `vX.Y.Z`, publish the GitHub release and merge `main` back into `develop`.
+6. The owner tests on the private test site (Cloudflare Pages, `merge-conflict-develop`, built from `develop`). Production ships through a release branch `release/vX.Y.Z` → `main` that turns the `Upcoming` section of `CHANGELOG.md` into the new version; then tag `vX.Y.Z`, publish the GitHub release and merge `main` back into `develop`.
 
 ## Mockups
 - Every UI or gameplay change is mocked up in the design canvas artifact ("Merge Conflict · maquette des animations") before any code: always a **desktop board and a phone board**, interactive when there is an animation.

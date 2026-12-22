@@ -1,9 +1,8 @@
 name: CI / déploiement
 
-# Deux environnements publiés ensemble sur GitHub Pages (un seul site par dépôt) :
+# Deux environnements :
 #   main    → https://merge-conflict.dev/          (production)
-#   develop → https://merge-conflict.dev/develop/  (test)
-# Un push sur l'une des deux branches reconstruit les deux : l'autre est republiée à l'identique.
+#   develop → Cloudflare Pages, projet merge-conflict-develop (test, privé)
 on:
   push:
     branches: [main, develop]
@@ -160,7 +159,7 @@ jobs:
         run: exit 1
 
   site:
-    name: Assembler le site (production + develop)
+    name: Assembler le site de production
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
     needs: [build, examples, e2e]
     runs-on: ubuntu-latest
@@ -170,13 +169,6 @@ jobs:
         with:
           ref: main
           path: prod
-      - name: Récupérer develop
-        id: dev
-        continue-on-error: true # tant que la branche develop n'existe pas, on publie la production seule
-        uses: actions/checkout@v4
-        with:
-          ref: develop
-          path: dev
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -185,14 +177,6 @@ jobs:
         run: |
           npm ci
           VITE_APP_ENV=production VITE_COMMIT=$(git rev-parse HEAD) npm run build
-      - name: Construire le site de test (develop) dans /develop/
-        if: steps.dev.outcome == 'success'
-        working-directory: dev
-        run: |
-          npm ci
-          VITE_APP_ENV=develop VITE_COMMIT=$(git rev-parse HEAD) npm run build
-          mkdir -p ../prod/dist/develop
-          cp -R dist/. ../prod/dist/develop/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: prod/dist
@@ -213,3 +197,38 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Site de test privé : Cloudflare Pages, protégé par Cloudflare Access (code par e-mail).
+  test-site:
+    name: Publier le site de test (develop)
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
+    needs: [build, examples, e2e]
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Construire
+        run: VITE_APP_ENV=develop VITE_COMMIT=$GITHUB_SHA npm run build
+      - name: Publier sur Cloudflare Pages
+        run: |
+          set -o pipefail
+          npx --yes wrangler@4 pages project create merge-conflict-develop --production-branch=main || true
+          npx --yes wrangler@4 pages deploy dist --project-name=merge-conflict-develop --branch=develop | tee deploy.log
+      - name: Vérifier que le site de test n'est pas public
+        run: |
+          url=$(grep -oE 'https://develop\.[a-z0-9-]+\.pages\.dev' deploy.log | head -1)
+          test -n "$url" || { echo "::error::Adresse du site de test introuvable."; exit 1; }
+          echo "Site de test : $url" >> "$GITHUB_STEP_SUMMARY"
+          sleep 20
+          target=$(curl -s -o /dev/null -w '%{redirect_url}' "$url")
+          case "$target" in
+            *.cloudflareaccess.com/*) echo "Protégé par Cloudflare Access : $url" ;;
+            *) echo "::error::$url est accessible sans connexion : active « Access policy » sur le projet Cloudflare Pages."; exit 1 ;;
+          esac
