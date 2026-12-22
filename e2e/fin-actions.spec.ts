@@ -25,7 +25,8 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
       await expect(end.getByText(/fiches? à tester/)).toHaveCount(0);
       await expect(a.getByRole("link", { name: "Accueil" })).toHaveCount(0);
       // tailles tactiles
-      const h = async (sel: string) => (await a.locator(sel).first().boundingBox())!.height;
+      // arrondi : le navigateur peut mesurer 53,99997 px pour 54
+      const h = async (sel: string) => Math.round((await a.locator(sel).first().boundingBox())!.height * 100) / 100;
       expect(await h(".end-primary")).toBeGreaterThanOrEqual(54);
       expect(await h(".end-challenge")).toBeGreaterThanOrEqual(72);
       expect(await h(".end-rank")).toBeGreaterThanOrEqual(68);
