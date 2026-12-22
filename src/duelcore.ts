@@ -164,9 +164,14 @@ export interface Verdict {
 
 /** Gagne le score le plus haut ; à égalité, le temps le plus court. */
 export function verdict(r: DuelResult): Verdict {
-  if (r.winner === "guest") return { win: true, text: r.guestScore === r.ownerScore ? "Approved · victoire au temps" : "Approved · victoire au score" };
-  if (r.winner === "owner") return { win: false, text: r.guestScore === r.ownerScore ? "Changes requested · défaite au temps" : "Changes requested · défaite" };
-  return { win: null, text: "Égalité parfaite" };
+  return verdictOf(r.winner === "guest" ? true : r.winner === "owner" ? false : null, r.guestScore === r.ownerScore);
+}
+
+/** Le même verdict, sans dire qui a envoyé le défi. `sameScore` : le temps a départagé. */
+export function verdictOf(win: boolean | null, sameScore: boolean): Verdict {
+  if (win === null) return { win, text: "Égalité parfaite" };
+  if (win) return { win, text: sameScore ? "Approved · victoire au temps" : "Approved · victoire au score" };
+  return { win, text: sameScore ? "Changes requested · défaite au temps" : "Changes requested · défaite" };
 }
 
 /** Une phrase à partager à la fin d'un duel. */

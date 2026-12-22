@@ -12,6 +12,21 @@ export interface DuelLine {
   mine: number;
   theirs: number;
   at: string;
+  /** #384 Le reste sert au résultat de défi ; absent d'un ancien serveur. */
+  detail?: DuelDetail;
+}
+export interface DuelDetail {
+  /** C'est moi qui ai envoyé le défi. */
+  created: boolean;
+  mineMs: number;
+  theirsMs: number;
+  mineMysteryMs: number | null;
+  theirsMysteryMs: number | null;
+  /** Heure de chaque mot trouvé (ms), dans l'ordre ; vide si le run ne l'a pas gardée. */
+  mineWordsMs: number[];
+  theirsWordsMs: number[];
+  /** Identifiant d'envoi de mon run, pour la revanche. */
+  clientId: string | null;
 }
 export interface Opponent {
   pseudo: string;
@@ -27,6 +42,22 @@ export interface Opponent {
 const isRes = (x: unknown): x is DuelRes => x === "w" || x === "l" || x === "d";
 const num = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
+function parseDetail(o: Record<string, unknown>): DuelDetail | undefined {
+  if (typeof o.created !== "boolean" || !num(o.mine_ms) || !num(o.theirs_ms)) return undefined;
+  const times = (v: unknown) => (Array.isArray(v) && v.every(num) ? [...(v as number[])].sort((a, b) => a - b) : []);
+  const ms = (v: unknown) => (num(v) ? v : null);
+  return {
+    created: o.created,
+    mineMs: o.mine_ms,
+    theirsMs: o.theirs_ms,
+    mineMysteryMs: ms(o.mine_mystery_ms),
+    theirsMysteryMs: ms(o.theirs_mystery_ms),
+    mineWordsMs: times(o.mine_words_ms),
+    theirsWordsMs: times(o.theirs_words_ms),
+    clientId: typeof o.mine_client_id === "string" ? o.mine_client_id : null,
+  };
+}
+
 /** Lit la réponse de duel_opponents ; les entrées abîmées sont ignorées. */
 export function parseOpponents(raw: unknown): Opponent[] {
   if (!Array.isArray(raw)) return [];
@@ -37,7 +68,9 @@ export function parseOpponents(raw: unknown): Opponent[] {
     if (typeof r.pseudo !== "string" || typeof r.tag !== "string" || !num(r.wins) || !num(r.losses)) continue;
     const duels = (Array.isArray(r.duels) ? r.duels : []).flatMap((d): DuelLine[] => {
       const o = d as Record<string, unknown>;
-      return o && typeof o.grid_id === "string" && isRes(o.res) && num(o.mine) && num(o.theirs) ? [{ ...(typeof o.id === "string" ? { id: o.id } : {}), gridId: o.grid_id, res: o.res, mine: o.mine, theirs: o.theirs, at: typeof o.at === "string" ? o.at : "" }] : [];
+      if (!o || typeof o.grid_id !== "string" || !isRes(o.res) || !num(o.mine) || !num(o.theirs)) return [];
+      const detail = parseDetail(o);
+      return [{ ...(typeof o.id === "string" ? { id: o.id } : {}), gridId: o.grid_id, res: o.res, mine: o.mine, theirs: o.theirs, at: typeof o.at === "string" ? o.at : "", ...(detail ? { detail } : {}) }];
     });
     out.push({ pseudo: r.pseudo, tag: r.tag, wins: r.wins, losses: r.losses, gap: num(r.gap) ? r.gap : 0, last: (Array.isArray(r.last) ? r.last : []).filter(isRes).slice(-5), duels });
   }

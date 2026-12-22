@@ -8,6 +8,7 @@ import type { Progress } from "./storage";
 import { reducedMotion } from "./fx";
 import { checkRow } from "./checks";
 import type { GraphIncident } from "./hotfix";
+import { GLYPH, markLabel, type DuelMark } from "./duelresultcore";
 import { headLabel, posKey, type HeadPos } from "./headcore";
 import { arcPath, levelEvent, levelInfo, levelUnlocked, lockText, pillText, ringLabel, summaryText, visibleGrids, isMulti, type LevelInfo } from "./levelcore";
 
@@ -87,6 +88,8 @@ export function gitGraph(
     onToggle?: (key: string, what: "open" | "all") => void;
     /** #319 Où se pose HEAD (la dernière grille jouée) ; `from` : la position montrée la dernière fois, pour animer le déplacement. */
     head?: { pos: HeadPos | null; fromHistory: boolean; from?: string | null };
+    /** #384 Dernier résultat de défi ouvert, par grille. */
+    duelMarks?: Record<string, DuelMark>;
   } = {},
 ): HTMLElement {
   const { onLevel, draw } = opts;
@@ -105,6 +108,15 @@ export function gitGraph(
   const pulse = just.length > 0; // #319 une grille vient d'être terminée : la ligne « suivante » pulse 3 fois
   /** La pastille de HEAD : un seul marqueur, bouton blanc en fin de ligne (sous le titre sur téléphone). */
   const headBtn = (label: string) => h("span", { class: "gg-headbtn", "aria-hidden": "true" }, label);
+  const duelMark = (gridId: string, lane: number) => {
+    const m = opts.duelMarks?.[gridId];
+    return m ? h("span", { class: `gg-duel ${m.res}`, role: "img", "aria-label": markLabel(m), style: `left: calc(${x(lane)} - 19px)` }, GLYPH[m.res]) : null;
+  };
+  /** Le aria-label d'une ligne HEAD remplace son contenu : la marque du défi y est redite. */
+  const withMark = (label: string, gridId: string) => {
+    const m = opts.duelMarks?.[gridId];
+    return m ? `${label}, ${markLabel(m)}` : label;
+  };
   const headTitle = () => {
     const g = headAt ? gridsOf(headAt.theme, headAt.level)[headAt.grid - 1] : undefined;
     return g ? g.title : "";
@@ -206,8 +218,9 @@ export function gitGraph(
         const isJust = Boolean(p) && just.includes(g.id);
         const a = h(
           "a",
-          { class: `level gg-row${p ? " done" : ""}${isNextLevel ? " next" : ""}${isHeadLevel ? ` gg-headrow${headMoved ? " gg-head-moved" : ""}` : ""}`, href: `#/${t.id}/${lv.level}`, "data-theme": t.id, "data-level": String(lv.level), style: `--c: ${color}`, ...(isHeadLevel ? { "aria-label": `HEAD · ${headLabel(Boolean(p), fromHistory)} niveau ${lv.level}` } : {}) },
+          { class: `level gg-row${p ? " done" : ""}${isNextLevel ? " next" : ""}${isHeadLevel ? ` gg-headrow${headMoved ? " gg-head-moved" : ""}` : ""}`, href: `#/${t.id}/${lv.level}`, "data-theme": t.id, "data-level": String(lv.level), style: `--c: ${color}`, ...(isHeadLevel ? { "aria-label": withMark(`HEAD · ${headLabel(Boolean(p), fromHistory)} niveau ${lv.level}`, g.id) } : {}) },
           node(lane, p ? "done" : "todo", color, pulse && isNextLevel && !isHeadLevel),
+          duelMark(g.id, lane),
           h(
             "span",
             { class: "gg-txt" },
@@ -303,8 +316,9 @@ export function gitGraph(
             nd2.classList.add("gg-sub");
             const a = h(
               "a",
-              { class: `level gg-row sgrid${p ? " done" : ""}${isNextGrid ? " next" : ""}${isHeadGrid ? ` gg-headrow${headMoved ? " gg-head-moved" : ""}` : ""}`, href: kg > 1 ? `#/${t.id}/${lv.level}/${kg}` : `#/${t.id}/${lv.level}`, "data-theme": t.id, "data-level": String(lv.level), "data-grid": String(kg), style: `--c: ${color}`, ...(isHeadGrid ? { "aria-label": `HEAD · ${headLabel(Boolean(p), fromHistory)} grille ${kg} du niveau ${lv.level}` } : {}) },
+              { class: `level gg-row sgrid${p ? " done" : ""}${isNextGrid ? " next" : ""}${isHeadGrid ? ` gg-headrow${headMoved ? " gg-head-moved" : ""}` : ""}`, href: kg > 1 ? `#/${t.id}/${lv.level}/${kg}` : `#/${t.id}/${lv.level}`, "data-theme": t.id, "data-level": String(lv.level), "data-grid": String(kg), style: `--c: ${color}`, ...(isHeadGrid ? { "aria-label": withMark(`HEAD · ${headLabel(Boolean(p), fromHistory)} grille ${kg} du niveau ${lv.level}`, g.id) } : {}) },
               nd2,
+              duelMark(g.id, lane + 1),
               h(
                 "span",
                 { class: "gg-txt" },
@@ -430,7 +444,7 @@ export function gitGraph(
 let cancelSpark: (() => void) | null = null;
 
 /** #319 Les lignes (hors mouvement) : la ligne d'une grille du graph, selon « branche:niveau:grille ». */
-function rowOf(graph: HTMLElement, key: string): HTMLElement | null {
+export function rowOf(graph: HTMLElement, key: string): HTMLElement | null {
   const [t, l, g] = key.split(":");
   const sel = `[data-theme="${t}"][data-level="${l}"]`;
   return graph.querySelector<HTMLElement>(`${sel}[data-grid="${g}"]`) ?? (g === "1" ? graph.querySelector<HTMLElement>(`a${sel}:not([data-grid]), button.gg-lvl${sel}`) : null);

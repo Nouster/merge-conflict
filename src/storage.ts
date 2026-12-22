@@ -2,6 +2,7 @@ import { IS_DEVELOP } from "./env";
 import { parseFolds, type Folds } from "./foldcore";
 import { discover, parseKnown, type TrackId } from "./musiccore";
 import type { Result } from "./types";
+import { parseDuelNews, type DuelNews } from "./duelresultcore";
 import { parseByTheme } from "./headcore";
 import { withSave, withoutSave, type GameSave, type Saves } from "./savecore";
 import { enqueue, parseQueue, type Run } from "./runcore";
@@ -146,6 +147,27 @@ export function saveFolds(folds: Folds) {
   }
 }
 
+// #384 Résultats de défi : duels déjà vus, et la marque ✓ ✗ = laissée sur chaque grille du graph
+const DUEL_NEWS_KEY = IS_DEVELOP ? "merge-conflict:develop:duel-news:v1" : "merge-conflict:duel-news:v1";
+
+/** null : jamais enregistré (premier passage avec cette version, ou données en ligne supprimées). */
+export function loadDuelNews(): DuelNews | null {
+  try {
+    return parseDuelNews(JSON.parse(localStorage.getItem(DUEL_NEWS_KEY) ?? "null"));
+  } catch {
+    return null;
+  }
+}
+
+export function saveDuelNews(news: DuelNews | null) {
+  try {
+    if (news) localStorage.setItem(DUEL_NEWS_KEY, JSON.stringify(news));
+    else localStorage.removeItem(DUEL_NEWS_KEY);
+  } catch {
+    /* navigation privée */
+  }
+}
+
 /** git reset --hard : records, étoiles et HEAD effacés (le profil et les réglages restent). */
 export function resetProgress() {
   try {
@@ -158,6 +180,9 @@ export function resetProgress() {
     localStorage.removeItem(RUNS_KEY);
     localStorage.removeItem(FOLDS_KEY);
     localStorage.setItem(SEEN_KEY, "{}");
+    // les marques partent avec la progression ; les duels déjà vus le restent, sinon ils reviendraient tous
+    const news = loadDuelNews();
+    if (news) saveDuelNews({ ...news, marks: {} });
   } catch {
     /* navigation privée */
   }

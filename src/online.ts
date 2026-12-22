@@ -9,7 +9,7 @@ import BLOCKLIST from "./pseudo-blocklist.json";
 import { parseOpponents, type Opponent } from "./rankcore";
 import { duelLink, parseDuel, parseDuelResult, type DuelLookup, type DuelResult } from "./duelcore";
 import { dequeue, type Run, type SubmitReply } from "./runcore";
-import { loadRunQueue, saveRunQueue } from "./storage";
+import { loadRunQueue, saveDuelNews, saveRunQueue } from "./storage";
 
 /** Projets Supabase (clé publishable : publique par nature, la sécurité est dans les règles SQL). */
 const PROJECTS = {
@@ -125,6 +125,7 @@ export async function deleteOnlineData(): Promise<void> {
   const s = loadOnline();
   if (s.session) await call("/rest/v1/rpc/delete_me", {}, await token());
   saveRunQueue([]); // rien ne doit repartir au serveur après l'effacement
+  saveDuelNews(null);
   saveOnline({ deleted: true });
 }
 
@@ -231,6 +232,9 @@ export async function fetchDuel(code: string): Promise<DuelLookup> {
 }
 
 // ── #350 Bilan et classement des duels ─────────────────────────────────────────────────
+
+/** #384 Les mêmes duels, pour l'accueil : jamais de compte créé pour ça. */
+export const fetchDuelNews = async (): Promise<Opponent[]> => (loadOnline().session ? parseOpponents(await rpc<unknown>("duel_opponents", {})) : []);
 
 /** #364 Mes adversaires de duel, avec leurs 5 derniers résultats et le détail de chaque duel. */
 export async function fetchDuelOpponents(): Promise<Opponent[]> {
