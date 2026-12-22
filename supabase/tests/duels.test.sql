@@ -195,6 +195,29 @@ begin
   assert o::text !~ 'a2222222', 'no player id leaks';
 end $$;
 
+-- #384 Résultat de défi : chaque côté voit qui a créé le duel, les temps des deux runs et son propre identifiant d'envoi
+do $$
+declare x jsonb; y jsonb;
+begin
+  perform pg_temp.sub('a1111111-1111-1111-1111-111111111111');
+  set local role authenticated;
+  select e into x from jsonb_array_elements(public.duel_opponents()) o, jsonb_array_elements(o->'duels') e where e->>'mine_client_id' = 'ca-1';
+  reset role;
+  perform pg_temp.sub('a2222222-2222-2222-2222-222222222222');
+  set local role authenticated;
+  select e into y from jsonb_array_elements(public.duel_opponents()) o, jsonb_array_elements(o->'duels') e where e->>'mine_client_id' = 'cb-1';
+  reset role;
+  assert (x->>'created')::boolean and not (y->>'created')::boolean, 'created: owner only';
+  assert x->>'id' = y->>'id', 'same duel on both sides';
+  assert (x->>'mine')::int = 800 and (x->>'theirs')::int = 950 and x->>'res' = 'l', 'owner side';
+  assert x->>'mine_ms' = y->>'theirs_ms' and (x->>'theirs_ms')::int = 70000, 'durations mirrored';
+  assert (x->>'mine_mystery_ms')::int = 50000 and (x->>'theirs_mystery_ms')::int = 45000, 'final merge, owner side';
+  assert (y->>'mine_mystery_ms')::int = 45000 and (y->>'theirs_mystery_ms')::int = 50000, 'final merge, guest side';
+  assert jsonb_array_length(x->'mine_words_ms') = 8 and x->'mine_words_ms' = y->'theirs_words_ms', 'word times are arrays';
+  assert x->'theirs_words_ms' = 'null'::jsonb and x ? 'theirs_words_ms', 'missing word times stay null';
+  assert x::text !~ 'cb-1', 'the other run id stays private';
+end $$;
+
 -- anon n'a accès à rien
 do $$ begin
   set local role anon;

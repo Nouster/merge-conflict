@@ -13,9 +13,10 @@ import { ficheExists, fichesOf } from "./fiche";
 import { releaseDefis } from "./defis";
 import { checkDots, notionsLinkText, replayLabel } from "./endcore";
 import { playGraphIntro } from "./ggintro";
+import { duelResultsBusy, leaveDuelResults, showDuelResults } from "./duelresult";
 import { bounce, collapse, expand } from "./fold";
 import { initFolds } from "./foldcore";
-import { gitGraph, headSpark, levelsOf, nextLevel, takeGraphDraw } from "./graph";
+import { gitGraph, headSpark, levelsOf, nextLevel, rowOf, takeGraphDraw } from "./graph";
 import { resolveHead, posKey } from "./headcore";
 import { levelInfo, levelUnlocked, ringLabel, visibleGrids } from "./levelcore";
 import { patchNotesBanner, patchNotesPage } from "./patchnotes";
@@ -23,7 +24,7 @@ import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
 import { ensureStickersSeen, nextBadgeLine } from "./badges";
 import { ensureGradeSeen, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
-import { clearGridSave, discoverTrack, getHead, loadFolds, loadProgress, saveFolds, saveResult, setHead, takeHeadShown, takeHomeChanges } from "./storage";
+import { clearGridSave, discoverTrack, getHead, loadDuelNews, loadFolds, loadProgress, saveFolds, saveResult, setHead, takeHeadShown, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage, settingsPage, statsPage, stickersPage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
 import { muteButton } from "./mute";
@@ -71,6 +72,7 @@ function route() {
   game?.destroy();
   game = null;
   window.clearInterval(homeWatch);
+  leaveDuelResults(); // #384 la carte et la feuille de résultat appartiennent à l'accueil
   closeProfileMenu(); // #239 le menu du profil ne survit pas à un changement d'écran
   const hf = location.hash.match(/^#\/hotfix\/(\d+)$/);
   // #262 #/<branche>/<niveau> (grille 1) ou #/<branche>/<niveau>/<grille>
@@ -165,7 +167,7 @@ function home() {
   const { state: hfState } = syncHotfix();
   const hf = hotfixHome(hfState);
   homeWatch = window.setInterval(() => {
-    if (syncHotfix().created.length) route();
+    if (!duelResultsBusy() && syncHotfix().created.length) route(); // jamais au milieu d'un résultat de défi
   }, 15_000);
 
   const hero = h(
@@ -296,6 +298,7 @@ function home() {
       draw: drawNow,
       head: { ...headInfo, from: headFrom },
       progressSince: since,
+      duelMarks: loadDuelNews()?.marks,
       open,
       showAll,
       onToggle: (key, what) => {
@@ -395,6 +398,29 @@ function home() {
     h("main", { class: "home" }, hero, nextGradeBlock(), themes),
   );
   hf.watch();
+  // #384 Résultats de défi à ouvrir ; « git pull » déplie la branche et le niveau de la grille, puis l'amène à l'écran
+  showDuelResults({
+    reveal: async (gridId) => {
+      const g = ALL_GRIDS.find((x) => x.id === gridId);
+      if (!g) return null;
+      const key = `${g.theme}:${g.level}`;
+      const info = levelInfo(gridsOf(g.theme, g.level).map((x) => x.id), (id) => Boolean(progress[id]));
+      open.add(key);
+      if (!visibleGrids(info, false).includes((g.grid ?? 1) - 1)) showAll.add(key);
+      if (branches.includes(g.theme) && isFolded(g.theme)) await setFolded([g.theme], false);
+      else redraw();
+      const row = rowOf(graph, `${key}:${g.grid ?? 1}`);
+      row?.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
+      return row;
+    },
+    marked: (gridId) => {
+      redraw();
+      const g = ALL_GRIDS.find((x) => x.id === gridId);
+      const row = g ? rowOf(graph, `${g.theme}:${g.level}:${g.grid ?? 1}`) : null;
+      row?.querySelector(".gg-duel")?.classList.add("new");
+      return row;
+    },
+  });
   // #331 ouverture animée (Motion), puis l'étincelle de HEAD (#319) une fois le premier écran posé
   const intro = graph.classList.contains("gg-motion") ? playGraphIntro(graph, reducedMotion()) : Promise.resolve();
   const g0 = graph;
