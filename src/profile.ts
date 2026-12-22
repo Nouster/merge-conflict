@@ -440,7 +440,8 @@ function statsCard(roll = false) {
   );
 }
 
-export const ONLINE_KEY = IS_DEVELOP ? "merge-conflict:develop:online:v1" : "merge-conflict:online:v1";
+// develop : v2 depuis #401, le compte v1 appartenait au projet Supabase de production
+export const ONLINE_KEY = IS_DEVELOP ? "merge-conflict:develop:online:v2" : "merge-conflict:online:v1";
 
 /** pseudo#tag gardé sur l'appareil, sans charger le client en ligne. */
 function storedHandle(): string | null {

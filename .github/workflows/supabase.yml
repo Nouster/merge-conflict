@@ -3,7 +3,7 @@ name: Supabase
 # #346 Base du multijoueur : la migration SQL est testée sur un Postgres vide (bouchon auth de Supabase) :
 # RLS refuse toute écriture directe, set_pseudo et delete_me font leur travail, submit_run applique ses bornes.
 # #351 Après un push sur develop ou main, la table grids du projet Supabase est remplie depuis src/grids
-# (supabase/grids.sql) si le secret SUPABASE_DB_URL existe ; sinon le fichier se colle à la main dans l'éditeur SQL.
+# (supabase/grids.sql) si son secret existe (SUPABASE_DB_URL pour main, SUPABASE_DB_URL_DEVELOP pour develop) ; sinon le fichier se colle à la main dans l'éditeur SQL.
 on:
   pull_request:
     paths: ["supabase/**", ".github/workflows/supabase.yml"]
@@ -41,11 +41,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Upsert grids (bounds checked by submit_run)
         env:
-          # Un projet par environnement quand develop aura le sien (SUPABASE_DB_URL_DEVELOP) ; le même d'ici là.
-          DB_URL: ${{ github.ref == 'refs/heads/main' && secrets.SUPABASE_DB_URL || secrets.SUPABASE_DB_URL_DEVELOP || secrets.SUPABASE_DB_URL }}
+          # #401 Un projet par environnement : develop n'écrit jamais dans la base de production, même sans son secret.
+          DB_URL: ${{ github.ref == 'refs/heads/main' && secrets.SUPABASE_DB_URL || github.ref == 'refs/heads/develop' && secrets.SUPABASE_DB_URL_DEVELOP || '' }}
+          SECRET: ${{ github.ref == 'refs/heads/main' && 'SUPABASE_DB_URL' || 'SUPABASE_DB_URL_DEVELOP' }}
         run: |
           if [ -z "$DB_URL" ]; then
-            echo "::notice::SUPABASE_DB_URL not set: grids not synced (paste supabase/grids.sql in the Supabase SQL editor)."
+            echo "::notice::$SECRET not set: grids not synced (paste supabase/grids.sql in the Supabase SQL editor)."
             exit 0
           fi
           psql "$DB_URL" -v ON_ERROR_STOP=1 -q -f supabase/grids.sql
