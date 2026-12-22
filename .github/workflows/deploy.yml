@@ -148,6 +148,17 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+  # Check unique exigé par la protection de develop et main : son nom ne change pas quand la CI évolue.
+  ci-ok:
+    name: CI OK
+    if: always()
+    needs: [build, examples, e2e, sweep]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Aucun job en échec ou annulé
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
+
   site:
     name: Assembler le site (production + develop)
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
