@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: In the git init tutorial, the crossing hint no longer gives away answers, whichever word you start with
+
 ## v2.0.0 · Multiplayer
 
 - feat: Challenge a friend on the same grid: share your score with a link (valid 7 days, one play) and race them
