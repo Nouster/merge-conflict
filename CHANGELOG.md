@@ -7,6 +7,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Next release
 
 - fix: In the git init tutorial, the crossing hint no longer gives away answers, whichever word you start with
+- fix: A server hiccup no longer swaps your online account for a brand-new anonymous one: your name, runs and duels stay yours
 
 ## v2.0.0 · Multiplayer
 
