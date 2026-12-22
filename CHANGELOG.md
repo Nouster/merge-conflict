@@ -14,6 +14,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: A « ✓ Verified » badge marks signed-in players in the head-to-head ranking
 - fix: In the git init tutorial, the crossing hint no longer gives away answers, whichever word you start with
 - fix: A server hiccup no longer swaps your online account for a brand-new anonymous one: your name, runs and duels stay yours
+- fix: Updating while a new version is still being published no longer leaves the game on a black screen; a game already stuck repairs itself at the next update
 
 ## v2.0.0 · Multiplayer
 
