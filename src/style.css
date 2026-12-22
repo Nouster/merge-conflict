@@ -2204,7 +2204,6 @@ dialog.sv-sheet::backdrop { background: rgba(1, 4, 9, .72); }
 .sv-go:disabled { opacity: .6; cursor: default; }
 .sv-go:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
 
-.gg-origin { display: inline-flex; align-items: center; gap: 5px; flex: none; margin-left: 8px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--info); background: #58a6ff26; color: var(--info); font: 700 .69rem/1.5 var(--mono); white-space: nowrap; }
 .ab-mi.ab-save { font-weight: 700; } .ab-mi.ab-save.todo { color: #9ecbff; } .ab-mi.ab-save.ok { color: #7ee787; } .ab-mi.ab-save.late { color: var(--gold); }
 .ab-mi.ab-save { white-space: nowrap; border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
 .sv-state { font-weight: 700; font-size: .85rem; } .sv-state.ok { color: #7ee787; } .sv-state.late { color: var(--gold); }

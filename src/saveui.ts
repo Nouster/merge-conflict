@@ -1,10 +1,8 @@
 // #405 « Sauvegarder ma progression » : bouton de la barre du haut, carte de l'accueil, feuille de connexion,
-// étiquette origin du git graph, messages courts. Jamais pendant une grille ni sur l'écran de fin.
+// messages courts. Jamais pendant une grille ni sur l'écran de fin.
 // Le client en ligne n'est chargé qu'au moment d'une connexion ou d'une synchro (import()).
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
-import { reducedMotion } from "./fx";
-import { posKey, type HeadPos } from "./headcore";
 import type { Provider, SignInResult } from "./online";
 import { cardDots, gridsText, later, pendingGrids, showButton, showCard, showRestore } from "./savecardcore";
 import { loadProgress, loadRunQueue } from "./storage";
@@ -391,62 +389,3 @@ export function saveCard(branch: string, grade: number): HTMLElement {
   return box;
 }
 
-// ───────────────────────────── étiquette origin du git graph
-
-/** La ligne visible la plus proche d'une grille : la grille, son niveau, sa branche, sinon le commit initial. */
-function rowFor(graph: HTMLElement, pos: HeadPos | null): HTMLElement | null {
-  const init = graph.querySelector<HTMLElement>(".gg-init");
-  if (!pos) return init;
-  const level = `[data-theme="${pos.theme}"][data-level="${pos.level}"]`;
-  return (
-    graph.querySelector<HTMLElement>(`a.level${level}[data-grid="${pos.grid}"]`) ??
-    graph.querySelector<HTMLElement>(`button.gg-lvl${level}`) ??
-    graph.querySelector<HTMLElement>(`a.level${level}`) ??
-    graph.querySelector<HTMLElement>(`[data-head="${pos.theme}"] .gg-row`) ??
-    init
-  );
-}
-
-let originShown: string | null = null;
-
-/**
- * Pose origin dans le git graph : sur le commit initial tant que rien n'est sauvegardé, puis sur la dernière grille envoyée.
- * Quand la position a changé depuis la dernière fois, l'étiquette glisse jusqu'à sa nouvelle ligne (1,5 s).
- */
-export function placeOrigin(graph: HTMLElement, posOf: (gridId: string) => HeadPos | null) {
-  const tag = h("span", { class: "gg-origin", "aria-hidden": "true" }, cloud(), "origin");
-  const target = () => {
-    const st = loadSync();
-    const pos = signedIn() && st.origin ? posOf(st.origin) : null;
-    return { key: posKey(pos), row: rowFor(graph, pos) };
-  };
-  const put = (row: HTMLElement) => (row.querySelector(".gg-txt") ?? row).append(tag);
-  const slide = (from: DOMRect, x: boolean) => {
-    const to = tag.getBoundingClientRect();
-    if (reducedMotion() || !to.height || !from.height) return;
-    tag.animate([{ transform: `translate(${x ? from.left - to.left : 0}px, ${from.top - to.top}px)` }, { transform: "none" }], { duration: 1500, easing: "cubic-bezier(.45, 0, .25, 1)" });
-  };
-  const start = target();
-  const before = originShown;
-  originShown = start.key;
-  if (start.row) put(start.row);
-  // Une grille finie depuis le dernier accueil : l'étiquette part de son ancienne ligne
-  if (before !== null && before !== start.key)
-    requestAnimationFrame(() => {
-      const was = graph.isConnected ? rowFor(graph, posFrom(before)) : null;
-      if (was) slide(was.getBoundingClientRect(), false);
-    });
-  follow(graph, () => {
-    const now = target();
-    if (now.key === originShown || !now.row || !graph.isConnected) return;
-    originShown = now.key;
-    const from = tag.getBoundingClientRect();
-    put(now.row);
-    slide(from, true);
-  });
-}
-
-const posFrom = (key: string): HeadPos | null => {
-  const [theme, level, grid] = key.split(":");
-  return theme ? { theme, level: Number(level), grid: Number(grid) } : null;
-};
