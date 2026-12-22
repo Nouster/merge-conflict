@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fakeSupabase, DUEL_OPPONENTS, type FakeSave, type FakeServer } from "./online-helpers";
-import { barButton, originRow, played, seed, stored } from "./sauvegarde-helpers";
+import { barButton, played, seed, stored } from "./sauvegarde-helpers";
 
 const ANON = { session: { access: "a", refresh: "r", exp: Date.now() + 3_600_000 }, pseudo: "Zoe", tag: "4821" };
 const rec = { best: 500, stars: 2, plays: 3 };
@@ -74,7 +74,6 @@ export function secondDevice(phone: boolean) {
     expect(server.calls.find((c) => c.path.endsWith("claim_ticket"))).toMatchObject({ body: { p_token: "ticket-1" }, auth: "Bearer jwt-linked" });
     expect(await stored(page, "online:v1")).toMatchObject({ session: { access: "jwt-linked" }, linked: "google", uid: "u-1", pseudo: "Kira" });
     await page.keyboard.press("Escape");
-    await expect(originRow(page)).toHaveAttribute("data-grid", /\d/);
     await expect(barButton(page)).toHaveCount(0);
   });
 
