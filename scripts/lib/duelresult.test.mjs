@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { allSeen, markLabel, openResult, parseDuelNews, raceTimeline, senders, unseenResults } from "../../src/duelresultcore.ts";
+import { firstNews, markLabel, openResult, parseDuelNews, raceTimeline, senders, unseenResults } from "../../src/duelresultcore.ts";
 import { verdictOf } from "../../src/duelcore.ts";
 import { parseOpponents } from "../../src/rankcore.ts";
 
@@ -34,9 +34,14 @@ test("bilan au moment du duel : un résultat plus récent encore scellé ne se d
   assert.deepEqual([f.wins, f.losses, f.last], [3, 1, ["w", "w", "w", "l"]]);
 });
 
-test("premier passage : tout est vu ; ouvrir garde la marque du duel le plus récent de la grille", () => {
+test("premier passage : seuls les duels finis avant la mise en ligne sont vus", () => {
+  const list = read(opp("kira", 2, 1, [duel("c", "w", 23), duel("b", "l", 22, { at: "2026-12-22T08:44:12Z" }), duel("a", "w", 21)]));
+  assert.deepEqual(firstNews(list), { seen: ["a"], marks: {} });
+  assert.deepEqual(unseenResults(list, firstNews(list).seen).map((r) => r.id), ["b", "c"]);
+});
+
+test("ouvrir garde la marque du duel le plus récent de la grille", () => {
   const list = read(opp("kira", 1, 1, [duel("b", "l", 20), duel("a", "w", 18)]));
-  assert.deepEqual(unseenResults(list, allSeen(list).seen), []);
   const [a, b] = unseenResults(list, []);
   let news = openResult({ seen: [], marks: {} }, b);
   assert.equal(news.marks["poo-1"].res, "l");

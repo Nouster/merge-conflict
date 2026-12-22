@@ -4,7 +4,7 @@ import { ALL_GRIDS, THEMES } from "./config";
 import { h } from "./dom";
 import { shareDuel } from "./duel";
 import { verdictOf } from "./duelcore";
-import { GLYPH, allSeen, openResult, raceTimeline, senders, unseenResults, type RaceLane, type SealedResult } from "./duelresultcore";
+import { GLYPH, firstNews, openResult, raceTimeline, senders, unseenResults, type RaceLane, type SealedResult } from "./duelresultcore";
 import { reducedMotion, vibrate } from "./fx";
 import { ONLINE_KEY } from "./profile";
 import type { DuelRes, Opponent } from "./rankcore";
@@ -162,16 +162,14 @@ export function showDuelResults(graph: HomeGraph) {
   let checking = false;
   async function check() {
     if (!hasAccount()) {
-      // Rien n'a pu être joué avant le compte : tout ce qui arrivera ensuite est nouveau
       opponents = [];
-      if (!loadDuelNews()) saveDuelNews({ seen: [], marks: {} });
       return paint();
     }
     if (checking) return;
     checking = true;
     try {
       opponents = await (await import("./online")).fetchDuelNews();
-      if (!loadDuelNews()) saveDuelNews(allSeen(opponents)); // duels finis avant cette version
+      if (!loadDuelNews()) saveDuelNews(firstNews(opponents));
       paint();
     } catch {
       /* hors ligne ou serveur indisponible : on regardera la prochaine fois */

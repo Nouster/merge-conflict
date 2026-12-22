@@ -174,6 +174,12 @@ export function resultatDefiDonnees() {
     expect(calls(server, "create_duel")[0].body).toEqual({ p_client_id: "run-k4" });
   });
 
+  test("#390 premier passage après une mise à jour tardive : le résultat arrivé depuis la mise en ligne s'affiche", async ({ page }) => {
+    await openHome(page, [opp("kira", "4242", 3, 1, [sent("k4", "w", 2480, 2310, 23), ...OLD])], { news: null });
+    await expect(card(page)).toContainText("1 commit entrant de kira#4242");
+    expect((await news(page))!.seen).toEqual(["k3", "k2", "k1"]);
+  });
+
   test("premier passage : les duels déjà finis sont vus ; le suivant arrive au retour sur le jeu", async ({ page }) => {
     const { duel } = await openHome(page, WIN, { news: null });
     await expect.poll(() => news(page)).toEqual({ seen: ["k4", "k3", "k2", "k1"], marks: {} });
@@ -206,7 +212,8 @@ export function resultatDefiDonnees() {
     const other = await (await browser.newContext({ baseURL: "http://localhost:4173/" })).newPage();
     await other.addInitScript(() => localStorage.setItem("merge-conflict:onboarding:v1", JSON.stringify({ init: "done", hintsOff: true, tips: [], met: [], read: [] })));
     const alone = await openHome(other, WIN, { account: false, news: null });
-    await expect.poll(() => news(other)).toEqual({ seen: [], marks: {} });
+    await expect(card(other)).toHaveCount(0);
+    await other.waitForTimeout(300);
     expect(alone.server.calls).toEqual([]);
     await other.context().close();
   });
