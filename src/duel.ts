@@ -194,7 +194,8 @@ export async function shareResult(r: DuelResult, out: HTMLElement): Promise<void
 type Shared = { how: "sent" | "copied" | "cancelled" } | { how: "manual"; link: string } | { how: "error"; message: string };
 
 const CHALLENGE = "Je te défie sur Merge Conflict : même grille, à toi de jouer.";
-const DONE = { sent: "Défi envoyé ✓", copied: "Lien copié ✓" };
+/** Espace insécable avant ✓ : si le texte passe à la ligne, la coche ne reste pas seule. */
+const DONE = { sent: "Défi envoyé\u00a0✓", copied: "Lien copié\u00a0✓" };
 
 /** Crée le lien du run, puis ouvre la feuille de partage du téléphone, ou à défaut copie le lien. */
 async function sendDuel(clientId: string, text: string): Promise<Shared> {

@@ -1935,7 +1935,7 @@ html.reduce-motion .dl, html.reduce-motion .verdict { transition: none !importan
 @keyframes ecring { to { box-shadow: 0 0 0 12px rgba(88, 166, 255, 0); } }
 /* #382 Défi envoyé : le score devient le commit, la branche fusionne et reste pleine */
 .end-challenge .ec-ico svg { overflow: visible; }
-@media (max-width: 400px) { .end-challenge { gap: .5rem; padding-inline: .65rem; font-size: 1rem; } .end-challenge .ec-lab { white-space: nowrap; } }
+@media (max-width: 400px) { .end-challenge { gap: .5rem; padding-inline: .65rem; font-size: 1rem; } .end-challenge .ec-score { padding-inline: .55rem; } }
 .ec-fly { position: absolute; z-index: 1; box-sizing: border-box; pointer-events: none; }
 .end-challenge.go .ec-dot { opacity: 0; }
 .end-challenge.run .ec-dot { animation: ecdot .9s ease-in-out both; }
