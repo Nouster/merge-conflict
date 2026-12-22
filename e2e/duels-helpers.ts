@@ -6,9 +6,32 @@ import { guessMystery, ordered, solveWord } from "./helpers";
 // #349 Scénarios des duels, partagés par le test ordinateur et le test téléphone
 export const calls = (server: Awaited<ReturnType<typeof fakeSupabase>>, fn: string) => server.calls.filter((c) => c.path.endsWith(`/${fn}`));
 
-export async function createLink(page: Page) {
+/** Remplace la feuille de partage et le presse-papiers ; ce qui part est gardé dans `window.__shared` et `window.__copied`. */
+export const stubShare = (page: Page, share: "ok" | "cancel" | "none", copy: "ok" | "refused" = "ok") =>
+  page.addInitScript(([share, copy]) => {
+    const w = window as unknown as { __shared: unknown[]; __copied: string[] };
+    w.__shared = [];
+    w.__copied = [];
+    const fn = async (d: unknown) => {
+      if (share === "cancel") throw new DOMException("fermée", "AbortError");
+      w.__shared.push(d);
+    };
+    Object.defineProperty(navigator, "share", { configurable: true, value: share === "none" ? undefined : fn });
+    const writeText = async (t: string) => {
+      if (copy === "refused") throw new DOMException("refusé", "NotAllowedError");
+      w.__copied.push(t);
+    };
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+  }, [share, copy] as const);
+
+export const sharedBy = (page: Page) => page.evaluate(() => {
+  const w = window as unknown as { __shared: { text: string; url: string }[]; __copied: string[] };
+  return { shared: w.__shared, copied: w.__copied };
+});
+
+export async function createLink(page: Page, opts: { label?: string } = {}) {
+  if (!opts.label) await stubShare(page, "none");
   const server = await fakeSupabase(page, { runs: { duel: {} } });
-  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => undefined);
   await page.goto(`./#/${grid.theme}/${grid.level}`);
   await expect(page.locator(".grid")).toBeVisible();
   await guessMystery(page, grid.mystery.answer);
@@ -16,8 +39,12 @@ export async function createLink(page: Page) {
   const end = page.locator("dialog.end").first();
   await expect(end).toBeVisible();
   await end.getByRole("button", { name: "Défier un ami" }).click();
-  await expect(end.locator(".duel-out")).toContainText("valable 7 jours");
-  await expect(end.locator(".duel-link")).toHaveAttribute("href", /#\/pr\/K7Q2M$/);
+  const card = end.locator(".end-challenge");
+  await expect(card.locator(".ec-lab")).toHaveText(opts.label ?? "Lien copié ✓");
+  await expect(card.locator(".ec-score small")).toHaveText("À BATTRE");
+  await expect(card.locator(".ec-score")).toBeVisible();
+  await expect(end.locator(".duel-link")).toHaveCount(0); // #382 plus d'URL à l'écran
+  await expect(end).not.toContainText("7 jours");
   return { server, end };
 }
 

@@ -176,3 +176,6 @@ export function shareText(r: DuelResult): string {
   const outcome = v.win === true ? `J'ai battu ${who}` : v.win === false ? `${who} m'a battu·e` : `Égalité avec ${who}`;
   return `${outcome} en duel sur Merge Conflict : ${spaced(r.guestScore)} contre ${spaced(r.ownerScore)} (écart ${fmtSigned(myGap(r))}).`;
 }
+
+/** #382 Le message qui accompagne le lien de défi, depuis l'écran de fin. */
+export const challengeText = (score: number, theme: string, level: number) => `J'ai fait ${score} sur ${theme} niv. ${level}. Tu me bats ?`;

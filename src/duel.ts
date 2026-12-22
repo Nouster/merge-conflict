@@ -190,38 +190,98 @@ export async function shareResult(r: DuelResult, out: HTMLElement): Promise<void
   }
 }
 
-/**
- * « Défier un ami » : crée le lien du run, puis le partage (feuille de partage du téléphone) ou le copie.
- * Le lien reste affiché pour pouvoir le recopier à la main.
- */
-export async function shareDuel(clientId: string, out: HTMLElement): Promise<void> {
-  out.textContent = "Création du lien…";
+/** Où en est le partage : feuille de partage, copie, annulé, ou lien à recopier à la main (partage et copie refusés). */
+type Shared = { how: "sent" | "copied" | "cancelled" } | { how: "manual"; link: string } | { how: "error"; message: string };
+
+const CHALLENGE = "Je te défie sur Merge Conflict : même grille, à toi de jouer.";
+/** Espace insécable avant ✓ : si le texte passe à la ligne, la coche ne reste pas seule. */
+const DONE = { sent: "Défi envoyé\u00a0✓", copied: "Lien copié\u00a0✓" };
+
+/** Crée le lien du run, puis ouvre la feuille de partage du téléphone, ou à défaut copie le lien. */
+async function sendDuel(clientId: string, text: string): Promise<Shared> {
+  let link: string;
   try {
     const made = await (await import("./online")).createDuel(clientId);
-    if (!made) {
-      out.textContent = "Ce run ne peut pas lancer de duel (il n'est pas encore arrivé sur le serveur). Réessaie dans un instant.";
-      return;
-    }
-    const text = "Je te défie sur Merge Conflict : même grille, à toi de jouer.";
-    let done = false;
-    if (typeof navigator.share === "function") {
-      try {
-        await navigator.share({ text, url: made.link });
-        done = true;
-      } catch {
-        /* partage annulé : le lien reste affiché */
-      }
-    }
-    if (!done && navigator.clipboard) {
-      try {
-        await navigator.clipboard.writeText(made.link);
-        done = true;
-      } catch {
-        /* presse-papiers refusé */
-      }
-    }
-    out.replaceChildren(done && !navigator.share ? "Lien copié · valable 7 jours · " : "Lien valable 7 jours : ", h("a", { href: made.link, class: "duel-link" }, made.link));
+    if (!made) return { how: "error", message: "Ce run ne peut pas lancer de duel (il n'est pas encore arrivé sur le serveur). Réessaie dans un instant." };
+    link = made.link;
   } catch {
-    out.textContent = "Impossible de créer le lien pour l'instant : le serveur est injoignable.";
+    return { how: "error", message: "Impossible de créer le lien pour l'instant : le serveur est injoignable." };
   }
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({ text, url: link });
+      return { how: "sent" };
+    } catch (e) {
+      if ((e as Error)?.name === "AbortError") return { how: "cancelled" }; // le joueur a fermé la feuille
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(link);
+    return { how: "copied" };
+  } catch {
+    return { how: "manual", link };
+  }
+}
+
+/** Ce qu'il reste à dire sous le bouton : une erreur, ou le lien quand il faut le recopier à la main. */
+function showShared(r: Shared, out: HTMLElement): void {
+  if (r.how === "manual") out.replaceChildren("Copie ce lien pour ton ami : ", h("a", { href: r.link, class: "duel-link" }, r.link));
+  else out.textContent = r.how === "error" ? r.message : "";
+}
+
+/** « Revanche » et le classement : le lien est partagé ou copié, une courte phrase confirme. */
+export async function shareDuel(clientId: string, out: HTMLElement): Promise<void> {
+  out.textContent = "Création du lien…";
+  const r = await sendDuel(clientId, CHALLENGE);
+  if (r.how === "sent" || r.how === "copied") out.textContent = DONE[r.how];
+  else showShared(r, out);
+}
+
+/** #382 « Défier un ami » (écran de fin) : partage le run, puis le score part au combat sur le bouton. */
+export async function challengeFriend(clientId: string, text: string, btn: HTMLElement, out: HTMLElement): Promise<void> {
+  if (btn.getAttribute("aria-busy") === "true") return;
+  btn.setAttribute("aria-busy", "true");
+  out.textContent = "";
+  try {
+    const r = await sendDuel(clientId, text);
+    if (r.how === "sent" || r.how === "copied") await scoreToBattle(btn, DONE[r.how]);
+    else showShared(r, out);
+  } finally {
+    btn.removeAttribute("aria-busy");
+  }
+}
+
+const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
+const FLY_MS = 650;
+/** Le commit (.9 s, courbe `ecdot`) touche le nœud aux trois quarts de sa course. */
+const MERGE_MS = 675;
+
+/** La pastille de score devient le commit doré, descend la branche et fusionne ; elle revient en « À BATTRE ». */
+async function scoreToBattle(btn: HTMLElement, label: string): Promise<void> {
+  const q = (sel: string) => btn.querySelector<HTMLElement>(sel)!;
+  const pill = q(".ec-score");
+  btn.classList.remove("fx", "run", "sent");
+  if (!reducedMotion()) {
+    btn.classList.add("go");
+    const b = btn.getBoundingClientRect();
+    const p = pill.getBoundingClientRect();
+    const c = q(".ec-c0").getBoundingClientRect();
+    const fly = pill.cloneNode(true) as HTMLElement;
+    fly.classList.add("ec-fly");
+    fly.setAttribute("aria-hidden", "true");
+    Object.assign(fly.style, { left: `${p.x - b.x - btn.clientLeft}px`, top: `${p.y - b.y - btn.clientTop}px`, width: `${p.width}px`, height: `${p.height}px` });
+    btn.append(fly);
+    pill.style.visibility = "hidden";
+    const to = `translate(${c.x + c.width / 2 - p.x - p.width / 2}px, ${c.y + c.height / 2 - p.y - p.height / 2}px) scale(.1)`;
+    fly.animate([{ transform: "none" }, { transform: "scale(1.12)", offset: 0.25 }, { transform: to, background: "var(--gold)" }], { duration: FLY_MS, easing: "ease-in-out", fill: "forwards" });
+    await wait(FLY_MS);
+    fly.remove();
+    btn.classList.add("run");
+    await wait(MERGE_MS);
+    pill.style.visibility = "";
+    pill.animate([{ transform: "scale(1)" }, { transform: "scale(1.22)" }, { transform: "scale(1)" }], { duration: 420, easing: "cubic-bezier(.3, 1.6, .5, 1)" });
+  }
+  pill.querySelector("small")!.textContent = "À BATTRE";
+  q(".ec-lab").textContent = label;
+  btn.classList.add("sent");
 }

@@ -105,3 +105,7 @@ test("verdict : victoire au score, défaite, victoire au temps à égalité, ég
   assert.equal(verdict(done({ winner: null })).win, null);
 });
 
+test("#382 le message de défi porte le score et la grille", async () => {
+  const { challengeText } = await import("../../src/duelcore.ts");
+  assert.equal(challengeText(4610, "POO", 1), "J'ai fait 4610 sur POO niv. 1. Tu me bats ?");
+});

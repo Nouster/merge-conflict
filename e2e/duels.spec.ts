@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { DUEL_OPEN, calls, createLink, finishGrid, playDuel } from "./duels-helpers";
+import { DUEL_OPEN, calls, createLink, finishGrid, playDuel, sharedBy, stubShare } from "./duels-helpers";
 import { fakeSupabase } from "./online-helpers";
-import { grid } from "./classement-helpers";
+import { grid, playToEnd } from "./classement-helpers";
 
 // #349 Duels par lien : créer le lien, l'ouvrir, jouer contre le fantôme, liens qui n'ouvrent rien
 test.beforeEach(async ({ page }) => {
@@ -13,6 +13,43 @@ test("« Défier un ami » crée le lien du run envoyé", async ({ page }) => {
   expect(calls(server, "create_duel")[0].body).toMatchObject({ p_client_id: expect.any(String) });
   expect(calls(server, "submit_run")).toHaveLength(1);
   expect((calls(server, "submit_run")[0].body as { p_client_id: string }).p_client_id).toBe((calls(server, "create_duel")[0].body as { p_client_id: string }).p_client_id);
+});
+
+test("#382 sans feuille de partage : le lien est copié, un nouveau clic le recopie", async ({ page }) => {
+  const { end } = await createLink(page);
+  expect((await sharedBy(page)).copied).toEqual([expect.stringMatching(/#\/pr\/K7Q2M$/)]);
+  await end.locator(".end-challenge").click();
+  await expect.poll(async () => (await sharedBy(page)).copied.length).toBe(2);
+});
+
+test("#382 partage annulé : le bouton reste comme avant, rien n'est copié", async ({ page }) => {
+  await stubShare(page, "cancel");
+  const server = await fakeSupabase(page, { runs: { duel: {} } });
+  const end = await playToEnd(page);
+  const card = end.locator(".end-challenge");
+  await card.click();
+  await expect.poll(() => calls(server, "create_duel").length).toBe(1);
+  await expect(card).not.toHaveAttribute("aria-busy", "true");
+  await expect(card.locator(".ec-lab")).toHaveText("Défier un ami");
+  await expect(card.locator(".ec-score small")).toHaveText("TON SCORE");
+  await expect(end.locator(".duel-out")).toBeEmpty();
+  expect((await sharedBy(page)).copied).toHaveLength(0);
+});
+
+test("#382 partage et copie refusés : le lien s'affiche pour être recopié", async ({ page }) => {
+  await stubShare(page, "none", "refused");
+  await fakeSupabase(page, { runs: { duel: {} } });
+  const end = await playToEnd(page);
+  await end.locator(".end-challenge").click();
+  await expect(end.locator(".duel-out .duel-link")).toHaveAttribute("href", /#\/pr\/K7Q2M$/);
+  await expect(end.locator(".ec-lab")).toHaveText("Défier un ami");
+});
+
+test("#382 animations réduites : état final direct", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const { end } = await createLink(page);
+  await expect(end.locator(".end-challenge")).not.toHaveClass(/\bgo\b/);
+  await expect(end.locator(".ec-fly")).toHaveCount(0);
 });
 
 test("le lien ouvre la bonne grille avec la bande fantôme : deux rails, accroche de 3 s, « ? »", async ({ page }) => {
@@ -145,10 +182,12 @@ test("défaite : − rouge, « Changes requested · défaite », écart négatif
 });
 
 test("Revanche crée un nouveau lien depuis ton run du duel", async ({ page }) => {
+  await stubShare(page, "none");
   const server = await playDuel(page);
   const end = await finishGrid(page);
   await end.getByRole("button", { name: "Revanche" }).click();
-  await expect(end.locator(".duel-rematch .duel-link")).toHaveAttribute("href", /#\/pr\/K7Q2M$/);
+  await expect(end.locator(".duel-rematch")).toHaveText("Lien copié ✓");
+  expect((await sharedBy(page)).copied).toEqual([expect.stringMatching(/#\/pr\/K7Q2M$/)]);
   const run = (calls(server, "submit_run")[0].body as { p_client_id: string }).p_client_id;
   expect(calls(server, "create_duel")[0].body).toEqual({ p_client_id: run });
 });

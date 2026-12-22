@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: « Défier un ami » no longer prints a long link on the end screen. Once your challenge is shared or copied, your score flies off, becomes the gold commit, merges into the branch and comes back as « À BATTRE ». The message you send now carries your score: « J'ai fait 4610 sur POO niv. 1. Tu me bats ? »
 - fix: The duel end screen is cleaner: the gap line now simply reads « Écart », and the duel record below the verdict is gone (it lives in « Classement »)
 - feat: The branches on the home graph now fold: tap a branch title to close or open it (only the branch you are playing starts open, and your choice is remembered), or use the new button next to « Branches » to fold them all (« git stash »). A folded branch shows how far you got, and it reopens on its own when you win one of its grids
 - fix: The ghost band in duels is easier to read: your friend's full name instead of two letters, « toi » for your own line, and one dot that lights up for every word found, and your friend's dots are now purple like their name

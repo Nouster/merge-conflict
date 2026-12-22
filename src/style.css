@@ -1933,6 +1933,17 @@ html.reduce-motion .dl, html.reduce-motion .verdict { transition: none !importan
 @keyframes ecnode { 0%, 70% { transform: scale(1); } 80% { transform: scale(1.7); } 100% { transform: scale(1); } }
 @keyframes ecshine { to { transform: translateX(120%); } }
 @keyframes ecring { to { box-shadow: 0 0 0 12px rgba(88, 166, 255, 0); } }
+/* #382 Défi envoyé : le score devient le commit, la branche fusionne et reste pleine */
+.end-challenge .ec-ico svg { overflow: visible; }
+@media (max-width: 400px) { .end-challenge { gap: .5rem; padding-inline: .65rem; font-size: 1rem; } .end-challenge .ec-score { padding-inline: .55rem; } }
+.ec-fly { position: absolute; z-index: 1; box-sizing: border-box; pointer-events: none; }
+.end-challenge.go .ec-dot { opacity: 0; }
+.end-challenge.run .ec-dot { animation: ecdot .9s ease-in-out both; }
+.end-challenge.sent .ec-br { stroke-dasharray: none; }
+.end-challenge.go.sent .ec-node { animation: ecmerge .45s ease-out; }
+.end-challenge.go.sent::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%); transform: translateX(-120%); animation: ecshine .8s ease-out; pointer-events: none; }
+.end-challenge.go.sent::after { content: ""; position: absolute; inset: 0; border-radius: 12px; animation: ecring .8s ease-out; pointer-events: none; }
+@keyframes ecmerge { 40% { transform: scale(1.7); } }
 .end-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 .end-tiles > :only-child { grid-column: 1 / -1; }
 .end-tile { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; min-height: 68px; padding: .5rem; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; background: var(--bg2); color: var(--text); font: 700 1rem var(--sans); cursor: pointer; transition: transform .12s, border-color .15s; }
