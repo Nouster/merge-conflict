@@ -153,6 +153,8 @@ export async function ensureAccount(force = false): Promise<string | null> {
 /** Supprimer mes données en ligne : pseudo, runs et duels côté serveur ; la progression locale reste. */
 export async function deleteOnlineData(): Promise<void> {
   const s = loadOnline();
+  // Session d'un compte connecté expirée : rien ne peut être effacé, surtout ne pas annoncer un succès
+  if (s.linked && !s.session) throw new SessionExpired();
   if (s.session) await call("/rest/v1/rpc/delete_me", {}, await token());
   saveRunQueue([]); // rien ne doit repartir au serveur après l'effacement
   saveDuelNews(null);

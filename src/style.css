@@ -1828,7 +1828,8 @@ html.reduce-motion .gg-spark, html.reduce-motion .gg-pulse3 { display: none; ani
 .pf-online-confirm strong { display: block; }
 .pf-online-confirm p { margin: .3rem 0 .6rem; font-size: .85rem; line-height: 1.5; color: var(--muted); }
 .pf-online-confirm .btn { min-height: 44px; }
-.pf-online-note { margin: .4rem 0 0; }
+.pf-foot { margin: 0; text-align: center; }
+.pf-foot a { color: inherit; text-decoration: underline; display: inline-block; padding: .6rem .2rem; }
 
 /* #347 Classement (git log --rank) et historique (git reflog) */
 /* « rebase +N ↑ tu doubles … » : puce en bas de l'écran de fin, ~2,4 s (role="status") */

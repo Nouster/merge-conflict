@@ -13,7 +13,7 @@ test("un nouveau joueur reçoit un compte anonyme et ghost#NNNN sans rien demand
   expect(server.calls.map((c) => c.path)).toEqual(["/auth/v1/signup", "/rest/v1/rpc/set_pseudo"]);
   expect(server.calls[1]).toMatchObject({ body: { p_pseudo: "ghost" }, auth: "Bearer jwt-1" });
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.locator(".pf-online-note")).toContainText("Ton avatar et ta progression restent sur cet appareil");
+  await expect(page.locator(".pf-online-danger small")).toHaveText("Efface tes données en ligne. Ta progression locale reste.");
   // Visite suivante : le compte est gardé, aucun nouvel envoi
   await page.reload();
   await expect(page.locator(".pf-online-handle")).toHaveText("ghost#4821");
@@ -93,4 +93,28 @@ test("#356 nom accepté ou absent : pas de message", async ({ page }) => {
   await page.goto("./#/reglages");
   await expect(page.locator(".pf-online-handle")).toHaveText("ghost#4821");
   await expect(page.locator(".pf-online-why")).toHaveCount(0);
+});
+
+test("les réglages mènent à la politique de confidentialité", async ({ page }) => {
+  await fakeSupabase(page);
+  await page.goto("./#/reglages");
+  await page.getByRole("link", { name: "Confidentialité" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Politique de confidentialité" })).toBeVisible();
+  await page.getByRole("link", { name: "← Retour au jeu" }).click();
+  await expect(page.locator(".homenav")).toBeVisible();
+});
+
+test("session expirée : la suppression n'annonce pas de succès et demande de se reconnecter", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("merge-conflict:online:v1", JSON.stringify({ linked: "github", uid: "u1", expired: true, pseudo: "ghost", tag: "1234" })));
+  const server = await fakeSupabase(page);
+  await page.goto("./#/reglages");
+  await page.getByRole("button", { name: "Supprimer mes données en ligne" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Supprimer" }).click();
+  await expect(page.locator(".pf-online-out")).toHaveText(/Session expirée : rien n'a été supprimé/);
+  expect(server.calls.map((c) => c.path)).not.toContain("/rest/v1/rpc/delete_me");
+});
+
+test("l'accueil a aussi un lien vers la politique de confidentialité", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.getByRole("link", { name: "Confidentialité" })).toHaveAttribute("href", "./confidentialite.html");
 });

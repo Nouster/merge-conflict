@@ -5,6 +5,7 @@ import BLOCKLIST from "./pseudo-blocklist.json";
 import { IS_DEVELOP } from "./env";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
+import { latestVersion } from "./patchnotes";
 import { getPrefs, setPrefs } from "./settings";
 import { reducedMotion } from "./fx";
 import { rollAt, rollFrom, type Seen } from "./seencore";
@@ -287,7 +288,13 @@ export function statsPage(): HTMLElement {
 
 /** #300 Écran Réglages : son, confort, aide, notifications, danger. */
 export function settingsPage(): HTMLElement {
-  return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, ...settingsCards()));
+  return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, ...settingsCards(), settingsFoot()));
+}
+
+/** #421 Bas des réglages : la politique de confidentialité (page statique, lisible sans le jeu) et la version. */
+function settingsFoot() {
+  const version = latestVersion();
+  return h("p", { class: "muted small pf-foot" }, h("a", { href: "./confidentialite.html" }, "Confidentialité"), version ? ` · ${version}` : null);
 }
 
 /** Interrupteur accessible (role="switch"). */
@@ -457,7 +464,7 @@ function storedHandle(): string | null {
 
 /**
  * #346 Réglages · données en ligne : pseudo#tag (compte anonyme créé sans rien demander),
- * ce qui est envoyé, et « Supprimer mes données en ligne » avec confirmation (alertdialog).
+ * et « Supprimer mes données en ligne » avec confirmation (alertdialog).
  */
 function onlineCard() {
   const value = h("span", { class: "pf-online-handle", "aria-live": "polite" }, storedHandle() ?? "…");
@@ -499,8 +506,11 @@ function onlineCard() {
           out.textContent = "Données en ligne supprimées. Ta progression locale reste.";
           out.classList.remove("ko");
         })
-        .catch(() => {
-          out.textContent = "Serveur injoignable : rien n'a été supprimé. Réessaie plus tard.";
+        .catch(async (e) => {
+          const expired = e instanceof (await online()).SessionExpired;
+          out.textContent = expired
+            ? "Session expirée : rien n'a été supprimé. Reconnecte-toi, puis recommence."
+            : "Serveur injoignable : rien n'a été supprimé. Réessaie plus tard.";
           out.classList.add("ko");
         })
         .finally(close);
@@ -526,10 +536,7 @@ function onlineCard() {
     signOutRow(),
     h("div", { class: "pf-set" }, h("div", {}, "Pseudo", h("small", {}, "Ton nom de profil, suivi d'un numéro tiré au sort")), value),
     why,
-    h("div", { class: "pf-online-danger" }, del, h("small", {}, "Efface ton pseudo, tes runs, tes duels et ta sauvegarde du serveur. Ta progression locale reste."), out),
-    h("p", { class: "muted small pf-online-note" }, signedIn()
-        ? "Envoyé au serveur : ton pseudo, tes parties (score, temps) et ta sauvegarde (progression, avatar, réglages). Toi seul·e peux lire ta sauvegarde."
-        : "Envoyé au serveur : un identifiant anonyme, ton pseudo et tes parties (score, temps). Ton avatar et ta progression restent sur cet appareil tant que tu ne les sauvegardes pas."),
+    h("div", { class: "pf-online-danger" }, del, h("small", {}, "Efface tes données en ligne. Ta progression locale reste."), out),
   );
 }
 

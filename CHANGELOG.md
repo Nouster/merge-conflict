@@ -18,6 +18,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - fix: A server hiccup no longer swaps your online account for a brand-new anonymous one: your name, runs and duels stay yours
 - fix: Updating while a new version is still being published no longer leaves the game on a black screen; a game already stuck repairs itself at the next update
 - fix: The « git pull » update banner no longer covers the keyboard during a game; it waits for you on the home screen
+- fix: Settings are shorter about your online data and now link to a privacy policy
+- fix: Deleting your online data with an expired session now asks you to sign in again instead of reporting success
 
 ## v2.0.0 · Multiplayer
 
