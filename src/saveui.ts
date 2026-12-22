@@ -3,7 +3,7 @@
 // Le client en ligne n'est chargé qu'au moment d'une connexion ou d'une synchro (import()).
 import { h } from "./dom";
 import type { Provider, SignInResult } from "./online";
-import { cardDots, gridsText, later, pendingGrids, showButton, showCard, showRestore } from "./savecardcore";
+import { cardDots, gridsText, later, pendingGrids, showButton, showCard } from "./savecardcore";
 import { loadProgress, loadRunQueue } from "./storage";
 import { SYNC_CHANGE, loadSync, readJson, saveSync, sessionExpired, signedIn } from "./syncstate";
 
@@ -150,9 +150,12 @@ async function join() {
   if (!how) return;
   // Sans changement, l'accueil derrière la fenêtre n'aurait pas été redessiné (« Garder seulement mon compte »)
   redraw();
-  await saved(how);
+  await saved(how === "saved" ? "saved" : "pulled");
   changed();
-  if (how === "pulled" && signedIn()) m.showPull();
+  if (how === "saved" || !signedIn()) return;
+  // Une ligne qui s'efface seule, sur l'accueil
+  if (location.hash && location.hash !== "#/") location.hash = "#/";
+  saveToast(how === "pulled" ? "$ git pull ✓ Progression récupérée" : "Already up to date.", "ok", "git");
 }
 
 function whyNot(r: Extract<SignInResult, { ok: false }>): string {
@@ -180,7 +183,7 @@ export function saveSlot(): HTMLElement {
   slot.append(status);
   let shown = "";
   follow(slot, () => {
-    const what = phase === "saved" || phase === "pulled" ? "ok" : phase === "connecting" ? "wait" : showButton(grids(), signedIn()) ? "todo" : "";
+    const what = phase === "saved" || phase === "pulled" ? "ok" : phase === "connecting" ? "wait" : showButton(signedIn()) ? "todo" : "";
     if (what === shown) return;
     shown = what;
     slot.querySelector(".sv-btn")?.remove();
@@ -267,21 +270,32 @@ export function openSaveSheet(existing: boolean | Provider = false) {
       ];
   sheet = saveDialog(
     existing ? "Retrouver ta progression" : LABEL,
-    () => (sheet = null),
+    () => {
+      if (!document.querySelector("dialog.sv-sheet")) sheet = null;
+    },
     h("div", { id: "sv-d" }, ...text),
     ...buttons,
+    // #406 Seconde entrée de la même feuille : se connecter à un compte déjà sauvegardé ailleurs
+    existing || sessionExpired()
+      ? null
+      : h(
+          "button",
+          {
+            class: "btn sv-restore",
+            type: "button",
+            onclick: () => {
+              sheet?.close();
+              sheet = null;
+              openSaveSheet(true);
+            },
+          },
+          h("span", { class: "sv-ic", "aria-hidden": "true", html: CLOUD_DOWN }),
+          "J'ai déjà une sauvegarde",
+        ),
     out,
     h("p", { class: "sv-fine" }, "Ton nom et ton e-mail servent seulement à te reconnaître. Personne ne les voit dans le jeu."),
     h("button", { class: "sv-later", type: "button", onclick: () => sheet?.close() }, "Plus tard"),
   );
-}
-
-/** #406 Accueil d'un joueur qui débute sur cet appareil. */
-export function restoreButton(): HTMLElement | null {
-  if (!showRestore(grids(), signedIn()) || sessionExpired()) return null;
-  const btn = h("button", { class: "btn sv-restore", type: "button", "aria-haspopup": "dialog", onclick: () => openSaveSheet(true) }, h("span", { class: "sv-ic", "aria-hidden": "true", html: CLOUD_DOWN }), "J'ai déjà une sauvegarde");
-  follow(btn, () => (btn.hidden = signedIn()));
-  return btn;
 }
 
 /** #406 Réglages : `Se déconnecter`, une fois tout envoyé. Vide tant que le joueur n'est pas connecté. */

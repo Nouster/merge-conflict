@@ -2137,8 +2137,14 @@ html.reduce-motion .dr-sheet :is(.sh, i) { transition: none !important; }
 /* #405 Sauvegarder ma progression : bouton de la barre, carte de l'accueil, feuille, étiquette origin */
 .sv-ic { display: inline-flex; flex: none; } .sv-ic svg { width: 1.15em; height: 1.15em; }
 .sv-slot { flex: none; display: flex; align-items: center; }
+/* Le nuage reste à part de la capsule son | profil */
+.sv-slot:has(.sv-btn, .sv-ok, .sv-wait) { margin-right: 16px; }
+.sv-toast.git { font-family: var(--mono); }
 .sv-btn, .sv-ok, .sv-wait { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; min-width: 48px; padding: 0 16px; border-radius: 999px; font: 700 .875rem var(--sans); white-space: nowrap; }
 .sv-btn { border: 1px solid var(--info); background: #122033; color: #9ecbff; cursor: pointer; }
+/* Point « rien n'est sauvegardé » : le bouton disparaît, et lui avec, une fois connecté */
+.sv-btn { position: relative; }
+.sv-btn::after { content: ""; position: absolute; top: 2px; right: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px var(--bg); }
 .sv-btn:hover { background: #17304d; }
 .sv-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--info); }
 .sv-wait { border: 1px solid var(--line); background: var(--bg2); color: var(--muted); }
@@ -2216,21 +2222,13 @@ html.reduce-motion :is(.sv-ok, .sv-dash, .sv-toast, .sv-cloud, .sv-sheet) { anim
 }
 
 /* #406 Deuxième appareil, déconnexion, ✓ Verified */
-.sv-restore { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; } .sv-restore .sv-ic { color: var(--info); }
-.sv-restore[hidden], .sv-signout[hidden] { display: none; }
+.sv-restore { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; min-height: 48px; } .sv-restore .sv-ic { color: var(--info); }
+.sv-signout[hidden] { display: none; }
 .sv-sheet > .btn { display: flex; align-items: center; justify-content: center; min-height: 48px; width: 100%; box-sizing: border-box; text-align: center; }
 .sv-leave { border-color: var(--theirs); color: var(--theirs); }
 .sv-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; text-align: center; }
 .sv-counts div { padding: 10px 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: #9da7b1; font-size: .75rem; }
 .sv-counts b { display: block; font: 800 1.375rem/1.4 var(--mono); color: var(--text); }
 .sv-counts .after { border-color: var(--ours); } .sv-counts .after b { color: #7ee787; }
-.sv-pulls { display: flex; flex-direction: column; gap: 10px; max-height: 44vh; overflow: auto; }
-.sv-pull { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr); align-items: center; gap: 10px; }
-.sv-br { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 15%, var(--bg)); color: var(--c); font: 700 .69rem/1.5 var(--mono); text-align: center; }
-.sv-pops { display: flex; flex-wrap: wrap; gap: 5px; } .sv-pops i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); animation: sv-pop .45s cubic-bezier(.3, 1.6, .5, 1) var(--d) both; }
-@keyframes sv-pop { from { transform: scale(0); opacity: 0; } }
-.sv-sheet .sv-got { font-size: .94rem; color: var(--text); animation: sv-in .35s ease-out 2s both; } .sv-got b { color: #7ee787; }
 .lb-ok { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--ours); border-radius: 999px; color: #7ee787; font: 700 .69rem/1.5 var(--mono); white-space: nowrap; }
 .lb-rv .nm { display: block; }
-html.reduce-motion :is(.sv-pops i, .sv-got) { animation: none !important; }
-@media (prefers-reduced-motion: reduce) { .sv-pops i, .sv-got { animation: none !important; } }

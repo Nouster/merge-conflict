@@ -5,12 +5,12 @@ import { LABEL, barButton, played, seed, stored } from "./sauvegarde-helpers";
 
 /** #405 Les mêmes parcours sur ordinateur et sur téléphone (faux serveur Supabase). */
 export function saveJourneys(phone: boolean) {
-  test("bouton dès la première grille finie, sur chaque écran, jamais pendant une grille", async ({ page }) => {
+  test("bouton avec son point tant que pas connecté, sur chaque écran, jamais pendant une grille", async ({ page }) => {
     await fakeSupabase(page);
     await seed(page, 0);
     await page.goto("./");
     await expect(page.locator(".gitgraph")).toBeVisible();
-    await expect(barButton(page)).toHaveCount(0);
+    await expect(barButton(page)).toBeVisible();
     await page.evaluate((g) => localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(g)), played(1));
     await page.reload();
     for (const hash of ["", "#/profil", "#/stickers", "#/stats", "#/reglages", "#/notions", "#/patch-notes"]) {

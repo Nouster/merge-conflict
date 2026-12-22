@@ -12,8 +12,8 @@ export const CARD_FROM = 3;
 /** Elle se montre 3 fois au plus : après trois « Plus tard », le bouton de la barre suffit. */
 export const CARD_MAX = 3;
 
-/** Le bouton de la barre : dès la première grille finie, tant que le joueur n'est pas connecté. */
-export const showButton = (grids: number, signedIn: boolean) => grids > 0 && !signedIn;
+/** Le bouton de la barre, avec son point : tant que le joueur n'est pas connecté, même sans grille (retrouver une sauvegarde). */
+export const showButton = (signedIn: boolean) => !signedIn;
 
 /** La carte : 3 grilles finies, pas connecté ; après « Plus tard », elle attend le grade suivant. */
 export const showCard = (grids: number, signedIn: boolean, grade: number, m: CardMemory) =>
@@ -33,15 +33,3 @@ export const gridsText = (n: number) => `${n} grille${n > 1 ? "s" : ""}`;
 
 /** Points du mini graph de la carte : 6 au plus, l'animation d'envoi tient dans les 3,6 s de la carte. */
 export const cardDots = (grids: number) => Math.min(6, Math.max(1, grids));
-
-// ── #406 Deuxième appareil ──────────────────────────────────────────────────────────
-
-/** « J'ai déjà une sauvegarde » sur l'accueil : seulement au début, avant que la carte ne propose la sauvegarde. */
-export const showRestore = (grids: number, signedIn: boolean) => !signedIn && grids < CARD_FROM;
-
-/** `$ git pull` : un point par grille récupérée, branche par branche ; le dernier arrive avant 2 s, même avec 200 grilles. */
-export function pullRows(branches: string[], ids: string[], branchOf: (id: string) => string | undefined): { branch: string; delays: number[] }[] {
-  const step = Math.min(0.07, 1.7 / Math.max(1, ids.length));
-  let i = 0;
-  return branches.map((branch) => ({ branch, delays: ids.filter((id) => branchOf(id) === branch).map(() => Number((i++ * step).toFixed(3))) })).filter((r) => r.delays.length);
-}
