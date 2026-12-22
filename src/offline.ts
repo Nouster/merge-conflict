@@ -1,6 +1,6 @@
 // Jeu hors ligne (#117) et mises à jour (#118).
 // - Enregistre le service worker (build seulement) et demande au navigateur de garder les données.
-// - Quand une nouvelle version est prête, un bandeau propose « git pull » ; jamais pendant une partie,
+// - Quand une nouvelle version est prête, un bandeau propose « git pull » ; jamais pendant une partie (caché par le CSS),
 //   et jamais de rechargement sans que le joueur le demande.
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
@@ -9,15 +9,8 @@ let waiting: ServiceWorker | null = null;
 let pulling = false;
 let bar: HTMLElement | null = null;
 
-const inGame = () => /^#\/[a-z]+\/\d$/.test(location.hash);
-
 function paint() {
-  const show = Boolean(waiting) && !inGame();
-  if (!show) {
-    bar?.remove();
-    return;
-  }
-  if (bar?.isConnected) return;
+  bar?.remove();
   const branch = IS_DEVELOP ? "origin/develop" : "origin/main";
   const btn = h("button", { class: "btn primary", type: "button" }, "git pull");
   const msg = h("span", {}, "Your branch is behind ", h("b", {}, `'${branch}'`), " by 1 commit.");
@@ -39,7 +32,6 @@ function ready(sw: ServiceWorker) {
 
 export function startOffline() {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
-  window.addEventListener("hashchange", paint);
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (pulling) location.reload();
   });

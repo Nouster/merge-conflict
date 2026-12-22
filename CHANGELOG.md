@@ -15,6 +15,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - fix: In the git init tutorial, the crossing hint no longer gives away answers, whichever word you start with
 - fix: A server hiccup no longer swaps your online account for a brand-new anonymous one: your name, runs and duels stay yours
 - fix: Updating while a new version is still being published no longer leaves the game on a black screen; a game already stuck repairs itself at the next update
+- fix: The « git pull » update banner no longer covers the keyboard during a game; it waits for you on the home screen
 
 ## v2.0.0 · Multiplayer
 
