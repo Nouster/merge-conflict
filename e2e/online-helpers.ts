@@ -55,6 +55,8 @@ export interface FakeSave {
   schema?: number;
   /** get_save et push_save en panne. */
   down?: boolean;
+  /** #406 create_ticket et claim_ticket : 200 par défaut, ou le statut demandé. */
+  ticket?: number;
 }
 
 export async function fakeSupabase(page: Page, opts: { down?: boolean; runs?: FakeRuns; refresh?: number | "abort"; save?: FakeSave } = {}): Promise<FakeServer> {
@@ -76,6 +78,8 @@ export async function fakeSupabase(page: Page, opts: { down?: boolean; runs?: Fa
         return route.fulfill({ status: 200, contentType: "text/html", body: `<script>location.replace(${JSON.stringify(back)})</script>` });
       }
       if (path === "/auth/v1/token" && q.get("grant_type") === "pkce") return json({ access_token: "jwt-linked", refresh_token: "r-linked", expires_in: 3600, user: { id: save.uid ?? "u-1", is_anonymous: false } });
+      if (path === "/auth/v1/logout") return route.fulfill({ status: 204, body: "" });
+      if (path.endsWith("_ticket")) return save.ticket ? route.fulfill({ status: save.ticket, body: "" }) : json(path.endsWith("create_ticket") ? "ticket-1" : { status: "ok", moved: 1 });
       if (path.endsWith("/get_save") || path.endsWith("/push_save")) {
         if (save.down) return route.abort();
         const b = req.postDataJSON() as { p_known_rev?: number; p_base_rev?: number; p_data?: unknown; p_schema?: number };

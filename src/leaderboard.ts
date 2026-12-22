@@ -1,5 +1,6 @@
 // #370 Classement face-à-face : un seul écran, sans onglets, avec les adversaires de duel (« git log --duels »).
 // Tout vient des duels déjà joués (duel_opponents). Chargé à la demande : le client en ligne ne part qu'à l'ouverture.
+import { signedIn } from "./syncstate";
 import { ALL_GRIDS, THEMES } from "./config";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
@@ -17,6 +18,9 @@ export interface LeaderboardOptions {
 const GLYPH: Record<DuelRes, string> = { w: "✓", l: "✗", d: "=" };
 const RES_LABEL: Record<DuelRes, string> = { w: "Victoire", l: "Défaite", d: "Égalité" };
 const ico = (name: Octicon, cls = "oc") => h("span", { class: cls, "aria-hidden": "true", html: octicon(name) });
+
+/** #406 ✓ Verified : joueur connecté avec Google ou GitHub (jamais lequel). */
+const verified = (on: boolean | undefined) => (on ? h("span", { class: "lb-ok", title: "Connecté avec Google ou GitHub" }, "✓ Verified") : null);
 
 const gridLabel = (id: string) => {
   const g = ALL_GRIDS.find((x) => x.id === id);
@@ -138,7 +142,7 @@ export function openLeaderboard(opts: LeaderboardOptions = {}) {
           onclick: () => ((friend = handle), (pages = 1), void paint()),
         },
         h("span", { class: "av", "aria-hidden": "true" }, o.pseudo.slice(0, 1).toUpperCase()),
-        h("span", { class: "who", "aria-hidden": "true" }, handle, graph(lastFive(o), i)),
+        h("span", { class: "who", "aria-hidden": "true" }, h("span", { class: "nm" }, handle, verified(o.verified)), graph(lastFive(o), i)),
         h("span", { class: "wl", "aria-hidden": "true" }, h("b", {}, h("span", { class: "w" }, `+${o.wins}`), " ", h("span", { class: "l" }, `−${o.losses}`)), hint ? h("span", { class: "lb-tag" }, hint) : null),
       );
     });
@@ -155,10 +159,10 @@ export function openLeaderboard(opts: LeaderboardOptions = {}) {
     const out = h("p", { class: "lb-sub", role: "status" });
     const vs = h(
       "div",
-      { class: "lb-vs", role: "group", "aria-label": `Toi ${o.wins}, ${handle} ${o.losses}` },
-      h("div", {}, h("span", { class: "nm" }, "toi"), h("span", { class: "n w" }, String(o.wins))),
+      { class: "lb-vs", role: "group", "aria-label": `Toi${signedIn() ? ", compte vérifié" : ""} ${o.wins}, ${handle}${o.verified ? ", compte vérifié" : ""} ${o.losses}` },
+      h("div", {}, h("span", { class: "nm" }, "toi", verified(signedIn())), h("span", { class: "n w" }, String(o.wins))),
       ico("git-compare", "oc mid"),
-      h("div", {}, h("span", { class: "nm" }, handle), h("span", { class: "n l" }, String(o.losses))),
+      h("div", {}, h("span", { class: "nm" }, handle, verified(o.verified)), h("span", { class: "n l" }, String(o.losses))),
     );
     const shown = visibleDuels(o.duels.length, pages);
     const lines = o.duels.slice(0, shown).map((d, i) =>

@@ -23,10 +23,12 @@ Connexion facultative avec Google ou GitHub. À régler dans chaque projet (deve
 1. **Authentication → Sign In / Providers** : activer **GitHub** (et **Google**, en production seulement : le jeu masque son bouton sur develop) avec son identifiant et son secret OAuth, et activer **Manual linking** (il rattache le compte anonyme du joueur, qui garde son pseudo et ses duels).
 2. Chez Google et GitHub, l'adresse de retour est celle de Supabase : `https://<projet>.supabase.co/auth/v1/callback`.
 3. **Authentication → URL Configuration → Redirect URLs** : l'adresse exacte de la page du jeu, `/` final compris (le jeu envoie `origin + pathname`).
-4. **SQL Editor** : `migrations/20261223000000_player_saves.sql`.
+4. **SQL Editor** : `migrations/20261223000000_player_saves.sql`, puis `migrations/20261224000000_account_transfer.sql` (#406).
 
 - Table `player_saves`, une ligne par compte rattaché : `rev` monte à chaque envoi, `previous` garde la copie d'avant la dernière fusion ou remise à zéro (dépannage). Fermée : tout passe par `get_save` et `push_save`, qui n'agissent que sur le joueur connecté et refusent un compte anonyme.
 - La fusion se fait dans le jeu (`src/synccore.ts`). Une sauvegarde n'est jamais crue pour un duel ou un classement.
+- Rejoindre un compte existant (#406) : `create_ticket` avec la session anonyme, puis `claim_ticket` avec celle du compte. Runs et duels sont transférés, essais renumérotés par date, compte anonyme effacé. Un ticket sert une fois, 15 minutes, et seul son sha256 est gardé (`account_tickets`).
+- `duel_opponents` renvoie `verified` (✓ Verified) : un booléen, jamais le fournisseur.
 - Nom et e-mail restent dans Supabase Auth, aucune fonction ne les renvoie.
 
 ## Grilles et classement (#347, #351)

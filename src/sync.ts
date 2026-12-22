@@ -2,7 +2,7 @@
 // Chargé à la demande (import()), seulement pour un joueur connecté. Tout est rejouable : une coupure à n'importe quel
 // moment laisse l'appareil intact et l'envoi repart à la prochaine occasion.
 import { ensureAccount, getSave, loadOnline, pushSave, syncPseudo, type SaveReply } from "./online";
-import { apply, collect, signature } from "./savedoc";
+import { apply, collect, joining, signature } from "./savedoc";
 import { sentMarks } from "./savecardcore";
 import { getHead } from "./storage";
 import { SAVE_MAX_BYTES, SAVE_SCHEMA, mergeSaves, parseSaveDoc, sameSave, saveBytes, type SaveDoc } from "./synccore";
@@ -52,7 +52,7 @@ async function once(fetch: boolean): Promise<SyncOutcome> {
     if (parsed.status === "newer") return false;
     let local = collect();
     // Premier passage avec ce compte : sa remise à zéro passée ne doit pas effacer ce que cet appareil a joué avant
-    if (loadSync().uid !== uid && parsed.status === "ok") local = { ...local, resets: parsed.save.resets };
+    if (loadSync().uid !== uid && parsed.status === "ok") local = joining(local, parsed.save);
     const merged = parsed.status === "ok" ? mergeSaves(local, parsed.save) : local;
     if (!sameSave(merged, collect())) {
       apply(merged);

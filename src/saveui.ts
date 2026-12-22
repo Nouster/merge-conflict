@@ -6,8 +6,8 @@ import { IS_DEVELOP } from "./env";
 import { reducedMotion } from "./fx";
 import { posKey, type HeadPos } from "./headcore";
 import type { Provider, SignInResult } from "./online";
-import { cardDots, gridsText, later, pendingGrids, showButton, showCard } from "./savecardcore";
-import { loadProgress } from "./storage";
+import { cardDots, gridsText, later, pendingGrids, showButton, showCard, showRestore } from "./savecardcore";
+import { loadProgress, loadRunQueue } from "./storage";
 import { SYNC_CHANGE, loadSync, readJson, saveSync, sessionExpired, signedIn } from "./syncstate";
 
 const LABEL = "Sauvegarder ma progression";
@@ -19,18 +19,19 @@ const PUSH_MS = 3600;
 
 const CLOUD =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.7 4.7 0 0 1 0 9.5"/><path d="M12 21v-9m-3.5 3.5L12 12l3.5 3.5"/></svg>';
+const CLOUD_DOWN = CLOUD.replace("M12 21v-9m-3.5 3.5L12 12l3.5 3.5", "M12 12v9m-3.5-3.5L12 21l3.5-3.5");
 const cloud = () => h("span", { class: "sv-ic", "aria-hidden": "true", html: CLOUD });
 const GOOGLE =
   '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6C44.4 38 47 31.8 47 24.6z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-8-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>';
 const GITHUB =
   '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
-const NAMES: Record<Provider, string> = { google: "Google", github: "GitHub" };
+export const NAMES: Record<Provider, string> = { google: "Google", github: "GitHub" };
 const ICONS: Record<Provider, string> = { google: GOOGLE, github: GITHUB };
 /** Google n'est configuré que sur le projet Supabase de production. */
-const PROVIDERS: Provider[] = IS_DEVELOP ? ["github"] : ["google", "github"];
+export const PROVIDERS: Provider[] = IS_DEVELOP ? ["github"] : ["google", "github"];
 
-/** Où en est la connexion lancée sur cet appareil : rien, retour en cours, ou tout juste sauvegardée. */
-let phase: "idle" | "connecting" | "saved" = "idle";
+/** Où en est la connexion lancée sur cet appareil : rien, retour en cours, tout juste sauvegardée, ou récupérée (#406). */
+let phase: "idle" | "connecting" | "saved" | "pulled" = "idle";
 let redraw = () => {};
 
 const grids = () => Object.keys(loadProgress()).length;
@@ -106,39 +107,60 @@ export function startSave(onChange: () => void): Promise<void> {
   const pendingAuth = readJson<{ hash?: string } | null>("auth-pending:v1", null);
   const query = new URLSearchParams(location.search);
   const params = query.has("code") || query.has("error") ? query : new URLSearchParams(location.hash.slice(1));
-  if (!pendingAuth || !(params.has("code") || params.has("error"))) return requestSync().then(() => undefined);
+  if (!pendingAuth || !(params.has("code") || params.has("error"))) {
+    // #406 Rechargé avant d'avoir répondu « Fusionner » ou non : la question revient
+    if (!readJson("auth-join:v1", null)) return requestSync().then(() => undefined);
+    return connect(() => join());
+  }
   // Adresse nettoyée tout de suite : ni code ni erreur dans l'historique, et le joueur retrouve son écran
   history.replaceState(null, "", location.pathname + (pendingAuth.hash ?? ""));
+  return connect(async () => {
+    const r = await import("./online").then((m) => m.finishSignIn(params));
+    if (!r) return;
+    if (r.ok) return r.join ? join() : saved();
+    phase = "idle";
+    // L'identité appartient à un autre joueur : ce compte a déjà une sauvegarde, on propose de la retrouver
+    if (r.why === "taken") openSaveSheet(r.provider);
+    else saveToast(whyNot(r), "late");
+  });
+}
+
+/** Le bouton de la barre dit « Connexion… » pendant `work` ; rien n'est perdu si elle échoue. */
+function connect(work: () => Promise<void>): Promise<void> {
   phase = "connecting";
-  return import("./online")
-    .then((m) => m.finishSignIn(params))
-    .then(async (r) => {
-      if (!r) phase = "idle";
-      else if (!r.ok) {
-        phase = "idle";
-        saveToast(whyNot(r), "late");
-      } else if (await requestSync()) {
-        phase = "saved";
-        window.setTimeout(() => {
-          phase = "idle";
-          changed();
-        }, DONE_MS);
-        saveToast(`✓ ${gridsText(grids())} sauvegardée${grids() > 1 ? "s" : ""}`, "ok", "phone");
-      } else {
-        phase = "idle";
-        saveToast("Connecté. L'envoi repartira tout seul.", "late");
-      }
-      changed();
-    })
-    .catch(() => {
-      phase = "idle";
+  return work()
+    .catch(() => {})
+    .then(() => {
+      if (phase === "connecting") phase = "idle";
       changed();
     });
 }
 
+/** Connecté : envoie la progression, puis ✓ dans la barre (et la carte « git push » si elle était là). */
+async function saved(as: "saved" | "pulled" = "saved") {
+  if (!(await requestSync())) return saveToast("Connecté. L'envoi repartira tout seul.", "late");
+  phase = as;
+  window.setTimeout(() => {
+    phase = "idle";
+    changed();
+  }, DONE_MS);
+  if (as === "saved") saveToast(`✓ ${gridsText(grids())} sauvegardée${grids() > 1 ? "s" : ""}`, "ok", "phone");
+}
+
+/** #406 Un autre compte que celui de l'appareil : fusionner, garder le compte, ou annuler (savejoin.ts). */
+async function join() {
+  const m = await import("./savejoin");
+  const how = await m.join();
+  if (!how) return;
+  // Sans changement, l'accueil derrière la fenêtre n'aurait pas été redessiné (« Garder seulement mon compte »)
+  redraw();
+  await saved(how);
+  changed();
+  if (how === "pulled" && signedIn()) m.showPull();
+}
+
 function whyNot(r: Extract<SignInResult, { ok: false }>): string {
   const p = NAMES[r.provider];
-  if (r.why === "taken") return `Ce compte ${p} a déjà une sauvegarde.`;
   if (r.why === "cancelled") return "Connexion annulée. Rien n'a changé.";
   return `Connexion à ${p} impossible pour le moment.`;
 }
@@ -162,7 +184,7 @@ export function saveSlot(): HTMLElement {
   slot.append(status);
   let shown = "";
   follow(slot, () => {
-    const what = phase === "saved" ? "ok" : phase === "connecting" ? "wait" : showButton(grids(), signedIn()) ? "todo" : "";
+    const what = phase === "saved" || phase === "pulled" ? "ok" : phase === "connecting" ? "wait" : showButton(grids(), signedIn()) ? "todo" : "";
     if (what === shown) return;
     shown = what;
     slot.querySelector(".sv-btn")?.remove();
@@ -191,13 +213,38 @@ export function saveRow(): HTMLElement {
 
 // ───────────────────────────── feuille de connexion
 
+/**
+ * Fenêtre du jeu de sauvegarde : en bas sur téléphone, centrée sur ordinateur. Échap ou un appui sur le fond la ferme ;
+ * `onClose` part à chaque fermeture et le focus revient d'où il venait. `data-busy` : une réponse est en route, elle reste ouverte.
+ */
+export function saveDialog(title: string, onClose: () => void, ...body: (HTMLElement | null)[]): HTMLDialogElement {
+  const opener = document.activeElement as HTMLElement | null;
+  const dialog = h("dialog", { class: "sv-sheet", "aria-labelledby": "sv-t", "aria-describedby": "sv-d" }, h("h2", { id: "sv-t" }, title), ...body) as HTMLDialogElement;
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog && !dialog.dataset.busy) dialog.close();
+  });
+  dialog.addEventListener("cancel", (e) => {
+    if (dialog.dataset.busy) e.preventDefault();
+  });
+  dialog.addEventListener("close", () => {
+    dialog.remove();
+    onClose();
+    if (!document.querySelector("dialog[open]")) (opener?.isConnected ? opener : document.querySelector<HTMLElement>(".ab-me, .ab-av"))?.focus({ preventScroll: true });
+  });
+  document.body.append(dialog);
+  dialog.showModal();
+  return dialog;
+}
+
 let sheet: HTMLDialogElement | null = null;
 
-/** Ouverte seulement par un appui du joueur : en bas sur téléphone, centrée sur ordinateur. */
-export function openSaveSheet() {
+/**
+ * Choix du compte, ouvert par un appui du joueur. `existing` : retrouver une sauvegarde faite ailleurs (#406) ;
+ * un fournisseur : la connexion qu'il vient de lancer a répondu que ce compte en a déjà une.
+ */
+export function openSaveSheet(existing: boolean | Provider = false) {
   if (sheet) return;
-  const opener = document.activeElement as HTMLElement | null;
-  const expired = sessionExpired();
+  const taken = typeof existing === "string" ? NAMES[existing] : null;
   const out = h("p", { class: "sv-out", role: "status" });
   const go = (provider: Provider) => {
     const b = h("button", { class: `sv-go ${provider}`, type: "button" }, h("span", { class: "sv-ic", "aria-hidden": "true", html: ICONS[provider] }), `Continuer avec ${NAMES[provider]}`);
@@ -205,7 +252,7 @@ export function openSaveSheet() {
       buttons.forEach((x) => (x.disabled = true));
       out.textContent = `Ouverture de ${NAMES[provider]}…`;
       void import("./online")
-        .then((m) => m.beginSignIn(provider))
+        .then((m) => m.beginSignIn(provider, Boolean(existing)))
         .catch(() => {
           buttons.forEach((x) => (x.disabled = false));
           out.textContent = navigator.onLine ? `Connexion à ${NAMES[provider]} impossible pour le moment. Réessaie plus tard.` : "Tu es hors ligne. Réessaie au retour du réseau.";
@@ -215,33 +262,73 @@ export function openSaveSheet() {
     return b as HTMLButtonElement;
   };
   const buttons = PROVIDERS.map(go);
-  const dialog = h(
-    "dialog",
-    { class: "sv-sheet", "aria-labelledby": "sv-t", "aria-describedby": "sv-d" },
-    h("h2", { id: "sv-t" }, LABEL),
-    h(
-      "div",
-      { id: "sv-d" },
-      h("p", { class: "sv-cmd" }, h("span", {}, "$"), " git remote add origin"),
-      expired ? h("p", {}, "Ta session a expiré. Reconnecte-toi pour continuer à sauvegarder.") : null,
-      h("p", {}, "Retrouve tes grilles, tes notions et ton grade sur tous tes appareils."),
-    ),
+  const text = existing
+    ? [h("p", {}, taken ? `Ce compte ${taken} a déjà une sauvegarde. Continue avec ${taken} pour la retrouver ici.` : "Choisis le compte que tu as utilisé sur ton autre appareil.")]
+    : [
+        h("p", { class: "sv-cmd" }, h("span", {}, "$"), " git remote add origin"),
+        sessionExpired() ? h("p", {}, "Ta session a expiré. Reconnecte-toi pour continuer à sauvegarder.") : null,
+        h("p", {}, "Retrouve tes grilles, tes notions et ton grade sur tous tes appareils."),
+      ];
+  sheet = saveDialog(
+    existing ? "Retrouver ta progression" : LABEL,
+    () => (sheet = null),
+    h("div", { id: "sv-d" }, ...text),
     ...buttons,
     out,
     h("p", { class: "sv-fine" }, "Ton nom et ton e-mail servent seulement à te reconnaître. Personne ne les voit dans le jeu."),
-    h("button", { class: "sv-later", type: "button", onclick: () => dialog.close() }, "Plus tard"),
-  ) as HTMLDialogElement;
-  dialog.addEventListener("click", (e) => {
-    if (e.target === dialog) dialog.close(); // un appui sur le fond
+    h("button", { class: "sv-later", type: "button", onclick: () => sheet?.close() }, "Plus tard"),
+  );
+}
+
+/** #406 Accueil d'un joueur qui débute sur cet appareil. */
+export function restoreButton(): HTMLElement | null {
+  if (!showRestore(grids(), signedIn()) || sessionExpired()) return null;
+  const btn = h("button", { class: "btn sv-restore", type: "button", "aria-haspopup": "dialog", onclick: () => openSaveSheet(true) }, h("span", { class: "sv-ic", "aria-hidden": "true", html: CLOUD_DOWN }), "J'ai déjà une sauvegarde");
+  follow(btn, () => (btn.hidden = signedIn()));
+  return btn;
+}
+
+/** #406 Réglages : `Se déconnecter`, une fois tout envoyé. Vide tant que le joueur n'est pas connecté. */
+export function signOutRow(): HTMLElement {
+  const row = h("div", { class: "pf-set sv-signout" });
+  const open = () => {
+    const out = h("p", { class: "sv-out", role: "status" });
+    const go = h("button", { class: "btn sv-leave", type: "button" }, "Se déconnecter") as HTMLButtonElement;
+    const dialog = saveDialog("Se déconnecter ?", () => {}, h("p", { id: "sv-d" }, "Ta progression reste sur ton compte. Cet appareil repart de zéro."), out, go, h("button", { class: "sv-later", type: "button", onclick: () => dialog.close() }, "Annuler"));
+    go.addEventListener("click", () => {
+      go.disabled = true;
+      out.textContent = "Envoi de ta progression…";
+      void leave().then((why) => {
+        go.disabled = false;
+        out.textContent = why;
+      });
+    });
+  };
+  follow(row, () => {
+    row.hidden = !signedIn();
+    row.replaceChildren(...(row.hidden ? [] : [h("div", {}, "Compte", h("small", {}, "Cet appareil repart de zéro, ta sauvegarde reste")), h("button", { class: "btn", type: "button", "aria-haspopup": "dialog", onclick: open }, "Se déconnecter")]));
   });
-  dialog.addEventListener("close", () => {
-    dialog.remove();
-    sheet = null;
-    (opener?.isConnected ? opener : document.querySelector<HTMLElement>(".ab-me, .ab-av"))?.focus({ preventScroll: true });
-  });
-  sheet = dialog;
-  document.body.append(dialog);
-  dialog.showModal();
+  return row;
+}
+
+/** Envoie ce qui reste puis vide l'appareil et recharge le jeu. Renvoie pourquoi c'est impossible : rien n'a changé. */
+async function leave(): Promise<string> {
+  const online = await import("./online").catch(() => null);
+  const doc = await import("./savedoc").catch(() => null);
+  if (!online || !doc) return "Tu es hors ligne. Réessaie au retour du réseau.";
+  await online.flushRuns();
+  const ok = await requestSync(false);
+  if (!signedIn()) return "Ta session a expiré. Reconnecte-toi avant de te déconnecter.";
+  if (loadSync().outdated) return "Mets le jeu à jour avant de te déconnecter.";
+  if (!ok || loadRunQueue().length) {
+    const n = pending();
+    return `${n ? `${gridsText(n)} pas encore envoyée${n > 1 ? "s" : ""}` : "Ta progression n'est pas encore envoyée"} : te déconnecter maintenant l${n > 1 ? "es" : "a"} perdrait. Réessaie au retour du réseau.`;
+  }
+  await online.closeSession();
+  doc.wipeDevice();
+  history.replaceState(null, "", `${location.pathname}#/`);
+  location.reload();
+  return "";
 }
 
 // ───────────────────────────── carte de l'accueil

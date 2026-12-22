@@ -106,7 +106,6 @@ export function saveJourneys(phone: boolean) {
     });
 
   for (const [back, text] of [
-    ["?error=server_error&error_code=identity_already_exists&error_description=x", "Ce compte Google a déjà une sauvegarde."],
     ["?error=access_denied&error_description=x", "Connexion annulée. Rien n'a changé."],
     ["?error=server_error&error_code=unexpected_failure", "Connexion à Google impossible pour le moment."],
   ] as const)
