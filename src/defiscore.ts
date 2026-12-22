@@ -17,6 +17,8 @@ export interface CardState {
   waiting?: boolean;
   /** La dernière réponse donnée (pour réafficher le résultat). */
   last?: { idx: number; choice: "vrai" | "faux"; ok: boolean };
+  /** #404 Fiche testée dont la ◆ est déjà dépensée : deux appareils qui réunissent leurs fiches ne la regagnent pas. */
+  used?: boolean;
 }
 
 export interface DefisState {
@@ -38,6 +40,23 @@ export const emptyDefis = (): DefisState => ({ cards: {}, tested: 0, bonus: 0, h
 
 export const cardKey = (theme: string, mot: string) => `${theme}/${mot}`;
 
+/** #404 ◆ restantes d'après les fiches : une toutes les 5 testées, moins celles dépensées (5 fiches marquées chacune). */
+export function bonusOf(cards: Record<string, CardState>): number {
+  const tested = Object.values(cards).filter((c) => c.tested);
+  const used = tested.filter((c) => c.used).length;
+  return Math.max(0, Math.floor(tested.length / PER_TOKEN) - Math.ceil(used / PER_TOKEN));
+}
+
+/** #404 Marque comme dépensées 5 fiches testées par ◆ utilisée, pour qu'il n'en reste que `bonus` (dans l'ordre des clés : même choix partout). */
+export function spendCards(cards: Record<string, CardState>, bonus: number): Record<string, CardState> {
+  if (bonusOf(cards) <= bonus) return cards; // déjà comptées
+  const tested = Object.keys(cards).filter((k) => cards[k].tested).sort();
+  const spent = PER_TOKEN * Math.max(0, Math.floor(tested.length / PER_TOKEN) - bonus);
+  const missing = Math.max(0, spent - tested.filter((k) => cards[k].used).length);
+  const mark = tested.filter((k) => !cards[k].used).slice(0, missing);
+  return mark.length ? { ...cards, ...Object.fromEntries(mark.map((k) => [k, { ...cards[k], used: true }])) } : cards;
+}
+
 /** Lit l'état enregistré, en ignorant ce qui est mal formé. */
 export function parseDefis(raw: unknown): DefisState {
   const s = emptyDefis();
@@ -47,12 +66,13 @@ export function parseDefis(raw: unknown): DefisState {
     for (const [k, c] of Object.entries(r.cards)) {
       if (!c || typeof c !== "object") continue;
       const seen = Array.isArray(c.seen) ? c.seen.filter((i) => i === 0 || i === 1) : [];
-      s.cards[k] = { seen, ...(c.tested ? { tested: true } : {}), ...(c.waiting && !c.tested ? { waiting: true } : {}), ...(c.last ? { last: c.last } : {}) };
+      s.cards[k] = { seen, ...(c.tested ? { tested: true } : {}), ...(c.waiting && !c.tested ? { waiting: true } : {}), ...(c.last ? { last: c.last } : {}), ...(c.used && c.tested ? { used: true } : {}) };
     }
   s.tested = Object.values(s.cards).filter((c) => c.tested).length;
   s.bonus = Number.isInteger(r.bonus) && r.bonus! > 0 ? r.bonus! : 0;
   s.hinted = r.hinted === true;
   s.failNoted = r.failNoted === true;
+  s.cards = spendCards(s.cards, s.bonus); // ◆ dépensées avant #404 : aucune fiche ne portait encore la marque
   return s;
 }
 
@@ -114,7 +134,7 @@ export function release(s: DefisState): DefisState {
 }
 
 /** Prend les ◆ gagnées (au début d'une grille) : elles s'ajoutent à ses jetons. */
-export const takeBonus = (s: DefisState): { state: DefisState; bonus: number } => ({ state: { ...s, bonus: 0 }, bonus: s.bonus });
+export const takeBonus = (s: DefisState): { state: DefisState; bonus: number } => ({ state: { ...s, cards: spendCards(s.cards, 0), bonus: 0 }, bonus: s.bonus });
 
 /** Où en est la jauge : fiches testées depuis la dernière ◆ (1 à 5 juste après une bonne réponse). */
 export const gauge = (tested: number) => (tested > 0 && tested % PER_TOKEN === 0 ? PER_TOKEN : tested % PER_TOKEN);
