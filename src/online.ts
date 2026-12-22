@@ -168,43 +168,71 @@ interface Pending {
   provider: Provider;
   /** L'écran d'où le joueur est parti. */
   hash: string;
+  /** #406 « J'ai déjà une sauvegarde » : se connecter à ce compte, sans y lier le compte anonyme de l'appareil. */
+  existing?: boolean;
+  /** L'identité a été liée au compte anonyme : même joueur au retour. */
+  link?: boolean;
 }
 const PENDING = "auth-pending:v1";
+
+/**
+ * #406 Compte rejoint mais pas encore accepté : tant que le joueur n'a pas répondu (fusionner ou non), l'appareil garde
+ * son compte et sa progression, et rien ne part. Un rechargement repose la question.
+ */
+export interface Join {
+  session: Session;
+  uid: string;
+  provider: Provider;
+  existing: boolean;
+}
+const JOIN = "auth-join:v1";
+const forget = (name: string) => {
+  try {
+    localStorage.removeItem(lsKey(name));
+  } catch {
+    /* navigation privée */
+  }
+};
+export function loadJoin(): Join | null {
+  const j = readJson<Join | null>(JOIN, null);
+  if (!j || j.session.exp > Date.now()) return j;
+  forget(JOIN);
+  return null;
+}
+export const dropJoin = () => forget(JOIN);
 
 const base64url = (b: Uint8Array) => btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 
 /**
  * Part chez Google ou GitHub. Un joueur anonyme garde son compte (l'identité y est liée : même id, pseudo, tag,
- * runs et duels) ; sans compte en ligne ou après une session expirée, c'est une connexion simple.
+ * runs et duels) ; sans compte en ligne, après une session expirée ou avec `existing`, c'est une connexion simple.
  */
-export async function beginSignIn(provider: Provider): Promise<void> {
+export async function beginSignIn(provider: Provider, existing = false): Promise<void> {
   if (blockedInTests()) throw new Error("online disabled in automated tests");
   const verifier = base64url(crypto.getRandomValues(new Uint8Array(48)));
   const challenge = base64url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))));
   const q = new URLSearchParams({ provider, redirect_to: location.origin + location.pathname, code_challenge: challenge, code_challenge_method: "s256" });
   const s = loadOnline();
   let url = `${URL_}/auth/v1/authorize?${q}`;
-  if (s.session && !s.linked) {
+  const link = Boolean(s.session && !s.linked && !existing);
+  if (link) {
     q.set("skip_http_redirect", "true");
     url = (await call<{ url: string }>(`/auth/v1/user/identities/authorize?${q}`, null, await token())).url;
   }
-  writeJson(PENDING, { verifier, provider, hash: location.hash } satisfies Pending);
+  writeJson(PENDING, { verifier, provider, hash: location.hash, existing, link } satisfies Pending);
   location.assign(url);
 }
 
 export type SignInResult =
-  | { ok: true; provider: Provider }
+  /** `join` : un autre compte que celui de l'appareil, à accepter (savejoin.ts). */
+  | { ok: true; provider: Provider; join?: boolean }
   /** `taken` : ce compte Google ou GitHub appartient déjà à un autre joueur ; `cancelled` : le joueur a refusé. */
   | { ok: false; provider: Provider; why: "taken" | "cancelled" | "failed" };
 
 /** Retour de Google ou GitHub : échange le code contre une session. `params` : ce que le retour a mis dans l'adresse. */
 export async function finishSignIn(params: URLSearchParams): Promise<SignInResult | null> {
   const p = readJson<Pending | null>(PENDING, null);
-  try {
-    localStorage.removeItem(lsKey(PENDING));
-  } catch {
-    /* navigation privée */
-  }
+  forget(PENDING);
   if (!p) return null;
   const { provider } = p;
   const error = params.get("error_code") ?? params.get("error");
@@ -213,9 +241,13 @@ export async function finishSignIn(params: URLSearchParams): Promise<SignInResul
   if (!code) return { ok: false, provider, why: "failed" };
   try {
     const r = await call<AuthReply>("/auth/v1/token?grant_type=pkce", { auth_code: code, code_verifier: p.verifier });
-    const before = loadOnline();
-    const same = !before.uid || before.uid === r.user?.id;
-    saveOnline({ ...(same ? before : {}), session: toSession(r), linked: provider, uid: r.user?.id, expired: undefined, deleted: false });
+    const uid = r.user?.id ?? "";
+    // Même joueur : identité liée à son compte, ou reconnexion après une session expirée
+    if (!p.link && loadOnline().uid !== uid) {
+      writeJson(JOIN, { session: toSession(r), uid, provider, existing: Boolean(p.existing || loadOnline().linked) } satisfies Join);
+      return { ok: true, provider, join: true };
+    }
+    saveOnline({ ...loadOnline(), session: toSession(r), linked: provider, uid, expired: undefined, deleted: false });
     return { ok: true, provider };
   } catch {
     return { ok: false, provider, why: "failed" };
@@ -229,6 +261,41 @@ export type SaveReply =
 export const getSave = (rev: number | null) => rpc<SaveReply>("get_save", { p_known_rev: rev });
 export const pushSave = (rev: number, schema: number, data: unknown, checkpoint: boolean) =>
   rpc<SaveReply>("push_save", { p_base_rev: rev, p_schema: schema, p_data: data, p_checkpoint: checkpoint });
+
+// ── #406 Rejoindre un compte existant, se déconnecter ─────────────────────────────────
+
+/** La sauvegarde du compte à rejoindre, lue avec sa propre session. */
+export const getJoinSave = (j: Join) => call<SaveReply>("/rest/v1/rpc/get_save", { p_known_rev: null }, j.session.access);
+
+/**
+ * L'appareil passe sur ce compte. `transfer` : les runs et duels du compte anonyme le suivent (ticket à usage unique).
+ * Une coupure réseau lève une erreur et ne change rien ici : le joueur peut réessayer.
+ */
+export async function acceptJoin(j: Join, transfer: boolean): Promise<void> {
+  const s = loadOnline();
+  if (transfer && s.session && !s.linked) {
+    await flushRuns();
+    try {
+      const ticket = await call<string>("/rest/v1/rpc/create_ticket", {}, await token());
+      await call("/rest/v1/rpc/claim_ticket", { p_token: ticket }, j.session.access);
+    } catch (e) {
+      // Refusé : le compte anonyme n'existe plus (déjà transféré, réponse perdue en route) ; il n'y a rien à emporter
+      if (!(e instanceof HttpError && [400, 401, 403].includes(e.status))) throw e;
+    }
+  }
+  if (!transfer) {
+    saveRunQueue([]); // ces runs sont ceux de l'autre joueur
+    saveDuelNews(null);
+  }
+  saveOnline({ session: j.session, linked: j.provider, uid: j.uid });
+  dropJoin();
+}
+
+/** Ferme la session de cet appareil côté serveur ; sans réseau, elle expirera toute seule. */
+export async function closeSession(): Promise<void> {
+  const { session } = loadOnline();
+  if (session) await call("/auth/v1/logout?scope=local", {}, session.access).catch(() => {});
+}
 
 // ── #347 Envoi des runs, classement, historique ────────────────────────────────────────
 

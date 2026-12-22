@@ -22,7 +22,7 @@ import { resetTitles } from "./title";
 import { askNotificationPermission, resetHotfix } from "./hotfix";
 import { resetWordHistory } from "./wordhistory";
 import { countReset, signedIn, stamp } from "./syncstate";
-import { requestSync, saveRow } from "./saveui";
+import { requestSync, saveRow, signOutRow } from "./saveui";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
 /** #300 Valeurs vues à la dernière visite (tuiles de Stats, jauge de grade du profil). */
@@ -523,6 +523,7 @@ function onlineCard() {
     "online",
     "[données en ligne]",
     saveRow(),
+    signOutRow(),
     h("div", { class: "pf-set" }, h("div", {}, "Pseudo", h("small", {}, "Ton nom de profil, suivi d'un numéro tiré au sort")), value),
     why,
     h("div", { class: "pf-online-danger" }, del, h("small", {}, "Efface ton pseudo, tes runs, tes duels et ta sauvegarde du serveur. Ta progression locale reste."), out),

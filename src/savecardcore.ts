@@ -33,3 +33,15 @@ export const gridsText = (n: number) => `${n} grille${n > 1 ? "s" : ""}`;
 
 /** Points du mini graph de la carte : 6 au plus, l'animation d'envoi tient dans les 3,6 s de la carte. */
 export const cardDots = (grids: number) => Math.min(6, Math.max(1, grids));
+
+// ── #406 Deuxième appareil ──────────────────────────────────────────────────────────
+
+/** « J'ai déjà une sauvegarde » sur l'accueil : seulement au début, avant que la carte ne propose la sauvegarde. */
+export const showRestore = (grids: number, signedIn: boolean) => !signedIn && grids < CARD_FROM;
+
+/** `$ git pull` : un point par grille récupérée, branche par branche ; le dernier arrive avant 2 s, même avec 200 grilles. */
+export function pullRows(branches: string[], ids: string[], branchOf: (id: string) => string | undefined): { branch: string; delays: number[] }[] {
+  const step = Math.min(0.07, 1.7 / Math.max(1, ids.length));
+  let i = 0;
+  return branches.map((branch) => ({ branch, delays: ids.filter((id) => branchOf(id) === branch).map(() => Number((i++ * step).toFixed(3))) })).filter((r) => r.delays.length);
+}

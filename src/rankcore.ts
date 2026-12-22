@@ -31,6 +31,8 @@ export interface DuelDetail {
 export interface Opponent {
   pseudo: string;
   tag: string;
+  /** #406 Connecté avec Google ou GitHub (✓ Verified) ; absent d'un ancien serveur. */
+  verified?: boolean;
   wins: number;
   losses: number;
   gap: number;
@@ -72,7 +74,7 @@ export function parseOpponents(raw: unknown): Opponent[] {
       const detail = parseDetail(o);
       return [{ ...(typeof o.id === "string" ? { id: o.id } : {}), gridId: o.grid_id, res: o.res, mine: o.mine, theirs: o.theirs, at: typeof o.at === "string" ? o.at : "", ...(detail ? { detail } : {}) }];
     });
-    out.push({ pseudo: r.pseudo, tag: r.tag, wins: r.wins, losses: r.losses, gap: num(r.gap) ? r.gap : 0, last: (Array.isArray(r.last) ? r.last : []).filter(isRes).slice(-5), duels });
+    out.push({ pseudo: r.pseudo, tag: r.tag, ...(r.verified === true ? { verified: true } : {}), wins: r.wins, losses: r.losses, gap: num(r.gap) ? r.gap : 0, last: (Array.isArray(r.last) ? r.last : []).filter(isRes).slice(-5), duels });
   }
   return out;
 }
@@ -115,7 +117,7 @@ export function shortHash(d: DuelLine): string {
 }
 
 /** « kira#42, 3 victoires, 2 défaites » : la phrase lue par un lecteur d'écran. */
-export const opponentLabel = (o: Opponent): string => `${o.pseudo}#${o.tag}, ${o.wins} victoire${o.wins > 1 ? "s" : ""}, ${o.losses} défaite${o.losses > 1 ? "s" : ""}`;
+export const opponentLabel = (o: Opponent): string => `${o.pseudo}#${o.tag}${o.verified ? ", compte vérifié" : ""}, ${o.wins} victoire${o.wins > 1 ? "s" : ""}, ${o.losses} défaite${o.losses > 1 ? "s" : ""}`;
 
 /** « hier », « il y a 3 j », ou la date courte au-delà d'une semaine. */
 export function relativeDay(iso: string, now = Date.now()): string {
