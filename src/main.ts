@@ -23,7 +23,7 @@ import { patchNotesBanner, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
 import { ensureStickersSeen, nextBadgeLine } from "./badges";
-import { ensureGradeSeen, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
+import { ensureGradeSeen, gradeState, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
 import { clearGridSave, discoverTrack, getHead, loadDuelNews, loadFolds, loadProgress, saveFolds, saveResult, setHead, takeHeadShown, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage, settingsPage, statsPage, stickersPage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
@@ -44,6 +44,7 @@ import { migrateWordHistory } from "./wordhistory";
 import { initSound } from "./mute";
 import { loadRunQueue, queueResult } from "./runqueue";
 import { rebaseMessage } from "./runcore";
+import { requestSync, saveCard, startSave } from "./saveui";
 
 const app = document.getElementById("app")!;
 applyPrefs();
@@ -265,8 +266,8 @@ function home() {
   const isFolded = (id: string) => folds[id] && !forced.has(id);
   // grille gagnée dans une branche pliée : elle se déplie toute seule
   const wonIn = branches.filter((id) => isFolded(id) && since.just.some((g) => ALL_GRIDS.some((x) => x.id === g && x.theme === id)));
-  const build = (): HTMLElement =>
-    gitGraph(progress, {
+  const build = (): HTMLElement => {
+    const el = gitGraph(progress, {
       initDone: loadOnboarding().init === "done",
       incidents: graphIncidents(hfState),
       folded: new Set(branches.filter(isFolded)),
@@ -324,6 +325,8 @@ function home() {
         select(theme, level, k);
       },
     });
+    return el;
+  };
   let graph = build();
   markShown(hfState);
   /** Redessine le graph sans rejouer l'ouverture (`keep` : en gardant l'animation du niveau qui vient de changer). */
@@ -378,7 +381,7 @@ function home() {
     window.setTimeout(() => toast.remove(), 1600);
     void setFolded(branches, any);
   });
-  const themes = h("section", { class: "themes" }, h("div", { class: "branches-head" }, h("h2", { class: "forkTitle" }, forkIcon(), h("span", { class: "fk-word" }, "Branches")), foldAll), h("div", { class: "gg-layout" }, graph, detail));
+  const themes = h("section", { class: "themes" }, h("div", { class: "branches-head" }, h("h2", { class: "forkTitle" }, forkIcon(), h("span", { class: "fk-word" }, "Branches")), foldAll), saveCard(branchName(), gradeState().index), h("div", { class: "gg-layout" }, graph, detail));
   const start = first ?? { theme: THEMES[0].id, level: 1, grid: 1 };
   select(start.theme, start.level, start.grid);
   // #262 Un niveau ou une branche vient de se terminer : le petit arpège
@@ -395,9 +398,18 @@ function home() {
 
   app.replaceChildren(
     homeBar(muteButton(), hf.pill), // #239 #300 barre façon app : son et profil
-    h("main", { class: "home" }, hero, nextGradeBlock(), themes),
+    h(
+      "main",
+      { class: "home" },
+      hero,
+      nextGradeBlock(),
+      themes,
+      // Google OAuth attend un lien vers la politique de confidentialité depuis l'accueil
+      h("p", { class: "muted small pf-foot" }, h("a", { href: "./confidentialite.html" }, "Confidentialité")),
+    ),
   );
   hf.watch();
+  void requestSync(false); // #405 notions lues, hotfix, profil : ce qui a changé depuis le dernier envoi
   // #384 Résultats de défi à ouvrir ; « git pull » déplie la branche et le niveau de la grille, puis l'amène à l'écran
   showDuelResults({
     reveal: async (gridId) => {
@@ -476,6 +488,7 @@ function trackToast(track: string) {
 function end(grid: Grid, r: Result, duelCode?: string) {
   if (!duelCode) clearGridSave(grid.id); // #273 grille finie : plus rien à reprendre (un duel ne touche pas à la partie en cours)
   const { newBest } = saveResult(grid.id, r);
+  void requestSync(false); // #405 git push de la progression, sans rien montrer sur l'écran de fin
   const sent = queueResult(grid.id, r, duelCode); // #347 le run part au classement (gardé hors ligne s'il ne peut pas partir)
   sound.sfx("end", 0, r.stars);
   releaseDefis(); // #214 les fiches ratées reviennent à cette fin de grille
@@ -636,8 +649,14 @@ function developBanner() {
 let taglineBell = false; // #337 (avant le premier route())
 window.addEventListener("hashchange", route);
 developBanner();
+// #405 Avant le premier écran : un retour de Google ou GitHub est lu dans l'adresse, puis elle est nettoyée
+const saveReady = startSave(function refresh() {
+  if (game || hotfix) return; // le prochain écran lira la progression à jour
+  if (duelResultsBusy() || document.querySelector("dialog[open], .ab-menu")) window.setTimeout(refresh, 1000);
+  else route();
+});
 route();
-flushQueuedRuns();
+void saveReady.then(flushQueuedRuns);
 if (shouldPlayIntro()) playIntro();
 
 // #302 Accroche animée de l'accueil : « conflits » se résout, « merge » s'allume, une seule fois puis statique

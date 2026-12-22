@@ -81,6 +81,7 @@ test("ordinateur : bouton du panneau et clavier (Entrée pour choisir, Entrée p
   await expect(page).toHaveURL(/#\/$/);
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#\/poo\/3\/2$/);
+  await expect(page.locator(".game")).toBeVisible(); // partie lancée : HEAD est enregistré avant de quitter l'écran
 
   await page.goto("./#/");
   await page.reload();

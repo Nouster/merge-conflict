@@ -14,9 +14,12 @@ let server: Server;
 let base = "";
 /** GitHub Pages laisse le navigateur garder la page 10 minutes. */
 let pageCache = "no-cache";
+/** Cloudflare Pages sans 404.html : un fichier absent renvoie la page du jeu, en 200. */
+let spaFallback = false;
 
 test.beforeEach(async () => {
   pageCache = "no-cache";
+  spaFallback = false;
   dir = mkdtempSync(join(tmpdir(), "mc-site-"));
   cpSync(join(process.cwd(), "dist"), dir, { recursive: true });
   server = createServer((req, res) => {
@@ -25,7 +28,8 @@ test.beforeEach(async () => {
       const body = readFileSync(join(dir, path.endsWith("/") ? path + "index.html" : path));
       res.writeHead(200, { "Content-Type": TYPES[extname(path)] ?? "text/html", "Cache-Control": path.endsWith("/") ? pageCache : "no-cache" }).end(body);
     } catch {
-      res.writeHead(404).end();
+      if (spaFallback) res.writeHead(200, { "Content-Type": "text/html" }).end(readFileSync(join(dir, "index.html")));
+      else res.writeHead(404).end();
     }
   });
   await new Promise<void>((ok) => server.listen(0, ok));
@@ -53,12 +57,14 @@ test("nouvelle version : bandeau hors partie, git pull recharge sur la nouvelle 
   const bar = page.locator(".update-bar");
   await expect(bar).toContainText("Your branch is behind 'origin/main' by 1 commit.");
 
-  // Jamais pendant une partie
-  await page.goto(base + "#/poo/1");
-  await expect(page.locator(".grid")).toBeVisible();
-  await expect(bar).toHaveCount(0);
-  await page.goto(base + "#/");
-  await expect(bar).toBeVisible();
+  // #414 Jamais pendant une partie, quelle que soit la grille : le bandeau couvrirait le clavier
+  for (const game of ["#/poo/1", "#/poo/1/2", "#/init"]) {
+    await page.goto(base + game);
+    await expect(page.locator("#app .game")).toBeVisible();
+    await expect(bar).toBeHidden();
+    await page.goto(base + "#/");
+    await expect(bar).toBeVisible();
+  }
 
   await bar.getByRole("button", { name: "git pull" }).click();
   await page.waitForEvent("load");
@@ -89,4 +95,58 @@ test("#392 page de la version d'avant encore dans le cache HTTP : git pull ouvre
   await page.waitForEvent("load");
   await expect(page.locator(".gitgraph")).toBeVisible();
   await expect(page.locator(`script[src*="${next}"]`)).toHaveCount(1);
+});
+
+/** « Déploie » une version dont le script principal n'est pas encore là : l'hébergeur renvoie la page du jeu à sa place (200). */
+function deployHalf() {
+  const old = readFileSync(join(dir, "index.html"), "utf8").match(/assets\/(index-[^"]+\.js)/)![1];
+  const next = "index-NOUVEAU1.js";
+  renameSync(join(dir, "assets", old), join(dir, "script-en-route.js"));
+  for (const f of ["index.html", "sw.js"]) writeFileSync(join(dir, f), readFileSync(join(dir, f), "utf8").replaceAll(old, next).replace(/const VERSION = "\w+"/, 'const VERSION = "v2"'));
+  return () => renameSync(join(dir, "script-en-route.js"), join(dir, "assets", next));
+}
+const seedHome = (page: import("@playwright/test").Page) =>
+  page.addInitScript(() => {
+    sessionStorage.setItem("merge-conflict:intro-seen", "1");
+    localStorage.setItem("merge-conflict:onboarding:v1", JSON.stringify({ init: "done", hintsOff: true, tips: [], met: [], read: [] }));
+  });
+
+test("#412 publication en cours, un script absent remplacé par la page : la version en place continue, puis la mise à jour passe", async ({ page }) => {
+  spaFallback = true;
+  await seedHome(page);
+  await page.goto(base);
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  const finish = deployHalf();
+  const update = () => page.evaluate(async () => {
+    const reg = (await navigator.serviceWorker.getRegistration())!;
+    await reg.update().catch(() => {});
+    const sw = reg.installing;
+    if (sw) await new Promise<void>((ok) => sw.addEventListener("statechange", () => ok()));
+    return Boolean(reg.waiting);
+  });
+  expect(await update()).toBe(false);
+  await page.reload();
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  finish();
+  expect(await update()).toBe(true);
+  await page.locator(".update-bar").getByRole("button", { name: "git pull" }).click();
+  await page.waitForEvent("load");
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  await expect(page.locator('script[src*="index-NOUVEAU1.js"]')).toHaveCount(1);
+});
+
+test("#412 jeu déjà bloqué sur un écran vide : la version suivante le répare toute seule", async ({ page }) => {
+  await seedHome(page);
+  await page.goto(base);
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  // L'état laissé par l'ancien service worker : la page du jeu gardée à la place du script
+  await page.evaluate(async () => {
+    const cache = await caches.open((await caches.keys())[0]);
+    for (const req of await cache.keys()) if (/\/index-[^/]+\.js$/.test(req.url)) await cache.put(req, new Response("<!doctype html>", { headers: { "Content-Type": "text/html" } }));
+  });
+  deployHalf()();
+  await page.evaluate(async () => void (await navigator.serviceWorker.getRegistration())!.update());
+  await page.waitForEvent("load");
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  await expect(page.locator('script[src*="index-NOUVEAU1.js"]')).toHaveCount(1);
 });

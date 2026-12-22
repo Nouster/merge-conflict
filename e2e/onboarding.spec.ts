@@ -50,13 +50,24 @@ test("un joueur qui a déjà de la progression n'est pas forcé à faire git ini
   await expect(page).toHaveURL(/#\/$/);
 });
 
+test("git init commencé par BRANCH : la bulle de croisement ne dévoile aucune réponse", async ({ page }) => {
+  await noIntro(page);
+  await page.goto("./#/init");
+  await expect(bubble(page)).toContainText("1/8");
+  await ok(page);
+  await page.locator(".clue-list li", { hasText: "Ligne de développement" }).click();
+  await commit(page, "BRANCH");
+  await expect(bubble(page)).toContainText("Les mots se croisent : le R de BRANCH est déjà en place dans 3↓.");
+  for (const answer of ["COMMIT", "GIT", "MERGE"]) await expect(bubble(page)).not.toContainText(answer);
+});
+
 test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur main", async ({ page }) => {
   await noIntro(page);
   await page.goto("./#/init");
   await expect(bubble(page)).toContainText("1/8");
   await ok(page);
   await commit(page, "COMMIT");
-  await expect(bubble(page)).toContainText("Les mots se croisent : le T de COMMIT est déjà en place dans GIT.");
+  await expect(bubble(page)).toContainText("Les mots se croisent : le T de COMMIT est déjà en place dans 2↓.");
   await expect(bubble(page)).toContainText("2/8");
   await ok(page);
   await commit(page, "GIT");

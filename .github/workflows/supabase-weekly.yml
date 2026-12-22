@@ -2,7 +2,7 @@ name: Supabase weekly
 
 # #346 Un projet Supabase gratuit se met en pause après 7 jours sans activité : une requête par semaine
 # le garde éveillé. Même Action : export des données (pas de sauvegarde automatique en gratuit),
-# chiffré car le dépôt est public, seulement si les secrets SUPABASE_DB_URL et SUPABASE_EXPORT_PASSPHRASE existent.
+# chiffré car le dépôt est public, seulement si les secrets SUPABASE_DB_URL (production) et SUPABASE_EXPORT_PASSPHRASE existent.
 on:
   schedule:
     - cron: "17 6 * * 1" # lundi, 6 h 17 UTC
@@ -16,13 +16,20 @@ jobs:
     name: Keep-alive and export
     runs-on: ubuntu-latest
     steps:
-      - name: Keep-alive (rpc ping)
-        env:
-          # Clé publishable : publique, déjà dans le site
-          URL: https://mielkpvzofnwrbiexvtr.supabase.co
-          KEY: sb_publishable_jK7jNJ3vMs2nGWHwOH3_Ew_W2KiYD3D
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Keep-alive (rpc ping, production and develop)
         run: |
-          curl -fsS -X POST "$URL/rest/v1/rpc/ping" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'
+          # URL et clés publishable : publiques, déjà dans le site (src/onlineprojects.ts)
+          node --experimental-strip-types --input-type=module -e '
+            const { PROJECTS } = await import(process.cwd() + "/src/onlineprojects.ts");
+            for (const [name, { url, key }] of Object.entries(PROJECTS)) {
+              const res = await fetch(`${url}/rest/v1/rpc/ping`, { method: "POST", headers: { apikey: key, "Content-Type": "application/json" }, body: "{}" }).catch((e) => e);
+              console.log(name, res.status ?? res.message);
+              if (!res.ok) process.exitCode = 1;
+            }'
       - name: Export (encrypted)
         env:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}

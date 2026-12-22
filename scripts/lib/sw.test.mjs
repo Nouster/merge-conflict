@@ -13,12 +13,13 @@ test("le service worker liste la page d'accueil et les fichiers du jeu, sous un 
 
 test("#392 une page d'une autre version (cache HTTP) ne s'installe pas ; la bonne vient toujours du serveur", async () => {
   const src = serviceWorker({ files: ["assets/new.js", "index.html"], version: "v2", cacheName: "mc-prod" });
-  const run = async (html) => {
+  const run = async (html, type = "text/javascript") => {
     const on = {}, asked = [], stored = [];
     class Req { constructor(url, o) { Object.assign(this, { url: String(url), cache: o?.cache }); } }
-    const cache = { addAll: async (l) => stored.push(...l), put: async (u) => stored.push(u) };
+    const cache = { put: async (u) => stored.push(String(u)) };
+    const answer = (r) => new Response(r.url === "https://x.dev/" ? html : "x", { headers: { "Content-Type": /\.js$/.test(r.url) ? type : "text/html" } });
     const self = { registration: { scope: "https://x.dev/" }, addEventListener: (k, f) => (on[k] = f) };
-    new Function("self", "caches", "fetch", "Request", src)(self, { open: async () => cache }, async (r) => (asked.push(r), new Response(html)), Req);
+    new Function("self", "caches", "fetch", "Request", src)(self, { open: async () => cache, keys: async () => [] }, async (r) => (asked.push(r), answer(r)), Req);
     let done;
     on.install({ waitUntil: (p) => (done = p) });
     await done;
@@ -26,9 +27,11 @@ test("#392 une page d'une autre version (cache HTTP) ne s'installe pas ; la bonn
   };
   await assert.rejects(run('<script src="./assets/old.js"></script>'));
   const { asked, stored } = await run('<script src="./assets/new.js"></script>');
-  assert.deepEqual(asked.map((r) => [r.url, r.cache]), [["https://x.dev/", "reload"]]);
-  assert.deepEqual(stored.map((r) => r.url ?? String(r)), ["https://x.dev/assets/new.js", "https://x.dev/index.html", "https://x.dev/"]);
-  assert.ok(stored.slice(0, 2).every((r) => r.cache === "reload"));
+  assert.deepEqual(asked.map((r) => r.url), ["https://x.dev/", "https://x.dev/assets/new.js", "https://x.dev/index.html"]);
+  assert.ok(asked.every((r) => r.cache === "reload"));
+  assert.deepEqual(stored.sort(), ["https://x.dev/", "https://x.dev/assets/new.js", "https://x.dev/index.html"]);
+  // Publication en cours : l'hébergeur renvoie la page (200) à la place du script, rien ne s'installe
+  await assert.rejects(run('<script src="./assets/new.js"></script>', "text/html; charset=utf-8"), /fichier absent/);
 });
 
 test("production et develop ne partagent pas de préfixe de cache", () => {

@@ -5,6 +5,7 @@ import BLOCKLIST from "./pseudo-blocklist.json";
 import { IS_DEVELOP } from "./env";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
+import { latestVersion } from "./patchnotes";
 import { getPrefs, setPrefs } from "./settings";
 import { reducedMotion } from "./fx";
 import { rollAt, rollFrom, type Seen } from "./seencore";
@@ -21,6 +22,8 @@ import { resetNgraph } from "./ngraph";
 import { resetTitles } from "./title";
 import { askNotificationPermission, resetHotfix } from "./hotfix";
 import { resetWordHistory } from "./wordhistory";
+import { countReset, signedIn, stamp } from "./syncstate";
+import { requestSync, saveRow, signOutRow } from "./saveui";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
 /** #300 Valeurs vues à la dernière visite (tuiles de Stats, jauge de grade du profil). */
@@ -82,8 +85,8 @@ function save(p: Profile) {
 /** Espaces en trop retirés, 20 caractères au plus (un emoji compte pour un). */
 export const cleanName = (s: string) => [...s.replace(/\s+/g, " ").trim()].slice(0, NAME_MAX).join("");
 
-export const setName = (name: string) => save({ ...getProfile(), name: cleanName(name) });
-export const setAvatar = (avatar: string | undefined) => save({ ...getProfile(), avatar });
+export const setName = (name: string) => (save({ ...getProfile(), name: cleanName(name) }), stamp("name"));
+export const setAvatar = (avatar: string | undefined) => (save({ ...getProfile(), avatar }), stamp("avatar"));
 
 /** Le pseudo affiché : celui du joueur, sinon « ghost ». */
 export const playerName = () => getProfile().name || DEFAULT_NAME;
@@ -285,7 +288,13 @@ export function statsPage(): HTMLElement {
 
 /** #300 Écran Réglages : son, confort, aide, notifications, danger. */
 export function settingsPage(): HTMLElement {
-  return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, ...settingsCards()));
+  return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, ...settingsCards(), settingsFoot()));
+}
+
+/** #421 Bas des réglages : la politique de confidentialité (page statique, lisible sans le jeu) et la version. */
+function settingsFoot() {
+  const version = latestVersion();
+  return h("p", { class: "muted small pf-foot" }, h("a", { href: "./confidentialite.html" }, "Confidentialité"), version ? ` · ${version}` : null);
 }
 
 /** Interrupteur accessible (role="switch"). */
@@ -440,7 +449,8 @@ function statsCard(roll = false) {
   );
 }
 
-export const ONLINE_KEY = IS_DEVELOP ? "merge-conflict:develop:online:v1" : "merge-conflict:online:v1";
+// develop : v2 depuis #401, le compte v1 appartenait au projet Supabase de production
+export const ONLINE_KEY = IS_DEVELOP ? "merge-conflict:develop:online:v2" : "merge-conflict:online:v1";
 
 /** pseudo#tag gardé sur l'appareil, sans charger le client en ligne. */
 function storedHandle(): string | null {
@@ -454,7 +464,7 @@ function storedHandle(): string | null {
 
 /**
  * #346 Réglages · données en ligne : pseudo#tag (compte anonyme créé sans rien demander),
- * ce qui est envoyé, et « Supprimer mes données en ligne » avec confirmation (alertdialog).
+ * et « Supprimer mes données en ligne » avec confirmation (alertdialog).
  */
 function onlineCard() {
   const value = h("span", { class: "pf-online-handle", "aria-live": "polite" }, storedHandle() ?? "…");
@@ -496,8 +506,11 @@ function onlineCard() {
           out.textContent = "Données en ligne supprimées. Ta progression locale reste.";
           out.classList.remove("ko");
         })
-        .catch(() => {
-          out.textContent = "Serveur injoignable : rien n'a été supprimé. Réessaie plus tard.";
+        .catch(async (e) => {
+          const expired = e instanceof (await online()).SessionExpired;
+          out.textContent = expired
+            ? "Session expirée : rien n'a été supprimé. Reconnecte-toi, puis recommence."
+            : "Serveur injoignable : rien n'a été supprimé. Réessaie plus tard.";
           out.classList.add("ko");
         })
         .finally(close);
@@ -506,7 +519,7 @@ function onlineCard() {
       "div",
       { class: "pf-online-confirm", role: "alertdialog", "aria-modal": "true", "aria-labelledby": "pf-del-t", "aria-describedby": "pf-del-d" },
       h("strong", { id: "pf-del-t" }, "Supprimer tes données en ligne\u00a0?"),
-      h("p", { id: "pf-del-d" }, "Ton pseudo, tes runs et tes duels seront effacés du serveur. Ta progression locale reste."),
+      h("p", { id: "pf-del-d" }, `Ton pseudo, tes runs, tes duels${signedIn() ? " et ta sauvegarde" : ""} seront effacés du serveur. Ta progression locale reste.`),
       h("div", { class: "pf-reset-btns" }, cancel, confirm),
     );
     dialog.addEventListener("keydown", (e) => {
@@ -519,10 +532,11 @@ function onlineCard() {
   return card(
     "online",
     "[données en ligne]",
+    saveRow(),
+    signOutRow(),
     h("div", { class: "pf-set" }, h("div", {}, "Pseudo", h("small", {}, "Ton nom de profil, suivi d'un numéro tiré au sort")), value),
     why,
-    h("div", { class: "pf-online-danger" }, del, h("small", {}, "Efface ton pseudo, tes runs et tes duels du serveur. Ta progression locale reste."), out),
-    h("p", { class: "muted small pf-online-note" }, "Envoyé au serveur : un identifiant anonyme, ton pseudo et tes parties (score, temps). Ton avatar et ta progression restent sur cet appareil."),
+    h("div", { class: "pf-online-danger" }, del, h("small", {}, "Efface tes données en ligne. Ta progression locale reste."), out),
   );
 }
 
@@ -533,7 +547,7 @@ function resetRow() {
   const out = h("p", { class: "pf-reset-out", role: "status" });
   let armed = false;
   const paint = () => {
-    btn.textContent = armed ? "Confirmer : tout effacer" : "git reset --hard";
+    btn.textContent = armed ? (signedIn() ? "Confirmer : tout effacer sur tous tes appareils" : "Confirmer : tout effacer") : "git reset --hard";
     btn.classList.toggle("armed", armed);
     cancel.hidden = !armed;
   };
@@ -554,6 +568,8 @@ function resetRow() {
     resetNgraph();
     resetTitles();
     resetSeen();
+    countReset(); // #405 remise à zéro sur tous les appareils
+    void requestSync(false);
     armed = false;
     paint();
     out.textContent = "HEAD is now at 0000000 Initial commit · progression effacée.";
@@ -565,7 +581,7 @@ function resetRow() {
   return h(
     "div",
     { class: "pf-set pf-danger" },
-    h("div", {}, "Réinitialiser la progression", h("small", {}, "Records, checks et notions. Ton profil et tes réglages restent.")),
+    h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks et notions${signedIn() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
     h("div", { class: "pf-reset-btns" }, cancel, btn),
     out,
   );

@@ -20,22 +20,49 @@ self.addEventListener("install", (event) => {
 // Toujours depuis le serveur : le cache HTTP du navigateur peut encore garder la page de la version d'avant (10 min sur
 // GitHub Pages), qui demande un script disparu (page vide). Page et fichiers ne vont pas ensemble : on n'installe pas,
 // la version en place continue et le navigateur réessaiera.
+// Un fichier absent peut revenir en 200 avec la page d'accueil à la place (Cloudflare Pages, pendant une publication) :
+// gardé comme script, il donnerait un écran vide à chaque lancement.
+const wrong = (f, res) => !/(\\/|\\.html)$/.test(f) && /^text\\/html/i.test(res.headers.get("content-type") ?? "");
+
+/** Une version d'avant a gardé une page à la place d'un script : elle ne démarre plus. */
+async function broken() {
+  for (const k of await caches.keys()) {
+    if (!k.startsWith(PREFIX)) continue;
+    const cache = await caches.open(k);
+    for (const req of await cache.keys()) if (req.url.endsWith(".js") && wrong(req.url, await cache.match(req))) return true;
+  }
+  return false;
+}
+
 async function install() {
   const fresh = (f) => new Request(new URL(f, scope), { cache: "reload" });
   const page = await fetch(fresh("./"));
   const html = await page.clone().text();
   const assets = [...html.matchAll(/(?:src|href)="(?:\\.\\/)?(assets\\/[^"]+)"/g)].map((m) => m[1]);
   if (!page.ok || !assets.length || !assets.every((f) => FILES.includes(f))) throw new Error("page d'une autre version");
+  const got = await Promise.all(
+    FILES.filter((f) => f !== "./").map(async (f) => {
+      const res = await fetch(fresh(f));
+      if (!res.ok || wrong(f, res)) throw new Error("fichier absent : " + f);
+      return [f, res];
+    }),
+  );
+  const repair = await broken();
   const cache = await caches.open(CACHE);
-  await cache.addAll(FILES.filter((f) => f !== "./").map(fresh));
-  await cache.put(new URL("./", scope), page);
+  await Promise.all([...got, ["./", page]].map(([f, res]) => cache.put(new URL(f, scope), res)));
+  if (repair) self.skipWaiting(); // écran vide : aucun bandeau « git pull » pour le demander
 }
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
-  );
+  event.waitUntil(activate());
 });
+
+async function activate() {
+  const repair = await broken();
+  await Promise.all((await caches.keys()).filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k)));
+  await self.clients.claim();
+  if (repair) for (const c of await self.clients.matchAll({ type: "window" })) c.navigate(c.url).catch(() => {});
+}
 
 self.addEventListener("message", (event) => {
   if (event.data === "skip-waiting") self.skipWaiting();
@@ -50,7 +77,7 @@ self.addEventListener("fetch", (event) => {
   // Page d'accueil (« / » ou « /index.html ») : celle du cache
   const key = url.href === new URL("index.html", scope).href ? new URL("./", scope).href : url.href;
   if (!URLS.has(key)) return; // pas un fichier de cette version du jeu (ex. le site develop) : réseau
-  event.respondWith(caches.open(CACHE).then((cache) => cache.match(key).then((hit) => hit ?? fetch(req))));
+  event.respondWith(caches.open(CACHE).then((cache) => cache.match(key).then((hit) => (hit && !wrong(key, hit) ? hit : fetch(req)))));
 });
 `;
 }

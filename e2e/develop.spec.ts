@@ -42,3 +42,15 @@ test("#116 develop a son propre manifeste : les deux apps s'installent côte à 
   expect(m.short_name).toBe("MC develop");
   await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute("content", "MC develop");
 });
+
+test("site develop : sauvegarde avec Google ou GitHub (#405)", async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem("merge-conflict:intro-seen", "1");
+    localStorage.setItem("merge-conflict:develop:progress:v1", JSON.stringify({ "poo-1": { best: 900, stars: 3, plays: 1 } }));
+  });
+  await page.goto("./");
+  await page.locator(".appnav").getByRole("button", { name: "Sauvegarder ma progression" }).click();
+  const sheet = page.getByRole("dialog", { name: "Sauvegarder ma progression" });
+  await expect(sheet.getByRole("button", { name: "Continuer avec GitHub" })).toBeVisible();
+  await expect(sheet.getByRole("button", { name: "Continuer avec Google" })).toBeVisible();
+});

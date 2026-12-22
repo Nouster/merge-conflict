@@ -9,7 +9,7 @@ Résous les conflits, trouve le merge final.
 ```
 
 **Jouer :** https://merge-conflict.dev/
-**Site de test (branche `develop`) :** privé, sur Cloudflare Pages (connexion par code envoyé par e-mail).
+**Site de test (branche `develop`) :** https://develop.merge-conflict-develop.pages.dev/ (privé, protégé par Cloudflare Access : connexion par code envoyé par e-mail).
 
 ## Le jeu
 
