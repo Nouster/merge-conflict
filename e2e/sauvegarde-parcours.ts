@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { fakeSupabase, type FakeSave } from "./online-helpers";
 import { playToEnd } from "./classement-helpers";
-import { LABEL, barButton, originRow, played, seed, stored } from "./sauvegarde-helpers";
+import { LABEL, barButton, played, seed, stored } from "./sauvegarde-helpers";
 
 /** #405 Les mêmes parcours sur ordinateur et sur téléphone (faux serveur Supabase). */
 export function saveJourneys(phone: boolean) {
@@ -77,7 +77,6 @@ export function saveJourneys(phone: boolean) {
       const server = await fakeSupabase(page, { save, runs: {} });
       await seed(page, 3, { extra: { "online:v1": { session: { access: "a", refresh: "r", exp: Date.now() + 3_600_000 }, pseudo: "Zoe", tag: "4821" } } });
       await page.goto("./");
-      await expect(originRow(page)).toHaveClass(/gg-init/);
       await page.getByRole("region", { name: LABEL }).getByRole("button", { name: LABEL }).click();
       await page.getByRole("button", { name: `Continuer avec ${provider}` }).click();
       const card = page.getByRole("region", { name: LABEL });
@@ -90,7 +89,6 @@ export function saveJourneys(phone: boolean) {
       await expect(card).toHaveCount(0);
       await expect(page.locator(".sv-ok")).toHaveCount(0);
       await expect(barButton(page)).toHaveCount(0);
-      await expect(originRow(page)).toHaveAttribute("data-grid", "3");
       // l'identité est liée au compte anonyme : même pseudo#tag, aucun nouveau compte
       expect(server.calls.find((c) => c.path === path)?.auth).toBe("Bearer a");
       expect(server.calls.some((c) => c.path === "/auth/v1/signup")).toBe(false);
@@ -98,7 +96,6 @@ export function saveJourneys(phone: boolean) {
       expect(Object.keys((save.data as { grids: object }).grids)).toHaveLength(3);
       // Visite suivante : plus rien à l'écran, plus rien à envoyer
       await page.reload();
-      await expect(originRow(page)).toHaveAttribute("data-grid", "3");
       await expect(barButton(page)).toHaveCount(0);
       expect(save.rev).toBe(1);
       await page.locator(".ab-me").click();
@@ -134,14 +131,12 @@ export function saveJourneys(phone: boolean) {
     await expect(page.locator(".sv-toast")).toHaveCount(0); // rien sur l'écran de fin
     await end.getByRole("link", { name: "Accueil" }).click();
     await expect(page.locator(".sv-toast")).toHaveText("Hors ligne · envoi au retour du réseau");
-    await expect(originRow(page)).toHaveClass(/gg-init/);
     await page.locator(".ab-me").click();
     await expect(page.getByRole("menuitem").first()).toHaveText(/↑ 1 grille à envoyer/);
     await page.keyboard.press("Escape");
     save.down = false;
     await page.evaluate(() => window.dispatchEvent(new Event("online")));
     await expect.poll(() => save.rev).toBeGreaterThan(1);
-    await expect(originRow(page)).not.toHaveClass(/gg-init/);
     expect(Object.keys((save.data as { grids: object }).grids)).toHaveLength(1);
   });
 
@@ -222,7 +217,5 @@ export function saveJourneys(phone: boolean) {
     await page.getByRole("button", { name: "Continuer avec Google" }).click();
     await expect(page.locator(".sv-slot").getByRole("status")).toContainText("Progression sauvegardée");
     await expect(page.locator(".sv-card")).toBeHidden();
-    await expect(originRow(page)).toHaveAttribute("data-grid", "3");
-    expect(await page.locator(".gg-origin").evaluate((e) => e.getAnimations().length)).toBe(0);
   });
 }

@@ -1,10 +1,7 @@
 // #405 « Sauvegarder ma progression » : bouton de la barre du haut, carte de l'accueil, feuille de connexion,
-// étiquette origin du git graph, messages courts. Jamais pendant une grille ni sur l'écran de fin.
+// messages courts. Jamais pendant une grille ni sur l'écran de fin.
 // Le client en ligne n'est chargé qu'au moment d'une connexion ou d'une synchro (import()).
 import { h } from "./dom";
-import { IS_DEVELOP } from "./env";
-import { reducedMotion } from "./fx";
-import { posKey, type HeadPos } from "./headcore";
 import type { Provider, SignInResult } from "./online";
 import { cardDots, gridsText, later, pendingGrids, showButton, showCard } from "./savecardcore";
 import { loadProgress, loadRunQueue } from "./storage";
@@ -27,8 +24,7 @@ const GITHUB =
   '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
 export const NAMES: Record<Provider, string> = { google: "Google", github: "GitHub" };
 const ICONS: Record<Provider, string> = { google: GOOGLE, github: GITHUB };
-/** Google n'est configuré que sur le projet Supabase de production. */
-export const PROVIDERS: Provider[] = IS_DEVELOP ? ["github"] : ["google", "github"];
+export const PROVIDERS: Provider[] = ["google", "github"];
 
 /** Où en est la connexion lancée sur cet appareil : rien, retour en cours, tout juste sauvegardée, ou récupérée (#406). */
 let phase: "idle" | "connecting" | "saved" | "pulled" = "idle";
@@ -405,62 +401,3 @@ export function saveCard(branch: string, grade: number): HTMLElement {
   return box;
 }
 
-// ───────────────────────────── étiquette origin du git graph
-
-/** La ligne visible la plus proche d'une grille : la grille, son niveau, sa branche, sinon le commit initial. */
-function rowFor(graph: HTMLElement, pos: HeadPos | null): HTMLElement | null {
-  const init = graph.querySelector<HTMLElement>(".gg-init");
-  if (!pos) return init;
-  const level = `[data-theme="${pos.theme}"][data-level="${pos.level}"]`;
-  return (
-    graph.querySelector<HTMLElement>(`a.level${level}[data-grid="${pos.grid}"]`) ??
-    graph.querySelector<HTMLElement>(`button.gg-lvl${level}`) ??
-    graph.querySelector<HTMLElement>(`a.level${level}`) ??
-    graph.querySelector<HTMLElement>(`[data-head="${pos.theme}"] .gg-row`) ??
-    init
-  );
-}
-
-let originShown: string | null = null;
-
-/**
- * Pose origin dans le git graph : sur le commit initial tant que rien n'est sauvegardé, puis sur la dernière grille envoyée.
- * Quand la position a changé depuis la dernière fois, l'étiquette glisse jusqu'à sa nouvelle ligne (1,5 s).
- */
-export function placeOrigin(graph: HTMLElement, posOf: (gridId: string) => HeadPos | null) {
-  const tag = h("span", { class: "gg-origin", "aria-hidden": "true" }, cloud(), "origin");
-  const target = () => {
-    const st = loadSync();
-    const pos = signedIn() && st.origin ? posOf(st.origin) : null;
-    return { key: posKey(pos), row: rowFor(graph, pos) };
-  };
-  const put = (row: HTMLElement) => (row.querySelector(".gg-txt") ?? row).append(tag);
-  const slide = (from: DOMRect, x: boolean) => {
-    const to = tag.getBoundingClientRect();
-    if (reducedMotion() || !to.height || !from.height) return;
-    tag.animate([{ transform: `translate(${x ? from.left - to.left : 0}px, ${from.top - to.top}px)` }, { transform: "none" }], { duration: 1500, easing: "cubic-bezier(.45, 0, .25, 1)" });
-  };
-  const start = target();
-  const before = originShown;
-  originShown = start.key;
-  if (start.row) put(start.row);
-  // Une grille finie depuis le dernier accueil : l'étiquette part de son ancienne ligne
-  if (before !== null && before !== start.key)
-    requestAnimationFrame(() => {
-      const was = graph.isConnected ? rowFor(graph, posFrom(before)) : null;
-      if (was) slide(was.getBoundingClientRect(), false);
-    });
-  follow(graph, () => {
-    const now = target();
-    if (now.key === originShown || !now.row || !graph.isConnected) return;
-    originShown = now.key;
-    const from = tag.getBoundingClientRect();
-    put(now.row);
-    slide(from, true);
-  });
-}
-
-const posFrom = (key: string): HeadPos | null => {
-  const [theme, level, grid] = key.split(":");
-  return theme ? { theme, level: Number(level), grid: Number(grid) } : null;
-};

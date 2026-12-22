@@ -44,7 +44,7 @@ import { migrateWordHistory } from "./wordhistory";
 import { initSound } from "./mute";
 import { loadRunQueue, queueResult } from "./runqueue";
 import { rebaseMessage } from "./runcore";
-import { placeOrigin, requestSync, saveCard, startSave } from "./saveui";
+import { requestSync, saveCard, startSave } from "./saveui";
 
 const app = document.getElementById("app")!;
 applyPrefs();
@@ -324,10 +324,6 @@ function home() {
         e.preventDefault();
         select(theme, level, k);
       },
-    });
-    placeOrigin(el, (id) => {
-      const g = ALL_GRIDS.find((x) => x.id === id);
-      return g ? { theme: g.theme, level: g.level, grid: g.grid ?? 1 } : null;
     });
     return el;
   };
