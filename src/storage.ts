@@ -6,6 +6,7 @@ import { parseDuelNews, type DuelNews } from "./duelresultcore";
 import { parseByTheme } from "./headcore";
 import { withSave, withoutSave, type GameSave, type Saves } from "./savecore";
 import { enqueue, parseQueue, type Run } from "./runcore";
+import { stamp } from "./syncstate";
 
 // Le site de test garde sa propre progression : elle ne se mélange pas à celle de la production.
 const KEY = IS_DEVELOP ? "merge-conflict:develop:progress:v1" : "merge-conflict:progress:v1";
@@ -69,6 +70,8 @@ export function setHead(gridId: string, theme?: string) {
   try {
     if (theme) localStorage.setItem(HEAD_BY_KEY, JSON.stringify({ ...getHeadByTheme(), [theme]: gridId }));
     localStorage.setItem(HEAD_KEY, gridId);
+    stamp("head");
+    if (theme) stamp(`head:${theme}`);
   } catch {
     /* navigation privée */
   }
@@ -108,6 +111,9 @@ export const clearGridSave = (gridId: string) => {
   const s = readSaves();
   if (gridId in s) writeSaves(withoutSave(s, gridId));
 };
+
+/** #405 Remise à zéro faite sur un autre appareil : les grilles entamées partent aussi. */
+export const clearGridSaves = () => writeSaves({});
 
 // #347 Runs en attente d'envoi (hors ligne) : envoyés au retour du réseau
 const RUNS_KEY = IS_DEVELOP ? "merge-conflict:develop:runs-queue:v1" : "merge-conflict:runs-queue:v1";

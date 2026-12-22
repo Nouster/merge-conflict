@@ -21,6 +21,8 @@ import { resetNgraph } from "./ngraph";
 import { resetTitles } from "./title";
 import { askNotificationPermission, resetHotfix } from "./hotfix";
 import { resetWordHistory } from "./wordhistory";
+import { countReset, signedIn, stamp } from "./syncstate";
+import { requestSync, saveRow } from "./saveui";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
 /** #300 Valeurs vues à la dernière visite (tuiles de Stats, jauge de grade du profil). */
@@ -82,8 +84,8 @@ function save(p: Profile) {
 /** Espaces en trop retirés, 20 caractères au plus (un emoji compte pour un). */
 export const cleanName = (s: string) => [...s.replace(/\s+/g, " ").trim()].slice(0, NAME_MAX).join("");
 
-export const setName = (name: string) => save({ ...getProfile(), name: cleanName(name) });
-export const setAvatar = (avatar: string | undefined) => save({ ...getProfile(), avatar });
+export const setName = (name: string) => (save({ ...getProfile(), name: cleanName(name) }), stamp("name"));
+export const setAvatar = (avatar: string | undefined) => (save({ ...getProfile(), avatar }), stamp("avatar"));
 
 /** Le pseudo affiché : celui du joueur, sinon « ghost ». */
 export const playerName = () => getProfile().name || DEFAULT_NAME;
@@ -507,7 +509,7 @@ function onlineCard() {
       "div",
       { class: "pf-online-confirm", role: "alertdialog", "aria-modal": "true", "aria-labelledby": "pf-del-t", "aria-describedby": "pf-del-d" },
       h("strong", { id: "pf-del-t" }, "Supprimer tes données en ligne\u00a0?"),
-      h("p", { id: "pf-del-d" }, "Ton pseudo, tes runs et tes duels seront effacés du serveur. Ta progression locale reste."),
+      h("p", { id: "pf-del-d" }, `Ton pseudo, tes runs, tes duels${signedIn() ? " et ta sauvegarde" : ""} seront effacés du serveur. Ta progression locale reste.`),
       h("div", { class: "pf-reset-btns" }, cancel, confirm),
     );
     dialog.addEventListener("keydown", (e) => {
@@ -520,10 +522,13 @@ function onlineCard() {
   return card(
     "online",
     "[données en ligne]",
+    saveRow(),
     h("div", { class: "pf-set" }, h("div", {}, "Pseudo", h("small", {}, "Ton nom de profil, suivi d'un numéro tiré au sort")), value),
     why,
-    h("div", { class: "pf-online-danger" }, del, h("small", {}, "Efface ton pseudo, tes runs et tes duels du serveur. Ta progression locale reste."), out),
-    h("p", { class: "muted small pf-online-note" }, "Envoyé au serveur : un identifiant anonyme, ton pseudo et tes parties (score, temps). Ton avatar et ta progression restent sur cet appareil."),
+    h("div", { class: "pf-online-danger" }, del, h("small", {}, "Efface ton pseudo, tes runs, tes duels et ta sauvegarde du serveur. Ta progression locale reste."), out),
+    h("p", { class: "muted small pf-online-note" }, signedIn()
+        ? "Envoyé au serveur : ton pseudo, tes parties (score, temps) et ta sauvegarde (progression, avatar, réglages). Toi seul·e peux lire ta sauvegarde."
+        : "Envoyé au serveur : un identifiant anonyme, ton pseudo et tes parties (score, temps). Ton avatar et ta progression restent sur cet appareil tant que tu ne les sauvegardes pas."),
   );
 }
 
@@ -534,7 +539,7 @@ function resetRow() {
   const out = h("p", { class: "pf-reset-out", role: "status" });
   let armed = false;
   const paint = () => {
-    btn.textContent = armed ? "Confirmer : tout effacer" : "git reset --hard";
+    btn.textContent = armed ? (signedIn() ? "Confirmer : tout effacer sur tous tes appareils" : "Confirmer : tout effacer") : "git reset --hard";
     btn.classList.toggle("armed", armed);
     cancel.hidden = !armed;
   };
@@ -555,6 +560,8 @@ function resetRow() {
     resetNgraph();
     resetTitles();
     resetSeen();
+    countReset(); // #405 remise à zéro sur tous les appareils
+    void requestSync(false);
     armed = false;
     paint();
     out.textContent = "HEAD is now at 0000000 Initial commit · progression effacée.";
@@ -566,7 +573,7 @@ function resetRow() {
   return h(
     "div",
     { class: "pf-set pf-danger" },
-    h("div", {}, "Réinitialiser la progression", h("small", {}, "Records, checks et notions. Ton profil et tes réglages restent.")),
+    h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks et notions${signedIn() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
     h("div", { class: "pf-reset-btns" }, cancel, btn),
     out,
   );

@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Save your progress with Google or GitHub: grids, notions, grade and settings are kept online and follow you. It is optional, and the game still plays offline
+- feat: Your unsaved grids show up on the home screen as commits ahead of `origin`; the `origin` tag of the git graph shows how far your save has got
 - fix: In the git init tutorial, the crossing hint no longer gives away answers, whichever word you start with
 - fix: A server hiccup no longer swaps your online account for a brand-new anonymous one: your name, runs and duels stay yours
 

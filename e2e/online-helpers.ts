@@ -44,7 +44,20 @@ export const BOARD = [
   { rank: 5, hash: "5d2a6f1", pseudo: "ghost", tag: "4821", value: 1870, is_me: true, total: 128 },
 ];
 
-export async function fakeSupabase(page: Page, opts: { down?: boolean; runs?: FakeRuns; refresh?: number | "abort" } = {}): Promise<FakeServer> {
+/** #405 Connexion Google / GitHub et sauvegarde. L'objet se modifie pendant le test (réseau coupé, autre appareil). */
+export interface FakeSave {
+  /** Ce que le retour du fournisseur met dans l'adresse (défaut : `?code=abc`). */
+  back?: string;
+  uid?: string;
+  /** Sauvegarde gardée par le serveur ; rev 0 : aucune. */
+  rev: number;
+  data?: unknown;
+  schema?: number;
+  /** get_save et push_save en panne. */
+  down?: boolean;
+}
+
+export async function fakeSupabase(page: Page, opts: { down?: boolean; runs?: FakeRuns; refresh?: number | "abort"; save?: FakeSave } = {}): Promise<FakeServer> {
   const server: FakeServer = { calls: [] };
   await page.addInitScript(() => ((window as unknown as { __MC_ONLINE__: boolean }).__MC_ONLINE__ = true));
   await page.route("https://*.supabase.co/**", async (route) => {
@@ -54,6 +67,27 @@ export async function fakeSupabase(page: Page, opts: { down?: boolean; runs?: Fa
     if (opts.down) return route.fulfill({ status: 503, body: "" });
     const json = (b: unknown) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(b) });
     if (path === "/auth/v1/signup") return json({ access_token: "jwt-1", refresh_token: "r-1", expires_in: 3600 });
+    const save = opts.save;
+    if (save) {
+      const q = new URL(req.url()).searchParams;
+      if (path === "/auth/v1/user/identities/authorize") return json({ url: `https://fake.supabase.co/provider?back=${encodeURIComponent(q.get("redirect_to")!)}` });
+      if (path === "/auth/v1/authorize" || path === "/provider") {
+        const back = (q.get("back") ?? q.get("redirect_to")) + (save.back ?? "?code=abc");
+        return route.fulfill({ status: 200, contentType: "text/html", body: `<script>location.replace(${JSON.stringify(back)})</script>` });
+      }
+      if (path === "/auth/v1/token" && q.get("grant_type") === "pkce") return json({ access_token: "jwt-linked", refresh_token: "r-linked", expires_in: 3600, user: { id: save.uid ?? "u-1", is_anonymous: false } });
+      if (path.endsWith("/get_save") || path.endsWith("/push_save")) {
+        if (save.down) return route.abort();
+        const b = req.postDataJSON() as { p_known_rev?: number; p_base_rev?: number; p_data?: unknown; p_schema?: number };
+        const doc = { rev: save.rev, schema: save.schema ?? 1, data: save.data };
+        if (path.endsWith("/get_save")) return json(!save.rev ? { status: "empty", rev: 0 } : b.p_known_rev === save.rev ? { status: "same", rev: save.rev } : { status: "ok", ...doc });
+        if (save.rev && (save.schema ?? 1) > b.p_schema!) return json({ status: "outdated", rev: save.rev });
+        if (save.rev && b.p_base_rev !== save.rev) return json({ status: "behind", ...doc });
+        save.rev++;
+        save.data = b.p_data;
+        return json({ status: "ok", rev: save.rev });
+      }
+    }
     // #403 Rafraîchissement de session : accepté par défaut, sinon le statut demandé ou une coupure réseau
     if (path === "/auth/v1/token") {
       if (opts.refresh === "abort") return route.abort();

@@ -8,6 +8,7 @@ import { hasNew, openHelp } from "./help";
 import { HELP_CHANGE } from "./onboarding";
 import { unseenStickerCount } from "./badges";
 import { latestVersion } from "./patchnotes";
+import { openSaveSheet, requestSync, saveSlot, saveStatus } from "./saveui";
 
 export interface MenuItem {
   /** #254 Icône Octicons 16 px (couleur du texte), jamais un caractère Unicode. */
@@ -19,6 +20,8 @@ export interface MenuItem {
   badge?: string;
   /** #300 Point doré : nouvelle entrée de git help. */
   dot?: boolean;
+  /** #405 Ligne de la sauvegarde : à faire (bleu), faite (vert), en attente (or). */
+  tone?: "todo" | "ok" | "late";
   run: () => void;
 }
 
@@ -76,7 +79,7 @@ function openMenu(btn: HTMLElement, items: () => MenuItem[]) {
   const buttons = items().map((it) =>
     h(
       "button",
-      { class: "ab-mi", type: "button", role: "menuitem", tabindex: "-1" },
+      { class: `ab-mi${it.tone ? ` ab-save ${it.tone}` : ""}`, type: "button", role: "menuitem", tabindex: "-1" },
       h("span", { class: "ab-ic", "aria-hidden": "true", html: octicon(it.icon) }),
       h("span", {}, it.label),
       it.badge ? h("span", { class: "ab-new" }, it.badge) : null,
@@ -156,8 +159,7 @@ function setVersion(el: Element, prefix: string, version: string) {
   (el as HTMLElement).dataset.v = version;
   const nums = version.slice(1).split(".");
   const old = before?.slice(1).split(".");
-  el.textContent = prefix;
-  el.append("v");
+  el.replaceChildren(h("span", { class: "ab-gn" }, prefix), "v");
   nums.forEach((d, i) => {
     if (i) el.append(".");
     const up = old && old[i] !== d && !reducedMotion();
@@ -245,6 +247,12 @@ export function promoBubble(gradeName: string, gradeTag: string, color: string):
 /** #300 Entrée git help du menu : ouvre la fenêtre git help (avec git init --replay), point doré si nouveau. */
 export const helpItem = (): MenuItem => ({ icon: "question", label: "git help", dot: hasNew(), run: () => openHelp(document.querySelector<HTMLElement>(".ab-av, .ab-me") ?? undefined) });
 
+/** #405 Première ligne du menu : proposer la sauvegarde, dire qu'elle est faite, ou ce qui attend. */
+function saveItem(): MenuItem {
+  const st = saveStatus();
+  return { icon: "cloud", label: st.label, right: st.right, tone: st.tone, run: () => (st.tone === "todo" ? openSaveSheet() : requestSync()) };
+}
+
 /** #370 Ouvre le classement face-à-face (un seul écran, sans onglets). */
 function openRanking() {
   void import("./leaderboard").then((m) => m.openLeaderboard());
@@ -256,6 +264,7 @@ export function homeMenu(): MenuItem[] {
   const s = playerStats();
   const v = latestVersion();
   return [
+    saveItem(),
     { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
     { icon: "tag", label: "Stickers", badge: st ? `+${st}` : undefined, run: () => (location.hash = "#/stickers") },
     { icon: "graph", label: "Stats", right: `${s.grids}/${s.gridsTotal}`, run: () => (location.hash = "#/stats") },
@@ -277,6 +286,7 @@ export function homeBar(mute: HTMLElement, pill?: HTMLElement): HTMLElement {
     { class: "appnav" },
     h("span", { class: "sp" }),
     pill ?? null,
+    saveSlot(),
     capsule(mute, profileButton(homeMenu)),
   );
 }
@@ -293,6 +303,7 @@ export function screenBar(title: string, mute: HTMLElement | null = null): HTMLE
     { class: "appnav" },
     h("a", { class: "back nav-b", href: "#/", "aria-label": "Retour à l'accueil" }, "‹"),
     h("div", { class: "nav-ttl" }, h("span", { class: "nav-t" }, title)),
+    saveSlot(),
     capsule(mute, avatarButton(homeMenu)),
   );
 }

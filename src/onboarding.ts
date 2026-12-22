@@ -1,6 +1,7 @@
 // #174 Prise en main : tutoriel git init, bulles « hint: » et git help. Ici : l'état gardé sur l'appareil et les textes.
 import { IS_DEVELOP } from "./env";
 import { loadProgress } from "./storage";
+import { stamp } from "./syncstate";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:onboarding:v1" : "merge-conflict:onboarding:v1";
 
@@ -29,6 +30,7 @@ export function loadOnboarding(): OnboardingState {
 export const HELP_CHANGE = "mc-help-change";
 
 export function saveOnboarding(patch: Partial<OnboardingState>) {
+  if (patch.hintsOff !== undefined) stamp("hintsOff");
   try {
     localStorage.setItem(KEY, JSON.stringify({ ...loadOnboarding(), ...patch }));
   } catch {
