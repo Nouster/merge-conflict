@@ -3,7 +3,7 @@
 import { h } from "./dom";
 import { Game } from "./game";
 import { closeBubble, showBubble } from "./tips";
-import { INIT_TIPS, MENU_TIP, loadOnboarding, markMet, markRead, markTip, saveOnboarding } from "./onboarding";
+import { INIT_TIPS, MENU_TIP, loadOnboarding, markMet, markRead, markTip, saveOnboarding, type Tip } from "./onboarding";
 import { reducedMotion } from "./fx";
 import { sound } from "./audio";
 import { checkIcon } from "./checks";
@@ -38,6 +38,25 @@ export const INIT_GRID: Grid = {
     { number: 3, dir: "down", row: 2, col: 2, answer: "MERGE", clue: "Réunir deux branches en une seule.", fact: "Quand deux branches modifient la même ligne, Git ne choisit pas : c'est un conflit, à résoudre à la main." },
   ],
 };
+
+/**
+ * Bulle « croisement » : la case que le mot trouvé partage avec un autre. L'autre mot n'est désigné que par son numéro,
+ * jamais par sa réponse : le joueur peut commencer par n'importe lequel.
+ */
+function crossing(index: number): { row: number; col: number; text: Tip["text"] } {
+  const cells = (w: Grid["words"][number]) =>
+    [...w.answer].map((letter, i) => ({ letter, row: w.row + (w.dir === "down" ? i : 0), col: w.col + (w.dir === "across" ? i : 0) }));
+  const found = INIT_GRID.words[index];
+  for (const other of INIT_GRID.words) {
+    if (other === found) continue;
+    const x = cells(found).find((a) => cells(other).some((b) => a.row === b.row && a.col === b.col));
+    if (x) {
+      const label = `${other.number}${other.dir === "across" ? "→" : "↓"}`;
+      return { row: x.row, col: x.col, text: ["Les mots se croisent : le ", [x.letter, "k"], ` de ${found.answer} est déjà en place dans ${label}.`] };
+    }
+  }
+  throw new Error(`git init : ${found.answer} ne croise aucun mot`);
+}
 
 const N = INIT_TIPS.length;
 /** La bulle « main » attend l'accueil, juste après le tutoriel. */
@@ -78,7 +97,7 @@ export function playInit(app: HTMLElement): Game {
     "Passer",
   );
   const avoid = () => [game.anchor("word"), game.anchor("keyboard")];
-  type Extra = { ok?: string; onOk?: () => void; avoid?: () => (HTMLElement | HTMLElement[] | null)[] };
+  type Extra = { tip?: Tip; ok?: string; onOk?: () => void; avoid?: () => (HTMLElement | HTMLElement[] | null)[] };
   const show = (i: number, target: () => HTMLElement | HTMLElement[] | null, extra: Extra = {}) => {
     if (i <= step) return;
     step = i;
@@ -94,7 +113,10 @@ export function playInit(app: HTMLElement): Game {
       if (e.type === "start") show(0, () => game.anchor("commit"));
       if (e.type === "solved") {
         solved++;
-        if (solved === 1) show(1, () => game.cellEl(2, 5));
+        if (solved === 1) {
+          const x = crossing(e.index);
+          show(1, () => game.cellEl(x.row, x.col), { tip: { ...INIT_TIPS[1], text: x.text } });
+        }
         if (solved === 2) show(2, () => game.anchor("gauge"), { onOk: () => show(3, () => game.anchor("cluebar")) });
         if (solved === 3)
           show(4, () => game.anchor("tool"), {
