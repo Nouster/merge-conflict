@@ -78,21 +78,33 @@ interface AuthReply {
 }
 const toSession = (r: AuthReply): Session => ({ access: r.access_token, refresh: r.refresh_token, exp: Date.now() + r.expires_in * 1000 });
 
+/** Session vraiment perdue (compte effacé côté serveur, jeton révoqué) : le serveur refuse le rafraîchissement. */
+const sessionLost = (e: unknown) => e instanceof HttpError && (e.status === 400 || e.status === 401);
+
+let renewing: Promise<string> | null = null;
+
 /** Jeton d'accès valide : celui gardé, rafraîchi s'il expire, sinon un nouveau compte anonyme. */
 async function token(): Promise<string> {
   const s = loadOnline();
   if (s.session && s.session.exp - Date.now() > 60_000) return s.session.access;
+  return (renewing ??= renew(s).finally(() => (renewing = null)));
+}
+
+async function renew(s: OnlineState): Promise<string> {
+  const signUp = async () => toSession(await call<AuthReply>("/auth/v1/signup", { data: {} }));
   let session: Session;
+  let lost = false;
   if (s.session) {
     try {
       session = toSession(await call<AuthReply>("/auth/v1/token?grant_type=refresh_token", { refresh_token: s.session.refresh }));
-    } catch {
-      // Session perdue (compte effacé côté serveur…) : nouveau compte anonyme, nouveau tag
-      session = toSession(await call<AuthReply>("/auth/v1/signup", { data: {} }));
-      s.pseudo = s.tag = undefined;
+    } catch (e) {
+      // #403 Panne, limite de débit ou réseau coupé : la session est gardée, l'appel sera refait plus tard
+      if (!sessionLost(e)) throw e;
+      session = await signUp(); // nouveau compte anonyme, nouveau tag
+      lost = true;
     }
-  } else session = toSession(await call<AuthReply>("/auth/v1/signup", { data: {} }));
-  saveOnline({ ...s, session, deleted: false });
+  } else session = await signUp();
+  saveOnline({ ...loadOnline(), session, deleted: false, ...(lost ? { pseudo: undefined, tag: undefined } : {}) });
   return session.access;
 }
 
