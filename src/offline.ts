@@ -19,7 +19,9 @@ function paint() {
     pulling = true;
     btn.disabled = true;
     msg.replaceChildren("Updating… Fast-forward");
-    waiting.postMessage("skip-waiting");
+    // #427 Déjà activée depuis un autre onglet : plus rien à attendre, aucun « controllerchange » ne viendra
+    if (waiting.state !== "installed") location.reload();
+    else waiting.postMessage("skip-waiting");
   });
   bar = h("div", { class: "update-bar", role: "status" }, msg, btn);
   document.body.append(bar);

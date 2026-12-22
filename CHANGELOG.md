@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: With the game open in two tabs, `git pull` no longer stays stuck on « Updating » in the second one
+
 ## v2.1.0 · Cloud Save
 
 - feat: Save your progress with Google or GitHub: grids, notions, grade and settings are kept online and follow you. It is optional, and the game still plays offline
