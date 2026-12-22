@@ -57,12 +57,14 @@ test("nouvelle version : bandeau hors partie, git pull recharge sur la nouvelle 
   const bar = page.locator(".update-bar");
   await expect(bar).toContainText("Your branch is behind 'origin/main' by 1 commit.");
 
-  // Jamais pendant une partie
-  await page.goto(base + "#/poo/1");
-  await expect(page.locator(".grid")).toBeVisible();
-  await expect(bar).toHaveCount(0);
-  await page.goto(base + "#/");
-  await expect(bar).toBeVisible();
+  // #414 Jamais pendant une partie, quelle que soit la grille : le bandeau couvrirait le clavier
+  for (const game of ["#/poo/1", "#/poo/1/2", "#/init"]) {
+    await page.goto(base + game);
+    await expect(page.locator("#app .game")).toBeVisible();
+    await expect(bar).toBeHidden();
+    await page.goto(base + "#/");
+    await expect(bar).toBeVisible();
+  }
 
   await bar.getByRole("button", { name: "git pull" }).click();
   await page.waitForEvent("load");
