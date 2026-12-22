@@ -1,19 +1,16 @@
-// #406 Rejoindre un compte depuis cet appareil : « Fusionner avec ton compte ? », compte tout neuf, puis `$ git pull`.
+// #406 Rejoindre un compte depuis cet appareil : « Fusionner avec ton compte ? », compte tout neuf.
 // Chargé au retour de Google ou GitHub quand le compte n'est pas celui de l'appareil. Tant que le joueur n'a pas choisi,
 // rien ne change : ni la progression, ni le compte anonyme, ni la sauvegarde.
-import { ALL_GRIDS, THEMES } from "./config";
 import { h } from "./dom";
 import { acceptJoin, beginSignIn, dropJoin, getJoinSave, loadJoin, type Join } from "./online";
-import { gridsText, pullRows } from "./savecardcore";
 import { NAMES, PROVIDERS, saveDialog, saveToast } from "./saveui";
 import { collect, joining, replaceBy } from "./savedoc";
-import { getHead, loadProgress } from "./storage";
 import { SAVE_SCHEMA, mergeSaves, parseSaveDoc, sameSave, type SaveDoc } from "./synccore";
 
 const count = (s: SaveDoc) => Object.keys(s.grids).length;
 
-/** `pulled` : des grilles du compte sont là ; `saved` : le compte était vide, l'appareil l'alimente ; null : rien n'a changé. */
-export async function join(): Promise<"pulled" | "saved" | null> {
+/** `pulled` : des grilles du compte sont là ; `uptodate` : l'appareil avait déjà tout ; `saved` : le compte était vide, l'appareil l'alimente ; null : rien n'a changé. */
+export async function join(): Promise<"pulled" | "uptodate" | "saved" | null> {
   const j = loadJoin();
   if (!j) return null;
   const stop = (text: string) => {
@@ -22,6 +19,7 @@ export async function join(): Promise<"pulled" | "saved" | null> {
     return null;
   };
   let account: SaveDoc | null = null;
+  let fresh = true;
   try {
     const got = await getJoinSave(j);
     if (got.status === "ok") {
@@ -37,13 +35,20 @@ export async function join(): Promise<"pulled" | "saved" | null> {
     }
     const local = collect();
     const merged = mergeSaves(joining(local, account), account);
+    // « Du neuf » pour le joueur : des grilles ou des déblocages que l'appareil n'avait pas
+    fresh = !sameSave({ ...local, grids: merged.grids, unlocked: merged.unlocked }, local);
     // Rien d'autre sur l'appareil que ce que le compte a déjà : pas de question
     if (!count(local) || sameSave(merged, account)) await acceptJoin(j, true);
-    else if (!(await askMerge(j, account, count(local), count(merged)))) return null;
+    else {
+      const how = await askMerge(j, account, count(local), count(merged));
+      if (!how) return null;
+      // Ne garder que le compte change l'appareil, même si la fusion n'aurait rien apporté
+      if (how === "account") fresh = true;
+    }
   } catch {
     return stop(`Connexion à ${NAMES[j.provider]} impossible pour le moment. Rien n'a changé.`);
   }
-  return count(account) ? "pulled" : "saved";
+  return count(account) ? (fresh ? "pulled" : "uptodate") : "saved";
 }
 
 /** Une question dont chaque réponse passe par le serveur : elle reste ouverte, avec la raison, si le réseau manque. */
@@ -93,7 +98,8 @@ function ask(title: string, body: HTMLElement, answers: { label: string; cls?: s
   });
 }
 
-function askMerge(j: Join, account: SaveDoc, mine: number, after: number): Promise<boolean> {
+function askMerge(j: Join, account: SaveDoc, mine: number, after: number): Promise<"merge" | "account" | null> {
+  let how: "merge" | "account" = "merge";
   const cell = (n: number, a: string, b: string, cls = "") => h("div", { class: cls }, h("b", {}, String(n)), `grille${n > 1 ? "s" : ""} ${a}`, h("br"), b);
   return ask(
     "Fusionner avec ton compte ?",
@@ -105,10 +111,11 @@ function askMerge(j: Join, account: SaveDoc, mine: number, after: number): Promi
         run: async () => {
           await acceptJoin(j, false);
           replaceBy(account);
+          how = "account";
         },
       },
     ],
-  );
+  ).then((ok) => (ok ? how : null));
 }
 
 /** « Nouveau compte » : deux e-mails différents chez Google et GitHub font deux comptes. */
@@ -130,27 +137,4 @@ function askNew(j: Join): Promise<boolean> {
     },
     keep,
   ]);
-}
-
-/** `$ git pull` : un point par grille, branche par branche, puis de quoi reprendre là où le joueur en était. */
-export function showPull() {
-  const ids = Object.keys(loadProgress());
-  if (!ids.length) return;
-  const themeOf = new Map(ALL_GRIDS.map((g) => [g.id, g.theme]));
-  const rows = pullRows(THEMES.map((t) => t.id), ids, (id) => themeOf.get(id)).map(({ branch, delays }) => {
-    const t = THEMES.find((x) => x.id === branch)!;
-    return h("div", { class: "sv-pull", style: `--c: ${t.color}` }, h("span", { class: "sv-br" }, `feature/${t.id}`), h("span", { class: "sv-pops" }, ...delays.map((d) => h("i", { style: `--d: ${d}s` }))));
-  });
-  const head = ALL_GRIDS.find((g) => g.id === getHead());
-  const t = head && THEMES.find((x) => x.id === head.theme);
-  const k = head?.grid ?? 1;
-  const dialog = saveDialog(
-    "Progression récupérée",
-    () => {},
-    h("p", { class: "sv-cmd" }, h("span", {}, "$"), " git pull"),
-    h("div", { class: "sv-pulls", "aria-hidden": "true" }, ...rows),
-    h("p", { id: "sv-d", class: "sv-got", role: "status" }, h("b", {}, `${gridsText(ids.length)} récupérée${ids.length > 1 ? "s" : ""}.`), " Pour une fois, aucun conflit."),
-    head && t ? h("a", { class: "btn primary", href: `#/${head.theme}/${head.level}${k > 1 ? `/${k}` : ""}`, onclick: () => dialog.close() }, `Reprendre · ${t.short ?? t.id}, grille ${k} →`) : null,
-    h("button", { class: "sv-later", type: "button", onclick: () => dialog.close() }, "Voir mes branches"),
-  );
 }

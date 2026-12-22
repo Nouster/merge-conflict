@@ -44,7 +44,7 @@ import { migrateWordHistory } from "./wordhistory";
 import { initSound } from "./mute";
 import { loadRunQueue, queueResult } from "./runqueue";
 import { rebaseMessage } from "./runcore";
-import { placeOrigin, requestSync, restoreButton, saveCard, startSave } from "./saveui";
+import { placeOrigin, requestSync, saveCard, startSave } from "./saveui";
 
 const app = document.getElementById("app")!;
 applyPrefs();
@@ -185,7 +185,7 @@ function home() {
     ),
     h("div", { class: "hero-title" }, h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict"))),
     tagline(),
-    h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount())), restoreButton(), installButton()),
+    h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount())), installButton()),
     patchNotesBanner(),
     identityNotice(),
     hf.top,

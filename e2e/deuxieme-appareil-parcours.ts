@@ -13,12 +13,19 @@ const account = () => ({
 });
 const paths = (s: FakeServer) => s.calls.map((c) => c.path.split("/").pop());
 const restore = (page: Page) => page.getByRole("button", { name: "J'ai déjà une sauvegarde" });
-const signIn = async (page: Page, provider = "Google") => {
+/** Le nuage de la barre ouvre la feuille, qui propose de retrouver une sauvegarde. */
+const openRestore = async (page: Page) => {
+  await barButton(page).click();
   await restore(page).click();
+};
+const signIn = async (page: Page, provider = "Google") => {
+  await openRestore(page);
   const sheet = page.getByRole("dialog", { name: "Retrouver ta progression" });
   await expect(sheet).toContainText("Choisis le compte que tu as utilisé sur ton autre appareil.");
   await sheet.getByRole("button", { name: `Continuer avec ${provider}` }).click();
 };
+const PULLED = "$ git pull ✓ Progression récupérée";
+const pulled = (page: Page) => page.locator(".sv-toast.git");
 const fits = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 
 /** #406 Les mêmes parcours sur ordinateur et sur téléphone (faux serveur Supabase). */
@@ -28,15 +35,13 @@ export function secondDevice(phone: boolean) {
     const server = await fakeSupabase(page, { save, runs: {} });
     await seed(page, 0, { extra: { "onboarding:v1": { init: "skipped" }, "profile:v1": {} } });
     await page.goto("./");
-    expect((await restore(page).boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    // Plus de bouton sur l'accueil : le nuage, avec son point, est le seul accès
+    await expect(restore(page)).toHaveCount(0);
+    expect(await barButton(page).evaluate((b) => getComputedStyle(b, "::after").width)).toBe("10px");
     await signIn(page);
-    const pull = page.getByRole("dialog", { name: "Progression récupérée" });
-    await expect(pull).toContainText("$ git pull");
-    await expect(pull).toContainText("4 grilles récupérées. Pour une fois, aucun conflit.");
-    await expect(pull.locator(".sv-pull")).toHaveCount(3);
-    await expect(pull.locator(".sv-pops i")).toHaveCount(4);
+    await expect(pulled(page)).toHaveText(PULLED);
     await fits(page);
-    if (phone) await expect.poll(async () => { const b = (await pull.boundingBox())!; return Math.round(b.y + b.height); }).toBe(page.viewportSize()!.height);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
     expect(Object.keys(await stored(page, "progress:v1")).sort()).toEqual(["git-1", "git-1-2", "poo-1", "sql-1"]);
     expect(await stored(page, "profile:v1")).toMatchObject({ name: "Kira" });
     // Connexion simple : ni compte anonyme créé, ni identité liée, ni question
@@ -44,9 +49,9 @@ export function secondDevice(phone: boolean) {
     expect(server.calls.some((c) => c.path.includes("identities"))).toBe(false);
     await expect(page.getByText("Fusionner avec ton compte ?")).toHaveCount(0);
     await expect(restore(page)).toHaveCount(0);
-    await pull.getByRole("link", { name: "Reprendre · Git, grille 2 →" }).click();
-    await expect(page.locator(".game")).toBeVisible();
-    await expect(page).toHaveURL(/#\/git\/1\/2$/);
+    // Le message s'efface seul et le joueur reste sur l'accueil
+    await expect(pulled(page)).toHaveCount(0);
+    await expect(page.locator(".gitgraph")).toBeVisible();
   });
 
   test("appareil déjà joué : « Fusionner » garde le meilleur des deux et emporte runs et duels", async ({ page }) => {
@@ -64,7 +69,7 @@ export function secondDevice(phone: boolean) {
     expect(await stored(page, "progress:v1")).toEqual(played(2));
     await page.reload();
     await ask.getByRole("button", { name: "Fusionner" }).click();
-    await expect(page.getByRole("dialog", { name: "Progression récupérée" })).toContainText("5 grilles récupérées.");
+    await expect(pulled(page)).toHaveText(PULLED);
     const local = await stored(page, "progress:v1");
     expect(local["poo-1"]).toEqual({ best: 900, stars: 3, plays: 9 });
     expect(save.rev).toBe(8);
@@ -73,7 +78,6 @@ export function secondDevice(phone: boolean) {
     expect(server.calls.find((c) => c.path.endsWith("create_ticket"))?.auth).toBe("Bearer a");
     expect(server.calls.find((c) => c.path.endsWith("claim_ticket"))).toMatchObject({ body: { p_token: "ticket-1" }, auth: "Bearer jwt-linked" });
     expect(await stored(page, "online:v1")).toMatchObject({ session: { access: "jwt-linked" }, linked: "google", uid: "u-1", pseudo: "Kira" });
-    await page.keyboard.press("Escape");
     await expect(originRow(page)).toHaveAttribute("data-grid", /\d/);
     await expect(barButton(page)).toHaveCount(0);
   });
@@ -85,7 +89,7 @@ export function secondDevice(phone: boolean) {
     await page.goto("./");
     await signIn(page, "GitHub");
     await page.getByRole("button", { name: "Garder seulement mon compte" }).click();
-    await expect(page.getByRole("dialog", { name: "Progression récupérée" })).toContainText("4 grilles récupérées.");
+    await expect(pulled(page)).toHaveText(PULLED);
     expect(await stored(page, "progress:v1")).toEqual(account().grids);
     expect(Object.keys((save.data as { grids: object }).grids)).toHaveLength(4);
     expect(paths(server)).not.toContain("create_ticket");
@@ -155,7 +159,7 @@ export function secondDevice(phone: boolean) {
     await barButton(page).click();
     await page.getByRole("button", { name: "Continuer avec Google" }).click();
     await page.getByRole("dialog", { name: "Fusionner avec ton compte ?" }).getByRole("button", { name: "Fusionner" }).click();
-    await expect(page.getByRole("dialog", { name: "Progression récupérée" })).toBeVisible();
+    await expect(pulled(page)).toHaveText(PULLED);
     expect(paths(server)).not.toContain("create_ticket"); // un compte connecté ne se transfère pas
     expect(await stored(page, "online:v1")).toMatchObject({ uid: "u-2" });
   });
@@ -215,13 +219,13 @@ export function secondDevice(phone: boolean) {
     await expect(page.getByRole("group", { name: "Toi, compte vérifié 3, kira#4242, compte vérifié 2" }).locator(".lb-ok")).toHaveCount(2);
   });
 
-  test("animations réduites : les grilles récupérées sont là tout de suite", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
+  test("rien de neuf sur le compte : « Already up to date. »", async ({ page }) => {
     await fakeSupabase(page, { save: { rev: 7, data: account() }, runs: {} });
-    await seed(page, 0, { extra: { "onboarding:v1": { init: "skipped" } } });
+    await seed(page, 0, { extra: { "onboarding:v1": { init: "skipped" }, "progress:v1": account().grids, "notions:v1": account().unlocked } });
     await page.goto("./");
     await signIn(page);
-    await expect(page.locator(".sv-got")).toBeVisible();
-    expect(await page.locator(".sv-pulls, .sv-got").evaluateAll((els) => els.flatMap((e) => e.getAnimations({ subtree: true })).length)).toBe(0);
+    await page.getByRole("button", { name: "Fusionner" }).click();
+    await expect(pulled(page)).toHaveText("Already up to date.");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 }

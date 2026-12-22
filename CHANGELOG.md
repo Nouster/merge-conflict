@@ -8,7 +8,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 - feat: Save your progress with Google or GitHub: grids, notions, grade and settings are kept online and follow you. It is optional, and the game still plays offline
 - feat: Your unsaved grids show up on the home screen as commits ahead of `origin`; the `origin` tag of the git graph shows how far your save has got
-- feat: « J'ai déjà une sauvegarde » brings your progress back on a new device with a `git pull`. If you already played there, you choose: merge both, or keep only your account
+- feat: « J'ai déjà une sauvegarde » brings your progress back on a new device. If you already played there, you choose: merge both, or keep only your account
 - feat: Your runs and duels follow you when you join your account from another device
 - feat: Sign out from Settings: what is left is sent first, then the device starts from zero
 - feat: A « ✓ Verified » badge marks signed-in players in the head-to-head ranking
@@ -16,6 +16,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - fix: A server hiccup no longer swaps your online account for a brand-new anonymous one: your name, runs and duels stay yours
 - fix: Updating while a new version is still being published no longer leaves the game on a black screen; a game already stuck repairs itself at the next update
 - fix: The « git pull » update banner no longer covers the keyboard during a game; it waits for you on the home screen
+- fix: « J'ai déjà une sauvegarde » moved from the home screen into the cloud button, which now carries a small dot while your progress is not saved
+- fix: The cloud button stands apart from the sound and profile buttons, and getting your progress back shows a short message instead of a window
 
 ## v2.0.0 · Multiplayer
 
