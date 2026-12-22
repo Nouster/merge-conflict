@@ -1881,7 +1881,7 @@ html.reduce-motion .ghost-band { transition: none !important; }
 .duel-msg .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .duel-msg .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 
-/* #350 Fin de duel : diff, verdict, bilans ; onglet Duels du classement */
+/* #350 Fin de duel : diff, verdict ; onglet Duels du classement */
 .duel-out { font: inherit; color: var(--text); }
 .duel-end { display: flex; flex-direction: column; gap: .6rem; text-align: left; }
 .diff { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font: .8rem/1 var(--mono); }
@@ -1897,8 +1897,6 @@ html.reduce-motion .ghost-band { transition: none !important; }
 .verdict.sh { opacity: 1; transform: none; transition: opacity .3s, transform .4s cubic-bezier(.3, 1.6, .5, 1); }
 .verdict.win { background: #3fb9501f; border-color: var(--ours); color: var(--ours); }
 .verdict.lose { background: #f851491a; border-color: var(--theirs); color: var(--theirs); }
-.duel-rec { margin: 0; font-size: .8rem; color: var(--muted); }
-.duel-rec b { color: var(--text); }
 .duel-btns { display: flex; gap: .5rem; flex-wrap: wrap; }
 .duel-btns .btn { flex: 1; min-height: 44px; }
 .duel-rematch { margin: .4rem 0 0; font: .8rem var(--mono); overflow-wrap: anywhere; }

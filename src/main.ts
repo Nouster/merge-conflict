@@ -490,7 +490,7 @@ function announceRun(dialog: HTMLDialogElement, clientId: string, duelOut: HTMLE
     .then((m) => m.flushRuns())
     .then((sent) => {
       const mine = sent.find((s) => s.run.clientId === clientId);
-      if (duelCode) void showDuelEnd(duelOut, clientId, duelCode, mine?.duel, Boolean(mine));
+      if (duelCode) void showDuelEnd(duelOut, clientId, mine?.duel, Boolean(mine));
       const text = mine && rebaseMessage(mine.reply);
       if (!mine || !text || !dialog.isConnected) return;
       const toast = h("p", { class: "rebase-toast", role: "status", "aria-live": "polite" }, text);
@@ -501,15 +501,13 @@ function announceRun(dialog: HTMLDialogElement, clientId: string, duelOut: HTMLE
 }
 
 /** #350 Le diff de fin de duel (ou pourquoi il n'est pas là : refusé par le serveur, ou en attente de réseau). */
-async function showDuelEnd(out: HTMLElement, clientId: string, code: string, result: DuelResult | null | undefined, reached: boolean) {
+async function showDuelEnd(out: HTMLElement, clientId: string, result: DuelResult | null | undefined, reached: boolean) {
   if (!result) {
     out.textContent = reached ? "Ce duel n'a pas pu être enregistré : le lien a expiré ou a déjà été joué." : "Duel gardé : le résultat s'affichera dès que le réseau revient.";
     return;
   }
-  const online = await import("./online");
-  const summary = await online.fetchDuelSummary(code);
   const note = h("p", { class: "duel-rematch", role: "status", "aria-live": "polite" });
-  out.replaceChildren(duelEnd(result, summary, { rematch: () => void shareDuel(clientId, note), share: () => void shareResult(result, note) }), note);
+  out.replaceChildren(duelEnd(result, { rematch: () => void shareDuel(clientId, note), share: () => void shareResult(result, note) }), note);
 }
 
 /** #347 Runs restés en file (hors ligne) : envoyés au retour du réseau et à l'ouverture du jeu. */
