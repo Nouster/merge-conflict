@@ -11,6 +11,7 @@ import { duelLink, parseDuel, parseDuelResult, type DuelLookup, type DuelResult 
 import { dequeue, type Run, type SubmitReply } from "./runcore";
 import { PROJECTS } from "./onlineprojects";
 import { loadRunQueue, saveDuelNews, saveRunQueue } from "./storage";
+import { SYNC_CHANGE, forgetSync, lsKey, readJson, writeJson } from "./syncstate";
 
 const { url: URL_, key: KEY } = IS_DEVELOP ? PROJECTS.develop : PROJECTS.prod;
 
@@ -20,10 +21,15 @@ interface Session {
   /** Expiration du jeton d'accès (ms epoch). */
   exp: number;
 }
+export type Provider = "google" | "github";
 export interface OnlineState {
   session?: Session;
   pseudo?: string;
   tag?: string;
+  /** #405 Compte connecté avec Google ou GitHub, son identifiant, et si sa session a expiré (à reconnecter). */
+  linked?: Provider;
+  uid?: string;
+  expired?: boolean;
   /** Données supprimées par le joueur : pas de nouveau compte automatique depuis les Réglages. */
   deleted?: boolean;
 }
@@ -59,12 +65,16 @@ export class HttpError extends Error {
   }
 }
 
+/** `body` null : une lecture (GET). */
 async function call<T>(path: string, body: unknown, token?: string): Promise<T> {
   if (blockedInTests()) throw new Error("online disabled in automated tests");
+  const payload = body === null ? undefined : JSON.stringify(body);
   const res = await fetch(`${URL_}${path}`, {
-    method: "POST",
+    method: body === null ? "GET" : "POST",
     headers: { apikey: KEY, "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-    body: JSON.stringify(body),
+    ...(body === null ? {} : { body: payload }),
+    // #405 Page quittée : la requête finit sans elle (le navigateur refuse keepalive au-delà de 64 Ko)
+    keepalive: document.visibilityState === "hidden" && (payload?.length ?? 0) < 30_000,
   });
   const text = await res.text();
   if (!res.ok) throw new HttpError(path, res.status, text);
@@ -75,8 +85,12 @@ interface AuthReply {
   access_token: string;
   refresh_token: string;
   expires_in: number;
+  user?: { id?: string; is_anonymous?: boolean };
 }
 const toSession = (r: AuthReply): Session => ({ access: r.access_token, refresh: r.refresh_token, exp: Date.now() + r.expires_in * 1000 });
+
+/** #405 Compte connecté dont la session a expiré : le jeu demande de se reconnecter, jamais de compte anonyme à la place. */
+export class SessionExpired extends Error {}
 
 /** Session vraiment perdue (compte effacé côté serveur, jeton révoqué) : le serveur refuse le rafraîchissement. */
 const sessionLost = (e: unknown) => e instanceof HttpError && (e.status === 400 || e.status === 401);
@@ -87,6 +101,7 @@ let renewing: Promise<string> | null = null;
 async function token(): Promise<string> {
   const s = loadOnline();
   if (s.session && s.session.exp - Date.now() > 60_000) return s.session.access;
+  if (s.linked && !s.session) throw new SessionExpired();
   return (renewing ??= renew(s).finally(() => (renewing = null)));
 }
 
@@ -100,11 +115,19 @@ async function renew(s: OnlineState): Promise<string> {
     } catch (e) {
       // #403 Panne, limite de débit ou réseau coupé : la session est gardée, l'appel sera refait plus tard
       if (!sessionLost(e)) throw e;
+      if (s.linked) {
+        saveOnline({ ...loadOnline(), session: undefined, expired: true });
+        document.dispatchEvent(new Event(SYNC_CHANGE));
+        throw new SessionExpired();
+      }
       session = await signUp(); // nouveau compte anonyme, nouveau tag
       lost = true;
     }
   } else session = await signUp();
-  saveOnline({ ...loadOnline(), session, deleted: false, ...(lost ? { pseudo: undefined, tag: undefined } : {}) });
+  // Connexion faite pendant ce temps : sa session gagne
+  const now = loadOnline();
+  if (now.session && now.session.refresh !== s.session?.refresh) return now.session.access;
+  saveOnline({ ...now, session, deleted: false, ...(lost ? { pseudo: undefined, tag: undefined } : {}) });
   return session.access;
 }
 
@@ -123,7 +146,7 @@ export async function syncPseudo(): Promise<string> {
 export async function ensureAccount(force = false): Promise<string | null> {
   const s = loadOnline();
   if (s.deleted && !force) return null;
-  if (s.session && s.pseudo && s.tag) return handle(s.pseudo, s.tag);
+  if ((s.session || s.linked) && s.pseudo && s.tag) return handle(s.pseudo, s.tag);
   return syncPseudo();
 }
 
@@ -134,7 +157,78 @@ export async function deleteOnlineData(): Promise<void> {
   saveRunQueue([]); // rien ne doit repartir au serveur après l'effacement
   saveDuelNews(null);
   saveOnline({ deleted: true });
+  forgetSync(); // #405 la sauvegarde est partie avec le compte
 }
+
+// ── #405 Connexion Google / GitHub (OAuth, flux PKCE : le retour arrive dans ?code=, le hash reste au routeur) ─────
+
+/** Connexion en cours : gardée pendant l'aller-retour chez Google ou GitHub. */
+interface Pending {
+  verifier: string;
+  provider: Provider;
+  /** L'écran d'où le joueur est parti. */
+  hash: string;
+}
+const PENDING = "auth-pending:v1";
+
+const base64url = (b: Uint8Array) => btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+/**
+ * Part chez Google ou GitHub. Un joueur anonyme garde son compte (l'identité y est liée : même id, pseudo, tag,
+ * runs et duels) ; sans compte en ligne ou après une session expirée, c'est une connexion simple.
+ */
+export async function beginSignIn(provider: Provider): Promise<void> {
+  if (blockedInTests()) throw new Error("online disabled in automated tests");
+  const verifier = base64url(crypto.getRandomValues(new Uint8Array(48)));
+  const challenge = base64url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))));
+  const q = new URLSearchParams({ provider, redirect_to: location.origin + location.pathname, code_challenge: challenge, code_challenge_method: "s256" });
+  const s = loadOnline();
+  let url = `${URL_}/auth/v1/authorize?${q}`;
+  if (s.session && !s.linked) {
+    q.set("skip_http_redirect", "true");
+    url = (await call<{ url: string }>(`/auth/v1/user/identities/authorize?${q}`, null, await token())).url;
+  }
+  writeJson(PENDING, { verifier, provider, hash: location.hash } satisfies Pending);
+  location.assign(url);
+}
+
+export type SignInResult =
+  | { ok: true; provider: Provider }
+  /** `taken` : ce compte Google ou GitHub appartient déjà à un autre joueur ; `cancelled` : le joueur a refusé. */
+  | { ok: false; provider: Provider; why: "taken" | "cancelled" | "failed" };
+
+/** Retour de Google ou GitHub : échange le code contre une session. `params` : ce que le retour a mis dans l'adresse. */
+export async function finishSignIn(params: URLSearchParams): Promise<SignInResult | null> {
+  const p = readJson<Pending | null>(PENDING, null);
+  try {
+    localStorage.removeItem(lsKey(PENDING));
+  } catch {
+    /* navigation privée */
+  }
+  if (!p) return null;
+  const { provider } = p;
+  const error = params.get("error_code") ?? params.get("error");
+  if (error) return { ok: false, provider, why: error === "identity_already_exists" ? "taken" : error === "access_denied" ? "cancelled" : "failed" };
+  const code = params.get("code");
+  if (!code) return { ok: false, provider, why: "failed" };
+  try {
+    const r = await call<AuthReply>("/auth/v1/token?grant_type=pkce", { auth_code: code, code_verifier: p.verifier });
+    const before = loadOnline();
+    const same = !before.uid || before.uid === r.user?.id;
+    saveOnline({ ...(same ? before : {}), session: toSession(r), linked: provider, uid: r.user?.id, expired: undefined, deleted: false });
+    return { ok: true, provider };
+  } catch {
+    return { ok: false, provider, why: "failed" };
+  }
+}
+
+/** Réponses de get_save et push_save (supabase/migrations). */
+export type SaveReply =
+  | { status: "empty" | "same" | "outdated"; rev: number }
+  | { status: "ok" | "behind"; rev: number; schema?: number; data?: unknown };
+export const getSave = (rev: number | null) => rpc<SaveReply>("get_save", { p_known_rev: rev });
+export const pushSave = (rev: number, schema: number, data: unknown, checkpoint: boolean) =>
+  rpc<SaveReply>("push_save", { p_base_rev: rev, p_schema: schema, p_data: data, p_checkpoint: checkpoint });
 
 // ── #347 Envoi des runs, classement, historique ────────────────────────────────────────
 
