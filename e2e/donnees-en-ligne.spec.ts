@@ -103,3 +103,18 @@ test("les réglages mènent à la politique de confidentialité", async ({ page 
   await page.getByRole("link", { name: "← Retour au jeu" }).click();
   await expect(page.locator(".homenav")).toBeVisible();
 });
+
+test("session expirée : la suppression n'annonce pas de succès et demande de se reconnecter", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("merge-conflict:online:v1", JSON.stringify({ linked: "github", uid: "u1", expired: true, pseudo: "ghost", tag: "1234" })));
+  const server = await fakeSupabase(page);
+  await page.goto("./#/reglages");
+  await page.getByRole("button", { name: "Supprimer mes données en ligne" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Supprimer" }).click();
+  await expect(page.locator(".pf-online-out")).toHaveText(/Session expirée : rien n'a été supprimé/);
+  expect(server.calls.map((c) => c.path)).not.toContain("/rest/v1/rpc/delete_me");
+});
+
+test("l'accueil a aussi un lien vers la politique de confidentialité", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.getByRole("link", { name: "Confidentialité" })).toHaveAttribute("href", "./confidentialite.html");
+});

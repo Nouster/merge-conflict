@@ -7,6 +7,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Next release
 
 - fix: Settings are shorter about your online data and now link to a privacy policy
+- fix: Deleting your online data with an expired session now asks you to sign in again instead of reporting success
 - feat: Save your progress with Google or GitHub: grids, notions, grade and settings are kept online and follow you. It is optional, and the game still plays offline
 - feat: Your unsaved grids show up on the home screen as commits ahead of `origin`; a small cloud on the git graph shows how far your save has got
 - fix: The `origin` badge no longer appears on each grid of the branch list, the cloud indicator is enough

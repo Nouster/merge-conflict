@@ -398,7 +398,15 @@ function home() {
 
   app.replaceChildren(
     homeBar(muteButton(), hf.pill), // #239 #300 barre façon app : son et profil
-    h("main", { class: "home" }, hero, nextGradeBlock(), themes),
+    h(
+      "main",
+      { class: "home" },
+      hero,
+      nextGradeBlock(),
+      themes,
+      // Google OAuth attend un lien vers la politique de confidentialité depuis l'accueil
+      h("p", { class: "muted small pf-foot" }, h("a", { href: "./confidentialite.html" }, "Confidentialité")),
+    ),
   );
   hf.watch();
   void requestSync(false); // #405 notions lues, hotfix, profil : ce qui a changé depuis le dernier envoi

@@ -506,8 +506,11 @@ function onlineCard() {
           out.textContent = "Données en ligne supprimées. Ta progression locale reste.";
           out.classList.remove("ko");
         })
-        .catch(() => {
-          out.textContent = "Serveur injoignable : rien n'a été supprimé. Réessaie plus tard.";
+        .catch(async (e) => {
+          const expired = e instanceof (await online()).SessionExpired;
+          out.textContent = expired
+            ? "Session expirée : rien n'a été supprimé. Reconnecte-toi, puis recommence."
+            : "Serveur injoignable : rien n'a été supprimé. Réessaie plus tard.";
           out.classList.add("ko");
         })
         .finally(close);
