@@ -58,7 +58,7 @@ Dossier : `content/fiches/<thème>/`, un fichier par mot et par merge final.
 - [ ] Entrée dans `src/branches.json` : `id`, `name`, `short`, `branch` (`feature/<id>`), `color` (distincte des couleurs existantes, validée sur la maquette) et `available: false` jusqu'à la fin de cette liste.
 - [ ] La couleur n'est **jamais le seul repère** : le nom de la branche reste à côté de chaque voie et de chaque nœud du graphe.
 - [ ] **Musique** (#221) : une piste dans `src/tracks.ts`, ses 5 tempos dans `src/musiccore.ts` (`TRACKS`, `TEMPO`), selon les paliers de combo validés sur la maquette. Le toast `♪ Nouvelle piste : feature/<id>` s'affiche à la première ouverture. Sans piste, une branche inconnue retombe sur la piste git.
-- [ ] Rien d'autre n'est à faire par branche : graphe d'accueil, page Notions (sélecteur, onglets de niveau, points non lus), grades (#170), tirages Hotfix (#173), historique des mots (#176) et compteurs de notions sont calculés. À vérifier tout de même sur `/develop/`.
+- [ ] Rien d'autre n'est à faire par branche : graphe d'accueil, page Notions (sélecteur, onglets de niveau, points non lus), grades (#170), tirages Hotfix (#173), historique des mots (#176) et compteurs de notions sont calculés. À vérifier tout de même sur le site de test (`https://develop.merge-conflict-develop.pages.dev/`).
 
 ## 5. Tests et QA
 
@@ -66,7 +66,7 @@ Dossier : `content/fiches/<thème>/`, un fichier par mot et par merge final.
 - [ ] **Playwright** (bureau et téléphone) : la branche apparaît sur l'accueil et sur la page Notions ; un niveau peut être terminé (écran de fin, merge final) ; le toast s'affiche à la première ouverture.
 - [ ] **QA sweep** (`npm run test:sweep`) : vert sur les 5 tailles d'écran.
 - [ ] **Contrôle manuel à 360 px** : la définition la plus longue est lisible dans la barre d'indice, la grille de 13 colonnes se joue au clavier, les fiches et les blocs de code restent lisibles.
-- [ ] **Test chronométré** de chaque niveau sur `/develop/` : 70 à 85 % des mots trouvés sans jeton ; environ 15 à 20 minutes au niveau 1, 20 à 25 au niveau 2, 25 à 30 au niveau 3.
+- [ ] **Test chronométré** de chaque niveau sur le site de test (`https://develop.merge-conflict-develop.pages.dev/`) : 70 à 85 % des mots trouvés sans jeton ; environ 15 à 20 minutes au niveau 1, 20 à 25 au niveau 2, 25 à 30 au niveau 3.
 - [ ] Réduction des animations respectée (pas de rebond ni de flottement).
 
 ## 6. Versions et publication
