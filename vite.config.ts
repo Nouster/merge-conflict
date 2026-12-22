@@ -162,7 +162,7 @@ function offline(): Plugin {
   };
 }
 
-// Chemins relatifs : le site fonctionne sous https://<compte>.github.io/merge-conflict/
+// Chemins relatifs : le site fonctionne à la racine (merge-conflict.dev) comme dans un sous-dossier (/develop/)
 export default defineConfig({
   base: "./",
   plugins: [fiches(), changelog(), installable(), offline()],

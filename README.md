@@ -8,8 +8,8 @@ Résous les conflits, trouve le merge final.
 >>>>>>> feature/toi
 ```
 
-**Jouer :** https://nouster.github.io/merge-conflict/
-**Site de test (branche `develop`) :** https://nouster.github.io/merge-conflict/develop/
+**Jouer :** https://merge-conflict.dev/
+**Site de test (branche `develop`) :** https://merge-conflict.dev/develop/
 
 ## Le jeu
 
@@ -110,7 +110,7 @@ Stack : Vite + TypeScript, sans framework. Site 100 % statique.
 branche de travail ──PR──▶ develop ──PR──▶ main
                            │               │
                            ▼               ▼
-              /merge-conflict/develop/   /merge-conflict/
+              merge-conflict.dev/develop/   merge-conflict.dev/
                   (site de test)          (production)
 ```
 
@@ -119,6 +119,8 @@ branche de travail ──PR──▶ develop ──PR──▶ main
 3. Quand tout est validé sur le site de test, ouvre une PR de `develop` vers `main`. Son merge met à jour la production.
 
 GitHub Pages ne publie qu'un site par dépôt : la CI construit donc `main` et `develop` à chaque push sur l'une des deux branches, et publie les deux ensemble (la production à la racine, le site de test dans `/develop/`). Une branche qui n'a pas changé est republiée à l'identique.
+
+**Domaine :** `merge-conflict.dev` est acheté et géré chez Cloudflare. Les enregistrements CNAME `@` et `www` pointent vers `nouster.github.io` en « DNS only » (sans proxy, pour que GitHub renouvelle le certificat HTTPS), et le TXT `_github-pages-challenge-Nouster` prouve à GitHub que le domaine nous appartient : ne pas le supprimer. L'ancienne adresse `nouster.github.io/merge-conflict` redirige vers la nouvelle.
 
 ## CI/CD
 

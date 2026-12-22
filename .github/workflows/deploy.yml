@@ -1,8 +1,8 @@
 name: CI / déploiement
 
 # Deux environnements publiés ensemble sur GitHub Pages (un seul site par dépôt) :
-#   main    → https://nouster.github.io/merge-conflict/          (production)
-#   develop → https://nouster.github.io/merge-conflict/develop/  (test)
+#   main    → https://merge-conflict.dev/          (production)
+#   develop → https://merge-conflict.dev/develop/  (test)
 # Un push sur l'une des deux branches reconstruit les deux : l'autre est republiée à l'identique.
 on:
   push:
