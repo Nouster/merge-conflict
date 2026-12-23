@@ -340,7 +340,7 @@ export class Game {
       this.mysteryFound = true;
       this.mysteryShown = true;
       this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
-      this.setFact(`Merge final : ${this.grid.mystery.answer} · +${s.mysteryBonus}`, this.grid.mystery.fact, this.grid.mystery.answer);
+      this.setFact(`Merge final : ${this.grid.mystery.answer}`, this.grid.mystery.fact, this.grid.mystery.answer);
       this.paintMystery();
     }
     this.refreshValidate();
@@ -1166,8 +1166,7 @@ export class Game {
     this.logCount.textContent = String(this.words.filter((x) => x.solved).length);
     this.subCount.textContent = `${this.logCount.textContent}/${this.words.length} mots`;
     w.pts = pts;
-    const combo = this.streak >= 2 ? ` · combo ×${this.multiplier()}` : "";
-    this.showFact(w, combo);
+    this.showFact(w);
     this.say(`${w.answer} trouvé.`);
   }
 
@@ -1439,7 +1438,7 @@ export class Game {
       checkPromotion();
       this.mysteryBox.classList.remove("pending");
       this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
-      this.setFact(`Merge final : ${this.grid.mystery.answer} · +${bonus}`, this.grid.mystery.fact, this.grid.mystery.answer);
+      this.setFact(`Merge final : ${this.grid.mystery.answer}`, this.grid.mystery.fact, this.grid.mystery.answer);
       this.say(`Merge final trouvé, bonus ${bonus}.`);
       vibrate([30, 50, 30, 50, 60]);
       const duration = this.pushAndMerge(bonus);
@@ -2111,8 +2110,8 @@ export class Game {
   // ───────────────────────────── « Le savais-tu ? »
   // La carte reste affichée jusqu'à ce que le joueur la ferme ou qu'un autre mot soit trouvé.
 
-  private showFact(w: WordState, extra = "") {
-    this.setFact(`${w.answer} · ${w.pts ? `+${w.pts}` : "+0"}${extra}`, w.fact, w.answer, w.theme);
+  private showFact(w: WordState) {
+    this.setFact(w.answer, w.fact, w.answer, w.theme);
   }
 
   private setFact(title: string, text: string, mot = "", theme = this.grid.theme) {

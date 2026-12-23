@@ -13,8 +13,9 @@ test("grille d'abord, merge final ensuite : le bandeau arrive après le merge, a
   const banner = page.locator(".mystery .deploy");
   await expect(banner).toBeVisible();
   await expect(banner).toContainText("Deployed to production");
-  const bonus = Number((await page.locator(".fact-title").innerText()).match(/\+(\d+)/)?.[1]);
-  await expect(banner.locator(".dp-pts")).toHaveText(`+${bonus}`);
+  await expect(page.locator(".fact-title")).toContainText(`Merge final : ${g.mystery.answer}`);
+  await expect(page.locator(".fact-title")).not.toContainText("+"); // #447 les points ne sont pas dans la carte
+  await expect(banner.locator(".dp-pts")).toHaveText(/^\+\d+$/);
   await expect(page.locator("dialog.end")).toHaveCount(0); // le bandeau passe avant l'écran de fin
   await expect(page.locator("dialog.end")).toBeVisible();
   await expect(page.locator(".deploy-wait")).toHaveCount(0);
