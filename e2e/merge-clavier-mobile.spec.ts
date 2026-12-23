@@ -26,3 +26,10 @@ test("merge final au clavier du jeu : cibles de 44 px, bouton sans débordement,
   await card.tap();
   await expect(card).toHaveCount(0);
 });
+
+test("#461 toucher la carte sous la grille ouvre la saisie, à l'écran", async ({ page }) => {
+  await open(page, loadGrid("poo", 1));
+  await page.locator(".mystery .slots").tap();
+  await expect(page.locator(".merge-bar")).toBeInViewport();
+  await expect(page.locator(".typing .key").first()).toBeInViewport();
+});

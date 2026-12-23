@@ -679,7 +679,7 @@ export class Game {
       { class: "mystery" },
       h("div", { class: "mystery-head" }, h("span", { class: "tag" }, "merge final"), h("span", { class: "mystery-clue", html: clueHtml(g.mystery.clue) })),
       h("div", { class: "slots" }, ...this.slots),
-      h("p", { class: "hint muted" }, "Les cases dorées forment le mot, dans l'ordre de leurs petits numéros. Personne ne te le donnera : propose-le toi-même avec le bouton « ◆ merge final ». Plus la grille est vide quand tu le trouves, plus le bonus est gros, et la grille n'est terminée qu'une fois le merge final trouvé."),
+      h("p", { class: "hint muted" }, "Les cases dorées forment le mot, dans l'ordre de leurs petits numéros. Personne ne te le donnera : propose-le toi-même en touchant cet encart ou avec le bouton « ◆ merge final ». Plus la grille est vide quand tu le trouves, plus le bonus est gros, et la grille n'est terminée qu'une fois le merge final trouvé."),
     );
 
     this.validateBtn = h("button", { class: "btn primary validate", onclick: () => this.validate(), title: "Commit le mot sélectionné : il est vérifié (Entrée)" }, "commit ⏎");
@@ -930,6 +930,11 @@ export class Game {
     if (this.hotfix) return;
     this.mergeChip = h("button", { type: "button", class: "merge-chip", onclick: () => this.openMerge() }, "◆ merge final") as HTMLButtonElement;
     clueNav.querySelector(".clue-foot")!.append(this.mergeChip);
+    // #461 La carte sous la grille montre les tirets : la toucher ouvre la même saisie (au clavier : la pastille)
+    this.mysteryBox.classList.add("typable");
+    this.mysteryBox.addEventListener("click", (e) => {
+      if (!(e.target as HTMLElement).closest("button, a")) this.openMerge();
+    });
   }
 
   private openMerge() {
