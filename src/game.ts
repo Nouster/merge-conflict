@@ -839,6 +839,15 @@ export class Game {
     }
   }
 
+  /** La grille au milieu de la zone visible (sous la barre du haut, au-dessus du clavier tactile), ou son haut si elle n'y tient pas. */
+  private centerGrid() {
+    const r = this.fx.el.parentElement!.getBoundingClientRect();
+    const top = this.root.querySelector<HTMLElement>(".topbar")?.offsetHeight ?? 0;
+    const bottom = getComputedStyle(this.typing).position === "fixed" ? this.typing.getBoundingClientRect().top : window.innerHeight;
+    const margin = Math.max(8, (bottom - top - r.height) / 2);
+    window.scrollBy({ top: r.top - top - margin, behavior: "instant" });
+  }
+
   /** Écran tactile : la case active reste visible entre la barre du haut et le clavier fixé en bas. */
   private keepCellVisible() {
     if (getComputedStyle(this.typing).position !== "fixed") return;
@@ -1046,9 +1055,11 @@ export class Game {
     box.blur();
     document.documentElement.classList.remove("merge-card", "merge-cine");
     if (this.finished) return;
-    window.scrollTo({ top: 0, behavior: "instant" }); // grille pas finie : on reste dessus, pas sur la carte en dessous
+    // Grille pas finie : on reste dessus, pas sur la carte en dessous
     if (this.words[this.current.word].solved) this.nextWord(1);
     else this.paintSelection();
+    this.centerGrid();
+    this.keepCellVisible(); // grille plus haute que l'écran : la case active reste visible
   }
 
   /** Le joueur passe la carte : grille finie, l'écran de fin arrive tout de suite. */

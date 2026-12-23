@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { cell, guessMystery, loadGrid, open, ordered, score, selectWord, solveWord, typeWord } from "./helpers";
 
 const g1 = loadGrid("poo", 1);
@@ -96,24 +96,34 @@ test.describe("#9 Animations", () => {
 });
 
 test.describe("Merge final trouvé avant la fin de la grille", () => {
-  test.use({ viewport: { width: 1280, height: 600 } });
-
-  for (const skip of [false, true]) {
-    test(`tapé depuis la carte du bas${skip ? ", carte passée tout de suite" : ""} : la page revient sur la grille`, async ({ page }) => {
-      await open(page, g1);
-      await page.locator(".mystery .mystery-head").click();
-      expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
-      await page.keyboard.type(g1.mystery.answer);
-      await page.keyboard.press("Enter");
-      if (skip) {
-        await expect(page.locator(".mystery.as-overlay")).toBeVisible();
-        await page.keyboard.press("Escape");
-      }
-      await expect(page.locator(".deploy-wait")).toBeAttached();
-      await expect(page.locator(".mystery.as-overlay")).toHaveCount(0, { timeout: 15_000 });
-      await page.waitForTimeout(600); // un défilement doux aurait eu le temps de partir
-      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  // Écart entre la grille et sa place idéale : centrée sous la barre du haut, sauf si la page ne peut pas défiler plus
+  const offCenter = (page: Page) =>
+    page.evaluate(() => {
+      const r = document.querySelector(".board-wrap")!.getBoundingClientRect();
+      const top = document.querySelector<HTMLElement>(".topbar")!.offsetHeight;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ideal = window.scrollY + r.top - top - Math.max(8, (window.innerHeight - top - r.height) / 2);
+      return Math.abs(window.scrollY - Math.min(max, Math.max(0, ideal)));
     });
+
+  for (const [width, height] of [[1920, 1080], [1280, 600], [1024, 500], [800, 900]]) {
+    for (const skip of [false, true]) {
+      test(`${width}×${height}${skip ? ", carte passée tout de suite" : ""} : la grille est centrée`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await open(page, g1);
+        await page.locator(".mystery .mystery-head").click();
+        await page.keyboard.type(g1.mystery.answer);
+        await page.keyboard.press("Enter");
+        if (skip) {
+          await expect(page.locator(".mystery.as-overlay")).toBeVisible();
+          await page.keyboard.press("Escape");
+        }
+        await expect(page.locator(".deploy-wait")).toBeAttached();
+        await expect(page.locator(".mystery.as-overlay")).toHaveCount(0, { timeout: 15_000 });
+        await page.waitForTimeout(600); // un défilement doux aurait eu le temps de partir
+        expect(await offCenter(page)).toBeLessThanOrEqual(2);
+      });
+    }
   }
 });
 
