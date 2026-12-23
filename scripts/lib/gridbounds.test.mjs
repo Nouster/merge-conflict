@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { GRID_VERSION, SCORE, maxScore, minDuration } from "../../src/scorecore.ts";
-import { gridsSql } from "../grids-sql.mjs";
+import { gridsSql, pendingRows } from "../grids-sql.mjs";
 
 // #351 #347 Bornes envoyées au serveur (table grids) : plausibles pour toutes les grilles, et fichier SQL à jour
 const dir = new URL("../../src/grids/", import.meta.url);
@@ -29,4 +29,9 @@ test("une grille plus grande demande plus de temps et plus de points", () => {
 test("supabase/grids.sql correspond à src/grids (npm run grids:sql)", () => {
   assert.equal(readFileSync(new URL("../../supabase/grids.sql", import.meta.url), "utf8"), gridsSql());
   assert.equal(GRID_VERSION, 1);
+});
+
+// #452 Sans migration, une nouvelle grille n'arriverait jamais dans les bases Supabase.
+test("chaque grille de src/grids est dans une migration « _grids » (npm run grids:sql)", () => {
+  assert.deepEqual(pendingRows(), []);
 });

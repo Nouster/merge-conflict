@@ -1,6 +1,6 @@
 -- Généré par « npm run grids:sql » à partir de src/grids : ne pas modifier à la main.
 -- Remplit la table grids (bornes du score et de la durée vérifiées par submit_run). Rejouable sans risque.
--- Exécuté par la CI quand le secret SUPABASE_DB_URL existe, sinon à coller dans l'éditeur SQL de Supabase.
+-- Sur les projets Supabase, ce sont les migrations « _grids » qui appliquent ces lignes.
 insert into public.grids (id, branch, version, max_score, min_duration_ms) values
   ('devops-1-2', 'devops', 1, 8330, 16550),
   ('devops-1-3', 'devops', 1, 8000, 14750),

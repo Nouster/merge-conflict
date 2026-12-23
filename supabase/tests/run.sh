@@ -6,6 +6,11 @@ cd "$(dirname "$0")/.."
 psql() { command psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -o /dev/null "$@"; }
 psql -f tests/stub-auth.sql
 for f in migrations/*.sql; do psql -f "$f"; psql -f "$f"; done
+# #452 Toute la suite rejouée sur la base à jour : c'est ce que fait la première application automatique
+# sur un projet dont les fichiers ont été exécutés à la main.
+for f in migrations/*.sql; do psql -f "$f"; done
+# Les tests ci-dessous comptent leurs propres grilles
+psql -c 'delete from public.grids'
 psql -f tests/rls.test.sql
 psql -f tests/runs.test.sql
 psql -f tests/duels.test.sql
