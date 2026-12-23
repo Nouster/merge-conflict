@@ -4,7 +4,7 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
-## Upcoming · Next release
+## v2.2.0 · Debug & Final Merge
 
 - fix: The home screen now shows the first branches as soon as you arrive; the rest still animates as you scroll
 - fix: The best streak tier on the end screen, such as git push --force, is no longer cut off on phones
