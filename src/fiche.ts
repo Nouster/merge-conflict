@@ -75,7 +75,7 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
       df?.question ?? null,
       ...f.sections.map((s) => h("section", { class: "fiche-sec" }, h("h3", {}, s.titre), h("div", { html: s.html }), f.pasAPas && (s.titre === "En pratique" || s.titre === "En Java") ? pasAPasEl(f.pasAPas) : null)),
       // #206 Ne pas confondre : le même git diff que dans la partie
-      ...pairsOf(f.mot).map((p) => {
+      ...pairsOf(theme, f.mot).map((p) => {
         const other = p.words.find((x) => x !== f.mot)!;
         return h("section", { class: "fiche-sec fiche-cmp", "data-other": other }, h("h3", {}, "Ne pas confondre"), diffBlock(f.mot, other, "cette notion"));
       }),

@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: The « Ne pas confondre » comparisons show their text again, and only on cards of their own branch (the Java « Index » card no longer shows the SQL one)
 - feat: A right word now sends Git icons flying to your score, which climbs as they land
 - feat: Finding the final merge drops its letters into the yellow cells, at no cost, then golden branches carry the bonus to your score
 - fix: The ring on the Notions button now shows how close you are to your next grade, and the button names it
