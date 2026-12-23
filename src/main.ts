@@ -655,8 +655,6 @@ function developBanner() {
       { class: "envbar", role: "note" },
       h("strong", {}, "Environnement de test · develop"),
       COMMIT ? h("code", {}, COMMIT) : null,
-      h("span", { class: "muted" }, "Progression séparée de la production."),
-      h("a", { href: "../" }, "Aller à la production →"),
     ),
     h("div", { class: "envtag", "aria-hidden": "true" }, "develop"),
   );

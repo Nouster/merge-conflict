@@ -4,10 +4,11 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
-## Upcoming · Privacy Link
+## Upcoming · Notions Pipeline
 
-- fix: The privacy link on the home screen and in Settings opens the policy again on the test site
-- feat: The Notions page becomes a collection of chips, one logo per branch: run a pipeline of 5 true/false questions, then git push to light them up. Every 5 tested notions still earn +1 ◆, and a new gauge shows how close you are
+- feat: The Notions page becomes a collection of chips, one logo per branch: run a pipeline of 5 true/false questions, then git push to light them up, with a golden cascade that fills your ◆ gauge. 5 tested notions still earn +1 ◆
+- feat: A gold dot on the Notions button and on each branch shows where you have notions to test
+- feat: Notion cards are now for reading only, during a grid too: true/false questions are played in the Notions pipeline
 
 ## v2.2.0 · Debug & Final Merge
 
@@ -210,7 +211,6 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## v1.1.0 · Animations
 
 - feat: Developer-themed animations: pipeline turning green, merge conflict, merged pull request, end-of-game terminal
-- feat: develop test environment
 
 ## v1.0.1 · Gameplay Fixes
 
