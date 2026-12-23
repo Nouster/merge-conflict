@@ -76,6 +76,7 @@ test("carte git diff : définitions −/+, code, moyen mnémotechnique ; Compris
   await expect(dlg.locator(".dl.add").first()).toContainText("ce mot");
   await expect(dlg.locator(".hk")).toHaveText(["@@ définition @@", "@@ en Java @@"]);
   await expect(dlg.locator(".cmp-key")).toContainText("pour s'en souvenir");
+  for (const l of await dlg.locator(".dl").all()) await expect(l).toHaveCSS("opacity", "1");
   await expect(dlg.getByRole("button", { name: "Compris, je corrige" })).toBeFocused();
   // Les touches ne vont pas à la grille tant que la carte est ouverte
   await page.keyboard.press("Q");
@@ -113,6 +114,8 @@ test("« Voir la fiche » : la fiche du mot attendu, avec son git diff (cette no
   await expect(sec.locator(".dh")).toHaveText("diff --notions a/STUB b/MOCK");
   await expect(sec.locator(".dl.add").first()).toContainText("cette notion");
   await expect(sec.locator(".dl.del").first()).toContainText("à ne pas confondre");
+  // Les lignes doivent se voir : toContainText passe aussi sur un bloc transparent
+  for (const l of await sec.locator(".dl").all()) await expect(l).toHaveCSS("opacity", "1");
 });
 
 test("le fond de la carte la ferme", async ({ page }) => {

@@ -5,6 +5,7 @@ import { escapeHtml, h } from "./dom";
 import { reducedMotion } from "./fx";
 
 export interface ConfusionPair {
+  theme: string;
   words: [string, string];
   def: Record<string, string>;
   extra?: { label: string } & Record<string, string>;
@@ -17,8 +18,8 @@ const PAIRS = (data as unknown as { pairs: ConfusionPair[] }).pairs;
 /** La paire qui contient les deux mots (dans un sens ou dans l'autre). */
 export const pairOf = (a: string, b: string) => PAIRS.find((p) => p.words.includes(a) && p.words.includes(b)) ?? null;
 
-/** Toutes les paires d'un mot (pour la fiche). */
-export const pairsOf = (mot: string) => PAIRS.filter((p) => p.words.includes(mot));
+/** Toutes les paires d'une fiche. La branche compte : l'INDEX de Java n'est pas celui de SQL. */
+export const pairsOf = (theme: string, mot: string) => PAIRS.filter((p) => p.theme === theme && p.words.includes(mot));
 
 /** **gras** et `code` dans les textes de content/confusions.json. */
 const rich = (s: string) =>

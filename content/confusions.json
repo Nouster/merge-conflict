@@ -1,7 +1,8 @@
 {
-  "_doc": "#206 Paires de notions souvent confondues : la carte « Ne pas confondre » (git diff) et la section du même nom dans la fiche. La bulle hint: de chaque mot est dans content/<branche>/niveau-N.json (champ confusion). **gras**, `code`.",
+  "_doc": "#206 Paires de notions souvent confondues : la carte « Ne pas confondre » (git diff) et la section du même nom dans la fiche. theme : la branche de la paire (un homonyme d'une autre branche, ex. INDEX en Java, ne l'affiche pas). La bulle hint: de chaque mot est dans content/<branche>/niveau-N.json (champ confusion). **gras**, `code`.",
   "pairs": [
     {
+      "theme": "poo",
       "words": [
         "COMPOSITION",
         "AGREGATION"
@@ -31,6 +32,7 @@
       "memo": "**CO**mposition = **CO**nstruit dedans, **CO**ule avec le tout. **AG**régation = **A**pporté du dehors, **G**arde sa vie."
     },
     {
+      "theme": "poo",
       "words": [
         "SURCHARGE",
         "REDEFINITION"
@@ -54,6 +56,7 @@
       "memo": "sur**charge** = on **ajoute** une version ; re**définition** = on **remplace** celle du parent. `@Override` ne s'écrit que pour la redéfinition."
     },
     {
+      "theme": "tests",
       "words": [
         "STUB",
         "MOCK"
@@ -74,6 +77,7 @@
       "memo": "le stub **souffle** la réponse, le mock **mouchard** rapporte ce qu'on lui a fait."
     },
     {
+      "theme": "git",
       "words": [
         "RESET",
         "REVERT"
@@ -99,6 +103,7 @@
       "memo": "re**set** = on **efface** et on recommence ; re**vert** = on **verse** un commit inverse par-dessus."
     },
     {
+      "theme": "git",
       "words": [
         "FETCH",
         "PULL"
@@ -119,6 +124,7 @@
       "memo": "pull = fetch + merge. Fetch, c'est **regarder** ; pull, c'est **prendre**."
     },
     {
+      "theme": "poo",
       "words": [
         "ABSTRAITE",
         "INTERFACE"
@@ -144,6 +150,7 @@
       "memo": "abstraite = **ce qu'on est** (une famille, un seul parent) ; interface = **ce qu'on sait faire** (des capacités, autant qu'on veut)."
     },
     {
+      "theme": "git",
       "words": [
         "MERGE",
         "REBASE"
@@ -171,6 +178,7 @@
       "memo": "merge = on **noue** les deux branches ; rebase = on **déplace** la base de sa branche. Rebase sur ce qui est à toi, merge sur ce qui est partagé."
     },
     {
+      "theme": "sql",
       "words": [
         "INDEX",
         "CLE"
@@ -199,6 +207,7 @@
       "memo": "la clé est une **règle** (qui est qui ?), l'index un **raccourci** (où le trouver ?). Une clé primaire crée son index toute seule."
     },
     {
+      "theme": "sql",
       "words": [
         "WHERE",
         "HAVING"
@@ -222,6 +231,7 @@
       "memo": "ordre d'exécution : `WHERE` → `GROUP BY` → `HAVING`. WHERE trie les **lignes**, HAVING les **paquets**."
     },
     {
+      "theme": "devops",
       "words": [
         "IMAGE",
         "CONTENEUR"
@@ -247,6 +257,7 @@
       "memo": "image = la **classe**, conteneur = l'**objet** : `docker run` fait le `new`."
     },
     {
+      "theme": "patterns",
       "words": [
         "DECORATEUR",
         "PROXY"
@@ -271,6 +282,7 @@
       "memo": "décorateur = **en plus** (on ajoute) ; proxy = **en garde** (on filtre ou on retarde). Même forme, intention différente."
     },
     {
+      "theme": "devops",
       "words": [
         "BUILD",
         "RELEASE"
@@ -297,6 +309,7 @@
       "memo": "on **build** souvent, on **release** quand c'est prêt : chaque release vient d'un build, pas l'inverse."
     },
     {
+      "theme": "web",
       "words": [
         "PUT",
         "PATCH"
@@ -319,6 +332,7 @@
       "memo": "**PUT** pose une ressource entière, **PATCH** rapièce : un *patch*, c'est une pièce cousue sur un trou."
     },
     {
+      "theme": "web",
       "words": [
         "COOKIE",
         "SESSION"
@@ -346,6 +360,7 @@
       "memo": "Le **cookie** est le ticket de vestiaire, la **session** est le manteau resté au comptoir."
     },
     {
+      "theme": "iac",
       "words": [
         "DECLARATIF",
         "IMPERATIF"
@@ -374,6 +389,7 @@
       "memo": "**Déclaratif** = la commande au comptoir (« un café »), **impératif** = la recette dictée au barista."
     },
     {
+      "theme": "iac",
       "words": [
         "PLAN",
         "APPLY"
@@ -399,6 +415,7 @@
       "memo": "**Plan** = l'aperçu avant impression, **apply** = le bouton « imprimer »."
     },
     {
+      "theme": "iac",
       "words": [
         "COMMAND",
         "SHELL"
@@ -424,6 +441,7 @@
       "memo": "**Command** exécute à la lettre, **shell** interprète : plus de puissance, plus de risque d'injection."
     },
     {
+      "theme": "securite",
       "words": [
         "XSS",
         "CSRF"
@@ -451,6 +469,7 @@
       "memo": "**XSS** : un **S**cript dans la page. **CSRF** : une **R**equête **F**orgée depuis ailleurs."
     },
     {
+      "theme": "securite",
       "words": [
         "AUTHENTIFIER",
         "AUTORISATION"
