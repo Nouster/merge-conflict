@@ -391,7 +391,9 @@ dialog.end .ci-title h2 { margin: 0; font: 700 .95rem var(--sans); }
 .ci-tile { background: var(--bg); border: 1px solid #21262d; border-radius: 10px; padding: .5rem .65rem; min-width: 0; }
 .ci-tile b { display: flex; align-items: center; gap: .4rem; font: 800 1.4rem var(--mono); }
 .ci-tile.score b { color: #3fb950; }
-.ci-tile .cg-tier { font-size: .7rem; }
+/* #468 le palier passe sous le chiffre s'il ne tient pas à côté : « git push --force » n'est jamais coupé */
+.ci-streak b { flex-wrap: wrap; row-gap: 0; }
+.ci-streak .cg-tier { font-size: .7rem; max-width: 100%; white-space: normal; }
 .ci-l { display: block; font-size: .75rem; color: var(--muted); }
 dialog.end::backdrop { background: rgba(1, 4, 9, 0.75); }
 .merged { font-family: var(--mono); color: var(--ours); font-weight: 700; margin: 0; }
@@ -1932,10 +1934,10 @@ html.reduce-motion .gg-spark, html.reduce-motion .gg-pulse3 { display: none; ani
 }
 
 /* Ouverture animée du git graph (src/ggintro.ts, #331) : état de départ, Motion amène chaque pièce à sa place */
-.gitgraph.gg-motion .gg-seg:not(.gg-dash) { clip-path: inset(0 0 100% 0); }
-.gitgraph.gg-motion .gg-seg.gg-dash, .gitgraph.gg-motion .gg-txt, .gitgraph.gg-motion .gg-headbtn { opacity: 0; }
-.gitgraph.gg-motion .gg-row > .gg-node { transform: translate(-50%, -50%) scale(0); }
-.gitgraph.gg-motion .gg-ring .arc.on { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.gitgraph.gg-motion .gg-seg:not(.gg-dash, .gg-in) { clip-path: inset(0 0 100% 0); }
+.gitgraph.gg-motion .gg-seg.gg-dash:not(.gg-in), .gitgraph.gg-motion .gg-row:not(.gg-in) .gg-txt, .gitgraph.gg-motion .gg-row:not(.gg-in) .gg-headbtn { opacity: 0; }
+.gitgraph.gg-motion .gg-row:not(.gg-in) > .gg-node { transform: translate(-50%, -50%) scale(0); }
+.gitgraph.gg-motion .gg-row:not(.gg-in) .gg-ring .arc.on { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .gg-ring { transform-origin: 50% 50%; transform-box: fill-box; }
 /* pendant et après l'ouverture animée, c'est elle qui pose HEAD (pas le dépliage de #319) */
 .gitgraph.gg-motion-played .gg-head-moved, .gitgraph.gg-motion-played .gg-head-moved .gg-headbtn, .gitgraph.gg-motion-played .gg-head-moved .gg-node { animation: none !important; }

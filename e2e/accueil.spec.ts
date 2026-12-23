@@ -122,29 +122,24 @@ test("#331 le graph s'ouvre en animation à la première ouverture de la visite,
   await expect(page.locator(".gitgraph")).not.toHaveClass(MOTION);
 });
 
-test("#331 pendant l'intro, l'ouverture attend le départ", async ({ page }) => {
-  await page.goto("./?intro#/");
-  await expect(page.locator(".intro")).toBeVisible();
-  await expect(page.locator(".gitgraph.gg-motion .gg-trunk")).toHaveCount(1);
-  // le tronc n'a pas commencé à se tracer
-  expect(await page.locator(".gitgraph .gg-trunk").evaluate((el) => getComputedStyle(el).clipPath)).toContain("100%");
-  await page.locator(".iskip").click();
-  await expect(page.locator(".intro")).toHaveCount(0);
-  // #333 le clic qui ferme l'intro ne passe pas l'ouverture du graph
-  await expect(page.locator(".gitgraph")).toHaveClass(MOTION);
-  await toGraph(page); // l'ouverture part quand le graph arrive à l'écran
-  await expect.poll(() => page.locator(".gitgraph .gg-trunk").evaluate((el) => getComputedStyle(el).clipPath)).toMatch(/inset\((?!0px 0px 100%)/);
-});
-
-test("#333 « Jouer → » sur l'intro lance l'ouverture animée du graph", async ({ page }) => {
-  await page.goto("./?intro#/");
-  await page.locator(".intro .iplay").click();
-  await expect(page.locator(".intro")).toHaveCount(0);
-  const graph = page.locator(".gitgraph");
-  await expect(graph).toHaveClass(MOTION);
-  await toGraph(page);
-  await expect.poll(() => graph.locator(".gg-trunk").evaluate((el) => getComputedStyle(el).clipPath)).toMatch(/inset\((?!0px 0px 100%)/);
-});
+// #470 à l'arrivée, sans défiler, les premières lignes sont là ; celles d'en dessous attendent
+const clipOf = (page: import("@playwright/test").Page) => page.locator(".gitgraph .gg-trunk").evaluate((el) => getComputedStyle(el).clipPath);
+const lastRowOpacity = (page: import("@playwright/test").Page) => page.locator(".gitgraph .gg-row > .gg-txt").last().evaluate((el) => getComputedStyle(el).opacity);
+for (const [nom, url] of [["", "./#/"], ["derrière l'intro, ", "./?intro#/"]] as const)
+  test(`#470 ${nom}les premières lignes sont là sans défiler, la suite au défilement`, async ({ page }) => {
+    if (!nom) await seed(page, {});
+    await page.goto(url);
+    const graph = page.locator(".gitgraph");
+    await expect(graph.locator(".gg-row.gg-in > .gg-txt").first()).toHaveCSS("opacity", "1");
+    expect(await graph.locator(".gg-row.gg-in").count()).toBeGreaterThanOrEqual(3);
+    expect(await clipOf(page)).not.toContain("100%");
+    expect(await lastRowOpacity(page)).toBe("0");
+    if (url.includes("intro")) await page.locator(".intro .iplay").click();
+    await expect(page.locator(".intro")).toHaveCount(0);
+    await expect(graph).toHaveClass(MOTION); // #333 le clic qui ferme l'intro ne passe pas la suite
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect.poll(() => lastRowOpacity(page)).toBe("1");
+  });
 
 test("#331 un clic pose tout le graph tout de suite", async ({ page }) => {
   await seed(page, { "poo-1": { best: 900, stars: 2, plays: 1 } });
@@ -157,7 +152,7 @@ test("#331 un clic pose tout le graph tout de suite", async ({ page }) => {
   await expect(graph.locator(".gg-row > .gg-node").first()).toBeVisible();
 });
 
-test("#331 avec « réduire les animations », le graph apparaît en simple fondu", async ({ page }) => {
+test("#331 avec « réduire les animations », le graph apparaît tout de suite", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await seed(page, { "poo-1": { best: 900, stars: 2, plays: 1 } });
   await page.goto("./#/");

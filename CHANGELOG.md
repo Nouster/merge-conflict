@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## v2.2.0 · Debug & Final Merge
 
+- fix: The home screen now shows the first branches as soon as you arrive; the rest still animates as you scroll
+- fix: The best streak tier on the end screen, such as git push --force, is no longer cut off on phones
 - fix: Finding the final merge before the grid is complete now keeps you on the grid, centred on your screen, instead of jumping down to the merge card
 - feat: Each branch now tints the background of its grids, with brighter branch colors and a discreet circuit around the grid that lights up as you find words
 - feat: git help is now four short themes to open (Jouer, Compter, Progresser, Revoir), with an animated combo demo and every hint you missed ready to read again
