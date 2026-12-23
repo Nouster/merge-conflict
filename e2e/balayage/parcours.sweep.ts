@@ -1,5 +1,5 @@
 import { seedHotfix, startHotfix } from "../hotfix-helpers";
-import { selectWord } from "../helpers";
+import { guessMystery, selectWord } from "../helpers";
 import type { Grid } from "../../src/types";
 import { checkScreen, expect, quiet, safeAreas, submit, test, typeText } from "./sweep-helpers";
 
@@ -64,10 +64,9 @@ test("git init : le tutoriel joué jusqu'au Build #1", async ({ page }, info) =>
   await submit(page, info);
   await expect(bubble).toContainText("6/8");
   await checkScreen(page, info, "init-6", { shot: true });
-  await page.locator(".guess").fill("INIT");
-  await page.locator(".guess-form button").click();
+  await guessMystery(page, "INIT");
   const card = page.getByRole("dialog", { name: "Build #1 · git init" });
-  await expect(card).toBeVisible({ timeout: 10_000 });
+  await expect(card).toBeVisible({ timeout: 20_000 });
   await checkScreen(page, info, "init-build", { shot: true });
   await card.getByRole("button", { name: "git checkout main" }).click();
   await expect(page.locator(".gg-init")).toBeVisible();
@@ -83,7 +82,7 @@ test("git help : ouvert depuis l'accueil et depuis une partie", async ({ page },
   await page.getByRole("menuitem", { name: "git help" }).click();
   const term = page.getByRole("dialog", { name: "git help" });
   await expect(term).toBeVisible();
-  await term.locator('.gh-cmd[data-help="merge"]').click();
+  await term.getByRole("button", { name: /^Compter/ }).click();
   await checkScreen(page, info, "help-accueil", { shot: true });
   const close = (await term.getByRole("button", { name: "Fermer git help" }).boundingBox())!;
   expect(close.x + close.width).toBeLessThanOrEqual(page.viewportSize()!.width);

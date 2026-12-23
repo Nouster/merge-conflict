@@ -5,8 +5,7 @@ export const SCORE = {
   wordBase: 50,
   perLetter: 10,
   combo: [1, 1, 1.5, 2, 2.5, 3], // multiplicateur selon le nombre de mots réussis d'affilée
-  wordError: 20, // niveau 2 : mot complet mais faux
-  mergeConflict: 30, // niveau 3 : chaque mot faux au moment du merge
+  wordError: 50, // niveaux 2 et 3 : mot faux au commit (#443)
   mysteryBase: 300,
   mysteryEarlyMax: 700, // bonus maximal si le merge final est trouvé avec la grille vide
   mysteryWrong: 100,

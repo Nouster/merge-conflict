@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
+import { guessMystery, loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
 
 // #174 Prise en main : tutoriel git init, bulles « hint: » en partie et git help
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -78,19 +78,18 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   await expect(bubble(page)).toContainText("4/8");
   await ok(page);
   await commit(page, "BRANCH");
-  await expect(bubble(page)).toContainText("Touche lettre : 1 jeton ◆ par lettre. ×3 sur 2 mots : +1 jeton (une fois par grille, 5 au plus).");
+  await expect(bubble(page)).toContainText("Touche Debug ◆ puis Lettre : 1 jeton ◆ par lettre. ×3 sur 2 mots : +1 jeton (une fois par grille, 5 au plus).");
   await expect(bubble(page)).toContainText("5/8");
   await bubble(page).getByRole("button", { name: "Révéler une lettre" }).click();
   await expect(page.locator(".cell.revealed")).toHaveCount(1);
   await expect(bubble(page)).toHaveCount(0, { timeout: 3000 });
   await page.locator(".clue-list li").nth(3).click();
   await commit(page, "GE");
-  await expect(bubble(page)).toContainText("Les cases dorées forment le merge final : +300, plus jusqu'à +700 selon les cases encore vides.");
+  await expect(bubble(page)).toContainText("Trouve le mot caché dans les cases dorées : il rapporte de 300 à 1000 points. Moins tu as validé de cases, plus tu gagnes.");
   await expect(bubble(page)).toContainText("6/8");
-  await page.locator(".guess").fill("INIT");
-  await page.locator(".guess-form button").click();
+  await guessMystery(page, "INIT");
   const card = page.getByRole("dialog", { name: "Build #1 · git init" });
-  await expect(card).toBeVisible({ timeout: 10_000 });
+  await expect(card).toBeVisible({ timeout: 20_000 });
   await expect(card.locator(".mck.on")).toHaveCount(3);
   await expect(card).toContainText("grille-finie");
   await expect(card).toContainText("max-2-erreurs");
@@ -158,9 +157,9 @@ test("Passer git init ne donne pas de grade : bloc « Premier grade » à 0/5", 
   await expect(page.locator(".promo")).toHaveCount(0);
 });
 
-test("git help : règles groupées, formule du merge final, hotfix verrouillé, et git init --replay", async ({ page }) => {
+test("git help : quatre thèmes, un seul ouvert, bulles à revoir et git init --replay (#459)", async ({ page }) => {
   await noIntro(page);
-  await seedOnce(page, { [KEY]: { init: "done" } });
+  await seedOnce(page, { [KEY]: { init: "done", tips: ["merge"] } });
   await page.goto("./#/");
   await expect(page.locator(".how")).toHaveCount(0); // plus de bloc de règles sur l'accueil
   // #300 git help s'ouvre depuis le menu de l'avatar
@@ -170,21 +169,38 @@ test("git help : règles groupées, formule du merge final, hotfix verrouillé, 
   };
   await help();
   const term = page.getByRole("dialog", { name: "git help" });
-  await expect(term).toContainText("$ git help -a");
-  for (const g of ["# Grille", "# Niveaux", "# Combo", "# Jetons ◆", "# Merge final", "# Checks", "# Hotfix", "# Tutoriel"]) await expect(term).toContainText(g);
-  await expect(term.locator("#gh-merge")).toBeHidden();
-  await term.locator('.gh-cmd[data-help="merge"]').click();
-  await expect(term.locator("#gh-merge")).toContainText("300 + 700 × la part des cases encore vides : grille vide +1000, moitié vide +650, grille finie +300");
-  await expect(term.locator('.gh-cmd[data-help="hotfix"]')).toHaveClass(/lock/);
-  await term.locator('.gh-cmd[data-help="hotfix"]').click();
-  await expect(term.locator("#gh-hotfix")).toHaveText("Se débloque au grade Alternant·e.");
-  await expect(term).not.toContainText(/token/i);
+  const theme = (n: string) => term.getByRole("button", { name: new RegExp(`^${n}`) });
+  await expect(theme("Jouer")).toHaveAttribute("aria-expanded", "true");
+  await expect(term.getByRole("img", { name: /^Combo :/ })).toBeVisible();
+  await theme("Compter").click();
+  await expect(theme("Jouer")).toHaveAttribute("aria-expanded", "false");
+  await expect(term.locator("#gh-jouer")).toBeHidden();
+  await expect(term.locator("#gh-compter")).toContainText("il rapporte de 300 à 1000 points");
+  await theme("Progresser").click();
+  await expect(term.locator("#gh-progresser")).toContainText("Stagiaire");
+  await expect(term.locator("#gh-progresser")).toContainText("8 autres grades ensuite, jusqu'à Core maintainer.");
+  await theme("Revoir").click();
+  await expect(term.locator(".gx-chip")).toHaveText(["merge final"]); // seulement les bulles déjà vues
+  await term.locator(".gx-chip").click();
+  await expect(term.locator(".gx-bub")).toContainText("hint: Trouve le mot caché dans les cases dorées");
   await page.keyboard.press("Escape");
   await expect(term).toHaveCount(0);
   await help();
+  await theme("Revoir").click();
   await page.getByRole("button", { name: "$ git init --replay" }).click();
   await expect(page).toHaveURL(/#\/init$/);
   await expect(bubble(page)).toContainText("1/8");
+});
+
+test("git help : animations réduites, l'escalier est plein tout de suite (#459)", async ({ page }) => {
+  await noIntro(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await seedOnce(page, { [KEY]: { init: "done" } });
+  await page.goto("./#/");
+  await page.locator(".appnav .ab-me").click();
+  await page.getByRole("menuitem", { name: "git help" }).click();
+  await expect(page.locator(".gx-s").nth(4)).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".gx-s").nth(4)).toHaveCSS("background-color", "rgb(255, 138, 61)");
 });
 
 test("en vraie partie : la bulle du niveau 2 s'affiche une seule fois, et marque l'entrée de git help comme nouvelle", async ({ page }) => {
@@ -200,10 +216,8 @@ test("en vraie partie : la bulle du niveau 2 s'affiche une seule fois, et marque
   await page.locator(".topbar .ab-av").click();
   await expect(page.getByRole("menuitem", { name: /git help/ }).locator(".ab-pd")).toBeVisible();
   await page.getByRole("menuitem", { name: /git help/ }).click();
-  const entry = page.locator('.gh-cmd[data-help="niveau2"]');
-  await expect(entry.locator(".gh-nd")).toBeVisible();
-  await entry.click();
-  await expect(entry.locator(".gh-nd")).toBeHidden();
+  // « Jouer », ouvert d'office, porte le niveau 2 : lu à l'ouverture, sa pastille s'en va
+  await expect(page.locator(".gh-jouer .gh-new")).toBeHidden();
   await page.getByRole("button", { name: "Fermer git help" }).click();
   await expect(page.locator(".topbar .ab-av .ab-dot")).toBeHidden();
   await expect(page.locator(".topbar .ab-av")).not.toHaveAttribute("aria-label", /nouveauté/);
@@ -243,4 +257,17 @@ test("Réglages : Bulles d'aide en partie coupées, plus aucune bulle (#300)", a
   await open(page, loadGrid("poo", 2));
   await page.waitForTimeout(600);
   await expect(bubble(page)).toHaveCount(0);
+});
+
+test("#459 première notion débloquée : sa bulle, une seule fois", async ({ page }) => {
+  await noIntro(page);
+  await seedOnce(page, { [KEY]: { init: "skipped" } });
+  const g1 = loadGrid("poo", 1);
+  const [w0, w1] = ordered(g1);
+  await open(page, g1);
+  await solveWord(page, g1, w0);
+  await expect(bubble(page)).toContainText("Première notion débloquée !");
+  await ok(page);
+  await solveWord(page, g1, w1);
+  await expect(page.locator('.tip-bubble[data-tip="notion"]')).toHaveCount(0);
 });

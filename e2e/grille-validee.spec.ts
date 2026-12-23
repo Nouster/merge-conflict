@@ -17,7 +17,7 @@ for (const level of [1, 3]) {
     await expect(box).toContainText(`lint · test · build : ${n}/${n} mots validés`);
     await expect(box).toContainText("merge final : en attente de ta proposition");
     await expect(box).not.toContainText(g.mystery.answer); // jamais la réponse
-    await expect(page.locator(".guess")).toBeFocused();
+    await expect(page.locator(".merge-bar")).toBeFocused(); // la saisie du merge final s'ouvre seule
 
     await guessMystery(page, g.mystery.answer);
     await expect(box.locator(".fx-pill")).toHaveText("Merged");

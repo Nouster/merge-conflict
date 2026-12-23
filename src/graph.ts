@@ -34,7 +34,8 @@ const hashOf = (s: string) => {
   return x.toString(16).padStart(8, "0").slice(0, 7);
 };
 /** Ouverture animée (#147) : environ 1,2 s pour poser toutes les lignes, 1,5 s avec les dernières animations. */
-export const DRAW_MS = 2400; // durée de l'ouverture animée du premier écran (ggintro.ts, #331)
+export const DRAW_MS = 2400; // étalement des --dl des lignes et des traits (#147)
+const DRAW_PAUSE_MS = 600;
 
 /** Lignes du graph, de haut en bas. Exporté pour les tests unitaires de mise en page. */
 export interface Row {
@@ -434,8 +435,8 @@ export function gitGraph(
     ...[...merged.map((b) => `⇄ ${b} mergée dans main · ${LEVELS.length}/${LEVELS.length} niveaux`), ...levelToasts].slice(0, 1).map((m) => h("p", { class: "gg-toast", role: "status" }, m)),
   );
   if (events.length || merged.length) graph.dataset.events = [...events, ...(merged.length ? ["branch"] : [])].join(" ");
-  // Après le dessin d'ouverture (#147), s'il a lieu
-  const pd = draw ? DRAW_MS + 300 : 0;
+  // #470 le premier écran est déjà là : juste le temps de le voir avant que la ligne gagnée s'anime
+  const pd = draw ? DRAW_PAUSE_MS : 0;
   if (just.length) graph.style.setProperty("--pd", `${pd}ms`);
   // Le message s'efface tout seul (sans animation, il reste le temps de le lire)
   graph.querySelectorAll(".gg-toast").forEach((t) => window.setTimeout(() => t.remove(), reducedMotion() ? 4000 : pd + 2900 + 3600));

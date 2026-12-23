@@ -51,84 +51,6 @@ export function needsInit(): boolean {
   return !s.init && Object.keys(loadProgress()).length === 0;
 }
 
-// ───────────────────────────── git help
-
-export interface HelpItem {
-  id: string;
-  /** La commande affichée (« commit »). */
-  k: string;
-  short: string;
-  text: string;
-}
-
-export interface HelpGroup {
-  name: string;
-  items: HelpItem[];
-}
-
-export const HELP: HelpGroup[] = [
-  {
-    name: "Grille",
-    items: [
-      { id: "saisie", k: "commit", short: "Taper et valider un mot", text: "Tape un mot puis commit (Entrée sur ordinateur). Rien n'est vérifié avant." },
-      { id: "croisement", k: "croiser", short: "Les mots se croisent", text: "Les mots se croisent : une lettre trouvée sert aux deux mots." },
-    ],
-  },
-  {
-    name: "Niveaux",
-    items: [
-      { id: "erreur", k: "niveau 1", short: "Lettres fausses en rouge", text: "Définitions directes. Les lettres fausses passent en rouge. Une erreur remet le combo à zéro." },
-      { id: "niveau2", k: "niveau 2", short: "Juste ou faux, −20", text: "Définitions détournées. Juste ou faux, sans détail. Erreur : −20." },
-      { id: "niveau3", k: "niveau 3", short: "Tout vérifié au merge", text: "Définitions en code. Rien n'est vérifié avant le git merge, qui part avec une grille pleine. −30 par mot en conflit." },
-    ],
-  },
-  {
-    name: "Combo",
-    items: [{ id: "combo", k: "combo", short: "Enchaîner sans erreur", text: "Mots sans erreur : fast-forward ×1.5, --amend ×2, --no-verify ×2.5, git push --force ×3. Une erreur le remet à zéro." }],
-  },
-  {
-    name: "Jetons ◆",
-    items: [
-      {
-        id: "jetons",
-        k: "jetons",
-        short: "Jetons de debug ◆",
-        text: "Révéler une lettre : 1 jeton ◆. Linter un mot (niveaux 2 et 3) : 1 jeton ◆. Révéler un mot : 2 jetons ◆ (il ne rapporte rien). Tenir ×3 pendant 2 mots : +1 jeton, une fois par grille (ensuite +100 points). 5 jetons au maximum : le surplus devient des points. Chaque jeton gardé à la fin : +100.",
-      },
-    ],
-  },
-  {
-    name: "Merge final",
-    items: [
-      {
-        id: "merge",
-        k: "merge",
-        short: "Le mot mystère doré",
-        text: "Les cases dorées forment un mot mystère, jamais révélé. Il rapporte 300 + 700 × la part des cases encore vides : grille vide +1000, moitié vide +650, grille finie +300. Mauvaise proposition : −100.",
-      },
-    ],
-  },
-  {
-    name: "Checks",
-    items: [{ id: "checks", k: "checks", short: "Les 3 jobs de la CI", text: "grille-finie, max-2-erreurs et merge-anticipe (merge final trouvé avant d'avoir validé tous les mots), comme une CI." }],
-  },
-  {
-    name: "Vrai ou faux des fiches",
-    items: [
-      {
-        id: "defis",
-        k: "vrai ou faux",
-        short: "Une affirmation par fiche",
-        text: "Chaque fiche commence par une affirmation : vrai ou faux ? La réponse est dans la fiche. Réponds en bas de la fiche, quand tu veux, sans chrono. Bonne réponse : la fiche passe ✓ testée. Toutes les 5 fiches testées : +1 jeton ◆ pour ta prochaine grille. Mauvaise réponse : aucune pénalité, la fiche revient à ta prochaine fin de grille. Pas de vrai ou faux pendant un Hotfix.",
-      },
-    ],
-  },
-  {
-    name: "Hotfix",
-    items: [{ id: "hotfix", k: "hotfix", short: "Incidents de prod (Alternant·e)", text: "Dès le grade Alternant·e : deux incidents par jour, 6 mots contre la montre. Mot juste +10 s, erreur −5 s." }],
-  },
-];
-
 // ───────────────────────────── bulles
 
 /** Un morceau de texte d'une bulle : `k` commande, `g` or, `r` rouge, `v` vert. */
@@ -147,8 +69,8 @@ export const INIT_TIPS: Tip[] = [
   { id: "grille", help: "croisement", text: ["Les mots se croisent : le ", ["T", "k"], " de COMMIT est déjà en place dans 2↓."] },
   { id: "combo", help: "combo", text: ["2 mots sans erreur : ", ["fast-forward ×1.5", "g"], ". Enchaîne jusqu'à ", ["git push --force ×3", "g"], "."] },
   { id: "conflit", help: "erreur", text: ["Niveau 1 : les lettres fausses passent en ", ["rouge", "r"], ". Corrige et recommite. Une erreur remet le combo à zéro."] },
-  { id: "jetons", help: "jetons", text: ["Touche ", ["lettre", "k"], " : 1 jeton ◆ par lettre. ×3 sur 2 mots : +1 jeton (une fois par grille, 5 au plus)."] },
-  { id: "merge", help: "merge", text: ["Les cases dorées forment le merge final : ", ["+300", "g"], ", plus jusqu'à ", ["+700", "g"], " selon les cases encore vides. Tape-le puis ", ["git push", "k"], "."] },
+  { id: "jetons", help: "jetons", text: ["Touche ", ["Debug ◆", "k"], " puis ", ["Lettre", "k"], " : 1 jeton ◆ par lettre. ×3 sur 2 mots : +1 jeton (une fois par grille, 5 au plus)."] },
+  { id: "merge", help: "merge", text: ["Trouve le mot caché dans les cases dorées : il rapporte de ", ["300 à 1000 points", "g"], ". Moins tu as validé de cases, plus tu gagnes."] },
   { id: "checks", help: "checks", text: ["Ta CI vérifie 3 checks : ", ["grille-finie", "v"], ", ", ["max-2-erreurs", "v"], ", ", ["merge-anticipe", "v"], "."] },
   { id: "main", help: "saisie", text: ["Chaque notion débloquée te fait monter en ", ["grade", "g"], ", sur toutes les branches. Les règles restent dans ", ["git help", "k"], "."] },
 ];
@@ -161,6 +83,31 @@ export const GAME_TIPS: Record<string, Tip> = {
   conflit: INIT_TIPS[3],
   combo: INIT_TIPS[2],
   token: { id: "token", help: "jetons", text: ["Tu as tenu ", ["git push --force ×3", "g"], " pendant 2 mots : ", ["+1 jeton ◆", "g"], ". Garde-le (+100 à la fin) ou dépense-le."] },
-  niveau2: { id: "niveau2", help: "niveau2", text: ["Niveau 2 : définitions détournées. Au commit, tu sais seulement si le mot est ", ["juste", "v"], " ou ", ["faux", "r"], " (−20)."] },
-  niveau3: { id: "niveau3", help: "niveau3", text: ["Niveau 3 : rien n'est vérifié avant ", ["git merge", "k"], ", qui part avec une grille pleine. ", ["−30", "r"], " par mot en conflit."] },
+  niveau2: { id: "niveau2", help: "niveau2", text: ["Niveau 2 : définitions détournées. Au commit, les lettres fausses passent en ", ["rouge", "r"], ". Mot faux : ", ["−50", "r"], " et combo à zéro."] },
+  niveau3: { id: "niveau3", help: "niveau3", text: ["Niveau 3 : définitions en code. Au commit, juste ou faux, sans détail. Mot faux : ", ["−50", "r"], ". Pour voir les lettres : ", ["Debug ◆", "k"], " puis ", ["Linter", "k"], "."] },
 };
+
+/** #459 Infobulles des mécaniques arrivées après git init : une seule fois, jamais deux à la fois. */
+export const EXTRA_TIPS = {
+  notion: { id: "notion", help: "checks", text: ["Première ", ["notion", "g"], " débloquée ! Sa fiche t'attend dans ", ["Notions", "k"], ", et chaque notion te rapproche du grade suivant."] },
+  linter: { id: "linter", help: "jetons", text: ["Le ", ["linter", "k"], " vérifie les lettres déjà tapées, sans compter d'erreur ni casser le combo. 1 jeton ◆, ou ", ["−100", "r"], " si tu n'en as plus."] },
+  defis: { id: "defis", help: "defis", text: ["Vrai ou faux ? Trouve la réponse dans la fiche. 5 bonnes réponses = ", ["+1 ◆", "g"], "."] },
+  "defi-envoi": { id: "defi-envoi", help: "score", text: ["Ton score part avec le défi : la même grille, à toi d'être battu·e. Le résultat arrivera sur l'accueil."] },
+  "defi-resultat": { id: "defi-resultat", help: "score", text: ["Ton défi a été relevé : ", ["git pull", "k"], " pour voir qui gagne."] },
+  hotfix: { id: "hotfix", help: "hotfix", text: ["Mode ", ["Hotfix", "r"], " débloqué : deux incidents par jour, 6 mots contre la montre. Mot juste +10 s, erreur −5 s."] },
+} satisfies Record<string, Tip>;
+
+/** « Revoir » dans git help : toutes les bulles rejouables, dans l'ordre où elles arrivent. */
+export const SEEN_TIPS: [label: string, tip: Tip][] = [
+  ...["commit", "croiser", "combo", "erreur", "jetons ◆", "merge final", "checks", "grades"].map((l, i): [string, Tip] => [l, INIT_TIPS[i]]),
+  ["menu", MENU_TIP],
+  ["jeton gagné", GAME_TIPS.token],
+  ["niveau 2", GAME_TIPS.niveau2],
+  ["niveau 3", GAME_TIPS.niveau3],
+  ["notion", EXTRA_TIPS.notion],
+  ["linter", EXTRA_TIPS.linter],
+  ["vrai ou faux", EXTRA_TIPS.defis],
+  ["défi", EXTRA_TIPS["defi-envoi"]],
+  ["résultat du défi", EXTRA_TIPS["defi-resultat"]],
+  ["hotfix", EXTRA_TIPS.hotfix],
+];

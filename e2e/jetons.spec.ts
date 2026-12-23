@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { loadGrid, open, ordered, score, solveWord } from "./helpers";
+import { joker, loadGrid, open, ordered, score, solveWord } from "./helpers";
 
 // #277 Jetons : départ 3 / 2 / 1, un jeton de combo par grille, 5 au plus (le surplus : +100 points)
 const tokens = (page: Page) => page.locator(".hc-tok strong");
@@ -70,7 +70,7 @@ test("un jeton bonus dépensé laisse son losange vide : 3 sur 4, même après r
   await bank(page, 1);
   await open(page, loadGrid("poo", 1));
   await expect(tokens(page)).toHaveText("◆◆◆◆");
-  await page.getByRole("button", { name: /Révéler la lettre/ }).click();
+  await joker(page, "Lettre");
   await expect(tokens(page)).toHaveText("◆◆◆◇");
   // aller-retour par l'accueil, sans rechargement (bank() redonnerait un jeton)
   await page.goto("./#/");

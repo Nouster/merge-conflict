@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { cell, guessMystery, levelIds, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
+import { openMerge, cell, guessMystery, levelIds, loadGrid, open, ordered, selectWord, solveWord, stat } from "./helpers";
 
 // Sur téléphone : on joue uniquement avec le clavier à l'écran.
 test("niveau 2 jouable au clavier à l'écran, jusqu'à la fin", async ({ page }) => {
@@ -93,11 +93,11 @@ test("#48 touche effacer bien visible, à l'opposé de la validation", async ({ 
   await expect(page.locator(".cell.selected .letter")).toHaveText("");
 });
 
-test("#49 un seul bouton de validation sur téléphone : « commit » (niveaux 1-2), « merge » (niveau 3)", async ({ page }) => {
-  for (const [level, label] of [[1, "commit"], [2, "commit"], [3, "merge"]] as const) {
+test("#49 un seul bouton de validation sur téléphone : « commit », à tous les niveaux", async ({ page }) => {
+  for (const level of [1, 2, 3]) {
     await open(page, loadGrid("poo", level));
-    await expect(page.locator(".key.enter")).toHaveText(label);
-    await expect(page.locator(".dock .btn.validate, .dock .btn.merge")).toBeHidden();
+    await expect(page.locator(".key.enter")).toHaveText("commit");
+    await expect(page.locator(".dock .btn.validate")).toBeHidden();
   }
 });
 
@@ -125,13 +125,9 @@ test("#47 clavier fixé en bas : la case active et la définition restent visibl
   }
 });
 
-test("#47 le clavier s'efface pour le merge final et en fin de partie", async ({ page }) => {
+test("#47 le clavier s'efface en fin de partie", async ({ page }) => {
   const g = loadGrid("poo", 1);
   await open(page, g);
-  await page.locator(".guess").focus();
-  await expect(page.locator(".typing")).toBeHidden();
-  await page.locator(".guess").blur();
-  await expect(page.locator(".typing")).toBeVisible();
   await guessMystery(page, g.mystery.answer);
   for (const w of ordered(g)) {
     await selectWord(page, g, w);
@@ -142,7 +138,7 @@ test("#47 le clavier s'efface pour le merge final et en fin de partie", async ({
   await expect(page.locator(".typing")).toBeHidden();
 });
 
-test("#58 grille validée : le clavier de la grille disparaît, la PR du merge final est visible", async ({ page }) => {
+test("#58 grille validée : la saisie du merge final s'ouvre avec le clavier du jeu", async ({ page }) => {
   const g = loadGrid("poo", 1);
   await open(page, g);
   await expect(page.locator(".typing")).toBeVisible();
@@ -151,12 +147,12 @@ test("#58 grille validée : le clavier de la grille disparaît, la PR du merge f
     for (const ch of w.answer) await page.locator(".typing .key", { hasText: new RegExp(`^${ch}$`) }).tap();
     await page.locator(".key.enter").tap();
   }
-  await expect(page.locator(".typing")).toBeHidden();
   await expect(page.locator(".mystery .fx-pill")).toHaveText("Open");
-  await expect(page.locator(".mystery .fx-pill")).toBeInViewport();
-  await expect(page.locator(".guess")).not.toBeFocused(); // pas de clavier du téléphone ouvert sans prévenir
+  await expect(page.locator(".typing .merge-bar")).toBeInViewport();
+  await expect(page.locator(".typing .keyboard")).toBeVisible();
+  await expect(page.locator(".mystery input")).toHaveCount(0); // pas de clavier du téléphone
   await guessMystery(page, g.mystery.answer);
-  await expect(page.locator("dialog.end")).toBeVisible();
+  await expect(page.locator("dialog.end")).toBeVisible({ timeout: 20_000 });
 });
 
 test("#80 accueil en git graph lisible sur téléphone", async ({ page }) => {
@@ -275,29 +271,26 @@ test("#144 téléphone : l'icône merge tient dans le coin de la case", async ({
 test("#141 téléphone : merge final trouvé tôt, le terminal et la PR mergée restent au-dessus du clavier", async ({ page }) => {
   const g = loadGrid("poo", 1);
   await open(page, g);
-  await guessMystery(page, g.mystery.answer);
-  const pr = page.locator(".mystery .pr-head");
+  await guessMystery(page, g.mystery.answer, { wait: false });
+  const pr = page.locator(".mystery.as-overlay .pr-head");
   await expect(pr.locator(".fx-pill")).toHaveText("Merged");
+  await expect(pr).toBeInViewport();
+  await expect(page.locator(".mystery.as-overlay")).toHaveCount(0); // la carte se referme seule
   await expect(page.locator(".typing")).toBeVisible(); // la grille n'est pas finie : le clavier reste
-  await expect
-    .poll(async () => (await pr.boundingBox())!.y + (await pr.boundingBox())!.height <= (await page.locator(".typing").boundingBox())!.y + 1)
-    .toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
 
-test("#143 téléphone : le push refusé reste visible au-dessus du clavier", async ({ page }) => {
+test("#143 téléphone : le push refusé se lit dans la saisie du merge final, sans défilement", async ({ page }) => {
   const g = loadGrid("git", 2);
   await open(page, g);
-  await guessMystery(page, "ZZZZ");
-  const err = page.locator(".mystery .push-term .pt-line.ko").last();
-  await expect(err).toContainText("error: failed to push some refs");
-  await expect
-    .poll(async () => {
-      const t = (await page.locator(".mystery .push-term").boundingBox())!;
-      const k = await page.locator(".typing").boundingBox();
-      return t.y + t.height <= (k && (await page.locator(".typing").isVisible()) ? k.y : page.viewportSize()!.height) + 1;
-    })
-    .toBe(true);
+  await openMerge(page);
+  const y = await page.evaluate(() => window.scrollY);
+  await page.keyboard.type("Z".repeat(g.mystery.answer.length));
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".merge-err")).toContainText("! [rejected]");
+  await expect(page.locator(".merge-err")).toBeInViewport();
+  await page.waitForTimeout(1200); // le terminal de la carte finit de s'écrire
+  expect(await page.evaluate(() => window.scrollY)).toBe(y);
 });
 
 test("#142 téléphone : le bandeau Deployed to production est visible avant l'écran de fin", async ({ page }) => {
@@ -400,3 +393,22 @@ test("grille quittée avant la fin, reprise au clavier à l'écran", async ({ pa
   await expect(page.locator(".cg-msg.show")).toHaveText("Grille reprise");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+for (const [width, height] of [[320, 640], [390, 844], [430, 932], [820, 1180]]) {
+  test(`téléphone ${width}×${height} : merge final trouvé tôt, la grille est centrée au-dessus du clavier`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    const g = loadGrid("poo", 1);
+    await open(page, g);
+    await guessMystery(page, g.mystery.answer);
+    await page.waitForTimeout(600);
+    const off = await page.evaluate(() => {
+      const r = document.querySelector(".board-wrap")!.getBoundingClientRect();
+      const top = document.querySelector<HTMLElement>(".topbar")!.offsetHeight;
+      const bottom = document.querySelector(".typing")!.getBoundingClientRect().top;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ideal = window.scrollY + r.top - top - Math.max(8, (bottom - top - r.height) / 2);
+      return Math.abs(window.scrollY - Math.min(max, Math.max(0, ideal)));
+    });
+    expect(off).toBeLessThanOrEqual(2);
+  });
+}

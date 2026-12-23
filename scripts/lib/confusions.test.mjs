@@ -7,7 +7,7 @@ import { confusionErrors } from "./confusions.mjs";
 // #206 « Ne pas confondre » : les paires du contenu sont complètes et dans les deux sens
 
 const root = new URL("../..", import.meta.url).pathname;
-const pair = { words: ["STUB", "MOCK"], def: { STUB: "a", MOCK: "b" }, code: { label: "en Java", STUB: ["x"], MOCK: ["y"] }, memo: "m" };
+const pair = { theme: "tests", words: ["STUB", "MOCK"], def: { STUB: "a", MOCK: "b" }, code: { label: "en Java", STUB: ["x"], MOCK: ["y"] }, memo: "m" };
 const w = (answer, withW, hint = "h") => ({ theme: "tests", level: 2, answer, confusion: withW ? { with: withW, hint } : undefined });
 
 test("une paire complète, dans les deux sens : aucune erreur", () => {
@@ -23,6 +23,11 @@ test("partenaire absent des grilles, sens inverse manquant, bulle vide", () => {
 test("#185 un partenaire qui n'est qu'un mot mystère est accepté", () => {
   assert.deepEqual(confusionErrors([w("STUB", "MOCK")], [pair], ["MOCK"]), []);
   assert.match(confusionErrors([w("STUB", "MOCK")], [pair]).join("\n"), /MOCK n'est dans aucune grille/);
+});
+
+test("homonyme : la paire reste dans sa branche", () => {
+  const errs = confusionErrors([w("STUB", "MOCK"), w("MOCK", "STUB")], [{ ...pair, theme: "poo" }]);
+  assert.match(errs.join("\n"), /rattachée à la branche « poo »/);
 });
 
 test("paire absente de confusions.json ou incomplète", () => {

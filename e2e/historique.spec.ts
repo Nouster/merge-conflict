@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { loadGrid, open, ordered, selectWord, solveWord, typeWord } from "./helpers";
+import { joker, loadGrid, open, ordered, selectWord, solveWord, typeWord } from "./helpers";
 import type { Word } from "../src/types";
 
 // #176 Historique par mot, enregistré sans rien afficher
@@ -21,7 +21,7 @@ test("chaque mot validé est noté : seul, avec un jeton, révélé, et ses erre
 
   // Lettre révélée sur la 1re case, puis le reste tapé
   await selectWord(page, g, tok);
-  await page.getByRole("button", { name: /^Révéler la lettre/ }).click();
+  await joker(page, "Lettre");
   await page.keyboard.type(tok.answer.slice(1));
   await page.keyboard.press("Enter");
 
@@ -32,7 +32,7 @@ test("chaque mot validé est noté : seul, avec un jeton, révélé, et ses erre
   await solveWord(page, g, err);
 
   await selectWord(page, g, rev);
-  await page.getByRole("button", { name: /^Révéler le mot/ }).click();
+  await joker(page, "Mot");
 
   const h = await history(page);
   expect(h[`poo:${tok.answer}`]).toMatchObject({ how: "token", seen: 1, errors: 0 });

@@ -14,7 +14,7 @@ export type { SoundSettings } from "./soundcore";
 const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
 const MASTER = 0.5;
 
-export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks" | "promo" | "lvmerge" | "tagline"
+export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "lint" | "merge" | "pt" | "rise" | "end" | "checks" | "promo" | "lvmerge" | "tagline"
   // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis
@@ -343,18 +343,20 @@ class Sound {
         this.note(b, 660, t + 0.02, 0.5, "triangle", 0.1, 3000, 0.005, 140);
         this.note(b, 990, t + 0.02, 0.45, "sine", 0.04, 3000, 0.005, 210);
         break;
-      case "merge": {
-        // modem 56k (≈ 1 s) puis jingle
-        [[697, 1209], [770, 1336], [852, 1477]].forEach(([a, z], k) => {
-          this.note(b, a, t + k * 0.09, 0.07, "sine", 0.05);
-          this.note(b, z, t + k * 0.09, 0.07, "sine", 0.05);
-        });
-        this.note(b, 2100, t + 0.35, 0.25, "sine", 0.04);
-        for (let k = 0; k < 6; k++) this.note(b, k % 2 ? 1300 : 2400, t + 0.6 + k * 0.05, 0.05, "square", 0.02, 4000);
-        this.hit(b, t + 0.9, 0.35, 0.07, "bandpass", 1800, 1);
-        [72, 76, 79, 83, 84].forEach((m, k) => this.note(b, this.mf(m), t + 1.35 + k * 0.08, 0.35, "triangle", 0.08, 4000));
+      case "lint": // scanner du linter : un tic par lettre, de plus en plus aigu si elle est juste, sourd si elle est fausse
+        this.note(b, arg < 0 ? 160 : 660 + arg * 60, t, 0.09, "square", 0.05, 4000);
         break;
-      }
+      case "pt": // #449 note douce : une icône ou une lettre (arg = hauteur MIDI)
+        this.bell(this.mf(arg), t, 0.075, 0.4);
+        break;
+      case "rise": // #449 le tronc doré monte vers le score
+        this.note(b, this.mf(45), t, 0.6, "sine", 0.25, 8000, 0.006, 330);
+        break;
+      case "merge": // #449 merge final : un coup franc (grosse caisse, accord, clochettes)
+        this.note(b, this.mf(36), t, 0.5, "sine", 0.9, 8000, 0.006, 40);
+        [60, 64, 67, 72].forEach((m) => this.note(b, this.mf(m), t, 1.6, "triangle", 0.13, 4000));
+        [79, 84, 88, 91].forEach((m, k) => this.bell(this.mf(m), t + 0.08 + k * 0.07, 0.16, 1.2));
+        break;
       case "checks": {
         // « All checks have passed » : accord majeur, puis un tintement par case dorée (arg = nombre de cases)
         [72, 76, 79].forEach((m, k) => this.note(b, this.mf(m), t + k * 0.04, 0.55, "triangle", 0.06, 4000));

@@ -29,14 +29,18 @@ export interface Grid {
   words: Word[];
 }
 
-/** Comment la grille est vérifiée : lettre par lettre, mot par mot, ou seulement au « git merge ». */
-export type CheckMode = "letter" | "word" | "merge";
+/** Ce que montre un commit faux : les lettres fausses en rouge, ou seulement que le mot est faux. */
+export type CheckMode = "letter" | "word";
 
 export interface LevelRules {
   level: number;
   name: string;
   check: CheckMode;
   tokens: number;
+  /** #443 Points perdus à chaque mot faux. */
+  penalty: number;
+  /** #443 Linter proposé dans le panneau « Debug ◆ ». */
+  linter: boolean;
   summary: string;
 }
 

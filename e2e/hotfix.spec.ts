@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { DAY, MIDNIGHT, T0, T1, commitWord, incident, seedHotfix, startHotfix, stored, wrong } from "./hotfix-helpers";
+import { DAY, KEY, MIDNIGHT, T0, T1, asGrid, commitWord, incident, seedHotfix, startHotfix, stored, wrong } from "./hotfix-helpers";
 import { endOfDay } from "../src/hotfixcore";
+import { joker, selectWord } from "./helpers";
 
 // #173 Mode Hotfix : incidents de prod, grille de 6 mots chronométrée (ordinateur)
 
@@ -283,4 +284,28 @@ test("notifications d'incident : coupées par défaut, la permission n'est deman
   await expect.poll(() => page.evaluate(() => (window as unknown as { __asked: number }).__asked)).toBe(1);
   // permission refusée : l'interrupteur revient sur non
   await expect(sw).toHaveAttribute("aria-checked", "false");
+});
+
+test("#443 le linter ne se paie qu'en jetons : sans jeton il est grisé, et le score ne bouge pas", async ({ page }) => {
+  await seedHotfix(page);
+  await page.goto("./#/");
+  await expect(page.locator("button.gg-hotfix")).toBeVisible();
+  // Incident du jour passé au niveau 2 : le niveau 1 n'a pas de linter
+  await page.evaluate((key) => {
+    const s = JSON.parse(localStorage.getItem(key)!);
+    for (const i of s.incidents) i.level = 2;
+    localStorage.setItem(key, JSON.stringify(s));
+  }, KEY);
+  await page.reload();
+  const inc = await startHotfix(page);
+  expect(inc.level).toBe(2);
+  await selectWord(page, asGrid(inc), inc.words[0]);
+  await page.keyboard.type(inc.words[0].answer[0]);
+  await joker(page, "Linter"); // Alternant·e : un seul jeton
+  await expect(page.locator(".hc-tok strong")).toHaveText("◇");
+  await page.locator(".dbg-btn").click();
+  const lint = page.locator(".dbg-item", { hasText: "Linter" });
+  await expect(lint).toBeDisabled();
+  await expect(lint).toContainText("◆1");
+  await expect(page.locator(".hc-score strong")).toHaveAttribute("data-target", "0");
 });

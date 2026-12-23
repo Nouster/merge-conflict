@@ -10,7 +10,7 @@ async function commitWrong(page: Page, g: ReturnType<typeof loadGrid>, w: (typeo
   await page.keyboard.press("Enter");
 }
 
-for (const level of [1, 2]) {
+for (const level of [1, 2, 3]) {
   test(`niveau ${level} : marqueurs après un commit faux, gardés pendant la correction, retirés au commit juste`, async ({ page }) => {
     const g = loadGrid("poo", level);
     const w = ordered(g)[0];
@@ -51,26 +51,6 @@ test("le cadre entoure exactement le mot, les marqueurs restent dans le plateau"
   }
 });
 
-test("niveau 3 : chaque mot en conflit après le git merge garde ses marqueurs", async ({ page }) => {
-  const g = loadGrid("poo", 3);
-  const words = ordered(g);
-  await open(page, g);
-  // un mot faux sur une case qui n'appartient qu'à lui
-  const key = (r: number, c: number) => `${r},${c}`;
-  const cellsOf = (w: (typeof words)[0]) => [...w.answer].map((_, i) => (w.dir === "across" ? [w.row, w.col + i] : [w.row + i, w.col]) as [number, number]);
-  const count = new Map<string, number>();
-  for (const w of words) for (const c of cellsOf(w)) count.set(key(...c), (count.get(key(...c)) ?? 0) + 1);
-  const bad = words.find((w) => cellsOf(w).some((c) => count.get(key(...c)) === 1))!;
-  const i = cellsOf(bad).findIndex((c) => count.get(key(...c)) === 1);
-  for (const w of words) await typeWord(page, g, w, w === bad ? bad.answer.slice(0, i) + (bad.answer[i] === "Z" ? "Y" : "Z") + bad.answer.slice(i + 1) : w.answer);
-  await page.getByRole("button", { name: "git merge" }).click();
-  await expect(page.locator(".cf-frame")).toHaveCount(1);
-  await expect(page.locator(".log .conflict-log")).toContainText(label(bad));
-  await typeWord(page, g, bad);
-  await page.getByRole("button", { name: "git merge" }).click();
-  await expect(page.locator(".cf-frame")).toHaveCount(0, { timeout: 3000 });
-});
-
 test("merge final et fin de partie : aucun marqueur ne reste", async ({ page }) => {
   const g = loadGrid("poo", 1);
   await open(page, g);
@@ -83,8 +63,8 @@ test("merge final et fin de partie : aucun marqueur ne reste", async ({ page }) 
   await expect(page.locator(".cf-frame")).toHaveCount(0, { timeout: 3000 });
 });
 
-test("#108 niveau 2 : les marqueurs arrivent après les étiquettes HEAD/main temporaires", async ({ page }) => {
-  const g = loadGrid("poo", 2);
+test("#108 niveau 3 : les marqueurs arrivent après les étiquettes HEAD/main temporaires", async ({ page }) => {
+  const g = loadGrid("poo", 3);
   await open(page, g);
   await commitWrong(page, g, ordered(g)[0]);
   await expect(page.locator(".fx-marker.ours")).toBeVisible();

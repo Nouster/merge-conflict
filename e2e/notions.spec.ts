@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { guessMystery, loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
+import { guessMystery, joker, loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
 
 // #21 Notions débloquées : mémorisées dans le navigateur, à part de la progression
 const KEY = "merge-conflict:notions:v1";
@@ -22,7 +22,7 @@ test("un mot révélé avec un jeton est débloqué", async ({ page }) => {
   const w = ordered(g1)[0];
   await open(page, g1);
   await page.locator(".clue-list li").first().click();
-  await page.getByRole("button", { name: /Révéler le mot/ }).click();
+  await joker(page, "Mot");
   expect((await unlocked(page)).poo).toEqual([w.answer]);
 });
 
@@ -36,7 +36,7 @@ test("un mot faux n'est pas débloqué", async ({ page }) => {
 
 test("le merge final trouvé est débloqué, une mauvaise proposition non", async ({ page }) => {
   await open(page, g1);
-  await guessMystery(page, "MAUVAIS");
+  await guessMystery(page, "Z".repeat(g1.mystery.answer.length));
   expect((await unlocked(page)).poo ?? []).toEqual([]);
   await guessMystery(page, g1.mystery.answer);
   expect((await unlocked(page)).poo).toEqual([g1.mystery.answer]);

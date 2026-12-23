@@ -37,8 +37,8 @@ test("accueil : petits checks sur le git graph, détail du niveau et règles", a
   // règles (#174 dans git help)
   await page.locator(".appnav .ab-me").click(); // #300 git help est dans le menu de l'avatar
   await page.getByRole("menuitem", { name: "git help" }).click();
-  await page.locator('.gh-cmd[data-help="checks"]').click();
-  await expect(page.locator("#gh-checks")).toContainText("grille-finie, max-2-erreurs et merge-anticipe (merge final trouvé avant d'avoir validé tous les mots)");
+  await page.getByRole("button", { name: /^Progresser/ }).click();
+  await expect(page.locator("#gh-progresser")).toContainText("Checks : grille finie, 2 erreurs au plus, merge trouvé avant le dernier mot.");
   await page.getByRole("button", { name: "Fermer git help" }).click();
   await noStar(page, "accueil");
 });

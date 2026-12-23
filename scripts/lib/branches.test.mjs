@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from "node:fs";
 const branches = JSON.parse(readFileSync(new URL("../../src/branches.json", import.meta.url), "utf8"));
 
 test("Web/API, Sécurité et IaC : couleurs de la maquette, branche feature/<id>, ouvertes", () => {
-  const want = { web: "#f778ba", securite: "#ffa657", iac: "#a2d955" };
+  const want = { web: "#ff5fae", securite: "#ff4d5e", iac: "#93a4bd" };
   for (const [id, color] of Object.entries(want)) {
     const b = branches.find((t) => t.id === id);
     assert.ok(b, id);
@@ -27,7 +27,7 @@ test("chaque branche a une couleur à elle et un identifiant unique", () => {
 test("Spring Boot : ouverte aux joueurs, couleur verte, grilles du niveau 1", () => {
   const b = branches.find((t) => t.id === "spring");
   assert.ok(b);
-  assert.equal(b.color, "#6db33f");
+  assert.equal(b.color, "#86c81e");
   assert.equal(b.branch, "feature/spring");
   assert.equal(b.available, true);
   for (const g of ["spring-1", "spring-1-2", "spring-1-3", "spring-1-4", "spring-1-5"]) assert.ok(existsSync(new URL(`../../src/grids/${g}.json`, import.meta.url)), g);

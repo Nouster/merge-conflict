@@ -21,7 +21,9 @@ export function confusionErrors(words, pairs, mysteries = []) {
       // partenaire mot mystère seulement : pas de sens inverse
     } else if (!partners.length) errors.push(`${where} : ${c.with} n'est dans aucune grille`);
     else if (!partners.some((p) => p.confusion?.with === w.answer)) errors.push(`${where} : ${c.with} n'a pas la confusion inverse (${c.with} → ${w.answer})`);
-    if (!pairOf(w.answer, c.with)) errors.push(`${where} : paire ${w.answer} / ${c.with} absente de content/confusions.json`);
+    const pair = pairOf(w.answer, c.with);
+    if (!pair) errors.push(`${where} : paire ${w.answer} / ${c.with} absente de content/confusions.json`);
+    else if (pair.theme !== w.theme) errors.push(`${where} : la paire ${w.answer} / ${c.with} est rattachée à la branche « ${pair.theme} », pas « ${w.theme} »`);
   }
   for (const p of pairs) {
     const name = p.words.join(" / ");
@@ -30,6 +32,7 @@ export function confusionErrors(words, pairs, mysteries = []) {
       continue;
     }
     for (const m of p.words) {
+      if (p.code?.[m]?.length && ![p.code[m]].flat().join("").trim()) errors.push(`paire ${name} : code de ${m} vide`);
       if (!p.def?.[m]?.trim()) errors.push(`paire ${name} : définition de ${m} manquante`);
       if (!p.code?.[m]?.length) errors.push(`paire ${name} : code de ${m} manquant`);
       if (p.extra && !p.extra[m]?.trim()) errors.push(`paire ${name} : ligne « ${p.extra.label} » de ${m} manquante`);

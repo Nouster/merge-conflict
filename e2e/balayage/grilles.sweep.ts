@@ -15,10 +15,9 @@ for (const g of allGrids()) {
     for (const [i, w] of words.entries()) {
       await selectWord(page, g, w);
       await typeText(page, info, w.answer);
-      if (g.level < 3) await submit(page, info);
+      await submit(page, info);
       if (i === Math.floor(words.length / 2)) await checkScreen(page, info, `${g.id}-milieu`);
     }
-    if (g.level === 3) await submit(page, info); // git merge, grille remplie
     await expect(page.locator(".clue-list li.done")).toHaveCount(g.words.length);
     await checkScreen(page, info, `${g.id}-grille-finie`, { shot: true });
 
@@ -34,7 +33,7 @@ for (const g of allGrids()) {
     }
 
     await guessMystery(page, g.mystery.answer);
-    await expect(page.locator("dialog.end")).toBeVisible();
+    await expect(page.locator("dialog.end")).toBeVisible({ timeout: 20_000 }); // fête et carte du merge final avant la fin
     await checkScreen(page, info, `${g.id}-fin`, { shot: true });
     expect(errors).toEqual([]);
   });

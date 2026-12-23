@@ -15,13 +15,6 @@ const commit = async (page: Page, g: Grid, w: Word, text: string) => {
 };
 /** Un mot faux de la bonne longueur, différent à chaque essai. */
 const wrong = (w: Word, n = 0) => String.fromCharCode(90 - n).repeat(w.answer.length);
-/** Faux seulement hors des croisements : les mots voisins restent justes, quelle que soit la disposition de la grille. */
-const wrongAlone = (g: Grid, w: Word) => {
-  const cells = new Set(
-    g.words.filter((o) => o !== w).flatMap((o) => [...o.answer].map((_, i) => (o.dir === "across" ? `${o.row},${o.col + i}` : `${o.row + i},${o.col}`))),
-  );
-  return [...w.answer].map((ch, i) => (cells.has(w.dir === "across" ? `${w.row},${w.col + i}` : `${w.row + i},${w.col}`) ? ch : ch === "Z" ? "Y" : "Z")).join("");
-};
 
 test("l'autre mot de la paire tapé : la bulle tout de suite, avec le bouton comparer", async ({ page }) => {
   await open(page, tests2);
@@ -83,6 +76,7 @@ test("carte git diff : définitions −/+, code, moyen mnémotechnique ; Compris
   await expect(dlg.locator(".dl.add").first()).toContainText("ce mot");
   await expect(dlg.locator(".hk")).toHaveText(["@@ définition @@", "@@ en Java @@"]);
   await expect(dlg.locator(".cmp-key")).toContainText("pour s'en souvenir");
+  for (const l of await dlg.locator(".dl").all()) await expect(l).toHaveCSS("opacity", "1");
   await expect(dlg.getByRole("button", { name: "Compris, je corrige" })).toBeFocused();
   // Les touches ne vont pas à la grille tant que la carte est ouverte
   await page.keyboard.press("Q");
@@ -120,6 +114,8 @@ test("« Voir la fiche » : la fiche du mot attendu, avec son git diff (cette no
   await expect(sec.locator(".dh")).toHaveText("diff --notions a/STUB b/MOCK");
   await expect(sec.locator(".dl.add").first()).toContainText("cette notion");
   await expect(sec.locator(".dl.del").first()).toContainText("à ne pas confondre");
+  // Les lignes doivent se voir : toContainText passe aussi sur un bloc transparent
+  for (const l of await sec.locator(".dl").all()) await expect(l).toHaveCSS("opacity", "1");
 });
 
 test("le fond de la carte la ferme", async ({ page }) => {
@@ -130,11 +126,12 @@ test("le fond de la carte la ferme", async ({ page }) => {
   await expect(page.getByRole("dialog", { name: "Ne pas confondre" })).toHaveCount(0);
 });
 
-test("niveau 3 : la bulle sur le premier conflit d'une paire après git merge", async ({ page }) => {
+test("niveau 3 : la bulle au 2e commit faux d'un mot d'une paire", async ({ page }) => {
   await open(page, git3);
   const reset = word(git3, "RESET");
-  for (const w of ordered(git3)) await typeWord(page, git3, w, w === reset ? wrongAlone(git3, w) : w.answer);
-  await page.keyboard.press("Enter");
+  await commit(page, git3, reset, wrong(reset, 0));
+  await expect(hint(page)).toHaveCount(0);
+  await commit(page, git3, reset, wrong(reset, 1));
   await expect(hint(page)).toContainText("hint: Ici, on déplace la branche en arrière : l'historique est réécrit.");
   await expect(hint(page).getByRole("button", { name: "Comparer RESET et REVERT" })).toBeVisible();
 });

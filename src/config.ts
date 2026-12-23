@@ -4,9 +4,9 @@ import { SCORE } from "./scorecore";
 import type { Grid, LevelRules, Theme } from "./types";
 
 export const LEVELS: LevelRules[] = [
-  { level: 1, name: "Niveau 1", check: "letter", tokens: 3, summary: "Définitions directes. Quand tu valides un mot faux, les lettres à corriger s'affichent en rouge." },
-  { level: 2, name: "Niveau 2", check: "word", tokens: 2, summary: "Définitions détournées. À la validation, tu sais seulement si le mot est juste ou faux." },
-  { level: 3, name: "Niveau 3", check: "merge", tokens: 1, summary: "Définitions en code. Rien n'est vérifié avant ton « git merge », qui ne part qu'avec une grille entièrement remplie : les mots justes sont validés, les faux passent en conflit (−30 chacun). Corrige-les et relance un merge." },
+  { level: 1, name: "Niveau 1", check: "letter", tokens: 3, penalty: 0, linter: false, summary: "Définitions directes. Au commit, les lettres fausses passent en rouge. Aucun point retiré, mais le combo repart à zéro." },
+  { level: 2, name: "Niveau 2", check: "letter", tokens: 2, penalty: SCORE.wordError, linter: true, summary: `Définitions détournées. Au commit, les lettres fausses passent en rouge. Mot faux : −${SCORE.wordError} et combo à zéro.` },
+  { level: 3, name: "Niveau 3", check: "word", tokens: 1, penalty: SCORE.wordError, linter: true, summary: `Définitions en code. Au commit, juste ou faux, sans détail. Mot faux : −${SCORE.wordError} et combo à zéro. Pour voir les lettres : le linter.` },
 ];
 
 /**
@@ -27,7 +27,7 @@ export const COMBO_MAX_STREAK = SCORE.combo.length - 1;
 /** #128 Mots validés d'affilée au palier maximal (git push --force) pour gagner un jeton de debug. */
 export const COMBO_TOKEN_WORDS = 2;
 
-export const TOKEN_COST = { letter: 1, check: 1, word: 2 };
+export const TOKEN_COST = { letter: 1, word: 2 };
 
 const modules = import.meta.glob<Grid>("./grids/*.json", { eager: true, import: "default" });
 // Seules les grilles des branches ouvertes sont jouables

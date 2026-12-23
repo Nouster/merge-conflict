@@ -1,23 +1,23 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { gained, ringFill, ringSteps } from "../../src/notionsbuttoncore.ts";
+import { gained, parseSeen, ringFill, ringSteps } from "../../src/notionsbuttoncore.ts";
 
-test("#435 anneau : un tour toutes les 10 notions, plein au palier", () => {
-  assert.equal(ringFill(0), 0);
-  assert.equal(ringFill(3), 0.3);
-  assert.equal(ringFill(10), 1);
-  assert.equal(ringFill(13), 0.3);
+const junior = { index: 2, name: "Junior", color: "#3fb950", done: 30, total: 60 };
+
+test("#450 anneau : avancée vers le prochain grade, plein au dernier", () => {
+  assert.equal(ringFill(junior), 0.5);
+  assert.equal(ringFill(null), 1);
 });
 
-test("#435 gain depuis la dernière visite", () => {
+test("#435 gain depuis la dernière visite, ancien format compris", () => {
   assert.equal(gained(null, 8), 0);
-  assert.equal(gained(5, 8), 3);
+  assert.equal(gained(parseSeen("5").n, 8), 3);
   assert.equal(gained(8, 0), 0);
+  assert.equal(parseSeen("x"), null);
 });
 
-test("#435 passage d'un palier : l'anneau se remplit puis repart", () => {
-  assert.deepEqual(ringSteps(0, 3), [0, 0.3]);
-  assert.deepEqual(ringSteps(8, 13), [0.8, 1, 0, 0.3]);
-  assert.deepEqual(ringSteps(8, 10), [0.8, 1]);
-  assert.deepEqual(ringSteps(10, 13), [0, 0.3]);
+test("#450 étapes : même grade, promotion, ancienne valeur", () => {
+  assert.deepEqual(ringSteps({ n: 20, g: 2, d: 15 }, junior), [0.25, 0.5]);
+  assert.deepEqual(ringSteps({ n: 20, g: 1, d: 20 }, junior), [1, 0, 0.5]);
+  assert.deepEqual(ringSteps({ n: 20 }, junior), [0, 0.5]);
 });

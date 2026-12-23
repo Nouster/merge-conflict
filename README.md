@@ -17,17 +17,17 @@ Chaque thème (une « branche ») propose 3 grilles de difficulté croissante. L
 
 | Niveau | Définitions | Vérification | Jetons |
 |---|---|---|---|
-| 1 | directes | quand le joueur valide le mot ; les lettres fausses s'affichent | 5 |
-| 2 | détournées | quand le joueur valide le mot ; juste ou faux, sans détail | 3 |
-| 3 | en code | seulement au `git merge`, pour toute la grille | 2 |
+| 1 | directes | quand le joueur valide le mot ; les lettres fausses s'affichent | 3 |
+| 2 | détournées | quand le joueur valide le mot ; les lettres fausses s'affichent | 2 |
+| 3 | en code | quand le joueur valide le mot ; juste ou faux, sans détail | 1 |
 
 Le joueur tape librement : rien n'est vérifié à la frappe. Une erreur n'est comptée qu'à la validation (bouton « Valider » ou touche Entrée), et revalider la même proposition fausse ne compte pas deux fois.
 
 **Points**
 - Mot trouvé : 50 + 10 par lettre, multiplié par le combo (jusqu'à ×3 en enchaînant les mots sans erreur).
 - Merge final : jamais révélé, le joueur le reconstitue avec les cases dorées. 300 + jusqu'à 700 de bonus selon la part de la grille encore vide. Mauvaise proposition : −100. La grille n'est terminée qu'une fois le merge final trouvé.
-- Jetons de debug ◆ : révéler une lettre (1), vérifier un mot sans compter d'erreur (1), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points. On part avec 3, 2 ou 1 jeton selon le niveau ; tenir ×3 pendant 2 mots en rapporte un par grille (ensuite +100 points) ; 5 jetons au maximum, le surplus devient des points.
-- Erreurs (mot validé faux) : niveau 1, combo remis à zéro ; niveau 2, −20 ; niveau 3, −30 par mot en conflit au merge.
+- Jetons de debug ◆, derrière le bouton « Debug ◆ » : révéler une lettre (1), linter un mot aux niveaux 2 et 3 (1, ou −100 points sans jeton ; montre les lettres justes et fausses déjà tapées, sans compter d'erreur), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points. On part avec 3, 2 ou 1 jeton selon le niveau ; tenir ×3 pendant 2 mots en rapporte un par grille (ensuite +100 points) ; 5 jetons au maximum, le surplus devient des points.
+- Erreurs (mot validé faux) : niveau 1, combo remis à zéro ; niveaux 2 et 3, −50 en plus.
 - Checks (comme une CI) : ✓ grille finie · ✓ 2 erreurs au plus · ✓ merge final trouvé avant la fin de la grille.
 
 La progression (records, checks) reste dans le navigateur du joueur.
@@ -35,8 +35,9 @@ La progression (records, checks) reste dans le navigateur du joueur.
 **Animations** (dans l'univers du dev, sans son) :
 - accueil : le git graph se dessine à la première ouverture de la visite (main, puis chaque branche) ; au retour d'une partie, le niveau qui vient de changer s'anime (checks un à un, record) et une branche terminée se merge dans main ;
 - mot validé : chaque lettre est une étape d'une pipeline de CI qui passe au vert, badge `build | passing` ; chaque case reçoit l'icône merge de GitHub, qui reste dans son coin ;
-- lettres fausses (niveau 1) : la pipeline s'arrête en rouge sur la première lettre fausse, badge `build | failing` ;
-- mot faux (niveau 2) et conflits du `git merge` (niveau 3) : marqueurs `<<<<<<<` / `>>>>>>>` autour du mot ;
+- lettres fausses (niveaux 1 et 2) : la pipeline s'arrête en rouge sur la première lettre fausse, badge `build | failing` ;
+- mot faux (niveau 3) : marqueurs `<<<<<<<` / `>>>>>>>` autour du mot ;
+- linter : un faisceau balaie le mot, les lettres tapées se retournent une à une (un tic par lettre), le prix s'envole vers son compteur, et un tampon « lint clean ✓ » tombe si tout est juste ;
 - merge final : un terminal affiche la sortie du `git push` sur la branche de la grille, puis la pull request passe de *Open* à *Merged* (« Merge pull request » se presse tout seul) et le mot arrive comme un diff ; une mauvaise proposition est refusée dans le même terminal (`! [rejected]`, en rouge) et la carte tremble ;
 - fin de partie (grille complète et merge final trouvé) : un bandeau `✓ Deployed to production` avec le bonus du merge final ; trouvé tôt, le déploiement attend la fin de la grille ;
 - écran de fin : un run de CI (`Build #N · titre`), les 3 conditions sont 3 jobs (`grille-finie`, `max-2-erreurs`, `merge-anticipe`) qui passent ou échouent l'un après l'autre, puis le score défile.

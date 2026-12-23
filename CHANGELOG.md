@@ -4,6 +4,28 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
+## v2.2.0 · Debug & Final Merge
+
+- fix: The home screen now shows the first branches as soon as you arrive; the rest still animates as you scroll
+- fix: The best streak tier on the end screen, such as git push --force, is no longer cut off on phones
+- fix: Finding the final merge before the grid is complete now keeps you on the grid, centred on your screen, instead of jumping down to the merge card
+- feat: Each branch now tints the background of its grids, with brighter branch colors and a discreet circuit around the grid that lights up as you find words
+- feat: git help is now four short themes to open (Jouer, Compter, Progresser, Revoir), with an animated combo demo and every hint you missed ready to read again
+- feat: New one-time hints for your first unlocked notion, the linter, challenges and the Hotfix mode
+- feat: The final merge is now typed with the game keyboard: tap « ◆ merge final », fill the slots and push. Your phone keyboard stays closed, and the merged pull request plays in front of the grid: tap it to skip ahead
+- feat: You can also tap the final merge card below the grid, the one with the empty slots, to start typing
+- fix: The « Ne pas confondre » comparisons show their text again, and only on cards of their own branch (the Java « Index » card no longer shows the SQL one)
+- feat: A right word now sends Git icons flying to your score, which climbs as they land
+- feat: Finding the final merge drops its letters into the yellow cells, at no cost, then golden branches carry the bonus to your score
+- fix: The ring on the Notions button now shows how close you are to your next grade, and the button names it
+- fix: The « Le savais-tu ? » card now keeps to the fact itself: points and combo are no longer in its title
+- feat: A single « Debug ◆ » button next to the clue now opens your helpers: a letter, the linter or the whole word. It stays within reach on phones too
+- feat: The linter now scans your word letter by letter and stamps « lint clean ✓ » when everything is right. Out of tokens? It costs 100 points instead (in a Hotfix, tokens only)
+- feat: Level 2 now shows wrong letters in red when you commit, and a wrong word costs 50 points
+- feat: Level 3 now checks each word as you commit it, instead of the whole grid at once: right or wrong, no details, and a wrong word costs 50 points
+- feat: `git help` has a new « Points » section: what a word is worth, and what mistakes and help cost
+- fix: « git reset --hard » now always shows when you lose a streak, even if you play fast
+
 ## v2.1.1 · Polish & Fixes
 
 - fix: On the git graph, an open level no longer repeats its « ✓ merged » badge: the merge commit at the bottom already shows it
