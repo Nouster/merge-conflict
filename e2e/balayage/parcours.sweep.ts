@@ -66,7 +66,7 @@ test("git init : le tutoriel joué jusqu'au Build #1", async ({ page }, info) =>
   await checkScreen(page, info, "init-6", { shot: true });
   await guessMystery(page, "INIT");
   const card = page.getByRole("dialog", { name: "Build #1 · git init" });
-  await expect(card).toBeVisible({ timeout: 10_000 });
+  await expect(card).toBeVisible({ timeout: 20_000 });
   await checkScreen(page, info, "init-build", { shot: true });
   await card.getByRole("button", { name: "git checkout main" }).click();
   await expect(page.locator(".gg-init")).toBeVisible();

@@ -138,7 +138,9 @@ const LINT_STEP = 130;
 const LINT_HOLD = 2600;
 const LINT_CLASSES = ["fx-lint", "lint-ok", "lint-ko"];
 /** Push du merge final : instant de la fusion, durée totale, puis temps pendant lequel la carte reste au premier plan. */
-const MERGE_AT = 2350, PUSH_MS = MERGE_AT + 1300, CARD_HOLD_MS = 1600;
+const MERGE_AT = 1600, PUSH_MS = MERGE_AT + 800, CARD_HOLD_MS = 1600;
+/** La carte n'attend pas la fin de la fête : elle s'ouvre dès que les points sont arrivés au score. */
+const CARD_LEAD_MS = 700;
 const KEYBOARD = ["AZERTYUIOP", "QSDFGHJKLM", "⌫WXCVBN⏎"]; // effacer à gauche, valider à droite : impossible de les confondre
 
 export class Game {
@@ -193,6 +195,7 @@ export class Game {
   private cardPending = false;
   private cardBackdrop: HTMLElement | null = null;
   private cardBackY = 0;
+  private showEnd: (() => void) | null = null;
   private logList!: HTMLElement;
   private toast!: HTMLElement;
   private fact!: { box: HTMLElement; title: HTMLElement; text: HTMLElement; more: HTMLButtonElement; mot: string; theme: string };
@@ -1003,7 +1006,7 @@ export class Game {
   private openCard() {
     if (!this.root.isConnected) return;
     closeBubble();
-    const backdrop = this.cardBackdrop = h("div", { class: "merge-backdrop", "aria-hidden": "true", onclick: () => this.closeCard() });
+    const backdrop = this.cardBackdrop = h("div", { class: "merge-backdrop", "aria-hidden": "true", onclick: () => this.skipCard() });
     const box = this.mysteryBox;
     box.before(backdrop);
     box.classList.add("as-overlay");
@@ -1012,7 +1015,7 @@ export class Game {
     box.setAttribute("aria-label", "Merge final");
     box.tabIndex = -1;
     box.scrollTop = 0;
-    box.onclick = () => this.closeCard();
+    box.onclick = () => this.skipCard();
     document.documentElement.classList.add("merge-card");
     box.focus({ preventScroll: true });
   }
@@ -1034,9 +1037,15 @@ export class Game {
     else this.paintSelection();
   }
 
+  /** Le joueur passe la carte : grille finie, l'écran de fin arrive tout de suite. */
+  private skipCard() {
+    this.closeCard();
+    this.showEnd?.();
+  }
+
   private cardKey(e: KeyboardEvent) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === "Escape" || e.key === "Enter" || e.key === " ") this.closeCard();
+    if (e.key === "Escape" || e.key === "Enter" || e.key === " ") this.skipCard();
     e.preventDefault(); // le focus reste sur la carte (Tab)
   }
 
@@ -1624,13 +1633,13 @@ export class Game {
         this.inFlight += bonus;
         this.hudPrev.score = this.score;
         const party = this.celebrateMerge(golds, bonus);
-        duration = party + PUSH_MS;
+        duration = party - CARD_LEAD_MS + PUSH_MS;
         // La saisie attend : la carte va s'ouvrir par-dessus la grille
         this.cardPending = true;
         document.documentElement.classList.add("merge-cine");
-        this.fx.later(party, () => this.playCard(gridDone));
+        this.fx.later(party - CARD_LEAD_MS, () => this.playCard(gridDone));
       }
-      if (gridDone) this.finish(duration + 300);
+      if (gridDone) this.finish(duration + 300, 1200);
     } else {
       this.score -= SCORE.mysteryWrong;
       this.refreshStats();
@@ -1649,7 +1658,7 @@ export class Game {
 
   // ───────────────────────────── fin de partie
 
-  private finish(delay = 900) {
+  private finish(delay = 900, endAfter = 1800) {
     if (this.finished) return;
     document.documentElement.classList.add("typing-off"); // partie finie : plus de clavier
     this.closeMerge();
@@ -1662,13 +1671,14 @@ export class Game {
     const stars = 1 + (this.errors <= 2 ? 1 : 0) + (this.mysteryEarly ? 1 : 0);
     // #142 La partie est vraiment finie (grille complète et merge final trouvé) : mise en production, puis l'écran de fin
     this.fx.later(delay, () => this.deployBanner());
-    setTimeout(
-      () => {
-        this.closeCard();
-        this.onFinish({ score: this.score, stars, errors: this.errors, tokensLeft: this.tokens, mysteryEarly: this.mysteryEarly, bestStreak: this.bestStreak, durationMs, mysteryMs: this.mysteryMs, wordTimesMs: [...this.wordTimesMs] });
-      },
-      delay + (reducedMotion() ? 900 : 1800),
-    );
+    const end = () => {
+      if (this.showEnd !== end) return;
+      this.showEnd = null;
+      this.closeCard();
+      this.onFinish({ score: this.score, stars, errors: this.errors, tokensLeft: this.tokens, mysteryEarly: this.mysteryEarly, bestStreak: this.bestStreak, durationMs, mysteryMs: this.mysteryMs, wordTimesMs: [...this.wordTimesMs] });
+    };
+    this.showEnd = end;
+    setTimeout(end, delay + (reducedMotion() ? 900 : endAfter));
   }
 
   /** #142 Bandeau « Deployed to production » avec le bonus du merge final, dans la carte du merge final. */
@@ -2240,26 +2250,26 @@ export class Game {
       return l;
     };
     line("cmd", 0, "$ git push origin ", h("b", {}, ref));
-    line("dim", 250, `Enumerating objects: ${n}, done.`);
+    line("dim", 170, `Enumerating objects: ${n}, done.`);
     const bar = h("i");
     const pct = h("span", { class: "ok" }, still ? `100% (${n}/${n})` : `0% (0/${n})`);
-    line("progress", 450, "Writing objects: ", h("span", { class: "pt-bar", "aria-hidden": "true" }, bar), pct);
+    line("progress", 300, "Writing objects: ", h("span", { class: "pt-bar", "aria-hidden": "true" }, bar), pct);
     if (still) bar.style.width = "100%";
     else
       for (let i = 1; i <= 8; i++)
-        this.fx.later(450 + i * 90, () => {
+        this.fx.later(300 + i * 60, () => {
           const k = Math.round((i / 8) * n);
           bar.style.width = `${(i / 8) * 100}%`;
           pct.textContent = `${Math.round((i / 8) * 100)}% (${k}/${n})`;
         });
-    line("dim", 1250, "To github.com:dev/merge-conflict.git");
-    line("ref", 1250, `   ${fakeHash()}..${fakeHash()}  ${ref} -> ${ref}`);
+    line("dim", 850, "To github.com:dev/merge-conflict.git");
+    line("ref", 850, `   ${fakeHash()}..${fakeHash()}  ${ref} -> ${ref}`);
 
     // La PR : déjà dans la carte si la grille est validée, ouverte maintenant si le merge final est trouvé tôt
     const pr = this.prReady ?? this.prCard(false);
     const early = !this.prReady;
     this.prReady = pr;
-    const openAt = still ? 0 : 1600, pressAt = still ? 0 : 2100, mergeAt = still ? 0 : MERGE_AT;
+    const openAt = still ? 0 : 900, pressAt = still ? 0 : 1350, mergeAt = still ? 0 : MERGE_AT;
     if (early) {
       const show = () => {
         term.after(pr.head);
@@ -2305,7 +2315,7 @@ export class Game {
       pr.button.classList.remove("press");
       merge();
     });
-    this.refreshStats(mergeAt + 1200);
+    this.refreshStats(mergeAt + 600);
     return PUSH_MS;
   }
 

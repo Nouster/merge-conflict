@@ -80,6 +80,18 @@ test("grille finie d'abord : la saisie s'ouvre seule, carte « Deployed », puis
   await expect(page.locator(".mystery.as-overlay")).toHaveCount(0);
 });
 
+test("grille finie : toucher la carte passe tout de suite à l'écran de fin", async ({ page }) => {
+  await open(page, g);
+  for (const w of ordered(g)) await solveWord(page, g, w);
+  await expect(page.locator(".merge-bar")).toBeFocused();
+  await page.keyboard.type(answer);
+  await page.keyboard.press("Enter");
+  const card = page.getByRole("dialog", { name: "Merge final" });
+  await card.click();
+  await expect(page.locator("dialog.end")).toBeVisible({ timeout: 1000 });
+  await expect(card).toHaveCount(0);
+});
+
 test("animations réduites : ni entrée animée de la carte ni pulsation du bouton", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, g);

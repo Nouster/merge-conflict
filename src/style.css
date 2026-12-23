@@ -2378,6 +2378,8 @@ html.reduce-motion :is(.sv-ok, .sv-dash, .sv-toast, .sv-cloud, .sv-sheet) { anim
 .mystery.as-overlay, .mystery.as-overlay.pr-merged { position: fixed; left: 10px; right: 10px; top: 12vh; margin: 0 auto; max-width: 620px; max-height: 80vh; overflow-y: auto; overscroll-behavior: contain; z-index: 40; background: var(--bg2); box-shadow: 0 0 30px rgba(130, 80, 223, .5); animation: cardin .3s ease-out; }
 .mystery.as-overlay > .hint, .mystery.as-overlay > .slots { display: none; }
 .mystery.as-overlay:focus { outline: none; }
+@media (pointer: fine) { .mystery.as-overlay::after { content: "cliquer ou Échap pour passer"; } }
+.mystery.as-overlay::after { content: "toucher pour passer"; display: block; margin-top: .6rem; text-align: center; font: .72rem var(--mono); color: var(--muted); }
 @keyframes cardin { from { opacity: 0; transform: translateY(30px); } }
 .merge-card .tip-bubble, .merge-card .tip-ring { visibility: hidden !important; }
 html.reduce-motion .mystery.as-overlay { animation: none; }

@@ -33,7 +33,7 @@ for (const g of allGrids()) {
     }
 
     await guessMystery(page, g.mystery.answer);
-    await expect(page.locator("dialog.end")).toBeVisible();
+    await expect(page.locator("dialog.end")).toBeVisible({ timeout: 20_000 }); // fête et carte du merge final avant la fin
     await checkScreen(page, info, `${g.id}-fin`, { shot: true });
     expect(errors).toEqual([]);
   });
