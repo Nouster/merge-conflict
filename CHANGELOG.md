@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: Each branch now tints the background of its grids, with brighter branch colors and a discreet circuit around the grid that lights up as you find words
 - feat: git help is now four short themes to open (Jouer, Compter, Progresser, Revoir), with an animated combo demo and every hint you missed ready to read again
 - feat: New one-time hints for your first unlocked notion, the linter, challenges and the Hotfix mode
 - feat: The final merge is now typed with the game keyboard: tap « ◆ merge final », fill the slots and push. Your phone keyboard stays closed, and the merged pull request plays in front of the grid: tap it to skip ahead

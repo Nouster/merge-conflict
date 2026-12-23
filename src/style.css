@@ -154,6 +154,26 @@ h2.forkTitle::before { content: none; }
 .clue-text .n, .clue-list .n { font-family: var(--mono); color: var(--gold); font-weight: 700; margin-right: 0.3em; }
 
 .grid-wrap { display: flex; justify-content: center; }
+/* #463 Fond teinté par branche et circuit discret, dans les marges seulement */
+.grid-wrap.tinted { --panel: color-mix(in srgb, var(--br) 20%, #0d1117); position: relative; padding: 24px 5px 48px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--br) 40%, transparent); border-radius: 14px; }
+.tinted .board-wrap { z-index: 1; background: var(--panel); box-shadow: 0 0 0 4px var(--panel); }
+.circuit { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.cz { position: absolute; width: 220px; height: 220px; translate: -50% -50%; }
+.cz svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cz-line { stroke: #8b949e; stroke-width: 1.2; opacity: .1; }
+.cz.on .cz-line { stroke: var(--br); stroke-width: 1.5; opacity: .3; }
+.cz-flash { stroke: var(--br); stroke-width: 2; opacity: 0; }
+.cz.flash .cz-flash { animation: cz-flash 1s ease-out; }
+@keyframes cz-flash { from { opacity: 1; filter: drop-shadow(0 0 7px var(--br)); } to { opacity: 0; filter: drop-shadow(0 0 0 var(--br)); } }
+.cz0 { left: 7%; top: 14%; } .cz1 { left: 7%; top: 45%; } .cz2 { left: 7%; top: 78%; }
+.cz3 { left: 34%; top: calc(100% - 26px); } .cz4 { left: 66%; top: calc(100% - 26px); }
+.cz5 { left: 93%; top: 78%; } .cz6 { left: 93%; top: 45%; } .cz7 { left: 93%; top: 14%; }
+@media (max-width: 600px) {
+  .grid-wrap.tinted { margin-inline: -6px; padding-block: 44px; }
+  .cz { width: 154px; height: 154px; }
+  .cz0 { left: 9%; top: 26px; } .cz1 { left: 36%; top: 18px; } .cz2 { left: 64%; top: 28px; } .cz3 { left: 91%; top: 22px; }
+  .cz4 { left: 91%; top: calc(100% - 24px); } .cz5 { left: 64%; top: calc(100% - 18px); } .cz6 { left: 36%; top: calc(100% - 28px); } .cz7 { left: 9%; top: calc(100% - 22px); }
+}
 .grid {
   container-type: inline-size;
   display: grid; width: 100%;

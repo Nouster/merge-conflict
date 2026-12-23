@@ -5,6 +5,7 @@ import { trackFor } from "./musiccore";
 import { takeBonusTokens } from "./defis";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
+import { circuit } from "./circuit";
 import { avatarButton, capsule, closeProfileMenu, helpItem, type MenuItem } from "./appbar";
 import { closeCompare, isCompareOpen, openCompare } from "./confusion";
 import { closeBubble, showBubble } from "./tips";
@@ -202,6 +203,7 @@ export class Game {
   private fact!: { box: HTMLElement; title: HTMLElement; text: HTMLElement; more: HTMLButtonElement; mot: string; theme: string };
   private logCount!: HTMLElement;
   private subCount!: HTMLElement;
+  private circuit?: ReturnType<typeof circuit>; // #463 absent en hotfix
   private topObserver?: ResizeObserver;
   private hudPrev = { score: 0, tokens: -1, errors: 0 };
   private live!: HTMLElement;
@@ -361,6 +363,7 @@ export class Game {
         this.commit(w, w.pts);
       }
     this.streak = streak;
+    this.circuit?.update(this.words.filter((w) => w.solved).length, this.words.length, false);
     this.shownScore = this.score;
     this.prevStreak = this.streak;
     this.hudPrev = { score: this.score, tokens: this.tokens, errors: this.errors };
@@ -520,6 +523,13 @@ export class Game {
   }
 
   // ───────────────────────────── construction de l'interface
+
+  /** #463 Zone de la grille : teintée à la couleur de la branche, sauf en hotfix (ses gyrophares restent). */
+  private gridPanel(boardWrap: HTMLElement, theme: (typeof THEMES)[number] | undefined) {
+    if (this.hotfix || !theme) return h("div", { class: "grid-wrap" }, boardWrap);
+    this.circuit = circuit(theme.id);
+    return h("div", { class: "grid-wrap tinted", style: `--br: ${theme.color}` }, this.circuit.el, boardWrap);
+  }
 
   private build() {
     const g = this.grid;
@@ -758,7 +768,7 @@ export class Game {
       h(
         "div",
         { class: "layout" },
-        h("section", { class: "board" }, this.typing, h("div", { class: "grid-wrap" }, boardWrap), factBox, h("div", { class: "dock" }, this.toast, h("div", { class: "tools" }, this.validateBtn)), this.hotfix ? null : this.mysteryBox),
+        h("section", { class: "board" }, this.typing, this.gridPanel(boardWrap, theme), factBox, h("div", { class: "dock" }, this.toast, h("div", { class: "tools" }, this.validateBtn)), this.hotfix ? null : this.mysteryBox),
         h(
           "aside",
           { class: "side" },
@@ -1269,6 +1279,7 @@ export class Game {
       this.pipeSounds(w.cells.length);
       sound.sfx("ok", end, this.streak);
     }
+    this.lightCircuit(end);
     this.refreshStats(end);
     this.paintMystery();
     this.emit({ type: "solved", index: w.index, revealed: mode === "revealed" });
@@ -1289,6 +1300,14 @@ export class Game {
     } else if (!this.finished && this.words[this.current.word].solved) {
       this.nextWord(1);
     }
+  }
+
+  /** #463 Une zone du circuit s'allume à la fin de la pipeline du mot. */
+  private lightCircuit(end: number) {
+    const solved = this.words.filter((w) => w.solved).length;
+    const light = () => this.circuit?.update(solved, this.words.length, !reducedMotion());
+    if (end) this.fx.later(end, light);
+    else light();
   }
 
   /** #277 Série tenue à ×3 : un jeton par grille (sous le plafond de 5), ensuite +100 points. */
