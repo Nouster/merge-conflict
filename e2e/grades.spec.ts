@@ -84,13 +84,13 @@ test("profil : l'échelle git tag montre le tag en cours et le suivant, le reste
   await expect(cur).toContainText("10 notions découvertes");
   await expect(cur).toContainText("Prochain tag : Alternant·e à 25 · encore 15 notions");
   await expect(page.locator(".career-step.next")).toContainText("Alternant·e");
-  const fold = page.getByRole("button", { name: /11 grades à venir/ });
+  const fold = page.getByRole("button", { name: /11 grades à débloquer/ });
   await expect(page.locator(".career-fold:visible")).toHaveCount(1);
   await fold.click();
   await expect(page.locator(".career-step:visible")).toHaveCount(13);
   await expect(steps.nth(12)).toContainText("Core maintainer");
-  await expect(page.getByRole("button", { name: "replier" })).toHaveAttribute("aria-expanded", "true");
-  await page.getByRole("button", { name: "replier" }).first().click();
+  await expect(page.getByRole("button", { name: /replier/ })).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("button", { name: /replier/ }).first().click();
   await expect(page.locator(".career-step:visible")).toHaveCount(2);
   // git reset --hard (#300 dans Réglages) : on repart sans grade
   await page.goto("./#/reglages");
@@ -110,7 +110,7 @@ test("#189 une grille qui gagne des notions ne fait pas perdre un grade déjà o
   await page.goto("./#/profil");
   // #272 l'ancien grade Développeur·se devient le grade de même nom de l'échelle à 13, sans rétrograder
   await expect(page.locator(".career-step.done")).toHaveCount(3);
-  await expect(page.getByRole("button", { name: "✓ 3 grades passés · tout voir" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /✓ 3 grades passés.*voir/ })).toBeVisible();
   await expect(page.locator(".career-step.cur")).toContainText("v4.0.0");
   await expect(page.locator(".career-step.cur")).toContainText("Développeur·se");
   await expect(page.locator(".career-step.next")).toContainText("Confirmé·e");
