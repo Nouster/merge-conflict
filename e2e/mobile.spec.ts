@@ -393,3 +393,22 @@ test("grille quittée avant la fin, reprise au clavier à l'écran", async ({ pa
   await expect(page.locator(".cg-msg.show")).toHaveText("Grille reprise");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+for (const [width, height] of [[320, 640], [390, 844], [430, 932], [820, 1180]]) {
+  test(`téléphone ${width}×${height} : merge final trouvé tôt, la grille est centrée au-dessus du clavier`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    const g = loadGrid("poo", 1);
+    await open(page, g);
+    await guessMystery(page, g.mystery.answer);
+    await page.waitForTimeout(600);
+    const off = await page.evaluate(() => {
+      const r = document.querySelector(".board-wrap")!.getBoundingClientRect();
+      const top = document.querySelector<HTMLElement>(".topbar")!.offsetHeight;
+      const bottom = document.querySelector(".typing")!.getBoundingClientRect().top;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ideal = window.scrollY + r.top - top - Math.max(8, (bottom - top - r.height) / 2);
+      return Math.abs(window.scrollY - Math.min(max, Math.max(0, ideal)));
+    });
+    expect(off).toBeLessThanOrEqual(2);
+  });
+}
