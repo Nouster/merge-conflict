@@ -34,6 +34,10 @@ async function broken() {
   return false;
 }
 
+// Cloudflare Pages redirige « page.html » vers « page » : le navigateur refuse une réponse redirigée pour ouvrir
+// une page (le lien ne mène nulle part). On n'en garde que le contenu.
+const direct = async (res) => (res.redirected ? new Response(await res.blob(), { status: res.status, headers: res.headers }) : res);
+
 async function install() {
   const fresh = (f) => new Request(new URL(f, scope), { cache: "reload" });
   const page = await fetch(fresh("./"));
@@ -49,7 +53,7 @@ async function install() {
   );
   const repair = await broken();
   const cache = await caches.open(CACHE);
-  await Promise.all([...got, ["./", page]].map(([f, res]) => cache.put(new URL(f, scope), res)));
+  await Promise.all([...got, ["./", page]].map(async ([f, res]) => cache.put(new URL(f, scope), await direct(res))));
   if (repair) self.skipWaiting(); // écran vide : aucun bandeau « git pull » pour le demander
 }
 
