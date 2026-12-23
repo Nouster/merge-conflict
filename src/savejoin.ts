@@ -2,8 +2,9 @@
 // Chargé au retour de Google ou GitHub quand le compte n'est pas celui de l'appareil. Tant que le joueur n'a pas choisi,
 // rien ne change : ni la progression, ni le compte anonyme, ni la sauvegarde.
 import { h } from "./dom";
-import { acceptJoin, beginSignIn, dropJoin, getJoinSave, loadJoin, type Join } from "./online";
-import { NAMES, PROVIDERS, saveDialog, saveToast } from "./saveui";
+import { acceptJoin, beginSignIn, dropJoin, getJoinSave, loadJoin, type Join, type Provider } from "./online";
+import { reducedMotion } from "./fx";
+import { NAMES, PROVIDERS, providerButton, saveDialog, saveToast } from "./saveui";
 import { collect, joining, replaceBy } from "./savedoc";
 import { SAVE_SCHEMA, mergeSaves, parseSaveDoc, sameSave, type SaveDoc } from "./synccore";
 
@@ -52,7 +53,12 @@ export async function join(): Promise<"pulled" | "uptodate" | "saved" | null> {
 }
 
 /** Une question dont chaque réponse passe par le serveur : elle reste ouverte, avec la raison, si le réseau manque. */
-function ask(title: string, body: HTMLElement, answers: { label: string; cls?: string; run: () => Promise<void> }[]): Promise<boolean> {
+type Answer = { label: string; cls?: string; provider?: Provider; sub?: string; wait?: string; run: () => Promise<void> };
+
+/** Le temps que l'icône du jeu batte en vert avant que la question se ferme. */
+const BEAT_MS = 500;
+
+function ask(title: string, body: HTMLElement, answers: Answer[], icon?: HTMLElement): Promise<boolean> {
   return new Promise((resolve) => {
     let done = false;
     const out = h("p", { class: "sv-out", role: "status" });
@@ -63,17 +69,21 @@ function ask(title: string, body: HTMLElement, answers: { label: string; cls?: s
       else delete dialog.dataset.busy;
     };
     const buttons: HTMLButtonElement[] = answers.map((a) => {
-      const b = h("button", { class: `btn ${a.cls ?? ""}`, type: "button" }, a.label) as HTMLButtonElement;
+      const b = a.provider ? providerButton(a.provider, a.label, a.sub) : (h("button", { class: `btn ${a.cls ?? ""}`, type: "button" }, a.label) as HTMLButtonElement);
       b.addEventListener("click", () => {
         busy(true);
-        out.textContent = "Un instant…";
+        b.classList.add("busy");
+        out.textContent = a.wait ?? "Un instant…";
         a.run().then(
           () => {
             done = true;
-            dialog.close();
+            if (!icon || reducedMotion()) return dialog.close();
+            icon.classList.add("ok");
+            setTimeout(() => dialog.close(), BEAT_MS);
           },
           () => {
             busy(false);
+            b.classList.remove("busy");
             out.textContent = "Serveur injoignable : rien n'a changé. Réessaie.";
             b.focus();
           },
@@ -95,6 +105,10 @@ function ask(title: string, body: HTMLElement, answers: { label: string; cls?: s
       ...buttons,
       cancel,
     );
+    if (icon) {
+      dialog.classList.add("sv-new");
+      dialog.prepend(icon);
+    }
   });
 }
 
@@ -121,20 +135,27 @@ function askMerge(j: Join, account: SaveDoc, mine: number, after: number): Promi
 /** « Nouveau compte » : deux e-mails différents chez Google et GitHub font deux comptes. */
 function askNew(j: Join): Promise<boolean> {
   const other = PROVIDERS.find((p) => p !== j.provider);
-  const keep = { label: "Garder ce nouveau compte", run: () => acceptJoin(j, true) };
-  const none = `Ce compte ${NAMES[j.provider]} n'a pas encore de sauvegarde.`;
-  const say = (text: string) => h("div", { id: "sv-d" }, h("p", {}, text));
-  if (!other) return ask("Nouveau compte", say(none), [keep]);
-  return ask("Nouveau compte", say(`${none} Si tu as joué avec ${NAMES[other]}, essaie plutôt ${NAMES[other]}.`), [
-    {
-      label: `Continuer avec ${NAMES[other]}`,
-      cls: "primary",
-      run: async () => {
-        await beginSignIn(other, true);
-        dropJoin();
-        await new Promise(() => {}); // la page part chez l'autre fournisseur
+  const keep: Answer = { provider: j.provider, label: `Continuer avec ${NAMES[j.provider]}`, sub: "garder ce nouveau compte", run: () => acceptJoin(j, true) };
+  const none = `Aucune sauvegarde sur ce compte ${NAMES[j.provider]}.`;
+  const icon = h("img", { class: "sv-logo", src: `${import.meta.env.BASE_URL}icons/icon.svg`, alt: "", width: "72", height: "72" });
+  const say = (...more: string[]) => h("div", { id: "sv-d" }, h("p", {}, none), ...more.map((t) => h("p", {}, t)));
+  if (!other) return ask("Nouveau compte", say(), [keep], icon);
+  return ask(
+    "Nouveau compte",
+    say(`Tu as joué avec ${NAMES[other]} ?`),
+    [
+      {
+        provider: other,
+        label: `Continuer avec ${NAMES[other]}`,
+        wait: `Ouverture de ${NAMES[other]}…`,
+        run: async () => {
+          await beginSignIn(other, true);
+          dropJoin();
+          await new Promise(() => {}); // la page part chez l'autre fournisseur
+        },
       },
-    },
-    keep,
-  ]);
+      keep,
+    ],
+    icon,
+  );
 }
