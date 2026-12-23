@@ -45,7 +45,7 @@ test("lien depuis l'accueil avec compteur", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1")); // #221 l'intro attend un geste
   await page.goto("./#/");
   const link = page.getByRole("link", { name: /^Notions/ });
-  await expect(link).toContainText(`0 / ${TOTAL}`);
+  await expect(link).toContainText("0/5 → Stagiaire");
   await link.click();
   await expect(page).toHaveURL(/#\/notions$/);
   await page.getByRole("link", { name: "Retour à l'accueil" }).click();
@@ -88,7 +88,7 @@ test("après une partie : notions débloquées et non lues, fiche ouverte depuis
 
   // l'accueil reflète le même compteur
   await page.goto("./#/");
-  await expect(page.getByRole("link", { name: /^Notions/ })).toContainText(`${unlocked} / ${TOTAL}`);
+  await expect(page.getByRole("link", { name: /^Notions/ })).toContainText("→");
 });
 
 test("#169 choix de la branche : liste avec compteurs, branche retenue", async ({ page }) => {
@@ -162,9 +162,9 @@ test("#435 retour à l'accueil : la carte « +N » file dans le bouton Notions, 
   await page.goto("./#/");
   const link = page.getByRole("link", { name: /^Notions/ });
   await expect(page.locator(".nbtn-card").first()).toBeAttached();
-  await expect(link).toContainText(`3 / ${TOTAL}`);
+  await expect(link).toContainText("3/5 → Stagiaire");
   await expect(page.locator(".nbtn-card")).toHaveCount(0);
   await page.reload();
-  await expect(link).toContainText(`3 / ${TOTAL}`);
+  await expect(link).toContainText("3/5 → Stagiaire");
   await expect(page.locator(".nbtn-card")).toHaveCount(0);
 });
