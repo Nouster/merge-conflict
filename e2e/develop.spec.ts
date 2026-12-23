@@ -20,9 +20,9 @@ test("site develop : bandeau, titre et progression à part", async ({ page }) =>
   for (const k of keys) expect(k).toMatch(/^merge-conflict:develop:/);
 });
 
-test("site develop : le lien mène à la production", async ({ page }) => {
+test("site develop : le bandeau ne garde que le nom et le commit", async ({ page }) => {
   await page.goto("./");
-  await expect(page.locator(".envbar a")).toHaveAttribute("href", "../");
+  await expect(page.locator(".envbar")).toHaveText("Environnement de test · develope2e0000");
 });
 
 test("site develop : notions débloquées gardées à part de la production", async ({ page }) => {
