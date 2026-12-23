@@ -1757,7 +1757,9 @@ export class Game {
         replay("pop");
       }, 650);
     } else if (this.streak > prev && SCORE.combo[Math.min(this.streak, SCORE.combo.length - 1)] > SCORE.combo[Math.min(prev, SCORE.combo.length - 1)]) {
+      const reached = this.streak;
       window.setTimeout(() => {
+        if (this.streak < reached) return; // série perdue entre-temps : « git reset --hard » garde la place
         apply();
         replay("pop");
         // Le nom du palier est déjà dans la pastille : elle s'anime, le message dit juste le combo

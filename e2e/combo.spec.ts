@@ -65,6 +65,8 @@ test("série de 2 ou plus perdue : la chaîne tremble, puis « git reset --hard 
   await expect(gauge(page)).toHaveClass(/broken/);
   await expect(gauge(page).locator(".cg-msg.show")).toHaveText("git reset --hard · série de 3 perdue");
   await expect(gauge(page).locator(".cg-dot.on")).toHaveCount(0, { timeout: 3000 });
+  await page.waitForTimeout(700); // le message de palier du mot précédent, encore en attente, ne l'écrase pas
+  await expect(gauge(page).locator(".cg-msg")).toHaveText("git reset --hard · série de 3 perdue");
   await expect(page.locator(".fx-float", { hasText: "combo perdu" })).toHaveCount(0);
 });
 
