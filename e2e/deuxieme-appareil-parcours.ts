@@ -139,11 +139,17 @@ export function secondDevice(phone: boolean) {
     await page.goto("./");
     await signIn(page);
     const ask = page.getByRole("dialog", { name: "Nouveau compte" });
-    await expect(ask).toContainText("Ce compte Google n'a pas encore de sauvegarde. Si tu as joué avec GitHub, essaie plutôt GitHub.");
+    await expect(ask).toContainText("Aucune sauvegarde sur ce compte Google.");
+    await expect(ask).toContainText("Tu as joué avec GitHub ?");
+    // #433 Boutons aux couleurs des fournisseurs, l'autre compte en premier
+    await expect(ask.locator(".sv-go.brand")).toHaveText(["Continuer avec GitHub", "Continuer avec Googlegarder ce nouveau compte"]);
+    await expect(ask.getByRole("button", { name: /Google/ })).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(ask.getByRole("button", { name: "Continuer avec GitHub" })).toHaveCSS("background-color", "rgb(36, 41, 47)");
+    expect((await ask.getByRole("button", { name: /Google/ }).boundingBox())!.height).toBeGreaterThanOrEqual(48);
     await ask.getByRole("button", { name: "Continuer avec GitHub" }).click();
-    await expect(ask).toContainText("Ce compte GitHub n'a pas encore de sauvegarde.");
+    await expect(ask).toContainText("Aucune sauvegarde sur ce compte GitHub.");
     expect(save.rev).toBe(0);
-    await ask.getByRole("button", { name: "Garder ce nouveau compte" }).click();
+    await ask.getByRole("button", { name: "garder ce nouveau compte" }).click();
     await expect.poll(() => save.rev).toBe(1);
     expect(paths(server)).toContain("claim_ticket");
     expect((save.data as { grids: object }).grids).toEqual(played(2));

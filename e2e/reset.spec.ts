@@ -60,3 +60,16 @@ test("après confirmation : plus de stats, de progression ni de notions ; profil
   await expect(page.locator(".homenav")).toContainText(`0 / ${ficheCount()}`);
   await expect(page.locator(".ab-me .ab-name")).toHaveText("Nouster");
 });
+
+// #429 Session expirée : l'appareil reste synchronisé, le reset s'appliquera au compte à la reconnexion
+test("session expirée sur un appareil synchronisé : l'avertissement annonce tous les appareils", async ({ page }) => {
+  await seeded(page);
+  await page.addInitScript(() => {
+    localStorage.setItem("merge-conflict:online:v1", JSON.stringify({ linked: "github", uid: "u1", expired: true, pseudo: "Nouster", tag: "1234" }));
+    localStorage.setItem("merge-conflict:sync:v1", JSON.stringify({ uid: "u1", rev: 1 }));
+  });
+  await page.goto("./#/reglages");
+  await expect(page.locator(".pf-danger small")).toContainText("sur tous tes appareils");
+  await page.getByRole("button", { name: "git reset --hard" }).click();
+  await expect(page.getByRole("button", { name: "Confirmer : tout effacer sur tous tes appareils" })).toBeVisible();
+});

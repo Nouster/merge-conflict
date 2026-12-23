@@ -150,6 +150,8 @@ function offline(): Plugin {
       const files = [
         ...Object.keys(bundle).filter((f) => !f.endsWith(".map")),
         ...readdirSync(join(__dirname, "public", "icons")).map((f) => `icons/${f}`),
+        // Pages statiques de public/ (confidentialite.html, #430) : hors bundle, donc à lister à part
+        ...readdirSync(join(__dirname, "public")).filter((f) => f.endsWith(".html")),
       ].sort();
       const hash = createHash("sha256");
       for (const f of Object.keys(bundle).sort()) {

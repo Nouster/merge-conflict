@@ -141,6 +141,8 @@ export class Game {
   private bestStreak = 0;
   private errors = 0;
   private tokens: number;
+  /** Losanges du compteur : le plus grand stock tenu sur la grille, bonus compris. */
+  private tokenSlots = 0;
   /** #128 Mots validés d'affilée au palier maximal, depuis le dernier jeton gagné. */
   private topRun = 0;
   private tokenEarned = false;
@@ -252,6 +254,7 @@ export class Game {
       bestStreak: this.bestStreak,
       errors: this.errors,
       tokens: this.tokens,
+      tokenSlots: this.tokenSlots,
       topRun: this.topRun,
       tokenEarned: this.tokenEarned,
       comboToken: this.comboTokenGiven,
@@ -287,6 +290,7 @@ export class Game {
     // les ◆ gagnées depuis s'ajoutent, sous le plafond ; l'excédent devient des points
     const o = openingTokens(s.tokens, this.bonusTokens);
     this.tokens = o.tokens;
+    this.tokenSlots = Math.max(s.tokenSlots ?? this.rules.tokens, o.tokens);
     this.score += o.points;
     this.comboTokenGiven = s.comboToken === true;
     this.topRun = s.topRun;
@@ -419,7 +423,7 @@ export class Game {
     };
     return [
       { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
-      { icon: "book", label: "Notions", run: () => (location.hash = "#/notions") },
+      { icon: "cards", label: "Notions", run: () => (location.hash = "#/notions") },
       { icon: "history", label: "git log", right: `${n} anecdote${n > 1 ? "s" : ""}`, run: () => this.showLog() },
       helpItem(), // #300 git help quitte la barre du haut
       { icon: "sign-out", label: "Abandonner la grille", run: leave },
@@ -1609,7 +1613,8 @@ export class Game {
     this.hudBump(delay); // avant comboFx, qui oublie la série précédente
     this.tweenScore(delay);
     this.comboFx(delay);
-    this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(Math.max(0, this.rules.tokens - this.tokens)) || "—";
+    this.tokenSlots = Math.max(this.tokenSlots, this.rules.tokens, this.tokens);
+    this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(this.tokenSlots - this.tokens) || "—";
     this.stats.errors.textContent = String(this.errors);
     this.refreshHudTip();
     for (const b of this.tokenButtons) b.disabled = this.finished || Number(b.dataset.cost) > this.tokens;

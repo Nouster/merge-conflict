@@ -22,7 +22,7 @@ import { resetNgraph } from "./ngraph";
 import { resetTitles } from "./title";
 import { askNotificationPermission, resetHotfix } from "./hotfix";
 import { resetWordHistory } from "./wordhistory";
-import { countReset, signedIn, stamp } from "./syncstate";
+import { countReset, resetsAccount, signedIn, stamp } from "./syncstate";
 import { requestSync, saveRow, signOutRow } from "./saveui";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
@@ -547,7 +547,7 @@ function resetRow() {
   const out = h("p", { class: "pf-reset-out", role: "status" });
   let armed = false;
   const paint = () => {
-    btn.textContent = armed ? (signedIn() ? "Confirmer : tout effacer sur tous tes appareils" : "Confirmer : tout effacer") : "git reset --hard";
+    btn.textContent = armed ? (resetsAccount() ? "Confirmer : tout effacer sur tous tes appareils" : "Confirmer : tout effacer") : "git reset --hard";
     btn.classList.toggle("armed", armed);
     cancel.hidden = !armed;
   };
@@ -581,7 +581,7 @@ function resetRow() {
   return h(
     "div",
     { class: "pf-set pf-danger" },
-    h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks et notions${signedIn() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
+    h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks et notions${resetsAccount() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
     h("div", { class: "pf-reset-btns" }, cancel, btn),
     out,
   );

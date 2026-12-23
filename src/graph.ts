@@ -265,7 +265,8 @@ export function gitGraph(
             { class: "gg-txt" },
             own ? h("span", { class: "gg-hash" }, hashOf(`${t.id}${lv.level}`)) : h("span", { class: "gg-hash" }, "·······"),
             h("span", { class: "gg-msg" }, h("span", { class: "gg-prefix" }, `feat(${t.id}): `), `niveau ${lv.level}`),
-            info.full ? h("span", { class: "gg-pill mrg" }, `✓ merged ${info.done}/${info.total}`) : h("span", { class: `gg-pill${own ? " gold" : ""}` }, pillText(info)),
+            // badge « merged » seulement replié : déplié, le commit « Merge niveau-X » en bas dit déjà la même chose
+            info.full ? (open ? null : h("span", { class: "gg-pill mrg" }, `✓ merged ${info.done}/${info.total}`)) : h("span", { class: `gg-pill${own ? " gold" : ""}` }, pillText(info)),
             h("span", { class: "gg-caret", "aria-hidden": "true" }, open ? "▾" : "▸"),
             onLevelRow ? headBtn(open ? "HEAD" : "HEAD · Ouvrir ▸") : null,
           ),

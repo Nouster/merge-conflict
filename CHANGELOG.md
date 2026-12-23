@@ -4,7 +4,16 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
-## Upcoming · Next release
+## v2.1.1 · Polish & Fixes
+
+- fix: On the git graph, an open level no longer repeats its « ✓ merged » badge: the merge commit at the bottom already shows it
+- fix: During a grid, a spent bonus token now stays on the counter as an empty diamond (2 of 4, not 2 of 3)
+- fix: On your profile, past grades and grades still to unlock now open from clearly visible buttons
+- fix: The Notions button now wears a deck of cards instead of a book, and newly unlocked notions fly into it while a ring fills every ten
+- fix: The « Nouveau compte » window now has Google and GitHub buttons in their own colours, under the game icon
+- fix: The privacy policy now opens offline, like the rest of the game
+- fix: With the game open in two tabs, `git pull` no longer stays stuck on « Updating » in the second one
+- fix: When your session has expired, `git reset --hard` now warns that it erases your progress on all your devices
 
 ## v2.1.0 · Cloud Save
 

@@ -1,4 +1,5 @@
 // #170 Grades de carrière : débloquer des notions fait monter de Stagiaire à Core maintainer (13 grades, #272), quelle que soit la branche.
+import { octicon, type Octicon } from "./octicons";
 import { THEMES } from "./config";
 import { FIRST_MASTERED_GRADE, GRADE_DEFS, LAST, countFor, gradeIndex, isMastered, legacyGrade, thresholds, version, versionText } from "./careercore";
 import { loadWordHistory } from "./wordhistory";
@@ -352,8 +353,15 @@ export function careerCard(fillFrom?: (pct: number) => number): HTMLElement {
     h("span", { class: "career-nxt" }, ...(next ? ["Prochain tag : ", h("b", { style: `color: ${next.color}` }, next.name), ` à ${s.progress[nextI].total} · ${left(s.progress[nextI].total - count, nextI)}`] : ["Tu as atteint le plus haut grade."])),
   );
   const nextRow = next ? row(nextI, "next") : null;
-  const pastFold = h("button", { class: "career-fold", type: "button", "aria-expanded": "false" }, `✓ ${past.length} grade${past.length > 1 ? "s" : ""} passé${past.length > 1 ? "s" : ""} · tout voir`);
-  const futFold = h("button", { class: "career-fold", type: "button", "aria-expanded": "false" }, `🔒 ${fut.length} grade${fut.length > 1 ? "s" : ""} à venir`);
+  // #437 Les replis ont l'air de boutons : libellé et chevron ▸ des patch notes, qui pivote à l'ouverture
+  const fold = () => h("button", { class: "career-fold", type: "button", "aria-expanded": "false" });
+  const label = (b: HTMLElement, icon: Octicon, text: string) => b.replaceChildren(h("span", { class: "career-fic", "aria-hidden": "true", html: octicon(icon) }), h("span", { class: "career-ftx" }, text), h("span", { class: "career-chev", "aria-hidden": "true" }, "▸"));
+  const plural = (k: number) => (k > 1 ? "s" : "");
+  const pastText = `${past.length} grade${plural(past.length)} passé${plural(past.length)}`;
+  const pastFold = fold();
+  const futFold = fold();
+  label(pastFold, "check", pastText);
+  label(futFold, "lock", `${fut.length} grade${plural(fut.length)} à débloquer`);
   const list = h("ol", { class: "career", "aria-label": "Grades de carrière" }, ...past, curRow, nextRow, ...fut);
   const pastLis = [...list.querySelectorAll<HTMLElement>(".career-step.done")];
   const futLis = [...list.querySelectorAll<HTMLElement>(".career-step.fut")];
@@ -362,7 +370,7 @@ export function careerCard(fillFrom?: (pct: number) => number): HTMLElement {
     open = !open;
     for (const li of [...pastLis, ...futLis]) li.hidden = !open;
     for (const b of [pastFold, futFold]) b.setAttribute("aria-expanded", String(open));
-    pastFold.textContent = open ? "replier" : `✓ ${past.length} grade${past.length > 1 ? "s" : ""} passé${past.length > 1 ? "s" : ""} · tout voir`;
+    label(pastFold, "check", open ? "Replier les grades" : pastText);
     futFold.hidden = open;
     pastFold.hidden = past.length === 0 && !open;
   };

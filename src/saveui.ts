@@ -26,6 +26,12 @@ export const NAMES: Record<Provider, string> = { google: "Google", github: "GitH
 const ICONS: Record<Provider, string> = { google: GOOGLE, github: GITHUB };
 export const PROVIDERS: Provider[] = ["google", "github"];
 
+/** Bouton aux couleurs du fournisseur, logo à gauche ; `sub` : une précision sous le libellé. */
+export function providerButton(provider: Provider, label: string, sub?: string): HTMLButtonElement {
+  const text = h("span", { class: "sv-lbl" }, label, sub ? h("small", {}, sub) : null);
+  return h("button", { class: `sv-go brand ${provider}`, type: "button" }, h("span", { class: "sv-ic", "aria-hidden": "true", html: ICONS[provider] }), text) as HTMLButtonElement;
+}
+
 /** Où en est la connexion lancée sur cet appareil : rien, retour en cours, tout juste sauvegardée, ou récupérée (#406). */
 let phase: "idle" | "connecting" | "saved" | "pulled" = "idle";
 let redraw = () => {};
