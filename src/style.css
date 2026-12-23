@@ -391,7 +391,9 @@ dialog.end .ci-title h2 { margin: 0; font: 700 .95rem var(--sans); }
 .ci-tile { background: var(--bg); border: 1px solid #21262d; border-radius: 10px; padding: .5rem .65rem; min-width: 0; }
 .ci-tile b { display: flex; align-items: center; gap: .4rem; font: 800 1.4rem var(--mono); }
 .ci-tile.score b { color: #3fb950; }
-.ci-tile .cg-tier { font-size: .7rem; }
+/* #468 le palier passe sous le chiffre s'il ne tient pas à côté : « git push --force » n'est jamais coupé */
+.ci-streak b { flex-wrap: wrap; row-gap: 0; }
+.ci-streak .cg-tier { font-size: .7rem; max-width: 100%; white-space: normal; }
 .ci-l { display: block; font-size: .75rem; color: var(--muted); }
 dialog.end::backdrop { background: rgba(1, 4, 9, 0.75); }
 .merged { font-family: var(--mono); color: var(--ours); font-weight: 700; margin: 0; }
