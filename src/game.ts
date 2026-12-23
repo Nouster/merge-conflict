@@ -237,10 +237,10 @@ export class Game {
     // Hotfix : mêmes règles que le niveau, jetons selon le grade
     this.rules = hotfix ? { ...rules, tokens: hotfix.tokens } : opts.tokens !== undefined ? { ...rules, tokens: opts.tokens } : rules;
     this.tokens = this.rules.tokens;
-    // #214 Les ◆ gagnées avec les fiches testées s'ajoutent aux jetons de la grille suivante (ni Hotfix, ni git init)
+    // #214 Les ◆ gagnées avec les notions testées s'ajoutent aux jetons de la grille suivante (ni Hotfix, ni git init)
     if (!hotfix && opts.tokens === undefined) {
       this.bonusTokens = takeBonusTokens();
-      // #277 Plafond de 5 en main : l'excédent des fiches testées devient des points
+      // #277 Plafond de 5 en main : l'excédent des notions testées devient des points
       const o = openingTokens(this.tokens, this.bonusTokens);
       this.tokens = o.tokens;
       this.openingPoints = o.points;
@@ -270,7 +270,7 @@ export class Game {
     this.opts.duel?.start(this.elapsedMs);
     if (this.bonusTokens) {
       const kept = this.bonusKept, extra = this.openingPoints;
-      this.flashGauge(extra ? `◆ plein : ${kept ? `+${kept} jeton${kept > 1 ? "s" : ""} et ` : ""}+${extra} points` : `fiches testées : +${kept} jeton${kept > 1 ? "s" : ""} ◆`, "tok");
+      this.flashGauge(extra ? `◆ plein : ${kept ? `+${kept} jeton${kept > 1 ? "s" : ""} et ` : ""}+${extra} points` : `notions testées : +${kept} jeton${kept > 1 ? "s" : ""} ◆`, "tok");
     }
   }
 
@@ -384,7 +384,7 @@ export class Game {
     this.say("Grille reprise là où tu l'avais laissée.");
   }
 
-  /** #214 Jetons ◆ gagnés avec les fiches testées, ajoutés à cette grille. */
+  /** #214 Jetons ◆ gagnés avec les notions testées, ajoutés à cette grille. */
   private bonusTokens = 0;
   /** #277 Ceux qui tiennent sous le plafond, et les points de l'excédent. */
   private bonusKept = 0;
@@ -748,7 +748,7 @@ export class Game {
     this.toast = h("div", { class: "toast", role: "status", hidden: true, onclick: () => (this.toast.hidden = true) });
     const factTitle = h("p", { class: "fact-title" });
     const factText = h("p", { class: "fact-text" });
-    const factMore = h("button", { class: "fact-more", type: "button", hidden: true, onclick: () => openFiche(this.fact.theme, this.fact.mot, this.hotfix ? { hotfix: true } : { defi: { from: "grid" } }) }, "Voir la fiche →");
+    const factMore = h("button", { class: "fact-more", type: "button", hidden: true, onclick: () => openFiche(this.fact.theme, this.fact.mot, { hotfix: Boolean(this.hotfix) }) }, "Voir la fiche →");
     const factBox = h(
       "section",
       { class: "factcard empty", "aria-live": "polite" },
@@ -1364,7 +1364,7 @@ export class Game {
               "aria-label": `Ouvrir la fiche ${w.answer}`,
               onclick: (e: Event) => {
                 e.stopPropagation();
-                openFiche(w.theme, w.answer, this.hotfix ? { hotfix: true } : { defi: { from: "grid" } });
+                openFiche(w.theme, w.answer, { hotfix: Boolean(this.hotfix) });
               },
             },
             `git show ${hash}`,

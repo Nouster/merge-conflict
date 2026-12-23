@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import YAML from "yaml";
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 
 // #214 Aides des tests du vrai ou faux : lire les affirmations d'une fiche, préparer la progression
 
@@ -15,14 +15,16 @@ export function defisOf(theme: string, mot: string): Defi[] {
 /** Texte affiché d'une affirmation (sans le Markdown). */
 export const plain = (s: string) => s.replace(/`/g, "").replace(/\*\*/g, "");
 
-/** La bonne (ou la mauvaise) réponse à l'affirmation affichée dans la fiche ouverte. */
-export async function choiceFor(page: Page, theme: string, mot: string, right = true): Promise<{ label: "Vrai" | "Faux"; idx: number }> {
-  const shown = (await page.locator(".defi-q").innerText()).replace(/\s+/g, " ");
-  const defis = defisOf(theme, mot);
-  const idx = defis.findIndex((d) => shown.includes(plain(d.affirmation).replace(/\s+/g, " ")));
-  if (idx < 0) throw new Error(`affirmation introuvable : ${shown}`);
-  const good = defis[idx].reponse === "vrai";
-  return { label: good === right ? "Vrai" : "Faux", idx };
+/** Répond juste ou faux à la question du pipeline ; renvoie le nom de la notion et l'affirmation montrée. */
+export async function answerQuestion(page: Page, theme: string, mots: string[], right: boolean): Promise<string> {
+  await expect(page.locator(".np-vf")).toBeVisible();
+  const flat = (t: string) => plain(t).replace(/\s+/g, " ");
+  const shown = flat(await page.locator(".np-q p").innerText());
+  const d = mots.flatMap((m) => defisOf(theme, m)).find((x) => shown.includes(flat(x.affirmation)));
+  if (!d) throw new Error(`affirmation introuvable : ${shown}`);
+  const title = await page.locator(".np-q h2").innerText();
+  await page.getByRole("button", { name: (d.reponse === "vrai") === right ? "Vrai" : "Faux", exact: true }).click();
+  return title;
 }
 
 /** Notions débloquées (et état du vrai ou faux) au premier chargement. */

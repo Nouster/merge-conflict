@@ -1,21 +1,40 @@
-// #169 Page Notions : une branche (choisie avec « git checkout ») et un niveau (onglets) à la fois.
-// Jamais plus d'une douzaine de notions à l'écran ; les verrouillées ne montrent ni titre ni mot.
-import { LEVELS, THEMES, gridFor } from "./config";
+// #475 Page Notions : une collection de puces à allumer, et un pipeline de 5 vrai ou faux.
+// Une branche et un niveau à la fois (#169). Chaque réponse est enregistrée tout de suite ; `git push` n'est que la fête.
+import { BRANCH_LOGOS } from "./branchlogos";
+import { LEVELS, THEMES } from "./config";
+import { answerDefi, loadDefis } from "./defis";
+import { canAnswer, cardKey, statementIndex, statusOf } from "./defiscore";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
-import { fichesOf, openFiche } from "./fiche";
-import { defiStatus } from "./defis";
+import { ficheData, fichesOf, openFiche } from "./fiche";
 import { reducedMotion } from "./fx";
+import { levelsOf as gridLevels } from "./graph";
+import { levelUnlocked } from "./levelcore";
 import { isNotionRead, isNotionUnlocked, takeNewlyFullLevels } from "./notions";
+import { breakable, chipStatus, gaugeDots, orderChips, pickPipeline } from "./notionscore";
+import { gaugeEl, notionsHead, roundEl, roundsEl, setGauge, termButton, type Round } from "./notionspanel";
+import { playPush } from "./notionspush";
+import { markTip } from "./onboarding";
+import { sound } from "./audio";
+import { loadProgress } from "./storage";
 
 const BRANCH_KEY = IS_DEVELOP ? "merge-conflict:develop:notions-branch" : "merge-conflict:notions-branch";
+const PLAY = `<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L13 8z" fill="#fff"/></svg>`;
+const MAX_HITS = 5;
 
-const LOCK = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/></svg>`;
+type Fiche = ReturnType<typeof fichesOf>[number];
+type Phase = "quiz" | "ready" | "push";
+interface Question { f: Fiche; key: string; idx: number; ok?: boolean }
+/** Un pipeline en cours. `token` : une de ses réponses a fait gagner une ◆. */
+interface Run { items: Question[]; at: number; phase: Phase; token: boolean }
 
 const branches = () => THEMES.filter((t) => t.available && fichesOf(t.id).length);
 const levelsOf = (theme: string) =>
   LEVELS.map((l) => fichesOf(theme).filter((f) => f.niveau === l.level)).filter((list) => list.length);
-const countOf = (theme: string, list = fichesOf(theme)) => list.filter((f) => isNotionUnlocked(theme, f.mot)).length;
+const foundOf = (theme: string, list = fichesOf(theme)) => list.filter((f) => isNotionUnlocked(theme, f.mot));
+const plural = (n: number, one: string) => `${n} ${one}${n > 1 ? "s" : ""}`;
+const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const logo = (theme: string) => h("span", { class: "np-logo", "aria-hidden": "true", html: `<svg viewBox="0 0 24 24"><path d="${BRANCH_LOGOS[theme] ?? ""}"/></svg>` });
 
 function savedBranch(): string | null {
   try {
@@ -23,6 +42,12 @@ function savedBranch(): string | null {
   } catch {
     return null;
   }
+}
+
+/** Des notions trouvées à tester maintenant : le point doré de la branche, et du bouton Notions de l'accueil. */
+export function hasToTest(theme?: string): boolean {
+  const s = loadDefis();
+  return branches().some((t) => (!theme || t.id === theme) && foundOf(t.id).some((f) => canAnswer(s, cardKey(t.id, f.mot))));
 }
 
 /** La page Notions s'ouvrira sur cette branche (lien de fin de partie). */
@@ -34,92 +59,142 @@ export function saveBranch(id: string) {
   }
 }
 
+/** La grille où trouver des notions : la prochaine à jouer du niveau demandé s'il est ouvert, sinon de la branche. */
+function playHref(theme: string, level?: number): string {
+  const progress = loadProgress();
+  const all = gridLevels(theme, (id) => Boolean(progress[id]));
+  const open = all.filter((l, i) => levelUnlocked(all[i - 1]?.info ?? null, l.info));
+  const missing = (l: (typeof all)[number]) => l.grids.findIndex((g) => [...g.words.map((w) => w.answer), g.mystery.answer].some((m) => !isNotionUnlocked(theme, m)));
+  const wanted = open.filter((l) => l.level === level);
+  const to = wanted[0] ?? open.find((l) => l.info.next >= 0) ?? open.find((l) => missing(l) >= 0) ?? open[0];
+  if (!to) return "#/";
+  const k = to.info.next >= 0 ? to.info.next : Math.max(0, missing(to));
+  return `#/${theme}/${to.level}${k ? `/${k + 1}` : ""}`;
+}
+
+/**
+ * Un nom ne se coupe jamais au milieu d'un mot : si son mot le plus long dépasse la puce, le texte rapetisse
+ * jusqu'à 11 px, puis se resserre. Un nom sur 4 lignes ou plus réduit le logo.
+ */
+function fitNames(board: HTMLElement) {
+  const names = [...board.querySelectorAll<HTMLElement>(".np-name")];
+  if (!names[0]?.clientWidth) return; // pas encore à l'écran
+  for (const n of names) {
+    n.removeAttribute("style");
+    n.closest(".np-die")!.classList.remove("long");
+  }
+  const px = parseFloat(getComputedStyle(names[0]).fontSize), min = Math.min(1, 11 / px);
+  // toutes les mesures d'abord, les styles ensuite : une seule mise en page
+  const fits = names.map((n) => (n.parentElement!.clientWidth - 2) / Math.max(n.scrollWidth, n.clientWidth));
+  names.forEach((n, i) => {
+    if (fits[i] >= 1 || n.scrollWidth <= n.parentElement!.clientWidth - 2) return;
+    const size = Math.max(min, fits[i]);
+    n.style.fontSize = `${size * px}px`;
+    const squeeze = fits[i] / size;
+    if (squeeze < 1) n.style.cssText += `; width: ${100 / squeeze}%; max-width: none; transform: scaleX(${squeeze})`;
+  });
+  names.map((n) => n.offsetHeight > 3.5 * 1.15 * parseFloat(getComputedStyle(n).fontSize)).forEach((long, i) => names[i].closest(".np-die")!.classList.toggle("long", long));
+}
+
 export function notionsPage(): HTMLElement {
   const all = branches();
-  const total = all.reduce((n, t) => n + fichesOf(t.id).length, 0);
-  const unlocked = all.reduce((n, t) => n + countOf(t.id), 0);
-  const first = gridFor("poo", 1);
-
   // Niveaux complets depuis la dernière visite : leur onglet brille une fois
-  const full = all.flatMap((t) => levelsOf(t.id).map((list, i) => (countOf(t.id, list) === list.length ? `${t.id}-${i + 1}` : "")).filter(Boolean));
+  const full = all.flatMap((t) => levelsOf(t.id).map((list, i) => (foundOf(t.id, list).length === list.length ? `${t.id}-${i + 1}` : "")).filter(Boolean));
   const shine = new Set(reducedMotion() ? [] : takeNewlyFullLevels(full));
+  const wide = matchMedia("(min-width: 700px)");
 
   let branch = all.find((t) => t.id === savedBranch()) ?? all[0];
   // Niveau affiché : le dernier où au moins une notion est débloquée (là où l'on joue), sinon le premier
-  const firstOpenLevel = (theme: string) => {
-    const lists = levelsOf(theme);
-    for (let i = lists.length - 1; i > 0; i--) if (countOf(theme, lists[i]) > 0) return i;
-    return 0;
-  };
+  const firstOpenLevel = (theme: string) => Math.max(0, levelsOf(theme).map((list) => foundOf(theme, list).length > 0).lastIndexOf(true));
   let level = firstOpenLevel(branch.id);
+  let showAll = false;
+  let run: Run | null = null;
+  let launching = 0;
+  /** Les notions du dernier pipeline : leurs puces restent en tête jusqu'au suivant. */
+  let last: string[] = [];
+  /** Réponses données mais pas encore poussées : leurs puces ne changent qu'au git push. */
+  const unpushed = new Set<string>();
 
-  const picker = h("div", { class: "nb-picker" });
+  const chips = h("div", { class: "np-branches", role: "group", "aria-label": "Branches" });
   const tabs = h("div", { class: "nb-tabs", role: "tablist", "aria-label": "Niveaux" });
-  const panel = h("div", { class: "nb-panel", role: "tabpanel", id: "nb-panel" });
+  const board = h("div", { class: "np-boardbox", role: "tabpanel", id: "nb-panel" });
+  const live = h("div", { class: "sr-only", "aria-live": "polite" });
+  const body = h("div", { class: "np-body" });
+  const card = h("section", { class: "np-card", "aria-label": "Pipeline" }, body, live);
 
-  const closeMenu = (focus = false) => {
-    picker.querySelector(".nb-menu")?.remove();
-    const btn = picker.querySelector<HTMLButtonElement>(".nb-branch");
-    btn?.setAttribute("aria-expanded", "false");
-    if (focus) btn?.focus();
-  };
-
-  const renderPicker = () => {
-    const btn = h(
-      "button",
-      { class: "nb-branch", type: "button", "aria-haspopup": "listbox", "aria-expanded": "false", "aria-label": `Branche : ${branch.branch}` },
-      h("span", { class: "muted" }, "git checkout"),
-      h("span", { class: "nb-dot", style: `background: ${branch.color}` }),
-      h("strong", {}, branch.branch),
-      h("span", { class: "muted", "aria-hidden": "true" }, "▾"),
+  const nextKeys = () =>
+    pickPipeline(
+      foundOf(branch.id).filter((f) => ficheData(branch.id, f.mot).defis.length === 2).map((f) => ({ key: cardKey(branch.id, f.mot), read: isNotionRead(branch.id, f.mot) })),
+      loadDefis(),
     );
-    btn.addEventListener("click", () => (picker.querySelector(".nb-menu") ? closeMenu() : openMenu()));
-    picker.replaceChildren(btn);
+  const byKey = (key: string) => fichesOf(branch.id).find((f) => cardKey(branch.id, f.mot) === key)!;
+  /** Pendant le push et le repli du panneau, rien d'autre ne s'ouvre. */
+  const busy = () => run?.phase === "push";
+  const read = (theme: string, mot: string) => void (busy() || openFiche(theme, mot));
+
+  // ───────── Collection
+
+  const paintChip = (b: HTMLElement) => {
+    const theme = b.dataset.theme!, mot = b.dataset.mot!;
+    const st = chipStatus(loadDefis(), cardKey(theme, mot), unpushed);
+    const fresh = st === "todo" && !isNotionRead(theme, mot);
+    b.className = `notion ${st === "tested" ? "ok" : st === "waiting" ? "ko" : "todo"}`;
+    b.setAttribute("aria-label", `${b.dataset.title}, ${st === "tested" ? "testée" : st === "waiting" ? "à revoir" : "à tester"}${fresh ? ", nouvelle" : ""}`);
+    b.querySelector(".np-mark")!.textContent = st === "tested" ? "✓" : st === "waiting" ? "↻" : "";
+    b.querySelector(".np-new")!.textContent = fresh ? "nouvelle" : "";
+  };
+  const paintChips = () => board.querySelectorAll<HTMLElement>("button.notion").forEach(paintChip);
+
+  const chipEl = (f: Fiche) => {
+    const b = h(
+      "button",
+      { type: "button", "data-theme": branch.id, "data-mot": f.mot, "data-title": f.titre, onclick: () => read(b.dataset.theme!, f.mot) },
+      h("span", { class: "np-die" }, logo(branch.id), h("span", { class: "np-name" }, breakable(f.titre))),
+      h("span", { class: "np-new" }),
+      h("span", { class: "np-mark" }),
+    );
+    paintChip(b);
+    return b;
   };
 
-  const openMenu = () => {
-    const options = all.map((t) => {
-      const n = countOf(t.id), m = fichesOf(t.id).length;
-      const opt = h(
-        "button",
-        { class: `nb-opt${t.id === branch.id ? " on" : ""}`, type: "button", role: "option", "aria-selected": String(t.id === branch.id), "data-theme": t.id },
-        h("span", { class: "nb-dot", style: `background: ${t.color}` }),
-        t.branch,
-        h("span", { class: "nb-mini", "aria-hidden": "true" }, h("span", { style: `width: ${Math.round((n / m) * 100)}%; background: ${t.color}` })),
-        h("span", { class: "nb-c" }, `${n}/${m}`),
-      );
-      opt.addEventListener("click", () => {
-        branch = t;
-        saveBranch(t.id);
-        level = firstOpenLevel(t.id);
-        closeMenu();
-        renderPicker();
-        renderTabs();
-        picker.querySelector<HTMLButtonElement>(".nb-branch")?.focus();
-      });
-      return opt;
+  const renderBoard = () => {
+    const list = levelsOf(branch.id)[level] ?? [];
+    const found = foundOf(branch.id, list);
+    const missing = list.length - found.length;
+    const s = loadDefis();
+    const front = [...new Set(run ? run.items.map((q) => q.key) : [...last, ...nextKeys()])];
+    const byChip = new Map(found.map((f) => [cardKey(branch.id, f.mot), f]));
+    const keys = orderChips([...byChip.keys()], front, (k) => chipStatus(s, k, unpushed) === "tested");
+    const max = wide.matches ? 11 : 8;
+    const shown = showAll ? keys : keys.slice(0, max);
+    const rest = keys.length - shown.length;
+    board.setAttribute("aria-label", `${branch.branch} · niveau ${level + 1}`);
+    board.replaceChildren(
+      h(
+        "ul",
+        { class: "np-board" },
+        ...shown.map((k) => h("li", {}, chipEl(byChip.get(k)!))),
+        missing
+          ? h("li", {}, h("a", { class: "np-socket", href: playHref(branch.id, list[0].niveau), "aria-label": `Jouer, ${plural(missing, "notion")} à trouver` }, h("b", {}, String(missing)), h("span", {}, "à trouver"), h("span", { class: "np-go" }, "Jouer ▸")))
+          : null,
+      ),
+    );
+    fitNames(board);
+    if (!rest) return;
+    const more = h("button", { class: "np-more", type: "button" }, rest > 1 ? `Voir les ${rest} autres notions` : "Voir 1 autre notion");
+    more.addEventListener("click", () => {
+      showAll = true;
+      renderBoard();
+      board.querySelectorAll<HTMLElement>("button.notion")[max]?.focus({ preventScroll: true });
     });
-    const menu = h("div", { class: "nb-menu", role: "listbox", "aria-label": "Branches" }, ...options);
-    menu.addEventListener("keydown", (e) => {
-      const i = options.indexOf(document.activeElement as HTMLButtonElement);
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-        e.preventDefault();
-        options[(i + (e.key === "ArrowDown" ? 1 : options.length - 1)) % options.length].focus();
-      } else if (e.key === "Escape") {
-        e.preventDefault();
-        closeMenu(true);
-      }
-    });
-    picker.append(menu);
-    picker.querySelector(".nb-branch")?.setAttribute("aria-expanded", "true");
-    (options.find((o) => o.classList.contains("on")) ?? options[0]).focus();
+    board.append(more);
   };
 
   const renderTabs = () => {
     const lists = levelsOf(branch.id);
     const buttons = lists.map((list, i) => {
-      const n = countOf(branch.id, list), m = list.length, done = n === m;
-      const tab = h(
+      const n = foundOf(branch.id, list).length, m = list.length, done = n === m;
+      return h(
         "button",
         {
           class: `nb-tab${i === level ? " on" : ""}${done ? " full" : ""}${shine.has(`${branch.id}-${i + 1}`) && i === level ? " shine" : ""}`,
@@ -128,117 +203,376 @@ export function notionsPage(): HTMLElement {
           "aria-selected": String(i === level),
           "aria-controls": "nb-panel",
           tabindex: i === level ? "0" : "-1",
+          onclick: () => goLevel(i),
         },
         h("span", { class: "nb-tabrow" }, `Niveau ${i + 1}`, h("span", { class: "nb-n" }, done ? `✓ ${n}/${m}` : `${n}/${m}`)),
         h("span", { class: "nb-gauge", "aria-hidden": "true" }, h("span", { style: `width: ${Math.round((n / m) * 100)}%` })),
       );
-      tab.addEventListener("click", () => {
-        level = i;
-        renderTabs();
-        tabs.querySelectorAll<HTMLButtonElement>(".nb-tab")[i]?.focus();
-      });
-      return tab;
     });
-    // le reflet ne se joue qu'une fois
-    if (shine.has(`${branch.id}-${level + 1}`)) shine.delete(`${branch.id}-${level + 1}`);
+    shine.delete(`${branch.id}-${level + 1}`); // le reflet ne se joue qu'une fois
     tabs.replaceChildren(...buttons);
-    tabs.style.setProperty("--c", branch.color);
-    renderPanel(lists[level] ?? []);
+    renderBoard();
   };
-
+  const goLevel = (i: number) => {
+    if (busy()) return;
+    level = i;
+    showAll = false;
+    renderTabs();
+    tabs.querySelectorAll<HTMLButtonElement>(".nb-tab")[i]?.focus();
+  };
   tabs.addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     e.preventDefault();
     const n = levelsOf(branch.id).length;
-    level = (level + (e.key === "ArrowRight" ? 1 : n - 1)) % n;
-    renderTabs();
-    tabs.querySelectorAll<HTMLButtonElement>(".nb-tab")[level]?.focus();
+    goLevel((level + (e.key === "ArrowRight" ? 1 : n - 1)) % n);
   });
 
-  let filter: "all" | "todo" | "done" = "all";
-  /** #214 Coin de la notion : ✓ testée, ◆ à tester, ↻ à retenter (texte lu par les lecteurs d'écran). */
-  const stBadge = (s: ReturnType<typeof defiStatus>) => {
-    const label = s === "tested" ? "testée" : s === "waiting" ? "à retenter" : "à tester";
-    return h("span", { class: `nb-st ${s}`, title: `Vrai ou faux : ${label}` }, h("span", { "aria-hidden": "true" }, s === "tested" ? "✓" : s === "waiting" ? "↻" : "◆"), h("span", { class: "sr-only" }, ` · ${label}`));
+  const renderBranches = () => {
+    page.style.setProperty("--c", branch.color);
+    chips.querySelectorAll<HTMLElement>(".np-branch").forEach((b) => {
+      const id = b.dataset.theme!, todo = hasToTest(id);
+      b.setAttribute("aria-pressed", String(id === branch.id));
+      b.setAttribute("aria-label", `${b.textContent}, notions trouvées : ${foundOf(id).length} sur ${fichesOf(id).length}${todo ? ", à tester" : ""}`);
+      b.querySelector(".ab-dot")!.toggleAttribute("hidden", !todo);
+    });
   };
-  const unreadDot = () => h("span", { class: "nb-unread", title: "Pas encore lue", "aria-label": "pas encore lue" });
-
-  const renderPanel = (list: ReturnType<typeof fichesOf>) => {
-    panel.setAttribute("aria-label", `${branch.branch} · niveau ${level + 1}`);
-    // #214 Filtre des fiches débloquées : toutes / à tester / testées (« à tester » seulement s'il en reste)
-    const open = list.filter((f) => isNotionUnlocked(branch.id, f.mot));
-    const st = (m: string) => defiStatus(branch.id, m);
-    const nDone = open.filter((f) => st(f.mot) === "tested").length, nTodo = open.length - nDone;
-    if (filter === "todo" && !nTodo) filter = "all";
-    const chip = (id: typeof filter, label: string) =>
-      h("button", { class: `fc${filter === id ? " on" : ""}`, type: "button", "aria-pressed": String(filter === id), onclick: () => { filter = id; renderPanel(list); } }, label);
-    const chips = open.length
-      ? h("div", { class: "nb-filter", role: "group", "aria-label": "Filtrer les fiches" }, chip("all", `toutes (${open.length})`), nTodo ? chip("todo", `à tester (${nTodo})`) : null, chip("done", `testées (${nDone})`))
-      : null;
-    const shown = list.filter((f) => !isNotionUnlocked(branch.id, f.mot) ? filter === "all" : filter === "all" || (filter === "done") === (st(f.mot) === "tested"));
-    panel.replaceChildren(
-      ...(chips ? [chips] : []),
+  chips.append(
+    ...all.map((t) =>
       h(
-        "ul",
-        { class: "nb-list" },
-        ...shown.map((f) => {
-          if (!isNotionUnlocked(branch.id, f.mot))
-            return h("li", {}, h("span", { class: "notion locked", "aria-label": "Notion verrouillée : trouve-la en jouant" }, h("span", { html: LOCK }), "? ? ? ? ?"));
-          const btn = h(
-            "button",
-            { class: "notion", type: "button", "data-theme": branch.id, "data-mot": f.mot },
-            h("span", { class: "nb-t" }, f.titre),
-            h("code", { class: "nb-file" }, `${f.mot.toLowerCase()}.md`),
-            isNotionRead(branch.id, f.mot) ? null : unreadDot(),
-            stBadge(st(f.mot)),
-          );
-          btn.addEventListener("click", () => {
-            openFiche(branch.id, f.mot, { defi: { from: "notions" } });
-            btn.querySelector(".nb-unread")?.remove();
-          });
-          return h("li", {}, btn);
-        }),
+        "button",
+        {
+          class: "np-branch",
+          type: "button",
+          style: `--c: ${t.color}`,
+          "data-theme": t.id,
+          onclick: () => {
+            if (busy() || t.id === branch.id) return;
+            branch = t;
+            saveBranch(t.id);
+            run = null; // les réponses sont déjà enregistrées : le pipeline reprendra avec ce qui reste
+            last = [];
+            unpushed.clear();
+            launching++;
+            showAll = false;
+            level = firstOpenLevel(t.id);
+            renderBranches();
+            morph(renderPanel);
+            renderTabs();
+            live.textContent = card.dataset.phase === "folded" ? foldedText() : "";
+          },
+        },
+        logo(t.id),
+        t.short,
+        h("span", { class: "ab-dot", "aria-hidden": "true" }),
       ),
+    ),
+  );
+
+  // ───────── Recherche : les notions trouvées, dans toutes les branches
+
+  const input = h("input", { type: "search", "aria-label": "Chercher une notion trouvée", placeholder: "une notion", autocomplete: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "search" });
+  const hits = h("div", { class: "np-hits", role: "group", "aria-label": "Notions trouvées", hidden: true });
+  const search = h("div", { class: "np-search" }, h("label", {}, h("span", { "aria-hidden": "true" }, "$ git grep"), input), hits);
+  const clearSearch = () => {
+    input.value = "";
+    hits.hidden = true;
+    hits.replaceChildren();
+  };
+  input.addEventListener("input", () => {
+    const q = fold(input.value.trim());
+    if (!q) return clearSearch();
+    const list = all
+      .flatMap((t) => foundOf(t.id).map((f) => ({ t, f, at: fold(f.titre).indexOf(q) })))
+      .filter((x) => x.at >= 0)
+      .sort((a, b) => Math.min(a.at, 1) - Math.min(b.at, 1))
+      .slice(0, MAX_HITS);
+    hits.replaceChildren(
+      ...(list.length
+        ? list.map(({ t, f }) =>
+            h(
+              "button",
+              {
+                class: "np-hit",
+                type: "button",
+                style: `--c: ${t.color}`,
+                onclick: () => {
+                  clearSearch();
+                  input.focus({ preventScroll: true }); // la fiche rendra le focus au champ
+                  read(t.id, f.mot);
+                },
+              },
+              logo(t.id),
+              h("b", {}, f.titre),
+              h("span", {}, `${t.short} · ${f.niveau}`),
+            ),
+          )
+        : [h("p", {}, "Aucune notion trouvée ne correspond.")]),
+    );
+    hits.hidden = false;
+  });
+  search.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || hits.hidden) return;
+    e.preventDefault();
+    clearSearch();
+    input.focus({ preventScroll: true });
+  });
+
+  // ───────── Panneau : au repos, question, résultat, à jour
+
+  const show = (phase: string, cmd: string, step: string, main: (Node | null)[], foot: Node[]) => {
+    card.dataset.phase = phase;
+    body.style.minHeight = "";
+    body.replaceChildren(
+      ...(cmd ? [h("div", { class: "np-cmd" }, h("span", {}, cmd), step ? h("b", {}, step) : null)] : []),
+      ...main.filter((x) => x !== null),
+      h("div", { class: "np-foot" }, ...foot),
+    );
+  };
+  const focusMain = () => body.querySelector<HTMLElement>(".np-foot .np-sh, .np-play")?.focus({ preventScroll: true });
+  /** Avant le git push, la jauge et le compteur montrent leur valeur d'avant le pipeline. */
+  const wins = () => run?.items.filter((q) => q.ok).length ?? 0;
+  const gauge = () => {
+    const s = loadDefis();
+    return gaugeEl(gaugeDots(s.tested, wins()), Math.max(0, s.bonus - (run?.token ? 1 : 0)));
+  };
+
+  /** Le cadre change de taille et la jauge glisse d'une place à l'autre (panneau qui se replie ou se rouvre). */
+  const morph = (render: () => void) => {
+    const look = () => {
+      const g = body.querySelector<HTMLElement>(".np-gauge");
+      return { g, h: card.offsetHeight, y: g ? g.getBoundingClientRect().top - card.getBoundingClientRect().top : null };
+    };
+    const a = look();
+    render();
+    const z = look();
+    if (reducedMotion() || Math.abs(a.h - z.h) < 2) return;
+    const opt = { duration: 320, easing: "cubic-bezier(.4,0,.2,1)" };
+    card.classList.add("morph");
+    const done = () => card.classList.remove("morph");
+    card.animate([{ height: `${a.h}px` }, { height: `${z.h}px` }], opt).finished.then(done, done);
+    // le contenu n'arrive qu'une fois la jauge passée
+    if (z.h > a.h) for (const c of body.children) if (!c.contains(z.g)) c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, delay: 190, fill: "backwards" });
+    if (z.g && a.y !== null && z.y !== null) z.g.animate([{ transform: `translateY(${a.y - z.y}px)` }, { transform: "none" }], opt);
+  };
+
+  const renderPanel = () => {
+    if (run) return run.phase === "quiz" ? renderQuestion() : renderResult();
+    const keys = nextKeys();
+    if (keys.length) renderIdle(keys);
+    else show("folded", "", "", [], [gauge()]); // plus rien à tester ici : il ne reste que la jauge
+  };
+
+  const renderIdle = (keys: string[]) => {
+    const s = loadDefis();
+    const todo = foundOf(branch.id).filter((f) => statusOf(s, cardKey(branch.id, f.mot)) === "todo").length;
+    const play = h("button", { class: "np-play", type: "button", "aria-label": `Lancer le pipeline : tester ${plural(keys.length, "notion")}`, onclick: () => launch(keys) }, h("span", { class: "np-disc", html: PLAY }), h("span", {}, "Lancer le pipeline"));
+    show(
+      "idle",
+      "$ git status",
+      "",
+      [
+        h("h2", {}, `${plural(todo, "notion")} à tester`),
+        h(
+          "div",
+          { class: "np-pipe" },
+          play,
+          h("ul", {}, ...keys.map(byKey).map((f) => h("li", { class: "np-stage" }, roundEl("todo"), h("span", {}, f.titre), isNotionRead(branch.id, f.mot) ? null : h("span", { class: "np-tag" }, "nouvelle")))),
+        ),
+      ],
+      [gauge()],
+    );
+    body.style.minHeight = `${312 - (5 - keys.length) * 34}px`;
+  };
+
+  const launch = (keys: string[]) => {
+    if (body.querySelector(".np-pipe.on")) return;
+    body.querySelector(".np-pipe")?.classList.add("on");
+    const mine = ++launching;
+    const go = () => {
+      if (mine !== launching || !page.isConnected) return;
+      const s = loadDefis();
+      last = [];
+      markTip("defis"); // #459 à revoir dans git help
+      run = { items: keys.map((key) => ({ f: byKey(key), key, idx: statementIndex(s, key, Math.random() < 0.5 ? 0 : 1) })), at: 0, phase: "quiz", token: false };
+      level = Math.max(0, levelsOf(branch.id).findIndex((l) => l.some((f) => f.mot === run!.items[0].f.mot)));
+      showAll = false;
+      renderTabs();
+      renderQuestion(true);
+      const top = card.getBoundingClientRect().top - 72;
+      if (top < 0) window.scrollBy({ top, behavior: reducedMotion() ? "auto" : "smooth" });
+    };
+    if (reducedMotion()) go();
+    else window.setTimeout(go, 650);
+  };
+
+  /** Une commande validée avec ↵ : le clic doux du clavier. */
+  const typed = (go: () => void) => () => {
+    sound.sfx("type");
+    go();
+  };
+
+  const renderQuestion = (focus = false) => {
+    const { items, at } = run!;
+    const q = items[at], d = ficheData(branch.id, q.f.mot).defis[q.idx];
+    const slug = q.f.mot.toLowerCase();
+    const rounds = items.map<Round>((x, i) => (x.ok === undefined ? (i === at ? "run" : "todo") : x.ok ? "ok" : "ko"));
+    const vf = (choice: "vrai" | "faux") => h("button", { class: "np-act vf", type: "button", "data-choice": choice, onclick: () => reply(choice) }, h("span", { "aria-hidden": "true" }, choice === "vrai" ? "✓" : "✗"), choice === "vrai" ? "Vrai" : "Faux");
+    const foot =
+      q.ok === undefined
+        ? [h("div", { class: "np-vf" }, vf("vrai"), vf("faux"))]
+        : q.ok
+          ? [termButton("git commit", slug, `git commit ${slug} : valider la notion et continuer`, typed(next), { go: true })]
+          : [termButton("git show", slug, `git show ${slug} : ouvrir la fiche ${q.f.titre}`, typed(() => openFiche(branch.id, q.f.mot, { pipeline: next }))), h("button", { class: "np-act sub", type: "button", onclick: next }, "Passer")];
+    show(
+      "quiz",
+      `$ npm test ${branch.id}`,
+      `${at + 1}/${items.length}`,
+      [
+        roundsEl(rounds, at),
+        h("div", { class: "np-q", tabindex: "-1" }, h("h2", {}, q.f.titre), h("p", {}, h("b", {}, "Vrai ou faux ?"), " ", h("span", { html: d.affirmation }))),
+        q.ok ? h("p", { class: "np-why" }, h("b", {}, "✓ 1 passed"), " · ", h("span", { html: d.explication })) : null,
+      ],
+      foot,
+    );
+    if (focus) body.querySelector<HTMLElement>(".np-q")?.focus({ preventScroll: true });
+  };
+
+  const reply = (choice: "vrai" | "faux") => {
+    if (run?.phase !== "quiz") return;
+    const q = run.items[run.at];
+    const r = answerDefi(branch.id, ficheData(branch.id, q.f.mot), q.idx, choice);
+    if (!r) return next(); // testée entre-temps dans un autre onglet
+    q.ok = r.ok;
+    run.token ||= r.token;
+    unpushed.add(q.key);
+    renderQuestion();
+    live.textContent = r.ok ? `1 passed. ${body.querySelector(".np-why span")?.textContent ?? ""}` : "Mauvaise réponse";
+    focusMain();
+  };
+
+  const next = () => {
+    if (run?.phase !== "quiz" || !page.isConnected) return;
+    if (run.items[run.at].ok === undefined) run.items.splice(run.at, 1);
+    else run.at++;
+    if (run.at < run.items.length) return renderQuestion(true);
+    if (!run.items.length) return finish();
+    run.phase = "ready";
+    renderResult();
+    live.textContent = `${plural(wins(), "bonne")} ${wins() > 1 ? "réponses" : "réponse"} sur ${run.items.length}`;
+    focusMain();
+  };
+
+  const renderResult = () => {
+    const { items } = run!;
+    show(
+      "ready",
+      `$ npm test ${branch.id}`,
+      "",
+      [
+        h(
+          "ul",
+          { class: "np-stages" },
+          ...items.map((q) => h("li", {}, h("button", { class: "np-stage", type: "button", "aria-label": `${q.f.titre}, ${q.ok ? "testée" : "à revoir"}, lire la fiche`, onclick: () => read(branch.id, q.f.mot) }, roundEl(q.ok ? "ok" : "ko"), h("span", {}, q.f.titre), h("span", { class: "np-chev", "aria-hidden": "true" }, "›")))),
+        ),
+      ],
+      [gauge(), termButton("git push", "", "git push : valider les notions testées", () => void push(), { go: true, typed: false })],
     );
   };
 
-  // Une fiche lue depuis une autre (« Voir aussi ») : on met les points à jour sans reconstruire (le focus reste)
-  const refreshDots = () => {
-    if (!page.isConnected) return window.removeEventListener("merge-conflict:fiche-closed", refreshDots);
-    page.querySelectorAll<HTMLButtonElement>("button.notion[data-mot]").forEach((b) => {
-      if (isNotionRead(b.dataset.theme!, b.dataset.mot!)) b.querySelector(".nb-unread")?.remove();
-      // #214 statut du vrai ou faux
-      b.querySelector(".nb-st")?.replaceWith(stBadge(defiStatus(b.dataset.theme!, b.dataset.mot!)));
+  const push = async () => {
+    if (run?.phase !== "ready") return;
+    const { items, token } = run;
+    const good = items.map((q, i) => ({ q, i })).filter((x) => x.q.ok);
+    sound.sfx("type");
+    if (!good.length) return finish();
+    if (reducedMotion()) {
+      sound.sfx(token ? "token" : "ok", 0, good.length);
+      return finish();
+    }
+    run.phase = "push";
+    const btn = body.querySelector<HTMLButtonElement>(".np-sh")!;
+    btn.classList.add("busy");
+    btn.setAttribute("aria-disabled", "true");
+    btn.querySelector(".np-ty")!.textContent = `Writing objects ${good.length}/${good.length}`;
+    // les puces du premier niveau testé ; une notion d'un autre niveau atterrit sur l'onglet de son niveau
+    const lists = levelsOf(branch.id);
+    const levelOf = (mot: string) => lists.findIndex((l) => l.some((f) => f.mot === mot));
+    level = levelOf(good[0].q.f.mot);
+    renderTabs();
+    const rounds = body.querySelectorAll<HTMLElement>(".np-stages .np-round");
+    const bar = body.querySelector<HTMLElement>(".np-gauge")!;
+    const { tested, bonus } = loadDefis();
+    await playPush({
+      page,
+      card,
+      gauge: bar,
+      color: branch.color,
+      before: gaugeDots(tested, good.length),
+      bank: bonus,
+      wins: good.map(({ q, i }) => ({
+        round: rounds[i],
+        chip: board.querySelector<HTMLElement>(`button.notion[data-mot="${CSS.escape(q.f.mot)}"]`) ?? tabs.querySelectorAll<HTMLElement>(".nb-tab")[levelOf(q.f.mot)],
+        light: () => {
+          unpushed.delete(q.key);
+          paintChips();
+        },
+      })),
     });
+    if (!page.isConnected) return;
+    setGauge(bar, gaugeDots(tested), bonus);
+    if (nextKeys().length) return finish();
+    // on laisse voir la jauge remplie avant que le panneau se replie autour d'elle
+    unpushed.clear();
+    paintChips();
+    window.setTimeout(() => page.isConnected && finish(), 520);
   };
-  window.addEventListener("merge-conflict:fiche-closed", refreshDots);
 
-  document.addEventListener(
-    "click",
-    function outside(e) {
-      if (!page.isConnected) return document.removeEventListener("click", outside);
-      if (!picker.contains(e.target as Node)) closeMenu();
-    },
-  );
+  const foldedText = () => (waitingCount() || !foundOf(branch.id).length ? "Rien à tester" : "Tout est à jour");
 
-  renderPicker();
-  renderTabs();
+  /** Le pipeline est rangé : le suivant s'il reste des notions à tester, sinon le panneau se replie sur la jauge. */
+  const finish = () => {
+    const good = wins(), miss = (run?.items.length ?? 0) - good;
+    last = run?.items.map((q) => q.key) ?? [];
+    run = null;
+    unpushed.clear();
+    const folds = !nextKeys().length;
+    if (folds) morph(renderPanel);
+    else renderPanel();
+    renderBoard();
+    renderBranches();
+    live.textContent = !folds ? (body.querySelector("h2")?.textContent ?? "") : good && miss ? `${plural(good, "notion")} validée${good > 1 ? "s" : ""}` : foldedText();
+    if (folds) chips.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    else focusMain();
+  };
+  const waitingCount = () => {
+    const s = loadDefis();
+    return foundOf(branch.id).filter((f) => statusOf(s, cardKey(branch.id, f.mot)) === "waiting").length;
+  };
+
+  // ───────── La page
+
+  // Une fiche refermée a pu être lue (elle n'est plus « nouvelle ») : on repeint sans reconstruire les puces (le focus y revient)
+  const onFicheClosed = () => {
+    if (!page.isConnected) return window.removeEventListener("merge-conflict:fiche-closed", onFicheClosed);
+    paintChips();
+    if (!run) renderPanel();
+  };
+  window.addEventListener("merge-conflict:fiche-closed", onFicheClosed);
+  const onWidth = () => {
+    if (!page.isConnected) return wide.removeEventListener("change", onWidth);
+    if (!busy()) renderBoard();
+  };
+  wide.addEventListener("change", onWidth);
+  new ResizeObserver(() => fitNames(board)).observe(board); // aussi au premier affichage, quand la page entre dans le document
 
   const page = h(
     "main",
     { class: "home notions" },
-    h("div", { class: "nb-head" }, h("h1", {}, "Notions"), h("p", { class: "lead", id: "notion-count" }, h("strong", {}, `${unlocked} / ${total}`), " notions débloquées")),
-    unlocked === 0
-      ? h(
-          "div",
-          { class: "notions-empty" },
-          h("p", {}, "Aucune notion débloquée pour l'instant. Chaque mot trouvé dans une grille débloque sa fiche : définition, analogie, exemple concret (Java, SQL, shell…) et pièges à éviter."),
-          first ? h("a", { class: "btn primary", href: `#/${first.theme}/${first.level}` }, "Jouer la première grille →") : null,
-        )
-      : null,
-    picker,
-    tabs,
-    panel,
+    notionsHead(),
+    h("div", { class: "np-cols" }, card, h("section", { class: "np-coll", "aria-label": "Collection" }, chips, h("div", { class: "np-tools" }, tabs, search), board)),
   );
+  renderBranches();
+  renderPanel();
+  renderTabs();
   return page;
 }
