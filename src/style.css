@@ -1104,8 +1104,11 @@ body:has(#app .game) .update-bar { display: none; }
 .career-gauge { flex-basis: 100%; height: 8px; border-radius: 4px; background: var(--bg3); overflow: hidden; }
 .career-gauge i { display: block; height: 100%; background: var(--nc); transition: width .6s cubic-bezier(.2, .9, .3, 1); }
 .career-nxt { flex-basis: 100%; color: var(--muted); font-size: .75rem; }
-.career-fold { display: flex; align-items: center; justify-content: space-between; gap: .6rem; width: 100%; min-height: 44px; margin: .35rem 0; padding: 0 .7rem; background: var(--bg3); border: 1px solid rgba(255, 255, 255, .14); border-radius: 8px; color: var(--text); font: .75rem var(--mono); cursor: pointer; text-align: left; }
+.career-fold { display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 44px; margin: .35rem 0; padding: 0 .7rem; background: var(--bg3); border: 1px solid rgba(255, 255, 255, .14); border-radius: 8px; color: var(--text); font: .75rem var(--mono); cursor: pointer; text-align: left; }
 .career-fold:hover, .career-fold:focus-visible { border-color: var(--muted); }
+.career-fic { flex: none; display: inline-flex; width: 20px; justify-content: center; color: var(--muted); }
+.career-fic svg { width: 16px; height: 16px; }
+.career-ftx { flex: 1; }
 .career-chev { flex: none; color: var(--muted); transition: transform .2s; }
 .career-fold[aria-expanded="true"] .career-chev { transform: rotate(90deg); }
 .career-fold[hidden] { display: none; }

@@ -110,7 +110,7 @@ test("#189 une grille qui gagne des notions ne fait pas perdre un grade déjà o
   await page.goto("./#/profil");
   // #272 l'ancien grade Développeur·se devient le grade de même nom de l'échelle à 13, sans rétrograder
   await expect(page.locator(".career-step.done")).toHaveCount(3);
-  await expect(page.getByRole("button", { name: "✓ 3 grades passés" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "3 grades passés" })).toBeVisible();
   await expect(page.locator(".career-step.cur")).toContainText("v4.0.0");
   await expect(page.locator(".career-step.cur")).toContainText("Développeur·se");
   await expect(page.locator(".career-step.next")).toContainText("Confirmé·e");

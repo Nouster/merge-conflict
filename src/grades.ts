@@ -1,4 +1,5 @@
 // #170 Grades de carrière : débloquer des notions fait monter de Stagiaire à Core maintainer (13 grades, #272), quelle que soit la branche.
+import { octicon, type Octicon } from "./octicons";
 import { THEMES } from "./config";
 import { FIRST_MASTERED_GRADE, GRADE_DEFS, LAST, countFor, gradeIndex, isMastered, legacyGrade, thresholds, version, versionText } from "./careercore";
 import { loadWordHistory } from "./wordhistory";
@@ -354,13 +355,13 @@ export function careerCard(fillFrom?: (pct: number) => number): HTMLElement {
   const nextRow = next ? row(nextI, "next") : null;
   // #437 Les replis ont l'air de boutons : libellé et chevron ▸ des patch notes, qui pivote à l'ouverture
   const fold = () => h("button", { class: "career-fold", type: "button", "aria-expanded": "false" });
-  const label = (b: HTMLElement, text: string) => b.replaceChildren(h("span", {}, text), h("span", { class: "career-chev", "aria-hidden": "true" }, "▸"));
+  const label = (b: HTMLElement, icon: Octicon, text: string) => b.replaceChildren(h("span", { class: "career-fic", "aria-hidden": "true", html: octicon(icon) }), h("span", { class: "career-ftx" }, text), h("span", { class: "career-chev", "aria-hidden": "true" }, "▸"));
   const plural = (k: number) => (k > 1 ? "s" : "");
-  const pastText = `✓ ${past.length} grade${plural(past.length)} passé${plural(past.length)}`;
+  const pastText = `${past.length} grade${plural(past.length)} passé${plural(past.length)}`;
   const pastFold = fold();
   const futFold = fold();
-  label(pastFold, pastText);
-  label(futFold, `🔒 ${fut.length} grade${plural(fut.length)} à débloquer`);
+  label(pastFold, "check", pastText);
+  label(futFold, "lock", `${fut.length} grade${plural(fut.length)} à débloquer`);
   const list = h("ol", { class: "career", "aria-label": "Grades de carrière" }, ...past, curRow, nextRow, ...fut);
   const pastLis = [...list.querySelectorAll<HTMLElement>(".career-step.done")];
   const futLis = [...list.querySelectorAll<HTMLElement>(".career-step.fut")];
@@ -369,7 +370,7 @@ export function careerCard(fillFrom?: (pct: number) => number): HTMLElement {
     open = !open;
     for (const li of [...pastLis, ...futLis]) li.hidden = !open;
     for (const b of [pastFold, futFold]) b.setAttribute("aria-expanded", String(open));
-    label(pastFold, open ? "Replier les grades" : pastText);
+    label(pastFold, "check", open ? "Replier les grades" : pastText);
     futFold.hidden = open;
     pastFold.hidden = past.length === 0 && !open;
   };
