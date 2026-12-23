@@ -196,7 +196,6 @@ export class Game {
   /** Bon merge final : la saisie attend la fin de la fête et la fermeture de la carte. */
   private cardPending = false;
   private cardBackdrop: HTMLElement | null = null;
-  private cardBackY = 0;
   private showEnd: (() => void) | null = null;
   private logList!: HTMLElement;
   private toast!: HTMLElement;
@@ -840,6 +839,15 @@ export class Game {
     }
   }
 
+  /** La grille au milieu de la zone visible (sous la barre du haut, au-dessus du clavier tactile), ou son haut si elle n'y tient pas. */
+  private centerGrid() {
+    const r = this.fx.el.parentElement!.getBoundingClientRect();
+    const top = this.root.querySelector<HTMLElement>(".topbar")?.offsetHeight ?? 0;
+    const bottom = getComputedStyle(this.typing).position === "fixed" ? this.typing.getBoundingClientRect().top : window.innerHeight;
+    const margin = Math.max(8, (bottom - top - r.height) / 2);
+    window.scrollBy({ top: r.top - top - margin, behavior: "instant" });
+  }
+
   /** Écran tactile : la case active reste visible entre la barre du haut et le clavier fixé en bas. */
   private keepCellVisible() {
     if (getComputedStyle(this.typing).position !== "fixed") return;
@@ -1009,7 +1017,6 @@ export class Game {
     const guess = this.typed;
     this.typed = "";
     if (guess === this.grid.mystery.answer) {
-      this.cardBackY = window.scrollY;
       this.closeMerge();
     } else {
       this.mergeErr.textContent = `! [rejected] (${guess}) · −${SCORE.mysteryWrong}`;
@@ -1048,9 +1055,11 @@ export class Game {
     box.blur();
     document.documentElement.classList.remove("merge-card", "merge-cine");
     if (this.finished) return;
-    window.scrollTo({ top: this.cardBackY, behavior: reducedMotion() ? "auto" : "smooth" });
+    // Grille pas finie : on reste dessus, pas sur la carte en dessous
     if (this.words[this.current.word].solved) this.nextWord(1);
     else this.paintSelection();
+    this.centerGrid();
+    this.keepCellVisible(); // grille plus haute que l'écran : la case active reste visible
   }
 
   /** Le joueur passe la carte : grille finie, l'écran de fin arrive tout de suite. */
@@ -2348,6 +2357,8 @@ export class Game {
   /** Fait défiler juste assez pour qu'un élément ne soit pas caché par le clavier à l'écran (téléphone) ni sous l'écran. */
   private revealAboveKeyboard(el: HTMLElement) {
     if (this.merging) return; // la saisie du merge final ne fait pas défiler la page
+    // Carte refermée, grille pas finie : la suite de la fusion ne ramène pas la page sur la carte
+    if (this.mysteryFound && !this.finished && !this.cardBackdrop && this.mysteryBox.contains(el)) return;
     if (this.cardBackdrop) return el.scrollIntoView({ block: "nearest" });
     if (this.celebrating) {
       this.pendingReveal = el;
