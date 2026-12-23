@@ -1932,10 +1932,10 @@ html.reduce-motion .gg-spark, html.reduce-motion .gg-pulse3 { display: none; ani
 }
 
 /* Ouverture animée du git graph (src/ggintro.ts, #331) : état de départ, Motion amène chaque pièce à sa place */
-.gitgraph.gg-motion .gg-seg:not(.gg-dash) { clip-path: inset(0 0 100% 0); }
-.gitgraph.gg-motion .gg-seg.gg-dash, .gitgraph.gg-motion .gg-txt, .gitgraph.gg-motion .gg-headbtn { opacity: 0; }
-.gitgraph.gg-motion .gg-row > .gg-node { transform: translate(-50%, -50%) scale(0); }
-.gitgraph.gg-motion .gg-ring .arc.on { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.gitgraph.gg-motion .gg-seg:not(.gg-dash, .gg-in) { clip-path: inset(0 0 100% 0); }
+.gitgraph.gg-motion .gg-seg.gg-dash:not(.gg-in), .gitgraph.gg-motion .gg-row:not(.gg-in) .gg-txt, .gitgraph.gg-motion .gg-row:not(.gg-in) .gg-headbtn { opacity: 0; }
+.gitgraph.gg-motion .gg-row:not(.gg-in) > .gg-node { transform: translate(-50%, -50%) scale(0); }
+.gitgraph.gg-motion .gg-row:not(.gg-in) .gg-ring .arc.on { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .gg-ring { transform-origin: 50% 50%; transform-box: fill-box; }
 /* pendant et après l'ouverture animée, c'est elle qui pose HEAD (pas le dépliage de #319) */
 .gitgraph.gg-motion-played .gg-head-moved, .gitgraph.gg-motion-played .gg-head-moved .gg-headbtn, .gitgraph.gg-motion-played .gg-head-moved .gg-node { animation: none !important; }

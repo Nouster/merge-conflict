@@ -2,16 +2,13 @@
  * Ouverture animée du git graph, rythme « anneaux Apple Watch ».
  * Tout part vite puis ralentit (ease-out), les nœuds et HEAD se posent avec un ressort,
  * les anneaux se remplissent d'un seul trait puis « se ferment » avec une petite impulsion.
- * Une fois par visite, un clic ou une touche termine tout de suite, « réduire les animations » donne un fondu.
+ * Une fois par visite ; le premier écran est déjà là, la suite s'anime au défilement (#470).
+ * Un clic ou une touche termine tout de suite, « réduire les animations » affiche tout d'un coup.
  */
 import { animate } from "motion";
 
 type Ctl = { complete(): void; finished: Promise<unknown> };
 
-/** Le tronc avance en ease-out quart : la ligne à la hauteur f est atteinte au temps T · (1 − (1 − f)^¼). */
-const TRUNK = 2.1;
-const reach = (f: number) =>
-  TRUNK * (1 - Math.sqrt(1 - Math.min(Math.max(f, 0), 1)));
 export const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 export const POP = { type: "spring", bounce: 0.45, visualDuration: 0.38 } as const;
 
@@ -119,67 +116,20 @@ export function animateTexts(txt: HTMLElement, t: number, go: Go) {
   });
 }
 
-/** Joue l'ouverture sur un graph construit avec la classe `gg-motion` ; résout quand tout est posé (ou passé). */
+/** Joue l'ouverture sur un graph construit avec la classe `gg-motion` ; résout quand le premier écran est là (intro passée). */
 export async function playGraphIntro(
   graph: HTMLElement,
   reduced: boolean,
 ): Promise<void> {
-  // un clic ou une touche, même avant le départ, pose tout : l'écouteur est actif dès l'appel
-  let skipped = false;
-  let skipFn: (() => void) | null = null;
-  const onSkip = () => {
-    // le geste qui ferme l'intro du logo (« Jouer → », Passer, une touche) n'est pas un « passer l'animation » (#333)
-    if (document.documentElement.classList.contains("intro-on")) return;
-    skipped = true;
-    skipFn?.();
-    stopEarly();
-  };
-  const stopEarly = () => {
-    window.removeEventListener("click", onSkip, true);
-    window.removeEventListener("keydown", onSkip, true);
-  };
-  window.addEventListener("click", onSkip, { capture: true });
-  window.addEventListener("keydown", onSkip, { capture: true });
-  await waitIntro();
   await new Promise(requestAnimationFrame); // le graph est dans la page : on peut mesurer
-  // l'ouverture part quand le graph arrive à l'écran, pas pendant qu'il est plus bas
-  if (!skipped)
-    await new Promise<void>((res) => {
-      const io = new IntersectionObserver(
-        (es) => {
-          if (es.some((e) => e.isIntersecting)) {
-            io.disconnect();
-            res();
-          }
-        },
-        { rootMargin: "0px 0px -45% 0px" },
-      );
-      skipFn = () => {
-        io.disconnect();
-        res();
-      };
-      io.observe(graph);
-    });
-  skipFn = null;
-  if (skipped) {
-    graph.classList.remove("gg-motion");
-    return;
+  const done = () => graph.classList.remove("gg-motion");
+  if (reduced) {
+    done();
+    return waitIntro();
   }
   const ctl: Ctl[] = [];
   extra = ctl;
-  const done = () => graph.classList.remove("gg-motion");
-  if (reduced) {
-    stopEarly();
-    done();
-    const a = animate(
-      graph,
-      { opacity: [0, 1] },
-      { duration: 0.35, ease: "easeOut" },
-    );
-    await a.finished;
-    return;
-  }
-  // le premier écran : le rythme se cale sur la partie du graph visible ; le reste se dévoile au fil du défilement
+  // #470 le premier écran est déjà dessiné à l'arrivée, sans animation ; le reste se dévoile au fil du défilement
   const gTop = () => graph.getBoundingClientRect().top;
   const full = Math.max(graph.offsetHeight, 1);
   // ligne de dévoilement, en px depuis le haut du graph ; en bas de page, tout ce qui reste
@@ -188,7 +138,7 @@ export async function playGraphIntro(
     document.documentElement.scrollHeight - 8
       ? Infinity
       : window.innerHeight * 0.9 - gTop();
-  const H0 = Math.max(Math.min(full, window.innerHeight * 0.9 - gTop()), 120);
+  const H0 = Math.max(window.innerHeight - gTop(), 180); // au moins les premières lignes
   const yOf = (el: Element) => el.getBoundingClientRect().top - gTop();
   const go = (
     el: Element,
@@ -205,13 +155,13 @@ export async function playGraphIntro(
   let shown = 0; // px du tronc déjà tracés
   const clip = (px: number) =>
     `inset(0 0 ${(100 * (1 - Math.min(px, full) / full)).toFixed(2)}% 0)`;
-  const trunkTo = (px: number, dur: number, first = false) => {
+  const trunkTo = (px: number, dur: number) => {
     px = Math.min(px, full);
     if (!trunk || px <= shown) return;
     go(
       trunk,
       { clipPath: [clip(shown), clip(px)] },
-      { duration: dur, ease: first ? [0.33, 1, 0.68, 1] : EASE_OUT },
+      { duration: dur, ease: EASE_OUT },
     );
     shown = px;
   };
@@ -236,7 +186,7 @@ export async function playGraphIntro(
   };
 
   // 3. un commit : le nœud éclot, les textes se déchiffrent, l'anneau se remplit puis se ferme, HEAD se pose
-  const runRow = (row: HTMLElement, t: number, headAt?: number) => {
+  const runRow = (row: HTMLElement, t: number) => {
     let end = t + 0.6;
     const node = row.querySelector<HTMLElement>(":scope > .gg-node");
     const txt = row.querySelector<HTMLElement>(":scope > .gg-txt");
@@ -294,31 +244,29 @@ export async function playGraphIntro(
           type: "spring",
           bounce: 0.5,
           visualDuration: 0.45,
-          delay: headAt ?? t + 0.7,
+          delay: t + 0.7,
         },
       );
     return end;
   };
 
-  type Item = { y: number; run: (t: number, headAt?: number) => number };
+  type Item = { el: Element; y: number; run: (t: number) => void };
   let pending: Item[] = [
     ...[...graph.querySelectorAll<HTMLElement>(".gg-seg:not(.gg-trunk)")].map(
-      (s) => ({ y: yOf(s), run: (t: number) => runSeg(s, t) }),
+      (s) => ({ el: s, y: yOf(s), run: (t: number) => runSeg(s, t) }),
     ),
     ...[...graph.querySelectorAll<HTMLElement>(".gg-row")].map((r) => ({
+      el: r,
       y: yOf(r) + 4,
-      run: (t: number, h?: number) => runRow(r, t, h),
+      run: (t: number) => runRow(r, t),
     })),
   ].sort((a, b) => a.y - b.y);
 
-  // premier écran : tout ce qui est visible, au rythme du tronc
-  const firstBatch = pending.filter((i) => i.y < H0);
+  // premier écran : posé tel quel (`gg-in` lève l'état de départ), le tronc jusqu'au bas de l'écran
+  for (const i of pending) if (i.y < H0) i.el.classList.add("gg-in");
   pending = pending.filter((i) => i.y >= H0);
-  trunkTo(H0, TRUNK, true);
-  let last = 0;
-  for (const i of firstBatch) last = Math.max(last, reach(i.y / H0));
-  const headAt = Math.min(Math.max(last, TRUNK), TRUNK + 0.4) + 0.1;
-  for (const i of firstBatch) i.run(reach(i.y / H0), headAt);
+  shown = Math.min(H0, full);
+  if (trunk) (trunk as HTMLElement).style.clipPath = clip(shown);
 
   // ensuite : chaque ligne qui entre à l'écran se joue à son tour, en cascade
   let allIn: () => void = () => undefined;
@@ -358,11 +306,13 @@ export async function playGraphIntro(
     window.removeEventListener("click", skip, { capture: true });
     window.removeEventListener("keydown", skip, { capture: true });
     done();
+    if (trunk) (trunk as HTMLElement).style.clipPath = "";
     graph.querySelectorAll<SVGPathElement>(".gg-ring .arc").forEach((a) => {
       a.style.strokeDashoffset = "";
     });
   };
-  stopEarly();
+  onScroll(); // page rouverte plus bas : ce qui est déjà dépassé se pose
+  await waitIntro(); // après l'intro du logo : son clic n'est pas un « passer l'animation » (#333)
   window.addEventListener("click", skip, { once: true, capture: true }); // un clic, pas un appui : faire défiler ne passe pas l'animation
   window.addEventListener("keydown", skip, { once: true, capture: true });
   // la suite (au défilement) continue en arrière-plan : on rend la main quand le premier écran est posé (l'étincelle de HEAD part alors)

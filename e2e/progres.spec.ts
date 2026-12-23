@@ -111,5 +111,5 @@ test("avec le dessin d'ouverture (#147), la progression attend la fin du dessin"
   await page.goto("./#/");
   await expect(page.locator(".gitgraph")).toHaveClass(/gg-motion/);
   await expect(page.locator(".gitgraph")).toHaveClass(/gg-progress/);
-  expect(await page.locator(".gitgraph").evaluate((el) => el.style.getPropertyValue("--pd"))).toBe("2700ms");
+  expect(await page.locator(".gitgraph").evaluate((el) => el.style.getPropertyValue("--pd"))).toBe("600ms");
 });
