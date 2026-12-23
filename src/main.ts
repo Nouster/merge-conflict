@@ -21,7 +21,7 @@ import { resolveHead, posKey } from "./headcore";
 import { levelInfo, levelUnlocked, ringLabel, visibleGrids } from "./levelcore";
 import { patchNotesBanner, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
-import { notionsPage, saveBranch } from "./notionspage";
+import { hasToTest, notionsPage, saveBranch } from "./notionspage";
 import { notionsButton } from "./notionsbutton";
 import { ensureStickersSeen, nextBadgeLine } from "./badges";
 import { GRADES, ensureGradeSeen, gradeState, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
@@ -173,7 +173,7 @@ function home() {
   }, 15_000);
 
   const { unlocked, total } = notionCount();
-  const notionsLink = notionsButton(unlocked, total, nextGoal());
+  const notionsLink = notionsButton(unlocked, total, nextGoal(), hasToTest());
 
   const hero = h(
     "header",

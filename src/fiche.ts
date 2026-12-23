@@ -3,7 +3,7 @@ import fiches from "virtual:fiches";
 import { h } from "./dom";
 import { isNotionUnlocked, markNotionRead } from "./notions";
 import { diffBlock, pairsOf } from "./confusion";
-import { bankEl, defiParts, type DefiContext } from "./defis";
+import { defiStatus } from "./defis";
 import { pasAPasEl } from "./pasapas";
 import { ngraphEl } from "./ngraph";
 import { reducedMotion } from "./fx";
@@ -24,13 +24,9 @@ export const fichesOf = (theme: string) =>
 export const ficheData = (theme: string, mot: string) => fiches[theme]?.[mot];
 
 /** Ouvre la fiche si elle existe et si la notion est débloquée. Renvoie false sinon. */
-/**
- * `defi` : #214 la fiche pose son vrai ou faux (jamais pendant un Hotfix : on ne le passe pas).
- * `keys` / `open` : en fin de grille, « Fiche suivante » enchaîne les fiches de la grille.
- */
 /** `pipeline` : #475 fiche ouverte après une erreur du pipeline ; « ‹ git checkout - » en haut remplace la ×, et la fermer passe à la question suivante. */
 /** `hotfix` : #255 pas de carte des notions voisines pendant un Hotfix. */
-export function openFiche(theme: string, mot: string, opts: { force?: boolean; hotfix?: boolean; defi?: Omit<DefiContext, "back">; pipeline?: () => void } = {}): boolean {
+export function openFiche(theme: string, mot: string, opts: { force?: boolean; hotfix?: boolean; pipeline?: () => void } = {}): boolean {
   const data = fiches[theme]?.[mot];
   // #206 « Voir la fiche » depuis la carte Ne pas confondre : la carte vient déjà de montrer le mot
   if (!data || (!opts.force && !isNotionUnlocked(theme, mot))) return false;
@@ -63,7 +59,6 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
   const render = (m: string) => {
     const f = fiches[theme][m];
     if (isNotionUnlocked(theme, m)) markNotionRead(theme, m); // #169 plus de point « non lue » sur la page Notions
-    const df = opts.defi ? defiParts(theme, f, { ...opts.defi, ...(m === mot ? {} : { keys: undefined }), back: closeFiche }, body) : null;
     const prev = stack[stack.length - 1];
     const parts: (HTMLElement | null)[] = [
       prev
@@ -74,9 +69,8 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
             opts.pipeline ? null : h("button", { class: "nv-backbtn", type: "button", "aria-label": `Revenir à la fiche ${prev}`, onclick: () => go(stack.pop()!, "back") }, "‹ git checkout -"),
           )
         : null,
-      h("p", { class: "fiche-kicker" }, h("span", { class: "tag" }, "fiche"), " ", h("span", { class: "lv" }, `niveau ${f.niveau}`), " · ", h("code", {}, f.mot), df?.badge ? " " : null, df?.badge ?? null),
+      h("p", { class: "fiche-kicker" }, h("span", { class: "tag" }, "fiche"), " ", h("span", { class: "lv" }, `niveau ${f.niveau}`), " · ", h("code", {}, f.mot), ...(!opts.hotfix && defiStatus(theme, m) === "tested" ? [" ", h("span", { class: "defi-badge" }, "✓ testée")] : [])),
       h("h2", { id: "fiche-titre" }, f.titre),
-      df?.question ?? null,
       ...f.sections.map((s) => h("section", { class: "fiche-sec" }, h("h3", {}, s.titre), h("div", { html: s.html }), f.pasAPas && (s.titre === "En pratique" || s.titre === "En Java") ? pasAPasEl(f.pasAPas) : null)),
       // #206 Ne pas confondre : le même git diff que dans la partie
       ...pairsOf(theme, f.mot).map((p) => {
@@ -110,7 +104,6 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
         h("h3", {}, "Pour aller plus loin"),
         h("ul", { class: "fiche-docs" }, ...f.docs.map((d) => h("li", {}, h("a", { href: d.url, target: "_blank", rel: "noopener noreferrer" }, d.titre)))),
       ),
-      df?.answerBlock ?? null,
     ];
     body.replaceChildren(...parts.filter((p): p is HTMLElement => p !== null));
     if (opts.pipeline) leaveBtn.setAttribute("aria-label", prev ? `git checkout - : revenir à la fiche ${prev}` : "git checkout - : revenir au test");
@@ -121,7 +114,7 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
   // #475 Depuis le pipeline, un seul bouton : il dépile les fiches voisines, puis revient au test
   const leaveBtn = opts.pipeline ? h("button", { class: "nv-backbtn", type: "button", onclick: () => (stack.length ? go(stack.pop()!, "back") : closeFiche()) }, "‹ git checkout -") : closeBtn;
   const top = opts.pipeline ? h("div", { class: "fiche-bar" }, leaveBtn) : closeBtn;
-  const panel = h("div", { class: "fiche-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "fiche-titre" }, top, opts.defi ? bankEl() : null, body);
+  const panel = h("div", { class: "fiche-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "fiche-titre" }, top, body);
   const overlay = h("div", { class: "fiche-overlay" }, panel);
   render(mot);
 

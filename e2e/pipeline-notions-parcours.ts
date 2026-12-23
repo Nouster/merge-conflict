@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { defisOf, plain } from "./defis-helpers";
+import { answerQuestion } from "./defis-helpers";
 
 // #475 Page Notions : le pipeline de vrai ou faux et le git push, joués à l'identique sur ordinateur et téléphone
 
@@ -30,17 +30,28 @@ const launch = async (page: Page) => {
   await page.getByRole("button", { name: /^Lancer le pipeline/ }).click();
   await expect(page.locator(".np-vf")).toBeVisible();
 };
-/** Répond juste ou faux à la question affichée ; renvoie son titre. */
-async function reply(page: Page, right: boolean, mots = POO) {
-  const shown = (await page.locator(".np-q p").innerText()).replace(/\s+/g, " ");
-  const d = mots.flatMap((m) => defisOf("poo", m)).find((x) => shown.includes(plain(x.affirmation).replace(/\s+/g, " ")));
-  if (!d) throw new Error(`affirmation introuvable : ${shown}`);
-  const title = await page.locator(".np-q h2").innerText();
-  await page.getByRole("button", { name: (d.reponse === "vrai") === right ? "Vrai" : "Faux", exact: true }).click();
-  return title;
-}
+const reply = (page: Page, right: boolean) => answerQuestion(page, "poo", POO, right);
 const commit = (page: Page) => page.getByRole("button", { name: /^git commit/ }).click();
-const pushBtn = (page: Page) => page.getByRole("button", { name: "git push : brancher les puces testées" });
+const pushBtn = (page: Page) => page.getByRole("button", { name: "git push : valider les notions testées" });
+const gauge = (page: Page, dots: number, bank = 0) =>
+  expect(page.locator(".np-gauge")).toHaveAttribute("aria-label", `${dots} sur 5 notions testées avant la prochaine ◆, ${bank} ◆ en plus pour ta prochaine grille`);
+/** Plus rien à tester : le panneau ne garde que la jauge. */
+const folded = async (page: Page) => {
+  await expect(page.locator(".np-card")).toHaveAttribute("data-phase", "folded");
+  await expect(page.locator(".np-card .np-cmd, .np-card h2, .np-card button, .np-card a")).toHaveCount(0);
+  await expect(page.locator(".np-gauge")).toBeVisible();
+};
+const status = (page: Page) => page.locator(".np-card [aria-live]");
+/** Va jusqu'au git push avec ces réponses. */
+async function run(page: Page, answers: boolean[]) {
+  await launch(page);
+  for (const right of answers) {
+    await reply(page, right);
+    if (right) await commit(page);
+    else await page.getByRole("button", { name: "Passer" }).click();
+  }
+  await expect(pushBtn(page)).toBeFocused();
+}
 const chip = (page: Page, title: string) => page.locator(`button.notion[data-title="${title}"]`);
 
 export function pipelineTests() {
@@ -49,7 +60,10 @@ export function pipelineTests() {
     await expect(page.locator(".np-card h2")).toHaveText("5 notions à tester");
     await expect(page.locator(".np-pipe .np-stage")).toHaveCount(5);
     await expect(page.locator(".np-pipe .np-stage").first()).toHaveText(/Abstraction\s*nouvelle/);
-    await expect(page.locator(".np-gauge")).toHaveAttribute("aria-label", "0 sur 5 notions testées avant +1 ◆");
+    await gauge(page, 0);
+    await expect(page.locator(".np-bank")).toHaveText("+0 ◆");
+    await expect(page.locator('.np-branch[data-theme="poo"]')).toHaveAttribute("aria-label", /, à tester$/);
+    await expect(page.locator(".np-branch .ab-dot:visible")).toHaveCount(1);
     await launch(page);
     await expect(page.locator(".np-gauge")).toHaveCount(0); // les pastilles suffisent pendant les questions
     await expect(page.locator(".np-cmd")).toHaveText("$ npm test poo1/5");
@@ -57,8 +71,8 @@ export function pipelineTests() {
 
     // juste : l'explication, puis la ligne de terminal prend le focus
     const a = await reply(page, true);
-    await expect(page.locator(".np-why")).toContainText("✓ Exact.");
-    await expect(page.locator(".np-card [aria-live]")).toContainText("Exact.");
+    await expect(page.locator(".np-why")).toContainText("✓ 1 passed");
+    await expect(page.locator(".np-card [aria-live]")).toContainText("1 passed.");
     await expect(page.getByRole("button", { name: /^git commit/ })).toBeFocused();
     expect((await stored(page)).tested).toBe(1); // enregistrée tout de suite
     await expect(chip(page, a)).not.toHaveClass(/ok/); // la puce attend le push
@@ -67,11 +81,12 @@ export function pipelineTests() {
     // faux : aucun texte, git show ouvre la fiche en haut, sans rien surligner
     const b = await reply(page, false);
     await expect(page.locator(".np-why")).toHaveCount(0);
-    await expect(page.locator(".np-card [aria-live]")).toHaveText("Mauvaise réponse");
+    await expect(status(page)).toHaveText("Mauvaise réponse");
+    await expect(page.getByRole("button", { name: /^git show/ })).toBeFocused();
     await page.getByRole("button", { name: /^git show/ }).click();
     await expect(page.locator(".fiche-panel h2")).toHaveText(b);
     expect(await page.locator(".fiche-overlay").evaluate((e) => e.scrollTop)).toBe(0);
-    await expect(page.locator(".defi-hl, .defi-top, .defi-a, .fiche-close")).toHaveCount(0);
+    await expect(page.locator(".defi-hl, .defi-q, .fiche-close")).toHaveCount(0);
     const back = page.getByRole("button", { name: "git checkout - : revenir au test" });
     await expect(back).toBeFocused();
     await back.click();
@@ -88,52 +103,51 @@ export function pipelineTests() {
     const e = await reply(page, true);
     await commit(page);
 
-    await expect(page.locator(".np-sum")).toHaveText("2/5 testées 3 à retenter après ta prochaine grille");
+    await expect(status(page)).toHaveText("2 bonnes réponses sur 5");
+    await expect(page.locator(".np-card")).not.toContainText("2/5");
     await expect(page.locator(".np-stages .np-round.ok")).toHaveCount(2);
-    await expect(page.locator(".np-gauge")).toHaveAttribute("aria-label", /^0 sur 5/); // valeur d'avant le push
-    await page.getByRole("button", { name: `${b}, à retenter, lire la fiche` }).click();
+    await gauge(page, 0); // valeur d'avant le push
+    await page.getByRole("button", { name: `${b}, à revoir, lire la fiche` }).click();
     await expect(page.locator(".fiche-panel h2")).toHaveText(b);
     await page.getByRole("button", { name: "Fermer la fiche" }).click();
 
     const before = (await events(page)).length;
     await pushBtn(page).click();
-    await expect(page.locator(".np-card h2")).toHaveText("Plus rien à tester");
-    await expect(page.locator(".np-sub")).toHaveText("3 à retenter après ta prochaine grille.");
-    await expect(page.locator(".np-gauge")).toHaveAttribute("aria-label", /^2 sur 5/);
+    await expect(pushBtn(page)).toHaveCount(0);
+    await folded(page);
+    await gauge(page, 2);
+    await expect(status(page)).toHaveText("2 notions validées");
+    await expect(page.locator('.np-branch[data-theme="poo"]')).toBeFocused();
+    await expect(page.locator(".np-branch .ab-dot:visible")).toHaveCount(0); // les ratées attendent la prochaine grille
     for (const t of [a, e]) await expect(chip(page, t)).toHaveAttribute("aria-label", `${t}, testée`);
-    await expect(chip(page, b)).toHaveAttribute("aria-label", `${b}, à retenter`);
+    await expect(chip(page, b)).toHaveAttribute("aria-label", `${b}, à revoir`);
     await expect(page.locator(".np-fx")).toHaveCount(0);
-    expect((await events(page)).slice(before)).toEqual(["type", "pipe", "pipe", "ok", "ok", "rise", "pt", "pt"]);
+    expect((await events(page)).slice(before)).toEqual(["type", "pipe", "pipe", "ok", "ok", "rise", ...Array(16).fill("pt")]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 
-  test("◆ gagnée avec 3/5 : fin dorée, la jauge repart avec le reste", async ({ page }) => {
+  test("◆ gagnée avec 3/5 : fin dorée, le compteur saute, la jauge repart avec le reste", async ({ page }) => {
     await start(page, { cards: testedCards(3) });
-    await expect(page.locator(".np-gauge")).toHaveAttribute("aria-label", /^3 sur 5/);
-    await launch(page);
-    for (const right of [true, false, true, false, true]) {
-      await reply(page, right);
-      await page.locator(".np-foot .np-sh, .np-act.sub").last().click();
-    }
-    await expect(page.locator(".np-gauge")).toHaveAttribute("aria-label", /^3 sur 5/);
+    await gauge(page, 3);
+    await run(page, [true, false, true, false, true]);
+    await gauge(page, 3); // la ◆ déjà enregistrée ne se montre qu'au push
     await pushBtn(page).click();
     await expect(page.locator(".np-big")).toHaveText("+1 ◆");
-    await expect(page.locator(".np-sub")).toHaveText("+1 ◆ pour ta prochaine grille. 2 à retenter après ta prochaine grille.");
-    await expect(page.locator(".np-gauge")).toHaveAttribute("aria-label", /^1 sur 5/);
-    expect((await events(page)).slice(-6)).toEqual(["ok", "rise", "pt", "pt", "token", "pt"]);
+    await folded(page);
+    await gauge(page, 1, 1);
+    await expect(page.locator(".np-bank")).toHaveText("+1 ◆");
+    const log = await events(page);
+    expect(log.filter((e) => e === "token")).toHaveLength(1);
+    expect(log.slice(log.indexOf("rise") + 1, log.indexOf("token"))).toEqual(Array(12).fill("pt")); // 2 notions × 6 éclats
     expect((await stored(page)).bonus).toBe(1);
   });
 
-  test("tout juste : All checks have passed, puis le pipeline suivant", async ({ page }) => {
+  test("il reste des notions : le pipeline suivant arrive aussitôt", async ({ page }) => {
     await start(page, { mots: POO });
-    await launch(page);
-    for (let i = 0; i < 5; i++) {
-      await reply(page, true);
-      await commit(page);
-    }
-    await expect(page.locator(".np-sum")).toContainText("All checks have passed");
+    await run(page, Array(5).fill(true));
     await pushBtn(page).click();
     await expect(page.locator(".np-card h2")).toHaveText("2 notions à tester");
+    await gauge(page, 0, 1);
     await launch(page);
     await expect(page.locator(".np-cmd b")).toHaveText("1/2"); // moins de 5 notions : pipeline plus court
     for (let i = 0; i < 2; i++) {
@@ -141,8 +155,79 @@ export function pipelineTests() {
       await commit(page);
     }
     await pushBtn(page).click();
-    await expect(page.locator(".np-card h2")).toHaveText("Tout est à jour ✓");
-    await expect(page.locator(".np-sub")).toHaveText("nothing to commit, working tree clean");
+    await folded(page);
+    await gauge(page, 2, 1);
+    await expect(status(page)).toHaveText("Tout est à jour");
+  });
+
+  // 150 ms : départ des pastilles ; 1100 : impacts ; 2100 : cascade dorée
+  for (const at of [150, 1100, 2100])
+    test(`toucher l'écran passe l'animation (${at} ms) : même état final, rien d'autre ne s'ouvre`, async ({ page }) => {
+      await start(page, { cards: testedCards(4) });
+      await run(page, Array(5).fill(true));
+      await pushBtn(page).click();
+      await page.waitForTimeout(at);
+      await expect(page.locator(".np-fx")).toHaveCount(1);
+      await page.locator("button.notion").first().dispatchEvent("click");
+      await expect(page.locator(".np-fx")).toHaveCount(0);
+      await expect(page.locator("button.notion.ok")).toHaveCount(5);
+      await gauge(page, 4, 1);
+      await folded(page);
+      await expect(page.locator(".fiche-panel")).toHaveCount(0);
+      const log = await events(page);
+      expect(log.at(-1)).toBe("token");
+      await page.waitForTimeout(500);
+      expect(await events(page)).toEqual(log); // plus rien ne sonne ensuite
+    });
+
+  test("↵ passe aussi l'animation, sans rejouer le push", async ({ page }) => {
+    await start(page, { mots: POO.slice(0, 2) });
+    await run(page, [true, true]);
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(200);
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".np-fx")).toHaveCount(0);
+    await folded(page);
+    expect((await events(page)).filter((e) => e === "type")).toHaveLength(3); // 2 git commit, 1 git push
+  });
+
+  test("git commit et git show cliquent, « Passer » non ; vibrations juste et faux", async ({ page }) => {
+    await page.addInitScript(() => {
+      const calls: unknown[] = ((window as unknown as { __vib: unknown[] }).__vib = []);
+      Object.defineProperty(navigator, "vibrate", { configurable: true, value: (p: unknown) => (calls.push(p), true) });
+    });
+    await start(page, { mots: POO.slice(0, 3) });
+    const last = async () => (await events(page)).at(-1);
+    await launch(page);
+    await reply(page, true);
+    expect(await last()).toBe("hit");
+    await commit(page);
+    expect(await last()).toBe("type");
+    await reply(page, false);
+    expect(await last()).toBe("miss");
+    await page.getByRole("button", { name: /^git show/ }).click();
+    expect((await events(page)).slice(-3)).toContain("type"); // la première fiche lue peut aussi donner un titre
+    await page.keyboard.press("Escape");
+    await reply(page, false);
+    await page.getByRole("button", { name: "Passer" }).click();
+    expect(await last()).toBe("miss");
+    expect(await page.evaluate(() => (window as unknown as { __vib: unknown[] }).__vib)).toEqual([25, [40, 30, 40], [40, 30, 40]]);
+  });
+
+  test("point doré de l'accueil : là quand une notion est à tester, parti ensuite", async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+    await start(page, { mots: POO.slice(0, 1) });
+    await page.goto("./#/");
+    const link = page.getByRole("link", { name: /^Notions/ });
+    await expect(link.locator(".ab-dot")).toBeVisible();
+    await expect(link).toContainText(", à tester");
+    await link.click();
+    await run(page, [true]);
+    await pushBtn(page).click();
+    await folded(page);
+    await page.goto("./#/");
+    await expect(link).toBeVisible();
+    await expect(link.locator(".ab-dot")).toHaveCount(0);
   });
 
   test("partir en cours de route ne perd rien : le pipeline reprend avec ce qui reste", async ({ page }) => {
@@ -154,12 +239,13 @@ export function pipelineTests() {
     await page.reload();
     await expect(page.locator(".np-card h2")).toHaveText("3 notions à tester");
     await expect(chip(page, a)).toHaveClass(/ok/);
-    await expect(page.locator(".np-gauge")).toHaveAttribute("aria-label", /^1 sur 5/);
+    await gauge(page, 1);
     // changer de branche au milieu : pareil
     await launch(page);
     await reply(page, true);
     await page.locator('.np-branch[data-theme="git"]').click();
-    await expect(page.locator(".np-card h2")).toHaveText("Branche à découvrir");
+    await folded(page);
+    await expect(status(page)).toHaveText("Rien à tester");
     await page.locator('.np-branch[data-theme="poo"]').click();
     await expect(page.locator(".np-card h2")).toHaveText("2 notions à tester");
   });
@@ -169,9 +255,10 @@ export function pipelineTests() {
     await launch(page);
     await reply(page, false);
     await page.getByRole("button", { name: "Passer" }).click();
-    await expect(page.locator(".np-sum h2")).toHaveText("0/1 testées");
+    await expect(status(page)).toHaveText("0 bonne réponse sur 1");
     await pushBtn(page).click();
-    await expect(page.locator(".np-card h2")).toHaveText("Plus rien à tester", { timeout: 500 });
+    await expect(page.locator(".np-card")).toHaveAttribute("data-phase", "folded", { timeout: 500 });
+    await expect(status(page)).toHaveText("Rien à tester");
     expect((await events(page)).at(-1)).toBe("type");
   });
 
@@ -197,7 +284,7 @@ export function pipelineTests() {
     await commit(page);
     await pushBtn(page).click();
     await expect(page.locator("button.notion.ok")).toHaveCount(1);
-    await expect(page.locator(".np-card h2")).toHaveText("Tout est à jour ✓");
+    await folded(page);
     expect(await events(page)).toEqual([]);
   });
 }

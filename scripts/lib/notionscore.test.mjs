@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { answer, emptyDefis } from "../../src/defiscore.ts";
 import { BRANCH_LOGOS } from "../../src/branchlogos.ts";
-import { breakable, chipStatus, gaugeDots, gradeStep, orderChips, pickPipeline, sparkPlan } from "../../src/notionscore.ts";
+import { breakable, chipStatus, gaugeDots, gradeFill, orderChips, pickPipeline, shardNote, shardsPer, winsToToken } from "../../src/notionscore.ts";
 
 // #475 Page Notions : choix des questions, jauge ◆, ordre des puces
 const D = [{ reponse: "vrai" }, { reponse: "faux" }];
@@ -11,7 +11,7 @@ const state = (cards) => ({ ...emptyDefis(), cards, tested: Object.values(cards)
 const fresh = (...keys) => keys.map((key) => ({ key, read: false }));
 const read = (...keys) => keys.map((key) => ({ key, read: true }));
 
-test("pipeline : 3 jamais ouvertes, 2 à retenter, dans cet ordre", () => {
+test("pipeline : 3 jamais ouvertes, 2 à revoir, dans cet ordre", () => {
   const s = state({ r1: { seen: [0] }, r2: { seen: [1] }, r3: { seen: [0] } });
   assert.deepEqual(pickPipeline([...read("o1", "r1", "r2", "r3"), ...fresh("n1", "n2", "n3", "n4")], s), ["n1", "n2", "n3", "r1", "r2"]);
 });
@@ -34,8 +34,8 @@ test("jauge : 2 points puis 5 bonnes réponses = une ◆ et de nouveau 2 points"
   assert.equal(gaugeDots(2), 2);
   assert.equal(gaugeDots(7, 5), 2); // avant le push, la jauge montre l'ancienne valeur
   assert.equal(gaugeDots(7), 2);
-  assert.deepEqual(sparkPlan(2, 5).map((s) => s.dot), [2, 3, 4, 0, 1]);
-  assert.deepEqual(sparkPlan(2, 5).map((s) => s.token), [false, false, true, false, false]);
+  assert.equal(winsToToken(2, 5), 3);
+  assert.equal(winsToToken(1, 3), 0);
   assert.equal(gaugeDots(5), 0);
 });
 
@@ -48,7 +48,7 @@ test("fin dorée avec un score de 3/5 : elle suit exactement la ◆ rendue par a
       if (r.ok) tokens.push(r.token);
       s = r.state;
     });
-    assert.deepEqual(sparkPlan(gaugeDots(s.tested, 3), 3).map((x) => x.token), tokens);
+    assert.equal(winsToToken(gaugeDots(s.tested, 3), 3), tokens.indexOf(true) + 1);
     assert.equal(tokens.includes(true), before % 5 >= 2);
   }
 });
@@ -68,10 +68,20 @@ test("noms : coupés seulement avant une majuscule ou après un point", () => {
   assert.equal(breakable("ArrayList"), "Array\u200bList");
 });
 
-test("grade : des points seulement pour les 8 dernières notions", () => {
-  assert.deepEqual(gradeStep(40, 25, 60), { left: 20, dots: 0, on: 0, pct: 43 });
-  assert.deepEqual(gradeStep(57, 25, 60), { left: 3, dots: 8, on: 5, pct: 91 });
-  assert.deepEqual(gradeStep(2, 0, 5), { left: 3, dots: 5, on: 2, pct: 40 });
+test("grade : la barre va du grade actuel au suivant", () => {
+  assert.equal(gradeFill(40, 25, 60), 43);
+  assert.equal(gradeFill(0, 0, 5), 0);
+  assert.equal(gradeFill(60, 25, 60), 100);
+});
+
+test("cascade : 10, 8 ou 6 éclats par notion, des notes qui montent toujours et finissent en haut", () => {
+  assert.deepEqual([1, 2, 3, 5].map(shardsPer), [10, 8, 6, 6]);
+  for (const per of [6, 8, 10])
+    for (let dot = 0; dot < 5; dot++) {
+      const notes = Array.from({ length: per }, (_, k) => shardNote(dot, k, per));
+      assert.ok(notes.every((n, i) => n && (!i || n >= notes[i - 1])), `${per}/${dot}`);
+    }
+  assert.equal(shardNote(4, 5, 6), 93);
 });
 
 test("chaque branche a son logo", () => {

@@ -18,6 +18,10 @@ test.describe("360 px", () => {
     const y = (i: number) => chips.nth(i).evaluate((e) => e.getBoundingClientRect().top);
     expect(await y(2)).toBe(await y(0));
     expect(await y(3)).toBeGreaterThan(await y(0));
+    // les cinq branches tiennent sur une ligne, sans défilement
+    const branches = await page.locator(".np-branch").evaluateAll((all) => all.map((b) => ({ r: b.getBoundingClientRect().toJSON() as DOMRect, cut: b.scrollWidth > b.clientWidth })));
+    expect(new Set(branches.slice(0, 5).map((b) => b.r.top)).size).toBe(1);
+    for (const b of branches) expect(b.r.height >= 56 && b.r.right <= 360 && !b.cut).toBe(true);
     const tabs = page.getByRole("tab");
     expect(Math.abs((await tabs.nth(0).boundingBox())!.y - (await tabs.nth(2).boundingBox())!.y)).toBeLessThan(2);
     for (let i = 0; i < 3; i++) {

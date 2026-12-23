@@ -26,18 +26,17 @@ const seedNotions = (page: Page, unlocked: Record<string, string[]>, extra: Reco
     [unlocked, extra] as const,
   );
 
-test("aucune notion : la branche est à découvrir, « Jouer » mène à sa première grille", async ({ page }) => {
+test("aucune notion : seulement la jauge et la prise vide, « Jouer » mène à sa première grille", async ({ page }) => {
   await page.goto("./#/notions");
   await expect(page.locator(".intro")).toHaveCount(0); // l'intro ne se joue pas sur #/notions
   await expect(page.getByRole("heading", { name: "Notions", level: 1 })).toBeVisible();
-  await expect(page.locator(".np-gtext")).toHaveText("Sans gradeencore 5 découvertes → Stagiaire");
-  const total = [1, 2, 3].reduce((n, l) => n + motsOf("poo", l).length, 0);
-  await expect(page.locator(".np-card h2")).toHaveText("Branche à découvrir");
-  await expect(page.locator(".np-sub")).toHaveText(`${total} notions t'attendent dans les grilles.`);
-  await expect(page.locator(".np-gauge, button.notion")).toHaveCount(0);
+  await expect(page.locator(".np-gtext")).toHaveText("Sans gradeStagiaire");
+  await expect(page.getByRole("img", { name: "Prochain grade : Stagiaire, encore 5 notions découvertes" })).toBeVisible();
+  await expect(page.locator(".np-card h2, .np-card button, .np-card a, button.notion")).toHaveCount(0);
+  await expect(page.locator(".np-gauge")).toBeVisible();
   await expect(page.locator(".np-socket")).toContainText(`${motsOf("poo", 1).length}à trouver`);
   await expect(page.locator("main.notions")).not.toContainText(/Héritage|Polymorphisme/);
-  await page.getByRole("link", { name: `Jouer · ${total} à trouver ▸` }).click();
+  await page.locator("main.notions").getByRole("link", { name: /Jouer/ }).click();
   await expect(page).toHaveURL(/#\/poo\/1$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
@@ -98,7 +97,7 @@ test("choix de la branche : puce avec logo, branche retenue", async ({ page }) =
   for (const path of await page.locator(".np-branch path").all()) expect(await path.getAttribute("d")).toBeTruthy();
   const git = page.locator('.np-branch[data-theme="git"]');
   const total = [1, 2, 3].reduce((n, l) => n + motsOf("git", l).length, 0);
-  await expect(git).toHaveAttribute("aria-label", `Git, notions trouvées : 2 sur ${total}`);
+  await expect(git).toHaveAttribute("aria-label", `Git, notions trouvées : 2 sur ${total}, à tester`);
   expect((await git.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await git.click();
   await expect(git).toHaveAttribute("aria-pressed", "true");
@@ -108,7 +107,7 @@ test("choix de la branche : puce avec logo, branche retenue", async ({ page }) =
   await expect(git).toHaveAttribute("aria-pressed", "true"); // retenue
 });
 
-test("onglets : un niveau à la fois, clavier, niveau complet, « Voir les N autres puces »", async ({ page }) => {
+test("onglets : un niveau à la fois, clavier, niveau complet, « Voir les N autres notions »", async ({ page }) => {
   const l1 = motsOf("poo", 1), l2 = motsOf("poo", 2);
   await seedNotions(page, { poo: [...l1, l2[0]] }, { "merge-conflict:notions-full:v1": "[]" });
   await page.goto("./#/notions");
@@ -128,7 +127,7 @@ test("onglets : un niveau à la fois, clavier, niveau complet, « Voir les N aut
   await expect(tabs.nth(0)).toHaveClass(/shine/);
   await expect(page.locator(".np-socket")).toHaveCount(0);
   await expect(page.locator("button.notion")).toHaveCount(11);
-  await page.getByRole("button", { name: `Voir les ${l1.length - 11} autres puces` }).click();
+  await page.getByRole("button", { name: `Voir les ${l1.length - 11} autres notions` }).click();
   await expect(page.locator("button.notion")).toHaveCount(l1.length);
   await expect(page.locator("button.notion").nth(11)).toBeFocused();
   await page.reload();

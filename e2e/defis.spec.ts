@@ -1,99 +1,62 @@
 import { expect, test, type Page } from "@playwright/test";
 import { guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
-import { choiceFor, defisOf, plain, seed } from "./defis-helpers";
+import { answerQuestion, seed } from "./defis-helpers";
 
-// #214 Vrai ou faux dans la fiche : question sous le titre, réponse à la fin, sans chrono ni pénalité
+// #214 #475 Vrai ou faux des notions : seulement dans le pipeline ; les fiches se lisent, sans question
 
 const stored = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v1") ?? "null"));
 
-async function openFromNotions(page: Page, mot: string) {
-  await page.goto("./#/notions");
-  await page.locator(`button.notion[data-mot="${mot}"]`).click();
-  await expect(page.locator(".fiche-panel")).toBeVisible();
-}
+const NO_QUIZ = ".fiche-panel :is(.defi-q, .defi-vf, .defi-a), .fiche-panel button:text-is('Vrai')";
 
-test("bonne réponse : ✓ 1 passed, phrase surlignée, fiche testée, jauge 1/5", async ({ page }) => {
-  await seed(page, { git: ["COMMIT", "LOG"] });
-  await openFromNotions(page, "COMMIT");
-  // la question sous le titre, sans boutons ; la bulle de découverte la première fois
-  await expect(page.locator(".fiche-body h2 + .defi-top .defi-q")).toContainText("Vrai ou faux ?");
-  await expect(page.locator(".defi-top button")).toHaveCount(0);
-  await expect(page.locator(".defi-hint")).toHaveText("hint: Trouve la réponse dans la fiche. 5 bonnes réponses = +1 ◆.");
-  // la réponse à la fin de la fiche
-  await expect(page.locator(".fiche-body > :last-child")).toHaveClass(/defi-a/);
-  const vf = page.locator(".defi-vf");
-  await expect(vf).toHaveText(["Vrai", "Faux"]);
-  for (const b of await vf.all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(48);
-  const { label, idx } = await choiceFor(page, "git", "COMMIT");
-  await page.getByRole("button", { name: label, exact: true }).click();
-  const res = page.locator(".defi-res");
-  await expect(res).toHaveAttribute("role", "status");
-  await expect(res).toContainText("✓ 1 passed");
-  await expect(res).toContainText(plain(defisOf("git", "COMMIT")[idx].explication));
-  await expect(page.locator(".defi-top")).toHaveClass(/ok/);
-  await expect(page.locator(".defi-hl")).toHaveCount(1);
-  await expect(page.locator(".defi-hl")).toContainText(plain(defisOf("git", "COMMIT")[idx].phrase).slice(0, 20));
-  await expect(page.getByRole("button", { name: "↑ voir la phrase surlignée" })).toBeVisible();
-  await expect(page.locator(".defi-badge")).toHaveText("✓ testée");
-  await expect(page.locator(".defi-gauge")).toContainText("1/5 → +1 ◆");
-  await expect(vf.first()).toHaveAttribute("aria-disabled", "true");
-  await expect(page.locator(".defi-hint")).toHaveCount(0);
-  expect((await stored(page)).tested).toBe(1);
-  // rouverte : le résultat reste, la bulle ne revient pas
-  await page.getByRole("button", { name: "Retour aux notions" }).click();
-  await expect(page.locator(".fiche-panel")).toHaveCount(0);
-  await expect(page.locator('button.notion[data-mot="COMMIT"]')).toHaveAttribute("aria-label", "Commit, testée");
+test("fiche ouverte depuis une puce : lecture seule, « ✓ testée » si la notion est validée", async ({ page }) => {
+  await seed(page, { git: ["COMMIT", "LOG"] }, { cards: { "git/COMMIT": { seen: [0], tested: true } }, hinted: true });
+  await page.goto("./#/notions");
+  await page.locator('button.notion[data-mot="COMMIT"]').click();
+  await expect(page.locator(".fiche-panel .defi-badge")).toHaveText("✓ testée");
+  await expect(page.locator(NO_QUIZ)).toHaveCount(0);
+  await page.keyboard.press("Escape");
   await page.locator('button.notion[data-mot="LOG"]').click();
-  await expect(page.locator(".defi-hint")).toHaveCount(0);
+  await expect(page.locator(".fiche-panel h2")).toBeVisible();
+  await expect(page.locator(`${NO_QUIZ}, .fiche-panel .defi-badge`)).toHaveCount(0);
 });
 
-test("erreur : pas de pénalité, la fiche revient à la prochaine fin de grille avec l'autre affirmation", async ({ page }) => {
+test("erreur : la notion attend la prochaine fin de grille, puis revient avec l'autre affirmation", async ({ page }) => {
   const g = loadGrid("poo", 1);
   const mot = ordered(g)[0].answer;
   await seed(page, { poo: [mot] });
-  await openFromNotions(page, mot);
-  const first = await choiceFor(page, "poo", mot, false);
-  await page.getByRole("button", { name: first.label, exact: true }).click();
-  await expect(page.locator(".defi-res")).toContainText("✗ 1 failed");
-  await expect(page.locator(".defi-top")).toHaveClass(/ko/);
-  await expect(page.locator(".defi-after .defi-hint")).toHaveText("hint: Pas de pénalité. Cette fiche reviendra à ta prochaine fin de grille.");
-  await expect(page.locator(".defi-hl")).toHaveCount(1);
-  // pas de nouvel essai tout de suite
-  await page.keyboard.press("Escape");
-  await page.locator(`button.notion[data-mot="${mot}"]`).click();
-  await expect(page.locator(".defi-vf").first()).toHaveAttribute("aria-disabled", "true");
-  await expect(page.locator(".defi-res")).toContainText("✗ 1 failed");
-  await page.keyboard.press("Escape");
+  await page.goto("./#/notions");
+  await page.locator(".np-play").click();
+  const first = await page.locator(".np-q p").innerText();
+  await answerQuestion(page, "poo", [mot], false);
+  await page.getByRole("button", { name: "Passer" }).click();
+  await page.getByRole("button", { name: /^git push/ }).click();
+  await expect(page.locator(".np-card")).toHaveAttribute("data-phase", "folded"); // pas de nouvel essai tout de suite
   // une fin de grille…
   await open(page, g);
   for (const w of ordered(g)) await solveWord(page, g, w);
   await guessMystery(page, g.mystery.answer);
   await expect(page.locator("dialog.end")).toBeVisible();
   await page.locator("dialog.end").evaluate((d: HTMLDialogElement) => d.close());
-  // … et la fiche revient, avec l'autre affirmation
-  await openFromNotions(page, mot);
-  await expect(page.locator(".defi-vf").first()).not.toHaveAttribute("aria-disabled", "true");
-  const again = await choiceFor(page, "poo", mot);
-  expect(again.idx).toBe(1 - first.idx);
-  await page.getByRole("button", { name: again.label, exact: true }).click();
-  await expect(page.locator(".defi-res")).toContainText("✓ 1 passed");
+  // … et la notion est de nouveau à tester ; on ne garde qu'elle pour la retrouver
+  await page.evaluate((m) => localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ poo: [m] })), mot);
+  await page.goto("./#/notions");
+  await page.reload();
+  await page.locator(".np-play").click();
+  await expect(page.locator(".np-q p")).not.toHaveText(first);
+  await answerQuestion(page, "poo", [mot], true);
+  await expect(page.locator(".np-why")).toContainText("✓ 1 passed");
 });
 
-test("5e fiche testée : +1 ◆, ajouté aux jetons de la grille suivante", async ({ page }) => {
+test("5e notion testée : +1 ◆, ajouté aux jetons de la grille suivante", async ({ page }) => {
   const done = Object.fromEntries(["A", "B", "C", "D"].map((m) => [`git/${m}`, { seen: [0], tested: true }]));
   await seed(page, { git: ["COMMIT"] }, { cards: done, hinted: true });
-  await openFromNotions(page, "COMMIT");
-  await expect(page.locator(".defi-bank")).toBeHidden();
-  const { label } = await choiceFor(page, "git", "COMMIT");
-  await page.getByRole("button", { name: label, exact: true }).click();
-  await expect(page.locator(".defi-gauge")).toContainText("5/5 → +1 ◆");
-  await expect(page.locator(".defi-toast")).toHaveText("+1 ◆ · 5 fiches testées");
-  await expect(page.locator(".defi-bank")).toHaveText("◆ 1");
-  expect((await stored(page)).bonus).toBe(1);
-  await page.keyboard.press("Escape");
+  await page.goto("./#/notions");
+  await page.locator(".np-play").click();
+  await answerQuestion(page, "git", ["COMMIT"], true);
+  expect((await stored(page)).bonus).toBe(1); // acquise dès la réponse, même sans git push
   const g = loadGrid("poo", 1);
   await open(page, g);
-  await expect(page.locator(".cg-msg")).toHaveText("fiches testées : +1 jeton ◆");
+  await expect(page.locator(".cg-msg")).toHaveText("notions testées : +1 jeton ◆");
   expect((await stored(page)).bonus).toBe(0);
 });
 
@@ -107,17 +70,15 @@ test("fin de grille : plus de bloc « fiches à tester » (#362), les fiches se 
   await expect(end.locator(".defi-cta")).toHaveCount(0);
 });
 
-test("fiche ouverte en pleine grille : la question, et « Retour à la grille »", async ({ page }) => {
+test("fiche ouverte en pleine grille : lecture seule, puis retour à la grille", async ({ page }) => {
   const g = loadGrid("poo", 1);
   await open(page, g);
   const w = ordered(g)[0];
   await solveWord(page, g, w);
   await page.locator(`.log .gitshow[aria-label="Ouvrir la fiche ${w.answer}"]`).dispatchEvent("click");
-  await expect(page.locator(".defi-q")).toBeVisible();
-  const { label } = await choiceFor(page, "poo", w.answer);
-  await page.getByRole("button", { name: label, exact: true }).click();
-  await expect(page.getByRole("button", { name: "Fiche suivante ›" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Retour à la grille" }).click();
+  await expect(page.locator(".fiche-panel h2")).toBeVisible();
+  await expect(page.locator(NO_QUIZ)).toHaveCount(0);
+  await page.getByRole("button", { name: "Fermer la fiche" }).click();
   await expect(page.locator(".fiche-panel")).toHaveCount(0);
 });
 
@@ -132,5 +93,5 @@ test("Hotfix : pas de vrai ou faux, et les ◆ gagnées attendent une vraie gril
   await page.locator(".hf-card .hf-go").click();
   await expect(page.locator(".game.hotfix")).toBeVisible();
   expect((await stored(page)).bonus).toBe(1);
-  await expect(page.locator(".cg-msg")).not.toHaveText(/fiches testées/);
+  await expect(page.locator(".cg-msg")).not.toHaveText(/notions testées/);
 });

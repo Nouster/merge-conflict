@@ -3,7 +3,7 @@
 import { BRANCH_LOGOS } from "./branchlogos";
 import { LEVELS, THEMES } from "./config";
 import { answerDefi, loadDefis } from "./defis";
-import { cardKey, statementIndex, statusOf } from "./defiscore";
+import { canAnswer, cardKey, statementIndex, statusOf } from "./defiscore";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { ficheData, fichesOf, openFiche } from "./fiche";
@@ -12,8 +12,9 @@ import { levelsOf as gridLevels } from "./graph";
 import { levelUnlocked } from "./levelcore";
 import { isNotionRead, isNotionUnlocked, takeNewlyFullLevels } from "./notions";
 import { breakable, chipStatus, gaugeDots, orderChips, pickPipeline } from "./notionscore";
-import { gaugeEl, notionsHead, roundEl, roundsEl, termButton, type Round } from "./notionspanel";
+import { gaugeEl, notionsHead, roundEl, roundsEl, setGauge, termButton, type Round } from "./notionspanel";
 import { playPush } from "./notionspush";
+import { markTip } from "./onboarding";
 import { sound } from "./audio";
 import { loadProgress } from "./storage";
 
@@ -41,6 +42,12 @@ function savedBranch(): string | null {
   } catch {
     return null;
   }
+}
+
+/** Des notions trouvées à tester maintenant : le point doré de la branche, et du bouton Notions de l'accueil. */
+export function hasToTest(theme?: string): boolean {
+  const s = loadDefis();
+  return branches().some((t) => (!theme || t.id === theme) && foundOf(t.id).some((f) => canAnswer(s, cardKey(t.id, f.mot))));
 }
 
 /** La page Notions s'ouvrira sur cette branche (lien de fin de partie). */
@@ -103,8 +110,8 @@ export function notionsPage(): HTMLElement {
   let showAll = false;
   let run: Run | null = null;
   let launching = 0;
-  /** Le dernier pipeline terminé : ses puces restent en tête, et « Tout est à jour » rappelle la ◆ gagnée. */
-  let last: { keys: string[]; token: boolean } | null = null;
+  /** Les notions du dernier pipeline : leurs puces restent en tête jusqu'au suivant. */
+  let last: string[] = [];
   /** Réponses données mais pas encore poussées : leurs puces ne changent qu'au git push. */
   const unpushed = new Set<string>();
 
@@ -121,8 +128,9 @@ export function notionsPage(): HTMLElement {
       loadDefis(),
     );
   const byKey = (key: string) => fichesOf(branch.id).find((f) => cardKey(branch.id, f.mot) === key)!;
-  /** Une fiche ouverte hors du pipeline. Pendant un pipeline, elle ne pose pas son vrai ou faux : un seul test à la fois. */
-  const read = (theme: string, mot: string) => openFiche(theme, mot, run ? {} : { defi: { from: "notions" } });
+  /** Pendant le push et le repli du panneau, rien d'autre ne s'ouvre. */
+  const busy = () => run?.phase === "push";
+  const read = (theme: string, mot: string) => void (busy() || openFiche(theme, mot));
 
   // ───────── Collection
 
@@ -131,7 +139,7 @@ export function notionsPage(): HTMLElement {
     const st = chipStatus(loadDefis(), cardKey(theme, mot), unpushed);
     const fresh = st === "todo" && !isNotionRead(theme, mot);
     b.className = `notion ${st === "tested" ? "ok" : st === "waiting" ? "ko" : "todo"}`;
-    b.setAttribute("aria-label", `${b.dataset.title}, ${st === "tested" ? "testée" : st === "waiting" ? "à retenter" : "à tester"}${fresh ? ", nouvelle" : ""}`);
+    b.setAttribute("aria-label", `${b.dataset.title}, ${st === "tested" ? "testée" : st === "waiting" ? "à revoir" : "à tester"}${fresh ? ", nouvelle" : ""}`);
     b.querySelector(".np-mark")!.textContent = st === "tested" ? "✓" : st === "waiting" ? "↻" : "";
     b.querySelector(".np-new")!.textContent = fresh ? "nouvelle" : "";
   };
@@ -154,7 +162,7 @@ export function notionsPage(): HTMLElement {
     const found = foundOf(branch.id, list);
     const missing = list.length - found.length;
     const s = loadDefis();
-    const front = [...new Set(run ? run.items.map((q) => q.key) : [...(last?.keys ?? []), ...nextKeys()])];
+    const front = [...new Set(run ? run.items.map((q) => q.key) : [...last, ...nextKeys()])];
     const byChip = new Map(found.map((f) => [cardKey(branch.id, f.mot), f]));
     const keys = orderChips([...byChip.keys()], front, (k) => chipStatus(s, k, unpushed) === "tested");
     const max = wide.matches ? 11 : 8;
@@ -173,7 +181,7 @@ export function notionsPage(): HTMLElement {
     );
     fitNames(board);
     if (!rest) return;
-    const more = h("button", { class: "np-more", type: "button" }, rest > 1 ? `Voir les ${rest} autres puces` : "Voir l'autre puce");
+    const more = h("button", { class: "np-more", type: "button" }, rest > 1 ? `Voir les ${rest} autres notions` : "Voir 1 autre notion");
     more.addEventListener("click", () => {
       showAll = true;
       renderBoard();
@@ -206,7 +214,7 @@ export function notionsPage(): HTMLElement {
     renderBoard();
   };
   const goLevel = (i: number) => {
-    if (run?.phase === "push") return;
+    if (busy()) return;
     level = i;
     showAll = false;
     renderTabs();
@@ -221,7 +229,12 @@ export function notionsPage(): HTMLElement {
 
   const renderBranches = () => {
     page.style.setProperty("--c", branch.color);
-    chips.querySelectorAll<HTMLElement>(".np-branch").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === branch.id)));
+    chips.querySelectorAll<HTMLElement>(".np-branch").forEach((b) => {
+      const id = b.dataset.theme!, todo = hasToTest(id);
+      b.setAttribute("aria-pressed", String(id === branch.id));
+      b.setAttribute("aria-label", `${b.textContent}, notions trouvées : ${foundOf(id).length} sur ${fichesOf(id).length}${todo ? ", à tester" : ""}`);
+      b.querySelector(".ab-dot")!.toggleAttribute("hidden", !todo);
+    });
   };
   chips.append(
     ...all.map((t) =>
@@ -232,23 +245,25 @@ export function notionsPage(): HTMLElement {
           type: "button",
           style: `--c: ${t.color}`,
           "data-theme": t.id,
-          "aria-label": `${t.short}, notions trouvées : ${foundOf(t.id).length} sur ${fichesOf(t.id).length}`,
           onclick: () => {
-            if (run?.phase === "push" || t.id === branch.id) return;
+            if (busy() || t.id === branch.id) return;
             branch = t;
             saveBranch(t.id);
-            run = last = null; // les réponses sont déjà enregistrées : le pipeline reprendra avec ce qui reste
+            run = null; // les réponses sont déjà enregistrées : le pipeline reprendra avec ce qui reste
+            last = [];
             unpushed.clear();
             launching++;
             showAll = false;
             level = firstOpenLevel(t.id);
             renderBranches();
-            renderPanel();
+            morph(renderPanel);
             renderTabs();
+            live.textContent = card.dataset.phase === "folded" ? foldedText() : "";
           },
         },
         logo(t.id),
         t.short,
+        h("span", { class: "ab-dot", "aria-hidden": "true" }),
       ),
     ),
   );
@@ -304,26 +319,47 @@ export function notionsPage(): HTMLElement {
 
   // ───────── Panneau : au repos, question, résultat, à jour
 
-  const show = (phase: string, cmd: string, step: string, main: (Node | null)[], foot: (Node | null)[], blink = false) => {
+  const show = (phase: string, cmd: string, step: string, main: (Node | null)[], foot: Node[]) => {
     card.dataset.phase = phase;
+    body.style.minHeight = "";
     body.replaceChildren(
-      h("div", { class: "np-cmd" }, h("span", {}, cmd, blink ? h("span", { class: "np-cur", "aria-hidden": "true" }) : null), step ? h("b", {}, step) : null),
+      ...(cmd ? [h("div", { class: "np-cmd" }, h("span", {}, cmd), step ? h("b", {}, step) : null)] : []),
       ...main.filter((x) => x !== null),
       h("div", { class: "np-foot" }, ...foot),
     );
   };
-  const focusMain = () => body.querySelector<HTMLElement>(".np-foot .np-sh, .np-play, .np-foot a.np-act")?.focus({ preventScroll: true });
-  const gauge = () => gaugeEl(gaugeDots(loadDefis().tested, run?.items.filter((q) => q.ok).length ?? 0));
-  const waitingCount = () => {
+  const focusMain = () => body.querySelector<HTMLElement>(".np-foot .np-sh, .np-play")?.focus({ preventScroll: true });
+  /** Avant le git push, la jauge et le compteur montrent leur valeur d'avant le pipeline. */
+  const wins = () => run?.items.filter((q) => q.ok).length ?? 0;
+  const gauge = () => {
     const s = loadDefis();
-    return foundOf(branch.id).filter((f) => statusOf(s, cardKey(branch.id, f.mot)) === "waiting").length;
+    return gaugeEl(gaugeDots(s.tested, wins()), Math.max(0, s.bonus - (run?.token ? 1 : 0)));
+  };
+
+  /** Le cadre change de taille et la jauge glisse d'une place à l'autre (panneau qui se replie ou se rouvre). */
+  const morph = (render: () => void) => {
+    const look = () => {
+      const g = body.querySelector<HTMLElement>(".np-gauge");
+      return { g, h: card.offsetHeight, y: g ? g.getBoundingClientRect().top - card.getBoundingClientRect().top : null };
+    };
+    const a = look();
+    render();
+    const z = look();
+    if (reducedMotion() || Math.abs(a.h - z.h) < 2) return;
+    const opt = { duration: 320, easing: "cubic-bezier(.4,0,.2,1)" };
+    card.classList.add("morph");
+    const done = () => card.classList.remove("morph");
+    card.animate([{ height: `${a.h}px` }, { height: `${z.h}px` }], opt).finished.then(done, done);
+    // le contenu n'arrive qu'une fois la jauge passée
+    if (z.h > a.h) for (const c of body.children) if (!c.contains(z.g)) c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, delay: 190, fill: "backwards" });
+    if (z.g && a.y !== null && z.y !== null) z.g.animate([{ transform: `translateY(${a.y - z.y}px)` }, { transform: "none" }], opt);
   };
 
   const renderPanel = () => {
     if (run) return run.phase === "quiz" ? renderQuestion() : renderResult();
     const keys = nextKeys();
     if (keys.length) renderIdle(keys);
-    else renderClean();
+    else show("folded", "", "", [], [gauge()]); // plus rien à tester ici : il ne reste que la jauge
   };
 
   const renderIdle = (keys: string[]) => {
@@ -345,6 +381,7 @@ export function notionsPage(): HTMLElement {
       ],
       [gauge()],
     );
+    body.style.minHeight = `${312 - (5 - keys.length) * 34}px`;
   };
 
   const launch = (keys: string[]) => {
@@ -354,7 +391,8 @@ export function notionsPage(): HTMLElement {
     const go = () => {
       if (mine !== launching || !page.isConnected) return;
       const s = loadDefis();
-      last = null;
+      last = [];
+      markTip("defis"); // #459 à revoir dans git help
       run = { items: keys.map((key) => ({ f: byKey(key), key, idx: statementIndex(s, key, Math.random() < 0.5 ? 0 : 1) })), at: 0, phase: "quiz", token: false };
       level = Math.max(0, levelsOf(branch.id).findIndex((l) => l.some((f) => f.mot === run!.items[0].f.mot)));
       showAll = false;
@@ -367,6 +405,12 @@ export function notionsPage(): HTMLElement {
     else window.setTimeout(go, 650);
   };
 
+  /** Une commande validée avec ↵ : le clic doux du clavier. */
+  const typed = (go: () => void) => () => {
+    sound.sfx("type");
+    go();
+  };
+
   const renderQuestion = (focus = false) => {
     const { items, at } = run!;
     const q = items[at], d = ficheData(branch.id, q.f.mot).defis[q.idx];
@@ -377,8 +421,8 @@ export function notionsPage(): HTMLElement {
       q.ok === undefined
         ? [h("div", { class: "np-vf" }, vf("vrai"), vf("faux"))]
         : q.ok
-          ? [termButton("git commit", slug, `git commit ${slug} : valider la notion et continuer`, next, { go: true })]
-          : [termButton("git show", slug, `git show ${slug} : ouvrir la fiche ${q.f.titre}`, () => openFiche(branch.id, q.f.mot, { pipeline: next })), h("button", { class: "np-act sub", type: "button", onclick: next }, "Passer")];
+          ? [termButton("git commit", slug, `git commit ${slug} : valider la notion et continuer`, typed(next), { go: true })]
+          : [termButton("git show", slug, `git show ${slug} : ouvrir la fiche ${q.f.titre}`, typed(() => openFiche(branch.id, q.f.mot, { pipeline: next }))), h("button", { class: "np-act sub", type: "button", onclick: next }, "Passer")];
     show(
       "quiz",
       `$ npm test ${branch.id}`,
@@ -386,7 +430,7 @@ export function notionsPage(): HTMLElement {
       [
         roundsEl(rounds, at),
         h("div", { class: "np-q", tabindex: "-1" }, h("h2", {}, q.f.titre), h("p", {}, h("b", {}, "Vrai ou faux ?"), " ", h("span", { html: d.affirmation }))),
-        q.ok ? h("p", { class: "np-why" }, h("b", {}, "✓ Exact."), " ", h("span", { html: d.explication })) : null,
+        q.ok ? h("p", { class: "np-why" }, h("b", {}, "✓ 1 passed"), " · ", h("span", { html: d.explication })) : null,
       ],
       foot,
     );
@@ -402,7 +446,7 @@ export function notionsPage(): HTMLElement {
     run.token ||= r.token;
     unpushed.add(q.key);
     renderQuestion();
-    live.textContent = r.ok ? `Exact. ${body.querySelector(".np-why span")?.textContent ?? ""}` : "Mauvaise réponse";
+    live.textContent = r.ok ? `1 passed. ${body.querySelector(".np-why span")?.textContent ?? ""}` : "Mauvaise réponse";
     focusMain();
   };
 
@@ -414,57 +458,58 @@ export function notionsPage(): HTMLElement {
     if (!run.items.length) return finish();
     run.phase = "ready";
     renderResult();
-    live.textContent = body.querySelector(".np-sum")?.textContent ?? "";
+    live.textContent = `${plural(wins(), "bonne")} ${wins() > 1 ? "réponses" : "réponse"} sur ${run.items.length}`;
     focusMain();
   };
 
   const renderResult = () => {
     const { items } = run!;
-    const good = items.filter((q) => q.ok).length, miss = items.length - good;
     show(
       "ready",
       `$ npm test ${branch.id}`,
       "",
       [
-        h("div", { class: "np-sum" }, h("h2", {}, `${good}/${items.length} testées`), " ", h("p", {}, miss ? `${miss} à retenter après ta prochaine grille` : "All checks have passed")),
         h(
           "ul",
           { class: "np-stages" },
-          ...items.map((q) => h("li", {}, h("button", { class: "np-stage", type: "button", "aria-label": `${q.f.titre}, ${q.ok ? "testée" : "à retenter"}, lire la fiche`, onclick: () => run?.phase === "ready" && read(branch.id, q.f.mot) }, roundEl(q.ok ? "ok" : "ko"), h("span", {}, q.f.titre), h("span", { class: "np-chev", "aria-hidden": "true" }, "›")))),
+          ...items.map((q) => h("li", {}, h("button", { class: "np-stage", type: "button", "aria-label": `${q.f.titre}, ${q.ok ? "testée" : "à revoir"}, lire la fiche`, onclick: () => read(branch.id, q.f.mot) }, roundEl(q.ok ? "ok" : "ko"), h("span", {}, q.f.titre), h("span", { class: "np-chev", "aria-hidden": "true" }, "›")))),
         ),
       ],
-      [gauge(), termButton("git push", "", "git push : brancher les puces testées", () => void push(), { go: true, typed: false })],
+      [gauge(), termButton("git push", "", "git push : valider les notions testées", () => void push(), { go: true, typed: false })],
     );
   };
 
   const push = async () => {
     if (run?.phase !== "ready") return;
-    const { items } = run;
-    const wins = items.map((q, i) => ({ q, i })).filter((x) => x.q.ok);
+    const { items, token } = run;
+    const good = items.map((q, i) => ({ q, i })).filter((x) => x.q.ok);
     sound.sfx("type");
-    if (!wins.length) return finish();
+    if (!good.length) return finish();
+    if (reducedMotion()) {
+      sound.sfx(token ? "token" : "ok", 0, good.length);
+      return finish();
+    }
     run.phase = "push";
     const btn = body.querySelector<HTMLButtonElement>(".np-sh")!;
     btn.classList.add("busy");
     btn.setAttribute("aria-disabled", "true");
-    btn.querySelector(".np-ty")!.textContent = `Writing objects ${wins.length}/${wins.length}`;
-    if (reducedMotion()) {
-      sound.sfx(run.token ? "token" : "ok", 0, wins.length);
-      return finish();
-    }
+    btn.querySelector(".np-ty")!.textContent = `Writing objects ${good.length}/${good.length}`;
     // les puces du premier niveau testé ; une notion d'un autre niveau atterrit sur l'onglet de son niveau
     const lists = levelsOf(branch.id);
     const levelOf = (mot: string) => lists.findIndex((l) => l.some((f) => f.mot === mot));
-    level = levelOf(wins[0].q.f.mot);
+    level = levelOf(good[0].q.f.mot);
     renderTabs();
     const rounds = body.querySelectorAll<HTMLElement>(".np-stages .np-round");
+    const bar = body.querySelector<HTMLElement>(".np-gauge")!;
+    const { tested, bonus } = loadDefis();
     await playPush({
       page,
       card,
-      gauge: body.querySelector<HTMLElement>(".np-gauge")!,
+      gauge: bar,
       color: branch.color,
-      before: gaugeDots(loadDefis().tested, wins.length),
-      wins: wins.map(({ q, i }) => ({
+      before: gaugeDots(tested, good.length),
+      bank: bonus,
+      wins: good.map(({ q, i }) => ({
         round: rounds[i],
         chip: board.querySelector<HTMLElement>(`button.notion[data-mot="${CSS.escape(q.f.mot)}"]`) ?? tabs.querySelectorAll<HTMLElement>(".nb-tab")[levelOf(q.f.mot)],
         light: () => {
@@ -473,37 +518,40 @@ export function notionsPage(): HTMLElement {
         },
       })),
     });
-    if (page.isConnected) finish();
+    if (!page.isConnected) return;
+    setGauge(bar, gaugeDots(tested), bonus);
+    if (nextKeys().length) return finish();
+    // on laisse voir la jauge remplie avant que le panneau se replie autour d'elle
+    unpushed.clear();
+    paintChips();
+    window.setTimeout(() => page.isConnected && finish(), 520);
   };
 
-  /** Le pipeline est rangé : la suite s'il reste des notions à tester, sinon « Tout est à jour ». */
+  const foldedText = () => (waitingCount() || !foundOf(branch.id).length ? "Rien à tester" : "Tout est à jour");
+
+  /** Le pipeline est rangé : le suivant s'il reste des notions à tester, sinon le panneau se replie sur la jauge. */
   const finish = () => {
-    last = run ? { keys: run.items.map((q) => q.key), token: run.token } : null;
+    const good = wins(), miss = (run?.items.length ?? 0) - good;
+    last = run?.items.map((q) => q.key) ?? [];
     run = null;
     unpushed.clear();
-    renderPanel();
+    const folds = !nextKeys().length;
+    if (folds) morph(renderPanel);
+    else renderPanel();
     renderBoard();
-    live.textContent = body.querySelector("h2")?.textContent ?? "";
-    focusMain();
+    renderBranches();
+    live.textContent = !folds ? (body.querySelector("h2")?.textContent ?? "") : good && miss ? `${plural(good, "notion")} validée${good > 1 ? "s" : ""}` : foldedText();
+    if (folds) chips.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    else focusMain();
   };
-
-  const renderClean = () => {
-    const total = fichesOf(branch.id).length, found = foundOf(branch.id).length, left = total - found, wait = waitingCount();
-    const title = !found ? "Branche à découvrir" : wait ? "Plus rien à tester" : "Tout est à jour ✓";
-    const text = !found ? `${plural(total, "notion")} t'attendent dans les grilles.` : wait ? `${wait} à retenter après ta prochaine grille.` : "nothing to commit, working tree clean";
-    show(
-      "clean",
-      "$ git status",
-      "",
-      [h("h2", {}, title), h("p", { class: "np-sub" }, last?.token ? h("b", {}, "+1 ◆ pour ta prochaine grille. ") : null, text)],
-      [found ? gauge() : null, h("a", { class: "np-act white", href: playHref(branch.id) }, left ? `Jouer · ${left} à trouver ▸` : "Jouer ▸")],
-      true,
-    );
+  const waitingCount = () => {
+    const s = loadDefis();
+    return foundOf(branch.id).filter((f) => statusOf(s, cardKey(branch.id, f.mot)) === "waiting").length;
   };
 
   // ───────── La page
 
-  // Une fiche refermée a pu être lue ou testée : on repeint sans reconstruire les puces (le focus y revient)
+  // Une fiche refermée a pu être lue (elle n'est plus « nouvelle ») : on repeint sans reconstruire les puces (le focus y revient)
   const onFicheClosed = () => {
     if (!page.isConnected) return window.removeEventListener("merge-conflict:fiche-closed", onFicheClosed);
     paintChips();
@@ -512,7 +560,7 @@ export function notionsPage(): HTMLElement {
   window.addEventListener("merge-conflict:fiche-closed", onFicheClosed);
   const onWidth = () => {
     if (!page.isConnected) return wide.removeEventListener("change", onWidth);
-    if (run?.phase !== "push") renderBoard();
+    if (!busy()) renderBoard();
   };
   wide.addEventListener("change", onWidth);
   new ResizeObserver(() => fitNames(board)).observe(board); // aussi au premier affichage, quand la page entre dans le document

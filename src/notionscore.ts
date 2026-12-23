@@ -29,12 +29,8 @@ export function pickPipeline(found: readonly Candidate[], s: DefisState): string
 /** Points allumés de la jauge ◆ (0 à 4). `pending` : notions testées dont le git push n'a pas encore été joué. */
 export const gaugeDots = (tested: number, pending = 0) => Math.max(0, tested - pending) % PER_TOKEN;
 
-/** Le point que remplit chaque étincelle du push ; `token` : c'est le cinquième, la ◆ tombe et la jauge repart de zéro. */
-export const sparkPlan = (before: number, wins: number) =>
-  Array.from({ length: wins }, (_, n) => {
-    const dot = (before + n) % PER_TOKEN;
-    return { dot, token: dot === PER_TOKEN - 1 };
-  });
+/** Combien de notions testées remplissent la jauge jusqu'à la ◆ (0 : pas de ◆ pendant ce push). */
+export const winsToToken = (before: number, wins: number) => (before + wins >= PER_TOKEN ? PER_TOKEN - before : 0);
 
 /** L'état d'une puce : une bonne réponse pas encore poussée garde sa puce éteinte, une erreur aussi. */
 export const chipStatus = (s: DefisState, key: string, unpushed: ReadonlySet<string>): CardStatus => (unpushed.has(key) ? "todo" : statusOf(s, key));
@@ -48,9 +44,13 @@ export function orderChips(keys: readonly string[], front: readonly string[], te
 /** Où un nom long peut passer à la ligne : avant une majuscule en camelCase, après un `.`, `_` ou `/`. Jamais ailleurs. */
 export const breakable = (title: string) => title.replace(/[^ ]{9,}/g, (w) => w.replace(/(\p{Ll})(\p{Lu})/gu, "$1\u200b$2").replace(/([._/])(?=\p{L})/gu, "$1\u200b"));
 
-/** « encore 8 » : ce qu'il reste avant le prochain grade, et la part de la marche déjà faite. */
-export function gradeStep(count: number, from: number, to: number) {
-  const span = Math.max(1, to - from), left = Math.max(0, to - count);
-  const dots = left <= 8 ? Math.min(8, span) : 0;
-  return { left, dots, on: Math.max(0, dots - left), pct: Math.max(0, Math.min(100, Math.round(((span - left) / span) * 100))) };
-}
+/** Part de la marche vers le prochain grade déjà faite, en % (de 0 à 100). */
+export const gradeFill = (count: number, from: number, to: number) => Math.max(0, Math.min(100, Math.round(((count - from) / Math.max(1, to - from)) * 100)));
+
+/** Éclats de ◆ envoyés par chaque notion testée : une longue rafale même avec une seule bonne réponse. */
+export const shardsPer = (wins: number) => (wins === 1 ? 10 : wins === 2 ? 8 : 6);
+
+/** Gamme pentatonique de do (MIDI) : chaque point de la jauge commence un cran plus haut que le précédent. */
+const CLIMB = [72, 74, 76, 79, 81, 84, 86, 88, 91, 93];
+/** Note de l'éclat `k` (sur `n`) qui se pose sur le point `dot`. */
+export const shardNote = (dot: number, k: number, n: number) => CLIMB[dot + Math.round((k * 5) / (n - 1))];

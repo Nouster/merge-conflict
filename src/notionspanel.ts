@@ -2,27 +2,36 @@
 import { h } from "./dom";
 import { PER_TOKEN } from "./defiscore";
 import { GRADES, gradeState } from "./grades";
-import { gradeStep } from "./notionscore";
+import { gradeFill } from "./notionscore";
 
 const ENTER = `<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5v4a1.5 1.5 0 0 1-1.5 1.5H3.5M6.5 5.8 3.3 9l3.2 3.2"/></svg>`;
 const DECK = `<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1" width="9" height="11" rx="1.5" fill="none" stroke="#8b949e" stroke-width="1.1" transform="rotate(9 9 6.5)"/><rect x="2.5" y="3" width="9" height="12" rx="1.5" fill="#21262d" stroke="#e6edf3" stroke-width="1.1"/><path d="M5 7h4M5 9.5h2.5" stroke="#3fb950" stroke-width="1.1" stroke-linecap="round"/></svg>`;
 
-/** La jauge : cinq points reliés, puis « +1 ◆ ». */
-export function gaugeEl(on: number): HTMLElement {
+/** La jauge : cinq points reliés, puis le compteur des ◆ gagnées pour la prochaine grille (« +2 ◆ »). */
+export function gaugeEl(on: number, bank: number): HTMLElement {
   const el = h("div", { class: "np-gauge", role: "img" });
   for (let i = 0; i < PER_TOKEN; i++) {
     if (i) el.append(h("i", { class: "np-gw" }));
     el.append(h("span", { class: "np-dot" }));
   }
-  el.append(h("i", { class: "np-gw" }), h("span", { class: "np-plus" }, "+1 ◆"));
-  setGauge(el, on);
+  el.append(h("i", { class: "np-gw" }), h("span", { class: "np-bank" }, h("span"), h("span", { class: "np-gem" }, "◆")));
+  setGauge(el, on, bank);
   return el;
 }
 
-export function setGauge(el: HTMLElement, on: number) {
-  el.setAttribute("aria-label", `${on} sur ${PER_TOKEN} notions testées avant +1 ◆`);
-  el.querySelectorAll(".np-dot").forEach((d, i) => d.classList.toggle("on", i < on));
-  el.querySelectorAll(".np-gw").forEach((w, i) => w.classList.toggle("on", i + 1 < on || (i + 1 === PER_TOKEN && on === PER_TOKEN)));
+/** `on` peut être fractionnaire pendant la cascade : le point en cours se remplit comme une part de tarte. */
+export function setGauge(el: HTMLElement, on: number, bank?: number) {
+  if (bank !== undefined) el.dataset.bank = String(bank);
+  const b = Number(el.dataset.bank);
+  el.setAttribute("aria-label", `${Math.floor(on)} sur ${PER_TOKEN} notions testées avant la prochaine ◆, ${b} ◆ en plus pour ta prochaine grille`);
+  el.querySelectorAll<HTMLElement>(".np-dot").forEach((d, i) => {
+    d.classList.toggle("on", i + 1 <= on);
+    d.style.setProperty("--p", String(Math.max(0, Math.min(1, on - i))));
+  });
+  el.querySelectorAll(".np-gw").forEach((w, i) => w.classList.toggle("on", i + 1 < on || on === PER_TOKEN));
+  const counter = el.querySelector<HTMLElement>(".np-bank")!;
+  counter.classList.toggle("zero", b === 0);
+  counter.firstElementChild!.textContent = `+${b} `;
 }
 
 export type Round = "todo" | "run" | "ok" | "ko";
@@ -60,16 +69,9 @@ export function notionsHead(): HTMLElement {
   const title = h("div", { class: "np-title" }, h("span", { class: "np-deck", html: DECK }), h("h1", {}, "Notions"));
   if (!next) return h("div", { class: "np-head" }, title, h("p", { class: "np-grade top", style: `color: ${color}` }, `${cur!.name} · plus haut grade`));
   const p = s.progress[s.index + 1];
-  const st = gradeStep(p.done, cur ? s.progress[s.index].total : 0, p.total);
-  const many = st.left > 1 ? "s" : "";
+  const left = p.total - p.done, many = left > 1 ? "s" : "";
   const unit = `${s.unit === "découvertes" ? "découverte" : "maîtrisée"}${many}`;
-  const line = h("div", { class: "np-gline", role: "img", "aria-label": `Prochain grade : ${next.name}, encore ${st.left} notion${many} ${unit}` }, h("span", { class: "np-dia full" }));
-  if (st.dots) {
-    line.append(h("span", { class: "np-gbar" }, h("i", { style: "width: 100%" })));
-    for (let i = 0; i < st.dots; i++) line.append(h("span", { class: `np-gstep${i < st.on ? " on" : ""}` }));
-    line.append(h("span", { class: "np-gend" }));
-  } else line.append(h("span", { class: "np-gbar" }, h("i", { style: `width: ${st.pct}%` })));
-  line.append(h("span", { class: "np-dia", style: `border-color: ${next.color}` }));
+  const fill = gradeFill(p.done, cur ? s.progress[s.index].total : 0, p.total);
   return h(
     "div",
     { class: "np-head" },
@@ -77,8 +79,14 @@ export function notionsHead(): HTMLElement {
     h(
       "div",
       { class: "np-grade", style: `--g: ${color}` },
-      h("div", { class: "np-gtext" }, h("b", { style: `color: ${color}` }, cur?.name ?? "Sans grade"), h("span", {}, "encore ", h("strong", {}, String(st.left)), ` ${unit} → `, h("b", { style: `color: ${next.color}` }, next.name))),
-      line,
+      h("div", { class: "np-gtext" }, h("b", { style: `color: ${color}` }, cur?.name ?? "Sans grade"), h("b", { style: `color: ${next.color}` }, next.name)),
+      h(
+        "div",
+        { class: "np-gline", role: "img", "aria-label": `Prochain grade : ${next.name}, encore ${left} notion${many} ${unit}` },
+        h("span", { class: "np-dia full" }),
+        h("span", { class: "np-gbar" }, h("i", { style: `width: ${fill}%` })),
+        h("span", { class: "np-dia", style: `border-color: ${next.color}` }),
+      ),
     ),
   );
 }
