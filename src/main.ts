@@ -36,7 +36,7 @@ import { ciRun } from "./endscreen";
 import { checkRow } from "./checks";
 import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
-import { closeBubble, gameTips } from "./tips";
+import { closeBubble, gameTips, tipOnce } from "./tips";
 import { needsInit, loadOnboarding } from "./onboarding";
 import { playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
 import { HotfixRun, graphIncidents, hotfixHome, markShown, openHotfix, syncHotfix } from "./hotfix";
@@ -452,6 +452,9 @@ function home() {
   if (takeInitHomeTip()) {
     const row = graph.querySelector<HTMLElement>(".gg-init");
     showHomeTip(row, () => (location.hash = `#/${start.theme}/${start.level}${start.grid > 1 ? `/${start.grid}` : ""}`));
+  } else if (loadOnboarding().met.includes("hotfix-unlock")) {
+    // #459 Au déblocage seulement, hors partie ; l'incident s'il est sur le graphe, sinon le menu
+    tipOnce("hotfix", () => document.querySelector<HTMLElement>(".gg-hotfix") ?? document.querySelector<HTMLElement>(".appnav .ab-me, .appnav .ab-av"));
   }
 }
 

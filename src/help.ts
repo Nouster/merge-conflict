@@ -1,60 +1,176 @@
-// #174 git help : toutes les règles dans une fenêtre de terminal, ouverte depuis le menu de l'avatar (#300).
+// #174 git help, #459 quatre thèmes pliables : fenêtre de terminal ouverte depuis le menu de l'avatar (#300).
+import { GRADE_DEFS } from "./careercore";
 import { h } from "./dom";
+import { reducedMotion } from "./fx";
 import { gradeState } from "./grades";
 import { HOTFIX_GRADE } from "./hotfixcore";
-import { HELP, HELP_CHANGE, loadOnboarding, markRead, type HelpItem } from "./onboarding";
+import { HELP_CHANGE, SEEN_TIPS, loadOnboarding, markRead } from "./onboarding";
 import { branchName } from "./profile";
+import { partsHtml } from "./tips";
 
-const CHANGE = HELP_CHANGE;
-
-const locked = (it: HelpItem) => it.id === "hotfix" && gradeState().index < HOTFIX_GRADE;
+/** Les entrées suivies par chaque thème, pour la pastille de nouveauté. */
+const THEME_IDS = {
+  jouer: ["saisie", "croisement", "erreur", "niveau2", "niveau3", "combo"],
+  compter: ["score", "prix", "jetons", "merge"],
+  progresser: ["checks", "defis", "hotfix"],
+  revoir: [] as string[],
+};
+type ThemeId = keyof typeof THEME_IDS;
 
 /** Entrée nouvelle : rencontrée en jouant (ou le hotfix tout juste débloqué), pas encore lue. */
-export function isNew(it: HelpItem) {
+function isNew(id: string) {
   const s = loadOnboarding();
-  if (s.read.includes(it.id) || locked(it)) return false;
-  return s.met.includes(it.id) || it.id === "hotfix";
+  if (s.read.includes(id) || (id === "hotfix" && gradeState().index < HOTFIX_GRADE)) return false;
+  return s.met.includes(id) || id === "hotfix";
 }
 
-export const hasNew = () => HELP.some((g) => g.items.some(isNew));
+export const hasNew = () => Object.values(THEME_IDS).some((ids) => ids.some(isNew));
 
-/** La fenêtre git help -a. */
+/** Un morceau de HTML fixe, écrit ici (aucune donnée du joueur). */
+const html = (cls: string, s: string) => h("div", { class: cls, html: s });
+const p = (s: string, cls = "gh-t") => h("p", { class: cls, html: s });
+
+const COMBO_ALT =
+  "Combo : 1er mot ×1, 110 points ; 2e ×1,5, 165 ; 3e ×2, 220 ; 4e ×2,5, 275 ; 5e et suivants ×3, 330. Une erreur remet à ×1.";
+
+/** La démonstration du combo : elle joue seule, « Revoir » la relance. */
+function combo() {
+  const demo = () =>
+    html(
+      "gx",
+      `<div class="gx-st" role="img" aria-label="${COMBO_ALT}">${["×1", "×1,5", "×2", "×2,5", "×3"].map((m) => `<div class="gx-s">${m}</div>`).join("")}</div>
+<div class="gx-l" aria-hidden="true"><span>1er mot</span><span>2e</span><span>3e</span><span>4e</span><span>5e et +</span></div>
+<div class="gx-l gx-pt" aria-hidden="true"><span>+110</span><span>+165</span><span>+220</span><span>+275</span><span>+330</span></div>
+<div class="gx-row"><span>Mot de 6 lettres. Une erreur : retour à ×1.</span><span class="gx-err" aria-hidden="true">✗ erreur</span></div>`,
+    );
+  let cur = demo();
+  const again = h("button", { class: "gx-re", type: "button" }, "↻ Revoir");
+  again.addEventListener("click", () => {
+    const next = demo();
+    next.classList.add("now");
+    cur.replaceWith(next);
+    cur = next;
+  });
+  return [cur, h("div", { class: "gx-end" }, again)];
+}
+
+function jouer() {
+  return [
+    p('Le <b class="gh-g">combo</b> : des mots justes d\'affilée valent plus.'),
+    ...combo(),
+    p('Niveau 1 : lettres fausses en <span class="gh-r">rouge</span>, sans point perdu. Niveau 2 : rouge et −50. Niveau 3 : juste ou faux, −50.', "gh-m"),
+  ];
+}
+
+const line = (mark: string, cls: string, text: string) => html("gx-li", `<b class="${cls}">${mark}</b><span>${text}</span>`);
+
+function compter() {
+  return [
+    p('Un mot trouvé rapporte 50 points, plus 10 points par lettre. COMMIT vaut donc <b class="gh-o">110 points</b>, et jusqu\'à <b class="gh-o">330</b> avec le combo.'),
+    line("−50", "gh-r", "Aux niveaux 2 et 3, un mot faux te fait perdre 50 points."),
+    line("◆", "gh-o", "Un jeton te permet de révéler une lettre. Avec deux jetons, tu révèles un mot entier, mais il ne rapporte aucun point. Chaque jeton gardé à la fin vaut 100 points."),
+    line("+1000", "gh-o", "Merge final. Trouve le mot caché dans les cases dorées : il rapporte de 300 à 1000 points. Moins tu as validé de cases, plus tu gagnes."),
+  ];
+}
+
+function progresser() {
+  const shown = GRADE_DEFS.slice(0, 5);
+  return [
+    p("Chaque notion débloquée te rapproche du grade suivant."),
+    h(
+      "ul",
+      { class: "gx-grades" },
+      ...shown.map((g, i) => h("li", { style: `--c: ${g.color}` }, h("i", { "aria-hidden": "true" }), h("span", {}, g.name), h("em", {}, i ? String(g.at) : `${g.at} notions`))),
+    ),
+    p(`${GRADE_DEFS.length - shown.length} autres grades ensuite, jusqu'à ${GRADE_DEFS[GRADE_DEFS.length - 1].name}.`, "gh-m"),
+    p('<b class="gh-b2">Checks</b> : grille finie, 2 erreurs au plus, merge trouvé avant le dernier mot.', "gh-m"),
+    p('<b class="gh-r">Hotfix</b> (dès Alternant·e) : 6 mots contre la montre, juste +10 s, erreur −5 s.', "gh-m"),
+  ];
+}
+
+function revoir(replay: () => void) {
+  const seen = loadOnboarding().tips;
+  const out = h("div", { class: "gx-bub", "aria-live": "polite", hidden: true });
+  const chips = SEEN_TIPS.filter(([, t]) => seen.includes(t.id)).map(([label, t]) => {
+    const b = h("button", { class: "gx-chip", type: "button", "aria-pressed": "false" }, label);
+    b.addEventListener("click", () => {
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
+      out.replaceChildren(h("b", { class: "gh-o" }, "hint:"), " ", ...partsHtml(t.text));
+      out.hidden = false;
+    });
+    return b;
+  });
+  return [
+    p(chips.length ? "Une bulle est partie trop vite ? Touche-la." : "Les bulles vues en jouant se rangent ici."),
+    h("div", { class: "gx-chips" }, ...chips),
+    out,
+    h("button", { class: "gh-run", type: "button", onclick: replay }, "$ git init --replay"),
+  ];
+}
+
+/** Le petit graphe qui se dessine à l'ouverture. */
+const GRAPH = `<svg viewBox="0 0 250 70" aria-hidden="true">
+<path class="gh-line" d="M10 35H120" stroke="#3fb950" pathLength="220"/>
+<path class="gh-line" d="M120 35C150 35 150 12 180 12H240" stroke="#58a6ff" pathLength="220" style="animation-delay:.6s"/>
+<path class="gh-line" d="M120 35C150 35 150 58 180 58H240" stroke="#f0b429" pathLength="220" style="animation-delay:.9s"/>
+${[[10, 35, 0.1], [120, 35, 0.5], [180, 12, 1], [180, 58, 1.2], [240, 12, 1.4]].map(([x, y, d]) => `<circle class="gh-dot" cx="${x}" cy="${y}" r="6" style="animation-delay:${d}s"/>`).join("")}</svg>`;
+
+/** La fenêtre git help. */
 export function openHelp(opener?: HTMLElement) {
   document.querySelector(".gh-overlay")?.remove();
-  const changed = () => document.dispatchEvent(new Event(CHANGE));
   const close = () => {
     overlay.remove();
     opener?.focus();
   };
-  const item = (it: HelpItem) => {
-    const lock = locked(it);
-    const det = h("div", { class: "gh-det", id: `gh-${it.id}`, hidden: true }, lock ? "Se débloque au grade Alternant·e." : it.text);
-    const dot = h("span", { class: "gh-nd", "aria-label": "nouveau", hidden: !isNew(it) });
-    const b = h(
-      "button",
-      { class: `gh-cmd${lock ? " lock" : ""}`, type: "button", "aria-expanded": "false", "aria-controls": `gh-${it.id}`, "data-help": it.id },
-      h("b", {}, lock ? `🔒 ${it.k}` : it.k),
-      h("span", { class: "gh-short" }, it.short),
-      dot,
-    );
-    b.addEventListener("click", () => {
-      const open = det.hidden;
-      det.hidden = !open;
-      b.setAttribute("aria-expanded", String(open));
-      b.classList.toggle("open", open);
-      if (open && !lock) {
-        markRead(it.id);
-        dot.hidden = true;
-        changed();
-      }
-    });
-    return h("li", {}, b, det);
+  const replay = () => {
+    overlay.remove();
+    location.hash = "#/init";
   };
+
+  const themes: [ThemeId, string, string, () => (Node | string)[]][] = [
+    ["jouer", "Jouer", "Tape un mot, commit. Les mots se croisent.", jouer],
+    ["compter", "Compter", "Un mot trouvé rapporte, une erreur coûte.", compter],
+    ["progresser", "Progresser", "Chaque notion te fait monter de grade.", progresser],
+    ["revoir", "Revoir", "Une bulle partie ? Elle revient ici.", () => revoir(replay)],
+  ];
+  const cards = themes.map(([id, name, sub, content], i) => {
+    const dot = h("span", { class: "gh-new", role: "img", "aria-label": "nouveau", title: "nouveau", hidden: !THEME_IDS[id].some(isNew) });
+    const det = h("div", { class: "gh-det", id: `gh-${id}`, hidden: true });
+    const btn = h(
+      "button",
+      { class: "gh-sum", type: "button", "aria-expanded": "false", "aria-controls": `gh-${id}` },
+      h("span", { class: "gh-k" }, name),
+      dot,
+      h("span", { class: "gh-sub" }, sub),
+    );
+    const set = (open: boolean) => {
+      btn.setAttribute("aria-expanded", String(open));
+      det.hidden = !open;
+      det.replaceChildren(...(open ? content() : []));
+      const fresh = THEME_IDS[id].filter(isNew);
+      if (open && fresh.length) {
+        fresh.forEach(markRead);
+        dot.hidden = true;
+        document.dispatchEvent(new Event(HELP_CHANGE));
+      }
+    };
+    const el = h("section", { class: `gh-card gh-${id}`, style: `--i: ${i}` }, h("h3", {}, btn), det);
+    return { el, btn, set };
+  });
+  cards.forEach((c) =>
+    c.btn.addEventListener("click", () => {
+      const open = c.btn.getAttribute("aria-expanded") !== "true";
+      overlay.classList.add("opened"); // l'ouverture est passée : la démonstration joue tout de suite
+      cards.forEach((o) => o !== c && o.set(false));
+      c.set(open);
+    }),
+  );
+
   const closeBtn = h("button", { class: "gh-close", type: "button", "aria-label": "Fermer git help" }, "✕");
   closeBtn.addEventListener("click", close);
   const overlay = h(
     "div",
-    { class: "gh-overlay" },
+    { class: `gh-overlay${reducedMotion() ? " still" : ""}` },
     h(
       "div",
       { class: "gh-term", role: "dialog", "aria-modal": "true", "aria-label": "git help" },
@@ -62,22 +178,13 @@ export function openHelp(opener?: HTMLElement) {
       h(
         "div",
         { class: "gh-body" },
-        h("p", { class: "gh-p" }, "$ git help -a"),
-        h("p", { class: "gh-intro" }, "Commandes de Merge Conflict (touche une ligne pour la lire)"),
-        ...HELP.flatMap((g) => [h("p", { class: "gh-grp" }, `# ${g.name}`), h("ul", { class: "gh-list" }, ...g.items.map(item))]),
-        h("p", { class: "gh-grp" }, "# Tutoriel"),
         h(
-          "button",
-          {
-            class: "gh-run",
-            type: "button",
-            onclick: () => {
-              overlay.remove();
-              location.hash = "#/init";
-            },
-          },
-          "$ git init --replay",
+          "div",
+          { class: "gh-head" },
+          html("gh-graph", GRAPH),
+          h("div", {}, h("p", { class: "gh-p" }, "$ git help", h("span", { class: "gh-cur", "aria-hidden": "true" })), h("p", { class: "gh-intro" }, "Quatre thèmes. Ouvre ce qui t'intéresse.")),
         ),
+        ...cards.map((c) => c.el),
       ),
     ),
   );
@@ -91,6 +198,7 @@ export function openHelp(opener?: HTMLElement) {
     }
   });
   document.body.append(overlay);
+  cards[0].set(true);
   closeBtn.focus();
   return overlay;
 }

@@ -11,6 +11,7 @@ import { reducedMotion } from "./fx";
 import { isNotionUnlocked } from "./notions";
 import { sound } from "./audio";
 import { HOTFIX_GRADE } from "./hotfixcore";
+import { markMet } from "./onboarding";
 import { promoBubble, refreshAvatars } from "./appbar";
 
 export interface Grade {
@@ -153,6 +154,7 @@ export function checkPromotion(opts: PromoOpts = {}): Grade | null {
     return null;
   }
   setSeen(s.index);
+  if (before < HOTFIX_GRADE && s.index >= HOTFIX_GRADE) markMet("hotfix-unlock"); // #459 la bulle attend l'accueil
   showPromotion(before >= 0 ? GRADES[before] : null, GRADES[s.index], opts.why?.(s) ?? reasonFor(s.index, s), opts);
   return GRADES[s.index];
 }

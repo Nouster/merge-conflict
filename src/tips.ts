@@ -3,9 +3,12 @@
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
 import type { Game, GameEvent } from "./game";
-import { GAME_TIPS, loadOnboarding, markMet, markTip, type Part, type Tip } from "./onboarding";
+import { gradeState } from "./grades";
+import { EXTRA_TIPS, GAME_TIPS, loadOnboarding, markMet, markTip, type Part, type Tip } from "./onboarding";
 
 type Target = HTMLElement | HTMLElement[] | null;
+/** git init a déjà débloqué 5 notions : la suivante est la première d'une vraie partie. */
+const FIRST_UNLOCKS = 6;
 
 export interface BubbleOpts {
   tip: Tip;
@@ -140,6 +143,16 @@ export function showBubble(o: BubbleOpts) {
   return handle;
 }
 
+/** #459 Montre une infobulle une seule fois. Si une autre est déjà là, elle attendra la prochaine occasion. */
+export function tipOnce(id: keyof typeof EXTRA_TIPS, target: () => Target, avoid?: () => Target[], lifeMs?: number) {
+  const tip = EXTRA_TIPS[id];
+  markMet(tip.help);
+  const s = loadOnboarding();
+  if (s.hintsOff || s.tips.includes(tip.id) || current) return;
+  markTip(tip.id);
+  showBubble({ tip, target, avoid, lifeMs });
+}
+
 /**
  * Bulles des vraies parties : chacune une seule fois, la première fois que sa mécanique arrive
  * (premier conflit, premier palier de combo, premier jeton gagné, premier niveau 2 ou 3).
@@ -157,6 +170,10 @@ export function gameTips(game: () => Game | null) {
   return (e: GameEvent) => {
     const g = game();
     if (!g) return;
+    const away = () => [g.anchor("word"), g.anchor("keyboard")];
+    // Première notion débloquée en vraie partie (les 5 de git init ne comptent pas)
+    if (e.type === "solved" && !e.revealed && gradeState().unlocked <= FIRST_UNLOCKS) tipOnce("notion", () => g.anchor("cluebar"), away, 8000);
+    if (e.type === "lint") window.setTimeout(() => game() === g && tipOnce("linter", () => g.anchor("tool"), away), reducedMotion() ? 0 : 1800);
     if (e.type === "start" && e.level === 2) show("niveau2", () => g.anchor("cluebar"));
     if (e.type === "start" && e.level === 3) show("niveau3", () => g.anchor("cluebar"));
     if (e.type === "conflict") show("conflit", () => g.anchor("cluebar"));

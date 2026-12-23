@@ -6,6 +6,8 @@ import { reducedMotion } from "./fx";
 import { sound } from "./audio";
 import { PER_TOKEN, answer, canAnswer, cardKey, emptyDefis, gauge, nextCard, parseDefis, release, statementIndex, statusOf, takeBonus, type DefisState } from "./defiscore";
 
+import { markTip } from "./onboarding";
+
 const KEY = IS_DEVELOP ? "merge-conflict:develop:defis:v1" : "merge-conflict:defis:v1";
 
 export function loadDefis(): DefisState {
@@ -72,7 +74,10 @@ export function defiParts(theme: string, f: FicheData, ctx: DefiContext, body: H
   const badge = h("span", { class: "defi-badge", hidden: statusOf(s, key) !== "tested" }, "✓ testée");
   const qline = h("p", { class: "defi-q" }, h("span", { class: "defi-mark", "aria-hidden": "true" }, "◆ "), h("b", {}, "Vrai ou faux ? "), h("span", { html: d.affirmation }));
   const hint = !s.hinted && canAnswer(s, key) ? h("p", { class: "defi-hint", role: "note" }, h("span", { class: "h" }, "hint: "), "Trouve la réponse dans la fiche. 5 bonnes réponses = +1 ◆.") : null;
-  if (hint) saveDefis((s = { ...s, hinted: true }));
+  if (hint) {
+    saveDefis((s = { ...s, hinted: true }));
+    markTip("defis"); // #459 rejouable dans git help
+  }
   const question = h("div", { class: "defi-top" }, qline, hint);
 
   const btn = (choice: "vrai" | "faux", label: string) => h("button", { class: "btn defi-vf", type: "button", "data-choice": choice, onclick: () => onAnswer(choice) }, label);

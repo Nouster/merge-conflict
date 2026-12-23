@@ -89,6 +89,7 @@ const k = (r: number, c: number) => `${r},${c}`;
 
 /** #174 Ce qui se passe en partie, pour le tutoriel git init et les bulles « hint: » des vraies parties. */
 export type GameEvent =
+  | { type: "lint" }
   | { type: "start"; level: number }
   | { type: "solved"; index: number; revealed: boolean }
   | { type: "conflict" }
@@ -1460,6 +1461,7 @@ export class Game {
       this.paintCell(c);
     }
     this.scan(w, typed, wrong === 0);
+    this.emit({ type: "lint" });
     if (!reducedMotion()) this.fx.float(price.points ? `−${price.points}` : `−◆${price.tokens}`, "#ff7b72", this.lintCostFrom(w), price.points ? this.stats.score : this.stats.tokens, 900);
     this.refreshStats(price.points && !reducedMotion() ? 1900 : 0);
     const msg = wrong ? `${wrong} lettre${wrong > 1 ? "s" : ""} en conflit.` : "Aucune erreur dans ce que tu as tapé.";
