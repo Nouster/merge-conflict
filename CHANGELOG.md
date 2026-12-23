@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- fix: The ring on the Notions button now shows how close you are to your next grade, and the button names it
 - fix: The « Le savais-tu ? » card now keeps to the fact itself: points and combo are no longer in its title
 - feat: A single « Debug ◆ » button next to the clue now opens your helpers: a letter, the linter or the whole word. It stays within reach on phones too
 - feat: The linter now scans your word letter by letter and stamps « lint clean ✓ » when everything is right. Out of tokens? It costs 100 points instead (in a Hotfix, tokens only)
