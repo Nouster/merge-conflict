@@ -139,10 +139,10 @@ test.describe("Effets sonores", () => {
     expect((await events(page)).at(-1)).toBe("err");
   });
 
-  test("merge final (modem) puis fin de grille", async ({ page }) => {
+  test("merge final (coup franc) puis fin de grille", async ({ page }) => {
     await open(page, g1);
     await guessMystery(page, g1.mystery.answer);
-    expect(await events(page)).toContain("merge");
+    await expect.poll(() => events(page)).toContain("merge"); // #449 le coup part quand le tronc touche le score
     for (const w of ordered(g1)) await solveWord(page, g1, w);
     await expect(page.locator("dialog.end")).toBeVisible();
     expect((await events(page)).at(-1)).toBe("end");

@@ -13,6 +13,7 @@ import { recordWord } from "./wordhistory";
 import { checkPromotion } from "./grades";
 import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
+import { HIT_AT, flyPoints, mergeFinale } from "./pointsfx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
 import { TOKEN_POINTS, comboReward, lintPrice, openingTokens } from "./tokencore";
@@ -43,6 +44,8 @@ interface Cell {
   value: string;
   state: CellState;
   revealed: boolean;
+  /** #449 Case jaune remplie par le merge final : verrouillée, sans pénalité sur les mots. */
+  golden?: boolean;
   words: number[];
   mystery: number[]; // positions dans le mot mystère
   el: HTMLElement;
@@ -191,6 +194,12 @@ export class Game {
   private fx!: FxLayer;
   private shownScore = 0;
   private scoreAnim = 0;
+  /** #449 Points déjà comptés dans le score, mais encore en vol vers la pastille. */
+  private inFlight = 0;
+  /** #449 Merge final en cours d'animation : rien ne fait défiler la page avant la fin. */
+  private celebrating = false;
+  private pendingReveal?: HTMLElement;
+  private finaleLayer?: HTMLElement;
   private prevStreak = 0;
   /** La PR du merge final dans sa carte : ouverte quand la grille est validée, ou au push si le merge final est trouvé tôt. */
   private prReady?: PrCard;
@@ -321,6 +330,7 @@ export class Game {
       c.state = state as CellState;
       c.revealed = revealed === 1;
     }
+    if (s.mysteryFound) for (const c of this.cells.values()) c.golden = c.mystery.length > 0 && c.value === c.answer;
     for (const c of this.cells.values()) this.paintCell(c);
     const streak = this.streak;
     this.streak = 0; // le texte « combo » d'un commit ne dépend pas de la série reprise
@@ -398,6 +408,7 @@ export class Game {
   }
 
   destroy() {
+    this.finaleLayer?.remove();
     this.persist();
     window.removeEventListener("pagehide", this.persist);
     document.removeEventListener("keydown", this.onKey);
@@ -832,7 +843,7 @@ export class Game {
 
   private isLocked(key: string) {
     const cell = this.cells.get(key)!;
-    return cell.revealed || cell.words.some((i) => this.words[i].solved);
+    return cell.revealed || !!cell.golden || cell.words.some((i) => this.words[i].solved);
   }
 
   private step(delta: number) {
@@ -1069,6 +1080,11 @@ export class Game {
       }
     }
     this.score += pts;
+    // #449 Les points volent : le score affiché ne monte qu'à l'arrivée des icônes
+    if (pts && !reducedMotion()) {
+      this.inFlight += pts;
+      this.hudPrev.score = this.score;
+    }
     for (const key of w.cells) {
       const c = this.cells.get(key)!;
       c.value = c.answer;
@@ -1427,6 +1443,16 @@ export class Game {
       const open = [...this.cells.values()].filter((c) => !this.isLocked(c.key)).length;
       const bonus = SCORE.mysteryBase + Math.round(SCORE.mysteryEarlyMax * (open / total));
       const gridDone = this.words.every((w) => w.solved);
+      // #449 Les lettres trouvées vont dans les cases jaunes : verrouillées, sans pénalité (une lettre fausse est remplacée)
+      const golds = [...this.cells.values()].filter((c) => c.mystery.length).sort((a, b) => a.mystery[0] - b.mystery[0]);
+      for (const c of golds) {
+        if (this.isLocked(c.key)) continue;
+        c.value = c.answer;
+        c.state = "empty";
+        c.golden = true;
+        this.paintCell(c);
+      }
+      this.refreshValidate();
       this.score += bonus;
       this.mysteryBonus = bonus;
       this.mysteryFound = true;
@@ -1441,8 +1467,16 @@ export class Game {
       this.setFact(`Merge final : ${this.grid.mystery.answer}`, this.grid.mystery.fact, this.grid.mystery.answer);
       this.say(`Merge final trouvé, bonus ${bonus}.`);
       vibrate([30, 50, 30, 50, 60]);
-      const duration = this.pushAndMerge(bonus);
-      sound.sfx("merge", 0);
+      let duration = 0;
+      if (reducedMotion()) {
+        this.pushAndMerge();
+        sound.sfx("merge");
+      } else {
+        this.inFlight += bonus;
+        this.hudPrev.score = this.score;
+        const party = this.celebrateMerge(golds, bonus);
+        duration = Math.max(this.pushAndMerge(), party);
+      }
       if (gridDone) this.finish(duration + 300);
     } else {
       this.score -= SCORE.mysteryWrong;
@@ -1621,10 +1655,10 @@ export class Game {
   }
 
   /** Le score affiché défile jusqu'à la vraie valeur. */
-  private tweenScore(delay: number) {
+  private tweenScore(delay: number, duration = 550) {
     const id = ++this.scoreAnim;
-    const target = this.score;
-    this.stats.score.dataset.target = String(target); // valeur finale, pendant que l'affichage défile
+    const target = this.score - this.inFlight; // #449 les points en vol ne sont pas encore arrivés
+    this.stats.score.dataset.target = String(this.score); // valeur finale, pendant que l'affichage défile
     if (reducedMotion()) {
       this.shownScore = target;
       this.stats.score.textContent = String(target);
@@ -1636,7 +1670,7 @@ export class Game {
       const t0 = performance.now();
       const tick = (now: number) => {
         if (id !== this.scoreAnim) return;
-        const k = Math.min(1, (now - t0) / 550);
+        const k = Math.min(1, (now - t0) / duration);
         this.shownScore = Math.round(from + (target - from) * (1 - Math.pow(1 - k, 3)));
         this.stats.score.textContent = String(this.shownScore);
         if (k < 1) requestAnimationFrame(tick);
@@ -1851,9 +1885,8 @@ export class Game {
       chip.classList.remove("pop");
       void chip.offsetWidth;
       chip.classList.add("pop");
-      const r = this.fx.rel(chip);
-      // #129 Les points du mot s'envolent vers le score, avec le multiplicateur du combo
-      if (ok && pts) this.fx.float([`+${pts}`, mult > 1 ? h("span", { class: "fx-mult" }, `×${mult}`) : ""], "#3fb950", { x: r.left, y: r.top - 4 }, this.stats.score);
+      // #129 #449 Les points du mot s'envolent vers le score, avec le multiplicateur du combo
+      if (ok && pts) this.flyScore(cells.map((c) => c.el), pts, mult);
     });
     this.fx.later(end + 1500, () => {
       chip.classList.add("fx-out");
@@ -1908,6 +1941,64 @@ export class Game {
   private lintCostFrom(w: WordState) {
     const box = this.fx.union(w.cells.map((c) => this.cells.get(c)!.el));
     return { x: Math.max(0, (box.left + box.right) / 2 - 20), y: box.top - 4 };
+  }
+
+  /** #449 Icônes Git du mot jusqu'au score. */
+  private flyScore(cells: HTMLElement[], pts: number, mult: number) {
+    if (!this.root.isConnected) return this.land(pts);
+    const pill = this.stats.score.parentElement!;
+    flyPoints(cells, pill, pts, mult, {
+      note: (midi, delay) => this.root.isConnected && sound.sfx("pt", delay, midi),
+      land: (share) => {
+        this.land(share);
+        this.bumpScore();
+      },
+    });
+  }
+
+  private bumpScore() {
+    const pill = this.stats.score.parentElement!;
+    pill.classList.remove("bump");
+    void pill.offsetWidth;
+    pill.classList.add("bump");
+  }
+
+  /** Des points arrivent : l'affichage les prend tout de suite. */
+  private land(share: number) {
+    this.inFlight = Math.max(0, this.inFlight - share);
+    this.scoreAnim++;
+    this.shownScore = this.score - this.inFlight;
+    this.stats.score.textContent = String(this.shownScore);
+  }
+
+  /** #449 Merge final : lettres dans les cases jaunes, branches vers le score, puis « merged +N ». Renvoie sa durée. */
+  private celebrateMerge(golds: Cell[], bonus: number): number {
+    const pill = this.stats.score.parentElement!;
+    this.celebrating = true;
+    (document.activeElement as HTMLElement | null)?.blur?.(); // le clavier du téléphone laisse voir la grille
+    window.scrollTo({ top: 0, behavior: "instant" });
+    this.finaleLayer = mergeFinale(golds.map((c) => c.el), pill, bonus, {
+      note: (midi, delay) => sound.sfx("pt", delay, midi),
+      rise: (delay) => sound.sfx("rise", delay),
+      hit: () => {
+        if (!this.root.isConnected) return;
+        sound.sfx("merge");
+        this.inFlight = Math.max(0, this.inFlight - bonus);
+        this.tweenScore(0, 900);
+        this.bumpScore();
+        pill.classList.add("pfx-hot");
+        const board = this.fx.el.parentElement!;
+        board.classList.add("pfx-shake");
+        this.fx.later(400, () => board.classList.remove("pfx-shake"));
+        this.fx.later(1750, () => pill.classList.remove("pfx-hot"));
+        this.fx.later(900, () => {
+          this.celebrating = false;
+          if (this.pendingReveal?.isConnected) this.revealAboveKeyboard(this.pendingReveal);
+          this.pendingReveal = undefined;
+        });
+      },
+    });
+    return HIT_AT + 900;
   }
 
   /** Conflit git : marqueurs <<<<<<< / >>>>>>> autour du mot, qui tremble et vire au rouge. */
@@ -1970,7 +2061,7 @@ export class Game {
    * passe de Open à Merged (« Merge pull request » se presse tout seul). Rien n'est rejoué : ni les checks, ni les
    * cases dorées, qui appartiennent à la grille validée. Renvoie la durée de l'animation.
    */
-  private pushAndMerge(bonus: number): number {
+  private pushAndMerge(): number {
     const ref = this.gridBranch();
     const answer = this.grid.mystery.answer;
     const n = answer.length;
@@ -2037,10 +2128,6 @@ export class Game {
         sl.style.animationDelay = `${i * 80}ms`;
         sl.classList.add("fx-diff");
       });
-      this.fx.later(500, () => {
-        const r = this.fx.rel(this.slots[0].parentElement!);
-        this.fx.float(`+${bonus}`, "#3fb950", { x: r.left + 20, y: r.top }, this.stats.score);
-      });
     };
     if (still) {
       merge();
@@ -2058,6 +2145,10 @@ export class Game {
 
   /** Fait défiler juste assez pour qu'un élément ne soit pas caché par le clavier à l'écran (téléphone) ni sous l'écran. */
   private revealAboveKeyboard(el: HTMLElement) {
+    if (this.celebrating) {
+      this.pendingReveal = el;
+      return;
+    }
     const st = getComputedStyle(this.typing);
     const kb = st.position === "fixed" && st.display !== "none" ? this.typing.getBoundingClientRect().top : window.innerHeight;
     const bottom = el.getBoundingClientRect().bottom;
