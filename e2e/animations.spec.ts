@@ -71,14 +71,14 @@ test.describe("#9 Animations", () => {
 
   test("merge final trouvé tôt : la pull request passe de Open à Merged dans la carte", async ({ page }) => {
     await open(page, g1);
-    await guessMystery(page, g1.mystery.answer);
+    await guessMystery(page, g1.mystery.answer, { wait: false });
     const pr = page.locator(".mystery .pr-head");
     await expect(pr.locator(".fx-pill")).toHaveText("Open");
     // Le mot n'apparaît qu'au moment du merge, comme un diff
-    await expect(page.locator(".slots")).not.toContainText(g1.mystery.answer);
+    await expect(page.locator(".mystery .slots")).not.toContainText(g1.mystery.answer);
     await expect(pr.locator(".fx-pill")).toHaveText("Merged");
     await expect(page.locator(".slot.fx-diff")).toHaveCount(g1.mystery.answer.length);
-    await expect(page.locator(".slots")).toContainText(g1.mystery.answer);
+    await expect(page.locator(".mystery .slots")).toContainText(g1.mystery.answer);
     expect(await score(page)).toBeGreaterThan(900);
   });
 
@@ -106,7 +106,7 @@ test.describe("#9 Réglage « réduire les animations »", () => {
     await expect(page.locator(".stats .stat strong").first()).toHaveText(String(50 + 10 * w.answer.length));
     await guessMystery(page, g1.mystery.answer);
     await expect(page.locator(".fx-pr")).toHaveCount(0);
-    await expect(page.locator(".slots")).toContainText(g1.mystery.answer);
+    await expect(page.locator(".mystery .slots")).toContainText(g1.mystery.answer);
     for (const x of ordered(g1).slice(1)) await solveWord(page, g1, x);
     await expect(page.locator("dialog.end .ci-pill")).toHaveText("3/3 checks", { timeout: 2000 });
   });

@@ -7,7 +7,7 @@ import { sound } from "./audio";
 import { muteButton } from "./mute";
 import { avatarButton, capsule, closeProfileMenu, helpItem, type MenuItem } from "./appbar";
 import { closeCompare, isCompareOpen, openCompare } from "./confusion";
-import { showBubble } from "./tips";
+import { closeBubble, showBubble } from "./tips";
 import { unlockNotion } from "./notions";
 import { recordWord } from "./wordhistory";
 import { checkPromotion } from "./grades";
@@ -137,6 +137,10 @@ export interface HotfixHooks {
 const LINT_STEP = 130;
 const LINT_HOLD = 2600;
 const LINT_CLASSES = ["fx-lint", "lint-ok", "lint-ko"];
+/** Push du merge final : instant de la fusion, durée totale, puis temps pendant lequel la carte reste au premier plan. */
+const MERGE_AT = 1600, PUSH_MS = MERGE_AT + 800, CARD_HOLD_MS = 1600;
+/** La carte n'attend pas la fin de la fête : elle s'ouvre dès que les points sont arrivés au score. */
+const CARD_LEAD_MS = 700;
 const KEYBOARD = ["AZERTYUIOP", "QSDFGHJKLM", "⌫WXCVBN⏎"]; // effacer à gauche, valider à droite : impossible de les confondre
 
 export class Game {
@@ -177,6 +181,21 @@ export class Game {
   private gauge!: { root: HTMLElement; dots: HTMLElement[]; tier: HTMLElement; msg: HTMLElement };
   private slots: HTMLElement[] = [];
   private mysteryBox!: HTMLElement;
+  // Saisie du merge final avec le clavier du jeu (#457), puis sa carte jouée par-dessus la grille
+  private merging = false;
+  private typed = "";
+  private mergeBar!: HTMLElement;
+  private mergeSlots: HTMLElement[] = [];
+  private mergeSlotsBox!: HTMLElement;
+  private mergeErr!: HTMLElement;
+  private pushBar!: HTMLButtonElement;
+  private mergeChip: HTMLButtonElement | null = null;
+  private keyboard!: HTMLElement;
+  /** Bon merge final : la saisie attend la fin de la fête et la fermeture de la carte. */
+  private cardPending = false;
+  private cardBackdrop: HTMLElement | null = null;
+  private cardBackY = 0;
+  private showEnd: (() => void) | null = null;
   private logList!: HTMLElement;
   private toast!: HTMLElement;
   private fact!: { box: HTMLElement; title: HTMLElement; text: HTMLElement; more: HTMLButtonElement; mot: string; theme: string };
@@ -349,7 +368,6 @@ export class Game {
     if (s.mysteryFound) {
       this.mysteryFound = true;
       this.mysteryShown = true;
-      this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
       this.setFact(`Merge final : ${this.grid.mystery.answer}`, this.grid.mystery.fact, this.grid.mystery.answer);
       this.paintMystery();
     }
@@ -418,7 +436,7 @@ export class Game {
     closeFiche();
     this.typingObserver?.disconnect();
     this.conflictObserver?.disconnect();
-    document.documentElement.classList.remove("guessing", "typing-off");
+    document.documentElement.classList.remove("typing-off", "merge-cine");
     document.documentElement.style.removeProperty("--typing-h");
     sound.leaveMusic();
     this.hideConfusion();
@@ -459,6 +477,7 @@ export class Game {
   /** Fin de partie imposée de l'extérieur (chrono écoulé, git revert) : plus rien ne se tape. */
   stop() {
     if (this.finished) return;
+    this.closeMerge();
     this.finished = true;
     document.documentElement.classList.add("typing-off");
     this.refreshStats();
@@ -654,31 +673,18 @@ export class Game {
 
     // Mot mystère
     this.slots = [...g.mystery.answer].map((_, i) => h("span", { class: "slot", "data-n": String(i + 1) }));
-    const guessInput = h("input", { type: "text", class: "guess", placeholder: "Ta proposition", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", "aria-label": "Proposition pour le merge final" });
-    const guessForm = h(
-      "form",
-      { class: "guess-form" },
-      guessInput,
-      h("button", { type: "submit", class: "btn primary push" }, "git push"),
-    );
-    guessForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      this.guessMystery(guessInput.value);
-      guessInput.value = "";
-    });
     this.mysteryBox = h(
       "section",
       { class: "mystery" },
       h("div", { class: "mystery-head" }, h("span", { class: "tag" }, "merge final"), h("span", { class: "mystery-clue", html: clueHtml(g.mystery.clue) })),
       h("div", { class: "slots" }, ...this.slots),
-      guessForm,
-      h("p", { class: "hint muted" }, "Les cases dorées forment le mot, dans l'ordre de leurs petits numéros. Personne ne te le donnera : propose-le toi-même. Plus la grille est vide quand tu le trouves, plus le bonus est gros, et la grille n'est terminée qu'une fois le merge final trouvé."),
+      h("p", { class: "hint muted" }, "Les cases dorées forment le mot, dans l'ordre de leurs petits numéros. Personne ne te le donnera : propose-le toi-même avec le bouton « ◆ merge final ». Plus la grille est vide quand tu le trouves, plus le bonus est gros, et la grille n'est terminée qu'une fois le merge final trouvé."),
     );
 
     this.validateBtn = h("button", { class: "btn primary validate", onclick: () => this.validate(), title: "Commit le mot sélectionné : il est vérifié (Entrée)" }, "commit ⏎");
 
     // Clavier à l'écran (écrans tactiles)
-    const keyboard = h(
+    const keyboard = this.keyboard = h(
       "div",
       { class: "keyboard", "aria-hidden": "true" },
       ...KEYBOARD.map((row) =>
@@ -697,16 +703,10 @@ export class Game {
     );
 
     // Sur écran tactile, la définition et le clavier forment un bloc fixé en bas de l'écran (voir style.css)
-    this.typing = h("div", { class: "typing" }, clueNav, keyboard);
+    this.buildMergeMode(clueNav);
+    this.typing = h("div", { class: "typing" }, this.mergeBar, clueNav, keyboard, this.pushBar);
     this.typingObserver = new ResizeObserver(() => document.documentElement.style.setProperty("--typing-h", `${this.typing.offsetHeight}px`));
     this.typingObserver.observe(this.typing);
-    guessInput.addEventListener("focus", () => document.documentElement.classList.add("guessing"));
-    // Retour du clavier un peu après : le tap sur « git push » doit atteindre le bouton avant que la mise en page ne bouge
-    guessInput.addEventListener("blur", () =>
-      setTimeout(() => {
-        if (document.activeElement !== guessInput) document.documentElement.classList.remove("guessing");
-      }, 300),
-    );
 
     // Définitions
     const list = (dir: Dir, label: string) =>
@@ -855,11 +855,14 @@ export class Game {
   }
 
   private handleKey(e: KeyboardEvent) {
-    if (this.finished || this.frozen || isFicheOpen() || isCompareOpen() || document.querySelector(".gh-overlay, .ab-menu")) return; // la fiche, git help ou le menu du profil gardent le clavier
+    if (isFicheOpen() || isCompareOpen() || document.querySelector(".gh-overlay, .ab-menu")) return; // la fiche, git help ou le menu du profil gardent le clavier
+    if (this.cardBackdrop) return this.cardKey(e);
+    if (this.finished || this.frozen || this.cardPending) return;
     const t = e.target as HTMLElement;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const key = e.key;
+    if (this.merging) return this.mergeKey(e);
     if (this.debug.isOpen) {
       // Panneau ouvert : Entrée, Espace et Tab servent à y choisir ; toute autre touche le ferme et reprend la saisie
       if ((key === "Enter" || key === " " || key === "Tab") && this.debug.panel.contains(t)) return;
@@ -906,8 +909,156 @@ export class Game {
     }
   }
 
+  // ───────────────────────────── saisie du merge final (#457)
+
+  /** La pastille « ◆ merge final » et le bloc qui remplace la définition pendant la saisie. Pas en hotfix. */
+  private buildMergeMode(clueNav: HTMLElement) {
+    const { answer, clue } = this.grid.mystery;
+    this.mergeSlots = [...answer].map((_, i) => h("span", { class: "slot", "data-n": String(i + 1), "aria-hidden": "true" }));
+    this.mergeSlotsBox = h("div", { class: "slots", role: "img" }, ...this.mergeSlots);
+    this.mergeErr = h("p", { class: "merge-err", role: "status" });
+    this.mergeBar = h(
+      "div",
+      { class: "merge-bar", role: "group", "aria-label": "Saisie du merge final", tabindex: "-1" },
+      h("div", { class: "merge-head" }, h("span", {}, "⑂ pull request · merge final"), h("button", { type: "button", class: "icon", "aria-label": "Retour à la grille", onclick: () => this.closeMerge() }, "✕")),
+      h("p", { class: "merge-clue", html: clueHtml(clue) }),
+      this.mergeSlotsBox,
+      this.mergeErr,
+    );
+    this.pushBar = h("button", { type: "button", class: "push-bar", onclick: () => this.tryPush() }, "⇧ git push origin ", h("span", { class: "push-ref" }, this.gridBranch())) as HTMLButtonElement;
+    if (this.hotfix) return;
+    this.mergeChip = h("button", { type: "button", class: "merge-chip", onclick: () => this.openMerge() }, "◆ merge final") as HTMLButtonElement;
+    clueNav.querySelector(".clue-foot")!.append(this.mergeChip);
+  }
+
+  private openMerge() {
+    if (this.merging || this.finished || this.frozen || this.mysteryFound || this.cardPending || this.hotfix) return;
+    this.merging = true;
+    this.typed = "";
+    this.mergeErr.textContent = "";
+    this.debug.close();
+    this.hideConfusion();
+    this.typing.classList.add("merging");
+    this.keyboard.removeAttribute("aria-hidden"); // seul moyen de saisir le mot avec un lecteur d'écran tactile
+    this.paintMerge();
+    this.mergeBar.focus({ preventScroll: true });
+  }
+
+  private closeMerge() {
+    if (!this.merging) return;
+    const hadFocus = this.typing.contains(document.activeElement);
+    this.merging = false;
+    this.typing.classList.remove("merging");
+    this.keyboard.setAttribute("aria-hidden", "true");
+    if (hadFocus) {
+      (document.activeElement as HTMLElement).blur();
+      this.mergeChip?.focus({ preventScroll: true });
+    }
+  }
+
+  private mergeKey(e: KeyboardEvent) {
+    const key = e.key;
+    // Entrée ou Espace sur ✕ ou sur « git push » : le bouton fait son travail
+    if ((key === "Enter" || key === " ") && (e.target as HTMLElement).closest?.(".merge-head button, .push-bar")) return;
+    if (key === "Escape") this.closeMerge();
+    else if (key === "Enter") this.tryPush();
+    else if (key === "Backspace" || key === "Delete") this.backspace();
+    else if (key.length === 1 && normalize(key).length === 1) this.type(normalize(key));
+    else return;
+    e.preventDefault();
+  }
+
+  private paintMerge() {
+    this.mergeSlots.forEach((el, i) => {
+      el.textContent = this.typed[i] ?? "";
+      el.classList.toggle("now", i === this.typed.length);
+    });
+    const full = this.typed.length === this.mergeSlots.length;
+    const left = this.mergeSlots.length - this.typed.length;
+    this.mergeSlotsBox.setAttribute("aria-label", `Proposition : ${this.typed ? [...this.typed].join(" ") : "vide"}${left ? `, ${left} case${left > 1 ? "s" : ""} à remplir` : ", complète"}`);
+    this.pushBar.classList.toggle("full", full);
+    this.pushBar.setAttribute("aria-disabled", String(!full)); // pas « disabled » : un appui trop tôt doit le faire réagir
+  }
+
+  private nudge() {
+    this.pushBar.classList.remove("nudge");
+    void this.pushBar.offsetWidth;
+    this.pushBar.classList.add("nudge");
+    this.say("Remplis toutes les cases avant de pousser.");
+  }
+
+  private tryPush() {
+    if (!this.merging) return;
+    if (this.typed.length < this.mergeSlots.length) return this.nudge();
+    const guess = this.typed;
+    this.typed = "";
+    if (guess === this.grid.mystery.answer) {
+      this.cardBackY = window.scrollY;
+      this.closeMerge();
+    } else {
+      this.mergeErr.textContent = `! [rejected] (${guess}) · −${SCORE.mysteryWrong}`;
+      this.paintMerge();
+    }
+    this.guessMystery(guess);
+  }
+
+  /** Bon merge final : la carte passe au premier plan, le temps de voir le push et la fusion. */
+  private openCard() {
+    if (!this.root.isConnected) return;
+    closeBubble();
+    const backdrop = this.cardBackdrop = h("div", { class: "merge-backdrop", "aria-hidden": "true", onclick: () => this.skipCard() });
+    const box = this.mysteryBox;
+    box.before(backdrop);
+    box.classList.add("as-overlay");
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Merge final");
+    box.tabIndex = -1;
+    box.scrollTop = 0;
+    box.onclick = () => this.skipCard();
+    document.documentElement.classList.add("merge-card");
+    box.focus({ preventScroll: true });
+  }
+
+  private closeCard() {
+    if (!this.cardBackdrop) return;
+    this.cardBackdrop.remove();
+    this.cardBackdrop = null;
+    this.cardPending = false;
+    const box = this.mysteryBox;
+    box.classList.remove("as-overlay");
+    for (const a of ["role", "aria-modal", "aria-label", "tabindex"]) box.removeAttribute(a);
+    box.onclick = null;
+    box.blur();
+    document.documentElement.classList.remove("merge-card", "merge-cine");
+    if (this.finished) return;
+    window.scrollTo({ top: this.cardBackY, behavior: reducedMotion() ? "auto" : "smooth" });
+    if (this.words[this.current.word].solved) this.nextWord(1);
+    else this.paintSelection();
+  }
+
+  /** Le joueur passe la carte : grille finie, l'écran de fin arrive tout de suite. */
+  private skipCard() {
+    this.closeCard();
+    this.showEnd?.();
+  }
+
+  private cardKey(e: KeyboardEvent) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "Escape" || e.key === "Enter" || e.key === " ") this.skipCard();
+    e.preventDefault(); // le focus reste sur la carte (Tab)
+  }
+
   private type(ch: string) {
-    if (this.finished || this.frozen) return;
+    if (this.merging) {
+      if (this.typed.length >= this.mergeSlots.length) return;
+      this.typed += ch;
+      this.mergeErr.textContent = "";
+      sound.sfx("type");
+      this.paintMerge();
+      return this.say(this.mergeSlotsBox.getAttribute("aria-label")!);
+    }
+    if (this.finished || this.frozen || this.cardPending) return;
     this.hideConfusion();
     if (this.words[this.current.word].solved) {
       // Mot déjà validé : on accepte qu'on retape ses lettres, sinon on passe au mot suivant
@@ -935,6 +1086,14 @@ export class Game {
   }
 
   private backspace() {
+    if (this.merging) {
+      if (!this.typed) return;
+      this.typed = this.typed.slice(0, -1);
+      sound.sfx("erase");
+      this.paintMerge();
+      return this.say(this.mergeSlotsBox.getAttribute("aria-label")!);
+    }
+    if (this.cardPending) return;
     this.hideConfusion();
     sound.sfx("erase");
     const key = this.current.cell;
@@ -988,7 +1147,8 @@ export class Game {
 
   /** Validation explicite (bouton ou Entrée) : c'est le seul moment où une erreur peut être comptée. */
   private validate() {
-    if (this.finished || this.frozen) return;
+    if (this.merging) return this.nudge(); // « commit » ne sert pas au merge final
+    if (this.finished || this.frozen || this.cardPending) return;
     const w = this.words[this.current.word];
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
     const cells = w.cells.map((c) => this.cells.get(c)!);
@@ -1371,6 +1531,7 @@ export class Game {
       slot.classList.toggle("on", this.mysteryShown);
     });
     this.mysteryBox.classList.toggle("found", this.mysteryShown);
+    if (this.mergeChip) this.mergeChip.hidden = this.mysteryFound;
   }
 
   /**
@@ -1381,7 +1542,7 @@ export class Game {
     this.emit({ type: "allSolved" });
     const early = this.mysteryFound; // merge final déjà trouvé : on joue quand même l'effet, puis on termine
     if (!early) this.mysteryBox.classList.add("pending");
-    document.documentElement.classList.add("typing-off"); // plus rien à taper dans la grille : le clavier laisse la place
+    if (early) document.documentElement.classList.add("typing-off"); // sinon le clavier sert au merge final
     this.say(early ? "Grille validée, tous les tests passent." : "Grille validée, tous les tests passent. Il reste le merge final.");
     const n = this.words.length;
     const boardWrap = this.fx.el.parentElement!;
@@ -1396,11 +1557,7 @@ export class Game {
       this.mysteryBox.prepend(head!);
       this.mysteryBox.classList.add("pr-ready");
       for (const c of golds) c.el.classList.add("gold-ready");
-      // On ne descend que si la PR est hors de vue, et juste assez pour garder le bas de la grille visible
-      const top = this.mysteryBox.getBoundingClientRect().top;
-      if (top > window.innerHeight * 0.75) window.scrollBy({ top: top - window.innerHeight * 0.45, behavior: reducedMotion() ? "auto" : "smooth" });
-      // Sur ordinateur on place directement le curseur dans le champ ; sur mobile on évite d'ouvrir le clavier sans prévenir
-      if (!matchMedia("(pointer: coarse)").matches) this.mysteryBox.querySelector<HTMLInputElement>(".guess")?.focus({ preventScroll: true });
+      this.openMerge();
     };
     const chordAt = delay + 400, goldAt = chordAt + 500, step = goldStep(golds.length);
     sound.sfx("checks", chordAt, golds.length);
@@ -1456,6 +1613,7 @@ export class Game {
       this.score += bonus;
       this.mysteryBonus = bonus;
       this.mysteryFound = true;
+      if (this.mergeChip) this.mergeChip.hidden = true;
       this.mysteryMs = this.elapsedMs();
       this.opts.duel?.mystery();
       this.mysteryEarly = !gridDone;
@@ -1463,21 +1621,25 @@ export class Game {
       this.emit({ type: "mystery" });
       checkPromotion();
       this.mysteryBox.classList.remove("pending");
-      this.mysteryBox.querySelector("form")?.setAttribute("hidden", "");
       this.setFact(`Merge final : ${this.grid.mystery.answer}`, this.grid.mystery.fact, this.grid.mystery.answer);
       this.say(`Merge final trouvé, bonus ${bonus}.`);
       vibrate([30, 50, 30, 50, 60]);
       let duration = 0;
       if (reducedMotion()) {
-        this.pushAndMerge();
+        this.cardPending = true;
+        this.playCard(gridDone);
         sound.sfx("merge");
       } else {
         this.inFlight += bonus;
         this.hudPrev.score = this.score;
         const party = this.celebrateMerge(golds, bonus);
-        duration = Math.max(this.pushAndMerge(), party);
+        duration = party - CARD_LEAD_MS + PUSH_MS;
+        // La saisie attend : la carte va s'ouvrir par-dessus la grille
+        this.cardPending = true;
+        document.documentElement.classList.add("merge-cine");
+        this.fx.later(party - CARD_LEAD_MS, () => this.playCard(gridDone));
       }
-      if (gridDone) this.finish(duration + 300);
+      if (gridDone) this.finish(duration + 300, 1200);
     } else {
       this.score -= SCORE.mysteryWrong;
       this.refreshStats();
@@ -1487,11 +1649,19 @@ export class Game {
     }
   }
 
+  /** Carte au premier plan, push en direct. Grille pas finie : elle se referme seule après la fusion. */
+  private playCard(gridDone: boolean) {
+    this.openCard();
+    const push = this.pushAndMerge();
+    if (!gridDone) window.setTimeout(() => this.closeCard(), push + CARD_HOLD_MS);
+  }
+
   // ───────────────────────────── fin de partie
 
-  private finish(delay = 900) {
+  private finish(delay = 900, endAfter = 1800) {
     if (this.finished) return;
     document.documentElement.classList.add("typing-off"); // partie finie : plus de clavier
+    this.closeMerge();
     this.finished = true;
     const durationMs = this.elapsedMs();
     this.opts.duel?.stop();
@@ -1501,10 +1671,14 @@ export class Game {
     const stars = 1 + (this.errors <= 2 ? 1 : 0) + (this.mysteryEarly ? 1 : 0);
     // #142 La partie est vraiment finie (grille complète et merge final trouvé) : mise en production, puis l'écran de fin
     this.fx.later(delay, () => this.deployBanner());
-    setTimeout(
-      () => this.onFinish({ score: this.score, stars, errors: this.errors, tokensLeft: this.tokens, mysteryEarly: this.mysteryEarly, bestStreak: this.bestStreak, durationMs, mysteryMs: this.mysteryMs, wordTimesMs: [...this.wordTimesMs] }),
-      delay + (reducedMotion() ? 900 : 1800),
-    );
+    const end = () => {
+      if (this.showEnd !== end) return;
+      this.showEnd = null;
+      this.closeCard();
+      this.onFinish({ score: this.score, stars, errors: this.errors, tokensLeft: this.tokens, mysteryEarly: this.mysteryEarly, bestStreak: this.bestStreak, durationMs, mysteryMs: this.mysteryMs, wordTimesMs: [...this.wordTimesMs] });
+    };
+    this.showEnd = end;
+    setTimeout(end, delay + (reducedMotion() ? 900 : endAfter));
   }
 
   /** #142 Bandeau « Deployed to production » avec le bonus du merge final, dans la carte du merge final. */
@@ -2076,26 +2250,26 @@ export class Game {
       return l;
     };
     line("cmd", 0, "$ git push origin ", h("b", {}, ref));
-    line("dim", 250, `Enumerating objects: ${n}, done.`);
+    line("dim", 170, `Enumerating objects: ${n}, done.`);
     const bar = h("i");
     const pct = h("span", { class: "ok" }, still ? `100% (${n}/${n})` : `0% (0/${n})`);
-    line("progress", 450, "Writing objects: ", h("span", { class: "pt-bar", "aria-hidden": "true" }, bar), pct);
+    line("progress", 300, "Writing objects: ", h("span", { class: "pt-bar", "aria-hidden": "true" }, bar), pct);
     if (still) bar.style.width = "100%";
     else
       for (let i = 1; i <= 8; i++)
-        this.fx.later(450 + i * 90, () => {
+        this.fx.later(300 + i * 60, () => {
           const k = Math.round((i / 8) * n);
           bar.style.width = `${(i / 8) * 100}%`;
           pct.textContent = `${Math.round((i / 8) * 100)}% (${k}/${n})`;
         });
-    line("dim", 1250, "To github.com:dev/merge-conflict.git");
-    line("ref", 1250, `   ${fakeHash()}..${fakeHash()}  ${ref} -> ${ref}`);
+    line("dim", 850, "To github.com:dev/merge-conflict.git");
+    line("ref", 850, `   ${fakeHash()}..${fakeHash()}  ${ref} -> ${ref}`);
 
     // La PR : déjà dans la carte si la grille est validée, ouverte maintenant si le merge final est trouvé tôt
     const pr = this.prReady ?? this.prCard(false);
     const early = !this.prReady;
     this.prReady = pr;
-    const openAt = still ? 0 : 1600, pressAt = still ? 0 : 2100, mergeAt = still ? 0 : 2350;
+    const openAt = still ? 0 : 900, pressAt = still ? 0 : 1350, mergeAt = still ? 0 : MERGE_AT;
     if (early) {
       const show = () => {
         term.after(pr.head);
@@ -2141,12 +2315,14 @@ export class Game {
       pr.button.classList.remove("press");
       merge();
     });
-    this.refreshStats(mergeAt + 1200);
-    return mergeAt + 1300;
+    this.refreshStats(mergeAt + 600);
+    return PUSH_MS;
   }
 
   /** Fait défiler juste assez pour qu'un élément ne soit pas caché par le clavier à l'écran (téléphone) ni sous l'écran. */
   private revealAboveKeyboard(el: HTMLElement) {
+    if (this.merging) return; // la saisie du merge final ne fait pas défiler la page
+    if (this.cardBackdrop) return el.scrollIntoView({ block: "nearest" });
     if (this.celebrating) {
       this.pendingReveal = el;
       return;
@@ -2188,7 +2364,7 @@ export class Game {
     });
   }
 
-  /** Terminal du push dans la carte du merge final, sous le formulaire : un seul, remplacé à chaque push. */
+  /** Terminal du push dans la carte du merge final, sous les cases : un seul, remplacé à chaque push. */
   private pushTerminal(): HTMLElement {
     this.mysteryBox.querySelector(".push-term")?.remove();
     const term = h(
@@ -2196,7 +2372,7 @@ export class Game {
       { class: "push-term", role: "log", "aria-label": "Terminal : git push" },
       h("div", { class: "pt-ttl", "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("span", {}, "terminal")),
     );
-    this.mysteryBox.querySelector(".guess-form")!.after(term);
+    this.mysteryBox.querySelector(".slots")!.after(term);
     return term;
   }
 

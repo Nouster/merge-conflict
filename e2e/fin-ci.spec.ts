@@ -20,7 +20,7 @@ async function play(page: Page, opts: { errors?: number; early?: boolean } = {})
     await guessMystery(page, g.mystery.answer);
   }
   const end = page.locator("dialog.end");
-  await expect(end).toBeVisible();
+  await expect(end).toBeVisible({ timeout: 20_000 }); // fête, carte et push du merge final, puis mise en production
   return end;
 }
 

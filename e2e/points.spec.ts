@@ -23,7 +23,7 @@ test("merge final : les lettres remplissent les cases jaunes, sans pénalité su
   // une lettre fausse déjà tapée dans une case jaune : elle est remplacée
   await cell(page, r, c).click();
   await page.keyboard.type(answer[0] === "Z" ? "Y" : "Z");
-  await guessMystery(page, answer);
+  await guessMystery(page, answer, { wait: false }); // la fête se joue avant la carte du merge final
   for (const [i, [y, x]] of g.mystery.cells.entries()) {
     await expect(cell(page, y, x)).toContainText(answer[i]);
     await expect(cell(page, y, x)).toHaveClass(/locked/);
@@ -34,6 +34,7 @@ test("merge final : les lettres remplissent les cases jaunes, sans pénalité su
   expect(bonus).toBeGreaterThan(900);
   // les mots ne sont pas validés tout seuls, et gardent leurs points entiers
   await expect(page.locator(".clue-list li.done")).toHaveCount(0);
+  await expect(page.locator("html")).not.toHaveClass(/merge-cine/, { timeout: 15_000 }); // carte refermée : retour à la grille
   const crossed = g.words.find((w) => [...w.answer].some((_, i) => (w.dir === "across" ? w.row === r && w.col + i === c : w.col === c && w.row + i === r)))!;
   await solveWord(page, g, crossed);
   await expect(page.locator(".clue-list li.done")).toHaveCount(1);

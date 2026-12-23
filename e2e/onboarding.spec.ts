@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
+import { guessMystery, loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
 
 // #174 Prise en main : tutoriel git init, bulles « hint: » en partie et git help
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -87,10 +87,9 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   await commit(page, "GE");
   await expect(bubble(page)).toContainText("Les cases dorées forment le merge final : +300, plus jusqu'à +700 selon les cases encore vides.");
   await expect(bubble(page)).toContainText("6/8");
-  await page.locator(".guess").fill("INIT");
-  await page.locator(".guess-form button").click();
+  await guessMystery(page, "INIT");
   const card = page.getByRole("dialog", { name: "Build #1 · git init" });
-  await expect(card).toBeVisible({ timeout: 10_000 });
+  await expect(card).toBeVisible({ timeout: 20_000 });
   await expect(card.locator(".mck.on")).toHaveCount(3);
   await expect(card).toContainText("grille-finie");
   await expect(card).toContainText("max-2-erreurs");

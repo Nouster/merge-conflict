@@ -1,5 +1,5 @@
 import { seedHotfix, startHotfix } from "../hotfix-helpers";
-import { selectWord } from "../helpers";
+import { guessMystery, selectWord } from "../helpers";
 import type { Grid } from "../../src/types";
 import { checkScreen, expect, quiet, safeAreas, submit, test, typeText } from "./sweep-helpers";
 
@@ -64,10 +64,9 @@ test("git init : le tutoriel joué jusqu'au Build #1", async ({ page }, info) =>
   await submit(page, info);
   await expect(bubble).toContainText("6/8");
   await checkScreen(page, info, "init-6", { shot: true });
-  await page.locator(".guess").fill("INIT");
-  await page.locator(".guess-form button").click();
+  await guessMystery(page, "INIT");
   const card = page.getByRole("dialog", { name: "Build #1 · git init" });
-  await expect(card).toBeVisible({ timeout: 10_000 });
+  await expect(card).toBeVisible({ timeout: 20_000 });
   await checkScreen(page, info, "init-build", { shot: true });
   await card.getByRole("button", { name: "git checkout main" }).click();
   await expect(page.locator(".gg-init")).toBeVisible();

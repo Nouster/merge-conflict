@@ -36,7 +36,7 @@ test("un mot faux n'est pas débloqué", async ({ page }) => {
 
 test("le merge final trouvé est débloqué, une mauvaise proposition non", async ({ page }) => {
   await open(page, g1);
-  await guessMystery(page, "MAUVAIS");
+  await guessMystery(page, "Z".repeat(g1.mystery.answer.length));
   expect((await unlocked(page)).poo ?? []).toEqual([]);
   await guessMystery(page, g1.mystery.answer);
   expect((await unlocked(page)).poo).toEqual([g1.mystery.answer]);
