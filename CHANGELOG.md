@@ -4,7 +4,7 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
-## Upcoming · Fixes
+## Upcoming · Privacy Link
 
 - fix: The privacy link on the home screen and in Settings opens the policy again on the test site
 
