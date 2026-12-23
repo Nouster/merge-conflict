@@ -4,6 +4,7 @@
 export interface Goal {
   index: number;
   name: string;
+  color: string;
   done: number;
   total: number;
 }

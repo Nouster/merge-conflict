@@ -43,7 +43,7 @@ export function notionsButton(count: number, total: number, goal: Goal | null): 
     class: "nbtn-icon",
     "aria-hidden": "true",
     html:
-      `<svg class="nbtn-ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><circle class="nbtn-arc" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${offset(fill)}" transform="rotate(-90 18 18)"/></svg>` +
+      `<svg class="nbtn-ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><circle class="nbtn-arc" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${offset(fill)}" transform="rotate(-90 18 18)"${goal ? ` style="stroke:${goal.color}"` : ""}/></svg>` +
       `<svg class="nbtn-deck" viewBox="0 0 16 16">${DECK}</svg>`,
   });
   const link = h("a", { class: "btn nbtn", href: "#/notions" }, icon, "Notions ", label);

@@ -461,7 +461,7 @@ function nextGoal() {
   const next = GRADES[s.index + 1];
   if (!next) return null;
   const p = s.progress[s.index + 1];
-  return { index: s.index + 1, name: next.name, done: p.done, total: p.total };
+  return { index: s.index + 1, name: next.name, color: next.color, done: p.done, total: p.total };
 }
 
 /** Notions débloquées sur l'ensemble des thèmes disponibles. */

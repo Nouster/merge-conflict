@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { gained, parseSeen, ringFill, ringSteps } from "../../src/notionsbuttoncore.ts";
 
-const junior = { index: 2, name: "Junior", done: 30, total: 60 };
+const junior = { index: 2, name: "Junior", color: "#3fb950", done: 30, total: 60 };
 
 test("#450 anneau : avancée vers le prochain grade, plein au dernier", () => {
   assert.equal(ringFill(junior), 0.5);
