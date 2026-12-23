@@ -36,7 +36,7 @@ test("#31 une branche pas encore ouverte n'est ni jouable ni listée", async ({ 
   await expect(page.locator(".grid")).toHaveCount(0);
   await expect(page.locator(".gg-branch.locked", { hasText: closed!.name })).toContainText("bientôt");
   await page.goto("./#/notions");
-  await expect(page.locator(".notion-theme h2", { hasText: new RegExp(`^${closed!.short}\\b`) })).toHaveCount(0);
+  await expect(page.locator(`.np-branch[data-theme="${closed!.id}"]`)).toHaveCount(0);
 });
 
 test("production : pas de bandeau de test", async ({ page }) => {

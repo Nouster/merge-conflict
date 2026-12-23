@@ -22,8 +22,7 @@ test("develop : les nouvelles branches sont sur le git graph, avec leur nom et l
 
 test("develop : page Notions, le sélecteur propose les nouvelles branches", async ({ page }) => {
   await page.goto("./#/notions");
-  await page.locator(".nb-branch").click();
-  for (const b of NEW) await expect(page.getByRole("option", { name: new RegExp(b.branch) })).toBeVisible();
+  for (const b of NEW) await expect(page.locator(`.np-branch[data-theme="${b.id}"]`)).toBeVisible();
 });
 
 for (const b of NEW)

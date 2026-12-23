@@ -20,13 +20,17 @@ export const fichesOf = (theme: string) =>
     .map(({ mot, titre, niveau }) => ({ mot, titre, niveau }))
     .sort((a, b) => a.niveau - b.niveau || a.titre.localeCompare(b.titre, "fr"));
 
+/** La fiche telle qu'elle sort du build (#475 le pipeline de la page Notions lit ses affirmations). */
+export const ficheData = (theme: string, mot: string) => fiches[theme]?.[mot];
+
 /** Ouvre la fiche si elle existe et si la notion est débloquée. Renvoie false sinon. */
 /**
  * `defi` : #214 la fiche pose son vrai ou faux (jamais pendant un Hotfix : on ne le passe pas).
  * `keys` / `open` : en fin de grille, « Fiche suivante » enchaîne les fiches de la grille.
  */
+/** `pipeline` : #475 fiche ouverte après une erreur du pipeline ; « ‹ git checkout - » en haut remplace la ×, et la fermer passe à la question suivante. */
 /** `hotfix` : #255 pas de carte des notions voisines pendant un Hotfix. */
-export function openFiche(theme: string, mot: string, opts: { force?: boolean; hotfix?: boolean; defi?: Omit<DefiContext, "back"> } = {}): boolean {
+export function openFiche(theme: string, mot: string, opts: { force?: boolean; hotfix?: boolean; defi?: Omit<DefiContext, "back">; pipeline?: () => void } = {}): boolean {
   const data = fiches[theme]?.[mot];
   // #206 « Voir la fiche » depuis la carte Ne pas confondre : la carte vient déjà de montrer le mot
   if (!data || (!opts.force && !isNotionUnlocked(theme, mot))) return false;
@@ -51,7 +55,7 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
       void body.offsetWidth;
       body.classList.add(how === "in" ? "nv-in" : "nv-back");
     }
-    (body.querySelector<HTMLElement>(".nv-backbtn") ?? closeBtn).focus({ preventScroll: true });
+    (body.querySelector<HTMLElement>(".nv-backbtn") ?? leaveBtn).focus({ preventScroll: true });
     play(m);
   };
   // #257 le titre s'anime selon le niveau de la fiche affichée (longue la première fois, courte ensuite)
@@ -67,7 +71,7 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
             "div",
             { class: "nv-co" },
             h("p", { class: "nv-cmd" }, `$ git checkout ${m}`),
-            h("button", { class: "nv-backbtn", type: "button", "aria-label": `Revenir à la fiche ${prev}`, onclick: () => go(stack.pop()!, "back") }, "‹ git checkout -"),
+            opts.pipeline ? null : h("button", { class: "nv-backbtn", type: "button", "aria-label": `Revenir à la fiche ${prev}`, onclick: () => go(stack.pop()!, "back") }, "‹ git checkout -"),
           )
         : null,
       h("p", { class: "fiche-kicker" }, h("span", { class: "tag" }, "fiche"), " ", h("span", { class: "lv" }, `niveau ${f.niveau}`), " · ", h("code", {}, f.mot), df?.badge ? " " : null, df?.badge ?? null),
@@ -109,11 +113,15 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
       df?.answerBlock ?? null,
     ];
     body.replaceChildren(...parts.filter((p): p is HTMLElement => p !== null));
+    if (opts.pipeline) leaveBtn.setAttribute("aria-label", prev ? `git checkout - : revenir à la fiche ${prev}` : "git checkout - : revenir au test");
   };
 
   closeFiche();
   const closeBtn = h("button", { class: "fiche-close icon", type: "button", "aria-label": "Fermer la fiche" }, "×");
-  const panel = h("div", { class: "fiche-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "fiche-titre" }, closeBtn, opts.defi ? bankEl() : null, body);
+  // #475 Depuis le pipeline, un seul bouton : il dépile les fiches voisines, puis revient au test
+  const leaveBtn = opts.pipeline ? h("button", { class: "nv-backbtn", type: "button", onclick: () => (stack.length ? go(stack.pop()!, "back") : closeFiche()) }, "‹ git checkout -") : closeBtn;
+  const top = opts.pipeline ? h("div", { class: "fiche-bar" }, leaveBtn) : closeBtn;
+  const panel = h("div", { class: "fiche-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "fiche-titre" }, top, opts.defi ? bankEl() : null, body);
   const overlay = h("div", { class: "fiche-overlay" }, panel);
   render(mot);
 
@@ -140,6 +148,7 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
     current = null;
     if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
     window.dispatchEvent(new CustomEvent("merge-conflict:fiche-closed"));
+    opts.pipeline?.();
   };
   closeBtn.addEventListener("click", close);
   overlay.addEventListener("click", (e) => {
@@ -150,7 +159,7 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
   (document.querySelector("dialog[open]") ?? document.body).append(overlay);
   document.documentElement.classList.add("fiche-on");
   current = { overlay, opener, close };
-  closeBtn.focus({ preventScroll: true });
+  leaveBtn.focus({ preventScroll: true });
   play(mot);
   return true;
 }

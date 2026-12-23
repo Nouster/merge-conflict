@@ -4,7 +4,7 @@ import { IS_DEVELOP } from "./env";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
 import { sound } from "./audio";
-import { PER_TOKEN, answer, canAnswer, cardKey, emptyDefis, gauge, nextCard, parseDefis, release, statementIndex, statusOf, takeBonus, type DefisState } from "./defiscore";
+import { PER_TOKEN, answer, canAnswer, cardKey, emptyDefis, gauge, nextCard, parseDefis, release, statementIndex, statusOf, takeBonus, type AnswerResult, type DefisState } from "./defiscore";
 
 import { markTip } from "./onboarding";
 
@@ -48,6 +48,18 @@ export function takeBonusTokens(): number {
 }
 
 export const defiStatus = (theme: string, mot: string) => statusOf(loadDefis(), cardKey(theme, mot));
+
+/** Une réponse au vrai ou faux : enregistrée tout de suite, avec son bruit. `null` si la notion ne peut plus être testée. */
+export function answerDefi(theme: string, f: FicheData, idx: number, choice: "vrai" | "faux"): AnswerResult | null {
+  const key = cardKey(theme, f.mot);
+  const before = loadDefis();
+  if (!canAnswer(before, key)) return null;
+  const r = answer(before, key, idx, choice, f.defis);
+  saveDefis(r.state);
+  sound.sfx(r.ok ? "hit" : "miss");
+  window.dispatchEvent(new CustomEvent("merge-conflict:defi", { detail: { key, ok: r.ok } }));
+  return r;
+}
 
 /** D'où la fiche est ouverte : fin de grille (enchaînement des fiches de la grille), en partie, page Notions. */
 export interface DefiContext {
@@ -136,12 +148,8 @@ export function defiParts(theme: string, f: FicheData, ctx: DefiContext, body: H
   };
 
   const onAnswer = (choice: "vrai" | "faux") => {
-    if (!canAnswer(loadDefis(), key)) return;
-    const r = answer(loadDefis(), key, idx, choice, f.defis);
-    saveDefis(r.state);
-    sound.sfx(r.ok ? "hit" : "miss");
-    showResult(r.ok, choice, true, r.token, r.firstFail);
-    window.dispatchEvent(new CustomEvent("merge-conflict:defi", { detail: { key, ok: r.ok } }));
+    const r = answerDefi(theme, f, idx, choice);
+    if (r) showResult(r.ok, choice, true, r.token, r.firstFail);
   };
 
   // Déjà répondue : on réaffiche le résultat

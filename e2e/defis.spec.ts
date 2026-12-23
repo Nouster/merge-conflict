@@ -42,7 +42,7 @@ test("bonne réponse : ✓ 1 passed, phrase surlignée, fiche testée, jauge 1/5
   // rouverte : le résultat reste, la bulle ne revient pas
   await page.getByRole("button", { name: "Retour aux notions" }).click();
   await expect(page.locator(".fiche-panel")).toHaveCount(0);
-  await expect(page.locator('button.notion[data-mot="COMMIT"] .nb-st')).toHaveClass(/tested/);
+  await expect(page.locator('button.notion[data-mot="COMMIT"]')).toHaveAttribute("aria-label", "Commit, testée");
   await page.locator('button.notion[data-mot="LOG"]').click();
   await expect(page.locator(".defi-hint")).toHaveCount(0);
 });
@@ -119,19 +119,6 @@ test("fiche ouverte en pleine grille : la question, et « Retour à la grille »
   await expect(page.getByRole("button", { name: "Fiche suivante ›" })).toHaveCount(0);
   await page.getByRole("button", { name: "Retour à la grille" }).click();
   await expect(page.locator(".fiche-panel")).toHaveCount(0);
-});
-
-test("page Notions : filtres toutes / à tester / testées", async ({ page }) => {
-  await seed(page, { git: ["COMMIT", "LOG", "ADD"] }, { cards: { "git/COMMIT": { seen: [0], tested: true } }, hinted: true });
-  await page.goto("./#/notions");
-  const chips = page.locator(".nb-filter .fc");
-  await expect(chips).toHaveText(["toutes (3)", "à tester (2)", "testées (1)"]);
-  await chips.nth(1).click();
-  await expect(chips.nth(1)).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("button.notion[data-mot]")).toHaveCount(2);
-  await chips.nth(2).click();
-  await expect(page.locator("button.notion[data-mot]")).toHaveCount(1);
-  await expect(page.locator('button.notion[data-mot="COMMIT"]')).toBeVisible();
 });
 
 test("Hotfix : pas de vrai ou faux, et les ◆ gagnées attendent une vraie grille", async ({ page }) => {

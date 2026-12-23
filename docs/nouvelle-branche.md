@@ -57,8 +57,9 @@ Dossier : `content/fiches/<thème>/`, un fichier par mot et par merge final.
 
 - [ ] Entrée dans `src/branches.json` : `id`, `name`, `short`, `branch` (`feature/<id>`), `color` (distincte des couleurs existantes, validée sur la maquette) et `available: false` jusqu'à la fin de cette liste.
 - [ ] La couleur n'est **jamais le seul repère** : le nom de la branche reste à côté de chaque voie et de chaque nœud du graphe.
+- [ ] **Logo** (#475) : un tracé 24×24 d'une seule couleur dans `src/branchlogos.ts`, repris sur toutes les puces de la branche (page Notions), avec son origine et sa licence dans `THIRD_PARTY_NOTICES.md`. Un test échoue s'il manque.
 - [ ] **Musique** (#221) : une piste dans `src/tracks.ts`, ses 5 tempos dans `src/musiccore.ts` (`TRACKS`, `TEMPO`), selon les paliers de combo validés sur la maquette. Le toast `♪ Nouvelle piste : feature/<id>` s'affiche à la première ouverture. Sans piste, une branche inconnue retombe sur la piste git.
-- [ ] Rien d'autre n'est à faire par branche : graphe d'accueil, page Notions (sélecteur, onglets de niveau, points non lus), grades (#170), tirages Hotfix (#173), historique des mots (#176) et compteurs de notions sont calculés. À vérifier tout de même sur le site de test (`https://develop.merge-conflict-develop.pages.dev/`).
+- [ ] Rien d'autre n'est à faire par branche : graphe d'accueil, page Notions (sélecteur, onglets de niveau, puces, pipeline), grades (#170), tirages Hotfix (#173), historique des mots (#176) et compteurs de notions sont calculés. À vérifier tout de même sur le site de test (`https://develop.merge-conflict-develop.pages.dev/`).
 
 ## 5. Tests et QA
 

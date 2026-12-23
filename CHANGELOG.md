@@ -7,6 +7,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Privacy Link
 
 - fix: The privacy link on the home screen and in Settings opens the policy again on the test site
+- feat: The Notions page becomes a collection of chips, one logo per branch: run a pipeline of 5 true/false questions, then git push to light them up. Every 5 tested notions still earn +1 ◆, and a new gauge shows how close you are
 
 ## v2.2.0 · Debug & Final Merge
 
