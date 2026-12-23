@@ -7,7 +7,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Next release
 
 - fix: On your profile, past grades and grades still to unlock now open from clearly visible buttons
-
+- fix: The Notions button now wears a deck of cards instead of a book, and newly unlocked notions fly into it while a ring fills every ten
 - fix: The « Nouveau compte » window now has Google and GitHub buttons in their own colours, under the game icon
 - fix: The privacy policy now opens offline, like the rest of the game
 - fix: With the game open in two tabs, `git pull` no longer stays stuck on « Updating » in the second one

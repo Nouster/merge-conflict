@@ -269,7 +269,7 @@ export function homeMenu(): MenuItem[] {
     { icon: "tag", label: "Stickers", badge: st ? `+${st}` : undefined, run: () => (location.hash = "#/stickers") },
     { icon: "graph", label: "Stats", right: `${s.grids}/${s.gridsTotal}`, run: () => (location.hash = "#/stats") },
     { icon: "bar-chart", label: "Classement", run: openRanking },
-    { icon: "book", label: "Notions", run: () => (location.hash = "#/notions") },
+    { icon: "cards", label: "Notions", run: () => (location.hash = "#/notions") },
     helpItem(),
     { icon: "gear", label: "Réglages", run: () => (location.hash = "#/reglages") },
     { icon: "note", label: "Patch notes", right: v, run: () => (location.hash = "#/patch-notes") },

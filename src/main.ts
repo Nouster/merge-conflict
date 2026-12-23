@@ -22,6 +22,7 @@ import { levelInfo, levelUnlocked, ringLabel, visibleGrids } from "./levelcore";
 import { patchNotesBanner, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
+import { notionsButton } from "./notionsbutton";
 import { ensureStickersSeen, nextBadgeLine } from "./badges";
 import { ensureGradeSeen, gradeState, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
 import { clearGridSave, discoverTrack, getHead, loadDuelNews, loadFolds, loadProgress, saveFolds, saveResult, setHead, takeHeadShown, takeHomeChanges } from "./storage";
@@ -171,6 +172,9 @@ function home() {
     if (!duelResultsBusy() && syncHotfix().created.length) route(); // jamais au milieu d'un résultat de défi
   }, 15_000);
 
+  const { unlocked, total } = notionCount();
+  const notionsLink = notionsButton(unlocked, total);
+
   const hero = h(
     "header",
     { class: "hero" },
@@ -185,7 +189,7 @@ function home() {
     ),
     h("div", { class: "hero-title" }, h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict"))),
     tagline(),
-    h("nav", { class: "homenav" }, h("a", { class: "btn", href: "#/notions" }, "📚 Notions ", h("small", { class: "muted" }, notionCount())), installButton()),
+    h("nav", { class: "homenav" }, notionsLink, installButton()),
     patchNotesBanner(),
     identityNotice(),
     hf.top,
@@ -451,10 +455,10 @@ function home() {
   }
 }
 
-/** « 12 / 34 » : notions débloquées sur l'ensemble des thèmes disponibles. */
+/** Notions débloquées sur l'ensemble des thèmes disponibles. */
 function notionCount() {
   const all = THEMES.filter((t) => t.available).flatMap((t) => fichesOf(t.id).map((f) => isNotionUnlocked(t.id, f.mot)));
-  return `${all.filter(Boolean).length} / ${all.length}`;
+  return { unlocked: all.filter(Boolean).length, total: all.length };
 }
 
 /** Page Notions (#169) : une branche et un niveau à la fois. */

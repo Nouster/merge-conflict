@@ -419,7 +419,7 @@ export class Game {
     };
     return [
       { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
-      { icon: "book", label: "Notions", run: () => (location.hash = "#/notions") },
+      { icon: "cards", label: "Notions", run: () => (location.hash = "#/notions") },
       { icon: "history", label: "git log", right: `${n} anecdote${n > 1 ? "s" : ""}`, run: () => this.showLog() },
       helpItem(), // #300 git help quitte la barre du haut
       { icon: "sign-out", label: "Abandonner la grille", run: leave },
