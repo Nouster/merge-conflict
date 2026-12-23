@@ -196,7 +196,6 @@ export class Game {
   /** Bon merge final : la saisie attend la fin de la fête et la fermeture de la carte. */
   private cardPending = false;
   private cardBackdrop: HTMLElement | null = null;
-  private cardBackY = 0;
   private showEnd: (() => void) | null = null;
   private logList!: HTMLElement;
   private toast!: HTMLElement;
@@ -1009,7 +1008,6 @@ export class Game {
     const guess = this.typed;
     this.typed = "";
     if (guess === this.grid.mystery.answer) {
-      this.cardBackY = window.scrollY;
       this.closeMerge();
     } else {
       this.mergeErr.textContent = `! [rejected] (${guess}) · −${SCORE.mysteryWrong}`;
@@ -1048,7 +1046,7 @@ export class Game {
     box.blur();
     document.documentElement.classList.remove("merge-card", "merge-cine");
     if (this.finished) return;
-    window.scrollTo({ top: this.cardBackY, behavior: reducedMotion() ? "auto" : "smooth" });
+    window.scrollTo({ top: 0, behavior: "instant" }); // grille pas finie : on reste dessus, pas sur la carte en dessous
     if (this.words[this.current.word].solved) this.nextWord(1);
     else this.paintSelection();
   }
@@ -2348,6 +2346,8 @@ export class Game {
   /** Fait défiler juste assez pour qu'un élément ne soit pas caché par le clavier à l'écran (téléphone) ni sous l'écran. */
   private revealAboveKeyboard(el: HTMLElement) {
     if (this.merging) return; // la saisie du merge final ne fait pas défiler la page
+    // Carte refermée, grille pas finie : la suite de la fusion ne ramène pas la page sur la carte
+    if (this.mysteryFound && !this.finished && !this.cardBackdrop && this.mysteryBox.contains(el)) return;
     if (this.cardBackdrop) return el.scrollIntoView({ block: "nearest" });
     if (this.celebrating) {
       this.pendingReveal = el;

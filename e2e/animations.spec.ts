@@ -95,6 +95,28 @@ test.describe("#9 Animations", () => {
   });
 });
 
+test.describe("Merge final trouvé avant la fin de la grille", () => {
+  test.use({ viewport: { width: 1280, height: 600 } });
+
+  for (const skip of [false, true]) {
+    test(`tapé depuis la carte du bas${skip ? ", carte passée tout de suite" : ""} : la page revient sur la grille`, async ({ page }) => {
+      await open(page, g1);
+      await page.locator(".mystery .mystery-head").click();
+      expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+      await page.keyboard.type(g1.mystery.answer);
+      await page.keyboard.press("Enter");
+      if (skip) {
+        await expect(page.locator(".mystery.as-overlay")).toBeVisible();
+        await page.keyboard.press("Escape");
+      }
+      await expect(page.locator(".deploy-wait")).toBeAttached();
+      await expect(page.locator(".mystery.as-overlay")).toHaveCount(0, { timeout: 15_000 });
+      await page.waitForTimeout(600); // un défilement doux aurait eu le temps de partir
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    });
+  }
+});
+
 test.describe("#9 Réglage « réduire les animations »", () => {
   test.use({ reducedMotion: "reduce" });
 
