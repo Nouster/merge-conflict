@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: A right word now sends Git icons flying to your score, which climbs as they land
+- feat: Finding the final merge drops its letters into the yellow cells, at no cost, then golden branches carry the bonus to your score
 - fix: The ring on the Notions button now shows how close you are to your next grade, and the button names it
 - fix: The « Le savais-tu ? » card now keeps to the fact itself: points and combo are no longer in its title
 - feat: A single « Debug ◆ » button next to the clue now opens your helpers: a letter, the linter or the whole word. It stays within reach on phones too
