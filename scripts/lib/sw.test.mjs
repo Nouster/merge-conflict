@@ -34,6 +34,26 @@ test("#392 une page d'une autre version (cache HTTP) ne s'installe pas ; la bonn
   await assert.rejects(run('<script src="./assets/new.js"></script>', "text/html; charset=utf-8"), /fichier absent/);
 });
 
+test("#473 une page redirigée par l'hébergeur est gardée sans la redirection, sinon le navigateur refuse de l'ouvrir", async () => {
+  const src = serviceWorker({ files: ["assets/a.js", "confidentialite.html"], version: "v", cacheName: "mc-develop" });
+  const on = {}, stored = {};
+  class Req { constructor(url) { this.url = String(url); } }
+  const answer = ({ url }) => {
+    const res = new Response(url === "https://x.dev/" ? '<script src="./assets/a.js"></script>' : "x", { headers: { "Content-Type": url.endsWith(".js") ? "text/javascript" : "text/html" } });
+    return url.endsWith("confidentialite.html") ? Object.defineProperty(res, "redirected", { value: true }) : res;
+  };
+  const self = { registration: { scope: "https://x.dev/" }, addEventListener: (k, f) => (on[k] = f) };
+  const cache = { put: async (u, res) => (stored[String(u)] = res) };
+  new Function("self", "caches", "fetch", "Request", src)(self, { open: async () => cache, keys: async () => [] }, async (r) => answer(r), Req);
+  let done;
+  on.install({ waitUntil: (p) => (done = p) });
+  await done;
+  const page = stored["https://x.dev/confidentialite.html"];
+  assert.equal(page.redirected, false);
+  assert.match(page.headers.get("content-type"), /^text\/html/);
+  assert.equal(await page.text(), "x");
+});
+
 test("production et develop ne partagent pas de préfixe de cache", () => {
   const prefix = (name) => serviceWorker({ files: [], version: "v", cacheName: name }).match(/const PREFIX = (".*?") \+ "-"/)[1];
   assert.ok(!JSON.parse(prefix('mc-develop')).startsWith(JSON.parse(prefix('mc-prod')) + "-"));
