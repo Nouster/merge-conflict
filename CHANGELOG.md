@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Next release
 
+- feat: The final merge is now typed with the game keyboard: tap « ◆ merge final », fill the slots and push. Your phone keyboard stays closed, and the merged pull request plays in front of the grid
 - fix: The « Ne pas confondre » comparisons show their text again, and only on cards of their own branch (the Java « Index » card no longer shows the SQL one)
 - feat: A right word now sends Git icons flying to your score, which climbs as they land
 - feat: Finding the final merge drops its letters into the yellow cells, at no cost, then golden branches carry the bonus to your score

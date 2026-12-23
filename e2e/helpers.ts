@@ -78,9 +78,27 @@ export async function joker(page: Page, name: "Lettre" | "Linter" | "Mot") {
   await page.locator(".dbg-item", { hasText: name }).click();
 }
 
-export async function guessMystery(page: Page, answer: string) {
-  await page.locator(".guess").fill(answer);
-  await page.locator(".guess-form button").click();
+/** #457 Ouvre la saisie du merge final (déjà ouverte toute seule quand la grille est validée). */
+export async function openMerge(page: Page) {
+  const bar = page.locator(".merge-bar");
+  // Grille validée : la saisie peut s'ouvrir toute seule entre la vérification et le clic, d'où le nouvel essai
+  await expect(async () => {
+    if (!(await bar.isVisible())) await page.locator(".merge-chip").click({ timeout: 1000 });
+    await expect(bar).toBeVisible({ timeout: 1000 });
+  }).toPass();
+}
+
+/**
+ * Propose un merge final avec les touches du jeu ; après un refus, revient à la grille.
+ * Trouvé avant la fin : attend que la carte du merge final se soit refermée (`wait: false` pour la regarder).
+ */
+export async function guessMystery(page: Page, answer: string, { wait = true } = {}) {
+  await openMerge(page);
+  await page.keyboard.type(answer);
+  await page.keyboard.press("Enter");
+  const back = page.getByRole("button", { name: "Retour à la grille" });
+  if (await back.isVisible()) await back.click();
+  else if (wait && !(await page.locator(".checks-banner").count())) await expect(page.locator("html")).not.toHaveClass(/merge-cine/, { timeout: 15_000 });
 }
 
 /** Score affiché une fois son animation terminée (il défile jusqu'à sa vraie valeur). */

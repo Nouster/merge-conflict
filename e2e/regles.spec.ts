@@ -8,17 +8,17 @@ test.describe("#1 Merge final jamais révélé", () => {
     await open(page, g);
     for (const w of ordered(g)) {
       await solveWord(page, g, w);
-      await expect(page.locator(".slots")).not.toContainText(/[A-Z]/);
+      await expect(page.locator(".mystery .slots")).not.toContainText(/[A-Z]/);
     }
     await expect(page.locator(".mystery")).toHaveClass(/pending/);
     await expect(page.locator("dialog.end")).toHaveCount(0);
 
     const before = await score(page);
-    await guessMystery(page, "MAUVAIS");
+    await guessMystery(page, "Z".repeat(g.mystery.answer.length));
     expect(await score(page)).toBe(before - 100);
 
     await guessMystery(page, g.mystery.answer.toLowerCase());
-    await expect(page.locator(".slots")).toContainText(g.mystery.answer.split("").join(""));
+    await expect(page.locator(".mystery .slots")).toContainText(g.mystery.answer.split("").join(""));
     const end = page.locator("dialog.end");
     await expect(end).toBeVisible();
     await expect(end.locator(".ci-pill")).toHaveText("2/3 checks"); // pas trouvé avant la fin

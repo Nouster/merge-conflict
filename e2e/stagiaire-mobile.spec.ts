@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { guessMystery } from "./helpers";
 
 // #213 Sur téléphone : finir git init donne Stagiaire (carte « Continuer »), puis le bloc « Prochain grade » et la 8/8
 test.use({ storageState: { cookies: [], origins: [] }, viewport: { width: 360, height: 740 } });
@@ -31,9 +32,8 @@ test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, 
   await page.locator(".cell.revealed").tap();
   await commit("GE");
   await expect(tip).toContainText("6/8");
-  await page.locator(".guess").fill("INIT");
-  await page.locator(".guess-form button").tap();
-  await page.getByRole("button", { name: "git checkout main" }).tap({ timeout: 10_000 });
+  await guessMystery(page, "INIT");
+  await page.getByRole("button", { name: "git checkout main" }).tap({ timeout: 20_000 });
 
   const promo = page.getByRole("alertdialog");
   await expect(promo).toContainText("RELEASE MAJEURE v1.0.0");
