@@ -21,6 +21,8 @@ export interface GameSave {
   bestStreak: number;
   errors: number;
   tokens: number;
+  /** Losanges du compteur (bonus compris) ; absent des anciennes sauvegardes. */
+  tokenSlots?: number;
   topRun: number;
   tokenEarned: boolean;
   /** #277 Le jeton de combo de la grille est déjà tombé. */
@@ -83,6 +85,7 @@ export function parseSave(raw: unknown, cellKeys: readonly string[], wordCount: 
       bestStreak: s.bestStreak as number,
       errors: s.errors as number,
       tokens: s.tokens as number,
+      ...(nat(s.tokenSlots) && (s.tokenSlots as number) <= 5 ? { tokenSlots: s.tokenSlots as number } : {}),
       topRun: s.topRun as number,
       tokenEarned: s.tokenEarned as boolean,
       comboToken: s.comboToken === true,
