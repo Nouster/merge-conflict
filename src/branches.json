@@ -5,7 +5,7 @@
     "short": "POO",
     "branch": "feature/poo",
     "available": true,
-    "color": "#f0b429"
+    "color": "#f2c618"
   },
   {
     "id": "git",
@@ -13,7 +13,7 @@
     "short": "Git",
     "branch": "feature/git",
     "available": true,
-    "color": "#f78166"
+    "color": "#ff7a33"
   },
   {
     "id": "sql",
@@ -21,7 +21,7 @@
     "short": "SQL",
     "branch": "feature/sql",
     "available": true,
-    "color": "#58a6ff"
+    "color": "#3d8bff"
   },
   {
     "id": "patterns",
@@ -29,7 +29,7 @@
     "short": "Patterns",
     "branch": "feature/patterns",
     "available": true,
-    "color": "#d2a8ff"
+    "color": "#c25cf5"
   },
   {
     "id": "tests",
@@ -37,7 +37,7 @@
     "short": "Tests",
     "branch": "feature/tests",
     "available": true,
-    "color": "#3fb950"
+    "color": "#14c981"
   },
   {
     "id": "devops",
@@ -45,7 +45,7 @@
     "short": "DevOps",
     "branch": "feature/devops",
     "available": true,
-    "color": "#39c5cf"
+    "color": "#12c4e0"
   },
   {
     "id": "web",
@@ -53,7 +53,7 @@
     "short": "Web/API",
     "branch": "feature/web",
     "available": true,
-    "color": "#f778ba"
+    "color": "#ff5fae"
   },
   {
     "id": "securite",
@@ -61,7 +61,7 @@
     "short": "Sécurité",
     "branch": "feature/securite",
     "available": true,
-    "color": "#ffa657"
+    "color": "#ff4d5e"
   },
   {
     "id": "iac",
@@ -69,7 +69,7 @@
     "short": "IaC",
     "branch": "feature/iac",
     "available": true,
-    "color": "#a2d955"
+    "color": "#93a4bd"
   },
   {
     "id": "spring",
@@ -77,6 +77,6 @@
     "short": "Spring",
     "branch": "feature/spring",
     "available": true,
-    "color": "#6db33f"
+    "color": "#86c81e"
   }
 ]

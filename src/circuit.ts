@@ -1,0 +1,21 @@
+// #463 Fond de la grille : panneau teinté à la couleur de la branche et circuit discret dans les marges.
+import { ZONES, litZones, shapeOf, zonePath } from "./circuitcore";
+import { h } from "./dom";
+
+export function circuit(theme: string) {
+  const shape = shapeOf(theme);
+  const zones = Array.from({ length: ZONES }, (_, i) => {
+    const d = zonePath(shape, i);
+    return h("span", { class: `cz cz${i}`, html: `<svg viewBox="-110 -110 220 220"><path class="cz-line" d="${d}"/><path class="cz-flash" d="${d}"/></svg>` });
+  });
+  const el = h("div", { class: "circuit", "aria-hidden": "true" }, ...zones);
+  let lit = 0;
+  return {
+    el,
+    /** Allume les zones ; `flash` fait briller une seconde celles qui viennent de s'allumer. */
+    update(solved: number, total: number, flash: boolean) {
+      const next = litZones(solved, total);
+      for (; lit < next; lit++) zones[lit].classList.add("on", ...(flash ? ["flash"] : []));
+    },
+  };
+}
