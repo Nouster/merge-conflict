@@ -102,3 +102,16 @@ test("animations réduites : ni entrée animée de la carte ni pulsation du bout
   await page.keyboard.press("Enter");
   await expect(page.locator(".mystery.as-overlay")).toHaveCSS("animation-name", "none");
 });
+
+test("#461 la carte sous la grille ouvre aussi la saisie", async ({ page }) => {
+  await open(page, g);
+  await page.locator(".mystery .slot").first().click();
+  await expect(page.locator(".merge-bar")).toBeInViewport();
+  await page.keyboard.type(answer);
+  await page.keyboard.press("Enter");
+  const card = page.locator(".mystery.as-overlay");
+  await card.click();
+  await expect(card).toHaveCount(0);
+  await page.locator(".mystery").click(); // trouvé : plus rien à saisir
+  await expect(page.locator(".merge-bar")).toBeHidden();
+});

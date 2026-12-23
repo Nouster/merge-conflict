@@ -9,6 +9,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: git help is now four short themes to open (Jouer, Compter, Progresser, Revoir), with an animated combo demo and every hint you missed ready to read again
 - feat: New one-time hints for your first unlocked notion, the linter, challenges and the Hotfix mode
 - feat: The final merge is now typed with the game keyboard: tap « ◆ merge final », fill the slots and push. Your phone keyboard stays closed, and the merged pull request plays in front of the grid: tap it to skip ahead
+- feat: You can also tap the final merge card below the grid, the one with the empty slots, to start typing
 - fix: The « Ne pas confondre » comparisons show their text again, and only on cards of their own branch (the Java « Index » card no longer shows the SQL one)
 - feat: A right word now sends Git icons flying to your score, which climbs as they land
 - feat: Finding the final merge drops its letters into the yellow cells, at no cost, then golden branches carry the bonus to your score

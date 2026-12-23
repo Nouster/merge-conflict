@@ -262,6 +262,7 @@ h2.forkTitle::before { content: none; }
 .mystery.found { border-color: var(--gold); background: var(--gold-bg); }
 .mystery.pending { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(240, 180, 41, 0.25); animation: glow 1.6s ease-in-out infinite alternate; }
 @keyframes glow { to { box-shadow: 0 0 0 6px rgba(240, 180, 41, 0.1); } }
+.mystery.typable:not(.found, .pr-merged, .as-overlay) { cursor: pointer; }
 .mystery-head { display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
 .tag { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bg); background: var(--gold); padding: 0.1em 0.5em; border-radius: 4px; }
 .slots { display: flex; gap: 0.3rem; flex-wrap: wrap; margin: 0.7rem 0; }
