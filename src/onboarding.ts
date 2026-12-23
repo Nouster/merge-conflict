@@ -132,7 +132,7 @@ export const HELP: HelpGroup[] = [
   },
   {
     name: "Hotfix",
-    items: [{ id: "hotfix", k: "hotfix", short: "Incidents de prod (Alternant·e)", text: "Dès le grade Alternant·e : deux incidents par jour, 6 mots contre la montre. Mot juste +10 s, erreur −5 s." }],
+    items: [{ id: "hotfix", k: "hotfix", short: "Incidents de prod (Alternant·e)", text: "Dès le grade Alternant·e : deux incidents par jour, 6 mots contre la montre. Mot juste +10 s, erreur −5 s. Le linter s'y paie seulement en jetons ◆." }],
   },
 ];
 

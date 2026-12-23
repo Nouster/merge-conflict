@@ -7,7 +7,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Next release
 
 - feat: A single « Debug ◆ » button next to the clue now opens your helpers: a letter, the linter or the whole word. It stays within reach on phones too
-- feat: The linter now scans your word letter by letter and stamps « lint clean ✓ » when everything is right. Out of tokens? It costs 100 points instead
+- feat: The linter now scans your word letter by letter and stamps « lint clean ✓ » when everything is right. Out of tokens? It costs 100 points instead (in a Hotfix, tokens only)
 - feat: Level 2 now shows wrong letters in red when you commit, and a wrong word costs 50 points
 - feat: Level 3 now checks each word as you commit it, instead of the whole grid at once: right or wrong, no details, and a wrong word costs 50 points
 - feat: `git help` has a new « Points » section: what a word is worth, and what mistakes and help cost

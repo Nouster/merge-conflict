@@ -619,6 +619,7 @@ export class Game {
     // #443 Les jokers, dans la barre de définition : toujours à l'écran, même au-dessus du clavier du téléphone
     this.debug = new DebugMenu({
       linter: this.rules.linter,
+      tokensOnly: Boolean(this.hotfix),
       onLetter: () => this.revealLetter(),
       onLint: () => this.lintCurrent(),
       onWord: () => this.revealWord(),
@@ -1272,7 +1273,8 @@ export class Game {
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
     const typed = w.cells.map((c) => this.cells.get(c)!).filter((c) => c.value && !this.isLocked(c.key));
     if (!typed.length) return this.showToast("Remplis au moins une lettre avant de linter.");
-    const price = lintPrice(this.tokens);
+    const price = lintPrice(this.tokens, Boolean(this.hotfix));
+    if (price.tokens > this.tokens) return this.showToast(`<span class="danger">Plus assez de jetons de debug.</span>`);
     this.tokens -= price.tokens;
     this.score -= price.points;
     w.tokenUsed = true;

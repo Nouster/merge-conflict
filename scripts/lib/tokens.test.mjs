@@ -39,4 +39,5 @@ test("#443 linter : un jeton, ou 100 points quand il n'en reste plus", () => {
   assert.deepEqual(lintPrice(3), { tokens: 1, points: 0 });
   assert.deepEqual(lintPrice(1), { tokens: 1, points: 0 });
   assert.deepEqual(lintPrice(0), { tokens: 0, points: 100 });
+  assert.deepEqual(lintPrice(0, true), { tokens: 1, points: 0 }); // Hotfix : jetons seulement
 });

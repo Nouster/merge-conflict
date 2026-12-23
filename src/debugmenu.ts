@@ -5,6 +5,8 @@ import { lintPrice } from "./tokencore";
 
 export interface DebugMenuOptions {
   linter: boolean;
+  /** Hotfix : le linter ne se paie jamais en points. */
+  tokensOnly: boolean;
   onLetter: () => void;
   onLint: () => void;
   onWord: () => void;
@@ -64,13 +66,14 @@ export class DebugMenu {
     this.o.onOpen();
   }
 
-  /** Sans jeton : lettre et mot grisés, le linter se paie en points. */
+  /** Sans jeton : lettre et mot grisés, le linter se paie en points (grisé aussi en Hotfix). */
   refresh(tokens: number, finished: boolean) {
     this.button.disabled = finished;
     if (finished) this.close();
     this.letter.disabled = tokens < TOKEN_COST.letter;
     this.word.disabled = tokens < TOKEN_COST.word;
-    const p = lintPrice(tokens);
+    const p = lintPrice(tokens, this.o.tokensOnly);
+    if (this.lint) this.lint.disabled = p.tokens > tokens;
     this.lintCost.textContent = p.points ? `−${p.points}` : `◆${p.tokens}`;
   }
 
