@@ -65,3 +65,17 @@ test("au plafond, le jeton de combo devient 100 points : « ◆ plein · +100 »
   await page.waitForTimeout(1500);
   expect(await count(page)).toBe(5);
 });
+
+test("un jeton bonus dépensé laisse son losange vide : 3 sur 4, même après reprise", async ({ page }) => {
+  await bank(page, 1);
+  await open(page, loadGrid("poo", 1));
+  await expect(tokens(page)).toHaveText("◆◆◆◆");
+  await page.getByRole("button", { name: /Révéler la lettre/ }).click();
+  await expect(tokens(page)).toHaveText("◆◆◆◇");
+  // aller-retour par l'accueil, sans rechargement (bank() redonnerait un jeton)
+  await page.goto("./#/");
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  await page.goto("./#/poo/1");
+  await expect(page.locator(".grid")).toBeVisible();
+  await expect(tokens(page)).toHaveText("◆◆◆◇");
+});
