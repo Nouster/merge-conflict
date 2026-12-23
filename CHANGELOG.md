@@ -11,6 +11,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: Level 2 now shows wrong letters in red when you commit, and a wrong word costs 50 points
 - feat: Level 3 now checks each word as you commit it, instead of the whole grid at once: right or wrong, no details, and a wrong word costs 50 points
 - feat: `git help` has a new « Points » section: what a word is worth, and what mistakes and help cost
+- fix: On the git graph, an open level no longer repeats its « ✓ merged » badge: the merge commit at the bottom already shows it
 - fix: During a grid, a spent bonus token now stays on the counter as an empty diamond (2 of 4, not 2 of 3)
 - fix: On your profile, past grades and grades still to unlock now open from clearly visible buttons
 - fix: The Notions button now wears a deck of cards instead of a book, and newly unlocked notions fly into it while a ring fills every ten
