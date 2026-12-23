@@ -1975,6 +1975,7 @@ export class Game {
   private celebrateMerge(golds: Cell[], bonus: number): number {
     const pill = this.stats.score.parentElement!;
     this.celebrating = true;
+    this.root.classList.add("pfx-clip"); // lettres qui tombent et secousse ne dépassent pas de l'écran
     (document.activeElement as HTMLElement | null)?.blur?.(); // le clavier du téléphone laisse voir la grille
     window.scrollTo({ top: 0, behavior: "instant" });
     this.finaleLayer = mergeFinale(golds.map((c) => c.el), pill, bonus, {
@@ -1993,6 +1994,7 @@ export class Game {
         this.fx.later(1750, () => pill.classList.remove("pfx-hot"));
         this.fx.later(900, () => {
           this.celebrating = false;
+          this.root.classList.remove("pfx-clip");
           if (this.pendingReveal?.isConnected) this.revealAboveKeyboard(this.pendingReveal);
           this.pendingReveal = undefined;
         });
