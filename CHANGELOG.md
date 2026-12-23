@@ -4,7 +4,7 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
-## Upcoming · Next release
+## v2.2.0 · Debug & Final Merge
 
 - feat: Each branch now tints the background of its grids, with brighter branch colors and a discreet circuit around the grid that lights up as you find words
 - feat: git help is now four short themes to open (Jouer, Compter, Progresser, Revoir), with an animated combo demo and every hint you missed ready to read again
