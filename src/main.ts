@@ -24,7 +24,7 @@ import { ensureReadState, isNotionUnlocked } from "./notions";
 import { notionsPage, saveBranch } from "./notionspage";
 import { notionsButton } from "./notionsbutton";
 import { ensureStickersSeen, nextBadgeLine } from "./badges";
-import { ensureGradeSeen, gradeState, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
+import { GRADES, ensureGradeSeen, gradeState, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
 import { clearGridSave, discoverTrack, getHead, loadDuelNews, loadFolds, loadProgress, saveFolds, saveResult, setHead, takeHeadShown, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage, settingsPage, statsPage, stickersPage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
@@ -173,7 +173,7 @@ function home() {
   }, 15_000);
 
   const { unlocked, total } = notionCount();
-  const notionsLink = notionsButton(unlocked, total);
+  const notionsLink = notionsButton(unlocked, total, nextGoal());
 
   const hero = h(
     "header",
@@ -453,6 +453,15 @@ function home() {
     const row = graph.querySelector<HTMLElement>(".gg-init");
     showHomeTip(row, () => (location.hash = `#/${start.theme}/${start.level}${start.grid > 1 ? `/${start.grid}` : ""}`));
   }
+}
+
+/** #450 Le prochain grade, que l'anneau du bouton Notions mesure. */
+function nextGoal() {
+  const s = gradeState();
+  const next = GRADES[s.index + 1];
+  if (!next) return null;
+  const p = s.progress[s.index + 1];
+  return { index: s.index + 1, name: next.name, color: next.color, done: p.done, total: p.total };
 }
 
 /** Notions débloquées sur l'ensemble des thèmes disponibles. */

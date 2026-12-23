@@ -1,8 +1,8 @@
-// #435 Bouton Notions de l'accueil : paquet de cartes, anneau, et carte « +N » au retour avec de nouvelles notions.
+// #435 #450 Bouton Notions de l'accueil : paquet de cartes, anneau, et carte « +N » au retour avec de nouvelles notions.
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
 import { HOME_KEY } from "./notions";
-import { gained, ringFill, ringSteps } from "./notionsbuttoncore";
+import { gained, parseSeen, ringFill, ringSteps, type Goal, type Seen } from "./notionsbuttoncore";
 
 const DECK =
   '<rect x="4.5" y="1" width="9" height="11" rx="1.5" fill="none" stroke="#8b949e" stroke-width="1.3" transform="rotate(9 9 6.5)"/>' +
@@ -11,40 +11,44 @@ const DECK =
 
 const offset = (fill: number) => String(100 - fill * 100);
 
-function seen(): number | null {
+function seen(): Seen | null {
   try {
-    const v = localStorage.getItem(HOME_KEY);
-    return v === null || !Number.isFinite(Number(v)) ? null : Number(v);
+    return parseSeen(localStorage.getItem(HOME_KEY));
   } catch {
     return null;
   }
 }
 
-function remember(count: number) {
+function remember(count: number, goal: Goal | null) {
   try {
-    localStorage.setItem(HOME_KEY, String(count));
+    localStorage.setItem(HOME_KEY, JSON.stringify({ n: count, g: goal?.index, d: goal?.done }));
   } catch {
     /* navigation privée */
   }
 }
 
+/** « 29/60 → Junior » ; au dernier grade, le total des notions. */
+const text = (goal: Goal | null, count: number, total: number) => (goal ? `${goal.done}/${goal.total} → ${goal.name}` : `${count} / ${total}`);
+
 /** Le lien « Notions » de l'accueil. */
-export function notionsButton(count: number, total: number): HTMLElement {
+export function notionsButton(count: number, total: number, goal: Goal | null): HTMLElement {
   const before = seen();
-  const won = gained(before, count);
+  const won = gained(before?.n ?? null, count);
   const animate = won > 0 && !reducedMotion();
-  const shown = animate ? before! : count;
-  const label = h("small", { class: "muted nbtn-count" }, `${shown} / ${total}`);
+  // Avant l'arrivée de la carte : l'état de la dernière visite (anneau vide après une promotion).
+  const fill = animate ? ringSteps(before!, goal)[0] : ringFill(goal);
+  const old = animate && goal && before!.g === goal.index ? { ...goal, done: before!.d ?? 0 } : goal;
+  const label = h("small", { class: "muted nbtn-count" }, text(old, animate ? before!.n : count, total));
   const icon = h("span", {
     class: "nbtn-icon",
     "aria-hidden": "true",
     html:
-      `<svg class="nbtn-ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><circle class="nbtn-arc" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${offset(ringFill(shown))}" transform="rotate(-90 18 18)"/></svg>` +
+      `<svg class="nbtn-ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><circle class="nbtn-arc" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${offset(fill)}" transform="rotate(-90 18 18)"${goal ? ` style="stroke:${goal.color}"` : ""}/></svg>` +
       `<svg class="nbtn-deck" viewBox="0 0 16 16">${DECK}</svg>`,
   });
   const link = h("a", { class: "btn nbtn", href: "#/notions" }, icon, "Notions ", label);
   if (!animate) {
-    remember(count);
+    remember(count, goal);
     return link;
   }
   // La carte part quand le bouton est à l'écran : l'accueil peut avoir défilé jusqu'à la grille gagnée.
@@ -54,9 +58,9 @@ export function notionsButton(count: number, total: number): HTMLElement {
       ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
-        remember(count);
+        remember(count, goal);
         // Le temps que l'accueil se pose.
-        window.setTimeout(() => link.isConnected && void fly(link, won).then(() => land(link, before!, count, total, won)), 400);
+        window.setTimeout(() => link.isConnected && void fly(link, won).then(() => land(link, before!, goal, count, total, won)), 400);
       },
       { threshold: 1 },
     );
@@ -121,15 +125,15 @@ function fly(link: HTMLElement, won: number): Promise<unknown> {
 }
 
 /** À l'arrivée : le compteur monte, le paquet rebondit, l'anneau avance et « +N » s'envole. */
-function land(link: HTMLElement, before: number, count: number, total: number, won: number) {
+function land(link: HTMLElement, before: Seen, goal: Goal | null, count: number, total: number, won: number) {
   if (!link.isConnected) return;
-  link.querySelector(".nbtn-count")!.textContent = `${count} / ${total}`;
+  link.querySelector(".nbtn-count")!.textContent = text(goal, count, total);
   link.querySelector(".nbtn-deck")!.animate([{ transform: "scale(1)" }, { transform: "scale(1.5)" }, { transform: "scale(1)" }], 500);
   const arc = link.querySelector<SVGCircleElement>(".nbtn-arc")!;
-  const steps = ringSteps(before, count);
+  const steps = ringSteps(before, goal);
   arc.setAttribute("stroke-dashoffset", offset(steps[steps.length - 1]));
   arc.animate(
-    steps.map((f, i) => ({ strokeDashoffset: offset(f), strokeWidth: i === 1 ? 5 : 2.5 })),
+    steps.map((f) => ({ strokeDashoffset: offset(f), strokeWidth: f === 1 ? 5 : 2.5 })),
     { duration: 350 * (steps.length - 1), easing: "ease-out" },
   );
   const plus = h("span", { class: "nbtn-plus", "aria-hidden": "true" }, `+${won}`);
