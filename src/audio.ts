@@ -14,7 +14,7 @@ export type { SoundSettings } from "./soundcore";
 const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
 const MASTER = 0.5;
 
-export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "merge" | "end" | "checks" | "promo" | "lvmerge" | "tagline"
+export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "lint" | "merge" | "end" | "checks" | "promo" | "lvmerge" | "tagline"
   // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis
@@ -342,6 +342,9 @@ class Sound {
         this.hit(b, t, 0.015, 0.2, "highpass", 4000);
         this.note(b, 660, t + 0.02, 0.5, "triangle", 0.1, 3000, 0.005, 140);
         this.note(b, 990, t + 0.02, 0.45, "sine", 0.04, 3000, 0.005, 210);
+        break;
+      case "lint": // scanner du linter : un tic par lettre, de plus en plus aigu si elle est juste, sourd si elle est fausse
+        this.note(b, arg < 0 ? 160 : 660 + arg * 60, t, 0.09, "square", 0.05, 4000);
         break;
       case "merge": {
         // modem 56k (≈ 1 s) puis jingle

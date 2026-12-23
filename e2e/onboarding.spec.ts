@@ -78,7 +78,7 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   await expect(bubble(page)).toContainText("4/8");
   await ok(page);
   await commit(page, "BRANCH");
-  await expect(bubble(page)).toContainText("Touche lettre : 1 jeton ◆ par lettre. ×3 sur 2 mots : +1 jeton (une fois par grille, 5 au plus).");
+  await expect(bubble(page)).toContainText("Touche Debug ◆ puis Lettre : 1 jeton ◆ par lettre. ×3 sur 2 mots : +1 jeton (une fois par grille, 5 au plus).");
   await expect(bubble(page)).toContainText("5/8");
   await bubble(page).getByRole("button", { name: "Révéler une lettre" }).click();
   await expect(page.locator(".cell.revealed")).toHaveCount(1);
@@ -171,7 +171,7 @@ test("git help : règles groupées, formule du merge final, hotfix verrouillé, 
   await help();
   const term = page.getByRole("dialog", { name: "git help" });
   await expect(term).toContainText("$ git help -a");
-  for (const g of ["# Grille", "# Niveaux", "# Combo", "# Jetons ◆", "# Merge final", "# Checks", "# Hotfix", "# Tutoriel"]) await expect(term).toContainText(g);
+  for (const g of ["# Grille", "# Niveaux", "# Points", "# Combo", "# Jetons ◆", "# Merge final", "# Checks", "# Hotfix", "# Tutoriel"]) await expect(term).toContainText(g);
   await expect(term.locator("#gh-merge")).toBeHidden();
   await term.locator('.gh-cmd[data-help="merge"]').click();
   await expect(term.locator("#gh-merge")).toContainText("300 + 700 × la part des cases encore vides : grille vide +1000, moitié vide +650, grille finie +300");

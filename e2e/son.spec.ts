@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { guessMystery, loadGrid, open, ordered, selectWord, solveWord, typeWord } from "./helpers";
+import { guessMystery, joker, loadGrid, open, ordered, selectWord, solveWord, typeWord } from "./helpers";
 
 // #16 Ambiance lo-fi qui suit le combo · #17 Effets sonores « dev »
 // Le jeu tient un journal des sons demandés (window.__mcSound) : on vérifie ce qui est joué, et quand.
@@ -9,6 +9,7 @@ const log = (page: Page) => page.evaluate(() => (window as unknown as { __mcSoun
 const events = async (page: Page) => (await log(page)).events;
 const g1 = loadGrid("poo", 1);
 const g2 = loadGrid("poo", 2);
+const g3 = loadGrid("poo", 3);
 
 const KEY = "merge-conflict:sound:v1";
 const stored = (page: Page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "null"), KEY);
@@ -125,15 +126,15 @@ test.describe("Effets sonores", () => {
     let ev = await events(page);
     expect(ev.filter((e) => e === "pipe")).toHaveLength(3); // s'arrête sur la 3e lettre
     expect(ev.at(-1)).toBe("fail");
-    await page.getByRole("button", { name: /Révéler la lettre/ }).click();
+    await joker(page, "Lettre");
     ev = await events(page);
     expect(ev).toContain("dbg");
   });
 
-  test("niveau 2 : cloche du terminal sur un mot faux", async ({ page }) => {
-    const w = ordered(g2)[0];
-    await open(page, g2);
-    await typeWord(page, g2, w, "X".repeat(w.answer.length));
+  test("niveau 3 : cloche du terminal sur un mot faux", async ({ page }) => {
+    const w = ordered(g3)[0];
+    await open(page, g3);
+    await typeWord(page, g3, w, "X".repeat(w.answer.length));
     await page.keyboard.press("Enter");
     expect((await events(page)).at(-1)).toBe("err");
   });

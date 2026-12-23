@@ -3,6 +3,7 @@ import { cell, guessMystery, loadGrid, open, ordered, score, selectWord, solveWo
 
 const g1 = loadGrid("poo", 1);
 const g2 = loadGrid("poo", 2);
+const g3 = loadGrid("poo", 3);
 
 test.describe("#9 Animations", () => {
   test("mot validé : la pipeline de CI passe au vert, badge build passing, puis tout se nettoie", async ({ page }) => {
@@ -34,10 +35,10 @@ test.describe("#9 Animations", () => {
     await expect(third).toHaveClass(/wrong/);
   });
 
-  test("niveau 2, mot faux : marqueurs de conflit git autour du mot", async ({ page }) => {
-    const w = ordered(g2)[0];
-    await open(page, g2);
-    await typeWord(page, g2, w, "X".repeat(w.answer.length));
+  test("niveau 3, mot faux : marqueurs de conflit git autour du mot", async ({ page }) => {
+    const w = ordered(g3)[0];
+    await open(page, g3);
+    await typeWord(page, g3, w, "X".repeat(w.answer.length));
     await page.keyboard.press("Enter");
     await expect(page.locator(".fx-marker.ours")).toHaveText(/^<<<<<<< HEAD/);
     await expect(page.locator(".fx-marker.theirs")).toHaveText(/^>>>>>>> main/);

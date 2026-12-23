@@ -66,10 +66,16 @@ export async function typeWord(page: Page, g: Grid, w: Word, text = w.answer) {
   await page.keyboard.type(text);
 }
 
-/** Tape le mot et le valide avec Entrée (niveaux 1 et 2 : valide le mot, niveau 3 : git merge). */
+/** Tape le mot et le valide avec Entrée (commit du mot, à tous les niveaux). */
 export async function solveWord(page: Page, g: Grid, w: Word) {
   await typeWord(page, g, w);
   await page.keyboard.press("Enter");
+}
+
+/** #443 Un joker du panneau « Debug ◆ ». */
+export async function joker(page: Page, name: "Lettre" | "Linter" | "Mot") {
+  await page.locator(".dbg-btn").click();
+  await page.locator(".dbg-item", { hasText: name }).click();
 }
 
 export async function guessMystery(page: Page, answer: string) {

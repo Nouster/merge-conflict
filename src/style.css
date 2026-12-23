@@ -147,7 +147,7 @@ h2.forkTitle::before { content: none; }
 .layout { display: grid; gap: 1.5rem; max-width: 1200px; margin: 0 auto; padding: 1rem; grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
 .board { display: flex; flex-direction: column; gap: 0.9rem; position: relative; }
 .cluebar {
-  display: flex; align-items: center; gap: 0.3rem; background: var(--bg2); border: 1px solid var(--line);
+  position: relative; display: flex; align-items: center; gap: 0.3rem; background: var(--bg2); border: 1px solid var(--line);
   border-radius: var(--radius); padding: 0.5rem 0.3rem; min-height: 3.6rem;
 }
 .clue-text { flex: 1; margin: 0; font-size: 1rem; }
@@ -170,10 +170,11 @@ h2.forkTitle::before { content: none; }
 .cell.is-mystery { background: #fff3c4; box-shadow: inset 0 0 0 2px var(--gold); }
 .cell.in-word { background: #cfe3ff; }
 .cell.is-mystery.in-word { background: #e3e8b8; }
-.cell.selected { background: var(--info) !important; color: #fff; }
+.cell.selected:not(.fx-lint) { background: var(--info) !important; color: #fff; }
 .cell.selected .num, .cell.selected .mnum { color: #e6edf3; }
 .cell.correct { color: #1a7f37; }
 .cell.wrong { color: #cf222e; background: #ffebe9; }
+.cell.selected.wrong:not(.fx-lint) { background: #cf222e !important; box-shadow: inset 0 0 0 3px var(--info); } /* #443 la lettre fausse se voit aussi sous le curseur */
 .cell.revealed { color: #8250df; }
 .cell.locked:not(.selected) { background: #dafbe1; }
 .cell.locked.is-mystery:not(.selected) { background: #f3f0c0; }
@@ -182,8 +183,50 @@ h2.forkTitle::before { content: none; }
 @keyframes shake { 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } }
 
 .tools { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
-.tool .cost { font-family: var(--mono); color: var(--gold); font-size: 0.8rem; }
-.merge { font-family: var(--mono); }
+
+/* ───────── #443 « Debug ◆ » : les jokers dans la barre de définition */
+.clue-foot { display: flex; align-items: center; gap: .5rem; }
+.clue-foot .combo-gauge { flex: 1; min-width: 0; }
+.dbg-btn { position: relative; flex: none; min-height: 28px; padding: 0 .7rem; border: 1px solid #58a6ff; border-radius: 8px; background: #21262d; color: #a5d0ff; font: 600 .82rem var(--sans); white-space: nowrap; cursor: pointer; }
+.dbg-btn::after { content: ""; position: absolute; inset: -4px -6px -14px; } /* zone tactile, sans mordre sur la flèche au-dessus */
+.dbg-btn:hover:not(:disabled), .dbg-btn[aria-expanded="true"] { background: #1f3a5f; }
+.dbg-btn:disabled { opacity: .4; cursor: not-allowed; }
+.dbg-dia, .dbg-cost { color: var(--gold); }
+.dbg-menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; box-sizing: border-box; width: 260px; display: flex; flex-direction: column; gap: 4px; padding: 6px; background: #161b22; border: 1px solid #58a6ff; border-radius: 10px; box-shadow: 0 10px 30px #000c; animation: dbg-pop .16s ease-out both; }
+.dbg-menu[hidden] { display: none; }
+.cluebar:has(.dbg-menu:not([hidden])) { z-index: 12; } /* au-dessus de la grille et de ses effets */
+@keyframes dbg-pop { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+.dbg-item { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 48px; padding: .3rem .7rem; text-align: left; background: #21262d; border: 1px solid #30363d; border-radius: 8px; color: var(--text); cursor: pointer; }
+.dbg-item:hover:not(:disabled) { border-color: #58a6ff; }
+.dbg-item:disabled { opacity: .4; cursor: not-allowed; }
+.dbg-txt { display: flex; flex-direction: column; font-size: .85rem; }
+.dbg-hint { color: var(--muted); font-size: .72rem; }
+.dbg-cost { font: 700 .9rem var(--mono); }
+/* Écran large : le panneau s'ouvre vers la colonne des définitions et laisse le mot visible */
+@media (min-width: 901px) and (pointer: fine) { .dbg-menu { right: -172px; } }
+
+/* Scanner du linter */
+.lint-beam { position: absolute; z-index: 6; border-radius: 6px; background: #58a6ff; box-shadow: 0 0 18px 7px #58a6ffaa; animation: lint-x linear both; }
+.lint-beam.across { width: 6px; }
+.lint-beam.down { height: 6px; animation-name: lint-y; }
+@keyframes lint-x { 92% { opacity: 1; } to { transform: translateX(var(--run)); opacity: 0; } }
+@keyframes lint-y { 92% { opacity: 1; } to { transform: translateY(var(--run)); opacity: 0; } }
+.cell.fx-lint { z-index: 1; }
+.cell.lint-ok { animation: lint-ok 2.5s both; }
+.cell.lint-ko { animation: lint-ko 2.5s both; }
+@keyframes lint-ok {
+  0% { background: #cfe2ff; color: #0d1117; transform: none; }
+  8% { transform: translateY(-7px) scale(1.08); }
+  16%, 85% { background: #2ea043; color: #fff; transform: none; }
+}
+@keyframes lint-ko {
+  0% { background: #cfe2ff; color: #0d1117; transform: none; }
+  7% { transform: scale(1.25) rotate(-6deg); }
+  11% { transform: scale(1) rotate(4deg); }
+  16%, 85% { background: #f85149; color: #fff; transform: none; }
+}
+.lint-stamp { position: absolute; z-index: 7; padding: 3px 10px; border: 3px solid #3fb950; border-radius: 8px; background: #0d1117f2; color: #3fb950; font: 800 clamp(1.05rem, 2vw, 1.5rem) var(--mono); white-space: nowrap; transform: rotate(-8deg); animation: lint-stamp .4s cubic-bezier(.3, 1.4, .5, 1) backwards, fxout .35s forwards; }
+@keyframes lint-stamp { from { opacity: 0; transform: rotate(-8deg) scale(var(--from, 2.6)); } }
 
 .dock { position: relative; }
 .factcard {
@@ -247,14 +290,13 @@ h2.forkTitle::before { content: none; }
 .key.erase { max-width: 4.6rem; flex: 1.9; background: #bd561d; color: #fff; font-size: 1.35rem; margin-right: 0.35rem; }
 .key.erase:active { background: #9b4215; }
 .key.enter { max-width: 5.5rem; flex: 2.2; margin-left: 0.35rem; background: #238636; font-family: var(--sans); font-size: 0.85rem; }
-.btn.merge.waiting, .key.enter.waiting { opacity: 0.45; box-shadow: none; }
 .key.enter.ready, .btn.ready { box-shadow: 0 0 0 3px rgba(46, 160, 67, 0.45); }
 .btn.validate.ready { animation: ready 1s ease-in-out infinite alternate; }
 @keyframes ready { to { box-shadow: 0 0 0 6px rgba(46, 160, 67, 0.15); } }
 @media (pointer: coarse) {
   .keyboard { display: flex; }
   /* sur écran tactile, la touche du clavier suffit : pas de doublon */
-  .dock .btn.validate, .dock .btn.merge { display: none; }
+  .dock .btn.validate { display: none; }
 }
 
 .side { display: flex; flex-direction: column; gap: 1rem; position: sticky; top: 4rem; max-height: calc(100vh - 5rem); overflow: auto; padding-right: 0.3rem; }
@@ -709,7 +751,11 @@ button.notion:hover, button.notion:focus-visible { border-color: var(--c, var(--
     padding: 0.5rem 0.4rem calc(0.5rem + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line);
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
   }
-  .typing .cluebar { position: static; min-height: 0; padding: 0.3rem 0.2rem; }
+  .typing .cluebar { position: relative; top: auto; min-height: 0; padding: 0.3rem 0.2rem; }
+  /* #443 Le bouton « Debug ◆ » passe sous la flèche : la jauge garde sa place */
+  .clue-next { align-self: flex-start; }
+  .dbg-btn { min-height: 32px; margin-right: -1.6rem; }
+  .dbg-menu { top: auto; bottom: calc(100% + 8px); width: 248px; }
   .typing .clue-text { font-size: 0.95rem; max-height: 3.4em; overflow-y: auto; }
   .layout { padding-bottom: calc(var(--typing-h, 15rem) + 1rem); }
   .guessing .typing, .typing-off .typing { display: none; }
@@ -1062,6 +1108,13 @@ body:has(#app .game) .update-bar { display: none; }
 .cg-tier.pop { animation: cpop .5s cubic-bezier(.3, 1.8, .5, 1); }
 .combo-gauge.max .cg-tier { background: #4a1d0c; color: #ffd27a; }
 .cg-msg { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .3s; }
+.cg-tier { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) {
+  .combo-gauge { gap: .4rem; }
+  .cg-lbl, .combo-gauge:has(.cg-msg.show) .cg-tier { display: none; } /* un message prend la place du palier, le temps de le lire */
+  .cg-chain { flex: none; }
+  .cg-msg:not(.show) { width: 0; }
+}
 .cg-msg.show { opacity: 1; animation: cg-in .3s ease-out; }
 .cg-msg.up { color: #ffcf5c; }
 .cg-msg.ko { color: #ff7b72; }

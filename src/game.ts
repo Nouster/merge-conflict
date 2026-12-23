@@ -15,7 +15,8 @@ import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
-import { TOKEN_POINTS, comboReward, openingTokens } from "./tokencore";
+import { TOKEN_POINTS, comboReward, lintPrice, openingTokens } from "./tokencore";
+import { DebugMenu } from "./debugmenu";
 import { comboTip, errorsTip, scoreTip, tokensTip, type HudTip } from "./hudtipcore";
 import { SAVE_VERSION, parseSave, worthSaving, type GameSave } from "./savecore";
 import { clearGridSave, loadGridSave, saveGridState } from "./storage";
@@ -91,6 +92,7 @@ export type GameEvent =
   | { type: "tier"; mult: number }
   | { type: "token" }
   | { type: "reveal" }
+  | { type: "debug" }
   | { type: "allSolved" }
   | { type: "mystery" };
 
@@ -128,6 +130,10 @@ export interface HotfixHooks {
   /** Retour à l'accueil demandé (flèche) : hotfix.ts demande confirmation. */
   onBack: () => void;
 }
+/** #443 Scanner du linter : écart entre deux lettres, et durée des couleurs vives (ms, comme lint-ok et lint-ko dans style.css). */
+const LINT_STEP = 130;
+const LINT_HOLD = 2600;
+const LINT_CLASSES = ["fx-lint", "lint-ok", "lint-ko"];
 const KEYBOARD = ["AZERTYUIOP", "QSDFGHJKLM", "⌫WXCVBN⏎"]; // effacer à gauche, valider à droite : impossible de les confondre
 
 export class Game {
@@ -176,7 +182,8 @@ export class Game {
   private topObserver?: ResizeObserver;
   private hudPrev = { score: 0, tokens: -1, errors: 0 };
   private live!: HTMLElement;
-  private tokenButtons: HTMLButtonElement[] = [];
+  /** #443 Bouton « Debug ◆ » et son panneau de jokers (lettre, linter, mot). */
+  private debug!: DebugMenu;
   private typing!: HTMLElement;
   private typingObserver?: ResizeObserver;
   private conflictObserver?: ResizeObserver;
@@ -197,8 +204,8 @@ export class Game {
     private opts: GameOptions = {},
   ) {
     const rules = rulesFor(grid.level);
-    // Hotfix : chaque mot est vérifié à son commit (le niveau 3 n'attend pas un merge), jetons selon le grade
-    this.rules = hotfix ? { ...rules, check: rules.check === "merge" ? "word" : rules.check, tokens: hotfix.tokens } : opts.tokens !== undefined ? { ...rules, tokens: opts.tokens } : rules;
+    // Hotfix : mêmes règles que le niveau, jetons selon le grade
+    this.rules = hotfix ? { ...rules, tokens: hotfix.tokens } : opts.tokens !== undefined ? { ...rules, tokens: opts.tokens } : rules;
     this.tokens = this.rules.tokens;
     // #214 Les ◆ gagnées avec les fiches testées s'ajoutent aux jetons de la grille suivante (ni Hotfix, ni git init)
     if (!hotfix && opts.tokens === undefined) {
@@ -372,7 +379,7 @@ export class Game {
       }
       case "gauge": return this.gauge.root;
       case "tokens": return this.stats.tokens.parentElement;
-      case "tool": return this.tokenButtons[0] ?? null;
+      case "tool": return this.debug.button;
       case "mystery": return this.mysteryBox;
       case "board": return this.fx.el.parentElement;
       case "cluebar": return this.root.querySelector<HTMLElement>(".cluebar");
@@ -395,6 +402,7 @@ export class Game {
     window.removeEventListener("pagehide", this.persist);
     document.removeEventListener("keydown", this.onKey);
     this.hudTipCleanup?.();
+    this.debug.destroy();
     this.opts.duel?.stop();
     closeFiche();
     this.typingObserver?.disconnect();
@@ -608,6 +616,19 @@ export class Game {
     this.topObserver = new ResizeObserver(() => this.root?.style.setProperty("--top-h", `${top.offsetHeight}px`));
     this.topObserver.observe(top);
 
+    // #443 Les jokers, dans la barre de définition : toujours à l'écran, même au-dessus du clavier du téléphone
+    this.debug = new DebugMenu({
+      linter: this.rules.linter,
+      tokensOnly: Boolean(this.hotfix),
+      onLetter: () => this.revealLetter(),
+      onLint: () => this.lintCurrent(),
+      onWord: () => this.revealWord(),
+      onOpen: () => {
+        this.toast.hidden = true;
+        this.emit({ type: "debug" });
+      },
+    });
+
     // Définition courante
     this.clueBar = h("p", { class: "clue-text" });
     const clueNav = h(
@@ -615,8 +636,9 @@ export class Game {
       { class: "cluebar" },
       h("button", { class: "icon", "aria-label": "Définition précédente", onclick: () => this.nextWord(-1) }, "‹"),
       this.hotfix?.ring ?? null,
-      h("div", { class: "clue-main" }, this.clueBar, this.buildGauge()),
-      h("button", { class: "icon", "aria-label": "Définition suivante", onclick: () => this.nextWord(1) }, "›"),
+      h("div", { class: "clue-main" }, this.clueBar, h("div", { class: "clue-foot" }, this.buildGauge(), this.debug.button)),
+      h("button", { class: "icon clue-next", "aria-label": "Définition suivante", onclick: () => this.nextWord(1) }, "›"),
+      this.debug.panel,
     );
 
     // Mot mystère
@@ -642,27 +664,7 @@ export class Game {
       h("p", { class: "hint muted" }, "Les cases dorées forment le mot, dans l'ordre de leurs petits numéros. Personne ne te le donnera : propose-le toi-même. Plus la grille est vide quand tu le trouves, plus le bonus est gros, et la grille n'est terminée qu'une fois le merge final trouvé."),
     );
 
-    // Outils
-    const tool = (label: string, cost: number, fn: () => void, hint: string) => {
-      const b = h("button", { class: "btn tool", title: hint, onclick: fn }, label, h("span", { class: "cost" }, `◆${cost}`));
-      this.tokenButtons.push(b);
-      b.dataset.cost = String(cost);
-      return b;
-    };
-    const tools = h(
-      "div",
-      { class: "tools" },
-      tool("Révéler la lettre", TOKEN_COST.letter, () => this.revealLetter(), "Affiche la bonne lettre dans la case sélectionnée"),
-      // Niveau 1 : un commit raté montre déjà les lettres fausses, le linter n'apporterait rien
-      this.rules.check === "letter"
-        ? null
-        : tool("Linter le mot", TOKEN_COST.check, () => this.checkCurrent(), "Montre les lettres justes et fausses du mot sélectionné, même incomplet, sans compter d'erreur"),
-      tool("Révéler le mot", TOKEN_COST.word, () => this.revealWord(), "Remplit le mot sélectionné (il ne rapporte aucun point)"),
-      (this.validateBtn =
-        this.rules.check === "merge"
-          ? h("button", { class: "btn primary merge", onclick: () => this.validate(), title: "Vérifie toute la grille d'un coup, une fois entièrement remplie (Entrée)" }, "git merge")
-          : h("button", { class: "btn primary validate", onclick: () => this.validate(), title: "Commit le mot sélectionné : il est vérifié (Entrée)" }, "commit ⏎")),
-    );
+    this.validateBtn = h("button", { class: "btn primary validate", onclick: () => this.validate(), title: "Commit le mot sélectionné : il est vérifié (Entrée)" }, "commit ⏎");
 
     // Clavier à l'écran (écrans tactiles)
     const keyboard = h(
@@ -674,7 +676,7 @@ export class Game {
           { class: "krow" },
           ...[...row].map((ch) =>
             ch === "⏎"
-              ? h("button", { class: "key enter", tabindex: "-1", onclick: () => this.validate() }, this.rules.check === "merge" ? "merge" : "commit")
+              ? h("button", { class: "key enter", tabindex: "-1", onclick: () => this.validate() }, "commit")
               : ch === "⌫"
                 ? h("button", { class: "key erase", tabindex: "-1", title: "Effacer la case précédente", onclick: () => this.backspace() }, "⌫")
                 : h("button", { class: "key", tabindex: "-1", onclick: () => this.type(ch) }, ch),
@@ -744,7 +746,7 @@ export class Game {
       h(
         "div",
         { class: "layout" },
-        h("section", { class: "board" }, this.typing, h("div", { class: "grid-wrap" }, boardWrap), factBox, h("div", { class: "dock" }, this.toast, tools), this.hotfix ? null : this.mysteryBox),
+        h("section", { class: "board" }, this.typing, h("div", { class: "grid-wrap" }, boardWrap), factBox, h("div", { class: "dock" }, this.toast, h("div", { class: "tools" }, this.validateBtn)), this.hotfix ? null : this.mysteryBox),
         h(
           "aside",
           { class: "side" },
@@ -847,6 +849,12 @@ export class Game {
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const key = e.key;
+    if (this.debug.isOpen) {
+      // Panneau ouvert : Entrée, Espace et Tab servent à y choisir ; toute autre touche le ferme et reprend la saisie
+      if ((key === "Enter" || key === " " || key === "Tab") && this.debug.panel.contains(t)) return;
+      this.debug.close();
+      if (key === "Escape") return;
+    }
     if (key === "Backspace" || key === "Delete") {
       e.preventDefault();
       this.backspace();
@@ -943,7 +951,7 @@ export class Game {
 
   private paintCell(cell: Cell) {
     cell.letterEl.textContent = cell.value;
-    cell.el.classList.remove("filled", "correct", "wrong", "revealed");
+    cell.el.classList.remove("filled", "correct", "wrong", "revealed", ...LINT_CLASSES);
     if (cell.state !== "empty") cell.el.classList.add(cell.state);
     cell.el.classList.toggle("locked", this.isLocked(cell.key));
     cell.el.setAttribute("aria-label", cell.value ? `Lettre ${cell.value}` : "Case vide");
@@ -952,9 +960,6 @@ export class Game {
   private afterChange(_cell: Cell) {
     this.paintMystery();
     this.refreshValidate();
-    if (this.rules.check === "merge" && [...this.cells.values()].every((c) => c.value)) {
-      this.say("Grille remplie : lance « git merge » pour vérifier.");
-    }
   }
 
   private isFull(w: WordState) {
@@ -964,26 +969,15 @@ export class Game {
   /** Le bouton de validation s'allume quand le mot sélectionné est complet. */
   private refreshValidate() {
     if (!this.validateBtn) return;
-    const full = [...this.cells.values()].every((c) => c.value);
-    const ready =
-      this.rules.check === "merge"
-        ? full && this.words.some((w) => !w.solved)
-        : !this.words[this.current.word].solved && this.isFull(this.words[this.current.word]);
-    const enter = this.root.querySelector(".key.enter");
+    const w = this.words[this.current.word];
+    const ready = !w.solved && this.isFull(w);
     this.validateBtn.classList.toggle("ready", ready);
-    enter?.classList.toggle("ready", ready);
-    // Niveau 3 : grisé tant que la grille n'est pas pleine (le bouton reste cliquable pour expliquer pourquoi)
-    const waiting = this.rules.check === "merge" && !full;
-    for (const b of [this.validateBtn, enter]) {
-      b?.classList.toggle("waiting", waiting);
-      b?.setAttribute("aria-disabled", String(waiting));
-    }
+    this.root.querySelector(".key.enter")?.classList.toggle("ready", ready);
   }
 
   /** Validation explicite (bouton ou Entrée) : c'est le seul moment où une erreur peut être comptée. */
   private validate() {
     if (this.finished || this.frozen) return;
-    if (this.rules.check === "merge") return this.merge();
     const w = this.words[this.current.word];
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
     const cells = w.cells.map((c) => this.cells.get(c)!);
@@ -994,8 +988,9 @@ export class Game {
     if (attempt === w.lastAttempt) return this.showToast("Tu as déjà proposé ce mot : modifie-le avant un nouveau commit.");
     w.lastAttempt = attempt;
     const label = `${w.number}${w.dir === "across" ? "→" : "↓"}`;
+    const penalty = this.rules.penalty;
     if (this.rules.check === "letter") {
-      // Niveau 1 : on montre les lettres fausses
+      // Niveaux 1 et 2 : on montre les lettres fausses
       let wrong = 0;
       for (const c of cells) {
         if (this.isLocked(c.key)) continue;
@@ -1007,20 +1002,24 @@ export class Game {
       const end = this.pipeline(w, failAt);
       this.pipeSounds(failAt + 1);
       sound.sfx("fail", end);
-      this.addError(0, end);
+      this.addError(penalty, end);
+      if (penalty && !reducedMotion()) {
+        const box = this.fx.union(cells.map((c) => c.el));
+        this.fx.float(`−${penalty}`, "#f85149", { x: box.left + 10, y: box.top - 10 }, this.stats.score, end);
+      }
       w.wordErrors = (w.wordErrors ?? 0) + 1;
       this.markConflict(w);
       vibrate([40, 30, 40]);
-      this.showToast(`<span class="danger">Build failing sur ${label} : ${wrong} lettre${wrong > 1 ? "s" : ""} en rouge à corriger.</span>`);
+      this.showToast(`<span class="danger">Build failing sur ${label} : ${wrong} lettre${wrong > 1 ? "s" : ""} en rouge à corriger.${penalty ? ` −${penalty}.` : ""}</span>`);
       this.say(`Mot faux : ${wrong} lettre${wrong > 1 ? "s" : ""} à corriger.`);
     } else {
-      // Niveau 2 : on dit seulement que le mot est faux
-      this.addError(SCORE.wordError, 300);
+      // Niveau 3 : on dit seulement que le mot est faux
+      this.addError(penalty, 300);
       w.wordErrors = (w.wordErrors ?? 0) + 1;
       sound.sfx("err");
-      this.conflict(w, `−${SCORE.wordError}`);
+      this.conflict(w, `−${penalty}`);
       this.markConflict(w, true);
-      this.flash(w, `Conflit sur ${label} : ce mot n'est pas le bon. −${SCORE.wordError}.`);
+      this.flash(w, `Conflit sur ${label} : ce mot n'est pas le bon. −${penalty}.`);
     }
     this.hotfix?.onWord(false, w.index);
     // #206 L'autre mot de la paire tapé : la bulle tout de suite ; sinon au 2e commit faux
@@ -1251,7 +1250,8 @@ export class Game {
     return true;
   }
 
-  private revealLetter() {
+  /** Joker « Lettre » ; aussi appelé par le tutoriel git init. */
+  revealLetter() {
     const cell = this.cells.get(this.current.cell)!;
     if (this.isLocked(cell.key)) return this.showToast("Cette case est déjà validée : sélectionne-en une autre.");
     if (!this.spend(TOKEN_COST.letter)) return;
@@ -1266,20 +1266,30 @@ export class Game {
     if (!this.finished && this.current.word === before) this.step(1);
   }
 
-  private checkCurrent() {
+  /** #443 Linter : juste ou faux sur les lettres tapées, sans erreur comptée ni combo cassé. Un jeton, ou des points sans jeton. */
+  private lintCurrent() {
+    if (this.finished) return;
     const w = this.words[this.current.word];
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
-    const filled = w.cells.map((c) => this.cells.get(c)!).filter((c) => c.value && !c.revealed);
-    if (!filled.length) return this.showToast("Remplis au moins une lettre avant de vérifier.");
-    if (!this.spend(TOKEN_COST.check)) return;
+    const typed = w.cells.map((c) => this.cells.get(c)!).filter((c) => c.value && !this.isLocked(c.key));
+    if (!typed.length) return this.showToast("Remplis au moins une lettre avant de linter.");
+    const price = lintPrice(this.tokens, Boolean(this.hotfix));
+    if (price.tokens > this.tokens) return this.showToast(`<span class="danger">Plus assez de jetons de debug.</span>`);
+    this.tokens -= price.tokens;
+    this.score -= price.points;
     w.tokenUsed = true;
     let wrong = 0;
-    for (const c of filled) {
+    for (const c of typed) {
       c.state = c.value === c.answer ? "correct" : "wrong";
       if (c.state === "wrong") wrong++;
       this.paintCell(c);
     }
-    this.showToast(wrong ? `<span class="danger">${wrong} lettre${wrong > 1 ? "s" : ""} en conflit.</span>` : "Aucune erreur dans ce que tu as tapé.");
+    this.scan(w, typed, wrong === 0);
+    if (!reducedMotion()) this.fx.float(price.points ? `−${price.points}` : `−◆${price.tokens}`, "#ff7b72", this.lintCostFrom(w), price.points ? this.stats.score : this.stats.tokens, 900);
+    this.refreshStats(price.points && !reducedMotion() ? 1900 : 0);
+    const msg = wrong ? `${wrong} lettre${wrong > 1 ? "s" : ""} en conflit.` : "Aucune erreur dans ce que tu as tapé.";
+    this.showToast(wrong ? `<span class="danger">${msg}</span>` : msg);
+    this.say(msg);
   }
 
   private revealWord() {
@@ -1334,43 +1344,6 @@ export class Game {
   private hideConfusion() {
     this.confusionBubble?.close();
     this.confusionBubble = null;
-  }
-
-  // ───────────────────────────── niveau 3 : git merge
-
-  private merge() {
-    if (this.finished) return;
-    // Un vrai merge : il ne part qu'avec une grille entièrement remplie, et vérifie tout d'un coup
-    const empty = [...this.cells.values()].filter((c) => !c.value).length;
-    if (empty) return this.showToast(`Pas encore de merge : il reste ${empty} case${empty > 1 ? "s" : ""} vide${empty > 1 ? "s" : ""}. Remplis toute la grille, puis lance « git merge ».`);
-    const candidates = this.words.filter((w) => !w.solved);
-    if (!candidates.length) return;
-    const ok = candidates.filter((w) => w.cells.map((c) => this.cells.get(c)!.value).join("") === w.answer);
-    const bad = candidates.filter((w) => !ok.includes(w));
-    // Les conflits d'abord : ils cassent le combo avant que les bons mots ne comptent
-    for (const w of bad) {
-      this.addError(SCORE.mergeConflict, 300);
-      w.wordErrors = (w.wordErrors ?? 0) + 1;
-      for (const key of w.cells) {
-        const c = this.cells.get(key)!;
-        if (!this.isLocked(key)) c.state = "wrong";
-        this.paintCell(c);
-      }
-      this.conflict(w, `−${SCORE.mergeConflict}`);
-      this.markConflict(w, true);
-    }
-    if (bad.length) {
-      vibrate([40, 30, 40]);
-      sound.sfx("err");
-    }
-    for (const w of ok) if (!w.solved) this.solve(w);
-    // #206 Niveau 3 : la bulle sur le premier conflit qui appartient à une paire
-    const paired = bad.find((w) => w.confusion && !w.confusionShown);
-    if (paired && !this.finished) window.setTimeout(() => this.confusionHint(paired), 400);
-    if (bad.length && !this.finished) {
-      const list = bad.map((w) => `${w.number}${w.dir === "across" ? "→" : "↓"}`).join(", ");
-      this.flash(bad[0], `CONFLICT (content) : ${bad.length} mot${bad.length > 1 ? "s" : ""} en conflit (${list}). −${SCORE.mergeConflict} chacun.`);
-    }
   }
 
   // ───────────────────────────── merge final (mot mystère)
@@ -1617,7 +1590,7 @@ export class Game {
     this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(this.tokenSlots - this.tokens) || "—";
     this.stats.errors.textContent = String(this.errors);
     this.refreshHudTip();
-    for (const b of this.tokenButtons) b.disabled = this.finished || Number(b.dataset.cost) > this.tokens;
+    this.debug.refresh(this.tokens, this.finished);
   }
 
   // ───────────────────────────── animations
@@ -1784,7 +1757,9 @@ export class Game {
         replay("pop");
       }, 650);
     } else if (this.streak > prev && SCORE.combo[Math.min(this.streak, SCORE.combo.length - 1)] > SCORE.combo[Math.min(prev, SCORE.combo.length - 1)]) {
+      const reached = this.streak;
       window.setTimeout(() => {
+        if (this.streak < reached) return; // série perdue entre-temps : « git reset --hard » garde la place
         apply();
         replay("pop");
         // Le nom du palier est déjà dans la pastille : elle s'anime, le message dit juste le combo
@@ -1837,7 +1812,7 @@ export class Game {
     cells.forEach((c, i) => {
       const el = c.el;
       const id = this.fx.tag(el);
-      el.classList.remove("fx-job", "fx-fail", "fx-skip", "fx-conflict");
+      el.classList.remove("fx-job", "fx-fail", "fx-skip", "fx-conflict", ...LINT_CLASSES);
       el.querySelectorAll(".fx-spin, .fx-tick").forEach((n) => n.remove());
       void el.offsetWidth;
       if (failAt >= 0 && i > failAt) {
@@ -1888,13 +1863,61 @@ export class Game {
     return end + 200;
   }
 
+  /** #443 Scanner du linter : un faisceau balaie le mot, les lettres tapées se retournent une à une, puis « lint clean ✓ » si tout est juste. */
+  private scan(w: WordState, typed: Cell[], clean: boolean) {
+    const at = (c: Cell) => (reducedMotion() ? 40 : LINT_STEP) * w.cells.indexOf(c.key) + 80;
+    for (const c of typed) sound.sfx("lint", at(c), c.state === "correct" ? w.cells.indexOf(c.key) : -1);
+    if (reducedMotion()) return;
+    for (const c of typed) {
+      const el = c.el;
+      const id = this.fx.tag(el);
+      el.classList.remove("fx-job", "fx-fail", "fx-skip", "fx-conflict");
+      void el.offsetWidth;
+      el.style.animationDelay = `${at(c)}ms`;
+      el.classList.add("fx-lint", c.state === "correct" ? "lint-ok" : "lint-ko");
+      this.fx.later(at(c) + LINT_HOLD, () => {
+        if (el.dataset.fx !== id) return;
+        el.classList.remove(...LINT_CLASSES);
+        el.style.animationDelay = "";
+      });
+    }
+    const across = w.dir === "across";
+    const box = this.fx.union(w.cells.map((c) => this.cells.get(c)!.el));
+    const width = box.right - box.left, height = box.bottom - box.top;
+    const ms = w.cells.length * LINT_STEP + 80;
+    const beam = h("div", { class: `lint-beam ${across ? "across" : "down"}` });
+    Object.assign(beam.style, across ? { left: `${box.left}px`, top: `${box.top - 8}px`, height: `${height + 16}px` } : { left: `${box.left - 8}px`, top: `${box.top}px`, width: `${width + 16}px` });
+    beam.style.setProperty("--run", `${(across ? width : height) - 6}px`);
+    beam.style.animationDuration = `${ms}ms`;
+    this.fx.el.append(beam);
+    this.fx.later(ms, () => beam.remove());
+    if (!clean) return;
+    const stamp = h("div", { class: "lint-stamp" }, "lint clean ✓");
+    this.fx.el.append(stamp);
+    // Le tampon part grand puis tombe sur le mot : jamais plus large que la grille, même contre un bord
+    const W = this.fx.el.clientWidth, sw = stamp.offsetWidth;
+    const left = Math.max(0, Math.min(W - sw, (box.left + box.right - sw) / 2));
+    stamp.style.left = `${left}px`;
+    stamp.style.top = `${(box.top + box.bottom - stamp.offsetHeight) / 2}px`;
+    const room = Math.min(left, W - sw - left) * 2 + sw;
+    stamp.style.setProperty("--from", String(Math.max(1, Math.min(2.6, room / sw))));
+    stamp.style.animationDelay = `${ms + 200}ms, ${ms + 1700}ms`;
+    this.fx.later(ms + 2100, () => stamp.remove());
+  }
+
+  /** Départ du prix du linter : au-dessus du milieu du mot. */
+  private lintCostFrom(w: WordState) {
+    const box = this.fx.union(w.cells.map((c) => this.cells.get(c)!.el));
+    return { x: Math.max(0, (box.left + box.right) / 2 - 20), y: box.top - 4 };
+  }
+
   /** Conflit git : marqueurs <<<<<<< / >>>>>>> autour du mot, qui tremble et vire au rouge. */
   private conflict(w: WordState, penalty: string) {
     if (reducedMotion()) return;
     const els = w.cells.map((c) => this.cells.get(c)!.el);
     for (const el of els) {
       const id = this.fx.tag(el);
-      el.classList.remove("fx-job", "fx-fail", "fx-skip", "fx-conflict");
+      el.classList.remove("fx-job", "fx-fail", "fx-skip", "fx-conflict", ...LINT_CLASSES);
       el.style.animationDelay = "";
       void el.offsetWidth;
       el.classList.add("fx-conflict");

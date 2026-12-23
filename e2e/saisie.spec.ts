@@ -32,46 +32,22 @@ test("#48 effacer saute la lettre déjà validée en un seul appui", async ({ pa
   await expect(cell(page, ...cells[i - 1])).toHaveClass(/selected/);
 });
 
-test("#49 sur ordinateur, le bouton s'appelle « commit » aux niveaux 1-2 et « git merge » au niveau 3", async ({ page }) => {
-  await open(page, g1);
-  await expect(page.getByRole("button", { name: "commit ⏎" })).toBeVisible();
-  await open(page, loadGrid("poo", 2));
-  await expect(page.getByRole("button", { name: "commit ⏎" })).toBeVisible();
-  await open(page, loadGrid("poo", 3));
-  await expect(page.getByRole("button", { name: "git merge" })).toBeVisible();
+test("#49 sur ordinateur, le bouton s'appelle « commit » à tous les niveaux", async ({ page }) => {
+  for (const level of [1, 2, 3]) {
+    await open(page, loadGrid("poo", level));
+    await expect(page.getByRole("button", { name: "commit ⏎" })).toBeVisible();
+  }
   await expect(page.locator(".keyboard")).toBeHidden();
 });
 
-test("#50 « Linter le mot » : absent au niveau 1, présent et utile aux niveaux 2 et 3", async ({ page }) => {
-  await open(page, g1);
-  await expect(page.locator(".tools")).not.toContainText(/Vérifier|Linter/);
-  for (const level of [2, 3]) {
-    const g = loadGrid("poo", level);
-    await open(page, g);
-    const w = g.words[0];
-    await selectWord(page, g, w);
-    await page.keyboard.type(w.answer[0] + (w.answer[1] === "Z" ? "Y" : "Z")); // 1 juste, 1 fausse
-    const lint = page.getByRole("button", { name: /^Linter le mot/ });
-    await lint.click();
-    const cs = cellsOf(w);
-    await expect(cell(page, ...cs[0])).toHaveClass(/correct/);
-    await expect(cell(page, ...cs[1])).toHaveClass(/wrong/);
-    expect(await stat(page, "erreurs")).toBe(0);
-  }
-});
-
-test("#24 juste après un message d'erreur, les jetons restent cliquables", async ({ page }) => {
+test("#24 juste après un message d'erreur, les jokers restent cliquables", async ({ page }) => {
   await open(page, g1);
   const w = g1.words[0];
   await selectWord(page, g1, w);
   await page.keyboard.type(w.answer[0]);
-  await page.keyboard.press("Enter");                        // mot incomplet → message
-  const toast = page.locator(".toast");
-  await expect(toast).toBeVisible();
-  const reveal = page.getByRole("button", { name: /^Révéler la lettre/ });
-  // le message ne recouvre pas le bouton
-  const [t, b] = [(await toast.boundingBox())!, (await reveal.boundingBox())!];
-  expect(t.y + t.height <= b.y || b.y + b.height <= t.y).toBe(true);
-  await reveal.click({ timeout: 1000 });                     // pas besoin d'attendre 6 s
+  await page.keyboard.press("Enter"); // mot incomplet → message
+  await expect(page.locator(".toast")).toBeVisible();
+  await page.locator(".dbg-btn").click({ timeout: 1000 }); // pas besoin d'attendre 6 s
+  await page.locator(".dbg-item", { hasText: "Lettre" }).click({ timeout: 1000 });
   await expect(cell(page, ...cellsOf(w)[1]).locator(".letter")).toHaveText(w.answer[1]);
 });
