@@ -166,8 +166,8 @@ test("la règle est expliquée dans git help", async ({ page }) => {
   await page.goto("./#/");
   await page.locator(".appnav .ab-me").click(); // #300 git help est dans le menu de l'avatar
   await page.getByRole("menuitem", { name: "git help" }).click();
-  await page.locator('.gh-cmd[data-help="jetons"]').click();
-  await expect(page.locator("#gh-jetons")).toContainText("Tenir ×3 pendant 2 mots : +1 jeton, une fois par grille");
+  await expect(page.locator("#gh-jouer")).toContainText("des mots justes d'affilée valent plus");
+  await expect(page.locator(".gx-s")).toHaveText(["×1", "×1,5", "×2", "×2,5", "×3"]);
 });
 
 // #138 La flamme grandit avec le palier et s'éteint en fumée

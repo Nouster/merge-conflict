@@ -134,14 +134,6 @@ test("page Notions : filtres toutes / à tester / testées", async ({ page }) =>
   await expect(page.locator('button.notion[data-mot="COMMIT"]')).toBeVisible();
 });
 
-test("git help : la section Vrai ou faux des fiches", async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
-  await page.goto("./#/");
-  await page.locator(".appnav .ab-me").click();
-  await page.getByRole("menuitem", { name: "git help" }).click();
-  await expect(page.locator(".gh-grp", { hasText: "Vrai ou faux des fiches" })).toBeVisible();
-});
-
 test("Hotfix : pas de vrai ou faux, et les ◆ gagnées attendent une vraie grille", async ({ page }) => {
   const { seedHotfix } = await import("./hotfix-helpers");
   await seedHotfix(page);

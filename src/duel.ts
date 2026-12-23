@@ -1,5 +1,6 @@
 // #349 Duels par lien : la course contre le fantôme (deux pistes au-dessus de la grille), l'écran d'un lien qui
 // n'ouvre rien, et « Défier un ami » à la fin d'une grille. La logique pure est dans duelcore.ts.
+import { tipOnce } from "./tips";
 import { screenBar } from "./appbar";
 import { diffLines, duelMessage, ghostFound, ghostMysteryReached, mysteryLine, shortName, type DuelResult, type DuelStatus, type Ghost, fmtSigned, myGap, shareText, verdict } from "./duelcore";
 import { reducedMotion } from "./fx";
@@ -233,8 +234,10 @@ function showShared(r: Shared, out: HTMLElement): void {
 export async function shareDuel(clientId: string, out: HTMLElement): Promise<void> {
   out.textContent = "Création du lien…";
   const r = await sendDuel(clientId, CHALLENGE);
-  if (r.how === "sent" || r.how === "copied") out.textContent = DONE[r.how];
-  else showShared(r, out);
+  if (r.how === "sent" || r.how === "copied") {
+    out.textContent = DONE[r.how];
+    tipOnce("defi-envoi", () => out);
+  } else showShared(r, out);
 }
 
 /** #382 « Défier un ami » (écran de fin) : partage le run, puis le score part au combat sur le bouton. */
@@ -244,8 +247,10 @@ export async function challengeFriend(clientId: string, text: string, btn: HTMLE
   out.textContent = "";
   try {
     const r = await sendDuel(clientId, text);
-    if (r.how === "sent" || r.how === "copied") await scoreToBattle(btn, DONE[r.how]);
-    else showShared(r, out);
+    if (r.how === "sent" || r.how === "copied") {
+      await scoreToBattle(btn, DONE[r.how]);
+      if (btn.isConnected) tipOnce("defi-envoi", () => btn);
+    } else showShared(r, out);
   } finally {
     btn.removeAttribute("aria-busy");
   }
