@@ -4,7 +4,7 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
-## Upcoming · Next release
+## v2.1.1 · Polish & Fixes
 
 - feat: A single « Debug ◆ » button next to the clue now opens your helpers: a letter, the linter or the whole word. It stays within reach on phones too
 - feat: The linter now scans your word letter by letter and stamps « lint clean ✓ » when everything is right. Out of tokens? It costs 100 points instead (in a Hotfix, tokens only)
