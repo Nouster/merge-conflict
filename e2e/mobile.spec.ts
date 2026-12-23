@@ -93,11 +93,11 @@ test("#48 touche effacer bien visible, à l'opposé de la validation", async ({ 
   await expect(page.locator(".cell.selected .letter")).toHaveText("");
 });
 
-test("#49 un seul bouton de validation sur téléphone : « commit » (niveaux 1-2), « merge » (niveau 3)", async ({ page }) => {
-  for (const [level, label] of [[1, "commit"], [2, "commit"], [3, "merge"]] as const) {
+test("#49 un seul bouton de validation sur téléphone : « commit », à tous les niveaux", async ({ page }) => {
+  for (const level of [1, 2, 3]) {
     await open(page, loadGrid("poo", level));
-    await expect(page.locator(".key.enter")).toHaveText(label);
-    await expect(page.locator(".dock .btn.validate, .dock .btn.merge")).toBeHidden();
+    await expect(page.locator(".key.enter")).toHaveText("commit");
+    await expect(page.locator(".dock .btn.validate")).toBeHidden();
   }
 });
 

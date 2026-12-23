@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { guessMystery, loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
+import { joker, guessMystery, loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
 
 // #127 Jauge du combo : une chaîne de commits et des paliers git
 const g = loadGrid("poo", 2);
@@ -85,7 +85,7 @@ test("un mot révélé casse aussi la série", async ({ page }) => {
   await solveWord(page, g, a);
   await solveWord(page, g, b);
   await page.locator(".clue-list li").nth(2).click();
-  await page.getByRole("button", { name: /révéler le mot/i }).click();
+  await joker(page, "Mot");
   await expect(gauge(page).locator(".cg-msg.show")).toHaveText("git reset --hard · série de 2 perdue");
 });
 

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { TOKEN_CAP, TOKEN_POINTS, comboReward, openingTokens } from "../../src/tokencore.ts";
+import { TOKEN_CAP, TOKEN_POINTS, comboReward, lintPrice, openingTokens } from "../../src/tokencore.ts";
 import { readFileSync } from "node:fs";
 
 // config.ts dépend de Vite : on lit ses valeurs dans le source
@@ -33,4 +33,10 @@ test("début de grille : les jetons des fiches testées sont plafonnés, l'excé
 
 test("bonus de fin inchangé : 100 points par jeton gardé", () => {
   assert.match(config, /tokenLeft: 100/);
+});
+
+test("#443 linter : un jeton, ou 100 points quand il n'en reste plus", () => {
+  assert.deepEqual(lintPrice(3), { tokens: 1, points: 0 });
+  assert.deepEqual(lintPrice(1), { tokens: 1, points: 0 });
+  assert.deepEqual(lintPrice(0), { tokens: 0, points: 100 });
 });

@@ -21,3 +21,6 @@ export function comboReward(tokens: number, alreadyGiven: boolean): "token" | "f
 
 /** Reprise d'une grille sauvegardée : ses jetons plus ceux gagnés depuis, au plafond. */
 export const resumedTokens = (saved: number, banked: number) => openingTokens(saved, banked);
+
+/** #443 Prix du linter : un jeton, ou sa valeur en points quand il n'y en a plus. */
+export const lintPrice = (tokens: number): { tokens: number; points: number } => (tokens >= 1 ? { tokens: 1, points: 0 } : { tokens: 0, points: TOKEN_POINTS });

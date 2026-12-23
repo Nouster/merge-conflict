@@ -121,9 +121,10 @@ export function playInit(app: HTMLElement): Game {
         if (solved === 3)
           show(4, () => game.anchor("tool"), {
             ok: "Révéler une lettre",
-            onOk: () => (game.anchor("tool") as HTMLElement | null)?.click(),
+            onOk: () => game.revealLetter(),
           });
       }
+      if (e.type === "debug" && step === 4) closeBubble(); // le panneau s'ouvre là où est la bulle
       if (e.type === "reveal" && step === 4) window.setTimeout(() => step === 4 && closeBubble(), 1200);
       if (e.type === "allSolved") window.setTimeout(() => show(5, () => game.anchor("mystery")), reducedMotion() ? 0 : 1800);
       if (e.type === "mystery") closeBubble();
