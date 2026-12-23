@@ -44,7 +44,7 @@ test("page vide : compteur à zéro, niveau 1 de POO verrouillé sans titre, lie
 test("lien depuis l'accueil avec compteur", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1")); // #221 l'intro attend un geste
   await page.goto("./#/");
-  const link = page.getByRole("link", { name: /^📚 Notions/ });
+  const link = page.getByRole("link", { name: /^Notions/ });
   await expect(link).toContainText(`0 / ${TOTAL}`);
   await link.click();
   await expect(page).toHaveURL(/#\/notions$/);
@@ -88,7 +88,7 @@ test("après une partie : notions débloquées et non lues, fiche ouverte depuis
 
   // l'accueil reflète le même compteur
   await page.goto("./#/");
-  await expect(page.getByRole("link", { name: /^📚 Notions/ })).toContainText(`${unlocked} / ${TOTAL}`);
+  await expect(page.getByRole("link", { name: /^Notions/ })).toContainText(`${unlocked} / ${TOTAL}`);
 });
 
 test("#169 choix de la branche : liste avec compteurs, branche retenue", async ({ page }) => {
@@ -154,4 +154,17 @@ test("#169 notions débloquées avant la mise à jour : comptées comme lues", a
   await page.goto("./#/notions");
   await expect(page.locator("button.notion")).toHaveCount(4);
   await expect(page.locator(".nb-unread")).toHaveCount(0);
+});
+
+test("#435 retour à l'accueil : la carte « +N » file dans le bouton Notions, une seule fois", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  await seedNotions(page, { poo: motsOf("poo", 1).slice(0, 3) }, { "merge-conflict:notions-home:v1": "1" });
+  await page.goto("./#/");
+  const link = page.getByRole("link", { name: /^Notions/ });
+  await expect(page.locator(".nbtn-card").first()).toBeAttached();
+  await expect(link).toContainText(`3 / ${TOTAL}`);
+  await expect(page.locator(".nbtn-card")).toHaveCount(0);
+  await page.reload();
+  await expect(link).toContainText(`3 / ${TOTAL}`);
+  await expect(page.locator(".nbtn-card")).toHaveCount(0);
 });

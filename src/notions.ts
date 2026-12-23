@@ -41,10 +41,14 @@ export function resetNotions() {
     localStorage.removeItem(KEY);
     localStorage.removeItem(READ_KEY);
     localStorage.removeItem(FULL_KEY);
+    localStorage.removeItem(HOME_KEY);
   } catch {
     /* navigation privée */
   }
 }
+
+// #435 Compteur vu à la dernière visite de l'accueil (carte « +N »).
+export const HOME_KEY = IS_DEVELOP ? "merge-conflict:develop:notions-home:v1" : "merge-conflict:notions-home:v1";
 
 // #169 Fiches lues : une notion débloquée mais jamais ouverte garde un point vert sur la page Notions.
 const READ_KEY = IS_DEVELOP ? "merge-conflict:develop:notions-read:v1" : "merge-conflict:notions-read:v1";
