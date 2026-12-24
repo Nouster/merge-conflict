@@ -11,6 +11,8 @@ import { rollFrom, type Seen } from "./seencore";
 import { loadOnboarding, saveOnboarding } from "./onboarding";
 import { resetNotions } from "./notions";
 import { resetProgress } from "./storage";
+import { resetSetup } from "./setupkit";
+import { applyUni } from "./univers";
 import { pointsCard } from "./pointscard";
 import { careerCard, rankPill, resetGrade } from "./grades";
 import { badgesCard, resetBadges } from "./badges";
@@ -285,13 +287,13 @@ export function statsPage(): HTMLElement {
 
 /** #300 Écran Réglages : son, confort, aide, notifications, danger. */
 export function settingsPage(): HTMLElement {
-  return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, ...settingsCards(), settingsFoot()));
+  return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, ...settingsCards()));
 }
 
-/** #421 Bas des réglages : la politique de confidentialité (page statique, lisible sans le jeu) et la version. */
-function settingsFoot() {
-  const version = latestVersion();
-  return h("p", { class: "muted small pf-foot" }, h("a", { href: "./confidentialite.html" }, "Confidentialité"), version ? ` · ${version}` : null);
+/** Réglages : ce qui concerne le jeu lui-même (nouveautés, confidentialité). */
+function aboutCard() {
+  const row = (href: string, label: string, right = "") => h("a", { class: "pf-link", href }, h("span", {}, label), h("small", {}, right, " ›"));
+  return card("apropos", "[à propos]", row("#/patch-notes", "Patch notes", latestVersion() ?? ""), row("./confidentialite.html", "Confidentialité"));
 }
 
 /** Interrupteur accessible (role="switch"). */
@@ -326,7 +328,7 @@ function notificationsRow() {
 const card = (id: string, title: string, ...rows: (HTMLElement | null)[]) =>
   h("section", { class: `pf-card pf-${id}`, "aria-labelledby": `pf-${id}` }, h("h2", { id: `pf-${id}`, class: "pf-sec" }, title), ...rows);
 
-/** #300 Réglages : [son], [confort], [aide], [notifications], [danger]. */
+/** #300 Réglages : [son], [confort], [aide], [notifications], [en ligne], [à propos], [danger]. */
 function settingsCards() {
   return [
     card(
@@ -345,6 +347,7 @@ function settingsCards() {
     card("aide", "[aide]", toggle("Bulles d'aide en partie", "Une bulle hint: la première fois qu'une mécanique arrive", () => !loadOnboarding().hintsOff, (on) => saveOnboarding({ hintsOff: !on }))),
     card("notifications", "[notifications]", notificationsRow()),
     onlineCard(),
+    aboutCard(), // toujours avant la zone danger, qui reste la dernière
     h("section", { class: "pf-card pf-danger-card", "aria-labelledby": "pf-danger" }, h("h2", { id: "pf-danger", class: "pf-sec" }, "[danger]"), resetRow()),
   ];
 }
@@ -468,6 +471,8 @@ function resetRow() {
     resetNgraph();
     resetTitles();
     resetSeen();
+    resetSetup(); // #493 plus de records, donc plus de points : les puces se reverrouillent
+    applyUni(); // le décor Git revient tout de suite, sans changer d'écran
     countReset(); // #405 remise à zéro sur tous les appareils
     void requestSync(false);
     armed = false;
@@ -481,7 +486,7 @@ function resetRow() {
   return h(
     "div",
     { class: "pf-set pf-danger" },
-    h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks et notions${resetsAccount() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
+    h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks, notions et puces du Setup${resetsAccount() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
     h("div", { class: "pf-reset-btns" }, cancel, btn),
     out,
   );

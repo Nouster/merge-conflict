@@ -8,7 +8,6 @@ import { reducedMotion } from "./fx";
 import { hasNew, openHelp } from "./help";
 import { HELP_CHANGE } from "./onboarding";
 import { unseenStickerCount } from "./badges";
-import { latestVersion } from "./patchnotes";
 import { openSaveSheet, requestSync, saveSlot, saveStatus } from "./saveui";
 
 export interface MenuItem {
@@ -263,17 +262,14 @@ function openRanking() {
 export function homeMenu(): MenuItem[] {
   const st = unseenStickerCount();
   const s = gridTotals();
-  const v = latestVersion();
   return [
     saveItem(),
     { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
     { icon: "tag", label: "Stickers", badge: st ? `+${st}` : undefined, run: () => (location.hash = "#/stickers") },
     { icon: "graph", label: "Stats", right: `${s.done}/${s.all}`, run: () => (location.hash = "#/stats") },
     { icon: "bar-chart", label: "Classement", run: openRanking },
-    { icon: "cards", label: "Notions", run: () => (location.hash = "#/notions") },
     helpItem(),
     { icon: "gear", label: "Réglages", run: () => (location.hash = "#/reglages") },
-    { icon: "note", label: "Patch notes", right: v, run: () => (location.hash = "#/patch-notes") },
   ];
 }
 
@@ -298,11 +294,11 @@ export function capsule(mute: HTMLElement | null, profile: HTMLElement): HTMLEle
 }
 
 /** Autres écrans (Notions, profil, patch notes) : ‹ vers l'accueil, titre, son, avatar. */
-export function screenBar(title: string, mute: HTMLElement | null = null): HTMLElement {
+export function screenBar(title: string, mute: HTMLElement | null = null, back = "#/"): HTMLElement {
   return h(
     "header",
     { class: "appnav" },
-    h("a", { class: "back nav-b", href: "#/", "aria-label": "Retour à l'accueil" }, "‹"),
+    h("a", { class: "back nav-b", href: back, "aria-label": back === "#/" ? "Retour à l'accueil" : "Retour" }, "‹"),
     h("div", { class: "nav-ttl" }, h("span", { class: "nav-t" }, title)),
     saveSlot(),
     capsule(mute, avatarButton(homeMenu)),

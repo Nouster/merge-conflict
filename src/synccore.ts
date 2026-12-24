@@ -7,13 +7,15 @@
 import { bonusOf, parseDefis, type CardState } from "./defiscore.ts";
 import type { HotfixState, Incident, IncidentStatus } from "./hotfixcore.ts";
 import { legacyHistory, mergeHistory, parseHistory, type PointLine } from "./pointscore.ts";
+import { emptySetup, mergeSetup, parseSetup, type SetupState } from "./setupcore.ts";
 import { bestHow, type WordEntry, type WordHistory } from "./wordhistorycore.ts";
 
 /**
  * Format du document. À augmenter si un ancien jeu ne sait plus le relire sans rien perdre.
  * 2 (#491) : historique des points, qu'un jeu au format 1 effacerait en renvoyant sa sauvegarde.
+ * 3 (#493) : puces du Setup, qu'un jeu au format 2 effacerait de même.
  */
-export const SAVE_SCHEMA = 2;
+export const SAVE_SCHEMA = 3;
 /** Taille maximale du document côté serveur (octets). */
 export const SAVE_MAX_BYTES = 1_048_576;
 
@@ -81,6 +83,8 @@ export interface SaveDoc {
   headBy: Record<string, Latest<string>>;
   /** Historique des points, du plus récent au plus ancien. */
   history: PointLine[];
+  /** Puces du Setup : débloquées et branchées. */
+  setup: SetupState;
 }
 
 export const emptySeen = (): SeenOnce => ({ tracks: [], tips: [], met: [], helpRead: [], titles: [], merges: [], full: [], stickers: [] });
@@ -100,6 +104,7 @@ export const emptySave = (): SaveDoc => ({
   choices: {},
   headBy: {},
   history: [],
+  setup: emptySetup(),
 });
 
 // ───────────────────────────── outils
@@ -235,6 +240,7 @@ export function mergeSaves(a: SaveDoc, b: SaveDoc): SaveDoc {
     choices: mergeChoices(a.choices, b.choices),
     headBy: joinRecords(a.headBy, b.headBy, latest),
     history: mergeHistory(a.history, b.history),
+    setup: mergeSetup(a.setup, b.setup),
   };
 }
 
@@ -326,6 +332,7 @@ export function parseSaveDoc(raw: unknown): ParsedSave {
       choices,
       headBy: mapOf(r.headBy, latestOf(isString)),
       history: r.schema < 2 ? legacyHistory(grids) : parseHistory(r.history),
+      setup: parseSetup(r.setup),
     },
   };
 }

@@ -6,6 +6,7 @@ import type { HotfixState } from "./hotfixcore";
 import { applyPrefs, getPrefs, setPrefs } from "./settings";
 import { SAVE_SCHEMA, canonical, parseSaveDoc, saveBonus, type Choices, type Latest, type SaveDoc } from "./synccore";
 import { forgetSync, loadSync, lsKey, readJson, saveSync, writeJson, type StampKey } from "./syncstate";
+import { loadSetup, saveSetup } from "./setupkit";
 import { clearGridSaves, loadHistory, saveHistory, syncPointsSeen } from "./storage";
 
 const obj = (x: unknown): Record<string, unknown> => (x && typeof x === "object" && !Array.isArray(x) ? (x as Record<string, unknown>) : {});
@@ -80,6 +81,7 @@ export function collect(): SaveDoc {
     choices,
     headBy,
     history: loadHistory(),
+    setup: loadSetup(),
   });
   if (parsed.status !== "ok") throw new Error("progression illisible");
   return parsed.save;
@@ -96,6 +98,7 @@ export function apply(doc: SaveDoc) {
   writeJson("home-seen:v1", homeSeen);
   syncPointsSeen(doc.grids);
   saveHistory(doc.history);
+  saveSetup(doc.setup);
   writeJson("progress:v1", doc.grids);
   writeJson("notions:v1", doc.unlocked);
   writeJson("notions-read:v1", doc.read);

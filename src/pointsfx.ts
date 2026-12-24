@@ -2,6 +2,7 @@
 // Calque fixe sur la page : la pastille est dans la barre du haut, collante, même quand la grille défile.
 import { h } from "./dom";
 import { octicon, type Octicon } from "./octicons";
+import { active } from "./setupkit";
 
 const ICONS: [Octicon, string][] = [
   ["git-commit", "#3fb950"], ["git-branch", "#58a6ff"], ["git-commit", "#3fb950"], ["check-circle", "#3fb950"], ["git-pull-request", "#a371f7"],
@@ -33,6 +34,13 @@ function ring(layer: HTMLElement, p: Point, gold = false) {
   window.setTimeout(() => el.remove(), 550);
 }
 
+/** Ce qui vole dans chaque univers : des conteneurs, des feuilles copiées, des bits. */
+const SHAPE: Record<string, (i: number) => string> = {
+  prod: (i) => { const c = ["#38bdf8", "#f97316", "#34d399", "#fbbf24"][i % 4]; return `<svg viewBox="0 0 30 20"><rect width="30" height="20" rx="1.500" fill="${c}"/><path d="M5 3v14M10 3v14M15 3v14M20 3v14M25 3v14" stroke="#0a1220" stroke-opacity=".45" stroke-width="2"/></svg>`; },
+  os98: () => `<svg viewBox="0 0 24 28"><path d="M2 1h14l6 6v20H2z" fill="#fff" stroke="#000" stroke-width="1.500"/><path d="M16 1v6h6" fill="#c0c0c0" stroke="#000" stroke-width="1.500"/><path d="M6 12h12M6 16h12M6 20h8" stroke="#000080" stroke-width="1.500"/></svg>`,
+  zero: (i) => `<b>${"0110100101"[i]}</b>`,
+};
+
 export interface FlightHooks {
   /** Une note douce (hauteur MIDI), dans `delay` ms. */
   note(midi: number, delay: number): void;
@@ -52,8 +60,9 @@ export function flyPoints(cells: Element[], pill: HTMLElement, pts: number, mult
     x: (Math.min(...xs) + Math.max(...xs)) / 2,
     y: top - (small ? 32 : 45),
   });
-  layer.append(tag);
+  if (pts) layer.append(tag);
   window.setTimeout(() => tag.remove(), 900);
+  const world = active("push");
 
   const n = ICONS.length, step = 75, start = 100, landAt = 820;
   let landed = 0;
@@ -61,7 +70,8 @@ export function flyPoints(cells: Element[], pill: HTMLElement, pts: number, mult
     const p = from[i % from.length];
     const dx = to.x - p.x, dy = to.y - p.y;
     const side = (i % 2 ? 1 : -1) * (15 + ((i * 17) % (small ? 40 : 70)));
-    const sq = at(h("span", { class: "pfx-sq", html: octicon(name) }), p);
+    const sq = at(h("span", { class: "pfx-sq", html: world === "git" ? octicon(name) : SHAPE[world](i) }), p);
+    if (world !== "git") sq.classList.add(`w-${world}`);
     sq.style.cssText += `;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;color:${color}`;
     layer.append(sq);
     sq.animate(
@@ -88,6 +98,7 @@ export function flyPoints(cells: Element[], pill: HTMLElement, pts: number, mult
     }, start + i * step + landAt);
   });
 }
+
 
 export interface MergeHooks {
   note(midi: number, delay: number): void;

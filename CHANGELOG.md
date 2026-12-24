@@ -7,6 +7,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Steady Keyboard
 
 - feat: The Stats page is now a single card about your points: your total, your finished grids and checks out of every grid in the game, a bar per branch, your record on every grid with a one-tap replay, and a history of every gain, duels included
+- feat: New Setup screen, next to Notions: spend the points you have earned on chips that restyle the game (background, grid, keyboard, cursor and how your points fly), with four worlds to mix and a surprise when one is complete
+- feat: A lighter profile menu: Notions now lives on the home screen, and Patch notes and Privacy moved to a new "about" section in Settings
 - fix: On phones, the keyboard stays in place during a game: scrolling no longer cuts off its bottom row
 
 ## v2.3.0 · Notions Pipeline

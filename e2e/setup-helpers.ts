@@ -1,0 +1,221 @@
+import { expect, test, type Page } from "@playwright/test";
+import { everyGrid, loadGrid } from "./helpers";
+
+// #493 Setup : les mêmes parcours sur ordinateur et sur téléphone
+const P = "merge-conflict:";
+const digits = (s: string) => Number(s.replace(/\D/g, ""));
+/** Des records qui font `pts` points en tout (répartis sur les premières grilles). */
+const records = (pts: number) => {
+  const grids = everyGrid().slice(0, 10);
+  return Object.fromEntries(grids.map((g, i) => [g.id, { best: Math.floor(pts / grids.length) + (i === 0 ? pts % grids.length : 0), stars: 3, plays: 1 }]));
+};
+
+const seed = (page: Page, entries: Record<string, unknown>) =>
+  page.addInitScript(
+    ([p, e]) => {
+      sessionStorage.setItem("merge-conflict:intro-seen", "1");
+      if (localStorage.getItem("test-seeded")) return;
+      localStorage.setItem("test-seeded", "1");
+      for (const [k, v] of Object.entries(e)) localStorage.setItem(p + k, JSON.stringify(v));
+    },
+    [P, entries] as const,
+  );
+const stored = (page: Page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "null"), `${P}setup:v1`);
+const fits = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+const part = (page: Page, name: string) => page.locator(".su-mobo").getByRole("button", { name: new RegExp(`^${name} :`) });
+const chip = (page: Page, id: string) => page.locator(`.su-tray .notion[data-id="${id}"]`);
+const balance = async (page: Page) => digits((await page.locator(".su-wallet b").textContent()) ?? "");
+/** Compte les puces qui volent du tiroir vers la carte mère. */
+const countFlights = (page: Page) =>
+  page.evaluate(() => {
+    (window as unknown as { flights: number }).flights = 0;
+    new MutationObserver((list) => {
+      for (const m of list) for (const n of m.addedNodes) if (n instanceof HTMLElement && n.classList.contains("su-fly")) (window as unknown as { flights: number }).flights++;
+    }).observe(document.body, { childList: true });
+  });
+const flights = (page: Page) => page.evaluate(() => (window as unknown as { flights: number }).flights);
+
+export function setupTests() {
+  test("chaque emplacement s'ouvre depuis la carte mère, Git est branché partout", async ({ page }) => {
+    await seed(page, { "progress:v1": records(1000) });
+    await page.goto("./#/setup");
+    await expect(page.locator(".nav-t")).toHaveText("Setup");
+    await expect(page.locator(".su-wallet")).toContainText("points à dépenser ›");
+    for (const [name, chipName] of [["Grille", "Light"], ["Clavier", "Membrane"], ["Curseur", "Bloc"], ["Push", "Commits"], ["Décor", "Circuit"]]) {
+      await part(page, name).click();
+      await expect(part(page, name)).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator(".su-tray")).toHaveAttribute("aria-label", `Puces ${name}`);
+      await expect(page.locator(".su-tray .notion")).toHaveCount(4);
+      await expect(page.locator(".su-tray .notion.eq")).toHaveAttribute("aria-label", new RegExp(`^${chipName},.*branchée$`));
+      // la carte mère porte le nom de l'emplacement, jamais celui de la puce
+      await expect(part(page, name)).toContainText(name);
+    }
+    await expect(page.locator(".su-tray .notion").nth(1)).toHaveAttribute("aria-label", /verrouillée, 131\u00a0072 points$/);
+    await fits(page);
+  });
+
+  test("une puce verrouillée s'essaie sans jamais être enregistrée, même en quittant la page", async ({ page }) => {
+    await seed(page, { "progress:v1": records(1000) });
+    await page.goto("./#/setup");
+    await chip(page, "os98").click(); // Décor Fenêtres
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "os98");
+    await expect(page.locator(".su-buy")).toHaveCount(0); // pas assez de points : pas de bouton
+    await expect(page.locator(".su-price")).toContainText("131\u00a0072 pts");
+    expect(await stored(page)).toBeNull();
+    await part(page, "Grille").click(); // changer d'emplacement finit l'essai
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "git");
+    await chip(page, "zero").click();
+    await page.goto("./#/");
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "git");
+    expect(await stored(page)).toBeNull();
+    await page.goto("./#/setup");
+    await expect(part(page, "Grille")).toHaveAttribute("aria-label", "Grille : Light");
+  });
+
+  test("débloquer puis brancher : le solde descend, la puce reste après rechargement, Stats l'inscrit", async ({ page }) => {
+    await seed(page, { "progress:v1": records(50000) });
+    await page.goto("./#/setup");
+    expect(await balance(page)).toBe(50000);
+    await part(page, "Clavier").click();
+    await chip(page, "prod").click(); // un toucher seul ne dépense rien
+    await expect(page.getByRole("button", { name: "Débloquer Relais pour 32\u00a0768 points" })).toBeVisible();
+    expect(await stored(page)).toBeNull();
+    await page.getByRole("button", { name: /^Débloquer Relais/ }).click();
+    await expect(page.locator(".su-info .su-on")).toHaveText("✓ branchée");
+    await expect.poll(() => balance(page)).toBe(50000 - 32768);
+    await expect(part(page, "Clavier")).toHaveAttribute("aria-label", "Clavier : Relais");
+    const s = await stored(page);
+    expect(Object.keys(s.owned)).toEqual(["frappe-prod"]);
+    expect(s.plugged.frappe.v).toBe("prod");
+    await page.reload();
+    await expect(part(page, "Clavier")).toHaveAttribute("aria-label", "Clavier : Relais");
+    // le solde mène aux Stats, la flèche y ramène, Stats renvoie au Setup
+    await page.locator(".su-wallet").click();
+    await expect(page).toHaveURL(/#\/stats$/);
+    await expect(page.locator(".st-spend")).toHaveText(`${(50000 - 32768).toLocaleString("fr-FR").replace(/\s/g, "\u00a0")} à dépenser ›`);
+    await page.getByRole("tab", { name: "Historique" }).click();
+    const line = page.locator(".st-hist .st-spent");
+    await expect(line).toHaveCount(1);
+    await expect(line).toContainText("Relais");
+    await expect(line).toContainText("puce Clavier débloquée");
+    await expect(line).toContainText("−32\u00a0768");
+    await page.locator(".appnav .back").click();
+    await expect(page).toHaveURL(/#\/setup$/);
+    await page.goto("./#/stats");
+    await page.locator(".st-spend").click();
+    await expect(page).toHaveURL(/#\/setup$/);
+  });
+
+  test("une sélection = un vol, même avec des touchers rapides et un changement d'emplacement", async ({ page }) => {
+    await seed(page, { "progress:v1": records(100) });
+    await page.goto("./#/setup");
+    await part(page, "Push").click();
+    await countFlights(page);
+    await chip(page, "git").click(); // la puce déjà branchée vole aussi
+    await chip(page, "prod").click({ delay: 0 });
+    await chip(page, "os98").click({ delay: 0 });
+    await part(page, "Curseur").click();
+    await expect(page.locator(".su-tray")).toHaveAttribute("aria-label", "Puces Curseur");
+    await chip(page, "zero").click();
+    await expect.poll(() => flights(page)).toBe(4);
+    await page.waitForTimeout(1200);
+    expect(await flights(page)).toBe(4);
+    const s = await stored(page); // seule la puce Git a été branchée : rien de verrouillé enregistré
+    expect(s.owned).toEqual({});
+    expect(Object.entries(s.plugged).map(([k, v]) => [k, (v as { v: string }).v])).toEqual([["push", "git"]]);
+    await expect(page.locator(".su-fly")).toHaveCount(0);
+  });
+
+  test("univers complet : le démarrage n'arrive qu'avec la cinquième puce", async ({ page }) => {
+    const owned = Object.fromEntries(["decor", "theme", "frappe", "curseur", "push"].map((s, i) => [`${s}-os98`, i + 1]));
+    const plugged = Object.fromEntries(["decor", "theme", "frappe", "curseur"].map((s) => [s, { v: "os98", at: 1 }]));
+    await seed(page, { "progress:v1": records(300000), "setup:v1": { owned, plugged } });
+    await page.goto("./#/setup");
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "os98");
+    await part(page, "Grille").click();
+    await chip(page, "os98").click(); // déjà branchée : pas de démarrage
+    await page.waitForTimeout(900);
+    await expect(page.locator(".su-boot")).toHaveCount(0);
+    await part(page, "Push").click();
+    await chip(page, "os98").click();
+    const boot = page.locator(".su-boot");
+    await expect(boot).toContainText("Démarrage de Bureau 98");
+    await expect(boot).toContainText("Univers Bureau 98 complet");
+    await boot.click();
+    await expect(boot).toHaveCount(0);
+  });
+
+  test("le décor branché habille l'accueil et la partie, aussi après rechargement", async ({ page }) => {
+    await seed(page, { "progress:v1": records(300000), "setup:v1": { owned: { "decor-zero": 1, "theme-prod": 1 }, plugged: { decor: { v: "zero", at: 1 }, theme: { v: "prod", at: 1 } } } });
+    await page.goto("./#/");
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "zero");
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "zero");
+    const g = loadGrid("git", 1);
+    await page.goto(`./#/${g.theme}/${g.level}`);
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "zero");
+    await expect(page.locator(".game")).toHaveAttribute("data-cells", "prod");
+    await expect(page.locator(".game")).toHaveAttribute("data-cursor", "git");
+  });
+
+  test("animations réduites : pas de vol, la puce se branche tout de suite", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await seed(page, { "progress:v1": records(100000) });
+    await page.goto("./#/setup");
+    await countFlights(page);
+    await part(page, "Curseur").click();
+    await chip(page, "zero").click();
+    await page.getByRole("button", { name: /^Débloquer Prompt/ }).click();
+    await expect(part(page, "Curseur")).toHaveAttribute("aria-label", "Curseur : Prompt");
+    expect(await flights(page)).toBe(0);
+  });
+
+  test("accueil : Setup à côté de Notions, n/20 et point doré quand une puce est à portée", async ({ page }) => {
+    await seed(page, { "progress:v1": records(8192) });
+    await page.goto("./#/");
+    const setup = page.locator(".homenav a[href='#/setup']");
+    await expect(setup).toContainText("Setup");
+    await expect(setup).toContainText("5/20");
+    await expect(setup.locator(".ab-dot")).toHaveCount(1);
+    const notions = page.locator(".homenav a[href='#/notions']");
+    const [a, b] = [await notions.boundingBox(), await setup.boundingBox()];
+    expect(Math.abs(a!.y - b!.y)).toBeLessThan(4); // sur une ligne
+    await fits(page);
+    await setup.click();
+    await expect(page).toHaveURL(/#\/setup$/);
+  });
+
+  test("menu de l'avatar à 7 entrées ; Réglages : [à propos] juste avant [danger], qui reste la dernière", async ({ page }) => {
+    await seed(page, {});
+    await page.goto("./#/");
+    await page.locator(".appnav .ab-me, .appnav .ab-av").first().click();
+    await expect(page.getByRole("menuitem")).toHaveCount(7);
+    await expect(page.getByRole("menuitem", { name: /Notions|Patch notes|Setup/ })).toHaveCount(0);
+    await page.getByRole("menuitem", { name: "Réglages" }).click();
+    const titles = await page.locator(".pf-card > h2").allTextContents();
+    expect(titles.slice(-2)).toEqual(["[à propos]", "[danger]"]);
+    await expect(page.locator(".pf-foot")).toHaveCount(0);
+    await expect(page.locator(".pf-apropos a[href='./confidentialite.html']")).toBeVisible();
+    await page.locator(".pf-apropos a[href='#/patch-notes']").click();
+    await expect(page).toHaveURL(/#\/patch-notes$/);
+    await page.goto("./#/");
+    await expect(page.locator("a[href='./confidentialite.html']")).toBeVisible(); // Google OAuth : le lien reste en bas de l'accueil
+  });
+
+  test("git reset --hard : les puces se reverrouillent et Git se rebranche", async ({ page }) => {
+    await seed(page, { "progress:v1": records(300000), "setup:v1": { owned: { "decor-zero": 1 }, plugged: { decor: { v: "zero", at: 1 } } } });
+    await page.goto("./#/reglages");
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "zero");
+    await expect(page.locator(".pf-danger")).toContainText("puces du Setup");
+    await page.locator(".pf-reset").click();
+    await page.locator(".pf-reset").click();
+    await expect(page.locator(".pf-reset-out")).toContainText("HEAD is now at");
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "git"); // sans changer d'écran
+    await page.goto("./#/setup");
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "git");
+    expect(await balance(page)).toBe(0);
+    await expect(page.locator(".homenav")).toHaveCount(0);
+    expect(await stored(page)).toEqual({ owned: {}, plugged: {} });
+  });
+}
