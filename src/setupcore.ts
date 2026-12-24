@@ -26,13 +26,13 @@ export interface Item {
   price: number;
 }
 
-/** Les prix, en un seul endroit : ils pourront être ajustés. Git est offert. */
+/** Les prix, en un seul endroit : ils pourront être ajustés. Git est offert. #497 Doublés avec le barème v4 : autant de grilles qu'avant par puce. */
 export const SLOTS: { id: Slot; label: string; color: string; price: number }[] = [
-  { id: "decor", label: "Décor", color: "#f0b429", price: 131072 },
-  { id: "theme", label: "Grille", color: "#58a6ff", price: 32768 },
-  { id: "frappe", label: "Clavier", color: "#f0883e", price: 32768 },
-  { id: "curseur", label: "Curseur", color: "#3fb950", price: 8192 },
-  { id: "push", label: "Push", color: "#a371f7", price: 8192 },
+  { id: "decor", label: "Décor", color: "#f0b429", price: 262144 },
+  { id: "theme", label: "Grille", color: "#58a6ff", price: 65536 },
+  { id: "frappe", label: "Clavier", color: "#f0883e", price: 65536 },
+  { id: "curseur", label: "Curseur", color: "#3fb950", price: 16384 },
+  { id: "push", label: "Push", color: "#a371f7", price: 16384 },
 ];
 
 export const UNIS: { id: Uni; name: string }[] = [

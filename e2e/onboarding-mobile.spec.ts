@@ -47,7 +47,7 @@ test("téléphone 360 px : les bulles évitent le mot en cours et le clavier", a
   await expect(tip).toContainText("6/9");
   await check();
   const badge = page.locator(".cx-tag");
-  await expect(badge).toContainText("merge 3 commits +50");
+  await expect(badge).toContainText("merge 3 commits +360"); // #497 × combo : 5e mot d'affilée, ×3
   expect(overlap((await tip.boundingBox())!, (await badge.boundingBox())!)).toBe(0);
   await page.screenshot({ path: test.info().outputPath("cascade.png") });
   const skip = (await page.getByRole("button", { name: "Passer" }).boundingBox())!;

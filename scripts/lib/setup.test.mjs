@@ -9,25 +9,25 @@ import { emptySave, mergeSaves, parseSaveDoc, SAVE_SCHEMA } from "../../src/sync
 const relais = itemOf("frappe", "prod");
 const baie = itemOf("decor", "prod");
 
-test("20 puces, Git offert et branché par défaut, un univers coûte 212 992 points", () => {
+test("20 puces, Git offert et branché par défaut, un univers coûte 425 984 points (#497 prix doublés avec le barème v4)", () => {
   assert.equal(CHIP_COUNT, 20);
   const s = emptySetup();
   assert.equal(countOwned(s), 5);
   assert.deepEqual(pluggedAll(s), { decor: "git", theme: "git", frappe: "git", curseur: "git", push: "git" });
-  assert.equal(ITEMS.filter((i) => i.id === "prod").reduce((n, i) => n + i.price, 0), 212992);
+  assert.equal(ITEMS.filter((i) => i.id === "prod").reduce((n, i) => n + i.price, 0), 425984);
 });
 
 test("solde : total gagné moins les puces débloquées", () => {
-  const s = unlock(emptySetup(), relais, 40000, 1);
+  const s = unlock(emptySetup(), relais, 80000, 1);
   assert.ok(s);
-  assert.equal(spent(s), 32768);
-  assert.equal(balance(40000, s), 40000 - 32768);
+  assert.equal(spent(s), 65536);
+  assert.equal(balance(80000, s), 80000 - 65536);
 });
 
 test("déblocage refusé sans assez de points, ou déjà débloquée", () => {
-  assert.equal(unlock(emptySetup(), relais, 32767, 1), null);
-  const s = unlock(emptySetup(), relais, 32768, 1);
-  assert.equal(balance(32768, s), 0);
+  assert.equal(unlock(emptySetup(), relais, 65535, 1), null);
+  const s = unlock(emptySetup(), relais, 65536, 1);
+  assert.equal(balance(65536, s), 0);
   assert.equal(unlock(s, relais, 1e9, 2), null);
   assert.equal(unlock(s, itemOf("frappe", "git"), 1e9, 2), null);
 });
@@ -49,13 +49,13 @@ test("on mélange les univers ; l'univers complet n'arrive qu'avec la cinquième
 });
 
 test("puce à portée : une verrouillée coûte moins que le solde", () => {
-  assert.equal(affordable(8191, emptySetup()), false);
-  assert.equal(affordable(8192, emptySetup()), true);
+  assert.equal(affordable(16383, emptySetup()), false);
+  assert.equal(affordable(16384, emptySetup()), true);
 });
 
 test("deux appareils : toutes les puces, le dernier branchement gagne, solde jamais sous 0", () => {
-  const a = plug(unlock(emptySetup(), relais, 40000, 10), relais, 20);
-  const b = plug(unlock(emptySetup(), baie, 140000, 5), baie, 30);
+  const a = plug(unlock(emptySetup(), relais, 80000, 10), relais, 20);
+  const b = plug(unlock(emptySetup(), baie, 280000, 5), baie, 30);
   const bBeige = plug(unlock(b, itemOf("frappe", "os98"), 1e6, 6), itemOf("frappe", "os98"), 15);
   const m = mergeSetup(a, bBeige);
   assert.deepEqual(Object.keys(m.owned).sort(), ["decor-prod", "frappe-os98", "frappe-prod"]);

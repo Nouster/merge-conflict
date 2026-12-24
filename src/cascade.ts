@@ -3,7 +3,7 @@
 import { h } from "./dom";
 import { octicon } from "./octicons";
 import { reducedMotion, vibrate, type Box, type FxLayer } from "./fx";
-import { linkPoints, linkShares, linksOf } from "./scorecore";
+import { cascadePoints, linkShares, linksOf } from "./scorecore";
 import { sound } from "./audio";
 
 interface CascadeCell {
@@ -31,6 +31,8 @@ export interface CascadeHost {
   typing(): HTMLElement | null;
   /** `share` points arrivent au score. */
   land(share: number): void;
+  /** #497 Combo que le mot aurait s'il était validé maintenant : la pastille montre le bonus déjà multiplié. */
+  mult(w: CascadeWord): number;
 }
 
 /** À partir de 3 liaisons : « octopus merge » ; de 5 : « cthulhu merge » (le mot de Linus Torvalds pour un merge démesuré). */
@@ -111,7 +113,8 @@ export class Cascade {
     }
     const n = w ? this.links(w).length : 0;
     if (!w || !n || !this.g.root.isConnected) return this.hideTag();
-    const id = `${w.index}:${n}`;
+    const m = this.g.mult(w);
+    const id = `${w.index}:${n}:${m}`;
     if (this.tag?.id !== id) {
       this.hideTag();
       const el = h(
@@ -119,7 +122,7 @@ export class Cascade {
         { class: `cx-tag t${Math.min(n, 6)}`, "aria-hidden": "true" },
         mergeIcon(),
         `merge ${commits(n)} `,
-        h("b", {}, `+${linkPoints(n)}`),
+        h("b", {}, `+${cascadePoints(n, m)}`),
         h("span", { class: "dots" }, ...Array.from({ length: n }, () => h("i"))),
       );
       this.g.fx.el.append(el);
@@ -181,7 +184,7 @@ export class Cascade {
    * Après un mot juste : sa pipeline (`end` ms) va à son terme, puis les liaisons explosent une à une.
    * Renvoie le temps à attendre (ms) avant que l'écran soit de nouveau libre.
    */
-  play(w: CascadeWord, links: Link[], end: number): number {
+  play(w: CascadeWord, links: Link[], end: number, mult = 1): number {
     const n = links.length, still = reducedMotion();
     const last = end + REST + (n - 1) * GAP;
     let total = end + 500; // sans liaison : le temps de lire « build passing »
@@ -193,7 +196,7 @@ export class Cascade {
     this.hideTag();
     if (!n) return total;
     if (still) {
-      this.stamp(w, links, true);
+      this.stamp(w, links, true, mult);
       return total;
     }
 
@@ -208,16 +211,16 @@ export class Cascade {
       root.classList.add("cx-clip"); // rien ne dépasse de l'écran pendant les secousses
       for (const l of links) cells.get(l.cell)!.el.append(h("span", { class: "cx-arm", "aria-hidden": "true" }));
     });
-    linkShares(n).forEach((pts, i) => later(end + REST + i * GAP, () => this.explode(layer, links[i], i, pts)));
+    linkShares(n, mult).forEach((pts, i) => later(end + REST + i * GAP, () => this.explode(layer, links[i], i, pts)));
     if (n >= CTHULHU) {
       const veil = h("span", { class: "cx-veil" });
       later(last + VEIL_AT, () => layer.prepend(veil));
       later(last + CTHULHU_AT, () => {
         veil.classList.add("out");
         this.goldenWave(layer, w);
-        this.stamp(w, links, false);
+        this.stamp(w, links, false, mult);
       });
-    } else if (n >= OCTOPUS) later(last + OCTOPUS_AT, () => this.stamp(w, links, false));
+    } else if (n >= OCTOPUS) later(last + OCTOPUS_AT, () => this.stamp(w, links, false, mult));
     later(Math.max(total, last + LAND) + 300, () => {
       layer.remove();
       this.layers.delete(layer);
@@ -341,8 +344,8 @@ export class Cascade {
     sound.sfx("cthulhu");
   }
 
-  /** Tampon sur le mot, avec un tentacule vers chaque mot relié ; `still` : sans animation, juste le total. */
-  private stamp(w: CascadeWord, links: Link[], still: boolean) {
+  /** Tampon sur le mot, avec un tentacule vers chaque mot relié ; `still` : sans animation, juste le total (× combo `mult`, #497). */
+  private stamp(w: CascadeWord, links: Link[], still: boolean, mult: number) {
     const { fx, cells } = this.g;
     const n = links.length, rare = n >= CTHULHU;
     const box = fx.union(w.cells.map((k) => cells.get(k)!.el));
@@ -350,7 +353,7 @@ export class Cascade {
       "div",
       { class: `cx-stamp${still ? " still" : ""}${rare ? " rare" : ""}` },
       n >= OCTOPUS ? h("span", { class: "cx-name" }, mergeIcon(), rare ? "cthulhu merge" : "octopus merge") : null,
-      h("span", { class: "cx-sub" }, `${commits(n)} `, h("b", {}, `+${linkPoints(n)}`)),
+      h("span", { class: "cx-sub" }, `${commits(n)} `, h("b", {}, `+${cascadePoints(n, mult)}`)),
     );
     fx.el.append(el);
     const place = (mid: number, size: number, room: number) => Math.max(0, Math.min(room - size, mid - size / 2));

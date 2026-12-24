@@ -96,11 +96,11 @@ test("les points du mot s'envolent avec le multiplicateur, et le score finit sur
   const [a, b] = ordered(g);
   await open(page, g);
   await solveWord(page, g, a);
-  const ptsA = 50 + 10 * a.answer.length;
+  const ptsA = 80 + 10 * a.answer.length; // #497 niveau 2
   await expect(page.locator(".pfx-tag", { hasText: `+${ptsA}` })).toBeVisible();
   await expect(page.locator(".pfx-tag .fx-mult")).toHaveCount(0); // ×1 : pas de multiplicateur affiché
   await solveWord(page, g, b);
-  const ptsB = Math.round((50 + 10 * b.answer.length) * 1.5);
+  const ptsB = Math.round((80 + 10 * b.answer.length) * 1.5);
   const fly = page.locator(".pfx-tag", { hasText: `+${ptsB}` });
   await expect(fly).toBeVisible();
   await expect(fly.locator(".fx-mult")).toHaveText("×1.5");

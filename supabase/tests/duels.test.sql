@@ -71,6 +71,7 @@ begin
   assert d->>'status' = 'open', 'open';
   assert d->>'owner' like 'rebase_queen#%', 'owner';
   assert (d->>'score')::int = 800 and (d->>'mystery_ms')::int = 50000, 'frozen run';
+  assert (d->>'version')::int = 1, 'version of the link run';
   assert jsonb_array_length(d->'word_times_ms') = 8, 'word times';
   assert d::text !~ 'a1111111', 'no player id leaks';
 
@@ -229,5 +230,27 @@ do $$ begin
   reset role;
 end $$;
 commit;
+
+-- #497 Un lien créé avec l'ancien barème garde sa version (le jeu le refuse) ; deux runs de versions différentes ne se comparent pas.
+insert into public.grids values ('du-9', 'git', 1, 1000, 20000) on conflict (id) do nothing;
+do $$
+declare
+  a text := 'a1111111-1111-1111-1111-111111111111';
+  b text := 'a2222222-2222-2222-2222-222222222222';
+  cd text;
+begin
+  perform pg_temp.sub(a);
+  set local role authenticated;
+  perform public.submit_run('du-9', 1, 800, 60000, null, 3, null, 't', 'cv-1');
+  cd := public.create_duel('cv-1')->>'code';
+  reset role;
+  update public.grids set version = 2, max_score = 2000 where id = 'du-9';
+  perform pg_temp.sub(b);
+  set local role authenticated;
+  assert (public.get_duel(cd)->>'version')::int = 1, 'link keeps the version of its run';
+  perform public.submit_run('du-9', 2, 1500, 60000, null, 3, null, 't', 'cv-2');
+  reset role;
+  perform pg_temp.refused(format($q$select public.close_duel(%L, 'cv-2')$q$, cd), 'wrong grid version');
+end $$;
 
 \echo 'SQL duels tests passed'

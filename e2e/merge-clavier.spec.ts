@@ -28,14 +28,14 @@ test("saisie : ouverte par la pastille, « git push » actif une fois les cases 
   await expect(page.locator(".merge-chip")).toBeVisible();
 });
 
-test("mauvais mot : −100, ligne « rejected » dans la saisie, qui reste ouverte", async ({ page }) => {
+test("mauvais mot : −200, ligne « rejected » dans la saisie, qui reste ouverte", async ({ page }) => {
   await open(page, g);
   await openMerge(page);
   await page.keyboard.type(wrong);
   await page.locator(".push-bar").click();
-  await expect(page.locator(".merge-err")).toHaveText(`! [rejected] (${wrong}) · −100`);
+  await expect(page.locator(".merge-err")).toHaveText(`! [rejected] (${wrong}) · −200`);
   await expect(page.locator(".merge-bar")).toBeVisible();
-  expect(await score(page)).toBe(-100);
+  expect(await score(page)).toBe(-200);
 });
 
 test("bon mot avant la fin : carte au premier plan, puis retour à la grille", async ({ page }) => {

@@ -58,7 +58,7 @@ function jouer() {
   return [
     p('Le <b class="gh-g">combo</b> : des mots justes d\'affilée valent plus.'),
     ...combo(),
-    p('Niveau 1 : lettres fausses en <span class="gh-r">rouge</span>, sans point perdu. Niveau 2 : rouge et −50. Niveau 3 : juste ou faux, −50.', "gh-m"),
+    p('Niveau 1 : lettres fausses en <span class="gh-r">rouge</span>, sans point perdu. Niveau 2 : rouge et −100. Niveau 3 : juste ou faux, −100.', "gh-m"),
   ];
 }
 
@@ -66,11 +66,11 @@ const line = (mark: string, cls: string, text: string) => html("gx-li", `<b clas
 
 function compter() {
   return [
-    p('Un mot trouvé rapporte 50 points, plus 10 points par lettre. COMMIT vaut donc <b class="gh-o">110 points</b>, et jusqu\'à <b class="gh-o">330</b> avec le combo.'),
-    line("−50", "gh-r", "Aux niveaux 2 et 3, un mot faux te fait perdre 50 points."),
-    line("+300", "gh-o", "Un mot qui croise des mots déjà trouvés gagne un bonus : 10 points pour un seul, jusqu'à 300 pour six."),
-    line("◆", "gh-o", "Un jeton te permet de révéler une lettre. Avec deux jetons, tu révèles un mot entier, mais il ne rapporte aucun point. Chaque jeton gardé à la fin vaut 100 points."),
-    line("+1000", "gh-o", "Merge final. Trouve le mot caché dans les cases dorées : il rapporte de 300 à 1000 points. Moins tu as validé de cases, plus tu gagnes."),
+    p('Un mot trouvé rapporte 50 points au niveau 1, 80 au niveau 2 et 110 au niveau 3, plus 10 points par lettre. Au niveau 1, COMMIT vaut donc <b class="gh-o">110 points</b>, et jusqu\'à <b class="gh-o">330</b> avec le combo.'),
+    line("−100", "gh-r", "Aux niveaux 2 et 3, un mot faux te fait perdre 100 points."),
+    line("+420", "gh-o", "Un mot qui croise des mots déjà trouvés gagne un bonus, multiplié par le combo : 20 points pour un seul, jusqu'à 420 pour six."),
+    line("◆", "gh-o", "Un jeton te permet de révéler une lettre. Avec deux jetons, tu révèles un mot entier, mais il ne rapporte aucun point. Chaque jeton gardé à la fin vaut 200 points."),
+    line("+4000", "gh-o", "Merge final. Trouve le mot caché dans les cases dorées : il rapporte de 2500 à 4000 points. Moins tu as validé de cases, plus tu gagnes."),
   ];
 }
 

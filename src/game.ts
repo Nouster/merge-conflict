@@ -16,11 +16,11 @@ import { recordWord } from "./wordhistory";
 import { checkPromotion } from "./grades";
 import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
-import { linkPoints } from "./scorecore";
+import { cascadePoints, wordBase } from "./scorecore";
 import { HIT_AT, flyPoints, mergeFinale } from "./pointsfx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
-import { TOKEN_POINTS, comboReward, lintPrice, openingTokens } from "./tokencore";
+import { TOKEN_POINTS, comboReward, lintPrice, openingTokens, tokenRoom } from "./tokencore";
 import { DebugMenu } from "./debugmenu";
 import { comboTip, errorsTip, scoreTip, tokensTip, type HudTip } from "./hudtipcore";
 import { SAVE_VERSION, parseSave, worthSaving, type GameSave } from "./savecore";
@@ -241,15 +241,6 @@ export class Game {
     // Hotfix : mêmes règles que le niveau, jetons selon le grade
     this.rules = hotfix ? { ...rules, tokens: hotfix.tokens } : opts.tokens !== undefined ? { ...rules, tokens: opts.tokens } : rules;
     this.tokens = this.rules.tokens;
-    // #214 Les ◆ gagnées avec les notions testées s'ajoutent aux jetons de la grille suivante (ni Hotfix, ni git init)
-    if (!hotfix && opts.tokens === undefined) {
-      this.bonusTokens = takeBonusTokens();
-      // #277 Plafond de 5 en main : l'excédent des notions testées devient des points
-      const o = openingTokens(this.tokens, this.bonusTokens);
-      this.tokens = o.tokens;
-      this.openingPoints = o.points;
-      this.bonusKept = Math.max(0, o.tokens - this.rules.tokens);
-    }
     this.root = h("div", { class: hotfix ? "game hotfix" : "game" });
     this.build();
   }
@@ -261,10 +252,12 @@ export class Game {
     // #273 Fermer l'onglet ou recharger garde aussi la grille en cours
     if (this.opts.resume && !this.hotfix) window.addEventListener("pagehide", this.persist);
     const saved = this.opts.resume && !this.hotfix ? parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length) : null;
+    // #214 Les ◆ gagnées avec les notions testées s'ajoutent aux jetons de la grille (ni Hotfix, ni git init).
+    // #497 Plafond de 5 en main : seules celles qui tiennent sont prises, les autres restent en réserve pour la grille suivante.
+    if (!this.hotfix && this.opts.tokens === undefined) this.bonusTokens = takeBonusTokens(tokenRoom(saved ? saved.tokens : this.tokens));
     if (saved) this.applySave(saved);
-    else if (this.openingPoints) {
-      this.score += this.openingPoints;
-      this.shownScore = this.score;
+    else if (this.bonusTokens) {
+      this.tokens += this.bonusTokens;
       this.refreshStats();
     }
     // Le navigateur n'autorise le son qu'après un geste du joueur : la musique part alors (mute.ts)
@@ -273,8 +266,8 @@ export class Game {
     this.emit({ type: "start", level: this.grid.level });
     this.opts.duel?.start(this.elapsedMs);
     if (this.bonusTokens) {
-      const kept = this.bonusKept, extra = this.openingPoints;
-      this.flashGauge(extra ? `◆ plein : ${kept ? `+${kept} jeton${kept > 1 ? "s" : ""} et ` : ""}+${extra} points` : `notions testées : +${kept} jeton${kept > 1 ? "s" : ""} ◆`, "tok");
+      const n = this.bonusTokens;
+      this.flashGauge(`notions testées : +${n} jeton${n > 1 ? "s" : ""} ◆`, "tok");
     }
   }
 
@@ -328,11 +321,9 @@ export class Game {
     this.streak = s.streak;
     this.bestStreak = s.bestStreak;
     this.errors = s.errors;
-    // les ◆ gagnées depuis s'ajoutent, sous le plafond ; l'excédent devient des points
-    const o = openingTokens(s.tokens, this.bonusTokens);
-    this.tokens = o.tokens;
-    this.tokenSlots = Math.max(s.tokenSlots ?? this.rules.tokens, o.tokens);
-    this.score += o.points;
+    // les ◆ gagnées depuis s'ajoutent, sous le plafond (#497 le reste attend en réserve)
+    this.tokens = openingTokens(s.tokens, this.bonusTokens).tokens;
+    this.tokenSlots = Math.max(s.tokenSlots ?? this.rules.tokens, this.tokens);
     this.comboTokenGiven = s.comboToken === true;
     this.topRun = s.topRun;
     this.tokenEarned = s.tokenEarned;
@@ -390,9 +381,6 @@ export class Game {
 
   /** #214 Jetons ◆ gagnés avec les notions testées, ajoutés à cette grille. */
   private bonusTokens = 0;
-  /** #277 Ceux qui tiennent sous le plafond, et les points de l'excédent. */
-  private bonusKept = 0;
-  private openingPoints = 0;
   /** #277 Le jeton de combo de la grille est déjà tombé (les séries suivantes rapportent des points). */
   private comboTokenGiven = false;
 
@@ -618,6 +606,7 @@ export class Game {
         cells: this.cells,
         words: this.words,
         score: this.stats.score,
+        mult: (w) => (w.cells.some((k) => this.cells.get(k)!.revealed) ? 1 : SCORE.combo[Math.min(this.streak + 1, SCORE.combo.length - 1)]),
         typing: () => (getComputedStyle(this.typing).position === "fixed" ? this.typing : null),
         land: (share) => {
           this.land(share);
@@ -1281,6 +1270,7 @@ export class Game {
     this.topRun = 0;
     this.score -= penalty;
     this.refreshStats(delay);
+    this.refreshCascade(); // #497 la pastille montre le bonus au nouveau combo
   }
 
   private solve(w: WordState, mode: "normal" | "revealed" = "normal") {
@@ -1299,7 +1289,7 @@ export class Game {
       this.streak = 0;
       this.topRun = 0;
     } else {
-      const base = SCORE.wordBase + SCORE.perLetter * w.answer.length;
+      const base = wordBase(w.answer.length, this.grid.level);
       if (anyRevealed) {
         this.streak = 0;
         this.topRun = 0;
@@ -1315,9 +1305,11 @@ export class Game {
         }
       }
     }
-    // #481 Cascade : un bonus selon le nombre de mots déjà trouvés que celui-ci relie (jamais pour un mot révélé)
+    // #481 Cascade : un bonus selon le nombre de mots déjà trouvés que celui-ci relie (jamais pour un mot révélé).
+    // #497 × le combo du mot : ×1 pour un mot aidé d'une lettre, dont le combo vient de repartir à zéro.
     const links = mode === "revealed" ? [] : (this.cascade?.links(w) ?? []);
-    const linkPts = linkPoints(links.length);
+    const linkMult = this.multiplier();
+    const linkPts = cascadePoints(links.length, linkMult);
     this.score += pts + linkPts;
     // #449 Les points volent : le score affiché ne monte qu'à l'arrivée des icônes
     if (pts && !reducedMotion()) {
@@ -1344,7 +1336,7 @@ export class Game {
     }
     this.lightCircuit(end);
     this.refreshStats(end);
-    const cascadeMs = this.cascade?.play(w, links, end) ?? 0;
+    const cascadeMs = this.cascade?.play(w, links, end, linkMult) ?? 0;
     this.paintMystery();
     this.emit({ type: "solved", index: w.index, revealed: mode === "revealed" });
 
@@ -1528,6 +1520,7 @@ export class Game {
     cell.state = "revealed";
     this.paintCell(cell);
     this.emit({ type: "reveal" });
+    this.refreshCascade(); // #497 mot aidé : sa cascade repasse à ×1
     const before = this.current.word;
     this.afterChange(cell);
     if (!this.finished && this.current.word === before) this.step(1);
@@ -1540,7 +1533,7 @@ export class Game {
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
     const typed = w.cells.map((c) => this.cells.get(c)!).filter((c) => c.value && !this.isLocked(c.key));
     if (!typed.length) return this.showToast("Remplis au moins une lettre avant de linter.");
-    const price = lintPrice(this.tokens, Boolean(this.hotfix));
+    const price = lintPrice(this.tokens, Boolean(this.hotfix), this.multiplier());
     if (price.tokens > this.tokens) return this.showToast(`<span class="danger">Plus assez de jetons de debug.</span>`);
     this.tokens -= price.tokens;
     this.score -= price.points;
@@ -1891,7 +1884,7 @@ export class Game {
     this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(this.tokenSlots - this.tokens) || "—";
     this.stats.errors.textContent = String(this.errors);
     this.refreshHudTip();
-    this.debug.refresh(this.tokens, this.finished);
+    this.debug.refresh(this.tokens, this.finished, this.multiplier());
   }
 
   // ───────────────────────────── animations

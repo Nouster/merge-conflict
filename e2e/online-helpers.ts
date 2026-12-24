@@ -21,7 +21,7 @@ export interface FakeRuns {
 
 /** #349 Le run figé d'un ami (rebase_queen) sur la grille poo-1 : 8 mots, merge final à 0:20. */
 export const DUEL_OPEN = {
-  status: "open", code: "K7Q2M", grid_id: "poo-1", version: 1, owner: "rebase_queen#2222",
+  status: "open", code: "K7Q2M", grid_id: "poo-1", version: 2, owner: "rebase_queen#2222",
   score: 2310, duration_ms: 90_000, mystery_ms: 20_000,
   word_times_ms: [3000, 6000, 10_000, 15_000, 25_000, 40_000, 55_000, 70_000], expires_at: "2027-01-01T00:00:00Z",
 };
