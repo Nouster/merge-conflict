@@ -206,10 +206,12 @@ export function setupTests() {
   test("git reset --hard : les puces se reverrouillent et Git se rebranche", async ({ page }) => {
     await seed(page, { "progress:v1": records(300000), "setup:v1": { owned: { "decor-zero": 1 }, plugged: { decor: { v: "zero", at: 1 } } } });
     await page.goto("./#/reglages");
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "zero");
     await expect(page.locator(".pf-danger")).toContainText("puces du Setup");
     await page.locator(".pf-reset").click();
     await page.locator(".pf-reset").click();
     await expect(page.locator(".pf-reset-out")).toContainText("HEAD is now at");
+    await expect(page.locator("html")).toHaveAttribute("data-uni", "git"); // sans changer d'écran
     await page.goto("./#/setup");
     await expect(page.locator("html")).toHaveAttribute("data-uni", "git");
     expect(await balance(page)).toBe(0);

@@ -15,6 +15,7 @@ import { fichesOf } from "./fiche";
 import { isNotionUnlocked, resetNotions } from "./notions";
 import { loadProgress, resetProgress } from "./storage";
 import { resetSetup } from "./setupkit";
+import { applyUni } from "./univers";
 import { pointsCard } from "./pointscard";
 import { careerCard, rankPill, resetGrade } from "./grades";
 import { badgesCard, resetBadges } from "./badges";
@@ -542,6 +543,7 @@ function resetRow() {
     resetTitles();
     resetSeen();
     resetSetup(); // #493 plus de records, donc plus de points : les puces se reverrouillent
+    applyUni(); // le décor Git revient tout de suite, sans changer d'écran
     countReset(); // #405 remise à zéro sur tous les appareils
     void requestSync(false);
     armed = false;
