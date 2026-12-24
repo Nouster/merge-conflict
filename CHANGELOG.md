@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## v2.3.0 · Notions Pipeline
 
+- feat: The git init tutorial now teaches the cascade: a fifth word, HEAD, a new hint before your last word and a first octopus merge
 - feat: The home music now follows you into the Notions page: softer there, it reacts to reading a card, answering and git push, with a few new chimes
 - feat: The Notions page becomes a collection of chips, one logo per branch: run a pipeline of 5 true/false questions, then git push to light them up, with a golden cascade that fills your ◆ gauge. 5 tested notions still earn +1 ◆
 - feat: A gold dot on the Notions button and on each branch shows where you have notions to test

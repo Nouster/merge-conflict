@@ -45,7 +45,7 @@ export function openThemes(root) {
   return new Set(JSON.parse(readFileSync(join(root, "src", "branches.json"), "utf8")).filter((t) => t.available).map((t) => t.id));
 }
 
-/** Mots du tutoriel git init (src/gitinit.ts) absents des grilles : [thème, mot, niveau]. */
+/** Mots du tutoriel git init (src/initgrid.ts) absents des grilles : [thème, mot, niveau]. */
 export const TUTORIAL_WORDS = [["git", "GIT", 1]];
 
 /** Tous les mots des grilles (et merges finaux), par thème : mot → niveau de sa première apparition. */
