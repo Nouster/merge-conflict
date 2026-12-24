@@ -423,6 +423,8 @@ dialog.end h2::before { content: none; }
 }
 /* ───────── Animations (pipeline, conflit, pull request) */
 .board-wrap { position: relative; width: 100%; max-width: min(calc(var(--cols) * 2.9rem), 100%); }
+/* #509 Sur téléphone, une grille étroite garde la taille de case d'une grille de 12 colonnes et se centre (sauf la mini grille du git init) */
+@media (max-width: 600px) { .game:not(:has(.init-skip)) .board-wrap { max-width: calc(var(--cols) / max(var(--cols), 12) * 100%); } }
 .fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
 .cell.fx-job { animation: fxjob 0.45s both; }
 @keyframes fxjob { 0% { background: #cfe3ff; color: #0d1117; box-shadow: none; } 15%, 75% { background: #fff8c5; color: #0d1117; box-shadow: inset 0 0 0 3px #d29922; } }
