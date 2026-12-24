@@ -236,9 +236,35 @@ button.su-cpu { padding: 0; cursor: pointer; color: #e6edf3; font: inherit; flex
 @keyframes su-unlock { 40% { transform: scale(1.35); opacity: 1; } 70% { transform: scale(1.2); opacity: 1; } 100% { transform: translateY(-14px) scale(.8); opacity: 0; } }
 .su-lock.shake { animation: su-shake .36s; } @keyframes su-shake { 25% { transform: rotate(-16deg); } 50% { transform: rotate(14deg); } 75% { transform: rotate(-8deg); } }
 .deny { animation: su-deny .48s; } @keyframes su-deny { 0%, 45% { box-shadow: 0 0 0 3px #f85149, 0 0 22px #f85149; } 100% { box-shadow: 0 0 0 3px transparent; } }
-.su-buy { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 48px; padding: 0 8px; border: 0; border-radius: 8px; background: #238636; color: #fff; font: 700 .88rem var(--sans); cursor: pointer; } .su-buy:hover { filter: brightness(1.12); } .su-buy:active { transform: translateY(1px); }
-[data-uni="zero"] .su-buy { background: #c6ff3d; color: #0b0b0b; } [data-uni="os98"] .su-buy { background: #c0c0c0; color: #000; box-shadow: var(--up); outline: 1px solid #000; }
-@media (max-width: 699px) { .su-buy { min-height: 44px; font-size: .82rem; gap: 5px; } }
+/* « Souder la puce » : un corps de puce, huit broches de chaque côté, à maintenir */
+.su-chip { --bg: #1b2028; --fill: #f0b429; --ink: #e6edf3; --ink2: #0d1117; --edge: #4a535e; --rad: 10px; position: relative; width: 100%; padding: 7px 0; }
+.su-chip[data-world="os98"] { --bg: #c0c0c0; --fill: #000080; --ink: #000; --ink2: #fff; --edge: #000; --rad: 0px; }
+.su-chip[data-world="zero"] { --bg: #0b0b0b; --fill: #c6ff3d; --ink: #c6ff3d; --ink2: #0b0b0b; --edge: #c6ff3d; --rad: 0px; }
+.su-chip.done { --fill: #3fb950; --edge: #3fb950; --glow: 24px !important; }
+.su-buy { position: relative; display: block; width: 100%; height: 52px; padding: 0; overflow: hidden; border: 1px solid var(--edge); border-radius: var(--rad); background: var(--bg); box-shadow: 0 0 var(--glow, 0px) color-mix(in srgb, var(--fill) 55%, transparent); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.su-chip.holding .su-buy { border-color: var(--fill); } .su-chip.jit .su-buy { animation: su-jit .12s infinite; } @keyframes su-jit { 25% { transform: translate(1px, 0); } 75% { transform: translate(-1px, .5px); } }
+.su-fill { position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); background: var(--fill); }
+.su-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; white-space: nowrap; color: var(--ink); font: 800 .875rem/1.25 var(--mono); }
+.su-face > span { display: flex; align-items: center; gap: 6px; } .su-face small { font: 600 .6875rem var(--mono); }
+.su-face.ink2 { color: var(--ink2); clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); } .su-chip.done .su-face { color: #0d1117; }
+.su-pins { position: absolute; left: 12px; right: 12px; display: flex; justify-content: space-between; } .su-pins.top { top: 0; } .su-pins.bottom { bottom: 0; }
+.su-pins i { width: 6px; height: 7px; border-radius: 1px; background: #4a525c; } .su-pins i.on { background: #e9c46a; } .su-chip.done .su-pins i { background: #3fb950; }
+.su-sparks { display: none; } .su-chip.jit .su-sparks { display: inline; }
+.su-sparks i { position: absolute; left: var(--p); top: 8px; width: 3px; height: 3px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 6px 2px #f0b429; opacity: 0; --x: 10px; --y: -10px; animation: su-spark .3s infinite; }
+.su-sparks i:nth-child(2) { top: 26px; --x: 14px; --y: 2px; animation-delay: .1s; } .su-sparks i:nth-child(3) { top: 42px; --x: 8px; --y: 11px; animation-delay: .2s; }
+@keyframes su-spark { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(var(--x), var(--y)); } }
+.su-toast { position: absolute; z-index: 6; left: 50%; bottom: calc(100% + 2px); transform: translateX(-50%); padding: 7px 10px; border: 1px solid #f0b429; border-radius: 8px; background: #0d1117; color: #e6edf3; font: 700 .75rem var(--mono); white-space: nowrap; pointer-events: none; } .su-toast:empty { opacity: 0; }
+.su-fx { position: fixed; z-index: 60; pointer-events: none; }
+.su-bit { width: 8px; height: 8px; margin: -4px; border-radius: 2px; animation: su-bit .75s cubic-bezier(.15, .7, .3, 1) both; } .su-bit.long { width: 12px; height: 5px; }
+@keyframes su-bit { 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(220deg) scale(.4); } }
+.su-ring { width: 80px; height: 80px; margin: -40px; border: 3px solid; border-radius: 50%; animation: su-ring .6s ease-out both; } @keyframes su-ring { 0% { opacity: 1; transform: scale(.2); } 100% { opacity: 0; transform: scale(2.2); } }
+.su-rise { transform: translate(-50%, -50%); color: #3fb950; font: 800 1rem var(--mono); white-space: nowrap; text-shadow: 0 1px 4px #000; animation: su-rise .9s ease-out both; } @keyframes su-rise { 0% { opacity: 0; translate: 0 14px; } 20% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; translate: 0 -30px; } }
+.su-flash { inset: 0; background: #fff; animation: su-flash .35s ease-out both; } @keyframes su-flash { from { opacity: .22; } to { opacity: 0; } }
+.su-mobo.quake { animation: su-quake .4s both; } @keyframes su-quake { 20% { translate: -4px 2px; } 40% { translate: 4px -2px; } 60% { translate: -3px -1px; } 80% { translate: 2px 1px; } }
+.su-ghost { position: fixed; z-index: 29; margin: 0; pointer-events: none; }
+.su-stamp { position: absolute; z-index: 7; left: 50%; top: 40%; translate: -50% -50%; padding: 6px 14px; border: 3px solid #3fb950; border-radius: 8px; background: #0d1117e6; color: #3fb950; font: 900 1.1rem var(--mono); white-space: nowrap; pointer-events: none; animation: su-stamp 1.1s ease-out both; }
+@keyframes su-stamp { 0% { opacity: 0; transform: scale(2.6) rotate(-16deg); } 18%, 80% { opacity: 1; transform: scale(1) rotate(-7deg); } 100% { opacity: 0; transform: translateY(-14px) rotate(-7deg); } }
+.su-screen.soldered .cell { animation: su-cellpop .5s calc(var(--k, 4) * 60ms) both; } @keyframes su-cellpop { 40% { transform: translateY(-7px) scale(1.16); background: #3fb950; box-shadow: 0 0 14px #3fb950; } }
 @media (prefers-reduced-motion: reduce) { .su-lock, .su-lock .sh, .deny, .notion.off * { animation: none !important; transition: none !important; } }
 [data-uni="os98"] .notion.off .su-tag.can, [data-uni="os98"] .notion.off:has(.can) .su-lock { color: #ffd23f; }
 /* Le circuit sert de menu : la rangée prend la couleur de la partie touchée */

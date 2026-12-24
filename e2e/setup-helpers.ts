@@ -25,6 +25,20 @@ const fits = async (page: Page) => expect(await page.evaluate(() => document.doc
 
 const part = (page: Page, name: string) => page.locator(".su-mobo").getByRole("button", { name: new RegExp(`^${name} :`) });
 const chip = (page: Page, id: string) => page.locator(`.su-tray .notion[data-id="${id}"]`);
+/** Maintient le bouton « Souder » pendant `ms` (souris : le même geste que le doigt). */
+const hold = async (page: Page, ms: number) => {
+  await page.locator(".su-buy").hover();
+  await page.mouse.down();
+  await page.waitForTimeout(ms);
+  await page.mouse.up();
+};
+/** Maintient jusqu'à ce que la puce soit soudée. */
+const solder = async (page: Page) => {
+  await page.locator(".su-buy").hover();
+  await page.mouse.down();
+  await expect(page.locator(".su-info .su-on")).toHaveText("✓ branchée");
+  await page.mouse.up();
+};
 const balance = async (page: Page) => digits((await page.locator(".su-wallet b").textContent()) ?? "");
 /** Compte les puces qui volent du tiroir vers la carte mère. */
 const countFlights = (page: Page) =>
@@ -81,9 +95,9 @@ export function setupTests() {
     expect(await balance(page)).toBe(100000);
     await part(page, "Clavier").click();
     await chip(page, "prod").click(); // un toucher seul ne dépense rien
-    await expect(page.getByRole("button", { name: "Débloquer Relais pour 65\u00a0536 points" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Maintenir pour débloquer Relais pour 65\u00a0536 points" })).toBeVisible();
     expect(await stored(page)).toBeNull();
-    await page.getByRole("button", { name: /^Débloquer Relais/ }).click();
+    await solder(page);
     await expect(page.locator(".su-info .su-on")).toHaveText("✓ branchée");
     await expect.poll(() => balance(page)).toBe(100000 - 65536);
     await expect(part(page, "Clavier")).toHaveAttribute("aria-label", "Clavier : Relais");
@@ -107,6 +121,46 @@ export function setupTests() {
     await page.goto("./#/stats");
     await page.locator(".st-spend").click();
     await expect(page).toHaveURL(/#\/setup$/);
+  });
+
+  test("souder : un appui court ou relâché ne dépense rien, le bouton tenu achète une fois", async ({ page }) => {
+    await seed(page, { "progress:v1": records(100000) });
+    await page.goto("./#/setup");
+    await part(page, "Clavier").click();
+    await chip(page, "prod").click();
+    await hold(page, 60);
+    await expect(page.locator(".su-toast")).toHaveText("Maintiens pour souder");
+    await hold(page, 500);
+    await expect.poll(() => balance(page)).toBe(100000);
+    await expect(page.locator(".su-buy")).toContainText("Souder");
+    expect(await stored(page)).toBeNull();
+    await solder(page);
+    await expect(page.locator(".su-buy")).toHaveCount(0);
+    expect(await balance(page)).toBe(100000 - 65536);
+    expect(Object.keys((await stored(page)).owned)).toEqual(["frappe-prod"]);
+    await fits(page);
+  });
+
+  test("souder au clavier : Espace relâché annule, Entrée tenue achète ; un clic sans pointeur avance seul", async ({ page }) => {
+    await seed(page, { "progress:v1": records(200000) });
+    await page.goto("./#/setup");
+    await part(page, "Clavier").click();
+    await chip(page, "prod").click();
+    await page.locator(".su-buy").focus();
+    await page.keyboard.down(" ");
+    await page.waitForTimeout(400);
+    await page.keyboard.up(" ");
+    await page.waitForTimeout(500);
+    expect(await stored(page)).toBeNull();
+    await page.keyboard.down("Enter");
+    await expect(page.locator(".su-info .su-on")).toHaveText("✓ branchée");
+    await page.keyboard.up("Enter");
+    await expect(page.locator(".su-buy")).toHaveCount(0); // la puce est branchée, la fête est finie
+    await part(page, "Curseur").click();
+    await chip(page, "prod").click();
+    await page.locator(".su-buy").dispatchEvent("click"); // lecteur d'écran
+    await expect(page.locator(".su-info .su-on")).toHaveText("✓ branchée");
+    expect(Object.keys((await stored(page)).owned).sort()).toEqual(["curseur-prod", "frappe-prod"]);
   });
 
   test("une sélection = un vol, même avec des touchers rapides et un changement d'emplacement", async ({ page }) => {
@@ -168,7 +222,7 @@ export function setupTests() {
     await countFlights(page);
     await part(page, "Curseur").click();
     await chip(page, "zero").click();
-    await page.getByRole("button", { name: /^Débloquer Prompt/ }).click();
+    await solder(page);
     await expect(part(page, "Curseur")).toHaveAttribute("aria-label", "Curseur : Prompt");
     expect(await flights(page)).toBe(0);
   });
