@@ -2570,3 +2570,56 @@ html.reduce-motion .typing.merging .push-bar.nudge { animation: none; opacity: 1
   .mystery.as-overlay { animation: none; }
   .typing.merging .push-bar.nudge { animation: none; opacity: 1; box-shadow: 0 0 0 3px var(--gold); }
 }
+
+/* ───────── #481 Cascade : un mot qui croise des mots déjà trouvés */
+.cx-arm { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: cx-arm .26s ease-in both; }
+@keyframes cx-arm { to { background-color: #ffb454; box-shadow: inset 0 0 0 3px #fff, 0 0 16px 5px #f0883e; } }
+.cx-ico { display: inline-flex; }
+.cx-ico svg { width: 1.05em; height: 1.05em; }
+/* La pastille : un point (commit) par mot relié sur le contour, et une matière différente à chaque niveau */
+.cx-tag { --edge: #8b7bb0; --dot: #8b7bb0; position: absolute; z-index: 5; animation: fxpop .3s cubic-bezier(.3, 1.8, .5, 1) both; flex: none; isolation: isolate; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 7px; border-radius: 999px; background: #161320; color: #c3b8dc; font: 700 12px/1 var(--mono); white-space: nowrap; box-shadow: 0 0 0 1.5px var(--edge), 0 3px 10px #000a; }
+.cx-tag svg { width: 1.05em; height: 1.05em; fill: currentColor; }
+.cx-tag b { color: #fff; font-weight: 800; }
+.cx-tag .dots { position: absolute; left: 0; right: 0; bottom: -5px; display: flex; justify-content: center; gap: 7px; }
+.cx-tag .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 2px #0d1117; }
+.cx-tag.t2 { --edge: #b98cff; --dot: #b98cff; background: #452a80; color: #eadfff; box-shadow: 0 0 0 2px var(--edge), 0 3px 10px #000a; }
+.cx-tag.t3 { --edge: #fff; --dot: #fff; background: #9250f5; color: #fff; font-size: 13px; box-shadow: 0 0 0 2px var(--edge), 0 0 16px #a371f7, 0 3px 10px #000a; }
+.cx-tag.t4 { --edge: #f0b429; --dot: #f0b429; background: #5a2bb8; color: #fff; font-size: 13px; box-shadow: 0 0 0 3px var(--edge), 0 0 14px #f0b42988, 0 3px 10px #000a; }
+.cx-tag.t4 b { color: #ffd866; }
+.cx-tag.t5 { --dot: #fff3c4; background: linear-gradient(90deg, #6a2fd0 25%, #b0563f 62%, #f0b429); color: #fff; font-size: 13.5px; box-shadow: 0 0 0 3px #ffd866, 0 0 20px #f0b429bb, 0 3px 10px #000a; }
+.cx-tag.t5 b { color: #1c1200; }
+.cx-tag.t6 { --dot: #a14dff; background: linear-gradient(100deg, #f0b429, #fff3c4 25%, #f0b429 50%, #fff3c4 75%, #f0b429) 0 0 / 200% 100%; color: #2a1060; font-size: 14px; padding: 8px 12px 9px; box-shadow: 0 0 0 3px #fff, 0 0 0 6px #a14dff, 0 0 32px 6px #f0b429cc; }
+.cx-tag.t6 b { color: #2a1060; }
+.cx-tag.t6 .dots { bottom: -7px; }
+.cx-tag.t6 { animation: fxpop .3s cubic-bezier(.3, 1.8, .5, 1) both, cx-shine 2s linear infinite; }
+@keyframes cx-shine { to { background-position: -200% 0; } }
+.cx-veil { inset: 0; background: #01040999; animation: cx-veil .45s ease-out both; }
+.cx-veil.out { animation: cx-veil .3s ease-in reverse both; opacity: 0; }
+@keyframes cx-veil { from { opacity: 0; } to { opacity: 1; } }
+.cx-ring.rare { border: 8px solid #ffd866; box-shadow: 0 0 30px #f0b429, inset 0 0 30px #3ddbb088; }
+.cx-glow.gold { background: #ffd86699; box-shadow: inset 0 0 0 2px #f0b429, 0 0 14px #f0b429; }
+.cx-layer { position: fixed; inset: 0; z-index: 24; overflow: hidden; pointer-events: none; }
+.cx-layer > * { position: absolute; }
+.cx-flash { border-radius: 50%; background: radial-gradient(circle, #fff 0 12%, #ffd58a 30%, #f0883e88 55%, transparent 70%); }
+.cx-ring { box-sizing: border-box; border-radius: 50%; border: 5px solid #ffb454; box-shadow: 0 0 14px #f0883e, inset 0 0 14px #f0883e88; }
+.cx-shard { font: 800 16px/1 var(--mono); text-shadow: 0 0 6px #0d1117; }
+.cx-shard.dot { width: 7px; height: 7px; background: currentColor; border-radius: 2px; }
+.cx-glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: #f0883e80; box-shadow: inset 0 0 0 2px #f0883e, 0 0 12px #f0883e; opacity: 0; }
+.cx-clip { overflow-x: clip; }
+.cx-arms { position: absolute; inset: 0; z-index: 6; }
+.cx-arms svg { overflow: visible; fill: none; stroke: #a371f7; stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 5px #a371f7); }
+.cx-arms path { stroke-dasharray: 1; animation: cx-draw .3s ease-in both; }
+.cx-arms circle { fill: #d2a8ff; stroke-width: 2; }
+@keyframes cx-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.cx-stamp { position: absolute; z-index: 7; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 9px 16px; border-radius: 12px; border: 2px solid #a371f7; background: #1b1030f5; color: #e2c5ff; white-space: nowrap; box-shadow: 0 0 28px #a371f7aa; animation: cx-stamp .38s cubic-bezier(.3, 1.7, .5, 1) .18s both; }
+.cx-stamp.still { animation: none; }
+.cx-name { display: flex; align-items: center; gap: 7px; font: 800 clamp(1.05rem, 2.2vw, 1.5rem)/1 var(--mono); }
+.cx-sub { font: 700 .85rem/1 var(--mono); color: #ffcf9e; }
+.cx-sub b { color: #ffb454; }
+.cx-stamp.rare { border: 3px solid #ffd866; background: #04201bf7; color: #7ff5d6; padding: 13px 20px; box-shadow: 0 0 40px #3ddbb0, 0 0 90px #f0b42988; }
+.cx-stamp.rare .cx-name { font-size: clamp(1.35rem, 3vw, 2.1rem); }
+.cx-stamp.rare .cx-sub { font-size: 1.05rem; color: #ffe9a3; }
+.cx-stamp.rare .cx-sub b { color: #ffd866; }
+.cx-arms.rare svg { stroke: #3ddbb0; stroke-width: 9; filter: drop-shadow(0 0 8px #3ddbb0); }
+.cx-arms.rare circle { fill: #ffd866; }
+@keyframes cx-stamp { from { opacity: 0; transform: scale(2.2) rotate(-6deg); } }

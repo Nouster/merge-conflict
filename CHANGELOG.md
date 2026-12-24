@@ -9,6 +9,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: The Notions page becomes a collection of chips, one logo per branch: run a pipeline of 5 true/false questions, then git push to light them up, with a golden cascade that fills your ◆ gauge. 5 tested notions still earn +1 ◆
 - feat: A gold dot on the Notions button and on each branch shows where you have notions to test
 - feat: Notion cards are now for reading only, during a grid too: true/false questions are played in the Notions pipeline
+- feat: Words that cross words you already found now set off a cascade: each shared cell explodes in turn for a bonus of 10 to 300 points, announced next to the word before you play it. Link 3 words for an octopus merge, 5 for a cthulhu merge
 
 ## v2.2.0 · Debug & Final Merge
 
