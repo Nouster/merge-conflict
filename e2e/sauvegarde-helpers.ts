@@ -29,3 +29,9 @@ export async function seed(page: Page, n: number, more: { linked?: boolean; expi
 export const stored = (page: Page, key: string) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "null"), P + key);
 export const LABEL = "Sauvegarder ma progression";
 export const barButton = (page: Page) => page.locator(".appnav").getByRole("button", { name: LABEL });
+export const avatar = (page: Page) => page.locator(".appnav").locator(".ab-me, .ab-av");
+export const menuEntry = (page: Page) => page.getByRole("menuitem", { name: LABEL });
+export const openFromMenu = async (page: Page) => {
+  await avatar(page).click();
+  await menuEntry(page).click();
+};

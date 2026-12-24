@@ -1,13 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cardDots, emptyCard, gridsText, later, pendingGrids, sentMarks, showButton, showCard } from "../../src/savecardcore.ts";
+import { cardDots, emptyCard, gridsText, later, pendingGrids, sentMarks, showCard } from "../../src/savecardcore.ts";
 
-// #405 Le bouton et la carte « Sauvegarder ma progression »
-test("bouton de la barre : tant que le joueur n'est pas connecté, même sans grille", () => {
-  assert.equal(showButton(false), true);
-  assert.equal(showButton(true), false);
-});
-
+// #405 La carte « Sauvegarder ma progression »
 test("carte : à la 3e grille, pas connecté", () => {
   assert.deepEqual([2, 3, 4].map((n) => showCard(n, false, 0, emptyCard())), [false, true, true]);
   assert.equal(showCard(3, true, 0, emptyCard()), false);
