@@ -56,7 +56,7 @@ test("5e notion testée : +1 ◆, ajouté aux jetons de la grille suivante", asy
   expect((await stored(page)).bonus).toBe(1); // acquise dès la réponse, même sans git push
   const g = loadGrid("poo", 1);
   await open(page, g);
-  await expect(page.locator(".cg-msg")).toHaveText("notions testées : +1 jeton ◆");
+  await expect(page.locator(".tok-note")).toHaveText("+1 ◆ des notions");
   expect((await stored(page)).bonus).toBe(0);
 });
 
@@ -93,5 +93,5 @@ test("Hotfix : pas de vrai ou faux, et les ◆ gagnées attendent une vraie gril
   await page.locator(".hf-card .hf-go").click();
   await expect(page.locator(".game.hotfix")).toBeVisible();
   expect((await stored(page)).bonus).toBe(1);
-  await expect(page.locator(".cg-msg")).not.toHaveText(/notions testées/);
+  await expect(page.locator(".tok-note")).toHaveCount(0);
 });

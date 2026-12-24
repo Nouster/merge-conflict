@@ -14,6 +14,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: A ◆ is worth 200 points everywhere: kept at the end of a grid or earned on a long streak. Without a ◆, the linter costs 200 points times your current combo
 - feat: ◆ earned in Notions that do not fit in your hand of 5 now wait in reserve for your next grids instead of turning into points
 - feat: Leaderboards start fresh with the new point scale: your first try on each grid counts again. Your records and points are kept
+- feat: When a grid starts, a short note under your ◆ shows how many came from Notions and how many are waiting in reserve
 
 ## v2.3.0 · Notions Pipeline
 
