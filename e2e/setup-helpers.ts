@@ -51,7 +51,9 @@ export function setupTests() {
       // la carte mère porte le nom de l'emplacement, jamais celui de la puce
       await expect(part(page, name)).toContainText(name);
     }
-    await expect(page.locator(".su-tray .notion").nth(1)).toHaveAttribute("aria-label", /verrouillée, 262\u00a0144 points$/);
+    // les prix montent d'un univers à l'autre
+    for (const [i, price] of [/131\u00a0072 points$/, /196\u00a0608 points$/, /262\u00a0144 points$/].entries())
+      await expect(page.locator(".su-tray .notion").nth(i + 1)).toHaveAttribute("aria-label", price);
     await fits(page);
   });
 
@@ -61,7 +63,7 @@ export function setupTests() {
     await chip(page, "os98").click(); // Décor Fenêtres
     await expect(page.locator("html")).toHaveAttribute("data-uni", "os98");
     await expect(page.locator(".su-buy")).toHaveCount(0); // pas assez de points : pas de bouton
-    await expect(page.locator(".su-price")).toContainText("262\u00a0144 pts");
+    await expect(page.locator(".su-price")).toContainText("196\u00a0608 pts");
     expect(await stored(page)).toBeNull();
     await part(page, "Grille").click(); // changer d'emplacement finit l'essai
     await expect(page.locator("html")).toHaveAttribute("data-uni", "git");
@@ -172,7 +174,7 @@ export function setupTests() {
   });
 
   test("accueil : Setup à côté de Notions, n/20 et point doré quand une puce est à portée", async ({ page }) => {
-    await seed(page, { "progress:v1": records(16384) });
+    await seed(page, { "progress:v1": records(32768) });
     await page.goto("./#/");
     const setup = page.locator(".homenav a[href='#/setup']");
     await expect(setup).toContainText("Setup");

@@ -2,19 +2,29 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  CHIP_COUNT, ITEMS, affordable, balance, complete, countOwned, emptySetup, itemOf, mergeSetup, parseSetup, plug, pluggedAll, pluggedOf, spent, unlock, unlockLines,
+  CHIP_COUNT, ITEMS, SLOTS, affordable, balance, complete, countOwned, emptySetup, itemOf, itemsOf, mergeSetup, parseSetup, plug, pluggedAll, pluggedOf, spent, unlock, unlockLines,
 } from "../../src/setupcore.ts";
 import { emptySave, mergeSaves, parseSaveDoc, SAVE_SCHEMA } from "../../src/synccore.ts";
 
 const relais = itemOf("frappe", "prod");
 const baie = itemOf("decor", "prod");
 
-test("20 puces, Git offert et branché par défaut, un univers coûte 425 984 points (#497 prix doublés avec le barème v4)", () => {
+test("20 puces, Git offert et branché par défaut", () => {
   assert.equal(CHIP_COUNT, 20);
   const s = emptySetup();
   assert.equal(countOwned(s), 5);
   assert.deepEqual(pluggedAll(s), { decor: "git", theme: "git", frappe: "git", curseur: "git", push: "git" });
-  assert.equal(ITEMS.filter((i) => i.id === "prod").reduce((n, i) => n + i.price, 0), 425984);
+});
+
+test("prix : dans chaque emplacement, Git < Prod < Bureau 98 < Zero-day", () => {
+  for (const { id } of SLOTS) {
+    const p = itemsOf(id).map((i) => i.price);
+    assert.equal(p[0], 0);
+    for (let i = 1; i < p.length; i++) assert.ok(p[i] > p[i - 1], `${id} : ${p}`);
+  }
+  const world = (u) => ITEMS.filter((i) => i.id === u).reduce((n, i) => n + i.price, 0);
+  assert.deepEqual(["git", "prod", "os98", "zero"].map(world), [0, 327680, 491520, 655360]);
+  assert.equal(Math.min(...ITEMS.filter((i) => i.price).map((i) => i.price)), 32768);
 });
 
 test("solde : total gagné moins les puces débloquées", () => {
@@ -49,8 +59,8 @@ test("on mélange les univers ; l'univers complet n'arrive qu'avec la cinquième
 });
 
 test("puce à portée : une verrouillée coûte moins que le solde", () => {
-  assert.equal(affordable(16383, emptySetup()), false);
-  assert.equal(affordable(16384, emptySetup()), true);
+  assert.equal(affordable(32767, emptySetup()), false);
+  assert.equal(affordable(32768, emptySetup()), true);
 });
 
 test("deux appareils : toutes les puces, le dernier branchement gagne, solde jamais sous 0", () => {
