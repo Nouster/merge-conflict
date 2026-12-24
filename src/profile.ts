@@ -7,13 +7,10 @@ import { sound } from "./audio";
 import { muteButton } from "./mute";
 import { latestVersion } from "./patchnotes";
 import { getPrefs, setPrefs } from "./settings";
-import { reducedMotion } from "./fx";
-import { rollAt, rollFrom, type Seen } from "./seencore";
+import { rollFrom, type Seen } from "./seencore";
 import { loadOnboarding, saveOnboarding } from "./onboarding";
-import { GRIDS, THEMES } from "./config";
-import { fichesOf } from "./fiche";
-import { isNotionUnlocked, resetNotions } from "./notions";
-import { loadProgress, resetProgress } from "./storage";
+import { resetNotions } from "./notions";
+import { resetProgress } from "./storage";
 import { resetSetup } from "./setupkit";
 import { applyUni } from "./univers";
 import { pointsCard } from "./pointscard";
@@ -28,7 +25,7 @@ import { countReset, resetsAccount, signedIn, stamp } from "./syncstate";
 import { requestSync, saveRow, signOutRow } from "./saveui";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
-/** #300 Valeurs vues à la dernière visite (tuiles de Stats, jauge de grade du profil). */
+/** #300 Valeurs vues à la dernière visite (jauge de grade du profil). */
 const SEEN_KEY = IS_DEVELOP ? "merge-conflict:develop:seen-values:v1" : "merge-conflict:seen-values:v1";
 
 function loadSeen(): Seen | null {
@@ -283,9 +280,9 @@ export function stickersPage(): HTMLElement {
   return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, badgesCard()));
 }
 
-/** #300, #491 Écran Stats : les points gagnés, puis git shortlog --stats. */
+/** #300, #491, #494 Écran Stats : une seule carte, git shortlog --stats. */
 export function statsPage(): HTMLElement {
-  return h("main", { class: "home profile st" }, h("div", { class: "st-cols" }, pointsCard(), statsCard()));
+  return h("main", { class: "home profile st" }, h("div", { class: "pf-one" }, pointsCard()));
 }
 
 /** #300 Écran Réglages : son, confort, aide, notifications, danger. */
@@ -353,74 +350,6 @@ function settingsCards() {
     aboutCard(), // toujours avant la zone danger, qui reste la dernière
     h("section", { class: "pf-card pf-danger-card", "aria-labelledby": "pf-danger" }, h("h2", { id: "pf-danger", class: "pf-sec" }, "[danger]"), resetRow()),
   ];
-}
-
-export interface Stats {
-  grids: number;
-  gridsTotal: number;
-  stars: number;
-  starsTotal: number;
-  notions: number;
-  notionsTotal: number;
-  best: number;
-}
-
-/** Statistiques du joueur, tirées de la progression et des notions gardées sur l'appareil. */
-export function playerStats(): Stats {
-  const progress = loadProgress();
-  const open = THEMES.filter((t) => t.available);
-  const notions = open.flatMap((t) => fichesOf(t.id).map((f) => isNotionUnlocked(t.id, f.mot)));
-  const played = GRIDS.map((g) => progress[g.id]).filter(Boolean);
-  return {
-    grids: played.length,
-    gridsTotal: GRIDS.length,
-    stars: played.reduce((n, p) => n + p.stars, 0),
-    starsTotal: GRIDS.length * 3,
-    notions: notions.filter(Boolean).length,
-    notionsTotal: notions.length,
-    best: played.reduce((n, p) => Math.max(n, p.best), 0),
-  };
-}
-
-/** git shortlog --stats : chiffres clés, qui défilent depuis la dernière visite (une case par grille : pointscard.ts). */
-function statsCard() {
-  const s = playerStats();
-  const now = { grids: s.grids, stars: s.stars, notions: s.notions };
-  const from = rollFrom(loadSeen(), now);
-  saveSeen(now);
-  const tile = (value: string, label: string, cls: string) => h("div", { class: `pf-tile ${cls}` }, h("strong", {}, value), h("span", {}, label));
-  // #300 « 9/18 » : le nombre défile depuis la dernière visite (1,2 s) ; le texte final est posé tout de suite pour les lecteurs d'écran
-  const rolling = (k: keyof typeof now, total: number, label: string, cls: string) => {
-    const el = tile(`${now[k]}/${total}`, label, cls);
-    const { from: a, to: b } = from[k];
-    if (a === b || reducedMotion()) return el;
-    const strong = el.querySelector("strong")!;
-    strong.setAttribute("aria-label", `${b}/${total}`);
-    const num = h("span", { class: "roll", "aria-hidden": "true" }, String(a));
-    strong.replaceChildren(num, h("span", { "aria-hidden": "true" }, `/${total}`));
-    const t0 = performance.now();
-    const step = (t: number) => {
-      const k2 = (t - t0) / 1200;
-      num.textContent = String(rollAt(a, b, k2));
-      if (k2 < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-    return el;
-  };
-  return h(
-    "section",
-    { class: "pf-card pf-stats", "aria-labelledby": "pf-stats" },
-    h("h2", { id: "pf-stats", class: "pf-sec" }, "git shortlog --stats"),
-    h(
-      "div",
-      { class: "pf-tiles" },
-      rolling("grids", s.gridsTotal, "grilles terminées", "t-grids"),
-      rolling("stars", s.starsTotal, "checks", "t-stars"),
-      rolling("notions", s.notionsTotal, "notions débloquées", "t-notions"),
-      tile(s.best.toLocaleString("fr-FR"), "meilleur score", "t-best"),
-      tile("—", "série de la grille du jour", "t-soon"),
-    ),
-  );
 }
 
 // develop : v2 depuis #401, le compte v1 appartenait au projet Supabase de production

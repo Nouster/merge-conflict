@@ -156,7 +156,7 @@ export function saveJourneys(phone: boolean) {
     expect(await stored(page, "points-history:v1")).toMatchObject(history);
     expect(save.data).toMatchObject({ schema: 3, history });
     await page.locator(".ab-me").click();
-    await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText("2/"); // Stats compte la première grille de chaque niveau
+    await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText("3/"); // #494 toutes les grilles comptent
   });
 
   test("session expirée : le bouton revient, jamais de compte anonyme", async ({ page }) => {

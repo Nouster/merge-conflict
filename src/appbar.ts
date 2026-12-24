@@ -2,7 +2,8 @@
 import { h } from "./dom";
 import { octicon, type Octicon } from "./octicons";
 import { GRADES, gradeState } from "./grades";
-import { avatar, DEFAULT_NAME, getProfile, playerStats } from "./profile";
+import { gridTotals } from "./pointscard";
+import { avatar, DEFAULT_NAME, getProfile } from "./profile";
 import { reducedMotion } from "./fx";
 import { hasNew, openHelp } from "./help";
 import { HELP_CHANGE } from "./onboarding";
@@ -260,12 +261,12 @@ function openRanking() {
 /** #300 Menu de l'avatar hors partie : chaque entrée mène à un écran court. */
 export function homeMenu(): MenuItem[] {
   const st = unseenStickerCount();
-  const s = playerStats();
+  const s = gridTotals();
   return [
     saveItem(),
     { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
     { icon: "tag", label: "Stickers", badge: st ? `+${st}` : undefined, run: () => (location.hash = "#/stickers") },
-    { icon: "graph", label: "Stats", right: `${s.grids}/${s.gridsTotal}`, run: () => (location.hash = "#/stats") },
+    { icon: "graph", label: "Stats", right: `${s.done}/${s.all}`, run: () => (location.hash = "#/stats") },
     { icon: "bar-chart", label: "Classement", run: openRanking },
     helpItem(),
     { icon: "gear", label: "Réglages", run: () => (location.hash = "#/reglages") },

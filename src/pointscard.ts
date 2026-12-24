@@ -1,4 +1,4 @@
-// #491 Stats : git shortlog --points. Le total gagné, une barre par branche, puis le détail par grille ou l'historique.
+// #491, #494 Stats : git shortlog --stats. Le total gagné, une barre par branche, puis le détail par grille ou l'historique.
 // Boutons : ▸ ▾ déplie, la pastille claire lance une grille ; une ligne qui ne fait rien n'a pas de survol.
 import { sound } from "./audio";
 import { BRANCH_LOGOS } from "./branchlogos";
@@ -35,6 +35,12 @@ interface Branch {
   /** Points et premières parties depuis la dernière visite. */
   gain: number;
   firsts: number;
+}
+
+/** Grilles finies et checks gagnés, sur toutes les grilles des branches ouvertes (aussi dans le menu). */
+export function gridTotals(progress = loadProgress()) {
+  const played = ALL_GRIDS.map((g) => progress[g.id]).filter(Boolean);
+  return { done: played.length, all: ALL_GRIDS.length, checks: played.reduce((n, p) => n + p.stars, 0), checksMax: ALL_GRIDS.length * 3 };
 }
 
 /** Les branches ouvertes, dans l'ordre du git graph de l'accueil. */
@@ -220,16 +226,18 @@ export function pointsCard(): HTMLElement {
   const news = newPoints(progress, seen);
   const list = branchesOf(progress, news, seen);
   const total = totalPoints(progress);
+  const count = gridTotals(progress);
   const gain = Object.values(news).reduce((n, x) => n + x, 0);
 
   const num = h("b", { class: "st-num" }, fmt(total));
   const bar = branchBar(list);
   const el = h(
     "section",
-    { class: "pf-card st-card", "aria-labelledby": "pf-points" },
-    h("h2", { id: "pf-points", class: "pf-sec" }, "git shortlog --points"),
+    { class: "pf-card st-card", "aria-labelledby": "pf-stats" },
+    h("h2", { id: "pf-stats", class: "pf-sec" }, "git shortlog --stats"),
     h("div", { class: "st-line" }, num, gain ? h("span", { class: "st-plus" }, `+${fmt(gain)}`) : null),
     h("p", { class: "st-cap" }, "points gagnés en tout"),
+    h("p", { class: "st-count" }, h("b", {}, String(count.done)), `/${count.all} grilles · `, h("b", {}, String(count.checks)), `/${count.checksMax} checks`),
     h("a", { class: "st-spend", href: "#/setup" }, h("b", {}, fmt(wallet())), " à dépenser ›"),
     bar.el,
     ...tabbed([

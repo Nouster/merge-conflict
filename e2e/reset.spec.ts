@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { allGrids, ficheCount } from "./helpers";
+import { everyGrid } from "./helpers";
 
 // #102 git reset --hard : effacer la progression depuis le profil
 const seeded = (page: Page) =>
@@ -22,9 +22,9 @@ test("annuler ne touche à rien", async ({ page }) => {
   await page.getByRole("button", { name: "Annuler" }).click();
   await expect(page.getByRole("button", { name: "git reset --hard" })).toBeVisible();
   await page.goto("./#/stats");
-  await expect(page.locator(".pf-tile.t-grids strong")).toHaveText(`2/${allGrids().length}`);
+  await expect(page.locator(".st-count")).toContainText(`2/${everyGrid().length} grilles · 4/`);
   await page.reload();
-  await expect(page.locator(".pf-tile.t-best strong")).toContainText("240");
+  await expect(page.locator(".st-num")).toHaveText(/^2\s140$/);
 });
 
 test("après confirmation : plus de stats, de progression ni de notions ; profil et réglages gardés", async ({ page }) => {
@@ -37,11 +37,9 @@ test("après confirmation : plus de stats, de progression ni de notions ; profil
   await expect(page.getByRole("switch", { name: "Vibrations" })).toHaveAttribute("aria-checked", "false");
   await expect(page.getByRole("switch", { name: "Animations réduites" })).toHaveAttribute("aria-checked", "true");
   await page.goto("./#/stats");
-  const n = allGrids().length;
-  await expect(page.locator(".pf-tile.t-grids strong")).toHaveText(`0/${n}`);
-  await expect(page.locator(".pf-tile.t-stars strong")).toHaveText(`0/${n * 3}`);
-  await expect(page.locator(".pf-tile.t-notions strong")).toHaveText(`0/${ficheCount()}`);
-  await expect(page.locator(".pf-tile.t-best strong")).toHaveText("0");
+  const n = everyGrid().length;
+  await expect(page.locator(".st-count")).toHaveText(`0/${n} grilles · 0/${n * 3} checks`);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:notions:v1") ?? "{}"))).toEqual({});
   await expect(page.locator(".pf-sq.done")).toHaveCount(0);
   // #491 les points et leur historique aussi
   await expect(page.locator(".st-num")).toHaveText("0");
@@ -57,7 +55,7 @@ test("après confirmation : plus de stats, de progression ni de notions ; profil
   // effacé partout, même après rechargement
   await page.goto("./#/stats");
   await page.reload();
-  await expect(page.locator(".pf-tile.t-grids strong")).toHaveText(`0/${n}`);
+  await expect(page.locator(".st-count")).toHaveText(`0/${n} grilles · 0/${n * 3} checks`);
   await page.goto("./#/");
   await expect(page.locator(".gitgraph a.level.done")).toHaveCount(0);
   await expect(page.locator(".gg-headrow")).toHaveCount(1); // HEAD revient sur le premier niveau
