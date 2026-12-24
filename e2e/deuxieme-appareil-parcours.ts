@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fakeSupabase, DUEL_OPPONENTS, type FakeSave, type FakeServer } from "./online-helpers";
-import { barButton, played, seed, stored } from "./sauvegarde-helpers";
+import { barButton, openFromMenu, played, seed, stored } from "./sauvegarde-helpers";
 
 const ANON = { session: { access: "a", refresh: "r", exp: Date.now() + 3_600_000 }, pseudo: "Zoe", tag: "4821" };
 const rec = { best: 500, stars: 2, plays: 3 };
@@ -13,9 +13,9 @@ const account = () => ({
 });
 const paths = (s: FakeServer) => s.calls.map((c) => c.path.split("/").pop());
 const restore = (page: Page) => page.getByRole("button", { name: "J'ai déjà une sauvegarde" });
-/** Le nuage de la barre ouvre la feuille, qui propose de retrouver une sauvegarde. */
+/** Le menu de l'avatar ouvre la feuille, qui propose de retrouver une sauvegarde. */
 const openRestore = async (page: Page) => {
-  await barButton(page).click();
+  await openFromMenu(page);
   await restore(page).click();
 };
 const signIn = async (page: Page, provider = "Google") => {
@@ -35,9 +35,9 @@ export function secondDevice(phone: boolean) {
     const server = await fakeSupabase(page, { save, runs: {} });
     await seed(page, 0, { extra: { "onboarding:v1": { init: "skipped" }, "profile:v1": {} } });
     await page.goto("./");
-    // Plus de bouton sur l'accueil : le nuage, avec son point, est le seul accès
+    // Plus de bouton sur l'accueil ni dans la barre (#499) : le menu de l'avatar est le seul accès
     await expect(restore(page)).toHaveCount(0);
-    expect(await barButton(page).evaluate((b) => getComputedStyle(b, "::after").width)).toBe("10px");
+    await expect(barButton(page)).toHaveCount(0);
     await signIn(page);
     await expect(pulled(page)).toHaveText(PULLED);
     await fits(page);
@@ -112,7 +112,7 @@ export function secondDevice(phone: boolean) {
     expect(await stored(page, "online:v1")).toEqual(ANON);
     expect(save.rev).toBe(7);
     await page.reload();
-    await expect(barButton(page)).toBeVisible();
+    await expect(page.locator(".gitgraph")).toBeVisible();
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
@@ -121,7 +121,7 @@ export function secondDevice(phone: boolean) {
     await fakeSupabase(page, { save, runs: {} });
     await seed(page, 3, { extra: { "online:v1": ANON } });
     await page.goto("./#/stats");
-    await barButton(page).click();
+    await openFromMenu(page);
     await page.getByRole("button", { name: "Continuer avec Google" }).click();
     const sheet = page.getByRole("dialog", { name: "Retrouver ta progression" });
     await expect(sheet).toContainText("Ce compte Google a déjà une sauvegarde. Continue avec Google pour la retrouver ici.");
@@ -161,7 +161,7 @@ export function secondDevice(phone: boolean) {
     const server = await fakeSupabase(page, { save, refresh: 400, runs: {} });
     await seed(page, 3, { linked: true, expired: true });
     await page.goto("./");
-    await barButton(page).click();
+    await openFromMenu(page);
     await page.getByRole("button", { name: "Continuer avec Google" }).click();
     await page.getByRole("dialog", { name: "Fusionner avec ton compte ?" }).getByRole("button", { name: "Fusionner" }).click();
     await expect(pulled(page)).toHaveText(PULLED);

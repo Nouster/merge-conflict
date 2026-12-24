@@ -9,11 +9,8 @@ export const emptyCard = (): CardMemory => ({ later: 0, grade: -1 });
 
 /** La carte arrive à la 3e grille finie. */
 export const CARD_FROM = 3;
-/** Elle se montre 3 fois au plus : après trois « Plus tard », le bouton de la barre suffit. */
+/** Elle se montre 3 fois au plus : après trois « Plus tard », le menu de l'avatar suffit. */
 export const CARD_MAX = 3;
-
-/** Le bouton de la barre, avec son point : tant que le joueur n'est pas connecté, même sans grille (retrouver une sauvegarde). */
-export const showButton = (signedIn: boolean) => !signedIn;
 
 /** La carte : 3 grilles finies, pas connecté ; après « Plus tard », elle attend le grade suivant. */
 export const showCard = (grids: number, signedIn: boolean, grade: number, m: CardMemory) =>
