@@ -64,3 +64,32 @@ export function discover(known: readonly string[], theme: string): { known: stri
 export function parseKnown(raw: unknown): string[] {
   return Array.isArray(raw) ? [...new Set(raw.filter((x): x is string => typeof x === "string" && isTrack(x)))] : [];
 }
+
+/**
+ * #482 Page Notions : la piste de l'accueil continue et suit le moment (filtre en Hz, volume, graves en dB,
+ * réverbération). `home` est neutre : l'accueil sonne comme avant.
+ */
+export const MOODS = {
+  home: { cut: 1600, vol: 1, low: 0, air: 0 },
+  page: { cut: 900, vol: 0.5, low: -9, air: 0.55 },
+  read: { cut: 650, vol: 0.36, low: -12, air: 0.55 },
+  quiz: { cut: 1200, vol: 0.6, low: -6, air: 0.4 },
+  hold: { cut: 600, vol: 0.35, low: -12, air: 0.55 },
+  open: { cut: 2600, vol: 0.9, low: 0, air: 0.4 },
+  duck: { cut: 900, vol: 0.3, low: -9, air: 0.4 },
+} as const;
+export type Mood = keyof typeof MOODS;
+
+/** #482 Mauvaise réponse : le filtre plonge à cette fréquence pendant `sec` secondes. */
+export const DIP = { cut: 600, sec: 0.7 };
+
+/** #482 Sons propres à la page Notions : [note MIDI, départ (s), volume]. */
+export const NOTIONS_BELLS = {
+  /** Changement de niveau : une note (do, mi ou sol). */
+  tab: (level: number) => [[[72, 76, 79][level] ?? 72, 0, 0.034]],
+  branch: () => [[76, 0, 0.034], [79, 0.08, 0.034]],
+  /** Le motif de « Jouer → » (STING), en plus discret. */
+  launch: () => STING.bells.map(([m, dt], k) => [m, dt, k < 2 ? 0.045 : 0.05]),
+  /** +1 ◆ : les clochettes du merge final, moitié moins fort. */
+  gem: () => [79, 84, 88, 91].map((m, k) => [m, k * 0.07, 0.08]),
+};

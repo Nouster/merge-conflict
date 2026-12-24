@@ -90,7 +90,7 @@ test.describe("#203 Son activé par défaut", () => {
     await expect(hint).toHaveCount(0);
   });
 
-  test("#221 en quittant la grille, la piste de l'accueil prend le relais ; les Notions sont au calme", async ({ page }) => {
+  test("#221 en quittant la grille, la piste de l'accueil prend le relais, et continue sur les Notions", async ({ page }) => {
     await open(page, g1);
     await page.locator(".clue-list li").first().click();
     await expect.poll(async () => (await log(page)).music.track).toBe("poo");
@@ -98,7 +98,7 @@ test.describe("#203 Son activé par défaut", () => {
     await expect(page.locator("a.level").first()).toBeVisible();
     expect((await log(page)).music.track).toBe("home");
     await page.goto("./#/notions");
-    expect((await log(page)).music.playing).toBe(false);
+    expect((await log(page)).music.track).toBe("home"); // #482
   });
 });
 
