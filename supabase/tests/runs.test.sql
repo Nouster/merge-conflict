@@ -191,4 +191,54 @@ select set_config('request.jwt.claim.sub', '', true);
 select pg_temp.denied($q$select * from public.scope_leaderboard('lbx')$q$);
 commit;
 
+-- 9. #497 Nouveau barème : la grille change de version, le classement repart de zéro (premier essai de la version en cours).
+insert into public.grids values ('lb-7', 'lbv', 1, 1000, 20000) on conflict (id) do nothing;
+do $$
+declare j jsonb;
+begin
+  perform set_config('request.jwt.claim.sub', '33333333-3333-3333-3333-333333333333', true);
+  set local role authenticated;
+  j := public.submit_run('lb-7', 1, 900, 60000, null, 3, null, null, 'v-1');
+  assert (j->>'ranked')::boolean, 'v1 first run ranked: ' || j::text;
+  reset role;
+  perform set_config('request.jwt.claim.sub', '44444444-4444-4444-4444-444444444444', true);
+  set local role authenticated;
+  j := public.submit_run('lb-7', 1, 700, 60000, null, 3, null, null, 'v-2');
+  reset role;
+  update public.grids set version = 2, max_score = 2000 where id = 'lb-7';
+  set local role authenticated;
+  assert (select count(*) from public.grid_leaderboard('lb-7', 'score')) = 0, 'old version runs no longer ranked';
+  assert (select count(*) from public.scope_leaderboard('lbv', 'score')) = 0, 'nor in branch sums';
+  perform pg_temp.refused($q$select public.submit_run('lb-7', 1, 10, 30000, null, 0)$q$, 'old version refused');
+  -- 2e essai au total, mais 1er de la version 2 : classé
+  j := public.submit_run('lb-7', 2, 1500, 60000, null, 3, null, null, 'v-3');
+  assert (j->>'attempt')::int = 2 and (j->>'ranked')::boolean and (j->>'rank')::int = 1 and (j->>'total')::int = 1, 'first run of the new version ranked: ' || j::text;
+  j := public.submit_run('lb-7', 2, 1500, 60000, null, 3, null, null, 'v-3');
+  assert (j->>'duplicate')::boolean and (j->>'ranked')::boolean, 'idempotent keeps ranked: ' || j::text;
+  j := public.submit_run('lb-7', 2, 1900, 60000, null, 3, null, null, 'v-4');
+  assert not (j->>'ranked')::boolean, 'second run of the new version not ranked: ' || j::text;
+  assert (select value from public.grid_leaderboard('lb-7', 'score') where is_me) = 1500, 'own row is the first run of the version';
+  assert (select value from public.scope_leaderboard('lbv', 'score') where is_me) = 1500, 'branch sums the first run of the version';
+  reset role;
+  perform set_config('request.jwt.claim.sub', '33333333-3333-3333-3333-333333333333', true);
+  set local role authenticated;
+  j := public.submit_run('lb-7', 2, 1600, 60000, null, 3, null, null, 'v-5');
+  assert (j->>'ranked')::boolean and (j->>'rank')::int = 1 and (j->>'beaten')::int = 1 and j->>'nearest' ~ '^null_ptr#', 'old record kept but restart: ' || j::text;
+  reset role;
+  assert (select array_agg(grid_version order by attempt) from public.runs where grid_id = 'lb-7' and player_id = '33333333-3333-3333-3333-333333333333') = array[1, 2], 'version stored per run';
+end $$;
+begin;
+select set_config('request.jwt.claim.sub', '33333333-3333-3333-3333-333333333333', true);
+select pg_temp.denied($q$select * from public.ranked_runs('lb-7')$q$);
+set local role authenticated;
+do $$ begin
+  begin
+    perform * from public.ranked_runs('lb-7');
+    raise exception 'NOT DENIED for authenticated: ranked_runs';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+reset role;
+commit;
+
 \echo 'SQL runs tests passed'

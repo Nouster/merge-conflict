@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { SCORE, linkPoints, linkShares, linksOf, maxScore } from "../../src/scorecore.ts";
+import { SCORE, cascadePoints, linkPoints, linkShares, linksOf, maxScore } from "../../src/scorecore.ts";
 import { placedWords } from "./cascade.mjs";
 
 // #481 Cascade : un mot qui croise des mots déjà trouvés rapporte un bonus
@@ -12,14 +12,21 @@ const count = (id, answer, solved) => {
   return linksOf(words.find((w) => w.answer === answer), words, (w) => solved.includes(w.answer)).length;
 };
 
-test("barème : 10, 25, 50, 100, 200, 300, puis plafonné", () => {
-  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map(linkPoints), [0, 10, 25, 50, 100, 200, 300, 300]);
+test("#497 barème : 20, 60, 120, 200, 300, 420, puis plafonné", () => {
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map(linkPoints), [0, 20, 60, 120, 200, 300, 420, 420]);
 });
 
-test("les parts des explosions font exactement le bonus", () => {
+test("#497 la cascade est multipliée par le combo du mot", () => {
+  assert.deepEqual(SCORE.combo.slice(1).map((m) => cascadePoints(3, m)), [120, 180, 240, 300, 360]);
+  assert.equal(cascadePoints(6, 3), 1260);
+  assert.equal(cascadePoints(0, 3), 0);
+});
+
+test("les parts des explosions font exactement le bonus, au combo près : 20 de plus à chaque explosion", () => {
   assert.deepEqual(linkShares(0), []);
-  assert.deepEqual(linkShares(6), [10, 15, 25, 50, 100, 100]);
-  for (let n = 0; n < 9; n++) assert.equal(linkShares(n).reduce((a, b) => a + b, 0), linkPoints(n));
+  assert.deepEqual(linkShares(6), [20, 40, 60, 80, 100, 120]);
+  assert.deepEqual(linkShares(3, 1.5), [30, 60, 90]);
+  for (const m of SCORE.combo) for (let n = 0; n < 9; n++) assert.equal(linkShares(n, m).reduce((a, b) => a + b, 0), cascadePoints(n, m));
 });
 
 test("une liaison par case partagée avec un mot déjà trouvé", () => {
@@ -39,7 +46,7 @@ test("aucune grille ne dépasse 6 liaisons, le dernier palier du barème", () =>
 
 test("le score maximal compte les croisements", () => {
   const w = (answer, row, col, dir) => ({ answer, row, col, dir });
-  const apart = maxScore({ words: [w("ABC", 0, 0, "across"), w("DEF", 2, 0, "across")] });
-  const crossed = maxScore({ words: [w("ABC", 0, 0, "across"), w("AEF", 0, 0, "down")] });
-  assert.equal(crossed - apart, 20);
+  const apart = maxScore({ level: 1, words: [w("ABC", 0, 0, "across"), w("DEF", 2, 0, "across")] });
+  const crossed = maxScore({ level: 1, words: [w("ABC", 0, 0, "across"), w("AEF", 0, 0, "down")] });
+  assert.equal(crossed - apart, 2 * 60, "une liaison à ×3 pour chacun des deux mots");
 });

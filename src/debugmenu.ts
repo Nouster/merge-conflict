@@ -66,13 +66,13 @@ export class DebugMenu {
     this.o.onOpen();
   }
 
-  /** Sans jeton : lettre et mot grisés, le linter se paie en points (grisé aussi en Hotfix). */
-  refresh(tokens: number, finished: boolean) {
+  /** Sans jeton : lettre et mot grisés, le linter se paie en points, 200 × le combo `mult` (#497 ; grisé en Hotfix). */
+  refresh(tokens: number, finished: boolean, mult = 1) {
     this.button.disabled = finished;
     if (finished) this.close();
     this.letter.disabled = tokens < TOKEN_COST.letter;
     this.word.disabled = tokens < TOKEN_COST.word;
-    const p = lintPrice(tokens, this.o.tokensOnly);
+    const p = lintPrice(tokens, this.o.tokensOnly, mult);
     if (this.lint) this.lint.disabled = p.tokens > tokens;
     this.lintCost.textContent = p.points ? `−${p.points}` : `◆${p.tokens}`;
   }
