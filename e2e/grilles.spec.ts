@@ -21,8 +21,8 @@ for (const g of allGrids()) {
     await guessMystery(page, g.mystery.answer);
     const end = page.locator("dialog.end");
     await expect(end).toBeVisible();
-    await expect(end.locator(".ci-pill")).toHaveText(/\d\/3 checks/);
-    await expect(end).toContainText(g.mystery.answer);
+    await expect(end.locator(".end-count")).toHaveText(/\d\/3/);
+    await expect(end.locator(".end-checks li").nth(2)).toContainText("après la fin"); // merge final proposé après la grille
     expect(errors).toEqual([]);
   });
 }

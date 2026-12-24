@@ -2,6 +2,7 @@
   "theme": "tests",
   "level": 3,
   "title": "Tester avec les vrais services",
+  "branch": "test/services",
   "seed": 2,
   "dense": true,
   "mystery": {

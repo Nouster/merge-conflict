@@ -2,6 +2,7 @@
   "theme": "securite",
   "level": 3,
   "title": "Durcir une application",
+  "branch": "chore/blinder",
   "seed": 2,
   "dense": true,
   "mystery": {

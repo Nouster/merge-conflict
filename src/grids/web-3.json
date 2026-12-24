@@ -3,6 +3,7 @@
   "theme": "web",
   "level": 3,
   "title": "En production",
+  "branch": "chore/prod",
   "dense": true,
   "width": 13,
   "height": 16,

@@ -4,6 +4,7 @@
   "level": 3,
   "grid": 4,
   "title": "Analyser sans exécuter",
+  "branch": "ci/controle",
   "dense": true,
   "width": 12,
   "height": 17,

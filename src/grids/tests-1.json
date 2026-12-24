@@ -3,6 +3,7 @@
   "theme": "tests",
   "level": 1,
   "title": "Premiers tests",
+  "branch": "test/premiers",
   "dense": true,
   "width": 9,
   "height": 17,

@@ -3,6 +3,7 @@
   "theme": "git",
   "level": 2,
   "title": "Travailler à plusieurs",
+  "branch": "feat/equipe",
   "dense": true,
   "width": 11,
   "height": 14,

@@ -23,6 +23,8 @@ export interface Grid {
   /** #260 Numéro de la grille dans son niveau (absent : grille 1). */
   grid?: number;
   title: string;
+  /** #514 Nom de branche de la grille (« feat/fondations ») : push, pull request, écran de fin. */
+  branch?: string;
   width: number;
   height: number;
   mystery: { answer: string; clue: string; fact: string; cells: [number, number][] };

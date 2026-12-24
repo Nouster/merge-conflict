@@ -4,6 +4,7 @@
   "level": 1,
   "grid": 2,
   "title": "Filtrer les lignes",
+  "branch": "feat/filtrer",
   "dense": true,
   "width": 12,
   "height": 13,

@@ -2,6 +2,7 @@
   "theme": "git",
   "level": 1,
   "title": "Partager son code",
+  "branch": "feat/partage",
   "seed": 1,
   "dense": true,
   "mystery": {

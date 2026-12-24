@@ -2,6 +2,7 @@
   "theme": "devops",
   "level": 2,
   "title": "Configurer l'application",
+  "branch": "chore/config",
   "seed": 2,
   "dense": true,
   "mystery": {

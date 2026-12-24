@@ -4,6 +4,7 @@
   "level": 1,
   "grid": 2,
   "title": "Écrire un workflow",
+  "branch": "ci/yaml",
   "dense": true,
   "width": 12,
   "height": 14,

@@ -63,10 +63,10 @@ test("partie et écran de fin : aucune étoile, et le nombre de checks est enreg
   await guessMystery(page, g.mystery.answer);
   for (const w of ordered(g)) await solveWord(page, g, w);
   await expect(page.locator("dialog.end")).toBeVisible(); // #481 après la cascade du dernier mot
-  await expect(page.locator("dialog.end .ci-pill")).toHaveText("3/3 checks");
+  await expect(page.locator("dialog.end .end-count")).toHaveText("3/3");
   await noStar(page, "fin");
   const saved = JSON.parse((await page.evaluate(() => localStorage.getItem("merge-conflict:progress:v1")))!);
   expect(saved["poo-1"].stars).toBe(3);
-  await page.locator("dialog.end").getByRole("link", { name: "Accueil" }).click();
+  await page.locator("dialog.end").getByRole("link", { name: "Retour à l'accueil" }).click();
   await expect(page.locator('.gitgraph a.level[href="#/poo/1"] .checks .mck.on')).toHaveCount(3);
 });

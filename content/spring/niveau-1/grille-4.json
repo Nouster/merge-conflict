@@ -2,6 +2,7 @@
   "theme": "spring",
   "level": 1,
   "title": "Configurer et surveiller",
+  "branch": "chore/config",
   "seed": 2,
   "dense": true,
   "mystery": {

@@ -4,6 +4,7 @@
   "level": 1,
   "grid": 3,
   "title": "Compiler et lancer",
+  "branch": "build/lancer",
   "dense": true,
   "width": 12,
   "height": 14,

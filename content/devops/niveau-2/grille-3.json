@@ -2,6 +2,7 @@
   "theme": "devops",
   "level": 2,
   "title": "Écrire un Dockerfile",
+  "branch": "build/recette",
   "seed": 3,
   "dense": true,
   "mystery": {

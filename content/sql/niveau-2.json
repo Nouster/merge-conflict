@@ -2,6 +2,7 @@
   "theme": "sql",
   "level": 2,
   "title": "Relier les tables",
+  "branch": "feat/relier",
   "seed": 1,
   "dense": true,
   "mystery": {

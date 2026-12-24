@@ -2549,11 +2549,9 @@ export class Game {
   }
 
   private toastTimer = 0;
-  /** La branche de la grille, celle sur laquelle on pousse le merge final : feature/poo/niveau-1. */
+  /** #514 La branche de la grille, celle sur laquelle on pousse le merge final : feat/fondations. */
   private gridBranch() {
-    const theme = THEMES.find((t) => t.id === this.grid.theme);
-    if (!theme && this.opts.branch) return "main"; // git init : tout se passe sur main
-    return `${theme?.branch ?? this.grid.theme}/niveau-${this.grid.level}`;
+    return this.grid.branch ?? "main"; // git init (sans nom de branche) : tout se passe sur main
   }
 
   private showToast(html: string) {

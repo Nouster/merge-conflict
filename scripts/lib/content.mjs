@@ -84,3 +84,29 @@ export function repeatErrors(grids) {
     for (const [mot, ids] of words) if (ids.length > MAX_APPEARANCES) errors.push(`${theme} : « ${mot} » dans ${ids.length} grilles (${ids.join(", ")}), ${MAX_APPEARANCES} au plus par branche`);
   return errors;
 }
+
+/** #514 Types permis pour le nom de branche d'une grille, et longueur maximale (sauf la grille 1 du niveau 1, jamais proposée comme suivante). */
+export const BRANCH_TYPES = ["feat", "fix", "docs", "test", "perf", "refactor", "chore", "ci", "build"];
+export const BRANCH_MAX = 13;
+
+/** Noms de branche des grilles : présents, bien formés, uniques dans le thème, jamais une réponse de la grille. */
+export function branchErrors(grids) {
+  const errors = [];
+  const used = new Map();
+  for (const { id, src } of grids) {
+    const name = src?.branch;
+    if (!name) {
+      errors.push(`${id} : nom de branche manquant (champ « branch »)`);
+      continue;
+    }
+    const m = /^([a-z]+)\/([a-z0-9-]+)$/.exec(name);
+    if (!m || !BRANCH_TYPES.includes(m[1])) errors.push(`${id} : « ${name} » doit s'écrire <type>/<sujet> en minuscules ASCII, type parmi ${BRANCH_TYPES.join(", ")}`);
+    if (name.length > BRANCH_MAX && !/^\w+-1$/.test(id)) errors.push(`${id} : « ${name} » dépasse ${BRANCH_MAX} caractères`);
+    const key = `${src.theme} ${name}`;
+    if (used.has(key)) errors.push(`${id} : « ${name} » déjà pris par ${used.get(key)}`);
+    used.set(key, id);
+    const answers = [...(src.words ?? []).map((w) => w.answer), src.mystery?.answer].filter(Boolean).map((a) => a.toLowerCase());
+    if (m && answers.includes(m[2])) errors.push(`${id} : « ${name} » reprend une réponse de la grille`);
+  }
+  return errors;
+}

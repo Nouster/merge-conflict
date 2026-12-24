@@ -4,6 +4,7 @@
   "level": 1,
   "grid": 3,
   "title": "L'inventaire",
+  "branch": "docs/machines",
   "dense": true,
   "width": 10,
   "height": 16,

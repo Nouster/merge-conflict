@@ -4,6 +4,7 @@
   "level": 2,
   "grid": 4,
   "title": "Collections",
+  "branch": "feat/ranger",
   "dense": true,
   "width": 13,
   "height": 16,

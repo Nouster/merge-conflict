@@ -2,6 +2,7 @@
   "theme": "iac",
   "level": 3,
   "title": "Tester son infrastructure",
+  "branch": "test/serveurs",
   "seed": 3,
   "dense": true,
   "mystery": {

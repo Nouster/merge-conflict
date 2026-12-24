@@ -3,6 +3,7 @@
   "theme": "patterns",
   "level": 3,
   "title": "Architecture",
+  "branch": "docs/plans",
   "dense": true,
   "width": 13,
   "height": 17,

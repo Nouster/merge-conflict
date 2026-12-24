@@ -2,6 +2,7 @@
   "theme": "git",
   "level": 3,
   "title": "Réécrire l'histoire proprement",
+  "branch": "refactor/logs",
   "seed": 2,
   "dense": true,
   "mystery": {

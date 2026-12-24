@@ -2,6 +2,7 @@
   "theme": "tests",
   "level": 3,
   "title": "Chasser les tests instables",
+  "branch": "fix/instables",
   "seed": 1,
   "dense": true,
   "mystery": {

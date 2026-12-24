@@ -2,6 +2,7 @@
   "theme": "spring",
   "level": 2,
   "title": "Le conteneur Spring",
+  "branch": "feat/coeur",
   "seed": 3,
   "dense": true,
   "mystery": {

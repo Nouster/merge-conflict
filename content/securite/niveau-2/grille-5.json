@@ -2,6 +2,7 @@
   "theme": "securite",
   "level": 2,
   "title": "Cryptographie appliquée",
+  "branch": "feat/secrets",
   "seed": 20,
   "dense": true,
   "mystery": {

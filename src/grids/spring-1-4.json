@@ -4,6 +4,7 @@
   "level": 1,
   "grid": 4,
   "title": "Configurer et surveiller",
+  "branch": "chore/config",
   "dense": true,
   "width": 11,
   "height": 16,

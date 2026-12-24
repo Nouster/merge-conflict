@@ -2,6 +2,7 @@
   "theme": "patterns",
   "level": 2,
   "title": "Arbres et partage",
+  "branch": "perf/arbres",
   "seed": 5,
   "dense": true,
   "mystery": {

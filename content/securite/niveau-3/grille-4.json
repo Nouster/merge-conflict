@@ -2,6 +2,7 @@
   "theme": "securite",
   "level": 3,
   "title": "Modéliser les menaces",
+  "branch": "docs/menaces",
   "seed": 1,
   "dense": true,
   "mystery": {

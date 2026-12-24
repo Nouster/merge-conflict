@@ -4,8 +4,8 @@ import { PER_TOKEN } from "./defiscore";
 import { GRADES, gradeState } from "./grades";
 import { gradeFill } from "./notionscore";
 
-const ENTER = `<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5v4a1.5 1.5 0 0 1-1.5 1.5H3.5M6.5 5.8 3.3 9l3.2 3.2"/></svg>`;
-const DECK = `<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1" width="9" height="11" rx="1.5" fill="none" stroke="#8b949e" stroke-width="1.1" transform="rotate(9 9 6.5)"/><rect x="2.5" y="3" width="9" height="12" rx="1.5" fill="#21262d" stroke="#e6edf3" stroke-width="1.1"/><path d="M5 7h4M5 9.5h2.5" stroke="#3fb950" stroke-width="1.1" stroke-linecap="round"/></svg>`;
+export const ENTER = `<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5v4a1.5 1.5 0 0 1-1.5 1.5H3.5M6.5 5.8 3.3 9l3.2 3.2"/></svg>`;
+export const DECK = `<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1" width="9" height="11" rx="1.5" fill="none" stroke="#8b949e" stroke-width="1.1" transform="rotate(9 9 6.5)"/><rect x="2.5" y="3" width="9" height="12" rx="1.5" fill="#21262d" stroke="#e6edf3" stroke-width="1.1"/><path d="M5 7h4M5 9.5h2.5" stroke="#3fb950" stroke-width="1.1" stroke-linecap="round"/></svg>`;
 
 /** La jauge : cinq points reliés, puis le compteur des ◆ gagnées pour la prochaine grille (« +2 ◆ »). */
 export function gaugeEl(on: number, bank: number): HTMLElement {

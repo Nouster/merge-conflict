@@ -2,6 +2,7 @@
   "theme": "sql",
   "level": 2,
   "title": "Regrouper et calculer",
+  "branch": "feat/totaux",
   "seed": 6,
   "dense": true,
   "mystery": {

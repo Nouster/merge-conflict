@@ -2,6 +2,7 @@
   "theme": "spring",
   "level": 3,
   "title": "L'auto-configuration sous le capot",
+  "branch": "docs/interne",
   "seed": 145,
   "dense": true,
   "mystery": {

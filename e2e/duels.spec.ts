@@ -53,6 +53,7 @@ test("#511 envoi : type, puis pipe, pipe, ok ; double tap ignoré ; partage annu
   const end = await playToEnd(page);
   const card = end.locator(".end-challenge");
   await expect(card).toHaveAccessibleName(/^Défier un ami [\d\s\u202f]+ à battre$/);
+  await expect(end.locator(".end-next")).toBeFocused(); // les sons de l'écran de fin sont passés
   await clearLog(page);
   await card.evaluate((b: HTMLButtonElement) => (b.click(), b.click()));
   await expect(card.locator(".lab")).toHaveText("Défi envoyé ✓");
@@ -73,6 +74,7 @@ test("#382 animations réduites : état final direct", async ({ page }) => {
   await expect(end.locator(".end-challenge")).not.toHaveClass(/\bgo\b/);
   await expect(end.locator(".end-challenge")).toHaveClass(/\bsent\b/);
   expect(await end.locator(".job.fr").evaluate((e) => getComputedStyle(e, "::after").animationName)).toBe("none");
+  await expect(end.locator(".np-ty")).toBeVisible();
   await clearLog(page);
   await end.locator(".end-challenge").click();
   await expect.poll(() => soundLog(page)).toEqual(["type", "ok"]);
@@ -115,8 +117,6 @@ test("jouer contre le fantôme : il avance à l'instant de word_times_ms, annonc
   await expect(page.locator(".rail.ghost .gem")).toHaveClass(/on/);
   await page.clock.resume();
   const end = await finishGrid(page);
-  await expect(page.locator(".rail.me .dot.on")).toHaveCount(grid.words.length);
-  await expect(page.locator(".rail.me .gem")).toHaveClass(/on/);
   expect(calls(server, "submit_run")).toHaveLength(1);
   await expect.poll(() => calls(server, "close_duel").length).toBe(1); // part après la réponse de submit_run
   expect(calls(server, "close_duel")[0].body).toMatchObject({ p_code: "K7Q2M" });

@@ -3,6 +3,7 @@
   "theme": "tests",
   "level": 2,
   "title": "Doublures et couverture",
+  "branch": "test/imiter",
   "dense": true,
   "width": 10,
   "height": 17,

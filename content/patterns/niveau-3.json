@@ -2,6 +2,7 @@
   "theme": "patterns",
   "level": 3,
   "title": "Architecture",
+  "branch": "docs/plans",
   "seed": 2,
   "dense": true,
   "mystery": {

@@ -4,6 +4,7 @@
   "level": 2,
   "grid": 2,
   "title": "Configurer l'application",
+  "branch": "chore/config",
   "dense": true,
   "width": 11,
   "height": 17,

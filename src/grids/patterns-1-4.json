@@ -4,6 +4,7 @@
   "level": 1,
   "grid": 4,
   "title": "Fabriquer sans new",
+  "branch": "feat/usine",
   "dense": true,
   "width": 12,
   "height": 17,

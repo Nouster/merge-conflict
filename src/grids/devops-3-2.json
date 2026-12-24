@@ -4,6 +4,7 @@
   "level": 3,
   "grid": 2,
   "title": "Kubernetes au quotidien",
+  "branch": "chore/k8s",
   "dense": true,
   "width": 13,
   "height": 17,

@@ -82,15 +82,14 @@ test.describe("#9 Animations", () => {
     expect(await score(page)).toBeGreaterThan(900);
   });
 
-  test("fin de grille : run de CI, les jobs passent un à un, sans terminal git merge (#145)", async ({ page }) => {
+  test("fin de grille : les checks passent un à un, sans terminal git merge (#145)", async ({ page }) => {
     await open(page, g1);
     await guessMystery(page, g1.mystery.answer);
     for (const w of ordered(g1)) await solveWord(page, g1, w);
     const end = page.locator("dialog.end");
-    await expect(end.locator(".ci-pill")).toHaveText("in progress");
-    await expect(end.locator(".ci-job.running")).toHaveCount(1);
-    await expect(end.locator(".ci-pill")).toHaveText("3/3 checks");
-    await expect(end.locator(".ci-check.on")).toHaveCount(3);
+    await expect(end.locator(".end-checks li.run")).toHaveCount(1);
+    await expect(end.locator(".end-count")).toHaveText("3/3");
+    await expect(end.locator(".end-checks li.ok")).toHaveCount(3);
     await expect(end.locator(".term")).toHaveCount(0);
   });
 });
@@ -140,7 +139,7 @@ test.describe("#9 Réglage « réduire les animations »", () => {
     await expect(page.locator(".fx-pr")).toHaveCount(0);
     await expect(page.locator(".mystery .slots")).toContainText(g1.mystery.answer);
     for (const x of ordered(g1).slice(1)) await solveWord(page, g1, x);
-    await expect(page.locator("dialog.end .ci-pill")).toHaveText("3/3 checks", { timeout: 2000 });
+    await expect(page.locator("dialog.end .end-count")).toHaveText("3/3", { timeout: 2000 });
   });
 });
 
@@ -247,11 +246,11 @@ test.describe("#141 git push et merge de la PR", () => {
     });
     await guessMystery(page, g1.mystery.answer);
     const term = page.locator(".mystery .push-term");
-    await expect(term.locator(".pt-line").first()).toHaveText("$ git push origin feature/poo/niveau-1");
+    await expect(term.locator(".pt-line").first()).toHaveText("$ git push origin feat/fondations");
     await expect(term).toContainText(`Enumerating objects: ${n}, done.`);
     await expect(term).toContainText(`Writing objects: 100% (${n}/${n})`);
     await expect(term).toContainText("To github.com:dev/merge-conflict.git");
-    await expect(term.locator(".pt-line.ref")).toHaveText(/^\s+[0-9a-f]{7}\.\.[0-9a-f]{7}  feature\/poo\/niveau-1 -> feature\/poo\/niveau-1$/);
+    await expect(term.locator(".pt-line.ref")).toHaveText(/^\s+[0-9a-f]{7}\.\.[0-9a-f]{7}  feat\/fondations -> feat\/fondations$/);
     const pr = page.locator(".mystery .pr-head");
     await expect(pr.locator(".pr-mergebtn")).toHaveText("Merge pull request");
     await expect(pr.locator(".fx-pill")).toHaveText("Merged");
@@ -269,7 +268,7 @@ test.describe("#141 git push et merge de la PR", () => {
     await open(page, g1);
     await guessMystery(page, g1.mystery.answer);
     const pr = page.locator(".mystery .pr-head");
-    await expect(page.locator(".mystery .push-term")).toContainText("$ git push origin feature/poo/niveau-1");
+    await expect(page.locator(".mystery .push-term")).toContainText("$ git push origin feat/fondations");
     await expect(pr).toContainText("Checks en attente : la grille n'est pas finie");
     await expect(pr.locator(".fx-pill")).toHaveText("Merged");
     await expect(pr).not.toContainText("lint · test · build");
@@ -281,7 +280,7 @@ test.describe("#141 git push et merge de la PR", () => {
     await open(page, g1);
     await guessMystery(page, g1.mystery.answer);
     await expect(page.locator(".mystery .push-term")).toContainText("Writing objects: 100%", { timeout: 300 });
-    await expect(page.locator(".mystery .push-term")).toContainText("feature/poo/niveau-1 -> feature/poo/niveau-1", { timeout: 300 });
+    await expect(page.locator(".mystery .push-term")).toContainText("feat/fondations -> feat/fondations", { timeout: 300 });
     await expect(page.locator(".mystery .pr-head .fx-pill")).toHaveText("Merged", { timeout: 300 });
   });
 });

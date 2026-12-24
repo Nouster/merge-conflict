@@ -94,7 +94,7 @@ test("grille finie : la sauvegarde disparaît", async ({ page }) => {
   for (const w of words.slice(2)) await solveWord(page, g, w);
   await expect(page.locator("dialog.end")).toBeVisible();
   expect(await saves(page)).toEqual({});
-  await page.locator("dialog.end").getByRole("link", { name: "Accueil" }).click();
+  await page.locator("dialog.end").getByRole("link", { name: "Retour à l'accueil" }).click();
   await page.goto("./#/poo/1");
   await expect(page.locator(".clue-list li.done")).toHaveCount(0); // grille neuve, pas de reprise
 });

@@ -2,6 +2,7 @@
   "theme": "patterns",
   "level": 1,
   "title": "Anatomie d'un patron",
+  "branch": "docs/anatomie",
   "seed": 78,
   "dense": true,
   "mystery": {

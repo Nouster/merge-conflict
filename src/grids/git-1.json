@@ -3,6 +3,7 @@
   "theme": "git",
   "level": 1,
   "title": "Premiers commits",
+  "branch": "feat/bases",
   "dense": true,
   "width": 12,
   "height": 11,

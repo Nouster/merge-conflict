@@ -8,7 +8,7 @@ import { densityErrors, validateGrid } from "./lib/grid.mjs";
 import { validateAllFiches } from "./lib/fiches.mjs";
 import { parseChangelog } from "./lib/changelog.mjs";
 import { confusionErrors } from "./lib/confusions.mjs";
-import { readContentGrids, repeatErrors } from "./lib/content.mjs";
+import { branchErrors, readContentGrids, repeatErrors } from "./lib/content.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const gridDir = join(root, "src", "grids");
@@ -35,6 +35,9 @@ for (const c of contentGrids) {
 const repeats = repeatErrors(contentGrids);
 for (const e of repeats) console.error(`✗ répétition : ${e}`);
 if (repeats.length) failed = true;
+const badBranches = branchErrors(contentGrids.filter((c) => !c.errors.length));
+for (const e of badBranches) console.error(`✗ branche : ${e}`);
+if (badBranches.length) failed = true;
 
 const notDense = [];
 for (const f of files) {

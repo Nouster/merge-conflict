@@ -52,6 +52,7 @@ Tickets et PR en anglais, assignés à `Nouster`, label `contenu` et `feature`, 
   "theme": "<id>",
   "level": 1,
   "title": "Démarrer un projet",
+  "branch": "feat/demarrer",
   "seed": 1,
   "dense": true,
   "mystery": { "answer": "SPRINGBOOT", "clue": "…", "fact": "…" },
@@ -61,6 +62,7 @@ Tickets et PR en anglais, assignés à `Nouster`, label `contenu` et `feature`, 
 }
 ```
 
+- [ ] `branch` : le nom de branche Git de **chaque** grille, `<type>/<sujet>` choisi d'après son contenu (règles dans `content/GUIDE.md` : 13 caractères au plus sauf la grille 1 du niveau 1, unique dans la branche, jamais une réponse ni le merge final). `npm run validate` refuse une grille sans nom.
 - [ ] `"dense": true` partout : sans lui, le nombre de mots, la largeur et le remplissage ne sont pas contrôlés.
 - [ ] `alt` : une variante Hotfix par mot, sur les 240 placements.
 - [ ] Un mot révisé a une définition **et** une variante différentes de toutes les précédentes. Les grilles d'un niveau se jouent dans n'importe quel ordre : la définition doit se comprendre sans avoir vu les autres.
@@ -79,8 +81,6 @@ for (let s = 1, n = 0; s <= 400 && n < 5; s++) try { const g = denseLayout(words
 ```
 
 La commande s'arrête aux 5 premières graines qui passent, 400 essais au plus (jusqu'à une minute environ). Si rien ne s'affiche, remplacer un mot long ou pauvre en lettres communes. Pour 18 mots, viser 125 à 130 lettres au total.
-
-**Issue #514** (un nom de branche Git par grille, par exemple `feat/fondations`) : si elle est fermée, chaque nouvelle grille a aussi besoin de ce nom. Règles dans l'issue et dans `content/GUIDE.md`.
 
 ## 4. Écrire les fiches
 
