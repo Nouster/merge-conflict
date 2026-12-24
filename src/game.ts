@@ -879,13 +879,18 @@ export class Game {
     this.cascade?.select(w.solved || this.merging || this.cardPending || this.finished ? null : w);
   }
 
+  /** Ce qui défile pendant la partie : l'écran de jeu sur écran tactile, la page ailleurs. */
+  private scroller(): HTMLElement | Window {
+    return getComputedStyle(this.root).overflowY === "auto" ? this.root : window;
+  }
+
   /** La grille au milieu de la zone visible (sous la barre du haut, au-dessus du clavier tactile), ou son haut si elle n'y tient pas. */
   private centerGrid() {
     const r = this.fx.el.parentElement!.getBoundingClientRect();
     const top = this.root.querySelector<HTMLElement>(".topbar")?.offsetHeight ?? 0;
     const bottom = getComputedStyle(this.typing).position === "fixed" ? this.typing.getBoundingClientRect().top : window.innerHeight;
     const margin = Math.max(8, (bottom - top - r.height) / 2);
-    window.scrollBy({ top: r.top - top - margin, behavior: "instant" });
+    this.scroller().scrollBy({ top: r.top - top - margin, behavior: "instant" });
   }
 
   /** Écran tactile : la case active reste visible entre la barre du haut et le clavier fixé en bas. */
@@ -896,8 +901,8 @@ export class Game {
     const r = el.getBoundingClientRect();
     const top = (this.root.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0) + 8;
     const bottom = this.typing.getBoundingClientRect().top - 8;
-    if (r.top < top) window.scrollBy({ top: r.top - top, behavior: "instant" });
-    else if (r.bottom > bottom) window.scrollBy({ top: r.bottom - bottom, behavior: "instant" });
+    if (r.top < top) this.scroller().scrollBy({ top: r.top - top, behavior: "instant" });
+    else if (r.bottom > bottom) this.scroller().scrollBy({ top: r.bottom - bottom, behavior: "instant" });
   }
 
   private isLocked(key: string) {
@@ -2236,7 +2241,7 @@ export class Game {
     this.celebrating = true;
     this.root.classList.add("pfx-clip"); // lettres qui tombent et secousse ne dépassent pas de l'écran
     (document.activeElement as HTMLElement | null)?.blur?.(); // le clavier du téléphone laisse voir la grille
-    window.scrollTo({ top: 0, behavior: "instant" });
+    this.scroller().scrollTo({ top: 0, behavior: "instant" });
     this.finaleLayer = mergeFinale(golds.map((c) => c.el), pill, bonus, {
       note: (midi, delay) => sound.sfx("pt", delay, midi),
       rise: (delay) => sound.sfx("rise", delay),
@@ -2420,8 +2425,8 @@ export class Game {
     const limit = Math.min(kb, window.innerHeight) - 12;
     const top = el.getBoundingClientRect().top;
     const behavior = reducedMotion() ? "auto" : "smooth";
-    if (top < 0) window.scrollBy({ top: top - 12, behavior });
-    else if (bottom > limit) window.scrollBy({ top: Math.min(bottom - limit, top - 12), behavior });
+    if (top < 0) this.scroller().scrollBy({ top: top - 12, behavior });
+    else if (bottom > limit) this.scroller().scrollBy({ top: Math.min(bottom - limit, top - 12), behavior });
   }
 
   /**
