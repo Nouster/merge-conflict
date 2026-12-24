@@ -117,6 +117,8 @@ export interface GameOptions {
   topExtra?: (HTMLElement | null)[];
   /** #273 Grille normale du joueur : elle est gardée quand on la quitte avant la fin, et reprise à la réouverture. */
   resume?: boolean;
+  /** #512 Tutoriel : partie guidée, la sélection passe seule au mot suivant après un commit. */
+  autoNext?: boolean;
   /** #349 Duel par lien : les pistes « toi » et fantôme au-dessus de la grille. */
   duel?: DuelHud;
 }
@@ -854,7 +856,8 @@ export class Game {
       // Deuxième clic sur la même case : on change de sens
       const other = cell.words.find((i) => i !== cur.index)!;
       this.current.word = other;
-    } else if (!cell.words.includes(cur.index)) {
+    } else if (!cell.words.includes(cur.index) || cur.solved) {
+      // #512 un toucher sur un croisement quitte le mot validé pour celui qui reste à trouver
       this.current.word = cell.words.find((i) => !this.words[i].solved) ?? cell.words[0];
     }
     this.current.cell = key;
@@ -877,6 +880,12 @@ export class Game {
       const i = (this.current.word + step * s + n * n) % n;
       if (!this.words[i].solved) return this.selectWord(i);
     }
+  }
+
+  /** #512 Après un commit, la sélection reste sur le mot validé : la cascade suivante est au choix du joueur. */
+  private stayOrNext() {
+    if (this.opts.autoNext && this.words[this.current.word].solved) this.nextWord(1);
+    else this.paintSelection();
   }
 
   private paintSelection() {
@@ -1132,8 +1141,7 @@ export class Game {
     document.documentElement.classList.remove("merge-card", "merge-cine");
     if (this.finished) return;
     // Grille pas finie : on reste dessus, pas sur la carte en dessous
-    if (this.words[this.current.word].solved) this.nextWord(1);
-    else this.paintSelection();
+    this.paintSelection();
     this.centerGrid();
     this.keepCellVisible(); // grille plus haute que l'écran : la case active reste visible
   }
@@ -1162,8 +1170,9 @@ export class Game {
     if (this.finished || this.frozen || this.cardPending) return;
     this.hideConfusion();
     if (this.words[this.current.word].solved) {
-      // Mot déjà validé : on accepte qu'on retape ses lettres, sinon on passe au mot suivant
+      // #512 Mot déjà validé : on accepte qu'on retape ses lettres, le reste est ignoré (au joueur de choisir le mot suivant)
       if (this.cells.get(this.current.cell)!.value === ch) return this.step(1);
+      if (!this.opts.autoNext) return;
       this.nextWord(1);
     }
     let key = this.current.cell;
@@ -1386,14 +1395,14 @@ export class Game {
         document.documentElement.classList.add("typing-off");
         this.refreshStats(end);
         this.hotfix.onSolved();
-      } else if (this.words[this.current.word].solved) this.nextWord(1);
+      } else this.stayOrNext();
       return;
     }
     if (this.words.every((x) => x.solved)) {
       // #481 La vague verte et la saisie du merge final attendent la fin de la cascade
       this.askMystery(reducedMotion() ? 0 : links.length ? cascadeMs : end + 250);
-    } else if (!this.finished && this.words[this.current.word].solved) {
-      this.nextWord(1);
+    } else if (!this.finished) {
+      this.stayOrNext();
     }
     // À la suite du dernier message : une annonce à part l'effacerait avant sa lecture
     if (links.length) this.say(`${this.live.textContent} Merge de ${links.length} commit${links.length > 1 ? "s" : ""} : bonus ${linkPts}.`);
