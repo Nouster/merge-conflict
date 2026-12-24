@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Steady Keyboard
 
+- fix: On phones, grids with few columns no longer have oversized cells: every board now looks in proportion, centred on the screen
 - feat: In Setup, hold the new chip button to solder your next chip: its pins light up one by one, your points count down live, and it flies to the motherboard. Let go early and nothing is spent
 - fix: Abandoning a grid is now easy to find: hold "git merge --abort" next to your score. A short tap does nothing, so no grid is lost by mistake
 - fix: The save button has left the top bar: save your progress from the profile menu, from Settings, or from the home card after 3 finished grids
