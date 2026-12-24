@@ -46,7 +46,7 @@ test("lien expiré à 360 px : message lisible, bouton de 44 px", async ({ page 
 test("#382 défier sur téléphone : feuille de partage avec le score, puis « Défi envoyé »", async ({ page }) => {
   await stubShare(page, "ok");
   const { end } = await createLink(page, { label: "Défi envoyé ✓" });
-  const score = await end.locator(".ec-score b").innerText();
+  const score = (await end.locator(".end-challenge .sub").innerText()).replace(" à battre", "").replace(/\s/g, "");
   const { shared, copied } = await sharedBy(page);
   expect(shared).toHaveLength(1);
   expect(shared[0].text).toBe(`J'ai fait ${score} sur POO niv. 1. Tu me bats ?`);
@@ -54,7 +54,7 @@ test("#382 défier sur téléphone : feuille de partage avec le score, puis « D
   expect(copied).toHaveLength(0);
   const box = await end.locator(".end-challenge").boundingBox();
   expect(box!.x + box!.width).toBeLessThanOrEqual(360);
-  expect(await end.locator(".ec-lab").evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
+  expect(await end.locator(".end-challenge .lab").evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
 });
 
 test("jouer le duel jusqu'au bout sur téléphone", async ({ page }) => {

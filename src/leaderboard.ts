@@ -5,6 +5,7 @@ import { ALL_GRIDS, THEMES } from "./config";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
 import { fmtNumber } from "./runcore";
+import { duelButton } from "./duel";
 import { octicon, type Octicon } from "./octicons";
 import { DUEL_PAGE, diffSquares, lastFive, opponentHint, opponentLabel, relativeDay, shortHash, sortOpponents, sumOpponents, visibleDuels, type DuelRes, type Opponent } from "./rankcore";
 
@@ -81,7 +82,7 @@ export function openLeaderboard(opts: LeaderboardOptions = {}) {
   }
 
   const rematch = (handle: string, out: HTMLElement) =>
-    h("button", { type: "button", class: "btn primary lb-rematch", onclick: () => void import("./duel").then((m) => m.shareDuel(opts.clientId!, out)) }, ico("sync"), ` Revanche · Défier ${handle}`);
+    h("button", { type: "button", class: "btn primary lb-rematch", onclick: () => void import("./duel").then((m) => m.shareDuel(opts.clientId!, out)) }, ico("git-compare"), ` Revanche · Défier ${handle}`);
 
   /** Hors ligne : le classement des duels a besoin du serveur. */
   function offlineView() {
@@ -98,10 +99,7 @@ export function openLeaderboard(opts: LeaderboardOptions = {}) {
   /** Aucun duel : invitation à défier, depuis l'écran de fin seulement (il faut un run à partager). */
   function emptyView() {
     const out = h("p", { class: "lb-sub", role: "status" });
-    const challenge =
-      opts.clientId && opts.score !== undefined
-        ? h("button", { type: "button", class: "btn primary lb-rematch", onclick: () => void import("./duel").then((m) => m.shareDuel(opts.clientId!, out)) }, ico("git-compare"), ` Défier un ami · ${fmtNumber(opts.score)} pts`)
-        : null;
+    const challenge = opts.clientId && opts.score !== undefined ? duelButton({ clientId: opts.clientId, score: opts.score, out }) : null;
     return [
       h(
         "div",
