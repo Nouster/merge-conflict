@@ -2690,3 +2690,26 @@ html.reduce-motion .typing.merging .push-bar.nudge { animation: none; opacity: 1
   .st-sub-list .st-row { padding-left: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .st-card * { animation: none !important; transition: none !important; } }
+
+/* « git merge --abort » : bouton à maintenir sur la ligne HUD */
+.hud .abort { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; flex: none; height: 32px; margin-left: auto; padding: 0 12px; border-radius: 6px; background: #010409; border: 1px solid var(--line); color: var(--text); font: 700 .82rem var(--mono); white-space: nowrap; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+.hud .abort > :not(.abort-gauge) { position: relative; z-index: 1; }
+.abort-gauge { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(248, 81, 73, .38); transition: width .25s ease-out; }
+.hud .abort.hold { border-color: #f85149; transform: scale(.97); }
+.abort.hold .abort-gauge { width: 100%; transition: width 1.2s linear; }
+.abort-prompt { color: var(--ours); }
+.abort-cmd { white-space: pre; }
+.abort-cmd b { color: #ff7b72; }
+.abort-cur { width: 6px; height: 13px; background: var(--text); animation: abort-blink 1s steps(1) infinite; }
+@keyframes abort-blink { 50% { opacity: 0; } }
+.abort-msg { position: fixed; left: 50%; transform: translateX(-50%); z-index: 70; padding: 10px 16px; border-radius: 10px; background: var(--bg2); border: 1px solid #f85149; color: var(--text); font: 700 .82rem var(--mono); white-space: nowrap; pointer-events: none; }
+@media (max-width: 900px) {
+  .hud .abort { height: 30px; margin-left: 0; padding: 0 7px; gap: 5px; font-size: .75rem; }
+}
+@media (max-width: 380px) {
+  .abort-cur { display: none; }
+  .hud .abort { padding: 0 6px; font-size: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abort-cur { animation: none; }
+}
