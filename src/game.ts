@@ -117,6 +117,8 @@ export interface GameOptions {
   topExtra?: (HTMLElement | null)[];
   /** #273 Grille normale du joueur : elle est gardée quand on la quitte avant la fin, et reprise à la réouverture. */
   resume?: boolean;
+  /** #512 Tutoriel : partie guidée, la sélection passe seule au mot suivant après un commit. */
+  autoNext?: boolean;
   /** #349 Duel par lien : les pistes « toi » et fantôme au-dessus de la grille. */
   duel?: DuelHud;
 }
@@ -880,6 +882,12 @@ export class Game {
     }
   }
 
+  /** #512 Après un commit, la sélection reste sur le mot validé : la cascade suivante est au choix du joueur. */
+  private stayOrNext() {
+    if (this.opts.autoNext && this.words[this.current.word].solved) this.nextWord(1);
+    else this.paintSelection();
+  }
+
   private paintSelection() {
     const w = this.words[this.current.word];
     for (const cell of this.cells.values()) {
@@ -1163,8 +1171,9 @@ export class Game {
     this.hideConfusion();
     if (this.words[this.current.word].solved) {
       // #512 Mot déjà validé : on accepte qu'on retape ses lettres, le reste est ignoré (au joueur de choisir le mot suivant)
-      if (this.cells.get(this.current.cell)!.value === ch) this.step(1);
-      return;
+      if (this.cells.get(this.current.cell)!.value === ch) return this.step(1);
+      if (!this.opts.autoNext) return;
+      this.nextWord(1);
     }
     let key = this.current.cell;
     if (this.isLocked(key)) {
@@ -1386,14 +1395,14 @@ export class Game {
         document.documentElement.classList.add("typing-off");
         this.refreshStats(end);
         this.hotfix.onSolved();
-      } else this.paintSelection();
+      } else this.stayOrNext();
       return;
     }
     if (this.words.every((x) => x.solved)) {
       // #481 La vague verte et la saisie du merge final attendent la fin de la cascade
       this.askMystery(reducedMotion() ? 0 : links.length ? cascadeMs : end + 250);
     } else if (!this.finished) {
-      this.paintSelection(); // #512 la sélection reste sur le mot validé : la cascade suivante est au choix du joueur
+      this.stayOrNext();
     }
     // À la suite du dernier message : une annonce à part l'effacerait avant sa lecture
     if (links.length) this.say(`${this.live.textContent} Merge de ${links.length} commit${links.length > 1 ? "s" : ""} : bonus ${linkPts}.`);

@@ -115,6 +115,7 @@ export function playInit(app: HTMLElement): Game {
     branch: "main · git init",
     tokens: 3,
     topExtra: [skip],
+    autoNext: true,
     onEvent: (e) => {
       if (e.type === "start") show("commit", () => game.anchor("commit"));
       if (e.type === "solved") {
