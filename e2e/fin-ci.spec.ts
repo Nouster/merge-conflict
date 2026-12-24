@@ -27,6 +27,8 @@ async function play(page: Page, opts: { errors?: number; early?: boolean } = {})
 const states = (end: ReturnType<Page["locator"]>) =>
   end.locator(".ci-job").evaluateAll((els) => els.map((el) => `${el.getAttribute("data-job")}:${el.classList.contains("ok") ? "ok" : el.classList.contains("ko") ? "ko" : "?"}`));
 
+const fmt = (n: number | string) => String(n).replace(/\B(?=(\d{3})+$)/g, " ");
+
 test("3/3 : en-tête du run, trois jobs verts, trois checks allumés, récapitulatif", async ({ page }) => {
   const end = await play(page);
   await expect(end.locator(".ci-run h2")).toHaveText(`Build #1 · ${g.title}`);
@@ -43,7 +45,7 @@ test("3/3 : en-tête du run, trois jobs verts, trois checks allumés, récapitul
   const total = Number(await page.locator(".stats .stat strong").first().getAttribute("data-target"));
   const tokens = ((await page.locator(".stats .hc-tok strong").innerText()).match(/◆/g) ?? []).length;
   const score = end.locator(".ci-score");
-  await expect(score).toHaveText(String(total));
+  await expect(score).toHaveText(fmt(total));
   await expect(end.locator(".ci-tile.score")).toContainText(`points · dont +${tokens * 200} de jetons gardés`);
   await expect(end.locator(".ci-best")).toHaveText("Nouveau record sur cette grille"); // icône Octicons trophy (aria-hidden)
   await expect(end.locator(".ci-streak b")).toContainText(String(g.words.length));
@@ -86,7 +88,7 @@ test("animations réduites : état final tout de suite", async ({ page }) => {
   await expect(end.locator(".ci-pill")).toHaveText("3/3 checks", { timeout: 300 });
   await expect(end.locator(".ci-after")).toBeVisible({ timeout: 300 });
   const total = await page.locator(".stats .stat strong").first().getAttribute("data-target");
-  await expect(end.locator(".ci-score")).toHaveText(total!, { timeout: 300 });
+  await expect(end.locator(".ci-score")).toHaveText(fmt(total!), { timeout: 300 });
 });
 
 test("#272 fin de grille : « release vA → vB » montre la version d'avant barrée et celle d'après en vert", async ({ page }) => {

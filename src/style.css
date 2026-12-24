@@ -2135,41 +2135,46 @@ html.reduce-motion .diff .dl, html.reduce-motion .verdict { transition: none !im
 .end-home:hover { border-color: var(--muted); }
 .end-actions { display: flex; flex-direction: column; gap: .6rem; margin-top: .8rem; }
 .end-actions .end-primary { display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; min-height: 54px; font-size: 1.05rem; text-decoration: none; }
-.end-challenge { position: relative; overflow: hidden; display: flex; align-items: center; gap: .75rem; width: 100%; box-sizing: border-box; min-height: 72px; padding: .6rem .9rem; border: 1px solid var(--info); border-radius: 12px; background: linear-gradient(135deg, #12306b, #3a2a82); color: var(--text); font: 700 1.05rem var(--sans); cursor: pointer; text-align: left; transition: transform .12s; }
-.end-challenge:hover { transform: translateY(-2px); }
-.end-challenge:active { transform: scale(.97); }
-.ec-ico { flex: none; display: inline-flex; }
-.ec-lab { flex: 1; min-width: 0; }
-.ec-score { flex: none; display: flex; flex-direction: column; align-items: center; padding: .25rem .7rem; border-radius: 999px; background: var(--gold-bg); border: 1px solid var(--gold); color: var(--gold); line-height: 1.1; }
-.ec-score small { font: 700 .62rem var(--mono); letter-spacing: .08em; }
-.ec-score b { font: 800 1.1rem var(--mono); }
-.ec-main, .ec-br { fill: none; stroke-width: 2; stroke-linecap: round; }
-.ec-main { stroke: #6e7bd8; }
-.ec-br { stroke: var(--info); stroke-dasharray: 4 4; }
-.ec-c0 { fill: var(--info); }
-.ec-node { fill: var(--info); transform-box: fill-box; transform-origin: center; }
-.ec-dot { fill: var(--gold); offset-distance: 0%; }
-.end-challenge.fx .ec-br { animation: ecflow .8s linear infinite; }
-.end-challenge.fx .ec-dot { animation: ecdot 2.4s ease-in-out infinite; }
-.end-challenge.fx .ec-node { animation: ecnode 2.4s ease-out infinite; }
-.end-challenge.fx::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%); transform: translateX(-120%); animation: ecshine 1s ease-out 3; pointer-events: none; }
-.end-challenge.fx::after { content: ""; position: absolute; inset: 0; border-radius: 12px; box-shadow: 0 0 0 0 rgba(88, 166, 255, .6); animation: ecring 1.2s ease-out 3; pointer-events: none; }
-@keyframes ecflow { to { stroke-dashoffset: -8; } }
-@keyframes ecdot { 0% { offset-distance: 0%; opacity: 1; } 75% { offset-distance: 100%; opacity: 1; } 76%, 100% { offset-distance: 100%; opacity: 0; } }
-@keyframes ecnode { 0%, 70% { transform: scale(1); } 80% { transform: scale(1.7); } 100% { transform: scale(1); } }
-@keyframes ecshine { to { transform: translateX(120%); } }
-@keyframes ecring { to { box-shadow: 0 0 0 12px rgba(88, 166, 255, 0); } }
-/* #382 Défi envoyé : le score devient le commit, la branche fusionne et reste pleine */
-.end-challenge .ec-ico svg { overflow: visible; }
-@media (max-width: 400px) { .end-challenge { gap: .5rem; padding-inline: .65rem; font-size: 1rem; } .end-challenge .ec-score { padding-inline: .55rem; } }
-.ec-fly { position: absolute; z-index: 1; box-sizing: border-box; pointer-events: none; }
-.end-challenge.go .ec-dot { opacity: 0; }
-.end-challenge.run .ec-dot { animation: ecdot .9s ease-in-out both; }
-.end-challenge.sent .ec-br { stroke-dasharray: none; }
-.end-challenge.go.sent .ec-node { animation: ecmerge .45s ease-out; }
-.end-challenge.go.sent::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%); transform: translateX(-120%); animation: ecshine .8s ease-out; pointer-events: none; }
-.end-challenge.go.sent::after { content: ""; position: absolute; inset: 0; border-radius: 12px; animation: ecring .8s ease-out; pointer-events: none; }
-@keyframes ecmerge { 40% { transform: scale(1.7); } }
+/* #511 « Défier un ami » : le pipeline du duel. Couleurs fixes, lisibles dans tous les thèmes du Setup */
+.duel-btn { position: relative; flex: none; display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; min-height: 72px; margin: 0; padding: 10px 12px; border: 1px solid #30363d; border-radius: 12px; background: #0d1117; color: #e6edf3; font-family: var(--sans); text-align: left; cursor: pointer; transition: transform .12s, border-color .15s; }
+.duel-btn:hover { transform: translateY(-2px); border-color: #8b949e; }
+.duel-btn:active { transform: scale(.98); }
+.duel-btn .disc { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; box-sizing: border-box; border-radius: 50%; background: #58a6ff22; border: 2px solid #58a6ff; color: #58a6ff; transition: transform .12s; }
+.duel-btn .disc svg { width: 22px; height: 22px; }
+.duel-btn:active .disc, .duel-btn[aria-busy="true"] .disc { transform: scale(.9); }
+.duel-btn .tx { flex: 1; min-width: 0; }
+.duel-btn .lab { display: block; font: 700 1.05rem/1.25 var(--sans); white-space: nowrap; }
+.duel-btn .sub { display: block; margin-top: 4px; font: 600 .84rem/1.35 var(--mono); color: #8b949e; white-space: nowrap; }
+.duel-btn .in { display: inline-block; animation: df-in .3s ease-out; }
+.duel-btn .pl { position: relative; flex: none; display: flex; align-items: center; }
+.duel-btn .job { width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; position: relative; font: 800 14px/1 var(--sans); color: #8b949e; border: 2px dashed #6e7681; }
+.duel-btn .job.ok { background: #238636; border: 2px solid #238636; color: #fff; }
+.duel-btn .wire { position: relative; width: 20px; height: 2px; background: #30363d; }
+.duel-btn .wire i { position: absolute; inset: 0; background: #3fb950; transform: scaleX(0); transform-origin: left; }
+.duel-btn .spark { position: absolute; left: 23px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: #56d364; box-shadow: 0 0 10px #3fb950; opacity: 0; pointer-events: none; }
+.duel-btn .spark.q { top: 11px; width: 6px; height: 6px; border-radius: 0; box-shadow: none; background: #3fb950; }
+.duel-btn.go .job.ok { animation: df-kick .3s cubic-bezier(.3, 1.8, .5, 1); }
+.duel-btn.go .wire i { animation: df-wire .45s cubic-bezier(.5, 0, .7, 1) .12s both; }
+.duel-btn.go .spark { animation: df-spark .45s cubic-bezier(.5, 0, .7, 1) calc(.12s + var(--k) * 45ms) both; }
+.duel-btn.sent .wire i { transform: none; }
+.duel-btn.sent .job.fr { border-color: #30363d; border-style: solid; color: #d29922; animation: df-pop .45s cubic-bezier(.3, 1.8, .5, 1); }
+.duel-btn.sent .job.fr::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #d29922; border-top-color: transparent; animation: df-spin 1s linear infinite; }
+.duel-btn .px { position: absolute; left: 60px; top: 11px; width: 6px; height: 6px; background: #d29922; opacity: 0; pointer-events: none; }
+.duel-btn.sent .px { animation: df-px .55s cubic-bezier(.2, .7, .4, 1) both; }
+@keyframes df-in { from { opacity: 0; transform: translateY(5px); } }
+@keyframes df-kick { 40% { transform: scale(.8); } 75% { transform: scale(1.14); } }
+@keyframes df-wire { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes df-spark { 0% { opacity: 1; transform: none; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(34px); } }
+@keyframes df-spin { to { transform: rotate(360deg); } }
+@keyframes df-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.18); } 100% { transform: none; } }
+@keyframes df-px { 0% { opacity: 1; transform: none; } 60% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.5); } }
+@media (max-width: 359px) { .duel-btn { gap: 8px; padding-inline: 10px; } .duel-btn .lab, .duel-btn .sub { white-space: normal; } }
+@media (prefers-reduced-motion: reduce) {
+  .duel-btn, .duel-btn *, .duel-btn *::after { animation: none !important; transition: none !important; }
+  .duel-btn.sent .job.fr::after { border-top-color: #d29922; }
+}
+.reduce-motion .duel-btn, .reduce-motion .duel-btn *, .reduce-motion .duel-btn *::after { animation: none !important; transition: none !important; }
+.reduce-motion .duel-btn.sent .job.fr::after { border-top-color: #d29922; }
 .end-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 .end-tiles > :only-child { grid-column: 1 / -1; }
 .end-tile { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; min-height: 68px; padding: .5rem; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; background: var(--bg2); color: var(--text); font: 700 1rem var(--sans); cursor: pointer; transition: transform .12s, border-color .15s; }
@@ -2194,12 +2199,10 @@ html.reduce-motion .diff .dl, html.reduce-motion .verdict { transition: none !im
 .end-notions i { font-style: normal; min-width: 1.5rem; padding: 0 .4rem; box-sizing: border-box; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--gold); color: #1b1400; font: 800 .8rem var(--mono); animation: ennote 2.4s ease-in-out infinite; }
 @keyframes ennote { 50% { transform: scale(1.12); } }
 @media (prefers-reduced-motion: reduce) {
-  .end-challenge::before, .end-challenge::after { display: none; }
-  .end-challenge .ec-br, .end-challenge .ec-node, .end-challenge .ec-dot, .end-notions i { animation: none; }
-  .end-challenge .ec-dot { display: none; }
-  .end-tile, .end-challenge { transition: none; }
+  .end-notions i { animation: none; }
+  .end-tile { transition: none; }
 }
-.reduce-motion .end-challenge::before, .reduce-motion .end-challenge::after, .reduce-motion .end-notions i { display: none; animation: none; }
+.reduce-motion .end-notions i { display: none; animation: none; }
 
 /* #370 Classement face-à-face : un écran, une ligne par adversaire, un mini graphe git par ligne (≈ 1 s d'animation) */
 dialog.lb { width: min(94vw, 480px); max-height: min(92vh, 720px); padding: 1rem; display: flex; flex-direction: column; gap: .7rem; }
@@ -2255,6 +2258,7 @@ dialog.lb[open] { display: flex; }
 .lb-rematch { min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 6px; }
 /* vide et hors ligne */
 .lb-empty { display: flex; flex-direction: column; align-items: center; gap: .7rem; text-align: center; padding: 1.6rem .6rem; color: var(--muted); font-size: .85rem; }
+.lb-empty { padding-inline: 0; } .lb-empty > p { padding-inline: .6rem; }
 .lb-empty p { margin: 0; } .lb-empty .lb-cmd b { color: var(--theirs); } .lb-empty .lb-cmd.err { color: var(--theirs); font-size: .8rem; }
 .lb-empty .btn { min-height: 48px; width: 100%; max-width: 20rem; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .lb-retry { width: auto !important; padding: 0 1.2rem; }

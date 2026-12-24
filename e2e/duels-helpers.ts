@@ -40,9 +40,8 @@ export async function createLink(page: Page, opts: { label?: string } = {}) {
   await expect(end).toBeVisible();
   await end.getByRole("button", { name: "Défier un ami" }).click();
   const card = end.locator(".end-challenge");
-  await expect(card.locator(".ec-lab")).toHaveText(opts.label ?? "Lien copié ✓");
-  await expect(card.locator(".ec-score small")).toHaveText("À BATTRE");
-  await expect(card.locator(".ec-score")).toBeVisible();
+  await expect(card.locator(".lab")).toHaveText(opts.label ?? "Lien copié ✓");
+  await expect(card).toHaveClass(/\bsent\b/);
   await expect(end.locator(".duel-link")).toHaveCount(0); // #382 plus d'URL à l'écran
   await expect(end).not.toContainText("7 jours");
   return { server, end };

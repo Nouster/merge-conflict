@@ -37,13 +37,12 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
       expect(Math.round(home.y)).toBeLessThan(Math.round((await end.locator(".ci-checks").boundingBox())!.y)); // dans l'en-tête
     });
 
-    test("Défier un ami affiche TON SCORE et le score ; ⌂ ramène à l'accueil", async ({ page }) => {
+    test("Défier un ami affiche le score à battre ; ⌂ ramène à l'accueil", async ({ page }) => {
       await fakeSupabase(page, { runs: { duel: {} } });
       const end = await playToEnd(page);
       const card = end.locator(".end-challenge");
-      await expect(card.locator(".ec-score small")).toHaveText("TON SCORE");
       const total = await page.locator(".stats .stat strong").first().getAttribute("data-target");
-      await expect(card.locator(".ec-score b")).toHaveText(String(total));
+      await expect(card.locator(".sub")).toHaveText(new RegExp(`^${String(total).replace(/\B(?=(\d{3})+$)/g, "\\s")} à battre$`));
       await end.getByRole("link", { name: "Accueil" }).click();
       await expect(page).toHaveURL(/#\/$/);
     });
@@ -76,7 +75,7 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
       await page.emulateMedia({ reducedMotion: "reduce" });
       await fakeSupabase(page, { runs: {} });
       const end = await playToEnd(page);
-      await expect(end.locator(".end-challenge")).not.toHaveClass(/fx/);
+      await expect(end.locator(".end-challenge")).not.toHaveClass(/\b(go|sent)\b/);
       await end.getByRole("button", { name: /^Rejouer/ }).click();
       await expect(end).toBeHidden({ timeout: 500 });
     });

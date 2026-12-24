@@ -6,7 +6,7 @@ import { applyUni, seedCells } from "./univers";
 import { ALL_GRIDS, LEVELS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
 import { challengeText, duelHash, parseDuelHash, type DuelLookup, type DuelResult, type Ghost } from "./duelcore";
-import { challengeFriend, duelEnd, duelHud, duelLoadingScreen, duelMessageScreen, shareDuel, shareResult } from "./duel";
+import { duelButton, duelEnd, duelHud, duelLoadingScreen, duelMessageScreen, shareDuel, shareResult } from "./duel";
 import { GRID_VERSION } from "./scorecore";
 import { forkIcon } from "./forkicon";
 import { COMMIT, IS_DEVELOP } from "./env";
@@ -609,16 +609,11 @@ function endActions(
 
   const still = reducedMotion();
   const themeName = THEMES.find((t) => t.id === grid.theme)?.short ?? grid.theme;
-  const challenge: HTMLElement | null =
+  const challenge =
     o.sent && !o.duelCode && o.clientId
-      ? h(
-          "button",
-          { class: `end-challenge${still ? "" : " fx"}`, type: "button", onclick: () => void challengeFriend(o.clientId!, challengeText(r.score, themeName, grid.level), challenge!, o.duelOut) },
-          h("span", { class: "ec-ico", "aria-hidden": "true", html: mergeLoop(!still) }),
-          h("span", { class: "ec-lab", "aria-live": "polite" }, "Défier un ami"),
-          h("span", { class: "ec-score" }, h("small", {}, "TON SCORE"), h("b", {}, String(r.score))),
-        )
+      ? duelButton({ clientId: o.clientId, score: r.score, text: challengeText(r.score, themeName, grid.level), out: o.duelOut })
       : null;
+  challenge?.classList.add("end-challenge");
 
   const rank = o.sent
     ? h("button", { class: "end-tile end-rank", type: "button" }, h("span", { class: "et-lab" }, h("span", { class: "et-ic", "aria-hidden": "true", html: octicon("bar-chart") }), " Classement"))
@@ -660,12 +655,6 @@ function endActions(
 
   const box = h("div", { class: "end-actions" }, primary, challenge, h("div", { class: "end-tiles" }, rank, replay), notions);
   return box;
-}
-
-/** #362 Petit graphe git de la carte Défier : un commit voyage le long de la branche et se fusionne dans le nœud bleu. */
-function mergeLoop(animated: boolean): string {
-  const path = "M6 6 H18 C30 6 30 26 42 26";
-  return `<svg viewBox="0 0 56 32" width="56" height="32" focusable="false"><path d="M6 26 H50" class="ec-main"/><path d="${path}" class="ec-br"/><circle cx="6" cy="6" r="3.5" class="ec-c0"/><circle cx="50" cy="26" r="4" class="ec-node"/>${animated ? `<circle r="3" class="ec-dot" style="offset-path:path('${path}')"/>` : ""}</svg>`;
 }
 
 /** Site de test : bandeau en haut de page et étiquette toujours visible. */
