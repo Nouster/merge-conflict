@@ -7,6 +7,7 @@ import { octicon } from "./octicons";
 import { avatar } from "./profile";
 import { gradeInfo } from "./appbar";
 import { requestSync } from "./saveui";
+import { burst, flash, rise, solderButton, type Solder } from "./solder";
 import { applyUni, boot, deco, decrypt, seedCells } from "./univers";
 import { CHIP_COUNT, SLOTS, art, canAfford, countOwned, dress, eq, fmt, install, itemOf, itemsOf, kit, owns, plugIn, slotOf, uniOf, wallet, whole, type Item, type Slot, type Uni } from "./setupkit";
 
@@ -146,23 +147,22 @@ export function screen() {
 
 function head() {
   const n = h("b", {}, fmt(wallet()));
-  let shown = wallet();
   const el: HTMLElement = h("a", { class: "su-wallet", href: "#/stats", "aria-label": "Points à dépenser : voir les stats" }, n, h("br", {}), "points à dépenser ›");
-  const roll = () => {
-    const a = shown, b = (shown = wallet());
-    if (a === b) return;
+  /** Le solde pendant la soudure : il descend avec la jauge, rien n'est encore dépensé. */
+  const preview = (spent: number) => void (n.textContent = fmt(wallet() - spent));
+  const settle = () => {
+    preview(0);
     again(el, "bump");
-    if (reducedMotion()) return void (n.textContent = fmt(b));
-    const t0 = performance.now();
-    const tick = (t: number) => { const k = Math.min(1, Math.max(0, (t - t0) / 600)); n.textContent = fmt(Math.round(a + (b - a) * (1 - (1 - k) ** 3))); if (k < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
   };
-  return { el: h("div", { class: "np-head" }, h("div", { class: "np-title" }, h("span", { class: "np-deck", html: CPU }), h("h1", {}, "Setup")), el), roll };
+  return { el: h("div", { class: "np-head" }, h("div", { class: "np-title" }, h("span", { class: "np-deck", html: CPU }), h("h1", {}, "Setup")), el), preview, settle };
 }
 // ───────── La carte mère : quatre emplacements, on y branche des puces
 function pageA(): HTMLElement {
   const top = head(), scr = screen();
   let slot: Slot = "decor", pick: Item = itemOf("decor", eq("decor")), lock = false, cur: Animation | null = null, queued: (() => void) | null = null;
+  let solder: Solder | null = null, told = "";
+  /** Un toucher pendant la fête n'attend pas : la puce file tout de suite. */
+  let hurry: (() => void) | null = null;
   const card = h("section", { class: "np-card su-side", "aria-label": "Aperçu" });
   const info = h("div", { class: "su-info" });
   card.append(h("div", { class: "np-body" }, h("div", { class: "np-cmd" }, h("span", {}, "$ npm run dev")), scr.el, info));
@@ -236,13 +236,30 @@ function pageA(): HTMLElement {
   /** Le nom et l'état, sans phrase : l'aperçu montre ce que la puce change. Le bouton n'existe que si elle est à ta portée. */
   const tell = (it: Item) => {
     const far = it.price > wallet(), on = eq(it.slot) === it.id;
+    // rien ne change : on garde le bouton, sinon un nouveau dessin couperait la soudure sous le doigt
+    const key = [it.slot, it.id, owns(it), on, far, it === pick].join();
+    if (key === told) return;
+    told = key;
+    solder?.cancel();
+    solder = null;
     info.replaceChildren(
       h("p", { class: "su-world" }, uniOf(it.id).name),
       h("div", { class: "su-name" }, h("h2", {}, it.name), on ? h("span", { class: "su-on" }, "✓ branchée") : owns(it) ? h("span", { class: "su-on", style: "color: var(--muted)" }, "débloquée") : h("span", { class: `su-price${far ? " far" : ""}` }, `${fmt(it.price)} pts`)));
-    if (!owns(it) && !far) info.append(h("div", { class: "np-foot" }, h("button", { class: "su-buy", type: "button", "aria-label": `Débloquer ${it.name} pour ${fmt(it.price)} points`, onclick: () => void buy() }, padlock(), h("span", {}, "Débloquer"))));
+    // pendant la revue des puces (`it` n'est pas la puce choisie), pas de bouton : il souderait une autre puce
+    if (owns(it) || far || it !== pick) return;
+    solder = solderButton({
+      label: `Maintenir pour débloquer ${it.name} pour ${fmt(it.price)} points`,
+      world: it.id,
+      icon: padlock,
+      onStart: () => { cur?.finish(); scr.stop(); },
+      onProgress: (p) => top.preview(Math.round(it.price * p)),
+      onPin: () => sound.sfx("type"),
+      onDone: () => void buy(it),
+    });
+    info.append(h("div", { class: "np-foot" }, solder.el));
   };
   const open = (s: Slot) => {
-    if (lock) { queued = () => open(s); cur?.finish(); return; }
+    if (lock) { queued = () => open(s); hurry?.(); cur?.finish(); return; }
     const turn = s !== slot;
     slot = s;
     pick = itemOf(s, eq(s));
@@ -262,7 +279,7 @@ function pageA(): HTMLElement {
   /** La puce quitte le tiroir et vole jusqu'à son emplacement. Verrouillée, elle le touche, puis revient. */
   const spot = (it: Item): HTMLElement => sockets[SOCK.findIndex((s) => s.id === it.slot)] ?? cpu;
   const inTray = (it: Item) => tray.querySelector<HTMLElement>(`[data-id="${it.id}"]`)!;
-  const fly = async (it: Item) => {
+  const fly = async (it: Item, ghosts = 0) => {
     if (reducedMotion()) return null;
     const from = inTray(it), a = from.getBoundingClientRect(), b = spot(it).getBoundingClientRect();
     const el = from.cloneNode(true) as HTMLElement;
@@ -271,20 +288,28 @@ function pageA(): HTMLElement {
     if (owns(it)) el.querySelector(".su-lock")?.remove();
     el.querySelector<HTMLElement>(".np-die")!.style.inset = "7px 4px";
     el.style.cssText += `;left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;
-    document.body.append(el);
+    const trail = Array.from({ length: ghosts }, (_, i) => {
+      const g = el.cloneNode(true) as HTMLElement;
+      g.classList.replace("su-fly", "su-ghost");
+      g.style.opacity = String(0.45 / (i + 1));
+      return g;
+    });
+    document.body.append(...trail, el);
     const end = { transform: `translate(${b.left + b.width / 2 - a.left - a.width / 2}px, ${b.top + b.height / 2 - a.top - a.height / 2}px) scale(${b.width / a.width}, ${b.height / a.height})` };
     const mid = { transform: `translate(${(b.left - a.left) / 2}px, ${(b.top - a.top) / 2 - 26}px) scale(1.12)`, offset: 0.5 };
-    cur = el.animate([{ transform: "none" }, mid, end], { duration: 380, easing: "cubic-bezier(.5,0,.4,1)", fill: "forwards" });
+    const way = { duration: 380, easing: "cubic-bezier(.5,0,.4,1)", fill: "forwards" as const };
+    trail.forEach((g, i) => void g.animate([{ transform: "none" }, mid, end], { ...way, delay: 60 * (i + 1) }).finished.catch(() => 0).then(() => g.remove()));
+    cur = el.animate([{ transform: "none" }, mid, end], way);
     await cur.finished.catch(() => 0);
     cur = null;
     return { el, back: () => el.animate([end, { transform: `${end.transform} translateX(-5px)`, offset: 0.12 }, { transform: `${end.transform} translateX(5px)`, offset: 0.24 }, { ...end, offset: 0.36 }, { transform: "none" }], { duration: 480, easing: "ease-in-out" }).finished.catch(() => 0).then(() => el.remove()) };
   };
   /** Elle se branche : claquement, puis l'impulsion. */
-  const plug = async (it: Item) => {
+  const plug = async (it: Item, ghosts = 0) => {
     kit.trial = {};
     const before = whole();
     const i = SOCK.findIndex((s) => s.id === it.slot), to = spot(it);
-    (await fly(it))?.el.remove();
+    (await fly(it, ghosts))?.el.remove();
     plugIn(it);
     kit.trial = {};
     void requestSync(false);
@@ -311,7 +336,7 @@ function pageA(): HTMLElement {
   };
   /** Un toucher pendant un vol n'est jamais perdu : la puce en vol arrive aussitôt, et la suivante part. */
   const tap = async (it: Item) => {
-    if (lock) { queued = () => void tap(it); cur?.finish(); return; }
+    if (lock) { queued = () => void tap(it); hurry?.(); cur?.finish(); return; }
     lock = true;
     scr.stop();
     tray.classList.remove("touring");
@@ -325,22 +350,38 @@ function pageA(): HTMLElement {
     if (pick === it && !lock) void scr.play(it.slot);
   };
   const next = () => { const q = queued; queued = null; q?.(); return Boolean(q); };
-  /** Le cadenas s'ouvre, la puce reprend ses couleurs, puis elle se branche. */
-  const buy = async () => {
-    if (lock) { queued = () => void buy(); cur?.finish(); return; }
+  /** La soudure a pris : la fête sur le bouton et l'aperçu, puis la puce file se brancher. */
+  const buy = async (it: Item) => {
+    const btn = solder!.el;
+    solder = null; // la fête continue même si `tell` repasse
+    if (!install(it)) return paint();
     lock = true;
-    const it = pick, b = inTray(it), btn = info.querySelector<HTMLElement>(".su-buy")!;
     scr.stop();
-    sound.sfx("launch");
-    btn.classList.add("open");
-    btn.setAttribute("aria-disabled", "true");
-    btn.querySelector("span:last-child")!.textContent = "Débloquée";
+    const b = inTray(it), still = reducedMotion();
     b.classList.add("open");
-    await wait(reducedMotion() ? 0 : 560);
-    if (!install(it)) { lock = false; paint(); return; }
-    top.roll();
-    await plug(it);
-    sound.sfx("token");
+    top.settle();
+    info.querySelector(".su-price")?.replaceWith(h("span", { class: "su-on" }, "✓ branchée"));
+    sound.sfx("merge");
+    vibrate([20, 40, 60]);
+    if (!still) {
+      burst(btn.querySelector("button")!, ["#3fb950", "#f0b429"]);
+      const stamp = h("span", { class: "su-stamp", "aria-hidden": "true" }, "✓ SOUDÉE !");
+      scr.el.append(stamp);
+      window.setTimeout(() => stamp.remove(), 1100);
+      again(scr.el, "soldered", 1100);
+    }
+    await new Promise<void>((r) => { hurry = r; window.setTimeout(r, still ? 400 : 650); });
+    hurry = null;
+    btn.style.visibility = "hidden";
+    await plug(it, still ? 0 : 2);
+    if (!still && mobo.isConnected) {
+      const to = spot(it);
+      burst(to, [slotOf(it.slot).color, "#fff3c4", slotOf(it.slot).color]);
+      rise(to, "+ branchée");
+      flash();
+      again(mobo, "quake", 400);
+      if (to !== cpu) again(cpu, "hot", 700);
+    }
     lock = false;
     if (next()) return;
     await wait(700);
