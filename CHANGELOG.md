@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Steady Keyboard
 
+- fix: After a commit, the game no longer jumps to the next word: you stay on the word you solved and pick the next one yourself, so every cascade is your choice
 - fix: On phones, grids with few columns no longer have oversized cells: every board now looks in proportion, centred on the screen
 - feat: In Setup, hold the new chip button to solder your next chip: its pins light up one by one, your points count down live, and it flies to the motherboard. Let go early and nothing is spent
 - fix: Abandoning a grid is now easy to find: hold "git merge --abort" next to your score. A short tap does nothing, so no grid is lost by mistake

@@ -854,7 +854,8 @@ export class Game {
       // Deuxième clic sur la même case : on change de sens
       const other = cell.words.find((i) => i !== cur.index)!;
       this.current.word = other;
-    } else if (!cell.words.includes(cur.index)) {
+    } else if (!cell.words.includes(cur.index) || cur.solved) {
+      // #512 un toucher sur un croisement quitte le mot validé pour celui qui reste à trouver
       this.current.word = cell.words.find((i) => !this.words[i].solved) ?? cell.words[0];
     }
     this.current.cell = key;
@@ -1132,8 +1133,7 @@ export class Game {
     document.documentElement.classList.remove("merge-card", "merge-cine");
     if (this.finished) return;
     // Grille pas finie : on reste dessus, pas sur la carte en dessous
-    if (this.words[this.current.word].solved) this.nextWord(1);
-    else this.paintSelection();
+    this.paintSelection();
     this.centerGrid();
     this.keepCellVisible(); // grille plus haute que l'écran : la case active reste visible
   }
@@ -1162,9 +1162,9 @@ export class Game {
     if (this.finished || this.frozen || this.cardPending) return;
     this.hideConfusion();
     if (this.words[this.current.word].solved) {
-      // Mot déjà validé : on accepte qu'on retape ses lettres, sinon on passe au mot suivant
-      if (this.cells.get(this.current.cell)!.value === ch) return this.step(1);
-      this.nextWord(1);
+      // #512 Mot déjà validé : on accepte qu'on retape ses lettres, le reste est ignoré (au joueur de choisir le mot suivant)
+      if (this.cells.get(this.current.cell)!.value === ch) this.step(1);
+      return;
     }
     let key = this.current.cell;
     if (this.isLocked(key)) {
@@ -1386,14 +1386,14 @@ export class Game {
         document.documentElement.classList.add("typing-off");
         this.refreshStats(end);
         this.hotfix.onSolved();
-      } else if (this.words[this.current.word].solved) this.nextWord(1);
+      } else this.paintSelection();
       return;
     }
     if (this.words.every((x) => x.solved)) {
       // #481 La vague verte et la saisie du merge final attendent la fin de la cascade
       this.askMystery(reducedMotion() ? 0 : links.length ? cascadeMs : end + 250);
-    } else if (!this.finished && this.words[this.current.word].solved) {
-      this.nextWord(1);
+    } else if (!this.finished) {
+      this.paintSelection(); // #512 la sélection reste sur le mot validé : la cascade suivante est au choix du joueur
     }
     // À la suite du dernier message : une annonce à part l'effacerait avant sa lecture
     if (links.length) this.say(`${this.live.textContent} Merge de ${links.length} commit${links.length > 1 ? "s" : ""} : bonus ${linkPts}.`);
