@@ -8,7 +8,7 @@ const src = (f) => readFileSync(new URL(`../../src/${f}`, import.meta.url), "utf
 
 test("chaque entrée de menu (accueil et partie) a une icône Octicons", () => {
   const icons = [...`${src("appbar.ts")}\n${src("game.ts")}`.matchAll(/\bicon: "([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(icons, ["question", "cloud", "person", "tag", "graph", "bar-chart", "gear", "person", "cards", "history", "sign-out"]);
+  assert.deepEqual(icons, ["question", "cloud", "person", "tag", "graph", "bar-chart", "gear", "person", "cards", "history"]);
   for (const name of icons) {
     const svg = octicon(name);
     assert.match(svg, /^<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="[^"]{20,}"\/><\/svg>$/, name);
