@@ -26,13 +26,14 @@ export interface Item {
   price: number;
 }
 
-/** Les prix, en un seul endroit : ils pourront être ajustés. Git est offert. #497 Doublés avec le barème v4 : autant de grilles qu'avant par puce. */
-export const SLOTS: { id: Slot; label: string; color: string; price: number }[] = [
-  { id: "decor", label: "Décor", color: "#f0b429", price: 262144 },
-  { id: "theme", label: "Grille", color: "#58a6ff", price: 65536 },
-  { id: "frappe", label: "Clavier", color: "#f0883e", price: 65536 },
-  { id: "curseur", label: "Curseur", color: "#3fb950", price: 16384 },
-  { id: "push", label: "Push", color: "#a371f7", price: 16384 },
+/** Les prix, en un seul endroit, dans l'ordre des univers payants : Prod, Bureau 98, Zero-day. Git est offert.
+ *  Chaque univers coûte plus cher que le précédent ; la première puce demande environ 5 grilles à un joueur moyen (barème v4). */
+export const SLOTS: { id: Slot; label: string; color: string; prices: [number, number, number] }[] = [
+  { id: "decor", label: "Décor", color: "#f0b429", prices: [131072, 196608, 262144] },
+  { id: "theme", label: "Grille", color: "#58a6ff", prices: [65536, 98304, 131072] },
+  { id: "frappe", label: "Clavier", color: "#f0883e", prices: [65536, 98304, 131072] },
+  { id: "curseur", label: "Curseur", color: "#3fb950", prices: [32768, 49152, 65536] },
+  { id: "push", label: "Push", color: "#a371f7", prices: [32768, 49152, 65536] },
 ];
 
 export const UNIS: { id: Uni; name: string }[] = [
@@ -51,7 +52,7 @@ const CHIPS: Record<Slot, [string, string][]> = {
 };
 
 export const ITEMS: Item[] = SLOTS.flatMap((s) =>
-  UNIS.map((u, i) => ({ id: u.id, slot: s.id, name: CHIPS[s.id][i][0], line: CHIPS[s.id][i][1], slug: `${s.id}-${u.id}`, price: i ? s.price : 0 })),
+  UNIS.map((u, i) => ({ id: u.id, slot: s.id, name: CHIPS[s.id][i][0], line: CHIPS[s.id][i][1], slug: `${s.id}-${u.id}`, price: i ? s.prices[i - 1] : 0 })),
 );
 export const CHIP_COUNT = ITEMS.length;
 

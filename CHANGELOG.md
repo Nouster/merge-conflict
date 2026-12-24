@@ -7,8 +7,10 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Steady Keyboard
 
 - fix: Abandoning a grid is now easy to find: hold "git merge --abort" next to your score. A short tap does nothing, so no grid is lost by mistake
+- fix: The save button has left the top bar: save your progress from the profile menu, from Settings, or from the home card after 3 finished grids
 - feat: The Stats page is now a single card about your points: your total, your finished grids and checks out of every grid in the game, a bar per branch, your record on every grid with a one-tap replay, and a history of every gain, duels included
 - feat: New Setup screen, next to Notions: spend the points you have earned on chips that restyle the game (background, grid, keyboard, cursor and how your points fly), with four worlds to mix and a surprise when one is complete
+- fix: Setup prices now rise from one world to the next, from 32,768 points for your first chip to 262,144 for the last background
 - feat: A lighter profile menu: Notions now lives on the home screen, and Patch notes and Privacy moved to a new "about" section in Settings
 - fix: On phones, the keyboard stays in place during a game: scrolling no longer cuts off its bottom row
 - feat: New point scale: harder levels pay more (a word starts at 50, 80 or 110 points), the combo now multiplies the cascade too, and the final merge is always the biggest win, from 2,500 to 4,000 points. A wrong word costs 100 at levels 2 and 3, a wrong final merge 200

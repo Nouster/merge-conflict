@@ -2350,29 +2350,23 @@ html.reduce-motion .dr-sheet :is(.sh, i) { transition: none !important; }
   .dr-sheet .sh { transition: none !important; }
 }
 
-/* #405 Sauvegarder ma progression : bouton de la barre, carte de l'accueil, feuille, étiquette origin */
+/* #405 Sauvegarder ma progression : retour dans la barre, carte de l'accueil, feuille, étiquette origin */
 .sv-ic { display: inline-flex; flex: none; } .sv-ic svg { width: 1.15em; height: 1.15em; }
 .sv-slot { flex: none; display: flex; align-items: center; }
-/* Le nuage reste à part de la capsule son | profil */
-.sv-slot:has(.sv-btn, .sv-ok, .sv-wait) { margin-right: 16px; }
+/* Le retour de connexion reste à part de la capsule son | profil */
+.sv-slot:has(.sv-ok, .sv-wait) { margin-right: 16px; }
 .sv-toast.git { font-family: var(--mono); }
-.sv-btn, .sv-ok, .sv-wait { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; min-width: 48px; padding: 0 16px; border-radius: 999px; font: 700 .875rem var(--sans); white-space: nowrap; }
-.sv-btn { border: 1px solid var(--info); background: #122033; color: #9ecbff; cursor: pointer; }
-/* Point « rien n'est sauvegardé » : le bouton disparaît, et lui avec, une fois connecté */
-.sv-btn { position: relative; }
-.sv-btn::after { content: ""; position: absolute; top: 2px; right: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px var(--bg); }
-.sv-btn:hover { background: #17304d; }
-.sv-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--info); }
+.sv-ok, .sv-wait { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; min-width: 48px; padding: 0 16px; border-radius: 999px; font: 700 .875rem var(--sans); white-space: nowrap; }
 .sv-wait { border: 1px solid var(--line); background: var(--bg2); color: var(--muted); }
 .sv-ok { border: 1px solid var(--ours); background: #12261a; color: #7ee787; animation: sv-ok 3.4s ease-out both; }
 @keyframes sv-ok { 0% { opacity: 0; transform: scale(.6); } 10% { opacity: 1; transform: scale(1.08); } 16%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.9); } }
 @media (max-width: 900px) {
-  .sv-btn, .sv-ok, .sv-wait { width: 48px; padding: 0; font-size: 1.05rem; }
+  .sv-ok, .sv-wait { width: 48px; padding: 0; font-size: 1.05rem; }
   .sv-slot .sv-lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-/* Petit téléphone : le bouton prend la place du nom du grade, la version reste */
+/* Petit téléphone : le retour de connexion prend la place du nom du grade, la version reste */
 @media (max-width: 480px) {
-  .appnav:has(.sv-btn, .sv-ok, .sv-wait) .ab-gn { display: none; }
+  .appnav:has(.sv-ok, .sv-wait) .ab-gn { display: none; }
   .ab-mi.ab-save.ok .ab-r { display: none; }
 }
 

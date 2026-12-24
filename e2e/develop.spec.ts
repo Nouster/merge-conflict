@@ -50,7 +50,8 @@ test("site develop : sauvegarde avec Google ou GitHub (#405)", async ({ page }) 
     localStorage.setItem("merge-conflict:develop:progress:v1", JSON.stringify({ "poo-1": { best: 900, stars: 3, plays: 1 } }));
   });
   await page.goto("./");
-  await page.locator(".appnav").getByRole("button", { name: "Sauvegarder ma progression" }).click();
+  await page.locator(".appnav .ab-me").click();
+  await page.getByRole("menuitem", { name: "Sauvegarder ma progression" }).click();
   const sheet = page.getByRole("dialog", { name: "Sauvegarder ma progression" });
   await expect(sheet.getByRole("button", { name: "Continuer avec GitHub" })).toBeVisible();
   await expect(sheet.getByRole("button", { name: "Continuer avec Google" })).toBeVisible();
