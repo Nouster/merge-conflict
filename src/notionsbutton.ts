@@ -28,7 +28,10 @@ function remember(count: number, goal: Goal | null) {
 }
 
 /** « 29/60 → Junior » ; au dernier grade, le total des notions. */
-const text = (goal: Goal | null, count: number, total: number) => (goal ? `${goal.done}/${goal.total} → ${goal.name}` : `${count} / ${total}`);
+const text = (goal: Goal | null, count: number, total: number) => (goal ? `${goal.done}/${goal.total}` : `${count} / ${total}`);
+/** #493 Sur téléphone, « → <grade> » se cache (CSS) : Notions et Setup tiennent sur une ligne. */
+const fillCount = (el: Element, goal: Goal | null, count: number, total: number) =>
+  el.replaceChildren(text(goal, count, total), ...(goal ? [h("span", { class: "nbtn-goal" }, ` → ${goal.name}`)] : []));
 
 /** Le lien « Notions » de l'accueil. `toTest` : #475 des notions sont à tester, le point doré le dit. */
 export function notionsButton(count: number, total: number, goal: Goal | null, toTest = false): HTMLElement {
@@ -38,7 +41,8 @@ export function notionsButton(count: number, total: number, goal: Goal | null, t
   // Avant l'arrivée de la carte : l'état de la dernière visite (anneau vide après une promotion).
   const fill = animate ? ringSteps(before!, goal)[0] : ringFill(goal);
   const old = animate && goal && before!.g === goal.index ? { ...goal, done: before!.d ?? 0 } : goal;
-  const label = h("small", { class: "muted nbtn-count" }, text(old, animate ? before!.n : count, total));
+  const label = h("small", { class: "muted nbtn-count" });
+  fillCount(label, old, animate ? before!.n : count, total);
   const icon = h("span", {
     class: "nbtn-icon",
     "aria-hidden": "true",
@@ -127,7 +131,7 @@ function fly(link: HTMLElement, won: number): Promise<unknown> {
 /** À l'arrivée : le compteur monte, le paquet rebondit, l'anneau avance et « +N » s'envole. */
 function land(link: HTMLElement, before: Seen, goal: Goal | null, count: number, total: number, won: number) {
   if (!link.isConnected) return;
-  link.querySelector(".nbtn-count")!.textContent = text(goal, count, total);
+  fillCount(link.querySelector(".nbtn-count")!, goal, count, total);
   link.querySelector(".nbtn-deck")!.animate([{ transform: "scale(1)" }, { transform: "scale(1.5)" }, { transform: "scale(1)" }], 500);
   const arc = link.querySelector<SVGCircleElement>(".nbtn-arc")!;
   const steps = ringSteps(before, goal);

@@ -7,6 +7,7 @@ import { takeBonusTokens } from "./defis";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
 import { circuit } from "./circuit";
+import { badge, crash, decrypt } from "./univers";
 import { avatarButton, capsule, closeProfileMenu, helpItem, type MenuItem } from "./appbar";
 import { closeCompare, isCompareOpen, openCompare } from "./confusion";
 import { closeBubble, showBubble } from "./tips";
@@ -543,6 +544,7 @@ export class Game {
   private gridPanel(boardWrap: HTMLElement, theme: (typeof THEMES)[number] | undefined) {
     if (this.hotfix || !theme) return h("div", { class: "grid-wrap" }, boardWrap);
     this.circuit = circuit(theme.id);
+    this.circuit.update(0, this.words.length, false);
     return h("div", { class: "grid-wrap tinted", style: `--br: ${theme.color}` }, this.circuit.el, boardWrap);
   }
 
@@ -1151,6 +1153,7 @@ export class Game {
     cell.value = ch;
     cell.state = "filled";
     this.paintCell(cell);
+    decrypt(cell.el.querySelector(".letter"), ch);
     sound.sfx("type");
     const before = this.current.word;
     this.afterChange(cell);
@@ -1227,6 +1230,7 @@ export class Game {
     const missing = cells.filter((c) => !c.value).length;
     if (missing) return this.showToast(`Complète le mot avant de le commit (${missing} lettre${missing > 1 ? "s" : ""} manquante${missing > 1 ? "s" : ""}).`);
     const attempt = cells.map((c) => c.value).join("");
+    sound.sfx("keyenter");
     if (attempt === w.answer) return this.solve(w);
     if (attempt === w.lastAttempt) return this.showToast("Tu as déjà proposé ce mot : modifie-le avant un nouveau commit.");
     w.lastAttempt = attempt;
@@ -2145,7 +2149,8 @@ export class Game {
     this.fx.placeNear(chip, box, w.dir === "across");
     this.fx.later(end, () => {
       const ok = failAt < 0;
-      chip.replaceChildren(h("span", { class: "lbl" }, "build"), h("span", { class: ok ? "pass" : "failc" }, ok ? "passing" : "failing"));
+      chip.replaceChildren(h("span", { class: "lbl" }, badge(ok)[0]), h("span", { class: ok ? "pass" : "failc" }, badge(ok)[1]));
+      if (!ok) crash(cells.map((c) => c.el));
       chip.classList.remove("pop");
       void chip.offsetWidth;
       chip.classList.add("pop");

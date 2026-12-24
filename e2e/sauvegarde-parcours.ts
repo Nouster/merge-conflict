@@ -154,7 +154,7 @@ export function saveJourneys(phone: boolean) {
     // #491 une sauvegarde d'avant l'historique : ses records y entrent, sans doublon avec ceux d'ici
     const history = [{ grid: "git-1", pts: 500 }, { grid: "poo-1", pts: 900 }, { grid: "poo-1-2", pts: 900 }];
     expect(await stored(page, "points-history:v1")).toMatchObject(history);
-    expect(save.data).toMatchObject({ schema: 2, history });
+    expect(save.data).toMatchObject({ schema: 3, history });
     await page.locator(".ab-me").click();
     await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText("2/"); // Stats compte la première grille de chaque niveau
   });

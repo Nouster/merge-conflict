@@ -88,7 +88,7 @@ test("menu de l'avatar en partie : 5 entrées, flèches, Échap rend le focus, g
   await expect(cell(page, w.row, w.col)).toHaveCount(0);
 });
 
-test("accueil et autres écrans : pastille complète, menu Réglages et Patch notes, barre ‹ titre avatar", async ({ page }) => {
+test("accueil et autres écrans : pastille complète, menu Réglages, Patch notes dans Réglages, barre ‹ titre avatar", async ({ page }) => {
   await seed(page, { poo: motsOf("poo", 1).slice(0, 6), sql: motsOf("sql", 1).slice(0, 4) });
   await page.goto("./#/");
   const bar = page.locator(".appnav");
@@ -102,20 +102,16 @@ test("accueil et autres écrans : pastille complète, menu Réglages et Patch no
   await me.click();
   const menu = page.getByRole("menu");
   await expect(menu).toContainText(/Stagiaire · v1\.0\.5 · 10\/25 notions/);
-  await expect(menu.getByRole("menuitem")).toHaveText([/^Sauvegarder ma progression$/, /^Mon profil$/, /^Stickers$/, /^Stats\s*0\/\d+$/, /^Classement$/, /^Notions$/, /^git help$/, /^Réglages$/, /^Patch notes\s*v\d+\.\d+\.\d+$/]);
+  await expect(menu.getByRole("menuitem")).toHaveText([/^Sauvegarder ma progression$/, /^Mon profil$/, /^Stickers$/, /^Stats\s*0\/\d+$/, /^Classement$/, /^git help$/, /^Réglages$/]); // #493 Notions et Patch notes ont quitté le menu
   // #254 des Octicons, sans glyphe Unicode
-  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(9);
+  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(7);
   await menu.getByRole("menuitem", { name: /Réglages/ }).click();
   await expect(page).toHaveURL(/#\/reglages$/);
   await expect(page.locator("#pf-son")).toBeInViewport();
   await expect(page.locator(".appnav .nav-t")).toHaveText("Réglages");
-  await page.locator(".appnav .ab-av").click();
-  await menu.getByRole("menuitem", { name: /Patch notes/ }).click();
+  await page.locator(".pf-apropos").getByRole("link", { name: /Patch notes/ }).click();
   await expect(page).toHaveURL(/#\/patch-notes$/);
   await expect(page.locator(".appnav .nav-t")).toHaveText("Patch notes");
-  await page.locator(".appnav .ab-av").click();
-  await menu.getByRole("menuitem", { name: /Notions/ }).click();
-  await expect(page.locator(".appnav .nav-t")).toHaveText("Notions");
   await page.getByRole("link", { name: "Retour à l'accueil" }).click();
   await expect(page.locator(".gitgraph")).toBeVisible();
 });

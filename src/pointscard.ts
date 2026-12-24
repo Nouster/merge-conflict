@@ -10,6 +10,7 @@ import { octicon } from "./octicons";
 import { newPoints, totalPoints, type PointLine } from "./pointscore";
 import { rollAt } from "./seencore";
 import { loadHistory, loadProgress, takePointsSeen, type Progress } from "./storage";
+import { art, loadSetup, slotOf, unlockLines, wallet, type Item } from "./setupkit";
 import type { Grid, Theme } from "./types";
 
 /** Lignes d'historique montrées à la fois. */
@@ -135,18 +136,34 @@ function historyRow(l: PointLine, g: Grid) {
   );
 }
 
+/** #493 Une puce débloquée au Setup : une ligne grise, ce qu'elle a coûté. */
+function chipRow(it: Item) {
+  return h(
+    "div",
+    { class: "st-row st-spent", role: "listitem" },
+    h("span", { class: "st-ic st-chip" }, art(it)),
+    h("div", {}, h("b", {}, it.name), h("small", {}, `puce ${slotOf(it.slot).label} débloquée`)),
+    h("span", { class: "st-gain" }, `−${fmt(it.price)}`),
+  );
+}
+
+type Line = { at: number; i: number; row: () => HTMLElement };
+
 /** Du plus récent au plus ancien, sans date, 20 lignes à la fois. */
 function historyList(first: Grid) {
   const order = new Map(THEMES.flatMap((t) => ALL_GRIDS.filter((g) => g.theme === t.id)).map((g, i) => [g.id, { g, i }]));
-  const lines = loadHistory()
-    .filter((l) => order.has(l.grid)) // grille retirée du jeu
-    .sort((a, b) => b.at - a.at || order.get(a.grid)!.i - order.get(b.grid)!.i); // les records d'avant l'historique suivent l'ordre de l'accueil
+  const lines: Line[] = [
+    ...loadHistory()
+      .filter((l) => order.has(l.grid)) // grille retirée du jeu
+      .map((l) => ({ at: l.at, i: order.get(l.grid)!.i, row: () => historyRow(l, order.get(l.grid)!.g) })),
+    ...unlockLines(loadSetup()).map(({ it, at }) => ({ at, i: -1, row: () => chipRow(it) })),
+  ].sort((a, b) => b.at - a.at || a.i - b.i); // les records d'avant l'historique suivent l'ordre de l'accueil
   if (!lines.length) return h("div", { class: "st-hist st-empty" }, h("p", {}, "Chaque grille finie s'inscrit ici, avec ses points."), goPill(first, "Jouer", `Jouer ${place(first)}`));
   const list = h("div", { role: "list" });
   const more = h("button", { class: "np-more", type: "button" });
   let shown = 0;
   const next = () => {
-    const rows = lines.slice(shown, shown + PAGE).map((l) => historyRow(l, order.get(l.grid)!.g));
+    const rows = lines.slice(shown, shown + PAGE).map((l) => l.row());
     list.append(...rows);
     shown += rows.length;
     const rest = Math.min(PAGE, lines.length - shown);
@@ -213,6 +230,7 @@ export function pointsCard(): HTMLElement {
     h("h2", { id: "pf-points", class: "pf-sec" }, "git shortlog --points"),
     h("div", { class: "st-line" }, num, gain ? h("span", { class: "st-plus" }, `+${fmt(gain)}`) : null),
     h("p", { class: "st-cap" }, "points gagnés en tout"),
+    h("a", { class: "st-spend", href: "#/setup" }, h("b", {}, fmt(wallet())), " à dépenser ›"),
     bar.el,
     ...tabbed([
       ["Par grille", h("div", { class: "st-list" }, ...list.map((b) => branchItem(b, progress, news)))],
