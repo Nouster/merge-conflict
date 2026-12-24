@@ -44,10 +44,10 @@ Une bonne définition est **exacte, univoque, autoportante, et apprend quelque c
 |---|---|
 | **Une seule réponse possible** de cette longueur. Tester : un synonyme ou un autre mot de la grille colle-t-il ? | relecture |
 | **Elle porte la notion, pas une anecdote** : ce que fait le concept ou pourquoi il existe. Les dates, records et noms propres vont dans « Le savais-tu ? ». | relecture |
-| **90 caractères maximum.** | relecture |
+| **90 caractères maximum.** | vérifié pour une définition sans code (`npm run test:unit`) |
 | **Même langage que la fiche** : Java en POO, Patterns et Tests ; SQL en SQL ; HTTP/JSON en Web/API ; bash, YAML, Dockerfile en Git et DevOps. | relecture |
 | Exacte pour le langage cité ; un senior ne doit rien pouvoir contester. | relecture |
-| Ne contient pas la réponse ni sa racine. | relecture |
+| Ne contient pas la réponse ni sa racine. | `npm run check:branch -- <branche>` |
 | Pas de négation seule (« Ce qui n'est pas… »). | relecture |
 | Le code s'écrit entre `accents graves` ; `___` marque le mot manquant. | relecture |
 | Non vide. | vérifié |

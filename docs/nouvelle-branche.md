@@ -1,89 +1,162 @@
-# Nouvelle branche : liste complète
+# Nouvelle branche : mode d'emploi
 
-Document de référence unique pour ajouter une branche au jeu (par exemple Web/API, Sécurité, Infrastructure as Code). Il remplace la checklist recopiée dans chaque ticket de branche : les tickets renvoient ici. Les règles de qualité détaillées (forme des grilles, définitions, « Le savais-tu ? », fiches) restent dans [`content/GUIDE.md`](../content/GUIDE.md).
+Document de référence unique pour ajouter une branche au jeu : **3 niveaux, 5 grilles par niveau, une fiche par notion**. Suivre les étapes dans l'ordre. Les règles d'écriture (définitions, « Le savais-tu ? », fiches) sont dans [`content/GUIDE.md`](../content/GUIDE.md) et ne sont pas recopiées ici : **le lire en entier avant d'écrire**.
 
-Une branche n'est ouverte aux joueurs (`available: true`) que lorsque toutes les cases ci-dessous sont cochées.
+`<id>` désigne l'identifiant de la branche, par exemple `spring`. Modèle à suivre : la branche Spring Boot (`content/spring/`, `content/fiches/spring/`, PR #341, #343 et #344).
 
-## 0. Avant de commencer
+| Contenu attendu | Niveau 1 | Niveau 2 | Niveau 3 | Total |
+|---|---|---|---|---|
+| Grilles | 5 | 5 | 5 | 15 |
+| Mots par grille | 14 | 16 | 18 | 240 placements |
+| Notions nouvelles, grille 1 | 14 | 16 | 18 | |
+| Notions nouvelles, grilles 2 à 5 (environ 60 %) | 8 ou 9 | 9 ou 10 | 10 ou 11 | 155 à 190 fiches, merges finaux compris |
 
-- [ ] Le **design est validé** : couleur et musique approuvées sur une maquette (canvas « Merge Conflict · maquette des animations », bureau et téléphone). Pas de développement avant.
-- [ ] Le **ticket** existe, en anglais, avec le label `contenu`, la milestone de la branche et assigné à `Nouster`. Il renvoie vers ce document.
-- [ ] La **liste des notions** est fixée : 14, 16 et 18 mots par niveau, groupés en 3 ou 4 grappes de notions liées, ordonnées par prérequis.
+## 1. Avant d'écrire : ce que Momo valide
 
-## 1. Contenu : grilles (par niveau 1, 2, 3)
+Rien ne se développe avant ces deux accords.
 
-Fichier : `content/<thème>/niveau-N.json`. Une branche qui a **plusieurs grilles par niveau** garde ce fichier comme grille 1 et met les suivantes dans `content/<thème>/niveau-N/grille-K.json` (K ≥ 2) : voir « Plusieurs grilles par niveau » plus bas.
+- [ ] **Identité**, sur une maquette (ordinateur et téléphone) :
+  - `id` : **lettres minuscules seulement**, sans accent, chiffre ni tiret (l'adresse `#/<id>/1` ne reconnaît rien d'autre). `home`, `init` et `hotfix` sont pris ;
+  - nom complet et nom court (8 caractères au plus, comme les plus longs aujourd'hui) ;
+  - **couleur** : un seul code `#rrggbb`, différent des autres branches, contraste d'au moins 4,5:1 sur le fond `#0d1117` ;
+  - **logo** 24×24 d'une seule couleur, **emblème** des stickers (1 à 3 caractères), **forme du circuit** (`curves`, `tables` ou `chips`), **musique**.
+- [ ] **Plan des notions** : les 15 grilles avec leur titre, leurs mots nouveaux, leurs mots révisés, leurs 3 ou 4 grappes et leur merge final. Modèle : `pedagogie/spring-boot/plan-branche-spring-boot.md` dans les fichiers du projet.
 
-- [ ] **14 mots au niveau 1, 16 au niveau 2, 18 au niveau 3.**
-- [ ] Réponses de **3 à 10 lettres**, avec **au plus un mot plus long par grille**, jamais plus de **13 lettres** (limite de 13 colonnes). Majuscules sans accent ni espace.
-- [ ] Chaque mot est une **notion nouvelle**, avec sa fiche.
-- [ ] **3 ou 4 grappes** de notions liées qui se croisent.
-- [ ] Un **premier mot facile** et 2 ou 3 mots faciles d'ancrage répartis dans la grille.
-- [ ] Progression : niveau 1 se souvenir, niveau 2 distinguer, niveau 3 appliquer / analyser (au moins 8 définitions sur 10 en code, symptôme ou sortie de commande).
-- [ ] Un mot déjà présent dans une autre branche n'est gardé que si l'angle diffère vraiment.
-- [ ] Chaque mot a : `clue` (90 caractères maximum, une seule réponse possible), `fact` (« Le savais-tu ? », une ou deux phrases) et `alt` (variante Hotfix, même difficulté, autre angle, jamais plus dure que la définition).
-- [ ] **Merge final** par niveau (`mystery`) : une notion centrale avec sa fiche, absente de la grille, devinable à partir du thème avec environ la moitié de ses cases dorées, et respectant la limite de 13 lettres.
-- [ ] Définitions dans le **même langage que la fiche** (Java en POO, SQL en SQL, HTTP/JSON en Web/API, bash, YAML, Dockerfile en Git et DevOps).
-- [ ] `npm run grids` place les mots en format dense : 13 colonnes au plus, 17 lignes au plus, **remplissage ≥ 45 %**. Changer le `seed` si besoin. La grille générée `src/grids/<thème>-N.json` (`<thème>-N-K.json` pour une grille K ≥ 2) est committée.
+Pour Java, Python et IA, un **dégradé de deux couleurs** est prévu (décision du 23/12/2026), mais le code n'accepte qu'une couleur : il faut d'abord un ticket de développement à part.
 
-### Plusieurs grilles par niveau (#260)
+Vérifier dès le plan :
+- les mots déjà pris par d'autres branches : `grep -rl '"answer": "MOT"' content/` ;
+- chaque lettre du merge final existe dans les mots de sa grille, autant de fois qu'il le faut ;
+- le merge final n'est pas un mot de sa grille ;
+- aucun mot n'est prévu plus de 3 fois dans la branche, ni deux fois dans une grille.
 
-- Grille 1 : `content/<thème>/niveau-N.json`, inchangé, identifiant `<thème>-N`. Grilles 2 et suivantes : `content/<thème>/niveau-N/grille-K.json`, identifiant `<thème>-N-K`, générée dans `src/grids/<thème>-N-K.json` avec un champ `grid`. Le numéro vient du nom du fichier ; `theme` et `level` du dossier. `niveau-N/grille-1.json` est accepté seulement si `niveau-N.json` n'existe pas.
-- Même format de fichier que la grille 1 (titre, `seed`, `dense`, `mystery`, `words`).
-- **Un mot peut figurer dans plusieurs grilles de la même branche** (révision espacée, avec une autre définition) : au plus une fois par grille et **3 fois par branche** (le merge final ne compte pas). Sa fiche est unique et porte le niveau de sa première apparition. `npm run validate` vérifie ces règles et que chaque grille générée correspond à son fichier.
-- Dans le jeu, seule la grille 1 de chaque niveau est jouable pour l'instant ; les autres grilles sont chargées (`ALL_GRIDS`, `gridsOf`) en attendant leur écran.
-- Pièges YAML dans `voir_aussi` des fiches : `NULL`, `NO`, `ON`, `OFF` s'écrivent entre guillemets (`"NULL"`).
+## 2. Tickets et pull requests
 
-## 2. Contenu : fiches notions
+Tickets et PR en anglais, assignés à `Nouster`, label `contenu` et `feature`, milestone de la branche. Une PR par ligne, dans l'ordre, chacune fusionnée avant de commencer la suivante :
 
-Dossier : `content/fiches/<thème>/`, un fichier par mot et par merge final.
+| PR | Contenu | Patch note |
+|---|---|---|
+| 1 | Niveau 1 et toute l'étape 5 (code), avec `"available": false, "preview": true` | label `no-changelog` |
+| 2 | Niveau 2 | label `no-changelog` |
+| 3 | Niveau 3 | label `no-changelog` |
+| 4 | Ouverture aux joueurs (étape 7), **après l'accord de Momo** | une ligne `- feat:` |
 
-- [ ] En-tête YAML : `mot`, `titre`, `niveau`, `voir_aussi` (voisines et confusables), `docs` (liens `https://`).
-- [ ] Sections dans l'ordre : Définition, Analogie, En pratique (ou En Java selon la branche), Pièges courants, À retenir.
-- [ ] Fiches de niveau 1 courtes : définition de 2 phrases, exemple de 10 lignes au plus, 2 pièges, 2 ou 3 points à retenir.
-- [ ] Exemple de 30 lignes au plus, avec un commentaire sur la ligne qui montre la notion.
-- [ ] Pièges courants : de vraies idées fausses de débutants.
-- [ ] **2 affirmations vrai / faux** par fiche (`defis` : une `vrai`, une `faux`, avec `explication`), dès que #214 est livré.
-- [ ] `FICHES_STRICT=1 npm run validate` est vert : aucun mot de grille sans fiche.
+`preview` rend la branche jouable sur le site de test seulement. Les patch notes ne parlent jamais du site de test, d'où le label sur les trois premières PR.
 
-## 3. Contenu : confusions et vérification
+## 3. Écrire les grilles
 
-- [ ] Les paires confusables de la branche sont ajoutées à `content/confusions.json` (#206), avec un libellé de code dans le langage de la branche.
-- [ ] `npm run check:examples` passe. Les langages d'exemple de la branche sont ajoutés à `scripts/check-examples.mjs` (par exemple `http`, `json`, `yaml`, `bash`, `ini`, `hcl`, `javascript`).
-- [ ] `npm run validate` est vert.
-- [ ] Relecture pédagogique avec `content/GUIDE.md`, sections 1 à 5.
+- Grille 1 : `content/<id>/niveau-N.json`. Grilles 2 à 5 : `content/<id>/niveau-N/grille-K.json`. Elles deviennent `<id>-N` et `<id>-N-K`.
 
-## 4. Code
+```json
+{
+  "theme": "<id>",
+  "level": 1,
+  "title": "Démarrer un projet",
+  "seed": 1,
+  "dense": true,
+  "mystery": { "answer": "SPRINGBOOT", "clue": "…", "fact": "…" },
+  "words": [
+    { "answer": "STARTER", "clue": "…", "alt": ["…"], "fact": "…" }
+  ]
+}
+```
 
-- [ ] Entrée dans `src/branches.json` : `id`, `name`, `short`, `branch` (`feature/<id>`), `color` (distincte des couleurs existantes, validée sur la maquette) et `available: false` jusqu'à la fin de cette liste.
-- [ ] La couleur n'est **jamais le seul repère** : le nom de la branche reste à côté de chaque voie et de chaque nœud du graphe.
-- [ ] **Logo** (#475) : un tracé 24×24 d'une seule couleur dans `src/branchlogos.ts`, repris sur toutes les puces de la branche (page Notions), avec son origine et sa licence dans `THIRD_PARTY_NOTICES.md`. Un test échoue s'il manque.
-- [ ] **Musique** (#221) : une piste dans `src/tracks.ts`, ses 5 tempos dans `src/musiccore.ts` (`TRACKS`, `TEMPO`), selon les paliers de combo validés sur la maquette. Le toast `♪ Nouvelle piste : feature/<id>` s'affiche à la première ouverture. Sans piste, une branche inconnue retombe sur la piste git.
-- [ ] Rien d'autre n'est à faire par branche : graphe d'accueil, page Notions (sélecteur, onglets de niveau, puces, pipeline), grades (#170), tirages Hotfix (#173), historique des mots (#176) et compteurs de notions sont calculés. À vérifier tout de même sur le site de test (`https://develop.merge-conflict-develop.pages.dev/`).
+- [ ] `"dense": true` partout : sans lui, le nombre de mots, la largeur et le remplissage ne sont pas contrôlés.
+- [ ] `alt` : une variante Hotfix par mot, sur les 240 placements.
+- [ ] Un mot révisé a une définition **et** une variante différentes de toutes les précédentes. Les grilles d'un niveau se jouent dans n'importe quel ordre : la définition doit se comprendre sans avoir vu les autres.
+- [ ] Titre de grille unique dans la branche, 34 caractères au plus (le plus long aujourd'hui).
+- [ ] **Paires souvent confondues** : champ `"confusion": { "with": "AUTRE", "hint": "…" }` sur les **deux** mots, et la paire dans `content/confusions.json` avec `"theme": "<id>"`. Copier une paire existante.
 
-## 5. Tests et QA
+Placer les mots avec `npm run grids`. En cas d'échec (moins de 45 % rempli, ou plus de 13 colonnes et 17 lignes), chercher une meilleure graine et la recopier dans `seed` :
 
-- [ ] **Unitaires** : les tests de musique listent la nouvelle piste et ses tempos ; les tests de contenu restent verts.
-- [ ] **Playwright** (bureau et téléphone) : la branche apparaît sur l'accueil et sur la page Notions ; un niveau peut être terminé (écran de fin, merge final) ; le toast s'affiche à la première ouverture.
-- [ ] **QA sweep** (`npm run test:sweep`) : vert sur les 5 tailles d'écran.
-- [ ] **Contrôle manuel à 360 px** : la définition la plus longue est lisible dans la barre d'indice, la grille de 13 colonnes se joue au clavier, les fiches et les blocs de code restent lisibles.
-- [ ] **Test chronométré** de chaque niveau sur le site de test (`https://develop.merge-conflict-develop.pages.dev/`) : 70 à 85 % des mots trouvés sans jeton ; environ 15 à 20 minutes au niveau 1, 20 à 25 au niveau 2, 25 à 30 au niveau 3.
-- [ ] Réduction des animations respectée (pas de rebond ni de flottement).
+```bash
+node --input-type=module -e '
+import { readFileSync } from "node:fs";
+import { denseLayout } from "./scripts/lib/grid.mjs";
+const { words } = JSON.parse(readFileSync(process.argv[1], "utf8"));
+for (let s = 1, n = 0; s <= 400 && n < 5; s++) try { const g = denseLayout(words, s, { seeds: 1 }); n++; console.log(`seed ${s} : ${g.width}×${g.height}, ${Math.round(g.fill * 100)} %`); } catch {}
+' content/<id>/niveau-2/grille-4.json
+```
 
-## 6. Versions et publication
+La commande s'arrête aux 5 premières graines qui passent, 400 essais au plus (jusqu'à une minute environ). Si rien ne s'affiche, remplacer un mot long ou pauvre en lettres communes. Pour 18 mots, viser 125 à 130 lettres au total.
 
-- [ ] Une ligne `- feat:` sous `## Upcoming` dans `CHANGELOG.md`, écrite pour les joueurs. `npm run check:changelog` est vert.
-- [ ] `available` passe à `true` dans `src/branches.json` une fois toutes les cases ci-dessus cochées.
-- [ ] Branche de travail `content/<n>-<sujet>` (ou `feat/<n>-…` pour le code), pull request vers `develop` avec `Closes #<n>`, labels et milestone du ticket, assignée à `Nouster`.
-- [ ] CI verte, puis fusion vers `develop`. La mise en production passe par la branche `release/vX.Y.Z` avec l'accord du propriétaire.
+**Issue #514** (un nom de branche Git par grille, par exemple `feat/fondations`) : si elle est fermée, chaque nouvelle grille a aussi besoin de ce nom. Règles dans l'issue et dans `content/GUIDE.md`.
 
-## Référence rapide
+## 4. Écrire les fiches
 
-| Étape | Commande ou fichier |
-|---|---|
-| Grilles | `content/<thème>/niveau-N.json` (+ `niveau-N/grille-K.json`), puis `npm run grids` |
-| Fiches | `content/fiches/<thème>/*.md` |
-| Vérifier | `npm run validate`, `npm run check:examples`, `npm run check:changelog` |
-| Branche dans le jeu | `src/branches.json`, `src/tracks.ts`, `src/musiccore.ts` |
-| Tests | `npm run test:sweep`, Playwright, 360 px |
-| Notes de version | `CHANGELOG.md`, section `## Upcoming` |
+Une fiche par mot et par merge final : `content/fiches/<id>/<mot en minuscules>.md`. Modèle court : `content/fiches/spring/bean.md`.
+
+- [ ] `niveau` : celui de la **première** apparition du mot dans la branche, merge final compris.
+- [ ] `voir_aussi` : seulement des mots de **cette branche**, déjà présents dans une grille. Un mot du niveau 3 ne peut pas être cité dans la PR du niveau 1. Écrire `"NULL"`, `"NO"`, `"ON"` et `"OFF"` entre guillemets.
+- [ ] `docs` : au moins un lien `https://`, de préférence la documentation officielle, ouvert pour vérifier qu'il existe.
+- [ ] `defis` : exactement une affirmation `vrai` et une `faux`. `phrase` est **copiée au caractère près** d'une section de la fiche.
+- [ ] Sections dans l'ordre : Définition, Analogie, En Java **ou** En pratique, Pièges courants, À retenir.
+- [ ] Langages des exemples : `java`, `sql`, `bash`, `yaml`, `dockerfile`, `http`, `json`, `html`, `javascript`, `ini`, `hcl`, `xml`, `properties`, `text`. Un autre langage s'ajoute à **trois** endroits : `LANGS` dans `scripts/lib/fiches.mjs`, la coloration dans `scripts/lib/markdown.mjs` et la vérification dans `scripts/check-examples.mjs`.
+- [ ] Un exemple Java n'a pas de classe `public`. S'il utilise une bibliothèque, l'ajouter à `scripts/java-libs.mjs` et adapter `needsLibs` dans `scripts/check-examples.mjs`.
+
+## 5. Déclarer la branche dans le code (PR 1)
+
+La colonne de droite dit ce qui arrive en cas d'oubli : plusieurs oublis ne font échouer aucun test.
+
+| Fichier | À ajouter | En cas d'oubli |
+|---|---|---|
+| `src/branches.json` | `id`, `name`, `short`, `branch: "feature/<id>"`, `available: false`, `preview: true`, `color`. L'ordre du fichier est celui de l'accueil | branche invisible |
+| `src/branchlogos.ts` | tracé du logo ; origine et licence dans `THIRD_PARTY_NOTICES.md` | un test échoue (pas pour la licence) |
+| `src/badges.ts`, `EMBLEM` | emblème des stickers | **silencieux** : l'emblème de git s'affiche |
+| `src/circuitcore.ts`, `shapeOf` | la branche, si sa forme est `tables` ou `chips` | **silencieux** : forme `curves` |
+| `src/musiccore.ts`, `TRACKS` et `TEMPO` | la piste et ses 5 tempos, strictement croissants | **silencieux** : la piste de git joue |
+| `src/tracks.ts`, `TRACK_FNS` (et `ECHO` s'il y a un écho) | la fonction de la piste | le typage échoue si `TRACKS` est rempli |
+
+Tests à compléter :
+- [ ] `scripts/lib/music.test.mjs` : les deux listes de pistes, les tempos, et `ECHO` si besoin.
+- [ ] `scripts/lib/branches.test.mjs` : un test pour la branche (couleur, `feature/<id>`, `available: false`, `preview: true`), sur le modèle de Spring Boot.
+- [ ] `scripts/lib/circuit.test.mjs` : la forme de la branche.
+- [ ] `e2e/nouvelles-branches-develop.spec.ts` : la branche dans `NEW`. Ce test joue la grille 1 du niveau 1 et attend le message `♪ Nouvelle piste : feature/<id>`.
+
+Rien d'autre n'est propre à une branche : accueil, Notions, grades, stickers, Stats, Setup, Hotfix, duels et classements se calculent seuls.
+
+## 6. Vérifier (à chaque PR)
+
+**Mots partagés** : tout mot présent dans une autre branche se déclare dans `scripts/lib/contenu.test.mjs`, avec la première grille de **chaque** branche, triées par ordre alphabétique. Un mot déjà déclaré se complète, il ne s'ajoute pas une deuxième fois. À ne faire que si l'angle diffère vraiment.
+
+Dans cet ordre :
+
+```bash
+npm run grids                                # commiter src/grids
+npm run grids:sql                            # commiter supabase/grids.sql et la migration *_grids.sql
+FICHES_STRICT=1 npm run validate
+npm run check:branch -- <id>                 # ce que la validation ne voit pas ; corriger les ✗, relire les ⚠
+npm run java-libs                            # une fois, si la branche a des exemples Java
+ONLY_THEME=<id> npm run check:examples
+npm run test:unit && npm run typecheck
+```
+
+Ne jamais modifier à la main `src/grids/`, `supabase/grids.sql` ni une migration déjà fusionnée. Si les grilles changent encore avant la fusion, supprimer la migration `*_grids.sql` **de cette PR** puis relancer `npm run grids:sql`.
+
+**Jouer la branche avant la PR.** La CI ne joue que les branches ouvertes : tant que la branche est en `preview`, ses niveaux 2 et 3 ne sont joués par aucun test. Passer `available` à `true` **en local, sans le commiter**, puis :
+
+```bash
+npx vite build
+npx playwright test --trace off --project=ordinateur grilles -g "<id>-"
+npx playwright test --trace off --project='balayage-*' -g "grille <id>-"
+```
+
+Ces tests ne jouent que la **grille 1** de chaque niveau. Les grilles 2 à 5 sont contrôlées par `validate` et `check:branch`, puis jouées à la main sur le site de test.
+
+**Relecture**, que rien n'automatise :
+- [ ] exactitude de chaque définition, fait et fiche : un senior ne doit rien pouvoir contester. Vérifier dans la documentation officielle au moindre doute ;
+- [ ] une seule réponse possible, y compris face aux autres mots de la grille ;
+- [ ] premier mot facile, grappes, niveau 3 à 8 définitions sur 10 en code, symptôme ou sortie de commande ;
+- [ ] à 360 px, la définition la plus longue et les blocs de code restent lisibles.
+
+## 7. Ouvrir aux joueurs (PR 4)
+
+- [ ] Momo a joué les 3 niveaux sur le site de test et donné son accord. Repères : 70 à 85 % des mots trouvés sans jeton ; 15 à 20 minutes au niveau 1, 20 à 25 au niveau 2, 25 à 30 au niveau 3.
+- [ ] `src/branches.json` : `"available": true`, et retirer `preview`.
+- [ ] `scripts/lib/branches.test.mjs` : la branche est ouverte.
+- [ ] `CHANGELOG.md` : une ligne `- feat:` sous `## Upcoming`, en anglais, pour les joueurs.
+- [ ] `npm run check:branch -- <id>` sans erreur, puis CI entière verte. C'est la première fois que toute la CI joue cette branche.
+
+Si une release part avant cette PR, les joueurs voient déjà le nom de la branche sur l'accueil avec « 🔒 bientôt » : le signaler à Momo avant la release.
+
+À la release, vérifier que la migration `*_grids.sql` est appliquée en production (voir [`supabase/README.md`](../supabase/README.md)) : sans elle, les scores de la nouvelle branche sont refusés par le classement.
