@@ -1,4 +1,4 @@
-// #214 Vrai ou faux des fiches : la logique, sans navigateur (testée par node --test).
+// #214 Vrai ou faux des notions : la logique, sans navigateur (testée par node --test). #475 Il se joue dans le pipeline de la page Notions.
 // Une fiche est « testée » après une bonne réponse. Une erreur ne coûte rien : la fiche revient
 // à la prochaine fin de grille, avec l'autre affirmation. Toutes les 5 fiches testées : +1 ◆.
 
@@ -6,7 +6,6 @@ export interface Defi {
   affirmation: string;
   reponse: "vrai" | "faux";
   explication: string;
-  phrase: string;
 }
 
 /** L'état d'une fiche : affirmations déjà posées (indices), testée, ou ratée en attente de la prochaine fin de grille. */
@@ -27,9 +26,9 @@ export interface DefisState {
   tested: number;
   /** ◆ gagnées et pas encore utilisées. */
   bonus: number;
-  /** La bulle de découverte a été montrée. */
+  /** Ancienne bulle de la fiche (#475 : retirée) ; gardée pour les sauvegardes synchronisées. */
   hinted: boolean;
-  /** La note « Pas de pénalité… » a été montrée (première erreur). */
+  /** Une première erreur a eu lieu ; gardé pour les sauvegardes synchronisées. */
   failNoted: boolean;
 }
 
@@ -104,25 +103,21 @@ export interface AnswerResult {
   ok: boolean;
   /** Une ◆ vient d'être gagnée (5e, 10e… fiche testée). */
   token: boolean;
-  /** Première erreur de toutes : montrer la note « Pas de pénalité ». */
-  firstFail: boolean;
 }
 
 /** Répondre à l'affirmation `idx` d'une fiche. Sans effet si on ne peut pas répondre. */
 export function answer(s: DefisState, key: string, idx: number, choice: "vrai" | "faux", defis: readonly Defi[]): AnswerResult {
-  if (!canAnswer(s, key) || !defis[idx]) return { state: s, ok: false, token: false, firstFail: false };
+  if (!canAnswer(s, key) || !defis[idx]) return { state: s, ok: false, token: false };
   const ok = defis[idx].reponse === choice;
   const before = s.cards[key] ?? { seen: [] };
   const seen = before.seen.includes(idx) ? before.seen : [...before.seen, idx];
   const card: CardState = ok ? { seen, tested: true, last: { idx, choice, ok } } : { seen, waiting: true, last: { idx, choice, ok } };
   const tested = s.tested + (ok ? 1 : 0);
   const token = ok && tested % PER_TOKEN === 0;
-  const firstFail = !ok && !s.failNoted;
   return {
     state: { ...s, cards: { ...s.cards, [key]: card }, tested, bonus: s.bonus + (token ? 1 : 0), failNoted: s.failNoted || !ok },
     ok,
     token,
-    firstFail,
   };
 }
 
@@ -135,32 +130,3 @@ export function release(s: DefisState): DefisState {
 
 /** Prend les ◆ gagnées (au début d'une grille) : elles s'ajoutent à ses jetons. */
 export const takeBonus = (s: DefisState): { state: DefisState; bonus: number } => ({ state: { ...s, cards: spendCards(s.cards, 0), bonus: 0 }, bonus: s.bonus });
-
-/** Où en est la jauge : fiches testées depuis la dernière ◆ (1 à 5 juste après une bonne réponse). */
-export const gauge = (tested: number) => (tested > 0 && tested % PER_TOKEN === 0 ? PER_TOKEN : tested % PER_TOKEN);
-
-/** Résumé des fiches d'une grille pour l'écran de fin. */
-export function gridSummary(s: DefisState, keys: readonly string[]) {
-  const todo = keys.filter((k) => statusOf(s, k) === "todo");
-  const waiting = keys.filter((k) => statusOf(s, k) === "waiting");
-  const tested = keys.filter((k) => statusOf(s, k) === "tested");
-  return { todo, waiting, tested, total: keys.length };
-}
-
-/** Texte de l'appel à l'action de fin de grille. */
-export function ctaText(sum: ReturnType<typeof gridSummary>): string | null {
-  const n = sum.todo.length, w = sum.waiting.length;
-  if (n) return `◆ ${n} ${n > 1 ? "fiches" : "fiche"} à tester`;
-  if (w) return `${w} ${w > 1 ? "fiches" : "fiche"} à retenter à ta prochaine fin de grille`;
-  return sum.total ? "toutes les fiches de la grille sont testées ✓" : null;
-}
-
-/** La fiche suivante à enchaîner depuis la fin de grille : la prochaine à tester après `current`. */
-export function nextCard(s: DefisState, keys: readonly string[], current: string): string | null {
-  const i = keys.indexOf(current);
-  for (let k = 1; k <= keys.length; k++) {
-    const key = keys[(i + k) % keys.length];
-    if (key !== current && statusOf(s, key) === "todo") return key;
-  }
-  return null;
-}

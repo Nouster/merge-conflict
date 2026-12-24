@@ -69,7 +69,7 @@ test("fiche notion en plein écran sur mobile, croix accessible", async ({ page 
 
 test("page Notions lisible sur téléphone", async ({ page }) => {
   await page.goto("./#/notions");
-  await expect(page.locator(".notion.locked").first()).toBeVisible();
+  await expect(page.locator(".np-socket")).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
@@ -341,18 +341,6 @@ test("#148 téléphone : le niveau qui vient de changer est amené à l'écran",
   await page.goto("./#/");
   await expect(page.locator(".gg-just")).toBeInViewport();
   await expect(page.locator(".gg-toast")).toBeInViewport();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
-});
-
-test("#169 téléphone : page Notions sur une colonne, onglets côte à côte, sans défilement horizontal", async ({ page }) => {
-  await page.goto("./#/notions");
-  const items = page.locator(".nb-list > li");
-  const a = (await items.nth(0).boundingBox())!, b = (await items.nth(1).boundingBox())!;
-  expect(b.y).toBeGreaterThan(a.y); // une seule colonne
-  const tabs = page.getByRole("tab");
-  const t0 = (await tabs.nth(0).boundingBox())!, t2 = (await tabs.nth(2).boundingBox())!;
-  expect(Math.abs(t0.y - t2.y)).toBeLessThan(2); // les trois onglets sur une ligne
-  expect((await page.locator(".nb-branch").boundingBox())!.height).toBeGreaterThanOrEqual(44);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
 

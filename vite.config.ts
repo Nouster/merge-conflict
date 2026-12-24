@@ -13,10 +13,6 @@ import { SPLASH_SCREENS, splashMedia } from "./scripts/lib/icon.mjs";
 // @ts-expect-error : modules du build, en JavaScript
 import { serviceWorker } from "./scripts/lib/sw.mjs";
 
-/** Le texte d'un fragment HTML simple, tel que le navigateur l'affiche (textContent). */
-const plainText = (html: string) =>
-  html.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
-
 /**
  * Module virtuel `virtual:fiches` : les fiches notions déjà converties en HTML au moment du build.
  * Le navigateur ne reçoit ni Markdown ni parseur : seulement des données prêtes à afficher.
@@ -48,12 +44,11 @@ function fiches(): Plugin {
             voirAussi: meta.voir_aussi ?? [],
             docs: meta.docs ?? [],
             sections: (sectionsOf(order) as string[]).map((t) => ({ titre: t, html: renderMarkdown(sections.get(t) ?? "") })),
-            // #214 Vrai ou faux : textes en HTML, et la phrase à surligner en texte brut (retrouvée dans la fiche affichée)
-            defis: ((meta.defis ?? []) as { affirmation: string; reponse: string; explication: string; phrase: string }[]).map((d) => ({
+            // #214 Vrai ou faux : textes en HTML
+            defis: ((meta.defis ?? []) as { affirmation: string; reponse: string; explication: string }[]).map((d) => ({
               affirmation: inline(d.affirmation),
               reponse: d.reponse,
               explication: inline(d.explication),
-              phrase: plainText(inline(d.phrase)),
             })),
             // #214 Pas à pas (modèle graphe git), sous « En pratique »
             pasAPas: meta.pas_a_pas ?? null,

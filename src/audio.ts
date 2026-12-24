@@ -6,7 +6,7 @@ import { IS_DEVELOP } from "./env";
 import { goldStep } from "./fx";
 import { migrateSound, SOUND_DEFAULTS, type SoundSettings } from "./soundcore";
 import { eighth, incidentBpm, incidentCutoff, incidentStep, plan } from "./incidentcore";
-import { CROSSFADE, STING, TEMPO, gainOf, glide, tempoOf, toneOf, type TrackId } from "./musiccore";
+import { CROSSFADE, DIP, MOODS, NOTIONS_BELLS, STING, TEMPO, gainOf, glide, tempoOf, toneOf, type Mood, type TrackId } from "./musiccore";
 import { ECHO, TRACK_FNS, type Synth } from "./tracks";
 
 export type { SoundSettings } from "./soundcore";
@@ -19,6 +19,8 @@ export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis
   | "toggle"
+  // #481 cascade : une liaison explose, « octopus merge », « cthulhu merge »
+  | "boom" | "octopus" | "cthulhu"
   // #214 +1 ◆ gagnée avec 5 fiches testées
   | "token"
   // #247 sting d'ouverture (clochettes de l'accueil sur « Jouer → »)
@@ -26,7 +28,9 @@ export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up
   // #255 branche des notions voisines mergée dans la fiche
   | "ngmerge"
   // #257 titre de fiche animé : clics de clavier (niveau 1), pop (2), bips et note claire (3)
-  | "title1" | "title2" | "title3";
+  | "title1" | "title2" | "title3"
+  // #482 page Notions : changement de niveau, de branche, lancement du pipeline, +1 ◆
+  | "tab" | "branch" | "launch" | "gem";
 
 /** Paliers de l'ambiance de git : tempo croissant avec le combo (×1 → ×3). */
 export const MUSIC_LEVELS = TEMPO.git;
@@ -51,14 +55,14 @@ class Sound {
   /** Journal des derniers sons demandés (utilisé par les tests de bout en bout). */
   readonly log: {
     events: SoundEvent[];
-    music: { playing: boolean; level: number; crashes: number; mode: "track" | "incident" | null; track: TrackId | null; bpm: number; cutoff: number };
+    music: { playing: boolean; level: number; crashes: number; mode: "track" | "incident" | null; track: TrackId | null; bpm: number; cutoff: number; mood: Mood };
     muted: boolean;
     unlocked: boolean;
     /** #247 Sting d'ouverture joué : instants (s, relatifs au tap) des clochettes et du départ de la piste. */
     sting: { bells: number[]; trackAt: number } | null;
   } = {
     events: [],
-    music: { playing: false, level: 0, crashes: 0, mode: null, track: null, bpm: 0, cutoff: 0 },
+    music: { playing: false, level: 0, crashes: 0, mode: null, track: null, bpm: 0, cutoff: 0, mood: "home" },
     muted: false,
     unlocked: false,
     sting: null,
@@ -69,6 +73,10 @@ class Sound {
   private musicBus!: GainNode;
   private musicTone!: BiquadFilterNode;
   private sfxBus!: GainNode;
+  /** #482 La piste de l'accueil passe par ces réglages (graves, volume, réverbération), neutres hors de Notions. */
+  private roomLow!: BiquadFilterNode;
+  private roomVol!: GainNode;
+  private roomAir!: GainNode;
   private noise!: AudioBuffer;
   /** #221 La piste en cours ; celles qui s'effacent finissent seules. */
   private cur: Playing | null = null;
@@ -209,6 +217,7 @@ class Sound {
         this.sfxBus = c.createGain();
         this.sfxBus.gain.value = 0.9;
         this.sfxBus.connect(this.master);
+        this.buildRoom(c);
         const len = c.sampleRate;
         this.noise = c.createBuffer(1, len, c.sampleRate);
         const d = this.noise.getChannelData(0);
@@ -220,6 +229,29 @@ class Sound {
     } catch {
       return null;
     }
+  }
+
+  private buildRoom(c: AudioContext) {
+    this.roomLow = c.createBiquadFilter();
+    this.roomLow.type = "lowshelf";
+    this.roomLow.frequency.value = 220;
+    this.roomVol = c.createGain();
+    // réverbération courte et douce (1,6 s) : un bruit filtré qui s'éteint
+    const n = Math.floor(c.sampleRate * 1.6), ir = c.createBuffer(2, n, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = ir.getChannelData(ch);
+      let y = 0;
+      for (let i = 0; i < n; i++) {
+        y += (Math.random() * 2 - 1 - y) * 0.25;
+        d[i] = y * Math.min(1, i / 900) * (1 - i / n) ** 3;
+      }
+    }
+    const room = c.createConvolver();
+    room.buffer = ir;
+    this.roomAir = c.createGain();
+    this.roomAir.gain.value = 0;
+    this.roomLow.connect(this.roomVol).connect(this.master);
+    this.roomVol.connect(room).connect(this.roomAir).connect(this.master);
   }
 
   /** Vrai si l'audio est déjà débloqué (sans le créer ni le relancer). */
@@ -294,6 +326,17 @@ class Sound {
     const t = c.currentTime + 0.01 + delay / 1000;
     const b = this.sfxBus;
     switch (ev) {
+      case "tab": // #482 clochettes de l'accueil (même recette qu'introSting)
+      case "branch":
+      case "launch":
+        for (const [m, dt, g] of NOTIONS_BELLS[ev](arg)) {
+          this.note(b, this.mf(m), t + dt, 1.1, "sine", g, 6000, 0.003);
+          this.note(b, this.mf(m) * 3.01, t + dt, 0.34, "sine", g * 0.23, 6000, 0.003);
+        }
+        break;
+      case "gem":
+        for (const [m, dt, g] of NOTIONS_BELLS.gem()) this.bell(this.mf(m), t + dt, g, 1.2);
+        break;
       case "type": // clic doux
         this.note(b, 900 + Math.random() * 60, t, 0.03, "sine", 0.12);
         break;
@@ -345,6 +388,21 @@ class Sound {
         break;
       case "lint": // scanner du linter : un tic par lettre, de plus en plus aigu si elle est juste, sourd si elle est fausse
         this.note(b, arg < 0 ? 160 : 660 + arg * 60, t, 0.09, "square", 0.05, 4000);
+        break;
+      case "boom": // #481 une liaison explose, plus lourde à chaque fois (arg = son rang)
+        this.note(b, 150 - arg * 8, t, 0.28 + arg * 0.05, "sine", Math.min(0.75, 0.4 + arg * 0.09), 8000, 0.003, 42);
+        this.hit(b, t, 0.12 + arg * 0.03, Math.min(0.5, 0.22 + arg * 0.06), "lowpass", 1400 + arg * 500);
+        break;
+      case "octopus": // #481 3 ou 4 liaisons : accord, puis une clochette par mot relié (arg)
+        this.note(b, this.mf(36), t, 0.6, "sine", 0.7, 8000, 0.005, 40);
+        [60, 64, 67, 71].forEach((m) => this.note(b, this.mf(m), t, 0.9, "triangle", 0.09, 4000));
+        [79, 84, 88, 91].slice(0, arg).forEach((m, k) => this.bell(this.mf(m), t + 0.08 + k * 0.07, 0.11, 0.9));
+        break;
+      case "cthulhu": // #481 5 ou 6 liaisons : grosse caisse, accord large et montée de clochettes
+        this.note(b, this.mf(33), t, 1.1, "sine", 0.9, 8000, 0.004, 30);
+        this.hit(b, t, 0.35, 0.45, "lowpass", 2600);
+        [48, 60, 64, 67, 72, 76].forEach((m) => this.note(b, this.mf(m), t, 1.9, "triangle", 0.09, 4500));
+        [79, 84, 88, 91, 96, 100, 103].forEach((m, k) => this.bell(this.mf(m), t + 0.1 + k * 0.08, 0.13, 1.3));
         break;
       case "pt": // #449 note douce : une icône ou une lettre (arg = hauteur MIDI)
         this.bell(this.mf(arg), t, 0.075, 0.4);
@@ -491,7 +549,7 @@ class Sound {
     const tone = c.createBiquadFilter();
     tone.type = "lowpass";
     tone.frequency.value = toneOf(id, this.level);
-    g.connect(tone).connect(this.master);
+    g.connect(tone).connect(id === "home" ? this.roomLow : this.master);
     const echo = ECHO[id];
     if (echo) {
       const dl = c.createDelay(1), fb = c.createGain(), wet = c.createGain();
@@ -517,10 +575,46 @@ class Sound {
     const tr: Playing = { id, g, tone, crackle, timer: 0, step: 0, next: (opts.t0 ?? now + 0.02) + (opts.at ?? 0.08), bpm: tempoOf(id, this.level), crashUntil: 0 };
     tr.timer = window.setInterval(() => this.schedule(tr), 40);
     this.cur = tr;
+    if (id === "home") this.applyMood(0);
     this.log.music.playing = true;
     this.log.music.mode = "track";
     this.log.music.track = id;
     this.log.music.bpm = tr.bpm;
+  }
+
+  /** #482 La piste de l'accueil glisse vers le moment `name` en `sec` secondes (ou le prendra en démarrant). */
+  mood(name: Mood, sec = 0.5) {
+    this.log.music.mood = name;
+    this.applyMood(sec);
+  }
+
+  /** #482 Mauvaise réponse : la musique baisse la tête un instant, puis revient. */
+  dip() {
+    const tr = this.cur, c = this.ctx;
+    if (tr?.id !== "home" || !c) return;
+    const t = c.currentTime;
+    this.slide(tr.tone.frequency, DIP.cut, 0.36);
+    tr.tone.frequency.setTargetAtTime(MOODS[this.log.music.mood].cut, t + DIP.sec, 0.35);
+  }
+
+  /** Glisse depuis la valeur entendue ; `sec` = 0 : tout de suite. */
+  private slide(p: AudioParam, v: number, sec: number) {
+    const t = this.ctx!.currentTime, from = p.value;
+    p.cancelScheduledValues(t);
+    if (!sec) return void p.setValueAtTime(v, t);
+    p.setValueAtTime(from, t);
+    p.setTargetAtTime(v, t, sec / 3);
+  }
+
+  private applyMood(sec: number) {
+    const tr = this.cur;
+    if (tr?.id !== "home") return;
+    const m = MOODS[this.log.music.mood];
+    this.slide(tr.tone.frequency, m.cut, sec);
+    this.slide(this.roomLow.gain, m.low, sec);
+    this.slide(this.roomVol.gain, m.vol, sec);
+    this.slide(this.roomAir.gain, m.air, sec);
+    this.log.music.cutoff = m.cut;
   }
 
   /** On quitte l'écran : la piste s'efface, et rien ne repart au prochain geste. */
@@ -615,10 +709,11 @@ class Sound {
       tr.next += sp;
       tr.step++;
     }
-    if (!(tr.crashUntil > c.currentTime)) tr.tone.frequency.setTargetAtTime(toneOf(tr.id, L), c.currentTime, 0.3);
+    // le filtre de l'accueil appartient aux moments de la page Notions (#482)
+    if (tr.id !== "home" && !(tr.crashUntil > c.currentTime)) tr.tone.frequency.setTargetAtTime(toneOf(tr.id, L), c.currentTime, 0.3);
     if (tr === this.cur) {
       this.log.music.bpm = Math.round(tr.bpm);
-      this.log.music.cutoff = toneOf(tr.id, L);
+      this.log.music.cutoff = tr.id === "home" ? MOODS[this.log.music.mood].cut : toneOf(tr.id, L);
     }
   }
 

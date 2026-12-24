@@ -91,7 +91,7 @@ export const GAME_TIPS: Record<string, Tip> = {
 export const EXTRA_TIPS = {
   notion: { id: "notion", help: "checks", text: ["Première ", ["notion", "g"], " débloquée ! Sa fiche t'attend dans ", ["Notions", "k"], ", et chaque notion te rapproche du grade suivant."] },
   linter: { id: "linter", help: "jetons", text: ["Le ", ["linter", "k"], " vérifie les lettres déjà tapées, sans compter d'erreur ni casser le combo. 1 jeton ◆, ou ", ["−100", "r"], " si tu n'en as plus."] },
-  defis: { id: "defis", help: "defis", text: ["Vrai ou faux ? Trouve la réponse dans la fiche. 5 bonnes réponses = ", ["+1 ◆", "g"], "."] },
+  defis: { id: "defis", help: "defis", text: ["Teste les notions trouvées dans ", ["Notions", "k"], ". 5 bonnes réponses = ", ["+1 ◆", "g"], "."] },
   "defi-envoi": { id: "defi-envoi", help: "score", text: ["Ton score part avec le défi : la même grille, à toi d'être battu·e. Le résultat arrivera sur l'accueil."] },
   "defi-resultat": { id: "defi-resultat", help: "score", text: ["Ton défi a été relevé : ", ["git pull", "k"], " pour voir qui gagne."] },
   hotfix: { id: "hotfix", help: "hotfix", text: ["Mode ", ["Hotfix", "r"], " débloqué : deux incidents par jour, 6 mots contre la montre. Mot juste +10 s, erreur −5 s."] },

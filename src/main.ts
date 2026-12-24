@@ -21,7 +21,7 @@ import { resolveHead, posKey } from "./headcore";
 import { levelInfo, levelUnlocked, ringLabel, visibleGrids } from "./levelcore";
 import { patchNotesBanner, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
-import { notionsPage, saveBranch } from "./notionspage";
+import { hasToTest, notionsPage, saveBranch } from "./notionspage";
 import { notionsButton } from "./notionsbutton";
 import { ensureStickersSeen, nextBadgeLine } from "./badges";
 import { GRADES, ensureGradeSeen, gradeState, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
@@ -163,6 +163,7 @@ function home() {
     mo.observe(html, { attributes: true, attributeFilter: ["class"] });
   }
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Merge Conflict · mots croisés pour devs`;
+  sound.mood("home", 0.6); // #482 retour de Notions : la musique reprend ses couleurs, sans bruit
   sound.startMusic("home"); // #221 la piste de l'accueil, la plus calme
   const progress = loadProgress();
   // #173 Incidents de prod : ceux qui viennent de tomber, et une vérification régulière tant que l'accueil est ouvert
@@ -173,7 +174,7 @@ function home() {
   }, 15_000);
 
   const { unlocked, total } = notionCount();
-  const notionsLink = notionsButton(unlocked, total, nextGoal());
+  const notionsLink = notionsButton(unlocked, total, nextGoal(), hasToTest());
 
   const hero = h(
     "header",
@@ -476,7 +477,9 @@ function notionCount() {
 /** Page Notions (#169) : une branche et un niveau à la fois. */
 function notions() {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Notions · Merge Conflict`;
-  sound.leaveMusic();
+  // #482 la piste de l'accueil continue, adoucie
+  sound.mood("page", 0.6);
+  sound.startMusic("home");
   app.replaceChildren(screenBar("Notions", muteButton()), notionsPage());
 }
 
@@ -655,8 +658,6 @@ function developBanner() {
       { class: "envbar", role: "note" },
       h("strong", {}, "Environnement de test · develop"),
       COMMIT ? h("code", {}, COMMIT) : null,
-      h("span", { class: "muted" }, "Progression séparée de la production."),
-      h("a", { href: "../" }, "Aller à la production →"),
     ),
     h("div", { class: "envtag", "aria-hidden": "true" }, "develop"),
   );

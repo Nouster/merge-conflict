@@ -10,7 +10,19 @@ export const SCORE = {
   mysteryEarlyMax: 700, // bonus maximal si le merge final est trouvé avec la grille vide
   mysteryWrong: 100,
   tokenLeft: 100,
+  links: [0, 10, 25, 50, 100, 200, 300], // #481 bonus selon le nombre de mots déjà trouvés que le mot relie (6 au plus)
 };
+
+/** #481 Bonus de la cascade pour `n` liaisons ; le combo ne le multiplie pas. */
+export const linkPoints = (n: number) => SCORE.links[Math.min(n, SCORE.links.length - 1)];
+
+/** #481 Part du bonus portée par chaque explosion : 3 liaisons donnent 10, 15, 25. */
+export const linkShares = (n: number) => Array.from({ length: n }, (_, i) => linkPoints(i + 1) - linkPoints(i));
+
+/** #481 Liaisons d'un mot : ses cases partagées avec un mot que `counts` accepte, dans l'ordre des lettres. */
+export function linksOf<W extends { cells: string[] }>(word: W, words: W[], counts: (w: W) => boolean): { cell: string; other: W }[] {
+  return word.cells.flatMap((cell) => words.filter((w) => w !== word && counts(w) && w.cells.includes(cell)).map((other) => ({ cell, other })));
+}
 
 // ── #347 Bornes de plausibilité d'une grille, vérifiées par le serveur (supabase submit_run) ──
 
@@ -29,17 +41,19 @@ interface BoundsGrid {
   words: { answer: string; row: number; col: number; dir: string }[];
 }
 
-/** Score maximal : tous les mots au palier ×3, merge final à vide, jetons et marge. */
+const cellsOf = (w: BoundsGrid["words"][number]) =>
+  Array.from(w.answer, (_, i) => (w.dir === "across" ? `${w.row},${w.col + i}` : `${w.row + i},${w.col}`));
+
+/** Score maximal : tous les mots au palier ×3 et reliés par tous leurs croisements (#481), merge final à vide, jetons et marge. */
 export function maxScore(grid: BoundsGrid): number {
   const words = grid.words.reduce((n, w) => n + Math.round((SCORE.wordBase + SCORE.perLetter * w.answer.length) * MAX_COMBO), 0);
-  return words + SCORE.mysteryBase + SCORE.mysteryEarlyMax + SLACK;
+  const placed = grid.words.map((w) => ({ cells: cellsOf(w) }));
+  const links = placed.reduce((n, w) => n + linkPoints(linksOf(w, placed, () => true).length), 0);
+  return words + links + SCORE.mysteryBase + SCORE.mysteryEarlyMax + SLACK;
 }
 
 /** Durée minimale (ms) : nombre de cases distinctes × 150 ms + 5 s. */
 export function minDuration(grid: BoundsGrid): number {
-  const cells = new Set<string>();
-  for (const w of grid.words) {
-    for (let i = 0; i < w.answer.length; i++) cells.add(w.dir === "across" ? `${w.row},${w.col + i}` : `${w.row + i},${w.col}`);
-  }
+  const cells = new Set(grid.words.flatMap(cellsOf));
   return BASE_MS + MS_PER_CELL * cells.size;
 }

@@ -29,6 +29,7 @@ test.describe("#1 Merge final jamais révélé", () => {
     await guessMystery(page, g.mystery.answer);
     expect(await score(page)).toBeGreaterThan(900);
     for (const w of ordered(g)) await solveWord(page, g, w);
+    await expect(page.locator("dialog.end")).toBeVisible(); // #481 après la cascade du dernier mot
     await expect(page.locator("dialog.end .ci-pill")).toHaveText("3/3 checks");
   });
 });

@@ -1,3 +1,4 @@
+import { Cascade } from "./cascade";
 import type { DuelHud } from "./duel";
 import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
@@ -14,6 +15,7 @@ import { recordWord } from "./wordhistory";
 import { checkPromotion } from "./grades";
 import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
+import { linkPoints } from "./scorecore";
 import { HIT_AT, flyPoints, mergeFinale } from "./pointsfx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
@@ -203,6 +205,7 @@ export class Game {
   private logCount!: HTMLElement;
   private subCount!: HTMLElement;
   private circuit?: ReturnType<typeof circuit>; // #463 absent en hotfix
+  private cascade?: Cascade; // #481 absente en hotfix
   private topObserver?: ResizeObserver;
   private hudPrev = { score: 0, tokens: -1, errors: 0 };
   private live!: HTMLElement;
@@ -237,10 +240,10 @@ export class Game {
     // Hotfix : mêmes règles que le niveau, jetons selon le grade
     this.rules = hotfix ? { ...rules, tokens: hotfix.tokens } : opts.tokens !== undefined ? { ...rules, tokens: opts.tokens } : rules;
     this.tokens = this.rules.tokens;
-    // #214 Les ◆ gagnées avec les fiches testées s'ajoutent aux jetons de la grille suivante (ni Hotfix, ni git init)
+    // #214 Les ◆ gagnées avec les notions testées s'ajoutent aux jetons de la grille suivante (ni Hotfix, ni git init)
     if (!hotfix && opts.tokens === undefined) {
       this.bonusTokens = takeBonusTokens();
-      // #277 Plafond de 5 en main : l'excédent des fiches testées devient des points
+      // #277 Plafond de 5 en main : l'excédent des notions testées devient des points
       const o = openingTokens(this.tokens, this.bonusTokens);
       this.tokens = o.tokens;
       this.openingPoints = o.points;
@@ -270,7 +273,7 @@ export class Game {
     this.opts.duel?.start(this.elapsedMs);
     if (this.bonusTokens) {
       const kept = this.bonusKept, extra = this.openingPoints;
-      this.flashGauge(extra ? `◆ plein : ${kept ? `+${kept} jeton${kept > 1 ? "s" : ""} et ` : ""}+${extra} points` : `fiches testées : +${kept} jeton${kept > 1 ? "s" : ""} ◆`, "tok");
+      this.flashGauge(extra ? `◆ plein : ${kept ? `+${kept} jeton${kept > 1 ? "s" : ""} et ` : ""}+${extra} points` : `notions testées : +${kept} jeton${kept > 1 ? "s" : ""} ◆`, "tok");
     }
   }
 
@@ -384,7 +387,7 @@ export class Game {
     this.say("Grille reprise là où tu l'avais laissée.");
   }
 
-  /** #214 Jetons ◆ gagnés avec les fiches testées, ajoutés à cette grille. */
+  /** #214 Jetons ◆ gagnés avec les notions testées, ajoutés à cette grille. */
   private bonusTokens = 0;
   /** #277 Ceux qui tiennent sous le plafond, et les points de l'excédent. */
   private bonusKept = 0;
@@ -430,6 +433,7 @@ export class Game {
 
   destroy() {
     this.finaleLayer?.remove();
+    this.cascade?.destroy();
     this.persist();
     window.removeEventListener("pagehide", this.persist);
     document.removeEventListener("keydown", this.onKey);
@@ -564,7 +568,10 @@ export class Game {
     boardWrap.style.setProperty("--rows", String(g.height));
     this.fx = new FxLayer(boardWrap);
     // Les marqueurs de conflit suivent la grille quand sa taille change (rotation, redimensionnement)
-    this.conflictObserver = new ResizeObserver(() => this.words.forEach((w) => this.layoutConflict(w)));
+    this.conflictObserver = new ResizeObserver(() => {
+      this.words.forEach((w) => this.layoutConflict(w));
+      this.cascade?.layout();
+    });
     this.conflictObserver.observe(boardWrap);
     boardWrap.append(this.fx.el);
     const numbered = new Set<string>();
@@ -590,6 +597,20 @@ export class Game {
       tokens: h("strong", {}, ""),
       errors: h("strong", {}, "0"),
     };
+    if (!this.hotfix) {
+      this.cascade = new Cascade({
+        root: this.root,
+        fx: this.fx,
+        cells: this.cells,
+        words: this.words,
+        score: this.stats.score,
+        typing: () => (getComputedStyle(this.typing).position === "fixed" ? this.typing : null),
+        land: (share) => {
+          this.land(share);
+          this.bumpScore();
+        },
+      });
+    }
     // #239 Barre de navigation façon app (‹, titre, ?, son, avatar), puis la ligne HUD de pastilles
     const total = this.words.length;
     this.subCount = h("span", { class: "nav-count" }, `0/${total} mots`);
@@ -748,7 +769,7 @@ export class Game {
     this.toast = h("div", { class: "toast", role: "status", hidden: true, onclick: () => (this.toast.hidden = true) });
     const factTitle = h("p", { class: "fact-title" });
     const factText = h("p", { class: "fact-text" });
-    const factMore = h("button", { class: "fact-more", type: "button", hidden: true, onclick: () => openFiche(this.fact.theme, this.fact.mot, this.hotfix ? { hotfix: true } : { defi: { from: "grid" } }) }, "Voir la fiche →");
+    const factMore = h("button", { class: "fact-more", type: "button", hidden: true, onclick: () => openFiche(this.fact.theme, this.fact.mot, { hotfix: Boolean(this.hotfix) }) }, "Voir la fiche →");
     const factBox = h(
       "section",
       { class: "factcard empty", "aria-live": "polite" },
@@ -837,6 +858,13 @@ export class Game {
       if (top < side.scrollTop || top + w.clueEl.offsetHeight > side.scrollTop + side.clientHeight)
         side.scrollTop = top - side.clientHeight / 3;
     }
+    this.refreshCascade();
+  }
+
+  /** #481 Pastille du bonus à côté du mot sélectionné ; cachée pendant la saisie du merge final et sa fête. */
+  private refreshCascade() {
+    const w = this.words[this.current.word];
+    this.cascade?.select(w.solved || this.merging || this.cardPending || this.finished ? null : w);
   }
 
   /** La grille au milieu de la zone visible (sous la barre du haut, au-dessus du clavier tactile), ou son haut si elle n'y tient pas. */
@@ -963,6 +991,7 @@ export class Game {
     this.debug.close();
     this.hideConfusion();
     this.typing.classList.add("merging");
+    this.refreshCascade();
     this.keyboard.removeAttribute("aria-hidden"); // seul moyen de saisir le mot avec un lecteur d'écran tactile
     this.paintMerge();
     this.mergeBar.focus({ preventScroll: true });
@@ -974,6 +1003,7 @@ export class Game {
     this.merging = false;
     this.typing.classList.remove("merging");
     this.keyboard.setAttribute("aria-hidden", "true");
+    this.refreshCascade();
     if (hadFocus) {
       (document.activeElement as HTMLElement).blur();
       this.mergeChip?.focus({ preventScroll: true });
@@ -1264,10 +1294,13 @@ export class Game {
         }
       }
     }
-    this.score += pts;
+    // #481 Cascade : un bonus selon le nombre de mots déjà trouvés que celui-ci relie (jamais pour un mot révélé)
+    const links = mode === "revealed" ? [] : (this.cascade?.links(w) ?? []);
+    const linkPts = linkPoints(links.length);
+    this.score += pts + linkPts;
     // #449 Les points volent : le score affiché ne monte qu'à l'arrivée des icônes
     if (pts && !reducedMotion()) {
-      this.inFlight += pts;
+      this.inFlight += pts + linkPts;
       this.hudPrev.score = this.score;
     }
     for (const key of w.cells) {
@@ -1290,6 +1323,7 @@ export class Game {
     }
     this.lightCircuit(end);
     this.refreshStats(end);
+    const cascadeMs = this.cascade?.play(w, links, end) ?? 0;
     this.paintMystery();
     this.emit({ type: "solved", index: w.index, revealed: mode === "revealed" });
 
@@ -1305,10 +1339,13 @@ export class Game {
       return;
     }
     if (this.words.every((x) => x.solved)) {
-      this.askMystery(reducedMotion() ? 0 : end + 250);
+      // #481 La vague verte et la saisie du merge final attendent la fin de la cascade
+      this.askMystery(reducedMotion() ? 0 : links.length ? cascadeMs : end + 250);
     } else if (!this.finished && this.words[this.current.word].solved) {
       this.nextWord(1);
     }
+    // À la suite du dernier message : une annonce à part l'effacerait avant sa lecture
+    if (links.length) this.say(`${this.live.textContent} Merge de ${links.length} commit${links.length > 1 ? "s" : ""} : bonus ${linkPts}.`);
   }
 
   /** #463 Une zone du circuit s'allume à la fin de la pipeline du mot. */
@@ -1364,7 +1401,7 @@ export class Game {
               "aria-label": `Ouvrir la fiche ${w.answer}`,
               onclick: (e: Event) => {
                 e.stopPropagation();
-                openFiche(w.theme, w.answer, this.hotfix ? { hotfix: true } : { defi: { from: "grid" } });
+                openFiche(w.theme, w.answer, { hotfix: Boolean(this.hotfix) });
               },
             },
             `git show ${hash}`,
@@ -1674,6 +1711,7 @@ export class Game {
         document.documentElement.classList.add("merge-cine");
         this.fx.later(party - CARD_LEAD_MS, () => this.playCard(gridDone));
       }
+      this.refreshCascade();
       if (gridDone) this.finish(duration + 300, 1200);
     } else {
       this.score -= SCORE.mysteryWrong;

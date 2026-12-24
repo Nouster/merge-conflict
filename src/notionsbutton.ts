@@ -30,8 +30,8 @@ function remember(count: number, goal: Goal | null) {
 /** « 29/60 → Junior » ; au dernier grade, le total des notions. */
 const text = (goal: Goal | null, count: number, total: number) => (goal ? `${goal.done}/${goal.total} → ${goal.name}` : `${count} / ${total}`);
 
-/** Le lien « Notions » de l'accueil. */
-export function notionsButton(count: number, total: number, goal: Goal | null): HTMLElement {
+/** Le lien « Notions » de l'accueil. `toTest` : #475 des notions sont à tester, le point doré le dit. */
+export function notionsButton(count: number, total: number, goal: Goal | null, toTest = false): HTMLElement {
   const before = seen();
   const won = gained(before?.n ?? null, count);
   const animate = won > 0 && !reducedMotion();
@@ -46,7 +46,7 @@ export function notionsButton(count: number, total: number, goal: Goal | null): 
       `<svg class="nbtn-ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><circle class="nbtn-arc" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${offset(fill)}" transform="rotate(-90 18 18)"${goal ? ` style="stroke:${goal.color}"` : ""}/></svg>` +
       `<svg class="nbtn-deck" viewBox="0 0 16 16">${DECK}</svg>`,
   });
-  const link = h("a", { class: "btn nbtn", href: "#/notions" }, icon, "Notions ", label);
+  const link = h("a", { class: "btn nbtn", href: "#/notions" }, icon, "Notions ", label, toTest ? h("span", { class: "sr-only" }, ", à tester") : null, toTest ? h("span", { class: "ab-dot", "aria-hidden": "true" }) : null);
   if (!animate) {
     remember(count, goal);
     return link;
