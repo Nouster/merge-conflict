@@ -2,6 +2,7 @@
   "theme": "patterns",
   "level": 1,
   "title": "Garder le code simple",
+  "branch": "refactor/net",
   "seed": 1,
   "dense": true,
   "mystery": {

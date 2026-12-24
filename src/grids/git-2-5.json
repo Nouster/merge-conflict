@@ -4,6 +4,7 @@
   "level": 2,
   "grid": 5,
   "title": "Choisir sa stratégie de branches",
+  "branch": "docs/methode",
   "dense": true,
   "width": 12,
   "height": 14,

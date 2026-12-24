@@ -2,6 +2,7 @@
   "theme": "devops",
   "level": 3,
   "title": "Kubernetes au quotidien",
+  "branch": "chore/k8s",
   "seed": 52,
   "dense": true,
   "mystery": {

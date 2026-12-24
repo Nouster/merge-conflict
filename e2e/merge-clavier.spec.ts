@@ -46,7 +46,7 @@ test("bon mot avant la fin : carte au premier plan, puis retour à la grille", a
   const card = page.getByRole("dialog", { name: "Merge final" });
   await expect(card).toBeVisible();
   await expect(card).toBeFocused();
-  await expect(card.locator(".push-term")).toContainText("$ git push origin feature/poo/niveau-1");
+  await expect(card.locator(".push-term")).toContainText("$ git push origin feat/fondations");
   await expect(card.locator(".fx-pill")).toHaveText("Merged");
   await expect(card).toHaveCount(0); // se referme seule
   await expect(page.locator(".merge-backdrop")).toHaveCount(0);

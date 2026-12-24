@@ -4,6 +4,7 @@
   "level": 2,
   "grid": 5,
   "title": "Cryptographie appliquée",
+  "branch": "feat/secrets",
   "dense": true,
   "width": 12,
   "height": 14,

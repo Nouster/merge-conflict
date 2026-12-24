@@ -2,6 +2,7 @@
   "theme": "sql",
   "level": 1,
   "title": "Compter et trier",
+  "branch": "feat/calculs",
   "seed": 12,
   "dense": true,
   "mystery": {

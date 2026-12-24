@@ -4,6 +4,7 @@
   "level": 3,
   "grid": 2,
   "title": "Observabilité et production",
+  "branch": "feat/signaux",
   "dense": true,
   "width": 13,
   "height": 17,

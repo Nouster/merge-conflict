@@ -2,6 +2,7 @@
   "theme": "poo",
   "level": 1,
   "title": "Écrire une classe",
+  "branch": "feat/modele",
   "seed": 1,
   "dense": true,
   "mystery": {

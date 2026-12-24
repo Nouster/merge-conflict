@@ -2,6 +2,7 @@
   "theme": "securite",
   "level": 1,
   "title": "Déjouer les arnaques",
+  "branch": "docs/arnaques",
   "seed": 2,
   "dense": true,
   "mystery": {

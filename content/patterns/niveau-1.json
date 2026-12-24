@@ -2,6 +2,7 @@
   "theme": "patterns",
   "level": 1,
   "title": "Les incontournables",
+  "branch": "feat/bases",
   "seed": 10,
   "dense": true,
   "mystery": {

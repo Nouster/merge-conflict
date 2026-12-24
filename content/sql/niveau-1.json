@@ -2,6 +2,7 @@
   "theme": "sql",
   "level": 1,
   "title": "Premières requêtes",
+  "branch": "feat/lire",
   "seed": 4,
   "dense": true,
   "mystery": {

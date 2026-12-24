@@ -2,6 +2,7 @@
   "theme": "tests",
   "level": 1,
   "title": "Écrire son premier test",
+  "branch": "test/ecrire",
   "seed": 1,
   "dense": true,
   "mystery": {

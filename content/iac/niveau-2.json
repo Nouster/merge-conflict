@@ -2,6 +2,7 @@
   "theme": "iac",
   "level": 2,
   "title": "Rôles et état voulu",
+  "branch": "feat/cible",
   "seed": 1,
   "dense": true,
   "mystery": {

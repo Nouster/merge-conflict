@@ -2,6 +2,7 @@
   "theme": "spring",
   "level": 3,
   "title": "Observabilité et production",
+  "branch": "feat/signaux",
   "seed": 11,
   "dense": true,
   "mystery": {

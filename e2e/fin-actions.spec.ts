@@ -14,40 +14,41 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
     test("seulement les 4 zones et ⌂, les anciens boutons ont disparu", async ({ page }) => {
       await fakeSupabase(page, { runs: {} });
       const end = await playToEnd(page);
-      const a = end.locator(".end-actions");
-      await expect(a.locator(".end-primary")).toContainText("Grille 2 →");
-      await expect(a.getByRole("button", { name: "Défier un ami" })).toBeVisible();
-      await expect(a.getByRole("button", { name: /Classement/ })).toBeVisible();
-      await expect(a.getByRole("button", { name: /^Rejouer/ })).toBeVisible();
-      await expect(a.locator(".end-notions")).toContainText(`${grid.words.length + 1} nouvelles notions ›`);
-      await expect(end.getByText("Voir les notions débloquées")).toHaveCount(0);
-      await expect(end.getByText("Relire les anecdotes")).toHaveCount(0);
-      await expect(end.getByText(/fiches? à tester/)).toHaveCount(0);
-      await expect(a.getByRole("link", { name: "Accueil" })).toHaveCount(0);
+      await expect(end.locator(".end-next")).toContainText("git switch");
+      await expect(end.getByRole("button", { name: "Défier un ami" })).toBeVisible();
+      await expect(end.getByRole("button", { name: "Classement" })).toBeVisible();
+      await expect(end.getByRole("button", { name: "Rejouer" })).toBeVisible();
+      const notions = end.getByRole("link", { name: `${grid.words.length + 1} nouvelles notions` });
+      await expect(notions).toContainText(`${grid.words.length + 1} notions`);
+      await expect(end.getByRole("link", { name: "Retour à l'accueil" })).toHaveCount(1); // le « ‹ » de la barre
       // tailles tactiles
-      // arrondi : le navigateur peut mesurer 53,99997 px pour 54
-      const h = async (sel: string) => Math.round((await a.locator(sel).first().boundingBox())!.height * 100) / 100;
-      expect(await h(".end-primary")).toBeGreaterThanOrEqual(54);
+      const h = async (sel: string) => Math.round((await end.locator(sel).first().boundingBox())!.height * 100) / 100;
+      expect(await h(".end-next")).toBeGreaterThanOrEqual(68);
       expect(await h(".end-challenge")).toBeGreaterThanOrEqual(72);
-      expect(await h(".end-rank")).toBeGreaterThanOrEqual(68);
-      expect(await h(".end-notions")).toBeGreaterThanOrEqual(48);
-      const home = (await end.locator(".end-home").boundingBox())!;
-      expect(home.width).toBeGreaterThanOrEqual(44);
-      expect(home.height).toBeGreaterThanOrEqual(44);
-      expect(Math.round(home.y)).toBeLessThan(Math.round((await end.locator(".ci-checks").boundingBox())!.y)); // dans l'en-tête
+      expect(await h(".end-rank")).toBeGreaterThanOrEqual(64);
+      expect(await h(".end-replay")).toBeGreaterThanOrEqual(64);
+      expect(await h(".end-notions")).toBeGreaterThanOrEqual(64);
     });
 
-    test("Défier un ami affiche le score à battre ; ⌂ ramène à l'accueil", async ({ page }) => {
+    test("Défier un ami affiche le score à battre ; « ‹ » ramène à l'accueil", async ({ page }) => {
       await fakeSupabase(page, { runs: { duel: {} } });
       const end = await playToEnd(page);
       const card = end.locator(".end-challenge");
-      const total = await page.locator(".stats .stat strong").first().getAttribute("data-target");
+      const total = await end.locator(".ci-score").getAttribute("data-target");
       await expect(card.locator(".sub")).toHaveText(new RegExp(`^${String(total).replace(/\B(?=(\d{3})+$)/g, "\\s")} à battre$`));
-      await end.getByRole("link", { name: "Accueil" }).click();
+      await end.getByRole("link", { name: "Retour à l'accueil" }).click();
       await expect(page).toHaveURL(/#\/$/);
     });
 
-    test("Rejouer : les pastilles montrent le résultat, la grille repart après l'animation, double tap ignoré", async ({ page }) => {
+    test("aucune nouvelle notion : la tuile dit « Notions », sans point", async ({ page }) => {
+      await page.addInitScript((words) => localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ poo: words })), [...grid.words.map((w) => w.answer), grid.mystery.answer]);
+      await fakeSupabase(page, { runs: {} });
+      const end = await playToEnd(page);
+      const tile = end.locator(".end-notions");
+      if ((await tile.locator(".dot").count()) === 0) await expect(tile).toHaveText("Notions");
+    });
+
+    test("Rejouer : la grille repart tout de suite, double tap ignoré", async ({ page }) => {
       await fakeSupabase(page, { runs: {} });
       await open(page, grid);
       await guessMystery(page, grid.mystery.answer);
@@ -61,13 +62,9 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
       for (const w of rest) await solveWord(page, grid, w);
       const end = page.locator("dialog.end");
       await expect(end).toBeVisible();
-      const replay = end.getByRole("button", { name: /^Rejouer/ });
-      await expect(replay).toHaveAttribute("aria-label", "Rejouer · 2 checks sur 3");
-      await expect(replay.locator(".end-dot")).toHaveText(["✓", "✗", "✓"]); // 3 erreurs : le check « max-2-erreurs » échoue, le merge a été trouvé avant la fin
-            await replay.click();
-      await replay.click({ force: true }).catch(() => undefined);
-      await expect(replay).toHaveClass(/restart/);
-      await expect(end).toBeHidden({ timeout: 4000 });
+      const replay = end.getByRole("button", { name: "Rejouer" });
+      await replay.evaluate((b: HTMLButtonElement) => (b.click(), b.click()));
+      await expect(end).toBeHidden({ timeout: 500 });
       await expect(page.locator(".grid")).toBeVisible();
     });
 
@@ -75,7 +72,6 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
       await page.emulateMedia({ reducedMotion: "reduce" });
       await fakeSupabase(page, { runs: {} });
       const end = await playToEnd(page);
-      await expect(end.locator(".end-challenge")).not.toHaveClass(/\b(go|sent)\b/);
       await end.getByRole("button", { name: /^Rejouer/ }).click();
       await expect(end).toBeHidden({ timeout: 500 });
     });

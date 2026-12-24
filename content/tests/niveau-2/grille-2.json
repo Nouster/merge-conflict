@@ -2,6 +2,7 @@
   "theme": "tests",
   "level": 2,
   "title": "Programmer une doublure",
+  "branch": "test/scenario",
   "seed": 1,
   "dense": true,
   "mystery": {

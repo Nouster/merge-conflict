@@ -4,6 +4,7 @@
   "level": 1,
   "grid": 3,
   "title": "Créer ses tables",
+  "branch": "feat/schema",
   "dense": true,
   "width": 10,
   "height": 13,

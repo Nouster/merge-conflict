@@ -122,18 +122,9 @@ test("écran de fin : la plus longue série de la partie, avec son palier", asyn
   for (const w of words.slice(3)) await solveWord(page, g1, w);
   const rest = words.length - 3;
   const best = Math.max(3, rest);
-  const tiers: Record<number, string> = { 2: "fast-forward", 3: "--amend", 4: "--no-verify" };
-  const line = page.locator("dialog.end .ci-streak");
-  await expect(line.locator("b")).toContainText(String(best));
-  await expect(line).toContainText("commits d'affilée · meilleure série");
-  await expect(line.locator(".cg-tier")).toHaveText(best >= 5 ? "git push --force" : tiers[best]);
-  // le palier le plus long reste entier sur un petit téléphone
-  for (const width of [320, 390]) {
-    await page.setViewportSize({ width, height: 700 });
-    const tier = line.locator(".cg-tier");
-    await tier.evaluate((el) => (el.textContent = "git push --force"));
-    expect(await tier.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
-  }
+  const line = page.locator("dialog.end .end-score > div").nth(1);
+  await expect(line.locator("b")).toHaveText(String(best));
+  await expect(line).toContainText("d'affilée");
 });
 
 // #128 Tenir git push --force pendant 2 mots rend un jeton de debug

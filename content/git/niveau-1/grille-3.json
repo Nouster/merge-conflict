@@ -2,6 +2,7 @@
   "theme": "git",
   "level": 1,
   "title": "Les branches",
+  "branch": "feat/pistes",
   "seed": 9,
   "dense": true,
   "mystery": {

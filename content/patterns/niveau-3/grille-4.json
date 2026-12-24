@@ -2,6 +2,7 @@
   "theme": "patterns",
   "level": 3,
   "title": "Organiser une application",
+  "branch": "refactor/plan",
   "seed": 2,
   "dense": true,
   "mystery": {

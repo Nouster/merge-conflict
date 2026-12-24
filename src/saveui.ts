@@ -65,7 +65,7 @@ export function saveToast(text: string, tone: "ok" | "late" = "ok", cls = "") {
 
 /** « Hors ligne » attend que le joueur soit sorti de la grille et de l'écran de fin. */
 let offlineDue = false;
-const inGame = () => document.querySelector("#app .game, dialog.end") !== null;
+const inGame = () => document.querySelector("#app .game, #app dialog.end") !== null;
 function tellOffline() {
   if (!offlineDue || inGame()) return;
   offlineDue = false;

@@ -119,7 +119,7 @@ export function saveJourneys(phone: boolean) {
     const end = await playToEnd(page);
     await expect(end).toBeVisible();
     await expect(page.locator(".sv-toast")).toHaveCount(0); // rien sur l'écran de fin
-    await end.getByRole("link", { name: "Accueil" }).click();
+    await end.getByRole("link", { name: "Retour à l'accueil" }).click();
     await expect(page.locator(".sv-toast")).toHaveText("Hors ligne · envoi au retour du réseau");
     await page.locator(".ab-me").click();
     await expect(page.getByRole("menuitem").first()).toHaveText(/↑ 1 grille à envoyer/);

@@ -2,6 +2,7 @@
   "theme": "web",
   "level": 2,
   "title": "Coder une API en Java",
+  "branch": "feat/java",
   "seed": 3,
   "dense": true,
   "mystery": {

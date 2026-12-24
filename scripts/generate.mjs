@@ -37,6 +37,7 @@ for (const { src, id, grid: gridNumber, rel, errors: nameErrors } of readContent
       level: src.level,
       ...(gridNumber > 1 ? { grid: gridNumber } : {}),
       title: src.title,
+      ...(src.branch ? { branch: src.branch } : {}),
       ...(src.dense ? { dense: true } : {}),
       width,
       height,

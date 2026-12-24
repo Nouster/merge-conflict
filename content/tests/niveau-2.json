@@ -2,6 +2,7 @@
   "theme": "tests",
   "level": 2,
   "title": "Doublures et couverture",
+  "branch": "test/imiter",
   "seed": 10,
   "dense": true,
   "mystery": {

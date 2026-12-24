@@ -23,6 +23,7 @@ La colonne « Vérifié par » dit si `npm run validate` (`scripts/validate.mjs`
 - **Un rythme dans la grille** : en plus du premier mot, 2 ou 3 mots faciles « d'ancrage » répartis dans la grille (un par grappe) pour relancer le combo après un mot difficile. Éviter que 3 mots difficiles se croisent.
 - Un mot déjà présent dans une autre branche n'est gardé que si l'angle diffère vraiment (définition d'un côté, code de l'autre), sinon on le remplace pour élargir le vocabulaire.
 - Le merge final (mot mystère) est une notion centrale de la grille, avec sa fiche. Il se devine à partir du thème de la grille avec environ la moitié de ses cases dorées, pour que le bonus de merge anticipé soit vraiment atteignable, et ce n'est pas un mot déjà présent dans la grille. *Fiche : vérifié.*
+- **Chaque grille a un nom de branche** (champ `branch`, `<type>/<sujet>`) choisi d'après son contenu. Types : `feat`, `fix` (seulement pour les bugs, erreurs, attaques ou réparations), `docs`, `test`, `perf`, `refactor`, `chore`, `ci`, `build`. Minuscules ASCII, 13 caractères au plus (sauf la grille 1 du niveau 1), unique dans le thème, jamais une réponse ni le merge final de la grille. *Vérifié (sauf le choix du type).*
 
 ## 2. Progression par niveau
 

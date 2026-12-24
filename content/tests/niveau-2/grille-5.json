@@ -2,6 +2,7 @@
   "theme": "tests",
   "level": 2,
   "title": "Écrire le test d'abord",
+  "branch": "test/avant",
   "seed": 1,
   "dense": true,
   "mystery": {

@@ -2,6 +2,7 @@
   "theme": "sql",
   "level": 3,
   "title": "Transactions et concurrence",
+  "branch": "fix/parallele",
   "seed": 29,
   "dense": true,
   "mystery": {

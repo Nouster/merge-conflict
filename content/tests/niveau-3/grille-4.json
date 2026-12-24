@@ -2,6 +2,7 @@
   "theme": "tests",
   "level": 3,
   "title": "Analyser sans exécuter",
+  "branch": "ci/controle",
   "seed": 1,
   "dense": true,
   "mystery": {

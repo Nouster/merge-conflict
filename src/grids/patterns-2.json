@@ -3,6 +3,7 @@
   "theme": "patterns",
   "level": 2,
   "title": "Assembler les objets",
+  "branch": "feat/pieces",
   "dense": true,
   "width": 13,
   "height": 17,

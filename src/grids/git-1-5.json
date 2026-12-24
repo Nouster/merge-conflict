@@ -4,6 +4,7 @@
   "level": 1,
   "grid": 5,
   "title": "Régler et retrouver son chemin",
+  "branch": "chore/regler",
   "dense": true,
   "width": 9,
   "height": 15,

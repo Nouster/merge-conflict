@@ -2,6 +2,7 @@
   "theme": "sql",
   "level": 3,
   "title": "Requêtes avancées",
+  "branch": "feat/avance",
   "seed": 4,
   "dense": true,
   "mystery": {

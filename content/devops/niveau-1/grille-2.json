@@ -2,6 +2,7 @@
   "theme": "devops",
   "level": 1,
   "title": "Écrire un workflow",
+  "branch": "ci/yaml",
   "seed": 9,
   "dense": true,
   "mystery": {

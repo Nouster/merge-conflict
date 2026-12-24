@@ -2,6 +2,7 @@
   "theme": "web",
   "level": 2,
   "title": "Documenter son API",
+  "branch": "docs/api",
   "seed": 5,
   "dense": true,
   "mystery": {

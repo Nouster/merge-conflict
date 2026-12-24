@@ -3,6 +3,7 @@
   "theme": "devops",
   "level": 1,
   "title": "La chaîne de production",
+  "branch": "ci/chaine",
   "dense": true,
   "width": 12,
   "height": 14,

@@ -4,6 +4,7 @@
   "level": 2,
   "grid": 4,
   "title": "Maîtriser les dépôts distants",
+  "branch": "chore/depots",
   "dense": true,
   "width": 11,
   "height": 14,

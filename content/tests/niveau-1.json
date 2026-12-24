@@ -2,6 +2,7 @@
   "theme": "tests",
   "level": 1,
   "title": "Premiers tests",
+  "branch": "test/premiers",
   "seed": 1,
   "dense": true,
   "mystery": {

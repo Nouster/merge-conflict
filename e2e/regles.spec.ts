@@ -21,7 +21,7 @@ test.describe("#1 Merge final jamais révélé", () => {
     await expect(page.locator(".mystery .slots")).toContainText(g.mystery.answer.split("").join(""));
     const end = page.locator("dialog.end");
     await expect(end).toBeVisible();
-    await expect(end.locator(".ci-pill")).toHaveText("2/3 checks"); // pas trouvé avant la fin
+    await expect(end.locator(".end-count")).toHaveText("2/3"); // pas trouvé avant la fin
   });
 
   test("trouvé tôt : bonus et 3e check", async ({ page }) => {
@@ -30,7 +30,7 @@ test.describe("#1 Merge final jamais révélé", () => {
     expect(await score(page)).toBeGreaterThan(900);
     for (const w of ordered(g)) await solveWord(page, g, w);
     await expect(page.locator("dialog.end")).toBeVisible(); // #481 après la cascade du dernier mot
-    await expect(page.locator("dialog.end .ci-pill")).toHaveText("3/3 checks");
+    await expect(page.locator("dialog.end .end-count")).toHaveText("3/3");
   });
 });
 

@@ -2,6 +2,7 @@
   "theme": "tests",
   "level": 2,
   "title": "Mesurer la couverture",
+  "branch": "ci/mesure",
   "seed": 3,
   "dense": true,
   "mystery": {

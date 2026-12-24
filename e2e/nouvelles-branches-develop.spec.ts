@@ -32,7 +32,7 @@ for (const b of NEW)
     await expect(page.locator(".track-toast")).toHaveText(`♪ Nouvelle piste : ${b.branch}`);
     await guessMystery(page, g.mystery.answer);
     for (const w of ordered(g)) await solveWord(page, g, w);
-    await expect(page.locator("dialog.end .ci-pill")).toHaveText(/\d\/3 checks/, { timeout: 20_000 });
+    await expect(page.locator("dialog.end .end-count")).toHaveText(/\d\/3/, { timeout: 20_000 });
   });
 
 test("develop, téléphone 360 px : la grille de Sécurité tient sans débordement", async ({ browser }) => {

@@ -15,7 +15,8 @@ import { sound } from "./audio";
 import { Game } from "./game";
 import { ficheExists, fichesOf } from "./fiche";
 import { releaseDefis } from "./defis";
-import { checkDots, notionsLinkText, replayLabel } from "./endcore";
+import { nextCounter, nextTarget } from "./endcore";
+import { endPage } from "./endscreen";
 import { playGraphIntro } from "./ggintro";
 import { duelResultsBusy, leaveDuelResults, showDuelResults } from "./duelresult";
 import { bounce, collapse, expand } from "./fold";
@@ -36,7 +37,6 @@ import { muteButton } from "./mute";
 import { applyPrefs } from "./settings";
 import { reducedMotion } from "./fx";
 import { octicon } from "./octicons";
-import { ciRun } from "./endscreen";
 import { checkRow } from "./checks";
 import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
@@ -522,41 +522,55 @@ function trackToast(track: string) {
   window.setTimeout(() => t.remove(), 3500);
 }
 
-/** Écran de fin (#145) : un run de CI dont les 3 jobs sont les 3 checks, puis le récapitulatif et les boutons. */
+/** #514 Écran de fin « le pipeline » : une page sous la barre habituelle (voir endscreen.ts). */
 function end(grid: Grid, r: Result, ghost?: Ghost) {
   const duelCode = ghost?.code;
   if (!duelCode) clearGridSave(grid.id); // #273 grille finie : plus rien à reprendre (un duel ne touche pas à la partie en cours)
   const { newBest } = saveResult(grid.id, r, ghost?.owner);
   void requestSync(false); // #405 git push de la progression, sans rien montrer sur l'écran de fin
   const sent = queueResult(grid.id, r, duelCode); // #347 le run part au classement (gardé hors ligne s'il ne peut pas partir)
-  sound.sfx("end", 0, r.stars);
   releaseDefis(); // #214 les fiches ratées reviennent à cette fin de grille
   // #262 Grille suivante du niveau, ou premier niveau suivant s'il est débloqué
-  const nextGrid = gridAt(grid.theme, grid.level, (grid.grid ?? 1) + 1);
-  const nextLvl = gridAt(grid.theme, grid.level + 1, 1);
   const prog = loadProgress();
-  const lvInfo = levelInfo(gridsOf(grid.theme, grid.level).map((x) => x.id), (id) => Boolean(prog[id]));
-  const nextLvlOpen = nextLvl ? levelUnlocked(lvInfo, levelInfo(gridsOf(grid.theme, grid.level + 1).map((x) => x.id), (id) => Boolean(prog[id]))) : false;
-  const run = ciRun(grid, r, { build: loadProgress()[grid.id]?.plays ?? 1, newBest, release: takeVersionBump() });
+  const infoOf = (level: number) => levelInfo(gridsOf(grid.theme, level).map((x) => x.id), (id) => Boolean(prog[id]));
+  const up = gridAt(grid.theme, grid.level + 1, 1);
+  const target = nextTarget(gridAt(grid.theme, grid.level, (grid.grid ?? 1) + 1), up, Boolean(up) && levelUnlocked(infoOf(grid.level), infoOf(grid.level + 1)));
+  const next = target
+    ? {
+        branch: target.branch ?? "main",
+        title: target.title,
+        counter: nextCounter(target, grid.level, gridsOf(grid.theme, target.level).length),
+        href: `#/${target.theme}/${target.level}${(target.grid ?? 1) > 1 ? `/${target.grid}` : ""}`,
+      }
+    : { branch: "main", title: "Retour à l'accueil", counter: "", href: "#/" };
+
+  const theme = THEMES.find((t) => t.id === grid.theme);
   const duelOut = h("div", { class: "duel-out", role: "status", "aria-live": "polite" }, duelCode ? "Résultat du duel…" : "");
-  const after = h(
-    "div",
-    { class: "ci-after", hidden: true },
-    run.summary,
+  const clientId = sent?.clientId;
+  const challenge = clientId && !duelCode ? duelButton({ clientId, score: r.score, text: challengeText(r.score, theme?.short ?? grid.theme, grid.level), out: duelOut }) : null;
+  challenge?.classList.add("end-challenge");
+  const fresh = [...grid.words.map((w) => w.answer), grid.mystery.answer]
+    .filter((m, i, a) => a.indexOf(m) === i && ficheExists(grid.theme, m) && isNotionUnlocked(grid.theme, m));
+  const page = endPage({
+    grid,
+    result: r,
+    theme: { id: grid.theme, color: theme?.color, branch: theme?.branch },
+    branch: grid.branch ?? "main",
+    newBest,
+    release: takeVersionBump(),
+    next,
     duelOut,
-    endActions(grid, r, { nextGrid, nextLvl: nextLvl && nextLvlOpen ? nextLvl : null, sent: Boolean(sent), duelCode, duelOut, close: () => dialog.close(), clientId: sent?.clientId }),
-  );
-  // #362 « ⌂ » : l'accueil passe dans l'en-tête (plus de bouton « Accueil » en bas)
-  run.el.querySelector(".ci-run")?.append(h("a", { class: "end-home", href: "#/", "aria-label": "Accueil" }, "⌂"));
-  const dialog = h("dialog", { class: "end", "aria-label": `Fin de partie : ${grid.title}` }, run.el, after);
-  dialog.addEventListener("close", () => dialog.remove());
-  dialog.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => dialog.close()));
-  document.body.append(dialog);
-  dialog.showModal();
-  run.play(() => {
-    after.hidden = false;
+    challenge,
+    leaderboard: sent ? () => import("./leaderboard").then((m) => m.openLeaderboard({ clientId, score: r.score })) : null,
+    replay: () => route(),
+    notions: { fresh: fresh.length, open: () => saveBranch(grid.theme) },
   });
-  if (sent) announceRun(dialog, sent.clientId, duelOut, duelCode);
+  app.replaceChildren(page.el);
+  page.el.show();
+  page.el.querySelector<HTMLElement>(".end-main")?.focus({ preventScroll: true }); // show() donne le focus à « ‹ »
+  window.scrollTo(0, 0);
+  page.play();
+  if (sent) announceRun(page.el, sent.clientId, duelOut, duelCode);
 }
 
 /**
@@ -593,69 +607,6 @@ function flushQueuedRuns() {
   if (loadRunQueue().length) void import("./online").then((m) => m.flushRuns()).catch(() => undefined);
 }
 window.addEventListener("online", flushQueuedRuns);
-
-/** #362 Les 4 zones du bas de l'écran de fin : principal, Défier un ami, Classement + Rejouer, lien des notions. */
-function endActions(
-  grid: Grid,
-  r: Result,
-  o: { nextGrid: Grid | null | undefined; nextLvl: Grid | null | undefined; sent: boolean; duelCode?: string; duelOut: HTMLElement; close: () => void; clientId?: string },
-): HTMLElement {
-  const dots = checkDots(r);
-  const primary = o.nextGrid
-    ? h("a", { class: "btn primary end-primary", href: `#/${o.nextGrid.theme}/${o.nextGrid.level}/${o.nextGrid.grid ?? 2}` }, `Grille ${o.nextGrid.grid ?? 2} →`)
-    : o.nextLvl
-      ? h("a", { class: "btn primary end-primary", href: `#/${o.nextLvl.theme}/${o.nextLvl.level}` }, `Niveau ${o.nextLvl.level} →`)
-      : null;
-
-  const still = reducedMotion();
-  const themeName = THEMES.find((t) => t.id === grid.theme)?.short ?? grid.theme;
-  const challenge =
-    o.sent && !o.duelCode && o.clientId
-      ? duelButton({ clientId: o.clientId, score: r.score, text: challengeText(r.score, themeName, grid.level), out: o.duelOut })
-      : null;
-  challenge?.classList.add("end-challenge");
-
-  const rank = o.sent
-    ? h("button", { class: "end-tile end-rank", type: "button" }, h("span", { class: "et-lab" }, h("span", { class: "et-ic", "aria-hidden": "true", html: octicon("bar-chart") }), " Classement"))
-    : null;
-  rank?.addEventListener("click", () => {
-    if (rank.classList.contains("pop")) return;
-    const open = () => void import("./leaderboard").then((m) => m.openLeaderboard({ clientId: o.clientId, score: r.score }));
-    if (still) return open();
-    rank.classList.add("pop");
-    window.setTimeout(() => { rank.classList.remove("pop"); open(); }, 500);
-  });
-
-  const dotEls = dots.map((d) => h("span", { class: `end-dot ${d.ok ? "ok" : "ko"}`, "aria-hidden": "true" }, d.glyph));
-  const replay = h(
-    "button",
-    { class: "end-tile end-replay", type: "button", "aria-label": replayLabel(dots) },
-    h("span", { class: "et-lab" }, "Rejouer"),
-    h("span", { class: "end-dots" }, ...dotEls),
-    h("span", { class: "end-bar", "aria-hidden": "true" }),
-  );
-  let replaying = false;
-  replay.addEventListener("click", () => {
-    if (replaying) return;
-    replaying = true;
-    const go = () => { o.close(); route(); };
-    if (still) return go();
-    replay.classList.add("restart"); // les pastilles repassent en attente une à une, la barre se remplit
-    window.setTimeout(go, 1250);
-  });
-
-  const keys = [...grid.words.map((w) => w.answer), grid.mystery.answer]
-    .filter((m, i, a) => a.indexOf(m) === i && ficheExists(grid.theme, m) && isNotionUnlocked(grid.theme, m));
-  const notions = h(
-    "a",
-    { class: "end-notions", href: "#/notions", onclick: () => saveBranch(grid.theme) },
-    keys.length ? h("i", { "aria-hidden": "true" }, String(keys.length)) : h("i", { "aria-hidden": "true" }, "◆"),
-    `${notionsLinkText(keys.length)} ›`,
-  );
-
-  const box = h("div", { class: "end-actions" }, primary, challenge, h("div", { class: "end-tiles" }, rank, replay), notions);
-  return box;
-}
 
 /** Site de test : bandeau en haut de page et étiquette toujours visible. */
 function developBanner() {

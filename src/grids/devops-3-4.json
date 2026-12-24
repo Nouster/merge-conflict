@@ -4,6 +4,7 @@
   "level": 3,
   "grid": 4,
   "title": "Gérer un incident",
+  "branch": "fix/panne",
   "dense": true,
   "width": 12,
   "height": 17,

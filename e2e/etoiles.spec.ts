@@ -11,9 +11,9 @@ test("trois checks : les trois jobs passent", async ({ page }) => {
   for (const w of ordered(g)) await solveWord(page, g, w);
   const end = page.locator("dialog.end");
   await expect(end).toBeVisible(); // #481 après la cascade du dernier mot
-  await expect(end.locator(".ci-pill")).toHaveText("3/3 checks");
-  await expect(end.locator(".ci-job.ok")).toHaveCount(3);
-  await expect(end.locator('.ci-job[data-job="max-2-erreurs"]')).toContainText("tu en as fait 0");
+  await expect(end.locator(".end-count")).toHaveText("3/3");
+  await expect(end.locator(".end-checks li.ok")).toHaveCount(3);
+  await expect(end.locator(".end-checks li").nth(1)).toContainText("0 erreur");
 });
 
 test("trois commits faux : le job des erreurs échoue avec le nombre d'erreurs", async ({ page }) => {
@@ -29,18 +29,18 @@ test("trois commits faux : le job des erreurs échoue avec le nombre d'erreurs",
   for (const w of rest) await solveWord(page, g, w);
   const end = page.locator("dialog.end");
   await expect(end).toBeVisible(); // #481 après la cascade du dernier mot
-  await expect(end.locator(".ci-pill")).toHaveText("2/3 checks");
-  const ko = end.locator(".ci-job.ko");
+  await expect(end.locator(".end-count")).toHaveText("2/3");
+  const ko = end.locator(".end-checks li.ko");
   await expect(ko).toHaveCount(1);
-  await expect(ko).toContainText("tu en as fait 3");
+  await expect(ko).toContainText("3 erreurs");
 });
 
 test("merge final trouvé après la grille : le job merge-anticipe échoue", async ({ page }) => {
   await open(page, g);
   for (const w of ordered(g)) await solveWord(page, g, w);
   await guessMystery(page, g.mystery.answer);
-  const ko = page.locator("dialog.end .ci-job.ko");
+  const ko = page.locator("dialog.end .end-checks li.ko");
   await expect(ko).toHaveCount(1);
-  await expect(ko).toHaveAttribute("data-job", "merge-anticipe");
-  await expect(ko).toContainText("trouvé après la fin de la grille");
+  await expect(ko).toContainText("Merge anticipé");
+  await expect(ko).toContainText("après la fin");
 });

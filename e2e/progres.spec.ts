@@ -34,7 +34,7 @@ test("après une partie finie, la rangée de la grille s'anime, pas les autres",
   await open(page, g);
   await guessMystery(page, g.mystery.answer);
   for (const w of ordered(g)) await solveWord(page, g, w);
-  await page.locator("dialog.end").getByRole("link", { name: "Accueil" }).click();
+  await page.locator("dialog.end").getByRole("link", { name: "Retour à l'accueil" }).click();
   await expect(page.locator(".gitgraph")).toHaveClass(/gg-progress/);
   await expect(page.locator(".gg-just")).toHaveCount(1);
   await expect(row(page, `${T}/1/2`)).toHaveClass(/gg-just/);

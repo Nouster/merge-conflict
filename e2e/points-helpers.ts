@@ -104,7 +104,7 @@ export function pointsInStats() {
     await page.goto("./#/stats");
     await expect(page.locator(".st-plus")).toHaveCount(0);
     const end = await playToEnd(page);
-    await end.getByRole("link", { name: "Accueil" }).click();
+    await end.getByRole("link", { name: "Retour à l'accueil" }).click();
     const { best } = (await stored(page, "progress:v1"))[grid.id];
     const log = await stored(page, "points-history:v1");
     expect(log).toHaveLength(2);
@@ -145,7 +145,7 @@ export function pointsInStats() {
     await playDuel(page);
     await expect(page.locator(".grid")).toBeVisible();
     const end = await finishGrid(page);
-    await end.getByRole("link", { name: "Accueil" }).click();
+    await end.getByRole("link", { name: "Retour à l'accueil" }).click();
     await page.goto("./#/stats");
     await history(page);
     await expect(lines(page)).toHaveCount(2);

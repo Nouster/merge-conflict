@@ -2,6 +2,7 @@
   "theme": "tests",
   "level": 3,
   "title": "Stratégie et qualité",
+  "branch": "docs/plan",
   "seed": 3,
   "dense": true,
   "mystery": {

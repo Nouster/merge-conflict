@@ -4,6 +4,7 @@
   "level": 2,
   "grid": 2,
   "title": "Fusionner et résoudre",
+  "branch": "fix/fusion",
   "dense": true,
   "width": 10,
   "height": 17,
