@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { guessMystery } from "./helpers";
 
-// #213 Sur téléphone : finir git init donne Stagiaire (carte « Continuer »), puis le bloc « Prochain grade » et la 8/8
+// #213 Sur téléphone : finir git init donne Stagiaire (carte « Continuer »), puis le bloc « Prochain grade » et la 9/9
 test.use({ storageState: { cookies: [], origins: [] }, viewport: { width: 360, height: 740 } });
 
 test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, dernière bulle", async ({ page }) => {
@@ -15,23 +15,24 @@ test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, 
     await page.keyboard.type(w);
     await page.keyboard.press("Enter");
   };
-  await expect(tip).toContainText("1/8");
+  await expect(tip).toContainText("1/9");
   await tip.locator(".tp-ok").tap();
   await commit("COMMIT");
-  await expect(tip).toContainText("2/8");
+  await expect(tip).toContainText("2/9");
   await tip.locator(".tp-ok").tap();
   await commit("GIT");
-  await expect(tip).toContainText("3/8");
+  await expect(tip).toContainText("3/9");
   await tip.locator(".tp-ok").tap();
-  await expect(tip).toContainText("4/8");
+  await expect(tip).toContainText("4/9");
   await tip.locator(".tp-ok").tap();
   await commit("BRANCH");
-  await expect(tip).toContainText("5/8");
+  await expect(tip).toContainText("5/9");
   await tip.getByRole("button", { name: "Révéler une lettre" }).tap();
   await expect(tip).toHaveCount(0, { timeout: 3000 });
-  await page.locator(".cell.revealed").tap();
-  await commit("GE");
-  await expect(tip).toContainText("6/8");
+  await commit("EAD");
+  await expect(tip).toContainText("6/9");
+  await commit("EG");
+  await expect(tip).toContainText("7/9");
   await guessMystery(page, "INIT");
   await page.getByRole("button", { name: "git checkout main" }).tap({ timeout: 20_000 });
 
@@ -47,8 +48,8 @@ test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, 
   await page.screenshot({ path: test.info().outputPath("promotion.png") });
   await go.tap();
   const next = page.getByRole("region", { name: "Prochain grade" });
-  await expect(next).toContainText("5/25 notions");
-  await expect(tip).toContainText("8/8");
+  await expect(next).toContainText("6/25 notions");
+  await expect(tip).toContainText("9/9");
   await next.scrollIntoViewIfNeeded();
   await page.waitForTimeout(1000);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= 361)).toBe(true);

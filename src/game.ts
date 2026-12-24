@@ -104,7 +104,7 @@ export type GameEvent =
   | { type: "mystery" };
 
 /** Éléments de l'interface qu'une bulle peut désigner. */
-export type Anchor = "commit" | "gauge" | "tokens" | "tool" | "mystery" | "board" | "cluebar" | "word" | "keyboard" | "topbar";
+export type Anchor = "commit" | "gauge" | "tokens" | "tool" | "mystery" | "board" | "cluebar" | "word" | "keyboard" | "topbar" | "cascade";
 
 export interface GameOptions {
   onEvent?: (e: GameEvent) => void;
@@ -415,6 +415,7 @@ export class Game {
       case "tokens": return this.stats.tokens.parentElement;
       case "tool": return this.debug.button;
       case "mystery": return this.mysteryBox;
+      case "cascade": return this.fx.el.querySelector<HTMLElement>(".cx-tag");
       case "board": return this.fx.el.parentElement;
       case "cluebar": return this.root.querySelector<HTMLElement>(".cluebar");
       case "topbar": return this.root.querySelector<HTMLElement>(".topbar");
@@ -424,6 +425,17 @@ export class Game {
         return st.position === "fixed" && st.display !== "none" ? this.typing : null;
       }
     }
+  }
+
+  /** #487 Temps avant la fin de la cascade en cours (ms). */
+  cascadeWait() {
+    return this.cascade?.wait() ?? 0;
+  }
+
+  /** #487 Mots déjà trouvés que le mot en cours relie. */
+  cascadeLinks() {
+    const w = this.words[this.current.word];
+    return this.cascade?.links(w).length ?? 0;
   }
 
   /** Case de la grille (tutoriel : la lettre partagée par deux mots). */

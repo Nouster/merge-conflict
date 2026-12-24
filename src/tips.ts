@@ -7,8 +7,8 @@ import { gradeState } from "./grades";
 import { EXTRA_TIPS, GAME_TIPS, loadOnboarding, markMet, markTip, type Part, type Tip } from "./onboarding";
 
 type Target = HTMLElement | HTMLElement[] | null;
-/** git init a déjà débloqué 5 notions : la suivante est la première d'une vraie partie. */
-const FIRST_UNLOCKS = 6;
+/** git init a déjà débloqué 6 notions : la suivante est la première d'une vraie partie. */
+const FIRST_UNLOCKS = 7;
 
 export interface BubbleOpts {
   tip: Tip;

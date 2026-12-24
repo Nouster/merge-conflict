@@ -86,6 +86,11 @@ export class Cascade {
     return linksOf(w, this.g.words, (other) => other.solved);
   }
 
+  /** Temps avant la fin de la cascade en cours (ms). */
+  wait() {
+    return Math.max(0, this.quietUntil - performance.now());
+  }
+
   destroy() {
     window.clearTimeout(this.quietTimer);
     for (const layer of this.layers) layer.remove();

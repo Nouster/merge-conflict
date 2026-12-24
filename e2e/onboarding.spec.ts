@@ -29,7 +29,7 @@ test("premier lancement : git init s'ouvre, Passer revient à l'accueil pour de 
   await expect(page).toHaveURL(/#\/init$/);
   await expect(page.locator(".topbar")).toContainText("main · git init");
   await expect(bubble(page)).toContainText("hint: Tape le mot au clavier, puis commit pour le valider. Rien n'est vérifié avant.");
-  await expect(bubble(page)).toContainText("1/8");
+  await expect(bubble(page)).toContainText("1/9");
   await expect(page.locator(".tip-ring")).toBeVisible();
   await page.getByRole("button", { name: "Passer" }).click();
   await expect(page).toHaveURL(/#\/$/);
@@ -53,7 +53,7 @@ test("un joueur qui a déjà de la progression n'est pas forcé à faire git ini
 test("git init commencé par BRANCH : la bulle de croisement ne dévoile aucune réponse", async ({ page }) => {
   await noIntro(page);
   await page.goto("./#/init");
-  await expect(bubble(page)).toContainText("1/8");
+  await expect(bubble(page)).toContainText("1/9");
   await ok(page);
   await page.locator(".clue-list li", { hasText: "Ligne de développement" }).click();
   await commit(page, "BRANCH");
@@ -61,32 +61,39 @@ test("git init commencé par BRANCH : la bulle de croisement ne dévoile aucune 
   for (const answer of ["COMMIT", "GIT", "MERGE"]) await expect(bubble(page)).not.toContainText(answer);
 });
 
-test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur main", async ({ page }) => {
+test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur main", async ({ page }) => {
   await noIntro(page);
   await page.goto("./#/init");
-  await expect(bubble(page)).toContainText("1/8");
+  await expect(bubble(page)).toContainText("1/9");
   await ok(page);
   await commit(page, "COMMIT");
   await expect(bubble(page)).toContainText("Les mots se croisent : le T de COMMIT est déjà en place dans 2↓.");
-  await expect(bubble(page)).toContainText("2/8");
+  await expect(bubble(page)).toContainText("2/9");
   await ok(page);
   await commit(page, "GIT");
   await expect(bubble(page)).toContainText("fast-forward ×1.5");
-  await expect(bubble(page)).toContainText("3/8");
+  await expect(bubble(page)).toContainText("3/9");
   await ok(page);
   await expect(bubble(page)).toContainText("Niveau 1 : les lettres fausses passent en rouge.");
-  await expect(bubble(page)).toContainText("4/8");
+  await expect(bubble(page)).toContainText("4/9");
   await ok(page);
   await commit(page, "BRANCH");
   await expect(bubble(page)).toContainText("Touche Debug ◆ puis Lettre : 1 jeton ◆ par lettre. ×3 sur 2 mots : +1 jeton (une fois par grille, 5 au plus).");
-  await expect(bubble(page)).toContainText("5/8");
+  await expect(bubble(page)).toContainText("5/9");
   await bubble(page).getByRole("button", { name: "Révéler une lettre" }).click();
   await expect(page.locator(".cell.revealed")).toHaveCount(1);
   await expect(bubble(page)).toHaveCount(0, { timeout: 3000 });
-  await page.locator(".clue-list li").nth(3).click();
-  await commit(page, "GE");
+  await commit(page, "EAD"); // HEAD, sa première lettre révélée
+  // #487 avant le dernier mot : la bulle désigne la pastille
+  await expect(page.locator(".cx-tag")).toContainText("merge 3 commits +50");
+  await expect(bubble(page)).toContainText("Ce mot relie 3 mots déjà trouvés : commite, et chaque case partagée explose. Plus tu en relies, plus ça rapporte.");
+  await expect(bubble(page)).toContainText("6/9");
+  await expect(bubble(page)).not.toContainText("MERGE");
+  await commit(page, "EG");
+  await expect(bubble(page)).toHaveCount(0);
+  await expect(page.locator(".cx-stamp")).toContainText("octopus merge");
   await expect(bubble(page)).toContainText("Trouve le mot caché dans les cases dorées : il rapporte de 300 à 1000 points. Moins tu as validé de cases, plus tu gagnes.");
-  await expect(bubble(page)).toContainText("6/8");
+  await expect(bubble(page)).toContainText("7/9");
   await guessMystery(page, "INIT");
   const card = page.getByRole("dialog", { name: "Build #1 · git init" });
   await expect(card).toBeVisible({ timeout: 20_000 });
@@ -94,7 +101,7 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   await expect(card).toContainText("grille-finie");
   await expect(card).toContainText("max-2-erreurs");
   await expect(card).toContainText("merge-anticipe");
-  await expect(bubble(page)).toContainText("7/8");
+  await expect(bubble(page)).toContainText("8/9");
   await card.getByRole("button", { name: "git checkout main" }).click();
   await expect(page).toHaveURL(/#\/$/);
   await expect(page.locator(".gg-init")).toContainText("Initial commit · git init ✓");
@@ -105,7 +112,7 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   await expect(promo).toContainText("feat nouveau titre sur ton profil");
   await expect(promo).toContainText("next Prochain : Alternant·e à 25 notions découvertes");
   await expect(promo).toContainText("$ git tag carriere/v1.0.0");
-  await expect(promo).toContainText("5 notions débloquées avec git init : COMMIT, GIT, BRANCH, MERGE et INIT.");
+  await expect(promo).toContainText("6 notions débloquées avec git init : COMMIT, GIT, BRANCH, MERGE, HEAD et INIT.");
   await expect(bubble(page)).toHaveCount(0);
   await page.waitForTimeout(4000);
   await expect(promo).toBeVisible();
@@ -115,8 +122,8 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   await expect(page.locator(".ab-me.glow .ab-rank")).toContainText("Stagiaire");
   const next = page.getByRole("region", { name: "Prochain grade" });
   await expect(next).toContainText("Alternant·e · v2.0.0");
-  await expect(next).toContainText("5/25 notions");
-  await expect(next.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "5");
+  await expect(next).toContainText("6/25 notions");
+  await expect(next.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "6");
   await expect(next).toContainText("Au grade Alternant·e, la prod commence à tomber…");
   // #300 la bulle hint: désigne l'avatar, une seule fois, avant la dernière bulle
   await expect(bubble(page)).toHaveText(/hint: git help, ton profil et tes réglages sont dans ce menu\./);
@@ -126,22 +133,63 @@ test("git init de bout en bout : 8 bulles, Build #1, puis le commit initial sur 
   expect(Math.abs(ring.x + 4 - av.x)).toBeLessThan(2);
   await bubble(page).getByRole("button", { name: "Compris" }).click();
   await expect(bubble(page)).toContainText("Chaque notion débloquée te fait monter en grade, sur toutes les branches. Les règles restent dans git help.");
-  await expect(bubble(page)).toContainText("8/8");
+  await expect(bubble(page)).toContainText("9/9");
   await bubble(page).getByRole("button", { name: "Jouer" }).click();
   await expect(page).toHaveURL(/#\/poo\/1$/);
   // le tutoriel n'est jamais rejoué de lui-même, et ses bulles ne reviennent pas en partie
   const s = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), KEY);
   expect(s.init).toBe("done");
   expect(s.tips).toEqual(expect.arrayContaining(["commit", "combo", "conflit", "menu"]));
-  // #213 les 5 notions sont de vraies fiches Git, et la promotion ne revient pas
+  // #213 les 6 notions sont de vraies fiches Git, et la promotion ne revient pas
   const notions = await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:notions:v1")!));
-  expect(notions.git.sort()).toEqual(["BRANCHE", "COMMIT", "GIT", "INIT", "MERGE"]);
+  expect(notions.git.sort()).toEqual(["BRANCHE", "COMMIT", "GIT", "HEAD", "INIT", "MERGE"]);
   await page.goto("./#/");
   await expect(page.locator(".gitgraph")).toBeVisible();
   await page.waitForTimeout(800);
   await expect(page.getByRole("alertdialog")).toHaveCount(0);
   await expect(page.locator(".promo")).toHaveCount(0);
   await expect(page.locator(".ab-rank")).toContainText("Stagiaire");
+});
+
+test("#487 GIT en dernier : la cascade annonce une seule liaison, après l'avoir laissée jouer", async ({ page }) => {
+  await noIntro(page);
+  await page.goto("./#/init");
+  await ok(page);
+  await commit(page, "COMMIT");
+  await ok(page);
+  const pick = (clue: string) => page.locator(".clue-list li", { hasText: clue }).click();
+  await pick("Ligne de développement");
+  await commit(page, "BRANCH");
+  // la bulle combo attend la fin de la cascade : absente tant que la case partagée n'a pas explosé
+  await pick("Pointeur vers");
+  await commit(page, "HEAD");
+  await pick("Réunir deux branches");
+  await commit(page, "EG");
+  await expect(bubble(page)).toContainText("Ce mot relie 1 mot déjà trouvé : commite, et la case partagée explose.");
+  await expect(bubble(page)).toContainText("6/9");
+});
+
+test("#487 la bulle combo attend la fin de la première cascade", async ({ page }) => {
+  await noIntro(page);
+  await page.goto("./#/init");
+  await ok(page);
+  await commit(page, "COMMIT");
+  await ok(page);
+  await commit(page, "GIT");
+  await page.waitForTimeout(500);
+  await expect(bubble(page)).toHaveCount(0);
+  await expect(bubble(page)).toContainText("fast-forward ×1.5");
+});
+
+test("#487 animations réduites : la bulle cascade parle de bonus, sans explosion", async ({ page }) => {
+  await noIntro(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./#/init");
+  await ok(page);
+  for (const word of ["COMMIT", "GIT", "BRANCH", "HEAD"]) await commit(page, word);
+  await expect(bubble(page)).toContainText("Ce mot relie 3 mots déjà trouvés : commite, et chaque case partagée donne un bonus.");
+  await commit(page, "EG");
+  await expect(page.locator(".cx-stamp.still")).toContainText("octopus merge");
 });
 
 test("Passer git init ne donne pas de grade : bloc « Premier grade » à 0/5", async ({ page }) => {
@@ -189,7 +237,7 @@ test("git help : quatre thèmes, un seul ouvert, bulles à revoir et git init --
   await theme("Revoir").click();
   await page.getByRole("button", { name: "$ git init --replay" }).click();
   await expect(page).toHaveURL(/#\/init$/);
-  await expect(bubble(page)).toContainText("1/8");
+  await expect(bubble(page)).toContainText("1/9");
 });
 
 test("git help : animations réduites, l'escalier est plein tout de suite (#459)", async ({ page }) => {
