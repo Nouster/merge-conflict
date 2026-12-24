@@ -1,0 +1,89 @@
+// #481 Cascade : parcours communs à l'ordinateur et au téléphone
+import { expect, test, type Page } from "@playwright/test";
+import { loadGrid, loadGridK, open, score, selectWord, solveWord, typeWord } from "./helpers";
+import type { Grid } from "../src/types";
+
+const word = (g: Grid, answer: string) => g.words.find((w) => w.answer === answer)!;
+
+/** Trouve ces mots dans l'ordre. */
+export async function solveAll(page: Page, g: Grid, answers: string[]) {
+  for (const a of answers) await solveWord(page, g, word(g, a));
+}
+
+/** Points d'un mot sans aide, au `streak`-ième mot d'affilée. */
+const pts = (answer: string, streak: number) => Math.round((50 + 10 * answer.length) * [1, 1, 1.5, 2, 2.5, 3][Math.min(streak, 5)]);
+
+/** La pastille est dans l'écran, entre la barre du haut et le clavier fixe s'il y en a un, et pas sur son mot. */
+async function expectTagVisible(page: Page) {
+  const seen = await page.evaluate(async () => {
+    // Taille finale : la pastille rebondit en arrivant (la brillance du niveau 6 ne s'arrête jamais)
+    await Promise.all(document.querySelector(".cx-tag")!.getAnimations().filter((a) => a.effect!.getComputedTiming().iterations === 1).map((a) => a.finished));
+    const t = document.querySelector(".cx-tag")!.getBoundingClientRect();
+    const typing = document.querySelector<HTMLElement>(".typing")!;
+    const fixed = getComputedStyle(typing).position === "fixed";
+    const over = [...document.querySelectorAll(".cell.in-word")].some((c) => {
+      const r = c.getBoundingClientRect();
+      return r.left < t.right - 1 && r.right > t.left + 1 && r.top < t.bottom - 1 && r.bottom > t.top + 1;
+    });
+    return {
+      inside: t.left >= 0 && t.right <= window.innerWidth && t.top >= document.querySelector(".topbar")!.getBoundingClientRect().bottom && (!fixed || t.bottom <= typing.getBoundingClientRect().top),
+      over,
+    };
+  });
+  expect(seen).toEqual({ inside: true, over: false });
+}
+
+const expectNoScroll = async (page: Page) =>
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+
+export function cascadeTests() {
+  const git = loadGrid("git", 1), sql = loadGridK("sql", 2, 2);
+  const three = ["SWITCH", "GITIGNORE", "BRANCHE"], six = ["ROUND", "MIN", "LENGTH", "CAST", "CASE", "TRIM"];
+  const tag = (page: Page) => page.locator(".cx-tag");
+
+  test("3 mots reliés : la pastille annonce +50, puis « octopus merge » et le score", async ({ page }) => {
+    await open(page, git);
+    await expect(tag(page)).toHaveCount(0);
+    await solveAll(page, git, ["SWITCH"]);
+    await selectWord(page, git, word(git, "CLONE"));
+    await expect(tag(page)).toHaveText("merge 1 commit +10");
+    await expect(tag(page)).toHaveClass(/\bt1\b/);
+    await solveAll(page, git, three.slice(1));
+    // SWITCH ne croise pas les deux autres : aucun bonus jusqu'ici
+    const before = await score(page);
+    expect(before).toBe(three.reduce((n, a, i) => n + pts(a, i + 1), 0));
+
+    await selectWord(page, git, word(git, "CLONE"));
+    await expect(tag(page)).toHaveText("merge 3 commits +50");
+    await expect(tag(page)).toHaveClass(/\bt3\b/);
+    await expect(tag(page).locator(".dots i")).toHaveCount(3);
+    await expectTagVisible(page);
+    await typeWord(page, git, word(git, "CLONE"));
+    await expectTagVisible(page);
+    await page.keyboard.press("Enter");
+    await expect(tag(page)).toHaveCount(0);
+    await expect(page.locator(".sr-only[aria-live]").last()).toContainText("Merge de 3 commits : bonus 50.");
+    await expect(page.locator(".cx-stamp .cx-name")).toHaveText("octopus merge");
+    await expect(page.locator(".cx-stamp .cx-sub")).toHaveText("3 commits +50");
+    await expect(page.locator(".cx-arms path")).toHaveCount(3);
+    await expectNoScroll(page);
+    expect(await score(page)).toBe(before + pts("CLONE", 4) + 50);
+    await expect(page.locator(".cx-stamp, .cx-layer, .cx-arm, .cx-glow, .cx-clip")).toHaveCount(0);
+  });
+
+  test("6 mots reliés : « cthulhu merge » et +300", async ({ page }) => {
+    await open(page, sql);
+    await solveAll(page, sql, six);
+    const before = await score(page);
+    await selectWord(page, sql, word(sql, "CONCATENATION"));
+    await expect(tag(page)).toHaveText("merge 6 commits +300");
+    await expect(tag(page)).toHaveClass(/\bt6\b/);
+    await expectTagVisible(page);
+    await solveAll(page, sql, ["CONCATENATION"]);
+    await expect(page.locator(".cx-stamp.rare .cx-name")).toHaveText("cthulhu merge");
+    await expect(page.locator(".cx-stamp.rare .cx-sub")).toHaveText("6 commits +300");
+    await expectNoScroll(page);
+    // 7e mot d'affilée au palier ×3 (le combo ne multiplie pas la cascade)
+    expect(await score(page)).toBe(before + pts("CONCATENATION", 7) + 300);
+  });
+}

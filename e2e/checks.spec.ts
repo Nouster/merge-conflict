@@ -62,6 +62,7 @@ test("partie et écran de fin : aucune étoile, et le nombre de checks est enreg
   await noStar(page, "grille");
   await guessMystery(page, g.mystery.answer);
   for (const w of ordered(g)) await solveWord(page, g, w);
+  await expect(page.locator("dialog.end")).toBeVisible(); // #481 après la cascade du dernier mot
   await expect(page.locator("dialog.end .ci-pill")).toHaveText("3/3 checks");
   await noStar(page, "fin");
   const saved = JSON.parse((await page.evaluate(() => localStorage.getItem("merge-conflict:progress:v1")))!);

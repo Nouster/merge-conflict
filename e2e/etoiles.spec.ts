@@ -10,6 +10,7 @@ test("trois checks : les trois jobs passent", async ({ page }) => {
   await guessMystery(page, g.mystery.answer);
   for (const w of ordered(g)) await solveWord(page, g, w);
   const end = page.locator("dialog.end");
+  await expect(end).toBeVisible(); // #481 après la cascade du dernier mot
   await expect(end.locator(".ci-pill")).toHaveText("3/3 checks");
   await expect(end.locator(".ci-job.ok")).toHaveCount(3);
   await expect(end.locator('.ci-job[data-job="max-2-erreurs"]')).toContainText("tu en as fait 0");
@@ -27,6 +28,7 @@ test("trois commits faux : le job des erreurs échoue avec le nombre d'erreurs",
   await solveWord(page, g, first);
   for (const w of rest) await solveWord(page, g, w);
   const end = page.locator("dialog.end");
+  await expect(end).toBeVisible(); // #481 après la cascade du dernier mot
   await expect(end.locator(".ci-pill")).toHaveText("2/3 checks");
   const ko = end.locator(".ci-job.ko");
   await expect(ko).toHaveCount(1);

@@ -19,6 +19,8 @@ export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis
   | "toggle"
+  // #481 cascade : une liaison explose, « octopus merge », « cthulhu merge »
+  | "boom" | "octopus" | "cthulhu"
   // #214 +1 ◆ gagnée avec 5 fiches testées
   | "token"
   // #247 sting d'ouverture (clochettes de l'accueil sur « Jouer → »)
@@ -386,6 +388,21 @@ class Sound {
         break;
       case "lint": // scanner du linter : un tic par lettre, de plus en plus aigu si elle est juste, sourd si elle est fausse
         this.note(b, arg < 0 ? 160 : 660 + arg * 60, t, 0.09, "square", 0.05, 4000);
+        break;
+      case "boom": // #481 une liaison explose, plus lourde à chaque fois (arg = son rang)
+        this.note(b, 150 - arg * 8, t, 0.28 + arg * 0.05, "sine", Math.min(0.75, 0.4 + arg * 0.09), 8000, 0.003, 42);
+        this.hit(b, t, 0.12 + arg * 0.03, Math.min(0.5, 0.22 + arg * 0.06), "lowpass", 1400 + arg * 500);
+        break;
+      case "octopus": // #481 3 ou 4 liaisons : accord, puis une clochette par mot relié (arg)
+        this.note(b, this.mf(36), t, 0.6, "sine", 0.7, 8000, 0.005, 40);
+        [60, 64, 67, 71].forEach((m) => this.note(b, this.mf(m), t, 0.9, "triangle", 0.09, 4000));
+        [79, 84, 88, 91].slice(0, arg).forEach((m, k) => this.bell(this.mf(m), t + 0.08 + k * 0.07, 0.11, 0.9));
+        break;
+      case "cthulhu": // #481 5 ou 6 liaisons : grosse caisse, accord large et montée de clochettes
+        this.note(b, this.mf(33), t, 1.1, "sine", 0.9, 8000, 0.004, 30);
+        this.hit(b, t, 0.35, 0.45, "lowpass", 2600);
+        [48, 60, 64, 67, 72, 76].forEach((m) => this.note(b, this.mf(m), t, 1.9, "triangle", 0.09, 4500));
+        [79, 84, 88, 91, 96, 100, 103].forEach((m, k) => this.bell(this.mf(m), t + 0.1 + k * 0.08, 0.13, 1.3));
         break;
       case "pt": // #449 note douce : une icône ou une lettre (arg = hauteur MIDI)
         this.bell(this.mf(arg), t, 0.075, 0.4);

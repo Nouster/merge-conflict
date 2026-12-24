@@ -68,6 +68,7 @@ function compter() {
   return [
     p('Un mot trouvé rapporte 50 points, plus 10 points par lettre. COMMIT vaut donc <b class="gh-o">110 points</b>, et jusqu\'à <b class="gh-o">330</b> avec le combo.'),
     line("−50", "gh-r", "Aux niveaux 2 et 3, un mot faux te fait perdre 50 points."),
+    line("+300", "gh-o", "Un mot qui croise des mots déjà trouvés gagne un bonus : 10 points pour un seul, jusqu'à 300 pour six."),
     line("◆", "gh-o", "Un jeton te permet de révéler une lettre. Avec deux jetons, tu révèles un mot entier, mais il ne rapporte aucun point. Chaque jeton gardé à la fin vaut 100 points."),
     line("+1000", "gh-o", "Merge final. Trouve le mot caché dans les cases dorées : il rapporte de 300 à 1000 points. Moins tu as validé de cases, plus tu gagnes."),
   ];

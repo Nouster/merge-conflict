@@ -25,6 +25,7 @@ Le joueur tape librement : rien n'est vérifié à la frappe. Une erreur n'est c
 
 **Points**
 - Mot trouvé : 50 + 10 par lettre, multiplié par le combo (jusqu'à ×3 en enchaînant les mots sans erreur).
+- Cascade : un mot qui croise des mots déjà trouvés gagne un bonus, hors combo : 10, 25, 50, 100, 200 ou 300 points pour 1 à 6 mots reliés. Rien en Hotfix ni pour un mot révélé.
 - Merge final : jamais révélé, le joueur le reconstitue avec les cases dorées. 300 + jusqu'à 700 de bonus selon la part de la grille encore vide. Mauvaise proposition : −100. La grille n'est terminée qu'une fois le merge final trouvé.
 - Jetons de debug ◆, derrière le bouton « Debug ◆ » : révéler une lettre (1), linter un mot aux niveaux 2 et 3 (1, ou −100 points sans jeton ; montre les lettres justes et fausses déjà tapées, sans compter d'erreur), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points. On part avec 3, 2 ou 1 jeton selon le niveau ; tenir ×3 pendant 2 mots en rapporte un par grille (ensuite +100 points) ; 5 jetons au maximum, le surplus devient des points.
 - Erreurs (mot validé faux) : niveau 1, combo remis à zéro ; niveaux 2 et 3, −50 en plus.
@@ -35,6 +36,7 @@ La progression (records, checks) reste dans le navigateur du joueur.
 **Animations** (dans l'univers du dev, sans son) :
 - accueil : le git graph se dessine à la première ouverture de la visite (main, puis chaque branche) ; au retour d'une partie, le niveau qui vient de changer s'anime (checks un à un, record) et une branche terminée se merge dans main ;
 - mot validé : chaque lettre est une étape d'une pipeline de CI qui passe au vert, badge `build | passing` ; chaque case reçoit l'icône merge de GitHub, qui reste dans son coin ;
+- cascade : une pastille annonce le bonus à côté du mot (`merge 3 commits +50`), puis les cases partagées explosent une à une ; « octopus merge » dès 3 mots reliés, « cthulhu merge » dès 5 ;
 - lettres fausses (niveaux 1 et 2) : la pipeline s'arrête en rouge sur la première lettre fausse, badge `build | failing` ;
 - mot faux (niveau 3) : marqueurs `<<<<<<<` / `>>>>>>>` autour du mot ;
 - linter : un faisceau balaie le mot, les lettres tapées se retournent une à une (un tic par lettre), le prix s'envole vers son compteur, et un tampon « lint clean ✓ » tombe si tout est juste ;
