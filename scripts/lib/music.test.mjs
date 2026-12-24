@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CROSSFADE, STING, TEMPO, TRACKS, discover, gainOf, glide, parseKnown, tempoOf, toneOf, trackFor } from "../../src/musiccore.ts";
+import { CROSSFADE, DIP, MOODS, NOTIONS_BELLS, STING, TEMPO, TRACKS, discover, gainOf, glide, parseKnown, tempoOf, toneOf, trackFor } from "../../src/musiccore.ts";
 import { ECHO, TRACK_FNS } from "../../src/tracks.ts";
 
 // #221 Musique par branche : une piste par branche, tempo par palier de combo, découverte une seule fois
@@ -78,4 +78,22 @@ test("#247 sting d'ouverture : do5, mi5, la5 à 0, 0,15 et 0,3 s, puis la piste 
   // même tonalité et même tempo que l'accueil, qui garde son écho
   assert.equal(tempoOf("home", 0), 62);
   assert.equal(ECHO.home, 0.48);
+});
+
+// #482 Son de la page Notions : valeurs validées sur la maquette
+test("page Notions : réglages de la musique selon le moment", () => {
+  const values = Object.fromEntries(Object.entries(MOODS).map(([k, m]) => [k, [m.cut, m.vol, m.low, m.air]]));
+  assert.deepEqual(values, {
+    home: [1600, 1, 0, 0], page: [900, 0.5, -9, 0.55], read: [650, 0.36, -12, 0.55], quiz: [1200, 0.6, -6, 0.4],
+    hold: [600, 0.35, -12, 0.55], open: [2600, 0.9, 0, 0.4], duck: [900, 0.3, -9, 0.4],
+  });
+  assert.equal(MOODS.home.cut, toneOf("home", 0), "à l'accueil, rien ne change");
+  assert.deepEqual(DIP, { cut: 600, sec: 0.7 });
+});
+
+test("page Notions : notes des clochettes", () => {
+  assert.deepEqual([0, 1, 2].map((l) => NOTIONS_BELLS.tab(l)[0][0]), [72, 76, 79]);
+  assert.deepEqual(NOTIONS_BELLS.branch(), [[76, 0, 0.034], [79, 0.08, 0.034]]);
+  assert.deepEqual(NOTIONS_BELLS.launch(), [[72, 0, 0.045], [76, 0.15, 0.045], [81, 0.3, 0.05]]);
+  assert.deepEqual(NOTIONS_BELLS.gem().map(([m, , g]) => [m, g]), [[79, 0.08], [84, 0.08], [88, 0.08], [91, 0.08]]);
 });

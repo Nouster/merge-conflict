@@ -16,6 +16,7 @@ import { gaugeEl, notionsHead, roundEl, roundsEl, setGauge, termButton, type Rou
 import { playPush } from "./notionspush";
 import { markTip } from "./onboarding";
 import { sound } from "./audio";
+import type { Mood } from "./musiccore";
 import { loadProgress } from "./storage";
 
 const BRANCH_KEY = IS_DEVELOP ? "merge-conflict:develop:notions-branch" : "merge-conflict:notions-branch";
@@ -130,7 +131,15 @@ export function notionsPage(): HTMLElement {
   const byKey = (key: string) => fichesOf(branch.id).find((f) => cardKey(branch.id, f.mot) === key)!;
   /** Pendant le push et le repli du panneau, rien d'autre ne s'ouvre. */
   const busy = () => run?.phase === "push";
-  const read = (theme: string, mot: string) => void (busy() || openFiche(theme, mot));
+  /** #482 La musique s'efface derrière la fiche, et revient comme avant à sa fermeture. */
+  let beforeRead: Mood = "page";
+  const openCard = (theme: string, mot: string, opts?: { pipeline: () => void }) => {
+    const now = sound.log.music.mood;
+    if (!openFiche(theme, mot, opts)) return;
+    if (now !== "read") beforeRead = now;
+    sound.mood("read", 0.9);
+  };
+  const read = (theme: string, mot: string) => void (busy() || openCard(theme, mot));
 
   // ───────── Collection
 
@@ -215,6 +224,7 @@ export function notionsPage(): HTMLElement {
   };
   const goLevel = (i: number) => {
     if (busy()) return;
+    if (i !== level) sound.sfx("tab", 0, i);
     level = i;
     showAll = false;
     renderTabs();
@@ -247,6 +257,8 @@ export function notionsPage(): HTMLElement {
           "data-theme": t.id,
           onclick: () => {
             if (busy() || t.id === branch.id) return;
+            sound.sfx("branch");
+            sound.mood("page", 1);
             branch = t;
             saveBranch(t.id);
             run = null; // les réponses sont déjà enregistrées : le pipeline reprendra avec ce qui reste
@@ -387,6 +399,8 @@ export function notionsPage(): HTMLElement {
   const launch = (keys: string[]) => {
     if (body.querySelector(".np-pipe.on")) return;
     body.querySelector(".np-pipe")?.classList.add("on");
+    sound.sfx("launch");
+    sound.mood("quiz", 1.2);
     const mine = ++launching;
     const go = () => {
       if (mine !== launching || !page.isConnected) return;
@@ -422,7 +436,7 @@ export function notionsPage(): HTMLElement {
         ? [h("div", { class: "np-vf" }, vf("vrai"), vf("faux"))]
         : q.ok
           ? [termButton("git commit", slug, `git commit ${slug} : valider la notion et continuer`, typed(next), { go: true })]
-          : [termButton("git show", slug, `git show ${slug} : ouvrir la fiche ${q.f.titre}`, typed(() => openFiche(branch.id, q.f.mot, { pipeline: next }))), h("button", { class: "np-act sub", type: "button", onclick: next }, "Passer")];
+          : [termButton("git show", slug, `git show ${slug} : ouvrir la fiche ${q.f.titre}`, typed(() => openCard(branch.id, q.f.mot, { pipeline: next }))), h("button", { class: "np-act sub", type: "button", onclick: next }, "Passer")];
     show(
       "quiz",
       `$ npm test ${branch.id}`,
@@ -445,6 +459,7 @@ export function notionsPage(): HTMLElement {
     q.ok = r.ok;
     run.token ||= r.token;
     unpushed.add(q.key);
+    if (!r.ok) sound.dip();
     renderQuestion();
     live.textContent = r.ok ? `1 passed. ${body.querySelector(".np-why span")?.textContent ?? ""}` : "Mauvaise réponse";
     focusMain();
@@ -485,8 +500,9 @@ export function notionsPage(): HTMLElement {
     const good = items.map((q, i) => ({ q, i })).filter((x) => x.q.ok);
     sound.sfx("type");
     if (!good.length) return finish();
+    sound.mood("hold", 0.3);
     if (reducedMotion()) {
-      sound.sfx(token ? "token" : "ok", 0, good.length);
+      sound.sfx(token ? "gem" : "ok", 0, good.length);
       return finish();
     }
     run.phase = "push";
@@ -535,6 +551,7 @@ export function notionsPage(): HTMLElement {
     last = run?.items.map((q) => q.key) ?? [];
     run = null;
     unpushed.clear();
+    sound.mood("page", 2.2);
     const folds = !nextKeys().length;
     if (folds) morph(renderPanel);
     else renderPanel();
@@ -554,6 +571,7 @@ export function notionsPage(): HTMLElement {
   // Une fiche refermée a pu être lue (elle n'est plus « nouvelle ») : on repeint sans reconstruire les puces (le focus y revient)
   const onFicheClosed = () => {
     if (!page.isConnected) return window.removeEventListener("merge-conflict:fiche-closed", onFicheClosed);
+    if (sound.log.music.mood === "read") sound.mood(beforeRead, 1);
     paintChips();
     if (!run) renderPanel();
   };

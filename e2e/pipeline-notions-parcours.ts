@@ -137,8 +137,8 @@ export function pipelineTests() {
     await gauge(page, 1, 1);
     await expect(page.locator(".np-bank")).toHaveText("+1 ◆");
     const log = await events(page);
-    expect(log.filter((e) => e === "token")).toHaveLength(1);
-    expect(log.slice(log.indexOf("rise") + 1, log.indexOf("token"))).toEqual(Array(12).fill("pt")); // 2 notions × 6 éclats
+    expect(log.filter((e) => e === "gem")).toHaveLength(1);
+    expect(log.slice(log.indexOf("rise") + 1, log.indexOf("gem"))).toEqual(Array(12).fill("pt")); // 2 notions × 6 éclats
     expect((await stored(page)).bonus).toBe(1);
   });
 
@@ -175,7 +175,7 @@ export function pipelineTests() {
       await folded(page);
       await expect(page.locator(".fiche-panel")).toHaveCount(0);
       const log = await events(page);
-      expect(log.at(-1)).toBe("token");
+      expect(log.at(-1)).toBe("gem");
       await page.waitForTimeout(500);
       expect(await events(page)).toEqual(log); // plus rien ne sonne ensuite
     });

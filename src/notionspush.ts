@@ -1,6 +1,6 @@
 // #475 git push de la page Notions : chaque pastille verte vole vers sa puce et l'allume, une vague traverse la
 // collection, puis une cascade d'éclats dorés remplit la jauge ◆. Sur téléphone, la page suit ce qui vole.
-// Toucher l'écran (ou ↵) passe tout de suite à la fin. Uniquement des sons existants.
+// Toucher l'écran (ou ↵) passe tout de suite à la fin. Sons : ceux du jeu, et les clochettes de la ◆ (#482).
 import { sound } from "./audio";
 import { h } from "./dom";
 import { shardNote, shardsPer, winsToToken } from "./notionscore";
@@ -138,6 +138,7 @@ export async function playPush(o: PushOptions): Promise<void> {
     await fly(from, to, n % 2 ? 50 : -50, dur, { cls: "np-ball", size: 28, inner: "✓", tail: 7, tailColor: color });
     if (gone()) return;
     boom(center(w.chip), 18, color, "+1");
+    if (!n) sound.mood("open", 0.15); // #482 la musique s'ouvre au premier impact
     void animate(page, [{ transform: "none" }, { transform: "translate(3px, -2px)" }, { transform: "translate(-3px, 2px)" }, { transform: "none" }], { duration: 150 });
     w.chip.style.zIndex = "3";
     void animate(
@@ -191,7 +192,7 @@ export async function playPush(o: PushOptions): Promise<void> {
     const counter = gauge.querySelector<HTMLElement>(".np-bank")!;
     const p = center(card), q = center(counter);
     p.y = Math.max(p.y, window.scrollY + 170);
-    sound.sfx("token");
+    sound.sfx("gem");
     boom(p, 34, GOLD);
     const big = (z: Point, k: string) => at({ x: z.x - 90, y: z.y - 30 }, k);
     await put(
@@ -234,6 +235,7 @@ export async function playPush(o: PushOptions): Promise<void> {
     // toute la collection répond : une vague part de la dernière puce touchée
     const c = center(wins[wins.length - 1].chip);
     sound.sfx("rise", stacked ? 60 : 0);
+    sound.mood("duck", 0.5); // la montée dorée passe devant
     page.querySelectorAll(".notion.ok").forEach((e) => {
       const p = center(e);
       void animate(e, [{ transform: "none" }, { transform: "translateY(-9px) scale(1.04)", filter: "brightness(1.5)" }, { transform: "none" }], { duration: 320, delay: Math.hypot(p.x - c.x, p.y - c.y) * 0.55, easing: "ease-out" });
@@ -263,7 +265,7 @@ export async function playPush(o: PushOptions): Promise<void> {
       if (gone()) return;
       over = true;
       for (const a of [...moving]) a.cancel();
-      sound.sfx(toToken ? "token" : "pt", 0, toToken ? 0 : 88);
+      sound.sfx(toToken ? "gem" : "pt", 0, toToken ? 0 : 88);
       wins.forEach((w) => w.light());
       if (stacked) window.scrollTo(0, 0);
       done();
