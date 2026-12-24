@@ -18,22 +18,22 @@ test("mot révélé : aucun bonus pour lui, mais il compte pour les mots suivant
   await expect(page.locator(".clue-list li.done")).toHaveCount(2);
   expect(await score(page)).toBe(before);
   await selectWord(page, g, word("BRANCHE"));
-  await expect(page.locator(".cx-tag")).toHaveText("merge 1 commit +10");
+  await expect(page.locator(".cx-tag")).toHaveText("merge 1 commit +20"); // combo à zéro après le mot révélé : ×1
 });
 
 test("grille reprise : la pastille est là, et se cache pendant la saisie du merge final", async ({ page }) => {
   await open(page, g);
   await solveAll(page, g, ["SWITCH", "GITIGNORE"]);
   await selectWord(page, g, word("CLONE"));
-  await expect(page.locator(".cx-tag")).toHaveText("merge 2 commits +25");
+  await expect(page.locator(".cx-tag")).toHaveText("merge 2 commits +120"); // #497 60 × 2 : 3e mot d'affilée
   await page.goto("./#/");
   await expect(page.locator(".gitgraph")).toBeVisible();
   await open(page, g);
-  await expect(page.locator(".cx-tag")).toHaveText("merge 2 commits +25");
+  await expect(page.locator(".cx-tag")).toHaveText("merge 2 commits +120");
   await openMerge(page);
   await expect(page.locator(".cx-tag")).toHaveCount(0);
   await page.keyboard.press("Escape");
-  await expect(page.locator(".cx-tag")).toHaveText("merge 2 commits +25");
+  await expect(page.locator(".cx-tag")).toHaveText("merge 2 commits +120");
 });
 
 test("dernier mot : la saisie du merge final attend la fin de la cascade", async ({ page }) => {
@@ -74,8 +74,8 @@ test.describe("animations réduites", () => {
     await solveAll(page, g, ["SWITCH", "GITIGNORE", "BRANCHE"]);
     const before = await score(page);
     await solveAll(page, g, ["CLONE"]);
-    await expect(page.locator(".stats .stat strong").first()).toHaveText(String(before + 250 + 50), { timeout: 300 });
-    await expect(page.locator(".cx-stamp.still")).toContainText("3 commits +50");
+    await expect(page.locator(".stats .stat strong").first()).toHaveText(String(before + 250 + 300), { timeout: 300 }); // #497 cascade 120 × 2,5
+    await expect(page.locator(".cx-stamp.still")).toContainText("3 commits +300");
     await expect(page.locator(".cx-layer, .cx-arms, .cx-arm, .cx-glow")).toHaveCount(0);
     await expect(page.locator(".cx-stamp")).toHaveCount(0);
   });

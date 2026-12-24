@@ -20,17 +20,17 @@ test("#143 mauvaise proposition : push refusé dans le terminal, pénalité et c
   const ko = term.locator(".pt-line.ko");
   await expect(ko).toHaveCount(2);
   await expect(ko.nth(0)).toHaveText(/^ ! \[rejected\]\s+feature\/git\/niveau-2 -> feature\/git\/niveau-2 \(Z+\)$/);
-  await expect(ko.nth(1)).toHaveText(/^error: failed to push some refs\s+·\s+−100$/);
+  await expect(ko.nth(1)).toHaveText(/^error: failed to push some refs\s+·\s+−200$/);
   expect(await ko.nth(0).evaluate((el) => getComputedStyle(el).color)).toBe("rgb(255, 123, 114)"); // rouge
   await expect(page.locator(".mystery")).toHaveClass(/shake/);
-  expect(await score(page)).toBe(-100);
+  expect(await score(page)).toBe(-200);
   await expect(page.locator(".toast")).toBeHidden(); // le terminal remplace le message
   // un nouveau push remplace la sortie du précédent
   await guessMystery(page, "Y".repeat(n));
   await expect(page.locator(".mystery .push-term")).toHaveCount(1);
   await expect(page.locator(".mystery .push-term")).toContainText(`(${"Y".repeat(n)})`);
   await expect(page.locator(".mystery .push-term")).not.toContainText("(Z");
-  expect(await score(page)).toBe(-200);
+  expect(await score(page)).toBe(-400);
 });
 
 test("bonne proposition avec Entrée : sortie du git push dans le terminal, puis PR vers main", async ({ page }) => {

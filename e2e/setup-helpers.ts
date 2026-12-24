@@ -51,7 +51,7 @@ export function setupTests() {
       // la carte mère porte le nom de l'emplacement, jamais celui de la puce
       await expect(part(page, name)).toContainText(name);
     }
-    await expect(page.locator(".su-tray .notion").nth(1)).toHaveAttribute("aria-label", /verrouillée, 131\u00a0072 points$/);
+    await expect(page.locator(".su-tray .notion").nth(1)).toHaveAttribute("aria-label", /verrouillée, 262\u00a0144 points$/);
     await fits(page);
   });
 
@@ -61,7 +61,7 @@ export function setupTests() {
     await chip(page, "os98").click(); // Décor Fenêtres
     await expect(page.locator("html")).toHaveAttribute("data-uni", "os98");
     await expect(page.locator(".su-buy")).toHaveCount(0); // pas assez de points : pas de bouton
-    await expect(page.locator(".su-price")).toContainText("131\u00a0072 pts");
+    await expect(page.locator(".su-price")).toContainText("262\u00a0144 pts");
     expect(await stored(page)).toBeNull();
     await part(page, "Grille").click(); // changer d'emplacement finit l'essai
     await expect(page.locator("html")).toHaveAttribute("data-uni", "git");
@@ -74,16 +74,16 @@ export function setupTests() {
   });
 
   test("débloquer puis brancher : le solde descend, la puce reste après rechargement, Stats l'inscrit", async ({ page }) => {
-    await seed(page, { "progress:v1": records(50000) });
+    await seed(page, { "progress:v1": records(100000) });
     await page.goto("./#/setup");
-    expect(await balance(page)).toBe(50000);
+    expect(await balance(page)).toBe(100000);
     await part(page, "Clavier").click();
     await chip(page, "prod").click(); // un toucher seul ne dépense rien
-    await expect(page.getByRole("button", { name: "Débloquer Relais pour 32\u00a0768 points" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Débloquer Relais pour 65\u00a0536 points" })).toBeVisible();
     expect(await stored(page)).toBeNull();
     await page.getByRole("button", { name: /^Débloquer Relais/ }).click();
     await expect(page.locator(".su-info .su-on")).toHaveText("✓ branchée");
-    await expect.poll(() => balance(page)).toBe(50000 - 32768);
+    await expect.poll(() => balance(page)).toBe(100000 - 65536);
     await expect(part(page, "Clavier")).toHaveAttribute("aria-label", "Clavier : Relais");
     const s = await stored(page);
     expect(Object.keys(s.owned)).toEqual(["frappe-prod"]);
@@ -93,13 +93,13 @@ export function setupTests() {
     // le solde mène aux Stats, la flèche y ramène, Stats renvoie au Setup
     await page.locator(".su-wallet").click();
     await expect(page).toHaveURL(/#\/stats$/);
-    await expect(page.locator(".st-spend")).toHaveText(`${(50000 - 32768).toLocaleString("fr-FR").replace(/\s/g, "\u00a0")} à dépenser ›`);
+    await expect(page.locator(".st-spend")).toHaveText(`${(100000 - 65536).toLocaleString("fr-FR").replace(/\s/g, "\u00a0")} à dépenser ›`);
     await page.getByRole("tab", { name: "Historique" }).click();
     const line = page.locator(".st-hist .st-spent");
     await expect(line).toHaveCount(1);
     await expect(line).toContainText("Relais");
     await expect(line).toContainText("puce Clavier débloquée");
-    await expect(line).toContainText("−32\u00a0768");
+    await expect(line).toContainText("−65\u00a0536");
     await page.locator(".appnav .back").click();
     await expect(page).toHaveURL(/#\/setup$/);
     await page.goto("./#/stats");
@@ -172,7 +172,7 @@ export function setupTests() {
   });
 
   test("accueil : Setup à côté de Notions, n/20 et point doré quand une puce est à portée", async ({ page }) => {
-    await seed(page, { "progress:v1": records(8192) });
+    await seed(page, { "progress:v1": records(16384) });
     await page.goto("./#/");
     const setup = page.locator(".homenav a[href='#/setup']");
     await expect(setup).toContainText("Setup");

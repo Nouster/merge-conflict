@@ -85,14 +85,14 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(bubble(page)).toHaveCount(0, { timeout: 3000 });
   await commit(page, "EAD"); // HEAD, sa première lettre révélée
   // #487 avant le dernier mot : la bulle désigne la pastille
-  await expect(page.locator(".cx-tag")).toContainText("merge 3 commits +50");
+  await expect(page.locator(".cx-tag")).toContainText("merge 3 commits +120"); // #497 × combo : ×1 après HEAD aidé d'une lettre
   await expect(bubble(page)).toContainText("Ce mot relie 3 mots déjà trouvés : commite, et chaque case partagée explose. Plus tu en relies, plus ça rapporte.");
   await expect(bubble(page)).toContainText("6/9");
   await expect(bubble(page)).not.toContainText("MERGE");
   await commit(page, "EG");
   await expect(bubble(page)).toHaveCount(0);
   await expect(page.locator(".cx-stamp")).toContainText("octopus merge");
-  await expect(bubble(page)).toContainText("Trouve le mot caché dans les cases dorées : il rapporte de 300 à 1000 points. Moins tu as validé de cases, plus tu gagnes.");
+  await expect(bubble(page)).toContainText("Trouve le mot caché dans les cases dorées : il rapporte de 2500 à 4000 points. Moins tu as validé de cases, plus tu gagnes.");
   await expect(bubble(page)).toContainText("7/9");
   await guessMystery(page, "INIT");
   const card = page.getByRole("dialog", { name: "Build #1 · git init" });
@@ -223,7 +223,7 @@ test("git help : quatre thèmes, un seul ouvert, bulles à revoir et git init --
   await theme("Compter").click();
   await expect(theme("Jouer")).toHaveAttribute("aria-expanded", "false");
   await expect(term.locator("#gh-jouer")).toBeHidden();
-  await expect(term.locator("#gh-compter")).toContainText("il rapporte de 300 à 1000 points");
+  await expect(term.locator("#gh-compter")).toContainText("il rapporte de 2500 à 4000 points");
   await theme("Progresser").click();
   await expect(term.locator("#gh-progresser")).toContainText("Stagiaire");
   await expect(term.locator("#gh-progresser")).toContainText("8 autres grades ensuite, jusqu'à Core maintainer.");

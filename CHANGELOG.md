@@ -10,6 +10,10 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: New Setup screen, next to Notions: spend the points you have earned on chips that restyle the game (background, grid, keyboard, cursor and how your points fly), with four worlds to mix and a surprise when one is complete
 - feat: A lighter profile menu: Notions now lives on the home screen, and Patch notes and Privacy moved to a new "about" section in Settings
 - fix: On phones, the keyboard stays in place during a game: scrolling no longer cuts off its bottom row
+- feat: New point scale: harder levels pay more (a word starts at 50, 80 or 110 points), the combo now multiplies the cascade too, and the final merge is always the biggest win, from 2,500 to 4,000 points. A wrong word costs 100 at levels 2 and 3, a wrong final merge 200
+- feat: A ◆ is worth 200 points everywhere: kept at the end of a grid or earned on a long streak. Without a ◆, the linter costs 200 points times your current combo
+- feat: ◆ earned in Notions that do not fit in your hand of 5 now wait in reserve for your next grids instead of turning into points
+- feat: Leaderboards start fresh with the new point scale: your first try on each grid counts again. Your records and points are kept
 
 ## v2.3.0 · Notions Pipeline
 

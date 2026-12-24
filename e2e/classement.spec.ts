@@ -16,7 +16,7 @@ test("la partie finie envoie son run : score, durée, merge final, heure de chaq
   await expect.poll(() => submits(server).length).toBe(1);
   const body = submits(server)[0].body as Record<string, unknown>;
   expect(Object.keys(body).sort()).toEqual([...RUN_KEYS].sort());
-  expect(body).toMatchObject({ p_grid_id: grid.id, p_grid_version: 1, p_checks: 3 });
+  expect(body).toMatchObject({ p_grid_id: grid.id, p_grid_version: 2, p_checks: 3 });
   expect(body.p_score as number).toBeGreaterThan(0);
   expect(body.p_duration_ms as number).toBeGreaterThan(0);
   expect(body.p_mystery_ms as number).toBeLessThanOrEqual(body.p_duration_ms as number);
