@@ -52,11 +52,10 @@ test("abandonner la grille efface la sauvegarde", async ({ page }) => {
   await play(page);
   await page.goto("./#/");
   expect(Object.keys(await saves(page))).toEqual(["poo-1"]);
-  // abandonner : le menu du profil en partie
+  // abandonner : maintenir « git merge --abort » sur la ligne HUD
   await page.goto("./#/poo/1");
   await expect(page.locator(".clue-list li.done")).toHaveCount(2);
-  await page.locator(".ab-av").click();
-  await page.getByRole("menuitem", { name: "Abandonner la grille" }).click();
+  await page.locator(".hud .abort").click({ delay: 1500 });
   await expect(page.locator(".gitgraph")).toBeVisible();
   expect(await saves(page)).toEqual({});
   await page.goto("./#/poo/1");

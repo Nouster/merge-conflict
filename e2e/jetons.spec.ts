@@ -17,7 +17,7 @@ test("#497 jetons des fiches testées : plafond de 5, l'excédent reste en rése
   await bank(page, 4); // 3 + 4 = 7, deux de trop
   await open(page, loadGrid("poo", 1));
   expect(await count(page)).toBe(5);
-  await expect(page.locator(".cg-msg.show")).toHaveText("notions testées : +2 jetons ◆");
+  await expect(page.locator(".tok-note")).toHaveText("+2 ◆ des notions · 2 en réserve");
   expect(await score(page)).toBe(0);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v1")!).bonus)).toBe(2);
 });
@@ -79,4 +79,21 @@ test("un jeton bonus dépensé laisse son losange vide : 3 sur 4, même après r
   await page.goto("./#/poo/1");
   await expect(page.locator(".grid")).toBeVisible();
   await expect(tokens(page)).toHaveText("◆◆◆◇");
+});
+
+test("#505 réserve annoncée sous les ◆, puis main déjà pleine à la reprise", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("merge-conflict:defis:v1")) localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, tested: 0, bonus: 4, hinted: false, failNoted: false }));
+  });
+  const g = loadGrid("poo", 1);
+  await open(page, g);
+  const note = page.locator(".tok-note");
+  await expect(note).toHaveText("+2 ◆ des notions · 2 en réserve");
+  const pill = (await page.locator(".hc-tok").boundingBox())!;
+  const box = (await note.boundingBox())!;
+  expect(box.y).toBeGreaterThanOrEqual(pill.y + pill.height - 8); // sous la pastille (entrée en glissant)
+  await expect(note).toHaveCount(0, { timeout: 6000 });
+  await solveWord(page, g, ordered(g)[0]); // une grille entamée est gardée : la reprise repart avec 5 ◆ en main
+  await page.reload();
+  await expect(note).toHaveText("main pleine · 2 ◆ en réserve");
 });

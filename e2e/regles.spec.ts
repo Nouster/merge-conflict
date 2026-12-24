@@ -120,7 +120,7 @@ test.describe("#3 Validation par bouton", () => {
     const g = loadGrid("poo", 3);
     const [first] = ordered(g);
     await open(page, g);
-    await expect(page.getByRole("button", { name: "git merge" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "git merge", exact: true })).toHaveCount(0);
     await solveWord(page, g, first);
     await expect(page.locator(".clue-list li.done")).toHaveCount(1);
     await expect(page.locator(".log .commit")).toHaveCount(1);

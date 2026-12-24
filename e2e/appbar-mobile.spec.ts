@@ -23,7 +23,7 @@ test("partie : barre de 52 px, titre court, HUD sous la barre, menu de l'avatar"
   await solveWord(page, g1, ordered(g1)[0]);
   await nav.locator(".ab-av").tap();
   const menu = page.getByRole("menu");
-  await expect(menu.getByRole("menuitem")).toHaveCount(5);
+  await expect(menu.getByRole("menuitem")).toHaveCount(4);
   await page.waitForTimeout(300); // fin de l'ouverture (mise à l'échelle)
   const m = (await menu.boundingBox())!;
   expect(m.x).toBeGreaterThanOrEqual(0);
