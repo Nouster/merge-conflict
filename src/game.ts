@@ -3,7 +3,7 @@ import type { DuelHud } from "./duel";
 import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { trackFor } from "./musiccore";
-import { takeBonusTokens } from "./defis";
+import { reservedTokens, takeBonusTokens } from "./defis";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
 import { circuit } from "./circuit";
@@ -265,10 +265,39 @@ export class Game {
     if (!this.hotfix) sound.startMusic(trackFor(this.grid.theme)); // #221 la piste de la branche ; #204 le Hotfix a sa propre musique
     this.emit({ type: "start", level: this.grid.level });
     this.opts.duel?.start(this.elapsedMs);
-    if (this.bonusTokens) {
-      const n = this.bonusTokens;
-      this.flashGauge(`notions testées : +${n} jeton${n > 1 ? "s" : ""} ◆`, "tok");
-    }
+    if (!this.hotfix && this.opts.tokens === undefined) this.announceTokens(this.bonusTokens, reservedTokens());
+  }
+
+  /** #505 Au lancement, sous les ◆ : celles prises dans les Notions et celles gardées en réserve, 3,5 s. */
+  private announceTokens(taken: number, reserve: number) {
+    if (!taken && !reserve) return;
+    const lead = taken ? `+${taken} ◆ des notions` : "main pleine";
+    const kept = reserve ? (taken ? `${reserve} en réserve` : `${reserve} ◆ en réserve`) : "";
+    const note = h("p", { class: "tok-note", role: "status" });
+    this.tokNote = note;
+    // le HUD n'est pas encore à l'écran : on place la bulle à l'image suivante, sous la pastille ◆
+    requestAnimationFrame(() => {
+      const chip = this.stats.tokens.parentElement!;
+      const hud = chip.parentElement!;
+      if (this.tokNote !== note) return;
+      hud.append(note);
+      // le texte arrive après la zone « status », pour être lu par les lecteurs d'écran
+      note.append(kept ? `${lead} · ` : lead, h("b", {}, kept));
+      const hr = hud.getBoundingClientRect();
+      const cr = chip.getBoundingClientRect();
+      const center = cr.left + cr.width / 2 - hr.left;
+      const left = Math.max(8, Math.min(center - note.offsetWidth / 2, hr.width - note.offsetWidth - 8));
+      note.style.left = `${Math.round(left)}px`;
+      note.style.setProperty("--ax", `${Math.round(center - left)}px`);
+      window.setTimeout(() => this.dropTokenNote(), 3500);
+    });
+  }
+
+  private tokNote?: HTMLElement;
+
+  private dropTokenNote() {
+    this.tokNote?.remove();
+    this.tokNote = undefined;
   }
 
   /** #273 « Abandonner la grille » : on ne garde rien. */
@@ -1834,6 +1863,7 @@ export class Game {
       for (const c of chips) { c.setAttribute("aria-expanded", "false"); c.removeAttribute("aria-describedby"); }
     };
     const open = (chip: HTMLElement, pinned: boolean) => {
+      this.dropTokenNote(); // l'infobulle prend la place de l'annonce
       this.hudTip = { chip, pinned };
       this.refreshHudTip();
       const kind = chip.dataset.tip;

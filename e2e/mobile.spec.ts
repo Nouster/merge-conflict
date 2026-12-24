@@ -410,3 +410,15 @@ test("téléphone : pendant une partie la page ne défile pas, le clavier reste 
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
   expect(await bottom()).toBe(0);
 });
+
+test("#505 sur téléphone, l'annonce de la réserve de ◆ est sous la pastille et tient dans l'écran", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, tested: 0, bonus: 8, hinted: false, failNoted: false })));
+  await open(page, loadGrid("poo", 1));
+  const note = page.locator(".tok-note");
+  await expect(note).toHaveText("+2 ◆ des notions · 6 en réserve");
+  const box = (await note.boundingBox())!;
+  const pill = (await page.locator(".hc-tok").boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  expect(box.y).toBeGreaterThanOrEqual(pill.y + pill.height - 8);
+});
