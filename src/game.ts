@@ -1,3 +1,4 @@
+import { abortButton } from "./abortbutton";
 import { Cascade } from "./cascade";
 import type { DuelHud } from "./duel";
 import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
@@ -273,6 +274,7 @@ export class Game {
 
   /** #273 « Abandonner la grille » : on ne garde rien. */
   private discarded = false;
+  private abortHold?: ReturnType<typeof abortButton>;
 
   /** #347 Temps de jeu depuis l'ouverture de la grille, reprises comprises (ms). */
   private elapsedMs = () => Math.round(this.elapsedBase + performance.now() - this.startedAt);
@@ -435,6 +437,7 @@ export class Game {
   destroy() {
     this.finaleLayer?.remove();
     this.cascade?.destroy();
+    this.abortHold?.destroy();
     this.persist();
     window.removeEventListener("pagehide", this.persist);
     document.removeEventListener("keydown", this.onKey);
@@ -454,25 +457,26 @@ export class Game {
     document.querySelector(".ab-bub")?.remove();
   }
 
-  /** #239 Menu du profil en partie : profil, notions, git log, git help, abandonner la grille. */
+  /** #239 Menu du profil en partie : profil, notions, git log, git help. */
   private menuItems(): MenuItem[] {
     const n = this.words.filter((w) => w.solved).length;
-    const leave = () => {
-      if (this.hotfix) this.hotfix.onBack();
-      else {
-        // #273 « Abandonner la grille » est la remise à zéro voulue : rien n'est gardé
-        this.discarded = true;
-        clearGridSave(this.grid.id);
-        location.hash = "#/";
-      }
-    };
     return [
       { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
       { icon: "cards", label: "Notions", run: () => (location.hash = "#/notions") },
       { icon: "history", label: "git log", right: `${n} anecdote${n > 1 ? "s" : ""}`, run: () => this.showLog() },
       helpItem(), // #300 git help quitte la barre du haut
-      { icon: "sign-out", label: "Abandonner la grille", run: leave },
     ];
+  }
+
+  private get hasAbortButton() {
+    return !this.hotfix && !this.opts.branch;
+  }
+
+  /** #273 Abandonner est la remise à zéro voulue : rien n'est gardé. */
+  private abandon() {
+    this.discarded = true;
+    clearGridSave(this.grid.id);
+    location.hash = "#/";
   }
 
   // ───────────────────────────── #173 hotfix
@@ -674,6 +678,11 @@ export class Game {
       h("button", { type: "button", class: "stat hc hc-err", "data-tip": "errors" }, h("span", { "aria-hidden": "true" }, "✗ "), h("span", { class: "sr-only" }, "erreurs "), this.stats.errors),
     );
     this.setupHudTips(hud);
+    // Hotfix et tutoriel gardent leur propre sortie (‹, « Passer »)
+    if (this.hasAbortButton) {
+      this.abortHold = abortButton(() => !this.finished && !this.frozen && !this.cardPending, () => this.abandon());
+      hud.append(this.abortHold.el);
+    }
     this.logCount = h("span", {}, "0");
     const top = h("header", { class: "topbar appbar" }, nav, hud);
     // La barre de définition colle sous la barre du haut, quelle que soit sa hauteur
