@@ -35,7 +35,7 @@ test("mauvais mot : −200, ligne « rejected » dans la saisie, qui reste ouver
   await page.locator(".push-bar").click();
   await expect(page.locator(".merge-err")).toHaveText(`! [rejected] (${wrong}) · −200`);
   await expect(page.locator(".merge-bar")).toBeVisible();
-  expect(await score(page)).toBe(-100);
+  expect(await score(page)).toBe(-200);
 });
 
 test("bon mot avant la fin : carte au premier plan, puis retour à la grille", async ({ page }) => {
