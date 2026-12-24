@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { allGrids, guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
+import { everyGrid, guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
 
 // #146 Les étoiles deviennent des checks partout ; la progression enregistrée reste un nombre de 0 à 3
 const progress = { "poo-1": { best: 1240, stars: 3, plays: 2 }, "poo-1-2": { best: 980, stars: 2, plays: 1 }, "poo-1-3": { best: 700, stars: 1, plays: 1 } };
@@ -46,9 +46,7 @@ test("accueil : petits checks sur le git graph, détail du niveau et règles", a
 test("profil : checks au lieu d'étoiles, progression enregistrée inchangée", async ({ page }) => {
   await seed(page, profileProgress);
   await page.goto("./#/stats");
-  const tile = page.locator(".pf-tile.t-stars");
-  await expect(tile.locator("strong")).toHaveText(`6/${allGrids().length * 3}`);
-  await expect(tile).toContainText("checks");
+  await expect(page.locator(".st-count")).toContainText(`6/${everyGrid().length * 3} checks`);
   const poo = page.locator('.st-item[data-theme="poo"]');
   await poo.locator(".st-br").click();
   await expect(poo.locator(".st-row").first().getByRole("img")).toHaveAttribute("aria-label", "3 checks sur 3");
