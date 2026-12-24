@@ -5,7 +5,9 @@ import { screenBar } from "./appbar";
 import { diffLines, duelMessage, ghostFound, ghostMysteryReached, mysteryLine, shortName, type DuelResult, type DuelStatus, type Ghost, fmtSigned, myGap, shareText, verdict } from "./duelcore";
 import { reducedMotion } from "./fx";
 import { h } from "./dom";
-import { fmtTime } from "./runcore";
+import { sound } from "./audio";
+import { octicon } from "./octicons";
+import { fmtNumber, fmtTime } from "./runcore";
 
 /** Ce que le jeu branche sur une partie contre un fantôme. */
 export interface DuelHud {
@@ -230,7 +232,7 @@ function showShared(r: Shared, out: HTMLElement): void {
   else out.textContent = r.how === "error" ? r.message : "";
 }
 
-/** « Revanche » et le classement : le lien est partagé ou copié, une courte phrase confirme. */
+/** « Revanche » : le lien est partagé ou copié, une courte phrase confirme. */
 export async function shareDuel(clientId: string, out: HTMLElement): Promise<void> {
   out.textContent = "Création du lien…";
   const r = await sendDuel(clientId, CHALLENGE);
@@ -240,53 +242,57 @@ export async function shareDuel(clientId: string, out: HTMLElement): Promise<voi
   } else showShared(r, out);
 }
 
-/** #382 « Défier un ami » (écran de fin) : partage le run, puis le score part au combat sur le bouton. */
-export async function challengeFriend(clientId: string, text: string, btn: HTMLElement, out: HTMLElement): Promise<void> {
+const span = (cls: string, ...children: (Node | string)[]) => h("span", { class: cls }, ...children);
+/** Étincelle et pixels de l'impact : décoratifs, placés par les variables CSS. */
+const SPARKS = ["spark", "spark q", "spark q"];
+const PIXELS = [[-26, -20], [-8, -28], [16, -24], [28, -4], [20, 22], [-2, 28], [-24, 18]];
+/** L'étincelle touche le rond de l'ami·e : il devient un check CI en cours. */
+const IMPACT_MS = 570;
+
+/**
+ * #511 Le bouton « Défier un ami » (écran de fin et classement vide) : le pipeline du duel, ton check ✓ relié à celui de
+ * l'ami·e, « ? » tant que le défi n'est pas parti. L'erreur ou le lien à recopier s'affichent dans `out`.
+ */
+export function duelButton(o: { clientId: string; score: number; out: HTMLElement; text?: string }): HTMLButtonElement {
+  const label = span("lab", "Défier un ami");
+  label.setAttribute("aria-live", "polite");
+  const icon = span("disc");
+  icon.innerHTML = octicon("git-compare");
+  const sparks = SPARKS.map((cls, k) => h("span", { class: cls, style: `--k:${k}` }));
+  const pixels = PIXELS.map(([x, y]) => h("span", { class: "px", style: `--x:${x}px;--y:${y}px` }));
+  const pipeline = span("pl", span("job ok", "✓"), span("wire", h("i", {})), span("job fr", "?"), ...sparks, ...pixels);
+  icon.setAttribute("aria-hidden", "true");
+  pipeline.setAttribute("aria-hidden", "true");
+  const btn = h("button", { class: "duel-btn", type: "button" }, icon, span("tx", label, span("sub", `${fmtNumber(o.score)} à battre`)), pipeline) as HTMLButtonElement;
+  btn.addEventListener("click", () => void challenge(btn, label, o));
+  return btn;
+}
+
+/** Tape, partage le run, puis l'étincelle file vers l'ami·e. Annulé ou refusé : le bouton reste comme avant. */
+async function challenge(btn: HTMLElement, label: HTMLElement, o: { clientId: string; out: HTMLElement; text?: string }): Promise<void> {
   if (btn.getAttribute("aria-busy") === "true") return;
   btn.setAttribute("aria-busy", "true");
-  out.textContent = "";
+  o.out.textContent = "";
+  sound.sfx("type");
   try {
-    const r = await sendDuel(clientId, text);
-    if (r.how === "sent" || r.how === "copied") {
-      await scoreToBattle(btn, DONE[r.how]);
-      if (btn.isConnected) tipOnce("defi-envoi", () => btn);
-    } else showShared(r, out);
+    const r = await sendDuel(o.clientId, o.text ?? CHALLENGE);
+    if (r.how !== "sent" && r.how !== "copied") return showShared(r, o.out);
+    if (!btn.isConnected) return;
+    if (reducedMotion()) sound.sfx("ok", 0, 1);
+    else {
+      btn.classList.remove("sent");
+      label.textContent = "Défier un ami";
+      btn.classList.add("go");
+      sound.sfx("pipe", 120);
+      sound.sfx("pipe", 260);
+      sound.sfx("ok", 270, 1); // le « ding » (+300 ms) tombe à l'impact
+      await new Promise((done) => window.setTimeout(done, IMPACT_MS));
+    }
+    btn.classList.remove("go");
+    btn.classList.add("sent");
+    label.replaceChildren(span("in", DONE[r.how]));
+    if (btn.isConnected) tipOnce("defi-envoi", () => btn);
   } finally {
     btn.removeAttribute("aria-busy");
   }
-}
-
-const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
-const FLY_MS = 650;
-/** Le commit (.9 s, courbe `ecdot`) touche le nœud aux trois quarts de sa course. */
-const MERGE_MS = 675;
-
-/** La pastille de score devient le commit doré, descend la branche et fusionne ; elle revient en « À BATTRE ». */
-async function scoreToBattle(btn: HTMLElement, label: string): Promise<void> {
-  const q = (sel: string) => btn.querySelector<HTMLElement>(sel)!;
-  const pill = q(".ec-score");
-  btn.classList.remove("fx", "run", "sent");
-  if (!reducedMotion()) {
-    btn.classList.add("go");
-    const b = btn.getBoundingClientRect();
-    const p = pill.getBoundingClientRect();
-    const c = q(".ec-c0").getBoundingClientRect();
-    const fly = pill.cloneNode(true) as HTMLElement;
-    fly.classList.add("ec-fly");
-    fly.setAttribute("aria-hidden", "true");
-    Object.assign(fly.style, { left: `${p.x - b.x - btn.clientLeft}px`, top: `${p.y - b.y - btn.clientTop}px`, width: `${p.width}px`, height: `${p.height}px` });
-    btn.append(fly);
-    pill.style.visibility = "hidden";
-    const to = `translate(${c.x + c.width / 2 - p.x - p.width / 2}px, ${c.y + c.height / 2 - p.y - p.height / 2}px) scale(.1)`;
-    fly.animate([{ transform: "none" }, { transform: "scale(1.12)", offset: 0.25 }, { transform: to, background: "var(--gold)" }], { duration: FLY_MS, easing: "ease-in-out", fill: "forwards" });
-    await wait(FLY_MS);
-    fly.remove();
-    btn.classList.add("run");
-    await wait(MERGE_MS);
-    pill.style.visibility = "";
-    pill.animate([{ transform: "scale(1)" }, { transform: "scale(1.22)" }, { transform: "scale(1)" }], { duration: 420, easing: "cubic-bezier(.3, 1.6, .5, 1)" });
-  }
-  pill.querySelector("small")!.textContent = "À BATTRE";
-  q(".ec-lab").textContent = label;
-  btn.classList.add("sent");
 }

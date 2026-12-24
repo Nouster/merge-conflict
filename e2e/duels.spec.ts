@@ -4,6 +4,8 @@ import { fakeSupabase } from "./online-helpers";
 import { grid, playToEnd } from "./classement-helpers";
 
 // #349 Duels par lien : créer le lien, l'ouvrir, jouer contre le fantôme, liens qui n'ouvrent rien
+const clearLog = (page: import("@playwright/test").Page) => page.evaluate(() => void ((window as unknown as { __mcSound: { events: string[] } }).__mcSound.events.length = 0));
+const soundLog = (page: import("@playwright/test").Page) => page.evaluate(() => (window as unknown as { __mcSound: { events: string[] } }).__mcSound.events);
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
 });
@@ -30,8 +32,8 @@ test("#382 partage annulé : le bouton reste comme avant, rien n'est copié", as
   await card.click();
   await expect.poll(() => calls(server, "create_duel").length).toBe(1);
   await expect(card).not.toHaveAttribute("aria-busy", "true");
-  await expect(card.locator(".ec-lab")).toHaveText("Défier un ami");
-  await expect(card.locator(".ec-score small")).toHaveText("TON SCORE");
+  await expect(card.locator(".lab")).toHaveText("Défier un ami");
+  await expect(card).not.toHaveClass(/\b(go|sent)\b/);
   await expect(end.locator(".duel-out")).toBeEmpty();
   expect((await sharedBy(page)).copied).toHaveLength(0);
 });
@@ -42,14 +44,38 @@ test("#382 partage et copie refusés : le lien s'affiche pour être recopié", a
   const end = await playToEnd(page);
   await end.locator(".end-challenge").click();
   await expect(end.locator(".duel-out .duel-link")).toHaveAttribute("href", /#\/pr\/K7Q2M$/);
-  await expect(end.locator(".ec-lab")).toHaveText("Défier un ami");
+  await expect(end.locator(".lab")).toHaveText("Défier un ami");
+});
+
+test("#511 envoi : type, puis pipe, pipe, ok ; double tap ignoré ; partage annulé après un envoi", async ({ page }) => {
+  await stubShare(page, "ok");
+  const server = await fakeSupabase(page, { runs: { duel: {} } });
+  const end = await playToEnd(page);
+  const card = end.locator(".end-challenge");
+  await expect(card).toHaveAccessibleName(/^Défier un ami [\d\s\u202f]+ à battre$/);
+  await clearLog(page);
+  await card.evaluate((b: HTMLButtonElement) => (b.click(), b.click()));
+  await expect(card.locator(".lab")).toHaveText("Défi envoyé ✓");
+  expect(calls(server, "create_duel")).toHaveLength(1);
+  expect(await soundLog(page)).toEqual(["type", "pipe", "pipe", "ok"]);
+  await expect(card).not.toHaveAttribute("aria-busy", "true");
+  await page.evaluate(() => Object.defineProperty(navigator, "share", { configurable: true, value: async () => { throw new DOMException("fermée", "AbortError"); } }));
+  await card.click();
+  await expect.poll(() => calls(server, "create_duel").length).toBe(2);
+  await expect(card).not.toHaveAttribute("aria-busy", "true");
+  await expect(card).toHaveClass(/\bsent\b/);
+  await expect(card.locator(".lab")).toHaveText("Défi envoyé ✓");
 });
 
 test("#382 animations réduites : état final direct", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const { end } = await createLink(page);
   await expect(end.locator(".end-challenge")).not.toHaveClass(/\bgo\b/);
-  await expect(end.locator(".ec-fly")).toHaveCount(0);
+  await expect(end.locator(".end-challenge")).toHaveClass(/\bsent\b/);
+  expect(await end.locator(".job.fr").evaluate((e) => getComputedStyle(e, "::after").animationName)).toBe("none");
+  await clearLog(page);
+  await end.locator(".end-challenge").click();
+  await expect.poll(() => soundLog(page)).toEqual(["type", "ok"]);
 });
 
 test("le lien ouvre la bonne grille avec la bande fantôme : deux rails, accroche de 3 s, « ? »", async ({ page }) => {

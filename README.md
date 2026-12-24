@@ -13,7 +13,7 @@ Résous les conflits, trouve le merge final.
 
 ## Le jeu
 
-Chaque thème (une « branche ») propose 3 grilles de difficulté croissante. Les cases dorées numérotées forment le **merge final**, un mot mystère à deviner. Le trouver tôt rapporte un gros bonus.
+Chaque thème (une « branche ») propose 3 niveaux de difficulté croissante, de 5 grilles chacun. Les cases dorées numérotées forment le **merge final**, un mot mystère à deviner. Le trouver tôt rapporte un gros bonus.
 
 | Niveau | Définitions | Vérification | Jetons |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Sur iPhone, le mode silencieux est respecté.
 
 1. Crée `content/<thème>/niveau-<N>.json` en copiant un fichier existant : titre, mot mystère, mots avec définition et « Le savais-tu ? ». Réponses en majuscules sans accent.
 2. Lance `npm run grids` : le script place les mots, choisit les cases du mot mystère et écrit `src/grids/<thème>-<N>.json`. Si les mots ne s'emboîtent pas, change le `seed` ou ajoute un mot.
-3. Si c'est un nouveau thème, passe-le à `available: true` dans `src/config.ts`.
+3. Si c'est une nouvelle branche, suis [`docs/nouvelle-branche.md`](docs/nouvelle-branche.md).
 4. Commite le contenu **et** la grille générée.
 
 Plusieurs grilles par niveau : la grille 1 reste `niveau-<N>.json` ; les suivantes sont `content/<thème>/niveau-<N>/grille-<K>.json` (K ≥ 2) et génèrent `src/grids/<thème>-<N>-<K>.json`. Un mot peut revenir dans plusieurs grilles d'une branche, 3 fois au plus.

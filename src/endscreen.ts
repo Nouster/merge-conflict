@@ -3,6 +3,7 @@
 // le bandeau « Deployed to production » (#142) vient juste avant.
 import { COMBO_TIERS, SCORE, THEMES } from "./config";
 import { h } from "./dom";
+import { fmtNumber } from "./runcore";
 import { reducedMotion } from "./fx";
 import { octicon } from "./octicons";
 import { checkIcon, checksLabel } from "./checks";
@@ -97,13 +98,13 @@ export function ciRun(grid: Grid, r: Result, opts: { build: number; newBest: boo
   };
   const countUp = (still: boolean) => {
     if (still || r.score <= 0) {
-      scoreEl.textContent = String(r.score);
+      scoreEl.textContent = fmtNumber(r.score);
       return;
     }
     const t0 = performance.now();
     const tick = (now: number) => {
       const k = Math.min(1, (now - t0) / 800);
-      scoreEl.textContent = String(Math.round(r.score * (1 - (1 - k) ** 3)));
+      scoreEl.textContent = fmtNumber(r.score * (1 - (1 - k) ** 3));
       if (k < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
