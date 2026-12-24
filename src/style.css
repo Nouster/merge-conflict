@@ -2170,6 +2170,8 @@ html.reduce-motion .diff .dl, html.reduce-motion .verdict { transition: none !im
 @keyframes df-spin { to { transform: rotate(360deg); } }
 @keyframes df-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.18); } 100% { transform: none; } }
 @keyframes df-px { 0% { opacity: 1; transform: none; } 60% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.5); } }
+/* 360 px : la colonne de texte doit garder « Défi envoyé ✓ » sur une ligne, même avec une police large (Linux, Android) */
+@media (max-width: 400px) { .duel-btn { gap: 8px; padding-inline: 10px; } .duel-btn .disc { width: 44px; height: 44px; } .duel-btn .lab { font-size: 1rem; } .duel-btn .wire { width: 14px; } .duel-btn .px { left: 54px; } }
 @media (max-width: 359px) { .duel-btn { gap: 8px; padding-inline: 10px; } .duel-btn .lab, .duel-btn .sub { white-space: normal; } }
 @media (prefers-reduced-motion: reduce) {
   .duel-btn, .duel-btn *, .duel-btn *::after { animation: none !important; transition: none !important; }
