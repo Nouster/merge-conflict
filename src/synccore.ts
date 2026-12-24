@@ -6,10 +6,14 @@
 // « le plus récent gagne » avec un départage fixe ; jamais une addition.
 import { bonusOf, parseDefis, type CardState } from "./defiscore.ts";
 import type { HotfixState, Incident, IncidentStatus } from "./hotfixcore.ts";
+import { legacyHistory, mergeHistory, parseHistory, type PointLine } from "./pointscore.ts";
 import { bestHow, type WordEntry, type WordHistory } from "./wordhistorycore.ts";
 
-/** Format du document. À augmenter si un ancien jeu ne sait plus le relire sans rien perdre. */
-export const SAVE_SCHEMA = 1;
+/**
+ * Format du document. À augmenter si un ancien jeu ne sait plus le relire sans rien perdre.
+ * 2 (#491) : historique des points, qu'un jeu au format 1 effacerait en renvoyant sa sauvegarde.
+ */
+export const SAVE_SCHEMA = 2;
 /** Taille maximale du document côté serveur (octets). */
 export const SAVE_MAX_BYTES = 1_048_576;
 
@@ -75,6 +79,8 @@ export interface SaveDoc {
   choices: Choices;
   /** Dernière grille jouée de chaque branche. */
   headBy: Record<string, Latest<string>>;
+  /** Historique des points, du plus récent au plus ancien. */
+  history: PointLine[];
 }
 
 export const emptySeen = (): SeenOnce => ({ tracks: [], tips: [], met: [], helpRead: [], titles: [], merges: [], full: [], stickers: [] });
@@ -93,6 +99,7 @@ export const emptySave = (): SaveDoc => ({
   seen: emptySeen(),
   choices: {},
   headBy: {},
+  history: [],
 });
 
 // ───────────────────────────── outils
@@ -172,10 +179,11 @@ const STATUS_RANK: Record<IncidentStatus, number> = { pending: 0, missed: 1, los
 const INCIDENTS_KEPT = 6;
 
 function mergeIncident(a: Incident, b: Incident): Incident {
-  // une victoire l'emporte, puis la plus rapide ; un incident commencé passe devant le même pas encore ouvert
-  const best = pick({ ...a, n: 0 }, { ...b, n: 0 }, (i) => [STATUS_RANK[i.status], -(i.seconds ?? 1e9), i.startedAt === undefined ? 0 : 1, i.found?.length ?? 0]);
   const flag = (k: "alerted" | "snoozed" | "shown") => (a[k] || b[k] ? { [k]: true } : {});
-  const { alerted: _a, snoozed: _s, shown: _v, ...rest } = best;
+  // ce qui a été montré est réuni à part : il ne doit pas départager deux incidents, sinon l'ordre des synchros compterait
+  const bare = ({ alerted: _a, snoozed: _s, shown: _v, ...rest }: Incident): Incident => ({ ...rest, n: 0 });
+  // une victoire l'emporte, puis la plus rapide ; un incident commencé passe devant le même pas encore ouvert
+  const rest = pick(bare(a), bare(b), (i) => [STATUS_RANK[i.status], -(i.seconds ?? 1e9), i.startedAt === undefined ? 0 : 1, i.found?.length ?? 0]);
   return { ...rest, ...flag("alerted"), ...flag("snoozed"), ...flag("shown") };
 }
 
@@ -226,6 +234,7 @@ export function mergeSaves(a: SaveDoc, b: SaveDoc): SaveDoc {
     ...(init ? { init } : {}),
     choices: mergeChoices(a.choices, b.choices),
     headBy: joinRecords(a.headBy, b.headBy, latest),
+    history: mergeHistory(a.history, b.history),
   };
 }
 
@@ -297,12 +306,13 @@ export function parseSaveDoc(raw: unknown): ParsedSave {
   ) as Choices;
   const hints = obj(r.cardHints);
   const cards = mapOf(r.cards, (x) => obj(x) as unknown as CardState);
+  const grids = mapOf(r.grids, (x) => ({ best: nat(obj(x).best), stars: Math.min(3, nat(obj(x).stars)), plays: nat(obj(x).plays) }));
   return {
     status: "ok",
     save: {
       schema: SAVE_SCHEMA,
       resets: nat(r.resets),
-      grids: mapOf(r.grids, (x) => ({ best: nat(obj(x).best), stars: Math.min(3, nat(obj(x).stars)), plays: nat(obj(x).plays) })),
+      grids,
       unlocked: mapOf(r.unlocked, strings),
       read: mapOf(r.read, strings),
       words: mapOf(r.words, readWord),
@@ -315,6 +325,7 @@ export function parseSaveDoc(raw: unknown): ParsedSave {
       ...(r.init === "done" || r.init === "skipped" ? { init: r.init } : {}),
       choices,
       headBy: mapOf(r.headBy, latestOf(isString)),
+      history: r.schema < 2 ? legacyHistory(grids) : parseHistory(r.history),
     },
   };
 }

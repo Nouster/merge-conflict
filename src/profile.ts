@@ -14,7 +14,7 @@ import { GRIDS, THEMES } from "./config";
 import { fichesOf } from "./fiche";
 import { isNotionUnlocked, resetNotions } from "./notions";
 import { loadProgress, resetProgress } from "./storage";
-import { checksLabel } from "./checks";
+import { pointsCard } from "./pointscard";
 import { careerCard, rankPill, resetGrade } from "./grades";
 import { badgesCard, resetBadges } from "./badges";
 import { resetDefis } from "./defis";
@@ -281,9 +281,9 @@ export function stickersPage(): HTMLElement {
   return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, badgesCard()));
 }
 
-/** #300 Écran Stats : git shortlog --stats, les compteurs défilent depuis la dernière visite. */
+/** #300, #491 Écran Stats : les points gagnés, puis git shortlog --stats. */
 export function statsPage(): HTMLElement {
-  return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, statsCard(true)));
+  return h("main", { class: "home profile st" }, h("div", { class: "st-cols" }, pointsCard(), statsCard()));
 }
 
 /** #300 Écran Réglages : son, confort, aide, notifications, danger. */
@@ -360,7 +360,6 @@ export interface Stats {
   notions: number;
   notionsTotal: number;
   best: number;
-  branches: { id: string; branch: string; color: string; levels: { level: number; title: string; stars: number; done: boolean }[] }[];
 }
 
 /** Statistiques du joueur, tirées de la progression et des notions gardées sur l'appareil. */
@@ -377,23 +376,15 @@ export function playerStats(): Stats {
     notions: notions.filter(Boolean).length,
     notionsTotal: notions.length,
     best: played.reduce((n, p) => Math.max(n, p.best), 0),
-    branches: open.map((t) => ({
-      id: t.id,
-      branch: t.branch,
-      color: t.color,
-      levels: GRIDS.filter((g) => g.theme === t.id)
-        .sort((a, b) => a.level - b.level)
-        .map((g) => ({ level: g.level, title: g.title, stars: progress[g.id]?.stars ?? 0, done: Boolean(progress[g.id]) })),
-    })),
   };
 }
 
-/** git shortlog --stats : chiffres clés et une case par niveau, plus verte avec les checks. */
-function statsCard(roll = false) {
+/** git shortlog --stats : chiffres clés, qui défilent depuis la dernière visite (une case par grille : pointscard.ts). */
+function statsCard() {
   const s = playerStats();
   const now = { grids: s.grids, stars: s.stars, notions: s.notions };
-  const from = rollFrom(roll ? loadSeen() : null, now);
-  if (roll) saveSeen(now);
+  const from = rollFrom(loadSeen(), now);
+  saveSeen(now);
   const tile = (value: string, label: string, cls: string) => h("div", { class: `pf-tile ${cls}` }, h("strong", {}, value), h("span", {}, label));
   // #300 « 9/18 » : le nombre défile depuis la dernière visite (1,2 s) ; le texte final est posé tout de suite pour les lecteurs d'écran
   const rolling = (k: keyof typeof now, total: number, label: string, cls: string) => {
@@ -424,28 +415,8 @@ function statsCard(roll = false) {
       rolling("stars", s.starsTotal, "checks", "t-stars"),
       rolling("notions", s.notionsTotal, "notions débloquées", "t-notions"),
       tile(s.best.toLocaleString("fr-FR"), "meilleur score", "t-best"),
-      roll ? tile("—", "série de la grille du jour", "t-soon") : null,
+      tile("—", "série de la grille du jour", "t-soon"),
     ),
-    h(
-      "div",
-      { class: "pf-contrib" },
-      ...s.branches.map((b) =>
-        h(
-          "div",
-          { class: "pf-crow", "data-theme": b.id },
-          h("span", { class: "pf-cname" }, h("i", { style: `background: ${b.color}` }), b.branch),
-          ...b.levels.map((l) =>
-            h("span", {
-              class: `pf-sq s${l.stars}${l.done ? " done" : ""}`,
-              title: `Niveau ${l.level} · ${l.title} : ${l.done ? checksLabel(l.stars) : "pas encore joué"}`,
-              "aria-label": `${b.branch} niveau ${l.level} : ${l.done ? checksLabel(l.stars) : "pas encore joué"}`,
-              role: "img",
-            }),
-          ),
-        ),
-      ),
-    ),
-    h("p", { class: "muted small" }, "Une case par niveau, plus verte avec les checks, comme les contributions GitHub."),
   );
 }
 

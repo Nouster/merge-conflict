@@ -26,6 +26,10 @@ const allGridsEvery = (): Grid[] =>
     .filter((f) => f.endsWith(".json"))
     .map((f) => JSON.parse(readFileSync(join(gridDir, f), "utf8")) as Grid);
 
+/** #491 Toutes les grilles des branches ouvertes, dans l'ordre de l'accueil. */
+export const everyGrid = (): Grid[] =>
+  openThemes().flatMap((t) => allGridsEvery().filter((g) => g.theme === t).sort((a, b) => a.level - b.level || (a.grid ?? 1) - (b.grid ?? 1)));
+
 /** #262 Les identifiants des grilles d'un niveau (poo-1, poo-1-2, …). */
 export const levelIds = (theme: string, level: number): string[] =>
   allGridsEvery().filter((g) => g.theme === theme && g.level === level).sort((a, b) => (a.grid ?? 1) - (b.grid ?? 1)).map((g) => g.id);

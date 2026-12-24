@@ -43,6 +43,10 @@ test("après confirmation : plus de stats, de progression ni de notions ; profil
   await expect(page.locator(".pf-tile.t-notions strong")).toHaveText(`0/${ficheCount()}`);
   await expect(page.locator(".pf-tile.t-best strong")).toHaveText("0");
   await expect(page.locator(".pf-sq.done")).toHaveCount(0);
+  // #491 les points et leur historique aussi
+  await expect(page.locator(".st-num")).toHaveText("0");
+  await page.getByRole("tab", { name: "Historique" }).click();
+  await expect(page.locator(".st-empty")).toBeVisible();
   // #176 l'historique par mot (repris des notions débloquées) est vidé aussi
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:word-history:v1")!))).toEqual({});
 

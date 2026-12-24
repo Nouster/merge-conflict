@@ -49,7 +49,9 @@ test("profil : checks au lieu d'étoiles, progression enregistrée inchangée", 
   const tile = page.locator(".pf-tile.t-stars");
   await expect(tile.locator("strong")).toHaveText(`6/${allGrids().length * 3}`);
   await expect(tile).toContainText("checks");
-  await expect(page.locator('.pf-crow[data-theme="poo"] .pf-sq').first()).toHaveAttribute("aria-label", "feature/poo niveau 1 : 3 checks sur 3");
+  const poo = page.locator('.st-item[data-theme="poo"]');
+  await poo.locator(".st-br").click();
+  await expect(poo.locator(".st-row").first().getByRole("img")).toHaveAttribute("aria-label", "3 checks sur 3");
   await noStar(page, "profil");
   expect(JSON.parse((await page.evaluate(() => localStorage.getItem("merge-conflict:progress:v1")))!)).toEqual(profileProgress);
 });

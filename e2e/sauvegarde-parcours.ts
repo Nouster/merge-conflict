@@ -151,6 +151,10 @@ export function saveJourneys(phone: boolean) {
     expect(local).toEqual({ "git-1": { best: 500, stars: 2, plays: 3 }, "poo-1": { best: 900, stars: 3, plays: 9 }, "poo-1-2": played(2)["poo-1-2"] });
     expect((save.data as { grids: object }).grids).toEqual(local);
     expect(await stored(page, "grade-seen:v2")).toBe(1);
+    // #491 une sauvegarde d'avant l'historique : ses records y entrent, sans doublon avec ceux d'ici
+    const history = [{ grid: "git-1", pts: 500 }, { grid: "poo-1", pts: 900 }, { grid: "poo-1-2", pts: 900 }];
+    expect(await stored(page, "points-history:v1")).toMatchObject(history);
+    expect(save.data).toMatchObject({ schema: 2, history });
     await page.locator(".ab-me").click();
     await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText("2/"); // Stats compte la première grille de chaque niveau
   });
@@ -172,14 +176,14 @@ export function saveJourneys(phone: boolean) {
   });
 
   test("sauvegarde d'un jeu plus récent : rien n'est écrasé, le menu demande la mise à jour", async ({ page }) => {
-    const save: FakeSave = { rev: 4, schema: 2, data: { schema: 2 } };
+    const save: FakeSave = { rev: 4, schema: 99, data: { schema: 99 } };
     await fakeSupabase(page, { save, runs: {} });
     await seed(page, 3, { linked: true });
     await page.goto("./");
     await page.waitForFunction(() => JSON.parse(localStorage.getItem("merge-conflict:sync:v1") ?? "{}").outdated === true);
     await page.locator(".ab-me").click();
     await expect(page.getByRole("menuitem").first()).toHaveText(/Mets le jeu à jour pour sauvegarder/);
-    expect(save).toMatchObject({ rev: 4, data: { schema: 2 } });
+    expect(save).toMatchObject({ rev: 4, data: { schema: 99 } });
   });
 
   test("git reset --hard : confirmation « sur tous tes appareils », la sauvegarde repart de zéro", async ({ page }) => {

@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Steady Keyboard
 
+- feat: The Stats page now shows your points: your total, a bar per branch, your record on every grid with a one-tap replay, and a history of every gain, duels included
 - fix: On phones, the keyboard stays in place during a game: scrolling no longer cuts off its bottom row
 
 ## v2.3.0 · Notions Pipeline
