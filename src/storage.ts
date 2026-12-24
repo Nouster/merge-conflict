@@ -5,7 +5,8 @@ import type { Result } from "./types";
 import { parseDuelNews, type DuelNews } from "./duelresultcore";
 import { parseByTheme } from "./headcore";
 import { withSave, withoutSave, type GameSave, type Saves } from "./savecore";
-import { enqueue, parseQueue, type Run } from "./runcore";
+import { addGain, bestsOf, legacyHistory, parseHistory, seenAfterSync, type PointLine, type SeenBests } from "./pointscore";
+import { enqueue, newClientId, parseQueue, type Run } from "./runcore";
 import { stamp } from "./syncstate";
 
 // Le site de test garde sa propre progression : elle ne se mélange pas à celle de la production.
@@ -23,8 +24,10 @@ export function loadProgress(): Progress {
   }
 }
 
-export function saveResult(gridId: string, r: Result): { newBest: boolean } {
+/** `duel` : l'adversaire, quand la partie répond à un défi. */
+export function saveResult(gridId: string, r: Result, duel?: string): { newBest: boolean } {
   const p = loadProgress();
+  const history = loadHistory(); // avant d'écrire le nouveau record : un ancien joueur garde l'ancien
   const prev = p[gridId];
   const newBest = !prev || r.score > prev.best;
   p[gridId] = {
@@ -34,10 +37,68 @@ export function saveResult(gridId: string, r: Result): { newBest: boolean } {
   };
   try {
     localStorage.setItem(KEY, JSON.stringify(p));
+    saveHistory(addGain(history, { id: newClientId(), at: Date.now(), grid: gridId, score: r.score, prev: prev?.best, duel }));
   } catch {
     /* navigation privée : on ne garde rien */
   }
   return { newBest };
+}
+
+// #491 Historique des points, et records vus à la dernière visite de Stats
+const HISTORY_KEY = IS_DEVELOP ? "merge-conflict:develop:points-history:v1" : "merge-conflict:points-history:v1";
+const POINTS_SEEN_KEY = IS_DEVELOP ? "merge-conflict:develop:points-seen:v1" : "merge-conflict:points-seen:v1";
+
+/** L'historique des points. Absent (joueur d'avant #491) : créé une seule fois avec les records déjà gagnés, tous déjà vus. */
+export function loadHistory(): PointLine[] {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    if (raw !== null) return parseHistory(JSON.parse(raw));
+  } catch {
+    return [];
+  }
+  const grids = loadProgress();
+  const history = legacyHistory(grids);
+  saveHistory(history);
+  savePointsSeen(bestsOf(grids));
+  return history;
+}
+
+export function saveHistory(history: PointLine[]) {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  } catch {
+    /* navigation privée */
+  }
+}
+
+function loadPointsSeen(): SeenBests {
+  try {
+    return JSON.parse(localStorage.getItem(POINTS_SEEN_KEY) ?? "{}") as SeenBests;
+  } catch {
+    return {};
+  }
+}
+
+function savePointsSeen(seen: SeenBests) {
+  try {
+    localStorage.setItem(POINTS_SEEN_KEY, JSON.stringify(seen));
+  } catch {
+    /* navigation privée */
+  }
+}
+
+/** Visite de Stats : les records vus la dernière fois ; ceux de maintenant les remplacent. */
+export function takePointsSeen(progress: Progress): SeenBests {
+  loadHistory(); // premier passage avec #491 : rien de nouveau à montrer
+  const seen = loadPointsSeen();
+  savePointsSeen(bestsOf(progress));
+  return seen;
+}
+
+/** Synchro : à appeler avant d'écrire la progression fusionnée. */
+export function syncPointsSeen(after: Progress) {
+  loadHistory();
+  savePointsSeen(seenAfterSync(loadProgress(), after, loadPointsSeen()));
 }
 
 // HEAD : le dernier niveau lancé, affiché sur le git graph de l'accueil
@@ -178,6 +239,8 @@ export function saveDuelNews(news: DuelNews | null) {
 export function resetProgress() {
   try {
     localStorage.removeItem(KEY);
+    localStorage.setItem(HISTORY_KEY, "[]");
+    localStorage.setItem(POINTS_SEEN_KEY, "{}");
     localStorage.removeItem(HEAD_KEY);
     localStorage.removeItem(HEAD_BY_KEY);
     localStorage.removeItem(HEAD_SHOWN_KEY);

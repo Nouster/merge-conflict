@@ -488,7 +488,7 @@ function play(grid: Grid, ghost?: Ghost) {
   setHead(grid.id, grid.theme);
   markGridStart(); // #272 version de départ, pour « release vA → vB » à la fin
   // #349 Duel : pas de reprise (le chrono repart de zéro, comme celui du fantôme) et les pistes au-dessus de la grille
-  game = new Game(grid, (r) => end(grid, r, ghost?.code), undefined, ghost ? { onEvent: gameTips(() => game), duel: duelHud(ghost, grid.words.length) } : { onEvent: gameTips(() => game), resume: true });
+  game = new Game(grid, (r) => end(grid, r, ghost), undefined, ghost ? { onEvent: gameTips(() => game), duel: duelHud(ghost, grid.words.length) } : { onEvent: gameTips(() => game), resume: true });
   game.mount(app);
   // #221 Première ouverture de la branche : sa piste est découverte
   const found = discoverTrack(grid.theme);
@@ -504,9 +504,10 @@ function trackToast(track: string) {
 }
 
 /** Écran de fin (#145) : un run de CI dont les 3 jobs sont les 3 checks, puis le récapitulatif et les boutons. */
-function end(grid: Grid, r: Result, duelCode?: string) {
+function end(grid: Grid, r: Result, ghost?: Ghost) {
+  const duelCode = ghost?.code;
   if (!duelCode) clearGridSave(grid.id); // #273 grille finie : plus rien à reprendre (un duel ne touche pas à la partie en cours)
-  const { newBest } = saveResult(grid.id, r);
+  const { newBest } = saveResult(grid.id, r, ghost?.owner);
   void requestSync(false); // #405 git push de la progression, sans rien montrer sur l'écran de fin
   const sent = queueResult(grid.id, r, duelCode); // #347 le run part au classement (gardé hors ligne s'il ne peut pas partir)
   sound.sfx("end", 0, r.stars);
