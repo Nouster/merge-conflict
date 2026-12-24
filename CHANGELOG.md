@@ -4,6 +4,10 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
+## Upcoming · Steady Keyboard
+
+- fix: On phones, the keyboard stays in place during a game: scrolling no longer cuts off its bottom row
+
 ## v2.3.0 · Notions Pipeline
 
 - feat: The git init tutorial now teaches the cascade: a fifth word, HEAD, a new hint before your last word and a first octopus merge

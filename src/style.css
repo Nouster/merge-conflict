@@ -309,6 +309,10 @@ h2.forkTitle::before { content: none; }
 @keyframes ready { to { box-shadow: 0 0 0 6px rgba(46, 160, 67, 0.15); } }
 @media (pointer: coarse) {
   .keyboard { display: flex; }
+  /* La page ne défile pas pendant une partie : c'est l'écran de jeu qui défile.
+     Sinon iOS décale le clavier fixé en bas après un défilement, et le coupe. */
+  html:has(#app .game), html:has(#app .game) body { overflow: hidden; }
+  #app .game { position: relative; box-sizing: border-box; height: 100dvh; overflow-y: auto; overscroll-behavior: none; }
   /* sur écran tactile, la touche du clavier suffit : pas de doublon */
   .dock .btn.validate { display: none; }
 }
