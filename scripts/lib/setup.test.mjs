@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  CHIP_COUNT, ITEMS, SLOTS, SYMBOLS, WON, affordable, balance, complete, countOwned, emptySetup, itemOf, itemsOf, mergeSetup, owns, parseSetup, plug, pluggedAll, pluggedOf, plugWorld, spent, trayOf, unlock, unlockLines, wonAt, wonSlugs,
+  CHIP_COUNT, ITEMS, SLOTS, SYMBOLS, WON, activeLook, affordable, balance, complete, countOwned, emptySetup, itemOf, itemsOf, mergeSetup, owns, parseSetup, plug, pluggedAll, pluggedOf, plugWorld, spent, trayOf, unlock, unlockLines, wonAt, wonSlugs,
 } from "../../src/setupcore.ts";
 import { emptySave, mergeSaves, parseSaveDoc, SAVE_SCHEMA } from "../../src/synccore.ts";
 
@@ -173,4 +173,21 @@ test("« Brancher l'univers » : les 8 puces d'un coup, ou rien s'il n'est pas g
   assert.equal(complete(pluggedAll(s)), "silicium");
   assert.ok(SLOTS.every((x) => s.plugged[x.id].at === 5));
   assert.equal(plugWorld(withWon(3), "reseau", 5), null);
+});
+
+test("#552 look : automatique tant que rien n'est choisi, puis le choix du joueur", () => {
+  const owned = ["silicium", "reseau"];
+  assert.equal(activeLook(undefined, undefined, "git", owned), undefined);
+  assert.equal(activeLook(undefined, undefined, "silicium", owned).id, "silicium", "branché avant les looks");
+  assert.equal(activeLook(undefined, "reseau", "git", owned).id, "reseau", "reste après avoir débranché");
+  assert.equal(activeLook("silicium", "reseau", "reseau", owned).id, "silicium");
+  assert.equal(activeLook("none", "reseau", "reseau", owned), undefined);
+  assert.equal(activeLook("ia", undefined, "git", owned), undefined, "pas encore gagné");
+});
+
+test("#552 look : synchronisé entre deux appareils, le choix le plus récent gagne", () => {
+  const save = (choices) => parseSaveDoc({ schema: SAVE_SCHEMA, choices }).save;
+  const m = mergeSaves(save({ look: { v: "none", at: 9 }, autoLook: { v: "ia", at: 1 } }), save({ look: { v: "ia", at: 5 }, autoLook: { v: "reseau", at: 2 } }));
+  assert.equal(m.choices.look.v, "none");
+  assert.equal(m.choices.autoLook.v, "reseau");
 });

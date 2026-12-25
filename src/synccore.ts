@@ -49,6 +49,9 @@ export interface Choices {
   name?: Latest<string>;
   /** null : avatar retiré. */
   avatar?: Latest<string | null>;
+  /** #552 Look choisi (« none » : aucun) et dernier univers branché. */
+  look?: Latest<string>;
+  autoLook?: Latest<string>;
   vibrations?: Latest<boolean>;
   reducedMotion?: Latest<boolean>;
   /** Aides « hint: » coupées. */
@@ -347,6 +350,8 @@ export function parseSaveDoc(raw: unknown): ParsedSave {
       [
         ["name", latestOf(isString)(c.name)],
         ["avatar", latestOf(isAvatar)(c.avatar)],
+        ["look", latestOf(isString)(c.look)],
+        ["autoLook", latestOf(isString)(c.autoLook)],
         ["vibrations", latestOf(isBool)(c.vibrations)],
         ["reducedMotion", latestOf(isBool)(c.reducedMotion)],
         ["hintsOff", latestOf(isBool)(c.hintsOff)],

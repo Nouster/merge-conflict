@@ -2734,3 +2734,20 @@ code.code-block { display: block; white-space: pre-wrap; overflow-wrap: anywhere
 .clue-text:has(code.code-block) { display: flex; align-items: flex-start; gap: .4em; }
 .clue-text > code.code-block, .clue-text .hf-clue:has(code.code-block) { flex: 1; min-width: 0; margin: 0; }
 .typing .clue-text:has(code.code-block) { max-height: none; }
+
+/* #552 Looks d'avatar : l'effet déborde de 70 % de la photo, derrière un trou et un filet sombre */
+.lk { position: relative; display: inline-grid; place-items: center; flex: none; }
+.lk > canvas { position: absolute; left: 50%; top: 50%; width: 170%; height: 170%; transform: translate(-50%, -50%); pointer-events: none; }
+.lk.has { margin: var(--lm); }
+.lk.has > .avatar { box-shadow: none; border: 0; }
+.lk.pop > canvas { animation: lk-pop .45s cubic-bezier(.2, 1.7, .4, 1); }
+@keyframes lk-pop { from { transform: translate(-50%, -50%) scale(.5); opacity: 0; } }
+.ab-mh .lk.has { margin: 14px 14px 14px 12px; }
+.lk-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lk-b { width: 56px; height: 56px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); cursor: pointer; position: relative; }
+.lk-b .lk.has { margin: 0; }
+.lk-b[aria-checked="true"] { border: 2px solid var(--ours); }
+.lk-b[aria-checked="true"]::after { content: "✓"; position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; border-radius: 50%; background: #238636; color: #fff; font: 700 12px/18px var(--mono); text-align: center; }
+.lk-b:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+.reduce-motion .lk.pop > canvas { animation: none; }
+@media (prefers-reduced-motion: reduce) { .lk.pop > canvas { animation: none; } }

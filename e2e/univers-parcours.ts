@@ -59,6 +59,34 @@ export function wonWorldJourneys() {
     expect(await plugged(page)).toEqual(allOn("silicium"));
   });
 
+  test("#552 looks : absents avant l'univers, appliqué au branchement, choisi dans le profil avec une photo, « Aucun » respecté", async ({ page }) => {
+    await graded(page, 6);
+    const worn = (sel: string) => page.locator(`${sel} .lk`);
+    await page.goto("./#/profil");
+    await page.locator("#pf-file").setInputFiles({ name: "moi.svg", mimeType: "image/svg+xml", buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#c33"/></svg>') });
+    await expect(page.locator(".pf-avatar img")).toBeVisible();
+    await expect(worn(".pf-avatar")).toHaveAttribute("data-look", ""); // rien n'est branché
+    await expect(page.getByRole("radiogroup", { name: "Look de l'avatar" }).getByRole("radio")).toHaveCount(3); // Aucun, Silicium, Réseau
+    await page.goto("./#/setup");
+    await page.locator('.su-tray .notion[data-id="silicium"]').click();
+    await expect(plugAll(page)).not.toHaveAttribute("aria-disabled", "true");
+    await plugAll(page).click();
+    await expect(worn(".su-cpu")).toHaveAttribute("data-look", "silicium", { timeout: 10_000 });
+    await page.goto("./#/profil");
+    await expect(page.locator(".pf-avatar .lk canvas")).toBeVisible();
+    await expect(page.locator(".pf-avatar img")).toBeVisible();
+    await expect(page.getByRole("radio", { name: "Silicium" })).toBeChecked();
+    await page.getByRole("radio", { name: "Silicium" }).press("ArrowRight");
+    await expect(page.getByRole("radio", { name: "Réseau" })).toBeChecked();
+    await expect(page.getByRole("radio", { name: "Réseau" })).toBeFocused();
+    await page.getByRole("radio", { name: "Aucun" }).click();
+    await page.getByRole("button", { name: "Retirer" }).click();
+    await page.reload();
+    await expect(page.getByRole("radio", { name: "Aucun" })).toBeChecked();
+    await expect(worn(".pf-avatar")).toHaveAttribute("data-look", "");
+    await noSideScroll(page);
+  });
+
   test("examen 1 réussi : pas d'univers, retour à l'accueil", async ({ page }) => {
     await pass(page, 1);
     await expect(page.locator(".home")).toBeVisible();

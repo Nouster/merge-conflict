@@ -1,7 +1,9 @@
 // #551 Le look de l'avatar : l'effet animé gagné avec un univers, dessiné derrière la photo.
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
+import { avatar } from "./profile";
 import type { Won } from "./setupcore";
+import { currentLook } from "./setupkit";
 
 const SIZE = 240, C = SIZE / 2;
 /** Une image du look à l'instant `T` (s), l'avatar au centre. */
@@ -63,4 +65,11 @@ export function lookCanvas(u: Won): HTMLCanvasElement {
     requestAnimationFrame(loop);
   });
   return cv;
+}
+
+/** #552 L'avatar et son look (par défaut celui du joueur ; `null` : aucun). Sans look, l'avatar garde son cadre habituel. */
+export function lookAvatar(size: number, u: Won | null = currentLook() ?? null): HTMLElement {
+  const box = h("span", { class: u ? "lk has" : "lk", "data-look": u?.id ?? "", style: `--lm: ${Math.round(size * 0.35)}px` }, avatar(size));
+  if (u) box.append(lookCanvas(u));
+  return box;
 }
