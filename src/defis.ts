@@ -1,8 +1,6 @@
-// #214 #475 Vrai ou faux des notions : l'état enregistré. Il se joue seulement dans le pipeline de la page Notions ; les fiches se lisent.
-import type { FicheData } from "virtual:fiches";
+// #214 #475 Test des notions : l'état enregistré. Il se joue seulement dans le pipeline de la page Notions ; les fiches se lisent.
 import { IS_DEVELOP } from "./env";
 import { vibrate } from "./fx";
-import { sound } from "./audio";
 import { answer, canAnswer, cardKey, emptyDefis, parseDefis, release, statusOf, takeBonus, type AnswerResult, type DefisState } from "./defiscore";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:defis:v1" : "merge-conflict:defis:v1";
@@ -49,14 +47,13 @@ export function takeBonusTokens(room: number): number {
 
 export const defiStatus = (theme: string, mot: string) => statusOf(loadDefis(), cardKey(theme, mot));
 
-/** Une réponse au vrai ou faux : enregistrée tout de suite, avec son bruit et sa vibration (les mêmes que dans les grilles). `null` si la notion ne peut plus être testée. */
-export function answerDefi(theme: string, f: FicheData, idx: number, choice: "vrai" | "faux"): AnswerResult | null {
-  const key = cardKey(theme, f.mot);
+/** Une réponse au QCM : enregistrée tout de suite, avec sa vibration (le son est joué par la page). `null` si la notion ne peut plus être testée. */
+export function answerDefi(theme: string, mot: string, ok: boolean, flash: boolean): AnswerResult | null {
+  const key = cardKey(theme, mot);
   const before = loadDefis();
   if (!canAnswer(before, key)) return null;
-  const r = answer(before, key, idx, choice, f.defis);
+  const r = answer(before, key, ok, flash);
   saveDefis(r.state);
-  sound.sfx(r.ok ? "hit" : "miss");
-  vibrate(r.ok ? 25 : [40, 30, 40]);
+  vibrate(ok ? 25 : [40, 30, 40]);
   return r;
 }
