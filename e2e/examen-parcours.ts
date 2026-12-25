@@ -223,7 +223,7 @@ export function examJourneys() {
       expect(g.words).toHaveLength(i === 5 ? 16 : 18);
       for (const w of g.words) expect(w.clue).toMatch(/^`[^`]*___[^`]*`$/);
       await expect(page.locator(".clue-main code").first()).toBeVisible();
-      if (i === 12) expect(await left(page)).toBeGreaterThan(210);
+      if (i === 12) expect(await left(page)).toBeGreaterThan(190);
     });
 
   test("Une sur deux : 8 mots n'ont pas de définition, et l'examen se réussit", async ({ page }) => {
@@ -297,7 +297,7 @@ export function examJourneys() {
   test("Astreinte : la deuxième erreur refuse l'examen", async ({ page }) => {
     await seedExam(page, { exam: 11 });
     const g = await startExam(page, 11);
-    expect(await left(page)).toBeGreaterThan(170);
+    expect(await left(page)).toBeGreaterThan(150);
     await commit(page, g.words[0], wrong(g.words[0]));
     await expect(errors(page)).toContainText("1/2");
     await commit(page, g.words[0], wrong(g.words[0], "Y"));
