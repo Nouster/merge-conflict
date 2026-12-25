@@ -2690,3 +2690,9 @@ html.reduce-motion .typing.merging .push-bar.nudge { animation: none; opacity: 1
 .testbar .btn { display: block; margin: .35rem 0 0 auto; min-height: 44px; font-size: .75rem; }
 .pf-test > .btn { margin-top: .5rem; margin-right: .5rem; }
 .pf-test select { min-height: 44px; background: var(--bg2); color: inherit; border: 1px solid var(--bg3); border-radius: 6px; padding: 0 .5rem; }
+
+/* #555 Définition en code seul : un bloc sur plusieurs lignes, le numéro à sa gauche */
+code.code-block { display: block; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+.clue-text:has(code.code-block) { display: flex; align-items: flex-start; gap: .4em; }
+.clue-text > code.code-block, .clue-text .hf-clue:has(code.code-block) { flex: 1; min-width: 0; margin: 0; }
+.typing .clue-text:has(code.code-block) { max-height: none; }

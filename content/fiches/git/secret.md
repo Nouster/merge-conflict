@@ -2,7 +2,7 @@
 mot: SECRET
 titre: Secret dans le dépôt
 niveau: 3
-voir_aussi: [FUITE, ROTATION, FILTER, TOKEN]
+voir_aussi: [FILTER, TOKEN]
 docs:
   - titre: GitHub – Supprimer des données sensibles d'un dépôt
     url: https://docs.github.com/fr/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository

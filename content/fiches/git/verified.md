@@ -2,7 +2,7 @@
 mot: VERIFIED
 titre: Verified
 niveau: 3
-voir_aussi: [SIGNATURE, GPG, PROTECTION, CLE]
+voir_aussi: [SIGNATURE, GPG, PROTECTION]
 docs:
   - titre: GitHub – À propos de la vérification des signatures
     url: https://docs.github.com/fr/authentication/managing-commit-signature-verification/about-commit-signature-verification
