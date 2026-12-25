@@ -3,6 +3,9 @@
 import { h } from "./dom";
 import { octicon, type Octicon } from "./octicons";
 import { active } from "./setupkit";
+import { wonById } from "./setupcore";
+import { flyWon } from "./wonfx";
+import { RISE_MS } from "./wonsound";
 import { FINALES } from "./mergefx";
 
 const ICONS: [Octicon, string][] = [
@@ -46,6 +49,8 @@ const SHAPE: Record<string, (i: number) => string> = {
 export interface FlightHooks {
   /** Une note douce (hauteur MIDI), dans `delay` ms. */
   note(midi: number, delay: number): void;
+  /** Univers gagnés (#551) : le son de l'arrivée `i`, dans `delay` ms, à la place des notes. */
+  point(i: number, delay: number): void;
   /** Une icône arrive : `share` points de plus au score. */
   land(share: number): void;
 }
@@ -64,11 +69,11 @@ export function flyPoints(cells: Element[], pill: HTMLElement, pts: number, mult
   });
   if (pts) layer.append(tag);
   window.setTimeout(() => tag.remove(), 900);
-  const world = active("push");
+  const world = active("push"), won = wonById(world);
 
   const n = ICONS.length, step = 75, start = 100, landAt = 820;
   let landed = 0;
-  ICONS.forEach(([name, color], i) => {
+  const flyIcon = (i: number, name: Octicon, color: string) => {
     const p = from[i % from.length];
     const dx = to.x - p.x, dy = to.y - p.y;
     const side = (i % 2 ? 1 : -1) * (15 + ((i * 17) % (small ? 40 : 70)));
@@ -86,9 +91,15 @@ export function flyPoints(cells: Element[], pill: HTMLElement, pts: number, mult
       ],
       { duration: 850, delay: start + i * step, easing: "cubic-bezier(.45,0,.75,.6)", fill: "both" },
     );
-    if (i % 2 === 0) hooks.note(SCALE[i / 2], start + i * step + landAt);
+    return sq;
+  };
+  if (won) flyWon(layer, won.id, from, to, n, start, step, landAt);
+  ICONS.forEach(([name, color], i) => {
+    const sq = won ? null : flyIcon(i, name, color);
+    if (won) hooks.point(i, start + i * step + landAt);
+    else if (i % 2 === 0) hooks.note(SCALE[i / 2], start + i * step + landAt);
     window.setTimeout(() => {
-      sq.remove();
+      sq?.remove();
       // Parts entières dont la somme fait exactement `pts`
       const total = Math.round((pts * (i + 1)) / n);
       hooks.land(total - landed);
@@ -131,7 +142,7 @@ export function mergeFinale(cells: HTMLElement[], pill: HTMLElement, bonus: numb
     if (!pill.isConnected) return;
     const world = active("merge");
     if (world !== "git") {
-      hooks.rise(1600);
+      hooks.rise(wonById(world) ? HIT_AT - BRANCHES_AT - RISE_MS : 1600);
       return FINALES[world](layer, cells, pill, HIT_AT - BRANCHES_AT);
     }
     const to = center(pill), small = window.innerWidth < 700;
