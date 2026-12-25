@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Steady Tutorial
 
+- fix: Duel result buttons (rematch, share) now use the game's shared button style.
 - fix: Exam buttons (start, pass, fail) now use the same main button as the rest of the game.
 - feat: Git level 3 clues are now pure code: commands, config files and terminal output, with new words in grids 2, 4 and 5.
 - feat: Three new parts on your Setup: Combo, Merge and Cascade. Each world now has its own streak icon, its own final merge and its own explosions when words connect, with new sounds for some of them
