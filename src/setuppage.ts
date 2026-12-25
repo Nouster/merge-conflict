@@ -309,7 +309,7 @@ function pageA(): HTMLElement {
       const on = eq(slot) === it.id, own = owns(it);
       const need = it.won ? `verrouillée, se débloque avec l'examen ${examOf(it)}` : `verrouillée, ${fmt(it.price)} points`;
       const b = h("button", { class: `notion${on && it.id !== "git" ? " ok" : own ? "" : " off"}${on ? " eq" : ""}${pick === it ? " on" : ""}`, type: "button", style: `--c: ${slotOf(slot).color}`, "data-id": it.id, "aria-label": `${it.name}, ${it.line.toLowerCase()}, ${on ? "branchée" : own ? "débloquée" : need}`, onclick: () => tap(it) },
-        h("span", { class: "np-die" }, art(it), h("span", { class: "np-name" }, it.name)), own ? null : padlock(), h("span", { class: `su-tag${!own && !it.won && it.price <= w ? " can" : ""}` }, on ? "✓" : own ? "" : it.won ? "examen" : fmt(it.price)));
+        h("span", { class: "np-die" }, art(it), h("span", { class: "np-name" }, it.name)), own ? null : padlock(), h("span", { class: `su-tag${own ? "" : it.won ? " exam" : it.price <= w ? " can" : ""}` }, on ? "✓" : own ? "" : it.won ? "grille d'examen" : fmt(it.price)));
       return h("li", {}, b);
     }));
     card.style.setProperty("--c", slotOf(slot).color);
@@ -334,8 +334,8 @@ function pageA(): HTMLElement {
     solder = null;
     info.replaceChildren(
       h("p", { class: "su-world" }, uniOf(it.id).name),
-      h("div", { class: "su-name" }, h("h2", {}, it.name), on ? h("span", { class: "su-on" }, "✓ branchée") : owns(it) ? h("span", { class: "su-on", style: "color: var(--muted)" }, "débloquée") : it.won ? h("span", { class: "su-on", style: "color: var(--muted)" }, "verrouillée") : h("span", { class: `su-price${far ? " far" : ""}` }, `${fmt(it.price)} pts`)),
-      it.won && !owns(it) ? h("p", { class: "su-exam" }, `Réussis l'examen ${examOf(it)} pour la débloquer`) : "");
+      h("div", { class: "su-name" }, h("h2", {}, it.name), on ? h("span", { class: "su-on" }, "✓ branchée") : owns(it) ? h("span", { class: "su-on", style: "color: var(--muted)" }, "débloquée") : it.won ? "" : h("span", { class: `su-price${far ? " far" : ""}` }, `${fmt(it.price)} pts`)),
+      it.won && !owns(it) ? h("p", { class: "su-exam" }, "Récompense : grille d'examen") : "");
     // pendant la revue des puces (`it` n'est pas la puce choisie), pas de bouton : il souderait une autre puce
     if (owns(it) || it.won || far || it !== pick) return;
     solder = solderButton({

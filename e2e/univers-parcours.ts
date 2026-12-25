@@ -45,7 +45,7 @@ export function wonWorldJourneys() {
     await expect(page).toHaveURL(/#\/setup$/);
     await expect(page.locator(".won")).toHaveCount(0);
     await expect(page.locator(".su-info")).toContainText("Salle blanche");
-    expect(await trayIds(page)).toEqual(["silicium", "git", "prod", "os98", "zero", "kernel"]);
+    expect(await trayIds(page)).toEqual(["silicium", "git", "prod", "os98", "zero", "kernel", "reseau", "ia", "quantique"]);
     await expect(page.locator("html")).toHaveAttribute("data-uni", "git"); // rien n'est branché d'office
     await expect(plugAll(page)).toHaveText(/brancher Silicium\s*8 puces/);
     await expect(plugAll(page)).not.toHaveAttribute("aria-disabled", "true");
@@ -142,10 +142,10 @@ export function wonWorldJourneys() {
     expect(await trayIds(page)).toEqual(["git", "prod", "os98", "zero", "kernel", "silicium", "reseau", "ia", "quantique"]);
     const locked = page.locator('.su-tray .notion[data-id="silicium"]');
     await expect(locked).toHaveClass(/\boff\b/);
-    await expect(locked.locator(".su-tag")).toHaveText("examen");
+    await expect(locked.locator(".su-tag")).toHaveText("grille d'examen");
     await expect(locked).toHaveAccessibleName(/se débloque avec l'examen Développeur·se/);
     await locked.click();
-    await expect(page.locator(".su-exam")).toHaveText("Réussis l'examen Développeur·se pour la débloquer");
+    await expect(page.locator(".su-exam")).toHaveText("Récompense : grille d'examen");
     await expect(page.locator(".su-buy")).toHaveCount(0);
     await expect(plugAll(page)).toHaveCount(0);
     await noSideScroll(page);

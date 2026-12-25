@@ -6,7 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Steady Tutorial
 
-- feat: The Setup now shows the chips of the secret worlds you have not won yet, locked, with the promotion exam that unlocks them
+- feat: The Setup now shows the chips of the secret worlds you have not won yet, locked, marked as exam grid rewards
 - fix: The profile no longer shows the outdated note under your avatar settings
 - fix: Duel result buttons (rematch, share) now use the game's shared button style. The rematch button reads `git revert`.
 - feat: Each secret world now gives your avatar an animated look. It is applied when you plug the world in, and you can pick another one, or none, in your profile. It also shows around your picture in the top bar
