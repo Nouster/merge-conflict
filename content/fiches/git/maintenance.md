@@ -2,7 +2,7 @@
 mot: MAINTENANCE
 titre: git maintenance
 niveau: 3
-voir_aussi: [REPACK, SCALAR, PACKFILE, MONOREPO]
+voir_aussi: [REPACK, SCALAR]
 docs:
   - titre: Documentation Git – git maintenance
     url: https://git-scm.com/docs/git-maintenance

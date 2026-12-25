@@ -2,7 +2,7 @@
 mot: FILTER
 titre: git filter-repo
 niveau: 3
-voir_aussi: [SECRET, FUITE, REECRITURE, FORCEPUSH]
+voir_aussi: [SECRET, REECRITURE, FORCEPUSH]
 docs:
   - titre: git-filter-repo – Documentation
     url: https://github.com/newren/git-filter-repo

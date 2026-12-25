@@ -85,6 +85,33 @@ export function repeatErrors(grids) {
   return errors;
 }
 
+/** #555 Niveaux dont les définitions sont en code seul, par thème. */
+export const CODE_ONLY = { git: [3] };
+export const CODE_LINES = 4;
+export const CODE_WIDTH = 38;
+
+/** Définitions et variantes Hotfix en code seul : un seul extrait, 4 lignes de 38 caractères au plus, avec `___`. */
+export function codeOnlyErrors(grids) {
+  const errors = [];
+  for (const { id, theme, level, src } of grids) {
+    if (!CODE_ONLY[theme]?.includes(level)) continue;
+    for (const w of src.words ?? [])
+      for (const text of [w.clue, ...(w.alt ?? [])]) {
+        const code = /^`([^`]+)`$/.exec(text)?.[1];
+        const lines = code?.split("\n") ?? [];
+        const bad = !code
+          ? "en code seul (un seul extrait entre accents graves)"
+          : !code.includes("___")
+            ? "avec « ___ » à la place de la réponse"
+            : lines.length > CODE_LINES || lines.some((l) => l.length > CODE_WIDTH)
+              ? `en ${CODE_LINES} lignes de ${CODE_WIDTH} caractères au plus`
+              : null;
+        if (bad) errors.push(`${id} : « ${w.answer} » attend une définition ${bad}`);
+      }
+  }
+  return errors;
+}
+
 /** #514 Types permis pour le nom de branche d'une grille, et longueur maximale (sauf la grille 1 du niveau 1, jamais proposée comme suivante). */
 export const BRANCH_TYPES = ["feat", "fix", "docs", "test", "perf", "refactor", "chore", "ci", "build"];
 export const BRANCH_MAX = 13;

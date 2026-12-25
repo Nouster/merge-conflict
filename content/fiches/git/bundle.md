@@ -2,7 +2,7 @@
 mot: BUNDLE
 titre: Bundle
 niveau: 3
-voir_aussi: [CLONE, PACKFILE, PUSH, DEPOT]
+voir_aussi: [CLONE, PUSH, DEPOT]
 docs:
   - titre: Documentation Git – git bundle
     url: https://git-scm.com/docs/git-bundle
