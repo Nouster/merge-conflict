@@ -138,9 +138,9 @@ test("HUD : score, combo, jetons et erreurs se mettent à jour ; une erreur apr�
   await expect(page.locator(".hud-pop.bad")).toHaveCount(0, { timeout: 3000 });
 });
 
-test("promotion en partie : bulle « ⬆ Promu Alternant·e · v2.0.0 » sous l'avatar 4 s, badge mis à jour, pas de carte", async ({ page }) => {
+test("#550 seuil atteint en partie : bulle « Examen Alternant·e · prêt » sous l'avatar 4 s, une seule fois, le grade attend l'examen", async ({ page }) => {
   const first = ordered(g1)[0];
-  // 24 notions : la 25e (le mot résolu) fait passer Alternant·e
+  // 24 notions : la 25e (le mot résolu) ouvre l'examen Alternant·e
   const unlocked: Record<string, string[]> = {};
   let left = 24;
   for (const theme of ["poo", "sql", "git"]) {
@@ -156,15 +156,16 @@ test("promotion en partie : bulle « ⬆ Promu Alternant·e · v2.0.0 » sous l'
   await solveWord(page, g1, first);
   const bub = page.locator(".ab-bub");
   await expect(bub).toHaveAttribute("role", "status");
-  await expect(bub).toHaveText("⬆ Promu Alternant·e · v2.0.0");
-  await expect(av.locator(".ab-gt")).toHaveText("v2.0.0");
-  await expect(av).toHaveClass(/glow/);
-  await expect(av).toHaveAttribute("aria-label", /Alternant·e v2\.0\.0/);
+  await expect(bub).toHaveText("Examen Alternant·e · prêt");
+  await expect(av).toHaveAttribute("aria-label", /Stagiaire v1\./);
   await expect(page.locator(".promo")).toHaveCount(0);
   // la bulle est sous l'avatar, alignée à droite
   const [ab, bb] = await Promise.all([av.boundingBox(), bub.boundingBox()]);
   expect(bb!.y).toBeGreaterThan(ab!.y + ab!.height - 1);
   await expect(bub).toHaveCount(0, { timeout: 5000 });
+  await solveWord(page, g1, ordered(g1)[1]);
+  await page.waitForTimeout(400);
+  await expect(bub).toHaveCount(0);
 });
 
 test("Hotfix : le chrono remplace le sous-titre dans la barre, ‹ propose d'abandonner", async ({ page }) => {

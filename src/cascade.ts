@@ -24,6 +24,8 @@ export interface Link {
 }
 export interface CascadeHost {
   root: HTMLElement;
+  /** #550 Examen : les effets, sans annoncer de points. */
+  quiet?: boolean;
   fx: FxLayer;
   cells: Map<string, CascadeCell>;
   words: CascadeWord[];
@@ -131,7 +133,7 @@ export class Cascade {
         { class: `cx-tag t${Math.min(n, 6)}`, "aria-hidden": "true" },
         mergeIcon(),
         `merge ${commits(n)} `,
-        h("b", {}, `+${cascadePoints(n, m)}`),
+        this.g.quiet ? null : h("b", {}, `+${cascadePoints(n, m)}`),
         h("span", { class: "dots" }, ...Array.from({ length: n }, () => h("i"))),
       );
       this.g.fx.el.append(el);
@@ -277,7 +279,7 @@ export class Cascade {
     other.cells.forEach((k, j) => this.glow(cells.get(k)!.el, `cx-glow cxw-${world}`, 1, 460, Math.abs(j - from) * 45));
     shake(fx.el.parentElement!, [0, 1, -0.8, 0.5, 0], 1.5 + i * 1.3, 260);
 
-    if (pts) {
+    if (pts && !this.g.quiet) {
       const b = fx.rel(cell.el);
       fx.float(`+${pts}`, "#ffb454", { x: b.left - 4, y: b.top - 14 }, score);
       window.setTimeout(() => this.g.land(pts), LAND);
@@ -375,7 +377,7 @@ export class Cascade {
       "div",
       { class: `cx-stamp${still ? " still" : ""}${rare ? " rare" : ""}` },
       n >= OCTOPUS ? h("span", { class: "cx-name" }, mergeIcon(), rare ? "cthulhu merge" : "octopus merge") : null,
-      h("span", { class: "cx-sub" }, `${commits(n)} `, h("b", {}, `+${cascadePoints(n, mult)}`)),
+      h("span", { class: "cx-sub" }, `${commits(n)} `, this.g.quiet ? null : h("b", {}, `+${cascadePoints(n, mult)}`)),
     );
     fx.el.append(el);
     const place = (mid: number, size: number, room: number) => Math.max(0, Math.min(room - size, mid - size / 2));

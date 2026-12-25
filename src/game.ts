@@ -142,6 +142,19 @@ export interface HotfixHooks {
   onSolved: () => void;
   /** Retour à l'accueil demandé (flèche) : hotfix.ts demande confirmation. */
   onBack: () => void;
+  /** #550 Examen de promotion : une grille sans points ni jetons, avec sa propre règle. */
+  exam?: ExamHooks;
+}
+
+export interface ExamHooks {
+  /** « git merge --abort » maintenu : l'examen est refusé. */
+  abort: () => void;
+  /** Ce que dit le commit : les lettres fausses, juste ou faux, ou toute la grille d'un coup. */
+  check: "letter" | "word" | "all";
+  /** « Plan perdu » : ordre des définitions (indices des mots), nommées A, B, C… et plus reliées aux cases. */
+  order?: number[];
+  /** « Copie à corriger » : ce qui est écrit à la place de chaque mot (vide : le mot est juste). */
+  prefill?: string[];
 }
 /** #443 Scanner du linter : écart entre deux lettres, et durée des couleurs vives (ms, comme lint-ok et lint-ko dans style.css). */
 const LINT_STEP = 130;
@@ -245,6 +258,7 @@ export class Game {
     const rules = rulesFor(grid.level);
     // Hotfix : mêmes règles que le niveau, jetons selon le grade
     this.rules = hotfix ? { ...rules, tokens: hotfix.tokens } : opts.tokens !== undefined ? { ...rules, tokens: opts.tokens } : rules;
+    if (hotfix?.exam) this.rules = { ...this.rules, check: hotfix.exam.check === "letter" ? "letter" : "word", penalty: 0 };
     this.tokens = this.rules.tokens;
     this.root = h("div", { class: hotfix ? "game hotfix" : "game" });
     this.build();
@@ -322,7 +336,7 @@ export class Game {
   private elapsedMs = () => Math.round(this.elapsedBase + performance.now() - this.startedAt);
 
   /** #273 L'état de la grille en cours. */
-  private snapshot(): GameSave {
+  snapshot(): GameSave {
     const cells: GameSave["cells"] = {};
     for (const [k, c] of this.cells) cells[k] = [c.value, c.state, c.revealed ? 1 : 0];
     return {
@@ -383,6 +397,13 @@ export class Game {
     return stored === null ? worthSaving(now) : stored !== this.baseline;
   }
 
+  /** #550 Reprend un examen en pause ; faux si l'état ne correspond pas à cette grille. */
+  resumeFrom(raw: unknown): boolean {
+    const s = parseSave(raw, [...this.cells.keys()], this.words.length);
+    if (s) this.applySave(s);
+    return s !== null;
+  }
+
   /** #273 Remet la grille comme le joueur l'avait laissée, sans animation ni points. */
   private applySave(s: GameSave) {
     this.score = s.score;
@@ -440,9 +461,11 @@ export class Game {
     this.refreshValidate();
     const cur = this.words[s.current.word];
     if (this.words.every((w) => w.solved)) {
-      if (this.mysteryFound) this.finish(0);
+      if (this.hotfix) this.hotfix.onSolved();
+      else if (this.mysteryFound) this.finish(0);
       else this.askMystery(0);
     } else if (cur) this.selectWord(cur.solved ? (this.words.find((w) => !w.solved)?.index ?? 0) : cur.index, cur.cells.includes(s.current.cell) ? s.current.cell : undefined);
+    if (this.hotfix?.exam) return this.say("Examen repris là où tu l'avais laissé.");
     this.flashGauge("Grille reprise", "up");
     this.say("Grille reprise là où tu l'avais laissée.");
   }
@@ -537,7 +560,7 @@ export class Game {
   }
 
   private get hasAbortButton() {
-    return !this.hotfix && !this.opts.branch;
+    return Boolean(this.hotfix?.exam) || (!this.hotfix && !this.opts.branch);
   }
 
   /** #273 Abandonner est la remise à zéro voulue : rien n'est gardé. */
@@ -586,6 +609,63 @@ export class Game {
     const next = this.words.find((w) => !w.solved);
     if (next) this.selectWord(next.index);
   }
+
+  // ───────────────────────────── #550 examens
+
+  /** « Copie à corriger » : la grille arrive remplie, avec des mots faux. */
+  private prefill(wrong: string[]) {
+    const put = (key: string, letter: string) => {
+      const c = this.cells.get(key)!;
+      c.value = letter;
+      c.state = "filled";
+      this.paintCell(c);
+    };
+    for (const c of this.cells.values()) put(c.key, c.answer);
+    for (const w of this.words) if (wrong[w.index]) w.cells.forEach((key, i) => put(key, wrong[w.index][i]));
+  }
+
+  /** « Plan perdu » : la définition affichée, à part du mot sélectionné dans la grille. */
+  private clueAt = 0;
+  private clueLetter = (at: number) => String.fromCharCode(65 + at);
+
+  /** ‹ › de la barre : le mot suivant, ou la définition suivante quand elles ne sont plus reliées aux cases. */
+  private turn(step: number) {
+    const order = this.hotfix?.exam?.order;
+    if (!order) return this.nextWord(step);
+    for (let s = 1; s <= order.length; s++) {
+      const at = (this.clueAt + step * s + order.length * order.length) % order.length;
+      if (this.words[order[at]].solved) continue;
+      this.clueAt = at;
+      break;
+    }
+    this.paintSelection();
+  }
+
+  /** « Un seul commit » : toute la grille est vérifiée d'un coup. */
+  private commitAll() {
+    const cells = [...this.cells.values()];
+    const missing = cells.filter((c) => !c.value).length;
+    if (missing) return this.showToast(`Remplis toute la grille avant de commit (${missing} case${missing > 1 ? "s" : ""} vide${missing > 1 ? "s" : ""}).`);
+    const attempt = cells.map((c) => c.value).join("");
+    if (attempt === this.lastGrid) return this.showToast("Tu as déjà proposé cette grille : modifie-la avant un nouveau commit.");
+    this.lastGrid = attempt;
+    sound.sfx("keyenter");
+    const wrong = this.words.filter((w) => w.cells.some((key) => this.cells.get(key)!.value !== this.cells.get(key)!.answer)).length;
+    if (!wrong) {
+      this.frozen = true; // la grille est juste : les mots se valident un à un
+      const left = this.words.filter((w) => !w.solved); // une reprise peut en avoir déjà validé
+      left.forEach((w, i) => window.setTimeout(() => this.root.isConnected && this.solve(w), i * 160));
+      return;
+    }
+    this.addError();
+    sound.sfx("err");
+    vibrate([40, 30, 40]);
+    const msg = `Build failing : ${wrong} mot${wrong > 1 ? "s" : ""} faux dans la grille.`;
+    this.showToast(`<span class="danger">${msg}</span>`);
+    this.say(msg);
+    this.hotfix?.onWord(false, this.current.word);
+  }
+  private lastGrid = "";
 
   /** Mots pas trouvés, pour le post-mortem. */
   missedWords() {
@@ -671,9 +751,10 @@ export class Game {
       tokens: h("strong", {}, ""),
       errors: h("strong", {}, "0"),
     };
-    if (!this.hotfix) {
+    if (!this.hotfix || this.hotfix.exam) {
       this.cascade = new Cascade({
         root: this.root,
+        quiet: Boolean(this.hotfix?.exam),
         fx: this.fx,
         cells: this.cells,
         words: this.words,
@@ -724,7 +805,7 @@ export class Game {
     );
     const hud = h(
       "div",
-      { class: "hud stats", role: "status", "aria-label": "Score, combo, jetons et erreurs" },
+      { class: "hud stats", role: "status", "aria-label": this.hotfix?.exam ? "Règle et erreurs" : "Score, combo, jetons et erreurs" },
       h("button", { type: "button", class: "stat hc hc-score", "data-tip": "score" }, h("span", { class: "muted" }, "score "), this.stats.score),
       h(
         "button",
@@ -744,7 +825,9 @@ export class Game {
     this.setupHudTips(hud);
     // Hotfix et tutoriel gardent leur propre sortie (‹, « Passer »)
     if (this.hasAbortButton) {
-      this.abortHold = abortButton(() => !this.finished && !this.frozen && !this.cardPending, () => this.abandon());
+      const ready = () => !this.finished && !this.frozen && !this.cardPending;
+      const exam = this.hotfix?.exam;
+      this.abortHold = exam ? abortButton(ready, exam.abort, "l'examen", "merge annulé · examen refusé") : abortButton(ready, () => this.abandon());
       hud.append(this.abortHold.el);
     }
     this.logCount = h("span", {}, "0");
@@ -771,10 +854,10 @@ export class Game {
     const clueNav = h(
       "div",
       { class: "cluebar" },
-      h("button", { class: "icon", "aria-label": "Définition précédente", onclick: () => this.nextWord(-1) }, "‹"),
+      h("button", { class: "icon", "aria-label": "Définition précédente", onclick: () => this.turn(-1) }, "‹"),
       this.hotfix?.ring ?? null,
       h("div", { class: "clue-main" }, this.clueBar, h("div", { class: "clue-foot" }, this.buildGauge(), this.debug.button)),
-      h("button", { class: "icon clue-next", "aria-label": "Définition suivante", onclick: () => this.nextWord(1) }, "›"),
+      h("button", { class: "icon clue-next", "aria-label": "Définition suivante", onclick: () => this.turn(1) }, "›"),
       this.debug.panel,
     );
 
@@ -816,7 +899,8 @@ export class Game {
     this.typingObserver.observe(this.typing);
 
     // Définitions
-    const list = (dir: Dir, label: string) =>
+    const order = this.hotfix?.exam?.order;
+    const list = (words: WordState[], label: string) =>
       h(
         "div",
         { class: "clue-list" },
@@ -824,13 +908,17 @@ export class Game {
         h(
           "ol",
           {},
-          ...this.words
-            .filter((w) => w.dir === dir)
-            .map((w) => {
+          ...words
+            .map((w, at) => {
+              const show = () => {
+                if (!order) return w.solved ? this.showFact(w) : this.selectWord(w.index);
+                this.clueAt = at;
+                this.paintSelection();
+              };
               const li = h(
                 "li",
-                { onclick: () => (w.solved ? this.showFact(w) : this.selectWord(w.index)) },
-                h("span", { class: "n" }, String(w.number)),
+                { onclick: show },
+                h("span", { class: "n" }, order ? this.clueLetter(at) : String(w.number)),
                 // #173 Hotfix : chaque définition porte la couleur et l'identifiant de sa branche
                 this.hotfix ? h("span", { class: "hf-dot", style: `--c: ${themeColor(w.theme)}`, title: w.theme, "aria-hidden": "true" }) : null,
                 h("span", { html: clueHtml(w.clue) }),
@@ -870,13 +958,15 @@ export class Game {
           { class: "side" },
           this.hotfix ? null : h("p", { class: "rules muted" }, h("strong", {}, `${this.rules.name} · ${g.title}. `), this.rules.summary),
           this.hotfix ? null : h("p", { class: "rules muted stars-rules" }, h("strong", {}, "Checks : "), "grille finie · 2 erreurs au plus · merge final trouvé avant d'avoir validé tous les mots"),
-          list("across", "Horizontal →"),
-          list("down", "Vertical ↓"),
+          ...(order
+            ? [list(order.map((i) => this.words[i]), "Définitions")]
+            : [list(this.words.filter((w) => w.dir === "across"), "Horizontal →"), list(this.words.filter((w) => w.dir === "down"), "Vertical ↓")]),
           h("div", { class: "log-wrap", id: "git-log" }, h("h3", {}, "git log"), this.logList),
         ),
       ),
       this.live,
     );
+    if (this.hotfix?.exam?.prefill) this.prefill(this.hotfix.exam.prefill);
     this.refreshStats();
   }
 
@@ -927,21 +1017,31 @@ export class Game {
       cell.el.classList.toggle("in-word", w.cells.includes(cell.key));
       cell.el.classList.toggle("selected", cell.key === this.current.cell);
     }
-    for (const word of this.words) word.clueEl?.classList.toggle("active", word.index === w.index);
+    // #550 « Plan perdu » : la définition affichée ne dit rien du mot sélectionné
+    const order = this.hotfix?.exam?.order;
+    const shown = order ? this.words[order[this.clueAt]] : w;
+    for (const word of this.words) word.clueEl?.classList.toggle("active", word.index === shown.index);
+    const clue = order && shown.solved ? `<s class="muted">${clueHtml(shown.clue)}</s>` : clueHtml(shown.clue);
     this.clueBar.innerHTML = this.hotfix
-      ? `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> <span class="hf-clue"><span class="hf-th" style="--c: ${themeColor(w.theme)}">${escapeHtml(w.theme)}</span>${clueHtml(w.clue)}</span>`
+      ? `<span class="n">${order ? this.clueLetter(this.clueAt) : this.wordLabel(w)}</span> <span class="hf-clue"><span class="hf-th" style="--c: ${themeColor(shown.theme)}">${escapeHtml(shown.theme)}</span>${clue}</span>`
       : `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clueHtml(w.clue)}`;
     this.refreshValidate();
     this.keepCellVisible();
     // On fait défiler la liste des définitions seulement quand elle a sa propre barre de défilement (écran large),
     // jamais la page entière : sur mobile la grille doit rester visible.
-    const side = w.clueEl?.closest<HTMLElement>(".side");
-    if (side && w.clueEl && side.scrollHeight > side.clientHeight + 1) {
-      const top = w.clueEl.getBoundingClientRect().top - side.getBoundingClientRect().top + side.scrollTop;
-      if (top < side.scrollTop || top + w.clueEl.offsetHeight > side.scrollTop + side.clientHeight)
+    const clueEl = shown.clueEl;
+    const side = clueEl?.closest<HTMLElement>(".side");
+    if (side && clueEl && side.scrollHeight > side.clientHeight + 1) {
+      const top = clueEl.getBoundingClientRect().top - side.getBoundingClientRect().top + side.scrollTop;
+      if (top < side.scrollTop || top + clueEl.offsetHeight > side.scrollTop + side.clientHeight)
         side.scrollTop = top - side.clientHeight / 3;
     }
     this.refreshCascade();
+  }
+
+  /** « 3→ » ; sans numéro quand les définitions ne sont plus reliées aux cases (#550). */
+  private wordLabel(w: WordState) {
+    return this.hotfix?.exam?.order ? "ce mot" : `${w.number}${w.dir === "across" ? "→" : "↓"}`;
   }
 
   /** #481 Pastille du bonus à côté du mot sélectionné ; cachée pendant la saisie du merge final et sa fête. */
@@ -1284,7 +1384,7 @@ export class Game {
   private refreshValidate() {
     if (!this.validateBtn) return;
     const w = this.words[this.current.word];
-    const ready = !w.solved && this.isFull(w);
+    const ready = this.hotfix?.exam?.check === "all" ? [...this.cells.values()].every((c) => c.value) : !w.solved && this.isFull(w);
     this.validateBtn.classList.toggle("ready", ready);
     this.root.querySelector(".key.enter")?.classList.toggle("ready", ready);
   }
@@ -1293,6 +1393,7 @@ export class Game {
   private validate() {
     if (this.merging) return this.nudge(); // « commit » ne sert pas au merge final
     if (this.finished || this.frozen || this.cardPending) return;
+    if (this.hotfix?.exam?.check === "all") return this.commitAll();
     const w = this.words[this.current.word];
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
     const cells = w.cells.map((c) => this.cells.get(c)!);
@@ -1303,7 +1404,7 @@ export class Game {
     if (attempt === w.answer) return this.solve(w);
     if (attempt === w.lastAttempt) return this.showToast("Tu as déjà proposé ce mot : modifie-le avant un nouveau commit.");
     w.lastAttempt = attempt;
-    const label = `${w.number}${w.dir === "across" ? "→" : "↓"}`;
+    const label = this.wordLabel(w);
     const penalty = this.rules.penalty;
     if (this.rules.check === "letter") {
       // Niveaux 1 et 2 : on montre les lettres fausses
@@ -1333,9 +1434,9 @@ export class Game {
       this.addError(penalty, 300);
       w.wordErrors = (w.wordErrors ?? 0) + 1;
       sound.sfx("err");
-      this.conflict(w, `−${penalty}`);
+      this.conflict(w, penalty ? `−${penalty}` : "✗");
       this.markConflict(w, true);
-      this.flash(w, `Conflit sur ${label} : ce mot n'est pas le bon. −${penalty}.`);
+      this.flash(w, `Conflit sur ${label} : ce mot n'est pas le bon.${penalty ? ` −${penalty}.` : ""}`);
     }
     this.hotfix?.onWord(false, w.index);
     // #206 L'autre mot de la paire tapé : la bulle tout de suite ; sinon au 2e commit faux
@@ -1361,7 +1462,8 @@ export class Game {
     if (THEMES.some((t) => t.id === w.theme)) {
       unlockNotion(w.theme, w.answer); // la fiche de ce mot devient consultable
       // #176 Historique par mot : trouvé seul, avec un jeton, ou révélé
-      recordWord(w.theme, w.answer, mode === "revealed" ? "revealed" : w.tokenUsed || anyRevealed ? "token" : "solo", w.wordErrors ?? 0);
+      // #550 « Copie à corriger » : le mot était déjà écrit, il ne prouve rien de plus
+      if (!this.hotfix?.exam?.prefill) recordWord(w.theme, w.answer, mode === "revealed" ? "revealed" : w.tokenUsed || anyRevealed ? "token" : "solo", w.wordErrors ?? 0);
     }
     checkPromotion(); // #170 monter en grade, tout de suite après le mot
     let pts = 0;
@@ -1379,7 +1481,7 @@ export class Game {
         this.bestStreak = Math.max(this.bestStreak, this.streak);
         pts = Math.round(base * this.multiplier());
         // #128 Tenir git push --force pendant 2 mots rend un jeton de debug
-        if (this.multiplier() >= SCORE.combo[SCORE.combo.length - 1] && ++this.topRun >= COMBO_TOKEN_WORDS) {
+        if (!this.hotfix?.exam && this.multiplier() >= SCORE.combo[SCORE.combo.length - 1] && ++this.topRun >= COMBO_TOKEN_WORDS) {
           this.topRun = 0;
           this.comboReward();
         }
@@ -1389,7 +1491,8 @@ export class Game {
     // #497 × le combo du mot : ×1 pour un mot aidé d'une lettre, dont le combo vient de repartir à zéro.
     const links = mode === "revealed" ? [] : (this.cascade?.links(w) ?? []);
     const linkMult = this.multiplier();
-    const linkPts = cascadePoints(links.length, linkMult);
+    if (this.hotfix?.exam) pts = 0; // #550 ni points ni jetons
+    const linkPts = this.hotfix?.exam ? 0 : cascadePoints(links.length, linkMult);
     this.score += pts + linkPts;
     // #449 Les points volent : le score affiché ne monte qu'à l'arrivée des icônes
     if (pts && !reducedMotion()) {
@@ -1514,7 +1617,7 @@ export class Game {
 
   /** `afterFx` : les étiquettes temporaires HEAD/main sont affichées, les marqueurs arrivent après elles (#108). */
   private markConflict(w: WordState, afterFx = false) {
-    const label = `${w.number}${w.dir === "across" ? "→" : "↓"}`;
+    const label = this.wordLabel(w);
     if (!w.conflict) {
       const frame = h("div", { class: "cf-frame" });
       const ours = h("span", { class: "cf-mark ours" }, "<<<<<<< HEAD");
@@ -2011,7 +2114,7 @@ export class Game {
     if (this.errors > prev.errors) {
       const chip = this.stats.errors.parentElement!;
       bump(chip);
-      if (this.prevStreak >= 1 && this.streak === 0) {
+      if (this.prevStreak >= 1 && this.streak === 0 && !this.hotfix?.exam) {
         const r = chip.getBoundingClientRect();
         const f = h("span", { class: "hud-pop bad", "aria-hidden": "true", style: `left: ${Math.round(r.left)}px; top: ${Math.round(r.bottom - 4)}px` }, "✗ combo cassé");
         document.body.append(f);

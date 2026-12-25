@@ -235,7 +235,7 @@ function repaint(glow: boolean) {
  * Promotion pendant une partie : l'anneau brille deux fois et une bulle sous l'avatar montre
  * « ⬆ Promu Alternant·e · v2.0.0 » pendant 4 s. Renvoie false s'il n'y a pas d'avatar à l'écran.
  */
-export function promoBubble(gradeName: string, gradeTag: string, color: string): boolean {
+export function promoBubble(gradeName: string, gradeTag: string, color: string, lead = "⬆ Promu "): boolean {
   const btn = [...document.querySelectorAll<HTMLElement>(".game .ab-av")].find((b) => b.isConnected && b.getClientRects().length);
   if (!btn) return false;
   repaint(true);
@@ -244,7 +244,7 @@ export function promoBubble(gradeName: string, gradeTag: string, color: string):
   const bub = h(
     "div",
     { class: "ab-bub", role: "status", style: `--g: ${color}; top: ${Math.round(r.bottom + 8)}px; right: ${Math.max(8, Math.round(innerWidth - r.right))}px` },
-    "⬆ Promu ",
+    lead,
     h("b", {}, `${gradeName} · ${gradeTag}`),
   );
   document.body.append(bub);

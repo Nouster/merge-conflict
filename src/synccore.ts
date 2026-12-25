@@ -5,6 +5,7 @@
 // et refusionner la même sauvegarde ne change rien. Chaque règle est donc un maximum, une union ou
 // « le plus récent gagne » avec un départage fixe ; jamais une addition.
 import { bonusOf, parseDefis, type CardState } from "./defiscore.ts";
+import { examOf, mergeRefusal, parseRefusals, pauseIsOver, pausedAttempt, pruneRefusals, type Refusals } from "./examcore.ts";
 import type { HotfixState, Incident, IncidentStatus } from "./hotfixcore.ts";
 import { legacyHistory, mergeHistory, parseHistory, type PointLine } from "./pointscore.ts";
 import { emptySetup, mergeSetup, parseSetup, type SetupState } from "./setupcore.ts";
@@ -15,8 +16,9 @@ import { bestHow, type WordEntry, type WordHistory } from "./wordhistorycore.ts"
  * 2 (#491) : historique des points, qu'un jeu au format 1 effacerait en renvoyant sa sauvegarde.
  * 3 (#493) : puces du Setup, qu'un jeu au format 2 effacerait de même.
  * 4 : grilles en pause, qu'un jeu au format 3 effacerait de même.
+ * 5 (#550) : examens refusés ; un jeu au format 4 donnerait aussi les grades sans examen.
  */
-export const SAVE_SCHEMA = 4;
+export const SAVE_SCHEMA = 5;
 /** Taille maximale du document côté serveur (octets). */
 export const SAVE_MAX_BYTES = 1_048_576;
 
@@ -96,8 +98,10 @@ export interface SaveDoc {
   history: PointLine[];
   /** Puces du Setup : débloquées et branchées. */
   setup: SetupState;
-  /** Parties en pause, par identifiant de grille. */
+  /** Parties en pause, par identifiant de grille ou d'examen (`exam:<grade>`). */
   pending: Record<string, Paused>;
+  /** #550 Examens refusés, par grade visé. */
+  exams: Refusals;
 }
 
 export const emptySeen = (): SeenOnce => ({ tracks: [], tips: [], met: [], helpRead: [], titles: [], merges: [], full: [], stickers: [] });
@@ -119,6 +123,7 @@ export const emptySave = (): SaveDoc => ({
   history: [],
   setup: emptySetup(),
   pending: {},
+  exams: {},
 });
 
 // ───────────────────────────── outils
@@ -233,14 +238,23 @@ function mergeChoices(a: Choices, b: Choices): Choices {
 /** Parties en pause gardées dans le compte, les plus récentes (la taille du document est limitée). */
 export const PAUSED_KEPT = 30;
 
-/** La plus récente l'emporte en entier ; à date égale, la partie finie, puis la plus longuement jouée. */
-const mergePaused = (a: Paused, b: Paused): Paused => pick(a, b, (p) => [p.at, p.save ? 0 : 1, Number(p.save?.elapsedMs) || 0]);
+/** La plus récente l'emporte en entier (un examen : d'abord la tentative la plus récente) ; à date égale, la partie finie, puis la plus longuement jouée. */
+const mergePaused = (a: Paused, b: Paused): Paused => pick(a, b, (p) => [pausedAttempt(p.save), p.at, p.save ? 0 : 1, Number(p.save?.elapsedMs) || 0]);
 
 export function capPaused(all: Record<string, Paused>): Record<string, Paused> {
-  const open = Object.entries(all).filter(([, p]) => p.save);
+  const open = Object.entries(all).filter(([id, p]) => p.save && !examOf(id)); // un examen en pause n'est jamais écarté
   if (open.length <= PAUSED_KEPT) return all;
   const dropped = new Set(open.sort(([i, a], [j, b]) => b.at - a.at || (i < j ? -1 : 1)).slice(PAUSED_KEPT).map(([id]) => id));
   return Object.fromEntries(Object.entries(all).filter(([id]) => !dropped.has(id)));
+}
+
+/**
+ * #550 Examens : un grade obtenu l'emporte sur tout, puis un refus sur la pause de la même tentative.
+ * S'applique après la fusion et à la relecture, pour que l'ordre des synchros ne change rien.
+ */
+function settleExams<T extends Pick<SaveDoc, "grade" | "exams" | "pending">>(s: T): T {
+  const exams = pruneRefusals(s.exams, s.grade);
+  return { ...s, exams, pending: Object.fromEntries(Object.entries(s.pending).filter(([id, p]) => !pauseIsOver(id, p.save, exams, s.grade))) };
 }
 
 /**
@@ -251,7 +265,7 @@ export function mergeSaves(a: SaveDoc, b: SaveDoc): SaveDoc {
   if (a.resets !== b.resets) return a.resets > b.resets ? a : b;
   const seen = Object.fromEntries((Object.keys(emptySeen()) as (keyof SeenOnce)[]).map((k) => [k, union(a.seen[k], b.seen[k])])) as unknown as SeenOnce;
   const init = a.init === "done" || b.init === "done" ? "done" : (a.init ?? b.init);
-  return {
+  return settleExams({
     schema: SAVE_SCHEMA,
     resets: a.resets,
     grids: joinRecords(a.grids, b.grids, mergeGrid),
@@ -269,7 +283,8 @@ export function mergeSaves(a: SaveDoc, b: SaveDoc): SaveDoc {
     history: mergeHistory(a.history, b.history),
     setup: mergeSetup(a.setup, b.setup),
     pending: capPaused(joinRecords(a.pending, b.pending, mergePaused)),
-  };
+    exams: joinRecords(a.exams, b.exams, mergeRefusal),
+  });
 }
 
 /** ◆ disponibles dans une sauvegarde. */
@@ -343,7 +358,7 @@ export function parseSaveDoc(raw: unknown): ParsedSave {
   const grids = mapOf(r.grids, (x) => ({ best: nat(obj(x).best), stars: Math.min(3, nat(obj(x).stars)), plays: nat(obj(x).plays) }));
   return {
     status: "ok",
-    save: {
+    save: settleExams({
       schema: SAVE_SCHEMA,
       resets: nat(r.resets),
       grids,
@@ -366,6 +381,7 @@ export function parseSaveDoc(raw: unknown): ParsedSave {
         const save = p.save && typeof p.save === "object" && !Array.isArray(p.save) ? (p.save as Raw) : null;
         return save || p.save === null ? { at: nat(p.at), save } : null;
       }),
-    },
+      exams: parseRefusals(r.exams),
+    }),
   };
 }

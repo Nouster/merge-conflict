@@ -342,7 +342,7 @@ function bounds(placed: Placed[]) {
 }
 
 /** Une tentative gloutonne : chaque mot croise un mot déjà posé, au plus compact. */
-function greedy(words: Candidate[]): Placed[] | null {
+function greedy(words: Candidate[], max?: { width: number; height: number }): Placed[] | null {
   const cells = new Map<string, { letter: string; dirs: Set<Dir> }>();
   const placed: Placed[] = [{ w: words[0], row: 0, col: 0, dir: "across" }];
   put(cells, words[0].answer, 0, 0, "across");
@@ -361,6 +361,7 @@ function greedy(words: Candidate[]): Placed[] | null {
             const x = canPlace(cells, w.answer, row, col, dir);
             if (x < 1) continue;
             const b = bounds([...placed, { w, row, col, dir }]);
+            if (max && (b.w > max.width || b.h > max.height)) continue;
             // Compact et carré : la plus petite grille, puis la moins allongée, puis le plus de croisements
             const score = b.w * b.h + Math.abs(b.w - b.h) * 2 - x * 3;
             if (!best || score < best.score) best = { p: { w, row, col, dir }, score, idx };
@@ -393,15 +394,16 @@ function numbered(placed: Placed[]): HotfixWord[] {
 /**
  * Petite grille de mots croisés construite à la volée : chaque mot croise un mot déjà posé, aucune lettre ne touche
  * un autre mot sur le côté, les cases avant et après un mot restent vides. Plusieurs mélanges, la plus compacte gagne.
+ * `max` : dimensions à ne pas dépasser (examens, #550).
  */
-export function buildCrossword(words: Candidate[], rand: () => number, tries = 40): { width: number; height: number; words: HotfixWord[] } | null {
+export function buildCrossword(words: Candidate[], rand: () => number, tries = 40, max?: { width: number; height: number }): { width: number; height: number; words: HotfixWord[] } | null {
   if (words.length < 2) return null;
   let best: { placed: Placed[]; area: number } | null = null;
   for (let t = 0; t < tries; t++) {
     // Le mot le plus long au centre d'abord, une fois sur deux : il donne plus de croisements
     const order = shuffle(words, rand);
     if (t % 2 === 0) order.sort((a, z) => z.answer.length - a.answer.length);
-    const placed = greedy(order);
+    const placed = greedy(order, max);
     if (!placed) continue;
     const b = bounds(placed);
     const area = b.w * b.h + Math.abs(b.w - b.h) * 2;
