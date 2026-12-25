@@ -125,11 +125,16 @@ test("#586 ouverture : la page suit la ligne jusqu'au grade, un geste l'arrête"
   await expect(cur).toBeInViewport();
   await expect(page.locator(".career-step.lit")).toHaveCount(await page.locator(".career-step.done").count());
   expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("BODY");
-  await page.reload();
-  await page.mouse.click(5, 300); // pendant l'attente : la ligne est posée, la page ne défile plus
+  // on rouvre le profil (un rechargement laisserait le navigateur restaurer le défilement)
+  await page.goto("./#/");
+  await page.goto("./#/profil");
+  await expect(page.locator(".pf-career")).toHaveClass(/running/);
+  await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
+  await page.mouse.click(5, 300); // un geste : la ligne est posée, la page ne défile plus
   await expect(cur).toHaveClass(/here/);
+  const y = await page.evaluate(() => window.scrollY);
   await page.waitForTimeout(1200);
-  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(y);
 });
 
 test("#586 la fête d'arrivée ne joue qu'après une promotion", async ({ page }) => {
