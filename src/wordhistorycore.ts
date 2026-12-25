@@ -19,7 +19,7 @@ export type WordHistory = Record<string, WordEntry>;
 
 const RANK: Record<How, number> = { solo: 3, token: 2, revealed: 1 };
 
-/** Clé d'un mot : `theme:MOT`, par exemple `poo:SINGLETON`. */
+/** Clé d'un mot : `theme:MOT`, par exemple `poo:SINGLETON`. MOT est l'identifiant de la notion, commun aux langues (#526). */
 export const wordKey = (theme: string, answer: string) => `${theme}:${answer}`;
 
 /** Le meilleur des deux résultats (un résultat inconnu cède toujours la place). */

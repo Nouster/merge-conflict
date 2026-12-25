@@ -1,5 +1,6 @@
 // #176 Historique par mot, gardé dans le navigateur (à part pour le site develop). Rien ne l'affiche encore.
 import { IS_DEVELOP } from "./env";
+import { notionId } from "./fiches";
 import { allUnlockedNotions } from "./notions";
 import { migrate, record, type How, type WordHistory } from "./wordhistorycore";
 
@@ -33,7 +34,7 @@ export function migrateWordHistory() {
 }
 
 export function recordWord(theme: string, answer: string, how: How, errors: number, now = Date.now()) {
-  save(record(loadWordHistory(), theme, answer, how, errors, now));
+  save(record(loadWordHistory(), theme, notionId(theme, answer), how, errors, now));
 }
 
 /** git reset --hard : l'historique repart de zéro. */

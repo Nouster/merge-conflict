@@ -3,6 +3,7 @@
 import { signedIn } from "./syncstate";
 import { ALL_GRIDS, THEMES } from "./config";
 import { h } from "./dom";
+import { gridSlot } from "./langcore";
 import { reducedMotion } from "./fx";
 import { fmtNumber } from "./runcore";
 import { duelButton } from "./duel";
@@ -24,7 +25,7 @@ const ico = (name: Octicon, cls = "oc") => h("span", { class: cls, "aria-hidden"
 const verified = (on: boolean | undefined) => (on ? h("span", { class: "lb-ok", title: "Connecté avec Google ou GitHub" }, "✓ Verified") : null);
 
 const gridLabel = (id: string) => {
-  const g = ALL_GRIDS.find((x) => x.id === id);
+  const g = ALL_GRIDS.find((x) => gridSlot(x.id) === gridSlot(id));
   return g ? `${THEMES.find((t) => t.id === g.theme)?.short ?? g.theme} · grille ${g.grid ?? 1}` : id;
 };
 

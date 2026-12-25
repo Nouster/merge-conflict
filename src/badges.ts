@@ -4,18 +4,20 @@ import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { badgeKey, earnedTiers, nextBadge, TIERS } from "./badgecore";
 import { unseenStickers } from "./seencore";
-import { loadProgress } from "./storage";
+import { tn } from "./i18n";
+import { gridSlot } from "./langcore";
+import { slotProgress } from "./storage";
 
 const SEEN_KEY = IS_DEVELOP ? "merge-conflict:develop:badges-seen:v1" : "merge-conflict:badges-seen:v1";
 
 /** L'emblème de chaque branche, sur le sticker. */
 const EMBLEM: Record<string, string> = { poo: "{ }", git: "⎇", sql: "⛁", tests: "✓", patterns: "◇", devops: "∞", web: "</>", securite: "§", iac: "▤", spring: "☘" };
 
-/** Grilles restantes par niveau d'une branche (un niveau sans grille n'existe pas). */
-export function remainingByLevel(theme: string, progress = loadProgress()): number[] {
+/** Grilles restantes par niveau d'une branche (un niveau sans grille n'existe pas). `progress` : par emplacement, toutes langues réunies. */
+export function remainingByLevel(theme: string, progress = slotProgress()): number[] {
   const out: number[] = [];
   for (let level = 1; level <= 3; level++) {
-    const ids = gridsOf(theme, level).map((g) => g.id);
+    const ids = gridsOf(theme, level).map((g) => gridSlot(g.id));
     if (ids.length) out.push(ids.filter((id) => !progress[id]).length);
   }
   return out;
@@ -41,7 +43,7 @@ function writeSeen(keys: string[]) {
 }
 
 /** Clés des stickers gagnés (« poo:contrib »). */
-function earnedKeys(progress = loadProgress()): string[] {
+function earnedKeys(progress = slotProgress()): string[] {
   return openThemes().flatMap((t) => earnedTiers(remainingByLevel(t.id, progress)).map((i) => badgeKey(t.id, i)));
 }
 
@@ -68,14 +70,14 @@ export function nextBadgeLine(theme: string): HTMLElement | null {
     { class: "muted small gg-d-badge" },
     "◉ Badge ",
     h("b", { style: `color: ${t.color}` }, TIERS[nb.tier].name),
-    ` de ${t.short} : encore ${nb.left} grille${nb.left > 1 ? "s" : ""}`,
+    tn("badge.next", nb.left, { branch: t.short }),
   );
 }
 
 /** Écran Stickers (#300, avant sur le profil) : « STICKERS DE BRANCHE · n/12 », trois stickers par branche (rond, hexagone, écusson doré). */
 export function badgesCard(): HTMLElement {
   const themes = openThemes();
-  const progress = loadProgress();
+  const progress = slotProgress();
   const earned = themes.map((t) => ({ t, tiers: earnedTiers(remainingByLevel(t.id, progress)) }));
   const keys = earned.flatMap((e) => e.tiers.map((i) => badgeKey(e.t.id, i)));
   const before = seen();

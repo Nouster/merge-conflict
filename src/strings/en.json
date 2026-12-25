@@ -1,0 +1,13 @@
+{
+  "compare.title": "Easily confused",
+  "compare.close": "Close",
+  "compare.ok": "Got it, let me fix it",
+  "compare.card": "Open the {mot} card",
+  "compare.notThis": "not to be confused with",
+  "compare.thisWord": "this word",
+  "compare.thisNotion": "this notion",
+  "compare.definition": "definition",
+  "compare.memo": "to remember it",
+  "badge.next.one": " for {branch}: {n} grid to go",
+  "badge.next.other": " for {branch}: {n} grids to go"
+}

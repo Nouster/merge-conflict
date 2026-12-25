@@ -1,11 +1,14 @@
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 // @ts-expect-error : modules du build, en JavaScript
-import { parseFiche, sectionsOf } from "./scripts/lib/fiches.mjs";
+import { PRACTICE, parseFiche, sectionsOf } from "./scripts/lib/fiches.mjs";
 // @ts-expect-error : modules du build, en JavaScript
 import { inline, renderMarkdown } from "./scripts/lib/markdown.mjs";
+// @ts-expect-error : modules du build, en JavaScript
+import { contentPath } from "./scripts/lib/langs.mjs";
+import { openLangs } from "./src/langcore.ts";
 // @ts-expect-error : modules du build, en JavaScript
 import { parseChangelog } from "./scripts/lib/changelog.mjs";
 // @ts-expect-error : modules du build, en JavaScript
@@ -15,47 +18,52 @@ import { serviceWorker } from "./scripts/lib/sw.mjs";
 
 /**
  * Module virtuel `virtual:fiches` : les fiches notions déjà converties en HTML au moment du build.
+ * #526 Rangées par langue : langue → branche → mot, pour les langues ouvertes seulement.
  * Le navigateur ne reçoit ni Markdown ni parseur : seulement des données prêtes à afficher.
  */
 function fiches(): Plugin {
   const id = "virtual:fiches";
-  const base = join(__dirname, "content", "fiches");
   return {
     name: "merge-conflict-fiches",
     resolveId: (s) => (s === id ? "\0" + id : null),
     load(s) {
       if (s !== "\0" + id) return null;
-      const out: Record<string, Record<string, unknown>> = {};
+      const all: Record<string, Record<string, Record<string, unknown>>> = {};
       // Fiches des seules branches ouvertes : rien d'une branche à venir n'arrive dans le navigateur.
       // Le site de test (/develop/) ouvre aussi les branches en préparation (« preview »).
       const develop = process.env.VITE_APP_ENV === "develop";
       const open = new Set((JSON.parse(readFileSync(join(__dirname, "src", "branches.json"), "utf8")) as { id: string; available: boolean; preview?: boolean }[]).filter((t) => t.available || (develop && t.preview)).map((t) => t.id));
       this.addWatchFile(join(__dirname, "src", "branches.json"));
-      for (const theme of readdirSync(base).filter((t) => open.has(t))) {
-        out[theme] = {};
-        for (const file of readdirSync(join(base, theme)).filter((f) => f.endsWith(".md"))) {
-          const path = join(base, theme, file);
-          this.addWatchFile(path);
-          const { meta, sections, order } = parseFiche(readFileSync(path, "utf8"));
-          out[theme][meta.mot] = {
-            mot: meta.mot,
-            titre: meta.titre,
-            niveau: meta.niveau,
-            voirAussi: meta.voir_aussi ?? [],
-            docs: meta.docs ?? [],
-            sections: (sectionsOf(order) as string[]).map((t) => ({ titre: t, html: renderMarkdown(sections.get(t) ?? "") })),
-            // #214 Vrai ou faux : textes en HTML
-            defis: ((meta.defis ?? []) as { affirmation: string; reponse: string; explication: string }[]).map((d) => ({
-              affirmation: inline(d.affirmation),
-              reponse: d.reponse,
-              explication: inline(d.explication),
-            })),
-            // #214 Pas à pas (modèle graphe git), sous « En pratique »
-            pasAPas: meta.pas_a_pas ?? null,
-          };
+      for (const lang of openLangs(develop)) {
+        const out: Record<string, Record<string, unknown>> = (all[lang] = {});
+        const base = join(__dirname, contentPath(lang), "fiches");
+        for (const theme of (existsSync(base) ? readdirSync(base) : []).filter((t) => open.has(t))) {
+          out[theme] = {};
+          for (const file of readdirSync(join(base, theme)).filter((f) => f.endsWith(".md"))) {
+            const path = join(base, theme, file);
+            this.addWatchFile(path);
+            const { meta, sections, order } = parseFiche(readFileSync(path, "utf8"));
+            out[theme][meta.mot] = {
+              mot: meta.mot,
+              ...(meta.notion && meta.notion !== meta.mot ? { notion: meta.notion } : {}),
+              titre: meta.titre,
+              niveau: meta.niveau,
+              voirAussi: meta.voir_aussi ?? [],
+              docs: meta.docs ?? [],
+              sections: (sectionsOf(order, lang) as string[]).map((t) => ({ titre: t, html: renderMarkdown(sections.get(t) ?? ""), ...(PRACTICE.includes(t) ? { pratique: true } : {}) })),
+              // #214 Vrai ou faux : textes en HTML
+              defis: ((meta.defis ?? []) as { affirmation: string; reponse: string; explication: string }[]).map((d) => ({
+                affirmation: inline(d.affirmation),
+                reponse: d.reponse,
+                explication: inline(d.explication),
+              })),
+              // #214 Pas à pas (modèle graphe git), sous « En pratique »
+              pasAPas: meta.pas_a_pas ?? null,
+            };
+          }
         }
       }
-      return `export default ${JSON.stringify(out)};`;
+      return `export default ${JSON.stringify(all)};`;
     },
   };
 }

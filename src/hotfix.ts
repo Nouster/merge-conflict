@@ -8,7 +8,8 @@ import { Beacon } from "./beacon";
 import { reducedMotion, vibrate } from "./fx";
 import { gradeState } from "./grades";
 import { isNotionUnlocked } from "./notions";
-import { loadProgress } from "./storage";
+import { gridSlot } from "./langcore";
+import { slotProgress } from "./storage";
 import { getPrefs } from "./settings";
 import { octicon } from "./octicons";
 import { shouldPlayIntro } from "./intro";
@@ -79,14 +80,14 @@ export function resetHotfix() {
 
 /** Les mots déjà vus de chaque niveau, toutes branches mêlées, et les branches dont ce niveau a été joué. */
 function pools(): LevelPool[] {
-  const progress = loadProgress();
+  const progress = slotProgress(); // #526 branches jouées dans une langue ou l'autre
   return LEVELS.map(({ level }) => {
     const grids = GRIDS.filter((g) => g.level === level);
     const seen = new Map<string, LevelPool["seen"][number]>();
     for (const g of grids)
       for (const w of g.words)
         if (!seen.has(w.answer) && isNotionUnlocked(g.theme, w.answer)) seen.set(w.answer, { answer: w.answer, clue: w.clue, fact: w.fact, theme: g.theme, alt: w.alt });
-    return { level, played: grids.filter((g) => progress[g.id]).map((g) => g.theme), seen: [...seen.values()] };
+    return { level, played: grids.filter((g) => progress[gridSlot(g.id)]).map((g) => g.theme), seen: [...seen.values()] };
   });
 }
 

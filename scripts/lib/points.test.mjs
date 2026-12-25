@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { HISTORY_KEPT, addGain, legacyHistory, mergeHistory, newPoints, parseHistory, seenAfterSync, totalPoints } from "../../src/pointscore.ts";
+import { HISTORY_KEPT, addGain, legacyHistory, mergeHistory, newPoints, parseHistory, seenAfterSync, slotRecords, toBaseScale, totalPoints } from "../../src/pointscore.ts";
 import { canonical, emptySave, mergeSaves, parseSaveDoc, saveBytes, SAVE_MAX_BYTES } from "../../src/synccore.ts";
 
 // #491 Points gagnés : historique, gains depuis la dernière visite, fusion de deux appareils
@@ -92,4 +92,32 @@ test("depuis la dernière visite : les gains d'ici, pas ceux arrivés d'un autre
   const after = { ...before, "sql-1": rec(700) };
   assert.deepEqual(newPoints(after, seenAfterSync(before, after, seen)), { "git-1": 100, "poo-1": 400 });
   assert.deepEqual(newPoints({ "git-1": rec(1500) }, seenAfterSync(before, { "git-1": rec(1500) }, seen)), {});
+});
+
+// #526 Deux langues, mêmes emplacements : chaque grille compte une fois, à l'échelle française
+const MAX = { "git-1": 10_000, "en-git-1": 8000, "git-2": 12_000 };
+const maxOf = (id) => MAX[id];
+
+test("points : une progression française n'est pas modifiée par les langues", () => {
+  const grids = { "git-1": rec(3000), "poo-1-2": rec(2000), "retiree-9": rec(10) };
+  assert.deepEqual(slotRecords(grids, () => assert.fail("aucun maximum à lire")), grids);
+  assert.equal(totalPoints(slotRecords(grids, maxOf)), totalPoints(grids));
+});
+
+test("points : le meilleur des deux langues, en part du maximum de sa grille", () => {
+  assert.equal(toBaseScale("en-git-1", 4000, maxOf), 5000);
+  const both = (fr, en) => slotRecords({ "git-1": { best: fr, stars: 1, plays: 2 }, "en-git-1": { best: en, stars: 3, plays: 1 } }, maxOf);
+  assert.deepEqual(both(3000, 4000), { "git-1": { best: 5000, stars: 3, plays: 3 } });
+  assert.deepEqual(both(6000, 4000), { "git-1": { best: 6000, stars: 3, plays: 3 } });
+  assert.deepEqual(slotRecords({ "en-git-1": rec(8000) }, maxOf), { "git-1": rec(10_000) }, "jouée seulement en anglais");
+  assert.equal(toBaseScale("en-sql-1", 700, maxOf), 700, "grille inconnue de ce jeu : le score tel quel");
+});
+
+test("sauvegarde : même format qu'avant, un jeu d'avant les langues garde les grilles anglaises", () => {
+  const doc = { ...emptySave(), grids: { "git-1": rec(3000), "en-git-1": rec(4000) }, unlocked: { git: ["BRANCHE"] } };
+  assert.equal(doc.schema, 3);
+  const back = parseSaveDoc(JSON.parse(JSON.stringify(doc)));
+  assert.equal(back.status, "ok");
+  assert.deepEqual(back.save.grids, doc.grids);
+  assert.equal(canonical(mergeSaves(back.save, doc)), canonical(doc));
 });

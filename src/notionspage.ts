@@ -2,8 +2,8 @@
 // Une branche et un niveau à la fois (#169). Chaque réponse est enregistrée tout de suite ; `git push` n'est que la fête.
 import { BRANCH_LOGOS } from "./branchlogos";
 import { LEVELS, THEMES } from "./config";
-import { answerDefi, loadDefis } from "./defis";
-import { canAnswer, cardKey, statementIndex, statusOf } from "./defiscore";
+import { answerDefi, defiKey, loadDefis } from "./defis";
+import { canAnswer, statementIndex, statusOf } from "./defiscore";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { ficheData, fichesOf, openFiche } from "./fiche";
@@ -48,7 +48,7 @@ function savedBranch(): string | null {
 /** Des notions trouvées à tester maintenant : le point doré de la branche, et du bouton Notions de l'accueil. */
 export function hasToTest(theme?: string): boolean {
   const s = loadDefis();
-  return branches().some((t) => (!theme || t.id === theme) && foundOf(t.id).some((f) => canAnswer(s, cardKey(t.id, f.mot))));
+  return branches().some((t) => (!theme || t.id === theme) && foundOf(t.id).some((f) => canAnswer(s, defiKey(t.id, f.mot))));
 }
 
 /** La page Notions s'ouvrira sur cette branche (lien de fin de partie). */
@@ -125,10 +125,10 @@ export function notionsPage(): HTMLElement {
 
   const nextKeys = () =>
     pickPipeline(
-      foundOf(branch.id).filter((f) => ficheData(branch.id, f.mot).defis.length === 2).map((f) => ({ key: cardKey(branch.id, f.mot), read: isNotionRead(branch.id, f.mot) })),
+      foundOf(branch.id).filter((f) => ficheData(branch.id, f.mot).defis.length === 2).map((f) => ({ key: defiKey(branch.id, f.mot), read: isNotionRead(branch.id, f.mot) })),
       loadDefis(),
     );
-  const byKey = (key: string) => fichesOf(branch.id).find((f) => cardKey(branch.id, f.mot) === key)!;
+  const byKey = (key: string) => fichesOf(branch.id).find((f) => defiKey(branch.id, f.mot) === key)!;
   /** Pendant le push et le repli du panneau, rien d'autre ne s'ouvre. */
   const busy = () => run?.phase === "push";
   /** #482 La musique s'efface derrière la fiche, et revient comme avant à sa fermeture. */
@@ -145,7 +145,7 @@ export function notionsPage(): HTMLElement {
 
   const paintChip = (b: HTMLElement) => {
     const theme = b.dataset.theme!, mot = b.dataset.mot!;
-    const st = chipStatus(loadDefis(), cardKey(theme, mot), unpushed);
+    const st = chipStatus(loadDefis(), defiKey(theme, mot), unpushed);
     const fresh = st === "todo" && !isNotionRead(theme, mot);
     b.className = `notion ${st === "tested" ? "ok" : st === "waiting" ? "ko" : "todo"}`;
     b.setAttribute("aria-label", `${b.dataset.title}, ${st === "tested" ? "testée" : st === "waiting" ? "à revoir" : "à tester"}${fresh ? ", nouvelle" : ""}`);
@@ -172,7 +172,7 @@ export function notionsPage(): HTMLElement {
     const missing = list.length - found.length;
     const s = loadDefis();
     const front = [...new Set(run ? run.items.map((q) => q.key) : [...last, ...nextKeys()])];
-    const byChip = new Map(found.map((f) => [cardKey(branch.id, f.mot), f]));
+    const byChip = new Map(found.map((f) => [defiKey(branch.id, f.mot), f]));
     const keys = orderChips([...byChip.keys()], front, (k) => chipStatus(s, k, unpushed) === "tested");
     const max = wide.matches ? 11 : 8;
     const shown = showAll ? keys : keys.slice(0, max);
@@ -376,7 +376,7 @@ export function notionsPage(): HTMLElement {
 
   const renderIdle = (keys: string[]) => {
     const s = loadDefis();
-    const todo = foundOf(branch.id).filter((f) => statusOf(s, cardKey(branch.id, f.mot)) === "todo").length;
+    const todo = foundOf(branch.id).filter((f) => statusOf(s, defiKey(branch.id, f.mot)) === "todo").length;
     const play = h("button", { class: "np-play", type: "button", "aria-label": `Lancer le pipeline : tester ${plural(keys.length, "notion")}`, onclick: () => launch(keys) }, h("span", { class: "np-disc", html: PLAY }), h("span", {}, "Lancer le pipeline"));
     show(
       "idle",
@@ -563,7 +563,7 @@ export function notionsPage(): HTMLElement {
   };
   const waitingCount = () => {
     const s = loadDefis();
-    return foundOf(branch.id).filter((f) => statusOf(s, cardKey(branch.id, f.mot)) === "waiting").length;
+    return foundOf(branch.id).filter((f) => statusOf(s, defiKey(branch.id, f.mot)) === "waiting").length;
   };
 
   // ───────── La page

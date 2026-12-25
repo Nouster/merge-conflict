@@ -3,6 +3,8 @@
 //
 // Le total ne se lit jamais dans l'historique (plafonné) : c'est la somme des records.
 
+import { BASE_LANG, gridLang, gridSlot } from "./langcore.ts";
+
 /** Un gain : une première partie, un record battu, ou un record déjà gagné avant l'historique (`at` à 0). */
 export interface PointLine {
   /** Unique : deux appareils réunissent leurs lignes sans doublon. */
@@ -77,7 +79,29 @@ export function parseHistory(raw: unknown): PointLine[] {
   return mergeHistory(lines, []);
 }
 
-/** Total gagné : la somme des records. */
+/** Un résultat gardé par grille. */
+interface GridResult { best: number; stars: number; plays: number }
+/** Score maximal d'une grille ; undefined si ce jeu ne la connaît pas. */
+type MaxOf = (id: string) => number | undefined;
+
+/** #526 Un score ramené à l'échelle française : la même part du maximum de la grille, pour n'avantager aucune langue. */
+export function toBaseScale(id: string, score: number, maxOf: MaxOf): number {
+  if (gridLang(id) === BASE_LANG) return score;
+  const own = maxOf(id), base = maxOf(gridSlot(id));
+  return own && base ? Math.round((score * base) / own) : score;
+}
+
+/** #526 Les résultats par emplacement (identifiant français) : chaque grille compte une fois, avec le meilleur des langues. */
+export function slotRecords(grids: Record<string, GridResult>, maxOf: MaxOf): Record<string, GridResult> {
+  const out: Record<string, GridResult> = {};
+  for (const [id, g] of Object.entries(grids)) {
+    const slot = gridSlot(id), old = out[slot], best = toBaseScale(id, g.best, maxOf);
+    out[slot] = old ? { best: Math.max(old.best, best), stars: Math.max(old.stars, g.stars), plays: old.plays + g.plays } : { ...g, best };
+  }
+  return out;
+}
+
+/** Total gagné : la somme des records (par emplacement, voir slotRecords). */
 export const totalPoints = (grids: Bests) => Object.values(grids).reduce((n, g) => n + g.best, 0);
 
 /** Records vus à la dernière visite de Stats (grille → record). */

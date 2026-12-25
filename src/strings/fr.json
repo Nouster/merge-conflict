@@ -1,0 +1,13 @@
+{
+  "compare.title": "Ne pas confondre",
+  "compare.close": "Fermer",
+  "compare.ok": "Compris, je corrige",
+  "compare.card": "Voir la fiche {mot}",
+  "compare.notThis": "à ne pas confondre",
+  "compare.thisWord": "ce mot",
+  "compare.thisNotion": "cette notion",
+  "compare.definition": "définition",
+  "compare.memo": "pour s'en souvenir",
+  "badge.next.one": " de {branch} : encore {n} grille",
+  "badge.next.other": " de {branch} : encore {n} grilles"
+}

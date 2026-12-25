@@ -144,9 +144,9 @@ export function replaceBy(doc: SaveDoc) {
   forgetSync();
 }
 
-/** #406 Déconnexion : l'appareil repart de zéro. Le volume et les patch notes déjà lues restent les siens. */
+/** #406 Déconnexion : l'appareil repart de zéro. Le volume, la langue et les patch notes déjà lues restent les siens. */
 export function wipeDevice() {
-  const keep = ["sound:v1", "patchnotes-seen:v1"].map(lsKey);
+  const keep = ["sound:v1", "patchnotes-seen:v1", "lang:v1"].map(lsKey);
   const prefix = lsKey("");
   for (const k of Object.keys(localStorage)) if (k.startsWith(prefix) && !(!IS_DEVELOP && k.startsWith(`${prefix}develop:`)) && !keep.includes(k)) localStorage.removeItem(k);
 }

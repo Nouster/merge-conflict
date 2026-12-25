@@ -2,7 +2,7 @@
 import { h } from "./dom";
 import { octicon } from "./octicons";
 import { totalPoints } from "./pointscore";
-import { loadProgress } from "./storage";
+import { slotProgress } from "./storage";
 import { readJson, writeJson } from "./syncstate";
 import {
   affordable, balance, complete, countOwned as countOf, owns as ownsIn, parseSetup, plug, pluggedAll, unlock, type Item, type SetupState, type Slot, type Uni,
@@ -21,7 +21,7 @@ export const fmt = (n: number) => n.toLocaleString("fr-FR").replace(/\s/g, "\u00
 /** Essai d'une puce verrouillée : jamais enregistré, il finit en quittant le Setup ou en changeant d'emplacement. */
 export const kit = { trial: {} as Partial<Record<Slot, Uni>> };
 
-const earned = () => totalPoints(loadProgress());
+const earned = () => totalPoints(slotProgress());
 export const eq = (s: Slot): Uni => pluggedAll(loadSetup())[s];
 export const active = (s: Slot): Uni => kit.trial[s] ?? eq(s);
 /** L'univers dont les cinq puces sont branchées (essai compris), sinon null. */

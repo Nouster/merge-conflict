@@ -65,6 +65,8 @@ Plusieurs grilles par niveau : la grille 1 reste `niveau-<N>.json` ; les suivant
 
 Dans une définition, le texte entre `accents graves` s'affiche comme du code.
 
+Autres langues : même arborescence dans `content/<langue>/` ; voir [`docs/langues.md`](docs/langues.md).
+
 ## Fiches notions
 
 Chaque mot (et chaque merge final) a une fiche détaillée, centrée sur Java : `content/fiches/<thème>/<mot>.md` (nom du fichier = mot en minuscules).
