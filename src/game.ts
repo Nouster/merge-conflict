@@ -436,7 +436,8 @@ export class Game {
       case "gauge": return this.gauge.root;
       case "tokens": return this.stats.tokens.parentElement;
       case "tool": return this.debug.button;
-      case "mystery": return this.mysteryBox;
+      // Au doigt, la saisie du merge final est dans le panneau du bas, qui recouvre la carte : c'est elle qu'on désigne
+      case "mystery": return this.merging && getComputedStyle(this.typing).position === "fixed" ? this.mergeBar : this.mysteryBox;
       case "cascade": return this.fx.el.querySelector<HTMLElement>(".cx-tag");
       case "board": return this.fx.el.parentElement;
       case "cluebar": return this.root.querySelector<HTMLElement>(".cluebar");
