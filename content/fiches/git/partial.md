@@ -2,7 +2,7 @@
 mot: PARTIAL
 titre: Clone partiel
 niveau: 3
-voir_aussi: [SHALLOW, SPARSE, CLONE, MONOREPO]
+voir_aussi: [SHALLOW, SPARSE, CLONE]
 docs:
   - titre: Documentation Git – git clone --filter
     url: https://git-scm.com/docs/git-clone#Documentation/git-clone.txt---filterltfilter-specgt

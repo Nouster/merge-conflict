@@ -260,7 +260,7 @@ export class Game {
       // Appli mise en arrière-plan : la partie est gardée avant l'envoi au compte
       document.addEventListener("visibilitychange", this.persist);
     }
-    const saved = this.opts.resume && !this.hotfix ? parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length) : null;
+    const saved = this.opts.resume && !this.hotfix ? parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length, this.cells) : null;
     // #214 Les ◆ gagnées avec les notions testées s'ajoutent aux jetons de la grille (ni Hotfix, ni git init).
     // #497 Plafond de 5 en main : seules celles qui tiennent sont prises, les autres restent en réserve pour la grille suivante.
     if (!this.hotfix && this.opts.tokens === undefined) this.bonusTokens = takeBonusTokens(tokenRoom(saved ? saved.tokens : this.tokens));
@@ -370,7 +370,7 @@ export class Game {
   private baseline = "";
 
   private storedKey() {
-    const stored = parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length);
+    const stored = parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length, this.cells);
     return stored ? progressKey(stored) : null;
   }
 

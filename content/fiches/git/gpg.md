@@ -2,7 +2,7 @@
 mot: GPG
 titre: GPG
 niveau: 3
-voir_aussi: [SIGNATURE, CLE, VERIFIED, SSH]
+voir_aussi: [SIGNATURE, VERIFIED, SSH]
 docs:
   - titre: GitHub – Signer des commits
     url: https://docs.github.com/fr/authentication/managing-commit-signature-verification/signing-commits

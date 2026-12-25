@@ -62,9 +62,9 @@
       "row": 0,
       "col": 2,
       "answer": "CHERRYPICK",
-      "clue": "Copie un commit isolé d'une branche sur une autre, sans fusionner le reste.",
+      "clue": "`git ___ -x a1b2c3`",
       "alt": [
-        "Le commit copié a un nouveau hash : il n'est plus identique à l'original."
+        "`git ___ a1b2..9f8e`"
       ],
       "fact": "Sert pour un backport, mais un excès brouille l'historique : on ne sait plus d'où vient quoi."
     },
@@ -74,9 +74,9 @@
       "row": 3,
       "col": 1,
       "answer": "REFLOG",
-      "clue": "Journal local des mouvements de `HEAD` : le filet de sécurité quand on a tout cassé.",
+      "clue": "`git ___ show main`",
       "alt": [
-        "`git ___` retrouve un commit après un `reset --hard` ou un rebase raté."
+        "`git reset --hard main@{1}\ngit ___ -1`"
       ],
       "fact": "Il est local et expire : les entrées disparaissent après 90 jours."
     },
@@ -86,9 +86,9 @@
       "row": 5,
       "col": 1,
       "answer": "AMEND",
-      "clue": "`git commit --___` : remplace le dernier commit par un nouveau, avec le contenu en plus.",
+      "clue": "`git commit --___\n  --reset-author --no-edit`",
       "alt": [
-        "Pratique pour corriger une coquille juste après avoir validé, avant de pousser."
+        "`git add .\ngit commit --___`"
       ],
       "fact": "Change le hash du commit : le pousser ensuite demande un push forcé."
     },
@@ -98,9 +98,9 @@
       "row": 5,
       "col": 7,
       "answer": "FILTER",
-      "clue": "`git ___-repo` retire un fichier de tout l'historique, comme un secret commité.",
+      "clue": "`git ___-branch\n  --subdirectory-___ api`",
       "alt": [
-        "Remplace avantageusement `git ___-branch`, lent et fragile."
+        "`git ___-repo --path .env\n  --invert-paths`"
       ],
       "fact": "Réécrit tous les commits concernés : toute l'équipe doit recloner ensuite."
     },
@@ -110,9 +110,9 @@
       "row": 8,
       "col": 1,
       "answer": "ONTO",
-      "clue": "`git rebase --___ main A B` : rejoue les commits de `A` à `B` sur `main`.",
+      "clue": "`git rebase --___ main A B`",
       "alt": [
-        "Pratique pour déplacer une branche qui a été créée à partir de la mauvaise base."
+        "`git rebase --___ v2 v1 feature`"
       ],
       "fact": "Sans elle, un rebase rejoue tout ce qui diffère de la nouvelle base."
     },
@@ -122,9 +122,9 @@
       "row": 8,
       "col": 6,
       "answer": "SIGNOFF",
-      "clue": "`git commit -s` ajoute la ligne `Signed-off-by:` : le certificat d'origine du développeur.",
+      "clue": "`git commit --___ -m \"Fix\"`",
       "alt": [
-        "Exigé par certains projets, comme Linux, pour attester qu'on a le droit de contribuer."
+        "`git rebase --___ main`"
       ],
       "fact": "Ce n'est pas une signature cryptographique, juste une mention dans le message."
     },
@@ -134,9 +134,9 @@
       "row": 10,
       "col": 0,
       "answer": "SQUASH",
-      "clue": "Action d'un rebase interactif qui fusionne un commit dans le précédent.",
+      "clue": "`$ git merge --___ feature\n___ commit -- not updating HEAD`",
       "alt": [
-        "Transforme dix petits commits « wip » en un commit propre avant d'ouvrir la PR."
+        "`pick a1b2 Panier\n___ 9f8e Panier : suite`"
       ],
       "fact": "Sur GitHub, « Squash and merge » fait la même chose en une seule étape."
     },
@@ -146,9 +146,9 @@
       "row": 10,
       "col": 7,
       "answer": "DROP",
-      "clue": "Action d'un rebase interactif qui supprime un commit de l'historique.",
+      "clue": "`git stash ___ stash@{1}`",
       "alt": [
-        "On l'obtient en remplaçant `pick` par `d`, ou en effaçant la ligne."
+        "`pick a1b2 Panier\n___ 9f8e console.log oublié`"
       ],
       "fact": "Supprimer une ligne par erreur supprime le commit : `reflog` permet de le retrouver."
     },
@@ -158,9 +158,9 @@
       "row": 12,
       "col": 0,
       "answer": "MAILMAP",
-      "clue": "Fichier `.___` : rattache les différentes adresses d'une personne à un seul nom.",
+      "clue": "`$ cat .___\nAda <ada@ex.fr> <old@ex.fr>`",
       "alt": [
-        "Corrige l'affichage de `git log` et `git shortlog` sans réécrire l'historique."
+        "`git config ___.file .authors`"
       ],
       "fact": "Pratique quand quelqu'un a commité avec plusieurs e-mails au fil du temps."
     },
@@ -170,9 +170,9 @@
       "row": 14,
       "col": 3,
       "answer": "REVERT",
-      "clue": "`git ___ <hash>` : crée un nouveau commit qui annule celui qu'on désigne.",
+      "clue": "`git ___ --no-commit a1b2..9f8e`",
       "alt": [
-        "La bonne méthode pour annuler un commit déjà poussé : l'historique n'est pas réécrit."
+        "`git ___ --abort`"
       ],
       "fact": "Annuler une fusion demande `-m 1` pour indiquer quel parent garder."
     },
@@ -182,9 +182,9 @@
       "row": 0,
       "col": 5,
       "answer": "REWORD",
-      "clue": "Action d'un rebase interactif qui garde le commit mais en change le message.",
+      "clue": "`git commit --fixup=___:a1b2c3`",
       "alt": [
-        "Dans `git rebase -i`, on remplace `pick` par `r` (ou ___) sur la ligne du commit."
+        "`pick a1b2 Panier\n___ 9f8e Ajoutte le totl`"
       ],
       "fact": "Le contenu ne change pas, mais le hash change quand même, puisque le message en fait partie."
     },
@@ -194,9 +194,9 @@
       "row": 2,
       "col": 11,
       "answer": "NOTES",
-      "clue": "`git ___ add -m \"Testé\" <hash>` : attache un texte à un commit sans le modifier.",
+      "clue": "`git ___ add -m \"Testé\" a1b2c3`",
       "alt": [
-        "Le hash ne change pas, puisqu'elles sont rangées à part, sous `refs/___`."
+        "`git log --show-___`"
       ],
       "fact": "Elles ne sont pas poussées par défaut : il faut le demander avec une refspec."
     },
@@ -206,9 +206,9 @@
       "row": 4,
       "col": 9,
       "answer": "CLEAN",
-      "clue": "`git ___ -fd` : supprime les fichiers et dossiers non suivis du dossier de travail.",
+      "clue": "`git ___ -fdx`",
       "alt": [
-        "Toujours lancer `git ___ -n` d'abord : il montre ce qui serait supprimé, sans le faire."
+        "`git ___ -i`"
       ],
       "fact": "Les fichiers supprimés ne passent pas par une corbeille : ils sont perdus."
     },
@@ -218,9 +218,9 @@
       "row": 5,
       "col": 1,
       "answer": "AUTOSQUASH",
-      "clue": "`git rebase -i --___` : range les commits `fixup!` sous celui qu'ils corrigent.",
+      "clue": "`git rebase -i --___ main`",
       "alt": [
-        "Marche avec `git commit --fixup <hash>` : l'ordre est préparé, on n'a plus qu'à valider."
+        "`git config rebase.___ true`"
       ],
       "fact": "Active par défaut avec `rebase.autoSquash true` : on n'a plus à taper l'option."
     },
@@ -230,9 +230,9 @@
       "row": 8,
       "col": 3,
       "answer": "TRAILER",
-      "clue": "Ligne « Clé: valeur » en fin de message : `Co-authored-by: Ada <ada@exemple.fr>`.",
+      "clue": "`git commit --___ \"Refs: #12\" -m Fix`",
       "alt": [
-        "`git commit --___ \"Reviewed-by: Marie\"` en ajoute une à la fin du message."
+        "`git log --format=\"%(___s)\"`"
       ],
       "fact": "GitHub s'en sert pour afficher les co-auteurs d'un commit."
     },
@@ -242,9 +242,9 @@
       "row": 8,
       "col": 10,
       "answer": "ORPHAN",
-      "clue": "`git checkout --___ nouvelle` : crée une branche sans parent, avec une histoire vierge.",
+      "clue": "`git checkout --___ gh-pages\ngit rm -rf .`",
       "alt": [
-        "Souvent utilisée pour la branche `gh-pages`, qui ne contient que le site publié."
+        "`git switch --___ docs`"
       ],
       "fact": "Elle repart de zéro : aucun lien avec l'historique du reste du dépôt."
     },
@@ -254,9 +254,9 @@
       "row": 8,
       "col": 12,
       "answer": "FIXUP",
-      "clue": "`git commit --___ <hash>` : prépare un commit destiné à être absorbé dans un autre.",
+      "clue": "`pick a1b2 Panier\n___ -C 9f8e Panier revu`",
       "alt": [
-        "Avec `--autosquash`, il rejoint automatiquement le commit visé lors du rebase."
+        "`git log --grep=\"^___!\"`"
       ],
       "fact": "Un correctif de relecture reste ainsi invisible dans l'historique final."
     },
@@ -266,9 +266,9 @@
       "row": 10,
       "col": 8,
       "answer": "RESET",
-      "clue": "`git ___ --hard HEAD~1` : recule la branche et jette les changements du dossier.",
+      "clue": "`git ___ --soft HEAD~1`",
       "alt": [
-        "Contrairement à `revert`, il réécrit l'historique au lieu d'ajouter un commit inverse."
+        "`git ___ --keep ORIG_HEAD`"
       ],
       "fact": "`--soft` garde les changements dans l'index, `--mixed` les laisse dans les fichiers."
     }

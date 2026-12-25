@@ -100,9 +100,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     SSH: ["git-1-4", "iac-1"],
     VERSION: ["devops-1", "git-1-5"],
     // #178 Git niveaux 2 et 3 : une release (DevOps), un modèle (patterns), une clé (SQL), un secret ou une rotation (DevOps, Sécurité), une signature (POO)
-    CLE: ["git-3-4", "sql-1"],
     RELEASE: ["devops-1", "git-2-5"],
-    ROTATION: ["git-3-4", "securite-3"],
     SECRET: ["devops-3", "git-3-4"],
     SIGNATURE: ["git-3-4", "poo-1-5"],
     TEMPLATE: ["git-2-3", "patterns-3"],
@@ -128,7 +126,6 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     WHEN: ["iac-3", "tests-2"],
     SINGLETON: ["patterns-1", "poo-3", "spring-2"],
     // SQL, grilles 2 à 5 : le type booléen d'une colonne, `CAST` de SQL (conversion de type Java en POO), le `COMMIT` d'une transaction (`git commit`), le CRUD en SQL (opérations HTTP en Web/API), `DEFAULT` d'une colonne (méthode `default` en POO), la dépendance fonctionnelle (dépendance d'une classe en POO), le pool de connexions (pool d'objets en Patterns), le journal d'audit des données (audit des signatures en Git), la base de données (base d'un rebase en Git), `DROP TABLE` (`drop` d'un rebase interactif en Git), le marqueur `?` d'une requête préparée (marqueurs de conflit en Git)
-    AUDIT: ["git-3-4", "sql-3-5"],
     BASE: ["git-2-2", "sql-1-5"],
     BOOLEEN: ["poo-1-4", "sql-1-3"],
     CAST: ["poo-2", "sql-2-2"],

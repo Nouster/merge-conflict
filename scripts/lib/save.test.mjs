@@ -69,3 +69,10 @@ test("temps de jeu, heure du merge final et heures des mots sont gardés ; valeu
   const bad = parseSave({ ...base(), elapsedMs: -5, mysteryMs: "tôt", wordTimesMs: [1, "x"] }, keys, 2);
   assert.deepEqual(bad, base(), "ancienne sauvegarde sans chrono : toujours reprise");
 });
+
+test("#555 une sauvegarde dont les lettres acquises ne correspondent plus à la grille est ignorée", () => {
+  const answers = new Map(keys.map((k) => [k, { answer: "A" }]));
+  assert.ok(parseSave(base(), keys, 2, answers));
+  answers.set("0,0", { answer: "Z" });
+  assert.equal(parseSave(base(), keys, 2, answers), null);
+});

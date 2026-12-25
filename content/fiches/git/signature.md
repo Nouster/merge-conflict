@@ -2,7 +2,7 @@
 mot: SIGNATURE
 titre: Signature de commit
 niveau: 3
-voir_aussi: [GPG, VERIFIED, CLE, TAG]
+voir_aussi: [GPG, VERIFIED, TAG]
 docs:
   - titre: Documentation Git – Signer son travail
     url: https://git-scm.com/book/fr/v2/Utilitaires-Git-Signer-votre-travail

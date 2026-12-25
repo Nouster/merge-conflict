@@ -2,7 +2,7 @@
 mot: REPACK
 titre: repack
 niveau: 3
-voir_aussi: [PACKFILE, LOOSE, MAINTENANCE, MONOREPO]
+voir_aussi: [LOOSE, MAINTENANCE]
 docs:
   - titre: Documentation Git – git repack
     url: https://git-scm.com/docs/git-repack

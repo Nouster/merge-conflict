@@ -21,8 +21,12 @@ export function h<K extends keyof HTMLElementTagNameMap>(
 export const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-/** Texte d'une définition : les passages entre `accents graves` deviennent du code. */
-export const clueHtml = (s: string) => escapeHtml(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+/** Texte d'une définition : les passages entre `accents graves` deviennent du code.
+ *  #555 Une définition faite d'un seul extrait devient un bloc, sur plusieurs lignes. */
+export const clueHtml = (s: string) => {
+  const html = escapeHtml(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+  return /^`[^`]+`$/.test(s) ? html.replace("<code>", '<code class="code-block">') : html;
+};
 
 /** Majuscules sans accents : « é » devient « E ». */
 export const normalize = (s: string) =>
