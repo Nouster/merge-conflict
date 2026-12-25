@@ -10,7 +10,8 @@ import { checkRow } from "./checks";
 import type { GraphIncident } from "./hotfix";
 import { GLYPH, markLabel, type DuelMark } from "./duelresultcore";
 import { headLabel, posKey, type HeadPos } from "./headcore";
-import { arcPath, levelEvent, levelInfo, levelUnlocked, lockText, pillText, ringLabel, summaryText, visibleGrids, isMulti, type LevelInfo } from "./levelcore";
+import { arcPath, levelEvent, levelInfo, lockText, pillText, ringLabel, summaryText, visibleGrids, isMulti, type LevelInfo } from "./levelcore";
+import { canPlayLevel } from "./testmode";
 
 const HF_RED = "#f85149";
 const HF_GREY = "#6e7681";
@@ -57,7 +58,7 @@ export function nextLevel(progress: Progress): { theme: string; level: number; g
   for (const t of THEMES.filter((x) => x.available)) {
     let prev: LevelInfo | null = null;
     for (const l of levelsOf(t.id, (id) => Boolean(progress[id]))) {
-      if (levelUnlocked(prev, l.info) && l.info.next >= 0) return { theme: t.id, level: l.level, grid: l.info.next + 1 };
+      if (canPlayLevel(prev, l.info) && l.info.next >= 0) return { theme: t.id, level: l.level, grid: l.info.next + 1 };
       prev = l.info;
     }
   }
@@ -195,7 +196,7 @@ export function gitGraph(
       const key = keyOf(t.id, lv.level);
       const infoBefore = levelInfo(info.ids, (id) => Boolean(before ? before[id] : progress[id]));
       const open = isMulti(info) && isOpen(t.id, lv.level);
-      const unlockedLevel = levelUnlocked(prevInfo, info);
+      const unlockedLevel = canPlayLevel(prevInfo, info);
       const ev = before ? levelEvent(infoBefore, info) : null;
       const k = rows.length;
       const own = info.done > 0;

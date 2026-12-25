@@ -1,5 +1,7 @@
 import { gridMax } from "./config";
 import { IS_DEVELOP } from "./env";
+import { examId, parseRefusals, pauseIsOver, type ExamSave, type Refusals } from "./examcore";
+import { testGrade } from "./testmode";
 import { parseFolds, type Folds } from "./foldcore";
 import { discover, parseKnown, type TrackId } from "./musiccore";
 import type { Result } from "./types";
@@ -171,16 +173,139 @@ function writeSaves(s: Saves) {
     /* navigation privée : on ne garde rien */
   }
 }
+// Date du dernier coup joué sur chaque grille en pause ; datée sans état : finie ou abandonnée (voir synccore, Paused)
+const SAVES_AT_KEY = IS_DEVELOP ? "merge-conflict:develop:grid-saves-at:v1" : "merge-conflict:grid-saves-at:v1";
+
+function readSavesAt(): Record<string, number> {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVES_AT_KEY) ?? "{}");
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, number>) : {};
+  } catch {
+    return {};
+  }
+}
+function writeSavesAt(at: Record<string, number>) {
+  try {
+    localStorage.setItem(SAVES_AT_KEY, JSON.stringify(at));
+  } catch {
+    /* navigation privée */
+  }
+}
+
+/** Les parties en pause de l'appareil, à envoyer au compte. */
+export function collectPaused(): Record<string, { at: number; save: unknown }> {
+  const saves = readSaves();
+  const at = readSavesAt();
+  const ids = [...new Set([...Object.keys(saves), ...Object.keys(at)])].filter((id) => !id.startsWith(TEST));
+  return Object.fromEntries(ids.map((id) => [id, { at: at[id] ?? 0, save: saves[id] ?? null }]));
+}
+
+/** Écrit les parties en pause d'une sauvegarde fusionnée ; une grille absente du document ne bouge pas. */
+export function applyPaused(pending: Record<string, { at: number; save: unknown }>) {
+  let saves = readSaves();
+  const at = readSavesAt();
+  for (const [id, p] of Object.entries(pending)) {
+    saves = p.save ? { ...saves, [id]: p.save } : withoutSave(saves, id);
+    at[id] = p.at;
+  }
+  writeSaves(saves);
+  writeSavesAt(at);
+}
+
 /** L'état gardé de cette grille (à valider avec parseSave), ou undefined. */
 export const loadGridSave = (gridId: string): unknown => readSaves()[gridId];
-export const saveGridState = (gridId: string, save: GameSave) => writeSaves(withSave(readSaves(), gridId, save));
-export const clearGridSave = (gridId: string) => {
-  const s = readSaves();
-  if (gridId in s) writeSaves(withoutSave(s, gridId));
-};
+/** `played` faux : rien de nouveau n'a été joué, la date du dernier coup reste. */
+export function saveGridState(gridId: string, save: GameSave | ExamSave, played = true) {
+  writeSaves(withSave(readSaves(), gridId, save));
+  if (played) writeSavesAt({ ...readSavesAt(), [gridId]: Date.now() });
+}
+export function clearGridSave(gridId: string) {
+  writeSaves(withoutSave(readSaves(), gridId));
+  writeSavesAt({ ...readSavesAt(), [gridId]: Date.now() });
+}
 
 /** #405 Remise à zéro faite sur un autre appareil : les grilles entamées partent aussi. */
-export const clearGridSaves = () => writeSaves({});
+export function clearGridSaves() {
+  writeSaves({});
+  writeSavesAt({});
+}
+
+// #550 Examens de promotion refusés. La clé existe dès la première visite avec les examens : son absence signale un joueur d'avant.
+const EXAMS_KEY = IS_DEVELOP ? "merge-conflict:develop:exams:v1" : "merge-conflict:exams:v1";
+/** #544 Grade imposé du mode test : ses examens restent à part de la progression et ne partent pas avec le compte. */
+const TEST = "test-";
+const TEST_EXAMS_KEY = "merge-conflict:develop:test-exams:v1";
+const examsKey = () => (testGrade() === null ? EXAMS_KEY : TEST_EXAMS_KEY);
+/** L'examen du grade `i` parmi les parties en pause. */
+export const examSaveId = (i: number) => (testGrade() === null ? examId(i) : `${TEST}${examId(i)}`);
+
+export const examsKnown = () => {
+  try {
+    return localStorage.getItem(EXAMS_KEY) !== null;
+  } catch {
+    return true;
+  }
+};
+const readRefusals = (key: string): Refusals => {
+  try {
+    return parseRefusals(JSON.parse(localStorage.getItem(key) ?? "{}"));
+  } catch {
+    return {};
+  }
+};
+const writeRefusals = (key: string, all: Refusals) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(all));
+  } catch {
+    /* navigation privée */
+  }
+};
+/** Les refus de la vraie progression, pour le compte. */
+export const loadRefusals = () => readRefusals(EXAMS_KEY);
+/** Les refus de la partie en cours (à part en mode test). */
+export const currentRefusals = () => readRefusals(examsKey());
+export const saveRefusals = (all: Refusals) => writeRefusals(examsKey(), all);
+
+/** #567 Mode test, grade choisi : ses examens repartent de zéro (refus, attente et pauses), sans toucher à la vraie progression. */
+export function resetTestExams() {
+  try {
+    localStorage.removeItem(TEST_EXAMS_KEY);
+    localStorage.removeItem(EXAM_SHOWN_KEY);
+  } catch {
+    /* navigation privée */
+  }
+  writeSaves(Object.fromEntries(Object.entries(readSaves()).filter(([id]) => !id.startsWith(TEST))));
+}
+
+/** Refus d'une sauvegarde fusionnée ; les pauses d'examen qu'ils annulent (ou que le grade dépasse) partent de l'appareil. */
+export function applyExams(all: Refusals, grade: number) {
+  writeRefusals(EXAMS_KEY, all);
+  const saves = readSaves();
+  const over = Object.keys(saves).filter((id) => pauseIsOver(id, saves[id] as Record<string, unknown> | null, all, grade));
+  if (over.length) writeSaves(Object.fromEntries(Object.entries(saves).filter(([id]) => !over.includes(id))));
+}
+
+// #550 Grilles gagnées que la carte d'attente a déjà montrées (« <grade>.<tentative>:<nombre> ») : seules les nouvelles s'animent
+const EXAM_SHOWN_KEY = IS_DEVELOP ? "merge-conflict:develop:exam-shown:v1" : "merge-conflict:exam-shown:v1";
+
+/** Le nombre montré la dernière fois pour cette tentative ; `now` le remplace. */
+export function takeExamShown(attempt: string, now: number): number {
+  try {
+    const [a, n] = (localStorage.getItem(EXAM_SHOWN_KEY) ?? "").split(":");
+    localStorage.setItem(EXAM_SHOWN_KEY, `${attempt}:${now}`);
+    return a === attempt ? Math.min(Number(n) || 0, now) : 0;
+  } catch {
+    return now;
+  }
+}
+export const examShown = (attempt: string): number => {
+  try {
+    const [a, n] = (localStorage.getItem(EXAM_SHOWN_KEY) ?? "").split(":");
+    return a === attempt ? Number(n) || 0 : 0;
+  } catch {
+    return Infinity;
+  }
+};
 
 // #347 Runs en attente d'envoi (hors ligne) : envoyés au retour du réseau
 const RUNS_KEY = IS_DEVELOP ? "merge-conflict:develop:runs-queue:v1" : "merge-conflict:runs-queue:v1";
@@ -251,6 +376,9 @@ export function resetProgress() {
     localStorage.removeItem(HEAD_BY_KEY);
     localStorage.removeItem(HEAD_SHOWN_KEY);
     localStorage.removeItem(SAVES_KEY);
+    localStorage.removeItem(SAVES_AT_KEY);
+    localStorage.setItem(EXAMS_KEY, "{}");
+    localStorage.removeItem(EXAM_SHOWN_KEY);
     localStorage.removeItem(TRACKS_KEY);
     localStorage.removeItem(RUNS_KEY);
     localStorage.removeItem(FOLDS_KEY);

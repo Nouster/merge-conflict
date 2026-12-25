@@ -100,6 +100,7 @@ test("les réglages mènent à la politique de confidentialité", async ({ page 
   await page.goto("./#/reglages");
   await page.getByRole("link", { name: "Confidentialité" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Politique de confidentialité" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Ajuster la difficulté des grilles" })).toBeVisible();
   await page.getByRole("link", { name: "← Retour au jeu" }).click();
   await expect(page.locator(".homenav")).toBeVisible();
 });

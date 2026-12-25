@@ -1,5 +1,6 @@
 // #173 Mode Hotfix : deux incidents de prod par jour, à des heures imprévisibles, à partir du grade Alternant·e.
 // Les règles pures (planning, chrono, SLA, grille) sont dans hotfixcore.ts ; ici, le stockage, l'accueil et la partie.
+import { unlockAll } from "./testmode";
 import { GRIDS, LEVELS, THEMES } from "./config";
 import { clueHtml, h } from "./dom";
 import { IS_DEVELOP } from "./env";
@@ -28,6 +29,7 @@ import {
   fmtMmss,
   hash32,
   hotfixTokens,
+  dayOf,
   hotfixUnlocked,
   isPlayable,
   patchTag,
@@ -79,22 +81,33 @@ export function resetHotfix() {
 }
 
 /** Les mots déjà vus de chaque niveau, toutes branches mêlées, et les branches dont ce niveau a été joué. */
-function pools(): LevelPool[] {
+function pools(everyWord = false): LevelPool[] {
   const progress = slotProgress(); // #526 branches jouées dans une langue ou l'autre
   return LEVELS.map(({ level }) => {
     const grids = GRIDS.filter((g) => g.level === level);
     const seen = new Map<string, LevelPool["seen"][number]>();
     for (const g of grids)
       for (const w of g.words)
-        if (!seen.has(w.answer) && isNotionUnlocked(g.theme, w.answer)) seen.set(w.answer, { answer: w.answer, clue: w.clue, fact: w.fact, theme: g.theme, alt: w.alt });
+        if (!seen.has(w.answer) && (everyWord || isNotionUnlocked(g.theme, w.answer))) seen.set(w.answer, { answer: w.answer, clue: w.clue, fact: w.fact, theme: g.theme, alt: w.alt });
     return { level, played: grids.filter((g) => progress[gridSlot(g.id)]).map((g) => g.theme), seen: [...seen.values()] };
   });
+}
+
+/** #544 Mode test : fait tomber un incident tout de suite. Renvoie son numéro. */
+export function testIncident(now = Date.now()): number | null {
+  const state = loadHotfix();
+  const body = drawIncident(pools(true), hash32(`test#${now}`));
+  if (!body) return null;
+  const n = ++state.count;
+  state.incidents = [...state.incidents, { ...body, n, day: dayOf(now), slot: 0, at: now, status: "pending" as const }].slice(-6);
+  saveHotfix(state);
+  return n;
 }
 
 /** Fait tomber les incidents dus (et expirer les anciens). Renvoie l'état à jour et les incidents créés. */
 export function syncHotfix(now = Date.now()): { state: HotfixState; created: Incident[] } {
   const state = loadHotfix();
-  const created = advance(state, now, hotfixUnlocked(gradeState().index), (_n, day, slot) => drawIncident(pools(), hash32(`${day}#${slot}#${state.device}`)));
+  const created = advance(state, now, unlockAll() || hotfixUnlocked(gradeState().index), (_n, day, slot) => drawIncident(pools(), hash32(`${day}#${slot}#${state.device}`)));
   saveHotfix(state);
   if (created.length) notify(created[created.length - 1]);
   return { state, created };
@@ -310,7 +323,7 @@ const RING = 2 * Math.PI * 20;
 
 /** Un hotfix en cours : le chrono, ses effets et la fin (PR mergée ou revert). */
 export class HotfixRun {
-  private game: Game;
+  game: Game;
   private inc: Incident;
   private start: number;
   private timer = 0;

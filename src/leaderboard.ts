@@ -47,7 +47,7 @@ export function openLeaderboard(opts: LeaderboardOptions = {}) {
   };
   const dialog = h(
     "dialog",
-    { class: "end lb", "aria-labelledby": "lb-title" },
+    { class: "lb", "aria-labelledby": "lb-title" },
     h("div", { class: "lb-top" }, h("button", { type: "button", class: "lb-back", "aria-label": "Retour", onclick: back }, "←"), h("div", { class: "lb-ttl" }, title, cmd)),
     body,
   );

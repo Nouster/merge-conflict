@@ -2,7 +2,7 @@
 mot: ALTERNATES
 titre: alternates
 niveau: 3
-voir_aussi: [PACKFILE, LOOSE, CLONE, DEPOT]
+voir_aussi: [LOOSE, CLONE, DEPOT]
 docs:
   - titre: Documentation Git – gitrepository-layout
     url: https://git-scm.com/docs/gitrepository-layout

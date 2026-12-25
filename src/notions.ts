@@ -2,6 +2,7 @@
 // Gardé dans le navigateur, à part de la progression (records, étoiles), et à part pour le site develop.
 import { IS_DEVELOP } from "./env";
 import { foundHere, notionId } from "./fiches";
+import { unlockAll } from "./testmode";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:notions:v1" : "merge-conflict:notions:v1";
 
@@ -31,7 +32,10 @@ export function unlockNotion(theme: string, mot: string) {
   }
 }
 
-export const isNotionUnlocked = (theme: string, mot: string) => (read()[theme] ?? []).includes(notionId(theme, mot));
+/** Découverte pour de vrai en jouant : seule cette liste compte pour le grade. */
+export const isNotionFound = (theme: string, mot: string) => (read()[theme] ?? []).includes(notionId(theme, mot));
+/** La fiche s'ouvre : découverte, ou mode test (#544). */
+export const isNotionUnlocked = (theme: string, mot: string) => unlockAll() || isNotionFound(theme, mot);
 
 /** Celles d'une branche, sans les notions qui n'existent que dans une autre langue. */
 export const unlockedNotions = (theme: string) => foundHere(theme, read()[theme] ?? []);

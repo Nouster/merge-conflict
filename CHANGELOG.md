@@ -6,7 +6,27 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Steady Tutorial
 
+- feat: Each secret world now gives your avatar an animated look. It is applied when you plug the world in, and you can pick another one, or none, in your profile
+- feat: The Notions test is now a four-choice quiz: read a definition and find the notion, with keys 1 to 4 on a computer. Notion names stay hidden until you start
+- feat: Answer the quiz within 10 seconds to earn a ⚡ on the notion, build a streak and aim for BUILD PARFAIT with 5 out of 5
+- fix: Duel result buttons (rematch, share) now use the game's shared button style.
+- fix: Exam buttons (start, pass, fail) now use the same main button as the rest of the game.
+- feat: Git level 3 clues are now pure code: commands, config files and terminal output, with new words in grids 2, 4 and 5.
+- feat: Three new parts on your Setup: Combo, Merge and Cascade. Each world now has its own streak icon, its own final merge and its own explosions when words connect, with new sounds for some of them
+- feat: A fifth world, Kernel: a green rain of code behind your grid, glowing keys and cells full of symbols. It is the most expensive one, from 81,920 to 327,680 points a chip
+- feat: A world is now complete with 8 chips instead of 5. The chips you own stay yours: add the three new ones to complete your world again
 - fix: On phones, the tutorial highlight no longer spills over the keyboard when you reach the final merge
+- fix: On phones, the score is no longer cut off at the edge of the screen during a game
+- fix: On narrow phones, a long rank name no longer pushes the top bar wider than the screen
+- feat: Promotion exams: reaching a grade's notion threshold now opens its exam, and passing the exam earns the grade. Twelve exams, each with its own rule, on a new grid made from notions you have already discovered. The grade you have today stays yours
+- feat: An exam can be paused and resumed, on another device too with an account. If you fail, finish a few grids and the ★ button comes back for another try
+- feat: With an account, a grid you leave before the end now follows you: resume it on another device where you stopped
+- feat: Four new worlds to earn with your promotion exams: Silicon, Network, AI and Quantum. Each one brings 8 chips with its own backdrop, cells, effects and sounds, and a single button plugs them all in. If you already hold the grade, they are waiting in your Setup
+- feat: The privacy policy now says that finished games are also used, as overall figures, to balance grid difficulty, and how to opt out
+
+## v2.4.1 · Leaderboard Fix
+
+- fix: The Leaderboard opens in its own window again, instead of showing through on top of the home page
 
 ## v2.4.0 · Setup & Fresh Leaderboards
 

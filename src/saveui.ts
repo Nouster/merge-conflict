@@ -98,9 +98,9 @@ export function startSave(onChange: () => void): Promise<void> {
   window.addEventListener("online", () => void requestSync());
   let fetched = Date.now();
   document.addEventListener("visibilitychange", () => {
-    // Page quittée : envoi de ce qui reste ; retour après 5 min : un autre appareil a pu jouer
+    // Page quittée : envoi de ce qui reste ; retour après 30 s : un autre appareil a pu jouer
     if (document.visibilityState === "hidden") void requestSync(false);
-    else if (Date.now() - fetched > 5 * 60_000) {
+    else if (Date.now() - fetched > 30_000) {
       fetched = Date.now();
       void requestSync();
     }

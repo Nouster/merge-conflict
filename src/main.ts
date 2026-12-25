@@ -1,7 +1,10 @@
 import "./style.css";
 import "./setup.css";
+import "./setupfx.css";
+import "./exam.css";
+import "./wonworlds.css";
 import { setupPage, setupButton } from "./setuppage";
-import { dress, kit } from "./setupkit";
+import { dress, kit, setWonGrade } from "./setupkit";
 import { applyUni, seedCells } from "./univers";
 import { ALL_GRIDS, LEVELS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
@@ -24,7 +27,9 @@ import { bounce, collapse, expand } from "./fold";
 import { initFolds } from "./foldcore";
 import { gitGraph, headSpark, levelsOf, nextLevel, rowOf, takeGraphDraw } from "./graph";
 import { resolveHead, posKey } from "./headcore";
-import { levelInfo, levelUnlocked, ringLabel, visibleGrids } from "./levelcore";
+import { levelInfo, ringLabel, visibleGrids } from "./levelcore";
+import { canPlayLevel } from "./testmode";
+import { testGameBar } from "./testpanel";
 import { patchNotesBanner, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { hasToTest, notionsPage, saveBranch } from "./notionspage";
@@ -44,6 +49,8 @@ import { installButton, startInstall } from "./install";
 import { closeBubble, gameTips, tipOnce } from "./tips";
 import { needsInit, loadOnboarding } from "./onboarding";
 import { playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
+import { openExam, type ExamRun } from "./exam";
+import { countForExam, examCard, examRow } from "./examcard";
 import { HotfixRun, graphIncidents, hotfixHome, markShown, openHotfix, syncHotfix } from "./hotfix";
 import type { Grid, Result } from "./types";
 import { migrateWordHistory } from "./wordhistory";
@@ -64,6 +71,7 @@ startOffline();
 startInstall();
 let game: Game | null = null;
 let hotfix: HotfixRun | null = null;
+let exam: ExamRun | null = null;
 let homeWatch = 0;
 
 let lastHash = location.hash;
@@ -77,13 +85,23 @@ function route() {
   const from = lastHash;
   lastHash = location.hash;
   kit.trial = {}; // un essai ne quitte pas le Setup
+  setWonGrade(gradeState().index); // #551 les univers gagnés aux examens
   applyUni();
   hotfix?.destroy();
   hotfix = null;
+  document.querySelectorAll(".exam-ov").forEach((el) => el.remove());
+  if (exam) {
+    exam.destroy(); // #550 quitter un examen le met en pause
+    exam = null;
+    void requestSync(false);
+  }
   closeBubble(); // #174 une bulle appartient à son écran
   document.querySelector(".ib-overlay")?.remove();
-  game?.destroy();
-  game = null;
+  if (game) {
+    game.destroy();
+    game = null;
+    void requestSync(false); // la partie en pause part avec le compte
+  }
   window.clearInterval(homeWatch);
   leaveDuelResults(); // #384 la carte et la feuille de résultat appartiennent à l'accueil
   closeProfileMenu(); // #239 le menu du profil ne survit pas à un changement d'écran
@@ -94,6 +112,7 @@ function route() {
   const duelCode = parseDuelHash(location.hash);
   if (hf) playHotfix(Number(hf[1]));
   else if (duelCode) openDuel(duelCode);
+  else if (location.hash === "#/examen") playExam();
   else if (location.hash === "#/init") init();
   else if (grid) play(grid);
   else if (location.hash === "#/notions") notions();
@@ -153,10 +172,25 @@ function playHotfix(n: number) {
   hotfixHash = `#/hotfix/${n}`;
   sound.leaveMusic(); // #204 le Hotfix a sa propre musique
   hotfix = openHotfix(app, n);
+  if (IS_DEVELOP && hotfix) testGameBar(hotfix.game, app, true);
   if (!hotfix) {
     history.replaceState(null, "", "#/");
     home();
   }
+}
+
+/** #550 Lance ou reprend l'examen du grade suivant ; s'il n'est pas ouvert, retour à l'accueil. */
+function playExam() {
+  document.title = `${IS_DEVELOP ? "[develop] " : ""}Examen · Merge Conflict`;
+  sound.leaveMusic();
+  exam = openExam(app, () => void requestSync(false));
+  if (exam) {
+    if (IS_DEVELOP) testGameBar(exam.game, app, true);
+    dress(app.querySelector<HTMLElement>(".game") ?? app);
+    return;
+  }
+  history.replaceState(null, "", "#/");
+  home();
 }
 
 /** #174 git init : le tutoriel (premier lancement, ou git init --replay). */
@@ -244,7 +278,7 @@ function home() {
       out.push(
         h("p", { class: "gg-d-gauge", role: "img", "aria-label": ringLabel(lv) }, ...lv.ids.map((_, i) => h("span", { class: i < lv.done ? "on" : "" }))),
         h("p", { class: "muted small" }, `${lv.done}/${lv.total} grilles jouées`),
-        nextInfo ? h("p", { class: "muted small" }, levelUnlocked(lv, nextInfo) ? `Niveau ${l + 1} débloqué` : `Niveau ${l + 1} : encore ${lv.total - lv.done} grille${lv.total - lv.done > 1 ? "s" : ""} de ce niveau`) : null,
+        nextInfo ? h("p", { class: "muted small" }, canPlayLevel(lv, nextInfo) ? `Niveau ${l + 1} débloqué` : `Niveau ${l + 1} : encore ${lv.total - lv.done} grille${lv.total - lv.done > 1 ? "s" : ""} de ce niveau`) : null,
       );
       return out.filter((x): x is HTMLElement => x !== null);
     };
@@ -265,7 +299,7 @@ function home() {
   const headInfo = resolveHead(getHead(), ALL_GRIDS, nextLevel(progress), (t, l) => {
     const ls = levelsOf(t, (id) => Boolean(progress[id]));
     const i = ls.findIndex((x) => x.level === l);
-    return i >= 0 && levelUnlocked(i > 0 ? ls[i - 1].info : null, ls[i].info);
+    return i >= 0 && canPlayLevel(i > 0 ? ls[i - 1].info : null, ls[i].info);
   });
   const first = headInfo.pos;
   let headFrom: string | null = takeHeadShown(posKey(first));
@@ -425,7 +459,7 @@ function home() {
       "main",
       { class: "home" },
       hero,
-      nextGradeBlock(),
+      examCard() ?? nextGradeBlock(),
       themes,
       // Google OAuth attend un lien vers la politique de confidentialité depuis l'accueil
       h("p", { class: "muted small pf-foot" }, h("a", { href: "./confidentialite.html" }, "Confidentialité")),
@@ -508,6 +542,7 @@ function play(grid: Grid, ghost?: Ghost) {
   // #349 Duel : pas de reprise (le chrono repart de zéro, comme celui du fantôme) et les pistes au-dessus de la grille
   game = new Game(grid, (r) => end(grid, r, ghost), undefined, ghost ? { onEvent: gameTips(() => game), duel: duelHud(ghost, grid.words.length) } : { onEvent: gameTips(() => game), resume: true });
   game.mount(app);
+  if (IS_DEVELOP) testGameBar(game, app);
   // #493 Setup : cases, curseur et touches de la partie
   seedCells(app);
   dress(app.querySelector<HTMLElement>(".game") ?? app);
@@ -529,6 +564,7 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
   const duelCode = ghost?.code;
   if (!duelCode) clearGridSave(grid.id); // #273 grille finie : plus rien à reprendre (un duel ne touche pas à la partie en cours)
   const { newBest } = saveResult(grid.id, r, ghost?.owner);
+  countForExam(grid.id); // #550 après un examen refusé
   void requestSync(false); // #405 git push de la progression, sans rien montrer sur l'écran de fin
   const sent = queueResult(grid.id, r, duelCode); // #347 le run part au classement (gardé hors ligne s'il ne peut pas partir)
   releaseDefis(); // #214 les fiches ratées reviennent à cette fin de grille
@@ -536,7 +572,7 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
   const prog = loadProgress();
   const infoOf = (level: number) => levelInfo(gridsOf(grid.theme, level).map((x) => x.id), (id) => Boolean(prog[id]));
   const up = gridAt(grid.theme, grid.level + 1, 1);
-  const target = nextTarget(gridAt(grid.theme, grid.level, (grid.grid ?? 1) + 1), up, Boolean(up) && levelUnlocked(infoOf(grid.level), infoOf(grid.level + 1)));
+  const target = nextTarget(gridAt(grid.theme, grid.level, (grid.grid ?? 1) + 1), up, Boolean(up) && canPlayLevel(infoOf(grid.level), infoOf(grid.level + 1)));
   const next = target
     ? {
         branch: target.branch ?? "main",
@@ -567,6 +603,9 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
     replay: () => route(),
     notions: { fresh: fresh.length, open: () => saveBranch(grid.theme) },
   });
+  // #550 L'examen suivant est ouvert, ou il manque encore des grilles pour un nouvel essai
+  const row = examRow();
+  if (row) page.el.querySelector(".end-side")!.prepend(row);
   app.replaceChildren(page.el);
   page.el.show();
   page.el.querySelector<HTMLElement>(".end-main")?.focus({ preventScroll: true }); // show() donne le focus à « ‹ »
@@ -630,7 +669,7 @@ window.addEventListener("hashchange", route);
 developBanner();
 // #405 Avant le premier écran : un retour de Google ou GitHub est lu dans l'adresse, puis elle est nettoyée
 const saveReady = startSave(function refresh() {
-  if (game || hotfix) return; // le prochain écran lira la progression à jour
+  if ((game && !game.stale()) || hotfix || exam) return; // le prochain écran lira la progression à jour
   if (duelResultsBusy() || document.querySelector("dialog[open], .ab-menu")) window.setTimeout(refresh, 1000);
   else route();
 });

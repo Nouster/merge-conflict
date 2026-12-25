@@ -8,7 +8,7 @@ import { densityErrors, validateGrid } from "./lib/grid.mjs";
 import { validateAllFiches } from "./lib/fiches.mjs";
 import { parseChangelog } from "./lib/changelog.mjs";
 import { confusionErrors } from "./lib/confusions.mjs";
-import { branchErrors, readContentGrids, repeatErrors, slotErrors } from "./lib/content.mjs";
+import { branchErrors, codeOnlyErrors, readContentGrids, repeatErrors, slotErrors } from "./lib/content.mjs";
 import { BASE_LANG, LANG_IDS, contentPath, gridFiles, gridsPath } from "./lib/langs.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -46,6 +46,8 @@ function validateLang(lang, contentGrids) {
   }
   for (const e of repeatErrors(contentGrids)) fail(`✗ répétition : ${e}`);
   for (const e of branchErrors(contentGrids.filter((c) => !c.errors.length))) fail(`✗ branche : ${e}`);
+
+  for (const e of codeOnlyErrors(contentGrids.filter((c) => !c.errors.length))) fail(`✗ code : ${e}`);
 
   const notDense = [];
   const grids = files.map((f) => [f, readJson(join(gridDir, f))]);

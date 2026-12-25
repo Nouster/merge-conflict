@@ -9,6 +9,7 @@ Le socle multilingue (#526). Le français est la langue de référence ; les aut
 | Emplacements (branche, niveau, numéro de grille) | Communs. Une grille anglaise occupe un emplacement qui existe en français. |
 | Grilles, définitions, fiches, paires « Ne pas confondre » | Propres à chaque langue : une grille ne se traduit pas (croisements), elle est refaite. |
 | Notions et grades | Communs : une notion vue en deux langues compte une fois. |
+| Examens de promotion | Grade commun. La grille d'examen est faite avec les notions trouvées dans la langue courante. |
 | Points | Chaque emplacement compte une fois, avec le meilleur résultat des langues. Un score non français est ramené à l'échelle française (même part du maximum de sa grille). |
 | Stickers et Stats | Par emplacement, toutes langues réunies. |
 | Accueil (grilles finies, niveaux débloqués, records) et classements | Par langue. |
@@ -20,6 +21,7 @@ Le socle multilingue (#526). Le français est la langue de référence ; les aut
 | Grilles | `content/git/niveau-1.json` | `content/en/git/niveau-1.json` |
 | Fiches | `content/fiches/git/branche.md` | `content/en/fiches/git/branch.md` |
 | Paires | `content/confusions.json` | `content/en/confusions.json` |
+| Extraits de code des examens | `content/examens.json` | `content/en/examens.json` |
 | Grilles générées | `src/grids/git-1.json` | `src/grids/en/en-git-1.json` |
 | Textes de l'interface | `src/strings/fr.json` | `src/strings/en.json` |
 

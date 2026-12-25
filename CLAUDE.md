@@ -10,6 +10,7 @@
 ## Content
 - Every grid, clue, "Did you know?" fact and notion card follows the content quality guide: [`content/GUIDE.md`](content/GUIDE.md).
 - A new game branch (3 levels of 5 grids) follows [`docs/nouvelle-branche.md`](docs/nouvelle-branche.md) step by step; `npm run check:branch -- <id>` reports what the validation does not see.
+- Every new or reworked button follows [`docs/boutons.md`](docs/boutons.md).
 
 ## Workflow
 1. Ideas are discussed first. UI and gameplay work then goes through mockups (see Mockups): **no GitHub issue before the owner approves the mockup**; the issue is created afterwards and holds the approved decisions. Fixes, docs and CI changes start directly with an issue. Issues are in English, labelled, in a milestone.

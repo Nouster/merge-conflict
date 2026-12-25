@@ -37,6 +37,8 @@ Un seul paramètre durcit d'un niveau à l'autre : la notion, la forme de la dé
 
 Au niveau 3, viser au moins 8 définitions sur 10 en code, symptôme ou sortie de commande.
 
+**Code seul (#555)** : au niveau 3 de Git (les autres branches suivront), chaque définition et chaque variante Hotfix est un extrait de code, de configuration, de log ou de terminal, sans phrase ni commentaire : 1 à 4 lignes, 38 caractères par ligne au plus, `___` à la place de la réponse. Une notion qui ne s'écrit pas en code est remplacée. La définition du merge final reste une phrase. *Vérifié (forme, `___`, longueur).*
+
 ## 3. Définitions
 
 Une bonne définition est **exacte, univoque, autoportante, et apprend quelque chose**.
@@ -45,7 +47,7 @@ Une bonne définition est **exacte, univoque, autoportante, et apprend quelque c
 |---|---|
 | **Une seule réponse possible** de cette longueur. Tester : un synonyme ou un autre mot de la grille colle-t-il ? | relecture |
 | **Elle porte la notion, pas une anecdote** : ce que fait le concept ou pourquoi il existe. Les dates, records et noms propres vont dans « Le savais-tu ? ». | relecture |
-| **90 caractères maximum.** | vérifié pour une définition sans code (`npm run test:unit`) |
+| **90 caractères maximum** (hors définitions en code seul, voir § 2). | vérifié pour une définition sans code (`npm run test:unit`) |
 | **Même langage que la fiche** : Java en POO, Patterns et Tests ; SQL en SQL ; HTTP/JSON en Web/API ; bash, YAML, Dockerfile en Git et DevOps. | relecture |
 | Exacte pour le langage cité ; un senior ne doit rien pouvoir contester. | relecture |
 | Ne contient pas la réponse ni sa racine. | `npm run check:branch -- <branche>` |
@@ -63,6 +65,8 @@ Une bonne définition est **exacte, univoque, autoportante, et apprend quelque c
 **Paires confusables** (SURCHARGE / REDEFINITION, COMPOSITION / AGREGATION…) : la définition contient le critère qui les distingue. Les bulles et cartes de comparaison viennent de la liste des confusions (#185).
 
 **Variante Hotfix** : chaque mot a une deuxième définition (#177), au même niveau de difficulté mais sous un autre angle (code, situation, contraste), pour que le joueur reconnaisse la notion et pas la phrase. Elle suit les mêmes règles, diffère de la définition principale et **n'est jamais plus difficile** qu'elle : le chrono du Hotfix ajoute déjà la pression.
+
+**Extraits des examens** (`examens.json`) : les examens « En code » et « Release finale » ne montrent que du code. Un extrait par mot, avec un seul sens possible, `___` à la place de la réponse, aucune phrase, et la réponse jamais écrite ailleurs dans l'extrait.
 
 ## 4. « Le savais-tu ? »
 

@@ -3,6 +3,10 @@
 import { h } from "./dom";
 import { octicon, type Octicon } from "./octicons";
 import { active } from "./setupkit";
+import { wonById } from "./setupcore";
+import { flyWon } from "./wonfx";
+import { RISE_MS } from "./wonsound";
+import { FINALES } from "./mergefx";
 
 const ICONS: [Octicon, string][] = [
   ["git-commit", "#3fb950"], ["git-branch", "#58a6ff"], ["git-commit", "#3fb950"], ["check-circle", "#3fb950"], ["git-pull-request", "#a371f7"],
@@ -39,11 +43,14 @@ const SHAPE: Record<string, (i: number) => string> = {
   prod: (i) => { const c = ["#38bdf8", "#f97316", "#34d399", "#fbbf24"][i % 4]; return `<svg viewBox="0 0 30 20"><rect width="30" height="20" rx="1.500" fill="${c}"/><path d="M5 3v14M10 3v14M15 3v14M20 3v14M25 3v14" stroke="#0a1220" stroke-opacity=".45" stroke-width="2"/></svg>`; },
   os98: () => `<svg viewBox="0 0 24 28"><path d="M2 1h14l6 6v20H2z" fill="#fff" stroke="#000" stroke-width="1.500"/><path d="M16 1v6h6" fill="#c0c0c0" stroke="#000" stroke-width="1.500"/><path d="M6 12h12M6 16h12M6 20h8" stroke="#000080" stroke-width="1.500"/></svg>`,
   zero: (i) => `<b>${"0110100101"[i]}</b>`,
+  kernel: (i) => `<b>${"{;}=$[#]+/"[i]}</b>`,
 };
 
 export interface FlightHooks {
   /** Une note douce (hauteur MIDI), dans `delay` ms. */
   note(midi: number, delay: number): void;
+  /** Univers gagnés (#551) : le son de l'arrivée `i`, dans `delay` ms, à la place des notes. */
+  point(i: number, delay: number): void;
   /** Une icône arrive : `share` points de plus au score. */
   land(share: number): void;
 }
@@ -62,11 +69,11 @@ export function flyPoints(cells: Element[], pill: HTMLElement, pts: number, mult
   });
   if (pts) layer.append(tag);
   window.setTimeout(() => tag.remove(), 900);
-  const world = active("push");
+  const world = active("push"), won = wonById(world);
 
   const n = ICONS.length, step = 75, start = 100, landAt = 820;
   let landed = 0;
-  ICONS.forEach(([name, color], i) => {
+  const flyIcon = (i: number, name: Octicon, color: string) => {
     const p = from[i % from.length];
     const dx = to.x - p.x, dy = to.y - p.y;
     const side = (i % 2 ? 1 : -1) * (15 + ((i * 17) % (small ? 40 : 70)));
@@ -84,9 +91,15 @@ export function flyPoints(cells: Element[], pill: HTMLElement, pts: number, mult
       ],
       { duration: 850, delay: start + i * step, easing: "cubic-bezier(.45,0,.75,.6)", fill: "both" },
     );
-    if (i % 2 === 0) hooks.note(SCALE[i / 2], start + i * step + landAt);
+    return sq;
+  };
+  if (won) flyWon(layer, won.id, from, to, n, start, step, landAt);
+  ICONS.forEach(([name, color], i) => {
+    const sq = won ? null : flyIcon(i, name, color);
+    if (won) hooks.point(i, start + i * step + landAt);
+    else if (i % 2 === 0) hooks.note(SCALE[i / 2], start + i * step + landAt);
     window.setTimeout(() => {
-      sq.remove();
+      sq?.remove();
       // Parts entières dont la somme fait exactement `pts`
       const total = Math.round((pts * (i + 1)) / n);
       hooks.land(total - landed);
@@ -127,6 +140,11 @@ export function mergeFinale(cells: HTMLElement[], pill: HTMLElement, bonus: numb
 
   window.setTimeout(() => {
     if (!pill.isConnected) return;
+    const world = active("merge");
+    if (world !== "git") {
+      hooks.rise(wonById(world) ? HIT_AT - BRANCHES_AT - RISE_MS : 1600);
+      return FINALES[world](layer, cells, pill, HIT_AT - BRANCHES_AT);
+    }
     const to = center(pill), small = window.innerWidth < 700;
     // Point de jonction sous le score, sans sortir de l'écran
     const join = { x: Math.min(window.innerWidth - 24, to.x + (small ? 20 : 80)), y: to.y + (small ? 80 : 100) };

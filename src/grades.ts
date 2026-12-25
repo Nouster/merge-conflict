@@ -1,4 +1,9 @@
 // #170 Grades de carrière : débloquer des notions fait monter de Stagiaire à Core maintainer (13 grades, #272), quelle que soit la branche.
+import { testGrade, setTestGrade } from "./testmode";
+import { EXAMS, gradeHeld, openExamFor, pruneRefusals } from "./examcore";
+import { currentRefusals, examSaveId, examsKnown, clearGridSave, saveRefusals } from "./storage";
+import { cmdButton } from "./cmdbutton";
+import { eventButton, examWait, waitBar } from "./examcard";
 import { octicon, type Octicon } from "./octicons";
 import { OPEN_THEMES } from "./config";
 import { FIRST_MASTERED_GRADE, GRADE_DEFS, LAST, countFor, gradeIndex, isMastered, legacyGrade, thresholds, version, versionText } from "./careercore";
@@ -46,6 +51,8 @@ export interface GradeState {
   unlocked: number;
   mastered: number;
   total: number;
+  /** #550 Grade dont l'examen est ouvert (seuil de notions atteint), 0 sinon. */
+  exam: number;
   /** Version vX.Y.Z du joueur. */
   version: string;
   /** Les notions qui comptent pour le grade actuel : « découvertes » jusqu'à Junior, « maîtrisées » ensuite. */
@@ -81,8 +88,12 @@ export function gradeState(): GradeState {
   });
   // #189 Un grade obtenu reste acquis : quand une grille gagne des notions (densification) ou que l'échelle change,
   // le joueur ne redescend pas. Seul git reset --hard (resetGrade) le remet à zéro.
-  const index = Math.max(gradeIndex(counts), seen() ?? -1);
-  return { index, unlocked: found, mastered, total, version: versionText(version(index, counts)), unit: index < FIRST_MASTERED_GRADE ? "découvertes" : "maîtrisées", progress };
+  // #550 Les notions ouvrent l'examen, seul l'examen donne le grade. Un joueur d'avant les examens garde le grade de ses notions.
+  const earned = gradeIndex(counts);
+  const test = testGrade();
+  const index = test ?? (examsKnown() ? gradeHeld(seen() ?? -1, earned) : Math.max(earned, seen() ?? -1));
+  const exam = test === null ? openExamFor(index, earned) : openExamFor(test, LAST);
+  return { index, exam, unlocked: found, mastered, total, version: versionText(version(index, counts)), unit: index < FIRST_MASTERED_GRADE ? "découvertes" : "maîtrisées", progress };
 }
 
 /** Raison d'une promotion, pour la carte (« Toutes les notions de poo · niveau 1 débloquées »). */
@@ -132,7 +143,17 @@ export function resetGrade() {
 
 /** Première visite avec cette fonction : le grade déjà atteint compte comme vu (pas de promotion rejouée). */
 export function ensureGradeSeen() {
-  if (seen() !== null) return;
+  if (testGrade() !== null) return;
+  announced = gradeState().exam;
+  if (seen() !== null) {
+    // #550 Première visite avec les examens : le grade des notions déjà réunies reste acquis
+    if (!examsKnown()) {
+      setSeen(gradeState().index);
+      saveRefusals({});
+      announced = 0;
+    }
+    return;
+  }
   // #272 Échelle à 13 grades : un joueur qui avait un ancien grade garde au moins le grade de même nom
   let legacy = -1;
   try {
@@ -142,6 +163,20 @@ export function ensureGradeSeen() {
     /* navigation privée */
   }
   setSeen(Math.max(gradeState().index, legacy));
+  if (!examsKnown()) saveRefusals({});
+}
+
+/** #550 Examen déjà annoncé en partie (ou déjà ouvert à l'arrivée) : la bulle ne revient pas à chaque mot. */
+let announced = 0;
+
+/** #550 Examen réussi : le grade est acquis tout de suite. En mode test, seul le grade imposé avance. */
+export function passExam(i: number) {
+  clearGridSave(examSaveId(i));
+  if (testGrade() !== null) return setTestGrade(i);
+  setSeen(Math.max(i, seen() ?? -1));
+  saveRefusals(pruneRefusals(currentRefusals(), i));
+  if (i === HOTFIX_GRADE) markMet("hotfix-unlock"); // #459 la bulle attend l'accueil
+  announced = gradeState().exam;
 }
 
 /**
@@ -149,14 +184,19 @@ export function ensureGradeSeen() {
  * Renvoie le nouveau grade, ou null.
  */
 export function checkPromotion(opts: PromoOpts = {}): Grade | null {
+  if (testGrade() !== null) return null; // #544 un grade imposé n'est jamais enregistré
   const s = gradeState();
   const before = seen() ?? s.index;
   if (s.index <= before) {
     refreshAvatars(false); // #272 la version de la puce avance à chaque notion
+    if (s.exam && s.exam !== announced) {
+      announced = s.exam;
+      sound.sfx("promo");
+      promoBubble(`Examen ${GRADES[s.exam].name}`, "prêt", GRADES[s.exam].color, "");
+    }
     return null;
   }
   setSeen(s.index);
-  if (before < HOTFIX_GRADE && s.index >= HOTFIX_GRADE) markMet("hotfix-unlock"); // #459 la bulle attend l'accueil
   showPromotion(before >= 0 ? GRADES[before] : null, GRADES[s.index], opts.why?.(s) ?? reasonFor(s.index, s), opts);
   return GRADES[s.index];
 }
@@ -191,7 +231,8 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
   const nx = GRADES[idx + 1];
   const feat = idx === HOTFIX_GRADE ? "mode Hotfix débloqué" : "nouveau titre sur ton profil";
   const goal = nx ? `Prochain : ${nx.name} à ${nx.cond}` : "Tu as tout débloqué. Chaque nouvelle branche rouvre Core maintainer.";
-  const go = opts.modal ? h("button", { class: "btn primary promo-go", type: "button" }, "Continuer") : null;
+  let close = () => {};
+  const go = opts.modal ? cmdButton({ cmd: "continuer", label: "Continuer", run: () => close() }) : null;
   const card = h(
     "div",
     opts.modal
@@ -225,7 +266,7 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
     // #213 Rien ne se ferme tout seul : « Continuer » (ou Échap), puis la pastille du grade pulse une fois
     const scrim = h("div", { class: "promo-scrim", "aria-hidden": "true" });
     const opener = document.activeElement as HTMLElement | null;
-    const close = () => {
+    close = () => {
       document.removeEventListener("keydown", onKey, true);
       card.remove();
       scrim.remove();
@@ -237,7 +278,6 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
       if (e.key === "Escape") { e.preventDefault(); close(); }
       if (e.key === "Tab") { e.preventDefault(); go.focus(); } // un seul bouton : le focus y reste
     };
-    go.addEventListener("click", close);
     document.addEventListener("keydown", onKey, true);
     document.body.append(scrim, card);
     go.focus({ preventScroll: true });
@@ -331,7 +371,7 @@ export function careerCard(fillFrom?: (pct: number) => number): HTMLElement {
       h("span", { class: "career-ic", "aria-hidden": "true" }),
       h("span", { class: "career-name" }, g.name),
       h("span", { class: "career-tag" }, gradeTag(g)),
-      h("span", { class: "career-at" }, i === LAST ? "toutes" : `${at} notions`),
+      h("span", { class: "career-at" }, kind === "past" ? (EXAMS[i]?.name ?? "git init") : i === LAST ? "toutes" : `${at} notions`),
     );
   };
   const past = GRADES.slice(0, Math.max(0, s.index)).map((_, i) => row(i, "past"));
@@ -354,9 +394,13 @@ export function careerCard(fillFrom?: (pct: number) => number): HTMLElement {
     h("span", { class: "career-name" }, cur?.name ?? "Sans grade"),
     h("span", { class: "career-at" }, `${count} notion${count > 1 ? "s" : ""} ${s.unit}`),
     gauge,
-    h("span", { class: "career-nxt" }, ...(next ? ["Prochain tag : ", h("b", { style: `color: ${next.color}` }, next.name), ` à ${s.progress[nextI].total} · ${left(s.progress[nextI].total - count, nextI)}`] : ["Tu as atteint le plus haut grade."])),
+    h("span", { class: "career-nxt" }, ...(s.exam ? [examWait(s.exam) ? `Examen dans ${examWait(s.exam)} grille${examWait(s.exam) > 1 ? "s" : ""}.` : "Seuil atteint : ton examen est prêt."] : next ? ["Prochain tag : ", h("b", { style: `color: ${next.color}` }, next.name), ` à ${s.progress[nextI].total} · ${left(s.progress[nextI].total - count, nextI)}`] : ["Tu as atteint le plus haut grade."])),
   );
   const nextRow = next ? row(nextI, "next") : null;
+  if (nextRow && s.exam) {
+    nextRow.classList.add("ready");
+    nextRow.append(examWait(s.exam) ? waitBar(s.exam) : eventButton(s.exam));
+  }
   // #437 Les replis ont l'air de boutons : libellé et chevron ▸ des patch notes, qui pivote à l'ouverture
   const fold = () => h("button", { class: "career-fold", type: "button", "aria-expanded": "false" });
   const label = (b: HTMLElement, icon: Octicon, text: string) => b.replaceChildren(h("span", { class: "career-fic", "aria-hidden": "true", html: octicon(icon) }), h("span", { class: "career-ftx" }, text), h("span", { class: "career-chev", "aria-hidden": "true" }, "▸"));
@@ -389,7 +433,7 @@ export function careerCard(fillFrom?: (pct: number) => number): HTMLElement {
     pastFold,
     list,
     futFold,
-    h("p", { class: "muted small" }, "Chaque notion, sur n'importe quelle branche, fait avancer ta version."),
+    h("p", { class: "muted small" }, s.exam || (s.index > 0 && s.index < LAST) ? "Chaque notion, sur n'importe quelle branche, te rapproche du prochain examen." : "Chaque notion, sur n'importe quelle branche, fait avancer ta version."),
   );
 }
 

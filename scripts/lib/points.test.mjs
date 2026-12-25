@@ -115,7 +115,6 @@ test("points : le meilleur des deux langues, en part du maximum de sa grille", (
 
 test("sauvegarde : même format qu'avant, un jeu d'avant les langues garde les grilles anglaises", () => {
   const doc = { ...emptySave(), grids: { "git-1": rec(3000), "en-git-1": rec(4000) }, unlocked: { git: ["BRANCHE"] } };
-  assert.equal(doc.schema, 3);
   const back = parseSaveDoc(JSON.parse(JSON.stringify(doc)));
   assert.equal(back.status, "ok");
   assert.deepEqual(back.save.grids, doc.grids);

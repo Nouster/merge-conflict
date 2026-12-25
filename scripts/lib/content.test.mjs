@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { gridId, MAX_APPEARANCES, readContentGrids, repeatErrors, slotErrors } from "./content.mjs";
+import { gridId, MAX_APPEARANCES, readContentGrids, repeatErrors, codeOnlyErrors, slotErrors } from "./content.mjs";
 import { gridWords, parseFiche, sectionsOf, validateAllFiches, validateFiche } from "./fiches.mjs";
 
 // #260 Plusieurs grilles par niveau : lecture de l'arbre de contenu, identifiants, répétitions
@@ -173,4 +173,11 @@ test("langues : deux fiches ne prennent pas la même notion, et une langue ferm�
   assert.deepEqual(errors, ["content/en/fiches/git/fork.md : notion « BRANCHE » déjà prise par branch.md"]);
   assert.deepEqual(warnings, ["fiche manquante : content/en/fiches/git/merge.md"]);
   assert.equal(count, 2);
+});
+
+test("#555 au niveau en code seul : un extrait avec ___, 4 lignes de 38 caractères au plus", () => {
+  const grid = (clue, level = 3) => [{ id: "git-3", theme: "git", level, src: { words: [{ answer: "DIFF", clue, alt: ["`git ___`"] }] } }];
+  assert.deepEqual(codeOnlyErrors(grid("`git ___ --staged`")), []);
+  assert.deepEqual(codeOnlyErrors(grid("Comparer deux états.", 2)), []);
+  for (const bad of ["Comparer : `git ___`.", "`git diff`", "`___\n1\n2\n3\n4`", `\`___ ${"x".repeat(36)}\``]) assert.equal(codeOnlyErrors(grid(bad)).length, 1, bad);
 });

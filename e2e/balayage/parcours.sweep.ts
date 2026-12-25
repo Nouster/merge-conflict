@@ -1,9 +1,10 @@
 import { seedHotfix, startHotfix } from "../hotfix-helpers";
+import { exam, examGrid, playable, seedExam } from "../examen-helpers";
 import { guessMystery, selectWord } from "../helpers";
 import type { Grid } from "../../src/types";
 import { checkScreen, expect, quiet, safeAreas, submit, test, typeText } from "./sweep-helpers";
 
-// #200 Balayage : Hotfix, git init et git help sur chaque taille d'écran
+// #200 Balayage : Hotfix, git init, git help et examens sur chaque taille d'écran
 
 test("hotfix : les 6 mots corrigés, PR mergée", async ({ page }, info) => {
   await safeAreas(page, info);
@@ -95,4 +96,27 @@ test("git help : ouvert depuis l'accueil et depuis une partie", async ({ page },
   await page.getByRole("menuitem", { name: "git help" }).click();
   await expect(term).toBeVisible();
   await checkScreen(page, info, "help-partie", { shot: true });
+});
+
+// #550 Le grade au nom le plus long, avec un chrono dans la barre
+test("examen de promotion : bouton, consigne, partie, refus et attente", async ({ page }, info) => {
+  await safeAreas(page, info);
+  await seedExam(page, { exam: 8 });
+  await page.goto("./#/");
+  await exam.star(page, 8).click();
+  await expect(exam.card(page)).toBeVisible();
+  await checkScreen(page, info, "examen-consigne", { shot: true });
+  const go = exam.card(page).getByRole("button", { name: /Commencer/ });
+  await expect(go).not.toHaveAttribute("aria-disabled", "true");
+  await go.click();
+  await playable(page);
+  await checkScreen(page, info, "examen-partie", { shot: true });
+  expect((await examGrid(page, 8)).words).toHaveLength(16);
+  await expect(exam.card(page)).toBeVisible({ timeout: 20_000 }); // 12 secondes sans un mot
+  await checkScreen(page, info, "examen-refuse", { shot: true });
+  const back = exam.card(page).getByRole("button", { name: "Revenir aux grilles" });
+  await expect(back).not.toHaveAttribute("aria-disabled", "true");
+  await back.click();
+  await expect(page.getByRole("region", { name: /^Examen/ })).toBeVisible();
+  await checkScreen(page, info, "examen-attente", { shot: true });
 });
