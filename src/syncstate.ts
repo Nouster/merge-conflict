@@ -22,7 +22,7 @@ export function writeJson(name: string, value: unknown) {
 }
 
 /** Choix du joueur dont la date compte : le plus récent gagne à la fusion. HEAD d'une branche : `head:<thème>`. */
-export type StampKey = "name" | "avatar" | "vibrations" | "reducedMotion" | "hintsOff" | "head" | `head:${string}`;
+export type StampKey = "name" | "avatar" | "look" | "autoLook" | "vibrations" | "reducedMotion" | "hintsOff" | "head" | `head:${string}`;
 
 export interface SyncState {
   /** Compte avec lequel cet appareil est synchronisé ; absent tant que rien n'est parti. */

@@ -4,6 +4,7 @@ import { octicon, type Octicon } from "./octicons";
 import { GRADES, gradeState } from "./grades";
 import { gridTotals } from "./pointscard";
 import { avatar, DEFAULT_NAME, getProfile } from "./profile";
+import { lookAvatar } from "./look";
 import { reducedMotion } from "./fx";
 import { hasNew, openHelp } from "./help";
 import { HELP_CHANGE } from "./onboarding";
@@ -93,7 +94,7 @@ function openMenu(btn: HTMLElement, items: () => MenuItem[]) {
     h(
       "div",
       { class: "ab-mh", style: `--g: ${g.color}`, "aria-hidden": "true" },
-      avatar(40),
+      lookAvatar(40),
       h("span", {}, h("b", {}, name()), h("span", { class: "ab-rk" }, `${g.name} · ${g.tag} · ${g.progress}`)),
     ),
     ...buttons,

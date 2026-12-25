@@ -11,7 +11,8 @@ import { rollFrom, type Seen } from "./seencore";
 import { loadOnboarding, saveOnboarding } from "./onboarding";
 import { resetNotions } from "./notions";
 import { resetProgress } from "./storage";
-import { resetSetup } from "./setupkit";
+import { currentLook, resetSetup, wonLooks } from "./setupkit";
+import { lookAvatar } from "./look";
 import { testRows } from "./testpanel";
 import { applyUni } from "./univers";
 import { pointsCard } from "./pointscard";
@@ -22,10 +23,12 @@ import { resetNgraph } from "./ngraph";
 import { resetTitles } from "./title";
 import { askNotificationPermission, resetHotfix } from "./hotfix";
 import { resetWordHistory } from "./wordhistory";
-import { countReset, resetsAccount, signedIn, stamp } from "./syncstate";
+import { countReset, resetsAccount, signedIn } from "./syncstate";
 import { requestSync, saveRow, signOutRow } from "./saveui";
+import { NAME_MAX, clearLooks, getProfile, setAvatar, setLook, setName, type Profile } from "./profilestore";
 
-const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
+export { NAME_MAX, cleanName, getProfile, setAvatar, setName, type Profile } from "./profilestore";
+
 /** #300 Valeurs vues à la dernière visite (jauge de grade du profil). */
 const SEEN_KEY = IS_DEVELOP ? "merge-conflict:develop:seen-values:v1" : "merge-conflict:seen-values:v1";
 
@@ -55,38 +58,9 @@ function resetSeen() {
   }
 }
 
-export const NAME_MAX = 20;
 /** Nom par défaut, comme le compte GitHub qui remplace un auteur inconnu. */
 export const DEFAULT_NAME = "ghost";
 export const AVATAR_SIZE = 128;
-
-export interface Profile {
-  name: string;
-  avatar?: string; // data URL, 128 × 128
-}
-
-export function getProfile(): Profile {
-  try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Profile>;
-    return { name: typeof v.name === "string" ? cleanName(v.name) : "", avatar: typeof v.avatar === "string" && v.avatar.startsWith("data:image/") ? v.avatar : undefined };
-  } catch {
-    return { name: "" };
-  }
-}
-
-function save(p: Profile) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(p));
-  } catch {
-    /* navigation privée ou stockage plein : le profil reste pour cette visite */
-  }
-}
-
-/** Espaces en trop retirés, 20 caractères au plus (un emoji compte pour un). */
-export const cleanName = (s: string) => [...s.replace(/\s+/g, " ").trim()].slice(0, NAME_MAX).join("");
-
-export const setName = (name: string) => (save({ ...getProfile(), name: cleanName(name) }), stamp("name"));
-export const setAvatar = (avatar: string | undefined) => (save({ ...getProfile(), avatar }), stamp("avatar"));
 
 /** Le pseudo affiché : celui du joueur, sinon « ghost ». */
 export const playerName = () => getProfile().name || DEFAULT_NAME;
@@ -183,7 +157,35 @@ export function identityNotice() {
 /** Page de profil, présentée comme un ~/.gitconfig. */
 export function profilePage(): HTMLElement {
   const p = getProfile();
-  const avatarBox = h("div", { class: "pf-avatar" }, avatar(96, p));
+  const avatarBox = h("div", { class: "pf-avatar" });
+  /** #552 « look = » : « Aucun » et les looks gagnés, cachée tant qu'aucun ne l'est. */
+  const looks = wonLooks();
+  const lookRow = h("div", { class: "lk-row", role: "radiogroup", "aria-label": "Look de l'avatar" });
+  const paintLooks = (focus = false) => {
+    const worn = currentLook();
+    const choose = (id: string) => {
+      setLook(id);
+      sound.sfx("tab");
+      refreshAvatar(true);
+      (lookRow.querySelector('[aria-checked="true"]') as HTMLElement | null)?.focus();
+    };
+    const all = [null, ...looks];
+    lookRow.replaceChildren(
+      ...all.map((u, i) => {
+        const on = u?.id === worn?.id, name = u?.name ?? "Aucun";
+        // hors-modele: pastilles de choix du look (radiogroup)
+        const b = h("button", { class: "lk-b", type: "button", role: "radio", "aria-checked": String(on), "aria-label": name, title: name, tabindex: on ? 0 : -1, onclick: () => choose(u?.id ?? "none") }, lookAvatar(30, u));
+        b.addEventListener("keydown", (e) => {
+          const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+          if (!step) return;
+          e.preventDefault();
+          choose(all[(i + step + all.length) % all.length]?.id ?? "none");
+        });
+        return b;
+      }),
+    );
+    if (focus) (lookRow.querySelector('[aria-checked="true"]') as HTMLElement | null)?.focus();
+  };
   const chipName = () => document.querySelectorAll<HTMLElement>(".pf-preview-name").forEach((el) => (el.textContent = playerName()));
   const count = h("span", { class: "pf-count", "aria-live": "polite" }, `${[...p.name].length}/${NAME_MAX}`);
   const input = h("input", {
@@ -218,9 +220,12 @@ export function profilePage(): HTMLElement {
   const remove = h("button", { type: "button", class: "btn", onclick: () => (setAvatar(undefined), refreshAvatar()) }, "Retirer");
   const note = h("span", { class: "muted small pf-note" });
   const err = h("p", { class: "pf-err", role: "alert" });
-  function refreshAvatar() {
+  function refreshAvatar(pop = false) {
     const now = getProfile();
-    avatarBox.replaceChildren(avatar(96, now));
+    const big = lookAvatar(96);
+    big.classList.toggle("pop", pop);
+    avatarBox.replaceChildren(big);
+    paintLooks();
     pick.textContent = now.avatar ? "Changer" : "Choisir une image…";
     remove.hidden = !now.avatar;
     note.textContent = now.avatar ? "" : "identicon généré";
@@ -254,6 +259,7 @@ export function profilePage(): HTMLElement {
         { class: "pf-fields" },
         h("div", { class: "pf-kv" }, h("label", { class: "pf-k", for: "pf-name" }, "name ="), input, count),
         h("div", { class: "pf-kv" }, h("span", { class: "pf-k" }, "avatar ="), pick, remove, note, file),
+        looks.length ? h("div", { class: "pf-kv" }, h("span", { class: "pf-k" }, "look ="), lookRow) : null,
         err,
         h("p", { class: "muted small" }, "Image recadrée en carré, réduite à 128 px, gardée sur cet appareil."),
       ),
@@ -474,6 +480,7 @@ function resetRow() {
     resetNgraph();
     resetTitles();
     resetSeen();
+    clearLooks();
     resetSetup(); // #493 plus de records, donc plus de points : les puces se reverrouillent
     applyUni(); // le décor Git revient tout de suite, sans changer d'écran
     countReset(); // #405 remise à zéro sur tous les appareils
