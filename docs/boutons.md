@@ -1,0 +1,55 @@
+# Boutons : règles communes
+
+Référence pour tout écran nouveau ou retouché. Maquette validée le 25/12/2026 : planches `Boutons` du canvas « Merge Conflict · maquette des animations ». Les écrans existants ne sont pas encore alignés.
+
+## Les 5 modèles
+
+| Modèle | Usage | Forme | Son | Vibration |
+|---|---|---|---|---|
+| **Principal terminal** | Le geste principal de l'écran | `$ …`, bordure verte, 56 px, 16 px gras | touche « commit » (`keyenter`) | 15 ms |
+| **Événement** | Rare : défi, examen | couleur (grade, thème) sur l'icône seule, 48 px | deux clochettes (`branch`) | 30 ms |
+| **Secondaire** | Autre action utile | fond gris bordé, 48 px | clic doux (`type`) | aucune |
+| **Discret** | Sortir, reporter, voir plus | sans fond ni contour, zone de 48 px, environ 24 px d'air autour | aucun | aucune |
+| **Risqué** | Ouvre ou confirme une action qui efface | contour rouge pour ouvrir (`type`), rouge plein pour confirmer (`erase`) | selon l'étape | à la confirmation : 40 ms |
+
+## Principal terminal
+
+- Un seul par écran. Pas de bouton vert plein.
+- Vraie commande git quand elle est exacte, sinon le mot français après `$`. La commande git ne se traduit pas.
+- La 2e ligne est facultative : seulement une information que la commande ne donne pas (nom de grille, « 2/5 », score). Elle n'explique jamais la commande.
+- Repère à droite : `↵` sur ordinateur, `›` sur téléphone.
+- En pleine grille : version compacte sur une ligne (`$ commit`), 48 px.
+- Hotfix : même bouton en rouge (urgence), son `go` (les deux bips), vibration 40 ms.
+
+## Règles communes
+
+- Aucun bouton plus haut ni plus large que le principal. Un seul « Événement » à la fois.
+- Ordre : principal, événement, secondaire, discret.
+- Largeur de 360 px au maximum sur ordinateur.
+- Zone tactile de 48 px au minimum, 8 px au minimum entre deux boutons.
+- Texte de 16 px. Le bouton grandit avec un texte agrandi ; le texte passe à la ligne sans couper les mots, à 360 px de large compris.
+- États : normal, appuyé, grisé, en cours, focus clavier visible. Animations coupées avec `prefers-reduced-motion`.
+- Jamais la couleur seule : le texte d'un bouton rouge dit ce qu'il fait.
+- Les décors du Setup changent l'habillage, jamais la taille ni la hiérarchie.
+
+## Son et vibration
+
+- Une action fait le même son partout. Un seul son par appui.
+- Le son du résultat (mot juste, erreur, merge) passe avant celui du bouton.
+- Bouton grisé : silence. Les réglages de son et de vibration du joueur sont respectés ; aucune information n'est donnée par le son seul.
+- Le clic suit la puce Clavier du Setup. Pas de vibration depuis le web sur iPhone.
+
+## Hors modèles
+
+Clavier, cases, onglets, puces, connexion Google et GitHub (règles des marques) et **gestes signature** (« Souder », pipeline). Un nouveau geste signature doit être maintenu ou animé, et validé un par un par le propriétaire du projet.
+
+## Points encore ouverts
+
+À trancher avec le propriétaire avant d'aligner les écrans concernés :
+
+1. Boutons à icône seule (✕, retour, son, ‹ ›).
+2. Choix à égalité (Vrai/Faux, interrupteurs).
+3. Place du principal sur téléphone (zone du pouce, barre système).
+4. Appui involontaire sur le principal dès son apparition.
+5. Survol à la souris.
+6. Éviter la dérive : composant unique et test automatique des tailles.
