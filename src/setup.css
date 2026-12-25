@@ -94,7 +94,7 @@
   .su-cpu { width: 62px; height: 62px; } .su-cpu > * { width: 40px; height: 40px; }
   .setup .np-coll .nb-tabs { margin-top: 2px; gap: 12px; } .setup .nb-tab { min-height: 46px; padding-block: 7px; font-size: .8rem; } .setup .nb-n { font-size: .68rem; } .setup .nb-tabrow { flex-wrap: nowrap; }
   .su-tray { gap: 12px; padding: 18px 1px 8px; } .su-tray .notion .np-die { inset-inline: 0; padding: 0; } .su-tray .notion { height: 88px; } .su-tray .np-die { gap: 3px; } .su-tray .su-art svg { width: 28px; height: 28px; }
-  .su-tray .np-name { font-size: .66rem; letter-spacing: -.06em; line-height: 1.05; white-space: nowrap; } .su-tray .su-tag { font-size: .69rem; letter-spacing: -.04em; }
+  .su-tray .np-name { font-size: .66rem; letter-spacing: -.06em; line-height: 1.05; white-space: nowrap; transform-origin: 0 50%; } .su-tray .su-tag { font-size: .69rem; letter-spacing: -.04em; }
   /* l'action se pose en bas, comme le clavier en partie : rien ne bouge sous le doigt */
 }
 @media (prefers-reduced-motion: reduce) { .cell::after { animation: none !important; } }

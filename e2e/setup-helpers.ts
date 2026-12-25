@@ -305,9 +305,10 @@ export function setupTests() {
     expect(await page.locator(".ud-rain i").first().evaluate((e) => getComputedStyle(e).animationName)).toBe("none");
   });
 
-  test("360 px de large : huit emplacements et cinq puces par rangée, sans défilement ni nom coupé", async ({ page }) => {
+  // Bureau 98 a la police la plus large
+  for (const uni of ["git", "os98"]) test(`360 px de large, univers ${uni} : huit emplacements et cinq puces par rangée, sans défilement ni nom coupé`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 780 });
-    await seed(page, { "progress:v1": records(300000) });
+    await seed(page, { "progress:v1": records(300000), "setup:v1": world(uni) });
     await page.goto("./#/setup");
     for (const name of ["Décor", "Grille", "Clavier", "Combo", "Curseur", "Push", "Merge", "Cascade"]) {
       await part(page, name).click();

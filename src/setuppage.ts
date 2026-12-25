@@ -265,8 +265,16 @@ function pageA(): HTMLElement {
     const mid = x1 + dir * (Math.abs(x2 - x1 - 0) - Math.abs(dy)) / 2 + (i % SIDE === 2 ? off : i % SIDE ? 0 : -off) * 0.4 * dir;
     return `M${x1} ${y1}H${mid}L${mid + dir * Math.abs(dy)} ${y1 + dy}H${x2}`;
   };
+  /** Un nom plus large que sa puce (la police change d'un appareil et d'un univers à l'autre) est resserré, jamais coupé. */
+  const fit = () => {
+    const names = [...tray.querySelectorAll<HTMLElement>(".np-name")];
+    names.forEach((n) => (n.style.transform = ""));
+    const ratios = names.map((n) => n.clientWidth / n.scrollWidth);
+    names.forEach((n, i) => { if (ratios[i] < 1) n.style.transform = `scaleX(${ratios[i].toFixed(3)})`; });
+  };
   const lay = () => {
     if (!mobo.clientWidth) return;
+    fit();
     svg.innerHTML = SOCK.map((s, i) => `<g class="${itemOf(s.id, eq(s.id)).price ? "lit" : ""}" style="--c:${s.color}">${[-10, 0, 10].map((o) => `<path d="${route(i, o)}"/>`).join("")}</g>`).join("");
   };
   /** Une impulsion part de l'emplacement, traverse le processeur et réveille les autres. */
