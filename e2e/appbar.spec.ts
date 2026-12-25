@@ -190,6 +190,9 @@ test("Menu : « Classement » ouvre le classement face-à-face", async ({ page }
   const lb = page.locator("dialog.lb");
   await expect(lb.getByRole("heading", { name: "Classement" })).toBeVisible();
   await expect(lb.getByRole("tab")).toHaveCount(0);
+  // Une vraie fenêtre : fond opaque et posée au-dessus de l'accueil, pas mêlée à lui
+  await expect(lb).toHaveCSS("position", "fixed");
+  await expect(lb).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await expect(lb.getByText("0 duel")).toBeVisible();
   await expect(lb.getByRole("button", { name: /Défier un ami/ })).toHaveCount(0);
 });
