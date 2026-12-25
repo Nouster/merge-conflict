@@ -103,7 +103,7 @@
     },
     {
       "answer": "TRACE",
-      "clue": "`trace_id=4bf9…` suivi d'un service à l'autre : le parcours d'une requête.",
+      "clue": "`…_id=4bf9…` suivi d'un service à l'autre : le parcours d'une requête.",
       "alt": ["Elle montre où une requête lente perd son temps, service par service."],
       "fact": "OpenTelemetry est devenu le standard ouvert pour les produire, avec les métriques et les logs."
     },
