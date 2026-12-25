@@ -189,7 +189,7 @@ test("fin de duel : diff Score / Temps / Merge final avec + et −, écart, verd
   await expect(duel.locator(".verdict")).toHaveClass(/win/);
   await expect(duel.locator(".verdict")).toContainText("Approved · victoire au score");
   await expect(duel).not.toContainText("Bilan des duels");
-  await expect(duel.getByRole("button", { name: "Revanche" })).toHaveClass(/primary/);
+  await expect(duel.getByRole("button", { name: "git revert" })).toHaveClass(/primary/);
   await expect(duel.getByRole("button", { name: "Partager" })).toBeVisible();
 });
 
@@ -212,7 +212,7 @@ test("Revanche crée un nouveau lien depuis ton run du duel", async ({ page }) =
   await stubShare(page, "none");
   const server = await playDuel(page);
   const end = await finishGrid(page);
-  await end.getByRole("button", { name: "Revanche" }).click();
+  await end.getByRole("button", { name: "git revert" }).click();
   await expect(end.locator(".duel-rematch")).toHaveText("Lien copié ✓");
   expect((await sharedBy(page)).copied).toEqual([expect.stringMatching(/#\/pr\/K7Q2M$/)]);
   const run = (calls(server, "submit_run")[0].body as { p_client_id: string }).p_client_id;
