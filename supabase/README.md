@@ -2,6 +2,7 @@
 
 - `migrations/` : schéma, règles d'accès (RLS) et fonctions SQL. Appliqués dans l'ordre des noms de fichiers. Chaque fichier est rejouable sans risque.
 - `tests/` : tests de la migration sur un Postgres vide (`DATABASE_URL=… supabase/tests/run.sh`), lancés par la CI (workflow `Supabase`).
+- `analytics.sql` : requêtes en lecture seule pour l'éditeur SQL (difficulté par grille, retour des joueurs). Ce n'est pas une migration.
 
 ## Deux projets (#401)
 | | Projet Supabase | Site |
