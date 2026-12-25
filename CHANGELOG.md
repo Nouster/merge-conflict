@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Steady Tutorial
 
+- fix: The profile no longer shows the outdated note under your avatar settings
 - fix: Duel result buttons (rematch, share) now use the game's shared button style. The rematch button reads `git revert`.
 - feat: Each secret world now gives your avatar an animated look. It is applied when you plug the world in, and you can pick another one, or none, in your profile. It also shows around your picture in the top bar
 - feat: The Notions test is now a four-choice quiz: read a definition and find the notion, with keys 1 to 4 on a computer. Notion names stay hidden until you start

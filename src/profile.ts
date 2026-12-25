@@ -263,7 +263,6 @@ export function profilePage(): HTMLElement {
         h("div", { class: "pf-kv" }, h("span", { class: "pf-k" }, "avatar ="), pick, remove, note, file),
         looks.length ? h("div", { class: "pf-kv" }, h("span", { class: "pf-k" }, "look ="), lookRow) : null,
         err,
-        h("p", { class: "muted small" }, "Image recadrée en carré, réduite à 128 px, gardée sur cet appareil."),
       ),
     ),
   );
