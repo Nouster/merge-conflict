@@ -64,7 +64,10 @@
 .su-tray .notion .np-die { bottom: 25px; }
 .notion.eq .su-tag { color: var(--c); font-size: .9rem; bottom: 3px; }
 .su-on { font: 700 .85rem var(--mono); color: var(--ours); white-space: nowrap; }
+.su-exam { margin: 8px 0 0; font: 0.8rem/1.35 var(--mono); color: var(--muted); }
 .su-tag { position: absolute; left: 0; right: 0; bottom: 5px; font: 700 .72rem/1.2 var(--mono); color: var(--muted); text-align: center; }
+.su-tag.exam { left: 0; right: 0; bottom: 2px; white-space: normal; text-align: center; font-size: .69rem; line-height: 1.05; }
+.su-tray .su-tag.exam { letter-spacing: -.09em; }
 .su-tag.can { color: var(--gold); } .notion.ok .su-tag { color: var(--c); }
 .notion.off .np-die { background: #20262e; color: #9aa5b1; } .notion.off .su-art { opacity: .8; }
 .notion.off { border-style: dashed; }

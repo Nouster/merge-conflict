@@ -155,13 +155,13 @@ test("univers gagnés : jamais en vente, même avec tous les points du monde", (
   }
 });
 
-test("univers gagnés : hors des compteurs, invisibles dans le tiroir avant d'être gagnés, puis en tête", () => {
+test("univers gagnés : hors des compteurs, verrouillés en fin de tiroir avant d'être gagnés, puis en tête", () => {
   assert.equal(countOwned(withWon(12)), countOwned(emptySetup()));
   assert.equal(spent(withWon(12)), 0);
   for (const s of SLOTS) {
     assert.equal(itemsOf(s.id).length, 5);
-    assert.deepEqual(trayOf(emptySetup(), s.id), itemsOf(s.id));
-    assert.deepEqual(trayOf(withWon(6), s.id).map((i) => i.id), ["reseau", "silicium", "git", "prod", "os98", "zero", "kernel"]);
+    assert.deepEqual(trayOf(emptySetup(), s.id).map((i) => i.id), ["git", "prod", "os98", "zero", "kernel", "silicium", "reseau", "ia", "quantique"]);
+    assert.deepEqual(trayOf(withWon(6), s.id).map((i) => i.id), ["reseau", "silicium", "git", "prod", "os98", "zero", "kernel", "ia", "quantique"]);
   }
   // toute la boutique achetée : plus rien à portée, même si des univers restent à gagner
   const all = { owned: Object.fromEntries(ITEMS.filter((i) => !i.won).map((i) => [i.slug, 1])), plugged: {} };

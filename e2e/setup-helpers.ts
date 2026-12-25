@@ -67,7 +67,7 @@ export function setupTests() {
       await part(page, name).click();
       await expect(part(page, name)).toHaveAttribute("aria-pressed", "true");
       await expect(page.locator(".su-tray")).toHaveAttribute("aria-label", `Puces ${name}`);
-      await expect(page.locator(".su-tray .notion")).toHaveCount(5);
+      await expect(page.locator(".su-tray .notion")).toHaveCount(9);
       await expect(page.locator(".su-tray .notion.eq")).toHaveAttribute("aria-label", new RegExp(`^${chipName},.*branchée$`));
       // la carte mère porte le nom de l'emplacement, jamais celui de la puce
       await expect(part(page, name)).toContainText(name);
@@ -306,7 +306,7 @@ export function setupTests() {
   });
 
   // Bureau 98 a la police la plus large
-  for (const uni of ["git", "os98"]) test(`360 px de large, univers ${uni} : huit emplacements et cinq puces par rangée, sans défilement ni nom coupé`, async ({ page }) => {
+  for (const uni of ["git", "os98"]) test(`360 px de large, univers ${uni} : huit emplacements, cinq puces par rangée et les quatre récompenses dessous, sans défilement ni nom coupé`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 780 });
     await seed(page, { "progress:v1": records(300000), "setup:v1": world(uni) });
     await page.goto("./#/setup");
@@ -327,7 +327,7 @@ export function setupTests() {
         });
         return { rows: tops.size, cut };
       });
-      expect(seen, name).toEqual({ rows: 1, cut: [] });
+      expect(seen, name).toEqual({ rows: 2, cut: [] });
     }
   });
 

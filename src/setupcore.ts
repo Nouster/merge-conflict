@@ -2,7 +2,7 @@
 // Logique pure, sans navigateur (testée par scripts/lib/setup.test.mjs).
 
 export type Slot = "decor" | "theme" | "frappe" | "combo" | "curseur" | "push" | "merge" | "cascade";
-/** #551 Les univers gagnés aux examens 3, 6, 9 et 12 : ils ne s'achètent pas et restent invisibles avant. */
+/** #551 Les univers gagnés aux examens 3, 6, 9 et 12 : ils ne s'achètent pas (#578 : visibles verrouillés avant). */
 export type WonUni = "silicium" | "reseau" | "ia" | "quantique";
 export type Uni = "git" | "prod" | "os98" | "zero" | "kernel" | WonUni;
 /** Tous ceux qui remplacent les effets de Git. */
@@ -109,7 +109,7 @@ export const ITEMS: Item[] = SLOTS.flatMap((s, k) => [
   ...UNIS.map((u, i) => ({ id: u.id, slot: s.id, name: CHIPS[s.id][i][0], line: CHIPS[s.id][i][1], slug: `${s.id}-${u.id}`, price: i ? s.prices[i - 1] : 0, won: false })),
   ...WON.map((u) => ({ id: u.id, slot: s.id, name: WON_CHIPS[u.id][k][0], line: WON_CHIPS[u.id][k][1], slug: `${s.id}-${u.id}`, price: 0, won: true })),
 ]);
-/** Les puces de la boutique ; celles des univers gagnés ne sont annoncées nulle part. */
+/** Les puces de la boutique ; celles des univers gagnés ne comptent pas dans les compteurs. */
 const SHOP = ITEMS.filter((i) => !i.won);
 export const CHIP_COUNT = SHOP.length;
 
@@ -123,8 +123,11 @@ export const emptySetup = (): SetupState => ({ owned: {}, plugged: {} });
 
 export const owns = (s: SetupState, it: Item) => (it.price === 0 && !it.won) || Object.hasOwn(s.owned, it.slug);
 
-/** Le tiroir d'un emplacement : les puces gagnées d'abord (la dernière en tête), puis la boutique. */
-export const trayOf = (s: SetupState, slot: Slot) => [...ITEMS.filter((i) => i.won && i.slot === slot && owns(s, i)).reverse(), ...itemsOf(slot)];
+/** Le tiroir d'un emplacement : les puces gagnées d'abord (la dernière en tête), la boutique, puis celles qu'un examen reste à donner (#578). */
+export function trayOf(s: SetupState, slot: Slot): Item[] {
+  const exam = ITEMS.filter((i) => i.won && i.slot === slot);
+  return [...exam.filter((i) => owns(s, i)).reverse(), ...itemsOf(slot), ...exam.filter((i) => !owns(s, i))];
+}
 
 /** #551 Les puces des univers gagnés avec ce grade. Elles se déduisent du grade : rien à enregistrer, et les joueurs déjà gradés les ont d'office. */
 export const wonSlugs = (grade: number) => ITEMS.filter((i) => i.won && wonById(i.id)!.grade <= grade).map((i) => i.slug);
