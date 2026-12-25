@@ -81,3 +81,12 @@ export const legacyGrade = (oldIndex: number) => (oldIndex < 0 ? -1 : LEGACY_TO_
 
 /** Un mot compte comme maîtrisé s'il a été trouvé seul, ou si on ne sait pas (mot d'avant l'historique). */
 export const isMastered = (how: "solo" | "token" | "revealed" | null | undefined) => how === undefined || how === null || how === "solo";
+
+/**
+ * #586 Position de la ligne de carrière : le grade atteint, plus la part du chemin vers le suivant.
+ * Sous Stagiaire (index -1), la part se compte depuis la ligne « Sans grade » (position 0).
+ */
+export function linePosition(index: number, next: { done: number; total: number } | null): number {
+  const part = next && next.total > 0 ? Math.max(0, Math.min(1, next.done / next.total)) : 0;
+  return Math.max(0, index) + (index >= LAST ? 0 : part);
+}
