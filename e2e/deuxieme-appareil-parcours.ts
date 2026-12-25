@@ -172,7 +172,7 @@ export function secondDevice(phone: boolean) {
   test("Se déconnecter : envoie ce qui reste, puis l'appareil repart de zéro (volume gardé)", async ({ page }) => {
     const save: FakeSave = { rev: 0 };
     const server = await fakeSupabase(page, { save, runs: {} });
-    await seed(page, 3, { linked: true, extra: { "sound:v1": { volume: 0.2 } } });
+    await seed(page, 3, { linked: true, extra: { "sound:v1": { volume: 0.2, hinted: true } } });
     await page.goto("./#/reglages");
     await expect.poll(() => save.rev).toBe(1);
     await page.evaluate((g) => localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(g)), played(4));
