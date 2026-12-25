@@ -472,7 +472,7 @@ export function notionsPage(): HTMLElement {
     rounds.querySelectorAll(".np-round").forEach((r, i) => r.classList.toggle("gold", Boolean(items[i].flash)));
     const bar = h(
       "div",
-      { class: `np-flash${open ? (left ? "" : " gone") : q.flash ? " won" : " gone done"}`, "aria-hidden": "true" },
+      { class: `np-flash${open ? (left ? "" : " np-over") : q.flash ? " np-full" : " np-over np-spent"}`, "aria-hidden": "true" },
       h("span", {}, "⚡ bonus"),
       h("i", {}, h("b", { style: `--left: ${left / BONUS_MS}; --ms: ${left}ms` })),
       h("em", {}, BONUS_OVER),
@@ -516,7 +516,7 @@ export function notionsPage(): HTMLElement {
     if (open && left)
       bonusTimer = window.setTimeout(() => {
         if (!page.isConnected || run?.items[run.at] !== q) return;
-        body.querySelector(".np-flash")?.classList.add("gone");
+        body.querySelector(".np-flash")?.classList.add("np-over");
         live.textContent = BONUS_OVER;
       }, left);
     if (open) live.textContent = left ? "" : BONUS_OVER;

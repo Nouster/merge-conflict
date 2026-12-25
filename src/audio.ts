@@ -8,7 +8,9 @@ import { migrateSound, SOUND_DEFAULTS, type SoundSettings } from "./soundcore";
 import { eighth, incidentBpm, incidentCutoff, incidentStep, plan } from "./incidentcore";
 import { CROSSFADE, DIP, MOODS, NOTIONS_BELLS, STING, TEMPO, gainOf, glide, tempoOf, toneOf, type Mood, type TrackId } from "./musiccore";
 import { active } from "./setupkit";
+import { WON, wonById, type Slot } from "./setupcore";
 import { ECHO, TRACK_FNS, type Synth } from "./tracks";
+import { WON_SOUNDS, type Tone, type WonSound } from "./wonsound";
 
 export type { SoundSettings } from "./soundcore";
 
@@ -20,6 +22,8 @@ export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis
   | "toggle" | "keyenter" | "plug"
+  // #551 un point arrive au score (univers gagnés), un univers est gagné (arg = son rang)
+  | "point" | "universe"
   // #481 cascade : une liaison explose, « octopus merge », « cthulhu merge »
   | "boom" | "octopus" | "cthulhu"
   // #214 +1 ◆ gagnée avec 5 fiches testées
@@ -308,9 +312,23 @@ class Sound {
     s.stop(t + dur + 0.02);
   }
 
+  /** #551 Les notes d'un univers gagné, calées sur le volume des autres effets. */
+  private tones(list: Tone[], t: number, p = 1, v = 1) {
+    for (const x of list) this.note(this.sfxBus, x.f * p, t + x.at, x.dur, x.type, x.gain * 1.6 * v, 12000, 0.003, x.to && x.to * p);
+  }
+
+  /** Les sons de l'univers gagné branché dans cet emplacement, s'il y en a un. */
+  private won(slot: Slot): WonSound | null {
+    const u = wonById(active(slot));
+    return u ? WON_SOUNDS[u.id] : null;
+  }
+  private keys = 0;
+
   /** #493 Une touche, selon la puce Clavier du Setup (`p` hauteur, `v` force). */
   private keyTone(t: number, p = 1, v = 1) {
     const b = this.sfxBus, r = (0.95 + Math.random() * 0.1) * p;
+    const won = this.won("frappe");
+    if (won) return this.tones(won.key(this.keys++), t, p, v);
     if (active("frappe") === "prod") { // relais qui bascule dans une baie
       this.hit(b, t, 0.014, 0.4 * v, "bandpass", 1500 * r, 3);
       this.note(b, 120 * p, t, 0.05, "square", 0.05 * v, 500);
@@ -385,7 +403,15 @@ class Sound {
         this.note(b, 90, t, 0.03, "sine", 0.06);
         break;
       }
+      case "point":
+        this.tones(this.won("push")?.point(arg) ?? [], t);
+        break;
+      case "universe":
+        this.tones(WON_SOUNDS[WON[arg].id].won, t);
+        break;
       case "ok": {
+        const won = this.won("push");
+        if (won) { this.tones(won.word(Math.min(arg, 5)), t + 0.1); break; }
         if (active("push") === "prod") { // la machine démarre : ventilation qui monte, deux bips
           this.hit(b, t, 0.45, 0.16, "lowpass", 180, 0.8, 900);
           this.note(b, 988, t + 0.26, 0.09, "sine", 0.11);
@@ -421,6 +447,8 @@ class Sound {
         this.beep(750, t, 0.14, 0.06);
         break;
       case "up": {
+        const won = this.won("combo");
+        if (won) { this.tones(won.word(arg), t); break; }
         // barre de progression : tics qui accélèrent, puis une petite validation
         let d = 0;
         for (let k = 0; k < 10; k++) {
@@ -445,6 +473,7 @@ class Sound {
         this.note(b, arg < 0 ? 160 : 660 + arg * 60, t, 0.09, "square", 0.05, 4000);
         break;
       case "boom": // #481 une liaison explose, plus lourde à chaque fois (arg = son rang)
+        if (this.won("cascade")) { this.tones(this.won("cascade")!.boom(arg), t); break; }
         if (active("cascade") === "prod") { // tôle : les conteneurs s'entrechoquent
           for (let k = 0; k < 3 + arg; k++) this.hit(b, t + k * 0.05, 0.05, Math.min(0.4, 0.18 + arg * 0.04), "bandpass", 700 + ((k * 370) % 900), 7);
           this.note(b, 95 - arg * 5, t + 0.05, 0.3, "sine", 0.4, 700, 0.003, 45);
@@ -477,11 +506,14 @@ class Sound {
       case "pt": // #449 note douce : une icône ou une lettre (arg = hauteur MIDI)
         this.bell(this.mf(arg), t, 0.075, 0.4);
         break;
-      case "rise": // #449 le tronc doré monte vers le score
+      case "rise": // #449 le tronc doré monte vers le score (arg = 1 au merge final d'une grille)
+        if (arg && this.won("merge")) { this.tones(this.won("merge")!.rise, t); break; }
         this.note(b, this.mf(45), t, 0.6, "sine", 0.25, 8000, 0.006, 330);
         break;
       case "merge": // #449 merge final : un coup franc (grosse caisse, accord, clochettes)
+        if (arg && this.won("merge")) this.tones(this.won("merge")!.hit, t);
         this.note(b, this.mf(36), t, 0.5, "sine", 0.9, 8000, 0.006, 40);
+        if (arg && this.won("merge")) break; // l'accord de l'univers remplace celui de Git
         [60, 64, 67, 72].forEach((m) => this.note(b, this.mf(m), t, 1.6, "triangle", 0.13, 4000));
         [79, 84, 88, 91].forEach((m, k) => this.bell(this.mf(m), t + 0.08 + k * 0.07, 0.16, 1.2));
         break;

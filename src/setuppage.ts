@@ -9,10 +9,12 @@ import { avatar } from "./profile";
 import { gradeInfo } from "./appbar";
 import { requestSync } from "./saveui";
 import { cascadePoints } from "./scorecore";
+import { cmdButton } from "./cmdbutton";
+import { keyFx } from "./wonfx";
 import { burst, flash, rise, solderButton, type Solder } from "./solder";
 import { comboIcon } from "./combofx";
 import { applyUni, boot, deco, decrypt, seedCells } from "./univers";
-import { CHIP_COUNT, SLOTS, art, canAfford, countOwned, dress, eq, fmt, install, itemOf, itemsOf, kit, owns, plugIn, slotOf, uniOf, wallet, whole, type Item, type Slot, type Uni } from "./setupkit";
+import { CHIP_COUNT, SLOTS, art, canAfford, countOwned, dress, eq, fmt, install, itemOf, kit, owns, plugAllIn, plugIn, slotOf, tray as trayItems, uniOf, wallet, whole, type Item, type Slot, type Uni } from "./setupkit";
 
 /** Trois emplacements à gauche, trois à droite, la cascade sous le processeur ; le décor est au centre. */
 const SOCK = SLOTS.filter((s) => s.id !== "decor");
@@ -46,7 +48,7 @@ export function screen() {
   const keys = new Map<string, HTMLElement>();
   const key = (k: string) => { const b = h("span", { class: `key${k === "commit" ? " enter" : ""}` }, k); keys.set(k, b); return b; };
   const board3 = h("div", { class: "su-keys" }, ...["AZERTYUIOP", "QSDFGHJKLM", "WXCVBN"].map((r, i) => h("div", { class: "krow" }, ...[...r].map(key), i === 2 ? key("commit") : null)));
-  const press = (k: string) => { const b = keys.get(k); if (b) again(b, "down", 130); };
+  const press = (k: string) => { const b = keys.get(k); if (!b) return; again(b, "down", 130); if (k.length === 1) keyFx(b, k); };
   const score = h("strong", {}, "0");
   const pill = h("span", { class: "stat hc hc-score" }, h("span", { class: "muted" }, "score "), score);
   const mult = h("strong", { class: "combo-val" }, "×1");
@@ -128,7 +130,7 @@ export function screen() {
     if (me !== mine || !el.isConnected) return;
     if (reducedMotion()) return void (score.textContent = "110");
     let n = 0;
-    flyPoints(word, pill, 110, 1, { note: (m, d) => me === mine && sound.sfx("pt", d, m), land: (s) => { if (me !== mine) return; n += s; score.textContent = String(n); again(pill, "bump"); } });
+    flyPoints(word, pill, 110, 1, { note: (m, d) => me === mine && sound.sfx("pt", d, m), point: (i, d) => me === mine && sound.sfx("point", d, i), land: (s) => { if (me !== mine) return; n += s; score.textContent = String(n); again(pill, "bump"); } });
   };
   /** La grille se retourne en diagonale, case par case, dans ses nouvelles couleurs. */
   const wave = () => {
@@ -143,7 +145,7 @@ export function screen() {
     last = slot;
     wave0();
     if (reducedMotion() || (slot !== "theme" && slot !== "curseur")) return;
-    const now = eq(slot), ids = itemsOf(slot).map((i) => i.id).filter((id) => id !== now);
+    const now = eq(slot), ids = trayItems(slot).map((i) => i.id).filter((id) => id !== now);
     await wait(500);
     for (const id of [...ids, now]) {
       if (me !== mine || !el.isConnected) return;
@@ -198,8 +200,8 @@ export function screen() {
     if (reducedMotion()) return void (score.textContent = "2500");
     mergeFinale([word[0], word[2], cells.get("1,5")!, word[5]], pill, 2500, {
       note: (m, d) => me === mine && sound.sfx("pt", d, m),
-      rise: (d) => me === mine && sound.sfx("rise", d),
-      hit: () => { if (me !== mine) return; sound.sfx("merge"); score.textContent = "2500"; again(pill, "bump"); },
+      rise: (d) => me === mine && sound.sfx("rise", d, 1),
+      hit: () => { if (me !== mine) return; sound.sfx("merge", 0, 1); score.textContent = "2500"; again(pill, "bump"); },
     });
   };
   const play = async (slot: Slot = last) => {
@@ -242,6 +244,18 @@ function pageA(): HTMLElement {
   const card = h("section", { class: "np-card su-side", "aria-label": "Aperçu" });
   const info = h("div", { class: "su-info" });
   card.append(h("div", { class: "np-body" }, h("div", { class: "np-cmd" }, h("span", {}, "$ npm run dev")), scr.el, info));
+  /** #551 Un univers gagné n'est pas branché en entier : un bouton branche ses 8 puces d'un coup. */
+  const all = h("div", { class: "su-all" });
+  let plugging = false;
+  const offer = (it: Item) => {
+    if (plugging) return;
+    const id = it.won && owns(it) && whole() !== it.id ? it.id : "";
+    if ((all.dataset.u ?? "") === id) return;
+    all.dataset.u = id;
+    all.classList.remove("go");
+    const name = uniOf(it.id).name;
+    all.replaceChildren(...(id ? [cmdButton({ cmd: "brancher", target: name, sub: "8 puces", label: `Brancher les 8 puces de l'univers ${name}`, run: () => void plugAll(it.id) })] : []));
+  };
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", "su-tr");
   const g = gradeInfo();
@@ -275,7 +289,7 @@ function pageA(): HTMLElement {
   const lay = () => {
     if (!mobo.clientWidth) return;
     fit();
-    svg.innerHTML = SOCK.map((s, i) => `<g class="${itemOf(s.id, eq(s.id)).price ? "lit" : ""}" style="--c:${s.color}">${[-10, 0, 10].map((o) => `<path d="${route(i, o)}"/>`).join("")}</g>`).join("");
+    svg.innerHTML = SOCK.map((s, i) => `<g class="${eq(s.id) !== "git" ? "lit" : ""}" style="--c:${s.color}">${[-10, 0, 10].map((o) => `<path d="${route(i, o)}"/>`).join("")}</g>`).join("");
   };
   /** Une impulsion part de l'emplacement, traverse le processeur et réveille les autres. */
   const pulse = (i: number) => {
@@ -301,14 +315,14 @@ function pageA(): HTMLElement {
     SOCK.forEach((s, i) => {
       const it = itemOf(s.id, eq(s.id)), el = sockets[i];
       chip(el, it);
-      el.classList.toggle("ok", it.price > 0);
+      el.classList.toggle("ok", it.id !== "git");
       el.setAttribute("aria-pressed", String(s.id === slot));
       el.setAttribute("aria-label", `${s.label} : ${it.name}`);
     });
     const w = wallet();
-    tray.replaceChildren(...itemsOf(slot).map((it) => {
+    tray.replaceChildren(...trayItems(slot).map((it) => {
       const on = eq(slot) === it.id, own = owns(it);
-      const b = h("button", { class: `notion${on && it.price ? " ok" : own ? "" : " off"}${on ? " eq" : ""}${pick === it ? " on" : ""}`, type: "button", style: `--c: ${slotOf(slot).color}`, "data-id": it.id, "aria-label": `${it.name}, ${it.line.toLowerCase()}, ${on ? "branchée" : own ? "débloquée" : `verrouillée, ${fmt(it.price)} points`}`, onclick: () => tap(it) },
+      const b = h("button", { class: `notion${on && it.id !== "git" ? " ok" : own ? "" : " off"}${on ? " eq" : ""}${pick === it ? " on" : ""}`, type: "button", style: `--c: ${slotOf(slot).color}`, "data-id": it.id, "aria-label": `${it.name}, ${it.line.toLowerCase()}, ${on ? "branchée" : own ? "débloquée" : `verrouillée, ${fmt(it.price)} points`}`, onclick: () => tap(it) },
         h("span", { class: "np-die" }, art(it), h("span", { class: "np-name" }, it.name)), own ? null : padlock(), h("span", { class: `su-tag${!own && it.price <= w ? " can" : ""}` }, on ? "✓" : own ? "" : fmt(it.price)));
       return h("li", {}, b);
     }));
@@ -316,6 +330,7 @@ function pageA(): HTMLElement {
     tray.style.setProperty("--c", slotOf(slot).color);
     tray.setAttribute("aria-label", `Puces ${slotOf(slot).label}`);
     tell(pick);
+    offer(pick);
     dress(scr.el);
     scr.el.classList.toggle("show-keys", slot === "frappe");
     scr.el.classList.toggle("show-combo", slot === "combo");
@@ -432,6 +447,7 @@ function pageA(): HTMLElement {
     pick = it;
     tray.querySelectorAll<HTMLElement>(".notion").forEach((b) => { b.classList.remove("scan"); b.classList.toggle("on", b.dataset.id === it.id); });
     tell(it);
+    offer(it);
     await (owns(it) ? plug(it) : refuse(it));
     lock = false;
     if (next()) return;
@@ -439,6 +455,49 @@ function pageA(): HTMLElement {
     if (pick === it && !lock) void scr.play(it.slot);
   };
   const next = () => { const q = queued; queued = null; q?.(); return Boolean(q); };
+  /** Les 8 puces partent du bouton, une par emplacement ; le décor en dernier : la page change alors d'univers. */
+  const plugAll = async (id: Uni) => {
+    if (lock) { queued = () => void plugAll(id); hurry?.(); cur?.finish(); return; }
+    lock = plugging = true;
+    scr.stop();
+    tray.classList.remove("touring");
+    const from = all.getBoundingClientRect(), x = from.left + from.width / 2, y = from.top + from.height / 2, still = reducedMotion();
+    const before = Object.fromEntries(SLOTS.map((s) => [s.id, eq(s.id)]));
+    plugAllIn(id); // enregistré dès l'appui : quitter pendant l'animation ne perd rien
+    void requestSync(false);
+    kit.trial = still ? {} : before; // l'écran garde l'ancien setup, chaque puce le change en arrivant
+    all.classList.add("go");
+    for (const [i, s] of (still ? [] : [...SOCK, slotOf("decor")]).entries()) {
+      const it = itemOf(s.id, id), to = spot(it), b = to.getBoundingClientRect();
+      const dx = b.left + b.width / 2 - x, dy = b.top + b.height / 2 - y;
+      const el = h("span", { class: "su-flychip", "aria-hidden": "true", style: `left:${x}px;top:${y}px` }, art(it));
+      document.body.append(el);
+      await el.animate([{ transform: "scale(.6)", opacity: 0.4 }, { transform: `translate(${dx / 2}px, ${dy / 2}px) scale(1.7)`, opacity: 1, offset: 0.5 }, { transform: `translate(${dx}px, ${dy}px)` }], { duration: s.id === "decor" ? 320 : 210, easing: "cubic-bezier(.4,0,.5,1)", fill: "forwards" }).finished.catch(() => 0);
+      el.remove();
+      if (!mobo.isConnected) return; // parti ailleurs : tout est déjà enregistré
+      delete kit.trial[s.id];
+      again(to, "plug", 400);
+      sound.sfx("plug");
+      vibrate(12);
+      burst(to, [s.color, "#fff3c4"]);
+      if (s.id === "decor") continue;
+      chip(sockets[i], it);
+      sockets[i].classList.add("ok");
+      dress(scr.el);
+      lay();
+    }
+    kit.trial = {};
+    plugging = false;
+    slot = "decor";
+    pick = itemOf("decor", id);
+    applyUni(cpu, paint);
+    paint();
+    if (still) sound.sfx("plug");
+    else { flash(); again(mobo, "quake", 400); again(cpu, "hot", 700); vibrate([20, 40, 90]); }
+    lock = false;
+    window.setTimeout(() => mobo.isConnected && boot(id), still ? 0 : 650);
+    next();
+  };
   /** La soudure a pris : la fête sur le bouton et l'aperçu, puis la puce file se brancher. */
   const buy = async (it: Item) => {
     const btn = solder!.el;
@@ -476,11 +535,19 @@ function pageA(): HTMLElement {
     await wait(700);
     if (pick === it && !lock) void scr.play(it.slot);
   };
+  // #551 On arrive avec un univers tout juste gagné : l'aperçu montre d'abord ses cases
+  const won = kit.arrival && itemOf("decor", kit.arrival);
+  kit.arrival = null;
+  if (won && owns(won)) pick = won;
   applyUni();
   paint();
-  requestAnimationFrame(() => void scr.tour(slot, scan));
+  if (won && pick === won) {
+    kit.trial = { theme: won.id, curseur: won.id, frappe: won.id };
+    dress(scr.el);
+    kit.trial = {};
+  } else requestAnimationFrame(() => void scr.tour(slot, scan));
   new ResizeObserver(lay).observe(mobo);
-  return h("main", { class: "home notions setup" }, top.el, h("div", { class: "np-cols" }, card, h("section", { class: "np-coll" }, mobo, tray)));
+  return h("main", { class: "home notions setup" }, top.el, h("div", { class: "np-cols" }, card, h("section", { class: "np-coll" }, mobo, tray)), all);
 }
 
 export const setupPage = () => { kit.trial = {}; return pageA(); };

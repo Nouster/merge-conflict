@@ -1,7 +1,8 @@
 // Merge final du Setup : ce qui remplace les branches dorées, entre la chute des lettres et « merged +N ».
 // Partout : les lettres du merge final volent en or jusqu'au score et arrivent à `ms`, comme les branches de Git.
 import { h } from "./dom";
-import { SYMBOLS, type PaidUni } from "./setupcore";
+import { SYMBOLS, type SkinUni, type WonUni } from "./setupcore";
+import { finaleWon } from "./wonfx";
 
 const mid = (el: Element) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 
@@ -35,9 +36,24 @@ function letters(layer: HTMLElement, cells: HTMLElement[], pill: HTMLElement, ms
   });
 }
 
+/** #551 Univers gagnés : le dessin prend l'écran, centré sur la grille, et sa bannière tombe avec « merged +N ». */
+const won = (id: WonUni) => (layer: HTMLElement, cells: HTMLElement[], pill: HTMLElement, ms: number) => {
+  const r = (cells[0].closest(".grid-wrap") ?? cells[0]).getBoundingClientRect(), end = ms / 0.66;
+  stage(layer, end, (c, t, W, H) => {
+    const s = Math.min(1, W / 480, H / 560);
+    c.clearRect(0, 0, W, H);
+    finaleWon(id, c, t / end, W, H, r.left + r.width / 2, Math.max(200 * s + 40, Math.min(H - 270 * s, r.top + r.height / 2)), s);
+  });
+  letters(layer, cells, pill, ms);
+};
+
 const RANKS = ["R", "D", "V", "10", "9", "8", "7"], SUITS = "♠♥♣♦";
 
-export const FINALES: Record<PaidUni, (layer: HTMLElement, cells: HTMLElement[], pill: HTMLElement, ms: number) => void> = {
+export const FINALES: Record<SkinUni, (layer: HTMLElement, cells: HTMLElement[], pill: HTMLElement, ms: number) => void> = {
+  silicium: won("silicium"),
+  reseau: won("reseau"),
+  ia: won("ia"),
+  quantique: won("quantique"),
   /** Prod : la baie démarre, serveur par serveur, de bas en haut. */
   prod(layer, cells, pill, ms) {
     const r = (cells[0].closest(".grid-wrap") ?? cells[0]).getBoundingClientRect();
