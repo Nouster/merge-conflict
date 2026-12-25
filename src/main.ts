@@ -26,6 +26,7 @@ import { gitGraph, headSpark, levelsOf, nextLevel, rowOf, takeGraphDraw } from "
 import { resolveHead, posKey } from "./headcore";
 import { levelInfo, ringLabel, visibleGrids } from "./levelcore";
 import { canPlayLevel } from "./testmode";
+import { testGameBar } from "./testpanel";
 import { patchNotesBanner, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { hasToTest, notionsPage, saveBranch } from "./notionspage";
@@ -156,6 +157,7 @@ function playHotfix(n: number) {
   hotfixHash = `#/hotfix/${n}`;
   sound.leaveMusic(); // #204 le Hotfix a sa propre musique
   hotfix = openHotfix(app, n);
+  if (IS_DEVELOP && hotfix) testGameBar(hotfix.game, app, true);
   if (!hotfix) {
     history.replaceState(null, "", "#/");
     home();
@@ -511,6 +513,7 @@ function play(grid: Grid, ghost?: Ghost) {
   // #349 Duel : pas de reprise (le chrono repart de zéro, comme celui du fantôme) et les pistes au-dessus de la grille
   game = new Game(grid, (r) => end(grid, r, ghost), undefined, ghost ? { onEvent: gameTips(() => game), duel: duelHud(ghost, grid.words.length) } : { onEvent: gameTips(() => game), resume: true });
   game.mount(app);
+  if (IS_DEVELOP) testGameBar(game, app);
   // #493 Setup : cases, curseur et touches de la partie
   seedCells(app);
   dress(app.querySelector<HTMLElement>(".game") ?? app);
