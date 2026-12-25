@@ -1087,8 +1087,13 @@ export class Game {
   }
 
   private isLocked(key: string) {
+    return !!this.cells.get(key)!.gift || this.isAcquired(key);
+  }
+
+  /** Case gagnée par le joueur : une lettre offerte (#585) ne compte pas contre le bonus du merge final. */
+  private isAcquired(key: string) {
     const cell = this.cells.get(key)!;
-    return cell.revealed || !!cell.golden || !!cell.gift || cell.words.some((i) => this.words[i].solved);
+    return cell.revealed || !!cell.golden || cell.words.some((i) => this.words[i].solved);
   }
 
   private step(delta: number) {
@@ -1999,7 +2004,7 @@ export class Game {
     if (!guess) return;
     if (guess === this.grid.mystery.answer) {
       const total = this.cells.size;
-      const open = [...this.cells.values()].filter((c) => c.gift || !this.isLocked(c.key)).length; // #585 une lettre offerte ne coûte rien
+      const open = [...this.cells.values()].filter((c) => !this.isAcquired(c.key)).length; // #585 une lettre offerte ne coûte rien
       const bonus = SCORE.mysteryBase + Math.round(SCORE.mysteryEarlyMax * (open / total));
       const gridDone = this.words.every((w) => w.solved);
       // #449 Les lettres trouvées vont dans les cases jaunes : verrouillées, sans pénalité (une lettre fausse est remplacée)
