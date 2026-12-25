@@ -67,7 +67,7 @@ export function setupTests() {
       await part(page, name).click();
       await expect(part(page, name)).toHaveAttribute("aria-pressed", "true");
       await expect(page.locator(".su-tray")).toHaveAttribute("aria-label", `Puces ${name}`);
-      await expect(page.locator(".su-tray .notion")).toHaveCount(5);
+      await expect(page.locator(".su-tray .notion")).toHaveCount(9);
       await expect(page.locator(".su-tray .notion.eq")).toHaveAttribute("aria-label", new RegExp(`^${chipName},.*branchée$`));
       // la carte mère porte le nom de l'emplacement, jamais celui de la puce
       await expect(part(page, name)).toContainText(name);

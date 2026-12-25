@@ -15,6 +15,8 @@ import { burst, flash, rise, solderButton, type Solder } from "./solder";
 import { comboIcon } from "./combofx";
 import { applyUni, boot, deco, decrypt, seedCells } from "./univers";
 import { CHIP_COUNT, SLOTS, art, canAfford, countOwned, currentLook, dress, eq, fmt, install, itemOf, kit, owns, plugAllIn, plugIn, slotOf, tray as trayItems, uniOf, wallet, whole, type Item, type Slot, type Uni } from "./setupkit";
+import { wonById } from "./setupcore";
+import { GRADE_DEFS } from "./careercore";
 
 /** Trois emplacements à gauche, trois à droite, la cascade sous le processeur ; le décor est au centre. */
 const SOCK = SLOTS.filter((s) => s.id !== "decor");
@@ -208,6 +210,9 @@ function head() {
   };
   return { el: h("div", { class: "np-head" }, h("div", { class: "np-title" }, h("span", { class: "np-deck", html: CPU }), h("h1", {}, "Setup")), el), preview, settle };
 }
+/** #578 Le grade dont l'examen donne l'univers de cette puce. */
+const examOf = (it: Item) => GRADE_DEFS[wonById(it.id)!.grade].name;
+
 // ───────── La carte mère : huit emplacements, on y branche des puces
 function pageA(): HTMLElement {
   const top = head(), scr = screen();
@@ -302,8 +307,9 @@ function pageA(): HTMLElement {
     const w = wallet();
     tray.replaceChildren(...trayItems(slot).map((it) => {
       const on = eq(slot) === it.id, own = owns(it);
-      const b = h("button", { class: `notion${on && it.id !== "git" ? " ok" : own ? "" : " off"}${on ? " eq" : ""}${pick === it ? " on" : ""}`, type: "button", style: `--c: ${slotOf(slot).color}`, "data-id": it.id, "aria-label": `${it.name}, ${it.line.toLowerCase()}, ${on ? "branchée" : own ? "débloquée" : `verrouillée, ${fmt(it.price)} points`}`, onclick: () => tap(it) },
-        h("span", { class: "np-die" }, art(it), h("span", { class: "np-name" }, it.name)), own ? null : padlock(), h("span", { class: `su-tag${!own && it.price <= w ? " can" : ""}` }, on ? "✓" : own ? "" : fmt(it.price)));
+      const need = it.won ? `verrouillée, se débloque avec l'examen ${examOf(it)}` : `verrouillée, ${fmt(it.price)} points`;
+      const b = h("button", { class: `notion${on && it.id !== "git" ? " ok" : own ? "" : " off"}${on ? " eq" : ""}${pick === it ? " on" : ""}`, type: "button", style: `--c: ${slotOf(slot).color}`, "data-id": it.id, "aria-label": `${it.name}, ${it.line.toLowerCase()}, ${on ? "branchée" : own ? "débloquée" : need}`, onclick: () => tap(it) },
+        h("span", { class: "np-die" }, art(it), h("span", { class: "np-name" }, it.name)), own ? null : padlock(), h("span", { class: `su-tag${!own && !it.won && it.price <= w ? " can" : ""}` }, on ? "✓" : own ? "" : it.won ? "examen" : fmt(it.price)));
       return h("li", {}, b);
     }));
     card.style.setProperty("--c", slotOf(slot).color);
@@ -328,9 +334,10 @@ function pageA(): HTMLElement {
     solder = null;
     info.replaceChildren(
       h("p", { class: "su-world" }, uniOf(it.id).name),
-      h("div", { class: "su-name" }, h("h2", {}, it.name), on ? h("span", { class: "su-on" }, "✓ branchée") : owns(it) ? h("span", { class: "su-on", style: "color: var(--muted)" }, "débloquée") : h("span", { class: `su-price${far ? " far" : ""}` }, `${fmt(it.price)} pts`)));
+      h("div", { class: "su-name" }, h("h2", {}, it.name), on ? h("span", { class: "su-on" }, "✓ branchée") : owns(it) ? h("span", { class: "su-on", style: "color: var(--muted)" }, "débloquée") : it.won ? h("span", { class: "su-on", style: "color: var(--muted)" }, "verrouillée") : h("span", { class: `su-price${far ? " far" : ""}` }, `${fmt(it.price)} pts`)),
+      it.won && !owns(it) ? h("p", { class: "su-exam" }, `Réussis l'examen ${examOf(it)} pour la débloquer`) : "");
     // pendant la revue des puces (`it` n'est pas la puce choisie), pas de bouton : il souderait une autre puce
-    if (owns(it) || far || it !== pick) return;
+    if (owns(it) || it.won || far || it !== pick) return;
     solder = solderButton({
       label: `Maintenir pour débloquer ${it.name} pour ${fmt(it.price)} points`,
       world: it.id,

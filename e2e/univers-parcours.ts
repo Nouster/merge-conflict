@@ -126,7 +126,7 @@ export function wonWorldJourneys() {
     await page.goto("./#/setup");
     for (const name of ["Grille", "Cascade", "Décor"]) {
       await part(page, name).click();
-      await expect.poll(() => trayIds(page)).toEqual(["reseau", "silicium", "git", "prod", "os98", "zero", "kernel"]);
+      await expect.poll(() => trayIds(page)).toEqual(["reseau", "silicium", "git", "prod", "os98", "zero", "kernel", "ia", "quantique"]);
     }
     await expect(plugAll(page)).toHaveCount(0); // Git est choisi
     await page.locator('.su-tray .notion[data-id="reseau"]').click();
@@ -136,14 +136,23 @@ export function wonWorldJourneys() {
     expect(await stored(page, "setup:v1").then((s) => s.owned)).toEqual({}); // déduit du grade, jamais enregistré
   });
 
-  test("avant l'examen : aucune trace des univers à gagner", async ({ page }) => {
+  test("avant l'examen : les puces à gagner sont là, verrouillées, avec l'examen qui les donne", async ({ page }) => {
     await graded(page, 2);
     await page.goto("./#/setup");
-    expect(await trayIds(page)).toEqual(["git", "prod", "os98", "zero", "kernel"]);
-    await expect(page.locator("main")).not.toContainText(/Silicium|Réseau|Quantique/);
+    expect(await trayIds(page)).toEqual(["git", "prod", "os98", "zero", "kernel", "silicium", "reseau", "ia", "quantique"]);
+    const locked = page.locator('.su-tray .notion[data-id="silicium"]');
+    await expect(locked).toHaveClass(/\boff\b/);
+    await expect(locked.locator(".su-tag")).toHaveText("examen");
+    await expect(locked).toHaveAccessibleName(/se débloque avec l'examen Développeur·se/);
+    await locked.click();
+    await expect(page.locator(".su-exam")).toHaveText("Réussis l'examen Développeur·se pour la débloquer");
+    await expect(page.locator(".su-buy")).toHaveCount(0);
+    await expect(plugAll(page)).toHaveCount(0);
+    await noSideScroll(page);
+    expect(await stored(page, "setup:v1")).toBeNull();
   });
 
-  test("git reset --hard : l'univers gagné se débranche et disparaît", async ({ page }) => {
+  test("git reset --hard : l'univers gagné se débranche et se reverrouille", async ({ page }) => {
     await graded(page, 3);
     await page.goto("./#/setup");
     await page.locator('.su-tray .notion[data-id="silicium"]').click();
@@ -154,7 +163,7 @@ export function wonWorldJourneys() {
     await expect(page.locator(".pf-reset-out")).toContainText("HEAD is now at");
     await expect(page.locator("html")).toHaveAttribute("data-uni", "git");
     await page.goto("./#/setup");
-    await expect.poll(() => trayIds(page)).toEqual(["git", "prod", "os98", "zero", "kernel"]);
+    await expect.poll(() => trayIds(page)).toEqual(["git", "prod", "os98", "zero", "kernel", "silicium", "reseau", "ia", "quantique"]);
   });
 
   test("à 360 px : l'écran, le Setup et une grille habillée tiennent sans défiler de côté", async ({ page }) => {
