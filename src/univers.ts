@@ -2,7 +2,7 @@
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
 import { sound } from "./audio";
-import { active, uniOf, whole, type Uni } from "./setupkit";
+import { SYMBOLS, active, uniOf, whole, type Uni } from "./setupkit";
 
 export type { Uni };
 const root = document.documentElement;
@@ -19,10 +19,21 @@ export function applyUni(from?: Element | null, paint?: () => void) {
 }
 
 const hx = (n: number) => ((n * 73 + 41) % 256).toString(16).toUpperCase().padStart(2, "0");
+const glyph = (n: number) => SYMBOLS[(n * 17 + 5) % SYMBOLS.length];
+/** Rang dispersé de `i` : le pas est premier avec `total`, donc jamais deux fois la même place. */
+const spread = (i: number, total: number) => (i * ([7, 5, 11, 13].find((p) => total % p) ?? 1)) % total;
+/** Kernel : une colonne de la pluie. Les colonnes s'allument dans un ordre dispersé, à des vitesses différentes. */
+const column = (i: number, total: number) => {
+  const x = ((spread(i, total) + 0.5) / total) * 100;
+  return h("i", { style: `--i: ${i}; --x: ${x}%; --d: ${5 + ((i * 13) % 6)}s; --o: ${-((i * 17) % 11)}s` }, Array.from({ length: 18 }, (_, k) => glyph(i * 5 + k * 3)).join("\n"));
+};
 /** Le décor de la grille : une barre en haut, un voyant par mot en bas. Le CSS montre celui de l'univers actif. */
 export function deco() {
   const steps = h("div", { class: "ud-steps" });
+  // Kernel : une colonne de code par mot, elle s'allume quand le mot est trouvé
+  const rain = h("div", { class: "ud-rain" });
   const el = h("div", { class: "ud", "aria-hidden": "true" },
+    rain,
     h("div", { class: "ud-hex" }, Array.from({ length: 1400 }, (_, i) => hx(i * i + 7 * i)).join(" ")),
     h("div", { class: "ud-bar" }, h("b", {}), h("i", {}, "_"), h("i", {}, "□"), h("i", {}, "×")),
     h("div", { class: "ud-net", html: `<svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 30 ${Array.from({ length: 60 }, (_, i) => `L${i * 20 + 20} ${[30, 27, 31, 12, 29, 26, 30, 21, 31, 28, 6, 30][i % 12]}`).join(" ")}"/></svg>` }),
@@ -32,16 +43,24 @@ export function deco() {
     update(solved: number, total: number) {
       if (steps.childElementCount !== total) steps.replaceChildren(...Array.from({ length: total }, (_, i) => h("i", { "data-hx": hx(i * 5 + 3) })));
       [...steps.children].forEach((s, i) => s.classList.toggle("on", i < solved));
+      if (rain.childElementCount !== total) rain.replaceChildren(...Array.from({ length: total }, (_, i) => column(i, total)));
+      [...rain.children].forEach((s, i) => s.classList.toggle("on", i < solved));
     },
   };
 }
-/** Les octets affichés dans les cases vides de Zero-day. */
-export const seedCells = (box: HTMLElement) => box.querySelectorAll<HTMLElement>(".cell").forEach((c, i) => (c.dataset.hx = hx(i * 11 + 5)));
+/** Ce que montrent les cases vides : un octet (Zero-day) ou un signe qui scintille à son rythme (Kernel). */
+export const seedCells = (box: HTMLElement) =>
+  box.querySelectorAll<HTMLElement>(".cell").forEach((c, i) => {
+    c.dataset.hx = hx(i * 11 + 5);
+    c.dataset.gx = glyph(i * 11 + 5);
+    c.style.setProperty("--g", `${-((i * 7) % 12)}s`);
+  });
 
-/** Zero-day : la lettre se déchiffre avant de se poser (180 ms, la vraie valeur est déjà enregistrée). */
+/** Zero-day et Kernel : la lettre se déchiffre avant de se poser (180 ms, la vraie valeur est déjà enregistrée). */
 export function decrypt(el: HTMLElement | null, ch: string) {
-  if (!el || active("theme") !== "zero" || reducedMotion()) return;
-  const pool = "#%&$@/\\<>*+=?";
+  const w = active("theme");
+  if (!el || (w !== "zero" && w !== "kernel") || reducedMotion()) return;
+  const pool = w === "kernel" ? SYMBOLS : "#%&$@/\\<>*+=?";
   let n = 0;
   const run = window.setInterval(() => {
     if (++n > 5 || el.textContent === "") { window.clearInterval(run); if (el.textContent) el.textContent = ch; return; }
@@ -49,7 +68,7 @@ export function decrypt(el: HTMLElement | null, ch: string) {
   }, 34);
 }
 
-const BADGE: Record<Uni, [string, string, string]> = { git: ["build", "passing", "failing"], prod: ["pod", "running", "crashed"], os98: ["mot.exe", "terminé", "erreur"], zero: ["accès", "autorisé", "refusé"] };
+const BADGE: Record<Uni, [string, string, string]> = { git: ["build", "passing", "failing"], prod: ["pod", "running", "crashed"], os98: ["mot.exe", "terminé", "erreur"], zero: ["accès", "autorisé", "refusé"], kernel: ["noyau", "stable", "panic"] };
 export const badge = (ok: boolean) => { const b = BADGE[whole() ?? "git"]; return [b[0], b[ok ? 1 : 2]]; };
 
 /** Bonus d'un univers complet, sur un mot faux : l'alarme de la baie, les fenêtres en cascade, la grille brouillée. */
@@ -73,8 +92,8 @@ export function crash(cells: HTMLElement[]) {
   window.setTimeout(() => layer.remove(), 1350);
 }
 
-const BOOT: Record<Uni, string[]> = { git: [], prod: ["$ kubectl get pods", "décor    Running", "grille   Running", "clavier  Running", "curseur  Running", "push     Running"], os98: ["Démarrage de Bureau 98"], zero: ["décor ...... OK", "grille ..... OK", "clavier .... OK", "curseur .... OK", "push ....... OK", "ACCÈS ROOT"] };
-/** La cinquième puce vient d'être branchée : l'univers démarre (1,6 s, un toucher le ferme). */
+const BOOT: Record<Uni, string[]> = { git: [], prod: ["$ kubectl get pods", "décor    Running", "grille   Running", "clavier  Running", "combo    Running", "curseur  Running", "push     Running", "merge    Running", "cascade  Running"], os98: ["Démarrage de Bureau 98"], zero: ["décor ...... OK", "grille ..... OK", "clavier .... OK", "combo ...... OK", "curseur .... OK", "push ....... OK", "merge ...... OK", "cascade .... OK", "ACCÈS ROOT"], kernel: ["[ OK ] noyau chargé", "[ OK ] 8 modules sur 8", "[ OK ] init démarré"] };
+/** La huitième puce vient d'être branchée : l'univers démarre (1,6 s, un toucher le ferme). */
 export function boot(u: Uni) {
   if (u === "git") return;
   sound.sfx("ok", 0, 5);

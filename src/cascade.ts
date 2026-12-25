@@ -5,6 +5,8 @@ import { octicon } from "./octicons";
 import { reducedMotion, vibrate, type Box, type FxLayer } from "./fx";
 import { cascadePoints, linkShares, linksOf } from "./scorecore";
 import { sound } from "./audio";
+import { active } from "./setupkit";
+import { CASCADES, WAVE } from "./cascadefx";
 
 interface CascadeCell {
   r: number;
@@ -80,6 +82,7 @@ export class Cascade {
   private quietTimer = 0;
   private playing = 0;
   private layers = new Set<HTMLElement>();
+  private timers: number[] = [];
 
   constructor(private g: CascadeHost) {}
 
@@ -93,10 +96,16 @@ export class Cascade {
     return Math.max(0, this.quietUntil - performance.now());
   }
 
+  /** Coupe tout net : la partie se ferme, ou l'aperçu du Setup passe à autre chose. */
   destroy() {
     window.clearTimeout(this.quietTimer);
+    this.timers.forEach((t) => window.clearTimeout(t));
+    this.timers = [];
     for (const layer of this.layers) layer.remove();
     this.layers.clear();
+    this.g.root.querySelectorAll(".cx-arm").forEach((el) => el.remove());
+    this.g.root.classList.remove("cx-clip");
+    this.playing = this.quietUntil = 0;
   }
 
   // ───────────────────────────── pastille
@@ -200,16 +209,16 @@ export class Cascade {
       return total;
     }
 
-    const { root, cells } = this.g;
-    const layer = h("div", { class: "cx-layer", "aria-hidden": "true" });
+    const { root, cells } = this.g, skin = `cxw-${active("cascade")}`;
+    const layer = h("div", { class: `cx-layer ${skin}`, "aria-hidden": "true" });
     this.layers.add(layer);
     document.body.append(layer);
-    const later = (ms: number, fn: () => void) => window.setTimeout(() => root.isConnected && fn(), ms);
+    const later = (ms: number, fn: () => void) => void this.timers.push(window.setTimeout(() => root.isConnected && fn(), ms));
 
     later(end + REST - ARM, () => {
       this.playing++;
       root.classList.add("cx-clip"); // rien ne dépasse de l'écran pendant les secousses
-      for (const l of links) cells.get(l.cell)!.el.append(h("span", { class: "cx-arm", "aria-hidden": "true" }));
+      for (const l of links) cells.get(l.cell)!.el.append(h("span", { class: `cx-arm ${skin}`, "aria-hidden": "true" }));
     });
     linkShares(n, mult).forEach((pts, i) => later(end + REST + i * GAP, () => this.explode(layer, links[i], i, pts)));
     if (n >= CTHULHU) {
@@ -238,9 +247,22 @@ export class Cascade {
     const r = cell.el.getBoundingClientRect(), size = r.width;
     const at = { x: r.left + size / 2, y: r.top + size / 2 };
 
-    burn(this.disc(layer, "cx-flash", at, size * (2 + force)), [{ opacity: 0.95, transform: "scale(.3)" }, { opacity: 0, transform: "scale(1)" }], { duration: 320, easing: "ease-out" });
-    burn(this.disc(layer, "cx-ring", at, size * (2.2 + 1.5 * force)), [{ opacity: 1, transform: "scale(.12)" }, { opacity: 0.8, offset: 0.5 }, { opacity: 0, transform: "scale(1)" }], { duration: 520, easing: "cubic-bezier(.1,.7,.3,1)" });
-    this.embers(layer, at, size, force, 10 + 4 * i);
+    const world = active("cascade"), from = other.cells.indexOf(key);
+    if (world !== "git") {
+      const path = other.cells
+        .map((k, j) => ({ k, far: Math.abs(j - from) }))
+        .filter((c) => c.far)
+        .sort((a, b) => a.far - b.far)
+        .map((c) => {
+          const b = cells.get(c.k)!.el.getBoundingClientRect();
+          return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
+        });
+      CASCADES[world]({ layer, at, size, force, rank: i, path });
+    } else {
+      burn(this.disc(layer, "cx-flash", at, size * (2 + force)), [{ opacity: 0.95, transform: "scale(.3)" }, { opacity: 0, transform: "scale(1)" }], { duration: 320, easing: "ease-out" });
+      burn(this.disc(layer, "cx-ring", at, size * (2.2 + 1.5 * force)), [{ opacity: 1, transform: "scale(.12)" }, { opacity: 0.8, offset: 0.5 }, { opacity: 0, transform: "scale(1)" }], { duration: 520, easing: "cubic-bezier(.1,.7,.3,1)" });
+      this.embers(layer, at, size, force, 10 + 4 * i);
+    }
 
     // La case enfle, ses voisines sont poussées
     nudge(cell.el, [{ transform: "scale(1)", zIndex: 3 }, { transform: `scale(${1.25 + i * 0.07})`, zIndex: 3, offset: 0.25 }, { transform: "scale(1)", zIndex: 3 }], 380);
@@ -252,8 +274,7 @@ export class Cascade {
       nudge(c.el, [{ transform: "translate(0, 0)" }, { transform: `translate(${dx * push}px, ${dy * push}px)`, offset: 0.3 }, { transform: "translate(0, 0)" }], 340, d * 22);
     }
     // L'onde court le long du mot relié : on voit ce que la liaison connecte
-    const from = other.cells.indexOf(key);
-    other.cells.forEach((k, j) => this.glow(cells.get(k)!.el, "cx-glow", 1, 460, Math.abs(j - from) * 45));
+    other.cells.forEach((k, j) => this.glow(cells.get(k)!.el, `cx-glow cxw-${world}`, 1, 460, Math.abs(j - from) * 45));
     shake(fx.el.parentElement!, [0, 1, -0.8, 0.5, 0], 1.5 + i * 1.3, 260);
 
     if (pts) {
@@ -316,6 +337,7 @@ export class Cascade {
       const r = m.el.getBoundingClientRect();
       return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
     });
+    const world = active("cascade"), glyphs = world === "git" ? GOLD_GLYPHS : WAVE[world];
     const size = mine[0].el.getBoundingClientRect().width;
     for (const c of cells.values()) {
       const delay = Math.min(...mine.map((m) => Math.hypot(c.c - m.c, c.r - m.r))) * 60;
@@ -327,7 +349,7 @@ export class Cascade {
       burn(this.disc(layer, "cx-ring rare", middle, Math.max(window.innerWidth, 700) * 1.2 * scale), [{ opacity: 1, transform: "scale(.04)" }, { opacity: 0, transform: "scale(1)" }], { duration: 900, delay: k * 130, easing: "cubic-bezier(.1,.7,.3,1)" }),
     );
     for (let k = 0; k < 56; k++) {
-      const el = this.shard(layer, centers[k % centers.length], GOLD_GLYPHS[k % GOLD_GLYPHS.length], GOLD_COLORS[k % GOLD_COLORS.length], size * (0.4 + (k % 3) * 0.14));
+      const el = this.shard(layer, centers[k % centers.length], glyphs[k % glyphs.length], GOLD_COLORS[k % GOLD_COLORS.length], size * (0.4 + (k % 3) * 0.14));
       const angle = -Math.PI / 2 + (((k * 61) % 100) / 100 - 0.5) * 2.6, speed = size * (3 + ((k * 37) % 10) / 2.6);
       const dx = Math.cos(angle) * speed, dy = Math.sin(angle) * speed, turn = k % 2 ? 1 : -1;
       burn(

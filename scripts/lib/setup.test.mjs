@@ -2,28 +2,29 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  CHIP_COUNT, ITEMS, SLOTS, affordable, balance, complete, countOwned, emptySetup, itemOf, itemsOf, mergeSetup, parseSetup, plug, pluggedAll, pluggedOf, spent, unlock, unlockLines,
+  CHIP_COUNT, ITEMS, SLOTS, SYMBOLS, affordable, balance, complete, countOwned, emptySetup, itemOf, itemsOf, mergeSetup, parseSetup, plug, pluggedAll, pluggedOf, spent, unlock, unlockLines,
 } from "../../src/setupcore.ts";
 import { emptySave, mergeSaves, parseSaveDoc, SAVE_SCHEMA } from "../../src/synccore.ts";
 
 const relais = itemOf("frappe", "prod");
 const baie = itemOf("decor", "prod");
 
-test("20 puces, Git offert et branché par défaut", () => {
-  assert.equal(CHIP_COUNT, 20);
+test("40 puces, Git offert et branché par défaut", () => {
+  assert.equal(CHIP_COUNT, 40);
   const s = emptySetup();
-  assert.equal(countOwned(s), 5);
-  assert.deepEqual(pluggedAll(s), { decor: "git", theme: "git", frappe: "git", curseur: "git", push: "git" });
+  assert.equal(countOwned(s), 8);
+  assert.deepEqual(pluggedAll(s), { decor: "git", theme: "git", frappe: "git", combo: "git", curseur: "git", push: "git", merge: "git", cascade: "git" });
 });
 
-test("prix : dans chaque emplacement, Git < Prod < Bureau 98 < Zero-day", () => {
+test("prix : dans chaque emplacement, Git < Prod < Bureau 98 < Zero-day < Kernel", () => {
   for (const { id } of SLOTS) {
     const p = itemsOf(id).map((i) => i.price);
+    assert.equal(p.length, 5);
     assert.equal(p[0], 0);
     for (let i = 1; i < p.length; i++) assert.ok(p[i] > p[i - 1], `${id} : ${p}`);
   }
   const world = (u) => ITEMS.filter((i) => i.id === u).reduce((n, i) => n + i.price, 0);
-  assert.deepEqual(["git", "prod", "os98", "zero"].map(world), [0, 327680, 491520, 655360]);
+  assert.deepEqual(["git", "prod", "os98", "zero", "kernel"].map(world), [0, 458752, 688128, 917504, 1146880]);
   assert.equal(Math.min(...ITEMS.filter((i) => i.price).map((i) => i.price)), 32768);
 });
 
@@ -48,14 +49,34 @@ test("une puce verrouillée ne se branche pas ; une débloquée oui", () => {
   assert.equal(pluggedOf(s, "frappe"), "prod");
 });
 
-test("on mélange les univers ; l'univers complet n'arrive qu'avec la cinquième puce", () => {
+test("on mélange les univers ; l'univers complet n'arrive qu'avec la huitième puce", () => {
   let s = emptySetup();
-  for (const slot of ["decor", "theme", "frappe", "curseur"]) s = plug(unlock(s, itemOf(slot, "prod"), 1e6, 1), itemOf(slot, "prod"), 2);
-  s = plug(unlock(s, itemOf("push", "os98"), 1e6, 1), itemOf("push", "os98"), 2);
+  // les cinq emplacements d'avant #530 ne suffisent plus
+  for (const slot of ["decor", "theme", "frappe", "curseur", "push"]) s = plug(unlock(s, itemOf(slot, "prod"), 1e6, 1), itemOf(slot, "prod"), 2);
   assert.equal(complete(pluggedAll(s)), null);
-  s = plug(unlock(s, itemOf("push", "prod"), 1e6, 1), itemOf("push", "prod"), 3);
+  for (const slot of ["combo", "merge", "cascade"]) s = plug(unlock(s, itemOf(slot, "prod"), 1e6, 1), itemOf(slot, "prod"), 2);
+  s = plug(unlock(s, itemOf("push", "os98"), 1e6, 1), itemOf("push", "os98"), 3);
+  assert.equal(complete(pluggedAll(s)), null);
+  s = plug(s, itemOf("push", "prod"), 4);
   assert.equal(complete(pluggedAll(s)), "prod");
   assert.equal(complete(pluggedAll(emptySetup())), "git");
+});
+
+test("sauvegarde d'avant Combo, Merge et Cascade : ses puces restent, les nouveaux emplacements sont sur Git", () => {
+  const old = parseSetup({ owned: { "decor-prod": 1, "frappe-prod": 2 }, plugged: { decor: { v: "prod", at: 1 }, frappe: { v: "prod", at: 2 } } });
+  assert.deepEqual(pluggedAll(old), { decor: "prod", theme: "git", frappe: "prod", combo: "git", curseur: "git", push: "git", merge: "git", cascade: "git" });
+  const eclats = itemOf("cascade", "kernel");
+  const recent = plug(unlock(emptySetup(), eclats, 1e6, 5), eclats, 6);
+  for (const m of [mergeSetup(old, recent), mergeSetup(recent, old)]) {
+    assert.deepEqual(Object.keys(m.owned).sort(), ["cascade-kernel", "decor-prod", "frappe-prod"]);
+    assert.equal(pluggedOf(m, "cascade"), "kernel");
+    assert.equal(pluggedOf(m, "decor"), "prod");
+    assert.equal(pluggedOf(m, "merge"), "git");
+  }
+});
+
+test("Kernel : des signes seulement, jamais une lettre ni un chiffre", () => {
+  assert.match(SYMBOLS, /^[!-/:-@[-`{-~]+$/);
 });
 
 test("puce à portée : une verrouillée coûte moins que le solde", () => {
@@ -85,6 +106,14 @@ test("puce inconnue (jeu plus récent) : gardée, mais Git est branché à sa pl
   assert.equal(pluggedOf(s, "theme"), "git"); // branchée mais pas débloquée
   assert.equal(spent(s), 0);
   assert.deepEqual(parseSetup(null), emptySetup());
+});
+
+test("puce inconnue dans un nouvel emplacement : gardée par la sauvegarde et la fusion", () => {
+  const s = parseSetup({ owned: { "cascade-neo": 3 }, plugged: { cascade: { v: "neo", at: 4 } } });
+  const m = mergeSetup(s, emptySetup());
+  assert.deepEqual(m.owned, { "cascade-neo": 3 });
+  assert.equal(m.plugged.cascade.v, "neo");
+  assert.equal(pluggedOf(m, "cascade"), "git");
 });
 
 test("historique : les puces débloquées, de la plus récente à la plus ancienne", () => {

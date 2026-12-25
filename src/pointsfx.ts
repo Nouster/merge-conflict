@@ -3,6 +3,7 @@
 import { h } from "./dom";
 import { octicon, type Octicon } from "./octicons";
 import { active } from "./setupkit";
+import { FINALES } from "./mergefx";
 
 const ICONS: [Octicon, string][] = [
   ["git-commit", "#3fb950"], ["git-branch", "#58a6ff"], ["git-commit", "#3fb950"], ["check-circle", "#3fb950"], ["git-pull-request", "#a371f7"],
@@ -39,6 +40,7 @@ const SHAPE: Record<string, (i: number) => string> = {
   prod: (i) => { const c = ["#38bdf8", "#f97316", "#34d399", "#fbbf24"][i % 4]; return `<svg viewBox="0 0 30 20"><rect width="30" height="20" rx="1.500" fill="${c}"/><path d="M5 3v14M10 3v14M15 3v14M20 3v14M25 3v14" stroke="#0a1220" stroke-opacity=".45" stroke-width="2"/></svg>`; },
   os98: () => `<svg viewBox="0 0 24 28"><path d="M2 1h14l6 6v20H2z" fill="#fff" stroke="#000" stroke-width="1.500"/><path d="M16 1v6h6" fill="#c0c0c0" stroke="#000" stroke-width="1.500"/><path d="M6 12h12M6 16h12M6 20h8" stroke="#000080" stroke-width="1.500"/></svg>`,
   zero: (i) => `<b>${"0110100101"[i]}</b>`,
+  kernel: (i) => `<b>${"{;}=$[#]+/"[i]}</b>`,
 };
 
 export interface FlightHooks {
@@ -127,6 +129,11 @@ export function mergeFinale(cells: HTMLElement[], pill: HTMLElement, bonus: numb
 
   window.setTimeout(() => {
     if (!pill.isConnected) return;
+    const world = active("merge");
+    if (world !== "git") {
+      hooks.rise(1600);
+      return FINALES[world](layer, cells, pill, HIT_AT - BRANCHES_AT);
+    }
     const to = center(pill), small = window.innerWidth < 700;
     // Point de jonction sous le score, sans sortir de l'écran
     const join = { x: Math.min(window.innerWidth - 24, to.x + (small ? 20 : 80)), y: to.y + (small ? 80 : 100) };

@@ -1,18 +1,22 @@
 // #493 La page Setup : la carte mère est le menu, le tiroir montre les puces, l'aperçu une vraie petite grille.
 import { h } from "./dom";
 import { sound } from "./audio";
-import { reducedMotion, vibrate } from "./fx";
-import { flyPoints } from "./pointsfx";
+import { FxLayer, reducedMotion, vibrate } from "./fx";
+import { Cascade } from "./cascade";
+import { flyPoints, mergeFinale } from "./pointsfx";
 import { octicon } from "./octicons";
 import { avatar } from "./profile";
 import { gradeInfo } from "./appbar";
 import { requestSync } from "./saveui";
+import { cascadePoints } from "./scorecore";
 import { burst, flash, rise, solderButton, type Solder } from "./solder";
+import { comboIcon } from "./combofx";
 import { applyUni, boot, deco, decrypt, seedCells } from "./univers";
 import { CHIP_COUNT, SLOTS, art, canAfford, countOwned, dress, eq, fmt, install, itemOf, itemsOf, kit, owns, plugIn, slotOf, uniOf, wallet, whole, type Item, type Slot, type Uni } from "./setupkit";
 
-/** Les quatre emplacements autour du processeur ; le décor est au centre. */
+/** Trois emplacements à gauche, trois à droite, la cascade sous le processeur ; le décor est au centre. */
 const SOCK = SLOTS.filter((s) => s.id !== "decor");
+const SIDE = 3;
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const again = (el: HTMLElement, cls: string, ms = 0) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); if (ms) window.setTimeout(() => el.classList.remove(cls), ms); };
@@ -45,14 +49,46 @@ export function screen() {
   const press = (k: string) => { const b = keys.get(k); if (b) again(b, "down", 130); };
   const score = h("strong", {}, "0");
   const pill = h("span", { class: "stat hc hc-score" }, h("span", { class: "muted" }, "score "), score);
+  const mult = h("strong", { class: "combo-val" }, "×1");
+  const flame = h("span", { class: "stat hc combo t0" }, h("span", { class: "flame", "aria-hidden": "true", html: comboIcon() }), mult);
+  /** Le combo monte d'un palier (0 à 4), ou casse. */
+  const tier = (n: number) => {
+    mult.textContent = ["×1", "×1.5", "×2", "×2.5", "×3"][n];
+    flame.className = `stat hc combo t${n}${n ? " hot surge" : ""}`;
+  };
   const el = h("div", { class: "su-screen", role: "img", "aria-label": "Aperçu en jeu" },
-    h("div", { class: "hud stats" }, pill),
+    h("div", { class: "hud stats" }, flame, pill),
     h("div", { class: "grid-wrap tinted", style: "--br: #ff7a33" }, d.el, h("div", { class: "board-wrap" }, board, board3)));
   seedCells(el);
-  let mine = 0, last: Slot = "push";
+  // La cascade : COMMIT croise LOG, GIT et ID, déjà trouvés ; « ID » n'est là que pour elle
+  const fx = new FxLayer(board.parentElement!);
+  board.after(fx.el);
+  const idCell = h("div", { class: "cell locked su-id", style: "grid-row: 4; grid-column: 5; --k: 7" }, h("span", { class: "letter" }, "D"), h("span", { class: "mi", html: octicon("git-merge") }));
+  board.append(idCell);
+  const words = [["2,0", "2,1", "2,2", "2,3", "2,4", "2,5"], ["1,1", "2,1", "3,1"], ["2,4", "3,4"], ["0,5", "1,5", "2,5"]].map((c, index) => ({ index, cells: c, solved: index > 0 }));
+  const COMMIT = words[0];
+  const cascade = new Cascade({
+    root: el, fx, score,
+    cells: new Map([...cells, ["3,4", idCell] as const].map(([k, e]) => [k, { r: +k[0], c: +k[2], el: e }])),
+    words,
+    typing: () => null,
+    mult: () => 1,
+    land: (n) => land(n),
+  });
+  let mine = 0, last: Slot = "push", land: (n: number) => void = () => {};
+  /** Coupe la démonstration en cours, avec ses effets : ils couvrent tout l'écran, et la page peut avoir changé. */
+  const stop = () => {
+    document.querySelectorAll(".pfx").forEach((x) => x.remove());
+    cascade.destroy();
+    fx.el.replaceChildren();
+    return ++mine;
+  };
+  window.addEventListener("hashchange", stop, { once: true });
   const at = (i: number) => word.forEach((c, k) => c.classList.toggle("selected", k === i));
   const reset = (filled = false) => {
     score.textContent = "0";
+    tier(0);
+    cells.get("1,5")!.querySelector(".letter")!.textContent = "";
     word.forEach((c, i) => {
       const keep = i === 1;
       c.className = `cell in-word${keep ? " locked" : ""}`;
@@ -103,9 +139,8 @@ export function screen() {
   };
   /** À l'ouverture d'un onglet : l'aperçu passe en revue ses puces, puis revient à celle qui est branchée. */
   const tour = async (slot: Slot, seen: (id: Uni | null) => void) => {
-    const me = ++mine;
+    const me = stop();
     last = slot;
-    document.querySelectorAll(".pfx").forEach((x) => x.remove());
     wave0();
     if (reducedMotion() || (slot !== "theme" && slot !== "curseur")) return;
     const now = eq(slot), ids = itemsOf(slot).map((i) => i.id).filter((id) => id !== now);
@@ -128,12 +163,53 @@ export function screen() {
     dress(el);
     kit.trial = {};
   };
+  /** Combo : les quatre paliers l'un après l'autre. */
+  const climb = async (me: number) => {
+    reset();
+    for (const n of [1, 2, 3, 4]) {
+      await wait(n === 1 ? 250 : 750);
+      if (me !== mine || !el.isConnected) return;
+      tier(n);
+      sound.sfx("up", 0, n);
+    }
+  };
+  /** Le mot est trouvé et la case jaune a sa lettre ; false si l'aperçu est passé à autre chose. */
+  const solved = async (me: number) => {
+    reset(true);
+    at(-1);
+    word.forEach((c) => { c.classList.remove("in-word"); c.classList.add("locked"); });
+    cells.get("1,5")!.querySelector(".letter")!.textContent = "I";
+    await wait(250);
+    return me === mine && el.isConnected;
+  };
+  /** Cascade : COMMIT merge ses trois mots croisés. */
+  const chain = async (me: number) => {
+    if (!(await solved(me))) return;
+    let sum = 0;
+    land = (n) => { if (me !== mine) return; sum += n; score.textContent = String(sum); again(pill, "bump"); };
+    const links = cascade.links(COMMIT);
+    // −700 : pas de pipeline à attendre ici
+    cascade.play(COMMIT, links, -700);
+    if (reducedMotion()) score.textContent = String(cascadePoints(links.length));
+  };
+  /** Merge final : les lettres jaunes tombent, l'effet, puis « merged ». */
+  const finale = async (me: number) => {
+    if (!(await solved(me))) return;
+    if (reducedMotion()) return void (score.textContent = "2500");
+    mergeFinale([word[0], word[2], cells.get("1,5")!, word[5]], pill, 2500, {
+      note: (m, d) => me === mine && sound.sfx("pt", d, m),
+      rise: (d) => me === mine && sound.sfx("rise", d),
+      hit: () => { if (me !== mine) return; sound.sfx("merge"); score.textContent = "2500"; again(pill, "bump"); },
+    });
+  };
   const play = async (slot: Slot = last) => {
-    const me = ++mine;
+    const me = stop();
     last = slot;
-    document.querySelectorAll(".pfx").forEach((x) => x.remove());
     if (slot === "theme") return wave();
     if (slot === "decor") { if (await type(me)) await commit(me); return; }
+    if (slot === "combo") return climb(me);
+    if (slot === "cascade") return chain(me);
+    if (slot === "merge") return finale(me);
     if (slot === "push") { reset(true); await wait(200); if (me === mine) await commit(me); return; }
     if ((await type(me)) && slot === "frappe") { sound.sfx("keyenter"); press("commit"); await wait(300); if (me === mine) reset(true); }
   };
@@ -142,7 +218,7 @@ export function screen() {
   word[0].querySelector(".letter")!.textContent = "C";
   at(2);
   dress(el);
-  return { el, play, tour, stop: () => void mine++, rest: (s: Slot) => (last = s) };
+  return { el, play, tour, stop, rest: (s: Slot) => (last = s) };
 }
 
 function head() {
@@ -156,7 +232,7 @@ function head() {
   };
   return { el: h("div", { class: "np-head" }, h("div", { class: "np-title" }, h("span", { class: "np-deck", html: CPU }), h("h1", {}, "Setup")), el), preview, settle };
 }
-// ───────── La carte mère : quatre emplacements, on y branche des puces
+// ───────── La carte mère : huit emplacements, on y branche des puces
 function pageA(): HTMLElement {
   const top = head(), scr = screen();
   let slot: Slot = "decor", pick: Item = itemOf("decor", eq("decor")), lock = false, cur: Animation | null = null, queued: (() => void) | null = null;
@@ -179,18 +255,21 @@ function pageA(): HTMLElement {
   const chip = (el: HTMLElement, it: Item) => el.replaceChildren(h("span", { class: "np-die" }, art(it), h("span", { class: "np-name" }, slotOf(it.slot).label)));
   const route = (i: number, off: number) => {
     const m = mobo.getBoundingClientRect(), a = sockets[i].getBoundingClientRect(), b = cpu.getBoundingClientRect();
-    const left = i < 2, dir = left ? 1 : -1;
+    if (i === 2 * SIDE) return `M${(a.left + a.right) / 2 - m.left + off} ${a.top - 7 - m.top}V${b.bottom + 7 - m.top}`;
+    const left = i < SIDE, dir = left ? 1 : -1;
     const x1 = (left ? a.right + 7 : a.left - 7) - m.left, x2 = (left ? b.left - 7 : b.right + 7) - m.left;
-    const y1 = a.top + a.height / 2 - m.top + off, y2 = b.top + b.height * (i % 2 ? 0.72 : 0.28) - m.top + off;
+    const y1 = a.top + a.height / 2 - m.top + off, y2 = b.top + b.height * [0.2, 0.5, 0.8][i % SIDE] - m.top + off;
+    // téléphone : la troisième rangée remonte à la verticale jusqu'au processeur
+    if (i % SIDE === 2 && Math.abs(x2 - x1) < 40) { const x = (x1 + x2) / 2 - off * 0.3 * dir; return `M${x1} ${y1}H${x}V${y2 - off * 0.6}H${x2}`; }
     const dy = Math.min(Math.abs(y2 - y1), Math.abs(x2 - x1) * 0.8) * Math.sign(y2 - y1);
-    const mid = x1 + dir * (Math.abs(x2 - x1 - 0) - Math.abs(dy)) / 2 + (i % 2 ? off : -off) * 0.4 * dir;
+    const mid = x1 + dir * (Math.abs(x2 - x1 - 0) - Math.abs(dy)) / 2 + (i % SIDE === 2 ? off : i % SIDE ? 0 : -off) * 0.4 * dir;
     return `M${x1} ${y1}H${mid}L${mid + dir * Math.abs(dy)} ${y1 + dy}H${x2}`;
   };
   const lay = () => {
     if (!mobo.clientWidth) return;
     svg.innerHTML = SOCK.map((s, i) => `<g class="${itemOf(s.id, eq(s.id)).price ? "lit" : ""}" style="--c:${s.color}">${[-10, 0, 10].map((o) => `<path d="${route(i, o)}"/>`).join("")}</g>`).join("");
   };
-  /** Une impulsion part de l'emplacement, traverse le processeur et réveille les trois autres. */
+  /** Une impulsion part de l'emplacement, traverse le processeur et réveille les autres. */
   const pulse = (i: number) => {
     if (reducedMotion()) return;
     const run = (k: number, back: boolean, delay: number, color: string) => {
@@ -204,7 +283,7 @@ function pageA(): HTMLElement {
     };
     const c = SOCK[i].color;
     run(i, false, 60, c);
-    window.setTimeout(() => { cpu.style.setProperty("--c", c); again(cpu, "hot", 700); [0, 1, 2, 3].filter((k) => k !== i).forEach((k) => run(k, true, 0, c)); }, 380);
+    window.setTimeout(() => { cpu.style.setProperty("--c", c); again(cpu, "hot", 700); SOCK.map((_, k) => k).filter((k) => k !== i).forEach((k) => run(k, true, 0, c)); }, 380);
   };
   const paint = () => {
     const deco = itemOf("decor", eq("decor"));
@@ -231,6 +310,8 @@ function pageA(): HTMLElement {
     tell(pick);
     dress(scr.el);
     scr.el.classList.toggle("show-keys", slot === "frappe");
+    scr.el.classList.toggle("show-combo", slot === "combo");
+    scr.el.classList.toggle("show-cascade", slot === "cascade");
     lay();
   };
   /** Le nom et l'état, sans phrase : l'aperçu montre ce que la puce change. Le bouton n'existe que si elle est à ta portée. */

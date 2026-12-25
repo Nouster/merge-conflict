@@ -325,6 +325,12 @@ class Sound {
       for (let k = 0; k < 3; k++) this.note(b, (700 + ((Math.random() * 5) | 0) * 260) * p, t + k * 0.034, 0.028, "square", 0.035 * v, 4200, 0.002);
       return;
     }
+    if (active("frappe") === "kernel") { // une goutte : la note glisse vers le haut, puis son écho
+      const f = (620 + ((Math.random() * 4) | 0) * 90) * p;
+      this.note(b, f, t, 0.07, "sine", 0.16 * v, 5000, 0.002, f * 1.7);
+      this.note(b, f * 1.5, t + 0.08, 0.06, "sine", 0.05 * v, 5000, 0.002, f * 2.3);
+      return;
+    }
     this.note(b, (900 + Math.random() * 60) * p, t, 0.03, "sine", 0.12 * v);
   }
 
@@ -395,6 +401,11 @@ class Sound {
           this.hit(b, t + 0.27, 0.05, 0.4, "bandpass", 900, 1.5);
           break;
         }
+        if (active("push") === "kernel") { // une averse de gouttes, puis une note grave et ronde
+          [91, 87, 84, 79, 75, 72].forEach((m, i) => this.note(b, this.mf(m), t + i * 0.05, 0.12, "sine", 0.07, 5000, 0.002));
+          this.note(b, this.mf(48), t + 0.3, 0.6, "sine", 0.16, 900);
+          break;
+        }
         // git push : souffle qui monte, puis « ding » (plus aigu avec le combo)
         const up = [0, 0, 2, 4, 5, 7][Math.min(arg, 5)];
         this.hit(b, t, 0.32, 0.25, "bandpass", 350, 1.5, 5000);
@@ -434,6 +445,21 @@ class Sound {
         this.note(b, arg < 0 ? 160 : 660 + arg * 60, t, 0.09, "square", 0.05, 4000);
         break;
       case "boom": // #481 une liaison explose, plus lourde à chaque fois (arg = son rang)
+        if (active("cascade") === "prod") { // tôle : les conteneurs s'entrechoquent
+          for (let k = 0; k < 3 + arg; k++) this.hit(b, t + k * 0.05, 0.05, Math.min(0.4, 0.18 + arg * 0.04), "bandpass", 700 + ((k * 370) % 900), 7);
+          this.note(b, 95 - arg * 5, t + 0.05, 0.3, "sine", 0.4, 700, 0.003, 45);
+          break;
+        }
+        if (active("cascade") === "zero") { // arc électrique
+          this.note(b, 1400 + arg * 160, t, 0.16, "square", 0.05, 5000, 0.002, 160);
+          this.hit(b, t, 0.2, 0.2 + arg * 0.04, "highpass", 2600);
+          break;
+        }
+        if (active("cascade") === "kernel") { // éclat de gouttes sur une basse ronde
+          [0, 1, 2, 3].forEach((k) => this.note(b, this.mf(88 - k * 5 + arg * 2), t + k * 0.04, 0.09, "sine", 0.08, 6000, 0.002));
+          this.note(b, 110 - arg * 7, t, 0.35, "sine", Math.min(0.6, 0.35 + arg * 0.07), 900, 0.003, 45);
+          break;
+        }
         this.note(b, 150 - arg * 8, t, 0.28 + arg * 0.05, "sine", Math.min(0.75, 0.4 + arg * 0.09), 8000, 0.003, 42);
         this.hit(b, t, 0.12 + arg * 0.03, Math.min(0.5, 0.22 + arg * 0.06), "lowpass", 1400 + arg * 500);
         break;

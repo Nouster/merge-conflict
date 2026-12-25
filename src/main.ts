@@ -1,5 +1,6 @@
 import "./style.css";
 import "./setup.css";
+import "./setupfx.css";
 import { setupPage, setupButton } from "./setuppage";
 import { dress, kit } from "./setupkit";
 import { applyUni, seedCells } from "./univers";
