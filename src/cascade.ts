@@ -222,7 +222,7 @@ export class Cascade {
       root.classList.add("cx-clip"); // rien ne dépasse de l'écran pendant les secousses
       for (const l of links) cells.get(l.cell)!.el.append(h("span", { class: `cx-arm ${skin}`, "aria-hidden": "true" }));
     });
-    linkShares(n, mult).forEach((pts, i) => later(end + REST + i * GAP, () => this.explode(layer, links[i], i, pts)));
+    linkShares(n, mult).forEach((pts, i) => later(end + REST + i * GAP, () => this.explode(layer, links[i], i, pts, links[i - 1])));
     if (n >= CTHULHU) {
       const veil = h("span", { class: "cx-veil" });
       later(last + VEIL_AT, () => layer.prepend(veil));
@@ -241,13 +241,14 @@ export class Cascade {
   }
 
   /** Une liaison explose ; `i` est son rang : chacune est plus forte que la précédente. */
-  private explode(layer: HTMLElement, { cell: key, other }: Link, i: number, pts: number) {
+  private explode(layer: HTMLElement, { cell: key, other }: Link, i: number, pts: number, prev?: Link) {
     const { fx, cells, score } = this.g;
     const cell = cells.get(key)!;
     const force = 1 + i * 0.45;
     cell.el.querySelector(".cx-arm")?.remove();
     const r = cell.el.getBoundingClientRect(), size = r.width;
     const at = { x: r.left + size / 2, y: r.top + size / 2 };
+    const p = prev && cells.get(prev.cell)!.el.getBoundingClientRect();
 
     const world = active("cascade"), from = other.cells.indexOf(key);
     if (world !== "git") {
@@ -259,7 +260,7 @@ export class Cascade {
           const b = cells.get(c.k)!.el.getBoundingClientRect();
           return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
         });
-      CASCADES[world]({ layer, at, size, force, rank: i, path });
+      CASCADES[world]({ layer, at, from: p && { x: p.left + p.width / 2, y: p.top + p.height / 2 }, size, force, rank: i, path });
     } else {
       burn(this.disc(layer, "cx-flash", at, size * (2 + force)), [{ opacity: 0.95, transform: "scale(.3)" }, { opacity: 0, transform: "scale(1)" }], { duration: 320, easing: "ease-out" });
       burn(this.disc(layer, "cx-ring", at, size * (2.2 + 1.5 * force)), [{ opacity: 1, transform: "scale(.12)" }, { opacity: 0.8, offset: 0.5 }, { opacity: 0, transform: "scale(1)" }], { duration: 520, easing: "cubic-bezier(.1,.7,.3,1)" });

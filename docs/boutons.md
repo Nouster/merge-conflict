@@ -76,8 +76,12 @@ Un principal qui apparaît là où le joueur vient d'appuyer (par exemple « gri
 
 Clavier, cases, onglets, puces, connexion Google et GitHub (règles des marques) et **gestes signature** (« Souder », pipeline). Un nouveau geste signature doit être maintenu ou animé, et validé un par un par le propriétaire du projet.
 
-## Points encore ouverts
+## Dans le code
 
-À trancher avec le propriétaire avant d'aligner les écrans concernés :
-
-1. Éviter la dérive : composant unique et test automatique des tailles.
+- Tout bouton des 5 modèles se crée avec `button({ model, text, … })` de `src/button.ts`. L'écran choisit le modèle ; taille, couleur, survol, son, vibration et protection contre le double appui viennent avec.
+- **Double appui** : la protection se déclenche seule si le joueur vient d'appuyer quand le principal est créé. `guard: true` la force, `guard: false` la retire, `arm()` la relance pour un bouton créé d'avance. La version compacte n'en a pas par défaut.
+- **Son du résultat** : `resultSound: true` quand l'action joue tout de suite son propre son.
+- **Tailles** : `e2e/boutons*.spec.ts` vérifie le composant sur ordinateur et téléphone. Le balayage QA applique les mêmes règles à chaque écran qui l'utilise.
+- **Cliquet** : `npm run check:buttons` échoue dès qu'un bouton est créé sans le composant. La référence (`scripts/buttons-baseline.json`) liste les boutons d'avant et ne peut que baisser : après avoir migré un écran, lancer `npm run check:buttons -- --update`.
+- **Exceptions** : un nouvel élément « hors modèles », à icône seule ou un interrupteur porte le commentaire `// hors-modele: raison`, sur sa ligne ou juste au-dessus.
+- `src/cmdbutton.ts` (écrans d'examen) est une version antérieure du principal : à remplacer par le composant quand ces écrans seront migrés.

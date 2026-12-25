@@ -4,6 +4,8 @@ import type { Game } from "./game";
 import { GRADES, showPromotion } from "./grades";
 import { testIncident } from "./hotfix";
 import { resetTestExams } from "./storage";
+import { WON } from "./setupcore";
+import { showWonWorld } from "./wonscreen";
 import { setTestFlag, setTestGrade, testFlag, testGrade, type TestFlag } from "./testmode";
 
 const TOGGLES: [TestFlag, string, string][] = [
@@ -33,6 +35,8 @@ export function testRows(toggle: (label: string, hint: string, get: () => boolea
       const i = Math.max(1, testGrade() ?? 1);
       showPromotion(GRADES[i - 1], GRADES[i], "Rejouée depuis le mode test");
     }),
+    // Le dernier univers gagné avec le grade choisi, sinon le premier
+    button("Rejouer l'univers débloqué", () => showWonWorld(WON.filter((u) => u.grade <= (testGrade() ?? 0)).at(-1)?.grade ?? WON[0].grade, () => {})),
     button("Lancer un Hotfix", () => {
       const n = testIncident();
       if (n !== null) location.hash = `#/hotfix/${n}`;

@@ -1,12 +1,15 @@
 // Cascade du Setup : ce qui remplace l'explosion orange d'une liaison. Même durée que Git (moins d'une seconde),
 // toujours sur la grille, et plus fort à chaque rang ; les points, la secousse et les tampons ne changent pas.
 import { h } from "./dom";
-import { SYMBOLS, type PaidUni } from "./setupcore";
+import { SYMBOLS, type SkinUni, type WonUni } from "./setupcore";
+import { blastWon } from "./wonfx";
 
 interface Point { x: number; y: number }
 export interface Hit {
   layer: HTMLElement;
   at: Point;
+  /** Le centre de la liaison qui a explosé juste avant. */
+  from?: Point;
   /** Côté d'une case. */
   size: number;
   /** 1 pour la première liaison, +0,45 à chaque suivante. */
@@ -25,10 +28,17 @@ const run = (el: HTMLElement, frames: Keyframe[], options: KeyframeAnimationOpti
 const ring = (o: Hit, color: string, square = false) =>
   run(put(o, "cxw-ring", o.at, o.size * (2.2 + 1.5 * o.force), o.size * (2.2 + 1.5 * o.force), "", `border-color:${color};box-shadow:0 0 14px ${color};${square ? "border-radius:0" : ""}`), [{ opacity: 1, transform: "scale(.12)" }, { opacity: 0.8, offset: 0.5 }, { opacity: 0, transform: "scale(1)" }], { duration: 480, easing: "cubic-bezier(.15,.7,.4,1)" });
 
+/** #551 Univers gagnés : tout est dessiné dans wonfx.ts. */
+const won = (id: WonUni) => (o: Hit) => blastWon(id, o);
+
 const BOXES = ["#38bdf8", "#f97316", "#34d399", "#fbbf24", "#fb7185"];
 const DIGITS: [string, string][] = [["1", "#0000ff"], ["2", "#007b00"], ["3", "#e00000"], ["4", "#000080"], ["5", "#800000"]];
 
-export const CASCADES: Record<PaidUni, (o: Hit) => void> = {
+export const CASCADES: Record<SkinUni, (o: Hit) => void> = {
+  silicium: won("silicium"),
+  reseau: won("reseau"),
+  ia: won("ia"),
+  quantique: won("quantique"),
   /** Prod : les conteneurs tombent en pile sur la case, puis la pile s'écroule. */
   prod(o) {
     const n = 3 + o.rank, w = o.size * 1.25, ht = o.size * 0.52;
@@ -96,4 +106,4 @@ export const CASCADES: Record<PaidUni, (o: Hit) => void> = {
   },
 };
 /** Les signes de la grande vague dorée : ils restent en or, dans la langue de l'univers. */
-export const WAVE: Record<PaidUni, string[]> = { prod: ["▬", "◼", "▬", "◆", "", ""], os98: ["1", "2", "3", "✹", "", ""], zero: ["0x", "FF", "7F", "◆", "", ""], kernel: ["{", "}", "$", "#", ";", ""] };
+export const WAVE: Record<SkinUni, string[]> = { prod: ["▬", "◼", "▬", "◆", "", ""], os98: ["1", "2", "3", "✹", "", ""], zero: ["0x", "FF", "7F", "◆", "", ""], kernel: ["{", "}", "$", "#", ";", ""], silicium: ["▬", "◼", "+", "−", "", ""], reseau: ["◆", "●", "→", "●", "", ""], ia: ["◆", "●", "∑", "∇", "", ""], quantique: ["↑", "↓", "●", "◆", "", ""] };

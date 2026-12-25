@@ -2,7 +2,7 @@
 // Les règles et la fabrication des grilles sont dans examcore.ts ; le bouton ★, l'attente et la consigne dans examcard.ts.
 import CODE from "../content/examens.json";
 import { sound } from "./audio";
-import { cmdButton } from "./cmdbutton";
+import { button } from "./button";
 import { ALL_GRIDS, THEMES } from "./config";
 import { clueHtml, h } from "./dom";
 import { EXAMS, EXAM_SAVE_VERSION, buildExam, codeSpans, nextAttempt, parseExamSave, refuse, startTime, type ExamGrid, type ExamNotion, type ExamRule, type ExamSave } from "./examcore";
@@ -18,6 +18,7 @@ import { progressKey, type GameSave } from "./savecore";
 import { clearGridSave, currentRefusals, examSaveId, loadGridSave, saveGridState, saveRefusals } from "./storage";
 import { testGrade } from "./testmode";
 import type { Grid } from "./types";
+import { showWonWorld } from "./wonscreen";
 
 /** Temps de voir la dernière erreur avant la carte de refus, et le dernier mot avant la carte de réussite (ms). */
 const LOSE_WAIT = 1100;
@@ -326,17 +327,18 @@ export class ExamRun {
     this.stopGame();
     const i = this.i, to = GRADES[i];
     sound.sfx("win");
-    const go = cmdButton({
-      cmd: "git tag",
-      target: `v${i + 1}.0.0`,
+    const go = button({
+      model: "primary",
+      text: `git tag v${i + 1}.0.0`,
       sub: to.name,
       label: `Devenir ${to.name}`,
-      run: () => {
+      guard: true,
+      onPress: () => {
         el.remove();
-        showPromotion(GRADES[i - 1], to, "", { modal: true, onClose: () => (location.hash = "#/") });
+        showPromotion(GRADES[i - 1], to, "", { modal: true, onClose: () => showWonWorld(i, () => (location.hash = "#/")) });
       },
     });
-    const el = examDialog("merged", `Examen ${to.name} réussi`, go, [
+    const el = examDialog("merged", `Examen ${to.name} réussi`, go.el, [
       h("div", { class: "hf-prh" }, badge("merged", "git-merge", "Merged"), h("strong", { class: "hf-prt" }, `Examen ${to.name}`)),
       h("p", { class: "hf-prb" }, h("span", { style: `color: ${to.color}` }, examBranch(i)), " → main"),
       h(
@@ -346,7 +348,7 @@ export class ExamRun {
         checkLine("c1", "check", this.errors ? plural(this.errors, "erreur") : "aucune erreur"),
         checkLine("c2", "check", this.rule.name),
       ),
-      go,
+      go.el,
     ]);
   }
 
@@ -356,7 +358,7 @@ export class ExamRun {
     this.stopGame();
     const g = GRADES[this.i];
     sound.sfx("lose");
-    const go = cmdButton({ cmd: "git switch", target: "main", label: "Revenir aux grilles", run: () => (location.hash = "#/") });
+    const go = button({ model: "primary", text: "git switch main", label: "Revenir aux grilles", guard: true, onPress: () => (location.hash = "#/") });
     const row = (w: { answer: string; theme: string }) =>
       h(
         "button",
@@ -365,12 +367,12 @@ export class ExamRun {
         h("span", { class: "hf-pmc" }, h("b", {}, w.answer), h("span", { class: "muted", html: clueHtml(this.grid.words.find((x) => x.answer === w.answer)!.clue) })),
         h("span", { class: "muted", "aria-hidden": "true" }, "›"),
       );
-    examDialog("reverted", `Examen ${g.name} refusé`, go, [
+    examDialog("reverted", `Examen ${g.name} refusé`, go.el, [
       h("div", { class: "hf-prh" }, badge("reverted", "x", "Changes requested"), h("strong", { class: "hf-prt" }, `Examen ${g.name}`)),
       h("p", { class: "hf-prb hf-ko" }, h("span", { "aria-hidden": "true", html: octicon("x") }), `${why} · ${this.found}/${this.total} mots`),
       missed.length ? h("div", { class: "hf-pm" }, h("h3", {}, "## À revoir"), ...missed.map(row)) : null,
       h("div", { class: "exam-again", style: `--c: ${g.color}` }, h("p", { class: "exam-left" }, `Nouvel essai dans ${RETRY_NEED} grilles`), waitBar(this.i)),
-      go,
+      go.el,
     ]);
   }
 }

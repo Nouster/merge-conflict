@@ -2,7 +2,8 @@
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
 import { sound } from "./audio";
-import { SYMBOLS, active, uniOf, whole, type Uni } from "./setupkit";
+import { SLOTS, SYMBOLS, active, itemOf, uniOf, whole, wonById, type Uni, type WonUni } from "./setupkit";
+import { wonBack, wonRow } from "./wondeco";
 
 export type { Uni };
 const root = document.documentElement;
@@ -11,7 +12,7 @@ const root = document.documentElement;
 export function applyUni(from?: Element | null, paint?: () => void) {
   const id = active("decor");
   if (root.dataset.uni === id) return void paint?.();
-  const go = () => { root.dataset.uni = id; paint?.(); };
+  const go = () => { root.dataset.uni = id; document.querySelectorAll<HTMLElement>(".ud-won").forEach(paintWon); paint?.(); };
   const start = (document as any).startViewTransition?.bind(document);
   if (!from || !start || reducedMotion() || !root.dataset.uni) return go();
   const b = from.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -27,12 +28,24 @@ const column = (i: number, total: number) => {
   const x = ((spread(i, total) + 0.5) / total) * 100;
   return h("i", { style: `--i: ${i}; --x: ${x}%; --d: ${5 + ((i * 13) % 6)}s; --o: ${-((i * 17) % 11)}s` }, Array.from({ length: 18 }, (_, k) => glyph(i * 5 + k * 3)).join("\n"));
 };
+/** #551 Le décor d'un univers gagné, dessiné seulement quand il est là : son fond, et un élément allumé par mot trouvé. */
+function paintWon(el: HTMLElement) {
+  const u = wonById(active("decor")), { solved, total } = el.dataset;
+  const key = u ? `${u.id}-${total}` : "";
+  if (el.dataset.key !== key) {
+    el.dataset.key = key;
+    el.innerHTML = u ? wonBack(u.id) + wonRow(u.id, Number(total)) : "";
+  }
+  el.querySelectorAll(".uw-i").forEach((g, i) => g.classList.toggle("on", i < Number(solved)));
+}
 /** Le décor de la grille : une barre en haut, un voyant par mot en bas. Le CSS montre celui de l'univers actif. */
 export function deco() {
   const steps = h("div", { class: "ud-steps" });
   // Kernel : une colonne de code par mot, elle s'allume quand le mot est trouvé
   const rain = h("div", { class: "ud-rain" });
+  const won = h("div", { class: "ud-won" });
   const el = h("div", { class: "ud", "aria-hidden": "true" },
+    won,
     rain,
     h("div", { class: "ud-hex" }, Array.from({ length: 1400 }, (_, i) => hx(i * i + 7 * i)).join(" ")),
     h("div", { class: "ud-bar" }, h("b", {}), h("i", {}, "_"), h("i", {}, "□"), h("i", {}, "×")),
@@ -41,6 +54,8 @@ export function deco() {
   return {
     el,
     update(solved: number, total: number) {
+      Object.assign(won.dataset, { solved, total });
+      paintWon(won);
       if (steps.childElementCount !== total) steps.replaceChildren(...Array.from({ length: total }, (_, i) => h("i", { "data-hx": hx(i * 5 + 3) })));
       [...steps.children].forEach((s, i) => s.classList.toggle("on", i < solved));
       if (rain.childElementCount !== total) rain.replaceChildren(...Array.from({ length: total }, (_, i) => column(i, total)));
@@ -68,8 +83,9 @@ export function decrypt(el: HTMLElement | null, ch: string) {
   }, 34);
 }
 
-const BADGE: Record<Uni, [string, string, string]> = { git: ["build", "passing", "failing"], prod: ["pod", "running", "crashed"], os98: ["mot.exe", "terminé", "erreur"], zero: ["accès", "autorisé", "refusé"], kernel: ["noyau", "stable", "panic"] };
-export const badge = (ok: boolean) => { const b = BADGE[whole() ?? "git"]; return [b[0], b[ok ? 1 : 2]]; };
+/** Les univers gagnés gardent les mots de Git. */
+const BADGE: Partial<Record<Uni, [string, string, string]>> & { git: [string, string, string] } = { git: ["build", "passing", "failing"], prod: ["pod", "running", "crashed"], os98: ["mot.exe", "terminé", "erreur"], zero: ["accès", "autorisé", "refusé"], kernel: ["noyau", "stable", "panic"] };
+export const badge = (ok: boolean) => { const b = BADGE[whole() ?? "git"] ?? BADGE.git; return [b[0], b[ok ? 1 : 2]]; };
 
 /** Bonus d'un univers complet, sur un mot faux : l'alarme de la baie, les fenêtres en cascade, la grille brouillée. */
 export function crash(cells: HTMLElement[]) {
@@ -92,7 +108,8 @@ export function crash(cells: HTMLElement[]) {
   window.setTimeout(() => layer.remove(), 1350);
 }
 
-const BOOT: Record<Uni, string[]> = { git: [], prod: ["$ kubectl get pods", "décor    Running", "grille   Running", "clavier  Running", "combo    Running", "curseur  Running", "push     Running", "merge    Running", "cascade  Running"], os98: ["Démarrage de Bureau 98"], zero: ["décor ...... OK", "grille ..... OK", "clavier .... OK", "combo ...... OK", "curseur .... OK", "push ....... OK", "merge ...... OK", "cascade .... OK", "ACCÈS ROOT"], kernel: ["[ OK ] noyau chargé", "[ OK ] 8 modules sur 8", "[ OK ] init démarré"] };
+const wonBoot = (id: WonUni, cmd: string) => [cmd, ...SLOTS.map((s) => `${itemOf(s.id, id).name.padEnd(17)} OK`)];
+const BOOT: Record<Uni, string[]> = { silicium: wonBoot("silicium", "$ bios --boot"), reseau: wonBoot("reseau", "$ ping 0.0.0.0/0"), ia: wonBoot("ia", "$ python train.py"), quantique: wonBoot("quantique", "$ qubits --cooldown"), git: [], prod: ["$ kubectl get pods", "décor    Running", "grille   Running", "clavier  Running", "combo    Running", "curseur  Running", "push     Running", "merge    Running", "cascade  Running"], os98: ["Démarrage de Bureau 98"], zero: ["décor ...... OK", "grille ..... OK", "clavier .... OK", "combo ...... OK", "curseur .... OK", "push ....... OK", "merge ...... OK", "cascade .... OK", "ACCÈS ROOT"], kernel: ["[ OK ] noyau chargé", "[ OK ] 8 modules sur 8", "[ OK ] init démarré"] };
 /** La huitième puce vient d'être branchée : l'univers démarre (1,6 s, un toucher le ferme). */
 export function boot(u: Uni) {
   if (u === "git") return;
