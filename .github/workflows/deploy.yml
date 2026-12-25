@@ -33,6 +33,11 @@ jobs:
           git diff --exit-code src/grids || (echo "::error::Les grilles ne correspondent plus au contenu : lance « npm run grids » et commite le résultat." && exit 1)
       - name: Table grids de Supabase à jour avec les grilles
         run: node scripts/grids-sql.mjs --check
+      - name: Cliquet des boutons (la référence ne peut que baisser)
+        if: github.event_name == 'pull_request' && github.base_ref == 'develop'
+        run: |
+          git fetch --depth=1 origin develop
+          npm run check:buttons -- FETCH_HEAD
       - name: Validation, typage et build
         env:
           FICHES_STRICT: "1" # chaque mot de grille doit avoir sa fiche

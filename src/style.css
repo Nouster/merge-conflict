@@ -1866,9 +1866,12 @@ html.reduce-motion .tok-note { animation: none; }
   .appnav { height: 52px; padding: 0 12px 0 4px; gap: 0; }
   .ab-name { display: none; }
 }
+/* La ligne HUD ne se replie pas : sur téléphone, le libellé « score » laisse la place au nombre */
+@media (max-width: 480px) {
+  .hud .hc .muted { display: none; }
+}
 @media (max-width: 360px) {
   .hud .hc { padding: 0 7px; }
-  .hud .hc .muted { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hud .hc.bump { animation: none; }
@@ -2677,6 +2680,11 @@ html.reduce-motion .typing.merging .push-bar.nudge { animation: none; opacity: 1
 @media (max-width: 380px) {
   .abort-cur { display: none; }
   .hud .abort { padding: 0 6px; font-size: .7rem; }
+}
+@media (max-width: 340px) {
+  .abort-prompt { display: none; }
+  .hud { gap: 3px; padding-left: 3px; padding-right: 3px; }
+  .hud .hc { padding: 0 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .abort-cur { animation: none; }

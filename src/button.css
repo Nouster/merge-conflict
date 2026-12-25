@@ -1,0 +1,52 @@
+/* #561 Les 5 modèles de boutons (docs/boutons.md), utilisés par src/button.ts. Tailles en minimum : le bouton grandit avec le texte. */
+.mcb {
+  box-sizing: border-box; flex: none; display: flex; align-items: center; justify-content: center;
+  width: 100%; min-width: 0; min-height: 48px; margin: 0; padding: 3px 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg3); color: var(--text);
+  font: 600 1rem/1.25 var(--sans); text-align: center; text-decoration: none;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.mcb-w { display: inline-block; max-width: 100%; overflow-wrap: break-word; }
+.mcb:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+.mcb:active:not([aria-disabled]) { transform: scale(0.98); filter: brightness(1.35); }
+.mcb[aria-disabled] { cursor: default; }
+.mcb[aria-disabled]:not(.mcb-wait, [aria-busy]) { opacity: 0.4; }
+.mcb[aria-busy] .mcb-w:last-child::after { content: "▌"; color: var(--ours); }
+
+/* Principal terminal */
+.mcb-primary { justify-content: space-between; gap: 12px; min-height: 56px; background: #010409; border-color: var(--ours); font-family: var(--mono); text-align: left; }
+.mcb-body { min-width: 0; }
+.mcb-line { display: block; }
+.mcb-prompt { color: var(--ours); }
+.mcb-primary small { display: block; margin-top: 2px; font-weight: 400; font-size: 0.75rem; color: #9da7b1; }
+.mcb-key { flex: none; padding: 3px 9px; border: 1px solid var(--line); border-radius: 6px; }
+.mcb-key::before { content: "↵"; }
+.mcb-compact { flex: 1 1 0; justify-content: center; min-height: 48px; }
+.mcb-hotfix { border-color: var(--theirs); }
+.mcb-hotfix .mcb-prompt { color: #ff7b72; }
+/* La commande s'écrit : bordure grise, appuis ignorés */
+.mcb-wait { border-color: var(--line); }
+.mcb-wait .mcb-key { opacity: 0.25; }
+.mcb-off { visibility: hidden; }
+
+.mcb-event { background: var(--bg2); }
+.mcb-icon { display: inline-flex; flex: none; margin-right: 8px; color: var(--gold); }
+.mcb-quiet { margin: 14px 0; background: none; border-color: transparent; color: #9da7b1; }
+.mcb-risky { background: none; border-color: #f85149aa; color: #ff7b72; }
+.mcb-confirm { background: #da3633; border-color: #da3633; color: #fff; }
+
+@media (min-width: 641px) { .mcb { max-width: 360px; } }
+@media (hover: none) and (pointer: coarse) { .mcb-key::before { content: "›"; } }
+
+/* Survol à la souris seulement, sans mouvement */
+@media (hover: hover) {
+  .mcb:hover:not([aria-disabled]) { background: #30363d; border-color: var(--muted); }
+  .mcb-primary:hover:not([aria-disabled]) { background: #0d1a12; border-color: #56d364; }
+  .mcb-hotfix:hover:not([aria-disabled]) { background: #1f0d0f; border-color: #ff7b72; }
+  .mcb-quiet:hover:not([aria-disabled]) { background: none; border-color: transparent; color: #fff; text-decoration: underline; }
+  .mcb-risky:hover:not([aria-disabled]) { background: #f8514922; border-color: #ff7b72; }
+  .mcb-confirm:hover:not([aria-disabled]) { background: #e5534b; border-color: #ff7b72; }
+}
+
+@media (prefers-reduced-motion: reduce) { .mcb:active:not([aria-disabled]) { transform: none; } }
+.reduce-motion .mcb:active:not([aria-disabled]) { transform: none; }

@@ -1,6 +1,7 @@
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { buttonIssues } from "../button-helpers";
 
 // #200 Balayage QA : vérifications communes à tous les écrans, sur chaque taille d'écran
 
@@ -85,6 +86,8 @@ export async function checkScreen(page: Page, info: TestInfo, where: string, { s
   expect.soft(l.maxScrollWidth, `${where} : une animation dépasse de l'écran`).toBeLessThanOrEqual(l.width);
   expect.soft(l.keys, `${where} : touches du clavier inaccessibles`).toEqual([]);
   expect.soft(l.cellUnderKeyboard, `${where} : case sélectionnée sous le clavier`).toBe(false);
+  // #561 Les écrans passés au composant des boutons sont contrôlés tout seuls
+  expect.soft(await buttonIssues(page), `${where} : règles des boutons`).toEqual([]);
   if (l.clueOverflow) info.annotations.push({ type: "définition qui déborde", description: where });
   if (shot) await capture(page, info, where);
 }
