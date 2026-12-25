@@ -8,7 +8,7 @@ import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { fichesOf } from "./fiche";
 import { reducedMotion } from "./fx";
-import { isNotionUnlocked } from "./notions";
+import { isNotionFound } from "./notions";
 import { sound } from "./audio";
 import { HOTFIX_GRADE } from "./hotfixcore";
 import { markMet } from "./onboarding";
@@ -66,7 +66,7 @@ export function gradeState(): GradeState {
     if (!t.available) continue;
     for (const f of fichesOf(t.id)) {
       total++;
-      if (!isNotionUnlocked(t.id, f.mot)) continue;
+      if (!isNotionFound(t.id, f.mot)) continue;
       found++;
       if (isMastered(hist[wordKey(t.id, f.mot)]?.how)) mastered++;
     }

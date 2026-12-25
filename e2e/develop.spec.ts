@@ -56,3 +56,21 @@ test("site develop : sauvegarde avec Google ou GitHub (#405)", async ({ page }) 
   await expect(sheet.getByRole("button", { name: "Continuer avec GitHub" })).toBeVisible();
   await expect(sheet.getByRole("button", { name: "Continuer avec Google" })).toBeVisible();
 });
+
+test("site develop : le mode test débloque les niveaux et les puces sans rien enregistrer", async ({ page }) => {
+  await page.goto("./#/reglages");
+  const sw = page.getByRole("switch", { name: "Tout débloquer" });
+  await expect(sw).toHaveAttribute("aria-checked", "false");
+  await page.goto("./");
+  await expect(page.locator("[data-locked=true]").first()).toBeVisible();
+  await page.goto("./#/reglages");
+  await sw.click();
+  await expect(sw).toHaveAttribute("aria-checked", "true");
+  await page.goto("./");
+  await expect(page.locator(".gg-row").first()).toBeVisible();
+  await expect(page.locator("[data-locked=true]")).toHaveCount(0);
+  await page.goto("./#/setup");
+  await expect(page.locator(".su-lock")).toHaveCount(0);
+  const owned = await page.evaluate(() => localStorage.getItem("merge-conflict:develop:setup:v1"));
+  expect(owned ?? "").not.toContain("-1");
+});

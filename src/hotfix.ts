@@ -1,5 +1,6 @@
 // #173 Mode Hotfix : deux incidents de prod par jour, à des heures imprévisibles, à partir du grade Alternant·e.
 // Les règles pures (planning, chrono, SLA, grille) sont dans hotfixcore.ts ; ici, le stockage, l'accueil et la partie.
+import { unlockAll } from "./testmode";
 import { GRIDS, LEVELS, THEMES } from "./config";
 import { clueHtml, h } from "./dom";
 import { IS_DEVELOP } from "./env";
@@ -93,7 +94,7 @@ function pools(): LevelPool[] {
 /** Fait tomber les incidents dus (et expirer les anciens). Renvoie l'état à jour et les incidents créés. */
 export function syncHotfix(now = Date.now()): { state: HotfixState; created: Incident[] } {
   const state = loadHotfix();
-  const created = advance(state, now, hotfixUnlocked(gradeState().index), (_n, day, slot) => drawIncident(pools(), hash32(`${day}#${slot}#${state.device}`)));
+  const created = advance(state, now, unlockAll() || hotfixUnlocked(gradeState().index), (_n, day, slot) => drawIncident(pools(), hash32(`${day}#${slot}#${state.device}`)));
   saveHotfix(state);
   if (created.length) notify(created[created.length - 1]);
   return { state, created };

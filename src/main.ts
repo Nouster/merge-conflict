@@ -24,7 +24,8 @@ import { bounce, collapse, expand } from "./fold";
 import { initFolds } from "./foldcore";
 import { gitGraph, headSpark, levelsOf, nextLevel, rowOf, takeGraphDraw } from "./graph";
 import { resolveHead, posKey } from "./headcore";
-import { levelInfo, levelUnlocked, ringLabel, visibleGrids } from "./levelcore";
+import { levelInfo, ringLabel, visibleGrids } from "./levelcore";
+import { canPlayLevel } from "./testmode";
 import { patchNotesBanner, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
 import { hasToTest, notionsPage, saveBranch } from "./notionspage";
@@ -246,7 +247,7 @@ function home() {
       out.push(
         h("p", { class: "gg-d-gauge", role: "img", "aria-label": ringLabel(lv) }, ...lv.ids.map((_, i) => h("span", { class: i < lv.done ? "on" : "" }))),
         h("p", { class: "muted small" }, `${lv.done}/${lv.total} grilles jouées`),
-        nextInfo ? h("p", { class: "muted small" }, levelUnlocked(lv, nextInfo) ? `Niveau ${l + 1} débloqué` : `Niveau ${l + 1} : encore ${lv.total - lv.done} grille${lv.total - lv.done > 1 ? "s" : ""} de ce niveau`) : null,
+        nextInfo ? h("p", { class: "muted small" }, canPlayLevel(lv, nextInfo) ? `Niveau ${l + 1} débloqué` : `Niveau ${l + 1} : encore ${lv.total - lv.done} grille${lv.total - lv.done > 1 ? "s" : ""} de ce niveau`) : null,
       );
       return out.filter((x): x is HTMLElement => x !== null);
     };
@@ -267,7 +268,7 @@ function home() {
   const headInfo = resolveHead(getHead(), ALL_GRIDS, nextLevel(progress), (t, l) => {
     const ls = levelsOf(t, (id) => Boolean(progress[id]));
     const i = ls.findIndex((x) => x.level === l);
-    return i >= 0 && levelUnlocked(i > 0 ? ls[i - 1].info : null, ls[i].info);
+    return i >= 0 && canPlayLevel(i > 0 ? ls[i - 1].info : null, ls[i].info);
   });
   const first = headInfo.pos;
   let headFrom: string | null = takeHeadShown(posKey(first));
@@ -538,7 +539,7 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
   const prog = loadProgress();
   const infoOf = (level: number) => levelInfo(gridsOf(grid.theme, level).map((x) => x.id), (id) => Boolean(prog[id]));
   const up = gridAt(grid.theme, grid.level + 1, 1);
-  const target = nextTarget(gridAt(grid.theme, grid.level, (grid.grid ?? 1) + 1), up, Boolean(up) && levelUnlocked(infoOf(grid.level), infoOf(grid.level + 1)));
+  const target = nextTarget(gridAt(grid.theme, grid.level, (grid.grid ?? 1) + 1), up, Boolean(up) && canPlayLevel(infoOf(grid.level), infoOf(grid.level + 1)));
   const next = target
     ? {
         branch: target.branch ?? "main",
