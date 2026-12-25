@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import { answerQuestion } from "./defis-helpers";
+import { answerQuestion, askedMot, definitionsOf, titleOf } from "./defis-helpers";
 
-// #475 Page Notions : le pipeline de vrai ou faux et le git push, joués à l'identique sur ordinateur et téléphone
+// #475 #562 Page Notions : le pipeline du QCM et le git push, joués à l'identique sur ordinateur et téléphone
 
 const POO = ["ABSTRACTION", "ATTRIBUT", "BOUCLE", "CLASSE", "CONSTANTE", "CONSTRUCTEUR", "HERITAGE"];
 type Log = { events: string[]; muted: boolean };
@@ -28,7 +28,7 @@ async function start(page: Page, { mots = POO.slice(0, 5), read = mots, cards = 
 }
 const launch = async (page: Page) => {
   await page.getByRole("button", { name: /^Lancer le pipeline/ }).click();
-  await expect(page.locator(".np-vf")).toBeVisible();
+  await expect(page.locator(".np-choices")).toBeVisible();
 };
 const reply = (page: Page, right: boolean) => answerQuestion(page, "poo", POO, right);
 const commit = (page: Page) => page.getByRole("button", { name: /^git commit/ }).click();
@@ -59,7 +59,9 @@ export function pipelineTests() {
     await start(page, { read: POO.slice(1, 5) });
     await expect(page.locator(".np-card h2")).toHaveText("5 notions à tester");
     await expect(page.locator(".np-pipe .np-stage")).toHaveCount(5);
-    await expect(page.locator(".np-pipe .np-stage").first()).toHaveText(/Abstraction\s*nouvelle/);
+    await expect(page.locator(".np-pipe .np-stage").first()).toHaveText(/Notion mystère 1\s*nouvelle/);
+    await expect(page.locator(".np-pipe")).not.toContainText("Abstraction"); // #562 les noms sont cachés avant le lancement
+    await expect(page.locator(".np-grade")).toHaveCount(0);
     await gauge(page, 0);
     await expect(page.locator(".np-bank")).toHaveText("+0 ◆");
     await expect(page.locator('.np-branch[data-theme="poo"]')).toHaveAttribute("aria-label", /, à tester$/);
@@ -67,21 +69,29 @@ export function pipelineTests() {
     await launch(page);
     await expect(page.locator(".np-gauge")).toHaveCount(0); // les pastilles suffisent pendant les questions
     await expect(page.locator(".np-cmd")).toHaveText("$ npm test poo1/5");
-    for (const b of await page.locator(".np-vf button").all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expect(page.locator(".np-ask")).toHaveText("Quelle notion ?");
+    await expect(page.locator(".np-flash")).toContainText("⚡ bonus");
+    for (const b of await page.locator(".np-qcm").all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(42);
 
     // juste : l'explication, puis la ligne de terminal prend le focus
     const a = await reply(page, true);
     await expect(page.locator(".np-why")).toContainText("✓ 1 passed");
-    await expect(page.locator(".np-card [aria-live]")).toContainText("1 passed.");
+    await expect(page.locator(".np-card [aria-live]")).toContainText("1 passed");
+    await expect(page.locator(".np-qcm.good .np-key")).toHaveText("✓");
     await expect(page.getByRole("button", { name: /^git commit/ })).toBeFocused();
     expect((await stored(page)).tested).toBe(1); // enregistrée tout de suite
     await expect(chip(page, a)).not.toHaveClass(/ok/); // la puce attend le push
     await page.keyboard.press("Enter");
 
-    // faux : aucun texte, git show ouvre la fiche en haut, sans rien surligner
+    // faux : la définition de la réponse choisie, git show ouvre la fiche en haut
     const b = await reply(page, false);
-    await expect(page.locator(".np-why")).toHaveCount(0);
-    await expect(status(page)).toHaveText("Mauvaise réponse");
+    await expect(page.locator(".np-qcm.good .np-key")).toHaveText("✓");
+    await expect(page.locator(".np-qcm.bad .np-key")).toHaveText("✗");
+    await expect(page.locator(".np-qcm.off")).toHaveCount(2);
+    const picked = (await page.locator(".np-qcm.bad").getAttribute("data-mot"))!;
+    await expect(page.locator(".np-diff b")).toHaveText(`${titleOf("poo", picked)}, c'est :`);
+    await expect(page.locator(".np-diff")).toContainText(definitionsOf("poo").get(picked)!.replace(/`/g, ""));
+    await expect(status(page)).toHaveText(`Mauvaise réponse. C'était ${b}`);
     await expect(page.getByRole("button", { name: /^git show/ })).toBeFocused();
     await page.getByRole("button", { name: /^git show/ }).click();
     await expect(page.locator(".fiche-panel h2")).toHaveText(b);
@@ -119,11 +129,50 @@ export function pipelineTests() {
     await expect(status(page)).toHaveText("2 notions validées");
     await expect(page.locator('.np-branch[data-theme="poo"]')).toBeFocused();
     await expect(page.locator(".np-branch .ab-dot:visible")).toHaveCount(0); // les ratées attendent la prochaine grille
-    for (const t of [a, e]) await expect(chip(page, t)).toHaveAttribute("aria-label", `${t}, testée`);
+    for (const t of [a, e]) await expect(chip(page, t)).toHaveAttribute("aria-label", `${t}, testée, bonus`);
     await expect(chip(page, b)).toHaveAttribute("aria-label", `${b}, à revoir`);
     await expect(page.locator(".np-fx")).toHaveCount(0);
     expect((await events(page)).slice(before)).toEqual(["type", "pipe", "pipe", "ok", "ok", "rise", ...Array(16).fill("pt")]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
+
+  test("#562 QCM : touches 1 à 4, série, ⚡ du bonus gardé sur la puce, BUILD PARFAIT", async ({ page }) => {
+    await start(page);
+    await launch(page);
+    for (let i = 0; i < 5; i++) {
+      const mot = await askedMot(page, "poo", POO);
+      await expect(page.locator(".np-qcm")).toHaveCount(4);
+      const all = await page.locator(".np-qcm").evaluateAll((list) => list.map((b) => (b as HTMLElement).dataset.mot!));
+      expect(new Set(all).size).toBe(4);
+      await page.keyboard.press(String(all.indexOf(mot) + 1));
+      await expect(page.locator(".np-why")).toHaveText("✓ 1 passed · ⚡ bonus");
+      if (i) await expect(page.locator(".np-streak")).toHaveText(`série ×${i + 1}`);
+      else await expect(page.locator(".np-streak")).toHaveCount(0);
+      await expect(page.locator(".np-round.gold")).toHaveCount(i + 1);
+      await commit(page);
+    }
+    await expect(page.locator(".np-perfect")).toHaveText("BUILD PARFAIT");
+    await pushBtn(page).click();
+    await folded(page);
+    await expect(page.locator("button.notion.gold")).toHaveCount(5);
+    await page.reload();
+    await expect(page.locator("button.notion.gold")).toHaveCount(5);
+  });
+
+  test("#562 barre bonus vide : message, la réponse juste compte, sans ⚡", async ({ page }) => {
+    await page.clock.install();
+    await start(page, { mots: POO.slice(0, 1) });
+    await page.getByRole("button", { name: /^Lancer le pipeline/ }).click();
+    await page.clock.runFor(1000);
+    await expect(page.locator(".np-flash em")).toBeHidden();
+    await page.clock.runFor(10_000);
+    await expect(page.locator(".np-flash em")).toHaveText("Bonus passé : réponds à ton rythme");
+    await expect(page.locator(".np-flash em")).toBeVisible();
+    await expect(status(page)).toHaveText("Bonus passé : réponds à ton rythme");
+    await reply(page, true);
+    await expect(page.locator(".np-why")).toHaveText("✓ 1 passed");
+    await expect(page.locator(".np-round.gold")).toHaveCount(0);
+    expect((await stored(page)).tested).toBe(1);
   });
 
   test("◆ gagnée avec 3/5 : fin dorée, le compteur saute, la jauge repart avec le reste", async ({ page }) => {

@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Steady Tutorial
 
+- feat: The Notions test is now a four-choice quiz: read a definition and find the notion, with keys 1 to 4 on a computer. Notion names stay hidden until you start
+- feat: Answer the quiz within 10 seconds to earn a ⚡ on the notion, build a streak and aim for BUILD PARFAIT with 5 out of 5
 - feat: Git level 3 clues are now pure code: commands, config files and terminal output, with new words in grids 2, 4 and 5.
 - feat: Three new parts on your Setup: Combo, Merge and Cascade. Each world now has its own streak icon, its own final merge and its own explosions when words connect, with new sounds for some of them
 - feat: A fifth world, Kernel: a green rain of code behind your grid, glowing keys and cells full of symbols. It is the most expensive one, from 81,920 to 327,680 points a chip

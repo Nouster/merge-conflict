@@ -2,11 +2,11 @@ import { expect, test, type Page } from "@playwright/test";
 import { guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
 import { answerQuestion, seed } from "./defis-helpers";
 
-// #214 #475 Vrai ou faux des notions : seulement dans le pipeline ; les fiches se lisent, sans question
+// #214 #475 #562 Test des notions : seulement dans le pipeline ; les fiches se lisent, sans question
 
 const stored = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v1") ?? "null"));
 
-const NO_QUIZ = ".fiche-panel :is(.defi-q, .defi-vf, .defi-a), .fiche-panel button:text-is('Vrai')";
+const NO_QUIZ = ".fiche-panel :is(.defi-q, .defi-vf, .defi-a, .np-qcm)";
 
 test("fiche ouverte depuis une puce : lecture seule, « ✓ testée » si la notion est validée", async ({ page }) => {
   await seed(page, { git: ["COMMIT", "LOG"] }, { cards: { "git/COMMIT": { seen: [0], tested: true } }, hinted: true });
@@ -20,13 +20,12 @@ test("fiche ouverte depuis une puce : lecture seule, « ✓ testée » si la not
   await expect(page.locator(`${NO_QUIZ}, .fiche-panel .defi-badge`)).toHaveCount(0);
 });
 
-test("erreur : la notion attend la prochaine fin de grille, puis revient avec l'autre affirmation", async ({ page }) => {
+test("erreur : la notion attend la prochaine fin de grille, puis revient", async ({ page }) => {
   const g = loadGrid("poo", 1);
   const mot = ordered(g)[0].answer;
   await seed(page, { poo: [mot] });
   await page.goto("./#/notions");
   await page.locator(".np-play").click();
-  const first = await page.locator(".np-q p").innerText();
   await answerQuestion(page, "poo", [mot], false);
   await page.getByRole("button", { name: "Passer" }).click();
   await page.getByRole("button", { name: /^git push/ }).click();
@@ -42,7 +41,6 @@ test("erreur : la notion attend la prochaine fin de grille, puis revient avec l'
   await page.goto("./#/notions");
   await page.reload();
   await page.locator(".np-play").click();
-  await expect(page.locator(".np-q p")).not.toHaveText(first);
   await answerQuestion(page, "poo", [mot], true);
   await expect(page.locator(".np-why")).toContainText("✓ 1 passed");
 });
@@ -82,7 +80,7 @@ test("fiche ouverte en pleine grille : lecture seule, puis retour à la grille",
   await expect(page.locator(".fiche-panel")).toHaveCount(0);
 });
 
-test("Hotfix : pas de vrai ou faux, et les ◆ gagnées attendent une vraie grille", async ({ page }) => {
+test("Hotfix : pas de QCM des notions, et les ◆ gagnées attendent une vraie grille", async ({ page }) => {
   const { seedHotfix } = await import("./hotfix-helpers");
   await seedHotfix(page);
   await page.addInitScript(() => {

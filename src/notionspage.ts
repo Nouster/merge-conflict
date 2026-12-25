@@ -1,17 +1,18 @@
-// #475 Page Notions : une collection de puces à allumer, et un pipeline de 5 vrai ou faux.
+// #475 Page Notions : une collection de puces à allumer, et un pipeline de 5 questions (#562 : une définition, 4 notions).
 // Une branche et un niveau à la fois (#169). Chaque réponse est enregistrée tout de suite ; `git push` n'est que la fête.
 import { BRANCH_LOGOS } from "./branchlogos";
-import { LEVELS, THEMES } from "./config";
+import { ALL_GRIDS, LEVELS, THEMES } from "./config";
 import { answerDefi, loadDefis } from "./defis";
-import { canAnswer, cardKey, statementIndex, statusOf } from "./defiscore";
-import { h } from "./dom";
+import { canAnswer, cardKey, statusOf } from "./defiscore";
+import { clueHtml, h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { ficheData, fichesOf, openFiche } from "./fiche";
 import { reducedMotion } from "./fx";
+import { hotfixClue } from "./hotfixcore";
 import { levelsOf as gridLevels } from "./graph";
 import { canPlayLevel } from "./testmode";
 import { isNotionRead, isNotionUnlocked, takeNewlyFullLevels } from "./notions";
-import { breakable, chipStatus, gaugeDots, orderChips, pickPipeline } from "./notionscore";
+import { BONUS_MS, PIPE_SIZE, breakable, chipStatus, gaugeDots, orderChips, pickPipeline, quizChoices } from "./notionscore";
 import { gaugeEl, notionsHead, roundEl, roundsEl, setGauge, termButton, type Round } from "./notionspanel";
 import { playPush } from "./notionspush";
 import { markTip } from "./onboarding";
@@ -25,7 +26,8 @@ const MAX_HITS = 5;
 
 type Fiche = ReturnType<typeof fichesOf>[number];
 type Phase = "quiz" | "ready" | "push";
-interface Question { f: Fiche; key: string; idx: number; ok?: boolean }
+/** `endsAt` : fin de la barre bonus (posée à l'affichage) ; `pick` : la réponse choisie ; `flash` : juste pendant le bonus. */
+interface Question { f: Fiche; key: string; choices: string[]; ok?: boolean; pick?: string; flash?: boolean; endsAt?: number }
 /** Un pipeline en cours. `token` : une de ses réponses a fait gagner une ◆. */
 interface Run { items: Question[]; at: number; phase: Phase; token: boolean }
 
@@ -35,6 +37,20 @@ const levelsOf = (theme: string) =>
 const foundOf = (theme: string, list = fichesOf(theme)) => list.filter((f) => isNotionUnlocked(theme, f.mot));
 const plural = (n: number, one: string) => `${n} ${one}${n > 1 ? "s" : ""}`;
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const definitions = new Map<string, Map<string, string>>();
+/** La définition d'une notion, prise dans les grilles : la seconde (`alt`) quand le mot en a une, sinon l'indice. */
+function definitionOf(theme: string, mot: string): string | undefined {
+  let map = definitions.get(theme);
+  if (!map) {
+    definitions.set(theme, (map = new Map()));
+    const words = ALL_GRIDS.filter((g) => g.theme === theme).flatMap((g) => [...g.words, g.mystery]) as { answer: string; clue: string; alt?: string[] }[];
+    // un mot revient dans plusieurs grilles : la première seconde définition (niveau puis grille), sinon le premier indice
+    for (const w of [...words.filter((w) => hotfixClue(w).orig !== undefined), ...words]) if (!map.has(w.answer)) map.set(w.answer, hotfixClue(w).clue);
+  }
+  return map.get(mot);
+}
+/** Les notions qu'on peut tester : une notion sans définition dans les grilles reste hors du QCM. */
+const quizable = (theme: string, list = fichesOf(theme)) => list.filter((f) => definitionOf(theme, f.mot));
 const logo = (theme: string) => h("span", { class: "np-logo", "aria-hidden": "true", html: `<svg viewBox="0 0 24 24"><path d="${BRANCH_LOGOS[theme] ?? ""}"/></svg>` });
 
 function savedBranch(): string | null {
@@ -48,7 +64,7 @@ function savedBranch(): string | null {
 /** Des notions trouvées à tester maintenant : le point doré de la branche, et du bouton Notions de l'accueil. */
 export function hasToTest(theme?: string): boolean {
   const s = loadDefis();
-  return branches().some((t) => (!theme || t.id === theme) && foundOf(t.id).some((f) => canAnswer(s, cardKey(t.id, f.mot))));
+  return branches().some((t) => (!theme || t.id === theme) && quizable(t.id, foundOf(t.id)).some((f) => canAnswer(s, cardKey(t.id, f.mot))));
 }
 
 /** La page Notions s'ouvrira sur cette branche (lien de fin de partie). */
@@ -125,7 +141,7 @@ export function notionsPage(): HTMLElement {
 
   const nextKeys = () =>
     pickPipeline(
-      foundOf(branch.id).filter((f) => ficheData(branch.id, f.mot).defis.length === 2).map((f) => ({ key: cardKey(branch.id, f.mot), read: isNotionRead(branch.id, f.mot) })),
+      quizable(branch.id, foundOf(branch.id)).map((f) => ({ key: cardKey(branch.id, f.mot), read: isNotionRead(branch.id, f.mot) })),
       loadDefis(),
     );
   const byKey = (key: string) => fichesOf(branch.id).find((f) => cardKey(branch.id, f.mot) === key)!;
@@ -151,6 +167,9 @@ export function notionsPage(): HTMLElement {
     b.setAttribute("aria-label", `${b.dataset.title}, ${st === "tested" ? "testée" : st === "waiting" ? "à revoir" : "à tester"}${fresh ? ", nouvelle" : ""}`);
     b.querySelector(".np-mark")!.textContent = st === "tested" ? "✓" : st === "waiting" ? "↻" : "";
     b.querySelector(".np-new")!.textContent = fresh ? "nouvelle" : "";
+    const gold = st === "tested" && Boolean(loadDefis().cards[cardKey(theme, mot)]?.flash);
+    b.classList.toggle("gold", gold);
+    if (gold) b.setAttribute("aria-label", `${b.getAttribute("aria-label")}, bonus`);
   };
   const paintChips = () => board.querySelectorAll<HTMLElement>("button.notion").forEach(paintChip);
 
@@ -376,7 +395,7 @@ export function notionsPage(): HTMLElement {
 
   const renderIdle = (keys: string[]) => {
     const s = loadDefis();
-    const todo = foundOf(branch.id).filter((f) => statusOf(s, cardKey(branch.id, f.mot)) === "todo").length;
+    const todo = quizable(branch.id, foundOf(branch.id)).filter((f) => statusOf(s, cardKey(branch.id, f.mot)) === "todo").length;
     const play = h("button", { class: "np-play", type: "button", "aria-label": `Lancer le pipeline : tester ${plural(keys.length, "notion")}`, onclick: () => launch(keys) }, h("span", { class: "np-disc", html: PLAY }), h("span", {}, "Lancer le pipeline"));
     show(
       "idle",
@@ -388,7 +407,7 @@ export function notionsPage(): HTMLElement {
           "div",
           { class: "np-pipe" },
           play,
-          h("ul", {}, ...keys.map(byKey).map((f) => h("li", { class: "np-stage" }, roundEl("todo"), h("span", {}, f.titre), isNotionRead(branch.id, f.mot) ? null : h("span", { class: "np-tag" }, "nouvelle")))),
+          h("ul", {}, ...keys.map(byKey).map((f, i) => h("li", { class: "np-stage" }, roundEl("todo"), h("span", { class: "np-hidden" }, `Notion mystère ${i + 1}`), isNotionRead(branch.id, f.mot) ? null : h("span", { class: "np-tag" }, "nouvelle")))),
         ),
       ],
       [gauge()],
@@ -404,10 +423,14 @@ export function notionsPage(): HTMLElement {
     const mine = ++launching;
     const go = () => {
       if (mine !== launching || !page.isConnected) return;
-      const s = loadDefis();
       last = [];
       markTip("defis"); // #459 à revoir dans git help
-      run = { items: keys.map((key) => ({ f: byKey(key), key, idx: statementIndex(s, key, Math.random() < 0.5 ? 0 : 1) })), at: 0, phase: "quiz", token: false };
+      const cards = quizable(branch.id);
+      const ask = (key: string): Question => {
+        const f = byKey(key);
+        return { f, key, choices: quizChoices({ ...f, voirAussi: ficheData(branch.id, f.mot).voirAussi }, cards) };
+      };
+      run = { items: keys.map(ask), at: 0, phase: "quiz", token: false };
       level = Math.max(0, levelsOf(branch.id).findIndex((l) => l.some((f) => f.mot === run!.items[0].f.mot)));
       showAll = false;
       renderTabs();
@@ -425,43 +448,101 @@ export function notionsPage(): HTMLElement {
     go();
   };
 
+  const titleOf = (mot: string) => fichesOf(branch.id).find((f) => f.mot === mot)!.titre;
+  /** Bonnes réponses d'affilée dans le pipeline, jusqu'à la dernière réponse donnée. */
+  const streak = () => {
+    let n = 0;
+    for (const q of run!.items) {
+      if (q.ok === undefined) break;
+      n = q.ok ? n + 1 : 0;
+    }
+    return n;
+  };
+  let bonusTimer = 0;
+  const BONUS_OVER = "Bonus passé : réponds à ton rythme";
+
   const renderQuestion = (focus = false) => {
     const { items, at } = run!;
-    const q = items[at], d = ficheData(branch.id, q.f.mot).defis[q.idx];
+    const q = items[at];
+    const open = q.ok === undefined;
     const slug = q.f.mot.toLowerCase();
-    const rounds = items.map<Round>((x, i) => (x.ok === undefined ? (i === at ? "run" : "todo") : x.ok ? "ok" : "ko"));
-    const vf = (choice: "vrai" | "faux") => h("button", { class: "np-act vf", type: "button", "data-choice": choice, onclick: () => reply(choice) }, h("span", { "aria-hidden": "true" }, choice === "vrai" ? "✓" : "✗"), choice === "vrai" ? "Vrai" : "Faux");
-    const foot =
-      q.ok === undefined
-        ? [h("div", { class: "np-vf" }, vf("vrai"), vf("faux"))]
-        : q.ok
-          ? [termButton("git commit", slug, `git commit ${slug} : valider la notion et continuer`, typed(next), { go: true })]
-          : [termButton("git show", slug, `git show ${slug} : ouvrir la fiche ${q.f.titre}`, typed(() => openCard(branch.id, q.f.mot, { pipeline: next }))), h("button", { class: "np-act sub", type: "button", onclick: next }, "Passer")];
+    if (open) q.endsAt ??= performance.now() + BONUS_MS;
+    const left = Math.max(0, (q.endsAt ?? 0) - performance.now());
+    const rounds = roundsEl(items.map<Round>((x, i) => (x.ok === undefined ? (i === at ? "run" : "todo") : x.ok ? "ok" : "ko")), at);
+    rounds.querySelectorAll(".np-round").forEach((r, i) => r.classList.toggle("gold", Boolean(items[i].flash)));
+    const bar = h(
+      "div",
+      { class: `np-flash${open ? (left ? "" : " gone") : q.flash ? " won" : " gone done"}`, "aria-hidden": "true" },
+      h("span", {}, "⚡ bonus"),
+      h("i", {}, h("b", { style: `--left: ${left / BONUS_MS}; --ms: ${left}ms` })),
+      h("em", {}, BONUS_OVER),
+    );
+    const choice = (mot: string, i: number) => {
+      const state = open ? "" : mot === q.f.mot ? " good" : mot === q.pick ? " bad" : " off";
+      return h(
+        "button",
+        { class: `np-qcm${state}`, type: "button", "data-mot": mot, "aria-disabled": String(!open), onclick: () => reply(mot) },
+        h("span", { class: "np-key", "aria-hidden": "true" }, state === " good" ? "✓" : state === " bad" ? "✗" : String(i + 1)),
+        h("span", {}, breakable(titleOf(mot))),
+        state === " good" || state === " bad" ? h("span", { class: "sr-only" }, state === " good" ? ", bonne réponse" : ", ta réponse, fausse") : null,
+      );
+    };
+    const foot = open
+      ? []
+      : q.ok
+        ? [termButton("git commit", slug, `git commit ${slug} : valider la notion et continuer`, typed(next), { go: true })]
+        : [termButton("git show", slug, `git show ${slug} : ouvrir la fiche ${q.f.titre}`, typed(() => openCard(branch.id, q.f.mot, { pipeline: next }))), h("button", { class: "np-act sub", type: "button", onclick: next }, "Passer")];
+    const row = streak();
     show(
       "quiz",
       `$ npm test ${branch.id}`,
       `${at + 1}/${items.length}`,
       [
-        roundsEl(rounds, at),
-        h("div", { class: "np-q", tabindex: "-1" }, h("h2", {}, q.f.titre), h("p", {}, h("b", {}, "Vrai ou faux ?"), " ", h("span", { html: d.affirmation }))),
-        q.ok ? h("p", { class: "np-why" }, h("b", {}, "✓ 1 passed"), " · ", h("span", { html: d.explication })) : null,
+        rounds,
+        bar,
+        h(
+          "div",
+          { class: "np-q", tabindex: "-1" },
+          h("p", { class: "np-ask" }, h("b", {}, "Quelle notion ?"), row > 1 ? h("span", { class: "np-streak" }, `série ×${row}`) : null),
+          h("p", { class: "np-clue", html: clueHtml(definitionOf(branch.id, q.f.mot)!) }),
+        ),
+        h("div", { class: "np-choices", role: "group", "aria-label": "Réponses" }, ...q.choices.map(choice)),
+        !open && !q.ok ? h("p", { class: "np-why np-diff" }, h("b", {}, `${titleOf(q.pick!)}, c'est :`), " ", h("span", { html: clueHtml(definitionOf(branch.id, q.pick!)!) })) : null,
+        q.ok ? h("p", { class: "np-why" }, h("b", {}, "✓ 1 passed"), q.flash ? h("span", { class: "np-bonus" }, " · ⚡ bonus") : null) : null,
       ],
       foot,
     );
+    window.clearTimeout(bonusTimer);
+    if (open && left)
+      bonusTimer = window.setTimeout(() => {
+        if (!page.isConnected || run?.items[run.at] !== q) return;
+        body.querySelector(".np-flash")?.classList.add("gone");
+        live.textContent = BONUS_OVER;
+      }, left);
+    if (open) live.textContent = left ? "" : BONUS_OVER;
     if (focus) body.querySelector<HTMLElement>(".np-q")?.focus({ preventScroll: true });
   };
 
-  const reply = (choice: "vrai" | "faux") => {
+  const reply = (mot: string) => {
     if (run?.phase !== "quiz") return;
     const q = run.items[run.at];
-    const r = answerDefi(branch.id, ficheData(branch.id, q.f.mot), q.idx, choice);
+    if (q.ok !== undefined) return;
+    const ok = mot === q.f.mot;
+    const flash = ok && performance.now() < q.endsAt!;
+    const r = answerDefi(branch.id, q.f.mot, ok, flash);
     if (!r) return next(); // testée entre-temps dans un autre onglet
-    q.ok = r.ok;
+    q.pick = mot;
+    q.ok = ok;
+    q.flash = flash;
     run.token ||= r.token;
     unpushed.add(q.key);
-    if (!r.ok) sound.dip();
+    if (ok) sound.sfx("hit", 0, streak());
+    else {
+      sound.sfx("miss");
+      sound.dip();
+    }
     renderQuestion();
-    live.textContent = r.ok ? `1 passed. ${body.querySelector(".np-why span")?.textContent ?? ""}` : "Mauvaise réponse";
+    live.textContent = ok ? `1 passed${flash ? ", bonus" : ""}` : `Mauvaise réponse. C'était ${q.f.titre}`;
     focusMain();
   };
 
@@ -477,6 +558,12 @@ export function notionsPage(): HTMLElement {
     focusMain();
   };
 
+  const resultRound = (q: Question) => {
+    const el = roundEl(q.ok ? "ok" : "ko");
+    el.classList.toggle("gold", Boolean(q.flash));
+    return el;
+  };
+
   const renderResult = () => {
     const { items } = run!;
     show(
@@ -484,10 +571,11 @@ export function notionsPage(): HTMLElement {
       `$ npm test ${branch.id}`,
       "",
       [
+        items.length === PIPE_SIZE && items.every((q) => q.ok) ? h("p", { class: "np-perfect" }, "BUILD PARFAIT") : null,
         h(
           "ul",
           { class: "np-stages" },
-          ...items.map((q) => h("li", {}, h("button", { class: "np-stage", type: "button", "aria-label": `${q.f.titre}, ${q.ok ? "testée" : "à revoir"}, lire la fiche`, onclick: () => read(branch.id, q.f.mot) }, roundEl(q.ok ? "ok" : "ko"), h("span", {}, q.f.titre), h("span", { class: "np-chev", "aria-hidden": "true" }, "›")))),
+          ...items.map((q) => h("li", {}, h("button", { class: "np-stage", type: "button", "aria-label": `${q.f.titre}, ${q.ok ? "testée" : "à revoir"}, lire la fiche`, onclick: () => read(branch.id, q.f.mot) }, resultRound(q), h("span", {}, q.f.titre), h("span", { class: "np-chev", "aria-hidden": "true" }, "›")))),
         ),
       ],
       [gauge(), termButton("git push", "", "git push : valider les notions testées", () => void push(), { go: true, typed: false })],
@@ -568,6 +656,15 @@ export function notionsPage(): HTMLElement {
 
   // ───────── La page
 
+  // #562 Touches 1 à 4 : les réponses (l'écouteur part avec la page)
+  const onKey = (e: KeyboardEvent) => {
+    if (!page.isConnected) return window.removeEventListener("keydown", onKey);
+    if (run?.phase !== "quiz" || e.repeat || e.ctrlKey || e.metaKey || e.altKey || !/^[1-4]$/.test(e.key)) return;
+    if ((e.target as HTMLElement).tagName === "INPUT" || document.querySelector(".fiche-overlay, [aria-modal='true']")) return;
+    const mot = run.items[run.at].choices[Number(e.key) - 1];
+    if (mot) reply(mot);
+  };
+  window.addEventListener("keydown", onKey);
   // Une fiche refermée a pu être lue (elle n'est plus « nouvelle ») : on repeint sans reconstruire les puces (le focus y revient)
   const onFicheClosed = () => {
     if (!page.isConnected) return window.removeEventListener("merge-conflict:fiche-closed", onFicheClosed);

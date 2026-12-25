@@ -210,9 +210,8 @@ test("taille : comptée comme Postgres (jsonb::text)", () => {
 
 // ── ◆ dépensées sur l'appareil (defiscore)
 test("◆ : dépenser marque les fiches, et les anciennes données reprennent leurs ◆ déjà dépensées", () => {
-  const defis = [{ reponse: "vrai" }, { reponse: "vrai" }];
   let s = emptyDefis();
-  for (const k of keys("A", 5)) s = answer(s, k, 0, "vrai", defis).state;
+  for (const k of keys("A", 5)) s = answer(s, k, true).state;
   assert.equal(s.bonus, 1);
   assert.equal(bonusOf(s.cards), 1);
   const spent = takeBonus(s).state;
@@ -224,6 +223,11 @@ test("◆ : dépenser marque les fiches, et les anciennes données reprennent le
   assert.equal(Object.values(old.cards).filter((c) => c.used).length, 5);
 });
 
+test("⚡ du QCM : gardé quand un seul appareil l'a", () => {
+  const card = { seen: [0], tested: true };
+  assert.equal(merge({ cards: { "git/A": card } }, { cards: { "git/A": { ...card, flash: true } } }).cards["git/A"].flash, true);
+});
+
 test("grilles en pause : la plus récente en entier, une grille finie ne revient pas", () => {
   const old = { at: 10, save: { v: 1, score: 100, elapsedMs: 9000 } };
   const recent = { at: 20, save: { v: 1, score: 50, elapsedMs: 100 } };
@@ -232,6 +236,11 @@ test("grilles en pause : la plus récente en entier, une grille finie ne revient
   assert.deepEqual(merge({ pending: { "git-1": recent } }, { pending: { "git-1": done } }).pending, { "git-1": done });
   // rejouée après avoir été finie : elle revient
   assert.deepEqual(merge({ pending: { "git-1": done } }, { pending: { "git-1": { ...old, at: 40 } } }).pending["git-1"].at, 40);
+});
+
+test("⚡ du QCM : gardé quand un seul appareil l'a", () => {
+  const card = { seen: [0], tested: true };
+  assert.equal(merge({ cards: { "git/A": card } }, { cards: { "git/A": { ...card, flash: true } } }).cards["git/A"].flash, true);
 });
 
 test("grilles en pause : les 30 plus récentes, les finies gardées à part", () => {
