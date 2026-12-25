@@ -14,6 +14,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: A world is now complete with 8 chips instead of 5. The chips you own stay yours: add the three new ones to complete your world again
 - fix: On phones, the tutorial highlight no longer spills over the keyboard when you reach the final merge
 - fix: On narrow phones, a long rank name no longer pushes the top bar wider than the screen
+- feat: Promotion exams: reaching a grade's notion threshold now opens its exam, and passing the exam earns the grade. Twelve exams, each with its own rule, on a new grid made from notions you have already discovered. The grade you have today stays yours
+- feat: An exam can be paused and resumed, on another device too with an account. If you fail, finish a few grids and the ★ button comes back for another try
 - feat: With an account, a grid you leave before the end now follows you: resume it on another device where you stopped
 - feat: The privacy policy now says that finished games are also used, as overall figures, to balance grid difficulty, and how to opt out
 

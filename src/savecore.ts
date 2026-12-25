@@ -122,7 +122,7 @@ export const progressKey = (s: GameSave): string =>
 /** Les sauvegardes de toutes les grilles : un état par identifiant de grille. */
 export type Saves = Record<string, unknown>;
 
-export const withSave = (saves: Saves, id: string, save: GameSave): Saves => ({ ...saves, [id]: save });
+export const withSave = (saves: Saves, id: string, save: unknown): Saves => ({ ...saves, [id]: save });
 export const withoutSave = (saves: Saves, id: string): Saves => {
   const { [id]: _gone, ...rest } = saves;
   return rest;

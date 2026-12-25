@@ -66,6 +66,8 @@ Une bonne définition est **exacte, univoque, autoportante, et apprend quelque c
 
 **Variante Hotfix** : chaque mot a une deuxième définition (#177), au même niveau de difficulté mais sous un autre angle (code, situation, contraste), pour que le joueur reconnaisse la notion et pas la phrase. Elle suit les mêmes règles, diffère de la définition principale et **n'est jamais plus difficile** qu'elle : le chrono du Hotfix ajoute déjà la pression.
 
+**Extraits des examens** (`examens.json`) : les examens « En code » et « Release finale » ne montrent que du code. Un extrait par mot, avec un seul sens possible, `___` à la place de la réponse, aucune phrase, et la réponse jamais écrite ailleurs dans l'extrait.
+
 ## 4. « Le savais-tu ? »
 
 - Une ou deux phrases, **courtes et surprenantes**, vraies et vérifiables. *Présence : vérifié.*

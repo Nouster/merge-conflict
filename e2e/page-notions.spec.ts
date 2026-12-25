@@ -30,8 +30,7 @@ test("aucune notion : seulement la jauge et la prise vide, « Jouer » mène à 
   await page.goto("./#/notions");
   await expect(page.locator(".intro")).toHaveCount(0); // l'intro ne se joue pas sur #/notions
   await expect(page.getByRole("heading", { name: "Notions", level: 1 })).toBeVisible();
-  await expect(page.locator(".np-gtext")).toHaveText("Sans gradeStagiaire");
-  await expect(page.getByRole("img", { name: "Prochain grade : Stagiaire, encore 5 notions découvertes" })).toBeVisible();
+  await expect(page.locator("main.notions .np-grade")).toHaveCount(0); // #562 le grade reste sur l'accueil et le profil
   await expect(page.locator(".np-card h2, .np-card button, .np-card a, button.notion")).toHaveCount(0);
   await expect(page.locator(".np-gauge")).toBeVisible();
   await expect(page.locator(".np-socket")).toContainText(`${motsOf("poo", 1).length}à trouver`);

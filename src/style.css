@@ -1809,7 +1809,6 @@ html.reduce-motion .track-toast { animation: none !important; }
 .promo.modal .promo-new { font-size: 1.1rem; }
 .promo.modal .promo-why { font-size: .78rem; }
 .promo.modal .promo-why { font: .88rem/1.45 var(--sans); }
-.promo-go { margin-top: .9rem; min-height: 44px; padding: 0 1.2rem; }
 
 /* #213 Accueil : le chemin vers le grade suivant */
 .next-grade { max-width: 760px; margin: 0 0 1rem; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font: .82rem var(--mono); box-sizing: border-box; }
