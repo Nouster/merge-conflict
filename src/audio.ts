@@ -553,10 +553,12 @@ class Sound {
         this.note(b, 1320, t, 0.12, "square", 0.06, 6000);
         this.note(b, 1760, t + 0.1, 0.18, "square", 0.06, 6000);
         break;
-      case "hit": // mot juste : +10 s
-        this.note(b, 660, t, 0.12, "triangle", 0.12);
-        this.note(b, 990, t + 0.07, 0.16, "triangle", 0.1);
+      case "hit": { // mot juste : +10 s ; #562 arg = série au QCM des Notions, un ton plus haut à chaque fois
+        const up = 2 ** ((Math.min(Math.max(arg - 1, 0), 4) * 2) / 12);
+        this.note(b, 660 * up, t, 0.12, "triangle", 0.12);
+        this.note(b, 990 * up, t + 0.07, 0.16, "triangle", 0.1);
         break;
+      }
       case "miss": // erreur : −5 s, bourdonnement grave
         this.note(b, 130, t, 0.25, "sawtooth", 0.07, 1200);
         break;

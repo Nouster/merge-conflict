@@ -1,6 +1,6 @@
-// #214 Vrai ou faux des notions : la logique, sans navigateur (testée par node --test). #475 Il se joue dans le pipeline de la page Notions.
+// #214 Test des notions : la logique, sans navigateur (testée par node --test). #475 Il se joue dans le pipeline de la page Notions (#562 en QCM).
 // Une fiche est « testée » après une bonne réponse. Une erreur ne coûte rien : la fiche revient
-// à la prochaine fin de grille, avec l'autre affirmation. Toutes les 5 fiches testées : +1 ◆.
+// à la prochaine fin de grille. Toutes les 5 fiches testées : +1 ◆.
 
 export interface Defi {
   affirmation: string;
@@ -8,14 +8,16 @@ export interface Defi {
   explication: string;
 }
 
-/** L'état d'une fiche : affirmations déjà posées (indices), testée, ou ratée en attente de la prochaine fin de grille. */
+/** L'état d'une fiche : déjà tentée (`seen` non vide), testée, ou ratée en attente de la prochaine fin de grille. */
 export interface CardState {
   seen: number[];
   tested?: boolean;
   /** Ratée : la fiche attend la prochaine fin de grille pour être retentée. */
   waiting?: boolean;
-  /** La dernière réponse donnée (pour réafficher le résultat). */
+  /** Ancienne dernière réponse du vrai ou faux (#562 : plus écrite) ; gardée pour les sauvegardes existantes. */
   last?: { idx: number; choice: "vrai" | "faux"; ok: boolean };
+  /** #562 Réussie pendant la barre bonus : la puce garde son ⚡. */
+  flash?: boolean;
   /** #404 Fiche testée dont la ◆ est déjà dépensée : deux appareils qui réunissent leurs fiches ne la regagnent pas. */
   used?: boolean;
 }
@@ -65,7 +67,7 @@ export function parseDefis(raw: unknown): DefisState {
     for (const [k, c] of Object.entries(r.cards)) {
       if (!c || typeof c !== "object") continue;
       const seen = Array.isArray(c.seen) ? c.seen.filter((i) => i === 0 || i === 1) : [];
-      s.cards[k] = { seen, ...(c.tested ? { tested: true } : {}), ...(c.waiting && !c.tested ? { waiting: true } : {}), ...(c.last ? { last: c.last } : {}), ...(c.used && c.tested ? { used: true } : {}) };
+      s.cards[k] = { seen, ...(c.tested ? { tested: true } : {}), ...(c.waiting && !c.tested ? { waiting: true } : {}), ...(c.last ? { last: c.last } : {}), ...(c.flash && c.tested ? { flash: true } : {}), ...(c.used && c.tested ? { used: true } : {}) };
     }
   s.tested = Object.values(s.cards).filter((c) => c.tested).length;
   s.bonus = Number.isInteger(r.bonus) && r.bonus! > 0 ? r.bonus! : 0;
@@ -82,19 +84,6 @@ export const statusOf = (s: DefisState, key: string): CardStatus => {
   return c?.tested ? "tested" : c?.waiting ? "waiting" : "todo";
 };
 
-/**
- * L'affirmation à poser : la première fois la n° `first` (0 ou 1, tirée au hasard par l'appelant),
- * au retour après une erreur celle qui n'a pas encore été vue. Une fiche testée ou en attente
- * montre celle de sa dernière réponse.
- */
-export function statementIndex(s: DefisState, key: string, first = 0): number {
-  const c = s.cards[key];
-  if (!c || c.seen.length === 0) return first;
-  if (c.tested || c.waiting) return c.last?.idx ?? c.seen[c.seen.length - 1];
-  const unseen = [0, 1].find((i) => !c.seen.includes(i));
-  return unseen ?? 1 - c.seen[c.seen.length - 1];
-}
-
 /** On peut répondre : ni testée, ni en attente de la prochaine fin de grille. */
 export const canAnswer = (s: DefisState, key: string) => statusOf(s, key) === "todo";
 
@@ -105,13 +94,10 @@ export interface AnswerResult {
   token: boolean;
 }
 
-/** Répondre à l'affirmation `idx` d'une fiche. Sans effet si on ne peut pas répondre. */
-export function answer(s: DefisState, key: string, idx: number, choice: "vrai" | "faux", defis: readonly Defi[]): AnswerResult {
-  if (!canAnswer(s, key) || !defis[idx]) return { state: s, ok: false, token: false };
-  const ok = defis[idx].reponse === choice;
-  const before = s.cards[key] ?? { seen: [] };
-  const seen = before.seen.includes(idx) ? before.seen : [...before.seen, idx];
-  const card: CardState = ok ? { seen, tested: true, last: { idx, choice, ok } } : { seen, waiting: true, last: { idx, choice, ok } };
+/** Répondre à la question d'une fiche. `flash` : réponse juste pendant la barre bonus. Sans effet si on ne peut pas répondre. */
+export function answer(s: DefisState, key: string, ok: boolean, flash = false): AnswerResult {
+  if (!canAnswer(s, key)) return { state: s, ok: false, token: false };
+  const card: CardState = ok ? { seen: [0], tested: true, ...(flash ? { flash: true } : {}) } : { seen: [0], waiting: true };
   const tested = s.tested + (ok ? 1 : 0);
   const token = ok && tested % PER_TOKEN === 0;
   return {

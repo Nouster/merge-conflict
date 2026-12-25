@@ -6,7 +6,7 @@ export const PIPE_SIZE = 5;
 const MAX_NEW = 3;
 const MAX_RETRY = 2;
 
-/** Une notion trouvée qui a un vrai ou faux. */
+/** Une notion trouvée qu'on peut tester (elle a une définition dans les grilles). */
 export interface Candidate {
   key: string;
   /** Sa fiche a déjà été ouverte. */
@@ -26,6 +26,39 @@ export function pickPipeline(found: readonly Candidate[], s: DefisState): string
   return [...fresh.slice(0, MAX_NEW), ...retry.slice(0, MAX_RETRY), ...opened, ...fresh.slice(MAX_NEW), ...retry.slice(MAX_RETRY)].slice(0, PIPE_SIZE).map((c) => c.key);
 }
 
+/** #562 Durée de la barre bonus (ms). */
+export const BONUS_MS = 10_000;
+
+export interface QuizCard {
+  mot: string;
+  niveau: number;
+}
+
+const shuffled = <T>(list: readonly T[], rand: () => number) => {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+/**
+ * #562 Les 4 réponses d'une question, mélangées : la bonne, puis 3 autres prises dans ses « voir aussi » de la branche,
+ * complétées par des notions du même niveau (puis, s'il en manque, par n'importe laquelle de la branche).
+ * `cards` : les notions de la branche qui ont une définition.
+ */
+export function quizChoices(me: QuizCard & { voirAussi: readonly string[] }, cards: readonly QuizCard[], rand: () => number = Math.random): string[] {
+  const known = new Set(cards.map((c) => c.mot));
+  const pool = [
+    ...shuffled(me.voirAussi.filter((m) => known.has(m)), rand),
+    ...shuffled(cards.filter((c) => c.niveau === me.niveau).map((c) => c.mot), rand),
+    ...shuffled(cards.map((c) => c.mot), rand),
+  ];
+  const wrong = [...new Set(pool.filter((m) => m !== me.mot))].slice(0, 3);
+  return shuffled([me.mot, ...wrong], rand);
+}
+
 /** Points allumés de la jauge ◆ (0 à 4). `pending` : notions testées dont le git push n'a pas encore été joué. */
 export const gaugeDots = (tested: number, pending = 0) => Math.max(0, tested - pending) % PER_TOKEN;
 
@@ -43,9 +76,6 @@ export function orderChips(keys: readonly string[], front: readonly string[], te
 
 /** Où un nom long peut passer à la ligne : avant une majuscule en camelCase, après un `.`, `_` ou `/`. Jamais ailleurs. */
 export const breakable = (title: string) => title.replace(/[^ ]{9,}/g, (w) => w.replace(/(\p{Ll})(\p{Lu})/gu, "$1\u200b$2").replace(/([._/])(?=\p{L})/gu, "$1\u200b"));
-
-/** Part de la marche vers le prochain grade déjà faite, en % (de 0 à 100). */
-export const gradeFill = (count: number, from: number, to: number) => Math.max(0, Math.min(100, Math.round(((count - from) / Math.max(1, to - from)) * 100)));
 
 /** Éclats de ◆ envoyés par chaque notion testée : une longue rafale même avec une seule bonne réponse. */
 export const shardsPer = (wins: number) => (wins === 1 ? 10 : wins === 2 ? 8 : 6);
