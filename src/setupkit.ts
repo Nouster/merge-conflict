@@ -6,14 +6,23 @@ import { totalPoints } from "./pointscore";
 import { loadProgress } from "./storage";
 import { readJson, writeJson } from "./syncstate";
 import {
-  SLOTS, affordable, balance, complete, countOwned as countOf, owns as ownsIn, parseSetup, plug, pluggedAll, unlock, type Item, type SetupState, type Slot, type Uni,
+  ITEMS, SLOTS, affordable, balance, complete, countOwned as countOf, owns as ownsIn, parseSetup, plug, pluggedAll, unlock, type Item, type SetupState, type Slot, type Uni,
 } from "./setupcore";
+import { unlockAll } from "./testmode";
 
 export * from "./setupcore";
 
 const STORE = "setup:v1";
-export const loadSetup = (): SetupState => parseSetup(readJson<unknown>(STORE, null));
-export const saveSetup = (s: SetupState) => writeJson(STORE, s);
+/** Ce que le joueur possède vraiment : sauvegarde, points dépensés, écran des points. */
+export const storedSetup = (): SetupState => parseSetup(readJson<unknown>(STORE, null));
+/** #544 Puce prêtée par le mode test : se branche, mais n'est jamais enregistrée comme possédée. */
+const LENT = -1;
+export const loadSetup = (): SetupState => {
+  const s = storedSetup();
+  if (!unlockAll()) return s;
+  return { ...s, owned: { ...Object.fromEntries(ITEMS.map((i) => [i.slug, LENT])), ...s.owned } };
+};
+export const saveSetup = (s: SetupState) => writeJson(STORE, { ...s, owned: Object.fromEntries(Object.entries(s.owned).filter(([, at]) => at !== LENT)) });
 /** git reset --hard : les records partent, donc les points : tout se reverrouille et Git se rebranche. */
 export const resetSetup = () => saveSetup({ owned: {}, plugged: {} });
 
@@ -28,7 +37,7 @@ export const active = (s: Slot): Uni => kit.trial[s] ?? eq(s);
 /** L'univers dont toutes les puces sont branchées (essai compris), sinon null. */
 export const whole = (): Uni | null => complete(Object.fromEntries(SLOTS.map((x) => [x.id, active(x.id)])) as Record<Slot, Uni>);
 export const owns = (it: Item) => ownsIn(loadSetup(), it);
-export const wallet = () => balance(earned(), loadSetup());
+export const wallet = () => balance(earned(), storedSetup());
 export const countOwned = () => countOf(loadSetup());
 export const canAfford = () => affordable(earned(), loadSetup());
 /** Débloque une puce (refusé sans assez de points). */

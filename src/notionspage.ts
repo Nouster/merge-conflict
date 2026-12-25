@@ -9,7 +9,7 @@ import { IS_DEVELOP } from "./env";
 import { ficheData, fichesOf, openFiche } from "./fiche";
 import { reducedMotion } from "./fx";
 import { levelsOf as gridLevels } from "./graph";
-import { levelUnlocked } from "./levelcore";
+import { canPlayLevel } from "./testmode";
 import { isNotionRead, isNotionUnlocked, takeNewlyFullLevels } from "./notions";
 import { breakable, chipStatus, gaugeDots, orderChips, pickPipeline } from "./notionscore";
 import { gaugeEl, notionsHead, roundEl, roundsEl, setGauge, termButton, type Round } from "./notionspanel";
@@ -64,7 +64,7 @@ export function saveBranch(id: string) {
 function playHref(theme: string, level?: number): string {
   const progress = loadProgress();
   const all = gridLevels(theme, (id) => Boolean(progress[id]));
-  const open = all.filter((l, i) => levelUnlocked(all[i - 1]?.info ?? null, l.info));
+  const open = all.filter((l, i) => canPlayLevel(all[i - 1]?.info ?? null, l.info));
   const missing = (l: (typeof all)[number]) => l.grids.findIndex((g) => [...g.words.map((w) => w.answer), g.mystery.answer].some((m) => !isNotionUnlocked(theme, m)));
   const wanted = open.filter((l) => l.level === level);
   const to = wanted[0] ?? open.find((l) => l.info.next >= 0) ?? open.find((l) => missing(l) >= 0) ?? open[0];
