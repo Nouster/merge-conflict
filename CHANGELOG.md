@@ -4,7 +4,7 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
-## Upcoming · Steady Tutorial
+## v2.5.0 · Promotion Exams & New Worlds
 
 - feat: The Setup now shows the chips of the secret worlds you have not won yet, locked, marked as exam grid rewards
 - fix: Setup: the chip in the middle of the board shows the scenery you plugged in, without your avatar on top of it
@@ -26,8 +26,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: With an account, a grid you leave before the end now follows you: resume it on another device where you stopped
 - feat: Four new worlds to earn with your promotion exams: Silicon, Network, AI and Quantum. Each one brings 8 chips with its own backdrop, cells, effects and sounds, and a single button plugs them all in. If you already hold the grade, they are waiting in your Setup
 - feat: The privacy policy now says that finished games are also used, as overall figures, to balance grid difficulty, and how to opt out
-
 - fix: The Setup screen no longer plays a demo through the chips on its own: tap a chip to try it
+
 ## v2.4.1 · Leaderboard Fix
 
 - fix: The Leaderboard opens in its own window again, instead of showing through on top of the home page
