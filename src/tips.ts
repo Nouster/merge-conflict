@@ -44,6 +44,21 @@ const overlap = (a: DOMRect, b: DOMRect) => Math.max(0, Math.min(a.right, b.righ
 export const partsHtml = (parts: Part[]) =>
   parts.map((p) => (typeof p === "string" ? document.createTextNode(p) : h("span", { class: `tp-${p[1]}` }, p[0])));
 
+/** La partie de la cible que ni la barre du haut ni le panneau de saisie fixé en bas ne recouvrent : l'anneau ne passe pas par-dessus. */
+function uncovered(r: DOMRect, t: Target): DOMRect {
+  const els = (Array.isArray(t) ? t : t ? [t] : []).filter((e) => e.isConnected);
+  let top = r.top, bottom = r.bottom;
+  for (const [sel, side] of [[".topbar", "top"], [".typing", "bottom"]] as const) {
+    const bar = document.querySelector<HTMLElement>(sel);
+    if (!bar || els.every((e) => bar.contains(e)) || !["fixed", "sticky"].includes(getComputedStyle(bar).position)) continue;
+    const b = bar.getBoundingClientRect();
+    if (!b.height) continue;
+    if (side === "top") top = Math.max(top, b.bottom + 4);
+    else if (getComputedStyle(bar).position === "fixed") bottom = Math.min(bottom, b.top - 4);
+  }
+  return new DOMRect(r.left, top, r.width, Math.max(0, bottom - top));
+}
+
 /** Affiche une bulle (et ferme la précédente). */
 export function showBubble(o: BubbleOpts) {
   current?.close();
@@ -80,9 +95,10 @@ export function showBubble(o: BubbleOpts) {
       raf = window.setTimeout(place, 250);
       return;
     }
-    ring.hidden = false;
     el.style.visibility = "";
-    Object.assign(ring.style, { left: `${r.left - 4}px`, top: `${r.top - 4}px`, width: `${r.width + 8}px`, height: `${r.height + 8}px` });
+    const v = uncovered(r, o.target());
+    ring.hidden = v.height < 8;
+    Object.assign(ring.style, { left: `${v.left - 4}px`, top: `${v.top - 4}px`, width: `${v.width + 8}px`, height: `${v.height + 8}px` });
     const W = window.innerWidth, H = window.innerHeight;
     const w = Math.min(380, W - 24);
     el.style.width = `${w}px`;

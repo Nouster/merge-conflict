@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Steady Keyboard
 
+- fix: On phones, the tutorial highlight no longer spills over the keyboard when you reach the final merge
 - fix: After a commit, the game no longer jumps to the next word: you stay on the word you solved and pick the next one yourself, so every cascade is your choice
 - feat: A new end-of-grid screen: your three checks run one after the other, your score lands in gold, and one button takes you straight to the next grid
 - feat: Every grid now has its own branch name, like feat/fondations, which you see when you push and on the end screen
