@@ -18,6 +18,7 @@ import { checkPromotion } from "./grades";
 import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
 import { cascadePoints, wordBase } from "./scorecore";
+import { comboIcon } from "./combofx";
 import { HIT_AT, flyPoints, mergeFinale } from "./pointsfx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
@@ -697,11 +698,7 @@ export class Game {
           class: "flame",
           "aria-hidden": "true",
           // #138 Flamme qui grandit avec le palier, étincelles au max, fumée quand la série est perdue
-          html:
-            '<svg class="fl-svg" viewBox="0 0 24 30"><defs><linearGradient id="mc-flg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d14"/><stop offset=".55" stop-color="#ff8a1d"/><stop offset="1" stop-color="#ffd24a"/></linearGradient></defs>' +
-            '<path class="fl-out" fill="url(#mc-flg)" d="M12 1.5c1.8 4.2 6.8 7.6 6.8 14.2A6.8 6.8 0 0 1 5.2 15.7c0-3.6 1.8-5.6 3.3-8 .4 2.2 1.2 3.4 2.4 4.2C11 8.4 10.6 5 12 1.5z"/>' +
-            '<path class="fl-in" d="M12 11c.9 2.2 3.5 3.9 3.5 7.2a3.5 3.5 0 0 1-7 0c0-2 1-3.1 1.8-4.3.2 1.1.6 1.7 1.2 2.1-.1-1.6-.2-3.3.5-5z"/></svg>' +
-            '<i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i>',
+          html: comboIcon() + '<i class="smoke"></i><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i>',
         }),
         h("span", { class: "sr-only" }, "combo "),
         this.stats.combo,

@@ -1,8 +1,9 @@
 // #493 Setup : des puces payées avec les points déjà gagnés, qui changent l'allure du jeu (jamais le score).
 // Logique pure, sans navigateur (testée par scripts/lib/setup.test.mjs).
 
-export type Slot = "decor" | "theme" | "frappe" | "curseur" | "push";
-export type Uni = "git" | "prod" | "os98" | "zero";
+export type Slot = "decor" | "theme" | "frappe" | "combo" | "curseur" | "push" | "merge" | "cascade";
+export type Uni = "git" | "prod" | "os98" | "zero" | "kernel";
+export type PaidUni = Exclude<Uni, "git">;
 
 /** Un choix daté : le plus récent gagne entre deux appareils (même forme que `Latest` de synccore). */
 export interface Dated<T> {
@@ -26,14 +27,17 @@ export interface Item {
   price: number;
 }
 
-/** Les prix, en un seul endroit, dans l'ordre des univers payants : Prod, Bureau 98, Zero-day. Git est offert.
+/** Les prix, en un seul endroit, dans l'ordre des univers payants : Prod, Bureau 98, Zero-day, Kernel. Git est offert.
  *  Chaque univers coûte plus cher que le précédent ; la première puce demande environ 5 grilles à un joueur moyen (barème v4). */
-export const SLOTS: { id: Slot; label: string; color: string; prices: [number, number, number] }[] = [
-  { id: "decor", label: "Décor", color: "#f0b429", prices: [131072, 196608, 262144] },
-  { id: "theme", label: "Grille", color: "#58a6ff", prices: [65536, 98304, 131072] },
-  { id: "frappe", label: "Clavier", color: "#f0883e", prices: [65536, 98304, 131072] },
-  { id: "curseur", label: "Curseur", color: "#3fb950", prices: [32768, 49152, 65536] },
-  { id: "push", label: "Push", color: "#a371f7", prices: [32768, 49152, 65536] },
+export const SLOTS: { id: Slot; label: string; color: string; prices: [number, number, number, number] }[] = [
+  { id: "decor", label: "Décor", color: "#f0b429", prices: [131072, 196608, 262144, 327680] },
+  { id: "theme", label: "Grille", color: "#58a6ff", prices: [65536, 98304, 131072, 163840] },
+  { id: "frappe", label: "Clavier", color: "#f0883e", prices: [65536, 98304, 131072, 163840] },
+  { id: "combo", label: "Combo", color: "#ff6b3d", prices: [32768, 49152, 65536, 81920] },
+  { id: "curseur", label: "Curseur", color: "#3fb950", prices: [32768, 49152, 65536, 81920] },
+  { id: "push", label: "Push", color: "#a371f7", prices: [32768, 49152, 65536, 81920] },
+  { id: "merge", label: "Merge", color: "#ffd866", prices: [65536, 98304, 131072, 163840] },
+  { id: "cascade", label: "Cascade", color: "#d2a8ff", prices: [32768, 49152, 65536, 81920] },
 ];
 
 export const UNIS: { id: Uni; name: string }[] = [
@@ -41,14 +45,21 @@ export const UNIS: { id: Uni; name: string }[] = [
   { id: "prod", name: "Prod" },
   { id: "os98", name: "Bureau 98" },
   { id: "zero", name: "Zero-day" },
+  { id: "kernel", name: "Kernel" },
 ];
 
+/** Les signes de l'univers Kernel : ni lettre ni chiffre, dans une case vide on les prendrait pour une réponse. */
+export const SYMBOLS = "{}[]();<>=+*/&!#$%?~^:@_";
+
 const CHIPS: Record<Slot, [string, string][]> = {
-  decor: [["Circuit", "Le fond d'origine"], ["Baie", "Une baie de serveurs : un voyant par mot trouvé"], ["Fenêtres", "Des fenêtres grises et une barre de progression"], ["Hexdump", "Un mur d'octets, un de moins par mot trouvé"]],
-  theme: [["Light", "Cases blanches, comme aujourd'hui"], ["Lames", "Chaque case est une lame qui s'allume"], ["Biseau", "Des cases en relief, qui s'enfoncent"], ["Chiffrée", "Des octets à déchiffrer, lettre par lettre"]],
-  frappe: [["Membrane", "Les touches et le son d'origine"], ["Relais", "Des touches d'acier qui claquent"], ["Beige", "Le gros clavier creux du bureau"], ["Décodeur", "Trois bips par touche"]],
-  curseur: [["Bloc", "Le curseur d'origine"], ["Réplicas", "Un curseur dans chaque case du mot"], ["Barre", "Celle du traitement de texte"], ["Prompt", "Celui du terminal"]],
-  push: [["Commits", "Les icônes Git d'origine"], ["Conteneurs", "Tes points partent en conteneurs"], ["Copie", "Tes points se copient, feuille par feuille"], ["Bits", "Tes points partent en 0 et en 1"]],
+  decor: [["Circuit", "Le fond d'origine"], ["Baie", "Une baie de serveurs : un voyant par mot trouvé"], ["Fenêtres", "Des fenêtres grises et une barre de progression"], ["Hexdump", "Un mur d'octets, un de moins par mot trouvé"], ["Pluie", "Une colonne de code s'allume par mot trouvé"]],
+  theme: [["Light", "Cases blanches, comme aujourd'hui"], ["Lames", "Chaque case est une lame qui s'allume"], ["Biseau", "Des cases en relief, qui s'enfoncent"], ["Chiffrée", "Des octets à déchiffrer, lettre par lettre"], ["Glyphes", "Des signes scintillent dans les cases vides"]],
+  frappe: [["Membrane", "Les touches et le son d'origine"], ["Relais", "Des touches d'acier qui claquent"], ["Beige", "Le gros clavier creux du bureau"], ["Décodeur", "Trois bips par touche"], ["Phosphore", "Des touches vertes, un son de goutte"]],
+  combo: [["Flamme", "La flamme d'origine"], ["Surchauffe", "Le processeur chauffe jusqu'au rouge"], ["Sablier", "Il se retourne à chaque palier"], ["Overflow", "Le compteur déborde et sature"], ["Signal", "Une colonne de code qui s'emballe"]],
+  curseur: [["Bloc", "Le curseur d'origine"], ["Réplicas", "Un curseur dans chaque case du mot"], ["Barre", "Celle du traitement de texte"], ["Prompt", "Celui du terminal"], ["Traînée", "Des signes coulent sous la case active"]],
+  push: [["Commits", "Les icônes Git d'origine"], ["Conteneurs", "Tes points partent en conteneurs"], ["Copie", "Tes points se copient, feuille par feuille"], ["Bits", "Tes points partent en 0 et en 1"], ["Code", "Tes points tombent en pluie de symboles"]],
+  merge: [["Branches", "Les branches dorées d'origine"], ["Rollout", "Toute la baie passe au vert"], ["Réussite", "Les cartes rebondissent partout"], ["Root", "Tout l'écran est piraté"], ["Déluge", "La pluie de code emporte la grille"]],
+  cascade: [["Étincelles", "Les explosions d'origine"], ["Dockers", "Les conteneurs s'empilent, puis s'écroulent"], ["Démineur", "Des mines sautent à la chaîne"], ["Virus", "La surcharge saute de case en case"], ["Éclats", "Les croisements éclatent en symboles"]],
 };
 
 export const ITEMS: Item[] = SLOTS.flatMap((s) =>
@@ -81,7 +92,7 @@ export function pluggedOf(s: SetupState, slot: Slot): Uni {
 
 export const pluggedAll = (s: SetupState): Record<Slot, Uni> => Object.fromEntries(SLOTS.map((x) => [x.id, pluggedOf(s, x.id)])) as Record<Slot, Uni>;
 
-/** L'univers dont les cinq puces sont branchées, sinon null. */
+/** L'univers dont toutes les puces (une par emplacement) sont branchées, sinon null. */
 export function complete(eq: Record<Slot, Uni>): Uni | null {
   const u = eq.decor;
   return SLOTS.every((x) => eq[x.id] === u) ? u : null;

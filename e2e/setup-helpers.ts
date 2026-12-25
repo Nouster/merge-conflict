@@ -1,8 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
-import { everyGrid, loadGrid } from "./helpers";
+import { everyGrid, guessMystery, loadGrid, open, selectWord, solveWord, typeWord } from "./helpers";
 
 // #493 Setup : les mêmes parcours sur ordinateur et sur téléphone
 const P = "merge-conflict:";
+/** Les huit emplacements du Setup. */
+const PARTS = ["decor", "theme", "frappe", "combo", "curseur", "push", "merge", "cascade"];
+/** Un univers entier, débloqué et branché, sauf les emplacements de `but`. */
+const world = (u: string, but: string[] = []) => ({
+  owned: Object.fromEntries(PARTS.map((s) => [`${s}-${u}`, 1])),
+  plugged: Object.fromEntries(PARTS.filter((s) => !but.includes(s)).map((s) => [s, { v: u, at: 1 }])),
+});
 const digits = (s: string) => Number(s.replace(/\D/g, ""));
 /** Des records qui font `pts` points en tout (répartis sur les premières grilles). */
 const records = (pts: number) => {
@@ -56,17 +63,17 @@ export function setupTests() {
     await page.goto("./#/setup");
     await expect(page.locator(".nav-t")).toHaveText("Setup");
     await expect(page.locator(".su-wallet")).toContainText("points à dépenser ›");
-    for (const [name, chipName] of [["Grille", "Light"], ["Clavier", "Membrane"], ["Curseur", "Bloc"], ["Push", "Commits"], ["Décor", "Circuit"]]) {
+    for (const [name, chipName] of [["Grille", "Light"], ["Clavier", "Membrane"], ["Combo", "Flamme"], ["Curseur", "Bloc"], ["Push", "Commits"], ["Merge", "Branches"], ["Cascade", "Étincelles"], ["Décor", "Circuit"]]) {
       await part(page, name).click();
       await expect(part(page, name)).toHaveAttribute("aria-pressed", "true");
       await expect(page.locator(".su-tray")).toHaveAttribute("aria-label", `Puces ${name}`);
-      await expect(page.locator(".su-tray .notion")).toHaveCount(4);
+      await expect(page.locator(".su-tray .notion")).toHaveCount(5);
       await expect(page.locator(".su-tray .notion.eq")).toHaveAttribute("aria-label", new RegExp(`^${chipName},.*branchée$`));
       // la carte mère porte le nom de l'emplacement, jamais celui de la puce
       await expect(part(page, name)).toContainText(name);
     }
     // les prix montent d'un univers à l'autre
-    for (const [i, price] of [/131\u00a0072 points$/, /196\u00a0608 points$/, /262\u00a0144 points$/].entries())
+    for (const [i, price] of [/131\u00a0072 points$/, /196\u00a0608 points$/, /262\u00a0144 points$/, /327\u00a0680 points$/].entries())
       await expect(page.locator(".su-tray .notion").nth(i + 1)).toHaveAttribute("aria-label", price);
     await fits(page);
   });
@@ -183,9 +190,9 @@ export function setupTests() {
     await expect(page.locator(".su-fly")).toHaveCount(0);
   });
 
-  test("univers complet : le démarrage n'arrive qu'avec la cinquième puce", async ({ page }) => {
-    const owned = Object.fromEntries(["decor", "theme", "frappe", "curseur", "push"].map((s, i) => [`${s}-os98`, i + 1]));
-    const plugged = Object.fromEntries(["decor", "theme", "frappe", "curseur"].map((s) => [s, { v: "os98", at: 1 }]));
+  test("univers complet : le démarrage n'arrive qu'avec la huitième puce", async ({ page }) => {
+    const owned = Object.fromEntries(PARTS.map((s, i) => [`${s}-os98`, i + 1]));
+    const plugged = Object.fromEntries(["decor", "theme", "frappe", "curseur", "combo", "merge"].map((s) => [s, { v: "os98", at: 1 }]));
     await seed(page, { "progress:v1": records(300000), "setup:v1": { owned, plugged } });
     await page.goto("./#/setup");
     await expect(page.locator("html")).toHaveAttribute("data-uni", "os98");
@@ -194,12 +201,134 @@ export function setupTests() {
     await page.waitForTimeout(900);
     await expect(page.locator(".su-boot")).toHaveCount(0);
     await part(page, "Push").click();
+    await chip(page, "os98").click(); // la septième
+    await expect(part(page, "Push")).toHaveAttribute("aria-label", "Push : Copie");
+    await page.waitForTimeout(900);
+    await expect(page.locator(".su-boot")).toHaveCount(0);
+    await part(page, "Cascade").click();
     await chip(page, "os98").click();
     const boot = page.locator(".su-boot");
     await expect(boot).toContainText("Démarrage de Bureau 98");
     await expect(boot).toContainText("Univers Bureau 98 complet");
     await boot.click();
     await expect(boot).toHaveCount(0);
+  });
+
+  test("huit emplacements ; une puce Cascade s'achète, se branche et se joue dans l'aperçu", async ({ page }) => {
+    await seed(page, { "progress:v1": records(100000) });
+    await page.goto("./#/setup");
+    await expect(page.locator(".su-mobo button")).toHaveCount(8);
+    await part(page, "Cascade").click();
+    await chip(page, "prod").click();
+    await solder(page);
+    await expect(part(page, "Cascade")).toHaveAttribute("aria-label", "Cascade : Dockers");
+    await expect(page.locator(".cx-layer.cxw-prod .cxw-box").first()).toBeAttached();
+    await expect(page.locator(".su-screen .hc-score strong")).toHaveText("120"); // 3 liaisons
+    expect(Object.keys((await stored(page)).owned)).toEqual(["cascade-prod"]);
+    // le bouton Rejouer la relance ; changer d'emplacement coupe tout
+    await page.getByRole("button", { name: "Rejouer l'aperçu" }).click();
+    await expect(page.locator(".cx-layer.cxw-prod .cxw-box").first()).toBeAttached();
+    await part(page, "Grille").click();
+    await expect(page.locator(".cx-layer, .cx-stamp, .cx-arm")).toHaveCount(0);
+  });
+
+  test("l'aperçu joue le combo et le merge final de la puce choisie, et s'arrête en quittant la page", async ({ page }) => {
+    await seed(page, { "progress:v1": records(1000) });
+    await page.goto("./#/setup");
+    await part(page, "Combo").click();
+    await chip(page, "kernel").click();
+    await expect(page.locator(".su-screen .combo.t4")).toBeVisible();
+    await expect(page.locator(".su-screen .combo .cb-kernel")).toBeVisible();
+    await expect(page.locator(".su-screen .combo .fl-svg")).toBeHidden();
+    await part(page, "Merge").click();
+    await chip(page, "kernel").click();
+    await expect(page.locator(".pfx canvas.mfx")).toBeAttached();
+    await page.goto("./#/");
+    await expect(page.locator(".pfx")).toHaveCount(0);
+  });
+
+  test("Kernel complet : lignes de démarrage, « noyau stable » et « noyau panic », pluie, cascade et merge final", async ({ page }) => {
+    test.setTimeout(90_000);
+    await seed(page, { "progress:v1": records(300000), "setup:v1": world("kernel", ["combo"]) });
+    await page.goto("./#/setup");
+    await part(page, "Combo").click();
+    await chip(page, "kernel").click();
+    const boot = page.locator(".su-boot");
+    for (const t of ["[ OK ] noyau chargé", "[ OK ] 8 modules sur 8", "[ OK ] init démarré", "Univers Kernel complet"]) await expect(boot).toContainText(t);
+    await boot.click();
+
+    const g = loadGrid("git", 1), word = (a: string) => g.words.find((w) => w.answer === a)!;
+    await open(page, g);
+    await expect(page.locator(".ud-rain i")).toHaveCount(g.words.length);
+    // jamais deux colonnes au même endroit
+    expect(new Set(await page.locator(".ud-rain i").evaluateAll((l) => l.map((e) => (e as HTMLElement).style.getPropertyValue("--x")))).size).toBe(g.words.length);
+    // que des signes dans les cases vides : une lettre ou un chiffre ferait croire à une réponse
+    const signs = await page.locator(".cell").evaluateAll((l) => l.map((e) => (e as HTMLElement).dataset.gx ?? "").join(""));
+    expect(signs).toMatch(/^[^\p{L}\p{N}\s]+$/u);
+
+    await selectWord(page, g, word("SWITCH"));
+    await typeWord(page, g, word("SWITCH"), "XXXXXX");
+    await page.keyboard.press("Enter");
+    await expect(page.getByText("panic", { exact: true })).toBeVisible();
+    await solveWord(page, g, word("SWITCH"));
+    await expect(page.getByText("stable", { exact: true })).toBeVisible();
+    await expect(page.locator(".ud-rain i.on")).toHaveCount(1);
+    await solveWord(page, g, word("CLONE")); // croise SWITCH
+    await expect(page.locator(".cx-layer.cxw-kernel .cxw-gl").first()).toBeAttached();
+    await expect(page.locator(".cx-layer")).toHaveCount(0);
+
+    await guessMystery(page, g.mystery.answer, { wait: false });
+    await expect(page.locator(".pfx canvas.mfx")).toBeAttached();
+    await expect(page.locator(".pfx .mfx-l")).toHaveCount(g.mystery.answer.length);
+    await expect(page.locator(".pfx-tag.gold")).toContainText("merged +");
+  });
+
+  test("animations réduites : la cascade n'explose pas, la pluie ne tombe pas", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await seed(page, { "progress:v1": records(300000), "setup:v1": world("kernel") });
+    await page.addInitScript(() => {
+      const w = window as unknown as { blasts: number };
+      w.blasts = 0;
+      new MutationObserver((list) => {
+        for (const m of list) for (const n of m.addedNodes) if (n instanceof HTMLElement && n.matches(".cx-layer, .cx-arm, .cx-glow, .mfx")) w.blasts++;
+      }).observe(document, { childList: true, subtree: true });
+    });
+    await page.goto("./#/setup");
+    await part(page, "Cascade").click();
+    await page.getByRole("button", { name: "Rejouer l'aperçu" }).click();
+    await expect(page.locator(".cx-stamp .cx-name")).toHaveText("octopus merge");
+    await expect(page.locator(".su-screen .hc-score strong")).toHaveText("120");
+    const g = loadGrid("git", 1);
+    await open(page, g);
+    for (const a of ["SWITCH", "CLONE"]) await solveWord(page, g, g.words.find((w) => w.answer === a)!);
+    expect(await page.evaluate(() => (window as unknown as { blasts: number }).blasts)).toBe(0);
+    expect(await page.locator(".ud-rain i").first().evaluate((e) => getComputedStyle(e).animationName)).toBe("none");
+  });
+
+  // Bureau 98 a la police la plus large
+  for (const uni of ["git", "os98"]) test(`360 px de large, univers ${uni} : huit emplacements et cinq puces par rangée, sans défilement ni nom coupé`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 780 });
+    await seed(page, { "progress:v1": records(300000), "setup:v1": world(uni) });
+    await page.goto("./#/setup");
+    for (const name of ["Décor", "Grille", "Clavier", "Combo", "Curseur", "Push", "Merge", "Cascade"]) {
+      await part(page, name).click();
+      await expect(page.locator(".su-tray")).toHaveAttribute("aria-label", `Puces ${name}`);
+      await fits(page);
+      const seen = await page.evaluate(() => {
+        const tops = new Set([...document.querySelectorAll<HTMLElement>(".su-tray li")].map((e) => e.offsetTop));
+        const cut = [...document.querySelectorAll<HTMLElement>(".su-tray .notion, .su-mobo .notion")].flatMap((b) => {
+          const box = b.getBoundingClientRect();
+          return [...b.querySelectorAll(".np-name, .su-tag")].flatMap((t) => {
+            const r = document.createRange();
+            r.selectNodeContents(t);
+            const w = r.getBoundingClientRect();
+            return w.width && (w.left < box.left - 1 || w.right > box.right + 1) ? [`${t.textContent} ${Math.round(w.width)}/${Math.round(box.width)}`] : [];
+          });
+        });
+        return { rows: tops.size, cut };
+      });
+      expect(seen, name).toEqual({ rows: 1, cut: [] });
+    }
   });
 
   test("le décor branché habille l'accueil et la partie, aussi après rechargement", async ({ page }) => {
@@ -227,12 +356,12 @@ export function setupTests() {
     expect(await flights(page)).toBe(0);
   });
 
-  test("accueil : Setup à côté de Notions, n/20 et point doré quand une puce est à portée", async ({ page }) => {
+  test("accueil : Setup à côté de Notions, n/40 et point doré quand une puce est à portée", async ({ page }) => {
     await seed(page, { "progress:v1": records(32768) });
     await page.goto("./#/");
     const setup = page.locator(".homenav a[href='#/setup']");
     await expect(setup).toContainText("Setup");
-    await expect(setup).toContainText("5/20");
+    await expect(setup).toContainText("8/40");
     await expect(setup.locator(".ab-dot")).toHaveCount(1);
     const notions = page.locator(".homenav a[href='#/notions']");
     const [a, b] = [await notions.boundingBox(), await setup.boundingBox()];
