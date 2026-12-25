@@ -9,7 +9,7 @@ import { loadProgress } from "./storage";
 const SEEN_KEY = IS_DEVELOP ? "merge-conflict:develop:badges-seen:v1" : "merge-conflict:badges-seen:v1";
 
 /** L'emblème de chaque branche, sur le sticker. */
-const EMBLEM: Record<string, string> = { poo: "{ }", git: "⎇", sql: "⛁", tests: "✓", patterns: "◇", devops: "∞", web: "</>", securite: "§", iac: "▤" };
+const EMBLEM: Record<string, string> = { poo: "{ }", git: "⎇", sql: "⛁", tests: "✓", patterns: "◇", devops: "∞", web: "</>", securite: "§", iac: "▤", spring: "☘" };
 
 /** Grilles restantes par niveau d'une branche (un niveau sans grille n'existe pas). */
 export function remainingByLevel(theme: string, progress = loadProgress()): number[] {
