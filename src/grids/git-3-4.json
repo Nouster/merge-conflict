@@ -7,242 +7,242 @@
   "branch": "feat/securite",
   "dense": true,
   "width": 13,
-  "height": 17,
+  "height": 16,
   "mystery": {
     "answer": "TAG",
     "clue": "Étiquette fixe sur un commit : signée, elle prouve que la version publiée est authentique.",
     "fact": "`git tag -s v1.0` crée un tag signé : à vérifier avec `git tag -v`.",
     "cells": [
       [
-        8,
-        6
+        6,
+        9
       ],
       [
-        16,
+        9,
         4
       ],
       [
-        4,
-        10
+        11,
+        2
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
+      "number": 2,
       "dir": "across",
       "row": 0,
-      "col": 0,
-      "answer": "DEPLOYKEY",
-      "clue": "Clé SSH propre à un dépôt, utilisée par un serveur ou une CI pour ce seul dépôt.",
+      "col": 3,
+      "answer": "PROTECTION",
+      "clue": "`gh api\n  repos/o/r/branches/main/___`",
       "alt": [
-        "Plus sûre qu'une clé personnelle : elle n'ouvre l'accès qu'à un projet."
+        "`remote: error: GH006: Protected branch\nupdate failed\n$ gh api …/___`"
       ],
-      "fact": "En lecture seule par défaut : on lui donne l'écriture seulement si c'est nécessaire."
+      "fact": "Appliquée aux administrateurs aussi, elle protège même contre une erreur de leur part."
     },
     {
-      "number": 3,
+      "number": 7,
       "dir": "across",
-      "row": 2,
-      "col": 5,
-      "answer": "GPG",
-      "clue": "Outil qui fournit les clés pour signer un commit : `git config user.signingkey`.",
+      "row": 3,
+      "col": 3,
+      "answer": "CODEOWNERS",
+      "clue": "`$ cat .github/___\n*.sql  @equipe-data`",
       "alt": [
-        "Remplaçable par une clé SSH depuis Git 2.34 : réglage `___.format`."
+        "`git add .github/___`"
       ],
-      "fact": "La clé publique est déposée sur GitHub pour que les commits soient affichés « Verified »."
+      "fact": "Les chemins sensibles (CI, déploiement) y figurent en premier."
     },
     {
-      "number": 9,
+      "number": 8,
       "dir": "across",
       "row": 5,
-      "col": 6,
-      "answer": "TOKEN",
-      "clue": "Jeton d'accès d'une API : `ghp_...` ; il se révoque dans les réglages de la plateforme.",
+      "col": 0,
+      "answer": "SECRET",
+      "clue": "`gh ___ set API_KEY`",
       "alt": [
-        "Un jeton à portée large et sans expiration est un secret dangereux s'il fuit."
+        "`run: deploy\nenv:\n  KEY: ${{ ___s.API_KEY }}`"
       ],
-      "fact": "En CI, on utilise un jeton éphémère fourni par la plateforme plutôt qu'un jeton personnel."
+      "fact": "Une fois poussé, on considère qu'il est compromis : il faut le changer."
     },
     {
       "number": 10,
       "dir": "across",
       "row": 6,
-      "col": 4,
-      "answer": "CLE",
-      "clue": "Paire publique et privée : on partage la première et on ne montre jamais la seconde.",
+      "col": 6,
+      "answer": "FILTER",
+      "clue": "`git ___-repo --replace-text mdp.txt`",
       "alt": [
-        "`ssh-keygen -t ed25519` en crée une ; la privée reste dans `~/.ssh`."
+        "`git ___-repo --invert-paths\n  --path config/.env`"
       ],
-      "fact": "Protégée par une phrase de passe, elle est inutile à qui la vole sans cette phrase."
+      "fact": "Réécrire l'historique ne suffit pas après une fuite : un secret publié doit aussi être révoqué."
     },
     {
       "number": 11,
       "dir": "across",
       "row": 7,
       "col": 0,
-      "answer": "FUITE",
-      "clue": "Un secret rendu public par un push : on le révoque d'abord, on réécrit ensuite.",
-      "alt": [
-        "Même supprimée du dépôt, elle reste dans les copies et les forks déjà faits."
-      ],
-      "fact": "Les robots d'analyse trouvent les clés poussées en quelques minutes."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 7,
-      "col": 8,
       "answer": "HTTPS",
-      "clue": "Adresse qui chiffre l'échange avec le serveur : le jeton ne circule pas en clair.",
+      "clue": "`git clone ___://github.com/a/b.git`",
       "alt": [
-        "Les identifiants peuvent être mémorisés par un gestionnaire d'identifiants du système."
+        "`git config --global\n  url.\"___://\".insteadOf git://`"
       ],
       "fact": "Un jeton saisi dans l'adresse (`https://TOKEN@...`) reste dans l'historique du terminal."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "across",
       "row": 9,
-      "col": 3,
-      "answer": "AUDIT",
-      "clue": "Examen de ce qui a été fait, par qui et quand : l'historique signé en est la base.",
+      "col": 0,
+      "answer": "SIGNATURE",
+      "clue": "`git log --show-___`",
       "alt": [
-        "`git log --format` permet de sortir qui a changé quoi, pour un rapport de conformité."
+        "`git config log.show___ true`"
       ],
-      "fact": "Un historique réécrit rend ce contrôle difficile, d'où l'intérêt des branches protégées."
-    },
-    {
-      "number": 15,
-      "dir": "across",
-      "row": 11,
-      "col": 2,
-      "answer": "SSH",
-      "clue": "Protocole des clés : le serveur reconnaît ta clé publique, sans mot de passe.",
-      "alt": [
-        "`___ -T git@github.com` teste la connexion et dit sous quel compte on est reconnu."
-      ],
-      "fact": "Une clé SSH peut aussi signer les commits, depuis Git 2.34."
+      "fact": "Sans elle, n'importe qui peut écrire `user.name` d'un collègue et commiter à sa place."
     },
     {
       "number": 17,
       "dir": "across",
       "row": 13,
       "col": 3,
-      "answer": "CODEOWNERS",
-      "clue": "Fichier qui impose la revue des responsables d'un dossier : `/secrets/ @securite`.",
-      "alt": [
-        "Associé à la protection de branche, il rend leur approbation obligatoire."
-      ],
-      "fact": "Les chemins sensibles (CI, déploiement) y figurent en premier."
-    },
-    {
-      "number": 18,
-      "dir": "across",
-      "row": 16,
-      "col": 1,
-      "answer": "ROTATION",
-      "clue": "Remplacer régulièrement une clé ou un jeton : un secret volé devient inutile.",
-      "alt": [
-        "À faire immédiatement si un jeton a pu fuiter, puis à intervalles réguliers."
-      ],
-      "fact": "Plus la durée de vie d'un secret est courte, moins sa fuite coûte cher."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 2,
       "answer": "PRECOMMIT",
-      "clue": "Hook qui s'exécute avant chaque commit et peut le refuser : lint, détection de secrets.",
+      "clue": "`$ ls .git/hooks\n___.sample  pre-push.sample`",
       "alt": [
-        "Le fichier `.git/hooks/___` : un script qui renvoie un code d'erreur bloque le commit."
+        "`$ cat .___-config.yaml\nrepos:\n  - repo: local`"
       ],
       "fact": "`git commit --no-verify` le contourne : ce n'est donc pas une garantie, seulement un filet."
     },
     {
+      "number": 18,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "DEPLOYKEY",
+      "clue": "`gh repo ___ add ci.pub`",
+      "alt": [
+        "`gh repo ___ list`"
+      ],
+      "fact": "En lecture seule par défaut : on lui donne l'écriture seulement si c'est nécessaire."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "CHECKS",
+      "clue": "`gh pr ___ --watch`",
+      "alt": [
+        "`$ gh pr ___\nAll ___ were successful`"
+      ],
+      "fact": "Un scan qui ne bloque rien finit ignoré : mieux vaut peu de règles, mais appliquées."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "REMOTE",
+      "clue": "`git ___ set-url origin git@…`",
+      "alt": [
+        "`$ git ___ -v\norigin  git@… (fetch)`"
+      ],
+      "fact": "`origin` n'a rien de spécial : c'est seulement le nom que `git clone` donne au premier dépôt distant."
+    },
+    {
       "number": 4,
       "dir": "down",
-      "row": 2,
+      "row": 0,
       "col": 6,
-      "answer": "PROTECTION",
-      "clue": "Règles sur `main` : pas de push direct, revue obligatoire, commits signés exigés.",
+      "answer": "TOKEN",
+      "clue": "`echo $___ | gh auth login\n  --with-___`",
       "alt": [
-        "Interdit le push forcé : l'historique de référence ne peut pas être réécrit."
+        "`Authorization: Bearer $GITHUB____`"
       ],
-      "fact": "Appliquée aux administrateurs aussi, elle protège même contre une erreur de leur part."
+      "fact": "En CI, on utilise un jeton éphémère fourni par la plateforme plutôt qu'un jeton personnel."
     },
     {
       "number": 5,
       "dir": "down",
       "row": 2,
       "col": 10,
-      "answer": "SIGNATURE",
-      "clue": "Preuve cryptographique qu'un commit vient bien de son auteur : `git commit -S`.",
+      "answer": "LEASE",
+      "clue": "`git push --force-with-___`",
       "alt": [
-        "`git log --show-___` dit si chaque commit est signé et si c'est valide."
+        "`git push --force-with-___=main:a1b2`"
       ],
-      "fact": "Sans elle, n'importe qui peut écrire `user.name` d'un collègue et commiter à sa place."
+      "fact": "Elle ne vérifie que ce que tu as vu : un `fetch` récent est indispensable."
     },
     {
       "number": 6,
       "dir": "down",
       "row": 2,
       "col": 12,
-      "answer": "CHECKS",
-      "clue": "Analyses automatiques d'une PR : tests, recherche de secrets, dépendances vulnérables.",
+      "answer": "SSH",
+      "clue": "`___-keygen -t ed25519`",
       "alt": [
-        "Un `check` de sécurité rouge peut bloquer la fusion jusqu'à correction."
+        "`___ -T git@github.com`"
       ],
-      "fact": "Un scan qui ne bloque rien finit ignoré : mieux vaut peu de règles, mais appliquées."
+      "fact": "Une clé SSH peut aussi signer les commits, depuis Git 2.34."
     },
     {
-      "number": 7,
+      "number": 9,
       "dir": "down",
-      "row": 3,
-      "col": 0,
-      "answer": "VERIFIED",
-      "clue": "Badge vert sur GitHub : le commit est signé et la signature correspond à une clé connue.",
+      "row": 5,
+      "col": 8,
+      "answer": "BLAME",
+      "clue": "`git ___ -L 3,3 app.yml`",
       "alt": [
-        "Peut être exigé par la protection de branche : sans lui, pas de fusion."
+        "`$ git ___ -s -L 1,1 app.yml\n9f8e7d 1) token: ghp_…`"
+      ],
+      "fact": "Il désigne le dernier commit qui a touché la ligne, pas forcément celui qui a introduit le problème."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 4,
+      "answer": "STASH",
+      "clue": "`git ___ push -u\ngit switch main\ngit ___ pop`",
+      "alt": [
+        "`$ git ___ list\n___@{0}: WIP on main`"
+      ],
+      "fact": "Par défaut, il laisse de côté les fichiers non suivis : c'est le rôle de l'option `-u`."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 8,
+      "col": 10,
+      "answer": "VERIFIED",
+      "clue": "`\"verification\": {\n  \"___\": true,\n  \"reason\": \"valid\"\n}`",
+      "alt": [
+        "`\"___\": false,\n\"reason\": \"unsigned\"`"
       ],
       "fact": "Un commit signé par une clé non enregistrée apparaît comme « Unverified »."
     },
     {
-      "number": 8,
+      "number": 15,
       "dir": "down",
-      "row": 3,
-      "col": 4,
-      "answer": "FORCEPUSH",
-      "clue": "Écrase l'historique du serveur : souvent interdit sur `main` par la protection de branche.",
+      "row": 9,
+      "col": 2,
+      "answer": "GPG",
+      "clue": "`git config ___.format ssh`",
       "alt": [
-        "Seule exception : après avoir retiré un secret de l'historique, avec l'accord de l'équipe."
+        "`$ git log --show-signature\n___: Signature made Mon Mar 2`"
       ],
-      "fact": "Un push de ce type fait disparaître des commits de la copie serveur, pas des copies locales."
-    },
-    {
-      "number": 14,
-      "dir": "down",
-      "row": 10,
-      "col": 12,
-      "answer": "LEASE",
-      "clue": "`--force-with-___` : écrase seulement si personne n'a poussé depuis ton dernier `fetch`.",
-      "alt": [
-        "Après réécriture pour retirer un secret, c'est la façon la moins risquée de pousser."
-      ],
-      "fact": "Elle ne vérifie que ce que tu as vu : un `fetch` récent est indispensable."
+      "fact": "La clé publique est déposée sur GitHub pour que les commits soient affichés « Verified »."
     },
     {
       "number": 16,
       "dir": "down",
-      "row": 11,
-      "col": 3,
-      "answer": "SECRET",
-      "clue": "Mot de passe ou jeton commité par erreur : l'historique le garde, même effacé.",
+      "row": 9,
+      "col": 7,
+      "answer": "RESTORE",
+      "clue": "`git ___ --staged .env`",
       "alt": [
-        "Un outil comme `git-___s` ou `gitleaks` en détecte avant le push."
+        "`git ___ --source=HEAD~2 pom.xml`"
       ],
-      "fact": "Une fois poussé, on considère qu'il est compromis : il faut le changer."
+      "fact": "Apparu avec `switch` en 2019, il reprend une partie de ce que faisait `checkout`, devenu trop fourre-tout."
     }
   ]
 }

@@ -1,8 +1,12 @@
 // #493 Setup : des puces payées avec les points déjà gagnés, qui changent l'allure du jeu (jamais le score).
 // Logique pure, sans navigateur (testée par scripts/lib/setup.test.mjs).
 
-export type Slot = "decor" | "theme" | "frappe" | "curseur" | "push";
-export type Uni = "git" | "prod" | "os98" | "zero";
+export type Slot = "decor" | "theme" | "frappe" | "combo" | "curseur" | "push" | "merge" | "cascade";
+/** #551 Les univers gagnés aux examens 3, 6, 9 et 12 : ils ne s'achètent pas (#578 : visibles verrouillés avant). */
+export type WonUni = "silicium" | "reseau" | "ia" | "quantique";
+export type Uni = "git" | "prod" | "os98" | "zero" | "kernel" | WonUni;
+/** Tous ceux qui remplacent les effets de Git. */
+export type SkinUni = Exclude<Uni, "git">;
 
 /** Un choix daté : le plus récent gagne entre deux appareils (même forme que `Latest` de synccore). */
 export interface Dated<T> {
@@ -23,17 +27,23 @@ export interface Item {
   name: string;
   line: string;
   slug: string;
+  /** 0 pour Git (offert) et pour les univers gagnés (jamais en vente). */
   price: number;
+  /** #551 Gagnée avec un examen. */
+  won: boolean;
 }
 
-/** Les prix, en un seul endroit, dans l'ordre des univers payants : Prod, Bureau 98, Zero-day. Git est offert.
+/** Les prix, en un seul endroit, dans l'ordre des univers payants : Prod, Bureau 98, Zero-day, Kernel. Git est offert.
  *  Chaque univers coûte plus cher que le précédent ; la première puce demande environ 5 grilles à un joueur moyen (barème v4). */
-export const SLOTS: { id: Slot; label: string; color: string; prices: [number, number, number] }[] = [
-  { id: "decor", label: "Décor", color: "#f0b429", prices: [131072, 196608, 262144] },
-  { id: "theme", label: "Grille", color: "#58a6ff", prices: [65536, 98304, 131072] },
-  { id: "frappe", label: "Clavier", color: "#f0883e", prices: [65536, 98304, 131072] },
-  { id: "curseur", label: "Curseur", color: "#3fb950", prices: [32768, 49152, 65536] },
-  { id: "push", label: "Push", color: "#a371f7", prices: [32768, 49152, 65536] },
+export const SLOTS: { id: Slot; label: string; color: string; prices: [number, number, number, number] }[] = [
+  { id: "decor", label: "Décor", color: "#f0b429", prices: [131072, 196608, 262144, 327680] },
+  { id: "theme", label: "Grille", color: "#58a6ff", prices: [65536, 98304, 131072, 163840] },
+  { id: "frappe", label: "Clavier", color: "#f0883e", prices: [65536, 98304, 131072, 163840] },
+  { id: "combo", label: "Combo", color: "#ff6b3d", prices: [32768, 49152, 65536, 81920] },
+  { id: "curseur", label: "Curseur", color: "#3fb950", prices: [32768, 49152, 65536, 81920] },
+  { id: "push", label: "Push", color: "#a371f7", prices: [32768, 49152, 65536, 81920] },
+  { id: "merge", label: "Merge", color: "#ffd866", prices: [65536, 98304, 131072, 163840] },
+  { id: "cascade", label: "Cascade", color: "#d2a8ff", prices: [32768, 49152, 65536, 81920] },
 ];
 
 export const UNIS: { id: Uni; name: string }[] = [
@@ -41,30 +51,91 @@ export const UNIS: { id: Uni; name: string }[] = [
   { id: "prod", name: "Prod" },
   { id: "os98", name: "Bureau 98" },
   { id: "zero", name: "Zero-day" },
+  { id: "kernel", name: "Kernel" },
 ];
 
+export interface Won {
+  id: WonUni;
+  name: string;
+  /** L'examen qui le donne : son indice dans GRADE_DEFS. */
+  grade: number;
+  bg: string;
+  c1: string;
+  c2: string;
+}
+/** #551 Dans l'ordre des examens. */
+export const WON: Won[] = [
+  { id: "silicium", name: "Silicium", grade: 3, bg: "#04130f", c1: "#5dffd0", c2: "#c9a44a" },
+  { id: "reseau", name: "Réseau", grade: 6, bg: "#041022", c1: "#4fd8ff", c2: "#ffd866" },
+  { id: "ia", name: "IA", grade: 9, bg: "#100a1f", c1: "#c58bff", c2: "#ff6ad5" },
+  { id: "quantique", name: "Quantique", grade: 12, bg: "#07060f", c1: "#3ff0d0", c2: "#ff5fa2" },
+];
+export const wonById = (id: string) => WON.find((u) => u.id === id);
+/** L'univers que donne cet examen, s'il en donne un. */
+export const wonAt = (grade: number) => WON.find((u) => u.grade === grade);
+
+/**
+ * #552 Le look affiché : le choix fait dans le profil (« none » : aucun), sinon le dernier univers branché en entier
+ * (`auto`, ou celui branché en ce moment pour qui l'a branché avant les looks). Jamais un univers pas encore gagné.
+ */
+export function activeLook(chosen: string | undefined, auto: string | undefined, current: Uni | null, owned: readonly WonUni[]): Won | undefined {
+  const id = chosen ?? auto ?? current;
+  return owned.find((u) => u === id) && wonById(id!);
+}
+
+/** Les signes de l'univers Kernel : ni lettre ni chiffre, dans une case vide on les prendrait pour une réponse. */
+export const SYMBOLS = "{}[]();<>=+*/&!#$%?~^:@_";
+
 const CHIPS: Record<Slot, [string, string][]> = {
-  decor: [["Circuit", "Le fond d'origine"], ["Baie", "Une baie de serveurs : un voyant par mot trouvé"], ["Fenêtres", "Des fenêtres grises et une barre de progression"], ["Hexdump", "Un mur d'octets, un de moins par mot trouvé"]],
-  theme: [["Light", "Cases blanches, comme aujourd'hui"], ["Lames", "Chaque case est une lame qui s'allume"], ["Biseau", "Des cases en relief, qui s'enfoncent"], ["Chiffrée", "Des octets à déchiffrer, lettre par lettre"]],
-  frappe: [["Membrane", "Les touches et le son d'origine"], ["Relais", "Des touches d'acier qui claquent"], ["Beige", "Le gros clavier creux du bureau"], ["Décodeur", "Trois bips par touche"]],
-  curseur: [["Bloc", "Le curseur d'origine"], ["Réplicas", "Un curseur dans chaque case du mot"], ["Barre", "Celle du traitement de texte"], ["Prompt", "Celui du terminal"]],
-  push: [["Commits", "Les icônes Git d'origine"], ["Conteneurs", "Tes points partent en conteneurs"], ["Copie", "Tes points se copient, feuille par feuille"], ["Bits", "Tes points partent en 0 et en 1"]],
+  decor: [["Circuit", "Le fond d'origine"], ["Baie", "Une baie de serveurs : un voyant par mot trouvé"], ["Fenêtres", "Des fenêtres grises et une barre de progression"], ["Hexdump", "Un mur d'octets, un de moins par mot trouvé"], ["Pluie", "Une colonne de code s'allume par mot trouvé"]],
+  theme: [["Light", "Cases blanches, comme aujourd'hui"], ["Lames", "Chaque case est une lame qui s'allume"], ["Biseau", "Des cases en relief, qui s'enfoncent"], ["Chiffrée", "Des octets à déchiffrer, lettre par lettre"], ["Glyphes", "Des signes scintillent dans les cases vides"]],
+  frappe: [["Membrane", "Les touches et le son d'origine"], ["Relais", "Des touches d'acier qui claquent"], ["Beige", "Le gros clavier creux du bureau"], ["Décodeur", "Trois bips par touche"], ["Phosphore", "Des touches vertes, un son de goutte"]],
+  combo: [["Flamme", "La flamme d'origine"], ["Surchauffe", "Le processeur chauffe jusqu'au rouge"], ["Sablier", "Il se retourne à chaque palier"], ["Overflow", "Le compteur déborde et sature"], ["Signal", "Une colonne de code qui s'emballe"]],
+  curseur: [["Bloc", "Le curseur d'origine"], ["Réplicas", "Un curseur dans chaque case du mot"], ["Barre", "Celle du traitement de texte"], ["Prompt", "Celui du terminal"], ["Traînée", "Des signes coulent sous la case active"]],
+  push: [["Commits", "Les icônes Git d'origine"], ["Conteneurs", "Tes points partent en conteneurs"], ["Copie", "Tes points se copient, feuille par feuille"], ["Bits", "Tes points partent en 0 et en 1"], ["Code", "Tes points tombent en pluie de symboles"]],
+  merge: [["Branches", "Les branches dorées d'origine"], ["Rollout", "Toute la baie passe au vert"], ["Réussite", "Les cartes rebondissent partout"], ["Root", "Tout l'écran est piraté"], ["Déluge", "La pluie de code emporte la grille"]],
+  cascade: [["Étincelles", "Les explosions d'origine"], ["Dockers", "Les conteneurs s'empilent, puis s'écroulent"], ["Démineur", "Des mines sautent à la chaîne"], ["Virus", "La surcharge saute de case en case"], ["Éclats", "Les croisements éclatent en symboles"]],
 };
 
-export const ITEMS: Item[] = SLOTS.flatMap((s) =>
-  UNIS.map((u, i) => ({ id: u.id, slot: s.id, name: CHIPS[s.id][i][0], line: CHIPS[s.id][i][1], slug: `${s.id}-${u.id}`, price: i ? s.prices[i - 1] : 0 })),
-);
-export const CHIP_COUNT = ITEMS.length;
+/** Décor, grille, clavier, combo, curseur, push, merge, cascade : l'ordre de SLOTS. */
+const WON_CHIPS: Record<WonUni, [string, string][]> = {
+  silicium: [["Salle blanche", "Un cœur du processeur s'allume par mot trouvé"], ["Transistors", "Des composants à broches dorées"], ["Switch", "Un clic mécanique, une LED sous la touche"], ["Turbine", "Le ventilateur accélère et vire au rouge"], ["Sonde", "Des pointes de test encadrent ta case"], ["Électrons", "Tes points filent le long des pistes"], ["Boot", "La puce s'assemble et démarre"], ["Court-circuit", "Des arcs sautent de croisement en croisement"]],
+  reseau: [["Planisphère", "Une ville se connecte par mot trouvé"], ["Nœuds", "Les cases sont les nœuds d'un réseau"], ["Modem", "Deux bips et une onde par touche"], ["Antenne", "Les barres montent, l'antenne émet"], ["Ping", "Une onde part de ta case"], ["Paquets", "Tes points partent en paquets"], ["Tour du monde", "Un ping allume la planète"], ["Broadcast", "Chaque croisement diffuse à tout le réseau"]],
+  ia: [["Couches", "Une couche du modèle s'allume par mot trouvé"], ["Neurones", "Les cases sont des neurones qui s'activent"], ["Synthé", "Une note douce par touche"], ["Courbe d'erreur", "La courbe descend à chaque palier"], ["Attention", "Un anneau d'attention suit ta case"], ["Tokens", "Tes points partent en tokens"], ["Convergence", "Tout le réseau s'illumine"], ["Rétropropagation", "L'impulsion remonte d'un croisement à l'autre"]],
+  quantique: [["Orbites", "Une orbite s'allume par mot trouvé"], ["Superposition", "Les cases vides hésitent entre plusieurs états"], ["Cristal", "La lettre se dédouble et tinte"], ["Atome", "Une orbite de plus à chaque palier"], ["Superposé", "Ta case est à deux endroits à la fois"], ["Photons", "Tes points se téléportent"], ["Intrication", "Toute la grille ne fait plus qu'une"], ["Réaction en chaîne", "Les particules se percutent et éclatent"]],
+};
+
+export const ITEMS: Item[] = SLOTS.flatMap((s, k) => [
+  ...UNIS.map((u, i) => ({ id: u.id, slot: s.id, name: CHIPS[s.id][i][0], line: CHIPS[s.id][i][1], slug: `${s.id}-${u.id}`, price: i ? s.prices[i - 1] : 0, won: false })),
+  ...WON.map((u) => ({ id: u.id, slot: s.id, name: WON_CHIPS[u.id][k][0], line: WON_CHIPS[u.id][k][1], slug: `${s.id}-${u.id}`, price: 0, won: true })),
+]);
+/** Les puces de la boutique ; celles des univers gagnés ne comptent pas dans les compteurs. */
+const SHOP = ITEMS.filter((i) => !i.won);
+export const CHIP_COUNT = SHOP.length;
 
 export const itemOf = (slot: Slot, id: string): Item => ITEMS.find((i) => i.slot === slot && i.id === id) ?? ITEMS.find((i) => i.slot === slot && i.id === "git")!;
 export const itemBySlug = (slug: string) => ITEMS.find((i) => i.slug === slug);
-export const itemsOf = (s: Slot) => ITEMS.filter((i) => i.slot === s);
+export const itemsOf = (s: Slot) => SHOP.filter((i) => i.slot === s);
 export const slotOf = (s: Slot) => SLOTS.find((x) => x.id === s)!;
-export const uniOf = (id: Uni) => UNIS.find((u) => u.id === id)!;
+export const uniOf = (id: Uni): { id: Uni; name: string } => [...UNIS, ...WON].find((u) => u.id === id)!;
 
 export const emptySetup = (): SetupState => ({ owned: {}, plugged: {} });
 
-export const owns = (s: SetupState, it: Item) => it.price === 0 || Object.hasOwn(s.owned, it.slug);
+export const owns = (s: SetupState, it: Item) => (it.price === 0 && !it.won) || Object.hasOwn(s.owned, it.slug);
+
+/** Le tiroir d'un emplacement : les puces gagnées d'abord (la dernière en tête), la boutique, puis celles qu'un examen reste à donner (#578). */
+export function trayOf(s: SetupState, slot: Slot): Item[] {
+  const exam = ITEMS.filter((i) => i.won && i.slot === slot);
+  return [...exam.filter((i) => owns(s, i)).reverse(), ...itemsOf(slot), ...exam.filter((i) => !owns(s, i))];
+}
+
+/** #551 Les puces des univers gagnés avec ce grade. Elles se déduisent du grade : rien à enregistrer, et les joueurs déjà gradés les ont d'office. */
+export const wonSlugs = (grade: number) => ITEMS.filter((i) => i.won && wonById(i.id)!.grade <= grade).map((i) => i.slug);
+
+/** Branche les 8 puces d'un univers d'un coup ; refusé (null) s'il en manque une. */
+export function plugWorld(s: SetupState, id: Uni, at: number): SetupState | null {
+  return SLOTS.reduce<SetupState | null>((n, x) => n && plug(n, itemOf(x.id, id), at), s);
+}
 
 /** Points dépensés : seulement les puces connues (une puce d'un jeu plus récent ne coûte rien ici). */
 export const spent = (s: SetupState) => ITEMS.filter((i) => i.price && Object.hasOwn(s.owned, i.slug)).reduce((n, i) => n + i.price, 0);
@@ -81,20 +152,20 @@ export function pluggedOf(s: SetupState, slot: Slot): Uni {
 
 export const pluggedAll = (s: SetupState): Record<Slot, Uni> => Object.fromEntries(SLOTS.map((x) => [x.id, pluggedOf(s, x.id)])) as Record<Slot, Uni>;
 
-/** L'univers dont les cinq puces sont branchées, sinon null. */
+/** L'univers dont toutes les puces (une par emplacement) sont branchées, sinon null. */
 export function complete(eq: Record<Slot, Uni>): Uni | null {
   const u = eq.decor;
   return SLOTS.every((x) => eq[x.id] === u) ? u : null;
 }
 
-export const countOwned = (s: SetupState) => ITEMS.filter((i) => owns(s, i)).length;
+export const countOwned = (s: SetupState) => SHOP.filter((i) => owns(s, i)).length;
 
 /** Une puce verrouillée est à portée. */
-export const affordable = (total: number, s: SetupState) => ITEMS.some((i) => !owns(s, i) && i.price <= balance(total, s));
+export const affordable = (total: number, s: SetupState) => SHOP.some((i) => !owns(s, i) && i.price <= balance(total, s));
 
 /** Débloque une puce ; refusé (null) si elle l'est déjà ou si les points manquent. */
 export function unlock(s: SetupState, it: Item, total: number, at: number): SetupState | null {
-  if (owns(s, it) || it.price > balance(total, s)) return null;
+  if (it.won || owns(s, it) || it.price > balance(total, s)) return null;
   return { ...s, owned: { ...s.owned, [it.slug]: at } };
 }
 

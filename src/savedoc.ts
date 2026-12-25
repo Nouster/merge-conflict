@@ -4,10 +4,10 @@ import { parseDefis } from "./defiscore";
 import { IS_DEVELOP } from "./env";
 import type { HotfixState } from "./hotfixcore";
 import { applyPrefs, getPrefs, setPrefs } from "./settings";
-import { SAVE_SCHEMA, canonical, parseSaveDoc, saveBonus, type Choices, type Latest, type SaveDoc } from "./synccore";
+import { SAVE_SCHEMA, canonical, capPaused, parseSaveDoc, saveBonus, type Choices, type Latest, type SaveDoc } from "./synccore";
 import { forgetSync, loadSync, lsKey, readJson, saveSync, writeJson, type StampKey } from "./syncstate";
-import { loadSetup, saveSetup } from "./setupkit";
-import { clearGridSaves, loadHistory, saveHistory, syncPointsSeen } from "./storage";
+import { storedSetup, writeStoredSetup } from "./setupkit";
+import { applyExams, applyPaused, clearGridSaves, collectPaused, loadHistory, loadRefusals, saveHistory, syncPointsSeen } from "./storage";
 
 const obj = (x: unknown): Record<string, unknown> => (x && typeof x === "object" && !Array.isArray(x) ? (x as Record<string, unknown>) : {});
 const get = (name: string) => readJson<unknown>(name, null);
@@ -46,10 +46,14 @@ export function collect(): SaveDoc {
   const choice = <T>(key: StampKey, v: T, isDefault: boolean): Latest<T> | undefined => (key in stamps ? { v, at: stamps[key] } : isDefault ? undefined : { v, at: 0 });
   const name = typeof profile.name === "string" ? profile.name : "";
   const avatar = typeof profile.avatar === "string" ? profile.avatar : null;
+  const look = typeof profile.look === "string" ? profile.look : "";
+  const autoLook = typeof profile.autoLook === "string" ? profile.autoLook : "";
   const head = rawText("head:v1");
   const choices: Choices = {
     name: choice("name", name, !name),
     avatar: choice("avatar", avatar, !avatar),
+    look: look ? choice("look", look, false) : undefined,
+    autoLook: autoLook ? choice("autoLook", autoLook, false) : undefined,
     vibrations: choice("vibrations", prefs.vibrations, prefs.vibrations),
     reducedMotion: choice("reducedMotion", prefs.reducedMotion, !prefs.reducedMotion),
     hintsOff: choice("hintsOff", help.hintsOff === true, help.hintsOff !== true),
@@ -81,13 +85,15 @@ export function collect(): SaveDoc {
     choices,
     headBy,
     history: loadHistory(),
-    setup: loadSetup(),
+    setup: storedSetup(),
+    pending: collectPaused(),
+    exams: loadRefusals(),
   });
   if (parsed.status !== "ok") throw new Error("progression illisible");
-  return parsed.save;
+  return { ...parsed.save, pending: capPaused(parsed.save.pending) };
 }
 
-/** Écrit une sauvegarde fusionnée sur l'appareil. Volume, notifications, branches pliées et grille en cours ne bougent pas. */
+/** Écrit une sauvegarde fusionnée sur l'appareil. Volume, notifications et branches pliées ne bougent pas. */
 export function apply(doc: SaveDoc) {
   const before = loadSync();
   if (doc.resets > before.resets) clearGridSaves(); // remise à zéro faite ailleurs : une grille entamée n'a plus de sens
@@ -96,9 +102,11 @@ export function apply(doc: SaveDoc) {
   const seen = obj(get("home-seen:v1"));
   const homeSeen = Object.fromEntries(Object.entries(doc.grids).flatMap(([id, g]) => (canonical(local[id]) === canonical(g) ? (seen[id] ? [[id, seen[id]]] : []) : [[id, g]])));
   writeJson("home-seen:v1", homeSeen);
+  applyPaused(doc.pending);
+  applyExams(doc.exams, doc.grade);
   syncPointsSeen(doc.grids);
   saveHistory(doc.history);
-  saveSetup(doc.setup);
+  writeStoredSetup(doc.setup);
   writeJson("progress:v1", doc.grids);
   writeJson("notions:v1", doc.unlocked);
   writeJson("notions-read:v1", doc.read);
@@ -114,7 +122,7 @@ export function apply(doc: SaveDoc) {
 
   const c = doc.choices;
   const profile = obj(get("profile:v1"));
-  writeJson("profile:v1", { ...profile, ...(c.name ? { name: c.name.v } : {}), ...(c.avatar ? { avatar: c.avatar.v ?? undefined } : {}) });
+  writeJson("profile:v1", { ...profile, look: c.look?.v, autoLook: c.autoLook?.v, ...(c.name ? { name: c.name.v } : {}), ...(c.avatar ? { avatar: c.avatar.v ?? undefined } : {}) });
   setPrefs({ ...(c.vibrations ? { vibrations: c.vibrations.v } : {}), ...(c.reducedMotion ? { reducedMotion: c.reducedMotion.v } : {}) });
   applyPrefs();
   const help = obj(get("onboarding:v1"));

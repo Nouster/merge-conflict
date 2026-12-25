@@ -107,7 +107,7 @@ export const SEEN_TIPS: [label: string, tip: Tip][] = [
   ["niveau 3", GAME_TIPS.niveau3],
   ["notion", EXTRA_TIPS.notion],
   ["linter", EXTRA_TIPS.linter],
-  ["vrai ou faux", EXTRA_TIPS.defis],
+  ["quiz des notions", EXTRA_TIPS.defis],
   ["défi", EXTRA_TIPS["defi-envoi"]],
   ["résultat du défi", EXTRA_TIPS["defi-resultat"]],
   ["hotfix", EXTRA_TIPS.hotfix],

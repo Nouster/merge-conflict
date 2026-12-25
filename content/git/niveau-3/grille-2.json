@@ -3,7 +3,7 @@
   "level": 3,
   "title": "Sous le capot",
   "branch": "docs/interne",
-  "seed": 4,
+  "seed": 11,
   "dense": true,
   "mystery": {
     "answer": "SNAPSHOT",
@@ -13,110 +13,146 @@
   "words": [
     {
       "answer": "BLOB",
-      "clue": "Objet Git qui contient le contenu d'un fichier, sans son nom ni son dossier.",
-      "alt": ["`git cat-file -p` en affiche le contenu : deux fichiers identiques partagent le même."],
+      "clue": "`$ git ls-tree HEAD\n100644 ___ 3b18e5  pom.xml`",
+      "alt": [
+        "`$ git cat-file -t HEAD:README.md\n___`"
+      ],
       "fact": "Son nom vient de « binary large object » : Git ne stocke que le contenu, pas le nom."
     },
     {
       "answer": "TREE",
-      "clue": "Objet Git qui représente un dossier : des noms vers des blobs et des sous-dossiers.",
-      "alt": ["`git ls-___ HEAD` affiche celui du dernier commit."],
+      "clue": "`$ git cat-file -p HEAD\n___ 4b825d\nauthor Ada <ada@ex.fr>`",
+      "alt": [
+        "`git ls-___ -r HEAD`"
+      ],
       "fact": "Un commit pointe vers un seul, celui du dossier racine."
     },
     {
-      "answer": "DAG",
-      "clue": "Historique de Git : un graphe orienté sans cycle, chaque commit pointant vers ses parents.",
-      "alt": ["On ne peut jamais remonter d'un commit à lui-même : aucun cycle."],
-      "fact": "C'est ce qui permet à Git de calculer vite un ancêtre commun."
+      "answer": "HEAD",
+      "clue": "`git log ___~3..___`",
+      "alt": [
+        "`git reset --hard ___~1`"
+      ],
+      "fact": "Quand HEAD désigne un commit au lieu d'une branche, on est en « detached HEAD » : un nouveau commit n'appartient à aucune branche."
     },
     {
-      "answer": "PACKFILE",
-      "clue": "Fichier unique où Git regroupe et compresse de nombreux objets pour gagner de la place.",
-      "alt": ["Dans `.git/objects/pack/` : les objets proches y sont stockés comme des différences."],
-      "fact": "`git gc` les crée ; un `push` ou un `fetch` en envoie un aussi."
+      "answer": "UPSTREAM",
+      "clue": "`git push --set-___ origin main`",
+      "alt": [
+        "`git branch --set-___-to=origin/main`"
+      ],
+      "fact": "Une fois l'upstream défini, un simple `git pull` ou `git push` sait quelle branche distante viser."
     },
     {
-      "answer": "PLUMBING",
-      "clue": "Commandes de bas niveau de Git, comme `cat-file`, que les scripts utilisent.",
-      "alt": ["Par opposition aux commandes courantes, elles ont une sortie stable pour les programmes."],
-      "fact": "Les commandes de tous les jours reposent toutes sur elles."
+      "answer": "HASH",
+      "clue": "`git ___-object README.md`",
+      "alt": [
+        "`git cat-file -t <___>`"
+      ],
+      "fact": "Deux fichiers au contenu identique ont le même hash : Git ne les stocke qu'une fois."
     },
     {
-      "answer": "PORCELAINE",
-      "clue": "Commandes de haut niveau de Git, faites pour les humains : `commit`, `status`, `switch`.",
-      "alt": ["Leur sortie peut changer d'une version à l'autre : on ne la lit pas depuis un script."],
-      "fact": "Beaucoup acceptent `--porcelain` pour obtenir un format stable quand même."
+      "answer": "CONFIG",
+      "clue": "`git ___ --global user.name \"Ada\"`",
+      "alt": [
+        "`$ cat .git/___\n[core]\n    bare = false`"
+      ],
+      "fact": "Trois niveaux se superposent, système, global et dépôt : le plus proche du dépôt l'emporte."
     },
     {
       "answer": "DANGLING",
-      "clue": "Se dit d'un commit ou d'un objet que plus aucune branche ni tag n'atteint.",
-      "alt": ["`git fsck --lost-found` les retrouve : ils survivent un temps avant le nettoyage."],
+      "clue": "`$ git fsck\n___ commit 4e2a9c`",
+      "alt": [
+        "`$ git fsck --lost-found\n___ blob 3b18e5`"
+      ],
       "fact": "Ce qui reste dans cet état est retrouvable avec `reflog` tant que `gc` ne l'a pas supprimé."
     },
     {
       "answer": "PICKAXE",
-      "clue": "`git log -S\"mot\"` : cherche les commits qui ont ajouté ou retiré cette chaîne.",
-      "alt": ["On l'appelle la « pioche » : elle fouille l'historique plutôt que les fichiers actuels."],
+      "clue": "`git log -S\"tva\" --___-all`",
+      "alt": [
+        "`git log -S\"tva[0-9]\" --___-regex`"
+      ],
       "fact": "`-G` fait la même chose avec une expression régulière."
     },
     {
       "answer": "LOOSE",
-      "clue": "Objet Git rangé seul dans un fichier, avant d'être regroupé dans un packfile.",
-      "alt": ["Dans `.git/objects/ab/cdef...` : les deux premiers caractères du hash forment le dossier."],
+      "clue": "`git config core.___Compression 1`",
+      "alt": [
+        "`git config core.___Compression 9`"
+      ],
       "fact": "Un dépôt qui en a trop devient lent : `git gc` les regroupe."
     },
     {
-      "answer": "ANNOTE",
-      "clue": "Tag complet, avec auteur, date et message : `git tag -a v1.0 -m \"Première version\"`.",
-      "alt": ["Contrairement au tag léger, c'est un objet à part entière, que l'on peut signer."],
-      "fact": "`git describe` ne voit par défaut que ceux-là, pas les tags légers."
+      "answer": "PRUNE",
+      "clue": "`git fetch --___`",
+      "alt": [
+        "`git remote ___ origin`"
+      ],
+      "fact": "Sans lui, les branches supprimées sur le serveur restent visibles en `origin/...` chez toi."
     },
     {
-      "answer": "ANCETRE",
-      "clue": "`git merge-base A B` le trouve : le dernier commit que les deux branches partagent.",
-      "alt": ["Dans le graphe, c'est le point d'où partent les deux lignes."],
-      "fact": "Sans lui, une fusion ne saurait pas qui a modifié quelle ligne."
+      "answer": "INDEX",
+      "clue": "`$ ls .git\nHEAD  config  ___  objects  refs`",
+      "alt": [
+        "`$ git add .\nfatal: Unable to create\n'.git/___.lock': File exists.`"
+      ],
+      "fact": "C'est lui qui permet de ne committer qu'une partie des modifications d'un fichier, avec `git add -p`."
     },
     {
       "answer": "REFS",
-      "clue": "Fichiers de hash : `.git/___/heads/main` est le pointeur de la branche.",
-      "alt": ["Branches, tags et dépôts distants ne sont que des noms qui désignent un commit."],
+      "clue": "`$ cat .git/HEAD\nref: ___/heads/main`",
+      "alt": [
+        "`$ ls .git/___\nheads  remotes  tags`"
+      ],
       "fact": "`git update-ref` les modifie directement, sans passer par `branch`."
     },
     {
       "answer": "BARE",
-      "clue": "Dépôt sans arbre de travail : il ne contient que les objets et les références.",
-      "alt": ["On le crée avec `git init --___`, pour un serveur qui reçoit sans modifier de fichiers."],
+      "clue": "`git init --___ depot.git`",
+      "alt": [
+        "`$ git config core.___\ntrue`"
+      ],
       "fact": "Il est identique au contenu du dossier `.git` d'un dépôt ordinaire."
     },
     {
       "answer": "SHALLOW",
-      "clue": "Dépôt à l'historique tronqué : un fichier `.git/___` liste les commits où il s'arrête.",
-      "alt": ["On le crée avec `--depth` ; on peut ensuite récupérer tout le reste."],
+      "clue": "`$ git rev-parse --is-___-repository\ntrue`",
+      "alt": [
+        "`git fetch --un___`"
+      ],
       "fact": "Les commits à la frontière n'ont plus de parents dans ce dépôt."
     },
     {
       "answer": "MIRROR",
-      "clue": "Copie complète des références d'un dépôt, y compris les branches de suivi.",
-      "alt": ["`git clone --___` crée un dépôt nu avec toutes les références."],
+      "clue": "`git clone --___ <url>`",
+      "alt": [
+        "`git push --___ <url>`"
+      ],
       "fact": "Un `push --___` écrase tout ce qui existe à destination."
     },
     {
       "answer": "TRACKING",
-      "clue": "Lien entre une branche locale et la branche distante qu'elle suit : `branch.main.remote`.",
-      "alt": ["Enregistré dans `.git/config`, il permet à `git pull` de savoir d'où récupérer."],
+      "clue": "`$ git branch -r -d origin/x\nDeleted remote-___ branch origin/x`",
+      "alt": [
+        "`$ git branch -r -D origin/old\nDeleted remote-___ branch`"
+      ],
       "fact": "`git branch -vv` montre l'avance ou le retard par rapport à elle."
     },
     {
-      "answer": "DIVERGENCE",
-      "clue": "Deux branches qui ont chacune des commits que l'autre n'a pas, après leur ancêtre commun.",
-      "alt": ["Dans le graphe, elle forme un « Y » : une tige, puis deux branches."],
-      "fact": "`git rev-list --left-right --count A...B` compte les commits de chaque côté."
+      "answer": "FETCH",
+      "clue": "`git ___ origin\ngit merge origin/main`",
+      "alt": [
+        "`$ ls .git\n____HEAD  HEAD  config`"
+      ],
+      "fact": "Il met à jour les branches de suivi sans toucher à tes fichiers : on peut regarder avant de fusionner."
     },
     {
       "answer": "REFSPEC",
-      "clue": "`+refs/heads/*:refs/remotes/origin/*` : règle qui dit quoi copier et où le ranger.",
-      "alt": ["Enregistrée dans `.git/config`, elle guide chaque `git fetch`."],
+      "clue": "`error: src ___ main does not\nmatch any`",
+      "alt": [
+        "`fatal: invalid ___ 'main:'`"
+      ],
       "fact": "Le `+` initial autorise les mises à jour qui ne sont pas des avances rapides."
     }
   ]

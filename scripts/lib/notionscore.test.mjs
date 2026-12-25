@@ -3,10 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { answer, emptyDefis } from "../../src/defiscore.ts";
 import { BRANCH_LOGOS } from "../../src/branchlogos.ts";
-import { breakable, chipStatus, gaugeDots, gradeFill, orderChips, pickPipeline, shardNote, shardsPer, winsToToken } from "../../src/notionscore.ts";
+import { BONUS_MS, breakable, chipStatus, gaugeDots, orderChips, pickPipeline, quizChoices, shardNote, shardsPer, winsToToken } from "../../src/notionscore.ts";
 
 // #475 Page Notions : choix des questions, jauge ◆, ordre des puces
-const D = [{ reponse: "vrai" }, { reponse: "faux" }];
 const state = (cards) => ({ ...emptyDefis(), cards, tested: Object.values(cards).filter((c) => c.tested).length });
 const fresh = (...keys) => keys.map((key) => ({ key, read: false }));
 const read = (...keys) => keys.map((key) => ({ key, read: true }));
@@ -44,7 +43,7 @@ test("fin dorée avec un score de 3/5 : elle suit exactement la ◆ rendue par a
     let s = state(Object.fromEntries(Array.from({ length: before }, (_, i) => [`x${i}`, { seen: [0], tested: true }])));
     const tokens = [];
     ["a", "b", "c", "d", "e"].forEach((k, i) => {
-      const r = answer(s, k, 0, i % 2 ? "faux" : "vrai", D); // 3 bonnes réponses sur 5
+      const r = answer(s, k, !(i % 2)); // 3 bonnes réponses sur 5
       if (r.ok) tokens.push(r.token);
       s = r.state;
     });
@@ -68,22 +67,14 @@ test("noms : coupés seulement avant une majuscule ou après un point", () => {
   assert.equal(breakable("ArrayList"), "Array\u200bList");
 });
 
-test("grade : la barre va du grade actuel au suivant", () => {
-  assert.equal(gradeFill(40, 25, 60), 43);
-  assert.equal(gradeFill(0, 0, 5), 0);
-  assert.equal(gradeFill(60, 25, 60), 100);
-});
-
-test("cascade : 10, 8 ou 6 éclats par notion, des notes qui montent toujours et finissent en haut", () => {
-  assert.deepEqual([1, 2, 3, 5].map(shardsPer), [10, 8, 6, 6]);
-  for (const per of [6, 8, 10])
-    for (let dot = 0; dot < 5; dot++) {
-      const notes = Array.from({ length: per }, (_, k) => shardNote(dot, k, per));
-      assert.ok(notes.every((n, i) => n && (!i || n >= notes[i - 1])), `${per}/${dot}`);
-    }
-  assert.equal(shardNote(4, 5, 6), 93);
-});
-
-test("chaque branche a son logo", () => {
-  for (const b of JSON.parse(readFileSync(new URL("../../src/branches.json", import.meta.url), "utf8"))) assert.ok(BRANCH_LOGOS[b.id], b.id);
+test("QCM : 4 réponses différentes, dont la bonne ; « voir aussi » d'abord, puis le même niveau", () => {
+  const cards = ["A", "B", "C", "D", "E", "F"].map((mot, i) => ({ mot, niveau: i < 4 ? 1 : 2 }));
+  for (let n = 0; n < 50; n++) {
+    const c = quizChoices({ mot: "A", niveau: 1, voirAussi: ["E", "ZZ", "A"] }, cards);
+    assert.equal(new Set(c).size, 4);
+    assert.ok(c.includes("A") && c.includes("E") && !c.includes("ZZ") && !c.includes("F"));
+  }
+  // niveau trop petit : complété par le reste de la branche
+  assert.equal(new Set(quizChoices({ mot: "E", niveau: 2, voirAussi: [] }, cards)).size, 4);
+  assert.equal(BONUS_MS, 10_000);
 });

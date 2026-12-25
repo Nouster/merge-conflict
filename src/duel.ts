@@ -4,6 +4,7 @@ import { tipOnce } from "./tips";
 import { screenBar } from "./appbar";
 import { diffLines, duelMessage, ghostFound, ghostMysteryReached, mysteryLine, shortName, type DuelResult, type DuelStatus, type Ghost, fmtSigned, myGap, shareText, verdict } from "./duelcore";
 import { reducedMotion } from "./fx";
+import { button } from "./button";
 import { h } from "./dom";
 import { sound } from "./audio";
 import { octicon } from "./octicons";
@@ -169,8 +170,8 @@ export function duelEnd(r: DuelResult, actions: { rematch: () => void; share: ()
   const buttons = h(
     "div",
     { class: "duel-btns" },
-    h("button", { class: "btn primary", type: "button", onclick: actions.rematch }, "Revanche"),
-    h("button", { class: "btn", type: "button", onclick: actions.share }, "Partager"),
+    button({ model: "primary", text: "git revert", onPress: actions.rematch }).el,
+    button({ model: "secondary", text: "Partager", onPress: actions.share }).el,
   );
   const root = h("section", { class: "duel-end", "aria-label": `Résultat du duel contre ${who}` }, h("div", { class: "diff" }, h("div", { class: "dh" }, `diff --duel ${who}..toi`), ...lines, tot), verdictEl, buttons);
   const steps: HTMLElement[] = [...lines, tot, verdictEl];

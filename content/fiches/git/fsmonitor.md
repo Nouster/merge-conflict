@@ -2,7 +2,7 @@
 mot: FSMONITOR
 titre: fsmonitor
 niveau: 3
-voir_aussi: [MONOREPO, SCALAR, STATUS, MAINTENANCE]
+voir_aussi: [SCALAR, STATUS, MAINTENANCE]
 docs:
   - titre: Documentation Git – git fsmonitor--daemon
     url: https://git-scm.com/docs/git-fsmonitor--daemon

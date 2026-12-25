@@ -10,7 +10,7 @@ import { octicon } from "./octicons";
 import { newPoints, totalPoints, type PointLine } from "./pointscore";
 import { rollAt } from "./seencore";
 import { loadHistory, loadProgress, takePointsSeen, type Progress } from "./storage";
-import { art, loadSetup, slotOf, unlockLines, wallet, type Item } from "./setupkit";
+import { art, storedSetup, slotOf, unlockLines, wallet, type Item } from "./setupkit";
 import type { Grid, Theme } from "./types";
 
 /** Lignes d'historique montrées à la fois. */
@@ -162,7 +162,7 @@ function historyList(first: Grid) {
     ...loadHistory()
       .filter((l) => order.has(l.grid)) // grille retirée du jeu
       .map((l) => ({ at: l.at, i: order.get(l.grid)!.i, row: () => historyRow(l, order.get(l.grid)!.g) })),
-    ...unlockLines(loadSetup()).map(({ it, at }) => ({ at, i: -1, row: () => chipRow(it) })),
+    ...unlockLines(storedSetup()).map(({ it, at }) => ({ at, i: -1, row: () => chipRow(it) })),
   ].sort((a, b) => b.at - a.at || a.i - b.i); // les records d'avant l'historique suivent l'ordre de l'accueil
   if (!lines.length) return h("div", { class: "st-hist st-empty" }, h("p", {}, "Chaque grille finie s'inscrit ici, avec ses points."), goPill(first, "Jouer", `Jouer ${place(first)}`));
   const list = h("div", { role: "list" });

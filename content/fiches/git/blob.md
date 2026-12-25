@@ -2,7 +2,7 @@
 mot: BLOB
 titre: Blob
 niveau: 3
-voir_aussi: [TREE, HASH, PACKFILE, LOOSE]
+voir_aussi: [TREE, HASH, LOOSE]
 docs:
   - titre: Pro Git – Les objets Git
     url: https://git-scm.com/book/fr/v2/Les-tripes-de-Git-Les-objets-de-Git

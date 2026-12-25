@@ -48,7 +48,7 @@ const nat = (x: unknown) => num(x) && (x as number) >= 0;
  * Relit une sauvegarde : renvoie null (grille neuve, sans erreur) si elle est abîmée, d'un autre format,
  * ou ne correspond pas à cette grille (autres cases, autre nombre de mots).
  */
-export function parseSave(raw: unknown, cellKeys: readonly string[], wordCount: number): GameSave | null {
+export function parseSave(raw: unknown, cellKeys: readonly string[], wordCount: number, answers?: ReadonlyMap<string, { answer: string }>): GameSave | null {
   try {
     if (typeof raw !== "object" || raw === null) return null;
     const s = raw as Record<string, unknown>;
@@ -68,6 +68,8 @@ export function parseSave(raw: unknown, cellKeys: readonly string[], wordCount: 
       if (!Array.isArray(c) || c.length !== 3) return null;
       const [value, state, revealed] = c;
       if (typeof value !== "string" || value.length > 1 || !STATES.includes(state as string) || (revealed !== 0 && revealed !== 1)) return null;
+      // #555 Une case acquise qui n'a plus la bonne lettre : les mots de la grille ont changé
+      if (answers && (state === "correct" || state === "revealed") && value !== answers.get(k)?.answer) return null;
       outCells[k] = [value, state as string, revealed];
     }
     const words = s.words;
@@ -108,10 +110,19 @@ export function parseSave(raw: unknown, cellKeys: readonly string[], wordCount: 
 export const worthSaving = (s: GameSave): boolean =>
   s.errors > 0 || s.score !== 0 || s.mysteryFound || s.words.some((w) => w.solved) || Object.values(s.cells).some((c) => c[0] !== "");
 
+/** Ce que le joueur a fait sur la grille (ni le curseur, ni le temps) : sert à savoir s'il a joué depuis. */
+export const progressKey = (s: GameSave): string =>
+  JSON.stringify([
+    s.score,
+    s.mysteryFound,
+    Object.keys(s.cells).sort().map((k) => [k, ...s.cells[k]]),
+    s.words.map((w) => [w.solved, w.wordErrors, w.lastAttempt]),
+  ]);
+
 /** Les sauvegardes de toutes les grilles : un état par identifiant de grille. */
 export type Saves = Record<string, unknown>;
 
-export const withSave = (saves: Saves, id: string, save: GameSave): Saves => ({ ...saves, [id]: save });
+export const withSave = (saves: Saves, id: string, save: unknown): Saves => ({ ...saves, [id]: save });
 export const withoutSave = (saves: Saves, id: string): Saves => {
   const { [id]: _gone, ...rest } = saves;
   return rest;

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { exam, holdAbort, playable } from "./examen-helpers";
 import { guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
 
 // Site de test (build develop) : bandeau visible et progression séparée de la production.
@@ -55,4 +56,73 @@ test("site develop : sauvegarde avec Google ou GitHub (#405)", async ({ page }) 
   const sheet = page.getByRole("dialog", { name: "Sauvegarder ma progression" });
   await expect(sheet.getByRole("button", { name: "Continuer avec GitHub" })).toBeVisible();
   await expect(sheet.getByRole("button", { name: "Continuer avec Google" })).toBeVisible();
+});
+
+test("site develop : le mode test débloque les niveaux et les puces sans rien enregistrer", async ({ page }) => {
+  await page.goto("./#/reglages");
+  const sw = page.getByRole("switch", { name: "Tout débloquer" });
+  await expect(sw).toHaveAttribute("aria-checked", "false");
+  await page.goto("./");
+  await expect(page.locator("[data-locked=true]").first()).toBeVisible();
+  await page.goto("./#/reglages");
+  await sw.click();
+  await expect(sw).toHaveAttribute("aria-checked", "true");
+  await page.goto("./");
+  await expect(page.locator(".gg-row").first()).toBeVisible();
+  await expect(page.locator("[data-locked=true]")).toHaveCount(0);
+  await page.goto("./#/setup");
+  await expect(page.locator(".su-lock")).toHaveCount(0);
+  const owned = await page.evaluate(() => localStorage.getItem("merge-conflict:develop:setup:v1"));
+  expect(owned ?? "").not.toContain("-1");
+});
+
+test("site develop : grade imposé, outils en partie et Hotfix à la demande", async ({ page }) => {
+  await page.goto("./#/reglages");
+  await page.getByRole("switch", { name: "Outils en partie" }).click();
+  await page.getByRole("switch", { name: "Jetons à volonté" }).click();
+  await page.getByRole("switch", { name: "Points à volonté" }).click();
+  await page.getByRole("combobox", { name: "Grade imposé" }).selectOption("3");
+
+  await page.goto("./#/poo/1");
+  await page.getByLabel("Outils de test").click();
+  await page.getByRole("button", { name: "Finir" }).click();
+  await expect(page.locator("dialog.end")).toBeVisible({ timeout: 20000 });
+  const seen = await page.evaluate(() => localStorage.getItem("merge-conflict:develop:grade-seen:v2"));
+  expect(seen).not.toBe("3");
+
+  await page.goto("./#/reglages");
+  await page.getByRole("button", { name: "Lancer un Hotfix" }).click();
+  await expect(page).toHaveURL(/#\/hotfix\/\d+$/);
+  await expect(page.getByLabel("Outils de test")).toBeVisible();
+});
+
+test("site develop : session expirée, proposer de se reconnecter", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  await page.route("**/sw.js", (r) => r.fulfill({ status: 302, headers: { location: "https://login.example/" } }));
+  await page.goto("./");
+  await page.locator(".update-bar").getByRole("button", { name: "Se reconnecter" }).click();
+  await expect(page).toHaveURL(/\?reconnect/);
+});
+
+test("#567 mode test : choisir un grade rouvre son examen, même refusé avant", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  const impose = async (grade: string) => {
+    await page.goto("./#/reglages");
+    await page.getByRole("combobox", { name: "Grade imposé" }).selectOption(grade);
+    await page.goto("./#/");
+  };
+  await impose("Junior");
+  await exam.star(page, 3).click();
+  await page.getByRole("button", { name: "Commencer l'examen Développeur·se" }).click();
+  await playable(page);
+  await holdAbort(page);
+  await page.getByRole("button", { name: "Revenir aux grilles" }).click();
+  await expect(page.getByRole("region", { name: "Examen Développeur·se" })).toBeVisible(); // refusé : l'attente
+
+  await impose("Développeur·se");
+  await expect(exam.star(page, 4)).toBeVisible();
+  await impose("Junior");
+  await expect(exam.star(page, 3)).toBeVisible();
+  // la vraie progression n'a rien vu
+  expect(await page.evaluate(() => localStorage.getItem("merge-conflict:develop:exams:v1"))).toBe("{}");
 });

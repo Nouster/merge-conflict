@@ -64,5 +64,5 @@ test("jouer le duel jusqu'au bout sur téléphone", async ({ page }) => {
   await expect(done.locator(".duel-end")).toBeVisible(); // le récapitulatif arrive après le run de CI
   const box = await done.locator(".duel-end").boundingBox();
   expect(box!.x + box!.width).toBeLessThanOrEqual(360);
-  for (const name of ["Revanche", "Partager"]) expect((await done.getByRole("button", { name }).boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  for (const name of ["git revert", "Partager"]) expect((await done.getByRole("button", { name }).boundingBox())!.height).toBeGreaterThanOrEqual(44);
 });

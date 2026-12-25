@@ -15,10 +15,10 @@ function toast(text: string, below: HTMLElement) {
 }
 
 /** `ready` : faux quand la saisie est bloquée (partie finie, carte ouverte). */
-export function abortButton(ready: () => boolean, abort: () => void) {
+export function abortButton(ready: () => boolean, abort: () => void, what = "la grille", said = "merge annulé · grille remise à zéro") {
   const btn = h(
     "button",
-    { type: "button", class: "abort", "aria-label": "Abandonner la grille (git merge --abort) : maintenir" },
+    { type: "button", class: "abort", "aria-label": `Abandonner ${what} (git merge --abort) : maintenir` },
     h("i", { class: "abort-gauge", "aria-hidden": "true" }),
     h("span", { class: "abort-prompt", "aria-hidden": "true" }, "$"),
     h("span", { class: "abort-cmd" }, h("span", { class: "wide-only" }, "git "), "merge ", h("b", {}, "--abort")),
@@ -32,7 +32,7 @@ export function abortButton(ready: () => boolean, abort: () => void) {
     timer = 0;
     btn.classList.remove("hold");
     vibrate(40);
-    toast("merge annulé · grille remise à zéro", btn);
+    toast(said, btn);
     leaving = window.setTimeout(abort, LEAVE_MS);
   };
   const start = () => {

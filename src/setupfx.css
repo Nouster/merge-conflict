@@ -1,0 +1,42 @@
+/* #530 Setup : les effets des puces Combo, Merge et Cascade, univers par univers. Ceux de Git sont dans style.css. */
+/* 1. Cascade : la case qui s'embrase, le mot relié, puis l'explosion de l'univers */
+.cx-arm.cxw-prod { animation-name: cxa-prod; } @keyframes cxa-prod { to { background-color: #38bdf8; box-shadow: inset 0 0 0 3px #fff, 0 0 16px 5px #38bdf8; } }
+.cx-arm.cxw-os98 { animation-name: cxa-os98; border-radius: 0; } @keyframes cxa-os98 { to { background-color: #ff0000; box-shadow: inset 0 0 0 2px #800000; } }
+.cx-arm.cxw-zero { animation-name: cxa-zero; border-radius: 0; } @keyframes cxa-zero { to { background-color: #c6ff3d; box-shadow: inset 0 0 0 3px #ff4fa0; } }
+.cx-arm.cxw-kernel { animation-name: cxa-kernel; } @keyframes cxa-kernel { to { background-color: #00e05a; box-shadow: inset 0 0 0 3px #eafff0, 0 0 16px 5px #00e05a; } }
+.cx-glow.cxw-prod { background: #38bdf866; box-shadow: inset 0 0 0 2px #38bdf8, 0 0 12px #38bdf8; } .cx-glow.cxw-os98 { border-radius: 0; background: #c0c0c0b0; box-shadow: var(--up); } .cx-glow.cxw-zero { border-radius: 0; background: #ff4fa066; box-shadow: inset 0 0 0 2px #c6ff3d; } .cx-glow.cxw-kernel { background: #00e05a66; box-shadow: inset 0 0 0 2px #5dff9b, 0 0 12px #00e05a; }
+.cxw-ring { box-sizing: border-box; border: 5px solid; border-radius: 50%; } .cxw-box svg, .cxw-mine svg { display: block; width: 100%; height: 100%; } .cxw-box { filter: drop-shadow(0 3px 4px #0009); } .cxw-mine { background: #ff0000; }
+.cxw-tile { display: grid; place-items: center; background: #c0c0c0; box-shadow: var(--up); font: 900 16px/1 Tahoma, Verdana, sans-serif; } .cxw-tile.num { background: #dcdcdc; box-shadow: inset 0 0 0 1px #808080; }
+.cxw-arc, .cxw-arc svg { inset: 0; width: 100%; height: 100%; } .cxw-arc { filter: drop-shadow(0 0 6px #c6ff3d); } .cxw-hex, .cxw-code, .cxw-gl { display: grid; place-items: center; font: 800 16px/1 ui-monospace, Menlo, monospace; }
+.cxw-hex { background: #0b0b0b; color: #c6ff3d; box-shadow: inset 0 0 0 2px #ff4fa0; } .cxw-code { background: #04240f; color: #eafff0; box-shadow: inset 0 0 0 2px #00e05a, 0 0 14px #00e05a; } .cxw-gl { color: #00c853; text-shadow: 0 0 8px #00e05a, 0 0 2px #000; } .cxw-gl.hot { color: #eafff0; }
+
+/* 2. Combo : l'icône de la pastille, par palier (t1 à t4) */
+.flame .cb { display: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 60%; }
+:is([data-combo="prod"], [data-combo="os98"], [data-combo="zero"], [data-combo="kernel"]) .flame > :is(.fl-svg, .sp) { display: none; }
+[data-combo="prod"] .flame .cb-prod, [data-combo="os98"] .flame .cb-os98, [data-combo="zero"] .flame .cb-zero, [data-combo="kernel"] .flame .cb-kernel { display: block; }
+.stat.combo.out .flame .cb { animation: fl-die .6s ease-in both; }
+.stat.combo.t1 { --lv: .3; --heat: #38bdf8; } .stat.combo.t2 { --lv: .55; --heat: #fbbf24; } .stat.combo.t3 { --lv: .8; --heat: #fb923c; } .stat.combo.t4 { --lv: 1; --heat: #ff5d6c; }
+.cb .tc { fill: var(--heat, #fb7185); transition: fill .3s; } .cb .tf { transform: scaleY(var(--lv, 1)); transform-origin: 50% 21px; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.stat.combo.t4 .cb-prod { animation: cb-jit .16s linear infinite; } @keyframes cb-jit { 25% { transform: translateX(-1px); } 75% { transform: translateX(1px); } }
+.stat.combo.surge .cb-os98 { animation: cb-flip .5s cubic-bezier(.5, 0, .3, 1.3); } .stat.combo.t4 .cb-os98 { animation: cb-flip 1.4s cubic-bezier(.7, 0, .3, 1) infinite; } @keyframes cb-flip { 60%, 100% { transform: rotate(180deg); } }
+.flame .cb .lv { opacity: .18; } :is(.t1, .t2, .t3, .t4) .cb .l1, :is(.t2, .t3, .t4) .cb .l2, :is(.t3, .t4) .cb .l3, .t4 .cb .l4 { opacity: 1; }
+.stat.combo.t4 .cb-zero { animation: cb-gl 1.1s steps(1) infinite; } @keyframes cb-gl { 0%, 100% { transform: none; } 12% { transform: translate(-2px, 1px) skewX(-10deg); } 24% { transform: translate(2px, -1px); } 36% { transform: none; } }
+.stat.combo.t4 .cb-kernel .lv { animation: cb-run .64s steps(1) infinite; } .cb-kernel .l3 { animation-delay: .16s !important; } .cb-kernel .l2 { animation-delay: .32s !important; } .cb-kernel .l1 { animation-delay: .48s !important; } @keyframes cb-run { 0% { opacity: 1; fill: #eafff0; } 25%, 100% { opacity: .75; } }
+[data-combo="prod"] .stat.combo:is(.t3, .t4) { background: #4a1620; box-shadow: 0 0 16px #fb718580; } [data-combo="prod"] .stat.combo.t4 strong { color: #ffd0d6; text-shadow: none; }
+[data-combo="os98"] .stat.combo:is(.t3, .t4) { background: #c0c0c0; box-shadow: var(--up); } [data-combo="os98"] .stat.combo:is(.t3, .t4) strong { color: #000; text-shadow: none; }
+[data-combo="zero"] .stat.combo:is(.t3, .t4) { background: #0b0b0b; box-shadow: 0 0 0 1.5px #c6ff3d, 0 0 14px #c6ff3d66; } [data-combo="zero"] .stat.combo.t4 strong { color: #c6ff3d; text-shadow: 2px 0 #ff4fa0; }
+[data-combo="kernel"] .stat.combo:is(.t3, .t4) { background: #04240f; box-shadow: 0 0 16px #00e05a80; } [data-combo="kernel"] .stat.combo:is(.t2, .t3, .t4) strong { color: #b6ffcf; text-shadow: 0 0 10px #00e05a; }
+
+/* 3. Merge final : ce qui se joue entre la chute des lettres et « merged +N » */
+.mfx { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mfx-l { position: absolute; width: 34px; height: 34px; margin: -17px; display: grid; place-items: center; border-radius: 6px; background: #ffd866; color: #0d1117; font: 800 1.25rem var(--mono); box-shadow: 0 0 18px #f0b429; opacity: 0; }
+.mfx-rack { position: absolute; display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 8px; background: #070d18e6; animation: mfx-in .3s both; transition: opacity .5s; } .mfx-rack.off { opacity: 0; } @keyframes mfx-in { from { opacity: 0; } }
+.mfx-rack p { flex: 1; min-height: 0; margin: 0; display: flex; align-items: center; gap: 7px; padding: 0 12px; overflow: hidden; border-radius: 3px; background: #1b2b44; box-shadow: inset 0 0 0 1px #35507a; font: 700 .8rem var(--mono); color: #93abc9; animation: rk-in .28s cubic-bezier(.2, 1.3, .4, 1) backwards; } @keyframes rk-in { from { opacity: 0; transform: translateX(-30px); } }
+.mfx-rack i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 9px #34d399; } .mfx-rack u { flex: 1; height: 3px; border-radius: 2px; background: #34d399; opacity: .5; } .mfx-rack em { font-style: normal; color: #6ee7b7; }
+.mfx-root { position: absolute; padding: 10px 20px; border: 3px solid #c6ff3d; background: #0b0b0b; color: #c6ff3d; font: 900 clamp(1.2rem, 5vw, 2rem) var(--mono); white-space: nowrap; animation: mfx-root .35s cubic-bezier(.2, 1.4, .4, 1) both; } @keyframes mfx-root { from { opacity: 0; transform: translate(-50%, -50%) scale(2.4); } to { transform: translate(-50%, -50%) rotate(-4deg); } }
+
+/* 4. L'aperçu du Setup : la pastille du combo à la place du score, et la case « D », qui ne sert qu'à la cascade */
+.su-screen .su-id { visibility: hidden; } .su-screen.show-cascade .su-id { visibility: visible; } .su-screen .fx-layer { z-index: 4; }
+.su-screen .hud .combo { display: none; } .su-screen.show-combo .hud .combo { display: inline-flex; } .su-screen.show-combo .hud .hc-score { display: none; }
+[data-uni="os98"] .su-screen.show-combo .hud { display: flex; } .art-combo { overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .flame .cb, .flame .cb * { animation: none !important; } }

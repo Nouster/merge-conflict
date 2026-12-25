@@ -2,7 +2,7 @@
 mot: LOOSE
 titre: Objet isolé
 niveau: 3
-voir_aussi: [PACKFILE, BLOB, REPACK, FSCK]
+voir_aussi: [BLOB, REPACK, FSCK]
 docs:
   - titre: Pro Git – Packfiles
     url: https://git-scm.com/book/fr/v2/Les-tripes-de-Git-Packfiles
