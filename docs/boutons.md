@@ -38,6 +38,19 @@ Réservés aux icônes connues de tous : ✕ (fermer), ← (revenir), ‹ › (p
 
 Zone tactile de 48 px, nom lu par les lecteurs d'écran (`aria-label`), place fixe (fermer en haut à droite, revenir en haut à gauche), aucun son.
 
+## Interrupteurs
+
+Pour activer ou couper un réglage (Profil) : l'effet est immédiat. Libellé à gauche, interrupteur à droite (`role="switch"`). L'état se lit à la position, pas seulement à la couleur. Zone tactile de 48 px, clic doux (`type`), sans vibration.
+
+## Survol à la souris (ordinateur)
+
+Sans son ni mouvement. Principal : fond un peu éclairé, bordure plus vive. Événement, Secondaire, Risqué : bordure et fond éclaircis. Discret : texte blanc et souligné. Grisé : aucune réaction.
+
+## Infobulles
+
+- Seulement si le symbole est incompréhensible seul et si le toucher ne fait rien d'autre. Jamais sur un bouton qui a un texte, ni sur ✕, ←, ‹ ›.
+- Toujours le composant d'infobulle existant (compteurs de la grille) : survol à la souris, toucher sur téléphone. Aucune information ne dépend du seul survol. Une infobulle conforme à l'existant ne demande pas de maquette.
+
 ## Protection contre le double appui
 
 Un principal qui apparaît là où le joueur vient d'appuyer (par exemple « grille suivante » après `commit`) ne répond qu'après environ 0,6 s. Pendant ce temps, sa commande s'écrit, sa bordure est grise et les appuis sont ignorés sans son. La durée se règle en jouant.
@@ -67,6 +80,4 @@ Clavier, cases, onglets, puces, connexion Google et GitHub (règles des marques)
 
 À trancher avec le propriétaire avant d'aligner les écrans concernés :
 
-1. Choix à égalité (Vrai/Faux, interrupteurs).
-2. Survol à la souris.
-3. Éviter la dérive : composant unique et test automatique des tailles.
+1. Éviter la dérive : composant unique et test automatique des tailles.
