@@ -38,6 +38,17 @@ Réservés aux icônes connues de tous : ✕ (fermer), ← (revenir), ‹ › (p
 
 Zone tactile de 48 px, nom lu par les lecteurs d'écran (`aria-label`), place fixe (fermer en haut à droite, revenir en haut à gauche), aucun son.
 
+## Survol à la souris (ordinateur)
+
+Sans son ni mouvement. Principal : fond un peu éclairé, bordure plus vive. Événement, Secondaire, Risqué : bordure et fond éclaircis. Discret : texte blanc et souligné. Grisé : aucune réaction.
+
+## Infobulles
+
+- Seulement si le symbole est incompréhensible seul et si le toucher ne fait rien d'autre. Jamais sur un bouton qui a un texte, ni sur ✕, ←, ‹ ›.
+- Ouverture au survol à la souris et au toucher sur téléphone (système des compteurs de la grille). Aucune information ne doit dépendre du seul survol.
+- Retenues : compteurs de la grille, `✓✓○` et barre de couleurs des stats, « ✓ Verified » du classement.
+- Découverte des compteurs : une seule bulle sur la première vraie grille, au premier combo, sous la barre, les quatre compteurs éclairés brièvement : « Score, combo, jetons, erreurs : touche-les pour savoir ce qu'ils veulent dire. » Si la bulle du combo s'affiche au même moment (tutoriel passé), la phrase s'ajoute à la fin de celle-ci.
+
 ## Protection contre le double appui
 
 Un principal qui apparaît là où le joueur vient d'appuyer (par exemple « grille suivante » après `commit`) ne répond qu'après environ 0,6 s. Pendant ce temps, sa commande s'écrit, sa bordure est grise et les appuis sont ignorés sans son. La durée se règle en jouant.
@@ -68,5 +79,4 @@ Clavier, cases, onglets, puces, connexion Google et GitHub (règles des marques)
 À trancher avec le propriétaire avant d'aligner les écrans concernés :
 
 1. Choix à égalité (Vrai/Faux, interrupteurs).
-2. Survol à la souris.
-3. Éviter la dérive : composant unique et test automatique des tailles.
+2. Éviter la dérive : composant unique et test automatique des tailles.
