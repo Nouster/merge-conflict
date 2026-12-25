@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { exam, holdAbort, playable } from "./examen-helpers";
 import { guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
 
 // Site de test (build develop) : bandeau visible et progression séparée de la production.
@@ -101,4 +102,27 @@ test("site develop : session expirée, proposer de se reconnecter", async ({ pag
   await page.goto("./");
   await page.locator(".update-bar").getByRole("button", { name: "Se reconnecter" }).click();
   await expect(page).toHaveURL(/\?reconnect/);
+});
+
+test("#567 mode test : choisir un grade rouvre son examen, même refusé avant", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  const impose = async (grade: string) => {
+    await page.goto("./#/reglages");
+    await page.getByRole("combobox", { name: "Grade imposé" }).selectOption(grade);
+    await page.goto("./#/");
+  };
+  await impose("Junior");
+  await exam.star(page, 3).click();
+  await page.getByRole("button", { name: "Commencer l'examen Développeur·se" }).click();
+  await playable(page);
+  await holdAbort(page);
+  await page.getByRole("button", { name: "Revenir aux grilles" }).click();
+  await expect(page.getByRole("region", { name: "Examen Développeur·se" })).toBeVisible(); // refusé : l'attente
+
+  await impose("Développeur·se");
+  await expect(exam.star(page, 4)).toBeVisible();
+  await impose("Junior");
+  await expect(exam.star(page, 3)).toBeVisible();
+  // la vraie progression n'a rien vu
+  expect(await page.evaluate(() => localStorage.getItem("merge-conflict:develop:exams:v1"))).toBe("{}");
 });

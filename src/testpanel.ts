@@ -3,6 +3,7 @@ import { h } from "./dom";
 import type { Game } from "./game";
 import { GRADES, showPromotion } from "./grades";
 import { testIncident } from "./hotfix";
+import { resetTestExams } from "./storage";
 import { setTestFlag, setTestGrade, testFlag, testGrade, type TestFlag } from "./testmode";
 
 const TOGGLES: [TestFlag, string, string][] = [
@@ -20,7 +21,10 @@ export function testRows(toggle: (label: string, hint: string, get: () => boolea
     ...GRADES.map((g, i) => h("option", { value: String(i) }, g.name)),
   ) as HTMLSelectElement;
   grade.value = String(testGrade() ?? "");
-  grade.addEventListener("change", () => setTestGrade(grade.value === "" ? null : Number(grade.value)));
+  grade.addEventListener("change", () => {
+    setTestGrade(grade.value === "" ? null : Number(grade.value));
+    resetTestExams();
+  });
   const button = (label: string, run: () => void) => h("button", { type: "button", class: "btn", onclick: run }, label);
   return [
     ...TOGGLES.map(([f, label, hint]) => toggle(label, hint, () => testFlag(f), (on) => setTestFlag(f, on))),

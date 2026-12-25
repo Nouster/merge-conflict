@@ -228,7 +228,8 @@ export function clearGridSaves() {
 const EXAMS_KEY = IS_DEVELOP ? "merge-conflict:develop:exams:v1" : "merge-conflict:exams:v1";
 /** #544 Grade imposé du mode test : ses examens restent à part de la progression et ne partent pas avec le compte. */
 const TEST = "test-";
-const examsKey = () => (testGrade() === null ? EXAMS_KEY : "merge-conflict:develop:test-exams:v1");
+const TEST_EXAMS_KEY = "merge-conflict:develop:test-exams:v1";
+const examsKey = () => (testGrade() === null ? EXAMS_KEY : TEST_EXAMS_KEY);
 /** L'examen du grade `i` parmi les parties en pause. */
 export const examSaveId = (i: number) => (testGrade() === null ? examId(i) : `${TEST}${examId(i)}`);
 
@@ -258,6 +259,17 @@ export const loadRefusals = () => readRefusals(EXAMS_KEY);
 /** Les refus de la partie en cours (à part en mode test). */
 export const currentRefusals = () => readRefusals(examsKey());
 export const saveRefusals = (all: Refusals) => writeRefusals(examsKey(), all);
+
+/** #567 Mode test, grade choisi : ses examens repartent de zéro (refus, attente et pauses), sans toucher à la vraie progression. */
+export function resetTestExams() {
+  try {
+    localStorage.removeItem(TEST_EXAMS_KEY);
+    localStorage.removeItem(EXAM_SHOWN_KEY);
+  } catch {
+    /* navigation privée */
+  }
+  writeSaves(Object.fromEntries(Object.entries(readSaves()).filter(([id]) => !id.startsWith(TEST))));
+}
 
 /** Refus d'une sauvegarde fusionnée ; les pauses d'examen qu'ils annulent (ou que le grade dépasse) partent de l'appareil. */
 export function applyExams(all: Refusals, grade: number) {
