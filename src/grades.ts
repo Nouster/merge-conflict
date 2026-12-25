@@ -1,4 +1,5 @@
 // #170 Grades de carrière : débloquer des notions fait monter de Stagiaire à Core maintainer (13 grades, #272), quelle que soit la branche.
+import { testGrade } from "./testmode";
 import { octicon, type Octicon } from "./octicons";
 import { THEMES } from "./config";
 import { FIRST_MASTERED_GRADE, GRADE_DEFS, LAST, countFor, gradeIndex, isMastered, legacyGrade, thresholds, version, versionText } from "./careercore";
@@ -79,7 +80,7 @@ export function gradeState(): GradeState {
   });
   // #189 Un grade obtenu reste acquis : quand une grille gagne des notions (densification) ou que l'échelle change,
   // le joueur ne redescend pas. Seul git reset --hard (resetGrade) le remet à zéro.
-  const index = Math.max(gradeIndex(counts), seen() ?? -1);
+  const index = testGrade() ?? Math.max(gradeIndex(counts), seen() ?? -1);
   return { index, unlocked: found, mastered, total, version: versionText(version(index, counts)), unit: index < FIRST_MASTERED_GRADE ? "découvertes" : "maîtrisées", progress };
 }
 
@@ -130,6 +131,7 @@ export function resetGrade() {
 
 /** Première visite avec cette fonction : le grade déjà atteint compte comme vu (pas de promotion rejouée). */
 export function ensureGradeSeen() {
+  if (testGrade() !== null) return;
   if (seen() !== null) return;
   // #272 Échelle à 13 grades : un joueur qui avait un ancien grade garde au moins le grade de même nom
   let legacy = -1;
@@ -147,6 +149,7 @@ export function ensureGradeSeen() {
  * Renvoie le nouveau grade, ou null.
  */
 export function checkPromotion(opts: PromoOpts = {}): Grade | null {
+  if (testGrade() !== null) return null; // #544 un grade imposé n'est jamais enregistré
   const s = gradeState();
   const before = seen() ?? s.index;
   if (s.index <= before) {

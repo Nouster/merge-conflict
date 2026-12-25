@@ -6,7 +6,7 @@ import type { HotfixState } from "./hotfixcore";
 import { applyPrefs, getPrefs, setPrefs } from "./settings";
 import { SAVE_SCHEMA, canonical, capPaused, parseSaveDoc, saveBonus, type Choices, type Latest, type SaveDoc } from "./synccore";
 import { forgetSync, loadSync, lsKey, readJson, saveSync, writeJson, type StampKey } from "./syncstate";
-import { saveSetup, storedSetup } from "./setupkit";
+import { storedSetup, writeStoredSetup } from "./setupkit";
 import { applyPaused, clearGridSaves, collectPaused, loadHistory, saveHistory, syncPointsSeen } from "./storage";
 
 const obj = (x: unknown): Record<string, unknown> => (x && typeof x === "object" && !Array.isArray(x) ? (x as Record<string, unknown>) : {});
@@ -100,7 +100,7 @@ export function apply(doc: SaveDoc) {
   applyPaused(doc.pending);
   syncPointsSeen(doc.grids);
   saveHistory(doc.history);
-  saveSetup(doc.setup);
+  writeStoredSetup(doc.setup);
   writeJson("progress:v1", doc.grids);
   writeJson("notions:v1", doc.unlocked);
   writeJson("notions-read:v1", doc.read);

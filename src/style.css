@@ -2682,3 +2682,11 @@ html.reduce-motion .typing.merging .push-bar.nudge { animation: none; opacity: 1
 @media (prefers-reduced-motion: reduce) {
   .abort-cur { animation: none; }
 }
+
+/* #544 Mode test (site develop) */
+.testbar { position: fixed; right: 0; bottom: 45%; z-index: 40; text-align: right; }
+.testbar summary { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 8px 0 0 8px; background: var(--bg2); border: 1px solid var(--bg3); font-size: .75rem; cursor: pointer; opacity: .8; list-style: none; }
+.testbar summary::-webkit-details-marker { display: none; }
+.testbar .btn { display: block; margin: .35rem 0 0 auto; min-height: 44px; font-size: .75rem; }
+.pf-test > .btn { margin-top: .5rem; margin-right: .5rem; }
+.pf-test select { min-height: 44px; background: var(--bg2); color: inherit; border: 1px solid var(--bg3); border-radius: 6px; padding: 0 .5rem; }

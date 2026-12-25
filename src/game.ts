@@ -1,3 +1,4 @@
+import { testFlag } from "./testmode";
 import { abortButton } from "./abortbutton";
 import { Cascade } from "./cascade";
 import type { DuelHud } from "./duel";
@@ -22,7 +23,7 @@ import { comboIcon } from "./combofx";
 import { HIT_AT, flyPoints, mergeFinale } from "./pointsfx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
-import { TOKEN_POINTS, comboReward, lintPrice, openingTokens, tokenRoom } from "./tokencore";
+import { TOKEN_CAP, TOKEN_POINTS, comboReward, lintPrice, openingTokens, tokenRoom } from "./tokencore";
 import { DebugMenu } from "./debugmenu";
 import { comboTip, errorsTip, scoreTip, tokensTip, type HudTip } from "./hudtipcore";
 import { SAVE_VERSION, parseSave, progressKey, worthSaving, type GameSave } from "./savecore";
@@ -266,6 +267,10 @@ export class Game {
     if (saved) this.applySave(saved);
     else if (this.bonusTokens) {
       this.tokens += this.bonusTokens;
+      this.refreshStats();
+    }
+    if (testFlag("infinite-tokens")) {
+      this.tokens = this.tokenSlots = TOKEN_CAP;
       this.refreshStats();
     }
     this.baseline = progressKey(this.snapshot());
@@ -1578,10 +1583,35 @@ export class Game {
       this.showToast(`<span class="danger">Plus assez de jetons de debug.</span>`);
       return false;
     }
-    this.tokens -= cost;
+    if (!testFlag("infinite-tokens")) this.tokens -= cost;
     this.refreshStats();
     sound.sfx("dbg");
     return true;
+  }
+
+  // ───────────────────────────── #544 outils du mode test (site develop) : de vraies résolutions, donc de vrais effets
+
+  /** Résout le prochain mot comme s'il avait été tapé juste (combo, cascade). */
+  testSolveWord() {
+    if (this.finished || this.frozen) return;
+    const from = this.current.word;
+    const w = [...this.words.slice(from), ...this.words.slice(0, from)].find((x) => !x.solved);
+    if (!w) return;
+    for (const key of w.cells) {
+      const c = this.cells.get(key)!;
+      c.value = c.answer;
+    }
+    this.solve(w);
+  }
+
+  testMerge() {
+    if (!this.hotfix && !this.frozen) this.guessMystery(this.grid.mystery.answer);
+  }
+
+  /** Tous les mots puis le merge final : la fin de grille. */
+  testFinish() {
+    for (let i = this.words.length; i > 0; i--) this.testSolveWord();
+    this.testMerge();
   }
 
   /** Joker « Lettre » ; aussi appelé par le tutoriel git init. */
@@ -1610,7 +1640,7 @@ export class Game {
     if (!typed.length) return this.showToast("Remplis au moins une lettre avant de linter.");
     const price = lintPrice(this.tokens, Boolean(this.hotfix), this.multiplier());
     if (price.tokens > this.tokens) return this.showToast(`<span class="danger">Plus assez de jetons de debug.</span>`);
-    this.tokens -= price.tokens;
+    if (!testFlag("infinite-tokens")) this.tokens -= price.tokens;
     this.score -= price.points;
     w.tokenUsed = true;
     let wrong = 0;

@@ -12,7 +12,7 @@ import { loadOnboarding, saveOnboarding } from "./onboarding";
 import { resetNotions } from "./notions";
 import { resetProgress } from "./storage";
 import { resetSetup } from "./setupkit";
-import { setUnlockAll, unlockAll } from "./testmode";
+import { testRows } from "./testpanel";
 import { applyUni } from "./univers";
 import { pointsCard } from "./pointscard";
 import { careerCard, rankPill, resetGrade } from "./grades";
@@ -348,7 +348,7 @@ function settingsCards() {
     card("aide", "[aide]", toggle("Bulles d'aide en partie", "Une bulle hint: la première fois qu'une mécanique arrive", () => !loadOnboarding().hintsOff, (on) => saveOnboarding({ hintsOff: !on }))),
     card("notifications", "[notifications]", notificationsRow()),
     // #544 site de test seulement (absent du build de production)
-    IS_DEVELOP ? card("test", "[mode test]", toggle("Tout débloquer", "Niveaux, fiches, Hotfix et puces du Setup", unlockAll, setUnlockAll)) : null,
+    IS_DEVELOP ? card("test", "[mode test]", ...testRows(toggle)) : null,
     onlineCard(),
     aboutCard(), // toujours avant la zone danger, qui reste la dernière
     h("section", { class: "pf-card pf-danger-card", "aria-labelledby": "pf-danger" }, h("h2", { id: "pf-danger", class: "pf-sec" }, "[danger]"), resetRow()),
