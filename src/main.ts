@@ -1,6 +1,7 @@
 import "./style.css";
 import "./setup.css";
 import "./setupfx.css";
+import "./exam.css";
 import { setupPage, setupButton } from "./setuppage";
 import { dress, kit } from "./setupkit";
 import { applyUni, seedCells } from "./univers";
@@ -46,6 +47,8 @@ import { installButton, startInstall } from "./install";
 import { closeBubble, gameTips, tipOnce } from "./tips";
 import { needsInit, loadOnboarding } from "./onboarding";
 import { playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
+import { openExam, type ExamRun } from "./exam";
+import { countForExam, examCard, examRow } from "./examcard";
 import { HotfixRun, graphIncidents, hotfixHome, markShown, openHotfix, syncHotfix } from "./hotfix";
 import type { Grid, Result } from "./types";
 import { migrateWordHistory } from "./wordhistory";
@@ -65,6 +68,7 @@ startOffline();
 startInstall();
 let game: Game | null = null;
 let hotfix: HotfixRun | null = null;
+let exam: ExamRun | null = null;
 let homeWatch = 0;
 
 let lastHash = location.hash;
@@ -81,6 +85,12 @@ function route() {
   applyUni();
   hotfix?.destroy();
   hotfix = null;
+  document.querySelectorAll(".exam-ov").forEach((el) => el.remove());
+  if (exam) {
+    exam.destroy(); // #550 quitter un examen le met en pause
+    exam = null;
+    void requestSync(false);
+  }
   closeBubble(); // #174 une bulle appartient à son écran
   document.querySelector(".ib-overlay")?.remove();
   if (game) {
@@ -98,6 +108,7 @@ function route() {
   const duelCode = parseDuelHash(location.hash);
   if (hf) playHotfix(Number(hf[1]));
   else if (duelCode) openDuel(duelCode);
+  else if (location.hash === "#/examen") playExam();
   else if (location.hash === "#/init") init();
   else if (grid) play(grid);
   else if (location.hash === "#/notions") notions();
@@ -162,6 +173,20 @@ function playHotfix(n: number) {
     history.replaceState(null, "", "#/");
     home();
   }
+}
+
+/** #550 Lance ou reprend l'examen du grade suivant ; s'il n'est pas ouvert, retour à l'accueil. */
+function playExam() {
+  document.title = `${IS_DEVELOP ? "[develop] " : ""}Examen · Merge Conflict`;
+  sound.leaveMusic();
+  exam = openExam(app, () => void requestSync(false));
+  if (exam) {
+    if (IS_DEVELOP) testGameBar(exam.game, app, true);
+    dress(app.querySelector<HTMLElement>(".game") ?? app);
+    return;
+  }
+  history.replaceState(null, "", "#/");
+  home();
 }
 
 /** #174 git init : le tutoriel (premier lancement, ou git init --replay). */
@@ -430,7 +455,7 @@ function home() {
       "main",
       { class: "home" },
       hero,
-      nextGradeBlock(),
+      examCard() ?? nextGradeBlock(),
       themes,
       // Google OAuth attend un lien vers la politique de confidentialité depuis l'accueil
       h("p", { class: "muted small pf-foot" }, h("a", { href: "./confidentialite.html" }, "Confidentialité")),
@@ -535,6 +560,7 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
   const duelCode = ghost?.code;
   if (!duelCode) clearGridSave(grid.id); // #273 grille finie : plus rien à reprendre (un duel ne touche pas à la partie en cours)
   const { newBest } = saveResult(grid.id, r, ghost?.owner);
+  countForExam(grid.id); // #550 après un examen refusé
   void requestSync(false); // #405 git push de la progression, sans rien montrer sur l'écran de fin
   const sent = queueResult(grid.id, r, duelCode); // #347 le run part au classement (gardé hors ligne s'il ne peut pas partir)
   releaseDefis(); // #214 les fiches ratées reviennent à cette fin de grille
@@ -573,6 +599,9 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
     replay: () => route(),
     notions: { fresh: fresh.length, open: () => saveBranch(grid.theme) },
   });
+  // #550 L'examen suivant est ouvert, ou il manque encore des grilles pour un nouvel essai
+  const row = examRow();
+  if (row) page.el.querySelector(".end-side")!.prepend(row);
   app.replaceChildren(page.el);
   page.el.show();
   page.el.querySelector<HTMLElement>(".end-main")?.focus({ preventScroll: true }); // show() donne le focus à « ‹ »
@@ -636,7 +665,7 @@ window.addEventListener("hashchange", route);
 developBanner();
 // #405 Avant le premier écran : un retour de Google ou GitHub est lu dans l'adresse, puis elle est nettoyée
 const saveReady = startSave(function refresh() {
-  if ((game && !game.stale()) || hotfix) return; // le prochain écran lira la progression à jour
+  if ((game && !game.stale()) || hotfix || exam) return; // le prochain écran lira la progression à jour
   if (duelResultsBusy() || document.querySelector("dialog[open], .ab-menu")) window.setTimeout(refresh, 1000);
   else route();
 });

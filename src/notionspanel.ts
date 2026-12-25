@@ -82,7 +82,7 @@ export function notionsHead(): HTMLElement {
       h("div", { class: "np-gtext" }, h("b", { style: `color: ${color}` }, cur?.name ?? "Sans grade"), h("b", { style: `color: ${next.color}` }, next.name)),
       h(
         "div",
-        { class: "np-gline", role: "img", "aria-label": `Prochain grade : ${next.name}, encore ${left} notion${many} ${unit}` },
+        { class: "np-gline", role: "img", "aria-label": `Prochain grade : ${next.name}, ${left ? `encore ${left} notion${many} ${unit}` : "seuil atteint"}` },
         h("span", { class: "np-dia full" }),
         h("span", { class: "np-gbar" }, h("i", { style: `width: ${fill}%` })),
         h("span", { class: "np-dia", style: `border-color: ${next.color}` }),

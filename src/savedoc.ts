@@ -7,7 +7,7 @@ import { applyPrefs, getPrefs, setPrefs } from "./settings";
 import { SAVE_SCHEMA, canonical, capPaused, parseSaveDoc, saveBonus, type Choices, type Latest, type SaveDoc } from "./synccore";
 import { forgetSync, loadSync, lsKey, readJson, saveSync, writeJson, type StampKey } from "./syncstate";
 import { storedSetup, writeStoredSetup } from "./setupkit";
-import { applyPaused, clearGridSaves, collectPaused, loadHistory, saveHistory, syncPointsSeen } from "./storage";
+import { applyExams, applyPaused, clearGridSaves, collectPaused, loadHistory, loadRefusals, saveHistory, syncPointsSeen } from "./storage";
 
 const obj = (x: unknown): Record<string, unknown> => (x && typeof x === "object" && !Array.isArray(x) ? (x as Record<string, unknown>) : {});
 const get = (name: string) => readJson<unknown>(name, null);
@@ -83,6 +83,7 @@ export function collect(): SaveDoc {
     history: loadHistory(),
     setup: storedSetup(),
     pending: collectPaused(),
+    exams: loadRefusals(),
   });
   if (parsed.status !== "ok") throw new Error("progression illisible");
   return { ...parsed.save, pending: capPaused(parsed.save.pending) };
@@ -98,6 +99,7 @@ export function apply(doc: SaveDoc) {
   const homeSeen = Object.fromEntries(Object.entries(doc.grids).flatMap(([id, g]) => (canonical(local[id]) === canonical(g) ? (seen[id] ? [[id, seen[id]]] : []) : [[id, g]])));
   writeJson("home-seen:v1", homeSeen);
   applyPaused(doc.pending);
+  applyExams(doc.exams, doc.grade);
   syncPointsSeen(doc.grids);
   saveHistory(doc.history);
   writeStoredSetup(doc.setup);

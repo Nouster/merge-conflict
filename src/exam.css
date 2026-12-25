@@ -1,0 +1,119 @@
+/* #550 Examens de promotion. Les cartes reprennent celles du Hotfix (.hf-pr), les boutons suivent docs/boutons.md. */
+
+/* Modèle « Principal terminal » : 56 px, ↵ sur ordinateur et › sur téléphone */
+.cmd-p { min-height: 56px; padding: 6px 10px 6px 14px; box-sizing: border-box; color: #e6edf3; }
+.cmd-p:active { transform: scale(.98); filter: brightness(1.35); }
+.cmd-p[aria-disabled] { border-color: #484f58; box-shadow: none; cursor: default; }
+.cmd-p[aria-disabled]:active { transform: none; filter: none; }
+.cmd-txt { flex: 1; min-width: 0; }
+.cmd-line { display: flex; gap: 9px; font: 700 1rem/1.35 var(--mono); }
+.cmd-ty { min-width: 0; overflow-wrap: anywhere; animation: cmd-type calc(var(--n) * 26ms) steps(var(--n)) both; }
+.cmd-ty b { color: #79c0ff; }
+@keyframes cmd-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.cmd-sub { display: block; margin-top: 2px; font: 400 .8125rem/1.3 var(--mono); color: #9da7b1; }
+.cmd-ent { flex: none; display: grid; place-items: center; width: 34px; height: 30px; border: 1px solid var(--line); border-radius: 6px; font: 600 1.1rem/1 var(--mono); }
+.cmd-ent svg { width: 16px; height: 16px; display: block; }
+.cmd-p.busy .cmd-sub { color: #d2f5da; }
+.k-pc { display: none; }
+@media (hover: hover) and (pointer: fine) { .k-pc { display: inline; } .k-tel { display: none; } }
+.promo.modal .cmd-p { margin-top: .9rem; }
+
+/* Modèle « Événement » : la couleur du grade sur l'étoile seulement */
+.exam-event { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; box-sizing: border-box; margin: 0; padding: 4px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg2); color: var(--text); font: 600 1rem/1.25 var(--sans); text-align: center; cursor: pointer; }
+.exam-event:active { transform: scale(.98); filter: brightness(1.35); }
+.exam-star { flex: none; color: var(--c); font-size: 1.1em; }
+.exam-event.on-home { margin: 0 0 1rem; }
+.exam-event.pop { animation: exam-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+.exam-event.pop .exam-star { animation: exam-star .7s cubic-bezier(.3, 1.6, .5, 1) .45s both; }
+@keyframes exam-in { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+@keyframes exam-star { from { transform: scale(2.4) rotate(-140deg); } }
+
+/* Modèle « Discret » */
+.exam-ghost { min-height: 48px; margin-top: 14px; border: 0; background: none; color: #9da7b1; font: 600 1rem var(--sans); cursor: pointer; }
+@media (min-width: 700px) {
+  .exam-event, .hf-pr .cmd-p { max-width: 360px; }
+  .hf-pr :is(.cmd-p, .exam-ghost) { margin-inline: auto; }
+}
+
+/* Accueil et fin de grille */
+.exam-card { max-width: 760px; margin: 0 0 1rem; padding: 14px 16px 16px; box-sizing: border-box; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg2); }
+.exam-card h2 { margin: 0 0 10px; font: 700 1.25rem/1.25 var(--sans); }
+:is(.exam-card, .exam-rule) h2::before { content: none; }
+.exam-card h2 span { color: var(--c); }
+.exam-left { margin: 0 0 8px; font: 600 .95rem/1.3 var(--sans); color: var(--muted); }
+.exam-hold { min-height: 68px; display: flex; flex-direction: column; justify-content: center; }
+.exam-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: 1rem/1.3 var(--sans); }
+.exam-row > span:not(.wx) { color: var(--muted); font-size: .875rem; }
+
+/* Cartes : le principal reste visible en bas quand la liste défile */
+.exam-ov .hf-pr { max-height: calc(100dvh - 2rem); overflow: auto; box-sizing: border-box; }
+.exam-ov .hf-pr > * { flex: none; }
+.exam-ov .reverted { overflow: hidden; }
+.exam-ov .hf-pm { flex: 0 1 auto; min-height: 96px; max-height: none; }
+.hf-badge.open { background: #238636; }
+.hf-pr.exam-open { border-top: 3px solid #3fb950; }
+.hf-ck.no > span:first-child { color: #ff7b72; }
+.hf-ck.mut > span:first-child { color: var(--muted); }
+.exam-rule { display: flex; gap: 14px; align-items: center; padding: 6px 0; }
+.exam-rule h2 { margin: 0; font: 700 1.25rem/1.2 var(--sans); color: var(--text); }
+.exam-rule p { margin: 4px 0 0; font-size: .95rem; line-height: 1.4; }
+.exam-ic { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--bg)); }
+.exam-ic svg { width: 26px; height: 26px; }
+.exam-w { flex: none; width: 100%; min-height: 48px; align-items: center; padding: 4px 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
+.exam-w .hf-pmc { flex: 1; }
+.exam-w:hover b { text-decoration: underline; }
+.exam-w code, .exam-code :is(.clue-list, .hf-clue) code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Partie : l'écran du jeu, sans score, combo, jetons, anecdote ni git log */
+.game.exam .hf-ref { color: var(--ex); }
+.game.exam :is(.hc-score, .hc.combo, .hc-tok, .clue-foot, .factcard, .log-wrap) { display: none; }
+.game.exam .hf-ring { animation: none; }
+.game.exam.hot .hf-ring { animation: hf-beat .5s ease-in-out infinite; }
+.game.exam .hf-ring circle.fg { stroke: var(--ex); }
+.game.exam.hot .hf-ring circle.fg { stroke: #f85149; }
+.game.exam .grid-wrap { padding: 14px 5px; border: 1px solid color-mix(in srgb, var(--ex) 40%, transparent); border-radius: 14px; background: color-mix(in srgb, var(--ex) 14%, var(--bg)); }
+.game.exam .grid-wrap :is(.board-wrap, .grid) { background: transparent; }
+.exam-chip { display: inline-flex; align-items: center; gap: 6px; color: var(--ex); font-weight: 700; }
+.exam-chip span { display: inline-flex; }
+.exam-chip svg { width: 15px; height: 15px; }
+.exam-max { color: var(--muted); }
+.game.exam.exam-arch .num { display: none; }
+.game.exam .hf-clue { display: inline; }
+.game.exam .hf-th { margin-right: .4em; }
+.game.exam .typing .clue-text { max-height: 6.4em; }
+/* extraits de code : sur plusieurs lignes, alignés comme dans un éditeur */
+.game.exam.exam-code .clue-text { max-height: none; }
+.game.exam.exam-code .hf-clue code { display: block; margin-top: 3px; padding: 6px 9px; font-size: .8125rem; line-height: 1.45; text-align: left; }
+
+/* Profil */
+.career-step.ready { background: rgba(255, 255, 255, .03); border-radius: 8px; padding: .5rem .4rem .6rem; }
+.career-step :is(.exam-event, .wx) { flex-basis: 100%; }
+
+/* carte en attente : le pipeline des grilles à terminer */
+.wx { position: relative; }
+.wx .exam-left { transform-origin: left; width: fit-content; }
+.wx-px { position: absolute; z-index: 3; pointer-events: none; }
+.wx-ring { position: absolute; z-index: 2; border: 3px solid var(--c); border-radius: 50%; pointer-events: none; }
+.wx-pl { display: flex; align-items: center; }
+.wx-n { position: relative; z-index: 1; flex: none; width: 26px; height: 26px; box-sizing: border-box; display: grid; place-items: center; border-radius: 50%; border: 2px solid #6b4a0c; color: #d29922; background: var(--bg2); }
+.wx-n svg { width: 14px; height: 14px; display: block; }
+.wx-n.on { background: var(--c); border: 2px solid var(--c); color: #0d1117; }
+.wx-w { position: relative; flex: 1; height: 3px; background: #30363d; }
+.wx-w i { position: absolute; inset: 0; background: var(--c); transform: scaleX(0); transform-origin: left; }
+.wx-w.on i { transform: none; }
+.wx-w.go i { transform: none; animation: wx-wire .17s linear; }
+.wx-w.go::after { content: ""; position: absolute; top: -4px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 3px var(--c); opacity: 0; animation: wx-spark .17s linear; }
+@keyframes wx-wire { from { transform: scaleX(0); } }
+@keyframes wx-spark { from { left: -6px; opacity: 1; } to { left: 100%; opacity: 1; } }
+/* en attente : l'anneau jaune des étapes de la page Notions ; tous tournent 5 s à l'arrivée, puis seulement le prochain */
+.wx-n:not(.on)::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #d29922; border-top-color: transparent; border-right-color: transparent; opacity: .75; animation: wx-spin 1.25s linear calc(var(--k) * -.16s) 4; }
+.wx-n.next:not(.on)::after { opacity: 1; border-right-color: #d29922; box-shadow: 0 0 9px #d2992299; animation-iteration-count: infinite; }
+.wx-n.run::after { animation-duration: .3s; }
+@keyframes wx-spin { to { transform: rotate(360deg); } }
+.wx-small { display: block; width: 100%; }
+.wx-small .wx-n { width: 20px; height: 20px; }
+.wx-small .wx-n svg { width: 11px; height: 11px; }
+.career-step .wx { flex-basis: 100%; }
+@media (prefers-reduced-motion: reduce) { .wx-n::after { animation: none !important; } }
+.reduce-motion .exam-ov *, .reduce-motion :is(.cmd-ty, .exam-event.pop, .exam-event.pop .exam-star, .game.exam .hf-ring), .reduce-motion .wx-n::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .exam-ov *, .cmd-ty, .exam-event.pop, .exam-event.pop .exam-star, .game.exam .hf-ring { animation: none !important; } }
