@@ -3,8 +3,9 @@
 // - Mise à jour : la nouvelle version s'installe puis attend que le joueur fasse « git pull » (#118).
 // - Le site develop vit sous /develop/, dans la portée du site principal : on ne sert que nos propres fichiers.
 
-/** Source du service worker. `files` : chemins relatifs à sa portée ; `version` : identifiant de la build. */
-export function serviceWorker({ files, version, cacheName }) {
+/** Source du service worker. `files` : chemins relatifs à sa portée ; `version` : identifiant de la build ;
+ * `gated` : le site est derrière une connexion (site de test, Cloudflare Access). */
+export function serviceWorker({ files, version, cacheName, gated = false }) {
   return `// Généré au build : ne pas modifier.
 const VERSION = ${JSON.stringify(version)};
 const CACHE = ${JSON.stringify(cacheName)} + "-" + VERSION;
@@ -12,6 +13,8 @@ const PREFIX = ${JSON.stringify(cacheName)} + "-";
 const FILES = ${JSON.stringify(["./", ...files])};
 const scope = new URL(self.registration.scope);
 const URLS = new Set(FILES.map((f) => new URL(f, scope).href));
+const HOME = new URL("./", scope).href;
+const GATED = ${JSON.stringify(gated)};
 
 self.addEventListener("install", (event) => {
   event.waitUntil(install());
@@ -79,9 +82,22 @@ self.addEventListener("fetch", (event) => {
   url.hash = "";
   url.search = "";
   // Page d'accueil (« / » ou « /index.html ») : celle du cache
-  const key = url.href === new URL("index.html", scope).href ? new URL("./", scope).href : url.href;
+  const key = url.href === new URL("index.html", scope).href ? HOME : url.href;
   if (!URLS.has(key)) return; // pas un fichier de cette version du jeu (ex. le site develop) : réseau
-  event.respondWith(caches.open(CACHE).then((cache) => cache.match(key).then((hit) => (hit && !wrong(key, hit) ? hit : fetch(req)))));
+  const cached = () => caches.open(CACHE).then((cache) => cache.match(key).then((hit) => (hit && !wrong(key, hit) ? hit : fetch(req))));
+  event.respondWith(GATED && req.mode === "navigate" && key === HOME ? signIn(req).then((res) => res ?? cached()) : cached());
 });
+
+// Session expirée : la page servie depuis le cache ne montrerait jamais la connexion, et la recherche de mise à jour
+// (sw.js redirigé) échoue sans bruit. On demande donc au serveur à l'ouverture : redirigé, on suit ; sinon (réponse
+// normale, hors ligne ou réseau lent), la page en cache comme d'habitude, et « git pull » reste le seul passage.
+async function signIn(req) {
+  try {
+    const res = await Promise.race([fetch(req), new Promise((_, no) => setTimeout(no, 3000))]);
+    return res.type === "opaqueredirect" ? res : null;
+  } catch {
+    return null;
+  }
+}
 `;
 }
