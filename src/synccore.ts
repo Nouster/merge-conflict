@@ -83,7 +83,7 @@ export interface SaveDoc {
   words: WordHistory;
   /** Meilleur grade obtenu (indice), -1 sans grade. */
   grade: number;
-  /** Vrai ou faux : les ◆ se déduisent des fiches (bonusOf). */
+  /** Test des notions : les ◆ se déduisent des fiches (bonusOf). */
   cards: Record<string, CardState>;
   cardHints: { hinted: boolean; failNoted: boolean };
   /** null : le mode n'a jamais été ouvert. */
@@ -194,6 +194,7 @@ function mergeCard(a: CardState, b: CardState): CardState {
     ...(tested ? { tested } : {}),
     ...(waiting ? { waiting } : {}),
     ...(lasts.length ? { last: lasts.reduce((x, y) => pick(x, y, () => [])) } : {}),
+    ...(tested && (a.flash || b.flash) ? { flash: true } : {}),
     ...(a.used || b.used ? { used: true } : {}),
   };
 }
