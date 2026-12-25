@@ -2,6 +2,7 @@
   "theme": "poo",
   "level": 3,
   "title": "Code review",
+  "branch": "refactor/avis",
   "seed": 9,
   "dense": true,
   "mystery": {
@@ -25,7 +26,7 @@
     { "answer": "RECORD", "clue": "`___ Point(int x, int y) {}` : constructeur, equals et toString générés.", "alt": ["Une classe de données en une ligne, aux champs non modifiables, depuis Java 16."], "fact": "Ses champs sont final : pour « modifier » un point, on en crée un nouveau." },
     { "answer": "SEALED", "clue": "`___ interface Forme permits Cercle, Carre {}` : la liste des sous-types est fermée.", "alt": ["Seules les classes nommées après permits ont le droit d'en hériter."], "fact": "Avec un switch sur ces types, le compilateur vérifie qu'aucun cas n'est oublié." },
     { "answer": "LAMBDA", "clue": "`liste.forEach(x -> System.out.println(x));` : la fonction anonyme passée.", "alt": ["`(a, b) -> a + b` en est une."], "fact": "Elle ne peut utiliser que des variables locales effectivement final : la modifier ensuite ne compile pas." },
-    { "answer": "DEFAULT", "clue": "`interface Volant { ___ void atterrir() {…} }` : une méthode avec du code.", "alt": ["Le mot-clé qui permet d'ajouter une méthode à une interface sans casser ses implémentations."], "fact": "Il a été ajouté en Java 8 pour faire évoluer les interfaces des collections, comme forEach sur Iterable." },
+    { "answer": "DEFAULT", "clue": "`interface Volant { ___ void atterrir() {…} }` : une méthode avec du code.", "alt": ["Le mot-clé qui ajoute une méthode à une interface sans casser ses implémentations."], "fact": "Il a été ajouté en Java 8 pour faire évoluer les interfaces des collections, comme forEach sur Iterable." },
     { "answer": "VAR", "clue": "`___ panier = new ArrayList<Article>();` : le compilateur devine le type.", "alt": ["Inférence de type des variables locales, depuis Java 10."], "fact": "Le typage reste statique : la variable garde pour toujours le type déduit à sa création." },
     { "answer": "STREAM", "clue": "`commandes.___().filter(c -> c.payee()).count()`", "alt": ["Chaîne de filter, map et collect sur une collection."], "fact": "Il est paresseux : rien n'est calculé tant qu'une opération terminale comme count ou collect n'est pas appelée." }
   ]

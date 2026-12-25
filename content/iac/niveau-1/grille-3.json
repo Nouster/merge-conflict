@@ -2,6 +2,7 @@
   "theme": "iac",
   "level": 1,
   "title": "L'inventaire",
+  "branch": "docs/machines",
   "seed": 1,
   "dense": true,
   "mystery": {

@@ -4,6 +4,7 @@
   "level": 1,
   "grid": 5,
   "title": "Le monde des bases",
+  "branch": "docs/monde",
   "dense": true,
   "width": 12,
   "height": 12,

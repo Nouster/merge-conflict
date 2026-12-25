@@ -52,11 +52,10 @@ test("abandonner la grille efface la sauvegarde", async ({ page }) => {
   await play(page);
   await page.goto("./#/");
   expect(Object.keys(await saves(page))).toEqual(["poo-1"]);
-  // abandonner : le menu du profil en partie
+  // abandonner : maintenir « git merge --abort » sur la ligne HUD
   await page.goto("./#/poo/1");
   await expect(page.locator(".clue-list li.done")).toHaveCount(2);
-  await page.locator(".ab-av").click();
-  await page.getByRole("menuitem", { name: "Abandonner la grille" }).click();
+  await page.locator(".hud .abort").click({ delay: 1500 });
   await expect(page.locator(".gitgraph")).toBeVisible();
   expect(await saves(page)).toEqual({});
   await page.goto("./#/poo/1");
@@ -95,7 +94,7 @@ test("grille finie : la sauvegarde disparaît", async ({ page }) => {
   for (const w of words.slice(2)) await solveWord(page, g, w);
   await expect(page.locator("dialog.end")).toBeVisible();
   expect(await saves(page)).toEqual({});
-  await page.locator("dialog.end").getByRole("link", { name: "Accueil" }).click();
+  await page.locator("dialog.end").getByRole("link", { name: "Retour à l'accueil" }).click();
   await page.goto("./#/poo/1");
   await expect(page.locator(".clue-list li.done")).toHaveCount(0); // grille neuve, pas de reprise
 });

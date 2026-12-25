@@ -4,6 +4,7 @@
   "level": 2,
   "grid": 2,
   "title": "Programmer une doublure",
+  "branch": "test/scenario",
   "dense": true,
   "width": 11,
   "height": 17,

@@ -7,6 +7,7 @@ import { goldStep } from "./fx";
 import { migrateSound, SOUND_DEFAULTS, type SoundSettings } from "./soundcore";
 import { eighth, incidentBpm, incidentCutoff, incidentStep, plan } from "./incidentcore";
 import { CROSSFADE, DIP, MOODS, NOTIONS_BELLS, STING, TEMPO, gainOf, glide, tempoOf, toneOf, type Mood, type TrackId } from "./musiccore";
+import { active } from "./setupkit";
 import { ECHO, TRACK_FNS, type Synth } from "./tracks";
 
 export type { SoundSettings } from "./soundcore";
@@ -18,7 +19,7 @@ export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up
   // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis
-  | "toggle"
+  | "toggle" | "keyenter" | "plug"
   // #481 cascade : une liaison explose, « octopus merge », « cthulhu merge »
   | "boom" | "octopus" | "cthulhu"
   // #214 +1 ◆ gagnée avec 5 fiches testées
@@ -307,6 +308,26 @@ class Sound {
     s.stop(t + dur + 0.02);
   }
 
+  /** #493 Une touche, selon la puce Clavier du Setup (`p` hauteur, `v` force). */
+  private keyTone(t: number, p = 1, v = 1) {
+    const b = this.sfxBus, r = (0.95 + Math.random() * 0.1) * p;
+    if (active("frappe") === "prod") { // relais qui bascule dans une baie
+      this.hit(b, t, 0.014, 0.4 * v, "bandpass", 1500 * r, 3);
+      this.note(b, 120 * p, t, 0.05, "square", 0.05 * v, 500);
+      return;
+    }
+    if (active("frappe") === "os98") { // clavier beige : creux, plastique
+      this.hit(b, t, 0.02, 0.34 * v, "bandpass", 1050 * r, 1.4);
+      this.hit(b, t + 0.045, 0.012, 0.16 * v, "bandpass", 1700 * r, 2);
+      return;
+    }
+    if (active("frappe") === "zero") { // trois blips de décodage
+      for (let k = 0; k < 3; k++) this.note(b, (700 + ((Math.random() * 5) | 0) * 260) * p, t + k * 0.034, 0.028, "square", 0.035 * v, 4200, 0.002);
+      return;
+    }
+    this.note(b, (900 + Math.random() * 60) * p, t, 0.03, "sine", 0.12 * v);
+  }
+
   private bell(f: number, t: number, g: number, dur: number) {
     const b = this.sfxBus;
     this.note(b, f, t, dur, "sine", g);
@@ -338,7 +359,15 @@ class Sound {
         for (const [m, dt, g] of NOTIONS_BELLS.gem()) this.bell(this.mf(m), t + dt, g, 1.2);
         break;
       case "type": // clic doux
-        this.note(b, 900 + Math.random() * 60, t, 0.03, "sine", 0.12);
+        this.keyTone(t);
+        break;
+      case "keyenter": // la touche commit : la même frappe, plus lourde
+        this.keyTone(t, 0.8, 1.25);
+        break;
+      case "plug": // une puce se branche : claquement de connecteur
+        this.hit(b, t, 0.018, 0.4, "bandpass", 2400, 2);
+        this.note(b, 170, t + 0.012, 0.11, "sine", 0.4, 900, 0.002, 80);
+        this.hit(b, t + 0.05, 0.012, 0.22, "highpass", 3800);
         break;
       case "erase":
         this.hit(b, t, 0.05, 0.3, "lowpass", 700);
@@ -351,6 +380,21 @@ class Sound {
         break;
       }
       case "ok": {
+        if (active("push") === "prod") { // la machine démarre : ventilation qui monte, deux bips
+          this.hit(b, t, 0.45, 0.16, "lowpass", 180, 0.8, 900);
+          this.note(b, 988, t + 0.26, 0.09, "sine", 0.11);
+          this.note(b, 1319, t + 0.38, 0.16, "sine", 0.11);
+          break;
+        }
+        if (active("push") === "os98") { // petit accord de bureau
+          [60, 67, 72, 76].forEach((m, i) => this.note(b, this.mf(m), t + 0.1 + i * 0.055, 0.7, "triangle", 0.075, 3500, 0.004));
+          break;
+        }
+        if (active("push") === "zero") { // verrou : gamme montante, puis claquement
+          [72, 75, 79, 82, 87].forEach((m, i) => this.note(b, this.mf(m), t + i * 0.045, 0.06, "square", 0.035, 3800, 0.002));
+          this.hit(b, t + 0.27, 0.05, 0.4, "bandpass", 900, 1.5);
+          break;
+        }
         // git push : souffle qui monte, puis « ding » (plus aigu avec le combo)
         const up = [0, 0, 2, 4, 5, 7][Math.min(arg, 5)];
         this.hit(b, t, 0.32, 0.25, "bandpass", 350, 1.5, 5000);

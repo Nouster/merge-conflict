@@ -63,14 +63,15 @@ export interface Tip {
   text: Part[];
 }
 
-/** Les 8 étapes de git init, dans l'ordre. */
+/** Les 9 étapes de git init, dans l'ordre. */
 export const INIT_TIPS: Tip[] = [
   { id: "commit", help: "saisie", text: ["Tape le mot au clavier, puis ", ["commit", "k"], " pour le valider. Rien n'est vérifié avant."] },
   { id: "grille", help: "croisement", text: ["Les mots se croisent : le ", ["T", "k"], " de COMMIT est déjà en place dans 2↓."] },
   { id: "combo", help: "combo", text: ["2 mots sans erreur : ", ["fast-forward ×1.5", "g"], ". Enchaîne jusqu'à ", ["git push --force ×3", "g"], "."] },
   { id: "conflit", help: "erreur", text: ["Niveau 1 : les lettres fausses passent en ", ["rouge", "r"], ". Corrige et recommite. Une erreur remet le combo à zéro."] },
   { id: "jetons", help: "jetons", text: ["Touche ", ["Debug ◆", "k"], " puis ", ["Lettre", "k"], " : 1 jeton ◆ par lettre. ×3 sur 2 mots : +1 jeton (une fois par grille, 5 au plus)."] },
-  { id: "merge", help: "merge", text: ["Trouve le mot caché dans les cases dorées : il rapporte de ", ["300 à 1000 points", "g"], ". Moins tu as validé de cases, plus tu gagnes."] },
+  { id: "cascade", help: "croisement", text: ["Un mot qui relie des ", ["mots déjà trouvés", "g"], " fait exploser chaque case partagée. Plus il en relie, plus ça rapporte."] },
+  { id: "merge", help: "merge", text: ["Trouve le mot caché dans les cases dorées : il rapporte de ", ["2500 à 4000 points", "g"], ". Moins tu as validé de cases, plus tu gagnes."] },
   { id: "checks", help: "checks", text: ["Ta CI vérifie 3 checks : ", ["grille-finie", "v"], ", ", ["max-2-erreurs", "v"], ", ", ["merge-anticipe", "v"], "."] },
   { id: "main", help: "saisie", text: ["Chaque notion débloquée te fait monter en ", ["grade", "g"], ", sur toutes les branches. Les règles restent dans ", ["git help", "k"], "."] },
 ];
@@ -82,15 +83,15 @@ export const MENU_TIP: Tip = { id: "menu", help: "saisie", text: [["git help", "
 export const GAME_TIPS: Record<string, Tip> = {
   conflit: INIT_TIPS[3],
   combo: INIT_TIPS[2],
-  token: { id: "token", help: "jetons", text: ["Tu as tenu ", ["git push --force ×3", "g"], " pendant 2 mots : ", ["+1 jeton ◆", "g"], ". Garde-le (+100 à la fin) ou dépense-le."] },
-  niveau2: { id: "niveau2", help: "niveau2", text: ["Niveau 2 : définitions détournées. Au commit, les lettres fausses passent en ", ["rouge", "r"], ". Mot faux : ", ["−50", "r"], " et combo à zéro."] },
-  niveau3: { id: "niveau3", help: "niveau3", text: ["Niveau 3 : définitions en code. Au commit, juste ou faux, sans détail. Mot faux : ", ["−50", "r"], ". Pour voir les lettres : ", ["Debug ◆", "k"], " puis ", ["Linter", "k"], "."] },
+  token: { id: "token", help: "jetons", text: ["Tu as tenu ", ["git push --force ×3", "g"], " pendant 2 mots : ", ["+1 jeton ◆", "g"], ". Garde-le (+200 à la fin) ou dépense-le."] },
+  niveau2: { id: "niveau2", help: "niveau2", text: ["Niveau 2 : définitions détournées. Au commit, les lettres fausses passent en ", ["rouge", "r"], ". Mot faux : ", ["−100", "r"], " et combo à zéro."] },
+  niveau3: { id: "niveau3", help: "niveau3", text: ["Niveau 3 : définitions en code. Au commit, juste ou faux, sans détail. Mot faux : ", ["−100", "r"], ". Pour voir les lettres : ", ["Debug ◆", "k"], " puis ", ["Linter", "k"], "."] },
 };
 
 /** #459 Infobulles des mécaniques arrivées après git init : une seule fois, jamais deux à la fois. */
 export const EXTRA_TIPS = {
   notion: { id: "notion", help: "checks", text: ["Première ", ["notion", "g"], " débloquée ! Sa fiche t'attend dans ", ["Notions", "k"], ", et chaque notion te rapproche du grade suivant."] },
-  linter: { id: "linter", help: "jetons", text: ["Le ", ["linter", "k"], " vérifie les lettres déjà tapées, sans compter d'erreur ni casser le combo. 1 jeton ◆, ou ", ["−100", "r"], " si tu n'en as plus."] },
+  linter: { id: "linter", help: "jetons", text: ["Le ", ["linter", "k"], " vérifie les lettres déjà tapées, sans compter d'erreur ni casser le combo. 1 jeton ◆, ou ", ["−200 × ton combo", "r"], " si tu n'en as plus."] },
   defis: { id: "defis", help: "defis", text: ["Teste les notions trouvées dans ", ["Notions", "k"], ". 5 bonnes réponses = ", ["+1 ◆", "g"], "."] },
   "defi-envoi": { id: "defi-envoi", help: "score", text: ["Ton score part avec le défi : la même grille, à toi d'être battu·e. Le résultat arrivera sur l'accueil."] },
   "defi-resultat": { id: "defi-resultat", help: "score", text: ["Ton défi a été relevé : ", ["git pull", "k"], " pour voir qui gagne."] },
@@ -99,7 +100,7 @@ export const EXTRA_TIPS = {
 
 /** « Revoir » dans git help : toutes les bulles rejouables, dans l'ordre où elles arrivent. */
 export const SEEN_TIPS: [label: string, tip: Tip][] = [
-  ...["commit", "croiser", "combo", "erreur", "jetons ◆", "merge final", "checks", "grades"].map((l, i): [string, Tip] => [l, INIT_TIPS[i]]),
+  ...["commit", "croiser", "combo", "erreur", "jetons ◆", "cascade", "merge final", "checks", "grades"].map((l, i): [string, Tip] => [l, INIT_TIPS[i]]),
   ["menu", MENU_TIP],
   ["jeton gagné", GAME_TIPS.token],
   ["niveau 2", GAME_TIPS.niveau2],

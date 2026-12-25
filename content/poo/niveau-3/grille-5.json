@@ -2,6 +2,7 @@
   "theme": "poo",
   "level": 3,
   "title": "Lire le code d'un autre",
+  "branch": "docs/lecture",
   "seed": 1,
   "dense": true,
   "mystery": {

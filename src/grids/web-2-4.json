@@ -4,6 +4,7 @@
   "level": 2,
   "grid": 4,
   "title": "Coder une API en Java",
+  "branch": "feat/java",
   "dense": true,
   "width": 13,
   "height": 16,
@@ -159,7 +160,7 @@
       "answer": "CRUD",
       "clue": "Les quatre opérations qu'un contrôleur expose le plus souvent.",
       "alt": [
-        "Create, Read, Update, Delete : l'acronyme."
+        "Sigle des quatre opérations de données : Create, Read, Update, Delete."
       ],
       "fact": "Une API qui ne fait que ça ressemble souvent trop à sa base de données."
     },

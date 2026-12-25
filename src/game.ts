@@ -1,12 +1,14 @@
+import { abortButton } from "./abortbutton";
 import { Cascade } from "./cascade";
 import type { DuelHud } from "./duel";
 import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { trackFor } from "./musiccore";
-import { takeBonusTokens } from "./defis";
+import { reservedTokens, takeBonusTokens } from "./defis";
 import { sound } from "./audio";
 import { muteButton } from "./mute";
 import { circuit } from "./circuit";
+import { badge, crash, decrypt } from "./univers";
 import { avatarButton, capsule, closeProfileMenu, helpItem, type MenuItem } from "./appbar";
 import { closeCompare, isCompareOpen, openCompare } from "./confusion";
 import { closeBubble, showBubble } from "./tips";
@@ -15,11 +17,11 @@ import { recordWord } from "./wordhistory";
 import { checkPromotion } from "./grades";
 import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
-import { linkPoints } from "./scorecore";
+import { cascadePoints, wordBase } from "./scorecore";
 import { HIT_AT, flyPoints, mergeFinale } from "./pointsfx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
-import { TOKEN_POINTS, comboReward, lintPrice, openingTokens } from "./tokencore";
+import { TOKEN_POINTS, comboReward, lintPrice, openingTokens, tokenRoom } from "./tokencore";
 import { DebugMenu } from "./debugmenu";
 import { comboTip, errorsTip, scoreTip, tokensTip, type HudTip } from "./hudtipcore";
 import { SAVE_VERSION, parseSave, worthSaving, type GameSave } from "./savecore";
@@ -104,7 +106,7 @@ export type GameEvent =
   | { type: "mystery" };
 
 /** Éléments de l'interface qu'une bulle peut désigner. */
-export type Anchor = "commit" | "gauge" | "tokens" | "tool" | "mystery" | "board" | "cluebar" | "word" | "keyboard" | "topbar";
+export type Anchor = "commit" | "gauge" | "tokens" | "tool" | "mystery" | "board" | "cluebar" | "word" | "keyboard" | "topbar" | "cascade";
 
 export interface GameOptions {
   onEvent?: (e: GameEvent) => void;
@@ -115,6 +117,8 @@ export interface GameOptions {
   topExtra?: (HTMLElement | null)[];
   /** #273 Grille normale du joueur : elle est gardée quand on la quitte avant la fin, et reprise à la réouverture. */
   resume?: boolean;
+  /** #512 Tutoriel : partie guidée, la sélection passe seule au mot suivant après un commit. */
+  autoNext?: boolean;
   /** #349 Duel par lien : les pistes « toi » et fantôme au-dessus de la grille. */
   duel?: DuelHud;
 }
@@ -240,15 +244,6 @@ export class Game {
     // Hotfix : mêmes règles que le niveau, jetons selon le grade
     this.rules = hotfix ? { ...rules, tokens: hotfix.tokens } : opts.tokens !== undefined ? { ...rules, tokens: opts.tokens } : rules;
     this.tokens = this.rules.tokens;
-    // #214 Les ◆ gagnées avec les notions testées s'ajoutent aux jetons de la grille suivante (ni Hotfix, ni git init)
-    if (!hotfix && opts.tokens === undefined) {
-      this.bonusTokens = takeBonusTokens();
-      // #277 Plafond de 5 en main : l'excédent des notions testées devient des points
-      const o = openingTokens(this.tokens, this.bonusTokens);
-      this.tokens = o.tokens;
-      this.openingPoints = o.points;
-      this.bonusKept = Math.max(0, o.tokens - this.rules.tokens);
-    }
     this.root = h("div", { class: hotfix ? "game hotfix" : "game" });
     this.build();
   }
@@ -260,10 +255,12 @@ export class Game {
     // #273 Fermer l'onglet ou recharger garde aussi la grille en cours
     if (this.opts.resume && !this.hotfix) window.addEventListener("pagehide", this.persist);
     const saved = this.opts.resume && !this.hotfix ? parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length) : null;
+    // #214 Les ◆ gagnées avec les notions testées s'ajoutent aux jetons de la grille (ni Hotfix, ni git init).
+    // #497 Plafond de 5 en main : seules celles qui tiennent sont prises, les autres restent en réserve pour la grille suivante.
+    if (!this.hotfix && this.opts.tokens === undefined) this.bonusTokens = takeBonusTokens(tokenRoom(saved ? saved.tokens : this.tokens));
     if (saved) this.applySave(saved);
-    else if (this.openingPoints) {
-      this.score += this.openingPoints;
-      this.shownScore = this.score;
+    else if (this.bonusTokens) {
+      this.tokens += this.bonusTokens;
       this.refreshStats();
     }
     // Le navigateur n'autorise le son qu'après un geste du joueur : la musique part alors (mute.ts)
@@ -271,14 +268,44 @@ export class Game {
     if (!this.hotfix) sound.startMusic(trackFor(this.grid.theme)); // #221 la piste de la branche ; #204 le Hotfix a sa propre musique
     this.emit({ type: "start", level: this.grid.level });
     this.opts.duel?.start(this.elapsedMs);
-    if (this.bonusTokens) {
-      const kept = this.bonusKept, extra = this.openingPoints;
-      this.flashGauge(extra ? `◆ plein : ${kept ? `+${kept} jeton${kept > 1 ? "s" : ""} et ` : ""}+${extra} points` : `notions testées : +${kept} jeton${kept > 1 ? "s" : ""} ◆`, "tok");
-    }
+    if (!this.hotfix && this.opts.tokens === undefined) this.announceTokens(this.bonusTokens, reservedTokens());
+  }
+
+  /** #505 Au lancement, sous les ◆ : celles prises dans les Notions et celles gardées en réserve, 3,5 s. */
+  private announceTokens(taken: number, reserve: number) {
+    if (!taken && !reserve) return;
+    const lead = taken ? `+${taken} ◆ des notions` : "main pleine";
+    const kept = reserve ? (taken ? `${reserve} en réserve` : `${reserve} ◆ en réserve`) : "";
+    const note = h("p", { class: "tok-note", role: "status" });
+    this.tokNote = note;
+    // le HUD n'est pas encore à l'écran : on place la bulle à l'image suivante, sous la pastille ◆
+    requestAnimationFrame(() => {
+      const chip = this.stats.tokens.parentElement!;
+      const hud = chip.parentElement!;
+      if (this.tokNote !== note) return;
+      hud.append(note);
+      // le texte arrive après la zone « status », pour être lu par les lecteurs d'écran
+      note.append(kept ? `${lead} · ` : lead, h("b", {}, kept));
+      const hr = hud.getBoundingClientRect();
+      const cr = chip.getBoundingClientRect();
+      const center = cr.left + cr.width / 2 - hr.left;
+      const left = Math.max(8, Math.min(center - note.offsetWidth / 2, hr.width - note.offsetWidth - 8));
+      note.style.left = `${Math.round(left)}px`;
+      note.style.setProperty("--ax", `${Math.round(center - left)}px`);
+      window.setTimeout(() => this.dropTokenNote(), 3500);
+    });
+  }
+
+  private tokNote?: HTMLElement;
+
+  private dropTokenNote() {
+    this.tokNote?.remove();
+    this.tokNote = undefined;
   }
 
   /** #273 « Abandonner la grille » : on ne garde rien. */
   private discarded = false;
+  private abortHold?: ReturnType<typeof abortButton>;
 
   /** #347 Temps de jeu depuis l'ouverture de la grille, reprises comprises (ms). */
   private elapsedMs = () => Math.round(this.elapsedBase + performance.now() - this.startedAt);
@@ -327,11 +354,9 @@ export class Game {
     this.streak = s.streak;
     this.bestStreak = s.bestStreak;
     this.errors = s.errors;
-    // les ◆ gagnées depuis s'ajoutent, sous le plafond ; l'excédent devient des points
-    const o = openingTokens(s.tokens, this.bonusTokens);
-    this.tokens = o.tokens;
-    this.tokenSlots = Math.max(s.tokenSlots ?? this.rules.tokens, o.tokens);
-    this.score += o.points;
+    // les ◆ gagnées depuis s'ajoutent, sous le plafond (#497 le reste attend en réserve)
+    this.tokens = openingTokens(s.tokens, this.bonusTokens).tokens;
+    this.tokenSlots = Math.max(s.tokenSlots ?? this.rules.tokens, this.tokens);
     this.comboTokenGiven = s.comboToken === true;
     this.topRun = s.topRun;
     this.tokenEarned = s.tokenEarned;
@@ -389,9 +414,6 @@ export class Game {
 
   /** #214 Jetons ◆ gagnés avec les notions testées, ajoutés à cette grille. */
   private bonusTokens = 0;
-  /** #277 Ceux qui tiennent sous le plafond, et les points de l'excédent. */
-  private bonusKept = 0;
-  private openingPoints = 0;
   /** #277 Le jeton de combo de la grille est déjà tombé (les séries suivantes rapportent des points). */
   private comboTokenGiven = false;
 
@@ -415,6 +437,7 @@ export class Game {
       case "tokens": return this.stats.tokens.parentElement;
       case "tool": return this.debug.button;
       case "mystery": return this.mysteryBox;
+      case "cascade": return this.fx.el.querySelector<HTMLElement>(".cx-tag");
       case "board": return this.fx.el.parentElement;
       case "cluebar": return this.root.querySelector<HTMLElement>(".cluebar");
       case "topbar": return this.root.querySelector<HTMLElement>(".topbar");
@@ -426,6 +449,17 @@ export class Game {
     }
   }
 
+  /** #487 Temps avant la fin de la cascade en cours (ms). */
+  cascadeWait() {
+    return this.cascade?.wait() ?? 0;
+  }
+
+  /** #487 Mots déjà trouvés que le mot en cours relie. */
+  cascadeLinks() {
+    const w = this.words[this.current.word];
+    return this.cascade?.links(w).length ?? 0;
+  }
+
   /** Case de la grille (tutoriel : la lettre partagée par deux mots). */
   cellEl(r: number, c: number) {
     return this.cells.get(k(r, c))?.el ?? null;
@@ -434,6 +468,7 @@ export class Game {
   destroy() {
     this.finaleLayer?.remove();
     this.cascade?.destroy();
+    this.abortHold?.destroy();
     this.persist();
     window.removeEventListener("pagehide", this.persist);
     document.removeEventListener("keydown", this.onKey);
@@ -453,25 +488,26 @@ export class Game {
     document.querySelector(".ab-bub")?.remove();
   }
 
-  /** #239 Menu du profil en partie : profil, notions, git log, git help, abandonner la grille. */
+  /** #239 Menu du profil en partie : profil, notions, git log, git help. */
   private menuItems(): MenuItem[] {
     const n = this.words.filter((w) => w.solved).length;
-    const leave = () => {
-      if (this.hotfix) this.hotfix.onBack();
-      else {
-        // #273 « Abandonner la grille » est la remise à zéro voulue : rien n'est gardé
-        this.discarded = true;
-        clearGridSave(this.grid.id);
-        location.hash = "#/";
-      }
-    };
     return [
       { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
       { icon: "cards", label: "Notions", run: () => (location.hash = "#/notions") },
       { icon: "history", label: "git log", right: `${n} anecdote${n > 1 ? "s" : ""}`, run: () => this.showLog() },
       helpItem(), // #300 git help quitte la barre du haut
-      { icon: "sign-out", label: "Abandonner la grille", run: leave },
     ];
+  }
+
+  private get hasAbortButton() {
+    return !this.hotfix && !this.opts.branch;
+  }
+
+  /** #273 Abandonner est la remise à zéro voulue : rien n'est gardé. */
+  private abandon() {
+    this.discarded = true;
+    clearGridSave(this.grid.id);
+    location.hash = "#/";
   }
 
   // ───────────────────────────── #173 hotfix
@@ -531,6 +567,7 @@ export class Game {
   private gridPanel(boardWrap: HTMLElement, theme: (typeof THEMES)[number] | undefined) {
     if (this.hotfix || !theme) return h("div", { class: "grid-wrap" }, boardWrap);
     this.circuit = circuit(theme.id);
+    this.circuit.update(0, this.words.length, false);
     return h("div", { class: "grid-wrap tinted", style: `--br: ${theme.color}` }, this.circuit.el, boardWrap);
   }
 
@@ -604,6 +641,7 @@ export class Game {
         cells: this.cells,
         words: this.words,
         score: this.stats.score,
+        mult: (w) => (w.cells.some((k) => this.cells.get(k)!.revealed) ? 1 : SCORE.combo[Math.min(this.streak + 1, SCORE.combo.length - 1)]),
         typing: () => (getComputedStyle(this.typing).position === "fixed" ? this.typing : null),
         land: (share) => {
           this.land(share);
@@ -671,6 +709,11 @@ export class Game {
       h("button", { type: "button", class: "stat hc hc-err", "data-tip": "errors" }, h("span", { "aria-hidden": "true" }, "✗ "), h("span", { class: "sr-only" }, "erreurs "), this.stats.errors),
     );
     this.setupHudTips(hud);
+    // Hotfix et tutoriel gardent leur propre sortie (‹, « Passer »)
+    if (this.hasAbortButton) {
+      this.abortHold = abortButton(() => !this.finished && !this.frozen && !this.cardPending, () => this.abandon());
+      hud.append(this.abortHold.el);
+    }
     this.logCount = h("span", {}, "0");
     const top = h("header", { class: "topbar appbar" }, nav, hud);
     // La barre de définition colle sous la barre du haut, quelle que soit sa hauteur
@@ -813,7 +856,8 @@ export class Game {
       // Deuxième clic sur la même case : on change de sens
       const other = cell.words.find((i) => i !== cur.index)!;
       this.current.word = other;
-    } else if (!cell.words.includes(cur.index)) {
+    } else if (!cell.words.includes(cur.index) || cur.solved) {
+      // #512 un toucher sur un croisement quitte le mot validé pour celui qui reste à trouver
       this.current.word = cell.words.find((i) => !this.words[i].solved) ?? cell.words[0];
     }
     this.current.cell = key;
@@ -836,6 +880,12 @@ export class Game {
       const i = (this.current.word + step * s + n * n) % n;
       if (!this.words[i].solved) return this.selectWord(i);
     }
+  }
+
+  /** #512 Après un commit, la sélection reste sur le mot validé : la cascade suivante est au choix du joueur. */
+  private stayOrNext() {
+    if (this.opts.autoNext && this.words[this.current.word].solved) this.nextWord(1);
+    else this.paintSelection();
   }
 
   private paintSelection() {
@@ -867,13 +917,18 @@ export class Game {
     this.cascade?.select(w.solved || this.merging || this.cardPending || this.finished ? null : w);
   }
 
+  /** Ce qui défile pendant la partie : l'écran de jeu sur écran tactile, la page ailleurs. */
+  private scroller(): HTMLElement | Window {
+    return getComputedStyle(this.root).overflowY === "auto" ? this.root : window;
+  }
+
   /** La grille au milieu de la zone visible (sous la barre du haut, au-dessus du clavier tactile), ou son haut si elle n'y tient pas. */
   private centerGrid() {
     const r = this.fx.el.parentElement!.getBoundingClientRect();
     const top = this.root.querySelector<HTMLElement>(".topbar")?.offsetHeight ?? 0;
     const bottom = getComputedStyle(this.typing).position === "fixed" ? this.typing.getBoundingClientRect().top : window.innerHeight;
     const margin = Math.max(8, (bottom - top - r.height) / 2);
-    window.scrollBy({ top: r.top - top - margin, behavior: "instant" });
+    this.scroller().scrollBy({ top: r.top - top - margin, behavior: "instant" });
   }
 
   /** Écran tactile : la case active reste visible entre la barre du haut et le clavier fixé en bas. */
@@ -884,8 +939,8 @@ export class Game {
     const r = el.getBoundingClientRect();
     const top = (this.root.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0) + 8;
     const bottom = this.typing.getBoundingClientRect().top - 8;
-    if (r.top < top) window.scrollBy({ top: r.top - top, behavior: "instant" });
-    else if (r.bottom > bottom) window.scrollBy({ top: r.bottom - bottom, behavior: "instant" });
+    if (r.top < top) this.scroller().scrollBy({ top: r.top - top, behavior: "instant" });
+    else if (r.bottom > bottom) this.scroller().scrollBy({ top: r.bottom - bottom, behavior: "instant" });
   }
 
   private isLocked(key: string) {
@@ -1086,8 +1141,7 @@ export class Game {
     document.documentElement.classList.remove("merge-card", "merge-cine");
     if (this.finished) return;
     // Grille pas finie : on reste dessus, pas sur la carte en dessous
-    if (this.words[this.current.word].solved) this.nextWord(1);
-    else this.paintSelection();
+    this.paintSelection();
     this.centerGrid();
     this.keepCellVisible(); // grille plus haute que l'écran : la case active reste visible
   }
@@ -1116,8 +1170,9 @@ export class Game {
     if (this.finished || this.frozen || this.cardPending) return;
     this.hideConfusion();
     if (this.words[this.current.word].solved) {
-      // Mot déjà validé : on accepte qu'on retape ses lettres, sinon on passe au mot suivant
+      // #512 Mot déjà validé : on accepte qu'on retape ses lettres, le reste est ignoré (au joueur de choisir le mot suivant)
       if (this.cells.get(this.current.cell)!.value === ch) return this.step(1);
+      if (!this.opts.autoNext) return;
       this.nextWord(1);
     }
     let key = this.current.cell;
@@ -1134,6 +1189,7 @@ export class Game {
     cell.value = ch;
     cell.state = "filled";
     this.paintCell(cell);
+    decrypt(cell.el.querySelector(".letter"), ch);
     sound.sfx("type");
     const before = this.current.word;
     this.afterChange(cell);
@@ -1210,6 +1266,7 @@ export class Game {
     const missing = cells.filter((c) => !c.value).length;
     if (missing) return this.showToast(`Complète le mot avant de le commit (${missing} lettre${missing > 1 ? "s" : ""} manquante${missing > 1 ? "s" : ""}).`);
     const attempt = cells.map((c) => c.value).join("");
+    sound.sfx("keyenter");
     if (attempt === w.answer) return this.solve(w);
     if (attempt === w.lastAttempt) return this.showToast("Tu as déjà proposé ce mot : modifie-le avant un nouveau commit.");
     w.lastAttempt = attempt;
@@ -1260,6 +1317,7 @@ export class Game {
     this.topRun = 0;
     this.score -= penalty;
     this.refreshStats(delay);
+    this.refreshCascade(); // #497 la pastille montre le bonus au nouveau combo
   }
 
   private solve(w: WordState, mode: "normal" | "revealed" = "normal") {
@@ -1278,7 +1336,7 @@ export class Game {
       this.streak = 0;
       this.topRun = 0;
     } else {
-      const base = SCORE.wordBase + SCORE.perLetter * w.answer.length;
+      const base = wordBase(w.answer.length, this.grid.level);
       if (anyRevealed) {
         this.streak = 0;
         this.topRun = 0;
@@ -1294,9 +1352,11 @@ export class Game {
         }
       }
     }
-    // #481 Cascade : un bonus selon le nombre de mots déjà trouvés que celui-ci relie (jamais pour un mot révélé)
+    // #481 Cascade : un bonus selon le nombre de mots déjà trouvés que celui-ci relie (jamais pour un mot révélé).
+    // #497 × le combo du mot : ×1 pour un mot aidé d'une lettre, dont le combo vient de repartir à zéro.
     const links = mode === "revealed" ? [] : (this.cascade?.links(w) ?? []);
-    const linkPts = linkPoints(links.length);
+    const linkMult = this.multiplier();
+    const linkPts = cascadePoints(links.length, linkMult);
     this.score += pts + linkPts;
     // #449 Les points volent : le score affiché ne monte qu'à l'arrivée des icônes
     if (pts && !reducedMotion()) {
@@ -1323,7 +1383,7 @@ export class Game {
     }
     this.lightCircuit(end);
     this.refreshStats(end);
-    const cascadeMs = this.cascade?.play(w, links, end) ?? 0;
+    const cascadeMs = this.cascade?.play(w, links, end, linkMult) ?? 0;
     this.paintMystery();
     this.emit({ type: "solved", index: w.index, revealed: mode === "revealed" });
 
@@ -1335,14 +1395,14 @@ export class Game {
         document.documentElement.classList.add("typing-off");
         this.refreshStats(end);
         this.hotfix.onSolved();
-      } else if (this.words[this.current.word].solved) this.nextWord(1);
+      } else this.stayOrNext();
       return;
     }
     if (this.words.every((x) => x.solved)) {
       // #481 La vague verte et la saisie du merge final attendent la fin de la cascade
       this.askMystery(reducedMotion() ? 0 : links.length ? cascadeMs : end + 250);
-    } else if (!this.finished && this.words[this.current.word].solved) {
-      this.nextWord(1);
+    } else if (!this.finished) {
+      this.stayOrNext();
     }
     // À la suite du dernier message : une annonce à part l'effacerait avant sa lecture
     if (links.length) this.say(`${this.live.textContent} Merge de ${links.length} commit${links.length > 1 ? "s" : ""} : bonus ${linkPts}.`);
@@ -1507,6 +1567,7 @@ export class Game {
     cell.state = "revealed";
     this.paintCell(cell);
     this.emit({ type: "reveal" });
+    this.refreshCascade(); // #497 mot aidé : sa cascade repasse à ×1
     const before = this.current.word;
     this.afterChange(cell);
     if (!this.finished && this.current.word === before) this.step(1);
@@ -1519,7 +1580,7 @@ export class Game {
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
     const typed = w.cells.map((c) => this.cells.get(c)!).filter((c) => c.value && !this.isLocked(c.key));
     if (!typed.length) return this.showToast("Remplis au moins une lettre avant de linter.");
-    const price = lintPrice(this.tokens, Boolean(this.hotfix));
+    const price = lintPrice(this.tokens, Boolean(this.hotfix), this.multiplier());
     if (price.tokens > this.tokens) return this.showToast(`<span class="danger">Plus assez de jetons de debug.</span>`);
     this.tokens -= price.tokens;
     this.score -= price.points;
@@ -1820,6 +1881,7 @@ export class Game {
       for (const c of chips) { c.setAttribute("aria-expanded", "false"); c.removeAttribute("aria-describedby"); }
     };
     const open = (chip: HTMLElement, pinned: boolean) => {
+      this.dropTokenNote(); // l'infobulle prend la place de l'annonce
       this.hudTip = { chip, pinned };
       this.refreshHudTip();
       const kind = chip.dataset.tip;
@@ -1870,7 +1932,7 @@ export class Game {
     this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(this.tokenSlots - this.tokens) || "—";
     this.stats.errors.textContent = String(this.errors);
     this.refreshHudTip();
-    this.debug.refresh(this.tokens, this.finished);
+    this.debug.refresh(this.tokens, this.finished, this.multiplier());
   }
 
   // ───────────────────────────── animations
@@ -2128,7 +2190,8 @@ export class Game {
     this.fx.placeNear(chip, box, w.dir === "across");
     this.fx.later(end, () => {
       const ok = failAt < 0;
-      chip.replaceChildren(h("span", { class: "lbl" }, "build"), h("span", { class: ok ? "pass" : "failc" }, ok ? "passing" : "failing"));
+      chip.replaceChildren(h("span", { class: "lbl" }, badge(ok)[0]), h("span", { class: ok ? "pass" : "failc" }, badge(ok)[1]));
+      if (!ok) crash(cells.map((c) => c.el));
       chip.classList.remove("pop");
       void chip.offsetWidth;
       chip.classList.add("pop");
@@ -2224,7 +2287,7 @@ export class Game {
     this.celebrating = true;
     this.root.classList.add("pfx-clip"); // lettres qui tombent et secousse ne dépassent pas de l'écran
     (document.activeElement as HTMLElement | null)?.blur?.(); // le clavier du téléphone laisse voir la grille
-    window.scrollTo({ top: 0, behavior: "instant" });
+    this.scroller().scrollTo({ top: 0, behavior: "instant" });
     this.finaleLayer = mergeFinale(golds.map((c) => c.el), pill, bonus, {
       note: (midi, delay) => sound.sfx("pt", delay, midi),
       rise: (delay) => sound.sfx("rise", delay),
@@ -2408,8 +2471,8 @@ export class Game {
     const limit = Math.min(kb, window.innerHeight) - 12;
     const top = el.getBoundingClientRect().top;
     const behavior = reducedMotion() ? "auto" : "smooth";
-    if (top < 0) window.scrollBy({ top: top - 12, behavior });
-    else if (bottom > limit) window.scrollBy({ top: Math.min(bottom - limit, top - 12), behavior });
+    if (top < 0) this.scroller().scrollBy({ top: top - 12, behavior });
+    else if (bottom > limit) this.scroller().scrollBy({ top: Math.min(bottom - limit, top - 12), behavior });
   }
 
   /**
@@ -2486,11 +2549,9 @@ export class Game {
   }
 
   private toastTimer = 0;
-  /** La branche de la grille, celle sur laquelle on pousse le merge final : feature/poo/niveau-1. */
+  /** #514 La branche de la grille, celle sur laquelle on pousse le merge final : feat/fondations. */
   private gridBranch() {
-    const theme = THEMES.find((t) => t.id === this.grid.theme);
-    if (!theme && this.opts.branch) return "main"; // git init : tout se passe sur main
-    return `${theme?.branch ?? this.grid.theme}/niveau-${this.grid.level}`;
+    return this.grid.branch ?? "main"; // git init (sans nom de branche) : tout se passe sur main
   }
 
   private showToast(html: string) {

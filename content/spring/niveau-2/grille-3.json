@@ -2,6 +2,7 @@
   "theme": "spring",
   "level": 2,
   "title": "JPA et transactions",
+  "branch": "feat/stockage",
   "seed": 390,
   "dense": true,
   "mystery": {

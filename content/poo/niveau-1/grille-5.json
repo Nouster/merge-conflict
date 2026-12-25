@@ -2,6 +2,7 @@
   "theme": "poo",
   "level": 1,
   "title": "Familles de classes",
+  "branch": "feat/famille",
   "seed": 7,
   "dense": true,
   "mystery": {

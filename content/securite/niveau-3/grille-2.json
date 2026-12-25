@@ -2,6 +2,7 @@
   "theme": "securite",
   "level": 3,
   "title": "Sécuriser ses dépendances",
+  "branch": "chore/paquets",
   "seed": 63,
   "dense": true,
   "mystery": {

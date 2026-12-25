@@ -284,13 +284,13 @@ test("#143 téléphone : le push refusé se lit dans la saisie du merge final, s
   const g = loadGrid("git", 2);
   await open(page, g);
   await openMerge(page);
-  const y = await page.evaluate(() => window.scrollY);
+  const y = await page.evaluate(() => document.querySelector(".game")!.scrollTop);
   await page.keyboard.type("Z".repeat(g.mystery.answer.length));
   await page.keyboard.press("Enter");
   await expect(page.locator(".merge-err")).toContainText("! [rejected]");
   await expect(page.locator(".merge-err")).toBeInViewport();
   await page.waitForTimeout(1200); // le terminal de la carte finit de s'écrire
-  expect(await page.evaluate(() => window.scrollY)).toBe(y);
+  expect(await page.evaluate(() => document.querySelector(".game")!.scrollTop)).toBe(y);
 });
 
 test("#142 téléphone : le bandeau Deployed to production est visible avant l'écran de fin", async ({ page }) => {
@@ -393,10 +393,32 @@ for (const [width, height] of [[320, 640], [390, 844], [430, 932], [820, 1180]])
       const r = document.querySelector(".board-wrap")!.getBoundingClientRect();
       const top = document.querySelector<HTMLElement>(".topbar")!.offsetHeight;
       const bottom = document.querySelector(".typing")!.getBoundingClientRect().top;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ideal = window.scrollY + r.top - top - Math.max(8, (bottom - top - r.height) / 2);
-      return Math.abs(window.scrollY - Math.min(max, Math.max(0, ideal)));
+      const game = document.querySelector(".game")!;
+      const max = game.scrollHeight - game.clientHeight;
+      const ideal = game.scrollTop + r.top - top - Math.max(8, (bottom - top - r.height) / 2);
+      return Math.abs(game.scrollTop - Math.min(max, Math.max(0, ideal)));
     });
     expect(off).toBeLessThanOrEqual(2);
   });
 }
+
+test("téléphone : pendant une partie la page ne défile pas, le clavier reste entier", async ({ page }) => {
+  await open(page, loadGrid("poo", 1));
+  const bottom = () => page.locator(".typing").evaluate((el) => Math.round(innerHeight - el.getBoundingClientRect().bottom));
+  await page.locator(".game").evaluate((el) => el.scrollTo(0, el.scrollHeight));
+  await page.evaluate(() => window.scrollTo(0, 500));
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  expect(await bottom()).toBe(0);
+});
+
+test("#505 sur téléphone, l'annonce de la réserve de ◆ est sous la pastille et tient dans l'écran", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, tested: 0, bonus: 8, hinted: false, failNoted: false })));
+  await open(page, loadGrid("poo", 1));
+  const note = page.locator(".tok-note");
+  await expect(note).toHaveText("+2 ◆ des notions · 6 en réserve");
+  const box = (await note.boundingBox())!;
+  const pill = (await page.locator(".hc-tok").boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  expect(box.y).toBeGreaterThanOrEqual(pill.y + pill.height - 8);
+});

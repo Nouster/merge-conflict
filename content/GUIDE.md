@@ -23,6 +23,7 @@ La colonne « Vérifié par » dit si `npm run validate` (`scripts/validate.mjs`
 - **Un rythme dans la grille** : en plus du premier mot, 2 ou 3 mots faciles « d'ancrage » répartis dans la grille (un par grappe) pour relancer le combo après un mot difficile. Éviter que 3 mots difficiles se croisent.
 - Un mot déjà présent dans une autre branche n'est gardé que si l'angle diffère vraiment (définition d'un côté, code de l'autre), sinon on le remplace pour élargir le vocabulaire.
 - Le merge final (mot mystère) est une notion centrale de la grille, avec sa fiche. Il se devine à partir du thème de la grille avec environ la moitié de ses cases dorées, pour que le bonus de merge anticipé soit vraiment atteignable, et ce n'est pas un mot déjà présent dans la grille. *Fiche : vérifié.*
+- **Chaque grille a un nom de branche** (champ `branch`, `<type>/<sujet>`) choisi d'après son contenu. Types : `feat`, `fix` (seulement pour les bugs, erreurs, attaques ou réparations), `docs`, `test`, `perf`, `refactor`, `chore`, `ci`, `build`. Minuscules ASCII, 13 caractères au plus (sauf la grille 1 du niveau 1), unique dans le thème, jamais une réponse ni le merge final de la grille. *Vérifié (sauf le choix du type).*
 
 ## 2. Progression par niveau
 
@@ -44,10 +45,10 @@ Une bonne définition est **exacte, univoque, autoportante, et apprend quelque c
 |---|---|
 | **Une seule réponse possible** de cette longueur. Tester : un synonyme ou un autre mot de la grille colle-t-il ? | relecture |
 | **Elle porte la notion, pas une anecdote** : ce que fait le concept ou pourquoi il existe. Les dates, records et noms propres vont dans « Le savais-tu ? ». | relecture |
-| **90 caractères maximum.** | relecture |
+| **90 caractères maximum.** | vérifié pour une définition sans code (`npm run test:unit`) |
 | **Même langage que la fiche** : Java en POO, Patterns et Tests ; SQL en SQL ; HTTP/JSON en Web/API ; bash, YAML, Dockerfile en Git et DevOps. | relecture |
 | Exacte pour le langage cité ; un senior ne doit rien pouvoir contester. | relecture |
-| Ne contient pas la réponse ni sa racine. | relecture |
+| Ne contient pas la réponse ni sa racine. | `npm run check:branch -- <branche>` |
 | Pas de négation seule (« Ce qui n'est pas… »). | relecture |
 | Le code s'écrit entre `accents graves` ; `___` marque le mot manquant. | relecture |
 | Non vide. | vérifié |

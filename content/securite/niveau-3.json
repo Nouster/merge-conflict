@@ -2,6 +2,7 @@
   "theme": "securite",
   "level": 3,
   "title": "Audit",
+  "branch": "test/audit",
   "seed": 3,
   "dense": true,
   "mystery": {

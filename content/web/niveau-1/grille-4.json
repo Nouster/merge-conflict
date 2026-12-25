@@ -2,6 +2,7 @@
   "theme": "web",
   "level": 1,
   "title": "Le navigateur au travail",
+  "branch": "feat/page",
   "seed": 11,
   "dense": true,
   "mystery": {

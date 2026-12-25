@@ -2,6 +2,7 @@
   "theme": "sql",
   "level": 1,
   "title": "Le monde des bases",
+  "branch": "docs/monde",
   "seed": 6,
   "dense": true,
   "mystery": {

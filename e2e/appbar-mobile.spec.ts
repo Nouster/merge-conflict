@@ -23,7 +23,7 @@ test("partie : barre de 52 px, titre court, HUD sous la barre, menu de l'avatar"
   await solveWord(page, g1, ordered(g1)[0]);
   await nav.locator(".ab-av").tap();
   const menu = page.getByRole("menu");
-  await expect(menu.getByRole("menuitem")).toHaveCount(5);
+  await expect(menu.getByRole("menuitem")).toHaveCount(4);
   await page.waitForTimeout(300); // fin de l'ouverture (mise à l'échelle)
   const m = (await menu.boundingBox())!;
   expect(m.x).toBeGreaterThanOrEqual(0);
@@ -55,12 +55,12 @@ test("accueil : sans logo (#252), son et pastille utilisables, pastille sans pse
   const menu = page.getByRole("menu");
   await expect(menu).toBeVisible();
   // #254 Octicons de 16 px dans la colonne de 22 px, puis chaque entrée mène à son écran
-  await expect(menu.locator(".ab-ic svg")).toHaveCount(9);
+  await expect(menu.locator(".ab-ic svg")).toHaveCount(7);
   await page.waitForTimeout(300); // fin de l'ouverture (mise à l'échelle)
   const ic = (await menu.locator(".ab-ic svg").first().boundingBox())!;
   expect(Math.round(ic.width)).toBe(16);
   await page.keyboard.press("Escape");
-  for (const [name, url] of [["Notions", /#\/notions$/], ["Patch notes", /#\/patch-notes$/], ["Réglages", /#\/reglages$/], ["Stickers", /#\/stickers$/], ["Stats", /#\/stats$/], ["Mon profil", /#\/profil$/]] as const) {
+  for (const [name, url] of [["Réglages", /#\/reglages$/], ["Stickers", /#\/stickers$/], ["Stats", /#\/stats$/], ["Mon profil", /#\/profil$/]] as const) {
     await page.locator(".appnav .ab-av, .appnav .ab-me").first().tap();
     await page.getByRole("menuitem", { name }).tap();
     await expect(page).toHaveURL(url);

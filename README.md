@@ -13,7 +13,7 @@ Résous les conflits, trouve le merge final.
 
 ## Le jeu
 
-Chaque thème (une « branche ») propose 3 grilles de difficulté croissante. Les cases dorées numérotées forment le **merge final**, un mot mystère à deviner. Le trouver tôt rapporte un gros bonus.
+Chaque thème (une « branche ») propose 3 niveaux de difficulté croissante, de 5 grilles chacun. Les cases dorées numérotées forment le **merge final**, un mot mystère à deviner. Le trouver tôt rapporte un gros bonus.
 
 | Niveau | Définitions | Vérification | Jetons |
 |---|---|---|---|
@@ -24,11 +24,11 @@ Chaque thème (une « branche ») propose 3 grilles de difficulté croissante. L
 Le joueur tape librement : rien n'est vérifié à la frappe. Une erreur n'est comptée qu'à la validation (bouton « Valider » ou touche Entrée), et revalider la même proposition fausse ne compte pas deux fois.
 
 **Points**
-- Mot trouvé : 50 + 10 par lettre, multiplié par le combo (jusqu'à ×3 en enchaînant les mots sans erreur).
-- Cascade : un mot qui croise des mots déjà trouvés gagne un bonus, hors combo : 10, 25, 50, 100, 200 ou 300 points pour 1 à 6 mots reliés. Rien en Hotfix ni pour un mot révélé.
-- Merge final : jamais révélé, le joueur le reconstitue avec les cases dorées. 300 + jusqu'à 700 de bonus selon la part de la grille encore vide. Mauvaise proposition : −100. La grille n'est terminée qu'une fois le merge final trouvé.
-- Jetons de debug ◆, derrière le bouton « Debug ◆ » : révéler une lettre (1), linter un mot aux niveaux 2 et 3 (1, ou −100 points sans jeton ; montre les lettres justes et fausses déjà tapées, sans compter d'erreur), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points. On part avec 3, 2 ou 1 jeton selon le niveau ; tenir ×3 pendant 2 mots en rapporte un par grille (ensuite +100 points) ; 5 jetons au maximum, le surplus devient des points.
-- Erreurs (mot validé faux) : niveau 1, combo remis à zéro ; niveaux 2 et 3, −50 en plus.
+- Mot trouvé : 50, 80 ou 110 selon le niveau, + 10 par lettre, multiplié par le combo (jusqu'à ×3 en enchaînant les mots sans erreur).
+- Cascade : un mot qui croise des mots déjà trouvés gagne un bonus, multiplié par le combo : 20, 60, 120, 200, 300 ou 420 points pour 1 à 6 mots reliés. Rien en Hotfix ni pour un mot révélé.
+- Merge final : jamais révélé, le joueur le reconstitue avec les cases dorées. 2 500 + jusqu'à 1 500 de bonus selon la part de la grille encore vide : toujours plus que n'importe quel mot. Mauvaise proposition : −200. La grille n'est terminée qu'une fois le merge final trouvé.
+- Jetons de debug ◆, derrière le bouton « Debug ◆ » : révéler une lettre (1), linter un mot aux niveaux 2 et 3 (1, ou 200 points × le combo en cours sans jeton ; montre les lettres justes et fausses déjà tapées, sans compter d'erreur), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 200 points. On part avec 3, 2 ou 1 jeton selon le niveau ; tenir ×3 pendant 2 mots en rapporte un par grille (ensuite +200 points) ; 5 jetons au maximum, les ◆ des Notions en trop restent en réserve pour la grille suivante.
+- Erreurs (mot validé faux) : niveau 1, combo remis à zéro ; niveaux 2 et 3, −100 en plus.
 - Checks (comme une CI) : ✓ grille finie · ✓ 2 erreurs au plus · ✓ merge final trouvé avant la fin de la grille.
 
 La progression (records, checks) reste dans le navigateur du joueur.
@@ -58,7 +58,7 @@ Sur iPhone, le mode silencieux est respecté.
 
 1. Crée `content/<thème>/niveau-<N>.json` en copiant un fichier existant : titre, mot mystère, mots avec définition et « Le savais-tu ? ». Réponses en majuscules sans accent.
 2. Lance `npm run grids` : le script place les mots, choisit les cases du mot mystère et écrit `src/grids/<thème>-<N>.json`. Si les mots ne s'emboîtent pas, change le `seed` ou ajoute un mot.
-3. Si c'est un nouveau thème, passe-le à `available: true` dans `src/config.ts`.
+3. Si c'est une nouvelle branche, suis [`docs/nouvelle-branche.md`](docs/nouvelle-branche.md).
 4. Commite le contenu **et** la grille générée.
 
 Plusieurs grilles par niveau : la grille 1 reste `niveau-<N>.json` ; les suivantes sont `content/<thème>/niveau-<N>/grille-<K>.json` (K ≥ 2) et génèrent `src/grids/<thème>-<N>-<K>.json`. Un mot peut revenir dans plusieurs grilles d'une branche, 3 fois au plus.

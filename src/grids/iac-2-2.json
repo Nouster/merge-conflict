@@ -4,6 +4,7 @@
   "level": 2,
   "grid": 2,
   "title": "Variables Ansible",
+  "branch": "feat/valeurs",
   "dense": true,
   "width": 12,
   "height": 17,
@@ -63,7 +64,7 @@
       "answer": "PING",
       "clue": "`ansible web -m ___ -e x=1` : tester la connexion en passant une variable.",
       "alt": [
-        "Module de test qui répond `pong`."
+        "Module de test : il répond `pong` quand la machine est joignable."
       ],
       "fact": "Il ne teste pas ICMP : il vérifie SSH et Python."
     },

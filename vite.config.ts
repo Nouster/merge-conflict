@@ -154,7 +154,7 @@ function offline(): Plugin {
         hash.update(f).update(out.type === "chunk" ? out.code : typeof out.source === "string" ? out.source : Buffer.from(out.source));
       }
       const version = hash.digest("hex").slice(0, 12);
-      writeFileSync(join(options.dir!, "sw.js"), serviceWorker({ files, version, cacheName: develop ? "mc-develop" : "mc-prod" }));
+      writeFileSync(join(options.dir!, "sw.js"), serviceWorker({ files, version, cacheName: develop ? "mc-develop" : "mc-prod", gated: develop }));
     },
   };
 }

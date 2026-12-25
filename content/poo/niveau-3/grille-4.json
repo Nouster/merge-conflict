@@ -2,6 +2,7 @@
   "theme": "poo",
   "level": 3,
   "title": "Concurrence",
+  "branch": "fix/parallele",
   "seed": 1,
   "dense": true,
   "mystery": {

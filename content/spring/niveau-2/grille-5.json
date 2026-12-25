@@ -2,6 +2,7 @@
   "theme": "spring",
   "level": 2,
   "title": "Tester",
+  "branch": "test/spring",
   "seed": 18,
   "dense": true,
   "mystery": {

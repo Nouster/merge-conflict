@@ -2,6 +2,7 @@
   "theme": "sql",
   "level": 1,
   "title": "Créer ses tables",
+  "branch": "feat/schema",
   "seed": 11,
   "dense": true,
   "mystery": {

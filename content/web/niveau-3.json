@@ -2,6 +2,7 @@
   "theme": "web",
   "level": 3,
   "title": "En production",
+  "branch": "chore/prod",
   "seed": 18,
   "dense": true,
   "mystery": {

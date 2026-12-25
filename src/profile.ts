@@ -7,14 +7,13 @@ import { sound } from "./audio";
 import { muteButton } from "./mute";
 import { latestVersion } from "./patchnotes";
 import { getPrefs, setPrefs } from "./settings";
-import { reducedMotion } from "./fx";
-import { rollAt, rollFrom, type Seen } from "./seencore";
+import { rollFrom, type Seen } from "./seencore";
 import { loadOnboarding, saveOnboarding } from "./onboarding";
-import { GRIDS, THEMES } from "./config";
-import { fichesOf } from "./fiche";
-import { isNotionUnlocked, resetNotions } from "./notions";
-import { loadProgress, resetProgress } from "./storage";
-import { checksLabel } from "./checks";
+import { resetNotions } from "./notions";
+import { resetProgress } from "./storage";
+import { resetSetup } from "./setupkit";
+import { applyUni } from "./univers";
+import { pointsCard } from "./pointscard";
 import { careerCard, rankPill, resetGrade } from "./grades";
 import { badgesCard, resetBadges } from "./badges";
 import { resetDefis } from "./defis";
@@ -26,7 +25,7 @@ import { countReset, resetsAccount, signedIn, stamp } from "./syncstate";
 import { requestSync, saveRow, signOutRow } from "./saveui";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:profile:v1" : "merge-conflict:profile:v1";
-/** #300 Valeurs vues à la dernière visite (tuiles de Stats, jauge de grade du profil). */
+/** #300 Valeurs vues à la dernière visite (jauge de grade du profil). */
 const SEEN_KEY = IS_DEVELOP ? "merge-conflict:develop:seen-values:v1" : "merge-conflict:seen-values:v1";
 
 function loadSeen(): Seen | null {
@@ -281,20 +280,20 @@ export function stickersPage(): HTMLElement {
   return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, badgesCard()));
 }
 
-/** #300 Écran Stats : git shortlog --stats, les compteurs défilent depuis la dernière visite. */
+/** #300, #491, #494 Écran Stats : une seule carte, git shortlog --stats. */
 export function statsPage(): HTMLElement {
-  return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, statsCard(true)));
+  return h("main", { class: "home profile st" }, h("div", { class: "pf-one" }, pointsCard()));
 }
 
 /** #300 Écran Réglages : son, confort, aide, notifications, danger. */
 export function settingsPage(): HTMLElement {
-  return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, ...settingsCards(), settingsFoot()));
+  return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, ...settingsCards()));
 }
 
-/** #421 Bas des réglages : la politique de confidentialité (page statique, lisible sans le jeu) et la version. */
-function settingsFoot() {
-  const version = latestVersion();
-  return h("p", { class: "muted small pf-foot" }, h("a", { href: "./confidentialite.html" }, "Confidentialité"), version ? ` · ${version}` : null);
+/** Réglages : ce qui concerne le jeu lui-même (nouveautés, confidentialité). */
+function aboutCard() {
+  const row = (href: string, label: string, right = "") => h("a", { class: "pf-link", href }, h("span", {}, label), h("small", {}, right, " ›"));
+  return card("apropos", "[à propos]", row("#/patch-notes", "Patch notes", latestVersion() ?? ""), row("./confidentialite.html", "Confidentialité"));
 }
 
 /** Interrupteur accessible (role="switch"). */
@@ -329,7 +328,7 @@ function notificationsRow() {
 const card = (id: string, title: string, ...rows: (HTMLElement | null)[]) =>
   h("section", { class: `pf-card pf-${id}`, "aria-labelledby": `pf-${id}` }, h("h2", { id: `pf-${id}`, class: "pf-sec" }, title), ...rows);
 
-/** #300 Réglages : [son], [confort], [aide], [notifications], [danger]. */
+/** #300 Réglages : [son], [confort], [aide], [notifications], [en ligne], [à propos], [danger]. */
 function settingsCards() {
   return [
     card(
@@ -348,105 +347,9 @@ function settingsCards() {
     card("aide", "[aide]", toggle("Bulles d'aide en partie", "Une bulle hint: la première fois qu'une mécanique arrive", () => !loadOnboarding().hintsOff, (on) => saveOnboarding({ hintsOff: !on }))),
     card("notifications", "[notifications]", notificationsRow()),
     onlineCard(),
+    aboutCard(), // toujours avant la zone danger, qui reste la dernière
     h("section", { class: "pf-card pf-danger-card", "aria-labelledby": "pf-danger" }, h("h2", { id: "pf-danger", class: "pf-sec" }, "[danger]"), resetRow()),
   ];
-}
-
-export interface Stats {
-  grids: number;
-  gridsTotal: number;
-  stars: number;
-  starsTotal: number;
-  notions: number;
-  notionsTotal: number;
-  best: number;
-  branches: { id: string; branch: string; color: string; levels: { level: number; title: string; stars: number; done: boolean }[] }[];
-}
-
-/** Statistiques du joueur, tirées de la progression et des notions gardées sur l'appareil. */
-export function playerStats(): Stats {
-  const progress = loadProgress();
-  const open = THEMES.filter((t) => t.available);
-  const notions = open.flatMap((t) => fichesOf(t.id).map((f) => isNotionUnlocked(t.id, f.mot)));
-  const played = GRIDS.map((g) => progress[g.id]).filter(Boolean);
-  return {
-    grids: played.length,
-    gridsTotal: GRIDS.length,
-    stars: played.reduce((n, p) => n + p.stars, 0),
-    starsTotal: GRIDS.length * 3,
-    notions: notions.filter(Boolean).length,
-    notionsTotal: notions.length,
-    best: played.reduce((n, p) => Math.max(n, p.best), 0),
-    branches: open.map((t) => ({
-      id: t.id,
-      branch: t.branch,
-      color: t.color,
-      levels: GRIDS.filter((g) => g.theme === t.id)
-        .sort((a, b) => a.level - b.level)
-        .map((g) => ({ level: g.level, title: g.title, stars: progress[g.id]?.stars ?? 0, done: Boolean(progress[g.id]) })),
-    })),
-  };
-}
-
-/** git shortlog --stats : chiffres clés et une case par niveau, plus verte avec les checks. */
-function statsCard(roll = false) {
-  const s = playerStats();
-  const now = { grids: s.grids, stars: s.stars, notions: s.notions };
-  const from = rollFrom(roll ? loadSeen() : null, now);
-  if (roll) saveSeen(now);
-  const tile = (value: string, label: string, cls: string) => h("div", { class: `pf-tile ${cls}` }, h("strong", {}, value), h("span", {}, label));
-  // #300 « 9/18 » : le nombre défile depuis la dernière visite (1,2 s) ; le texte final est posé tout de suite pour les lecteurs d'écran
-  const rolling = (k: keyof typeof now, total: number, label: string, cls: string) => {
-    const el = tile(`${now[k]}/${total}`, label, cls);
-    const { from: a, to: b } = from[k];
-    if (a === b || reducedMotion()) return el;
-    const strong = el.querySelector("strong")!;
-    strong.setAttribute("aria-label", `${b}/${total}`);
-    const num = h("span", { class: "roll", "aria-hidden": "true" }, String(a));
-    strong.replaceChildren(num, h("span", { "aria-hidden": "true" }, `/${total}`));
-    const t0 = performance.now();
-    const step = (t: number) => {
-      const k2 = (t - t0) / 1200;
-      num.textContent = String(rollAt(a, b, k2));
-      if (k2 < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-    return el;
-  };
-  return h(
-    "section",
-    { class: "pf-card pf-stats", "aria-labelledby": "pf-stats" },
-    h("h2", { id: "pf-stats", class: "pf-sec" }, "git shortlog --stats"),
-    h(
-      "div",
-      { class: "pf-tiles" },
-      rolling("grids", s.gridsTotal, "grilles terminées", "t-grids"),
-      rolling("stars", s.starsTotal, "checks", "t-stars"),
-      rolling("notions", s.notionsTotal, "notions débloquées", "t-notions"),
-      tile(s.best.toLocaleString("fr-FR"), "meilleur score", "t-best"),
-      roll ? tile("—", "série de la grille du jour", "t-soon") : null,
-    ),
-    h(
-      "div",
-      { class: "pf-contrib" },
-      ...s.branches.map((b) =>
-        h(
-          "div",
-          { class: "pf-crow", "data-theme": b.id },
-          h("span", { class: "pf-cname" }, h("i", { style: `background: ${b.color}` }), b.branch),
-          ...b.levels.map((l) =>
-            h("span", {
-              class: `pf-sq s${l.stars}${l.done ? " done" : ""}`,
-              title: `Niveau ${l.level} · ${l.title} : ${l.done ? checksLabel(l.stars) : "pas encore joué"}`,
-              "aria-label": `${b.branch} niveau ${l.level} : ${l.done ? checksLabel(l.stars) : "pas encore joué"}`,
-              role: "img",
-            }),
-          ),
-        ),
-      ),
-    ),
-    h("p", { class: "muted small" }, "Une case par niveau, plus verte avec les checks, comme les contributions GitHub."),
-  );
 }
 
 // develop : v2 depuis #401, le compte v1 appartenait au projet Supabase de production
@@ -568,6 +471,8 @@ function resetRow() {
     resetNgraph();
     resetTitles();
     resetSeen();
+    resetSetup(); // #493 plus de records, donc plus de points : les puces se reverrouillent
+    applyUni(); // le décor Git revient tout de suite, sans changer d'écran
     countReset(); // #405 remise à zéro sur tous les appareils
     void requestSync(false);
     armed = false;
@@ -581,7 +486,7 @@ function resetRow() {
   return h(
     "div",
     { class: "pf-set pf-danger" },
-    h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks et notions${resetsAccount() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
+    h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks, notions et puces du Setup${resetsAccount() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
     h("div", { class: "pf-reset-btns" }, cancel, btn),
     out,
   );

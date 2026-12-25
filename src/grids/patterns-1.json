@@ -3,6 +3,7 @@
   "theme": "patterns",
   "level": 1,
   "title": "Les incontournables",
+  "branch": "feat/bases",
   "dense": true,
   "width": 13,
   "height": 15,

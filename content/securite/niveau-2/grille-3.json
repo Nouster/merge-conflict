@@ -2,6 +2,7 @@
   "theme": "securite",
   "level": 2,
   "title": "Sessions et cookies",
+  "branch": "feat/cookies",
   "seed": 1,
   "dense": true,
   "mystery": {

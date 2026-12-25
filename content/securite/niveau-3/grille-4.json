@@ -2,6 +2,7 @@
   "theme": "securite",
   "level": 3,
   "title": "Modéliser les menaces",
+  "branch": "docs/menaces",
   "seed": 1,
   "dense": true,
   "mystery": {
@@ -97,7 +98,7 @@
     {
       "answer": "CSRF",
       "clue": "Un site tiers fait agir ton navigateur à ta place, avec ta session.",
-      "alt": ["Requête forcée intersite, en sigle."],
+      "alt": ["Attaque qui fait envoyer une requête à ton navigateur depuis un site tiers."],
       "fact": "Un formulaire caché sur un site piège suffit."
     },
     {

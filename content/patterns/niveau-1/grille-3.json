@@ -2,6 +2,7 @@
   "theme": "patterns",
   "level": 1,
   "title": "Être prévenu",
+  "branch": "feat/alertes",
   "seed": 7,
   "dense": true,
   "mystery": {

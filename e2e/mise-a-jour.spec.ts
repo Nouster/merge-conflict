@@ -16,14 +16,18 @@ let base = "";
 let pageCache = "no-cache";
 /** Cloudflare Pages sans 404.html : un fichier absent renvoie la page du jeu, en 200. */
 let spaFallback = false;
+/** Cloudflare Access, session expirée : tout est redirigé vers la page de connexion (autre origine). */
+let login = "";
 
 test.beforeEach(async () => {
   pageCache = "no-cache";
   spaFallback = false;
+  login = "";
   dir = mkdtempSync(join(tmpdir(), "mc-site-"));
   cpSync(join(process.cwd(), "dist"), dir, { recursive: true });
   server = createServer((req, res) => {
     const path = decodeURIComponent(new URL(req.url!, "http://x").pathname);
+    if (login) return void res.writeHead(302, { Location: login }).end();
     try {
       const body = readFileSync(join(dir, path.endsWith("/") ? path + "index.html" : path));
       res.writeHead(200, { "Content-Type": TYPES[extname(path)] ?? "text/html", "Cache-Control": path.endsWith("/") ? pageCache : "no-cache" }).end(body);
@@ -176,4 +180,21 @@ test("#412 jeu déjà bloqué sur un écran vide : la version suivante le répar
   await page.waitForEvent("load");
   await expect(page.locator(".gitgraph")).toBeVisible();
   await expect(page.locator('script[src*="index-NOUVEAU1.js"]')).toHaveCount(1);
+});
+
+test("#521 site de test, session expirée : rouvrir le jeu montre la connexion au lieu de la version en cache", async ({ page }) => {
+  // La build des tests est celle de la prod : on active ce que seul le site de test a
+  writeFileSync(join(dir, "sw.js"), readFileSync(join(dir, "sw.js"), "utf8").replace("const GATED = false", "const GATED = true"));
+  await seedHome(page);
+  await page.goto(base);
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await page.reload();
+  await expect(page.locator(".gitgraph")).toBeVisible(); // session valide : le jeu, comme avant
+
+  const access = createServer((_, res) => res.writeHead(200, { "Content-Type": "text/html" }).end("<h1>Connexion</h1>"));
+  await new Promise<void>((ok) => access.listen(0, ok));
+  login = `http://127.0.0.1:${(access.address() as { port: number }).port}/`;
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Connexion" })).toBeVisible();
+  access.close();
 });

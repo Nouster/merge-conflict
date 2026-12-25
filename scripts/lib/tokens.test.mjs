@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { TOKEN_CAP, TOKEN_POINTS, comboReward, lintPrice, openingTokens } from "../../src/tokencore.ts";
+import { TOKEN_CAP, TOKEN_POINTS, comboReward, lintPrice, openingTokens, tokenRoom } from "../../src/tokencore.ts";
+import { emptyDefis, takeBonus } from "../../src/defiscore.ts";
+import { SCORE } from "../../src/scorecore.ts";
 import { readFileSync } from "node:fs";
 
 // config.ts dépend de Vite : on lit ses valeurs dans le source
@@ -20,24 +22,38 @@ test("un jeton de combo par grille, ensuite des points", () => {
 test("plafond de 5 en main : le jeton de combo en trop devient des points", () => {
   assert.equal(TOKEN_CAP, 5);
   assert.equal(comboReward(4, false), "token"); // 4 → 5, pile le plafond
-  assert.equal(comboReward(5, false), "full"); // plein : +100
-  assert.equal(TOKEN_POINTS, 100);
+  assert.equal(comboReward(5, false), "full"); // plein : +200
+  assert.equal(TOKEN_POINTS, 200, "#497 1 ◆ = 200 points partout");
+  assert.equal(TOKEN_POINTS, SCORE.tokenLeft);
 });
 
-test("début de grille : les jetons des fiches testées sont plafonnés, l'excédent donne 100 points chacun", () => {
-  assert.deepEqual(openingTokens(3, 0), { tokens: 3, overflow: 0, points: 0 });
-  assert.deepEqual(openingTokens(3, 2), { tokens: 5, overflow: 0, points: 0 });
-  assert.deepEqual(openingTokens(3, 4), { tokens: 5, overflow: 2, points: 200 });
-  assert.deepEqual(openingTokens(1, 9), { tokens: 5, overflow: 5, points: 500 });
+test("#497 début de grille : les jetons des fiches testées sont plafonnés, l'excédent n'est plus changé en points", () => {
+  assert.deepEqual(openingTokens(3, 0), { tokens: 3, overflow: 0 });
+  assert.deepEqual(openingTokens(3, 2), { tokens: 5, overflow: 0 });
+  assert.deepEqual(openingTokens(3, 4), { tokens: 5, overflow: 2 });
+  assert.deepEqual([5, 4, 3, 1, 0, 7].map(tokenRoom), [0, 1, 2, 4, 5, 0]);
 });
 
-test("bonus de fin inchangé : 100 points par jeton gardé", () => {
-  assert.match(config, /tokenLeft: 100/);
+test("#497 réserve de ◆ : la grille ne prend que ce qui tient en main, le reste attend la grille suivante", () => {
+  // exemple validé : niveau 1 (3 ◆ de départ), 8 ◆ en réserve → la grille en prend 2, il en reste 6
+  const s = { ...emptyDefis(), bonus: 8 };
+  const t = takeBonus(s, tokenRoom(3));
+  assert.equal(t.bonus, 2);
+  assert.equal(t.state.bonus, 6);
+  assert.equal(takeBonus(t.state, tokenRoom(3)).state.bonus, 4, "chaque grille de niveau 1 en reprend 2");
+  assert.equal(takeBonus(s, 0).bonus, 0, "main pleine : rien n'est pris");
+  assert.equal(takeBonus(s, 0).state, s);
+  assert.equal(takeBonus(s).bonus, 8, "sans limite : tout");
 });
 
-test("#443 linter : un jeton, ou 100 points quand il n'en reste plus", () => {
+test("#497 bonus de fin : 200 points par jeton gardé", () => {
+  assert.match(config, /tokenLeft: 200/);
+});
+
+test("#443 #497 linter : un jeton, ou 200 × le combo quand il n'en reste plus", () => {
   assert.deepEqual(lintPrice(3), { tokens: 1, points: 0 });
-  assert.deepEqual(lintPrice(1), { tokens: 1, points: 0 });
-  assert.deepEqual(lintPrice(0), { tokens: 0, points: 100 });
-  assert.deepEqual(lintPrice(0, true), { tokens: 1, points: 0 }); // Hotfix : jetons seulement
+  assert.deepEqual(lintPrice(1, false, 3), { tokens: 1, points: 0 }, "avec un ◆ : 1 ◆ quel que soit le combo");
+  assert.deepEqual(lintPrice(0), { tokens: 0, points: 200 });
+  assert.deepEqual([1, 1.5, 2, 2.5, 3].map((m) => lintPrice(0, false, m).points), [200, 300, 400, 500, 600]);
+  assert.deepEqual(lintPrice(0, true, 3), { tokens: 1, points: 0 }); // Hotfix : jetons seulement
 });

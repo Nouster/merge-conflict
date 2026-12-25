@@ -1,8 +1,12 @@
 import "./style.css";
+import "./setup.css";
+import { setupPage, setupButton } from "./setuppage";
+import { dress, kit } from "./setupkit";
+import { applyUni, seedCells } from "./univers";
 import { ALL_GRIDS, LEVELS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
 import { challengeText, duelHash, parseDuelHash, type DuelLookup, type DuelResult, type Ghost } from "./duelcore";
-import { challengeFriend, duelEnd, duelHud, duelLoadingScreen, duelMessageScreen, shareDuel, shareResult } from "./duel";
+import { duelButton, duelEnd, duelHud, duelLoadingScreen, duelMessageScreen, shareDuel, shareResult } from "./duel";
 import { GRID_VERSION } from "./scorecore";
 import { forkIcon } from "./forkicon";
 import { COMMIT, IS_DEVELOP } from "./env";
@@ -11,7 +15,8 @@ import { sound } from "./audio";
 import { Game } from "./game";
 import { ficheExists, fichesOf } from "./fiche";
 import { releaseDefis } from "./defis";
-import { checkDots, notionsLinkText, replayLabel } from "./endcore";
+import { nextCounter, nextTarget } from "./endcore";
+import { endPage } from "./endscreen";
 import { playGraphIntro } from "./ggintro";
 import { duelResultsBusy, leaveDuelResults, showDuelResults } from "./duelresult";
 import { bounce, collapse, expand } from "./fold";
@@ -32,7 +37,6 @@ import { muteButton } from "./mute";
 import { applyPrefs } from "./settings";
 import { reducedMotion } from "./fx";
 import { octicon } from "./octicons";
-import { ciRun } from "./endscreen";
 import { checkRow } from "./checks";
 import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
@@ -60,6 +64,7 @@ let game: Game | null = null;
 let hotfix: HotfixRun | null = null;
 let homeWatch = 0;
 
+let lastHash = location.hash;
 function route() {
   // #173 Quitter un hotfix en cours (retour du navigateur) : confirmation d'abord, on reste sur la partie
   if (hotfix?.active && location.hash !== hotfixHash) {
@@ -67,6 +72,10 @@ function route() {
     hotfix.guard();
     return;
   }
+  const from = lastHash;
+  lastHash = location.hash;
+  kit.trial = {}; // un essai ne quitte pas le Setup
+  applyUni();
   hotfix?.destroy();
   hotfix = null;
   closeBubble(); // #174 une bulle appartient à son écran
@@ -86,13 +95,20 @@ function route() {
   else if (location.hash === "#/init") init();
   else if (grid) play(grid);
   else if (location.hash === "#/notions") notions();
+  else if (location.hash === "#/setup") {
+    sound.mood("page", 0.6);
+    sound.startMusic("home");
+    document.title = `${IS_DEVELOP ? "[develop] " : ""}Setup · Merge Conflict`;
+    app.replaceChildren(screenBar("Setup", muteButton()), setupPage());
+  }
   else if (SCREENS[location.hash]) {
     // #300 Profil, Stickers, Stats, Réglages : un écran court chacun, depuis le menu de l'avatar
     const [title, page] = SCREENS[location.hash];
     sound.leaveMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}${title} · Merge Conflict`;
     const main = page(); // d'abord l'écran (stickers vus), puis la barre et le point de l'avatar
-    app.replaceChildren(screenBar(title, muteButton()), main);
+    // #493 Stats ouvert depuis le solde du Setup : la flèche y ramène
+    app.replaceChildren(screenBar(title, muteButton(), location.hash === "#/stats" && from === "#/setup" ? "#/setup" : "#/"), main);
   }
   else if (location.hash === "#/patch-notes") {
     sound.leaveMusic();
@@ -190,7 +206,7 @@ function home() {
     ),
     h("div", { class: "hero-title" }, h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict"))),
     tagline(),
-    h("nav", { class: "homenav" }, notionsLink, installButton()),
+    h("nav", { class: "homenav" }, notionsLink, setupButton(), installButton()),
     patchNotesBanner(),
     identityNotice(),
     hf.top,
@@ -488,8 +504,11 @@ function play(grid: Grid, ghost?: Ghost) {
   setHead(grid.id, grid.theme);
   markGridStart(); // #272 version de départ, pour « release vA → vB » à la fin
   // #349 Duel : pas de reprise (le chrono repart de zéro, comme celui du fantôme) et les pistes au-dessus de la grille
-  game = new Game(grid, (r) => end(grid, r, ghost?.code), undefined, ghost ? { onEvent: gameTips(() => game), duel: duelHud(ghost, grid.words.length) } : { onEvent: gameTips(() => game), resume: true });
+  game = new Game(grid, (r) => end(grid, r, ghost), undefined, ghost ? { onEvent: gameTips(() => game), duel: duelHud(ghost, grid.words.length) } : { onEvent: gameTips(() => game), resume: true });
   game.mount(app);
+  // #493 Setup : cases, curseur et touches de la partie
+  seedCells(app);
+  dress(app.querySelector<HTMLElement>(".game") ?? app);
   // #221 Première ouverture de la branche : sa piste est découverte
   const found = discoverTrack(grid.theme);
   if (found) trackToast(found);
@@ -503,40 +522,55 @@ function trackToast(track: string) {
   window.setTimeout(() => t.remove(), 3500);
 }
 
-/** Écran de fin (#145) : un run de CI dont les 3 jobs sont les 3 checks, puis le récapitulatif et les boutons. */
-function end(grid: Grid, r: Result, duelCode?: string) {
+/** #514 Écran de fin « le pipeline » : une page sous la barre habituelle (voir endscreen.ts). */
+function end(grid: Grid, r: Result, ghost?: Ghost) {
+  const duelCode = ghost?.code;
   if (!duelCode) clearGridSave(grid.id); // #273 grille finie : plus rien à reprendre (un duel ne touche pas à la partie en cours)
-  const { newBest } = saveResult(grid.id, r);
+  const { newBest } = saveResult(grid.id, r, ghost?.owner);
   void requestSync(false); // #405 git push de la progression, sans rien montrer sur l'écran de fin
   const sent = queueResult(grid.id, r, duelCode); // #347 le run part au classement (gardé hors ligne s'il ne peut pas partir)
-  sound.sfx("end", 0, r.stars);
   releaseDefis(); // #214 les fiches ratées reviennent à cette fin de grille
   // #262 Grille suivante du niveau, ou premier niveau suivant s'il est débloqué
-  const nextGrid = gridAt(grid.theme, grid.level, (grid.grid ?? 1) + 1);
-  const nextLvl = gridAt(grid.theme, grid.level + 1, 1);
   const prog = loadProgress();
-  const lvInfo = levelInfo(gridsOf(grid.theme, grid.level).map((x) => x.id), (id) => Boolean(prog[id]));
-  const nextLvlOpen = nextLvl ? levelUnlocked(lvInfo, levelInfo(gridsOf(grid.theme, grid.level + 1).map((x) => x.id), (id) => Boolean(prog[id]))) : false;
-  const run = ciRun(grid, r, { build: loadProgress()[grid.id]?.plays ?? 1, newBest, release: takeVersionBump() });
+  const infoOf = (level: number) => levelInfo(gridsOf(grid.theme, level).map((x) => x.id), (id) => Boolean(prog[id]));
+  const up = gridAt(grid.theme, grid.level + 1, 1);
+  const target = nextTarget(gridAt(grid.theme, grid.level, (grid.grid ?? 1) + 1), up, Boolean(up) && levelUnlocked(infoOf(grid.level), infoOf(grid.level + 1)));
+  const next = target
+    ? {
+        branch: target.branch ?? "main",
+        title: target.title,
+        counter: nextCounter(target, grid.level, gridsOf(grid.theme, target.level).length),
+        href: `#/${target.theme}/${target.level}${(target.grid ?? 1) > 1 ? `/${target.grid}` : ""}`,
+      }
+    : { branch: "main", title: "Retour à l'accueil", counter: "", href: "#/" };
+
+  const theme = THEMES.find((t) => t.id === grid.theme);
   const duelOut = h("div", { class: "duel-out", role: "status", "aria-live": "polite" }, duelCode ? "Résultat du duel…" : "");
-  const after = h(
-    "div",
-    { class: "ci-after", hidden: true },
-    run.summary,
+  const clientId = sent?.clientId;
+  const challenge = clientId && !duelCode ? duelButton({ clientId, score: r.score, text: challengeText(r.score, theme?.short ?? grid.theme, grid.level), out: duelOut }) : null;
+  challenge?.classList.add("end-challenge");
+  const fresh = [...grid.words.map((w) => w.answer), grid.mystery.answer]
+    .filter((m, i, a) => a.indexOf(m) === i && ficheExists(grid.theme, m) && isNotionUnlocked(grid.theme, m));
+  const page = endPage({
+    grid,
+    result: r,
+    theme: { id: grid.theme, color: theme?.color, branch: theme?.branch },
+    branch: grid.branch ?? "main",
+    newBest,
+    release: takeVersionBump(),
+    next,
     duelOut,
-    endActions(grid, r, { nextGrid, nextLvl: nextLvl && nextLvlOpen ? nextLvl : null, sent: Boolean(sent), duelCode, duelOut, close: () => dialog.close(), clientId: sent?.clientId }),
-  );
-  // #362 « ⌂ » : l'accueil passe dans l'en-tête (plus de bouton « Accueil » en bas)
-  run.el.querySelector(".ci-run")?.append(h("a", { class: "end-home", href: "#/", "aria-label": "Accueil" }, "⌂"));
-  const dialog = h("dialog", { class: "end", "aria-label": `Fin de partie : ${grid.title}` }, run.el, after);
-  dialog.addEventListener("close", () => dialog.remove());
-  dialog.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => dialog.close()));
-  document.body.append(dialog);
-  dialog.showModal();
-  run.play(() => {
-    after.hidden = false;
+    challenge,
+    leaderboard: sent ? () => import("./leaderboard").then((m) => m.openLeaderboard({ clientId, score: r.score })) : null,
+    replay: () => route(),
+    notions: { fresh: fresh.length, open: () => saveBranch(grid.theme) },
   });
-  if (sent) announceRun(dialog, sent.clientId, duelOut, duelCode);
+  app.replaceChildren(page.el);
+  page.el.show();
+  page.el.querySelector<HTMLElement>(".end-main")?.focus({ preventScroll: true }); // show() donne le focus à « ‹ »
+  window.scrollTo(0, 0);
+  page.play();
+  if (sent) announceRun(page.el, sent.clientId, duelOut, duelCode);
 }
 
 /**
@@ -573,80 +607,6 @@ function flushQueuedRuns() {
   if (loadRunQueue().length) void import("./online").then((m) => m.flushRuns()).catch(() => undefined);
 }
 window.addEventListener("online", flushQueuedRuns);
-
-/** #362 Les 4 zones du bas de l'écran de fin : principal, Défier un ami, Classement + Rejouer, lien des notions. */
-function endActions(
-  grid: Grid,
-  r: Result,
-  o: { nextGrid: Grid | null | undefined; nextLvl: Grid | null | undefined; sent: boolean; duelCode?: string; duelOut: HTMLElement; close: () => void; clientId?: string },
-): HTMLElement {
-  const dots = checkDots(r);
-  const primary = o.nextGrid
-    ? h("a", { class: "btn primary end-primary", href: `#/${o.nextGrid.theme}/${o.nextGrid.level}/${o.nextGrid.grid ?? 2}` }, `Grille ${o.nextGrid.grid ?? 2} →`)
-    : o.nextLvl
-      ? h("a", { class: "btn primary end-primary", href: `#/${o.nextLvl.theme}/${o.nextLvl.level}` }, `Niveau ${o.nextLvl.level} →`)
-      : null;
-
-  const still = reducedMotion();
-  const themeName = THEMES.find((t) => t.id === grid.theme)?.short ?? grid.theme;
-  const challenge: HTMLElement | null =
-    o.sent && !o.duelCode && o.clientId
-      ? h(
-          "button",
-          { class: `end-challenge${still ? "" : " fx"}`, type: "button", onclick: () => void challengeFriend(o.clientId!, challengeText(r.score, themeName, grid.level), challenge!, o.duelOut) },
-          h("span", { class: "ec-ico", "aria-hidden": "true", html: mergeLoop(!still) }),
-          h("span", { class: "ec-lab", "aria-live": "polite" }, "Défier un ami"),
-          h("span", { class: "ec-score" }, h("small", {}, "TON SCORE"), h("b", {}, String(r.score))),
-        )
-      : null;
-
-  const rank = o.sent
-    ? h("button", { class: "end-tile end-rank", type: "button" }, h("span", { class: "et-lab" }, h("span", { class: "et-ic", "aria-hidden": "true", html: octicon("bar-chart") }), " Classement"))
-    : null;
-  rank?.addEventListener("click", () => {
-    if (rank.classList.contains("pop")) return;
-    const open = () => void import("./leaderboard").then((m) => m.openLeaderboard({ clientId: o.clientId, score: r.score }));
-    if (still) return open();
-    rank.classList.add("pop");
-    window.setTimeout(() => { rank.classList.remove("pop"); open(); }, 500);
-  });
-
-  const dotEls = dots.map((d) => h("span", { class: `end-dot ${d.ok ? "ok" : "ko"}`, "aria-hidden": "true" }, d.glyph));
-  const replay = h(
-    "button",
-    { class: "end-tile end-replay", type: "button", "aria-label": replayLabel(dots) },
-    h("span", { class: "et-lab" }, "Rejouer"),
-    h("span", { class: "end-dots" }, ...dotEls),
-    h("span", { class: "end-bar", "aria-hidden": "true" }),
-  );
-  let replaying = false;
-  replay.addEventListener("click", () => {
-    if (replaying) return;
-    replaying = true;
-    const go = () => { o.close(); route(); };
-    if (still) return go();
-    replay.classList.add("restart"); // les pastilles repassent en attente une à une, la barre se remplit
-    window.setTimeout(go, 1250);
-  });
-
-  const keys = [...grid.words.map((w) => w.answer), grid.mystery.answer]
-    .filter((m, i, a) => a.indexOf(m) === i && ficheExists(grid.theme, m) && isNotionUnlocked(grid.theme, m));
-  const notions = h(
-    "a",
-    { class: "end-notions", href: "#/notions", onclick: () => saveBranch(grid.theme) },
-    keys.length ? h("i", { "aria-hidden": "true" }, String(keys.length)) : h("i", { "aria-hidden": "true" }, "◆"),
-    `${notionsLinkText(keys.length)} ›`,
-  );
-
-  const box = h("div", { class: "end-actions" }, primary, challenge, h("div", { class: "end-tiles" }, rank, replay), notions);
-  return box;
-}
-
-/** #362 Petit graphe git de la carte Défier : un commit voyage le long de la branche et se fusionne dans le nœud bleu. */
-function mergeLoop(animated: boolean): string {
-  const path = "M6 6 H18 C30 6 30 26 42 26";
-  return `<svg viewBox="0 0 56 32" width="56" height="32" focusable="false"><path d="M6 26 H50" class="ec-main"/><path d="${path}" class="ec-br"/><circle cx="6" cy="6" r="3.5" class="ec-c0"/><circle cx="50" cy="26" r="4" class="ec-node"/>${animated ? `<circle r="3" class="ec-dot" style="offset-path:path('${path}')"/>` : ""}</svg>`;
-}
 
 /** Site de test : bandeau en haut de page et étiquette toujours visible. */
 function developBanner() {

@@ -1,0 +1,146 @@
+// #493 Setup : des puces payées avec les points déjà gagnés, qui changent l'allure du jeu (jamais le score).
+// Logique pure, sans navigateur (testée par scripts/lib/setup.test.mjs).
+
+export type Slot = "decor" | "theme" | "frappe" | "curseur" | "push";
+export type Uni = "git" | "prod" | "os98" | "zero";
+
+/** Un choix daté : le plus récent gagne entre deux appareils (même forme que `Latest` de synccore). */
+export interface Dated<T> {
+  v: T;
+  at: number;
+}
+
+export interface SetupState {
+  /** Puces débloquées (`<emplacement>-<univers>`) → date du déblocage. Les puces Git ne s'achètent pas. */
+  owned: Record<string, number>;
+  /** La puce branchée de chaque emplacement. Une valeur inconnue (jeu plus récent) est gardée telle quelle. */
+  plugged: Partial<Record<Slot, Dated<string>>>;
+}
+
+export interface Item {
+  id: Uni;
+  slot: Slot;
+  name: string;
+  line: string;
+  slug: string;
+  price: number;
+}
+
+/** Les prix, en un seul endroit, dans l'ordre des univers payants : Prod, Bureau 98, Zero-day. Git est offert.
+ *  Chaque univers coûte plus cher que le précédent ; la première puce demande environ 5 grilles à un joueur moyen (barème v4). */
+export const SLOTS: { id: Slot; label: string; color: string; prices: [number, number, number] }[] = [
+  { id: "decor", label: "Décor", color: "#f0b429", prices: [131072, 196608, 262144] },
+  { id: "theme", label: "Grille", color: "#58a6ff", prices: [65536, 98304, 131072] },
+  { id: "frappe", label: "Clavier", color: "#f0883e", prices: [65536, 98304, 131072] },
+  { id: "curseur", label: "Curseur", color: "#3fb950", prices: [32768, 49152, 65536] },
+  { id: "push", label: "Push", color: "#a371f7", prices: [32768, 49152, 65536] },
+];
+
+export const UNIS: { id: Uni; name: string }[] = [
+  { id: "git", name: "Git" },
+  { id: "prod", name: "Prod" },
+  { id: "os98", name: "Bureau 98" },
+  { id: "zero", name: "Zero-day" },
+];
+
+const CHIPS: Record<Slot, [string, string][]> = {
+  decor: [["Circuit", "Le fond d'origine"], ["Baie", "Une baie de serveurs : un voyant par mot trouvé"], ["Fenêtres", "Des fenêtres grises et une barre de progression"], ["Hexdump", "Un mur d'octets, un de moins par mot trouvé"]],
+  theme: [["Light", "Cases blanches, comme aujourd'hui"], ["Lames", "Chaque case est une lame qui s'allume"], ["Biseau", "Des cases en relief, qui s'enfoncent"], ["Chiffrée", "Des octets à déchiffrer, lettre par lettre"]],
+  frappe: [["Membrane", "Les touches et le son d'origine"], ["Relais", "Des touches d'acier qui claquent"], ["Beige", "Le gros clavier creux du bureau"], ["Décodeur", "Trois bips par touche"]],
+  curseur: [["Bloc", "Le curseur d'origine"], ["Réplicas", "Un curseur dans chaque case du mot"], ["Barre", "Celle du traitement de texte"], ["Prompt", "Celui du terminal"]],
+  push: [["Commits", "Les icônes Git d'origine"], ["Conteneurs", "Tes points partent en conteneurs"], ["Copie", "Tes points se copient, feuille par feuille"], ["Bits", "Tes points partent en 0 et en 1"]],
+};
+
+export const ITEMS: Item[] = SLOTS.flatMap((s) =>
+  UNIS.map((u, i) => ({ id: u.id, slot: s.id, name: CHIPS[s.id][i][0], line: CHIPS[s.id][i][1], slug: `${s.id}-${u.id}`, price: i ? s.prices[i - 1] : 0 })),
+);
+export const CHIP_COUNT = ITEMS.length;
+
+export const itemOf = (slot: Slot, id: string): Item => ITEMS.find((i) => i.slot === slot && i.id === id) ?? ITEMS.find((i) => i.slot === slot && i.id === "git")!;
+export const itemBySlug = (slug: string) => ITEMS.find((i) => i.slug === slug);
+export const itemsOf = (s: Slot) => ITEMS.filter((i) => i.slot === s);
+export const slotOf = (s: Slot) => SLOTS.find((x) => x.id === s)!;
+export const uniOf = (id: Uni) => UNIS.find((u) => u.id === id)!;
+
+export const emptySetup = (): SetupState => ({ owned: {}, plugged: {} });
+
+export const owns = (s: SetupState, it: Item) => it.price === 0 || Object.hasOwn(s.owned, it.slug);
+
+/** Points dépensés : seulement les puces connues (une puce d'un jeu plus récent ne coûte rien ici). */
+export const spent = (s: SetupState) => ITEMS.filter((i) => i.price && Object.hasOwn(s.owned, i.slug)).reduce((n, i) => n + i.price, 0);
+
+/** Points à dépenser : le total gagné moins les puces débloquées, jamais sous 0 (deux appareils hors ligne). */
+export const balance = (total: number, s: SetupState) => Math.max(0, total - spent(s));
+
+/** La puce branchée d'un emplacement ; inconnue ou pas débloquée, c'est celle de Git. */
+export function pluggedOf(s: SetupState, slot: Slot): Uni {
+  const v = s.plugged[slot]?.v;
+  const it = ITEMS.find((i) => i.slot === slot && i.id === v);
+  return it && owns(s, it) ? it.id : "git";
+}
+
+export const pluggedAll = (s: SetupState): Record<Slot, Uni> => Object.fromEntries(SLOTS.map((x) => [x.id, pluggedOf(s, x.id)])) as Record<Slot, Uni>;
+
+/** L'univers dont les cinq puces sont branchées, sinon null. */
+export function complete(eq: Record<Slot, Uni>): Uni | null {
+  const u = eq.decor;
+  return SLOTS.every((x) => eq[x.id] === u) ? u : null;
+}
+
+export const countOwned = (s: SetupState) => ITEMS.filter((i) => owns(s, i)).length;
+
+/** Une puce verrouillée est à portée. */
+export const affordable = (total: number, s: SetupState) => ITEMS.some((i) => !owns(s, i) && i.price <= balance(total, s));
+
+/** Débloque une puce ; refusé (null) si elle l'est déjà ou si les points manquent. */
+export function unlock(s: SetupState, it: Item, total: number, at: number): SetupState | null {
+  if (owns(s, it) || it.price > balance(total, s)) return null;
+  return { ...s, owned: { ...s.owned, [it.slug]: at } };
+}
+
+/** Branche une puce ; refusé (null) si elle est encore verrouillée. */
+export function plug(s: SetupState, it: Item, at: number): SetupState | null {
+  if (!owns(s, it)) return null;
+  const prev = s.plugged[it.slot]?.at ?? 0;
+  return { ...s, plugged: { ...s.plugged, [it.slot]: { v: it.id, at: Math.max(at, prev + 1) } } };
+}
+
+const newer = (a: Dated<string>, b: Dated<string>) => (a.at !== b.at ? (a.at > b.at ? a : b) : a.v >= b.v ? a : b);
+
+/** Deux appareils : toutes les puces débloquées (la date la plus ancienne), la puce branchée la plus récente. */
+export function mergeSetup(a: SetupState, b: SetupState): SetupState {
+  const owned: Record<string, number> = {};
+  for (const k of [...new Set([...Object.keys(a.owned), ...Object.keys(b.owned)])].sort())
+    owned[k] = Math.min(a.owned[k] ?? Infinity, b.owned[k] ?? Infinity);
+  const plugged: Partial<Record<Slot, Dated<string>>> = {};
+  for (const x of SLOTS) {
+    const pa = a.plugged[x.id], pb = b.plugged[x.id];
+    const v = pa && pb ? newer(pa, pb) : (pa ?? pb);
+    if (v) plugged[x.id] = v;
+  }
+  return { owned, plugged };
+}
+
+const nat = (x: unknown) => (typeof x === "number" && Number.isFinite(x) && x > 0 ? Math.floor(x) : 0);
+const obj = (x: unknown): Record<string, unknown> => (x && typeof x === "object" && !Array.isArray(x) ? (x as Record<string, unknown>) : {});
+const SLUG = /^[a-z0-9-]{1,40}$/;
+
+/** Relit un setup (appareil ou serveur). Une puce inconnue est gardée : un jeu plus récent la connaît. */
+export function parseSetup(raw: unknown): SetupState {
+  const r = obj(raw);
+  const owned: Record<string, number> = {};
+  for (const [k, v] of Object.entries(obj(r.owned)).sort(([a], [b]) => (a < b ? -1 : 1))) if (SLUG.test(k)) owned[k] = nat(v);
+  const plugged: Partial<Record<Slot, Dated<string>>> = {};
+  const p = obj(r.plugged);
+  for (const x of SLOTS) {
+    const d = obj(p[x.id]);
+    if (typeof d.v === "string" && SLUG.test(d.v)) plugged[x.id] = { v: d.v, at: nat(d.at) };
+  }
+  return { owned, plugged };
+}
+
+/** Les puces débloquées, de la plus récente à la plus ancienne (lignes grises de l'historique des points). */
+export const unlockLines = (s: SetupState) =>
+  ITEMS.filter((i) => i.price && Object.hasOwn(s.owned, i.slug))
+    .map((it) => ({ it, at: s.owned[it.slug] }))
+    .sort((a, b) => b.at - a.at || (a.it.slug < b.it.slug ? -1 : 1));

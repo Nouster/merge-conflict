@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { allGrids, ficheCount, openThemes } from "./helpers";
+import { everyGrid, levelIds, openThemes } from "./helpers";
 
 // #101 Statistiques du joueur dans le profil
 const seed = (page: import("@playwright/test").Page, progress: unknown, notions: unknown) =>
@@ -12,17 +12,12 @@ const seed = (page: import("@playwright/test").Page, progress: unknown, notions:
     [progress, notions],
   );
 
-const tile = (page: import("@playwright/test").Page, cls: string) => page.locator(`.pf-tile.${cls} strong`);
-
-test("nouveau joueur : tout à zéro, une case vide par niveau", async ({ page }) => {
+test("nouveau joueur : tout à zéro, une case vide par grille", async ({ page }) => {
   await seed(page, {}, {});
   await page.goto("./#/stats");
-  const n = allGrids().length;
-  await expect(tile(page, "t-grids")).toHaveText(`0/${n}`);
-  await expect(tile(page, "t-stars")).toHaveText(`0/${n * 3}`);
-  await expect(tile(page, "t-notions")).toHaveText(`0/${ficheCount()}`);
-  await expect(tile(page, "t-best")).toHaveText("0");
-  await expect(page.locator(".pf-crow")).toHaveCount(openThemes().length);
+  const n = everyGrid().length;
+  await expect(page.locator(".st-count")).toHaveText(`0/${n} grilles · 0/${n * 3} checks`);
+  await expect(page.locator(".st-item")).toHaveCount(openThemes().length);
   await expect(page.locator(".pf-sq")).toHaveCount(n);
   await expect(page.locator(".pf-sq.done")).toHaveCount(0);
 });
@@ -34,13 +29,11 @@ test("les chiffres suivent la progression sauvegardée", async ({ page }) => {
     { poo: ["HERITAGE", "CLASSE"], git: ["COMMIT"] },
   );
   await page.goto("./#/stats");
-  await expect(tile(page, "t-grids")).toHaveText(`3/${allGrids().length}`);
-  await expect(tile(page, "t-stars")).toHaveText(`4/${allGrids().length * 3}`);
-  await expect(tile(page, "t-notions")).toHaveText(`3/${ficheCount()}`);
-  await expect(tile(page, "t-best")).toContainText("240");
-  const poo = page.locator('.pf-crow[data-theme="poo"] .pf-sq');
+  await expect(page.locator(".st-count")).toHaveText(`3/${everyGrid().length} grilles · 4/${everyGrid().length * 3} checks`);
+  const poo = page.locator('.st-item[data-theme="poo"] .pf-sq');
   await expect(poo.nth(0)).toHaveClass(/s3/);
-  await expect(poo.nth(1)).toHaveClass(/s1/);
-  await expect(poo.nth(2)).not.toHaveClass(/done/);
-  await expect(page.locator('.pf-crow[data-theme="git"] .pf-sq').first()).toHaveClass(/done s0|s0 done|s0.*done/);
+  const second = levelIds("poo", 1).length; // les cases suivent les niveaux, puis les grilles
+  await expect(poo.nth(second)).toHaveClass(/s1/);
+  await expect(poo.nth(second + 1)).not.toHaveClass(/done/);
+  await expect(page.locator('.st-item[data-theme="git"] .pf-sq').first()).toHaveClass(/done s0|s0 done|s0.*done/);
 });

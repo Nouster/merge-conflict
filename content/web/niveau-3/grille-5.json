@@ -2,6 +2,7 @@
   "theme": "web",
   "level": 3,
   "title": "Traitements longs et messages",
+  "branch": "perf/attente",
   "seed": 3,
   "dense": true,
   "mystery": {

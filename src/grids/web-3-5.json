@@ -4,6 +4,7 @@
   "level": 3,
   "grid": 5,
   "title": "Traitements longs et messages",
+  "branch": "perf/attente",
   "dense": true,
   "width": 12,
   "height": 17,

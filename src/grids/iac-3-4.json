@@ -4,6 +4,7 @@
   "level": 3,
   "grid": 4,
   "title": "GitOps et pipelines",
+  "branch": "ci/livraison",
   "dense": true,
   "width": 13,
   "height": 17,

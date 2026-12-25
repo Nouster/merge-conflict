@@ -2,6 +2,7 @@
   "theme": "securite",
   "level": 1,
   "title": "Logiciels malveillants",
+  "branch": "fix/infection",
   "seed": 4,
   "dense": true,
   "mystery": {

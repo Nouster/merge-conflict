@@ -4,6 +4,7 @@
   "level": 3,
   "grid": 5,
   "title": "Durcir une application",
+  "branch": "chore/blinder",
   "dense": true,
   "width": 13,
   "height": 17,

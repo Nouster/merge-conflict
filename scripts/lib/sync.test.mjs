@@ -159,6 +159,7 @@ function randomSave(r) {
     ...(r() < 0.6 ? { init: one(["done", "skipped"]) } : {}),
     choices: dict(["name", "head"], () => stamp(one(["p", "q"]))),
     headBy: dict(["git", "sql"], () => stamp(one(["p", "q"]))),
+    history: some(["old:a", "old:b", "x1", "x2", "x3"]).map((id) => ({ id, at: id.startsWith("old:") ? 0 : 1 + int(3), grid: one(["a", "b"]), pts: 1 + int(3), ...(r() < 0.5 ? { from: int(3) } : {}), ...(r() < 0.3 ? { duel: one(["Lina#1", "Kira#2"]) } : {}) })),
   });
 }
 

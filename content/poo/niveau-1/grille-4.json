@@ -2,6 +2,7 @@
   "theme": "poo",
   "level": 1,
   "title": "Données en série",
+  "branch": "feat/serie",
   "seed": 6,
   "dense": true,
   "mystery": {

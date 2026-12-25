@@ -4,8 +4,30 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
+## v2.4.0 · Setup & Fresh Leaderboards
+
+- feat: New point scale: harder levels pay more (a word starts at 50, 80 or 110 points), the combo now multiplies the cascade too, and the final merge is always the biggest win, from 2,500 to 4,000 points. A wrong word costs 100 at levels 2 and 3, a wrong final merge 200
+- feat: Leaderboards start fresh with the new point scale: your first try on each grid counts again. Your records and points are kept
+- feat: A ◆ is worth 200 points everywhere: kept at the end of a grid or earned on a long streak. Without a ◆, the linter costs 200 points times your current combo
+- feat: ◆ earned in Notions that do not fit in your hand of 5 now wait in reserve for your next grids instead of turning into points
+- feat: When a grid starts, a short note under your ◆ shows how many came from Notions and how many are waiting in reserve
+- feat: New Setup screen, next to Notions: spend the points you have earned on chips that restyle the game (background, grid, keyboard, cursor and how your points fly), with four worlds to mix, prices from 32,768 to 262,144 points and a surprise when a world is complete. Hold the button to solder a chip and watch it fly to the motherboard
+- feat: The Stats page is now a single card about your points: your total, your finished grids and checks out of every grid in the game, a bar per branch, your record on every grid with a one-tap replay, and a history of every gain, duels included
+- feat: A new end-of-grid screen: your three checks run one after the other, your score lands in gold, and one button takes you straight to the next grid
+- feat: A new "Défier un ami" button: your run and your friend's run are linked like a pipeline, and your challenge flies along it when you send it. You will find the same button in an empty duel leaderboard
+- feat: Every grid now has its own branch name, like feat/fondations, which you see when you push and on the end screen
+- feat: A lighter profile menu: Notions now lives on the home screen, and Patch notes and Privacy moved to a new "about" section in Settings
+- fix: After a commit, the game no longer jumps to the next word: you stay on the word you solved and pick the next one yourself, so every cascade is your choice
+- fix: On phones, the keyboard stays in place during a game: scrolling no longer cuts off its bottom row
+- fix: Abandoning a grid is now easy to find: hold "git merge --abort" next to your score. A short tap does nothing, so no grid is lost by mistake
+- fix: The save button has left the top bar: save your progress from the profile menu, from Settings, or from the home card after 3 finished grids
+- fix: On phones, grids with few columns no longer have oversized cells: every board now looks in proportion, centred on the screen
+- fix: Several definitions repeated the same wording or gave away their answer; each one now has its own clue, and long ones are shorter
+- fix: Spring stickers now show their own emblem, a clover leaf, instead of Git's
+
 ## v2.3.0 · Notions Pipeline
 
+- feat: The git init tutorial now teaches the cascade: a fifth word, HEAD, a new hint before your last word and a first octopus merge
 - feat: The home music now follows you into the Notions page: softer there, it reacts to reading a card, answering and git push, with a few new chimes
 - feat: The Notions page becomes a collection of chips, one logo per branch: run a pipeline of 5 true/false questions, then git push to light them up, with a golden cascade that fills your ◆ gauge. 5 tested notions still earn +1 ◆
 - feat: A gold dot on the Notions button and on each branch shows where you have notions to test

@@ -2,6 +2,7 @@
   "theme": "git",
   "level": 2,
   "title": "Travailler à plusieurs",
+  "branch": "feat/equipe",
   "seed": 22,
   "dense": true,
   "mystery": {

@@ -4,6 +4,7 @@
   "level": 2,
   "grid": 3,
   "title": "Mesurer la couverture",
+  "branch": "ci/mesure",
   "dense": true,
   "width": 12,
   "height": 15,

@@ -1,9 +1,9 @@
-// #405 « Sauvegarder ma progression » : bouton de la barre du haut, carte de l'accueil, feuille de connexion,
-// messages courts. Jamais pendant une grille ni sur l'écran de fin.
+// #405 « Sauvegarder ma progression » : menu de l'avatar, carte de l'accueil, Réglages, feuille de connexion,
+// messages courts (retour de connexion dans la barre du haut). Jamais pendant une grille ni sur l'écran de fin.
 // Le client en ligne n'est chargé qu'au moment d'une connexion ou d'une synchro (import()).
 import { h } from "./dom";
 import type { Provider, SignInResult } from "./online";
-import { cardDots, gridsText, later, pendingGrids, showButton, showCard } from "./savecardcore";
+import { cardDots, gridsText, later, pendingGrids, showCard } from "./savecardcore";
 import { loadProgress, loadRunQueue } from "./storage";
 import { SYNC_CHANGE, loadSync, readJson, saveSync, sessionExpired, signedIn } from "./syncstate";
 
@@ -65,7 +65,7 @@ export function saveToast(text: string, tone: "ok" | "late" = "ok", cls = "") {
 
 /** « Hors ligne » attend que le joueur soit sorti de la grille et de l'écran de fin. */
 let offlineDue = false;
-const inGame = () => document.querySelector("#app .game, dialog.end") !== null;
+const inGame = () => document.querySelector("#app .game, #app dialog.end") !== null;
 function tellOffline() {
   if (!offlineDue || inGame()) return;
   offlineDue = false;
@@ -182,21 +182,19 @@ export function saveStatus(): { label: string; right?: string; tone: "todo" | "o
   return { label: `✓ ${DONE}`, right: "up to date", tone: "ok" };
 }
 
-/** Bouton de la barre, à gauche de la capsule son | profil ; vide une fois connecté. */
+/** Retour de connexion dans la barre, à gauche de la capsule son | profil ; vide le reste du temps (#499). */
 export function saveSlot(): HTMLElement {
   const slot = h("div", { class: "sv-slot" });
   const status = h("span", { class: "sv-status", role: "status" });
   slot.append(status);
   let shown = "";
   follow(slot, () => {
-    const what = phase === "saved" || phase === "pulled" ? "ok" : phase === "connecting" ? "wait" : showButton(signedIn()) ? "todo" : "";
+    const what = phase === "saved" || phase === "pulled" ? "ok" : phase === "connecting" ? "wait" : "";
     if (what === shown) return;
     shown = what;
-    slot.querySelector(".sv-btn")?.remove();
     status.replaceChildren();
     if (what === "ok") status.append(h("span", { class: "sv-ok" }, "✓", h("span", { class: "sv-lab" }, ` ${DONE}`)));
     else if (what === "wait") status.append(h("span", { class: "sv-wait" }, cloud(), h("span", { class: "sv-lab" }, "Connexion…")));
-    else if (what === "todo") slot.append(h("button", { class: "sv-btn", type: "button", "aria-label": LABEL, "aria-haspopup": "dialog", onclick: () => openSaveSheet() }, cloud(), h("span", { class: "sv-lab" }, LABEL)));
   });
   requestAnimationFrame(tellOffline);
   return slot;
@@ -234,7 +232,7 @@ export function saveDialog(title: string, onClose: () => void, ...body: (HTMLEle
   dialog.addEventListener("close", () => {
     dialog.remove();
     onClose();
-    if (!document.querySelector("dialog[open]")) (opener?.isConnected ? opener : document.querySelector<HTMLElement>(".ab-me, .ab-av"))?.focus({ preventScroll: true });
+    if (!document.querySelector("dialog[open]")) (opener?.isConnected && opener !== document.body ? opener : document.querySelector<HTMLElement>(".ab-me, .ab-av"))?.focus({ preventScroll: true });
   });
   document.body.append(dialog);
   dialog.showModal();

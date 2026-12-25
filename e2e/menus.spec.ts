@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { allGrids, levelIds } from "./helpers";
+import { everyGrid, levelIds } from "./helpers";
 
 const pooMots = () =>
   readdirSync(join(process.cwd(), "content", "fiches", "poo"))
@@ -50,10 +50,10 @@ test("chaque entrée du menu mène à son écran, ‹ revient à l'accueil, plus
   await expect(page.getByText("Le bouton 🔊 en haut coupe tout")).toHaveCount(0);
 });
 
-test("Réglages : six sections, interrupteurs role=switch gardés après rechargement", async ({ page }) => {
+test("Réglages : sept sections, [danger] la dernière, interrupteurs role=switch gardés après rechargement", async ({ page }) => {
   await seed(page, {});
   await page.goto("./#/reglages");
-  await expect(page.locator(".pf-sec")).toHaveText(["[son]", "[confort]", "[aide]", "[notifications]", "[données en ligne]", "[danger]"]);
+  await expect(page.locator(".pf-sec")).toHaveText(["[son]", "[confort]", "[aide]", "[notifications]", "[données en ligne]", "[à propos]", "[danger]"]);
   await expect(page.getByRole("switch")).toHaveCount(6);
   await page.getByRole("switch", { name: "Ambiance" }).click();
   await page.getByRole("switch", { name: "Vibrations" }).click();
@@ -77,22 +77,16 @@ test("un sticker gagné depuis la dernière visite : point sur l'avatar, « +1 �
   await expect(page.locator(".appnav .ab-av .ab-dot")).toBeHidden();
 });
 
-test("Stats : les compteurs défilent depuis la dernière visite, puis restent ; case réservée en pointillé", async ({ page }) => {
-  const n = allGrids().length;
-  await seed(page, { "merge-conflict:progress:v1": done(allGrids().slice(0, 2).map((g) => g.id)), "merge-conflict:seen-values:v1": { grids: 0, stars: 0, notions: 0 } });
+test("Stats : une seule carte ; le menu et la carte comptent toutes les grilles", async ({ page }) => {
+  const n = everyGrid().length;
+  await seed(page, { "merge-conflict:progress:v1": done(["poo-1", "poo-1-2"]) }); // deux grilles du même niveau
   await page.goto("./#/");
   await page.locator(".appnav .ab-me").click();
   await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText(`2/${n}`);
   await page.getByRole("menuitem", { name: /Stats/ }).click();
-  const grids = page.locator(".pf-tile.t-grids strong");
-  await expect(grids.locator(".roll")).toBeVisible();
-  await expect(grids).toHaveAttribute("aria-label", `2/${n}`);
-  await expect(grids).toHaveText(`2/${n}`);
-  await expect(page.locator(".pf-tile.t-stars strong")).toHaveText(`4/${n * 3}`);
-  await expect(page.locator(".pf-tile.t-soon")).toContainText("série de la grille du jour");
-  await page.reload();
-  await expect(grids.locator(".roll")).toHaveCount(0);
-  await expect(grids).toHaveText(`2/${n}`);
+  await expect(page.locator("main .pf-card")).toHaveCount(1);
+  await expect(page.locator("#pf-stats")).toHaveText("git shortlog --stats");
+  await expect(page.locator(".st-count")).toHaveText(`2/${n} grilles · 4/${n * 3} checks`);
 });
 
 test("animations réduites : valeurs finales tout de suite, sans défilement ni pastille qui saute", async ({ page }) => {
@@ -103,7 +97,6 @@ test("animations réduites : valeurs finales tout de suite, sans défilement ni 
     "merge-conflict:settings:v1": { reducedMotion: true },
   });
   await page.goto("./#/stats");
-  await expect(page.locator(".pf-tile .roll")).toHaveCount(0);
   await page.locator(".appnav .ab-av").click();
   const pop = page.locator(".ab-new");
   await expect(pop).toHaveText("+1");

@@ -50,7 +50,7 @@ for (const level of [2, 3])
     await expect(page.locator(".combo-val, .stat.combo strong").first()).toHaveText("×1.5");
   });
 
-test("sans jeton : lettre et mot grisés, le linter coûte 100 points et tamponne « lint clean ✓ »", async ({ page }) => {
+test("sans jeton : lettre et mot grisés, le linter coûte 200 points × le combo et tamponne « lint clean ✓ »", async ({ page }) => {
   const g = loadGrid("poo", 3); // un seul jeton au départ
   const w = ordered(g)[0];
   await open(page, g);
@@ -61,9 +61,9 @@ test("sans jeton : lettre et mot grisés, le linter coûte 100 points et tamponn
   await btn(page).click();
   await expect(page.locator(".dbg-item", { hasText: "Lettre" })).toBeDisabled();
   await expect(page.locator(".dbg-item", { hasText: "Mot" })).toBeDisabled();
-  await expect(page.locator(".dbg-item", { hasText: "Linter" })).toContainText("−100");
+  await expect(page.locator(".dbg-item", { hasText: "Linter" })).toContainText("−200");
   await page.locator(".dbg-item", { hasText: "Linter" }).click();
-  expect(await score(page)).toBe(-100);
+  expect(await score(page)).toBe(-200);
   expect(await stat(page, "erreurs")).toBe(0);
   // les effets s'effacent, le mot reste à valider
   await expect(page.locator(".lint-beam, .lint-stamp, .fx-lint")).toHaveCount(0);

@@ -2,6 +2,7 @@
   "theme": "tests",
   "level": 1,
   "title": "Organiser ses tests",
+  "branch": "refactor/tri",
   "seed": 3,
   "dense": true,
   "mystery": {

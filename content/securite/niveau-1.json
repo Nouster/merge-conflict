@@ -2,6 +2,7 @@
   "theme": "securite",
   "level": 1,
   "title": "Premiers réflexes",
+  "branch": "feat/reflexes",
   "seed": 2,
   "dense": true,
   "mystery": {

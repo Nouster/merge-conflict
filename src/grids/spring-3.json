@@ -3,6 +3,7 @@
   "theme": "spring",
   "level": 3,
   "title": "L'auto-configuration sous le capot",
+  "branch": "docs/interne",
   "dense": true,
   "width": 13,
   "height": 17,

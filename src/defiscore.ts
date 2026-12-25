@@ -128,5 +128,13 @@ export function release(s: DefisState): DefisState {
   return { ...s, cards };
 }
 
-/** Prend les ◆ gagnées (au début d'une grille) : elles s'ajoutent à ses jetons. */
-export const takeBonus = (s: DefisState): { state: DefisState; bonus: number } => ({ state: { ...s, cards: spendCards(s.cards, 0), bonus: 0 }, bonus: s.bonus });
+/**
+ * Prend les ◆ gagnées (au début d'une grille) : elles s'ajoutent à ses jetons. #497 Seulement les `room` qui tiennent en main :
+ * les autres restent en réserve pour la grille suivante (sans limite par défaut).
+ */
+export function takeBonus(s: DefisState, room = Infinity): { state: DefisState; bonus: number } {
+  const bonus = Math.max(0, Math.min(s.bonus, Math.floor(room)));
+  if (!bonus) return { state: s, bonus: 0 };
+  const left = s.bonus - bonus;
+  return { state: { ...s, cards: spendCards(s.cards, left), bonus: left }, bonus };
+}

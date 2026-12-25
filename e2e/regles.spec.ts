@@ -15,13 +15,13 @@ test.describe("#1 Merge final jamais révélé", () => {
 
     const before = await score(page);
     await guessMystery(page, "Z".repeat(g.mystery.answer.length));
-    expect(await score(page)).toBe(before - 100);
+    expect(await score(page)).toBe(before - 200);
 
     await guessMystery(page, g.mystery.answer.toLowerCase());
     await expect(page.locator(".mystery .slots")).toContainText(g.mystery.answer.split("").join(""));
     const end = page.locator("dialog.end");
     await expect(end).toBeVisible();
-    await expect(end.locator(".ci-pill")).toHaveText("2/3 checks"); // pas trouvé avant la fin
+    await expect(end.locator(".end-count")).toHaveText("2/3"); // pas trouvé avant la fin
   });
 
   test("trouvé tôt : bonus et 3e check", async ({ page }) => {
@@ -30,7 +30,7 @@ test.describe("#1 Merge final jamais révélé", () => {
     expect(await score(page)).toBeGreaterThan(900);
     for (const w of ordered(g)) await solveWord(page, g, w);
     await expect(page.locator("dialog.end")).toBeVisible(); // #481 après la cascade du dernier mot
-    await expect(page.locator("dialog.end .ci-pill")).toHaveText("3/3 checks");
+    await expect(page.locator("dialog.end .end-count")).toHaveText("3/3");
   });
 });
 
@@ -91,7 +91,7 @@ test.describe("#3 Validation par bouton", () => {
 
   // #443 Même prix aux niveaux 2 et 3 ; seul le niveau 2 montre les lettres
   for (const [level, red] of [[2, 1], [3, 0]] as const)
-    test(`niveau ${level} : un mot faux coûte 50 points, ${red ? "lettres fausses en rouge" : "sans détail des lettres"}`, async ({ page }) => {
+    test(`niveau ${level} : un mot faux coûte 100 points, ${red ? "lettres fausses en rouge" : "sans détail des lettres"}`, async ({ page }) => {
       const g = loadGrid("poo", level);
       const w = ordered(g)[0];
       await open(page, g);
@@ -99,9 +99,9 @@ test.describe("#3 Validation par bouton", () => {
       expect(await stat(page, "erreurs")).toBe(0);
       await page.keyboard.press("Enter");
       expect(await stat(page, "erreurs")).toBe(1);
-      expect(await score(page)).toBe(-50);
+      expect(await score(page)).toBe(-100);
       await expect(page.locator(".cell.wrong")).toHaveCount(red);
-      if (!red) await expect(page.locator(".toast")).toContainText("ce mot n'est pas le bon. −50.");
+      if (!red) await expect(page.locator(".toast")).toContainText("ce mot n'est pas le bon. −100.");
       await solveWord(page, g, w);
       await expect(page.locator(".clue-list li").first()).toHaveClass(/done/);
     });
@@ -120,7 +120,7 @@ test.describe("#3 Validation par bouton", () => {
     const g = loadGrid("poo", 3);
     const [first] = ordered(g);
     await open(page, g);
-    await expect(page.getByRole("button", { name: "git merge" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "git merge", exact: true })).toHaveCount(0);
     await solveWord(page, g, first);
     await expect(page.locator(".clue-list li.done")).toHaveCount(1);
     await expect(page.locator(".log .commit")).toHaveCount(1);

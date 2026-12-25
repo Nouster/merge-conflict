@@ -2,6 +2,7 @@
   "theme": "poo",
   "level": 3,
   "title": "Génériques et fonctionnel",
+  "branch": "feat/moderne",
   "seed": 1,
   "dense": true,
   "mystery": {

@@ -2,6 +2,7 @@
   "theme": "git",
   "level": 1,
   "title": "Premiers commits",
+  "branch": "feat/bases",
   "seed": 5,
   "dense": true,
   "mystery": {

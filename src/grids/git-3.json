@@ -3,6 +3,7 @@
   "theme": "git",
   "level": 3,
   "title": "Réparer l'histoire",
+  "branch": "fix/histoire",
   "dense": true,
   "width": 13,
   "height": 14,

@@ -3,6 +3,7 @@
   "theme": "patterns",
   "level": 2,
   "title": "Assembler les objets",
+  "branch": "feat/pieces",
   "dense": true,
   "width": 13,
   "height": 17,
@@ -174,7 +175,7 @@
       "answer": "PROXY",
       "clue": "Intermédiaire qui contrôle l'accès à un autre objet.",
       "alt": [
-        "Il se fait passer pour l'objet réel pour le charger tard, le mettre en cache ou le protéger."
+        "Il se fait passer pour l'objet réel : pour le charger tard, le cacher ou le protéger."
       ],
       "fact": "Hibernate et Spring créent des proxys à la volée pour charger les données à la demande ou ouvrir des transactions.",
       "confusion": {

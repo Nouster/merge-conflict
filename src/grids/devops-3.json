@@ -3,6 +3,7 @@
   "theme": "devops",
   "level": 3,
   "title": "Production",
+  "branch": "feat/prod",
   "dense": true,
   "width": 13,
   "height": 17,
@@ -256,7 +257,7 @@
       "row": 12,
       "col": 6,
       "answer": "TRACE",
-      "clue": "`trace_id=4bf9…` suivi d'un service à l'autre : le parcours d'une requête.",
+      "clue": "`…_id=4bf9…` suivi d'un service à l'autre : le parcours d'une requête.",
       "alt": [
         "Elle montre où une requête lente perd son temps, service par service."
       ],

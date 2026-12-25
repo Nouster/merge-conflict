@@ -1,38 +1,29 @@
 import { expect, test } from "@playwright/test";
 import { fakeSupabase, type FakeSave } from "./online-helpers";
 import { playToEnd } from "./classement-helpers";
-import { LABEL, barButton, played, seed, stored } from "./sauvegarde-helpers";
+import { LABEL, avatar, barButton, menuEntry, openFromMenu, played, seed, stored } from "./sauvegarde-helpers";
 
 /** #405 Les mêmes parcours sur ordinateur et sur téléphone (faux serveur Supabase). */
 export function saveJourneys(phone: boolean) {
-  test("bouton avec son point tant que pas connecté, sur chaque écran, jamais pendant une grille", async ({ page }) => {
+  test("#499 pas de bouton dans la barre : l'accès permanent est dans le menu de l'avatar", async ({ page }) => {
     await fakeSupabase(page);
-    await seed(page, 0);
-    await page.goto("./");
-    await expect(page.locator(".gitgraph")).toBeVisible();
-    await expect(barButton(page)).toBeVisible();
-    await page.evaluate((g) => localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(g)), played(1));
-    await page.reload();
+    await seed(page, 1);
     for (const hash of ["", "#/profil", "#/stickers", "#/stats", "#/reglages", "#/notions", "#/patch-notes"]) {
       await page.goto(`./${hash}`);
-      const b = barButton(page);
-      await expect(b).toBeVisible();
-      const box = (await b.boundingBox())!;
-      expect(box.height).toBeGreaterThanOrEqual(48);
-      if (phone) expect(box.width).toBe(48);
-      else await expect(b).toHaveText(LABEL);
+      await expect(avatar(page)).toBeVisible();
+      await expect(barButton(page)).toHaveCount(0);
+      await avatar(page).click();
+      await expect(menuEntry(page)).toBeVisible();
+      await page.keyboard.press("Escape");
     }
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    await page.goto("./#/poo/1");
-    await expect(page.locator(".game")).toBeVisible();
-    await expect(page.getByRole("button", { name: LABEL })).toHaveCount(0);
   });
 
   test("carte à la 3e grille, « Plus tard » la cache jusqu'au grade suivant", async ({ page }) => {
     await fakeSupabase(page);
     await seed(page, 2);
     await page.goto("./");
-    await expect(barButton(page)).toBeVisible();
+    await expect(page.locator(".gitgraph")).toBeVisible();
     const card = page.getByRole("region", { name: LABEL });
     await expect(card).toHaveCount(0);
     await page.evaluate((g) => localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(g)), played(3));
@@ -44,7 +35,7 @@ export function saveJourneys(phone: boolean) {
     await card.getByRole("button", { name: "Plus tard" }).click();
     await expect(card).toHaveCount(0);
     await page.reload();
-    await expect(barButton(page)).toBeVisible();
+    await expect(page.locator(".gitgraph")).toBeVisible();
     await expect(card).toHaveCount(0);
     await page.evaluate(() => localStorage.setItem("merge-conflict:grade-seen:v2", "2"));
     await page.reload();
@@ -57,7 +48,7 @@ export function saveJourneys(phone: boolean) {
     await page.goto("./");
     const sheet = page.getByRole("dialog", { name: LABEL });
     await expect(sheet).toHaveCount(0);
-    await barButton(page).click();
+    await openFromMenu(page);
     await expect(sheet).toBeVisible();
     await expect(sheet).toContainText("git remote add origin");
     await expect(sheet).toContainText("Personne ne les voit dans le jeu.");
@@ -68,7 +59,7 @@ export function saveJourneys(phone: boolean) {
     else expect(Math.abs(box.x + box.width / 2 - vp.width / 2)).toBeLessThan(10);
     await page.keyboard.press("Escape");
     await expect(sheet).toHaveCount(0);
-    await expect(barButton(page)).toBeFocused();
+    await expect(avatar(page)).toBeFocused();
   });
 
   for (const [provider, path] of [["Google", "/auth/v1/user/identities/authorize"], ["GitHub", "/auth/v1/user/identities/authorize"]] as const)
@@ -111,11 +102,10 @@ export function saveJourneys(phone: boolean) {
       const account = { session: { access: "a", refresh: "r", exp: Date.now() + 3_600_000 }, pseudo: "Zoe", tag: "4821" };
       await seed(page, 3, { extra: { "online:v1": account } });
       await page.goto("./#/stats");
-      await barButton(page).click();
+      await openFromMenu(page);
       await page.getByRole("button", { name: "Continuer avec Google" }).click();
       await expect(page.locator(".sv-toast")).toHaveText(text);
       await expect(page).toHaveURL(/\/#\/stats$/);
-      await expect(barButton(page)).toBeVisible();
       expect(await stored(page, "online:v1")).toEqual(account);
     });
 
@@ -129,7 +119,7 @@ export function saveJourneys(phone: boolean) {
     const end = await playToEnd(page);
     await expect(end).toBeVisible();
     await expect(page.locator(".sv-toast")).toHaveCount(0); // rien sur l'écran de fin
-    await end.getByRole("link", { name: "Accueil" }).click();
+    await end.getByRole("link", { name: "Retour à l'accueil" }).click();
     await expect(page.locator(".sv-toast")).toHaveText("Hors ligne · envoi au retour du réseau");
     await page.locator(".ab-me").click();
     await expect(page.getByRole("menuitem").first()).toHaveText(/↑ 1 grille à envoyer/);
@@ -151,19 +141,23 @@ export function saveJourneys(phone: boolean) {
     expect(local).toEqual({ "git-1": { best: 500, stars: 2, plays: 3 }, "poo-1": { best: 900, stars: 3, plays: 9 }, "poo-1-2": played(2)["poo-1-2"] });
     expect((save.data as { grids: object }).grids).toEqual(local);
     expect(await stored(page, "grade-seen:v2")).toBe(1);
+    // #491 une sauvegarde d'avant l'historique : ses records y entrent, sans doublon avec ceux d'ici
+    const history = [{ grid: "git-1", pts: 500 }, { grid: "poo-1", pts: 900 }, { grid: "poo-1-2", pts: 900 }];
+    expect(await stored(page, "points-history:v1")).toMatchObject(history);
+    expect(save.data).toMatchObject({ schema: 3, history });
     await page.locator(".ab-me").click();
-    await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText("2/"); // Stats compte la première grille de chaque niveau
+    await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText("3/"); // #494 toutes les grilles comptent
   });
 
-  test("session expirée : le bouton revient, jamais de compte anonyme", async ({ page }) => {
+  test("session expirée : le menu repropose la sauvegarde, jamais de compte anonyme", async ({ page }) => {
     const save: FakeSave = { rev: 1, data: { schema: 1, resets: 0, grids: played(3) } };
     const server = await fakeSupabase(page, { save, refresh: 400, runs: {} });
     await seed(page, 3, { linked: true, expired: true });
     await page.goto("./");
-    await expect(barButton(page)).toBeVisible();
+    await expect.poll(async () => (await stored(page, "online:v1")).expired).toBe(true);
     expect(server.calls.some((c) => c.path === "/auth/v1/signup")).toBe(false);
     expect(await stored(page, "online:v1")).toMatchObject({ expired: true, linked: "google", pseudo: "Zoe", tag: "4821" });
-    await barButton(page).click();
+    await openFromMenu(page);
     await expect(page.getByRole("dialog", { name: LABEL })).toContainText("Ta session a expiré.");
     await page.getByRole("button", { name: "Continuer avec Google" }).click();
     await expect(page.locator(".sv-slot").getByRole("status")).toContainText("Progression sauvegardée");
@@ -172,14 +166,14 @@ export function saveJourneys(phone: boolean) {
   });
 
   test("sauvegarde d'un jeu plus récent : rien n'est écrasé, le menu demande la mise à jour", async ({ page }) => {
-    const save: FakeSave = { rev: 4, schema: 2, data: { schema: 2 } };
+    const save: FakeSave = { rev: 4, schema: 99, data: { schema: 99 } };
     await fakeSupabase(page, { save, runs: {} });
     await seed(page, 3, { linked: true });
     await page.goto("./");
     await page.waitForFunction(() => JSON.parse(localStorage.getItem("merge-conflict:sync:v1") ?? "{}").outdated === true);
     await page.locator(".ab-me").click();
     await expect(page.getByRole("menuitem").first()).toHaveText(/Mets le jeu à jour pour sauvegarder/);
-    expect(save).toMatchObject({ rev: 4, data: { schema: 2 } });
+    expect(save).toMatchObject({ rev: 4, data: { schema: 99 } });
   });
 
   test("git reset --hard : confirmation « sur tous tes appareils », la sauvegarde repart de zéro", async ({ page }) => {
@@ -213,7 +207,7 @@ export function saveJourneys(phone: boolean) {
     await fakeSupabase(page, { save, runs: {} });
     await seed(page, 3);
     await page.goto("./");
-    await barButton(page).click();
+    await openFromMenu(page);
     await page.getByRole("button", { name: "Continuer avec Google" }).click();
     await expect(page.locator(".sv-slot").getByRole("status")).toContainText("Progression sauvegardée");
     await expect(page.locator(".sv-card")).toBeHidden();

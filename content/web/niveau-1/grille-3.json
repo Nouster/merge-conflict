@@ -2,6 +2,7 @@
   "theme": "web",
   "level": 1,
   "title": "Les codes de statut",
+  "branch": "docs/codes",
   "seed": 1,
   "dense": true,
   "mystery": {

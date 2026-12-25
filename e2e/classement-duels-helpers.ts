@@ -1,3 +1,4 @@
+import { stubShare } from "./duels-helpers";
 import { expect, type Page } from "@playwright/test";
 import { DUEL_OPPONENTS, fakeSupabase } from "./online-helpers";
 import { playToEnd } from "./classement-helpers";
@@ -88,12 +89,17 @@ export async function paging(page: Page) {
 }
 
 export async function emptyFromEnd(page: Page) {
+  await stubShare(page, "none");
   const { server, lb } = await openFromEnd(page, []);
   await expect(lb.getByText("0 duel")).toBeVisible();
   await expect(lb.getByText("Défie quelqu'un sur la grille que tu viens de finir : son score apparaîtra ici face au tien.")).toBeVisible();
   await expect(lb.getByRole("tab")).toHaveCount(0);
-  await lb.getByRole("button", { name: /^Défier un ami · [\d\s\u202f]+ pts$/ }).click();
+  const card = lb.locator(".duel-btn");
+  await expect(card).toHaveAccessibleName(/^Défier un ami [\d\s\u202f]+ à battre$/);
+  await card.click();
   await expect.poll(() => server.calls.filter((c) => c.path.endsWith("/create_duel")).length).toBe(1);
+  await expect(card).toHaveClass(/\bsent\b/);
+  await expect(card.locator(".lab")).toHaveText(/(Défi envoyé|Lien copié)\s✓/);
 }
 
 export async function offlineThenRetry(page: Page) {

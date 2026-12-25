@@ -4,6 +4,7 @@
   "level": 1,
   "grid": 4,
   "title": "Données en série",
+  "branch": "feat/serie",
   "dense": true,
   "width": 9,
   "height": 17,

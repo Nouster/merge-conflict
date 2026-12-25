@@ -2,6 +2,7 @@
   "theme": "tests",
   "level": 3,
   "title": "Tester les tests",
+  "branch": "test/tests",
   "seed": 1,
   "dense": true,
   "mystery": {

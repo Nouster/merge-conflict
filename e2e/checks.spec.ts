@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { allGrids, guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
+import { everyGrid, guessMystery, loadGrid, open, ordered, solveWord } from "./helpers";
 
 // #146 Les étoiles deviennent des checks partout ; la progression enregistrée reste un nombre de 0 à 3
 const progress = { "poo-1": { best: 1240, stars: 3, plays: 2 }, "poo-1-2": { best: 980, stars: 2, plays: 1 }, "poo-1-3": { best: 700, stars: 1, plays: 1 } };
@@ -46,10 +46,10 @@ test("accueil : petits checks sur le git graph, détail du niveau et règles", a
 test("profil : checks au lieu d'étoiles, progression enregistrée inchangée", async ({ page }) => {
   await seed(page, profileProgress);
   await page.goto("./#/stats");
-  const tile = page.locator(".pf-tile.t-stars");
-  await expect(tile.locator("strong")).toHaveText(`6/${allGrids().length * 3}`);
-  await expect(tile).toContainText("checks");
-  await expect(page.locator('.pf-crow[data-theme="poo"] .pf-sq').first()).toHaveAttribute("aria-label", "feature/poo niveau 1 : 3 checks sur 3");
+  await expect(page.locator(".st-count")).toContainText(`6/${everyGrid().length * 3} checks`);
+  const poo = page.locator('.st-item[data-theme="poo"]');
+  await poo.locator(".st-br").click();
+  await expect(poo.locator(".st-row").first().getByRole("img")).toHaveAttribute("aria-label", "3 checks sur 3");
   await noStar(page, "profil");
   expect(JSON.parse((await page.evaluate(() => localStorage.getItem("merge-conflict:progress:v1")))!)).toEqual(profileProgress);
 });
@@ -63,10 +63,10 @@ test("partie et écran de fin : aucune étoile, et le nombre de checks est enreg
   await guessMystery(page, g.mystery.answer);
   for (const w of ordered(g)) await solveWord(page, g, w);
   await expect(page.locator("dialog.end")).toBeVisible(); // #481 après la cascade du dernier mot
-  await expect(page.locator("dialog.end .ci-pill")).toHaveText("3/3 checks");
+  await expect(page.locator("dialog.end .end-count")).toHaveText("3/3");
   await noStar(page, "fin");
   const saved = JSON.parse((await page.evaluate(() => localStorage.getItem("merge-conflict:progress:v1")))!);
   expect(saved["poo-1"].stars).toBe(3);
-  await page.locator("dialog.end").getByRole("link", { name: "Accueil" }).click();
+  await page.locator("dialog.end").getByRole("link", { name: "Retour à l'accueil" }).click();
   await expect(page.locator('.gitgraph a.level[href="#/poo/1"] .checks .mck.on')).toHaveCount(3);
 });

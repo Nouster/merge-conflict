@@ -4,6 +4,7 @@
   "level": 2,
   "grid": 5,
   "title": "Écrire le test d'abord",
+  "branch": "test/avant",
   "dense": true,
   "width": 12,
   "height": 17,
@@ -167,7 +168,7 @@
       "answer": "MOCK",
       "clue": "Il remplace une classe pas encore écrite et vérifie qu'on l'appelle comme prévu.",
       "alt": [
-        "Fausse dépendance qui vérifie comment on l'a appelée."
+        "Remplaçant qui enregistre ses appels pour que le test les vérifie."
       ],
       "fact": "En TDD « outside-in », il remplace les classes qu'on n'a pas encore écrites."
     },

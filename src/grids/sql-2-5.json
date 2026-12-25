@@ -4,6 +4,7 @@
   "level": 2,
   "grid": 5,
   "title": "Concevoir le modèle",
+  "branch": "docs/plan",
   "dense": true,
   "width": 12,
   "height": 17,

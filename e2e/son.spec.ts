@@ -145,7 +145,9 @@ test.describe("Effets sonores", () => {
     await expect.poll(() => events(page)).toContain("merge"); // #449 le coup part quand le tronc touche le score
     for (const w of ordered(g1)) await solveWord(page, g1, w);
     await expect(page.locator("dialog.end")).toBeVisible();
-    expect((await events(page)).at(-1)).toBe("end");
+    // #514 les checks, la montée du score puis « ok » remplacent le jingle de fin
+    await expect.poll(() => events(page)).toEqual(expect.arrayContaining(["pt", "rise", "ok"]));
+    expect(await events(page)).not.toContain("end");
   });
 });
 

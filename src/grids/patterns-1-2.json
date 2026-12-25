@@ -4,6 +4,7 @@
   "level": 1,
   "grid": 2,
   "title": "Anatomie d'un patron",
+  "branch": "docs/anatomie",
   "dense": true,
   "width": 13,
   "height": 15,

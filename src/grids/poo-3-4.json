@@ -4,6 +4,7 @@
   "level": 3,
   "grid": 4,
   "title": "Concurrence",
+  "branch": "fix/parallele",
   "dense": true,
   "width": 13,
   "height": 17,

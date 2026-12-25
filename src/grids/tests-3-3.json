@@ -4,6 +4,7 @@
   "level": 3,
   "grid": 3,
   "title": "Chasser les tests instables",
+  "branch": "fix/instables",
   "dense": true,
   "width": 13,
   "height": 17,
@@ -103,7 +104,7 @@
       "answer": "GRAINE",
       "clue": "L'afficher quand un test aléatoire échoue permet de rejouer exactement le même cas.",
       "alt": [
-        "Nombre de départ d'un générateur pseudo-aléatoire."
+        "Valeur initiale qui fixe toute la suite d'un générateur pseudo-aléatoire."
       ],
       "fact": "jqwik et JUnit l'affichent dans le message d'échec, prête à être recopiée."
     },
