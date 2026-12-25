@@ -74,6 +74,15 @@ export const wonById = (id: string) => WON.find((u) => u.id === id);
 /** L'univers que donne cet examen, s'il en donne un. */
 export const wonAt = (grade: number) => WON.find((u) => u.grade === grade);
 
+/**
+ * #552 Le look affiché : le choix fait dans le profil (« none » : aucun), sinon le dernier univers branché en entier
+ * (`auto`, ou celui branché en ce moment pour qui l'a branché avant les looks). Jamais un univers pas encore gagné.
+ */
+export function activeLook(chosen: string | undefined, auto: string | undefined, current: Uni | null, owned: readonly WonUni[]): Won | undefined {
+  const id = chosen ?? auto ?? current;
+  return owned.find((u) => u === id) && wonById(id!);
+}
+
 /** Les signes de l'univers Kernel : ni lettre ni chiffre, dans une case vide on les prendrait pour une réponse. */
 export const SYMBOLS = "{}[]();<>=+*/&!#$%?~^:@_";
 

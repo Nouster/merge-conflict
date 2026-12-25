@@ -3,10 +3,11 @@ import { h } from "./dom";
 import { octicon } from "./octicons";
 import { comboArt } from "./combofx";
 import { totalPoints } from "./pointscore";
+import { getProfile, setAutoLook } from "./profilestore";
 import { loadProgress } from "./storage";
 import { readJson, writeJson } from "./syncstate";
 import {
-  ITEMS, SLOTS, affordable, balance, complete, countOwned as countOf, owns as ownsIn, parseSetup, plug, plugWorld, pluggedAll, trayOf, unlock, wonById, wonSlugs, type Item, type SetupState, type Slot, type Uni, type WonUni,
+  ITEMS, SLOTS, WON, activeLook, affordable, balance, complete, countOwned as countOf, owns as ownsIn, parseSetup, plug, plugWorld, pluggedAll, trayOf, unlock, wonById, wonSlugs, type Item, type SetupState, type Slot, type Uni, type WonUni,
 } from "./setupcore";
 import { testFlag, unlockAll } from "./testmode";
 
@@ -61,18 +62,33 @@ export function install(it: Item): boolean {
   if (next) saveSetup(next);
   return Boolean(next);
 }
+/** #552 Les univers gagnés que le joueur peut porter en look, dans l'ordre des examens. */
+export const wonLooks = () => {
+  const s = loadSetup();
+  return WON.filter((u) => ownsIn(s, ITEMS.find((i) => i.id === u.id)!));
+};
+const plugged = () => complete(pluggedAll(loadSetup()));
+/** #552 Le look à dessiner autour de l'avatar, s'il y en a un. */
+export const currentLook = () => {
+  const p = getProfile();
+  return activeLook(p.look, p.autoLook, plugged(), wonLooks().map((u) => u.id));
+};
+/** #552 Un univers gagné branché en entier devient le look de qui n'a pas choisi, même s'il débranche une puce ensuite. */
+function noteLook() {
+  const u = wonById(plugged() ?? "");
+  if (u && u.id !== getProfile().autoLook) setAutoLook(u.id);
+}
+function commit(next: SetupState | null) {
+  if (!next) return false;
+  noteLook(); // l'univers d'avant ce branchement (branché avant que les looks existent)
+  saveSetup(next);
+  noteLook();
+  return true;
+}
 /** Branche une puce débloquée. */
-export function plugIn(it: Item): boolean {
-  const next = plug(loadSetup(), it, Date.now());
-  if (next) saveSetup(next);
-  return Boolean(next);
-}
+export const plugIn = (it: Item): boolean => commit(plug(loadSetup(), it, Date.now()));
 /** Branche un univers entier. */
-export function plugAllIn(id: Uni): boolean {
-  const next = plugWorld(loadSetup(), id, Date.now());
-  if (next) saveSetup(next);
-  return Boolean(next);
-}
+export const plugAllIn = (id: Uni): boolean => commit(plugWorld(loadSetup(), id, Date.now()));
 /** Le setup se lit sur un écran (la partie ou l'aperçu). */
 export function dress(el: HTMLElement | null) {
   if (!el) return;

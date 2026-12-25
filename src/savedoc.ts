@@ -46,10 +46,14 @@ export function collect(): SaveDoc {
   const choice = <T>(key: StampKey, v: T, isDefault: boolean): Latest<T> | undefined => (key in stamps ? { v, at: stamps[key] } : isDefault ? undefined : { v, at: 0 });
   const name = typeof profile.name === "string" ? profile.name : "";
   const avatar = typeof profile.avatar === "string" ? profile.avatar : null;
+  const look = typeof profile.look === "string" ? profile.look : "";
+  const autoLook = typeof profile.autoLook === "string" ? profile.autoLook : "";
   const head = rawText("head:v1");
   const choices: Choices = {
     name: choice("name", name, !name),
     avatar: choice("avatar", avatar, !avatar),
+    look: look ? choice("look", look, false) : undefined,
+    autoLook: autoLook ? choice("autoLook", autoLook, false) : undefined,
     vibrations: choice("vibrations", prefs.vibrations, prefs.vibrations),
     reducedMotion: choice("reducedMotion", prefs.reducedMotion, !prefs.reducedMotion),
     hintsOff: choice("hintsOff", help.hintsOff === true, help.hintsOff !== true),
@@ -118,7 +122,7 @@ export function apply(doc: SaveDoc) {
 
   const c = doc.choices;
   const profile = obj(get("profile:v1"));
-  writeJson("profile:v1", { ...profile, ...(c.name ? { name: c.name.v } : {}), ...(c.avatar ? { avatar: c.avatar.v ?? undefined } : {}) });
+  writeJson("profile:v1", { ...profile, look: c.look?.v, autoLook: c.autoLook?.v, ...(c.name ? { name: c.name.v } : {}), ...(c.avatar ? { avatar: c.avatar.v ?? undefined } : {}) });
   setPrefs({ ...(c.vibrations ? { vibrations: c.vibrations.v } : {}), ...(c.reducedMotion ? { reducedMotion: c.reducedMotion.v } : {}) });
   applyPrefs();
   const help = obj(get("onboarding:v1"));

@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Steady Tutorial
 
+- feat: Each secret world now gives your avatar an animated look. It is applied when you plug the world in, and you can pick another one, or none, in your profile
 - fix: Duel result buttons (rematch, share) now use the game's shared button style.
 - fix: Exam buttons (start, pass, fail) now use the same main button as the rest of the game.
 - feat: Git level 3 clues are now pure code: commands, config files and terminal output, with new words in grids 2, 4 and 5.
