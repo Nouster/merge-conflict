@@ -11,6 +11,10 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: A world is now complete with 8 chips instead of 5. The chips you own stay yours: add the three new ones to complete your world again
 - fix: On phones, the tutorial highlight no longer spills over the keyboard when you reach the final merge
 
+## v2.4.1 · Leaderboard Fix
+
+- fix: The Leaderboard opens in its own window again, instead of showing through on top of the home page
+
 ## v2.4.0 · Setup & Fresh Leaderboards
 
 - feat: New point scale: harder levels pay more (a word starts at 50, 80 or 110 points), the combo now multiplies the cascade too, and the final merge is always the biggest win, from 2,500 to 4,000 points. A wrong word costs 100 at levels 2 and 3, a wrong final merge 200
