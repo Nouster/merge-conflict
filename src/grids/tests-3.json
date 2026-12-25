@@ -269,7 +269,7 @@
       "row": 11,
       "col": 0,
       "answer": "JACOCO",
-      "clue": "`mvn test jacoco:report` : l'outil Java qui mesure la couverture des tests.",
+      "clue": "`mvn test ___:report` : l'outil Java qui mesure la couverture des tests.",
       "alt": [
         "Il colore en vert et rouge les lignes exécutées ou non par les tests."
       ],

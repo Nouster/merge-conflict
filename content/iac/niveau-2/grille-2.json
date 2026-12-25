@@ -26,7 +26,7 @@
     {
       "answer": "PING",
       "clue": "`ansible web -m ___ -e x=1` : tester la connexion en passant une variable.",
-      "alt": ["Module de test qui répond `pong`."],
+      "alt": ["Module de test : il répond `pong` quand la machine est joignable."],
       "fact": "Il ne teste pas ICMP : il vérifie SSH et Python."
     },
     {

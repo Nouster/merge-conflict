@@ -168,7 +168,7 @@
       "answer": "MOCK",
       "clue": "Il remplace une classe pas encore écrite et vérifie qu'on l'appelle comme prévu.",
       "alt": [
-        "Fausse dépendance qui vérifie comment on l'a appelée."
+        "Remplaçant qui enregistre ses appels pour que le test les vérifie."
       ],
       "fact": "En TDD « outside-in », il remplace les classes qu'on n'a pas encore écrites."
     },
