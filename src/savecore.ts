@@ -37,6 +37,8 @@ export interface GameSave {
   /** Mot et case sélectionnés. */
   current: { word: number; cell: string };
   cells: Record<string, SavedCell>;
+  /** #585 Cases dont la lettre a été offerte par un cherry-pick. À part : une version plus ancienne l'ignore. */
+  gifts?: string[];
   words: SavedWord[];
 }
 
@@ -99,6 +101,7 @@ export function parseSave(raw: unknown, cellKeys: readonly string[], wordCount: 
       ...(Array.isArray(s.wordTimesMs) && s.wordTimesMs.length <= 60 && s.wordTimesMs.every(nat) ? { wordTimesMs: s.wordTimesMs as number[] } : {}),
       current: { word: cur.word as number, cell: cur.cell },
       cells: outCells,
+      ...(Array.isArray(s.gifts) ? { gifts: cellKeys.filter((k) => (s.gifts as unknown[]).includes(k)) } : {}),
       words: outWords,
     };
   } catch {

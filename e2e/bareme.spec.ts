@@ -53,6 +53,8 @@ for (const [id, seed, bank, perfect] of CASES)
       if (s === mergeAt) await merge();
       const i = order[s];
       const w = g.words[i];
+      // #585 Les cases servies par un cherry-pick sont prises dans la page : elles ne changent aucun point
+      for (const c of await page.locator(".cell.gift").evaluateAll((els) => els.map((e) => `${(e as HTMLElement).dataset.r},${(e as HTMLElement).dataset.c}`))) p.offert.add(c);
       const free: string[] = G.cases[i].filter((c: string) => !p.verrou(c));
       if (!perfect && free.length) {
         const x = r();
@@ -60,12 +62,9 @@ for (const [id, seed, bank, perfect] of CASES)
           // une seule lettre fausse, puis commit
           p.faux();
           log.push(`faux ${w.answer}`);
-          await selectWord(page, g, w);
-          for (const q of G.cases[i] as string[]) {
-            if (p.verrou(q)) continue;
-            const good = w.answer[G.cases[i].indexOf(q)];
-            await page.keyboard.type(q === free[0] ? (good === "Q" ? "Z" : "Q") : good);
-          }
+          // Le mot entier, comme un joueur : retaper la lettre d'une case verrouillée avance simplement
+          const bad = G.cases[i].indexOf(free[0]);
+          await typeWord(page, g, w, w.answer.slice(0, bad) + (w.answer[bad] === "Q" ? "Z" : "Q") + w.answer.slice(bad + 1));
           await page.keyboard.press("Enter");
         } else if (x < 0.3 && G.niv > 1) {
           p.linter();

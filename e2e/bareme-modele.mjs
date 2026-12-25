@@ -29,7 +29,7 @@ export function charge() {
 /** Une partie en cours : appeler les événements dans l'ordre, puis fin(). */
 export function partie(G, S, banque = 0) {
   const dispo = S.depart[G.niv] + banque, main = Math.min(5, dispo);
-  const p = { score: S.excedentPoints ? (dispo - main) * S.jeton : 0, streak: 0, top: 0, jetons: main, donne: false, lint: 0, fait: 0, revele: new Set(),
+  const p = { score: S.excedentPoints ? (dispo - main) * S.jeton : 0, streak: 0, top: 0, jetons: main, donne: false, lint: 0, fait: 0, revele: new Set(), offert: new Set(),
     src: { mots: 0, cascade: 0, merge: 0, serie: 0, jetons: 0, malus: 0 }, gainMaxMot: 0, bonusMerge: 0 };
   p.src.jetons += p.score;
   const mult = () => S.combo[Math.min(p.streak, S.combo.length - 1)];
@@ -54,8 +54,10 @@ export function partie(G, S, banque = 0) {
   p.lettre = (c) => { p.jetons--; p.revele.add(c); };
   p.motRevele = (i) => { p.jetons -= 2; p.streak = 0; p.top = 0; for (const c of G.cases[i]) if (!p.verrou(c)) p.revele.add(c); p.fait |= 1 << i; };
   p.linter = () => { if (p.jetons >= 1) p.jetons--; else add("malus", -S.linter(++p.lint, mult())); };
-  p.verrou = (c) => p.revele.has(c) || G.cases.some((k, i) => p.fait & (1 << i) && k.includes(c));
-  p.vide = () => { const t = [...new Set(G.cases.flat())]; return t.filter((c) => !p.verrou(c)).length / G.total; };
+  const acquise = (c) => p.revele.has(c) || G.cases.some((k, i) => p.fait & (1 << i) && k.includes(c));
+  // #585 une lettre offerte verrouille sa case (ni joker ni frappe), sans compter contre le bonus du merge final
+  p.verrou = (c) => p.offert.has(c) || acquise(c);
+  p.vide = () => { const t = [...new Set(G.cases.flat())]; return t.filter((c) => !acquise(c)).length / G.total; };
   p.merge = () => { p.bonusMerge = S.mergeBase + Math.round(S.mergeTot * p.vide()); add("merge", p.bonusMerge); };
   p.mergeRate = () => add("malus", -S.mergeFaux);
   p.fin = () => { add("jetons", p.jetons * S.jeton); p.score = Math.max(0, p.score); return p; };

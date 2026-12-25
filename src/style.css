@@ -2773,3 +2773,8 @@ code.code-block { display: block; white-space: pre-wrap; overflow-wrap: anywhere
 .ab-av > .lk.has, .ab-me > .lk.has { margin: 0 4px; }
 .ab-cap .ab-av > .lk.has > .avatar, .ab-me > .lk.has > .avatar { width: 28px; height: 28px; }
 .ab-av > .ab-gt { z-index: 1; }
+
+/* #585 Cherry-pick et courant doré */
+.dep-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 60; pointer-events: none; }
+.cell.gift { box-shadow: inset 0 0 0 2.5px var(--gold); }
+.mcb.dep-chip { position: fixed; left: 0; right: 0; margin-inline: auto; width: fit-content; z-index: 61; border-color: var(--gold); white-space: nowrap; }

@@ -4,9 +4,11 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
-## Upcoming · Career Line
+## Upcoming · Career Line & Cherry-pick
 
 - feat: Your profile now shows your career as one line that lights up to your grade: tap any grade to see its exam, and the arrival is celebrated after a promotion
+- feat: From a ×3 combo, a word you find can cherry-pick a free letter into a related word of the same grid (3 letters per grid at most)
+- feat: Finding a golden cell sends a current to the merge final button. Both effects and their sounds follow the Cascade chip of your Setup
 
 ## v2.5.0 · Promotion Exams & New Worlds
 

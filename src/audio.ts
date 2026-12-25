@@ -2,6 +2,7 @@
 // - #221 Une piste électro par branche (et une pour l'accueil) dont le tempo et les instruments suivent le combo.
 // - Effets dans l'univers du dev : git push, cloche du terminal, disque dur, modem…
 // #203 Activé par défaut ; le bouton 🔊 / 🔇 coupe tout sans toucher aux réglages Ambiance / Effets.
+import type { Cue } from "./depsounds.js";
 import { IS_DEVELOP } from "./env";
 import { goldStep } from "./fx";
 import { migrateSound, SOUND_DEFAULTS, type SoundSettings } from "./soundcore";
@@ -17,7 +18,7 @@ export type { SoundSettings } from "./soundcore";
 const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
 const MASTER = 0.5;
 
-export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "lint" | "merge" | "pt" | "rise" | "end" | "checks" | "promo" | "lvmerge" | "tagline"
+export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "lint" | "merge" | "pt" | "rise" | "end" | "checks" | "promo" | "lvmerge" | "tagline" | "cherry" | "gold" | "cherry" | "gold"
   // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis
@@ -362,6 +363,22 @@ class Sound {
   // ── Effets
 
   /** Joue un effet dans `delay` ms (pour le caler sur une animation). */
+  /** #585 Une liste de notes et de souffles sur le bus des effets ; renvoie de quoi la couper. */
+  cues(list: Cue[], vol: number): () => void {
+    const c = this.settings.effets ? this.audio() : null;
+    if (!c) return () => {};
+    const bus = c.createGain(), t = c.currentTime + 0.02;
+    bus.connect(this.sfxBus);
+    for (const x of list) {
+      if (x.noise) this.hit(bus, t + x.at, x.dur, x.g * vol, x.filter!, x.f, x.q, x.to);
+      else this.note(bus, x.f, t + x.at, x.dur, x.type!, x.g * vol, x.cut ?? 8000, x.att ?? 0.004, x.to);
+    }
+    return () => {
+      bus.gain.setTargetAtTime(0, c.currentTime, 0.02);
+      window.setTimeout(() => bus.disconnect(), 150);
+    };
+  }
+
   sfx(ev: SoundEvent, delay = 0, arg = 0) {
     if (!this.settings.effets) return;
     this.log.events.push(ev);
