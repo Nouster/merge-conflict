@@ -1,6 +1,6 @@
 // #550 Examens de promotion hors partie : le bouton ★, l'attente après un refus et la consigne.
 import { sound } from "./audio";
-import { cmdButton } from "./cmdbutton";
+import { button } from "./button";
 import { ALL_GRIDS } from "./config";
 import { h } from "./dom";
 import { EXAMS, countGrid, nextAttempt, parseExamSave, pausedAttempt, retryLeft, retryNeed, type ExamSave } from "./examcore";
@@ -130,11 +130,11 @@ export function openBrief(i: number) {
     el.remove();
     opener?.focus?.({ preventScroll: true });
   };
-  const go = cmdButton({ cmd: "git switch", target: examBranch(i), label: `Commencer l'examen ${g.name}`, run: () => { el.remove(); start(); } });
+  const go = button({ model: "primary", text: `git switch ${examBranch(i)}`, label: `Commencer l'examen ${g.name}`, guard: true, onPress: () => { el.remove(); start(); } });
   const el = examDialog(
     "exam-open",
     `Examen ${g.name}`,
-    go,
+    go.el,
     [
       h("div", { class: "hf-prh" }, badge("open", "git-pull-request", "Open"), h("strong", { class: "hf-prt" }, `Examen ${g.name}`)),
       h("p", { class: "hf-prb" }, h("span", { style: `color: ${g.color}` }, examBranch(i)), " → main"),
@@ -146,7 +146,7 @@ export function openBrief(i: number) {
         checkLine("mut", "lock", "Sans jeton ◆"),
         checkLine("mut", "history", `Échec : ${RETRY_NEED} grilles avant de réessayer`),
       ),
-      go,
+      go.el,
       h("button", { class: "exam-ghost", type: "button", onclick: close }, "Plus tard"),
     ],
     close,
