@@ -45,7 +45,7 @@ test("chaque entrée du menu mène à son écran, ‹ revient à l'accueil, plus
   // le profil ne porte plus les réglages, ni les stats, ni les stickers
   await page.goto("./#/profil");
   await expect(page.locator("#pf-career")).toBeVisible();
-  await expect(page.locator("#pf-log")).toBeVisible();
+  await expect(page.locator("#pf-log")).toHaveCount(0);
   await expect(page.locator("#pf-stats, #pf-badges, #pf-son, #pf-core")).toHaveCount(0);
   await expect(page.getByText("Le bouton 🔊 en haut coupe tout")).toHaveCount(0);
 });
@@ -101,13 +101,4 @@ test("animations réduites : valeurs finales tout de suite, sans défilement ni 
   const pop = page.locator(".ab-new");
   await expect(pop).toHaveText("+1");
   expect(await pop.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
-});
-
-test("Profil : la jauge de grade part de la valeur vue à la dernière visite", async ({ page }) => {
-  await seed(page, { "merge-conflict:notions:v1": { poo: pooMots().slice(0, 3) }, "merge-conflict:seen-values:v1": { grade: 0 } });
-  await page.goto("./#/profil");
-  const bar = page.locator(".career-step.cur .career-gauge i");
-  await expect.poll(() => bar.evaluate((el) => parseFloat((el as HTMLElement).style.width))).toBeGreaterThan(0);
-  const seen = await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:seen-values:v1")!));
-  expect(seen.grade).toBeGreaterThan(0);
 });

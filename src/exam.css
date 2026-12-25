@@ -85,10 +85,6 @@
 .game.exam.exam-code .clue-text { max-height: none; }
 .game.exam.exam-code .hf-clue code { display: block; margin-top: 3px; padding: 6px 9px; font-size: .8125rem; line-height: 1.45; text-align: left; }
 
-/* Profil */
-.career-step.ready { background: rgba(255, 255, 255, .03); border-radius: 8px; padding: .5rem .4rem .6rem; }
-.career-step :is(.exam-event, .wx) { flex-basis: 100%; }
-
 /* carte en attente : le pipeline des grilles à terminer */
 .wx { position: relative; }
 .wx .exam-left { transform-origin: left; width: fit-content; }
@@ -113,7 +109,6 @@
 .wx-small { display: block; width: 100%; }
 .wx-small .wx-n { width: 20px; height: 20px; }
 .wx-small .wx-n svg { width: 11px; height: 11px; }
-.career-step .wx { flex-basis: 100%; }
 @media (prefers-reduced-motion: reduce) { .wx-n::after { animation: none !important; } }
 .reduce-motion .exam-ov *, .reduce-motion :is(.cmd-ty, .exam-event.pop, .exam-event.pop .exam-star, .game.exam .hf-ring), .reduce-motion .wx-n::after { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .exam-ov *, .cmd-ty, .exam-event.pop, .exam-event.pop .exam-star, .game.exam .hf-ring { animation: none !important; } }

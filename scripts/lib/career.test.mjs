@@ -73,3 +73,10 @@ test("maîtrisé : trouvé seul ou résultat inconnu ; pas avec jeton ni révél
   assert.equal(c.isMastered("token"), false);
   assert.equal(c.isMastered("revealed"), false);
 });
+
+test("ligne de carrière : le grade plus la part vers le suivant", () => {
+  assert.equal(c.linePosition(-1, { done: 2, total: 5 }), 0.4);
+  assert.equal(c.linePosition(2, { done: 55, total: 110 }), 2.5);
+  assert.equal(c.linePosition(2, { done: 110, total: 110 }), 3); // seuil atteint : la ligne touche le losange suivant
+  assert.equal(c.linePosition(c.LAST, null), c.LAST);
+});
