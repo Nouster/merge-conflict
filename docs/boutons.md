@@ -32,6 +32,12 @@ Référence pour tout écran nouveau ou retouché. Maquette validée le 25/12/20
 - Jamais la couleur seule : le texte d'un bouton rouge dit ce qu'il fait.
 - Les décors du Setup changent l'habillage, jamais la taille ni la hiérarchie.
 
+## Boutons à icône seule
+
+Réservés aux icônes connues de tous : ✕ (fermer), ← (revenir), ‹ › (précédent, suivant), son coupé ou actif (l'icône montre l'état). Toute autre action porte un texte.
+
+Zone tactile de 48 px, nom lu par les lecteurs d'écran (`aria-label`), place fixe (fermer en haut à droite, revenir en haut à gauche), aucun son.
+
 ## Son et vibration
 
 - Une action fait le même son partout. Un seul son par appui.
@@ -47,9 +53,8 @@ Clavier, cases, onglets, puces, connexion Google et GitHub (règles des marques)
 
 À trancher avec le propriétaire avant d'aligner les écrans concernés :
 
-1. Boutons à icône seule (✕, retour, son, ‹ ›).
-2. Choix à égalité (Vrai/Faux, interrupteurs).
-3. Place du principal sur téléphone (zone du pouce, barre système).
-4. Appui involontaire sur le principal dès son apparition.
-5. Survol à la souris.
-6. Éviter la dérive : composant unique et test automatique des tailles.
+1. Choix à égalité (Vrai/Faux, interrupteurs).
+2. Place du principal sur téléphone (zone du pouce, barre système).
+3. Appui involontaire sur le principal dès son apparition.
+4. Survol à la souris.
+5. Éviter la dérive : composant unique et test automatique des tailles.
