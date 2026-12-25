@@ -1,0 +1,372 @@
+{
+ "1": {
+  "BISECT": {
+   "clue": "git ___ start\ngit ___ bad HEAD\ngit ___ good v1.0",
+   "alt": "git ___ run ./test.sh"
+  },
+  "REFLOG": {
+   "clue": "$ git ___\na1b2c3 HEAD@{0}: reset: moving to…",
+   "alt": "git ___ expire --expire=now --all"
+  },
+  "SQUASH": {
+   "clue": "pick a1b2 Panier\n___ 9f8e Panier : typo",
+   "alt": "git merge --___ feature\ngit commit"
+  },
+  "AMEND": {
+   "clue": "git add oubli.txt\ngit commit --___ --no-edit",
+   "alt": "git commit --___ -m \"Message corrigé\""
+  },
+  "HOOK": {
+   "clue": "git ___ run pre-commit",
+   "alt": "git config core.___sPath ci/git"
+  },
+  "BLAME": {
+   "clue": "git ___ -L 10,20 Panier.java",
+   "alt": "$ git ___ Panier.java\n9f8e7d6 (Ada 2026-03-02 12) total++;"
+  },
+  "RESET": {
+   "clue": "git ___ --hard HEAD~1",
+   "alt": "git ___ --soft HEAD~3\ngit commit -m \"Un seul commit\""
+  },
+  "REVERT": {
+   "clue": "git ___ a1b2c3 --no-edit\ngit push",
+   "alt": "git ___ -m 1 9f8e7d\ngit push"
+  },
+  "SUBMODULE": {
+   "clue": "git ___ add <url> libs/ui",
+   "alt": "git clone <url> app && cd app\ngit ___ update --init"
+  },
+  "CHERRYPICK": {
+   "clue": "git switch release\ngit ___ a1b2c3",
+   "alt": "git ___ --continue"
+  },
+  "FIXUP": {
+   "clue": "git commit --___ a1b2c3\ngit rebase -i --autosquash main",
+   "alt": "git commit --___=amend:a1b2c3"
+  },
+  "CLEAN": {
+   "clue": "git ___ -fd",
+   "alt": "$ git ___ -n\nWould remove build/"
+  },
+  "WORKTREE": {
+   "clue": "git ___ add ../urgence main",
+   "alt": "$ git ___ list\n/app      a1b2c3 [feature]\n/urgence  9f8e7d [main]"
+  },
+  "SHOW": {
+   "clue": "git ___ a1b2c3 --stat",
+   "alt": "git ___ v1.2.0:pom.xml"
+  },
+  "RERERE": {
+   "clue": "git config ___.enabled true",
+   "alt": "$ git ___ status\nPanier.java"
+  },
+  "LFS": {
+   "clue": "git ___ track \"*.psd\"",
+   "alt": "$ cat .gitattributes\n*.psd filter=___ diff=___ -text"
+  },
+  "FSCK": {
+   "clue": "git ___ --lost-found",
+   "alt": "$ git ___ --full\ndangling blob 3b18e5"
+  },
+  "GREP": {
+   "clue": "git ___ -n \"TODO\"",
+   "alt": "git ___ \"tva\" v1.2.0"
+  }
+ },
+ "2": {
+  "BLOB": {
+   "clue": "$ git ls-tree HEAD\n100644 ___ 3b18e5  pom.xml",
+   "alt": "$ git cat-file -t HEAD:README.md\n___"
+  },
+  "TREE": {
+   "clue": "$ git cat-file -p HEAD\n___ 4b825d\nauthor Ada <ada@ex.fr>",
+   "alt": "git ls-___ -r HEAD"
+  },
+  "HEAD": {
+   "clue": "git log ___~3..___",
+   "alt": "git reset --hard ___~1"
+  },
+  "UPSTREAM": {
+   "clue": "git push --set-___ origin main",
+   "alt": "git branch --set-___-to=origin/main"
+  },
+  "FETCH": {
+   "clue": "git ___ origin\ngit merge origin/main",
+   "alt": "$ ls .git\n____HEAD  HEAD  config"
+  },
+  "HASH": {
+   "clue": "git ___-object README.md",
+   "alt": "git cat-file -t <___>"
+  },
+  "CONFIG": {
+   "clue": "git ___ --global user.name \"Ada\"",
+   "alt": "$ cat .git/___\n[core]\n    bare = false"
+  },
+  "DANGLING": {
+   "clue": "$ git fsck\n___ commit 4e2a9c",
+   "alt": "$ git fsck --lost-found\n___ blob 3b18e5"
+  },
+  "PICKAXE": {
+   "clue": "git log -S\"tva\" --___-all",
+   "alt": "git log -G\"tva\" --___-regex"
+  },
+  "LOOSE": {
+   "clue": "git config core.___Compression 1",
+   "alt": "git config core.___Compression 9"
+  },
+  "PRUNE": {
+   "clue": "git fetch --___",
+   "alt": "git remote ___ origin"
+  },
+  "INDEX": {
+   "clue": "$ ls .git\nHEAD  config  ___  objects  refs",
+   "alt": "$ git add .\nfatal: Unable to create\n'.git/___.lock': File exists."
+  },
+  "REFS": {
+   "clue": "$ cat .git/HEAD\nref: ___/heads/main",
+   "alt": "$ ls .git/___\nheads  remotes  tags"
+  },
+  "BARE": {
+   "clue": "git init --___ depot.git",
+   "alt": "$ git config core.___\ntrue"
+  },
+  "SHALLOW": {
+   "clue": "$ git rev-parse --is-___-repository\ntrue",
+   "alt": "git fetch --un___"
+  },
+  "MIRROR": {
+   "clue": "git clone --___ <url>",
+   "alt": "git push --___ <url>"
+  },
+  "TRACKING": {
+   "clue": "$ git branch -r -d origin/x\nDeleted remote-___ branch origin/x",
+   "alt": "$ git branch -r -D origin/old\nDeleted remote-___ branch"
+  },
+  "REFSPEC": {
+   "clue": "error: src ___ main does not\nmatch any",
+   "alt": "fatal: invalid ___ 'main:'"
+  }
+ },
+ "3": {
+  "AUTOSQUASH": {
+   "clue": "git rebase -i --___ main",
+   "alt": "git config rebase.___ true"
+  },
+  "ONTO": {
+   "clue": "git rebase --___ main A B",
+   "alt": "git rebase --___ v2 v1 feature"
+  },
+  "REWORD": {
+   "clue": "git commit --fixup=___:a1b2c3",
+   "alt": "pick a1b2 Panier\n___ 9f8e Ajoutte le totl"
+  },
+  "DROP": {
+   "clue": "git stash ___ stash@{1}",
+   "alt": "pick a1b2 Panier\n___ 9f8e console.log oublié"
+  },
+  "ORPHAN": {
+   "clue": "git checkout --___ gh-pages\ngit rm -rf .",
+   "alt": "git switch --___ docs"
+  },
+  "FILTER": {
+   "clue": "git ___-branch\n  --subdirectory-___ api",
+   "alt": "git ___-repo --path .env\n  --invert-paths"
+  },
+  "NOTES": {
+   "clue": "git ___ add -m \"Testé\" a1b2c3",
+   "alt": "git log --show-___"
+  },
+  "TRAILER": {
+   "clue": "git commit --___ \"Refs: #12\" -m Fix",
+   "alt": "git log --format=\"%(___s)\""
+  },
+  "SIGNOFF": {
+   "clue": "git commit --___ -m \"Fix\"",
+   "alt": "git rebase --___ main"
+  },
+  "MAILMAP": {
+   "clue": "$ cat .___\nAda <ada@ex.fr> <old@ex.fr>",
+   "alt": "git config ___.file .authors"
+  },
+  "SQUASH": {
+   "clue": "$ git merge --___ feature\n___ commit -- not updating HEAD",
+   "alt": "pick a1b2 Panier\n___ 9f8e Panier : suite"
+  },
+  "AMEND": {
+   "clue": "git commit --___\n  --reset-author --no-edit",
+   "alt": "git add .\ngit commit --___"
+  },
+  "FIXUP": {
+   "clue": "pick a1b2 Panier\n___ -C 9f8e Panier revu",
+   "alt": "git log --grep=\"^___!\""
+  },
+  "REFLOG": {
+   "clue": "git ___ show main",
+   "alt": "git reset --hard main@{1}\ngit ___ -1"
+  },
+  "RESET": {
+   "clue": "git ___ --soft HEAD~1",
+   "alt": "git ___ --keep ORIG_HEAD"
+  },
+  "REVERT": {
+   "clue": "git ___ --no-commit a1b2..9f8e",
+   "alt": "git ___ --abort"
+  },
+  "CHERRYPICK": {
+   "clue": "git ___ -x a1b2c3",
+   "alt": "git ___ a1b2..9f8e"
+  },
+  "CLEAN": {
+   "clue": "git ___ -fdx",
+   "alt": "git ___ -i"
+  }
+ },
+ "4": {
+  "SIGNATURE": {
+   "clue": "git log --show-___",
+   "alt": "git config log.show___ true"
+  },
+  "SECRET": {
+   "clue": "gh ___ set API_KEY",
+   "alt": "run: deploy\nenv:\n  KEY: ${{ ___s.API_KEY }}"
+  },
+  "GITIGNORE": {
+   "clue": "$ cat .___\n.env\n*.key",
+   "alt": "$ git check-ignore -v .env\n.___:1:.env  .env"
+  },
+  "PRECOMMIT": {
+   "clue": "$ ls .git/hooks\n___.sample  pre-push.sample",
+   "alt": "# .___-config.yaml\nrepos:\n  - repo: local"
+  },
+  "GPG": {
+   "clue": "git config ___.format ssh",
+   "alt": "$ git log --show-signature\n___: Signature made Mon Mar 2"
+  },
+  "VERIFIED": {
+   "clue": "\"verification\": {\n  \"___\": true,\n  \"reason\": \"valid\"\n}",
+   "alt": "\"___\": false,\n\"reason\": \"unsigned\""
+  },
+  "REMOTE": {
+   "clue": "git ___ set-url origin git@…",
+   "alt": "$ git ___ -v\norigin  git@… (fetch)"
+  },
+  "DIFF": {
+   "clue": "git ___ --staged",
+   "alt": "git ___ main...feature"
+  },
+  "DEPLOYKEY": {
+   "clue": "gh repo ___ add ci.pub",
+   "alt": "gh repo ___ list"
+  },
+  "RESTORE": {
+   "clue": "git ___ --staged .env",
+   "alt": "git ___ --source=HEAD~2 pom.xml"
+  },
+  "TOKEN": {
+   "clue": "echo $___ | gh auth login\n  --with-___",
+   "alt": "Authorization: Bearer $GITHUB____"
+  },
+  "SSH": {
+   "clue": "___-keygen -t ed25519",
+   "alt": "___ -T git@github.com"
+  },
+  "HTTPS": {
+   "clue": "git clone ___://github.com/a/b.git",
+   "alt": "git config --global\n  url.\"___://\".insteadOf git://"
+  },
+  "PROTECTION": {
+   "clue": "gh api\n  repos/o/r/branches/main/___",
+   "alt": "remote: error: GH006: Protected branch\nupdate failed\n$ gh api …/___"
+  },
+  "CODEOWNERS": {
+   "clue": "$ cat .github/___\n*.sql  @equipe-data",
+   "alt": "git add .github/___"
+  },
+  "CHECKS": {
+   "clue": "gh pr ___ --watch",
+   "alt": "$ gh pr ___\nAll ___ were successful"
+  },
+  "STASH": {
+   "clue": "git ___ push -u\ngit switch main\ngit ___ pop",
+   "alt": "$ git ___ list\n___@{0}: WIP on main"
+  },
+  "LEASE": {
+   "clue": "git push --force-with-___",
+   "alt": "git push --force-with-___=main:a1b2"
+  }
+ },
+ "5": {
+  "SPARSE": {
+   "clue": "git ___-checkout set api/",
+   "alt": "git clone --___ <url>"
+  },
+  "PARTIAL": {
+   "clue": "[extensions]\n  ___Clone = origin",
+   "alt": "$ git config extensions.___Clone\norigin"
+  },
+  "REPACK": {
+   "clue": "git ___ -a -d",
+   "alt": "git multi-pack-index ___"
+  },
+  "BUNDLE": {
+   "clue": "git ___ create app.bdl main",
+   "alt": "git ___ verify app.bdl"
+  },
+  "SUBTREE": {
+   "clue": "git ___ add --prefix=lib <url> main",
+   "alt": "git ___ pull --prefix=lib <url> main"
+  },
+  "SCALAR": {
+   "clue": "___ clone <url>",
+   "alt": "___ register"
+  },
+  "ALTERNATES": {
+   "clue": "$ cat .git/objects/info/___\n/srv/miroir.git/objects",
+   "alt": "echo /srv/git/objects >>\n  .git/objects/info/___"
+  },
+  "MAINTENANCE": {
+   "clue": "git ___ start",
+   "alt": "git ___ run --task=gc"
+  },
+  "GRAFT": {
+   "clue": "git replace --___ a1b2 9f8e",
+   "alt": "git replace --convert-___-file"
+  },
+  "FSMONITOR": {
+   "clue": "git config core.___ true",
+   "alt": "git ___--daemon status"
+  },
+  "BLAME": {
+   "clue": "git ___ -w -C Panier.java",
+   "alt": "git ___ --ignore-rev a1b2 A.java"
+  },
+  "SHOW": {
+   "clue": "git ___ HEAD~2:README.md",
+   "alt": "git ___ --name-only v2.0"
+  },
+  "GREP": {
+   "clue": "git ___ -c \"TODO\" -- \"*.java\"",
+   "alt": "git ___ -w \"total\" HEAD"
+  },
+  "HOOK": {
+   "clue": "$ ls .git/___s\npre-commit.sample",
+   "alt": "chmod +x .git/___s/pre-push"
+  },
+  "LFS": {
+   "clue": "git ___ install",
+   "alt": "git ___ pull"
+  },
+  "FSCK": {
+   "clue": "git ___ --unreachable",
+   "alt": "git ___ --no-reflogs"
+  },
+  "SUBMODULE": {
+   "clue": "$ cat .gitmodules\n[___ \"ui\"]\n  path = libs/ui",
+   "alt": "git ___ foreach git pull"
+  },
+  "WORKTREE": {
+   "clue": "git ___ remove ../urgence",
+   "alt": "git ___ prune"
+  }
+ }
+}
