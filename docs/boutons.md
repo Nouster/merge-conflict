@@ -45,9 +45,7 @@ Sans son ni mouvement. Principal : fond un peu éclairé, bordure plus vive. Év
 ## Infobulles
 
 - Seulement si le symbole est incompréhensible seul et si le toucher ne fait rien d'autre. Jamais sur un bouton qui a un texte, ni sur ✕, ←, ‹ ›.
-- Ouverture au survol à la souris et au toucher sur téléphone (système des compteurs de la grille). Aucune information ne doit dépendre du seul survol.
-- Retenues : compteurs de la grille, `✓✓○` et barre de couleurs des stats, « ✓ Verified » du classement.
-- Découverte des compteurs : une seule bulle sur la première vraie grille, au premier combo, sous la barre, les quatre compteurs éclairés brièvement : « Score, combo, jetons, erreurs : touche-les pour savoir ce qu'ils veulent dire. » Si la bulle du combo s'affiche au même moment (tutoriel passé), la phrase s'ajoute à la fin de celle-ci.
+- Toujours le composant d'infobulle existant (compteurs de la grille) : survol à la souris, toucher sur téléphone. Aucune information ne dépend du seul survol. Une infobulle conforme à l'existant ne demande pas de maquette.
 
 ## Protection contre le double appui
 
