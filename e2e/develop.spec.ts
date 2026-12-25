@@ -94,3 +94,11 @@ test("site develop : grade imposé, outils en partie et Hotfix à la demande", a
   await expect(page).toHaveURL(/#\/hotfix\/\d+$/);
   await expect(page.getByLabel("Outils de test")).toBeVisible();
 });
+
+test("site develop : session expirée, proposer de se reconnecter", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  await page.route("**/sw.js", (r) => r.fulfill({ status: 302, headers: { location: "https://login.example/" } }));
+  await page.goto("./");
+  await page.locator(".update-bar").getByRole("button", { name: "Se reconnecter" }).click();
+  await expect(page).toHaveURL(/\?reconnect/);
+});
