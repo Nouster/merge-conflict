@@ -4,6 +4,10 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
+## Upcoming · Career Line
+
+- feat: Your profile now shows your career as one line that lights up to your grade: tap any grade to see its exam, and the arrival is celebrated after a promotion
+
 ## v2.5.0 · Promotion Exams & New Worlds
 
 - feat: The Setup now shows the chips of the secret worlds you have not won yet, locked, marked as exam grid rewards

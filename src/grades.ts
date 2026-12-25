@@ -1,10 +1,8 @@
 // #170 Grades de carrière : débloquer des notions fait monter de Stagiaire à Core maintainer (13 grades, #272), quelle que soit la branche.
 import { testGrade, setTestGrade } from "./testmode";
-import { EXAMS, gradeHeld, openExamFor, pruneRefusals } from "./examcore";
+import { gradeHeld, openExamFor, pruneRefusals } from "./examcore";
 import { currentRefusals, examSaveId, examsKnown, clearGridSave, saveRefusals } from "./storage";
 import { cmdButton } from "./cmdbutton";
-import { eventButton, examWait, waitBar } from "./examcard";
-import { octicon, type Octicon } from "./octicons";
 import { THEMES } from "./config";
 import { FIRST_MASTERED_GRADE, GRADE_DEFS, LAST, countFor, gradeIndex, isMastered, legacyGrade, thresholds, version, versionText } from "./careercore";
 import { loadWordHistory } from "./wordhistory";
@@ -345,94 +343,6 @@ export function rankPill(pulse = false): HTMLElement {
   });
   slot.append(btn);
   return slot;
-}
-
-/** « encore 27 notions maîtrisées » */
-const left = (k: number, i: number) => `encore ${k} notion${k > 1 ? "s" : ""}${i >= FIRST_MASTERED_GRADE ? " maîtrisées" : ""}`;
-
-/**
- * Profil : « Carrière » lue comme `git tag --list` (#272). Par défaut trois lignes : le tag en cours (version, grade,
- * jauge, prochain tag) et le prochain tag en pointillé ; les grades passés et à venir sont repliés (« tout voir »).
- */
-export function careerCard(fillFrom?: (pct: number) => number): HTMLElement {
-  const s = gradeState();
-  const cur = s.index >= 0 ? GRADES[s.index] : null;
-  const nextI = s.index + 1;
-  const next = GRADES[nextI];
-  const count = s.index < FIRST_MASTERED_GRADE ? s.unlocked : s.mastered;
-  const row = (i: number, kind: "past" | "next" | "fut") => {
-    const g = GRADES[i];
-    const at = s.progress[i].total;
-    return h(
-      "li",
-      { class: `career-step ${kind === "past" ? "done" : kind}`, style: `--c: ${g.color}`, "aria-label": `${g.name} : ${kind === "past" ? "obtenu" : g.cond}`, hidden: kind !== "next" },
-      h("span", { class: "career-ic", "aria-hidden": "true" }),
-      h("span", { class: "career-name" }, g.name),
-      h("span", { class: "career-tag" }, gradeTag(g)),
-      h("span", { class: "career-at" }, kind === "past" ? (EXAMS[i]?.name ?? "git init") : i === LAST ? "toutes" : `${at} notions`),
-    );
-  };
-  const past = GRADES.slice(0, Math.max(0, s.index)).map((_, i) => row(i, "past"));
-  const fut = GRADES.slice(nextI + 1).map((_, k) => row(nextI + 1 + k, "fut"));
-  // le tag en cours : version, grade, compteur, jauge et ce qui manque pour le prochain
-  const pct = next ? Math.max(0, Math.min(100, Math.round(((count - (cur?.at ?? 0)) / (s.progress[nextI].total - (cur?.at ?? 0))) * 100))) : 100;
-  // #300 La jauge se remplit depuis la valeur vue à la dernière visite (mouvement réduit : valeur finale)
-  const from = fillFrom ? fillFrom(pct) : pct;
-  const bar = h("i", { style: `width: ${from}%` });
-  const gauge = h("div", { class: "career-gauge", "aria-hidden": "true" }, bar);
-  if (from !== pct) {
-    if (reducedMotion()) bar.style.width = `${pct}%`;
-    else requestAnimationFrame(() => requestAnimationFrame(() => (bar.style.width = `${pct}%`)));
-  }
-  const curRow = h(
-    "li",
-    { class: "career-step cur", style: `--c: ${cur?.color ?? "#6e7681"}; --nc: ${next?.color ?? cur?.color ?? "#6e7681"}`, "aria-current": "true", "aria-label": `Tag en cours : ${cur?.name ?? "sans grade"}, version ${s.version}` },
-    h("span", { class: "career-ic", "aria-hidden": "true" }),
-    h("span", { class: "career-ver" }, s.version),
-    h("span", { class: "career-name" }, cur?.name ?? "Sans grade"),
-    h("span", { class: "career-at" }, `${count} notion${count > 1 ? "s" : ""} ${s.unit}`),
-    gauge,
-    h("span", { class: "career-nxt" }, ...(s.exam ? [examWait(s.exam) ? `Examen dans ${examWait(s.exam)} grille${examWait(s.exam) > 1 ? "s" : ""}.` : "Seuil atteint : ton examen est prêt."] : next ? ["Prochain tag : ", h("b", { style: `color: ${next.color}` }, next.name), ` à ${s.progress[nextI].total} · ${left(s.progress[nextI].total - count, nextI)}`] : ["Tu as atteint le plus haut grade."])),
-  );
-  const nextRow = next ? row(nextI, "next") : null;
-  if (nextRow && s.exam) {
-    nextRow.classList.add("ready");
-    nextRow.append(examWait(s.exam) ? waitBar(s.exam) : eventButton(s.exam));
-  }
-  // #437 Les replis ont l'air de boutons : libellé et chevron ▸ des patch notes, qui pivote à l'ouverture
-  const fold = () => h("button", { class: "career-fold", type: "button", "aria-expanded": "false" });
-  const label = (b: HTMLElement, icon: Octicon, text: string) => b.replaceChildren(h("span", { class: "career-fic", "aria-hidden": "true", html: octicon(icon) }), h("span", { class: "career-ftx" }, text), h("span", { class: "career-chev", "aria-hidden": "true" }, "▸"));
-  const plural = (k: number) => (k > 1 ? "s" : "");
-  const pastText = `${past.length} grade${plural(past.length)} passé${plural(past.length)}`;
-  const pastFold = fold();
-  const futFold = fold();
-  label(pastFold, "check", pastText);
-  label(futFold, "lock", `${fut.length} grade${plural(fut.length)} à débloquer`);
-  const list = h("ol", { class: "career", "aria-label": "Grades de carrière" }, ...past, curRow, nextRow, ...fut);
-  const pastLis = [...list.querySelectorAll<HTMLElement>(".career-step.done")];
-  const futLis = [...list.querySelectorAll<HTMLElement>(".career-step.fut")];
-  let open = false;
-  const toggle = () => {
-    open = !open;
-    for (const li of [...pastLis, ...futLis]) li.hidden = !open;
-    for (const b of [pastFold, futFold]) b.setAttribute("aria-expanded", String(open));
-    label(pastFold, "check", open ? "Replier les grades" : pastText);
-    futFold.hidden = open;
-    pastFold.hidden = past.length === 0 && !open;
-  };
-  pastFold.addEventListener("click", toggle);
-  futFold.addEventListener("click", toggle);
-  pastFold.hidden = past.length === 0;
-  futFold.hidden = fut.length === 0;
-  return h(
-    "section",
-    { class: "pf-card pf-career", "aria-labelledby": "pf-career" },
-    h("h2", { id: "pf-career", class: "pf-sec" }, '$ git tag --list "carriere/*"'),
-    pastFold,
-    list,
-    futFold,
-    h("p", { class: "muted small" }, s.exam || (s.index > 0 && s.index < LAST) ? "Chaque notion, sur n'importe quelle branche, te rapproche du prochain examen." : "Chaque notion, sur n'importe quelle branche, fait avancer ta version."),
-  );
 }
 
 const BAR_KEY = IS_DEVELOP ? "merge-conflict:develop:grade-bar:v1" : "merge-conflict:grade-bar:v1";
