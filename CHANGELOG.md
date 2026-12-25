@@ -24,6 +24,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: Four new worlds to earn with your promotion exams: Silicon, Network, AI and Quantum. Each one brings 8 chips with its own backdrop, cells, effects and sounds, and a single button plugs them all in. If you already hold the grade, they are waiting in your Setup
 - feat: The privacy policy now says that finished games are also used, as overall figures, to balance grid difficulty, and how to opt out
 
+- fix: The Setup screen no longer plays a demo through the chips on its own: tap a chip to try it
 ## v2.4.1 · Leaderboard Fix
 
 - fix: The Leaderboard opens in its own window again, instead of showing through on top of the home page
