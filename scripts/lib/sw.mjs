@@ -79,6 +79,8 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  // « ?reconnect » : toujours le serveur, pour repasser par la connexion du site de test (Cloudflare Access)
+  if (url.searchParams.has("reconnect")) return;
   url.hash = "";
   url.search = "";
   // Page d'accueil (« / » ou « /index.html ») : celle du cache
