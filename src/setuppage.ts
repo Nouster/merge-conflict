@@ -6,7 +6,7 @@ import { Cascade } from "./cascade";
 import { flyPoints, mergeFinale } from "./pointsfx";
 import { octicon } from "./octicons";
 import { lookAvatar } from "./look";
-import { gradeInfo } from "./appbar";
+import { gradeInfo, refreshBarLooks } from "./appbar";
 import { requestSync } from "./saveui";
 import { cascadePoints } from "./scorecore";
 import { cmdButton } from "./cmdbutton";
@@ -310,7 +310,10 @@ function pageA(): HTMLElement {
   const paint = () => {
     // #552 un univers branché peut donner son look à l'avatar du processeur
     const worn = cpu.firstElementChild as HTMLElement;
-    if (worn.dataset.look !== (currentLook()?.id ?? "")) worn.replaceWith(lookAvatar(72));
+    if (worn.dataset.look !== (currentLook()?.id ?? "")) {
+      worn.replaceWith(lookAvatar(72));
+      refreshBarLooks();
+    }
     const deco = itemOf("decor", eq("decor"));
     cpu.querySelector(".su-uni")!.replaceChildren(art(deco), slotOf("decor").label);
     cpu.setAttribute("aria-label", `Décor : ${deco.name}`);

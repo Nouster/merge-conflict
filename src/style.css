@@ -2751,3 +2751,7 @@ code.code-block { display: block; white-space: pre-wrap; overflow-wrap: anywhere
 .lk-b:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
 .reduce-motion .lk.pop > canvas { animation: none; }
 @media (prefers-reduced-motion: reduce) { .lk.pop > canvas { animation: none; } }
+/* Barre du haut : le look remplace l'anneau du grade, sans pousser la pastille du grade */
+.ab-av > .lk.has, .ab-me > .lk.has { margin: 0 4px; }
+.ab-cap .ab-av > .lk.has > .avatar, .ab-me > .lk.has > .avatar { width: 28px; height: 28px; }
+.ab-av > .ab-gt { z-index: 1; }

@@ -3,7 +3,7 @@ import { h } from "./dom";
 import { octicon, type Octicon } from "./octicons";
 import { GRADES, gradeState } from "./grades";
 import { gridTotals } from "./pointscard";
-import { avatar, DEFAULT_NAME, getProfile } from "./profile";
+import { DEFAULT_NAME, getProfile } from "./profile";
 import { lookAvatar } from "./look";
 import { reducedMotion } from "./fx";
 import { hasNew, openHelp } from "./help";
@@ -179,6 +179,14 @@ export function avatarVersion(bar: Element, version: string, instant = false) {
   setVersion(tag, "", version);
 }
 
+/** #552 L'avatar de la barre porte le look choisi ; avec un look il est un peu plus petit, pour que l'effet tienne dans la barre. */
+const barAvatar = (size: number) => lookAvatar(size, undefined, 28);
+/** Le look ou la photo vient de changer (profil, Setup) : la barre suit sans changer d'écran. */
+export function refreshBarLooks() {
+  for (const [bar, size] of [[".ab-av", 34], [".ab-me", 32]] as const)
+    document.querySelectorAll(`${bar} > .lk`).forEach((el) => el.replaceWith(barAvatar(size)));
+}
+
 /** Avatar 34 px dans une cible de 48 px, anneau couleur du grade et badge de la version (v2.0.0). */
 export function avatarButton(items: () => MenuItem[]): HTMLElement {
   const g = gradeInfo();
@@ -187,7 +195,7 @@ export function avatarButton(items: () => MenuItem[]): HTMLElement {
   const btn = h(
     "button",
     { class: "ab-av", type: "button", style: `--g: ${g.color}`, "aria-label": avatarLabel(), "aria-haspopup": "menu", "aria-expanded": "false" },
-    avatar(34),
+    barAvatar(34),
     tag,
   );
   newsDot(btn);
@@ -203,7 +211,7 @@ export function profileButton(items: () => MenuItem[]): HTMLElement {
   const btn = h(
     "button",
     { class: "ab-me", type: "button", style: `--g: ${g.color}`, "aria-label": avatarLabel(), "aria-haspopup": "menu", "aria-expanded": "false" },
-    avatar(32),
+    barAvatar(32),
     h("span", { class: "ab-name" }, name()),
     rank,
   );

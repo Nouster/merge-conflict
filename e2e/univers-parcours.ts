@@ -72,6 +72,7 @@ export function wonWorldJourneys() {
     await expect(plugAll(page)).not.toHaveAttribute("aria-disabled", "true");
     await plugAll(page).click();
     await expect(worn(".su-cpu")).toHaveAttribute("data-look", "silicium", { timeout: 10_000 });
+    await expect(worn(".ab-av")).toHaveAttribute("data-look", "silicium");
     await page.goto("./#/profil");
     await expect(page.locator(".pf-avatar .lk canvas")).toBeVisible();
     await expect(page.locator(".pf-avatar img")).toBeVisible();
@@ -79,6 +80,10 @@ export function wonWorldJourneys() {
     await page.getByRole("radio", { name: "Silicium" }).press("ArrowRight");
     await expect(page.getByRole("radio", { name: "Réseau" })).toBeChecked();
     await expect(page.getByRole("radio", { name: "Réseau" })).toBeFocused();
+    await expect(worn(".ab-av")).toHaveAttribute("data-look", "reseau"); // sans changer d'écran
+    await page.goto("./#/");
+    await expect(page.locator(".ab-me .lk canvas")).toBeVisible();
+    await page.goto("./#/profil");
     await page.getByRole("radio", { name: "Aucun" }).click();
     await page.getByRole("button", { name: "Retirer" }).click();
     await page.reload();

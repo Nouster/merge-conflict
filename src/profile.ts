@@ -13,6 +13,7 @@ import { resetNotions } from "./notions";
 import { resetProgress } from "./storage";
 import { currentLook, resetSetup, wonLooks } from "./setupkit";
 import { lookAvatar } from "./look";
+import { refreshBarLooks } from "./appbar";
 import { testRows } from "./testpanel";
 import { applyUni } from "./univers";
 import { pointsCard } from "./pointscard";
@@ -225,6 +226,7 @@ export function profilePage(): HTMLElement {
     const big = lookAvatar(96);
     big.classList.toggle("pop", pop);
     avatarBox.replaceChildren(big);
+    refreshBarLooks();
     paintLooks();
     pick.textContent = now.avatar ? "Changer" : "Choisir une image…";
     remove.hidden = !now.avatar;
