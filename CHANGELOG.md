@@ -10,6 +10,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: A fifth world, Kernel: a green rain of code behind your grid, glowing keys and cells full of symbols. It is the most expensive one, from 81,920 to 327,680 points a chip
 - feat: A world is now complete with 8 chips instead of 5. The chips you own stay yours: add the three new ones to complete your world again
 - fix: On phones, the tutorial highlight no longer spills over the keyboard when you reach the final merge
+- feat: With an account, a grid you leave before the end now follows you: resume it on another device where you stopped
 
 ## v2.4.1 · Leaderboard Fix
 

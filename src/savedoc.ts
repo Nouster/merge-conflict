@@ -4,10 +4,10 @@ import { parseDefis } from "./defiscore";
 import { IS_DEVELOP } from "./env";
 import type { HotfixState } from "./hotfixcore";
 import { applyPrefs, getPrefs, setPrefs } from "./settings";
-import { SAVE_SCHEMA, canonical, parseSaveDoc, saveBonus, type Choices, type Latest, type SaveDoc } from "./synccore";
+import { SAVE_SCHEMA, canonical, capPaused, parseSaveDoc, saveBonus, type Choices, type Latest, type SaveDoc } from "./synccore";
 import { forgetSync, loadSync, lsKey, readJson, saveSync, writeJson, type StampKey } from "./syncstate";
 import { loadSetup, saveSetup } from "./setupkit";
-import { clearGridSaves, loadHistory, saveHistory, syncPointsSeen } from "./storage";
+import { applyPaused, clearGridSaves, collectPaused, loadHistory, saveHistory, syncPointsSeen } from "./storage";
 
 const obj = (x: unknown): Record<string, unknown> => (x && typeof x === "object" && !Array.isArray(x) ? (x as Record<string, unknown>) : {});
 const get = (name: string) => readJson<unknown>(name, null);
@@ -82,12 +82,13 @@ export function collect(): SaveDoc {
     headBy,
     history: loadHistory(),
     setup: loadSetup(),
+    pending: collectPaused(),
   });
   if (parsed.status !== "ok") throw new Error("progression illisible");
-  return parsed.save;
+  return { ...parsed.save, pending: capPaused(parsed.save.pending) };
 }
 
-/** Écrit une sauvegarde fusionnée sur l'appareil. Volume, notifications, branches pliées et grille en cours ne bougent pas. */
+/** Écrit une sauvegarde fusionnée sur l'appareil. Volume, notifications et branches pliées ne bougent pas. */
 export function apply(doc: SaveDoc) {
   const before = loadSync();
   if (doc.resets > before.resets) clearGridSaves(); // remise à zéro faite ailleurs : une grille entamée n'a plus de sens
@@ -96,6 +97,7 @@ export function apply(doc: SaveDoc) {
   const seen = obj(get("home-seen:v1"));
   const homeSeen = Object.fromEntries(Object.entries(doc.grids).flatMap(([id, g]) => (canonical(local[id]) === canonical(g) ? (seen[id] ? [[id, seen[id]]] : []) : [[id, g]])));
   writeJson("home-seen:v1", homeSeen);
+  applyPaused(doc.pending);
   syncPointsSeen(doc.grids);
   saveHistory(doc.history);
   saveSetup(doc.setup);

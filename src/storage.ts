@@ -165,16 +165,61 @@ function writeSaves(s: Saves) {
     /* navigation privée : on ne garde rien */
   }
 }
+// Date du dernier coup joué sur chaque grille en pause ; datée sans état : finie ou abandonnée (voir synccore, Paused)
+const SAVES_AT_KEY = IS_DEVELOP ? "merge-conflict:develop:grid-saves-at:v1" : "merge-conflict:grid-saves-at:v1";
+
+function readSavesAt(): Record<string, number> {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVES_AT_KEY) ?? "{}");
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, number>) : {};
+  } catch {
+    return {};
+  }
+}
+function writeSavesAt(at: Record<string, number>) {
+  try {
+    localStorage.setItem(SAVES_AT_KEY, JSON.stringify(at));
+  } catch {
+    /* navigation privée */
+  }
+}
+
+/** Les parties en pause de l'appareil, à envoyer au compte. */
+export function collectPaused(): Record<string, { at: number; save: unknown }> {
+  const saves = readSaves();
+  const at = readSavesAt();
+  return Object.fromEntries([...new Set([...Object.keys(saves), ...Object.keys(at)])].map((id) => [id, { at: at[id] ?? 0, save: saves[id] ?? null }]));
+}
+
+/** Écrit les parties en pause d'une sauvegarde fusionnée ; une grille absente du document ne bouge pas. */
+export function applyPaused(pending: Record<string, { at: number; save: unknown }>) {
+  let saves = readSaves();
+  const at = readSavesAt();
+  for (const [id, p] of Object.entries(pending)) {
+    saves = p.save ? { ...saves, [id]: p.save } : withoutSave(saves, id);
+    at[id] = p.at;
+  }
+  writeSaves(saves);
+  writeSavesAt(at);
+}
+
 /** L'état gardé de cette grille (à valider avec parseSave), ou undefined. */
 export const loadGridSave = (gridId: string): unknown => readSaves()[gridId];
-export const saveGridState = (gridId: string, save: GameSave) => writeSaves(withSave(readSaves(), gridId, save));
-export const clearGridSave = (gridId: string) => {
-  const s = readSaves();
-  if (gridId in s) writeSaves(withoutSave(s, gridId));
-};
+/** `played` faux : rien de nouveau n'a été joué, la date du dernier coup reste. */
+export function saveGridState(gridId: string, save: GameSave, played = true) {
+  writeSaves(withSave(readSaves(), gridId, save));
+  if (played) writeSavesAt({ ...readSavesAt(), [gridId]: Date.now() });
+}
+export function clearGridSave(gridId: string) {
+  writeSaves(withoutSave(readSaves(), gridId));
+  writeSavesAt({ ...readSavesAt(), [gridId]: Date.now() });
+}
 
 /** #405 Remise à zéro faite sur un autre appareil : les grilles entamées partent aussi. */
-export const clearGridSaves = () => writeSaves({});
+export function clearGridSaves() {
+  writeSaves({});
+  writeSavesAt({});
+}
 
 // #347 Runs en attente d'envoi (hors ligne) : envoyés au retour du réseau
 const RUNS_KEY = IS_DEVELOP ? "merge-conflict:develop:runs-queue:v1" : "merge-conflict:runs-queue:v1";
@@ -245,6 +290,7 @@ export function resetProgress() {
     localStorage.removeItem(HEAD_BY_KEY);
     localStorage.removeItem(HEAD_SHOWN_KEY);
     localStorage.removeItem(SAVES_KEY);
+    localStorage.removeItem(SAVES_AT_KEY);
     localStorage.removeItem(TRACKS_KEY);
     localStorage.removeItem(RUNS_KEY);
     localStorage.removeItem(FOLDS_KEY);
