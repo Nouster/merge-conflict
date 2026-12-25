@@ -32,11 +32,27 @@ function ready(sw: ServiceWorker) {
   paint();
 }
 
+/** Site de test : la connexion Cloudflare Access a expiré. Le jeu s'ouvre depuis le cache, mais plus aucune mise à jour
+ *  n'arrive : la demande de sw.js est redirigée vers la page de connexion. */
+async function checkSession() {
+  const res = await fetch("./sw.js", { redirect: "manual", cache: "no-store" }).catch(() => null); // hors ligne : rien
+  if (res?.type !== "opaqueredirect") return;
+  const btn = h("button", { class: "btn primary", type: "button" }, "Se reconnecter");
+  btn.addEventListener("click", () => location.assign("./?reconnect"));
+  bar?.remove();
+  bar = h("div", { class: "update-bar", role: "status" }, h("span", {}, "Session expirée : les mises à jour sont bloquées."), btn);
+  document.body.append(bar);
+}
+
 export function startOffline() {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (pulling) location.reload();
   });
+  if (IS_DEVELOP) {
+    window.addEventListener("load", () => void checkSession());
+    document.addEventListener("visibilitychange", () => !document.hidden && void checkSession());
+  }
   window.addEventListener("load", async () => {
     try {
       const reg = await navigator.serviceWorker.register("./sw.js");
