@@ -260,7 +260,7 @@
       "answer": "STUB",
       "clue": "Un faux serveur HTTP qui renvoie toujours la même réponse joue ce rôle.",
       "alt": [
-        "Fausse dépendance qui renvoie des réponses toutes prêtes, sans rien vérifier."
+        "Doublure qui se contente de répondre avec des données préparées d'avance."
       ],
       "fact": "Les outils de faux serveurs HTTP appellent d'ailleurs « stubs » leurs réponses programmées."
     },

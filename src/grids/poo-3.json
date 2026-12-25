@@ -227,7 +227,7 @@
       "answer": "DEFAULT",
       "clue": "`interface Volant { ___ void atterrir() {…} }` : une méthode avec du code.",
       "alt": [
-        "Le mot-clé qui permet d'ajouter une méthode à une interface sans casser ses implémentations."
+        "Le mot-clé qui ajoute une méthode à une interface sans casser ses implémentations."
       ],
       "fact": "Il a été ajouté en Java 8 pour faire évoluer les interfaces des collections, comme forEach sur Iterable."
     },

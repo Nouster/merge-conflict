@@ -180,7 +180,7 @@
       "answer": "CURSEUR",
       "clue": "En JDBC, le `ResultSet` en est un : `next()` avance d'une ligne à la fois.",
       "alt": [
-        "Pointeur qui parcourt le résultat d'une requête ligne par ligne."
+        "Objet JDBC qui avance dans les résultats d'une requête, ligne par ligne."
       ],
       "fact": "Il garde des ressources ouvertes : on le ferme dès qu'on a fini."
     },
