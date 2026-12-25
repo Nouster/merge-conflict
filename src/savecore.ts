@@ -108,6 +108,15 @@ export function parseSave(raw: unknown, cellKeys: readonly string[], wordCount: 
 export const worthSaving = (s: GameSave): boolean =>
   s.errors > 0 || s.score !== 0 || s.mysteryFound || s.words.some((w) => w.solved) || Object.values(s.cells).some((c) => c[0] !== "");
 
+/** Ce que le joueur a fait sur la grille (ni le curseur, ni le temps) : sert à savoir s'il a joué depuis. */
+export const progressKey = (s: GameSave): string =>
+  JSON.stringify([
+    s.score,
+    s.mysteryFound,
+    Object.keys(s.cells).sort().map((k) => [k, ...s.cells[k]]),
+    s.words.map((w) => [w.solved, w.wordErrors, w.lastAttempt]),
+  ]);
+
 /** Les sauvegardes de toutes les grilles : un état par identifiant de grille. */
 export type Saves = Record<string, unknown>;
 

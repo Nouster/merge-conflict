@@ -122,7 +122,7 @@ test("historique : les puces débloquées, de la plus récente à la plus ancien
 });
 
 test("sauvegarde : format 3, le setup voyage et se fusionne ; un reset --hard l'emporte", () => {
-  assert.equal(SAVE_SCHEMA, 3);
+  assert.ok(SAVE_SCHEMA >= 3);
   const a = { ...emptySave(), setup: plug(unlock(emptySetup(), relais, 1e6, 1), relais, 2) };
   const parsed = parseSaveDoc(JSON.parse(JSON.stringify(a)));
   assert.equal(parsed.status, "ok");

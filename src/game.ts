@@ -25,7 +25,7 @@ import { avatar, playerName } from "./profile";
 import { TOKEN_POINTS, comboReward, lintPrice, openingTokens, tokenRoom } from "./tokencore";
 import { DebugMenu } from "./debugmenu";
 import { comboTip, errorsTip, scoreTip, tokensTip, type HudTip } from "./hudtipcore";
-import { SAVE_VERSION, parseSave, worthSaving, type GameSave } from "./savecore";
+import { SAVE_VERSION, parseSave, progressKey, worthSaving, type GameSave } from "./savecore";
 import { clearGridSave, loadGridSave, saveGridState } from "./storage";
 import { octicon } from "./octicons";
 
@@ -254,7 +254,11 @@ export class Game {
     document.addEventListener("keydown", this.onKey);
     this.selectWord(0);
     // #273 Fermer l'onglet ou recharger garde aussi la grille en cours
-    if (this.opts.resume && !this.hotfix) window.addEventListener("pagehide", this.persist);
+    if (this.opts.resume && !this.hotfix) {
+      window.addEventListener("pagehide", this.persist);
+      // Appli mise en arrière-plan : la partie est gardée avant l'envoi au compte
+      document.addEventListener("visibilitychange", this.persist);
+    }
     const saved = this.opts.resume && !this.hotfix ? parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length) : null;
     // #214 Les ◆ gagnées avec les notions testées s'ajoutent aux jetons de la grille (ni Hotfix, ni git init).
     // #497 Plafond de 5 en main : seules celles qui tiennent sont prises, les autres restent en réserve pour la grille suivante.
@@ -264,6 +268,7 @@ export class Game {
       this.tokens += this.bonusTokens;
       this.refreshStats();
     }
+    this.baseline = progressKey(this.snapshot());
     // Le navigateur n'autorise le son qu'après un geste du joueur : la musique part alors (mute.ts)
     sound.setLevel(0);
     if (!this.hotfix) sound.startMusic(trackFor(this.grid.theme)); // #221 la piste de la branche ; #204 le Hotfix a sa propre musique
@@ -343,11 +348,35 @@ export class Game {
     if (!this.opts.resume || this.hotfix || this.finished || this.discarded) return;
     try {
       const s = this.snapshot();
-      if (worthSaving(s)) saveGridState(this.grid.id, s);
+      const key = progressKey(s);
+      if (key === this.baseline) {
+        // Rien joué ici : seul le temps change, et jamais par-dessus une partie venue d'un autre appareil
+        if (this.storedKey() === key) saveGridState(this.grid.id, s, false);
+      } else if (worthSaving(s)) {
+        saveGridState(this.grid.id, s);
+        this.baseline = key;
+      }
     } catch {
       /* rien à garder */
     }
   };
+
+  /** La grille telle qu'elle était à l'ouverture ou au dernier enregistrement. */
+  private baseline = "";
+
+  private storedKey() {
+    const stored = parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length);
+    return stored ? progressKey(stored) : null;
+  }
+
+  /** La synchro a apporté une autre partie de cette grille (ou l'a finie) et rien n'a été joué ici depuis : à rouvrir. */
+  stale(): boolean {
+    if (!this.opts.resume || this.hotfix || this.finished) return false;
+    const now = this.snapshot();
+    if (progressKey(now) !== this.baseline) return false;
+    const stored = this.storedKey();
+    return stored === null ? worthSaving(now) : stored !== this.baseline;
+  }
 
   /** #273 Remet la grille comme le joueur l'avait laissée, sans animation ni points. */
   private applySave(s: GameSave) {
@@ -473,6 +502,7 @@ export class Game {
     this.abortHold?.destroy();
     this.persist();
     window.removeEventListener("pagehide", this.persist);
+    document.removeEventListener("visibilitychange", this.persist);
     document.removeEventListener("keydown", this.onKey);
     this.hudTipCleanup?.();
     this.debug.destroy();

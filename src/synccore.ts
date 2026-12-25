@@ -14,8 +14,9 @@ import { bestHow, type WordEntry, type WordHistory } from "./wordhistorycore.ts"
  * Format du document. À augmenter si un ancien jeu ne sait plus le relire sans rien perdre.
  * 2 (#491) : historique des points, qu'un jeu au format 1 effacerait en renvoyant sa sauvegarde.
  * 3 (#493) : puces du Setup, qu'un jeu au format 2 effacerait de même.
+ * 4 : grilles en pause, qu'un jeu au format 3 effacerait de même.
  */
-export const SAVE_SCHEMA = 3;
+export const SAVE_SCHEMA = 4;
 /** Taille maximale du document côté serveur (octets). */
 export const SAVE_MAX_BYTES = 1_048_576;
 
@@ -29,6 +30,16 @@ export interface GridRecord {
 export interface Latest<T> {
   v: T;
   at: number;
+}
+
+/**
+ * Une partie en pause. `at` : dernier coup joué (ms epoch, 0 pour une partie d'avant la synchro).
+ * `save` null : finie ou abandonnée, pour qu'un autre appareil ne la fasse pas revenir.
+ * Le contenu n'est pas lu ici (il est validé à la reprise) : un autre type de partie (examen) peut y entrer sous son identifiant.
+ */
+export interface Paused {
+  at: number;
+  save: Record<string, unknown> | null;
 }
 
 /** Les choix du joueur : absent = jamais choisi (la valeur par défaut ne l'emporte sur rien). */
@@ -85,6 +96,8 @@ export interface SaveDoc {
   history: PointLine[];
   /** Puces du Setup : débloquées et branchées. */
   setup: SetupState;
+  /** Parties en pause, par identifiant de grille. */
+  pending: Record<string, Paused>;
 }
 
 export const emptySeen = (): SeenOnce => ({ tracks: [], tips: [], met: [], helpRead: [], titles: [], merges: [], full: [], stickers: [] });
@@ -105,6 +118,7 @@ export const emptySave = (): SaveDoc => ({
   headBy: {},
   history: [],
   setup: emptySetup(),
+  pending: {},
 });
 
 // ───────────────────────────── outils
@@ -216,6 +230,19 @@ function mergeChoices(a: Choices, b: Choices): Choices {
   return joinRecords(a as Record<string, Latest<unknown>>, b as Record<string, Latest<unknown>>, latest) as Choices;
 }
 
+/** Parties en pause gardées dans le compte, les plus récentes (la taille du document est limitée). */
+export const PAUSED_KEPT = 30;
+
+/** La plus récente l'emporte en entier ; à date égale, la partie finie, puis la plus longuement jouée. */
+const mergePaused = (a: Paused, b: Paused): Paused => pick(a, b, (p) => [p.at, p.save ? 0 : 1, Number(p.save?.elapsedMs) || 0]);
+
+export function capPaused(all: Record<string, Paused>): Record<string, Paused> {
+  const open = Object.entries(all).filter(([, p]) => p.save);
+  if (open.length <= PAUSED_KEPT) return all;
+  const dropped = new Set(open.sort(([i, a], [j, b]) => b.at - a.at || (i < j ? -1 : 1)).slice(PAUSED_KEPT).map(([id]) => id));
+  return Object.fromEntries(Object.entries(all).filter(([id]) => !dropped.has(id)));
+}
+
 /**
  * Fusionne deux sauvegardes sans rien perdre : grille, notion, grade. Exception voulue : après un `git reset --hard`,
  * la sauvegarde au compteur le plus haut gagne telle quelle, sinon un vieil appareil ferait revenir ce qui a été effacé.
@@ -241,6 +268,7 @@ export function mergeSaves(a: SaveDoc, b: SaveDoc): SaveDoc {
     headBy: joinRecords(a.headBy, b.headBy, latest),
     history: mergeHistory(a.history, b.history),
     setup: mergeSetup(a.setup, b.setup),
+    pending: capPaused(joinRecords(a.pending, b.pending, mergePaused)),
   };
 }
 
@@ -333,6 +361,11 @@ export function parseSaveDoc(raw: unknown): ParsedSave {
       headBy: mapOf(r.headBy, latestOf(isString)),
       history: r.schema < 2 ? legacyHistory(grids) : parseHistory(r.history),
       setup: parseSetup(r.setup),
+      pending: mapOf(r.pending, (x) => {
+        const p = obj(x);
+        const save = p.save && typeof p.save === "object" && !Array.isArray(p.save) ? (p.save as Raw) : null;
+        return save || p.save === null ? { at: nat(p.at), save } : null;
+      }),
     },
   };
 }

@@ -81,8 +81,11 @@ function route() {
   hotfix = null;
   closeBubble(); // #174 une bulle appartient à son écran
   document.querySelector(".ib-overlay")?.remove();
-  game?.destroy();
-  game = null;
+  if (game) {
+    game.destroy();
+    game = null;
+    void requestSync(false); // la partie en pause part avec le compte
+  }
   window.clearInterval(homeWatch);
   leaveDuelResults(); // #384 la carte et la feuille de résultat appartiennent à l'accueil
   closeProfileMenu(); // #239 le menu du profil ne survit pas à un changement d'écran
@@ -629,7 +632,7 @@ window.addEventListener("hashchange", route);
 developBanner();
 // #405 Avant le premier écran : un retour de Google ou GitHub est lu dans l'adresse, puis elle est nettoyée
 const saveReady = startSave(function refresh() {
-  if (game || hotfix) return; // le prochain écran lira la progression à jour
+  if ((game && !game.stale()) || hotfix) return; // le prochain écran lira la progression à jour
   if (duelResultsBusy() || document.querySelector("dialog[open], .ab-menu")) window.setTimeout(refresh, 1000);
   else route();
 });
