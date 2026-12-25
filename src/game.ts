@@ -20,6 +20,7 @@ import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
 import { cascadePoints, wordBase } from "./scorecore";
 import { comboIcon } from "./combofx";
+import { keyFx } from "./wonfx";
 import { HIT_AT, flyPoints, mergeFinale } from "./pointsfx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
@@ -886,7 +887,7 @@ export class Game {
               ? h("button", { class: "key enter", tabindex: "-1", onclick: () => this.validate() }, "commit")
               : ch === "⌫"
                 ? h("button", { class: "key erase", tabindex: "-1", title: "Effacer la case précédente", onclick: () => this.backspace() }, "⌫")
-                : h("button", { class: "key", tabindex: "-1", onclick: () => this.type(ch) }, ch),
+                : h("button", { class: "key", tabindex: "-1", onclick: (e: Event) => { keyFx(e.currentTarget as HTMLElement, ch); this.type(ch); } }, ch),
           ),
         ),
       ),
@@ -2420,6 +2421,7 @@ export class Game {
     const pill = this.stats.score.parentElement!;
     flyPoints(cells, pill, pts, mult, {
       note: (midi, delay) => this.root.isConnected && sound.sfx("pt", delay, midi),
+      point: (i, delay) => this.root.isConnected && sound.sfx("point", delay, i),
       land: (share) => {
         this.land(share);
         this.bumpScore();
@@ -2451,10 +2453,10 @@ export class Game {
     this.scroller().scrollTo({ top: 0, behavior: "instant" });
     this.finaleLayer = mergeFinale(golds.map((c) => c.el), pill, bonus, {
       note: (midi, delay) => sound.sfx("pt", delay, midi),
-      rise: (delay) => sound.sfx("rise", delay),
+      rise: (delay) => sound.sfx("rise", delay, 1),
       hit: () => {
         if (!this.root.isConnected) return;
-        sound.sfx("merge");
+        sound.sfx("merge", 0, 1);
         this.inFlight = Math.max(0, this.inFlight - bonus);
         this.tweenScore(0, 900);
         this.bumpScore();

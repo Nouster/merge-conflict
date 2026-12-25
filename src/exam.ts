@@ -18,6 +18,7 @@ import { progressKey, type GameSave } from "./savecore";
 import { clearGridSave, currentRefusals, examSaveId, loadGridSave, saveGridState, saveRefusals } from "./storage";
 import { testGrade } from "./testmode";
 import type { Grid } from "./types";
+import { showWonWorld } from "./wonscreen";
 
 /** Temps de voir la dernière erreur avant la carte de refus, et le dernier mot avant la carte de réussite (ms). */
 const LOSE_WAIT = 1100;
@@ -334,7 +335,7 @@ export class ExamRun {
       guard: true,
       onPress: () => {
         el.remove();
-        showPromotion(GRADES[i - 1], to, "", { modal: true, onClose: () => (location.hash = "#/") });
+        showPromotion(GRADES[i - 1], to, "", { modal: true, onClose: () => showWonWorld(i, () => (location.hash = "#/")) });
       },
     });
     const el = examDialog("merged", `Examen ${to.name} réussi`, go.el, [

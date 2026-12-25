@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  CHIP_COUNT, ITEMS, SLOTS, SYMBOLS, affordable, balance, complete, countOwned, emptySetup, itemOf, itemsOf, mergeSetup, parseSetup, plug, pluggedAll, pluggedOf, spent, unlock, unlockLines,
+  CHIP_COUNT, ITEMS, SLOTS, SYMBOLS, WON, affordable, balance, complete, countOwned, emptySetup, itemOf, itemsOf, mergeSetup, owns, parseSetup, plug, pluggedAll, pluggedOf, plugWorld, spent, trayOf, unlock, unlockLines, wonAt, wonSlugs,
 } from "../../src/setupcore.ts";
 import { emptySave, mergeSaves, parseSaveDoc, SAVE_SCHEMA } from "../../src/synccore.ts";
 
@@ -132,4 +132,45 @@ test("sauvegarde : format 3, le setup voyage et se fusionne ; un reset --hard l'
   assert.deepEqual(Object.keys(mergeSaves(a, b).setup.owned).sort(), ["decor-prod", "frappe-prod"]);
   const reset = { ...emptySave(), resets: 1 };
   assert.deepEqual(mergeSaves(a, reset).setup, emptySetup());
+});
+
+// #551 Univers gagnés aux examens
+const withWon = (grade) => ({ owned: Object.fromEntries(wonSlugs(grade).map((x) => [x, 1])), plugged: {} });
+
+test("univers gagnés : les examens 3, 6, 9 et 12, et aucun autre", () => {
+  assert.deepEqual(WON.map((u) => [u.grade, u.name]), [[3, "Silicium"], [6, "Réseau"], [9, "IA"], [12, "Quantique"]]);
+  for (let g = 0; g <= 12; g++) assert.equal(wonAt(g)?.grade, g && g % 3 === 0 ? g : undefined);
+});
+
+test("univers gagnés : le grade déjà atteint donne tous les univers d'avant, 8 puces chacun", () => {
+  for (const [grade, worlds] of [[-1, 0], [0, 0], [2, 0], [3, 1], [5, 1], [6, 2], [9, 3], [11, 3], [12, 4]]) assert.equal(wonSlugs(grade).length, worlds * 8, `grade ${grade}`);
+  assert.deepEqual(wonSlugs(3), SLOTS.map((s) => `${s.id}-silicium`));
+});
+
+test("univers gagnés : jamais en vente, même avec tous les points du monde", () => {
+  for (const it of ITEMS.filter((i) => i.won)) {
+    assert.equal(owns(emptySetup(), it), false);
+    assert.equal(unlock(emptySetup(), it, Number.MAX_SAFE_INTEGER, 1), null);
+    assert.equal(plug(emptySetup(), it, 1), null);
+  }
+});
+
+test("univers gagnés : hors des compteurs, invisibles dans le tiroir avant d'être gagnés, puis en tête", () => {
+  assert.equal(countOwned(withWon(12)), countOwned(emptySetup()));
+  assert.equal(spent(withWon(12)), 0);
+  for (const s of SLOTS) {
+    assert.equal(itemsOf(s.id).length, 5);
+    assert.deepEqual(trayOf(emptySetup(), s.id), itemsOf(s.id));
+    assert.deepEqual(trayOf(withWon(6), s.id).map((i) => i.id), ["reseau", "silicium", "git", "prod", "os98", "zero", "kernel"]);
+  }
+  // toute la boutique achetée : plus rien à portée, même si des univers restent à gagner
+  const all = { owned: Object.fromEntries(ITEMS.filter((i) => !i.won).map((i) => [i.slug, 1])), plugged: {} };
+  assert.equal(affordable(Number.MAX_SAFE_INTEGER, all), false);
+});
+
+test("« Brancher l'univers » : les 8 puces d'un coup, ou rien s'il n'est pas gagné", () => {
+  const s = plugWorld(withWon(3), "silicium", 5);
+  assert.equal(complete(pluggedAll(s)), "silicium");
+  assert.ok(SLOTS.every((x) => s.plugged[x.id].at === 5));
+  assert.equal(plugWorld(withWon(3), "reseau", 5), null);
 });

@@ -2,8 +2,9 @@ import "./style.css";
 import "./setup.css";
 import "./setupfx.css";
 import "./exam.css";
+import "./wonworlds.css";
 import { setupPage, setupButton } from "./setuppage";
-import { dress, kit } from "./setupkit";
+import { dress, kit, setWonGrade } from "./setupkit";
 import { applyUni, seedCells } from "./univers";
 import { ALL_GRIDS, LEVELS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
@@ -82,6 +83,7 @@ function route() {
   const from = lastHash;
   lastHash = location.hash;
   kit.trial = {}; // un essai ne quitte pas le Setup
+  setWonGrade(gradeState().index); // #551 les univers gagnés aux examens
   applyUni();
   hotfix?.destroy();
   hotfix = null;
