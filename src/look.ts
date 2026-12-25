@@ -59,17 +59,19 @@ function draw(g: CanvasRenderingContext2D, u: Won, T: number) {
 export function lookCanvas(u: Won): HTMLCanvasElement {
   const cv = h("canvas", { width: String(SIZE), height: String(SIZE), "aria-hidden": "true" }) as HTMLCanvasElement, g = cv.getContext("2d")!;
   draw(g, u, 0.6);
+  let last = 0;
   if (!reducedMotion()) requestAnimationFrame(function loop(t) {
     if (!cv.isConnected) return;
-    draw(g, u, t / 1000);
+    // 30 images par seconde suffisent : le look de la barre tourne aussi pendant toute la partie
+    if (t - last >= 30) draw(g, u, (last = t) / 1000);
     requestAnimationFrame(loop);
   });
   return cv;
 }
 
 /** #552 L'avatar et son look (par défaut celui du joueur ; `null` : aucun). Sans look, l'avatar garde son cadre habituel. */
-export function lookAvatar(size: number, u: Won | null = currentLook() ?? null): HTMLElement {
-  const box = h("span", { class: u ? "lk has" : "lk", "data-look": u?.id ?? "", style: `--lm: ${Math.round(size * 0.35)}px` }, avatar(size));
+export function lookAvatar(size: number, u: Won | null = currentLook() ?? null, worn = size): HTMLElement {
+  const box = h("span", { class: u ? "lk has" : "lk", "data-look": u?.id ?? "", style: `--lm: ${Math.round(size * 0.35)}px` }, avatar(u ? worn : size));
   if (u) box.append(lookCanvas(u));
   return box;
 }
