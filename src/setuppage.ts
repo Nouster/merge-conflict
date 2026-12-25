@@ -5,8 +5,7 @@ import { FxLayer, reducedMotion, vibrate } from "./fx";
 import { Cascade } from "./cascade";
 import { flyPoints, mergeFinale } from "./pointsfx";
 import { octicon } from "./octicons";
-import { lookAvatar } from "./look";
-import { gradeInfo, refreshBarLooks } from "./appbar";
+import { refreshBarLooks } from "./appbar";
 import { requestSync } from "./saveui";
 import { cascadePoints } from "./scorecore";
 import { cmdButton } from "./cmdbutton";
@@ -232,8 +231,7 @@ function pageA(): HTMLElement {
   };
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", "su-tr");
-  const g = gradeInfo();
-  const cpu = h("button", { class: "su-cpu", type: "button", style: `--g: ${g.color}`, onclick: () => { sound.sfx("tab"); open("decor"); } }, lookAvatar(72), h("span", { class: "su-uni" }));
+  const cpu = h("button", { class: "su-cpu", type: "button", onclick: () => { sound.sfx("tab"); open("decor"); } }, h("span", { class: "su-uni" }));
   const sockets = SOCK.map((s, i) => h("button", { class: `notion su-s${i}`, type: "button", style: `--c: ${s.color}`, onclick: () => { sound.sfx("tab", 0, i); open(s.id); } }));
   const mobo = h("section", { class: "su-mobo", "aria-label": "Carte mère" }, ...sockets, cpu);
   mobo.prepend(svg);
@@ -282,10 +280,10 @@ function pageA(): HTMLElement {
     window.setTimeout(() => { cpu.style.setProperty("--c", c); again(cpu, "hot", 700); SOCK.map((_, k) => k).filter((k) => k !== i).forEach((k) => run(k, true, 0, c)); }, 380);
   };
   const paint = () => {
-    // #552 un univers branché peut donner son look à l'avatar du processeur
-    const worn = cpu.firstElementChild as HTMLElement;
-    if (worn.dataset.look !== (currentLook()?.id ?? "")) {
-      worn.replaceWith(lookAvatar(72));
+    // #552 un univers branché peut donner son look à l'avatar : la barre du haut le suit
+    const look = currentLook()?.id ?? "";
+    if (cpu.dataset.look !== look) {
+      cpu.dataset.look = look;
       refreshBarLooks();
     }
     const deco = itemOf("decor", eq("decor"));

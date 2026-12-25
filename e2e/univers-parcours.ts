@@ -71,8 +71,8 @@ export function wonWorldJourneys() {
     await page.locator('.su-tray .notion[data-id="silicium"]').click();
     await expect(plugAll(page)).not.toHaveAttribute("aria-disabled", "true");
     await plugAll(page).click();
-    await expect(worn(".su-cpu")).toHaveAttribute("data-look", "silicium", { timeout: 10_000 });
-    await expect(worn(".ab-av")).toHaveAttribute("data-look", "silicium");
+    await expect(worn(".ab-av")).toHaveAttribute("data-look", "silicium", { timeout: 10_000 });
+    await expect(page.locator(".su-cpu .avatar")).toHaveCount(0); // #580 pas d'avatar sur le processeur
     await page.goto("./#/profil");
     await expect(page.locator(".pf-avatar .lk canvas")).toBeVisible();
     await expect(page.locator(".pf-avatar img")).toBeVisible();
