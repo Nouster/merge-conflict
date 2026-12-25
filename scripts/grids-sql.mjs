@@ -5,10 +5,10 @@
 // Usage : npm run grids:sql   (écrit les fichiers)   ·   node scripts/grids-sql.mjs --check   (échoue s'ils sont périmés)
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { LANG_IDS, gridFiles, gridsPath } from "./lib/langs.mjs";
 import { GRID_VERSION, maxScore, minDuration } from "../src/scorecore.ts";
 
 const root = new URL("..", import.meta.url).pathname;
-const dir = join(root, "src", "grids");
 const out = join(root, "supabase", "grids.sql");
 const migrations = join(root, "supabase", "migrations");
 
@@ -22,10 +22,9 @@ on conflict (id) do update set
 `;
 
 function gridRows() {
-  return readdirSync(dir)
-    .filter((f) => f.endsWith(".json"))
-    .sort()
-    .map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")))
+  // #526 Français d'abord, puis les autres langues ; la base déduit la langue de l'identifiant (en-git-1)
+  return LANG_IDS.flatMap((lang) => gridFiles(root, lang).sort().map((f) => join(root, gridsPath(lang), f)))
+    .map((path) => JSON.parse(readFileSync(path, "utf8")))
     .map((g) => `  ('${g.id}', '${g.theme}', ${GRID_VERSION}, ${maxScore(g)}, ${minDuration(g)})`);
 }
 

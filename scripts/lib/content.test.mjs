@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { gridId, MAX_APPEARANCES, readContentGrids, repeatErrors, codeOnlyErrors } from "./content.mjs";
-import { gridWords } from "./fiches.mjs";
+import { gridId, MAX_APPEARANCES, readContentGrids, repeatErrors, codeOnlyErrors, slotErrors } from "./content.mjs";
+import { gridWords, parseFiche, sectionsOf, validateAllFiches, validateFiche } from "./fiches.mjs";
 
 // #260 Plusieurs grilles par niveau : lecture de l'arbre de contenu, identifiants, répétitions
 
@@ -99,6 +99,80 @@ test("fiche d'un mot vu dans plusieurs grilles : niveau de sa première appariti
   assert.equal(poo.get("CLASSE"), 1);
   assert.equal(poo.get("HERITAGE"), 2);
   assert.equal(poo.get("OBJET"), 1);
+});
+
+// #526 Contenu par langue : le français à la racine, les autres langues dans content/<langue>/
+test("langues : chaque langue a ses grilles, et une grille anglaise a son emplacement en français", () => {
+  const root = tree({
+    "git/niveau-1.json": grid(["BRANCHE"]),
+    "en/git/niveau-1.json": grid(["BRANCH"], { theme: "git" }),
+    "en/git/niveau-1/grille-2.json": grid(["TAG"]),
+  });
+  const fr = readContentGrids(root), en = readContentGrids(root, "en");
+  assert.deepEqual(fr.map((g) => g.id), ["git-1"], "le dossier en/ n'est pas une branche");
+  assert.deepEqual(en.map((g) => [g.id, g.theme, g.errors.length]), [["en-git-1", "git", 0], ["en-git-1-2", "git", 0]]);
+  assert.deepEqual(slotErrors(en, fr), ["en-git-1-2 : pas de grille française « git-1-2 » à cet emplacement"]);
+  assert.deepEqual(readContentGrids(tree({}), "en"), []);
+});
+
+const card = (mot, extra = "") => `---
+mot: ${mot}
+${extra}titre: ${mot}
+niveau: 1
+voir_aussi: []
+docs:
+  - { titre: Doc, url: https://example.org/ }
+defis:
+  - { affirmation: "a", reponse: vrai, explication: "b", phrase: "Text." }
+  - { affirmation: "c", reponse: faux, explication: "d", phrase: "Text." }
+---
+
+## Definition
+
+Text.
+
+## Analogy
+
+Text.
+
+## In practice
+
+\`\`\`bash
+git status
+\`\`\`
+
+## Common pitfalls
+
+Text.
+
+## Key takeaways
+
+Text.
+`;
+
+test("langues : une fiche anglaise a ses propres titres et l'identifiant de sa notion", () => {
+  const base = new Set(["BRANCHE"]);
+  const run = (text, lang = "en") => validateFiche(parseFiche(text), { words: new Map([["BRANCH", 1]]), lang, base });
+  assert.deepEqual(run(card("BRANCH", "notion: BRANCHE\n")), []);
+  assert.deepEqual(run(card("BRANCH", "notion: BRANCH\n")), [], "une notion qui n'existe pas en français");
+  assert.match(run(card("BRANCH")).join(), /notion manquante/);
+  assert.match(run(card("BRANCH", "notion: DEPOT\n")).join(), /aucune fiche française/);
+  assert.match(run(card("BRANCH", "notion: BRANCHE\n"), "fr").join(), /inutile en français/);
+  assert.deepEqual(sectionsOf(["En pratique"]), ["Définition", "Analogie", "En pratique", "Pièges courants", "À retenir"]);
+});
+
+test("langues : deux fiches ne prennent pas la même notion, et une langue fermée ne bloque pas la CI", () => {
+  const root = tree({});
+  const put = (path, text) => (mkdirSync(join(root, path, ".."), { recursive: true }), writeFileSync(join(root, path), text));
+  put("src/branches.json", JSON.stringify([{ id: "git", available: true }]));
+  put("src/grids/en/en-git-1.json", JSON.stringify({ id: "en-git-1", theme: "git", level: 1, mystery: { answer: "MERGE" }, words: [{ answer: "BRANCH" }, { answer: "FORK" }] }));
+  put("content/fiches/git/branche.md", "");
+  put("content/en/fiches/git/branch.md", card("BRANCH", "notion: BRANCHE\n"));
+  put("content/en/fiches/git/fork.md", card("FORK", "notion: BRANCHE\n"));
+  const { errors, warnings, count } = validateAllFiches(root, { strict: true, lang: "en" });
+  assert.deepEqual(errors, ["content/en/fiches/git/fork.md : notion « BRANCHE » déjà prise par branch.md"]);
+  assert.deepEqual(warnings, ["fiche manquante : content/en/fiches/git/merge.md"]);
+  assert.equal(count, 2);
 });
 
 test("#555 au niveau en code seul : un extrait avec ___, 4 lignes de 38 caractères au plus", () => {

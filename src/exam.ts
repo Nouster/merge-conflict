@@ -1,6 +1,5 @@
 // #550 Un examen de promotion en cours : la grille fabriquée, sa règle, le chrono, la pause, la réussite ou le refus.
 // Les règles et la fabrication des grilles sont dans examcore.ts ; le bouton ★, l'attente et la consigne dans examcard.ts.
-import CODE from "../content/examens.json";
 import { sound } from "./audio";
 import { button } from "./button";
 import { ALL_GRIDS, THEMES } from "./config";
@@ -12,6 +11,8 @@ import { vibrate } from "./fx";
 import { Game } from "./game";
 import { GRADES, gradeState, passExam, showPromotion } from "./grades";
 import { fmtMmss, hash32, rng, shuffle } from "./hotfixcore";
+import { LANG } from "./lang";
+import { BASE_LANG } from "./langcore";
 import { isNotionFound } from "./notions";
 import { octicon } from "./octicons";
 import { progressKey, type GameSave } from "./savecore";
@@ -19,6 +20,10 @@ import { clearGridSave, currentRefusals, examSaveId, loadGridSave, saveGridState
 import { testGrade } from "./testmode";
 import type { Grid } from "./types";
 import { showWonWorld } from "./wonscreen";
+
+// #526 Extraits de code faits pour les examens : le français à la racine de content/, les autres langues dans leur dossier
+const files = import.meta.glob<{ branche: string; mot: string; code: string }[]>(["../content/examens.json", "../content/*/examens.json"], { eager: true, import: "default" });
+const CODE = files[LANG === BASE_LANG ? "../content/examens.json" : `../content/${LANG}/examens.json`] ?? [];
 
 /** Temps de voir la dernière erreur avant la carte de refus, et le dernier mot avant la carte de réussite (ms). */
 const LOSE_WAIT = 1100;

@@ -19,11 +19,11 @@ import { execFile, execFileSync } from "node:child_process";
 import { promisify } from "node:util";
 import YAML from "yaml";
 import { codeBlocks, parseFiche } from "./lib/fiches.mjs";
+import { LANG_IDS, contentPath } from "./lib/langs.mjs";
 import { LIB_DIR, JARS } from "./java-libs.mjs";
 
 const execFileAsync = promisify(execFile);
 const root = new URL("..", import.meta.url).pathname;
-const base = join(root, "content", "fiches");
 const work = mkdtempSync(join(tmpdir(), "fiches-exemples-"));
 const libs = JARS.map((j) => join(root, LIB_DIR, j.file));
 const haveLibs = libs.every((f) => existsSync(f));
@@ -164,16 +164,19 @@ async function runSql(code) {
 const count = {}, skipped = [];
 let failed = 0;
 const tasks = [];
-for (const theme of readdirSync(base).filter((t) => !process.env.ONLY_THEME || t === process.env.ONLY_THEME)) {
-  for (const file of readdirSync(join(base, theme)).filter((f) => f.endsWith(".md"))) {
-    const { sections } = parseFiche(readFileSync(join(base, theme, file), "utf8"));
-    const blocks = codeBlocks(sections);
-    for (const [i, { lang, code }] of blocks.entries()) tasks.push({ theme, file, i, lang, code });
+// #526 Les fiches de toutes les langues
+for (const base of LANG_IDS.map((l) => `${contentPath(l)}/fiches`).filter((p) => existsSync(join(root, p)))) {
+  for (const theme of readdirSync(join(root, base)).filter((t) => !process.env.ONLY_THEME || t === process.env.ONLY_THEME)) {
+    for (const file of readdirSync(join(root, base, theme)).filter((f) => f.endsWith(".md"))) {
+      const { sections } = parseFiche(readFileSync(join(root, base, theme, file), "utf8"));
+      const blocks = codeBlocks(sections);
+      for (const [i, { lang, code }] of blocks.entries()) tasks.push({ base, theme, file, i, lang, code });
+    }
   }
 }
 
-async function check({ theme, file, i, lang, code }) {
-  const where = `content/fiches/${theme}/${file} (exemple ${i + 1}, ${lang})`;
+async function check({ base, theme, file, i, lang, code }) {
+  const where = `${base}/${theme}/${file} (exemple ${i + 1}, ${lang})`;
   try {
     if (lang === "java") {
       if (needsLibs(code, theme) && !haveLibs) {
@@ -181,7 +184,7 @@ async function check({ theme, file, i, lang, code }) {
         skipped.push(where);
         return;
       }
-      const dir = join(work, theme, file.replace(".md", ""), String(i));
+      const dir = join(work, base, theme, file.replace(".md", ""), String(i));
       mkdirSync(dir, { recursive: true });
       const cp = haveLibs ? ["-cp", libs.join(delimiter)] : [];
       // Spring : un extrait est parfois du code d'une méthode, parfois des membres de classe ; on essaie les deux formes
@@ -219,8 +222,8 @@ async function check({ theme, file, i, lang, code }) {
     else if (lang === "xml") checkXml(code);
     else if (lang === "properties") checkProperties(code);
     else if (lang === "text") { /* sortie de console ou schéma : rien à vérifier */ }
-    else if (lang === "javascript") checkJs(code, join(work, theme, file.replace(".md", ""), String(i)));
-    else if (lang === "html") checkHtml(code, join(work, theme, file.replace(".md", ""), String(i)));
+    else if (lang === "javascript") checkJs(code, join(work, base, theme, file.replace(".md", ""), String(i)));
+    else if (lang === "html") checkHtml(code, join(work, base, theme, file.replace(".md", ""), String(i)));
     else throw new Error(`langage non vérifiable : ${lang}`);
     count[lang] = (count[lang] ?? 0) + 1;
   } catch (e) {

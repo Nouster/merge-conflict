@@ -1,3 +1,4 @@
+import { gridMax } from "./config";
 import { IS_DEVELOP } from "./env";
 import { examId, parseRefusals, pauseIsOver, type ExamSave, type Refusals } from "./examcore";
 import { testGrade } from "./testmode";
@@ -7,7 +8,8 @@ import type { Result } from "./types";
 import { parseDuelNews, type DuelNews } from "./duelresultcore";
 import { parseByTheme } from "./headcore";
 import { withSave, withoutSave, type GameSave, type Saves } from "./savecore";
-import { addGain, bestsOf, legacyHistory, parseHistory, seenAfterSync, type PointLine, type SeenBests } from "./pointscore";
+import { gridSlot } from "./langcore";
+import { addGain, bestsOf, legacyHistory, parseHistory, seenAfterSync, slotRecords, toBaseScale, type PointLine, type SeenBests } from "./pointscore";
 import { enqueue, newClientId, parseQueue, type Run } from "./runcore";
 import { stamp } from "./syncstate";
 
@@ -26,11 +28,15 @@ export function loadProgress(): Progress {
   }
 }
 
+/** #526 La progression par emplacement, toutes langues réunies, à l'échelle française : points, stickers et Stats. */
+export const slotProgress = (progress = loadProgress()): Progress => slotRecords(progress, gridMax);
+
 /** `duel` : l'adversaire, quand la partie répond à un défi. */
 export function saveResult(gridId: string, r: Result, duel?: string): { newBest: boolean } {
   const p = loadProgress();
   const history = loadHistory(); // avant d'écrire le nouveau record : un ancien joueur garde l'ancien
   const prev = p[gridId];
+  const slotBest = slotProgress(p)[gridSlot(gridId)]?.best; // les points déjà gagnés ici, dans une langue ou l'autre
   const newBest = !prev || r.score > prev.best;
   p[gridId] = {
     best: Math.max(prev?.best ?? 0, r.score),
@@ -39,7 +45,7 @@ export function saveResult(gridId: string, r: Result, duel?: string): { newBest:
   };
   try {
     localStorage.setItem(KEY, JSON.stringify(p));
-    saveHistory(addGain(history, { id: newClientId(), at: Date.now(), grid: gridId, score: r.score, prev: prev?.best, duel }));
+    saveHistory(addGain(history, { id: newClientId(), at: Date.now(), grid: gridId, score: toBaseScale(gridId, r.score, gridMax), prev: slotBest, duel }));
   } catch {
     /* navigation privée : on ne garde rien */
   }
@@ -61,7 +67,7 @@ export function loadHistory(): PointLine[] {
   const grids = loadProgress();
   const history = legacyHistory(grids);
   saveHistory(history);
-  savePointsSeen(bestsOf(grids));
+  savePointsSeen(bestsOf(slotProgress(grids)));
   return history;
 }
 
@@ -89,7 +95,7 @@ function savePointsSeen(seen: SeenBests) {
   }
 }
 
-/** Visite de Stats : les records vus la dernière fois ; ceux de maintenant les remplacent. */
+/** Visite de Stats (`progress` : slotProgress) : les records vus la dernière fois ; ceux de maintenant les remplacent. */
 export function takePointsSeen(progress: Progress): SeenBests {
   loadHistory(); // premier passage avec #491 : rien de nouveau à montrer
   const seen = loadPointsSeen();
@@ -100,7 +106,7 @@ export function takePointsSeen(progress: Progress): SeenBests {
 /** Synchro : à appeler avant d'écrire la progression fusionnée. */
 export function syncPointsSeen(after: Progress) {
   loadHistory();
-  savePointsSeen(seenAfterSync(loadProgress(), after, loadPointsSeen()));
+  savePointsSeen(seenAfterSync(slotProgress(), slotProgress(after), loadPointsSeen()));
 }
 
 // HEAD : le dernier niveau lancé, affiché sur le git graph de l'accueil

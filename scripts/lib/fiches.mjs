@@ -2,13 +2,20 @@
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import YAML from "yaml";
+import { BASE_LANG, contentPath, gridFiles, gridsPath, isLangOpen } from "./langs.mjs";
 
 /** Sections d'une fiche, dans l'ordre. La 3e montre la notion en action : « En Java », ou « En pratique » (SQL, shell, YAML…). */
-export const PRACTICE = ["En Java", "En pratique"];
-export const SECTIONS = ["Définition", "Analogie", "En Java", "Pièges courants", "À retenir"];
+const HEADINGS = {
+  fr: { java: "En Java", practice: "En pratique", all: ["Définition", "Analogie", "En Java", "Pièges courants", "À retenir"] },
+  en: { java: "In Java", practice: "In practice", all: ["Definition", "Analogy", "In Java", "Common pitfalls", "Key takeaways"] },
+};
+export const PRACTICE = Object.values(HEADINGS).flatMap((h) => [h.java, h.practice]);
 export const LANGS = ["java", "sql", "bash", "yaml", "dockerfile", "http", "json", "html", "javascript", "ini", "hcl", "xml", "properties", "text"];
 /** Les sections de la fiche dans l'ordre attendu (avec sa propre section pratique). */
-export const sectionsOf = (order = []) => SECTIONS.map((s) => (s === "En Java" && order.includes("En pratique") ? "En pratique" : s));
+export const sectionsOf = (order = [], lang = BASE_LANG) => {
+  const { java, practice, all } = HEADINGS[lang];
+  return all.map((s) => (s === java && order.includes(practice) ? practice : s));
+};
 /** Les blocs de code d'une fiche : [{ lang, code }]. */
 export function codeBlocks(sections) {
   const body = PRACTICE.map((s) => sections.get(s) ?? "").join("\n");
@@ -49,18 +56,17 @@ export function openThemes(root) {
 export const TUTORIAL_WORDS = [["git", "GIT", 1]];
 
 /** Tous les mots des grilles (et merges finaux), par thème : mot → niveau de sa première apparition. */
-export function gridWords(root) {
-  const dir = join(root, "src", "grids");
+export function gridWords(root, lang = BASE_LANG) {
   const out = new Map();
-  for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
-    const g = JSON.parse(readFileSync(join(dir, f), "utf8"));
+  for (const f of gridFiles(root, lang)) {
+    const g = JSON.parse(readFileSync(join(root, gridsPath(lang), f), "utf8"));
     if (!out.has(g.theme)) out.set(g.theme, new Map());
     const words = out.get(g.theme);
     // #260 Un mot peut figurer dans plusieurs grilles d'une branche : sa fiche porte le niveau de sa première apparition
     for (const mot of [...g.words.map((w) => w.answer), g.mystery.answer]) words.set(mot, Math.min(g.level, words.get(mot) ?? Infinity));
   }
-  // #213 Mots du tutoriel git init qui n'apparaissent dans aucune grille : ils ont quand même leur fiche
-  for (const [theme, mot, level] of TUTORIAL_WORDS) {
+  // #213 Mots du tutoriel git init qui n'apparaissent dans aucune grille : ils ont quand même leur fiche (le tutoriel n'est qu'en français)
+  for (const [theme, mot, level] of lang === BASE_LANG ? TUTORIAL_WORDS : []) {
     if (!out.has(theme)) out.set(theme, new Map());
     if (!out.get(theme).has(mot)) out.get(theme).set(mot, level);
   }
@@ -86,7 +92,6 @@ export function defisErrors(defis, sections) {
   return errors;
 }
 
-/** Vérifie une fiche. `words` : mot → niveau, pour son thème. Renvoie la liste des problèmes. */
 /**
  * #214 Pas à pas (modèle « graphe git ») : des commits (id court, message, voie 0 ou 1, parents),
  * puis 1 ou 2 modes (2 = bascule, par exemple revert ⇄ reset --hard) de 3 étapes chacun.
@@ -150,8 +155,20 @@ export function pasAPasErrors(p) {
   return errors;
 }
 
-export function validateFiche(fiche, { file, words }) {
-  const errors = [...fiche.errors];
+/**
+ * #526 L'identifiant de la notion, commun aux langues : la progression est rangée dessous. En français, c'est le mot.
+ * Ailleurs il s'écrit toujours (un même mot peut désigner autre chose) : le mot de la fiche française, ou le mot
+ * lui-même si la notion n'existe que dans cette langue. `base` : les mots des fiches françaises de la branche.
+ */
+export function notionErrors(meta, lang, base) {
+  if (lang === BASE_LANG) return meta.notion === undefined ? [] : ["notion : inutile en français, l'identifiant est le mot"];
+  if (typeof meta.notion !== "string") return ["notion manquante : le mot de la fiche française (ou le mot lui-même si la notion n'existe pas en français)"];
+  return base.has(meta.notion) || meta.notion === meta.mot ? [] : [`notion « ${meta.notion} » : aucune fiche française de cette branche`];
+}
+
+/** Vérifie une fiche. `words` : mot → niveau, pour son thème ; `base` : voir notionErrors. Renvoie la liste des problèmes. */
+export function validateFiche(fiche, { file, words, lang = BASE_LANG, base = new Set() }) {
+  const errors = [...fiche.errors, ...notionErrors(fiche.meta, lang, base)];
   const { meta, sections, order = [] } = fiche;
   const mot = meta.mot;
   if (typeof mot !== "string" || !/^[A-Z]{2,}$/.test(mot)) errors.push("mot : majuscules sans accent, comme dans la grille");
@@ -177,46 +194,56 @@ export function validateFiche(fiche, { file, words }) {
     }
   errors.push(...defisErrors(meta.defis, sections));
   errors.push(...pasAPasErrors(meta.pas_a_pas));
-  const expected = sectionsOf(order);
-  if (JSON.stringify(order) !== JSON.stringify(expected)) errors.push(`sections attendues, dans l'ordre : ${SECTIONS.join(", ")} (« En pratique » à la place de « En Java » pour un exemple hors Java) (trouvé : ${order.join(", ") || "aucune"})`);
+  const { java, practice, all } = HEADINGS[lang];
+  const expected = sectionsOf(order, lang);
+  if (JSON.stringify(order) !== JSON.stringify(expected)) errors.push(`sections attendues, dans l'ordre : ${all.join(", ")} (« ${practice} » à la place de « ${java} » pour un exemple hors Java) (trouvé : ${order.join(", ") || "aucune"})`);
   for (const s of expected) if (sections.has(s) && !sections.get(s).trim()) errors.push(`section « ${s} » vide`);
   const blocks = codeBlocks(sections);
-  if (order.includes("En Java") && !blocks.some((b) => b.lang === "java")) errors.push("section « En Java » : un bloc de code ```java est obligatoire");
-  if (order.includes("En pratique") && !blocks.length) errors.push(`section « En pratique » : au moins un bloc de code (${LANGS.join(", ")})`);
+  if (order.includes(java) && !blocks.some((b) => b.lang === "java")) errors.push(`section « ${java} » : un bloc de code \`\`\`java est obligatoire`);
+  if (order.includes(practice) && !blocks.length) errors.push(`section « ${practice} » : au moins un bloc de code (${LANGS.join(", ")})`);
   for (const b of blocks) if (!LANGS.includes(b.lang)) errors.push(`bloc de code « ${b.lang} » : langages acceptés ${LANGS.join(", ")}`);
   return errors;
 }
 
 /**
  * Vérifie toutes les fiches. `strict` : un mot de grille d'une branche ouverte sans fiche est une erreur
- * (sinon un avertissement). Pour une branche pas encore ouverte, c'est toujours un avertissement.
+ * (sinon un avertissement). Pour une branche ou une langue pas encore ouverte, c'est toujours un avertissement.
  */
-export function validateAllFiches(root, { strict = false } = {}) {
+export function validateAllFiches(root, { strict = false, lang = BASE_LANG } = {}) {
   const errors = [];
   const warnings = [];
-  const all = gridWords(root);
+  const all = gridWords(root, lang);
   const open = openThemes(root);
-  const base = join(root, "content", "fiches");
+  const rel = `${contentPath(lang)}/fiches`;
+  const base = join(root, rel);
+  const mdFiles = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".md")) : []);
   const seen = new Set();
+  const notions = new Map(); // « branche/notion » → fichier
   if (existsSync(base))
     for (const theme of readdirSync(base)) {
       const words = all.get(theme);
-      for (const file of readdirSync(join(base, theme)).filter((f) => f.endsWith(".md"))) {
-        const path = `content/fiches/${theme}/${file}`;
+      const french = new Set(lang === BASE_LANG ? [] : mdFiles(join(root, contentPath(), "fiches", theme)).map((f) => f.slice(0, -3).toUpperCase()));
+      for (const file of mdFiles(join(base, theme))) {
+        const path = `${rel}/${theme}/${file}`;
         if (!words) {
           errors.push(`${path} : thème « ${theme} » sans grille`);
           continue;
         }
         const fiche = parseFiche(readFileSync(join(base, theme, file), "utf8"));
-        for (const e of validateFiche(fiche, { file, words })) errors.push(`${path} : ${e}`);
+        for (const e of validateFiche(fiche, { file, words, lang, base: french })) errors.push(`${path} : ${e}`);
         if (fiche.meta.mot) {
           if (seen.has(`${theme}/${fiche.meta.mot}`)) errors.push(`${path} : deuxième fiche pour ${fiche.meta.mot}`);
           seen.add(`${theme}/${fiche.meta.mot}`);
+        }
+        if (fiche.meta.notion) {
+          const key = `${theme}/${fiche.meta.notion}`;
+          if (notions.has(key)) errors.push(`${path} : notion « ${fiche.meta.notion} » déjà prise par ${notions.get(key)}`);
+          notions.set(key, file);
         }
       }
     }
   for (const [theme, words] of all)
     for (const mot of words.keys())
-      if (!seen.has(`${theme}/${mot}`)) (strict && open.has(theme) ? errors : warnings).push(`fiche manquante : content/fiches/${theme}/${mot.toLowerCase()}.md`);
+      if (!seen.has(`${theme}/${mot}`)) (strict && open.has(theme) && isLangOpen(lang) ? errors : warnings).push(`fiche manquante : ${rel}/${theme}/${mot.toLowerCase()}.md`);
   return { errors, warnings, count: seen.size };
 }

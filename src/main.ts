@@ -8,6 +8,7 @@ import { dress, kit, setWonGrade } from "./setupkit";
 import { applyUni, seedCells } from "./univers";
 import { ALL_GRIDS, LEVELS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
+import { LANG } from "./lang";
 import { challengeText, duelHash, parseDuelHash, type DuelLookup, type DuelResult, type Ghost } from "./duelcore";
 import { duelButton, duelEnd, duelHud, duelLoadingScreen, duelMessageScreen, shareDuel, shareResult } from "./duel";
 import { GRID_VERSION } from "./scorecore";
@@ -59,6 +60,7 @@ import { rebaseMessage } from "./runcore";
 import { requestSync, saveCard, startSave } from "./saveui";
 
 const app = document.getElementById("app")!;
+document.documentElement.lang = LANG;
 applyPrefs();
 ensureReadState(); // #169 notions déjà débloquées avant cette version : comptées comme lues
 ensureGradeSeen(); // #170 grade déjà atteint : pas de promotion rejouée

@@ -5,15 +5,16 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { denseLayout, fillRate, layout, number, pickMysteryCells, validateGrid } from "./lib/grid.mjs";
 import { readContentGrids } from "./lib/content.mjs";
+import { LANG_IDS, gridsPath } from "./lib/langs.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
-const outDir = join(root, "src", "grids");
-mkdirSync(outDir, { recursive: true });
 
 let failed = false;
 // #260 Une ou plusieurs grilles par niveau : content/<thème>/niveau-N.json (grille 1) et content/<thème>/niveau-N/grille-K.json
-for (const { src, id, grid: gridNumber, rel, errors: nameErrors } of readContentGrids(root)) {
-  {
+// #526 Les grilles d'une autre langue (content/en/…) vont dans leur dossier : src/grids/en/en-git-1.json
+for (const lang of LANG_IDS) {
+  const outDir = join(root, gridsPath(lang));
+  for (const { src, id, grid: gridNumber, rel, errors: nameErrors } of readContentGrids(root, lang)) {
     if (nameErrors.length) {
       failed = true;
       console.error(`✗ ${rel}\n  - ${nameErrors.join("\n  - ")}`);
@@ -50,6 +51,7 @@ for (const { src, id, grid: gridNumber, rel, errors: nameErrors } of readContent
       console.error(`✗ ${id}\n  - ${errors.join("\n  - ")}`);
       continue;
     }
+    mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, `${id}.json`), JSON.stringify(grid, null, 2) + "\n");
     console.log(`✓ ${id} : ${width}×${height}, ${words.length} mots, ${Math.round(fillRate(width, height, words) * 100)} % rempli`);
   }

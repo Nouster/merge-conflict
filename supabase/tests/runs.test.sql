@@ -241,4 +241,28 @@ end $$;
 reset role;
 commit;
 
+-- 10. #526 Classements par langue : les grilles anglaises (en-…) ne se mélangent jamais aux françaises.
+insert into public.grids values ('lng-1', 'lng', 1, 1000, 20000), ('en-lng-1', 'lng', 1, 1000, 20000), ('en-lng-1-2', 'lng', 1, 1000, 20000) on conflict (id) do nothing;
+do $$
+begin
+  assert (select array_agg(lang order by id) from public.grids where branch = 'lng') = array['en', 'en', 'fr'], 'lang read from the id';
+  assert (select lang from public.grids where id = 'lb-4') = 'fr', 'a two-letter branch is not a language';
+  insert into public.runs (player_id, grid_id, attempt, score, duration_ms, checks) values
+    ('33333333-3333-3333-3333-333333333333', 'lng-1', 1, 300, 30000, 3),
+    ('33333333-3333-3333-3333-333333333333', 'en-lng-1', 1, 900, 30000, 3),
+    ('33333333-3333-3333-3333-333333333333', 'en-lng-1-2', 1, 50, 30000, 3),
+    ('44444444-4444-4444-4444-444444444444', 'lng-1', 1, 400, 30000, 3);
+  perform set_config('request.jwt.claim.sub', '33333333-3333-3333-3333-333333333333', true);
+  set local role authenticated;
+  assert (select value from public.scope_leaderboard('lng') where is_me) = 300 and (select rank from public.scope_leaderboard('lng') where is_me) = 2, 'scope_leaderboard stays French';
+  assert (select grids_total from public.scope_leaderboard('lng') limit 1) = 1, 'and counts French grids only';
+  assert (select value from public.lang_leaderboard('en', 'lng') where is_me) = 950 and (select total from public.lang_leaderboard('en', 'lng') limit 1) = 1, 'English board';
+  assert (select grids_total from public.lang_leaderboard('en', null) limit 1) = 2, 'overall English board';
+  reset role;
+end $$;
+begin;
+select set_config('request.jwt.claim.sub', '', true);
+select pg_temp.denied($q$select * from public.lang_leaderboard('en', 'lng')$q$);
+commit;
+
 \echo 'SQL runs tests passed'

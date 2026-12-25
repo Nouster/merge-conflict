@@ -5,6 +5,7 @@ import { reducedMotion } from "./fx";
 import { IS_DEVELOP } from "./env";
 import { cursorOn, decodeText, headingDelay, headingDuration, parseSeen, takeOpening, titleDuration, titleKind, typedCount } from "./titlecore";
 import { h } from "./dom";
+import { notionId } from "./fiches";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:titles-seen:v1" : "merge-conflict:titles-seen:v1";
 
@@ -33,7 +34,7 @@ export const endTitleAnim = () => stop?.();
  */
 export function animateTitle(body: HTMLElement, panel: HTMLElement, o: { theme: string; mot: string; niveau: number }) {
   endTitleAnim();
-  const key = `${o.theme}/${o.mot}`;
+  const key = `${o.theme}/${notionId(o.theme, o.mot)}`;
   const opening = takeOpening(loadSeen(), key);
   try {
     localStorage.setItem(KEY, JSON.stringify(opening.seen));

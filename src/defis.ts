@@ -1,5 +1,6 @@
 // #214 #475 Test des notions : l'état enregistré. Il se joue seulement dans le pipeline de la page Notions ; les fiches se lisent.
 import { IS_DEVELOP } from "./env";
+import { notionId } from "./fiches";
 import { vibrate } from "./fx";
 import { answer, canAnswer, cardKey, emptyDefis, parseDefis, release, statusOf, takeBonus, type AnswerResult, type DefisState } from "./defiscore";
 
@@ -45,11 +46,14 @@ export function takeBonusTokens(room: number): number {
   return bonus;
 }
 
-export const defiStatus = (theme: string, mot: string) => statusOf(loadDefis(), cardKey(theme, mot));
+/** #526 La clé d'une fiche : la même dans toutes les langues. */
+export const defiKey = (theme: string, mot: string) => cardKey(theme, notionId(theme, mot));
+
+export const defiStatus = (theme: string, mot: string) => statusOf(loadDefis(), defiKey(theme, mot));
 
 /** Une réponse au QCM : enregistrée tout de suite, avec sa vibration (le son est joué par la page). `null` si la notion ne peut plus être testée. */
 export function answerDefi(theme: string, mot: string, ok: boolean, flash: boolean): AnswerResult | null {
-  const key = cardKey(theme, mot);
+  const key = defiKey(theme, mot);
   const before = loadDefis();
   if (!canAnswer(before, key)) return null;
   const r = answer(before, key, ok, flash);

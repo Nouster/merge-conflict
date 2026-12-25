@@ -5,15 +5,15 @@ import { currentRefusals, examSaveId, examsKnown, clearGridSave, saveRefusals } 
 import { cmdButton } from "./cmdbutton";
 import { eventButton, examWait, waitBar } from "./examcard";
 import { octicon, type Octicon } from "./octicons";
-import { THEMES } from "./config";
+import { OPEN_THEMES } from "./config";
 import { FIRST_MASTERED_GRADE, GRADE_DEFS, LAST, countFor, gradeIndex, isMastered, legacyGrade, thresholds, version, versionText } from "./careercore";
 import { loadWordHistory } from "./wordhistory";
 import { wordKey } from "./wordhistorycore";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
-import { fichesOf } from "./fiche";
+import { notionIds } from "./fiches";
 import { reducedMotion } from "./fx";
-import { isNotionFound } from "./notions";
+import { allUnlockedNotions } from "./notions";
 import { sound } from "./audio";
 import { HOTFIX_GRADE } from "./hotfixcore";
 import { markMet } from "./onboarding";
@@ -68,14 +68,16 @@ const LEGACY_KEY = IS_DEVELOP ? "merge-conflict:develop:grade-seen:v1" : "merge-
 /** Calcul du grade à partir des notions débloquées sur l'appareil. */
 export function gradeState(): GradeState {
   const hist = loadWordHistory();
+  const unlocked = allUnlockedNotions();
   let found = 0, mastered = 0, total = 0;
-  for (const t of THEMES) {
-    if (!t.available) continue;
-    for (const f of fichesOf(t.id)) {
+  for (const theme of OPEN_THEMES) {
+    const mine = new Set(unlocked[theme] ?? []);
+    // #526 Toutes langues réunies : une notion vue en deux langues compte une fois
+    for (const id of notionIds(theme)) {
       total++;
-      if (!isNotionFound(t.id, f.mot)) continue;
+      if (!mine.has(id)) continue;
       found++;
-      if (isMastered(hist[wordKey(t.id, f.mot)]?.how)) mastered++;
+      if (isMastered(hist[wordKey(theme, id)]?.how)) mastered++;
     }
   }
   const counts = { found, mastered, total };

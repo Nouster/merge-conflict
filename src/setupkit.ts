@@ -4,7 +4,7 @@ import { octicon } from "./octicons";
 import { comboArt } from "./combofx";
 import { totalPoints } from "./pointscore";
 import { getProfile, setAutoLook } from "./profilestore";
-import { loadProgress } from "./storage";
+import { slotProgress } from "./storage";
 import { readJson, writeJson } from "./syncstate";
 import {
   ITEMS, SLOTS, WON, activeLook, affordable, balance, complete, countOwned as countOf, owns as ownsIn, parseSetup, plug, plugWorld, pluggedAll, trayOf, unlock, wonById, wonSlugs, type Item, type SetupState, type Slot, type Uni, type WonUni,
@@ -46,7 +46,7 @@ export const kit = {
   arrival: null as Uni | null,
 };
 
-const earned = () => (testFlag("infinite-points") ? 9_999_999 : totalPoints(loadProgress()));
+const earned = () => (testFlag("infinite-points") ? 9_999_999 : totalPoints(slotProgress()));
 export const eq = (s: Slot): Uni => pluggedAll(loadSetup())[s];
 export const active = (s: Slot): Uni => kit.trial[s] ?? eq(s);
 /** L'univers dont toutes les puces sont branchées (essai compris), sinon null. */

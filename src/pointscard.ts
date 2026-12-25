@@ -6,10 +6,11 @@ import { checksLabel } from "./checks";
 import { ALL_GRIDS, THEMES } from "./config";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
+import { gridSlot } from "./langcore";
 import { octicon } from "./octicons";
 import { newPoints, totalPoints, type PointLine } from "./pointscore";
 import { rollAt } from "./seencore";
-import { loadHistory, loadProgress, takePointsSeen, type Progress } from "./storage";
+import { loadHistory, slotProgress, takePointsSeen, type Progress } from "./storage";
 import { art, storedSetup, slotOf, unlockLines, wallet, type Item } from "./setupkit";
 import type { Grid, Theme } from "./types";
 
@@ -19,6 +20,8 @@ const ROLL_MS = 900;
 /** Le temps que l'écran se pose avant que le total défile. */
 const ROLL_DELAY = 350;
 
+/** #526 Records, gains et historique se lisent par emplacement : une grille compte une fois, quelle que soit la langue. */
+const slot = (g: Grid) => gridSlot(g.id);
 const fmt = (n: number) => n.toLocaleString("fr-FR").replace(/\s/g, "\u00a0");
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
 const place = (g: Grid) => `Niveau ${g.level} · grille ${g.grid ?? 1}`;
@@ -38,8 +41,8 @@ interface Branch {
 }
 
 /** Grilles finies et checks gagnés, sur toutes les grilles des branches ouvertes (aussi dans le menu). */
-export function gridTotals(progress = loadProgress()) {
-  const played = ALL_GRIDS.map((g) => progress[g.id]).filter(Boolean);
+export function gridTotals(progress = slotProgress()) {
+  const played = ALL_GRIDS.map((g) => progress[slot(g)]).filter(Boolean);
   return { done: played.length, all: ALL_GRIDS.length, checks: played.reduce((n, p) => n + p.stars, 0), checksMax: ALL_GRIDS.length * 3 };
 }
 
@@ -47,14 +50,14 @@ export function gridTotals(progress = loadProgress()) {
 function branchesOf(progress: Progress, news: Record<string, number>, seen: Record<string, number>): Branch[] {
   return THEMES.filter((t) => t.available).map((t) => {
     const all = ALL_GRIDS.filter((g) => g.theme === t.id); // déjà triées par niveau puis par grille
-    const done = all.filter((g) => progress[g.id]);
+    const done = all.filter((g) => progress[slot(g)]);
     return {
       t,
       all,
       done,
-      sum: done.reduce((n, g) => n + progress[g.id].best, 0),
-      gain: done.reduce((n, g) => n + (news[g.id] ?? 0), 0),
-      firsts: done.filter((g) => !(g.id in seen)).length,
+      sum: done.reduce((n, g) => n + progress[slot(g)].best, 0),
+      gain: done.reduce((n, g) => n + (news[slot(g)] ?? 0), 0),
+      firsts: done.filter((g) => !(slot(g) in seen)).length,
     };
   });
 }
@@ -95,7 +98,7 @@ function branchBar(list: Branch[]) {
 
 /** Une ligne par branche : toute la ligne la déplie, et plusieurs peuvent rester ouvertes. */
 function branchItem({ t, all, done, sum, gain }: Branch, progress: Progress, news: Record<string, number>) {
-  const squares = all.map((g) => h("i", { class: `pf-sq${progress[g.id] ? ` done s${progress[g.id].stars}` : ""}${news[g.id] ? " new" : ""}` }));
+  const squares = all.map((g) => h("i", { class: `pf-sq${progress[slot(g)] ? ` done s${progress[slot(g)].stars}` : ""}${news[slot(g)] ? " new" : ""}` }));
   const caret = h("span", { class: "gg-caret", "aria-hidden": "true" }, "▸");
   const btn = h(
     "button",
@@ -106,7 +109,7 @@ function branchItem({ t, all, done, sum, gain }: Branch, progress: Progress, new
     caret,
   );
   const row = (g: Grid) => {
-    const { best, stars } = progress[g.id];
+    const { best, stars } = progress[slot(g)];
     const checks = h("small", { class: "st-chk", role: "img", "aria-label": checksLabel(stars) }, h("i", {}, "✓".repeat(stars)), "○".repeat(3 - stars));
     return h("div", { class: "st-row" }, h("div", {}, h("span", {}, place(g)), checks), h("span", { class: "st-best" }, fmt(best)), goPill(g, "Rejouer", `Rejouer ${t.short}, ${place(g)}, record ${fmt(best)}`));
   };
@@ -157,11 +160,11 @@ type Line = { at: number; i: number; row: () => HTMLElement };
 
 /** Du plus récent au plus ancien, sans date, 20 lignes à la fois. */
 function historyList(first: Grid) {
-  const order = new Map(THEMES.flatMap((t) => ALL_GRIDS.filter((g) => g.theme === t.id)).map((g, i) => [g.id, { g, i }]));
+  const order = new Map(THEMES.flatMap((t) => ALL_GRIDS.filter((g) => g.theme === t.id)).map((g, i) => [slot(g), { g, i }]));
   const lines: Line[] = [
     ...loadHistory()
-      .filter((l) => order.has(l.grid)) // grille retirée du jeu
-      .map((l) => ({ at: l.at, i: order.get(l.grid)!.i, row: () => historyRow(l, order.get(l.grid)!.g) })),
+      .filter((l) => order.has(gridSlot(l.grid))) // grille retirée du jeu
+      .map((l) => ({ at: l.at, i: order.get(gridSlot(l.grid))!.i, row: () => historyRow(l, order.get(gridSlot(l.grid))!.g) })),
     ...unlockLines(storedSetup()).map(({ it, at }) => ({ at, i: -1, row: () => chipRow(it) })),
   ].sort((a, b) => b.at - a.at || a.i - b.i); // les records d'avant l'historique suivent l'ordre de l'accueil
   if (!lines.length) return h("div", { class: "st-hist st-empty" }, h("p", {}, "Chaque grille finie s'inscrit ici, avec ses points."), goPill(first, "Jouer", `Jouer ${place(first)}`));
@@ -221,7 +224,7 @@ function tabbed(panels: [string, HTMLElement][]) {
 
 /** La carte des points. L'ouvrir marque les gains comme vus. */
 export function pointsCard(): HTMLElement {
-  const progress = loadProgress();
+  const progress = slotProgress();
   const seen = takePointsSeen(progress);
   const news = newPoints(progress, seen);
   const list = branchesOf(progress, news, seen);

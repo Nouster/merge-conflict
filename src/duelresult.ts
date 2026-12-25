@@ -2,6 +2,7 @@
 // dans le graph, puis la feuille de résultat (course rejouée, scores, verdict, revanche). La logique pure est dans duelresultcore.ts.
 import { ALL_GRIDS, THEMES } from "./config";
 import { h } from "./dom";
+import { gridSlot } from "./langcore";
 import { shareDuel } from "./duel";
 import { verdictOf } from "./duelcore";
 import { GLYPH, firstNews, openResult, raceTimeline, senders, unseenResults, type RaceLane, type SealedResult } from "./duelresultcore";
@@ -44,7 +45,7 @@ const hasAccount = () => {
 };
 
 const themeOf = (gridId: string) => {
-  const g = ALL_GRIDS.find((x) => x.id === gridId);
+  const g = ALL_GRIDS.find((x) => gridSlot(x.id) === gridSlot(gridId));
   return g ? { name: THEMES.find((t) => t.id === g.theme)?.short ?? g.theme, grid: `grille ${g.grid ?? 1}` } : { name: gridId, grid: "" };
 };
 

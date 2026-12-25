@@ -1,11 +1,13 @@
 // Notions débloquées : un mot validé (trouvé ou révélé) ou un merge final trouvé débloque sa fiche.
 // Gardé dans le navigateur, à part de la progression (records, étoiles), et à part pour le site develop.
 import { IS_DEVELOP } from "./env";
+import { foundHere, notionId } from "./fiches";
 import { unlockAll } from "./testmode";
 
 const KEY = IS_DEVELOP ? "merge-conflict:develop:notions:v1" : "merge-conflict:notions:v1";
 
-type Unlocked = Record<string, string[]>; // thème → mots débloqués
+/** Thème → notions débloquées, sous leur identifiant commun aux langues (#526) : le mot français. */
+type Unlocked = Record<string, string[]>;
 
 function read(): Unlocked {
   try {
@@ -18,9 +20,10 @@ function read(): Unlocked {
 
 export function unlockNotion(theme: string, mot: string) {
   const all = read();
+  const id = notionId(theme, mot);
   const list = new Set(all[theme] ?? []);
-  if (list.has(mot)) return;
-  list.add(mot);
+  if (list.has(id)) return;
+  list.add(id);
   all[theme] = [...list];
   try {
     localStorage.setItem(KEY, JSON.stringify(all));
@@ -30,11 +33,12 @@ export function unlockNotion(theme: string, mot: string) {
 }
 
 /** Découverte pour de vrai en jouant : seule cette liste compte pour le grade. */
-export const isNotionFound = (theme: string, mot: string) => (read()[theme] ?? []).includes(mot);
+export const isNotionFound = (theme: string, mot: string) => (read()[theme] ?? []).includes(notionId(theme, mot));
 /** La fiche s'ouvre : découverte, ou mode test (#544). */
 export const isNotionUnlocked = (theme: string, mot: string) => unlockAll() || isNotionFound(theme, mot);
 
-export const unlockedNotions = (theme: string) => [...(read()[theme] ?? [])];
+/** Celles d'une branche, sans les notions qui n'existent que dans une autre langue. */
+export const unlockedNotions = (theme: string) => foundHere(theme, read()[theme] ?? []);
 
 /** Toutes les notions débloquées, par thème (#176 reprise de l'historique par mot). */
 export const allUnlockedNotions = (): Record<string, string[]> => read();
@@ -83,14 +87,15 @@ export function ensureReadState() {
 
 export function markNotionRead(theme: string, mot: string) {
   const all = readSet() ?? read();
+  const id = notionId(theme, mot);
   const list = new Set(all[theme] ?? []);
-  if (list.has(mot)) return;
-  list.add(mot);
+  if (list.has(id)) return;
+  list.add(id);
   all[theme] = [...list];
   writeRead(all);
 }
 
-export const isNotionRead = (theme: string, mot: string) => ((readSet() ?? read())[theme] ?? []).includes(mot);
+export const isNotionRead = (theme: string, mot: string) => ((readSet() ?? read())[theme] ?? []).includes(notionId(theme, mot));
 
 // #169 Niveaux vus complets sur la page Notions : un niveau complété depuis la dernière visite brille une fois.
 const FULL_KEY = IS_DEVELOP ? "merge-conflict:develop:notions-full:v1" : "merge-conflict:notions-full:v1";

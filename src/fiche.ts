@@ -1,11 +1,12 @@
 // Fiche détaillée d'une notion, affichée par-dessus le jeu. Jamais accessible si le mot n'est pas débloqué.
-import fiches from "virtual:fiches";
+import { FICHES as fiches } from "./fiches";
 import { h } from "./dom";
 import { isNotionUnlocked, markNotionRead } from "./notions";
 import { diffBlock, pairsOf } from "./confusion";
 import { defiStatus } from "./defis";
 import { pasAPasEl } from "./pasapas";
 import { ngraphEl } from "./ngraph";
+import { t } from "./i18n";
 import { reducedMotion } from "./fx";
 import { animateTitle, endTitleAnim } from "./title";
 
@@ -71,11 +72,11 @@ export function openFiche(theme: string, mot: string, opts: { force?: boolean; h
         : null,
       h("p", { class: "fiche-kicker" }, h("span", { class: "tag" }, "fiche"), " ", h("span", { class: "lv" }, `niveau ${f.niveau}`), " · ", h("code", {}, f.mot), ...(!opts.hotfix && defiStatus(theme, m) === "tested" ? [" ", h("span", { class: "defi-badge" }, "✓ testée")] : [])),
       h("h2", { id: "fiche-titre" }, f.titre),
-      ...f.sections.map((s) => h("section", { class: "fiche-sec" }, h("h3", {}, s.titre), h("div", { html: s.html }), f.pasAPas && (s.titre === "En pratique" || s.titre === "En Java") ? pasAPasEl(f.pasAPas) : null)),
+      ...f.sections.map((s) => h("section", { class: "fiche-sec" }, h("h3", {}, s.titre), h("div", { html: s.html }), f.pasAPas && s.pratique ? pasAPasEl(f.pasAPas) : null)),
       // #206 Ne pas confondre : le même git diff que dans la partie
       ...pairsOf(theme, f.mot).map((p) => {
         const other = p.words.find((x) => x !== f.mot)!;
-        return h("section", { class: "fiche-sec fiche-cmp", "data-other": other }, h("h3", {}, "Ne pas confondre"), diffBlock(f.mot, other, "cette notion"));
+        return h("section", { class: "fiche-sec fiche-cmp", "data-other": other }, h("h3", {}, t("compare.title")), diffBlock(f.mot, other, t("compare.thisNotion")));
       }),
       // #255 « Voir aussi » devient la carte des notions voisines (jamais pendant un Hotfix)
       opts.hotfix

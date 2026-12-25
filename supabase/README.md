@@ -42,6 +42,7 @@ Connexion facultative avec Google ou GitHub. À régler dans chaque projet (deve
 ## Grilles et classement (#347, #351)
 - `grids.sql` : généré par `npm run grids:sql` depuis `src/grids` (id, branche, version, `max_score`, `min_duration_ms`) ; la CI échoue s'il est périmé. `submit_run` s'en sert pour refuser un score impossible. La même commande écrit les lignes nouvelles ou modifiées dans une migration `_grids` : c'est elle qui atteint les bases.
 - Fonctions du classement : `submit_run` (bornes, 30 envois / heure, rejouable grâce à `client_id`), `grid_leaderboard` (premiers essais seulement, métriques `score` / `time` / `mystery`), `my_runs` (historique du joueur). Aucune table n'est lisible directement.
+- Langues (#526) : `grids.lang` se déduit de l'identifiant (`en-git-1` → `en`). `lang_leaderboard` classe une branche, ou toutes, dans une langue ; `scope_leaderboard` reste le classement français.
 - Version d'une grille : `GRID_VERSION` (`src/scorecore.ts`). La monter si le contenu d'une grille change ses points : les clients qui ont l'ancienne version sont alors refusés.
 
 ## Export hebdomadaire (facultatif)

@@ -2,7 +2,10 @@
 
 ## Language
 - **English** for everything Git and release related: commit messages, branch names, issue and pull request titles and descriptions, labels, release names, `CHANGELOG.md` (patch notes).
-- **French** for the game itself: user interface, grids, clues, "Did you know?" facts and notion cards (`content/`). Code comments may stay in French.
+- **The game** is multilingual (#526): French is the reference language and the only one open to players; English comes next. Each language has its own interface texts, grids, clues, "Did you know?" facts and notion cards. How it works: [`docs/langues.md`](docs/langues.md).
+- French content stays at the root (`content/`, `src/grids/`), other languages live in their own folder (`content/en/`, `src/grids/en/`). Never rename a French grid id or notion word: saves, records and leaderboards depend on them.
+- New interface texts go through `t()` (`src/i18n.ts`, `src/strings/<lang>.json`), with the French and the English version.
+- Code comments may stay in French.
 
 ## Content
 - Every grid, clue, "Did you know?" fact and notion card follows the content quality guide: [`content/GUIDE.md`](content/GUIDE.md).

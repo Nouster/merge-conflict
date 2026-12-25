@@ -1,8 +1,10 @@
 // #206 « Ne pas confondre » : une bulle hint: après un mot faux qui appartient à une paire classique,
 // puis une carte git diff entre les deux notions (aussi dans la fiche de la notion).
-import data from "../content/confusions.json";
 import { escapeHtml, h } from "./dom";
 import { reducedMotion } from "./fx";
+import { t } from "./i18n";
+import { LANG } from "./lang";
+import { BASE_LANG } from "./langcore";
 
 export interface ConfusionPair {
   theme: string;
@@ -13,7 +15,9 @@ export interface ConfusionPair {
   memo: string;
 }
 
-const PAIRS = (data as unknown as { pairs: ConfusionPair[] }).pairs;
+// #526 Le français à la racine de content/, les autres langues dans leur dossier
+const files = import.meta.glob<ConfusionPair[]>(["../content/confusions.json", "../content/*/confusions.json"], { eager: true, import: "pairs" });
+const PAIRS = files[LANG === BASE_LANG ? "../content/confusions.json" : `../content/${LANG}/confusions.json`] ?? [];
 
 /** La paire qui contient les deux mots (dans un sens ou dans l'autre). */
 export const pairOf = (a: string, b: string) => PAIRS.find((p) => p.words.includes(a) && p.words.includes(b)) ?? null;
@@ -32,7 +36,7 @@ const line = (kind: "del" | "add", html: string, word?: string, tag?: string) =>
     "div",
     { class: `dl ${kind}` },
     h("span", { class: "s", "aria-hidden": "true" }, kind === "del" ? "−" : "+"),
-    h("span", { class: "sr-only" }, kind === "del" ? "à ne pas confondre : " : "ce mot : "),
+    h("span", { class: "sr-only" }, `${t(kind === "del" ? "compare.notThis" : "compare.thisWord")} : `),
     h("span", { class: "dt" }, word ? h("b", { class: "w" }, word) : null, word ? " : " : null, h("span", { html })),
     tag ? h("span", { class: "cmp-tag", "aria-hidden": "true" }, tag) : null,
   );
@@ -41,7 +45,7 @@ const line = (kind: "del" | "add", html: string, word?: string, tag?: string) =>
  * Le diff entre deux notions : a/ l'autre mot (lignes −), b/ le mot attendu (lignes +).
  * `tag` : « ce mot » dans la partie, « cette notion » dans la fiche.
  */
-export function diffBlock(expected: string, other: string, tag = "ce mot"): HTMLElement | null {
+export function diffBlock(expected: string, other: string, tag = t("compare.thisWord")): HTMLElement | null {
   const p = pairOf(expected, other);
   if (!p) return null;
   const code = (m: string) => {
@@ -55,15 +59,15 @@ export function diffBlock(expected: string, other: string, tag = "ce mot"): HTML
       "div",
       { class: "cmp-diff" },
       h("div", { class: "dh" }, "diff --notions a/", h("b", {}, other), " b/", h("b", {}, expected)),
-      h("div", { class: "hk" }, "@@ définition @@"),
-      line("del", rich(p.def[other]), other, "à ne pas confondre"),
+      h("div", { class: "hk" }, `@@ ${t("compare.definition")} @@`),
+      line("del", rich(p.def[other]), other, t("compare.notThis")),
       line("add", rich(p.def[expected]), expected, tag),
       ...(p.extra ? [h("div", { class: "hk" }, `@@ ${p.extra.label} @@`), line("del", rich(p.extra[other])), line("add", rich(p.extra[expected]))] : []),
       h("div", { class: "hk" }, `@@ ${p.code.label} @@`),
       ...code(other).map((l) => line("del", `<code>${escapeHtml(l)}</code>`)),
       ...code(expected).map((l) => line("add", `<code>${escapeHtml(l)}</code>`)),
     ),
-    h("div", { class: "cmp-key", role: "note" }, h("b", {}, "pour s'en souvenir"), h("span", { html: rich(p.memo) })),
+    h("div", { class: "cmp-key", role: "note" }, h("b", {}, t("compare.memo")), h("span", { html: rich(p.memo) })),
   );
 }
 
@@ -79,13 +83,13 @@ export function openCompare(o: { expected: string; other: string; fiche?: () => 
   closeCompare();
   const diff = diffBlock(o.expected, o.other);
   if (!diff) return;
-  const closeBtn = h("button", { class: "cmp-x", type: "button", "aria-label": "Fermer" }, "✕");
-  const ok = h("button", { class: "btn primary cmp-ok", type: "button" }, "Compris, je corrige");
-  const fiche = o.fiche ? h("button", { class: "btn cmp-fiche", type: "button" }, `Voir la fiche ${o.expected}`) : null;
+  const closeBtn = h("button", { class: "cmp-x", type: "button", "aria-label": t("compare.close") }, "✕");
+  const ok = h("button", { class: "btn primary cmp-ok", type: "button" }, t("compare.ok"));
+  const fiche = o.fiche ? h("button", { class: "btn cmp-fiche", type: "button" }, t("compare.card", { mot: o.expected })) : null;
   const panel = h(
     "div",
     { class: "cmp-sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "cmp-t" },
-    h("div", { class: "cmp-h" }, h("h2", { id: "cmp-t" }, "Ne pas confondre"), closeBtn),
+    h("div", { class: "cmp-h" }, h("h2", { id: "cmp-t" }, t("compare.title")), closeBtn),
     diff,
     h("div", { class: "cmp-acts" }, ok, fiche),
   );

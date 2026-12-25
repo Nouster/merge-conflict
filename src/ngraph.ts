@@ -1,6 +1,6 @@
 // #255 « Voir aussi » en mini git graph : la fiche est HEAD, ses notions voisines une branche latérale
 // qui se merge dans HEAD quand elles sont toutes débloquées (une seule fois animé par fiche).
-import fiches from "virtual:fiches";
+import { FICHES as fiches, notionId } from "./fiches";
 import BRANCHES from "./branches.json";
 import { GRIDS } from "./config";
 import { defiStatus } from "./defis";
@@ -71,7 +71,7 @@ export function ngraphEl(o: NgraphOptions): HTMLElement | null {
   const branch = br?.branch ?? `feature/${o.theme}`;
   const states: NeighbourState[] = words.map((v) => neighbourState(isNotionUnlocked(o.theme, v), defiStatus(o.theme, v) === "tested"));
   const sum = summary(states);
-  const key = `${o.theme}/${o.mot}`;
+  const key = `${o.theme}/${notionId(o.theme, o.mot)}`;
   const m = takeMerge(loadSeen(), key, sum.full);
   if (m.animate) saveSeen(m.seen);
   const animate = m.animate && !reducedMotion();
