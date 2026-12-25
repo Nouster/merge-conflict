@@ -23,8 +23,6 @@
 .su-screen .cell { cursor: pointer; }
 
 .su-screen.waving .cell { transition: background-color .16s calc(var(--k) * 34ms + 120ms), color .16s calc(var(--k) * 34ms + 120ms), box-shadow .16s calc(var(--k) * 34ms + 120ms); }
-.su-tray.touring .notion.on { outline: none; }
-.su-tray .notion.notion.scan { outline: 2px solid var(--c); outline-offset: 9px; }
 
 /* 3. Les pièces communes : reprises de la page Notions */
 .notions.setup .np-head { margin-bottom: 22px; }

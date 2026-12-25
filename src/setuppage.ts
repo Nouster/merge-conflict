@@ -139,32 +139,6 @@ export function screen() {
     at(2);
     if (!reducedMotion()) cells.forEach((c) => again(c, "su-flip", 900));
   };
-  /** À l'ouverture d'un onglet : l'aperçu passe en revue ses puces, puis revient à celle qui est branchée. */
-  const tour = async (slot: Slot, seen: (id: Uni | null) => void) => {
-    const me = stop();
-    last = slot;
-    wave0();
-    if (reducedMotion() || (slot !== "theme" && slot !== "curseur")) return;
-    const now = eq(slot), ids = trayItems(slot).map((i) => i.id).filter((id) => id !== now);
-    await wait(500);
-    for (const id of [...ids, now]) {
-      if (me !== mine || !el.isConnected) return;
-      paintAs(slot, id);
-      seen(id === now ? null : id);
-      if (id !== now) await wait(slot === "theme" ? 1050 : 1250);
-    }
-  };
-  const wave0 = () => { reset(); word[0].querySelector(".letter")!.textContent = "C"; at(2); };
-  const paintAs = (slot: Slot, id: Uni) => {
-    if (slot === "theme") {
-      el.classList.add("waving");
-      window.setTimeout(() => el.classList.remove("waving"), 800);
-      cells.forEach((c) => again(c, "su-flip", 900));
-    }
-    kit.trial = { [slot]: id };
-    dress(el);
-    kit.trial = {};
-  };
   /** Combo : les quatre paliers l'un après l'autre. */
   const climb = async (me: number) => {
     reset();
@@ -220,7 +194,7 @@ export function screen() {
   word[0].querySelector(".letter")!.textContent = "C";
   at(2);
   dress(el);
-  return { el, play, tour, stop, rest: (s: Slot) => (last = s) };
+  return { el, play, stop, rest: (s: Slot) => (last = s) };
 }
 
 function head() {
@@ -378,13 +352,6 @@ function pageA(): HTMLElement {
     scr.rest(s);
     applyUni(cpu, paint);
     if (turn && !reducedMotion()) again(tray, "deal", 500);
-    void scr.tour(s, scan);
-  };
-  /** La puce montrée par l'aperçu s'allume en même temps dans le tiroir. */
-  const scan = (id: Uni | null) => {
-    tray.classList.toggle("touring", Boolean(id));
-    tray.querySelectorAll<HTMLElement>(".notion").forEach((b) => b.classList.toggle("scan", b.dataset.id === id));
-    tell(id ? itemOf(slot, id) : pick);
   };
   /** La puce quitte le tiroir et vole jusqu'à son emplacement. Verrouillée, elle le touche, puis revient. */
   const spot = (it: Item): HTMLElement => sockets[SOCK.findIndex((s) => s.id === it.slot)] ?? cpu;
@@ -449,9 +416,8 @@ function pageA(): HTMLElement {
     if (lock) { queued = () => void tap(it); hurry?.(); cur?.finish(); return; }
     lock = true;
     scr.stop();
-    tray.classList.remove("touring");
     pick = it;
-    tray.querySelectorAll<HTMLElement>(".notion").forEach((b) => { b.classList.remove("scan"); b.classList.toggle("on", b.dataset.id === it.id); });
+    tray.querySelectorAll<HTMLElement>(".notion").forEach((b) => b.classList.toggle("on", b.dataset.id === it.id));
     tell(it);
     offer(it);
     await (owns(it) ? plug(it) : refuse(it));
@@ -466,7 +432,6 @@ function pageA(): HTMLElement {
     if (lock) { queued = () => void plugAll(id); hurry?.(); cur?.finish(); return; }
     lock = plugging = true;
     scr.stop();
-    tray.classList.remove("touring");
     const from = all.getBoundingClientRect(), x = from.left + from.width / 2, y = from.top + from.height / 2, still = reducedMotion();
     const before = Object.fromEntries(SLOTS.map((s) => [s.id, eq(s.id)]));
     plugAllIn(id); // enregistré dès l'appui : quitter pendant l'animation ne perd rien
@@ -551,7 +516,7 @@ function pageA(): HTMLElement {
     kit.trial = { theme: won.id, curseur: won.id, frappe: won.id };
     dress(scr.el);
     kit.trial = {};
-  } else requestAnimationFrame(() => void scr.tour(slot, scan));
+  }
   new ResizeObserver(lay).observe(mobo);
   return h("main", { class: "home notions setup" }, top.el, h("div", { class: "np-cols" }, card, h("section", { class: "np-coll" }, mobo, tray)), all);
 }
