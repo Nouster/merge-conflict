@@ -38,6 +38,14 @@ Réservés aux icônes connues de tous : ✕ (fermer), ← (revenir), ‹ › (p
 
 Zone tactile de 48 px, nom lu par les lecteurs d'écran (`aria-label`), place fixe (fermer en haut à droite, revenir en haut à gauche), aucun son.
 
+## Protection contre le double appui
+
+Un principal qui apparaît là où le joueur vient d'appuyer (par exemple « grille suivante » après `commit`) ne répond qu'après environ 0,6 s. Pendant ce temps, sa commande s'écrit, sa bordure est grise et les appuis sont ignorés sans son. La durée se règle en jouant.
+
+- Une touche Entrée restée enfoncée est ignorée : il faut la relâcher et appuyer de nouveau.
+- Animations réduites : la commande s'affiche d'un coup, le même délai s'applique.
+- Lecteurs d'écran : le bouton est annoncé comme indisponible pendant le délai (`aria-disabled`).
+
 ## Place du principal
 
 - Téléphone : toujours en bas, au-dessus de la barre de gestes, et visible quand le contenu défile.
@@ -60,6 +68,5 @@ Clavier, cases, onglets, puces, connexion Google et GitHub (règles des marques)
 À trancher avec le propriétaire avant d'aligner les écrans concernés :
 
 1. Choix à égalité (Vrai/Faux, interrupteurs).
-2. Appui involontaire sur le principal dès son apparition.
-3. Survol à la souris.
-4. Éviter la dérive : composant unique et test automatique des tailles.
+2. Survol à la souris.
+3. Éviter la dérive : composant unique et test automatique des tailles.
