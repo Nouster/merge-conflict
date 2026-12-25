@@ -170,7 +170,7 @@ export function duelEnd(r: DuelResult, actions: { rematch: () => void; share: ()
   const buttons = h(
     "div",
     { class: "duel-btns" },
-    button({ model: "primary", text: "Revanche", onPress: actions.rematch }).el,
+    button({ model: "primary", text: "git revert", onPress: actions.rematch }).el,
     button({ model: "secondary", text: "Partager", onPress: actions.share }).el,
   );
   const root = h("section", { class: "duel-end", "aria-label": `Résultat du duel contre ${who}` }, h("div", { class: "diff" }, h("div", { class: "dh" }, `diff --duel ${who}..toi`), ...lines, tot), verdictEl, buttons);

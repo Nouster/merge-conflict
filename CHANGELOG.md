@@ -6,10 +6,10 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Steady Tutorial
 
+- fix: Duel result buttons (rematch, share) now use the game's shared button style. The rematch button reads `git revert`.
 - feat: Each secret world now gives your avatar an animated look. It is applied when you plug the world in, and you can pick another one, or none, in your profile
 - feat: The Notions test is now a four-choice quiz: read a definition and find the notion, with keys 1 to 4 on a computer. Notion names stay hidden until you start
 - feat: Answer the quiz within 10 seconds to earn a ⚡ on the notion, build a streak and aim for BUILD PARFAIT with 5 out of 5
-- fix: Duel result buttons (rematch, share) now use the game's shared button style.
 - fix: Exam buttons (start, pass, fail) now use the same main button as the rest of the game.
 - feat: Git level 3 clues are now pure code: commands, config files and terminal output, with new words in grids 2, 4 and 5.
 - feat: Three new parts on your Setup: Combo, Merge and Cascade. Each world now has its own streak icon, its own final merge and its own explosions when words connect, with new sounds for some of them
