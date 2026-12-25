@@ -1,6 +1,10 @@
 import { testFlag } from "./testmode";
 import { abortButton } from "./abortbutton";
 import { Cascade } from "./cascade";
+import { button } from "./button";
+import { cherryPick, type Pick } from "./depcore";
+import { END_MS, LAND_MS, depShot, type DepShot } from "./depfx";
+import { active } from "./setupkit";
 import type { DuelHud } from "./duel";
 import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
@@ -16,7 +20,7 @@ import { closeBubble, showBubble } from "./tips";
 import { unlockNotion } from "./notions";
 import { recordWord } from "./wordhistory";
 import { checkPromotion } from "./grades";
-import { closeFiche, ficheExists, isFicheOpen, openFiche } from "./fiche";
+import { closeFiche, ficheData, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
 import { cascadePoints, wordBase } from "./scorecore";
 import { comboIcon } from "./combofx";
@@ -54,6 +58,8 @@ interface Cell {
   revealed: boolean;
   /** #449 Case jaune remplie par le merge final : verrouillée, sans pénalité sur les mots. */
   golden?: boolean;
+  /** #585 Lettre offerte par un cherry-pick : verrouillée, cerclée d'or, sans pénalité. */
+  gift?: boolean;
   words: number[];
   mystery: number[]; // positions dans le mot mystère
   el: HTMLElement;
@@ -359,6 +365,7 @@ export class Game {
       wordTimesMs: [...this.wordTimesMs],
       current: { ...this.current },
       cells,
+      gifts: [...this.cells.values()].filter((c) => c.gift).map((c) => c.key),
       words: this.words.map((w) => ({ solved: w.solved, pts: w.pts ?? 0, lastAttempt: w.lastAttempt ?? "", wordErrors: w.wordErrors ?? 0, tokenUsed: Boolean(w.tokenUsed) })),
     };
   }
@@ -435,6 +442,7 @@ export class Game {
       c.value = value;
       c.state = state as CellState;
       c.revealed = revealed === 1;
+      c.gift = s.gifts?.includes(k) ?? false;
     }
     if (s.mysteryFound) for (const c of this.cells.values()) c.golden = c.mystery.length > 0 && c.value === c.answer;
     for (const c of this.cells.values()) this.paintCell(c);
@@ -511,7 +519,7 @@ export class Game {
 
   /** #487 Temps avant la fin de la cascade en cours (ms). */
   cascadeWait() {
-    return this.cascade?.wait() ?? 0;
+    return Math.max(this.cascade?.wait() ?? 0, this.depUntil - performance.now());
   }
 
   /** #487 Mots déjà trouvés que le mot en cours relie. */
@@ -528,6 +536,7 @@ export class Game {
   destroy() {
     this.finaleLayer?.remove();
     this.cascade?.destroy();
+    this.stopDeps();
     this.abortHold?.destroy();
     this.persist();
     window.removeEventListener("pagehide", this.persist);
@@ -1079,7 +1088,7 @@ export class Game {
 
   private isLocked(key: string) {
     const cell = this.cells.get(key)!;
-    return cell.revealed || !!cell.golden || cell.words.some((i) => this.words[i].solved);
+    return cell.revealed || !!cell.golden || !!cell.gift || cell.words.some((i) => this.words[i].solved);
   }
 
   private step(delta: number) {
@@ -1369,6 +1378,7 @@ export class Game {
     cell.el.classList.remove("filled", "correct", "wrong", "revealed", ...LINT_CLASSES);
     if (cell.state !== "empty") cell.el.classList.add(cell.state);
     cell.el.classList.toggle("locked", this.isLocked(cell.key));
+    cell.el.classList.toggle("gift", !!cell.gift);
     cell.el.setAttribute("aria-label", cell.value ? `Lettre ${cell.value}` : "Case vide");
   }
 
@@ -1522,6 +1532,7 @@ export class Game {
     this.refreshStats(end);
     const cascadeMs = this.cascade?.play(w, links, end, linkMult) ?? 0;
     this.paintMystery();
+    if (mode === "normal" && !this.hotfix) this.playDeps(w, anyRevealed ? 1 : linkMult, cascadeMs);
     this.emit({ type: "solved", index: w.index, revealed: mode === "revealed" });
 
     if (this.hotfix) {
@@ -1543,6 +1554,102 @@ export class Game {
     }
     // À la suite du dernier message : une annonce à part l'effacerait avant sa lecture
     if (links.length) this.say(`${this.live.textContent} Merge de ${links.length} commit${links.length > 1 ? "s" : ""} : bonus ${linkPts}.`);
+  }
+
+  // ───────────────────────────── #585 cherry-pick et courant doré
+
+  private depUntil = 0;
+  private depTimers: number[] = [];
+  private depStops: (() => void)[] = [];
+  private gifting = new Set<string>();
+  private depChip?: HTMLElement;
+
+  private stopDeps() {
+    this.depTimers.forEach((t) => window.clearTimeout(t));
+    this.depStops.forEach((stop) => stop());
+    this.depTimers = [];
+    this.depStops = [];
+    this.depChip?.remove();
+    this.depUntil = 0;
+  }
+
+  private depLater(ms: number, fn: () => void) {
+    this.depTimers.push(window.setTimeout(() => this.root.isConnected && fn(), ms));
+  }
+
+  /** Après un mot juste, et après sa cascade : la lettre offerte, puis le courant doré. */
+  private playDeps(w: WordState, mult: number, start: number) {
+    const still = reducedMotion();
+    let at = still ? 0 : start;
+    const pick = cherryPick<WordState>(w, this.words, ficheData(w.theme, w.answer)?.voirAussi ?? [], {
+      combo: mult,
+      given: [...this.cells.values()].filter((c) => c.gift).length,
+      open: (k) => !this.isLocked(k),
+      answerAt: (k) => this.cells.get(k)!.answer,
+      valueAt: (k) => this.cells.get(k)!.value,
+    });
+    if (pick) {
+      this.cherry(w, pick, at, still);
+      at += still ? 0 : LAND_MS.cherry;
+    }
+    // Le dernier mot a déjà sa fête : les cases dorées s'y allument toutes
+    const gold = this.mysteryFound || this.words.every((x) => x.solved) ? undefined : w.cells.map((k) => this.cells.get(k)!).find((c) => c.mystery.length && !c.words.some((i) => i !== w.index && this.words[i].solved));
+    if (gold && !still) {
+      this.depLater(at, () => this.shoot({ kind: "gold", src: gold.el, dst: gold.el, gold: gold.el, letter: gold.answer, goldLetter: gold.answer, ref: "", letters: [gold.el], hi: 0 }, false));
+      this.depUntil = Math.max(this.depUntil, performance.now() + at + END_MS.gold);
+    }
+  }
+
+  private cherry(source: WordState, { word, cell: key, letter }: Pick<WordState>, at: number, still: boolean) {
+    const cell = this.cells.get(key)!;
+    cell.value = letter;
+    cell.state = "correct";
+    cell.gift = true;
+    this.gifting.add(key);
+    const hi = Math.max(0, source.cells.findIndex((k) => this.cells.get(k)!.answer === letter));
+    const from = this.cells.get(source.cells[hi])!;
+    const ref = `${word.number}${word.dir === "across" ? "→" : "↓"}`;
+    const land = () => {
+      this.gifting.delete(key);
+      this.paintCell(cell);
+      this.refreshValidate();
+      this.say(`${this.live.textContent} +1 lettre dans le mot ${word.number}.`);
+      this.offScreenChip(word, cell, ref);
+    };
+    this.depLater(at, () => {
+      this.shoot({ kind: "cherry", src: from.el, dst: cell.el, gold: from.el, letter, goldLetter: letter, ref, letters: source.cells.map((k) => this.cells.get(k)!.el), hi }, still);
+      this.depLater(still ? 0 : LAND_MS.cherry, land);
+    });
+    if (!still) this.depUntil = Math.max(this.depUntil, performance.now() + at + END_MS.cherry);
+  }
+
+  private shoot(shot: Omit<DepShot, "world" | "wrap" | "target">, still: boolean) {
+    const chip = this.mergeChip?.getBoundingClientRect().width ? this.mergeChip : this.mysteryBox;
+    this.depStops.push(depShot({ ...shot, world: active("cascade"), wrap: this.fx.el.closest<HTMLElement>(".grid-wrap")!, target: chip }, still));
+  }
+
+  /** La case servie est hors de l'écran : une pastille le dit et permet d'y aller, la vue ne bouge pas seule. */
+  private offScreenChip(word: WordState, cell: Cell, ref: string) {
+    const r = cell.el.getBoundingClientRect();
+    const top = this.root.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0;
+    const bottom = getComputedStyle(this.typing).position === "fixed" ? this.typing.getBoundingClientRect().top : window.innerHeight;
+    const above = r.top < top;
+    if (!above && r.bottom <= bottom) return;
+    this.depChip?.remove();
+    const chip: HTMLElement = button({
+      model: "secondary",
+      text: `+1 lettre · ${ref} ${above ? "↑" : "↓"}`,
+      onPress: () => {
+        chip.remove();
+        if (!word.solved) this.selectWord(word.index, cell.key);
+        cell.el.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "center" });
+      },
+    }).el;
+    chip.classList.add("dep-chip");
+    chip.style.cssText = above ? `top:${top + 8}px` : `bottom:${window.innerHeight - bottom + 8}px`;
+    this.depChip = chip;
+    document.body.append(chip);
+    this.depLater(3000, () => chip.remove());
   }
 
   /** #463 Une zone du circuit s'allume à la fin de la pipeline du mot. */
@@ -1892,7 +1999,7 @@ export class Game {
     if (!guess) return;
     if (guess === this.grid.mystery.answer) {
       const total = this.cells.size;
-      const open = [...this.cells.values()].filter((c) => !this.isLocked(c.key)).length;
+      const open = [...this.cells.values()].filter((c) => c.gift || !this.isLocked(c.key)).length; // #585 une lettre offerte ne coûte rien
       const bonus = SCORE.mysteryBase + Math.round(SCORE.mysteryEarlyMax * (open / total));
       const gridDone = this.words.every((w) => w.solved);
       // #449 Les lettres trouvées vont dans les cases jaunes : verrouillées, sans pénalité (une lettre fausse est remplacée)
