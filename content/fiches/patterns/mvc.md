@@ -2,7 +2,7 @@
 mot: MVC
 titre: MVC (Modèle-Vue-Contrôleur)
 niveau: 3
-voir_aussi: [ARCHITECTURE, OBSERVATEUR, REPOSITORY]
+voir_aussi: ["ARCHITECTURE", "REPOSITORY"]
 docs:
   - titre: Wikipédia – Modèle-vue-contrôleur
     url: https://fr.wikipedia.org/wiki/Mod%C3%A8le-vue-contr%C3%B4leur

@@ -1,8 +1,8 @@
 ---
 mot: CREATEUR
 titre: Créateur (méthode de fabrique)
-niveau: 1
-voir_aussi: [FABRIQUE, CONCRET, MONTEUR]
+niveau: 2
+voir_aussi: ["CONCRET", "MONTEUR"]
 docs:
   - titre: Refactoring.Guru – Fabrique
     url: https://refactoring.guru/fr/design-patterns/factory-method

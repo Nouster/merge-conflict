@@ -4,96 +4,301 @@
   "title": "Fabriquer sans new",
   "branch": "feat/usine",
   "seed": 1,
-  "dense": true,
   "mystery": {
-    "answer": "CREATION",
-    "clue": "Famille de patrons qui fabriquent les objets : Fabrique, Monteur, Prototype…",
-    "fact": "Ces patrons cachent quel objet est créé, et comment."
+    "answer": "FACTORY",
+    "clue": "Objet ou méthode dont le métier est de fabriquer d'autres objets.",
+    "fact": "Le code appelant demande un objet sans écrire `new` ni connaître la classe concrète."
   },
   "words": [
     {
-      "answer": "CREATEUR",
-      "clue": "Dans la méthode de fabrique, la classe qui déclare `creerProduit()` sans dire quoi créer.",
-      "alt": ["Rôle de la classe qui fabrique les objets à la place du code client."],
-      "fact": "Ses sous-classes choisissent le produit concret ; lui ne connaît que l'interface."
+      "answer": "DELEGATE",
+      "clue": "Verbe anglais : confier une partie du travail à un autre objet.",
+      "alt": [
+        "`void print() { printer.print(this); }` : on ___."
+      ],
+      "fact": "La composition s'appuie sur ce geste."
     },
     {
-      "answer": "CONCRET",
-      "clue": "Se dit de la classe réelle créée par une fabrique, cachée derrière une interface.",
-      "alt": ["Le contraire d'abstrait : la classe qu'on peut vraiment instancier."],
-      "fact": "Le code client ne devrait jamais avoir à le nommer : c'est le rôle de la fabrique."
+      "answer": "NULL",
+      "clue": "Valeur Java qui signifie « aucun objet ».",
+      "alt": [
+        "Lire un champ à travers elle lance `NullPointerException`."
+      ],
+      "fact": "Tony Hoare a appelé son invention « mon erreur à un milliard de dollars »."
     },
     {
-      "answer": "INSTANCIER",
-      "clue": "Créer un objet à partir d'une classe : c'est ce que fait `new`.",
-      "alt": ["Fabriquer un objet d'une classe donnée, avec son constructeur."],
-      "fact": "Le faire partout avec `new` attache le code à une classe précise."
+      "answer": "CONCRETE",
+      "clue": "Qualifie une classe qu'on peut instancier, par opposition à abstraite.",
+      "alt": [
+        "`new ArrayList<>()` : `ArrayList` est une classe ___."
+      ],
+      "fact": "Dépendre d'elle directement rend le code plus rigide."
     },
     {
-      "answer": "GLOBAL",
-      "clue": "Se dit d'un état accessible de partout : le reproche fait au Singleton.",
-      "alt": ["Visible et modifiable depuis n'importe quel endroit du programme."],
-      "fact": "Un état de ce genre rend les tests fragiles : un test en influence un autre."
+      "answer": "LONG",
+      "clue": "« ___ method » : une fonction qui fait trop de choses.",
+      "alt": [
+        "400 lignes dans une seule fonction : « ___ method »."
+      ],
+      "fact": "Le remède courant est d'extraire des méthodes bien nommées."
     },
     {
-      "answer": "ALGORITHME",
-      "clue": "Dans le patron Stratégie, ce qu'on rend interchangeable : un calcul, un tri, un tarif.",
-      "alt": ["Suite d'étapes pour résoudre un problème, comme une méthode de tri."],
-      "fact": "Le mot vient du mathématicien persan al-Khwârizmî."
+      "answer": "READABLE",
+      "clue": "Qualifie un code qu'un autre développeur comprend vite, en anglais.",
+      "alt": [
+        "`if (user.isAdult())` l'est plus que `if (u.a > 17)`."
+      ],
+      "fact": "On lit le code bien plus souvent qu'on ne l'écrit."
     },
     {
-      "answer": "VARIANTE",
-      "clue": "Livraison standard, express, en point relais : chacune est une stratégie.",
-      "alt": ["Une des façons possibles de faire la même chose, choisie à l'exécution."],
-      "fact": "Quand elles se multiplient dans un `switch`, la Stratégie les range dans des classes."
+      "answer": "STRATEGY",
+      "clue": "Patron qui rend des algorithmes interchangeables derrière une interface.",
+      "alt": [
+        "`list.sort(comparator)` en est un cas d'école."
+      ],
+      "fact": "En Java, une lambda suffit souvent à en écrire une."
     },
     {
-      "answer": "FAMILLE",
-      "clue": "Une fabrique abstraite crée des objets assortis : boutons et menus d'un même thème.",
-      "alt": ["Groupe d'objets prévus pour fonctionner ensemble, créés par la même fabrique abstraite."],
-      "fact": "Elle garantit qu'on ne mélange pas un bouton clair et un menu sombre."
+      "answer": "SIGNAL",
+      "clue": "Valeur réactive qui prévient ceux qui la lisent quand elle change.",
+      "alt": [
+        "`count.set(1)` dans Angular ou Solid : `count` est un ___."
+      ],
+      "fact": "C'est une forme moderne du patron observateur."
     },
     {
-      "answer": "DESACCOUPLER",
-      "clue": "Séparer deux parties du code pour qu'on puisse changer l'une sans toucher l'autre.",
-      "alt": ["Réduire les liens entre classes : la fabrique le fait entre création et usage."],
-      "fact": "On teste plus facilement : chaque partie peut être remplacée par une doublure."
+      "answer": "DEBT",
+      "clue": "« Technical ___ » : le coût futur d'un raccourci pris aujourd'hui.",
+      "alt": [
+        "Ses intérêts se paient à chaque modification."
+      ],
+      "fact": "La métaphore vient de Ward Cunningham."
     },
     {
-      "answer": "SINGLETON",
-      "clue": "`Config.getInstance()` : la seule porte d'accès à l'objet unique.",
-      "alt": ["Patron dont le constructeur est privé et l'instance unique rangée dans un champ statique."],
-      "fact": "En Java, une énumération à une seule valeur en donne un sûr, même entre threads."
+      "answer": "SOLID",
+      "clue": "Sigle de cinq principes de conception orientée objet.",
+      "alt": [
+        "SRP, OCP, LSP, ISP, DIP réunis."
+      ],
+      "fact": "Robert C. Martin a regroupé ces principes."
     },
     {
-      "answer": "STRATEGIE",
-      "clue": "`panier.setTarif(new TarifEtudiant())` : on change la façon de calculer.",
-      "alt": ["Patron qui range chaque variante d'un calcul dans sa propre classe."],
-      "fact": "Elle remplace un long `if` ou `switch` sur le type de calcul."
+      "answer": "FRONTEND",
+      "clue": "Partie d'une application que l'utilisateur voit et manipule.",
+      "alt": [
+        "HTML, CSS et JavaScript dans le navigateur."
+      ],
+      "fact": "Il ne faut jamais lui confier les contrôles de sécurité à lui seul."
     },
     {
-      "answer": "GOF",
-      "clue": "Le livre « Design Patterns » de 1994, signé par ces quatre auteurs.",
-      "alt": ["Les quatre auteurs du catalogue des 23 patrons classiques."],
-      "fact": "Ils ont rangé les patrons en trois familles : création, structure, comportement."
+      "answer": "REFACTOR",
+      "clue": "Améliorer la structure du code sans changer son comportement, en anglais.",
+      "alt": [
+        "Étape qui suit « green » dans le cycle TDD."
+      ],
+      "fact": "Sans tests, on ne sait pas si le comportement a changé."
     },
     {
-      "answer": "KISS",
-      "clue": "Une fabrique pour une seule classe ? Ce principe dit qu'un simple `new` suffit.",
-      "alt": ["Principe qui invite à ne pas compliquer : le plus simple qui marche."],
-      "fact": "Il rappelle qu'un patron mal choisi coûte plus qu'il ne rapporte."
+      "answer": "INVOKER",
+      "clue": "Dans le patron commande, l'objet qui déclenche la commande.",
+      "alt": [
+        "Le bouton qui appelle `command.execute()`."
+      ],
+      "fact": "Il ignore ce que fait la commande."
     },
     {
-      "answer": "FABRIQUE",
-      "clue": "Patron de création : une méthode ou une classe crée les objets à la place de `new`.",
-      "alt": ["Patron où le code qui utilise un objet ne connaît que son interface, pas sa classe."],
-      "fact": "Le livre du GoF en distingue deux : la méthode de fabrique et la fabrique abstraite."
+      "answer": "MEMENTO",
+      "clue": "Patron qui capture l'état d'un objet pour le restaurer plus tard.",
+      "alt": [
+        "`editor.restore(snapshot)` : `snapshot` en est un."
+      ],
+      "fact": "Le mot latin signifie « souviens-toi »."
     },
     {
-      "answer": "PATRON",
-      "clue": "Fabrique ou Stratégie en est un : une solution nommée à un problème récurrent.",
-      "alt": ["Modèle de conception réutilisable, décrit avec un nom, un problème et une solution."],
-      "fact": "On parle aussi de « motif de conception » ou de « design pattern »."
+      "answer": "EXTEND",
+      "clue": "Verbe anglais : ajouter du comportement à partir de l'existant.",
+      "alt": [
+        "Le mot-clé Java de l'héritage est ce verbe suivi d'un « s »."
+      ],
+      "fact": "Étendre par composition évite les hiérarchies profondes."
+    },
+    {
+      "answer": "LINK",
+      "clue": "Référence d'un objet vers un autre, en anglais.",
+      "alt": [
+        "`Node next;` dans une liste chaînée."
+      ],
+      "fact": "Chaque maillon d'une chaîne garde celui vers le suivant."
+    },
+    {
+      "answer": "INHERIT",
+      "clue": "Recevoir les champs et méthodes d'une classe parente, en anglais.",
+      "alt": [
+        "`class Dog extends Animal` : `Dog` va ___."
+      ],
+      "fact": "« Préférer la composition » est un conseil célèbre."
+    },
+    {
+      "answer": "DUTY",
+      "clue": "Mot anglais pour « devoir », la charge confiée à une classe.",
+      "alt": [
+        "« One class, one ___. »"
+      ],
+      "fact": "Une classe qui en a plusieurs change pour plusieurs raisons."
+    },
+    {
+      "answer": "BUG",
+      "clue": "Défaut qui fait qu'un programme ne se comporte pas comme prévu.",
+      "alt": [
+        "Une exception inattendue en production en révèle un."
+      ],
+      "fact": "En 1947, un vrai insecte a été retrouvé dans un ordinateur Mark II."
+    },
+    {
+      "answer": "LEAF",
+      "clue": "Élément d'un arbre qui n'a pas d'enfant, en anglais.",
+      "alt": [
+        "Dans un composite, le fichier par opposition au dossier."
+      ],
+      "fact": "Elle fait le travail réel : les groupes ne font que relayer."
+    },
+    {
+      "answer": "MAP",
+      "clue": "Structure qui associe une clé à une valeur.",
+      "alt": [
+        "`___<String, Integer> ages = new HashMap<>();`"
+      ],
+      "fact": "Elle remplace souvent une longue suite de `if`."
+    },
+    {
+      "answer": "ABSTRACT",
+      "clue": "Mot-clé Java : la classe ne peut pas être instanciée directement.",
+      "alt": [
+        "`___ class Shape { ___ double area(); }`"
+      ],
+      "fact": "Elle peut mêler du code et des méthodes à compléter."
+    },
+    {
+      "answer": "SYNC",
+      "clue": "Mode où l'appelant attend la réponse avant de continuer, en abrégé.",
+      "alt": [
+        "`readFileSync` en Node.js en porte le suffixe."
+      ],
+      "fact": "Simple à lire, mais bloquant."
+    },
+    {
+      "answer": "RETURN",
+      "clue": "Instruction qui quitte une méthode en donnant son résultat.",
+      "alt": [
+        "`___ x * 2;`"
+      ],
+      "fact": "Sortir tôt évite des `if` imbriqués."
+    },
+    {
+      "answer": "WRAPPER",
+      "clue": "Objet qui en enveloppe un autre et lui transmet les appels.",
+      "alt": [
+        "`Integer` autour d'un `int` en est un, en Java."
+      ],
+      "fact": "Adaptateur, décorateur et proxy sont trois sortes d'enveloppes."
+    },
+    {
+      "answer": "TIGHT",
+      "clue": "« ___ coupling » : deux classes qu'on ne peut changer l'une sans l'autre.",
+      "alt": [
+        "`new MySqlDb()` au milieu du métier crée un couplage ___."
+      ],
+      "fact": "Il rend les tests unitaires difficiles."
+    },
+    {
+      "answer": "ADAPTER",
+      "clue": "Patron qui fait collaborer deux interfaces incompatibles.",
+      "alt": [
+        "`new InputStreamReader(System.in)` : des octets vers des caractères."
+      ],
+      "fact": "Comme un adaptateur de prise électrique en voyage."
+    },
+    {
+      "answer": "EXECUTE",
+      "clue": "Nom habituel de la méthode d'une commande, en anglais.",
+      "alt": [
+        "`interface Command { void ___(); }`"
+      ],
+      "fact": "`Runnable` l'appelle `run`, mais l'idée est la même."
+    },
+    {
+      "answer": "PULL",
+      "clue": "Mode où l'abonné va chercher lui-même les données, en anglais.",
+      "alt": [
+        "`subject.getState()` appelé par l'observateur."
+      ],
+      "fact": "Il évite d'envoyer des données que personne ne lit."
+    },
+    {
+      "answer": "DAO",
+      "clue": "Objet qui isole les accès à la base, en 3 lettres.",
+      "alt": [
+        "`UserDao.findById(1L)`"
+      ],
+      "fact": "Il travaille au niveau des tables, plus bas qu'un Repository."
+    },
+    {
+      "answer": "SEALED",
+      "clue": "Mot-clé Java qui limite la liste des sous-classes autorisées.",
+      "alt": [
+        "`___ interface Shape permits Circle, Square {}`"
+      ],
+      "fact": "Le compilateur peut alors vérifier qu'un `switch` couvre tous les cas."
+    },
+    {
+      "answer": "HAMMER",
+      "clue": "« Golden ___ » : utiliser le même outil pour tous les problèmes.",
+      "alt": [
+        "Quand on n'a que cet outil, tout ressemble à un clou."
+      ],
+      "fact": "C'est un anti-patron classique."
+    },
+    {
+      "answer": "MESS",
+      "clue": "Désordre, en anglais, comme un code que plus personne ne comprend.",
+      "alt": [
+        "« Big ___ » de boue : un système sans architecture."
+      ],
+      "fact": "Un « big ball of mud » est un anti-patron décrit en 1997."
     }
+  ],
+  "layout": [
+    "5 0 across DELEGATE",
+    "2 2 down NULL",
+    "0 7 down CONCRETE",
+    "2 0 across LONG",
+    "7 0 across READABLE",
+    "0 9 down STRATEGY",
+    "3 4 down SIGNAL",
+    "0 1 across DEBT",
+    "11 0 down SOLID",
+    "1 5 across FRONTEND",
+    "9 11 down REFACTOR",
+    "9 5 across INVOKER",
+    "15 5 across MEMENTO",
+    "11 9 down EXTEND",
+    "7 6 down LINK",
+    "0 11 down INHERIT",
+    "15 0 across DUTY",
+    "0 3 down BUG",
+    "11 8 across LEAF",
+    "15 5 down MAP",
+    "13 2 across ABSTRACT",
+    "3 4 across SYNC",
+    "4 7 across RETURN",
+    "17 1 across WRAPPER",
+    "6 7 across TIGHT",
+    "11 2 down ADAPTER",
+    "5 1 down EXECUTE",
+    "9 0 across PULL",
+    "0 1 down DAO",
+    "11 0 across SEALED",
+    "12 7 down HAMMER",
+    "10 4 down MESS"
   ]
 }

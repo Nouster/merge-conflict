@@ -2,7 +2,7 @@
 mot: EXTERNE
 titre: Dépendance externe
 niveau: 2
-voir_aussi: [FACADE, ADAPTATEUR, PASSERELLE, HEXAGONALE]
+voir_aussi: ["FACADE", "PASSERELLE", "HEXAGONALE"]
 docs:
   - titre: Refactoring.Guru – Façade
     url: https://refactoring.guru/fr/design-patterns/facade

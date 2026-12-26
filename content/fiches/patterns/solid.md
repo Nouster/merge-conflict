@@ -1,8 +1,8 @@
 ---
 mot: SOLID
 titre: Principes SOLID
-niveau: 3
-voir_aussi: [INJECTION, STRATEGIE, ARCHITECTURE]
+niveau: 1
+voir_aussi: ["INJECTION", "ARCHITECTURE"]
 docs:
   - titre: Wikipédia – SOLID (informatique)
     url: https://fr.wikipedia.org/wiki/SOLID_(informatique)

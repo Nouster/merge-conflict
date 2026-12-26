@@ -2,7 +2,7 @@
 mot: PONT
 titre: Pont
 niveau: 2
-voir_aussi: [ADAPTATEUR, STRATEGIE, COMPOSITION]
+voir_aussi: ["COMPOSITION"]
 docs:
   - titre: Refactoring.Guru – Pont
     url: https://refactoring.guru/fr/design-patterns/bridge

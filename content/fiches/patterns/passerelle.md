@@ -2,7 +2,7 @@
 mot: PASSERELLE
 titre: Passerelle (gateway)
 niveau: 2
-voir_aussi: [FACADE, ADAPTATEUR, EXTERNE]
+voir_aussi: ["FACADE", "EXTERNE"]
 docs:
   - titre: Martin Fowler – Gateway
     url: https://martinfowler.com/articles/gateway-pattern.html
