@@ -2,7 +2,7 @@
 mot: SQL
 titre: SQL
 niveau: 1
-voir_aussi: [REQUETE, SGBD, RELATIONNEL]
+voir_aussi: [SELECT]
 docs:
   - titre: Documentation SQLite – Le langage SQL compris par SQLite
     url: https://www.sqlite.org/lang.html

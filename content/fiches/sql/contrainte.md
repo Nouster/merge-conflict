@@ -2,7 +2,7 @@
 mot: CONTRAINTE
 titre: Contrainte
 niveau: 2
-voir_aussi: [CLE, ETRANGERE, "NULL", INTEGRITE]
+voir_aussi: [ETRANGERE, "NULL", INTEGRITE]
 docs:
   - titre: Documentation PostgreSQL – Constraints
     url: https://www.postgresql.org/docs/current/ddl-constraints.html

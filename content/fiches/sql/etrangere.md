@@ -2,7 +2,7 @@
 mot: ETRANGERE
 titre: Clé étrangère
 niveau: 2
-voir_aussi: [CLE, JOINTURE, CONTRAINTE, DELETE]
+voir_aussi: [JOINTURE, CONTRAINTE, DELETE]
 docs:
   - titre: Documentation PostgreSQL – Constraints (Foreign Keys)
     url: https://www.postgresql.org/docs/current/ddl-constraints.html

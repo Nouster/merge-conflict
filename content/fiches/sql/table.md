@@ -2,7 +2,7 @@
 mot: TABLE
 titre: Table
 niveau: 1
-voir_aussi: [COLONNE, LIGNE, CLE, RELATIONNEL]
+voir_aussi: [SELECT]
 docs:
   - titre: Documentation PostgreSQL – CREATE TABLE
     url: https://www.postgresql.org/docs/current/sql-createtable.html
