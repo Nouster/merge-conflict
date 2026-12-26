@@ -2,7 +2,7 @@
 mot: CONCATENATION
 titre: Concaténation
 niveau: 2
-voir_aussi: [TEXTE, "NULL", ALIAS]
+voir_aussi: ["NULL", ALIAS]
 docs:
   - titre: Documentation SQLite – Opérateurs
     url: https://www.sqlite.org/lang_expr.html#operators

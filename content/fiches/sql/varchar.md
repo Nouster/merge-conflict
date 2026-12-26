@@ -2,7 +2,7 @@
 mot: VARCHAR
 titre: VARCHAR
 niveau: 1
-voir_aussi: [TEXTE, TYPE, CREATE]
+voir_aussi: [TYPE, CREATE]
 docs:
   - titre: Documentation PostgreSQL – Types caractères
     url: https://www.postgresql.org/docs/current/datatype-character.html

@@ -2,7 +2,7 @@
 mot: BETWEEN
 titre: BETWEEN
 niveau: 1
-voir_aussi: [WHERE, AND, COMPARAISON, DATE]
+voir_aussi: [WHERE, AND, DATE]
 docs:
   - titre: Documentation SQLite – Expressions
     url: https://www.sqlite.org/lang_expr.html#between
