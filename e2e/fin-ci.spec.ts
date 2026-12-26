@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fakeSupabase } from "./online-helpers";
-import { guessMystery, loadGrid, loadGridK, open, ordered, selectWord, solveWord } from "./helpers";
+import { guessMystery, loadGrid, loadGridK, open, playable, selectWord, solveWord } from "./helpers";
 
 // #514 Écran de fin « le pipeline » : la carte du run, les 3 checks montrés une fois, le score, la grille suivante
 const g = loadGrid("poo", 1);
@@ -10,7 +10,7 @@ async function play(page: Page, opts: { errors?: number; early?: boolean; grid?:
   const grid = opts.grid ?? g;
   await open(page, grid);
   if (opts.early !== false) await guessMystery(page, grid.mystery.answer);
-  const [first, ...rest] = ordered(grid);
+  const [first, ...rest] = playable(grid);
   for (const wrong of ["Q", "W", "X"].slice(0, opts.errors ?? 0)) {
     await selectWord(page, grid, first);
     await page.keyboard.type(wrong.repeat(first.answer.length));
