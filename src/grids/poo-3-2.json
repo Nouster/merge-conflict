@@ -50,9 +50,9 @@
       "row": 0,
       "col": 5,
       "answer": "CONSUMER",
-      "clue": "Fonction qui reçoit une valeur et ne renvoie rien : `forEach(System.out::println)`.",
+      "clue": "`x -> System.out.println(x); // ___`",
       "alt": [
-        "`liste.forEach(...)` en attend un : il agit sur chaque élément."
+        "`liste.forEach(___);`"
       ],
       "fact": "Il sert à produire un effet (afficher, enregistrer), pas à calculer un résultat."
     },
@@ -62,9 +62,9 @@
       "row": 2,
       "col": 5,
       "answer": "ITERATOR",
-      "clue": "Permet de retirer un élément en parcourant une liste, sans lever d'exception.",
+      "clue": "`while (x.___.hasNext()) { x.next(); }`",
       "alt": [
-        "`while (it.hasNext()) { ... it.next() ... }` : l'objet qui avance dans la collection."
+        "`it.remove(); // ___ sûr`"
       ],
       "fact": "Un `for each` qui retire un élément lève `ConcurrentModificationException`."
     },
@@ -74,9 +74,9 @@
       "row": 4,
       "col": 2,
       "answer": "COLLECTION",
-      "clue": "`List`, `Set` et `Queue` en dérivent, mais `Map` n'en fait pas partie.",
+      "clue": "`interface ___<E> extends Iterable<E>`",
       "alt": [
-        "Racine de `List` et `Set`, à ne pas confondre avec la classe d'outils `___s`."
+        "`List<T> l; // dérive de ___`"
       ],
       "fact": "Une `Map` range des paires, ce qui ne cadre pas avec les opérations d'un groupe d'éléments."
     },
@@ -86,9 +86,9 @@
       "row": 7,
       "col": 6,
       "answer": "BORNE",
-      "clue": "Dans `<T extends Comparable<T>>`, elle limite les types acceptés pour `T`.",
+      "clue": "`<T extends Comparable<T>> // ___`",
       "alt": [
-        "`extends` dans un générique ne signifie pas hériter : il pose une limite haute."
+        "`class Boite<T ___ Number> {}`"
       ],
       "fact": "Elle permet d'appeler `compareTo` sur `T`, que le compilateur ne connaîtrait pas sinon."
     },
@@ -98,9 +98,9 @@
       "row": 9,
       "col": 2,
       "answer": "SET",
-      "clue": "Collection sans doublons : ajouter deux fois la même valeur n'en garde qu'une.",
+      "clue": "`ajout(x); ajout(x); // ___`",
       "alt": [
-        "`add` y renvoie `false` quand l'élément était déjà là."
+        "`s.add(\"a\"); s.add(\"a\"); // ___`"
       ],
       "fact": "Pour dédoublonner une liste : `new HashSet<>(liste)`."
     },
@@ -110,9 +110,9 @@
       "row": 11,
       "col": 0,
       "answer": "MAP",
-      "clue": "`___<String, Integer> notes;` : associe à chaque clé une valeur.",
+      "clue": "`___<String, Integer> notes;`",
       "alt": [
-        "`compte.merge(mot, 1, Integer::sum)` : incrémente la valeur d'une clé."
+        "`compte.put(k, v); // ___`"
       ],
       "fact": "`getOrDefault` évite un `null` quand la clé est absente."
     },
@@ -122,9 +122,9 @@
       "row": 12,
       "col": 7,
       "answer": "LAMBDA",
-      "clue": "`x -> x * 2` : fonction sans nom, passée comme une valeur.",
+      "clue": "`x -> x * 2; // ___`",
       "alt": [
-        "`liste.forEach(s -> System.out.println(s))` : le `s -> ...` est elle."
+        "`liste.forEach(s -> print(s)); // ___`"
       ],
       "fact": "Elle ne peut utiliser que des variables locales jamais modifiées après leur création."
     },
@@ -134,9 +134,9 @@
       "row": 14,
       "col": 4,
       "answer": "LISTE",
-      "clue": "`List<String> noms = new ArrayList<>();` : garde l'ordre et accepte les doublons.",
+      "clue": "`List<String> ___ = new ArrayList<>();`",
       "alt": [
-        "`List.of(...)` en crée une qu'on ne peut plus modifier."
+        "`List.of(\"a\", \"b\"); // ___ figée`"
       ],
       "fact": "`add` sur `List.of(...)` lève `UnsupportedOperationException`."
     },
@@ -146,9 +146,9 @@
       "row": 16,
       "col": 1,
       "answer": "ERASURE",
-      "clue": "Après compilation, `List<String>` et `List<Integer>` redeviennent une simple `List`.",
+      "clue": "`List<String> a; List<Integer> b;\n// ___`",
       "alt": [
-        "Pourquoi `new T[10]` est interdit : à l'exécution, `T` n'existe plus."
+        "`new T[10]; // ___ : interdit`"
       ],
       "fact": "C'est un choix de compatibilité avec le code d'avant Java 5."
     },
@@ -158,9 +158,9 @@
       "row": 0,
       "col": 2,
       "answer": "WILDCARD",
-      "clue": "Le `?` dans `List<?>` : un type inconnu qu'on accepte sans le nommer.",
+      "clue": "`List<?> liste; // ___`",
       "alt": [
-        "`List<? extends Number>` : lecture permise, ajout interdit."
+        "`List<? extends Number> l; // ___`"
       ],
       "fact": "On ne peut pas y ajouter d'élément, car le compilateur ignore le type exact."
     },
@@ -170,9 +170,9 @@
       "row": 0,
       "col": 10,
       "answer": "METHODREF",
-      "clue": "`String::length` : écriture courte d'une lambda qui ne fait qu'appeler une méthode.",
+      "clue": "`String::length; // ___`",
       "alt": [
-        "`System.out::println` remplace `x -> System.out.println(x)`."
+        "`System.out::println; // ___`"
       ],
       "fact": "Elle est plus lisible qu'une lambda, tant que l'appel est direct."
     },
@@ -182,9 +182,9 @@
       "row": 6,
       "col": 6,
       "answer": "OBJECT",
-      "clue": "`___ o = liste.get(0);` : le type qui accepte tout, avant l'arrivée des génériques.",
+      "clue": "`___ o = liste.get(0);`",
       "alt": [
-        "Racine de toutes les classes : jadis, une liste ne contenait que ce type."
+        "`class A extends ___ {}`"
       ],
       "fact": "Il fallait alors un cast à chaque lecture, avec un risque de `ClassCastException`."
     },
@@ -194,9 +194,9 @@
       "row": 6,
       "col": 8,
       "answer": "PREDICATE",
-      "clue": "Fonction qui reçoit un élément et répond vrai ou faux : filtre d'un `stream`.",
+      "clue": "`liste.removeIf(n -> n > 10); // ___`",
       "alt": [
-        "`liste.removeIf(...)` en attend un : `n -> n > 10`."
+        "`boolean t = ___.test(n);`"
       ],
       "fact": "Il se combine avec `and`, `or` et `negate` sans réécrire la condition."
     },
@@ -206,9 +206,9 @@
       "row": 6,
       "col": 12,
       "answer": "COVARIANCE",
-      "clue": "Un `Integer[]` peut être vu comme un `Number[]` : on suit le sens de l'héritage.",
+      "clue": "`Number[] t = new Integer[1]; // ___`",
       "alt": [
-        "Avec `Number[] t = new Integer[1]; t[0] = 2.5;`, l'erreur n'apparaît qu'à l'exécution."
+        "`Integer[] i; Number[] n = i; // ___`"
       ],
       "fact": "Les tableaux l'acceptent, mais pas les listes génériques : c'est plus sûr."
     },
@@ -218,9 +218,9 @@
       "row": 7,
       "col": 0,
       "answer": "HASHMAP",
-      "clue": "Choix par défaut pour associer des clés à des valeurs quand l'ordre n'importe pas.",
+      "clue": "`Map<String, Integer> m = new ___<>();`",
       "alt": [
-        "Retrouver une valeur par clé en temps quasi constant : c'est son atout."
+        "`Map<K, V> m = new ___<>();`"
       ],
       "fact": "Elle n'est pas thread-safe : en concurrence, on prend `ConcurrentHashMap`."
     },
@@ -230,9 +230,9 @@
       "row": 7,
       "col": 4,
       "answer": "OPTIONAL",
-      "clue": "Conteneur qui dit « valeur présente ou absente » au lieu de renvoyer `null`.",
+      "clue": "`___<String> nom = trouver(id);`",
       "alt": [
-        "`___<String> nom = trouver(id);` : l'appelant doit traiter l'absence."
+        "`___.ofNullable(v); // présent ?`"
       ],
       "fact": "Ne le prends pas en paramètre ni en attribut : il est fait pour les valeurs de retour."
     },
@@ -242,9 +242,9 @@
       "row": 9,
       "col": 2,
       "answer": "SUPPLIER",
-      "clue": "Fonction sans paramètre qui fournit une valeur, calculée seulement quand on la demande.",
+      "clue": "`orElseGet(() -> calcul()); // ___`",
       "alt": [
-        "`orElseGet(...)` en prend un pour ne calculer la valeur par défaut qu'au besoin."
+        "`orElseGet(___);`"
       ],
       "fact": "Sa méthode s'appelle `get`, et la valeur est produite à chaque appel."
     },
@@ -254,9 +254,9 @@
       "row": 10,
       "col": 10,
       "answer": "PUBLIC",
-      "clue": "`___ <T> T premier(List<T> l)` : visible de partout, sans restriction.",
+      "clue": "`___ <T> T premier(List<T> l) {}`",
       "alt": [
-        "Le niveau de visibilité le plus ouvert : toute classe peut appeler la méthode."
+        "`___ class Utils {}`"
       ],
       "fact": "Une classe `___` doit avoir son propre fichier, du même nom que la classe."
     }

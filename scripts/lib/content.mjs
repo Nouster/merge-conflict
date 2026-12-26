@@ -86,7 +86,7 @@ export function repeatErrors(grids) {
 }
 
 /** #555 Niveaux dont les définitions sont en code seul, par thème. */
-export const CODE_ONLY = { git: [3] };
+export const CODE_ONLY = { git: [3], poo: [3] };
 export const CODE_LINES = 4;
 export const CODE_WIDTH = 38;
 

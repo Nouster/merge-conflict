@@ -4,6 +4,10 @@ What changes in Merge Conflict, release by release, written for players.
 Each line starts with `feat:` (new feature) or `fix:` (bug fix).
 The "Upcoming" section lists what is already on develop and not yet in production.
 
+## Upcoming · Code Clues
+
+- feat: Object-oriented level 3 clues are now pure code: commands, code and terminal output, with `___` marking the missing word
+
 ## v2.5.0 · Promotion Exams & New Worlds
 
 - feat: The Setup now shows the chips of the secret worlds you have not won yet, locked, marked as exam grid rewards
