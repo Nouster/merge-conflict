@@ -920,7 +920,8 @@ export class Game {
     const list = (words: WordState[], label: string) =>
       h(
         "div",
-        { class: "clue-list" },
+        // #603 Au doigt, les listes sont masquées (voir style.css) ; le hotfix les garde
+        { class: this.hotfix ? "clue-list" : "clue-list fine-only" },
         h("h3", {}, label),
         h(
           "ol",
@@ -953,6 +954,7 @@ export class Game {
       this.logSheet = h(
         "dialog",
         { class: "log-sheet", "aria-label": "git log", onclick: (e: Event) => { if (e.target === this.logSheet) close(); } },
+        // hors-modele: ✕ de fermeture du panneau
         h("div", { class: "ls-head" }, h("span", { "aria-hidden": "true" }, "git log"), h("button", { type: "button", class: "icon", "aria-label": "Fermer le git log", onclick: close }, "✕")),
         logWrap,
       );
@@ -983,8 +985,6 @@ export class Game {
         h(
           "aside",
           { class: "side" },
-          this.hotfix ? null : h("p", { class: "rules muted" }, h("strong", {}, `${this.rules.name} · ${g.title}. `), this.rules.summary),
-          this.hotfix ? null : h("p", { class: "rules muted stars-rules" }, h("strong", {}, "Checks : "), "grille finie · 2 erreurs au plus · merge final trouvé avant d'avoir validé tous les mots"),
           ...(order
             ? [list(order.map((i) => this.words[i]), "Définitions")]
             : [list(this.words.filter((w) => w.dir === "across"), "Horizontal →"), list(this.words.filter((w) => w.dir === "down"), "Vertical ↓")]),
@@ -2302,6 +2302,7 @@ export class Game {
     this.paintGauge();
     if (!hudMsg) return root;
     hudMsg.append(msg);
+    // hors-modele: bouton compact dans le bloc du clavier, maquette #605
     this.logOpen = h(
       "button",
       { type: "button", class: "gl-btn", "aria-haspopup": "dialog", onclick: () => this.showLog() },
