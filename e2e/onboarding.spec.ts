@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { fakeSupabase, type FakeServer } from "./online-helpers";
 import { guessMystery, loadGrid, open, ordered, solveWord, typeWord } from "./helpers";
 
 // #174 Prise en main : tutoriel git init, bulles « hint: » en partie et git help
@@ -16,6 +17,8 @@ const seedOnce = (page: Page, items: Record<string, unknown>) =>
     sessionStorage.setItem("seeded", "1");
     for (const [k, v] of Object.entries(it)) localStorage.setItem(k, JSON.stringify(v));
   }, items);
+/** #593 Étapes envoyées au compteur anonyme. */
+const counted = (s: FakeServer) => s.calls.filter((c) => c.path.endsWith("/rpc/count_step")).map((c) => (c.body as { p_step: string }).p_step);
 const bubble = (page: Page) => page.locator(".tip-bubble");
 const ok = (page: Page) => bubble(page).locator(".tp-ok").click();
 const commit = async (page: Page, text: string) => {
@@ -62,6 +65,7 @@ test("git init commencé par BRANCH : la bulle de croisement ne dévoile aucune 
 });
 
 test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur main", async ({ page }) => {
+  const server = await fakeSupabase(page);
   await noIntro(page);
   await page.goto("./#/init");
   await expect(bubble(page)).toContainText("1/9");
@@ -101,6 +105,7 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(card).toContainText("grille-finie");
   await expect(card).toContainText("max-2-erreurs");
   await expect(card).toContainText("merge-anticipe");
+  await expect.poll(() => counted(server)).toEqual(["init_done"]); // #593
   await expect(bubble(page)).toContainText("8/9");
   await card.getByRole("button", { name: "git checkout main" }).click();
   await expect(page).toHaveURL(/#\/$/);
@@ -325,4 +330,27 @@ test("#459 première notion débloquée : sa bulle, une seule fois", async ({ pa
   await ok(page);
   await solveWord(page, g1, w1);
   await expect(page.locator('.tip-bubble[data-tip="notion"]')).toHaveCount(0);
+});
+
+test("compteur anonyme (#593) : la première grille compte une fois, au bon moment", async ({ page }) => {
+  const server = await fakeSupabase(page);
+  await noIntro(page);
+  await seedOnce(page, { [KEY]: { init: "done", hintsOff: true }, "merge-conflict:funnel:v1": 1 });
+  await page.goto("./#/git/1");
+  await expect.poll(() => counted(server)).toEqual(["grid_later"]);
+  await page.reload();
+  await expect(page.locator(".topbar")).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(counted(server)).toEqual(["grid_later"]);
+});
+
+test("compteur anonyme (#593) : rien ne part si le navigateur demande à ne pas être suivi", async ({ page }) => {
+  const server = await fakeSupabase(page);
+  await noIntro(page);
+  await page.addInitScript(() => Object.defineProperty(navigator, "globalPrivacyControl", { get: () => true }));
+  await seedOnce(page, { [KEY]: { init: "done", hintsOff: true }, "merge-conflict:funnel:v1": 1 });
+  await page.goto("./#/git/1");
+  await expect(page.locator(".topbar")).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(counted(server)).toEqual([]);
 });
