@@ -2804,3 +2804,4 @@ code.code-block { display: block; white-space: pre-wrap; overflow-wrap: anywhere
   .lw-say.three .long { display: none; }
   .lw-say.three .short { display: inline; }
 }
+.lw-note { position: absolute; z-index: 7; padding: 3px 7px; border: 1px solid #00ff7b; background: #010804; color: #5dffa0; font: 700 .72rem var(--mono); white-space: nowrap; pointer-events: none; }
