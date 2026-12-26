@@ -126,3 +126,14 @@ test("#567 mode test : choisir un grade rouvre son examen, même refusé avant",
   // la vraie progression n'a rien vu
   expect(await page.evaluate(() => localStorage.getItem("merge-conflict:develop:exams:v1"))).toBe("{}");
 });
+
+test("#599 la barre de test se cache pendant la saisie du merge final, le ✕ reste accessible", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => localStorage.setItem("merge-conflict:develop:game-tools:v1", "1"));
+  await page.goto("./#/git/1");
+  await expect(page.locator(".testbar")).toBeVisible();
+  await page.locator(".merge-chip").click();
+  await expect(page.locator(".testbar")).toBeHidden();
+  await page.getByRole("button", { name: "Retour à la grille" }).click();
+  await expect(page.locator(".testbar")).toBeVisible();
+});
