@@ -2,7 +2,7 @@
 mot: FREQUENCE
 titre: Fréquence de déploiement
 niveau: 2
-voir_aussi: [DORA, LEADTIME, DEPLOIEMENT]
+voir_aussi: [DORA, LEADTIME]
 docs:
   - titre: DORA – The four keys
     url: https://dora.dev/guides/dora-metrics-four-keys/

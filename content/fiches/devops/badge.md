@@ -2,7 +2,7 @@
 mot: BADGE
 titre: Badge de CI
 niveau: 1
-voir_aussi: [WORKFLOW, PIPELINE, BUILD]
+voir_aussi: [PIPELINE, BUILD]
 docs:
   - titre: Documentation GitHub Actions – Ajouter un badge
     url: https://docs.github.com/fr/actions/monitoring-and-troubleshooting-workflows/monitoring-workflows/adding-a-workflow-status-badge

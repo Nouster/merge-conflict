@@ -2,7 +2,7 @@
 mot: CALMS
 titre: CALMS
 niveau: 1
-voir_aussi: [CULTURE, LEAN, MESURE]
+voir_aussi: [CULTURE, LEAN]
 docs:
   - titre: Atlassian – CALMS framework
     url: https://www.atlassian.com/devops/frameworks/calms-framework

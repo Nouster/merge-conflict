@@ -2,7 +2,7 @@
 mot: CANARY
 titre: Déploiement canary
 niveau: 3
-voir_aussi: [ROLLBACK, MONITORING, ALERTE, DEPLOIEMENT]
+voir_aussi: [ROLLBACK, MONITORING, ALERTE]
 docs:
   - titre: Martin Fowler – Canary Release
     url: https://martinfowler.com/bliki/CanaryRelease.html

@@ -2,7 +2,7 @@
 mot: COUPABLE
 titre: Sans coupable (blameless)
 niveau: 3
-voir_aussi: [POSTMORTEM, CULTURE, EMPATHIE]
+voir_aussi: [POSTMORTEM, CULTURE]
 docs:
   - titre: "Google SRE Book – Postmortem Culture: Learning from Failure"
     url: https://sre.google/sre-book/postmortem-culture/

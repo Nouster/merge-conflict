@@ -2,7 +2,7 @@
 mot: PIPELINE
 titre: Pipeline CI/CD
 niveau: 1
-voir_aussi: [JOB, ETAPE, BUILD, DEPLOIEMENT]
+voir_aussi: [JOB, BUILD]
 docs:
   - titre: GitHub Docs – GitHub Actions
     url: https://docs.github.com/en/actions

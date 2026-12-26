@@ -2,7 +2,7 @@
 mot: POM
 titre: pom.xml
 niveau: 1
-voir_aussi: [MAVEN, VERSION, PLUGIN]
+voir_aussi: [VERSION, PLUGIN]
 docs:
   - titre: Maven – Introduction to the POM
     url: https://maven.apache.org/guides/introduction/introduction-to-the-pom.html

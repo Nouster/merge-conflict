@@ -2,7 +2,7 @@
 mot: PROGRESSIF
 titre: Déploiement progressif
 niveau: 2
-voir_aussi: [CANARY, ROLLOUT, FEATUREFLAG]
+voir_aussi: [ROLLOUT, FEATUREFLAG]
 docs:
   - titre: Google Cloud – Application deployment and testing strategies
     url: https://cloud.google.com/architecture/application-deployment-and-testing-strategies

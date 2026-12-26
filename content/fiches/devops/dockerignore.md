@@ -2,7 +2,7 @@
 mot: DOCKERIGNORE
 titre: .dockerignore
 niveau: 2
-voir_aussi: [COPY, DOCKERFILE, SECRET]
+voir_aussi: [COPY, DOCKERFILE]
 docs:
   - titre: "Docker Docs – Build context : .dockerignore"
     url: https://docs.docker.com/build/concepts/context/#dockerignore-files

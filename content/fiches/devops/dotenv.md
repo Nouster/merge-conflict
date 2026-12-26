@@ -2,7 +2,7 @@
 mot: DOTENV
 titre: Fichier .env
 niveau: 2
-voir_aussi: [PARAMETRAGE, VARIABLE, SECRET]
+voir_aussi: [PARAMETRAGE, VARIABLE]
 docs:
   - titre: Docker Docs – Set environment variables (.env)
     url: https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/

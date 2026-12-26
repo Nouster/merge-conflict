@@ -1,8 +1,8 @@
 ---
 mot: PROMOTION
 titre: Promotion d'une version
-niveau: 1
-voir_aussi: [ARTEFACT, PREPROD, PRODUCTION]
+niveau: 2
+voir_aussi: [ARTEFACT, PREPROD]
 docs:
   - titre: Jez Humble – Continuous Delivery (Deployment pipeline)
     url: https://continuousdelivery.com/implementing/patterns/

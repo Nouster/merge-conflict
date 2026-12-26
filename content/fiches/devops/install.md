@@ -2,7 +2,7 @@
 mot: INSTALL
 titre: mvn install
 niveau: 1
-voir_aussi: [PHASE, POM, LIVRABLE]
+voir_aussi: [PHASE, POM]
 docs:
   - titre: Maven – Introduction to the Build Lifecycle
     url: https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html

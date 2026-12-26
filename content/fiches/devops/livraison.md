@@ -2,7 +2,7 @@
 mot: LIVRAISON
 titre: Livraison continue
 niveau: 2
-voir_aussi: [INTEGRATION, DEPLOIEMENT, ARTEFACT, PIPELINE]
+voir_aussi: [INTEGRATION, ARTEFACT, PIPELINE]
 docs:
   - titre: Martin Fowler – Continuous Delivery
     url: https://martinfowler.com/bliki/ContinuousDelivery.html

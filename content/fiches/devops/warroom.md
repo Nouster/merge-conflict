@@ -2,7 +2,7 @@
 mot: WARROOM
 titre: War room (salle de crise)
 niveau: 3
-voir_aussi: [INCIDENT, ESCALADE, ANNONCE]
+voir_aussi: [INCIDENT, ESCALADE]
 docs:
   - titre: Atlassian – Incident response roles
     url: https://www.atlassian.com/incident-management/incident-response/roles-responsibilities

@@ -2,7 +2,7 @@
 mot: ROLLBACK
 titre: Rollback (retour arrière)
 niveau: 3
-voir_aussi: [CANARY, DEPLOIEMENT, ALERTE, KUBERNETES]
+voir_aussi: [CANARY, ALERTE, KUBERNETES]
 docs:
   - titre: Documentation Kubernetes – Deployments
     url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/

@@ -2,7 +2,7 @@
 mot: DORA
 titre: Métriques DORA
 niveau: 2
-voir_aussi: [MESURE, LEADTIME, FREQUENCE]
+voir_aussi: [LEADTIME, FREQUENCE]
 docs:
   - titre: DORA – The four keys
     url: https://dora.dev/guides/dora-metrics-four-keys/

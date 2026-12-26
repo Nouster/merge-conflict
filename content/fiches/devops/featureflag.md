@@ -2,7 +2,7 @@
 mot: FEATUREFLAG
 titre: Feature flag
 niveau: 2
-voir_aussi: [DEPLOIEMENT, PROGRESSIF, LIVRAISON]
+voir_aussi: [PROGRESSIF, LIVRAISON]
 docs:
   - titre: Martin Fowler – Feature Toggles
     url: https://martinfowler.com/articles/feature-toggles.html

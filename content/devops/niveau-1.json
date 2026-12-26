@@ -4,98 +4,305 @@
   "title": "La chaîne de production",
   "branch": "ci/chaine",
   "seed": 12,
-  "dense": true,
   "mystery": {
     "answer": "INTEGRATION",
     "clue": "Le I de CI : fusionner et vérifier le code de chacun plusieurs fois par jour.",
-    "fact": "Le terme « continuous integration » a été popularisé par Kent Beck et l'Extreme Programming à la fin des années 1990."
+    "fact": "Le terme « continuous integration » a été popularisé par l'Extreme Programming à la fin des années 1990."
   },
   "words": [
     {
-      "answer": "BUILD",
-      "confusion": {"with": "RELEASE", "hint": "Ici, on fabrique le livrable à partir du code, à chaque commit."},
-      "clue": "Étape qui compile le code et produit un livrable.",
-      "alt": ["Si cette étape échoue, rien ne part en production : le code ne compile pas."],
-      "fact": "Avec Maven, mvn package compile, lance les tests et produit le .jar dans le dossier target."
+      "answer": "RELEASE",
+      "clue": "Version publiée pour les utilisateurs, avec ses notes de changements.",
+      "alt": [
+        "Sur GitHub, elle s'appuie sur un tag et propose des fichiers à télécharger."
+      ],
+      "fact": "Sur GitHub, une release peut rester en brouillon ou être marquée « pre-release ».",
+      "confusion": {
+        "with": "BUILD",
+        "hint": "Ici, on publie une version numérotée pour les utilisateurs."
+      }
     },
     {
       "answer": "PIPELINE",
       "clue": "Suite d'étapes automatiques, du commit jusqu'à la production.",
-      "alt": ["La chaîne qui se déclenche toute seule à chaque push : build, tests, déploiement."],
-      "fact": "Ce site est publié par une pipeline GitHub Actions : vérification, tests, build, puis déploiement."
+      "alt": [
+        "La chaîne qui se déclenche à chaque push : build, tests, déploiement."
+      ],
+      "fact": "Dans beaucoup d'outils, une pipeline rouge bloque la fusion de la demande."
     },
     {
-      "answer": "SERVEUR",
-      "clue": "Machine qui fait tourner l'application pour ses utilisateurs.",
-      "alt": ["Là où tourne la production, loin du poste du développeur."],
-      "fact": "Aujourd'hui, c'est souvent une machine virtuelle louée à l'heure dans le cloud."
+      "answer": "OUTAGE",
+      "clue": "Panne pendant laquelle le service ne répond plus aux utilisateurs.",
+      "alt": [
+        "La page de statut l'annonce quand le site est tombé."
+      ],
+      "fact": "Une grande partie des pannes en production suit un changement : déploiement ou configuration."
     },
     {
-      "answer": "DEPLOIEMENT",
-      "clue": "Mettre une nouvelle version de l'application en service.",
-      "alt": ["Blue-green, canary, rolling : trois façons de faire un ___."],
-      "fact": "Les équipes les plus rapides déploient des dizaines de fois par jour, par petits changements."
+      "answer": "BOOLEAN",
+      "clue": "Type qui ne prend que deux valeurs : vrai ou faux.",
+      "alt": [
+        "`dry-run: false` : le type de cette entrée de workflow."
+      ],
+      "fact": "En YAML 1.1, `yes`, `no` et `on` sont aussi lus comme vrai ou faux : un piège connu."
     },
     {
-      "answer": "VERSION",
-      "clue": "Numéro qui identifie une livraison, comme 2.4.1.",
-      "alt": ["Dans 2.4.1, le 2 change quand on casse la compatibilité : c'est sa majeure."],
-      "fact": "Avec le versionnage sémantique, le premier nombre change quand la compatibilité est rompue."
+      "answer": "PERMISSIONS",
+      "clue": "Clé d'un workflow qui limite les droits du jeton automatique.",
+      "alt": [
+        "`contents: read` se range sous cette clé."
+      ],
+      "fact": "Donner le moins de droits possible limite les dégâts d'une action compromise."
+    },
+    {
+      "answer": "BUMP",
+      "clue": "Augmenter le numéro de version avant de livrer.",
+      "alt": [
+        "`chore: ___ version to 2.1.0` : message de commit courant."
+      ],
+      "fact": "La commande `npm version patch` le fait et crée aussi le tag Git."
+    },
+    {
+      "answer": "CLEAN",
+      "clue": "Phase Maven qui efface les fichiers du build précédent.",
+      "alt": [
+        "`mvn ___ package` : repartir d'un dossier `target` vide."
+      ],
+      "fact": "Un build qui ne passe qu'après ce grand ménage cache souvent une erreur de cache."
+    },
+    {
+      "answer": "COMPILE",
+      "clue": "Traduire le code source en code exécutable par la machine ou la JVM.",
+      "alt": [
+        "`javac App.java` : ce que fait cette commande."
+      ],
+      "fact": "En Java, le résultat est du bytecode, que la JVM exécute sur tout système."
+    },
+    {
+      "answer": "UPDATE",
+      "clue": "Mise à jour d'une dépendance ou d'un paquet déjà installé.",
+      "alt": [
+        "`apt-get ___` rafraîchit la liste des paquets disponibles."
+      ],
+      "fact": "`apt-get update` n'installe rien : il faut ensuite `upgrade` ou `install`."
+    },
+    {
+      "answer": "WRAPPER",
+      "clue": "Script `mvnw` ou `gradlew` fourni avec le projet pour lancer l'outil de build.",
+      "alt": [
+        "`./mvnw` : ce petit script télécharge la bonne version de Maven."
+      ],
+      "fact": "Grâce à lui, la CI et tous les développeurs utilisent la même version de l'outil."
+    },
+    {
+      "answer": "REPORT",
+      "clue": "Fichier de résultats produit par les tests ou l'analyse, à consulter après le run.",
+      "alt": [
+        "Maven dépose celui des tests dans `target/surefire-*`."
+      ],
+      "fact": "Le format XML de JUnit est lu par presque tous les outils de CI."
+    },
+    {
+      "answer": "SETUP",
+      "clue": "Préfixe des actions qui installent un outil : `___-node`, `___-java`.",
+      "alt": [
+        "`uses: actions/___-python@v5` prépare l'interpréteur."
+      ],
+      "fact": "Ces actions savent aussi mettre en cache les dépendances du projet."
+    },
+    {
+      "answer": "FETCH",
+      "clue": "Télécharger les nouveautés d'un dépôt distant sans toucher à son travail.",
+      "alt": [
+        "`git ___ origin` : voir avant de fusionner."
+      ],
+      "fact": "`git pull` enchaîne en réalité ce téléchargement puis une fusion."
+    },
+    {
+      "answer": "NOTES",
+      "clue": "Release ___ : la liste des changements publiée avec une version.",
+      "alt": [
+        "GitHub peut rédiger ces « release ___ » à partir des pull requests."
+      ],
+      "fact": "Un fichier CHANGELOG bien tenu permet de les écrire en un instant."
+    },
+    {
+      "answer": "LINTER",
+      "clue": "Outil qui lit le code sans l'exécuter pour signaler les défauts de style et les pièges.",
+      "alt": [
+        "ESLint en est un pour JavaScript."
+      ],
+      "fact": "Le premier, nommé lint, date de 1978 et visait le langage C."
+    },
+    {
+      "answer": "COMPILER",
+      "clue": "Programme qui traduit le code source, comme `javac` ou `tsc`.",
+      "alt": [
+        "`javac` en est un, fourni avec le JDK."
+      ],
+      "fact": "Ses messages d'erreur arrêtent la pipeline bien avant les tests."
+    },
+    {
+      "answer": "ACTION",
+      "clue": "Brique réutilisable d'un workflow, appelée avec `uses:`.",
+      "alt": [
+        "`checkout@v4`, appelé par `uses:`, en est une."
+      ],
+      "fact": "On la fige sur un SHA de commit pour éviter qu'elle change dans votre dos."
+    },
+    {
+      "answer": "EVENT",
+      "clue": "Ce qui déclenche un workflow : push, pull request ou minuterie.",
+      "alt": [
+        "`github.____name` vaut `push` ou `schedule`."
+      ],
+      "fact": "Le même fichier peut réagir à plusieurs de ces déclencheurs."
     },
     {
       "answer": "LOG",
-      "clue": "Message écrit par l'application pour raconter ce qu'elle fait.",
-      "alt": ["La trace écrite qu'on relit pour comprendre ce qui s'est passé avant le crash."],
-      "fact": "En Java, SLF4J avec Logback ou Log4j 2 sont les bibliothèques les plus courantes."
+      "clue": "Message écrit par l'application ou la CI pour raconter ce qu'elle fait.",
+      "alt": [
+        "`docker ___s` les affiche : la trace relue après un crash."
+      ],
+      "fact": "Un jeton ou un mot de passe ne doit jamais y apparaître."
     },
     {
-      "answer": "JOB",
-      "clue": "Ensemble d'étapes d'une pipeline qui tourne sur une même machine.",
-      "alt": ["Dans GitHub Actions, `build:` et `test:` en sont deux, chacun sur sa propre machine."],
-      "fact": "Dans GitHub Actions, plusieurs jobs peuvent tourner en parallèle, ou attendre les uns les autres avec needs."
+      "answer": "EXIT",
+      "clue": "Commande shell qui termine un script avec un code : `___ 1`.",
+      "alt": [
+        "`___ 0` signale que tout s'est bien passé."
+      ],
+      "fact": "En CI, tout code différent de zéro fait échouer l'étape."
     },
     {
-      "answer": "ETAPE",
-      "clue": "Une commande ou une action à l'intérieur d'un job (step).",
-      "alt": ["Une seule ligne `- run: npm test` dans un job."],
-      "fact": "Si une étape échoue, les suivantes du même job ne sont pas lancées."
+      "answer": "REVIEW",
+      "clue": "Relecture d'une pull request par un collègue avant la fusion.",
+      "alt": [
+        "Code ___ : on commente, on approuve ou on demande des changements."
+      ],
+      "fact": "Les petites demandes sont relues plus vite et avec plus d'attention."
     },
     {
-      "answer": "RELEASE",
-      "confusion": {"with": "BUILD", "hint": "Ici, on publie une version numérotée pour les utilisateurs."},
-      "clue": "Version publiée, avec ses notes de changements.",
-      "alt": ["Une version publiée pour les utilisateurs, avec son tag et ses notes."],
-      "fact": "Sur GitHub, une release s'appuie sur un tag Git et peut contenir des fichiers à télécharger."
+      "answer": "BLAME",
+      "clue": "Commande Git qui montre qui a écrit chaque ligne d'un fichier.",
+      "alt": [
+        "`git ___ app.js` affiche l'auteur et le commit de chaque ligne."
+      ],
+      "fact": "Malgré son nom, elle sert surtout à retrouver le contexte d'un changement."
     },
     {
-      "answer": "WORKFLOW",
-      "clue": "Fichier YAML de GitHub Actions qui décrit une automatisation lancée par un push.",
-      "alt": ["`on: push` en tête de ce fichier GitHub Actions."],
-      "fact": "Un dépôt peut en avoir plusieurs : un pour les tests, un pour le déploiement, un planifié chaque nuit."
+      "answer": "BRANCH",
+      "clue": "Ligne de développement parallèle dans un dépôt.",
+      "alt": [
+        "`git switch -c feat/login` en crée une."
+      ],
+      "fact": "Des branches courtes évitent les gros conflits au moment de fusionner."
     },
     {
-      "answer": "PRODUCTION",
-      "clue": "Environnement où tournent les vrais utilisateurs.",
-      "alt": ["La « prod » : là où un bug coûte vraiment."],
-      "fact": "On n'y teste jamais en premier : une version y arrive après être passée par la recette."
+      "answer": "VERIFY",
+      "clue": "Phase Maven juste avant `install`, qui contrôle le paquet produit.",
+      "alt": [
+        "`mvn ___` : compile, teste, emballe et contrôle sans installer."
+      ],
+      "fact": "C'est la phase la plus utilisée en CI quand on n'a pas besoin d'installer l'artefact."
     },
     {
-      "answer": "RECETTE",
-      "clue": "Environnement de vérification, juste avant la mise en ligne (staging).",
-      "alt": ["Le client y valide la nouvelle version avant sa mise en ligne."],
-      "fact": "Plus elle ressemble à la vraie mise en ligne (données, config, versions), moins il y a de surprises."
+      "answer": "BUNDLE",
+      "clue": "Fichier unique qui rassemble le code JavaScript d'une application web.",
+      "alt": [
+        "Vite et webpack le produisent à partir de nombreux modules."
+      ],
+      "fact": "Le découper en morceaux accélère le premier affichage."
     },
     {
-      "answer": "DEVOPS",
-      "clue": "Culture qui rapproche développement et exploitation pour livrer plus souvent.",
-      "alt": ["Contraction de développement et opérations."],
-      "fact": "Le mot est né en 2009, avec les premières conférences DevOpsDays en Belgique."
+      "answer": "SCRUM",
+      "clue": "Cadre agile avec des sprints et une mêlée quotidienne.",
+      "alt": [
+        "Il prévoit un Product Owner, un ___ Master et des développeurs."
+      ],
+      "fact": "Son nom vient de la mêlée au rugby."
     },
     {
-      "answer": "BADGE",
-      "clue": "Petite image du README qui montre si la CI est verte ou rouge.",
-      "alt": ["« passing » en vert, tout en haut du README."],
-      "fact": "Il se met à jour à chaque exécution : un rouge visible de tous pousse l'équipe à réparer vite."
+      "answer": "URL",
+      "clue": "Adresse web complète d'une ressource.",
+      "alt": [
+        "`https://api.github.com/repos` en est une."
+      ],
+      "fact": "Un mot de passe glissé dedans finit souvent dans les journaux."
+    },
+    {
+      "answer": "GZIP",
+      "clue": "Format de compression d'un fichier, extension `.gz`.",
+      "alt": [
+        "L'archive `.tar.gz` est d'abord groupée par tar, puis passée à cet outil."
+      ],
+      "fact": "Les serveurs web l'utilisent aussi pour alléger les pages envoyées."
+    },
+    {
+      "answer": "OPS",
+      "clue": "L'équipe qui exploite et surveille les serveurs, face aux développeurs.",
+      "alt": [
+        "La moitié droite du mot DevOps."
+      ],
+      "fact": "Séparée du développement, elle recevait le code « par-dessus le mur »."
+    },
+    {
+      "answer": "RETRY",
+      "clue": "Relancer automatiquement une étape qui a échoué.",
+      "alt": [
+        "GitLab CI offre la clé `___: 2` pour un job."
+      ],
+      "fact": "Relancer masque parfois un test instable qu'il faudrait corriger."
+    },
+    {
+      "answer": "NPM",
+      "clue": "Gestionnaire de paquets livré avec Node.js.",
+      "alt": [
+        "`___ ci` installe exactement les versions du lockfile."
+      ],
+      "fact": "`ci` supprime d'abord `node_modules` : idéal pour la CI."
+    },
+    {
+      "answer": "CANCEL",
+      "clue": "Interrompre un run en cours avant la fin.",
+      "alt": [
+        "`___-in-progress: true` : arrêter le run devenu inutile."
+      ],
+      "fact": "Arrêter les runs périmés économise des minutes de CI."
     }
+  ],
+  "layout": [
+    "3 8 down RELEASE",
+    "9 1 across PIPELINE",
+    "16 2 across OUTAGE",
+    "0 0 across BOOLEAN",
+    "2 6 down PERMISSIONS",
+    "15 3 down BUMP",
+    "4 0 across CLEAN",
+    "6 2 across COMPILE",
+    "8 1 down UPDATE",
+    "18 0 across WRAPPER",
+    "3 10 down REPORT",
+    "8 8 across SETUP",
+    "3 2 down FETCH",
+    "2 12 down NOTES",
+    "17 7 across LINTER",
+    "10 12 down COMPILER",
+    "11 1 across ACTION",
+    "4 8 across EVENT",
+    "0 3 down LOG",
+    "14 10 down EXIT",
+    "13 0 down REVIEW",
+    "14 5 down BLAME",
+    "0 0 down BRANCH",
+    "8 4 down VERIFY",
+    "14 5 across BUNDLE",
+    "12 6 across SCRUM",
+    "12 9 down URL",
+    "2 3 across GZIP",
+    "6 10 across OPS",
+    "13 0 across RETRY",
+    "4 4 down NPM",
+    "12 7 down CANCEL"
   ]
 }

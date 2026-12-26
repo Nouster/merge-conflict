@@ -2,7 +2,7 @@
 mot: BASCULE
 titre: Bascule (switch)
 niveau: 2
-voir_aussi: [BLUEGREEN, ROLLBACK, DEPLOIEMENT]
+voir_aussi: [BLUEGREEN]
 docs:
   - titre: Martin Fowler – BlueGreenDeployment
     url: https://martinfowler.com/bliki/BlueGreenDeployment.html

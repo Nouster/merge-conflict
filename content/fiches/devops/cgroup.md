@@ -2,7 +2,7 @@
 mot: CGROUP
 titre: cgroups
 niveau: 2
-voir_aussi: [CONTENEUR, NAMESPACE, QUOTA]
+voir_aussi: [CONTENEUR]
 docs:
   - titre: Linux man-pages – cgroups(7)
     url: https://man7.org/linux/man-pages/man7/cgroups.7.html

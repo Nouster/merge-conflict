@@ -2,7 +2,7 @@
 mot: PLUGIN
 titre: Plugin Maven
 niveau: 1
-voir_aussi: [PHASE, POM, MAVEN]
+voir_aussi: [PHASE, POM]
 docs:
   - titre: Maven – Available Plugins
     url: https://maven.apache.org/plugins/index.html

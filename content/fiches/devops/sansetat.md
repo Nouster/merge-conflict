@@ -2,7 +2,7 @@
 mot: SANSETAT
 titre: Sans état (stateless)
 niveau: 2
-voir_aussi: [PROCESSUS, CONTENEUR, SCALABILITE]
+voir_aussi: [PROCESSUS, CONTENEUR]
 docs:
   - titre: The Twelve-Factor App – VI. Processus
     url: https://12factor.net/fr/processes

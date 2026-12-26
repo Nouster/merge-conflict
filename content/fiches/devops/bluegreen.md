@@ -2,7 +2,7 @@
 mot: BLUEGREEN
 titre: Déploiement blue-green
 niveau: 2
-voir_aussi: [DEPLOIEMENT, BASCULE, ROLLBACK]
+voir_aussi: [BASCULE]
 docs:
   - titre: Martin Fowler – BlueGreenDeployment
     url: https://martinfowler.com/bliki/BlueGreenDeployment.html

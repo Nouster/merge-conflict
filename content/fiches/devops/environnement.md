@@ -2,7 +2,7 @@
 mot: ENVIRONNEMENT
 titre: Environnement
 niveau: 2
-voir_aussi: [DEPLOIEMENT, VARIABLE, SERVEUR, SECRET]
+voir_aussi: [VARIABLE]
 docs:
   - titre: The Twelve-Factor App – Configuration
     url: https://12factor.net/fr/config

@@ -2,7 +2,7 @@
 mot: FEUVERT
 titre: Feu vert (approbation)
 niveau: 2
-voir_aussi: [DEPLOIEMENT, JOB, LIVRAISON]
+voir_aussi: [JOB, LIVRAISON]
 docs:
   - titre: GitHub Docs – Managing environments for deployment
     url: https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment

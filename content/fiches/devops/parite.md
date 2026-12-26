@@ -2,7 +2,7 @@
 mot: PARITE
 titre: Parité dev/prod (facteur X)
 niveau: 2
-voir_aussi: [DEV, PREPROD, PRODUCTION]
+voir_aussi: [DEV, PREPROD]
 docs:
   - titre: The Twelve-Factor App – X. Parité dev/prod
     url: https://12factor.net/fr/dev-prod-parity

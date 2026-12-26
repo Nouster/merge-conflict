@@ -2,7 +2,7 @@
 mot: USER
 titre: Instruction USER
 niveau: 2
-voir_aussi: [DOCKERFILE, CONTENEUR, SECRET]
+voir_aussi: [DOCKERFILE, CONTENEUR]
 docs:
   - titre: "Docker Docs – Dockerfile reference : USER"
     url: https://docs.docker.com/reference/dockerfile/#user

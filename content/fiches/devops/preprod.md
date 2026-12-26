@@ -1,8 +1,8 @@
 ---
 mot: PREPROD
 titre: Préproduction
-niveau: 1
-voir_aussi: [PRODUCTION, RECETTE, DEPLOIEMENT]
+niveau: 2
+voir_aussi: [LOCAL, REMOTE, STATIC]
 docs:
   - titre: Google SRE Workbook – Configuration Design
     url: https://sre.google/workbook/configuration-design/
