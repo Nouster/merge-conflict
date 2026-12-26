@@ -62,7 +62,9 @@ export function notionsSoundTests() {
     expect((await log(page)).music.track).toBe("home");
     expect((await heard(page)).loops).toBe(1); // jamais relancée
     await page.evaluate(() => (location.hash = "#/profil"));
-    await expect.poll(async () => (await log(page)).music.playing).toBe(false);
+    await mood(page).toBe("page"); // les menus du profil la gardent, étouffée
+    expect((await log(page)).music.track).toBe("home");
+    expect((await heard(page)).loops).toBe(1);
   });
 
   test("la musique suit la fiche, les questions et le git push", async ({ page }) => {
