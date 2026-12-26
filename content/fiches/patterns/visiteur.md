@@ -2,7 +2,7 @@
 mot: VISITEUR
 titre: Visiteur
 niveau: 3
-voir_aussi: [COMPOSITE, INTERPRETE, ITERATEUR]
+voir_aussi: ["COMPOSITE", "INTERPRETE"]
 docs:
   - titre: Refactoring.Guru – Visiteur
     url: https://refactoring.guru/fr/design-patterns/visitor

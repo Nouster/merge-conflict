@@ -2,7 +2,7 @@
 mot: ENTRANT
 titre: Port entrant
 niveau: 3
-voir_aussi: [HEXAGONALE, SORTANT, ADAPTATEUR]
+voir_aussi: ["HEXAGONALE", "SORTANT"]
 docs:
   - titre: Alistair Cockburn – Hexagonal Architecture
     url: https://alistair.cockburn.us/hexagonal-architecture/

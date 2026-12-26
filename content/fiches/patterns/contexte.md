@@ -1,8 +1,8 @@
 ---
 mot: CONTEXTE
 titre: Contexte
-niveau: 1
-voir_aussi: [PROBLEME, CONSEQUENCE, ETAT]
+niveau: 2
+voir_aussi: ["PROBLEME", "ETAT"]
 docs:
   - titre: Refactoring.Guru – Patron État
     url: https://refactoring.guru/fr/design-patterns/state

@@ -2,7 +2,7 @@
 mot: DECORATEUR
 titre: Décorateur
 niveau: 2
-voir_aussi: [PROXY, COMPOSITION, ADAPTATEUR]
+voir_aussi: ["PROXY", "COMPOSITION"]
 docs:
   - titre: Refactoring.Guru – Décorateur
     url: https://refactoring.guru/fr/design-patterns/decorator
