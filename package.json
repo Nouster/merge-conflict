@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "vite",
     "grids": "node scripts/generate.mjs",
+    "grids:plan": "node scripts/crossed.mjs plan",
+    "grids:place": "node scripts/crossed.mjs place",
     "grids:sql": "node scripts/grids-sql.mjs",
     "validate": "node scripts/validate.mjs",
     "check:changelog": "node scripts/check-changelog.mjs origin/develop",

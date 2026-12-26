@@ -97,6 +97,7 @@ Les exemples ne déclarent pas de classe `public` (chaque bloc est compilé seul
 npm install
 npm run dev        # serveur local
 npm run grids      # régénère les grilles depuis content/
+npm run grids:plan -- <branche>   # propose des grilles très croisées, sans rien changer (docs/grilles-croisees.md)
 npm run validate   # vérifie les grilles et les fiches
 npm run test:unit  # tests du validateur de fiches
 npm run build      # validation + typage + build dans dist/
