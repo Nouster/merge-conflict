@@ -2,7 +2,7 @@
 mot: BREAKPOINT
 titre: Point d'arrêt
 niveau: 1
-voir_aussi: [DEBUG, BUG, PRINTLN]
+voir_aussi: [DEBUG, PRINTLN]
 docs:
   - titre: IntelliJ IDEA – Breakpoints
     url: https://www.jetbrains.com/help/idea/using-breakpoints.html
