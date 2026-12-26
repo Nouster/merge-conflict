@@ -1,4 +1,4 @@
-// #585 Cherry-pick et courant doré, univers par univers : le code de la maquette validée. Chaque effet est une fonction du temps (ms).
+// #585 Cherry-pick, univers par univers : le code de la maquette validée. Chaque effet est une fonction du temps (ms).
 const TAU = Math.PI * 2, cl = (x) => Math.max(0, Math.min(1, x)), sg = (t, a, b) => cl((t - a) / (b - a)), lp = (a, b, k) => a + (b - a) * k;
 const io = (k) => k < 0.5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2, out = (k) => 1 - (1 - k) ** 3, back = (k) => 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2;
 const rnd = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };

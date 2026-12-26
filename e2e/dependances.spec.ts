@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { animations, climb, giftCell, goldWord, plan, sounds, spyAnimations } from "./dependances-helpers";
 import { open, solveWord } from "./helpers";
 
-// #585 Cherry-pick et courant doré
+// #585 Cherry-pick
 const p = plan();
 const WORLDS = ["git", "prod", "os98", "zero", "kernel", "silicium", "reseau", "ia", "quantique"];
 

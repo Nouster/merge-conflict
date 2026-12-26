@@ -1,4 +1,4 @@
-// #585 Cherry-pick et courant doré : parcours communs à l'ordinateur et au téléphone
+// #585 Cherry-pick : parcours communs à l'ordinateur et au téléphone
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
 import { allGrids, open, solveWord } from "./helpers";
