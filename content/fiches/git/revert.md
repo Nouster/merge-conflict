@@ -2,7 +2,7 @@
 mot: REVERT
 titre: git revert
 niveau: 1
-voir_aussi: [RESET, BISECT, CHERRYPICK]
+voir_aussi: [RESET, CHERRYPICK]
 docs:
   - titre: Documentation Git – git revert
     url: https://git-scm.com/docs/git-revert

@@ -2,7 +2,7 @@
 mot: CHECKS
 titre: Vérifications automatiques
 niveau: 2
-voir_aussi: [PROTECTION, APPROVER, DRAFT, MENTION]
+voir_aussi: [APPROVER, DRAFT, MENTION]
 docs:
   - titre: GitHub – Vérifications d'état
     url: https://docs.github.com/fr/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks

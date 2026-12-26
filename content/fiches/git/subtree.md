@@ -2,7 +2,7 @@
 mot: SUBTREE
 titre: Subtree
 niveau: 3
-voir_aussi: [SUBMODULE, MERGE]
+voir_aussi: [MERGE]
 docs:
   - titre: Atlassian – Git subtree
     url: https://www.atlassian.com/fr/git/tutorials/git-subtree
