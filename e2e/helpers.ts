@@ -60,7 +60,10 @@ export const cell = (page: Page, r: number, c: number) =>
 /** Sélectionne un mot et place le curseur sur sa première case. */
 export async function selectWord(page: Page, g: Grid, w: Word) {
   const idx = ordered(g).indexOf(w);
-  await page.locator(".clue-list li").nth(idx).click();
+  // Au doigt les listes sont masquées : on déclenche la sélection sans passer par l'affichage
+  const li = page.locator(".clue-list li").nth(idx);
+  if (await li.isVisible()) await li.click();
+  else await li.dispatchEvent("click");
   const first = cell(page, w.row, w.col);
   if (!(await first.evaluate((el) => el.classList.contains("selected")))) await first.click();
 }

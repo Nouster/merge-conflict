@@ -1,12 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { guessMystery, loadGrid, open, ordered, selectWord, solveWord } from "./helpers";
 
-// #68 Chaque étoile affiche sa condition dans la fenêtre de fin, et les règles les annoncent (#145 : un job de CI par condition)
+// #68 Chaque étoile affiche sa condition dans la fenêtre de fin, (#145 : un job de CI par condition)
 const g = loadGrid("poo", 1);
 
 test("trois checks : les trois jobs passent", async ({ page }) => {
   await open(page, g);
-  await expect(page.locator(".stars-rules")).toContainText("2 erreurs au plus");
   await guessMystery(page, g.mystery.answer);
   for (const w of ordered(g)) await solveWord(page, g, w);
   const end = page.locator("dialog.end");

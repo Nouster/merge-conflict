@@ -432,3 +432,10 @@ test("#599 toucher la grille abandonne la saisie du merge final", async ({ page 
   await expect(page.locator(".merge-bar")).toBeHidden();
   await expect(page.locator(".cluebar")).toBeVisible();
 });
+
+test("au doigt, ni règles ni listes de définitions sous la grille", async ({ page }) => {
+  await open(page, loadGrid("poo", 1));
+  await expect(page.locator(".side .rules")).toHaveCount(0);
+  for (const list of await page.locator(".clue-list").all()) await expect(list).toBeHidden();
+  await expect(page.locator(".log-wrap")).toBeVisible();
+});
