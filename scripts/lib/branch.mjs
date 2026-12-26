@@ -31,7 +31,7 @@ export function branchIssues(grids) {
     if (!src.title?.trim()) errors.push(`${id} : titre manquant`);
     else if (titles.has(src.title)) errors.push(`${id} : même titre que ${titles.get(src.title)}`);
     titles.set(src.title, id);
-    if (!src.dense) errors.push(`${id} : « "dense": true » manquant`);
+    if (!src.dense && !src.layout) errors.push(`${id} : « "dense": true » manquant`);
     const { mystery = {} } = src;
     for (const k of ["clue", "fact"]) if (!mystery[k]?.trim()) errors.push(`${id} : merge final sans « ${k} »`);
     if (src.words.some((w) => w.answer === mystery.answer)) errors.push(`${id} : le merge final ${mystery.answer} est déjà un mot de la grille`);
