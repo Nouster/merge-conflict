@@ -1,8 +1,8 @@
 ---
 mot: RELATION
 titre: Relation
-niveau: 2
-voir_aussi: [TUPLE, RELATIONNEL, TABLE]
+niveau: 1
+voir_aussi: [TUPLE, TABLE]
 docs:
   - titre: Wikipédia – Modèle relationnel
     url: https://fr.wikipedia.org/wiki/Mod%C3%A8le_relationnel

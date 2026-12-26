@@ -4,96 +4,301 @@
   "title": "Compter et trier",
   "branch": "feat/calculs",
   "seed": 12,
-  "dense": true,
   "mystery": {
-    "answer": "COUNT",
-    "clue": "Fonction qui renvoie le nombre de lignes d'un résultat.",
-    "fact": "`COUNT(*)` compte toutes les lignes, même celles qui contiennent des `NULL`."
+    "answer": "AGGREGATE",
+    "clue": "En anglais, résumer plusieurs lignes en une seule valeur.",
+    "fact": "PostgreSQL permet même d'écrire ses propres fonctions de ce genre."
   },
   "words": [
     {
-      "answer": "SUM",
-      "clue": "`SELECT ___(montant) FROM vente` : additionne tous les montants.",
-      "alt": ["Fonction qui donne le total d'une colonne de nombres."],
-      "fact": "Elle ignore les cases vides ; sur zéro ligne, elle renvoie `NULL` et pas 0."
+      "answer": "TABLE",
+      "clue": "Ensemble de lignes qui ont toutes les mêmes colonnes.",
+      "alt": [
+        "`ALTER ___ client ADD tel TEXT;`"
+      ],
+      "fact": "Dans la théorie de Codd on parle de relation, d'où le mot relationnel."
     },
     {
-      "answer": "AVG",
-      "clue": "`SELECT ___(note) FROM eleve` : la moyenne des notes.",
-      "alt": ["Fonction qui renvoie la moyenne d'une colonne de nombres."],
-      "fact": "Son nom vient de l'anglais « average » ; les cases vides ne comptent pas dans le calcul."
+      "answer": "FROM",
+      "clue": "Mot-clé qui indique la table lue.",
+      "alt": [
+        "`SELECT nom ___ client;`"
+      ],
+      "fact": "Bien qu'écrit après SELECT, il est évalué en premier."
+    },
+    {
+      "answer": "UPDATE",
+      "clue": "Mot-clé qui modifie des lignes existantes.",
+      "alt": [
+        "`___ client SET ville = 'Nice';`"
+      ],
+      "fact": "PostgreSQL écrit une nouvelle version de la ligne et garde un temps l'ancienne."
+    },
+    {
+      "answer": "ALTER",
+      "clue": "Mot-clé qui change la structure d'un objet existant.",
+      "alt": [
+        "`___ TABLE t RENAME TO u;`"
+      ],
+      "fact": "Sur une grosse table, certaines modifications bloquent les écritures un moment."
+    },
+    {
+      "answer": "RENAME",
+      "clue": "Changer le nom d'une table ou d'une colonne.",
+      "alt": [
+        "`ALTER TABLE t ___ COLUMN a TO b;`"
+      ],
+      "fact": "Le code qui utilise l'ancien nom casse aussitôt : on procède par étapes."
+    },
+    {
+      "answer": "SCHEMA",
+      "clue": "Espace de noms qui regroupe des tables dans une base.",
+      "alt": [
+        "`SELECT * FROM public.client;` : `public` est un ___."
+      ],
+      "fact": "Deux d'entre eux peuvent contenir chacun une table du même nom."
+    },
+    {
+      "answer": "FOREIGN",
+      "clue": "Premier mot de la contrainte qui relie une table à une autre.",
+      "alt": [
+        "`___ KEY (client_id) REFERENCES client`"
+      ],
+      "fact": "On pense souvent à tort qu'elle crée un index : PostgreSQL ne le fait pas."
+    },
+    {
+      "answer": "RELATION",
+      "clue": "Nom théorique d'une table dans le modèle de Codd.",
+      "alt": [
+        "`ERROR: ___ \"clinet\" does not exist`"
+      ],
+      "fact": "PostgreSQL emploie encore ce terme dans ses messages d'erreur."
+    },
+    {
+      "answer": "DATA",
+      "clue": "En anglais, les informations que la base conserve.",
+      "alt": [
+        "`INSERT`, `UPDATE` : le `___ Manipulation Language`."
+      ],
+      "fact": "On distingue ces informations de leur description, appelée métadonnées."
+    },
+    {
+      "answer": "NUMBER",
+      "clue": "Type numérique d'Oracle, entier ou à virgule.",
+      "alt": [
+        "Oracle : `prix ___(8,2)`"
+      ],
+      "fact": "Oracle n'a qu'un seul grand type pour presque tous les nombres."
+    },
+    {
+      "answer": "VARCHAR",
+      "clue": "Type de texte de longueur variable, avec une limite.",
+      "alt": [
+        "`nom ___(50)`"
+      ],
+      "fact": "Dépasser la limite provoque une erreur dans PostgreSQL, sans coupure silencieuse."
+    },
+    {
+      "answer": "STRING",
+      "clue": "En anglais, une chaîne de caractères.",
+      "alt": [
+        "`____AGG(nom, ', ')`"
+      ],
+      "fact": "En SQL, elle s'écrit entre apostrophes."
+    },
+    {
+      "answer": "LENGTH",
+      "clue": "Fonction qui donne le nombre de caractères d'un texte.",
+      "alt": [
+        "`SELECT ___('SQL'); -- 3`"
+      ],
+      "fact": "Dans MySQL, elle compte des octets : un é en UTF-8 en vaut deux."
+    },
+    {
+      "answer": "TIME",
+      "clue": "Type qui garde une heure, sans le jour.",
+      "alt": [
+        "`ouverture ___ -- '08:30'`"
+      ],
+      "fact": "Pour un instant précis dans le monde, il faut un horodatage avec fuseau."
+    },
+    {
+      "answer": "EQUAL",
+      "clue": "En anglais, « égal » : ce que teste le signe `=`.",
+      "alt": [
+        "`NOT ___` s'écrit `<>` en SQL."
+      ],
+      "fact": "SQL teste l'égalité avec un seul signe =, pas deux."
+    },
+    {
+      "answer": "BETWEEN",
+      "clue": "Opérateur qui teste un intervalle, bornes comprises.",
+      "alt": [
+        "`WHERE age ___ 18 AND 25`"
+      ],
+      "fact": "Avec des dates qui ont une heure, la borne haute surprend souvent."
     },
     {
       "answer": "MIN",
-      "clue": "`SELECT ___(prix) FROM produit` : le prix le plus bas.",
-      "alt": ["Fonction qui renvoie la plus petite valeur d'une colonne."],
-      "fact": "Sur du texte, elle renvoie le premier mot dans l'ordre alphabétique."
-    },
-    {
-      "answer": "MAX",
-      "clue": "`SELECT ___(date_commande) FROM commande` : la commande la plus récente.",
-      "alt": ["Fonction qui renvoie la plus grande valeur d'une colonne."],
-      "fact": "Elle marche aussi sur des dates et du texte, pas seulement sur des nombres."
-    },
-    {
-      "answer": "ROUND",
-      "clue": "`___(prix * 1.2, 2)` : arrondit le prix TTC à deux décimales.",
-      "alt": ["Fonction qui arrondit un nombre au nombre de décimales demandé."],
-      "fact": "Sans second argument, elle arrondit à l'entier le plus proche."
-    },
-    {
-      "answer": "ASC",
-      "clue": "`ORDER BY nom ___` : du plus petit au plus grand, de A à Z.",
-      "alt": ["Sens de tri croissant : c'est celui qu'on obtient quand on n'en précise aucun."],
-      "fact": "Comme c'est le sens par défaut, on l'écrit surtout pour être explicite."
-    },
-    {
-      "answer": "DESC",
-      "clue": "`ORDER BY prix ___` : les plus chers en premier.",
-      "alt": ["Mot-clé qui trie du plus grand au plus petit."],
-      "fact": "Il ne vaut que pour la colonne qu'il suit : `ORDER BY a DESC, b` trie `b` en croissant."
-    },
-    {
-      "answer": "OFFSET",
-      "clue": "`LIMIT 10 ___ 20` : saute les 20 premières lignes puis en garde 10.",
-      "alt": ["Mot-clé qui ignore un nombre de lignes au début du résultat, pour afficher une page."],
-      "fact": "Sur une grande table, sauter beaucoup de lignes reste lent : la base les lit quand même."
-    },
-    {
-      "answer": "SELECT",
-      "clue": "`___ AVG(prix) FROM produit` : une requête qui renvoie une seule valeur.",
-      "alt": ["Le mot-clé de lecture : on y place colonnes, calculs et fonctions à afficher."],
-      "fact": "On peut y calculer : `prix * 1.2` y donne une colonne qui n'existe pas dans la table."
-    },
-    {
-      "answer": "DISTINCT",
-      "clue": "`COUNT(___ ville)` : compte les villes différentes, sans doublon.",
-      "alt": ["Mot-clé qui ne garde qu'un exemplaire de chaque valeur."],
-      "fact": "Dans un comptage, il change tout : 100 clients, mais peut-être 12 villes."
+      "clue": "Fonction qui donne la plus petite valeur.",
+      "alt": [
+        "`SELECT ___(prix) FROM produit;`"
+      ],
+      "fact": "Elle marche aussi sur du texte et des dates."
     },
     {
       "answer": "LIMIT",
-      "clue": "`ORDER BY score DESC ___ 10` : le top 10 des scores.",
-      "alt": ["Mot-clé qui fixe le nombre maximum de lignes renvoyées."],
-      "fact": "Il s'applique en dernier, après le tri : sinon le top 10 serait au hasard."
+      "clue": "Clause qui plafonne le nombre de lignes renvoyées.",
+      "alt": [
+        "`SELECT * FROM log ___ 10;`"
+      ],
+      "fact": "Sans tri, les lignes retenues peuvent changer d'une exécution à l'autre."
     },
     {
-      "answer": "COLONNE",
-      "clue": "`ORDER BY` en prend une ou plusieurs pour décider de l'ordre des lignes.",
-      "alt": ["Ce que l'on donne à `SUM` ou `AVG` entre parenthèses : `AVG(prix)`."],
-      "fact": "On peut trier sur elle même si on ne l'affiche pas."
+      "answer": "FIRST",
+      "clue": "Mot qui place en tête, par exemple les valeurs absentes dans un tri.",
+      "alt": [
+        "`ORDER BY x NULLS ___`"
+      ],
+      "fact": "La forme standard de LIMIT s'écrit d'ailleurs FETCH … ROWS ONLY."
     },
     {
-      "answer": "LIGNE",
-      "clue": "Une fonction comme `SUM` en résume des centaines en un seul résultat.",
-      "alt": ["Un enregistrement : sans regroupement, `AVG` les rassemble toutes en une seule."],
-      "fact": "`LIMIT 1` n'en renvoie qu'une, même quand plusieurs sont à égalité."
+      "answer": "LAST",
+      "clue": "En anglais, « dernier » : la fin d'un résultat trié.",
+      "alt": [
+        "`ORDER BY x NULLS ___`"
+      ],
+      "fact": "Pour obtenir la dernière ligne, on inverse le tri et on en garde une."
     },
     {
-      "answer": "WHERE",
-      "clue": "`SELECT AVG(prix) FROM produit ___ stock > 0` : moyenne des produits en stock.",
-      "alt": ["Clause qui écarte des lignes avant le calcul d'un total ou d'une moyenne."],
-      "fact": "Le filtre passe avant le calcul : la moyenne ne voit que les lignes gardées."
+      "answer": "FETCH",
+      "clue": "Verbe qui va lire les lignes suivantes d'un résultat.",
+      "alt": [
+        "`___ NEXT 5 ROWS ONLY`"
+      ],
+      "fact": "Lire par petits paquets évite de charger un million de lignes en mémoire."
+    },
+    {
+      "answer": "WRITE",
+      "clue": "En anglais, modifier des données, par opposition à les lire.",
+      "alt": [
+        "WAL signifie `___-Ahead Log`."
+      ],
+      "fact": "La base note d'abord le changement dans un journal avant de toucher les fichiers."
+    },
+    {
+      "answer": "SAVE",
+      "clue": "Verbe anglais courant pour enregistrer, qui commence le nom d'un point de reprise.",
+      "alt": [
+        "`___POINT avant_suppr;`"
+      ],
+      "fact": "Ce point permet d'annuler une partie d'une transaction sans tout perdre."
+    },
+    {
+      "answer": "DELETION",
+      "clue": "Retrait de lignes d'une table.",
+      "alt": [
+        "`ON ___ CASCADE` se dit en SQL `ON DELETE`."
+      ],
+      "fact": "Beaucoup d'applications marquent la ligne comme effacée au lieu de la retirer."
+    },
+    {
+      "answer": "SCRIPT",
+      "clue": "Fichier qui enchaîne plusieurs commandes à lancer.",
+      "alt": [
+        "`psql -f migration.sql` exécute un ___."
+      ],
+      "fact": "Le versionner avec le code permet de rejouer l'évolution de la base."
+    },
+    {
+      "answer": "CLIENT",
+      "clue": "Programme qui envoie des requêtes au serveur.",
+      "alt": [
+        "`psql` est un ___ de PostgreSQL."
+      ],
+      "fact": "Il peut tourner sur une autre machine que le serveur."
+    },
+    {
+      "answer": "SOFTWARE",
+      "clue": "En anglais, un logiciel.",
+      "alt": [
+        "Un SGBD est un ___ de gestion de données."
+      ],
+      "fact": "PostgreSQL et MariaDB sont des logiciels libres."
+    },
+    {
+      "answer": "HOST",
+      "clue": "Machine sur laquelle tourne le serveur.",
+      "alt": [
+        "`psql -h db.local` : `-h` désigne le ___."
+      ],
+      "fact": "La valeur localhost désigne votre propre machine."
+    },
+    {
+      "answer": "POSTGRES",
+      "clue": "Surnom courant de la base libre à l'éléphant.",
+      "alt": [
+        "`docker run ___:17`"
+      ],
+      "fact": "Il vient du projet Ingres, dont il devait être le successeur."
+    },
+    {
+      "answer": "SQLITE",
+      "clue": "Base qui tient dans un fichier, sans serveur.",
+      "alt": [
+        "`___3 app.db`"
+      ],
+      "fact": "On la trouve dans la plupart des téléphones et des navigateurs."
+    },
+    {
+      "answer": "DBEAVER",
+      "clue": "Outil libre et gratuit à l'emblème de castor pour explorer des bases.",
+      "alt": [
+        "`sudo snap install ___-ce`"
+      ],
+      "fact": "Il se connecte à presque toute base disposant d'un pilote JDBC."
+    },
+    {
+      "answer": "RELATIONAL",
+      "clue": "Qualifie une base faite de tables liées entre elles.",
+      "alt": [
+        "`R` de RDBMS."
+      ],
+      "fact": "Ce modèle a été décrit par Edgar F. Codd en 1970."
     }
+  ],
+  "layout": [
+    "5 5 down NUMBER",
+    "1 3 down VARCHAR",
+    "7 2 across FROM",
+    "2 0 across DBEAVER",
+    "0 6 down FIRST",
+    "15 5 across DELETION",
+    "15 5 down DATA",
+    "6 5 across UPDATE",
+    "11 6 down WRITE",
+    "9 0 across BETWEEN",
+    "0 4 across SOFTWARE",
+    "13 12 down LENGTH",
+    "0 1 down TABLE",
+    "4 0 across FETCH",
+    "5 10 down RELATION",
+    "5 8 down SAVE",
+    "0 11 down EQUAL",
+    "10 8 down TIME",
+    "0 9 down ALTER",
+    "17 7 across SCRIPT",
+    "17 0 across CLIENT",
+    "11 3 down POSTGRES",
+    "14 0 across HOST",
+    "13 3 across SQLITE",
+    "8 7 across RENAME",
+    "5 12 down FOREIGN",
+    "3 6 across SCHEMA",
+    "8 1 down RELATIONAL",
+    "14 10 down LIMIT",
+    "15 7 down LAST",
+    "10 7 across STRING",
+    "12 8 across MIN"
   ]
 }

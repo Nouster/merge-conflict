@@ -2,7 +2,7 @@
 mot: VALUES
 titre: VALUES
 niveau: 1
-voir_aussi: [INSERT, DEFAULT, COLONNE]
+voir_aussi: [INSERT, DEFAULT]
 docs:
   - titre: Documentation SQLite – INSERT
     url: https://www.sqlite.org/lang_insert.html

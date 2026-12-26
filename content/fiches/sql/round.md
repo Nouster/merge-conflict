@@ -1,8 +1,8 @@
 ---
 mot: ROUND
 titre: ROUND
-niveau: 1
-voir_aussi: [AVG, ENTIER]
+niveau: 2
+voir_aussi: [AVG]
 docs:
   - titre: Documentation SQLite – Fonctions de base
     url: https://www.sqlite.org/lang_corefunc.html#round

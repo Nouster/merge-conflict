@@ -1,8 +1,8 @@
 ---
 mot: OFFSET
 titre: OFFSET
-niveau: 1
-voir_aussi: [LIMIT, ASC]
+niveau: 3
+voir_aussi: [LIMIT]
 docs:
   - titre: Documentation SQLite – SELECT (LIMIT et OFFSET)
     url: https://www.sqlite.org/lang_select.html#limitoffset

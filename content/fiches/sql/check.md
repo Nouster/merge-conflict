@@ -1,7 +1,7 @@
 ---
 mot: CHECK
 titre: CHECK
-niveau: 2
+niveau: 1
 voir_aussi: [CONTRAINTE, DOMAINE, BOOLEEN]
 docs:
   - titre: Documentation SQLite – CREATE TABLE (CHECK)

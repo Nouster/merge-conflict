@@ -1,8 +1,8 @@
 ---
 mot: SCHEMA
 titre: Schéma
-niveau: 2
-voir_aussi: [TABLE, COLONNE, CONTRAINTE, VUE]
+niveau: 1
+voir_aussi: [TABLE, CONTRAINTE, VUE]
 docs:
   - titre: Documentation PostgreSQL – Schemas
     url: https://www.postgresql.org/docs/current/ddl-schemas.html
