@@ -54,7 +54,7 @@
       "row": 1,
       "col": 7,
       "answer": "DEBUG",
-      "clue": "Pour un test instable, on relance cent fois en local afin de le ___ avec des journaux.",
+      "clue": "Test instable : on le relance cent fois, journaux activés. Une séance de ___.",
       "alt": [
         "Chercher et corriger la raison d'un défaut."
       ],

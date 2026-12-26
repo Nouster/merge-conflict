@@ -223,7 +223,7 @@
       "answer": "LOCAL",
       "clue": "Se dit de la copie sur ton disque, par opposition à celle du serveur.",
       "alt": [
-        "Une branche pas encore poussée est ___."
+        "Se dit d'une branche pas encore poussée : elle n'existe que sur ta machine."
       ],
       "fact": "Un commit qui reste là n'est pas sauvegardé ailleurs : un `push` le partage."
     },
@@ -285,7 +285,7 @@
       "alt": [
         "`git ___ v1.4.0`"
       ],
-      "fact": "Une ___ annotée (-a) garde son auteur, sa date et un message."
+      "fact": "Un tag annoté (-a) garde son auteur, sa date et un message."
     },
     {
       "number": 7,
@@ -293,9 +293,9 @@
       "row": 2,
       "col": 12,
       "answer": "VERSIONING",
-      "clue": "Suivre l'évolution d'un fichier en gardant chaque état : le ___ (en anglais).",
+      "clue": "Suivre l'évolution d'un fichier en gardant chaque état (mot anglais).",
       "alt": [
-        "Ce que fait Git : la gestion de versions, ou « ___ »."
+        "Mot anglais pour ce que fait Git : la gestion de versions."
       ],
       "fact": "Avant Git, on copiait souvent les dossiers : « projet_v2_final »."
     },
@@ -309,7 +309,7 @@
       "alt": [
         "`--all` ou `-m` en sont."
       ],
-      "fact": "Une ___ courte s'écrit avec un seul tiret."
+      "fact": "Une option courte s'écrit avec un seul tiret."
     },
     {
       "number": 11,
@@ -319,9 +319,9 @@
       "answer": "INVITE",
       "clue": "Donner accès à un projet à quelqu'un, qui devra accepter.",
       "alt": [
-        "Avant qu'un collègue puisse pousser, il faut l'___."
+        "Verbe anglais : ajouter un collègue à son dépôt en lui envoyant une demande d'accès."
       ],
-      "fact": "Une ___ GitHub en attente expire au bout de 7 jours."
+      "fact": "Une invitation GitHub en attente expire au bout de 7 jours."
     },
     {
       "number": 12,
@@ -333,7 +333,7 @@
       "alt": [
         "On peut fermer les anciennes depuis les réglages de GitHub."
       ],
-      "fact": "Une ___ ouverte sur une machine inconnue doit être révoquée."
+      "fact": "Une session ouverte sur une machine inconnue doit être révoquée."
     },
     {
       "number": 15,
@@ -377,7 +377,7 @@
       "row": 9,
       "col": 5,
       "answer": "TREE",
-      "clue": "Les fichiers tels que tu les vois et les modifies sur ton disque : l'___ de travail.",
+      "clue": "Working ___ : les fichiers tels que tu les vois et les modifies sur ton disque.",
       "alt": [
         "Dossier où tu modifies tes fichiers, à côté de `.git`."
       ],

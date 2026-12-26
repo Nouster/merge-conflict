@@ -122,7 +122,7 @@
       "alt": [
         "Les remotes sont stockés dans `.git/___`, sous `[remote \"origin\"]`."
       ],
-      "fact": "`git ___ --list --show-origin` dit de quel fichier vient chaque réglage."
+      "fact": "`git config --list --show-origin` dit de quel fichier vient chaque réglage."
     },
     {
       "number": 16,

@@ -238,7 +238,7 @@
       "alt": [
         "`git ___ pull --prefix=lib <url> main`"
       ],
-      "fact": "Mettre à jour demande `git ___ pull`, plus lourd à manier qu'une simple version épinglée."
+      "fact": "Mettre à jour demande `git subtree pull`, plus lourd à manier qu'une simple version épinglée."
     },
     {
       "number": 16,

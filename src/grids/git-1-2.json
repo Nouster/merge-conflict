@@ -102,7 +102,7 @@
       "alt": [
         "Le filtre `is:___` liste les tickets refermés."
       ],
-      "fact": "Un ticket ___ peut être rouvert : rien n'est perdu."
+      "fact": "Un ticket fermé peut être rouvert : rien n'est perdu."
     },
     {
       "number": 11,
@@ -148,7 +148,7 @@
       "answer": "CONTRIBUTE",
       "clue": "Participer à un projet en proposant un changement, même sans droit d'écriture.",
       "alt": [
-        "Fork, branche, demande de fusion : les trois étapes pour ___ à un projet ouvert."
+        "Verbe anglais : participer à un projet ouvert avec un fork, une branche, puis une demande de fusion."
       ],
       "fact": "Un fichier `CONTRIBUTING.md` explique souvent comment s'y prendre."
     },
@@ -162,7 +162,7 @@
       "alt": [
         "`- [ ]` crée une ___ list."
       ],
-      "fact": "GitHub affiche l'avancement, comme « 3 of 5 ___s »."
+      "fact": "GitHub affiche l'avancement, comme « 3 of 5 tasks »."
     },
     {
       "number": 23,
@@ -234,7 +234,7 @@
       "alt": [
         "Afficher l'historique des commits."
       ],
-      "fact": "`git ___ --graph` dessine les branches avec des traits dans le terminal."
+      "fact": "`git log --graph` dessine les branches avec des traits dans le terminal."
     },
     {
       "number": 3,
@@ -306,7 +306,7 @@
       "alt": [
         "Sigle anglais court d'une application."
       ],
-      "fact": "Une GitHub ___ demande des droits précis, dépôt par dépôt."
+      "fact": "Une GitHub App demande des droits précis, dépôt par dépôt."
     },
     {
       "number": 14,
@@ -426,7 +426,7 @@
       "alt": [
         "Ce qu'on corrige dans une branche `fix/…`."
       ],
-      "fact": "___ est l'une des étiquettes créées d'office sur un nouveau dépôt GitHub."
+      "fact": "`bug` est l'une des étiquettes créées d'office sur un nouveau dépôt GitHub."
     }
   ]
 }

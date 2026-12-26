@@ -11,7 +11,7 @@
   "mystery": {
     "answer": "EXPLAIN",
     "clue": "Mot-clé qui montre le plan d'exécution d'une requête, sans la lancer.",
-    "fact": "En SQLite, `___ QUERY PLAN` dit si la base lit toute la table ou passe par un index.",
+    "fact": "En SQLite, `EXPLAIN QUERY PLAN` dit si la base lit toute la table ou passe par un index.",
     "cells": [
       [
         2,
@@ -150,7 +150,7 @@
       "alt": [
         "Numéro caché de chaque ligne SQLite ; une clé `INTEGER PRIMARY KEY` en est l'alias."
       ],
-      "fact": "Une table `WITHOUT ___` range plutôt ses lignes selon la clé primaire."
+      "fact": "Une table `WITHOUT ROWID` range plutôt ses lignes selon la clé primaire."
     },
     {
       "number": 1,
