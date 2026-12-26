@@ -2,7 +2,7 @@
 mot: RECURSIVE
 titre: WITH RECURSIVE
 niveau: 3
-voir_aussi: [WITH, AUTOJOINTURE, LIMIT]
+voir_aussi: [WITH, LIMIT]
 docs:
   - titre: Documentation SQLite – WITH RECURSIVE
     url: https://www.sqlite.org/lang_with.html#recursive_common_table_expressions
