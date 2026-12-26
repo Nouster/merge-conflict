@@ -1,7 +1,7 @@
 ---
 mot: ACCEPT
 titre: En-tête Accept
-niveau: 3
+niveau: 2
 voir_aussi: [MIME, GZIP, CORS]
 docs:
   - titre: MDN – Accept

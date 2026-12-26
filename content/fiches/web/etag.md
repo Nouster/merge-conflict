@@ -1,7 +1,7 @@
 ---
 mot: ETAG
 titre: ETag
-niveau: 3
+niveau: 2
 voir_aussi: [CACHE, CDN, IDEMPOTENT]
 docs:
   - titre: MDN – ETag

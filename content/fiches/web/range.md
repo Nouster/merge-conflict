@@ -2,7 +2,7 @@
 mot: RANGE
 titre: En-tête Range
 niveau: 2
-voir_aussi: [ENTETE, STATUT]
+voir_aussi: [STATUT]
 docs:
   - titre: MDN – Requêtes de plage HTTP
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Range_requests

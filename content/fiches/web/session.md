@@ -1,7 +1,7 @@
 ---
 mot: SESSION
 titre: Session
-niveau: 2
+niveau: 3
 voir_aussi: [COOKIE, STATELESS]
 docs:
   - titre: MDN – Cookies HTTP (gestion de session)

@@ -1,8 +1,8 @@
 ---
 mot: BROTLI
 titre: Brotli
-niveau: 3
-voir_aussi: [GZIP, POIDS, NEGOCIATION]
+niveau: 2
+voir_aussi: [GZIP, POIDS]
 docs:
   - titre: MDN – Content-Encoding
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Content-Encoding

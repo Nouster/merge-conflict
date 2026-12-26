@@ -4,108 +4,77 @@
   "title": "Coder une API en Java",
   "branch": "feat/java",
   "seed": 3,
-  "dense": true,
   "mystery": {
-    "answer": "CONTROLEUR",
-    "clue": "Classe Spring qui reçoit les requêtes HTTP et renvoie les réponses.",
-    "fact": "Il reste mince : il traduit HTTP et délègue le travail à un service."
+    "answer": "CONTROLLER",
+    "clue": "Classe Spring qui reçoit les requêtes HTTP et délègue la logique au service",
+    "fact": "Spring 4 a introduit @RestController, qui évite d'ajouter @ResponseBody à chaque méthode."
   },
   "words": [
-    {
-      "answer": "GETMAPPING",
-      "clue": "`@___(\"/livres/{id}\")` : cette méthode répond aux lectures.",
-      "alt": ["Annotation Spring qui relie une méthode à une adresse en lecture."],
-      "fact": "Elle a des sœurs pour chaque méthode : Post, Put, Patch et Delete."
-    },
-    {
-      "answer": "REQUESTBODY",
-      "clue": "`@___ Livre livre` : Spring remplit ce paramètre avec le JSON reçu.",
-      "alt": ["Annotation qui lit le corps de la requête et le transforme en objet."],
-      "fact": "Sans elle, Spring cherche les valeurs dans les paramètres de l'adresse."
-    },
-    {
-      "answer": "NOTNULL",
-      "clue": "`@___ String titre` : la valeur doit être fournie.",
-      "alt": ["Contrainte de validation qui refuse une valeur absente."],
-      "fact": "Combinée à `@Valid`, elle fait répondre 400 sans écrire un seul `if`."
-    },
-    {
-      "answer": "JACKSON",
-      "clue": "Bibliothèque qui transforme objets Java et JSON dans Spring.",
-      "alt": ["Son `ObjectMapper` lit et écrit le JSON."],
-      "fact": "Le nom vient de Michael Jackson, choisi pour rimer avec JSON… à peu près."
-    },
-    {
-      "answer": "HTTPCLIENT",
-      "clue": "Classe du JDK, depuis Java 11, pour appeler une autre API.",
-      "alt": ["`java.net.http` : sa classe principale pour appeler une API sans bibliothèque."],
-      "fact": "Elle sait parler HTTP/2 et faire des appels asynchrones."
-    },
-    {
-      "answer": "RESTCLIENT",
-      "clue": "Client HTTP de Spring 6.1, à l'écriture fluide : `.get().uri(…).retrieve()`.",
-      "alt": ["Successeur moderne de RestTemplate pour appeler une API depuis Spring."],
-      "fact": "Il partage sa configuration avec le WebClient réactif."
-    },
-    {
-      "answer": "VALID",
-      "clue": "`@___ Livre livre` en paramètre : faire vérifier les contraintes.",
-      "alt": ["Annotation qui fait vérifier les contraintes d'un objet reçu."],
-      "fact": "Elle vient de Jakarta Bean Validation, pas de Spring."
-    },
-    {
-      "answer": "JSONIGNORE",
-      "clue": "`@___ private String motDePasse;` : ce champ ne sort jamais.",
-      "alt": ["Annotation qui retire un champ du JSON produit."],
-      "fact": "Un DTO dédié est souvent plus sûr que de cacher des champs un à un."
-    },
-    {
-      "answer": "ADVICE",
-      "clue": "`@Controller___` : la classe qui gère les erreurs de tous les contrôleurs.",
-      "alt": ["`@RestController___` : un seul endroit pour traduire les exceptions en codes HTTP."],
-      "fact": "Il évite de répéter des `try/catch` dans chaque méthode."
-    },
-    {
-      "answer": "TOMCAT",
-      "clue": "Serveur web embarqué par défaut dans une appli Spring Boot.",
-      "alt": ["Le chat de la fondation Apache qui écoute sur le port 8080."],
-      "fact": "Il existe depuis 1999 ; Jetty et Undertow sont ses concurrents."
-    },
-    {
-      "answer": "SERIALISER",
-      "clue": "Spring le fait quand une méthode renvoie un objet : il devient du JSON.",
-      "alt": ["Transformer un objet en texte pour la réponse."],
-      "fact": "Un cycle entre deux objets fait boucler ce processus à l'infini."
-    },
-    {
-      "answer": "CRUD",
-      "clue": "Les quatre opérations qu'un contrôleur expose le plus souvent.",
-      "alt": ["Sigle des quatre opérations de données : Create, Read, Update, Delete."],
-      "fact": "Une API qui ne fait que ça ressemble souvent trop à sa base de données."
-    },
-    {
-      "answer": "PUT",
-      "clue": "`@___Mapping(\"/livres/{id}\")` : remplacer un livre entier.",
-      "alt": ["Méthode HTTP de remplacement complet."],
-      "fact": "Rejouée deux fois, elle donne le même résultat."
-    },
-    {
-      "answer": "PATCH",
-      "clue": "`@___Mapping` : modifier quelques champs seulement.",
-      "alt": ["Méthode HTTP de modification partielle."],
-      "fact": "Son format le plus simple, le « merge patch », envoie juste les champs changés."
-    },
-    {
-      "answer": "QUERY",
-      "clue": "`@RequestParam` lit les paramètres de cette partie de l'adresse.",
-      "alt": ["La partie `?page=2&taille=20` d'une adresse."],
-      "fact": "Ses valeurs arrivent toujours en texte : Spring les convertit."
-    },
-    {
-      "answer": "CREE",
-      "clue": "`ResponseEntity.created(uri)` renvoie ce statut.",
-      "alt": ["201 : ce que répond une méthode POST réussie."],
-      "fact": "Avec lui, le client connaît l'adresse du nouvel élément."
-    }
+    {"answer": "RETRY", "clue": "Relancer automatiquement un appel qui a échoué à cause d'une erreur passagère", "alt": ["Nouvel essai après échec d'un appel réseau, souvent espacé par un backoff"], "fact": "Un backoff exponentiel double l'attente entre deux essais pour ne pas accabler un service en difficulté."},
+    {"answer": "PROFILE", "clue": "Ensemble nommé de réglages activé selon l'environnement (dev, prod…) dans Spring ou Maven", "alt": ["Réglages propres à un environnement, sélectionnés au lancement par un paramètre"], "fact": "Dans Spring Boot, plusieurs profils peuvent être actifs en même temps, séparés par des virgules."},
+    {"answer": "CONSUMES", "clue": "Annotation JAX-RS qui déclare le type MIME accepté en entrée d'une méthode", "alt": ["Déclare le Content-Type attendu dans la requête, à l'opposé de @Produces"], "fact": "Sans @Consumes, une méthode JAX-RS accepte n'importe quel type de corps de requête."},
+    {"answer": "JETTY", "clue": "Serveur HTTP et conteneur de servlets Java, léger et embarquable", "alt": ["Serveur Eclipse, souvent embarqué dans l’application plutôt qu’installé à part"], "fact": "Jetty peut tourner dans un simple programme Java, sans installer de serveur séparé."},
+    {"answer": "CONFIG", "clue": "Ensemble des réglages d'une application, chargés au démarrage (ports, bases, clés)", "alt": ["Fichier de réglages séparé du code, comme application.yml ou web.xml"], "fact": "Spring Boot peut lire ses réglages dans des variables d'environnement, qui l'emportent sur le fichier application.yml."},
+    {"answer": "ENTITY", "clue": "Classe Java mappée sur une table de base de données, dont chaque ligne devient un objet", "alt": ["Objet persistant, identifié par une clé primaire et géré couramment par JPA"], "fact": "JPA exige un constructeur sans argument sur une entité, sinon le chargement échoue."},
+    {"answer": "INJECT", "clue": "Fournir automatiquement une dépendance à une classe, sans la créer soi-même", "alt": ["Relier un bean à ses collaborateurs au démarrage, confié au conteneur IoC"], "fact": "L'annotation @Inject est définie par la spécification JSR-330, partagée par Spring et Jakarta CDI."},
+    {"answer": "WEBCLIENT", "clue": "Client HTTP réactif et non bloquant de Spring, qui remplace RestTemplate", "alt": ["Client HTTP de Spring fondé sur Reactor, qui renvoie des Mono ou des Flux"], "fact": "Spring présente RestTemplate comme étant en mode maintenance, au profit de WebClient."},
+    {"answer": "PLAN", "clue": "Racine d'un test de charge JMeter, qui contient les requêtes HTTP à rejouer", "alt": ["Élément racine d'un test JMeter : groupes de threads, requêtes et listeners"], "fact": "Un Test Plan JMeter s'enregistre dans un fichier .jmx, qui est du XML."},
+    {"answer": "NETTY", "clue": "Framework Java de réseau asynchrone et événementiel, base de nombreux serveurs", "alt": ["Bibliothèque Java non bloquante, sous-jacente à WebFlux et à certains clients HTTP"], "fact": "Reactor Netty est le serveur par défaut de Spring WebFlux quand il est présent dans le projet."},
+    {"answer": "FIRST", "clue": "Méthode d'un Stream Java qui renvoie le premier élément, dans un Optional", "alt": ["Opération terminale de l'API Stream qui extrait l'élément en tête du flux"], "fact": "Sur un flux parallèle, la méthode findAny va souvent plus vite, car elle ignore l'ordre des éléments."},
+    {"answer": "HMAC", "clue": "Code d'authentification de message à clé secrète, basé sur une fonction de hachage", "alt": ["Signature symétrique : la même clé signe et vérifie le message"], "fact": "Le H de cette construction vient de « hash-based » : elle s'appuie sur une fonction de hachage comme SHA-256."},
+    {"answer": "SERVICE", "clue": "Classe métier qui porte la logique, appelée par les contrôleurs et les tests", "alt": ["Composant Spring annoté pour la logique métier, entre le contrôleur et le dépôt"], "fact": "L'annotation @Service n'ajoute presque aucun comportement : elle sert surtout à la lisibilité."},
+    {"answer": "TAGS", "clue": "Étiquettes OpenAPI (Swagger) qui regroupent les endpoints d'une documentation d'API", "alt": ["Champ d'une opération OpenAPI qui la range sous un groupe dans la documentation"], "fact": "Dans OpenAPI, un regroupement n'a aucun effet sur le comportement de l'API : il ne sert qu'à l'affichage."},
+    {"answer": "STREAM", "clue": "Flux de données lu et traité élément par élément, sans tout charger en mémoire", "alt": ["Interface Java qui enchaîne map, filter et collect sur une séquence d'éléments"], "fact": "Un stream Java est à usage unique : une fois consommé, il ne peut pas être relu."},
+    {"answer": "GUIDE", "clue": "Tutoriel pas à pas publié par Spring, comme « Building a RESTful Web Service »", "alt": ["Document d'apprentissage court : un exemple complet d'un seul sujet"], "fact": "Les guides Spring sont des tutoriels dont le code source est publié et versionné sur GitHub."},
+    {"answer": "BEAN", "clue": "Objet géré par le conteneur Spring, créé et relié à ses collaborateurs", "alt": ["Instance Java dont le cycle de vie est confié au conteneur IoC"], "fact": "Par défaut, Spring crée une seule instance de chaque bean, appelée singleton."},
+    {"answer": "BEARER", "clue": "Type de jeton d'accès envoyé dans l'en-tête Authorization, sans mot de passe", "alt": ["Quiconque porte le jeton peut l'utiliser : le serveur ne demande pas de preuve d'identité"], "fact": "Bearer signifie « porteur » : celui qui détient le jeton peut s'en servir."},
+    {"answer": "MATRIX", "clue": "Paramètres insérés dans un segment de chemin, séparés par « ; » : /livres;genre=sf", "alt": ["Ils se distinguent du query string placé après le point d'interrogation"], "fact": "Beaucoup de frameworks les ignorent, car ils ne font pas partie des paramètres de requête classiques."},
+    {"answer": "SORTING", "clue": "Ordonner des éléments selon un critère, par exemple des produits par prix", "alt": ["Classer une liste côté serveur (ORDER BY) ou côté client, selon le critère choisi"], "fact": "Le tri utilisé par Java pour les objets (TimSort) est stable : les égalités gardent leur ordre."},
+    {"answer": "PATHS", "clue": "Section racine d'OpenAPI listant les routes et leurs opérations", "alt": ["Clé où un fichier OpenAPI déclare chaque route, avec ses verbes GET, POST…"], "fact": "Dans OpenAPI 3, chaque clé de cette section commence par une barre oblique, comme /produits."},
+    {"answer": "SERVLET", "clue": "Classe Java qui traite une requête HTTP, de la spécification Jakarta EE", "alt": ["Composant Java côté serveur, enregistré dans un conteneur comme Tomcat ou Jetty"], "fact": "Jakarta EE, successeur de Java EE, continue de publier la spécification de ce composant."},
+    {"answer": "JWT", "clue": "Jeton signé, auto-porteur, qui transporte des revendications en JSON", "alt": ["Format de jeton standard (RFC 7519) : en-tête, charge utile et signature"], "fact": "Un JWT signé n'est pas chiffré : son contenu, en base64url, est lisible par tous."},
+    {"answer": "GSON", "clue": "Bibliothèque Java de Google qui convertit des objets en JSON et inversement", "alt": ["Sérialiseur JSON de Google, souvent choisi comme alternative simple à Jackson"], "fact": "Gson sait sérialiser un objet sans annotation : il lit directement ses champs."},
+    {"answer": "RETROFIT", "clue": "Client HTTP Android et Java qui génère l'implémentation d'une interface annotée", "alt": ["Bibliothèque de Square : on décrit les appels API par une interface Java"], "fact": "Développée par Square, cette bibliothèque transforme des appels HTTP en appels de méthodes."},
+    {"answer": "SORT", "clue": "Méthode Java qui réordonne une liste en place, selon un Comparator", "alt": ["Trie la liste elle-même : elle ne renvoie pas une copie triée"], "fact": "La méthode List.sort ne renvoie rien : elle modifie la liste elle-même."},
+    {"answer": "EXCEPTION", "clue": "Signal d'erreur levé par throw, qui remonte jusqu'à un catch ou stoppe le programme", "alt": ["Objet Java qui interrompt le flux normal, contrairement à un simple code de retour"], "fact": "En Java, une RuntimeException n'a pas besoin d'être déclarée dans throws."},
+    {"answer": "JERSEY", "clue": "Implémentation de référence de JAX-RS pour créer des API REST en Java", "alt": ["Framework Java d'Eclipse qui relie des classes annotées à des requêtes HTTP"], "fact": "Le projet Jersey fournit aussi un client HTTP, en plus du côté serveur."},
+    {"answer": "GRADLE", "clue": "Outil de build Java, piloté par des scripts Groovy ou Kotlin", "alt": ["Successeur d'Ant et de Maven, qui décrit le build dans un fichier de script"], "fact": "Le script wrapper du projet télécharge automatiquement la version de l'outil qu'il demande."},
+    {"answer": "LOGGER", "clue": "Objet qui écrit des messages horodatés par niveau (info, warn, error)", "alt": ["Composant qui consigne les événements d'une application, filtrables par niveau"], "fact": "SLF4J est une façade : elle laisse le choix de l'implémentation, comme Logback, derrière son API."},
+    {"answer": "GUAVA", "clue": "Bibliothèque Java de Google : collections immuables, caches et utilitaires", "alt": ["Boîte à outils de Google qui complète les collections du langage Java"], "fact": "Les collections immuables de Guava ont inspiré List.of, arrivée avec Java 9."},
+    {"answer": "THREAD", "clue": "Chemin d'exécution léger d'un processus, qui partage sa mémoire avec les autres", "alt": ["Dans un serveur, souvent réutilisé via un pool plutôt que créé à chaque requête"], "fact": "Un thread daemon ne bloque pas la fermeture de la JVM, contrairement à un thread normal."}
+  ],
+  "layout": [
+    "2 8 across RETRY",
+    "5 1 across PROFILE",
+    "10 1 across CONSUMES",
+    "4 7 down JETTY",
+    "12 6 across CONFIG",
+    "2 9 down ENTITY",
+    "8 0 across INJECT",
+    "0 5 down WEBCLIENT",
+    "5 1 down PLAN",
+    "7 5 across NETTY",
+    "12 9 down FIRST",
+    "9 6 down HMAC",
+    "3 0 across SERVICE",
+    "6 9 across TAGS",
+    "6 12 down STREAM",
+    "9 8 across GUIDE",
+    "7 3 down BEAN",
+    "0 2 down BEARER",
+    "13 2 down MATRIX",
+    "0 11 down SORTING",
+    "0 7 across PATHS",
+    "10 4 down SERVLET",
+    "4 7 across JWT",
+    "9 8 down GSON",
+    "16 2 across RETROFIT",
+    "15 6 down SORT",
+    "18 1 across EXCEPTION",
+    "1 1 across JERSEY",
+    "14 0 across GRADLE",
+    "11 0 down LOGGER",
+    "12 11 down GUAVA",
+    "14 7 across THREAD"
   ]
 }

@@ -2,7 +2,7 @@
 mot: CRUD
 titre: CRUD
 niveau: 2
-voir_aussi: [PUT, PATCH, DELETE, RESSOURCE]
+voir_aussi: [PATCH]
 docs:
   - titre: MDN – CRUD (glossaire)
     url: https://developer.mozilla.org/fr/docs/Glossary/CRUD

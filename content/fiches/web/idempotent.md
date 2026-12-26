@@ -1,8 +1,8 @@
 ---
 mot: IDEMPOTENT
 titre: Idempotent
-niveau: 2
-voir_aussi: [PUT, DELETE, PATCH, STATELESS]
+niveau: 3
+voir_aussi: [PATCH, STATELESS]
 docs:
   - titre: MDN – Idempotent (glossaire)
     url: https://developer.mozilla.org/fr/docs/Glossary/Idempotent

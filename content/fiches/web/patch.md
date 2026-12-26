@@ -2,7 +2,7 @@
 mot: PATCH
 titre: PATCH
 niveau: 2
-voir_aussi: [PUT, IDEMPOTENT, CRUD]
+voir_aussi: [IDEMPOTENT, CRUD]
 docs:
   - titre: MDN – PATCH
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Methods/PATCH

@@ -2,7 +2,7 @@
 mot: VERBOSE
 titre: Mode verbeux
 niveau: 3
-voir_aussi: [CURL, DIAGNOSTIC, ENTETE]
+voir_aussi: [CURL, DIAGNOSTIC]
 docs:
   - titre: curl – Options
     url: https://curl.se/docs/manpage.html#-v
