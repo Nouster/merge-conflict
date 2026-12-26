@@ -443,6 +443,7 @@ test("#607 toucher hors de la saisie du merge final la ferme, pas le clavier", a
   await page.locator(".hud").tap({ position: { x: 5, y: 5 } });
   await expect(bar).toBeHidden();
   await page.locator(".merge-chip").tap();
+  await expect(page.locator(".merge-bar .slot").first()).toHaveText("A"); // lettres gardées à la réouverture
   await page.locator(".grid").tap({ position: { x: 2, y: 2 } });
   await expect(bar).toBeHidden();
 });

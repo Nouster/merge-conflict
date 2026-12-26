@@ -1196,7 +1196,6 @@ export class Game {
   private openMerge() {
     if (this.merging || this.finished || this.frozen || this.mysteryFound || this.cardPending || this.hotfix) return;
     this.merging = true;
-    this.typed = "";
     this.mergeErr.textContent = "";
     this.debug.close();
     this.hideConfusion();
