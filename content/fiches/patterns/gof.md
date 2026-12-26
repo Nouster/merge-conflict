@@ -2,7 +2,7 @@
 mot: GOF
 titre: Gang of Four
 niveau: 1
-voir_aussi: [PATRON, CREATION, STRUCTURE]
+voir_aussi: []
 docs:
   - titre: Wikipédia – Patron de conception
     url: https://fr.wikipedia.org/wiki/Patron_de_conception

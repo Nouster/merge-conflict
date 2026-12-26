@@ -99,7 +99,7 @@
       "answer": "NULL",
       "clue": "Après un `LEFT JOIN`, les colonnes de droite valent ceci quand rien ne correspond.",
       "alt": ["Marque d'absence que la jointure met à la place des colonnes sans partenaire."],
-      "fact": "On le teste avec `IS`, jamais avec `=` : `x = ___` n'est jamais vrai."
+      "fact": "On le teste avec `IS`, jamais avec `=` : `x = NULL` n'est jamais vrai."
     },
     {
       "answer": "INDEX",

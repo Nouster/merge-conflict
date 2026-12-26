@@ -63,7 +63,7 @@
       "answer": "BUILDER",
       "clue": "`Pizza.___` : la classe imbriquée qui sert de monteur, idiome d'« Effective Java ».",
       "alt": ["Nom anglais du Monteur, souvent donné à sa classe imbriquée : `Pizza.___`."],
-      "fact": "Lombok le génère avec une simple annotation `@___`."
+      "fact": "Lombok le génère avec une simple annotation `@Builder`."
     },
     {
       "answer": "OPTIONNEL",
@@ -105,7 +105,7 @@
       "answer": "FAMILLE",
       "clue": "Couper, copier, coller : une ___ de commandes qui partagent la même interface.",
       "alt": ["Groupe d'objets de même nature, interchangeables pour celui qui les utilise."],
-      "fact": "Ajouter une commande à la ___ ne change ni les boutons ni les menus."
+      "fact": "Ajouter une commande à la famille ne change ni les boutons ni les menus."
     }
   ]
 }

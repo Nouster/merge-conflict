@@ -50,7 +50,7 @@
     {
       "answer": "DEBUG",
       "clue": "Chercher et corriger la cause d'un défaut.",
-      "alt": ["Point d'arrêt, pas à pas, inspection des variables : on ___."],
+      "alt": ["Point d'arrêt, pas à pas, inspection des variables : une séance de ___."],
       "fact": "Les points d'arrêt existent depuis les années 1940 : on modifiait physiquement des câbles pour arrêter la machine."
     },
     {

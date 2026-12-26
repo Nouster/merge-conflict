@@ -43,7 +43,7 @@
     },
     {
       "answer": "SOURCE",
-      "clue": "Event ___ing : on stocke les événements, pas l'état ; l'état s'en déduit.",
+      "clue": "On stocke les événements, pas l'état : ils sont la seule ___, tout s'en déduit.",
       "alt": ["___ de vérité : le seul endroit qui fait foi quand deux copies divergent."],
       "fact": "En Event Sourcing, c'est le journal d'événements qui fait foi, pas les tables de lecture."
     },

@@ -54,6 +54,7 @@ Une bonne définition est **exacte, univoque, autoportante, et apprend quelque c
 | Pas de négation seule (« Ce qui n'est pas… »). | relecture |
 | Le code s'écrit entre `accents graves` ; `___` marque le mot manquant. | relecture |
 | Non vide. | vérifié |
+| **Indice à trou** : mise à la place de `___`, la réponse, telle qu'écrite dans la grille, donne une phrase correcte, dans sa langue. Une réponse anglaise ne remplit pas une phrase française (« l'___ de travail » appelle « arbre », pas TREE) : écrire l'expression anglaise (« working ___ ») ou retirer le trou. Vérifier aussi l'article, le genre, le nombre et la conjugaison. La règle vaut pour la définition et la variante. Le « Le savais-tu ? » s'affiche après la réponse : il n'a **jamais** de `___`. | article, élision et `___` dans le « Le savais-tu ? » par `npm run validate` ; langue et sens à la relecture |
 
 **À éviter**, avec leur correction :
 

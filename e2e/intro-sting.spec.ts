@@ -54,7 +54,7 @@ test("un tap pendant l'animation mène à l'accueil tout de suite, la musique co
   expect((await log(page)).music.track).toBe("home");
 });
 
-test("« Passer › » : pas de clochettes, la piste de l'accueil monte en fondu", async ({ page }) => {
+test("« Passer » : pas de clochettes, la piste de l'accueil monte en fondu", async ({ page }) => {
   await seedSound(page, {});
   await page.goto("./");
   await page.locator(".iskip").click();

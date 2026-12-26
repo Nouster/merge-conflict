@@ -5,57 +5,53 @@
   "grid": 3,
   "title": "Être prévenu",
   "branch": "feat/alertes",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 14,
+  "height": 19,
   "mystery": {
-    "answer": "OBSERVATEUR",
-    "clue": "Patron où des abonnés sont prévenus automatiquement quand un sujet change.",
-    "fact": "On l'appelle aussi « publier-s'abonner » quand un intermédiaire relaie les messages.",
+    "answer": "SUBSCRIBER",
+    "clue": "Celui qui s'inscrit pour être prévenu à chaque nouveauté.",
+    "fact": "On l'appelle aussi observateur : le sujet ne connaît de lui que son interface.",
     "cells": [
       [
-        6,
-        9
-      ],
-      [
-        0,
-        2
+        3,
+        5
       ],
       [
         13,
+        12
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        17,
         0
       ],
       [
         11,
-        12
-      ],
-      [
-        13,
-        7
-      ],
-      [
-        5,
-        3
-      ],
-      [
-        7,
-        0
+        2
       ],
       [
         8,
-        5
-      ],
-      [
-        2,
-        5
+        9
       ],
       [
         1,
-        8
+        1
       ],
       [
-        4,
-        11
+        8,
+        4
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        0,
+        8
       ]
     ]
   },
@@ -64,176 +60,392 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 0,
-      "answer": "PUBLIER",
-      "clue": "Envoyer un message sans savoir qui le lira : le côté émetteur d'un bus d'événements.",
+      "col": 1,
+      "answer": "DIRECTOR",
+      "clue": "Dans le patron monteur, l'objet qui ordonne les étapes de construction.",
       "alt": [
-        "Dans « ___-s'abonner », l'action de l'émetteur."
+        "`___.construct(builder);`"
       ],
-      "fact": "L'émetteur ne connaît pas ses lecteurs : on peut en ajouter sans le toucher."
+      "fact": "Il est facultatif : le client appelle souvent le monteur lui-même."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "CATALOG",
+      "clue": "Recueil de patrons classés, chacun sous un nom, en anglais.",
+      "alt": [
+        "Le livre du GoF en est un, avec 23 entrées."
+      ],
+      "fact": "Martin Fowler en a aussi publié un pour les refactorings."
     },
     {
       "number": 6,
       "dir": "across",
-      "row": 4,
-      "col": 3,
-      "answer": "ITERATEUR",
-      "clue": "`for (Produit p : panier)` en utilise un sans le montrer.",
+      "row": 3,
+      "col": 7,
+      "answer": "PUBLIC",
+      "clue": "Mot-clé Java : visible depuis tout le programme.",
       "alt": [
-        "Objet qui parcourt une collection élément par élément, avec `hasNext()` et `next()`."
+        "`___ static void main(String[] args)`"
       ],
-      "fact": "Modifier la liste pendant son parcours lève une ConcurrentModificationException."
+      "fact": "Tout ce qui l'est devient un engagement envers les autres classes."
     },
     {
-      "number": 9,
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "REUSE",
+      "clue": "Utiliser à nouveau du code existant au lieu de le réécrire, en anglais.",
+      "alt": [
+        "Ce que permet une bibliothèque : la ___ de code."
+      ],
+      "fact": "Réutiliser trop tôt couple des besoins qui n'ont rien en commun."
+    },
+    {
+      "number": 10,
       "dir": "across",
       "row": 6,
-      "col": 7,
-      "answer": "ABONNE",
-      "clue": "Objet inscrit auprès d'un sujet pour être prévenu de ses changements.",
+      "col": 0,
+      "answer": "SMELL",
+      "clue": "« Code ___ » : indice d'un problème de conception, sans être un bug.",
       "alt": [
-        "Celui qui s'inscrit avec `ajouter(this)` et reçoit les nouvelles."
+        "Une longue liste de paramètres en est un."
       ],
-      "fact": "S'il oublie de se désinscrire, le sujet le garde en mémoire : une fuite classique."
+      "fact": "L'expression a été popularisée par Kent Beck et Martin Fowler."
     },
     {
       "number": 12,
       "dir": "across",
-      "row": 9,
+      "row": 6,
       "col": 6,
-      "answer": "YAGNI",
-      "clue": "« Tu n'en auras pas besoin » : n'ajoute pas un Observateur pour un seul abonné.",
+      "answer": "PATCH",
+      "clue": "Petite correction appliquée à du code existant, en anglais.",
       "alt": [
-        "Principe qui freine l'envie d'ajouter des patrons « au cas où »."
+        "Un fichier de différences qu'on applique sur des sources."
       ],
-      "fact": "On ajoutera le patron le jour où le deuxième besoin arrive vraiment."
-    },
-    {
-      "number": 13,
-      "dir": "across",
-      "row": 11,
-      "col": 2,
-      "answer": "SPAGHETTI",
-      "clue": "Code où chaque classe appelle toutes les autres : les événements aident à le démêler.",
-      "alt": [
-        "Plat de pâtes emmêlées : le surnom d'un code sans organisation."
-      ],
-      "fact": "Le désordre vient souvent de petits ajouts rapides, jamais rangés."
+      "fact": "Les premiers étaient collés sur des cartes perforées."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 13,
-      "col": 0,
-      "answer": "STRUCTURE",
-      "clue": "Famille de patrons qui assemble les objets : Adaptateur, Façade, Composite…",
+      "row": 8,
+      "col": 4,
+      "answer": "BLUEPRINT",
+      "clue": "Plan détaillé dont on tire des objets, comme une classe, en anglais.",
       "alt": [
-        "Une des trois familles du GoF, celle qui organise classes et objets entre eux."
+        "En architecture, le tirage bleu d'un bâtiment."
       ],
-      "fact": "Ses patrons parlent de liens entre objets plutôt que de leur création."
+      "fact": "Le mot vient du procédé de copie qui donnait des plans bleus."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "PART",
+      "clue": "Élément contenu dans un tout, en anglais.",
+      "alt": [
+        "« ___-whole hierarchy » : ce que modélise le composite."
+      ],
+      "fact": "Le composite traite l'élément isolé et le groupe de la même façon."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 11,
+      "col": 2,
+      "answer": "CHAIN",
+      "clue": "Suite de maillons qui se passent une demande, en anglais.",
+      "alt": [
+        "« ___ of Responsibility »"
+      ],
+      "fact": "Les filtres d'un serveur web fonctionnent souvent ainsi."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 8,
+      "answer": "WHOLE",
+      "clue": "L'ensemble qui contient des parties, en anglais.",
+      "alt": [
+        "« Part-___ hierarchy »"
+      ],
+      "fact": "En composition, les parties disparaissent avec lui."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 13,
+      "col": 3,
+      "answer": "DECOUPLE",
+      "clue": "Verbe anglais : réduire les liens entre deux parties du code.",
+      "alt": [
+        "Glisser une interface entre deux classes sert à les ___."
+      ],
+      "fact": "Des parties découplées se testent et se remplacent séparément."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "FACADE",
+      "clue": "Patron qui donne une seule porte d’entrée, simple, à un ensemble de classes complexes.",
+      "alt": [
+        "`video.convert(f)` cache codecs, tampons et fichiers."
+      ],
+      "fact": "Le mot vient de l'architecture : le mur propre qui cache la tuyauterie."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 15,
+      "col": 7,
+      "answer": "DESIGN",
+      "clue": "Activité qui décide de la structure d'un logiciel, en anglais.",
+      "alt": [
+        "« ___ patterns »"
+      ],
+      "fact": "Elle continue pendant tout le codage, pas seulement avant."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 17,
+      "col": 0,
+      "answer": "SET",
+      "clue": "Collection Java sans doublons.",
+      "alt": [
+        "`___<String> tags = new HashSet<>();`"
+      ],
+      "fact": "Ajouter deux fois la même valeur ne change rien."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 5,
+      "answer": "RESPONSE",
+      "clue": "Ce que le serveur renvoie après avoir traité une demande, en anglais.",
+      "alt": [
+        "`res.status(200)` : `res` en est l'abréviation."
+      ],
+      "fact": "En HTTP, elle porte un code de statut."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "DIAGRAM",
+      "clue": "Schéma UML montrant des classes ou des échanges, en anglais.",
+      "alt": [
+        "« Class ___ », « sequence ___ »."
+      ],
+      "fact": "Un croquis rapide vaut souvent mieux qu'un schéma complet jamais mis à jour."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 1,
-      "answer": "UML",
-      "clue": "Langage de diagrammes où une flèche en pointillés dit qu'une classe en utilise une autre.",
+      "col": 5,
+      "answer": "CLOSED",
+      "clue": "Selon le « O » de SOLID, un module doit l'être à la modification.",
       "alt": [
-        "Les diagrammes de classes et de séquence de l'Observateur s'y dessinent."
+        "« Open for extension, ___ for modification. »"
       ],
-      "fact": "Le livre du GoF décrit chaque patron avec un diagramme de ce type (OMT à l'époque)."
+      "fact": "On ajoute du comportement par de nouvelles classes, pas en retouchant l'existant."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 5,
-      "answer": "EVENEMENT",
-      "clue": "Un clic, une commande payée : ce qui arrive et qu'on annonce aux abonnés.",
+      "col": 8,
+      "answer": "REQUEST",
+      "clue": "Demande envoyée par un client à un serveur, en anglais.",
       "alt": [
-        "Fait qui vient de se produire, transmis aux objets qui l'écoutent."
+        "`HttpServlet___ req`"
       ],
-      "fact": "On le nomme au passé : `CommandePayee`, pas `PayerCommande`."
+      "fact": "La chaîne de responsabilité la fait passer d'un maillon à l'autre."
     },
     {
       "number": 4,
       "dir": "down",
       "row": 0,
-      "col": 8,
-      "answer": "SUJET",
-      "clue": "Dans l'Observateur, l'objet surveillé, qui garde la liste de ceux qu'il doit prévenir.",
+      "col": 10,
+      "answer": "PUBLISH",
+      "clue": "Verbe anglais : émettre un message sans savoir qui le recevra.",
       "alt": [
-        "Objet observé : quand son état change, il prévient tous ses abonnés."
+        "`bus.___(new OrderPaid(id));`"
       ],
-      "fact": "Il ne connaît d'eux qu'une interface : il ignore leur classe exacte."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "SUIVANT",
-      "clue": "`it.next()` le renvoie : l'élément d'après dans le parcours.",
-      "alt": [
-        "Ce que l'Itérateur donne à chaque appel, tant qu'il en reste."
-      ],
-      "fact": "On teste `hasNext()` avant de le demander, sinon une exception tombe à la fin."
+      "fact": "L'émetteur et les abonnés ne se connaissent pas."
     },
     {
       "number": 7,
       "dir": "down",
-      "row": 4,
-      "col": 7,
-      "answer": "ADAPTATEUR",
-      "clue": "Il branche une bibliothèque externe sur l'interface que ton code attend.",
+      "row": 3,
+      "col": 12,
+      "answer": "CLIENT",
+      "clue": "Code qui utilise les objets d'un patron sans connaître leurs détails.",
       "alt": [
-        "Patron qui traduit les appels d'une interface vers une autre."
+        "Celui qui appelle l'interface, côté appelant."
       ],
-      "fact": "Il évite de laisser l'interface d'une bibliothèque se répandre dans tout le code."
+      "fact": "Un bon patron simplifie la vie de ce code-là."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "down",
-      "row": 6,
-      "col": 0,
-      "answer": "PARCOURS",
-      "clue": "Visiter un à un les éléments d'une collection : ce que l'Itérateur rend facile.",
+      "row": 4,
+      "col": 3,
+      "answer": "UML",
+      "clue": "Langage de modélisation par diagrammes, en 3 lettres.",
       "alt": [
-        "Passage sur chaque élément d'une liste, d'un arbre ou d'un ensemble."
+        "Les losanges de composition appartiennent à sa notation."
       ],
-      "fact": "Un arbre en a plusieurs : en largeur, en profondeur…"
+      "fact": "Il est normalisé par l'OMG."
     },
     {
       "number": 10,
       "dir": "down",
       "row": 6,
-      "col": 10,
-      "answer": "NOTIFIER",
-      "clue": "Ce que fait le sujet quand il change : appeler `miseAJour()` sur chaque abonné.",
+      "col": 0,
+      "answer": "SIMPLE",
+      "clue": "Qualifie un code sans complication inutile, en anglais.",
       "alt": [
-        "Prévenir tous les objets inscrits qu'un changement vient d'avoir lieu."
+        "Le premier S de KISS est la lettre initiale de ce mot."
       ],
-      "fact": "Le faire au milieu d'une modification peut montrer un état à moitié fini."
+      "fact": "Faire simple demande souvent plus de travail que faire compliqué."
     },
     {
       "number": 11,
       "dir": "down",
       "row": 6,
-      "col": 12,
-      "answer": "ECOUTEUR",
-      "clue": "En Java Swing, `ActionListener` en est un : il réagit à un clic.",
+      "col": 2,
+      "answer": "EXTRACT",
+      "clue": "Refactoring : sortir un bloc de code pour en faire une méthode ou une classe.",
       "alt": [
-        "Nom courant de l'abonné dans les interfaces graphiques : il attend un événement."
+        "« ___ Method » : le remède à une fonction trop longue."
       ],
-      "fact": "`addActionListener` l'inscrit : c'est l'Observateur, sous un autre nom."
+      "fact": "C'est l'un des refactorings les plus utilisés."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
+      "col": 6,
+      "answer": "PLUGIN",
+      "clue": "Module ajouté à un logiciel sans modifier son code, en anglais.",
+      "alt": [
+        "Maven et les IDE s'étendent avec des ___s."
+      ],
+      "fact": "C'est une application directe du principe ouvert/fermé."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "CORE",
+      "clue": "Partie centrale d'une application, sans détails techniques, en anglais.",
+      "alt": [
+        "Le « domain ___ » d'une architecture hexagonale."
+      ],
+      "fact": "Il ne dépend ni du web ni de la base."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 10,
+      "col": 4,
+      "answer": "NAME",
+      "clue": "Ce qui permet à une équipe de désigner un patron d'un mot, en anglais.",
+      "alt": [
+        "`getName()` renvoie ce que donne ce mot."
+      ],
+      "fact": "Dire « un proxy » évite dix minutes d'explication."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 10,
+      "col": 10,
+      "answer": "NODE",
+      "clue": "Élément d'un arbre ou d'un graphe, en anglais.",
+      "alt": [
+        "`record ___(int value, ___ next) {}`"
+      ],
+      "fact": "Dans un composite, il est soit une feuille, soit un groupe."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 10,
+      "col": 12,
+      "answer": "SEQUENCE",
+      "clue": "Diagramme UML qui montre les appels dans l'ordre du temps, en anglais.",
+      "alt": [
+        "Des lignes de vie et des flèches de haut en bas : « ___ diagram »."
+      ],
+      "fact": "Il est idéal pour expliquer qui appelle qui dans un patron."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 13,
+      "col": 1,
+      "answer": "SHARE",
+      "clue": "Verbe anglais : réutiliser un même objet à plusieurs endroits.",
+      "alt": [
+        "Le poids mouche en ___ un seul entre des milliers d'usages."
+      ],
+      "fact": "Un objet partagé doit de préférence être immuable."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 3,
+      "answer": "DEAD",
+      "clue": "« ___ code » : du code qui n'est jamais exécuté.",
+      "alt": [
+        "`return x; log(x);` : la seconde instruction est du code ___."
+      ],
+      "fact": "Le gestionnaire de versions garde l'historique : on peut supprimer sans crainte."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 5,
+      "answer": "CLEAR",
+      "clue": "Méthode qui retire tous les éléments d'une collection Java.",
+      "alt": [
+        "`names.___(); names.size() == 0`"
+      ],
+      "fact": "Vider une collection partagée surprend les autres qui la lisent."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 13,
+      "col": 9,
+      "answer": "LISKOV",
+      "clue": "Nom du principe : un sous-type doit pouvoir remplacer son type de base.",
+      "alt": [
+        "Barbara ___ a donné son nom au « L » de SOLID."
+      ],
+      "fact": "Barbara Liskov a reçu le prix Turing en 2008."
     }
   ],
   "lock": {
-    "word": 0,
+    "word": 12,
     "keys": [
-      6,
-      7
+      31,
+      27
     ]
   }
 }

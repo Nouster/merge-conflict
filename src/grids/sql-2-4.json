@@ -162,7 +162,7 @@
       "alt": [
         "Contrainte qui vérifie une condition à chaque insertion ou modification."
       ],
-      "fact": "Une condition qui vaut `NULL` passe : `___ (prix >= 0)` laisse entrer un prix vide."
+      "fact": "Une condition qui vaut `NULL` passe : `CHECK (prix >= 0)` laisse entrer un prix vide."
     },
     {
       "number": 4,

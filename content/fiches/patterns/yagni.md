@@ -2,7 +2,7 @@
 mot: YAGNI
 titre: YAGNI
 niveau: 1
-voir_aussi: [KISS, PATRON, SPAGHETTI]
+voir_aussi: ["KISS", "SPAGHETTI"]
 docs:
   - titre: Martin Fowler – Yagni
     url: https://martinfowler.com/bliki/Yagni.html

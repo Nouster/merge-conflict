@@ -2,7 +2,7 @@
 mot: POIDSMOUCHE
 titre: Poids-mouche
 niveau: 2
-voir_aussi: [PROTOTYPE, FABRIQUE, COMPOSITE]
+voir_aussi: ["PROTOTYPE", "COMPOSITE"]
 docs:
   - titre: Refactoring.Guru – Poids-mouche
     url: https://refactoring.guru/fr/design-patterns/flyweight

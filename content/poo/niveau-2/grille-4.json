@@ -93,7 +93,7 @@
       "answer": "ENUM",
       "clue": "`___Map<Jour, String>` : clés prises dans une liste fixe de constantes.",
       "alt": ["Il évite d'écrire des textes ou des nombres magiques pour représenter un choix."],
-      "fact": "`___Map` est plus compacte et plus rapide qu'une `HashMap` pour ces clés."
+      "fact": "`EnumMap` est plus compacte et plus rapide qu'une `HashMap` pour ces clés."
     },
     {
       "answer": "TABLEAU",

@@ -2,7 +2,7 @@
 mot: MEDIATEUR
 titre: Médiateur
 niveau: 3
-voir_aussi: [OBSERVATEUR, FACADE, CHAINE]
+voir_aussi: ["FACADE", "CHAINE"]
 docs:
   - titre: Refactoring.Guru – Médiateur
     url: https://refactoring.guru/fr/design-patterns/mediator

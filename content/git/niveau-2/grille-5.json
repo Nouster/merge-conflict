@@ -93,7 +93,7 @@
       "answer": "STASH",
       "clue": "`git ___ push -m \"idée\"` : met de côté ce qui n'est pas validé, pour changer de branche.",
       "alt": ["Pratique quand un hotfix arrive en plein travail : on met de côté, on corrige, on reprend."],
-      "fact": "`git ___ pop` le restitue ; oublié trop longtemps, il devient difficile à rejouer."
+      "fact": "`git stash pop` le restitue ; oublié trop longtemps, il devient difficile à rejouer."
     },
     {
       "answer": "RESTORE",
@@ -105,7 +105,7 @@
       "answer": "PRUNE",
       "clue": "Retire les références vers des branches distantes qui n'existent plus : `fetch --___`.",
       "alt": ["Après la fusion d'une PR, la branche est supprimée sur le serveur, mais pas dans ta copie."],
-      "fact": "`git remote ___ origin` fait le même ménage, sans rien télécharger."
+      "fact": "`git remote prune origin` fait le même ménage, sans rien télécharger."
     }
   ]
 }
