@@ -318,8 +318,9 @@ h2.forkTitle::before { content: none; }
 }
 
 .side { display: flex; flex-direction: column; gap: 1rem; position: sticky; top: 4rem; max-height: calc(100vh - 5rem); overflow: auto; padding-right: 0.3rem; }
-.rules { font-size: 0.85rem; margin: 0; }
 .clue-list h3, .log-wrap h3 { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); margin: 0 0 0.4rem; font-weight: 500; }
+/* Sur écran tactile, la définition courante et la grille suffisent */
+@media (pointer: coarse) { .clue-list.fine-only { display: none; } }
 .clue-list ol { list-style: none; padding: 0; margin: 0; }
 .clue-list li { padding: 0.35rem 0.5rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; border-left: 2px solid transparent; }
 .clue-list li:hover { background: var(--bg2); }
@@ -1178,7 +1179,6 @@ html.reduce-motion .gg-ring .arc.new { animation: none; }
   .typing-off .toast { bottom: calc(env(safe-area-inset-bottom) + 0.6rem); }
 }
 /* Fenêtre de fin : chaque étoile avec sa condition (#68) */
-.stars-rules { margin-top: .3rem; }
 
 /* ───────── Mot faux : conflit git jusqu'à sa résolution (#95) */
 .cf-frame { position: absolute; border: 2px solid #f85149; border-radius: 7px; box-shadow: 0 0 0 3px rgba(248, 81, 73, .15), 0 0 18px rgba(248, 81, 73, .25); pointer-events: none; transition: opacity .5s, border-color .5s; }

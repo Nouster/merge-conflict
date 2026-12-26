@@ -913,7 +913,8 @@ export class Game {
     const list = (words: WordState[], label: string) =>
       h(
         "div",
-        { class: "clue-list" },
+        // #603 Au doigt, les listes sont masquées (voir style.css) ; le hotfix les garde
+        { class: this.hotfix ? "clue-list" : "clue-list fine-only" },
         h("h3", {}, label),
         h(
           "ol",
@@ -966,8 +967,6 @@ export class Game {
         h(
           "aside",
           { class: "side" },
-          this.hotfix ? null : h("p", { class: "rules muted" }, h("strong", {}, `${this.rules.name} · ${g.title}. `), this.rules.summary),
-          this.hotfix ? null : h("p", { class: "rules muted stars-rules" }, h("strong", {}, "Checks : "), "grille finie · 2 erreurs au plus · merge final trouvé avant d'avoir validé tous les mots"),
           ...(order
             ? [list(order.map((i) => this.words[i]), "Définitions")]
             : [list(this.words.filter((w) => w.dir === "across"), "Horizontal →"), list(this.words.filter((w) => w.dir === "down"), "Vertical ↓")]),
