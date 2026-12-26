@@ -31,5 +31,6 @@
 - Add a `- feat:` or `- fix:` line under `## Upcoming · …` for every player-facing change, written for players.
 - CI (`Patch notes` workflow) fails a pull request into `develop` that adds no line under `## Upcoming`. Only a change no player can notice (CI, docs, refactor, tests) may skip it, with the `no-changelog` label. Check locally with `npm run check:changelog`.
 - The private test site is only used by the owner: never write a patch note about it (its banner, its deployment, a bug seen only there). Use the `no-changelog` label. A fix that also reaches production gets a line that does not mention the test site.
+- A follow-up to a change still under `Upcoming` rewrites its line instead of adding another one (a merged pull request cannot be reopened, so the follow-up gets its own pull request). Once released, add a new line.
 - No dates. Release titles are short and professional (e.g. "Expanded Catalog").
 - GitHub release titles use the same form as the `CHANGELOG.md` heading: `vX.Y.Z · Title` (e.g. `v1.3.0 · Player Profile`).

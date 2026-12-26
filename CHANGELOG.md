@@ -7,7 +7,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Career Line & Cherry-pick
 
 - feat: A lighter grid screen: the level rules text is gone, and on phones the clue lists under the grid are gone too
-- fix: Tapping the grid while typing the final merge now cancels it and brings you back to the clue and keyboard
+- fix: Tapping anywhere outside the final merge entry now cancels it and brings you back to the clue and keyboard, and the letters you typed are still there when you reopen it
 
 - feat: Object-oriented level 3 clues are now pure code: commands, code and terminal output, with `___` marking the missing word
 - fix: The home music now carries on, softly muffled, in Profile, Stickers, Stats, Settings and Patch notes instead of cutting out
