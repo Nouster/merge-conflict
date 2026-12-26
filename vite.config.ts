@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 // @ts-expect-error : modules du build, en JavaScript
@@ -159,8 +159,24 @@ function offline(): Plugin {
   };
 }
 
+/**
+ * Maintenance : tant que le dossier maintenance/ existe, la production (et elle seule) sert sa page à la place du jeu.
+ * Pour rouvrir le jeu : supprimer maintenance/.
+ */
+function maintenance(): Plugin {
+  const dir = join(__dirname, "maintenance");
+  return {
+    name: "merge-conflict-maintenance",
+    apply: "build",
+    closeBundle() {
+      if (process.env.VITE_APP_ENV !== "production" || !existsSync(dir)) return;
+      for (const f of ["index.html", "sw.js"]) copyFileSync(join(dir, f), join(__dirname, "dist", f));
+    },
+  };
+}
+
 // Chemins relatifs : le site fonctionne à la racine (merge-conflict.dev) comme dans un sous-dossier (/develop/)
 export default defineConfig({
   base: "./",
-  plugins: [fiches(), changelog(), installable(), offline()],
+  plugins: [fiches(), changelog(), installable(), offline(), maintenance()],
 });
