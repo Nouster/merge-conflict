@@ -1,7 +1,7 @@
 ---
 mot: HOTFIX
 titre: Hotfix
-niveau: 2
+niveau: 1
 voir_aussi: [GITFLOW, MAIN, RELEASE, DEVELOP]
 docs:
   - titre: Atlassian – Gitflow

@@ -2,7 +2,7 @@
 mot: "CLI"
 titre: "Interface en ligne de commande"
 niveau: 1
-voir_aussi: ["TERMINAL", "BASH"]
+voir_aussi: []
 docs:
   - titre: "Documentation GitHub – Interface en ligne de commande"
     url: https://docs.github.com/en/github-cli/github-cli/about-github-cli

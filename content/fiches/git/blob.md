@@ -1,7 +1,7 @@
 ---
 mot: BLOB
 titre: Blob
-niveau: 3
+niveau: 1
 voir_aussi: [TREE, HASH, LOOSE]
 docs:
   - titre: Pro Git – Les objets Git

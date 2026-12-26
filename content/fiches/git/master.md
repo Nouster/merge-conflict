@@ -2,7 +2,7 @@
 mot: "MASTER"
 titre: "master"
 niveau: 1
-voir_aussi: ["MAIN", "DEFAUT"]
+voir_aussi: ["MAIN"]
 docs:
   - titre: "Documentation Git – master"
     url: https://git-scm.com/docs/git-init

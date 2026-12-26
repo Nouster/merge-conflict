@@ -1,7 +1,7 @@
 ---
 mot: CLEAN
 titre: Clean
-niveau: 3
+niveau: 1
 voir_aussi: [GITIGNORE, STATUS, RESET]
 docs:
   - titre: Documentation Git – git clean

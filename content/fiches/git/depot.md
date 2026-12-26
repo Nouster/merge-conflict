@@ -1,7 +1,7 @@
 ---
 mot: DEPOT
 titre: Dépôt
-niveau: 1
+niveau: 3
 voir_aussi: [CLONE, REMOTE, COMMIT, STATUS]
 docs:
   - titre: Documentation Git – git init

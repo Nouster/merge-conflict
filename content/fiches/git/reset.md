@@ -1,7 +1,7 @@
 ---
 mot: RESET
 titre: git reset
-niveau: 3
+niveau: 1
 voir_aussi: [REVERT, REFLOG, HEAD, AMEND]
 docs:
   - titre: Documentation Git – git reset

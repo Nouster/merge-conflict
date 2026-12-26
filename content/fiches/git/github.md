@@ -2,7 +2,7 @@
 mot: "GITHUB"
 titre: "GitHub"
 niveau: 1
-voir_aussi: ["GITLAB", "FORGE"]
+voir_aussi: []
 docs:
   - titre: "Documentation GitHub – GitHub"
     url: https://docs.github.com/en/get-started/start-your-journey/about-github-and-git

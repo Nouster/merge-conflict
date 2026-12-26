@@ -1,7 +1,7 @@
 ---
 mot: MENTION
 titre: Mention
-niveau: 2
+niveau: 1
 voir_aussi: [REVIEWER, LABEL, TEMPLATE, CHECKS]
 docs:
   - titre: GitHub – Mentions

@@ -2,7 +2,7 @@
 mot: "EMAIL"
 titre: "user.email"
 niveau: 1
-voir_aussi: ["IDENTITE", "COMPTE", "AUTEUR"]
+voir_aussi: []
 docs:
   - titre: "Documentation Git – user.email"
     url: https://git-scm.com/docs/git-config

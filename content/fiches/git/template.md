@@ -1,7 +1,7 @@
 ---
 mot: TEMPLATE
 titre: Modèle de PR
-niveau: 2
+niveau: 1
 voir_aussi: [REVIEWER, DRAFT, LABEL, CHECKS]
 docs:
   - titre: GitHub – Modèle de pull request

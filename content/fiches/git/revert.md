@@ -1,7 +1,7 @@
 ---
 mot: REVERT
 titre: git revert
-niveau: 3
+niveau: 1
 voir_aussi: [RESET, BISECT, CHERRYPICK]
 docs:
   - titre: Documentation Git – git revert

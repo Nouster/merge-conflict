@@ -2,7 +2,7 @@
 mot: SIGNOFF
 titre: Signed-off-by
 niveau: 3
-voir_aussi: [TRAILER, SIGNATURE, MESSAGE, AUTEUR]
+voir_aussi: [TRAILER, SIGNATURE, MESSAGE]
 docs:
   - titre: Developer Certificate of Origin
     url: https://developercertificate.org/

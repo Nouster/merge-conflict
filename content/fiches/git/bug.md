@@ -2,7 +2,7 @@
 mot: "BUG"
 titre: "Bug (label)"
 niveau: 1
-voir_aussi: ["ISSUE", "TITRE"]
+voir_aussi: ["ISSUE"]
 docs:
   - titre: "Documentation GitHub – Bug (label)"
     url: https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels
