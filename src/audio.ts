@@ -7,7 +7,7 @@ import { IS_DEVELOP } from "./env";
 import { goldStep } from "./fx";
 import { migrateSound, SOUND_DEFAULTS, type SoundSettings } from "./soundcore";
 import { eighth, incidentBpm, incidentCutoff, incidentStep, plan } from "./incidentcore";
-import { CROSSFADE, DIP, MOODS, NOTIONS_BELLS, STING, TEMPO, gainOf, glide, tempoOf, toneOf, type Mood, type TrackId } from "./musiccore";
+import { BURST, CROSSFADE, DIP, MOODS, NOTIONS_BELLS, STING, TEMPO, gainOf, glide, targetTempo, tempoOf, toneOf, type Mood, type TrackId } from "./musiccore";
 import { active } from "./setupkit";
 import { WON, wonById, type Slot } from "./setupcore";
 import { ECHO, TRACK_FNS, type Synth } from "./tracks";
@@ -717,7 +717,7 @@ class Sound {
     cg.gain.value = 0.01;
     crackle.connect(bp).connect(cg).connect(g);
     crackle.start();
-    const tr: Playing = { id, g, tone, crackle, timer: 0, step: 0, next: (opts.t0 ?? now + 0.02) + (opts.at ?? 0.08), bpm: tempoOf(id, this.level), crashUntil: 0 };
+    const tr: Playing = { id, g, tone, crackle, timer: 0, step: 0, next: (opts.t0 ?? now + 0.02) + (opts.at ?? 0.08), bpm: tempoOf(id, 0), crashUntil: 0 };
     tr.timer = window.setInterval(() => this.schedule(tr), 40);
     this.cur = tr;
     if (id === "home") this.applyMood(0);
@@ -809,15 +809,23 @@ class Sound {
     this.log.music.track = null;
   }
 
-  /** Palier de combo : 0 (×1) à 4 (×3). Le tempo y glisse progressivement. */
+  /** Fin de la montée de tempo en cours (horloge audio). */
+  private burstUntil = 0;
+
+  /** Palier de combo : 0 (×1) à 4 (×3). Les instruments le suivent ; le tempo monte un instant à chaque nouveau palier. */
   setLevel(level: number) {
-    this.level = Math.max(0, Math.min(MUSIC_LEVELS.length - 1, level));
+    const next = Math.max(0, Math.min(MUSIC_LEVELS.length - 1, level));
+    // le même palier redemandé (mots enchaînés) garde la montée en cours
+    if (next > this.level && this.ctx) this.burstUntil = this.ctx.currentTime + BURST;
+    else if (next < this.level) this.burstUntil = 0;
+    this.level = next;
     this.log.music.level = this.level;
   }
 
   /** Combo cassé : la musique « décroche » (son étouffé, glissando grave) puis repart à ×1. */
   crash() {
     this.level = 0;
+    this.burstUntil = 0;
     this.log.music.level = 0;
     const tr = this.cur;
     if (!tr || !this.ctx) return;
@@ -846,9 +854,8 @@ class Sound {
     const c = this.ctx;
     if (!c) return;
     const L = tr.id === "home" ? 0 : this.level;
-    const target = tempoOf(tr.id, L);
     while (tr.next < c.currentTime + 0.2) {
-      tr.bpm = glide(tr.bpm, target);
+      tr.bpm = glide(tr.bpm, targetTempo(tr.id, L, tr.next, this.burstUntil));
       const sp = 60 / tr.bpm / 4;
       TRACK_FNS[tr.id](this.synth, tr.g, tr.step, tr.next, sp, L);
       tr.next += sp;

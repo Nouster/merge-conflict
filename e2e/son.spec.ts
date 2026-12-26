@@ -152,7 +152,7 @@ test.describe("Effets sonores", () => {
 });
 
 test.describe("Ambiance qui suit le combo", () => {
-  test("le tempo monte avec le combo, la musique décroche sur une erreur", async ({ page }) => {
+  test("l'ambiance monte avec le combo, la musique décroche sur une erreur", async ({ page }) => {
     const [a, b, c, d] = ordered(g2);
     await open(page, g2);
     await solveWord(page, g2, a);
