@@ -2,6 +2,7 @@
 import { sound } from "./audio";
 import { LAST, FIRST_MASTERED_GRADE, linePosition } from "./careercore";
 import { h } from "./dom";
+import { button } from "./button";
 import { eventButton, examWait, waitBar } from "./examcard";
 import { EXAMS } from "./examcore";
 import { reducedMotion, vibrate } from "./fx";
@@ -44,7 +45,8 @@ export function careerCard(seen: number | undefined, save: (index: number) => vo
     return h(
       "div",
       { class: "cl-panel", id: `cl-p${i}` },
-      h("span", { class: "cl-exic", "aria-hidden": "true", style: `color: ${got || isNext ? g.color : "#8b949e"}`, html: octicon(i === 0 ? "check" : EXAMS[i]!.icon) }),
+      // #591 Pas de coche tant que le tutoriel n'a pas donné Stagiaire ; la place reste, pour l'alignement.
+      h("span", { class: "cl-exic", "aria-hidden": "true", style: `color: ${got || isNext ? g.color : "#8b949e"}${i === 0 && !got ? "; visibility: hidden" : ""}`, html: octicon(i === 0 ? "check" : EXAMS[i]!.icon) }),
       h(
         "div",
         { class: "cl-pbody" },
@@ -105,7 +107,10 @@ export function careerCard(seen: number | undefined, save: (index: number) => vo
       cur ? me() : "",
       head,
     );
-    if (ready) {
+    // #591 Stagiaire n'a pas d'examen (`s.exam` vaut 0 quand aucun n'est ouvert) : on propose le tutoriel.
+    if (isNext && i === 0) {
+      li.append(h("div", { class: "cl-exam" }, button({ model: "primary", text: "git init", sub: "Faire le tutoriel", onPress: () => (location.hash = "#/init") }).el));
+    } else if (ready) {
       const left = examWait(i);
       li.append(h("div", { class: "cl-exam" }, ...(left ? [h("p", { class: "cl-wait" }, `Examen dans ${left} grille${left > 1 ? "s" : ""}`), waitBar(i)] : [eventButton(i)])));
     }

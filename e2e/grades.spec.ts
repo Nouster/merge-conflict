@@ -36,6 +36,16 @@ test("sans notion : pastille « Sans grade », le menu du profil montre 0/5 noti
   await expect(pill).toBeFocused();
 });
 
+test("#591 sans grade : la ligne propose git init, pas d'examen Stagiaire", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  await page.goto("./#/profil");
+  await expect(page.locator(".exam-event")).toHaveCount(0);
+  await page.getByRole("button", { name: /^Stagiaire :/ }).click();
+  await expect(page.locator(".cl-exic")).toBeHidden();
+  await page.getByRole("button", { name: "git init, Faire le tutoriel" }).click();
+  await expect(page).toHaveURL(/#\/init$/);
+});
+
 test("en jeu : la 5e notion débloquée annonce Stagiaire (#239 bulle sous l'avatar), une seule fois", async ({ page }) => {
   const first = ordered(g1)[0];
   const others = motsOf("poo", 1).filter((m) => m !== first.answer).slice(0, 4);
