@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- feat: Object-oriented level 3 clues are now pure code: commands, code and terminal output, with `___` marking the missing word
 - fix: The home music now carries on, softly muffled, in Profile, Stickers, Stats, Settings and Patch notes instead of cutting out
 - fix: Profile: without a grade, the Stagiaire step now offers `git init` to do the tutorial, instead of an exam button that did nothing
 - feat: Your profile now shows your career as one line that lights up to your grade: tap any grade to see its exam, and the arrival is celebrated after a promotion

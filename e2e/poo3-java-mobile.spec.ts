@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { loadGrid, open, selectWord } from "./helpers";
 
-// #178 La plus longue définition de POO 3 (FABRIQUE, code Java) reste lisible sur un téléphone de 360 px
+// #178 La définition en code de POO 3 (FABRIQUE) reste lisible sur un téléphone de 360 px
 test.use({ viewport: { width: 360, height: 740 } });
 
 test("POO 3 : la définition en Java de FABRIQUE tient dans la barre sur 360 px", async ({ page }) => {
@@ -10,7 +10,7 @@ test("POO 3 : la définition en Java de FABRIQUE tient dans la barre sur 360 px"
   const w = g.words.find((x) => x.answer === "FABRIQUE")!;
   await selectWord(page, g, w);
   const clue = page.locator(".cluebar .clue-text");
-  await expect(clue).toContainText('t.equals("rond")');
+  await expect(clue).toContainText('Forme.___("carre")');
   const box = (await clue.boundingBox())!;
   expect(box.x).toBeGreaterThanOrEqual(0);
   expect(box.x + box.width).toBeLessThanOrEqual(360);

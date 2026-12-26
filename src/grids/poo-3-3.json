@@ -74,9 +74,9 @@
       "row": 0,
       "col": 3,
       "answer": "IDENTITE",
-      "clue": "`a == b` la teste : c'est vrai seulement si les deux variables désignent le même objet.",
+      "clue": "`a == b; // ___`",
       "alt": [
-        "Deux `new String(\"a\")` distincts n'ont pas la même, même s'ils se ressemblent."
+        "`new String(\"a\") == \"a\"; // ___`"
       ],
       "fact": "`equals` compare le contenu ; `==` compare la référence."
     },
@@ -86,9 +86,9 @@
       "row": 2,
       "col": 0,
       "answer": "GETCLASS",
-      "clue": "Méthode d'`Object` qui renvoie le type réel d'un objet, utile dans `equals`.",
+      "clue": "`Class<?> c = x.___();`",
       "alt": [
-        "`if (o == null || ___() != o.___())` : teste que les deux objets sont de la même classe."
+        "`if (x.___() != o.___())`"
       ],
       "fact": "Elle est plus stricte qu'`instanceof` : une sous-classe est refusée."
     },
@@ -98,9 +98,9 @@
       "row": 4,
       "col": 1,
       "answer": "CLONE",
-      "clue": "`Object c = original.___();` : copie un objet, mais le plus souvent en surface seulement.",
+      "clue": "`Object c = original.___();`",
       "alt": [
-        "Méthode protégée d'`Object`, à redéfinir en `public` pour copier un objet."
+        "`protected Object ___() {}`"
       ],
       "fact": "Le constructeur de copie est plus simple et plus sûr que cette méthode."
     },
@@ -110,9 +110,9 @@
       "row": 6,
       "col": 3,
       "answer": "DEFENSIVE",
-      "clue": "Copie faite à l'entrée ou à la sortie pour que l'appelant ne modifie pas l'état interne.",
+      "clue": "`return new ArrayList<>(list); // ___`",
       "alt": [
-        "`return new ArrayList<>(elements);` : ce getter protège la liste interne."
+        "`List<T> copie = ___(liste);`"
       ],
       "fact": "Sans elle, un getter qui rend la liste elle-même casse l'encapsulation."
     },
@@ -122,9 +122,9 @@
       "row": 9,
       "col": 2,
       "answer": "IMMUABLE",
-      "clue": "Une `String` en est un : `s.toUpperCase()` renvoie un nouvel objet, `s` ne change pas.",
+      "clue": "`String s = \"a\"; s.trim(); // ___`",
       "alt": [
-        "Après sa création, son état ne change plus : on peut le partager sans risque."
+        "`final String s = \"a\"; // ___`"
       ],
       "fact": "Tous les attributs sont `final`, et aucun accesseur ne rend d'objet modifiable."
     },
@@ -134,9 +134,9 @@
       "row": 11,
       "col": 0,
       "answer": "SERIALISATION",
-      "clue": "Transformer un objet en suite d'octets pour le stocker ou l'envoyer sur le réseau.",
+      "clue": "`class A implements ___ {}`",
       "alt": [
-        "Une classe doit implémenter `Serializable` pour qu'on puisse la lui appliquer."
+        "`out.writeObject(a); // ___`"
       ],
       "fact": "Un changement de la classe peut rendre illisibles les anciens fichiers, d'où `serialVersionUID`."
     },
@@ -146,9 +146,9 @@
       "row": 13,
       "col": 2,
       "answer": "TRANSIENT",
-      "clue": "Mot-clé d'un attribut qu'on ne veut pas voir enregistré à la sérialisation.",
+      "clue": "`private ___ String motDePasse;`",
       "alt": [
-        "`private ___ String motDePasse;` : cet attribut ne sera pas écrit."
+        "`private ___ int cache;`"
       ],
       "fact": "Après relecture, un tel attribut vaut `null`, `0` ou `false` : il faut le recalculer."
     },
@@ -158,9 +158,9 @@
       "row": 15,
       "col": 6,
       "answer": "RECORD",
-      "clue": "`___ Point(int x, int y) { }` : classe de données dont tout est généré.",
+      "clue": "`___ Point(int x, int y) { }`",
       "alt": [
-        "Ses attributs sont `final` : on ne peut pas les modifier après la création."
+        "`// ___ : champs figés (Java 16)`"
       ],
       "fact": "`equals`, `hashCode` et `toString` sont écrits par le compilateur."
     },
@@ -170,9 +170,9 @@
       "row": 16,
       "col": 0,
       "answer": "EQUALS",
-      "clue": "`a.___(b)` : compare le contenu de deux objets, alors que `==` compare les références.",
+      "clue": "`a.___(b); // compare le contenu`",
       "alt": [
-        "Sans la redéfinir, `Object` ne rend vrai que pour le même objet."
+        "`public boolean ___(Object o) {}`"
       ],
       "fact": "La redéfinir impose de redéfinir aussi `hashCode`."
     },
@@ -182,9 +182,9 @@
       "row": 0,
       "col": 1,
       "answer": "DEEPCOPY",
-      "clue": "Copie qui duplique aussi les objets contenus, pas seulement leurs références.",
+      "clue": "`copie = clone(profond); // ___`",
       "alt": [
-        "Après elle, modifier la liste de la copie ne change pas la liste de l'original."
+        "`copie.items.add(x); // ___ ?`"
       ],
       "fact": "Elle coûte plus cher qu'une copie de surface, car tout le graphe d'objets est parcouru."
     },
@@ -194,9 +194,9 @@
       "row": 0,
       "col": 7,
       "answer": "TOSTRING",
-      "clue": "Affiche `Personne@1b6d3586` quand on ne la redéfinit pas : on y lit l'adresse, pas l'état.",
+      "clue": "`System.out.println(objet); // ___`",
       "alt": [
-        "`System.out.println(objet)` l'appelle en coulisses."
+        "`public String ___() { return \"\"; }`"
       ],
       "fact": "L'afficher dans les logs est très utile, à condition de ne pas y mettre de mot de passe."
     },
@@ -206,9 +206,9 @@
       "row": 2,
       "col": 9,
       "answer": "STATIQUE",
-      "clue": "Un attribut qui n'existe qu'en un seul exemplaire, partagé par toutes les instances.",
+      "clue": "`static int total; // ___`",
       "alt": [
-        "`Compteur.total` : on y accède par le nom de la classe, sans créer d'objet."
+        "`Compteur.total; // ___ de classe`"
       ],
       "fact": "Un attribut modifiable de ce genre est un état global : il complique les tests."
     },
@@ -218,9 +218,9 @@
       "row": 3,
       "col": 11,
       "answer": "VALEUR",
-      "clue": "Un objet comparé par son contenu, pas par son adresse : deux euros de 2 € sont égaux.",
+      "clue": "`record Euro(int m) {}\n// ___ = égalité par contenu`",
       "alt": [
-        "Par opposition à l'entité, elle n'a pas d'identité propre et reste immuable."
+        "`new Euro(2).equals(new Euro(2));\n// ___`"
       ],
       "fact": "Les `record` de Java sont faits pour représenter ce genre d'objets."
     },
@@ -230,9 +230,9 @@
       "row": 6,
       "col": 4,
       "answer": "ENUM",
-      "clue": "`Jour.LUNDI` : valeur d'un type qui n'accepte qu'une liste fixe de constantes.",
+      "clue": "`___ Jour { LUNDI, MARDI }`",
       "alt": [
-        "Plutôt que `int`, elle évite de passer `42` à la place d'un jour de la semaine."
+        "`Jour j = Jour.LUNDI; // ___`"
       ],
       "fact": "Elle peut avoir des attributs, des méthodes et un constructeur."
     },
@@ -242,9 +242,9 @@
       "row": 9,
       "col": 0,
       "answer": "HASHCODE",
-      "clue": "Si deux objets égaux ont des valeurs différentes ici, ils se perdent dans une `HashMap`.",
+      "clue": "`public int ___() { return x; }`",
       "alt": [
-        "Entier calculé à partir du contenu : il range l'objet dans le bon tiroir d'une `HashMap`."
+        "`Map<P, V> m; m.put(p, 1); // ___`"
       ],
       "fact": "Deux objets égaux doivent donner la même valeur ; l'inverse n'est pas exigé."
     },
@@ -254,9 +254,9 @@
       "row": 9,
       "col": 6,
       "answer": "ALIAS",
-      "clue": "`Liste b = a;` : deux noms pour un même objet, donc une modification se voit partout.",
+      "clue": "`Liste b = a; // ___`",
       "alt": [
-        "Deux variables qui désignent le même objet : c'est la source de bien des surprises."
+        "`Liste x = y; // ___ : même objet`"
       ],
       "fact": "Pour l'éviter, on copie l'objet ou on le rend immuable."
     },
@@ -266,9 +266,9 @@
       "row": 9,
       "col": 12,
       "answer": "FINAL",
-      "clue": "`___ List<String> l = new ArrayList<>();` : `l` est figée, mais la liste reste modifiable.",
+      "clue": "`___ List<String> l = List.of();`",
       "alt": [
-        "Attribut affecté une seule fois, au plus tard à la fin du constructeur."
+        "`private ___ int id;`"
       ],
       "fact": "Il fige la référence, pas l'objet : `l.add(...)` reste permis."
     },
@@ -278,9 +278,9 @@
       "row": 11,
       "col": 10,
       "answer": "INTERN",
-      "clue": "`\"a\" == \"a\"` est vrai : le compilateur réutilise le même objet grâce à lui.",
+      "clue": "`\"a\" == \"a\"; // ___`",
       "alt": [
-        "`s.___()` : ramène une chaîne vers l'exemplaire unique du pool."
+        "`s.___(); // pool de chaînes`"
       ],
       "fact": "Deux chaînes construites avec `new` ne sont pas mises en commun, sauf si on l'appelle."
     }
