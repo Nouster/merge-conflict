@@ -983,6 +983,11 @@ export class Game {
   // ───────────────────────────── sélection et saisie
 
   private clickCell(key: string) {
+    if (this.merging) {
+      // Toucher la grille abandonne la saisie du merge final, sans changer de sens sur la case déjà active
+      this.closeMerge();
+      if (this.current.cell === key) return;
+    }
     const cell = this.cells.get(key)!;
     const cur = this.words[this.current.word];
     if (this.current.cell === key && cell.words.length > 1) {

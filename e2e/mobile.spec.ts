@@ -422,3 +422,13 @@ test("#505 sur téléphone, l'annonce de la réserve de ◆ est sous la pastille
   expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
   expect(box.y).toBeGreaterThanOrEqual(pill.y + pill.height - 8);
 });
+
+test("#599 toucher la grille abandonne la saisie du merge final", async ({ page }) => {
+  const g = loadGrid("git", 1);
+  await open(page, g);
+  await page.locator(".merge-chip").tap();
+  await expect(page.locator(".merge-bar")).toBeVisible();
+  await page.locator(".cell:not(.block)").first().tap();
+  await expect(page.locator(".merge-bar")).toBeHidden();
+  await expect(page.locator(".cluebar")).toBeVisible();
+});
