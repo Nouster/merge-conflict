@@ -274,6 +274,7 @@ export class Game {
   mount(parent: HTMLElement) {
     parent.replaceChildren(this.root);
     document.addEventListener("keydown", this.onKey);
+    document.addEventListener("pointerup", this.onOutside);
     this.selectWord(0);
     // #273 Fermer l'onglet ou recharger garde aussi la grille en cours
     if (this.opts.resume && !this.hotfix) {
@@ -542,6 +543,7 @@ export class Game {
     window.removeEventListener("pagehide", this.persist);
     document.removeEventListener("visibilitychange", this.persist);
     document.removeEventListener("keydown", this.onKey);
+    document.removeEventListener("pointerup", this.onOutside);
     this.hudTipCleanup?.();
     this.debug.destroy();
     this.opts.duel?.stop();
@@ -1217,6 +1219,17 @@ export class Game {
       this.mergeChip?.focus({ preventScroll: true });
     }
   }
+
+  /**
+   * Toucher ailleurs ferme la saisie du merge final, comme le menu Debug. « pointerup » : iOS ne produit pas de « click »
+   * sur le fond, et un défilement ne le déclenche pas. Les cases sont gérées par clickCell.
+   */
+  private onOutside = (e: PointerEvent) => {
+    if (!this.merging || e.button !== 0) return;
+    const t = e.target as Element;
+    if (this.typing.contains(t) || this.mysteryBox.contains(t) || t.closest(".cell, .testbar")) return;
+    this.closeMerge();
+  };
 
   private mergeKey(e: KeyboardEvent) {
     const key = e.key;
