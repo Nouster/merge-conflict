@@ -1,7 +1,7 @@
 ---
 mot: INDEX
 titre: Index
-niveau: 1
+niveau: 3
 voir_aussi: [ADD, STAGED, COMMIT, STATUS]
 docs:
   - titre: Documentation Git – git add

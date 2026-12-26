@@ -4,7 +4,6 @@
   "title": "Préparer un commit",
   "branch": "feat/preparer",
   "seed": 2,
-  "dense": true,
   "mystery": {
     "answer": "BRANCHE",
     "clue": "Ligne de travail parallèle : on y essaie sans toucher à la version principale.",
@@ -12,88 +11,230 @@
   },
   "words": [
     {
-      "answer": "INDEX",
-      "clue": "Zone où l'on range les changements choisis, avant de les valider.",
-      "alt": ["`git add` y envoie un fichier : c'est la salle d'attente du prochain commit."],
-      "fact": "On l'appelle aussi « staging area » : c'est un fichier caché dans `.git`."
+      "answer": "CLONE",
+      "clue": "Copier un dépôt distant sur sa machine, historique compris.",
+      "alt": ["`git ___ https://github.com/…` : première commande sur un projet existant."],
+      "fact": "Avec `--depth 1`, on ne récupère que le dernier commit : utile en CI."
     },
     {
-      "answer": "HASH",
-      "clue": "Empreinte de 40 caractères qui identifie un commit, du genre `a1b2c3d`.",
-      "alt": ["On peut n'en donner que les premiers caractères pour désigner un commit."],
-      "fact": "Elle dépend du contenu : changer un seul caractère change toute l'empreinte."
+      "answer": "CHEMIN",
+      "clue": "Adresse d'un fichier dans le dépôt : `src/app/index.html`.",
+      "alt": ["Ce qu'on donne après `--` : `git log -- ___`."],
+      "fact": "Renommer un fichier change ce ___, mais Git sait souvent suivre son historique avec `--follow`."
     },
     {
-      "answer": "AUTEUR",
-      "clue": "La personne qui a écrit un changement, enregistrée avec chaque commit.",
-      "alt": ["`git log` affiche son nom et son e-mail sous chaque commit."],
-      "fact": "Elle peut différer de celle qui a validé le commit (le « committer »)."
+      "answer": "TITRE",
+      "clue": "Première ligne du message de commit, courte.",
+      "alt": ["Séparée du corps par une ligne vide."],
+      "fact": "Sous 50 caractères, elle reste entière dans la plupart des outils."
+    },
+    {
+      "answer": "PARENT",
+      "clue": "Le commit juste avant un autre : chaque commit en garde la trace.",
+      "alt": ["Un commit de fusion en a deux : ce qui lie deux branches."],
+      "fact": "Le premier commit d'un dépôt est le seul à n'en avoir aucun."
     },
     {
       "answer": "ARBRE",
-      "clue": "Les fichiers tels que tu les vois et les modifies sur ton disque : l'___ de travail.",
-      "alt": ["Dossier qui contient tes fichiers à côté de `.git`, où tu modifies avant de valider."],
-      "fact": "Il ne garde que la version courante : l'historique, lui, est dans `.git`."
+      "clue": "`git status` dit « working ___ clean » quand il n'y a rien à valider.",
+      "alt": ["Ce que Git remplit avec les fichiers d'une branche quand on change de branche."],
+      "fact": "Git parle de « working tree » : c'est la copie extraite d'une version du projet."
     },
     {
       "answer": "TRACKED",
-      "clue": "Se dit d'un fichier que Git suit déjà, parce qu'il est dans le dernier commit.",
-      "alt": ["Un fichier créé mais jamais ajouté ne l'est pas : `git status` le liste à part."],
-      "fact": "Ajouter un fichier à `.gitignore` ne l'arrête pas de l'être s'il l'est déjà."
+      "clue": "Se dit d'un fichier que Git suit déjà (mot anglais).",
+      "alt": ["Un fichier ajouté puis validé l'est : `git status` surveille ses changements."],
+      "fact": "`.gitignore` ne retire pas un fichier qui l'est déjà."
     },
     {
-      "answer": "UNTRACKED",
-      "clue": "Fichier nouveau que Git ne suit pas encore : `git status` le liste en rouge.",
-      "alt": ["Il passe sous suivi dès qu'on lance `git add` dessus."],
-      "fact": "Git ne le sauvegarde dans aucun commit tant qu'on ne l'a pas ajouté."
+      "answer": "DEFAUT",
+      "clue": "La branche par ___ est celle qu'un clone affiche en premier.",
+      "alt": ["Elle est visée par les nouvelles demandes de fusion : la branche par ___."],
+      "fact": "On la change dans les réglages du dépôt chez l'hébergeur."
     },
     {
-      "answer": "STAGED",
-      "clue": "Fichier prêt à être validé : ses changements sont dans l'index.",
-      "alt": ["`git status` le liste en vert, sous « Changes to be committed »."],
-      "fact": "Un fichier modifié après `git add` est à la fois « staged » et modifié : la deuxième version n'est pas prise."
+      "answer": "ONELINE",
+      "clue": "Option `--___` de `git log` : un commit par ligne.",
+      "alt": ["`git log --___ --graph` résume l'historique."],
+      "fact": "Elle affiche une empreinte courte suivie du titre du commit."
     },
     {
-      "answer": "COMMIT",
-      "clue": "Instantané enregistré dans l'historique, avec un message et une empreinte.",
-      "alt": ["`git ___ -m \"Corrige le titre\"` : la commande qui valide ce qu'il y a dans l'index."],
-      "fact": "Un commit petit et fréquent vaut mieux qu'un énorme : on peut en défaire un sans le reste."
+      "answer": "BASH",
+      "clue": "Interpréteur de commandes fourni avec Git pour Windows : Git ___.",
+      "alt": ["Le shell le plus courant sous Linux, où l'on tape ses commandes Git."],
+      "fact": "Git ___ apporte sous Windows des commandes Unix comme `ls`, `cat` ou `grep`."
+    },
+    {
+      "answer": "INIT",
+      "clue": "`git ___` : la toute première commande d'un nouveau projet.",
+      "alt": ["Créer un dépôt vide dans le dossier courant."],
+      "fact": "Depuis Git 2.28, `--initial-branch` choisit le nom de la première branche."
+    },
+    {
+      "answer": "MIT",
+      "clue": "Licence libre très courte et permissive, sigle d'une université américaine.",
+      "alt": ["La licence ___ permet la réutilisation en gardant la mention de copyright."],
+      "fact": "Elle tient en quelques paragraphes : c'est l'une des plus utilisées."
+    },
+    {
+      "answer": "README",
+      "clue": "Le premier fichier qu'un visiteur lit sur la page d'un dépôt.",
+      "alt": ["Fichier d'accueil écrit en Markdown, à la racine."],
+      "fact": "Son nom anglais signifie littéralement « lis-moi »."
+    },
+    {
+      "answer": "MASTER",
+      "clue": "Ancien nom par défaut de la branche principale d'un dépôt.",
+      "alt": ["`git init` l'utilisait avant le passage à `main` chez beaucoup d'équipes."],
+      "fact": "On la renomme avec `git branch -m main`."
     },
     {
       "answer": "ADD",
-      "clue": "`git ___ fichier.txt` : met un changement dans l'index, sans l'enregistrer encore.",
-      "alt": ["Dire à Git quoi inclure dans le prochain commit, avant de le valider."],
+      "clue": "Placer une modification dans l'index, prête pour le prochain commit.",
+      "alt": ["`git ___ .` : tout préparer d'un coup."],
       "fact": "`git ___ -p` permet de choisir morceau par morceau ce qu'on prépare."
     },
     {
+      "answer": "GITHUB",
+      "clue": "Plateforme de Microsoft où l'on héberge des dépôts et propose des pull requests.",
+      "alt": ["Sa mascotte est l'Octocat."],
+      "fact": "Lancé en 2008, il a été racheté par Microsoft en 2018."
+    },
+    {
+      "answer": "HASH",
+      "clue": "Empreinte qui identifie un commit, du genre `a1b2c3d`.",
+      "alt": ["On peut n'en donner que les premiers caractères pour désigner un commit."],
+      "fact": "Elle dépend du contenu : un seul caractère changé modifie toute l'empreinte."
+    },
+    {
+      "answer": "DISCUSSION",
+      "clue": "Espace GitHub pour les questions et les idées, à côté des tickets.",
+      "alt": ["Forum d'un dépôt, pour parler sans créer une tâche à traiter."],
+      "fact": "On peut y marquer une réponse comme acceptée, comme sur un forum d'entraide."
+    },
+    {
+      "answer": "SWITCH",
+      "clue": "`git ___ -c feat/panier` : crée une branche et s'y place.",
+      "alt": ["Plus clair que `checkout`, il ne sert qu'à changer de branche."],
+      "fact": "Elle est née en 2019 pour alléger checkout, qui faisait deux métiers."
+    },
+    {
+      "answer": "SNAPSHOT",
+      "clue": "Ce que Git enregistre à chaque commit : un instantané, en anglais.",
+      "alt": ["Image complète des fichiers à un moment donné."],
+      "fact": "Un fichier inchangé n'est pas recopié : on pointe vers la version déjà stockée."
+    },
+    {
       "answer": "STATUS",
-      "clue": "Commande qui montre ce qui est modifié, préparé ou pas suivi.",
+      "clue": "Commande qui montre les fichiers modifiés, préparés ou non suivis.",
       "alt": ["`git ___` : le premier réflexe quand on ne sait plus où on en est."],
       "fact": "Elle ne modifie rien : on peut la lancer autant qu'on veut."
     },
     {
-      "answer": "DIFF",
-      "clue": "`git ___` : montre ligne par ligne ce qui a changé, `+` en vert, `-` en rouge.",
-      "alt": ["Pour voir ce qui est déjà dans l'index, on ajoute `--staged`."],
-      "fact": "Sans option, elle ne montre que les changements pas encore ajoutés à l'index."
+      "answer": "COMPTE",
+      "clue": "Ce qu'on crée sur GitHub ou GitLab pour posséder des dépôts.",
+      "alt": ["Il a un nom d'utilisateur unique, affiché à côté de tes contributions."],
+      "fact": "Un même ___ GitHub peut relier plusieurs adresses e-mail pour attribuer tes commits."
     },
     {
-      "answer": "MESSAGE",
-      "clue": "Phrase courte qui explique pourquoi un commit existe : « Corrige le total du panier ».",
-      "alt": ["`-m \"...\"` : la partie de la commande où on l'écrit, entre guillemets."],
-      "fact": "Dans six mois, c'est lui qu'on lira pour comprendre : mieux vaut expliquer le pourquoi."
+      "answer": "OPEN",
+      "clue": "Mot anglais d'un ticket ou d'une demande encore en cours.",
+      "alt": ["Filtre `is:___` sur GitHub : ce qui reste à traiter."],
+      "fact": "Un ticket le reste tant que personne ne le ferme."
+    },
+    {
+      "answer": "GIST",
+      "clue": "Extrait partagé sur GitHub, qui garde son propre historique.",
+      "alt": ["Il peut être public ou secret, sur GitHub."],
+      "fact": "Un ___ « secret » reste lisible par toute personne qui a le lien."
+    },
+    {
+      "answer": "BUG",
+      "clue": "Comportement incorrect d'un programme ; c'est aussi une étiquette de ticket.",
+      "alt": ["Ce qu'on corrige dans une branche `fix/…`."],
+      "fact": "___ est l'une des étiquettes créées d'office sur un nouveau dépôt GitHub."
     },
     {
       "answer": "LOG",
       "clue": "`git ___ --oneline` : liste les commits passés, un par ligne.",
-      "alt": ["Il affiche l'historique du plus récent au plus ancien."],
+      "alt": ["Afficher l'historique des commits."],
       "fact": "`git ___ --graph` dessine les branches avec des traits dans le terminal."
     },
     {
-      "answer": "GITIGNORE",
-      "clue": "Fichier qui liste ce que Git doit laisser de côté : `node_modules/`, `*.log`.",
-      "alt": ["On y met les fichiers générés et les secrets, pour ne jamais les valider."],
-      "fact": "Il n'agit que sur les fichiers pas encore suivis : un fichier déjà validé y reste."
+      "answer": "DELETED",
+      "clue": "État affiché par `git status` quand un fichier suivi a disparu du disque.",
+      "alt": ["`___: notes.txt` : le fichier n'est plus là, Git le signale."],
+      "fact": "`git restore notes.txt` le ramène tant que la suppression n'est pas validée."
+    },
+    {
+      "answer": "DIFF",
+      "clue": "`git ___` : montre ligne par ligne ce qui a changé, `+` en vert, `-` en rouge.",
+      "alt": ["Les lignes en + et en − entre deux versions."],
+      "fact": "La commande Unix ___ existe depuis les années 1970 ; Git reprend son format."
+    },
+    {
+      "answer": "EMAIL",
+      "clue": "Adresse enregistrée dans chaque commit, à côté de ton nom.",
+      "alt": ["`git config user.___ \"ada@exemple.fr\"`"],
+      "fact": "L'hébergeur s'en sert pour relier un commit à ton compte."
+    },
+    {
+      "answer": "TABLEAU",
+      "clue": "Vue en colonnes où l'on déplace les tickets selon leur avancement.",
+      "alt": ["« Board » en anglais : un ___ de tickets."],
+      "fact": "Les colonnes « à faire, en cours, terminé » viennent de la méthode Kanban."
+    },
+    {
+      "answer": "PUBLIC",
+      "clue": "Dépôt ___ : tout internet peut le lire et le cloner.",
+      "alt": ["Visibilité ouverte à tous."],
+      "fact": "Un dépôt ___ sans licence reste protégé par le droit d'auteur."
+    },
+    {
+      "answer": "COMMIT",
+      "clue": "`git ___ -m \"Ajoute le logo\"` : valide ce qui a été préparé.",
+      "alt": ["Unité de travail enregistrée dans l'historique, que `push` envoie."],
+      "fact": "Tant qu'il n'est pas envoyé, il n'existe que sur ta machine."
+    },
+    {
+      "answer": "CLI",
+      "clue": "Outil piloté par des commandes tapées, comme `gh` pour GitHub (sigle anglais).",
+      "alt": ["Le sigle opposé à l'interface graphique : `gh`, `glab` en sont."],
+      "fact": "`gh pr create` ouvre une demande de fusion sans quitter le terminal."
     }
+  ],
+  "layout": [
+    "14 6 across CHEMIN",
+    "1 10 down TITRE",
+    "13 0 across PARENT",
+    "7 2 down ARBRE",
+    "14 6 down CLONE",
+    "5 5 across TRACKED",
+    "0 5 down DEFAUT",
+    "12 4 down ONELINE",
+    "0 8 down BASH",
+    "14 10 down INIT",
+    "4 1 across MIT",
+    "13 2 down README",
+    "1 7 across MASTER",
+    "0 4 across ADD",
+    "7 9 down GITHUB",
+    "10 9 across HASH",
+    "5 11 down DISCUSSION",
+    "8 7 across SWITCH",
+    "3 3 across SNAPSHOT",
+    "3 7 down STATUS",
+    "10 0 down COMPTE",
+    "11 0 across OPEN",
+    "1 3 down GIST",
+    "9 2 across BUG",
+    "7 4 down LOG",
+    "18 1 across DELETED",
+    "16 9 across DIFF",
+    "15 0 across EMAIL",
+    "7 1 across TABLEAU",
+    "12 7 across PUBLIC",
+    "2 1 down COMMIT",
+    "2 1 across CLI"
   ]
 }

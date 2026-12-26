@@ -1,7 +1,7 @@
 ---
 mot: GRAPHE
 titre: Graphe
-niveau: 1
+niveau: 2
 voir_aussi: [PARENT, BRANCHE, LOG, COMMIT]
 docs:
   - titre: Documentation Git – git log

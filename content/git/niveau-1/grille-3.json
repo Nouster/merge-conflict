@@ -1,10 +1,9 @@
 {
   "theme": "git",
   "level": 1,
-  "title": "Les branches",
-  "branch": "feat/pistes",
+  "title": "Travailler en équipe",
+  "branch": "feat/ensemble",
   "seed": 9,
-  "dense": true,
   "mystery": {
     "answer": "VERSIONNING",
     "clue": "Garder la trace de chaque changement, pour revenir en arrière ou travailler à plusieurs.",
@@ -12,88 +11,231 @@
   },
   "words": [
     {
-      "answer": "MAIN",
-      "clue": "Nom de la branche principale d'un dépôt récent, celle qui porte la version stable.",
-      "alt": ["Elle remplace « master » comme nom par défaut sur GitHub depuis 2020."],
-      "fact": "Ce n'est qu'un nom : Git n'a aucune branche spéciale."
+      "answer": "ISSUE",
+      "clue": "Ticket numéroté pour décrire un bug, une idée ou une tâche.",
+      "alt": ["`Closes #12` ferme ce ticket à la fusion."],
+      "fact": "Sur GitHub, ses numéros sont partagés avec les pull requests."
     },
     {
-      "answer": "FEATURE",
-      "clue": "Branche créée pour une nouvelle fonctionnalité : `___/panier`, par exemple.",
-      "alt": ["On la crée à partir de la principale, puis on la fusionne une fois la fonction terminée."],
-      "fact": "Une branche de ce genre qui dure des semaines devient dure à fusionner."
+      "answer": "SNIPPET",
+      "clue": "Sur GitLab, extrait de code enregistré et partagé hors des fichiers du dépôt.",
+      "alt": ["L'équivalent GitLab d'un gist : un ___."],
+      "fact": "On peut le partager en privé ou le rendre public."
     },
     {
-      "answer": "LOCAL",
-      "clue": "Se dit d'une branche qui n'existe que sur ton ordinateur, pas encore sur le serveur.",
-      "alt": ["Par opposition au dépôt distant, c'est celui que tu as sur ton disque."],
-      "fact": "Un commit qui reste là n'est pas sauvegardé ailleurs : un `push` le partage."
-    },
-    {
-      "answer": "DISTANT",
-      "clue": "Dépôt hébergé ailleurs, sur GitHub ou GitLab, avec lequel on échange.",
-      "alt": ["`origin/main` désigne la copie de `main` qui se trouve sur ce dépôt."],
-      "fact": "Ta copie locale ne se met à jour que si tu récupères ses changements."
-    },
-    {
-      "answer": "GRAPHE",
-      "clue": "L'historique vu comme un dessin de points reliés, où des branches se rejoignent.",
-      "alt": ["`git log --___` dessine l'historique avec des traits dans le terminal."],
-      "fact": "Chaque commit pointe vers son parent : c'est ce qui forme cette structure."
-    },
-    {
-      "answer": "PARENT",
-      "clue": "Le commit juste avant un autre : chaque commit en garde la trace.",
-      "alt": ["Un commit de fusion en a deux : c'est ce qui lie deux branches."],
-      "fact": "Le premier commit d'un dépôt est le seul à n'en avoir aucun."
-    },
-    {
-      "answer": "ACTIVE",
-      "clue": "Se dit de la branche sur laquelle tu te trouves : les nouveaux commits y arrivent.",
-      "alt": ["`git branch` l'affiche avec une étoile `*` devant son nom."],
-      "fact": "Changer de ___ ne perd rien : chaque branche garde ses propres commits."
-    },
-    {
-      "answer": "BRANCHE",
-      "clue": "`git ___ idee` : crée une ligne de travail parallèle sans toucher à l'autre.",
-      "alt": ["Elle n'est qu'un petit pointeur vers un commit : en créer une est quasi gratuit."],
-      "fact": "Pour la nommer, on évite les espaces : `corrige-titre`, pas `corrige titre`."
-    },
-    {
-      "answer": "SWITCH",
-      "clue": "`git ___ idee` : passe sur une autre branche, tes fichiers changent aussitôt.",
-      "alt": ["Plus clair que `checkout`, il ne sert qu'à changer de branche."],
-      "fact": "Il refuse de partir si des changements non validés risquent d'être écrasés."
-    },
-    {
-      "answer": "DEPOT",
-      "clue": "Le dossier suivi par Git, avec tout l'historique caché dans `.git`.",
-      "alt": ["Ce qu'on crée avec `git init` : un dossier prêt à enregistrer son histoire."],
-      "fact": "On peut en avoir plusieurs sur la même machine : chacun a son propre historique."
-    },
-    {
-      "answer": "CLONE",
-      "clue": "`git ___ https://...` : copie un dépôt complet, historique compris, sur ta machine.",
-      "alt": ["À ne pas confondre avec un téléchargement : on obtient tout l'historique."],
-      "fact": "Il règle tout seul `origin` pour pointer vers le dépôt d'origine."
+      "answer": "HOTE",
+      "clue": "Plateforme qui héberge le dépôt, comme GitHub ou GitLab.",
+      "alt": ["Elle n'est pas Git : c'est un service construit autour de Git."],
+      "fact": "On peut changer d'___ sans perdre l'historique, grâce à `git remote`."
     },
     {
       "answer": "PUSH",
-      "clue": "`git ___ origin main` : envoie tes commits vers le dépôt distant.",
-      "alt": ["Refusé si quelqu'un d'autre a déjà publié sur la même branche : il faut d'abord récupérer."],
-      "fact": "Rien n'est partagé avec l'équipe avant cette commande."
+      "clue": "`git ___ -u origin main` : envoie et mémorise la branche distante.",
+      "alt": ["Rien n'est partagé avec l'équipe avant cette commande."],
+      "fact": "Forcer avec `--force` peut écraser le travail des autres."
+    },
+    {
+      "answer": "IDENTITE",
+      "clue": "Nom et adresse à régler avant le premier commit.",
+      "alt": ["`user.name` et `user.email` forment ton ___ Git."],
+      "fact": "Sans elle, Git refuse de créer un commit et demande de la configurer."
+    },
+    {
+      "answer": "HELP",
+      "clue": "Commande Git qui affiche la documentation, mot anglais pour « aide ».",
+      "alt": ["`git ___ tutorial` ouvre un guide pour débuter."],
+      "fact": "Le manuel s'ouvre dans un lecteur de pages : on en sort avec la touche q."
+    },
+    {
+      "answer": "BASH",
+      "clue": "Shell dont le nom accompagne « Git » dans le terminal installé sous Windows.",
+      "alt": ["`#!/usr/bin/env ___` : première ligne fréquente d'un script."],
+      "fact": "Son nom est un jeu de mots : « Bourne-Again SHell », en hommage au shell de Stephen Bourne."
+    },
+    {
+      "answer": "GLOBAL",
+      "clue": "Niveau de configuration Git qui concerne tout ton compte utilisateur.",
+      "alt": ["Entre le réglage du dépôt et celui de la machine entière."],
+      "fact": "Le réglage du dépôt l'emporte sur lui quand les deux existent."
+    },
+    {
+      "answer": "RENAMED",
+      "clue": "État de `git status` pour un fichier suivi qui a changé de nom.",
+      "alt": ["`___: a.txt -> b.txt`"],
+      "fact": "Git ne stocke pas le renommage : il le déduit de la ressemblance des contenus."
+    },
+    {
+      "answer": "LICENCE",
+      "clue": "Fichier qui dit ce que les autres ont le droit de faire avec ton code.",
+      "alt": ["Sans elle, personne n'a le droit de réutiliser un projet, même public."],
+      "fact": "MIT est très permissive ; GPL oblige à partager aussi les modifications."
     },
     {
       "answer": "PULL",
-      "clue": "`git ___` : récupère les changements du serveur et les fusionne dans ta branche.",
-      "alt": ["Combine deux gestes : récupérer, puis fusionner."],
-      "fact": "Si le résultat a des conflits, Git s'arrête et te demande de les régler."
+      "confusion": {"with": "FETCH", "hint": "Ici, on télécharge et on intègre à ta branche."},
+      "clue": "`git ___` : récupère les nouveautés du serveur et les fusionne.",
+      "alt": ["En gros, un fetch suivi d'un merge."],
+      "fact": "Si des conflits apparaissent, Git s'arrête pour te laisser les régler."
     },
     {
-      "answer": "INIT",
-      "clue": "`git ___` : la toute première commande, qui prépare un dossier à être suivi.",
-      "alt": ["Elle crée le dossier caché `.git`, où Git range tout l'historique."],
-      "fact": "On ne l'exécute qu'une fois par projet : relancer ne fait rien de grave."
+      "answer": "CLI",
+      "clue": "Sigle anglais de l'interface en ligne de commande.",
+      "alt": ["GitLab en fournit une nommée `glab` : c'est une ___."],
+      "fact": "Git lui-même est d'abord un outil de ce genre ; les interfaces graphiques l'appellent derrière."
+    },
+    {
+      "answer": "DOTGIT",
+      "clue": "Dossier caché où Git range objets, branches et réglages (`.git`, en toutes lettres).",
+      "alt": ["`ls -a` le révèle à la racine du projet."],
+      "fact": "Son fichier `HEAD` indique la branche courante, en une seule ligne de texte."
+    },
+    {
+      "answer": "DELETED",
+      "clue": "Mot anglais de `git status` pour un fichier supprimé.",
+      "alt": ["`git ls-files --___` liste les fichiers effacés."],
+      "fact": "Supprimer un fichier ne l'efface pas des anciens commits : on peut le retrouver."
+    },
+    {
+      "answer": "CLE",
+      "clue": "Fichier `id_ed25519.pub` : la ___ publique que l'on colle dans les réglages.",
+      "alt": ["Ce qui évite de taper un mot de passe à chaque `git push` en SSH."],
+      "fact": "Une phrase de passe peut la protéger si quelqu'un vole ton ordinateur."
+    },
+    {
+      "answer": "MIT",
+      "clue": "Sigle d'une licence permissive, fréquente sur GitHub.",
+      "alt": ["`choosealicense.com` la présente comme simple et permissive."],
+      "fact": "Elle vient du Massachusetts Institute of Technology."
+    },
+    {
+      "answer": "MESSAGE",
+      "clue": "Texte d'un commit qui explique ce qui change et pourquoi.",
+      "alt": ["`-m \"…\"` : on l'écrit entre guillemets."],
+      "fact": "Dans six mois, c'est lui qu'on lira pour comprendre : explique le pourquoi."
+    },
+    {
+      "answer": "WATCH",
+      "clue": "Bouton GitHub qui t'abonne à l'activité d'un dépôt.",
+      "alt": ["Mot anglais pour « surveiller », à côté du bouton étoile."],
+      "fact": "On peut choisir de ne suivre que les nouvelles versions publiées."
+    },
+    {
+      "answer": "MODIFIE",
+      "clue": "Fichier suivi dont le contenu a changé mais qui n'est pas encore préparé.",
+      "alt": ["`git status` l'annonce par « modified: » devant son nom."],
+      "fact": "`git add` le fait passer dans la liste de ce qui sera validé."
+    },
+    {
+      "answer": "TOKEN",
+      "clue": "Jeton à créer chez l'hébergeur, qui remplace le mot de passe en HTTPS.",
+      "alt": ["Chaîne secrète à copier une seule fois : on ne peut plus la relire."],
+      "fact": "On lui donne une durée de vie et des droits limités : s'il fuit, on le révoque."
+    },
+    {
+      "answer": "ONELINE",
+      "clue": "`git log --___` : la version compacte du journal.",
+      "alt": ["Le nom anglais de « une seule ligne », option de `git log`."],
+      "fact": "Combinée à `--all`, elle donne une vue d'ensemble de toutes les branches."
+    },
+    {
+      "answer": "ARBRE",
+      "clue": "Objet Git qui décrit un dossier : les noms des fichiers et de leurs contenus.",
+      "alt": ["`git cat-file -t` répond « tree » : en français, un ___."],
+      "fact": "Chaque commit pointe vers un de ces objets, qui représente la racine du projet."
+    },
+    {
+      "answer": "ORGANISATION",
+      "clue": "Sur GitHub, compte partagé par plusieurs personnes, propriétaire de dépôts.",
+      "alt": ["Une entreprise y regroupe ses projets et ses équipes."],
+      "fact": "Les dépôts y survivent au départ d'un employé."
+    },
+    {
+      "answer": "INVITER",
+      "clue": "Donner accès à un projet à quelqu'un, qui devra accepter.",
+      "alt": ["Avant qu'un collègue puisse pousser, il faut l'___."],
+      "fact": "Une ___ GitHub en attente expire au bout de 7 jours."
+    },
+    {
+      "answer": "ALIAS",
+      "clue": "Petit nom que l'on donne à une commande Git pour la taper plus vite.",
+      "alt": ["`git config ___.co checkout`"],
+      "fact": "Un ___ qui commence par `!` peut lancer n'importe quelle commande du shell."
+    },
+    {
+      "answer": "URL",
+      "clue": "Sigle anglais d'une adresse web comme celle d'un dépôt.",
+      "alt": ["`git clone <___>` : le paramètre attendu."],
+      "fact": "Une ___ HTTPS se copie directement depuis la page du dépôt."
+    },
+    {
+      "answer": "TITRE",
+      "clue": "Résumé d'un commit : la ligne que `git log --oneline` affiche.",
+      "alt": ["Un bon ___ commence souvent par un verbe, comme « Ajoute »."],
+      "fact": "GitHub coupe ceux qui sont trop longs et place la suite dans le corps."
+    },
+    {
+      "answer": "EQUIPE",
+      "clue": "Groupe de personnes qui travaillent ensemble sur le même dépôt.",
+      "alt": ["Sur GitHub, on peut demander la relecture à une ___ entière."],
+      "fact": "Une équipe parente transmet ses droits à ses équipes filles."
+    },
+    {
+      "answer": "HISTORIQUE",
+      "clue": "Suite des commits d'un projet, chacun relié à son parent.",
+      "alt": ["`git log` l'affiche, du plus récent au plus ancien."],
+      "fact": "Avec Git, chaque clone l'a en entier : il sert aussi de sauvegarde."
+    },
+    {
+      "answer": "BRANCHE",
+      "clue": "Pointeur mobile vers un commit : il avance à chaque nouveau commit.",
+      "alt": ["Ligne de travail qu'on crée avant de tenter une idée risquée."],
+      "fact": "La supprimer ne supprime pas les commits tant qu'une autre les atteint."
+    },
+    {
+      "answer": "SHORT",
+      "clue": "Option `--___` de `git status` qui résume sur une ligne par fichier.",
+      "alt": ["`git status -s` est sa forme abrégée."],
+      "fact": "La première colonne montre l'index, la seconde le dossier de travail."
+    },
+    {
+      "answer": "WIKI",
+      "clue": "Documentation en plusieurs pages rattachée au projet.",
+      "alt": ["Il a son propre dépôt Git, qu'on peut cloner."],
+      "fact": "Il évite d'entasser toute la documentation dans le README."
     }
+  ],
+  "layout": [
+    "14 0 across SNIPPET",
+    "8 0 across HOTE",
+    "14 4 down PUSH",
+    "8 12 down IDENTITE",
+    "0 7 down HELP",
+    "0 4 across BASH",
+    "10 5 down ISSUE",
+    "2 2 across GLOBAL",
+    "4 0 across RENAMED",
+    "3 10 down LICENCE",
+    "3 7 across PULL",
+    "8 10 across CLI",
+    "4 6 down DOTGIT",
+    "0 12 down DELETED",
+    "5 10 across CLE",
+    "12 10 across MIT",
+    "12 0 down MESSAGE",
+    "6 4 across WATCH",
+    "12 10 down MODIFIE",
+    "14 6 down TOKEN",
+    "15 6 across ONELINE",
+    "0 5 down ARBRE",
+    "0 2 down ORGANISATION",
+    "18 5 across INVITER",
+    "16 0 across ALIAS",
+    "1 9 down URL",
+    "9 6 across TITRE",
+    "1 7 across EQUIPE",
+    "6 8 down HISTORIQUE",
+    "3 0 down BRANCHE",
+    "11 5 across SHORT",
+    "13 2 down WIKI"
   ]
 }

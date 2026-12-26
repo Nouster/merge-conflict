@@ -30,10 +30,10 @@ test("les parts des explosions font exactement le bonus, au combo près : 20 de 
 });
 
 test("une liaison par case partagée avec un mot déjà trouvé", () => {
-  assert.equal(count("git-1", "CLONE", []), 0);
-  assert.equal(count("git-1", "CLONE", ["SWITCH"]), 1);
-  assert.equal(count("git-1", "CLONE", ["SWITCH", "GITIGNORE", "BRANCHE"]), 3);
-  assert.equal(count("git-1", "CLONE", ["DEPOT", "PUSH", "CLONE"]), 0, "ni un mot qui ne le croise pas, ni lui-même");
+  assert.equal(count("git-1", "VERSION", []), 0);
+  assert.equal(count("git-1", "VERSION", ["PUSH"]), 1);
+  assert.equal(count("git-1", "VERSION", ["PUSH", "GLOBAL", "VERSIONNING"]), 3);
+  assert.equal(count("git-1", "VERSION", ["MAIN", "PAGES", "VERSION"]), 0, "ni un mot qui ne le croise pas, ni lui-même");
   assert.equal(count("sql-2-2", "CONCATENATION", ["ROUND", "MIN", "LENGTH", "CAST", "CASE", "TRIM"]), 6);
 });
 

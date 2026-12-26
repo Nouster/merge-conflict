@@ -1,7 +1,7 @@
 ---
 mot: STAGED
 titre: Fichier préparé
-niveau: 1
+niveau: 2
 voir_aussi: [INDEX, ADD, COMMIT, STATUS]
 docs:
   - titre: Documentation Git – git status

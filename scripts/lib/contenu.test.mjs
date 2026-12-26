@@ -30,8 +30,8 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     DEBUG: ["spring-3", "tests-1"],
     DEADLOCK: ["spring-3-4", "sql-3"],
     // Spring Boot niveaux suivants : vocabulaire vu sous un autre angle (le framework, pas le concept général)
-    INIT: ["git-1", "spring-2"],
-    TOKEN: ["git-1-4", "spring-2-4"],
+    INIT: ["git-1-2", "spring-2"],
+    TOKEN: ["git-1-3", "spring-2-4"],
     FETCH: ["git-2", "spring-2-3"],
     CONFIGURATION: ["iac-1-5", "spring-2"],
     DESTROY: ["iac-3", "spring-2"],
@@ -77,28 +77,28 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     REST: ["spring-1-3", "web-2"],
     JSON: ["spring-1-3", "web-1"],
     STATUT: ["spring-1-3", "web-1"],
-    CORPS: ["spring-1-3", "web-1"],
-    PROFIL: ["spring-1-4", "tests-3-2"],
+    CORPS: ["git-1", "spring-1-3", "web-1"],
+    PROFIL: ["git-1-4", "spring-1-4", "tests-3-2"],
     DEVTOOLS: ["spring-1-4", "web-1-4"],
     TABLE: ["spring-1-5", "sql-1"],
     // #186 Autre angle : cache de CI en DevOps, cache HTTP (Cache-Control) en Web/API
     // #178 POO niveau 1 : notions de base de Java, déjà vues sous un autre angle ailleurs (Ansible, SQL, Tests, DevOps)
     BOUCLE: ["iac-2", "poo-1-4"],
     IMPORT: ["iac-3", "poo-1-3", "spring-2"],
-    INDEX: ["git-1-2", "poo-1-4", "sql-2"],
+    INDEX: ["git-3-2", "poo-1-4", "sql-2"],
     NULL: ["poo-1-2", "sql-2"],
     PARAMETRE: ["poo-1-2", "tests-2"],
     TYPE: ["poo-1-2", "sql-1"],
     VARIABLE: ["devops-2", "poo-1-2"],
     // #178 Git niveau 1 : vocabulaire de base déjà vu sous un autre angle (SQL, Web/API, IaC, Sécurité, DevOps, POO)
-    ALIAS: ["git-1-5", "poo-3-3", "sql-2"],
-    HOTE: ["git-1-4", "iac-1"],
-    HTTPS: ["git-1-4", "securite-1"],
-    MAIN: ["git-1-3", "poo-1"],
-    PATCH: ["git-1-5", "web-2"],
-    SERVEUR: ["devops-1", "git-1-4"],
-    SSH: ["git-1-4", "iac-1"],
-    VERSION: ["devops-1", "git-1-5"],
+    ALIAS: ["git-1", "poo-3-3", "sql-2"],
+    HOTE: ["git-1-3", "iac-1"],
+    HTTPS: ["git-2-4", "securite-1"],
+    MAIN: ["git-1", "poo-1"],
+    PATCH: ["git-1", "web-2"],
+    SERVEUR: ["devops-1", "git-1-5"],
+    SSH: ["git-1", "iac-1"],
+    VERSION: ["devops-1", "git-1"],
     // #178 Git niveaux 2 et 3 : une release (DevOps), un modèle (patterns), une clé (SQL), un secret ou une rotation (DevOps, Sécurité), une signature (POO)
     RELEASE: ["devops-1", "git-2-5"],
     SECRET: ["devops-3", "git-3-4"],
@@ -108,7 +108,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     COLLECTION: ["iac-2", "poo-2-4"],
     INNER: ["poo-2-5", "sql-2"],
     // #178 POO niveau 3 : l'alias de deux références (`AS` en SQL), `clone()` d'un objet (`git clone`), le contrat d'une méthode (contrat de test)
-    CLONE: ["git-1", "poo-3-3"],
+    CLONE: ["git-1-2", "poo-3-3"],
     CONTRAT: ["poo-3-5", "spring-2-2", "tests-3"],
     CACHE: ["devops-2", "spring-3-4", "web-3"],
     DELEGATION: ["patterns-2", "poo-3"],
@@ -116,7 +116,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     DELETE: ["sql-1", "web-2"],
     FABRIQUE: ["patterns-1", "poo-3"],
     INJECTION: ["patterns-3", "spring-1-2", "sql-3"],
-    LOG: ["devops-1", "git-1"],
+    LOG: ["devops-1", "git-1-2"],
     // #186 Autre angle : la requête SQL en SQL, le message HTTP du client en Web/API
     REQUETE: ["sql-1", "web-1"],
     // #194 Autre angle : le rôle Ansible (dossier de tâches réutilisable) en IaC, le rôle d'un utilisateur (droits) en Sécurité
@@ -138,6 +138,24 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     POOL: ["patterns-2", "spring-3-4", "sql-3-5"],
     // #178 Patterns niveau 3 : le jeton lu par l'Interprète (analyse lexicale), le jeton d'authentification en Sécurité
     JETON: ["patterns-3-2", "securite-1"],
+    // #615 Git niveau 1 en grilles croisées : le même mot sous l'angle de Git et des forges (option, compte, ticket, réglage)
+    DEFAUT: ["devops-2-2", "git-1-2"],
+    MEMBRE: ["git-1", "poo-1-5"],
+    VISIBILITE: ["git-1", "poo-1-5"],
+    ALL: ["git-1", "iac-1-3"],
+    GLOBAL: ["git-1", "patterns-1-4"],
+    CLE: ["git-1", "sql-1"],
+    URL: ["git-1", "web-1"],
+    SNAPSHOT: ["git-1-2", "tests-3-5"],
+    COMPTE: ["git-1-2", "iac-1-2"],
+    BUG: ["git-1-2", "tests-1"],
+    TABLEAU: ["git-1-2", "poo-1-4"],
+    PUBLIC: ["git-1-2", "poo-2"],
+    IDENTITE: ["git-1-3", "poo-3-3"],
+    HISTORIQUE: ["git-1-3", "patterns-2-4"],
+    GROUPE: ["git-1-4", "iac-1"],
+    CREATE: ["git-1-4", "sql-1-3"],
+    PRIVE: ["git-1-4", "poo-2"],
   });
 });
 

@@ -33,7 +33,7 @@ export function shortages(grids, notions, count, maxUses = MAX_APPEARANCES) {
  * notions : [{ mot, niveau, statut?, grappe?, voisins?, confusables? }], celles des grilles actuelles par défaut. Celles de
  *   statut « nouvelle » cèdent la place aux autres s'il n'y en a pas pour toutes. Croiser deux mots d'une
  *   même `grappe` ou `voisins` est un plus, croiser deux `confusables` est évité.
- * only : ne composer que ce niveau ; les autres grilles déjà croisées (champ `layout`) comptent alors dans les apparitions.
+ * only : ne composer que ce niveau ; les autres grilles de la branche comptent alors dans les apparitions.
  * steps : essais par grille. tries : passages au plus ; chacun repart du meilleur, tant qu'une grille est sous la cible.
  * Renvoie { plan: [{ id, level, grid, width, height, layout, kept, fresh, stats, errors }], unused }.
  */
@@ -42,7 +42,8 @@ export function planBranch(grids, { count, notions = gridNotions(grids), only, m
   const short = shortages(todo, notions, count, maxUses);
   if (short.length) throw new Error(short.join("\n"));
   const used = new Map();
-  for (const g of grids) if (!todo.includes(g)) for (const { answer } of readLayout(g.src.layout)) used.set(answer, (used.get(answer) ?? 0) + 1);
+  // Les grilles pas encore refaites comptent aussi : la limite de répétition vaut pour toute la branche
+  for (const g of grids) if (!todo.includes(g)) for (const { answer } of g.src.layout ? readLayout(g.src.layout) : g.src.words) used.set(answer, (used.get(answer) ?? 0) + 1);
   const last = todo.some((g) => g.level === Math.max(...grids.map((x) => x.level))); // avant, une notion peut encore attendre le niveau suivant
   const words = notions.map((n) => ({
     answer: n.mot, level: n.niveau, used: used.get(n.mot), must: last && n.statut !== "nouvelle", avoid: n.confusables,

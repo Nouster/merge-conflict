@@ -5,9 +5,9 @@
   "grid": 5,
   "title": "Régler et retrouver son chemin",
   "branch": "chore/regler",
-  "dense": true,
-  "width": 9,
-  "height": 15,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
     "answer": "SNAPSHOT",
     "clue": "Photo de l'état du projet à un instant : c'est ce que Git enregistre à chaque commit.",
@@ -18,32 +18,32 @@
         1
       ],
       [
-        9,
-        5
+        14,
+        12
       ],
       [
-        5,
+        14,
         2
       ],
       [
-        6,
-        6
-      ],
-      [
-        10,
+        8,
         7
       ],
       [
+        5,
+        5
+      ],
+      [
         0,
-        6
+        4
       ],
       [
         10,
-        0
+        10
       ],
       [
-        3,
-        8
+        4,
+        12
       ]
     ]
   },
@@ -52,177 +52,393 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 1,
-      "answer": "BRANCHE",
-      "clue": "Pointeur mobile vers un commit : elle avance à chaque nouveau commit.",
-      "alt": [
-        "`git branch -d vieille-idee` : supprime celle qu'on n'utilise plus."
-      ],
-      "fact": "La supprimer ne supprime pas les commits tant qu'une autre les atteint."
-    },
-    {
-      "number": 4,
-      "dir": "across",
-      "row": 2,
-      "col": 1,
-      "answer": "SWITCH",
-      "clue": "`git ___ -c essai` : crée une branche et s'y place d'un coup.",
-      "alt": [
-        "Ancienne façon : `git checkout -b essai`, qui faisait aussi autre chose."
-      ],
-      "fact": "Si ton arbre n'est pas propre, il peut refuser de changer."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 4,
       "col": 0,
-      "answer": "VERSION",
-      "clue": "`git --___` : affiche le numéro de Git installé sur la machine.",
+      "answer": "WATCH",
+      "clue": "Option « ___ » : recevoir les notifications d'un dépôt.",
       "alt": [
-        "Utile pour savoir si une commande récente, comme `switch`, existe chez toi."
+        "Suivre tous les événements d'un projet, en un clic sur GitHub."
       ],
-      "fact": "`switch` et `restore` sont apparues avec la 2.23 de Git."
+      "fact": "Par défaut, on suit les dépôts dont on a l'écriture."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 6,
-      "col": 4,
-      "answer": "DEPOT",
-      "clue": "Là où Git range tes fichiers et tout leur passé, dans `.git`.",
+      "row": 2,
+      "col": 7,
+      "answer": "RACINE",
+      "clue": "Sommet de l'arborescence d'un projet.",
       "alt": [
-        "On le copie en entier avec `git clone`, pas fichier par fichier."
+        "Le fichier `.gitignore` y est placé le plus souvent."
       ],
-      "fact": "Un dossier sans lui n'est pas suivi : `git status` répond « not a git repository »."
+      "fact": "Un sous-dossier peut avoir son propre `.gitignore`, en plus de celui-là."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "SERVEUR",
+      "clue": "Machine qui héberge le dépôt partagé avec l'équipe.",
+      "alt": [
+        "C'est là que `push` envoie les commits."
+      ],
+      "fact": "Git fonctionne très bien sans lui, mais on ne partage plus."
     },
     {
       "number": 11,
       "dir": "across",
-      "row": 9,
-      "col": 0,
-      "answer": "CHEMIN",
-      "clue": "Adresse d'un fichier dans le dépôt : `src/app/index.html`.",
+      "row": 6,
+      "col": 1,
+      "answer": "EMAIL",
+      "clue": "Courrier électronique : GitHub relie un commit à un compte grâce à lui.",
       "alt": [
-        "Toujours relatif à la racine du dépôt : `/` seul n'a pas le même sens."
+        "`user.___` : le réglage qui complète `user.name`."
       ],
-      "fact": "Renommer un fichier change ce chemin, mais Git retrouve l'historique."
+      "fact": "Une adresse mal réglée donne des commits sans avatar ni lien vers ton profil."
     },
     {
-      "number": 12,
+      "number": 13,
+      "dir": "across",
+      "row": 6,
+      "col": 7,
+      "answer": "DEFAUT",
+      "clue": "Sur GitHub, `main` est le nom de branche proposé par ___.",
+      "alt": [
+        "Valeur utilisée quand on ne précise rien : le réglage par ___."
+      ],
+      "fact": "`git config --global init.defaultBranch main` choisit le nom des prochains dépôts."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 8,
+      "col": 3,
+      "answer": "LOG",
+      "clue": "`git ___ -3` : montre seulement les trois derniers commits.",
+      "alt": [
+        "Journal de bord du projet, commit par commit."
+      ],
+      "fact": "`git ___ -p` ajoute le détail des lignes modifiées à chaque commit."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 8,
+      "col": 7,
+      "answer": "PUSH",
+      "clue": "Commande qui publie tes commits sur le serveur.",
+      "alt": [
+        "Erreur « rejected, non-fast-forward » : on l'a lancée alors que le serveur avait avancé."
+      ],
+      "fact": "`--force-with-lease` force sans écraser ce qu'on n'a pas vu."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 10,
+      "col": 3,
+      "answer": "CREATE",
+      "clue": "Option `--___` de `git switch` qui fabrique une nouvelle branche.",
+      "alt": [
+        "`git switch --___ essai` au lieu de `git checkout -b essai`."
+      ],
+      "fact": "La commande `git switch` est apparue avec Git 2.23, en 2019."
+    },
+    {
+      "number": 22,
       "dir": "across",
       "row": 11,
-      "col": 3,
-      "answer": "PATCH",
-      "clue": "Fichier qui contient des changements, qu'on envoie par e-mail ou qu'on applique ailleurs.",
+      "col": 9,
+      "answer": "INIT",
+      "clue": "Abréviation d'« initialiser » : `git ___ projet` crée un dépôt neuf.",
       "alt": [
-        "`git format-___` en crée un par commit, `git apply` le met en place."
+        "À lancer une seule fois, dans un dossier pas encore suivi."
       ],
-      "fact": "Méthode historique du noyau Linux, avant les pull requests."
+      "fact": "Relancer la commande sur un dépôt existant ne détruit rien."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "DISTANT",
+      "clue": "Dépôt ___ : la copie partagée, à l'opposé de celle qui est sur ta machine.",
+      "alt": [
+        "`origin` désigne généralement ce dépôt."
+      ],
+      "fact": "On peut en ajouter plusieurs avec `git remote add`."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 14,
+      "col": 6,
+      "answer": "VERSION",
+      "clue": "Un état numéroté du logiciel, comme 2.3.0.",
+      "alt": [
+        "`git tag v1.0` marque la ___ livrée."
+      ],
+      "fact": "Le versionnage sémantique distingue majeur, mineur et correctif."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "FORGE",
+      "clue": "Site qui réunit dépôts, tickets et relecture : GitHub ou GitLab en sont.",
+      "alt": [
+        "Mot français pour une plateforme de développement collaboratif."
+      ],
+      "fact": "Le premier grand site de ce genre fut SourceForge, lancé en 1999."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 16,
+      "col": 7,
+      "answer": "AUTEUR",
+      "clue": "La personne qui a écrit un changement, enregistrée dans chaque commit.",
+      "alt": [
+        "`git log` affiche son nom et son e-mail sous chaque commit."
+      ],
+      "fact": "Il peut différer de la personne qui a validé le commit, appelée « committer »."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "CONTRIBUER",
+      "clue": "Participer à un projet en proposant un changement, même sans droit d'écriture.",
+      "alt": [
+        "Fork, branche, demande de fusion : les trois étapes pour ___ à un projet ouvert."
+      ],
+      "fact": "Un fichier `CONTRIBUTING.md` explique souvent comment s'y prendre."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 3,
-      "answer": "ALIAS",
-      "clue": "Raccourci qu'on invente : `git st` au lieu de `git status`.",
+      "col": 1,
+      "answer": "ASSIGNEE",
+      "clue": "Personne désignée comme responsable d'un ticket ou d'une demande de fusion.",
       "alt": [
-        "Se définit dans la configuration : `git config --global ___.st status`."
+        "En anglais, celui ou celle à qui le ticket est confié (champ GitHub)."
       ],
-      "fact": "Pratique pour les longues commandes, à condition que l'équipe les connaisse aussi."
+      "fact": "Un ticket peut n'avoir personne : il attend alors que quelqu'un le prenne en charge."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 1,
-      "col": 8,
-      "answer": "DOTGIT",
-      "clue": "Dossier caché `.git` à la racine : tout l'historique y est rangé.",
+      "row": 0,
+      "col": 3,
+      "answer": "CORPS",
+      "clue": "Ce qu'on écrit après le titre d'un commit, pour les détails.",
       "alt": [
-        "Le supprimer ne retire aucun fichier du dossier, mais perd tout l'historique."
+        "`git commit -m \"Titre\" -m \"Détails\"` : le second texte forme le ___."
       ],
-      "fact": "Ne jamais y toucher à la main : c'est Git qui le gère."
+      "fact": "Pour le rédiger à l'aise, on lance `git commit` sans `-m` : un éditeur s'ouvre."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "FEATURE",
+      "clue": "Mot anglais d'une fonctionnalité : `___/panier`, nom de branche courant.",
+      "alt": [
+        "Branche créée pour développer une nouveauté, avant de la fusionner."
+      ],
+      "fact": "Une branche de ce genre qui dure des semaines devient dure à fusionner."
     },
     {
       "number": 5,
       "dir": "down",
-      "row": 2,
-      "col": 5,
-      "answer": "CLONE",
-      "clue": "Erreur « fatal: destination path already exists » : on l'a lancé dans un dossier plein.",
+      "row": 0,
+      "col": 12,
+      "answer": "IDENTITE",
+      "clue": "Ce que Git inscrit dans chaque commit : qui tu es, nom et adresse.",
       "alt": [
-        "`git ___ projet.git mon-dossier` : choisit le nom du dossier de destination."
+        "Réglée avec `git config`, elle peut changer d'un dépôt à l'autre."
       ],
-      "fact": "Avec `--depth 1`, on ne récupère que le dernier commit : plus rapide pour les gros projets."
+      "fact": "Git ne la vérifie pas : seule une signature prouve l'auteur d'un commit."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 10,
+      "answer": "ZIP",
+      "clue": "Format d'archive : GitHub propose « Download ___ » sur chaque dépôt.",
+      "alt": [
+        "Télécharger les fichiers sans l'historique, au format compressé."
+      ],
+      "fact": "Ainsi, on n'a ni `.git` ni lien avec le dépôt distant."
     },
     {
       "number": 7,
       "dir": "down",
-      "row": 4,
-      "col": 2,
-      "answer": "RACINE",
-      "clue": "Le dossier du dépôt, celui qui contient `.git` : les chemins partent de là.",
-      "alt": [
-        "Commande qui permet de s'y rendre : `cd $(git rev-parse --show-toplevel)`."
-      ],
-      "fact": "On peut lancer Git depuis n'importe quel sous-dossier : il remonte jusqu'à elle."
-    },
-    {
-      "number": 9,
-      "dir": "down",
-      "row": 8,
+      "row": 2,
       "col": 5,
-      "answer": "INIT",
-      "clue": "Erreur « fatal: not a git repository » : on a oublié de lancer `git ___` d'abord.",
+      "answer": "HORSLIGNE",
+      "clue": "Travailler sans réseau : écrit en un mot, « hors ligne ».",
       "alt": [
-        "`git ___ projet` crée un dossier neuf et son `.git` d'un coup."
+        "Valider et changer de branche restent possibles dans un train, ___."
       ],
-      "fact": "Inutile après un `git clone` : le dépôt existe déjà."
+      "fact": "Seuls fetch, pull, push et clone ont besoin d'une connexion."
     },
     {
       "number": 10,
       "dir": "down",
-      "row": 8,
-      "col": 7,
-      "answer": "PUSH",
-      "clue": "Erreur « rejected, non-fast-forward » : on l'a tenté alors que le serveur a avancé.",
+      "row": 5,
+      "col": 10,
+      "answer": "BASH",
+      "clue": "Terminal « Git ___ » : sur Windows, on y tape les mêmes commandes que sous Linux.",
       "alt": [
-        "`git ___ -u origin main` : envoie et mémorise la branche distante pour la suite."
+        "Les hooks d'exemple de Git sont écrits pour le shell, comme celui-ci."
       ],
-      "fact": "Forcer avec `--force` écrase le travail des autres : on l'évite sur une branche partagée."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 9,
-      "col": 0,
-      "answer": "CONFIG",
-      "clue": "`git ___ --global user.name \"Ada\"` : règle ton nom, pour signer chaque commit.",
-      "alt": [
-        "Réglages de Git, au niveau du dépôt, de l'utilisateur ou de la machine."
-      ],
-      "fact": "Le niveau le plus proche l'emporte : celui du dépôt écrase celui de l'utilisateur."
+      "fact": "La complétion des commandes Git par la touche Tab est disponible dans ce shell."
     },
     {
       "number": 12,
       "dir": "down",
-      "row": 11,
+      "row": 6,
       "col": 3,
-      "answer": "PULL",
-      "clue": "`git ___ --rebase` : récupère le travail du serveur et remet tes commits par-dessus.",
+      "answer": "ALL",
+      "clue": "Mot anglais pour « tout » : `git add --___` prépare chaque changement du dépôt.",
       "alt": [
-        "Ne met à jour que la branche courante, pas les autres."
+        "`git add --___` : nouveaux, modifiés et supprimés d'un coup."
       ],
-      "fact": "Sans `--rebase`, elle crée un commit de fusion à chaque fois que le serveur a avancé."
+      "fact": "La forme courte de cette option est `-A` pour `git add`."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 6,
+      "col": 7,
+      "answer": "DEPOT",
+      "clue": "Dossier suivi par Git, avec tout son historique (repository).",
+      "alt": [
+        "Le dossier `.git` en contient tout l'historique."
+      ],
+      "fact": "On peut en avoir plusieurs sur la même machine : chacun a son propre historique."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 9,
+      "col": 1,
+      "answer": "WIKI",
+      "clue": "Onglet de GitHub ou GitLab pour des pages de documentation.",
+      "alt": [
+        "Pages reliées entre elles, modifiables en ligne : un ___."
+      ],
+      "fact": "Le mot vient de l'hawaïen « wiki wiki », qui veut dire « vite »."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 9,
+      "col": 12,
+      "answer": "GITIGNORE",
+      "clue": "Liste des fichiers à ne jamais envoyer : clés, dossiers de build.",
+      "alt": [
+        "On y met `.env` avant le premier commit pour protéger ses secrets."
+      ],
+      "fact": "Un secret déjà envoyé reste dans l'historique : il faut le changer."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 4,
+      "answer": "README",
+      "clue": "Fichier de présentation qu'un hébergeur propose de créer avec le dépôt.",
+      "alt": [
+        "Il contient souvent les instructions d'installation."
+      ],
+      "fact": "Sur GitHub, un dépôt portant ton pseudo affiche le sien sur ton profil."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 10,
+      "col": 6,
+      "answer": "ACTIVE",
+      "clue": "Se dit de la branche sur laquelle tu travailles : les nouveaux commits y arrivent.",
+      "alt": [
+        "`git branch` la marque d'une étoile `*`."
+      ],
+      "fact": "Changer de ___ ne perd rien : chaque branche garde ses propres commits."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 10,
+      "col": 10,
+      "answer": "ONELINE",
+      "clue": "Format court de l'historique, avec empreinte et titre du commit.",
+      "alt": [
+        "On l'ajoute à `git log` pour voir vingt commits d'un coup d'œil."
+      ],
+      "fact": "C'est un raccourci pour `--pretty=oneline --abbrev-commit`."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 12,
+      "col": 0,
+      "answer": "DIFF",
+      "clue": "Afficher les différences entre deux versions.",
+      "alt": [
+        "`git ___ --staged` : ce qui est déjà dans l'index."
+      ],
+      "fact": "Sans option, elle ne montre que les changements pas encore ajoutés à l'index."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 12,
+      "col": 2,
+      "answer": "STAR",
+      "clue": "Marque posée sur un dépôt pour le retrouver plus tard.",
+      "alt": [
+        "Bouton « étoile » en anglais sur la page d'un projet."
+      ],
+      "fact": "Elle ne t'abonne pas à ses notifications : pour ça, il y a Watch."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 13,
+      "col": 8,
+      "answer": "GROUPE",
+      "clue": "Dans GitLab, dossier qui rassemble plusieurs projets.",
+      "alt": [
+        "Il permet de partager des droits sur des projets en une seule fois."
+      ],
+      "fact": "Les tickets de tous ses projets peuvent être vus sur une seule page."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 15,
+      "col": 3,
+      "answer": "GIST",
+      "clue": "Nom GitHub d'un morceau de code publié seul, hors d'un dépôt de projet.",
+      "alt": [
+        "On l'intègre dans une page web avec une balise `<script>`."
+      ],
+      "fact": "On peut « étoiler » et forker un ___ comme un dépôt."
     }
   ],
   "lock": {
-    "word": 2,
+    "word": 1,
     "keys": [
-      9,
-      6,
-      8
+      16,
+      18,
+      17
     ]
   }
 }

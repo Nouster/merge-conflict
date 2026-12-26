@@ -1,7 +1,7 @@
 ---
 mot: CONFIG
 titre: Configuration
-niveau: 1
+niveau: 2
 voir_aussi: [AUTEUR, ALIAS, DEPOT, VERSION]
 docs:
   - titre: Documentation Git – git config

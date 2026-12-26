@@ -4,7 +4,6 @@
   "title": "Premiers commits",
   "branch": "feat/bases",
   "seed": 5,
-  "dense": true,
   "mystery": {
     "answer": "SNAPSHOT",
     "clue": "Ce que Git enregistre à chaque commit : un instantané complet des fichiers, pas une liste de différences.",
@@ -15,86 +14,228 @@
       "answer": "COMMIT",
       "clue": "Enregistrement d'un état du projet, avec son auteur et sa date.",
       "alt": ["`git ___ -m \"fix: panier vide\"`"],
-      "fact": "Chaque commit est identifié par une empreinte de 40 caractères hexadécimaux, calculée à partir de son contenu."
+      "fact": "Chaque ___ est identifié par une empreinte calculée à partir de son contenu."
     },
     {
-      "answer": "BRANCHE",
-      "clue": "Ligne de développement parallèle, qui ne coûte presque rien à créer.",
-      "alt": ["`git branch` les liste toutes ; une étoile marque la courante."],
-      "fact": "Dans Git, une branche n'est qu'un petit fichier qui contient l'identifiant d'un commit."
+      "answer": "VERSIONNING",
+      "clue": "Suivre l'évolution d'un fichier en gardant chaque état : le ___ (en anglais).",
+      "alt": ["Ce que fait Git : la gestion de versions, ou « ___ »."],
+      "fact": "Avant Git, on copiait souvent les dossiers : « projet_v2_final »."
     },
     {
-      "answer": "DEPOT",
-      "clue": "Dossier suivi par Git, avec tout son historique (repository).",
-      "alt": ["Le dossier `.git` en contient tout l'historique."],
-      "fact": "L'historique complet est dans le dossier caché .git : le supprimer, c'est perdre tout l'historique local."
+      "answer": "ARBRE",
+      "clue": "Les fichiers tels que tu les vois et les modifies sur ton disque : l'___ de travail.",
+      "alt": ["Dossier où tu modifies tes fichiers, à côté de `.git`."],
+      "fact": "Il ne garde que la version courante : l'historique, lui, est dans `.git`."
     },
     {
-      "answer": "CLONE",
-      "clue": "Copier un dépôt distant sur sa machine, historique compris.",
-      "alt": ["`git ___ https://github.com/…` : première commande sur un projet existant."],
-      "fact": "Avec --depth 1, on ne récupère que le dernier commit : pratique en CI pour aller plus vite."
+      "answer": "MEMBRE",
+      "clue": "Personne ajoutée à un projet ou à une organisation, avec un rôle.",
+      "alt": ["Chaque ___ d'un projet GitLab a un rôle, de Guest à Owner."],
+      "fact": "Le rôle d'un ___ décide s'il peut lire, pousser ou administrer."
+    },
+    {
+      "answer": "RACINE",
+      "clue": "Dossier principal du dépôt, celui qui contient `.git`.",
+      "alt": ["`git rev-parse --show-toplevel` en donne le chemin."],
+      "fact": "On peut lancer Git depuis un sous-dossier : il remonte jusqu'à elle."
+    },
+    {
+      "answer": "DISTANT",
+      "clue": "Se dit du dépôt hébergé ailleurs, sur GitHub ou GitLab, avec lequel on échange.",
+      "alt": ["`git remote -v` liste les dépôts de ce type."],
+      "fact": "Ta copie locale ne se met à jour que si tu récupères ses changements."
+    },
+    {
+      "answer": "PAGES",
+      "clue": "Service « GitHub ___ » qui publie un site statique depuis un dépôt.",
+      "alt": ["GitLab propose aussi ses ___ pour héberger un site web."],
+      "fact": "Ce site est servi à une adresse du type `utilisateur.github.io`."
+    },
+    {
+      "answer": "CENTRALISE",
+      "clue": "Gestion de versions où un seul serveur détient tout l'historique (SVN).",
+      "alt": ["Le contraire de « distribué » : sans le serveur, impossible de valider."],
+      "fact": "Avec Git, au contraire, chaque clone contient l'historique complet du projet."
+    },
+    {
+      "answer": "VISIBILITE",
+      "clue": "Réglage qui dit qui peut voir un dépôt : public ou privé.",
+      "alt": ["On la change dans les paramètres du dépôt : la ___."],
+      "fact": "GitLab ajoute un niveau « interne », entre privé et public."
     },
     {
       "answer": "PUSH",
       "clue": "Envoyer ses commits vers le dépôt distant.",
       "alt": ["`git ___ origin main` : publier son travail."],
-      "fact": "Git refuse un push si le dépôt distant a des commits que vous n'avez pas : il faut d'abord les récupérer."
+      "fact": "Git le refuse si le serveur a des commits que tu n'as pas."
+    },
+    {
+      "answer": "README",
+      "clue": "Fichier d'accueil qui explique le projet : à quoi il sert, comment l'installer.",
+      "alt": ["`___.md` s'affiche sur la page du dépôt."],
+      "fact": "Sans lui, un projet paraît abandonné."
+    },
+    {
+      "answer": "EQUIPE",
+      "clue": "Sur GitHub, sous-ensemble de personnes d'une organisation, qu'on mentionne en une fois.",
+      "alt": ["`@acme/front` mentionne toute une ___ d'un coup."],
+      "fact": "On peut lui donner des droits sur plusieurs dépôts à la fois."
     },
     {
       "answer": "PULL",
       "confusion": {"with": "FETCH", "hint": "Ici, on télécharge et on intègre à ta branche."},
       "clue": "Récupérer les commits distants et les intégrer à sa branche.",
-      "alt": ["En gros, un fetch suivi d'un merge."],
-      "fact": "Cette commande enchaîne deux opérations : fetch, puis merge (ou rebase selon la configuration)."
+      "alt": ["`git ___ --rebase` : remet tes commits par-dessus."],
+      "fact": "Elle enchaîne fetch puis merge (ou rebase selon les réglages)."
     },
     {
-      "answer": "ADD",
-      "clue": "Placer une modification dans l'index, prête pour le prochain commit.",
-      "alt": ["`git ___ .` : tout indexer d'un coup."],
-      "fact": "L'index (staging area) permet de faire un commit avec seulement une partie des modifications en cours."
+      "answer": "HELP",
+      "clue": "`git ___ commit` : ouvre le manuel d'une autre commande.",
+      "alt": ["`git commit --___` : la liste des options."],
+      "fact": "`git ___ -a` liste toutes les commandes disponibles."
     },
     {
-      "answer": "DIFF",
-      "clue": "Afficher les différences entre deux versions.",
-      "alt": ["Les lignes en + et en − entre deux versions."],
-      "fact": "La commande Unix diff existe depuis 1974 ; Git a repris son format de sortie."
+      "answer": "GIST",
+      "clue": "Sur GitHub, petit extrait de code partagé par un lien.",
+      "alt": ["`___.github.com` : pour partager un script sans créer un projet."],
+      "fact": "Chaque ___ est lui-même un petit dépôt Git, qu'on peut cloner."
     },
     {
-      "answer": "LOG",
-      "clue": "Afficher l'historique des commits.",
-      "alt": ["`git ___ --oneline` : l'historique, un commit par ligne."],
-      "fact": "Avec --oneline --graph --all, on voit toutes les branches dessinées en ASCII dans le terminal."
+      "answer": "BRANCHE",
+      "clue": "Ligne de développement parallèle, qui ne coûte presque rien à créer.",
+      "alt": ["On en crée une par tâche pour ne pas gêner le reste du projet."],
+      "fact": "Dans Git, une ___ n'est qu'un petit fichier contenant l'identifiant d'un commit."
     },
     {
-      "answer": "STATUS",
-      "clue": "Commande qui montre les fichiers modifiés, indexés ou non suivis.",
-      "alt": ["`git ___` : « Changes not staged for commit »."],
-      "fact": "C'est la commande Git la plus tapée : un réflexe avant chaque add et chaque commit."
+      "answer": "ALL",
+      "clue": "Option `--___` de `git log` : montre toutes les branches, pas seulement la courante.",
+      "alt": ["`git log --oneline --graph --___`"],
+      "fact": "Sans elle, `git log` ne montre que l'historique accessible depuis la branche courante."
     },
     {
-      "answer": "INIT",
-      "clue": "Créer un dépôt Git vide dans le dossier courant.",
-      "alt": ["`git ___` : la toute première commande d'un nouveau projet."],
-      "fact": "Elle crée le dossier caché .git. Depuis Git 2.28, l'option --initial-branch choisit le nom de la première branche, souvent main."
+      "answer": "MAIN",
+      "clue": "Nom de la branche principale d'un dépôt récent.",
+      "alt": ["Elle remplace « master » comme nom par défaut sur GitHub depuis 2020."],
+      "fact": "Ce n'est qu'un nom : Git n'a aucune branche spéciale."
     },
     {
-      "answer": "GITIGNORE",
-      "clue": "Fichier qui liste ce que Git ne doit jamais suivre, comme node_modules ou .env.",
-      "alt": ["`echo \"*.log\" >> .___` : plus aucun log dans `git status`."],
-      "fact": "Piège : il n'agit que sur les fichiers pas encore suivis. Un fichier déjà commité reste suivi tant qu'on n'a pas fait git rm --cached."
+      "answer": "SHORT",
+      "clue": "`git status --___` : version compacte, deux lettres d'état par fichier.",
+      "alt": ["Mot anglais pour « court », option de `git status`."],
+      "fact": "`M` y signale un fichier modifié, `??` un fichier non suivi."
     },
     {
       "answer": "SWITCH",
-      "clue": "Commande dédiée au changement de branche, apparue avec Git 2.23.",
-      "alt": ["`git ___ -c feat/panier` : créer une branche et s'y placer."],
-      "fact": "Elle est née en 2019 pour alléger checkout, qui servait à la fois à changer de branche et à restaurer des fichiers."
+      "clue": "`git ___ essai` : passe sur une autre branche.",
+      "alt": ["Commande dédiée au changement de branche, apparue avec Git 2.23."],
+      "fact": "Elle refuse de partir si des changements risquent d'être écrasés."
     },
     {
-      "answer": "MESSAGE",
-      "clue": "Texte d'un commit qui explique ce qui change et pourquoi.",
-      "alt": ["« fix: panier vide au rechargement » en est un bon exemple."],
-      "fact": "Avec la convention Conventional Commits, un préfixe feat:, fix: ou docs: permet de générer les notes de version automatiquement."
+      "answer": "DOTGIT",
+      "clue": "Dossier caché à la racine, écrit « point git » : ici, sans le point.",
+      "alt": ["Le supprimer garde les fichiers, mais perd tout l'historique."],
+      "fact": "Ne jamais le modifier à la main : c'est Git qui le gère."
+    },
+    {
+      "answer": "PATCH",
+      "clue": "Fichier de changements qu'on peut envoyer par e-mail puis appliquer.",
+      "alt": ["`git format-___` en crée un par commit."],
+      "fact": "C'est la méthode historique du noyau Linux, avant les pull requests."
+    },
+    {
+      "answer": "GLOBAL",
+      "clue": "Option `--___` : le réglage vaut pour tous tes dépôts.",
+      "alt": ["`git config --___ user.name \"Ada\"`"],
+      "fact": "Ces réglages sont écrits dans le fichier `~/.gitconfig`."
+    },
+    {
+      "answer": "CLE",
+      "clue": "La moitié publique s'ajoute à ton compte pour te connecter en SSH.",
+      "alt": ["`ssh-keygen` en fabrique une paire."],
+      "fact": "La partie privée ne quitte jamais ta machine : on ne l'envoie à personne."
+    },
+    {
+      "answer": "SSH",
+      "clue": "Protocole sécurisé qui parle au dépôt distant avec une clé, sans mot de passe.",
+      "alt": ["`git@github.com:equipe/projet.git` l'utilise."],
+      "fact": "La clé publique va chez l'hébergeur, la privée reste chez toi."
+    },
+    {
+      "answer": "OPENSOURCE",
+      "clue": "Se dit d'un logiciel dont la licence permet de lire, modifier et partager le code.",
+      "alt": ["En français « code ouvert » : écrit en un mot anglais."],
+      "fact": "Linux, pour qui Git a été créé, en est l'exemple le plus célèbre."
+    },
+    {
+      "answer": "LOCAL",
+      "clue": "Se dit de la copie sur ton disque, par opposition à celle du serveur.",
+      "alt": ["Une branche pas encore poussée est ___."],
+      "fact": "Un commit qui reste là n'est pas sauvegardé ailleurs : un `push` le partage."
+    },
+    {
+      "answer": "CORPS",
+      "clue": "Partie du message de commit après la ligne vide : elle explique le pourquoi.",
+      "alt": ["Sous le titre du commit, séparé par une ligne vide."],
+      "fact": "Il est facultatif, mais précieux quand le changement n'a rien d'évident."
+    },
+    {
+      "answer": "URL",
+      "clue": "Adresse donnée à `git clone`, en HTTPS ou en SSH (sigle).",
+      "alt": ["`git remote -v` l'affiche à côté de chaque dépôt distant."],
+      "fact": "`git remote set-url` change cette adresse sans toucher à l'historique."
+    },
+    {
+      "answer": "GITIGNORE",
+      "clue": "Fichier qui liste ce que Git ne doit jamais suivre, comme node_modules.",
+      "alt": ["`echo \"*.log\" >> .___` : plus aucun log dans `git status`."],
+      "fact": "Il n'agit que sur les fichiers pas encore suivis."
+    },
+    {
+      "answer": "VERSION",
+      "clue": "`git --___` : affiche le numéro de Git installé sur la machine.",
+      "alt": ["Utile pour savoir si une commande récente existe chez toi."],
+      "fact": "`switch` et `restore` sont apparues avec la 2.23 de Git."
+    },
+    {
+      "answer": "ALIAS",
+      "clue": "Raccourci qu'on invente : `git st` au lieu de `git status`.",
+      "alt": ["`git config --global ___.st status`"],
+      "fact": "Pratique pour les longues commandes, à condition que l'équipe les connaisse aussi."
     }
+  ],
+  "layout": [
+    "2 4 down VERSIONNING",
+    "3 0 across ARBRE",
+    "0 2 down MEMBRE",
+    "13 3 down RACINE",
+    "10 0 down DISTANT",
+    "0 7 across PAGES",
+    "18 2 across CENTRALISE",
+    "16 2 across VISIBILITE",
+    "0 7 down PUSH",
+    "11 10 down COMMIT",
+    "14 6 across README",
+    "9 7 down EQUIPE",
+    "5 6 across PULL",
+    "9 6 across HELP",
+    "15 5 down GIST",
+    "1 0 down BRANCHE",
+    "14 8 down ALL",
+    "0 2 across MAIN",
+    "7 2 across SHORT",
+    "7 2 down SWITCH",
+    "10 0 across DOTGIT",
+    "5 6 down PATCH",
+    "0 9 down GLOBAL",
+    "5 0 across CLE",
+    "12 0 across SSH",
+    "3 12 down OPENSOURCE",
+    "5 8 down LOCAL",
+    "7 8 across CORPS",
+    "6 10 down URL",
+    "12 4 across GITIGNORE",
+    "2 4 across VERSION",
+    "14 0 across ALIAS"
   ]
 }

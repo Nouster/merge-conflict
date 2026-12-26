@@ -4,7 +4,6 @@
   "title": "Partager son code",
   "branch": "feat/partage",
   "seed": 1,
-  "dense": true,
   "mystery": {
     "answer": "DEPOT",
     "clue": "Le dossier suivi par Git : copie locale et copie distante partagent le même historique.",
@@ -12,88 +11,230 @@
   },
   "words": [
     {
-      "answer": "SSH",
-      "clue": "Protocole sécurisé qui parle au dépôt distant avec une clé, sans mot de passe.",
-      "alt": ["`git@github.com:equipe/projet.git` : l'adresse qui l'utilise commence par `git@`."],
-      "fact": "On crée une paire de clés : la publique va sur GitHub, la privée ne quitte jamais ta machine."
+      "answer": "INIT",
+      "clue": "Commande qui crée le dossier `.git`.",
+      "alt": ["Erreur « not a git repository » : on a oublié de lancer `git ___`."],
+      "fact": "Inutile après un `git clone` : le dépôt existe déjà."
     },
     {
-      "answer": "HTTPS",
-      "clue": "Adresse de dépôt qui commence par `___://github.com/...` : simple, passe partout.",
-      "alt": ["Il demande un jeton au lieu d'un mot de passe, depuis que GitHub a supprimé ce dernier."],
-      "fact": "Les deux adresses mènent au même dépôt : seule l'authentification change."
+      "answer": "EDITEUR",
+      "clue": "Programme que Git ouvre pour écrire un message quand `-m` est absent.",
+      "alt": ["Vim ou Nano, par exemple : l'___ de texte."],
+      "fact": "`git config --global core.editor` permet d'en choisir un autre."
     },
     {
-      "answer": "TOKEN",
-      "clue": "Jeton d'accès à créer sur GitHub, qui remplace le mot de passe pour `git push`.",
-      "alt": ["Chaîne secrète à copier une seule fois : on ne peut plus la relire après."],
-      "fact": "On lui donne une durée de vie et des droits limités : s'il fuit, on le révoque."
+      "answer": "MARKDOWN",
+      "clue": "Syntaxe légère de mise en forme des README et des tickets : `# Titre`, `**gras**`.",
+      "alt": ["Les fichiers `.md` sont écrits en ___."],
+      "fact": "Créé en 2004, il est devenu la norme sur GitHub et GitLab."
     },
     {
-      "answer": "README",
-      "clue": "Fichier d'accueil qui explique le projet : à quoi il sert, comment l'installer.",
-      "alt": ["`___.md` s'affiche automatiquement sur la page du dépôt."],
-      "fact": "Le premier fichier qu'un visiteur lit : un projet sans lui paraît abandonné."
-    },
-    {
-      "answer": "LICENCE",
-      "clue": "Fichier qui dit ce que les autres ont le droit de faire avec ton code.",
-      "alt": ["Sans elle, personne n'a le droit de réutiliser un projet, même public."],
-      "fact": "MIT est très permissive ; GPL oblige à partager aussi les modifications."
-    },
-    {
-      "answer": "SERVEUR",
-      "clue": "Machine qui héberge le dépôt partagé : GitHub, GitLab ou la tienne.",
-      "alt": ["C'est là que `push` envoie les commits et que `pull` les récupère."],
-      "fact": "Git fonctionne très bien sans lui, mais on ne peut plus partager."
-    },
-    {
-      "answer": "HOTE",
-      "clue": "Plateforme qui héberge ton dépôt et ajoute issues, revues et CI : GitHub, GitLab.",
-      "alt": ["Elle n'est pas Git : c'est un service construit autour de Git."],
-      "fact": "On peut changer d'___ sans perdre l'historique, grâce à `git remote`."
-    },
-    {
-      "answer": "COMMIT",
-      "clue": "`git ___ -m \"Ajoute le logo\"` : valide ce qui a été préparé.",
-      "alt": ["Ce qu'un `push` envoie : chaque unité de travail enregistrée dans l'historique."],
-      "fact": "Tant qu'il n'est pas envoyé, il n'existe que sur ta machine."
-    },
-    {
-      "answer": "ADD",
-      "clue": "`git ___ .` : prépare tous les changements du dossier, avec un point.",
-      "alt": ["Oublier ce geste avant de valider : le commit ne contient rien de nouveau."],
-      "fact": "`git ___ .` prépare aussi les nouveaux fichiers, pas seulement les modifiés."
-    },
-    {
-      "answer": "STATUS",
-      "clue": "Commande qui dit si ta branche est en avance ou en retard sur celle du serveur.",
-      "alt": ["Sa première ligne dit sur quelle branche on est et par rapport à `origin`."],
-      "fact": "Après un push réussi, elle indique « à jour avec origin/main »."
-    },
-    {
-      "answer": "DIFF",
-      "clue": "`git ___ origin/main` : compare ton travail à la version du serveur.",
-      "alt": ["Permet de relire ce qu'on s'apprête à publier avant de l'envoyer."],
-      "fact": "Un coup d'œil à ce que fait cette commande avant `push` évite des erreurs bêtes."
+      "answer": "MEMBRE",
+      "clue": "Quelqu'un qui fait partie d'une organisation GitHub ou d'un groupe GitLab.",
+      "alt": ["Ajouté à une équipe, ce ___ hérite de ses droits."],
+      "fact": "Une organisation peut exiger la double authentification de tout son personnel."
     },
     {
       "answer": "MESSAGE",
-      "clue": "Texte qui accompagne un commit : l'équipe le lit dans l'historique du serveur.",
-      "alt": ["« fix » seul ne dit rien : on écrit ce qui a changé et pourquoi."],
-      "fact": "Une première ligne de 50 caractères reste lisible dans la plupart des outils."
+      "clue": "Phrase qui accompagne un commit et que l'équipe lit dans l'historique.",
+      "alt": ["« fix » seul ne dit rien : un bon ___ précise ce qui a changé."],
+      "fact": "Une première ligne d'environ 50 caractères reste lisible partout."
+    },
+    {
+      "answer": "GITLAB",
+      "clue": "Plateforme installable sur son propre serveur, où l'on ouvre des merge requests.",
+      "alt": ["Hébergeur au logo de renard orange."],
+      "fact": "Sa version communautaire est libre et peut être installée chez soi."
+    },
+    {
+      "answer": "COMPTE",
+      "clue": "Il faut s'en ouvrir un chez l'hébergeur avant de créer un dépôt en ligne.",
+      "alt": ["La double authentification le protège mieux qu'un seul mot de passe."],
+      "fact": "GitHub exige désormais la double authentification pour ses contributeurs."
+    },
+    {
+      "answer": "UNTRACKED",
+      "clue": "Fichier nouveau que Git ne suit pas encore (mot anglais).",
+      "alt": ["`git status` le liste en rouge, sous « ___ files »."],
+      "fact": "Git ne le sauvegarde dans aucun commit tant qu'on ne l'a pas ajouté."
+    },
+    {
+      "answer": "EQUIPE",
+      "clue": "Sur GitHub, elle réunit des membres d'une organisation pour partager des droits.",
+      "alt": ["Mentionnée avec `@`, elle prévient tous ses membres."],
+      "fact": "Une ___ peut être visible ou secrète dans l'organisation."
+    },
+    {
+      "answer": "GROUPE",
+      "clue": "Sur GitLab, ensemble de projets et de membres géré d'un seul endroit.",
+      "alt": ["L'équivalent GitLab d'une organisation : un ___."],
+      "fact": "Sur GitLab, on peut les imbriquer les uns dans les autres."
+    },
+    {
+      "answer": "OPEN",
+      "clue": "État anglais d'une pull request qui attend d'être relue ou fusionnée.",
+      "alt": ["Le contraire de « closed » pour un ticket."],
+      "fact": "Un brouillon est ___, mais signale qu'il n'est pas prêt à être relu."
+    },
+    {
+      "answer": "PROJET",
+      "clue": "Sur GitLab, espace qui contient un dépôt, ses tickets et son wiki.",
+      "alt": ["GitLab appelle ___ ce que GitHub appelle plutôt un dépôt."],
+      "fact": "Sur GitHub, le même mot désigne plutôt un tableau de suivi du travail."
+    },
+    {
+      "answer": "HOTE",
+      "clue": "Machine désignée dans une adresse : `git@github.com` vise l'___ github.com.",
+      "alt": ["À la première connexion SSH, on vérifie son empreinte avant d'accepter."],
+      "fact": "SSH mémorise les empreintes connues dans `~/.ssh/known_hosts`."
+    },
+    {
+      "answer": "NUMERO",
+      "clue": "Ce qui suit le `#` et relie un texte au ticket concerné.",
+      "alt": ["`Closes #42` : 42 est le ___ du ticket."],
+      "fact": "Écrire `#42` dans un message crée un lien automatique chez l'hébergeur."
+    },
+    {
+      "answer": "RACINE",
+      "clue": "Un chemin du dépôt part de la ___, pas du dossier où l'on se trouve.",
+      "alt": ["Le `README.md` affiché par l'hébergeur est souvent à la ___."],
+      "fact": "Le premier commit s'appelle aussi « root commit » : commit ___."
+    },
+    {
+      "answer": "EMAIL",
+      "clue": "`git config --global user.___` : règle ton adresse pour les commits.",
+      "alt": ["Ce courrier électronique s'affiche dans `git log`."],
+      "fact": "GitHub propose une adresse « noreply » pour cacher la vraie."
+    },
+    {
+      "answer": "LICENCE",
+      "clue": "Texte juridique d'un projet : MIT, Apache ou GPL.",
+      "alt": ["Elle se choisit dans un menu à la création d'un dépôt GitHub."],
+      "fact": "`choosealicense.com` aide à en choisir une selon ce qu'on veut permettre."
     },
     {
       "answer": "LOG",
-      "clue": "Journal des commits : `git ___ origin/main` montre ce qui est déjà publié.",
-      "alt": ["Pratique pour voir ce que les autres ont ajouté avant de se mettre au travail."],
-      "fact": "Avec `--author=\"Ada\"`, on filtre les commits d'une seule personne."
+      "clue": "Commande Git qui affiche le journal des commits.",
+      "alt": ["`git ___ --author=\"Ada\"` : les commits d'une seule personne."],
+      "fact": "Elle affiche du plus récent au plus ancien."
     },
     {
-      "answer": "GITIGNORE",
-      "clue": "Liste des fichiers à ne jamais envoyer : clés, mots de passe, dossiers de build.",
-      "alt": ["Pour qu'un secret ne parte pas sur le serveur : il y figure avant le premier commit."],
-      "fact": "Un secret déjà envoyé reste dans l'historique : il faut le changer, pas seulement le retirer."
+      "answer": "ALL",
+      "clue": "Avec `git branch`, l'option `--___` liste aussi les branches de suivi distantes.",
+      "alt": ["`git fetch --___` : interroge tous les dépôts distants connus."],
+      "fact": "`git branch -a` est la forme courte ; `-r` n'affiche que les branches distantes."
+    },
+    {
+      "answer": "CLOSED",
+      "clue": "Mot anglais pour un ticket terminé ou abandonné.",
+      "alt": ["Le filtre `is:___` liste les tickets refermés."],
+      "fact": "Un ticket ___ peut être rouvert : rien n'est perdu."
+    },
+    {
+      "answer": "CREATE",
+      "clue": "`git switch --___ panier` : crée la branche et s'y place.",
+      "alt": ["Mot anglais pour « créer » : la forme longue de `git switch -c`."],
+      "fact": "`-C` en majuscule réinitialise la branche si elle existe déjà."
+    },
+    {
+      "answer": "TERMINAL",
+      "clue": "Fenêtre où l'on tape les commandes Git, sans interface graphique.",
+      "alt": ["On y écrit `git status`, puis Entrée."],
+      "fact": "La complétion avec la touche Tab évite de nombreuses fautes de frappe."
+    },
+    {
+      "answer": "ADD",
+      "clue": "`git ___ fichier.txt` : met un changement de côté pour l'enregistrement suivant.",
+      "alt": ["Dire à Git quoi inclure dans le prochain commit, avant de le valider."],
+      "fact": "L'index permet de faire un commit avec seulement une partie des modifications en cours."
+    },
+    {
+      "answer": "PAGES",
+      "clue": "Service d'hébergement gratuit de sites statiques chez GitHub et GitLab.",
+      "alt": ["Les documentations de projets y sont souvent publiées : GitHub ___."],
+      "fact": "Il ne sert que des fichiers statiques : pas de base de données."
+    },
+    {
+      "answer": "VERSIONNING",
+      "clue": "Pratique de garder l'historique de son code, avec qui et quand.",
+      "alt": ["Git, SVN et Mercurial sont des outils de ___."],
+      "fact": "Git a été créé en 2005 par Linus Torvalds pour le noyau Linux."
+    },
+    {
+      "answer": "PATCH",
+      "clue": "`git apply correctif.___` : applique des changements reçus en fichier.",
+      "alt": ["Ce type de fichier contient les lignes `+` et `-` d'un changement."],
+      "fact": "`git am` applique les fichiers créés par `format-patch`, avec leur auteur."
+    },
+    {
+      "answer": "GITHUB",
+      "clue": "Hébergeur de dépôts Git où l'on ouvre des pull requests.",
+      "alt": ["Le dossier `.___` y range les réglages du projet, comme les modèles."],
+      "fact": "Git est un outil ; ___ est un service construit autour de lui."
+    },
+    {
+      "answer": "SNIPPET",
+      "clue": "Mot anglais pour un petit morceau de code réutilisable.",
+      "alt": ["GitLab en propose pour partager un script sans créer un projet."],
+      "fact": "Chaque ___ GitLab peut contenir plusieurs fichiers."
+    },
+    {
+      "answer": "PRIVE",
+      "clue": "Dépôt ___ : seules les personnes autorisées peuvent le voir.",
+      "alt": ["Visibilité d'un dépôt fermé au public."],
+      "fact": "Sur GitHub, un dépôt ___ n'a aucune limite de collaborateurs."
+    },
+    {
+      "answer": "PROFIL",
+      "clue": "Page publique d'un utilisateur, avec ses projets et son activité.",
+      "alt": ["Un dépôt à ton nom permet d'ajouter un README sur cette page."],
+      "fact": "Le graphique des contributions, en petits carrés verts, y apparaît."
+    },
+    {
+      "answer": "ISSUE",
+      "clue": "Nom anglais d'un ticket sur GitHub et GitLab.",
+      "alt": ["On y discute d'un problème avant d'écrire le code."],
+      "fact": "Un modèle d'___ aide à recueillir les bonnes informations dès le départ."
+    },
+    {
+      "answer": "CLE",
+      "clue": "Sur GitHub, on enregistre une ___ SSH pour s'identifier sans mot de passe.",
+      "alt": ["Paire publique et privée : l'une chez l'hébergeur, l'autre chez toi."],
+      "fact": "Les algorithmes Ed25519 donnent des ___ courtes et sûres, recommandées par GitHub."
     }
+  ],
+  "layout": [
+    "5 7 down EDITEUR",
+    "11 5 across MARKDOWN",
+    "9 5 down MEMBRE",
+    "5 6 across MESSAGE",
+    "12 0 across GITLAB",
+    "10 10 down COMPTE",
+    "10 12 down UNTRACKED",
+    "4 0 across EQUIPE",
+    "1 2 down GROUPE",
+    "0 7 down OPEN",
+    "0 5 across PROJET",
+    "15 7 across HOTE",
+    "3 7 across NUMERO",
+    "2 2 across RACINE",
+    "3 10 down EMAIL",
+    "1 0 down LICENCE",
+    "1 0 across LOG",
+    "10 3 down ALL",
+    "1 12 down CLOSED",
+    "10 0 across CREATE",
+    "7 3 across TERMINAL",
+    "7 9 down ADD",
+    "4 4 down PAGES",
+    "8 1 down VERSIONNING",
+    "14 4 down PATCH",
+    "18 1 across GITHUB",
+    "16 1 across INIT",
+    "14 0 across SNIPPET",
+    "0 5 down PRIVE",
+    "13 8 down PROFIL",
+    "17 8 across ISSUE",
+    "6 0 across CLE"
   ]
 }
