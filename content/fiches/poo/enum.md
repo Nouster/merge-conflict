@@ -1,7 +1,7 @@
 ---
 mot: ENUM
 titre: enum
-niveau: 2
+niveau: 1
 voir_aussi: [CLASSE, STATIQUE, FINAL]
 docs:
   - titre: Tutoriel Java (Oracle) – Enum Types

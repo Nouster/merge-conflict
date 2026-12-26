@@ -2,7 +2,7 @@
 mot: VOID
 titre: void
 niveau: 1
-voir_aussi: [METHODE, RETURN, CONSTRUCTEUR]
+voir_aussi: [METHODE, RETURN, CONSTRUCTOR]
 docs:
   - titre: Tutoriel Java (Oracle) – Defining Methods
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html

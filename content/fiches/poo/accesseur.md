@@ -2,7 +2,7 @@
 mot: ACCESSEUR
 titre: Accesseur (getter)
 niveau: 2
-voir_aussi: [PRIVE, ENCAPSULATION, ATTRIBUT]
+voir_aussi: [PRIVE, ENCAPSULATION, ATTRIBUTE]
 docs:
   - titre: Wikipédia – Mutator method
     url: https://en.wikipedia.org/wiki/Mutator_method

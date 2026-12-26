@@ -1,7 +1,7 @@
 ---
 mot: OVERRIDE
 titre: Override
-niveau: 2
+niveau: 1
 voir_aussi: [REDEFINITION, SURCHARGE, SIGNATURE, EXTENDS]
 docs:
   - titre: The Java Tutorials – Redéfinir une méthode

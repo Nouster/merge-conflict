@@ -2,7 +2,7 @@
 mot: JDK
 titre: JDK
 niveau: 1
-voir_aussi: [JVM, COMPILATEUR, JAVADOC]
+voir_aussi: [JVM, COMPILER, JAVADOC]
 docs:
   - titre: Documentation Java – Installation du JDK
     url: https://docs.oracle.com/en/java/javase/21/install/overview-jdk-installation.html

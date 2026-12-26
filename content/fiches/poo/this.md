@@ -2,7 +2,7 @@
 mot: THIS
 titre: this
 niveau: 1
-voir_aussi: [CONSTRUCTEUR, ATTRIBUT, SUPER, INSTANCE]
+voir_aussi: [CONSTRUCTOR, ATTRIBUTE, SUPER, INSTANCE]
 docs:
   - titre: The Java Tutorials – Using the this Keyword
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html

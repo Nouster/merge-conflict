@@ -1,7 +1,7 @@
 ---
 mot: TOSTRING
 titre: toString
-niveau: 2
+niveau: 1
 voir_aussi: [EQUALS, HASHCODE, OBJET]
 docs:
   - titre: Javadoc – Object.toString

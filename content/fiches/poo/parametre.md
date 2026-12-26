@@ -1,7 +1,7 @@
 ---
 mot: PARAMETRE
 titre: Paramètre
-niveau: 1
+niveau: 2
 voir_aussi: [METHODE, SIGNATURE, VARIABLE]
 docs:
   - titre: The Java Tutorials – Passer des informations à une méthode

@@ -1,7 +1,7 @@
 ---
 mot: METHODE
 titre: Méthode
-niveau: 1
+niveau: 3
 voir_aussi: [CLASSE, SURCHARGE, REDEFINITION, STATIQUE]
 docs:
   - titre: The Java Tutorials – Defining Methods

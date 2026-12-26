@@ -1,7 +1,7 @@
 ---
 mot: EQUALS
 titre: equals
-niveau: 2
+niveau: 1
 voir_aussi: [HASHCODE, TOSTRING, OBJET]
 docs:
   - titre: Javadoc – Object.equals

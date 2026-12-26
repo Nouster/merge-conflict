@@ -2,7 +2,7 @@
 mot: LINKEDLIST
 titre: LinkedList
 niveau: 2
-voir_aussi: [LISTE, ARRAYLIST, COLLECTION, INDEX]
+voir_aussi: [LISTE, COLLECTION, INDEX]
 docs:
   - titre: The Java Tutorials – Implémentations de List
     url: https://docs.oracle.com/javase/tutorial/collections/implementations/list.html

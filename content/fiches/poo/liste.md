@@ -1,8 +1,8 @@
 ---
 mot: LISTE
 titre: Liste
-niveau: 1
-voir_aussi: [TABLEAU, ARRAYLIST, INDEX]
+niveau: 2
+voir_aussi: [TABLEAU, INDEX]
 docs:
   - titre: The Java Tutorials – L'interface List
     url: https://docs.oracle.com/javase/tutorial/collections/interfaces/list.html
