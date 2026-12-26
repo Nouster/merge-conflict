@@ -2,7 +2,7 @@
 mot: ETAT
 titre: État
 niveau: 3
-voir_aussi: [STRATEGIE, MEMENTO, COMMANDE]
+voir_aussi: ["MEMENTO", "COMMANDE"]
 docs:
   - titre: Refactoring.Guru – État
     url: https://refactoring.guru/fr/design-patterns/state

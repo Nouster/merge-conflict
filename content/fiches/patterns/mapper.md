@@ -1,7 +1,7 @@
 ---
 mot: MAPPER
 titre: Data Mapper
-niveau: 3
+niveau: 1
 voir_aussi: [REPOSITORY, DTO, POJO]
 docs:
   - titre: Martin Fowler – Data Mapper

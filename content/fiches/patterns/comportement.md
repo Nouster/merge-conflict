@@ -2,7 +2,7 @@
 mot: COMPORTEMENT
 titre: Patrons de comportement
 niveau: 3
-voir_aussi: [CREATION, STRUCTURE, STRATEGIE, OBSERVATEUR]
+voir_aussi: []
 docs:
   - titre: Refactoring.Guru – Patrons comportementaux
     url: https://refactoring.guru/fr/design-patterns/behavioral-patterns

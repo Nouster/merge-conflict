@@ -1,8 +1,8 @@
 ---
 mot: INTENTION
 titre: Intention d'un patron
-niveau: 1
-voir_aussi: [PATRON, PROBLEME, SOLUTION, CATALOGUE]
+niveau: 2
+voir_aussi: ["PROBLEME", "SOLUTION"]
 docs:
   - titre: Refactoring.Guru – Qu'est-ce qu'un patron de conception ?
     url: https://refactoring.guru/fr/design-patterns/what-is-pattern

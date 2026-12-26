@@ -1,7 +1,7 @@
 ---
 mot: DTO
 titre: DTO (Data Transfer Object)
-niveau: 3
+niveau: 1
 voir_aussi: [REPOSITORY, MVC, FACADE]
 docs:
   - titre: Martin Fowler – Data Transfer Object
