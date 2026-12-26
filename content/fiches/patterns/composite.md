@@ -2,7 +2,7 @@
 mot: COMPOSITE
 titre: Composite
 niveau: 2
-voir_aussi: ["VISITEUR"]
+voir_aussi: []
 docs:
   - titre: Refactoring.Guru – Composite
     url: https://refactoring.guru/fr/design-patterns/composite

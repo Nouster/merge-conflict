@@ -2,7 +2,7 @@
 mot: BEAN
 titre: Bean (Spring)
 niveau: 2
-voir_aussi: [SPRING, INJECTION, POJO, SINGLETON]
+voir_aussi: ["INJECTION", "SINGLETON"]
 docs:
   - titre: Spring – Introduction au conteneur IoC
     url: https://docs.spring.io/spring-framework/reference/core/beans/introduction.html

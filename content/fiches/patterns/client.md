@@ -2,7 +2,7 @@
 mot: CLIENT
 titre: Client (d'un patron)
 niveau: 1
-voir_aussi: [FACADE, PROXY, HEXAGONALE]
+voir_aussi: ["FACADE", "PROXY"]
 docs:
   - titre: Refactoring.Guru – Façade
     url: https://refactoring.guru/fr/design-patterns/facade

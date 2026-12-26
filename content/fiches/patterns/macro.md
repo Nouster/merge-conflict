@@ -2,7 +2,7 @@
 mot: MACRO
 titre: Macro-commande
 niveau: 2
-voir_aussi: ["COMMANDE", "COMPOSITE"]
+voir_aussi: ["COMPOSITE"]
 docs:
   - titre: Refactoring.Guru – Commande
     url: https://refactoring.guru/fr/design-patterns/command

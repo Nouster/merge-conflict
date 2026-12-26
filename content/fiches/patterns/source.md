@@ -2,7 +2,7 @@
 mot: SOURCE
 titre: Event Sourcing
 niveau: 2
-voir_aussi: [REJOUER, FLUX, CQRS, HISTORIQUE]
+voir_aussi: ["CQRS"]
 docs:
   - titre: Martin Fowler – Event Sourcing
     url: https://martinfowler.com/eaaDev/EventSourcing.html
