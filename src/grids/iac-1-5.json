@@ -232,5 +232,13 @@
       ],
       "fact": "Bien nommée, elle sert aussi de documentation."
     }
-  ]
+  ],
+  "lock": {
+    "word": 7,
+    "keys": [
+      0,
+      1,
+      3
+    ]
+  }
 }

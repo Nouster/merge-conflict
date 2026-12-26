@@ -196,5 +196,12 @@
       ],
       "fact": "Depuis Jakarta EE 9, ses classes sont dans `jakarta.persistence` et plus `javax.persistence`."
     }
-  ]
+  ],
+  "lock": {
+    "word": 1,
+    "keys": [
+      8,
+      6
+    ]
+  }
 }

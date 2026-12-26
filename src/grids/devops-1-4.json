@@ -212,5 +212,12 @@
       ],
       "fact": "Les sites marchands en font souvent un avant le Black Friday."
     }
-  ]
+  ],
+  "lock": {
+    "word": 10,
+    "keys": [
+      2,
+      4
+    ]
+  }
 }

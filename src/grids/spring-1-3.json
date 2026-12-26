@@ -212,5 +212,12 @@
       ],
       "fact": "Un même bean peut servir des milliers de requêtes : il ne doit donc pas garder d'état propre à l'une d'elles."
     }
-  ]
+  ],
+  "lock": {
+    "word": 12,
+    "keys": [
+      4,
+      5
+    ]
+  }
 }

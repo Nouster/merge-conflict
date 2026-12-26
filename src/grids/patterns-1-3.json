@@ -228,5 +228,12 @@
       ],
       "fact": "`addActionListener` l'inscrit : c'est l'Observateur, sous un autre nom."
     }
-  ]
+  ],
+  "lock": {
+    "word": 0,
+    "keys": [
+      6,
+      7
+    ]
+  }
 }

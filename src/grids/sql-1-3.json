@@ -204,5 +204,12 @@
       ],
       "fact": "Un numéro de téléphone se range dans ce type : on ne calcule pas avec, et le 0 initial compte."
     }
-  ]
+  ],
+  "lock": {
+    "word": 5,
+    "keys": [
+      13,
+      12
+    ]
+  }
 }

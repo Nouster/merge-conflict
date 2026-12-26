@@ -228,5 +228,12 @@
       ],
       "fact": "Il vient souvent avec l'en-tête `Location`, qui pointe vers ce qui vient de naître."
     }
-  ]
+  ],
+  "lock": {
+    "word": 8,
+    "keys": [
+      0,
+      1
+    ]
+  }
 }

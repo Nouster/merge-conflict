@@ -208,5 +208,12 @@
       ],
       "fact": "En sortir lève `ArrayIndexOutOfBoundsException`, l'une des erreurs les plus courantes."
     }
-  ]
+  ],
+  "lock": {
+    "word": 5,
+    "keys": [
+      12,
+      13
+    ]
+  }
 }

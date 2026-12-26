@@ -204,5 +204,12 @@
       ],
       "fact": "Tant qu'il n'est pas envoyé, il n'existe que sur ta machine."
     }
-  ]
+  ],
+  "lock": {
+    "word": 12,
+    "keys": [
+      4,
+      5
+    ]
+  }
 }

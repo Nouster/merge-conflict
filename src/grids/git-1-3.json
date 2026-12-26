@@ -228,5 +228,12 @@
       ],
       "fact": "Rien n'est partagé avec l'équipe avant cette commande."
     }
-  ]
+  ],
+  "lock": {
+    "word": 9,
+    "keys": [
+      0,
+      3
+    ]
+  }
 }

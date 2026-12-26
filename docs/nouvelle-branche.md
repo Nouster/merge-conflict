@@ -69,7 +69,7 @@ Tickets et PR en anglais, assignés à `Nouster`, label `contenu` et `feature`, 
 - [ ] Titre de grille unique dans la branche, 34 caractères au plus (le plus long aujourd'hui).
 - [ ] **Paires souvent confondues** : champ `"confusion": { "with": "AUTRE", "hint": "…" }` sur les **deux** mots, et la paire dans `content/confusions.json` avec `"theme": "<id>"`. Copier une paire existante.
 
-Placer les mots avec `npm run grids`. En cas d'échec (moins de 45 % rempli, ou plus de 13 colonnes et 17 lignes), chercher une meilleure graine et la recopier dans `seed` :
+Placer les mots avec `npm run grids`. La commande choisit aussi le mot verrouillé des grilles 3, 4 et 5 du niveau 1 ([`mot-verrouille.md`](mot-verrouille.md), partie 3) ; si aucun mot ne convient, changer la graine. En cas d'échec (moins de 45 % rempli, ou plus de 13 colonnes et 17 lignes), chercher une meilleure graine et la recopier dans `seed` :
 
 ```bash
 node --input-type=module -e '

@@ -204,5 +204,12 @@
       ],
       "fact": "Il ne vaut que pour la colonne qu'il suit : `ORDER BY a ___, b` trie `b` en croissant."
     }
-  ]
+  ],
+  "lock": {
+    "word": 7,
+    "keys": [
+      1,
+      3
+    ]
+  }
 }

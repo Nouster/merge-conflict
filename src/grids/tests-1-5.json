@@ -216,5 +216,13 @@
       ],
       "fact": "Relier chaque test à une d'elles montre ce qui est couvert et ce qui ne l'est pas."
     }
-  ]
+  ],
+  "lock": {
+    "word": 11,
+    "keys": [
+      2,
+      5,
+      6
+    ]
+  }
 }

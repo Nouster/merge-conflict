@@ -204,5 +204,12 @@
       ],
       "fact": "La classe de test porte souvent le nom de la classe testée suivi de « Test »."
     }
-  ]
+  ],
+  "lock": {
+    "word": 5,
+    "keys": [
+      12,
+      13
+    ]
+  }
 }

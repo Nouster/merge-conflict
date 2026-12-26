@@ -49,6 +49,12 @@ export const loadGridK = (theme: string, level: number, k: number): Grid =>
 export const ordered = (g: Grid): Word[] =>
   [...g.words].sort((a, b) => (a.dir === b.dir ? a.number - b.number : a.dir === "across" ? -1 : 1));
 
+/** Ordre de jeu : la liste des indices, le mot verrouillé (#601) en dernier, une fois ses mots-clés trouvés */
+export const playable = (g: Grid): Word[] => {
+  const locked = g.lock && g.words[g.lock.word];
+  return locked ? [...ordered(g).filter((w) => w !== locked), locked] : ordered(g);
+};
+
 export async function open(page: Page, g: Grid) {
   await page.goto(`./#/${g.theme}/${g.level}${(g.grid ?? 1) > 1 ? `/${g.grid}` : ""}`); // #288 grille k d'un niveau : #/poo/1/2
   await expect(page.locator(".grid")).toBeVisible();

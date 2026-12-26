@@ -208,5 +208,12 @@
       ],
       "fact": "Une machine peut appartenir à plusieurs à la fois."
     }
-  ]
+  ],
+  "lock": {
+    "word": 1,
+    "keys": [
+      8,
+      7
+    ]
+  }
 }

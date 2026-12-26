@@ -212,5 +212,13 @@
       ],
       "fact": "Celle en trop à la fin est l'erreur de syntaxe la plus courante."
     }
-  ]
+  ],
+  "lock": {
+    "word": 13,
+    "keys": [
+      3,
+      5,
+      6
+    ]
+  }
 }

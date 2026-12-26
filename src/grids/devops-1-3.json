@@ -216,5 +216,12 @@
       ],
       "fact": "Spring Boot en produit un « fat » qui embarque aussi toutes les dépendances."
     }
-  ]
+  ],
+  "lock": {
+    "word": 0,
+    "keys": [
+      7,
+      8
+    ]
+  }
 }

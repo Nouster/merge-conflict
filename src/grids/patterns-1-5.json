@@ -228,5 +228,13 @@
       ],
       "fact": "Le nom vient d'îles du Pacifique où l'on imitait des pistes d'avion pour faire revenir les cargaisons."
     }
-  ]
+  ],
+  "lock": {
+    "word": 5,
+    "keys": [
+      11,
+      12,
+      13
+    ]
+  }
 }

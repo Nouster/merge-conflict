@@ -16,6 +16,12 @@ export interface Word {
   confusion?: { with: string; hint: string };
 }
 
+/** Mot verrouillé (docs/mot-verrouille.md) : indices, dans `words`, du mot et de tous ceux qui le croisent. */
+export interface GridLock {
+  word: number;
+  keys: number[];
+}
+
 export interface Grid {
   id: string;
   theme: string;
@@ -29,6 +35,8 @@ export interface Grid {
   height: number;
   mystery: { answer: string; clue: string; fact: string; cells: [number, number][] };
   words: Word[];
+  /** Grilles 3, 4 et 5 du niveau 1 seulement. */
+  lock?: GridLock;
 }
 
 /** Ce que montre un commit faux : les lettres fausses en rouge, ou seulement que le mot est faux. */
