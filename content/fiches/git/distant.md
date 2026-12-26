@@ -1,7 +1,7 @@
 ---
 mot: DISTANT
 titre: Dépôt distant
-niveau: 1
+niveau: 2
 voir_aussi: [LOCAL, PUSH, PULL, CLONE]
 docs:
   - titre: Documentation Git – git remote

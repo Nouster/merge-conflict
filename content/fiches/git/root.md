@@ -1,8 +1,8 @@
 ---
-mot: RACINE
+mot: ROOT
 titre: Racine du dépôt
 niveau: 1
-voir_aussi: [CHEMIN, DOTGIT, DEPOT, INIT]
+voir_aussi: [DOTGIT, DEPOT, INIT]
 docs:
   - titre: Documentation Git – git rev-parse
     url: https://git-scm.com/docs/git-rev-parse

@@ -1,7 +1,7 @@
 ---
 mot: ORIGIN
 titre: origin
-niveau: 2
+niveau: 1
 voir_aussi: [REMOTE, CLONE, PUSH, FETCH]
 docs:
   - titre: Documentation Git – git remote

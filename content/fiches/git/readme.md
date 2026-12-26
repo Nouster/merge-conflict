@@ -2,7 +2,7 @@
 mot: README
 titre: README
 niveau: 1
-voir_aussi: [LICENCE, DEPOT, HOTE, CLONE]
+voir_aussi: [DEPOT, HOTE, CLONE]
 docs:
   - titre: GitHub – À propos des fichiers README
     url: https://docs.github.com/fr/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes

@@ -22,9 +22,11 @@ const { values, positionals } = parseArgs({
     seed: { type: "string", default: "1" },
     steps: { type: "string", default: "40000" },
     uses: { type: "string", default: String(MAX_APPEARANCES) },
+    "level-uses": { type: "string" },
   },
 });
 const [mode, id] = positionals;
+const levelUses = Number(values["level-uses"] ?? values.uses);
 const [count, seed, steps, maxUses, only] = [values.words, values.seed, values.steps, values.uses, values.level ?? 0].map(Number);
 
 const stop = (message) => {
@@ -37,7 +39,7 @@ const line = (name, g, errors) => {
   console.log(`${errors.length ? "✗" : "✓"} ${name} : ${facts}${errors.map((e) => `\n  - ${e}`).join("")}`);
 };
 
-if (![count, seed, steps, maxUses].every((n) => Number.isInteger(n) && n > 0) || ![0, 1, 2, 3].includes(only)) stop("--words, --seed, --steps et --uses attendent un nombre entier positif, --level 1, 2 ou 3");
+if (![count, seed, steps, maxUses, levelUses].every((n) => Number.isInteger(n) && n > 0) || ![0, 1, 2, 3].includes(only)) stop("--words, --seed, --steps et --uses attendent un nombre entier positif, --level 1, 2 ou 3");
 const all = readContentGrids(root);
 
 if (mode === "plan") {
@@ -50,7 +52,7 @@ if (mode === "plan") {
   let result;
   try {
     const notions = values.notions ? JSON.parse(readFileSync(values.notions, "utf8")).notions : gridNotions(grids).map((n) => ({ ...n, voisins: voisins(n.mot) }));
-    result = planBranch(grids, { count, notions, only: only || undefined, maxUses, seed, steps });
+    result = planBranch(grids, { count, notions, only: only || undefined, maxUses, levelUses, seed, steps });
   } catch (e) {
     stop(e.message);
   }

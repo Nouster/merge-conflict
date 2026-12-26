@@ -1,7 +1,7 @@
 ---
 mot: LABEL
 titre: Label
-niveau: 2
+niveau: 1
 voir_aussi: [MILESTONE, MENTION, REVIEWER, TEMPLATE]
 docs:
   - titre: GitHub – Gérer les labels

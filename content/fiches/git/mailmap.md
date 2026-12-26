@@ -2,7 +2,7 @@
 mot: MAILMAP
 titre: .mailmap
 niveau: 3
-voir_aussi: [AUTEUR, CONFIG, LOG, HASH]
+voir_aussi: [CONFIG, LOG, HASH]
 docs:
   - titre: Documentation Git – gitmailmap
     url: https://git-scm.com/docs/gitmailmap

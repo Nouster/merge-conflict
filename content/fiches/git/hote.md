@@ -1,7 +1,7 @@
 ---
 mot: HOTE
 titre: Hébergeur
-niveau: 1
+niveau: 2
 voir_aussi: [SERVEUR, DISTANT, TOKEN, README]
 docs:
   - titre: GitHub – À propos de GitHub et de Git

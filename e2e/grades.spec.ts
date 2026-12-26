@@ -171,7 +171,7 @@ test("#586 mouvement réduit : la page s'ouvre directement au grade, rien ne bou
 
 test("#189 une grille qui gagne des notions ne fait pas perdre un grade déjà obtenu", async ({ page }) => {
   // Un joueur Développeur·se (ancienne échelle, index 2) avait fini git niveau 1 avant la densification : 4 notions sont nouvelles
-  const nouvelles = ["INIT", "GITIGNORE", "SWITCH", "MESSAGE"];
+  const nouvelles = ["INIT", "SHORT", "RESOLVE", "MENTION"];
   const avant = motsOf("git", 1).filter((m) => !nouvelles.includes(m));
   await seed(page, { git: avant }, 2);
   await page.goto("./#/profil");
@@ -180,7 +180,7 @@ test("#189 une grille qui gagne des notions ne fait pas perdre un grade déjà o
   await expect(page.locator(".career-step.cur")).toContainText("Développeur·se");
   await expect(page.locator(".career-step.next")).toContainText("Confirmé·e");
   await page.goto("./#/");
-  await expect(page.locator(".ab-rank")).toHaveText(/^Développeur·se · v4\.0\.0$/);
+  await expect(page.locator(".ab-rank")).toHaveText(/^Développeur·se · v4\.\d+\.\d+$/); // le nombre de notions de git niveau 1 fixe le reste de la version
 });
 
 test("#272 en jeu : chaque notion fait avancer la version de la puce, le chiffre qui change monte en vert", async ({ page }) => {

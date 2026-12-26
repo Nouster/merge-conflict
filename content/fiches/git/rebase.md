@@ -1,7 +1,7 @@
 ---
 mot: REBASE
 titre: Rebase
-niveau: 2
+niveau: 1
 voir_aussi: [MERGE, SQUASH, PULL, CONFLIT]
 docs:
   - titre: Documentation Git – git rebase

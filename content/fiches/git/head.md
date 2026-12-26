@@ -1,7 +1,7 @@
 ---
 mot: HEAD
 titre: HEAD
-niveau: 2
+niveau: 1
 voir_aussi: [BRANCHE, CHECKOUT, RESET, REFLOG]
 docs:
   - titre: Pro Git – Les branches en bref

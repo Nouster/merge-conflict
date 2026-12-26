@@ -1,7 +1,7 @@
 ---
 mot: RELEASE
 titre: Release
-niveau: 2
+niveau: 1
 voir_aussi: [GITFLOW, TAG, HOTFIX, SEMVER]
 docs:
   - titre: Atlassian – Gitflow

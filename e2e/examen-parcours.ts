@@ -122,6 +122,7 @@ export function examJourneys() {
   });
 
   test("nouvel essai : une grille finie compte une fois, la dernière rouvre l'examen avec une autre grille", async ({ page }) => {
+    test.setTimeout(150_000); // git-1 compte 32 mots (#615), jouée deux fois puis une troisième
     const git = loadGrid("git", 1);
     const others = ids(NEED + 5).filter((id) => id !== git.id);
     await seedExam(page, { exam: 1, refused: { attempt: 1, done: others.slice(0, NEED - 2) } });

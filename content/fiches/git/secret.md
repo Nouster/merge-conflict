@@ -1,7 +1,7 @@
 ---
 mot: SECRET
 titre: Secret dans le dépôt
-niveau: 3
+niveau: 1
 voir_aussi: [FILTER, TOKEN]
 docs:
   - titre: GitHub – Supprimer des données sensibles d'un dépôt

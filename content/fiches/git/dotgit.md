@@ -2,7 +2,7 @@
 mot: DOTGIT
 titre: Dossier .git
 niveau: 1
-voir_aussi: [DEPOT, RACINE, INIT, CLONE]
+voir_aussi: [DEPOT, INIT, CLONE]
 docs:
   - titre: Pro Git – Les tripes de Git
     url: https://git-scm.com/book/fr/v2/Les-tripes-de-Git-Plomberie-et-porcelaine

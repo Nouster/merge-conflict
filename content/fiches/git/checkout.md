@@ -1,7 +1,7 @@
 ---
 mot: CHECKOUT
 titre: Checkout
-niveau: 2
+niveau: 1
 voir_aussi: [BRANCHE, HEAD, STASH]
 docs:
   - titre: Documentation Git – git checkout

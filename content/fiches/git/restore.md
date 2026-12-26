@@ -1,7 +1,7 @@
 ---
 mot: RESTORE
 titre: Restore
-niveau: 2
+niveau: 1
 voir_aussi: [CHECKOUT, RESET, STASH]
 docs:
   - titre: Documentation Git – git restore

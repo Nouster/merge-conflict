@@ -25,7 +25,9 @@ Un mot de la grille est en conflit. On ne peut pas l'écrire tant que les mots q
 1. Les mots clés sont **tous** les mots qui croisent le mot verrouillé : 2 ou 3, jamais plus.
 2. **Les cascades de 4 mots et plus restent libres** : un mot croisé par 4 mots ou plus n'est jamais verrouillé et n'est jamais un mot clé.
 3. Une case dorée (merge final) est permise dans le mot verrouillé.
-4. Aucune exception. L'ancienne idée des « grilles rares » est abandonnée.
+4. Aucune exception.
+
+À égalité de mots clés, le mot le plus long est pris. Dans les grilles croisées (30 mots et plus), un mot vertical de 7 lettres ou plus passe après les autres : il ne tient pas entier sur un petit téléphone. L'ancienne idée des « grilles rares » est abandonnée.
 
 Les 30 grilles 3, 4 et 5 du niveau 1 respectent ces règles (compté le 26/12 sur `7a410c8`). La validation des grilles (`npm run validate`) doit échouer si une règle est cassée, y compris pour une nouvelle branche.
 

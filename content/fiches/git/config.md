@@ -2,7 +2,7 @@
 mot: CONFIG
 titre: Configuration
 niveau: 1
-voir_aussi: [AUTEUR, ALIAS, DEPOT, VERSION]
+voir_aussi: [ALIAS, DEPOT, VERSION]
 docs:
   - titre: Documentation Git – git config
     url: https://git-scm.com/docs/git-config
