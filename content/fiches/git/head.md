@@ -2,7 +2,7 @@
 mot: HEAD
 titre: HEAD
 niveau: 1
-voir_aussi: [BRANCHE, CHECKOUT, RESET, REFLOG]
+voir_aussi: [BRANCH, CHECKOUT, RESET, REFLOG]
 docs:
   - titre: Pro Git – Les branches en bref
     url: https://git-scm.com/book/fr/v2/Les-branches-avec-Git-Les-branches-en-bref

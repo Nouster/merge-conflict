@@ -2,7 +2,7 @@
 mot: FORK
 titre: Fork
 niveau: 1
-voir_aussi: [REMOTE, ORIGIN, PULLREQUEST, CLONE]
+voir_aussi: [REMOTE, ORIGIN, CLONE]
 docs:
   - titre: GitHub Docs – About forks
     url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-forks

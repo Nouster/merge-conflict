@@ -2,7 +2,7 @@
 mot: "SNIPPET"
 titre: "Snippet"
 niveau: 1
-voir_aussi: ["GIST"]
+voir_aussi: [GIST]
 docs:
   - titre: "Documentation GitLab – Snippet"
     url: https://docs.gitlab.com/user/snippets/

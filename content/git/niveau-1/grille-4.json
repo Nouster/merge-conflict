@@ -96,6 +96,7 @@
     },
     {
       "answer": "REBASE",
+      "confusion": {"with": "MERGE", "hint": "Ici, les commits sont rejoués : l'historique est réécrit."},
       "clue": "Rejouer ses commits par-dessus une autre branche.",
       "alt": ["`git ___ main` donne un historique linéaire."],
       "fact": "Règle d'or : ne pas l'appliquer à des commits déjà partagés."

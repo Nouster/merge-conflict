@@ -2,7 +2,7 @@
 mot: LOCAL
 titre: Local
 niveau: 1
-voir_aussi: [DISTANT, PUSH, PULL, DEPOT]
+voir_aussi: [REMOTE, PUSH, PULL]
 docs:
   - titre: Pro Git – Dépôts distants
     url: https://git-scm.com/book/fr/v2/Les-bases-de-Git-Travailler-avec-des-dépôts-distants

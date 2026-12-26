@@ -2,7 +2,7 @@
 mot: "BODY"
 titre: "Corps du message"
 niveau: 1
-voir_aussi: ["MESSAGE", "COMMIT"]
+voir_aussi: [MESSAGE, COMMIT]
 docs:
   - titre: "Documentation Git – Corps du message"
     url: https://git-scm.com/docs/git-commit

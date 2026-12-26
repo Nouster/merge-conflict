@@ -2,7 +2,7 @@
 mot: "TODO"
 titre: "Note TODO"
 niveau: 1
-voir_aussi: ["COMMENT", "TASK"]
+voir_aussi: [COMMENT, TASK]
 docs:
   - titre: "Documentation GitHub – Note TODO"
     url: https://docs.github.com/en/issues/tracking-your-work-with-issues

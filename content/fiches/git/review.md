@@ -2,7 +2,7 @@
 mot: "REVIEW"
 titre: "Relecture de code"
 niveau: 1
-voir_aussi: ["PULLREQUEST"]
+voir_aussi: []
 docs:
   - titre: "Documentation GitHub – Relecture de code"
     url: https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request

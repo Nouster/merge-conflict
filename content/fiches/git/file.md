@@ -2,7 +2,7 @@
 mot: "FILE"
 titre: "Fichier"
 niveau: 1
-voir_aussi: ["FILES"]
+voir_aussi: [FILES]
 docs:
   - titre: "Documentation Git – Fichier"
     url: https://git-scm.com/docs/gitglossary

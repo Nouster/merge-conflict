@@ -1,8 +1,8 @@
 ---
 mot: PROTECTION
 titre: Protection de branche
-niveau: 2
-voir_aussi: [CHECKS, REVIEWER, MERGE, FORK]
+niveau: 3
+voir_aussi: [CHECKS, APPROVER, MERGE, FORK]
 docs:
   - titre: GitHub – Branches protégées
     url: https://docs.github.com/fr/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches

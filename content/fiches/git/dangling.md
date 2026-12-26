@@ -2,7 +2,7 @@
 mot: DANGLING
 titre: Objet orphelin
 niveau: 3
-voir_aussi: [REFLOG, FSCK, BRANCHE, HEAD]
+voir_aussi: [REFLOG, FSCK, BRANCH, HEAD]
 docs:
   - titre: Documentation Git – git fsck
     url: https://git-scm.com/docs/git-fsck

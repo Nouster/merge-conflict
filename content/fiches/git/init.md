@@ -2,7 +2,7 @@
 mot: INIT
 titre: Init
 niveau: 1
-voir_aussi: [DEPOT, CLONE, GITIGNORE]
+voir_aussi: [CLONE, GITIGNORE]
 docs:
   - titre: Documentation Git – git init
     url: https://git-scm.com/docs/git-init

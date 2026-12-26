@@ -2,7 +2,7 @@
 mot: "COLLAB"
 titre: "Collaboration"
 niveau: 1
-voir_aussi: ["PULLREQUEST", "REVIEW"]
+voir_aussi: [REVIEW]
 docs:
   - titre: "Documentation GitHub – Collaboration"
     url: https://docs.github.com/en/get-started/learning-about-github/github-glossary

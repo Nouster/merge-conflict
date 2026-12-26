@@ -2,7 +2,7 @@
 mot: "COMPARE"
 titre: "Vue de comparaison"
 niveau: 1
-voir_aussi: ["DIFF", "PULLREQUEST"]
+voir_aussi: [DIFF]
 docs:
   - titre: "Documentation GitHub – Vue de comparaison"
     url: https://docs.github.com/en/pull-requests/get-started/reviewing-pull-requests-quickstart

@@ -2,7 +2,7 @@
 mot: ACTIVE
 titre: Branche active
 niveau: 1
-voir_aussi: [BRANCHE, SWITCH, MAIN, COMMIT]
+voir_aussi: [BRANCH, SWITCH, MAIN, COMMIT]
 docs:
   - titre: Documentation Git – git branch
     url: https://git-scm.com/docs/git-branch

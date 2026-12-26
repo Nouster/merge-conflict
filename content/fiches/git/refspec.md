@@ -1,7 +1,7 @@
 ---
 mot: REFSPEC
 titre: Refspec
-niveau: 2
+niveau: 3
 voir_aussi: [FETCH, REMOTE, TRACKING, REFS]
 docs:
   - titre: Pro Git – La refspec

@@ -2,7 +2,7 @@
 mot: "AVATAR"
 titre: "Avatar"
 niveau: 1
-voir_aussi: ["ACCOUNT"]
+voir_aussi: [ACCOUNT]
 docs:
   - titre: "Documentation GitHub – Avatar"
     url: https://docs.github.com/en/get-started/learning-about-github/github-glossary

@@ -2,7 +2,7 @@
 mot: "RESOLVE"
 titre: "Résoudre une conversation"
 niveau: 1
-voir_aussi: ["THREAD", "REVIEW"]
+voir_aussi: [THREAD, REVIEW]
 docs:
   - titre: "Documentation GitLab – Résoudre une conversation"
     url: https://docs.gitlab.com/user/discussions/

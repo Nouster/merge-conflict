@@ -2,7 +2,7 @@
 mot: LFS
 titre: Git LFS
 niveau: 3
-voir_aussi: [DEPOT, CLONE, PUSH]
+voir_aussi: [CLONE, PUSH]
 docs:
   - titre: Git Large File Storage
     url: https://git-lfs.com/

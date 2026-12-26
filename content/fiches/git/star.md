@@ -2,7 +2,7 @@
 mot: "STAR"
 titre: "Star"
 niveau: 1
-voir_aussi: ["WATCH"]
+voir_aussi: [WATCH]
 docs:
   - titre: "Documentation GitHub – Star"
     url: https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars

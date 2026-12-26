@@ -2,7 +2,7 @@
 mot: "EMOJI"
 titre: "Emoji"
 niveau: 1
-voir_aussi: ["REACTION"]
+voir_aussi: [REACTION]
 docs:
   - titre: "Documentation GitHub – Emoji"
     url: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax

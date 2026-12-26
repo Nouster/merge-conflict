@@ -270,7 +270,11 @@
       "alt": [
         "`git ___ main` donne un historique linéaire."
       ],
-      "fact": "Règle d'or : ne pas l'appliquer à des commits déjà partagés."
+      "fact": "Règle d'or : ne pas l'appliquer à des commits déjà partagés.",
+      "confusion": {
+        "with": "MERGE",
+        "hint": "Ici, les commits sont rejoués : l'historique est réécrit."
+      }
     },
     {
       "number": 2,

@@ -43,7 +43,6 @@
   {"branche":"sql","mot":"USING","code":"FROM client\nJOIN commande ___ (client_id)"},
   {"branche":"sql","mot":"EXPLAIN","code":"___ SELECT * FROM commande;\n-- SCAN commande"},
   {"branche":"git","mot":"ONTO","code":"git rebase --___ main A B"},
-  {"branche":"git","mot":"THEIRS","code":"git checkout --___ Panier.java\ngit add Panier.java"},
   {"branche":"git","mot":"FIXUP","code":"git commit --___ a1b2c3\ngit rebase -i --autosquash main"},
   {"branche":"git","mot":"LEASE","code":"git push --force-with-___"},
   {"branche":"git","mot":"WORKTREE","code":"git ___ add ../urgence main"},

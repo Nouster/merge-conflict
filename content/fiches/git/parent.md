@@ -2,7 +2,7 @@
 mot: PARENT
 titre: Parent
 niveau: 1
-voir_aussi: [COMMIT, HASH, GRAPHE, BRANCHE]
+voir_aussi: [COMMIT, HASH, BRANCH]
 docs:
   - titre: Pro Git – Les objets Git
     url: https://git-scm.com/book/fr/v2/Les-tripes-de-Git-Les-objets-de-Git

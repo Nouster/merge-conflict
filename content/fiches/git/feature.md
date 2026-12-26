@@ -2,7 +2,7 @@
 mot: FEATURE
 titre: Branche de fonctionnalité
 niveau: 1
-voir_aussi: [BRANCHE, MAIN, SWITCH, PARENT]
+voir_aussi: [BRANCH, MAIN, SWITCH, PARENT]
 docs:
   - titre: Documentation Git – git switch
     url: https://git-scm.com/docs/git-switch

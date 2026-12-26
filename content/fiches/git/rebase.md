@@ -2,7 +2,7 @@
 mot: REBASE
 titre: Rebase
 niveau: 1
-voir_aussi: [MERGE, SQUASH, PULL, CONFLIT]
+voir_aussi: [MERGE, SQUASH, PULL, CONFLICT]
 docs:
   - titre: Documentation Git – git rebase
     url: https://git-scm.com/docs/git-rebase
