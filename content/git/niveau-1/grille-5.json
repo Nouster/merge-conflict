@@ -20,7 +20,7 @@
       "answer": "ADD",
       "clue": "Placer une modification dans l'index, prête pour le prochain commit.",
       "alt": ["`git ___ .` : tout préparer d'un coup."],
-      "fact": "`git ___ -p` permet de choisir morceau par morceau ce qu'on prépare."
+      "fact": "`git add -p` permet de choisir morceau par morceau ce qu'on prépare."
     },
     {
       "answer": "CLEAN",
@@ -38,7 +38,7 @@
       "answer": "TEST",
       "clue": "Vérification automatique qu'un morceau de code se comporte comme prévu.",
       "alt": ["`npm ___` : une étape essentielle d'une CI."],
-      "fact": "Un bon ___ échoue quand le code est cassé."
+      "fact": "Un bon test échoue quand le code est cassé."
     },
     {
       "answer": "TEMPLATE",
@@ -50,7 +50,7 @@
       "answer": "STAGING",
       "clue": "Environnement qui imite la production pour tester avant de publier.",
       "alt": ["Entre le développement et la prod."],
-      "fact": "Git appelle aussi « ___ area » la zone où l'on prépare un commit."
+      "fact": "Git appelle aussi « staging area » la zone où l'on prépare un commit."
     },
     {
       "answer": "FEATURE",
@@ -61,7 +61,7 @@
     {
       "answer": "TRIGGER",
       "clue": "Ce qui lance automatiquement un workflow (mot anglais).",
-      "alt": ["La section `on:` définit le ___."],
+      "alt": ["Ce que définit la section `on:` d'un workflow (mot anglais)."],
       "fact": "`workflow_dispatch` en permet un manuel."
     },
     {
@@ -73,7 +73,7 @@
     {
       "answer": "GROUP",
       "clue": "Sur GitLab, ensemble de projets et de membres géré d'un seul endroit.",
-      "alt": ["L'équivalent GitLab d'une organisation : un ___."],
+      "alt": ["Nom anglais de l'équivalent GitLab d'une organisation GitHub."],
       "fact": "Sur GitLab, on peut les imbriquer les uns dans les autres."
     },
     {
@@ -97,7 +97,7 @@
     {
       "answer": "IDENTITY",
       "clue": "Nom et adresse à régler avant le premier commit.",
-      "alt": ["`user.name` et `user.email` forment ton ___ Git."],
+      "alt": ["Ce que forment `user.name` et `user.email` dans Git (mot anglais)."],
       "fact": "Sans elle, Git refuse de créer un commit et demande de la configurer."
     },
     {
@@ -164,7 +164,7 @@
       "answer": "GIST",
       "clue": "Sur GitHub, petit extrait de code partagé par un lien.",
       "alt": ["`___.github.com` : pour partager un script sans créer un projet."],
-      "fact": "Chaque ___ est lui-même un petit dépôt Git, qu'on peut cloner."
+      "fact": "Chaque gist est lui-même un petit dépôt Git, qu'on peut cloner."
     },
     {
       "answer": "INIT",
@@ -182,7 +182,7 @@
       "answer": "ACTIVE",
       "clue": "Se dit de la branche sur laquelle tu travailles : les nouveaux commits y arrivent.",
       "alt": ["`git branch` la marque d'une étoile `*`."],
-      "fact": "Changer de ___ ne perd rien : chaque branche garde ses propres commits."
+      "fact": "Changer de branche ne perd rien : chaque branche garde ses propres commits."
     },
     {
       "answer": "MUTE",

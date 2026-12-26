@@ -54,7 +54,7 @@
       "alt": [
         "Fonction qui transforme une valeur précise en absence de valeur."
       ],
-      "fact": "`total / ___(nb, 0)` évite la division par zéro : le résultat devient vide."
+      "fact": "`total / NULLIF(nb, 0)` évite la division par zéro : le résultat devient vide."
     },
     {
       "number": 5,
@@ -78,7 +78,7 @@
       "alt": [
         "Fonction qui additionne une colonne, pour tout le résultat ou pour chaque groupe."
       ],
-      "fact": "Avec `CASE` dedans, elle compte sous condition : `___(CASE WHEN paye THEN 1 ELSE 0 END)`."
+      "fact": "Avec `CASE` dedans, elle compte sous condition : `SUM(CASE WHEN paye THEN 1 ELSE 0 END)`."
     },
     {
       "number": 9,
@@ -150,7 +150,7 @@
       "alt": [
         "Fonction qui met toutes les lettres en capitales ; `LOWER` fait l'inverse."
       ],
-      "fact": "Comparer `___(nom) = 'DUPONT'` trouve Dupont quelle que soit la casse saisie."
+      "fact": "Comparer `UPPER(nom) = 'DUPONT'` trouve Dupont quelle que soit la casse saisie."
     },
     {
       "number": 4,

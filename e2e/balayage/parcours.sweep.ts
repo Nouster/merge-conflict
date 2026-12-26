@@ -92,6 +92,12 @@ test("git help : ouvert depuis l'accueil et depuis une partie", async ({ page },
   expect(close.x + close.width).toBeLessThanOrEqual(page.viewportSize()!.width);
   await page.keyboard.press("Escape");
   await page.goto("./#/poo/1");
+  await expect(page.locator(".grid")).toBeVisible();
+  // #619 Sur téléphone, la barre d'une partie n'a plus de menu du profil : git help s'ouvre depuis l'accueil
+  if (await page.locator(".topbar.compact").count()) {
+    await expect(page.locator(".topbar .ab-av")).toHaveCount(0);
+    return;
+  }
   await page.locator(".topbar .ab-av").click();
   await page.getByRole("menuitem", { name: "git help" }).click();
   await expect(term).toBeVisible();

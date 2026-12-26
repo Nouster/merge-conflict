@@ -122,7 +122,7 @@
       "alt": [
         "Trois lettres pour « inversion of control »."
       ],
-      "fact": "Le conteneur de Spring est souvent appelé « conteneur ___ »."
+      "fact": "Le conteneur de Spring est souvent appelé « conteneur IoC »."
     },
     {
       "number": 16,
@@ -134,7 +134,7 @@
       "alt": [
         "Paresseux, en anglais : initialisation retardée jusqu'au premier besoin."
       ],
-      "fact": "Spring peut créer un bean de cette façon avec `@___`."
+      "fact": "Spring peut créer un bean de cette façon avec `@Lazy`."
     },
     {
       "number": 17,
@@ -254,7 +254,7 @@
       "alt": [
         "Ajout d'un comportement par une nouvelle classe, sans toucher aux anciennes."
       ],
-      "fact": "Stratégie, Décorateur et Observateur sont des points d'___ prévus d'avance."
+      "fact": "Stratégie, Décorateur et Observateur sont des points d'extension prévus d'avance."
     },
     {
       "number": 15,

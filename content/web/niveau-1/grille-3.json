@@ -13,7 +13,7 @@
   "words": [
     {
       "answer": "CREE",
-      "clue": "201 : la ressource vient d'être ___ (Created).",
+      "clue": "201 Created : un nouvel élément vient d'être ___.",
       "alt": ["Code renvoyé après un ajout réussi, avec l'adresse du nouvel élément."],
       "fact": "Il vient souvent avec l'en-tête `Location`, qui pointe vers ce qui vient de naître."
     },
@@ -61,8 +61,8 @@
     },
     {
       "answer": "CENTAINE",
-      "clue": "Le chiffre des ___ d'un code dit sa famille : 2 réussi, 4 erreur client, 5 erreur serveur.",
-      "alt": ["2xx, 3xx, 4xx, 5xx : les codes se rangent par ___."],
+      "clue": "Dans `404`, le chiffre de la ___ dit la famille : ici, une erreur du client.",
+      "alt": ["2xx, 3xx, 4xx, 5xx : chaque famille couvre une ___ de codes."],
       "fact": "Il existe aussi les 1xx, des réponses d'information rarement vues."
     },
     {

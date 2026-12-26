@@ -14,7 +14,7 @@
       "answer": "BRANCH",
       "clue": "Ligne de développement parallèle, qui ne coûte presque rien à créer.",
       "alt": ["On en crée une par tâche pour ne pas gêner le reste du projet."],
-      "fact": "Dans Git, une ___ n'est qu'un petit fichier contenant l'identifiant d'un commit."
+      "fact": "Dans Git, une branche n'est qu'un petit fichier contenant l'identifiant d'un commit."
     },
     {
       "answer": "CONTAINER",
@@ -152,7 +152,7 @@
       "answer": "HELP",
       "clue": "`git ___ commit` : ouvre le manuel d'une autre commande.",
       "alt": ["`git commit --___` : la liste des options."],
-      "fact": "`git ___ -a` liste toutes les commandes disponibles."
+      "fact": "`git help -a` liste toutes les commandes disponibles."
     },
     {
       "answer": "JOB",

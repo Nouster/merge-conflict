@@ -156,7 +156,7 @@
       "answer": "ENTROPIE",
       "clue": "Mesure en bits de l'imprévisibilité d'un secret.",
       "alt": [
-        "40 bits de ___ : environ mille milliards de combinaisons à essayer."
+        "40 bits d'___ : environ mille milliards de combinaisons à essayer."
       ],
       "fact": "Un secret choisi par un humain en a bien moins qu'il ne croit : on suit des habitudes."
     },
