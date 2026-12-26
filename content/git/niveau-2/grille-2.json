@@ -150,7 +150,7 @@
     },
     {
       "answer": "AUDIT",
-      "clue": "Journal d'une organisation qui note qui a fait quoi : le ___ log.",
+      "clue": "Page « ___ log » : qui a fait quoi dans une organisation.",
       "alt": ["Examen méthodique de la sécurité d'un projet (mot anglais ou français)."],
       "fact": "On y retrouve les changements de droits et de réglages."
     },

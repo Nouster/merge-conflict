@@ -64,7 +64,7 @@
       "answer": "EDITOR",
       "clue": "Programme que Git ouvre pour écrire un message quand `-m` est absent.",
       "alt": [
-        "Vim ou Nano, par exemple : l'___ de texte."
+        "Vim ou Nano en sont un (mot anglais)."
       ],
       "fact": "`git config --global core.editor` permet d'en choisir un autre."
     },
@@ -138,7 +138,7 @@
       "alt": [
         "Les lignes en + et en − entre deux versions."
       ],
-      "fact": "La commande Unix ___ existe depuis les années 1970 ; Git reprend son format."
+      "fact": "La commande Unix diff existe depuis les années 1970 ; Git reprend son format."
     },
     {
       "number": 15,
@@ -174,7 +174,7 @@
       "alt": [
         "`git ___-pick a1b2c3` : reprendre un seul commit."
       ],
-      "fact": "`git ___` seul liste les commits pas encore repris par la branche amont."
+      "fact": "`git cherry` seul liste les commits pas encore repris par la branche amont."
     },
     {
       "number": 20,
@@ -184,7 +184,7 @@
       "answer": "PROJECT",
       "clue": "Sur GitLab, espace qui contient un dépôt, ses tickets et son wiki.",
       "alt": [
-        "GitLab appelle ___ ce que GitHub appelle plutôt un dépôt."
+        "Nom anglais que GitLab donne à ce que GitHub appelle plutôt un dépôt."
       ],
       "fact": "Sur GitHub, le même mot désigne plutôt un tableau de suivi du travail."
     },
@@ -222,7 +222,7 @@
       "alt": [
         "Elle n'est pas Git : c'est un service construit autour de Git."
       ],
-      "fact": "On peut changer d'___ sans perdre l'historique, grâce à `git remote`."
+      "fact": "On peut changer d'hébergeur sans perdre l'historique, grâce à `git remote`."
     },
     {
       "number": 26,
@@ -322,7 +322,7 @@
       "alt": [
         "`git ___ -m \"fix: panier vide\"`"
       ],
-      "fact": "Chaque ___ est identifié par une empreinte calculée à partir de son contenu."
+      "fact": "Chaque commit est identifié par une empreinte calculée à partir de son contenu."
     },
     {
       "number": 10,
@@ -332,7 +332,7 @@
       "answer": "NUMBER",
       "clue": "Ce qui suit le `#` et relie un texte au ticket concerné.",
       "alt": [
-        "`Closes #42` : 42 est le ___ du ticket."
+        "Dans `Closes #42`, 42 en est un, propre à chaque ticket (mot anglais)."
       ],
       "fact": "Écrire `#42` dans un message crée un lien automatique chez l'hébergeur."
     },
@@ -382,7 +382,7 @@
       "alt": [
         "Il a un nom d'utilisateur unique, affiché à côté de tes contributions."
       ],
-      "fact": "Un même ___ GitHub peut relier plusieurs adresses e-mail pour attribuer tes commits."
+      "fact": "Un même compte GitHub peut relier plusieurs adresses e-mail pour attribuer tes commits."
     },
     {
       "number": 19,

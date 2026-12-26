@@ -104,7 +104,7 @@
       "answer": "SHIP",
       "clue": "Verbe anglais familier pour livrer une fonctionnalité aux utilisateurs.",
       "alt": ["« ___ it! » : le feu vert d'un relecteur pressé."],
-      "fact": "L'écureuil « ___ it » est un emoji célèbre chez GitHub."
+      "fact": "L'écureuil « ship it » est un emoji célèbre chez GitHub."
     },
     {
       "answer": "BREW",
@@ -175,7 +175,7 @@
     {
       "answer": "ROTATE",
       "clue": "Remplacer un secret par un neuf, puis couper l'ancien (verbe anglais).",
-      "alt": ["Premier réflexe après la fuite d'un jeton : le « ___ »."],
+      "alt": ["Verbe anglais : ce qu'on fait en premier d'un jeton qui a fuité."],
       "fact": "Effacer le commit ne suffit pas : le secret doit être changé."
     },
     {

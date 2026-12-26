@@ -60,7 +60,7 @@
       "answer": "EXPIRY",
       "clue": "Date à laquelle un jeton cesse de marcher (mot anglais).",
       "alt": [
-        "`git gc` respecte un délai d'___ avant de supprimer."
+        "`git gc` attend ce délai avant de supprimer un objet (mot anglais)."
       ],
       "fact": "GitHub prévient par e-mail avant la fin d'un jeton."
     },

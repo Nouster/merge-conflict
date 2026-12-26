@@ -139,3 +139,22 @@ export function branchErrors(grids) {
   }
   return errors;
 }
+
+/** Indices à trou : l'article ou l'élision devant « ___ » doit convenir à la réponse (« l'___ de travail » n'appelle pas TREE).
+ *  Le code entre accents graves n'est pas concerné. La langue et le sens restent à la relecture (content/GUIDE.md § 3). */
+export function blankErrors(grids) {
+  const errors = [];
+  for (const { id, src } of grids)
+    for (const w of [...(src?.words ?? []), ...(src?.mystery ? [src.mystery] : [])]) {
+      // Le « Le savais-tu ? » s'affiche après la réponse, tel quel : jamais de trou.
+      if (w.fact?.includes("___")) errors.push(`${id} : « ${w.answer} » a un « ___ » dans son « Le savais-tu ? »`);
+      for (const text of [w.clue, ...(w.alt ?? [])]) {
+        const prose = (text ?? "").replace(/`[^`]*`/g, "`code`");
+        const vowel = /^[AEIOUY]/.test(w.answer);
+        const elided = /(?<!\p{L})(l|d|n|qu)['’]___/iu.test(prose) && !vowel && !w.answer.startsWith("H");
+        const full = /(?<!\p{L})(le|la|de|ne|que) ___/iu.test(prose) && vowel && !w.answer.startsWith("Y");
+        if (elided || full) errors.push(`${id} : « ${w.answer} » ne se lit pas à la place de « ___ » : « ${text} »`);
+      }
+    }
+  return errors;
+}

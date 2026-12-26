@@ -186,7 +186,7 @@
       "alt": [
         "Fonction d'agrégat qui devient fonction de fenêtre avec `OVER`."
       ],
-      "fact": "Pour une part en pourcentage : `x * 100.0 / ___(x) OVER ()`."
+      "fact": "Pour une part en pourcentage : `x * 100.0 / SUM(x) OVER ()`."
     },
     {
       "number": 7,

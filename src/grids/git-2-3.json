@@ -356,7 +356,7 @@
       "answer": "APPROVER",
       "clue": "Personne dont l'accord est requis avant de fusionner (mot anglais).",
       "alt": [
-        "Rôle d'une règle d'approbation GitLab : un ___ éligible."
+        "Rôle anglais, chez GitLab, de qui peut valider une demande."
       ],
       "fact": "GitLab peut interdire à l'auteur de valider sa propre demande."
     },

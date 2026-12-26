@@ -103,7 +103,7 @@ jobs:
         if: steps.pw-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
       - name: Tests de bout en bout (on joue les grilles)
-        run: npm run test:e2e -- --shard=${{ matrix.shard }}/8
+        run: node scripts/e2e-shard.mjs ${{ matrix.shard }}/8
       - name: Rapport des tests en cas d'échec
         if: failure()
         uses: actions/upload-artifact@v4

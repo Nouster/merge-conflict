@@ -15,7 +15,7 @@
       "answer": "CHECK",
       "clue": "`prix REAL ___ (prix >= 0)` : refuse toute ligne au prix négatif.",
       "alt": ["Contrainte qui vérifie une condition à chaque insertion ou modification."],
-      "fact": "Une condition qui vaut `NULL` passe : `___ (prix >= 0)` laisse entrer un prix vide."
+      "fact": "Une condition qui vaut `NULL` passe : `CHECK (prix >= 0)` laisse entrer un prix vide."
     },
     {
       "answer": "COMPOSEE",
