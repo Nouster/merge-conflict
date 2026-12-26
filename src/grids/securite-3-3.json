@@ -100,7 +100,7 @@
       "answer": "EXFILTRER",
       "clue": "Sortir des données volées du réseau de la victime.",
       "alt": [
-        "L'attaquant envoie la base clients vers son serveur : il l'___."
+        "L'attaquant veut envoyer la base clients vers son serveur : il cherche à l'___."
       ],
       "fact": "Un gros envoi nocturne vers un pays inhabituel est un signal classique."
     },

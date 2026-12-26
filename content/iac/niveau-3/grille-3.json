@@ -7,7 +7,7 @@
   "dense": true,
   "mystery": {
     "answer": "REMPLACER",
-    "clue": "Infrastructure immuable : on ne répare pas un serveur, on le ___ par un neuf.",
+    "clue": "Infrastructure immuable : plutôt que réparer un serveur, on préfère le ___ par un neuf.",
     "fact": "Une nouvelle version, c'est une nouvelle image et de nouvelles machines, jamais une retouche."
   },
   "words": [

@@ -129,7 +129,7 @@
       "alt": [
         "`git push --___ <url>`"
       ],
-      "fact": "Un `push --___` écrase tout ce qui existe à destination."
+      "fact": "Un `push --mirror` écrase tout ce qui existe à destination."
     },
     {
       "answer": "TRACKING",

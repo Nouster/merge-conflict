@@ -66,7 +66,7 @@
       "alt": [
         "Version d'origine d'un fichier, avant que chaque branche ne le modifie."
       ],
-      "fact": "Le rebase change la ___ de ta branche, la fusion ne la change pas."
+      "fact": "Le rebase change la base de ta branche, la fusion ne la change pas."
     },
     {
       "number": 5,
@@ -126,7 +126,7 @@
       "alt": [
         "Un `rebase` le rend linéaire, une fusion y garde la forme d'un losange."
       ],
-      "fact": "Les deux manières de rejoindre des branches donnent le même code, mais pas le même ___."
+      "fact": "Les deux manières de rejoindre des branches donnent le même code, mais pas le même graphe."
     },
     {
       "number": 14,

@@ -9,7 +9,7 @@ import { crossedErrors } from "./lib/crossed.mjs";
 import { validateAllFiches } from "./lib/fiches.mjs";
 import { parseChangelog } from "./lib/changelog.mjs";
 import { confusionErrors } from "./lib/confusions.mjs";
-import { branchErrors, codeOnlyErrors, readContentGrids, repeatErrors } from "./lib/content.mjs";
+import { blankErrors, branchErrors, codeOnlyErrors, readContentGrids, repeatErrors } from "./lib/content.mjs";
 import { lockErrors } from "../src/lockcore.ts";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -44,6 +44,10 @@ if (badBranches.length) failed = true;
 const notCode = codeOnlyErrors(contentGrids.filter((c) => !c.errors.length));
 for (const e of notCode) console.error(`✗ code : ${e}`);
 if (notCode.length) failed = true;
+
+const badBlanks = blankErrors(contentGrids.filter((c) => !c.errors.length));
+for (const e of badBlanks) console.error(`✗ trou : ${e}`);
+if (badBlanks.length) failed = true;
 
 const notDense = [];
 for (const f of files) {

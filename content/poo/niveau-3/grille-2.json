@@ -145,7 +145,7 @@
       "alt": [
         "`___ class Utils {}`"
       ],
-      "fact": "Une classe `___` doit avoir son propre fichier, du même nom que la classe."
+      "fact": "Une classe `public` doit avoir son propre fichier, du même nom que la classe."
     },
     {
       "answer": "LISTE",

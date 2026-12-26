@@ -8,7 +8,7 @@
   "mystery": {
     "answer": "EXPLAIN",
     "clue": "Mot-clé qui montre le plan d'exécution d'une requête, sans la lancer.",
-    "fact": "En SQLite, `___ QUERY PLAN` dit si la base lit toute la table ou passe par un index."
+    "fact": "En SQLite, `EXPLAIN QUERY PLAN` dit si la base lit toute la table ou passe par un index."
   },
   "words": [
     {
@@ -93,7 +93,7 @@
       "answer": "ROWID",
       "clue": "En SQLite, la recherche par ce numéro interne est la plus rapide qui soit.",
       "alt": ["Numéro caché de chaque ligne SQLite ; une clé `INTEGER PRIMARY KEY` en est l'alias."],
-      "fact": "Une table `WITHOUT ___` range plutôt ses lignes selon la clé primaire."
+      "fact": "Une table `WITHOUT ROWID` range plutôt ses lignes selon la clé primaire."
     },
     {
       "answer": "OFFSET",

@@ -57,7 +57,7 @@
       "answer": "REGLE",
       "clue": "L'Interprète en traduit chacune en classe : `Addition`, `Nombre`, `Variable`…",
       "alt": ["Élément d'une grammaire, qui dit comment une expression est construite."],
-      "fact": "Une classe par ___ : le patron ne convient qu'aux petits langages."
+      "fact": "Une classe par règle : le patron ne convient qu'aux petits langages."
     },
     {
       "answer": "CROCHET",
@@ -105,7 +105,7 @@
       "answer": "MACRO",
       "clue": "Commande faite d'autres commandes : on la sauvegarde et la rejoue d'un bloc.",
       "alt": ["Suite d'actions rejouée d'un coup, souvent annulée d'un seul Ctrl+Z."],
-      "fact": "Annuler une ___ revient à annuler ses commandes dans l'ordre inverse."
+      "fact": "Annuler une macro revient à annuler ses commandes dans l'ordre inverse."
     },
     {
       "answer": "FILTRE",
@@ -117,7 +117,7 @@
       "answer": "JETON",
       "clue": "L'Interprète lit `2 + 3` en trois : le nombre, l'opérateur, le nombre.",
       "alt": ["Plus petit morceau d'une expression : mot, nombre ou symbole."],
-      "fact": "On découpe d'abord le texte en ___s, puis on construit l'arbre."
+      "fact": "On découpe d'abord le texte en jetons, puis on construit l'arbre."
     }
   ]
 }

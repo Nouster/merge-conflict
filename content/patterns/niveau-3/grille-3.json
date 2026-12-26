@@ -27,7 +27,7 @@
       "answer": "IOC",
       "clue": "Sigle anglais de l'inversion de contrôle : le framework mène, ton code est appelé.",
       "alt": ["Trois lettres pour « inversion of control »."],
-      "fact": "Le conteneur de Spring est souvent appelé « conteneur ___ »."
+      "fact": "Le conteneur de Spring est souvent appelé « conteneur IoC »."
     },
     {
       "answer": "CABLAGE",
@@ -69,7 +69,7 @@
       "answer": "EXTENSION",
       "clue": "Le O de SOLID : ouvert à l'___, fermé à la modification.",
       "alt": ["Ajout d'un comportement par une nouvelle classe, sans toucher aux anciennes."],
-      "fact": "Stratégie, Décorateur et Observateur sont des points d'___ prévus d'avance."
+      "fact": "Stratégie, Décorateur et Observateur sont des points d'extension prévus d'avance."
     },
     {
       "answer": "POJO",
@@ -99,7 +99,7 @@
       "answer": "LAZY",
       "clue": "Se dit d'une dépendance créée seulement au premier usage, pas au démarrage.",
       "alt": ["Paresseux, en anglais : initialisation retardée jusqu'au premier besoin."],
-      "fact": "Spring peut créer un bean de cette façon avec `@___`."
+      "fact": "Spring peut créer un bean de cette façon avec `@Lazy`."
     },
     {
       "answer": "TEMPLATE",
