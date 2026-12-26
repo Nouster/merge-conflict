@@ -9,6 +9,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: After a grid, the back arrow now shows your filled grid again, with its git log and "Did you know?" facts, and a new home button sits under the results
 - feat: On phones, a `git log` button above the keyboard opens your commits, anecdotes and notion cards, and your combo now fills a ring around the flame
 - feat: A lighter grid screen: the level rules text is gone, and on phones the clue lists under the grid are gone too
+- fix: On phones, the help bubbles for score, combo, tokens and errors now wrap their text instead of spilling off the screen
 - fix: Tapping anywhere outside the final merge entry now cancels it and brings you back to the clue and keyboard, and the letters you typed are still there when you reopen it
 
 - feat: Object-oriented level 3 clues are now pure code: commands, code and terminal output, with `___` marking the missing word
