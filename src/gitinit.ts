@@ -184,11 +184,12 @@ export function takeInitHomeTip(): boolean {
   return v;
 }
 
-export function showHomeTip(row: HTMLElement | null, play: () => void) {
-  const last = () => row?.isConnected && showBubble({ tip: INIT_TIPS[at("main")], target: () => row, count: `${N}/${N}`, ok: "Jouer", onOk: play });
-  const tip = () => menuHint(last);
+export function showHomeTip(row: HTMLElement | null) {
+  // Les branches sous le commit initial restent visibles pendant la lecture
+  const tip: Tip = { ...INIT_TIPS[at("main")], text: ["Voici tes branches. Commence par Git ou choisis la tienne : chaque notion débloquée te fait monter en ", ["grade", "g"], "."] };
+  const last = () => row?.isConnected && showBubble({ tip, target: () => row, count: `${N}/${N}`, above: true });
   // #213 La promotion passe d'abord (une seule fois : rien sur un git init --replay déjà promu), puis la dernière bulle
-  if (!checkPromotion({ modal: true, why: initWhy, onClose: tip })) tip();
+  if (!checkPromotion({ modal: true, why: initWhy, onClose: last })) last();
 }
 
 /** « 6 notions débloquées avec git init : COMMIT, GIT, BRANCH, MERGE, HEAD et INIT. », si elles sont les seules. */
@@ -201,20 +202,16 @@ function initWhy(s: GradeState): string | undefined {
 const MENU_HINT_MS = 6000;
 
 /**
- * #300 Fin de git init, une seule fois : la bulle hint: désigne l'avatar (git help, profil et réglages sont dans son menu),
- * environ 6 s ou jusqu'à « Compris », puis la suite.
+ * #300 Une seule fois, au premier retour sur l'accueil après une grille finie (#590) : la bulle hint: désigne l'avatar
+ * (git help, profil et réglages sont dans son menu), environ 6 s ou jusqu'à « Compris ».
  */
-function menuHint(next: () => void) {
+export function menuHint(finishedGrids: number): boolean {
+  const s = loadOnboarding();
+  if (!finishedGrids || s.init !== "done" || s.hintsOff || s.tips.includes(MENU_TIP.id)) return false;
   const av = document.querySelector<HTMLElement>(".appnav .ab-me, .appnav .ab-av");
-  if (!av || loadOnboarding().tips.includes(MENU_TIP.id)) return void next();
+  // Une fenêtre ouverte passe devant : la bulle attendra le retour suivant
+  if (!av || document.querySelector('[aria-modal="true"]')) return false;
   markTip(MENU_TIP.id);
-  let done = false;
-  const go = () => {
-    if (done) return;
-    done = true;
-    window.clearTimeout(timer);
-    next();
-  };
-  const timer = window.setTimeout(go, MENU_HINT_MS);
-  showBubble({ tip: MENU_TIP, target: () => av, lifeMs: MENU_HINT_MS, onOk: go });
+  showBubble({ tip: MENU_TIP, target: () => av, lifeMs: MENU_HINT_MS });
+  return true;
 }

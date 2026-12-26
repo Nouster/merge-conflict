@@ -50,7 +50,7 @@ export function pointsInStats() {
     await expect(page.locator(".st-plus")).toHaveCount(0);
     await history(page);
     await expect(lines(page)).toHaveCount(2);
-    await expect(lines(page).first()).toContainText("POO · Niveau 1 · grille 1");
+    await expect(lines(page).first()).toContainText("Git · Niveau 1 · grille 1");
     await expect(lines(page).first()).toContainText("record déjà gagné");
     await page.reload();
     await history(page);

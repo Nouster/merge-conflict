@@ -130,21 +130,20 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(next).toContainText("6/25 notions");
   await expect(next.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "6");
   await expect(next).toContainText("Au grade Alternant·e, la prod commence à tomber…");
-  // #300 la bulle hint: désigne l'avatar, une seule fois, avant la dernière bulle
-  await expect(bubble(page)).toHaveText(/hint: git help, ton profil et tes réglages sont dans ce menu\./);
-  await expect(bubble(page)).toHaveAttribute("aria-live", "polite");
-  const ring = (await page.locator(".tip-ring").boundingBox())!;
-  const av = (await page.locator(".appnav .ab-me").boundingBox())!;
-  expect(Math.abs(ring.x + 4 - av.x)).toBeLessThan(2);
-  await bubble(page).getByRole("button", { name: "Compris" }).click();
-  await expect(bubble(page)).toContainText("Chaque notion débloquée te fait monter en grade, sur toutes les branches. Les règles restent dans git help.");
+  // La dernière bulle suit la promotion, au-dessus du commit initial : les branches restent visibles
+  await expect(bubble(page)).toContainText("Voici tes branches. Commence par Git ou choisis la tienne : chaque notion débloquée te fait monter en grade.");
   await expect(bubble(page)).toContainText("9/9");
-  await bubble(page).getByRole("button", { name: "Jouer" }).click();
-  await expect(page).toHaveURL(/#\/poo\/1$/);
+  const tipBox = (await bubble(page).boundingBox())!;
+  const initBox = (await page.locator(".gg-init").boundingBox())!;
+  expect(tipBox.y + tipBox.height).toBeLessThanOrEqual(initBox.y);
+  // La dernière bulle se ferme sans lancer de grille : le joueur reste devant les branches
+  await bubble(page).getByRole("button", { name: "Compris" }).click();
+  await expect(bubble(page)).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/$/);
   // le tutoriel n'est jamais rejoué de lui-même, et ses bulles ne reviennent pas en partie
   const s = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), KEY);
   expect(s.init).toBe("done");
-  expect(s.tips).toEqual(expect.arrayContaining(["commit", "combo", "conflit", "menu"]));
+  expect(s.tips).toEqual(expect.arrayContaining(["commit", "combo", "conflit"]));
   // #213 les 6 notions sont de vraies fiches Git, et la promotion ne revient pas
   const notions = await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:notions:v1")!));
   expect(notions.git.sort()).toEqual(["BRANCHE", "COMMIT", "GIT", "HEAD", "INIT", "MERGE"]);
@@ -154,6 +153,14 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(page.getByRole("alertdialog")).toHaveCount(0);
   await expect(page.locator(".promo")).toHaveCount(0);
   await expect(page.locator(".ab-rank")).toContainText("Stagiaire");
+  await expect(bubble(page)).toHaveCount(0);
+  // #590 la bulle de l'avatar attend le retour d'une première grille finie, une seule fois
+  await page.evaluate(() => localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ "git-1": { best: 900, stars: 2, plays: 1 } })));
+  await page.reload();
+  await expect(bubble(page)).toHaveText(/hint: git help, ton profil et tes réglages sont dans ce menu\./);
+  await page.reload();
+  await expect(page.locator(".gitgraph")).toBeVisible();
+  await expect(bubble(page)).toHaveCount(0);
 });
 
 test("#487 GIT en dernier : la cascade annonce une seule liaison, après l'avoir laissée jouer", async ({ page }) => {
