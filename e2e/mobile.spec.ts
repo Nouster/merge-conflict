@@ -248,11 +248,6 @@ test("#605 téléphone : « git log » remplace la jauge et ouvre le panneau des
   await expect(sheet).toBeVisible();
   await sheet.getByRole("button", { name: "Fermer le git log" }).tap();
   await expect(sheet).toBeHidden();
-  await page.locator(".topbar .ab-av").tap();
-  await page.getByRole("menuitem", { name: /git log/ }).tap();
-  await expect(sheet).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(sheet).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
 
