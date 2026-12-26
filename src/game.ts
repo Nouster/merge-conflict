@@ -1,5 +1,6 @@
 import { testFlag } from "./testmode";
 import { abortButton } from "./abortbutton";
+import { pipeline } from "./pipeline";
 import { Cascade } from "./cascade";
 import { LockedWord, type ConflictMarks } from "./lockedword";
 import { button } from "./button";
@@ -222,6 +223,10 @@ export class Game {
   private pushBar!: HTMLButtonElement;
   private mergeChip: HTMLButtonElement | null = null;
   private keyboard!: HTMLElement;
+  /** #619 ▾ / ▴ à côté de « merge final » : ranger ou sortir le clavier (écran tactile). */
+  private foldBtn: HTMLButtonElement | null = null;
+  /** #619 Barre du haut sur une ligne (téléphone, grille ordinaire) et sa ligne pipeline. */
+  private pipe: ReturnType<typeof pipeline> | null = null;
   /** Bon merge final : la saisie attend la fin de la fête et la fermeture de la carte. */
   private cardPending = false;
   private cardBackdrop: HTMLElement | null = null;
@@ -465,6 +470,7 @@ export class Game {
         for (const key of w.cells) this.mergeIcon(this.cells.get(key)!, null);
         this.commit(w, w.pts);
       }
+    this.pipe?.set(this.words.filter((w) => w.solved).length, false);
     this.streak = streak;
     this.circuit?.update(this.words.filter((w) => w.solved).length, this.words.length, false);
     this.shownScore = this.score;
@@ -827,6 +833,8 @@ export class Game {
     const subEl = this.hotfix
       ? this.hotfix.clock
       : h("span", { class: "nav-s" }, this.opts.branch ?? theme?.branch ?? g.theme, this.opts.branch ? null : " · ", this.opts.branch ? null : this.subCount);
+    // #619 Téléphone : la barre tient sur une ligne, sans titre ni menu du profil (le hotfix et le tutoriel gardent la leur)
+    const compact = !this.hotfix && !this.opts.topExtra && matchMedia("(pointer: coarse) and (max-width: 600px)").matches;
     const nav = h(
       "div",
       { class: "nav-row" },
@@ -840,9 +848,9 @@ export class Game {
           this.hotfix.onBack();
         },
       }, "‹"),
-      h("div", { class: `nav-ttl${this.hotfix ? " hf-branch" : ""}` }, titleEl, subEl),
+      compact ? null : h("div", { class: `nav-ttl${this.hotfix ? " hf-branch" : ""}` }, titleEl, subEl),
       ...(this.opts.topExtra ?? []),
-      capsule(muteButton(), avatarButton(() => this.menuItems())), // #304
+      compact ? null : capsule(muteButton(), avatarButton(() => this.menuItems())), // #304
     );
     const hud = h(
       "div",
@@ -864,6 +872,11 @@ export class Game {
       h("button", { type: "button", class: "stat hc hc-err", "data-tip": "errors" }, h("span", { "aria-hidden": "true" }, "✗ "), h("span", { class: "sr-only" }, "erreurs "), this.stats.errors),
     );
     this.setupHudTips(hud);
+    if (compact) {
+      hud.append(muteButton());
+      nav.append(hud);
+      this.pipe = pipeline(total);
+    }
     // Hotfix et tutoriel gardent leur propre sortie (‹, « Passer »)
     if (this.hasAbortButton) {
       const ready = () => !this.finished && !this.frozen && !this.cardPending;
@@ -874,7 +887,7 @@ export class Game {
     this.logCount = h("span", { class: "gl-n" });
     // #605 Téléphone : le message du combo passe brièvement sous la barre du haut
     const hudMsg = this.touch ? h("div", { class: "hud-msg" }) : null;
-    const top = h("header", { class: "topbar appbar" }, nav, hud, hudMsg);
+    const top = h("header", { class: `topbar appbar${compact ? " compact" : ""}` }, nav, compact ? this.pipe!.el : hud, hudMsg);
     // La barre de définition colle sous la barre du haut, quelle que soit sa hauteur
     this.topObserver = new ResizeObserver(() => this.root?.style.setProperty("--top-h", `${top.offsetHeight}px`));
     this.topObserver.observe(top);
@@ -937,7 +950,13 @@ export class Game {
 
     // Sur écran tactile, la définition et le clavier forment un bloc fixé en bas de l'écran (voir style.css)
     this.buildMergeMode(clueNav);
+    if (this.touch) {
+      // hors-modele: bouton compact dans la barre de définition, maquette #619
+      this.foldBtn = h("button", { type: "button", class: "kb-fold", onclick: () => this.stowKeyboard(!this.typing.classList.contains("stowed")) }) as HTMLButtonElement;
+      clueNav.querySelector(".clue-foot")!.append(this.foldBtn);
+    }
     this.typing = h("div", { class: "typing" }, this.mergeBar, clueNav, keyboard, this.pushBar);
+    this.stowKeyboard(false);
     this.typingObserver = new ResizeObserver(() => document.documentElement.style.setProperty("--typing-h", `${this.typing.offsetHeight}px`));
     this.typingObserver.observe(this.typing);
 
@@ -1047,6 +1066,7 @@ export class Game {
   // ───────────────────────────── sélection et saisie
 
   private clickCell(key: string) {
+    this.stowKeyboard(false); // #619 toucher une case ramène le clavier
     if (this.merging) {
       // Toucher la grille abandonne la saisie du merge final, sans changer de sens sur la case déjà active
       this.closeMerge();
@@ -1266,8 +1286,17 @@ export class Game {
     this.typing.classList.add("merging");
     this.refreshCascade();
     this.keyboard.removeAttribute("aria-hidden"); // seul moyen de saisir le mot avec un lecteur d'écran tactile
+    this.stowKeyboard(false);
     this.paintMerge();
     this.mergeBar.focus({ preventScroll: true });
+  }
+
+  /** #619 Seulement à la demande du joueur (▾) : les lettres tapées et la case active sont gardées. */
+  private stowKeyboard(stowed: boolean) {
+    this.typing.classList.toggle("stowed", stowed);
+    if (!this.foldBtn) return;
+    this.foldBtn.textContent = stowed ? "▴" : "▾";
+    this.foldBtn.setAttribute("aria-label", stowed ? "Sortir le clavier" : "Ranger le clavier");
   }
 
   private closeMerge() {
@@ -1616,6 +1645,7 @@ export class Game {
     }
     w.clueEl?.classList.add("done");
     this.commit(w, pts);
+    this.pipe?.set(this.words.filter((x) => x.solved).length, true);
     const freed = this.lock?.word === w;
     this.resolveConflict(w, freed);
     const end = mode === "revealed" ? 0 : this.pipeline(w, -1, pts);

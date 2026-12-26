@@ -21,7 +21,7 @@ export function abortButton(ready: () => boolean, abort: () => void, what = "la 
     { type: "button", class: "abort", "aria-label": `Abandonner ${what} (git merge --abort) : maintenir` },
     h("i", { class: "abort-gauge", "aria-hidden": "true" }),
     h("span", { class: "abort-prompt", "aria-hidden": "true" }, "$"),
-    h("span", { class: "abort-cmd" }, h("span", { class: "wide-only" }, "git "), "merge ", h("b", {}, "--abort")),
+    h("span", { class: "abort-cmd" }, h("span", { class: "wide-only" }, "git "), h("span", { class: "abort-merge" }, "merge "), h("b", {}, "--abort")),
     h("span", { class: "abort-cur", "aria-hidden": "true" }),
   );
   let timer = 0;
