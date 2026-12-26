@@ -4,7 +4,9 @@ import { sound } from "./audio";
 import { button } from "./button";
 import { h } from "./dom";
 import { STEP, reducedMotion, vibrate, type FxLayer } from "./fx";
-import { ADVANCE_MS, BURST_MS, FADE_MS, FILL_MS, LockFx } from "./lockfx";
+import { ADVANCE_MS, FADE_MS, FILL_MS, LockFx } from "./lockfx";
+import { LOCK_WORLDS, type LockWorld } from "./lockworlds";
+import { active } from "./setupkit";
 import type { Dir, GridLock } from "./types";
 
 interface LockWord {
@@ -66,6 +68,8 @@ export class LockedWord {
   private keys: LockWord[];
   private fx: LockFx;
   private marks: ConflictMarks;
+  /** L'univers de la puce Cascade branchée. */
+  private world: LockWorld;
   private clue: HTMLElement;
   private clueHtml: string;
   /** Mots clés dont la barre a déjà tenu compte. */
@@ -80,7 +84,10 @@ export class LockedWord {
   constructor(private g: LockHost, lock: GridLock) {
     this.word = g.words[lock.word];
     this.keys = lock.keys.map((i) => g.words[i]);
-    this.fx = new LockFx(g.root, this.keys.length, g.wide);
+    const uni = active("cascade");
+    this.world = LOCK_WORLDS[uni];
+    this.fx = new LockFx(g.root, this.keys.length, g.wide, this.world);
+    this.fx.plate.dataset.world = uni;
     this.marks = {
       frame: h("div", { class: "cf-frame" }),
       ours: h("span", { class: "cf-mark ours" }, "<<<<<<< HEAD"),
@@ -119,6 +126,21 @@ export class LockedWord {
     const b = this.g.fx.union(this.cellEls()), pad = 4;
     this.fx.layout({ left: b.left - pad, top: b.top - pad, right: b.right + pad, bottom: b.bottom + pad }, this.cellEls().map((el) => this.g.fx.rel(el)));
     this.g.placeMarks(this.word, this.marks);
+    // Un objet plus haut que le mot (barre de titre) : le cadre et HEAD montent avec lui
+    const lift = (this.world.head ?? 0) * this.unit(), { frame, ours } = this.marks;
+    if (!lift) return;
+    frame.style.top = `${parseFloat(frame.style.top) - lift}px`;
+    frame.style.height = `${parseFloat(frame.style.height) + lift}px`;
+    ours.style.top = `${Math.max(0, parseFloat(ours.style.top) - lift)}px`;
+  }
+
+  private unit() {
+    const r = this.g.fx.rel(this.cellEls()[0]);
+    return r.right - r.left;
+  }
+
+  private note(text?: string) {
+    if (text) this.fx.note(text, this.g.fx.el);
   }
 
   /** Les lettres et la case active, recopiées sur la barre. */
@@ -187,6 +209,7 @@ export class LockedWord {
       this.fx.shiver(this.markEls());
       this.g.clueBar.querySelectorAll(".lw-key:not(.ok)").forEach((el) => el.animate([{ transform: "none" }, { transform: "scale(1.14)" }, { transform: "none" }], 320));
     }
+    this.note(this.world.notes?.refuse);
     this.g.say(`Mot en conflit. Trouve d'abord ${list(this.keys.filter((key) => !key.solved).map((key) => this.g.label(key)))}.`);
   }
 
@@ -216,7 +239,7 @@ export class LockedWord {
     this.busyUntil = start + ADVANCE_MS + 20;
     const release = this.releaseView;
     this.later(start - now, () => this.step(false));
-    this.later(start - now + (last ? FILL_MS + BURST_MS : ADVANCE_MS) + 40, () => release?.());
+    this.later(start - now + (last ? FILL_MS + this.world.freeMs : ADVANCE_MS) + 40, () => release?.());
     return this.news();
   }
 
@@ -224,6 +247,7 @@ export class LockedWord {
     const rank = this.shown++, total = this.keys.length, last = this.shown === total;
     sound.sfx("lktear", 0, total > 2 ? rank : rank * 2); // à deux mots clés : le 1er et le 3e motif
     vibrate([35, 25, 15]);
+    if (!last) this.note(this.world.notes?.steps[rank]);
     if (still) {
       this.fx.set(this.shown);
       if (last) this.free(true);
@@ -241,7 +265,7 @@ export class LockedWord {
       const cells = this.cellEls();
       this.fx.burst(this.marks, cells, [...this.g.cells.values()].map((c) => c.el).filter((el) => !cells.includes(el)));
     }
-    this.later(still ? FADE_MS : BURST_MS, () => {
+    this.later(still ? FADE_MS : this.world.freeMs, () => {
       this.over = true;
       this.markEls().forEach((el) => el.remove());
     });

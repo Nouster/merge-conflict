@@ -1,7 +1,9 @@
-// Mot verrouillé (docs/mot-verrouille.md, partie 5) : la barre de chargement qui couvre le mot, son avancée et son explosion.
-// Dessin et animations seulement ; les règles et le déroulé sont dans lockedword.ts.
+// Mot verrouillé (docs/mot-verrouille.md, partie 5) : l'objet qui couvre le mot, son avancée et sa rupture.
+// Le rythme et l'explosion, communs à tous les univers ; le dessin de chacun est dans lockworlds.ts, les règles et le
+// déroulé dans lockedword.ts.
 import { h } from "./dom";
 import type { Box } from "./fx";
+import { MONO, Pen, type LockState, type LockWorld } from "./lockworlds";
 
 /** Une case du mot, telle que la barre la montre. */
 export interface Slot {
@@ -14,27 +16,16 @@ export interface Slot {
   gold: boolean;
 }
 
-type Ctx = CanvasRenderingContext2D;
-interface Look {
-  /** Remplissage, de 0 à 1. */
-  fill: number;
-  /** Force du tremblement, et rang de sa secousse. */
-  shake?: number;
-  seed?: number;
-}
-
-/** Durées (ms) : avancée, montée à 100 %, arrêt complet, puis explosion. */
+/** Durées (ms) : avancée, montée à 100 %, arrêt complet, puis fin de l'effacement réduit. */
 export const ADVANCE_MS = 460;
 const RISE_MS = 370, HOLD_MS = 110;
 export const FILL_MS = RISE_MS + HOLD_MS;
-export const BURST_MS = 700;
 export const FADE_MS = 250;
 
-/** Marge du canevas autour du mot, en cases : la place du tremblement et de l'ombre. */
-const MARGIN = 0.4;
+/** Marge du canevas autour du mot, en cases : la place de ce qui dépasse. */
+const MARGIN = 1;
 /** Le souffle s'arrête aux cases proches, sauf dans une grille 5. */
 const NEAR = 2.2;
-const MONO = 'ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace';
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const easeOut = (x: number) => 1 - (1 - clamp(x)) ** 3;
@@ -44,11 +35,6 @@ const jitter = (n: number) => {
   return (x - Math.floor(x)) * 2 - 1;
 };
 const pixelRatio = () => Math.min(2, devicePixelRatio || 1);
-
-function round(g: Ctx, x: number, y: number, w: number, ht: number, r: number) {
-  g.beginPath();
-  g.roundRect(x, y, w, ht, r);
-}
 
 export class LockFx {
   readonly plate = h("canvas", { class: "lw-plate", "aria-hidden": "true" }) as HTMLCanvasElement;
@@ -67,7 +53,7 @@ export class LockFx {
   private extras = new Set<HTMLElement>();
 
   /** `total` : nombre de mots clés. `wide` : le souffle traverse toute la grille. */
-  constructor(private root: HTMLElement, private total: number, private wide: boolean) {}
+  constructor(private root: HTMLElement, private total: number, private wide: boolean, private world: LockWorld) {}
 
   /** Place la barre sur `box` ; `cells` : ses cases, dans le même repère. */
   layout(box: Box, cells: Box[]) {
@@ -97,128 +83,58 @@ export class LockFx {
   // ───────────────────────────── dessin
 
   private rest() {
-    if (!this.moving && this.boxes.length && this.slots.length) this.draw({ fill: this.done / this.total });
+    if (!this.moving && this.boxes.length && this.slots.length) this.draw({ level: this.done, rise: 0 });
   }
 
-  private draw(look: Look) {
-    const g = this.plate.getContext("2d")!, d = pixelRatio(), m = this.unit * MARGIN;
+  /** Le pinceau de l'univers, centré sur le mot et couché le long de lui. */
+  private pen(g: CanvasRenderingContext2D, slots: Slot[], at?: [number, number]) {
+    const { w, ht, across } = this, length = across ? w : ht;
+    if (!across) g.rotate(Math.PI / 2);
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    const cells = this.boxes.map((b, i) => ({ from: (across ? b.left : b.top) - length / 2, to: (across ? b.right : b.bottom) - length / 2, free: !slots[i].letter, gold: slots[i].gold }));
+    return new Pen(g, { unit: this.unit, length, thick: across ? ht : w, across, cells, at });
+  }
+
+  private draw(s: Omit<LockState, "total">, shake = 0, seed = 0) {
+    const g = this.plate.getContext("2d")!, d = pixelRatio(), u = this.unit, m = u * MARGIN;
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.clearRect(0, 0, this.plate.width, this.plate.height);
     g.setTransform(d, 0, 0, d, m * d, m * d);
-    g.textAlign = "center";
-    g.textBaseline = "middle";
     g.save();
-    this.bar(g, look, this.slots);
+    g.translate(this.w / 2 + jitter(seed) * shake * u * 0.08, this.ht / 2 + jitter(seed + 3) * shake * u * 0.05);
+    this.world.draw(this.pen(g, this.slots), { ...s, total: this.total });
     g.restore();
     this.letters(g);
   }
 
-  private bar(g: Ctx, { fill, shake = 0, seed = 0 }: Look, slots: Slot[]) {
-    const { w, ht, unit: u, across, boxes } = this;
-    g.translate(jitter(seed) * shake * u * 0.08, jitter(seed + 3) * shake * u * 0.05);
-    g.save();
-    g.shadowColor = "#0009";
-    g.shadowBlur = 8 * pixelRatio();
-    g.shadowOffsetY = 3 * pixelRatio();
-    g.fillStyle = "#161b22";
-    round(g, 0, 0, w, ht, 6);
-    g.fill();
-    g.restore();
-
-    // Une graduation par case
-    g.strokeStyle = "#ffffff14";
-    g.lineWidth = 1;
-    for (const b of boxes.slice(1)) {
-      g.beginPath();
-      if (across) {
-        g.moveTo(b.left - 1, u * 0.15);
-        g.lineTo(b.left - 1, ht - u * 0.15);
-      } else {
-        g.moveTo(u * 0.15, b.top - 1);
-        g.lineTo(w - u * 0.15, b.top - 1);
-      }
-      g.stroke();
-    }
-    if (fill > 0) this.stripes(g, fill);
-
-    // Le contour d'une case dorée reste visible
-    g.strokeStyle = "#f0b429";
-    g.lineWidth = Math.max(2, u * 0.055);
-    boxes.forEach((b, i) => {
-      if (!slots[i].gold || slots[i].letter) return;
-      round(g, b.left + u * 0.09, b.top + u * 0.09, b.right - b.left - u * 0.18, b.bottom - b.top - u * 0.18, 3);
-      g.stroke();
-    });
-    this.percent(g, fill, slots);
-  }
-
-  private stripes(g: Ctx, fill: number) {
-    const { w, ht, unit: u, across } = this;
-    const pad = u * 0.09, len = Math.max(0, ((across ? w : ht) - 2 * pad) * fill);
-    g.save();
-    round(g, pad, pad, across ? len : w - 2 * pad, across ? ht - 2 * pad : len, 4);
-    g.clip();
-    g.fillStyle = "#2ea043";
-    g.fillRect(0, 0, w, ht);
-    g.fillStyle = "#46c25a";
-    const slant = across ? Math.min(w, ht) : ht;
-    for (let x = -ht - w; x < w + ht; x += u * 0.62) {
-      g.beginPath();
-      g.moveTo(x, 0);
-      g.lineTo(x + u * 0.31, 0);
-      g.lineTo(x + u * 0.31 + slant, ht);
-      g.lineTo(x + slant, ht);
-      g.fill();
-    }
-    g.fillStyle = "#ffffff40";
-    if (across) g.fillRect(0, pad, w, ht * 0.2);
-    else g.fillRect(pad, 0, w * 0.2, ht);
-    g.restore();
-    if (fill >= 1) return;
-    g.fillStyle = "#b6f5c0";
-    if (across) g.fillRect(pad + len - 2.5, pad, 2.5, ht - 2 * pad);
-    else g.fillRect(pad, pad + len - 2.5, w - 2 * pad, 2.5);
-  }
-
-  /** Le pourcentage, dans la case libre la plus proche du milieu (une case dorée seulement à défaut). */
-  private percent(g: Ctx, fill: number, slots: Slot[]) {
-    const { unit: u, across } = this, middle = (across ? this.w : this.ht) / 2;
-    let best: Box | undefined, near = Infinity;
-    this.boxes.forEach((b, i) => {
-      if (slots[i].letter) return;
-      const far = Math.abs((across ? b.left + b.right : b.top + b.bottom) / 2 - middle) + (slots[i].gold ? u * 0.6 : 0);
-      if (far < near) [best, near] = [b, far];
-    });
-    if (!best) return;
-    const x = (best.left + best.right) / 2, y = (best.top + best.bottom) / 2 + 1, text = `${Math.floor(fill * 100 + 0.01)}%`;
-    g.font = `800 ${u * 0.34}px ${MONO}`;
-    g.lineJoin = "round";
-    g.lineWidth = u * 0.14;
-    g.strokeStyle = "#0d1117cc";
-    g.strokeText(text, x, y);
-    g.fillStyle = "#fff";
-    g.fillText(text, x, y);
-  }
-
-  /** Lettres déjà là (croisements) et numéros, par-dessus la barre, au style des cases du jeu. */
-  private letters(g: Ctx) {
+  /** Contours dorés, lettres déjà là (croisements) et numéros, par-dessus l'objet, au style des cases du jeu. */
+  private letters(g: CanvasRenderingContext2D) {
     const u = this.unit;
+    g.textAlign = "center";
+    g.textBaseline = "middle";
     this.boxes.forEach((b, i) => {
-      const s = this.slots[i], solid = !!s.letter || s.on;
+      const s = this.slots[i], solid = !!s.letter || s.on, w = b.right - b.left, ht = b.bottom - b.top;
+      g.beginPath();
       if (solid) {
         g.fillStyle = s.on ? "#58a6ff" : s.ok ? "#dafbe1" : "#f6f8fa";
-        round(g, b.left, b.top, b.right - b.left, b.bottom - b.top, 3);
+        g.roundRect(b.left, b.top, w, ht, 3);
         g.fill();
+      } else if (s.gold) {
+        g.strokeStyle = "#f0b429";
+        g.lineWidth = Math.max(2, u * 0.055);
+        g.roundRect(b.left + u * 0.09, b.top + u * 0.09, w - u * 0.18, ht - u * 0.18, 3);
+        g.stroke();
       }
       if (s.letter) {
         g.font = `700 ${u * 0.54}px ${MONO}`;
         g.fillStyle = s.on ? "#fff" : s.ok ? "#1a7f37" : "#0d1117";
-        g.fillText(s.letter, (b.left + b.right) / 2, (b.top + b.bottom) / 2 + u * 0.03);
+        g.fillText(s.letter, b.left + w / 2, b.top + ht / 2 + u * 0.03);
       }
       if (!s.num) return;
       g.save();
       g.font = `600 ${Math.max(7, u * 0.22)}px sans-serif`;
-      g.fillStyle = solid ? "#57606a" : "#c9d1d9";
+      g.fillStyle = solid ? "#57606a" : (this.world.num ?? "#c9d1d9");
       g.textBaseline = "top";
       g.textAlign = "left";
       g.fillText(s.num, b.left + 2, b.top + 2);
@@ -270,6 +186,18 @@ export class LockFx {
 
   // ───────────────────────────── animations
 
+  /** Un mot bref sous le mot, à la façon du terminal. */
+  note(text: string, layer: HTMLElement) {
+    const el = h("span", { class: "lw-note" }, text);
+    this.extras.forEach((x) => x.classList.contains("lw-note") && this.drop(x));
+    layer.append(el);
+    this.extras.add(el);
+    const m = this.unit * MARGIN, left = parseFloat(this.plate.style.left) + m, bottom = parseFloat(this.plate.style.top) + m + this.ht;
+    el.style.left = `${Math.max(0, Math.min(left, layer.clientWidth - el.offsetWidth))}px`;
+    el.style.top = `${Math.min(bottom + this.unit * 0.5, layer.clientHeight - el.offsetHeight)}px`;
+    this.animate(el, [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: 1200, fill: "both" }, () => this.drop(el));
+  }
+
   /** À l'ouverture de la grille, la barre et le cadre se posent. */
   appear(marks: HTMLElement[]) {
     for (const el of [this.plate, ...marks])
@@ -281,16 +209,16 @@ export class LockFx {
     for (const el of [this.plate, ...marks]) this.animate(el, [0, -4, 4, -3, 2, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 280, composite: "add" });
   }
 
-  /** Un mot clé, pas le dernier : la barre avance en dépassant un peu sa valeur, le cadre tremble. */
+  /** Un mot clé, pas le dernier : l'objet encaisse, le cadre tremble. */
   advance(marks: HTMLElement[]) {
-    const from = this.done / this.total, to = ++this.done / this.total;
+    const from = this.done++;
     this.moving = true;
     this.run(
       ADVANCE_MS,
       (t) => {
         const k = t / ADVANCE_MS;
-        const part = k < 0.5 ? 1.14 * easeOut(k * 2) : 1.14 - 0.14 * easeOut(k * 2 - 1);
-        this.draw({ fill: from + (to - from) * part, shake: (1 - k) ** 2, seed: 1 + Math.floor(t / 45) });
+        const part = !this.world.overshoot ? easeOut(k) : k < 0.5 ? 1.14 * easeOut(k * 2) : 1.14 - 0.14 * easeOut(k * 2 - 1);
+        this.draw({ level: from + part, rise: 0 }, (1 - k) ** 2, 1 + Math.floor(t / 45));
       },
       () => {
         this.moving = false;
@@ -302,28 +230,28 @@ export class LockFx {
     for (const el of [this.plate, ...marks]) this.animate(el, swings, { duration: 420, composite: "add" });
   }
 
-  /** Dernier mot clé : la barre monte à 100 %, puis plus rien ne bouge jusqu'à l'explosion (FILL_MS). */
+  /** Dernier mot clé : l'objet cède (la barre monte à 100 %), puis plus rien ne bouge jusqu'à la rupture (FILL_MS). */
   fill() {
-    const from = this.done / this.total;
+    const level = this.done;
     this.done = this.total;
     this.moving = true;
     this.run(FILL_MS, (t) => {
-      const k = clamp(t / RISE_MS);
-      this.draw(k < 1 ? { fill: from + (1 - from) * k ** 2.2, shake: k * 0.3, seed: Math.floor(t / 40) } : { fill: 1 });
+      const rise = clamp(t / RISE_MS);
+      this.draw({ level, rise }, rise < 1 ? rise * 0.3 : 0, Math.floor(t / 40));
     });
   }
 
-  /** Animations réduites : la barre et le cadre s'effacent en fondu. */
+  /** Animations réduites : l'objet et le cadre s'effacent en fondu. */
   fade(marks: HTMLElement[]) {
     for (const el of [this.plate, ...marks]) this.animate(el, [{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, fill: "both" });
   }
 
-  /** La barre se referme, le mot libéré s'illumine et les cases voisines sautent sans changer de couleur. */
+  /** L'objet se rompt, le mot libéré s'illumine et les cases voisines sautent sans changer de couleur. */
   burst(marks: { frame: HTMLElement; ours: HTMLElement; theirs: HTMLElement }, cells: HTMLElement[], others: HTMLElement[]) {
-    const { unit: u, w, ht, across } = this;
+    const { unit: u, w, ht } = this;
     const r = this.plate.getBoundingClientRect(), mx = r.left + r.width / 2, my = r.top + r.height / 2;
     const left = mx - w / 2, top = my - ht / 2;
-    // La barre entière se referme : ses lettres sont déjà dans les cases, dessous
+    // L'objet part sans les lettres : elles sont déjà dans les cases, dessous
     const bare = this.slots.map((s) => ({ ...s, letter: "" }));
     this.plate.remove();
     this.root.classList.add("lw-clip");
@@ -352,36 +280,17 @@ export class LockFx {
     const layer = h("canvas", { class: "lw-layer", "aria-hidden": "true" }) as HTMLCanvasElement, d = pixelRatio(), g = layer.getContext("2d")!;
     layer.width = innerWidth * d;
     layer.height = innerHeight * d;
-    g.scale(d, d);
-    g.textAlign = "center";
-    g.textBaseline = "middle";
     document.body.append(layer);
     this.extras.add(layer);
     this.run(
-      BURST_MS,
+      this.world.freeMs,
       (t) => {
+        g.setTransform(d, 0, 0, d, 0, 0);
         g.clearRect(0, 0, innerWidth, innerHeight);
-        const k = clamp(t / 260);
-        if (k < 1) {
-          const thin = 1.12 * (1 - k ** 2), long = 1 + k * 0.12;
-          g.save();
-          g.translate(mx, my);
-          g.scale(across ? long : thin, across ? thin : long);
-          g.translate(-w / 2, -ht / 2);
-          this.bar(g, { fill: 1 }, bare);
-          g.fillStyle = `rgba(255, 255, 255, ${k * 0.9})`;
-          g.fillRect(0, 0, w, ht);
-          g.restore();
-        }
-        // Un trait de lumière file le long du mot
-        const q = clamp((t - 180) / 480);
-        if (q <= 0 || q >= 1) return;
-        const len = (across ? w : ht) * (1.1 + 2 * easeOut(q)), thick = u * 0.12 * (1 - q);
-        g.globalAlpha = 1 - q;
-        g.fillStyle = "#fff";
-        if (across) g.fillRect(mx - len / 2, my - thick / 2, len, thick);
-        else g.fillRect(mx - thick / 2, my - len / 2, thick, len);
-        g.globalAlpha = 1;
+        g.translate(mx, my);
+        g.save();
+        this.world.free(this.pen(g, bare, [mx, my]), t, { level: this.total, total: this.total, rise: 1 });
+        g.restore();
       },
       () => this.drop(layer),
     );

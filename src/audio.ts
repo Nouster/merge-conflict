@@ -11,6 +11,7 @@ import { CROSSFADE, DIP, MOODS, NOTIONS_BELLS, STING, TEMPO, gainOf, glide, temp
 import { active } from "./setupkit";
 import { WON, wonById, type Slot } from "./setupcore";
 import { ECHO, TRACK_FNS, type Synth } from "./tracks";
+import { LOCK_SOUNDS } from "./locksounds";
 import { WON_SOUNDS, type Tone, type WonSound } from "./wonsound";
 
 export type { SoundSettings } from "./soundcore";
@@ -389,6 +390,7 @@ class Sound {
     if (!c) return;
     const t = c.currentTime + 0.01 + delay / 1000;
     const b = this.sfxBus;
+    const chip = active("cascade"), lock = chip === "git" ? null : LOCK_SOUNDS[chip]; // #602 mot verrouillé de l'univers
     switch (ev) {
       case "tab": // #482 clochettes de l'accueil (même recette qu'introSting)
       case "branch":
@@ -484,12 +486,14 @@ class Sound {
         }
         break;
       case "lktear": // #601 le même motif, plus aigu à chaque mot clé, qui reste en suspens
+        if (lock) { this.cues(lock.key(arg), lock.vol); break; }
         [[70, 74, 77], [74, 77, 80], [77, 80, 86]][arg].forEach((m, k) => {
           this.note(b, this.mf(m), t + k * 0.1, 0.15, "triangle", 0.2, 5000, 0.004);
           this.note(b, this.mf(m - 12), t + k * 0.1, 0.12, "square", 0.05, 1800, 0.004);
         });
         break;
       case "lkblow": // #601 le motif se résout : accord de mi bémol, propre au mot verrouillé
+        if (lock) { this.cues(lock.free, lock.vol); break; }
         this.note(b, this.mf(39), t, 0.7, "sine", 0.7, 2000, 0.003, this.mf(27));
         this.hit(b, t + 0.02, 0.5, 0.2, "bandpass", 500, 0.8, 5200);
         [63, 70, 75, 79, 82].forEach((m, k) => {
@@ -498,6 +502,7 @@ class Sound {
         });
         break;
       case "lkjoin": // #601 HEAD et main se touchent
+        if (lock) { this.cues(lock.join, lock.vol); break; }
         [75, 82].forEach((m, k) => this.note(b, this.mf(m), t + k * 0.07, 0.22, "triangle", 0.16, 5000, 0.003));
         break;
       case "dbg": // point d'arrêt : le son ralentit et se fige

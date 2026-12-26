@@ -1,4 +1,4 @@
-// #601 Mot verrouillé (docs/mot-verrouille.md) : parcours communs à l'ordinateur et au téléphone
+// #601 #602 Mot verrouillé (docs/mot-verrouille.md) : parcours communs à l'ordinateur et au téléphone
 import { expect, test, type Page } from "@playwright/test";
 import { cell, everyGrid, loadGridK, open, ordered, stat } from "./helpers";
 import type { Grid, Word } from "../src/types";
@@ -194,6 +194,34 @@ export function lockTests({ phone }: { phone: boolean }) {
     await expect.poll(() => seen(page, "cx-stamp"), { timeout: 15_000 }).toBe(1);
     await expect(live(page)).toContainText("Merge de 4 commits");
   });
+
+  // #602 L'habillage suit la puce Cascade du Setup
+  for (const u of ["prod", "os98", "zero", "kernel", "silicium", "reseau", "ia", "quantique"])
+    test(`univers ${u} : son objet couvre le mot, puis se rompt au dernier mot clé`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.addInitScript((v) => localStorage.setItem("merge-conflict:setup:v1", JSON.stringify({ owned: { [`cascade-${v}`]: 1 }, plugged: { cascade: { v, at: 1 } } })), u);
+      await open(page, three);
+      await watch(page);
+      await expect(plate(page)).toHaveAttribute("data-world", u);
+      const drawn = () => plate(page).evaluate((c: HTMLCanvasElement) => c.toDataURL());
+      const views = [await drawn()];
+      await select(page, three, locked(three));
+      await page.keyboard.type("A");
+      expect(await seen(page, "lw-note")).toBe(u === "kernel" ? 1 : 0);
+      for (const w of keys(three).slice(0, -1)) {
+        await solve(page, three, w);
+        await page.waitForTimeout(2000);
+        views.push(await drawn());
+      }
+      expect(new Set(views).size, "un état par étape").toBe(3);
+      await solve(page, three, keys(three)[2]);
+      await expect(plate(page)).toHaveCount(0);
+      await expect(page.locator(".lw-layer, .cf-frame, .lw-note")).toHaveCount(0);
+      expect(await seen(page, "lw-layer")).toBe(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      expect(errors).toEqual([]);
+    });
 
   if (!phone) return;
 
