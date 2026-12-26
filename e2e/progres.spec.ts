@@ -4,8 +4,8 @@ import { guessMystery, levelIds, loadGridK, open, ordered, solveWord } from "./h
 // #288 Toutes les branches ouvertes ont 5 grilles par niveau : ces tests suivent POO (T) et Git (C).
 // Un niveau déplié ne montre que la grille suivante et celle d'après ; les grilles jouées sont repliées sous « ✓ N grilles jouées »,
 // sauf quand le niveau est fini. Les tests choisissent donc des grilles visibles.
-const T = "poo";
-const C = "git";
+const T = "git";
+const C = "poo";
 
 // #148 Le git graph montre la progression depuis la dernière fois que l'accueil a été affiché
 type P = Record<string, { best: number; stars: number; plays: number }>;

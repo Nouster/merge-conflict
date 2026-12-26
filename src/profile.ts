@@ -7,7 +7,7 @@ import { sound } from "./audio";
 import { muteButton } from "./mute";
 import { latestVersion } from "./patchnotes";
 import { getPrefs, setPrefs } from "./settings";
-import { rollFrom, type Seen } from "./seencore";
+import type { Seen } from "./seencore";
 import { loadOnboarding, saveOnboarding } from "./onboarding";
 import { resetNotions } from "./notions";
 import { resetProgress } from "./storage";
@@ -17,7 +17,8 @@ import { refreshBarLooks } from "./appbar";
 import { testRows } from "./testpanel";
 import { applyUni } from "./univers";
 import { pointsCard } from "./pointscard";
-import { careerCard, rankPill, resetGrade } from "./grades";
+import { rankPill, resetGrade } from "./grades";
+import { careerCard } from "./careerline";
 import { badgesCard, resetBadges } from "./badges";
 import { resetDefis } from "./defis";
 import { resetNgraph } from "./ngraph";
@@ -30,7 +31,7 @@ import { NAME_MAX, clearLooks, getProfile, setAvatar, setLook, setName, type Pro
 
 export { NAME_MAX, cleanName, getProfile, setAvatar, setName, type Profile } from "./profilestore";
 
-/** #300 Valeurs vues à la dernière visite (jauge de grade du profil). */
+/** Valeurs vues à la dernière visite du profil (grade affiché). */
 const SEEN_KEY = IS_DEVELOP ? "merge-conflict:develop:seen-values:v1" : "merge-conflict:seen-values:v1";
 
 function loadSeen(): Seen | null {
@@ -188,7 +189,6 @@ export function profilePage(): HTMLElement {
     if (focus) (lookRow.querySelector('[aria-checked="true"]') as HTMLElement | null)?.focus();
   };
   const chipName = () => document.querySelectorAll<HTMLElement>(".pf-preview-name").forEach((el) => (el.textContent = playerName()));
-  const count = h("span", { class: "pf-count", "aria-live": "polite" }, `${[...p.name].length}/${NAME_MAX}`);
   const input = h("input", {
     id: "pf-name",
     class: "pf-input",
@@ -202,9 +202,6 @@ export function profilePage(): HTMLElement {
   input.addEventListener("input", () => {
     const chars = [...input.value];
     if (chars.length > NAME_MAX) input.value = chars.slice(0, NAME_MAX).join("");
-    const n = [...input.value].length;
-    count.textContent = `${n}/${NAME_MAX}`;
-    count.classList.toggle("max", n >= NAME_MAX);
     setName(input.value);
     refreshAvatar();
     chipName();
@@ -214,7 +211,6 @@ export function profilePage(): HTMLElement {
   input.addEventListener("change", () => {
     if (storedHandle()) void import("./online").then((m) => m.syncPseudo()).catch(() => undefined);
   });
-  input.addEventListener("input", () => document.querySelectorAll(".pf-author-name").forEach((el) => (el.textContent = playerName())));
 
   const file = h("input", { type: "file", accept: "image/*", class: "sr-only", id: "pf-file", tabindex: -1 });
   const pick = h("button", { type: "button", class: "btn", onclick: () => file.click() });
@@ -232,7 +228,6 @@ export function profilePage(): HTMLElement {
     remove.hidden = !now.avatar;
     note.textContent = now.avatar ? "" : "identicon généré";
     document.querySelectorAll(".me-chip .avatar").forEach((el) => el.replaceWith(avatar(28, now)));
-    document.querySelectorAll(".pf-author .avatar").forEach((el) => el.replaceWith(avatar(18, now)));
   }
   file.addEventListener("change", async () => {
     const f = file.files?.[0];
@@ -259,7 +254,7 @@ export function profilePage(): HTMLElement {
       h(
         "div",
         { class: "pf-fields" },
-        h("div", { class: "pf-kv" }, h("label", { class: "pf-k", for: "pf-name" }, "name ="), input, count),
+        h("div", { class: "pf-kv" }, h("label", { class: "pf-k", for: "pf-name" }, "name ="), input),
         h("div", { class: "pf-kv" }, h("span", { class: "pf-k" }, "avatar ="), pick, remove, note, file),
         looks.length ? h("div", { class: "pf-kv" }, h("span", { class: "pf-k" }, "look ="), lookRow) : null,
         err,
@@ -270,18 +265,12 @@ export function profilePage(): HTMLElement {
     "main",
     { class: "home profile" },
     h("p", { class: "pf-top" }, h("span", { class: "pf-file" }, "~/.gitconfig")),
-    h("div", { class: "pf-one" }, user, gradeCard(), authorCard()),
+    h("div", { class: "pf-one" }, user, gradeCard()),
   );
 }
 
-/** #300 Carrière : la jauge du tag en cours se remplit depuis la dernière visite. */
-function gradeCard() {
-  const prev = loadSeen();
-  return careerCard((pct) => {
-    saveSeen({ grade: pct });
-    return rollFrom(prev, { grade: pct }).grade.from;
-  });
-}
+/** #586 Carrière : le grade vu à la dernière visite décide si l'arrivée est fêtée. */
+const gradeCard = () => careerCard(loadSeen()?.career, (career) => saveSeen({ career }));
 
 /** #300 Écran Stickers : les stickers par branche ; un nouveau se décolle à l'ouverture. */
 export function stickersPage(): HTMLElement {
@@ -500,22 +489,5 @@ function resetRow() {
     h("div", {}, "Réinitialiser la progression", h("small", {}, `Records, checks, notions et puces du Setup${resetsAccount() ? ", sur tous tes appareils" : ""}. Ton profil et tes réglages restent.`)),
     h("div", { class: "pf-reset-btns" }, cancel, btn),
     out,
-  );
-}
-
-/** git log --author : aperçu d'un commit signé du pseudo du joueur. */
-function authorCard() {
-  return h(
-    "section",
-    { class: "pf-card pf-log", "aria-labelledby": "pf-log" },
-    h("h2", { id: "pf-log", class: "pf-sec" }, "git log --author"),
-    h(
-      "div",
-      { class: "pf-logbox" },
-      h("div", { class: "pf-hash" }, "commit a1b2c3d"),
-      h("div", { class: "pf-author" }, "Author: ", avatar(18), h("span", { class: "pf-author-name" }, playerName())),
-      h("div", { class: "pf-msg" }, "feat(poo): HERITAGE"),
-    ),
-    h("p", { class: "muted small" }, "Dans le git log de chaque partie, tes commits sont signés de ton pseudo."),
   );
 }

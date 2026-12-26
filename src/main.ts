@@ -47,7 +47,7 @@ import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
 import { closeBubble, gameTips, tipOnce } from "./tips";
 import { needsInit, loadOnboarding } from "./onboarding";
-import { playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
+import { menuHint, playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
 import { openExam, type ExamRun } from "./exam";
 import { countForExam, examCard, examRow } from "./examcard";
 import { HotfixRun, graphIncidents, hotfixHome, markShown, openHotfix, syncHotfix } from "./hotfix";
@@ -115,22 +115,21 @@ function route() {
   else if (grid) play(grid);
   else if (location.hash === "#/notions") notions();
   else if (location.hash === "#/setup") {
-    sound.mood("page", 0.6);
-    sound.startMusic("home");
+    menuMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Setup · Merge Conflict`;
     app.replaceChildren(screenBar("Setup", muteButton()), setupPage());
   }
   else if (SCREENS[location.hash]) {
     // #300 Profil, Stickers, Stats, Réglages : un écran court chacun, depuis le menu de l'avatar
     const [title, page] = SCREENS[location.hash];
-    sound.leaveMusic();
+    menuMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}${title} · Merge Conflict`;
     const main = page(); // d'abord l'écran (stickers vus), puis la barre et le point de l'avatar
     // #493 Stats ouvert depuis le solde du Setup : la flèche y ramène
     app.replaceChildren(screenBar(title, muteButton(), location.hash === "#/stats" && from === "#/setup" ? "#/setup" : "#/"), main);
   }
   else if (location.hash === "#/patch-notes") {
-    sound.leaveMusic();
+    menuMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Patch notes · Merge Conflict`;
     app.replaceChildren(screenBar("Patch notes", muteButton()), patchNotesPage());
   }
@@ -163,6 +162,12 @@ const SCREENS: Record<string, [string, () => HTMLElement]> = {
   "#/stats": ["Stats", statsPage],
   "#/reglages": ["Réglages", settingsPage],
 };
+
+/** #482 Dans les menus (Notions, Setup, Profil…), la piste de l'accueil continue, adoucie. */
+function menuMusic() {
+  sound.mood("page", 0.6);
+  sound.startMusic("home");
+}
 
 /** #173 Lance le hotfix n ; s'il n'est plus jouable (déjà joué, expiré), retour à l'accueil. */
 function playHotfix(n: number) {
@@ -502,7 +507,9 @@ function home() {
   // #174 Juste après git init : la dernière bulle désigne le commit initial sur main
   if (takeInitHomeTip()) {
     const row = graph.querySelector<HTMLElement>(".gg-init");
-    showHomeTip(row, () => (location.hash = `#/${start.theme}/${start.level}${start.grid > 1 ? `/${start.grid}` : ""}`));
+    showHomeTip(row);
+  } else if (menuHint(Object.keys(progress).length)) {
+    // la bulle de l'avatar, après la première grille
   } else if (loadOnboarding().met.includes("hotfix-unlock")) {
     // #459 Au déblocage seulement, hors partie ; l'incident s'il est sur le graphe, sinon le menu
     tipOnce("hotfix", () => document.querySelector<HTMLElement>(".gg-hotfix") ?? document.querySelector<HTMLElement>(".appnav .ab-me, .appnav .ab-av"));
@@ -527,9 +534,7 @@ function notionCount() {
 /** Page Notions (#169) : une branche et un niveau à la fois. */
 function notions() {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Notions · Merge Conflict`;
-  // #482 la piste de l'accueil continue, adoucie
-  sound.mood("page", 0.6);
-  sound.startMusic("home");
+  menuMusic();
   app.replaceChildren(screenBar("Notions", muteButton()), notionsPage());
 }
 

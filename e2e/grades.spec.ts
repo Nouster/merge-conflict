@@ -36,6 +36,16 @@ test("sans notion : pastille « Sans grade », le menu du profil montre 0/5 noti
   await expect(pill).toBeFocused();
 });
 
+test("#591 sans grade : la ligne propose git init, pas d'examen Stagiaire", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+  await page.goto("./#/profil");
+  await expect(page.locator(".exam-event")).toHaveCount(0);
+  await page.getByRole("button", { name: /^Stagiaire :/ }).click();
+  await expect(page.locator(".cl-exic")).toBeHidden();
+  await page.getByRole("button", { name: "git init, Faire le tutoriel" }).click();
+  await expect(page).toHaveURL(/#\/init$/);
+});
+
 test("en jeu : la 5e notion débloquée annonce Stagiaire (#239 bulle sous l'avatar), une seule fois", async ({ page }) => {
   const first = ordered(g1)[0];
   const others = motsOf("poo", 1).filter((m) => m !== first.answer).slice(0, 4);
@@ -69,37 +79,94 @@ test("joueur existant : le grade déjà atteint n'est pas rejoué, il s'affiche 
   await expect(page.locator(".ab-menu")).toContainText(/Stagiaire · v1\.0\.5 · 10\/25 notions/);
 });
 
-test("profil : l'échelle git tag montre le tag en cours et le suivant, le reste est replié (#272)", async ({ page }) => {
-  const l1 = motsOf("poo", 1).slice(0, 10);
-  await seed(page, { poo: l1 });
+test("#586 profil : la ligne montre les 13 grades et s'arrête au grade du joueur", async ({ page }) => {
+  await seed(page, { poo: motsOf("poo", 1).slice(0, 10) });
   await page.goto("./#/profil");
   await expect(page.locator("#pf-career")).toHaveText('$ git tag --list "carriere/*"');
   const steps = page.locator(".career-step");
-  await expect(steps).toHaveCount(13);
-  // par défaut : le tag en cours et le suivant (en pointillé)
-  await expect(page.locator(".career-step:visible")).toHaveCount(2);
-  const cur = page.locator(".career-step.cur");
-  await expect(cur).toContainText("v1.0.5");
-  await expect(cur).toContainText("Stagiaire");
-  await expect(cur).toContainText("10 notions découvertes");
-  await expect(cur).toContainText("Prochain tag : Alternant·e à 25 · encore 15 notions");
-  await expect(page.locator(".career-step.next")).toContainText("Alternant·e");
-  const fold = page.getByRole("button", { name: /11 grades à débloquer/ });
-  await expect(page.locator(".career-fold:visible")).toHaveCount(1);
-  await fold.click();
   await expect(page.locator(".career-step:visible")).toHaveCount(13);
   await expect(steps.nth(12)).toContainText("Core maintainer");
-  await expect(page.getByRole("button", { name: "Replier les grades" })).toHaveAttribute("aria-expanded", "true");
-  await page.getByRole("button", { name: "Replier les grades" }).first().click();
-  await expect(page.locator(".career-step:visible")).toHaveCount(2);
+  const cur = page.locator(".career-step.cur");
+  await expect(cur).toContainText("Stagiaire");
+  await expect(cur).toHaveAttribute("aria-current", "true");
+  await expect(cur.locator(".cl-me")).toBeVisible();
+  await expect(page.locator(".career-step.next")).toContainText("Alternant·e");
+  // les textes et la carte retirés
+  await expect(page.locator(".profile")).not.toContainText(/Prochain tag|Chaque notion|git log --author|v\d+\.\d+\.\d+|\/20/);
   // git reset --hard (#300 dans Réglages) : on repart sans grade
   await page.goto("./#/reglages");
   await page.getByRole("button", { name: "git reset --hard" }).click();
   await page.getByRole("button", { name: "Confirmer : tout effacer" }).click();
   await page.goto("./#/profil");
+  await expect(page.locator(".career-step")).toHaveCount(14);
   await expect(page.locator(".career-step.cur")).toContainText("Sans grade");
-  await expect(page.locator(".career-step.cur")).toContainText("Prochain tag : Stagiaire à 5");
+  await expect(page.locator(".career-step.next")).toContainText("Stagiaire");
   await expect(page.locator(".career-step.done")).toHaveCount(0);
+});
+
+test("#586 un seul grade déplié à la fois : réussi, à venir avec sa jauge, puis seulement le seuil", async ({ page }) => {
+  await seed(page, { poo: motsOf("poo", 1).slice(0, 10) });
+  await page.goto("./#/profil");
+  const panel = page.locator(".cl-panel");
+  const row = (name: string) => page.getByRole("button", { name: new RegExp(`^${name} :`) });
+  await expect(panel).toHaveCount(0);
+  await row("Stagiaire").click();
+  await expect(panel).toHaveText("Tutoriel");
+  await row("Alternant·e").click();
+  await expect(panel).toHaveCount(1);
+  await expect(panel).toContainText("Examen à venirCode review10 / 25 notions");
+  await expect(row("Alternant·e")).toHaveAttribute("aria-expanded", "true");
+  await expect(row("Stagiaire")).toHaveAttribute("aria-expanded", "false");
+  await row("Senior").click();
+  await expect(panel).toHaveText("Examen à venir270 notions maîtrisées");
+  await row("Core maintainer").click();
+  await expect(panel).toHaveText("Examen à venirToutes les notions");
+  await row("Core maintainer").click();
+  await expect(panel).toHaveCount(0);
+  await expect(page.locator(".exam-event")).toHaveCount(0);
+});
+
+test("#586 ouverture : la page suit la ligne jusqu'au grade, un geste l'arrête", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await seed(page, { git: motsOf("git", 1), poo: motsOf("poo", 1), sql: motsOf("sql", 1) }, 4);
+  await page.goto("./#/profil");
+  const cur = page.locator(".career-step.cur");
+  await expect(cur).toHaveClass(/here/);
+  await expect(cur).toBeInViewport();
+  await expect(page.locator(".career-step.lit")).toHaveCount(await page.locator(".career-step.done").count());
+  expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("BODY");
+  // on rouvre le profil (un rechargement laisserait le navigateur restaurer le défilement)
+  await page.goto("./#/");
+  await page.goto("./#/profil");
+  await expect(page.locator(".pf-career")).toHaveClass(/running/);
+  await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
+  await page.mouse.click(5, 300); // un geste : la ligne est posée, la page ne défile plus
+  await expect(cur).toHaveClass(/here/);
+  const y = await page.evaluate(() => window.scrollY);
+  await page.waitForTimeout(1200);
+  expect(await page.evaluate(() => window.scrollY)).toBe(y);
+});
+
+test("#586 la fête d'arrivée ne joue qu'après une promotion", async ({ page }) => {
+  await seed(page, { poo: motsOf("poo", 1).slice(0, 10) });
+  await page.goto("./#/profil");
+  await expect(page.locator(".career-step.cur")).toHaveClass(/here/);
+  await expect(page.locator(".cl-party")).toHaveCount(0);
+  await page.evaluate(() => localStorage.setItem("merge-conflict:seen-values:v1", JSON.stringify({ career: -1 })));
+  await page.reload();
+  await expect(page.locator(".cl-party")).toHaveCount(1);
+  await expect(page.locator(".cl-party")).toHaveCount(0, { timeout: 4000 });
+});
+
+test("#586 mouvement réduit : la page s'ouvre directement au grade, rien ne bouge", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 360, height: 600 });
+  await seed(page, { git: motsOf("git", 1), poo: motsOf("poo", 1), sql: motsOf("sql", 1) }, 4);
+  await page.goto("./#/profil");
+  await expect(page.locator(".career-step.cur")).toHaveClass(/here/);
+  await expect(page.locator(".career-step.cur")).toBeInViewport();
+  await expect(page.locator(".cl-party, .career-step.tip")).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
 
 test("#189 une grille qui gagne des notions ne fait pas perdre un grade déjà obtenu", async ({ page }) => {
@@ -110,8 +177,6 @@ test("#189 une grille qui gagne des notions ne fait pas perdre un grade déjà o
   await page.goto("./#/profil");
   // #272 l'ancien grade Développeur·se devient le grade de même nom de l'échelle à 13, sans rétrograder
   await expect(page.locator(".career-step.done")).toHaveCount(3);
-  await expect(page.getByRole("button", { name: "3 grades passés" })).toBeVisible();
-  await expect(page.locator(".career-step.cur")).toContainText("v4.0.0");
   await expect(page.locator(".career-step.cur")).toContainText("Développeur·se");
   await expect(page.locator(".career-step.next")).toContainText("Confirmé·e");
   await page.goto("./#/");
