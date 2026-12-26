@@ -606,6 +606,11 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
     challenge,
     leaderboard: sent ? () => import("./leaderboard").then((m) => m.openLeaderboard({ clientId, score: r.score })) : null,
     replay: () => route(),
+    review: () => game?.review(app, () => {
+      app.replaceChildren(page.el);
+      page.el.querySelector<HTMLElement>(".end-main")?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }),
     notions: { fresh: fresh.length, open: () => saveBranch(grid.theme) },
   });
   // #550 L'examen suivant est ouvert, ou il manque encore des grilles pour un nouvel essai

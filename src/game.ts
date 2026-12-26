@@ -226,6 +226,8 @@ export class Game {
   private cardPending = false;
   private cardBackdrop: HTMLElement | null = null;
   private showEnd: (() => void) | null = null;
+  private reviewBar?: HTMLElement;
+  private onResult?: () => void;
   private logList!: HTMLElement;
   /** #605 Téléphone : le git log s'ouvre depuis le bloc du bas, dans un panneau. */
   private readonly touch = matchMedia("(pointer: coarse)").matches;
@@ -540,6 +542,22 @@ export class Game {
   /** Case de la grille (tutoriel : la lettre partagée par deux mots). */
   cellEl(r: number, c: number) {
     return this.cells.get(k(r, c))?.el ?? null;
+  }
+
+  /** #611 La grille terminée, à relire : git log et « Savais-tu ? » ; `result` ramène à l'écran de fin. */
+  review(parent: HTMLElement, result: () => void) {
+    if (!this.reviewBar) {
+      const back = button({ model: "secondary", text: "Voir le résultat", onPress: () => this.onResult?.() });
+      // Téléphone : le bouton « git log » est parti avec le clavier
+      const log = this.logSheet ? button({ model: "secondary", text: "git log", onPress: () => this.showLog() }) : null;
+      this.reviewBar = h("div", { class: "review-bar" }, back.el, log?.el ?? null);
+      this.root.querySelector(".dock")!.append(this.reviewBar);
+      this.root.classList.add("reviewing");
+    }
+    this.onResult = result;
+    parent.replaceChildren(this.root);
+    window.scrollTo(0, 0);
+    this.root.scrollTop = 0;
   }
 
   destroy() {
