@@ -2,7 +2,7 @@
 mot: DEPENDANCE
 titre: Dépendance fonctionnelle
 niveau: 2
-voir_aussi: [ANOMALIE, MODELISATION, CLE]
+voir_aussi: [ANOMALIE, MODELISATION]
 docs:
   - titre: Wikipédia – Dépendance fonctionnelle
     url: https://fr.wikipedia.org/wiki/D%C3%A9pendance_fonctionnelle

@@ -1,7 +1,7 @@
 ---
 mot: LENGTH
 titre: LENGTH
-niveau: 2
+niveau: 1
 voir_aussi: [SUBSTR, TRIM, "NULL"]
 docs:
   - titre: Documentation SQLite – Fonctions de base

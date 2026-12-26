@@ -2,7 +2,7 @@
 mot: LIKE
 titre: LIKE
 niveau: 1
-voir_aussi: [JOKER, WHERE, NOT, APOSTROPHE]
+voir_aussi: [WHERE, NOT]
 docs:
   - titre: Documentation SQLite – L'opérateur LIKE
     url: https://www.sqlite.org/lang_expr.html#like

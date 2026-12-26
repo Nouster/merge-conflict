@@ -1,7 +1,7 @@
 ---
 mot: INNER
 titre: INNER JOIN
-niveau: 2
+niveau: 1
 voir_aussi: [JOINTURE, LEFT, ETRANGERE]
 docs:
   - titre: Documentation PostgreSQL – Joined Tables

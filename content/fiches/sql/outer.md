@@ -1,7 +1,7 @@
 ---
 mot: OUTER
 titre: OUTER
-niveau: 2
+niveau: 1
 voir_aussi: [LEFT, FULL, RIGHT]
 docs:
   - titre: Documentation SQLite – SELECT (jointures)
