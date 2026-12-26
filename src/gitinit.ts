@@ -3,6 +3,7 @@
 import { h } from "./dom";
 import { Game } from "./game";
 import { closeBubble, showBubble } from "./tips";
+import { countInitDone } from "./funnel";
 import { INIT_TIPS, MENU_TIP, loadOnboarding, markMet, markRead, markTip, saveOnboarding, type Tip } from "./onboarding";
 import { reducedMotion } from "./fx";
 import { sound } from "./audio";
@@ -50,6 +51,7 @@ export const INIT_NOTIONS: [shown: string, mot: string][] = [["COMMIT", "COMMIT"
 
 /** Le tutoriel est fini : les bulles qu'il a montrées ne reviennent pas en vraie partie, leurs entrées de git help sont lues. */
 function complete() {
+  countInitDone();
   saveOnboarding({ init: "done" });
   // #213 6 notions débloquées : le grade Stagiaire arrive par la règle normale, sur l'accueil
   for (const [, mot] of INIT_NOTIONS) if (ficheExists("git", mot)) unlockNotion("git", mot);

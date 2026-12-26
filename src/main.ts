@@ -47,6 +47,7 @@ import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
 import { closeBubble, gameTips, tipOnce } from "./tips";
 import { needsInit, loadOnboarding } from "./onboarding";
+import { countFirstGrid } from "./funnel";
 import { playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
 import { openExam, type ExamRun } from "./exam";
 import { countForExam, examCard, examRow } from "./examcard";
@@ -537,6 +538,7 @@ function play(grid: Grid, ghost?: Ghost) {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Merge Conflict`;
   setHead(grid.id, grid.theme);
   markGridStart(); // #272 version de départ, pour « release vA → vB » à la fin
+  countFirstGrid(); // #593
   // #349 Duel : pas de reprise (le chrono repart de zéro, comme celui du fantôme) et les pistes au-dessus de la grille
   game = new Game(grid, (r) => end(grid, r, ghost), undefined, ghost ? { onEvent: gameTips(() => game), duel: duelHud(ghost, grid.words.length) } : { onEvent: gameTips(() => game), resume: true });
   game.mount(app);
