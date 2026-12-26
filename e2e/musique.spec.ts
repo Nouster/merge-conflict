@@ -44,6 +44,9 @@ test("chaque branche joue sa piste ; le tempo suit le combo ; l'accueil a la sie
   // 3 mots d'affilée → palier 2 : sql monte vers 102 bpm
   await expect.poll(async () => (await music(page)).level).toBe(2);
   await expect.poll(async () => (await music(page)).bpm, { timeout: 8000 }).toBe(102);
+  // montée brève : puis retour au tempo normal, le palier reste
+  await expect.poll(async () => (await music(page)).bpm, { timeout: 12000 }).toBe(84);
+  expect((await music(page)).level).toBe(2);
   await page.goto("./#/");
   await expect(page.locator("a.level").first()).toBeVisible();
   await expect.poll(async () => (await music(page)).track).toBe("home");

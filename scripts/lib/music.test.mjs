@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CROSSFADE, DIP, MOODS, NOTIONS_BELLS, STING, TEMPO, TRACKS, discover, gainOf, glide, parseKnown, tempoOf, toneOf, trackFor } from "../../src/musiccore.ts";
+import { CROSSFADE, DIP, MOODS, NOTIONS_BELLS, STING, TEMPO, TRACKS, discover, gainOf, glide, parseKnown, targetTempo, BURST, tempoOf, toneOf, trackFor } from "../../src/musiccore.ts";
 import { ECHO, TRACK_FNS } from "../../src/tracks.ts";
 
 // #221 Musique par branche : une piste par branche, tempo par palier de combo, découverte une seule fois
@@ -43,11 +43,19 @@ test("l'accueil n'a pas de paliers : 62 bpm, filtre fixe, la piste la plus calme
 test("le filtre s'ouvre avec le palier ; le tempo glisse vers sa cible", () => {
   assert.equal(toneOf("git", 0), 2200);
   assert.equal(toneOf("git", 4), 8200);
-  assert.equal(glide(72, 84), 73.5);
+  assert.equal(glide(72, 84), 76);
+  assert.equal(glide(82, 84), 84);
   assert.equal(glide(84, 72), 82.5);
   assert.equal(glide(83.4, 84), 84);
   assert.equal(CROSSFADE, 1.2);
   assert.deepEqual(Object.keys(ECHO).sort(), ["home", "iac", "patterns", "spring"]);
+});
+
+test("montée brève : le tempo du palier pendant 3,5 s, puis le tempo normal", () => {
+  assert.equal(BURST, 3.5);
+  assert.equal(targetTempo("git", 2, 10, 13.5), 98);
+  assert.equal(targetTempo("git", 2, 13.5, 13.5), 72);
+  assert.equal(targetTempo("git", 4, 100, 0), 72);
 });
 
 test("première ouverture d'une branche : la piste est découverte une seule fois", () => {

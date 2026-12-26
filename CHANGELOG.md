@@ -9,6 +9,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: On phones, a ▾ button next to "merge final" stows the keyboard so you can see more of the grid; tap a cell to bring it back
 - feat: On phones, the top bar now fits on one line, and a pipeline with four checkpoints shows your progress through the grid
 - feat: Git level 1 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- fix: The music no longer stays fast while your combo holds: it speeds up for a few seconds at each new combo step, then settles back
 - feat: After a grid, the back arrow now shows your filled grid again, with its git log and "Did you know?" facts, and a new home button sits under the results
 - feat: On phones, a `git log` button above the keyboard opens your commits, anecdotes and notion cards, and your combo now fills a ring around the flame
 - feat: A lighter grid screen: the level rules text is gone, and on phones the clue lists under the grid are gone too
