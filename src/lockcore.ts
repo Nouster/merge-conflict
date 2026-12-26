@@ -20,15 +20,19 @@ export function crossings(words: LockGrid["words"]): number[][] {
   return cells.map((own, a) => own.flatMap((c) => cells.flatMap((other, b) => (b !== a && other.includes(c) ? [b] : []))));
 }
 
+/** Grilles croisées (30 mots et plus, #615) : un mot vertical de 7 lettres ou plus ne tient pas entier sur un petit téléphone. */
+const tooTall = (g: LockGrid, i: number) => g.words.length >= 30 && g.words[i].dir === "down" && g.words[i].answer.length > 6;
+
 const allowed = (cross: number[][], word: number, size: number) => cross[word].length === size && cross[word].every((key) => cross[key].length < CASCADE);
 
-/** Le mot à verrouiller et ses mots clés ; à égalité de mots clés, le mot le plus long. */
+/** Le mot à verrouiller et ses mots clés ; à égalité de mots clés, le mot le plus long (qui tient à l'écran). */
 export function pickLock(g: LockGrid): GridLock | undefined {
   const cross = crossings(g.words);
   for (const size of lockSizes(g)) {
     const fits = g.words.map((_, i) => i).filter((i) => allowed(cross, i, size));
     if (!fits.length) continue;
-    const word = fits.reduce((a, b) => (g.words[b].answer.length > g.words[a].answer.length ? b : a));
+    const better = (a: number, b: number) => (tooTall(g, a) !== tooTall(g, b) ? !tooTall(g, b) : g.words[b].answer.length > g.words[a].answer.length);
+    const word = fits.reduce((a, b) => (better(a, b) ? b : a));
     return { word, keys: cross[word] };
   }
   return undefined;

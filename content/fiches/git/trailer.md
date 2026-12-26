@@ -2,7 +2,7 @@
 mot: TRAILER
 titre: Trailer
 niveau: 3
-voir_aussi: [MESSAGE, SIGNOFF, AUTEUR, COMMIT]
+voir_aussi: [MESSAGE, SIGNOFF, COMMIT]
 docs:
   - titre: Documentation Git – git interpret-trailers
     url: https://git-scm.com/docs/git-interpret-trailers

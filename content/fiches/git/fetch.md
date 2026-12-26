@@ -1,7 +1,7 @@
 ---
 mot: FETCH
 titre: Fetch
-niveau: 2
+niveau: 1
 voir_aussi: [PULL, REMOTE, ORIGIN, MERGE]
 docs:
   - titre: Documentation Git – git fetch

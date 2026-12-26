@@ -2,7 +2,7 @@
 mot: NOTES
 titre: git notes
 niveau: 3
-voir_aussi: [MESSAGE, HASH, AUTEUR, REFS]
+voir_aussi: [MESSAGE, HASH, REFS]
 docs:
   - titre: Documentation Git – git notes
     url: https://git-scm.com/docs/git-notes

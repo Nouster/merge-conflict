@@ -42,6 +42,27 @@ Zone tactile de 48 px, nom lu par les lecteurs d'écran (`aria-label`), place fi
 
 Pour activer ou couper un réglage (Profil) : l'effet est immédiat. Libellé à gauche, interrupteur à droite (`role="switch"`). L'état se lit à la position, pas seulement à la couleur. Zone tactile de 48 px, clic doux (`type`), sans vibration.
 
+## Appui visible
+
+Validé le 26/12/2026 (piste C, « sélection de terminal »), planches `Boutons` du canvas. Le son part au relâchement et se tait sur un iPhone en silencieux : le bouton s'allume dès que le doigt touche.
+
+| Élément (famille de son) | À l'appui |
+|---|---|
+| Principal `$` (Lancer) | fond `#3fb950` ; texte, `$`, 2e ligne et repère `#010409` |
+| Principal hotfix (Événement) | idem, fond `#f85149` |
+| Événement | fond `#58a6ff`, texte et icône `#010409` |
+| Secondaire, autres réglages (Régler) | fond `#e6edf3`, texte `#0d1117` |
+| Risqué, ouverture et confirmation | fond `#ff7b72`, texte `#010409` |
+| Discret, ←, ✕, ‹ › (Partir) | fond `rgba(139,148,158,.25)`, texte blanc |
+| Explorer (lignes à déplier, onglets, choix) | fond `rgba(88,166,255,.2)`, bordure `#58a6ff`, marge gauche de 4 px `#58a6ff` |
+
+- Allumé au toucher sans transition, tant que le doigt reste ; visible au moins 100 ms sur un appui rapide ; s'éteint en 150 ms.
+- Doigt sorti du bouton ou défilement : éteint aussitôt. Entrée et Espace : même effet.
+- Grisé, en cours ou protégé contre le double appui : rien.
+- Aucun mouvement. Animations réduites : mêmes couleurs, sans fondu.
+- Hors modèles, un élément prend l'apparence de sa famille de son. Clavier, cases et « Souder » : inchangés.
+- Doit marcher sur Safari iOS (ne pas compter sur `:active` seul).
+
 ## Survol à la souris (ordinateur)
 
 Sans son ni mouvement. Principal : fond un peu éclairé, bordure plus vive. Événement, Secondaire, Risqué : bordure et fond éclaircis. Discret : texte blanc et souligné. Grisé : aucune réaction.

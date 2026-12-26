@@ -1,7 +1,7 @@
 ---
 mot: SQUASH
 titre: Squash
-niveau: 3
+niveau: 1
 voir_aussi: [REBASE, AMEND, PULLREQUEST]
 docs:
   - titre: Documentation Git – git rebase

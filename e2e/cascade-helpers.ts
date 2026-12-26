@@ -39,27 +39,27 @@ const expectNoScroll = async (page: Page) =>
 
 export function cascadeTests() {
   const git = loadGrid("git", 1), sql = loadGridK("sql", 2, 2);
-  const three = ["SWITCH", "GITIGNORE", "BRANCHE"], six = ["ROUND", "MIN", "LENGTH", "CAST", "CASE", "TRIM"];
+  const three = ["SHORT", "RESOLVE", "TAG"], six = ["ROUND", "MIN", "LENGTH", "CAST", "CASE", "TRIM"];
   const tag = (page: Page) => page.locator(".cx-tag");
 
   test("3 mots reliés : la pastille annonce le bonus déjà multiplié par le combo, puis « octopus merge » et le score", async ({ page }) => {
     await open(page, git);
     await expect(tag(page)).toHaveCount(0);
-    await solveAll(page, git, ["SWITCH"]);
-    await selectWord(page, git, word(git, "CLONE"));
+    await solveAll(page, git, ["SHORT"]);
+    await selectWord(page, git, word(git, "MENTION"));
     await expect(tag(page)).toHaveText("merge 1 commit +30"); // 2e mot d'affilée : ×1,5
     await expect(tag(page)).toHaveClass(/\bt1\b/);
     await solveAll(page, git, three.slice(1));
-    // SWITCH ne croise pas les deux autres : aucun bonus jusqu'ici
+    // SHORT ne croise pas les deux autres : aucun bonus jusqu'ici
     const before = await score(page);
     expect(before).toBe(three.reduce((n, a, i) => n + pts(a, i + 1), 0));
 
-    await selectWord(page, git, word(git, "CLONE"));
+    await selectWord(page, git, word(git, "MENTION"));
     await expect(tag(page)).toHaveText("merge 3 commits +300"); // #497 120 × 2,5 : 4e mot d'affilée
     await expect(tag(page)).toHaveClass(/\bt3\b/);
     await expect(tag(page).locator(".dots i")).toHaveCount(3);
     await expectTagVisible(page);
-    await typeWord(page, git, word(git, "CLONE"));
+    await typeWord(page, git, word(git, "MENTION"));
     await expectTagVisible(page);
     await page.keyboard.press("Enter");
     await expect(tag(page)).toHaveCount(0);
@@ -68,7 +68,7 @@ export function cascadeTests() {
     await expect(page.locator(".cx-stamp .cx-sub")).toHaveText("3 commits +300");
     await expect(page.locator(".cx-arms path")).toHaveCount(3);
     await expectNoScroll(page);
-    expect(await score(page)).toBe(before + pts("CLONE", 4) + 300);
+    expect(await score(page)).toBe(before + pts("MENTION", 4) + 300);
     await expect(page.locator(".cx-stamp, .cx-layer, .cx-arm, .cx-glow, .cx-clip")).toHaveCount(0);
   });
 

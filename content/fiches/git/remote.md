@@ -1,7 +1,7 @@
 ---
 mot: REMOTE
 titre: Dépôt distant
-niveau: 2
+niveau: 1
 voir_aussi: [ORIGIN, FETCH, PUSH, FORK, UPSTREAM]
 docs:
   - titre: Documentation Git – git remote

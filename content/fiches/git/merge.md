@@ -1,7 +1,7 @@
 ---
 mot: MERGE
 titre: Merge
-niveau: 2
+niveau: 1
 voir_aussi: [CONFLIT, REBASE, BRANCHE, PULLREQUEST]
 docs:
   - titre: Documentation Git – git merge

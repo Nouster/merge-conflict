@@ -1,5 +1,5 @@
 ---
-mot: LICENCE
+mot: LICENSE
 titre: Licence
 niveau: 1
 voir_aussi: [README, DEPOT, HOTE, CLONE]

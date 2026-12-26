@@ -1,99 +1,240 @@
 {
   "theme": "git",
   "level": 1,
-  "title": "Les branches",
-  "branch": "feat/pistes",
+  "title": "Travailler en équipe",
+  "branch": "feat/ensemble",
   "seed": 9,
-  "dense": true,
   "mystery": {
-    "answer": "VERSIONNING",
+    "answer": "VERSIONING",
     "clue": "Garder la trace de chaque changement, pour revenir en arrière ou travailler à plusieurs.",
     "fact": "Git n'est pas le seul outil : il y a eu Subversion avant lui, mais Git est devenu le standard."
   },
   "words": [
     {
+      "answer": "BRANCH",
+      "clue": "Ligne de développement parallèle, qui ne coûte presque rien à créer.",
+      "alt": ["On en crée une par tâche pour ne pas gêner le reste du projet."],
+      "fact": "Dans Git, une ___ n'est qu'un petit fichier contenant l'identifiant d'un commit."
+    },
+    {
+      "answer": "CONTAINER",
+      "clue": "Boîte isolée qui contient un programme et ses dépendances.",
+      "alt": ["Un job peut tourner dedans : clé `___:` du workflow."],
+      "fact": "Docker a popularisé cet emballage portable des applications."
+    },
+    {
+      "answer": "PIPELINE",
+      "clue": "Enchaînement automatique d'étapes après un push, sur GitLab.",
+      "alt": ["Ses étapes : construire, tester, déployer."],
+      "fact": "Il se décrit dans le fichier `.gitlab-ci.yml`."
+    },
+    {
+      "answer": "WORKFLOW",
+      "clue": "Automatisation décrite en YAML, rangée dans `.github/`.",
+      "alt": ["Le fichier qui liste les jobs à exécuter."],
+      "fact": "GitHub Actions peut le lancer à chaque push."
+    },
+    {
       "answer": "MAIN",
-      "clue": "Nom de la branche principale d'un dépôt récent, celle qui porte la version stable.",
+      "clue": "Nom de la branche principale d'un dépôt récent.",
       "alt": ["Elle remplace « master » comme nom par défaut sur GitHub depuis 2020."],
       "fact": "Ce n'est qu'un nom : Git n'a aucune branche spéciale."
     },
     {
-      "answer": "FEATURE",
-      "clue": "Branche créée pour une nouvelle fonctionnalité : `___/panier`, par exemple.",
-      "alt": ["On la crée à partir de la principale, puis on la fusionne une fois la fonction terminée."],
-      "fact": "Une branche de ce genre qui dure des semaines devient dure à fusionner."
+      "answer": "HISTORY",
+      "clue": "Suite des commits d'un projet, chacun relié à son parent.",
+      "alt": ["`git log` l'affiche, du plus récent au plus ancien."],
+      "fact": "Avec Git, chaque clone l'a en entier : il sert aussi de sauvegarde."
     },
     {
-      "answer": "LOCAL",
-      "clue": "Se dit d'une branche qui n'existe que sur ton ordinateur, pas encore sur le serveur.",
-      "alt": ["Par opposition au dépôt distant, c'est celui que tu as sur ton disque."],
-      "fact": "Un commit qui reste là n'est pas sauvegardé ailleurs : un `push` le partage."
+      "answer": "ISSUE",
+      "clue": "Ticket numéroté pour décrire un bug, une idée ou une tâche.",
+      "alt": ["`Closes #12` ferme ce ticket à la fusion."],
+      "fact": "Sur GitHub, ses numéros sont partagés avec les pull requests."
     },
     {
-      "answer": "DISTANT",
-      "clue": "Dépôt hébergé ailleurs, sur GitHub ou GitLab, avec lequel on échange.",
-      "alt": ["`origin/main` désigne la copie de `main` qui se trouve sur ce dépôt."],
+      "answer": "COLLAB",
+      "clue": "Travail à plusieurs sur le même code (forme courte, en anglais).",
+      "alt": ["Travail à plusieurs, en abrégé : une ___."],
+      "fact": "Une bonne description de pull request facilite la relecture à plusieurs."
+    },
+    {
+      "answer": "RELEASE",
+      "clue": "Version publiée d'un logiciel, avec ses notes.",
+      "alt": ["`gh ___ create v1.0.0`"],
+      "fact": "Sur GitHub, elle s'appuie sur un tag Git."
+    },
+    {
+      "answer": "RESET",
+      "clue": "Commande qui replace la branche sur un commit antérieur.",
+      "alt": ["`git ___ --soft HEAD~1` : défaire le dernier commit sans rien perdre."],
+      "fact": "`--soft` garde les changements préparés, `--hard` les supprime."
+    },
+    {
+      "answer": "RUNNER",
+      "clue": "Machine qui exécute les jobs d'un workflow.",
+      "alt": ["`runs-on: ubuntu-latest` choisit lequel."],
+      "fact": "On peut héberger le sien au lieu d'utiliser ceux de GitHub."
+    },
+    {
+      "answer": "NODE",
+      "clue": "Environnement qui exécute du JavaScript hors du navigateur.",
+      "alt": ["`actions/setup-___` l'installe sur un runner."],
+      "fact": "Son nom complet s'écrit avec « .js »."
+    },
+    {
+      "answer": "ALIAS",
+      "clue": "Raccourci qu'on invente : `git st` au lieu de `git status`.",
+      "alt": ["`git config --global ___.st status`"],
+      "fact": "Pratique pour les longues commandes, à condition que l'équipe les connaisse aussi."
+    },
+    {
+      "answer": "CLI",
+      "clue": "Outil piloté par des commandes tapées, comme `gh` pour GitHub.",
+      "alt": ["L'opposé d'une interface graphique : `gh` et `glab` en sont."],
+      "fact": "`gh pr create` ouvre une demande de fusion sans quitter le terminal."
+    },
+    {
+      "answer": "EVENT",
+      "clue": "Ce qui déclenche un workflow : un push, une pull request, un horaire.",
+      "alt": ["Sous `on:`, on liste ces déclencheurs."],
+      "fact": "Un même workflow peut répondre à plusieurs d'entre eux."
+    },
+    {
+      "answer": "SUBSCRIBE",
+      "clue": "S'abonner à un fil pour recevoir ses nouveautés (mot anglais).",
+      "alt": ["Le bouton à côté d'une issue pour être prévenu."],
+      "fact": "Commenter un fil abonne automatiquement."
+    },
+    {
+      "answer": "ACTION",
+      "clue": "Brique réutilisable de GitHub, appelée avec `uses:` dans un job.",
+      "alt": ["`uses: docker/login-___@v3` en est une."],
+      "fact": "Le Marketplace GitHub en propose des milliers, à choisir avec prudence."
+    },
+    {
+      "answer": "WATCH",
+      "clue": "Bouton GitHub qui t'abonne à l'activité d'un dépôt.",
+      "alt": ["Mot anglais pour « surveiller », à côté du bouton étoile."],
+      "fact": "On peut choisir de ne suivre que les nouvelles versions publiées."
+    },
+    {
+      "answer": "SPRINT",
+      "clue": "Période courte et fixe pendant laquelle l'équipe livre des tickets.",
+      "alt": ["Deux semaines, souvent, dans la méthode Scrum."],
+      "fact": "GitHub Projects les gère avec des « iterations »."
+    },
+    {
+      "answer": "AVATAR",
+      "clue": "Image qui représente un compte à côté de ses commits et commentaires.",
+      "alt": ["La petite photo ronde de ton profil."],
+      "fact": "Sans photo, GitHub génère un motif géométrique unique."
+    },
+    {
+      "answer": "LOGOUT",
+      "clue": "`gh auth ___` : se déconnecter.",
+      "alt": ["Le contraire de la connexion, en anglais."],
+      "fact": "À faire sur une machine partagée."
+    },
+    {
+      "answer": "COMMENT",
+      "clue": "Message laissé sur un ticket, une PR ou une ligne de code.",
+      "alt": ["On peut en laisser un sur une ligne précise d'une pull request."],
+      "fact": "Le texte accepte le Markdown et les mentions."
+    },
+    {
+      "answer": "HEAD",
+      "clue": "Repère qui désigne le commit sur lequel tu te trouves.",
+      "alt": ["« detached ___ » : on ne pointe plus sur une branche."],
+      "fact": "C'est un petit fichier dans `.git`, au nom écrit en majuscules."
+    },
+    {
+      "answer": "HELP",
+      "clue": "`git ___ commit` : ouvre le manuel d'une autre commande.",
+      "alt": ["`git commit --___` : la liste des options."],
+      "fact": "`git ___ -a` liste toutes les commandes disponibles."
+    },
+    {
+      "answer": "JOB",
+      "clue": "Ensemble d'étapes d'un workflow exécuté sur une même machine.",
+      "alt": ["Sous `jobs:`, chaque entrée en est un."],
+      "fact": "Par défaut, ils tournent en parallèle."
+    },
+    {
+      "answer": "FILE",
+      "clue": "Mot anglais pour « fichier ».",
+      "alt": ["`git add <___>` : on désigne ce qu'on prépare."],
+      "fact": "Git suit les contenus, pas les dossiers vides."
+    },
+    {
+      "answer": "MERGE",
+      "clue": "Commande qui rapatrie les commits d'une autre branche dans la tienne.",
+      "alt": ["`git ___ --no-ff` force la création d'un commit qui réunit deux branches."],
+      "fact": "Si la cible n'a pas bougé, Git avance juste son pointeur (fast-forward)."
+    },
+    {
+      "answer": "REMOTE",
+      "clue": "Se dit du dépôt hébergé ailleurs, sur GitHub ou GitLab, avec lequel on échange.",
+      "alt": ["`origin` désigne en général ce dépôt."],
       "fact": "Ta copie locale ne se met à jour que si tu récupères ses changements."
     },
     {
-      "answer": "GRAPHE",
-      "clue": "L'historique vu comme un dessin de points reliés, où des branches se rejoignent.",
-      "alt": ["`git log --___` dessine l'historique avec des traits dans le terminal."],
-      "fact": "Chaque commit pointe vers son parent : c'est ce qui forme cette structure."
+      "answer": "CHECKOUT",
+      "clue": "Ancienne commande à tout faire : changer de branche ou restaurer un fichier.",
+      "alt": ["`git ___ -b ma-branche` : créer une branche et y aller."],
+      "fact": "Git 2.23 l'a scindée en `switch` et `restore`."
     },
     {
-      "answer": "PARENT",
-      "clue": "Le commit juste avant un autre : chaque commit en garde la trace.",
-      "alt": ["Un commit de fusion en a deux : c'est ce qui lie deux branches."],
-      "fact": "Le premier commit d'un dépôt est le seul à n'en avoir aucun."
+      "answer": "ORIGIN",
+      "clue": "Nom habituel du serveur d'où l'on a cloné le projet.",
+      "alt": ["`git push ___ main`"],
+      "fact": "Ce n'est qu'une convention : on peut le renommer."
     },
     {
-      "answer": "ACTIVE",
-      "clue": "Se dit de la branche sur laquelle tu te trouves : les nouveaux commits y arrivent.",
-      "alt": ["`git branch` l'affiche avec une étoile `*` devant son nom."],
-      "fact": "Changer de ___ ne perd rien : chaque branche garde ses propres commits."
+      "answer": "INBOX",
+      "clue": "Page GitHub qui regroupe toutes tes notifications (mot anglais).",
+      "alt": ["La « boîte de réception » en anglais."],
+      "fact": "On peut y marquer une notification comme lue ou l'archiver."
     },
     {
-      "answer": "BRANCHE",
-      "clue": "`git ___ idee` : crée une ligne de travail parallèle sans toucher à l'autre.",
-      "alt": ["Elle n'est qu'un petit pointeur vers un commit : en créer une est quasi gratuit."],
-      "fact": "Pour la nommer, on évite les espaces : `corrige-titre`, pas `corrige titre`."
-    },
-    {
-      "answer": "SWITCH",
-      "clue": "`git ___ idee` : passe sur une autre branche, tes fichiers changent aussitôt.",
-      "alt": ["Plus clair que `checkout`, il ne sert qu'à changer de branche."],
-      "fact": "Il refuse de partir si des changements non validés risquent d'être écrasés."
-    },
-    {
-      "answer": "DEPOT",
-      "clue": "Le dossier suivi par Git, avec tout l'historique caché dans `.git`.",
-      "alt": ["Ce qu'on crée avec `git init` : un dossier prêt à enregistrer son histoire."],
-      "fact": "On peut en avoir plusieurs sur la même machine : chacun a son propre historique."
-    },
-    {
-      "answer": "CLONE",
-      "clue": "`git ___ https://...` : copie un dépôt complet, historique compris, sur ta machine.",
-      "alt": ["À ne pas confondre avec un téléchargement : on obtient tout l'historique."],
-      "fact": "Il règle tout seul `origin` pour pointer vers le dépôt d'origine."
-    },
-    {
-      "answer": "PUSH",
-      "clue": "`git ___ origin main` : envoie tes commits vers le dépôt distant.",
-      "alt": ["Refusé si quelqu'un d'autre a déjà publié sur la même branche : il faut d'abord récupérer."],
-      "fact": "Rien n'est partagé avec l'équipe avant cette commande."
-    },
-    {
-      "answer": "PULL",
-      "clue": "`git ___` : récupère les changements du serveur et les fusionne dans ta branche.",
-      "alt": ["Combine deux gestes : récupérer, puis fusionner."],
-      "fact": "Si le résultat a des conflits, Git s'arrête et te demande de les régler."
-    },
-    {
-      "answer": "INIT",
-      "clue": "`git ___` : la toute première commande, qui prépare un dossier à être suivi.",
-      "alt": ["Elle crée le dossier caché `.git`, où Git range tout l'historique."],
-      "fact": "On ne l'exécute qu'une fois par projet : relancer ne fait rien de grave."
+      "answer": "FORCE",
+      "clue": "Option `--___` d'un push : écrase la version du serveur.",
+      "alt": ["À manier avec précaution sur une branche partagée."],
+      "fact": "`--force-with-lease` refuse si quelqu'un d'autre a poussé entre-temps."
     }
+  ],
+  "layout": [
+    "0 7 down CONTAINER",
+    "0 2 down PIPELINE",
+    "8 5 across WORKFLOW",
+    "15 4 across MAIN",
+    "5 6 across HISTORY",
+    "16 0 across ISSUE",
+    "0 7 across COLLAB",
+    "11 10 down RELEASE",
+    "17 7 across RESET",
+    "12 7 down RUNNER",
+    "14 7 across NODE",
+    "12 0 across BRANCH",
+    "12 2 down ALIAS",
+    "14 0 across CLI",
+    "18 0 across EVENT",
+    "10 0 down SUBSCRIBE",
+    "7 3 down ACTION",
+    "8 5 down WATCH",
+    "10 0 across SPRINT",
+    "0 11 down AVATAR",
+    "0 9 down LOGOUT",
+    "12 4 down COMMENT",
+    "7 1 across HEAD",
+    "7 1 down HELP",
+    "7 11 down JOB",
+    "8 9 down FILE",
+    "11 8 across MERGE",
+    "10 12 down REMOTE",
+    "3 0 across CHECKOUT",
+    "1 0 across ORIGIN",
+    "0 5 down INBOX",
+    "0 0 down FORCE"
   ]
 }

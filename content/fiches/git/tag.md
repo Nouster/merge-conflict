@@ -1,7 +1,7 @@
 ---
 mot: TAG
 titre: Tag
-niveau: 2
+niveau: 1
 voir_aussi: [COMMIT, PUSH, HEAD]
 docs:
   - titre: Documentation Git – git tag

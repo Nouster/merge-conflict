@@ -65,6 +65,7 @@ function make(theme, level, grid, path, rel, errors) {
 
 /**
  * Règles de répétition d'un mot dans une branche (grilles du contenu). Le merge final n'entre pas dans le compte.
+ * Pendant le passage aux grilles croisées (#615), les grilles refaites (champ `layout`) et les anciennes se comptent à part.
  * Renvoie une liste de problèmes : mot en double dans une grille, mot présent plus de MAX_APPEARANCES fois.
  */
 export function repeatErrors(grids) {
@@ -75,9 +76,10 @@ export function repeatErrors(grids) {
     for (const w of g.src.words ?? []) {
       if (seen.has(w.answer)) errors.push(`${g.id} : « ${w.answer} » deux fois dans la même grille`);
       seen.add(w.answer);
-      const m = byTheme.get(g.theme) ?? new Map();
+      const key = g.src.layout ? `${g.theme} (grilles croisées)` : g.theme;
+      const m = byTheme.get(key) ?? new Map();
       m.set(w.answer, [...(m.get(w.answer) ?? []), g.id]);
-      byTheme.set(g.theme, m);
+      byTheme.set(key, m);
     }
   }
   for (const [theme, words] of byTheme)

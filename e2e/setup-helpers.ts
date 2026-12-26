@@ -266,14 +266,14 @@ export function setupTests() {
     const signs = await page.locator(".cell").evaluateAll((l) => l.map((e) => (e as HTMLElement).dataset.gx ?? "").join(""));
     expect(signs).toMatch(/^[^\p{L}\p{N}\s]+$/u);
 
-    await selectWord(page, g, word("SWITCH"));
-    await typeWord(page, g, word("SWITCH"), "XXXXXX");
+    await selectWord(page, g, word("SHORT"));
+    await typeWord(page, g, word("SHORT"), "XXXXX");
     await page.keyboard.press("Enter");
     await expect(page.getByText("panic", { exact: true })).toBeVisible();
-    await solveWord(page, g, word("SWITCH"));
+    await solveWord(page, g, word("SHORT"));
     await expect(page.getByText("stable", { exact: true })).toBeVisible();
     await expect(page.locator(".ud-rain i.on")).toHaveCount(1);
-    await solveWord(page, g, word("CLONE")); // croise SWITCH
+    await solveWord(page, g, word("MENTION")); // croise SHORT
     await expect(page.locator(".cx-layer.cxw-kernel .cxw-gl").first()).toBeAttached();
     await expect(page.locator(".cx-layer")).toHaveCount(0);
 
@@ -300,7 +300,7 @@ export function setupTests() {
     await expect(page.locator(".su-screen .hc-score strong")).toHaveText("120");
     const g = loadGrid("git", 1);
     await open(page, g);
-    for (const a of ["SWITCH", "CLONE"]) await solveWord(page, g, g.words.find((w) => w.answer === a)!);
+    for (const a of ["SHORT", "MENTION"]) await solveWord(page, g, g.words.find((w) => w.answer === a)!);
     expect(await page.evaluate(() => (window as unknown as { blasts: number }).blasts)).toBe(0);
     expect(await page.locator(".ud-rain i").first().evaluate((e) => getComputedStyle(e).animationName)).toBe("none");
   });

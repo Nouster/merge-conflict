@@ -9,6 +9,7 @@ const seedSound = (page: Page) =>
 
 async function openRevert(page: Page) {
   await page.goto("./#/notions");
+  await page.getByRole("tab", { name: /Niveau 1/ }).click(); // REVERT est une notion de niveau 1 (#615)
   await page.locator('button.notion[data-mot="REVERT"]').click();
   await expect(page.locator(".fiche-panel h2")).toHaveText("git revert");
 }
@@ -79,6 +80,7 @@ test("toutes les voisines débloquées : merge dans HEAD une fois, avec son son"
   // deuxième ouverture : le merge reste, sans animation ni son
   await page.keyboard.press("Escape");
   await page.evaluate(() => ((window as unknown as { __mcSound: { events: string[] } }).__mcSound.events.length = 0));
+  await page.getByRole("tab", { name: /Niveau 1/ }).click(); // REVERT est une notion de niveau 1 (#615)
   await page.locator('button.notion[data-mot="REVERT"]').click();
   await expect(sec.locator(".nv-mrow")).toBeVisible();
   await expect(sec.locator(".nv-graph")).not.toHaveClass(/merging/);

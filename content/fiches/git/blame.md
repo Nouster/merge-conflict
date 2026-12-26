@@ -1,7 +1,7 @@
 ---
 mot: BLAME
 titre: git blame
-niveau: 3
+niveau: 1
 voir_aussi: [LOG, BISECT, DIFF]
 docs:
   - titre: Documentation Git – git blame

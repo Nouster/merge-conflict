@@ -1,7 +1,7 @@
 ---
 mot: SERVEUR
 titre: Serveur
-niveau: 1
+niveau: 2
 voir_aussi: [DISTANT, HOTE, PUSH, PULL]
 docs:
   - titre: Pro Git – Git sur le serveur

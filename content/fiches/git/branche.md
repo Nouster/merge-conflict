@@ -1,7 +1,7 @@
 ---
 mot: BRANCHE
 titre: Branche
-niveau: 1
+niveau: 2
 voir_aussi: [COMMIT, HEAD, MERGE, CHECKOUT]
 docs:
   - titre: Documentation Git – git branch

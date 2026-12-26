@@ -38,6 +38,7 @@ Les grilles d'un niveau sont composées **ensemble** : elles se partagent les no
 | `--notions` | réserve de notions, `{ "notions": [{ "mot", "niveau", "statut", "grappe", "confusables" }] }` | les notions des grilles actuelles |
 | `--words` | mots par grille | 32 |
 | `--uses` | apparitions d'une notion dans la branche, au plus | 3 |
+| `--level-uses` | apparitions d'une notion dans les grilles composées ensemble (1 : aucun mot répété d'une grille à l'autre) | comme `--uses` |
 | `--seed`, `--steps` | autre tirage, recherche plus longue | 1, 40000 |
 
 - Une notion ne paraît jamais avant son niveau. Celles qui restent sans grille sont listées dans `unused` ; les notions de statut `nouvelle` cèdent la place aux autres.

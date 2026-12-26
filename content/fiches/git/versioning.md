@@ -1,5 +1,5 @@
 ---
-mot: VERSIONNING
+mot: VERSIONING
 titre: Versionning
 niveau: 1
 voir_aussi: [COMMIT, DEPOT, SNAPSHOT, BRANCHE]

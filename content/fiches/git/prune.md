@@ -1,7 +1,7 @@
 ---
 mot: PRUNE
 titre: Prune
-niveau: 2
+niveau: 1
 voir_aussi: [FETCH, REMOTE, ORIGIN]
 docs:
   - titre: Documentation Git – git fetch
