@@ -58,7 +58,7 @@ test("partie et écran de fin : aucune étoile, et le nombre de checks est enreg
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   const g = loadGrid("poo", 1);
   await open(page, g);
-  await expect(page.locator(".stars-rules")).toContainText("Checks : grille finie");
+  await expect(page.locator(".side")).not.toContainText("Checks :");
   await noStar(page, "grille");
   await guessMystery(page, g.mystery.answer);
   for (const w of ordered(g)) await solveWord(page, g, w);

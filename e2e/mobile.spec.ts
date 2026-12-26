@@ -447,3 +447,10 @@ test("#607 toucher hors de la saisie du merge final la ferme, pas le clavier", a
   await page.locator(".grid").tap({ position: { x: 2, y: 2 } });
   await expect(bar).toBeHidden();
 });
+
+test("au doigt, ni règles ni listes de définitions sous la grille", async ({ page }) => {
+  await open(page, loadGrid("poo", 1));
+  await expect(page.locator(".side .rules")).toHaveCount(0);
+  for (const list of await page.locator(".clue-list").all()) await expect(list).toBeHidden();
+  await expect(page.locator(".log-wrap")).toBeVisible();
+});
