@@ -216,5 +216,12 @@
       ],
       "fact": "On en écrit pour les ressources, les variables, les sorties, le fournisseur."
     }
-  ]
+  ],
+  "lock": {
+    "word": 0,
+    "keys": [
+      7,
+      8
+    ]
+  }
 }

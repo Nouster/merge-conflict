@@ -17,6 +17,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: Finding a golden cell sends a current to the merge final button. Both effects and their sounds follow the Cascade chip of your Setup
 - fix: After the tutorial, the last hint sits above your branches and just closes, so you pick a grid when you want. The menu tip now waits until your first grid
 - fix: Git is now the first branch, so you carry on where the tutorial left off
+- feat: Some words are now locked behind a merge conflict: find the words crossing them to free them
 
 ## v2.5.0 · Promotion Exams & New Worlds
 

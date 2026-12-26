@@ -212,5 +212,13 @@
       ],
       "fact": "En face, DevOps propose une seule équipe responsable du code jusqu'à la prod."
     }
-  ]
+  ],
+  "lock": {
+    "word": 4,
+    "keys": [
+      11,
+      13,
+      9
+    ]
+  }
 }

@@ -9,6 +9,7 @@ import { validateAllFiches } from "./lib/fiches.mjs";
 import { parseChangelog } from "./lib/changelog.mjs";
 import { confusionErrors } from "./lib/confusions.mjs";
 import { branchErrors, codeOnlyErrors, readContentGrids, repeatErrors } from "./lib/content.mjs";
+import { lockErrors } from "../src/lockcore.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 const gridDir = join(root, "src", "grids");
@@ -46,7 +47,7 @@ if (notCode.length) failed = true;
 const notDense = [];
 for (const f of files) {
   const grid = JSON.parse(readFileSync(join(gridDir, f), "utf8"));
-  const errors = validateGrid(grid);
+  const errors = [...validateGrid(grid), ...lockErrors(grid)]; // mot verrouillé : docs/mot-verrouille.md, partie 3
 
   const content = contentById.get(grid.id);
   if (!content) errors.push(`fichier de contenu introuvable pour la grille « ${grid.id} »`);
