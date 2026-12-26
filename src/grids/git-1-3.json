@@ -162,7 +162,7 @@
       "alt": [
         "On en crée une par tâche pour ne pas gêner le reste du projet."
       ],
-      "fact": "Dans Git, une ___ n'est qu'un petit fichier contenant l'identifiant d'un commit."
+      "fact": "Dans Git, une branche n'est qu'un petit fichier contenant l'identifiant d'un commit."
     },
     {
       "number": 23,
@@ -318,7 +318,7 @@
       "alt": [
         "`git commit --___` : la liste des options."
       ],
-      "fact": "`git ___ -a` liste toutes les commandes disponibles."
+      "fact": "`git help -a` liste toutes les commandes disponibles."
     },
     {
       "number": 11,

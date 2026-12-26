@@ -118,7 +118,7 @@
       "alt": [
         "Groupe d'objets de même nature, interchangeables pour celui qui les utilise."
       ],
-      "fact": "Ajouter une commande à la ___ ne change ni les boutons ni les menus."
+      "fact": "Ajouter une commande à la famille ne change ni les boutons ni les menus."
     },
     {
       "number": 15,
@@ -238,7 +238,7 @@
       "alt": [
         "Nom anglais du Monteur, souvent donné à sa classe imbriquée : `Pizza.___`."
       ],
-      "fact": "Lombok le génère avec une simple annotation `@___`."
+      "fact": "Lombok le génère avec une simple annotation `@Builder`."
     }
   ]
 }

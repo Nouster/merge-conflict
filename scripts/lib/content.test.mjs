@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { gridId, MAX_APPEARANCES, readContentGrids, repeatErrors, codeOnlyErrors } from "./content.mjs";
+import { gridId, MAX_APPEARANCES, readContentGrids, repeatErrors, codeOnlyErrors, blankErrors } from "./content.mjs";
 import { gridWords } from "./fiches.mjs";
 
 // #260 Plusieurs grilles par niveau : lecture de l'arbre de contenu, identifiants, répétitions
@@ -106,4 +106,14 @@ test("#555 au niveau en code seul : un extrait avec ___, 4 lignes de 38 caractè
   assert.deepEqual(codeOnlyErrors(grid("`git ___ --staged`")), []);
   assert.deepEqual(codeOnlyErrors(grid("Comparer deux états.", 2)), []);
   for (const bad of ["Comparer : `git ___`.", "`git diff`", "`___\n1\n2\n3\n4`", `\`___ ${"x".repeat(36)}\``]) assert.equal(codeOnlyErrors(grid(bad)).length, 1, bad);
+});
+
+test("indice à trou : l'article et l'élision devant « ___ » conviennent à la réponse", () => {
+  const errors = (answer, clue) => blankErrors([{ id: "git-1", src: { words: [{ answer, clue, fact: "f" }] } }]);
+  assert.equal(errors("TREE", "l'___ de travail").length, 1);
+  assert.equal(errors("ARBRE", "l'___ de travail").length, 0);
+  assert.equal(errors("INDEX", "Dans le ___.").length, 1);
+  assert.equal(errors("TREE", "Le « working ___ ».").length, 0);
+  assert.equal(errors("ADD", "`git show de ___`").length, 0);
+  assert.equal(blankErrors([{ id: "git-1", src: { words: [{ answer: "ADD", clue: "c", fact: "`git ___ -p`" }] } }]).length, 1);
 });

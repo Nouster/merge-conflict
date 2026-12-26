@@ -51,7 +51,7 @@
       "answer": "DESC",
       "clue": "`ORDER BY prix ___` : les plus chers en premier.",
       "alt": ["Mot-clé qui trie du plus grand au plus petit."],
-      "fact": "Il ne vaut que pour la colonne qu'il suit : `ORDER BY a ___, b` trie `b` en croissant."
+      "fact": "Il ne vaut que pour la colonne qu'il suit : `ORDER BY a DESC, b` trie `b` en croissant."
     },
     {
       "answer": "OFFSET",
