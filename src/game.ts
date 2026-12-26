@@ -226,6 +226,11 @@ export class Game {
   private cardBackdrop: HTMLElement | null = null;
   private showEnd: (() => void) | null = null;
   private logList!: HTMLElement;
+  /** #605 Téléphone : le git log s'ouvre depuis le bloc du bas, dans un panneau. */
+  private readonly touch = matchMedia("(pointer: coarse)").matches;
+  private logSheet?: HTMLDialogElement;
+  private logOpen?: HTMLButtonElement;
+  private glowTimer = 0;
   private toast!: HTMLElement;
   private fact!: { box: HTMLElement; title: HTMLElement; text: HTMLElement; more: HTMLButtonElement; mot: string; theme: string };
   private logCount!: HTMLElement;
@@ -500,7 +505,7 @@ export class Game {
         const key = this.typing.querySelector<HTMLElement>(".key.enter");
         return this.validateBtn.getBoundingClientRect().width || !key ? this.validateBtn : key;
       }
-      case "gauge": return this.gauge.root;
+      case "gauge": return this.touch ? this.stats.combo.parentElement! : this.gauge.root;
       case "tokens": return this.stats.tokens.parentElement;
       case "tool": return this.debug.button;
       // Au doigt, la saisie du merge final est dans le panneau du bas, qui recouvre la carte : c'est elle qu'on désigne
@@ -840,8 +845,10 @@ export class Game {
       this.abortHold = exam ? abortButton(ready, exam.abort, "l'examen", "merge annulé · examen refusé") : abortButton(ready, () => this.abandon());
       hud.append(this.abortHold.el);
     }
-    this.logCount = h("span", {}, "0");
-    const top = h("header", { class: "topbar appbar" }, nav, hud);
+    this.logCount = h("span", { class: "gl-n" });
+    // #605 Téléphone : le message du combo passe brièvement sous la barre du haut
+    const hudMsg = this.touch ? h("div", { class: "hud-msg" }) : null;
+    const top = h("header", { class: "topbar appbar" }, nav, hud, hudMsg);
     // La barre de définition colle sous la barre du haut, quelle que soit sa hauteur
     this.topObserver = new ResizeObserver(() => this.root?.style.setProperty("--top-h", `${top.offsetHeight}px`));
     this.topObserver.observe(top);
@@ -866,7 +873,7 @@ export class Game {
       { class: "cluebar" },
       h("button", { class: "icon", "aria-label": "Définition précédente", onclick: () => this.turn(-1) }, "‹"),
       this.hotfix?.ring ?? null,
-      h("div", { class: "clue-main" }, this.clueBar, h("div", { class: "clue-foot" }, this.buildGauge(), this.debug.button)),
+      h("div", { class: "clue-main" }, this.clueBar, h("div", { class: "clue-foot" }, this.buildGauge(hudMsg), this.debug.button)),
       h("button", { class: "icon clue-next", "aria-label": "Définition suivante", onclick: () => this.turn(1) }, "›"),
       this.debug.panel,
     );
@@ -940,6 +947,16 @@ export class Game {
       );
 
     this.logList = h("ol", { class: "log" }, h("li", { class: "muted empty" }, "Aucun commit pour l'instant."));
+    const logWrap = h("div", { class: "log-wrap", id: "git-log" }, this.touch ? null : h("h3", {}, "git log"), this.logList);
+    if (this.touch) {
+      const close = () => this.logSheet?.close();
+      this.logSheet = h(
+        "dialog",
+        { class: "log-sheet", "aria-label": "git log", onclick: (e: Event) => { if (e.target === this.logSheet) close(); } },
+        h("div", { class: "ls-head" }, h("span", { "aria-hidden": "true" }, "git log"), h("button", { type: "button", class: "icon", "aria-label": "Fermer le git log", onclick: close }, "✕")),
+        logWrap,
+      );
+    }
     this.toast = h("div", { class: "toast", role: "status", hidden: true, onclick: () => (this.toast.hidden = true) });
     const factTitle = h("p", { class: "fact-title" });
     const factText = h("p", { class: "fact-text" });
@@ -971,10 +988,11 @@ export class Game {
           ...(order
             ? [list(order.map((i) => this.words[i]), "Définitions")]
             : [list(this.words.filter((w) => w.dir === "across"), "Horizontal →"), list(this.words.filter((w) => w.dir === "down"), "Vertical ↓")]),
-          h("div", { class: "log-wrap", id: "git-log" }, h("h3", {}, "git log"), this.logList),
+          this.touch ? null : logWrap,
         ),
       ),
       this.live,
+      ...(this.logSheet ? [this.logSheet] : []),
     );
     if (this.hotfix?.exam?.prefill) this.prefill(this.hotfix.exam.prefill);
     this.refreshStats();
@@ -1110,6 +1128,7 @@ export class Game {
   }
 
   private handleKey(e: KeyboardEvent) {
+    if (this.logSheet?.open) return;
     if (isFicheOpen() || isCompareOpen() || document.querySelector(".gh-overlay, .ab-menu")) return; // la fiche, git help ou le menu du profil gardent le clavier
     if (this.cardBackdrop) return this.cardKey(e);
     if (this.finished || this.frozen || this.cardPending) return;
@@ -1729,6 +1748,11 @@ export class Game {
     w.pts = pts;
     this.showFact(w);
     this.say(`${w.answer} trouvé.`);
+    if (this.logOpen) {
+      this.logOpen.classList.add("glow");
+      clearTimeout(this.glowTimer);
+      this.glowTimer = window.setTimeout(() => this.logOpen?.classList.remove("glow"), 1600);
+    }
   }
 
   // ───────────────────────────── conflits git autour des mots faux (#95)
@@ -2269,18 +2293,29 @@ export class Game {
 
   // ───────────────────────────── jauge du combo (#127)
 
-  private buildGauge() {
+  private buildGauge(hudMsg: HTMLElement | null) {
     const dots = Array.from({ length: COMBO_MAX_STREAK }, () => h("span", { class: "cg-dot" }));
     const tier = h("span", { class: "cg-tier" });
     const msg = h("span", { class: "cg-msg", "aria-live": "polite" });
     const root = h("div", { class: "combo-gauge", role: "img" }, h("span", { class: "cg-lbl", "aria-hidden": "true" }, "combo"), h("span", { class: "cg-chain", "aria-hidden": "true" }, ...dots), tier, msg);
     this.gauge = { root, dots, tier, msg };
     this.paintGauge();
-    return root;
+    if (!hudMsg) return root;
+    hudMsg.append(msg);
+    this.logOpen = h(
+      "button",
+      { type: "button", class: "gl-btn", "aria-haspopup": "dialog", onclick: () => this.showLog() },
+      h("b", { "aria-hidden": "true" }, "$"),
+      " git log",
+      this.logCount,
+    );
+    return this.logOpen;
   }
 
   private paintGauge() {
     const n = Math.min(this.streak, COMBO_MAX_STREAK);
+    // #605 L'anneau de la flamme, sur téléphone, suit la série
+    this.stats.combo.parentElement?.style.setProperty("--fill", String(n / COMBO_MAX_STREAK));
     const mult = (s: number) => SCORE.combo[Math.min(s, SCORE.combo.length - 1)];
     this.gauge.dots.forEach((d, i) => {
       const on = i < n;
@@ -2820,6 +2855,11 @@ export class Game {
   }
 
   private showLog() {
+    if (this.logSheet) {
+      this.logOpen?.classList.remove("glow");
+      this.logSheet.showModal();
+      return;
+    }
     const wrap = this.root.querySelector<HTMLElement>("#git-log");
     if (!wrap) return;
     wrap.scrollIntoView({ behavior: "smooth", block: "start" });
