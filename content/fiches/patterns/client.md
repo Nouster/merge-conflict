@@ -1,7 +1,7 @@
 ---
 mot: CLIENT
 titre: Client (d'un patron)
-niveau: 2
+niveau: 1
 voir_aussi: [FACADE, PROXY, HEXAGONALE]
 docs:
   - titre: Refactoring.Guru – Façade

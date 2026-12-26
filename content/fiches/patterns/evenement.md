@@ -1,8 +1,8 @@
 ---
 mot: EVENEMENT
 titre: Événement
-niveau: 1
-voir_aussi: [NOTIFIER, PUBLIER, ECOUTEUR]
+niveau: 2
+voir_aussi: ["PUBLIER", "ECOUTEUR"]
 docs:
   - titre: Refactoring.Guru – Observateur
     url: https://refactoring.guru/fr/design-patterns/observer

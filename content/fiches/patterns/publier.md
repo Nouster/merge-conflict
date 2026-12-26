@@ -1,8 +1,8 @@
 ---
 mot: PUBLIER
 titre: Publier (publier-s'abonner)
-niveau: 1
-voir_aussi: [ABONNE, EVENEMENT, OBSERVATEUR]
+niveau: 3
+voir_aussi: ["ABONNE", "EVENEMENT"]
 docs:
   - titre: Wikipédia – Publish-subscribe
     url: https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern

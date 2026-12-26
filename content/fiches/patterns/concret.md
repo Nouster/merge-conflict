@@ -1,8 +1,8 @@
 ---
 mot: CONCRET
 titre: Classe concrète
-niveau: 1
-voir_aussi: [FABRIQUE, CREATEUR, INSTANCIER]
+niveau: 2
+voir_aussi: ["CREATEUR"]
 docs:
   - titre: Documentation Java – Classes abstraites
     url: https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html

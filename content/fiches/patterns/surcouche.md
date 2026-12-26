@@ -2,7 +2,7 @@
 mot: SURCOUCHE
 titre: Surcouche
 niveau: 2
-voir_aussi: [ENVELOPPE, FACADE, ADAPTATEUR]
+voir_aussi: ["ENVELOPPE", "FACADE"]
 docs:
   - titre: Refactoring.Guru – Façade
     url: https://refactoring.guru/fr/design-patterns/facade

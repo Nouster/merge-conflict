@@ -2,7 +2,7 @@
 mot: PROFONDE
 titre: Copie profonde
 niveau: 2
-voir_aussi: [PROTOTYPE, COMPOSITE, FABRIQUE]
+voir_aussi: ["PROTOTYPE", "COMPOSITE"]
 docs:
   - titre: Refactoring.Guru – Prototype
     url: https://refactoring.guru/fr/design-patterns/prototype

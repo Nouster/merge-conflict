@@ -2,7 +2,7 @@
 mot: POOL
 titre: Pool d'objets
 niveau: 2
-voir_aussi: [POIDSMOUCHE, SINGLETON, FABRIQUE]
+voir_aussi: ["POIDSMOUCHE", "SINGLETON"]
 docs:
   - titre: Wikipédia – Object pool
     url: https://en.wikipedia.org/wiki/Object_pool_pattern

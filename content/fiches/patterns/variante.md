@@ -1,8 +1,8 @@
 ---
 mot: VARIANTE
 titre: Variante
-niveau: 1
-voir_aussi: [STRATEGIE, ALGORITHME, DECORATEUR]
+niveau: 2
+voir_aussi: ["DECORATEUR"]
 docs:
   - titre: Refactoring.Guru – Stratégie
     url: https://refactoring.guru/fr/design-patterns/strategy

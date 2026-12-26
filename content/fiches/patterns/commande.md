@@ -2,7 +2,7 @@
 mot: COMMANDE
 titre: Commande
 niveau: 2
-voir_aussi: [MEMENTO, OBSERVATEUR, CHAINE]
+voir_aussi: ["MEMENTO", "CHAINE"]
 docs:
   - titre: Refactoring.Guru – Commande
     url: https://refactoring.guru/fr/design-patterns/command
