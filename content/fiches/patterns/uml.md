@@ -2,7 +2,7 @@
 mot: UML
 titre: UML
 niveau: 1
-voir_aussi: [PATRON, GOF, STRUCTURE]
+voir_aussi: ["GOF"]
 docs:
   - titre: OMG – Unified Modeling Language
     url: https://www.omg.org/spec/UML/

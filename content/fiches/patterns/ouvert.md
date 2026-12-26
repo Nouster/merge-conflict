@@ -2,7 +2,7 @@
 mot: OUVERT
 titre: Ouvert/fermé
 niveau: 2
-voir_aussi: [SOLID, DECORATEUR, STRATEGIE]
+voir_aussi: ["SOLID", "DECORATEUR"]
 docs:
   - titre: Wikipédia – Principe ouvert/fermé
     url: https://fr.wikipedia.org/wiki/Principe_ouvert/ferm%C3%A9

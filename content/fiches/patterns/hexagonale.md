@@ -2,7 +2,7 @@
 mot: HEXAGONALE
 titre: Architecture hexagonale
 niveau: 3
-voir_aussi: [INJECTION, REPOSITORY, ADAPTATEUR]
+voir_aussi: ["INJECTION", "REPOSITORY"]
 docs:
   - titre: Alistair Cockburn – Hexagonal Architecture
     url: https://alistair.cockburn.us/hexagonal-architecture/

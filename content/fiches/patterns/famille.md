@@ -1,8 +1,8 @@
 ---
 mot: FAMILLE
 titre: Famille de produits
-niveau: 1
-voir_aussi: [FABRIQUE, CREATION, CONCRET]
+niveau: 2
+voir_aussi: ["CONCRET"]
 docs:
   - titre: Refactoring.Guru – Fabrique abstraite
     url: https://refactoring.guru/fr/design-patterns/abstract-factory

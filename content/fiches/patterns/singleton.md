@@ -2,7 +2,7 @@
 mot: SINGLETON
 titre: Singleton
 niveau: 1
-voir_aussi: [FABRIQUE, CREATION, INJECTION]
+voir_aussi: ["INJECTION"]
 docs:
   - titre: Refactoring.Guru – Singleton
     url: https://refactoring.guru/fr/design-patterns/singleton

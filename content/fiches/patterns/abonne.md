@@ -1,8 +1,8 @@
 ---
 mot: ABONNE
 titre: Abonné (Observateur)
-niveau: 1
-voir_aussi: [SUJET, OBSERVATEUR, ECOUTEUR]
+niveau: 3
+voir_aussi: ["ECOUTEUR"]
 docs:
   - titre: Refactoring.Guru – Observateur
     url: https://refactoring.guru/fr/design-patterns/observer

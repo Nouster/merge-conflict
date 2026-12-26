@@ -2,7 +2,7 @@
 mot: FEUILLE
 titre: Feuille (Composite)
 niveau: 2
-voir_aussi: [COMPOSITE, ITERATEUR, DELEGATION]
+voir_aussi: ["COMPOSITE", "DELEGATION"]
 docs:
   - titre: Refactoring.Guru – Composite
     url: https://refactoring.guru/fr/design-patterns/composite
