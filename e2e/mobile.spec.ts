@@ -54,6 +54,7 @@ test("fiche notion en plein écran sur mobile, croix accessible", async ({ page 
   const g = loadGrid("poo", 1);
   await open(page, g);
   await solveWord(page, g, g.words.find((w) => w.answer === "HERITAGE")!);
+  await page.locator(".typing .gl-btn").tap();
   await page.locator(".log .gitshow").click();
   const panel = page.locator(".fiche-panel");
   const box = (await panel.boundingBox())!;
@@ -222,14 +223,50 @@ test("#99 téléphone : pastille de profil et page de profil sans débordement",
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
 
-test("#127 téléphone : la jauge du combo tient sous la définition, sans débordement", async ({ page }) => {
-  const g = loadGrid("poo", 2);
+test("#605 téléphone : « git log » remplace la jauge et ouvre le panneau des commits", async ({ page }) => {
+  const g = loadGrid("poo", 1);
   await open(page, g);
-  const gauge = page.locator(".typing .combo-gauge");
-  await expect(gauge).toBeVisible();
-  const box = (await gauge.boundingBox())!;
-  expect(box.x + box.width).toBeLessThanOrEqual((page.viewportSize()?.width ?? 0) + 1);
+  await expect(page.locator(".combo-gauge")).toHaveCount(0);
+  await expect(page.locator(".factcard")).toBeHidden();
+  const btn = page.locator(".typing .gl-btn");
+  const sheet = page.getByRole("dialog", { name: "git log" });
+  await expect(sheet).toBeHidden();
+  const [w1, w2] = ordered(g);
+  await solveWord(page, g, w1);
+  await expect(btn).toHaveClass(/glow/);
+  await expect(btn).not.toHaveClass(/glow/);
+  await solveWord(page, g, w2);
+  await expect(btn).toHaveText("$ git log2");
+  // l'anneau de la flamme suit la série : 2 mots sur 5
+  await expect(page.locator(".hud .stat.combo")).toHaveAttribute("style", /--fill: ?0\.4/);
+  await expect(page.locator(".hud-msg .cg-msg.show")).toHaveText("combo ×1.5");
+  await btn.tap();
+  await expect(sheet).toContainText(w2.fact);
+  await sheet.locator(".gitshow").first().tap();
+  await expect(page.locator(".fiche-panel")).toBeInViewport();
+  await page.getByRole("button", { name: "Fermer la fiche" }).tap();
+  await expect(sheet).toBeVisible();
+  await sheet.getByRole("button", { name: "Fermer le git log" }).tap();
+  await expect(sheet).toBeHidden();
+  await page.locator(".topbar .ab-av").tap();
+  await page.getByRole("menuitem", { name: /git log/ }).tap();
+  await expect(sheet).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("#605 téléphone : l'anneau prend la couleur de la puce Combo", async ({ page }) => {
+  await open(page, loadGrid("poo", 1));
+  const chip = page.locator(".hud .stat.combo");
+  const ring = () => chip.evaluate((el) => getComputedStyle(el).getPropertyValue("--ring").trim());
+  const gold = await ring();
+  const colors = new Set([gold]);
+  for (const uni of ["prod", "os98", "zero", "kernel", "silicium", "reseau", "ia", "quantique"]) {
+    await chip.evaluate((el, u) => el.closest<HTMLElement>("[data-combo]")!.setAttribute("data-combo", u), uni);
+    colors.add(await ring());
+  }
+  expect(colors.size).toBe(9);
 });
 
 test("#149 pas de défilement horizontal sur les téléphones de 360 et 320 px", async ({ page }) => {
@@ -437,5 +474,5 @@ test("au doigt, ni règles ni listes de définitions sous la grille", async ({ p
   await open(page, loadGrid("poo", 1));
   await expect(page.locator(".side .rules")).toHaveCount(0);
   for (const list of await page.locator(".clue-list").all()) await expect(list).toBeHidden();
-  await expect(page.locator(".log-wrap")).toBeVisible();
+  await expect(page.locator(".log-wrap")).toBeHidden(); // #605 il s'ouvre par le bouton « git log »
 });

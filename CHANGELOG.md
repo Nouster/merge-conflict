@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- feat: On phones, a `git log` button above the keyboard opens your commits, anecdotes and notion cards, and your combo now fills a ring around the flame
 - feat: A lighter grid screen: the level rules text is gone, and on phones the clue lists under the grid are gone too
 - fix: Tapping the grid while typing the final merge now cancels it and brings you back to the clue and keyboard
 
