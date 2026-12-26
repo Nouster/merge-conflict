@@ -2,7 +2,7 @@
 mot: EXTENSION
 titre: Ouvert à l'extension
 niveau: 3
-voir_aussi: ["SOLID", "OUVERT", "DECORATEUR"]
+voir_aussi: ["SOLID"]
 docs:
   - titre: Wikipédia – Principe ouvert/fermé
     url: https://fr.wikipedia.org/wiki/Principe_ouvert/ferm%C3%A9

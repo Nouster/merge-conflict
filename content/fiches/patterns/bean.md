@@ -1,7 +1,7 @@
 ---
 mot: BEAN
 titre: Bean (Spring)
-niveau: 3
+niveau: 2
 voir_aussi: [SPRING, INJECTION, POJO, SINGLETON]
 docs:
   - titre: Spring – Introduction au conteneur IoC

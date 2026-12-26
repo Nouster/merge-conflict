@@ -259,16 +259,16 @@
     {
       "theme": "patterns",
       "words": [
-        "DECORATEUR",
+        "DECORATOR",
         "PROXY"
       ],
       "def": {
-        "DECORATEUR": "Enveloppe un objet pour **lui ajouter** un comportement, avec la même interface ; on peut en empiler plusieurs.",
+        "DECORATOR": "Enveloppe un objet pour **lui ajouter** un comportement, avec la même interface ; on peut en empiler plusieurs.",
         "PROXY": "Se place devant un objet pour **contrôler l'accès** (droits, chargement à la demande, cache), avec la même interface."
       },
       "code": {
         "label": "en Java",
-        "DECORATEUR": [
+        "DECORATOR": [
           "InputStream in = new BufferedInputStream(",
           "    new FileInputStream(\"log.txt\")); // + un tampon"
         ],

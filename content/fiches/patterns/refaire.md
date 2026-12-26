@@ -1,8 +1,8 @@
 ---
 mot: REFAIRE
 titre: Refaire (Ctrl+Y)
-niveau: 2
-voir_aussi: [ANNULER, HISTORIQUE, COMMANDE, MEMENTO]
+niveau: 3
+voir_aussi: ["HISTORIQUE", "COMMANDE", "MEMENTO"]
 docs:
   - titre: Refactoring.Guru – Commande
     url: https://refactoring.guru/fr/design-patterns/command

@@ -2,7 +2,7 @@
 mot: CHAINE
 titre: Chaîne de responsabilité
 niveau: 3
-voir_aussi: [COMMANDE, MEDIATEUR, DECORATEUR]
+voir_aussi: ["COMMANDE", "MEDIATEUR"]
 docs:
   - titre: Refactoring.Guru – Chaîne de responsabilité
     url: https://refactoring.guru/fr/design-patterns/chain-of-responsibility

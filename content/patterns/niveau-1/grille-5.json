@@ -256,7 +256,11 @@
       "alt": [
         "`new BufferedReader(new FileReader(f))`"
       ],
-      "fact": "Les flux de `java.io` l'empilent."
+      "fact": "Les flux de `java.io` l'empilent.",
+      "confusion": {
+        "with": "PROXY",
+        "hint": "Ici, on ajoute un comportement : l’objet enveloppé fait plus que l’original."
+      }
     },
     {
       "answer": "COPY",

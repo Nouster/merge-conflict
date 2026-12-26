@@ -1,7 +1,7 @@
 ---
 mot: SOURCE
 titre: Event Sourcing
-niveau: 3
+niveau: 2
 voir_aussi: [REJOUER, FLUX, CQRS, HISTORIQUE]
 docs:
   - titre: Martin Fowler – Event Sourcing

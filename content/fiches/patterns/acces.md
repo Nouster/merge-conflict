@@ -1,8 +1,8 @@
 ---
 mot: ACCES
 titre: Contrôle d'accès
-niveau: 2
-voir_aussi: [PROXY, INVISIBLE, FACADE]
+niveau: 3
+voir_aussi: ["PROXY", "FACADE"]
 docs:
   - titre: Refactoring.Guru – Proxy
     url: https://refactoring.guru/fr/design-patterns/proxy

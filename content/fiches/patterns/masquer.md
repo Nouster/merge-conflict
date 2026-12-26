@@ -1,8 +1,8 @@
 ---
 mot: MASQUER
 titre: Masquer la complexité
-niveau: 2
-voir_aussi: [FACADE, SOUSSYSTEME, UNIFIEE]
+niveau: 3
+voir_aussi: ["FACADE"]
 docs:
   - titre: Refactoring.Guru – Façade
     url: https://refactoring.guru/fr/design-patterns/facade

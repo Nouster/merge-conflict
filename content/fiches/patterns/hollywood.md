@@ -1,7 +1,7 @@
 ---
 mot: HOLLYWOOD
 titre: Principe d'Hollywood
-niveau: 3
+niveau: 2
 voir_aussi: [IOC, TEMPLATE, CALLBACK, CROCHET]
 docs:
   - titre: Wikipédia – Inversion de contrôle

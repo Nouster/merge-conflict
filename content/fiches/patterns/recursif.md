@@ -1,8 +1,8 @@
 ---
 mot: RECURSIF
 titre: Appel récursif
-niveau: 2
-voir_aussi: [COMPOSITE, NOEUD, VISITEUR]
+niveau: 3
+voir_aussi: ["COMPOSITE", "NOEUD", "VISITEUR"]
 docs:
   - titre: Wikipédia – Algorithme récursif
     url: https://fr.wikipedia.org/wiki/Algorithme_r%C3%A9cursif

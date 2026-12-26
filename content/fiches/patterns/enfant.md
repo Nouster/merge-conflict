@@ -1,8 +1,8 @@
 ---
 mot: ENFANT
 titre: Enfant (nœud)
-niveau: 2
-voir_aussi: [NOEUD, COMPOSITE, FEUILLE]
+niveau: 3
+voir_aussi: ["NOEUD", "COMPOSITE"]
 docs:
   - titre: Refactoring.Guru – Composite
     url: https://refactoring.guru/fr/design-patterns/composite

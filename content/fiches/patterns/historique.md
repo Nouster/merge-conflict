@@ -1,8 +1,8 @@
 ---
 mot: HISTORIQUE
 titre: Historique
-niveau: 2
-voir_aussi: [COMMANDE, ANNULER, MEMENTO, REFAIRE]
+niveau: 3
+voir_aussi: ["COMMANDE", "MEMENTO", "REFAIRE"]
 docs:
   - titre: Refactoring.Guru – Commande
     url: https://refactoring.guru/fr/design-patterns/command

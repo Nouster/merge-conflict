@@ -1,8 +1,8 @@
 ---
 mot: COPIE
 titre: Copie d'objet
-niveau: 2
-voir_aussi: [PROTOTYPE, SUPERFICIELLE, PROFONDE, MEMENTO]
+niveau: 3
+voir_aussi: ["MEMENTO"]
 docs:
   - titre: Refactoring.Guru – Prototype
     url: https://refactoring.guru/fr/design-patterns/prototype

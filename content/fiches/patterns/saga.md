@@ -1,8 +1,8 @@
 ---
 mot: SAGA
 titre: Saga
-niveau: 3
-voir_aussi: [MICROSERVICE, ORCHESTRER, BUS]
+niveau: 2
+voir_aussi: ["MICROSERVICE", "BUS"]
 docs:
   - titre: Microservices.io – Saga
     url: https://microservices.io/patterns/data/saga.html

@@ -32,7 +32,7 @@
   {"branche":"securite","mot":"EVAL","code":"const t = \"2 + 2\";\n___(t); // 4"},
   {"branche":"iac","mot":"APPLY","code":"terraform plan -out=p\nterraform ___ p"},
   {"branche":"iac","mot":"RESOURCE","code":"___ \"aws_instance\" \"web\" {\n  ami = \"ami-0abc123\"\n}"},
-  {"branche":"patterns","mot":"BUILDER","code":"Pizza p = Pizza.___()\n  .pate(\"fine\")\n  .build();"},
+  {"branche":"patterns","mot":"STREAM","code":"names.___()\n  .filter(n -> n.startsWith(\"A\"))\n  .toList();"},
   {"branche":"sql","mot":"RANK","code":"SELECT ___() OVER (\n  ORDER BY score DESC)\n-- 1, 1, 3"},
   {"branche":"sql","mot":"LAG","code":"-- prix: 10, 12, 15\n___(prix) OVER (ORDER BY jour)\n-- NULL, 10, 12"},
   {"branche":"sql","mot":"LEAD","code":"-- prix: 10, 12, 15\n___(prix) OVER (ORDER BY jour)\n-- 12, 15, NULL"},

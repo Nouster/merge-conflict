@@ -1,8 +1,8 @@
 ---
 mot: FILTRE
 titre: Flux filtrant
-niveau: 2
-voir_aussi: [DECORATEUR, CHAINE, INTERCEPTEUR]
+niveau: 3
+voir_aussi: ["CHAINE"]
 docs:
   - titre: Documentation Java – FilterInputStream
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/FilterInputStream.html

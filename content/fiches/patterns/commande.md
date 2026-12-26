@@ -1,7 +1,7 @@
 ---
 mot: COMMANDE
 titre: Commande
-niveau: 2
+niveau: 3
 voir_aussi: ["MEMENTO", "CHAINE"]
 docs:
   - titre: Refactoring.Guru – Commande

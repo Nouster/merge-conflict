@@ -1,8 +1,8 @@
 ---
 mot: NOEUD
 titre: Nœud
-niveau: 2
-voir_aussi: [COMPOSITE, FEUILLE, ENFANT, HIERARCHIE]
+niveau: 3
+voir_aussi: ["COMPOSITE", "ENFANT"]
 docs:
   - titre: Refactoring.Guru – Composite
     url: https://refactoring.guru/fr/design-patterns/composite
