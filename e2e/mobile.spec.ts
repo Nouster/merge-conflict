@@ -433,6 +433,21 @@ test("#599 toucher la grille abandonne la saisie du merge final", async ({ page 
   await expect(page.locator(".cluebar")).toBeVisible();
 });
 
+test("#607 toucher hors de la saisie du merge final la ferme, pas le clavier", async ({ page }) => {
+  const g = loadGrid("git", 1);
+  await open(page, g);
+  const bar = page.locator(".merge-bar");
+  await page.locator(".merge-chip").tap();
+  await page.locator(".typing .key", { hasText: /^A$/ }).tap();
+  await expect(bar).toBeVisible();
+  await page.locator(".hud").tap({ position: { x: 5, y: 5 } });
+  await expect(bar).toBeHidden();
+  await page.locator(".merge-chip").tap();
+  await expect(page.locator(".merge-bar .slot").first()).toHaveText("A"); // lettres gardées à la réouverture
+  await page.locator(".grid").tap({ position: { x: 2, y: 2 } });
+  await expect(bar).toBeHidden();
+});
+
 test("au doigt, ni règles ni listes de définitions sous la grille", async ({ page }) => {
   await open(page, loadGrid("poo", 1));
   await expect(page.locator(".side .rules")).toHaveCount(0);
