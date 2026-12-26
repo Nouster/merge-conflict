@@ -7,6 +7,7 @@ test.use({ viewport: { width: 360, height: 740 } });
 test("carte des notions voisines sur 360 px : sans défilement horizontal, cibles tactiles", async ({ page }) => {
   await seed(page, { git: ["REVERT", "RESET", "CHERRYPICK"] }, { cards: { "git/RESET": { seen: [0], tested: true } }, hinted: true });
   await page.goto("./#/notions");
+  await page.getByRole("tab", { name: /Niveau 1/ }).click(); // REVERT est une notion de niveau 1 (#615)
   await page.locator('button.notion[data-mot="REVERT"]').click();
   const sec = page.locator(".ngraph");
   await sec.scrollIntoViewIfNeeded();
