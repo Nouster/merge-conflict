@@ -2,7 +2,7 @@
 mot: STATELESS
 titre: Stateless (sans état)
 niveau: 2
-voir_aussi: [REST, SESSION, COOKIE, IDEMPOTENT]
+voir_aussi: [REST, COOKIE]
 docs:
   - titre: Roy Fielding – Architectural Styles (chapitre 5, REST)
     url: https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm

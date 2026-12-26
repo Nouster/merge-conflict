@@ -2,7 +2,7 @@
 mot: RELATIVE
 titre: URL relative
 niveau: 1
-voir_aussi: [LIEN]
+voir_aussi: []
 docs:
   - titre: MDN – URL absolues et relatives
     url: https://developer.mozilla.org/fr/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL#url_absolues_et_url_relatives

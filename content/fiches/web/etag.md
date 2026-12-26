@@ -2,7 +2,7 @@
 mot: ETAG
 titre: ETag
 niveau: 2
-voir_aussi: [CACHE, CDN, IDEMPOTENT]
+voir_aussi: [CACHE, CDN]
 docs:
   - titre: MDN – ETag
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/ETag

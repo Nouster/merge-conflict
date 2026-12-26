@@ -2,7 +2,7 @@
 mot: AMQP
 titre: AMQP
 niveau: 3
-voir_aussi: [BROKER, QUEUE, MESSAGERIE]
+voir_aussi: [QUEUE]
 docs:
   - titre: RabbitMQ – AMQP 0-9-1
     url: https://www.rabbitmq.com/tutorials/amqp-concepts

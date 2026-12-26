@@ -2,7 +2,7 @@
 mot: POSTMAN
 titre: Postman
 niveau: 3
-voir_aussi: [CURL, DOCUMENTATION]
+voir_aussi: [DOCUMENTATION]
 docs:
   - titre: Postman – Documentation
     url: https://learning.postman.com/docs/introduction/overview/

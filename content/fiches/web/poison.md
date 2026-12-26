@@ -2,7 +2,7 @@
 mot: POISON
 titre: Message empoisonné
 niveau: 3
-voir_aussi: [DLQ, LECTEUR, QUEUE]
+voir_aussi: [DLQ, QUEUE]
 docs:
   - titre: AWS – Files d'attente de lettres mortes
     url: https://docs.aws.amazon.com/fr_fr/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html

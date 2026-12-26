@@ -147,11 +147,11 @@ insert into public.grids (id, branch, version, max_score, min_duration_ms) value
   ('web-2-4', 'web', 2, 31320, 26150),
   ('web-2-5', 'web', 2, 32400, 26450),
   ('web-2', 'web', 2, 31530, 25850),
-  ('web-3-2', 'web', 2, 19870, 19700),
-  ('web-3-3', 'web', 2, 20140, 20000),
-  ('web-3-4', 'web', 2, 20650, 20450),
-  ('web-3-5', 'web', 2, 20350, 20450),
-  ('web-3', 'web', 2, 19330, 19550)
+  ('web-3-2', 'web', 2, 34500, 25100),
+  ('web-3-3', 'web', 2, 33690, 24800),
+  ('web-3-4', 'web', 2, 34140, 25850),
+  ('web-3-5', 'web', 2, 33930, 25400),
+  ('web-3', 'web', 2, 34590, 25550)
 on conflict (id) do update set
   branch = excluded.branch,
   version = excluded.version,

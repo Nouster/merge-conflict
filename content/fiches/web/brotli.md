@@ -2,7 +2,7 @@
 mot: BROTLI
 titre: Brotli
 niveau: 2
-voir_aussi: [GZIP, POIDS]
+voir_aussi: [GZIP]
 docs:
   - titre: MDN – Content-Encoding
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Content-Encoding
