@@ -16,9 +16,12 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# develop est protégée (PR obligatoire, « CI OK » verte, branche à jour) : après une fusion, le code est exactement
+# celui que la PR a testé, on ne fait donc que construire et déployer. Ne pas retirer la protection sans remettre les tests.
 jobs:
   build:
     name: Vérifier, construire et tester
+    if: github.event_name != 'push' || github.ref != 'refs/heads/develop'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -46,6 +49,7 @@ jobs:
   # Les exemples, les tests de bout en bout et le balayage QA tournent à côté, en parallèle
   examples:
     name: Exemples des fiches
+    if: github.event_name != 'push' || github.ref != 'refs/heads/develop'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -71,12 +75,13 @@ jobs:
         run: npm run check:examples
 
   e2e:
-    name: Tests de bout en bout (${{ matrix.shard }}/4)
+    name: Tests de bout en bout (${{ matrix.shard }}/8)
+    if: github.event_name != 'push' || github.ref != 'refs/heads/develop'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -98,7 +103,7 @@ jobs:
         if: steps.pw-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
       - name: Tests de bout en bout (on joue les grilles)
-        run: npm run test:e2e -- --shard=${{ matrix.shard }}/4
+        run: npm run test:e2e -- --shard=${{ matrix.shard }}/8
       - name: Rapport des tests en cas d'échec
         if: failure()
         uses: actions/upload-artifact@v4
@@ -113,7 +118,7 @@ jobs:
     # #200 Balayage QA : toutes les grilles et les parcours (Hotfix, git init, git help) sur 5 tailles d'écran,
     # en 6 morceaux parallèles ; les captures d'écran sont gardées en artefact.
     name: Balayage QA (${{ matrix.shard }}/6)
-    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/develop'
+    if: github.event_name == 'pull_request' || (github.event_name != 'push' && github.ref == 'refs/heads/develop')
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -165,7 +170,7 @@ jobs:
 
   site:
     name: Assembler le site de production
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    if: "!cancelled() && !failure() && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')"
     needs: [build, examples, e2e]
     runs-on: ubuntu-latest
     steps:
@@ -189,6 +194,7 @@ jobs:
   deploy:
     name: Déployer sur GitHub Pages
     needs: site
+    if: "!cancelled() && needs.site.result == 'success'"
     runs-on: ubuntu-latest
     concurrency:
       group: pages-deploy
@@ -206,7 +212,7 @@ jobs:
   # Site de test privé : Cloudflare Pages, protégé par Cloudflare Access (code par e-mail).
   test-site:
     name: Publier le site de test (develop)
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
+    if: "!cancelled() && !failure() && github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'"
     needs: [build, examples, e2e]
     runs-on: ubuntu-latest
     env:
