@@ -35,6 +35,7 @@ import { DebugMenu } from "./debugmenu";
 import { comboTip, errorsTip, scoreTip, tokensTip, type HudTip } from "./hudtipcore";
 import { SAVE_VERSION, parseSave, progressKey, worthSaving, type GameSave } from "./savecore";
 import { clearGridSave, loadGridSave, saveGridState } from "./storage";
+import { maxErrors } from "./endcore";
 import { octicon } from "./octicons";
 
 const themeColor = (id: string) => THEMES.find((t) => t.id === id)?.color ?? "#8b949e";
@@ -1618,7 +1619,7 @@ export class Game {
         this.streak++;
         this.bestStreak = Math.max(this.bestStreak, this.streak);
         pts = Math.round(base * this.multiplier());
-        // #128 Tenir git push --force pendant 2 mots rend un jeton de debug
+        // #128 #633 Tenir git push --force pendant 4 mots rend un jeton de debug
         if (!this.hotfix?.exam && this.multiplier() >= SCORE.combo[SCORE.combo.length - 1] && ++this.topRun >= COMBO_TOKEN_WORDS) {
           this.topRun = 0;
           this.comboReward();
@@ -2213,7 +2214,7 @@ export class Game {
     this.score += this.tokens * SCORE.tokenLeft;
     this.score = Math.max(0, this.score);
     this.refreshStats();
-    const stars = 1 + (this.errors <= 2 ? 1 : 0) + (this.mysteryEarly ? 1 : 0);
+    const stars = 1 + (this.errors <= maxErrors(this.words.length) ? 1 : 0) + (this.mysteryEarly ? 1 : 0);
     // #142 La partie est vraiment finie (grille complète et merge final trouvé) : mise en production, puis l'écran de fin
     this.fx.later(delay, () => this.deployBanner());
     const end = () => {

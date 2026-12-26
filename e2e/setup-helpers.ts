@@ -73,7 +73,7 @@ export function setupTests() {
       await expect(part(page, name)).toContainText(name);
     }
     // les prix montent d'un univers à l'autre
-    for (const [i, price] of [/131\u00a0072 points$/, /196\u00a0608 points$/, /262\u00a0144 points$/, /327\u00a0680 points$/].entries())
+    for (const [i, price] of [/65\u00a0536 points$/, /98\u00a0304 points$/, /131\u00a0072 points$/, /163\u00a0840 points$/].entries())
       await expect(page.locator(".su-tray .notion").nth(i + 1)).toHaveAttribute("aria-label", price);
     await fits(page);
   });
@@ -84,7 +84,7 @@ export function setupTests() {
     await chip(page, "os98").click(); // Décor Fenêtres
     await expect(page.locator("html")).toHaveAttribute("data-uni", "os98");
     await expect(page.locator(".su-buy")).toHaveCount(0); // pas assez de points : pas de bouton
-    await expect(page.locator(".su-price")).toContainText("196\u00a0608 pts");
+    await expect(page.locator(".su-price")).toContainText("98\u00a0304 pts");
     expect(await stored(page)).toBeNull();
     await part(page, "Grille").click(); // changer d'emplacement finit l'essai
     await expect(page.locator("html")).toHaveAttribute("data-uni", "git");
@@ -102,11 +102,11 @@ export function setupTests() {
     expect(await balance(page)).toBe(100000);
     await part(page, "Clavier").click();
     await chip(page, "prod").click(); // un toucher seul ne dépense rien
-    await expect(page.getByRole("button", { name: "Maintenir pour débloquer Relais pour 65\u00a0536 points" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Maintenir pour débloquer Relais pour 32\u00a0768 points" })).toBeVisible();
     expect(await stored(page)).toBeNull();
     await solder(page);
     await expect(page.locator(".su-info .su-on")).toHaveText("✓ branchée");
-    await expect.poll(() => balance(page)).toBe(100000 - 65536);
+    await expect.poll(() => balance(page)).toBe(100000 - 32768);
     await expect(part(page, "Clavier")).toHaveAttribute("aria-label", "Clavier : Relais");
     const s = await stored(page);
     expect(Object.keys(s.owned)).toEqual(["frappe-prod"]);
@@ -116,7 +116,7 @@ export function setupTests() {
     // le solde mène aux Stats, la flèche y ramène, Stats renvoie au Setup
     await page.locator(".su-wallet").click();
     await expect(page).toHaveURL(/#\/stats$/);
-    await expect(page.locator(".st-spend")).toHaveText(`${(100000 - 65536).toLocaleString("fr-FR").replace(/\s/g, "\u00a0")} à dépenser ›`);
+    await expect(page.locator(".st-spend")).toHaveText(`${(100000 - 32768).toLocaleString("fr-FR").replace(/\s/g, "\u00a0")} à dépenser ›`);
     await page.getByRole("tab", { name: "Historique" }).click();
     const line = page.locator(".st-hist .st-spent");
     await expect(line).toHaveCount(1);
@@ -143,7 +143,7 @@ export function setupTests() {
     expect(await stored(page)).toBeNull();
     await solder(page);
     await expect(page.locator(".su-buy")).toHaveCount(0);
-    expect(await balance(page)).toBe(100000 - 65536);
+    expect(await balance(page)).toBe(100000 - 32768);
     expect(Object.keys((await stored(page)).owned)).toEqual(["frappe-prod"]);
     await fits(page);
   });

@@ -24,13 +24,13 @@ const seed = (page: Page, unlocked: Record<string, string[]>, seen?: number) =>
     [unlocked, seen ?? null] as const,
   );
 
-test("sans notion : pastille « Sans grade », le menu du profil montre 0/5 notions", async ({ page }) => {
+test("sans notion : pastille « Sans grade », le menu du profil montre 0/10 notions", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1")); // #221 l'intro attend un geste
   await page.goto("./#/");
   const pill = page.locator(".ab-me");
   await expect(pill.locator(".ab-rank")).toHaveText("Sans grade · v0.0.0");
   await pill.click();
-  await expect(page.locator(".ab-menu")).toContainText("Sans grade · v0.0.0 · 0/5 notions");
+  await expect(page.locator(".ab-menu")).toContainText("Sans grade · v0.0.0 · 0/10 notions");
   await page.keyboard.press("Escape");
   await expect(page.locator(".ab-menu")).toHaveCount(0);
   await expect(pill).toBeFocused();
@@ -46,9 +46,9 @@ test("#591 sans grade : la ligne propose git init, pas d'examen Stagiaire", asyn
   await expect(page).toHaveURL(/#\/init$/);
 });
 
-test("en jeu : la 5e notion débloquée annonce Stagiaire (#239 bulle sous l'avatar), une seule fois", async ({ page }) => {
+test("en jeu : la 10e notion débloquée annonce Stagiaire (#239 bulle sous l'avatar), une seule fois", async ({ page }) => {
   const first = ordered(g1)[0];
-  const others = motsOf("poo", 1).filter((m) => m !== first.answer).slice(0, 4);
+  const others = motsOf("poo", 1).filter((m) => m !== first.answer).slice(0, 9); // #633 Stagiaire à 10 notions
   await seed(page, { poo: others }, -1);
   await open(page, g1);
   await solveWord(page, g1, first);
@@ -65,7 +65,7 @@ test("en jeu : la 5e notion débloquée annonce Stagiaire (#239 bulle sous l'ava
 });
 
 test("joueur existant : le grade déjà atteint n'est pas rejoué, il s'affiche sur l'accueil et la page Notions", async ({ page }) => {
-  await seed(page, { poo: motsOf("poo", 1).slice(0, 6), sql: motsOf("sql", 1).slice(0, 4) });
+  await seed(page, { poo: motsOf("poo", 1).slice(0, 11), sql: motsOf("sql", 1).slice(0, 4) });
   await page.goto("./#/");
   await expect(page.locator(".ab-rank")).toHaveText("Stagiaire · v1.0.5");
   await open(page, g1);
@@ -76,7 +76,7 @@ test("joueur existant : le grade déjà atteint n'est pas rejoué, il s'affiche 
   await expect(av.locator(".ab-gt")).toHaveText("v1.0.5");
   await expect(av).toHaveAttribute("aria-label", /Stagiaire v1\.0\.5/);
   await av.click();
-  await expect(page.locator(".ab-menu")).toContainText(/Stagiaire · v1\.0\.5 · 10\/25 notions/);
+  await expect(page.locator(".ab-menu")).toContainText(/Stagiaire · v1\.0\.5 · 15\/50 notions/);
 });
 
 test("#586 profil : la ligne montre les 13 grades et s'arrête au grade du joueur", async ({ page }) => {
@@ -114,11 +114,11 @@ test("#586 un seul grade déplié à la fois : réussi, à venir avec sa jauge, 
   await expect(panel).toHaveText("Tutoriel");
   await row("Alternant·e").click();
   await expect(panel).toHaveCount(1);
-  await expect(panel).toContainText("Examen à venirCode review10 / 25 notions");
+  await expect(panel).toContainText("Examen à venirCode review10 / 50 notions");
   await expect(row("Alternant·e")).toHaveAttribute("aria-expanded", "true");
   await expect(row("Stagiaire")).toHaveAttribute("aria-expanded", "false");
   await row("Senior").click();
-  await expect(panel).toHaveText("Examen à venir270 notions maîtrisées");
+  await expect(panel).toHaveText("Examen à venir460 notions maîtrisées");
   await row("Core maintainer").click();
   await expect(panel).toHaveText("Examen à venirToutes les notions");
   await row("Core maintainer").click();
@@ -185,7 +185,7 @@ test("#189 une grille qui gagne des notions ne fait pas perdre un grade déjà o
 
 test("#272 en jeu : chaque notion fait avancer la version de la puce, le chiffre qui change monte en vert", async ({ page }) => {
   const first = ordered(g1)[0];
-  await seed(page, { poo: motsOf("poo", 1).filter((m) => m !== first.answer).slice(0, 10) }, 0);
+  await seed(page, { poo: motsOf("poo", 1).filter((m) => m !== first.answer).slice(0, 15) }, 0);
   await open(page, g1);
   const gt = page.locator(".topbar .ab-av .ab-gt");
   await expect(gt).toHaveText("v1.0.5");

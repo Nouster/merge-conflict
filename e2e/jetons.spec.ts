@@ -29,7 +29,7 @@ test("jetons des fiches testées sous le plafond : tous gardés, pas de points",
   expect(await score(page)).toBe(0);
 });
 
-test("long combo : un seul jeton par grille, les séries suivantes rapportent +200, jamais plus de 5", async ({ page }) => {
+test("long combo : un seul jeton par grille, les séries suivantes rapportent +100, jamais plus de 5", async ({ page }) => {
   const g = loadGrid("poo", 1);
   await open(page, g);
   const start = await count(page);
@@ -41,7 +41,7 @@ test("long combo : un seul jeton par grille, les séries suivantes rapportent +2
     new MutationObserver(() => el.textContent && w.__msgs.push(el.textContent)).observe(el, { childList: true, characterData: true, subtree: true });
   });
   let max = start;
-  for (const w of ordered(g).slice(0, 11)) {
+  for (const w of ordered(g).slice(0, 12)) { // #633 ×3 au 5e mot, une série tous les 4 mots : 8e et 12e
     await solveWord(page, g, w);
     max = Math.max(max, await count(page));
   }
@@ -50,19 +50,18 @@ test("long combo : un seul jeton par grille, les séries suivantes rapportent +2
   expect(max).toBeLessThanOrEqual(5);
   const msgs = await page.evaluate(() => (window as unknown as { __msgs: string[] }).__msgs);
   expect(msgs.filter((m) => m.includes("+1 jeton"))).toHaveLength(1); // un seul jeton de combo
-  expect(msgs.filter((m) => m.includes("série tenue · +200")).length).toBeGreaterThanOrEqual(1);
+  expect(msgs.filter((m) => m.includes("série tenue · +100")).length).toBeGreaterThanOrEqual(1);
 });
 
-test("au plafond, le jeton de combo devient 200 points : « ◆ plein · +200 »", async ({ page }) => {
+test("au plafond, le jeton de combo devient 100 points : « ◆ plein · +100 »", async ({ page }) => {
   await bank(page, 2); // 3 + 2 = 5, plein dès le départ
   const g = loadGrid("poo", 1);
   await open(page, g);
   const words = ordered(g);
   for (const w of words.slice(0, 5)) await solveWord(page, g, w); // 5ᵉ mot : ×3
   await page.waitForTimeout(2500); // le message des fiches testées s'efface
-  await solveWord(page, g, words[5]);
-  await solveWord(page, g, words[6]);
-  await expect(page.locator(".cg-msg.show")).toHaveText("◆ plein · +200");
+  for (const w of words.slice(5, 8)) await solveWord(page, g, w); // #633 4 mots tenus à ×3
+  await expect(page.locator(".cg-msg.show")).toHaveText("◆ plein · +100");
   await page.waitForTimeout(1500);
   expect(await count(page)).toBe(5);
 });

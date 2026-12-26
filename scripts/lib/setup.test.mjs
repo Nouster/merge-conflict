@@ -24,21 +24,21 @@ test("prix : dans chaque emplacement, Git < Prod < Bureau 98 < Zero-day < Kernel
     for (let i = 1; i < p.length; i++) assert.ok(p[i] > p[i - 1], `${id} : ${p}`);
   }
   const world = (u) => ITEMS.filter((i) => i.id === u).reduce((n, i) => n + i.price, 0);
-  assert.deepEqual(["git", "prod", "os98", "zero", "kernel"].map(world), [0, 458752, 688128, 917504, 1146880]);
-  assert.equal(Math.min(...ITEMS.filter((i) => i.price).map((i) => i.price)), 32768);
+  assert.deepEqual(["git", "prod", "os98", "zero", "kernel"].map(world), [0, 229376, 344064, 458752, 573440]);
+  assert.equal(Math.min(...ITEMS.filter((i) => i.price).map((i) => i.price)), 16384, "#633 prix divisés par 2");
 });
 
 test("solde : total gagné moins les puces débloquées", () => {
   const s = unlock(emptySetup(), relais, 80000, 1);
   assert.ok(s);
-  assert.equal(spent(s), 65536);
-  assert.equal(balance(80000, s), 80000 - 65536);
+  assert.equal(spent(s), 32768);
+  assert.equal(balance(80000, s), 80000 - 32768);
 });
 
 test("déblocage refusé sans assez de points, ou déjà débloquée", () => {
-  assert.equal(unlock(emptySetup(), relais, 65535, 1), null);
-  const s = unlock(emptySetup(), relais, 65536, 1);
-  assert.equal(balance(65536, s), 0);
+  assert.equal(unlock(emptySetup(), relais, 32767, 1), null);
+  const s = unlock(emptySetup(), relais, 32768, 1);
+  assert.equal(balance(32768, s), 0);
   assert.equal(unlock(s, relais, 1e9, 2), null);
   assert.equal(unlock(s, itemOf("frappe", "git"), 1e9, 2), null);
 });
@@ -80,8 +80,8 @@ test("Kernel : des signes seulement, jamais une lettre ni un chiffre", () => {
 });
 
 test("puce à portée : une verrouillée coûte moins que le solde", () => {
-  assert.equal(affordable(32767, emptySetup()), false);
-  assert.equal(affordable(32768, emptySetup()), true);
+  assert.equal(affordable(16383, emptySetup()), false);
+  assert.equal(affordable(16384, emptySetup()), true);
 });
 
 test("deux appareils : toutes les puces, le dernier branchement gagne, solde jamais sous 0", () => {

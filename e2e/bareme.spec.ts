@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { cell, guessMystery, joker, loadGridK, open, selectWord, solveWord, typeWord, score } from "./helpers";
 // @ts-expect-error modèle en JavaScript, sans types
-import { V4, alea, charge, meilleur, melange, partie } from "./bareme-modele.mjs";
+import { V5, alea, charge, meilleur, melange, partie } from "./bareme-modele.mjs";
 
-// #497 Barème v4 : de vraies parties (erreurs, linter, jokers, mauvais merge final, ◆ des Notions) donnent au point près
+// #497 #633 Barème v5 : de vraies parties (erreurs, linter, jokers, mauvais merge final, ◆ des Notions) donnent au point près
 // le score d'un modèle écrit à part du jeu. Le score est comparé tous les 4 mots, puis le record de fin de grille.
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
@@ -26,7 +26,7 @@ for (const [id, seed, bank, perfect] of CASES)
     const [theme, level, k] = id.split("-");
     const g = loadGridK(theme, Number(level), Number(k ?? 1));
     const r = alea(seed);
-    const p = partie(G, V4, bank);
+    const p = partie(G, V5, bank);
     await page.addInitScript(
       ([key, b]) => {
         if (sessionStorage.getItem("seeded")) return;
@@ -36,7 +36,7 @@ for (const [id, seed, bank, perfect] of CASES)
       [DEFIS, bank],
     );
     await open(page, g);
-    const order: number[] = perfect ? meilleur(G, V4).ordre : melange(G.n, r);
+    const order: number[] = perfect ? meilleur(G, V5).ordre : melange(G.n, r);
     const mergeAt = perfect ? 0 : Math.floor(r() * (G.n + 1));
     const log: string[] = [];
     const merge = async () => {
@@ -100,8 +100,8 @@ for (const [id, seed, bank, perfect] of CASES)
         return found ? Number((found[1].match(/"best":(\d+)/) ?? [])[1] ?? 0) : null;
       });
     await expect.poll(best, { timeout: 20_000, message: log.join(" | ") }).toBe(p.score);
-    if (id === "poo-1") expect(p.score).toBe(bank ? 12800 : 12400); // BAREME-V4.md : parfait avec 3 puis 5 ◆ de départ
+    if (id === "poo-1") expect(p.score).toBe(bank ? 8101 : 7901); // #633 barème v5 : parfait avec 3 puis 5 ◆ de départ (grille de 14 mots)
     // #497 Les ◆ qui ne tiennent pas en main restent en réserve
-    const left = Math.max(0, bank - (5 - V4.depart[G.niv]));
+    const left = Math.max(0, bank - (5 - V5.depart[G.niv]));
     expect(await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "{}").bonus, DEFIS)).toBe(left);
   });

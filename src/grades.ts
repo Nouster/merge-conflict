@@ -20,18 +20,21 @@ import { promoBubble, refreshAvatars } from "./appbar";
 export interface Grade {
   name: string;
   color: string;
-  /** Condition, telle qu'affichée (« 60 notions découvertes »). */
+  /** Condition, telle qu'affichée (« 120 notions découvertes »), au seuil minimal : voir `condAt` pour le catalogue actuel. */
   cond: string;
-  /** Seuil de notions uniques. */
+  /** Seuil minimal de notions uniques (#633 : le seuil réel suit le catalogue, voir `thresholds`). */
   at: number;
 }
+
+/** #633 Condition d'un grade au seuil réel `at` (« 120 notions découvertes »). */
+export const condAt = (i: number, at: number) => (i === LAST ? "toutes les notions" : `${at} notions ${i < FIRST_MASTERED_GRADE ? "découvertes" : "maîtrisées"}`);
 
 /** #272 13 grades ; le dernier (« toutes les notions ») prend le seuil du catalogue dans `gradeState`. */
 export const GRADES: Grade[] = GRADE_DEFS.map((g, i) => ({
   name: g.name,
   color: g.color,
   at: g.at,
-  cond: i === LAST ? "toutes les notions" : `${g.at} notions ${i < FIRST_MASTERED_GRADE ? "découvertes" : "maîtrisées"}`,
+  cond: condAt(i, g.at),
 }));
 
 /** Où en est le joueur vers un grade. */
@@ -43,7 +46,7 @@ export interface Progress {
 }
 
 export interface GradeState {
-  /** Indice du grade atteint, -1 sous 5 notions. */
+  /** Indice du grade atteint, -1 sous Stagiaire. */
   index: number;
   /** Notions découvertes et maîtrisées (uniques), et total du catalogue. */
   unlocked: number;
@@ -95,7 +98,7 @@ export function gradeState(): GradeState {
 /** Raison d'une promotion, pour la carte (« Toutes les notions de poo · niveau 1 débloquées »). */
 function reasonFor(i: number, s: GradeState) {
   if (i === LAST) return `Les ${s.total} notions maîtrisées`;
-  return `${GRADES[i].at} notions ${i < FIRST_MASTERED_GRADE ? "découvertes" : "maîtrisées"}`;
+  return `${s.progress[i].total} notions ${i < FIRST_MASTERED_GRADE ? "découvertes" : "maîtrisées"}`;
 }
 
 /** #272 Version au début d'une grille, pour la ligne « release vA → vB » de l'écran de fin. */
@@ -226,7 +229,7 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
   const tag = gradeTag(to);
   const nx = GRADES[idx + 1];
   const feat = idx === HOTFIX_GRADE ? "mode Hotfix débloqué" : "nouveau titre sur ton profil";
-  const goal = nx ? `Prochain : ${nx.name} à ${nx.cond}` : "Tu as tout débloqué. Chaque nouvelle branche rouvre Core maintainer.";
+  const goal = nx ? `Prochain : ${nx.name} à ${condAt(idx + 1, gradeState().progress[idx + 1].total)}` : "Tu as tout débloqué. Chaque nouvelle branche rouvre Core maintainer.";
   let close = () => {};
   const go = opts.modal ? cmdButton({ cmd: "continuer", label: "Continuer", run: () => close() }) : null;
   const card = h(
@@ -322,7 +325,7 @@ export function rankPill(pulse = false): HTMLElement {
             {},
             "Prochain : ",
             h("b", { style: `color: ${next.color}` }, next.name),
-            `, ${next.cond}.`,
+            `, ${condAt(GRADES.indexOf(next), p.total)}.`,
             h("div", { class: "rank-gauge", "aria-hidden": "true" }, h("span", { style: `width: ${Math.round((p.done / p.total) * 100)}%; background: ${next.color}` })),
             h("div", { class: "muted small" }, p.where),
           )
@@ -349,7 +352,7 @@ const BAR_KEY = IS_DEVELOP ? "merge-conflict:develop:grade-bar:v1" : "merge-conf
 
 /**
  * #213 Accueil : le chemin vers le grade suivant, tant qu'on est sous Junior.
- * Sans grade : « Premier grade Stagiaire · x/5 notions ». Stagiaire : « Prochain grade Alternant·e · x/25 notions »
+ * Sans grade : « Premier grade Stagiaire · x/10 notions ». Stagiaire : « Prochain grade Alternant·e · x/50 notions »
  * et le teaser du Hotfix. La barre se remplit une fois, quand le nombre de notions a monté.
  */
 export function nextGradeBlock(): HTMLElement | null {

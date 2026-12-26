@@ -1,27 +1,29 @@
-// #272 Carrière : 13 grades sur des paliers fixes de notions uniques, version semver qui avance à chaque notion.
+// #272 Carrière : 13 grades sur des paliers de notions uniques (#633 : ils suivent la taille du catalogue), version semver qui avance à chaque notion.
 // Logique pure (sans DOM ni stockage), testée par scripts/lib/career.test.mjs.
 
 export interface GradeDef {
   name: string;
-  /** Notions uniques à atteindre (pour le dernier grade : « toutes », voir `thresholds`). */
+  /** #633 Seuil minimal de notions uniques (pour le dernier grade : « toutes », voir `thresholds`). */
   at: number;
+  /** #633 Seuil de l'échelle à 1 835 notions (grilles d'avant la densification) : il suit la taille du catalogue. */
+  scaled: number;
   color: string;
 }
 
 export const GRADE_DEFS: GradeDef[] = [
-  { name: "Stagiaire", at: 5, color: "#8b949e" },
-  { name: "Alternant·e", at: 25, color: "#7ee787" },
-  { name: "Junior", at: 60, color: "#3fb950" },
-  { name: "Développeur·se", at: 110, color: "#58a6ff" },
-  { name: "Confirmé·e", at: 180, color: "#a371f7" },
-  { name: "Senior", at: 270, color: "#f0883e" },
-  { name: "Expert·e", at: 380, color: "#ff7b72" },
-  { name: "Tech lead", at: 510, color: "#f778ba" },
-  { name: "Référent·e technique", at: 660, color: "#d2a8ff" },
-  { name: "Architecte", at: 840, color: "#f0b429" },
-  { name: "Mentor", at: 1050, color: "#56d4dd" },
-  { name: "CTO", at: 1250, color: "#e3b341" },
-  { name: "Core maintainer", at: Infinity, color: "#ffffff" },
+  { name: "Stagiaire", at: 10, scaled: 5, color: "#8b949e" },
+  { name: "Alternant·e", at: 50, scaled: 25, color: "#7ee787" },
+  { name: "Junior", at: 120, scaled: 60, color: "#3fb950" },
+  { name: "Développeur·se", at: 220, scaled: 110, color: "#58a6ff" },
+  { name: "Confirmé·e", at: 360, scaled: 180, color: "#a371f7" },
+  { name: "Senior", at: 460, scaled: 270, color: "#f0883e" },
+  { name: "Expert·e", at: 570, scaled: 380, color: "#ff7b72" },
+  { name: "Tech lead", at: 690, scaled: 510, color: "#f778ba" },
+  { name: "Référent·e technique", at: 820, scaled: 660, color: "#d2a8ff" },
+  { name: "Architecte", at: 960, scaled: 840, color: "#f0b429" },
+  { name: "Mentor", at: 1110, scaled: 1050, color: "#56d4dd" },
+  { name: "CTO", at: 1250, scaled: 1250, color: "#e3b341" },
+  { name: "Core maintainer", at: Infinity, scaled: Infinity, color: "#ffffff" },
 ];
 
 /** Jusqu'à Junior (indice 2), les notions découvertes comptent ; à partir de Développeur·se, seulement les maîtrisées. */
@@ -30,9 +32,16 @@ export const FIRST_MASTERED_GRADE = 3;
 /** Indice du dernier grade (Core maintainer). */
 export const LAST = GRADE_DEFS.length - 1;
 
-/** Les seuils réels : le dernier grade est « toutes les notions » (jamais sous CTO + 1). */
+/** #633 Taille du catalogue pour laquelle `scaled` a été réglé. */
+export const SCALED_FOR = 1835;
+
+/**
+ * Les seuils réels pour `total` notions dans les branches ouvertes (#633) : le plus grand entre le minimum et
+ * le seuil d'avant mis à l'échelle du catalogue, arrondi à 10. Le dernier grade est « toutes les notions » (jamais sous CTO + 1).
+ */
 export function thresholds(total: number): number[] {
-  return GRADE_DEFS.map((g, i) => (i === LAST ? Math.max(total, GRADE_DEFS[LAST - 1].at + 1) : g.at));
+  const th = GRADE_DEFS.slice(0, LAST).map((g) => Math.max(g.at, Math.round((g.scaled / SCALED_FOR) * total / 10) * 10));
+  return [...th, Math.max(total, th[LAST - 1] + 1)];
 }
 
 export interface Counts {
