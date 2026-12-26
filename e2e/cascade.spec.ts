@@ -40,7 +40,8 @@ test("dernier mot : la saisie du merge final attend la fin de la cascade", async
   await open(page, g);
   const answers = ordered(g).map((w) => w.answer).filter((a) => a !== "MENTION");
   await solveAll(page, g, [...answers, "MENTION"]);
-  await expect(page.locator(".cx-stamp .cx-name")).toHaveText("octopus merge");
+  // grille à 32 mots : le tampon du mot d'avant peut encore être là
+  await expect(page.locator(".cx-stamp .cx-name").last()).toHaveText("octopus merge");
   await expect(page.locator(".merge-bar")).toBeHidden();
   await expect(page.locator(".checks-banner")).toHaveCount(0);
   await expect(page.locator(".merge-bar")).toBeVisible();
@@ -62,7 +63,7 @@ test("hotfix : ni pastille, ni cascade, ni bonus", async ({ page }) => {
   const before = await score(page);
   await commitWord(page, inc, j);
   await expect(page.locator(".clue-list li.done")).toHaveCount(2);
-  expect(await score(page)).toBe(before + Math.round((50 + 10 * inc.words[j].answer.length) * 1.5));
+  expect(await score(page)).toBe(before + Math.round((25 + 5 * inc.words[j].answer.length) * 1.5)); // #633 niveau 1
   await expect(page.locator(".cx-layer, .cx-stamp")).toHaveCount(0);
 });
 
