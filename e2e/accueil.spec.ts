@@ -20,7 +20,7 @@ test("un commit (lien) par grille jouable, tout à jouer pour un nouveau joueur"
   await expect(first).toContainText(/(niveau|grille) 1 · /);
   await expect(first).toContainText("HEAD · Jouer");
   await expect(page.locator(".gg-headrow")).toHaveCount(1); // un seul marqueur HEAD
-  await expect(first).toHaveAttribute("href", "#/poo/1");
+  await expect(first).toHaveAttribute("href", "#/git/1");
   await expect(page.locator(".gg-lines")).toHaveAttribute("aria-hidden", "true");
 });
 
@@ -54,41 +54,41 @@ test("ordinateur : le prochain niveau est sélectionné, un clic montre le déta
   await page.goto("./#/");
   const detail = page.locator(".gg-detail");
   await expect(detail).toBeVisible();
-  await expect(detail.locator("h3")).toHaveText(/^Niveau 1 · (grille 1 · )?Les fondations$/);
-  await expect(detail.getByRole("link", { name: /Jouer/ })).toHaveAttribute("href", "#/poo/1");
+  await expect(detail.locator("h3")).toHaveText(`Niveau 1 · grille 1 · ${loadGridK("git", 1, 1).title}`);
+  await expect(detail.getByRole("link", { name: /Jouer/ })).toHaveAttribute("href", "#/git/1");
 
   // #288 une grille d'un niveau à plusieurs grilles : le premier clic la choisit, le second la lance
-  const row = page.locator('.gitgraph a.level[href="#/poo/1/2"]');
+  const row = page.locator('.gitgraph a.level[href="#/git/1/2"]');
   await row.click();
   await expect(page).toHaveURL(/#\/$/);                      // pas de navigation au premier clic
   await expect(row).toHaveClass(/sel/);
   await expect(row).toHaveAttribute("aria-current", "true");
-  await expect(detail.locator("h3")).toHaveText(`Niveau 1 · grille 2 · ${loadGridK("poo", 1, 2).title}`);
-  await expect(detail).toContainText("feature/poo");
+  await expect(detail.locator("h3")).toHaveText(`Niveau 1 · grille 2 · ${loadGridK("git", 1, 2).title}`);
+  await expect(detail).toContainText("feature/git");
   await row.click();                                              // second clic : on joue
-  await expect(page).toHaveURL(/#\/poo\/1\/2$/);
+  await expect(page).toHaveURL(/#\/git\/1\/2$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
 
 test("ordinateur : bouton du panneau et clavier (Entrée pour choisir, Entrée pour jouer)", async ({ page }) => {
-  await seed(page, Object.fromEntries([...levelIds("poo", 1), ...levelIds("poo", 2)].map((id) => [id, { best: 900, stars: 2, plays: 1 }])));
+  await seed(page, Object.fromEntries([...levelIds("git", 1), ...levelIds("git", 2)].map((id) => [id, { best: 900, stars: 2, plays: 1 }])));
   await page.goto("./#/");
   // #288 niveau 3 ouvert (les niveaux 1 et 2 sont finis) : on choisit la grille 2 au clavier
-  const g2 = page.locator('.gitgraph a.level[href="#/poo/3/2"]');
+  const g2 = page.locator('.gitgraph a.level[href="#/git/3/2"]');
   await g2.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator(".gg-detail h3")).toHaveText(`Niveau 3 · grille 2 · ${loadGridK("poo", 3, 2).title}`);
+  await expect(page.locator(".gg-detail h3")).toHaveText(`Niveau 3 · grille 2 · ${loadGridK("git", 3, 2).title}`);
   await expect(page).toHaveURL(/#\/$/);
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#\/poo\/3\/2$/);
+  await expect(page).toHaveURL(/#\/git\/3\/2$/);
   await expect(page.locator(".game")).toBeVisible(); // partie lancée : HEAD est enregistré avant de quitter l'écran
 
   await page.goto("./#/");
   await page.reload();
   // #319 HEAD est sur la grille jouée en dernier, déjà choisie : on prend une autre grille pour passer par le bouton du panneau
-  await page.locator('.gitgraph a.level[href="#/poo/3"]').click();
+  await page.locator('.gitgraph a.level[href="#/git/3"]').click();
   await page.locator(".gg-detail .gg-play").click();
-  await expect(page).toHaveURL(/#\/poo\/3$/);
+  await expect(page).toHaveURL(/#\/git\/3$/);
 });
 
 test("#267 HEAD marque ce qu'il reste à jouer, un seul marqueur, y compris quand tout est fini", async ({ page }) => {

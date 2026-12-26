@@ -14,14 +14,14 @@ test("premier lancement : HEAD sur la grille 1, « Jouer »", async ({ page }) =
 });
 
 test("ancienne sauvegarde sans HEAD : repli sur la prochaine grille", async ({ page }) => {
-  await seedHead(page, { progress: { "poo-1": done() } });
+  await seedHead(page, { progress: { "git-1": done() } });
   await page.goto("./#/");
   await expect(page.locator(".gg-headrow")).toHaveAttribute("data-grid", "2");
   await expect(pill(page)).toHaveText("HEAD · Jouer ▸");
 });
 
 test("grille terminée : HEAD y reste (« Rejouer »), la ligne suivante est teintée et pulse", async ({ page }) => {
-  await seedHead(page, { progress: { "poo-1": done() }, head: "poo-1" });
+  await seedHead(page, { progress: { "git-1": done() }, head: "git-1" });
   await page.goto("./#/");
   const head = page.locator(".gg-headrow");
   await expect(head).toHaveAttribute("data-grid", "1");

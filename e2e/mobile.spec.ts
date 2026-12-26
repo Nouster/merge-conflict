@@ -161,7 +161,7 @@ test("#80 accueil en git graph lisible sur téléphone", async ({ page }) => {
   await expect(page.locator(".gitgraph a.level").first()).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
-  await expect(page.locator(".gitgraph a.level.next .gg-msg")).toHaveText(/^(niveau|grille) 1 · Les fondations$/, { useInnerText: true }); // préfixe masqué
+  await expect(page.locator(".gitgraph a.level.next .gg-msg")).toHaveText(/^(niveau|grille) 1 · Premiers commits$/, { useInnerText: true }); // préfixe masqué
   await page.locator(".gitgraph a.level.next").tap();
   await expect(page.locator(".grid")).toBeVisible();
 });
@@ -170,8 +170,8 @@ test("#81 téléphone : pas de panneau, un appui lance directement le niveau", a
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
   await expect(page.locator(".gg-detail")).toBeHidden();
-  await page.locator('.gitgraph a.level[href="#/poo/1/2"]').tap(); // #288 la grille 2 du premier niveau, dépliée par défaut
-  await expect(page).toHaveURL(/#\/poo\/1\/2$/);
+  await page.locator('.gitgraph a.level[href="#/git/1/2"]').tap(); // #288 la grille 2 du premier niveau, dépliée par défaut
+  await expect(page).toHaveURL(/#\/git\/1\/2$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
 
@@ -308,7 +308,7 @@ test("#142 téléphone : le bandeau Deployed to production est visible avant l'�
 });
 
 test("#146 téléphone : les checks du git graph tiennent sur la ligne", async ({ page }) => {
-  const T = "poo"; // #288 le test ne dépend plus du nombre de grilles par niveau d'une branche
+  const T = "git"; // #288 le test ne dépend plus du nombre de grilles par niveau d'une branche
   await page.addInitScript((id) => {
     sessionStorage.setItem("merge-conflict:intro-seen", "1");
     localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ [id]: { best: 1240, stars: 2, plays: 1 } }));
@@ -346,22 +346,22 @@ test("#148 téléphone : le niveau qui vient de changer est amené à l'écran",
 
 // #262 Accueil d'un niveau à plusieurs grilles sur téléphone : la sous-branche se déplie dans la liste, sans débordement
 test("accueil : niveau à plusieurs grilles, la grille suivante se lance d'un toucher", async ({ page }) => {
-  const ids = levelIds("poo", 1);
+  const ids = levelIds("git", 1);
   await page.addInitScript((p) => {
     sessionStorage.setItem("merge-conflict:intro-seen", "1");
     sessionStorage.setItem("merge-conflict:graph-drawn", "1");
     localStorage.setItem("merge-conflict:progress:v1", JSON.stringify(p));
   }, Object.fromEntries(ids.slice(0, 2).map((id) => [id, { best: 900, stars: 2, plays: 1 }])));
   await page.goto("./#/");
-  const l1 = page.locator('.gg-lvl[data-theme="poo"][data-level="1"]');
+  const l1 = page.locator('.gg-lvl[data-theme="git"][data-level="1"]');
   await expect(l1).toContainText("2/5 grilles");
   await expect(page.locator(".gg-sum")).toContainText("✓ 2 grilles jouées");
-  await expect(page.locator('.gg-lvlock[data-theme="poo"][data-level="2"]')).toContainText("🔒 encore 3 grilles");
+  await expect(page.locator('.gg-lvlock[data-theme="git"][data-level="2"]')).toContainText("🔒 encore 3 grilles");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   const box = await page.locator(".gitgraph a.level.next").boundingBox();
   expect(box!.height).toBeGreaterThanOrEqual(44); // zone tactile
   await page.locator(".gitgraph a.level.next").tap();
-  await expect(page).toHaveURL(/#\/poo\/1\/3$/);
+  await expect(page).toHaveURL(/#\/git\/1\/3$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
 

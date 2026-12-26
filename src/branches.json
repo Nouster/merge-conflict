@@ -1,19 +1,19 @@
 [
   {
-    "id": "poo",
-    "name": "Programmation orientée objet",
-    "short": "POO",
-    "branch": "feature/poo",
-    "available": true,
-    "color": "#f2c618"
-  },
-  {
     "id": "git",
     "name": "Git & versioning",
     "short": "Git",
     "branch": "feature/git",
     "available": true,
     "color": "#ff7a33"
+  },
+  {
+    "id": "poo",
+    "name": "Programmation orientée objet",
+    "short": "POO",
+    "branch": "feature/poo",
+    "available": true,
+    "color": "#f2c618"
   },
   {
     "id": "sql",

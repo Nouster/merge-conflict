@@ -33,10 +33,10 @@ test("aucune notion : seulement la jauge et la prise vide, « Jouer » mène à 
   await expect(page.locator("main.notions .np-grade")).toHaveCount(0); // #562 le grade reste sur l'accueil et le profil
   await expect(page.locator(".np-card h2, .np-card button, .np-card a, button.notion")).toHaveCount(0);
   await expect(page.locator(".np-gauge")).toBeVisible();
-  await expect(page.locator(".np-socket")).toContainText(`${motsOf("poo", 1).length}à trouver`);
+  await expect(page.locator(".np-socket")).toContainText(`${motsOf("git", 1).length}à trouver`);
   await expect(page.locator("main.notions")).not.toContainText(/Héritage|Polymorphisme/);
   await page.locator("main.notions").getByRole("link", { name: /Jouer/ }).click();
-  await expect(page).toHaveURL(/#\/poo\/1$/);
+  await expect(page).toHaveURL(/#\/git\/1$/);
   await expect(page.locator(".grid")).toBeVisible();
 });
 
@@ -107,8 +107,8 @@ test("choix de la branche : puce avec logo, branche retenue", async ({ page }) =
 });
 
 test("onglets : un niveau à la fois, clavier, niveau complet, « Voir les N autres notions »", async ({ page }) => {
-  const l1 = motsOf("poo", 1), l2 = motsOf("poo", 2);
-  await seedNotions(page, { poo: [...l1, l2[0]] }, { "merge-conflict:notions-full:v1": "[]" });
+  const l1 = motsOf("git", 1), l2 = motsOf("git", 2);
+  await seedNotions(page, { git: [...l1, l2[0]] }, { "merge-conflict:notions-full:v1": "[]" });
   await page.goto("./#/notions");
   const tabs = page.getByRole("tab");
   await expect(tabs).toHaveCount(3);
@@ -136,7 +136,7 @@ test("onglets : un niveau à la fois, clavier, niveau complet, « Voir les N aut
 
 test("notions débloquées avant la mise à jour : comptées comme lues", async ({ page }) => {
   // pas encore de liste « lues » : tout ce qui est déjà débloqué est considéré comme lu
-  await seedNotions(page, { poo: motsOf("poo", 1).slice(0, 4) });
+  await seedNotions(page, { git: motsOf("git", 1).slice(0, 4) });
   await page.goto("./#/notions");
   await expect(page.locator("button.notion")).toHaveCount(4);
   await expect(page.locator("main.notions")).not.toContainText("nouvelle");

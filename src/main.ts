@@ -47,7 +47,7 @@ import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
 import { closeBubble, gameTips, tipOnce } from "./tips";
 import { needsInit, loadOnboarding } from "./onboarding";
-import { playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
+import { menuHint, playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
 import { openExam, type ExamRun } from "./exam";
 import { countForExam, examCard, examRow } from "./examcard";
 import { HotfixRun, graphIncidents, hotfixHome, markShown, openHotfix, syncHotfix } from "./hotfix";
@@ -502,7 +502,9 @@ function home() {
   // #174 Juste après git init : la dernière bulle désigne le commit initial sur main
   if (takeInitHomeTip()) {
     const row = graph.querySelector<HTMLElement>(".gg-init");
-    showHomeTip(row, () => (location.hash = `#/${start.theme}/${start.level}${start.grid > 1 ? `/${start.grid}` : ""}`));
+    showHomeTip(row);
+  } else if (menuHint(Object.keys(progress).length)) {
+    // la bulle de l'avatar, après la première grille
   } else if (loadOnboarding().met.includes("hotfix-unlock")) {
     // #459 Au déblocage seulement, hors partie ; l'incident s'il est sur le graphe, sinon le menu
     tipOnce("hotfix", () => document.querySelector<HTMLElement>(".gg-hotfix") ?? document.querySelector<HTMLElement>(".appnav .ab-me, .appnav .ab-av"));
