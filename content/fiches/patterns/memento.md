@@ -1,7 +1,7 @@
 ---
 mot: MEMENTO
 titre: Memento
-niveau: 3
+niveau: 1
 voir_aussi: [COMMANDE, ETAT, PROTOTYPE]
 docs:
   - titre: Refactoring.Guru – Mémento

@@ -1,8 +1,8 @@
 ---
 mot: TEMPLATE
 titre: Patron de méthode (Template Method)
-niveau: 3
-voir_aussi: [STRATEGIE, ETAT, SOLID]
+niveau: 1
+voir_aussi: ["ETAT", "SOLID"]
 docs:
   - titre: Refactoring.Guru – Patron de méthode
     url: https://refactoring.guru/fr/design-patterns/template-method

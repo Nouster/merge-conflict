@@ -1,8 +1,8 @@
 ---
 mot: ECOUTEUR
 titre: Écouteur (listener)
-niveau: 1
-voir_aussi: [ABONNE, EVENEMENT, OBSERVATEUR]
+niveau: 2
+voir_aussi: ["ABONNE", "EVENEMENT"]
 docs:
   - titre: Documentation Java – Écrire des écouteurs d'événements
     url: https://docs.oracle.com/javase/tutorial/uiswing/events/index.html

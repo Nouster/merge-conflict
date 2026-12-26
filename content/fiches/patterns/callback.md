@@ -2,7 +2,7 @@
 mot: CALLBACK
 titre: Callback
 niveau: 3
-voir_aussi: [OBSERVATEUR, STRATEGIE, COMMANDE]
+voir_aussi: ["COMMANDE"]
 docs:
   - titre: Documentation Java – Lambda Expressions
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html

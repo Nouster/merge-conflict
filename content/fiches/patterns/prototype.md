@@ -2,7 +2,7 @@
 mot: PROTOTYPE
 titre: Prototype
 niveau: 2
-voir_aussi: [MONTEUR, CREATION, POIDSMOUCHE]
+voir_aussi: ["MONTEUR", "POIDSMOUCHE"]
 docs:
   - titre: Refactoring.Guru – Prototype
     url: https://refactoring.guru/fr/design-patterns/prototype

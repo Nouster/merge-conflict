@@ -2,7 +2,7 @@
 mot: UNIFIEE
 titre: Interface unifiée
 niveau: 2
-voir_aussi: [FACADE, SOUSSYSTEME, ADAPTATEUR]
+voir_aussi: ["FACADE", "SOUSSYSTEME"]
 docs:
   - titre: Refactoring.Guru – Façade
     url: https://refactoring.guru/fr/design-patterns/facade

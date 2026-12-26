@@ -2,7 +2,7 @@
 mot: SPAGHETTI
 titre: Code spaghetti
 niveau: 1
-voir_aussi: [PATRON, KISS, STRUCTURE]
+voir_aussi: ["KISS"]
 docs:
   - titre: Wikipédia – Programmation spaghetti
     url: https://fr.wikipedia.org/wiki/Programmation_spaghetti

@@ -2,7 +2,7 @@
 mot: DIMENSION
 titre: Dimension de variation
 niveau: 2
-voir_aussi: [PONT, EXPLOSION, STRATEGIE]
+voir_aussi: ["PONT", "EXPLOSION"]
 docs:
   - titre: Refactoring.Guru – Pont
     url: https://refactoring.guru/fr/design-patterns/bridge

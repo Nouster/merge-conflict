@@ -2,7 +2,7 @@
 mot: NULLOBJECT
 titre: Null Object
 niveau: 3
-voir_aussi: [STRATEGIE, ETAT, PROXY]
+voir_aussi: ["ETAT", "PROXY"]
 docs:
   - titre: Martin Fowler – Special Case
     url: https://martinfowler.com/eaaCatalog/specialCase.html

@@ -1,8 +1,8 @@
 ---
 mot: LISIBLE
 titre: Code lisible
-niveau: 1
-voir_aussi: [KISS, DUPLICATION, MAGIQUE]
+niveau: 2
+voir_aussi: ["KISS"]
 docs:
   - titre: Wikipédia – Lisibilité du code
     url: https://en.wikipedia.org/wiki/Computer_programming#Readability_of_source_code

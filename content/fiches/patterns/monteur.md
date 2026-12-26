@@ -2,7 +2,7 @@
 mot: MONTEUR
 titre: Monteur (Builder)
 niveau: 2
-voir_aussi: [PROTOTYPE, COMPOSITION, CREATION]
+voir_aussi: ["PROTOTYPE", "COMPOSITION"]
 docs:
   - titre: Refactoring.Guru – Monteur
     url: https://refactoring.guru/fr/design-patterns/builder
