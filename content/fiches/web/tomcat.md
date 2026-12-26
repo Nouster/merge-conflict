@@ -2,7 +2,7 @@
 mot: TOMCAT
 titre: Tomcat
 niveau: 2
-voir_aussi: [CONTROLEUR, PORT, HTTP]
+voir_aussi: [CONTROLEUR]
 docs:
   - titre: Apache Tomcat
     url: https://tomcat.apache.org/

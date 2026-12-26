@@ -2,7 +2,7 @@
 mot: ALLOW
 titre: En-tête Allow
 niveau: 2
-voir_aussi: [STATUT, GET, POST]
+voir_aussi: [STATUT, POST]
 docs:
   - titre: MDN – Allow
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Allow

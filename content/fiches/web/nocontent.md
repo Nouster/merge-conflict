@@ -2,7 +2,7 @@
 mot: NOCONTENT
 titre: 204 No Content
 niveau: 1
-voir_aussi: [STATUT, CORPS, REPONSE]
+voir_aussi: [STATUT]
 docs:
   - titre: MDN – 204 No Content
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status/204

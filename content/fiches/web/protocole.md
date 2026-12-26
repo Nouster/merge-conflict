@@ -1,8 +1,8 @@
 ---
 mot: PROTOCOLE
 titre: Protocole d'une URL
-niveau: 1
-voir_aussi: [URL, HTTP, PORT]
+niveau: 2
+voir_aussi: []
 docs:
   - titre: MDN – Qu'est-ce qu'une URL ?
     url: https://developer.mozilla.org/fr/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL

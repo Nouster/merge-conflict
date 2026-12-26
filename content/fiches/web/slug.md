@@ -2,7 +2,7 @@
 mot: SLUG
 titre: Slug
 niveau: 2
-voir_aussi: [IDENTIFIANT, KEBAB, URL]
+voir_aussi: [IDENTIFIANT, KEBAB]
 docs:
   - titre: "MDN – Glossaire : Slug"
     url: https://developer.mozilla.org/fr/docs/Glossary/Slug

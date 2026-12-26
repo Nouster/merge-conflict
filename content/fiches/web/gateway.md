@@ -1,7 +1,7 @@
 ---
 mot: GATEWAY
 titre: API gateway
-niveau: 3
+niveau: 1
 voir_aussi: [REVERSEPROXY, RATELIMIT, TIMEOUT]
 docs:
   - titre: Microsoft – Modèle API Gateway

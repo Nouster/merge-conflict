@@ -1,8 +1,8 @@
 ---
 mot: CHARGEMENT
 titre: Chargement d'une page
-niveau: 1
-voir_aussi: [RENDU, DEVTOOLS, DNS]
+niveau: 3
+voir_aussi: [DEVTOOLS]
 docs:
   - titre: MDN – Performance web
     url: https://developer.mozilla.org/fr/docs/Learn_web_development/Extensions/Performance/why_web_performance

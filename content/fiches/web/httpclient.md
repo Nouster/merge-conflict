@@ -2,7 +2,7 @@
 mot: HTTPCLIENT
 titre: HttpClient du JDK
 niveau: 2
-voir_aussi: [REQUETE, REPONSE, TIMEOUT]
+voir_aussi: [REQUETE, TIMEOUT]
 docs:
   - titre: Oracle – java.net.http.HttpClient
     url: https://docs.oracle.com/en/java/javase/17/docs/api/java.net.http/java/net/http/HttpClient.html

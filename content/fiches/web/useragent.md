@@ -2,7 +2,7 @@
 mot: USERAGENT
 titre: En-tête User-Agent
 niveau: 2
-voir_aussi: [ENTETE, NAVIGATEUR, REQUETE]
+voir_aussi: [ENTETE, REQUETE]
 docs:
   - titre: MDN – User-Agent
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/User-Agent

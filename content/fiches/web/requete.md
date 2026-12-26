@@ -1,8 +1,8 @@
 ---
 mot: REQUETE
 titre: Requête
-niveau: 1
-voir_aussi: [REPONSE, ENTETE, CORPS, GET]
+niveau: 2
+voir_aussi: [ENTETE]
 docs:
   - titre: MDN – Messages HTTP
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Messages

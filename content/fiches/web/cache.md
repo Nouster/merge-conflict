@@ -1,7 +1,7 @@
 ---
 mot: CACHE
 titre: Cache HTTP
-niveau: 3
+niveau: 1
 voir_aussi: [ETAG, CDN, REVERSEPROXY]
 docs:
   - titre: MDN – Mise en cache HTTP

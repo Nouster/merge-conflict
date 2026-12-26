@@ -1,7 +1,7 @@
 ---
 mot: DATA
 titre: Champ data des SSE
-niveau: 3
+niveau: 1
 voir_aussi: [SSE, STREAMING, JSON]
 docs:
   - titre: MDN – Format d'un flux d'évènements

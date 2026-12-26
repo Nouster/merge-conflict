@@ -2,7 +2,7 @@
 mot: RESTCLIENT
 titre: RestClient de Spring
 niveau: 2
-voir_aussi: [HTTPCLIENT, JACKSON, REPONSE]
+voir_aussi: [HTTPCLIENT, JACKSON]
 docs:
   - titre: Spring – REST Clients
     url: https://docs.spring.io/spring-framework/reference/integration/rest-clients.html

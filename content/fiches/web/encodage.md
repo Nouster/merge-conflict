@@ -1,8 +1,8 @@
 ---
 mot: ENCODAGE
 titre: Encodage d'URL (percent-encoding)
-niveau: 1
-voir_aussi: [POURCENT, URL, ADRESSE]
+niveau: 2
+voir_aussi: []
 docs:
   - titre: MDN – Percent-encoding
     url: https://developer.mozilla.org/fr/docs/Glossary/Percent-encoding

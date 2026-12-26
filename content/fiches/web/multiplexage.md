@@ -2,7 +2,7 @@
 mot: MULTIPLEXAGE
 titre: Multiplexage HTTP/2
 niveau: 3
-voir_aussi: [HTTP, KEEPALIVE, QUIC]
+voir_aussi: [KEEPALIVE, QUIC]
 docs:
   - titre: "MDN – Glossaire : HTTP 2"
     url: https://developer.mozilla.org/fr/docs/Glossary/HTTP_2

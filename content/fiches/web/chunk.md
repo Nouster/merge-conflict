@@ -2,7 +2,7 @@
 mot: CHUNK
 titre: Transfert par morceaux
 niveau: 3
-voir_aussi: [STREAMING, CORPS, ENTETE]
+voir_aussi: [STREAMING, ENTETE]
 docs:
   - titre: MDN – Transfer-Encoding
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Transfer-Encoding

@@ -2,7 +2,7 @@
 mot: GETMAPPING
 titre: "@GetMapping"
 niveau: 2
-voir_aussi: [GET, CONTROLEUR, ENDPOINT]
+voir_aussi: [CONTROLEUR, ENDPOINT]
 docs:
   - titre: Spring – Mapping Requests
     url: https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-requestmapping.html

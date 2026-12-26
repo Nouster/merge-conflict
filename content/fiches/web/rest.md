@@ -1,7 +1,7 @@
 ---
 mot: REST
 titre: REST
-niveau: 2
+niveau: 1
 voir_aussi: [RESSOURCE, ENDPOINT, STATELESS, HATEOAS]
 docs:
   - titre: MDN – REST (glossaire)

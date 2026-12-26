@@ -1,8 +1,8 @@
 ---
 mot: FRAGMENT
-titre: Fragment d'URL (#)
-niveau: 1
-voir_aussi: [URL, SEGMENT, LIEN]
+titre: "Fragment d'URL (#)"
+niveau: 2
+voir_aussi: [SEGMENT, LIEN]
 docs:
   - titre: "MDN – URI : fragment"
     url: https://developer.mozilla.org/fr/docs/Web/URI/Reference/Fragment

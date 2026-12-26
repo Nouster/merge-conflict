@@ -2,7 +2,7 @@
 mot: MINUSCULE
 titre: Chemins en minuscules
 niveau: 2
-voir_aussi: [KEBAB, CONVENTION, URL]
+voir_aussi: [KEBAB, CONVENTION]
 docs:
   - titre: RFC 3986 – Normalisation des URI
     url: https://www.rfc-editor.org/rfc/rfc3986#section-6.2.2.1

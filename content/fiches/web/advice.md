@@ -2,7 +2,7 @@
 mot: ADVICE
 titre: "@ControllerAdvice"
 niveau: 2
-voir_aussi: [CONTROLEUR, STATUT, BADREQUEST]
+voir_aussi: [CONTROLEUR, STATUT]
 docs:
   - titre: Spring – Controller Advice
     url: https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-advice.html

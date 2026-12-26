@@ -2,7 +2,7 @@
 mot: DIG
 titre: dig
 niveau: 3
-voir_aussi: [DNS, DIAGNOSTIC, SOUSDOMAINE]
+voir_aussi: [DIAGNOSTIC]
 docs:
   - titre: ISC – dig
     url: https://bind9.readthedocs.io/en/latest/manpages.html#dig-dns-lookup-utility

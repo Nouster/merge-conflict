@@ -2,7 +2,7 @@
 mot: TEAPOT
 titre: 418 I'm a teapot
 niveau: 1
-voir_aussi: [STATUT, CENTAINE, REPONSE]
+voir_aussi: [STATUT]
 docs:
   - titre: MDN – 418 I'm a teapot
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status/418

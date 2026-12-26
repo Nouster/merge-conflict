@@ -2,7 +2,7 @@
 mot: UUID
 titre: UUID
 niveau: 2
-voir_aussi: [IDENTIFIANT, SLUG, URL]
+voir_aussi: [IDENTIFIANT, SLUG]
 docs:
   - titre: "MDN – Glossaire : UUID"
     url: https://developer.mozilla.org/fr/docs/Glossary/UUID

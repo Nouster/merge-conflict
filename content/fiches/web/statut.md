@@ -1,8 +1,8 @@
 ---
 mot: STATUT
 titre: Code de statut
-niveau: 1
-voir_aussi: [REPONSE, GET, API]
+niveau: 3
+voir_aussi: []
 docs:
   - titre: MDN – Codes de statut HTTP
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status

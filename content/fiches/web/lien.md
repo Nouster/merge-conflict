@@ -1,8 +1,8 @@
 ---
 mot: LIEN
 titre: Lien hypertexte
-niveau: 1
-voir_aussi: [URL, HTML, FRAGMENT]
+niveau: 3
+voir_aussi: [HTML, FRAGMENT]
 docs:
   - titre: MDN – L'élément a
     url: https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/a

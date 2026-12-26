@@ -2,7 +2,7 @@
 mot: MINIFIER
 titre: Minification
 niveau: 3
-voir_aussi: [POIDS, JAVASCRIPT, CSS]
+voir_aussi: [POIDS, CSS]
 docs:
   - titre: "MDN – Glossaire : Minification"
     url: https://developer.mozilla.org/fr/docs/Glossary/Minification

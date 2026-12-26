@@ -2,7 +2,7 @@
 mot: REQUESTBODY
 titre: "@RequestBody"
 niveau: 2
-voir_aussi: [CORPS, JACKSON, POST]
+voir_aussi: [JACKSON, POST]
 docs:
   - titre: Spring – @RequestBody
     url: https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/requestbody.html

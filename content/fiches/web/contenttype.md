@@ -2,7 +2,7 @@
 mot: CONTENTTYPE
 titre: En-tête Content-Type
 niveau: 2
-voir_aussi: [MIME, CORPS, ACCEPT]
+voir_aussi: [MIME, ACCEPT]
 docs:
   - titre: MDN – Content-Type
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Content-Type

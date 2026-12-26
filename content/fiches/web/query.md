@@ -1,7 +1,7 @@
 ---
 mot: QUERY
 titre: Query string
-niveau: 2
+niveau: 1
 voir_aussi: [PAGINATION, RESSOURCE, ENDPOINT]
 docs:
   - titre: MDN – Qu'est-ce qu'une URL ?

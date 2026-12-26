@@ -1,8 +1,8 @@
 ---
 mot: SEGMENT
 titre: Segment de chemin
-niveau: 1
-voir_aussi: [URL, SLASH, RESSOURCE]
+niveau: 2
+voir_aussi: [SLASH, RESSOURCE]
 docs:
   - titre: MDN – Qu'est-ce qu'une URL ?
     url: https://developer.mozilla.org/fr/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL

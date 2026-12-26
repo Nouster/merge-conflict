@@ -4,96 +4,77 @@
   "title": "Le navigateur au travail",
   "branch": "feat/page",
   "seed": 11,
-  "dense": true,
   "mystery": {
-    "answer": "RENDU",
-    "clue": "Ce que fait le navigateur avec HTML et CSS : dessiner la page à l'écran.",
-    "fact": "Le moteur de Chrome s'appelle Blink, celui de Firefox Gecko, celui de Safari WebKit."
+    "answer": "RENDERING",
+    "clue": "Ce que fait le navigateur pour afficher la page : mise en page puis dessin",
+    "fact": "Le navigateur construit l'arbre DOM et l'arbre CSS avant de calculer la mise en page."
   },
   "words": [
-    {
-      "answer": "HTML",
-      "clue": "Langage de balises qui structure une page : titres, paragraphes, liens.",
-      "alt": ["`<h1>`, `<p>`, `<a>` : les balises de ce langage."],
-      "fact": "Tim Berners-Lee l'a créé en 1991, avec une vingtaine de balises."
-    },
-    {
-      "answer": "CSS",
-      "clue": "Langage qui met en forme une page : couleurs, tailles, mise en page.",
-      "alt": ["`h1 { color: navy; }` : une règle de ce langage de styles."],
-      "fact": "Le C veut dire « cascade » : plusieurs règles se combinent selon leur priorité."
-    },
-    {
-      "answer": "JAVASCRIPT",
-      "clue": "Langage exécuté par le navigateur pour rendre une page interactive.",
-      "alt": ["Rien à voir avec Java, malgré son nom : il est né en dix jours chez Netscape."],
-      "fact": "Brendan Eich l'a écrit en 1995 ; son premier nom était Mocha."
-    },
-    {
-      "answer": "DOM",
-      "clue": "Arbre d'objets construit par le navigateur à partir des balises.",
-      "alt": ["`document.querySelector(\"h1\")` le parcourt pour trouver un élément."],
-      "fact": "Le modifier en JavaScript change la page sans la recharger."
-    },
-    {
-      "answer": "DEVTOOLS",
-      "clue": "Outils ouverts avec F12 : éléments, réseau, performances.",
-      "alt": ["Les outils de développement du navigateur, en un mot anglais."],
-      "fact": "L'onglet Réseau y montre chaque requête, sa durée et son code."
-    },
-    {
-      "answer": "CONSOLE",
-      "clue": "Onglet où s'affichent les erreurs de script et les messages de débogage.",
-      "alt": ["`___.log(\"ici\")` y écrit son message."],
-      "fact": "On peut aussi y taper du code JavaScript pour tester une idée."
-    },
-    {
-      "answer": "CHARGEMENT",
-      "clue": "Le temps qu'il faut pour que la page s'affiche entièrement.",
-      "alt": ["La barre bleue qui avance en haut de l'onglet pendant ce moment."],
-      "fact": "Au-delà de trois secondes, une bonne partie des visiteurs mobiles abandonne."
-    },
-    {
-      "answer": "FORMULAIRE",
-      "clue": "`<form>` : des champs à remplir puis à envoyer au serveur.",
-      "alt": ["Il envoie ses données au serveur quand on clique sur le bouton d'envoi."],
-      "fact": "Sans JavaScript, il fonctionne quand même : c'est du HTML pur."
-    },
-    {
-      "answer": "LIEN",
-      "clue": "`<a href=\"/livres\">` : un clic, et le navigateur demande une nouvelle page.",
-      "alt": ["Hypertexte : un mot souligné qui mène à une autre page."],
-      "fact": "Le tout premier site web, de 1991, était surtout une liste d'entre eux."
-    },
-    {
-      "answer": "URL",
-      "clue": "La barre en haut de la fenêtre l'affiche et la modifie.",
-      "alt": ["Le navigateur la découpe pour savoir à quel serveur parler."],
-      "fact": "Elle change même sans recharger la page, grâce à l'API History."
-    },
-    {
-      "answer": "GET",
-      "clue": "Taper une adresse puis Entrée : le navigateur envoie une requête de ce type.",
-      "alt": ["Méthode utilisée pour chaque image d'une page."],
-      "fact": "Le bouton Retour la rejoue sans demander de confirmation."
-    },
-    {
-      "answer": "POST",
-      "clue": "Méthode d'une inscription, pour ne pas mettre le mot de passe dans l'adresse.",
-      "alt": ["Après un envoi de ce type, actualiser la page propose de renvoyer les données."],
-      "fact": "Le motif « POST, puis redirection, puis GET » évite d'envoyer deux fois une commande."
-    },
-    {
-      "answer": "ENTETE",
-      "clue": "`User-Agent: Mozilla/5.0…` : le navigateur se présente dans celui-ci.",
-      "alt": ["Ligne « Nom: valeur » envoyée avec chaque requête, sans que l'on la voie."],
-      "fact": "L'onglet Réseau des outils de développement les liste tous."
-    },
-    {
-      "answer": "DNS",
-      "clue": "Première étape avant d'afficher un site : trouver l'adresse IP du serveur.",
-      "alt": ["Le navigateur garde ses réponses un moment pour ne pas les redemander."],
-      "fact": "Une panne de ce service rend des sites entiers injoignables, même s'ils vont bien."
-    }
+    {"answer": "CASCADE", "clue": "Ordre CSS qui départage les règles concurrentes visant le même élément", "alt": ["Ce qui fait gagner une règle CSS sur une autre selon origine, spécificité et ordre"], "fact": "« CSS » signifie « Cascading Style Sheets » : la cascade donne son nom au langage."},
+    {"answer": "CLASS", "clue": "Attribut HTML qui regroupe des éléments pour leur appliquer un même style", "alt": ["Étiquette partagée par plusieurs éléments, qu'on cible avec un point en CSS"], "fact": "Un élément peut porter plusieurs noms séparés par des espaces dans son attribut class."},
+    {"answer": "ASIDE", "clue": "Élément HTML pour un contenu annexe, comme un encadré ou une barre latérale", "alt": ["Balise sémantique pour du contenu indirectement lié à la page principale"], "fact": "La balise aside vient de l'anglais « à côté » : son contenu est annexe au reste de la page."},
+    {"answer": "DOCTYPE", "clue": "Déclaration en début de fichier HTML qui indique au navigateur la version à utiliser", "alt": ["Première ligne d'un document HTML, qui active le mode standard des navigateurs"], "fact": "Sans déclaration, les navigateurs passent en mode « quirks » pour rester compatibles avec de vieux sites."},
+    {"answer": "SECTION", "clue": "Élément HTML qui regroupe un thème du contenu, avec son propre titre", "alt": ["Bloc sémantique d'une page, souvent introduit par un titre de niveau h2 ou h3"], "fact": "MDN recommande div plutôt que section quand l'élément n'a pas de titre propre."},
+    {"answer": "FLOAT", "clue": "Propriété CSS d'ancienne génération qui pousse un bloc à gauche ou à droite", "alt": ["Placement où le texte s'écoule autour d'un bloc poussé vers un bord"], "fact": "La technique des floats servait à faire des mises en page en colonnes avant l'arrivée de flexbox et grid."},
+    {"answer": "FOOTER", "clue": "Élément HTML du pied de page : auteur, mentions légales, liens utiles", "alt": ["Balise sémantique placée en bas d'une section ou de la page entière"], "fact": "Un footer peut aussi se trouver dans un article ou une section, pas seulement en bas du site."},
+    {"answer": "VIDEO", "clue": "Élément HTML qui intègre un film ou un clip lisible directement dans la page", "alt": ["Balise HTML5 qui intègre un film avec des contrôles de lecture"], "fact": "Avant HTML5, il fallait un plugin comme Flash pour lire une vidéo dans une page web."},
+    {"answer": "ALT", "clue": "Texte de remplacement d'une image, lu par les lecteurs d'écran si elle ne s'affiche pas", "alt": ["Attribut d'une balise img qui décrit l'image pour qui ne la voit pas"], "fact": "Une image purement décorative doit avoir un alt vide, pour que les lecteurs d'écran la sautent."},
+    {"answer": "NODE", "clue": "Terme générique pour tout élément de l'arbre DOM, y compris le texte et les commentaires", "alt": ["Brique de base de l'arbre DOM, dont hérite chaque élément HTML"], "fact": "Le texte entre les balises est lui-même un nœud dans le DOM, même s'il n'a pas de balise."},
+    {"answer": "ELEMENT", "clue": "Brique du DOM qui correspond à une balise, par exemple p ou div", "alt": ["Objet JavaScript représentant une balise ouverte dans la page, manipulable par le code"], "fact": "document.createElement crée un élément en mémoire, qui n'apparaît dans la page qu'une fois ajouté."},
+    {"answer": "FLEX", "clue": "Mode CSS qui aligne les éléments d'un conteneur en ligne ou en colonne", "alt": ["Disposition monodimensionnelle où les enfants se répartissent et s'étirent"], "fact": "Flexbox ne gère qu'un axe à la fois, là où grid en gère deux."},
+    {"answer": "POSITION", "clue": "Propriété CSS qui décrit comment un élément est placé : static, relative, absolute…", "alt": ["Ce qui décale un bloc par rapport à sa place normale dans le flux"], "fact": "Par défaut, la valeur static : un élément sans position suit simplement le flux normal de la page."},
+    {"answer": "PADDING", "clue": "Espace intérieur entre le contenu d'un bloc et sa bordure, en CSS", "alt": ["Retrait entre le texte d'une boîte et le bord qui l'entoure, à l'intérieur"], "fact": "Une marge (margin) se trouve à l'extérieur de la bordure, le padding à l'intérieur."},
+    {"answer": "MEDIA", "clue": "Règle CSS qui adapte le style selon la largeur de l'écran ou le type d'appareil", "alt": ["Clé du design adaptatif : un style conditionnel selon la taille de la fenêtre"], "fact": "Une requête de media peut lire la largeur, l'orientation ou la préférence de couleurs du système."},
+    {"answer": "SELECT", "clue": "Élément HTML d'une liste déroulante qui propose des options à choisir", "alt": ["Champ de formulaire qui ouvre une liste de choix dans un menu"], "fact": "Un select sans attribut multiple n'accepte qu'un seul choix à la fois."},
+    {"answer": "TEXTAREA", "clue": "Champ de formulaire HTML pour saisir un texte sur plusieurs lignes", "alt": ["Zone de saisie libre pour un message, un commentaire ou un long texte"], "fact": "Contrairement à input, la balise textarea a une fin : son texte par défaut se place entre ses balises."},
+    {"answer": "MAIN", "clue": "Élément HTML qui englobe le contenu principal, unique dans la page", "alt": ["Balise sémantique qui délimite le cœur de la page, hors en-tête et pied"], "fact": "Une page ne doit contenir qu'un seul main visible ; les lecteurs d'écran s'en servent pour aller directement au contenu."},
+    {"answer": "SCRIPT", "clue": "Élément HTML qui charge ou écrit du code exécuté par le navigateur", "alt": ["Balise qui intègre du code exécutable dans la page, en ligne ou via un fichier src"], "fact": "Un script placé sans async ni defer bloque l'analyse HTML le temps de se télécharger et s'exécuter."},
+    {"answer": "DISPLAY", "clue": "Propriété CSS qui décide si un élément est un bloc, une ligne ou invisible", "alt": ["Mode d'affichage d'une boîte : bloc, en ligne, flex, grid ou none"], "fact": "Avec display: none, l'élément disparaît et ne réserve plus d'espace, contrairement à visibility: hidden."},
+    {"answer": "ZINDEX", "clue": "Propriété CSS qui règle l'ordre de superposition des éléments positionnés", "alt": ["Nombre qui place un élément devant ou derrière les autres sur un même plan"], "fact": "L'axe Z désigne la profondeur : x est horizontal, y vertical, z sort de l'écran."},
+    {"answer": "TREE", "clue": "Structure hiérarchique que le navigateur bâtit à partir du HTML", "alt": ["Ce qu'on appelle l'arbre DOM : des nœuds reliés par des parents et des enfants"], "fact": "Le DOM n'est pas le HTML brut : le navigateur le reconstruit en arbre, et le JavaScript peut le modifier."},
+    {"answer": "INPUT", "clue": "Élément HTML de saisie, dont le type (text, email, checkbox…) change le comportement", "alt": ["Champ de formulaire qui reçoit une valeur saisie par la personne"], "fact": "Pour un input, le type checkbox crée une case à cocher et le type range un curseur."},
+    {"answer": "EVENT", "clue": "Signal envoyé par le navigateur quand un clic, une touche ou un chargement a lieu", "alt": ["Objet JavaScript passé à un écouteur, qui décrit ce qui vient de se passer"], "fact": "Le JavaScript peut écouter un événement sur l'élément parent : c'est la délégation d'événements."},
+    {"answer": "SELECTOR", "clue": "Motif CSS qui désigne les éléments auxquels une règle s'applique", "alt": ["Ce qu'on écrit avant les accolades d'une règle : p, .alerte, #menu…"], "fact": "Le sélecteur * désigne tous les éléments de la page, sans exception."},
+    {"answer": "OPTION", "clue": "Élément HTML qui représente un choix dans une liste déroulante ou un datalist", "alt": ["Balise enfant d'un select, avec une valeur et un libellé affiché"], "fact": "Une balise option sans attribut value envoie son texte comme valeur au serveur."},
+    {"answer": "INLINE", "clue": "Mode de flux où un élément reste sur la ligne et ne crée pas de saut", "alt": ["Affichage d'un élément dans le texte, comme span ou a, sans largeur imposée"], "fact": "Un élément inline ignore width et height, sauf pour les images et les éléments remplacés."},
+    {"answer": "CANVAS", "clue": "Élément HTML qui offre une surface de dessin pilotée par JavaScript", "alt": ["Zone pixel où un script trace des formes, des courbes ou des images"], "fact": "Le canvas est une surface en pixels : une fois dessiné, le navigateur ne garde pas les formes en mémoire."},
+    {"answer": "HEIGHT", "clue": "Propriété CSS qui fixe la hauteur d'une boîte, ou sa taille verticale", "alt": ["Dimension verticale d'un élément, en px, en % ou en unités relatives"], "fact": "Une hauteur en pourcentage ne marche que si le parent a une hauteur explicite."},
+    {"answer": "GRID", "clue": "Mode de mise en page CSS qui organise les éléments en lignes et colonnes", "alt": ["Quadrillage de cases pour placer des éléments en deux dimensions"], "fact": "Le CSS Grid et le flexbox sont tous deux pris en charge par les navigateurs modernes."},
+    {"answer": "ICON", "clue": "Petite image qui représente l'onglet d'un site, affichée dans la barre du navigateur", "alt": ["Symbole graphique miniature, souvent déclaré dans la balise head"], "fact": "Le navigateur cherche par défaut un fichier favicon.ico à la racine du site."},
+    {"answer": "CSS", "clue": "Langage qui décrit l'apparence des pages web : couleurs, mise en page…", "alt": ["Feuilles de style en cascade, séparées du contenu HTML"], "fact": "Le CSS est né pour séparer la forme (style) du contenu, qui reste en HTML."}
+  ],
+  "layout": [
+    "4 2 across CASCADE",
+    "8 7 down CLASS",
+    "4 6 down ASIDE",
+    "12 3 down DOCTYPE",
+    "8 5 across SECTION",
+    "13 1 across FLOAT",
+    "13 1 down FOOTER",
+    "5 8 across VIDEO",
+    "0 5 down ALT",
+    "15 6 down NODE",
+    "3 11 down ELEMENT",
+    "3 9 across FLEX",
+    "12 5 across POSITION",
+    "17 3 across PADDING",
+    "14 8 across MEDIA",
+    "0 2 down SELECT",
+    "10 0 across TEXTAREA",
+    "14 8 down MAIN",
+    "8 5 down SCRIPT",
+    "0 0 across DISPLAY",
+    "11 10 down ZINDEX",
+    "18 0 across TREE",
+    "6 3 down INPUT",
+    "4 8 down EVENT",
+    "2 0 across SELECTOR",
+    "15 1 across OPTION",
+    "6 3 across INLINE",
+    "10 12 down CANVAS",
+    "5 0 down HEIGHT",
+    "1 7 down GRID",
+    "7 0 across ICON",
+    "2 4 down CSS"
   ]
 }

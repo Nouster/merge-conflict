@@ -1,8 +1,8 @@
 ---
 mot: CREE
 titre: 201 Created
-niveau: 1
-voir_aussi: [STATUT, POST, REPONSE]
+niveau: 2
+voir_aussi: [STATUT, POST]
 docs:
   - titre: MDN – 201 Created
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status/201

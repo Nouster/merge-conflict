@@ -1,7 +1,7 @@
 ---
 mot: HTML
 titre: HTML
-niveau: 1
+niveau: 3
 voir_aussi: [DOM, CSS, LIEN]
 docs:
   - titre: MDN – HTML

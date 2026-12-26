@@ -1,8 +1,8 @@
 ---
 mot: ENTETE
 titre: En-tête
-niveau: 1
-voir_aussi: [CORPS, REQUETE, REPONSE, JSON]
+niveau: 2
+voir_aussi: [REQUETE, JSON]
 docs:
   - titre: MDN – En-têtes HTTP
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers

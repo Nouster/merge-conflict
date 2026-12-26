@@ -2,7 +2,7 @@
 mot: QUIC
 titre: QUIC et HTTP/3
 niveau: 3
-voir_aussi: [HTTP, MULTIPLEXAGE, LATENCE]
+voir_aussi: [MULTIPLEXAGE, LATENCE]
 docs:
   - titre: "MDN – Glossaire : QUIC"
     url: https://developer.mozilla.org/fr/docs/Glossary/QUIC

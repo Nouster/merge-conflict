@@ -1,7 +1,7 @@
 ---
 mot: TIMEOUT
 titre: Timeout
-niveau: 3
+niveau: 1
 voir_aussi: [LATENCE, RATELIMIT, GATEWAY, IDEMPOTENT]
 docs:
   - titre: MDN – 504 Gateway Timeout

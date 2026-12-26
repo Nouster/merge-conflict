@@ -1,7 +1,7 @@
 ---
 mot: DEVTOOLS
 titre: Outils de développement
-niveau: 1
+niveau: 3
 voir_aussi: [CONSOLE, DOM, CHARGEMENT]
 docs:
   - titre: Chrome – DevTools

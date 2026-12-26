@@ -1,8 +1,8 @@
 ---
 mot: DOM
 titre: DOM
-niveau: 1
-voir_aussi: [HTML, JAVASCRIPT, DEVTOOLS]
+niveau: 3
+voir_aussi: [HTML, DEVTOOLS]
 docs:
   - titre: MDN – Introduction au DOM
     url: https://developer.mozilla.org/fr/docs/Web/API/Document_Object_Model/Introduction

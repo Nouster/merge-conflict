@@ -2,7 +2,7 @@
 mot: VERBE
 titre: Pas de verbe dans l'URL
 niveau: 2
-voir_aussi: [GET, POST, DELETE]
+voir_aussi: [POST, DELETE]
 docs:
   - titre: Microsoft – Bonnes pratiques de conception d'API web
     url: https://learn.microsoft.com/fr-fr/azure/architecture/best-practices/api-design
