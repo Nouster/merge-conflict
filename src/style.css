@@ -2029,7 +2029,7 @@ html.reduce-motion .tok-note { animation: none; }
 .hud button.hc::after { content: ""; position: absolute; inset: -6px -2px; }
 .hud button.hc:focus-visible { outline: 2px solid #58a6ff; outline-offset: 2px; }
 .hud button.hc[aria-expanded="true"] { border-color: #58a6ff; }
-.hud-tip { position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; width: 280px; max-width: calc(100vw - 16px); box-sizing: border-box; padding: 10px 12px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, .45); font: 500 .8rem/1.4 var(--sans, system-ui, sans-serif); color: var(--text); opacity: 0; transition: opacity .16s; text-align: left; }
+.hud-tip { position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; width: 280px; max-width: calc(100vw - 16px); box-sizing: border-box; padding: 10px 12px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, .45); font: 500 .8rem/1.4 var(--sans, system-ui, sans-serif); color: var(--text); opacity: 0; transition: opacity .16s; text-align: left; white-space: normal; }
 .hud-tip[hidden] { display: none; }
 .hud-tip.show { opacity: 1; }
 .hud-tip.right { left: auto; right: 0; }
