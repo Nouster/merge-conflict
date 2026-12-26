@@ -182,8 +182,8 @@ export function takeInitHomeTip(): boolean {
   return v;
 }
 
-export function showHomeTip(row: HTMLElement | null, play: () => void) {
-  const last = () => row?.isConnected && showBubble({ tip: INIT_TIPS[at("main")], target: () => row, count: `${N}/${N}`, ok: "Jouer", onOk: play });
+export function showHomeTip(row: HTMLElement | null) {
+  const last = () => row?.isConnected && showBubble({ tip: INIT_TIPS[at("main")], target: () => row, count: `${N}/${N}` });
   const tip = () => menuHint(last);
   // #213 La promotion passe d'abord (une seule fois : rien sur un git init --replay déjà promu), puis la dernière bulle
   if (!checkPromotion({ modal: true, why: initWhy, onClose: tip })) tip();

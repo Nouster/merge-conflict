@@ -134,8 +134,10 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await bubble(page).getByRole("button", { name: "Compris" }).click();
   await expect(bubble(page)).toContainText("Chaque notion débloquée te fait monter en grade, sur toutes les branches. Les règles restent dans git help.");
   await expect(bubble(page)).toContainText("9/9");
-  await bubble(page).getByRole("button", { name: "Jouer" }).click();
-  await expect(page).toHaveURL(/#\/poo\/1$/);
+  // La dernière bulle se ferme sans lancer de grille : le joueur reste devant les branches
+  await bubble(page).getByRole("button", { name: "Compris" }).click();
+  await expect(bubble(page)).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/$/);
   // le tutoriel n'est jamais rejoué de lui-même, et ses bulles ne reviennent pas en partie
   const s = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), KEY);
   expect(s.init).toBe("done");

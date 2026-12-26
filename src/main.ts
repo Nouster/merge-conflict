@@ -502,7 +502,7 @@ function home() {
   // #174 Juste après git init : la dernière bulle désigne le commit initial sur main
   if (takeInitHomeTip()) {
     const row = graph.querySelector<HTMLElement>(".gg-init");
-    showHomeTip(row, () => (location.hash = `#/${start.theme}/${start.level}${start.grid > 1 ? `/${start.grid}` : ""}`));
+    showHomeTip(row);
   } else if (loadOnboarding().met.includes("hotfix-unlock")) {
     // #459 Au déblocage seulement, hors partie ; l'incident s'il est sur le graphe, sinon le menu
     tipOnce("hotfix", () => document.querySelector<HTMLElement>(".gg-hotfix") ?? document.querySelector<HTMLElement>(".appnav .ab-me, .appnav .ab-av"));
