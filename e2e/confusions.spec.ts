@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { loadGrid, open, ordered, selectWord, solveWord, typeWord } from "./helpers";
+import { loadGrid, loadGridK, open, ordered, selectWord, solveWord, typeWord } from "./helpers";
 import type { Grid, Word } from "../src/types";
 
 // #206 Ne pas confondre : bulle hint: après un mot faux d'une paire, carte git diff, section de la fiche
@@ -154,18 +154,21 @@ test("nouvelles paires : WHERE tapé HAVING, REBASE comparé à MERGE, et MERGE 
   await hint(page).getByRole("button", { name: "Comparer WHERE et HAVING" }).click();
   await expect(page.locator(".cmp-sheet")).toContainText("GROUP BY");
 
-  const git2 = loadGrid("git", 2);
-  await open(page, git2);
-  const rebase = word(git2, "REBASE");
-  await commit(page, git2, rebase, wrong(rebase, 0));
-  await commit(page, git2, rebase, wrong(rebase, 1));
+  // #615 Depuis les grilles croisées, REBASE est au niveau 1 (grille 4) et MERGE au niveau 2 (grille 5)
+  const git14 = loadGridK("git", 1, 4);
+  await open(page, git14);
+  const rebase = word(git14, "REBASE");
+  await commit(page, git14, rebase, wrong(rebase, 0));
+  await commit(page, git14, rebase, wrong(rebase, 1));
   await hint(page).getByRole("button", { name: "Comparer REBASE et MERGE" }).click();
   await expect(page.locator(".cmp-sheet")).toContainText("MERGE");
   await page.keyboard.press("Escape");
 
-  const merge = word(git2, "MERGE");
-  await commit(page, git2, merge, wrong(merge, 0));
-  await commit(page, git2, merge, wrong(merge, 1));
-  await expect(hint(page)).toContainText("hint: Ici, l'histoire des deux branches est gardée");
+  const git25 = loadGridK("git", 2, 5);
+  await open(page, git25);
+  const merge = word(git25, "MERGE");
+  await commit(page, git25, merge, wrong(merge, 0));
+  await commit(page, git25, merge, wrong(merge, 1));
+  await expect(hint(page)).toContainText("hint: Ici, un commit de fusion réunit les deux branches.");
   await expect(hint(page).getByRole("button", { name: "Comparer MERGE et REBASE" })).toBeVisible();
 });
