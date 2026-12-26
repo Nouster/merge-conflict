@@ -29,6 +29,8 @@ export interface CascadeHost {
   fx: FxLayer;
   cells: Map<string, CascadeCell>;
   words: CascadeWord[];
+  /** #601 Mot hors cascade : il n'en déclenche pas. */
+  skip?(w: CascadeWord): boolean;
   /** Le score affiché, où volent les points. */
   score: HTMLElement;
   /** Le clavier fixé en bas de l'écran (téléphone), sinon null. */
@@ -90,6 +92,7 @@ export class Cascade {
 
   /** Cases du mot partagées avec un mot déjà trouvé. */
   links(w: CascadeWord): Link[] {
+    if (this.g.skip?.(w)) return [];
     return linksOf(w, this.g.words, (other) => other.solved);
   }
 

@@ -232,5 +232,12 @@
       ],
       "fact": "Les plus efficaces collent à l'actualité : impôts, soldes, livraisons de fin d'année."
     }
-  ]
+  ],
+  "lock": {
+    "word": 0,
+    "keys": [
+      8,
+      7
+    ]
+  }
 }

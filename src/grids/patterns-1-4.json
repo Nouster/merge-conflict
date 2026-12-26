@@ -216,5 +216,12 @@
       ],
       "fact": "Ses sous-classes choisissent le produit concret ; lui ne connaît que l'interface."
     }
-  ]
+  ],
+  "lock": {
+    "word": 6,
+    "keys": [
+      12,
+      11
+    ]
+  }
 }

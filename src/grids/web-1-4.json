@@ -204,5 +204,12 @@
       ],
       "fact": "Le bouton Retour la rejoue sans demander de confirmation."
     }
-  ]
+  ],
+  "lock": {
+    "word": 0,
+    "keys": [
+      8,
+      9
+    ]
+  }
 }

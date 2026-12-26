@@ -216,5 +216,13 @@
       ],
       "fact": "`new Chat() == new Chat()` vaut `false` : deux objets distincts, au contenu identique."
     }
-  ]
+  ],
+  "lock": {
+    "word": 4,
+    "keys": [
+      12,
+      10,
+      11
+    ]
+  }
 }

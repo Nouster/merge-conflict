@@ -204,5 +204,12 @@
       ],
       "fact": "On peut le rendre conditionnel : il ne s'arrête que si `i == 42`, par exemple."
     }
-  ]
+  ],
+  "lock": {
+    "word": 13,
+    "keys": [
+      2,
+      5
+    ]
+  }
 }

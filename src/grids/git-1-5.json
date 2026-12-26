@@ -216,5 +216,13 @@
       ],
       "fact": "Sans `--rebase`, elle crée un commit de fusion à chaque fois que le serveur a avancé."
     }
-  ]
+  ],
+  "lock": {
+    "word": 2,
+    "keys": [
+      9,
+      6,
+      8
+    ]
+  }
 }

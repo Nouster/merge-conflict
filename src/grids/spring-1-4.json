@@ -200,5 +200,12 @@
       ],
       "fact": "Son dépôt central héberge des millions d'artefacts, dont tous les starters de Boot."
     }
-  ]
+  ],
+  "lock": {
+    "word": 7,
+    "keys": [
+      0,
+      2
+    ]
+  }
 }

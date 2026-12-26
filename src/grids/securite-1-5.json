@@ -232,5 +232,12 @@
       ],
       "fact": "On attribue des droits à un groupe de fonctions, pas à chaque personne."
     }
-  ]
+  ],
+  "lock": {
+    "word": 4,
+    "keys": [
+      13,
+      11
+    ]
+  }
 }

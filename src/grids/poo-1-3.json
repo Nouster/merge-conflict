@@ -228,5 +228,12 @@
       ],
       "fact": "Par convention, son nom est le domaine de l'entreprise à l'envers : `fr.boutique`."
     }
-  ]
+  ],
+  "lock": {
+    "word": 11,
+    "keys": [
+      2,
+      5
+    ]
+  }
 }

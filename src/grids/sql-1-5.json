@@ -200,5 +200,13 @@
       ],
       "fact": "Né chez IBM dans les années 1970, il est normalisé par l'ISO depuis 1987."
     }
-  ]
+  ],
+  "lock": {
+    "word": 0,
+    "keys": [
+      7,
+      8,
+      9
+    ]
+  }
 }
