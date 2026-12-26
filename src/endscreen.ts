@@ -2,6 +2,7 @@
 // puis « Défier un ami » et trois tuiles. Même langage visuel que la page Notions.
 import { avatarVersion, screenBar } from "./appbar";
 import { sound } from "./audio";
+import { button } from "./button";
 import { checksLabel } from "./checks";
 import { h } from "./dom";
 import { checkDots, notionsLinkText, notionsTileText } from "./endcore";
@@ -42,6 +43,8 @@ export interface EndPage {
   /** Absent : le run n'est pas parti au classement. */
   leaderboard: (() => Promise<unknown>) | null;
   replay: () => void;
+  /** #611 « ‹ » : revoir la grille remplie. */
+  review: () => void;
   notions: { fresh: number; open: () => void };
 }
 
@@ -101,6 +104,16 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
     o.theme.branch,
   );
   if (o.release) avatarVersion(bar, o.release.from, true);
+  // #611 Ici « ‹ » revient à la grille terminée ; l'accueil a son bouton discret
+  const back = bar.querySelector<HTMLAnchorElement>(".back")!;
+  back.setAttribute("aria-label", "Revoir la grille");
+  back.addEventListener("click", (e) => {
+    e.preventDefault();
+    settle();
+    o.review();
+  });
+  const home = button({ model: "quiet", text: "Accueil", href: "#/", label: "Retour à l'accueil" }).el;
+  home.classList.add("end-home");
 
   const count = h("b", { class: "end-count" });
   const rows = checks.map((c, i) =>
@@ -147,7 +160,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
   if (o.notions.fresh) notions.append(h("i", { class: "dot", "aria-hidden": "true" }));
   notions.addEventListener("click", () => o.notions.open());
 
-  const side = h("div", { class: "end-side" }, o.challenge, h("div", { class: "end-tiles" }, rank, replay, notions));
+  const side = h("div", { class: "end-side" }, o.challenge, h("div", { class: "end-tiles" }, rank, replay, notions), home);
   // Le focus reste sur la page à l'ouverture : pas d'anneau sur « ‹ », et ↵ ne passe pas l'écran par accident
   const main = h("main", { class: "end-main", tabindex: "-1", autofocus: "" }, card, side);
   const el = h("dialog", { class: "end", "aria-label": `Fin de partie : ${grid.title}` }, bar, main) as HTMLDialogElement;
@@ -168,7 +181,9 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
   };
 
   /** Le score est arrivé : record, version, annonce, puis la commande. */
+  let landed = false;
   const land = (still: boolean) => {
+    landed = true;
     score.textContent = fmtNumber(r.score);
     sound.sfx("ok", 0, 3);
     record?.classList.add("on");
@@ -179,14 +194,17 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
     window.setTimeout(focusNext, ms);
   };
 
+  /** Montre tout de suite le résultat complet : sans animation, ou quand le joueur part revoir la grille. */
+  const settle = () => {
+    if (landed) return;
+    dots.forEach((_, i) => resolve(i));
+    count.textContent = `${passed}/3`;
+    land(true);
+  };
+
   const play = () => {
-    if (reducedMotion()) {
-      dots.forEach((_, i) => resolve(i));
-      count.textContent = `${passed}/3`;
-      land(true);
-      return;
-    }
-    const later = (ms: number, f: () => void) => window.setTimeout(() => el.isConnected && f(), ms);
+    if (reducedMotion()) return settle();
+    const later = (ms: number, f: () => void) => window.setTimeout(() => !landed && el.isConnected && f(), ms);
     run(0);
     dots.forEach((d, i) =>
       later((i + 1) * STEP, () => {
@@ -200,7 +218,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
       sound.sfx("rise");
       const t0 = performance.now();
       const tick = (now: number) => {
-        if (!el.isConnected) return;
+        if (landed || !el.isConnected) return;
         const k = Math.min(1, (now - t0) / COUNT_MS);
         if (k < 1) {
           score.textContent = fmtNumber(r.score * (1 - (1 - k) ** 3));
