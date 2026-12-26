@@ -18,6 +18,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - fix: After the tutorial, the last hint sits above your branches and just closes, so you pick a grid when you want. The menu tip now waits until your first grid
 - fix: Git is now the first branch, so you carry on where the tutorial left off
 - feat: Some words are now locked behind a merge conflict: find the words crossing them to free them
+- feat: The locked word now has its own look and sound in each universe of your Setup
 
 ## v2.5.0 · Promotion Exams & New Worlds
 
