@@ -4,108 +4,301 @@
   "title": "Livrer en continu",
   "branch": "ci/continu",
   "seed": 1,
-  "dense": true,
   "mystery": {
     "answer": "BLUEGREEN",
-    "clue": "Deux environnements identiques : on prépare l'un, puis tout le trafic y passe d'un coup.",
-    "fact": "Revenir en arrière prend une seconde : l'ancien environnement est encore là."
+    "clue": "Deux environnements identiques : on bascule le trafic de l'un à l'autre d'un coup.",
+    "fact": "Le retour arrière consiste à rebasculer."
   },
   "words": [
     {
-      "answer": "ROLLOUT",
-      "clue": "Déploiement d'une version, pas à pas, instance après instance.",
-      "alt": ["`kubectl ___ status` : suivre l'avancée d'une mise à jour."],
-      "fact": "S'il se passe mal, on peut le mettre en pause ou l'annuler."
+      "answer": "ACTION",
+      "clue": "Brique `uses:` qui peut être composite, en Docker ou en JavaScript.",
+      "alt": [
+        "`runs.using: composite` regroupe plusieurs étapes en une seule brique."
+      ],
+      "fact": "Une version composite regroupe plusieurs étapes."
     },
     {
-      "answer": "FEATUREFLAG",
-      "clue": "Interrupteur dans le code : livrer une fonction cachée, l'activer plus tard.",
-      "alt": ["`if (flags.isOn(\"paiement-v2\"))` : allumer une fonction sans redéployer."],
-      "fact": "Il faut les retirer une fois inutiles, sinon le code se remplit de branches mortes."
+      "answer": "TERRAFORM",
+      "clue": "Outil qui crée l'infrastructure à partir de fichiers `.tf`.",
+      "alt": [
+        "`___ plan` montre les changements prévus."
+      ],
+      "fact": "Son état doit être partagé et protégé : il contient des secrets."
     },
     {
-      "answer": "FEUVERT",
-      "clue": "Validation humaine avant le passage en prod : sans lui, le job attend.",
-      "alt": ["Accord donné par un responsable dans la pipeline avant de livrer."],
-      "fact": "GitHub le gère avec des « environnements protégés » et des relecteurs obligatoires."
+      "answer": "RECIPE",
+      "clue": "La suite d'instructions qui fabrique toujours la même image.",
+      "alt": [
+        "Un Dockerfile est une ___ : mêmes ingrédients, même plat."
+      ],
+      "fact": "Épingler les versions rend la fabrication vraiment répétable."
     },
     {
-      "answer": "DIGEST",
-      "clue": "`sha256:9f2c…` : l'empreinte unique d'une image, contrairement au tag.",
-      "alt": ["Déployer `api@sha256:…` garantit que c'est exactement le même contenu."],
-      "fact": "Un tag comme `latest` peut changer de contenu, cette empreinte jamais."
+      "answer": "PHASE",
+      "clue": "Étape ordonnée du cycle Maven, qui entraîne les précédentes.",
+      "alt": [
+        "`mvn deploy` : la dernière ___ du cycle par défaut."
+      ],
+      "fact": "Un objectif de plugin peut s'y accrocher."
     },
     {
-      "answer": "BASCULE",
-      "clue": "Passer le trafic de l'ancienne version à la nouvelle, d'un geste.",
-      "alt": ["Switch en anglais : le moment où le répartiteur change de cible."],
-      "fact": "Elle se fait souvent au niveau du répartiteur de charge ou du DNS."
+      "answer": "START",
+      "clue": "Relancer un conteneur existant, sans en créer un autre.",
+      "alt": [
+        "`docker compose ___` : relancer des services arrêtés."
+      ],
+      "fact": "`up` crée ce qui manque, contrairement à cette commande."
+    },
+    {
+      "answer": "INSTALL",
+      "clue": "Phase Maven qui dépose l'artefact dans le dépôt local.",
+      "alt": [
+        "`apt-get ___ -y` en une seule couche avec `update`."
+      ],
+      "fact": "Séparer `update` et cette commande laisse un cache périmé."
+    },
+    {
+      "answer": "SILO",
+      "clue": "Cloisonnement d'équipes qui allonge chaque livraison.",
+      "alt": [
+        "Passer un ticket d'un ___ à l'autre fait perdre des jours."
+      ],
+      "fact": "La loi de Conway lie l'architecture à l'organisation."
     },
     {
       "answer": "SBOM",
-      "clue": "Liste de tous les composants d'un livrable, pour savoir s'il contient une faille.",
-      "alt": ["Software Bill of Materials : la nomenclature d'un logiciel, en quatre lettres."],
-      "fact": "Après la faille Log4Shell, beaucoup d'équipes ont regretté de ne pas en avoir."
+      "clue": "Liste signable de tous les composants d'un livrable.",
+      "alt": [
+        "`syft` en génère une pour une image."
+      ],
+      "fact": "Quand une faille sort, elle dit qui est touché."
     },
     {
-      "answer": "PROGRESSIF",
-      "clue": "Livrer d'abord à 1 %, puis 10 %, puis 100 % des utilisateurs.",
-      "alt": ["Se dit d'un déploiement qui avance par paliers en surveillant les erreurs."],
-      "fact": "On l'arrête automatiquement si le taux d'erreur dépasse un seuil."
+      "answer": "PREFIX",
+      "clue": "Début de nom commun qui regroupe des variables de configuration.",
+      "alt": [
+        "`VITE_` est le ___ des variables exposées au navigateur."
+      ],
+      "fact": "Tout ce qui porte ce préfixe finit public dans le bundle."
+    },
+    {
+      "answer": "APT",
+      "clue": "Gestionnaire de paquets Debian, à nettoyer après usage dans une image.",
+      "alt": [
+        "`___-get install --no-install-recommends`"
+      ],
+      "fact": "Supprimer `/var/lib/apt/lists` dans la même couche allège l'image."
     },
     {
       "answer": "DORA",
-      "clue": "Recherche qui a défini 4 mesures des équipes : fréquence, délai, échecs, reprise.",
-      "alt": ["Ses quatre métriques classent les équipes, de l'élite à la faible performance."],
-      "fact": "Le livre « Accelerate » (2018) en présente les résultats."
+      "clue": "Programme de recherche derrière quatre mesures de la livraison.",
+      "alt": [
+        "Fréquence, délai, taux d'échec et temps de rétablissement : les mesures ___."
+      ],
+      "fact": "Ses études montrent que vitesse et stabilité vont ensemble."
+    },
+    {
+      "answer": "CHOWN",
+      "clue": "Changer le propriétaire d'un fichier copié.",
+      "alt": [
+        "`COPY --___=app:app . /app`"
+      ],
+      "fact": "Un `RUN chown` séparé duplique les fichiers dans une couche."
+    },
+    {
+      "answer": "DOWNTIME",
+      "clue": "Temps d'indisponibilité que les livraisons sans coupure cherchent à annuler.",
+      "alt": [
+        "Zero-___ deployment."
+      ],
+      "fact": "Une migration de base incompatible en cause souvent."
+    },
+    {
+      "answer": "PLATFORM",
+      "clue": "Architecture cible d'une image, comme `linux/arm64`.",
+      "alt": [
+        "`docker build --___ linux/amd64`"
+      ],
+      "fact": "Une image construite sur un Mac récent peut ne pas tourner sur un serveur x86."
+    },
+    {
+      "answer": "RESTORE",
+      "clue": "Récupérer des données ou un cache enregistré plus tôt.",
+      "alt": [
+        "`actions/cache/___` seul, sans sauvegarde."
+      ],
+      "fact": "Une restauration non testée reste une hypothèse."
+    },
+    {
+      "answer": "DEPENDS",
+      "clue": "`____on` : ordre de démarrage des services Compose.",
+      "alt": [
+        "`____on` avec `condition: service_healthy`."
+      ],
+      "fact": "Sans condition de santé, il n'attend pas que la base soit prête."
+    },
+    {
+      "answer": "ENDPOINT",
+      "clue": "URL précise d'un service, qu'une sonde ou un client interroge.",
+      "alt": [
+        "`/actuator/health` : un ___ de santé."
+      ],
+      "fact": "Un endpoint d'administration ne doit pas être public."
+    },
+    {
+      "answer": "NGINX",
+      "clue": "Serveur web souvent placé en reverse proxy devant l'application.",
+      "alt": [
+        "`proxy_pass http://app:8080;` : une ligne de ___."
+      ],
+      "fact": "Il sert aussi les fichiers statiques d'un front construit."
+    },
+    {
+      "answer": "MARKETPLACE",
+      "clue": "Catalogue d'actions où la version doit être épinglée.",
+      "alt": [
+        "L'icône « vérifié » y distingue certains éditeurs."
+      ],
+      "fact": "Épingler sur un SHA complet protège d'une version remplacée."
+    },
+    {
+      "answer": "TRUST",
+      "clue": "Confiance établie entre deux systèmes, sans secret partagé durable.",
+      "alt": [
+        "OIDC : une relation de ___ entre la CI et le cloud."
+      ],
+      "fact": "Le cloud vérifie un jeton signé par la plateforme de CI."
+    },
+    {
+      "answer": "INDENT",
+      "clue": "Décalage qui, en YAML, rattache une clé à son parent.",
+      "alt": [
+        "Un `env:` au mauvais niveau : erreur d'___."
+      ],
+      "fact": "Le fichier reste valide mais ne fait pas ce qu'on croit."
+    },
+    {
+      "answer": "ATTACH",
+      "clue": "Se brancher sur la sortie du processus principal d'un conteneur.",
+      "alt": [
+        "`docker ___ web`"
+      ],
+      "fact": "Contrairement à `exec`, aucun nouveau processus n'est lancé."
     },
     {
       "answer": "LEADTIME",
-      "clue": "Temps entre le commit et sa mise en production.",
-      "alt": ["Chez les meilleures équipes, il se compte en heures, pas en semaines."],
-      "fact": "Le réduire passe par des lots plus petits et des tests automatisés."
+      "clue": "Délai entre un commit et sa mise en production.",
+      "alt": [
+        "La mesure DORA ___ for changes."
+      ],
+      "fact": "Les meilleures équipes la comptent en heures."
     },
     {
-      "answer": "FREQUENCE",
-      "clue": "Combien de fois par jour ou par semaine une équipe met en production.",
-      "alt": ["Celle des déploiements : plus elle est haute, plus chaque mise en ligne est petite."],
-      "fact": "Les équipes d'élite déploient à la demande, plusieurs fois par jour."
+      "answer": "LINUX",
+      "clue": "Noyau dont les namespaces rendent les conteneurs possibles.",
+      "alt": [
+        "Sur macOS, Docker lance une petite VM ___."
+      ],
+      "fact": "Un conteneur n'embarque pas son propre noyau."
     },
     {
-      "answer": "LIVRAISON",
-      "clue": "Continue, elle rend chaque commit validé prêt à partir en un clic.",
-      "alt": ["Différente du déploiement continu : ici, un humain décide quand partir."],
-      "fact": "Jez Humble et David Farley l'ont popularisée dans leur livre de 2010."
+      "answer": "EXEC",
+      "clue": "Lancer une commande dans un conteneur déjà en marche.",
+      "alt": [
+        "`docker ___ -it web sh`"
+      ],
+      "fact": "La forme « exec » du `CMD` évite de passer par un shell."
     },
     {
-      "answer": "ARTEFACT",
-      "clue": "Construit une seule fois, il est promu d'environnement en environnement.",
-      "alt": ["Le .jar ou l'image produite par la CI, gardée avec un numéro."],
-      "fact": "Le reconstruire pour la prod, c'est risquer de livrer autre chose que ce qui a été testé."
+      "answer": "TEST",
+      "clue": "Vérification qui doit passer avant de construire ou publier.",
+      "alt": [
+        "`docker build --target ___`"
+      ],
+      "fact": "Placé avant la publication, il évite de diffuser une image cassée."
     },
     {
-      "answer": "REGISTRE",
-      "clue": "Là où la CI pousse l'image, et d'où la prod la tire.",
-      "alt": ["Docker Hub, GHCR ou Harbor : un dépôt d'images."],
-      "fact": "On peut y lancer un scan de vulnérabilités à chaque nouvelle image."
+      "answer": "COMMENT",
+      "clue": "Ligne précédée de `#` et ignorée au build.",
+      "alt": [
+        "`# syntax=docker/dockerfile:1` ressemble à un ___aire mais règle le build."
+      ],
+      "fact": "La directive `syntax` doit être en première ligne."
     },
     {
-      "answer": "RUNNER",
-      "clue": "Machine de CI qui construit et publie le livrable.",
-      "alt": ["`runs-on` choisit lequel exécute le job de publication."],
-      "fact": "Pour déployer dans un réseau privé, on en installe parfois un à l'intérieur."
+      "answer": "MANUAL",
+      "clue": "Approbation humaine avant la prod, à l'opposé du déploiement continu.",
+      "alt": [
+        "La livraison continue garde une décision ___."
+      ],
+      "fact": "Le déploiement continu, lui, n'en a aucune."
     },
     {
-      "answer": "PROMOTION",
-      "clue": "Faire monter une version déjà testée d'un étage, sans la reconstruire.",
-      "alt": ["Le même tag, de la recette à la prod : rien n'est recompilé."],
-      "fact": "Certains registres la gèrent avec des dépôts séparés : dev, recette, prod."
+      "answer": "KILL",
+      "clue": "Arrêt forcé par SIGKILL, sans laisser le temps de finir.",
+      "alt": [
+        "`docker ___ web`"
+      ],
+      "fact": "`stop` demande d'abord poliment avec SIGTERM."
     },
     {
-      "answer": "PREPROD",
-      "clue": "Dernier environnement où l'on répète la mise en ligne avant le vrai trafic.",
-      "alt": ["Copie de la prod où l'on teste aussi le geste de déploiement lui-même."],
-      "fact": "Y rejouer une migration de base sur des données réalistes évite bien des surprises."
+      "answer": "DELIVERY",
+      "clue": "Livraison continue : toujours prêt à déployer, sur décision humaine.",
+      "alt": [
+        "Continuous ___, à distinguer de Continuous Deployment."
+      ],
+      "fact": "Le livrable est validé à chaque commit."
+    },
+    {
+      "answer": "TEAM",
+      "clue": "Groupe qui porte un service de bout en bout.",
+      "alt": [
+        "Une ___ de deux pizzas."
+      ],
+      "fact": "La règle des deux pizzas est attribuée à Jeff Bezos."
+    },
+    {
+      "answer": "NODE",
+      "clue": "Environnement JavaScript dont l'image officielle existe en variantes slim et alpine.",
+      "alt": [
+        "`FROM ___:22-alpine`"
+      ],
+      "fact": "Lancer `node` directement plutôt que `npm` transmet bien les signaux."
     }
+  ],
+  "layout": [
+    "12 3 across ACTION",
+    "3 2 across TERRAFORM",
+    "5 7 down RECIPE",
+    "10 3 across PHASE",
+    "14 12 down START",
+    "0 0 down INSTALL",
+    "0 8 down SILO",
+    "5 9 across SBOM",
+    "9 7 across PREFIX",
+    "10 5 down APT",
+    "1 5 down DORA",
+    "7 7 across CHOWN",
+    "4 11 down DOWNTIME",
+    "10 3 down PLATFORM",
+    "3 9 down RESTORE",
+    "14 6 across DEPENDS",
+    "11 8 down ENDPOINT",
+    "16 6 across NGINX",
+    "8 0 down MARKETPLACE",
+    "18 8 across TRUST",
+    "12 6 down INDENT",
+    "5 4 down ATTACH",
+    "6 0 across LEADTIME",
+    "12 10 down LINUX",
+    "1 3 down EXEC",
+    "13 0 across TEST",
+    "17 0 across COMMENT",
+    "8 0 across MANUAL",
+    "11 0 across KILL",
+    "1 5 across DELIVERY",
+    "0 10 down TEAM",
+    "1 0 across NODE"
   ]
 }

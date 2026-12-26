@@ -2,7 +2,7 @@
 mot: DEGRADE
 titre: Mode dégradé
 niveau: 3
-voir_aussi: [PALLIER, RESILIENCE, FEATUREFLAG]
+voir_aussi: [PALLIER, RESILIENCE]
 docs:
   - titre: AWS Well-Architected – Graceful degradation
     url: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html

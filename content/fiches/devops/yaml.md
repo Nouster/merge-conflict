@@ -1,7 +1,7 @@
 ---
 mot: YAML
 titre: YAML
-niveau: 2
+niveau: 3
 voir_aussi: [PIPELINE, COMPOSE]
 docs:
   - titre: Spécification YAML

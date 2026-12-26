@@ -2,7 +2,7 @@
 mot: HORIZONTAL
 titre: Scalabilité horizontale
 niveau: 3
-voir_aussi: [VERTICAL, REPLIQUE, SANSETAT]
+voir_aussi: [VERTICAL, REPLIQUE]
 docs:
   - titre: Kubernetes – Horizontal Pod Autoscaling
     url: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/

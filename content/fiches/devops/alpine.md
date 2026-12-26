@@ -2,7 +2,7 @@
 mot: ALPINE
 titre: Alpine Linux
 niveau: 2
-voir_aussi: [DISTROLESS, IMAGE, COUCHE]
+voir_aussi: [IMAGE]
 docs:
   - titre: Alpine Linux – About
     url: https://www.alpinelinux.org/about/

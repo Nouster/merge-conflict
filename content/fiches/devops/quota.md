@@ -2,7 +2,7 @@
 mot: QUOTA
 titre: Quota de ressources
 niveau: 3
-voir_aussi: [NAMESPACE, CGROUP, HPA]
+voir_aussi: [NAMESPACE, HPA]
 docs:
   - titre: Kubernetes – Resource Quotas
     url: https://kubernetes.io/docs/concepts/policy/resource-quotas/

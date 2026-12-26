@@ -1,7 +1,7 @@
 ---
 mot: BASCULE
 titre: Bascule (switch)
-niveau: 2
+niveau: 3
 voir_aussi: [BLUEGREEN]
 docs:
   - titre: Martin Fowler – BlueGreenDeployment

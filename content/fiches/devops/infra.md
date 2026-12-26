@@ -2,7 +2,7 @@
 mot: INFRA
 titre: Infrastructure as Code
 niveau: 3
-voir_aussi: [ENVIRONNEMENT, KUBERNETES]
+voir_aussi: [KUBERNETES]
 docs:
   - titre: HashiCorp – What is Terraform?
     url: https://developer.hashicorp.com/terraform/intro

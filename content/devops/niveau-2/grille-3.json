@@ -4,108 +4,301 @@
   "title": "Écrire un Dockerfile",
   "branch": "build/recette",
   "seed": 3,
-  "dense": true,
   "mystery": {
     "answer": "DOCKERFILE",
-    "clue": "Fichier texte d'instructions, à la racine du projet, lu par `docker build`.",
-    "fact": "Chaque instruction crée une couche : leur ordre change la vitesse des constructions suivantes."
+    "clue": "La recette texte qui décrit, instruction par instruction, comment construire une image.",
+    "fact": "Chaque instruction qui modifie les fichiers ajoute une couche."
   },
   "words": [
     {
-      "answer": "DISTROLESS",
-      "clue": "Base de Google sans shell ni gestionnaire de paquets, juste le runtime.",
-      "alt": ["Moins d'outils dans le conteneur, moins de failles possibles : c'est son principe."],
-      "fact": "Sans shell, impossible de faire `docker exec … sh` : on débogue autrement."
+      "answer": "ATTEST",
+      "clue": "Joindre à un artefact une preuve signée de la façon dont il fut construit.",
+      "alt": [
+        "`actions/___-build-provenance`"
+      ],
+      "fact": "Elle permet de vérifier qu'une image vient bien de votre pipeline."
     },
     {
-      "answer": "RUN",
-      "clue": "Instruction qui exécute une commande pendant la construction.",
-      "alt": ["`___ apt-get update && apt-get install -y curl` : les deux en une seule ligne."],
-      "fact": "Enchaîner les commandes avec `&&` réduit le nombre de couches."
-    },
-    {
-      "answer": "COPY",
-      "clue": "`___ pom.xml .` : place un fichier du poste dans le conteneur en construction.",
-      "alt": ["Instruction préférée à ADD : elle ne fait que transférer des fichiers locaux."],
-      "fact": "ADD sait aussi décompresser des archives et télécharger des URL, d'où des surprises."
-    },
-    {
-      "answer": "CMD",
-      "clue": "`___ [\"java\", \"-jar\", \"app.jar\"]` : commande par défaut, remplaçable au lancement.",
-      "alt": ["Instruction remplacée si l'on tape une commande après `docker run api`."],
-      "fact": "Avec ENTRYPOINT, elle ne fournit plus que les arguments par défaut."
-    },
-    {
-      "answer": "EXPOSE",
-      "clue": "`___ 8080` : documente le port écouté par l'application.",
-      "alt": ["Instruction informative : elle ne publie aucun port toute seule."],
-      "fact": "Il faut toujours `-p 8080:8080` au lancement pour joindre le port depuis l'hôte."
-    },
-    {
-      "answer": "WORKDIR",
-      "clue": "`___ /app` : le dossier courant pour les instructions suivantes.",
-      "alt": ["Comme un `cd`, mais qui crée aussi le dossier s'il n'existe pas."],
-      "fact": "Il évite les `RUN cd … && …` difficiles à lire."
-    },
-    {
-      "answer": "ALPINE",
-      "clue": "Distribution Linux de 5 Mo, base très répandue pour des conteneurs légers.",
-      "alt": ["`eclipse-temurin:21-jre-___` : le suffixe des variantes les plus petites."],
-      "fact": "Elle utilise musl au lieu de glibc, ce qui gêne parfois certains programmes."
-    },
-    {
-      "answer": "PLATEFORME",
-      "clue": "`--platform=linux/arm64` : choisir le processeur visé par la construction.",
-      "alt": ["Construit sur Mac M1, lancé sur un serveur x86 : il faut préciser celle visée."],
-      "fact": "`docker buildx` sait produire plusieurs variantes en une seule commande."
+      "answer": "STDOUT",
+      "clue": "Sortie standard où une application en conteneur doit écrire ses logs.",
+      "alt": [
+        "Les douze facteurs : les logs vont sur ___, pas dans un fichier."
+      ],
+      "fact": "La plateforme se charge ensuite de les collecter."
     },
     {
       "answer": "USER",
-      "clue": "`___ app` : ne plus tourner en root dans le conteneur.",
-      "alt": ["Instruction qui change le compte utilisé pour la suite et au démarrage."],
-      "fact": "Une faille dans une appli lancée en root donne bien plus de pouvoir à l'attaquant."
-    },
-    {
-      "answer": "MULTISTAGE",
-      "clue": "Plusieurs `FROM` : compiler avec le JDK, puis ne garder que le résultat sur un JRE.",
-      "alt": ["Le résultat final ne contient ni Maven ni le code source : juste ce qu'il faut."],
-      "fact": "L'image finale peut passer de 700 Mo à moins de 200 Mo."
-    },
-    {
-      "answer": "DOCKERIGNORE",
-      "clue": "Fichier qui exclut `.git` et `node_modules` du contexte envoyé au build.",
-      "alt": ["Comme un `.gitignore`, mais pour le contexte de `docker build`."],
-      "fact": "Sans lui, un `COPY . .` peut embarquer des secrets ou des gigaoctets inutiles."
-    },
-    {
-      "answer": "IMAGE",
-      "clue": "Résultat de `docker build` : un modèle prêt à lancer.",
-      "alt": ["Taguée `api:1.4`, elle est poussée vers un registre."],
-      "fact": "Elle est immuable : la changer, c'est en construire une nouvelle."
-    },
-    {
-      "answer": "COUCHE",
-      "clue": "Chaque instruction qui modifie les fichiers en ajoute une, empilée sur la précédente.",
-      "alt": ["Strate en lecture seule, partagée par toutes les variantes construites dessus."],
-      "fact": "Supprimer un fichier dans une instruction suivante ne réduit pas la taille : il reste dessous."
+      "clue": "Instruction qui évite de faire tourner le conteneur en root.",
+      "alt": [
+        "`___ 1001`"
+      ],
+      "fact": "Par défaut, un conteneur tourne avec l'utilisateur root."
     },
     {
       "answer": "ENTRYPOINT",
-      "clue": "Instruction fixe : la commande toujours lancée, à qui l'on passe des arguments.",
-      "alt": ["`docker run api --debug` ajoute `--debug` à la commande qu'elle définit."],
-      "fact": "On peut quand même la remplacer, avec une option dédiée de `docker run`."
+      "clue": "Instruction qui fixe le programme lancé, que les arguments complètent.",
+      "alt": [
+        "Avec `CMD`, l'un fixe la commande, l'autre les arguments par défaut."
+      ],
+      "fact": "En forme « shell », les signaux n'atteignent pas l'application."
     },
     {
-      "answer": "CACHE",
-      "clue": "`docker build` le réutilise si rien n'a changé : copier `pom.xml` avant le code l'aide.",
-      "alt": ["Un changement dans une instruction invalide celle-ci et toutes les suivantes."],
-      "fact": "`--no-cache` force à tout reconstruire."
+      "answer": "MULTISTAGE",
+      "clue": "Build en plusieurs `FROM` pour ne garder que le livrable dans l'image finale.",
+      "alt": [
+        "`COPY --from=build` : la signature d'un build ___."
+      ],
+      "fact": "Les outils de compilation restent hors de l'image livrée."
+    },
+    {
+      "answer": "TAR",
+      "clue": "Format des archives que forment les couches d'une image.",
+      "alt": [
+        "`docker save` produit une archive ___."
+      ],
+      "fact": "`docker save` garde les couches, `export` aplatit un conteneur."
+    },
+    {
+      "answer": "USES",
+      "clue": "Clé qui appelle une action ou un workflow réutilisable, là où `run` lance un shell.",
+      "alt": [
+        "`___: ./.github/actions/setup`"
+      ],
+      "fact": "Un workflow réutilisable s'appelle avec elle au niveau du job."
+    },
+    {
+      "answer": "TRIGGER",
+      "clue": "Déclencheur d'une pipeline : push, demande de fusion, horaire ou appel.",
+      "alt": [
+        "GitLab permet de ___ un pipeline depuis un autre."
+      ],
+      "fact": "Trop de déclencheurs font tourner le même code plusieurs fois."
+    },
+    {
+      "answer": "MERGE",
+      "clue": "Fusion qui, sur `main`, déclenche souvent le déploiement.",
+      "alt": [
+        "___ request : le nom GitLab d'une pull request."
+      ],
+      "fact": "Une file de fusion teste le résultat avant de l'intégrer."
     },
     {
       "answer": "TARGET",
-      "clue": "Dossier Maven où le paquet attend d'être copié dans le conteneur.",
-      "alt": ["`--___ build` : choisir l'étape d'une construction en plusieurs étapes."],
-      "fact": "Il faut l'exclure du contexte quand la compilation Maven se fait dans le conteneur."
+      "clue": "Option `docker build --___` qui s'arrête à une étape nommée.",
+      "alt": [
+        "`--___ test` : ne construire que l'étape de test."
+      ],
+      "fact": "Pratique pour avoir une image de développement et une de production."
+    },
+    {
+      "answer": "MATRIX",
+      "clue": "Lancer un même job avec plusieurs combinaisons de versions.",
+      "alt": [
+        "`strategy: ___:`"
+      ],
+      "fact": "`fail-fast` annule les autres combinaisons au premier échec."
+    },
+    {
+      "answer": "LOGS",
+      "clue": "Commande Docker qui affiche les sorties d'un conteneur.",
+      "alt": [
+        "`docker ___ -f web`"
+      ],
+      "fact": "Sans rotation, ces fichiers peuvent remplir le disque."
+    },
+    {
+      "answer": "MANIFEST",
+      "clue": "Fichier qui décrit ce qu'on veut déployer, en YAML.",
+      "alt": [
+        "Une image multi-architecture est une liste de ces ___s."
+      ],
+      "fact": "Il se range dans Git à côté du code."
+    },
+    {
+      "answer": "COMPILER",
+      "clue": "Programme que l'image finale d'un build en étapes n'a plus besoin d'embarquer.",
+      "alt": [
+        "L'étape `builder` le contient, l'image livrée non."
+      ],
+      "fact": "Un binaire Go peut partir dans une image presque vide."
+    },
+    {
+      "answer": "ALERT",
+      "clue": "Signal qui réveille quelqu'un, à distinguer d'un simple log.",
+      "alt": [
+        "___manager les regroupe et les route."
+      ],
+      "fact": "On alerte sur les symptômes plus que sur les causes."
+    },
+    {
+      "answer": "SKIP",
+      "clue": "Sauter une étape ou un run, sans le faire échouer.",
+      "alt": [
+        "`[___ ci]` dans un message de commit."
+      ],
+      "fact": "Un job sauté compte comme réussi pour les checks obligatoires."
+    },
+    {
+      "answer": "CHECK",
+      "clue": "Vérification obligatoire avant fusion dans une branche protégée.",
+      "alt": [
+        "Status ___ : vert ou rouge sur la demande."
+      ],
+      "fact": "Il faut le déclarer obligatoire dans les règles de branche."
+    },
+    {
+      "answer": "STAGING",
+      "clue": "Dernier environnement avant la production, nourri de données factices.",
+      "alt": [
+        "`environment: ___` : sans approbation, contrairement à la prod."
+      ],
+      "fact": "Y tester la migration évite les mauvaises surprises."
+    },
+    {
+      "answer": "TOKEN",
+      "clue": "Secret de courte durée préférable à un mot de passe en CI.",
+      "alt": [
+        "OIDC échange une identité contre un ___ temporaire."
+      ],
+      "fact": "Plus sa durée est courte, moins une fuite coûte."
+    },
+    {
+      "answer": "UPDATE",
+      "clue": "Proposer une version plus récente d'une dépendance, ce que fait Dependabot.",
+      "alt": [
+        "`helm repo ___`"
+      ],
+      "fact": "Des mises à jour régulières évitent les grands sauts risqués."
+    },
+    {
+      "answer": "IMAGE",
+      "clue": "Modèle en lecture seule, dont le conteneur est l'instance vivante.",
+      "alt": [
+        "`docker pull` en télécharge une."
+      ],
+      "fact": "Elle est faite de couches empilées et partagées."
+    },
+    {
+      "answer": "PING",
+      "clue": "Test réseau le plus simple : la machine répond-elle ?",
+      "alt": [
+        "`___ db` depuis un conteneur : le nom se résout-il ?"
+      ],
+      "fact": "Beaucoup de réseaux bloquent ce message sans que le service soit mort."
+    },
+    {
+      "answer": "MIGRATION",
+      "clue": "Changement versionné du schéma d'une base, livré avec le code.",
+      "alt": [
+        "`flyway migrate` applique chaque ___."
+      ],
+      "fact": "La rendre compatible avec l'ancienne version permet de revenir en arrière."
+    },
+    {
+      "answer": "CVE",
+      "clue": "Identifiant public d'une faille de sécurité connue.",
+      "alt": [
+        "`___-2021-44228` : Log4Shell."
+      ],
+      "fact": "Les scanners d'images comparent vos paquets à ces identifiants."
+    },
+    {
+      "answer": "HTTP",
+      "clue": "Protocole de la sonde qui attend un code 2xx ou 3xx.",
+      "alt": [
+        "`httpGet` : une sonde Kubernetes en ___."
+      ],
+      "fact": "Un code 503 retire l'instance du trafic."
+    },
+    {
+      "answer": "ARGOCD",
+      "clue": "Outil GitOps qui synchronise un cluster depuis un dépôt Git.",
+      "alt": [
+        "Son interface montre « Synced » ou « OutOfSync »."
+      ],
+      "fact": "Il tire les changements au lieu de les recevoir d'une pipeline."
+    },
+    {
+      "answer": "LINT",
+      "clue": "Vérification statique qui vaut aussi pour les Dockerfile et les workflows.",
+      "alt": [
+        "Hadolint le fait pour un Dockerfile."
+      ],
+      "fact": "actionlint repère les erreurs d'un workflow avant le push."
+    },
+    {
+      "answer": "VARIABLE",
+      "clue": "Valeur non secrète réglable par environnement, contrairement à un secret.",
+      "alt": [
+        "`vars.API_URL` lit une ___ de dépôt."
+      ],
+      "fact": "Elle s'affiche en clair dans les logs."
+    },
+    {
+      "answer": "ROOT",
+      "clue": "Utilisateur tout-puissant, à éviter dans un conteneur.",
+      "alt": [
+        "`USER 0` désigne ___."
+      ],
+      "fact": "Un échappement de conteneur avec lui compromet l'hôte."
+    },
+    {
+      "answer": "LEAN",
+      "clue": "Démarche des petits lots et du flux continu, héritée de l'industrie.",
+      "alt": [
+        "Limiter le travail en cours est un principe ___."
+      ],
+      "fact": "Un petit lot se teste et s'annule plus facilement."
+    },
+    {
+      "answer": "SSL",
+      "clue": "Nom historique encore porté par des options : le protocole réel est TLS.",
+      "alt": [
+        "`openssl` : la boîte à outils au nom hérité de ___."
+      ],
+      "fact": "SSL 3.0 a été retiré en 2015."
+    },
+    {
+      "answer": "CMD",
+      "clue": "Instruction qui donne la commande par défaut, remplaçable au lancement.",
+      "alt": [
+        "`docker run image sh` remplace ce que dit ___."
+      ],
+      "fact": "Seule la dernière du Dockerfile compte."
     }
+  ],
+  "layout": [
+    "1 4 down ATTEST",
+    "6 3 across STDOUT",
+    "8 5 across USER",
+    "8 7 down ENTRYPOINT",
+    "17 1 across MULTISTAGE",
+    "6 8 down TAR",
+    "8 5 down USES",
+    "3 4 across TRIGGER",
+    "0 7 down MERGE",
+    "13 10 down TARGET",
+    "0 7 across MATRIX",
+    "5 6 down LOGS",
+    "10 0 across MANIFEST",
+    "15 3 across COMPILER",
+    "7 8 across ALERT",
+    "9 9 across SKIP",
+    "5 10 down CHECK",
+    "6 3 down STAGING",
+    "0 9 down TOKEN",
+    "13 6 across UPDATE",
+    "9 11 down IMAGE",
+    "12 0 across PING",
+    "6 1 down MIGRATION",
+    "4 2 across CVE",
+    "6 12 down HTTP",
+    "0 2 down ARGOCD",
+    "7 0 across LINT",
+    "1 0 across VARIABLE",
+    "14 4 down ROOT",
+    "11 9 across LEAN",
+    "9 9 down SSL",
+    "16 1 down CMD"
   ]
 }

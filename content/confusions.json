@@ -231,32 +231,6 @@
       "memo": "ordre d'exécution : `WHERE` → `GROUP BY` → `HAVING`. WHERE trie les **lignes**, HAVING les **paquets**."
     },
     {
-      "theme": "devops",
-      "words": [
-        "IMAGE",
-        "CONTENEUR"
-      ],
-      "def": {
-        "IMAGE": "**Modèle en lecture seule** (système, dépendances, code), construit une fois avec `docker build`.",
-        "CONTENEUR": "**Instance qui tourne**, démarrée à partir d'une image, avec sa propre couche modifiable."
-      },
-      "extra": {
-        "label": "combien ?",
-        "IMAGE": "Une image peut lancer **autant de conteneurs** qu'on veut.",
-        "CONTENEUR": "Chaque conteneur a **son propre état** ; le supprimer ne touche pas l'image."
-      },
-      "code": {
-        "label": "commande",
-        "IMAGE": [
-          "docker build -t api:1.0 ."
-        ],
-        "CONTENEUR": [
-          "docker run -d api:1.0"
-        ]
-      },
-      "memo": "image = la **classe**, conteneur = l'**objet** : `docker run` fait le `new`."
-    },
-    {
       "theme": "patterns",
       "words": [
         "DECORATEUR",

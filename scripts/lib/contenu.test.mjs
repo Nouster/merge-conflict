@@ -13,7 +13,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
   const shared = Object.fromEntries([...where].filter(([, l]) => l.length > 1).map(([a, l]) => [a, l.sort()]));
   assert.deepEqual(shared, {
     // Spring Boot niveaux suivants : vocabulaire vu sous un autre angle (le framework, pas le concept général)
-    RUNNER: ["devops-2", "git-1-3", "spring-3"],
+    RUNNER: ["git-1-3", "spring-3"],
     PROBE: ["devops-3", "spring-3-5"],
     TRACE: ["devops-3", "spring-3-2"],
     CONFIGMAP: ["devops-3-2", "spring-3-5"],
@@ -57,11 +57,9 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     FIXTURE: ["spring-2-5", "tests-2"],
     JUNIT: ["spring-2-5", "tests-1"],
     // Spring Boot niveau 1 : le vocabulaire de Spring, vu sous un autre angle (le framework, pas le concept général)
-    ARTEFACT: ["devops-2", "spring-1"],
     MAVEN: ["devops-2", "spring-1"],
-    YAML: ["devops-2", "spring-1-4"],
-    ENVIRONNEMENT: ["devops-2", "spring-1-4"],
-    MAPPING: ["devops-2-4", "spring-1-3"],
+    YAML: ["devops-3-2", "spring-1-4"],
+    MAPPING: ["devops-3-2", "spring-1-3"],
     SERVICE: ["devops-3-2", "patterns-1", "spring-1-2"],
     DATASOURCE: ["iac-2-5", "spring-1-5"],
     CONTEXTE: ["patterns-2-2", "spring-1"],
@@ -72,8 +70,8 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     ACTUATOR: ["securite-3-5", "spring-1-4"],
     TOMCAT: ["spring-1", "web-2-4"],
     ANNOTATION: ["spring-1", "tests-1"],
-    SCAN: ["spring-1-2", "sql-3-4"],
-    ENDPOINT: ["spring-1-3", "web-2"],
+    SCAN: ["devops-2-4", "spring-1-2", "sql-3-4"],
+    ENDPOINT: ["devops-2-5", "spring-1-3", "web-2"],
     REST: ["spring-1-3", "web-2"],
     JSON: ["spring-1-3", "web-1"],
     STATUT: ["spring-1-3", "web-1"],
@@ -89,7 +87,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     NULL: ["devops-1-4", "patterns-1-4", "poo-1-2", "sql-2"],
     PARAMETRE: ["poo-1-2", "tests-2"],
     TYPE: ["poo-1-2", "sql-1"],
-    VARIABLE: ["devops-2", "poo-1-2"],
+    VARIABLE: ["devops-2-3", "poo-1-2"],
     // #178 Git niveau 1 : vocabulaire de base déjà vu sous un autre angle (SQL, Web/API, IaC, Sécurité, DevOps, POO)
     ALIAS: ["git-1-3", "poo-3-3", "sql-2"],
     HOTE: ["git-2-4", "iac-1"],
@@ -139,7 +137,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     // #615 Git niveau 1 en grilles croisées : le même mot sous l'angle de Git et des forges (option, compte, ticket, réglage)
     PIPELINE: ["devops-1", "git-1-3"],
     JOB: ["devops-1-5", "git-1-3"],
-    IMAGE: ["devops-2", "git-1-5"],
+    IMAGE: ["devops-2-3", "git-1-5"],
     SHELL: ["devops-1-4", "git-1", "iac-3"],
     LINT: ["devops-1-4", "git-1", "tests-3"],
     VERSIONING: ["git-1", "web-2"],
@@ -151,10 +149,10 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     EXPIRATION: ["git-1-4", "securite-2-3"],
     TEST: ["devops-1-2", "git-1-5", "tests-3-2"],
     STAGING: ["devops-1-4", "git-1-5", "iac-3-3"],
-    TRIGGER: ["git-1-5", "sql-3"],
+    TRIGGER: ["devops-2-3", "git-1-5", "sql-3"],
     GROUP: ["git-1-5", "sql-2-2"],
     FILES: ["git-1-5", "iac-2-3"],
-    ROOT: ["git-1-5", "iac-2-5"],
+    ROOT: ["devops-2-3", "git-1-5", "iac-2-5"],
     // #615 Git niveau 1 en grilles croisées : le même mot sous l'angle de Git et des forges (option, compte, ticket, réglage)
     ALL: ["git-1-5", "iac-1-3"],
     SNAPSHOT: ["devops-1-2", "git-1-2", "tests-3-5"],
@@ -163,8 +161,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     // #615 Design patterns niveau 1 en grilles croisées : le même mot sous l'angle de la conception
     TARGET: ["devops-1-2", "patterns-1"],
     PLUGIN: ["devops-1-4", "patterns-1-3"],
-    COPY: ["devops-2-3", "patterns-1-5"],
-    ATTACH: ["devops-2-4", "patterns-1-5"],
+    ATTACH: ["devops-2-5", "patterns-1-5"],
     TREE: ["git-1", "patterns-1-5"],
     SWITCH: ["git-1-2", "patterns-1-2"],
     PULL: ["git-1-2", "patterns-1-4"],
@@ -260,6 +257,24 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     VERIFY: ["devops-1", "tests-2"],
     WIKI: ["devops-1-4", "git-1-2"],
     WRAPPER: ["devops-1", "patterns-1-4"],
+    // #615 DevOps, grilles croisées : le même mot sous l'angle de la chaîne de livraison
+    ADD: ["devops-2-4", "git-1-5"],
+    ARGOCD: ["devops-2-3", "iac-3-4"],
+    AUDIT: ["devops-2", "sql-3-5"],
+    CDN: ["devops-2-2", "web-3"],
+    CHECKOUT: ["devops-2-4", "git-1-3"],
+    CLIENT: ["devops-2-4", "patterns-1-3"],
+    CVE: ["devops-2-3", "securite-2"],
+    INJECT: ["devops-2-2", "patterns-1-5"],
+    MIGRATION: ["devops-2-3", "sql-3"],
+    NEVER: ["devops-2", "tests-2-2"],
+    PING: ["devops-2-3", "iac-1"],
+    PROPERTIES: ["devops-2-4", "spring-1"],
+    RECIPE: ["devops-2-5", "patterns-1-2"],
+    REMOVE: ["devops-2", "git-1"],
+    RESTORE: ["devops-2-5", "git-1-5"],
+    SYNC: ["devops-2-2", "patterns-1-4"],
+    TERRAFORM: ["devops-2-5", "iac-1"],
   });
 });
 

@@ -1,7 +1,7 @@
 ---
 mot: CONTENEUR
 titre: Conteneur
-niveau: 2
+niveau: 3
 voir_aussi: [DOCKER, IMAGE, ORCHESTRATION, VOLUME]
 docs:
   - titre: Documentation Docker – What is a container?

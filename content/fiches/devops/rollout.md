@@ -1,8 +1,8 @@
 ---
 mot: ROLLOUT
 titre: Rollout
-niveau: 2
-voir_aussi: [PROGRESSIF]
+niveau: 3
+voir_aussi: [ATTEST, PROVISION, TRIVY]
 docs:
   - titre: "Kubernetes – Deployments : rolling update"
     url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
