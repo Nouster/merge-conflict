@@ -2,7 +2,7 @@
 mot: PROPRIETE
 titre: Propriété
 niveau: 2
-voir_aussi: [ENTITE, DOMAINE, COLONNE]
+voir_aussi: [ENTITE, DOMAINE]
 docs:
   - titre: Wikipédia – Modèle entité-association
     url: https://fr.wikipedia.org/wiki/Mod%C3%A8le_entit%C3%A9-association
