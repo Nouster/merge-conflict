@@ -1,7 +1,7 @@
 ---
 mot: LINT
 titre: Linter
-niveau: 3
+niveau: 1
 voir_aussi: [SONAR, REFACTORING, BDD]
 docs:
   - titre: Checkstyle

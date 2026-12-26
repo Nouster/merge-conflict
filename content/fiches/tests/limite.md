@@ -2,7 +2,7 @@
 mot: LIMITE
 titre: Valeur limite
 niveau: 2
-voir_aussi: [BORD, EQUIVALENCE, CAS]
+voir_aussi: [BORD, EQUIVALENCE]
 docs:
   - titre: ISTQB – Glossaire (analyse des valeurs limites)
     url: https://glossary.istqb.org/

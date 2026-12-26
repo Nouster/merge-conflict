@@ -2,7 +2,7 @@
 mot: GRAINE
 titre: Graine (seed)
 niveau: 2
-voir_aussi: [ALEATOIRE, REPRODUCTIBLE, FLAKY]
+voir_aussi: [ALEATOIRE, FLAKY]
 docs:
   - titre: Documentation Java – Random(long seed)
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Random.html#%3Cinit%3E(long)

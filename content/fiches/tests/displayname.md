@@ -2,7 +2,7 @@
 mot: DISPLAYNAME
 titre: "@DisplayName"
 niveau: 1
-voir_aussi: [NOMMAGE, RAPPORT]
+voir_aussi: [RAPPORT]
 docs:
   - titre: JUnit 5 – Noms d'affichage
     url: https://junit.org/junit5/docs/current/user-guide/#writing-tests-display-names

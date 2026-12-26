@@ -1,7 +1,7 @@
 ---
 mot: ROUGE
 titre: Rouge (TDD)
-niveau: 1
+niveau: 2
 voir_aussi: [VERT, ECHEC, ASSERTION]
 docs:
   - titre: Martin Fowler – Test Driven Development
