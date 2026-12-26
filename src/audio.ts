@@ -19,7 +19,7 @@ export type { SoundSettings } from "./soundcore";
 const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
 const MASTER = 0.5;
 
-export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "lint" | "merge" | "pt" | "rise" | "end" | "checks" | "promo" | "lvmerge" | "tagline" | "cherry" | "gold" | "cherry" | "gold"
+export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "lint" | "merge" | "pt" | "rise" | "end" | "checks" | "promo" | "lvmerge" | "tagline" | "cherry" | "gold"
   // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis

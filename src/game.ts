@@ -6,6 +6,7 @@ import { LockedWord, type ConflictMarks } from "./lockedword";
 import { button } from "./button";
 import { cherryPick, type Pick } from "./depcore";
 import { END_MS, LAND_MS, depShot, type DepShot } from "./depfx";
+import { goldHit } from "./goldfx";
 import { active } from "./setupkit";
 import type { DuelHud } from "./duel";
 import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
@@ -1688,7 +1689,7 @@ export class Game {
     if (links.length) this.say(`${this.live.textContent} Merge de ${links.length} commit${links.length > 1 ? "s" : ""} : bonus ${linkPts}.`);
   }
 
-  // ───────────────────────────── #585 cherry-pick et courant doré
+  // ───────────────────────────── #585 cherry-pick et #638 cases dorées
 
   private depUntil = 0;
   private depTimers: number[] = [];
@@ -1709,10 +1710,11 @@ export class Game {
     this.depTimers.push(window.setTimeout(() => this.root.isConnected && fn(), ms));
   }
 
-  /** Après un mot juste, et après sa cascade : la lettre offerte, puis le courant doré. */
+  /** Après un mot juste : les cases dorées réagissent tout de suite ; la lettre offerte attend la cascade. */
   private playDeps(w: WordState, mult: number, start: number) {
     const still = reducedMotion();
-    let at = still ? 0 : start;
+    const at = still ? 0 : start;
+    this.goldHits(w, still);
     const pick = cherryPick<WordState>(w, this.words.filter((x) => !this.lock?.closed(x)), ficheData(w.theme, w.answer)?.voirAussi ?? [], {
       combo: mult,
       given: [...this.cells.values()].filter((c) => c.gift).length,
@@ -1720,16 +1722,22 @@ export class Game {
       answerAt: (k) => this.cells.get(k)!.answer,
       valueAt: (k) => this.cells.get(k)!.value,
     });
-    if (pick) {
-      this.cherry(w, pick, at, still);
-      at += still ? 0 : LAND_MS.cherry;
-    }
-    // Le dernier mot a déjà sa fête : les cases dorées s'y allument toutes
-    const gold = this.mysteryFound || this.words.every((x) => x.solved) ? undefined : w.cells.map((k) => this.cells.get(k)!).find((c) => c.mystery.length && !c.words.some((i) => i !== w.index && this.words[i].solved));
-    if (gold && !still) {
-      this.depLater(at, () => this.shoot({ kind: "gold", src: gold.el, dst: gold.el, gold: gold.el, letter: gold.answer, goldLetter: gold.answer, ref: "", letters: [gold.el], hi: 0 }, false));
-      this.depUntil = Math.max(this.depUntil, performance.now() + at + END_MS.gold);
-    }
+    if (pick) this.cherry(w, pick, at, still);
+  }
+
+  /** #638 Chaque case dorée que ce mot vient d'allumer ; au dernier mot, la vague dorée suffit. */
+  private goldHits(w: WordState, still: boolean) {
+    if (this.mysteryFound || this.words.every((x) => x.solved)) return;
+    const golds = [...this.cells.values()].filter((c) => c.mystery.length);
+    const fresh = w.cells
+      .map((k, i) => ({ c: this.cells.get(k)!, i }))
+      .filter(({ c }) => c.mystery.length && !c.words.some((j) => j !== w.index && this.words[j]!.solved));
+    let rank = golds.filter((c) => this.isAcquired(c.key)).length - fresh.length;
+    const target = this.mergeChip?.getBoundingClientRect().width ? this.mergeChip : this.mysteryBox;
+    fresh.forEach(({ c, i }, n) => {
+      rank++;
+      this.depStops.push(goldHit({ el: c.el, target, world: active("cascade"), delay: still ? 0 : i * STEP + RUN + n * 60, rank, last: rank === golds.length }, still));
+    });
   }
 
   private cherry(source: WordState, { word, cell: key, letter }: Pick<WordState>, at: number, still: boolean) {
@@ -1749,10 +1757,10 @@ export class Game {
       this.offScreenChip(word, cell, ref);
     };
     this.depLater(at, () => {
-      this.shoot({ kind: "cherry", src: from.el, dst: cell.el, gold: from.el, letter, goldLetter: letter, ref, letters: source.cells.map((k) => this.cells.get(k)!.el), hi }, still);
-      this.depLater(still ? 0 : LAND_MS.cherry, land);
+      this.shoot({ src: from.el, dst: cell.el, letter, ref, letters: source.cells.map((k) => this.cells.get(k)!.el), hi }, still);
+      this.depLater(still ? 0 : LAND_MS, land);
     });
-    if (!still) this.depUntil = Math.max(this.depUntil, performance.now() + at + END_MS.cherry);
+    if (!still) this.depUntil = Math.max(this.depUntil, performance.now() + at + END_MS);
   }
 
   private shoot(shot: Omit<DepShot, "world" | "wrap" | "target">, still: boolean) {

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { climb, giftCell, plan, sounds } from "./dependances-helpers";
+import { animations, climb, giftCell, goldWord, plan, sounds, spyAnimations } from "./dependances-helpers";
 import { open, solveWord } from "./helpers";
 
 // #585 Cherry-pick et courant doré
@@ -27,13 +27,28 @@ for (const world of WORLDS)
     expect(errors).toEqual([]);
   });
 
-test("une case dorée trouvée envoie le courant au merge final", async ({ page }) => {
-  const gold = p.g.mystery.cells[0];
-  const word = p.g.words.find((w) => (w.dir === "across" ? w.row === gold[0] && gold[1] >= w.col && gold[1] < w.col + w.answer.length : w.col === gold[1] && gold[0] >= w.row && gold[0] < w.row + w.answer.length))!;
-  await open(page, p.g);
-  await solveWord(page, p.g, word);
-  await expect(page.locator('.dep-fx[data-fx="gold"]')).toHaveCount(1);
-  expect(await sounds(page)).toContain("gold");
+for (const world of WORLDS)
+  test(`${world} : la case dorée trouvée s'enfonce et merge final répond, sans trajet`, async ({ page }) => {
+    if (world !== "git") await plug(page, world);
+    await spyAnimations(page);
+    await open(page, p.g);
+    await solveWord(page, p.g, goldWord(p.g));
+    await expect.poll(() => animations(page)).toContain("gold-cell");
+    await expect.poll(() => animations(page)).toContain("gold-target");
+    await expect(page.locator("canvas.dep-fx")).toHaveCount(0);
+    expect(await sounds(page)).toContain("gold");
+  });
+
+test.describe("case dorée, animations réduites", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("un éclat sur la case seule, avec le son", async ({ page }) => {
+    await spyAnimations(page);
+    await open(page, p.g);
+    await solveWord(page, p.g, goldWord(p.g));
+    await expect.poll(() => animations(page)).toContain("gold-flash");
+    expect(await animations(page)).not.toContain("gold-target");
+    expect(await sounds(page)).toContain("gold");
+  });
 });
 
 test("la lettre offerte reste après un rechargement", async ({ page }) => {
