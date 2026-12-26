@@ -19,19 +19,19 @@ const noStar = async (page: Page, where: string) => {
 };
 
 test("accueil : petits checks sur le git graph, détail du niveau et règles", async ({ page }) => {
-  await seed(page);
+  await seed(page, Object.fromEntries(Object.entries(progress).map(([k, v]) => [k.replace("poo", "git"), v])) as typeof progress);
   await page.goto("./#/");
-  await page.locator(".gg-sum").click(); // #262 la grille déjà jouée du niveau POO sont repliées sous « ✓ 3 grilles jouées » (#288 le test ne dépend plus du nombre de grilles des autres branches)
-  for (const [id, n] of [["poo/1", 3], ["poo/1/2", 2], ["poo/1/3", 1]] as const) {
+  await page.locator(".gg-sum").click(); // #262 la grille déjà jouée du niveau Git sont repliées sous « ✓ 3 grilles jouées » (#288 le test ne dépend plus du nombre de grilles des autres branches)
+  for (const [id, n] of [["git/1", 3], ["git/1/2", 2], ["git/1/3", 1]] as const) {
     const row = page.locator(`.gitgraph a.level[href="#/${id}"] .checks`);
     await expect(row).toHaveAttribute("aria-label", `${n} check${n > 1 ? "s" : ""} sur 3`);
     await expect(row.locator(".mck")).toHaveCount(3);
     await expect(row.locator(".mck.on")).toHaveCount(n);
     await expect(row.locator(".mck.on svg.ck path")).toHaveCount(n);
   }
-  await expect(page.locator('.gitgraph a.level[href="#/poo/1/4"] .checks')).toHaveCount(0); // pas encore joué
+  await expect(page.locator('.gitgraph a.level[href="#/git/1/4"] .checks')).toHaveCount(0); // pas encore joué
   // panneau de détail (ordinateur)
-  await page.locator('.gitgraph a.level[href="#/poo/1/2"]').click();
+  await page.locator('.gitgraph a.level[href="#/git/1/2"]').click();
   await expect(page.locator(".gg-detail")).toContainText("2/3 checks · record 980 · 1 partie");
   await expect(page.locator(".gg-detail .checks .mck.on")).toHaveCount(2);
   // règles (#174 dans git help)

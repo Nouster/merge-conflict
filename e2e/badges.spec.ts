@@ -58,10 +58,10 @@ test("toute la branche mergée : les trois stickers, dont l'écusson Owner", asy
   await expect(page.getByRole("img", { name: "Owner · feature/poo", exact: true })).toBeVisible();
 });
 
-test("détail d'un niveau : « ◉ Badge Reviewer de POO : encore K grilles »", async ({ page }) => {
-  await seed(page, done(levelIds("poo", 1)));
+test("détail d'un niveau : « ◉ Badge Reviewer de Git : encore K grilles »", async ({ page }) => {
+  await seed(page, done(levelIds("git", 1)));
   await page.goto("./#/");
-  await expect(page.locator(".gg-detail")).toContainText(/◉ Badge Reviewer de POO : encore \d+ grilles?/);
+  await expect(page.locator(".gg-detail")).toContainText(/◉ Badge Reviewer de Git : encore \d+ grilles?/);
 });
 
 test("git reset --hard efface aussi les stickers", async ({ page }) => {

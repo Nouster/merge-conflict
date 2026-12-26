@@ -10,6 +10,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: From a ×3 combo, a word you find can cherry-pick a free letter into a related word of the same grid (3 letters per grid at most)
 - feat: Finding a golden cell sends a current to the merge final button. Both effects and their sounds follow the Cascade chip of your Setup
 - fix: After the tutorial, the last hint just closes so you can look at the branches before picking a grid
+- fix: Git is now the first branch, so you carry on where the tutorial left off
 
 ## v2.5.0 · Promotion Exams & New Worlds
 
