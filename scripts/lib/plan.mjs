@@ -30,7 +30,8 @@ export function shortages(grids, notions, count, maxUses = MAX_APPEARANCES) {
 
 /**
  * grids : grilles du contenu d'une seule branche (readContentGrids). count : mots par grille.
- * notions : [{ mot, niveau, grappe?, voisins?, confusables? }], celles des grilles actuelles par défaut. Croiser deux mots d'une
+ * notions : [{ mot, niveau, statut?, grappe?, voisins?, confusables? }], celles des grilles actuelles par défaut. Celles de
+ *   statut « nouvelle » cèdent la place aux autres s'il n'y en a pas pour toutes. Croiser deux mots d'une
  *   même `grappe` ou `voisins` est un plus, croiser deux `confusables` est évité.
  * only : ne composer que ce niveau ; les autres grilles déjà croisées (champ `layout`) comptent alors dans les apparitions.
  * steps : essais par grille. tries : passages au plus ; chacun repart du meilleur, tant qu'une grille est sous la cible.
@@ -42,8 +43,9 @@ export function planBranch(grids, { count, notions = gridNotions(grids), only, m
   if (short.length) throw new Error(short.join("\n"));
   const used = new Map();
   for (const g of grids) if (!todo.includes(g)) for (const { answer } of readLayout(g.src.layout)) used.set(answer, (used.get(answer) ?? 0) + 1);
+  const last = todo.some((g) => g.level === Math.max(...grids.map((x) => x.level))); // avant, une notion peut encore attendre le niveau suivant
   const words = notions.map((n) => ({
-    answer: n.mot, level: n.niveau, used: used.get(n.mot), avoid: n.confusables,
+    answer: n.mot, level: n.niveau, used: used.get(n.mot), must: last && n.statut !== "nouvelle", avoid: n.confusables,
     related: [...(n.voisins ?? []), ...(n.grappe ? notions.filter((x) => x !== n && x.grappe === n.grappe).map((x) => x.mot) : [])],
   }));
   const goals = todo.map((g) => ({
@@ -52,7 +54,7 @@ export function planBranch(grids, { count, notions = gridNotions(grids), only, m
   const below = (list) => list.reduce((n, g) => n + g.errors.length, 0);
   let found = composeGrids(words, goals, seed, { maxUses, steps });
   for (let k = 1; k < tries && below(found); k++) {
-    const next = composeGrids(words, goals.map((g, i) => ({ ...g, from: found[i].placed })), seed + k * 7919, { maxUses, steps });
+    const next = composeGrids(words, goals.map((g, i) => ({ ...g, from: found[i].placed, turns: found[i].errors.length ? 4 : 1 })), seed + k * 7919, { maxUses, steps });
     if (below(next) < below(found)) found = next;
   }
 

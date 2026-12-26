@@ -79,8 +79,9 @@ const S = CROSSED.maxCols + 2;
 const ACROSS = 0, DOWN = 1;
 const STEP = [1, S];
 
-/** Poids de la note d'une grille ; un croisement vaut 10. `first`, `last` : première et dernière apparition permise d'un mot. */
-const WEIGHT = { cross: 10, missing: 60, isolated: 25, standard: 25, hub: 40, first: 20, last: -5, special: 80, letter: 50, fill: 100, related: 2, avoid: 6 };
+/** Poids de la note d'une grille ; un croisement vaut 10. `first`, `last` : première et dernière apparition permise d'un mot,
+ * `must` : première apparition d'un mot qui ne doit pas se perdre. */
+const WEIGHT = { cross: 10, missing: 60, isolated: 25, standard: 25, hub: 40, first: 20, must: 50, last: -5, special: 80, letter: 50, fill: 100, related: 2, avoid: 6 };
 /** Marge visée au-dessus des minimums de remplissage et de croisements. */
 const MARGIN = { fill: 0.01, crossings: 2 };
 
@@ -274,12 +275,13 @@ function change(s, pool, index, goal, rand) {
 
 /**
  * Compose plusieurs grilles ensemble, en puisant dans la même réserve de mots.
- * words : [{ answer, level?, used?, related?, avoid? }] ; `level` : jamais dans une grille d'un niveau plus bas, `used` : apparitions déjà
- *   prises ailleurs, `related` : réponses de la même famille,
+ * words : [{ answer, level?, used?, must?, related?, avoid? }] ; `level` : jamais dans une grille d'un niveau plus bas, `used` : apparitions déjà
+ *   prises ailleurs, `must` : à placer dans au moins une grille, `related` : réponses de la même famille,
  *   `avoid` : réponses faciles à confondre, à ne pas croiser.
- * grids : [{ count, level?, grid?, mystery?, banned?, wants?, from?, specials? }] ; level et grid fixent les mots réservés (cases
+ * grids : [{ count, level?, grid?, mystery?, banned?, wants?, from?, turns?, specials? }] ; level et grid fixent les mots réservés (cases
  *   spéciales, mot verrouillé), `mystery` : merge final dont les lettres doivent être présentes, `banned` : réponses interdites,
- *   `wants` : intérêt de certains mots (Map réponse → valeur, 10 = un croisement), `from` : placement de départ, à améliorer.
+ *   `wants` : intérêt de certains mots (Map réponse → valeur, 10 = un croisement), `from` : placement de départ, à améliorer,
+ *   `turns` : part des essais par rapport aux autres grilles (1 par défaut).
  * maxUses : apparitions d'un mot au plus. steps : essais par grille.
  * Renvoie une grille { width, height, placed, errors } par demande ; `errors` est vide si elle atteint la cible.
  */
@@ -303,7 +305,7 @@ export function composeGrids(words, grids, seed, { maxUses = 1, steps = 3000, ma
       const elsewhere = uses[w] - (s.start[w] >= 0 ? 1 : 0);
       if (elsewhere >= maxUses) continue;
       goal.free.push(w);
-      goal.wants[w] = goal.base[w] + (maxUses === 1 ? 0 : elsewhere === 0 ? WEIGHT.first : elsewhere === maxUses - 1 ? WEIGHT.last : 0);
+      goal.wants[w] = goal.base[w] + (maxUses === 1 ? 0 : elsewhere === 0 ? (words[w].must ? WEIGHT.must : WEIGHT.first) : elsewhere === maxUses - 1 ? WEIGHT.last : 0);
     }
   };
   const count = (s, by) => { for (const w of s.placed) uses[w] += by; };
@@ -322,10 +324,11 @@ export function composeGrids(words, grids, seed, { maxUses = 1, steps = 3000, ma
     count(s, 1);
     return s;
   });
+  const order = grids.flatMap((g, i) => Array(g.turns ?? 1).fill(i));
   let total = 0, best = [...now], bestTotal = 0; // gain depuis le départ
   for (let step = 0, all = steps * grids.length; step < all; step++) {
     const heat = hot * (1 - step / all) + 0.5;
-    const g = Math.floor(rand() * grids.length), goal = goals[g], s = now[g];
+    const g = order[Math.floor(rand() * order.length)], goal = goals[g], s = now[g];
     if (!s.placed.length) continue;
     share(goal, s);
     const next = change(s, pool, index, goal, rand);

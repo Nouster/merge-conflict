@@ -35,12 +35,12 @@ Les grilles d'un niveau sont composées **ensemble** : elles se partagent les no
 | Option | Rôle | Par défaut |
 |---|---|---|
 | `--level` | ne composer que ce niveau ; les grilles des autres niveaux qui ont déjà un `layout` comptent dans les apparitions. Faire le 1, puis le 2, puis le 3 | tous les niveaux |
-| `--notions` | réserve de notions, `{ "notions": [{ "mot", "niveau", "grappe", "confusables" }] }` | les notions des grilles actuelles |
+| `--notions` | réserve de notions, `{ "notions": [{ "mot", "niveau", "statut", "grappe", "confusables" }] }` | les notions des grilles actuelles |
 | `--words` | mots par grille | 32 |
 | `--uses` | apparitions d'une notion dans la branche, au plus | 3 |
 | `--seed`, `--steps` | autre tirage, recherche plus longue | 1, 40000 |
 
-- Une notion ne paraît jamais avant son niveau. Celles qui restent sans grille sont listées dans `unused`.
+- Une notion ne paraît jamais avant son niveau. Celles qui restent sans grille sont listées dans `unused` ; les notions de statut `nouvelle` cèdent la place aux autres.
 - Chaque grille garde son merge final, dont les lettres sont présentes, et son nom de branche. Ni l'un ni l'autre n'est un mot de la grille.
 - À croisements presque égaux, la recherche préfère les mots actuels de la grille et les croisements entre mots d'une même `grappe` (ou liés par `voir_aussi`), et évite de croiser deux `confusables`. Le thème, la part de révisions et la difficulté restent à relire.
 - Trop peu de notions pour remplir un niveau : la commande s'arrête et donne les nombres.

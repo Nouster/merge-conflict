@@ -62,6 +62,12 @@ test("plusieurs grilles composées ensemble se partagent les mots sans dépasser
   assert.ok(!uses.has(POOL[0]), "déjà vu 2 fois ailleurs");
 });
 
+test("un mot à ne pas perdre (`must`) passe avant les autres mots jamais vus", () => {
+  const words = POOL.map((answer, i) => ({ answer, must: i < 30 }));
+  const used = new Set(composeGrids(words, [{ count: 20 }, { count: 20 }], 1, { maxUses: 2, steps: 400 }).flatMap((g) => g.placed.map((p) => p.answer)));
+  assert.ok(POOL.slice(0, 30).filter((a) => used.has(a)).length >= 26);
+});
+
 test("mots des cases spéciales : 2 ou 3 croisements, sans se croiser, loin des mots reliés à 4 mots ou plus", () => {
   // 0-1-2-3 en anneau : chacun croise 2 mots, les opposés ne se croisent pas
   const ring = [[1, 3], [0, 2], [1, 3], [0, 2]];
