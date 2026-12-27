@@ -2,7 +2,7 @@
 mot: HASHCODE
 titre: hashCode
 niveau: 2
-voir_aussi: [EQUALS, TOSTRING, OBJET]
+voir_aussi: [EQUALS, TOSTRING, OBJECT]
 docs:
   - titre: Javadoc – Object.hashCode
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#hashCode()

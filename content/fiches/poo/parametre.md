@@ -2,7 +2,7 @@
 mot: PARAMETRE
 titre: Paramètre
 niveau: 2
-voir_aussi: [METHODE, SIGNATURE, VARIABLE]
+voir_aussi: [METHOD, SIGNATURE, VARIABLE]
 docs:
   - titre: The Java Tutorials – Passer des informations à une méthode
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html

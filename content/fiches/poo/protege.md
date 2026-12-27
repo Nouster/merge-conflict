@@ -2,7 +2,7 @@
 mot: PROTEGE
 titre: protected
 niveau: 2
-voir_aussi: [PRIVE, INHERITANCE, ENCAPSULATION]
+voir_aussi: [PRIVATE, INHERITANCE, ENCAPSULATION]
 docs:
   - titre: The Java Tutorials – Controlling Access to Members of a Class
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html

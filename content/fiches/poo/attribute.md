@@ -2,7 +2,7 @@
 mot: ATTRIBUTE
 titre: Attribut
 niveau: 1
-voir_aussi: [CLASSE, PRIVE, ACCESSEUR, STATIQUE, FINAL]
+voir_aussi: [CLASS, PRIVATE, ACCESSEUR, STATIC, FINAL]
 docs:
   - titre: The Java Tutorials – Declaring Member Variables
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/variables.html

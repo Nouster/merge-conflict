@@ -2,7 +2,7 @@
 mot: EQUALS
 titre: equals
 niveau: 1
-voir_aussi: [HASHCODE, TOSTRING, OBJET]
+voir_aussi: [HASHCODE, TOSTRING, OBJECT]
 docs:
   - titre: Javadoc – Object.equals
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)

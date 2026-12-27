@@ -2,7 +2,7 @@
 mot: METHOD
 titre: Méthode
 niveau: 1
-voir_aussi: [CLASSE, SURCHARGE, REDEFINITION, STATIQUE]
+voir_aussi: [CLASS, SURCHARGE, OVERRIDE, STATIC]
 docs:
   - titre: The Java Tutorials – Defining Methods
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html

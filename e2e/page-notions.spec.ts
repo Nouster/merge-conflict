@@ -73,13 +73,13 @@ test("après une partie : puces « nouvelles », fiche ouverte depuis la page, l
   const fresh = page.getByRole("button", { name: /, à tester, nouvelle$/ });
   await expect(fresh).toHaveCount(inLevel1);
 
-  const heritage = page.locator('button.notion[data-title="Héritage"]');
-  await heritage.click();
-  await expect(page.locator(".fiche-panel h2")).toHaveText("Héritage");
+  const iface = page.locator('button.notion[data-title="Interface"]');
+  await iface.click();
+  await expect(page.locator(".fiche-panel h2")).toHaveText("Interface");
   await page.getByRole("button", { name: "Fermer la fiche" }).click();
   await expect(page.locator(".fiche-overlay")).toHaveCount(0);
-  await expect(heritage).toBeFocused();
-  await expect(heritage).toHaveAttribute("aria-label", "Héritage, à tester"); // lue
+  await expect(iface).toBeFocused();
+  await expect(iface).toHaveAttribute("aria-label", "Interface, à tester"); // lue
   await expect(fresh).toHaveCount(inLevel1 - 1);
 
   // l'accueil reflète la progression
@@ -143,7 +143,7 @@ test("notions débloquées avant la mise à jour : comptées comme lues", async 
 });
 
 test("git grep : cherche les notions trouvées de toutes les branches, sans accents", async ({ page }) => {
-  await seedNotions(page, { poo: ["HERITAGE"], git: ["COMMIT", "MERGE"] });
+  await seedNotions(page, { poo: ["INHERITANCE"], git: ["COMMIT", "MERGE"] });
   await page.goto("./#/notions");
   const input = page.getByRole("searchbox", { name: "Chercher une notion trouvée" });
   await input.fill("herit");

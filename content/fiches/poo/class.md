@@ -2,7 +2,7 @@
 mot: CLASS
 titre: Classe
 niveau: 1
-voir_aussi: [OBJET, ATTRIBUTE, METHODE, CONSTRUCTOR]
+voir_aussi: [OBJECT, ATTRIBUTE, METHOD, CONSTRUCTOR]
 docs:
   - titre: The Java Tutorials – Classes
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/classes.html

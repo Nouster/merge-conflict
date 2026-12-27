@@ -2,7 +2,7 @@
 mot: DEPENDANCE
 titre: Dépendance
 niveau: 2
-voir_aussi: [ASSOCIATION, COUPLAGE, PARAMETRE, DELEGATION]
+voir_aussi: [ASSOCIATION, COUPLAGE, PARAMETER, DELEGATION]
 docs:
   - titre: Wikipédia – Dépendance (UML)
     url: https://fr.wikipedia.org/wiki/Diagramme_de_classes

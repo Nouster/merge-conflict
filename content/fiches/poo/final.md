@@ -2,7 +2,7 @@
 mot: FINAL
 titre: final
 niveau: 1
-voir_aussi: [INHERITANCE, REDEFINITION, ATTRIBUTE, STATIQUE]
+voir_aussi: [INHERITANCE, OVERRIDE, ATTRIBUTE, STATIC]
 docs:
   - titre: The Java Tutorials – Writing Final Classes and Methods
     url: https://docs.oracle.com/javase/tutorial/java/IandI/final.html

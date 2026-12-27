@@ -2,7 +2,7 @@
 mot: SUPER
 titre: super
 niveau: 1
-voir_aussi: [INHERITANCE, REDEFINITION, CONSTRUCTOR, THIS]
+voir_aussi: [INHERITANCE, OVERRIDE, CONSTRUCTOR, THIS]
 docs:
   - titre: The Java Tutorials – Using the Keyword super
     url: https://docs.oracle.com/javase/tutorial/java/IandI/super.html

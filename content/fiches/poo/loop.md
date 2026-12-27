@@ -2,7 +2,7 @@
 mot: LOOP
 titre: Boucle
 niveau: 1
-voir_aussi: [INDEX, TABLEAU, BOOLEAN]
+voir_aussi: [INDEX, ARRAY, BOOLEAN]
 docs:
   - titre: The Java Tutorials – L'instruction for
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html

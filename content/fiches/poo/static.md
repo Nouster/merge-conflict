@@ -2,7 +2,7 @@
 mot: STATIC
 titre: static
 niveau: 1
-voir_aussi: [ATTRIBUTE, METHODE, INSTANCE, SINGLETON]
+voir_aussi: [ATTRIBUTE, METHOD, INSTANCE, SINGLETON]
 docs:
   - titre: The Java Tutorials – Understanding Class Members
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html

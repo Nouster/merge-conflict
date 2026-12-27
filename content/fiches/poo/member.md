@@ -2,7 +2,7 @@
 mot: MEMBER
 titre: Membre
 niveau: 1
-voir_aussi: [ATTRIBUTE, METHODE]
+voir_aussi: [ATTRIBUTE, METHOD]
 docs:
   - titre: The Java Tutorials – Classes
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/classes.html

@@ -2,7 +2,7 @@
 mot: ITERATOR
 titre: Iterator
 niveau: 2
-voir_aussi: [COLLECTION, LOOP, LISTE, SET]
+voir_aussi: [COLLECTION, LOOP, LIST, SET]
 docs:
   - titre: The Java Tutorials – Itérateurs
     url: https://docs.oracle.com/javase/tutorial/collections/interfaces/collection.html

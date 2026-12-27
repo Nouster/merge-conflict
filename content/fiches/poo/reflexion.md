@@ -2,7 +2,7 @@
 mot: REFLEXION
 titre: Réflexion
 niveau: 3
-voir_aussi: [CLASSE, ENCAPSULATION, ASSERT]
+voir_aussi: [CLASS, ENCAPSULATION, ASSERT]
 docs:
   - titre: Oracle – Réflexion
     url: https://docs.oracle.com/javase/tutorial/reflect/index.html

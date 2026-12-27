@@ -2,7 +2,7 @@
 mot: LISKOV
 titre: Principe de substitution de Liskov
 niveau: 3
-voir_aussi: [INHERITANCE, REDEFINITION, POLYMORPHISME, INTERFACE]
+voir_aussi: [INHERITANCE, OVERRIDE, POLYMORPHISME, INTERFACE]
 docs:
   - titre: Wikipédia – Principe de substitution de Liskov
     url: https://fr.wikipedia.org/wiki/Principe_de_substitution_de_Liskov

@@ -2,7 +2,7 @@
 mot: ARRAY
 titre: Tableau
 niveau: 1
-voir_aussi: [INDEX, LISTE, LOOP]
+voir_aussi: [INDEX, LIST, LOOP]
 docs:
   - titre: The Java Tutorials – Tableaux
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html

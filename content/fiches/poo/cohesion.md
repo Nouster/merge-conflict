@@ -2,7 +2,7 @@
 mot: COHESION
 titre: Cohésion
 niveau: 3
-voir_aussi: [COUPLAGE, CLASSE, DELEGATION]
+voir_aussi: [COUPLAGE, CLASS, DELEGATION]
 docs:
   - titre: Wikipédia – Cohésion (informatique)
     url: https://fr.wikipedia.org/wiki/Coh%C3%A9sion_(informatique)
