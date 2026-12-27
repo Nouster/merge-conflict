@@ -4,156 +4,77 @@
   "title": "Code review",
   "branch": "refactor/avis",
   "seed": 9,
-  "dense": true,
   "mystery": {
     "answer": "COMPOSITION",
     "clue": "`private Moteur moteur = new Moteur();` : la partie naît et meurt avec le tout.",
     "fact": "« Préférer la composition à l'héritage » est un conseil célèbre du livre du Gang of Four (1994)."
   },
   "words": [
-    {
-      "answer": "SINGLETON",
-      "clue": "`Config.get() == Config.get(); // ___`",
-      "alt": [
-        "`private Config() {} // ___`"
-      ],
-      "fact": "Le singleton est souvent critiqué : il cache une variable globale et complique les tests."
-    },
-    {
-      "answer": "LISKOV",
-      "clue": "`Carre extends Rectangle; // ___ violé`",
-      "alt": [
-        "`Rectangle r = new Carre(); // ___`"
-      ],
-      "fact": "Barbara Liskov a formulé ce principe en 1987. Elle a reçu le prix Turing en 2008."
-    },
-    {
-      "answer": "COUPLAGE",
-      "clue": "`db = new MySqlDepot(); // ___`",
-      "alt": [
-        "`import mysql.MySqlDepot; // ___ fort`"
-      ],
-      "fact": "Un couplage fort se repère vite : modifier une classe oblige à en modifier plusieurs autres."
-    },
-    {
-      "answer": "COHESION",
-      "clue": "`class Utils { envoyerMail(); }\n// ___ faible`",
-      "alt": [
-        "`class Facture { total(); } // ___`"
-      ],
-      "fact": "Une classe cohésive fait une seule chose. C'est le S de SOLID : responsabilité unique."
-    },
-    {
-      "answer": "IMMUABLE",
-      "clue": "`final class Point { int x; } // ___`",
-      "alt": [
-        "`final int x = 1; // ___`"
-      ],
-      "fact": "En Java, String est immuable : `s.toUpperCase()` renvoie une nouvelle chaîne au lieu de modifier s."
-    },
-    {
-      "answer": "DELEGATION",
-      "clue": "`{ return moteur.go(); } // ___`",
-      "alt": [
-        "`voiture.moteur.demarrer(); // ___`"
-      ],
-      "fact": "Kotlin a un mot-clé dédié : by, qui délègue toute une interface à un autre objet."
-    },
-    {
-      "answer": "SUPER",
-      "clue": "`___.render(); // appelle le parent`",
-      "alt": [
-        "`___(nom); // 1re ligne`"
-      ],
-      "fact": "En PHP, l'équivalent s'écrit parent::render()."
-    },
-    {
-      "answer": "FINAL",
-      "clue": "`___ class Money {}`",
-      "alt": [
-        "`___ int MAX = 10;`"
-      ],
-      "fact": "En Kotlin, toutes les classes sont finales par défaut : il faut écrire open pour autoriser l'héritage."
-    },
-    {
-      "answer": "FABRIQUE",
-      "clue": "`Forme f = Forme.___(\"carre\");`",
-      "alt": [
-        "`List.___(1, 2, 3); // statique`"
-      ],
-      "fact": "En anglais : Factory. Elle centralise la création d'objets pour éviter les new dispersés partout."
-    },
-    {
-      "answer": "MIXIN",
-      "clue": "`interface ___ { void log(String m); }`",
-      "alt": [
-        "`class A implements ___ {}`"
-      ],
-      "fact": "PHP appelle ça un trait, Ruby un module : le principe est le même."
-    },
-    {
-      "answer": "DEMETER",
-      "clue": "`client.getAdresse().getVille(); // ___`",
-      "alt": [
-        "`voiture.getMoteur().getTemp(); // ___`"
-      ],
-      "fact": "La loi de Déméter déconseille les chaînes comme a.getB().getC().faire() : chaque objet ne devrait parler qu'à ses voisins directs."
-    },
-    {
-      "answer": "REDEFINITION",
-      "clue": "`@Override String toString(){} // ___`",
-      "alt": [
-        "`void Animal.crier(); // ___ par Chat`"
-      ],
-      "fact": "En anglais : override. Java propose l'annotation @Override pour que le compilateur vérifie."
-    },
-    {
-      "answer": "RECORD",
-      "clue": "`___ Point(int x, int y) {}`",
-      "alt": [
-        "`// ___ = classe de données (Java 16)`"
-      ],
-      "fact": "Ses champs sont final : pour « modifier » un point, on en crée un nouveau."
-    },
-    {
-      "answer": "SEALED",
-      "clue": "`___ interface Forme permits Cercle {}`",
-      "alt": [
-        "`// ___ : sous-types fermés (Java 17)`"
-      ],
-      "fact": "Avec un switch sur ces types, le compilateur vérifie qu'aucun cas n'est oublié."
-    },
-    {
-      "answer": "LAMBDA",
-      "clue": "`liste.forEach(x -> print(x)); // ___`",
-      "alt": [
-        "`(a, b) -> a + b; // ___`"
-      ],
-      "fact": "Elle ne peut utiliser que des variables locales effectivement final : la modifier ensuite ne compile pas."
-    },
-    {
-      "answer": "DEFAULT",
-      "clue": "`interface I { ___ void m() {} }`",
-      "alt": [
-        "`// ___ = interface avec du code`"
-      ],
-      "fact": "Il a été ajouté en Java 8 pour faire évoluer les interfaces des collections, comme forEach sur Iterable."
-    },
-    {
-      "answer": "VAR",
-      "clue": "`___ panier = new ArrayList<Article>();`",
-      "alt": [
-        "`// ___ : type déduit (Java 10)`"
-      ],
-      "fact": "Le typage reste statique : la variable garde pour toujours le type déduit à sa création."
-    },
-    {
-      "answer": "STREAM",
-      "clue": "`commandes.___().count();`",
-      "alt": [
-        "`list.___().map(x -> x * 2);`"
-      ],
-      "fact": "Il est paresseux : rien n'est calculé tant qu'une opération terminale comme count ou collect n'est pas appelée."
-    }
+    {"answer": "OPEN", "clue": "`// ___/closed : étendre sans\n// modifier l'existant`", "alt": ["`// S.O.L.I.D : le O\n// ___ à l'extension`"], "fact": "C'est le O de SOLID."},
+    {"answer": "START", "clue": "`t.___(); // et non t.run()`", "alt": ["`var t = new Thread(tache);\nt.___(); // nouveau fil`"], "fact": "Un fil terminé ne peut pas être relancé."},
+    {"answer": "JAVADOC", "clue": "`$ ___ -d docs Compte.java`", "alt": ["`/** @return le solde */\n// lu par l'outil ___`"], "fact": "Cet outil signale aussi les étiquettes `@param` manquantes avec l'option de vérification."},
+    {"answer": "METASPACE", "clue": "`OutOfMemoryError: ___\n// trop de classes chargées`", "alt": ["`-XX:Max___Size=128m`"], "fact": "Elle a remplacé la « PermGen »."},
+    {"answer": "DECORATOR", "clue": "`new BufferedReader(\n    new FileReader(f)) // patron ___`", "alt": ["`class Log implements Flux {\n  private final Flux cible; // ___`"], "fact": "Les flux d'entrée-sortie de Java en sont pleins."},
+    {"answer": "MIXIN", "clue": "`interface Volant {\n  default void voler() {}\n} // sert de ___`", "alt": ["`class Canard extends Oiseau\n  implements Nageur // ___ de nage`"], "fact": "En Java, les méthodes `default` s'en approchent."},
+    {"answer": "SEALED", "clue": "`___ interface Forme\n  permits Cercle, Carre {}`", "alt": ["`class X is not allowed to\nextend ___ class`"], "fact": "Le compilateur connaît alors toutes les formes possibles d'un `switch`."},
+    {"answer": "CHILD", "clue": "`// parent d'abord, puis le\n// ClassLoader ___`", "alt": ["`extends Base // Base : parent,\n// cette classe : ___`"], "fact": "La délégation au parent protège les classes du JDK."},
+    {"answer": "PIPELINE", "clue": "`src.stream().filter(p)\n  .map(f).toList(); // ___`", "alt": ["`// source → étapes → fin\n// l'ensemble : un ___`"], "fact": "Rien ne s'exécute avant l'opération finale."},
+    {"answer": "IMMUTABLE", "clue": "`final class Money {\n  private final int cents;\n} // objet ___`", "alt": ["`List.of(1, 2) // liste ___`"], "fact": "Ces objets se partagent entre fils sans verrou."},
+    {"answer": "BYTECODE", "clue": "`$ javap -c Main.class\n// affiche le ___`", "alt": ["`0: aload_0\n1: invokevirtual #7 // ___`"], "fact": "La vérification de ce code protège la machine virtuelle au chargement."},
+    {"answer": "SETTER", "clue": "`void setSolde(int s) {\n  this.solde = s; // simple ___`", "alt": ["`record Point(int x) {}\n// aucun ___ généré`"], "fact": "Préférer une méthode métier comme `retirer`."},
+    {"answer": "PARAM", "clue": "`/** @___ <T> type des éléments */`", "alt": ["`/** @___ montant en centimes */`"], "fact": "Elle décrit aussi les paramètres de type, écrits entre chevrons."},
+    {"answer": "RAW", "clue": "`List l = new ArrayList();\n// unchecked : type ___`", "alt": ["`Map m = new HashMap(); // type ___`"], "fact": "L'erreur n'apparaît qu'à la lecture, loin de la cause."},
+    {"answer": "EXECUTOR", "clue": "`___Service pool =\n  newFixedThreadPool(4);`", "alt": ["`___ ex = t -> t.run();`"], "fact": "Il sépare la tâche à faire de la façon de l'exécuter."},
+    {"answer": "COVARIANT", "clue": "`class Chien extends Animal {\n  @Override Chien copie() {…}\n} // retour ___`", "alt": ["`List<? extends Animal> a;\n// lecture ___e`"], "fact": "Les tableaux Java le sont, d'où `ArrayStoreException`."},
+    {"answer": "PURE", "clue": "`int carre(int n) {\n  return n * n; // fonction ___`", "alt": ["`// même entrée → même sortie,\n// sans effet : ___`"], "fact": "Elles sont les plus faciles à tester et à paralléliser."},
+    {"answer": "LAMBDA", "clue": "`(a, b) -> a + b // une ___`", "alt": ["`x -> x * 2 // expression ___`"], "fact": "Elle ne peut capturer que des variables effectivement finales."},
+    {"answer": "MANIFEST", "clue": "`META-INF/___.MF`", "alt": ["`$ jar xf app.jar\n$ grep Main META-INF/___.MF`"], "fact": "Sa dernière ligne doit se terminer par un retour à la ligne."},
+    {"answer": "VAR", "clue": "`___ noms =\n  new ArrayList<String>();`", "alt": ["`for (___ x : liste) {}`"], "fact": "Il est interdit pour un champ : uniquement pour les locales."},
+    {"answer": "JIT", "clue": "`-Xint // désactive le ___`", "alt": ["`// HotSpot compile le code chaud\n// à la volée : le ___`"], "fact": "C'est pourquoi un programme Java « chauffe »."},
+    {"answer": "ASYNC", "clue": "`CompletableFuture.run___(t);`", "alt": ["`cf.thenApply___(f) // ___hrone`"], "fact": "`join` à la fin recolle au résultat."},
+    {"answer": "LABEL", "clue": "`externe: for (;;) {\n  break externe; // un ___`", "alt": ["`error: undefined ___: fin`"], "fact": "Il ne permet pas de sauter n'importe où."},
+    {"answer": "DEMETER", "clue": "`a.getB().getC().faire();\n// viole la loi de ___`", "alt": ["`// ne parle qu'à tes voisins :\n// loi de ___`"], "fact": "Elle vient d'un projet de recherche des années 1980."},
+    {"answer": "SOLID", "clue": "`// SRP OCP LSP ISP DIP = ___`", "alt": ["`// Liskov est le L de ___`"], "fact": "Robert C. Martin a popularisé ces principes."},
+    {"answer": "INTERFACE", "clue": "`@Functional___\n___ Calcul { int f(int x); }`", "alt": ["`class C implements Volant {}\n// Volant : une ___`"], "fact": "Depuis Java 9, elle accepte des méthodes privées."},
+    {"answer": "RECORD", "clue": "`___ Point(int x, int y) {}`", "alt": ["`java.lang.___ // parent implicite\n// de tous les ___s`"], "fact": "Il génère `equals`, `hashCode` et `toString`."},
+    {"answer": "SUBMIT", "clue": "`Future<Integer> f =\n  pool.___(tache);`", "alt": ["`pool.___(() -> 42).get();`"], "fact": "Une exception y reste cachée jusqu'à l'appel de `get`."},
+    {"answer": "LIMIT", "clue": "`Stream.iterate(1, i -> i + 1)\n  .___(10) // sinon infini`", "alt": ["`Stream.generate(rnd)\n  .___(3)`"], "fact": "Placé avant `filter`, il change le résultat."},
+    {"answer": "WAIT", "clue": "`synchronized (o) {\n  while (!pret) o.___();\n}`", "alt": ["`IllegalMonitorStateException\n// o.___() hors synchronized`"], "fact": "Il faut l'appeler dans une boucle, à cause des réveils intempestifs."},
+    {"answer": "TREEMAP", "clue": "`new ___<>() // clés triées`", "alt": ["`___.firstKey() // plus petite clé`"], "fact": "Ses clés sont rangées dans un arbre équilibré."},
+    {"answer": "ANEMIC", "clue": "`class Client { // que get/set\n  String getNom() {…}\n} // modèle ___`", "alt": ["`// données sans comportement :\n// ___ Domain Model`"], "fact": "La logique finit dispersée dans des « services »."}
+  ],
+  "layout": [
+    "6 1 across OPEN",
+    "13 0 across START",
+    "16 6 across JAVADOC",
+    "9 12 down METASPACE",
+    "18 0 across DECORATOR",
+    "2 4 down MIXIN",
+    "13 0 down SEALED",
+    "8 10 down CHILD",
+    "10 5 across PIPELINE",
+    "3 4 across IMMUTABLE",
+    "7 8 down BYTECODE",
+    "0 8 down SETTER",
+    "2 0 across PARAM",
+    "1 1 down RAW",
+    "6 3 down EXECUTOR",
+    "5 1 down COVARIANT",
+    "1 5 across PURE",
+    "0 10 down LAMBDA",
+    "7 6 down MANIFEST",
+    "16 8 down VAR",
+    "16 6 down JIT",
+    "8 6 across ASYNC",
+    "8 0 across LABEL",
+    "0 12 down DEMETER",
+    "0 8 across SOLID",
+    "5 4 across INTERFACE",
+    "12 5 across RECORD",
+    "0 6 down SUBMIT",
+    "16 0 across LIMIT",
+    "11 0 across WAIT",
+    "14 6 across TREEMAP",
+    "13 2 down ANEMIC"
   ]
 }

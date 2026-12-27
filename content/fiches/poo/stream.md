@@ -2,7 +2,7 @@
 mot: STREAM
 titre: Stream
 niveau: 2
-voir_aussi: [LAMBDA, DELEGATION, IMMUABLE]
+voir_aussi: [LAMBDA, IMMUTABLE]
 docs:
   - titre: Javadoc – java.util.stream
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html

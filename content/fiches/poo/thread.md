@@ -2,7 +2,7 @@
 mot: THREAD
 titre: Thread
 niveau: 2
-voir_aussi: [RUNNABLE, SYNCHRONIZED, EXECUTOR, CONCURRENCE]
+voir_aussi: [EXECUTOR, CONCURRENCY]
 docs:
   - titre: The Java Tutorials – Les threads
     url: https://docs.oracle.com/javase/tutorial/essential/concurrency/threads.html

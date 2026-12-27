@@ -51,7 +51,7 @@
   {"branche":"git","mot":"FSCK","code":"git ___ --lost-found"},
   {"branche":"git","mot":"BLAME","code":"git ___ -L 10,20 Panier.java"},
   {"branche":"poo","mot":"SEALED","code":"___ interface Forme\n  permits Cercle, Carre {}"},
-  {"branche":"poo","mot":"DEFAULT","code":"interface Volant {\n  ___ void atterrir() {…}\n}"},
+  {"branche":"poo","mot":"PRIVATE","code":"class Point { ___ int x; }\nnew Point().x = 1; // error"},
   {"branche":"poo","mot":"VAR","code":"___ l = new ArrayList<String>();"},
   {"branche":"poo","mot":"TRY","code":"___ (var in = ouvrir()) {\n  in.read();\n}"},
   {"branche":"poo","mot":"EQUALS","code":"\"a\" == new String(\"a\")     // false\n\"a\".___(new String(\"a\")) // true"},

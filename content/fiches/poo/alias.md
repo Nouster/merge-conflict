@@ -2,7 +2,7 @@
 mot: ALIAS
 titre: Alias
 niveau: 2
-voir_aussi: [REFERENCE, IMMUABLE, DEEPCOPY, DEFENSIVE]
+voir_aussi: [REFERENCE, IMMUTABLE, DEEPCOPY, DEFENSIVE]
 docs:
   - titre: The Java Tutorials – Variables
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html

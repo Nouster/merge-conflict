@@ -2,7 +2,7 @@
 mot: IDENTITY
 titre: Identité
 niveau: 2
-voir_aussi: [EQUALS, VALEUR, ALIAS, HASHCODE]
+voir_aussi: [EQUALS, VALUE, ALIAS, HASHCODE]
 docs:
   - titre: The Java Tutorials – Égalité et identité
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html

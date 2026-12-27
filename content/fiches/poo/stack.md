@@ -2,7 +2,7 @@
 mot: STACK
 titre: Pile (stack)
 niveau: 2
-voir_aussi: [TAS, REFERENCE, STACKTRACE, VARIABLE]
+voir_aussi: [HEAP, REFERENCE, STACKTRACE, VARIABLE]
 docs:
   - titre: Wikipédia – Pile d'exécution
     url: https://fr.wikipedia.org/wiki/Pile_d%27ex%C3%A9cution

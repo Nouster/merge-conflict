@@ -2,7 +2,7 @@
 mot: DEEPCOPY
 titre: "Copie profonde"
 niveau: 3
-voir_aussi: [CLONE]
+voir_aussi: [SHALLOW, CLONE]
 docs:
   - titre: "The Java Tutorials – What Is an Object?"
     url: https://docs.oracle.com/javase/tutorial/java/concepts/object.html

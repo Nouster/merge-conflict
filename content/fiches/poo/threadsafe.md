@@ -2,7 +2,7 @@
 mot: THREADSAFE
 titre: Thread-safe
 niveau: 3
-voir_aussi: [SYNCHRONIZED, IMMUABLE, ATOMIC, RACE]
+voir_aussi: [IMMUTABLE, ATOMIC, RACE]
 docs:
   - titre: Wikipédia – Fonction réentrante et thread-safety
     url: https://en.wikipedia.org/wiki/Thread_safety

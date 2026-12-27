@@ -2,7 +2,7 @@
 mot: SEALED
 titre: sealed
 niveau: 3
-voir_aussi: [INHERITANCE, FINAL, LISKOV]
+voir_aussi: [INHERITANCE, FINAL]
 docs:
   - titre: Java Language Specification – Sealed Classes
     url: https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.1.1.2

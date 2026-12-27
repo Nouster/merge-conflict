@@ -2,7 +2,7 @@
 mot: EXECUTOR
 titre: ExecutorService
 niveau: 3
-voir_aussi: [THREAD, RUNNABLE, FUTURE, CONCURRENCE]
+voir_aussi: [THREAD, CONCURRENCY]
 docs:
   - titre: The Java Tutorials – Exécuteurs
     url: https://docs.oracle.com/javase/tutorial/essential/concurrency/executors.html
