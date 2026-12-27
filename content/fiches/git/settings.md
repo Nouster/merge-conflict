@@ -2,7 +2,7 @@
 mot: "SETTINGS"
 titre: "Réglages"
 niveau: 1
-voir_aussi: ["ACCESS"]
+voir_aussi: [ACCESS]
 docs:
   - titre: "Documentation GitHub – Réglages"
     url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features

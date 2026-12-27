@@ -2,7 +2,7 @@
 mot: "SHORT"
 titre: "git status --short"
 niveau: 1
-voir_aussi: ["STATUS", "ONELINE"]
+voir_aussi: [STATUS, ONELINE]
 docs:
   - titre: "Documentation Git – git status --short"
     url: https://git-scm.com/docs/git-status

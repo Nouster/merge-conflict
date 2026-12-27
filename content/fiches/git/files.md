@@ -2,7 +2,7 @@
 mot: "FILES"
 titre: "Onglet Files changed"
 niveau: 1
-voir_aussi: ["FILE", "DIFF"]
+voir_aussi: [FILE, DIFF]
 docs:
   - titre: "Documentation GitHub – Onglet Files changed"
     url: https://docs.github.com/en/get-started/learning-about-github/github-glossary

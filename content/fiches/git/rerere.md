@@ -2,7 +2,7 @@
 mot: RERERE
 titre: Rerere
 niveau: 3
-voir_aussi: [CONFLIT, REBASE, MERGE]
+voir_aussi: [CONFLICT, REBASE, MERGE]
 docs:
   - titre: Documentation Git – git rerere
     url: https://git-scm.com/docs/git-rerere

@@ -2,7 +2,7 @@
 mot: "PIPELINE"
 titre: "Pipeline CI/CD"
 niveau: 1
-voir_aussi: ["STAGE", "JOB"]
+voir_aussi: [STAGE, JOB]
 docs:
   - titre: "Documentation GitHub – Pipeline CI/CD"
     url: https://docs.github.com/en/actions/get-started/understand-github-actions

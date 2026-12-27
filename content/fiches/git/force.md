@@ -2,7 +2,7 @@
 mot: "FORCE"
 titre: "Push forcé"
 niveau: 1
-voir_aussi: ["PUSH", "LEASE"]
+voir_aussi: [PUSH, LEASE]
 docs:
   - titre: "Documentation Git – Push forcé"
     url: https://git-scm.com/docs/gitglossary

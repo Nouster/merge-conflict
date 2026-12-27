@@ -2,7 +2,7 @@
 mot: SQUASH
 titre: Squash
 niveau: 1
-voir_aussi: [REBASE, AMEND, PULLREQUEST]
+voir_aussi: [REBASE, AMEND]
 docs:
   - titre: Documentation Git – git rebase
     url: https://git-scm.com/docs/git-rebase

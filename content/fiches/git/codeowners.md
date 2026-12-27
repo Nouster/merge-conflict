@@ -1,8 +1,8 @@
 ---
 mot: CODEOWNERS
 titre: CODEOWNERS
-niveau: 2
-voir_aussi: [REVIEWER, PROTECTION, MENTION, CHECKS]
+niveau: 3
+voir_aussi: [APPROVER, PROTECTION, MENTION, CHECKS]
 docs:
   - titre: GitHub – À propos des propriétaires du code
     url: https://docs.github.com/fr/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners

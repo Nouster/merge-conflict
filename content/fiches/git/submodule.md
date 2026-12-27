@@ -2,7 +2,7 @@
 mot: SUBMODULE
 titre: Sous-module
 niveau: 3
-voir_aussi: [CLONE, DEPOT, REMOTE]
+voir_aussi: [CLONE, REMOTE]
 docs:
   - titre: Documentation Git – git submodule
     url: https://git-scm.com/docs/git-submodule

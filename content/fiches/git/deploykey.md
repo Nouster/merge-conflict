@@ -2,7 +2,7 @@
 mot: DEPLOYKEY
 titre: Clé de déploiement
 niveau: 3
-voir_aussi: [SSH, SERVEUR, TOKEN]
+voir_aussi: [SSH, TOKEN]
 docs:
   - titre: GitHub – Clés de déploiement
     url: https://docs.github.com/fr/authentication/connecting-to-github-with-ssh/managing-deploy-keys

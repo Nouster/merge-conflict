@@ -2,7 +2,7 @@
 mot: "SPRINT"
 titre: "Sprint"
 niveau: 1
-voir_aussi: ["ROADMAP"]
+voir_aussi: [ROADMAP]
 docs:
   - titre: "Documentation GitHub – Sprint"
     url: https://docs.github.com/en/issues/tracking-your-work-with-issues

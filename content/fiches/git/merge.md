@@ -2,7 +2,7 @@
 mot: MERGE
 titre: Merge
 niveau: 1
-voir_aussi: [CONFLIT, REBASE, BRANCHE, PULLREQUEST]
+voir_aussi: [CONFLICT, REBASE, BRANCH]
 docs:
   - titre: Documentation Git – git merge
     url: https://git-scm.com/docs/git-merge

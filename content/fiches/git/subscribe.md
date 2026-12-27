@@ -2,7 +2,7 @@
 mot: "SUBSCRIBE"
 titre: "S'abonner"
 niveau: 1
-voir_aussi: ["WATCH", "MUTE"]
+voir_aussi: [WATCH, MUTE]
 docs:
   - titre: "Documentation GitHub – S'abonner"
     url: https://docs.github.com/en/get-started/learning-about-github/github-glossary

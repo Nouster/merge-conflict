@@ -2,7 +2,7 @@
 mot: STATUS
 titre: git status
 niveau: 1
-voir_aussi: [ADD, DIFF, DEPOT, STASH]
+voir_aussi: [ADD, DIFF, STASH]
 docs:
   - titre: Documentation Git – git status
     url: https://git-scm.com/docs/git-status

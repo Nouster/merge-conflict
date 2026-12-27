@@ -2,7 +2,7 @@
 mot: MAIN
 titre: main
 niveau: 1
-voir_aussi: [BRANCHE, SWITCH, DISTANT, ACTIVE]
+voir_aussi: [BRANCH, SWITCH, REMOTE, ACTIVE]
 docs:
   - titre: Documentation Git – git branch
     url: https://git-scm.com/docs/git-branch

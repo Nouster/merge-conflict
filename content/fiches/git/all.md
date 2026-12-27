@@ -2,7 +2,7 @@
 mot: "ALL"
 titre: "--all"
 niveau: 1
-voir_aussi: ["BRANCHE", "LOG"]
+voir_aussi: [BRANCH, LOG]
 docs:
   - titre: "Documentation Git – --all"
     url: https://git-scm.com/docs/git-branch

@@ -2,7 +2,7 @@
 mot: "GLOBAL"
 titre: "git config --global"
 niveau: 1
-voir_aussi: ["CONFIG"]
+voir_aussi: [CONFIG]
 docs:
   - titre: "Documentation Git – git config --global"
     url: https://git-scm.com/docs/git-config

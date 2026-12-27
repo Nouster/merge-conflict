@@ -2,7 +2,7 @@
 mot: "STEP"
 titre: "Étape"
 niveau: 1
-voir_aussi: ["JOB", "ACTION"]
+voir_aussi: [JOB, ACTION]
 docs:
   - titre: "Documentation GitHub – Étape"
     url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax

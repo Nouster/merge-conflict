@@ -2,7 +2,7 @@
 mot: "MODIFIED"
 titre: "Fichier modifié"
 niveau: 1
-voir_aussi: ["STAGED", "STATUS"]
+voir_aussi: [STAGED, STATUS]
 docs:
   - titre: "Documentation Git – Fichier modifié"
     url: https://git-scm.com/docs/gittutorial

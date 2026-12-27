@@ -1,7 +1,7 @@
 ---
 mot: TRACKING
 titre: Branche de suivi
-niveau: 2
+niveau: 3
 voir_aussi: [PUSH, FETCH, REMOTE, ORIGIN]
 docs:
   - titre: Pro Git – Branches de suivi

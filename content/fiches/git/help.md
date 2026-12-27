@@ -2,7 +2,7 @@
 mot: "HELP"
 titre: "git help"
 niveau: 1
-voir_aussi: ["CONFIG", "STATUS"]
+voir_aussi: [CONFIG, STATUS]
 docs:
   - titre: "Documentation Git – git help"
     url: https://git-scm.com/docs/git-help

@@ -2,7 +2,7 @@
 mot: VERSIONING
 titre: Versionning
 niveau: 1
-voir_aussi: [COMMIT, DEPOT, SNAPSHOT, BRANCHE]
+voir_aussi: [COMMIT, SNAPSHOT, BRANCH]
 docs:
   - titre: Pro Git – À propos de la gestion de version
     url: https://git-scm.com/book/fr/v2/Démarrage-rapide-À-propos-de-la-gestion-de-version

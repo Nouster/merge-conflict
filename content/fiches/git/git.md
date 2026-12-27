@@ -2,7 +2,7 @@
 mot: GIT
 titre: Git
 niveau: 1
-voir_aussi: [DEPOT, COMMIT, BRANCHE, INIT]
+voir_aussi: [COMMIT, BRANCH, INIT]
 docs:
   - titre: Pro Git – Démarrage rapide (en français)
     url: https://git-scm.com/book/fr/v2/D%C3%A9marrage-rapide-%C3%80-propos-de-la-gestion-de-version

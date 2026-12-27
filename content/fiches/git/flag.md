@@ -2,7 +2,7 @@
 mot: FLAG
 titre: Feature flag
 niveau: 2
-voir_aussi: [TRUNK, DEPLOY, MAIN, FEATURE]
+voir_aussi: [TRUNK, DEPLOYMENT, MAIN, FEATURE]
 docs:
   - titre: Martin Fowler – Feature Toggles
     url: https://martinfowler.com/articles/feature-toggles.html

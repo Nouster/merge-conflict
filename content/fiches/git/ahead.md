@@ -2,7 +2,7 @@
 mot: "AHEAD"
 titre: "ahead"
 niveau: 1
-voir_aussi: ["PUSH", "FETCH"]
+voir_aussi: [PUSH, FETCH]
 docs:
   - titre: "Documentation Git – ahead"
     url: https://git-scm.com/docs/git-status

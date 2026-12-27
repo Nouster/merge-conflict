@@ -2,7 +2,7 @@
 mot: "LOGIN"
 titre: "Connexion"
 niveau: 1
-voir_aussi: ["LOGOUT", "TOKEN"]
+voir_aussi: [LOGOUT, TOKEN]
 docs:
   - titre: "Documentation GitHub – Connexion"
     url: https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git

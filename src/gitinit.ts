@@ -46,8 +46,8 @@ function cascadeText(n: number): Tip["text"] {
 /** La bulle « main » attend l'accueil, juste après le tutoriel. */
 let homeTipPending = false;
 
-/** #213 Les mots du tutoriel débloquent de vraies fiches de la branche Git (BRANCH : la fiche BRANCHE). */
-export const INIT_NOTIONS: [shown: string, mot: string][] = [["COMMIT", "COMMIT"], ["GIT", "GIT"], ["BRANCH", "BRANCHE"], ["MERGE", "MERGE"], ["HEAD", "HEAD"], ["INIT", "INIT"]];
+/** #213 Les mots du tutoriel débloquent de vraies fiches de la branche Git (BRANCH : la fiche BRANCH). */
+export const INIT_NOTIONS: [shown: string, mot: string][] = [["COMMIT", "COMMIT"], ["GIT", "GIT"], ["BRANCH", "BRANCH"], ["MERGE", "MERGE"], ["HEAD", "HEAD"], ["INIT", "INIT"]];
 
 /** Le tutoriel est fini : les bulles qu'il a montrées ne reviennent pas en vraie partie, leurs entrées de git help sont lues. */
 function complete() {

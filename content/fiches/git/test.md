@@ -2,7 +2,7 @@
 mot: "TEST"
 titre: "Test"
 niveau: 1
-voir_aussi: ["LINT", "PIPELINE"]
+voir_aussi: [LINT, PIPELINE]
 docs:
   - titre: "Documentation GitHub – Test"
     url: https://docs.github.com/en/actions/get-started/understand-github-actions

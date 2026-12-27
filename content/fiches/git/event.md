@@ -2,7 +2,7 @@
 mot: "EVENT"
 titre: "Événement déclencheur"
 niveau: 1
-voir_aussi: ["TRIGGER", "WORKFLOW"]
+voir_aussi: [TRIGGER, WORKFLOW]
 docs:
   - titre: "Documentation GitHub – Événement déclencheur"
     url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows

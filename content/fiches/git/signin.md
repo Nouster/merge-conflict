@@ -2,7 +2,7 @@
 mot: "SIGNIN"
 titre: "Sign in"
 niveau: 1
-voir_aussi: ["LOGIN", "SESSION"]
+voir_aussi: [LOGIN, SESSION]
 docs:
   - titre: "Documentation GitHub – Sign in"
     url: https://docs.github.com/en/account-and-profile

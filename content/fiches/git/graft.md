@@ -2,7 +2,7 @@
 mot: GRAFT
 titre: Greffe d'historique
 niveau: 3
-voir_aussi: [PARENT, REECRITURE, DEPOT]
+voir_aussi: [PARENT]
 docs:
   - titre: Documentation Git – git replace
     url: https://git-scm.com/docs/git-replace

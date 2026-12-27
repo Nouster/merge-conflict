@@ -1,7 +1,7 @@
 ---
 mot: UPSTREAM
 titre: Upstream (branche suivie)
-niveau: 2
+niveau: 3
 voir_aussi: [REMOTE, ORIGIN, PUSH, PULL, FORK]
 docs:
   - titre: Documentation Git – git branch
