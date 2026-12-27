@@ -2,7 +2,7 @@
 mot: ATOMIC
 titre: Atomique
 niveau: 3
-voir_aussi: [VOLATILE, SYNCHRONIZED, RACE, THREADSAFE]
+voir_aussi: [VOLATILE, RACE, THREADSAFE]
 docs:
   - titre: Oracle – Package java.util.concurrent.atomic
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html

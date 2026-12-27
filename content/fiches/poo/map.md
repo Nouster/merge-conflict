@@ -2,7 +2,7 @@
 mot: MAP
 titre: Map
 niveau: 2
-voir_aussi: [HASHMAP, TREEMAP, COLLECTION, HASHCODE]
+voir_aussi: [HASHMAP, TREEMAP, HASHCODE]
 docs:
   - titre: The Java Tutorials – L'interface Map
     url: https://docs.oracle.com/javase/tutorial/collections/interfaces/map.html

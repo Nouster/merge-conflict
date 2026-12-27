@@ -2,7 +2,7 @@
 mot: VALUE
 titre: Objet valeur
 niveau: 2
-voir_aussi: [IMMUABLE, RECORD, EQUALS, IDENTITE]
+voir_aussi: [IMMUTABLE, RECORD, EQUALS, IDENTITY]
 docs:
   - titre: Wikipédia – Value object
     url: https://en.wikipedia.org/wiki/Value_object

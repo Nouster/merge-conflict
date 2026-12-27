@@ -2,7 +2,7 @@
 mot: HEAP
 titre: Tas (heap)
 niveau: 2
-voir_aussi: [PILE, GARBAGE, NEW, REFERENCE]
+voir_aussi: [STACK, GARBAGE, NEW, REFERENCE]
 docs:
   - titre: Wikipédia – Tas (mémoire)
     url: https://fr.wikipedia.org/wiki/Tas_(allocation_dynamique)

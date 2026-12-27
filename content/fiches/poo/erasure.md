@@ -2,7 +2,7 @@
 mot: ERASURE
 titre: Effacement de type
 niveau: 3
-voir_aussi: [GENERICS, WILDCARD, BORNE, OBJECT]
+voir_aussi: [GENERICS, WILDCARD, OBJECT]
 docs:
   - titre: The Java Tutorials – Effacement de type
     url: https://docs.oracle.com/javase/tutorial/java/generics/erasure.html

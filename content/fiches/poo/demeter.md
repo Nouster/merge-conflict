@@ -2,7 +2,7 @@
 mot: DEMETER
 titre: Loi de Déméter
 niveau: 3
-voir_aussi: [COUPLAGE, ENCAPSULATION, DELEGATION]
+voir_aussi: [COUPLING, ENCAPSULATION]
 docs:
   - titre: Wikipédia – Loi de Déméter
     url: https://fr.wikipedia.org/wiki/Loi_de_D%C3%A9m%C3%A9ter

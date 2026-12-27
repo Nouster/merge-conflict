@@ -2,7 +2,7 @@
 mot: INTERN
 titre: intern()
 niveau: 3
-voir_aussi: [STRING, IDENTITE, EQUALS, IMMUABLE]
+voir_aussi: [STRING, IDENTITY, EQUALS, IMMUTABLE]
 docs:
   - titre: Oracle – String.intern
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#intern()

@@ -10,6 +10,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - fix: In a duel on a phone, the progress dots no longer touch each other on the biggest grids
 - feat: OOP level 1 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers
 - feat: OOP level 2 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers
+- feat: OOP level 3 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers in code-only clues
 - feat: SQL level 1 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - feat: SQL level 1 and 2 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - fix: Fill-in-the-blank clues and facts now read correctly with the answer you are looking for, in its own language

@@ -2,7 +2,7 @@
 mot: ROBUSTNESS
 titre: Robustesse
 niveau: 2
-voir_aussi: [EXCEPTION, ENCAPSULATION, COUPLAGE, COHESION]
+voir_aussi: [EXCEPTION, ENCAPSULATION, COUPLING, COHESION]
 docs:
   - titre: Wikipédia – Robustesse (informatique)
     url: https://fr.wikipedia.org/wiki/Robustesse_(informatique)
