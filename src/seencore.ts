@@ -1,4 +1,4 @@
-// #300 « Depuis ta dernière visite » : valeurs déjà vues (stats, jauge de grade) et stickers pas encore vus.
+// #300 « Depuis ta dernière visite » : valeurs déjà vues (stats, jauge de grade).
 // Logique pure, sans DOM, testée dans scripts/lib/seen.test.mjs.
 
 export type Seen = Record<string, number>;
@@ -20,11 +20,4 @@ export function rollFrom(prev: Seen | null, now: Seen): Record<string, { from: n
 export function rollAt(from: number, to: number, t: number): number {
   const k = Math.max(0, Math.min(1, t));
   return Math.round(from + (to - from) * (1 - (1 - k) ** 3));
-}
-
-/** Stickers gagnés pas encore vus. Jamais rien vu (avant cette version) : aucun n'est compté comme nouveau. */
-export function unseenStickers(seen: readonly string[] | null, earned: readonly string[]): string[] {
-  if (!seen) return [];
-  const s = new Set(seen);
-  return earned.filter((k) => !s.has(k));
 }
