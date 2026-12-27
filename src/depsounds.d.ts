@@ -13,5 +13,5 @@ export interface Cue {
   /** Signature d'arrivée. */
   end?: 1;
 }
-export const SOUNDS: Record<string, { cherry: Cue[]; gold: Cue[] }>;
-export const VOL: Record<string, { cherry: number; gold: number }>;
+export const SOUNDS: Record<string, { cherry: Cue[] }>;
+export const VOL: Record<string, { cherry: number }>;
