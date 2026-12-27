@@ -618,15 +618,13 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
     notions: { fresh: fresh.length, open: () => saveBranch(grid.theme) },
   });
   const show = () => {
-    // #661 Des notions gagnées : la carrière repliée en carte
+    // #661 La carrière repliée en carte, avec ou sans nouvelle notion : on voit toujours où on en est
     const main = page.el.querySelector<HTMLElement>(".end-main")!;
-    const xp = learned.length ? xpCard(learned, page.el) : null;
-    if (xp) {
-      main.prepend(xp.el);
-      main.classList.add("has-xp");
-    }
+    const xp = xpCard(learned, page.el);
+    main.prepend(xp.el);
+    main.classList.add("has-xp");
     // #550 L'examen suivant est ouvert, ou il manque encore des grilles pour un nouvel essai
-    const row = xp?.exam ? null : examRow();
+    const row = xp.exam ? null : examRow();
     if (row) page.el.querySelector(".end-side")!.prepend(row);
     app.replaceChildren(page.el);
     page.el.show();
