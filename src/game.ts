@@ -4,7 +4,8 @@ import { pipeline } from "./pipeline";
 import { Cascade } from "./cascade";
 import { LockedWord, type ConflictMarks } from "./lockedword";
 import { button } from "./button";
-import { cherryPick, type Pick } from "./depcore";
+import { almostDone, arrivalPitch, cherryPick, giftsFor, type DepBoard, type Pick } from "./depcore";
+import { DROP_MS, drop, frameWord } from "./dropfx";
 import { pickHoles } from "./holecore";
 import { END_MS, LAND_MS, depShot, type DepShot } from "./depfx";
 import { goldHit } from "./goldfx";
@@ -133,8 +134,8 @@ export interface GameOptions {
   topExtra?: (HTMLElement | null)[];
   /** #273 Grille normale du joueur : elle est gardée quand on la quitte avant la fin, et reprise à la réouverture. */
   resume?: boolean;
-  /** #652 Quelques mots ont déjà des lettres à l'ouverture (ni tutoriel, ni hotfix, ni examen). */
-  holes?: boolean;
+  /** #652 #655 Lettres posées à l'ouverture et lettres offertes à chaque mot (ni tutoriel, ni hotfix, ni examen). */
+  aids?: boolean;
   /** #512 Tutoriel : partie guidée, la sélection passe seule au mot suivant après un commit. */
   autoNext?: boolean;
   /** #349 Duel par lien : les pistes « toi » et fantôme au-dessus de la grille. */
@@ -172,6 +173,8 @@ export interface ExamHooks {
   /** « Copie à corriger » : ce qui est écrit à la place de chaque mot (vide : le mot est juste). */
   prefill?: string[];
 }
+/** #655 Cherry-pick d'un mot : départ après la validation (ms) et vitesse ; la lettre se pose vers 1,5 s. */
+const CHERRY_AT = 500, CHERRY_SPEED = 1.6;
 /** #443 Scanner du linter : écart entre deux lettres, et durée des couleurs vives (ms, comme lint-ok et lint-ko dans style.css). */
 const LINT_STEP = 130;
 const LINT_HOLD = 2600;
@@ -297,7 +300,7 @@ export class Game {
 
   /** #652 Pose les lettres de départ ; après une reprise, les remet (elles ne sont pas dans la sauvegarde). */
   private placeHoles() {
-    if (!this.opts.holes) return;
+    if (!this.opts.aids) return;
     for (const key of pickHoles(this.grid).cells) {
       const c = this.cells.get(key)!;
       c.given = true;
@@ -405,6 +408,7 @@ export class Game {
       current: { ...this.current },
       cells,
       gifts: [...this.cells.values()].filter((c) => c.gift).map((c) => c.key),
+      almost: [...this.almost.keys()],
       words: this.words.map((w) => ({ solved: w.solved, pts: w.pts ?? 0, lastAttempt: w.lastAttempt ?? "", wordErrors: w.wordErrors ?? 0, tokenUsed: Boolean(w.tokenUsed) })),
     };
   }
@@ -490,6 +494,13 @@ export class Game {
     this.placeHoles();
     for (const c of this.cells.values()) this.paintCell(c);
     this.lock?.resume();
+    // #655 Les mots déjà signalés gardent leur cadre
+    for (const i of s.almost ?? []) {
+      const w = this.words[i];
+      if (w.solved) continue;
+      const hole = w.cells.findIndex((k) => !this.cells.get(k)!.value);
+      this.almost.set(i, frameWord(w.cells.map((k) => this.cells.get(k)!.el), Math.max(0, hole), w.dir === "down", true));
+    }
     const streak = this.streak;
     this.streak = 0; // le texte « combo » d'un commit ne dépend pas de la série reprise
     for (const w of this.words)
@@ -1673,6 +1684,8 @@ export class Game {
 
   private solve(w: WordState, mode: "normal" | "revealed" = "normal") {
     w.solved = true;
+    this.almost.get(w.index)?.();
+    this.almost.delete(w.index);
     if (mode === "normal") this.wordTimesMs.push(this.elapsedMs());
     this.opts.duel?.me(this.words.filter((x) => x.solved).length);
     const anyRevealed = w.cells.some((c) => this.cells.get(c)!.revealed);
@@ -1742,7 +1755,7 @@ export class Game {
     this.refreshStats(end);
     const cascadeMs = this.cascade?.play(w, links, end, linkMult) ?? 0;
     this.paintMystery();
-    if (mode === "normal" && !this.hotfix) this.playDeps(w, anyRevealed ? 1 : linkMult, cascadeMs);
+    if (mode === "normal" && !this.hotfix) this.playDeps(w, anyRevealed, cascadeMs);
     this.emit({ type: "solved", index: w.index, revealed: mode === "revealed" });
 
     if (this.hotfix) {
@@ -1788,19 +1801,66 @@ export class Game {
     this.depTimers.push(window.setTimeout(() => this.root.isConnected && fn(), ms));
   }
 
-  /** Après un mot juste : les cases dorées réagissent tout de suite ; la lettre offerte attend la cascade. */
-  private playDeps(w: WordState, mult: number, start: number) {
+  /** #655 Mots signalés « plus qu'une lettre » : de quoi effacer leur cadre (absent tant que le signal attend). */
+  private almost = new Map<number, (() => void) | null>();
+  /** La cascade en cours est finie à ce moment-là : le signal passe après, jamais dessous. */
+  private quietUntil = 0;
+
+  private board: DepBoard = {
+    valueAt: (k) => this.cells.get(k)!.value,
+    answerAt: (k) => this.cells.get(k)!.answer,
+    golden: (k) => this.cells.get(k)!.mystery.length > 0,
+    gift: (k) => !!this.cells.get(k)!.gift,
+    given: (k) => !!this.cells.get(k)!.given,
+    visible: (k) => this.onScreen(this.cells.get(k)!.el),
+  };
+
+  /** Entre la barre du haut et le clavier fixe du téléphone. */
+  private onScreen(el: HTMLElement) {
+    const r = el.getBoundingClientRect(), { top, bottom } = this.playZone();
+    return r.top >= top && r.bottom <= bottom;
+  }
+
+  private playZone() {
+    const top = this.root.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0;
+    return { top, bottom: getComputedStyle(this.typing).position === "fixed" ? this.typing.getBoundingClientRect().top : window.innerHeight };
+  }
+
+  /** Après un mot juste : les cases dorées réagissent, puis une lettre part (trois au passage à ×3) sans attendre la cascade. */
+  private playDeps(w: WordState, helped: boolean, cascadeMs: number) {
     const still = reducedMotion();
-    const at = still ? 0 : start;
     this.goldHits(w, still);
-    const pick = cherryPick<WordState>(w, this.words.filter((x) => !this.lock?.closed(x)), ficheData(w.theme, w.answer)?.voirAussi ?? [], {
-      combo: mult,
-      given: [...this.cells.values()].filter((c) => c.gift).length,
-      open: (k) => !this.isLocked(k),
-      answerAt: (k) => this.cells.get(k)!.answer,
-      valueAt: (k) => this.cells.get(k)!.value,
-    });
-    if (pick) this.cherry(w, pick, at, still);
+    if (helped || !this.opts.aids) return;
+    this.quietUntil = performance.now() + (still ? 0 : cascadeMs);
+    const count = giftsFor(this.streak), speed = count > 1 ? 1 : CHERRY_SPEED;
+    const { lock } = this.grid;
+    const locked = lock && this.lock?.closed(this.words[lock.word]) ? [lock.word, ...lock.keys] : [];
+    const served: WordState[] = [];
+    for (let i = 0; i < count; i++) {
+      const pick = cherryPick<WordState>(w, this.words, ficheData(w.theme, w.answer)?.voirAussi ?? [], this.board, (x) => locked.includes(x.index) || served.includes(x));
+      if (!pick) break;
+      served.push(pick.word);
+      this.cherry(w, pick, still ? 0 : CHERRY_AT + (i * LAND_MS) / speed, still, speed, arrivalPitch(this.streak, i));
+    }
+  }
+
+  /** #655 Ce mot n'a plus qu'une case vide, grâce à une lettre offerte : le signal attend qu'elle soit à l'écran. */
+  private signal(w: WordState) {
+    if (this.almost.has(w.index)) return;
+    this.almost.set(w.index, null);
+    const go = () => {
+      const hole = w.cells.findIndex((k) => !this.cells.get(k)!.value);
+      if (w.solved || hole < 0) return void this.almost.delete(w.index);
+      const wait = this.quietUntil - performance.now();
+      if (wait > 0 || this.merging || this.cardPending || !this.onScreen(this.cells.get(w.cells[hole])!.el)) return this.depLater(Math.max(200, wait), go);
+      const els = w.cells.map((k) => this.cells.get(k)!.el), still = reducedMotion();
+      const wipe = frameWord(els, hole, w.dir === "down", still);
+      const stop = still ? () => {} : drop(els, hole, [...this.cells.values()]);
+      if (!still) this.quietUntil = performance.now() + DROP_MS; // un seul signal à la fois
+      this.depStops.push(stop);
+      this.almost.set(w.index, () => { stop(); wipe(); });
+    };
+    go();
   }
 
   /** #638 Chaque case dorée que ce mot vient d'allumer ; au dernier mot, la vague dorée suffit. */
@@ -1818,7 +1878,7 @@ export class Game {
     });
   }
 
-  private cherry(source: WordState, { word, cell: key, letter }: Pick<WordState>, at: number, still: boolean) {
+  private cherry(source: WordState, { word, cell: key, letter }: Pick<WordState>, at: number, still: boolean, speed: number, pitch: number) {
     const cell = this.cells.get(key)!;
     cell.value = letter;
     cell.state = "correct";
@@ -1833,12 +1893,13 @@ export class Game {
       this.refreshValidate();
       this.say(`${this.live.textContent} +1 lettre dans le mot ${word.number}.`);
       this.offScreenChip(word, cell, ref);
+      for (const w of almostDone(this.words, key, this.board)) this.signal(w);
     };
     this.depLater(at, () => {
-      this.shoot({ src: from.el, dst: cell.el, letter, ref, letters: source.cells.map((k) => this.cells.get(k)!.el), hi }, still);
-      this.depLater(still ? 0 : LAND_MS, land);
+      this.shoot({ src: from.el, dst: cell.el, letter, ref, letters: source.cells.map((k) => this.cells.get(k)!.el), hi, speed, pitch }, still);
+      this.depLater(still ? 0 : LAND_MS / speed, land);
     });
-    if (!still) this.depUntil = Math.max(this.depUntil, performance.now() + at + END_MS);
+    if (!still) this.depUntil = Math.max(this.depUntil, performance.now() + at + END_MS / speed);
   }
 
   private shoot(shot: Omit<DepShot, "world" | "wrap" | "target">, still: boolean) {
@@ -1849,8 +1910,7 @@ export class Game {
   /** La case servie est hors de l'écran : une pastille le dit et permet d'y aller, la vue ne bouge pas seule. */
   private offScreenChip(word: WordState, cell: Cell, ref: string) {
     const r = cell.el.getBoundingClientRect();
-    const top = this.root.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0;
-    const bottom = getComputedStyle(this.typing).position === "fixed" ? this.typing.getBoundingClientRect().top : window.innerHeight;
+    const { top, bottom } = this.playZone();
     const above = r.top < top;
     if (!above && r.bottom <= bottom) return;
     this.depChip?.remove();

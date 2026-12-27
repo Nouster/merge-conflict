@@ -105,6 +105,7 @@ export function pointsInStats() {
     await expect(page.locator(".st-plus")).toHaveCount(0);
     const end = await playToEnd(page);
     await end.getByRole("link", { name: "Retour à l'accueil" }).click();
+    await expect(page.locator(".grid")).toHaveCount(0); // l'accueil est affiché : sinon Stats s'affiche deux fois et le gain est déjà vu
     const { best } = (await stored(page, "progress:v1"))[grid.id];
     const log = await stored(page, "points-history:v1");
     expect(log).toHaveLength(2);
