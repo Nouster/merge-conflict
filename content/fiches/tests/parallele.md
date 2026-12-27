@@ -2,7 +2,7 @@
 mot: PARALLELE
 titre: Tests en parallèle
 niveau: 3
-voir_aussi: [COURSE, RESIDU, RAPIDE]
+voir_aussi: [COURSE, RESIDU]
 docs:
   - titre: JUnit 5 – Exécution parallèle
     url: https://junit.org/junit5/docs/current/user-guide/#writing-tests-parallel-execution

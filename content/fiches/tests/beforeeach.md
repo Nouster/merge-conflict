@@ -1,8 +1,8 @@
 ---
 mot: BEFOREEACH
 titre: "@BeforeEach"
-niveau: 1
-voir_aussi: [ANNOTATION, JUNIT, FIXTURE]
+niveau: 2
+voir_aussi: [ANNOTATION, FIXTURE]
 docs:
   - titre: Guide utilisateur JUnit 5
     url: https://junit.org/junit5/docs/current/user-guide/

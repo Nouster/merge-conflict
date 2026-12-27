@@ -5,211 +5,427 @@
   "grid": 3,
   "title": "Traquer un bug",
   "branch": "fix/enquete",
-  "dense": true,
-  "width": 12,
-  "height": 15,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
     "answer": "DEBUG",
-    "clue": "Chercher pas à pas la cause d'un défaut, puis la corriger.",
-    "fact": "Le mot vient de « bug » : on retire la bestiole du programme.",
+    "clue": "Chercher la cause d'un défaut dans le code, puis la corriger.",
+    "fact": "En 1947, l'équipe de Grace Hopper a collé un vrai papillon de nuit trouvé dans un relais sur son journal.",
     "cells": [
       [
-        2,
-        8
-      ],
-      [
-        14,
-        10
-      ],
-      [
-        8,
-        6
-      ],
-      [
-        5,
+        18,
         9
       ],
       [
-        8,
-        8
+        3,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        17,
+        3
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 3,
       "dir": "across",
-      "row": 0,
-      "col": 3,
-      "answer": "SYMPTOME",
-      "clue": "Ce qu'on voit d'un bug, comme un total faux, et non son origine.",
+      "row": 1,
+      "col": 0,
+      "answer": "OPEN",
+      "clue": "Ouvrir, en anglais : `npx playwright ___` lance un navigateur sur une adresse.",
       "alt": [
-        "Signe visible d'un défaut : un message d'erreur, un écran vide, un chiffre bizarre."
+        "`npx cypress ___` affiche l'interface graphique pour choisir les tests."
       ],
-      "fact": "Corriger seulement lui, par un `if` de rattrapage, laisse le vrai défaut en place."
+      "fact": "La commande Playwright du même nom permet d'explorer une page sans écrire de test."
     },
     {
-      "number": 4,
+      "number": 6,
       "dir": "across",
       "row": 2,
-      "col": 3,
-      "answer": "CANARD",
-      "clue": "Expliquer son code ligne à ligne à un ___ en plastique : on trouve souvent le bug.",
+      "col": 5,
+      "answer": "STATIC",
+      "clue": "Mot-clé Java exigé par défaut sur une méthode `@BeforeAll` de JUnit 5.",
       "alt": [
-        "Méthode de débogage : raconter son code à un jouet de bain, à voix haute."
+        "Analyse qui lit le code sans l'exécuter : on la dit « ___ » (même mot en anglais)."
       ],
-      "fact": "L'idée vient du livre « The Pragmatic Programmer » (1999)."
+      "fact": "Avec `@TestInstance(Lifecycle.PER_CLASS)`, JUnit n'exige plus ce mot-clé."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "LOOP",
+      "clue": "Boucle, en anglais : elle peut générer un test par jeu de données.",
+      "alt": [
+        "Structure `for` ou `while` qui répète des instructions (mot anglais)."
+      ],
+      "fact": "Jest propose `test.each` pour obtenir un test par ligne de données sans l'écrire soi-même."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 5,
-      "col": 7,
-      "answer": "ROUGE",
-      "clue": "Couleur d'un test qui ne passe pas dans l'éditeur ou la CI.",
+      "row": 4,
+      "col": 5,
+      "answer": "TITLE",
+      "clue": "Texte affiché sur l'onglet du navigateur, qu'un test de bout en bout peut vérifier.",
       "alt": [
-        "Couleur de la barre de tests quand au moins un test échoue."
+        "`await page.___()` renvoie le texte de l'onglet."
       ],
-      "fact": "Une barre de cette couleur n'est pas une mauvaise nouvelle : le test a fait son travail."
-    },
-    {
-      "number": 9,
-      "dir": "across",
-      "row": 8,
-      "col": 0,
-      "answer": "VERT",
-      "clue": "Couleur d'un test qui passe : le bug est corrigé, et rien d'autre n'a cassé.",
-      "alt": [
-        "Couleur de la barre de tests quand tout passe."
-      ],
-      "fact": "Après un correctif, on relance tous les tests, pas seulement le nouveau."
+      "fact": "L'assertion `toHaveTitle` de Playwright réessaie jusqu'à obtenir la valeur attendue."
     },
     {
       "number": 10,
       "dir": "across",
-      "row": 8,
-      "col": 6,
-      "answer": "BUG",
-      "clue": "Défaut dans le code : le programme ne fait pas ce qu'on attend.",
+      "row": 6,
+      "col": 0,
+      "answer": "BREAKPOINT",
+      "clue": "Marque posée sur une ligne pour suspendre le programme et observer ses variables.",
       "alt": [
-        "On le signale dans un ticket avec les étapes, le résultat attendu et le résultat obtenu."
+        "Point rouge dans la marge de l'IDE : l'exécution s'arrête juste avant cette ligne."
       ],
-      "fact": "Un bug corrigé sans test qui le couvre a de bonnes chances de revenir."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 11,
-      "col": 5,
-      "answer": "PRINTLN",
-      "clue": "`System.out.___(x)` : afficher une variable pour voir ce qui se passe.",
-      "alt": [
-        "Le débogage le plus simple en Java : écrire une valeur dans la console."
-      ],
-      "fact": "Pratique pour un coup d'œil, mais à retirer avant de livrer le code."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 13,
-      "col": 4,
-      "answer": "FAIL",
-      "clue": "`___(\"ne doit pas arriver\")` : fait échouer le test à coup sûr.",
-      "alt": [
-        "Méthode de JUnit qui marque le test en échec, avec un message."
-      ],
-      "fact": "On la place souvent dans une branche de code qui ne devrait jamais être atteinte."
+      "fact": "La plupart des IDE permettent d'ajouter une condition : la pause n'a lieu que si elle est vraie."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 14,
-      "col": 7,
-      "answer": "ECHEC",
-      "clue": "Un test en ___ : son assertion était fausse, il signale un problème.",
+      "row": 8,
+      "col": 1,
+      "answer": "SCRIPT",
+      "clue": "Commande nommée dans `package.json`, lancée avec `npm run`.",
       "alt": [
-        "Résultat d'un test dont la vérification ne tient pas."
+        "`\"___s\": { \"test\": \"jest\" }` : bloc qui nomme les commandes du projet."
       ],
-      "fact": "Le message de JUnit donne la valeur attendue, la valeur obtenue et la ligne fautive."
+      "fact": "`npm test` est un raccourci : il lance la commande nommée `test` du projet."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "PERCENT",
+      "clue": "Le « % » écrit en anglais : un seuil de couverture s'exprime ainsi.",
+      "alt": [
+        "`80 ___` : en anglais, ce que représentent 80 lignes couvertes sur 100."
+      ],
+      "fact": "Une couverture de 100 % ne prouve pas l'absence de bugs : une ligne exécutée peut rester non vérifiée."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 11,
+      "col": 1,
+      "answer": "EXPECT",
+      "clue": "Fonction de Jest et Playwright qui reçoit la valeur obtenue avant le matcher.",
+      "alt": [
+        "`___(somme(1, 2)).toBe(3);`"
+      ],
+      "fact": "Sans matcher après les parenthèses, la ligne ne vérifie rien du tout."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 12,
+      "col": 8,
+      "answer": "CHECK",
+      "clue": "Action Playwright qui coche à coup sûr une case ou un bouton radio.",
+      "alt": [
+        "`await page.getByLabel('CGU').___();` : la case devient cochée."
+      ],
+      "fact": "Si la case est déjà cochée, Playwright ne clique pas : l'action ne la décoche jamais."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 13,
+      "col": 1,
+      "answer": "STOP",
+      "clue": "Bouton carré de l'IDE qui interrompt tout de suite une exécution.",
+      "alt": [
+        "`await context.tracing.___({ path: 'trace.zip' });` : fin de l'enregistrement."
+      ],
+      "fact": "Un test interrompu de force peut laisser un serveur ou un navigateur encore ouvert."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 14,
+      "col": 4,
+      "answer": "TIMEOUT",
+      "clue": "Durée maximale accordée à un test avant qu'il soit déclaré en échec.",
+      "alt": [
+        "`@___(5)` : en JUnit 5, le test échoue au-delà de 5 secondes."
+      ],
+      "fact": "Par défaut, un test Jest dispose de 5 secondes et un test Playwright de 30."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "ARRAY",
+      "clue": "Suite d'éléments rangés par index, comparée en Jest avec `toEqual`.",
+      "alt": [
+        "`[1, 2, 3]` : type de cette valeur en JavaScript (mot anglais)."
+      ],
+      "fact": "`toBe` échoue sur deux listes identiques mais distinctes : il compare les références."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 8,
+      "answer": "ERROR",
+      "clue": "Compteur Maven des exceptions imprévues : `Failures: 0, ___s: 1`",
+      "alt": [
+        "En pytest, statut d'un test dont la préparation (fixture) a levé une exception."
+      ],
+      "fact": "Les rapports de style JUnit séparent l'assertion fausse (failure) de l'exception imprévue."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "CRASH",
+      "clue": "Plantage brutal qui interrompt net un programme ou un onglet.",
+      "alt": [
+        "`page.on('___', () => console.log('onglet planté'));`"
+      ],
+      "fact": "Après un tel incident, la page Playwright ne répond plus : il faut en ouvrir une autre."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 6,
+      "answer": "GRADLE",
+      "clue": "Outil de build Java au logo d'éléphant, configuré en Groovy ou en Kotlin.",
+      "alt": [
+        "Son « wrapper » `./___w test` lance les tests sans installation préalable."
+      ],
+      "fact": "Une tâche de test dont rien n'a changé est marquée `UP-TO-DATE` et n'est pas rejouée."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 1,
-      "answer": "HYPOTHESE",
-      "clue": "« Le prix est faux parce que la remise s'applique deux fois » : on la teste.",
+      "col": 0,
+      "answer": "MODEL",
+      "clue": "En MVC, objet qui transporte les données du contrôleur jusqu'à la vue.",
       "alt": [
-        "Idée sur l'origine d'un bug, que l'on confirme ou rejette par une expérience."
+        "`andExpect(___().attributeExists(\"user\"))` : assertion MockMvc."
       ],
-      "fact": "Déboguer, c'est un peu la méthode scientifique : on en fait une, on la vérifie, on recommence."
+      "fact": "MockMvc permet de vérifier ces données sans analyser le HTML produit."
     },
     {
-      "number": 3,
+      "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 5,
-      "answer": "MINIMAL",
-      "clue": "Exemple ___ : le plus petit code qui reproduit encore le bug.",
+      "col": 2,
+      "answer": "VERBOSE",
+      "clue": "Mode bavard : le lanceur détaille chaque test et son résultat.",
       "alt": [
-        "Se dit d'un cas réduit à l'essentiel, sans rien d'inutile autour du défaut."
+        "`npx jest --___` affiche le nom de chaque test exécuté."
       ],
-      "fact": "En le construisant, on trouve souvent la cause avant d'avoir fini."
+      "fact": "Avec pytest, l'option courte `-v` produit le même genre d'affichage détaillé."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "CORRECTIF",
-      "clue": "Modification du code qui répare un bug.",
+      "row": 1,
+      "col": 7,
+      "answer": "WAIT",
+      "clue": "Attendre, en anglais : Playwright le fait seul avant de cliquer.",
       "alt": [
-        "Le changement que l'on livre une fois l'origine du défaut trouvée."
+        "`locator.___For()` : patiente jusqu'à ce que l'élément soit visible."
       ],
-      "fact": "Bonne pratique : écrire d'abord un test qui échoue à cause du bug, puis lui."
+      "fact": "Une pause fixe ralentit les tests et les rend instables : mieux vaut attendre une condition."
     },
     {
       "number": 5,
       "dir": "down",
-      "row": 2,
-      "col": 7,
-      "answer": "REPRODUCTIBLE",
-      "clue": "Se dit d'un bug qui se produit à chaque fois avec les mêmes étapes.",
+      "row": 1,
+      "col": 9,
+      "answer": "SIZE",
+      "clue": "Nombre d'éléments d'une collection Java, souvent vérifié après un ajout.",
       "alt": [
-        "Un bug l'est quand on sait le faire réapparaître sur demande."
+        "`assertEquals(2, liste.___());`"
       ],
-      "fact": "Un bug qui ne l'est pas est le pire à corriger : on ne sait jamais s'il a vraiment disparu."
+      "fact": "En Java, un tableau utilise `length`, une chaîne `length()` et une liste `size()`."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 3,
-      "col": 9,
-      "answer": "CAUSE",
-      "clue": "L'origine réelle d'un bug, souvent loin de l'endroit où il se voit.",
+      "row": 2,
+      "col": 5,
+      "answer": "SETUP",
+      "clue": "Préparation exécutée avant un test pour partir d'un état connu.",
       "alt": [
-        "Ce qu'on cherche à trouver derrière le symptôme, pour corriger au bon endroit."
+        "En `unittest`, méthode `___` appelée avant chaque test."
       ],
-      "fact": "La technique des « cinq pourquoi » remonte pas à pas jusqu'à elle."
+      "fact": "JUnit 3 imposait ce nom de méthode ; depuis JUnit 4, une annotation suffit."
     },
     {
-      "number": 7,
+      "number": 9,
       "dir": "down",
-      "row": 3,
-      "col": 11,
-      "answer": "BREAKPOINT",
-      "clue": "Point d'arrêt posé sur une ligne : le programme s'y fige dans le débogueur.",
+      "row": 4,
+      "col": 8,
+      "answer": "LINTER",
+      "clue": "Outil qui signale variables inutilisées et maladresses sans exécuter le code.",
       "alt": [
-        "Clic dans la marge de l'éditeur : l'exécution s'arrêtera ici, variables visibles."
+        "Ruff pour Python et RuboCop pour Ruby appartiennent à cette famille d'outils."
       ],
-      "fact": "On peut le rendre conditionnel : il ne s'arrête que si `i == 42`, par exemple."
+      "fact": "Le nom vient de « lint », les peluches du linge : l'outil d'origine visait le C, en 1978."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 6,
+      "col": 1,
+      "answer": "RESUME",
+      "clue": "Bouton qui relance l'exécution suspendue jusqu'à la prochaine pause.",
+      "alt": [
+        "Après `await page.pause()`, ce bouton de l'Inspector laisse le test continuer."
+      ],
+      "fact": "Dans IntelliJ IDEA, le raccourci par défaut est F9 sous Windows et Linux."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
+      "col": 6,
+      "answer": "OUTPUT",
+      "clue": "Ce qu'un programme produit en sortie : le test le compare à la valeur attendue.",
+      "alt": [
+        "Texte affiché dans la console pendant un test : en anglais, la « sortie »."
+      ],
+      "fact": "pytest capture ce texte par défaut et ne le montre que si le test échoue ; `-s` l'affiche."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 8,
+      "col": 10,
+      "answer": "REQUEST",
+      "clue": "Demande HTTP envoyée par un client, qui attend une réponse.",
+      "alt": [
+        "`async ({ ___ }) => { await ___.get('/api'); }` : test d'API Playwright."
+      ],
+      "fact": "La fixture Playwright de ce nom appelle une API sans ouvrir de page."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 9,
+      "col": 12,
+      "answer": "TASK",
+      "clue": "Unité de travail d'un build, comme `test` ou `jar`, avec ses dépendances.",
+      "alt": [
+        "`___s.register(\"smoke\")` : en Kotlin DSL, déclare une nouvelle unité de build."
+      ],
+      "fact": "Demander `build` exécute aussi les tests : les unités dont il dépend passent avant."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 11,
+      "col": 4,
+      "answer": "EMPTY",
+      "clue": "Se dit d'une liste ou d'un texte sans aucun élément : un cas limite à tester.",
+      "alt": [
+        "`assertTrue(\"\".is___());` : la chaîne ne contient aucun caractère."
+      ],
+      "fact": "Une liste vide et `null` sont deux cas différents : un bon test vérifie les deux."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 12,
+      "col": 8,
+      "answer": "CLOSE",
+      "clue": "Fermer un navigateur ou un fichier à la fin d'un test pour libérer ses ressources.",
+      "alt": [
+        "`await browser.___();` : dernière ligne d'un script Playwright."
+      ],
+      "fact": "En Java, un bloc try-with-resources ferme la ressource même si le test échoue."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 13,
+      "col": 1,
+      "answer": "SERVER",
+      "clue": "Programme qui attend les requêtes ; Playwright peut le démarrer avant les tests.",
+      "alt": [
+        "`web___` : clé de `playwright.config` qui lance l'application à tester."
+      ],
+      "fact": "L'option `reuseExistingServer` évite d'en relancer un quand il tourne déjà en local."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 15,
+      "col": 3,
+      "answer": "ARGS",
+      "clue": "Nom habituel du tableau reçu par `main`, lu depuis la ligne de commande.",
+      "alt": [
+        "`chromium.launch({ ___: ['--lang=fr'] })` : options passées au navigateur."
+      ],
+      "fact": "En Java, le nom est libre : seul le type `String[]` (ou `String...`) compte."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 15,
+      "col": 11,
+      "answer": "NODE",
+      "clue": "Moteur qui exécute du JavaScript hors du navigateur, et donc les tests Jest.",
+      "alt": [
+        "`testEnvironment: '___'` : réglage Jest sans DOM simulé."
+      ],
+      "fact": "Depuis Jest 27, l'environnement par défaut n'est plus jsdom : il faut le demander."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 16,
+      "col": 6,
+      "answer": "ARG",
+      "clue": "Valeur unique transmise à la page : `page.evaluate(fn, ___)`.",
+      "alt": [
+        "Instruction Dockerfile : variable qui n'existe que pendant la construction."
+      ],
+      "fact": "`page.evaluate` n'accepte qu'une seule valeur en plus de la fonction : grouper dans un objet."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 16,
+      "col": 9,
+      "answer": "RED",
+      "clue": "En TDD, couleur d'un test tout juste écrit qui échoue encore.",
+      "alt": [
+        "Première étape du cycle TDD, avant le vert puis le refactoring."
+      ],
+      "fact": "Voir le test échouer d'abord prouve qu'il est capable de détecter l'absence du code."
     }
   ],
   "lock": {
     "word": 13,
     "keys": [
-      2,
-      5
+      27,
+      28
     ]
   }
 }
