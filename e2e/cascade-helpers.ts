@@ -78,7 +78,7 @@ export function cascadeTests() {
     await selectWord(page, git, word(git, "REMOVE"));
     await expect(tag(page)).toBeVisible();
     await page.waitForTimeout(400); // fin du « pop » d'arrivée
-    const cells = () => page.locator(".cell").evaluateAll((els) => els.map((e) => e.className).join("|"));
+    const cells = () => page.locator(".cell").evaluateAll((els) => els.map((e) => e.className.replace(/ fx-[\w-]+/g, "")).join("|") // sans les animations passagères);
     const before = await cells();
     const box = (await tag(page).boundingBox())!;
     // Juste au-dessus de la pastille : dans sa zone tactile élargie
