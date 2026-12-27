@@ -10,10 +10,10 @@ export const [T0, T1] = incidentTimes(DAY, DEVICE);
 export const MIDNIGHT = endOfDay(DAY);
 export const KEY = "merge-conflict:hotfix:v1";
 
-/** 52 notions de niveau 1 (#633 Alternant·e : 50 notions, sans compléter un niveau) ; `few` : 5 notions seulement (Stagiaire). */
+/** 72 notions de niveau 1 (#633 Alternant·e : le seuil suit la taille du catalogue, sans compléter un niveau) ; `few` : 5 notions seulement (Stagiaire). */
 export function notionsFor(few = false) {
   const of = (theme: string, n: number) => loadGrid(theme, 1).words.slice(0, n).map((w) => w.answer);
-  return few ? { poo: of("poo", 5) } : { poo: of("poo", 13), sql: of("sql", 13), git: of("git", 13), tests: of("tests", 13) };
+  return few ? { poo: of("poo", 5) } : { poo: of("poo", 18), sql: of("sql", 18), git: of("git", 18), tests: of("tests", 18) };
 }
 
 export async function seedHotfix(
