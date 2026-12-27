@@ -1,4 +1,4 @@
-// #585 Cherry-pick et courant doré : parcours communs à l'ordinateur et au téléphone
+// #585 Cherry-pick : parcours communs à l'ordinateur et au téléphone
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
 import { allGrids, open, solveWord } from "./helpers";
@@ -50,3 +50,21 @@ export async function climb(page: Page, p: Plan) {
 export const sounds = (page: Page) => page.evaluate(() => (window as unknown as { __mcSound: { events: string[] } }).__mcSound.events);
 
 export const giftCell = (page: Page, p: Plan) => page.locator(`.cell[data-r="${p.cell.split(",")[0]}"][data-c="${p.cell.split(",")[1]}"]`);
+
+// #638 La case dorée réagit sur place
+/** Le premier mot de la grille qui passe par la première case dorée. */
+export function goldWord(g: Grid): Word {
+  const [r, c] = g.mystery.cells[0]!;
+  return g.words.find((w) => cellsOf(w).includes(`${r},${c}`))!;
+}
+/** Note les animations nommées jouées dans la page. */
+export const spyAnimations = (page: Page) =>
+  page.addInitScript(() => {
+    const ids: string[] = ((window as unknown as { anims: string[] }).anims = []);
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (k, o) {
+      if (typeof o === "object" && o.id) ids.push(o.id);
+      return animate.call(this, k, o);
+    };
+  });
+export const animations = (page: Page) => page.evaluate(() => (window as unknown as { anims: string[] }).anims.filter((id) => id.startsWith("gold")));
