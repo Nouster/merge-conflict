@@ -34,17 +34,21 @@ test("la séquence se termine seule", async ({ page }) => {
   await expect(page.locator("dialog.end .xp-card")).toBeVisible({ timeout: 15_000 });
 });
 
-test("seuil atteint : le bouton d'examen est dans la carte, une seule fois", async ({ page }) => {
+test("examen déjà annoncé (#690) : le bouton d'examen est dans la carte en or, une seule fois", async ({ page }) => {
   const known = readdirSync("content/fiches/git").map((f) => f.replace(/\.md$/, "").toUpperCase()).slice(0, 45);
   await page.addInitScript((words) => {
     localStorage.setItem("merge-conflict:grade-seen:v2", "0");
     localStorage.setItem("merge-conflict:exams:v1", "{}");
     localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ git: words }));
+    const help = JSON.parse(localStorage.getItem("merge-conflict:onboarding:v1")!);
+    localStorage.setItem("merge-conflict:onboarding:v1", JSON.stringify({ ...help, met: ["exam:1.0"] }));
   }, known);
   await finish(page);
   await page.getByRole("button", { name: "Passer" }).click({ timeout: 20_000 });
   const end = page.locator("dialog.end");
   await expect(end.locator(".xp-card .exam-event")).toHaveText(/Passer l'examen Alternant·e/);
+  await expect(end.locator(".xp-card")).toHaveClass(/ready/);
+  await expect(end.locator(".end-next")).toContainText("git switch");
   await expect(end.locator(".exam-event")).toHaveCount(1);
 });
 
