@@ -28,3 +28,9 @@ export function goalText(value: number, goal: number, next: number): string {
   // Chaque compteur dit son unité
   return next >= LAST_GRADES && value < goal ? `encore ${fr(goal - value)} notions` : `${fr(Math.min(value, goal))} / ${fr(goal)} notions`;
 }
+
+/** Les notions absentes au début de la grille. Par contenu : la synchronisation du compte retrie la liste. */
+export function newSince(now: string[], had: string[]): string[] {
+  const known = new Set(had);
+  return now.filter((w) => !known.has(w));
+}
