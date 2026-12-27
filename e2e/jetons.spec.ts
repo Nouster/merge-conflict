@@ -19,7 +19,7 @@ test("#497 ◆ des fiches testées : plafond de 5, l'excédent reste en réserve
   expect(await count(page)).toBe(5);
   await expect(page.locator(".tok-note")).toHaveText("+2 ◆ des notions · 2 en réserve");
   expect(await score(page)).toBe(0);
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v1")!).bonus)).toBe(2);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v2")!).bonus)).toBe(2);
 });
 
 test("◆ des fiches testées sous le plafond : tous gardés, pas de points", async ({ page }) => {
@@ -124,7 +124,7 @@ test("#671 ◆ gagnés dans Notions pendant une grille : ajoutés au retour, emp
   await expect(gems(page)).toHaveCount(2);
   await page.goto("./#/notions");
   await expect(page.locator(".grid")).toHaveCount(0);
-  await page.evaluate(() => localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, tested: 0, bonus: 1, hinted: false, failNoted: false })));
+  await page.evaluate(() => localStorage.setItem("merge-conflict:defis:v2", JSON.stringify({ cards: {}, tested: 0, bonus: 1, hinted: false, failNoted: false })));
   await page.goto("./#/poo/1");
   await expect(page.locator(".tok-note")).toHaveText("+1 ◆ des notions");
   await expect(gems(page)).toHaveCount(3);

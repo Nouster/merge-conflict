@@ -4,7 +4,7 @@
 // La fusion est commutative, associative et idempotente : l'ordre des synchros ne change pas le résultat,
 // et refusionner la même sauvegarde ne change rien. Chaque règle est donc un maximum, une union ou
 // « le plus récent gagne » avec un départage fixe ; jamais une addition.
-import { bonusOf, parseDefis, type CardState } from "./defiscore.ts";
+import { bonusOf, emptyCounts, freezeCards, parseCards, parseCounts, type CardState, type DebugCounts } from "./defiscore.ts";
 import { examOf, mergeRefusal, parseRefusals, pauseIsOver, pausedAttempt, pruneRefusals, type Refusals } from "./examcore.ts";
 import type { HotfixState, Incident, IncidentStatus } from "./hotfixcore.ts";
 import { legacyHistory, mergeHistory, parseHistory, type PointLine } from "./pointscore.ts";
@@ -19,10 +19,13 @@ import { bestHow, type WordEntry, type WordHistory } from "./wordhistorycore.ts"
  * 5 (#550) : examens refusés ; un jeu au format 4 donnerait aussi les grades sans examen.
  * 6 (#633) : barème v5. Une sauvegarde d'avant porte des points v4 : `withoutPoints` les retire à la relecture,
  * et un jeu au format 5 ne renvoie plus les siens.
+ * 7 (#684) : compteurs de bonnes réponses et de ◆ dépensées par appareil, qu'un jeu au format 6 effacerait.
  */
-export const SAVE_SCHEMA = 6;
+export const SAVE_SCHEMA = 7;
 /** #633 Premier format dont les points sont au barème v5. */
 export const POINTS_SCHEMA = 6;
+/** #684 Premier format qui compte les bonnes réponses. Avant, les ◆ se déduisaient des fiches testées. */
+const COUNTS_SCHEMA = 7;
 /** Taille maximale du document côté serveur (octets). */
 export const SAVE_MAX_BYTES = 1_048_576;
 
@@ -90,8 +93,10 @@ export interface SaveDoc {
   words: WordHistory;
   /** Meilleur grade obtenu (indice), -1 sans grade. */
   grade: number;
-  /** Test des notions : les ◆ se déduisent des fiches (bonusOf). */
+  /** Test des notions : l'état de chaque fiche. */
   cards: Record<string, CardState>;
+  /** #684 Bonnes réponses et ◆ dépensées, par appareil. */
+  counts: DebugCounts;
   cardHints: { hinted: boolean; failNoted: boolean };
   /** null : le mode n'a jamais été ouvert. */
   hotfix: HotfixState | null;
@@ -122,6 +127,7 @@ export const emptySave = (): SaveDoc => ({
   words: {},
   grade: -1,
   cards: {},
+  counts: emptyCounts(),
   cardHints: { hinted: false, failNoted: false },
   hotfix: null,
   seen: emptySeen(),
@@ -202,6 +208,8 @@ const mergeWord = (a: WordEntry, b: WordEntry): WordEntry => ({
 function mergeCard(a: CardState, b: CardState): CardState {
   const tested = Boolean(a.tested || b.tested);
   const waiting = !tested && Boolean(a.waiting && b.waiting);
+  // le rang et la formulation viennent ensemble, de la dernière fois où elle a été posée
+  const asked = pick(a, b, (c) => [c.at ?? 0, c.asks ?? 0]);
   const lasts = [a, b].filter((c) => (tested ? c.tested : waiting) && c.last).map((c) => c.last!);
   return {
     seen: [...new Set([...a.seen, ...b.seen])].sort(),
@@ -209,9 +217,17 @@ function mergeCard(a: CardState, b: CardState): CardState {
     ...(waiting ? { waiting } : {}),
     ...(lasts.length ? { last: lasts.reduce((x, y) => pick(x, y, () => [])) } : {}),
     ...(tested && (a.flash || b.flash) ? { flash: true } : {}),
+    ...(a.old || b.old ? { old: true } : {}),
     ...(a.used || b.used ? { used: true } : {}),
+    ...(asked.asks ? { at: asked.at ?? 0, asks: asked.asks } : {}),
   };
 }
+
+/** #684 Chaque appareil ne fait que monter ses propres nombres : le plus grand est le plus récent, et rien n'est compté deux fois. */
+const mergeCounts = (a: DebugCounts, b: DebugCounts): DebugCounts => ({
+  by: joinRecords(a.by, b.by, (x, y) => ({ good: Math.max(x.good, y.good), spent: Math.max(x.spent, y.spent) })),
+  extra: Math.max(a.extra, b.extra),
+});
 
 const STATUS_RANK: Record<IncidentStatus, number> = { pending: 0, missed: 1, lost: 2, won: 3 };
 /** Incidents gardés, comme dans `advance` (hotfixcore). */
@@ -289,6 +305,7 @@ export function mergeSaves(a: SaveDoc, b: SaveDoc): SaveDoc {
     words: joinRecords(a.words, b.words, mergeWord),
     grade: Math.max(a.grade, b.grade),
     cards: joinRecords(a.cards, b.cards, mergeCard),
+    counts: mergeCounts(a.counts, b.counts),
     cardHints: { hinted: a.cardHints.hinted || b.cardHints.hinted, failNoted: a.cardHints.failNoted || b.cardHints.failNoted },
     hotfix: mergeHotfix(a.hotfix, b.hotfix),
     seen,
@@ -318,7 +335,7 @@ export function withoutPoints<T extends Pick<SaveDoc, "grids" | "history" | "set
 }
 
 /** ◆ disponibles dans une sauvegarde. */
-export const saveBonus = (s: SaveDoc) => bonusOf(s.cards);
+export const saveBonus = (s: SaveDoc) => bonusOf(s.cards, s.counts);
 
 // ───────────────────────────── relecture
 
@@ -386,7 +403,7 @@ export function parseSaveDoc(raw: unknown): ParsedSave {
     ).filter(([, v]) => v !== null),
   ) as Choices;
   const hints = obj(r.cardHints);
-  const cards = mapOf(r.cards, (x) => obj(x) as unknown as CardState);
+  const cards = parseCards(r.cards);
   const grids = mapOf(r.grids, (x) => ({ best: nat(obj(x).best), stars: Math.min(3, nat(obj(x).stars)), plays: nat(obj(x).plays) }));
   const save: SaveDoc = settleExams({
     schema: SAVE_SCHEMA,
@@ -396,8 +413,8 @@ export function parseSaveDoc(raw: unknown): ParsedSave {
     read: mapOf(r.read, strings),
     words: mapOf(r.words, readWord),
     grade: typeof r.grade === "number" && Number.isInteger(r.grade) ? Math.max(-1, r.grade) : -1,
-    // le document ne porte pas de compteur de ◆ : elles se déduisent des fiches déjà marquées
-    cards: parseDefis({ cards, bonus: bonusOf(cards) }).cards,
+    cards: r.schema < COUNTS_SCHEMA ? freezeCards(cards) : cards,
+    counts: parseCounts(r.counts),
     cardHints: { hinted: hints.hinted === true, failNoted: hints.failNoted === true },
     hotfix: readHotfix(r.hotfix),
     seen: Object.fromEntries((Object.keys(emptySeen()) as (keyof SeenOnce)[]).map((k) => [k, strings(obj(r.seen)[k])])) as unknown as SeenOnce,

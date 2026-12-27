@@ -144,9 +144,36 @@ export function saveJourneys(phone: boolean) {
     // #491 l'historique de l'autre appareil s'ajoute à celui d'ici, sans doublon
     const history = [{ grid: "git-1", pts: 500 }, { grid: "poo-1", pts: 900 }, { grid: "poo-1-2", pts: 900 }];
     expect(await stored(page, "points-history:v1")).toMatchObject(history);
-    expect(save.data).toMatchObject({ schema: 6, history });
+    expect(save.data).toMatchObject({ schema: 7, history });
     await page.locator(".ab-me").click();
     await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText("3/"); // #494 toutes les grilles comptent
+  });
+
+  test("#684 ◆ d'avant les compteurs, ici et sur le serveur : même réserve, deux appareils réunis, puis git reset --hard", async ({ page }) => {
+    const cards = (p: string, n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`git/${p}${i}`, { seen: [0], tested: true }]));
+    type Data = { schema: number; resets: number; counts: { by: Record<string, { good: number; spent: number }>; extra: number } };
+    // le même joueur : 7 fiches testées et déjà synchronisées ; un autre appareil, à jour, a donné 6 bonnes réponses et dépensé 1 ◆
+    const save: FakeSave = { rev: 3, schema: 7, data: { schema: 7, resets: 0, grids: {}, cards: Object.fromEntries(Object.entries(cards("A", 7)).map(([k, c]) => [k, { ...c, old: true, at: 0, asks: 1 }])), counts: { by: { autre: { good: 6, spent: 1 } }, extra: 0 } } };
+    await fakeSupabase(page, { save, runs: {} });
+    await seed(page, 1, { linked: true });
+    await page.addInitScript((c) => {
+      if (localStorage.getItem("merge-conflict:notions-branch")) return;
+      localStorage.setItem("merge-conflict:notions-branch", "git");
+      localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: c, tested: 7, bonus: 1, hinted: true }));
+    }, cards("A", 7));
+    await page.goto("./#/notions");
+    await expect.poll(async () => (await stored(page, "defis:v2"))?.good).toBe(13);
+    const gauge = page.locator(".np-gauge");
+    await page.reload();
+    await expect(gauge).toHaveAttribute("aria-label", "3 sur 5 bonnes réponses avant le prochain debug, 1 en réserve");
+    expect(await page.evaluate(() => localStorage.getItem("merge-conflict:defis:v1"))).toBeNull();
+    await expect.poll(() => save.data as Data).toMatchObject({ schema: 7, counts: { by: { autre: { good: 6, spent: 1 } }, extra: 0 } });
+    await page.goto("./#/reglages");
+    await page.getByRole("button", { name: "git reset --hard" }).click();
+    await page.getByRole("button", { name: "Confirmer : tout effacer sur tous tes appareils" }).click();
+    await expect.poll(() => save.data as Data).toMatchObject({ resets: 1, cards: {}, counts: { by: {}, extra: 0 } });
+    await page.goto("./#/notions");
+    await expect(gauge).toHaveAttribute("aria-label", "0 sur 5 bonnes réponses avant le prochain debug, 0 en réserve");
   });
 
   test("session expirée : le menu repropose la sauvegarde, jamais de compte anonyme", async ({ page }) => {
