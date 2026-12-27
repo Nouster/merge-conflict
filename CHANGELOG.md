@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- feat: Grids now start with a few letters in place, so you always have somewhere to begin: 10 words at level 1, 8 at level 2 and 5 at level 3 (fewer on the smallest grids)
 - feat: All 15 SQL grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - fix: In a duel on a phone, the progress dots no longer touch each other on the biggest grids
 - feat: OOP level 1 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers

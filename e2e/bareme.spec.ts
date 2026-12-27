@@ -54,8 +54,8 @@ for (const [id, seed, bank, perfect] of CASES)
       if (s === mergeAt) await merge();
       const i = order[s];
       const w = g.words[i];
-      // #585 Les cases servies par un cherry-pick sont prises dans la page : elles ne changent aucun point
-      for (const c of await page.locator(".cell.gift").evaluateAll((els) => els.map((e) => `${(e as HTMLElement).dataset.r},${(e as HTMLElement).dataset.c}`))) p.offert.add(c);
+      // #585 #652 Les cases servies par un cherry-pick ou posées au départ sont prises dans la page : elles ne changent aucun point
+      for (const c of await page.locator(".cell.gift, .cell.given").evaluateAll((els) => els.map((e) => `${(e as HTMLElement).dataset.r},${(e as HTMLElement).dataset.c}`))) p.offert.add(c);
       const free: string[] = G.cases[i].filter((c: string) => !p.verrou(c));
       if (!perfect && free.length) {
         const x = r();
@@ -91,7 +91,8 @@ for (const [id, seed, bank, perfect] of CASES)
       p.mot(i);
       log.push(w.answer);
       await solveWord(page, g, w);
-      if (s % 4 === 3) expect(await score(page), log.join(" | ")).toBe(p.score);
+      // Le dernier mot ferme la grille : ses ◆ restantes sont comptées par le record, plus bas
+      if (s % 4 === 3 && s < order.length - 1) expect(await score(page), log.join(" | ")).toBe(p.score);
     }
     if (mergeAt >= order.length) await merge();
     p.fin();

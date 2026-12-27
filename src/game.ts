@@ -5,6 +5,7 @@ import { Cascade } from "./cascade";
 import { LockedWord, type ConflictMarks } from "./lockedword";
 import { button } from "./button";
 import { cherryPick, type Pick } from "./depcore";
+import { pickHoles } from "./holecore";
 import { END_MS, LAND_MS, depShot, type DepShot } from "./depfx";
 import { goldHit } from "./goldfx";
 import { active } from "./setupkit";
@@ -63,6 +64,8 @@ interface Cell {
   golden?: boolean;
   /** #585 Lettre offerte par un cherry-pick : verrouillée, cerclée d'or, sans pénalité. */
   gift?: boolean;
+  /** #652 Lettre posée au départ (mot à trous) : verrouillée, sans pénalité ni effet sur le merge final. */
+  given?: boolean;
   words: number[];
   mystery: number[]; // positions dans le mot mystère
   el: HTMLElement;
@@ -129,6 +132,8 @@ export interface GameOptions {
   topExtra?: (HTMLElement | null)[];
   /** #273 Grille normale du joueur : elle est gardée quand on la quitte avant la fin, et reprise à la réouverture. */
   resume?: boolean;
+  /** #652 Quelques mots ont déjà des lettres à l'ouverture (ni tutoriel, ni hotfix, ni examen). */
+  holes?: boolean;
   /** #512 Tutoriel : partie guidée, la sélection passe seule au mot suivant après un commit. */
   autoNext?: boolean;
   /** #349 Duel par lien : les pistes « toi » et fantôme au-dessus de la grille. */
@@ -284,6 +289,20 @@ export class Game {
     this.tokens = this.rules.tokens;
     this.root = h("div", { class: hotfix ? "game hotfix" : "game" });
     this.build();
+    this.placeHoles();
+  }
+
+  /** #652 Pose les lettres de départ ; après une reprise, les remet (elles ne sont pas dans la sauvegarde). */
+  private placeHoles() {
+    if (!this.opts.holes) return;
+    for (const key of pickHoles(this.grid).cells) {
+      const c = this.cells.get(key)!;
+      c.given = true;
+      if (this.isAcquired(key)) continue;
+      c.value = c.answer;
+      c.state = "correct";
+      this.paintCell(c);
+    }
   }
 
   mount(parent: HTMLElement) {
@@ -361,7 +380,8 @@ export class Game {
   /** #273 L'état de la grille en cours. */
   snapshot(): GameSave {
     const cells: GameSave["cells"] = {};
-    for (const [k, c] of this.cells) cells[k] = [c.value, c.state, c.revealed ? 1 : 0];
+    // #652 Une lettre de départ n'est pas un progrès : sa case est gardée vide
+    for (const [k, c] of this.cells) cells[k] = c.given && !this.isAcquired(k) ? ["", "empty", 0] : [c.value, c.state, c.revealed ? 1 : 0];
     return {
       v: SAVE_VERSION,
       score: this.score,
@@ -409,7 +429,10 @@ export class Game {
 
   private storedKey() {
     const stored = parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length, this.cells);
-    return stored ? progressKey(stored) : null;
+    if (!stored) return null;
+    // #652 Une partie gardée avant les mots à trous peut avoir une lettre tapée dans une case de départ
+    for (const [k, c] of this.cells) if (c.given && !this.isAcquired(k)) stored.cells[k] = ["", "empty", 0];
+    return progressKey(stored);
   }
 
   /** La synchro a apporté une autre partie de cette grille (ou l'a finie) et rien n'a été joué ici depuis : à rouvrir. */
@@ -461,6 +484,7 @@ export class Game {
       c.gift = s.gifts?.includes(k) ?? false;
     }
     if (s.mysteryFound) for (const c of this.cells.values()) c.golden = c.mystery.length > 0 && c.value === c.answer;
+    this.placeHoles();
     for (const c of this.cells.values()) this.paintCell(c);
     this.lock?.resume();
     const streak = this.streak;
@@ -1177,7 +1201,8 @@ export class Game {
   }
 
   private isLocked(key: string) {
-    return !!this.cells.get(key)!.gift || this.isAcquired(key);
+    const cell = this.cells.get(key)!;
+    return !!cell.gift || !!cell.given || this.isAcquired(key);
   }
 
   /** Case gagnée par le joueur : une lettre offerte (#585) ne compte pas contre le bonus du merge final. */
@@ -1497,6 +1522,7 @@ export class Game {
     if (cell.state !== "empty") cell.el.classList.add(cell.state);
     cell.el.classList.toggle("locked", this.isLocked(cell.key));
     cell.el.classList.toggle("gift", !!cell.gift);
+    cell.el.classList.toggle("given", !!cell.given);
     cell.el.setAttribute("aria-label", cell.value ? `Lettre ${cell.value}` : "Case vide");
     if (this.lock?.word.cells.includes(cell.key)) this.lock.paint();
   }
