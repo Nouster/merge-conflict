@@ -2,7 +2,7 @@
 mot: SHRINKING
 titre: Shrinking
 niveau: 3
-voir_aussi: [PROPERTY, JQWIK, MINIMAL]
+voir_aussi: [PROPERTY, JQWIK]
 docs:
   - titre: jqwik – Shrinking
     url: https://jqwik.net/docs/current/user-guide.html#result-shrinking

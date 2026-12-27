@@ -2,7 +2,7 @@
 mot: TIMES
 titre: times(n)
 niveau: 2
-voir_aussi: [VERIFY, NEVER, MOCK]
+voir_aussi: [NEVER, MOCK]
 docs:
   - titre: Mockito – Vérifier le nombre d'appels
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#exact_verification
