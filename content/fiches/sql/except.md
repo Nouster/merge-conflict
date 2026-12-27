@@ -1,7 +1,7 @@
 ---
 mot: EXCEPT
 titre: EXCEPT
-niveau: 3
+niveau: 2
 voir_aussi: [INTERSECT, UNION, ORPHELIN, EXISTS]
 docs:
   - titre: Documentation SQLite – SELECT composé

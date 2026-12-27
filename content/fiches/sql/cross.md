@@ -2,7 +2,7 @@
 mot: CROSS
 titre: CROSS JOIN
 niveau: 2
-voir_aussi: [PRODUIT, JOINTURE]
+voir_aussi: [JOINTURE]
 docs:
   - titre: Documentation SQLite – SELECT (jointures)
     url: https://www.sqlite.org/lang_select.html

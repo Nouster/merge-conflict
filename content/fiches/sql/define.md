@@ -2,7 +2,7 @@
 mot: DEFINE
 titre: DEFINE
 niveau: 1
-voir_aussi: ["CREATE", "ALTER", "DDL", "CONTRAINTE"]
+voir_aussi: [CREATE, ALTER, DDL]
 docs:
   - titre: "Documentation PostgreSQL – Définition des données"
     url: https://www.postgresql.org/docs/current/ddl.html

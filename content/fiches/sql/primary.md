@@ -2,7 +2,7 @@
 mot: PRIMARY
 titre: PRIMARY
 niveau: 1
-voir_aussi: [UNIQUE, CONTRAINTE, CHECK]
+voir_aussi: [UNIQUE, CHECK]
 docs:
   - titre: Documentation SQLite – CREATE TABLE
     url: https://www.sqlite.org/lang_createtable.html

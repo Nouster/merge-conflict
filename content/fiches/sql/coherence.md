@@ -2,7 +2,7 @@
 mot: COHERENCE
 titre: Cohérence
 niveau: 3
-voir_aussi: [ACID, CONTRAINTE, INTEGRITE]
+voir_aussi: [ACID, INTEGRITE]
 docs:
   - titre: Wikipédia – Propriétés ACID
     url: https://fr.wikipedia.org/wiki/Propri%C3%A9t%C3%A9s_ACID
