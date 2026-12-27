@@ -75,13 +75,15 @@ function compter() {
 }
 
 function progresser() {
+  // #615 Les seuils réels : ils suivent la taille du catalogue
+  const need = gradeState().progress.map((x) => x.total);
   const shown = GRADE_DEFS.slice(0, 5);
   return [
     p("Chaque notion débloquée te rapproche du grade suivant."),
     h(
       "ul",
       { class: "gx-grades" },
-      ...shown.map((g, i) => h("li", { style: `--c: ${g.color}` }, h("i", { "aria-hidden": "true" }), h("span", {}, g.name), h("em", {}, i ? String(g.at) : `${g.at} notions`))),
+      ...shown.map((g, i) => h("li", { style: `--c: ${g.color}` }, h("i", { "aria-hidden": "true" }), h("span", {}, g.name), h("em", {}, i ? String(need[i]) : `${need[i]} notions`))),
     ),
     p(`${GRADE_DEFS.length - shown.length} autres grades ensuite, jusqu'à ${GRADE_DEFS[GRADE_DEFS.length - 1].name}.`, "gh-m"),
     p('<b class="gh-b2">Checks</b> : grille finie, 2 erreurs au plus (3 sur une grille de plus de 20 mots), merge trouvé avant le dernier mot.', "gh-m"),

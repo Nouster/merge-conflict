@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { AT } from "./examen-helpers";
 
 // #459 git help sur téléphone
 test("git help au téléphone : un thème à la fois, cibles de 44 px, Échap rend le focus", async ({ page }) => {
@@ -17,6 +18,8 @@ test("git help au téléphone : un thème à la fois, cibles de 44 px, Échap re
   await pro.click();
   await expect(term.locator(".gh-progresser .gh-new")).toBeHidden();
   await expect(term.locator(".gh-det:visible")).toHaveCount(1);
+  // #615 les seuils affichés sont les vrais, ceux du catalogue
+  await expect(term.locator(".gx-grades li").nth(1).locator("em")).toHaveText(String(AT[1]));
   await page.keyboard.press("Escape");
   await expect(term).toHaveCount(0);
 });
