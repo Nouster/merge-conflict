@@ -74,8 +74,8 @@ export function cascadeTests() {
 
   test("#675 pastille écartée d'un toucher : la sélection reste, elle revient en revenant sur le mot", async ({ page, hasTouch }) => {
     await open(page, git);
-    await solveAll(page, git, ["SHORT"]);
-    await selectWord(page, git, word(git, "MENTION"));
+    await solveAll(page, git, ["REVERT"]);
+    await selectWord(page, git, word(git, "REMOVE"));
     await expect(tag(page)).toBeVisible();
     await page.waitForTimeout(400); // fin du « pop » d'arrivée
     const cells = () => page.locator(".cell").evaluateAll((els) => els.map((e) => e.className).join("|"));
@@ -87,11 +87,11 @@ export function cascadeTests() {
     else await page.mouse.click(...at);
     await expect(tag(page)).toHaveCount(0);
     expect(await cells()).toBe(before);
-    const first = word(git, "MENTION");
+    const first = word(git, "REMOVE");
     await page.keyboard.type(first.answer[0]); // saisir dans le mot ne la ramène pas
     await page.waitForTimeout(200);
     await expect(tag(page)).toHaveCount(0);
-    const other = git.words.find((w) => w.answer === "RESOLVE")!;
+    const other = word(git, three[1]);
     await selectWord(page, git, other);
     await selectWord(page, git, first);
     await expect(tag(page)).toBeVisible();
