@@ -254,7 +254,7 @@
       "row": 1,
       "col": 9,
       "answer": "STARTUP",
-      "clue": "`Started DemoApplication in 1.9 seconds` : la ligne qui clôt cette phase.",
+      "clue": "`ApplicationStartedEvent` : la phase qui s'achève juste avant cet événement.",
       "alt": [
         "Phase où le conteneur crée ses singletons : plus il y en a, plus elle dure."
       ],

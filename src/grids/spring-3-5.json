@@ -162,7 +162,7 @@
       "row": 11,
       "col": 0,
       "answer": "CONVERT",
-      "clue": "Changer le type d'une valeur : `conversionService.___(\"42\", Integer.class)`",
+      "clue": "Passer une valeur d'un type à un autre : `service.___(\"42\", Integer.class)`",
       "alt": [
         "Opération qui transforme une valeur String en type cible comme Integer"
       ],
@@ -318,7 +318,7 @@
       "row": 3,
       "col": 1,
       "answer": "IMPORTS",
-      "clue": "Lignes en tête de fichier qui désignent les classes d'autres paquets",
+      "clue": "`AutoConfiguration.___` : le fichier qui liste les configurations automatiques.",
       "alt": [
         "Lignes `import` qui indiquent au compilateur où trouver une classe"
       ],

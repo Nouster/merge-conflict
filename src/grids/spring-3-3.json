@@ -306,7 +306,7 @@
       "row": 2,
       "col": 4,
       "answer": "EXECUTOR",
-      "clue": "`ThreadPoolTask___` : réserve de threads qui exécute les méthodes `@Async`.",
+      "clue": "`ThreadPoolTask___` : réserve de threads des méthodes `@Async`.",
       "alt": [
         "Bean `Task___` à déclarer pour régler la taille du pool des tâches asynchrones."
       ],
