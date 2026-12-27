@@ -68,7 +68,7 @@ test("menus du profil : la musique de l'accueil continue, étouffée", async ({ 
   await open(page, tests1);
   await page.locator("body").click({ position: { x: 5, y: 5 } });
   const mood = () => page.evaluate(() => (window as unknown as { __mcSound: { music: { mood: string } } }).__mcSound.music.mood);
-  for (const hash of ["profil", "stickers", "stats", "reglages", "patch-notes"]) {
+  for (const hash of ["profil", "stats", "reglages", "patch-notes"]) {
     await page.goto(`./#/${hash}`);
     await expect.poll(async () => (await music(page)).track, { message: hash }).toBe("home");
     expect((await music(page)).playing, hash).toBe(true);

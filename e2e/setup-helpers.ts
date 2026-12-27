@@ -375,7 +375,7 @@ export function setupTests() {
     await seed(page, {});
     await page.goto("./#/");
     await page.locator(".appnav .ab-me, .appnav .ab-av").first().click();
-    await expect(page.getByRole("menuitem")).toHaveCount(7);
+    await expect(page.getByRole("menuitem")).toHaveCount(6);
     await expect(page.getByRole("menuitem", { name: /Notions|Patch notes|Setup/ })).toHaveCount(0);
     await page.getByRole("menuitem", { name: "Réglages" }).click();
     const titles = await page.locator(".pf-card > h2").allTextContents();

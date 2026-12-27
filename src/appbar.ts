@@ -8,7 +8,6 @@ import { lookAvatar } from "./look";
 import { reducedMotion } from "./fx";
 import { hasNew, openHelp } from "./help";
 import { HELP_CHANGE } from "./onboarding";
-import { unseenStickerCount } from "./badges";
 import { openSaveSheet, requestSync, saveSlot, saveStatus } from "./saveui";
 
 export interface MenuItem {
@@ -17,8 +16,6 @@ export interface MenuItem {
   label: string;
   /** Petit texte à droite (« 5 anecdotes »). */
   right?: string;
-  /** #300 Pastille dorée qui saute (« +1 ») : quelque chose de nouveau derrière l'entrée. */
-  badge?: string;
   /** #300 Point doré : nouvelle entrée de git help. */
   dot?: boolean;
   /** #405 Ligne de la sauvegarde : à faire (bleu), faite (vert), en attente (or). */
@@ -43,11 +40,9 @@ export function gradeInfo() {
 
 const name = () => getProfile().name || DEFAULT_NAME;
 
-/** #300 Ce qui est nouveau derrière le menu : stickers pas encore vus, entrée de git help pas lue. */
+/** #300 Ce qui est nouveau derrière le menu : entrée de git help pas lue. */
 function news(): string[] {
   const out: string[] = [];
-  const n = unseenStickerCount();
-  if (n) out.push(n > 1 ? `${n} nouveaux stickers` : "nouveau sticker");
   if (hasNew()) out.push("nouveauté dans git help");
   return out;
 }
@@ -83,7 +78,6 @@ function openMenu(btn: HTMLElement, items: () => MenuItem[]) {
       { class: `ab-mi${it.tone ? ` ab-save ${it.tone}` : ""}`, type: "button", role: "menuitem", tabindex: "-1" },
       h("span", { class: "ab-ic", "aria-hidden": "true", html: octicon(it.icon) }),
       h("span", {}, it.label),
-      it.badge ? h("span", { class: "ab-new" }, it.badge) : null,
       it.dot ? h("span", { class: "ab-pd", role: "img", "aria-label": "nouveau" }) : null,
       it.right ? h("span", { class: "ab-r" }, it.right) : null,
     ),
@@ -277,12 +271,10 @@ function openRanking() {
 
 /** #300 Menu de l'avatar hors partie : chaque entrée mène à un écran court. */
 export function homeMenu(): MenuItem[] {
-  const st = unseenStickerCount();
   const s = gridTotals();
   return [
     saveItem(),
     { icon: "person", label: "Mon profil", run: () => (location.hash = "#/profil") },
-    { icon: "tag", label: "Stickers", badge: st ? `+${st}` : undefined, run: () => (location.hash = "#/stickers") },
     { icon: "graph", label: "Stats", right: `${s.done}/${s.all}`, run: () => (location.hash = "#/stats") },
     { icon: "bar-chart", label: "Classement", run: openRanking },
     helpItem(),

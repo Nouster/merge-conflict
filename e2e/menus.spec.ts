@@ -8,7 +8,7 @@ const pooMots = () =>
     .filter((f) => f.endsWith(".md"))
     .map((f) => readFileSync(join(process.cwd(), "content", "fiches", "poo", f), "utf8").match(/^mot: (.*)$/m)![1].trim().replace(/^"(.*)"$/, "$1"));
 
-// #300 Menus : profil, stickers, stats et réglages en écrans séparés, depuis le menu de l'avatar
+// #300 Menus : profil, stats et réglages en écrans séparés, depuis le menu de l'avatar
 const done = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, { best: 500, stars: 2, plays: 1 }]));
 
 const seed = (page: Page, store: Record<string, unknown>) =>
@@ -30,7 +30,6 @@ test("chaque entrée du menu mène à son écran, ‹ revient à l'accueil, plus
   await expect(page.locator(".helpbtn")).toHaveCount(0);
   for (const [name, url, title, sel] of [
     ["Mon profil", /#\/profil$/, "Profil", "#pf-user"],
-    ["Stickers", /#\/stickers$/, "Stickers", "#pf-badges"],
     [/^Stats/, /#\/stats$/, "Stats", "#pf-stats"],
     ["Réglages", /#\/reglages$/, "Réglages", "#pf-danger"],
   ] as const) {
@@ -42,11 +41,11 @@ test("chaque entrée du menu mène à son écran, ‹ revient à l'accueil, plus
     await page.getByRole("link", { name: "Retour à l'accueil" }).click();
     await expect(page.locator(".gitgraph")).toBeVisible();
   }
-  // le profil ne porte plus les réglages, ni les stats, ni les stickers
+  // le profil ne porte plus les réglages, ni les stats
   await page.goto("./#/profil");
   await expect(page.locator("#pf-career")).toBeVisible();
   await expect(page.locator("#pf-log")).toHaveCount(0);
-  await expect(page.locator("#pf-stats, #pf-badges, #pf-son, #pf-core")).toHaveCount(0);
+  await expect(page.locator("#pf-stats, #pf-son, #pf-core")).toHaveCount(0);
   await expect(page.getByText("Le bouton 🔊 en haut coupe tout")).toHaveCount(0);
 });
 
@@ -62,19 +61,15 @@ test("Réglages : sept sections, [danger] la dernière, interrupteurs role=switc
   await expect(page.getByRole("switch", { name: "Vibrations" })).toHaveAttribute("aria-checked", "false");
 });
 
-test("un sticker gagné depuis la dernière visite : point sur l'avatar, « +1 » dans le menu, il se décolle à l'ouverture", async ({ page }) => {
+test("#694 plus de stickers : absents du menu, sans point sur l'avatar, et l'ancien lien ramène à l'accueil", async ({ page }) => {
   await seed(page, { "merge-conflict:progress:v1": done(levelIds("poo", 1)), "merge-conflict:badges-seen:v1": [] });
-  await page.goto("./#/");
+  await page.goto("./#/stickers");
+  await expect(page.locator(".gitgraph")).toBeVisible();
   const me = page.locator(".appnav .ab-me");
-  await expect(me.locator(".ab-dot")).toBeVisible();
-  await expect(me).toHaveAttribute("aria-label", /nouveau sticker/);
+  await expect(me).not.toHaveAttribute("aria-label", /sticker/);
   await me.click();
-  await expect(page.getByRole("menuitem", { name: /Stickers/ }).locator(".ab-new")).toHaveText("+1");
-  await page.getByRole("menuitem", { name: /Stickers/ }).click();
-  await expect(page.getByRole("img", { name: "Contributeur·rice · feature/poo", exact: true })).toHaveClass(/nw/);
-  await page.locator(".appnav .ab-av").click();
-  await expect(page.locator(".ab-new")).toHaveCount(0);
-  await expect(page.locator(".appnav .ab-av .ab-dot")).toBeHidden();
+  await expect(page.getByRole("menuitem", { name: "Mon profil" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: /Stickers/ })).toHaveCount(0);
 });
 
 test("Stats : une seule carte ; le menu et la carte comptent toutes les grilles", async ({ page }) => {
@@ -89,16 +84,13 @@ test("Stats : une seule carte ; le menu et la carte comptent toutes les grilles"
   await expect(page.locator(".st-count")).toHaveText(`2/${n} grilles · 4/${n * 3} checks`);
 });
 
-test("animations réduites : valeurs finales tout de suite, sans défilement ni pastille qui saute", async ({ page }) => {
+test("animations réduites : valeurs finales tout de suite, sans défilement", async ({ page }) => {
   await seed(page, {
     "merge-conflict:progress:v1": done(levelIds("poo", 1)),
     "merge-conflict:seen-values:v1": { grids: 0, stars: 0, notions: 0, grade: 0 },
-    "merge-conflict:badges-seen:v1": [],
     "merge-conflict:settings:v1": { reducedMotion: true },
   });
   await page.goto("./#/stats");
-  await page.locator(".appnav .ab-av").click();
-  const pop = page.locator(".ab-new");
-  await expect(pop).toHaveText("+1");
-  expect(await pop.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+  await page.locator(".st-count").waitFor();
+  expect(await page.locator(".st-count").textContent()).toContain(`5/${everyGrid().length} grilles`);
 });

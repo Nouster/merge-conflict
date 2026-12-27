@@ -75,11 +75,10 @@ export interface SeenOnce {
   tips: string[];
   met: string[];
   helpRead: string[];
-  /** Animations : titres de fiche, merges du mini graph, niveaux complets, stickers. */
+  /** Animations : titres de fiche, merges du mini graph, niveaux complets. */
   titles: string[];
   merges: string[];
   full: string[];
-  stickers: string[];
 }
 
 export interface SaveDoc {
@@ -116,7 +115,7 @@ export interface SaveDoc {
   exams: Refusals;
 }
 
-export const emptySeen = (): SeenOnce => ({ tracks: [], tips: [], met: [], helpRead: [], titles: [], merges: [], full: [], stickers: [] });
+export const emptySeen = (): SeenOnce => ({ tracks: [], tips: [], met: [], helpRead: [], titles: [], merges: [], full: [] });
 
 export const emptySave = (): SaveDoc => ({
   schema: SAVE_SCHEMA,

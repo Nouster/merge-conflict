@@ -19,7 +19,6 @@ import { applyUni } from "./univers";
 import { pointsCard } from "./pointscard";
 import { rankPill, resetGrade } from "./grades";
 import { careerCard } from "./careerline";
-import { badgesCard, resetBadges } from "./badges";
 import { resetDefis } from "./defis";
 import { resetNgraph } from "./ngraph";
 import { resetTitles } from "./title";
@@ -272,11 +271,6 @@ export function profilePage(): HTMLElement {
 /** #586 Carrière : le grade vu à la dernière visite décide si l'arrivée est fêtée. */
 const gradeCard = () => careerCard(loadSeen()?.career, (career) => saveSeen({ career }));
 
-/** #300 Écran Stickers : les stickers par branche ; un nouveau se décolle à l'ouverture. */
-export function stickersPage(): HTMLElement {
-  return h("main", { class: "home profile" }, h("div", { class: "pf-one" }, badgesCard()));
-}
-
 /** #300, #491, #494 Écran Stats : une seule carte, git shortlog --stats. */
 export function statsPage(): HTMLElement {
   return h("main", { class: "home profile st" }, h("div", { class: "pf-one" }, pointsCard()));
@@ -463,7 +457,6 @@ function resetRow() {
     resetProgress();
     resetNotions();
     resetGrade();
-    resetBadges();
     resetHotfix();
     resetWordHistory();
     resetDefis();
