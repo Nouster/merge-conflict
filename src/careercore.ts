@@ -5,13 +5,13 @@ export interface GradeDef {
   name: string;
   /** #633 Seuil minimal de notions uniques (pour le dernier grade : « toutes », voir `thresholds`). */
   at: number;
-  /** #633 Seuil de l'échelle à 1 835 notions (grilles d'avant la densification) : il suit la taille du catalogue. */
+  /** #633 Seuil de l'échelle à 1 835 notions (grilles d'avant la densification) : il suit la taille du catalogue. 0 : seuil fixe (Stagiaire, donné par le tutoriel git init et ses 6 notions). */
   scaled: number;
   color: string;
 }
 
 export const GRADE_DEFS: GradeDef[] = [
-  { name: "Stagiaire", at: 10, scaled: 5, color: "#8b949e" },
+  { name: "Stagiaire", at: 5, scaled: 0, color: "#8b949e" },
   { name: "Alternant·e", at: 50, scaled: 25, color: "#7ee787" },
   { name: "Junior", at: 120, scaled: 60, color: "#3fb950" },
   { name: "Développeur·se", at: 220, scaled: 110, color: "#58a6ff" },

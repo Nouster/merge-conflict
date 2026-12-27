@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { cell, guessMystery, loadGrid, open, ordered, score, solveWord, stat } from "./helpers";
 
 const g = loadGrid("poo", 1);
-const ptsOf = (answer: string) => 50 + 10 * answer.length;
+const ptsOf = (answer: string) => 25 + 5 * answer.length; // #633 niveau 1
 
 test("mot juste : 10 icônes Git volent vers le score, qui ne monte qu'à leur arrivée", async ({ page }) => {
   const w = ordered(g)[0];

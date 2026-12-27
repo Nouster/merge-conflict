@@ -352,7 +352,7 @@ const BAR_KEY = IS_DEVELOP ? "merge-conflict:develop:grade-bar:v1" : "merge-conf
 
 /**
  * #213 Accueil : le chemin vers le grade suivant, tant qu'on est sous Junior.
- * Sans grade : « Premier grade Stagiaire · x/10 notions ». Stagiaire : « Prochain grade Alternant·e · x/50 notions »
+ * Sans grade : « Premier grade Stagiaire · x/5 notions ». Stagiaire : « Prochain grade Alternant·e · x/50 notions »
  * et le teaser du Hotfix. La barre se remplit une fois, quand le nombre de notions a monté.
  */
 export function nextGradeBlock(): HTMLElement | null {

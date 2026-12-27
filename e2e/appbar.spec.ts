@@ -92,7 +92,7 @@ test("menu de l'avatar en partie : 4 entrées, flèches, Échap rend le focus, g
 });
 
 test("accueil et autres écrans : pastille complète, menu Réglages, Patch notes dans Réglages, barre ‹ titre avatar", async ({ page }) => {
-  await seed(page, { poo: motsOf("poo", 1).slice(0, 11), sql: motsOf("sql", 1).slice(0, 4) });
+  await seed(page, { poo: motsOf("poo", 1).slice(0, 6), sql: motsOf("sql", 1).slice(0, 4) });
   await page.goto("./#/");
   const bar = page.locator(".appnav");
   await expect(bar.locator(".logo")).toHaveCount(0); // #252 plus de logo ⎇ : les boutons restent à droite
@@ -104,7 +104,7 @@ test("accueil et autres écrans : pastille complète, menu Réglages, Patch note
   await expect(me.locator(".ab-rank")).toHaveText("Stagiaire · v1.0.5");
   await me.click();
   const menu = page.getByRole("menu");
-  await expect(menu).toContainText(/Stagiaire · v1\.0\.5 · 15\/50 notions/);
+  await expect(menu).toContainText(/Stagiaire · v1\.0\.5 · 10\/50 notions/);
   await expect(menu.getByRole("menuitem")).toHaveText([/^Sauvegarder ma progression$/, /^Mon profil$/, /^Stickers$/, /^Stats\s*0\/\d+$/, /^Classement$/, /^git help$/, /^Réglages$/]); // #493 Notions et Patch notes ont quitté le menu
   // #254 des Octicons, sans glyphe Unicode
   await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(7);
@@ -152,7 +152,7 @@ test("#550 seuil atteint en partie : bulle « Examen Alternant·e · prêt » so
   await seed(page, unlocked, 0);
   await open(page, g1);
   const av = page.locator(".topbar .ab-av");
-  await expect(av.locator(".ab-gt")).toHaveText("v1.3.9");
+  await expect(av.locator(".ab-gt")).toHaveText("v1.4.4");
   await solveWord(page, g1, first);
   const bub = page.locator(".ab-bub");
   await expect(bub).toHaveAttribute("role", "status");

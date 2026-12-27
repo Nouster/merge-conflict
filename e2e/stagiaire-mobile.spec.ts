@@ -48,7 +48,7 @@ test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, 
   await page.screenshot({ path: test.info().outputPath("promotion.png") });
   await go.tap();
   const next = page.getByRole("region", { name: "Prochain grade" });
-  await expect(next).toContainText("6/25 notions");
+  await expect(next).toContainText("6/50 notions");
   await expect(tip).toContainText("9/9");
   await next.scrollIntoViewIfNeeded();
   await page.waitForTimeout(1000);

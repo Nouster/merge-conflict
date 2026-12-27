@@ -1,11 +1,12 @@
 import { expect, type Page } from "@playwright/test";
 import { everyGrid } from "./helpers";
 import type { ExamGrid, ExamWord } from "../src/examcore";
-import { GRADE_DEFS } from "../src/careercore";
+import { thresholds } from "../src/careercore";
 
 export const GRADES = ["Stagiaire", "Alternant·e", "Junior", "Développeur·se", "Confirmé·e", "Senior", "Expert·e", "Tech lead", "Référent·e technique", "Architecte", "Mentor", "CTO", "Core maintainer"];
-/** #633 Seuils minimaux : ceux du catalogue actuel, plus petit que l'échelle complète. */
-const AT = GRADE_DEFS.map((g) => g.at);
+/** #633 Les seuils suivent la taille du catalogue : une notion par mot des branches ouvertes, plus GIT (tutoriel). */
+const CATALOGUE = new Set(everyGrid().flatMap((g) => [...g.words, g.mystery].map((w) => `${g.theme}/${w.answer}`))).size + 1;
+const AT = thresholds(CATALOGUE);
 /** 5 % des grilles du jeu. */
 export const NEED = Math.ceil(everyGrid().length * 0.05);
 

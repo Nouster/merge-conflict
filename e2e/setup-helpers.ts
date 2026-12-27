@@ -122,7 +122,7 @@ export function setupTests() {
     await expect(line).toHaveCount(1);
     await expect(line).toContainText("Relais");
     await expect(line).toContainText("puce Clavier débloquée");
-    await expect(line).toContainText("−65\u00a0536");
+    await expect(line).toContainText("−32\u00a0768");
     await page.locator(".appnav .back").click();
     await expect(page).toHaveURL(/#\/setup$/);
     await page.goto("./#/stats");
@@ -223,7 +223,7 @@ export function setupTests() {
     await solder(page);
     await expect(part(page, "Cascade")).toHaveAttribute("aria-label", "Cascade : Dockers");
     await expect(page.locator(".cx-layer.cxw-prod .cxw-box").first()).toBeAttached();
-    await expect(page.locator(".su-screen .hc-score strong")).toHaveText("120"); // 3 liaisons
+    await expect(page.locator(".su-screen .hc-score strong")).toHaveText("60"); // 3 liaisons (#633)
     expect(Object.keys((await stored(page)).owned)).toEqual(["cascade-prod"]);
     // le bouton Rejouer la relance ; changer d'emplacement coupe tout
     await page.getByRole("button", { name: "Rejouer l'aperçu" }).click();
@@ -297,7 +297,7 @@ export function setupTests() {
     await part(page, "Cascade").click();
     await page.getByRole("button", { name: "Rejouer l'aperçu" }).click();
     await expect(page.locator(".cx-stamp .cx-name")).toHaveText("octopus merge");
-    await expect(page.locator(".su-screen .hc-score strong")).toHaveText("120");
+    await expect(page.locator(".su-screen .hc-score strong")).toHaveText("60");
     const g = loadGrid("git", 1);
     await open(page, g);
     for (const a of ["SHORT", "MENTION"]) await solveWord(page, g, g.words.find((w) => w.answer === a)!);
