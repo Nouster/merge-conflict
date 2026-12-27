@@ -547,7 +547,7 @@ function play(grid: Grid, ghost?: Ghost) {
   markGridStart(); // #272 version de départ, pour « release vA → vB » à la fin
   countFirstGrid(); // #593
   // #349 Duel : pas de reprise (le chrono repart de zéro, comme celui du fantôme) et les pistes au-dessus de la grille
-  game = new Game(grid, (r) => end(grid, r, ghost), undefined, { onEvent: gameTips(() => game), holes: true, ...(ghost ? { duel: duelHud(ghost, grid.words.length) } : { resume: true }) });
+  game = new Game(grid, (r) => end(grid, r, ghost), undefined, { onEvent: gameTips(() => game), aids: true, ...(ghost ? { duel: duelHud(ghost, grid.words.length) } : { resume: true }) });
   game.mount(app);
   if (IS_DEVELOP) testGameBar(game, app);
   // #493 Setup : cases, curseur et touches de la partie

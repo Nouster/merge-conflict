@@ -31,6 +31,12 @@ test("une sauvegarde valide est relue telle quelle (aller-retour JSON)", () => {
   assert.equal(worthSaving(s), true);
 });
 
+test("#655 les mots entourés « plus qu'une lettre » sont relus ; un numéro impossible est écarté", () => {
+  assert.deepEqual(parseSave({ ...base(), almost: [1] }, keys, 2).almost, [1]);
+  assert.deepEqual(parseSave({ ...base(), almost: [1, 2, -1, "0"] }, keys, 2).almost, [1]);
+  assert.equal("almost" in parseSave({ ...base(), almost: "tous" }, keys, 2), false);
+});
+
 test("sauvegarde abîmée, d'un autre format ou d'une autre grille : ignorée, sans erreur", () => {
   assert.equal(parseSave(undefined, keys, 2), null);
   assert.equal(parseSave("n'importe quoi", keys, 2), null);
