@@ -1,8 +1,8 @@
 ---
 mot: DOUBLURE
 titre: Doublure de test
-niveau: 2
-voir_aussi: [MOCK, STUB, SPY, BOUCHON]
+niveau: 3
+voir_aussi: [MOCK, STUB]
 docs:
   - titre: Martin Fowler – Test Double
     url: https://martinfowler.com/bliki/TestDouble.html

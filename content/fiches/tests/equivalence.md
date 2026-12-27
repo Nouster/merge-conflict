@@ -2,7 +2,7 @@
 mot: EQUIVALENCE
 titre: Classe d'équivalence
 niveau: 2
-voir_aussi: [LIMITE, ENTREE]
+voir_aussi: []
 docs:
   - titre: ISTQB – Glossaire (partitions d'équivalence)
     url: https://glossary.istqb.org/

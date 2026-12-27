@@ -1,7 +1,7 @@
 ---
 mot: GHERKIN
 titre: Gherkin
-niveau: 3
+niveau: 2
 voir_aussi: [BDD, CONTRAT, INTEGRATION]
 docs:
   - titre: Cucumber – Gherkin Reference

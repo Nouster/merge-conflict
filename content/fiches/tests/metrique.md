@@ -1,8 +1,8 @@
 ---
 mot: METRIQUE
 titre: Métrique
-niveau: 2
-voir_aussi: [COUVERTURE, TAUX, CIBLE]
+niveau: 3
+voir_aussi: [COUVERTURE]
 docs:
   - titre: Wikipédia – Loi de Goodhart
     url: https://fr.wikipedia.org/wiki/Loi_de_Goodhart
