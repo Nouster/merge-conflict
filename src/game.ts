@@ -175,6 +175,8 @@ export interface ExamHooks {
   /** « Copie à corriger » : ce qui est écrit à la place de chaque mot (vide : le mot est juste). */
   prefill?: string[];
 }
+/** Dernière lettre posée : le temps de la voir avant que les mots restants se valident seuls (ms). */
+const CLOSE_OUT_MS = 600;
 /** #655 Cherry-pick d'un mot : départ après la validation (ms) et vitesse ; la lettre se pose vers 1,5 s. */
 const CHERRY_AT = 500, CHERRY_SPEED = 1.6;
 /** #671 Bulles de la jauge des debugs, puis écart entre deux ◆ qui éclatent en fin de grille (ms). */
@@ -557,6 +559,7 @@ export class Game {
       else if (this.mysteryFound) this.finish(0);
       else this.askMystery(0);
     } else if (cur) this.selectWord(cur.solved ? (this.words.find((w) => !w.solved)?.index ?? 0) : cur.index, cur.cells.includes(s.current.cell) ? s.current.cell : undefined);
+    this.closeOut();
     if (this.hotfix?.exam) return this.say("Examen repris là où tu l'avais laissé.");
     this.flashGauge("Grille reprise", "up");
     this.say("Grille reprise là où tu l'avais laissée.");
@@ -638,6 +641,7 @@ export class Game {
     this.cascade?.destroy();
     this.lock?.destroy();
     this.stopDeps();
+    window.clearTimeout(this.closeOutTimer);
     this.abortHold?.destroy();
     this.persist();
     window.removeEventListener("pagehide", this.persist);
@@ -1795,10 +1799,33 @@ export class Game {
       this.askMystery(reducedMotion() ? 0 : links.length ? cascadeMs : end + 250);
     } else if (!this.finished) {
       this.stayOrNext();
+      this.closeOut();
     }
     // À la suite du dernier message : une annonce à part l'effacerait avant sa lecture
     if (lockNews) this.say(`${this.live.textContent} ${lockNews}`);
     if (links.length) this.say(`${this.live.textContent} Merge de ${links.length} commit${links.length > 1 ? "s" : ""} : bonus ${linkPts}.`);
+  }
+
+  private closeOutTimer?: number;
+
+  /**
+   * Merge final trouvé et plus une lettre à poser : les mots remplis par leurs seuls croisements (FOR, ADD…) ont l'air
+   * déjà validés. Ils se valident un à un, chacun après la cascade du précédent, pour que la grille se termine.
+   */
+  private closeOut() {
+    window.clearTimeout(this.closeOutTimer);
+    if (this.hotfix || this.finished || !this.mysteryFound) return;
+    const left = this.words.filter((w) => !w.solved);
+    if (!left.length || !left.every((w) => w.cells.every((c) => this.isLocked(c)))) return;
+    const busy = Math.max(this.cascade?.wait() ?? 0, this.depUntil - performance.now());
+    this.closeOutTimer = window.setTimeout(() => {
+      if (!this.root.isConnected || this.finished) return;
+      if (this.frozen || this.cardPending || this.gifting.size || (this.cascade?.wait() ?? 0) > 0) return this.closeOut();
+      const w = this.words.find((x) => !x.solved && !this.lock?.closed(x));
+      if (!w) return;
+      this.selectWord(w.index);
+      this.solve(w);
+    }, Math.max(0, busy) + CLOSE_OUT_MS);
   }
 
   // ───────────────────────────── #585 cherry-pick et #638 cases dorées
@@ -2206,6 +2233,7 @@ export class Game {
     this.emit({ type: "reveal" });
     const before = this.current.word;
     this.afterChange(cell);
+    this.closeOut();
     if (!this.finished && this.current.word === before && this.current.cell === cell.key) this.step(1);
   }
 
@@ -2430,6 +2458,7 @@ export class Game {
       }
       this.refreshCascade();
       if (gridDone) this.finish(duration + 300, 1200);
+      else this.closeOut();
     } else {
       this.score -= SCORE.mysteryWrong;
       this.refreshStats();
