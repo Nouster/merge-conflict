@@ -8,7 +8,7 @@ export function saveJourneys(phone: boolean) {
   test("#499 pas de bouton dans la barre : l'accès permanent est dans le menu de l'avatar", async ({ page }) => {
     await fakeSupabase(page);
     await seed(page, 1);
-    for (const hash of ["", "#/profil", "#/stickers", "#/stats", "#/reglages", "#/notions", "#/patch-notes"]) {
+    for (const hash of ["", "#/profil", "#/stats", "#/reglages", "#/notions", "#/patch-notes"]) {
       await page.goto(`./${hash}`);
       await expect(avatar(page)).toBeVisible();
       await expect(barButton(page)).toHaveCount(0);

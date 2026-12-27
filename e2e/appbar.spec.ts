@@ -105,9 +105,9 @@ test("accueil et autres écrans : pastille complète, menu Réglages, Patch note
   await me.click();
   const menu = page.getByRole("menu");
   await expect(menu).toContainText(/Stagiaire · v1\.0\.5 · 10\/60 notions/);
-  await expect(menu.getByRole("menuitem")).toHaveText([/^Sauvegarder ma progression$/, /^Mon profil$/, /^Stickers$/, /^Stats\s*0\/\d+$/, /^Classement$/, /^git help$/, /^Réglages$/]); // #493 Notions et Patch notes ont quitté le menu
+  await expect(menu.getByRole("menuitem")).toHaveText([/^Sauvegarder ma progression$/, /^Mon profil$/, /^Stats\s*0\/\d+$/, /^Classement$/, /^git help$/, /^Réglages$/]); // #493 Notions et Patch notes ont quitté le menu
   // #254 des Octicons, sans glyphe Unicode
-  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(7);
+  await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(6);
   await menu.getByRole("menuitem", { name: /Réglages/ }).click();
   await expect(page).toHaveURL(/#\/reglages$/);
   await expect(page.locator("#pf-son")).toBeInViewport();

@@ -371,11 +371,11 @@ export function setupTests() {
     await expect(page).toHaveURL(/#\/setup$/);
   });
 
-  test("menu de l'avatar à 7 entrées ; Réglages : [à propos] juste avant [danger], qui reste la dernière", async ({ page }) => {
+  test("menu de l'avatar à 6 entrées ; Réglages : [à propos] juste avant [danger], qui reste la dernière", async ({ page }) => {
     await seed(page, {});
     await page.goto("./#/");
     await page.locator(".appnav .ab-me, .appnav .ab-av").first().click();
-    await expect(page.getByRole("menuitem")).toHaveCount(7);
+    await expect(page.getByRole("menuitem")).toHaveCount(6);
     await expect(page.getByRole("menuitem", { name: /Notions|Patch notes|Setup/ })).toHaveCount(0);
     await page.getByRole("menuitem", { name: "Réglages" }).click();
     const titles = await page.locator(".pf-card > h2").allTextContents();

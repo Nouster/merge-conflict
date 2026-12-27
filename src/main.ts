@@ -31,12 +31,11 @@ import { patchNotesBanner, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked, takeNotionsShown } from "./notions";
 import { hasToTest, notionsPage } from "./notionspage";
 import { notionsButton } from "./notionsbutton";
-import { ensureStickersSeen } from "./badges";
 import { xpCard, xpScreen, xpSequenceOff } from "./xpscreen";
 import "./xp.css";
 import { GRADES, ensureGradeSeen, gradeState, markGridStart, takeGridNotions, takeVersionBump } from "./grades";
 import { clearGridSave, currentRefusals, discoverTrack, resetPointsOnce, getHead, loadDuelNews, loadFolds, loadProgress, saveFolds, saveResult, setHead, loadGridSave, takeHomeChanges } from "./storage";
-import { branchName, identityNotice, profilePage, settingsPage, statsPage, stickersPage } from "./profile";
+import { branchName, identityNotice, profilePage, settingsPage, statsPage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
 import { muteButton } from "./mute";
 import { applyPrefs } from "./settings";
@@ -66,7 +65,6 @@ applyPrefs();
 if (resetPointsOnce()) writeStoredSetup({ owned: {}, plugged: storedSetup().plugged });
 ensureReadState(); // #169 notions déjà débloquées avant cette version : comptées comme lues
 ensureGradeSeen(); // #170 grade déjà atteint : pas de promotion rejouée
-ensureStickersSeen(); // #300 stickers déjà gagnés : pas de « +N » d'un coup
 initSound(); // #203 le son démarre au premier geste
 migrateWordHistory(); // #176 mots déjà débloqués : une entrée d'historique au résultat inconnu
 startOffline();
@@ -125,11 +123,11 @@ function route() {
     app.replaceChildren(screenBar("Setup", muteButton()), setupPage());
   }
   else if (SCREENS[location.hash]) {
-    // #300 Profil, Stickers, Stats, Réglages : un écran court chacun, depuis le menu de l'avatar
+    // #300 Profil, Stats, Réglages : un écran court chacun, depuis le menu de l'avatar
     const [title, page] = SCREENS[location.hash];
     menuMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}${title} · Merge Conflict`;
-    const main = page(); // d'abord l'écran (stickers vus), puis la barre et le point de l'avatar
+    const main = page(); // d'abord l'écran puis la barre et le point de l'avatar
     // #493 Stats ouvert depuis le solde du Setup : la flèche y ramène
     app.replaceChildren(screenBar(title, muteButton(), location.hash === "#/stats" && from === "#/setup" ? "#/setup" : "#/"), main);
   }
@@ -163,7 +161,6 @@ function openDuel(code: string) {
 
 const SCREENS: Record<string, [string, () => HTMLElement]> = {
   "#/profil": ["Profil", profilePage],
-  "#/stickers": ["Stickers", stickersPage],
   "#/stats": ["Stats", statsPage],
   "#/reglages": ["Réglages", settingsPage],
 };

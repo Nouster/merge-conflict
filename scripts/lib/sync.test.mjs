@@ -195,9 +195,15 @@ test("hotfix : deux victoires, la plus rapide ; 6 incidents gardés au plus ; ja
 
 test("pistes, aides et animations déjà vues : réunies ; git init terminé l'emporte sur passé", () => {
   const seen = { ...emptySave().seen };
-  const m = merge({ seen: { ...seen, tracks: ["git"], tips: ["combo"], titles: ["git/LOG"] }, init: "skipped" }, { seen: { ...seen, tracks: ["sql"], tips: ["combo", "merge"], stickers: ["poo:contrib"] }, init: "done" });
-  assert.deepEqual(m.seen, { ...seen, tracks: ["git", "sql"], tips: ["combo", "merge"], titles: ["git/LOG"], stickers: ["poo:contrib"] });
+  const m = merge({ seen: { ...seen, tracks: ["git"], tips: ["combo"], titles: ["git/LOG"] }, init: "skipped" }, { seen: { ...seen, tracks: ["sql"], tips: ["combo", "merge"] }, init: "done" });
+  assert.deepEqual(m.seen, { ...seen, tracks: ["git", "sql"], tips: ["combo", "merge"], titles: ["git/LOG"] });
   assert.equal(m.init, "done");
+});
+
+test("#694 une ancienne sauvegarde avec la liste des stickers vus se lit et se fusionne, sans la garder", () => {
+  const seen = { ...emptySave().seen, tracks: ["git"] };
+  const m = merge({ seen: { ...seen, stickers: ["poo:contrib"] } }, { seen: { ...seen, tracks: ["sql"] } });
+  assert.deepEqual(m.seen, { ...seen, tracks: ["git", "sql"] });
 });
 
 test("pseudo, avatar, réglages et HEAD : le changement le plus récent", () => {
@@ -248,7 +254,7 @@ function randomSave(r) {
     counts: { by: dict(["d1", "d2", "d3"], () => ({ good: int(9), spent: int(3) })), extra: int(2) },
     cardHints: { hinted: r() < 0.5, failNoted: r() < 0.5 },
     hotfix: r() < 0.3 ? null : hot(one(["x", "y", "z"]), Array.from({ length: int(5) }, () => inc(day(), int(2), one(["pending", "won", "lost", "missed"]), { seconds: int(3), ...(r() < 0.5 ? { shown: true } : {}), ...(r() < 0.5 ? { startedAt: int(3) } : {}) })), { count: int(12), patch: int(4) }),
-    seen: { tracks: some(["git", "sql"]), tips: some(["a", "b"]), met: some(["a", "b"]), helpRead: [], titles: some(["t"]), merges: [], full: some(["git-1"]), stickers: [] },
+    seen: { tracks: some(["git", "sql"]), tips: some(["a", "b"]), met: some(["a", "b"]), helpRead: [], titles: some(["t"]), merges: [], full: some(["git-1"]) },
     ...(r() < 0.6 ? { init: one(["done", "skipped"]) } : {}),
     choices: dict(["name", "head"], () => stamp(one(["p", "q"]))),
     headBy: dict(["git", "sql"], () => stamp(one(["p", "q"]))),

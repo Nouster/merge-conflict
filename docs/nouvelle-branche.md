@@ -19,7 +19,7 @@ Rien ne se développe avant ces deux accords.
   - `id` : **lettres minuscules seulement**, sans accent, chiffre ni tiret (l'adresse `#/<id>/1` ne reconnaît rien d'autre). `home`, `init` et `hotfix` sont pris ;
   - nom complet et nom court (8 caractères au plus, comme les plus longs aujourd'hui) ;
   - **couleur** : un seul code `#rrggbb`, différent des autres branches, contraste d'au moins 4,5:1 sur le fond `#0d1117` ;
-  - **logo** 24×24 d'une seule couleur, **emblème** des stickers (1 à 3 caractères), **forme du circuit** (`curves`, `tables` ou `chips`), **musique**.
+  - **logo** 24×24 d'une seule couleur, **forme du circuit** (`curves`, `tables` ou `chips`), **musique**.
 - [ ] **Plan des notions** : les 15 grilles avec leur titre, leurs mots nouveaux, leurs mots révisés, leurs 3 ou 4 grappes et leur merge final. Modèle : `pedagogie/spring-boot/plan-branche-spring-boot.md` dans les fichiers du projet.
 
 Pour Java, Python et IA, un **dégradé de deux couleurs** est prévu (décision du 23/12/2026), mais le code n'accepte qu'une couleur : il faut d'abord un ticket de développement à part.
@@ -102,7 +102,6 @@ La colonne de droite dit ce qui arrive en cas d'oubli : plusieurs oublis ne font
 |---|---|---|
 | `src/branches.json` | `id`, `name`, `short`, `branch: "feature/<id>"`, `available: false`, `preview: true`, `color`. L'ordre du fichier est celui de l'accueil | branche invisible |
 | `src/branchlogos.ts` | tracé du logo ; origine et licence dans `THIRD_PARTY_NOTICES.md` | un test échoue (pas pour la licence) |
-| `src/badges.ts`, `EMBLEM` | emblème des stickers | **silencieux** : l'emblème de git s'affiche |
 | `src/circuitcore.ts`, `shapeOf` | la branche, si sa forme est `tables` ou `chips` | **silencieux** : forme `curves` |
 | `src/musiccore.ts`, `TRACKS` et `TEMPO` | la piste et ses 5 tempos, strictement croissants | **silencieux** : la piste de git joue |
 | `src/tracks.ts`, `TRACK_FNS` (et `ECHO` s'il y a un écho) | la fonction de la piste | le typage échoue si `TRACKS` est rempli |
@@ -113,7 +112,7 @@ Tests à compléter :
 - [ ] `scripts/lib/circuit.test.mjs` : la forme de la branche.
 - [ ] `e2e/nouvelles-branches-develop.spec.ts` : la branche dans `NEW`. Ce test joue la grille 1 du niveau 1 et attend le message `♪ Nouvelle piste : feature/<id>`.
 
-Rien d'autre n'est propre à une branche : accueil, Notions, grades, stickers, Stats, Setup, Hotfix, duels et classements se calculent seuls.
+Rien d'autre n'est propre à une branche : accueil, Notions, grades, Stats, Setup, Hotfix, duels et classements se calculent seuls.
 
 ## 6. Vérifier (à chaque PR)
 

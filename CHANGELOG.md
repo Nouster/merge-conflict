@@ -7,6 +7,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Career Line & Cherry-pick
 
 - feat: The home map now shows every grid as a dot you can tap, with what you can still win and your progress towards the next exam
+- feat: Branch stickers are gone, along with their screen: your progress now lives on the home graph, your career line and the promotion exams
 - feat: All 15 Security grids are rebuilt: 32 words each, many more crossings and cascades, fill-in letters at the start and English answers
 - feat: When a grid unlocks a promotion exam, the end screen now announces it: your career card turns gold and the command becomes the exam, with your next grid one tap away. Pass or fail, the game then takes you back to that grid, even after unlocking a new universe
 - feat: All 15 Infrastructure as Code grids are rebuilt: 32 words or so each, many more crossings and cascades, and many new notions to learn, with their cards
@@ -51,7 +52,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - fix: Tapping anywhere outside the final merge entry now cancels it and brings you back to the clue and keyboard, and the letters you typed are still there when you reopen it
 
 - feat: Object-oriented level 3 clues are now pure code: commands, code and terminal output, with `___` marking the missing word
-- fix: The home music now carries on, softly muffled, in Profile, Stickers, Stats, Settings and Patch notes instead of cutting out
+- fix: The home music now carries on, softly muffled, in Profile, Stats, Settings and Patch notes instead of cutting out
 - fix: Profile: without a grade, the Stagiaire step now offers `git init` to do the tutorial, instead of an exam button that did nothing
 - feat: Your profile now shows your career as one line that lights up to your grade: tap any grade to see its exam, and the arrival is celebrated after a promotion
 - feat: Every word you find on your own now cherry-picks a free letter into another word, and reaching a ×3 combo sends three at once, with a note that climbs with your combo
