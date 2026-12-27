@@ -2,7 +2,7 @@
 mot: BAKE
 titre: Cuire l'image
 niveau: 3
-voir_aussi: [PACKER, CLOUDINIT, REMPLACER]
+voir_aussi: [PACKER]
 docs:
   - titre: Documentation de Packer – Pourquoi Packer
     url: https://developer.hashicorp.com/packer/docs/intro/why

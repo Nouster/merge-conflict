@@ -1,7 +1,7 @@
 ---
 mot: MOLECULE
 titre: Molecule
-niveau: 2
+niveau: 3
 voir_aussi: [LINTER, IDEMPOTENCE, ROLE]
 docs:
   - titre: Documentation de Molecule

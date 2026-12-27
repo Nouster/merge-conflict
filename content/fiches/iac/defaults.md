@@ -2,7 +2,7 @@
 mot: DEFAULTS
 titre: Dossier defaults
 niveau: 2
-voir_aussi: [SURCHARGER, ROLE, PRECEDENCE]
+voir_aussi: [ROLE, PRECEDENCE]
 docs:
   - titre: Documentation d'Ansible – Structure d'un rôle
     url: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html#role-directory-structure

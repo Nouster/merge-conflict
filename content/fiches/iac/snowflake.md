@@ -1,7 +1,7 @@
 ---
 mot: SNOWFLAKE
 titre: Serveur flocon de neige
-niveau: 1
+niveau: 3
 voir_aussi: [BETAIL, ARTISANAL, DERIVE]
 docs:
   - titre: Martin Fowler – SnowflakeServer

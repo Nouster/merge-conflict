@@ -1,8 +1,8 @@
 ---
 mot: GITOPS
 titre: GitOps
-niveau: 3
-voir_aussi: [ARGOCD, FLUXCD, AGENT]
+niveau: 2
+voir_aussi: [ARGOCD, AGENT]
 docs:
   - titre: OpenGitOps – Les principes
     url: https://opengitops.dev/

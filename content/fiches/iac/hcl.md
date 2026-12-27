@@ -2,7 +2,7 @@
 mot: HCL
 titre: HCL
 niveau: 1
-voir_aussi: [TERRAFORM, PROVISIONING]
+voir_aussi: [TERRAFORM]
 docs:
   - titre: Le langage de Terraform
     url: https://developer.hashicorp.com/terraform/language

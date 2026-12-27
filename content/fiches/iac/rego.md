@@ -2,7 +2,7 @@
 mot: REGO
 titre: Rego
 niveau: 3
-voir_aussi: [OPA, CONFTEST, POLICY]
+voir_aussi: [OPA, POLICY]
 docs:
   - titre: Documentation d'OPA – Le langage Rego
     url: https://www.openpolicyagent.org/docs/latest/policy-language/

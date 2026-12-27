@@ -2,7 +2,7 @@
 mot: PHOENIX
 titre: Serveur phénix
 niveau: 3
-voir_aussi: [REMPLACER, SNOWFLAKE, DERIVE]
+voir_aussi: [SNOWFLAKE, DERIVE]
 docs:
   - titre: Martin Fowler – PhoenixServer
     url: https://martinfowler.com/bliki/PhoenixServer.html

@@ -2,7 +2,7 @@
 mot: USERDATA
 titre: Données utilisateur
 niveau: 3
-voir_aussi: [CLOUDINIT, SENSITIVE, BAKE]
+voir_aussi: [SENSITIVE, BAKE]
 docs:
   - titre: Documentation d'AWS – User data
     url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html

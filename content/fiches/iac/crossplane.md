@@ -2,7 +2,7 @@
 mot: CROSSPLANE
 titre: Crossplane
 niveau: 1
-voir_aussi: [PULUMI, TERRAFORM, DECLARATIF]
+voir_aussi: [PULUMI, TERRAFORM]
 docs:
   - titre: Documentation de Crossplane
     url: https://docs.crossplane.io/

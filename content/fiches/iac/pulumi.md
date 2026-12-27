@@ -2,7 +2,7 @@
 mot: PULUMI
 titre: Pulumi
 niveau: 1
-voir_aussi: [TERRAFORM, DECLARATIF, CROSSPLANE]
+voir_aussi: [TERRAFORM, CROSSPLANE]
 docs:
   - titre: Documentation de Pulumi
     url: https://www.pulumi.com/docs/

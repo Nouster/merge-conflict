@@ -4,206 +4,66 @@
   "level": 3,
   "title": "Dérive et reprise",
   "branch": "fix/ecart",
-  "dense": true,
-  "width": 12,
-  "height": 17,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
     "answer": "CONVERGENCE",
     "clue": "Réduire, passage après passage, l'écart entre l'infrastructure réelle et celle décrite.",
     "fact": "C'est l'idée des outils déclaratifs : on relance jusqu'à ce que le plan affiche « No changes ».",
     "cells": [
       [
-        1,
-        0
-      ],
-      [
-        14,
-        6
-      ],
-      [
-        3,
-        9
-      ],
-      [
-        7,
-        6
-      ],
-      [
         10,
-        2
+        6
       ],
       [
-        11,
+        1,
         8
       ],
       [
         13,
+        11
+      ],
+      [
+        16,
+        6
+      ],
+      [
+        6,
         0
       ],
       [
-        14,
-        10
-      ],
-      [
         1,
-        5
+        2
       ],
       [
-        3,
+        8,
         3
       ],
       [
-        15,
-        4
+        6,
+        10
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        18,
+        11
       ]
     ]
   },
   "words": [
     {
-      "number": 3,
-      "dir": "across",
-      "row": 1,
-      "col": 0,
-      "answer": "COMMAND",
-      "clue": "Module qui lance un programme sans shell : `|`, `>` et `$VAR` n'y sont pas interprétés.",
-      "alt": [
-        "`___: cat /etc/hosts | wc -l` échoue : le tube n'est pas compris."
-      ],
-      "fact": "Ni lui ni `shell` ne sont idempotents d'eux-mêmes : on ajoute `creates:` ou `changed_when:`.",
-      "confusion": {
-        "with": "SHELL",
-        "hint": "Ici, pas de shell : les tubes et redirections ne sont pas interprétés."
-      }
-    },
-    {
-      "number": 5,
-      "dir": "across",
-      "row": 3,
-      "col": 1,
-      "answer": "LOCK",
-      "clue": "Erreur « Error acquiring the state ___ » : un autre `apply` est en cours sur le même état.",
-      "alt": [
-        "Deux `apply` en même temps : ce mécanisme en bloque un, pour protéger l'état."
-      ],
-      "fact": "`terraform force-unlock <ID>` le lève à la main : seulement si le processus qui le tenait est mort."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 3,
-      "col": 6,
-      "answer": "WHEN",
-      "clue": "`___: ansible_os_family == \"Debian\"` : n'exécuter la tâche que si la condition est vraie.",
-      "alt": [
-        "Sans lui, `apt` serait aussi lancé sur les machines Red Hat, et échouerait."
-      ],
-      "fact": "La condition est une expression Jinja2 sans accolades : écrire `{{ }}` autour est une erreur classique."
-    },
-    {
-      "number": 8,
-      "dir": "across",
-      "row": 5,
-      "col": 0,
-      "answer": "OUTPUT",
-      "clue": "`___ \"ip\" { value = aws_instance.web.public_ip }` : exposer une valeur après `apply`.",
-      "alt": [
-        "`terraform ___ ip` affiche l'adresse du serveur créé."
-      ],
-      "fact": "Marquée `sensitive = true`, elle est masquée dans le terminal, mais reste présente dans l'état."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 7,
-      "col": 2,
-      "answer": "DERIVE",
-      "clue": "Un collègue modifie un serveur à la main : le code et la réalité ne coïncident plus.",
-      "alt": [
-        "`terraform plan` propose un changement alors que personne n'a touché au code : pourquoi ?"
-      ],
-      "fact": "En anglais « drift ». Rejouer le code régulièrement la corrige et rend visibles les modifications à la main."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 10,
-      "col": 1,
-      "answer": "RESCUE",
-      "clue": "`block:` … `___:` … `always:` : section exécutée quand une tâche du bloc échoue.",
-      "alt": [
-        "Comme un `catch` : si la tâche du `block` échoue, on nettoie ici sans arrêter le play."
-      ],
-      "fact": "La section `always` s'exécute dans tous les cas, comme un `finally`."
-    },
-    {
-      "number": 16,
-      "dir": "across",
-      "row": 11,
-      "col": 6,
-      "answer": "SERIAL",
-      "clue": "`___: 2` dans un play : mettre à jour deux machines à la fois, puis les deux suivantes.",
-      "alt": [
-        "Mise à jour progressive : si le premier lot casse, les autres machines restent intactes."
-      ],
-      "fact": "Avec `max_fail_percentage`, le déploiement s'arrête si trop de machines d'un lot échouent."
-    },
-    {
-      "number": 17,
-      "dir": "across",
-      "row": 14,
-      "col": 0,
-      "answer": "SHELL",
-      "clue": "Module qui passe par un vrai interpréteur : tubes, `>` et `$VAR` fonctionnent.",
-      "alt": [
-        "`___: grep -c ada /etc/passwd | wc -l` : redirections et tubes autorisés."
-      ],
-      "fact": "Il marque la tâche « changed » à chaque exécution, sauf si l'on règle `changed_when`.",
-      "confusion": {
-        "with": "COMMAND",
-        "hint": "Ici, un vrai shell : tubes, redirections et variables fonctionnent."
-      }
-    },
-    {
       "number": 1,
-      "dir": "down",
+      "dir": "across",
       "row": 0,
-      "col": 2,
-      "answer": "IMPORT",
-      "clue": "Un serveur existe, créé à la main : `terraform ___` le rattache à l'état.",
-      "alt": [
-        "`terraform ___ aws_instance.web i-0abc123` : adopter une ressource existante."
-      ],
-      "fact": "Depuis Terraform 1.5, un bloc `import {}` le fait dans le code et se prévisualise avec `plan`."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 9,
-      "answer": "TAINT",
-      "clue": "`terraform ___ aws_instance.web` : forcer la recréation de la ressource au prochain apply.",
-      "alt": [
-        "Marquer une machine comme « souillée » : elle sera détruite puis recréée."
-      ],
-      "fact": "Aujourd'hui `terraform apply -replace=…` est préféré : on voit l'effet dans le plan avant d'agir."
-    },
-    {
-      "number": 4,
-      "dir": "down",
-      "row": 2,
-      "col": 7,
-      "answer": "CHANGED",
-      "clue": "`ok=5 ___=2 failed=0` : nombre de tâches qui ont modifié la machine.",
-      "alt": [
-        "Étiquette jaune d'une tâche qui a réellement modifié quelque chose."
-      ],
-      "fact": "Au second passage d'un playbook idempotent, ce compteur doit tomber à 0."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 4,
-      "col": 0,
+      "col": 4,
       "answer": "NOTIFY",
       "clue": "`___: redémarrer nginx` : prévient un handler si la tâche a modifié quelque chose.",
       "alt": [
@@ -212,76 +72,376 @@
       "fact": "Pas de changement, pas de notification : si la tâche n'a rien modifié, le handler reste au repos."
     },
     {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "SHELL",
+      "clue": "Module qui passe par un vrai interpréteur : tubes, `>` et `$VAR` fonctionnent.",
+      "alt": [
+        "`___: grep -c ada /etc/passwd | wc -l` : redirections et tubes autorisés."
+      ],
+      "fact": "Il marque la tâche « changed » à chaque exécution, sauf si l'on règle `changed_when`."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "MIN",
+      "clue": "`___(12, 54, 3)` renvoie `3` (Terraform).",
+      "alt": [
+        "Fonction Terraform qui renvoie le plus petit des nombres donnés."
+      ],
+      "fact": "Elle attend des nombres séparés : pour une liste, on la déplie avec `...`, sinon c'est une erreur."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 6,
+      "answer": "SHA",
+      "clue": "`___256(\"bonjour\")` : empreinte d'une chaîne (Terraform).",
+      "alt": [
+        "Famille de fonctions de hachage : `___1`, `___256`, `___512`."
+      ],
+      "fact": "Une empreinte n'est pas un chiffrement : on ne peut pas retrouver le texte à partir d'elle."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 5,
+      "col": 8,
+      "answer": "TRUST",
+      "clue": "IAM : la « ___ policy » d'un rôle dit qui a le droit de l'endosser.",
+      "alt": [
+        "`assume_role_policy` d'un `aws_iam_role` contient cette « ___ policy »."
+      ],
+      "fact": "Elle ne donne aucun droit sur les ressources : il faut aussi attacher des politiques de permissions."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "ELEMENT",
+      "clue": "`___([\"a\", \"b\", \"c\"], 3)` renvoie `\"a\"` : l'indice repart au début.",
+      "alt": [
+        "Comme `liste[i]`, mais en bouclant sur la liste quand l'indice dépasse la fin."
+      ],
+      "fact": "Avec `count.index`, elle répartit des serveurs à tour de rôle sur quelques zones."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 7,
+      "col": 10,
+      "answer": "LXC",
+      "clue": "Conteneurs système Linux : un système complet, sans noyau à lui.",
+      "alt": [
+        "`vagrant up --provider=___` : des conteneurs système à la place de VM (greffon)."
+      ],
+      "fact": "Docker s'appuyait sur cette technologie à ses débuts, avant d'avoir son propre moteur d'exécution."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "STAGING",
+      "clue": "Environnement de préproduction, copie fidèle de la production.",
+      "alt": [
+        "On y répète la livraison avant la `prod`, avec le même code et d'autres variables."
+      ],
+      "fact": "S'il diffère trop de la production, un test réussi n'y prouve plus grand-chose."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 9,
+      "col": 7,
+      "answer": "STATUS",
+      "clue": "`vagrant ___` : dit si la machine tourne.",
+      "alt": [
+        "Commande Vagrant à lancer pour savoir si la VM est allumée, éteinte ou absente."
+      ],
+      "fact": "Cette commande ne voit que le projet courant ; `vagrant global-status` liste les machines de tout le poste."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 10,
+      "col": 1,
+      "answer": "FOREACH",
+      "clue": "`each.key` n'existe que dans un bloc qui déclare ce méta-argument (écrit sans `_`).",
+      "alt": [
+        "Contrairement à `count`, il repère chaque instance par une clé (écrit sans `_`)."
+      ],
+      "fact": "Retirer un élément ne détruit que son instance, alors qu'avec `count` les index se décalent."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 11,
+      "col": 7,
+      "answer": "ASPECT",
+      "clue": "CDK : un ___ est appelé sur chaque construct d'une portée, comme un visiteur.",
+      "alt": [
+        "CDK : classe avec une méthode `visit`, appliquée à tout un arbre de constructs."
+      ],
+      "fact": "C'est le patron Visiteur : pratique pour exiger un tag ou un chiffrement partout, d'un seul endroit."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "ESC",
+      "clue": "Pulumi ___ : service central de secrets et d'environnements de la plateforme.",
+      "alt": [
+        "`pulumi env run` appartient à Pulumi ___ : secrets injectés le temps d'une commande."
+      ],
+      "fact": "Le sigle vient de « Environments, Secrets, and Configuration » ; il sert aussi hors des programmes Pulumi."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 5,
+      "answer": "ENDPOINT",
+      "clue": "Adresse à laquelle un service cloud répond.",
+      "alt": [
+        "URL que ton code appelle pour joindre une API ou une base de données."
+      ],
+      "fact": "Chez AWS, beaucoup de services en ont un par région : viser la mauvaise, c'est ne rien retrouver."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "PACKER",
+      "clue": "`___ build ubuntu.pkr.hcl` : fabriquer une image de machine prête à démarrer.",
+      "alt": [
+        "Outil HashiCorp qui prépare une AMI avant que Terraform ne la déploie."
+      ],
+      "fact": "Une image préparée à l'avance démarre plus vite qu'une machine configurée à son premier allumage."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 15,
+      "col": 7,
+      "answer": "DRIVER",
+      "clue": "Molecule : composant qui fournit les instances de test (Docker, Podman…).",
+      "alt": [
+        "Sous `___:` dans `molecule.yml`, on choisit qui crée les machines jetables."
+      ],
+      "fact": "Changer ce composant permet de garder les mêmes tests sur des conteneurs ou des machines virtuelles."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "CHECKOV",
+      "clue": "`Check: CKV_AWS_20: \"S3 Bucket has an ACL defined which allows public READ\"`.",
+      "alt": [
+        "Scanner qui lit le code d'infrastructure et échoue sur un disque non chiffré."
+      ],
+      "fact": "Il analyse le code sans rien déployer : une erreur de sécurité est vue avant d'exister dans le cloud."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 3,
+      "answer": "DOSSIER",
+      "clue": "`envs/dev/` et `envs/prod/` : un ___ par environnement, chacun avec son état.",
+      "alt": [
+        "Sur le disque, ce qui isole le module racine de `prod` de celui de `dev`."
+      ],
+      "fact": "Chacun a son backend : on peut donner des droits différents à la production."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "NTLM",
+      "clue": "`ansible_winrm_transport: ___` : authentification historique de Windows.",
+      "alt": [
+        "Protocole Windows à défi et réponse, pour un compte local, à la différence de Kerberos."
+      ],
+      "fact": "Il est plus ancien et moins sûr que Kerberos, à préférer dans un domaine Active Directory."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "TRANSIT",
+      "clue": "AWS : `___ gateway`, carrefour entre de nombreux réseaux.",
+      "alt": [
+        "`aws_ec2_____gateway` relie VPC et VPN en étoile, sans appairages deux à deux."
+      ],
+      "fact": "L'appairage de VPC n'est pas transitif : au-delà de quelques réseaux, un point central simplifie tout."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "FORMATLIST",
+      "clue": "`___(\"web-%s\", [\"a\", \"b\"])` renvoie `[\"web-a\", \"web-b\"]`.",
+      "alt": [
+        "Fonction Terraform qui met en forme chaque élément d'une liste d'après un modèle."
+      ],
+      "fact": "`format` ne produit qu'une chaîne ; ici, on obtient une liste, sans écrire de boucle `for`."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "RESCUE",
+      "clue": "`block:` … `___:` … `always:` : section exécutée quand une tâche du bloc échoue.",
+      "alt": [
+        "Comme un `catch` : si la tâche du `block` échoue, on nettoie ici sans arrêter le play."
+      ],
+      "fact": "La section `always` s'exécute dans tous les cas, comme un `finally`."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "SUDOERS",
+      "clue": "Fichier Linux `/etc/___` : il dit qui peut élever ses droits, et comment.",
+      "alt": [
+        "On l'édite avec `visudo` pour autoriser un compte à utiliser `sudo`."
+      ],
+      "fact": "Une faute de syntaxe peut bloquer `sudo` : dans Ansible, ajoute `validate: visudo -cf %s`."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 10,
+      "answer": "SQUELETTE",
+      "clue": "`ansible-galaxy role init web` crée ce ___ : tous les dossiers vides d'un rôle.",
+      "alt": [
+        "Structure vide avec `tasks/`, `handlers/`, `defaults/`, prête à remplir."
+      ],
+      "fact": "Ansible charge seul le fichier `main.yml` de ces dossiers : le bon rangement évite les `include`."
+    },
+    {
       "number": 9,
       "dir": "down",
-      "row": 5,
-      "col": 4,
-      "answer": "UNREACHABLE",
-      "clue": "Symptôme : `Failed to connect to the host via ssh`, la machine n'a même pas répondu.",
+      "row": 4,
+      "col": 12,
+      "answer": "STACKSET",
+      "clue": "CloudFormation : un `___` déploie une même pile sur plusieurs comptes et régions.",
       "alt": [
-        "Ni « ok » ni « failed » : le play n'a pas pu joindre la machine (SSH ? inventaire ?)."
+        "`aws cloudformation create-stack-instances` ajoute des comptes à un ___ existant."
       ],
-      "fact": "Une tâche qui échoue sur une machine joignable est « failed », pas ce statut : la nuance guide le diagnostic."
+      "fact": "Avec AWS Organizations, il peut déployer automatiquement dans un compte qui rejoint une unité."
     },
     {
       "number": 10,
       "dir": "down",
-      "row": 7,
-      "col": 2,
-      "answer": "DELEGATE",
-      "clue": "`___` + `_to: localhost` : exécuter la tâche sur une autre machine que la cible.",
+      "row": 5,
+      "col": 4,
+      "answer": "DERIVE",
+      "clue": "Un collègue modifie un serveur à la main : le code et la réalité ne coïncident plus.",
       "alt": [
-        "Pendant la mise à jour de `web1`, le retirer du répartiteur depuis `localhost`."
+        "`terraform plan` propose un changement alors que personne n'a touché au code : pourquoi ?"
       ],
-      "fact": "Avec `run_once: true`, une tâche déléguée ne s'exécute qu'une fois pour tout le groupe."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 9,
-      "col": 6,
-      "answer": "DESTROY",
-      "clue": "`terraform ___` : supprime toutes les ressources gérées par la configuration.",
-      "alt": [
-        "Demande de taper `yes` avant de tout supprimer : à lancer avec prudence."
-      ],
-      "fact": "Utile pour effacer un environnement de test et arrêter la facturation ; jamais à la légère en production."
-    },
-    {
-      "number": 13,
-      "dir": "down",
-      "row": 10,
-      "col": 8,
-      "answer": "DRYRUN",
-      "clue": "`ansible-playbook site.yml --check` : tout simuler, rien modifier.",
-      "alt": [
-        "`--check --diff` : prévisualiser les changements avant de les appliquer."
-      ],
-      "fact": "Les modules `shell` et `command` ne savent pas le faire : ils sont simplement sautés."
-    },
-    {
-      "number": 14,
-      "dir": "down",
-      "row": 10,
-      "col": 10,
-      "answer": "BACKEND",
-      "clue": "`___ \"s3\" { bucket = \"tfstate\" }` : où est rangé l'état, partagé par toute l'équipe.",
-      "alt": [
-        "Un état stocké dans un bucket plutôt que sur un poste évite que chacun ait sa version."
-      ],
-      "fact": "Beaucoup de stockages distants gèrent le verrouillage : deux `apply` simultanés ne s'écrasent plus."
+      "fact": "En anglais « drift ». Rejouer le code régulièrement la corrige et rend visibles les modifications à la main."
     },
     {
       "number": 15,
       "dir": "down",
-      "row": 11,
-      "col": 0,
-      "answer": "TAGS",
-      "clue": "`ansible-playbook site.yml --___ nginx` : n'exécuter que les tâches ainsi étiquetées.",
+      "row": 9,
+      "col": 7,
+      "answer": "SHARD",
+      "clue": "`____count = 2` : en combien de partitions découper un flux Kinesis.",
       "alt": [
-        "Relancer seulement la partie nginx d'un long playbook, sans tout rejouer."
+        "Partition d'un flux ou d'une base : chacune porte une partie des données."
       ],
-      "fact": "`--skip-tags` fait l'inverse, et une tâche étiquetée `always` tourne même quand on filtre."
+      "fact": "Une clé mal répartie envoie tout sur la même partition, qui sature pendant que les autres dorment."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 10,
+      "col": 5,
+      "answer": "ANYERRORS",
+      "clue": "`____fatal: true` : un échec sur une machine arrête le play pour toutes.",
+      "alt": [
+        "Préfixe de `_fatal` : au premier échec, plus aucune machine du play ne continue."
+      ],
+      "fact": "La tâche fautive finit d'abord sur tout le lot en cours ; ensuite seulement le play s'arrête."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 11,
+      "col": 9,
+      "answer": "PROVIDER",
+      "clue": "Plugin Terraform qui sait parler à un service précis : AWS, Azure, GitHub…",
+      "alt": [
+        "`terraform init` le télécharge ; il fournit les types de ressources disponibles."
+      ],
+      "fact": "Le fichier `.terraform.lock.hcl` retient sa version exacte : versionne-le pour que l'équipe ait la même."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 11,
+      "answer": "CONVERGE",
+      "clue": "`molecule ___` : applique le rôle à l'instance de test.",
+      "alt": [
+        "Étape Molecule qui exécute le playbook testé, avant la vérification."
+      ],
+      "fact": "Cette commande laisse l'instance en vie : on corrige puis on relance sans tout recréer."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 12,
+      "col": 0,
+      "answer": "EXPECT",
+      "clue": "`____failures = [var.port]` : ce test Terraform veut voir la validation échouer.",
+      "alt": [
+        "Préfixe de `_failures` : liste les contrôles qu'un bloc `run` s'attend à voir rater."
+      ],
+      "fact": "Le test réussit seulement si le contrôle listé échoue : on prouve ainsi qu'une valeur interdite est refusée."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 2,
+      "answer": "CYCLE",
+      "clue": "`Error: ___: aws_security_group.a, aws_security_group.b` : chacun attend l'autre.",
+      "alt": [
+        "Erreur Terraform quand des ressources dépendent les unes des autres en rond."
+      ],
+      "fact": "Deux groupes de sécurité qui se citent la provoquent ; sortir les règles en ressources séparées la casse."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 16,
+      "col": 3,
+      "answer": "CRD",
+      "clue": "`kind: CustomResourceDefinition`, en trois lettres.",
+      "alt": [
+        "Objet qui ajoute à Kubernetes un nouveau type, comme `Application` pour Argo CD."
+      ],
+      "fact": "Seule, elle ne fait que stocker des objets : il faut un contrôleur pour qu'il se passe quelque chose."
     }
   ]
 }

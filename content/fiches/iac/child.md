@@ -2,7 +2,7 @@
 mot: CHILD
 titre: Module enfant
 niveau: 2
-voir_aussi: [ROOT, COMPOSER, INPUT]
+voir_aussi: [ROOT, INPUT]
 docs:
   - titre: Documentation de Terraform – Les modules
     url: https://developer.hashicorp.com/terraform/language/modules

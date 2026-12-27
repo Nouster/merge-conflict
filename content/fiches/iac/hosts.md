@@ -1,7 +1,7 @@
 ---
 mot: HOSTS
 titre: hosts
-niveau: 1
+niveau: 2
 voir_aussi: [PLAYBOOK, MOTIF, GROUPE]
 docs:
   - titre: Documentation d'Ansible – Les playbooks

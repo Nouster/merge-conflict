@@ -2,7 +2,7 @@
 mot: DERIVE
 titre: Dérive
 niveau: 3
-voir_aussi: [PLAN, STATE, IDEMPOTENCE, CONVERGENCE]
+voir_aussi: [PLAN, STATE, IDEMPOTENCE]
 docs:
   - titre: Terraform – La commande plan (mode refresh-only)
     url: https://developer.hashicorp.com/terraform/cli/commands/plan

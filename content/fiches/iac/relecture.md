@@ -1,7 +1,7 @@
 ---
 mot: RELECTURE
 titre: Relecture d'un changement
-niveau: 1
+niveau: 3
 voir_aussi: [TRACABLE, VERSIONNER, PLAN]
 docs:
   - titre: GitHub – À propos des revues de pull request

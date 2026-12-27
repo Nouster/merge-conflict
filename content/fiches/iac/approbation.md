@@ -2,7 +2,7 @@
 mot: APPROBATION
 titre: Approbation
 niveau: 3
-voir_aussi: [VALIDEUR, RELECTURE, ATLANTIS]
+voir_aussi: [RELECTURE]
 docs:
   - titre: GitHub – Environnements de déploiement
     url: https://docs.github.com/fr/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment
