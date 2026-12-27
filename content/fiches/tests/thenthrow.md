@@ -2,7 +2,7 @@
 mot: THENTHROW
 titre: thenThrow
 niveau: 2
-voir_aussi: [WHEN, THENRETURN, STUB]
+voir_aussi: [STUB]
 docs:
   - titre: Mockito – Programmer une exception
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#stubbing_with_exceptions

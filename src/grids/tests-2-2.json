@@ -5,236 +5,428 @@
   "grid": 2,
   "title": "Programmer une doublure",
   "branch": "test/scenario",
-  "dense": true,
-  "width": 11,
-  "height": 17,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
     "answer": "MOCKITO",
-    "clue": "Bibliothèque Java qui crée des doublures en une ligne et vérifie leurs appels.",
-    "fact": "Son logo est un cocktail : le nom joue sur « mojito » et « mock ».",
+    "clue": "Bibliothèque Java qui génère des doublures de test, programmées puis vérifiées.",
+    "fact": "Son nom est un clin d'œil au cocktail mojito.",
     "cells": [
       [
-        6,
-        8
-      ],
-      [
         3,
-        0
+        2
       ],
       [
         13,
-        5
+        12
       ],
       [
-        9,
-        8
-      ],
-      [
-        0,
-        3
-      ],
-      [
-        0,
-        10
+        1,
+        11
       ],
       [
         16,
-        8
+        9
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        14,
+        1
       ]
     ]
   },
   "words": [
     {
-      "number": 3,
+      "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 5,
-      "answer": "STRICT",
-      "clue": "Mode ___ de Mockito : une réponse programmée mais jamais utilisée fait échouer le test.",
+      "col": 3,
+      "answer": "COPY",
+      "clue": "Duplication défensive d'une liste, pour qu'un test ne modifie pas l'original.",
       "alt": [
-        "Réglage par défaut de l'extension Mockito pour JUnit 5 : il signale les stubs inutiles."
+        "`List.___Of(items)` renvoie un double non modifiable."
       ],
-      "fact": "Il attrape les tests qui ne vérifient plus ce qu'ils croient vérifier."
+      "fact": "Ce double est superficiel : les objets contenus restent partagés."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 7,
+      "answer": "STRICT",
+      "clue": "Mode Playwright : un localisateur visant deux éléments fait échouer le clic.",
+      "alt": [
+        "`___ mode violation` : le message quand un sélecteur trouve deux boutons."
+      ],
+      "fact": "`first()` ou `nth()` lèvent l'ambiguïté, mais un meilleur localisateur vaut souvent mieux."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "RANGE",
+      "clue": "Fonction Python donnant des entiers d'un début à une fin exclue.",
+      "alt": [
+        "`@pytest.mark.parametrize(\"n\", ___(3))` : trois cas, 0, 1 et 2."
+      ],
+      "fact": "L'oubli que la fin est exclue est une source classique d'erreurs d'un cran."
     },
     {
       "number": 6,
       "dir": "across",
-      "row": 1,
-      "col": 2,
-      "answer": "ANY",
-      "clue": "`when(depot.trouver(___()))` : accepte n'importe quelle valeur en argument.",
+      "row": 3,
+      "col": 0,
+      "answer": "SAME",
+      "clue": "Assertion JUnit sur l'identité de référence, et non sur `equals`.",
       "alt": [
-        "Argument joker qui laisse passer toute valeur, quelle qu'elle soit."
+        "`assert___(a, b);` n'est vert que si `a == b`."
       ],
-      "fact": "Il existe des versions typées : `anyInt()`, `anyString()`, `any(Client.class)`…"
+      "fact": "Deux chaînes égales créées avec `new String` passent `assertEquals` mais pas ce contrôle d'identité."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 3,
-      "col": 2,
-      "answer": "ARRANGE",
-      "clue": "Étape où l'on programme les réponses des doublures, avant l'appel testé.",
+      "row": 4,
+      "col": 5,
+      "answer": "ENDPOINT",
+      "clue": "Couple méthode HTTP et chemin d'une API, cible d'un test d'intégration.",
       "alt": [
-        "Première partie d'un test Mockito : créer et programmer les fausses dépendances."
+        "`GET /users/{id}` en est un : Playwright l'appelle via la fixture `request`."
       ],
-      "fact": "Si elle déborde de doublures, la classe testée a sans doute trop de dépendances."
+      "fact": "Une même URL avec GET puis DELETE forme deux opérations à tester séparément."
     },
     {
       "number": 9,
       "dir": "across",
       "row": 5,
       "col": 0,
-      "answer": "ECHEC",
-      "clue": "`verify` en signale un si l'appel n'a pas eu lieu, avec la liste des vrais appels.",
+      "answer": "UPLOAD",
+      "clue": "Envoi d'un fichier du navigateur vers le serveur, simulé par `setInputFiles`.",
       "alt": [
-        "Ce qu'affiche JUnit quand une vérification de doublure ne passe pas."
+        "Sens inverse d'un téléchargement : joindre un avatar dans un test de bout en bout."
       ],
-      "fact": "Mockito y indique les appels réellement reçus : précieux pour comprendre l'écart."
+      "fact": "Playwright peut envoyer un fichier créé en mémoire, sans rien écrire sur le disque."
     },
     {
-      "number": 10,
+      "number": 13,
       "dir": "across",
       "row": 6,
-      "col": 6,
-      "answer": "TIMES",
-      "clue": "`verify(mail, ___(2)).envoyer(…)` : vérifier le nombre exact d'appels.",
+      "col": 8,
+      "answer": "OFFER",
+      "clue": "Ajout à une file qui renvoie `false` si elle est pleine, sans lever d'exception.",
       "alt": [
-        "Mode de vérification qui compte combien de fois une méthode a été appelée."
+        "`boolean ok = queue.___(job);`"
       ],
-      "fact": "Sans précision, `verify` vérifie un appel et un seul."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 8,
-      "col": 2,
-      "answer": "NEVER",
-      "clue": "`verify(banque, ___()).debiter(…)` : on s'assure que l'appel n'a pas eu lieu.",
-      "alt": [
-        "Mode de vérification qui exige zéro appel."
-      ],
-      "fact": "Utile pour un cas d'erreur : un paiement refusé ne doit jamais débiter le compte."
+      "fact": "Sur une file bornée pleine, `add` lève `IllegalStateException`, contrairement à cette méthode."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 12,
-      "col": 4,
-      "answer": "ATTENDU",
-      "clue": "Avec `verify`, c'est un appel qui l'est : la doublure devait le recevoir.",
-      "alt": [
-        "Se dit de ce que le test espère, valeur renvoyée ou appel reçu."
-      ],
-      "fact": "Écrire d'abord ce qui l'est, avant le code, aide à penser au comportement."
-    },
-    {
-      "number": 15,
-      "dir": "across",
-      "row": 14,
+      "row": 7,
       "col": 0,
-      "answer": "THENTHROW",
-      "clue": "`when(api.appeler()).___(new IOException())` : la doublure lève une erreur.",
+      "answer": "BEFOREALL",
+      "clue": "Annotation JUnit : une seule exécution, avant le premier test de la classe.",
       "alt": [
-        "Programmer une fausse dépendance pour qu'elle échoue, et tester la réaction du code."
+        "`@___ static void startServer()` : préparation coûteuse et partagée."
       ],
-      "fact": "C'est le moyen le plus simple de tester un cas d'erreur réseau sans couper le réseau."
+      "fact": "La méthode annotée doit être `static`, sauf avec une instance unique par classe."
     },
     {
       "number": 16,
       "dir": "across",
-      "row": 16,
-      "col": 1,
-      "answer": "ASSERTION",
-      "clue": "À côté de `verify`, elle contrôle le résultat renvoyé par l'objet testé.",
+      "row": 9,
+      "col": 2,
+      "answer": "CANCEL",
+      "clue": "Méthode de `Future` qui demande l'abandon d'une tâche encore en cours.",
       "alt": [
-        "Vérification d'état : on regarde ce que le code a produit, pas qui il a appelé."
+        "`future.___(true);` : interrompt le thread d'un traitement trop long."
       ],
-      "fact": "Préférer vérifier le résultat plutôt que les appels rend les tests moins fragiles."
+      "fact": "Demander l'interruption ne garantit rien : la tâche doit y réagir elle-même."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 9,
+      "col": 9,
+      "answer": "FILL",
+      "clue": "Action Playwright qui remplace d'un coup le contenu d'un champ, sans frappe par touche.",
+      "alt": [
+        "`await page.getByLabel('Email').___('a@b.fr');`"
+      ],
+      "fact": "Playwright attend que le champ soit visible, actif et modifiable avant d'y écrire."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 11,
+      "col": 6,
+      "answer": "GHERKIN",
+      "clue": "Langage des scénarios Cucumber, structuré en `Given`, `When`, `Then`.",
+      "alt": [
+        "Syntaxe des fichiers `.feature`, lisible par le métier."
+      ],
+      "fact": "Les mots-clés de ce langage existent aussi en français : « Étant donné », « Quand », « Alors »."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 13,
+      "col": 1,
+      "answer": "BEHAVIOR",
+      "clue": "Ce qu'un bon test observe de l'extérieur, et non la façon dont le code s'y prend.",
+      "alt": [
+        "`___-driven development` : des scénarios écrits du point de vue de l'utilisateur."
+      ],
+      "fact": "Dan North a proposé le BDD pour remplacer le mot « test » par des phrases commençant par « should »."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 8,
+      "answer": "ONION",
+      "clue": "Architecture en anneaux : le domaine au centre ne dépend d'aucune infrastructure.",
+      "alt": [
+        "Jeffrey Palermo, 2008 : « ___ Architecture », dépendances vers l'intérieur."
+      ],
+      "fact": "Grâce aux dépendances tournées vers l'intérieur, le métier se teste sans base de données."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 15,
+      "col": 1,
+      "answer": "UNUSED",
+      "clue": "Se dit d'une réponse préparée que le test ne réclame jamais, ce qu'un outil peut signaler.",
+      "alt": [
+        "ESLint `no-___-vars` : une variable déclarée dans un test, jamais lue."
+      ],
+      "fact": "Une préparation jamais consommée ment au lecteur sur ce dont le code a vraiment besoin."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 8,
+      "answer": "SKEW",
+      "clue": "Écart entre les horloges de deux machines, qui fait rejeter un jeton encore valide.",
+      "alt": [
+        "`clock ___` : marge tolérée lors de la vérification d'expiration d'un JWT."
+      ],
+      "fact": "La norme JWT autorise une petite tolérance, de quelques minutes au plus, sur l'expiration."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 1,
+      "answer": "DAEMON",
+      "clue": "Thread d'arrière-plan qui n'empêche pas la JVM de s'arrêter.",
+      "alt": [
+        "Gradle en garde un actif entre deux builds pour relancer les tests plus vite."
+      ],
+      "fact": "La JVM se termine dès qu'il ne reste que ce genre de threads, même en plein travail."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 0,
-      "answer": "BEFOREEACH",
-      "clue": "Méthode où l'on recrée les doublures avant chaque test, pour repartir à neuf.",
+      "col": 3,
+      "answer": "CORE",
+      "clue": "Domaine métier central, testé sans interface, réseau ni base.",
       "alt": [
-        "Annotation de la méthode qui prépare un état propre avant chaque test."
+        "Module Gradle `:___` qui réunit les règles métier, sans dépendance externe."
       ],
-      "fact": "Partager une doublure entre deux tests sans la recréer mélange leurs appels."
+      "fact": "Le style « functional core, imperative shell » garde la logique pure, facile à tester."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 3,
-      "answer": "INORDER",
-      "clue": "Objet Mockito qui vérifie que des appels ont eu lieu dans le bon ordre.",
+      "col": 5,
+      "answer": "PINNED",
+      "clue": "Se dit d'une dépendance à la version exacte, sans `^` ni `~`.",
       "alt": [
-        "Avec lui, « réserver le stock puis débiter » se vérifie dans cette séquence précise."
+        "`\"jest\": \"29.7.0\"` plutôt que `\"^29.7.0\"` : installation reproductible."
       ],
-      "fact": "Utile quand l'ordre compte vraiment : réserver le stock avant de débiter, par exemple."
+      "fact": "Un fichier de verrouillage fige aussi les dépendances indirectes, pas seulement les vôtres."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "SEED",
+      "clue": "Valeur de départ d'un générateur aléatoire, notée pour rejouer un échec.",
+      "alt": [
+        "`new Random(42L)` : ce 42 garantit la même suite à chaque exécution."
+      ],
+      "fact": "Les outils de tests par propriétés affichent cette valeur quand un cas échoue."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 0,
-      "col": 6,
-      "answer": "THENRETURN",
-      "clue": "`when(depot.trouver(1)).___(client)` : la réponse toute prête de la doublure.",
+      "row": 1,
+      "col": 11,
+      "answer": "COUNTER",
+      "clue": "Variable incrémentée à chaque appel : un test concurrent y révèle les pertes.",
       "alt": [
-        "Méthode qui dit quoi renvoyer quand la fausse dépendance est appelée."
+        "`AtomicInteger ___ = new AtomicInteger();`"
       ],
-      "fact": "On peut lui passer plusieurs valeurs : elle les renverra dans l'ordre, un appel après l'autre."
+      "fact": "`count++` n'est pas atomique : deux threads peuvent lire la même valeur et perdre un ajout."
     },
     {
-      "number": 5,
+      "number": 6,
       "dir": "down",
-      "row": 0,
-      "col": 8,
-      "answer": "INJECTMOCKS",
-      "clue": "`@___` : crée l'objet testé et lui passe les doublures annotées `@Mock`.",
+      "row": 3,
+      "col": 0,
+      "answer": "STUBBING",
+      "clue": "Action de programmer la réponse d'une doublure, à distinguer de la vérification.",
       "alt": [
-        "Annotation Mockito qui construit la classe testée avec ses fausses dépendances."
+        "`when(repo.count()).thenReturn(3);` illustre cette étape de préparation."
       ],
-      "fact": "Elle échoue en silence si elle ne trouve pas de constructeur adapté : un piège connu."
+      "fact": "Par défaut, une doublure non programmée renvoie zéro, `false`, `null` ou une collection vide."
     },
     {
       "number": 8,
       "dir": "down",
       "row": 4,
-      "col": 10,
-      "answer": "ANSWER",
-      "clue": "`then___(invocation -> …)` : une réponse calculée à partir des arguments reçus.",
+      "col": 8,
+      "answer": "POOL",
+      "clue": "Réserve de threads ou de connexions réutilisés au lieu d'être recréés.",
       "alt": [
-        "Interface Mockito pour une réponse dynamique, quand une valeur fixe ne suffit pas."
+        "Vitest : l'option `___: 'forks'` choisit où s'exécutent les fichiers de test."
       ],
-      "fact": "Exemple courant : renvoyer l'objet reçu en argument, comme le ferait un vrai dépôt."
+      "fact": "Un test qui oublie de rendre une connexion peut bloquer tous les suivants."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 5,
+      "col": 2,
+      "answer": "LIFECYCLE",
+      "clue": "Réglage JUnit qui choisit : une instance de la classe par méthode, ou une seule.",
+      "alt": [
+        "`@TestInstance(___.PER_CLASS)` : les champs survivent d'un test à l'autre."
+      ],
+      "fact": "Par défaut, JUnit 5 crée une nouvelle instance pour chaque méthode de test, ce qui isole les champs."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 7,
-      "col": 2,
-      "answer": "UNITAIRE",
-      "clue": "Test ___ : les doublures remplacent les dépendances pour tester une classe seule.",
+      "row": 5,
+      "col": 4,
+      "answer": "ARRANGE",
+      "clue": "Première des trois phases AAA : préparer le décor avant d'exécuter quoi que ce soit.",
       "alt": [
-        "Se dit d'un test qui vérifie une seule classe, ses dépendances étant simulées."
+        "Dans un test AAA, bloc qui crée les objets et règle les réponses des doublures."
       ],
-      "fact": "Avec des doublures, il ne touche ni base, ni réseau, ni disque."
+      "fact": "Un bloc de préparation très long signale souvent que la classe testée a trop de dépendances."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "down",
-      "row": 10,
-      "col": 5,
-      "answer": "MATCHER",
-      "clue": "`eq(5)`, `any()`, `argThat(…)` : chacun est un ___ d'argument.",
+      "row": 6,
+      "col": 6,
+      "answer": "DATE",
+      "clue": "Objet JavaScript du temps courant, que Jest remplace avec ses faux minuteurs.",
       "alt": [
-        "Objet qui décide si un argument reçu par la doublure convient."
+        "`jest.setSystemTime(new ___('2026-01-01'));`"
       ],
-      "fact": "Règle piège : si un argument en utilise un, tous les autres de l'appel doivent en utiliser aussi."
+      "fact": "En JavaScript, les mois commencent à 0 : janvier vaut 0 et décembre 11."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 8,
+      "col": 10,
+      "answer": "PICK",
+      "clue": "Bouton « ___ locator » de Playwright : cliquer un élément pour obtenir son sélecteur.",
+      "alt": [
+        "Dans l'inspecteur, action de désigner à la souris la cible à localiser."
+      ],
+      "fact": "L'outil propose en priorité un localisateur par rôle, texte ou identifiant de test."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 9,
+      "col": 12,
+      "answer": "LONDON",
+      "clue": "École de TDD qui isole par des doublures, à l'opposé de celle de Detroit.",
+      "alt": [
+        "École « mockist » : on conçoit de l'extérieur vers l'intérieur."
+      ],
+      "fact": "L'école opposée, dite classique ou de Chicago, préfère les vrais objets quand c'est possible."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 8,
+      "answer": "ERRORS",
+      "clue": "Compteur Surefire des exceptions imprévues, distinct des assertions ratées.",
+      "alt": [
+        "`Tests run: 3, Failures: 0, ___: 1` : un `NullPointerException` est passé."
+      ],
+      "fact": "JUnit 4 et Maven séparent les assertions fausses des exceptions imprévues : on ne les corrige pas pareil."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 13,
+      "col": 1,
+      "answer": "BOUND",
+      "clue": "Paramètre de `Random.nextInt` : la limite haute, jamais tirée.",
+      "alt": [
+        "`int nextInt(int ___)` renvoie de 0 à cette valeur exclue."
+      ],
+      "fact": "Depuis Java 17, `RandomGenerator` propose aussi une variante avec limite basse et haute."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 4,
+      "answer": "ASSUME",
+      "clue": "Préfixe JUnit d'un prérequis : s'il est faux, le test est abandonné, pas échoué.",
+      "alt": [
+        "`___True(isCi);` : hors intégration continue, la suite du test est ignorée."
+      ],
+      "fact": "Un test abandonné sur un prérequis n'est ni vert ni rouge : surveillez qu'il tourne quelque part."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 6,
+      "answer": "INDENT",
+      "clue": "Décalage en début de ligne : en YAML ou en Python, il définit l'imbrication.",
+      "alt": [
+        "`JSON.stringify(data, null, 2)` : le 2 règle ce retrait dans un instantané lisible."
+      ],
+      "fact": "YAML interdit les tabulations pour ce décalage : une cause classique de pipeline CI cassé."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 13,
+      "col": 10,
+      "answer": "FIXED",
+      "clue": "`Clock` Java qui renvoie toujours le même instant, contrairement à `system()`.",
+      "alt": [
+        "`Clock.___(instant, ZoneOffset.UTC)` rend le test déterministe."
+      ],
+      "fact": "Injecter une horloge évite les tests qui échouent seulement à minuit ou le 29 février."
     }
   ]
 }

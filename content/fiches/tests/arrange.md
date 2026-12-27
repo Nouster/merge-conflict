@@ -2,7 +2,7 @@
 mot: ARRANGE
 titre: Arrange (motif AAA)
 niveau: 2
-voir_aussi: [ACT, ASSERTION, BEFOREEACH]
+voir_aussi: [ACT, ASSERTION]
 docs:
   - titre: Microsoft – Bonnes pratiques des tests unitaires (AAA)
     url: https://learn.microsoft.com/fr-fr/dotnet/core/testing/unit-testing-best-practices
