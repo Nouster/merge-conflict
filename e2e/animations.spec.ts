@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { cell, guessMystery, loadGrid, open, ordered, score, selectWord, solveWord, typeWord } from "./helpers";
+import { pickHoles } from "../src/holecore";
 
 const g1 = loadGrid("poo", 1);
 const g2 = loadGrid("poo", 2);
@@ -23,7 +24,8 @@ test.describe("#9 Animations", () => {
   });
 
   test("niveau 1, lettre fausse : la pipeline échoue sur la première lettre fausse", async ({ page }) => {
-    const w = ordered(g1)[0];
+    const given = pickHoles(g1).cells; // #652 une lettre posée au départ ne peut pas être fausse
+    const w = ordered(g1).find((x) => !given.includes(x.dir === "across" ? `${x.row},${x.col + 2}` : `${x.row + 2},${x.col}`))!;
     const bad = w.answer.slice(0, 2) + "Z" + w.answer.slice(3); // 3e lettre fausse
     await open(page, g1);
     await typeWord(page, g1, w, bad);

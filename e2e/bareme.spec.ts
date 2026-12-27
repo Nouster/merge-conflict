@@ -54,8 +54,8 @@ for (const [id, seed, bank, perfect] of CASES)
       if (s === mergeAt) await merge();
       const i = order[s];
       const w = g.words[i];
-      // #585 Les cases servies par un cherry-pick sont prises dans la page : elles ne changent aucun point
-      for (const c of await page.locator(".cell.gift").evaluateAll((els) => els.map((e) => `${(e as HTMLElement).dataset.r},${(e as HTMLElement).dataset.c}`))) p.offert.add(c);
+      // #585 #652 Les cases servies par un cherry-pick ou posées au départ sont prises dans la page : elles ne changent aucun point
+      for (const c of await page.locator(".cell.gift, .cell.given").evaluateAll((els) => els.map((e) => `${(e as HTMLElement).dataset.r},${(e as HTMLElement).dataset.c}`))) p.offert.add(c);
       const free: string[] = G.cases[i].filter((c: string) => !p.verrou(c));
       if (!perfect && free.length) {
         const x = r();
