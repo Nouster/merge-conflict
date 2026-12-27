@@ -192,7 +192,7 @@ button.su-cpu { padding: 0; cursor: pointer; color: #e6edf3; font: inherit; flex
 .ud-bar b { min-width: 0; overflow: hidden; white-space: nowrap; }
 [data-uni="os98"] #app .topbar { background: #c0c0c0; } [data-uni="os98"] .topbar :is([style*="color"], .br, b) { color: #000 !important; }
 [data-uni="os98"] #app .topbar :is(a, button):not(.nav-b, .avatar) { background-color: #c0c0c0; color: #000; border-color: #808080; } [data-uni="os98"] .ab-gt { color: #00591c; border-color: #808080; background: #fff; }
-[data-uni="os98"] #app .cluebar button { background: #c0c0c0; color: #000; border: 0; box-shadow: var(--up); } [data-uni="os98"] #app .cluebar button:active { box-shadow: var(--down); }
+[data-uni="os98"] #app .cluebar button:not(.sense-tab) { background: #c0c0c0; color: #000; border: 0; box-shadow: var(--up); } [data-uni="os98"] #app .cluebar button:not(.sense-tab):active { box-shadow: var(--down); }
 [data-uni="os98"] .setup h1, [data-uni="os98"] .setup .su-wallet, [data-uni="os98"] .setup .su-wallet::after { color: #fff; } [data-uni="os98"] .setup .su-wallet b { color: #ffef9e; } [data-uni="os98"] .setup .su-wallet:hover { background: #006a6a; }
 [data-uni="os98"] .notion { --muted: #d8d8d8; --text: #fff; --bg: #000; } [data-uni="os98"] .notion.off .np-die { color: #e4e4e4; } [data-uni="os98"] .su-tag.can { color: #ffd23f; } [data-uni="os98"] .setup .np-coll { padding: 0 6px; } [data-uni="os98"] .setup .su-mobo { margin: 6px 0 0; box-shadow: var(--down); background-color: #0c4a38; }
 @media (min-width: 700px) { [data-uni="os98"] .side { padding: 12px 14px; } }
