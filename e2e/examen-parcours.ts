@@ -87,6 +87,12 @@ export function examJourneys() {
     await expect(page.locator(".game")).toHaveCount(0);
   });
 
+  test("#659 des notions toutes trouvées avec aide ouvrent l'examen, à partir de Développeur·se aussi", async ({ page }) => {
+    await seedExam(page, { exam: 3, revealed: true });
+    await page.goto("./#/");
+    await expect(exam.star(page, 3)).toBeVisible();
+  });
+
   test("pause et reprise : ‹ garde les mots, les erreurs et le temps ; recharger la page aussi", async ({ page }) => {
     await seedExam(page, { exam: 3 });
     const g = await startExam(page, 3);
