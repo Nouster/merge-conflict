@@ -4,108 +4,77 @@
   "title": "Préparer les données",
   "branch": "chore/donnees",
   "seed": 1,
-  "dense": true,
   "mystery": {
-    "answer": "LIMITE",
-    "clue": "Valeur ___ : 0, -1 ou la taille maximale, là où les bugs se cachent le plus.",
-    "fact": "L'analyse des valeurs limites teste juste avant, sur et juste après chaque frontière."
+    "answer": "BOUNDARY",
+    "clue": "Frontière entre deux classes d'équivalence : on y teste juste avant, dessus, après.",
+    "fact": "Les erreurs de type « à un près », comme `<` écrit au lieu de `<=`, se cachent souvent à cet endroit."
   },
   "words": [
-    {
-      "answer": "CSVSOURCE",
-      "clue": "`@___({\"1, 1\", \"2, 4\"})` : chaque ligne donne les arguments d'un essai.",
-      "alt": ["Source de données JUnit écrite en lignes séparées par des virgules."],
-      "fact": "On peut aussi lire un vrai fichier avec `@CsvFileSource(resources = \"/cas.csv\")`."
-    },
-    {
-      "answer": "EQUIVALENCE",
-      "clue": "Classe d'___ : des entrées traitées pareil, dont un seul exemple suffit.",
-      "alt": ["Regrouper les valeurs qui donnent le même comportement, pour tester une de chaque groupe."],
-      "fact": "Pour un âge, trois groupes : négatif (invalide), mineur, majeur."
-    },
-    {
-      "answer": "ALEATOIRE",
-      "clue": "Se dit de données tirées au hasard, utiles mais à rendre reproductibles.",
-      "alt": ["Données générées au hasard pour varier les cas testés."],
-      "fact": "Si un tel test échoue, il faut pouvoir rejouer exactement le même tirage."
-    },
-    {
-      "answer": "GRAINE",
-      "clue": "`new Random(42)` : avec une ___ fixe, le hasard donne toujours la même suite.",
-      "alt": ["Nombre de départ d'un générateur pseudo-aléatoire."],
-      "fact": "L'afficher quand un test échoue permet de rejouer exactement le même cas."
-    },
-    {
-      "answer": "ANONYMISER",
-      "clue": "Retirer noms et e-mails réels d'une copie de la base avant de s'en servir en test.",
-      "alt": ["Ce qu'on fait aux données de production avant de les utiliser hors production."],
-      "fact": "Le RGPD interdit d'utiliser librement des données personnelles réelles dans les tests."
-    },
-    {
-      "answer": "VIDE",
-      "clue": "Liste ___, chaîne ___ : les premières entrées à tester, souvent oubliées.",
-      "alt": ["Se dit d'une collection sans élément, cas limite classique."],
-      "fact": "Une moyenne sur une liste sans élément divise par zéro : un bug très courant."
-    },
-    {
-      "answer": "TEMPDIR",
-      "clue": "`@___ Path dossier` : JUnit fournit un dossier jetable, effacé après le test.",
-      "alt": ["Annotation JUnit 5 qui donne un dossier temporaire neuf à chaque test."],
-      "fact": "Plus besoin de nettoyer à la main : JUnit supprime tout à la fin."
-    },
-    {
-      "answer": "HORLOGE",
-      "clue": "`Clock.fixed(…)` : une ___ figée pour tester un code qui dépend de la date.",
-      "alt": ["On l'injecte au lieu d'appeler `LocalDate.now()`, pour maîtriser le temps."],
-      "fact": "Un test qui dépend du jour réel peut échouer seulement le 29 février."
-    },
-    {
-      "answer": "MERE",
-      "clue": "Objet ___ (Object Mother) : une classe qui fabrique des données de test prêtes à l'emploi.",
-      "alt": ["Patron de test : `ClientsDeTest.majeur()` donne un client valide en un appel."],
-      "fact": "L'idée vient de ThoughtWorks ; on la combine souvent avec un monteur de données."
-    },
-    {
-      "answer": "BORD",
-      "clue": "Cas de ___ : la valeur pile sur la frontière, comme 18 ans pour la majorité.",
-      "alt": ["Se dit d'un cas juste à la frontière entre deux comportements."],
-      "fact": "Les erreurs « < au lieu de <= » se trouvent exactement là."
-    },
-    {
-      "answer": "DOUBLURE",
-      "clue": "Une fausse dépendance qui fournit au test les données dont il a besoin.",
-      "alt": ["Objet de remplacement, mis à la place d'une vraie base ou d'un vrai service."],
-      "fact": "Mock, stub, fake, spy et dummy en sont cinq sortes."
-    },
-    {
-      "answer": "STUB",
-      "clue": "Il renvoie des données toutes prêtes : `trouver(1)` donne toujours le même client.",
-      "alt": ["Fausse dépendance qui fournit des réponses fixes, sans rien vérifier."],
-      "fact": "C'est la doublure la plus simple pour donner des données d'entrée au code testé."
-    },
-    {
-      "answer": "DUMMY",
-      "clue": "Argument obligatoire mais inutile pour ce test : on passe un objet de remplissage.",
-      "alt": ["Fausse dépendance jamais utilisée, passée seulement parce que la signature l'exige."],
-      "fact": "Souvent un simple `null` ou un objet vide fait l'affaire."
-    },
-    {
-      "answer": "FAKE",
-      "clue": "Un dépôt en mémoire, rempli de données de test : une vraie implémentation simplifiée.",
-      "alt": ["Fausse dépendance qui marche vraiment, mais en plus simple, comme une `HashMap`."],
-      "fact": "Plus réaliste qu'un stub, il permet d'enregistrer puis de relire des données."
-    },
-    {
-      "answer": "ENTREE",
-      "clue": "Valeur donnée au code testé ; on la choisit dans chaque classe de valeurs.",
-      "alt": ["Donnée de départ d'un cas de test."],
-      "fact": "Chaque valeur de ce genre doit avoir une raison d'être dans le test."
-    },
-    {
-      "answer": "FIXTURE",
-      "clue": "Données de départ chargées avant chaque test, toujours dans le même état.",
-      "alt": ["Jeu de données fixe préparé pour que le test parte d'un état connu."],
-      "fact": "Le mot vient de l'électronique : un support qui tient la pièce pendant qu'on la teste."
-    }
+    {"answer": "THREAD", "clue": "Fil d'exécution : il partage la mémoire de son processus, contrairement à un fork.", "alt": ["Dans une sortie `jstack`, chacun apparaît avec sa pile et son état (`BLOCKED`…)."], "fact": "`assertTimeoutPreemptively` exécute le code testé à part : un contexte lié à l'appelant, comme une transaction Spring, peut s'y perdre."},
+    {"answer": "ADAPTER", "clue": "Patron qui enveloppe une bibliothèque tierce derrière votre interface, facile à doubler.", "alt": ["En architecture hexagonale, il implémente un port ; les tests le remplacent par un faux."], "fact": "Mockito conseille de ne pas mocker les types qu'on ne possède pas : on les enveloppe, puis on teste l'enveloppe en intégration."},
+    {"answer": "ASYNC", "clue": "`test('ok', ___ ({ page }) => { await page.goto(url); });`", "alt": ["Mot-clé JavaScript sans lequel `await` est refusé dans le corps d'un test."], "fact": "Oublier `await` devant une assertion Playwright peut laisser le test finir avant la vérification."},
+    {"answer": "IMAGE", "clue": "Gabarit en lecture seule dont naît chaque conteneur lancé par Testcontainers.", "alt": ["Playwright en CI : l'officielle pour Docker embarque déjà les navigateurs."], "fact": "Préciser la version, comme `postgres:16`, évite qu'un `latest` change la base de test sans prévenir."},
+    {"answer": "SANITY", "clue": "Vérification rapide et ciblée après un correctif, plus étroite qu'un smoke test.", "alt": ["« ___ check » : coup d'œil limité à une zone avant de lancer la campagne complète."], "fact": "Smoke couvre large et peu profond, sanity couvre étroit : les équipes confondent souvent les deux."},
+    {"answer": "DRIFT", "clue": "Écart qui se creuse peu à peu entre un mock et la vraie API qu'il imite.", "alt": ["« Schema ___ » : la base de test ne ressemble plus à celle de production."], "fact": "Les tests de contrat, avec Pact par exemple, servent à repérer cet écart avant la mise en production."},
+    {"answer": "HOTFIX", "clue": "Correctif urgent livré en production, hors du rythme normal des versions.", "alt": ["Branche partie de la version en ligne ; un test de non-régression l'accompagne."], "fact": "En Gitflow, il part de `main` puis revient aussi dans `develop`, sinon le bug réapparaît à la version suivante."},
+    {"answer": "HEAP", "clue": "Zone des objets Java : trop petite, la suite finit en `OutOfMemoryError`.", "alt": ["`-Xmx` fixe sa taille maximale ; à distinguer de la pile d'appels."], "fact": "Gradle lance les tests dans une JVM à part : c'est `maxHeapSize` de la tâche `test` qui règle sa mémoire."},
+    {"answer": "TODO", "clue": "`test.___('gère un panier vide')` : Jest le liste comme à écrire, sans corps.", "alt": ["Commentaire qui signale un travail restant, là où FIXME signale un défaut."], "fact": "`test.todo` apparaît dans le résumé de Jest : l'idée de test n'est pas perdue."},
+    {"answer": "ATMOST", "clue": "`verify(api, ___(2))` : un troisième appel fait échouer la vérification.", "alt": ["Mode Mockito qui fixe un plafond d'appels : zéro appel passe aussi."], "fact": "Comme zéro appel satisfait ce plafond, il ne prouve pas à lui seul que la méthode a été appelée."},
+    {"answer": "SUBJECT", "clue": "« ___ under test » : l'objet qu'on exerce, celui qu'on ne double pas.", "alt": ["Dans Google Truth, classe qui enveloppe la valeur et porte les assertions."], "fact": "L'abréviation SUT se lit « system under test » ou « subject under test » selon les auteurs."},
+    {"answer": "RATE", "clue": "k6 : `new ___('erreurs')` mesure la proportion d'échecs.", "alt": ["Un test instable se chiffre par son « failure ___ » : échecs sur exécutions."], "fact": "Dans k6, un seuil comme `rate<0.01` fait échouer le tir si plus de 1 % des requêtes échouent."},
+    {"answer": "STARTUP", "clue": "Phase de lancement : un `@SpringBootTest` la paie, pas un test d'une classe seule.", "alt": ["`db.with___Timeout(Duration.ofMinutes(2))` : laisser au conteneur le temps d'être prêt."], "fact": "Spring met le contexte en cache entre classes de test : ce coût n'est payé qu'une fois par configuration."},
+    {"answer": "INJECTMOCKS", "clue": "Annotation qui construit la classe testée et y place les doublures déclarées.", "alt": ["`@___ private PanierService service;` : il reçoit le dépôt factice du test."], "fact": "Si cette injection échoue, Mockito peut ne rien dire : un champ reste `null` et le test casse plus loin."},
+    {"answer": "VIEWER", "clue": "Outil Playwright qui rejoue un test enregistré pas à pas : « Trace ___ ».", "alt": ["Rôle qui consulte sans modifier : idéal pour tester les refus d'écriture."], "fact": "La trace contient des instantanés du DOM : on peut y inspecter la page après coup, pas seulement la regarder."},
+    {"answer": "CUSTOM", "clue": "« ___ matcher » : assertion écrite par l'équipe avec `expect.extend`.", "alt": ["Qualifie une fixture ou une annotation maison, absente du framework d'origine."], "fact": "JUnit permet de composer ses annotations : `@Test` et `@Tag` peuvent se réunir en une seule."},
+    {"answer": "LOCALHOST", "clue": "Nom qui désigne la machine elle-même : l'application testée y écoute souvent.", "alt": ["`baseURL: 'http://___:3000'` : le serveur tourne sur le poste qui teste."], "fact": "Dans un conteneur, ce nom désigne le conteneur lui-même et non la machine hôte : piège classique en CI."},
+    {"answer": "PROJECT", "clue": "Config Playwright : chaque entrée (Chromium, mobile…) rejoue les mêmes tests.", "alt": ["`npx playwright test --___=firefox` : n'exécuter que cette configuration."], "fact": "Un projet Playwright peut en exiger un autre avec `dependencies`, par exemple pour se connecter d'abord."},
+    {"answer": "SCAN", "clue": "`gradle test --___` publie un rapport en ligne : tests, durées, échecs.", "alt": ["`@Component___(\"app\")` : Spring explore les paquets à la recherche de beans."], "fact": "Un rapport publié par Gradle contient des informations sur la machine et le projet : à vérifier avant de le partager."},
+    {"answer": "CONTAINS", "clue": "AssertJ : `assertThat(noms).___(\"Ada\")` tolère d'autres éléments.", "alt": ["Méthode d'une `Collection` Java qui répond vrai si l'élément s'y trouve."], "fact": "Pour exiger ces éléments-là et dans cet ordre, AssertJ propose `containsExactly`."},
+    {"answer": "PERIOD", "clue": "Type `java.time` d'un écart en années, mois et jours, à la différence de `Duration`.", "alt": ["`___.ofMonths(3)` : avancer la date d'un jeu de données d'essai."], "fact": "Ajouter un mois au 31 janvier donne le dernier jour de février : un cas à tester."},
+    {"answer": "CODEGEN", "clue": "`npx playwright ___` : enregistre vos clics et écrit le script.", "alt": ["Outil qui transforme une session de navigation en test Playwright à relire."], "fact": "Le script produit n'est qu'un brouillon : il reste à ajouter les bonnes assertions et à ranger les répétitions."},
+    {"answer": "ABORT", "clue": "`route.___()` : coupe une requête réseau au lieu d'y répondre.", "alt": ["Une hypothèse `assumeTrue` fausse fait cela au test JUnit : ni vert ni rouge."], "fact": "Bloquer les polices ou les publicités de cette façon peut accélérer un test de bout en bout."},
+    {"answer": "LOAD", "clue": "Test qui simule le trafic attendu, sans chercher la rupture comme le stress test.", "alt": ["`page.goto(url, { waitUntil: '___' })` : attendre toutes les ressources."], "fact": "L'événement du même nom ne garantit pas que les données chargées par JavaScript sont arrivées."},
+    {"answer": "UNITS", "clue": "Base de la pyramide, en abrégé : nombreux, rapides, sans réseau ni vraie base.", "alt": ["Dossier des essais d'une classe isolée, rangé à côté du dossier « e2e »."], "fact": "La taille d'une « unité » fait débat : une classe pour certains, un comportement pour d'autres."},
+    {"answer": "MINIMUM", "clue": "JaCoCo en Gradle : `limit { ___ = \"0.80\".toBigDecimal() }`", "alt": ["Valeur plancher : en dessous, la règle de couverture fait échouer le build."], "fact": "Un seuil de couverture ne dit rien de la qualité des assertions : un test sans vérification compte aussi."},
+    {"answer": "SCREENSHOT", "clue": "`await expect(page).toHave___();` : comparer avec une référence visuelle.", "alt": ["PNG de la page gardé à l'échec : `use: { ___: 'only-on-failure' }`."], "fact": "Le rendu des polices change d'un système à l'autre : les références se produisent dans le même environnement que la CI."},
+    {"answer": "MAX", "clue": "`Math.___(3, 7)` rend 7.", "alt": ["SQL : `SELECT ___(id) FROM users` rend le plus grand identifiant semé."], "fact": "En Java, `Math.abs(Integer.MIN_VALUE)` reste négatif : les extrêmes méritent leurs propres tests."},
+    {"answer": "ATLEAST", "clue": "`verify(api, ___(2))` : un seul appel fait échouer la vérification.", "alt": ["Mode Mockito qui fixe un plancher d'appels : en faire davantage passe."], "fact": "Mockito propose aussi `atLeastOnce()`, pratique quand le nombre exact d'appels n'importe pas."},
+    {"answer": "ALPHA", "clue": "Stade de test interne, avant la bêta confiée à des utilisateurs externes.", "alt": ["Suffixe d'une préversion encore instable, avant `beta` : `1.0.0-___`."], "fact": "En versionnage sémantique, `1.0.0-alpha` passe avant `1.0.0-beta`, qui passe avant `1.0.0`."},
+    {"answer": "YIELD", "clue": "Fixture pytest : mot-clé qui livre la valeur puis reprend pour nettoyer.", "alt": ["pytest : `___ client` puis `client.close()`, exécuté après le test."], "fact": "Si la préparation échoue avant ce mot-clé, le nettoyage placé après ne s'exécute pas."},
+    {"answer": "COLUMN", "clue": "Annotation JPA `@___(nullable = false)` sur le champ d'une entité.", "alt": ["Dans `@CsvSource`, ce que la virgule sépare ; chacune nourrit un paramètre."], "fact": "Avec Hibernate, `nullable = false` agit sur le schéma généré : un schéma écrit à la main doit le redire."}
+  ],
+  "layout": [
+    "14 7 across THREAD",
+    "13 1 across ADAPTER",
+    "0 3 across ASYNC",
+    "10 10 down IMAGE",
+    "10 7 across SANITY",
+    "4 3 down DRIFT",
+    "8 1 across HOTFIX",
+    "8 1 down HEAP",
+    "16 0 across TODO",
+    "13 1 down ATMOST",
+    "18 5 across SUBJECT",
+    "12 9 across RATE",
+    "10 7 down STARTUP",
+    "8 5 down INJECTMOCKS",
+    "0 9 down VIEWER",
+    "0 7 down CUSTOM",
+    "10 3 down LOCALHOST",
+    "11 1 across PROJECT",
+    "0 4 down SCAN",
+    "2 0 across CONTAINS",
+    "16 7 across PERIOD",
+    "4 6 across CODEGEN",
+    "14 11 down ABORT",
+    "4 0 across LOAD",
+    "1 7 across UNITS",
+    "6 0 across MINIMUM",
+    "1 11 down SCREENSHOT",
+    "6 6 down MAX",
+    "7 6 across ATLEAST",
+    "6 8 down ALPHA",
+    "10 12 down YIELD",
+    "2 0 down COLUMN"
   ]
 }

@@ -1,8 +1,8 @@
 ---
 mot: COUVERTURE
 titre: Couverture de code
-niveau: 2
-voir_aussi: [REGRESSION, TDD, FIXTURE]
+niveau: 3
+voir_aussi: [TDD, FIXTURE]
 docs:
   - titre: JaCoCo – Java Code Coverage Library
     url: https://www.jacoco.org/jacoco/

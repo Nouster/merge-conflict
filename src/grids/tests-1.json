@@ -89,7 +89,11 @@
       "alt": [
         "Faux dépôt écrit pour qu'un test reçoive toujours une liste vide."
       ],
-      "fact": "En anglais, ce mot désigne aussi un talon ou un moignon : un petit bout qui tient la place du tout."
+      "fact": "En anglais, ce mot désigne aussi un talon ou un moignon : un petit bout qui tient la place du tout.",
+      "confusion": {
+        "with": "MOCK",
+        "hint": "Celle-ci répond, mais ne vérifie rien."
+      }
     },
     {
       "number": 9,

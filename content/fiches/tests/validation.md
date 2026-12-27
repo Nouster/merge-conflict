@@ -2,7 +2,7 @@
 mot: VALIDATION
 titre: Validation
 niveau: 1
-voir_aussi: [ASSERTION, UNITAIRE, ATTENDU]
+voir_aussi: [ASSERTION, UNITAIRE]
 docs:
   - titre: Wikipédia – Vérification et validation
     url: https://fr.wikipedia.org/wiki/V%C3%A9rification_et_validation
