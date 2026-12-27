@@ -1,7 +1,7 @@
 ---
 mot: DRIVER
 titre: Pilote (driver)
-niveau: 3
+niveau: 2
 voir_aussi: [JDBC, CONNEXION, POOL]
 docs:
   - titre: Documentation Java – DriverManager

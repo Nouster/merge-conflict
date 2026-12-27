@@ -2,7 +2,7 @@
 mot: ROWID
 titre: ROWID
 niveau: 2
-voir_aussi: [AUTOINCREMENT, PRIMAIRE, INDEX]
+voir_aussi: [INDEX]
 docs:
   - titre: Documentation SQLite – Tables avec rowid
     url: https://www.sqlite.org/rowidtable.html
