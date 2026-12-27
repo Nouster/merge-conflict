@@ -152,6 +152,15 @@ h2.forkTitle::before { content: none; }
 }
 .clue-text { flex: 1; margin: 0; font-size: 1rem; }
 .clue-text .n, .clue-list .n { font-family: var(--mono); color: var(--gold); font-weight: 700; margin-right: 0.3em; }
+/* #653 Sélecteur de sens aux croisements. La marge négative laisse la zone tactile du premier numéro dépasser de 5px (l'écart avec la flèche ‹). */
+.clue-text:has(.sense) { display: flex; align-items: safe center; gap: 10px; margin-left: -5px; padding-left: 5px; }
+.sense { display: flex; flex: none; }
+.sense-tab { position: relative; min-width: 34px; min-height: 44px; margin-block: -10px; padding: 0 4px; background: none; border: 0; color: var(--muted); font: 700 1em var(--mono); cursor: pointer; }
+.sense-tab::after { content: ""; position: absolute; inset: 0 0 0 -5px; }
+.sense-tab + .sense-tab { border-left: 1px solid var(--line); }
+.sense-tab + .sense-tab::after { inset: 0 -10px 0 0; }
+.sense-tab[aria-pressed="true"] { color: var(--gold); }
+.sense-clue { flex: 1; min-width: 0; }
 
 .grid-wrap { display: flex; justify-content: center; }
 /* #463 Fond teinté par branche et circuit discret, dans les marges seulement */
@@ -2757,6 +2766,7 @@ code.code-block { display: block; white-space: pre-wrap; overflow-wrap: anywhere
 .clue-text:has(code.code-block) { display: flex; align-items: flex-start; gap: .4em; }
 .clue-text > code.code-block, .clue-text .hf-clue:has(code.code-block) { flex: 1; min-width: 0; margin: 0; }
 .typing .clue-text:has(code.code-block) { max-height: none; }
+.sense-clue > code.code-block { margin: 0; }
 
 /* #552 Looks d'avatar : l'effet déborde de 70 % de la photo, derrière un trou et un filet sombre */
 .lk { position: relative; display: inline-grid; place-items: center; flex: none; }
@@ -2910,6 +2920,9 @@ code.code-block { display: block; white-space: pre-wrap; overflow-wrap: anywhere
   .typing .kb-fold { width: 32px; }
   .game:not(.hotfix) .typing .cluebar > .icon { align-self: flex-start; }
   .game:not(.hotfix) .typing .clue-text { min-height: 2.7em; }
+  /* #653 La barre garde sa hauteur avec le sélecteur ; la définition, plus étroite, peut tenir sur trois lignes resserrées */
+  .game:not(.hotfix) .typing .clue-text:has(.sense) { min-height: 44px; margin-block: -1.5px; max-height: 3.6em; line-height: 1.2; }
+  .typing .sense-tab { margin-block: -2px; }
   .game:not(.hotfix) .typing .clue-foot { margin-inline: -1.6rem; }
 }
 @media (pointer: coarse) and (max-width: 340px) {
