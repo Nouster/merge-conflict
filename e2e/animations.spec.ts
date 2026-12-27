@@ -15,7 +15,7 @@ test.describe("#9 Animations", () => {
     await expect(first.locator(".fx-spin")).toHaveCount(1);
     await expect(page.locator(".fx-chip")).toContainText("CI");
     await expect(page.locator(".fx-chip")).toContainText("passing");
-    expect(await score(page)).toBe(50 + 10 * w.answer.length);
+    expect(await score(page)).toBe(25 + 5 * w.answer.length);
     // Après l'animation : plus de classes ni d'éléments d'effet
     await expect(page.locator(".cell.fx-job")).toHaveCount(0);
     await expect(page.locator(".fx-chip")).toHaveCount(0);
@@ -134,7 +134,7 @@ test.describe("#9 Réglage « réduire les animations »", () => {
     const w = ordered(g1)[0];
     await solveWord(page, g1, w);
     await expect(page.locator(".fx-chip, .fx-spin")).toHaveCount(0);
-    await expect(page.locator(".stats .stat strong").first()).toHaveText(String(50 + 10 * w.answer.length));
+    await expect(page.locator(".stats .stat strong").first()).toHaveText(String(25 + 5 * w.answer.length));
     await guessMystery(page, g1.mystery.answer);
     await expect(page.locator(".fx-pr")).toHaveCount(0);
     await expect(page.locator(".mystery .slots")).toContainText(g1.mystery.answer);

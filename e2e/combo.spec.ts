@@ -96,11 +96,11 @@ test("les points du mot s'envolent avec le multiplicateur, et le score finit sur
   const [a, b] = ordered(g);
   await open(page, g);
   await solveWord(page, g, a);
-  const ptsA = 80 + 10 * a.answer.length; // #497 niveau 2
+  const ptsA = 50 + 5 * a.answer.length; // #633 niveau 2
   await expect(page.locator(".pfx-tag", { hasText: `+${ptsA}` })).toBeVisible();
   await expect(page.locator(".pfx-tag .fx-mult")).toHaveCount(0); // ×1 : pas de multiplicateur affiché
   await solveWord(page, g, b);
-  const ptsB = Math.round((80 + 10 * b.answer.length) * 1.5);
+  const ptsB = Math.round((50 + 5 * b.answer.length) * 1.5);
   const fly = page.locator(".pfx-tag", { hasText: `+${ptsB}` });
   await expect(fly).toBeVisible();
   await expect(fly.locator(".fx-mult")).toHaveText("×1.5");
@@ -127,8 +127,8 @@ test("écran de fin : la plus longue série de la partie, avec son palier", asyn
   await expect(line).toContainText("d'affilée");
 });
 
-// #128 Tenir git push --force pendant 2 mots rend un jeton de debug
-test("2 mots validés à ×3 : +1 jeton, puis le compte repart", async ({ page }) => {
+// #128 #633 Tenir git push --force pendant 4 mots rend un jeton de debug
+test("4 mots validés à ×3 : +1 jeton, puis le compte repart", async ({ page }) => {
   const words = ordered(g);
   await open(page, g);
   const tokens = page.locator(".hc-tok strong");
@@ -137,10 +137,13 @@ test("2 mots validés à ×3 : +1 jeton, puis le compte repart", async ({ page }
   for (const w of words.slice(0, 5)) await solveWord(page, g, w); // 5ᵉ mot : ×3, 1er mot au sommet
   await page.waitForTimeout(1500);
   expect(await count()).toBe(start);
-  await solveWord(page, g, words[5]); // 2ᵉ mot au sommet : jeton
-  await expect(gauge(page).locator(".cg-msg.show")).toHaveText("git push --force tenu 2 mots : +1 jeton ◆");
+  for (const w of words.slice(5, 7)) await solveWord(page, g, w); // 2ᵉ et 3ᵉ mots au sommet : rien encore
+  await page.waitForTimeout(1500);
+  expect(await count()).toBe(start);
+  await solveWord(page, g, words[7]); // 4ᵉ mot au sommet : jeton
+  await expect(gauge(page).locator(".cg-msg.show")).toHaveText("git push --force tenu 4 mots : +1 jeton ◆");
   await expect.poll(count).toBe(start + 1);
-  await solveWord(page, g, words[6]); // le compte repart : pas de nouveau jeton
+  await solveWord(page, g, words[8]); // le compte repart : pas de nouveau jeton
   await page.waitForTimeout(1500);
   expect(await count()).toBe(start + 1);
 });

@@ -254,3 +254,37 @@ test("une sauvegarde au format 3 se relit sans grille en pause", () => {
   const { pending: _, ...old } = emptySave();
   assert.deepEqual(parseSaveDoc({ ...old, schema: 3 }).save.pending, {});
 });
+
+// #633 Barème v5 : une sauvegarde au format 5 porte des points v4, qu'aucun appareil ne doit faire revenir
+test("#633 sauvegarde au barème v4 : records, historique, achats et grilles en pause à zéro ; notions et grades gardés", () => {
+  const v4 = {
+    ...emptySave(),
+    schema: 5,
+    grids: { "git-1": { best: 23000, stars: 3, plays: 4 } },
+    unlocked: { git: ["COMMIT", "MERGE"] },
+    words: { "git:COMMIT": { last: "2026-12-01", how: "solo", seen: 2, errors: 0 } },
+    grade: 4,
+    history: [{ id: "a0", at: 5, grid: "git-1", pts: 23000 }],
+    setup: { owned: { "frappe-prod": 3 }, plugged: { frappe: { v: "prod", at: 4 } } },
+    pending: { "git-2": { at: 9, save: { score: 900 } }, "exam:5": { at: 9, save: { attempt: 1 } } },
+  };
+  const s = parseSaveDoc(JSON.parse(JSON.stringify(v4))).save;
+  assert.deepEqual(s.grids, { "git-1": { best: 0, stars: 3, plays: 4 } });
+  assert.deepEqual(s.history, []);
+  assert.deepEqual(s.setup.owned, {});
+  assert.deepEqual(Object.keys(s.pending), ["exam:5"]);
+  assert.deepEqual(s.unlocked, { git: ["COMMIT", "MERGE"] });
+  assert.equal(s.grade, 4);
+  assert.equal(s.words["git:COMMIT"].how, "solo");
+
+  // fusion avec un appareil déjà au barème v5 : ses records v5 seuls restent, dans les deux sens
+  const v5 = save({ grids: { "git-1": { best: 9000, stars: 2, plays: 1 } }, history: [{ id: "b0", at: 7, grid: "git-1", pts: 9000 }] });
+  for (const m of [mergeSaves(s, v5), mergeSaves(v5, s)]) {
+    assert.deepEqual(m.grids["git-1"], { best: 9000, stars: 3, plays: 4 });
+    assert.deepEqual(m.history.map((l) => l.id), ["b0"]);
+    assert.deepEqual(m.setup.owned, {});
+    assert.equal(m.grade, 4);
+  }
+  // relue au format 6, la sauvegarde garde ses points
+  assert.equal(save({ grids: { "git-1": { best: 9000, stars: 2, plays: 1 } } }).grids["git-1"].best, 9000);
+});

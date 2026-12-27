@@ -1,3 +1,4 @@
+import { AT } from "./examen-helpers";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
@@ -76,7 +77,7 @@ test("joueur existant : le grade déjà atteint n'est pas rejoué, il s'affiche 
   await expect(av.locator(".ab-gt")).toHaveText("v1.0.5");
   await expect(av).toHaveAttribute("aria-label", /Stagiaire v1\.0\.5/);
   await av.click();
-  await expect(page.locator(".ab-menu")).toContainText(/Stagiaire · v1\.0\.5 · 10\/25 notions/);
+  await expect(page.locator(".ab-menu")).toContainText(/Stagiaire · v1\.0\.5 · 10\/50 notions/);
 });
 
 test("#586 profil : la ligne montre les 13 grades et s'arrête au grade du joueur", async ({ page }) => {
@@ -114,11 +115,11 @@ test("#586 un seul grade déplié à la fois : réussi, à venir avec sa jauge, 
   await expect(panel).toHaveText("Tutoriel");
   await row("Alternant·e").click();
   await expect(panel).toHaveCount(1);
-  await expect(panel).toContainText("Examen à venirCode review10 / 25 notions");
+  await expect(panel).toContainText("Examen à venirCode review10 / 50 notions");
   await expect(row("Alternant·e")).toHaveAttribute("aria-expanded", "true");
   await expect(row("Stagiaire")).toHaveAttribute("aria-expanded", "false");
   await row("Senior").click();
-  await expect(panel).toHaveText("Examen à venir270 notions maîtrisées");
+  await expect(panel).toHaveText(`Examen à venir${AT[5]} notions maîtrisées`); // #633 le seuil suit le catalogue
   await row("Core maintainer").click();
   await expect(panel).toHaveText("Examen à venirToutes les notions");
   await row("Core maintainer").click();

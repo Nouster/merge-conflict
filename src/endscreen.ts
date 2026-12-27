@@ -5,7 +5,7 @@ import { sound } from "./audio";
 import { button } from "./button";
 import { checksLabel } from "./checks";
 import { h } from "./dom";
-import { checkDots, notionsLinkText, notionsTileText } from "./endcore";
+import { checkDots, maxErrors, notionsLinkText, notionsTileText } from "./endcore";
 import { reducedMotion } from "./fx";
 import { muteButton } from "./mute";
 import { DECK, ENTER, roundEl } from "./notionspanel";
@@ -89,11 +89,11 @@ function tile(cls: string, icon: string, label: string, attrs: Record<string, st
 /** Construit la page ; `play()` lance l'animation une fois la page affichée. */
 export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void } {
   const { grid, result: r } = o;
-  const dots = checkDots(r);
+  const dots = checkDots(r, grid.words.length);
   const passed = dots.filter((d) => d.ok).length;
   const checks = [
     { name: "Grille finie", detail: plural(grid.words.length, "mot") },
-    { name: "2 erreurs max", detail: plural(r.errors, "erreur") },
+    { name: `${maxErrors(grid.words.length)} erreurs max`, detail: plural(r.errors, "erreur") },
     { name: "Merge anticipé", detail: r.mysteryEarly ? grid.mystery.answer : "après la fin" },
   ];
 

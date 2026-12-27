@@ -1,16 +1,19 @@
 // Barème des points, sans dépendance : lu par le jeu (config.ts) et par les scripts (bornes anti-triche, #347).
 
-/** Barème (v4, #497) : 1 ◆ vaut 200 points partout, le combo multiplie tout ce qui se joue mot par mot. */
+/**
+ * Barème (v5, #633) : 1 ◆ vaut 100 points partout, le combo multiplie tout ce qui se joue mot par mot.
+ * Grilles à 32 mots : deux fois plus de mots, donc chaque mot vaut deux fois moins ; le merge final garde sa valeur.
+ */
 export const SCORE = {
-  levelBase: [50, 80, 110], // #497 base d'un mot aux niveaux 1, 2 et 3 : un niveau plus dur rapporte plus
-  perLetter: 10,
+  levelBase: [25, 50, 75], // #497 #633 base d'un mot aux niveaux 1, 2 et 3 : un niveau plus dur rapporte plus
+  perLetter: 5,
   combo: [1, 1, 1.5, 2, 2.5, 3], // multiplicateur selon le nombre de mots réussis d'affilée
-  wordError: 100, // niveaux 2 et 3 : mot faux au commit (#443)
+  wordError: 50, // niveaux 2 et 3 : mot faux au commit (#443, #633)
   mysteryBase: 2500, // #497 toujours plus qu'un mot, même trouvé en dernier
   mysteryEarlyMax: 1500, // bonus maximal si le merge final est trouvé avec la grille vide
   mysteryWrong: 200,
-  tokenLeft: 200, // un ◆ gardé à la fin, la série tenue, la base du linter
-  links: [0, 20, 60, 120, 200, 300, 420], // #481 #497 bonus selon le nombre de mots déjà trouvés que le mot relie (6 au plus), × combo
+  tokenLeft: 100, // un ◆ gardé à la fin, la série tenue, la base du linter
+  links: [0, 10, 30, 60, 100, 150, 210], // #481 #497 #633 bonus selon le nombre de mots déjà trouvés que le mot relie (6 au plus), × combo
 };
 
 /** #497 Points d'un mot de `length` lettres au niveau `level`, avant le combo. */
@@ -22,7 +25,7 @@ export const linkPoints = (n: number) => SCORE.links[Math.min(n, SCORE.links.len
 /** #497 Bonus de la cascade pour `n` liaisons, au combo `mult` du mot. */
 export const cascadePoints = (n: number, mult = 1) => Math.round(linkPoints(n) * mult);
 
-/** #481 #497 Part du bonus portée par chaque explosion, au combo `mult` : 3 liaisons à ×1 donnent 20, 40, 60. */
+/** #481 #497 Part du bonus portée par chaque explosion, au combo `mult` : 3 liaisons à ×1 donnent 10, 20, 30. */
 export const linkShares = (n: number, mult = 1) => Array.from({ length: n }, (_, i) => cascadePoints(i + 1, mult) - cascadePoints(i, mult));
 
 /** #481 Liaisons d'un mot : ses cases partagées avec un mot que `counts` accepte, dans l'ordre des lettres. */
@@ -33,14 +36,14 @@ export function linksOf<W extends { cells: string[] }>(word: W, words: W[], coun
 // ── #347 Bornes de plausibilité d'une grille, vérifiées par le serveur (supabase submit_run) ──
 
 /** Version du barème d'une grille côté serveur : à augmenter si le contenu d'une grille change ses points. */
-export const GRID_VERSION = 2; // #497 barème v4
+export const GRID_VERSION = 3; // #633 barème v5
 
 /** Plafond du multiplicateur de combo. */
 const MAX_COMBO = Math.max(...SCORE.combo);
 /** Jetons en main au plus (comme TOKEN_CAP de tokencore.ts). */
 const MAX_TOKENS = 5;
-/** Mots à ×3 tenus pour une récompense de série (comme COMBO_TOKEN_WORDS de config.ts). */
-const SERIES_WORDS = 2;
+/** #633 Mots à ×3 tenus pour une récompense de série (COMBO_TOKEN_WORDS de config.ts le reprend). */
+export const SERIES_WORDS = 4;
 /** Durée plancher : une grille ne se joue pas plus vite qu'une frappe soutenue de 150 ms par case, plus 5 s de lecture. */
 const MS_PER_CELL = 150;
 const BASE_MS = 5000;
@@ -68,7 +71,7 @@ export function maxScore(grid: BoundsGrid): number {
   const words = grid.words.reduce((n, w) => n + Math.round(wordBase(w.answer.length, grid.level) * MAX_COMBO), 0);
   const placed = grid.words.map((w) => ({ cells: cellsOf(w) }));
   const links = placed.reduce((n, w) => n + cascadePoints(linksOf(w, placed, () => true).length, MAX_COMBO), 0);
-  // ×3 dès le 5e mot d'affilée, puis une récompense tous les 2 mots : un ◆ (compté dans les 5 gardés) ou 200 points
+  // ×3 dès le 5e mot d'affilée, puis une récompense tous les 4 mots : un ◆ (compté dans les 5 gardés) ou 100 points
   const atMax = Math.max(0, grid.words.length - SCORE.combo.indexOf(MAX_COMBO) + 1);
   const series = Math.floor(atMax / SERIES_WORDS) * SCORE.tokenLeft;
   return words + links + SCORE.mysteryBase + SCORE.mysteryEarlyMax + MAX_TOKENS * SCORE.tokenLeft + series;

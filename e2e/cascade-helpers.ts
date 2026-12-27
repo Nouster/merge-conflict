@@ -11,8 +11,8 @@ export async function solveAll(page: Page, g: Grid, answers: string[]) {
 }
 
 const COMBO = [1, 1, 1.5, 2, 2.5, 3];
-/** Points d'un mot sans aide, au `streak`-ième mot d'affilée (#497 base 50 / 80 / 110 selon le niveau). */
-const pts = (answer: string, streak: number, base = 50) => Math.round((base + 10 * answer.length) * COMBO[Math.min(streak, 5)]);
+/** Points d'un mot sans aide, au `streak`-ième mot d'affilée (#633 base 25 / 50 / 75 selon le niveau, + 5 par lettre). */
+const pts = (answer: string, streak: number, base = 25) => Math.round((base + 5 * answer.length) * COMBO[Math.min(streak, 5)]);
 
 /** La pastille est dans l'écran, entre la barre du haut et le clavier fixe s'il y en a un, et pas sur son mot. */
 async function expectTagVisible(page: Page) {
@@ -47,7 +47,7 @@ export function cascadeTests() {
     await expect(tag(page)).toHaveCount(0);
     await solveAll(page, git, ["SHORT"]);
     await selectWord(page, git, word(git, "MENTION"));
-    await expect(tag(page)).toHaveText("merge 1 commit +30"); // 2e mot d'affilée : ×1,5
+    await expect(tag(page)).toHaveText("merge 1 commit +15"); // 2e mot d'affilée : ×1,5
     await expect(tag(page)).toHaveClass(/\bt1\b/);
     await solveAll(page, git, three.slice(1));
     // SHORT ne croise pas les deux autres : aucun bonus jusqu'ici
@@ -55,7 +55,7 @@ export function cascadeTests() {
     expect(before).toBe(three.reduce((n, a, i) => n + pts(a, i + 1), 0));
 
     await selectWord(page, git, word(git, "MENTION"));
-    await expect(tag(page)).toHaveText("merge 3 commits +300"); // #497 120 × 2,5 : 4e mot d'affilée
+    await expect(tag(page)).toHaveText("merge 3 commits +150"); // #633 60 × 2,5 : 4e mot d'affilée
     await expect(tag(page)).toHaveClass(/\bt3\b/);
     await expect(tag(page).locator(".dots i")).toHaveCount(3);
     await expectTagVisible(page);
@@ -63,28 +63,28 @@ export function cascadeTests() {
     await expectTagVisible(page);
     await page.keyboard.press("Enter");
     await expect(tag(page)).toHaveCount(0);
-    await expect(page.locator(".sr-only[aria-live]").last()).toContainText("Merge de 3 commits : bonus 300.");
+    await expect(page.locator(".sr-only[aria-live]").last()).toContainText("Merge de 3 commits : bonus 150.");
     await expect(page.locator(".cx-stamp .cx-name")).toHaveText("octopus merge");
-    await expect(page.locator(".cx-stamp .cx-sub")).toHaveText("3 commits +300");
+    await expect(page.locator(".cx-stamp .cx-sub")).toHaveText("3 commits +150");
     await expect(page.locator(".cx-arms path")).toHaveCount(3);
     await expectNoScroll(page);
-    expect(await score(page)).toBe(before + pts("MENTION", 4) + 300);
+    expect(await score(page)).toBe(before + pts("MENTION", 4) + 150);
     await expect(page.locator(".cx-stamp, .cx-layer, .cx-arm, .cx-glow, .cx-clip")).toHaveCount(0);
   });
 
-  test("6 mots reliés : « cthulhu merge » et +1260 à ×3", async ({ page }) => {
+  test("6 mots reliés : « cthulhu merge » et +630 à ×3", async ({ page }) => {
     await open(page, sql);
     await solveAll(page, sql, six);
     const before = await score(page);
     await selectWord(page, sql, word(sql, "GREATEST"));
-    await expect(tag(page)).toHaveText("merge 6 commits +1260"); // 420 × 3
+    await expect(tag(page)).toHaveText("merge 6 commits +630"); // #633 210 × 3
     await expect(tag(page)).toHaveClass(/\bt6\b/);
     await expectTagVisible(page);
     await solveAll(page, sql, ["GREATEST"]);
     await expect(page.locator(".cx-stamp.rare .cx-name")).toHaveText("cthulhu merge");
-    await expect(page.locator(".cx-stamp.rare .cx-sub")).toHaveText("6 commits +1260");
+    await expect(page.locator(".cx-stamp.rare .cx-sub")).toHaveText("6 commits +630");
     await expectNoScroll(page);
     // 7e mot d'affilée au palier ×3 (#497 le combo multiplie aussi la cascade), niveau 2
-    expect(await score(page)).toBe(before + pts("GREATEST", 7, 80) + 1260);
+    expect(await score(page)).toBe(before + pts("GREATEST", 7, 50) + 630);
   });
 }

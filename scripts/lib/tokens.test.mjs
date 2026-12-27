@@ -22,8 +22,8 @@ test("un jeton de combo par grille, ensuite des points", () => {
 test("plafond de 5 en main : le jeton de combo en trop devient des points", () => {
   assert.equal(TOKEN_CAP, 5);
   assert.equal(comboReward(4, false), "token"); // 4 → 5, pile le plafond
-  assert.equal(comboReward(5, false), "full"); // plein : +200
-  assert.equal(TOKEN_POINTS, 200, "#497 1 ◆ = 200 points partout");
+  assert.equal(comboReward(5, false), "full"); // plein : +100
+  assert.equal(TOKEN_POINTS, 100, "#633 1 ◆ = 100 points partout");
   assert.equal(TOKEN_POINTS, SCORE.tokenLeft);
 });
 
@@ -46,14 +46,14 @@ test("#497 réserve de ◆ : la grille ne prend que ce qui tient en main, le res
   assert.equal(takeBonus(s).bonus, 8, "sans limite : tout");
 });
 
-test("#497 bonus de fin : 200 points par jeton gardé", () => {
-  assert.match(config, /tokenLeft: 200/);
+test("#633 bonus de fin : 100 points par jeton gardé", () => {
+  assert.match(config, /tokenLeft: 100/);
 });
 
-test("#443 #497 linter : un jeton, ou 200 × le combo quand il n'en reste plus", () => {
+test("#443 #633 linter : un jeton, ou 100 × le combo quand il n'en reste plus", () => {
   assert.deepEqual(lintPrice(3), { tokens: 1, points: 0 });
   assert.deepEqual(lintPrice(1, false, 3), { tokens: 1, points: 0 }, "avec un ◆ : 1 ◆ quel que soit le combo");
-  assert.deepEqual(lintPrice(0), { tokens: 0, points: 200 });
-  assert.deepEqual([1, 1.5, 2, 2.5, 3].map((m) => lintPrice(0, false, m).points), [200, 300, 400, 500, 600]);
+  assert.deepEqual(lintPrice(0), { tokens: 0, points: 100 });
+  assert.deepEqual([1, 1.5, 2, 2.5, 3].map((m) => lintPrice(0, false, m).points), [100, 150, 200, 250, 300]);
   assert.deepEqual(lintPrice(0, true, 3), { tokens: 1, points: 0 }); // Hotfix : jetons seulement
 });

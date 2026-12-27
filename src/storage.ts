@@ -1,5 +1,5 @@
 import { IS_DEVELOP } from "./env";
-import { examId, parseRefusals, pauseIsOver, type ExamSave, type Refusals } from "./examcore";
+import { examId, examOf, parseRefusals, pauseIsOver, type ExamSave, type Refusals } from "./examcore";
 import { testGrade } from "./testmode";
 import { parseFolds, type Folds } from "./foldcore";
 import { discover, parseKnown, type TrackId } from "./musiccore";
@@ -222,6 +222,33 @@ export function clearGridSave(gridId: string) {
 export function clearGridSaves() {
   writeSaves({});
   writeSavesAt({});
+}
+
+// #633 Barème des points en vigueur sur l'appareil : absent, les points gardés sont ceux d'un barème plus ancien
+const POINTS_SCALE_KEY = IS_DEVELOP ? "merge-conflict:develop:points-scale:v1" : "merge-conflict:points-scale:v1";
+export const POINTS_SCALE = 5;
+
+/**
+ * #633 Passage au barème v5, une seule fois par appareil : records, historique des points, classements en attente d'envoi
+ * et grilles en pause repartent de zéro (les anciens records dépassent le nouveau maximum). Notions, grades, checks,
+ * grilles finies et examens en pause restent. Rend vrai si le passage vient d'avoir lieu (les achats du Setup suivent, voir main.ts).
+ */
+export function resetPointsOnce(): boolean {
+  try {
+    if (localStorage.getItem(POINTS_SCALE_KEY) === String(POINTS_SCALE)) return false;
+    const p = loadProgress();
+    localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(Object.entries(p).map(([id, g]) => [id, { ...g, best: 0 }]))));
+    localStorage.setItem(HISTORY_KEY, "[]");
+    localStorage.setItem(POINTS_SEEN_KEY, "{}");
+    const kept = (id: string) => examOf(id) > 0 || id.startsWith(TEST);
+    writeSaves(Object.fromEntries(Object.entries(readSaves()).filter(([id]) => kept(id))) as Saves);
+    writeSavesAt(Object.fromEntries(Object.entries(readSavesAt()).filter(([id]) => kept(id))));
+    localStorage.removeItem(RUNS_KEY);
+    localStorage.setItem(POINTS_SCALE_KEY, String(POINTS_SCALE));
+    return true;
+  } catch {
+    return false; // navigation privée
+  }
 }
 
 // #550 Examens de promotion refusés. La clé existe dès la première visite avec les examens : son absence signale un joueur d'avant.

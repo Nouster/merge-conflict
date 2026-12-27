@@ -95,7 +95,7 @@ test.describe("#3 Validation par bouton", () => {
 
   // #443 Même prix aux niveaux 2 et 3 ; seul le niveau 2 montre les lettres
   for (const [level, red] of [[2, 1], [3, 0]] as const)
-    test(`niveau ${level} : un mot faux coûte 100 points, ${red ? "lettres fausses en rouge" : "sans détail des lettres"}`, async ({ page }) => {
+    test(`niveau ${level} : un mot faux coûte 50 points, ${red ? "lettres fausses en rouge" : "sans détail des lettres"}`, async ({ page }) => {
       const g = loadGrid("poo", level);
       const w = ordered(g)[0];
       await open(page, g);
@@ -103,9 +103,9 @@ test.describe("#3 Validation par bouton", () => {
       expect(await stat(page, "erreurs")).toBe(0);
       await page.keyboard.press("Enter");
       expect(await stat(page, "erreurs")).toBe(1);
-      expect(await score(page)).toBe(-100);
+      expect(await score(page)).toBe(-50);
       await expect(page.locator(".cell.wrong")).toHaveCount(red);
-      if (!red) await expect(page.locator(".toast")).toContainText("ce mot n'est pas le bon. −100.");
+      if (!red) await expect(page.locator(".toast")).toContainText("ce mot n'est pas le bon. −50.");
       await solveWord(page, g, w);
       await expect(page.locator(".clue-list li").first()).toHaveClass(/done/);
     });

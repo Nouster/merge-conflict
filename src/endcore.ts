@@ -5,9 +5,12 @@ export interface DotState {
   glyph: "✓" | "✗";
 }
 
-/** Les 3 checks (grille finie, ≤ 2 erreurs, merge anticipé) en 3 pastilles ✓ / ✗. */
-export function checkDots(r: { errors: number; mysteryEarly: boolean }): DotState[] {
-  return [true, r.errors <= 2, r.mysteryEarly].map((ok) => ({ ok, glyph: ok ? "✓" : "✗" }));
+/** #633 Erreurs permises pour le check « peu d'erreurs » : 3 au-delà de 20 mots, 2 sinon. */
+export const maxErrors = (words: number) => (words > 20 ? 3 : 2);
+
+/** Les 3 checks (grille finie, peu d'erreurs, merge anticipé) en 3 pastilles ✓ / ✗, pour une grille de `words` mots. */
+export function checkDots(r: { errors: number; mysteryEarly: boolean }, words: number): DotState[] {
+  return [true, r.errors <= maxErrors(words), r.mysteryEarly].map((ok) => ({ ok, glyph: ok ? "✓" : "✗" }));
 }
 
 /** Nom accessible de la tuile des notions. */
