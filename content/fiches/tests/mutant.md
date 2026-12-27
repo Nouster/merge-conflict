@@ -2,7 +2,7 @@
 mot: MUTANT
 titre: Mutant
 niveau: 3
-voir_aussi: [MUTATION, SURVIVANT, TUE, PITEST]
+voir_aussi: [MUTATION, PITEST]
 docs:
   - titre: PIT – Mutation testing
     url: https://pitest.org/

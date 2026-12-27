@@ -2,7 +2,7 @@
 mot: FAKE
 titre: Fake
 niveau: 1
-voir_aussi: [DOUBLURE, STUB, MOCK]
+voir_aussi: [STUB, MOCK]
 docs:
   - titre: Martin Fowler – Mocks Aren't Stubs
     url: https://martinfowler.com/articles/mocksArentStubs.html

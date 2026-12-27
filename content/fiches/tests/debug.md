@@ -2,7 +2,7 @@
 mot: DEBUG
 titre: Débogage
 niveau: 1
-voir_aussi: [UNITAIRE]
+voir_aussi: []
 docs:
   - titre: IntelliJ IDEA – Debug code
     url: https://www.jetbrains.com/help/idea/debugging-code.html

@@ -2,7 +2,7 @@
 mot: CONTAINERS
 titre: Testcontainers
 niveau: 3
-voir_aussi: [INTEGRATION, EMBARQUEE, JETABLE]
+voir_aussi: [INTEGRATION]
 docs:
   - titre: Testcontainers – Documentation Java
     url: https://java.testcontainers.org/

@@ -2,7 +2,7 @@
 mot: MOCKITO
 titre: Mockito
 niveau: 2
-voir_aussi: [MOCK, STUB, DOUBLURE]
+voir_aussi: [MOCK, STUB]
 docs:
   - titre: Site officiel de Mockito
     url: https://site.mockito.org/
