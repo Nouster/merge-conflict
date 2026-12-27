@@ -11,7 +11,7 @@ async function play(page: Page, opts: { errors?: number; early?: boolean; grid?:
   await open(page, grid);
   if (opts.early !== false) await guessMystery(page, grid.mystery.answer);
   const [first, ...rest] = playable(grid);
-  for (const wrong of ["Q", "W", "X"].slice(0, opts.errors ?? 0)) {
+  for (const wrong of ["Q", "W", "X", "V"].slice(0, opts.errors ?? 0)) {
     await selectWord(page, grid, first);
     await page.keyboard.type(wrong.repeat(first.answer.length));
     await page.keyboard.press("Enter");
@@ -70,10 +70,10 @@ test("1/3 : erreurs et merge final après la grille ; pas de record à la 2e par
   test.slow(); // #615 deux parties de 32 mots
   const end = await play(page);
   await end.getByRole("button", { name: "Rejouer" }).click();
-  const end2 = await play(page, { errors: 3, early: false });
+  const end2 = await play(page, { errors: 4, early: false }); // #633 au-delà de 20 mots, 3 erreurs passent encore
   await expect(end2.locator(".end-count")).toHaveText("1/3");
   expect(await states(end2)).toEqual(["ok", "ko", "ko"]);
-  await expect(end2.locator(".end-checks li").nth(1)).toContainText("3 erreurs");
+  await expect(end2.locator(".end-checks li").nth(1)).toContainText("4 erreurs");
   await expect(end2.locator(".end-checks li").nth(2)).toContainText("après la fin");
   await expect(end2.locator(".end-checks")).toHaveAttribute("aria-label", "1 check sur 3");
   await expect(end2.locator(".end-record")).toHaveCount(0);
