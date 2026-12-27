@@ -593,12 +593,13 @@ export class Game {
   /** #611 La grille terminée, à relire : git log et « Savais-tu ? » ; `result` ramène à l'écran de fin. */
   review(parent: HTMLElement, result: () => void) {
     if (!this.reviewBar) {
-      const back = button({ model: "secondary", text: "Voir le résultat", onPress: () => this.onResult?.() });
+      const back = button({ model: "primary", text: "voir le résultat", onPress: () => this.onResult?.() });
       // Téléphone : le bouton « git log » est parti avec le clavier
       const log = this.logSheet ? button({ model: "secondary", text: "git log", onPress: () => this.showLog() }) : null;
       this.reviewBar = h("div", { class: "review-bar" }, back.el, log?.el ?? null);
       this.root.querySelector(".dock")!.append(this.reviewBar);
       this.root.classList.add("reviewing");
+      this.root.querySelector(".back")!.setAttribute("aria-label", "Retour au résultat");
     }
     this.onResult = result;
     parent.replaceChildren(this.root);
@@ -884,9 +885,11 @@ export class Game {
         class: "back nav-b",
         "aria-label": "Retour au git graph",
         onclick: (e: Event) => {
-          if (!this.hotfix) return;
+          // #611 En relecture, « ‹ » revient à l'écran de fin, d'où l'on vient
+          const back = this.onResult ?? this.hotfix?.onBack;
+          if (!back) return;
           e.preventDefault();
-          this.hotfix.onBack();
+          back();
         },
       }, "‹"),
       compact ? null : h("div", { class: `nav-ttl${this.hotfix ? " hf-branch" : ""}` }, titleEl, subEl),
