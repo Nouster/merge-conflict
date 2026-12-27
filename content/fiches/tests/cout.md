@@ -1,8 +1,8 @@
 ---
 mot: COUT
 titre: Coût d'un bug
-niveau: 1
-voir_aussi: [BUG, UNITAIRE, AUTOMATISER]
+niveau: 3
+voir_aussi: [BUG, UNITAIRE]
 docs:
   - titre: Wikipédia – Bogue
     url: https://fr.wikipedia.org/wiki/Bogue_(informatique)
