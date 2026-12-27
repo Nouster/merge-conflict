@@ -1,6 +1,6 @@
 import BRANCHES from "./branches.json";
 import { IS_DEVELOP } from "./env";
-import { SCORE, SERIES_WORDS } from "./scorecore";
+import { SCORE } from "./scorecore";
 import type { Grid, LevelRules, Theme } from "./types";
 
 export const LEVELS: LevelRules[] = [
@@ -24,10 +24,8 @@ export { SCORE };
 export const COMBO_TIERS: Record<number, string> = { 1.5: "fast-forward", 2: "--amend", 2.5: "--no-verify", 3: "git push --force" };
 /** Longueur de la jauge : la série qui mène au palier maximal. */
 export const COMBO_MAX_STREAK = SCORE.combo.length - 1;
-/** #128 #633 Mots validés d'affilée au palier maximal (git push --force) pour gagner un jeton de debug. */
-export const COMBO_TOKEN_WORDS = SERIES_WORDS;
-
-export const TOKEN_COST = { letter: 1, word: 2 };
+/** Prix des aides, en debugs ◆. */
+export const TOKEN_COST = { letter: 1, lint: 1, word: 2 };
 
 const modules = import.meta.glob<Grid>("./grids/*.json", { eager: true, import: "default" });
 // Seules les grilles des branches ouvertes sont jouables

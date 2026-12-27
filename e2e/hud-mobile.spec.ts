@@ -10,7 +10,7 @@ for (const width of [320, 360, 375, 402, 430]) {
       const set = (sel: string, text: string) => (hud.querySelector(sel)!.lastChild!.textContent = text);
       set(".hc-score", "99999");
       set(".combo", "×1.5");
-      set(".hc-tok", "◆◆◆◆◆");
+      hud.querySelectorAll(".gems i").forEach((el, i) => el.classList.add(i < 4 ? "on" : "next"));
       set(".hc-err", "12");
       return [...hud.querySelectorAll(":scope > button")]
         .map((el) => el.getBoundingClientRect())

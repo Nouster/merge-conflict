@@ -115,7 +115,7 @@ export function release(s: DefisState): DefisState {
 }
 
 /**
- * Prend les ◆ gagnées (au début d'une grille) : elles s'ajoutent à ses jetons. #497 Seulement les `room` qui tiennent en main :
+ * Prend les ◆ gagnées (au début d'une grille) : elles s'ajoutent à ses debugs. #497 Seulement les `room` qui tiennent en main :
  * les autres restent en réserve pour la grille suivante (sans limite par défaut).
  */
 export function takeBonus(s: DefisState, room = Infinity): { state: DefisState; bonus: number } {

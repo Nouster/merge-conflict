@@ -18,7 +18,7 @@ test("#310 un tap ouvre, le même tap ou ailleurs ferme, sans défilement horizo
   await err.tap();
   await expect(tip).toBeHidden();
   await page.locator(".hc-tok").tap();
-  await expect(tip).toContainText("Pour t'aider");
+  await expect(tip).toContainText("Pour en gagner");
   await page.locator(".hc-score").tap();
   await expect(tip).toContainText("Tes points.");
   await page.touchscreen.tap(8, 700);

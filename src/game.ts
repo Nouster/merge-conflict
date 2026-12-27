@@ -11,7 +11,7 @@ import { END_MS, LAND_MS, depShot, type DepShot } from "./depfx";
 import { goldHit } from "./goldfx";
 import { active } from "./setupkit";
 import type { DuelHud } from "./duel";
-import { COMBO_MAX_STREAK, COMBO_TIERS, COMBO_TOKEN_WORDS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
+import { COMBO_MAX_STREAK, COMBO_TIERS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
 import { trackFor } from "./musiccore";
 import { reservedTokens, takeBonusTokens } from "./defis";
@@ -21,7 +21,7 @@ import { circuit } from "./circuit";
 import { badge, crash, decrypt } from "./univers";
 import { avatarButton, capsule, closeProfileMenu, helpItem, type MenuItem } from "./appbar";
 import { closeCompare, isCompareOpen, openCompare } from "./confusion";
-import { closeBubble, showBubble } from "./tips";
+import { closeBubble, isBubbleOpen, showBubble } from "./tips";
 import { unlockNotion } from "./notions";
 import { loadWordHistory, recordWord } from "./wordhistory";
 import { wordKey } from "./wordhistorycore";
@@ -34,11 +34,12 @@ import { keyFx } from "./wonfx";
 import { HIT_AT, flyPoints, mergeFinale } from "./pointsfx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
 import { avatar, playerName } from "./profile";
-import { TOKEN_CAP, TOKEN_POINTS, comboReward, lintPrice, openingTokens, tokenRoom } from "./tokencore";
+import { DebugGauge, burst, floatText, gemIcon, gemRow, paintGems, playDisc, replay } from "./debuggauge";
+import { GOAL, TOKEN_CAP, TOKEN_POINTS, openingTokens, roadToToken, seriesStep, tokenRoom } from "./tokencore";
 import { DebugMenu } from "./debugmenu";
 import { comboTip, errorsTip, scoreTip, tokensTip, type HudTip } from "./hudtipcore";
 import { SAVE_VERSION, parseSave, progressKey, worthSaving, type GameSave } from "./savecore";
-import { clearGridSave, loadGridSave, saveGridState } from "./storage";
+import { clearGridSave, debugHintSeen, loadGridSave, loadProgress, markDebugHint, saveGridState } from "./storage";
 import { maxErrors } from "./endcore";
 import { octicon } from "./octicons";
 
@@ -88,7 +89,7 @@ interface WordState {
   solved: boolean;
   pts: number;
   lastAttempt: string; // dernière proposition refusée : la revalider telle quelle ne compte pas une 2e erreur
-  /** #176 Un jeton a servi sur ce mot (lettre révélée, linter) et ses erreurs, pour l'historique par mot. */
+  /** #176 Un debug a servi sur ce mot (lettre révélée, linter) et ses erreurs, pour l'historique par mot. */
   tokenUsed?: boolean;
   wordErrors?: number;
   /** #206 Paire « Ne pas confondre » du mot, et sa bulle déjà montrée dans cette partie. */
@@ -128,7 +129,7 @@ export type Anchor = "commit" | "gauge" | "tokens" | "tool" | "mystery" | "board
 
 export interface GameOptions {
   onEvent?: (e: GameEvent) => void;
-  /** Tutoriel : nom de branche affiché, jetons de départ. */
+  /** Tutoriel : nom de branche affiché, debugs de départ. */
   branch?: string;
   tokens?: number;
   /** Boutons ajoutés à la barre du haut (git help, Passer). */
@@ -150,7 +151,7 @@ export interface GameOptions {
 export interface HotfixHooks {
   /** hotfix/incident-12 */
   branch: string;
-  /** Jetons de debug du hotfix (selon le grade). */
+  /** Debugs ◆ du hotfix (selon le grade). */
   tokens: number;
   /** Chrono affiché dans la barre du haut et anneau autour du compteur de mots, dans la barre de définition. */
   clock: HTMLElement;
@@ -160,7 +161,7 @@ export interface HotfixHooks {
   onSolved: () => void;
   /** Retour à l'accueil demandé (flèche) : hotfix.ts demande confirmation. */
   onBack: () => void;
-  /** #550 Examen de promotion : une grille sans points ni jetons, avec sa propre règle. */
+  /** #550 Examen de promotion : une grille sans points ni debugs, avec sa propre règle. */
   exam?: ExamHooks;
 }
 
@@ -176,6 +177,8 @@ export interface ExamHooks {
 }
 /** #655 Cherry-pick d'un mot : départ après la validation (ms) et vitesse ; la lettre se pose vers 1,5 s. */
 const CHERRY_AT = 500, CHERRY_SPEED = 1.6;
+/** #671 Bulles de la jauge des debugs, puis écart entre deux ◆ qui éclatent en fin de grille (ms). */
+const NEAR_BUBBLE_MS = 2000, EARN_BUBBLE_MS = 2400, CASH_AT_MS = 750, CASH_STEP_MS = 460;
 /** #443 Scanner du linter : écart entre deux lettres, et durée des couleurs vives (ms, comme lint-ok et lint-ko dans style.css). */
 const LINT_STEP = 130;
 const LINT_HOLD = 2600;
@@ -199,11 +202,13 @@ export class Game {
   private bestStreak = 0;
   private errors = 0;
   private tokens: number;
-  /** Losanges du compteur : le plus grand stock tenu sur la grille, bonus compris. */
-  private tokenSlots = 0;
-  /** #128 Mots validés d'affilée au palier maximal, depuis le dernier jeton gagné. */
+  /** #128 Mots validés d'affilée au palier maximal, depuis la dernière récompense de série. */
   private topRun = 0;
-  private tokenEarned = false;
+  /** #671 Le ◆ de la grille est la récompense de ce lot de mots. */
+  private seriesPaid = false;
+  private gems = new DebugGauge();
+  /** ◆ gardés déjà changés en points par l'animation de fin de grille. */
+  private cashed = 0;
   private mysteryFound = false;
   /** Bonus du merge final, rappelé sur le bandeau « Deployed to production » (#142). */
   private mysteryBonus = 0;
@@ -260,9 +265,9 @@ export class Game {
   private cascade?: Cascade; // #481 absente en hotfix
   private lock?: LockedWord; // #601 docs/mot-verrouille.md, absent en hotfix et en examen
   private topObserver?: ResizeObserver;
-  private hudPrev = { score: 0, tokens: -1, errors: 0 };
+  private hudPrev = { score: 0, errors: 0 };
   private live!: HTMLElement;
-  /** #443 Bouton « Debug ◆ » et son panneau de jokers (lettre, linter, mot). */
+  /** #443 Bouton « Debug ◆ » et son panneau d'aides (lettre, linter, mot). */
   private debug!: DebugMenu;
   private typing!: HTMLElement;
   private typingObserver?: ResizeObserver;
@@ -290,7 +295,7 @@ export class Game {
     private opts: GameOptions = {},
   ) {
     const rules = rulesFor(grid.level);
-    // Hotfix : mêmes règles que le niveau, jetons selon le grade
+    // Hotfix : mêmes règles que le niveau, debugs selon le grade
     this.rules = hotfix ? { ...rules, tokens: hotfix.tokens } : opts.tokens !== undefined ? { ...rules, tokens: opts.tokens } : rules;
     if (hotfix?.exam) this.rules = { ...this.rules, check: hotfix.exam.check === "letter" ? "letter" : "word", penalty: 0 };
     this.tokens = this.rules.tokens;
@@ -324,7 +329,7 @@ export class Game {
       document.addEventListener("visibilitychange", this.persist);
     }
     const saved = this.opts.resume && !this.hotfix ? parseSave(loadGridSave(this.grid.id), [...this.cells.keys()], this.words.length, this.cells) : null;
-    // #214 Les ◆ gagnées avec les notions testées s'ajoutent aux jetons de la grille (ni Hotfix, ni git init).
+    // #214 Les ◆ gagnées avec les notions testées s'ajoutent aux debugs de la grille (ni Hotfix, ni git init).
     // #497 Plafond de 5 en main : seules celles qui tiennent sont prises, les autres restent en réserve pour la grille suivante.
     if (!this.hotfix && this.opts.tokens === undefined) this.bonusTokens = takeBonusTokens(tokenRoom(saved ? saved.tokens : this.tokens));
     if (saved) this.applySave(saved);
@@ -333,7 +338,7 @@ export class Game {
       this.refreshStats();
     }
     if (testFlag("infinite-tokens")) {
-      this.tokens = this.tokenSlots = TOKEN_CAP;
+      this.tokens = TOKEN_CAP;
       this.refreshStats();
     }
     this.baseline = progressKey(this.snapshot());
@@ -343,6 +348,28 @@ export class Game {
     this.emit({ type: "start", level: this.grid.level });
     this.opts.duel?.start(this.elapsedMs);
     if (!this.hotfix && this.opts.tokens === undefined) this.announceTokens(this.bonusTokens, reservedTokens());
+    if (!saved) this.levelThreeHint();
+  }
+
+  /** #671 Première grille de niveau 3 d'une branche, une seule fois : où gagner des debugs. Attend que rien d'autre ne parle. */
+  private levelThreeHint() {
+    const { theme, level, id } = this.grid;
+    if (level !== 3 || (this.grid.grid ?? 1) !== 1 || this.hotfix || this.opts.duel || this.opts.tokens !== undefined) return;
+    if (debugHintSeen(theme) || loadProgress()[id]) return;
+    const go = () => {
+      if (!this.root.isConnected || this.finished || this.words.some((w) => w.solved)) return;
+      if (this.tokNote?.isConnected || this.hudTip || isBubbleOpen() || document.querySelector('[aria-modal="true"]')) return void window.setTimeout(go, 300);
+      markDebugHint(theme);
+      this.debugBubble(["À court de debugs ", gemIcon(), " ? Lance le pipeline ", playDisc(), " dans Notions"], 4000);
+    };
+    window.setTimeout(go, 400);
+  }
+
+  /** #671 Une bulle accrochée à la jauge ; l'infobulle ouverte par le joueur garde la place. */
+  private debugBubble(content: (Node | string)[], ms: number, slot = this.tokens) {
+    if (this.hudTip) return;
+    this.dropTokenNote();
+    this.tokNote = this.gems.bubble(slot, content, ms);
   }
 
   /** #505 Au lancement, sous les ◆ : celles prises dans les Notions et celles gardées en réserve, 3,5 s. */
@@ -395,10 +422,10 @@ export class Game {
       streak: this.streak,
       bestStreak: this.bestStreak,
       errors: this.errors,
-      tokens: this.tokens,
-      tokenSlots: this.tokenSlots,
+      tokens: this.tokens + (this.pendingHelp?.cost ?? 0), // une aide encore en vol n'a pas eu lieu
       topRun: this.topRun,
-      tokenEarned: this.tokenEarned,
+      ...(this.seriesPaid ? { seriesPaid: true } : {}),
+      tokenEarned: false, // lu par les versions d'avant #671
       comboToken: this.comboTokenGiven,
       mysteryFound: this.mysteryFound,
       mysteryBonus: this.mysteryBonus,
@@ -467,10 +494,9 @@ export class Game {
     this.errors = s.errors;
     // les ◆ gagnées depuis s'ajoutent, sous le plafond (#497 le reste attend en réserve)
     this.tokens = openingTokens(s.tokens, this.bonusTokens).tokens;
-    this.tokenSlots = Math.max(s.tokenSlots ?? this.rules.tokens, this.tokens);
     this.comboTokenGiven = s.comboToken === true;
     this.topRun = s.topRun;
-    this.tokenEarned = s.tokenEarned;
+    this.seriesPaid = s.seriesPaid === true;
     this.mysteryBonus = s.mysteryBonus;
     this.mysteryEarly = s.mysteryEarly;
     this.elapsedBase = s.elapsedMs ?? 0;
@@ -515,7 +541,7 @@ export class Game {
     this.circuit?.update(this.words.filter((w) => w.solved).length, this.words.length, false);
     this.shownScore = this.score;
     this.prevStreak = this.streak;
-    this.hudPrev = { score: this.score, tokens: this.tokens, errors: this.errors };
+    this.hudPrev = { score: this.score, errors: this.errors };
     this.refreshStats();
     this.paintGauge();
     if (s.mysteryFound) {
@@ -536,9 +562,9 @@ export class Game {
     this.say("Grille reprise là où tu l'avais laissée.");
   }
 
-  /** #214 Jetons ◆ gagnés avec les notions testées, ajoutés à cette grille. */
+  /** #214 Debugs ◆ gagnés avec les notions testées, ajoutés à cette grille. */
   private bonusTokens = 0;
-  /** #277 Le jeton de combo de la grille est déjà tombé (les séries suivantes rapportent des points). */
+  /** #277 Le ◆ de la grille est déjà tombé (les séries suivantes rapportent des points). */
   private comboTokenGiven = false;
 
   private emit(e: GameEvent) {
@@ -836,7 +862,7 @@ export class Game {
     this.stats = {
       score: h("strong", {}, "0"),
       combo: h("strong", { class: "combo-val" }, "×1"),
-      tokens: h("strong", {}, ""),
+      tokens: h("strong", {}, this.gems.el),
       errors: h("strong", {}, "0"),
     };
     if (!this.hotfix || this.hotfix.exam) {
@@ -848,7 +874,7 @@ export class Game {
         words: this.words,
         skip: (w) => this.lock?.word === w,
         score: this.stats.score,
-        mult: (w) => (w.cells.some((k) => this.cells.get(k)!.revealed) ? 1 : SCORE.combo[Math.min(this.streak + 1, SCORE.combo.length - 1)]),
+        mult: () => SCORE.combo[Math.min(this.streak + 1, SCORE.combo.length - 1)],
         typing: () => (getComputedStyle(this.typing).position === "fixed" ? this.typing : null),
         land: (share) => {
           this.land(share);
@@ -898,7 +924,7 @@ export class Game {
     );
     const hud = h(
       "div",
-      { class: "hud stats", role: "status", "aria-label": this.hotfix?.exam ? "Règle et erreurs" : "Score, combo, jetons et erreurs" },
+      { class: "hud stats", role: "status", "aria-label": this.hotfix?.exam ? "Règle et erreurs" : "Score, combo, debugs et erreurs" },
       h("button", { type: "button", class: "stat hc hc-score", "data-tip": "score" }, h("span", { class: "muted" }, "score "), this.stats.score),
       h(
         "button",
@@ -912,7 +938,7 @@ export class Game {
         h("span", { class: "sr-only" }, "combo "),
         this.stats.combo,
       ),
-      h("button", { type: "button", class: "stat hc hc-tok", "data-tip": "tokens" }, h("span", { class: "sr-only" }, "jetons "), this.stats.tokens),
+      h("button", { type: "button", class: "stat hc hc-tok", "data-tip": "tokens" }, h("span", { class: "sr-only" }, "debugs "), this.stats.tokens),
       h("button", { type: "button", class: "stat hc hc-err", "data-tip": "errors" }, h("span", { "aria-hidden": "true" }, "✗ "), h("span", { class: "sr-only" }, "erreurs "), this.stats.errors),
     );
     this.setupHudTips(hud);
@@ -936,10 +962,9 @@ export class Game {
     this.topObserver = new ResizeObserver(() => this.root?.style.setProperty("--top-h", `${top.offsetHeight}px`));
     this.topObserver.observe(top);
 
-    // #443 Les jokers, dans la barre de définition : toujours à l'écran, même au-dessus du clavier du téléphone
+    // #443 Les aides, dans la barre de définition : toujours à l'écran, même au-dessus du clavier du téléphone
     this.debug = new DebugMenu({
       linter: this.rules.linter,
-      tokensOnly: Boolean(this.hotfix),
       onLetter: () => this.revealLetter(),
       onLint: () => this.lintCurrent(),
       onWord: () => this.revealWord(),
@@ -968,7 +993,7 @@ export class Game {
       { class: "mystery" },
       h("div", { class: "mystery-head" }, h("span", { class: "tag" }, "merge final"), h("span", { class: "mystery-clue", html: clueHtml(g.mystery.clue) })),
       h("div", { class: "slots" }, ...this.slots),
-      h("p", { class: "hint muted" }, "Les cases dorées forment le mot, dans l'ordre de leurs petits numéros. Personne ne te le donnera : propose-le toi-même en touchant cet encart ou avec le bouton « ◆ merge final ». Plus la grille est vide quand tu le trouves, plus le bonus est gros, et la grille n'est terminée qu'une fois le merge final trouvé."),
+      h("p", { class: "hint muted" }, "Les cases dorées forment le mot, dans l'ordre de leurs petits numéros. Personne ne te le donnera : propose-le toi-même en touchant cet encart ou avec le bouton « merge final ». Plus la grille est vide quand tu le trouves, plus le bonus est gros, et la grille n'est terminée qu'une fois le merge final trouvé."),
     );
 
     this.validateBtn = h("button", { class: "btn primary validate", onclick: () => this.validate(), title: "Commit le mot sélectionné : il est vérifié (Entrée)" }, "commit ⏎");
@@ -1361,7 +1386,7 @@ export class Game {
     );
     this.pushBar = h("button", { type: "button", class: "push-bar", onclick: () => this.tryPush() }, "⇧ git push origin ", h("span", { class: "push-ref" }, this.gridBranch())) as HTMLButtonElement;
     if (this.hotfix) return;
-    this.mergeChip = h("button", { type: "button", class: "merge-chip", onclick: () => this.openMerge() }, "◆ merge final") as HTMLButtonElement;
+    this.mergeChip = h("button", { type: "button", class: "merge-chip", onclick: () => this.openMerge() }, h("span", { "aria-hidden": "true", html: octicon("git-merge") }), "merge final") as HTMLButtonElement;
     clueNav.querySelector(".clue-foot")!.append(this.mergeChip);
     // #461 La carte sous la grille montre les tirets : la toucher ouvre la même saisie (au clavier : la pastille)
     this.mysteryBox.classList.add("typable");
@@ -1371,6 +1396,7 @@ export class Game {
   }
 
   private openMerge() {
+    this.settleHelp();
     if (this.merging || this.finished || this.frozen || this.mysteryFound || this.cardPending || this.hotfix) return;
     this.merging = true;
     this.mergeErr.textContent = "";
@@ -1510,6 +1536,7 @@ export class Game {
   }
 
   private type(ch: string) {
+    this.settleHelp();
     if (this.merging) {
       if (this.typed.length >= this.mergeSlots.length) return;
       this.typed += ch;
@@ -1549,6 +1576,7 @@ export class Game {
   }
 
   private backspace() {
+    this.settleHelp();
     if (this.merging) {
       if (!this.typed) return;
       this.typed = this.typed.slice(0, -1);
@@ -1594,7 +1622,7 @@ export class Game {
     if (this.lock?.word.cells.includes(cell.key)) this.lock.paint();
   }
 
-  /** #601 Mot encore verrouillé : ni lettre, ni commit, ni joker, et rien ne se paie. */
+  /** #601 Mot encore verrouillé : ni lettre, ni commit, ni aide, et rien ne se paie. */
   private refused() {
     if (!this.lock?.closed(this.words[this.current.word])) return false;
     this.lock.refuse();
@@ -1621,6 +1649,7 @@ export class Game {
 
   /** Validation explicite (bouton ou Entrée) : c'est le seul moment où une erreur peut être comptée. */
   private validate() {
+    this.settleHelp();
     if (this.merging) return this.nudge(); // « commit » ne sert pas au merge final
     if (this.finished || this.frozen || this.cardPending) return;
     if (this.hotfix?.exam?.check === "all") return this.commitAll();
@@ -1681,6 +1710,7 @@ export class Game {
     this.errors++;
     this.streak = 0;
     this.topRun = 0;
+    this.seriesPaid = false;
     this.score -= penalty;
     this.refreshStats(delay);
     this.refreshCascade(); // #497 la pastille montre le bonus au nouveau combo
@@ -1695,37 +1725,24 @@ export class Game {
     const anyRevealed = w.cells.some((c) => this.cells.get(c)!.revealed);
     if (THEMES.some((t) => t.id === w.theme)) {
       unlockNotion(w.theme, w.answer); // la fiche de ce mot devient consultable
-      // #176 Historique par mot : trouvé seul, avec un jeton, ou révélé
+      // #176 Historique par mot : trouvé seul, avec un debug, ou révélé
       // #550 « Copie à corriger » : le mot était déjà écrit, il ne prouve rien de plus
       if (!this.hotfix?.exam?.prefill) recordWord(w.theme, w.answer, mode === "revealed" ? "revealed" : w.tokenUsed || anyRevealed ? "token" : "solo", w.wordErrors ?? 0);
     }
     checkPromotion(); // #170 monter en grade, tout de suite après le mot
     let pts = 0;
-    if (mode === "revealed") {
-      this.streak = 0;
-      this.topRun = 0;
-    } else {
+    // #671 Une aide ne casse plus le combo : la série continue, seuls les points du mot baissent
+    this.streak++;
+    this.bestStreak = Math.max(this.bestStreak, this.streak);
+    if (mode === "normal") {
       const base = wordBase(w.answer.length, this.grid.level);
-      if (anyRevealed) {
-        this.streak = 0;
-        this.topRun = 0;
-        pts = Math.round(base / 2);
-      } else {
-        this.streak++;
-        this.bestStreak = Math.max(this.bestStreak, this.streak);
-        pts = Math.round(base * this.multiplier());
-        // #128 #633 Tenir git push --force pendant 4 mots rend un jeton de debug
-        if (!this.hotfix?.exam && this.multiplier() >= SCORE.combo[SCORE.combo.length - 1] && ++this.topRun >= COMBO_TOKEN_WORDS) {
-          this.topRun = 0;
-          this.comboReward();
-        }
-      }
+      pts = Math.round(anyRevealed ? base / 2 : base * this.multiplier());
     }
-    // #481 Cascade : un bonus selon le nombre de mots déjà trouvés que celui-ci relie (jamais pour un mot révélé).
-    // #497 × le combo du mot : ×1 pour un mot aidé d'une lettre, dont le combo vient de repartir à zéro.
+    const earned = !this.hotfix?.exam && this.streak >= GOAL && this.seriesReward();
+    // #481 Cascade : un bonus selon le nombre de mots déjà trouvés que celui-ci relie (jamais pour un mot révélé), × le combo (#497)
     const links = mode === "revealed" ? [] : (this.cascade?.links(w) ?? []);
     const linkMult = this.multiplier();
-    if (this.hotfix?.exam) pts = 0; // #550 ni points ni jetons
+    if (this.hotfix?.exam) pts = 0; // #550 ni points ni debugs
     const linkPts = this.hotfix?.exam ? 0 : cascadePoints(links.length, linkMult);
     this.score += pts + linkPts;
     // #449 Les points volent : le score affiché ne monte qu'à l'arrivée des icônes
@@ -1744,22 +1761,22 @@ export class Game {
     this.pipe?.set(this.words.filter((x) => x.solved).length, true);
     const freed = this.lock?.word === w;
     this.resolveConflict(w, freed);
-    const end = mode === "revealed" ? 0 : this.pipeline(w, -1, pts);
+    const end = this.pipeline(w, -1, pts);
     if (freed) this.lock!.join(end);
-    const lockNews = this.lock?.found(w, mode !== "revealed" && !reducedMotion());
+    const lockNews = this.lock?.found(w, !reducedMotion());
     // #144 L'icône merge remplace le ✓ de la pipeline, case par case, et reste dans le coin
-    const still = mode === "revealed" || reducedMotion();
+    const still = reducedMotion();
     w.cells.forEach((key, i) => this.mergeIcon(this.cells.get(key)!, still ? null : i * STEP + RUN - 40));
-    if (mode !== "revealed") {
-      vibrate(25);
-      this.pipeSounds(w.cells.length);
-      sound.sfx("ok", end, this.streak);
-    }
+    vibrate(25);
+    this.pipeSounds(w.cells.length);
+    sound.sfx("ok", end, this.streak);
     this.lightCircuit(end);
     this.refreshStats(end);
     const cascadeMs = this.cascade?.play(w, links, end, linkMult) ?? 0;
     this.paintMystery();
-    if (mode === "normal" && !this.hotfix) this.playDeps(w, anyRevealed, cascadeMs);
+    const giftsMs = mode === "normal" && !this.hotfix ? this.playDeps(w, anyRevealed, cascadeMs) : 0;
+    if (earned) this.earnDebug(w, Math.max(end, giftsMs));
+    this.nearDebug(end);
     this.emit({ type: "solved", index: w.index, revealed: mode === "revealed" });
 
     if (this.hotfix) {
@@ -1830,11 +1847,14 @@ export class Game {
     return { top, bottom: getComputedStyle(this.typing).position === "fixed" ? this.typing.getBoundingClientRect().top : window.innerHeight };
   }
 
-  /** Après un mot juste : les cases dorées réagissent, puis une lettre part (trois au passage à ×3) sans attendre la cascade. */
-  private playDeps(w: WordState, helped: boolean, cascadeMs: number) {
+  /**
+   * Après un mot juste : les cases dorées réagissent, puis une lettre part (trois au passage à ×3) sans attendre la cascade.
+   * Renvoie le moment où la dernière lettre est bien partie (ms).
+   */
+  private playDeps(w: WordState, helped: boolean, cascadeMs: number): number {
     const still = reducedMotion();
     this.goldHits(w, still);
-    if (helped || !this.opts.aids) return;
+    if (helped || !this.opts.aids) return 0;
     this.quietUntil = performance.now() + (still ? 0 : cascadeMs);
     const count = giftsFor(this.streak), speed = count > 1 ? 1 : CHERRY_SPEED;
     const { lock } = this.grid;
@@ -1846,6 +1866,7 @@ export class Game {
       served.push(pick.word);
       this.cherry(w, pick, still ? 0 : CHERRY_AT + (i * LAND_MS) / speed, still, speed, arrivalPitch(this.streak, i));
     }
+    return still || !served.length ? 0 : CHERRY_AT + ((served.length - 1) * LAND_MS) / speed + 400;
   }
 
   /** #655 Ce mot n'a plus qu'une case vide, grâce à une lettre offerte : le signal attend qu'elle soit à l'écran. */
@@ -1942,19 +1963,57 @@ export class Game {
     else light();
   }
 
-  /** #277 Série tenue à ×3 : un jeton par grille (sous le plafond de 5), ensuite +100 points. */
-  private comboReward() {
-    const r = comboReward(this.tokens, this.comboTokenGiven);
-    this.comboTokenGiven = true;
-    if (r === "token") {
+  /** #277 #671 Un mot de plus à ×3 : un ◆ par grille (sous le plafond de 5) dès le premier, ensuite +100 points tous les 4 mots. Vrai si le ◆ est gagné. */
+  private seriesReward(): boolean {
+    const s = seriesStep({ run: this.topRun, paid: this.seriesPaid, given: this.comboTokenGiven }, this.tokens);
+    this.topRun = s.run;
+    this.seriesPaid = s.paid;
+    this.comboTokenGiven = s.given;
+    if (s.reward === "token") {
       this.tokens++;
-      this.tokenEarned = true;
-      this.emit({ type: "token" });
-      return;
+      this.gems.hold();
+      return true;
     }
-    this.score += TOKEN_POINTS;
-    this.pointsMsg = r === "full" ? `◆ plein · +${TOKEN_POINTS}` : `série tenue · +${TOKEN_POINTS}`;
+    if (s.reward) {
+      this.score += TOKEN_POINTS;
+      this.pointsMsg = s.reward === "full" ? `5 debugs ◆ en main · +${TOKEN_POINTS}` : `série tenue · +${TOKEN_POINTS}`;
+    }
+    return false;
   }
+
+  private road() {
+    return this.hotfix?.exam ? null : roadToToken(this.streak, this.comboTokenGiven, this.tokens);
+  }
+
+  private paintDebugs() {
+    this.gems.paint(this.tokens - this.cashed, this.road());
+  }
+
+  /** #671 Le ◆ de la grille : il part du mot dans `delay` ms, après les lettres offertes, et rejoint son emplacement. */
+  private earnDebug(w: WordState, delay: number) {
+    window.setTimeout(() => {
+      if (!this.root.isConnected) return;
+      const from = this.cells.get(w.cells[w.cells.length - 1])!.el;
+      void this.gems.earn(from, () => this.tokens, () => {
+        this.paintDebugs();
+        sound.sfx("token");
+        vibrate([20, 40, 30]);
+        this.debugBubble(["+1 debug ", gemIcon()], EARN_BUBBLE_MS, this.tokens - 1);
+        // l'infobulle de la première fois attend que la bulle ait été lue
+        window.setTimeout(() => this.root.isConnected && this.emit({ type: "token" }), EARN_BUBBLE_MS);
+      });
+    }, reducedMotion() ? 0 : delay);
+  }
+
+  /** #671 3e mot d'affilée : ce qu'il reste à enchaîner. Le tutoriel a déjà ses bulles. */
+  private nearDebug(delay: number) {
+    const near = () => this.road() === GOAL - 2;
+    if (this.opts.tokens !== undefined || !near()) return;
+    window.setTimeout(() => {
+      if (this.root.isConnected && !this.finished && near()) this.debugBubble(["Encore 2 mots pour un ", h("span", { class: "sr-only" }, "debug"), gemIcon()], NEAR_BUBBLE_MS);
+    }, delay);
+  }
+
   /** Message de la jauge pour des points de combo, montré avec le reste du combo. */
   private pointsMsg = "";
 
@@ -2076,24 +2135,37 @@ export class Game {
     this.say(msg);
   }
 
-  // ───────────────────────────── jetons de debug
+  // ───────────────────────────── debugs ◆
 
-  private spend(cost: number): boolean {
-    if (this.finished) return false;
-    if (this.tokens < cost) {
-      this.showToast(`<span class="danger">Plus assez de jetons de debug.</span>`);
-      return false;
-    }
-    if (!testFlag("infinite-tokens")) this.tokens -= cost;
-    this.refreshStats();
+  /** #671 Une aide payée dont le ◆ vole encore vers le mot. */
+  private pendingHelp?: { cost: number; act: () => void };
+
+  /** Paie une aide : les ◆ volent vers `to`, puis l'aide agit. */
+  private spend(cost: number, to: HTMLElement, help: () => void) {
+    if (this.finished) return;
+    if (this.tokens < cost) return this.showToast(`<span class="danger">Plus assez de debugs ◆.</span>`);
+    const had = this.tokens;
+    const paid = testFlag("infinite-tokens") ? 0 : cost;
+    this.tokens -= paid;
     sound.sfx("dbg");
-    return true;
+    const pending = { cost: paid, act: help };
+    this.pendingHelp = pending;
+    this.refreshStats();
+    this.gems.spend(cost, had, to, () => this.pendingHelp === pending && this.settleHelp());
+  }
+
+  /** L'aide en vol agit tout de suite : le joueur continue de jouer sans attendre l'animation, et la grille n'a pas changé entre-temps. */
+  private settleHelp() {
+    const pending = this.pendingHelp;
+    this.pendingHelp = undefined;
+    pending?.act();
   }
 
   // ───────────────────────────── #544 outils du mode test (site develop) : de vraies résolutions, donc de vrais effets
 
   /** Résout le prochain mot comme s'il avait été tapé juste (combo, cascade). */
   testSolveWord() {
+    this.settleHelp();
     if (this.finished || this.frozen) return;
     const from = this.current.word;
     const w = [...this.words.slice(from), ...this.words.slice(0, from)].find((x) => !x.solved && !this.lock?.closed(x));
@@ -2115,35 +2187,51 @@ export class Game {
     this.testMerge();
   }
 
-  /** Joker « Lettre » ; aussi appelé par le tutoriel git init. */
+  /** Aide « Lettre » ; aussi appelé par le tutoriel git init. */
   revealLetter() {
+    this.settleHelp();
     if (this.refused()) return;
     const cell = this.cells.get(this.current.cell)!;
     if (this.isLocked(cell.key)) return this.showToast("Cette case est déjà validée : sélectionne-en une autre.");
-    if (!this.spend(TOKEN_COST.letter)) return;
+    this.spend(TOKEN_COST.letter, cell.el, () => this.putLetter(cell));
+  }
+
+  private putLetter(cell: Cell) {
+    if (this.isLocked(cell.key)) return this.refund(TOKEN_COST.letter);
     for (const w of this.words) if (!w.solved && w.cells.includes(cell.key)) w.tokenUsed = true;
     cell.value = cell.answer;
     cell.revealed = true;
     cell.state = "revealed";
     this.paintCell(cell);
     this.emit({ type: "reveal" });
-    this.refreshCascade(); // #497 mot aidé : sa cascade repasse à ×1
     const before = this.current.word;
     this.afterChange(cell);
-    if (!this.finished && this.current.word === before) this.step(1);
+    if (!this.finished && this.current.word === before && this.current.cell === cell.key) this.step(1);
   }
 
-  /** #443 Linter : juste ou faux sur les lettres tapées, sans erreur comptée ni combo cassé. Un jeton, ou des points sans jeton. */
+  /** Une lettre offerte est arrivée dans la case pendant le vol : l'aide ne sert plus à rien, le ◆ revient. */
+  private refund(cost: number) {
+    if (!testFlag("infinite-tokens")) this.tokens = Math.min(TOKEN_CAP, this.tokens + cost);
+    this.refreshStats();
+  }
+
+  /** #443 Linter : juste ou faux sur les lettres tapées, sans erreur comptée ni combo cassé. */
   private lintCurrent() {
+    this.settleHelp();
     if (this.finished || this.refused()) return;
     const w = this.words[this.current.word];
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
-    const typed = w.cells.map((c) => this.cells.get(c)!).filter((c) => c.value && !this.isLocked(c.key));
-    if (!typed.length) return this.showToast("Remplis au moins une lettre avant de linter.");
-    const price = lintPrice(this.tokens, Boolean(this.hotfix), this.multiplier());
-    if (price.tokens > this.tokens) return this.showToast(`<span class="danger">Plus assez de jetons de debug.</span>`);
-    if (!testFlag("infinite-tokens")) this.tokens -= price.tokens;
-    this.score -= price.points;
+    if (!this.typedCells(w).length) return this.showToast("Remplis au moins une lettre avant de linter.");
+    this.spend(TOKEN_COST.lint, this.cells.get(w.cells[0])!.el, () => this.runLint(w));
+  }
+
+  private typedCells(w: WordState) {
+    return w.cells.map((c) => this.cells.get(c)!).filter((c) => c.value && !this.isLocked(c.key));
+  }
+
+  private runLint(w: WordState) {
+    const typed = this.typedCells(w);
+    if (!typed.length) return this.refund(TOKEN_COST.lint);
     w.tokenUsed = true;
     let wrong = 0;
     for (const c of typed) {
@@ -2153,18 +2241,20 @@ export class Game {
     }
     this.scan(w, typed, wrong === 0);
     this.emit({ type: "lint" });
-    if (!reducedMotion()) this.fx.float(price.points ? `−${price.points}` : `−◆${price.tokens}`, "#ff7b72", this.lintCostFrom(w), price.points ? this.stats.score : this.stats.tokens, 900);
-    this.refreshStats(price.points && !reducedMotion() ? 1900 : 0);
     const msg = wrong ? `${wrong} lettre${wrong > 1 ? "s" : ""} en conflit.` : "Aucune erreur dans ce que tu as tapé.";
     this.showToast(wrong ? `<span class="danger">${msg}</span>` : msg);
     this.say(msg);
   }
 
   private revealWord() {
+    this.settleHelp();
     if (this.refused()) return;
     const w = this.words[this.current.word];
     if (w.solved) return this.showToast("Ce mot est déjà validé.");
-    if (!this.spend(TOKEN_COST.word)) return;
+    this.spend(TOKEN_COST.word, this.cells.get(w.cells[0])!.el, () => this.fillWord(w));
+  }
+
+  private fillWord(w: WordState) {
     for (const key of w.cells) {
       const c = this.cells.get(key)!;
       if (c.value !== c.answer) {
@@ -2285,6 +2375,7 @@ export class Game {
   }
 
   private guessMystery(raw: string) {
+    this.settleHelp();
     if (this.finished) return;
     if (this.mysteryFound) return this.showToast("Merge final déjà trouvé : termine la grille !");
     const guess = normalize(raw);
@@ -2364,8 +2455,12 @@ export class Game {
     this.finished = true;
     const durationMs = this.elapsedMs();
     this.opts.duel?.stop();
+    // Les ◆ gardés sont déjà dans le score ; l'affichage les compte un par un
+    const kept = reducedMotion() ? 0 : this.tokens;
     this.score += this.tokens * SCORE.tokenLeft;
     this.score = Math.max(0, this.score);
+    this.inFlight += Math.min(this.score, kept * SCORE.tokenLeft);
+    if (kept) endAfter = Math.max(endAfter, CASH_AT_MS + 500 + kept * CASH_STEP_MS + 900); // le total reste lisible un instant
     this.refreshStats();
     const stars = 1 + (this.errors <= maxErrors(this.words.length) ? 1 : 0) + (this.mysteryEarly ? 1 : 0);
     // #142 La partie est vraiment finie (grille complète et merge final trouvé) : mise en production, puis l'écran de fin
@@ -2374,6 +2469,10 @@ export class Game {
       if (this.showEnd !== end) return;
       this.showEnd = null;
       this.closeCard();
+      // Animation passée ou finie : le HUD de la grille relue montre le total
+      this.cashed = this.tokens;
+      this.paintDebugs();
+      this.land(this.inFlight);
       this.onFinish({ score: this.score, stars, errors: this.errors, tokensLeft: this.tokens, mysteryEarly: this.mysteryEarly, bestStreak: this.bestStreak, durationMs, mysteryMs: this.mysteryMs, wordTimesMs: [...this.wordTimesMs] });
     };
     this.showEnd = end;
@@ -2397,6 +2496,38 @@ export class Game {
     this.deployWait = undefined;
     this.say("Deployed to production : partie terminée.");
     this.revealAboveKeyboard(banner);
+    if (reducedMotion()) this.cashIn(banner);
+    else this.fx.later(CASH_AT_MS, () => this.cashIn(banner));
+  }
+
+  /** #671 Les ◆ gardés éclatent un par un, +100 chacun. Animations réduites : le total tout de suite. */
+  private cashIn(banner: HTMLElement) {
+    const kept = this.tokens;
+    if (!kept || !banner.isConnected) return;
+    const still = reducedMotion();
+    const row = gemRow(), sum = h("strong", {}, `+${still ? kept * SCORE.tokenLeft : 0}`);
+    paintGems(row, kept);
+    const line = h("div", { class: "dp-gems" }, row, h("span", {}, kept > 1 ? "debugs gardés" : "debug gardé"), sum);
+    banner.after(line);
+    this.revealAboveKeyboard(line);
+    if (still) return;
+    for (let i = 0; i < kept; i++)
+      this.fx.later(500 + i * CASH_STEP_MS, () => {
+        if (!line.isConnected) return;
+        const gem = row.children[kept - 1 - i];
+        burst(gem, 9);
+        floatText(gem, `+${SCORE.tokenLeft}`);
+        paintGems(row, kept - 1 - i);
+        replay(gem, "gem-out");
+        sum.textContent = `+${(i + 1) * SCORE.tokenLeft}`;
+        replay(sum, "sum-pop");
+        sound.sfx("ok", 0, i + 1);
+        vibrate(20);
+        this.cashed = i + 1;
+        this.paintDebugs();
+        this.land(SCORE.tokenLeft);
+        this.bumpScore();
+      });
   }
 
   // ───────────────────────────── infobulles de la barre du haut (#310)
@@ -2408,7 +2539,7 @@ export class Game {
   private hudTipData(kind: string): HudTip {
     switch (kind) {
       case "combo": return comboTip(this.multiplier());
-      case "tokens": return tokensTip(this.tokens);
+      case "tokens": return tokensTip(this.tokens, this.streak, this.comboTokenGiven);
       case "errors": return errorsTip(this.errors);
       default: return scoreTip(this.score);
     }
@@ -2493,11 +2624,11 @@ export class Game {
     this.hudBump(delay); // avant comboFx, qui oublie la série précédente
     this.tweenScore(delay);
     this.comboFx(delay);
-    this.tokenSlots = Math.max(this.tokenSlots, this.rules.tokens, this.tokens);
-    this.stats.tokens.textContent = "◆".repeat(this.tokens) + "◇".repeat(this.tokenSlots - this.tokens) || "—";
+    if (delay) window.setTimeout(() => this.paintDebugs(), delay);
+    else this.paintDebugs();
     this.stats.errors.textContent = String(this.errors);
     this.refreshHudTip();
-    this.debug.refresh(this.tokens, this.finished, this.multiplier());
+    this.debug.refresh(this.tokens, this.finished);
   }
 
   // ───────────────────────────── animations
@@ -2514,7 +2645,6 @@ export class Game {
       }, d);
     };
     if (this.score !== prev.score) bump(this.stats.score.parentElement!, delay);
-    if (prev.tokens >= 0 && this.tokens !== prev.tokens) bump(this.stats.tokens.parentElement!);
     if (this.errors > prev.errors) {
       const chip = this.stats.errors.parentElement!;
       bump(chip);
@@ -2525,7 +2655,7 @@ export class Game {
         window.setTimeout(() => f.remove(), 1100);
       }
     }
-    this.hudPrev = { score: this.score, tokens: this.tokens, errors: this.errors };
+    this.hudPrev = { score: this.score, errors: this.errors };
   }
 
   /** Le score affiché défile jusqu'à la vraie valeur. */
@@ -2616,16 +2746,7 @@ export class Game {
       const tier = Object.keys(COMBO_TIERS).map(Number).filter((m) => this.multiplier() >= m).length; // 0 à 4
       for (let i = 0; i <= 4; i++) stat.classList.toggle(`t${i}`, i === tier);
     };
-    if (this.tokenEarned) {
-      this.tokenEarned = false;
-      window.setTimeout(() => {
-        this.flashGauge(`git push --force tenu ${COMBO_TOKEN_WORDS} mots : +1 jeton ◆`, "tok");
-        const t = this.stats.tokens;
-        t.classList.remove("tok-gain");
-        void t.offsetWidth;
-        t.classList.add("tok-gain");
-      }, reducedMotion() ? 0 : delay);
-    }
+    const bonusTold = Boolean(this.pointsMsg); // #671 main pleine au 5e mot : son message passe avant « combo ×3 »
     if (this.pointsMsg) {
       const msg = this.pointsMsg;
       this.pointsMsg = "";
@@ -2688,7 +2809,7 @@ export class Game {
         this.gauge.tier.classList.remove("pop");
         void this.gauge.tier.offsetWidth;
         this.gauge.tier.classList.add("pop");
-        this.flashGauge(`combo ×${this.multiplier()}`, "up");
+        if (!bonusTold) this.flashGauge(`combo ×${this.multiplier()}`, "up");
         this.emit({ type: "tier", mult: this.multiplier() });
       }, reducedMotion() ? 0 : delay);
     } else apply();
@@ -2822,12 +2943,6 @@ export class Game {
     stamp.style.setProperty("--from", String(Math.max(1, Math.min(2.6, room / sw))));
     stamp.style.animationDelay = `${ms + 200}ms, ${ms + 1700}ms`;
     this.fx.later(ms + 2100, () => stamp.remove());
-  }
-
-  /** Départ du prix du linter : au-dessus du milieu du mot. */
-  private lintCostFrom(w: WordState) {
-    const box = this.fx.union(w.cells.map((c) => this.cells.get(c)!.el));
-    return { x: Math.max(0, (box.left + box.right) / 2 - 20), y: box.top - 4 };
   }
 
   /** #449 Icônes Git du mot jusqu'au score. */

@@ -1,4 +1,4 @@
-// #173 Mode Hotfix : règles pures (planning des incidents, chrono, SLA, jetons, grille générée).
+// #173 Mode Hotfix : règles pures (planning des incidents, chrono, SLA, debugs, grille générée).
 // Aucun import, aucune API du navigateur : ce module est testé tel quel par `node --test` (scripts/lib/hotfix.test.mjs).
 
 /** Chrono de départ selon le niveau d'origine (secondes). */
@@ -27,7 +27,7 @@ export function slaFor(seconds: number): "P1" | "P2" | "P3" {
   return seconds <= 60 ? "P1" : seconds <= 90 ? "P2" : "P3";
 }
 
-/** Jetons de debug d'un hotfix : 0 avant Alternant·e, puis +1 par grade, 3 au plus. */
+/** Debugs ◆ d'un hotfix : 0 avant Alternant·e, puis +1 par grade, 3 au plus. */
 export const hotfixTokens = (gradeIndex: number) => (gradeIndex < HOTFIX_GRADE ? 0 : Math.min(3, gradeIndex));
 
 /** Le mode est ouvert à partir du grade Alternant·e (2e grade). */
