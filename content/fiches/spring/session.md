@@ -1,8 +1,8 @@
 ---
 mot: SESSION
 titre: Session
-niveau: 2
-voir_aussi: [PRINCIPAL, STATELESS, TOKEN]
+niveau: 1
+voir_aussi: [TOKEN]
 docs:
   - titre: Spring Security – Session Management
     url: https://docs.spring.io/spring-security/reference/servlet/authentication/session-management.html

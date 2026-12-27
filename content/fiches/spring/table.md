@@ -2,7 +2,7 @@
 mot: TABLE
 titre: Table
 niveau: 1
-voir_aussi: [ENTITY, JPA, HIBERNATE]
+voir_aussi: [ENTITY, JPA]
 docs:
   - titre: Spring Boot – SQL Databases
     url: https://docs.spring.io/spring-boot/reference/data/sql.html

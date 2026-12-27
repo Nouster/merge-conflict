@@ -2,7 +2,7 @@
 mot: CONTENTION
 titre: Contention
 niveau: 3
-voir_aussi: [DEADLOCK, POOL, ISOLATION]
+voir_aussi: [ISOLATION]
 docs:
   - titre: PostgreSQL – Explicit Locking
     url: https://www.postgresql.org/docs/current/explicit-locking.html

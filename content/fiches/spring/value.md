@@ -2,7 +2,7 @@
 mot: VALUE
 titre: "@Value"
 niveau: 1
-voir_aussi: [PROPERTIES, YAML, ENVIRONNEMENT]
+voir_aussi: [YAML]
 docs:
   - titre: Spring Framework – @Value
     url: https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/value-annotations.html

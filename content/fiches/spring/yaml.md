@@ -2,7 +2,7 @@
 mot: YAML
 titre: YAML
 niveau: 1
-voir_aussi: [PROPERTIES, PROFIL, VALUE]
+voir_aussi: [VALUE]
 docs:
   - titre: Spring Boot – Working with YAML
     url: https://docs.spring.io/spring-boot/reference/features/external-config.html

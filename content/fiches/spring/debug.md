@@ -1,8 +1,8 @@
 ---
 mot: DEBUG
 titre: Debug
-niveau: 3
-voir_aussi: [AUTOCONFIG, FAILURE, CONDITIONAL]
+niveau: 1
+voir_aussi: [CONDITIONAL]
 docs:
   - titre: Spring Boot – Auto-configuration report
     url: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html#using.auto-configuration.troubleshooting

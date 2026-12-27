@@ -1,8 +1,8 @@
 ---
 mot: SCOPE
 titre: Scope
-niveau: 2
-voir_aussi: [SINGLETON, PROTOTYPE, REQUEST, CYCLE]
+niveau: 1
+voir_aussi: [SINGLETON, REQUEST, CYCLE]
 docs:
   - titre: Spring Framework – Bean Scopes
     url: https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html

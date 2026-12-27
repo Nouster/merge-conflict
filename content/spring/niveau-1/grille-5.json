@@ -4,7 +4,6 @@
   "title": "Données",
   "branch": "feat/donnees",
   "seed": 1,
-  "dense": true,
   "mystery": {
     "answer": "ORM",
     "clue": "Outil qui traduit objets Java en lignes de table, et inversement.",
@@ -12,88 +11,294 @@
   },
   "words": [
     {
-      "answer": "JPA",
-      "clue": "Spécification Java qui décrit comment ranger des objets dans une base relationnelle.",
-      "alt": ["Sigle de la norme Java de persistance, devenue Jakarta Persistence."],
-      "fact": "Depuis Jakarta EE 9, ses classes sont dans `jakarta.persistence` et plus `javax.persistence`."
+      "answer": "RELOAD",
+      "clue": "Relire une donnée depuis la base pour remplacer la copie en mémoire",
+      "alt": [
+        "Action qui recharge une entité depuis la base, par exemple avec EntityManager.refresh"
+      ],
+      "fact": "Dans une même session, une entité déjà chargée n'est pas relue depuis la base."
     },
     {
-      "answer": "ENTITY",
-      "clue": "Classe annotée dont chaque objet correspond à une ligne d'une table.",
-      "alt": ["`@___ class Chat { @Id Long id; }` : classe suivie par JPA."],
-      "fact": "Elle a besoin d'un constructeur sans paramètre et d'un champ `@Id` : JPA ne devine pas sa clé."
+      "answer": "MANAGER",
+      "clue": "Gestionnaire d'entités JPA : il suit leur état et les envoie en base",
+      "alt": [
+        "Interface centrale pour persister, chercher et supprimer des entités"
+      ],
+      "fact": "Avec @PersistenceContext, Spring injecte un outil JPA dans une classe."
     },
     {
-      "answer": "REPOSITORY",
-      "clue": "Interface qui donne `save`, `findById`… sans écrire de SQL, générée par Spring Data.",
-      "alt": ["`ChatRepo extends Jpa___<Chat, Long>` : l'interface aux méthodes toutes faites."],
-      "fact": "Tu n'écris jamais la classe qui l'implémente : Spring la fabrique au démarrage."
+      "answer": "STORE",
+      "clue": "Espace de stockage où les données sont conservées pour être relues plus tard",
+      "alt": [
+        "Magasin de données, qu'il soit une base, un fichier ou un cache"
+      ],
+      "fact": "Redis peut servir de magasin clé-valeur, en mémoire et très rapide."
     },
     {
-      "answer": "CRUD",
-      "clue": "Les quatre opérations de base sur des données : créer, lire, mettre à jour, supprimer.",
-      "alt": ["`POST` crée, `GET` lit, `PUT` modifie, `DELETE` supprime : à ces quatre actions."],
-      "fact": "Un écran de gestion (liste, formulaire, suppression) n'est le plus souvent que ces quatre actions."
+      "answer": "BANNER",
+      "clue": "Dessin en lettres qui s'affiche dans la console au démarrage de l'application.",
+      "alt": [
+        "Un fichier `___.txt` dans `resources` le remplace par le tien."
+      ],
+      "fact": "Le dessin par défaut affiche la version de Boot utilisée : pratique pour la repérer d'un coup d'œil."
     },
     {
-      "answer": "DATASOURCE",
-      "clue": "Objet qui sait ouvrir des connexions vers la base, configuré par `spring.___.url`.",
-      "alt": ["Fournit les connexions JDBC à la base, souvent avec un pool, dans le conteneur."],
-      "fact": "Boot en crée une tout seul dès que la base est déclarée dans la configuration."
+      "answer": "VALUE",
+      "clue": "Annotation qui lit une clé du fichier de config et la place dans un champ.",
+      "alt": [
+        "`@___(\"${app.nom}\") String nom;` lit la clé `app.nom`."
+      ],
+      "fact": "On peut donner un défaut : `${app.nom:Inconnu}` s'utilise si la clé est absente."
     },
     {
-      "answer": "HIBERNATE",
-      "clue": "Fournisseur JPA le plus courant : il traduit les entités en requêtes SQL.",
-      "alt": ["`spring-boot-starter-data-jpa` l'amène : c'est lui qui écrit le SQL."],
-      "fact": "Créé par Gavin King vers 2001 pour alléger l'accès aux bases en Java."
+      "answer": "LEVEL",
+      "clue": "Réglage d'isolation d'une transaction, plus ou moins strict face aux autres",
+      "alt": [
+        "Valeur comme READ_COMMITTED ou SERIALIZABLE qui fixe l'isolation transactionnelle"
+      ],
+      "fact": "READ_COMMITTED est un réglage fréquent, plus permissif que SERIALIZABLE."
+    },
+    {
+      "answer": "EMBEDDED",
+      "clue": "Base de données lancée dans le même processus que l'application",
+      "alt": [
+        "Base légère, comme H2, idéale pour les tests et le développement"
+      ],
+      "fact": "Spring Boot configure automatiquement H2 quand il est sur le classpath."
     },
     {
       "answer": "TABLE",
       "clue": "Grille de lignes et de colonnes d'une base relationnelle ; une entité s'y range.",
-      "alt": ["`CREATE ___ chat (id BIGINT, nom VARCHAR(50));`"],
+      "alt": [
+        "`CREATE ___ chat (id BIGINT, nom VARCHAR(50));`"
+      ],
       "fact": "Hibernate peut la créer depuis tes entités, mais en production on préfère des scripts de migration."
     },
     {
-      "answer": "SERVICE",
-      "clue": "Couche des règles métier, entre le contrôleur et l'accès aux données.",
-      "alt": ["Il appelle le repository et ne sait rien de HTTP."],
-      "fact": "Il peut être appelé par un contrôleur, mais aussi par une tâche planifiée ou un message."
+      "answer": "ABSTRACT",
+      "clue": "Qualifie une classe qui ne peut pas être instanciée et sert de modèle à d'autres",
+      "alt": [
+        "Modificateur Java d'une classe ou méthode, à implémenter dans les sous-classes"
+      ],
+      "fact": "Une méthode abstraite n'a pas de corps et doit être redéfinie."
     },
     {
-      "answer": "INJECTION",
-      "clue": "`UnsatisfiedDependencyException` : cette opération du conteneur échoue, faute de bean.",
-      "alt": ["« Parameter 0 of constructor required a bean » : l'erreur vient de cette étape."],
-      "fact": "Le message nomme la dépendance manquante : lis-le, il indique presque toujours la cause."
+      "answer": "FOLDER",
+      "clue": "Répertoire où Flyway cherche ses scripts de migration, souvent db/migration",
+      "alt": [
+        "Entrée d'un système de fichiers qui regroupe d'autres entrées"
+      ],
+      "fact": "Flyway lit par défaut les scripts situés sous classpath:db/migration."
     },
     {
-      "answer": "JSON",
-      "clue": "`@RequestBody Chat chat` : Spring convertit ce format texte en objet.",
-      "alt": ["`{ \"id\": 1, \"nom\": \"Felix\" }` : ce que renvoie `GET /chats/1`."],
-      "fact": "Les dates n'y ont pas de type : on les écrit en texte, souvent au format ISO `2026-12-19`."
+      "answer": "CREATE",
+      "clue": "Action CRUD qui ajoute une nouvelle ligne en base",
+      "alt": [
+        "Opération qui insère un enregistrement pour la première fois, par exemple avec save"
+      ],
+      "fact": "Dans CRUD, les quatre opérations sont lire, créer, mettre à jour et supprimer."
     },
     {
-      "answer": "CONTROLLER",
-      "clue": "Il reçoit l'appel, demande au service et renvoie la réponse HTTP. Rien de plus.",
-      "alt": ["Fin mince : il traduit HTTP vers le service, puis le résultat vers HTTP."],
-      "fact": "Un contrôleur « mince » est plus facile à tester : la logique vit dans le service."
+      "answer": "FINAL",
+      "clue": "Mot-clé Java qui empêche de redéfinir ou de dériver une classe ou une méthode",
+      "alt": [
+        "Modificateur qui rend une variable constante après son initialisation"
+      ],
+      "fact": "Une classe verrouillée ne peut pas avoir de sous-classe."
     },
     {
-      "answer": "COMPONENT",
-      "clue": "« required a bean of type… » : ajoute `@___` sur la classe pour la déclarer.",
-      "alt": ["`@Repository`, `@Service` et `@Controller` sont tous construits sur lui."],
-      "fact": "Les interfaces de repository n'en ont pas besoin : Spring Data les détecte lui-même."
+      "answer": "COUNT",
+      "clue": "Fonction SQL d'agrégation qui renvoie le nombre de lignes d'un résultat",
+      "alt": [
+        "Méthode Spring Data qui renvoie un nombre plutôt qu'une liste d'entités"
+      ],
+      "fact": "Spring Data peut écrire une requête de comptage à partir du nom de la méthode."
     },
     {
-      "answer": "YAML",
-      "clue": "`datasource:` indenté sous `spring:` : le format de ce fichier de configuration.",
-      "alt": ["`.yml` ou `.___` : deux extensions possibles pour ce format."],
-      "fact": "Plusieurs profils peuvent cohabiter dans un seul fichier, séparés par `---`."
+      "answer": "UPDATE",
+      "clue": "Instruction SQL qui modifie des lignes existantes",
+      "alt": [
+        "Opération CRUD qui met à jour un enregistrement déjà présent en base"
+      ],
+      "fact": "En JPA, une entité modifiée est enregistrée au flush sans appel explicite."
     },
     {
-      "answer": "PROFIL",
-      "clue": "Activé en test, il remplace la base réelle par une base en mémoire sans toucher au code.",
-      "alt": ["`@___(\"dev\")` : réserve un bean à ce jeu de réglages."],
-      "fact": "Un profil `test` évite de dépendre d'une vraie base pendant les tests."
+      "answer": "DIALECT",
+      "clue": "Variante du SQL propre à un moteur de base, que Hibernate adapte",
+      "alt": [
+        "Réglage Hibernate qui adapte les requêtes au moteur de base utilisé"
+      ],
+      "fact": "Hibernate détecte souvent le moteur à partir de la connexion JDBC."
+    },
+    {
+      "answer": "TEST",
+      "clue": "Vérification automatique d'un comportement, lancée par JUnit ou Maven",
+      "alt": [
+        "Code de contrôle qui échoue si le résultat attendu n'est pas obtenu"
+      ],
+      "fact": "Maven exécute des vérifications automatiques avant de packager le projet."
+    },
+    {
+      "answer": "SCHEMA",
+      "clue": "Structure d'une base : tables, colonnes et contraintes, sans les données",
+      "alt": [
+        "Description formelle des tables et de leurs liens dans une base"
+      ],
+      "fact": "Flyway et Liquibase font évoluer la structure d'une base par versions."
+    },
+    {
+      "answer": "SEARCH",
+      "clue": "Retrouver des éléments selon des critères saisis, avec filtres et tri",
+      "alt": [
+        "Requête qui renvoie les résultats correspondant à un texte ou un filtre"
+      ],
+      "fact": "Un index sur la colonne recherchée accélère souvent ce type de requête."
+    },
+    {
+      "answer": "METRICS",
+      "clue": "Mesures chiffrées de l'état d'une application, comme le temps de réponse ou la mémoire",
+      "alt": [
+        "Indicateurs collectés en continu et exposés, par exemple via Actuator"
+      ],
+      "fact": "Micrometer est la bibliothèque de Spring Boot pour collecter des mesures."
+    },
+    {
+      "answer": "JOIN",
+      "clue": "Opération SQL qui combine les lignes de deux tables selon une condition",
+      "alt": [
+        "Clause SQL qui relie deux tables sur une clé commune"
+      ],
+      "fact": "Sans condition, relier deux tables produit toutes les combinaisons possibles de lignes."
+    },
+    {
+      "answer": "CENTRAL",
+      "clue": "Dépôt public par défaut de Maven où sont téléchargées les bibliothèques",
+      "alt": [
+        "Entrepôt en ligne des jars que Maven récupère quand le dépôt local ne les a pas"
+      ],
+      "fact": "Maven garde les bibliothèques téléchargées dans un dépôt local, souvent ~/.m2."
+    },
+    {
+      "answer": "LAYER",
+      "clue": "Étage d'une image Docker : seul celui dont le contenu change est reconstruit et renvoyé.",
+      "alt": [
+        "Jar découpé en tranches (dépendances, code) : Docker réutilise celles inchangées."
+      ],
+      "fact": "Les dépendances changent rarement, le code souvent : on les range dans des étages séparés."
+    },
+    {
+      "answer": "SQL",
+      "clue": "Langage standard pour interroger et modifier des bases relationnelles",
+      "alt": [
+        "Langage déclaratif de requêtes, avec SELECT, INSERT, UPDATE et DELETE"
+      ],
+      "fact": "Chaque moteur de base relationnelle a de légères variantes de syntaxe, appelées dialectes."
+    },
+    {
+      "answer": "ROUTE",
+      "clue": "Chemin d'URL associé à un traitement dans un contrôleur Spring",
+      "alt": [
+        "Règle qui dirige une requête HTTP vers le bon contrôleur ou service"
+      ],
+      "fact": "Une passerelle Spring Cloud Gateway déclare ses itinéraires en YAML ou en Java."
+    },
+    {
+      "answer": "CRUD",
+      "clue": "Les quatre opérations de base sur des données : créer, lire, mettre à jour, supprimer.",
+      "alt": [
+        "`POST` crée, `GET` lit, `PUT` modifie, `DELETE` supprime : à ces quatre actions."
+      ],
+      "fact": "Un écran de gestion (liste, formulaire, suppression) n'est le plus souvent que ces quatre actions."
+    },
+    {
+      "answer": "USER",
+      "clue": "Personne qui se connecte à l'application et dont les droits sont vérifiés",
+      "alt": [
+        "Entité représentant un compte, souvent stockée dans une table dédiée"
+      ],
+      "fact": "Spring Security s'appuie sur un objet de compte pour vérifier les droits."
+    },
+    {
+      "answer": "MYSQL",
+      "clue": "Moteur de base relationnelle open source très répandu chez les hébergeurs web",
+      "alt": [
+        "Base SQL libre, à brancher avec un pilote JDBC dédié"
+      ],
+      "fact": "Le pilote JDBC de cette base s'appelle Connector/J."
+    },
+    {
+      "answer": "RELEASE",
+      "clue": "Version publiée et figée d'une bibliothèque, qui ne change plus ensuite",
+      "alt": [
+        "Livraison officielle d'un logiciel, identifiée par un numéro de version"
+      ],
+      "fact": "Un SNAPSHOT Maven peut changer d'un téléchargement à l'autre, contrairement à une version figée."
+    },
+    {
+      "answer": "CREATED",
+      "clue": "Champ d'audit qui garde la date d'insertion d'une entité, posée une seule fois",
+      "alt": [
+        "Horodatage posé automatiquement à la première sauvegarde d'un enregistrement"
+      ],
+      "fact": "Avec @EnableJpaAuditing, Spring remplit les champs d'audit automatiquement."
+    },
+    {
+      "answer": "SAVE",
+      "clue": "Méthode Spring Data qui insère une entité ou met à jour celle qui existe",
+      "alt": [
+        "Opération qui persiste une entité, avec INSERT ou UPDATE selon son état"
+      ],
+      "fact": "Une entité avec identifiant nul est insérée, sinon elle est fusionnée."
+    },
+    {
+      "answer": "API",
+      "clue": "Interface de programmation qu'un composant expose pour être utilisé par d'autres",
+      "alt": [
+        "Contrat qui décrit comment appeler un service, souvent en HTTP et JSON"
+      ],
+      "fact": "Spring Boot peut générer une documentation des endpoints avec springdoc."
+    },
+    {
+      "answer": "DEFAULT",
+      "clue": "Valeur ou comportement utilisé quand rien n'est précisé explicitement",
+      "alt": [
+        "Réglage appliqué automatiquement si l'utilisateur ou le développeur n'en fournit pas"
+      ],
+      "fact": "Spring Boot démarre sur le port 8080 par défaut."
     }
+  ],
+  "layout": [
+    "6 5 across RELOAD",
+    "0 5 down MANAGER",
+    "14 0 across STORE",
+    "8 6 across BANNER",
+    "14 10 down VALUE",
+    "14 8 across LEVEL",
+    "6 6 down EMBEDDED",
+    "16 4 across TABLE",
+    "3 0 across ABSTRACT",
+    "12 8 down FOLDER",
+    "5 0 across CREATE",
+    "12 8 across FINAL",
+    "10 1 down COUNT",
+    "12 1 across UPDATE",
+    "10 4 down DIALECT",
+    "0 7 down TEST",
+    "1 0 across SCHEMA",
+    "1 0 down SEARCH",
+    "0 5 across METRICS",
+    "5 8 down JOIN",
+    "0 3 down CENTRAL",
+    "14 12 down LAYER",
+    "14 0 down SQL",
+    "17 8 across ROUTE",
+    "10 1 across CRUD",
+    "7 2 down USER",
+    "8 0 across MYSQL",
+    "8 11 down RELEASE",
+    "0 10 down CREATED",
+    "2 7 across SAVE",
+    "10 9 down API",
+    "10 6 across DEFAULT"
   ]
 }

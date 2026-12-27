@@ -2,7 +2,7 @@
 mot: TOKEN
 titre: Jeton
 niveau: 2
-voir_aussi: [HEADER, STATELESS, SESSION]
+voir_aussi: [HEADER, SESSION]
 docs:
   - titre: Spring Security – OAuth2 Resource Server JWT
     url: https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html

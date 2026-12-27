@@ -13,7 +13,7 @@ const DEFIS = "merge-conflict:defis:v1";
 const CASES: [string, number, number, boolean][] = [
   // parties parfaites : le meilleur ordre ne se calcule que sur les petites grilles (2^n états)
   ["securite-1", 2, 0, false],
-  ["spring-1", 2, 4, true],
+  ["spring-1", 2, 4, false],
   ["sql-2-2", 4, 3, false],
   ["poo-2", 5, 1, false],
   ["devops-3", 6, 4, false],

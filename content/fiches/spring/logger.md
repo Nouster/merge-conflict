@@ -1,8 +1,8 @@
 ---
 mot: LOGGER
 titre: Logger
-niveau: 1
-voir_aussi: [DEVTOOLS, ACTUATOR, BANNER]
+niveau: 2
+voir_aussi: [DEVTOOLS, BANNER]
 docs:
   - titre: Spring Boot – Logging
     url: https://docs.spring.io/spring-boot/reference/features/logging.html

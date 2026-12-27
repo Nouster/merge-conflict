@@ -2,7 +2,7 @@
 mot: ENDPOINT
 titre: Endpoint
 niveau: 1
-voir_aussi: [REST, MAPPING, CONTROLLER, ACTUATOR]
+voir_aussi: [REST, MAPPING, CONTROLLER]
 docs:
   - titre: Spring Framework – Annotated Controllers
     url: https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html

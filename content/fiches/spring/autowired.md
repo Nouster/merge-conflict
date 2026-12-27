@@ -1,8 +1,8 @@
 ---
 mot: AUTOWIRED
 titre: "@Autowired"
-niveau: 1
-voir_aussi: [INJECTION, BEAN, COMPONENT]
+niveau: 2
+voir_aussi: [INJECTION, BEAN]
 docs:
   - titre: Spring Framework – @Autowired
     url: https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired.html

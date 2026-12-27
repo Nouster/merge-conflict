@@ -1,8 +1,8 @@
 ---
 mot: HEADER
 titre: En-tête HTTP
-niveau: 2
-voir_aussi: [CORPS, STATUT, CORS]
+niveau: 1
+voir_aussi: [CORS]
 docs:
   - titre: MDN – HTTP headers
     url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
