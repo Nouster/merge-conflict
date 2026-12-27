@@ -38,8 +38,8 @@ const expectNoScroll = async (page: Page) =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 
 export function cascadeTests() {
-  const git = loadGrid("git", 1), sql = loadGridK("sql", 2, 2);
-  const three = ["SHORT", "RESOLVE", "TAG"], six = ["ROUND", "MIN", "LENGTH", "CAST", "CASE", "TRIM"];
+  const git = loadGrid("git", 1), sql = loadGridK("sql", 2, 5);
+  const three = ["SHORT", "RESOLVE", "TAG"], six = ["STRINGAGG", "SUBTOTAL", "TUPLE", "REVERSE", "REGEXP", "ANTI"];
   const tag = (page: Page) => page.locator(".cx-tag");
 
   test("3 mots reliés : la pastille annonce le bonus déjà multiplié par le combo, puis « octopus merge » et le score", async ({ page }) => {
@@ -76,15 +76,15 @@ export function cascadeTests() {
     await open(page, sql);
     await solveAll(page, sql, six);
     const before = await score(page);
-    await selectWord(page, sql, word(sql, "CONCATENATION"));
+    await selectWord(page, sql, word(sql, "GREATEST"));
     await expect(tag(page)).toHaveText("merge 6 commits +630"); // #633 210 × 3
     await expect(tag(page)).toHaveClass(/\bt6\b/);
     await expectTagVisible(page);
-    await solveAll(page, sql, ["CONCATENATION"]);
+    await solveAll(page, sql, ["GREATEST"]);
     await expect(page.locator(".cx-stamp.rare .cx-name")).toHaveText("cthulhu merge");
     await expect(page.locator(".cx-stamp.rare .cx-sub")).toHaveText("6 commits +630");
     await expectNoScroll(page);
     // 7e mot d'affilée au palier ×3 (#497 le combo multiplie aussi la cascade), niveau 2
-    expect(await score(page)).toBe(before + pts("CONCATENATION", 7, 50) + 630);
+    expect(await score(page)).toBe(before + pts("GREATEST", 7, 50) + 630);
   });
 }
