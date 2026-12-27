@@ -392,6 +392,11 @@ dialog.end .end-card h2 { margin: 8px 0 6px; font: 700 1.3rem/1.3 var(--sans); c
 /* #611 Grille terminée relue : plus d'abandon ni de validation */
 .reviewing .hud .abort, .reviewing .tools { display: none; }
 .review-bar { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; padding: .5rem 0; }
+/* Les boutons de la relecture restent en bas de l'écran, sur tous les écrans : rien à faire défiler pour les atteindre */
+.game .review-bar { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; flex-direction: column; flex-wrap: nowrap; align-items: center; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+.game .review-bar > * { width: 100%; max-width: 360px; margin: 0; }
+.game.reviewing .layout { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
+.game.reviewing .toast, html:has(.game.reviewing) .envtag { bottom: calc(140px + env(safe-area-inset-bottom)); }
 .end-tile { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 64px; box-sizing: border-box; padding: .4rem .25rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); color: var(--text); font: 600 .84rem var(--sans); text-align: center; text-decoration: none; cursor: pointer; transition: transform .12s, border-color .15s; }
 .end-tile:hover { border-color: var(--muted); }
 .end-tile:active { transform: scale(.97); }

@@ -253,10 +253,10 @@ export function xpCard(fresh: string[], host: HTMLElement): { el: HTMLElement; e
       h("span", { class: "xp-bar", "aria-hidden": "true" }, h("i", { style: `width: ${pct}` }), h("em", { style: `left: ${pct}` })),
       x.next !== null && x.next > 0 ? hexagon(x.next, "next", 40) : null,
     ),
-    h("ul", { class: "xp-chips", "aria-label": `${fresh.length} notions apprises` }, ...cardChips(fresh).map((w) => h("li", {}, w))),
+    fresh.length ? h("ul", { class: "xp-chips", "aria-label": `${fresh.length} notions apprises` }, ...cardChips(fresh).map((w) => h("li", {}, w))) : null,
     exam ? eventButton(x.next!) : null,
   );
-  if (!reducedMotion()) el.classList.add("folding");
+  if (fresh.length && !reducedMotion()) el.classList.add("folding"); // la carte ne se replie que si la séquence a pu la précéder
   el.addEventListener("click", (e) => {
     const b = (e.target as Element).closest("button");
     if (!b || b === open) unfold(x, host, open);

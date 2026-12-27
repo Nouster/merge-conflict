@@ -7,9 +7,9 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Career Line & Cherry-pick
 
 - feat: Debugs ◆ are easier to earn and to follow: 5 words in a row now give you one (it took 8), the gauge fills up word after word, and using a hint no longer breaks your combo. The linter now costs a ◆ and never points
-- fix: When you look back at a finished grid, the results button now stands out from "git log", and the back arrow returns to your results instead of the home screen
+- fix: When you look back at a finished grid, the results and "git log" buttons now stay at the bottom of your phone screen, the results button stands out, and the back arrow returns to your results instead of the home screen
 - feat: On your profile, each promotion exam now stands as a boss on your career line, with your 5 latest notions on the way to the next one: tap a word to read it again
-- feat: After a grid, your career lights up and the words you just learned hook onto the line to your next exam, then fold into a card on the end screen
+- feat: The end screen now shows where you stand in your career; when you learn new words, it first lights up and hooks them onto the line to your next exam
 - feat: Grids now start with a few letters in place, so you always have somewhere to begin: 10 words at level 1, 8 at level 2 and 5 at level 3 (fewer on the smallest grids)
 - feat: Promotion exams now grow with your grade: 16 to 20 words at first, then 24 to 28, 32, and 40 for the final one. Words cross each other more, more errors are allowed, and the clock follows the number of words
 - feat: All 15 SQL grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
