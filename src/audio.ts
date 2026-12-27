@@ -19,7 +19,7 @@ export type { SoundSettings } from "./soundcore";
 const KEY = IS_DEVELOP ? "merge-conflict:develop:sound:v1" : "merge-conflict:sound:v1";
 const MASTER = 0.5;
 
-export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "lint" | "merge" | "pt" | "rise" | "end" | "checks" | "promo" | "lvmerge" | "tagline" | "cherry" | "gold"
+export type SoundEvent = "type" | "erase" | "pipe" | "ok" | "fail" | "err" | "up" | "brk" | "dbg" | "lint" | "merge" | "pt" | "rise" | "end" | "checks" | "promo" | "lvmerge" | "tagline" | "cherry" | "gold" | "drop"
   // #173 Hotfix : pager, compte à rebours, mot juste ou faux, battement de cœur, flash, victoire, rollback
   | "pager" | "tick" | "go" | "hit" | "miss" | "beat" | "flash" | "win" | "lose"
   // #203 son remis
@@ -504,6 +504,10 @@ class Sound {
       case "lkjoin": // #601 HEAD et main se touchent
         if (lock) { this.cues(lock.join, lock.vol); break; }
         [75, 82].forEach((m, k) => this.note(b, this.mf(m), t + k * 0.07, 0.22, "triangle", 0.16, 5000, 0.003));
+        break;
+      case "drop": // #655 « plus qu'une lettre » : la case retombe, un coup de bois sec
+        this.note(b, 200, t + 0.46, 0.1, "triangle", 0.45, 8000, 0.002, 110);
+        this.hit(b, t + 0.46, 0.02, 0.22, "bandpass", 2600, 1);
         break;
       case "dbg": // point d'arrêt : le son ralentit et se fige
         this.hit(b, t, 0.015, 0.2, "highpass", 4000);

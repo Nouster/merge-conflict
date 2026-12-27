@@ -38,7 +38,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - fix: The home music now carries on, softly muffled, in Profile, Stickers, Stats, Settings and Patch notes instead of cutting out
 - fix: Profile: without a grade, the Stagiaire step now offers `git init` to do the tutorial, instead of an exam button that did nothing
 - feat: Your profile now shows your career as one line that lights up to your grade: tap any grade to see its exam, and the arrival is celebrated after a promotion
-- feat: From a ×3 combo, a word you find can cherry-pick a free letter into a related word of the same grid (3 letters per grid at most)
+- feat: Every word you find on your own now cherry-picks a free letter into another word, and reaching a ×3 combo sends three at once, with a note that climbs with your combo
+- feat: When a free letter leaves a word with only one empty cell, that cell drops, shakes the grid around it, and a frame keeps the word in sight until you find it
 - feat: A golden cell you find is pressed like a key and bounces back, and "merge final" answers, with a note that climbs with each golden letter. The cherry-pick effect and these sounds follow the Cascade chip of your Setup
 - fix: After the tutorial, the last hint sits above your branches and just closes, so you pick a grid when you want. The menu tip now waits until your first grid
 - fix: Git is now the first branch, so you carry on where the tutorial left off

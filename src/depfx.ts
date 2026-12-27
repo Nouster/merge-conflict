@@ -22,6 +22,10 @@ export interface DepShot {
   ref: string;
   letters: HTMLElement[];
   hi: number;
+  /** 1 : la vitesse de la maquette d'origine ; plus grand : plus vite. */
+  speed: number;
+  /** Hauteur ajoutée à la signature d'arrivée (demi-tons). */
+  pitch: number;
 }
 
 /** La tuile d'une case avec une lettre, aux couleurs de la grille. */
@@ -42,7 +46,10 @@ function sprite(cell: HTMLElement, letter: string): HTMLCanvasElement {
   return cv;
 }
 
-function play(list: Cue[], vol: number, arrivalOnly: boolean) {
+function play(cues: Cue[], vol: number, arrivalOnly: boolean, speed: number, pitch: number) {
+  const up = 2 ** (pitch / 12), landed = Math.min(...cues.filter((x) => x.end).map((x) => x.at));
+  // La signature d'arrivée garde ses durées : seul le trajet est plus court
+  const list = cues.map((x) => (x.end ? { ...x, f: x.f * up, at: landed / speed + x.at - landed } : { ...x, at: x.at / speed, dur: x.dur / speed }));
   if (!arrivalOnly) return sound.cues(list, vol);
   const end = list.filter((x) => x.end), from = Math.min(...end.map((x) => x.at));
   return sound.cues(end.map((x) => ({ ...x, at: x.at - from })), vol);
@@ -52,7 +59,7 @@ function play(list: Cue[], vol: number, arrivalOnly: boolean) {
 export function depShot(shot: DepShot, still: boolean): () => void {
   const { world } = shot;
   sound.sfx("cherry");
-  const hush = play(SOUNDS[world].cherry, VOL[world].cherry, still);
+  const hush = play(SOUNDS[world].cherry, VOL[world].cherry, still, shot.speed, shot.pitch);
   if (still) return hush;
   const cv = document.createElement("canvas");
   cv.className = "dep-fx";
@@ -69,7 +76,7 @@ export function depShot(shot: DepShot, still: boolean): () => void {
   };
   const frame = (now: number) => {
     start ||= now;
-    const t = now - start;
+    const t = (now - start) * shot.speed;
     if (t > END_MS || !shot.src.isConnected) return cv.remove();
     const W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
