@@ -2,7 +2,7 @@
 mot: SBOM
 titre: SBOM
 niveau: 2
-voir_aussi: [ARTEFACT, IMAGE, DIGEST]
+voir_aussi: [IMAGE, DIGEST]
 docs:
   - titre: CISA – Software Bill of Materials
     url: https://www.cisa.gov/sbom

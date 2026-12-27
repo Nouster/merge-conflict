@@ -2,7 +2,7 @@
 mot: CRON
 titre: Cron
 niveau: 1
-voir_aussi: [SCHEDULE, DECLENCHEUR, WORKFLOW]
+voir_aussi: [SCHEDULE]
 docs:
   - titre: "GitHub Docs – Events : schedule"
     url: https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule

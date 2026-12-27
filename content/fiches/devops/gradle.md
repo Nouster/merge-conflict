@@ -2,7 +2,7 @@
 mot: GRADLE
 titre: Gradle
 niveau: 1
-voir_aussi: [MAVEN, BUILD, PLUGIN]
+voir_aussi: [BUILD, PLUGIN]
 docs:
   - titre: Gradle – User Manual
     url: https://docs.gradle.org/current/userguide/userguide.html

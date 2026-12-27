@@ -2,7 +2,7 @@
 mot: TRIAGE
 titre: Triage
 niveau: 3
-voir_aussi: [PRIORITE, INCIDENT, ESCALADE]
+voir_aussi: [INCIDENT]
 docs:
   - titre: Atlassian – Incident severity levels
     url: https://www.atlassian.com/incident-management/kpis/severity-levels

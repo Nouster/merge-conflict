@@ -2,7 +2,7 @@
 mot: SPOF
 titre: SPOF (point unique de panne)
 niveau: 3
-voir_aussi: [REPLIQUE, FAILOVER, RESILIENCE]
+voir_aussi: [FAILOVER, RESILIENCE]
 docs:
   - titre: AWS Well-Architected – Reliability pillar
     url: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html

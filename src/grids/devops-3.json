@@ -4,276 +4,444 @@
   "level": 3,
   "title": "Production",
   "branch": "feat/prod",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
-    "answer": "SCALABILITE",
-    "clue": "`replicas: 10` : tenir la charge en ajoutant des machines.",
-    "fact": "On distingue l'échelle horizontale (plus de machines) de l'échelle verticale (une machine plus puissante).",
+    "answer": "SCALABILITY",
+    "clue": "La capacité d'un système à tenir une charge croissante en ajoutant des ressources.",
+    "fact": "Elle se vérifie par des tests de charge, pas seulement sur le papier.",
     "cells": [
       [
-        16,
-        9
-      ],
-      [
         0,
-        8
-      ],
-      [
-        8,
         5
       ],
       [
-        4,
+        14,
         12
       ],
       [
-        14,
-        6
+        10,
+        0
       ],
       [
-        16,
-        2
+        4,
+        3
+      ],
+      [
+        18,
+        3
       ],
       [
         2,
-        4
+        9
       ],
       [
-        9,
-        8
+        10,
+        7
       ],
       [
-        6,
-        2
-      ],
-      [
-        11,
-        1
+        10,
+        12
       ],
       [
         14,
-        12
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        13,
+        7
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
+      "number": 2,
       "dir": "across",
       "row": 0,
-      "col": 2,
-      "answer": "ROLLBACK",
-      "clue": "`kubectl rollout undo deployment/api` : revenir à la version précédente.",
+      "col": 5,
+      "answer": "SUCCESS",
+      "clue": "`if: ${{ ___() }}` : la condition par défaut d'une étape.",
       "alt": [
-        "La nouvelle version plante : on revient vite à la précédente."
+        "`conclusion: \"___\"` : la réponse de l'API pour un run vert."
       ],
-      "fact": "Garder la version précédente prête permet de revenir en arrière en quelques secondes."
+      "fact": "Un tableau de bord suit le taux de runs réussis."
     },
     {
-      "number": 3,
+      "number": 5,
       "dir": "across",
-      "row": 2,
-      "col": 1,
-      "answer": "RESILIENCE",
-      "clue": "`retry` + disjoncteur + 3 répliques : le système encaisse la panne d'un service.",
+      "row": 1,
+      "col": 0,
+      "answer": "UPTIME",
+      "clue": "`14:02 up 93 days, load average: 0.10`",
       "alt": [
-        "Capacité d'un système à continuer à fonctionner malgré les pannes."
+        "`avg_over_time(up[30d])` mesure le taux d'___."
       ],
-      "fact": "Netflix a créé Chaos Monkey, un outil qui éteint des serveurs au hasard en production pour vérifier que le service tient le coup."
+      "fact": "99,9 % laisse environ 43 minutes d'arrêt par mois."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 6,
-      "col": 1,
-      "answer": "SIDECAR",
-      "clue": "Conteneur auxiliaire collé à l'appli pour gérer logs, proxy ou certificats.",
+      "row": 2,
+      "col": 5,
+      "answer": "ROLLBACK",
+      "clue": "`helm ___ api 3`",
       "alt": [
-        "Comme le side-car d'une moto : il voyage avec, sans conduire."
+        "`kubectl rollout undo` effectue un ___."
       ],
-      "fact": "Les service mesh comme Istio en ajoutent un à chaque service pour chiffrer et observer le trafic."
+      "fact": "Il n'annule pas une migration de base déjà appliquée."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "DOTENV",
+      "clue": "`.env` chargé au démarrage : quelle bibliothèque ou convention ?",
+      "alt": [
+        "`require(\"___\").config()`"
+      ],
+      "fact": "Ce fichier ne doit pas entrer dans le dépôt."
     },
     {
       "number": 9,
       "dir": "across",
-      "row": 8,
-      "col": 4,
-      "answer": "NAMESPACE",
-      "clue": "`kubectl apply -n recette …` : un espace isolé dans le même cluster.",
+      "row": 4,
+      "col": 5,
+      "answer": "ELASTIC",
+      "clue": "La capacité monte et descend toute seule avec la charge : système ___.",
       "alt": [
-        "Partager un cluster entre équipes sans mélanger leurs ressources."
+        "`min: 2  max: 20` : une capacité ___."
       ],
-      "fact": "Deux ressources peuvent porter le même nom si elles sont dans deux espaces différents."
+      "fact": "C'est l'argument principal du cloud face aux serveurs fixes."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "WIKI",
+      "clue": "`runbook: https://___.acme.io/api-down`",
+      "alt": [
+        "Le lien d'une alerte pointe vers une page du ___."
+      ],
+      "fact": "Une procédure introuvable à 3 h du matin n'existe pas."
     },
     {
       "number": 11,
       "dir": "across",
-      "row": 10,
-      "col": 3,
-      "answer": "POSTMORTEM",
-      "clue": "Rapport écrit après un incident : chronologie, causes, actions, sans coupable.",
+      "row": 6,
+      "col": 7,
+      "answer": "JAEGER",
+      "clue": "Interface qui affiche la cascade des spans d'une requête.",
       "alt": [
-        "`## Incident du 8/12 · cause racine · actions` : le document de l'après-panne."
+        "`all-in-one` sur le port 16686 : quel outil de tracing ?"
       ],
-      "fact": "La règle « blameless » : on cherche ce qui a permis l'erreur, pas qui l'a faite."
+      "fact": "Créé chez Uber, il est passé à la CNCF."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "across",
-      "row": 12,
-      "col": 2,
-      "answer": "MONITORING",
-      "clue": "`cpu_usage{app=\"api\"} 0.93` sur un tableau Grafana : c'est du ___.",
+      "row": 7,
+      "col": 0,
+      "answer": "DEPENDS",
+      "clue": "`needs: [build]` en CI ; en Compose : `____on`.",
       "alt": [
-        "Tableaux de bord et métriques qui surveillent la prod en continu."
+        "`helm ___ency update` : ce qu'attend le chart."
       ],
-      "fact": "Les quatre « signaux d'or » de Google : latence, trafic, erreurs et saturation."
+      "fact": "Une dépendance cachée se découvre souvent pendant une panne."
     },
     {
       "number": 15,
       "dir": "across",
-      "row": 14,
-      "col": 0,
-      "answer": "OBSERVABILITE",
-      "clue": "Logs, métriques et suivi des requêtes : comprendre le système de l'extérieur.",
+      "row": 8,
+      "col": 7,
+      "answer": "STRESS",
+      "clue": "Test qui pousse au-delà du prévu jusqu'à la rupture.",
       "alt": [
-        "Pouvoir répondre à « pourquoi c'est lent ? » sans ajouter de code ni redéployer."
+        "`k6 run` avec 10 fois le trafic normal : un test de ___."
       ],
-      "fact": "OpenTelemetry est devenu le standard ouvert pour collecter ces trois types de données."
+      "fact": "Il montre comment le système casse et se relève."
     },
     {
-      "number": 16,
+      "number": 17,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "AUTOMATION",
+      "clue": "`cron: \"0 2 * * *\"` remplace une tâche faite à la main chaque nuit.",
+      "alt": [
+        "`helm upgrade` lancé par la CI, sans clic : de l'___."
+      ],
+      "fact": "Elle n'a de valeur que si ses échecs sont visibles."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "WAR",
+      "clue": "Archive qu'on dépose dans un Tomcat existant.",
+      "alt": [
+        "`<packaging>___</packaging>`"
+      ],
+      "fact": "Spring Boot préfère un JAR qui embarque son serveur."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 13,
+      "col": 9,
+      "answer": "SIGN",
+      "clue": "`cosign ___ registry/app@sha256:…`",
+      "alt": [
+        "`git tag -s` demande de ___er le tag."
+      ],
+      "fact": "La signature prouve l'origine, pas la qualité."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "ARCHIVE",
+      "clue": "`path: dist/**` puis `if-no-files-found: error` : on ___ le résultat.",
+      "alt": [
+        "GitLab : `artifacts:` crée une ___ téléchargeable."
+      ],
+      "fact": "Limiter la rétention évite d'accumuler des giga-octets."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 15,
+      "col": 8,
+      "answer": "PROBE",
+      "clue": "`livenessProbe:` : de quel mécanisme s'agit-il ?",
+      "alt": [
+        "`Readiness ___ failed: HTTP 503`"
+      ],
+      "fact": "Une sonde trop sévère redémarre des pods en bonne santé."
+    },
+    {
+      "number": 26,
       "dir": "across",
       "row": 16,
       "col": 0,
-      "answer": "KUBERNETES",
-      "clue": "`kubectl apply -f deployment.yaml`",
+      "answer": "PHASE",
+      "clue": "`mvn verify` : « verify » est une ___ du cycle de vie.",
       "alt": [
-        "Abrégé K8s : il fait tourner des conteneurs sur un cluster."
+        "`status.___: Pending`"
       ],
-      "fact": "Le nom vient du grec : « timonier ». On l'abrège souvent en K8s (8 lettres entre le K et le s)."
+      "fact": "Un pod passe par Pending, Running puis Succeeded ou Failed."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 17,
+      "col": 8,
+      "answer": "DNS",
+      "clue": "`Could not resolve host: api.internal`",
+      "alt": [
+        "`kubectl exec -it pod -- nslookup db` teste le ___."
+      ],
+      "fact": "Dans un cluster, CoreDNS résout les noms des services."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "ROTATE",
+      "clue": "Un secret a fuité : on en crée un nouveau et on révoque l'ancien.",
+      "alt": [
+        "`aws secretsmanager ___-secret`"
+      ],
+      "fact": "Le faire souvent limite la durée d'une fuite."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "PIPELINE",
+      "clue": "`build → test → deploy` : comment nomme-t-on cet enchaînement ?",
+      "alt": [
+        "`Jenkinsfile` : `___ { agent any … }`"
+      ],
+      "fact": "Sa durée et son taux d'échec se mesurent comme ceux d'un service."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 8,
-      "answer": "CANARY",
-      "clue": "`trafic: 5 %` vers la nouvelle version, 95 % vers l'ancienne.",
+      "col": 5,
+      "answer": "SERVER",
+      "clue": "`kubectl ___-side apply` : où se calcule la fusion ?",
       "alt": [
-        "Déployer d'abord pour une petite part des utilisateurs, comme l'oiseau des mineurs."
+        "`docker version` sépare la partie Client et la partie ___."
       ],
-      "fact": "Le nom vient des canaris que les mineurs emportaient : ils détectaient le grisou avant les hommes."
+      "fact": "Le client et cette partie peuvent être sur deux machines."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "COLDSTART",
+      "clue": "Première requête lente après une période sans trafic, en serverless.",
+      "alt": [
+        "`Init Duration: 812 ms` : le symptôme d'un ___."
+      ],
+      "fact": "Garder une instance chaude coûte de l'argent."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 2,
-      "col": 6,
-      "answer": "INFRA",
-      "clue": "`terraform apply` : l'___ décrite dans du code (as code).",
+      "row": 0,
+      "col": 10,
+      "answer": "STAGING",
+      "clue": "`helm upgrade --install api . -n ___` avant la prod.",
       "alt": [
-        "Serveurs, réseaux et bases, décrits en code avec Terraform : l'___ as code."
+        "`values-___.yaml` : réglages de l'environnement de recette."
       ],
-      "fact": "Décrire ses serveurs dans des fichiers versionnés permet de recréer un environnement à l'identique."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 3,
-      "col": 12,
-      "answer": "ALERTE",
-      "clue": "`if: erreurs > 5 % pendant 5 min` → on réveille quelqu'un.",
-      "alt": [
-        "Notification envoyée quand une métrique franchit un seuil."
-      ],
-      "fact": "Trop de notifications inutiles finissent par être ignorées : on parle de fatigue des alertes."
+      "fact": "Un environnement identique à la prod coûte, mais évite des pannes."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 4,
-      "col": 3,
-      "answer": "POD",
-      "clue": "`kubectl get ___s` : les plus petites unités déployées, un ou plusieurs conteneurs.",
-      "alt": [
-        "Un ou plusieurs conteneurs qui partagent la même adresse IP."
-      ],
-      "fact": "Il est jetable : quand il meurt, un neuf le remplace avec une autre adresse, d'où les Services pour les joindre."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 6,
+      "row": 1,
       "col": 1,
-      "answer": "SECRET",
-      "clue": "`${{ secrets.TOKEN }}` : valeur sensible jamais écrite dans le code.",
+      "answer": "PROFILE",
+      "clue": "`docker compose --___ debug up`",
       "alt": [
-        "Mot de passe ou jeton qu'on ne commite jamais."
+        "`mvn -P release` active un ___ Maven."
       ],
-      "fact": "GitHub masque automatiquement ces valeurs dans les journaux de la pipeline."
+      "fact": "Il active des services ou des réglages propres à un contexte."
     },
     {
-      "number": 8,
+      "number": 12,
       "dir": "down",
       "row": 6,
-      "col": 5,
-      "answer": "CHAOS",
-      "clue": "Couper exprès un serveur en prod pour vérifier que tout tient : le ___ engineering.",
+      "col": 12,
+      "answer": "RESILIENCE",
+      "clue": "Une dépendance tombe et le service continue, dégradé : quelle qualité ?",
       "alt": [
-        "Netflix lâche un « singe » qui éteint des serveurs au hasard."
+        "`fallback` + `circuit breaker` : de la ___ en code. En anglais."
       ],
-      "fact": "Le Chaos Monkey de Netflix, publié en 2012, éteint des instances au hasard pendant les heures de bureau."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 8,
-      "col": 8,
-      "answer": "SLO",
-      "clue": "`99,9 % des requêtes en moins de 300 ms sur 30 jours` : un objectif de service.",
-      "alt": [
-        "Service Level Objective : la cible interne, plus stricte que le contrat."
-      ],
-      "fact": "99,9 % de disponibilité laisse environ 43 minutes de panne par mois : c'est le « budget d'erreur »."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 10,
-      "col": 3,
-      "answer": "PROBE",
-      "clue": "`httpGet: path: /health` toutes les 10 s : la sonde qui redémarre l'appli figée.",
-      "alt": [
-        "Liveness ou readiness : deux sortes de ___ en anglais."
-      ],
-      "fact": "Une readiness en échec retire le conteneur du trafic sans le redémarrer ; une liveness le redémarre."
-    },
-    {
-      "number": 13,
-      "dir": "down",
-      "row": 12,
-      "col": 6,
-      "answer": "TRACE",
-      "clue": "`…_id=4bf9…` suivi d'un service à l'autre : le parcours d'une requête.",
-      "alt": [
-        "Elle montre où une requête lente perd son temps, service par service."
-      ],
-      "fact": "OpenTelemetry est devenu le standard ouvert pour les produire, avec les métriques et les logs."
+      "fact": "La tester passe par des pannes provoquées."
     },
     {
       "number": 14,
       "dir": "down",
-      "row": 13,
-      "col": 12,
-      "answer": "HELM",
-      "clue": "`___ install api ./chart --set replicas=3` : installer une appli packagée.",
+      "row": 7,
+      "col": 5,
+      "answer": "DETACH",
+      "clue": "`Ctrl+P Ctrl+Q` : on quitte le terminal sans arrêter le conteneur.",
       "alt": [
-        "Ses « charts » sont des modèles de fichiers YAML à paramétrer."
+        "`docker run --___ nginx` rend la main tout de suite."
       ],
-      "fact": "Son nom veut dire « barre » de navire : Kubernetes signifie « timonier » en grec."
+      "fact": "Le conteneur continue en arrière-plan."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 8,
+      "col": 7,
+      "answer": "STICKY",
+      "clue": "Chaque utilisateur revient toujours sur le même pod : session ___.",
+      "alt": [
+        "`sessionAffinity: ClientIP` : un routage « ___ »."
+      ],
+      "fact": "Elle complique la montée en charge et les redémarrages."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 9,
+      "answer": "RUN",
+      "clue": "`$ docker ___ --rm -it alpine sh`",
+      "alt": [
+        "`- ___: kubectl get pods`"
+      ],
+      "fact": "Chaque appel crée un nouveau conteneur."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 10,
+      "col": 2,
+      "answer": "TAR",
+      "clue": "`kubectl cp` a besoin de cet outil dans le conteneur.",
+      "alt": [
+        "`___ -xzf release.tgz -C /srv`"
+      ],
+      "fact": "Une image sans cet outil fait échouer la copie avec un message obscur."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 12,
+      "col": 0,
+      "answer": "WRAPPER",
+      "clue": "`./gradlew: Permission denied` : quel script manque d'un droit ?",
+      "alt": [
+        "`gradle/___/gradle-___.properties`"
+      ],
+      "fact": "Sa propriété `distributionUrl` fixe la version téléchargée."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 10,
+      "answer": "GITOPS",
+      "clue": "`git revert` suffit à revenir en production : quelle pratique ?",
+      "alt": [
+        "Flux observe un dépôt et applique : c'est le ___."
+      ],
+      "fact": "Le dépôt devient la source de vérité du cluster."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 13,
+      "col": 4,
+      "answer": "DIGEST",
+      "clue": "`app@sha256:9b2c…` : que suit le `@` ?",
+      "alt": [
+        "`docker inspect --format='{{index .RepoDigests 0}}'` donne le ___."
+      ],
+      "fact": "Épingler dessus garantit la même image partout."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 14,
+      "col": 2,
+      "answer": "CHART",
+      "clue": "`helm package ./api` produit quel paquet ?",
+      "alt": [
+        "`helm create api` génère un nouveau ___."
+      ],
+      "fact": "Il se versionne et se publie dans un registre."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 8,
+      "answer": "POD",
+      "clue": "`CrashLoopBackOff` : quel objet Kubernetes redémarre en boucle ?",
+      "alt": [
+        "`kubectl get ___s -w`"
+      ],
+      "fact": "C'est la plus petite unité que Kubernetes planifie."
     }
   ]
 }

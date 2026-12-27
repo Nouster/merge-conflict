@@ -2,7 +2,7 @@
 mot: NEEDS
 titre: needs (ordre des jobs)
 niveau: 1
-voir_aussi: [JOB, PIPELINE, WORKFLOW]
+voir_aussi: [JOB, PIPELINE]
 docs:
   - titre: GitHub Docs – Using jobs in a workflow
     url: https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/using-jobs-in-a-workflow

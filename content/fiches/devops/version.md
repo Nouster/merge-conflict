@@ -2,7 +2,7 @@
 mot: VERSION
 titre: Version
 niveau: 1
-voir_aussi: [RELEASE, BUILD, ARTEFACT]
+voir_aussi: [RELEASE, BUILD]
 docs:
   - titre: Gestion sémantique de version (SemVer)
     url: https://semver.org/lang/fr/

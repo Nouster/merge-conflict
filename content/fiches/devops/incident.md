@@ -2,7 +2,7 @@
 mot: INCIDENT
 titre: Incident
 niveau: 3
-voir_aussi: [POSTMORTEM, ASTREINTE, TRIAGE]
+voir_aussi: [POSTMORTEM, TRIAGE]
 docs:
   - titre: Atlassian – Incident management
     url: https://www.atlassian.com/incident-management

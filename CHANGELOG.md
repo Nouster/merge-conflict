@@ -12,6 +12,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: On phones, the top bar now fits on one line, and a pipeline with four checkpoints shows your progress through the grid
 - feat: Git level 1 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - feat: All Design patterns grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated within a level
+- feat: DevOps grids are rebuilt on all three levels: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - feat: Tests & quality level 1 and 2 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - feat: Tests & quality grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - feat: Design patterns level 1 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next

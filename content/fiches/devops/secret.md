@@ -2,7 +2,7 @@
 mot: SECRET
 titre: Secret
 niveau: 3
-voir_aussi: [VARIABLE, ENVIRONNEMENT, KUBERNETES]
+voir_aussi: [VARIABLE]
 docs:
   - titre: GitHub Docs – Using secrets in GitHub Actions
     url: https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions

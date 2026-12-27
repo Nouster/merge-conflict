@@ -2,7 +2,7 @@
 mot: INSPECT
 titre: docker inspect
 niveau: 2
-voir_aussi: [PS, CONTENEUR, IMAGE]
+voir_aussi: [IMAGE]
 docs:
   - titre: Docker Docs – docker inspect
     url: https://docs.docker.com/reference/cli/docker/inspect/

@@ -1,8 +1,8 @@
 ---
 mot: FREEZE
 titre: Code freeze
-niveau: 1
-voir_aussi: [VENDREDI, DEPLOIEMENT, RELEASE]
+niveau: 2
+voir_aussi: [RELEASE]
 docs:
   - titre: Atlassian – What is a code freeze?
     url: https://www.atlassian.com/agile/software-development/code-freeze

@@ -2,7 +2,7 @@
 mot: STDOUT
 titre: Sortie standard (stdout)
 niveau: 2
-voir_aussi: [LOG, CONTENEUR, DOCKER]
+voir_aussi: [LOG, DOCKER]
 docs:
   - titre: The Twelve-Factor App – XI. Logs
     url: https://12factor.net/fr/logs
