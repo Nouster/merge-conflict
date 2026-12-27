@@ -2,7 +2,7 @@
 mot: IDEMPOTENCE
 titre: Idempotence
 niveau: 2
-voir_aussi: [DECLARATIF, IMPERATIF, CHANGED, SCRIPT]
+voir_aussi: [IMPERATIF, CHANGED, SCRIPT]
 docs:
   - titre: Glossaire d'Ansible
     url: https://docs.ansible.com/ansible/latest/reference_appendices/glossary.html

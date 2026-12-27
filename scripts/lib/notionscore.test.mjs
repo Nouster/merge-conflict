@@ -1,32 +1,41 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { answer, emptyDefis } from "../../src/defiscore.ts";
+import { answer, emptyDefis, parseDefis, release } from "../../src/defiscore.ts";
 import { BRANCH_LOGOS } from "../../src/branchlogos.ts";
-import { BONUS_MS, breakable, chipStatus, gaugeDots, orderChips, pickPipeline, quizChoices, shardNote, shardsPer, winsToToken } from "../../src/notionscore.ts";
+import { BONUS_MS, breakable, chipStatus, gaugeDots, orderChips, pickPipeline, quizChoices, shardNote, shardsPer, winsToToken, wordingAt } from "../../src/notionscore.ts";
 
 // #475 Page Notions : choix des questions, jauge ◆, ordre des puces
-const state = (cards) => ({ ...emptyDefis(), cards, tested: Object.values(cards).filter((c) => c.tested).length });
+const state = (cards) => parseDefis({ cards, counts: {} });
 const fresh = (...keys) => keys.map((key) => ({ key, read: false }));
 const read = (...keys) => keys.map((key) => ({ key, read: true }));
 
-test("pipeline : 3 jamais ouvertes, 2 à revoir, dans cet ordre", () => {
-  const s = state({ r1: { seen: [0] }, r2: { seen: [1] }, r3: { seen: [0] } });
-  assert.deepEqual(pickPipeline([...read("o1", "r1", "r2", "r3"), ...fresh("n1", "n2", "n3", "n4")], s), ["n1", "n2", "n3", "r1", "r2"]);
-});
-
-test("pipeline : complété par les fiches ouvertes, puis par le reste des nouvelles et des ratées", () => {
-  assert.deepEqual(pickPipeline([...fresh("n1"), ...read("o1", "o2", "o3", "o4", "o5")], emptyDefis()), ["n1", "o1", "o2", "o3", "o4"]);
-  assert.deepEqual(pickPipeline([...fresh("n1", "n2", "n3", "n4", "n5", "n6"), ...read("o1")], emptyDefis()), ["n1", "n2", "n3", "o1", "n4"]);
-  const s = state(Object.fromEntries(["r1", "r2", "r3", "r4"].map((k) => [k, { seen: [0] }])));
-  assert.deepEqual(pickPipeline(read("r1", "r2", "r3", "r4"), s), ["r1", "r2", "r3", "r4"]);
-});
-
-test("pipeline : jamais une notion testée ni en attente ; plus court, ou vide", () => {
-  const s = state({ t: { seen: [0], tested: true }, w: { seen: [0], waiting: true } });
-  assert.deepEqual(pickPipeline(read("t", "w", "o"), s), ["o"]);
-  assert.deepEqual(pickPipeline(read("t", "w"), s), []);
+test("#684 pipeline : les jamais posées (jamais ouvertes d'abord), puis de la plus ancienne à la plus récente", () => {
+  const s = state({ a: { seen: [0], tested: true, at: 30, asks: 1 }, b: { seen: [0], waiting: true, at: 10, asks: 2 }, c: { seen: [0], at: 20, asks: 1 } });
+  const found = [...read("o1", "a", "b", "c"), ...fresh("n1")];
+  assert.deepEqual(pickPipeline(found, s), ["n1", "o1", "b", "c", "a"]);
+  assert.deepEqual(pickPipeline([...found, ...fresh("n2", "n3", "n4")], s), ["n1", "n2", "n3", "n4", "o1"]);
+  assert.deepEqual(pickPipeline(read("a", "b"), s), ["b", "a"]); // plus court
   assert.deepEqual(pickPipeline([], s), []);
+});
+
+test("#684 pipeline : aucune notion ne revient avant les autres, juste ou ratée, même après une fin de grille", () => {
+  const found = read(...Array.from({ length: 13 }, (_, i) => `n${i}`));
+  let s = emptyDefis();
+  const asked = [];
+  for (let run = 0; run < 13; run++) {
+    for (const [i, k] of pickPipeline(found, s).entries()) {
+      asked.push(k);
+      s = answer(s, k, (run + i) % 3 > 0, false, 1000).state; // même heure pour toutes : l'ordre tient quand même
+    }
+    if (run % 2) s = parseDefis(JSON.parse(JSON.stringify(release(s))));
+  }
+  for (let i = 0; i + 13 <= asked.length; i += 13) assert.equal(new Set(asked.slice(i, i + 13)).size, 13);
+});
+
+test("#684 formulation : les deux à tour de rôle ; une seule reste la même", () => {
+  assert.deepEqual([0, 1, 2, 3].map((n) => wordingAt(["alt", "indice"], n)), ["alt", "indice", "alt", "indice"]);
+  assert.deepEqual([0, 1].map((n) => wordingAt(["indice"], n)), ["indice", "indice"]);
 });
 
 test("jauge : 2 points puis 5 bonnes réponses = une ◆ et de nouveau 2 points", () => {
@@ -40,14 +49,14 @@ test("jauge : 2 points puis 5 bonnes réponses = une ◆ et de nouveau 2 points"
 
 test("fin dorée avec un score de 3/5 : elle suit exactement la ◆ rendue par answer()", () => {
   for (let before = 0; before < 10; before++) {
-    let s = state(Object.fromEntries(Array.from({ length: before }, (_, i) => [`x${i}`, { seen: [0], tested: true }])));
+    let s = Array.from({ length: before }).reduce((acc, _, i) => answer(acc, `x${i}`, true).state, emptyDefis());
     const tokens = [];
     ["a", "b", "c", "d", "e"].forEach((k, i) => {
       const r = answer(s, k, !(i % 2)); // 3 bonnes réponses sur 5
-      if (r.ok) tokens.push(r.token);
+      if (!(i % 2)) tokens.push(r.token);
       s = r.state;
     });
-    assert.equal(winsToToken(gaugeDots(s.tested, 3), 3), tokens.indexOf(true) + 1);
+    assert.equal(winsToToken(gaugeDots(s.good, 3), 3), tokens.indexOf(true) + 1);
     assert.equal(tokens.includes(true), before % 5 >= 2);
   }
 });

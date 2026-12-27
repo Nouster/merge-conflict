@@ -200,31 +200,32 @@
     {
       "theme": "iac",
       "words": [
-        "DECLARATIF",
-        "IMPERATIF"
+        "PRESENT",
+        "LATEST"
       ],
       "def": {
-        "DECLARATIF": "Décrit l'**état final voulu** : l'outil compare avec l'existant et trouve seul les étapes.",
-        "IMPERATIF": "Décrit les **étapes à suivre** une à une : c'est à toi de vérifier l'état avant d'agir."
+        "PRESENT": "S'assure que le paquet est **installé**, sans le mettre à jour.",
+        "LATEST": "Installe le paquet ou le **met à jour** vers la dernière version disponible."
       },
       "extra": {
-        "label": "que décrit-on ?",
-        "DECLARATIF": "**Le résultat.** « nginx est installé. »",
-        "IMPERATIF": "**Le chemin.** « Lance apt, puis copie le fichier, puis redémarre. »"
+        "label": "que se passe-t-il s'il est déjà là ?",
+        "PRESENT": "**Rien.** La version en place est gardée.",
+        "LATEST": "**Il est mis à jour** si une version plus récente existe."
       },
       "code": {
         "label": "en pratique",
-        "DECLARATIF": [
-          "- ansible.builtin.apt:",
-          "    name: nginx",
-          "    state: present"
+        "PRESENT": [
+          "ansible.builtin.apt:",
+          "  name: nginx",
+          "  state: present"
         ],
-        "IMPERATIF": [
-          "apt install nginx",
-          "cp nginx.conf /etc/nginx/"
+        "LATEST": [
+          "ansible.builtin.apt:",
+          "  name: nginx",
+          "  state: latest"
         ]
       },
-      "memo": "**Déclaratif** = la commande au comptoir (« un café »), **impératif** = la recette dictée au barista."
+      "memo": "**Present** : il est là. **Latest** : il est à jour."
     },
     {
       "theme": "iac",
@@ -255,28 +256,32 @@
     {
       "theme": "iac",
       "words": [
-        "COMMAND",
-        "SHELL"
+        "LIST",
+        "TUPLE"
       ],
       "def": {
-        "COMMAND": "Lance un programme **sans shell** : ni `|`, ni `>`, ni `$VAR` ne sont interprétés.",
-        "SHELL": "Lance la commande **dans un shell** : tubes, redirections et variables fonctionnent."
+        "LIST": "Suite ordonnée de valeurs **toutes du même type**.",
+        "TUPLE": "Suite ordonnée dont **chaque position a son propre type**."
       },
       "extra": {
-        "label": "un tube `|` fonctionne-t-il ?",
-        "COMMAND": "**Non.** `|` est passé tel quel au programme.",
-        "SHELL": "**Oui.** Le shell l'interprète."
+        "label": "les types peuvent-ils différer ?",
+        "LIST": "**Non.** `list(string)` ne contient que des chaînes.",
+        "TUPLE": "**Oui.** `tuple([string, number])` mêle les types."
       },
       "code": {
-        "label": "en YAML",
-        "COMMAND": [
-          "ansible.builtin.command: /opt/app/init-db.sh"
+        "label": "en pratique",
+        "LIST": [
+          "variable \"zones\" {",
+          "  type = list(string)",
+          "}"
         ],
-        "SHELL": [
-          "ansible.builtin.shell: getent passwd | wc -l"
+        "TUPLE": [
+          "variable \"regle\" {",
+          "  type = tuple([string, number])",
+          "}"
         ]
       },
-      "memo": "**Command** exécute à la lettre, **shell** interprète : plus de puissance, plus de risque d'injection."
+      "memo": "**List** : une liste de courses. **Tuple** : un formulaire à cases fixes."
     },
     {
       "theme": "securite",

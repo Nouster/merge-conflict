@@ -4,7 +4,6 @@
   "title": "Tester son infrastructure",
   "branch": "test/serveurs",
   "seed": 3,
-  "dense": true,
   "mystery": {
     "answer": "VERIFIER",
     "clue": "S'assurer que l'infrastructure réelle est conforme au code et aux règles.",
@@ -12,112 +11,294 @@
   },
   "words": [
     {
-      "answer": "LINTER",
-      "clue": "`[no-changed-when] Commands should not change things` : ce message vient de lui.",
-      "alt": ["Outil d'analyse qui relit le code sans l'exécuter et signale les mauvaises pratiques."],
-      "fact": "On le lance en premier : il est rapide et attrape les erreurs bêtes."
-    },
-    {
-      "answer": "OPA",
-      "clue": "`___ eval` : ce moteur de règles généraliste, en sigle, évalue une requête.",
-      "alt": ["Moteur de règles généraliste de la CNCF, en trois lettres."],
-      "fact": "Il sert aussi aux autorisations de Kubernetes et des API."
-    },
-    {
-      "answer": "CONFTEST",
-      "clue": "`___ test plan.json` : vérifier un plan JSON avec des règles déclaratives.",
-      "alt": ["Outil qui applique des règles OPA à des fichiers YAML, JSON ou HCL."],
-      "fact": "Il échoue en intégration continue si une règle est violée."
-    },
-    {
-      "answer": "FORMAT",
-      "clue": "`fmt -check` échoue : un fichier n'a pas le bon ___.",
-      "alt": ["Ce que vérifie en premier l'intégration continue d'un dépôt `.tf`."],
-      "fact": "Un style unique évite des diffs pleins d'espaces."
-    },
-    {
-      "answer": "DIFFMODE",
-      "clue": "`--diff` : afficher les lignes qui changeraient dans chaque fichier géré.",
-      "alt": ["Option qui montre l'avant et l'après d'un fichier géré."],
-      "fact": "Combinée à `--check`, elle donne un aperçu complet sans rien modifier."
-    },
-    {
-      "answer": "TESTINFRA",
-      "clue": "`def test_nginx(host): assert host.service(\"nginx\").is_running` : ce framework Python.",
-      "alt": ["Bibliothèque pytest pour vérifier l'état réel d'un serveur."],
-      "fact": "Molecule peut l'utiliser comme vérificateur après avoir joué le rôle."
+      "answer": "VPC",
+      "clue": "Réseau privé virtuel, isolé, que tu découpes en sous-réseaux chez AWS.",
+      "alt": [
+        "`resource \"aws____\" \"main\" { cidr_block = \"10.0.0.0/16\" }`"
+      ],
+      "fact": "Un sous-réseau n'y devient public que si sa table de routage mène à une passerelle Internet."
     },
     {
       "answer": "REGO",
       "clue": "`deny[msg] { input.resource.public == true }` : une règle écrite dans ce langage.",
-      "alt": ["Langage déclaratif des règles d'OPA."],
+      "alt": [
+        "Langage déclaratif des règles d'OPA."
+      ],
       "fact": "Il se lit comme des requêtes : la règle est vraie si toutes ses lignes le sont."
     },
     {
-      "answer": "KITCHEN",
-      "clue": "Test ___ : l'ancien outil de test de Chef, réutilisé pour Terraform.",
-      "alt": ["Outil de test venu du monde Chef, avec ses recettes et ses livres."],
-      "fact": "Son nom suit la métaphore culinaire de Chef : recettes, livres de cuisine."
+      "answer": "ADVISORY",
+      "clue": "Niveau Sentinel qui signale une règle violée sans jamais bloquer : `___`.",
+      "alt": [
+        "`enforcement_level = \"___\"` : le plan échoue au contrôle, l'apply reste permis."
+      ],
+      "fact": "C'est le niveau idéal pour roder une nouvelle règle avant de la rendre bloquante."
     },
     {
-      "answer": "CHECKOV",
-      "clue": "`Check: CKV_AWS_20: \"S3 Bucket has an ACL defined which allows public READ\"`.",
-      "alt": ["Scanner de Bridgecrew qui cherche les erreurs de sécurité dans le code d'infrastructure."],
-      "fact": "Il connaît plus d'un millier de règles toutes prêtes."
+      "answer": "RULESET",
+      "clue": "`plugin \"aws\" { enabled = true }` charge un tel paquet de règles TFLint.",
+      "alt": [
+        "`tflint-___-aws` : le dépôt qui apporte à TFLint les règles propres à AWS."
+      ],
+      "fact": "Sans le plugin du fournisseur, TFLint ignore qu'un type de machine n'existe pas."
     },
     {
-      "answer": "VALIDATE",
-      "clue": "`Error: Unsupported argument` dès cette étape, sans contacter le cloud.",
-      "alt": ["Sous-commande qui vérifie la cohérence des fichiers `.tf`."],
-      "fact": "Elle demande un `init` préalable pour connaître les providers."
-    },
-    {
-      "answer": "MOLECULE",
-      "clue": "`converge`, `verify`, `destroy` : les étapes de cet outil de test de rôles.",
-      "alt": ["Cadre de test de rôles, dans des conteneurs jetables."],
-      "fact": "Son étape d'idempotence rejoue le rôle et échoue si quelque chose change."
-    },
-    {
-      "answer": "POLICY",
-      "clue": "___ as code : des règles de conformité écrites et testées comme du code.",
-      "alt": ["Règle automatisée : « aucun bucket public », « toujours des tags »."],
-      "fact": "Elle bloque l'erreur avant le déploiement plutôt qu'à l'audit."
-    },
-    {
-      "answer": "SENTINEL",
-      "clue": "Langage de règles payant de HashiCorp, exécuté entre plan et apply.",
-      "alt": ["Il refuse un plan qui crée une machine trop chère dans Terraform Cloud."],
-      "fact": "Ses règles peuvent être consultatives, souples ou strictes."
-    },
-    {
-      "answer": "ANSIBLE",
-      "clue": "`___-playbook --syntax-check` : premier test de cet outil.",
-      "alt": ["Outil de Red Hat sans agent, qui pilote les machines par SSH."],
-      "fact": "Son mode vérification simule les changements sans les faire."
-    },
-    {
-      "answer": "TFLINT",
-      "clue": "`Warning: \"t1.2xlarge\" is an invalid value as instance_type` : cet outil le signale.",
-      "alt": ["Analyseur pour Terraform qui connaît les règles propres à chaque cloud."],
-      "fact": "Il attrape un type de machine inexistant, ce que `validate` ne voit pas."
-    },
-    {
-      "answer": "TERRATEST",
-      "clue": "Bibliothèque Go qui déploie pour de vrai, vérifie, puis détruit.",
-      "alt": ["`terraform.InitAndApply(t, opts)` dans un test écrit en Go."],
-      "fact": "Ses tests coûtent du temps et de l'argent : on les garde pour l'essentiel."
+      "answer": "NETCONF",
+      "clue": "`ansible_connection: ansible.netcommon.___` : piloter un routeur en XML sur SSH.",
+      "alt": [
+        "Protocole réseau basé sur XML, port 830, qui succède aux commandes tapées à la main."
+      ],
+      "fact": "Il peut préparer une configuration candidate, puis la valider d'un bloc."
     },
     {
       "answer": "IDEMPOTENCE",
       "clue": "Second passage : `changed=0`. Le rôle respecte cette propriété.",
-      "alt": ["Rejouer donne le même résultat, sans changement inutile."],
+      "alt": [
+        "Rejouer donne le même résultat, sans changement inutile."
+      ],
       "fact": "Une tâche `shell` sans `creates` ni `changed_when` la casse souvent."
     },
     {
-      "answer": "CHECKMODE",
-      "clue": "`--check` : simuler un playbook sans rien modifier.",
-      "alt": ["Mode d'essai à blanc de l'outil de Red Hat."],
-      "fact": "Certaines tâches, comme `shell`, ne savent pas prédire leur effet dans ce mode."
+      "answer": "TERRATEST",
+      "clue": "Bibliothèque Go qui déploie pour de vrai, vérifie, puis détruit.",
+      "alt": [
+        "`terraform.InitAndApply(t, opts)` dans un test écrit en Go."
+      ],
+      "fact": "Ses tests coûtent du temps et de l'argent : on les garde pour l'essentiel."
+    },
+    {
+      "answer": "BLOCK",
+      "clue": "`- ___:` suivi de `rescue:` et `always:` : le try/catch des tâches.",
+      "alt": [
+        "Mot-clé qui applique un même `when` ou `become` à plusieurs tâches d'un coup."
+      ],
+      "fact": "On ne peut pas mettre de `loop` sur ce regroupement : il faut passer par un fichier inclus."
+    },
+    {
+      "answer": "RDS",
+      "clue": "`aws_db_instance` crée une base dans ce service géré d'AWS, en sigle.",
+      "alt": [
+        "Service où AWS gère sauvegardes et correctifs de ton PostgreSQL ou MySQL."
+      ],
+      "fact": "Supprimer une instance sans instantané final peut faire perdre les données."
+    },
+    {
+      "answer": "SENTINEL",
+      "clue": "Langage de règles payant de HashiCorp, exécuté entre plan et apply.",
+      "alt": [
+        "Il refuse un plan qui crée une machine trop chère dans Terraform Cloud."
+      ],
+      "fact": "Ses règles peuvent être consultatives, souples ou strictes."
+    },
+    {
+      "answer": "VARS",
+      "clue": "`___:` dans un jeu : des variables définies directement dans le playbook.",
+      "alt": [
+        "Mot clé YAML qui ouvre une liste de variables, au niveau d'un jeu ou d'une tâche."
+      ],
+      "fact": "Elles l'emportent sur celles d'un inventaire, mais pas sur celles passées en ligne de commande."
+    },
+    {
+      "answer": "SNI",
+      "clue": "`ssl_support_method = \"___-only\"` : CloudFront choisit le certificat par nom.",
+      "alt": [
+        "Extension TLS qui annonce le domaine visé : une IP sert plusieurs certificats."
+      ],
+      "fact": "Sans elle, un serveur devait réserver une adresse IP par certificat."
+    },
+    {
+      "answer": "VERSIONNER",
+      "clue": "Mettre les fichiers `.tf` dans Git pour garder l'historique de l'infrastructure.",
+      "alt": [
+        "Suivre chaque changement du code dans un dépôt, pour pouvoir revenir en arrière."
+      ],
+      "fact": "Le fichier d'état, lui, ne va pas dans Git : il peut contenir des secrets."
+    },
+    {
+      "answer": "RUNNER",
+      "clue": "Composant Python qui lance un playbook et renvoie statut et événements.",
+      "alt": [
+        "Brique Python qui exécute des playbooks et rend statut et événements."
+      ],
+      "fact": "AWX s'appuie sur elle : mieux vaut l'utiliser qu'analyser la sortie texte d'Ansible."
+    },
+    {
+      "answer": "POLICY",
+      "clue": "___ as code : des règles de conformité écrites et testées comme du code.",
+      "alt": [
+        "Règle automatisée : « aucun bucket public », « toujours des tags »."
+      ],
+      "fact": "Elle bloque l'erreur avant le déploiement plutôt qu'à l'audit."
+    },
+    {
+      "answer": "GLACIER",
+      "clue": "`storage_class = \"___\"` : des objets S3 archivés, à restaurer avant lecture.",
+      "alt": [
+        "Classe d'archives S3 très peu chère, au nom de géant de glace."
+      ],
+      "fact": "Le stockage coûte peu, mais la récupération prend du temps et se paie."
+    },
+    {
+      "answer": "DRIFT",
+      "clue": "Le `plan` veut défaire une retouche faite en console : ce symptôme s'appelle un ___.",
+      "alt": [
+        "En anglais : l'écart entre l'infrastructure réelle et ce que décrit le code."
+      ],
+      "fact": "`terraform plan -refresh-only` montre cet écart sans proposer de modifier l'infrastructure."
+    },
+    {
+      "answer": "FOLDED",
+      "clue": "`msg: >` : en YAML, ce style de bloc replie les lignes, on le dit « ___ ».",
+      "alt": [
+        "Style de bloc YAML où un simple retour à la ligne devient une espace."
+      ],
+      "fact": "Avec `|`, les retours à la ligne sont gardés : confondre les deux casse un script."
+    },
+    {
+      "answer": "ASSET",
+      "clue": "`lambda.Code.fromAsset(\"./src\")` : le dossier local devient un tel fichier CDK.",
+      "alt": [
+        "Fichier ou image Docker locale que CDK publie avec la pile."
+      ],
+      "fact": "CDK le publie dans un bucket ou un registre d'amorçage : d'où le `cdk bootstrap`."
+    },
+    {
+      "answer": "SCP",
+      "clue": "`\"Effect\": \"Deny\", \"Action\": \"ec2:*\"` hors région `eu-*` : garde-fou de l'organisation.",
+      "alt": [
+        "Sigle de la règle AWS Organizations qui plafonne les droits de comptes entiers."
+      ],
+      "fact": "Elle n'accorde aucun droit : elle fixe seulement le maximum possible."
+    },
+    {
+      "answer": "PHOENIX",
+      "clue": "Serveur ___ : détruit et reconstruit régulièrement depuis le code.",
+      "alt": [
+        "Serveur qui renaît de ses cendres : on le remplace plutôt que de le retoucher."
+      ],
+      "fact": "Le reconstruire souvent prouve que le code suffit et efface les retouches manuelles."
+    },
+    {
+      "answer": "REBASE",
+      "clue": "`git pull --___` : rejouer ses commits locaux au-dessus de la branche distante.",
+      "alt": [
+        "Commande Git qui déplace une branche sur une nouvelle base, sans commit de fusion."
+      ],
+      "fact": "Elle réécrit les commits : à éviter sur une branche que d'autres utilisent."
+    },
+    {
+      "answer": "TFLINT",
+      "clue": "`Warning: \"t1.2xlarge\" is an invalid value as instance_type` : cet outil le signale.",
+      "alt": [
+        "Analyseur pour Terraform qui connaît les règles propres à chaque cloud."
+      ],
+      "fact": "Il attrape un type de machine inexistant, ce que `validate` ne voit pas."
+    },
+    {
+      "answer": "TESTINFRA",
+      "clue": "`def test_nginx(host): assert host.service(\"nginx\").is_running` : ce framework Python.",
+      "alt": [
+        "Bibliothèque pytest pour vérifier l'état réel d'un serveur."
+      ],
+      "fact": "Molecule peut l'utiliser comme vérificateur après avoir joué le rôle."
+    },
+    {
+      "answer": "SNOWFLAKE",
+      "clue": "Serveur flocon de neige : unique, retouché à la main, impossible à reproduire.",
+      "alt": [
+        "En anglais, le serveur irremplaçable dont personne ne connaît la configuration exacte."
+      ],
+      "fact": "Sa panne fait peur, car personne ne sait le reconstruire à l'identique."
+    },
+    {
+      "answer": "SOPS",
+      "clue": "`___ -d secrets.enc.yaml` : déchiffrer un fichier dont seules les valeurs sont chiffrées.",
+      "alt": [
+        "Outil de chiffrement de secrets qui laisse les clés YAML lisibles."
+      ],
+      "fact": "Les clés restant en clair, les diffs Git d'un fichier chiffré restent compréhensibles."
+    },
+    {
+      "answer": "EKS",
+      "clue": "`aws ___ update-kubeconfig --name prod` : configurer `kubectl` pour ce service.",
+      "alt": [
+        "Sigle du Kubernetes géré par AWS : le plan de contrôle n'est plus ton affaire."
+      ],
+      "fact": "Le plan de contrôle est géré, mais les mises à jour de version restent à planifier."
+    },
+    {
+      "answer": "DNSSEC",
+      "clue": "Des enregistrements `RRSIG` et `DS` : quelle extension signe les réponses DNS ?",
+      "alt": [
+        "Protection qui permet de vérifier qu'une réponse DNS n'a pas été falsifiée."
+      ],
+      "fact": "Elle signe les réponses mais ne les chiffre pas : les requêtes restent lisibles."
+    },
+    {
+      "answer": "KERBEROS",
+      "clue": "`ansible_winrm_transport: ___` : WinRM avec des tickets de domaine.",
+      "alt": [
+        "`kinit` obtient un ticket : quel protocole d'authentification est à l'œuvre ?"
+      ],
+      "fact": "Il dépend d'horloges synchronisées : un décalage de quelques minutes fait échouer."
+    },
+    {
+      "answer": "SSO",
+      "clue": "`aws ___ login` : une seule connexion web pour accéder à plusieurs comptes.",
+      "alt": [
+        "Sigle anglais de la connexion unique : un identifiant ouvre toutes les applications."
+      ],
+      "fact": "Il fournit des identifiants temporaires, ce qui évite les clés d'accès permanentes."
+    },
+    {
+      "answer": "AGENT",
+      "clue": "Mode pull : un ___ dans le cluster va chercher le dépôt, la CI n'a aucun accès.",
+      "alt": [
+        "Programme installé côté cible qui tire les changements au lieu de les recevoir."
+      ],
+      "fact": "Aucun identifiant de production ne quitte alors le cluster."
+    },
+    {
+      "answer": "TAGS",
+      "clue": "`ansible-playbook site.yml --___ nginx` : n'exécuter que les tâches ainsi étiquetées.",
+      "alt": [
+        "Étiquettes posées sur les tâches Ansible pour en lancer une partie seulement."
+      ],
+      "fact": "Une tâche étiquetée `always` s'exécute même si on demande une autre étiquette."
     }
+  ],
+  "layout": [
+    "5 7 across REGO",
+    "7 1 across VPC",
+    "9 3 across ADVISORY",
+    "5 7 down RULESET",
+    "13 1 across NETCONF",
+    "11 1 across IDEMPOTENCE",
+    "10 11 down TERRATEST",
+    "2 8 across BLOCK",
+    "0 8 across RDS",
+    "15 0 across SENTINEL",
+    "16 9 down SNI",
+    "7 1 down VERSIONNER",
+    "9 9 down RUNNER",
+    "4 10 down POLICY",
+    "7 6 across GLACIER",
+    "18 7 across DRIFT",
+    "13 7 down FOLDED",
+    "5 0 across ASSET",
+    "5 2 down SCP",
+    "11 5 down PHOENIX",
+    "0 8 down REBASE",
+    "0 4 down TFLINT",
+    "3 0 across TESTINFRA",
+    "1 0 across SNOWFLAKE",
+    "0 2 down SOPS",
+    "3 1 down EKS",
+    "16 7 across DNSSEC",
+    "2 12 down KERBEROS",
+    "0 10 down SSO",
+    "15 3 down TAGS",
+    "9 3 down AGENT",
+    "18 0 across VARS"
   ]
 }

@@ -2,7 +2,7 @@
 mot: SENSITIVE
 titre: sensitive
 niveau: 2
-voir_aussi: [TFSTATE, VAULT, OUTPUT]
+voir_aussi: [TFSTATE, VAULT]
 docs:
   - titre: Documentation de Terraform – Valeurs sensibles
     url: https://developer.hashicorp.com/terraform/language/values/variables#suppressing-values-in-cli-output

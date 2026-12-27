@@ -2,7 +2,7 @@
 mot: IAM
 titre: IAM
 niveau: 3
-voir_aussi: [ASSUMEROLE, SCP, OIDC]
+voir_aussi: [SCP, OIDC]
 docs:
   - titre: Documentation d'AWS – IAM
     url: https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html

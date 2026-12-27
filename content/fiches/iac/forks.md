@@ -1,8 +1,8 @@
 ---
 mot: FORKS
 titre: forks
-niveau: 1
-voir_aussi: [HOTE, SERIAL, ANSIBLE]
+niveau: 2
+voir_aussi: [HOTE, ANSIBLE]
 docs:
   - titre: Documentation d'Ansible – Stratégies et parallélisme
     url: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_strategies.html#setting-the-number-of-forks

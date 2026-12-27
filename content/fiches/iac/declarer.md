@@ -2,7 +2,7 @@
 mot: DECLARER
 titre: Déclarer l'état voulu
 niveau: 1
-voir_aussi: [DECLARATIF, IMPERATIF, TERRAFORM]
+voir_aussi: [IMPERATIF, TERRAFORM]
 docs:
   - titre: Documentation de Terraform – Le langage
     url: https://developer.hashicorp.com/terraform/language

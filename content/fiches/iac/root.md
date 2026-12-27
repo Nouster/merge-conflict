@@ -2,7 +2,7 @@
 mot: ROOT
 titre: Module racine
 niveau: 2
-voir_aussi: [CHILD, COMPOSER, BACKEND]
+voir_aussi: [CHILD, BACKEND]
 docs:
   - titre: Documentation de Terraform – Les modules
     url: https://developer.hashicorp.com/terraform/language/modules

@@ -2,7 +2,7 @@
 mot: OPA
 titre: Open Policy Agent
 niveau: 3
-voir_aussi: [REGO, CONFTEST, POLICY]
+voir_aussi: [REGO, POLICY]
 docs:
   - titre: Documentation d'Open Policy Agent
     url: https://www.openpolicyagent.org/docs/latest/

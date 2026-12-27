@@ -2,7 +2,7 @@
 mot: EXTRAVARS
 titre: Variables -e
 niveau: 2
-voir_aussi: [PRECEDENCE, SURCHARGER, PROMPT]
+voir_aussi: [PRECEDENCE, PROMPT]
 docs:
   - titre: Documentation d'Ansible – Définir des variables en ligne de commande
     url: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html#defining-variables-at-runtime

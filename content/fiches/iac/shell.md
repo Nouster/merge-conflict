@@ -2,7 +2,7 @@
 mot: SHELL
 titre: Shell
 niveau: 3
-voir_aussi: [COMMAND, MODULE, IDEMPOTENCE]
+voir_aussi: [MODULE, IDEMPOTENCE]
 docs:
   - titre: Documentation d'Ansible – Module shell
     url: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/shell_module.html

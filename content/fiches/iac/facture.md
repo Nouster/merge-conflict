@@ -2,7 +2,7 @@
 mot: FACTURE
 titre: Facture cloud
 niveau: 3
-voir_aussi: [FINOPS, TAGGING, INFRACOST]
+voir_aussi: [INFRACOST]
 docs:
   - titre: AWS – Budgets
     url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
