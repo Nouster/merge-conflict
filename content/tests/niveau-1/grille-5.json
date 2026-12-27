@@ -4,96 +4,77 @@
   "title": "De bons tests",
   "branch": "docs/qualite",
   "seed": 1,
-  "dense": true,
   "mystery": {
-    "answer": "UNITAIRE",
-    "clue": "Se dit d'un test rapide qui vérifie une petite partie du code, seule.",
-    "fact": "Un projet en compte souvent des centaines, lancés en quelques secondes."
+    "answer": "UNITTEST",
+    "clue": "Petit contrôle rapide d'une seule méthode, sans base de données ni réseau.",
+    "fact": "Ils s'exécutent en quelques millisecondes et aident à situer vite une panne."
   },
   "words": [
-    {
-      "answer": "FIRST",
-      "clue": "Acronyme des bons tests : rapides, indépendants, répétables, auto-vérifiés, à temps.",
-      "alt": ["Fast, Independent, Repeatable, Self-validating, Timely : les initiales forment ce mot."],
-      "fact": "Ces cinq qualités ont été popularisées par le livre « Clean Code » de Robert C. Martin."
-    },
-    {
-      "answer": "RAPIDE",
-      "clue": "Un test lent finit par ne plus être lancé : il doit être ___.",
-      "alt": ["Première qualité des bons tests : quelques millisecondes chacun."],
-      "fact": "Des milliers de tests unitaires doivent tourner en moins d'une minute."
-    },
-    {
-      "answer": "AUTOMATISER",
-      "clue": "Écrire un programme qui lance les tests à notre place, à chaque changement.",
-      "alt": ["Ce qu'on fait des tests pour ne plus cliquer partout à la main."],
-      "fact": "Un test automatique se lance mille fois sans fatigue ; un humain, non."
-    },
-    {
-      "answer": "MANUEL",
-      "clue": "Se dit d'un test fait à la main, en cliquant dans l'appli.",
-      "alt": ["Test lent et répétitif quand un humain le refait à chaque version."],
-      "fact": "Il reste utile pour juger ce qu'une machine voit mal : l'ergonomie, le ressenti."
-    },
-    {
-      "answer": "CONFIANCE",
-      "clue": "Ce que donnent des tests verts : oser modifier le code sans peur.",
-      "alt": ["Sentiment de sécurité qu'apporte une bonne batterie de tests avant une livraison."],
-      "fact": "Des tests qui échouent au hasard la détruisent vite : on finit par les ignorer."
-    },
-    {
-      "answer": "EXIGENCE",
-      "clue": "Besoin que le logiciel doit satisfaire, d'où l'on tire les cas de test.",
-      "alt": ["« Le panier refuse une quantité négative » en est une : chaque test en vérifie une."],
-      "fact": "Relier chaque test à une d'elles montre ce qui est couvert et ce qui ne l'est pas."
-    },
-    {
-      "answer": "FILET",
-      "clue": "Les tests sont un ___ de sécurité : une erreur de refactoring est rattrapée.",
-      "alt": ["Comme sous un trapéziste, il rattrape les chutes : ici, les régressions."],
-      "fact": "Plus il est serré, plus on peut changer le code avec audace."
-    },
-    {
-      "answer": "COUT",
-      "clue": "Celui d'un bug grimpe quand on le trouve tard, chez le client plutôt qu'en test.",
-      "alt": ["Prix à payer pour corriger un défaut, qui dépend du moment où on le découvre."],
-      "fact": "Un bug trouvé en production peut coûter des dizaines de fois plus cher qu'en développement."
-    },
-    {
-      "answer": "VALIDATION",
-      "clue": "« Construit-on le bon produit ? » : la question qu'elle pose.",
-      "alt": ["Vérifier que le logiciel répond au vrai besoin de ses utilisateurs."],
-      "fact": "Un code peut passer tous ses tests et échouer ici : il fait bien la mauvaise chose."
-    },
-    {
-      "answer": "CORRECTIF",
-      "clue": "Livré avec un test qui reproduit le bug, il ne laisse pas le défaut revenir.",
-      "alt": ["La réparation d'un défaut, idéalement accompagnée de son test."],
-      "fact": "Sans test, le même bug revient souvent quelques versions plus tard."
-    },
-    {
-      "answer": "SYMPTOME",
-      "clue": "Un test bien nommé le décrit dès qu'il échoue : « total faux pour un panier vide ».",
-      "alt": ["Ce qu'on observe quand quelque chose ne va pas, avant d'en connaître l'origine."],
-      "fact": "Un bon message d'échec décrit ce qu'on voit, pour gagner du temps au débogage."
-    },
-    {
-      "answer": "ENTREE",
-      "clue": "Un bon test choisit la sienne exprès : vide, limite, négative, très grande.",
-      "alt": ["Donnée fournie au code testé pour un cas précis."],
-      "fact": "Les valeurs aux bords (0, -1, la taille maximale) attrapent le plus de bugs."
-    },
-    {
-      "answer": "CAUSE",
-      "clue": "Un test unitaire qui échoue pointe vite vers elle : il ne couvre qu'un petit morceau.",
-      "alt": ["Origine précise d'un défaut, ce qu'un petit test aide à localiser."],
-      "fact": "Plus un test couvre de code, plus elle est longue à retrouver quand il échoue."
-    },
-    {
-      "answer": "OBTENU",
-      "clue": "Résultat réel du code, qu'un test auto-vérifié compare seul à l'attendu.",
-      "alt": ["La valeur que le code a vraiment produite pendant le test."],
-      "fact": "Un bon test le compare lui-même : personne n'a besoin de lire la console."
-    }
+    {"answer": "UNIT", "clue": "La plus petite brique de code que l'on vérifie seule, isolée du reste.", "alt": ["`@Tag(\"___\")` : étiquette des vérifications d'une seule méthode, sans base de données."], "fact": "Selon les équipes, la brique isolée est une méthode, une classe ou un petit groupe de classes."},
+    {"answer": "SAVE", "clue": "Enregistrer des données pour les retrouver plus tard (verbe anglais).", "alt": ["`verify(repo).___(commande);` : on contrôle que la commande a bien été enregistrée."], "fact": "Avec un mock du dépôt, on vérifie la demande d'enregistrement sans toucher à une vraie base."},
+    {"answer": "TOEQUAL", "clue": "`expect(panier).___({ total: 30 });` : comparer le contenu de deux objets avec Jest.", "alt": ["Matcher de Jest qui compare des objets champ par champ, et non leurs références."], "fact": "`toBe` échoue sur deux objets distincts au même contenu, alors que `toEqual` réussit."},
+    {"answer": "CATCH", "clue": "`try { lire(); } ___ (Exception e) {}` : le mot-clé qui intercepte l'erreur.", "alt": ["Bloc Java qui reçoit l'exception pour la traiter au lieu de la laisser remonter."], "fact": "Un bloc `catch` vide avale l'erreur : un test peut alors réussir à tort."},
+    {"answer": "TRY", "clue": "Mot-clé Java du bloc qui entoure le code risqué, avant `catch`.", "alt": ["`___ { lire(); } finally { fermer(); }` : quel mot-clé ouvre le bloc surveillé ?"], "fact": "En Java, ce bloc exige un `catch` ou un `finally`, sauf s'il déclare des ressources."},
+    {"answer": "INIT", "clue": "`npm ___ playwright@latest` : mettre en place Playwright dans un projet.", "alt": ["`@BeforeEach void ___()` : nom court d'une méthode qui prépare les objets."], "fact": "`npm init playwright@latest` crée la configuration et un premier exemple de test."},
+    {"answer": "PRINTLN", "clue": "`System.out.___(total);` : afficher une valeur puis passer à la ligne.", "alt": ["Méthode Java de débogage qui écrit en console et termine par un retour à la ligne."], "fact": "En Java, `print` n'ajoute pas de fin de ligne, contrairement à `println`."},
+    {"answer": "STACK", "clue": "Structure « dernier entré, premier sorti » qui mémorise les appels en cours.", "alt": ["`new Error().___` : texte JavaScript qui liste les appels en cours."], "fact": "Une récursion sans fin remplit la pile d'appels et lève `StackOverflowError` en Java."},
+    {"answer": "MOCK", "clue": "Doublure dont on vérifie après coup les appels reçus.", "alt": ["`Horloge h = ___(Horloge.class);` : créer une fausse dépendance, sans code réel."], "fact": "Sans consigne, un mock Mockito renvoie 0, `false`, `null` ou une collection vide."},
+    {"answer": "SYMPTOM", "clue": "Ce qu'on observe quand un bug se manifeste, avant d'en trouver l'origine (anglais).", "alt": ["Page blanche, total faux : signe visible d'un problème, pas sa source (mot anglais)."], "fact": "Un même symptôme peut venir de plusieurs causes : on reproduit avant de corriger."},
+    {"answer": "ITEM", "clue": "Un élément d'une liste ou d'un panier (mot anglais).", "alt": ["`for (const ___ of panier) total += ___.prix;` : un article à la fois."], "fact": "`assertEquals(3, items.size())` vérifie le nombre d'éléments, pas leur contenu."},
+    {"answer": "VALID", "clue": "Se dit d'une donnée qui respecte les règles attendues (adjectif anglais).", "alt": ["`@___` devant un paramètre Spring demande de contrôler ses contraintes."], "fact": "On teste aussi les données refusées : les bugs se cachent souvent là."},
+    {"answer": "CLASS", "clue": "Modèle Java qui regroupe champs et méthodes, et sert à créer des objets.", "alt": ["`___ PanierTest { @Test void total() {} }` : quel mot-clé manque ?"], "fact": "Avec JUnit 5, la classe de test n'a pas besoin d'être `public`."},
+    {"answer": "SLEEP", "clue": "`Thread.___(2000);` : pause fixe qui rend les tests lents et fragiles.", "alt": ["Méthode qui endort le fil d'exécution un temps donné, sans rien surveiller."], "fact": "Playwright attend qu'un élément soit prêt avant d'agir : une pause fixe est rarement utile."},
+    {"answer": "EXIT", "clue": "`System.___(1);` : arrêter la JVM en signalant un échec.", "alt": ["`process.___(1);` : quitter Node en signalant un échec."], "fact": "Un code de sortie différent de 0 fait échouer l'étape d'intégration continue."},
+    {"answer": "ANNOTATION", "clue": "Marque commençant par `@`, comme `@BeforeEach`, que JUnit lit pour agir.", "alt": ["Métadonnée Java posée sur une méthode ou une classe, comme `@Disabled`."], "fact": "JUnit 4 utilisait `@Before`, remplacée par `@BeforeEach` dans JUnit 5."},
+    {"answer": "INPUT", "clue": "Donnée fournie au code avant de vérifier ce qu'il produit (mot anglais).", "alt": ["Balise HTML d'un champ de saisie, que Playwright remplit avec `fill`."], "fact": "`@ParameterizedTest` rejoue la même méthode avec plusieurs données d'entrée."},
+    {"answer": "AFTERALL", "clue": "Hook Jest exécuté une seule fois, quand tous les tests du fichier sont finis.", "alt": ["`@___` (JUnit 5) : fermer le serveur après le dernier test de la classe."], "fact": "Avec JUnit 5, la méthode `@AfterAll` doit par défaut être `static`."},
+    {"answer": "TEST", "clue": "Code qui vérifie automatiquement qu'un autre code fait ce qu'on attend.", "alt": ["`@___` : JUnit exécute la méthode ainsi marquée."], "fact": "Un test qu'on n'a jamais vu échouer ne vérifie peut-être rien."},
+    {"answer": "RETURN", "clue": "Mot-clé qui termine la méthode et renvoie son résultat à l'appelant.", "alt": ["`int doubler(int n) { ___ n * 2; }` : quel mot-clé manque ?"], "fact": "Dans Jest, oublier `return` devant une promesse peut terminer le test trop tôt."},
+    {"answer": "MANUAL", "clue": "Se dit d'une recette faite à la main, clic après clic (adjectif anglais).", "alt": ["Se dit d'un parcours qu'un humain rejoue lui-même, sans script (mot anglais)."], "fact": "Les essais à la main restent précieux pour explorer ce que personne n'avait prévu."},
+    {"answer": "FINAL", "clue": "`___ int taux = 20;` : mot-clé Java qui interdit de réaffecter.", "alt": ["Mot-clé Java qui, posé sur une classe, empêche d'en hériter."], "fact": "Depuis Mockito 5, les classes `final` peuvent être simulées sans réglage particulier."},
+    {"answer": "STEP", "clue": "Dans le débogueur, avancer d'un seul cran dans le code (mot anglais).", "alt": ["`await test.___('Payer', async () => {});` : découper un scénario Playwright."], "fact": "« Step over » exécute un appel d'un bloc, alors que « step into » entre dedans."},
+    {"answer": "STACKTRACE", "clue": "Liste des appels affichée sous une exception, avec les numéros de ligne (anglais).", "alt": ["Les lignes `at Panier.total(Panier.java:12)` d'une erreur Java forment ceci."], "fact": "La première ligne qui cite ton propre code est souvent le meilleur point de départ."},
+    {"answer": "TEARDOWN", "clue": "Phase qui range après la vérification : fermer, supprimer, remettre à zéro.", "alt": ["Phase pytest placée après le `yield` d'une fixture (mot anglais)."], "fact": "Un nettoyage oublié peut faire dépendre un test de celui qui l'a précédé."},
+    {"answer": "CAUSE", "clue": "Origine réelle d'un bug, à corriger plutôt que ses effets visibles.", "alt": ["`assertSame(e, erreur.get___());` : on récupère l'exception d'origine."], "fact": "Dans une erreur Java, la ligne `Caused by:` montre l'exception d'origine."},
+    {"answer": "PRINT", "clue": "Fonction Python qui affiche une valeur ; `pytest -s` montre sa sortie.", "alt": ["`System.out.___(\"a\");` : afficher sans revenir à la ligne."], "fact": "Par défaut, pytest capture la sortie et ne la montre que pour les tests en échec."},
+    {"answer": "AUTOMATE", "clue": "Confier à la machine des vérifications répétitives (verbe anglais).", "alt": ["Écrire un script qui rejoue les clics à ta place, c'est cela (verbe anglais)."], "fact": "On commence par ce qu'on répète souvent et qui casse facilement."},
+    {"answer": "SEARCH", "clue": "Chercher un texte dans le code ou dans une page (verbe anglais).", "alt": ["`page.getByRole('___box')` : cibler le champ où l'on tape sa requête."], "fact": "Playwright conseille de cibler les éléments par leur rôle et leur nom visible."},
+    {"answer": "ASSERTNULL", "clue": "Méthode JUnit qui réussit seulement si la valeur reçue est absente.", "alt": ["`___(cache.get(\"inconnu\"));` : rien ne doit être renvoyé."], "fact": "Son contraire, `assertNotNull`, vérifie qu'une valeur est bien présente."},
+    {"answer": "FATAL", "clue": "Se dit d'une erreur si grave que le programme ne peut pas continuer (anglais).", "alt": ["Niveau de journal le plus grave de Log4j, au-dessus de `ERROR`."], "fact": "SLF4J n'a pas ce niveau de journal, contrairement à Log4j."},
+    {"answer": "PAGE", "clue": "Objet Playwright qui représente un onglet du navigateur.", "alt": ["`await ___.goto('/panier');` : ouvrir une adresse avec Playwright."], "fact": "Par défaut, chaque test Playwright reçoit un onglet neuf dans un contexte isolé."}
+  ],
+  "layout": [
+    "3 7 across UNIT",
+    "12 0 across SAVE",
+    "9 5 down TOEQUAL",
+    "8 0 across CATCH",
+    "9 5 across TRY",
+    "5 8 down INIT",
+    "15 0 across PRINTLN",
+    "8 7 across STACK",
+    "5 11 down MOCK",
+    "8 7 down SYMPTOM",
+    "5 8 across ITEM",
+    "12 2 down VALID",
+    "3 0 across CLASS",
+    "11 3 across SLEEP",
+    "4 4 across EXIT",
+    "8 9 down ANNOTATION",
+    "0 7 down INPUT",
+    "10 11 down AFTERALL",
+    "15 4 down TEST",
+    "6 0 across RETURN",
+    "10 7 across MANUAL",
+    "15 8 across FINAL",
+    "12 0 down STEP",
+    "0 0 down STACKTRACE",
+    "1 0 across TEARDOWN",
+    "8 3 down CAUSE",
+    "1 9 down PRINT",
+    "13 4 across AUTOMATE",
+    "3 4 down SEARCH",
+    "17 3 across ASSERTNULL",
+    "0 2 down FATAL",
+    "1 9 across PAGE"
   ]
 }

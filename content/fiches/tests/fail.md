@@ -2,7 +2,7 @@
 mot: FAIL
 titre: fail()
 niveau: 1
-voir_aussi: [ECHEC, ASSERTION, JUNIT]
+voir_aussi: [ECHEC, ASSERTION]
 docs:
   - titre: JUnit 5 User Guide – Assertions
     url: https://docs.junit.org/5.13.0/user-guide/#writing-tests-assertions

@@ -2,7 +2,7 @@
 mot: MERE
 titre: Object Mother
 niveau: 2
-voir_aussi: [FIXTURE, CAS, DOUBLURE]
+voir_aussi: [FIXTURE, DOUBLURE]
 docs:
   - titre: Martin Fowler – Object Mother
     url: https://martinfowler.com/bliki/ObjectMother.html

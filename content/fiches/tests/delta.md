@@ -2,7 +2,7 @@
 mot: DELTA
 titre: Tolérance (delta)
 niveau: 1
-voir_aussi: [ASSERTEQUALS, EGALITE]
+voir_aussi: []
 docs:
   - titre: JUnit 5 – Assertions
     url: https://junit.org/junit5/docs/current/user-guide/#writing-tests-assertions
