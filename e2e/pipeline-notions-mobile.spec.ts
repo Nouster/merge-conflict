@@ -1,9 +1,33 @@
 import { expect, test } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
-import { seed } from "./defis-helpers";
+import { answerQuestion, seed } from "./defis-helpers";
 import { pipelineTests } from "./pipeline-notions-parcours";
 
 pipelineTests();
+
+for (const width of [360, 390])
+  test.describe(`#684 ${width} px`, () => {
+    test.use({ viewport: { width, height: 740 } });
+    test("build parfait : titre sur une ligne, la page remonte au titre avant le départ du ◆, git switch entier", async ({ page }) => {
+      const poo = ["ABSTRACTION", "ATTRIBUTE", "LOOP", "CLASS", "CONSTANT"];
+      await seed(page, { poo });
+      await page.goto("./#/notions");
+      await page.locator(".np-play").click();
+      for (let i = 0; i < 5; i++) {
+        await answerQuestion(page, "poo", poo, true);
+        await page.getByRole("button", { name: /^git commit/ }).click();
+      }
+      await expect(page.locator(".np-win")).toHaveClass(/done/);
+      expect((await page.locator(".np-win p").boundingBox())!.height).toBeLessThan(30);
+      await page.getByRole("button", { name: /^git push/ }).click();
+      await expect(page.locator(".np-prizefly")).toHaveCount(1);
+      expect(await page.evaluate(() => scrollY)).toBe(0);
+      const go = page.getByRole("button", { name: /^Jouer la grille / });
+      await expect(go).toBeVisible();
+      expect(await go.evaluate((e) => [...e.querySelectorAll(".cmd-line, .cmd-sub")].every((x) => x.scrollWidth <= x.clientWidth + 1))).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+  });
 
 const mots = (theme: string) =>
   readdirSync(`content/fiches/${theme}`).filter((f) => f.endsWith(".md")).map((f) => readFileSync(`content/fiches/${theme}/${f}`, "utf8").match(/^mot: (.*)$/m)![1].trim().replace(/^"(.*)"$/, "$1"));

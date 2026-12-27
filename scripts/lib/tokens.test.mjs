@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { GOAL, TOKEN_CAP, TOKEN_POINTS, gemLevel, openingTokens, roadToToken, seriesStep, tokenRoom } from "../../src/tokencore.ts";
-import { emptyDefis, takeBonus } from "../../src/defiscore.ts";
+import { parseDefis, takeBonus } from "../../src/defiscore.ts";
 import { SCORE, SERIES_WORDS } from "../../src/scorecore.ts";
 import { readFileSync } from "node:fs";
 
@@ -72,7 +72,7 @@ test("#497 début de grille : les jetons des fiches testées sont plafonnés, l'
 
 test("#497 réserve de ◆ : la grille ne prend que ce qui tient en main, le reste attend la grille suivante", () => {
   // exemple validé : niveau 1 (3 ◆ de départ), 8 ◆ en réserve → la grille en prend 2, il en reste 6
-  const s = { ...emptyDefis(), bonus: 8 };
+  const s = parseDefis({ cards: {}, bonus: 8 });
   const t = takeBonus(s, tokenRoom(3));
   assert.equal(t.bonus, 2);
   assert.equal(t.state.bonus, 6);

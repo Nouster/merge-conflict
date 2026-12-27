@@ -845,7 +845,20 @@ button.np-stage:hover > span:nth-child(2) { text-decoration: underline; }
 .np-bonus { color: var(--gold); font-weight: 700; }
 .np-round.ok.gold::before { content: "⚡"; position: absolute; top: -9px; right: -8px; font-size: 13px; color: var(--gold); text-shadow: 0 0 6px rgba(240, 180, 41, .8), 0 0 2px #000; }
 .notion.ok.gold .np-mark::before { content: "⚡"; margin-right: 3px; color: var(--gold); }
-.np-card .np-perfect { width: fit-content; margin: 0 auto 14px; padding: 3px 12px; border: 3px solid var(--ours); border-radius: 8px; color: var(--ours); font: 800 1.15rem var(--mono); transform: rotate(-5deg); animation: nppop .45s cubic-bezier(.3, 1.8, .5, 1); }
+/* #684 Build parfait : le ◆ « +1 » né des 5 ✓, puis le titre */
+.np-win { display: flex; align-items: center; gap: 12px; min-height: 50px; margin-bottom: 14px; }
+.np-card .np-win p { font: 800 1.3rem/1.2 var(--mono); color: var(--gold); transition: opacity .25s, transform .35s cubic-bezier(.3, 1.8, .5, 1); }
+.np-gemslot { display: flex; flex: none; }
+.np-prize { display: grid; place-items: center; flex: none; width: 46px; height: 46px; }
+.np-prize > * { grid-area: 1 / 1; }
+.np-prize svg { width: 100%; height: 100%; fill: var(--gold); filter: drop-shadow(0 0 7px rgba(240, 180, 41, .7)); transition: opacity .1s; }
+.np-prize b { position: relative; color: var(--bg); font: 800 .95rem/1 var(--mono); text-shadow: none; }
+.np-win.busy p { opacity: 0; transform: translateX(-10px); }
+.np-win.busy .np-prize svg { opacity: calc(.15 + .75 * var(--k, 0)); }
+.np-win.busy .np-prize b { opacity: 0; }
+.np-win.done .np-prize { animation: npfuse .5s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes npfuse { 35% { transform: scale(1.7); filter: brightness(1.5); } }
+.np-winball { position: fixed; left: 0; top: 0; z-index: 60; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: var(--bg); font: 800 13px var(--mono); box-shadow: 0 0 12px var(--gold); pointer-events: none; }
 @media (min-width: 1100px) {
   .np-qcm { min-height: 42px; padding-top: 4px; padding-bottom: 4px; }
   .np-choices { gap: 6px; margin-top: 10px; }
@@ -854,10 +867,13 @@ button.np-stage:hover > span:nth-child(2) { text-decoration: underline; }
   .np-card[data-phase="quiz"] .np-foot { padding-top: 10px; }
   .np-card[data-phase="quiz"] .np-clue { font-size: 1rem; }
 }
-@media (prefers-reduced-motion: reduce) { .np-qcm, .np-streak, .np-perfect, .np-flash.np-over em { animation: none; transition: none; } }
-.reduce-motion :is(.np-qcm, .np-streak, .np-perfect, .np-flash.np-over em) { animation: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { .np-qcm, .np-streak, .np-win *, .np-flash.np-over em { animation: none; transition: none; } }
+.reduce-motion :is(.np-qcm, .np-streak, .np-win *, .np-flash.np-over em) { animation: none; transition: none; }
 
 /* Jauge ◆ */
+.np-gbox { display: grid; justify-content: center; row-gap: 6px; }
+.np-gcap { display: flex; justify-content: space-between; font: 600 .75rem/1 var(--mono); color: var(--muted); }
+.np-foot > .cmd-p { margin-top: 14px; }
 .np-gauge { display: flex; align-items: center; justify-content: center; height: 24px; }
 .np-dot { flex: none; width: 18px; height: 18px; border: 2px solid #6e7681; border-radius: 50%; background: conic-gradient(var(--gold) calc(var(--p, 0) * 1turn), var(--bg) 0); }
 .np-gw { width: 18px; height: 2px; background: var(--line); }
