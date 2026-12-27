@@ -26,7 +26,7 @@ export function examLine(plus: number, was: number | null): ExamLine | null {
   const need = s.progress[i].total;
   const from = Math.min(was ?? s.unlocked, s.unlocked);
   const el = h("div", { class: "gg-exam-slot" });
-  if (s.exam && (from >= need || currentRefusals()[i])) {
+  if (s.exam && (from >= need || from === s.unlocked || currentRefusals()[i])) {
     el.append(examCard()!);
     return { el, preview: () => undefined, fill: () => undefined };
   }
