@@ -22,11 +22,28 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
       await expect(end.locator(".end-checks li.todo, .end-checks li.run")).toHaveCount(0);
       // La flèche du haut ramène aussi à l'écran de fin, pas à l'accueil
       await end.getByRole("link", { name: "Revoir la grille" }).click();
-      await page.locator(".review-bar").screenshot({ path: `/tmp/revoir-${viewport.width}.png` });
       await page.getByRole("link", { name: "Retour au résultat" }).click();
       await expect(end).toBeVisible();
       await end.getByRole("link", { name: "Retour à l'accueil" }).click();
       await expect(page).toHaveURL(/#\/$/);
+    });
+  });
+}
+
+// Les boutons de la relecture sont toujours à l'écran : petit et grand iPhone, Android, tablette, ordinateur
+for (const [name, width, height, touch] of [["iPhone SE", 375, 667, true], ["grand iPhone", 430, 932, true], ["Android", 360, 800, true], ["tablette", 820, 1180, true], ["ordinateur", 1280, 720, false]] as const) {
+  test.describe(`${name} ${width}×${height}`, () => {
+    test.use({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
+
+    test("en relecture, les boutons sont en bas de l'écran sans défiler", async ({ page }) => {
+      await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
+      await fakeSupabase(page, { runs: {} });
+      const end = await playToEnd(page);
+      await end.getByRole("link", { name: "Revoir la grille" }).click();
+      const buttons = page.locator(".review-bar button");
+      await expect(buttons.first()).toBeVisible();
+      for (const b of await buttons.all()) await expect(b).toBeInViewport({ ratio: 1 });
+      await page.screenshot({ path: `/tmp/revue-${width}x${height}.png` });
     });
   });
 }
