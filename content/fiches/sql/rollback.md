@@ -2,7 +2,7 @@
 mot: ROLLBACK
 titre: Rollback
 niveau: 3
-voir_aussi: [TRANSACTION, ACID, VERROU]
+voir_aussi: [SELECT]
 docs:
   - titre: Documentation PostgreSQL – ROLLBACK
     url: https://www.postgresql.org/docs/current/sql-rollback.html

@@ -2,7 +2,7 @@
 mot: ANTI
 titre: ANTI
 niveau: 2
-voir_aussi: [JOINTURE, EXISTS, "NULL"]
+voir_aussi: [EXISTS, "NULL"]
 docs:
   - titre: Documentation PostgreSQL – Tables et jointures
     url: https://www.postgresql.org/docs/current/queries-table-expressions.html

@@ -2,7 +2,7 @@
 mot: SSL
 titre: SSL
 niveau: 2
-voir_aussi: [ENCRYPTION, CONNEXION, PASSWORD]
+voir_aussi: [ENCRYPTION, PASSWORD]
 docs:
   - titre: Documentation PostgreSQL – TCP/IP et SSL
     url: https://www.postgresql.org/docs/current/ssl-tcp.html

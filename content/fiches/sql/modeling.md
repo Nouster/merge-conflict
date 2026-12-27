@@ -2,7 +2,7 @@
 mot: MODELING
 titre: MODELING
 niveau: 2
-voir_aussi: [MCD, NORMALISATION]
+voir_aussi: [MCD]
 docs:
   - titre: Documentation PostgreSQL – Définition des données
     url: https://www.postgresql.org/docs/current/ddl.html

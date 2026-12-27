@@ -2,7 +2,7 @@
 mot: BATCH
 titre: BATCH
 niveau: 1
-voir_aussi: [TRANSACTION, INSERT, COMMIT]
+voir_aussi: [INSERT, COMMIT]
 docs:
   - titre: Documentation SQLite – langage SQL
     url: https://www.sqlite.org/lang.html

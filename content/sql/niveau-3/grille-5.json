@@ -4,120 +4,301 @@
   "title": "Sécuriser et exploiter",
   "branch": "chore/service",
   "seed": 11,
-  "dense": true,
   "mystery": {
-    "answer": "INJECTION",
-    "clue": "Attaque où une saisie piégée, collée dans le SQL, change la requête.",
-    "fact": "`' OR '1'='1` en est l'exemple classique ; les requêtes préparées la bloquent."
+    "answer": "REPLICATION",
+    "clue": "En anglais, la copie continue d'une base vers d'autres serveurs.",
+    "fact": "Une réplique n'est pas une sauvegarde : une suppression s'y propage aussi."
   },
   "words": [
     {
-      "answer": "PREPAREE",
-      "clue": "Requête ___ : le SQL part d'abord avec des `?`, les valeurs suivent à part.",
-      "alt": ["Se dit d'une requête compilée une fois, puis lancée avec des paramètres séparés du code."],
-      "fact": "En Java, c'est `PreparedStatement` : la meilleure parade contre l'injection SQL."
+      "answer": "NESTLOOP",
+      "clue": "`SET enable____ = off;\n-- coupe les Nested Loop`",
+      "alt": [
+        "`enable_hashjoin, enable____,\nenable_mergejoin`"
+      ],
+      "fact": "Excellente sur peu de lignes, ruineuse sur des millions."
     },
     {
-      "answer": "MARQUEUR",
-      "clue": "Le `?` dans `WHERE email = ?` : la place réservée d'une valeur fournie à part.",
-      "alt": ["Emplacement de paramètre dans une requête préparée, `?` ou `:nom`."],
-      "fact": "Il remplace une valeur, jamais un nom de table ou de colonne."
+      "answer": "ORPHAN",
+      "clue": "`DELETE FROM cmd WHERE NOT EXISTS\n(SELECT 1 FROM client …) -- ___s`",
+      "alt": [
+        "`pt-online : « ___ rows » trouvées`"
+      ],
+      "fact": "Une clé étrangère les empêche de naître."
     },
     {
-      "answer": "ECHAPPEMENT",
-      "clue": "Doubler l'apostrophe de `l'hôtel` pour qu'elle reste du texte : c'est ce geste.",
-      "alt": ["Neutraliser les caractères spéciaux d'un texte avant de le coller dans du SQL."],
-      "fact": "Le faire à la main est fragile : les requêtes préparées s'en chargent mieux."
+      "answer": "ASSOCIATE",
+      "clue": "`# Oracle\n___ STATISTICS WITH FUNCTIONS f …`",
+      "alt": [
+        "`# table d'___ entre deux tables\netudiant_cours`"
+      ],
+      "fact": "La table de liaison devient une entité dès qu'elle porte ses attributs."
     },
     {
-      "answer": "GRANT",
-      "clue": "`___ SELECT ON client TO lecteur` : donne un droit à un utilisateur.",
-      "alt": ["Commande qui accorde des permissions sur une table ou une base."],
-      "fact": "SQLite ne l'a pas : ses droits sont ceux du fichier sur le disque."
+      "answer": "TIMEOUT",
+      "clue": "`SET statement____ = '5s';`",
+      "alt": [
+        "`ERROR: canceling statement due to\nlock ___`"
+      ],
+      "fact": "Mieux vaut échouer vite que d'empiler des sessions bloquées."
     },
     {
-      "answer": "REVOKE",
-      "clue": "`___ DELETE ON client FROM appli` : retire un droit déjà accordé.",
-      "alt": ["Commande qui reprend une permission donnée avec `GRANT`."],
-      "fact": "L'application qui ne fait que lire ne devrait jamais avoir le droit d'effacer."
-    },
-    {
-      "answer": "SAUVEGARDE",
-      "clue": "Copie de la base mise à l'abri, à faire régulièrement et à tester en la restaurant.",
-      "alt": ["Copie de sécurité des données, gardée ailleurs que sur le serveur de la base."],
-      "fact": "Une copie jamais restaurée n'est qu'une hypothèse : on teste la remise en place."
-    },
-    {
-      "answer": "DUMP",
-      "clue": "Fichier texte de `CREATE` et d'`INSERT` qui permet de recréer toute la base.",
-      "alt": ["Export complet en SQL : la commande `.d___` de l'outil `sqlite3` le produit."],
-      "fact": "Lisible et portable, mais lent à recharger pour une très grosse base."
+      "answer": "SYSTEM",
+      "clue": "`ALTER ___ SET work_mem = '64MB';`",
+      "alt": [
+        "`pg____ : tables internes`"
+      ],
+      "fact": "Les valeurs écrites ainsi vont dans postgresql.auto.conf."
     },
     {
       "answer": "POOL",
-      "clue": "Réserve de connexions déjà ouvertes que l'application emprunte puis rend.",
-      "alt": ["Groupe de connexions réutilisables : HikariCP en gère un pour Java."],
-      "fact": "Une connexion jamais rendue l'épuise : l'application finit par attendre pour rien."
+      "clue": "`HikariCP: ___ size = 10`",
+      "alt": [
+        "`# PgBouncer\ndefault_____size = 20`"
+      ],
+      "fact": "Un petit nombre de connexions sert souvent mieux qu'un grand."
+    },
+    {
+      "answer": "URL",
+      "clue": "`DATABASE____=postgres://u@h/db`",
+      "alt": [
+        "`spring.datasource.___=jdbc:…`"
+      ],
+      "fact": "Elle contient parfois un mot de passe : ne la versionnez pas."
+    },
+    {
+      "answer": "STRUCTURE",
+      "clue": "`pg_dump --schema-only\n-- la ___ sans les données`",
+      "alt": [
+        "`DESCRIBE client; -- MySQL\n-- montre sa ___`"
+      ],
+      "fact": "Sauver le seul schéma permet de recréer une base vide."
+    },
+    {
+      "answer": "VACUUM",
+      "clue": "`___ (VERBOSE, ANALYZE) commande;`",
+      "alt": [
+        "`auto___: table \"cmd\": removed 90000`"
+      ],
+      "fact": "Il récupère la place des lignes mortes sans bloquer les lectures."
+    },
+    {
+      "answer": "MASTER",
+      "clue": "`CHANGE ___ TO ____HOST='db1';\n-- ancienne syntaxe MySQL`",
+      "alt": [
+        "`git branch -m ___ main`"
+      ],
+      "fact": "MySQL dit désormais source à la place de ce terme."
+    },
+    {
+      "answer": "HISTORY",
+      "clue": "`client____ (id, nom, valid_from,\n  valid_to)`",
+      "alt": [
+        "`SELECT * FROM flyway_schema____;`"
+      ],
+      "fact": "Garder les anciennes valeurs permet de répondre à « avant, c'était quoi ? »."
+    },
+    {
+      "answer": "POLICY",
+      "clue": "`CREATE ___ p ON doc\nUSING (owner = current_user);`",
+      "alt": [
+        "`ALTER TABLE doc ENABLE ROW LEVEL\nSECURITY; -- puis une ___`"
+      ],
+      "fact": "Elle filtre les lignes visibles selon le rôle connecté."
+    },
+    {
+      "answer": "CAP",
+      "clue": "`___ theorem: C, A ou P en moins`",
+      "alt": [
+        "`# partition réseau : choisir\n# cohérence ou disponibilité = ___`"
+      ],
+      "fact": "En pleine coupure réseau, il faut sacrifier l'une ou l'autre."
+    },
+    {
+      "answer": "EXCLUSIVE",
+      "clue": "`LOCK TABLE t IN ACCESS ___ MODE;`",
+      "alt": [
+        "`mode: RowExclusiveLock\n-- variante la plus forte : Access___`"
+      ],
+      "fact": "La forme la plus forte bloque même les lectures, comme un DROP."
+    },
+    {
+      "answer": "FRAME",
+      "clue": "`SUM(x) OVER (ORDER BY d ROWS\n  2 PRECEDING) -- le ___`",
+      "alt": [
+        "`ERROR: ___ starting offset must\nnot be negative`"
+      ],
+      "fact": "Par défaut, avec un tri, il va du début à la ligne courante."
+    },
+    {
+      "answer": "GENERATED",
+      "clue": "`total NUMERIC ___ ALWAYS AS\n  (qte * prix) STORED`",
+      "alt": [
+        "`id INT ___ BY DEFAULT AS IDENTITY`"
+      ],
+      "fact": "La colonne calculée ne peut pas être écrite à la main."
+    },
+    {
+      "answer": "NOTIFY",
+      "clue": "`___ canal, 'commande 42';`",
+      "alt": [
+        "`SELECT pg____('canal', 'ok');`"
+      ],
+      "fact": "Le message n'est envoyé qu'à la validation de la transaction."
+    },
+    {
+      "answer": "PROXY",
+      "clue": "`app -> pgbouncer -> postgres\n-- un ___ de base`",
+      "alt": [
+        "`RDS ___ endpoint`"
+      ],
+      "fact": "Il mutualise les connexions et peut masquer une bascule."
+    },
+    {
+      "answer": "ESTIMATE",
+      "clue": "`rows=100 (actual rows=5000)\n-- mauvaise ___`",
+      "alt": [
+        "`SELECT reltuples FROM pg_class;\n-- nombre approché : un ___`"
+      ],
+      "fact": "Des erreurs d'estimation mènent aux plans les plus lents."
+    },
+    {
+      "answer": "REDO",
+      "clue": "`InnoDB : ___ log (ib_logfile)`",
+      "alt": [
+        "`# rejouer après crash\n___ phase`"
+      ],
+      "fact": "Il rejoue les changements validés mais pas encore écrits en place."
+    },
+    {
+      "answer": "DATEDIFF",
+      "clue": "`SELECT ___(day, debut, fin) …`",
+      "alt": [
+        "`-- MySQL\nSELECT ___('2026-12-31', now());`"
+      ],
+      "fact": "Les arguments diffèrent entre MySQL et SQL Server."
+    },
+    {
+      "answer": "PARTITION",
+      "clue": "`CREATE TABLE v2026 ___ OF vente\nFOR VALUES FROM … TO …;`",
+      "alt": [
+        "`rank() OVER (___ BY ville)`"
+      ],
+      "fact": "Supprimer un morceau entier est bien plus rapide qu'un DELETE."
+    },
+    {
+      "answer": "REGION",
+      "clue": "`aws rds create-db-instance\n--source-___ eu-west-3`",
+      "alt": [
+        "`primary: eu-west-1\n# copie dans une autre ___`"
+      ],
+      "fact": "Une copie lointaine protège d'une panne totale d'une zone géographique."
+    },
+    {
+      "answer": "FENCING",
+      "clue": "`# couper l'ancien primaire (STONITH)\nnode ___ : power off`",
+      "alt": [
+        "`# éviter deux primaires\n___ token = 34`"
+      ],
+      "fact": "Sans cela, deux serveurs peuvent écrire en même temps."
+    },
+    {
+      "answer": "ANOMALY",
+      "clue": "`# mise à jour oubliée dans 1 copie\nupdate ___ (non normalisé)`",
+      "alt": [
+        "`serialization ___ : write skew`"
+      ],
+      "fact": "La normalisation vise à rendre ces incohérences impossibles."
+    },
+    {
+      "answer": "EXPLAIN",
+      "clue": "`___ ANALYZE SELECT * FROM c;`",
+      "alt": [
+        "`___ QUERY PLAN SELECT 1; -- SQLite`"
+      ],
+      "fact": "Avec ANALYZE, la requête est réellement exécutée."
+    },
+    {
+      "answer": "ROUND",
+      "clue": "`SELECT ___(2.5);  -- 3 (numeric)`",
+      "alt": [
+        "`SELECT ___(prix * 1.2, 2);`"
+      ],
+      "fact": "Sur les flottants, PostgreSQL peut arrondir un demi vers le pair."
+    },
+    {
+      "answer": "ARRAY",
+      "clue": "`tags TEXT[]  -- ou TEXT ___`",
+      "alt": [
+        "`SELECT ___[1,2,3] @> ___[2];`"
+      ],
+      "fact": "PostgreSQL indexe ces colonnes avec GIN."
+    },
+    {
+      "answer": "MLD",
+      "clue": "`MCD -> ___ -> MPD`",
+      "alt": [
+        "`___ : CLIENT(id, nom)\nCOMMANDE(id, #id_client)`"
+      ],
+      "fact": "Les associations plusieurs à plusieurs y deviennent des tables."
+    },
+    {
+      "answer": "BSON",
+      "clue": "`mongodump => dump/shop/client.___`",
+      "alt": [
+        "`# JSON binaire de MongoDB\n___`"
+      ],
+      "fact": "Ce format ajoute des types absents du JSON, comme les dates."
     },
     {
       "answer": "ORM",
-      "clue": "Outil qui fait correspondre classes et tables, comme Hibernate ou JPA.",
-      "alt": ["Couche qui change des objets en lignes de table, et l'inverse."],
-      "fact": "Il écrit le SQL à ta place, mais il faut lire ce qu'il génère : gare au N+1."
+      "clue": "`___: persist(client) => INSERT …`",
+      "alt": [
+        "`# N+1 queries généré par l'___`"
+      ],
+      "fact": "Il écrit le SQL à votre place : surveillez ce qu'il envoie."
     },
     {
-      "answer": "DRIVER",
-      "clue": "Bibliothèque qui traduit les appels JDBC pour une base précise : SQLite, PostgreSQL…",
-      "alt": ["Pilote propre à chaque base, chargé par l'URL de connexion `jdbc:sqlite:...`."],
-      "fact": "Sans le bon dans le projet, Java répond « No suitable driver found »."
-    },
-    {
-      "answer": "CONNEXION",
-      "clue": "Lien ouvert entre l'application et la base, par lequel passent les requêtes.",
-      "alt": ["`DriverManager.getConnection(url)` en ouvre une en Java."],
-      "fact": "Une ouverture coûte cher : on la réutilise, et on la ferme toujours."
-    },
-    {
-      "answer": "JDBC",
-      "clue": "API Java dont `PreparedStatement` protège des injections SQL.",
-      "alt": ["L'interface standard de Java pour parler aux bases relationnelles."],
-      "fact": "Son `setString(1, email)` envoie la valeur à part, jamais collée dans le SQL."
-    },
-    {
-      "answer": "PROCEDURE",
-      "clue": "Code stocké dans la base et lancé par `CALL` : on peut l'autoriser sans ouvrir les tables.",
-      "alt": ["Programme enregistré côté serveur qu'on lance par son nom avec des paramètres."],
-      "fact": "SQLite n'en a pas ; PostgreSQL et MySQL, oui."
-    },
-    {
-      "answer": "MIGRATION",
-      "clue": "Script versionné qui fait évoluer le schéma, joué dans le même ordre partout.",
-      "alt": ["Changement de schéma rangé dans un fichier numéroté, comme `V3__ajoute_email.sql`."],
-      "fact": "Une fois partie en production, on ne la modifie plus : on en écrit une nouvelle."
-    },
-    {
-      "answer": "TRIGGER",
-      "clue": "Il remplit seul une colonne `modifie_le` à chaque `UPDATE`, sans toucher à l'appli.",
-      "alt": ["Code lancé tout seul par la base avant ou après un `INSERT`, `UPDATE` ou `DELETE`."],
-      "fact": "Invisible depuis l'application : bien le documenter évite des surprises."
-    },
-    {
-      "answer": "CASCADE",
-      "clue": "`ON DELETE ___` : effacer un client efface aussi toutes ses commandes.",
-      "alt": ["Option de clé étrangère qui propage la suppression aux lignes enfants."],
-      "fact": "Puissante et dangereuse : un seul `DELETE` peut vider plusieurs tables."
-    },
-    {
-      "answer": "AUDIT",
-      "clue": "Trace de qui a lu ou modifié quoi, et quand : on la garde pour enquêter après coup.",
-      "alt": ["Journal des accès et des changements, utile après un incident de sécurité."],
-      "fact": "Il ne doit pas pouvoir être modifié par ceux qu'il surveille."
-    },
-    {
-      "answer": "CURSEUR",
-      "clue": "En JDBC, le `ResultSet` en est un : `next()` avance d'une ligne à la fois.",
-      "alt": ["Objet JDBC qui avance dans les résultats d'une requête, ligne par ligne."],
-      "fact": "Il garde des ressources ouvertes : on le ferme dès qu'on a fini."
+      "answer": "PAIR",
+      "clue": "`# Cassandra / Redis\nclé-valeur : une ___ par entrée`",
+      "alt": [
+        "`-- self join : chaque ___ d'élèves\nON a.id < b.id`"
+      ],
+      "fact": "La condition a.id < b.id évite de compter deux fois le même couple."
     }
+  ],
+  "layout": [
+    "3 2 across NESTLOOP",
+    "3 7 down ORPHAN",
+    "1 0 across ASSOCIATE",
+    "12 4 down TIMEOUT",
+    "9 0 across SYSTEM",
+    "3 9 down POOL",
+    "15 0 across URL",
+    "9 0 down STRUCTURE",
+    "0 0 down VACUUM",
+    "5 0 across MASTER",
+    "0 5 down HISTORY",
+    "13 2 down POLICY",
+    "13 0 across CAP",
+    "17 0 across EXCLUSIVE",
+    "7 0 across FRAME",
+    "10 8 down GENERATED",
+    "0 11 down NOTIFY",
+    "5 7 across PROXY",
+    "3 3 down ESTIMATE",
+    "0 8 down REDO",
+    "11 5 across DATEDIFF",
+    "7 10 down PARTITION",
+    "13 7 across REGION",
+    "11 12 down FENCING",
+    "8 6 across ANOMALY",
+    "15 4 across EXPLAIN",
+    "0 8 across ROUND",
+    "5 1 down ARRAY",
+    "9 5 down MLD",
+    "0 2 down BSON",
+    "14 2 across ORM",
+    "15 6 down PAIR"
   ]
 }

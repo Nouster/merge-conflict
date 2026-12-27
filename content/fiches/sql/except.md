@@ -2,7 +2,7 @@
 mot: EXCEPT
 titre: EXCEPT
 niveau: 2
-voir_aussi: [INTERSECT, UNION, ORPHELIN, EXISTS]
+voir_aussi: [UNION, EXISTS]
 docs:
   - titre: Documentation SQLite – SELECT composé
     url: https://www.sqlite.org/lang_select.html#compound_select_statements

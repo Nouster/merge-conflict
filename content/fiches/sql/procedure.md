@@ -2,7 +2,7 @@
 mot: PROCEDURE
 titre: Procédure stockée
 niveau: 3
-voir_aussi: [TRIGGER, JDBC, TRANSACTION]
+voir_aussi: [TRIGGER, JDBC]
 docs:
   - titre: Documentation PostgreSQL – CREATE PROCEDURE
     url: https://www.postgresql.org/docs/current/sql-createprocedure.html

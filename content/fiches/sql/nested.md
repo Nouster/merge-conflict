@@ -2,7 +2,7 @@
 mot: NESTED
 titre: NESTED
 niveau: 2
-voir_aussi: [CORRELEE, CTE, SOUSREQUETE]
+voir_aussi: [CTE]
 docs:
   - titre: Documentation SQLite – SELECT
     url: https://www.sqlite.org/lang_select.html

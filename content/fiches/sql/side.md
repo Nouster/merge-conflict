@@ -2,7 +2,7 @@
 mot: SIDE
 titre: SIDE
 niveau: 2
-voir_aussi: [JOINTURE, OUTER, "NULL"]
+voir_aussi: [OUTER, "NULL"]
 docs:
   - titre: Documentation PostgreSQL – Clauses FROM et jointures
     url: https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-FROM

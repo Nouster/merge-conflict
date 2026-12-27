@@ -2,7 +2,7 @@
 mot: DATAGRIP
 titre: DATAGRIP
 niveau: 1
-voir_aussi: [CONNEXION, DRIVER, DBEAVER]
+voir_aussi: [DRIVER, DBEAVER]
 docs:
   - titre: Site officiel de DataGrip
     url: https://www.jetbrains.com/datagrip/

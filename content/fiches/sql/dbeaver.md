@@ -2,7 +2,7 @@
 mot: DBEAVER
 titre: DBEAVER
 niveau: 1
-voir_aussi: [CLIENT, CONNEXION, PGADMIN]
+voir_aussi: [CLIENT, PGADMIN]
 docs:
   - titre: Site officiel de DBeaver
     url: https://dbeaver.io/

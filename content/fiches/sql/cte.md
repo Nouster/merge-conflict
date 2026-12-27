@@ -2,7 +2,7 @@
 mot: CTE
 titre: CTE
 niveau: 2
-voir_aussi: [SOUSREQUETE, RECURSIVE]
+voir_aussi: [RECURSIVE]
 docs:
   - titre: Documentation PostgreSQL – WITH (CTE)
     url: https://www.postgresql.org/docs/current/queries-with.html

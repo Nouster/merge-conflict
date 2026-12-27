@@ -2,7 +2,7 @@
 mot: RESTORE
 titre: RESTORE
 niveau: 1
-voir_aussi: [SAUVEGARDE, DUMP, EXPORT]
+voir_aussi: [DUMP, EXPORT]
 docs:
   - titre: Documentation SQLite – Interface en ligne de commande
     url: https://www.sqlite.org/cli.html

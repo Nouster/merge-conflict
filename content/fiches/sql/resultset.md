@@ -2,7 +2,7 @@
 mot: RESULTSET
 titre: RESULTSET
 niveau: 2
-voir_aussi: [CURSEUR, QUERY]
+voir_aussi: [QUERY]
 docs:
   - titre: Documentation Java – ResultSet (JDBC)
     url: https://docs.oracle.com/javase/8/docs/api/java/sql/ResultSet.html

@@ -2,7 +2,7 @@
 mot: WINDOW
 titre: WINDOW
 niveau: 3
-voir_aussi: [FENETRE, OVER, PARTITION]
+voir_aussi: [OVER, PARTITION]
 docs:
   - titre: Documentation SQLite – Fonctions de fenêtre (WINDOW)
     url: https://www.sqlite.org/windowfunctions.html
