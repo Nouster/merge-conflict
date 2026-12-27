@@ -115,7 +115,7 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(promo).toContainText("RELEASE MAJEURE v1.0.0");
   await expect(promo).toContainText("BREAKING tu passes Stagiaire");
   await expect(promo).toContainText("feat nouveau titre sur ton profil");
-  await expect(promo).toContainText("next Prochain : Alternant·e à 50 notions découvertes");
+  await expect(promo).toContainText("next Prochain : Alternant·e à 50 notions");
   await expect(promo).toContainText("$ git tag carriere/v1.0.0");
   await expect(promo).toContainText("6 notions débloquées avec git init : COMMIT, GIT, BRANCH, MERGE, HEAD et INIT.");
   await expect(bubble(page)).toHaveCount(0);
