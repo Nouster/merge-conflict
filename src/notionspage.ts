@@ -67,8 +67,8 @@ export function hasToTest(theme?: string): boolean {
   return branches().some((t) => (!theme || t.id === theme) && quizable(t.id, foundOf(t.id)).some((f) => canAnswer(s, cardKey(t.id, f.mot))));
 }
 
-/** La page Notions s'ouvrira sur cette branche (lien de fin de partie). */
-export function saveBranch(id: string) {
+/** La dernière branche regardée, rouverte à la prochaine visite. */
+function saveBranch(id: string) {
   try {
     localStorage.setItem(BRANCH_KEY, id);
   } catch {
