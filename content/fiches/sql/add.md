@@ -2,7 +2,7 @@
 mot: ADD
 titre: ADD
 niveau: 1
-voir_aussi: [ALTER, CONTRAINTE, CHECK]
+voir_aussi: [ALTER, CHECK]
 docs:
   - titre: Documentation SQLite – ALTER TABLE
     url: https://www.sqlite.org/lang_altertable.html
