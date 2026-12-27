@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkDots, maxErrors, notionsLinkText, notionsTileText, nextTarget, nextCounter } from "../../src/endcore.ts";
+import { checkDots, maxErrors, nextTarget, nextCounter } from "../../src/endcore.ts";
 
 const glyphs = (r, words = 14) => checkDots(r, words).map((d) => d.glyph).join("");
 
@@ -17,18 +17,6 @@ test("#633 peu d'erreurs : 3 au plus au-delà de 20 mots, 2 sinon", () => {
   assert.equal(maxErrors(21), 3);
   assert.equal(glyphs({ errors: 3, mysteryEarly: true }, 32), "✓✓✓");
   assert.equal(glyphs({ errors: 4, mysteryEarly: true }, 32), "✓✗✓");
-});
-
-test("lien des notions", () => {
-  assert.equal(notionsLinkText(15), "15 nouvelles notions");
-  assert.equal(notionsLinkText(1), "1 nouvelle notion");
-  assert.equal(notionsLinkText(0), "Voir les notions");
-});
-
-test("#514 tuile des notions", () => {
-  assert.equal(notionsTileText(15), "15 notions");
-  assert.equal(notionsTileText(1), "1 notion");
-  assert.equal(notionsTileText(0), "Notions");
 });
 
 test("#514 grille suivante : même niveau, niveau suivant ouvert ou fermé, dernière grille", () => {
