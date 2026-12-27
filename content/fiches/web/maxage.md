@@ -2,7 +2,7 @@
 mot: MAXAGE
 titre: Cache-Control max-age
 niveau: 3
-voir_aussi: [CACHE, ETAG, NOCACHE]
+voir_aussi: [CACHE, ETAG]
 docs:
   - titre: MDN – Cache-Control
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Cache-Control

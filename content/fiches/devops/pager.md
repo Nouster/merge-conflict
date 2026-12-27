@@ -2,7 +2,7 @@
 mot: PAGER
 titre: Pager
 niveau: 3
-voir_aussi: [ASTREINTE, ALERTE, ACK]
+voir_aussi: [ACK]
 docs:
   - titre: Google SRE Book – Being On-Call
     url: https://sre.google/sre-book/being-on-call/

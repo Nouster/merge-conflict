@@ -11,8 +11,9 @@ const GRIDS = charge();
 const DEFIS = "merge-conflict:defis:v1";
 // grille, graine, ◆ en réserve dans les Notions, partie parfaite (meilleur ordre, merge final à vide)
 const CASES: [string, number, number, boolean][] = [
-  ["poo-1", 1, 0, true],
-  ["poo-1", 2, 4, true],
+  // parties parfaites : le meilleur ordre ne se calcule que sur les petites grilles (2^n états)
+  ["securite-1", 1, 0, true],
+  ["spring-1", 2, 4, true],
   ["sql-2-2", 4, 3, false],
   ["poo-2", 5, 1, false],
   ["devops-3", 6, 4, false],
@@ -101,7 +102,6 @@ for (const [id, seed, bank, perfect] of CASES)
         return found ? Number((found[1].match(/"best":(\d+)/) ?? [])[1] ?? 0) : null;
       });
     await expect.poll(best, { timeout: 20_000, message: log.join(" | ") }).toBe(p.score);
-    if (id === "poo-1") expect(p.score).toBe(bank ? 8101 : 7901); // #633 barème v5 : parfait avec 3 puis 5 ◆ de départ (grille de 14 mots)
     // #497 Les ◆ qui ne tiennent pas en main restent en réserve
     const left = Math.max(0, bank - (5 - V5.depart[G.niv]));
     expect(await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "{}").bonus, DEFIS)).toBe(left);

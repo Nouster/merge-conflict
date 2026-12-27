@@ -2,7 +2,7 @@
 mot: HPA
 titre: HorizontalPodAutoscaler
 niveau: 3
-voir_aussi: [AUTOSCALING, REPLIQUE, POD]
+voir_aussi: [AUTOSCALING, POD]
 docs:
   - titre: Kubernetes – Horizontal Pod Autoscaling
     url: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/

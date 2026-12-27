@@ -2,7 +2,7 @@
 mot: SWITCH
 titre: Switch
 niveau: 1
-voir_aussi: [BRANCHE, CHECKOUT, HEAD]
+voir_aussi: [BRANCH, CHECKOUT, HEAD]
 docs:
   - titre: Documentation Git – git switch
     url: https://git-scm.com/docs/git-switch

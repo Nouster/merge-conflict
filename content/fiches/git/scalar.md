@@ -2,7 +2,7 @@
 mot: SCALAR
 titre: Scalar
 niveau: 3
-voir_aussi: [PARTIAL, SPARSE, MAINTENANCE]
+voir_aussi: [SPARSE]
 docs:
   - titre: Documentation Git – scalar
     url: https://git-scm.com/docs/scalar

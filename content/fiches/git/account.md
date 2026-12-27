@@ -2,7 +2,7 @@
 mot: "ACCOUNT"
 titre: "Compte utilisateur"
 niveau: 1
-voir_aussi: ["EMAIL"]
+voir_aussi: [EMAIL]
 docs:
   - titre: "Documentation GitHub – Compte utilisateur"
     url: https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts

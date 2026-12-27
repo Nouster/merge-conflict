@@ -1,8 +1,8 @@
 ---
 mot: TOSTRING
 titre: toString
-niveau: 2
-voir_aussi: [EQUALS, HASHCODE, OBJET]
+niveau: 1
+voir_aussi: [EQUALS, HASHCODE, OBJECT]
 docs:
   - titre: Javadoc – Object.toString
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#toString()

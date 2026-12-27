@@ -1,8 +1,8 @@
 ---
 mot: VALID
 titre: "@Valid"
-niveau: 2
-voir_aussi: [NOTNULL, BADREQUEST, REQUESTBODY]
+niveau: 1
+voir_aussi: [NOTNULL]
 docs:
   - titre: Spring – Validation
     url: https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html

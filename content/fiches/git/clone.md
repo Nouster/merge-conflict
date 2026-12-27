@@ -2,7 +2,7 @@
 mot: CLONE
 titre: Cloner
 niveau: 1
-voir_aussi: [DEPOT, REMOTE, ORIGIN, PULL]
+voir_aussi: [REMOTE, ORIGIN, PULL]
 docs:
   - titre: Documentation Git – git clone
     url: https://git-scm.com/docs/git-clone

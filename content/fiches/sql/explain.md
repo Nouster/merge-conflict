@@ -2,7 +2,7 @@
 mot: EXPLAIN
 titre: EXPLAIN
 niveau: 3
-voir_aussi: [INDEX, TRANSACTION, CURSEUR]
+voir_aussi: [INDEX]
 docs:
   - titre: Documentation PostgreSQL – Using EXPLAIN
     url: https://www.postgresql.org/docs/current/using-explain.html

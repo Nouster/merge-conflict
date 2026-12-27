@@ -2,7 +2,7 @@
 mot: DYNAMIQUE
 titre: Liaison dynamique
 niveau: 2
-voir_aussi: [POLYMORPHISME, REDEFINITION, UPCAST, SURCHARGE]
+voir_aussi: [POLYMORPHISME, OVERRIDE, UPCAST, SURCHARGE]
 docs:
   - titre: The Java Tutorials – Polymorphisme
     url: https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html

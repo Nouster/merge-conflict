@@ -2,7 +2,7 @@
 mot: "REMOVE"
 titre: "Retirer (git rm)"
 niveau: 1
-voir_aussi: ["ADD", "RESTORE"]
+voir_aussi: [ADD, RESTORE]
 docs:
   - titre: "Documentation Git – Retirer (git rm)"
     url: https://git-scm.com/docs/gitglossary

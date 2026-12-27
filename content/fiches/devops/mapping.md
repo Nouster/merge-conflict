@@ -1,8 +1,8 @@
 ---
 mot: MAPPING
 titre: Mapping de ports
-niveau: 2
-voir_aussi: [EXPOSE, CONTENEUR, DOCKER]
+niveau: 3
+voir_aussi: [EXPOSE, DOCKER]
 docs:
   - titre: Docker Docs – Port publishing and mapping
     url: https://docs.docker.com/engine/network/port-publishing/

@@ -4,120 +4,77 @@
   "title": "Le temps réel",
   "branch": "feat/direct",
   "seed": 2,
-  "dense": true,
   "mystery": {
     "answer": "STREAMING",
-    "clue": "Envoyer les données au fil de l'eau, sans attendre d'avoir tout préparé.",
-    "fact": "Les réponses des assistants d'IA s'affichent mot à mot grâce à cette technique."
+    "clue": "Transmettre des données par morceaux dès qu'elles existent, ex. `response.body`",
+    "fact": "Un `fetch` expose `response.body` comme `ReadableStream`, lisible morceau par morceau."
   },
   "words": [
-    {
-      "answer": "SSE",
-      "clue": "Server-Sent Events : un flux texte du serveur vers le navigateur, sur HTTP.",
-      "alt": ["`Content-Type: text/event-stream` : la réponse ne se termine pas."],
-      "fact": "Le navigateur s'y reconnecte tout seul si la connexion tombe."
-    },
-    {
-      "answer": "POLLING",
-      "clue": "Redemander toutes les cinq secondes « du nouveau ? ».",
-      "alt": ["Interroger le serveur à intervalle fixe, même quand rien n'a changé."],
-      "fact": "Simple et robuste, il gaspille des requêtes quand il ne se passe rien."
-    },
-    {
-      "answer": "LONGPOLLING",
-      "clue": "La requête reste ouverte jusqu'à ce qu'il y ait du nouveau.",
-      "alt": ["Variante patiente : le serveur ne répond que lorsqu'il a quelque chose à dire."],
-      "fact": "Les premières messageries web l'utilisaient avant l'arrivée des WebSockets."
-    },
-    {
-      "answer": "HEARTBEAT",
-      "clue": "Petit message régulier pour prouver que la connexion est vivante.",
-      "alt": ["Battement de cœur : sans lui, un proxy coupe une connexion trop silencieuse."],
-      "fact": "En SSE, une simple ligne de commentaire `:` suffit."
-    },
-    {
-      "answer": "BACKOFF",
-      "clue": "Attendre 1 s, puis 2, puis 4 avant de se reconnecter.",
-      "alt": ["Allonger le délai entre deux tentatives pour ne pas écraser le serveur."],
-      "fact": "On y ajoute un peu de hasard pour que tous les clients ne reviennent pas en même temps."
-    },
-    {
-      "answer": "CANAL",
-      "clue": "`/topic/chat-42` : le fil de messages auquel on s'abonne.",
-      "alt": ["Sujet nommé qui regroupe les messages d'une même conversation."],
-      "fact": "Slack et Discord en ont fait le cœur de leur interface."
-    },
-    {
-      "answer": "ABONNEMENT",
-      "clue": "`SUBSCRIBE /topic/scores` : recevoir désormais chaque message de ce sujet.",
-      "alt": ["S'inscrire à un fil pour recevoir ses messages sans les demander."],
-      "fact": "Il faut le retirer quand l'écran se ferme, sinon les messages s'accumulent."
-    },
-    {
-      "answer": "STOMP",
-      "clue": "Petit protocole texte souvent posé sur les WebSockets avec Spring.",
-      "alt": ["`CONNECT`, `SUBSCRIBE`, `SEND` : ses commandes."],
-      "fact": "Son nom veut dire Simple Text Oriented Messaging Protocol."
-    },
-    {
-      "answer": "BROADCAST",
-      "clue": "Envoyer le même message à tous les clients connectés.",
-      "alt": ["Diffusion générale : une notification qui part vers tout le monde."],
-      "fact": "À grande échelle, on le confie à un service de messagerie."
-    },
-    {
-      "answer": "CHUNK",
-      "clue": "`Transfer-Encoding: ___ed` : la réponse arrive par morceaux.",
-      "alt": ["Morceau de réponse envoyé avant que la suite soit prête."],
-      "fact": "Le dernier morceau, de taille zéro, annonce la fin."
-    },
-    {
-      "answer": "FRAME",
-      "clue": "Unité de message d'une connexion ouverte dans les deux sens : texte, binaire, ping…",
-      "alt": ["Trame, en anglais : chaque message échangé sur la connexion ouverte."],
-      "fact": "Celles envoyées par le navigateur sont masquées, pour gêner certains proxys mal faits."
-    },
-    {
-      "answer": "DATA",
-      "clue": "`___: {\"score\": 3}` : le champ qui porte le contenu d'un événement SSE.",
-      "alt": ["Champ d'un flux d'événements, suivi d'une ligne vide."],
-      "fact": "Plusieurs lignes de ce champ se collent en un seul message."
-    },
-    {
-      "answer": "WEBSOCKET",
-      "clue": "Connexion ouverte dans les deux sens, après un `101 Switching Protocols`.",
-      "alt": ["`wss://` : le préfixe d'adresse de cette connexion chiffrée."],
-      "fact": "Les jeux en ligne dans le navigateur l'utilisent pour échanger des dizaines de messages par seconde."
-    },
-    {
-      "answer": "WEBHOOK",
-      "clue": "Appel HTTP envoyé par un service tiers quand un événement arrive.",
-      "alt": ["Le temps réel entre serveurs : on donne une adresse, le service l'appelle."],
-      "fact": "On vérifie sa signature avant de croire ce qu'il dit."
-    },
-    {
-      "answer": "TIMEOUT",
-      "clue": "Délai au-delà duquel un proxy coupe une connexion muette.",
-      "alt": ["Souvent 60 secondes chez les répartiteurs : il faut parler avant."],
-      "fact": "Il explique bien des déconnexions « mystérieuses » en temps réel."
-    },
-    {
-      "answer": "SESSION",
-      "clue": "Une connexion temps réel doit savoir à quel utilisateur elle appartient.",
-      "alt": ["Identifiant d'un visiteur, vérifié à l'ouverture de la connexion."],
-      "fact": "Quand elle expire, il faut aussi fermer la connexion ouverte."
-    },
-    {
-      "answer": "CDN",
-      "clue": "Certains acceptent les WebSockets, d'autres coupent les longues connexions.",
-      "alt": ["Réseau de serveurs proches des visiteurs."],
-      "fact": "Il peut aussi diffuser des vidéos en direct découpées en petits fichiers."
-    },
-    {
-      "answer": "LATENCE",
-      "clue": "En temps réel, c'est elle qu'on chasse : quelques millisecondes comptent.",
-      "alt": ["Délai entre l'envoi d'un message et sa réception."],
-      "fact": "La distance physique compte : la lumière met environ 40 ms pour un aller-retour Paris–New York dans la fibre."
-    }
+    {"answer": "CHANNEL", "clue": "Flux nommé auquel on `subscribe('news')` pour recevoir des messages", "alt": ["Dans Redis, `PUBLISH news hello` envoie un message vers ce flux `news`"], "fact": "Un message publié sur un canal sans abonné connecté est simplement perdu : Redis ne le stocke pas."},
+    {"answer": "PRESENCE", "clue": "Statut « en ligne » partagé entre clients, avec `on('join')` et `on('leave')`", "alt": ["Liste des utilisateurs connectés à un canal, mise à jour en direct"], "fact": "Le `navigator.onLine` du navigateur ne dit que si la machine a un réseau, pas si le serveur vous voit."},
+    {"answer": "SDP", "clue": "Format texte des offres WebRTC : lignes `v=0`, `m=audio`, `a=rtpmap`", "alt": ["Format de l'offre WebRTC, produite par `createOffer()`"], "fact": "Une offre WebRTC est une suite de lignes `clé=valeur`, lisible à l'œil nu dans la console."},
+    {"answer": "CODEC", "clue": "Algorithme qui compresse la vidéo ou l'audio, ex. `VP8`, `H264` ou `opus`", "alt": ["Compresseur et décompresseur de flux, comme `opus` ou `vp9`"], "fact": "Un même conteneur `.mp4` peut contenir du H.264 ou du H.265 : le format de fichier ne fixe pas le codec."},
+    {"answer": "STOMP", "clue": "Protocole texte de messagerie au-dessus de WebSocket, avec `SEND` et `SUBSCRIBE`", "alt": ["Trames texte à en-têtes, comme `CONNECT` ou `MESSAGE`"], "fact": "Une trame STOMP est du texte qui se termine par un octet nul."},
+    {"answer": "TBT", "clue": "Métrique Lighthouse qui additionne le temps bloqué des `long tasks` au chargement", "alt": ["Mesure de réactivité : `Total Blocking Time`, à garder sous 200 ms"], "fact": "Un script qui tourne 300 ms d'affilée bloque les clics pendant toute la durée."},
+    {"answer": "LCP", "clue": "Métrique du plus grand élément affiché au chargement, mesurée via `PerformanceObserver`", "alt": ["Core Web Vital de vitesse de chargement, visé sous 2,5 s"], "fact": "Le plus grand élément mesuré peut être une image, un bloc de texte ou la vignette d'une vidéo."},
+    {"answer": "REDIS", "clue": "Magasin clé-valeur en mémoire, interrogé avec `GET` et `SET`", "alt": ["Serveur souvent placé derrière un cache applicatif, sur le port `6379`"], "fact": "Une commande Redis est exécutée d'un bloc : aucune autre commande ne s'intercale pendant son exécution."},
+    {"answer": "CHUNK", "clue": "Morceau de réponse HTTP en `Transfer-Encoding`, précédé de sa taille en hexa", "alt": ["Tronçon d'un flux, ex. `reader.read()` qui renvoie un `value`"], "fact": "En HTTP, la taille de chaque morceau transféré est écrite en hexadécimal."},
+    {"answer": "FRAME", "clue": "Image d'un flux vidéo, ou morceau de message WebSocket avec bit `FIN`", "alt": ["Image d'une animation, produite par la boucle de rendu du navigateur"], "fact": "Une trame WebSocket longue peut être fragmentée en plusieurs morceaux, reliés par un bit FIN."},
+    {"answer": "CANDIDATE", "clue": "Adresse réseau proposée pour une liaison WebRTC, par ex. `typ host`", "alt": ["Adresse IP et port proposés pour tester une connexion WebRTC"], "fact": "Un candidat `typ relay` passe par un serveur TURN : c'est le plan B quand le NAT bloque tout."},
+    {"answer": "UPSTREAM", "clue": "Sens client → serveur, le contraire du `downstream`", "alt": ["Flux montant, dans la direction du serveur, par ex. `method: 'POST'`"], "fact": "Chez beaucoup d'abonnés ADSL, le débit montant est bien plus faible que le descendant."},
+    {"answer": "PUBSUB", "clue": "Modèle où l'émetteur ne connaît pas ses abonnés, comme sur Redis", "alt": ["Diffusion découplée des émetteurs et des abonnés, par un canal"], "fact": "Dans Redis, un abonné qui se connecte après la publication ne reçoit jamais le message passé."},
+    {"answer": "ANSWER", "clue": "Réponse SDP qui répond à l'offre, côté `setRemoteDescription`", "alt": ["Le second SDP échangé dans une session WebRTC, après l'offre"], "fact": "Dans WebRTC, on ne crée le SDP renvoyé qu'après avoir appliqué l'offre reçue avec `setRemoteDescription()`."},
+    {"answer": "IDLE", "clue": "État d'une connexion sans trafic, à éviter via un `ping` régulier", "alt": ["Au repos, sans tâche en cours : l'état d'un `Worker` qui attend"], "fact": "Les NAT et pare-feux coupent souvent une connexion inactive au bout de quelques minutes."},
+    {"answer": "PUBLISH", "clue": "Commande Redis qui diffuse un message vers un canal, ex. `news hello`", "alt": ["Mettre une version d'un paquet à disposition sur le registre npm"], "fact": "`npm publish` refuse une version déjà publiée : un numéro de version ne se réécrit pas."},
+    {"answer": "LSOF", "clue": "Commande Unix qui liste les fichiers ouverts, ex. `-i :8080` pour un port", "alt": ["Sur `EADDRINUSE`, c'est souvent la première commande à lancer"], "fact": "Sous Linux, « tout est fichier » : une socket réseau est listée comme un fichier ouvert."},
+    {"answer": "REPLAY", "clue": "Reprendre les événements manqués grâce à l'en-tête `Last-Event-ID`", "alt": ["Rejouer les messages depuis un identifiant : `id:` dans un flux SSE"], "fact": "En SSE, le navigateur renvoie automatiquement le dernier `id` reçu lors d'une reconnexion."},
+    {"answer": "DLQ", "clue": "File où atterrissent les messages en échec, ex. `RedrivePolicy` sur SQS", "alt": ["Dead letter queue : file de rebut où l'on range les messages en échec"], "fact": "Les messages de cette file gardent leur contenu : on peut les relire après correction du bug."},
+    {"answer": "MQTT", "clue": "Protocole léger de messagerie pour capteurs et objets connectés, port `1883`", "alt": ["Protocole à topics hiérarchiques, avec QoS `0`, `1` ou `2`"], "fact": "Le protocole a été conçu pour surveiller des oléoducs via satellite."},
+    {"answer": "SOCKETIO", "clue": "Bibliothèque JS temps réel avec `io()` côté client et `emit` côté serveur", "alt": ["Bibliothèque qui ajoute rooms et namespaces à WebSocket"], "fact": "Socket.IO peut retomber sur du long-polling si WebSocket est bloqué, sans changer le code applicatif."},
+    {"answer": "CRDT", "clue": "Structure de données répliquée qui fusionne sans conflit, ex. `Yjs` ou `Automerge`", "alt": ["Ce qu'utilisent Yjs ou Automerge pour éditer à plusieurs sans verrou"], "fact": "Un CRDT garantit la convergence des copies, pas que le résultat soit celui qu'un humain aurait voulu."},
+    {"answer": "EMIT", "clue": "Verbe qui envoie un événement nommé, dans `socket.?('msg', data)`", "alt": ["Déclenche les écouteurs d'un nom donné, ex. `element.dispatchEvent`"], "fact": "Dans Socket.IO, `socket.emit` accepte un callback final qui reçoit un accusé de réception."},
+    {"answer": "UDP", "clue": "Transport sans connexion ni accusé : `dgram` en Node, `SOCK_DGRAM` en C", "alt": ["Le transport qu'utilisent WebRTC et QUIC, sans garantie d'ordre"], "fact": "Le protocole QUIC, derrière HTTP/3, tourne sur UDP et gère lui-même la fiabilité."},
+    {"answer": "OPCODE", "clue": "Champ de l'en-tête WebSocket qui dit si la trame est texte (`0x1`) ou binaire", "alt": ["Code de 4 bits dans une trame WebSocket : `0x8` ferme la connexion"], "fact": "Un message de fermeture (opcode `0x8`) peut porter un code de statut de deux octets."},
+    {"answer": "SQS", "clue": "Service de file d'attente managée d'AWS, interrogé par `ReceiveMessage`", "alt": ["Acronyme de Simple Queue Service, la file gérée d'Amazon"], "fact": "SQS garantit au moins une livraison en standard, mais un message peut arriver deux fois."},
+    {"answer": "SOCKJS", "clue": "Bibliothèque JS qui imite l'API WebSocket, avec des transports de repli", "alt": ["Émulation de WebSocket pour navigateurs anciens, via `/info` côté serveur"], "fact": "Le client SockJS interroge d'abord le point `/info` pour choisir le transport."},
+    {"answer": "DATAGRAM", "clue": "Paquet non fiable et sans ordre envoyé sur WebTransport, sans flux à ouvrir", "alt": ["Message UDP-like, sans accusé ni reprise, côté `WebTransport`"], "fact": "WebTransport expose des datagrammes non fiables, à côté de flux fiables sur la même connexion."},
+    {"answer": "RECONNECT", "clue": "Rétablir une connexion coupée, avec un délai qui croît : `setTimeout` à chaque essai", "alt": ["Action que `socket.io` fait seule après une coupure, avec un délai"], "fact": "Socket.IO reconnecte automatiquement avec un délai qui s'allonge à chaque essai."},
+    {"answer": "SHARED", "clue": "Traduction anglaise de « partagé », à placer devant `Worker`", "alt": ["Mot-clé de l'API Web qui relie un `Worker` à plusieurs onglets"], "fact": "Un SharedWorker ne partage pas les variables : chaque onglet ne lui parle que par son `port`."},
+    {"answer": "REALTIME", "clue": "Qualificatif d'une app qui pousse les données sans rafraîchir, ex. `WebSocket`", "alt": ["Ce que visent `SSE` ou `WebRTC` : des données reçues dès qu'elles existent"], "fact": "Le « temps réel » des jeux vidéo vise souvent environ 16 ms par image, soit 60 images par seconde."},
+    {"answer": "ROOM", "clue": "Groupe nommé de sockets côté serveur, rejoint avec `socket.join('salon')`", "alt": ["Dans Socket.IO, `io.to(nom).emit()` diffuse à tout ce groupe"], "fact": "Dans Socket.IO, chaque socket est aussi automatiquement placé dans une room à son propre identifiant."}
+  ],
+  "layout": [
+    "0 1 down CHANNEL",
+    "13 2 across PRESENCE",
+    "15 1 across SDP",
+    "0 5 down CODEC",
+    "6 7 across STOMP",
+    "4 8 down TBT",
+    "6 1 across LCP",
+    "0 3 down REDIS",
+    "10 7 down CHUNK",
+    "17 1 across FRAME",
+    "2 0 across CANDIDATE",
+    "11 12 down UPSTREAM",
+    "6 3 down PUBSUB",
+    "9 1 across ANSWER",
+    "6 5 down IDLE",
+    "11 1 across PUBLISH",
+    "14 1 down LSOF",
+    "13 3 down REPLAY",
+    "7 5 across DLQ",
+    "14 9 across MQTT",
+    "4 3 across SOCKETIO",
+    "10 7 across CRDT",
+    "13 9 down EMIT",
+    "11 2 down UDP",
+    "6 9 down OPCODE",
+    "6 7 down SQS",
+    "8 7 across SOCKJS",
+    "18 5 across DATAGRAM",
+    "0 3 across RECONNECT",
+    "13 5 down SHARED",
+    "16 5 across REALTIME",
+    "3 10 down ROOM"
   ]
 }

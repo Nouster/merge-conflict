@@ -2,7 +2,7 @@
 mot: "REACTION"
 titre: "Réaction"
 niveau: 1
-voir_aussi: ["EMOJI", "COMMENT"]
+voir_aussi: [EMOJI, COMMENT]
 docs:
   - titre: "Documentation GitHub – Réaction"
     url: https://docs.github.com/en/get-started/using-github/communicating-on-github

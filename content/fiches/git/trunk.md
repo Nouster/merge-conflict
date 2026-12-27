@@ -2,7 +2,7 @@
 mot: TRUNK
 titre: Trunk-based development
 niveau: 2
-voir_aussi: [GITFLOW, BRANCHE, MERGE]
+voir_aussi: [BRANCH, MERGE]
 docs:
   - titre: Trunk Based Development
     url: https://trunkbaseddevelopment.com/

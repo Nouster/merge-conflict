@@ -5,57 +5,57 @@
   "grid": 2,
   "title": "Accélérer le Web",
   "branch": "perf/vitesse",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 16,
+  "height": 19,
   "mystery": {
     "answer": "PERFORMANCE",
-    "clue": "Vitesse d'affichage et de réponse d'un site, mesurée et améliorée.",
-    "fact": "Des études d'Amazon et de Google ont relié quelques dixièmes de seconde de lenteur à une baisse des ventes.",
+    "clue": "Vitesse d'affichage et de réaction d'une page, mesurée par Lighthouse",
+    "fact": "La Navigation Timing API expose les étapes chronométrées d'un chargement de page.",
     "cells": [
       [
+        1,
+        3
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        7,
+        11
+      ],
+      [
         4,
+        9
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        17,
         6
       ],
       [
         14,
-        12
-      ],
-      [
-        1,
-        8
-      ],
-      [
-        12,
-        12
+        5
       ],
       [
         11,
-        0
-      ],
-      [
-        2,
-        4
-      ],
-      [
-        7,
         10
-      ],
-      [
-        8,
-        3
-      ],
-      [
-        5,
-        12
-      ],
-      [
-        13,
-        6
-      ],
-      [
-        12,
-        3
       ]
     ]
   },
@@ -64,217 +64,385 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 8,
-      "answer": "POIDS",
-      "clue": "Le total en octets d'une page et de tout ce qu'elle charge.",
+      "col": 0,
+      "answer": "SRCSET",
+      "clue": "Attribut d'`<img>` qui liste plusieurs fichiers selon la largeur : `480w, 960w`",
       "alt": [
-        "Les images en représentent souvent plus de la moitié."
+        "Liste de fichiers d'image avec descripteurs `w` ou `x` que le navigateur choisit"
       ],
-      "fact": "Une page moyenne dépasse aujourd'hui les 2 Mo sur mobile."
+      "fact": "Le navigateur choisit l'image selon la largeur utile et la densité de pixels de l'écran."
     },
     {
-      "number": 4,
+      "number": 7,
       "dir": "across",
       "row": 2,
       "col": 1,
-      "answer": "CHARGEMENT",
-      "clue": "`loading=\"lazy\"` : différer celui des images hors de l'écran.",
+      "answer": "FRAMERATE",
+      "clue": "Images par seconde : `60 fps` laisse 16,7 ms à chaque image",
       "alt": [
-        "Moment que l'on cherche à raccourcir : de l'adresse tapée à la page utilisable."
+        "Cadence d'affichage mesurée en fps dans les DevTools, pas la taille de l'écran"
       ],
-      "fact": "La cascade de l'onglet Réseau le montre requête par requête."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 4,
-      "col": 1,
-      "answer": "MULTIPLEXAGE",
-      "clue": "Plusieurs requêtes en même temps sur une seule connexion HTTP/2.",
-      "alt": [
-        "Fini d'attendre qu'une réponse se termine pour envoyer la suivante."
-      ],
-      "fact": "Il a rendu inutile l'astuce de répartir les images sur plusieurs domaines."
+      "fact": "Un écran à 120 Hz laisse environ 8,3 ms pour produire chaque image."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 6,
-      "col": 2,
-      "answer": "QUIC",
-      "clue": "Protocole de transport sur UDP qui porte HTTP/3.",
+      "row": 3,
+      "col": 9,
+      "answer": "MASK",
+      "clue": "Découpe un élément selon la transparence d'une image : `…-image: url(a.svg)`",
       "alt": [
-        "Né chez Google, il établit une connexion chiffrée en un seul aller-retour."
+        "Élément SVG qui cache certaines zones d'un dessin grâce à un calque"
       ],
-      "fact": "Il survit au passage du Wi-Fi à la 4G sans couper la connexion."
+      "fact": "Avec `mask-image`, un dégradé peut rendre un élément progressivement transparent."
     },
     {
-      "number": 10,
+      "number": 11,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "SWAP",
+      "clue": "Échange de deux valeurs en JS : `[a, b] = [b, a]`",
+      "alt": [
+        "Remplacer l'affichage d'une ressource par une autre, sans rechargement de page"
+      ],
+      "fact": "La déstructuration JS permet cet échange sans variable temporaire."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 5,
+      "col": 5,
+      "answer": "SHAKING",
+      "clue": "Retrait, au build, du code jamais importé par `import { used } from './lib.js'`",
+      "alt": [
+        "Les `import` statiques permettent au bundler de savoir ce qui n'est jamais appelé"
+      ],
+      "fact": "Le terme vient de l'image d'un arbre qu'on secoue pour faire tomber les feuilles mortes."
+    },
+    {
+      "number": 14,
       "dir": "across",
       "row": 7,
-      "col": 8,
-      "answer": "HTML",
-      "clue": "Le premier fichier téléchargé : tout le reste en dépend.",
+      "col": 2,
+      "answer": "MAXAGE",
+      "clue": "Directive `Cache-Control` : durée de fraîcheur en secondes, ex. `…=3600`",
       "alt": [
-        "Le document de base, envoyé avant les styles et les scripts."
+        "Dans `Cache-Control`, nombre de secondes pendant lesquelles une réponse reste fraîche"
       ],
-      "fact": "Le servir tôt, même partiel, accélère l'affichage."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 8,
-      "col": 0,
-      "answer": "VITALS",
-      "clue": "Core Web ___ : LCP, INP et CLS, les mesures de Google.",
-      "alt": [
-        "Signaux de vitesse et de stabilité d'affichage, pris en compte par Google."
-      ],
-      "fact": "Ils sont mesurés chez de vrais visiteurs, pas seulement en laboratoire."
-    },
-    {
-      "number": 15,
-      "dir": "across",
-      "row": 10,
-      "col": 5,
-      "answer": "DOM",
-      "clue": "Trop gros, il ralentit chaque modification de la page.",
-      "alt": [
-        "L'arbre des éléments que le navigateur garde en mémoire."
-      ],
-      "fact": "Lighthouse signale un arbre de plus de 1 400 éléments."
+      "fact": "`max-age=0` impose en principe de revalider auprès du serveur avant chaque usage."
     },
     {
       "number": 16,
       "dir": "across",
-      "row": 12,
-      "col": 2,
-      "answer": "KEEPALIVE",
-      "clue": "Garder la connexion TCP ouverte pour les requêtes suivantes.",
+      "row": 9,
+      "col": 3,
+      "answer": "HYDRATION",
+      "clue": "Étape où le JS reprend le HTML déjà rendu par le serveur, sans le reconstruire",
       "alt": [
-        "`Connection: keep-alive` : ne pas raccrocher après la première réponse."
+        "Erreur `Text content does not match server-rendered HTML` au premier chargement"
       ],
-      "fact": "C'est le comportement par défaut depuis HTTP/1.1."
+      "fact": "Une page rendue côté serveur s'affiche avant le JS, mais ne réagit aux clics qu'après cette étape."
     },
     {
-      "number": 17,
+      "number": 18,
+      "dir": "across",
+      "row": 11,
+      "col": 8,
+      "answer": "FRESH",
+      "clue": "Réponse de cache encore valable sans appel au serveur, ex. `max-age=60`",
+      "alt": [
+        "État d'une entrée de cache non expirée, servie directement au navigateur"
+      ],
+      "fact": "Un navigateur peut servir une réponse en cache sans envoyer la moindre requête réseau."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "ZSTD",
+      "clue": "Algorithme de compression rival de gzip et brotli, valeur de `Content-Encoding`",
+      "alt": [
+        "Compression créée par Yann Collet, chez Facebook"
+      ],
+      "fact": "Zstandard accepte des niveaux de compression négatifs, plus rapides que gzip."
+    },
+    {
+      "number": 24,
       "dir": "across",
       "row": 14,
-      "col": 3,
-      "answer": "LIGHTHOUSE",
-      "clue": "Outil de Google intégré à Chrome qui note la performance d'une page sur 100.",
+      "col": 4,
+      "answer": "FCP",
+      "clue": "Instant du premier texte ou image visible, ex. `1,2 s` dans Lighthouse",
       "alt": [
-        "Audit qui donne des scores de vitesse, d'accessibilité et de bonnes pratiques."
+        "Métrique Web Vitals : premier rendu d'un élément non vide, distinct du LCP"
       ],
-      "fact": "Son nom veut dire « phare » : il éclaire ce qui ralentit la page."
+      "fact": "Google considère un FCP bon en dessous de 1,8 seconde."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
+      "number": 25,
+      "dir": "across",
+      "row": 14,
       "col": 8,
-      "answer": "PREFETCH",
-      "clue": "`<link rel=\"___\">` : télécharger en avance une page qu'on visitera sans doute.",
+      "answer": "WEBP",
+      "clue": "Format d'image de Google, type MIME `image/…`, souvent plus léger que le JPEG",
       "alt": [
-        "Charger à l'avance, pendant que le visiteur lit encore."
+        "Format d'image avec compression avec ou sans perte, qui gère la transparence"
       ],
-      "fact": "Mal utilisé, il gaspille les données mobiles du visiteur."
+      "fact": "Ce format gère la transparence et l'animation, ce que le JPEG ne fait pas."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "CSR",
+      "clue": "Page blanche au premier chargement : `<div id=\"root\"></div>`, le JS construit tout",
+      "alt": [
+        "Le JS construit le DOM dans le navigateur à partir d'un HTML presque vide"
+      ],
+      "fact": "Un robot qui n'exécute pas le JS peut voir une page presque vide."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 2,
+      "answer": "CERTIFICATE",
+      "clue": "Symptôme `…AUTHORITY_INVALID` : l'autorité qui a signé le fichier TLS est inconnue",
+      "alt": [
+        "Fichier X.509 qui lie une clé publique à un domaine, signé par une autorité"
+      ],
+      "fact": "Les navigateurs embarquent une liste d'autorités racines auxquelles ils font confiance."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 0,
+      "answer": "SSE",
+      "clue": "Flux HTTP unidirectionnel : le serveur envoie des événements via `EventSource`",
+      "alt": [
+        "Canal `text/event-stream` qui garde la connexion ouverte"
+      ],
+      "fact": "`EventSource` se reconnecte tout seul si la connexion tombe."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 2,
+      "answer": "SPLITTING",
+      "clue": "Découpage du bundle en morceaux chargés à la demande : `await import('./graph.js')`",
+      "alt": [
+        "Plusieurs fichiers JS au lieu d'un gros, chargés selon la route visitée"
+      ],
+      "fact": "`import()` renvoie une Promise qui se résout avec le module."
     },
     {
       "number": 2,
       "dir": "down",
-      "row": 1,
-      "col": 4,
-      "answer": "BROTLI",
-      "clue": "Algorithme de compression de Google, souvent meilleur que gzip pour le texte.",
+      "row": 0,
+      "col": 1,
+      "answer": "REFLOW",
+      "clue": "Recalcul de géométrie forcé par une lecture de `offsetHeight` après écriture",
       "alt": [
-        "`Content-Encoding: br` : la réponse est compressée avec lui."
+        "Recalcul de la mise en page de tous les éléments, coûteux pour le CPU"
       ],
-      "fact": "Il porte le nom d'une petite brioche suisse, comme son cousin Zopfli."
+      "fact": "Lire `offsetHeight` après une écriture force le navigateur à recalculer tout de suite."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 1,
-      "col": 6,
-      "answer": "WEBP",
-      "clue": "Format d'image de Google, plus léger que JPEG à qualité égale.",
+      "row": 0,
+      "col": 3,
+      "answer": "SPA",
+      "clue": "Navigation sans rechargement : `history.pushState` change l'URL, le JS redessine",
       "alt": [
-        "`<source type=\"image/___\">` : proposer ce format plus compact."
+        "Application qui réécrit la page en JS à partir d'un seul `index.html`"
       ],
-      "fact": "AVIF, plus récent, compresse souvent encore mieux."
+      "fact": "Le premier chargement d'une SPA est souvent plus lourd que celui d'une page classique."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "JANK",
+      "clue": "Saccades visibles pendant un scroll : images produites au-delà de 16 ms",
+      "alt": [
+        "Animation qui saute au lieu de glisser : le navigateur rate des images"
+      ],
+      "fact": "Un écran à 60 Hz laisse environ 16,7 ms pour produire chaque image."
     },
     {
       "number": 5,
       "dir": "down",
-      "row": 2,
-      "col": 12,
-      "answer": "LIEN",
-      "clue": "`<link rel=\"preload\">` en est un : il annonce une ressource à charger tôt.",
+      "row": 1,
+      "col": 7,
+      "answer": "BADGATEWAY",
+      "clue": "Statut `502` : le proxy reçoit une réponse invalide de l'amont",
       "alt": [
-        "Balise `<link>` ou `<a>` : un ___ vers une autre ressource."
+        "Erreur serveur relais : l'amont ne répond pas correctement"
       ],
-      "fact": "Un survol de la souris suffit à certains sites pour commencer à charger la page visée."
+      "fact": "Le statut 502 désigne un proxy qui a reçu une réponse invalide de son serveur amont."
     },
     {
-      "number": 7,
+      "number": 6,
       "dir": "down",
-      "row": 6,
-      "col": 0,
-      "answer": "DEVTOOLS",
-      "clue": "Leur onglet Performance enregistre ce que fait le navigateur, image par image.",
+      "row": 1,
+      "col": 9,
+      "answer": "MEMOIZE",
+      "clue": "`const f = cache(fn)` : résultat d'une fonction pure gardé selon ses arguments",
       "alt": [
-        "Outils du navigateur où l'on peut simuler une connexion 3G lente."
+        "Appel suivant `f(2)` : le résultat déjà calculé est renvoyé sans recalcul"
       ],
-      "fact": "Ils permettent de désactiver le cache pour mesurer une première visite."
+      "fact": "Le terme a été proposé par Donald Michie en 1968."
     },
     {
       "number": 9,
       "dir": "down",
-      "row": 6,
-      "col": 5,
-      "answer": "CSS",
-      "clue": "Il bloque l'affichage tant qu'il n'est pas téléchargé.",
+      "row": 3,
+      "col": 11,
+      "answer": "SSG",
+      "clue": "Pages HTML générées une fois au build, sans serveur de rendu : `astro build`",
       "alt": [
-        "Feuille de style qu'on charge tôt dans la page."
+        "Site entièrement précalculé, déployable comme de simples fichiers sur un CDN"
       ],
-      "fact": "On met souvent en ligne le strict nécessaire pour le haut de la page."
+      "fact": "Un site statique se sert depuis un CDN, sans processus Node en production."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "ISLAND",
+      "clue": "Zone interactive isolée dans du HTML statique, ex. `<Counter client:load />`",
+      "alt": [
+        "Architecture où chaque zone interactive charge seule son propre JS"
+      ],
+      "fact": "Astro a largement diffusé ce modèle, où le reste de la page ne charge aucun JS."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 7,
-      "col": 10,
-      "answer": "MAXAGE",
-      "clue": "`Cache-Control: ___=31536000` : garder la réponse un an.",
+      "row": 5,
+      "col": 0,
+      "answer": "SPRITE",
+      "clue": "Une seule image ou feuille SVG qui regroupe plusieurs icônes, selon `background-position`",
       "alt": [
-        "Directive qui dit combien de secondes une réponse reste fraîche."
+        "Icône SVG réutilisée par son identifiant, ex. `<use href=\"#home\">`"
       ],
-      "fact": "Pour un fichier qui ne change jamais, on ajoute souvent `immutable`."
+      "fact": "Un `<symbol>` SVG ne s'affiche pas tant qu'un `<use>` ne le référence pas."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "down",
-      "row": 8,
-      "col": 12,
-      "answer": "MINIFIER",
-      "clue": "Retirer espaces, commentaires et noms longs d'un fichier JS ou CSS.",
+      "row": 5,
+      "col": 3,
+      "answer": "PWA",
+      "clue": "Site installable hors ligne, via un `manifest.json` et un service worker",
       "alt": [
-        "Réduire la taille d'un script sans changer ce qu'il fait."
+        "Application web qui s'installe sur l'écran d'accueil et fonctionne sans réseau"
       ],
-      "fact": "Terser et esbuild le font pendant la construction du site."
+      "fact": "Une PWA peut s'installer sans passer par un store d'applications."
     },
     {
-      "number": 14,
+      "number": 15,
+      "dir": "down",
+      "row": 7,
+      "col": 11,
+      "answer": "FONTSWAP",
+      "clue": "Valeur de `font-display` : texte affiché tout de suite avec une police de secours",
+      "alt": [
+        "Police de secours affichée puis remplacée dès que la police web est chargée"
+      ],
+      "fact": "`font-display` accepte aussi `block`, `fallback` et `optional`."
+    },
+    {
+      "number": 16,
       "dir": "down",
       "row": 9,
-      "col": 6,
-      "answer": "NOCACHE",
-      "clue": "`Cache-Control: ___` : on peut garder, mais il faut revérifier à chaque fois.",
+      "col": 3,
+      "answer": "HINT",
+      "clue": "Famille de `rel=\"preconnect\"`, `prefetch`, `preload` pour anticiper le réseau",
       "alt": [
-        "Directive qui oblige à redemander au serveur si la copie est encore bonne."
+        "Indication donnée au navigateur pour anticiper une connexion ou un chargement"
       ],
-      "fact": "Son nom trompe : c'est `no-store` qui interdit vraiment de garder."
+      "fact": "Un `preconnect` prépare la résolution DNS, la connexion TCP et le TLS avant la première requête."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 9,
+      "col": 9,
+      "answer": "ISR",
+      "clue": "Next.js : `export const revalidate = 60;` régénère une page statique en arrière-plan",
+      "alt": [
+        "Page statique reconstruite après un délai, pendant que l'ancienne version reste servie"
+      ],
+      "fact": "Pendant la régénération, la version précédente reste servie aux visiteurs."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 2,
+      "answer": "SOURCES",
+      "clue": "Valeurs des directives CSP comme `script-src 'self'` : origines autorisées",
+      "alt": [
+        "Dans `<picture>`, les éléments qui proposent chacun un format ou une taille"
+      ],
+      "fact": "Une CSP `default-src 'self'` bloque les scripts venant d'un autre domaine."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 12,
+      "col": 4,
+      "answer": "DEFER",
+      "clue": "Attribut de `<script src=\"app.js\" …>` : exécution après le HTML, dans l'ordre",
+      "alt": [
+        "Reporter une tâche : en JS, `setTimeout` la repousse à plus tard"
+      ],
+      "fact": "Un script `defer` s'exécute avant l'événement `DOMContentLoaded`."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 6,
+      "answer": "REPAINT",
+      "clue": "Redessin des pixels sans recalcul de géométrie, ex. après `color: red`",
+      "alt": [
+        "Étape du rendu après la mise en page : peindre couleurs et ombres à l'écran"
+      ],
+      "fact": "Animer `transform` ou `opacity` évite souvent le repaint, car le compositeur gère ces propriétés."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 9,
+      "answer": "BEACON",
+      "clue": "`navigator.send…(url, data)` : envoi fiable de données à la fermeture de page",
+      "alt": [
+        "Requête POST qui ne bloque pas la navigation et ne renvoie rien de lisible"
+      ],
+      "fact": "`sendBeacon` renvoie seulement un booléen : la réponse du serveur n'est pas lisible."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 15,
+      "col": 0,
+      "answer": "CLS",
+      "clue": "Score Web Vitals des décalages de mise en page, bon en dessous de `0.1`",
+      "alt": [
+        "Un bouton qui se déplace pendant qu'on clique, poussé par une image qui arrive"
+      ],
+      "fact": "Le seuil « bon » fixé par Google pour cette métrique est 0,1."
     }
   ]
 }

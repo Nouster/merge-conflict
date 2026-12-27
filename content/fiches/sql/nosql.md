@@ -2,7 +2,7 @@
 mot: NOSQL
 titre: NOSQL
 niveau: 1
-voir_aussi: [TABLE, SCHEMA, JOINTURE]
+voir_aussi: [TABLE, SCHEMA]
 docs:
   - titre: Documentation MongoDB
     url: https://www.mongodb.com/docs/

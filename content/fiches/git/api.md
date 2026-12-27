@@ -2,7 +2,7 @@
 mot: "API"
 titre: "API GitHub"
 niveau: 1
-voir_aussi: ["APP", "TOKEN"]
+voir_aussi: [APP, TOKEN]
 docs:
   - titre: "Documentation GitHub – API GitHub"
     url: https://docs.github.com/en/get-started/learning-about-github/github-glossary

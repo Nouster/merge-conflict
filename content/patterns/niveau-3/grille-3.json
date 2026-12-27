@@ -4,120 +4,301 @@
   "title": "Injecter et inverser",
   "branch": "refactor/lien",
   "seed": 1,
-  "dense": true,
   "mystery": {
     "answer": "INJECTION",
-    "clue": "Donner à un objet ses dépendances de l'extérieur : ___ de dépendances.",
-    "fact": "Par constructeur, c'est la forme la plus simple et la plus testable."
+    "clue": "Fourniture des dépendances d'un objet par l'extérieur.",
+    "fact": "`new Service(repo)` : le conteneur le fait à votre place."
   },
   "words": [
     {
+      "answer": "FAILFAST",
+      "clue": "`ConcurrentModificationException` : l'itérateur est « ___ ».",
+      "alt": [
+        "Qualifie un composant qui signale l'erreur au plus tôt."
+      ],
+      "fact": "Les collections `java.util` l'appliquent au mieux, sans garantie."
+    },
+    {
+      "answer": "OFFSET",
+      "clue": "`consumer.commitSync();` enregistre cette position dans la partition.",
+      "alt": [
+        "`?___=40&limit=20` : on saute 40 lignes."
+      ],
+      "fact": "La pagination par offset ralentit sur les grandes pages."
+    },
+    {
+      "answer": "HALF",
+      "clue": "Disjoncteur « ___-open » : quelques appels d'essai passent.",
+      "alt": [
+        "La moitié, en anglais : état intermédiaire avant de refermer."
+      ],
+      "fact": "Un seul échec le rouvre."
+    },
+    {
+      "answer": "RAFT",
+      "clue": "`AppendEntries` et `RequestVote` : les messages de ce consensus.",
+      "alt": [
+        "Algorithme de consensus conçu pour être compréhensible."
+      ],
+      "fact": "etcd l'utilise."
+    },
+    {
+      "answer": "ISOLATION",
+      "clue": "`SET TRANSACTION ___ LEVEL SERIALIZABLE;`",
+      "alt": [
+        "Propriété qui cache une transaction en cours aux autres."
+      ],
+      "fact": "C'est le « I » d'ACID."
+    },
+    {
+      "answer": "PHASER",
+      "clue": "`p.arriveAndAwaitAdvance();` : synchroniseur à étapes.",
+      "alt": [
+        "Barrière dont le nombre de participants peut changer."
+      ],
+      "fact": "Il généralise `CyclicBarrier`."
+    },
+    {
+      "answer": "CONSUMER",
+      "clue": "`new Kafka___<>(props)` : celui qui lit les messages.",
+      "alt": [
+        "`___<String> print = System.out::println;`"
+      ],
+      "fact": "L'interface Java du même nom ne renvoie rien."
+    },
+    {
+      "answer": "ROOT",
+      "clue": "`order.addLine(sku)` et jamais `order.lines().add(…)` : passer par la ___.",
+      "alt": [
+        "Entité qui garde les règles d'un agrégat."
+      ],
+      "fact": "Un dépôt ne charge qu'elle."
+    },
+    {
+      "answer": "ADR",
+      "clue": "`docs/___/0007-use-kafka.md` : note qui explique une décision.",
+      "alt": [
+        "Sigle : fiche d'une décision d'architecture et de son contexte."
+      ],
+      "fact": "Une décision remplacée reste dans l'historique."
+    },
+    {
+      "answer": "RECURSION",
+      "clue": "`StackOverflowError` après des milliers d'appels à soi-même.",
+      "alt": [
+        "Parcourir un arbre : la fonction s'appelle sur chaque enfant."
+      ],
+      "fact": "Java n'optimise pas la récursion terminale."
+    },
+    {
+      "answer": "SOAP",
+      "clue": "Protocole XML avec enveloppe, en-tête et corps.",
+      "alt": [
+        "Protocole des services web décrits par WSDL."
+      ],
+      "fact": "Il reste fréquent dans la banque."
+    },
+    {
+      "answer": "SINK",
+      "clue": "`source -> filtre -> ___` : la fin d'un flux.",
+      "alt": [
+        "`Sinks.many().multicast()` en Reactor."
+      ],
+      "fact": "La « source » émet, lui reçoit."
+    },
+    {
+      "answer": "JPA",
+      "clue": "`@Entity class User {}` : norme Java de persistance (sigle).",
+      "alt": [
+        "Hibernate en est une implémentation."
+      ],
+      "fact": "Elle a été renommée Jakarta Persistence."
+    },
+    {
+      "answer": "JIT",
+      "clue": "`-XX:+PrintCompilation` montre ce que ce compilateur traduit à l'exécution.",
+      "alt": [
+        "Compilation « juste à temps », en sigle."
+      ],
+      "fact": "Le code chaud est optimisé après quelques milliers d'appels."
+    },
+    {
+      "answer": "COMMIT",
+      "clue": "`consumer.___Sync()` valide les messages lus.",
+      "alt": [
+        "`conn.___();` rend une transaction définitive."
+      ],
+      "fact": "Avant, les autres ne voient pas les changements."
+    },
+    {
       "answer": "INVERSION",
-      "clue": "___ de dépendance : le métier définit l'interface, les détails techniques l'implémentent.",
-      "alt": ["Le D de SOLID : dépendre d'abstractions plutôt que de classes concrètes."],
-      "fact": "Ce n'est pas la même chose que l'injection : l'injection est un moyen de l'obtenir."
+      "clue": "`OrderService(PaymentPort p)` : ___ des dépendances.",
+      "alt": [
+        "Principe où le détail dépend de l'abstraction, pas l'inverse."
+      ],
+      "fact": "C'est le « D » de SOLID."
     },
     {
-      "answer": "HOLLYWOOD",
-      "clue": "Principe « ne nous appelez pas, nous vous appellerons » : le framework appelle ton code.",
-      "alt": ["Principe qui résume l'inversion de contrôle, d'après la réponse faite aux acteurs."],
-      "fact": "La méthode modèle et les callbacks l'appliquent aussi."
+      "answer": "CRASH",
+      "clue": "`Restarts: 14` et `___LoopBackOff` dans Kubernetes.",
+      "alt": [
+        "Arrêt brutal d'un processus, à survivre sans perte."
+      ],
+      "fact": "Erlang a pour devise de laisser les processus tomber puis de les relancer."
     },
     {
-      "answer": "IOC",
-      "clue": "Sigle anglais de l'inversion de contrôle : le framework mène, ton code est appelé.",
-      "alt": ["Trois lettres pour « inversion of control »."],
-      "fact": "Le conteneur de Spring est souvent appelé « conteneur IoC »."
+      "answer": "SNAPSHOT",
+      "clue": "`load(___) + replay(events after version 500)`.",
+      "alt": [
+        "Photo de l'état qui évite de rejouer tout l'historique."
+      ],
+      "fact": "C'est une optimisation, jamais la source de vérité."
     },
     {
-      "answer": "CABLAGE",
-      "clue": "Relier les objets entre eux au démarrage : qui reçoit quelle implémentation.",
-      "alt": ["Le « branchement » des dépendances, fait à la main ou par un conteneur."],
-      "fact": "Fait à la main dans `main()`, il reste lisible tant que l'application est petite."
+      "answer": "METHOD",
+      "clue": "`Template ___` : patron qui fixe l'ordre des étapes.",
+      "alt": [
+        "`java.lang.reflect.___` représente une fonction d'une classe."
+      ],
+      "fact": "Une méthode courte se teste mieux."
     },
     {
-      "answer": "BEAN",
-      "clue": "Dans Spring, un objet créé et géré par le conteneur, prêt à être injecté.",
-      "alt": ["Objet géré par Spring, déclaré par exemple avec `@Component`."],
-      "fact": "Par défaut, Spring n'en crée qu'un par type : une sorte de singleton sans ses défauts."
+      "answer": "MERKLE",
+      "clue": "`hash(hash(a) + hash(b))` : arbre de ___.",
+      "alt": [
+        "Arbre de condensats pour comparer deux copies sans tout échanger."
+      ],
+      "fact": "Git et les blockchains s'en servent."
     },
     {
-      "answer": "CHAMP",
-      "clue": "Injection par ___ : `@Autowired private Depot depot;`, pratique mais déconseillée.",
-      "alt": ["Attribut rempli directement par le framework, sans passer par le constructeur."],
-      "fact": "On lui préfère le constructeur : les dépendances se voient, et l'objet se teste sans Spring."
+      "answer": "PLUG",
+      "clue": "« ___ and play » : brancher un adaptateur sans toucher au cœur.",
+      "alt": [
+        "Verbe anglais : se brancher sur un port."
+      ],
+      "fact": "Un port bien défini permet cela."
     },
     {
-      "answer": "CYCLE",
-      "clue": "A a besoin de B, qui a besoin de A : un ___ de dépendances que l'injection révèle.",
-      "alt": ["Boucle de dépendances entre deux classes ou plus."],
-      "fact": "Avec l'injection par constructeur, Spring le refuse au démarrage : c'est un signal utile."
+      "answer": "APP",
+      "clue": "`@SpringBoot___lication` : le mot coupé en 3 lettres, au début.",
+      "alt": [
+        "Programme complet tel que l'utilisateur le voit, en abrégé."
+      ],
+      "fact": "Le terme s'est imposé avec les téléphones."
     },
     {
-      "answer": "FACTICE",
-      "clue": "Un faux dépôt en mémoire, injecté à la place du vrai pour tester un service.",
-      "alt": ["Se dit d'un objet de remplacement, simple, utilisé dans un test."],
-      "fact": "L'injection rend ce remplacement trivial : on passe le faux au constructeur."
+      "answer": "CONDITION",
+      "clue": "`Lock lock = …; var c = lock.new___();`",
+      "alt": [
+        "`while (queue.isEmpty()) notEmpty.await();`"
+      ],
+      "fact": "On attend toujours dans une boucle : des réveils parasites existent."
     },
     {
-      "answer": "SPRING",
-      "clue": "Le framework Java le plus utilisé pour l'injection de dépendances.",
-      "alt": ["Framework Java dont le conteneur crée et relie les objets de l'application."],
-      "fact": "Né en 2003 pour simplifier Java EE, il a popularisé l'injection de dépendances."
+      "answer": "FENCE",
+      "clue": "`if (token < lastToken) reject();` : un « ___ token ».",
+      "alt": [
+        "Barrière contre un ancien détenteur de verrou revenu à la vie."
+      ],
+      "fact": "Un bail expiré seul ne suffit pas à l'arrêter."
     },
     {
-      "answer": "EXTENSION",
-      "clue": "Le O de SOLID : ouvert à l'___, fermé à la modification.",
-      "alt": ["Ajout d'un comportement par une nouvelle classe, sans toucher aux anciennes."],
-      "fact": "Stratégie, Décorateur et Observateur sont des points d'extension prévus d'avance."
+      "answer": "THIS",
+      "clue": "`list.add(___);` passe l'objet courant.",
+      "alt": [
+        "Mot-clé Java qui désigne l'instance courante."
+      ],
+      "fact": "Le publier dans un constructeur est dangereux."
     },
     {
-      "answer": "POJO",
-      "clue": "Objet Java simple, sans dépendance à un framework : Spring sait l'injecter tel quel.",
-      "alt": ["« Plain old Java object » : une classe ordinaire, sans héritage imposé."],
-      "fact": "Le sigle a été inventé en 2000 par Martin Fowler et deux collègues, pour faire envie."
+      "answer": "LATCH",
+      "clue": "`new CountDown___(3).countDown();`",
+      "alt": [
+        "Synchroniseur qui libère les threads quand le compte arrive à zéro."
+      ],
+      "fact": "Il ne sert qu'une fois."
     },
     {
-      "answer": "SOLID",
-      "clue": "Cinq principes de conception objet, réunis sous ce sigle par Robert C. Martin.",
-      "alt": ["Responsabilité unique, ouvert/fermé, Liskov, ségrégation, inversion : le sigle."],
-      "fact": "Le sigle a été proposé par Michael Feathers, à partir des principes de Robert C. Martin."
+      "answer": "PRODUCER",
+      "clue": "`new Kafka___<>(props).send(record);`",
+      "alt": [
+        "Celui qui écrit dans une file."
+      ],
+      "fact": "Un producteur plus rapide que ses lecteurs remplit la file."
     },
     {
-      "answer": "DRY",
-      "clue": "« Don't repeat yourself » : chaque connaissance a une seule source de vérité.",
-      "alt": ["Principe : une règle métier ne doit exister qu'à un seul endroit."],
-      "fact": "Deux codes qui se ressemblent par hasard ne violent pas ce principe : seul le même savoir compte."
+      "answer": "ROLLOUT",
+      "clue": "`kubectl ___ status deploy/api`",
+      "alt": [
+        "Mise en service par vagues d'une nouvelle version."
+      ],
+      "fact": "On surveille avant d'élargir."
     },
     {
-      "answer": "CALLBACK",
-      "clue": "Fonction confiée à un autre code, qui la rappellera au bon moment.",
-      "alt": ["`bouton.onClick(() -> sauver())` : on donne une fonction à appeler plus tard."],
-      "fact": "C'est une forme d'inversion de contrôle : on ne décide pas quand elle s'exécute."
+      "answer": "ONE",
+      "clue": "`@___ToMany(mappedBy = \"order\")`",
+      "alt": [
+        "`findFirst` ou `findAny` : on n'en veut qu'___."
+      ],
+      "fact": "Une relation de ce type est chargée paresseusement pour les collections."
     },
     {
-      "answer": "LAZY",
-      "clue": "Se dit d'une dépendance créée seulement au premier usage, pas au démarrage.",
-      "alt": ["Paresseux, en anglais : initialisation retardée jusqu'au premier besoin."],
-      "fact": "Spring peut créer un bean de cette façon avec `@Lazy`."
+      "answer": "GUARD",
+      "clue": "`case Circle c when c.r() > 0 ->` : la clause `when` est une ___.",
+      "alt": [
+        "Condition qui protège une transition ou une branche."
+      ],
+      "fact": "Java 21 l'autorise dans les `switch`."
     },
     {
-      "answer": "TEMPLATE",
-      "clue": "Patron de la méthode modèle : le framework fixe l'algorithme, tu remplis des étapes.",
-      "alt": ["Patron où une classe mère appelle des méthodes que les sous-classes redéfinissent."],
-      "fact": "`JdbcTemplate` de Spring porte son nom : il gère connexion et erreurs, tu écris la requête."
+      "answer": "CARRIER",
+      "clue": "Un thread virtuel s'exécute sur un thread « ___ » de la plateforme.",
+      "alt": [
+        "Quand il bloque, il se détache de ce thread."
+      ],
+      "fact": "L'épinglage empêche ce détachement."
     },
     {
-      "answer": "CHAINE",
-      "clue": "Spring Security fait passer chaque requête dans une ___ de filtres injectés.",
-      "alt": ["___ de responsabilité : une suite d'objets dont chacun traite ou passe la demande."],
-      "fact": "On ajoute un maillon sans toucher aux autres : c'est ouvert à l'extension."
-    },
-    {
-      "answer": "MVC",
-      "clue": "Modèle, vue, contrôleur : Spring injecte les services dans le contrôleur de ce patron.",
-      "alt": ["Patron qui sépare les données, l'affichage et la gestion des actions."],
-      "fact": "Il est né en 1979 chez Xerox, pour le langage Smalltalk."
+      "answer": "DIRTY",
+      "clue": "`READ UNCOMMITTED` permet la « ___ read ».",
+      "alt": [
+        "Donnée modifiée mais pas encore écrite ou validée."
+      ],
+      "fact": "Hibernate repère de même les objets modifiés avant de les écrire."
     }
+  ],
+  "layout": [
+    "0 9 down FAILFAST",
+    "4 7 across OFFSET",
+    "0 6 across HALF",
+    "15 0 across RAFT",
+    "9 9 down ISOLATION",
+    "0 1 down PHASER",
+    "8 0 down CONSUMER",
+    "2 7 down ROOT",
+    "15 1 down ADR",
+    "17 1 across RECURSION",
+    "11 0 across SOAP",
+    "1 3 down SINK",
+    "6 2 down JPA",
+    "6 2 across JIT",
+    "6 11 down COMMIT",
+    "2 3 across INVERSION",
+    "8 0 across CRASH",
+    "8 3 down SNAPSHOT",
+    "13 0 across METHOD",
+    "4 0 across MERKLE",
+    "10 7 down PLUG",
+    "10 3 across APP",
+    "7 4 across CONDITION",
+    "0 11 down FENCE",
+    "1 0 across THIS",
+    "4 4 down LATCH",
+    "10 5 down PRODUCER",
+    "11 5 across ROLLOUT",
+    "6 6 down ONE",
+    "13 7 across GUARD",
+    "15 5 across CARRIER",
+    "13 11 down DIRTY"
   ]
 }

@@ -2,7 +2,7 @@
 mot: TOP
 titre: TOP
 niveau: 1
-voir_aussi: [LIMIT, TRI, OFFSET]
+voir_aussi: [LIMIT]
 docs:
   - titre: Documentation SQLite – SELECT
     url: https://www.sqlite.org/lang_select.html

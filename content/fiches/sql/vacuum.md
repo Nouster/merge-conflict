@@ -2,7 +2,7 @@
 mot: VACUUM
 titre: VACUUM
 niveau: 3
-voir_aussi: [MVCC, DELETE, SAUVEGARDE]
+voir_aussi: [DELETE]
 docs:
   - titre: Documentation SQLite – VACUUM
     url: https://www.sqlite.org/lang_vacuum.html

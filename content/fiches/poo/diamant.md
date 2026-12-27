@@ -2,7 +2,7 @@
 mot: DIAMANT
 titre: Problème du diamant
 niveau: 2
-voir_aussi: [HERITAGE, INTERFACE, DEFAULT, MIXIN]
+voir_aussi: [INHERITANCE, INTERFACE, DEFAULT, MIXIN]
 docs:
   - titre: The Java Tutorials – Héritage multiple de types
     url: https://docs.oracle.com/javase/tutorial/java/IandI/multipleinheritance.html

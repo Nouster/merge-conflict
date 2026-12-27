@@ -5,264 +5,432 @@
   "grid": 5,
   "title": "Tester les tests",
   "branch": "test/tests",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
     "answer": "MUTATION",
-    "clue": "Test de ___ : modifier le code exprès et vérifier qu'au moins un test échoue.",
-    "fact": "Si tous les tests restent verts après une modification du code, ils ne vérifiaient pas cette ligne.",
+    "clue": "Le code est saboté exprès : si la suite reste verte, elle vérifie mal.",
+    "fact": "Cette technique juge les tests eux-mêmes : une ligne couverte peut n'être vérifiée par aucune assertion.",
     "cells": [
       [
-        6,
-        6
+        0,
+        3
       ],
       [
-        15,
-        8
-      ],
-      [
-        3,
+        11,
         12
       ],
       [
-        10,
-        0
+        18,
+        5
       ],
       [
-        12,
-        4
-      ],
-      [
-        12,
-        12
-      ],
-      [
-        5,
+        11,
         1
       ],
       [
-        1,
-        6
+        2,
+        8
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        8,
+        2
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
-      "row": 1,
-      "col": 2,
-      "answer": "SHRINKING",
-      "clue": "Après un échec, réduire l'exemple aléatoire au plus petit cas qui échoue encore.",
+      "row": 0,
+      "col": 1,
+      "answer": "SAMPLING",
+      "clue": "`TraceIdRatioBased(0.1)` garde 10 % des traces : nom de ce tri en anglais ?",
       "alt": [
-        "Ce que fait l'outil d'un contre-exemple : il le simplifie avant de l'afficher."
+        "Profileur qui relève la pile toutes les 10 ms sans instrumenter : quelle technique ?"
       ],
-      "fact": "Une liste de 200 nombres peut ainsi se réduire à `[0, -1]`."
+      "fact": "Une méthode très brève peut passer entre deux relevés et manquer au profil."
     },
     {
-      "number": 3,
+      "number": 5,
       "dir": "across",
-      "row": 3,
-      "col": 4,
-      "answer": "SURVIVANT",
-      "clue": "Se dit d'une version altérée du code que les tests n'ont pas détectée.",
+      "row": 2,
+      "col": 3,
+      "answer": "TOCONTAIN",
+      "clue": "`expect(['a', 'b']).___('b')` : Jest cherche un élément du tableau.",
       "alt": [
-        "Code modifié que personne n'a remarqué : signe d'un trou dans les assertions."
+        "`expect('bonjour').___('jour')` : vérifier une sous-chaîne avec Jest."
       ],
-      "fact": "Chacun pointe une ligne exécutée mais mal vérifiée."
+      "fact": "Ce matcher compare les éléments avec `===` ; pour un objet de même contenu, il faut `toContainEqual`."
     },
     {
       "number": 6,
       "dir": "across",
-      "row": 5,
-      "col": 0,
-      "answer": "FORALL",
-      "clue": "`@___ int a, @___ int b` : l'outil tire des valeurs au hasard pour ces paramètres.",
+      "row": 4,
+      "col": 1,
+      "answer": "EMBEDDED",
+      "clue": "`@___Kafka` : un broker démarre dans la JVM du test Spring.",
       "alt": [
-        "Annotation : « pour toutes » les valeurs d'un paramètre, la propriété doit tenir."
+        "`new ___DatabaseBuilder().setType(H2).build()` : base jetable Spring."
       ],
-      "fact": "Par défaut, jqwik essaie chaque propriété avec 1 000 combinaisons."
+      "fact": "Une base en mémoire démarre vite, mais son dialecte SQL peut différer de celui de la production."
     },
     {
-      "number": 7,
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 10,
+      "answer": "SPY",
+      "clue": "`jest.___On(console, 'error')` : observer les appels d'un objet réel.",
+      "alt": [
+        "`@___ List<String> noms = new ArrayList<>();` : Mockito garde le vrai code."
+      ],
+      "fact": "`jest.spyOn` appelle par défaut la méthode d'origine, contrairement à un `jest.fn()` vide."
+    },
+    {
+      "number": 11,
       "dir": "across",
       "row": 6,
-      "col": 6,
-      "answer": "MUTANT",
-      "clue": "Copie du code avec une petite modification, comme `>` changé en `>=`.",
+      "col": 2,
+      "answer": "TOTHROW",
+      "clue": "`expect(() => parse('{')).___(SyntaxError);` en Jest.",
       "alt": [
-        "Version altérée du programme que les tests doivent détecter."
+        "`await expect(save()).rejects.___('doublon');` : promesse en échec."
       ],
-      "fact": "Un outil en génère des centaines ; chacun est testé avec toute la suite."
+      "fact": "Il faut passer une fonction à `expect` : un appel direct lève l'erreur avant le matcher."
     },
     {
-      "number": 10,
+      "number": 12,
       "dir": "across",
       "row": 8,
-      "col": 1,
-      "answer": "EQUIVALENT",
-      "clue": "Code altéré ___ : modifié, mais il se comporte exactement comme l'original.",
+      "col": 7,
+      "answer": "ALERT",
+      "clue": "`window.___('Enregistré')` : boîte native que Playwright ferme d'office.",
       "alt": [
-        "Se dit d'une modification qu'aucun test ne peut détecter, car elle ne change rien."
+        "`getByRole('___')` : cibler le message d'erreur urgent d'un formulaire."
       ],
-      "fact": "Ils faussent le score : il faut les repérer à la main."
+      "fact": "Sans écouteur `dialog`, Playwright ferme tout seul les boîtes de dialogue natives."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "across",
-      "row": 11,
+      "row": 9,
       "col": 0,
-      "answer": "SNAPSHOT",
-      "clue": "Test de ___ : on compare la sortie à une copie enregistrée la première fois.",
+      "answer": "PITEST",
+      "clue": "`<artifactId>___-maven</artifactId>` : le plugin qui teste vos tests.",
       "alt": [
-        "Instantané d'un résultat (JSON, HTML) gardé comme référence pour les prochaines fois."
+        "`___-junit5-plugin` : sans lui, l'outil Java ne voit pas vos tests Jupiter."
       ],
-      "fact": "Le piège : accepter la nouvelle version sans la relire, et valider un bug."
+      "fact": "Cet outil modifie le bytecode, pas vos fichiers sources."
     },
     {
       "number": 17,
       "dir": "across",
-      "row": 14,
-      "col": 2,
-      "answer": "REFACTORING",
-      "clue": "Des tests solides contre les mutants rendent ce remaniement du code sans risque.",
+      "row": 10,
+      "col": 7,
+      "answer": "LAUNCH",
+      "clue": "`const browser = await chromium.___();` : démarrer le navigateur.",
       "alt": [
-        "Améliorer la structure du code sans changer son comportement."
+        "`.vscode/___.json` : configurer le débogueur pour les tests Jest."
       ],
-      "fact": "Ce sont les tests qui le rendent sûr : sans eux, on change à l'aveugle."
+      "fact": "Avec Playwright, `launch` démarre un navigateur ; `connect` rejoint un serveur déjà en route."
     },
     {
       "number": 18,
       "dir": "across",
-      "row": 16,
-      "col": 2,
-      "answer": "PROPERTY",
-      "clue": "Test « ___-based » : une règle vérifiée sur des centaines d'entrées générées.",
+      "row": 11,
+      "col": 0,
+      "answer": "EACH",
+      "clue": "`before___(() => db.clear());` : base vidée avant chaque test.",
       "alt": [
-        "Mot anglais des tests par propriétés, comme « inverser deux fois rend la liste »."
+        "`test.___([[1, 2], [3, 4]])('cas %i', (a, b) => {})` en Jest."
       ],
-      "fact": "L'approche vient de QuickCheck, créé pour Haskell en 1999."
+      "fact": "`beforeAll` ne s'exécute qu'une fois : un état préparé là peut fuir d'un test à l'autre."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 9,
+      "answer": "DIFF",
+      "clue": "`git ___ main...HEAD` : ce que la branche change, à couvrir par des tests.",
+      "alt": [
+        "`- Expected  + Received` : ce que Jest imprime quand `toEqual` échoue."
+      ],
+      "fact": "`git diff main...HEAD` part de l'ancêtre commun : les commits ajoutés ensuite sur `main` sont ignorés."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "SOURCE",
+      "clue": "`@CsvFile___(files = \"cas.csv\")` : des cas lus dans un fichier.",
+      "alt": [
+        "`@Value___(ints = {1, 2, 3})` alimente un test paramétré JUnit."
+      ],
+      "fact": "`@EnumSource` sans valeur prend l'énumération du premier paramètre de la méthode."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 7,
+      "answer": "RULE",
+      "clue": "`@___ public TemporaryFolder dir = new TemporaryFolder();` (JUnit 4)",
+      "alt": [
+        "`Arch___ r = classes().should().bePublic();` : garde-fou ArchUnit."
+      ],
+      "fact": "JUnit 5 remplace les règles de JUnit 4 par des extensions."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "WARMUP",
+      "clue": "`@___(iterations = 5)` en JMH : laisser le JIT compiler avant de mesurer.",
+      "alt": [
+        "Benchmark Java : les premiers appels sont bien plus lents. Quelle phase isoler ?"
+      ],
+      "fact": "JMH écarte du résultat les itérations de chauffe : elles laissent la JVM atteindre son régime stable."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 17,
+      "col": 5,
+      "answer": "CYCLES",
+      "clue": "`slices().matching(\"..(*)..\").should().beFreeOf___()` (ArchUnit)",
+      "alt": [
+        "`madge --circular` signale des ___ d'imports : `a → b → a`."
+      ],
+      "fact": "Des paquets qui dépendent l'un de l'autre en boucle ne peuvent pas être testés isolément."
+    },
+    {
+      "number": 31,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "REPEAT",
+      "clue": "`npx playwright test --___-each=20` : traquer un test instable.",
+      "alt": [
+        "`@___edTest(10)` : JUnit exécute la même méthode dix fois."
+      ],
+      "fact": "Un test qui passe cent fois de suite n'est pas prouvé stable : une course rare peut encore s'y cacher."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 5,
-      "answer": "VISUEL",
-      "clue": "Test ___ : comparer des captures d'écran au pixel près.",
+      "col": 1,
+      "answer": "STAGE",
+      "clue": "`___('Test') { steps { sh 'mvn verify' } }` dans un Jenkinsfile.",
       "alt": [
-        "Se dit d'un test qui détecte un bouton décalé ou une couleur changée."
+        "`Completion___<User> f` : le test fait `f.toCompletableFuture().join()`."
       ],
-      "fact": "Playwright le fait avec `expect(page).toHaveScreenshot()`."
+      "fact": "Dans un pipeline Jenkins déclaratif, l'échec d'une étape fait par défaut sauter les suivantes."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "PROPERTIES",
+      "clue": "`junit-platform.___` : le fichier qui active le parallélisme JUnit.",
+      "alt": [
+        "`@SpringBootTest(___ = \"app.retry=0\")` surcharge la config du test."
+      ],
+      "fact": "En Java, `Properties.load(InputStream)` lit le fichier en ISO 8859-1 ; avec un `Reader`, on choisit l'encodage."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "INORDER",
+      "clue": "Mockito : `___ v = …; v.verify(a).open(); v.verify(b).send();`",
+      "alt": [
+        "Mockito : `save` doit précéder `send`. Quel objet permet de le vérifier ?"
+      ],
+      "fact": "Cet objet Mockito accepte plusieurs mocks : on peut donc vérifier la séquence des appels entre collaborateurs différents."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 3,
-      "col": 12,
-      "answer": "TDD",
-      "clue": "Avec lui, peu de modifications passent inaperçues : chaque ligne naît pour un test.",
+      "row": 1,
+      "col": 11,
+      "answer": "SNAPSHOT",
+      "clue": "`expect(tree).toMatch___();` : Jest compare à la référence enregistrée.",
       "alt": [
-        "Méthode où le test est écrit avant le code."
+        "`toMatchInline___()` : Jest écrit la valeur attendue dans le test."
       ],
-      "fact": "Le test de mutation est un bon moyen de vérifier qu'il est bien pratiqué."
+      "fact": "Ces références se committent et se relisent en revue comme du code."
     },
     {
-      "number": 5,
+      "number": 7,
       "dir": "down",
       "row": 4,
-      "col": 1,
-      "answer": "GOLDEN",
-      "clue": "Fichier ___ (master) : la sortie de référence, relue par un humain, à laquelle on compare.",
+      "col": 2,
+      "answer": "MUTANT",
+      "clue": "`a > b` devient `a >= b` : le code ainsi altéré s'appelle un ___.",
       "alt": [
-        "Se dit du fichier de sortie attendu, gardé dans le dépôt."
+        "Rapport PIT : `SURVIVED`, aucun test n'a tué ce ___."
       ],
-      "fact": "Très utilisé pour tester les compilateurs et les générateurs de documents."
+      "fact": "Certains sont équivalents : le code change mais pas le comportement, et aucun test ne peut les tuer."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 6,
+      "row": 4,
       "col": 8,
-      "answer": "TUE",
-      "clue": "Un code altéré est ___ quand au moins un test échoue contre lui.",
+      "answer": "DOWNLOAD",
+      "clue": "`await page.waitForEvent('___')` puis `saveAs(chemin)` sur l'objet reçu.",
       "alt": [
-        "Se dit d'un code altéré détecté : un test est passé au rouge."
+        "Clic sur « Exporter CSV » : quel évènement Playwright livre le fichier ?"
       ],
-      "fact": "Le score de mutation est la part des mutants ainsi éliminés."
+      "fact": "Playwright supprime les fichiers reçus quand le contexte navigateur qui les a produits se ferme."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "down",
-      "row": 7,
-      "col": 4,
-      "answer": "PITEST",
-      "clue": "Outil Java de test de mutation, lancé par `mvn …:mutationCoverage`.",
+      "row": 5,
+      "col": 0,
+      "answer": "EXAMPLE",
+      "clue": "`@___(\"\")` force Hypothesis à essayer aussi la chaîne vide.",
       "alt": [
-        "Outil qui modifie le bytecode Java et rejoue les tests contre chaque version altérée."
+        "`___s:` puis un tableau : les données d'un `Scenario Outline`."
       ],
-      "fact": "On l'appelle aussi PIT ; il produit un rapport HTML proche de celui de JaCoCo."
+      "fact": "Hypothesis garde en base locale les cas en échec et les rejoue à l'exécution suivante."
     },
     {
-      "number": 11,
+      "number": 13,
       "dir": "down",
       "row": 8,
-      "col": 12,
-      "answer": "FUZZING",
-      "clue": "Bombarder un programme d'entrées malformées pour le faire planter.",
+      "col": 10,
+      "answer": "RUNTIME",
+      "clue": "`___Exception` : parent de `NullPointerException`, sans `throws`.",
       "alt": [
-        "Technique qui cherche surtout des failles de sécurité et des plantages."
+        "Annotation invisible au framework sans `@Retention(RetentionPolicy.___)`."
       ],
-      "fact": "Jazzer apporte cette technique à la JVM, guidée par la couverture du code."
-    },
-    {
-      "number": 12,
-      "dir": "down",
-      "row": 10,
-      "col": 0,
-      "answer": "ASSERTJ",
-      "clue": "`assertThat(liste).containsExactly(1, 2)` : la bibliothèque d'assertions fluides.",
-      "alt": [
-        "Bibliothèque d'assertions Java qui produit des messages d'échec très lisibles."
-      ],
-      "fact": "Ses assertions s'enchaînent comme une phrase : `isNotNull().startsWith(\"A\")`."
-    },
-    {
-      "number": 14,
-      "dir": "down",
-      "row": 11,
-      "col": 6,
-      "answer": "ORACLE",
-      "clue": "Ce qui dit si un résultat est juste : une valeur attendue, une règle, un autre programme.",
-      "alt": [
-        "Source de vérité d'un test, parfois difficile à trouver pour un calcul complexe."
-      ],
-      "fact": "Quand il manque, on compare deux versions du programme entre elles."
+      "fact": "Sans `@Retention`, une annotation Java reste dans le `.class` mais n'est pas lisible par réflexion."
     },
     {
       "number": 15,
       "dir": "down",
-      "row": 11,
-      "col": 10,
-      "answer": "JQWIK",
-      "clue": "Bibliothèque de tests par propriétés pour JUnit 5, au nom imprononçable.",
+      "row": 9,
+      "col": 5,
+      "answer": "TABLE",
+      "clue": "`Data___` en Cucumber : les lignes `| nom | age |` sous une étape.",
       "alt": [
-        "Moteur JUnit 5 qui génère les entrées et réduit les contre-exemples."
+        "`DROP ___ users;` : nettoyage radical d'une base de test."
       ],
-      "fact": "Son nom se prononce comme « quick », un clin d'œil à QuickCheck."
+      "fact": "Jest accepte aussi des cas écrits en colonnes dans un gabarit de chaîne passé à `test.each`."
     },
     {
       "number": 16,
       "dir": "down",
-      "row": 13,
-      "col": 8,
-      "answer": "COUT",
-      "clue": "Celui de cette technique est élevé : toute la suite rejouée pour chaque code altéré.",
+      "row": 9,
+      "col": 12,
+      "answer": "SHUFFLE",
+      "clue": "`sequence: { ___: true }` : Vitest mélange l'ordre des tests.",
       "alt": [
-        "Prix en temps de calcul, qui pousse à limiter les mutations au code modifié."
+        "`Collections.___(cas, new Random(42));` : ordre aléatoire reproductible."
       ],
-      "fact": "Pitest peut ne traiter que les fichiers changés dans la pull request."
+      "fact": "Un test qui ne passe que dans un ordre précis dépend d'un état partagé : mélanger le révèle."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 11,
+      "col": 3,
+      "answer": "HAR",
+      "clue": "`page.routeFrom___('api.zip')` : Playwright rejoue le réseau enregistré.",
+      "alt": [
+        "`playwright open --save-___=trafic.zip` : capturer les requêtes d'un site."
+      ],
+      "fact": "Ce format d'archive réseau est du JSON : il peut contenir cookies et jetons, à nettoyer avant commit."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 7,
+      "answer": "VERDICT",
+      "clue": "`Failures: 1` puis `BUILD FAILURE` : la CI vient de rendre son ___.",
+      "alt": [
+        "Un test sans aucune assertion reste vert : que vaut son ___ ?"
+      ],
+      "fact": "pytest distingue `failed`, un échec dans le test, de `error`, un échec hors du test, par exemple en fixture."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 1,
+      "answer": "ORACLE",
+      "clue": "`trier(x)` renvoie une liste, mais nul ne sait si elle est juste : il manque un ___.",
+      "alt": [
+        "`assert tri_rapide(x) == sorted(x)` : quel rôle de test joue `sorted` ?"
+      ],
+      "fact": "Faute de résultat attendu connu, un test métamorphique compare plusieurs exécutions entre elles."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 13,
+      "col": 4,
+      "answer": "CPU",
+      "clue": "`process.___Usage()` : temps processeur consommé par Node.",
+      "alt": [
+        "`Emulation.set___ThrottlingRate` : Chrome ralentit la page testée."
+      ],
+      "fact": "Le temps processeur n'avance presque pas pendant un `sleep` : il diffère du temps écoulé."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 14,
+      "col": 9,
+      "answer": "LAYER",
+      "clue": "`.___(\"Web\").definedBy(\"..web..\")` : déclarer une couche avec ArchUnit.",
+      "alt": [
+        "`docker history app` : chaque ligne utile correspond à quel élément de l'image ?"
+      ],
+      "fact": "ArchUnit analyse le bytecode compilé : les règles de couches tournent comme de simples tests."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 15,
+      "col": 3,
+      "answer": "MODE",
+      "clue": "`test.describe.configure({ ___: 'serial' });` en Playwright.",
+      "alt": [
+        "`___.AverageTime` : JMH mesure la durée moyenne d'un appel."
+      ],
+      "fact": "En série, Playwright saute les tests suivants dès que l'un d'eux échoue."
+    },
+    {
+      "number": 29,
+      "dir": "down",
+      "row": 15,
+      "col": 5,
+      "answer": "PACT",
+      "clue": "`new ___V3({ consumer: 'web', provider: 'api' })` en test JavaScript.",
+      "alt": [
+        "`@___TestFor(providerName = \"api\")` : test JUnit côté consommateur."
+      ],
+      "fact": "Le contrat est un fichier JSON produit par les tests du consommateur, puis rejoué contre le fournisseur."
     }
   ]
 }

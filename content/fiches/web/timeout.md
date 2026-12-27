@@ -1,8 +1,8 @@
 ---
 mot: TIMEOUT
 titre: Timeout
-niveau: 3
-voir_aussi: [LATENCE, RATELIMIT, GATEWAY, IDEMPOTENT]
+niveau: 1
+voir_aussi: [GATEWAY]
 docs:
   - titre: MDN – 504 Gateway Timeout
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status/504

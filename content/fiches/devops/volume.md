@@ -2,7 +2,7 @@
 mot: VOLUME
 titre: Volume
 niveau: 2
-voir_aussi: [CONTENEUR, DOCKER, COMPOSE]
+voir_aussi: [DOCKER, COMPOSE]
 docs:
   - titre: Documentation Docker – Volumes
     url: https://docs.docker.com/engine/storage/volumes/

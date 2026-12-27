@@ -4,120 +4,301 @@
   "title": "Comportements avancés",
   "branch": "feat/avance",
   "seed": 1,
-  "dense": true,
   "mystery": {
-    "answer": "COMPORTEMENT",
-    "clue": "Troisième famille du GoF : les patrons qui organisent les échanges et les responsabilités.",
-    "fact": "Observateur, Stratégie, État, Visiteur, Commande et Memento en font partie."
+    "answer": "BEHAVIOR",
+    "clue": "Ce qu'un objet fait quand on lui envoie un message.",
+    "fact": "Les patrons comportementaux du GoF organisent justement cela."
   },
   "words": [
     {
-      "answer": "DISPATCH",
-      "clue": "Double ___ : le Visiteur choisit la méthode selon deux types, l'élément et l'opération.",
-      "alt": ["Choix de la méthode à exécuter selon le type réel d'un objet."],
-      "fact": "Java ne fait ce choix que sur l'objet appelé ; le Visiteur ajoute le second par un rappel."
+      "answer": "CAS",
+      "clue": "`count.compareAndSet(old, old + 1)` repose sur cette instruction (sigle).",
+      "alt": [
+        "Mise à jour sans verrou : on réessaie si la valeur a changé."
+      ],
+      "fact": "C'est la base des classes `Atomic*`."
     },
     {
-      "answer": "ACCEPTER",
-      "clue": "`element.accept(visiteur)` : la méthode que chaque élément expose au Visiteur.",
-      "alt": ["Méthode d'un élément qui reçoit un visiteur et le rappelle avec `this`."],
-      "fact": "Elle tient en une ligne : `visiteur.visiter(this);`."
+      "answer": "ESCAPE",
+      "clue": "« ___ analysis » : le JIT peut éviter d'allouer un objet qui reste local.",
+      "alt": [
+        "Un objet « s'___ » quand une référence sort de la méthode."
+      ],
+      "fact": "L'objet peut alors rester hors du tas."
     },
     {
-      "answer": "CONTEXTE",
-      "clue": "Dans le patron État, l'objet qui garde son état courant et lui délègue chaque action.",
-      "alt": ["Objet dont le comportement change avec l'état qu'il contient."],
-      "fact": "Il expose les mêmes méthodes quel que soit l'état : c'est l'état qui répond."
+      "answer": "CLAIMCHECK",
+      "clue": "Le message porte une clé S3 au lieu du fichier de 200 Mo.",
+      "alt": [
+        "Patron : déposer la charge ailleurs et faire circuler un ticket."
+      ],
+      "fact": "Le nom vient du vestiaire."
     },
     {
-      "answer": "AUTOMATE",
-      "clue": "Machine à états : un feu tricolore en est un, avec ses états et ses passages.",
-      "alt": ["Modèle fait d'états et de transitions, que le patron État traduit en classes."],
-      "fact": "On le dessine avant de le coder : un diagramme d'états suffit."
+      "answer": "TOPIC",
+      "clue": "`consumer.subscribe(List.of(\"orders\"));` : `orders` est un ___.",
+      "alt": [
+        "Canal auquel plusieurs abonnés peuvent s'inscrire."
+      ],
+      "fact": "Kafka le découpe en partitions."
     },
     {
-      "answer": "COPIE",
-      "clue": "Le Memento en garde une : l'état d'un objet à un instant, pour y revenir.",
-      "alt": ["Double de l'état d'un objet, rangé pour pouvoir le restaurer."],
-      "fact": "Elle doit être profonde si l'état contient des listes, sinon elles bougent avec l'original."
+      "answer": "HUB",
+      "clue": "`MessageBus` au centre, tous les services reliés à lui : topologie en ___.",
+      "alt": [
+        "Point central qui relaie les échanges."
+      ],
+      "fact": "Simple à raisonner, mais point de passage obligé."
     },
     {
-      "answer": "GARDIEN",
-      "clue": "Dans le Memento, l'objet qui conserve les sauvegardes sans jamais regarder dedans.",
-      "alt": ["Rôle de celui qui stocke les mementos, comme l'historique d'un éditeur."],
-      "fact": "Le GoF l'appelle « caretaker »."
+      "answer": "KEY",
+      "clue": "`record(\"orders\", orderId, payload)` : `orderId` choisit la partition.",
+      "alt": [
+        "Ce qui identifie une entrée dans une map."
+      ],
+      "fact": "Une même clé garde l'ordre dans une partition."
     },
     {
-      "answer": "MAILLON",
-      "clue": "Dans une chaîne de responsabilité, chaque gestionnaire en est un : il traite ou passe.",
-      "alt": ["Élément d'une chaîne qui connaît seulement le suivant."],
-      "fact": "Si le dernier ne traite pas la demande, elle se perd : on prévoit un cas par défaut."
+      "answer": "BARRIER",
+      "clue": "`new CyclicBarrier(4).await();`",
+      "alt": [
+        "Point où des threads s'attendent tous avant de continuer."
+      ],
+      "fact": "Une barrière cyclique se réutilise, un compte à rebours non."
     },
     {
-      "answer": "REGLE",
-      "clue": "L'Interprète en traduit chacune en classe : `Addition`, `Nombre`, `Variable`…",
-      "alt": ["Élément d'une grammaire, qui dit comment une expression est construite."],
-      "fact": "Une classe par règle : le patron ne convient qu'aux petits langages."
+      "answer": "EROSION",
+      "clue": "Le schéma dit une chose, les imports en disent une autre : « ___ ».",
+      "alt": [
+        "Lente dégradation des règles de conception au fil des commits."
+      ],
+      "fact": "Des tests d'architecture la freinent."
     },
     {
-      "answer": "CROCHET",
-      "clue": "Méthode vide qu'une sous-classe peut redéfinir pour s'insérer dans un algorithme.",
-      "alt": ["Point d'extension facultatif d'une méthode modèle, en anglais « hook »."],
-      "fact": "Contrairement à une étape abstraite, la sous-classe n'est pas obligée de le redéfinir."
+      "answer": "EVENTUAL",
+      "clue": "`POST` puis `GET` renvoie l'ancienne valeur : cohérence ___.",
+      "alt": [
+        "Les répliques finissent par converger, sans délai garanti."
+      ],
+      "fact": "C'est un choix courant des systèmes répartis."
     },
     {
-      "answer": "OPERANDE",
-      "clue": "Dans `2 + 3`, le 2 et le 3 en sont : les valeurs sur lesquelles l'opérateur agit.",
-      "alt": ["Valeur ou sous-expression qu'un nœud d'opération évalue avant de calculer."],
-      "fact": "Dans un arbre d'expression, ce sont les enfants du nœud opérateur."
+      "answer": "INLINE",
+      "clue": "`-XX:+PrintInlining` montre les méthodes que le JIT a choisi d'___.",
+      "alt": [
+        "Remplacer un appel par le corps de la méthode."
+      ],
+      "fact": "C'est une des optimisations les plus payantes."
     },
     {
-      "answer": "ENFANT",
-      "clue": "Dans l'arbre de `(2 + 3) * 4`, le `+` est un ___ du `*`.",
-      "alt": ["Sous-élément d'un nœud, visité ou évalué avant son parent."],
-      "fact": "Le Visiteur descend vers lui en appelant `accept` à son tour."
+      "answer": "SCATTER",
+      "clue": "Premier temps de « ___-gather » : envoyer la demande à tous.",
+      "alt": [
+        "`shards.stream().map(s -> query(s))` : la phase de ___."
+      ],
+      "fact": "La réponse la plus lente fixe la latence totale."
     },
     {
-      "answer": "HISTORIQUE",
-      "clue": "Une pile de mementos : chaque Ctrl+Z en reprend un.",
-      "alt": ["Suite des états passés, gardée pour pouvoir revenir en arrière."],
-      "fact": "Commande et Memento s'y combinent : l'une rejoue, l'autre restaure."
+      "answer": "ENV",
+      "clue": "`System.get___(\"DB_URL\")` lit une variable d'___.",
+      "alt": [
+        "`___:` dans un manifeste Kubernetes."
+      ],
+      "fact": "Douze facteurs : la configuration y vit."
     },
     {
-      "answer": "REFAIRE",
-      "clue": "Après une restauration par Memento, rejouer l'état qu'on vient de quitter.",
-      "alt": ["Action qui annule une annulation."],
-      "fact": "Il demande de garder aussi les états défaits, dans une seconde pile."
+      "answer": "FOLD",
+      "clue": "`events.stream().reduce(empty, State::apply)` : un ___ des événements.",
+      "alt": [
+        "Recalculer un état en repliant une liste sur une valeur."
+      ],
+      "fact": "C'est le cœur de l'event sourcing."
     },
     {
-      "answer": "RECURSIF",
-      "clue": "Le Visiteur et l'Interprète parcourent un arbre de cette façon, nœud après nœud.",
-      "alt": ["Se dit d'un parcours qui descend dans les sous-éléments de la même manière."],
-      "fact": "Une expression `(2 + 3) * 4` s'évalue ainsi : chaque nœud évalue ses enfants."
+      "answer": "BUSY",
+      "clue": "`while (!ready.get()) {}` : attente « ___ », qui brûle le CPU.",
+      "alt": [
+        "État d'un thread qui travaille sans pause."
+      ],
+      "fact": "`Thread.onSpinWait()` l'adoucit."
     },
     {
-      "answer": "NOEUD",
-      "clue": "Dans l'arbre d'une expression, `+` en est un, avec deux opérandes pour enfants.",
-      "alt": ["Élément d'un arbre visité par un Visiteur ou évalué par un Interprète."],
-      "fact": "Chaque type a sa méthode `visiter` dans le Visiteur."
+      "answer": "LEASE",
+      "clue": "Verrou avec durée : sans renouvellement, il expire seul.",
+      "alt": [
+        "`acquire(lock, 10s); renew();`"
+      ],
+      "fact": "Il évite qu'un nœud mort garde un verrou pour toujours."
     },
     {
-      "answer": "MACRO",
-      "clue": "Commande faite d'autres commandes : on la sauvegarde et la rejoue d'un bloc.",
-      "alt": ["Suite d'actions rejouée d'un coup, souvent annulée d'un seul Ctrl+Z."],
-      "fact": "Annuler une macro revient à annuler ses commandes dans l'ordre inverse."
+      "answer": "IDENTITY",
+      "clue": "`a == b` teste l'___, pas l'égalité de contenu.",
+      "alt": [
+        "Ce qui distingue une entité d'un objet valeur."
+      ],
+      "fact": "Deux jumeaux ont les mêmes traits, pas la même."
     },
     {
-      "answer": "FILTRE",
-      "clue": "Ceux des servlets Java forment une chaîne : chacun traite la requête puis la passe.",
-      "alt": ["Maillon qui examine ou modifie une requête avant de la transmettre."],
-      "fact": "`chain.doFilter(requete, reponse)` passe au suivant."
+      "answer": "ENVELOPE",
+      "clue": "`{ \"meta\": {\"id\": …}, \"payload\": {…} }` : la partie autour du message.",
+      "alt": [
+        "Métadonnées qui accompagnent un message sans le modifier."
+      ],
+      "fact": "On y met l'identifiant, la date et la trace."
     },
     {
-      "answer": "JETON",
-      "clue": "L'Interprète lit `2 + 3` en trois : le nombre, l'opérateur, le nombre.",
-      "alt": ["Plus petit morceau d'une expression : mot, nombre ou symbole."],
-      "fact": "On découpe d'abord le texte en jetons, puis on construit l'arbre."
+      "answer": "PORTS",
+      "clue": "« ___ and Adapters » : l'architecture hexagonale.",
+      "alt": [
+        "Au pluriel : les interfaces du cœur vers l'extérieur."
+      ],
+      "fact": "Ils appartiennent au domaine."
+    },
+    {
+      "answer": "NIL",
+      "clue": "En Go ou Ruby, la valeur qui signifie « rien » (3 lettres).",
+      "alt": [
+        "`if err != ___ { return err }`"
+      ],
+      "fact": "Java l'appelle `null`."
+    },
+    {
+      "answer": "STAMPEDE",
+      "clue": "Clé expirée, 1 000 requêtes frappent la base en même temps.",
+      "alt": [
+        "« Cache ___ » : tous recalculent ensemble."
+      ],
+      "fact": "Un verrou par clé ou un TTL aléatoire l'évitent."
+    },
+    {
+      "answer": "ENDPOINT",
+      "clue": "`GET /orders/{id}` en est un, d'une API.",
+      "alt": [
+        "Adresse où un service répond à une opération."
+      ],
+      "fact": "Spring Boot Actuator en expose plusieurs."
+    },
+    {
+      "answer": "LINEAR",
+      "clue": "Lecture qui voit toujours la dernière écriture : cohérence ___ (abrégé).",
+      "alt": [
+        "`O(n)` : une complexité ___."
+      ],
+      "fact": "La linéarisabilité coûte de la latence."
+    },
+    {
+      "answer": "ASIDE",
+      "clue": "`v = cache.get(k); if (v == null) v = db.load(k);` : stratégie « cache-___ ».",
+      "alt": [
+        "Le code de l'application remplit le cache lui-même."
+      ],
+      "fact": "Le cache ne contient que ce qui est demandé."
+    },
+    {
+      "answer": "PERSISTENCE",
+      "clue": "`@Entity` et `EntityManager` relèvent de la couche de ___.",
+      "alt": [
+        "Conservation des données au-delà de la vie du programme."
+      ],
+      "fact": "JPA en est la norme Java."
+    },
+    {
+      "answer": "STRONG",
+      "clue": "`readPreference=primary` pour exiger une cohérence ___ (anglais).",
+      "alt": [
+        "Toute lecture voit l'écriture précédente."
+      ],
+      "fact": "Elle s'oppose à la cohérence à terme."
+    },
+    {
+      "answer": "EXPORTS",
+      "clue": "`module shop { ___ com.shop.api; }`",
+      "alt": [
+        "Directive Java qui ouvre un package aux autres modules."
+      ],
+      "fact": "Le reste reste caché, même s'il est `public`."
+    },
+    {
+      "answer": "CAP",
+      "clue": "Coupure réseau : il faut choisir cohérence ou disponibilité (sigle).",
+      "alt": [
+        "Théorème de Brewer en trois lettres."
+      ],
+      "fact": "Le choix ne se pose qu'en cas de partition."
+    },
+    {
+      "answer": "DEDUPE",
+      "clue": "`if (seen.add(msg.id()))` traiter : on ___ les messages (abrégé).",
+      "alt": [
+        "Écarter les messages reçus deux fois."
+      ],
+      "fact": "Sans lui, une livraison « au moins une fois » double les effets."
+    },
+    {
+      "answer": "RECORDS",
+      "clue": "Au pluriel, les types Java immuables déclarés en une ligne.",
+      "alt": [
+        "`consumer.poll()` renvoie des ___ Kafka."
+      ],
+      "fact": "Ils sont apparus avec Java 16."
+    },
+    {
+      "answer": "ADVICE",
+      "clue": "`@Around(\"execution(* *(..))\")` définit le code d'un ___.",
+      "alt": [
+        "En AOP, le code exécuté au point de coupe."
+      ],
+      "fact": "`@Before` et `@After` en sont d'autres formes."
+    },
+    {
+      "answer": "UPCASTING",
+      "clue": "`if (e.version == 1) e = addCurrency(e);` avant relecture.",
+      "alt": [
+        "Transformer un vieil événement vers le format récent à la lecture."
+      ],
+      "fact": "Les événements écrits ne se réécrivent pas."
+    },
+    {
+      "answer": "DAG",
+      "clue": "Sigle : graphe orienté sans cycle, comme l'arbre des commits.",
+      "alt": [
+        "`build -> test -> deploy` sans retour : un ___."
+      ],
+      "fact": "Les outils de build s'en servent pour ordonner les tâches."
     }
+  ],
+  "layout": [
+    "0 1 down CAS",
+    "2 0 across ESCAPE",
+    "0 1 across CLAIMCHECK",
+    "5 8 down TOPIC",
+    "0 7 down HUB",
+    "0 10 down KEY",
+    "6 6 down BARRIER",
+    "11 6 across EROSION",
+    "2 0 down EVENTUAL",
+    "16 0 across INLINE",
+    "11 9 down SCATTER",
+    "1 10 across ENV",
+    "4 10 down FOLD",
+    "2 7 across BUSY",
+    "9 0 across LEASE",
+    "14 5 across IDENTITY",
+    "18 0 across ENVELOPE",
+    "17 7 across PORTS",
+    "16 4 down NIL",
+    "7 4 across STAMPEDE",
+    "7 11 down ENDPOINT",
+    "12 1 across LINEAR",
+    "12 5 down ASIDE",
+    "2 4 down PERSISTENCE",
+    "5 7 across STRONG",
+    "4 0 across EXPORTS",
+    "2 2 down CAP",
+    "13 7 down DEDUPE",
+    "9 6 across RECORDS",
+    "13 0 down ADVICE",
+    "6 2 down UPCASTING",
+    "14 0 across DAG"
   ]
 }

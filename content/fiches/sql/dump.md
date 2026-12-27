@@ -2,7 +2,7 @@
 mot: DUMP
 titre: Dump
 niveau: 1
-voir_aussi: [SAUVEGARDE, MIGRATION, SCHEMA]
+voir_aussi: [MIGRATION, SCHEMA]
 docs:
   - titre: Documentation SQLite – L'outil en ligne de commande
     url: https://www.sqlite.org/cli.html#converting_an_entire_database_to_a_text_file

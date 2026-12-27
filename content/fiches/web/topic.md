@@ -2,7 +2,7 @@
 mot: TOPIC
 titre: Topic
 niveau: 3
-voir_aussi: [KAFKA, PRODUCTEUR, LECTEUR]
+voir_aussi: [KAFKA]
 docs:
   - titre: Apache Kafka – Concepts
     url: https://kafka.apache.org/documentation/#intro_concepts_and_terms

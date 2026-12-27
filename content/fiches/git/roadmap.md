@@ -2,7 +2,7 @@
 mot: "ROADMAP"
 titre: "Feuille de route"
 niveau: 1
-voir_aussi: ["MILESTONE"]
+voir_aussi: [ITERATION]
 docs:
   - titre: "Documentation GitHub – Feuille de route"
     url: https://docs.github.com/en/issues/tracking-your-work-with-issues

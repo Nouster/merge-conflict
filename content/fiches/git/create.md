@@ -2,7 +2,7 @@
 mot: "CREATE"
 titre: "git switch --create"
 niveau: 1
-voir_aussi: ["SWITCH", "BRANCHE"]
+voir_aussi: [SWITCH, BRANCH]
 docs:
   - titre: "Documentation Git – git switch --create"
     url: https://git-scm.com/docs/git-switch

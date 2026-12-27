@@ -2,7 +2,7 @@
 mot: FOREIGN
 titre: FOREIGN
 niveau: 1
-voir_aussi: [JOINTURE]
+voir_aussi: [SELECT]
 docs:
   - titre: Documentation PostgreSQL – contraintes
     url: https://www.postgresql.org/docs/current/ddl-constraints.html

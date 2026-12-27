@@ -4,120 +4,77 @@
   "title": "Chasser les tests instables",
   "branch": "fix/instables",
   "seed": 1,
-  "dense": true,
   "mystery": {
     "answer": "FLAKY",
-    "clue": "Se dit d'un test qui passe ou échoue au hasard, sans que le code ait changé.",
-    "fact": "Chez Google, environ 1,5 % des exécutions de tests seraient touchées par ce problème."
+    "clue": "`1 ___, 41 passed` : Playwright a dû rejouer un test pour le voir vert.",
+    "fact": "Un test instable est pire qu'un test absent quand l'équipe prend l'habitude d'ignorer le rouge."
   },
   "words": [
-    {
-      "answer": "ATTENTE",
-      "clue": "Explicite, elle guette un état précis ; fixe, elle espère que trois secondes suffiront.",
-      "alt": ["En test d'interface, celle d'un élément visible remplace avantageusement une pause fixe."],
-      "fact": "Playwright en fait une automatique avant chaque clic : l'élément doit être prêt."
-    },
-    {
-      "answer": "SLEEP",
-      "clue": "`Thread.___(2000)` dans un test : une pause fixe, trop courte ici, trop longue là.",
-      "alt": ["Pause d'une durée fixe, souvent à l'origine des tests instables."],
-      "fact": "Elle rend la suite lente partout et ne règle rien sur une machine chargée."
-    },
-    {
-      "answer": "QUARANTAINE",
-      "clue": "Mettre un test instable à l'écart, sans bloquer la CI, le temps de le réparer.",
-      "alt": ["Zone d'isolement pour les tests peu fiables, avec un ticket pour chacun."],
-      "fact": "Sans date de sortie, elle devient un cimetière de tests oubliés."
-    },
-    {
-      "answer": "RETRY",
-      "clue": "Relancer un test qui a échoué : ça masque l'instabilité, ça ne la corrige pas.",
-      "alt": ["Nouvelle tentative automatique d'un test raté."],
-      "fact": "Playwright le propose avec `retries: 2` et marque « flaky » un test réussi au deuxième essai."
-    },
-    {
-      "answer": "SELECTEUR",
-      "clue": "`getByRole('button')` plutôt que `div > span:nth-child(3)` : un ___ robuste.",
-      "alt": ["Expression qui désigne un élément de la page dans un test d'interface."],
-      "fact": "S'appuyer sur ce que voit l'utilisateur (rôle, texte) casse moins qu'une position dans la page."
-    },
-    {
-      "answer": "CLOCK",
-      "clue": "`___.fixed(…)` : en Java, l'heure figée qu'on injecte pour des tests stables.",
-      "alt": ["Classe de `java.time` qu'on passe en paramètre au lieu d'appeler `now()`."],
-      "fact": "Avec elle, un test lancé à minuit ne change plus de jour en cours de route."
-    },
-    {
-      "answer": "HASARD",
-      "clue": "Source d'instabilité quand un test tire des données sans point de départ fixe.",
-      "alt": ["Ce qui rend un résultat imprévisible d'une exécution à l'autre."],
-      "fact": "On le garde pour explorer, mais on doit toujours pouvoir rejouer le même tirage."
-    },
-    {
-      "answer": "FUSEAU",
-      "clue": "Test vert à Paris, rouge sur le serveur de CI réglé en UTC : la faute au ___ horaire.",
-      "alt": ["Réglage d'heure propre à une région, qui change la date affichée."],
-      "fact": "On le fixe dans les tests, ou on travaille en `Instant`, qui n'en dépend pas."
-    },
-    {
-      "answer": "LOCALE",
-      "clue": "`String.format(\"%.2f\", 3.5)` donne « 3,50 » en France : la ___ change le résultat.",
-      "alt": ["Réglage de langue et de pays qui change le format des nombres et des dates."],
-      "fact": "On peut la fixer pour toute la JVM avec `-Duser.language=fr -Duser.country=FR`."
-    },
-    {
-      "answer": "COURSE",
-      "clue": "Condition de ___ : deux fils d'exécution, et le résultat dépend de qui arrive en premier.",
-      "alt": ["Bug de concurrence où l'ordre d'exécution change le résultat."],
-      "fact": "Elle peut passer mille fois en local et échouer une fois sur la CI."
-    },
-    {
-      "answer": "PARALLELE",
-      "clue": "Lancer les tests en ___ va plus vite, mais révèle ceux qui partagent un état.",
-      "alt": ["Exécution simultanée de plusieurs tests, sur plusieurs fils ou processus."],
-      "fact": "JUnit 5 l'active avec `junit.jupiter.execution.parallel.enabled=true`."
-    },
-    {
-      "answer": "RESIDU",
-      "clue": "Donnée laissée en base par un test précédent, qui fait échouer le suivant.",
-      "alt": ["Trace oubliée par un test qui ne nettoie pas derrière lui."],
-      "fact": "Le test fautif passe toujours : c'est son voisin qui échoue, selon l'ordre d'exécution."
-    },
-    {
-      "answer": "GRAINE",
-      "clue": "L'afficher quand un test aléatoire échoue permet de rejouer exactement le même cas.",
-      "alt": ["Valeur initiale qui fixe toute la suite d'un générateur pseudo-aléatoire."],
-      "fact": "jqwik et JUnit l'affichent dans le message d'échec, prête à être recopiée."
-    },
-    {
-      "answer": "ALEATOIRE",
-      "clue": "Ordre ___ des tests : JUnit peut les mélanger pour révéler leurs dépendances cachées.",
-      "alt": ["Se dit d'un tirage imprévisible, utile pour débusquer des tests liés entre eux."],
-      "fact": "`@TestMethodOrder(MethodOrderer.Random.class)` mélange les tests d'une classe."
-    },
-    {
-      "answer": "AFTEREACH",
-      "clue": "Méthode qui remet tout à zéro après chaque test : sans elle, les résidus s'accumulent.",
-      "alt": ["Annotation JUnit d'une méthode de nettoyage lancée à la fin de chaque test."],
-      "fact": "Elle tourne même quand le test échoue : idéal pour effacer ce qu'il a créé."
-    },
-    {
-      "answer": "CAUSE",
-      "clue": "D'un test instable, elle est souvent l'heure, l'ordre, le réseau ou un état partagé.",
-      "alt": ["L'origine réelle du problème, à trouver avant d'appliquer un correctif."],
-      "fact": "Relancer le test jusqu'au vert ne la supprime pas."
-    },
-    {
-      "answer": "DEBUG",
-      "clue": "Test instable : on le relance cent fois, journaux activés. Une séance de ___.",
-      "alt": ["Chercher et corriger la raison d'un défaut."],
-      "fact": "`@RepeatedTest(100)` aide à faire réapparaître un échec rare pour l'examiner."
-    },
-    {
-      "answer": "HYPOTHESE",
-      "clue": "« Il échoue seulement après tel autre test » : on la vérifie en changeant l'ordre.",
-      "alt": ["Explication supposée d'un bug, que l'on confirme ou rejette par une expérience."],
-      "fact": "Pour un test instable, en noter plusieurs et les éliminer une à une fait gagner du temps."
-    }
+    {"answer": "HYPOTHESIS", "clue": "`from ___ import given, strategies as st`", "alt": ["`Falsifying example: test_tri(xs=[0, 0])` : sortie de quelle librairie Python ?"], "fact": "Quand un cas échoue, l'outil le réduit à l'exemple le plus simple avant de l'afficher."},
+    {"answer": "CSVSOURCE", "clue": "`@ParameterizedTest @___({\"1, un\", \"2, deux\"})`", "alt": ["`@___(value = \"Paris;75\", delimiter = ';')` : des cas en ligne dans l'annotation."], "fact": "Avec cette annotation JUnit, des apostrophes simples protègent une valeur qui contient une virgule."},
+    {"answer": "STRESS", "clue": "`___-ng --cpu 8` pendant `npm test` : affamer la machine révèle les courses.", "alt": ["`k6 run --vus 5000 rupture.js` : pousser au-delà des limites, un ___ test."], "fact": "Charger la machine pendant la suite fait souvent apparaître des courses invisibles sur un poste au repos."},
+    {"answer": "AWAIT", "clue": "`___ expect(page.getByRole('alert')).toBeVisible();`", "alt": ["`const r = ___ fetch(url);` : sans ce mot, `r.status` vaut `undefined`."], "fact": "Oublié devant une assertion Playwright, il laisse le test continuer avant le résultat."},
+    {"answer": "JACOCO", "clue": "`mvn ___:prepare-agent test ___:report` : rapport dans `target/site/___/`.", "alt": ["`<artifactId>___-maven-plugin</artifactId>` : mesure la couverture Java."], "fact": "Cet outil instrumente le bytecode à la volée grâce à un agent Java, sans toucher aux sources."},
+    {"answer": "FORK", "clue": "`<___Count>4</___Count>` : Surefire lance quatre JVM de test.", "alt": ["Gradle : `___Every = 1` recrée une JVM après chaque classe de test."], "fact": "Des JVM séparées isolent les champs statiques, mais pas la base de données ni les fichiers."},
+    {"answer": "SELECTOR", "clue": "`await page.waitFor___('.toast');` : patienter jusqu'à l'élément du DOM.", "alt": ["`page.$eval(___, el => el.textContent)` : le 1er argument, par exemple `'#total'`."], "fact": "Un chemin CSS qui dépend de la mise en page casse au moindre changement de style."},
+    {"answer": "ZONE", "clue": "`Clock.fixed(instant, ___Id.of(\"UTC\"))` : figer aussi le fuseau.", "alt": ["`LocalDate.now(___Id.of(\"Europe/Paris\"))` : un fuseau explicite, pas celui de la CI."], "fact": "Un serveur d'intégration est souvent réglé sur UTC, contrairement au poste du développeur."},
+    {"answer": "STALL", "clue": "`> :test 87% EXECUTING, build ___ed: no output for 20 min`", "alt": ["`WARN download ___ed, retrying` : le téléchargement des navigateurs n'avance plus."], "fact": "Un délai maximal par étape évite qu'un job bloqué occupe un runner pendant des heures."},
+    {"answer": "LENIENT", "clue": "`___().when(repo.byId(1)).thenReturn(ada);` : pas d'`UnnecessaryStubbingException`.", "alt": ["`@MockitoSettings(strictness = Strictness.___)` : tolérer les stubs inutilisés."], "fact": "Mockito permet d'assouplir un seul stubbing, ce qui évite de relâcher toute la classe."},
+    {"answer": "FITNESS", "clue": "ArchUnit en CI : une règle qui protège l'architecture est une « ___ function ».", "alt": ["`// ___ function : p95 < 200 ms, vérifié à chaque build` (architecture évolutive)"], "fact": "L'expression vient des algorithmes génétiques, où elle note la qualité d'une solution."},
+    {"answer": "SERIALIZER", "clue": "`expect.addSnapshot___(masqueDates);` : stabiliser les snapshots Jest.", "alt": ["`class DateIso extends Std___<Instant>` : figer le format JSON des dates avec Jackson."], "fact": "Remplacer les identifiants et les dates à l'écriture d'un snapshot évite des différences à chaque exécution."},
+    {"answer": "PAYLOAD", "clue": "`request.post('/users', { data: ___ })` : le corps utile, en jargon HTTP.", "alt": ["`413 ___ Too Large` : le test envoie un corps trop gros."], "fact": "Le terme vient du transport : c'est la charge qui rapporte de l'argent, par opposition au carburant."},
+    {"answer": "FIND", "clue": "`await screen.___ByText('Merci')` : patienter au lieu d'échouer tout de suite.", "alt": ["`users.stream().filter(actif).___Any()` : l'élément renvoyé peut varier."], "fact": "Dans Testing Library, cette famille de requêtes renvoie une promesse et réessaie jusqu'au délai."},
+    {"answer": "SCOPE", "clue": "`@pytest.fixture(___=\"module\")` : ressource partagée, état qui fuit.", "alt": ["`test.extend({ db: [creer, { ___: 'worker' }] })` : durée de vie Playwright."], "fact": "Plus une fixture vit longtemps, plus un test risque de voir les traces du précédent."},
+    {"answer": "SESSIONS", "clue": "`nox --___ lint tests` : ne lancer que ces deux environnements isolés.", "alt": ["Vert seul, rouge en suite : des ___ utilisateur restent ouvertes entre les tests."], "fact": "Playwright peut enregistrer une connexion dans un fichier d'état et la réutiliser dans les tests."},
+    {"answer": "SUM", "clue": "`IntStream.of(1, 2, 3).___()` renvoie `6`.", "alt": ["`DoubleStream.of(0.1, 0.2).___()` : comparez le résultat avec une tolérance."], "fact": "En virgule flottante, additionner les mêmes nombres dans un autre ordre peut changer le résultat."},
+    {"answer": "NOW", "clue": "`jest.setSystemTime(noel)` fige ce que renvoie `Date.___()`.", "alt": ["`Instant.___(clock)` au lieu de l'horloge système : test reproductible."], "fact": "Injecter une horloge dans le code évite d'avoir à truquer le temps de toute la machine."},
+    {"answer": "OBVIOUS", "clue": "TDD de Kent Beck : taper `return a + b;` d'emblée, c'est « ___ Implementation ».", "alt": ["« Fake It », « Triangulate » et « ___ Implementation » : trois voies vers le vert."], "fact": "Kent Beck conseille de revenir à de plus petits pas dès qu'une solution évidente échoue."},
+    {"answer": "ROW", "clue": "`expected 1 ___ but found 2` : la table n'a pas été nettoyée après le test.", "alt": ["`page.getByRole('___', { name: 'Ada' })` : cibler une ligne de tableau."], "fact": "Sans ORDER BY, une base ne garantit pas l'ordre des lignes renvoyées."},
+    {"answer": "SATURATION", "clue": "SRE de Google, quatre signaux dorés : latency, traffic, errors et ___.", "alt": ["`Connection is not available` sous charge : symptôme de ___ du pool."], "fact": "La latence grimpe souvent bien avant qu'une ressource soit occupée à cent pour cent."},
+    {"answer": "HASSIZE", "clue": "`assertThat(liste).___(3);` : AssertJ exige trois éléments.", "alt": ["Hamcrest : `assertThat(users, ___(2));`"], "fact": "Cette assertion affiche le contenu de la collection en cas d'échec, pas seulement un nombre."},
+    {"answer": "NANOS", "clue": "`System.___Time()` : mesurer une durée sans craindre un réglage de l'horloge.", "alt": ["`Duration.ofMillis(1).to___()` vaut `1_000_000`."], "fact": "La valeur brute de ce compteur Java n'a pas de sens seule : seule la différence compte."},
+    {"answer": "STEPOVER", "clue": "VS Code, touche F10 : commande `workbench.action.debug.___`.", "alt": ["`Debugger.___` (DevTools) : avancer sans entrer dans la fonction appelée."], "fact": "Un point d'arrêt placé dans la fonction survolée interrompt quand même l'exécution."},
+    {"answer": "OFFSET", "clue": "`SELECT * FROM t ORDER BY id LIMIT 10 ___ 20;`", "alt": ["`kafka-consumer-groups --reset-___s --to-earliest` : rejouer les messages."], "fact": "Une pagination par décalage saute ou répète des lignes si des données arrivent entre deux pages."},
+    {"answer": "HOST", "clue": "`could not translate ___ name \"db\"` : le test ne joint pas la base.", "alt": ["`postgres.get___()` : Testcontainers donne l'adresse où joindre la base."], "fact": "Avec Docker, l'adresse d'un conteneur change selon la machine : mieux vaut la demander que la coder."},
+    {"answer": "HASH", "clue": "`new ___Map<>()` : ordre d'itération non garanti, assertion instable.", "alt": ["`PYTHON___SEED=0` : fige l'ordre des `set` de chaînes entre deux runs."], "fact": "Python change par défaut l'empreinte des chaînes à chaque lancement pour gêner certaines attaques."},
+    {"answer": "SALT", "clue": "`BCrypt.gen___()` : deux résultats différents pour un même mot de passe.", "alt": ["`pbkdf2_sha256$600000$___$clé` : la partie aléatoire stockée par Django."], "fact": "On ne compare jamais deux empreintes de mot de passe : on vérifie le mot de passe contre l'empreinte."},
+    {"answer": "SANDBOX", "clue": "`<iframe ___=\"allow-scripts\">` : attribut qui bride la page embarquée.", "alt": ["`chromium.launch({ args: ['--no-___'] })` : réglage risqué vu en CI Docker."], "fact": "Ce mot désigne à l'origine le bac à sable où un enfant joue sans abîmer le reste du jardin."},
+    {"answer": "STORY", "clue": "CSF : `export const Vide: ___ = { args: { items: [] } };`", "alt": ["« En tant que client, je veux payer » et ses `Given/When/Then` : une user ___."], "fact": "Un exemple de composant écrit pour Storybook peut aussi servir de point de départ à un test."},
+    {"answer": "VISITOR", "clue": "`<R> R accept(___<R> v);` : double dispatch pour parcourir un AST.", "alt": ["`Files.walkFileTree(tmp, new SimpleFile___<>() {…})` : vider un dossier."], "fact": "Les outils de mutation et les linters parcourent souvent le code avec ce patron de conception."},
+    {"answer": "MATCHERS", "clue": "`import static org.mockito.Argument___.anyString;`", "alt": ["`InvalidUseOf___Exception` : `any()` mêlé à une valeur brute."], "fact": "Mockito empile ces critères en interne : d'où des erreurs qui surgissent parfois au test suivant."}
+  ],
+  "layout": [
+    "8 3 across HYPOTHESIS",
+    "0 9 down CSVSOURCE",
+    "0 5 down STRESS",
+    "1 1 across AWAIT",
+    "0 1 down JACOCO",
+    "5 0 across FORK",
+    "0 5 across SELECTOR",
+    "16 9 across ZONE",
+    "13 8 across STALL",
+    "0 7 down LENIENT",
+    "14 0 across FITNESS",
+    "8 12 down SERIALIZER",
+    "6 4 down PAYLOAD",
+    "5 0 down FIND",
+    "14 5 down SCOPE",
+    "16 0 across SESSIONS",
+    "16 0 down SUM",
+    "7 0 across NOW",
+    "8 6 down OBVIOUS",
+    "5 2 down ROW",
+    "8 10 down SATURATION",
+    "10 1 down HASSIZE",
+    "12 3 down NANOS",
+    "4 5 across STEPOVER",
+    "0 11 down OFFSET",
+    "3 0 across HOST",
+    "8 8 down HASH",
+    "0 3 down SALT",
+    "12 1 across SANDBOX",
+    "6 6 across STORY",
+    "10 6 across VISITOR",
+    "18 0 across MATCHERS"
   ]
 }

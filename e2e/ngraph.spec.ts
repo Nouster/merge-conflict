@@ -30,12 +30,12 @@ test("états des voisines, toast sans spoiler, ≠ vers « Ne pas confondre »",
   await expect(locked).toHaveCount(1);
   await expect(locked).toContainText("???");
   await expect(locked).toContainText("à trouver dans feature/git · niveau");
-  await expect(sec).not.toContainText("BISECT");
+  await expect(sec).not.toContainText("BACKPORT");
   await locked.click();
   const toast = page.locator(".nv-toast");
   await expect(toast).toHaveAttribute("role", "status");
   await expect(toast).toContainText("Trouve-la en jouant : feature/git · niveau");
-  await expect(toast).not.toContainText("BISECT");
+  await expect(toast).not.toContainText("BACKPORT");
   await expect(toast).toHaveCount(0, { timeout: 4000 });
   // pas de merge tant qu'une voisine manque
   await expect(sec.locator(".nv-mrow")).toHaveCount(0);
@@ -65,7 +65,7 @@ test("$ git checkout : la voisine s'ouvre, « ‹ git checkout - » revient", as
 
 test("toutes les voisines débloquées : merge dans HEAD une fois, avec son son", async ({ page }) => {
   await seedSound(page);
-  await seed(page, { git: ["REVERT", "RESET", "CHERRYPICK", "BISECT"] });
+  await seed(page, { git: ["REVERT", "RESET", "CHERRYPICK", "BACKPORT"] });
   await openRevert(page);
   const sec = page.locator(".ngraph");
   await expect(sec.locator(".nv-cnt")).toHaveText("3/3 débloquées");

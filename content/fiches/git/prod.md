@@ -2,7 +2,7 @@
 mot: PROD
 titre: Production
 niveau: 2
-voir_aussi: [DEPLOY, RELEASE, TAG, HOTFIX]
+voir_aussi: [DEPLOYMENT, RELEASE, TAG, HOTFIX]
 docs:
   - titre: Atlassian – Environnements de déploiement
     url: https://www.atlassian.com/fr/continuous-delivery/continuous-deployment

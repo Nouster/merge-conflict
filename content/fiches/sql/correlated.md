@@ -2,7 +2,7 @@
 mot: CORRELATED
 titre: CORRELATED
 niveau: 2
-voir_aussi: [SOUSREQUETE, EXISTS, JOINTURE]
+voir_aussi: [EXISTS]
 docs:
   - titre: Documentation PostgreSQL – Expressions de sous-requête
     url: https://www.postgresql.org/docs/current/functions-subquery.html

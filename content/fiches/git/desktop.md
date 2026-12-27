@@ -2,7 +2,7 @@
 mot: "DESKTOP"
 titre: "GitHub Desktop"
 niveau: 1
-voir_aussi: ["CLI", "GITHUB"]
+voir_aussi: [CLI, GITHUB]
 docs:
   - titre: "Documentation GitHub – GitHub Desktop"
     url: https://docs.github.com/en/desktop/overview/about-github-desktop

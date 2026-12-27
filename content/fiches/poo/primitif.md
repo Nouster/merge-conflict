@@ -2,7 +2,7 @@
 mot: PRIMITIF
 titre: Type primitif
 niveau: 2
-voir_aussi: [TYPE, INT, BOOLEEN, REFERENCE]
+voir_aussi: [TYPE, INT, BOOLEAN, REFERENCE]
 docs:
   - titre: The Java Tutorials – Types de données primitifs
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html

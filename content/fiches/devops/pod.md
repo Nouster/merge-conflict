@@ -2,7 +2,7 @@
 mot: POD
 titre: Pod
 niveau: 3
-voir_aussi: [KUBERNETES, CONTENEUR, SIDECAR, PROBE]
+voir_aussi: [PROBE]
 docs:
   - titre: Documentation Kubernetes – Pods
     url: https://kubernetes.io/fr/docs/concepts/workloads/pods/

@@ -2,7 +2,7 @@
 mot: JAVADOC
 titre: Javadoc
 niveau: 1
-voir_aussi: [JDK, METHODE, PARAMETRE]
+voir_aussi: [JDK, METHOD, PARAMETER]
 docs:
   - titre: Documentation Java – Outil javadoc
     url: https://docs.oracle.com/en/java/javase/21/javadoc/javadoc.html

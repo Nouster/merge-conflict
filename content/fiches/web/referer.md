@@ -2,7 +2,7 @@
 mot: REFERER
 titre: En-tête Referer
 niveau: 2
-voir_aussi: [ENTETE, LIEN, NAVIGATEUR]
+voir_aussi: []
 docs:
   - titre: MDN – Referer
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Referer

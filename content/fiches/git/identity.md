@@ -2,7 +2,7 @@
 mot: "IDENTITY"
 titre: "Identité Git"
 niveau: 1
-voir_aussi: ["EMAIL", "CONFIG"]
+voir_aussi: [EMAIL, CONFIG]
 docs:
   - titre: "Documentation Git – Identité Git"
     url: https://git-scm.com/docs/gittutorial

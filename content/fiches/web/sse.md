@@ -2,7 +2,7 @@
 mot: SSE
 titre: Server-Sent Events
 niveau: 3
-voir_aussi: [STREAMING, WEBSOCKET, DATA]
+voir_aussi: [STREAMING, DATA]
 docs:
   - titre: MDN – Utiliser les évènements envoyés par le serveur
     url: https://developer.mozilla.org/fr/docs/Web/API/Server-sent_events/Using_server-sent_events

@@ -2,7 +2,7 @@
 mot: READ
 titre: READ
 niveau: 1
-voir_aussi: ["SELECT", "ISOLATION", "TRANSACTION"]
+voir_aussi: [SELECT]
 docs:
   - titre: "Documentation PostgreSQL – SET TRANSACTION"
     url: https://www.postgresql.org/docs/current/sql-set-transaction.html

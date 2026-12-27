@@ -5,45 +5,45 @@
   "grid": 2,
   "title": "Sous le capot",
   "branch": "docs/interne",
-  "dense": true,
-  "width": 12,
-  "height": 15,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
     "answer": "SNAPSHOT",
     "clue": "Photo complète du projet à un instant : Git la compose d'objets liés entre eux.",
     "fact": "Git ne stocke pas des différences : chaque commit pointe vers un instantané complet.",
     "cells": [
       [
+        13,
+        1
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        0,
+        1
+      ],
+      [
         5,
         10
       ],
       [
-        14,
+        8,
         6
-      ],
-      [
-        5,
-        2
-      ],
-      [
-        9,
-        3
-      ],
-      [
-        0,
-        9
-      ],
-      [
-        1,
-        6
-      ],
-      [
-        0,
-        4
-      ],
-      [
-        7,
-        7
       ]
     ]
   },
@@ -53,216 +53,392 @@
       "dir": "across",
       "row": 0,
       "col": 0,
-      "answer": "MIRROR",
-      "clue": "`git clone --___ <url>`",
+      "answer": "GHES",
+      "clue": "`$ gh auth login --hostname ___.corp`",
       "alt": [
-        "`git push --___ <url>`"
+        "`# GitHub Enterprise Server\nGH_HOST=___.exemple.com`"
       ],
-      "fact": "Un `push --mirror` écrase tout ce qui existe à destination."
+      "fact": "GHES est la version de GitHub que l'entreprise héberge elle-même."
     },
     {
-      "number": 4,
+      "number": 6,
       "dir": "across",
       "row": 1,
-      "col": 6,
-      "answer": "HASH",
-      "clue": "`git ___-object README.md`",
+      "col": 3,
+      "answer": "AUTHORDATE",
+      "clue": "`git log --___-order`",
       "alt": [
-        "`git cat-file -t <___>`"
+        "`$ git log --format=%aI\n# %aI = ___`"
       ],
-      "fact": "Deux fichiers au contenu identique ont le même hash : Git ne les stocke qu'une fois."
+      "fact": "La date d'auteur survit à un rebase, pas la date de validation."
     },
     {
       "number": 7,
       "dir": "across",
       "row": 3,
       "col": 0,
-      "answer": "UPSTREAM",
-      "clue": "`git push --set-___ origin main`",
+      "answer": "SOFT",
+      "clue": "`$ git reset --___ HEAD~1\n$ git status -s\nM  app.js`",
       "alt": [
-        "`git branch --set-___-to=origin/main`"
+        "`git reset --___ a1b2c3d`"
       ],
-      "fact": "Une fois l'upstream défini, un simple `git pull` ou `git push` sait quelle branche distante viser."
+      "fact": "Ce mode ne touche ni à l'index ni aux fichiers."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "across",
-      "row": 5,
-      "col": 1,
-      "answer": "BARE",
-      "clue": "`git init --___ depot.git`",
+      "row": 3,
+      "col": 5,
+      "answer": "UNPACK",
+      "clue": "`git ___-objects < pack-a1b2.pack`",
       "alt": [
-        "`$ git config core.___\ntrue`"
+        "`$ git ___-file -p a1b2`"
       ],
-      "fact": "Il est identique au contenu du dossier `.git` d'un dépôt ordinaire."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 5,
-      "col": 7,
-      "answer": "LOOSE",
-      "clue": "`git config core.___Compression 1`",
-      "alt": [
-        "`git config core.___Compression 9`"
-      ],
-      "fact": "Un dépôt qui en a trop devient lent : `git gc` les regroupe."
+      "fact": "`git unpack-objects` redéplie un paquet en objets isolés."
     },
     {
       "number": 11,
       "dir": "across",
-      "row": 7,
-      "col": 0,
-      "answer": "CONFIG",
-      "clue": "`git ___ --global user.name \"Ada\"`",
+      "row": 5,
+      "col": 1,
+      "answer": "EXPIRE",
+      "clue": "`$ git reflog ___ --all --dry-run`",
       "alt": [
-        "`$ cat .git/___\n[core]\n    bare = false`"
+        "`git gc --prune=now\ngit reflog ___ --all`"
       ],
-      "fact": "Trois niveaux se superposent, système, global et dépôt : le plus proche du dépôt l'emporte."
+      "fact": "Faire expirer le reflog retire le filet de sécurité : prudence."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 9,
-      "col": 3,
-      "answer": "PICKAXE",
-      "clue": "`git log -S\"tva\" --___-all`",
+      "row": 6,
+      "col": 6,
+      "answer": "SUBTREE",
+      "clue": "`git ___ add -P lib url main`",
       "alt": [
-        "`git log -S\"tva[0-9]\" --___-regex`"
+        "`git ___ pull --prefix=lib url main`"
       ],
-      "fact": "`-G` fait la même chose avec une expression régulière."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 11,
-      "col": 0,
-      "answer": "FETCH",
-      "clue": "`git ___ origin\ngit merge origin/main`",
-      "alt": [
-        "`$ ls .git\n____HEAD  HEAD  config`"
-      ],
-      "fact": "Il met à jour les branches de suivi sans toucher à tes fichiers : on peut regarder avant de fusionner."
+      "fact": "Le code importé ainsi est copié dans le dépôt, sans fichier de liaison."
     },
     {
       "number": 15,
       "dir": "across",
-      "row": 12,
-      "col": 7,
-      "answer": "INDEX",
-      "clue": "`$ ls .git\nHEAD  config  ___  objects  refs`",
+      "row": 7,
+      "col": 0,
+      "answer": "UNPIN",
+      "clue": "`$ gh issue ___ 12`",
       "alt": [
-        "`$ git add .\nfatal: Unable to create\n'.git/___.lock': File exists.`"
+        "`$ gh gist edit id ; gh repo ___`"
       ],
-      "fact": "C'est lui qui permet de ne committer qu'une partie des modifications d'un fichier, avec `git add -p`."
+      "fact": "Un ticket désépinglé reste ouvert, il quitte seulement le haut de la liste."
     },
     {
       "number": 16,
       "dir": "across",
-      "row": 14,
+      "row": 8,
       "col": 4,
-      "answer": "DANGLING",
-      "clue": "`$ git fsck\n___ commit 4e2a9c`",
+      "answer": "ATTEST",
+      "clue": "`permissions:\n  ___ations: write`",
       "alt": [
-        "`$ git fsck --lost-found\n___ blob 3b18e5`"
+        "`- uses: actions/___@v1\n$ gh ___ation verify app --owner o`"
       ],
-      "fact": "Ce qui reste dans cet état est retrouvable avec `reflog` tant que `gc` ne l'a pas supprimé."
+      "fact": "Une attestation relie un artefact au workflow qui l'a construit."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "OID",
+      "clue": "`$ cat logo.psd\n___ sha256:4d7a21\nsize 12345`",
+      "alt": [
+        "`GIT_EXTERNAL_DIFF old-___ new-___`"
+      ],
+      "fact": "« oid » abrège « object identifier », l'empreinte d'un objet."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "REVERT",
+      "clue": "`git ___ -m 1 a1b2c3d`",
+      "alt": [
+        "`$ git ___ HEAD\n[main e4f5] Annule \"Panier\"`"
+      ],
+      "fact": "Annuler un commit de fusion demande de dire quel parent conserver, avec `-m`.",
+      "confusion": {
+        "with": "RESET",
+        "hint": "Ici, un nouveau commit annule : l'historique est conservé."
+      }
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 11,
+      "col": 8,
+      "answer": "BOARD",
+      "clue": "`GET /projects/1/___s`",
+      "alt": [
+        "`glab issue ___ view`"
+      ],
+      "fact": "Un tableau GitLab range les tickets en colonnes selon leurs labels."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "FSCK",
+      "clue": "`$ git ___ --lost-found\ndangling commit a1b2c3d`",
+      "alt": [
+        "`[transfer]\n  ___Objects = true`"
+      ],
+      "fact": "Cette vérification contrôle la cohérence de toute la base d'objets."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 6,
+      "answer": "RECOVER",
+      "clue": "`$ git reflog\n$ git branch ___ a1b2c3d`",
+      "alt": [
+        "`# retrouver un commit « perdu »\ngit switch -c ___ HEAD@{2}`"
+      ],
+      "fact": "Un commit sans branche reste récupérable tant que le ramasse-miettes n'est pas passé."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 15,
+      "col": 3,
+      "answer": "LINK",
+      "clue": "`$ ln -s ../shared cfg\n# Git enregistre le ___`",
+      "alt": [
+        "`<___ rel=\"next\">  # pagination API`"
+      ],
+      "fact": "Un lien symbolique est stocké comme un blob qui contient le chemin visé."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 16,
+      "col": 9,
+      "answer": "REFS",
+      "clue": "`git for-each-ref ___/tags`",
+      "alt": [
+        "`fetch = +___/heads/*:___/remotes/o/*`"
+      ],
+      "fact": "`git for-each-ref` liste les références, avec le format de son choix."
+    },
+    {
+      "number": 31,
+      "dir": "across",
+      "row": 17,
+      "col": 0,
+      "answer": "RANGEDIFF",
+      "clue": "`$ git ___ main v1 v2\n1:  a1b2c3d = 1:  d4e5f6a Panier`",
+      "alt": [
+        "`git ___ @{u}...HEAD main`"
+      ],
+      "fact": "`git range-diff` compare deux versions d'une même série de commits."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "GUEST",
+      "clue": "`access_level: 10  # ___`",
+      "alt": [
+        "`role: ___\n# peut lire les tickets`"
+      ],
+      "fact": "Sur GitLab, Guest est le rôle le plus limité d'un projet privé."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 2,
-      "answer": "REFS",
-      "clue": "`$ cat .git/HEAD\nref: ___/heads/main`",
+      "col": 3,
+      "answer": "SAST",
+      "clue": "`# .gitlab-ci.yml\ninclude:\n  - template: Jobs/___.gitlab-ci.yml`",
       "alt": [
-        "`$ ls .git/___\nheads  remotes  tags`"
+        "`variables:\n  ____EXCLUDED_PATHS: tests`"
       ],
-      "fact": "`git update-ref` les modifie directement, sans passer par `branch`."
+      "fact": "Le SAST analyse le code source sans l'exécuter."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 9,
-      "answer": "SHALLOW",
-      "clue": "`$ git rev-parse --is-___-repository\ntrue`",
+      "col": 6,
+      "answer": "CHANGESET",
+      "clue": "`$ npx ___ add\n# .___/nice-owls.md`",
       "alt": [
-        "`git fetch --un___`"
+        "`# .___/panier.md\n'@app/web': minor`"
       ],
-      "fact": "Les commits à la frontière n'ont plus de parents dans ce dépôt."
+      "fact": "Un changeset note, avec chaque changement, la version qu'il faudra monter."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 1,
-      "col": 6,
-      "answer": "HEAD",
-      "clue": "`git log ___~3..___`",
+      "row": 0,
+      "col": 10,
+      "answer": "BACKPORT",
+      "clue": "`git switch release/1.x\ngit cherry-pick -x a1b2 # ___`",
       "alt": [
-        "`git reset --hard ___~1`"
+        "`# label : ___ 1.x`"
       ],
-      "fact": "Quand HEAD désigne un commit au lieu d'une branche, on est en « detached HEAD » : un nouveau commit n'appartient à aucune branche."
+      "fact": "L'option `-x` note dans le message le commit d'origine du report."
     },
     {
       "number": 5,
       "dir": "down",
-      "row": 1,
-      "col": 11,
-      "answer": "PRUNE",
-      "clue": "`git fetch --___`",
+      "row": 0,
+      "col": 12,
+      "answer": "VERIFIED",
+      "clue": "`\"verification\": {\n  \"___\": true }`",
       "alt": [
-        "`git remote ___ origin`"
+        "`# badge d'un commit signé :\necho \"___\"`"
       ],
-      "fact": "Sans lui, les branches supprimées sur le serveur restent visibles en `origin/...` chez toi."
-    },
-    {
-      "number": 6,
-      "dir": "down",
-      "row": 2,
-      "col": 4,
-      "answer": "TREE",
-      "clue": "`$ git cat-file -p HEAD\n___ 4b825d\nauthor Ada <ada@ex.fr>`",
-      "alt": [
-        "`git ls-___ -r HEAD`"
-      ],
-      "fact": "Un commit pointe vers un seul, celui du dossier racine."
+      "fact": "Le badge vaut pour la clé et l'adresse enregistrées sur le compte."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 5,
-      "col": 1,
-      "answer": "BLOB",
-      "clue": "`$ git ls-tree HEAD\n100644 ___ 3b18e5  pom.xml`",
+      "row": 3,
+      "col": 2,
+      "answer": "FIXUP",
+      "clue": "`git commit --___=a1b2c3d`",
       "alt": [
-        "`$ git cat-file -t HEAD:README.md\n___`"
+        "`pick a1b2 Panier\n___ 9f8e typo`"
       ],
-      "fact": "Son nom vient de « binary large object » : Git ne stocke que le contenu, pas le nom."
+      "fact": "Un fixup fond ses changements dans le commit visé et oublie son message."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "down",
-      "row": 5,
-      "col": 3,
-      "answer": "REFSPEC",
-      "clue": "`error: src ___ main does not\nmatch any`",
+      "row": 4,
+      "col": 4,
+      "answer": "SIGNATURE",
+      "clue": "`$ git log --show-___ -1\ngpg: Good ___ from \"Lea\"`",
       "alt": [
-        "`fatal: invalid ___ 'main:'`"
+        "`X-Hub-___-256: sha256=…`"
       ],
-      "fact": "Le `+` initial autorise les mises à jour qui ne sont pas des avances rapides."
+      "fact": "Un webhook joint une empreinte calculée avec le secret partagé."
     },
     {
       "number": 12,
       "dir": "down",
-      "row": 7,
-      "col": 7,
-      "answer": "TRACKING",
-      "clue": "`$ git branch -r -d origin/x\nDeleted remote-___ branch origin/x`",
+      "row": 6,
+      "col": 0,
+      "answer": "AUTOCRLF",
+      "clue": "`$ git config core.___ input`",
       "alt": [
-        "`$ git branch -r -D origin/old\nDeleted remote-___ branch`"
+        "`[core]\n  ___ = true`"
       ],
-      "fact": "`git branch -vv` montre l'avance ou le retard par rapport à elle."
+      "fact": "Ce réglage est personnel : `.gitattributes` s'impose à toute l'équipe."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 6,
+      "col": 8,
+      "answer": "BASEOBJECT",
+      "clue": "`$ git verify-pack -v p.idx\n9f8e blob 12 20 340 1 a1b2 # ___`",
+      "alt": [
+        "`# delta = ___ + différences`"
+      ],
+      "fact": "Dans un paquet, un delta se reconstruit à partir d'un objet de base."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 8,
+      "col": 11,
+      "answer": "REWRITE",
+      "clue": "`git ___ --list  # post-___`",
+      "alt": [
+        "`# .git/hooks/post-___`"
+      ],
+      "fact": "Le hook `post-rewrite` suit un amend ou un rebase."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 9,
+      "col": 2,
+      "answer": "DEVICE",
+      "clue": "`$ gh auth login\n! First copy your one-time code\n# flux OAuth « ___ »`",
+      "alt": [
+        "`grant_type=urn:…:____code`"
+      ],
+      "fact": "Le flux « device » connecte un terminal sans navigateur intégré."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 6,
+      "answer": "WORKDIR",
+      "clue": "`$ pwd\n/srv/app  # ___`",
+      "alt": [
+        "`--git-dir=.git --work-tree=.\n# ___ = répertoire courant`"
+      ],
+      "fact": "Le répertoire de travail est la copie des fichiers que l'on modifie."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 14,
+      "col": 4,
+      "answer": "MIXED",
+      "clue": "`$ git reset --___ HEAD~1\nUnstaged changes after reset:\nM       app.js`",
+      "alt": [
+        "`git reset --___  # par défaut`"
+      ],
+      "fact": "Ce mode vide l'index mais garde les fichiers tels quels."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 14,
+      "col": 10,
+      "answer": "VIEW",
+      "clue": "`$ gh pr ___ 12 --web`",
+      "alt": [
+        "`$ glab mr ___ 12`"
+      ],
+      "fact": "La sous-commande `view` accepte `--json` chez `gh`."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 14,
+      "col": 12,
+      "answer": "RESET",
+      "clue": "`git ___ --keep HEAD~2`",
+      "alt": [
+        "`git ___ HEAD app.js`"
+      ],
+      "fact": "`--keep` refuse d'écraser des modifications locales.",
+      "confusion": {
+        "with": "REVERT",
+        "hint": "Ici, la branche recule : l'historique est modifié."
+      }
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 15,
+      "col": 1,
+      "answer": "GLAB",
+      "clue": "`$ ___ mr create --fill\n$ ___ issue list`",
+      "alt": [
+        "`$ ___ ci status`"
+      ],
+      "fact": "`glab` est la CLI officielle de GitLab."
     }
   ]
 }

@@ -5,36 +5,28 @@
   "grid": 4,
   "title": "Déboguer une API",
   "branch": "fix/api",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
     "answer": "DIAGNOSTIC",
-    "clue": "Trouver ce qui cloche entre client et serveur, à partir des faits observés.",
-    "fact": "La plupart des bugs d'API se lisent dans les en-têtes avant même le corps.",
+    "clue": "Démarche méthodique pour trouver la cause d'une panne, pas à pas",
+    "fact": "Le mot vient du grec « diagnôstikos », relatif au discernement.",
     "cells": [
       [
-        3,
-        8
+        4,
+        12
       ],
       [
-        15,
-        9
-      ],
-      [
-        10,
-        1
-      ],
-      [
-        12,
-        7
-      ],
-      [
-        6,
+        17,
         4
       ],
       [
-        7,
+        6,
+        1
+      ],
+      [
+        18,
         12
       ],
       [
@@ -42,235 +34,411 @@
         3
       ],
       [
-        11,
-        11
-      ],
-      [
-        8,
-        0
+        12,
+        9
       ],
       [
         3,
-        12
+        6
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        13,
+        3
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
-      "row": 1,
-      "col": 1,
-      "answer": "MITMPROXY",
-      "clue": "Proxy de débogage qui intercepte et modifie le trafic HTTPS.",
-      "alt": [
-        "Outil qui se place entre client et serveur pour lire leurs échanges."
-      ],
-      "fact": "Il faut installer son certificat sur l'appareil pour lire le chiffré."
-    },
-    {
-      "number": 3,
-      "dir": "across",
-      "row": 3,
+      "row": 0,
       "col": 0,
-      "answer": "POSTMAN",
-      "clue": "Application où l'on rejoue une requête en changeant un en-tête à la fois.",
+      "answer": "STUN",
+      "clue": "Sortie `srflx` : serveur WebRTC qui renvoie son adresse publique au client",
       "alt": [
-        "Outil graphique qui garde l'historique de vos requêtes d'essai."
+        "Serveur d'aide au NAT traversal pour WebRTC, sans relayer le flux"
       ],
-      "fact": "On peut y définir des variables par environnement : dev, recette, prod."
+      "fact": "STUN est normalisé par l'IETF ; la RFC 8489 est sa version la plus récente."
     },
     {
       "number": 4,
       "dir": "across",
-      "row": 3,
-      "col": 8,
-      "answer": "DIG",
-      "clue": "`___ api.exemple.fr` : interroger le DNS en ligne de commande.",
+      "row": 0,
+      "col": 5,
+      "answer": "MISMATCH",
+      "clue": "Deux valeurs qui devraient concorder ne concordent pas : `12` annoncé, 9 reçus",
       "alt": [
-        "Commande qui montre la réponse DNS, avec son TTL."
+        "Erreur de types incompatibles, comme `\"12\" === 12` qui vaut `false`"
       ],
-      "fact": "Son nom veut dire Domain Information Groper."
+      "fact": "Les noms d'en-têtes HTTP ne tiennent pas compte de la casse : `Content-type` et `Content-Type` désignent le même en-tête."
     },
     {
-      "number": 8,
+      "number": 7,
       "dir": "across",
-      "row": 5,
-      "col": 6,
+      "row": 2,
+      "col": 3,
       "answer": "CORS",
-      "clue": "Erreur rouge du navigateur alors que la requête a bien atteint le serveur.",
+      "clue": "Politique du navigateur : `Access-Control-Allow-Origin` manquant bloque la réponse",
       "alt": [
-        "Règle du navigateur qui bloque la lecture d'une réponse venue d'un autre site."
+        "Mécanisme d'en-têtes qui autorise un site à lire une réponse d'une autre origine"
       ],
-      "fact": "curl ne la voit jamais : c'est une règle des navigateurs, pas du serveur."
+      "fact": "Ce blocage vient du navigateur : `curl` ou Postman reçoivent la même réponse sans restriction."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 2,
+      "col": 8,
+      "answer": "NGROK",
+      "clue": "Service qui expose ton localhost sur une URL publique : `http 3000`",
+      "alt": [
+        "Outil de partage temporaire d'une appli locale, lancé depuis un terminal"
+      ],
+      "fact": "Le même outil peut aussi exposer un port TCP, pas seulement du HTTP."
     },
     {
       "number": 10,
       "dir": "across",
-      "row": 7,
-      "col": 3,
-      "answer": "VERBOSE",
-      "clue": "Option `-v` : le mode bavard qui affiche tout l'échange.",
+      "row": 3,
+      "col": 0,
+      "answer": "LEAK",
+      "clue": "Mémoire jamais libérée : le `RSS` grimpe sans jamais redescendre",
       "alt": [
-        "Mode qui montre les en-têtes envoyés et reçus, ligne par ligne."
+        "Fuite de mémoire, souvent une référence oubliée dans un tableau"
       ],
-      "fact": "Les lignes qui commencent par `>` partent, celles par `<` arrivent."
+      "fact": "Un ramasse-miettes ne peut pas deviner qu'un objet est inutile : il ne libère que ce qui n'est plus référencé."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "across",
-      "row": 9,
+      "row": 4,
       "col": 6,
-      "answer": "CAPTURE",
-      "clue": "Enregistrer le trafic pour l'analyser ensuite.",
+      "answer": "REFUSED",
+      "clue": "Erreur `ECONN` + port fermé : la connexion est rejetée d'emblée",
       "alt": [
-        "`tcpdump -w trace.pcap` en fait une, à ouvrir plus tard."
+        "Réponse immédiate d'un port fermé ; un délai dépassé signale autre chose"
       ],
-      "fact": "En HTTPS, elle ne montre que du chiffré sans les clés de session."
+      "fact": "Sous Linux, `ECONNREFUSED` correspond au code d'erreur numéro 111 du noyau."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 10,
-      "col": 0,
-      "answer": "HAR",
-      "clue": "Fichier JSON qui enregistre toutes les requêtes d'une page, exporté par le navigateur.",
+      "row": 5,
+      "col": 1,
+      "answer": "TOPIC",
+      "clue": "Canal de publication MQTT, comme `capteurs/salon/temperature`",
       "alt": [
-        "HTTP Archive : trois lettres pour une trace complète de l'onglet Réseau."
+        "Chemin hiérarchique auquel un abonné s'inscrit pour recevoir des messages"
       ],
-      "fact": "Il contient aussi les cookies : on le nettoie avant de le partager."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 11,
-      "col": 6,
-      "answer": "PAQUET",
-      "clue": "Petit morceau de données qui voyage sur le réseau.",
-      "alt": [
-        "Unité de transport qu'un analyseur de trafic liste un par un."
-      ],
-      "fact": "Sur Ethernet, il dépasse rarement 1 500 octets."
-    },
-    {
-      "number": 15,
-      "dir": "across",
-      "row": 13,
-      "col": 2,
-      "answer": "HTTPIE",
-      "clue": "`http GET api.exemple.fr/livres` : un client en ligne de commande lisible.",
-      "alt": [
-        "Client en ligne de commande avec des couleurs et du JSON mis en forme."
-      ],
-      "fact": "Il devine tout seul le JSON quand on écrit `nom=Léa`."
+      "fact": "En MQTT, un nom de canal peut contenir des niveaux séparés par `/`, et les jokers `+` et `#` permettent de s'abonner à plusieurs."
     },
     {
       "number": 17,
       "dir": "across",
-      "row": 15,
-      "col": 2,
-      "answer": "REPRODUIRE",
-      "clue": "Refaire exactement la requête qui pose problème, pour la voir échouer.",
+      "row": 6,
+      "col": 9,
+      "answer": "PONG",
+      "clue": "Réponse attendue à `PING` côté Redis ou WebSocket",
       "alt": [
-        "Première étape d'un débogage : obtenir l'erreur à volonté."
+        "Réponse à un test de disponibilité, qui prouve qu'un pair répond"
       ],
-      "fact": "Chrome peut copier une requête au format curl en un clic."
+      "fact": "Le protocole WebSocket définit les trames ping et pong dans la RFC 6455."
     },
     {
-      "number": 1,
+      "number": 18,
+      "dir": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "AVIF",
+      "clue": "Format d'image fondé sur le codec AV1, plus léger que `JPEG`",
+      "alt": [
+        "Format d'image, à placer en premier dans une balise `picture` avec repli"
+      ],
+      "fact": "AVIF est standardisé par l'AOMedia, le consortium qui développe aussi le codec AV1."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "FAILFAST",
+      "clue": "Stratégie : `throw` dès le premier échec, sans poursuivre le traitement",
+      "alt": [
+        "Vérifier les arguments dès l'entrée d'une fonction et lever une erreur"
+      ],
+      "fact": "Node.js arrête le processus sur une exception non rattrapée : c'est du fail fast par défaut."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 10,
+      "col": 9,
+      "answer": "HAR",
+      "clue": "Export JSON du panneau `Network`, joint à un signalement de bug",
+      "alt": [
+        "Archive des requêtes réseau d'une page, produite par les outils de développement"
+      ],
+      "fact": "Un fichier HAR peut contenir des cookies et des en-têtes d'autorisation : il faut relire avant de le partager."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 11,
+      "col": 7,
+      "answer": "SWR",
+      "clue": "Stratégie de cache (`Cache-Control`) : servir la copie périmée, puis rafraîchir",
+      "alt": [
+        "Directive `Cache-Control` qui tolère une copie périmée pendant la mise à jour"
+      ],
+      "fact": "SWR est aussi le nom d'une bibliothèque React qui applique cette stratégie."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "WATCH",
+      "clue": "Option `-w` de `tsc` : relancer la compilation à chaque sauvegarde",
+      "alt": [
+        "Mode qui surveille des fichiers et relance une tâche dès qu'ils changent"
+      ],
+      "fact": "`tsc -w` est l'abréviation de `tsc --watch`."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 13,
+      "col": 6,
+      "answer": "POSTMAN",
+      "clue": "Client graphique pour tester une API, avec collections et `variables`",
+      "alt": [
+        "Outil qui envoie une requête `GET` et affiche la réponse en onglets"
+      ],
+      "fact": "Postman est aussi un client graphique : l'interface a été développée à l'origine comme une extension du navigateur."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 15,
+      "col": 4,
+      "answer": "TUNNEL",
+      "clue": "`ssh -L` crée ce canal chiffré entre deux machines, sur un port local",
+      "alt": [
+        "Encapsulation d'un trafic dans un autre protocole, comme un VPN"
+      ],
+      "fact": "`ssh -D` ouvre un proxy SOCKS à travers une connexion SSH, une autre forme de tunnel."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 17,
+      "col": 0,
+      "answer": "COOKIES",
+      "clue": "Petit fichier de session (ex. `sid=abc`) stocké par le navigateur",
+      "alt": [
+        "Donnée renvoyée à chaque requête vers le même domaine, sauf exception SameSite"
+      ],
+      "fact": "L'attribut `SameSite` existe pour limiter l'envoi de ces données lors de requêtes entre sites."
+    },
+    {
+      "number": 31,
+      "dir": "across",
+      "row": 18,
+      "col": 6,
+      "answer": "LOGGING",
+      "clue": "Journalisation des événements : `console.debug`, `console.warn`, `console.error`",
+      "alt": [
+        "Enregistrement des événements par niveaux de gravité, pour le diagnostic"
+      ],
+      "fact": "Les méthodes `console` de Node.js et du navigateur portent les mêmes noms de base : `log`, `warn`, `error`."
+    },
+    {
+      "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 3,
-      "answer": "STATUT",
-      "clue": "Premier indice : 4xx accuse le client, 5xx le serveur.",
+      "col": 1,
+      "answer": "TIMESTAMP",
+      "clue": "Nombre d'unités depuis le 1er janvier 1970 : `1735171200` ou `1735171200000`",
       "alt": [
-        "Code à trois chiffres qu'on regarde avant tout le reste."
+        "Instant encodé en nombre, par exemple la valeur renvoyée par `Date.now()`"
       ],
-      "fact": "Un 200 avec un message d'erreur dans le corps trompe tous les outils."
+      "fact": "L'epoch Unix, le 1er janvier 1970 à 00:00:00 UTC, sert de point zéro ; les dates antérieures ont des valeurs négatives."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 3,
-      "col": 0,
-      "answer": "PREFLIGHT",
-      "clue": "Requête OPTIONS envoyée avant la vraie : si elle échoue, rien ne part.",
+      "row": 0,
+      "col": 3,
+      "answer": "NACK",
+      "clue": "Feedback RTP : le récepteur réclame un paquet à renvoyer (`RFC 4585`)",
       "alt": [
-        "Contrôle préalable du navigateur avant une requête « non simple »."
+        "Accusé de réception négatif : il signale une perte au lieu de confirmer"
       ],
-      "fact": "`Access-Control-Max-Age` permet au navigateur de garder sa réponse un moment."
+      "fact": "Le NACK est défini pour RTP dans la RFC 4585 ; TCP, lui, n'utilise pas de NACK."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "MTR",
+      "clue": "Outil réseau mêlant `traceroute` et `ping`, avec perte et latence par saut",
+      "alt": [
+        "En-têtes `Loss%`, `Snt`, `Last`, `Avg`, `Best`, `Wrst` d'une sortie en direct"
+      ],
+      "fact": "Un routeur peut ignorer les sondes MTR tout en acheminant parfaitement le trafic."
     },
     {
       "number": 5,
       "dir": "down",
-      "row": 3,
-      "col": 9,
-      "answer": "INSPECTEUR",
-      "clue": "Outil du navigateur qui montre le HTML réel de la page et ses styles.",
+      "row": 0,
+      "col": 8,
+      "answer": "MINIFY",
+      "clue": "Retirer espaces, commentaires et noms longs d'un fichier `.js` pour l'alléger",
       "alt": [
-        "Clic droit, puis « Inspecter » : il s'ouvre sur l'élément visé."
+        "Réduire la taille d'un fichier CSS ou JS sans changer son comportement"
       ],
-      "fact": "On peut y modifier la page en direct, juste pour soi."
+      "fact": "La minification se combine souvent avec la compression gzip ou brotli, qui réduit encore le poids transféré."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 3,
-      "col": 12,
-      "answer": "CONSOLE",
-      "clue": "Onglet où le navigateur écrit les erreurs de réseau et de script.",
+      "row": 0,
+      "col": 11,
+      "answer": "CLOSE",
+      "clue": "Terminer un flux ou un socket : `res.end()`",
       "alt": [
-        "On y lit en rouge pourquoi une requête a été bloquée."
+        "Clore une connexion WebSocket avec un code `1000`"
       ],
-      "fact": "Un filtre permet de n'y garder que les erreurs."
+      "fact": "En WebSocket, `close()` ne rouvre jamais la connexion : il faut créer une nouvelle instance."
     },
     {
-      "number": 7,
+      "number": 8,
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "SSR",
+      "clue": "Rendu HTML produit par le serveur à chaque `GET`, affiché sans attendre le JS",
+      "alt": [
+        "Opposé du rendu côté client : le contenu n'apparaît qu'après le JavaScript"
+      ],
+      "fact": "Le SSR livre un HTML complet, que le navigateur peut afficher avant d'exécuter le moindre JavaScript."
+    },
+    {
+      "number": 12,
       "dir": "down",
       "row": 4,
-      "col": 7,
-      "answer": "HORODATAGE",
-      "clue": "Date et heure précises de chaque ligne de journal.",
+      "col": 12,
+      "answer": "DIG",
+      "clue": "`exemple.fr A +short` : outil en ligne de commande qui interroge le DNS",
       "alt": [
-        "Sans lui, impossible de relier l'erreur du client à celle du serveur."
+        "Outil DNS de la suite BIND, à préférer à `nslookup` pour déboguer"
       ],
-      "fact": "On l'écrit en UTC, format ISO 8601, pour comparer facilement."
+      "fact": "Le nom `dig` signifie « Domain Information Groper »."
     },
     {
-      "number": 9,
+      "number": 14,
       "dir": "down",
-      "row": 6,
-      "col": 4,
-      "answer": "NETCAT",
-      "clue": "`nc -vz api.exemple.fr 443` : tester si un port est ouvert.",
+      "row": 5,
+      "col": 3,
+      "answer": "PULSAR",
+      "clue": "Messagerie d'Apache, avec des chemins `persistent://tenant/ns/nom`",
       "alt": [
-        "Le couteau suisse du réseau, abrégé `nc`."
+        "Plateforme de messagerie distribuée, alternative à Kafka"
       ],
-      "fact": "Il sait aussi bien écouter qu'envoyer, en TCP comme en UDP."
+      "fact": "Pulsar a été développé initialement chez Yahoo avant de rejoindre la fondation Apache."
     },
     {
-      "number": 11,
+      "number": 15,
       "dir": "down",
-      "row": 8,
-      "col": 2,
-      "answer": "WIRESHARK",
-      "clue": "Outil graphique qui enregistre et décode tout le trafic réseau.",
+      "row": 5,
+      "col": 5,
+      "answer": "CHARLES",
+      "clue": "Proxy de débogage `HTTP(S)` à interface graphique, édité par XK72",
       "alt": [
-        "Il affiche le trafic couche par couche, du câble jusqu'à HTTP."
+        "Proxy dont le certificat racine doit être installé pour lire le HTTPS"
       ],
-      "fact": "Il s'appelait Ethereal jusqu'en 2006."
+      "fact": "Charles fonctionne aussi pour un appareil mobile : il suffit de pointer son proxy vers l'adresse IP de la machine."
     },
     {
       "number": 16,
       "dir": "down",
-      "row": 13,
-      "col": 10,
-      "answer": "CURL",
-      "clue": "`___ -i` affiche la réponse avec ses en-têtes.",
+      "row": 6,
+      "col": 7,
+      "answer": "VITALS",
+      "clue": "Indicateurs de performance Google : `LCP`, `INP` et `CLS`",
       "alt": [
-        "Outil en ligne de commande qui parle plus de vingt protocoles."
+        "Trois mesures de chargement et de stabilité de page, relevées sur le terrain"
       ],
-      "fact": "Daniel Stenberg le maintient depuis 1998."
+      "fact": "Les Core Web Vitals sont mesurés sur de vrais utilisateurs, pas seulement en laboratoire."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 8,
+      "col": 11,
+      "answer": "SERVFAIL",
+      "clue": "Code de statut DNS « erreur serveur » vu dans le champ `status:`",
+      "alt": [
+        "Échec de traitement d'une requête DNS, à ne pas confondre avec NXDOMAIN"
+      ],
+      "fact": "SERVFAIL correspond au code de réponse DNS numéro 2 (RCODE 2) ; NXDOMAIN est le numéro 3."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 9,
+      "col": 9,
+      "answer": "THROTTLING",
+      "clue": "Bridage du débit côté serveur, signalé par `429 Too Many Requests`",
+      "alt": [
+        "Quota de requêtes : le client doit attendre `Retry-After` avant de réessayer"
+      ],
+      "fact": "L'en-tête `Retry-After` indique combien de temps attendre avant de réessayer après un `429`."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 11,
+      "col": 1,
+      "answer": "SNAPSHOT",
+      "clue": "Photo figée d'un état de sortie, comparée à chaque passage des tests",
+      "alt": [
+        "Image de référence qu'un test compare au rendu actuel, pour repérer une régression"
+      ],
+      "fact": "Avec Jest, le fichier de référence d'un test est créé au premier passage, puis comparé aux suivants."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 12,
+      "col": 6,
+      "answer": "OPENSSL",
+      "clue": "Boîte à outils TLS en ligne de commande : `s_client`, `x509`, `req`",
+      "alt": [
+        "Bibliothèque C de cryptographie et de TLS, utilisée par de nombreux serveurs"
+      ],
+      "fact": "La bibliothèque TLS la plus connue des serveurs web est souvent celle-ci, mais d'autres implémentations existent (BoringSSL, LibreSSL)."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 13,
+      "col": 4,
+      "answer": "HTTPIE",
+      "clue": "Client HTTP en ligne de commande, à sortie colorée : `http GET exemple.fr`",
+      "alt": [
+        "Alternative plus lisible à `curl` pour envoyer des requêtes `POST` en JSON"
+      ],
+      "fact": "La commande `http` de HTTPie accepte une syntaxe simple, comme `key=value` pour les données JSON."
     }
   ]
 }

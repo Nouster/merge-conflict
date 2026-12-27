@@ -2,7 +2,7 @@
 mot: CQRS
 titre: CQRS
 niveau: 3
-voir_aussi: [REPOSITORY, COMMANDE, ARCHITECTURE]
+voir_aussi: ["ARCHITECTURE"]
 docs:
   - titre: Martin Fowler – CQRS
     url: https://martinfowler.com/bliki/CQRS.html

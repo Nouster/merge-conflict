@@ -2,7 +2,7 @@
 mot: "WORKFLOW"
 titre: "Workflow GitHub Actions"
 niveau: 1
-voir_aussi: ["JOB", "EVENT", "RUNNER"]
+voir_aussi: [JOB, EVENT, RUNNER]
 docs:
   - titre: "Documentation GitHub – Workflow GitHub Actions"
     url: https://docs.github.com/en/actions/get-started/understand-github-actions

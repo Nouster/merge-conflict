@@ -2,7 +2,7 @@
 mot: DOWNCAST
 titre: Downcast
 niveau: 2
-voir_aussi: [UPCAST, CAST, INSTANCEOF, SOUSCLASSE]
+voir_aussi: [UPCAST, CAST, INSTANCEOF]
 docs:
   - titre: The Java Tutorials – Polymorphisme
     url: https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html

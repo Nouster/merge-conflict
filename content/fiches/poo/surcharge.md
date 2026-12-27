@@ -2,7 +2,7 @@
 mot: SURCHARGE
 titre: Surcharge
 niveau: 2
-voir_aussi: [REDEFINITION, METHODE, CONSTRUCTEUR]
+voir_aussi: [OVERRIDE, METHOD, CONSTRUCTOR]
 docs:
   - titre: The Java Tutorials – Defining Methods (Overloading Methods)
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html

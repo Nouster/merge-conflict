@@ -2,7 +2,7 @@
 mot: UNION
 titre: UNION
 niveau: 2
-voir_aussi: [JOINTURE, SELECT, TRI]
+voir_aussi: [SELECT]
 docs:
   - titre: Documentation PostgreSQL – Combining Queries (UNION, INTERSECT, EXCEPT)
     url: https://www.postgresql.org/docs/current/queries-union.html

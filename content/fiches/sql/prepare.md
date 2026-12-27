@@ -2,7 +2,7 @@
 mot: PREPARE
 titre: PREPARE
 niveau: 2
-voir_aussi: [PARAMETER, INJECTION, CURSEUR]
+voir_aussi: [PARAMETER, INJECTION]
 docs:
   - titre: Documentation PostgreSQL – PREPARE
     url: https://www.postgresql.org/docs/current/sql-prepare.html

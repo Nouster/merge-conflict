@@ -2,7 +2,7 @@
 mot: LEFT
 titre: LEFT JOIN
 niveau: 1
-voir_aussi: [JOINTURE, INNER, "NULL"]
+voir_aussi: [INNER, "NULL"]
 docs:
   - titre: Documentation PostgreSQL – Joined Tables
     url: https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN

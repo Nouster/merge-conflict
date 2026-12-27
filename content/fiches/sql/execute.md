@@ -2,7 +2,7 @@
 mot: EXECUTE
 titre: EXECUTE
 niveau: 1
-voir_aussi: ["PREPAREE", "PROCEDURE", "SELECT"]
+voir_aussi: [PROCEDURE, SELECT]
 docs:
   - titre: "Documentation PostgreSQL – EXECUTE"
     url: https://www.postgresql.org/docs/current/sql-execute.html

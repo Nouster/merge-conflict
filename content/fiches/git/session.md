@@ -2,7 +2,7 @@
 mot: "SESSION"
 titre: "Session"
 niveau: 1
-voir_aussi: ["LOGIN", "LOGOUT"]
+voir_aussi: [LOGIN, LOGOUT]
 docs:
   - titre: "Documentation GitHub – Session"
     url: https://docs.github.com/en/account-and-profile

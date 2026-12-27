@@ -2,7 +2,7 @@
 mot: "STAGING"
 titre: "Préproduction"
 niveau: 1
-voir_aussi: ["DEPLOY"]
+voir_aussi: [DEPLOYMENT]
 docs:
   - titre: "Documentation GitHub – Préproduction"
     url: https://docs.github.com/en/actions/get-started/understand-github-actions

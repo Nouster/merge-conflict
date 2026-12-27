@@ -22,7 +22,7 @@ test("carte des notions voisines sur 360 px : sans défilement horizontal, cible
   expect(over[1]).toBeLessThanOrEqual(over[2]);
   await sec.locator(".nv-row.locked").tap();
   await expect(page.locator(".nv-toast")).toBeInViewport();
-  await expect(page.locator(".nv-toast")).not.toContainText("BISECT");
+  await expect(page.locator(".nv-toast")).not.toContainText("BACKPORT");
   await sec.locator('.nv-row[data-mot="CHERRYPICK"]').tap();
   await expect(page.locator(".nv-cmd")).toBeInViewport();
   const back = page.getByRole("button", { name: /Revenir à la fiche REVERT/ });

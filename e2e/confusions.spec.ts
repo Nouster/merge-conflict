@@ -8,7 +8,7 @@ import type { Grid, Word } from "../src/types";
 const mockGrid = loadGridK("tests", 1, 5);
 const stubGrid = loadGrid("tests", 1);
 const poo2 = loadGrid("poo", 2);
-const git3 = loadGrid("git", 3);
+const git3 = loadGridK("git", 3, 2); // #615 RESET est dans la grille 2
 const word = (g: Grid, a: string) => g.words.find((w) => w.answer === a)!;
 const hint = (page: Page) => page.locator(".tip-bubble.cf-hint");
 const commit = async (page: Page, g: Grid, w: Word, text: string) => {
@@ -135,7 +135,7 @@ test("niveau 3 : la bulle au 2e commit faux d'un mot d'une paire", async ({ page
   await commit(page, git3, reset, wrong(reset, 0));
   await expect(hint(page)).toHaveCount(0);
   await commit(page, git3, reset, wrong(reset, 1));
-  await expect(hint(page)).toContainText("hint: Ici, on déplace la branche en arrière : l'historique est réécrit.");
+  await expect(hint(page)).toContainText("hint: Ici, la branche recule : l'historique est modifié.");
   await expect(hint(page).getByRole("button", { name: "Comparer RESET et REVERT" })).toBeVisible();
 });
 
@@ -157,18 +157,21 @@ test("nouvelles paires : WHERE tapé HAVING, REBASE comparé à MERGE, et MERGE 
   await hint(page).getByRole("button", { name: "Comparer WHERE et HAVING" }).click();
   await expect(page.locator(".cmp-sheet")).toContainText("GROUP BY");
 
-  const git2 = loadGrid("git", 2);
-  await open(page, git2);
-  const rebase = word(git2, "REBASE");
-  await commit(page, git2, rebase, wrong(rebase, 0));
-  await commit(page, git2, rebase, wrong(rebase, 1));
+  // #615 Depuis les grilles croisées, REBASE est au niveau 1 (grille 4) et MERGE au niveau 2 (grille 5)
+  const git14 = loadGridK("git", 1, 4);
+  await open(page, git14);
+  const rebase = word(git14, "REBASE");
+  await commit(page, git14, rebase, wrong(rebase, 0));
+  await commit(page, git14, rebase, wrong(rebase, 1));
   await hint(page).getByRole("button", { name: "Comparer REBASE et MERGE" }).click();
   await expect(page.locator(".cmp-sheet")).toContainText("MERGE");
   await page.keyboard.press("Escape");
 
-  const merge = word(git2, "MERGE");
-  await commit(page, git2, merge, wrong(merge, 0));
-  await commit(page, git2, merge, wrong(merge, 1));
-  await expect(hint(page)).toContainText("hint: Ici, l'histoire des deux branches est gardée");
+  const git25 = loadGridK("git", 2, 5);
+  await open(page, git25);
+  const merge = word(git25, "MERGE");
+  await commit(page, git25, merge, wrong(merge, 0));
+  await commit(page, git25, merge, wrong(merge, 1));
+  await expect(hint(page)).toContainText("hint: Ici, un commit de fusion réunit les deux branches.");
   await expect(hint(page).getByRole("button", { name: "Comparer MERGE et REBASE" })).toBeVisible();
 });

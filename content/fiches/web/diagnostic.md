@@ -2,7 +2,7 @@
 mot: DIAGNOSTIC
 titre: Diagnostic réseau
 niveau: 3
-voir_aussi: [CURL, DEVTOOLS, STATUT]
+voir_aussi: []
 docs:
   - titre: MDN – Aperçu du réseau dans les DevTools
     url: https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/

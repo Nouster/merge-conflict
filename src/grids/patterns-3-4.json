@@ -5,272 +5,436 @@
   "grid": 4,
   "title": "Organiser une application",
   "branch": "refactor/plan",
-  "dense": true,
-  "width": 12,
-  "height": 17,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
-    "answer": "HEXAGONALE",
-    "clue": "Architecture « ports et adaptateurs » : le métier au centre, la technique autour.",
-    "fact": "Alistair Cockburn l'a proposée en 2005 ; l'hexagone n'est qu'un dessin, six côtés n'ont rien d'obligatoire.",
+    "answer": "HEXAGONAL",
+    "clue": "Architecture dont le cœur ne parle au dehors que par des ports.",
+    "fact": "Aussi appelée « ports et adaptateurs », proposée par Alistair Cockburn.",
     "cells": [
-      [
-        12,
-        11
-      ],
-      [
-        3,
-        0
-      ],
-      [
-        13,
-        6
-      ],
-      [
-        0,
-        8
-      ],
-      [
-        7,
-        8
-      ],
       [
         9,
         3
       ],
       [
-        3,
-        5
+        17,
+        11
       ],
       [
-        16,
-        0
+        1,
+        9
       ],
       [
-        11,
+        6,
+        12
+      ],
+      [
+        18,
         5
       ],
       [
         12,
-        1
+        7
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        4,
+        2
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 3,
-      "answer": "MODULAIRE",
-      "clue": "Monolithe ___ : un seul déploiement, mais des modules aux frontières nettes.",
+      "col": 1,
+      "answer": "EXPERT",
+      "clue": "`order.total()` plutôt que dans un service : patron « ___ » (GRASP).",
       "alt": [
-        "Découpé en parties indépendantes qui ne communiquent que par des interfaces."
+        "Donner la tâche à la classe qui a les données."
       ],
-      "fact": "C'est souvent l'étape avant les microservices, et parfois la bonne destination."
+      "fact": "C'est l'un des principes GRASP de Craig Larman."
     },
     {
       "number": 5,
       "dir": "across",
-      "row": 3,
-      "col": 0,
-      "answer": "ENTRANT",
-      "clue": "Port ___ : ce que l'extérieur appelle pour utiliser le métier, comme `PasserCommande`.",
+      "row": 1,
+      "col": 7,
+      "answer": "PAXOS",
+      "clue": "Consensus de Leslie Lamport, réputé ardu.",
       "alt": [
-        "Se dit d'un port par lequel une requête entre dans l'hexagone."
+        "Algorithme à proposants, accepteurs et apprenants."
       ],
-      "fact": "Un contrôleur web ou un test l'appellent de la même façon."
+      "fact": "Raft est né pour être plus lisible."
     },
     {
       "number": 6,
       "dir": "across",
-      "row": 5,
-      "col": 3,
-      "answer": "MASQUER",
-      "clue": "L'adaptateur de sortie le fait avec la base : le métier ne voit que le port.",
+      "row": 2,
+      "col": 2,
+      "answer": "ROUTER",
+      "clue": "`switch (msg.type()) { … -> send(queue) }` : un ___ de messages.",
       "alt": [
-        "Cacher les détails techniques derrière une interface."
+        "Composant qui choisit la destination."
       ],
-      "fact": "Une exception SQL qui remonte jusqu'au métier est une fuite de ce qui devait être caché."
+      "fact": "Spring Cloud Gateway en définit des routes."
     },
     {
-      "number": 9,
+      "number": 7,
       "dir": "across",
-      "row": 7,
-      "col": 6,
-      "answer": "OIGNON",
-      "clue": "Architecture en ___ : des cercles autour du domaine, et tout dépend du centre.",
+      "row": 3,
+      "col": 7,
+      "answer": "OPENS",
+      "clue": "`module app { ___ com.app.model to com.fasterxml; }`",
       "alt": [
-        "Architecture en couches concentriques proposée par Jeffrey Palermo en 2008."
+        "Directive Java qui autorise la réflexion sur un package."
       ],
-      "fact": "Comme l'hexagonale, elle protège le métier des détails techniques."
+      "fact": "Différente d'`exports`, qui ouvre à la compilation."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "POLICY",
+      "clue": "`RetryPolicy`, `RejectedExecutionHandler` : des ___s remplaçables.",
+      "alt": [
+        "Règle de décision rangée dans son propre objet."
+      ],
+      "fact": "C'est Strategy sous un autre nom."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 6,
+      "answer": "MESSAGE",
+      "clue": "`channel.basicPublish(ex, key, null, bytes);` envoie un ___.",
+      "alt": [
+        "Unité échangée entre services par une file."
+      ],
+      "fact": "Il doit se comprendre seul."
     },
     {
       "number": 12,
       "dir": "across",
-      "row": 10,
-      "col": 5,
-      "answer": "BUS",
-      "clue": "___ d'événements : les services y publient des messages sans connaître les lecteurs.",
+      "row": 7,
+      "col": 3,
+      "answer": "REGISTRY",
+      "clue": "`Eureka`, `Consul` : un ___ de services.",
       "alt": [
-        "Canal partagé par lequel transitent les messages entre composants."
+        "Annuaire où les instances s'inscrivent."
       ],
-      "fact": "C'est l'Observateur à l'échelle d'un système entier."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 11,
-      "col": 0,
-      "answer": "FILE",
-      "clue": "Les microservices s'envoient souvent des messages par une ___ d'attente comme RabbitMQ.",
-      "alt": [
-        "Tampon où les messages attendent d'être traités, même si le destinataire est occupé."
-      ],
-      "fact": "Elle découple dans le temps : l'émetteur n'attend pas la réponse."
+      "fact": "Sans battement, l'entrée est retirée."
     },
     {
       "number": 15,
       "dir": "across",
-      "row": 13,
-      "col": 5,
-      "answer": "EXTERNE",
-      "clue": "Base de données, service de paiement, envoi d'e-mails : tout ce qui est ___ au domaine.",
+      "row": 9,
+      "col": 0,
+      "answer": "GATHER",
+      "clue": "Scatter-___ : la phase qui réunit les réponses.",
       "alt": [
-        "Se dit d'un système en dehors du cœur métier, branché par un adaptateur."
+        "`allOf(f1, f2, f3).thenApply(…)` en est le moment."
       ],
-      "fact": "Le remplacer ne demande qu'un nouvel adaptateur."
+      "fact": "Il faut décider quoi faire des réponses manquantes."
     },
     {
       "number": 16,
       "dir": "across",
-      "row": 14,
-      "col": 0,
-      "answer": "METIER",
-      "clue": "Les règles de l'entreprise : ce que l'architecture hexagonale place au centre.",
+      "row": 9,
+      "col": 7,
+      "answer": "RAW",
+      "clue": "`List list = new ArrayList();` : type « ___ », sans générique.",
       "alt": [
-        "Logique propre au domaine, indépendante de la base de données ou du web."
+        "Le compilateur avertit : « unchecked »."
       ],
-      "fact": "Il ne devrait importer aucune classe de framework."
+      "fact": "Ils n'existent que pour la compatibilité."
     },
     {
       "number": 17,
       "dir": "across",
-      "row": 16,
-      "col": 0,
-      "answer": "ACCES",
-      "clue": "Couche d'___ aux données : là où vivent les dépôts et les requêtes SQL.",
+      "row": 10,
+      "col": 10,
+      "answer": "CDC",
+      "clue": "Debezium lit le journal de la base : `___` (sigle).",
       "alt": [
-        "Partie du code chargée de lire et d'écrire dans la base."
+        "Capture des changements d'une base pour les publier."
       ],
-      "fact": "Dans l'hexagonale, c'est un adaptateur de sortie comme un autre."
+      "fact": "Il évite la double écriture."
     },
     {
-      "number": 1,
+      "number": 19,
+      "dir": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "WAR",
+      "clue": "`mvn package` produit `shop.___` pour un serveur d'applications.",
+      "alt": [
+        "Archive web Java, à la différence du JAR."
+      ],
+      "fact": "Spring Boot préfère souvent le JAR exécutable."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 12,
+      "col": 5,
+      "answer": "ATOMIC",
+      "clue": "`new ___Integer().incrementAndGet();`",
+      "alt": [
+        "Qualifie une opération indivisible."
+      ],
+      "fact": "Une suite d'opérations atomiques ne l'est pas."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "FAST",
+      "clue": "« ___ path » : le chemin court sans verrou dans le code.",
+      "alt": [
+        "`fail-___` : échouer vite."
+      ],
+      "fact": "Optimiser le chemin rapide paie le plus."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 5,
+      "answer": "EVICTION",
+      "clue": "`maxmemory-policy allkeys-lru` règle la politique d'___.",
+      "alt": [
+        "Retrait d'entrées quand le cache est plein."
+      ],
+      "fact": "À ne pas confondre avec l'expiration."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 5,
+      "answer": "TENURED",
+      "clue": "Objets survivants promus dans cette ancienne génération du tas.",
+      "alt": [
+        "La « ___ generation » du ramasse-miettes."
+      ],
+      "fact": "La collecter coûte plus cher."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 17,
+      "col": 0,
+      "answer": "SCHEMA",
+      "clue": "Le registre Avro refuse un ___ incompatible avec l'ancien.",
+      "alt": [
+        "Description de la forme des données."
+      ],
+      "fact": "Les versions doivent rester compatibles."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 5,
+      "answer": "GRAMMAR",
+      "clue": "`expr ::= expr '+' term | term` : une ___.",
+      "alt": [
+        "Règles qui définissent un langage, que l'Interprète suit."
+      ],
+      "fact": "La notation BNF sert à l'écrire."
+    },
+    {
+      "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 0,
-      "answer": "CLIENT",
-      "clue": "L'extérieur de l'hexagone : un navigateur, une autre appli, un test.",
+      "col": 3,
+      "answer": "PROVIDER",
+      "clue": "`ServiceLoader` charge des « service ___s ».",
       "alt": [
-        "Ce qui appelle l'application par un port entrant."
+        "`ObjectProvider<T>` en Spring."
       ],
-      "fact": "Le métier ne sait pas qui il est : web, ligne de commande ou test, c'est pareil."
+      "fact": "Le SPI est son contrat."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 8,
-      "answer": "ABONNE",
-      "clue": "Le service de facturation en est un : il écoute les commandes payées sur le bus.",
+      "col": 5,
+      "answer": "RETRY",
+      "clue": "`@Retryable(maxAttempts = 3)`",
       "alt": [
-        "Composant inscrit pour recevoir certains messages."
+        "Nouvelle tentative après un échec passager."
       ],
-      "fact": "S'il tombe, la file garde les messages jusqu'à son retour."
+      "fact": "Sur une opération non idempotente, elle duplique les effets."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 2,
-      "col": 4,
-      "answer": "SAGA",
-      "clue": "Transactions locales enchaînées entre services, chacune compensée si une étape échoue.",
+      "row": 0,
+      "col": 10,
+      "answer": "BOUNDARY",
+      "clue": "`@RestController` et `@Repository` marquent la ___ du système.",
       "alt": [
-        "Patron qui remplace une transaction répartie par des étapes annulables."
+        "Limite où l'on traduit et valide."
       ],
-      "fact": "Il n'y a pas de rollback global : chaque étape prévoit comment se défaire."
+      "fact": "La Clean Architecture y place des interfaces."
     },
     {
-      "number": 6,
+      "number": 5,
       "dir": "down",
-      "row": 5,
-      "col": 3,
-      "answer": "MICROSERVICE",
-      "clue": "Petit service déployé seul, avec ses propres données, qui parle aux autres par le réseau.",
+      "row": 1,
+      "col": 7,
+      "answer": "PROCESSOR",
+      "clue": "`@interface Entity` : un annotation ___ génère le code à la compilation.",
       "alt": [
-        "Architecture où l'application est découpée en services indépendants."
+        "`BeanPost___` retouche les beans."
       ],
-      "fact": "Chacun garde sa base de données : partager les tables recrée un monolithe déguisé."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 5,
-      "col": 11,
-      "answer": "MONOLITHE",
-      "clue": "Application déployée d'un seul bloc, avec tout son code dans un même processus.",
-      "alt": [
-        "Le contraire des microservices : un seul programme qui fait tout."
-      ],
-      "fact": "Bien découpé en modules, il reste souvent le meilleur choix pour commencer."
+      "fact": "Lombok et MapStruct en sont."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 6,
-      "col": 1,
-      "answer": "FRONTIERE",
-      "clue": "Limite entre deux parties d'un système, qu'on ne traverse que par une interface.",
+      "row": 4,
+      "col": 0,
+      "answer": "PROXYGEN",
+      "clue": "`org.example.User$HibernateProxy$x1` : classe issue de la ___ (abrégé).",
       "alt": [
-        "Ligne qui sépare le métier de la technique, ou deux modules entre eux."
+        "Fabrication à l'exécution de classes mandataires."
       ],
-      "fact": "Bien placée, elle permet de changer un côté sans toucher à l'autre."
+      "fact": "Byte Buddy sert à cela."
     },
     {
-      "number": 10,
+      "number": 9,
       "dir": "down",
-      "row": 8,
-      "col": 5,
-      "answer": "PUBLIER",
-      "clue": "Un service annonce `CommandePayee` sur le bus sans savoir qui écoute.",
+      "row": 4,
+      "col": 12,
+      "answer": "DEADLOCK",
+      "clue": "`jstack` : « Found one Java-level ___ ».",
       "alt": [
-        "Émettre un événement à destination de tous les intéressés."
+        "T1 tient A et veut B, T2 tient B et veut A."
       ],
-      "fact": "Ajouter un abonné ne demande aucun changement chez celui qui émet."
+      "fact": "Prendre les verrous dans le même ordre l'évite."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 9,
-      "col": 9,
-      "answer": "COEUR",
-      "clue": "Le ___ de l'hexagone : le domaine, qui ne dépend de rien d'extérieur.",
+      "row": 6,
+      "col": 5,
+      "answer": "AGGREGATE",
+      "clue": "`@___Root class Order` : frontière de cohérence en DDD.",
       "alt": [
-        "Centre d'une architecture propre, où vivent les règles métier."
+        "Grappe d'objets modifiée par une seule entrée."
       ],
-      "fact": "On doit pouvoir le tester sans base de données ni serveur web."
+      "fact": "Une transaction n'en modifie qu'un, idéalement."
     },
     {
       "number": 13,
       "dir": "down",
-      "row": 10,
-      "col": 7,
-      "answer": "SORTANT",
-      "clue": "Port ___ : l'interface dont le métier a besoin, comme `DepotCommandes`.",
+      "row": 7,
+      "col": 9,
+      "answer": "ROW",
+      "clue": "`SELECT ... FOR UPDATE` verrouille chaque ___ lue.",
       "alt": [
-        "Se dit d'un port par lequel le métier appelle l'extérieur : base, mail, paiement."
+        "`___Mapper` convertit un résultat SQL en objet."
       ],
-      "fact": "Le métier le déclare, l'infrastructure l'implémente : c'est l'inversion de dépendance."
+      "fact": "Spring JDBC en fait un usage central."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 8,
+      "col": 2,
+      "answer": "STREAMS",
+      "clue": "`Kafka ___` : traiter les topics sans cluster séparé.",
+      "alt": [
+        "`builder…mapValues(…).to(\"out\")` avec la librairie Kafka ___."
+      ],
+      "fact": "Il conserve son état dans des topics."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 11,
+      "col": 9,
+      "answer": "JITTER",
+      "clue": "`delay = base * 2^n + random()` : le terme aléatoire.",
+      "alt": [
+        "Hasard ajouté aux reprises pour désynchroniser les clients."
+      ],
+      "fact": "Sans elle, tous réessaient au même instant."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 12,
+      "col": 7,
+      "answer": "ONION",
+      "clue": "Architecture en ___ : des anneaux, le domaine au centre.",
+      "alt": [
+        "Les dépendances pointent vers l'intérieur."
+      ],
+      "fact": "Jeffrey Palermo l'a nommée en 2008."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 11,
+      "answer": "LOADER",
+      "clue": "`Thread.currentThread().getContextClass___()`",
+      "alt": [
+        "`ClassNotFoundException` : le class ___ ne trouve pas la classe."
+      ],
+      "fact": "Java en a une hiérarchie."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 14,
+      "col": 0,
+      "answer": "FLUSH",
+      "clue": "`entityManager.___();` envoie le SQL sans valider.",
+      "alt": [
+        "`writer.___()` pousse le tampon."
+      ],
+      "fact": "Il ne remplace pas le commit."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 14,
+      "col": 3,
+      "answer": "TOKEN",
+      "clue": "`Authorization: Bearer <___>`",
+      "alt": [
+        "Unité produite par l'analyseur lexical."
+      ],
+      "fact": "Un jeton de clôture ou d'accès porte le même mot."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 16,
+      "col": 5,
+      "answer": "TAG",
+      "clue": "`docker build -t api:1.4` attribue une ___.",
+      "alt": [
+        "`git ___ v1.0` marque un commit."
+      ],
+      "fact": "Une étiquette mobile comme `latest` trompe."
     }
   ]
 }

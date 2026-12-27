@@ -2,7 +2,7 @@
 mot: "CONTRIBUTE"
 titre: "Contribuer à un projet"
 niveau: 1
-voir_aussi: ["ISSUE"]
+voir_aussi: [ISSUE]
 docs:
   - titre: "Documentation GitHub – Contribuer à un projet"
     url: https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project

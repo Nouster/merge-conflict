@@ -2,7 +2,7 @@
 mot: "TITLE"
 titre: "Titre du commit"
 niveau: 1
-voir_aussi: ["MESSAGE"]
+voir_aussi: [MESSAGE]
 docs:
   - titre: "Documentation Git – Titre du commit"
     url: https://git-scm.com/docs/git-commit

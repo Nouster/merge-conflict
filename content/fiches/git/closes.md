@@ -2,7 +2,7 @@
 mot: "CLOSES"
 titre: "Mot-clé Closes"
 niveau: 1
-voir_aussi: ["ISSUE", "PULLREQUEST"]
+voir_aussi: [ISSUE]
 docs:
   - titre: "Documentation GitLab – Mot-clé Closes"
     url: https://docs.gitlab.com/user/project/issues/managing_issues/

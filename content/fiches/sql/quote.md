@@ -2,7 +2,7 @@
 mot: QUOTE
 titre: QUOTE
 niveau: 1
-voir_aussi: [ECHAPPEMENT, LIKE, CHAR]
+voir_aussi: [LIKE, CHAR]
 docs:
   - titre: Documentation SQLite – Expressions
     url: https://www.sqlite.org/lang_expr.html

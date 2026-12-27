@@ -1,8 +1,8 @@
 ---
 mot: OVERRIDE
 titre: Override
-niveau: 2
-voir_aussi: [REDEFINITION, SURCHARGE, SIGNATURE, EXTENDS]
+niveau: 1
+voir_aussi: [SURCHARGE, SIGNATURE, EXTENDS]
 docs:
   - titre: The Java Tutorials – Redéfinir une méthode
     url: https://docs.oracle.com/javase/tutorial/java/IandI/override.html

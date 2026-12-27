@@ -12,6 +12,8 @@ const seed = (page: Page, p = progress) =>
   }, p);
 
 const noStar = async (page: Page, where: string) => {
+  // #550 Le bouton d'examen garde sa propre ★ : il apparaît dès la première grille de 32 mots
+  await page.locator(".exam-star").evaluateAll((els) => els.forEach((e) => e.remove()));
   const text = await page.locator("body").innerText();
   expect(text, where).not.toMatch(/[★☆]|[ée]toile/i);
   const labels = await page.locator("[aria-label], [title]").evaluateAll((els) => els.map((e) => `${e.getAttribute("aria-label") ?? ""} ${e.getAttribute("title") ?? ""}`).join(" "));

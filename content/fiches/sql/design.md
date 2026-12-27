@@ -2,7 +2,7 @@
 mot: DESIGN
 titre: DESIGN
 niveau: 2
-voir_aussi: [MODELING, SCHEMA, NORMALISATION]
+voir_aussi: [MODELING, SCHEMA]
 docs:
   - titre: Documentation PostgreSQL – Définition des données
     url: https://www.postgresql.org/docs/current/ddl.html

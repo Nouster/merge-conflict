@@ -2,7 +2,7 @@
 mot: ORPHAN
 titre: Branche orpheline
 niveau: 3
-voir_aussi: [BRANCHE, PARENT, DEPOT, CHECKOUT]
+voir_aussi: [BRANCH, PARENT, CHECKOUT]
 docs:
   - titre: Documentation Git – git checkout
     url: https://git-scm.com/docs/git-checkout

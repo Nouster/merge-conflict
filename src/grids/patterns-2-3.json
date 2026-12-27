@@ -5,49 +5,49 @@
   "grid": 3,
   "title": "Arbres et partage",
   "branch": "perf/arbres",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
-    "answer": "COMPOSITE",
-    "clue": "Patron qui traite de la même façon un objet seul et un groupe d'objets, rangés en arbre.",
-    "fact": "Les composants graphiques de Swing en sont un exemple : un panneau contient d'autres composants.",
+    "answer": "HIERARCHY",
+    "clue": "Organisation en niveaux, parents au-dessus de leurs enfants.",
+    "fact": "Le composite modélise ce genre de structure, comme des dossiers et des fichiers.",
     "cells": [
       [
-        12,
-        7
-      ],
-      [
-        4,
-        3
-      ],
-      [
-        9,
-        4
-      ],
-      [
-        0,
-        8
-      ],
-      [
-        14,
-        2
-      ],
-      [
-        12,
+        15,
         0
       ],
       [
-        16,
-        10
+        2,
+        8
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        18,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        9,
+        1
       ],
       [
         6,
-        12
-      ],
-      [
-        12,
-        12
+        4
       ]
     ]
   },
@@ -55,194 +55,386 @@
     {
       "number": 2,
       "dir": "across",
-      "row": 1,
-      "col": 7,
-      "answer": "TAILLE",
-      "clue": "La ___ d'un dossier : la somme de celles de ses fichiers et sous-dossiers.",
+      "row": 0,
+      "col": 3,
+      "answer": "SUBSYSTEM",
+      "clue": "Ensemble de classes qu'une façade cache derrière une interface simple.",
       "alt": [
-        "Calcul typique d'un Composite : chaque nœud additionne ce que lui donnent ses enfants."
+        "La façade connaît le ___, pas l'inverse."
       ],
-      "fact": "La feuille donne la sienne ; le composite fait la somme."
+      "fact": "Le client n'en voit rien."
     },
     {
-      "number": 6,
+      "number": 5,
       "dir": "across",
-      "row": 4,
-      "col": 2,
-      "answer": "CONTENANT",
-      "clue": "Le dossier en est un : un composite qui garde d'autres éléments.",
+      "row": 2,
+      "col": 3,
+      "answer": "PIPELINE",
+      "clue": "Suite d'étapes où chacune transforme la sortie de la précédente.",
       "alt": [
-        "Objet qui en regroupe d'autres et transmet les appels à chacun."
+        "`lines.stream().map(…).filter(…).toList()` en forme un."
       ],
-      "fact": "Il peut contenir d'autres objets comme lui : c'est ce qui crée la profondeur."
+      "fact": "L'idée vient des tubes d'Unix."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 6,
-      "col": 1,
-      "answer": "PROFONDE",
-      "clue": "Copie ___ : on duplique l'objet et tout ce qu'il contient, sans rien partager.",
+      "row": 3,
+      "col": 0,
+      "answer": "TYPE",
+      "clue": "Classe de valeurs et les opérations permises dessus, en anglais.",
       "alt": [
-        "Se dit d'une copie complètement indépendante de l'original."
+        "`record Email(String value)` crée un ___ métier."
       ],
-      "fact": "Avec des objets qui se référencent en boucle, il faut éviter de copier sans fin."
+      "fact": "Un type précis évite de confondre deux chaînes."
     },
     {
-      "number": 9,
+      "number": 8,
       "dir": "across",
-      "row": 8,
-      "col": 1,
-      "answer": "HIERARCHIE",
-      "clue": "Dossiers dans des dossiers, menus dans des menus : une ___ que le Composite représente.",
-      "alt": [
-        "Organisation en niveaux emboîtés, du tout vers les parties."
-      ],
-      "fact": "Le Composite la parcourt sans `if` sur le type de chaque élément."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 10,
+      "row": 4,
       "col": 3,
-      "answer": "DELEGATION",
-      "clue": "Le composite ne fait rien lui-même : il confie l'appel à chacun de ses enfants.",
+      "answer": "RESOURCE",
+      "clue": "Chose limitée à ouvrir puis fermer : fichier, connexion, socket.",
       "alt": [
-        "Confier une tâche à un autre objet plutôt que de la faire soi-même."
+        "`try (var ___ = open())` la ferme seul."
       ],
-      "fact": "Elle est au cœur de beaucoup de patrons : Composite, Décorateur, Stratégie."
+      "fact": "En REST, le même mot désigne ce que désigne une URL."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "LAYERED",
+      "clue": "Qualifie une architecture où chaque niveau ne s'appuie que sur celui d'en dessous.",
+      "alt": [
+        "« ___ architecture » : présentation, métier, données."
+      ],
+      "fact": "C'est le style le plus répandu et le plus simple à expliquer."
     },
     {
       "number": 12,
       "dir": "across",
-      "row": 12,
-      "col": 0,
-      "answer": "SUPERFICIELLE",
-      "clue": "Copie ___ : on copie l'objet, mais ses listes restent partagées avec l'original.",
+      "row": 6,
+      "col": 10,
+      "answer": "TEE",
+      "clue": "Branchement qui envoie un flux vers deux destinations.",
       "alt": [
-        "Se dit d'une copie qui duplique les références sans dupliquer les objets visés."
+        "`ls | ___ out.txt`"
       ],
-      "fact": "Par défaut, `clone()` en Java en fait une : modifier la liste copiée change l'originale."
+      "fact": "Le nom vient du raccord en T de plomberie."
     },
     {
-      "number": 15,
+      "number": 13,
       "dir": "across",
-      "row": 14,
-      "col": 0,
-      "answer": "PROTOTYPE",
-      "clue": "`modele.clone()` puis on change deux champs : un objet neuf sans tout reconstruire.",
+      "row": 8,
+      "col": 7,
+      "answer": "ACTION",
+      "clue": "Objet qui décrit ce qui s'est passé, envoyé à un store.",
       "alt": [
-        "Patron de création qui fabrique un objet en copiant un exemplaire existant."
+        "`dispatch({ type: \"todo/added\" })` envoie une ___."
       ],
-      "fact": "Utile quand la création est coûteuse, ou quand la classe exacte n'est connue qu'à l'exécution."
+      "fact": "Elle porte un type et parfois une charge utile."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "SHARD",
+      "clue": "Morceau d'une base réparti sur un autre serveur.",
+      "alt": [
+        "`___ = hash(userId) % 4`"
+      ],
+      "fact": "La clé de répartition se change difficilement."
     },
     {
       "number": 16,
       "dir": "across",
-      "row": 16,
-      "col": 6,
-      "answer": "MEMOIRE",
-      "clue": "Ce que le Poids-mouche économise : des milliers de lettres partagent leur police.",
+      "row": 10,
+      "col": 4,
+      "answer": "RACE",
+      "clue": "« ___ condition » : résultat qui dépend de l'ordre des threads.",
       "alt": [
-        "Ressource que l'on épargne en partageant les objets identiques."
+        "`count++` sans verrou en est le cas d'école."
       ],
-      "fact": "On mesure avant d'optimiser : le patron n'aide que s'il y a vraiment des milliers d'objets."
+      "fact": "Ces bugs sont difficiles à reproduire."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 10,
+      "col": 9,
+      "answer": "FAIL",
+      "clue": "« ___ fast » : signaler l'erreur dès qu'elle survient.",
+      "alt": [
+        "`Objects.requireNonNull(x)` applique « ___ fast »."
+      ],
+      "fact": "Un échec précoce est plus facile à diagnostiquer."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "GRAPH",
+      "clue": "Ensemble de nœuds reliés, où les cycles sont permis.",
+      "alt": [
+        "`Map<Node, List<Node>>` en représente un."
+      ],
+      "fact": "Un arbre en est un cas sans cycle."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 13,
+      "col": 6,
+      "answer": "RESTORE",
+      "clue": "Remettre un objet dans l'état sauvegardé, en anglais.",
+      "alt": [
+        "`editor.___(memento);`"
+      ],
+      "fact": "L'annulation s'appuie sur cette opération."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 14,
+      "col": 3,
+      "answer": "AOT",
+      "clue": "Sigle : compilation faite avant l'exécution, contraire du JIT.",
+      "alt": [
+        "GraalVM native-image l'utilise."
+      ],
+      "fact": "Elle accélère le démarrage."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "HEAP",
+      "clue": "Zone mémoire Java où vivent les objets créés par `new`.",
+      "alt": [
+        "`-Xmx512m` borne la taille du ___."
+      ],
+      "fact": "Le ramasse-miettes le nettoie."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 15,
+      "col": 5,
+      "answer": "REFERENT",
+      "clue": "Objet visé par un pointeur, par exemple un pointeur faible.",
+      "alt": [
+        "`weakRef.get()` renvoie le ___."
+      ],
+      "fact": "Le ramasse-miettes peut le supprimer s'il n'est que faiblement référencé."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 17,
+      "col": 0,
+      "answer": "SAVE",
+      "clue": "Persister un objet, nom de méthode courant d'un dépôt, en anglais.",
+      "alt": [
+        "`repository.___(user);`"
+      ],
+      "fact": "Avec Spring Data, il insère ou met à jour."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 3,
+      "answer": "EXTRINSIC",
+      "clue": "Dans le poids mouche, l'état propre à chaque usage, passé en paramètre.",
+      "alt": [
+        "La position d'une lettre à l'écran : état ___."
+      ],
+      "fact": "Le sortir de l'objet permet de le partager."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 8,
-      "answer": "PARTAGE",
-      "clue": "Le Poids-mouche économise la mémoire grâce à lui : un seul objet pour mille usages.",
+      "col": 0,
+      "answer": "POLTERGEIST",
+      "clue": "Anti-patron : objet éphémère qui ne fait que déclencher d'autres objets.",
       "alt": [
-        "Réemploi d'un même objet par plusieurs autres, au lieu d'en créer un chacun."
+        "Un « ___ » apparaît, appelle, disparaît : on peut le supprimer."
       ],
-      "fact": "Un objet partagé doit être immuable, sinon un changement touche tous ceux qui l'utilisent."
+      "fact": "Le nom allemand signifie « esprit frappeur »."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "SUPER",
+      "clue": "Mot-clé Java qui appelle la méthode ou le constructeur du parent.",
+      "alt": [
+        "`___.close();`"
+      ],
+      "fact": "Le patron de méthode évite qu'on doive l'appeler."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 1,
-      "col": 12,
-      "answer": "ENFANT",
-      "clue": "Dans un Composite, chaque élément contenu par un nœud : fichier ou sous-dossier.",
+      "row": 0,
+      "col": 8,
+      "answer": "SPI",
+      "clue": "Sigle : interface qu'un fournisseur implémente pour se brancher sur un framework.",
       "alt": [
-        "Élément rattaché à un nœud parent dans un arbre."
+        "`ServiceLoader` charge les implémentations d'un ___."
       ],
-      "fact": "Le composite les garde dans une liste et leur délègue le travail."
+      "fact": "L'API s'appelle ; le SPI s'implémente."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 2,
-      "col": 2,
-      "answer": "RECURSIF",
-      "clue": "`taille()` d'un dossier appelle `taille()` de chaque enfant : un appel de ce genre.",
-      "alt": [
-        "Se dit d'un traitement qui s'appelle lui-même sur les parties d'une structure."
-      ],
-      "fact": "Il s'arrête sur les feuilles : sans elles, il tournerait sans fin."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 3,
-      "col": 4,
-      "answer": "UNIFORME",
-      "clue": "Traitement ___ : le client appelle `afficher()` sur un fichier comme sur un dossier.",
-      "alt": [
-        "Se dit d'un traitement identique pour un élément seul et pour un groupe."
-      ],
-      "fact": "C'est tout l'intérêt du Composite : plus de `instanceof` dans le code client."
-    },
-    {
-      "number": 8,
-      "dir": "down",
-      "row": 7,
+      "row": 0,
       "col": 10,
-      "answer": "FEUILLE",
-      "clue": "Un fichier dans l'arbre des dossiers : l'élément qui n'a pas d'enfant.",
+      "answer": "ELEMENT",
+      "clue": "Dans le visiteur, l'objet visité qui expose une méthode d'acceptation.",
       "alt": [
-        "Nœud terminal d'un Composite, qui fait le vrai travail."
+        "`interface ___ { void accept(Visitor v); }`"
       ],
-      "fact": "C'est sur elle que s'arrête un parcours récursif."
+      "fact": "Ajouter un type d'élément oblige à changer les visiteurs."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "POSTEL",
+      "clue": "« Loi de ___ » : strict dans ce qu'on envoie, tolérant dans ce qu'on reçoit.",
+      "alt": [
+        "Aussi appelée principe de robustesse."
+      ],
+      "fact": "Jon Postel l'a formulée pour les protocoles d'Internet."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "USECASE",
+      "clue": "Classe qui réalise une intention de l'utilisateur, en un seul mot anglais.",
+      "alt": [
+        "`class RegisterUser___` : ni web ni base."
+      ],
+      "fact": "La Clean Architecture les met au centre."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 5,
+      "col": 12,
+      "answer": "KERNEL",
+      "clue": "« Shared ___ » : petit modèle commun à deux contextes en DDD.",
+      "alt": [
+        "Le noyau d'un système d'exploitation porte ce nom."
+      ],
+      "fact": "Chaque changement demande l'accord des deux équipes."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 10,
-      "col": 12,
-      "answer": "NOEUD",
-      "clue": "Élément d'un arbre d'objets : une feuille ou un composite qui en contient d'autres.",
+      "row": 6,
+      "col": 2,
+      "answer": "LOCATOR",
+      "clue": "« Service ___ » : annuaire qu'un objet interroge pour trouver ses dépendances.",
       "alt": [
-        "Point d'un arbre, relié à son parent et, s'il en a, à ses enfants."
+        "`Services.lookup(Mailer.class)` en est un."
       ],
-      "fact": "Dans le Composite, tous partagent la même interface, qu'ils aient des enfants ou non."
+      "fact": "Il cache les dépendances, contrairement à l'injection."
     },
     {
-      "number": 13,
+      "number": 15,
+      "dir": "down",
+      "row": 9,
+      "col": 4,
+      "answer": "DROP",
+      "clue": "Rejeter des éléments quand le consommateur ne suit plus (mot anglais).",
+      "alt": [
+        "`onBackpressure___()` en Reactor."
+      ],
+      "fact": "Jeter vaut parfois mieux que saturer la mémoire."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 10,
+      "col": 9,
+      "answer": "FACTORIES",
+      "clue": "Au pluriel : les objets spécialisés dans la création d'autres objets.",
+      "alt": [
+        "L'Abstract Factory les regroupe par famille."
+      ],
+      "fact": "Passer par elles évite d'éparpiller les `new`."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 10,
+      "col": 11,
+      "answer": "INTRINSIC",
+      "clue": "Dans le poids mouche, l'état partagé qui ne dépend pas du contexte.",
+      "alt": [
+        "La forme d'une lettre, mais pas sa position : état ___."
+      ],
+      "fact": "Il doit être immuable pour être partagé."
+    },
+    {
+      "number": 20,
       "dir": "down",
       "row": 12,
-      "col": 2,
-      "answer": "POOL",
-      "clue": "Réserve d'objets prêts à resservir, prêtés puis rendus au lieu d'être recréés.",
+      "col": 3,
+      "answer": "ADAPTEE",
+      "clue": "L'objet existant, à l'interface incompatible, qu'on enveloppe pour le brancher.",
       "alt": [
-        "Comme le Poids-mouche, il évite de créer sans cesse des objets coûteux."
+        "`new Wrapper(old)` : `old`, à l’interface incompatible, est celui-ci."
       ],
-      "fact": "Un objet rendu sale (mal remis à zéro) contamine l'emprunteur suivant."
+      "fact": "Il ignore qu'on l'adapte."
     },
     {
-      "number": 14,
+      "number": 21,
       "dir": "down",
       "row": 12,
       "col": 7,
-      "answer": "COPIE",
-      "clue": "Le Prototype en crée une à partir d'un modèle, au lieu de tout reconstruire.",
+      "answer": "SELF",
+      "clue": "Référence de l'objet à lui-même dans d'autres langages (mot anglais).",
       "alt": [
-        "Nouvel objet obtenu en dupliquant un objet existant."
+        "Python : premier paramètre `___`."
       ],
-      "fact": "Il faut choisir jusqu'où elle va : seulement l'objet, ou aussi ce qu'il contient."
+      "fact": "En Java, c'est le rôle de `this`."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 14,
+      "col": 5,
+      "answer": "TRAIT",
+      "clue": "Unité de comportement réutilisable, proche d'une interface avec du code.",
+      "alt": [
+        "Scala et PHP ont ce mot-clé."
+      ],
+      "fact": "Le concept a été formalisé en 2003."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 0,
+      "answer": "HOST",
+      "clue": "Programme qui charge et exécute des extensions, en anglais.",
+      "alt": [
+        "Les plugins se branchent sur un ___."
+      ],
+      "fact": "L'en-tête HTTP du même nom désigne le serveur visé."
     }
   ]
 }

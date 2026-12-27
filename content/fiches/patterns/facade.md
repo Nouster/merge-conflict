@@ -2,7 +2,7 @@
 mot: FACADE
 titre: Façade
 niveau: 1
-voir_aussi: ["PROXY", "MEDIATEUR"]
+voir_aussi: ["PROXY"]
 docs:
   - titre: Refactoring.Guru – Façade
     url: https://refactoring.guru/fr/design-patterns/facade

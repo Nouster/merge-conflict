@@ -2,7 +2,7 @@
 mot: IOC
 titre: Inversion de contrôle (IoC)
 niveau: 1
-voir_aussi: [HOLLYWOOD, INJECTION, SPRING, INVERSION]
+voir_aussi: ["HOLLYWOOD", "INJECTION", "INVERSION"]
 docs:
   - titre: Martin Fowler – Inversion of Control Containers
     url: https://martinfowler.com/articles/injection.html

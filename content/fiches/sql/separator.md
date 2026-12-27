@@ -2,7 +2,7 @@
 mot: SEPARATOR
 titre: SEPARATOR
 niveau: 1
-voir_aussi: ["AGGREGATE", "CSV", "ECHAPPEMENT"]
+voir_aussi: [AGGREGATE, CSV]
 docs:
   - titre: "Documentation SQLite – Fonctions d’agrégat"
     url: https://www.sqlite.org/lang_aggfunc.html

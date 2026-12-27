@@ -2,7 +2,7 @@
 mot: TARGET
 titre: Dossier target
 niveau: 1
-voir_aussi: [BUILD, JAR, MAVEN]
+voir_aussi: [BUILD, JAR]
 docs:
   - titre: Maven – Standard Directory Layout
     url: https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html

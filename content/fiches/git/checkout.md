@@ -2,7 +2,7 @@
 mot: CHECKOUT
 titre: Checkout
 niveau: 1
-voir_aussi: [BRANCHE, HEAD, STASH]
+voir_aussi: [BRANCH, HEAD, STASH]
 docs:
   - titre: Documentation Git – git checkout
     url: https://git-scm.com/docs/git-checkout

@@ -2,7 +2,7 @@
 mot: "IMAGE"
 titre: "Image de conteneur"
 niveau: 1
-voir_aussi: ["CONTAINER"]
+voir_aussi: [CONTAINER]
 docs:
   - titre: "Documentation GitHub – Image de conteneur"
     url: https://docs.github.com/en/actions/get-started/understand-github-actions

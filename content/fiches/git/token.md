@@ -2,7 +2,7 @@
 mot: TOKEN
 titre: Jeton d'accès
 niveau: 1
-voir_aussi: [HTTPS, SSH, SERVEUR, HOTE]
+voir_aussi: [HTTPS, SSH, HOST]
 docs:
   - titre: GitHub – Jetons d'accès personnels
     url: https://docs.github.com/fr/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens

@@ -2,7 +2,7 @@
 mot: "EXPIRATION"
 titre: "Expiration d'un jeton"
 niveau: 1
-voir_aussi: ["TOKEN", "ACCESS"]
+voir_aussi: [TOKEN, ACCESS]
 docs:
   - titre: "Documentation GitHub – Expiration d'un jeton"
     url: https://docs.github.com/en/account-and-profile

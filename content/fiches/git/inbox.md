@@ -2,7 +2,7 @@
 mot: "INBOX"
 titre: "Boîte de notifications"
 niveau: 1
-voir_aussi: ["WATCH"]
+voir_aussi: [WATCH]
 docs:
   - titre: "Documentation GitHub – Boîte de notifications"
     url: https://docs.github.com/en/get-started/learning-about-github/github-glossary

@@ -2,7 +2,7 @@
 mot: MINUS
 titre: MINUS
 niveau: 2
-voir_aussi: [EXCEPT, UNION, INTERSECT]
+voir_aussi: [EXCEPT, UNION]
 docs:
   - titre: Documentation SQLite – SELECT (EXCEPT)
     url: https://www.sqlite.org/lang_select.html

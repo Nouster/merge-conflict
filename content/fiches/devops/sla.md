@@ -2,7 +2,7 @@
 mot: SLA
 titre: SLA (contrat de service)
 niveau: 3
-voir_aussi: [SLO, SLI, BUDGET]
+voir_aussi: [SLI]
 docs:
   - titre: Google SRE Book – Service Level Objectives
     url: https://sre.google/sre-book/service-level-objectives/

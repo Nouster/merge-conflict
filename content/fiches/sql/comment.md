@@ -2,7 +2,7 @@
 mot: COMMENT
 titre: COMMENT
 niveau: 1
-voir_aussi: ["SYNTAX", "KEYWORD", "ECHAPPEMENT"]
+voir_aussi: [SYNTAX, KEYWORD]
 docs:
   - titre: "Documentation PostgreSQL – Lexical Structure"
     url: https://www.postgresql.org/docs/current/sql-syntax-lexical.html

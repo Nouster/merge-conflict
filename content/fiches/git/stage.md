@@ -2,7 +2,7 @@
 mot: "STAGE"
 titre: "Stage GitLab"
 niveau: 1
-voir_aussi: ["PIPELINE", "JOB"]
+voir_aussi: [PIPELINE, JOB]
 docs:
   - titre: "Documentation Git – Stage GitLab"
     url: https://git-scm.com/docs/gitglossary

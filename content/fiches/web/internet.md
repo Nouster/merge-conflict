@@ -2,7 +2,7 @@
 mot: INTERNET
 titre: Internet
 niveau: 1
-voir_aussi: [HTTP, DNS, NAVIGATEUR]
+voir_aussi: []
 docs:
   - titre: MDN – Comment fonctionne Internet
     url: https://developer.mozilla.org/fr/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work

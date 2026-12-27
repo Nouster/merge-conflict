@@ -2,7 +2,7 @@
 mot: GITIGNORE
 titre: .gitignore
 niveau: 1
-voir_aussi: [STATUS, ADD, DEPOT]
+voir_aussi: [STATUS, ADD]
 docs:
   - titre: Documentation Git – gitignore
     url: https://git-scm.com/docs/gitignore

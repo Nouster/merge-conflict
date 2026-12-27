@@ -1,8 +1,8 @@
 ---
 mot: LOCATION
 titre: En-tête Location
-niveau: 2
-voir_aussi: [REDIRECTION, CREE, DEPLACE]
+niveau: 1
+voir_aussi: []
 docs:
   - titre: MDN – Location
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Location

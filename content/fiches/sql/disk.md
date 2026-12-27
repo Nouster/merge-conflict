@@ -2,7 +2,7 @@
 mot: DISK
 titre: DISK
 niveau: 1
-voir_aussi: [JOURNAL, SAUVEGARDE, DUMP]
+voir_aussi: [DUMP]
 docs:
   - titre: Documentation SQLite – langage SQL
     url: https://www.sqlite.org/lang.html

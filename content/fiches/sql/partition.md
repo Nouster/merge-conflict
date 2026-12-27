@@ -2,7 +2,7 @@
 mot: PARTITION
 titre: PARTITION BY
 niveau: 3
-voir_aussi: [OVER, FENETRE, GROUP]
+voir_aussi: [OVER, GROUP]
 docs:
   - titre: Documentation SQLite – Fonctions de fenêtre
     url: https://www.sqlite.org/windowfunctions.html

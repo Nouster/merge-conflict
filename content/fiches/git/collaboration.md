@@ -2,7 +2,7 @@
 mot: COLLABORATION
 titre: Collaboration
 niveau: 2
-voir_aussi: [REVIEWER, MERGE, FORK, CONFLIT]
+voir_aussi: [APPROVER, MERGE, FORK, CONFLICT]
 docs:
   - titre: Pro Git – Contribution à un projet
     url: https://git-scm.com/book/fr/v2/Git-distribué-Contribution-à-un-projet

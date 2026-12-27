@@ -2,7 +2,7 @@
 mot: ATTACH
 titre: docker attach
 niveau: 2
-voir_aussi: [DETACHE, EXEC, STDOUT]
+voir_aussi: [EXEC, STDOUT]
 docs:
   - titre: Docker Docs – docker container attach
     url: https://docs.docker.com/reference/cli/docker/container/attach/

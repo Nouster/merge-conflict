@@ -2,7 +2,7 @@
 mot: HOTSPOT
 titre: Security Hotspot
 niveau: 3
-voir_aussi: [SONAR, REVUE, SEVERITE]
+voir_aussi: []
 docs:
   - titre: SonarQube – Security Hotspots
     url: https://docs.sonarsource.com/sonarqube-server/latest/user-guide/security-hotspots/

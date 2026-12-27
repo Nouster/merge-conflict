@@ -1,7 +1,7 @@
 ---
 mot: CATCH
 titre: catch
-niveau: 2
+niveau: 1
 voir_aussi: [TRY, EXCEPTION, FINALLY, THROW]
 docs:
   - titre: The Java Tutorials – Les blocs catch

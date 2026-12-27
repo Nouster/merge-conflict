@@ -2,7 +2,7 @@
 mot: IMPLEMENTS
 titre: implements
 niveau: 2
-voir_aussi: [INTERFACE, EXTENDS, OVERRIDE, HERITAGE]
+voir_aussi: [INTERFACE, EXTENDS, OVERRIDE, INHERITANCE]
 docs:
   - titre: The Java Tutorials – Implémenter une interface
     url: https://docs.oracle.com/javase/tutorial/java/IandI/usinginterface.html
