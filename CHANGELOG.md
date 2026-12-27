@@ -10,7 +10,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - fix: Fill-in-the-blank clues and facts now read correctly with the answer you are looking for, in its own language
 - feat: On phones, a ▾ button next to "merge final" stows the keyboard so you can see more of the grid; tap a cell to bring it back
 - feat: On phones, the top bar now fits on one line, and a pipeline with four checkpoints shows your progress through the grid
-- feat: Web & API level 1 grids are rebuilt: 32 words each, many more crossings and cascades, now with HTML, CSS and JavaScript, English answers
+- feat: All 15 Web & API grids are rebuilt: 32 words each, many more crossings and cascades, now with HTML, CSS and JavaScript, English answers
 - feat: Git level 1 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - feat: Design patterns level 1 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - fix: The music no longer stays fast while your combo holds: it speeds up for a few seconds at each new combo step, then settles back

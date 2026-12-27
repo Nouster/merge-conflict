@@ -2,7 +2,7 @@
 mot: GRAPHQL
 titre: GraphQL
 niveau: 3
-voir_aussi: [REST, ENDPOINT, CACHE]
+voir_aussi: [REST, CACHE]
 docs:
   - titre: GraphQL – Introduction (en français)
     url: https://graphql.org/learn/

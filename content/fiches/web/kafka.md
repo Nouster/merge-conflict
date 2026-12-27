@@ -2,7 +2,7 @@
 mot: KAFKA
 titre: Apache Kafka
 niveau: 3
-voir_aussi: [TOPIC, RETENTION, PRODUCTEUR]
+voir_aussi: [TOPIC]
 docs:
   - titre: Apache Kafka – Introduction
     url: https://kafka.apache.org/intro

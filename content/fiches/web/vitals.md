@@ -2,7 +2,7 @@
 mot: VITALS
 titre: Core Web Vitals
 niveau: 3
-voir_aussi: [LIGHTHOUSE, PERFORMANCE, CHARGEMENT]
+voir_aussi: [PERFORMANCE]
 docs:
   - titre: web.dev – Web Vitals
     url: https://web.dev/articles/vitals?hl=fr

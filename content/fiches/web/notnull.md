@@ -2,7 +2,7 @@
 mot: NOTNULL
 titre: "@NotNull"
 niveau: 2
-voir_aussi: [VALID, REQUESTBODY]
+voir_aussi: [VALID]
 docs:
   - titre: Jakarta Bean Validation – @NotNull
     url: https://jakarta.ee/specifications/bean-validation/3.0/apidocs/jakarta/validation/constraints/notnull

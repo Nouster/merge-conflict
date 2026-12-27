@@ -2,7 +2,7 @@
 mot: CDN
 titre: CDN
 niveau: 3
-voir_aussi: [CACHE, LATENCE, ETAG]
+voir_aussi: [CACHE, ETAG]
 docs:
   - titre: MDN – CDN (glossaire)
     url: https://developer.mozilla.org/fr/docs/Glossary/CDN

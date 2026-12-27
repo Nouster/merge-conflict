@@ -2,7 +2,7 @@
 mot: CACHE
 titre: Cache HTTP
 niveau: 1
-voir_aussi: [ETAG, CDN, REVERSEPROXY]
+voir_aussi: [ETAG, CDN]
 docs:
   - titre: MDN – Mise en cache HTTP
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Caching

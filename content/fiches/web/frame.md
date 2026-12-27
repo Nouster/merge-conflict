@@ -2,7 +2,7 @@
 mot: FRAME
 titre: Trame WebSocket
 niveau: 3
-voir_aussi: [WEBSOCKET, HEARTBEAT, STOMP]
+voir_aussi: [STOMP]
 docs:
   - titre: MDN – Écrire des serveurs WebSocket
     url: https://developer.mozilla.org/fr/docs/Web/API/WebSockets_API/Writing_WebSocket_servers
