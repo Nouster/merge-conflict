@@ -117,7 +117,7 @@ test("jouer contre le fantôme : il avance à l'instant de word_times_ms, annonc
   await expect(page.locator(".rail.ghost .gem")).toHaveClass(/on/);
   await page.clock.resume();
   const end = await finishGrid(page);
-  expect(calls(server, "submit_run")).toHaveLength(1);
+  await expect.poll(() => calls(server, "submit_run").length).toBe(1); // part après l'affichage de la fin (chargement différé)
   await expect.poll(() => calls(server, "close_duel").length).toBe(1); // part après la réponse de submit_run
   expect(calls(server, "close_duel")[0].body).toMatchObject({ p_code: "K7Q2M" });
   const duel = end.locator(".duel-end");
