@@ -4,108 +4,77 @@
   "title": "Contrats et héritage",
   "branch": "feat/contrats",
   "seed": 52,
-  "dense": true,
   "mystery": {
     "answer": "ABSTRACTION",
     "clue": "Dans `Forme`, on ne retient que `aire()` et `perimetre()`, pas la façon de les calculer.",
     "fact": "Interfaces et classes abstraites sont les deux outils de Java pour la pratiquer."
   },
   "words": [
-    {
-      "answer": "IMPLEMENTS",
-      "clue": "Mot-clé par lequel une classe signe un contrat d'interface, à distinguer d'`extends`.",
-      "alt": ["`class Canard ___ Volant, Nageur` : on peut en lister plusieurs."],
-      "fact": "Une classe étend au plus une classe, mais implémente autant d'interfaces qu'elle veut."
-    },
-    {
-      "answer": "OVERRIDE",
-      "clue": "Annotation qui fait vérifier au compilateur qu'une méthode redéfinit bien celle du parent.",
-      "alt": ["`@___ public String toString()` : si le nom est faux, la compilation échoue."],
-      "fact": "Sans elle, une faute de frappe crée une nouvelle méthode au lieu de redéfinir, sans erreur."
-    },
-    {
-      "answer": "INSTANCEOF",
-      "clue": "`if (animal ___ Chat c)` : teste le type réel de l'objet, à l'exécution.",
-      "alt": ["Évite un `ClassCastException` avant une conversion vers `Chat`."],
-      "fact": "Depuis Java 16, il peut déclarer la variable : `animal instanceof Chat c`."
-    },
-    {
-      "answer": "UPCAST",
-      "clue": "Conversion vers le type parent, implicite et toujours sûre : `Animal a = new Chat();`.",
-      "alt": ["Un `Chat` rangé dans une variable `Animal` : on ne voit plus que ce qu'`Animal` propose."],
-      "fact": "Elle ne change pas l'objet : seule la vue qu'on a de lui devient plus restreinte."
-    },
-    {
-      "answer": "DOWNCAST",
-      "clue": "Conversion vers un type fils, qui peut échouer : `(Chat) animal`.",
-      "alt": ["À protéger avec `instanceof` pour éviter une `ClassCastException`."],
-      "fact": "Le compilateur ne garantit rien ici : le contrôle se fait à l'exécution."
-    },
-    {
-      "answer": "DIAMANT",
-      "clue": "Ambiguïté si une classe héritait de deux classes ayant la même méthode.",
-      "alt": ["Raison pour laquelle Java interdit l'héritage multiple de classes."],
-      "fact": "Avec `default`, un cas voisin existe : la classe doit alors choisir quelle version appeler."
-    },
-    {
-      "answer": "ASSOCIATION",
-      "clue": "Lien le plus faible entre deux classes : l'une garde une référence vers l'autre.",
-      "alt": ["Un `Professeur` enseigne à des `Eleves` : chacun existe sans l'autre."],
-      "fact": "L'agrégation et la composition en sont des cas plus forts, avec un tout et des parties."
-    },
-    {
-      "answer": "DEPENDANCE",
-      "clue": "Lien le plus léger : une classe n'en utilise une autre que le temps d'une méthode.",
-      "alt": ["Un paramètre ou une variable locale d'un autre type suffit à la créer."],
-      "fact": "Plus il y en a, plus le code est couplé : c'est ce qu'on cherche à réduire."
-    },
-    {
-      "answer": "DYNAMIQUE",
-      "clue": "Liaison ___ : la méthode appelée est choisie à l'exécution selon le type réel de l'objet.",
-      "alt": ["`Animal a = new Chat(); a.crier();` appelle la version de `Chat`."],
-      "fact": "Elle ne vaut que pour les méthodes d'instance : pour `static` et les champs, le choix se fait à la compilation."
-    },
-    {
-      "answer": "ABSTRAITE",
-      "clue": "Classe qu'on ne peut pas instancier : elle sert de modèle à ses sous-classes.",
-      "alt": ["`___ class Forme { }` : `new Forme()` est refusé par le compilateur."],
-      "fact": "Elle peut mêler des méthodes sans corps et des méthodes complètes."
-    },
-    {
-      "answer": "OBJECT",
-      "clue": "Type racine qui accepte n'importe quelle instance : `___ o = \"texte\";`.",
-      "alt": ["Sa méthode `toString` est celle qu'on redéfinit pour un bel affichage."],
-      "fact": "Les types primitifs n'en descendent pas, mais Java les enveloppe au besoin."
-    },
-    {
-      "answer": "OBJET",
-      "clue": "Ce que `new` renvoie : un exemplaire avec son propre état.",
-      "alt": ["Plusieurs peuvent partager la même classe, aucun ne partage ses attributs."],
-      "fact": "Deux de même contenu ne sont pas forcément le même : c'est la différence entre `equals` et `==`."
-    },
-    {
-      "answer": "CLASSE",
-      "clue": "`abstract class Forme { }` : un plan qu'on ne peut pas instancier directement.",
-      "alt": ["Ce qui est déclaré après le mot `class`."],
-      "fact": "Elle peut en contenir d'autres : on parle alors de classes internes."
-    },
-    {
-      "answer": "PROTEGE",
-      "clue": "Niveau de visibilité ouvert aux classes filles et au même paquetage.",
-      "alt": ["`___ int age;` : visible dans les sous-classes, caché du reste du monde."],
-      "fact": "Moins strict que `private`, plus strict que `public`."
-    },
-    {
-      "answer": "MEMBRE",
-      "clue": "`String nom;` et `void crier() { }` : deux des siens pour la classe qui les déclare.",
-      "alt": ["Attributs et méthodes, mais pas les constructeurs."],
-      "fact": "Une classe interne est aussi l'un d'eux pour sa classe englobante."
-    },
-    {
-      "answer": "SIGNATURE",
-      "clue": "`void crier(int fois)` : `crier(int)` en est la ___, sans le type de retour.",
-      "alt": ["Deux méthodes de même nom doivent différer par la leur."],
-      "fact": "Redéfinir exige la même, surcharger en exige une différente."
-    }
+    {"answer": "IDE", "clue": "Contrairement à un simple éditeur, il compile, débogue et refactorise.", "alt": ["Eclipse ou IntelliJ IDEA."], "fact": "Il signale des erreurs avant même la compilation."},
+    {"answer": "DOUBLE", "clue": "Sa précision dépasse celle de `float` : environ 15 chiffres.", "alt": ["`___ moyenne = 7 / 2.0;`"], "fact": "Une division par zéro y donne l'infini, sans exception."},
+    {"answer": "ARGS", "clue": "Nom usuel du tableau reçu par `main` (abréviation anglaise).", "alt": ["`public static void main(String[] ___)`"], "fact": "Il est vide, et non `null`, quand on ne passe rien."},
+    {"answer": "GETTER", "clue": "Il expose une valeur en lecture, sans donner accès au champ lui-même.", "alt": ["`Money.getAmount()` en est un."], "fact": "Un objet bien conçu en a moins qu'on ne croit."},
+    {"answer": "ALIAS", "clue": "Deux variables qui désignent le même objet : l'une est un ___ de l'autre.", "alt": ["`b = a; b.add(1);` : `a` change aussi."], "fact": "Passer une liste en paramètre crée justement cette situation."},
+    {"answer": "REMOVE", "clue": "Sur un `Iterator`, elle retire sans casser le parcours.", "alt": ["`it.___();`"], "fact": "La liste, elle, lèverait une exception pendant un `for-each`."},
+    {"answer": "SUPERCLASS", "clue": "Celle qu'on nomme après `extends`, par opposition à la fille (anglais).", "alt": ["`getClass().getSuperclass()` donne la ___."], "fact": "Une classe n'en a qu'une, mais peut implémenter plusieurs interfaces."},
+    {"answer": "INPUT", "clue": "Données qui entrent dans une méthode ou un programme (mot anglais).", "alt": ["On valide l'___ avant de s'y fier."], "fact": "Une entrée non vérifiée est la porte des injections."},
+    {"answer": "GLOBAL", "clue": "Un singleton mal utilisé devient un état de ce genre (mot anglais).", "alt": ["Accessible partout, donc difficile à tester."], "fact": "Les tests qui le modifient finissent par dépendre de leur ordre."},
+    {"answer": "ORDINAL", "clue": "Position d'une constante dans son `enum`, à partir de 0.", "alt": ["`Jour.LUNDI.___()` vaut 0."], "fact": "Ne la stocke pas : ajouter une constante la décale."},
+    {"answer": "CASE", "clue": "Il marque une valeur à tester, et peut en lister plusieurs avec des virgules.", "alt": ["`___ 6, 7 -> \"week-end\";`"], "fact": "Avec un motif de type, il peut aussi déclarer une variable."},
+    {"answer": "TREESET", "clue": "Ensemble qui garde ses éléments triés, contrairement à `HashSet`.", "alt": ["`new ___<>(noms)` les range par ordre alphabétique."], "fact": "Ses opérations coûtent un logarithme, pas un temps constant."},
+    {"answer": "ENTRY", "clue": "Une paire clé-valeur d'une `Map` (type imbriqué).", "alt": ["`for (Map.___<String,Integer> e : m.entrySet())`"], "fact": "La parcourir évite de rechercher chaque clé une seconde fois."},
+    {"answer": "COUPLING", "clue": "Deux modules qui se connaissent trop souffrent d'un ___ fort.", "alt": ["Injecter une interface plutôt qu'une classe le réduit."], "fact": "On le mesure souvent avec son contraire : la cohésion."},
+    {"answer": "VALUE", "clue": "Ce que contient une variable ; pour un objet, c'est sa référence (anglais).", "alt": ["Java passe les arguments par ___."], "fact": "La méthode reçoit une copie : réaffecter n'affecte pas l'appelant."},
+    {"answer": "ANONYMOUS", "clue": "Classe déclarée et instanciée d'un coup, sans nom (mot anglais).", "alt": ["`new Runnable() { public void run() {} }`"], "fact": "Pour une seule méthode, une lambda est plus courte."},
+    {"answer": "BASE", "clue": "Dans le vocabulaire C++, la superclasse : la classe de ___.", "alt": ["Elle ne connaît pas ses filles."], "fact": "Une classe de base fragile casse ses filles quand on la modifie."},
+    {"answer": "CLASS", "clue": "Contrairement à une interface, elle peut avoir des champs d'instance.", "alt": ["`record` et `enum` en sont des formes particulières."], "fact": "Elle n'est chargée qu'au premier usage."},
+    {"answer": "SOURCE", "clue": "La version lisible, avant que `javac` ne passe (mot anglais).", "alt": ["Le dossier `src/main/java` contient le code ___."], "fact": "Une annotation peut n'exister qu'à ce stade, puis disparaître."},
+    {"answer": "SIZE", "clue": "Pour une collection, l'équivalent du `length` d'un tableau.", "alt": ["`map.___()` compte les paires."], "fact": "Une capacité n'est pas ce nombre : c'est la place réservée."},
+    {"answer": "FALSE", "clue": "`new boolean[3]` contient trois fois cette valeur.", "alt": ["`\"a\" == new String(\"a\")` vaut ___."], "fact": "Comparer des chaînes avec `==` teste l'identité, pas le texte."},
+    {"answer": "UPCAST", "clue": "Voir un objet fils comme son type parent, sans rien écrire (anglais).", "alt": ["`Animal a = new Chien();`"], "fact": "Il est toujours sûr : aucune vérification à l'exécution."},
+    {"answer": "SUBCLASS", "clue": "La classe qui étend une autre, en anglais.", "alt": ["Pour `class B extends A`, B est une ___ de A."], "fact": "Elle n'hérite pas des constructeurs."},
+    {"answer": "POP", "clue": "Il retire et renvoie le sommet d'une pile.", "alt": ["`pile.___()`"], "fact": "Sur une pile vide, `Deque` lève une exception."},
+    {"answer": "CONSTANT", "clue": "`static final` et en majuscules : on parle de ___ (mot anglais).", "alt": ["`Math.PI` en est une."], "fact": "Sa valeur primitive est recopiée dans les classes qui l'utilisent."},
+    {"answer": "IDENTICAL", "clue": "Deux références qui visent le même objet sont dites ___ (anglais).", "alt": ["`a == b` vaut `true` pour deux objets ___."], "fact": "Deux objets égaux selon `equals` ne le sont pas forcément."},
+    {"answer": "FINAL", "clue": "Sur une méthode, il interdit la redéfinition.", "alt": ["`___ class String` : personne n'en hérite."], "fact": "Sur une classe, il protège un invariant contre les filles."},
+    {"answer": "TRUE", "clue": "`equals` doit renvoyer cela pour `x.equals(x)`.", "alt": ["`Objects.equals(null, null)` vaut ___."], "fact": "Cette propriété s'appelle la réflexivité."},
+    {"answer": "LONG", "clue": "Le type à choisir pour un identifiant qui peut dépasser 2 milliards.", "alt": ["`___ id = 3_000_000_000L;`"], "fact": "`Math.addExact` lève une exception au lieu de déborder."},
+    {"answer": "REUSE", "clue": "Réemployer du code existant (verbe anglais), but de la composition.", "alt": ["L'héritage n'est pas le seul moyen de ___ du code."], "fact": "Recopier un bloc en double le bug en même temps."},
+    {"answer": "ASSOCIATION", "clue": "Lien durable entre deux objets indépendants, sans « tout » ni partie.", "alt": ["Un `Prof` garde une liste de ses `Eleve` : c'en est une."], "fact": "L'agrégation et la composition en sont des cas plus forts."},
+    {"answer": "MAIN", "clue": "Son paramètre est un tableau de chaînes.", "alt": ["`public static void ___(String[] a)`"], "fact": "Une classe sans elle ne peut pas être lancée directement."}
+  ],
+  "layout": [
+    "7 0 across IDE",
+    "7 1 down DOUBLE",
+    "9 4 down ARGS",
+    "4 0 across GETTER",
+    "15 3 across ALIAS",
+    "3 7 across REMOVE",
+    "0 5 down SUPERCLASS",
+    "0 3 down INPUT",
+    "5 12 down GLOBAL",
+    "12 5 down ORDINAL",
+    "0 8 down CASE",
+    "11 7 down TREESET",
+    "14 7 across ENTRY",
+    "5 5 across COUPLING",
+    "0 1 down VALUE",
+    "10 11 down ANONYMOUS",
+    "7 4 across BASE",
+    "18 8 across CLASS",
+    "12 4 across SOURCE",
+    "0 12 down SIZE",
+    "14 3 down FALSE",
+    "9 1 across UPCAST",
+    "0 5 across SUBCLASS",
+    "2 3 across POP",
+    "17 0 across CONSTANT",
+    "10 9 down IDENTICAL",
+    "10 8 across FINAL",
+    "4 2 down TRUE",
+    "11 1 across LONG",
+    "3 7 down REUSE",
+    "0 10 down ASSOCIATION",
+    "1 0 across MAIN"
   ]
 }

@@ -4,108 +4,77 @@
   "title": "Exceptions",
   "branch": "fix/erreurs",
   "seed": 49,
-  "dense": true,
   "mystery": {
-    "answer": "ROBUSTESSE",
+    "answer": "ROBUSTNESS",
     "clue": "Capacité d'un programme à continuer de fonctionner malgré des erreurs.",
     "fact": "Une exception bien gérée évite qu'une erreur isolée ne fasse tomber tout le programme."
   },
   "words": [
-    {
-      "answer": "EXCEPTION",
-      "clue": "Objet qui signale qu'un problème est survenu et interrompt le déroulement normal.",
-      "alt": ["Elle remonte de méthode en méthode tant que personne ne l'attrape."],
-      "fact": "En Java, c'est une classe : on peut créer les siennes en héritant de l'une d'elles."
-    },
-    {
-      "answer": "TRY",
-      "clue": "Bloc qui entoure le code risqué dont les erreurs seront attrapées plus bas.",
-      "alt": ["`___ { lire(); } catch (IOException e) { }`"],
-      "fact": "Seul, il est interdit : il faut un `catch`, un `finally` ou des ressources."
-    },
-    {
-      "answer": "CATCH",
-      "clue": "Bloc qui reçoit l'erreur lancée dans le `try` et décide quoi en faire.",
-      "alt": ["`} ___ (IOException e) { … }`"],
-      "fact": "On peut en enchaîner plusieurs, du plus précis au plus général, ou grouper des types avec `|`."
-    },
-    {
-      "answer": "THROW",
-      "clue": "Instruction qui lance une erreur précise : `___ new IllegalStateException();`",
-      "alt": ["Elle interrompt la méthode, comme un `return` qui part vers le `catch`."],
-      "fact": "On peut lancer n'importe quel objet de type `Throwable`, pas seulement une exception."
-    },
-    {
-      "answer": "THROWS",
-      "clue": "Mot de la signature qui annonce les exceptions qu'une méthode laisse passer.",
-      "alt": ["`void lire() ___ IOException` : l'appelant doit alors réagir."],
-      "fact": "Une exception vérifiée ni attrapée ni déclarée ainsi empêche la compilation."
-    },
-    {
-      "answer": "FINALLY",
-      "clue": "Bloc exécuté dans tous les cas, erreur ou non : sert à fermer un fichier.",
-      "alt": ["`} ___ { fichier.close(); }`"],
-      "fact": "Même un `return` dans le `try` ne l'empêche pas de s'exécuter (sauf arrêt de la JVM)."
-    },
-    {
-      "answer": "CHECKED",
-      "clue": "Exception que le compilateur oblige à attraper ou à déclarer, comme `IOException`.",
-      "alt": ["À l'opposé des erreurs d'exécution : ici, ne rien faire est une erreur de compilation."],
-      "fact": "Elles sont discutées : beaucoup de bibliothèques récentes préfèrent les exceptions non vérifiées."
-    },
-    {
-      "answer": "STACKTRACE",
-      "clue": "Liste des appels en cours à l'instant de l'erreur, affichée si elle n'est pas attrapée.",
-      "alt": ["La première ligne donne le type d'erreur, puis chaque `at …` remonte d'un appel."],
-      "fact": "Elle se lit de haut en bas : l'endroit où l'erreur est née est en haut, le `main` en bas."
-    },
-    {
-      "answer": "RUNTIME",
-      "clue": "`___Exception` : erreurs de programmation que le compilateur ne force pas à gérer.",
-      "alt": ["`NullPointerException` et `IllegalArgumentException` en descendent."],
-      "fact": "Les erreurs de la JVM (`OutOfMemoryError`) sont d'une autre famille : `Error`, qu'on n'attrape pas en général."
-    },
-    {
-      "answer": "NULL",
-      "clue": "Référence qui ne pointe vers rien : l'utiliser plante le programme à l'exécution.",
-      "alt": ["Valeur par défaut des champs de type objet."],
-      "fact": "Son usage a conduit à créer `Optional` en Java 8."
-    },
-    {
-      "answer": "RETURN",
-      "clue": "`try { ___ 1; } finally { … }` : le `finally` s'exécute malgré ce mot-clé.",
-      "alt": ["Dans un `finally`, en mettre un écrase celui du `try` : à éviter."],
-      "fact": "Il fait aussi disparaître une exception en cours : c'est un piège classique."
-    },
-    {
-      "answer": "PARAMETRE",
-      "clue": "Dans `catch (IOException e)`, `e` en est un : il reçoit l'exception attrapée.",
-      "alt": ["`void lire(String chemin)` : `chemin` en est un."],
-      "fact": "Un `catch` n'en accepte qu'un seul, mais il peut regrouper plusieurs types avec `|`."
-    },
-    {
-      "answer": "PUBLIC",
-      "clue": "`___ static void main(String[] args) throws Exception` : visible de partout, JVM comprise.",
-      "alt": ["Niveau de visibilité le plus ouvert."],
-      "fact": "Une classe qui l'est doit porter le nom de son fichier."
-    },
-    {
-      "answer": "CAST",
-      "clue": "Conversion explicite `(Chat) animal` d'un `Chien` : le programme plante à l'exécution.",
-      "alt": ["`instanceof` permet de l'éviter."],
-      "fact": "Le compilateur l'accepte si les types sont de la même famille ; seule l'exécution tranche."
-    },
-    {
-      "answer": "EXTENDS",
-      "clue": "`class ErreurMetier ___ Exception { }` : pour créer sa propre exception.",
-      "alt": ["Avec lui, la nouvelle classe reçoit le comportement de la classe mère."],
-      "fact": "Hériter de l'exception d'exécution rend la sienne non contrôlée."
-    },
-    {
-      "answer": "STRING",
-      "clue": "`e.getMessage()` renvoie ce type, que l'on affiche ou journalise.",
-      "alt": ["Les messages d'erreur sont des objets de ce type."],
-      "fact": "Un message sans contexte (« erreur ») ne sert à rien : mieux vaut dire quoi, et avec quelle valeur."
-    }
+    {"answer": "GARBAGE", "clue": "Le ramasse-miettes s'appelle en anglais « ___ collector ».", "alt": ["Objets que plus rien ne référence : des déchets (anglais)."], "fact": "Il libère la mémoire, pas les fichiers ni les connexions."},
+    {"answer": "STACKTRACE", "clue": "Liste des appels imprimée quand une exception remonte (un seul mot).", "alt": ["`e.printStackTrace()` l'écrit."], "fact": "La première ligne venant de ton code est souvent la bonne piste."},
+    {"answer": "RUNTIME", "clue": "Le moment de l'exécution, par opposition à la compilation (un mot).", "alt": ["`___Exception` n'a pas à être déclarée."], "fact": "Les erreurs de ce moment n'apparaissent que si le chemin est exécuté."},
+    {"answer": "MESSAGE", "clue": "Texte descriptif porté par une exception (mot anglais).", "alt": ["`e.getMessage()`"], "fact": "Y mettre la valeur fautive fait gagner des heures."},
+    {"answer": "ERROR", "clue": "Contrairement à une exception, on ne cherche pas à la rattraper.", "alt": ["`OutOfMemoryError`"], "fact": "Attraper `Throwable` l'attrape aussi : à éviter."},
+    {"answer": "THREAD", "clue": "Fil d'exécution : un programme peut en avoir plusieurs (mot anglais).", "alt": ["`new ___(tache).start();`"], "fact": "Appeler `run` au lieu de `start` n'en crée aucun."},
+    {"answer": "PEEK", "clue": "Il regarde l'élément en tête sans le retirer.", "alt": ["`file.___()`"], "fact": "Sur une file vide, il renvoie `null` sans lever d'exception."},
+    {"answer": "INTEGER", "clue": "Classe enveloppe du type `int`.", "alt": ["`List<___>` : une liste ne contient pas de primitifs."], "fact": "Comparer deux objets de ce type avec `==` peut surprendre au-delà de 127."},
+    {"answer": "WRAP", "clue": "Envelopper une exception dans une autre, plus métier (verbe anglais).", "alt": ["`throw new ServiceException(e);` sert à ___ `e`."], "fact": "Toujours passer l'originale en cause."},
+    {"answer": "CATCH", "clue": "Plusieurs types d’exception peuvent y être réunis par une barre verticale.", "alt": ["`___ (IOException | SQLException e)`"], "fact": "Il faut placer les types les plus précis avant les plus généraux."},
+    {"answer": "RUN", "clue": "Méthode de l'interface `Runnable`.", "alt": ["`public void ___() { }`"], "fact": "L'appeler directement l'exécute dans le fil courant."},
+    {"answer": "ENUM", "clue": "Contrairement à des `int` constants, il refuse toute autre valeur.", "alt": ["`___ Statut { OUVERT, FERME }`"], "fact": "Il peut porter des champs et des méthodes."},
+    {"answer": "CAUSE", "clue": "Deuxième argument du constructeur d'une exception (mot anglais).", "alt": ["`new RuntimeException(\"lecture\", e)` garde la ___."], "fact": "La pile affiche « Caused by » pour la retrouver."},
+    {"answer": "INHERITANCE", "clue": "Relation « est un » entre deux classes (mot anglais).", "alt": ["`class Chien extends Animal`"], "fact": "Préférer la composition quand on veut seulement réutiliser."},
+    {"answer": "DECLARE", "clue": "`throws` sert à cela pour une exception contrôlée (verbe anglais).", "alt": ["Il faut l'attraper ou la ___."], "fact": "Une fille ne peut pas en ajouter de plus larges en redéfinissant."},
+    {"answer": "ANNOTATION", "clue": "Métadonnée préfixée par `@`, lue par le compilateur ou à l'exécution.", "alt": ["`@Deprecated` en est une."], "fact": "Elle ne fait rien seule : un outil doit la lire."},
+    {"answer": "FINALLY", "clue": "Bloc exécuté qu'il y ait eu une exception ou non.", "alt": ["`try { } ___ { fermer(); }`"], "fact": "Un `return` dedans écrase celui du `try`."},
+    {"answer": "NEW", "clue": "Il précède une exception qu'on lance à la volée.", "alt": ["`throw ___ IOException(\"disque\");`"], "fact": "La pile est capturée à la création de l'objet, pas au lancer."},
+    {"answer": "JOIN", "clue": "Méthode qui attend la fin d'un autre fil.", "alt": ["`t.___();`"], "fact": "Elle lève `InterruptedException`, à traiter."},
+    {"answer": "STRING", "clue": "Classe immuable du texte.", "alt": ["`___.valueOf(42)` donne \"42\"."], "fact": "Deux littéraux identiques partagent le même objet."},
+    {"answer": "RETURN", "clue": "Sortir d'une méthode normalement, contrairement à `throw`.", "alt": ["`___ Optional.empty();`"], "fact": "Renvoyer `null` à la place d'une liste vide force à tester."},
+    {"answer": "INT", "clue": "`Integer.parseInt` renvoie ce type.", "alt": ["`___ port = Integer.parseInt(texte);`"], "fact": "Un texte invalide lève `NumberFormatException`."},
+    {"answer": "HASHSET", "clue": "Ensemble sans doublons, non trié, très rapide à interroger.", "alt": ["`new ___<>(liste)` retire les doublons."], "fact": "Il s'appuie sur `hashCode` et `equals`."},
+    {"answer": "HASH", "clue": "`hashCode` renvoie ce nombre, en un mot.", "alt": ["Il sert à choisir la case d'une `HashMap`."], "fact": "Il doit rester stable tant que l'objet sert de clé."},
+    {"answer": "RETHROW", "clue": "Relancer une exception après l'avoir attrapée (un mot anglais).", "alt": ["`catch (E e) { log(e); throw e; }` sert à ___."], "fact": "Journaliser puis relancer peut écrire deux fois la même erreur."},
+    {"answer": "PUT", "clue": "`map.merge` ou celle-ci : elle écrit une valeur pour une clé.", "alt": ["`cache.___(id, user);`"], "fact": "Sa variante `putIfAbsent` n'écrase pas."},
+    {"answer": "SLEEP", "clue": "Méthode de `Thread` qui met le fil en pause.", "alt": ["`Thread.___(1000);` attend une seconde."], "fact": "Elle ne libère pas les verrous détenus."},
+    {"answer": "THROWS", "clue": "Mot-clé de l'en-tête qui annonce les exceptions possibles.", "alt": ["`void lire() ___ IOException`"], "fact": "Avec un s, il annonce ; sans s, on lance."},
+    {"answer": "THROW", "clue": "Mot-clé suivi d'un objet exception.", "alt": ["`___ e;`"], "fact": "Seuls les `Throwable` peuvent être lancés."},
+    {"answer": "STREAM", "clue": "Suite d'éléments traitée par étapes chaînées (mot anglais).", "alt": ["`noms.___().map(...)`"], "fact": "Il ne se consomme qu'une fois."},
+    {"answer": "WHILE", "clue": "Boucle qui teste la condition avant chaque tour.", "alt": ["`___ (it.hasNext()) { }`"], "fact": "La forme `do ... while` passe au moins une fois."},
+    {"answer": "CAST", "clue": "Il peut échouer avec `ClassCastException`.", "alt": ["`(Chien) animal` en est un."], "fact": "`instanceof` permet de vérifier avant."}
+  ],
+  "layout": [
+    "6 0 across GARBAGE",
+    "4 4 down STACKTRACE",
+    "0 6 down RUNTIME",
+    "5 6 across MESSAGE",
+    "13 3 down ERROR",
+    "11 0 across THREAD",
+    "18 9 across PEEK",
+    "9 7 down INTEGER",
+    "15 9 down WRAP",
+    "2 8 across CATCH",
+    "16 9 across RUN",
+    "1 4 across ENUM",
+    "2 8 down CAUSE",
+    "8 11 down INHERITANCE",
+    "12 6 across DECLARE",
+    "9 0 across ANNOTATION",
+    "7 9 down FINALLY",
+    "0 4 down NEW",
+    "0 1 across JOIN",
+    "1 0 down STRING",
+    "2 2 down RETURN",
+    "4 0 across INT",
+    "11 1 down HASHSET",
+    "15 6 down HASH",
+    "15 3 across RETHROW",
+    "13 5 down PUT",
+    "13 1 across SLEEP",
+    "17 1 across THROWS",
+    "2 0 across THROW",
+    "1 10 down STREAM",
+    "1 12 down WHILE",
+    "8 0 down CAST"
   ]
 }

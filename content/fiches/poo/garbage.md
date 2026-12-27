@@ -2,7 +2,7 @@
 mot: GARBAGE
 titre: Ramasse-miettes
 niveau: 2
-voir_aussi: [TAS, REFERENCE, JVM, "NULL"]
+voir_aussi: [HEAP, REFERENCE, JVM, "NULL"]
 docs:
   - titre: Oracle – Garbage Collection
     url: https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html

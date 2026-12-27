@@ -4,156 +4,77 @@
   "title": "Lire le code d'un autre",
   "branch": "docs/lecture",
   "seed": 1,
-  "dense": true,
   "mystery": {
     "answer": "INTERFACE",
     "clue": "Elle décrit ce qu'un objet sait faire, sans dire comment.",
     "fact": "Dépendre d'elle plutôt que d'une classe concrète rend le code plus facile à tester et à faire évoluer."
   },
   "words": [
-    {
-      "answer": "GODCLASS",
-      "clue": "`class Gestionnaire { ... } // ___`",
-      "alt": [
-        "`// ___ : gère clients, factures, mails`"
-      ],
-      "fact": "On la découpe en classes plus petites, chacune avec une seule raison de changer."
-    },
-    {
-      "answer": "ANEMIQUE",
-      "clue": "`class Client { String nom; } // ___`",
-      "alt": [
-        "`// ___ : objets sans comportement`"
-      ],
-      "fact": "Ça ressemble à de la POO, mais c'est de la programmation procédurale avec des classes."
-    },
-    {
-      "answer": "SMELL",
-      "clue": "`// Code ___ : méthode de 200 lignes`",
-      "alt": [
-        "`void f(int a, int b, int c) {} // ___`"
-      ],
-      "fact": "Le code smell se détecte à la lecture ; on le corrige en refactorisant, sans changer le comportement."
-    },
-    {
-      "answer": "INVARIANT",
-      "clue": "`// ___ : solde >= 0 toujours vrai`",
-      "alt": [
-        "`assert solde >= 0; // ___`"
-      ],
-      "fact": "Les attributs `private` la protègent : personne d'autre ne peut la casser."
-    },
-    {
-      "answer": "PRECONDITION",
-      "clue": "`assert diviseur != 0; // ___`",
-      "alt": [
-        "`// ___ : garantie par l'appelant`"
-      ],
-      "fact": "Une sous-classe ne doit pas en exiger plus que sa classe mère : sinon, elle casse Liskov."
-    },
-    {
-      "answer": "CONTRAT",
-      "clue": "`// ___ : entrée et promesse de sortie`",
-      "alt": [
-        "`interface I { int calculer(); // ___ }`"
-      ],
-      "fact": "Une redéfinition peut promettre plus qu'avant, jamais moins."
-    },
-    {
-      "answer": "TELL",
-      "clue": "`compte.debiter(10); // ___`",
-      "alt": [
-        "`// Don't ask, ___`"
-      ],
-      "fact": "Elle garde la logique près des données et réduit les accesseurs."
-    },
-    {
-      "answer": "REFLEXION",
-      "clue": "`Class.forName(\"Chat\"); // ___`",
-      "alt": [
-        "`c.getDeclaredFields(); // ___ privés`"
-      ],
-      "fact": "Elle contourne la visibilité et le compilateur : puissante, lente, et fragile au renommage."
-    },
-    {
-      "answer": "ASSERT",
-      "clue": "`___ age >= 0 : \"âge négatif\";`",
-      "alt": [
-        "`// ___ : lancer la JVM avec -ea`"
-      ],
-      "fact": "Il vérifie les erreurs de programmation, pas les entrées d'un utilisateur."
-    },
-    {
-      "answer": "TESTABLE",
-      "clue": "`// code ___ : sans base ni réseau`",
-      "alt": [
-        "`new Service(); // pas ___ : new caché`"
-      ],
-      "fact": "Dépendre d'interfaces plutôt que de classes concrètes la rend facile à obtenir."
-    },
-    {
-      "answer": "COUPLAGE",
-      "clue": "`class A { B b; C c; D d; } // ___ fort`",
-      "alt": [
-        "`// ___ : dépendances entre classes`"
-      ],
-      "fact": "Dépendre d'interfaces plutôt que de classes concrètes le réduit."
-    },
-    {
-      "answer": "COHESION",
-      "clue": "`class Outils { trier(); lire(); }\n// ___ faible`",
-      "alt": [
-        "`class Panier { add(); } // ___ forte`"
-      ],
-      "fact": "Elle va de pair avec un couplage faible : on les vise ensemble."
-    },
-    {
-      "answer": "DEMETER",
-      "clue": "`a.getB().getC().faire(); // ___`",
-      "alt": [
-        "`// loi de ___ : voisins seulement`"
-      ],
-      "fact": "La chaîne d'appels avec point, `getB().getC()`, est son signe le plus visible."
-    },
-    {
-      "answer": "LISKOV",
-      "clue": "`r.setLargeur(2); // ___ casse`",
-      "alt": [
-        "`void f(Rectangle r){r.go();} // ___`"
-      ],
-      "fact": "Lancer `UnsupportedOperationException` dans une redéfinition est un signe de sa violation."
-    },
-    {
-      "answer": "FABRIQUE",
-      "clue": "`Forme f = Usine.___(\"rond\");`",
-      "alt": [
-        "`// ___ : choisit la classe à ta place`"
-      ],
-      "fact": "Le code appelant ne connaît que l'interface, pas la classe créée."
-    },
-    {
-      "answer": "FINAL",
-      "clue": "`___ class Utilitaire { }`",
-      "alt": [
-        "`___ void f() { } // non redéfinie`"
-      ],
-      "fact": "`String` en est un : personne ne peut hériter de `String`."
-    },
-    {
-      "answer": "SUPER",
-      "clue": "`___.demarrer(); // version mère`",
-      "alt": [
-        "`___(nom); // 1re ligne constructeur`"
-      ],
-      "fact": "Oublier de l'appeler dans une redéfinition peut faire sauter le travail de la classe mère."
-    },
-    {
-      "answer": "PRIVE",
-      "clue": "`___ int solde;`",
-      "alt": [
-        "`private ___ String nom;`"
-      ],
-      "fact": "Une sous-classe ne le voit pas non plus : elle doit passer par un accesseur."
-    }
+    {"answer": "MESSAGE", "clue": "`var e = new RuntimeException();\ne.get___(); // null`", "alt": ["`super(___); // texte de l'erreur`"], "fact": "Un bon message dit la valeur fautive et l'attente."},
+    {"answer": "PRIVATE", "clue": "`x has ___ access in Point`", "alt": ["`___ int solde; // caché`"], "fact": "Une classe imbriquée partage l'accès private de l'englobante."},
+    {"answer": "COMPARETO", "clue": "`int ___(T autre) {…}\n// 0 : doublon pour un TreeSet`", "alt": ["`a.___(b) < 0 // a avant b`"], "fact": "S'il contredit `equals`, les ensembles triés surprennent."},
+    {"answer": "COMMAND", "clue": "`interface ___ { void execute(); }`", "alt": ["`Runnable r = () -> lampe.on();\n// patron ___`"], "fact": "Il facilite l'annulation."},
+    {"answer": "PRIMITIVE", "clue": "`// int, double, boolean :\n// types ___s`", "alt": ["`___ type cannot be dereferenced`"], "fact": "Ils n'ont pas de méthodes."},
+    {"answer": "VARIABLE", "clue": "`___ x might not have been\ninitialized`", "alt": ["`cannot find symbol\n  symbol: ___ total`"], "fact": "Une variable « effectivement finale » n'est jamais réaffectée."},
+    {"answer": "RUN", "clue": "`t.___(); // dans le fil courant`", "alt": ["`public void ___() {} // Runnable`"], "fact": "La confusion avec `start` est classique."},
+    {"answer": "FLOAT", "clue": "`___ f = 1.5f;`", "alt": ["`possible lossy conversion\nfrom double to ___`"], "fact": "`0.1f * 3 == 0.3f` peut être faux ou vrai selon l'arrondi."},
+    {"answer": "COHESION", "clue": "`class Utils { /* 60 méthodes\n   sans rapport */ } // peu de ___`", "alt": ["`// une classe, un seul sujet :\n// forte ___`"], "fact": "Une faible cohésion annonce souvent une « God class »."},
+    {"answer": "BREAK", "clue": "`case 1: a(); ___;\ncase 2: b();`", "alt": ["`for (;;) { if (fin) ___; }`"], "fact": "Il n'est pas permis dans une lambda."},
+    {"answer": "ROOT", "clue": "`// java.lang.Object : ___ class`", "alt": ["`Logger.getLogger(\"\") // ___ logger`"], "fact": "Une exception « root cause » est la plus profonde de la chaîne."},
+    {"answer": "ENTRY", "clue": "`Map.___(\"a\", 1) // une paire`", "alt": ["`for (var e : map.___Set()) {}`"], "fact": "`Map.entry` renvoie une paire immuable."},
+    {"answer": "DEBUG", "clue": "`-agentlib:jdwp // port de ___`", "alt": ["`log.___(\"x={}\", x);`"], "fact": "On peut le faire à distance."},
+    {"answer": "FACTORY", "clue": "`LocalDate.of(2026, 1, 1)\n// static ___ method`", "alt": ["`interface FabriqueA {…}\n// Abstract ___`"], "fact": "Elle peut renvoyer un sous-type ou un objet mis en cache."},
+    {"answer": "BUG", "clue": "`for (i = 0; i <= n; i++)\n// un cran de trop : un ___`", "alt": ["`// Jira : type « ___ »`"], "fact": "Le reproduire par un test précède la correction."},
+    {"answer": "SWALLOW", "clue": "`catch (Exception e) {}\n// ___ : erreur avalée`", "alt": ["`// ne jamais « ___ » une erreur`"], "fact": "C'est le pire des diagnostics : plus de trace."},
+    {"answer": "SHIFT", "clue": "`1 << 3 // 8 : bit ___`", "alt": ["`>>> // ___ sans signe`"], "fact": "`1 << 32` vaut 1 en `int` : le décalage est pris modulo 32."},
+    {"answer": "STEP", "clue": "`jdb> ___ up // sort de la méthode`", "alt": ["`___i // une instruction machine`"], "fact": "Un « step filter » évite d'entrer dans le JDK."},
+    {"answer": "POLL", "clue": "`queue.___() // null si vide`", "alt": ["`queue.___(1, TimeUnit.SECONDS)`"], "fact": "`poll(1, SECONDS)` attend un peu sur une file bloquante."},
+    {"answer": "PEEKING", "clue": "`.map(f)\n.___(System.out::println)\n// ___ : espionner`", "alt": ["`Iterators.___Iterator(it) // Guava`"], "fact": "Il ne sert qu'au débogage."},
+    {"answer": "PEEK", "clue": "`stack.___() // lit sans dépiler`", "alt": ["`queue.___(); // tête, ou null`"], "fact": "Sur un flux sans opération finale, il ne fait rien."},
+    {"answer": "OPTIONAL", "clue": "`___<User> findById(long id);`", "alt": ["`___.empty()`"], "fact": "Il n'est pas fait pour les champs ni les paramètres."},
+    {"answer": "OVERLOAD", "clue": "`void print(int i)\nvoid print(long l) // ___`", "alt": ["`reference to print is ambiguous\n// conflit d'___`"], "fact": "La résolution suit le type déclaré."},
+    {"answer": "CODE", "clue": "`unreachable statement // ___ mort`", "alt": ["`// Source → bytecode : byte___`"], "fact": "Un code dupliqué se corrige en deux endroits."},
+    {"answer": "LOOP", "clue": "`for (;;) {} // infinite ___`", "alt": ["`do { x++; } while (x < 3); // ___`"], "fact": "Une boucle infinie avec `sleep` est une attente active déguisée."},
+    {"answer": "ASSERT", "clue": "`___ x > 0 : \"x invalide\";`", "alt": ["`$ java -ea App // active ___`"], "fact": "Il ne doit pas valider les entrées d'une API publique."},
+    {"answer": "STUB", "clue": "`when(repo.find(1)).thenReturn(u);\n// doublure : un ___`", "alt": ["`// réponses toutes faites,\n// sans vérification : un ___`"], "fact": "Un « mock », lui, vérifie les appels."},
+    {"answer": "FUNCTION", "clue": "`___<String, Integer> len =\n  String::length;`", "alt": ["`Bi___<A, B, R> f;`"], "fact": "`andThen` les enchaîne."},
+    {"answer": "UNARY", "clue": "`___Operator<String> up =\n  String::toUpperCase;`", "alt": ["`i++ // opérateur ___`"], "fact": "Il a le même type en entrée et en sortie."},
+    {"answer": "GENERICS", "clue": "`error: ___ array creation`", "alt": ["`class Boite<T> {} // les ___`"], "fact": "Ils ont été introduits avec Java 5."},
+    {"answer": "ISA", "clue": "`class Carre extends Rectangle\n// relation « ___ » (3 lettres)`", "alt": ["`Chien extends Animal // ___`"], "fact": "La réponse dépend du contrat, pas de la géométrie."},
+    {"answer": "ANYMATCH", "clue": "`noms.stream()\n  .___(String::isEmpty) // boolean`", "alt": ["`.___(x -> x > 3) // au moins un`"], "fact": "Il s'arrête au premier trouvé."}
+  ],
+  "layout": [
+    "1 6 down MESSAGE",
+    "2 0 across PRIVATE",
+    "7 0 across COMPARETO",
+    "14 5 across COMMAND",
+    "7 3 down PRIMITIVE",
+    "5 5 across VARIABLE",
+    "7 5 down RUN",
+    "2 9 down FLOAT",
+    "7 10 down COHESION",
+    "10 8 across BREAK",
+    "12 0 across ROOT",
+    "4 0 across ENTRY",
+    "14 11 down DEBUG",
+    "12 5 down FACTORY",
+    "18 9 across BUG",
+    "3 6 across SWALLOW",
+    "0 2 down SHIFT",
+    "15 2 down STEP",
+    "2 11 down POLL",
+    "7 12 down PEEKING",
+    "2 0 down PEEK",
+    "9 0 across OPTIONAL",
+    "9 0 down OVERLOAD",
+    "8 9 across CODE",
+    "6 1 down LOOP",
+    "15 0 across ASSERT",
+    "0 2 across STUB",
+    "12 5 across FUNCTION",
+    "0 4 down UNARY",
+    "17 1 across GENERICS",
+    "13 3 across ISA",
+    "11 7 down ANYMATCH"
   ]
 }

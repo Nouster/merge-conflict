@@ -2,7 +2,7 @@
 mot: ASSERT
 titre: assert
 niveau: 3
-voir_aussi: [PRECONDITION, INVARIANT, EXCEPTION, CONTRAT]
+voir_aussi: [EXCEPTION]
 docs:
   - titre: Oracle – Programmation avec les assertions
     url: https://docs.oracle.com/en/java/javase/21/docs/specs/assert-spec.html

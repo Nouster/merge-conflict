@@ -4,108 +4,77 @@
   "title": "Collections",
   "branch": "feat/ranger",
   "seed": 2,
-  "dense": true,
   "mystery": {
     "answer": "ENCAPSULATION",
     "clue": "Une `ArrayList` cache son tableau interne : on passe par `add` et `get`.",
     "fact": "Un objet qui expose ses attributs ne peut plus changer sa structure interne sans casser ses utilisateurs."
   },
   "words": [
-    {
-      "answer": "COLLECTION",
-      "clue": "Interface racine des structures qui regroupent des éléments : listes, ensembles, files.",
-      "alt": ["Les listes et les ensembles en héritent ; les tables associatives, non."],
-      "fact": "Une table associative n'en est pas une, car elle range des paires clé-valeur."
-    },
-    {
-      "answer": "SET",
-      "clue": "Collection sans doublons : ajouter deux fois le même élément n'en garde qu'un.",
-      "alt": ["Pratique pour dédoublonner : on y verse une liste, les doublons disparaissent."],
-      "fact": "Elle ne garantit pas toujours l'ordre ; `LinkedHashSet` le conserve."
-    },
-    {
-      "answer": "MAP",
-      "clue": "Structure qui associe une clé unique à une valeur : `\"fr\"` donne `\"France\"`.",
-      "alt": ["On y cherche par clé, pas par position : `pays.get(\"fr\")`."],
-      "fact": "Elle n'est pas une `Collection` : elle range des paires."
-    },
-    {
-      "answer": "HASHMAP",
-      "clue": "Table qui range ses clés selon leur code de hachage, sans garantir l'ordre.",
-      "alt": ["`new ___<>()` : l'implémentation de table la plus utilisée."],
-      "fact": "Son accès est en temps constant en moyenne, si `hashCode` est bien écrit."
-    },
-    {
-      "answer": "TREEMAP",
-      "clue": "Table qui garde ses clés triées, au prix d'un accès plus lent.",
-      "alt": ["Parcourir ses clés donne l'ordre alphabétique ou numérique."],
-      "fact": "Elle repose sur un arbre rouge-noir : l'accès coûte un temps logarithmique."
-    },
-    {
-      "answer": "COMPARABLE",
-      "clue": "Interface dont la méthode `compareTo` donne à une classe son ordre naturel.",
-      "alt": ["`class Eleve implements ___<Eleve>` : une seule façon de trier, définie dans la classe."],
-      "fact": "`String` et `Integer` l'implémentent : c'est pourquoi on peut les trier directement."
-    },
-    {
-      "answer": "COMPARATOR",
-      "clue": "Objet extérieur à la classe qui définit un ordre de tri, parmi d'autres possibles.",
-      "alt": ["`___.comparing(Eleve::nom)` : trier par nom, sans modifier `Eleve`."],
-      "fact": "On peut en enchaîner plusieurs avec `thenComparing`."
-    },
-    {
-      "answer": "ITERATOR",
-      "clue": "Objet qui parcourt une collection élément par élément : `hasNext()` puis `next()`.",
-      "alt": ["La boucle `for (x : liste)` en utilise un en coulisses."],
-      "fact": "Seul lui permet de supprimer un élément en parcourant, sans `ConcurrentModificationException`."
-    },
-    {
-      "answer": "LINKEDLIST",
-      "clue": "Liste chaînée : insérer au début est rapide, lire le milieu est lent.",
-      "alt": ["`get(i)` doit y parcourir les éléments un à un, contrairement à `ArrayList`."],
-      "fact": "En pratique, `ArrayList` est presque toujours plus rapide, même pour insérer."
-    },
-    {
-      "answer": "GENERIQUE",
-      "clue": "`List<String>` : le `<String>` fixe le type des éléments dès la compilation.",
-      "alt": ["Sans lui, `List` renvoie des `Object` et il faut convertir à la main."],
-      "fact": "Les types sont effacés à l'exécution : la JVM ne voit plus `<String>`."
-    },
-    {
-      "answer": "EQUALS",
-      "clue": "Test d'égalité entre objets ; avec `hashCode`, il fait fonctionner une `HashMap`.",
-      "alt": ["Par défaut, il compare les adresses, comme `==`."],
-      "fact": "Si on le redéfinit, il faut aussi redéfinir `hashCode`."
-    },
-    {
-      "answer": "HASHCODE",
-      "clue": "Premier étage de la recherche dans un `HashSet` : il désigne la case où chercher.",
-      "alt": ["Deux objets égaux doivent renvoyer le même."],
-      "fact": "S'il est mal écrit, tout finit dans la même case et la recherche devient lente."
-    },
-    {
-      "answer": "TOSTRING",
-      "clue": "`System.out.println(liste)` affiche `[Ada, Alan]` grâce à celle de chaque élément.",
-      "alt": ["Sans l'écrire, on obtient `Chat@1b6d3586`."],
-      "fact": "Elle est appelée automatiquement dès qu'on concatène un objet avec un texte."
-    },
-    {
-      "answer": "ENUM",
-      "clue": "`___Map<Jour, String>` : clés prises dans une liste fixe de constantes.",
-      "alt": ["Il évite d'écrire des textes ou des nombres magiques pour représenter un choix."],
-      "fact": "`EnumMap` est plus compacte et plus rapide qu'une `HashMap` pour ces clés."
-    },
-    {
-      "answer": "TABLEAU",
-      "clue": "Taille fixe, accès direct par index, contrairement à une `ArrayList` qui grandit.",
-      "alt": ["`int[] notes` en est un ; `List<Integer>`, non."],
-      "fact": "Il peut contenir des types primitifs, ce qu'une collection ne peut pas."
-    },
-    {
-      "answer": "LISTE",
-      "clue": "Garde l'ordre et accepte les doublons, contrairement à un ensemble.",
-      "alt": ["On y accède par position : `get(0)`."],
-      "fact": "`List.of(...)` en crée une non modifiable depuis Java 9."
-    }
+    {"answer": "HASHMAP", "clue": "Table clé-valeur sans ordre garanti, à accès très rapide.", "alt": ["`new ___<String,Integer>()`"], "fact": "Elle accepte une clé `null`, pas `TreeMap`."},
+    {"answer": "POP", "clue": "Contrairement à `peek`, il enlève l'élément qu'il renvoie.", "alt": ["Il dépile."], "fact": "`Deque` remplace avantageusement l'ancienne classe `Stack`."},
+    {"answer": "WIDENING", "clue": "Conversion sûre vers un type plus grand, sans cast (mot anglais).", "alt": ["`long x = 5;` : un ___."], "fact": "De `long` vers `float`, il peut pourtant perdre de la précision."},
+    {"answer": "PARAM", "clue": "Étiquette Javadoc qui décrit un argument (abréviation).", "alt": ["`@___ montant la somme à verser`"], "fact": "Elle documente le nom déclaré, pas la valeur passée."},
+    {"answer": "MUTATOR", "clue": "Méthode qui modifie l'état de l'objet (mot anglais savant du setter).", "alt": ["Un objet immuable n'en a aucun."], "fact": "Contrairement à l'accesseur, il change quelque chose."},
+    {"answer": "PROTECTED", "clue": "Plus ouvert que le paquet : les filles d'un autre paquet y ont accès.", "alt": ["`___ void calculer()`"], "fact": "Il engage envers toutes les futures sous-classes."},
+    {"answer": "ASSIGN", "clue": "`x += 1` le fait aussi : mettre une valeur dans une variable (anglais).", "alt": ["Contrairement à comparer."], "fact": "Une variable `final` ne l'accepte qu'une fois."},
+    {"answer": "ENTRY", "clue": "`map.entrySet()` contient des éléments de ce type.", "alt": ["`e.getKey()` et `e.getValue()`"], "fact": "C'est une interface imbriquée dans `Map`."},
+    {"answer": "ITEM", "clue": "Un élément quelconque d'une collection (mot anglais court).", "alt": ["`for (String ___ : panier)`"], "fact": "Ce nom vague mérite souvent d'être précisé."},
+    {"answer": "CHILD", "clue": "Contraire du parent dans une hiérarchie (mot anglais).", "alt": ["`class B extends A` : B."], "fact": "Il doit pouvoir être utilisé partout où le parent est attendu."},
+    {"answer": "COMPARABLE", "clue": "Interface qui donne à un objet son ordre naturel.", "alt": ["`class Joueur implements ___<Joueur>`"], "fact": "`compareTo` doit rester cohérent avec `equals`."},
+    {"answer": "COMMENT", "clue": "Il explique une intention que le code ne dit pas (mot anglais).", "alt": ["`// pourquoi ce délai`"], "fact": "Un mauvais nom se corrige mieux qu'il ne s'explique."},
+    {"answer": "HEAP", "clue": "Zone mémoire où vivent les objets (mot anglais).", "alt": ["`-Xmx2g` en fixe la taille maximale."], "fact": "La pile garde les références, lui les objets."},
+    {"answer": "CLONE", "clue": "Méthode héritée d'`Object` qui copie un objet.", "alt": ["`int[] b = a.___();`"], "fact": "La copie est superficielle : les objets internes restent partagés."},
+    {"answer": "QUEUE", "clue": "Interface d'une file : premier entré, premier sorti.", "alt": ["`___<Task> file = new ArrayDeque<>();`"], "fact": "`offer` et `poll` évitent les exceptions."},
+    {"answer": "NAME", "clue": "`toString()` d'un `enum` renvoie par défaut ce qu'on obtient avec ___().", "alt": ["`Jour.LUNDI.___()` donne \"LUNDI\"."], "fact": "On peut redéfinir `toString`, pas cette méthode `final`."},
+    {"answer": "ISA", "clue": "Relation d'héritage, résumée « est un » en anglais (3 lettres).", "alt": ["Un Chien ___ Animal."], "fact": "Si la phrase sonne faux, l'héritage est sans doute une erreur."},
+    {"answer": "OVERRIDE", "clue": "Remplacer le comportement hérité, avec la même signature (mot anglais).", "alt": ["Le choix se fait à l'exécution, selon l'objet réel."], "fact": "On ne peut pas réduire la visibilité en le faisant.", "confusion": {"with": "OVERLOAD", "hint": "Même signature dans la classe fille : la version héritée est remplacée."}},
+    {"answer": "ACCESS", "clue": "`IllegalAccessError` parle d'un problème d'___ (mot anglais).", "alt": ["Les modificateurs le règlent."], "fact": "La réflexion peut le contourner avec `setAccessible`."},
+    {"answer": "TERNARY", "clue": "Seul opérateur à trois parties : `c ? a : b` (mot anglais).", "alt": ["`max = a > b ? a : b;`"], "fact": "Les imbriquer rend le code illisible."},
+    {"answer": "ENUM", "clue": "Il peut servir de clé à une `EnumMap`.", "alt": ["`Jour.values()` vient avec lui."], "fact": "`valueOf` lève une exception pour un nom inconnu."},
+    {"answer": "PART", "clue": "Dans une composition, l'objet contenu (mot anglais).", "alt": ["La roue est une ___ de la voiture."], "fact": "La détruire avec le tout : voilà la composition."},
+    {"answer": "ITERATOR", "clue": "Objet qui parcourt une collection un élément à la fois.", "alt": ["Dans `while (it.hasNext())`, `it` en est un."], "fact": "La boucle `for-each` en utilise un sans le montrer."},
+    {"answer": "MAP", "clue": "Interface qui associe des clés à des valeurs.", "alt": ["`___<String,Integer> ages`"], "fact": "Elle n'hérite pas de `Collection`."},
+    {"answer": "TOSTRING", "clue": "Méthode à redéfinir pour des journaux lisibles.", "alt": ["`\"\" + objet` l'appelle."], "fact": "Ne jamais y mettre un mot de passe."},
+    {"answer": "DERIVED", "clue": "Contraire de la classe de base, en anglais.", "alt": ["Elle spécialise ce dont elle part."], "fact": "Le terme vient de C++ ; Java dit sous-classe."},
+    {"answer": "COMPARETO", "clue": "Méthode qui renvoie un nombre négatif, nul ou positif.", "alt": ["`\"a\".___(\"b\")` est négatif."], "fact": "Soustraire deux `int` pour la coder peut déborder."},
+    {"answer": "METHOD", "clue": "`equals` en est une, héritée d'`Object`.", "alt": ["`Math.max` est une ___ statique (mot anglais)."], "fact": "La liaison dynamique choisit celle de l'objet réel."},
+    {"answer": "IMPORT", "clue": "`java.lang` n'en a pas besoin.", "alt": ["`___ java.util.*;`"], "fact": "Le joker n'importe pas les sous-paquets."},
+    {"answer": "ARGS", "clue": "On les passe après le nom de la classe sur la ligne de commande.", "alt": ["`java Main a b` : `___[0]` vaut \"a\"."], "fact": "Ce sont toujours des chaînes, à convertir soi-même."},
+    {"answer": "TREEMAP", "clue": "Table dont les clés restent triées.", "alt": ["`new ___<>()` puis `firstKey()`."], "fact": "Elle compare les clés : `hashCode` ne lui sert pas."},
+    {"answer": "FOR", "clue": "Sa forme avec `:` parcourt sans index.", "alt": ["`___ (int n : notes)`"], "fact": "Cette forme marche sur tout `Iterable`."}
+  ],
+  "layout": [
+    "12 3 down HASHMAP",
+    "18 3 across POP",
+    "10 9 down WIDENING",
+    "3 8 across PARAM",
+    "3 12 down MUTATOR",
+    "3 6 down PROTECTED",
+    "17 5 across ASSIGN",
+    "7 6 across ENTRY",
+    "6 8 down ITEM",
+    "15 7 across CHILD",
+    "1 4 down COMPARABLE",
+    "1 4 across COMMENT",
+    "0 8 down HEAP",
+    "10 0 across CLONE",
+    "1 2 down QUEUE",
+    "13 6 across NAME",
+    "7 2 across ISA",
+    "9 11 down OVERRIDE",
+    "13 7 down ACCESS",
+    "1 10 down TERNARY",
+    "16 0 across ENUM",
+    "5 9 across PART",
+    "5 0 across ITERATOR",
+    "16 5 down MAP",
+    "0 0 down TOSTRING",
+    "11 6 across DERIVED",
+    "10 0 down COMPARETO",
+    "12 0 across METHOD",
+    "7 2 down IMPORT",
+    "14 0 across ARGS",
+    "3 0 across TREEMAP",
+    "9 10 across FOR"
   ]
 }

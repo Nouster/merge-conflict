@@ -2,7 +2,7 @@
 mot: SUPPLIER
 titre: Supplier
 niveau: 3
-voir_aussi: [LAMBDA, OPTIONAL, CONSUMER, PREDICATE]
+voir_aussi: [LAMBDA, OPTIONAL]
 docs:
   - titre: Oracle – Interface Supplier
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html

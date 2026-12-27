@@ -4,156 +4,77 @@
   "title": "Concurrence",
   "branch": "fix/parallele",
   "seed": 1,
-  "dense": true,
   "mystery": {
-    "answer": "CONCURRENCE",
+    "answer": "CONCURRENCY",
     "clue": "Plusieurs tâches progressent en même temps et se partagent des données.",
     "fact": "Les bugs de ce genre dépendent du timing : un test qui passe cent fois peut échouer à la cent unième."
   },
   "words": [
-    {
-      "answer": "THREAD",
-      "clue": "`new ___(() -> calcul()).start();`",
-      "alt": [
-        "`class T extends ___ {}`"
-      ],
-      "fact": "Appeler `run()` au lieu de `start()` exécute le code dans le fil courant, sans parallélisme."
-    },
-    {
-      "answer": "RUNNABLE",
-      "clue": "`class T implements ___ {}`",
-      "alt": [
-        "`() -> print(\"Salut\"); // ___`"
-      ],
-      "fact": "Sa méthode ne renvoie rien et ne peut pas lancer d'exception vérifiée."
-    },
-    {
-      "answer": "SYNCHRONIZED",
-      "clue": "`public ___ void incrementer() {}`",
-      "alt": [
-        "`___ (this) { compteur++; }`"
-      ],
-      "fact": "Il protège contre les accès simultanés, mais ralentit si le bloc est trop large."
-    },
-    {
-      "answer": "VOLATILE",
-      "clue": "`private ___ boolean arret;`",
-      "alt": [
-        "`// ___ : lecture toujours à jour`"
-      ],
-      "fact": "Il garantit la visibilité, mais pas l'atomicité de `compteur++`."
-    },
-    {
-      "answer": "RACE",
-      "clue": "`compteur++; // ___ entre deux fils`",
-      "alt": [
-        "`// ___ : résultat selon l'ordre`"
-      ],
-      "fact": "Elle se corrige en protégeant l'accès partagé, pas en ajoutant des pauses."
-    },
-    {
-      "answer": "THREADSAFE",
-      "clue": "`new StringBuffer(); // ___`",
-      "alt": [
-        "`// ___ : sans verrou dans l'appel`"
-      ],
-      "fact": "Une classe immuable l'est naturellement, puisque rien ne change."
-    },
-    {
-      "answer": "ATOMIC",
-      "clue": "`___Integer c = new AtomicInteger();`",
-      "alt": [
-        "`c.incrementAndGet(); // ___`"
-      ],
-      "fact": "Elle s'appuie sur des instructions du processeur, sans verrou."
-    },
-    {
-      "answer": "EXECUTOR",
-      "clue": "`___ e = new ThreadPoolExecutor();`",
-      "alt": [
-        "`e.submit(() -> calcul()); // ___`"
-      ],
-      "fact": "Créer un fil par tâche coûte cher : il évite d'en créer des milliers."
-    },
-    {
-      "answer": "FUTURE",
-      "clue": "`___<Integer> r = pool.submit(...);`",
-      "alt": [
-        "`r.get(); // ___`"
-      ],
-      "fact": "`get()` bloque le fil appelant : à n'utiliser que quand on a besoin du résultat."
-    },
-    {
-      "answer": "MONITEUR",
-      "clue": "`synchronized (obj) { wait(); }\n// ___`",
-      "alt": [
-        "`// ___ : verrou de chaque objet`"
-      ],
-      "fact": "Appeler `wait()` hors d'un bloc synchronisé lève `IllegalMonitorStateException`."
-    },
-    {
-      "answer": "SINGLETON",
-      "clue": "`Config.get().x = 1; // ___ partagé`",
-      "alt": [
-        "`static Config c; // ___ paresseux`"
-      ],
-      "fact": "Un état modifiable global la rend difficile à tester."
-    },
-    {
-      "answer": "LAMBDA",
-      "clue": "`() -> compte.incrementer(); // ___`",
-      "alt": [
-        "`new Thread(() -> travail()); // ___`"
-      ],
-      "fact": "Elle capture ses variables : une variable modifiée dans la boucle ne passe pas."
-    },
-    {
-      "answer": "STREAM",
-      "clue": "`liste.parallel___();`",
-      "alt": [
-        "`liste.___().filter(x -> x > 0);`"
-      ],
-      "fact": "En parallèle, l'ordre n'est plus garanti, et les effets de bord y sont dangereux."
-    },
-    {
-      "answer": "EXCEPTION",
-      "clue": "`throw new RuntimeException(); // ___`",
-      "alt": [
-        "`// ___ dans un fil : fil seul s'arrête`"
-      ],
-      "fact": "Un `ExecutorService` la garde dans le `Future` : on la découvre au `get()`."
-    },
-    {
-      "answer": "TRY",
-      "clue": "`___ (var in = ouvrir()) { ... }`",
-      "alt": [
-        "`lock(); finally { ___; }`"
-      ],
-      "fact": "Le `try` avec ressources évite d'oublier de fermer un flux."
-    },
-    {
-      "answer": "PILE",
-      "clue": "`void f() { int x = 0; } // ___ du fil`",
-      "alt": [
-        "`// variables locales : ___ par fil`"
-      ],
-      "fact": "Une récursion trop profonde la remplit : `StackOverflowError`."
-    },
-    {
-      "answer": "TAS",
-      "clue": "`Compte c = new Compte(); // ___`",
-      "alt": [
-        "`// objets vivent dans la ___`"
-      ],
-      "fact": "Les attributs d'un objet partagé sont dans cette zone, pas dans les variables locales."
-    },
-    {
-      "answer": "INNER",
-      "clue": "`new Runnable() { ... }; // ___`",
-      "alt": [
-        "`class A { class ___ {} }`"
-      ],
-      "fact": "Si elle capture un attribut modifiable, deux fils peuvent le modifier en même temps."
-    }
+    {"answer": "LIVELOCK", "clue": "`// ils se cèdent le passage sans\n// fin, actifs mais bloqués : ___`", "alt": ["`while (autre.veut()) ceder();\n// des deux côtés : ___`"], "fact": "Contrairement à l'interblocage, les fils ne sont pas bloqués."},
+    {"answer": "VALUES", "clue": "`Jour.___() // toutes les constantes`", "alt": ["`for (var j : Jour.___()) {}`"], "fact": "La méthode renvoie une copie à chaque appel."},
+    {"answer": "JSHELL", "clue": "`$ ___\n___> int x = 2 + 2`", "alt": ["`___> /exit`"], "fact": "Il n'exige ni classe ni `main`."},
+    {"answer": "CLOSURE", "clue": "`int seuil = 10;\nx -> x > seuil // ___`", "alt": ["`// fonction + variables capturées\n// = ___`"], "fact": "En Java, les variables capturées doivent être effectivement finales."},
+    {"answer": "JAVA", "clue": "`$ ___ -XX:+PrintFlagsFinal -version`", "alt": ["`$ ___ Main.___`"], "fact": "Les paquets en `java.` sont réservés au JDK."},
+    {"answer": "LAMBDA", "clue": "`Runnable r = () -> {}; // ___`", "alt": ["`invokedynamic // derrière une ___`"], "fact": "`this` y désigne l'objet englobant, pas la lambda."},
+    {"answer": "LIMIT", "clue": "`.sorted().___(10) // dix premiers`", "alt": ["`select * from t ___ 10`"], "fact": "Avec `sorted` avant, tout le flux est lu."},
+    {"answer": "SHALLOW", "clue": "`b = a.clone();\n// objets internes partagés : ___`", "alt": ["`List<Personne> c =\n  new ArrayList<>(l); // ___ copy`"], "fact": "`Arrays.copyOf` fait ce type de copie."},
+    {"answer": "ATOMIC", "clue": "`var c = new ___Integer();\nc.incrementAndGet();`", "alt": ["`___Reference<String> ref;`"], "fact": "`LongAdder` est préférable sous forte contention."},
+    {"answer": "VOLATILE", "clue": "`___ boolean stop;\n// visible des autres fils`", "alt": ["`private static ___ Singleton s;`"], "fact": "`count++` reste non atomique avec lui."},
+    {"answer": "JIT", "clue": "`-XX:+PrintCompilation // le ___`", "alt": ["`-Djava.compiler=NONE // sans ___`"], "fact": "Ses optimisations faussent les micro-mesures."},
+    {"answer": "PATTERN", "clue": "`if (o instanceof String s\n    && s.isEmpty()) // ___ matching`", "alt": ["`___.compile(\"[a-z]+\")`"], "fact": "`Pattern.compile` sert aussi aux expressions régulières."},
+    {"answer": "DEEPCOPY", "clue": "`// copier l'objet ET tout ce\n// qu'il référence : ___`", "alt": ["`b.items = a.items.stream()\n  .map(Item::new).toList(); // ___`"], "fact": "La sérialisation permet d'en faire une, mais elle est lente."},
+    {"answer": "GROUPING", "clue": "`Collectors.___By(Person::ville)`", "alt": ["`.collect(___By(f, counting()))`"], "fact": "Le résultat est une `Map` de listes."},
+    {"answer": "IDE", "clue": "`// Run configuration, points\n// d'arrêt : dans l'___`", "alt": ["`// IntelliJ, Eclipse : un ___`"], "fact": "Il indexe le projet pour naviguer vite."},
+    {"answer": "EXPORTS", "clue": "`module lib {\n  ___ lib.api;\n}`", "alt": ["`package is not visible:\nmodule does not ___ it`"], "fact": "Un paquet non exporté reste privé au module."},
+    {"answer": "TELL", "clue": "`// ___, don't ask`", "alt": ["`if (c.getSolde() > p) c.set…\n// mieux : c.payer(p) // « ___ »`"], "fact": "Ce principe garde la logique près des données."},
+    {"answer": "FACADE", "clue": "`Files.readString(p)\n// cache flux et encodage : ___`", "alt": ["`class Boutique {\n  void commander() { a(); b(); }\n} // patron ___`"], "fact": "Elle ne bloque pas l'accès au sous-système."},
+    {"answer": "OUTER", "clue": "`___.this.x // classe englobante`", "alt": ["`class ___ { class Inner {} }`"], "fact": "Une classe `static` imbriquée n'a pas d'objet englobant."},
+    {"answer": "EXCEPTION", "clue": "`___ in thread \"main\"\njava.lang.ArithmeticException`", "alt": ["`catch (___ e) {}`"], "fact": "La classe `Run­timeException` n'est pas contrôlée."},
+    {"answer": "VALUE", "clue": "`Integer.___Of(127)\n  == Integer.___Of(127) // cache`", "alt": ["`@___(\"${app.name}\")`"], "fact": "Java passe toujours par valeur."},
+    {"answer": "SOFT", "clue": "`___Reference<byte[]> cache;\n// vidé si la mémoire manque`", "alt": ["`-XX:___RefLRUPolicyMSPerMB=1000`"], "fact": "Plus forte qu'une référence « weak »."},
+    {"answer": "NATIVE", "clue": "`___ long currentTimeMillis();`", "alt": ["`public ___ int hashCode();\n// corps hors du langage`"], "fact": "`native-image` compile Java en exécutable avec GraalVM."},
+    {"answer": "RACE", "clue": "`if (solde >= m) solde -= m;\n// deux fils : ___ condition`", "alt": ["`count++; // non atomique : ___`"], "fact": "Le bug apparaît rarement, donc il est difficile à reproduire."},
+    {"answer": "HASNEXT", "clue": "`while (it.___()) it.next();`", "alt": ["`if (sc.___()) sc.next();`"], "fact": "Sur un `Scanner`, il peut bloquer en attendant la saisie."},
+    {"answer": "LATCH", "clue": "`CountDown___ l =\n  new CountDown___(3);\nl.await();`", "alt": ["`l.countDown(); // l : un ___`"], "fact": "Il ne se réinitialise pas."},
+    {"answer": "MONITOR", "clue": "`IllegalMonitorStateException\n// le fil n'a pas le ___`", "alt": ["`// synchronized prend le ___\n// de l'objet`"], "fact": "`synchronized` l'acquiert et le libère."},
+    {"answer": "JVM", "clue": "`$ java -XX:+UseZGC App\n// option de la ___`", "alt": ["`Error occurred during\ninitialization of VM // la ___`"], "fact": "Elle vérifie le bytecode avant de l'exécuter."},
+    {"answer": "ARGS", "clue": "`main(String[] ___)`", "alt": ["`___[0] // 1er paramètre du shell`"], "fact": "Les guillemets du shell regroupent un argument."},
+    {"answer": "CANONICAL", "clue": "`record R(int a) {\n  R { … } // ___ compact`", "alt": ["`record R(int a) {\n  R(int a) {…} // constructeur ___`"], "fact": "Il peut valider ou copier les arguments."},
+    {"answer": "CONDITION", "clue": "`var c = lock.new___();`", "alt": ["`c.await(); // c : une ___`"], "fact": "Elle permet plusieurs files d'attente sur un même verrou."},
+    {"answer": "VIEW", "clue": "`map.keySet() // reflète la table :\n// une ___`", "alt": ["`list.subList(0, 2) // une ___`"], "fact": "La copier évite les surprises."}
+  ],
+  "layout": [
+    "13 4 across LIVELOCK",
+    "13 6 down VALUES",
+    "0 8 down JSHELL",
+    "3 2 across CLOSURE",
+    "15 2 down JAVA",
+    "13 8 down LAMBDA",
+    "15 6 across LIMIT",
+    "18 6 across SHALLOW",
+    "8 10 down ATOMIC",
+    "11 4 down VOLATILE",
+    "15 2 across JIT",
+    "6 0 across PATTERN",
+    "0 0 down DEEPCOPY",
+    "0 6 down GROUPING",
+    "9 5 down IDE",
+    "1 2 across EXPORTS",
+    "15 10 down TELL",
+    "8 7 down FACADE",
+    "3 4 down OUTER",
+    "1 2 down EXCEPTION",
+    "17 2 across VALUE",
+    "10 9 across SOFT",
+    "11 0 across NATIVE",
+    "8 9 across RACE",
+    "4 12 down HASNEXT",
+    "4 8 across LATCH",
+    "0 10 down MONITOR",
+    "0 8 across JVM",
+    "6 9 across ARGS",
+    "9 0 across CANONICAL",
+    "9 0 down CONDITION",
+    "15 12 down VIEW"
   ]
 }

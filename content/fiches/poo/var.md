@@ -2,7 +2,7 @@
 mot: VAR
 titre: var
 niveau: 3
-voir_aussi: [GENERIQUE, FINAL, LAMBDA]
+voir_aussi: [GENERICS, FINAL, LAMBDA]
 docs:
   - titre: JEP 286 – Local-Variable Type Inference
     url: https://openjdk.org/jeps/286

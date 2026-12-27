@@ -2,7 +2,7 @@
 mot: ENCAPSULATION
 titre: Encapsulation
 niveau: 2
-voir_aussi: [PRIVATE, ACCESSEUR, ABSTRACTION, PROTECTED]
+voir_aussi: [PRIVATE, ACCESSOR, ABSTRACTION, PROTECTED]
 docs:
   - titre: The Java Tutorials – What Is an Object? (data encapsulation)
     url: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
