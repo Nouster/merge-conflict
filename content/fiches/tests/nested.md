@@ -2,7 +2,7 @@
 mot: NESTED
 titre: "@Nested"
 niveau: 1
-voir_aussi: [CAS, DISPLAYNAME, BEFOREEACH]
+voir_aussi: [DISPLAYNAME, BEFOREEACH]
 docs:
   - titre: JUnit 5 – Tests imbriqués
     url: https://junit.org/junit5/docs/current/user-guide/#writing-tests-nested

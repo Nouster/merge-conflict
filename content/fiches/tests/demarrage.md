@@ -2,7 +2,7 @@
 mot: DEMARRAGE
 titre: Démarrage du contexte
 niveau: 3
-voir_aussi: [TEST, TRANCHE, RAPIDE]
+voir_aussi: [TEST, TRANCHE]
 docs:
   - titre: Spring Framework – Cache du contexte
     url: https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/ctx-management/caching.html

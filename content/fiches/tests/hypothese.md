@@ -1,8 +1,8 @@
 ---
 mot: HYPOTHESE
 titre: Hypothèse (débogage)
-niveau: 1
-voir_aussi: [DEBUG, CAUSE, SYMPTOME]
+niveau: 3
+voir_aussi: [DEBUG, CAUSE]
 docs:
   - titre: Wikipédia – Débogage
     url: https://fr.wikipedia.org/wiki/D%C3%A9bogage
