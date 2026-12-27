@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- fix: In your profile, the latest notions now show "git show" instead of an arrow, so it is clear that a tap opens a card
 - fix: The end screen no longer shows a Notions button: it stays focused on your next grid, and notions are still one tap away on the home screen
 - fix: When a promotion exam is refused, each word to review now has a clear "git show" button that opens its card, and the results of a notions test are easier to read: "git push" is the only button left
 - fix: On the home screen, every fold arrow now sits at the right edge of its row, on phone and computer

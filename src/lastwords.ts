@@ -72,7 +72,7 @@ export function lastWords(): HTMLElement | null {
       {},
       ...words.map((w) => {
         // hors-modele: ligne de commit, qui ouvre la fiche courte
-        const row = h("button", { class: "cl-commit", type: "button" }, h("span", {}, w.mot), h("span", { "aria-hidden": "true" }, "›"));
+        const row = h("button", { class: "cl-commit", type: "button" }, h("span", {}, w.mot), h("span", { class: "gitshow", "aria-hidden": "true" }, "git show"));
         row.addEventListener("click", () => sheet(w));
         return h("li", {}, row);
       }),
