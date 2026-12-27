@@ -90,7 +90,8 @@ for (const [id, seed, bank, perfect] of CASES)
       p.mot(i);
       log.push(w.answer);
       await solveWord(page, g, w);
-      if (s % 4 === 3) expect(await score(page), log.join(" | ")).toBe(p.score);
+      // le dernier mot peut finir la partie (merge final déjà trouvé) : le jeu ajoute alors les ◆ gardés, vérifiés avec le record
+      if (s % 4 === 3 && s < order.length - 1) expect(await score(page), log.join(" | ")).toBe(p.score);
     }
     if (mergeAt >= order.length) await merge();
     p.fin();
