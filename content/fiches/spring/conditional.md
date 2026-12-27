@@ -2,7 +2,7 @@
 mot: CONDITIONAL
 titre: "@Conditional"
 niveau: 3
-voir_aussi: [AUTOCONFIG, BACKOFF, CLASSPATH]
+voir_aussi: []
 docs:
   - titre: Spring Boot – Condition Annotations
     url: https://docs.spring.io/spring-boot/reference/features/developing-auto-configuration.html#features.developing-auto-configuration.condition-annotations

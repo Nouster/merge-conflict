@@ -1,8 +1,8 @@
 ---
 mot: MAVEN
 titre: Maven
-niveau: 1
-voir_aussi: [STARTER, ARTEFACT, GROUPID]
+niveau: 2
+voir_aussi: [GROUPID]
 docs:
   - titre: Apache Maven – Getting Started
     url: https://maven.apache.org/guides/getting-started/

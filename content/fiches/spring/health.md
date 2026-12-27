@@ -1,8 +1,8 @@
 ---
 mot: HEALTH
 titre: Health
-niveau: 3
-voir_aussi: [ACTUATOR, LIVENESS, READINESS]
+niveau: 2
+voir_aussi: [READINESS]
 docs:
   - titre: Spring Boot – Health Endpoint
     url: https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.health

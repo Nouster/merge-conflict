@@ -1,0 +1,46 @@
+---
+mot: GRAFANA
+titre: "Grafana"
+niveau: 3
+voir_aussi: ["COUNTER", "SCRAPE"]
+docs:
+  - titre: "Spring Boot – Actuator"
+    url: https://docs.spring.io/spring-boot/reference/actuator/index.html
+defis:
+  - affirmation: "Grafana lit les métriques depuis une source de données."
+    reponse: vrai
+    explication: "Par exemple Prometheus, configurée comme datasource."
+    phrase: "Grafana affiche, il ne collecte pas"
+  - affirmation: "Grafana collecte les métriques directement sur les applications."
+    reponse: faux
+    explication: "Il lit une source déjà alimentée, comme Prometheus."
+    phrase: "Grafana stocke lui-même les métriques"
+---
+
+## Définition
+
+Outil de **tableaux de bord** qui affiche les métriques d'une source (souvent Prometheus) sous forme de graphes. Il ne collecte pas les données lui-même.
+
+## Analogie
+
+Le tableau de bord d'une voiture, qui affiche ce que les capteurs mesurent.
+
+## En pratique
+
+```yaml
+apiVersion: 1
+datasources:
+  - name: Prometheus # source lue par Grafana
+    type: prometheus
+    url: http://prometheus:9090
+```
+
+## Pièges courants
+
+- Grafana stocke lui-même les métriques
+- Un tableau de bord n'a pas besoin de source
+
+## À retenir
+
+- Grafana affiche, il ne collecte pas
+- Une source de données est nécessaire

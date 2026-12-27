@@ -2,7 +2,7 @@
 mot: PORT
 titre: Port
 niveau: 1
-voir_aussi: [TOMCAT, PROPERTIES, ENDPOINT]
+voir_aussi: [TOMCAT, ENDPOINT]
 docs:
   - titre: Spring Boot – Customizing Embedded Web Servers
     url: https://docs.spring.io/spring-boot/how-to/webserver.html

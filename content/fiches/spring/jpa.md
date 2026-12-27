@@ -2,7 +2,7 @@
 mot: JPA
 titre: JPA
 niveau: 1
-voir_aussi: [ENTITY, REPOSITORY, ORM]
+voir_aussi: [ENTITY, ORM]
 docs:
   - titre: Spring – Accessing Data with JPA
     url: https://spring.io/guides/gs/accessing-data-jpa/

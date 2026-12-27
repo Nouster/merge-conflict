@@ -2,7 +2,7 @@
 mot: CACHE
 titre: Cache
 niveau: 3
-voir_aussi: [PROXY, TAG, PAGINATION]
+voir_aussi: [PROXY, TAG]
 docs:
   - titre: Spring Framework – Cache Abstraction
     url: https://docs.spring.io/spring-framework/reference/integration/cache.html

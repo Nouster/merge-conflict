@@ -2,7 +2,7 @@
 mot: MOCK
 titre: Doublure (mock)
 niveau: 2
-voir_aussi: [MOCKBEAN, SPYBEAN, JUNIT]
+voir_aussi: [JUNIT]
 docs:
   - titre: Mockito – Documentation
     url: https://site.mockito.org/

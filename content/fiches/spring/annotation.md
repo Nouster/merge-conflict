@@ -2,7 +2,7 @@
 mot: ANNOTATION
 titre: Annotation
 niveau: 1
-voir_aussi: [BEAN, COMPONENT, APPLICATION]
+voir_aussi: [BEAN]
 docs:
   - titre: The Java Tutorials – Annotations
     url: https://docs.oracle.com/javase/tutorial/java/annotations/

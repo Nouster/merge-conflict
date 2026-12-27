@@ -2,7 +2,7 @@
 mot: FLYWAY
 titre: Flyway
 niveau: 2
-voir_aussi: [DATASOURCE, TABLE, PROFIL]
+voir_aussi: [TABLE]
 docs:
   - titre: Spring Boot – Database Initialization
     url: https://docs.spring.io/spring-boot/how-to/data-initialization.html

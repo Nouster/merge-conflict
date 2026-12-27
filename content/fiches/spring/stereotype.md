@@ -1,8 +1,8 @@
 ---
 mot: STEREOTYPE
 titre: Stéréotype
-niveau: 1
-voir_aussi: [COMPONENT, SERVICE, CONTROLLER, REPOSITORY]
+niveau: 2
+voir_aussi: [SERVICE, CONTROLLER]
 docs:
   - titre: Spring Framework – @Component and Further Stereotype Annotations
     url: https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html

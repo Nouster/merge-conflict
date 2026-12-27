@@ -7,6 +7,7 @@ import { guessMystery, open, ordered, selectWord, solveWord } from "./helpers";
 for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["téléphone 360 px", { width: 360, height: 740 }]] as const) {
   test.describe(name, () => {
     test.use({ viewport });
+    test.slow(); // #615 la partie jouée fait 32 mots : plus de 60 s sur une machine de CI chargée
     test.beforeEach(async ({ page }) => {
       await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
     });

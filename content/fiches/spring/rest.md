@@ -2,7 +2,7 @@
 mot: REST
 titre: REST
 niveau: 1
-voir_aussi: [ENDPOINT, JSON, STATUT, CRUD]
+voir_aussi: [ENDPOINT, JSON, CRUD]
 docs:
   - titre: Spring – Building a RESTful Web Service
     url: https://spring.io/guides/gs/rest-service/

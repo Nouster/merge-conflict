@@ -4,156 +4,301 @@
   "title": "Asynchrone et réactif",
   "branch": "perf/attente",
   "seed": 9,
-  "dense": true,
   "mystery": {
-    "answer": "REACTIF",
+    "answer": "REACTIVE",
     "clue": "Style non bloquant, fondé sur des flux de données et la contre-pression.",
     "fact": "Le Reactive Manifesto date de 2014 ; Project Reactor a donné Mono et Flux à Spring."
   },
   "words": [
     {
-      "answer": "ASYNC",
-      "clue": "`@___` sur une méthode : l'appel rend la main, le travail tourne dans un autre thread.",
+      "answer": "THREADLOCAL",
+      "clue": "Chaque fil d'exécution garde sa copie : `static final ___<Contexte> CTX`",
       "alt": [
-        "Sans `@Enable___` sur une configuration, l'annotation reste sans effet."
+        "Variable statique qui garde le contexte d'une requête, séparé pour chaque fil"
       ],
-      "fact": "Elle agit par un proxy : un appel depuis la même classe reste synchrone."
+      "fact": "Spring s'appuie sur ce mécanisme pour garder le contexte de sécurité de chaque requête."
     },
     {
-      "answer": "SCHEDULED",
-      "clue": "`@___(fixedRate = 5000)` : exécute la méthode toutes les 5 secondes.",
+      "answer": "KAFKA",
+      "clue": "Plateforme de flux d'événements : `spring.___.bootstrap-servers=localhost:9092`",
       "alt": [
-        "Tâche périodique : elle exige `@EnableScheduling` pour être prise en compte."
+        "Journal distribué d'événements, que les consommateurs relisent à leur rythme"
       ],
-      "fact": "Avec plusieurs instances de l'application, chacune l'exécute : il faut un verrou."
+      "fact": "Les messages y restent stockés pendant une durée configurable, même après lecture."
     },
     {
-      "answer": "WEBFLUX",
-      "clue": "`spring-boot-starter-___` : pile web non bloquante, Netty par défaut, `Mono` et `Flux`.",
+      "answer": "SINK",
+      "clue": "Ton flux reste vide tant que personne n'appelle `tryEmitNext` sur cet objet",
       "alt": [
-        "Alternative réactive à Spring MVC pour tenir beaucoup de connexions."
+        "Point d'entrée de Reactor pour pousser des valeurs à la main dans un flux"
       ],
-      "fact": "Il ne sert pas à aller plus vite, mais à tenir plus de connexions avec peu de threads."
+      "fact": "On s'en sert surtout pour relier du code impératif à un flux Reactor."
     },
     {
-      "answer": "MONO",
-      "clue": "Type réactif qui émet zéro ou une valeur, puis se termine : `___<Chat>`.",
+      "answer": "ONNEXT",
+      "clue": "Méthode du Subscriber, appelée à chaque élément : `public void ___(String v) { }`",
       "alt": [
-        "Équivalent réactif d'un `Optional` asynchrone : une valeur à venir, ou aucune."
+        "Méthode du Subscriber appelée à chaque élément, avant la fin ou l'erreur du flux"
       ],
-      "fact": "Rien ne se passe tant qu'on ne s'y abonne pas."
+      "fact": "Une fois onComplete ou onError appelé, le Subscriber ne reçoit plus d'élément."
     },
     {
-      "answer": "FLUX",
-      "clue": "Type réactif qui émet de zéro à plusieurs valeurs au fil du temps : `___<Chat>`.",
+      "answer": "DERIVED",
+      "clue": "Tu écris `findByEmail(String email)` sans une ligne de SQL, et ça marche",
       "alt": [
-        "Équivalent réactif d'une liste dont les éléments arrivent au fil du temps."
+        "Requête qu'on n'écrit pas en SQL : Spring la déduit du nom de la méthode"
       ],
-      "fact": "Il peut être infini : un flux d'événements en direct ne se termine jamais."
+      "fact": "Spring Data analyse le nom de la méthode pour en déduire la clause WHERE."
     },
     {
-      "answer": "BACKPRESSURE",
-      "clue": "Mécanisme par lequel un consommateur lent demande au producteur de ralentir.",
+      "answer": "RELATION",
+      "clue": "Lien entre deux entités : `@OneToMany`, `@ManyToOne`, `@ManyToMany`.",
       "alt": [
-        "`request(n)` : l'abonné annonce combien d'éléments il peut traiter."
+        "Un chat a un propriétaire, un propriétaire a plusieurs chats."
       ],
-      "fact": "Sans elle, un producteur rapide sature la mémoire d'un consommateur lent."
+      "fact": "Une relation bidirectionnelle a un côté propriétaire, qui porte la clé étrangère."
     },
     {
-      "answer": "VIRTUAL",
-      "clue": "`spring.threads.___.enabled=true` : requêtes servies par des threads légers de Java 21.",
+      "answer": "TAKE",
+      "clue": "`flux.___(3)` ne garde que les 3 premiers éléments d'un flux Reactor",
       "alt": [
-        "Fils peu coûteux de Java 21 : un par requête, même bloquante, sans saturer la machine."
+        "Opérateur Reactor qui limite un flux à ses n premiers éléments, puis termine"
       ],
-      "fact": "Ils rendent souvent le style réactif inutile pour des appels bloquants."
+      "fact": "Après le dernier élément demandé, l'opérateur annule la souscription à la source."
     },
     {
-      "answer": "THREAD",
-      "clue": "Fil d'exécution : `@Async` en lance un autre pour ne pas bloquer l'appelant.",
+      "answer": "CDS",
+      "clue": "Archive de classes JVM pour démarrer plus vite, via `-XX:ArchiveClassesAtExit=app.jsa`",
       "alt": [
-        "`new ___(() -> ...).start()` : crée un fil qui tourne en parallèle."
+        "Mécanisme de la JVM qui précharge les classes depuis un fichier `.jsa`"
       ],
-      "fact": "Plusieurs fils partagent la même mémoire : d'où les conflits d'accès."
+      "fact": "Le démarrage d'une application Spring Boot passe beaucoup de temps à charger des classes."
+    },
+    {
+      "answer": "MIN",
+      "clue": "Le plus petit de tous : dans `___HEAP`, la racine est la plus petite valeur",
+      "alt": [
+        "Ordre d'une file de priorité dont la tête est la plus petite valeur"
+      ],
+      "fact": "Un tas de priorité est souvent implémenté avec un simple tableau."
+    },
+    {
+      "answer": "HEAP",
+      "clue": "Zone de la JVM où vivent les objets : `OutOfMemoryError: Java ___ space`",
+      "alt": [
+        "Zone mémoire partagée par tous les threads, où sont créés les objets"
+      ],
+      "fact": "Sa taille maximale se règle avec l'option -Xmx de la JVM."
+    },
+    {
+      "answer": "PREFIXES",
+      "clue": "Débuts communs des clés regroupées par `@ConfigurationProperties`",
+      "alt": [
+        "Chaîne fixe qui précède chaque clé d'un bloc de configuration, comme `app.mail`"
+      ],
+      "fact": "Avec `@ConfigurationProperties(\"app.mail\")`, la clé app.mail.host devient un champ."
+    },
+    {
+      "answer": "CRON",
+      "clue": "Expression qui planifie une tâche : `@Scheduled(___ = \"0 0 8 * * MON\")`",
+      "alt": [
+        "Format de planification à champs (secondes, minutes, heures...) pour un job"
+      ],
+      "fact": "Dans Spring, le premier champ d'une expression de planification désigne les secondes."
+    },
+    {
+      "answer": "ELASTIC",
+      "clue": "Moteur de recherche plein texte distribué, souvent couplé à Kibana",
+      "alt": [
+        "Moteur qui indexe des documents JSON pour répondre vite à une recherche"
+      ],
+      "fact": "Les données y sont rangées dans des index, eux-mêmes découpés en shards."
+    },
+    {
+      "answer": "NEVER",
+      "clue": "`@Transactional(propagation = Propagation.___)` : erreur si une transaction est ouverte",
+      "alt": [
+        "Mode de propagation qui exige qu'aucune transaction ne soit en cours"
+      ],
+      "fact": "La propagation décide si une méthode rejoint une transaction existante ou non."
+    },
+    {
+      "answer": "VAULT",
+      "clue": "Coffre-fort de secrets : `spring.cloud.___.uri=https://localhost:8200`",
+      "alt": [
+        "Service qui range mots de passe et jetons, chiffrés et protégés par des droits"
+      ],
+      "fact": "Un secret ne devrait jamais figurer en clair dans le dépôt Git d'un projet."
+    },
+    {
+      "answer": "BATCH",
+      "clue": "Regrouper plusieurs insertions en un seul aller-retour vers la base.",
+      "alt": [
+        "`saveAll(liste)` avec une taille de groupe réglée : moins d'allers-retours."
+      ],
+      "fact": "Avec une clé auto-incrémentée, Hibernate désactive ce groupement des insertions."
+    },
+    {
+      "answer": "HINT",
+      "clue": "Indice d'optimisation passé à l'ORM : Hibernate peut l'ignorer, sans obligation",
+      "alt": [
+        "Suggestion transmise au fournisseur JPA pour guider sa requête, sans garantie"
+      ],
+      "fact": "Dans Hibernate, un indice de requête reste un conseil que l'ORM peut ignorer."
+    },
+    {
+      "answer": "REDIS",
+      "clue": "Base clé-valeur en mémoire : `spring.data.___.host=localhost`",
+      "alt": [
+        "Magasin clé-valeur en mémoire, souvent utilisé comme cache partagé"
+      ],
+      "fact": "Il peut aussi conserver ses données sur disque, sans être une base relationnelle."
+    },
+    {
+      "answer": "POSTGRES",
+      "clue": "Base relationnelle libre : `image: ___:16` dans un docker-compose.yml",
+      "alt": [
+        "Base de données relationnelle libre, très utilisée avec Spring Data JPA"
+      ],
+      "fact": "Elle prend en charge le type JSONB, pratique pour des documents semi-structurés."
+    },
+    {
+      "answer": "PAGEABLE",
+      "clue": "Paramètre de pagination d'un repository : `Page<User> findAll(___ p);`",
+      "alt": [
+        "Objet Spring Data qui décrit la page demandée : numéro, taille et tri"
+      ],
+      "fact": "Un objet Page contient les éléments demandés et le nombre total de pages."
+    },
+    {
+      "answer": "PHANTOM",
+      "clue": "Ta transaction recompte les lignes, et une nouvelle apparaît entre les deux",
+      "alt": [
+        "Anomalie d'isolation : une requête voit de nouvelles lignes ajoutées ailleurs"
+      ],
+      "fact": "Le niveau SERIALIZABLE protège de cette anomalie, au prix de plus de verrous."
     },
     {
       "answer": "EXECUTOR",
-      "clue": "`ThreadPoolTask___` : réserve de threads qui exécute les méthodes `@Async`.",
+      "clue": "`ThreadPoolTask___` : réserve de threads des méthodes `@Async`.",
       "alt": [
         "Bean `Task___` à déclarer pour régler la taille du pool des tâches asynchrones."
       ],
       "fact": "Sans réglage, la file de ce pool par défaut n'a pas de limite."
     },
     {
-      "answer": "EVENT",
-      "clue": "Objet diffusé à tous les écouteurs intéressés, sans que l'émetteur les connaisse.",
+      "answer": "GROUPID",
+      "clue": "Identifiant de l'organisation dans un projet Maven, écrit comme un nom de domaine inversé.",
       "alt": [
-        "Objet publié dans le conteneur : les `@___Listener` concernés sont appelés."
+        "`com.exemple` dans le `pom.xml` : il dit qui publie le projet."
       ],
-      "fact": "Par défaut, les écouteurs s'exécutent dans le thread de l'émetteur, l'un après l'autre."
+      "fact": "Par convention, il sert aussi de paquet Java racine, d'où sa forme `com.exemple`."
     },
     {
-      "answer": "SINGLETON",
-      "clue": "Bean de ce scope : partagé par tous les threads, son état modifiable doit être protégé.",
+      "answer": "EXTENDS",
+      "clue": "Mot-clé d'héritage : `interface UserRepo ___ JpaRepository<User, Long> {}`",
       "alt": [
-        "Une seule instance pour tout le conteneur, appelée en parallèle par chaque requête."
+        "Mot-clé qui fait hériter une classe ou une interface d'une classe parente"
       ],
-      "fact": "Un champ `int total` non protégé y produit des résultats faux sous charge."
+      "fact": "Une classe Java ne peut hériter que d'une seule classe, mais implémenter plusieurs interfaces."
     },
     {
-      "answer": "SCOPE",
-      "clue": "`@___(\"request\")` : le thread d'une tâche asynchrone ne voit pas ce bean de requête.",
+      "answer": "GATEWAY",
+      "clue": "Passerelle qui route les requêtes : `spring.cloud.___.routes[0].id=users`",
       "alt": [
-        "Durée de vie d'un bean ; un autre thread n'hérite pas de celui de la requête d'origine."
+        "Point d'entrée unique qui redirige chaque requête vers le bon microservice"
       ],
-      "fact": "Il faut passer les valeurs nécessaires en paramètre à la méthode asynchrone."
+      "fact": "Elle est construite sur WebFlux, la pile réactive de Spring."
     },
     {
-      "answer": "PROXY",
-      "clue": "`@Async` ne fonctionne que si l'appel passe par cet objet interposé autour du bean.",
+      "answer": "OUTAGE",
+      "clue": "Interruption totale d'un service : ton appel échoue avec `ConnectException`",
       "alt": [
-        "Appel depuis la même classe : l'intermédiaire est contourné, l'exécution reste synchrone."
+        "Interruption complète d'un service ou d'une dépendance, que le système doit encaisser"
       ],
-      "fact": "C'est le même piège que pour `@Transactional`."
+      "fact": "Un disjoncteur (circuit breaker) évite de rappeler inutilement un service en panne."
     },
     {
-      "answer": "LAZY",
-      "clue": "`@___` : bean créé à son premier usage, ce qui retarde un coûteux pool de connexions.",
+      "answer": "METER",
+      "clue": "Ton compteur n'apparaît pas dans `/actuator/prometheus` tant qu'il n'est pas enregistré",
       "alt": [
-        "Initialisation à la demande : le premier appel paie le coût de création du bean."
+        "Instrument de mesure qui compte, chronomètre ou suit une valeur dans un registre"
       ],
-      "fact": "Dans un pool de threads, le premier appel peut être plus lent."
+      "fact": "Les métriques Spring Boot sont exposées via Actuator, puis lues par Prometheus."
     },
     {
-      "answer": "STATELESS",
-      "clue": "Un service sans état partagé entre appels se parallélise sans verrou.",
+      "answer": "ENABLE",
+      "clue": "Annotations qui activent une option globale : `@___Async` et `@___Scheduling`",
       "alt": [
-        "API qui ne garde rien entre deux requêtes : utilisable depuis n'importe quel thread."
+        "Interrupteur d'une fonctionnalité globale, posé sur la classe de configuration"
       ],
-      "fact": "C'est le point de départ de la montée en charge horizontale."
+      "fact": "Sans cette activation sur la configuration, la fonctionnalité reste désactivée."
     },
     {
-      "answer": "DESTROY",
-      "clue": "À l'arrêt, `@Pre___` doit attendre ou annuler les tâches asynchrones en cours.",
+      "answer": "DRAIN",
+      "clue": "Au redémarrage, les requêtes en cours sont coupées net au lieu d'être terminées",
       "alt": [
-        "Étape finale : fermer proprement le pool de threads."
+        "Laisser finir les traitements en cours avant de fermer, sans en accepter de nouveaux"
       ],
-      "fact": "Un pool non fermé peut garder la JVM en vie après l'arrêt."
+      "fact": "Spring Boot propose un arrêt progressif via `server.shutdown=graceful`."
     },
     {
-      "answer": "INIT",
-      "clue": "Étape juste après l'injection : on y démarre un thread ou un consommateur de file.",
+      "answer": "TOPIC",
+      "clue": "Canal nommé : `@KafkaListener(___s = \"commandes\")` écoute ce canal",
       "alt": [
-        "`@PostConstruct` : c'est là qu'on lance une tâche de fond liée au bean."
+        "Canal dans lequel les producteurs publient et où les abonnés lisent"
       ],
-      "fact": "Une tâche lancée sans pool propre n'est pas arrêtée proprement."
+      "fact": "Dans Kafka, chaque canal est découpé en partitions pour le parallélisme."
     },
     {
-      "answer": "SESSION",
-      "clue": "Mémoire serveur par utilisateur : difficile à partager entre threads et serveurs.",
+      "answer": "OFFSET",
+      "clue": "Ton consommateur relit tout le journal depuis le début après chaque redémarrage",
       "alt": [
-        "Cookie de ce type : le serveur y retrouve l'état de l'utilisateur."
+        "Numéro de position d'un message dans une partition, en partant de zéro"
       ],
-      "fact": "Spring Session la sort du serveur pour la mettre dans Redis."
+      "fact": "Le consommateur enregistre sa position pour reprendre là où il s'était arrêté."
+    },
+    {
+      "answer": "AUDIT",
+      "clue": "Tu veux savoir qui a modifié une ligne et quand, sans coder le suivi à la main",
+      "alt": [
+        "Enregistrement automatique de la date et de l'auteur d'une création ou modification"
+      ],
+      "fact": "Spring Data remplit ces champs automatiquement à chaque sauvegarde."
     }
+  ],
+  "layout": [
+    "4 6 down THREADLOCAL",
+    "1 8 down KAFKA",
+    "1 5 across SINK",
+    "4 1 across ONNEXT",
+    "9 6 across DERIVED",
+    "18 0 across RELATION",
+    "2 1 across TAKE",
+    "18 10 across CDS",
+    "0 6 down MIN",
+    "5 6 across HEAP",
+    "5 9 down PREFIXES",
+    "15 7 down CRON",
+    "9 3 down ELASTIC",
+    "9 0 across NEVER",
+    "7 0 across VAULT",
+    "15 0 across BATCH",
+    "15 4 down HINT",
+    "14 12 down REDIS",
+    "0 12 down POSTGRES",
+    "11 1 down PAGEABLE",
+    "11 1 across PHANTOM",
+    "2 4 down EXECUTOR",
+    "16 6 across GROUPID",
+    "7 6 across EXTENDS",
+    "13 1 across GATEWAY",
+    "4 1 down OUTAGE",
+    "14 8 across METER",
+    "9 11 down ENABLE",
+    "0 2 down DRAIN",
+    "14 10 down TOPIC",
+    "3 7 across OFFSET",
+    "0 0 across AUDIT"
   ]
 }

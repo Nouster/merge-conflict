@@ -1,8 +1,8 @@
 ---
 mot: SHUTDOWN
 titre: Shutdown
-niveau: 3
-voir_aussi: [GRACEFUL, DESTROY, CYCLE]
+niveau: 1
+voir_aussi: [DESTROY, CYCLE]
 docs:
   - titre: Spring Boot – Application Exit
     url: https://docs.spring.io/spring-boot/reference/features/spring-application.html#features.spring-application.application-exit

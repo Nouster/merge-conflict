@@ -2,7 +2,7 @@
 mot: CASCADE
 titre: Cascade
 niveau: 2
-voir_aussi: [RELATION, ENTITY, TRANSACTION]
+voir_aussi: [RELATION, ENTITY]
 docs:
   - titre: Jakarta Persistence – CascadeType
     url: https://jakarta.ee/specifications/persistence/3.1/apidocs/jakarta.persistence/jakarta/persistence/cascadetype

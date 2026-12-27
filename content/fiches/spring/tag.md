@@ -2,7 +2,7 @@
 mot: TAG
 titre: Tag
 niveau: 3
-voir_aussi: [COMPTEUR, MICROMETER, HEADER]
+voir_aussi: [HEADER]
 docs:
   - titre: Micrometer – Tags
     url: https://docs.micrometer.io/micrometer/reference/concepts/naming.html

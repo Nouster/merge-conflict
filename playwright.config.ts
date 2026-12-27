@@ -21,7 +21,7 @@ const sweep = (name: string, use: object) => [{ name: `balayage-${name}`, use, t
 // Tests de bout en bout : on joue vraiment les grilles sur le site construit (vite preview).
 export default defineConfig({
   testDir: "e2e",
-  timeout: 60_000,
+  timeout: 120_000, // #615 les grilles font 32 mots : une partie entière dépasse 60 s sur une machine de CI chargée
   expect: { timeout: 15_000 }, // les animations (pipeline, pull request, ◆ gardés en fin de grille #671) durent quelques secondes
   fullyParallel: true,
   forbidOnly: !!process.env.CI,

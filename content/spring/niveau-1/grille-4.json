@@ -4,7 +4,6 @@
   "title": "Configurer et surveiller",
   "branch": "chore/config",
   "seed": 2,
-  "dense": true,
   "mystery": {
     "answer": "PORT",
     "clue": "`server.___=8081` : le numéro qui dit sur quelle porte l'appli écoute.",
@@ -12,12 +11,140 @@
   },
   "words": [
     {
-      "answer": "PROFIL",
-      "clue": "Jeu de réglages nommé (`dev`, `prod`) qu'on active selon l'endroit où tourne l'appli.",
+      "answer": "DEV",
+      "clue": "Profil Spring type pour travailler en local, avant la production",
       "alt": [
-        "`application-prod.yml` ne s'applique que si celui-ci est actif."
+        "Profil choisi sur son poste pour tester sans toucher aux vraies données"
       ],
-      "fact": "On l'active avec `spring.profiles.active=prod`, ou la variable `SPRING_PROFILES_ACTIVE`."
+      "fact": "Sans profil déclaré, Spring Boot utilise le profil default."
+    },
+    {
+      "answer": "ACTIVE",
+      "clue": "Qualificatif d'un profil chargé au démarrage de l'application",
+      "alt": [
+        "Qualificatif d'un profil dont la configuration s'applique en ce moment"
+      ],
+      "fact": "Un profil inactif n'apporte aucune propriété à l'application."
+    },
+    {
+      "answer": "INFO",
+      "clue": "Niveau de journalisation du déroulement normal, entre DEBUG et WARN",
+      "alt": [
+        "Niveau par défaut de Spring Boot : étapes importantes affichées, sans détail technique"
+      ],
+      "fact": "Par défaut, le logger racine de Spring Boot affiche les étapes normales du démarrage."
+    },
+    {
+      "answer": "LIMIT",
+      "clue": "Plafond qui borne une quantité, comme le nombre de lignes renvoyées",
+      "alt": [
+        "Clause SQL qui ne garde que les N premières lignes d'un résultat"
+      ],
+      "fact": "Borner un résultat évite de charger des milliers de lignes d'un coup."
+    },
+    {
+      "answer": "GENERATED",
+      "clue": "Se dit d'une valeur créée automatiquement par la base, comme un identifiant",
+      "alt": [
+        "Qualifie une valeur fournie par la base plutôt que par le code Java"
+      ],
+      "fact": "Avec IDENTITY, la base attribue l'identifiant au moment de l'insertion."
+    },
+    {
+      "answer": "SEED",
+      "clue": "Donnée initiale chargée dans la base au démarrage, par exemple via data.sql",
+      "alt": [
+        "Ensemble de lignes insérées au lancement pour que l'application ait des données de test"
+      ],
+      "fact": "Spring Boot peut exécuter un fichier data.sql au démarrage pour insérer des données."
+    },
+    {
+      "answer": "MONITOR",
+      "clue": "Observer en continu la santé et les métriques d'une application",
+      "alt": [
+        "Vérifier régulièrement que l'application répond et que ses indicateurs restent corrects"
+      ],
+      "fact": "Spring Boot Actuator expose des endpoints comme /actuator/health pour le suivi."
+    },
+    {
+      "answer": "CLEAN",
+      "clue": "Commande Maven qui supprime le dossier target des builds précédents",
+      "alt": [
+        "Action qui vide le répertoire de build avant une nouvelle compilation"
+      ],
+      "fact": "Une commande Maven de nettoyage supprime en général le dossier target."
+    },
+    {
+      "answer": "SECRET",
+      "clue": "Information sensible, comme un mot de passe, qu'on ne publie jamais",
+      "alt": [
+        "Valeur confidentielle qu'on injecte via l'environnement plutôt que de la versionner"
+      ],
+      "fact": "Une variable d'environnement permet de fournir un mot de passe sans le versionner."
+    },
+    {
+      "answer": "MAPPING",
+      "clue": "Lien posé entre une URL et la méthode Java qui la traite : `@Get___(\"/chats\")`.",
+      "alt": [
+        "`@Request___(\"/api\")` sur la classe : préfixe commun à toutes ses URL."
+      ],
+      "fact": "`@GetMapping` n'est qu'un raccourci de `@RequestMapping(method = GET)`."
+    },
+    {
+      "answer": "CLASS",
+      "clue": "Modèle Java décrivant les champs et méthodes d'un type d'objet",
+      "alt": [
+        "Bloc de code qui définit un type, dont les instances sont créées avec new"
+      ],
+      "fact": "Chaque fichier source Java ne peut contenir qu'un seul type public."
+    },
+    {
+      "answer": "INDENT",
+      "clue": "Espaces en début de ligne qui structurent les niveaux d'un fichier YAML",
+      "alt": [
+        "Retrait de texte qui marque une hiérarchie, indispensable en YAML"
+      ],
+      "fact": "En YAML, les tabulations sont interdites pour décaler les lignes."
+    },
+    {
+      "answer": "JVM",
+      "clue": "Machine virtuelle qui exécute le bytecode Java sur un système donné",
+      "alt": [
+        "Programme qui interprète le bytecode Java, distinct du compilateur javac"
+      ],
+      "fact": "Un même bytecode Java s'exécute sur toute plateforme disposant d'une machine virtuelle compatible."
+    },
+    {
+      "answer": "RESTART",
+      "clue": "Relancer l'application automatiquement quand une classe change, en développement",
+      "alt": [
+        "Fonction de DevTools qui recrée le contexte Spring à chaud, sans relancer à la main"
+      ],
+      "fact": "Spring Boot DevTools désactive le redémarrage automatique dans les jars de production."
+    },
+    {
+      "answer": "STDOUT",
+      "clue": "Flux standard où un programme écrit ses messages par défaut dans la console",
+      "alt": [
+        "Sortie par défaut d'un processus, qu'on peut rediriger vers un fichier"
+      ],
+      "fact": "Spring Boot écrit ses logs sur la sortie standard par défaut."
+    },
+    {
+      "answer": "SESSION",
+      "clue": "Mémoire côté serveur qui retient l'utilisateur connecté entre deux requêtes.",
+      "alt": [
+        "Un cookie renvoyé à chaque appel permet de retrouver cet état gardé par le serveur."
+      ],
+      "fact": "C'est l'opposé d'une API sans état, qui ne garde rien."
+    },
+    {
+      "answer": "RECORD",
+      "clue": "Type Java immuable qui regroupe des données, avec constructeur et accesseurs générés",
+      "alt": [
+        "Classe concise pour transporter des données, par exemple un DTO de réponse"
+      ],
+      "fact": "Les champs d'un type de ce genre sont automatiquement private final."
     },
     {
       "answer": "YAML",
@@ -28,28 +155,84 @@
       "fact": "Son nom signifie « YAML Ain't Markup Language » ; une tabulation à la place des espaces casse le fichier."
     },
     {
-      "answer": "VALUE",
-      "clue": "Annotation qui lit une clé du fichier de config et la place dans un champ.",
+      "answer": "ARGS",
+      "clue": "Paramètres passés à un programme au lancement, après son nom",
       "alt": [
-        "`@___(\"${app.nom}\") String nom;` lit la clé `app.nom`."
+        "Valeurs saisies sur la ligne de commande, comme --server.port=9090"
       ],
-      "fact": "On peut donner un défaut : `${app.nom:Inconnu}` s'utilise si la clé est absente."
+      "fact": "Spring Boot lit les paramètres de ligne de commande de la forme --cle=valeur."
     },
     {
-      "answer": "ENVIRONNEMENT",
-      "clue": "Lieu où tourne l'appli (poste, test, production) et qui donne ses variables.",
+      "answer": "PLACEHOLDER",
+      "clue": "Marqueur de la forme ${...} remplacé par une valeur de configuration",
       "alt": [
-        "`DB_PASSWORD` : une de ses variables, lue sans toucher au fichier de config."
+        "Espace réservé dans un fichier de configuration, résolu au démarrage"
       ],
-      "fact": "Une variable `SERVER_PORT` remplace la clé `server.port` du fichier : l'environnement prime."
+      "fact": "Une valeur par défaut peut suivre deux-points dans ${...}."
     },
     {
-      "answer": "LOGGER",
-      "clue": "Objet qui écrit les messages du programme avec un niveau : INFO, WARN, ERROR…",
+      "answer": "KEY",
+      "clue": "Nom d'une propriété de configuration, situé à gauche du signe égal ou des deux-points",
       "alt": [
-        "`log.info(\"Commande {} reçue\", id)` : `log` est de ce type."
+        "Identifiant textuel qui permet de retrouver une valeur dans une map ou un fichier"
       ],
-      "fact": "Préfère-le à `System.out.println` : on filtre par niveau, on horodate, on envoie vers un fichier."
+      "fact": "En properties, la clé et la valeur sont séparées par = ou par :."
+    },
+    {
+      "answer": "IDE",
+      "clue": "Environnement de développement intégré, comme IntelliJ ou Eclipse, où l'on écrit le code",
+      "alt": [
+        "Logiciel qui réunit édition, compilation et débogage dans une seule fenêtre"
+      ],
+      "fact": "IntelliJ et VS Code sont des outils courants pour développer en Spring."
+    },
+    {
+      "answer": "APPENDER",
+      "clue": "Composant de Logback qui décide où les messages de log sont écrits",
+      "alt": [
+        "Destination d'un log : console, fichier ou service distant"
+      ],
+      "fact": "Une même ligne de log peut être envoyée vers plusieurs destinations."
+    },
+    {
+      "answer": "ROOT",
+      "clue": "Logger parent de tous les autres, qui fixe le niveau par défaut des logs",
+      "alt": [
+        "Logger de niveau général, utilisé quand aucun logger plus précis ne s'applique"
+      ],
+      "fact": "Spring Boot règle le niveau de ce logger sur INFO par défaut."
+    },
+    {
+      "answer": "PREFIX",
+      "clue": "Début commun de plusieurs clés de configuration, qui les regroupe",
+      "alt": [
+        "Partie gauche d'une propriété, mise en tête pour regrouper ses réglages"
+      ],
+      "fact": "Spring peut lier toutes les propriétés d'un même préfixe à une seule classe."
+    },
+    {
+      "answer": "EXTERNAL",
+      "clue": "Configuration fournie hors du jar, par argument ou variable d'environnement",
+      "alt": [
+        "Mot qui désigne tout réglage qu'on peut changer sans recompiler l'application"
+      ],
+      "fact": "Spring Boot définit un ordre de priorité entre toutes ses sources de configuration."
+    },
+    {
+      "answer": "TRACE",
+      "clue": "Identifiant qui suit une requête de bout en bout, d'un service à l'autre.",
+      "alt": [
+        "Un en-tête normalisé W3C transporte cet identifiant d'un appel HTTP au suivant."
+      ],
+      "fact": "Dans Boot 3, Micrometer Tracing a remplacé Spring Cloud Sleuth."
+    },
+    {
+      "answer": "JPA",
+      "clue": "Spécification Java qui décrit comment ranger des objets dans une base relationnelle.",
+      "alt": [
+        "Sigle de la norme Java de persistance, devenue Jakarta Persistence."
+      ],
+      "fact": "Depuis Jakarta EE 9, ses classes sont dans `jakarta.persistence` et plus `javax.persistence`."
     },
     {
       "answer": "DEVTOOLS",
@@ -60,68 +243,62 @@
       "fact": "Il ne relance que les classes de ton projet, pas celles des bibliothèques : le redémarrage est rapide."
     },
     {
-      "answer": "ACTUATOR",
-      "clue": "Module qui expose l'état de l'appli (santé, métriques) via des URL comme `/health`.",
+      "answer": "SELECT",
+      "clue": "Requête SQL qui lit des lignes d'une table sans les modifier",
       "alt": [
-        "`/___/health` répond `{\"status\":\"UP\"}` si l'appli va bien."
+        "Instruction SQL de lecture, avec WHERE pour filtrer les résultats"
       ],
-      "fact": "Par défaut seul `health` est exposé sur le web : les autres endpoints se déclarent exprès."
+      "fact": "Une requête de lecture ne modifie jamais les données de la table."
     },
     {
-      "answer": "PROPERTIES",
-      "clue": "Format de config à clés plates, face au YAML indenté.",
+      "answer": "CODE",
+      "clue": "Nombre à trois chiffres d'une réponse HTTP qui indique le résultat de l'appel",
       "alt": [
-        "On y répète `spring.datasource.` sur chaque ligne, sans indentation."
+        "Valeur comme 404 ou 200 qui résume le résultat d'une requête HTTP"
       ],
-      "fact": "Si les deux fichiers existent, le `.properties` l'emporte sur le `.yml`."
+      "fact": "Un statut 2xx indique que la requête a réussi."
     },
     {
-      "answer": "STARTER",
-      "clue": "« package ...web.bind does not exist » : il manque `spring-boot-___-web` dans le pom.",
+      "answer": "ROW",
+      "clue": "Ligne d'une table SQL qui regroupe les valeurs d'un même enregistrement",
       "alt": [
-        "Il manque ce lot de dépendances « tout-en-un » : les classes web sont introuvables."
+        "Enregistrement complet d'une table, avec une valeur par colonne"
       ],
-      "fact": "Un seul oubli peut faire échouer toute la compilation : c'est la première chose à vérifier."
-    },
-    {
-      "answer": "BANNER",
-      "clue": "`spring.main.___-mode=off` : coupe le dessin de démarrage dans la console.",
-      "alt": [
-        "Le premier bloc affiché à chaque lancement, avant les lignes de log."
-      ],
-      "fact": "On le coupe souvent dans les tests pour garder des sorties lisibles."
-    },
-    {
-      "answer": "CONTEXTE",
-      "clue": "`ctx.getBean(Chat.class)` : `ctx` est ce registre, qu'on réclame à la main.",
-      "alt": [
-        "On peut y lire la liste des beans : utile pour déboguer un bean introuvable."
-      ],
-      "fact": "Dans les tests Spring, il est mis en cache et réutilisé : démarrer le contexte coûte cher."
-    },
-    {
-      "answer": "AUTOWIRED",
-      "clue": "`@___ private Horloge horloge;` : le conteneur remplit ce champ.",
-      "alt": [
-        "`@___ public Chat(Gamelle g)` : annotation d'un constructeur d'injection."
-      ],
-      "fact": "Sur un champ privé, Spring utilise la réflexion : en test, il vaut mieux passer par le constructeur."
-    },
-    {
-      "answer": "SCAN",
-      "clue": "`NoSuchBeanDefinitionException` : la classe est hors des paquets que le ___ explore.",
-      "alt": [
-        "Classe annotée oubliée : son paquet n'est pas sous celui du `main`, donc non détectée."
-      ],
-      "fact": "On peut l'élargir avec `scanBasePackages` dans `@SpringBootApplication`."
-    },
-    {
-      "answer": "MAVEN",
-      "clue": "`<dependency>` dans le `pom.xml` : cet outil la télécharge depuis un dépôt central.",
-      "alt": [
-        "`./mvnw spring-boot:run` : démarre l'appli via cet outil."
-      ],
-      "fact": "Son dépôt central héberge des millions d'artefacts, dont tous les starters de Boot."
+      "fact": "Une ligne correspond souvent à une entité JPA."
     }
+  ],
+  "layout": [
+    "16 5 down DEV",
+    "13 0 across ACTIVE",
+    "13 3 down INFO",
+    "9 2 down LIMIT",
+    "0 12 down GENERATED",
+    "8 9 across SEED",
+    "0 6 down MONITOR",
+    "2 8 across CLEAN",
+    "14 7 across SECRET",
+    "0 6 across MAPPING",
+    "2 8 down CLASS",
+    "4 1 across INDENT",
+    "11 0 across JVM",
+    "6 6 across RESTART",
+    "2 3 down STDOUT",
+    "2 0 across SESSION",
+    "16 0 across RECORD",
+    "11 7 across YAML",
+    "6 0 down ARGS",
+    "4 10 down PLACEHOLDER",
+    "9 7 down KEY",
+    "0 10 down IDE",
+    "11 8 down APPENDER",
+    "7 0 across ROOT",
+    "0 1 down PREFIX",
+    "17 5 across EXTERNAL",
+    "9 5 down TRACE",
+    "11 0 down JPA",
+    "11 12 down DEVTOOLS",
+    "9 0 across SELECT",
+    "13 1 down CODE",
+    "16 0 down ROW"
   ]
 }

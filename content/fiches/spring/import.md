@@ -1,8 +1,8 @@
 ---
 mot: IMPORT
 titre: Import
-niveau: 2
-voir_aussi: [CONFIGURATION, BEAN, SCAN]
+niveau: 1
+voir_aussi: [BEAN, SCAN]
 docs:
   - titre: Spring Framework – Composing Java-based Configurations
     url: https://docs.spring.io/spring-framework/reference/core/beans/java/composing-configuration-classes.html

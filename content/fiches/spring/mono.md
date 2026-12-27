@@ -2,7 +2,7 @@
 mot: MONO
 titre: Mono
 niveau: 3
-voir_aussi: [FLUX, WEBFLUX, BACKPRESSURE]
+voir_aussi: []
 docs:
   - titre: Project Reactor – Mono
     url: https://projectreactor.io/docs/core/release/reference/coreFeatures/mono.html

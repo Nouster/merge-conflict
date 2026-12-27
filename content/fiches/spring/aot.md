@@ -2,7 +2,7 @@
 mot: AOT
 titre: AOT
 niveau: 3
-voir_aussi: [NATIVE, GRAALVM, AUTOCONFIG]
+voir_aussi: []
 docs:
   - titre: Spring Framework – Ahead of Time Optimizations
     url: https://docs.spring.io/spring-framework/reference/core/aot.html

@@ -4,7 +4,6 @@
   "title": "Spring Security",
   "branch": "feat/acces",
   "seed": 177,
-  "dense": true,
   "mystery": {
     "answer": "SECURITY",
     "clue": "Module qui protège les accès : authentification, puis autorisation.",
@@ -12,28 +11,84 @@
   },
   "words": [
     {
-      "answer": "PRINCIPAL",
-      "clue": "L'utilisateur actuellement authentifié, lisible depuis la requête en cours.",
+      "answer": "FLYWAY",
+      "clue": "Outil de migration : applique dans l'ordre des scripts SQL versionnés `V1__...sql`.",
       "alt": [
-        "Paramètre d'une méthode de contrôleur qui dit qui fait l'appel."
+        "Dossier `db/migration` : il y lit `V1__init.sql`, `V2__ajout.sql`."
       ],
-      "fact": "`p.getName()` donne son identifiant de connexion."
+      "fact": "Il refuse de démarrer si on modifie un script déjà appliqué."
     },
     {
-      "answer": "ROLE",
-      "clue": "Étiquette de droits comme ADMIN ou USER, attribuée à un utilisateur.",
+      "answer": "LOGGER",
+      "clue": "Objet qui écrit les messages du programme avec un niveau : INFO, WARN, ERROR…",
       "alt": [
-        "Chaque utilisateur en porte au moins une : ADMIN ouvre plus que USER."
+        "`log.info(\"Commande {} reçue\", id)` : `log` est de ce type."
       ],
-      "fact": "Spring ajoute le préfixe `ROLE_` en interne : `ADMIN` devient `ROLE_ADMIN`."
+      "fact": "Préfère-le à `System.out.println` : on filtre par niveau, on horodate, on envoie vers un fichier."
     },
     {
-      "answer": "TOKEN",
-      "clue": "Chaîne signée remise après connexion, renvoyée à chaque appel à la place du mot de passe.",
+      "answer": "LONG",
+      "clue": "Type primitif entier sur 64 bits, noté avec un suffixe L",
       "alt": [
-        "`Authorization: Bearer eyJ...` : voilà ce que contient l'en-tête."
+        "Entier signé plus large que int, utilisé pour les identifiants numériques"
       ],
-      "fact": "Un JWT a trois parties séparées par des points : en-tête, charge utile, signature."
+      "fact": "Un littéral de ce type se termine par la lettre L, comme dans 42L."
+    },
+    {
+      "answer": "FILE",
+      "clue": "Objet java.io qui représente un chemin vers un fichier local",
+      "alt": [
+        "Représentation Java d'un chemin, utilisée pour lire un fichier sur le disque"
+      ],
+      "fact": "Depuis Java 7, Path, dans le paquet nio, remplace peu à peu cette classe."
+    },
+    {
+      "answer": "MAX",
+      "clue": "Fonction SQL qui renvoie la plus grande valeur d'une colonne",
+      "alt": [
+        "Agrégat SQL qui ignore les NULL et renvoie la valeur la plus haute"
+      ],
+      "fact": "Ce type de fonction s'utilise souvent avec GROUP BY pour résumer des lignes."
+    },
+    {
+      "answer": "SECURED",
+      "clue": "Annotation Spring qui restreint une méthode à certains rôles",
+      "alt": [
+        "Protège une méthode en la rendant accessible aux seuls rôles listés"
+      ],
+      "fact": "Il faut activer le support des annotations de sécurité par @EnableMethodSecurity."
+    },
+    {
+      "answer": "HTTPS",
+      "clue": "Protocole HTTP chiffré, reconnaissable au cadenas affiché par le navigateur",
+      "alt": [
+        "Version sécurisée de HTTP qui chiffre les échanges, avec un certificat du serveur"
+      ],
+      "fact": "Spring Boot le configure via les propriétés server.ssl, avec un magasin de certificats."
+    },
+    {
+      "answer": "BCRYPT",
+      "clue": "Algorithme de hachage de mot de passe qui intègre un sel et un coût ajustable",
+      "alt": [
+        "Fonction lente et adaptative, recommandée pour stocker les mots de passe"
+      ],
+      "fact": "Spring Security fournit un encodeur dédié à cet algorithme, avec un facteur de coût."
+    },
+    {
+      "answer": "XSS",
+      "clue": "Faille où un script malveillant est injecté dans une page vue par d'autres",
+      "alt": [
+        "Injection de code côté navigateur, qui s'exécute dans le contexte du site"
+      ],
+      "fact": "Thymeleaf échappe par défaut les expressions th:text, ce qui limite ce risque."
+    },
+    {
+      "answer": "TLS",
+      "clue": "Protocole de chiffrement qui succède à SSL pour sécuriser les échanges réseau",
+      "alt": [
+        "Couche de chiffrement et d'authentification du serveur, placée sous HTTP"
+      ],
+      "fact": "Le certificat présenté au client prouve l'identité du serveur."
     },
     {
       "answer": "ENCODER",
@@ -44,100 +99,206 @@
       "fact": "Il sale chaque mot de passe : deux utilisateurs identiques ont des empreintes différentes."
     },
     {
-      "answer": "SESSION",
-      "clue": "Mémoire côté serveur qui retient l'utilisateur connecté entre deux requêtes.",
+      "answer": "CLOSE",
+      "clue": "Action de terminer une session ou un flux pour libérer ses ressources",
       "alt": [
-        "Un cookie renvoyé à chaque appel permet de retrouver cet état gardé par le serveur."
+        "Libération explicite d'une ressource en fin d'usage, idéalement via try-with-resources"
       ],
-      "fact": "C'est l'opposé d'une API sans état, qui ne garde rien."
+      "fact": "Un bloc try-with-resources appelle automatiquement cette méthode à la fin."
     },
     {
-      "answer": "STATELESS",
-      "clue": "Mode où le serveur ne retient rien d'un appel à l'autre : tout vient dans la requête.",
+      "answer": "CASCADING",
+      "clue": "Propagation d'une opération JPA aux entités liées, comme persist ou remove",
       "alt": [
-        "`SessionCreationPolicy.___` : aucune session n'est créée côté serveur."
+        "Effet en chaîne : supprimer le parent entraîne aussi la suppression de ses enfants"
       ],
-      "fact": "Il convient aux API à jeton : n'importe quel serveur du groupe peut répondre."
+      "fact": "Sans cette option, supprimer un parent échoue si des enfants le référencent encore."
     },
     {
-      "answer": "FILTERCHAIN",
-      "clue": "Suite de filtres que traverse chaque requête avant d'atteindre un contrôleur.",
+      "answer": "IDP",
+      "clue": "Service qui authentifie l'utilisateur et délivre son identité aux applications",
       "alt": [
-        "Chaîne ordonnée de contrôles : authentification, autorisation, protection CSRF."
+        "Fournisseur d'identité, comme Keycloak ou Google, vers lequel on délègue le login"
       ],
-      "fact": "La première règle qui correspond à l'URL est celle qui s'applique."
+      "fact": "OpenID Connect permet à l'application de faire confiance à ce service d'identité."
     },
     {
-      "answer": "AUTHORITY",
-      "clue": "Droit précis accordé à un utilisateur, comme `READ_CHATS`, plus fin qu'un rôle.",
+      "answer": "NULL",
+      "clue": "Absence de valeur dans une colonne SQL, distincte d'une chaîne vide",
       "alt": [
-        "Un rôle est une forme de ce droit, préfixée par `ROLE_`."
+        "Valeur marquant l'absence d'objet, qui doit être testée avant usage"
       ],
-      "fact": "En interne, un rôle est simplement un droit dont le nom commence par `ROLE_`."
+      "fact": "En SQL, comparer une absence avec le signe égal ne renvoie jamais vrai."
     },
     {
-      "answer": "LOGIN",
-      "clue": "Étape où l'utilisateur prouve son identité par identifiant et mot de passe.",
+      "answer": "AOP",
+      "clue": "Programmation orientée aspect : ajouter un comportement transversal sans toucher au code",
       "alt": [
-        "Spring Security en génère une page par défaut, avant toute configuration."
+        "Technique qui greffe la journalisation ou la sécurité autour des méthodes"
       ],
-      "fact": "Sa page de connexion par défaut est servie par Spring Security lui-même, sans fichier HTML."
+      "fact": "Les annotations de sécurité des méthodes passent par un proxy Spring."
     },
     {
-      "answer": "ENDPOINT",
-      "clue": "Avec Spring Security, chaque URL de ce type est protégée par défaut.",
+      "answer": "FIXTURE",
+      "clue": "Jeu de données de départ monté avant chaque test pour qu'il parte d'un état connu.",
       "alt": [
-        "On lui associe une règle : `requestMatchers(\"/admin/**\").hasRole(\"ADMIN\")`."
+        "`@BeforeEach` prépare cette base commune avant chaque test."
       ],
-      "fact": "Tout est protégé dès que le starter de sécurité est présent."
+      "fact": "Une base partagée et modifiée entre tests donne des échecs qui dépendent de l'ordre."
     },
     {
-      "answer": "ACTUATOR",
-      "clue": "Il expose `/health` et `/metrics` : à protéger avant la mise en production.",
+      "answer": "STEREOTYPE",
+      "clue": "Famille d'annotations (`@Component`, `@Service`…) qui dit le rôle d'une classe.",
       "alt": [
-        "Starter qui ajoute des points de supervision : santé, métriques."
+        "Paquet `org.springframework.___` : celui de `@Service` et `@Controller`."
       ],
-      "fact": "`management.endpoints.web.exposure.include` choisit ce qui est visible."
+      "fact": "Leurs noms évoquent les couches classiques : présentation, métier, accès aux données."
     },
     {
-      "answer": "PROFIL",
-      "clue": "`dev` ou `prod` : le même code peut avoir d'autres règles de sécurité selon lui.",
+      "answer": "SCOPES",
+      "clue": "Liste de permissions demandées au serveur d'autorisation, comme openid ou profile",
       "alt": [
-        "`application-prod.yml` ne s'applique que lorsque `prod` est activé."
+        "Périmètres d'accès, comme read ou write, attachés au jeton"
       ],
-      "fact": "Un profil peut désactiver la sécurité en test : jamais en production."
+      "fact": "Le consentement de l'utilisateur porte généralement sur les périmètres demandés."
     },
     {
-      "answer": "YAML",
-      "clue": "Fichier de configuration où l'indentation exprime la hiérarchie des clés.",
+      "answer": "EXPIRY",
+      "clue": "Date au-delà de laquelle un jeton ou une session n'est plus valable",
       "alt": [
-        "`security:` puis `oauth2:` indenté dessous : une clé sous l'autre."
+        "Durée de validité après laquelle le jeton est refusé et doit être renouvelé"
       ],
-      "fact": "Une tabulation à la place des espaces le rend illisible."
+      "fact": "Un jeton d'accès court limite le risque s'il est volé."
     },
     {
-      "answer": "VALUE",
-      "clue": "`@___(\"${jwt.secret}\")` : injecte dans un champ une valeur de la configuration.",
+      "answer": "COOKIE",
+      "clue": "Petit fichier texte stocké par le navigateur et renvoyé à chaque requête",
       "alt": [
-        "Annotation qui lit la clé de signature des jetons depuis la configuration."
+        "Mécanisme qui conserve un identifiant de session côté navigateur"
       ],
-      "fact": "Un secret ne s'écrit pas dans le dépôt : on le lit de l'environnement."
+      "fact": "L'attribut HttpOnly empêche le JavaScript de la page de lire ce petit fichier."
     },
     {
-      "answer": "DEVTOOLS",
-      "clue": "Outils de développement : rechargement à chaud, à retirer de la version livrée.",
+      "answer": "HTML",
+      "clue": "Langage de balisage qui décrit la structure d'une page web",
       "alt": [
-        "Starter `spring-boot-___` : redémarre vite, mais ne doit pas partir en production."
+        "Format texte des pages web, à échapper pour éviter les injections"
       ],
-      "fact": "Il est désactivé automatiquement quand l'application tourne depuis un jar exécutable."
+      "fact": "Un navigateur interprète les balises : un texte utilisateur doit donc être échappé."
     },
     {
-      "answer": "SCAN",
-      "clue": "Parcours des paquets au démarrage : une classe de sécurité hors du paquet n'est pas vue.",
+      "answer": "SLICE",
+      "clue": "Test qui ne charge qu'une tranche de l'application : le web, ou les données.",
       "alt": [
-        "`@Component___` : fixe les paquets explorés pour trouver les classes annotées."
+        "`@WebMvcTest` ou `@DataJpaTest` : deux tests de ce genre."
       ],
-      "fact": "`@SpringBootApplication` l'active déjà pour son paquet et ses sous-paquets."
+      "fact": "Il démarre bien plus vite qu'un `@SpringBootTest`, qui charge tout."
+    },
+    {
+      "answer": "LOOKUP",
+      "clue": "Recherche d'une valeur dans une table ou un annuaire à partir d'une clé",
+      "alt": [
+        "Action de retrouver une entrée à partir d'un identifiant, sans parcourir tout"
+      ],
+      "fact": "Un index sur la colonne de recherche accélère ce type d'opération."
+    },
+    {
+      "answer": "DENY",
+      "clue": "Refuser explicitement une requête ou un accès, sans suivre la règle d'autorisation",
+      "alt": [
+        "Règle qui bloque l'accès, par opposition à permitAll ou authenticated"
+      ],
+      "fact": "Une bonne pratique est de refuser par défaut, puis d'ouvrir les seules routes utiles."
+    },
+    {
+      "answer": "HASH",
+      "clue": "Empreinte de taille fixe calculée à partir d'une donnée, à sens unique",
+      "alt": [
+        "Résultat d'une fonction qui ne permet pas de retrouver la donnée d'origine"
+      ],
+      "fact": "Deux données différentes peuvent, rarement, produire la même empreinte : c'est une collision."
+    },
+    {
+      "answer": "OAUTH",
+      "clue": "Protocole d'autorisation : une appli accède aux ressources sans voir le mot de passe",
+      "alt": [
+        "Standard où le fournisseur délivre un jeton d'accès à la place du mot de passe"
+      ],
+      "fact": "La version 2 du standard reste celle que Spring Security implémente aujourd'hui."
+    },
+    {
+      "answer": "POINTCUT",
+      "clue": "Expression qui désigne les méthodes ciblées par un conseil AOP",
+      "alt": [
+        "Filtre AOP, écrit en execution(...), qui choisit où le conseil s'applique"
+      ],
+      "fact": "Une expression execution(* ...) fait partie de la syntaxe AspectJ."
+    },
+    {
+      "answer": "ARGON",
+      "clue": "Algorithme de hachage de mots de passe vainqueur du concours de hachage en 2015",
+      "alt": [
+        "Fonction résistante aux attaques GPU, recommandée par l'OWASP avec un coût mémoire"
+      ],
+      "fact": "Spring Security propose un encodeur dédié à cet algorithme, qui demande une bibliothèque externe."
+    },
+    {
+      "answer": "RESPONSE",
+      "clue": "`___Entity<T>` : fixe le statut, les en-têtes et le corps de la réponse HTTP.",
+      "alt": [
+        "Ce que le serveur renvoie au client : statut, en-têtes et corps."
+      ],
+      "fact": "Renvoyer un simple objet donne toujours un statut 200 : cet objet permet d'en choisir un autre."
+    },
+    {
+      "answer": "PREAUTH",
+      "clue": "Authentification faite en amont par un proxy ou un SSO, que Spring prend en compte",
+      "alt": [
+        "Mode où l'identité est fournie par un en-tête ou un certificat, sans formulaire"
+      ],
+      "fact": "Dans ce cas, Spring Security fait confiance à l'identité déjà vérifiée en amont."
+    },
+    {
+      "answer": "LDAP",
+      "clue": "Protocole d'annuaire qui stocke et interroge les utilisateurs d'une entreprise",
+      "alt": [
+        "Annuaire hiérarchique interrogé par Spring Security pour vérifier un login"
+      ],
+      "fact": "Il s'appelle Lightweight Directory Access Protocol en version complète."
     }
+  ],
+  "layout": [
+    "0 6 down FLYWAY",
+    "12 11 down LOGGER",
+    "7 3 down LONG",
+    "12 9 across FILE",
+    "1 10 down MAX",
+    "16 6 across SECURED",
+    "1 8 down HTTPS",
+    "2 3 across BCRYPT",
+    "3 10 across XSS",
+    "11 5 across TLS",
+    "0 4 down ENCODER",
+    "0 0 across CLOSE",
+    "0 0 down CASCADING",
+    "9 5 across IDP",
+    "7 0 across NULL",
+    "4 6 across AOP",
+    "12 9 down FIXTURE",
+    "3 12 down STEREOTYPE",
+    "6 7 down SCOPES",
+    "10 7 across EXPIRY",
+    "7 7 across COOKIE",
+    "1 8 across HTML",
+    "5 8 across SLICE",
+    "5 9 down LOOKUP",
+    "5 3 across DENY",
+    "14 6 down HASH",
+    "14 2 across OAUTH",
+    "7 5 down POINTCUT",
+    "10 1 across ARGON",
+    "10 2 down RESPONSE",
+    "17 0 across PREAUTH",
+    "14 0 down LDAP"
   ]
 }

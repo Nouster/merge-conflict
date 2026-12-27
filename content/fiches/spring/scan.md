@@ -2,7 +2,7 @@
 mot: SCAN
 titre: Scan
 niveau: 1
-voir_aussi: [COMPONENT, APPLICATION, BEAN]
+voir_aussi: [BEAN]
 docs:
   - titre: Spring Framework – Classpath Scanning
     url: https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html
