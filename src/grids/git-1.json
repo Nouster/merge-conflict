@@ -6,7 +6,7 @@
   "branch": "feat/bases",
   "crossed": true,
   "width": 13,
-  "height": 18,
+  "height": 19,
   "mystery": {
     "answer": "SNAPSHOT",
     "clue": "Ce que Git enregistre à chaque commit : un instantané complet des fichiers, pas une liste de différences.",
@@ -17,20 +17,20 @@
         0
       ],
       [
-        15,
-        8
+        18,
+        12
       ],
       [
         0,
         7
       ],
       [
-        4,
-        10
+        11,
+        9
       ],
       [
-        12,
-        4
+        5,
+        12
       ],
       [
         17,
@@ -38,11 +38,11 @@
       ],
       [
         4,
-        1
+        4
       ],
       [
-        7,
-        3
+        9,
+        5
       ]
     ]
   },
@@ -60,31 +60,19 @@
       "fact": "Elle ne t'abonne pas à ses notifications : pour ça, il y a Watch."
     },
     {
-      "number": 4,
-      "dir": "across",
-      "row": 1,
-      "col": 8,
-      "answer": "EDIT",
-      "clue": "Bouton GitHub en forme de crayon : modifier un fichier en ligne.",
-      "alt": [
-        "`gh issue ___ 12` : changer un ticket."
-      ],
-      "fact": "Modifier un fichier sur le site crée directement un commit."
-    },
-    {
-      "number": 5,
-      "dir": "across",
-      "row": 2,
-      "col": 0,
-      "answer": "MENTION",
-      "clue": "`@ada` dans un commentaire : GitHub la prévient.",
-      "alt": [
-        "Fonctionne aussi pour une équipe : `@organisation/equipe`."
-      ],
-      "fact": "À utiliser avec modération : chaque personne visée reçoit une notification."
-    },
-    {
       "number": 8,
+      "dir": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "SSH",
+      "clue": "Protocole sécurisé qui parle au dépôt distant avec une clé, sans mot de passe.",
+      "alt": [
+        "`git@github.com:equipe/projet.git` l'utilise."
+      ],
+      "fact": "La clé publique va chez l'hébergeur, la privée reste chez toi."
+    },
+    {
+      "number": 9,
       "dir": "across",
       "row": 3,
       "col": 7,
@@ -96,19 +84,7 @@
       "fact": "`git rm` supprime le fichier et prépare la suppression."
     },
     {
-      "number": 10,
-      "dir": "across",
-      "row": 4,
-      "col": 0,
-      "answer": "DOTGIT",
-      "clue": "Dossier caché à la racine, écrit « point git » : ici, sans le point.",
-      "alt": [
-        "Le supprimer garde les fichiers, mais perd tout l'historique."
-      ],
-      "fact": "Ne jamais le modifier à la main : c'est Git qui le gère."
-    },
-    {
-      "number": 12,
+      "number": 11,
       "dir": "across",
       "row": 5,
       "col": 7,
@@ -120,31 +96,31 @@
       "fact": "Elle ne modifie rien : on peut la lancer autant qu'on veut."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "across",
-      "row": 7,
+      "row": 6,
       "col": 0,
-      "answer": "SETTINGS",
-      "clue": "Onglet des réglages d'un dépôt ou d'un compte (mot anglais).",
+      "answer": "INVITE",
+      "clue": "Donner accès à un projet à quelqu'un, qui devra accepter.",
       "alt": [
-        "On y gère les accès, les branches et les secrets."
+        "Verbe anglais : ajouter un collègue à son dépôt en lui envoyant une demande d'accès."
       ],
-      "fact": "Seuls les administrateurs voient celui d'un dépôt."
+      "fact": "Une invitation GitHub en attente expire au bout de 7 jours."
     },
     {
-      "number": 14,
+      "number": 13,
       "dir": "across",
       "row": 8,
       "col": 7,
       "answer": "SIGNIN",
-      "clue": "Lien « se connecter » en anglais, en un seul mot ici.",
+      "clue": "Ce que propose le bouton « Se connecter » de GitHub (en anglais, attaché).",
       "alt": [
         "L'action de s'identifier, comme « Sign in » en haut de GitHub."
       ],
       "fact": "GitHub recommande un second facteur à la connexion."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -156,7 +132,7 @@
       "fact": "Une fois exposé dans Git, il faut le changer."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "across",
       "row": 10,
       "col": 5,
@@ -168,7 +144,7 @@
       "fact": "Un ticket fermé par erreur n'est jamais perdu."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "across",
       "row": 12,
       "col": 1,
@@ -192,7 +168,7 @@
       "fact": "Il faut penser à reporter le correctif sur `develop`."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 14,
       "col": 2,
@@ -204,16 +180,20 @@
       "fact": "Malgré son nom (« blâmer »), elle sert surtout à retrouver le contexte d'une ligne."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 15,
-      "col": 6,
-      "answer": "LINT",
-      "clue": "Vérification automatique du style et des erreurs évidentes du code.",
+      "col": 8,
+      "answer": "FETCH",
+      "clue": "Rapatrier les nouveautés du serveur sans rien fusionner.",
       "alt": [
-        "`npm run ___` : une étape classique d'une CI."
+        "`git ___ origin` met à jour les branches `origin/…`."
       ],
-      "fact": "Le nom vient d'un outil Unix des années 1970 pour le langage C."
+      "fact": "Après lui, on peut comparer sa branche avec origin/main avant de décider.",
+      "confusion": {
+        "with": "PULL",
+        "hint": "Ici, on télécharge seulement : ta branche ne bouge pas."
+      }
     },
     {
       "number": 29,
@@ -230,29 +210,29 @@
     {
       "number": 30,
       "dir": "across",
-      "row": 17,
-      "col": 7,
-      "answer": "SSH",
-      "clue": "Protocole sécurisé qui parle au dépôt distant avec une clé, sans mot de passe.",
+      "row": 18,
+      "col": 6,
+      "answer": "MENTION",
+      "clue": "`@ada` dans un commentaire : GitHub la prévient.",
       "alt": [
-        "`git@github.com:equipe/projet.git` l'utilise."
+        "Fonctionne aussi pour une équipe : `@organisation/equipe`."
       ],
-      "fact": "La clé publique va chez l'hébergeur, la privée reste chez toi."
-    },
-    {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 5,
-      "answer": "SHORT",
-      "clue": "`git status --___` : version compacte, deux lettres d'état par fichier.",
-      "alt": [
-        "Mot anglais pour « court », option de `git status`."
-      ],
-      "fact": "`M` y signale un fichier modifié, `??` un fichier non suivi."
+      "fact": "À utiliser avec modération : chaque personne visée reçoit une notification."
     },
     {
       "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "TAG",
+      "clue": "Étiquette fixe posée sur un commit, souvent pour une version.",
+      "alt": [
+        "`git ___ v1.4.0`"
+      ],
+      "fact": "Un tag annoté (-a) garde son auteur, sa date et un message."
+    },
+    {
+      "number": 3,
       "dir": "down",
       "row": 0,
       "col": 8,
@@ -264,10 +244,10 @@
       "fact": "C'est la bonne façon d'annuler un commit déjà partagé."
     },
     {
-      "number": 3,
+      "number": 4,
       "dir": "down",
       "row": 1,
-      "col": 1,
+      "col": 2,
       "answer": "RESOLVE",
       "clue": "Bouton qui marque un fil de relecture comme réglé (mot anglais).",
       "alt": [
@@ -276,16 +256,28 @@
       "fact": "On peut exiger que tout soit réglé avant de fusionner."
     },
     {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "SETTINGS",
+      "clue": "Onglet des réglages d'un dépôt ou d'un compte (mot anglais).",
+      "alt": [
+        "On y gère les accès, les branches et les secrets."
+      ],
+      "fact": "Seuls les administrateurs voient celui d'un dépôt."
+    },
+    {
       "number": 6,
       "dir": "down",
       "row": 2,
-      "col": 3,
-      "answer": "TAG",
-      "clue": "Étiquette fixe posée sur un commit, souvent pour une version.",
+      "col": 4,
+      "answer": "SHORT",
+      "clue": "`git status --___` : version compacte, deux lettres d'état par fichier.",
       "alt": [
-        "`git ___ v1.4.0`"
+        "Mot anglais pour « court », option de `git status`."
       ],
-      "fact": "Un tag annoté (-a) garde son auteur, sa date et un message."
+      "fact": "`M` y signale un fichier modifié, `??` un fichier non suivi."
     },
     {
       "number": 7,
@@ -300,7 +292,7 @@
       "fact": "Avant Git, on copiait souvent les dossiers : « projet_v2_final »."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "down",
       "row": 3,
       "col": 10,
@@ -314,18 +306,6 @@
     {
       "number": 11,
       "dir": "down",
-      "row": 4,
-      "col": 4,
-      "answer": "INVITE",
-      "clue": "Donner accès à un projet à quelqu'un, qui devra accepter.",
-      "alt": [
-        "Verbe anglais : ajouter un collègue à son dépôt en lui envoyant une demande d'accès."
-      ],
-      "fact": "Une invitation GitHub en attente expire au bout de 7 jours."
-    },
-    {
-      "number": 12,
-      "dir": "down",
       "row": 5,
       "col": 7,
       "answer": "SESSION",
@@ -336,7 +316,7 @@
       "fact": "Une session ouverte sur une machine inconnue doit être révoquée."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "down",
       "row": 8,
       "col": 9,
@@ -348,7 +328,7 @@
       "fact": "Elle ignore les fichiers non suivis, comme node_modules."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "down",
       "row": 9,
       "col": 1,
@@ -360,7 +340,7 @@
       "fact": "Le terme vient des méthodes agiles."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "down",
       "row": 9,
       "col": 3,
@@ -372,7 +352,7 @@
       "fact": "On peut en avoir plusieurs sur la même machine : chacun a son propre historique."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "down",
       "row": 9,
       "col": 5,
@@ -384,7 +364,7 @@
       "fact": "Il ne garde que la version courante : l'historique, lui, est dans `.git`."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 12,
       "col": 2,
@@ -396,7 +376,7 @@
       "fact": "Une dizaine bien choisie vaut mieux que cinquante."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "down",
       "row": 12,
       "col": 4,
@@ -408,7 +388,7 @@
       "fact": "La barre de GitHub accepte des filtres comme `is:open`."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 12,
       "col": 6,
@@ -420,20 +400,28 @@
       "fact": "Son nom évoque la coquille qui entoure le noyau du système."
     },
     {
-      "number": 26,
+      "number": 24,
       "dir": "down",
-      "row": 13,
-      "col": 9,
-      "answer": "FETCH",
-      "clue": "Rapatrier les nouveautés du serveur sans rien fusionner.",
+      "row": 12,
+      "col": 10,
+      "answer": "LINT",
+      "clue": "Vérification automatique du style et des erreurs évidentes du code.",
       "alt": [
-        "`git ___ origin` met à jour les branches `origin/…`."
+        "`npm run ___` : une étape classique d'une CI."
       ],
-      "fact": "Après lui, on peut comparer sa branche avec origin/main avant de décider.",
-      "confusion": {
-        "with": "PULL",
-        "hint": "Ici, on télécharge seulement : ta branche ne bouge pas."
-      }
+      "fact": "Le nom vient d'un outil Unix des années 1970 pour le langage C."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 15,
+      "col": 9,
+      "answer": "EDIT",
+      "clue": "Bouton GitHub en forme de crayon : modifier un fichier en ligne.",
+      "alt": [
+        "`gh issue ___ 12` : changer un ticket."
+      ],
+      "fact": "Modifier un fichier sur le site crée directement un commit."
     }
   ]
 }
