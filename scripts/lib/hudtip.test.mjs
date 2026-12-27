@@ -18,7 +18,7 @@ test("#671 debugs : comment en gagner, avec la série en cours", () => {
   assert.equal(t.title, "2 debugs ◆ sur 5");
   assert.deepEqual(t.rows, [
     { text: "+1 ◆ : 5 mots d'affilée (2/5)", dim: false },
-    { text: "+1 ◆ : 5 fiches réussies dans Notions", dim: false },
+    { text: "+1 ◆ : 5 bonnes réponses dans Notions", dim: false },
   ]);
   assert.equal(t.label, "2 debugs sur 5, 2 mots d'affilée sur 5 pour le prochain");
   assert.equal(tokensTip(0, 0, false).title, "0 debug ◆ sur 5");

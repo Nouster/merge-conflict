@@ -104,5 +104,5 @@ for (const [id, seed, bank, perfect] of CASES)
     await expect.poll(best, { timeout: 20_000, message: log.join(" | ") }).toBe(p.score);
     // #497 Les ◆ qui ne tiennent pas en main restent en réserve
     const left = Math.max(0, bank - (5 - V5.depart[G.niv]));
-    expect(await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "{}").bonus, DEFIS)).toBe(left);
+    expect(await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "{}").bonus, "merge-conflict:defis:v2")).toBe(left);
   });

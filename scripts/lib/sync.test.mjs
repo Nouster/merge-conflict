@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { answer, bonusOf, emptyDefis, parseDefis, takeBonus } from "../../src/defiscore.ts";
+import { answer, emptyDefis, parseDefis, takeBonus } from "../../src/defiscore.ts";
 import { SAVE_SCHEMA, canonical, emptySave, mergeSaves, parseSaveDoc, sameSave, saveBonus, saveBytes } from "../../src/synccore.ts";
 
 // #404 Fusion de deux sauvegardes : une règle par donnée, puis les propriétés générales
@@ -53,27 +53,119 @@ test("grade : le plus haut reste acquis", () => {
 const tested = (keys, used = []) => Object.fromEntries(keys.map((k) => [k, { seen: [0], tested: true, last: { idx: 0, choice: "vrai", ok: true }, ...(used.includes(k) ? { used: true } : {}) }]));
 const keys = (p, n) => Array.from({ length: n }, (_, i) => `git/${p}${i}`);
 
-test("vrai ou faux : fiches réunies, une ◆ toutes les 5 fiches testées", () => {
-  const m = merge({ cards: tested(keys("A", 3)) }, { cards: tested(keys("B", 3)) });
+/** Sauvegarde d'avant les compteurs (#684) : ses ◆ se déduisent des fiches. */
+const v6 = (cards) => ({ schema: 6, cards });
+
+test("#684 sauvegardes d'avant les compteurs : fiches réunies, une ◆ toutes les 5 fiches testées", () => {
+  const m = merge(v6(tested(keys("A", 3))), v6(tested(keys("B", 3))));
   assert.equal(Object.keys(m.cards).length, 6);
   assert.equal(saveBonus(m), 1);
 });
 
-test("◆ dépensée sur un appareil : elle reste dépensée", () => {
+test("#684 ◆ dépensée avant les compteurs : elle reste dépensée", () => {
   const same = keys("A", 5);
-  assert.equal(saveBonus(merge({ cards: tested(same) }, { cards: tested(same, same) })), 0);
+  assert.equal(saveBonus(merge(v6(tested(same)), v6(tested(same, same)))), 0);
   // la même ◆ dépensée des deux côtés n'en coûte pas une deuxième
-  assert.equal(saveBonus(merge({ cards: tested([...same, ...keys("B", 5)], same) }, { cards: tested(same, same) })), 1);
+  assert.equal(saveBonus(merge(v6(tested([...same, ...keys("B", 5)], same)), v6(tested(same, same)))), 1);
   // deux ◆ différentes dépensées chacune de son côté ne reviennent pas
-  assert.equal(saveBonus(merge({ cards: tested(same, same) }, { cards: tested(keys("B", 5), keys("B", 5)) })), 0);
+  assert.equal(saveBonus(merge(v6(tested(same, same)), v6(tested(keys("B", 5), keys("B", 5))))), 0);
+});
+
+// ── #684 Compteurs de ◆ : l'état d'un appareil, joué puis synchronisé
+const device = (me, from = emptyDefis()) => ({ ...from, me });
+const play = (s, n, p, ok = true) => Array.from({ length: n }).reduce((acc, _, i) => answer(acc, `git/${p}${i}`, ok).state, s);
+const doc = (s) => save({ cards: s.cards, counts: s.counts });
+/** L'appareil après avoir reçu `m` : comme `apply` dans savedoc. */
+const receive = (s, m) => parseDefis(JSON.parse(JSON.stringify({ cards: m.cards, counts: m.counts, me: s.me })));
+const synced = (...all) => all.map((s) => receive(s, all.map(doc).reduce(mergeSaves)));
+
+test("#684 réponses de deux appareils : toutes comptées, une seule fois, même en resynchronisant", () => {
+  let [a, b] = synced(play(device("a"), 7, "A"), play(device("b"), 6, "B"));
+  assert.deepEqual([a.good, a.bonus, b.good, b.bonus], [13, 2, 13, 2]);
+  [a, b] = synced(...synced(a, b));
+  assert.equal(a.good, 13);
+  // la même fiche testée des deux côtés : deux bonnes réponses
+  [a, b] = synced(answer(a, "git/Z", true).state, answer(b, "git/Z", true).state);
+  assert.deepEqual([a.good, a.tested, b.bonus], [15, 14, 3]);
+});
+
+test("#684 ◆ dépensée sur un appareil : elle le reste après la synchro", () => {
+  let [a, b] = synced(play(device("a"), 10, "A"), device("b"));
+  assert.equal(b.bonus, 2);
+  b = takeBonus(b, 1).state;
+  [a, b] = synced(a, b);
+  assert.deepEqual([a.bonus, b.bonus], [1, 1]);
+});
+
+test("#684 la même dernière ◆ dépensée hors ligne des deux côtés : réserve à 0, et les 5 réponses suivantes en donnent une", () => {
+  let [a, b] = synced(play(device("a"), 5, "A"), device("b"));
+  [a, b] = synced(takeBonus(a).state, takeBonus(b).state);
+  assert.deepEqual([a.bonus, b.bonus], [0, 0]);
+  // chacun répond hors ligne : l'écart n'est effacé qu'une fois
+  [a, b] = synced(play(a, 5, "C"), play(b, 5, "D"));
+  assert.deepEqual([a.good, a.bonus, b.bonus], [15, 2, 2]);
+});
+
+test("#684 deux appareils reprennent chacun les mêmes fiches : l'ancienne progression compte une fois", () => {
+  const cards = tested(keys("O", 12)), before = { cards, bonus: 1 };
+  const server = parseSaveDoc({ ...emptySave(), ...v6(tested(keys("O", 12), keys("O", 12).sort().slice(0, 5))) }).save;
+  let a = device("a", parseDefis(before)), b = device("b", parseDefis(before));
+  a = answer(a, "git/NEW", true).state; // première validation depuis la reprise
+  [a, b] = synced(a, b);
+  assert.deepEqual([a.good, a.bonus, b.good, b.bonus], [13, 1, 13, 1]);
+  const m = mergeSaves(doc(a), server); // le serveur porte encore l'ancien format
+  assert.deepEqual([receive(a, m).good, saveBonus(m)], [13, 1]);
+});
+
+test("#684 git reset --hard : les compteurs de tous les appareils repartent de zéro", () => {
+  const a = doc(play(device("a"), 12, "A")), reset = save({ resets: 1 });
+  const m = mergeSaves(a, reset);
+  assert.deepEqual([m.counts, saveBonus(m)], [{ by: {}, extra: 0 }, 0]);
+  const next = play(receive(device("a"), m), 5, "B");
+  assert.equal(saveBonus(mergeSaves(save({ resets: 1, cards: next.cards, counts: next.counts }), a)), 1);
+});
+
+test("#684 synchros dans n'importe quel ordre : aucune réponse perdue ni comptée deux fois, réserve jamais négative", () => {
+  const r = rng(684), int = (n) => Math.floor(r() * n);
+  for (let i = 0; i < 200; i++) {
+    let server = emptySave(), good = 0, spent = 0;
+    const all = ["a", "b", "c"].map((id) => device(id));
+    for (let step = 0; step < 40; step++) {
+      const d = int(3);
+      if (r() < 0.6) {
+        const ok = r() < 0.7;
+        all[d] = answer(all[d], `git/${int(8)}`, ok, false, step).state;
+        good += ok ? 1 : 0;
+      } else if (r() < 0.4) {
+        const t = takeBonus(all[d], 1 + int(3));
+        all[d] = t.state;
+        spent += t.bonus;
+      } else {
+        server = mergeSaves(doc(all[d]), server);
+        all[d] = receive(all[d], server);
+      }
+      assert.ok(all[d].bonus >= 0);
+    }
+    const end = all.map(doc).reduce(mergeSaves, server);
+    const s = receive(all[0], end);
+    assert.equal(s.good, good);
+    assert.equal(s.bonus, Math.max(0, Math.floor(good / 5) + end.counts.extra - spent));
+    assert.ok(end.counts.extra <= spent);
+  }
 });
 
 test("fiche ratée : testée ailleurs elle est testée, déjà libérée ailleurs elle se retente", () => {
   const waiting = { seen: [0], waiting: true, last: { idx: 0, choice: "faux", ok: false } };
   const done = { seen: [1], tested: true, last: { idx: 1, choice: "vrai", ok: true } };
-  assert.deepEqual(merge({ cards: { k: waiting } }, { cards: { k: done } }).cards.k, { ...done, seen: [0, 1] });
-  assert.deepEqual(merge({ cards: { k: waiting } }, { cards: { k: { seen: [0] } } }).cards.k, { seen: [0] });
-  assert.deepEqual(merge({ cards: { k: waiting } }, { cards: { k: waiting } }).cards.k, waiting);
+  const once = { at: 0, asks: 1 }; // déjà tentée avant #684
+  assert.deepEqual(merge({ cards: { k: waiting } }, { cards: { k: done } }).cards.k, { ...done, seen: [0, 1], ...once });
+  assert.deepEqual(merge({ cards: { k: waiting } }, { cards: { k: { seen: [0] } } }).cards.k, { seen: [0], ...once });
+  assert.deepEqual(merge({ cards: { k: waiting } }, { cards: { k: waiting } }).cards.k, { ...waiting, ...once });
+});
+
+test("#684 file : le rang et la formulation suivent la dernière fois posée, sur l'appareil où elle l'a été", () => {
+  const m = merge({ cards: { k: { seen: [0], tested: true, at: 20, asks: 2 } } }, { cards: { k: { seen: [0], waiting: true, at: 10, asks: 5 } } }).cards.k;
+  assert.deepEqual(m, { seen: [0], tested: true, at: 20, asks: 2 });
 });
 
 const inc = (day, slot, status, more = {}) => ({ n: 1, day, slot, at: 1, level: 1, theme: "git", width: 5, height: 5, words: [], status, ...more });
@@ -152,7 +244,8 @@ function randomSave(r) {
     read: dict(["git", "sql"], () => some(["X", "Y"])),
     words: dict(["git:X", "git:Y"], () => ({ last: one([null, "2026-01-01", "2026-02-01"]), how: one([null, "solo", "token", "revealed"]), seen: int(3), errors: int(3) })),
     grade: int(4) - 1,
-    cards: dict([..."abcdefghijkl"], () => one([{ seen: [int(2)], tested: true, last: last(), ...(r() < 0.5 ? { used: true } : {}) }, { seen: [int(2)], waiting: true, last: last() }, { seen: [int(2)] }])),
+    cards: dict([..."abcdefghijkl"], () => one([{ seen: [int(2)], tested: true, last: last(), ...(r() < 0.5 ? { old: true, ...(r() < 0.5 ? { used: true } : {}) } : {}), at: int(3), asks: int(3) }, { seen: [int(2)], waiting: true, last: last(), at: int(3), asks: int(3) }, { seen: [int(2)] }])),
+    counts: { by: dict(["d1", "d2", "d3"], () => ({ good: int(9), spent: int(3) })), extra: int(2) },
     cardHints: { hinted: r() < 0.5, failNoted: r() < 0.5 },
     hotfix: r() < 0.3 ? null : hot(one(["x", "y", "z"]), Array.from({ length: int(5) }, () => inc(day(), int(2), one(["pending", "won", "lost", "missed"]), { seconds: int(3), ...(r() < 0.5 ? { shown: true } : {}), ...(r() < 0.5 ? { startedAt: int(3) } : {}) })), { count: int(12), patch: int(4) }),
     seen: { tracks: some(["git", "sql"]), tips: some(["a", "b"]), met: some(["a", "b"]), helpRead: [], titles: some(["t"]), merges: [], full: some(["git-1"]), stickers: [] },
@@ -206,21 +299,6 @@ test("relecture : format plus récent refusé, document abîmé ignoré morceau 
 test("taille : comptée comme Postgres (jsonb::text)", () => {
   assert.equal(saveBytes({ a: 1, b: [1, 2], c: "é" }), Buffer.byteLength('{"a": 1, "b": [1, 2], "c": "é"}'));
   assert.equal(saveBytes({}), 2);
-});
-
-// ── ◆ dépensées sur l'appareil (defiscore)
-test("◆ : dépenser marque les fiches, et les anciennes données reprennent leurs ◆ déjà dépensées", () => {
-  let s = emptyDefis();
-  for (const k of keys("A", 5)) s = answer(s, k, true).state;
-  assert.equal(s.bonus, 1);
-  assert.equal(bonusOf(s.cards), 1);
-  const spent = takeBonus(s).state;
-  assert.equal(bonusOf(spent.cards), 0);
-  assert.equal(Object.values(spent.cards).filter((c) => c.used).length, 5);
-  const old = parseDefis({ cards: tested(keys("A", 12)), bonus: 1 });
-  assert.equal(old.bonus, 1);
-  assert.equal(bonusOf(old.cards), 1);
-  assert.equal(Object.values(old.cards).filter((c) => c.used).length, 5);
 });
 
 test("⚡ du QCM : gardé quand un seul appareil l'a", () => {
