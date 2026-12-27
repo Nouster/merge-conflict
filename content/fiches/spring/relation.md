@@ -1,8 +1,8 @@
 ---
 mot: RELATION
 titre: Relation
-niveau: 2
-voir_aussi: [ENTITY, CASCADE, FETCH]
+niveau: 3
+voir_aussi: [ENTITY, CASCADE]
 docs:
   - titre: Jakarta Persistence – Entity relationships
     url: https://jakarta.ee/learn/docs/jakartaee-tutorial/current/persist/persistence-intro/persistence-intro.html

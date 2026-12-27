@@ -2,7 +2,7 @@
 mot: SINGLETON
 titre: Singleton
 niveau: 2
-voir_aussi: [SCOPE, PROTOTYPE, BEAN]
+voir_aussi: [SCOPE, BEAN]
 docs:
   - titre: Spring Framework – The Singleton Scope
     url: https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html#beans-factory-scopes-singleton

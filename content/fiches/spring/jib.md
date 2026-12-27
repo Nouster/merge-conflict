@@ -2,7 +2,7 @@
 mot: JIB
 titre: Jib
 niveau: 3
-voir_aussi: [LAYER, BUILDPACK, DOCKERFILE]
+voir_aussi: [LAYER]
 docs:
   - titre: Google Jib – Documentation
     url: https://github.com/GoogleContainerTools/jib

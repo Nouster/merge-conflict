@@ -2,7 +2,7 @@
 mot: ENTITY
 titre: Entité
 niveau: 1
-voir_aussi: [JPA, TABLE, REPOSITORY]
+voir_aussi: [JPA, TABLE]
 docs:
   - titre: Spring – Accessing Data with JPA
     url: https://spring.io/guides/gs/accessing-data-jpa/

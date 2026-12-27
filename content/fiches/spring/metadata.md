@@ -2,7 +2,7 @@
 mot: METADATA
 titre: Metadata
 niveau: 3
-voir_aussi: [BINDING, PROPERTIES, STARTER]
+voir_aussi: [BINDING]
 docs:
   - titre: Spring Boot – Configuration Metadata
     url: https://docs.spring.io/spring-boot/specification/configuration-metadata/index.html

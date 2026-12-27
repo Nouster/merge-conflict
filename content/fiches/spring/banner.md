@@ -2,7 +2,7 @@
 mot: BANNER
 titre: Bannière
 niveau: 1
-voir_aussi: [APPLICATION, PROPERTIES, LOGGER]
+voir_aussi: [LOGGER]
 docs:
   - titre: Spring Boot – SpringApplication
     url: https://docs.spring.io/spring-boot/reference/features/spring-application.html

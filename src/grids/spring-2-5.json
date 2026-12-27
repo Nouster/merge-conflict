@@ -5,224 +5,416 @@
   "grid": 5,
   "title": "Tester",
   "branch": "test/spring",
-  "dense": true,
-  "width": 12,
-  "height": 16,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
     "answer": "MOCK",
     "clue": "Doublure d'un objet réel, programmée pour répondre comme le test l'a prévu.",
     "fact": "Mockito, présente dans le starter de test, est l'outil standard pour en créer.",
     "cells": [
       [
+        18,
+        5
+      ],
+      [
+        4,
+        10
+      ],
+      [
         0,
         2
       ],
       [
-        8,
-        7
-      ],
-      [
         15,
-        6
-      ],
-      [
-        4,
-        5
+        12
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 3,
       "dir": "across",
-      "row": 1,
-      "col": 4,
-      "answer": "SPYBEAN",
-      "clue": "Annotation de test qui enveloppe le vrai bean : il garde son code, mais on l'observe.",
+      "row": 0,
+      "col": 10,
+      "answer": "MVC",
+      "clue": "Modèle-Vue-Contrôleur : rend des pages HTML, à distinguer d'une API JSON",
       "alt": [
-        "`@___ Horloge horloge;` : on vérifie les appels sans remplacer le comportement."
+        "Séparation des données, de l'affichage et du traitement des requêtes web"
       ],
-      "fact": "Le code réel s'exécute, sauf pour la méthode qu'on choisit de contourner."
+      "fact": "Dans Spring, un contrôleur annoté reçoit les requêtes HTTP et choisit la réponse."
     },
     {
-      "number": 6,
+      "number": 5,
       "dir": "across",
-      "row": 4,
+      "row": 1,
       "col": 2,
-      "answer": "MOCKBEAN",
-      "clue": "Annotation de test qui remplace un bean du contexte par une doublure Mockito.",
+      "answer": "ASSERT",
+      "clue": "Vérifie le résultat d'un test, à distinguer de verify qui contrôle les appels",
       "alt": [
-        "`@___ ChatService service;` : le contrôleur reçoit cette fausse version."
+        "Fait échouer le test si la condition sur le résultat est fausse"
       ],
-      "fact": "Depuis Spring Boot 3.4, elle est dépréciée au profit de `@MockitoBean`."
+      "fact": "Un test sans vérification explicite passe même si le code produit un résultat faux."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 6,
-      "col": 6,
-      "answer": "ADVICE",
-      "clue": "`@RestController___` d'erreurs : un test vérifie qu'elle renvoie le statut prévu.",
+      "row": 2,
+      "col": 8,
+      "answer": "AFTER",
+      "clue": "Exécuté à la fin de chaque test, à l'opposé de la version par classe",
       "alt": [
-        "Classe d'erreurs communes : un test envoie une mauvaise requête pour la déclencher."
+        "Annotation JUnit qui lance un code de nettoyage une fois le test terminé"
       ],
-      "fact": "Tester l'erreur évite qu'une exception devienne une page 500 inattendue."
+      "fact": "En JUnit 5, une méthode annotée s'exécute à la fin de chaque test."
     },
     {
-      "number": 10,
+      "number": 8,
       "dir": "across",
-      "row": 8,
+      "row": 3,
       "col": 0,
-      "answer": "REPOSITORY",
-      "clue": "On le teste avec `@DataJpaTest` : une base en mémoire, sans le web.",
+      "answer": "AUTOWIRED",
+      "clue": "Demande à Spring de fournir l'objet dont une classe a besoin, sans écrire `new`.",
       "alt": [
-        "Interface de données dont on vérifie `save` puis `findById`."
+        "Mot anglais pour « câblé » : le conteneur branche lui-même la dépendance."
       ],
-      "fact": "Tester une requête dérivée évite une faute de nom de méthode en production."
+      "fact": "Depuis Spring 4.3, un constructeur unique est injecté sans même cette annotation."
     },
     {
-      "number": 13,
+      "number": 9,
       "dir": "across",
-      "row": 11,
+      "row": 5,
       "col": 0,
-      "answer": "HIBERNATE",
-      "clue": "Il traduit les entités en SQL ; avec `@DataJpaTest`, il tourne sur une base en mémoire.",
+      "answer": "SORTING",
+      "clue": "Ordre des lignes renvoyées par une requête, à distinguer de leur filtrage",
       "alt": [
-        "Implémentation de JPA dont on teste les requêtes générées."
+        "Ordonner les résultats selon un champ, à distinguer de la pagination"
       ],
-      "fact": "Une propriété `show-sql` affiche les requêtes qu'il génère pendant le test."
+      "fact": "Dans Spring Data, un paramètre Pageable peut aussi transporter l'ordre des résultats."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 5,
+      "col": 8,
+      "answer": "INDEX",
+      "clue": "Structure accélérant les recherches sur une colonne, distincte de la clé primaire",
+      "alt": [
+        "Liste ordonnée des valeurs d'une colonne, qui rend les lectures plus rapides"
+      ],
+      "fact": "Une telle structure accélère les lectures mais ralentit les écritures."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 13,
-      "col": 0,
-      "answer": "DATAJPATEST",
-      "clue": "Annotation qui ne charge que les entités et dépôts, sur une base en mémoire.",
+      "row": 7,
+      "col": 6,
+      "answer": "OPENAPI",
+      "clue": "Spécification d'une API REST au format JSON ou YAML, distincte de son interface",
       "alt": [
-        "Test de tranche données : chaque test est annulé à sa fin."
+        "Standard décrivant les routes, paramètres et réponses d'une API web"
       ],
-      "fact": "Chaque test tourne dans une transaction annulée : la base reste vierge."
+      "fact": "Avec springdoc, la description de l'API se génère à partir des contrôleurs Spring."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "across",
-      "row": 15,
-      "col": 1,
-      "answer": "WEBMVCTEST",
-      "clue": "Annotation qui ne charge que la couche web : contrôleurs, filtres, conversions JSON.",
+      "row": 8,
+      "col": 0,
+      "answer": "DELETE",
+      "clue": "Verbe HTTP qui supprime une ressource, à distinguer de PUT ou PATCH",
       "alt": [
-        "Test de tranche web : les services doivent être remplacés par des doublures."
+        "Méthode HTTP demandant la suppression d'une ressource identifiée par son URL"
       ],
-      "fact": "Sans les beans de service, le contexte échoue : on les remplace par un mock."
+      "fact": "Une suppression réussie renvoie souvent le statut 204, sans contenu."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 9,
+      "col": 7,
+      "answer": "JACOCO",
+      "clue": "Outil de mesure de couverture de code, distinct de Surefire qui lance les tests",
+      "alt": [
+        "Produit un rapport montrant les lignes et branches exécutées par les tests"
+      ],
+      "fact": "Un rapport de couverture repère les lignes jamais exécutées par les tests."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 10,
+      "col": 5,
+      "answer": "DTO",
+      "clue": "Sigle : objet réduit à ce qu'on échange avec le client, distinct de l'entité.",
+      "alt": [
+        "`record ChatReponse(String nom)` : ce que l'API expose à la place de l'entité JPA."
+      ],
+      "fact": "Exposer l'entité telle quelle peut fuiter des champs sensibles et lie l'API à la base."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 1,
+      "answer": "DUMMY",
+      "clue": "Objet factice qui ne sert qu'à remplir un paramètre, sans comportement simulé",
+      "alt": [
+        "Valeur de remplissage passée à un test, qui n'est jamais réellement utilisée"
+      ],
+      "fact": "Un objet de remplissage n'a aucun comportement, il sert seulement à compléter un appel."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 7,
+      "answer": "MOCKED",
+      "clue": "Remplacé par un double de test, à l'opposé d'un bean réel",
+      "alt": [
+        "Se dit d'un composant simulé, qui ne fait aucun vrai traitement"
+      ],
+      "fact": "Un double de test remplace le bean réel dans le contexte Spring du test."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 2,
+      "answer": "PERMITALL",
+      "clue": "Règle Spring Security ouvrant une URL à tous, à distinguer d'authenticated()",
+      "alt": [
+        "Autorisation accordée sans authentification, à la différence de hasRole"
+      ],
+      "fact": "Spring Security applique la première règle d'autorisation qui correspond à l'URL."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "PUBLIC",
+      "clue": "Visibilité Java la plus ouverte, opposée à private et protected",
+      "alt": [
+        "Membre accessible depuis n'importe quelle classe, même dans un autre paquet"
+      ],
+      "fact": "En Java, un fichier source ne peut contenir qu'une seule classe ouverte, et son nom doit la reprendre."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 9,
+      "answer": "ROLE",
+      "clue": "Étiquette de droits comme ADMIN ou USER, attribuée à un utilisateur.",
+      "alt": [
+        "Chaque utilisateur en porte au moins une : ADMIN ouvre plus que USER."
+      ],
+      "fact": "Spring ajoute le préfixe `ROLE_` en interne : `ADMIN` devient `ROLE_ADMIN`."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 3,
+      "answer": "HAMCREST",
+      "clue": "Bibliothèque de prédicats lisibles, à ne pas confondre avec JUnit",
+      "alt": [
+        "Fournit des conditions comme containsString, à combiner avec une vérification"
+      ],
+      "fact": "Le prédicat containsString vérifie qu'un texte contient une sous-chaîne donnée."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
       "col": 2,
-      "answer": "MOCKMVC",
-      "clue": "Outil qui simule des requêtes HTTP vers les contrôleurs, sans lancer de vrai serveur.",
+      "answer": "CAPTOR",
+      "clue": "Récupère les arguments passés à un double, pour les inspecter ensuite",
       "alt": [
-        "`perform(get(\"/chats\")).andExpect(status().isOk())` : un appel simulé, vérifié."
+        "Objet qui conserve les valeurs reçues, à lire après l'exécution du test"
       ],
-      "fact": "Il teste la couche web seule : mappings, conversions JSON, statuts."
+      "fact": "Mockito permet de vérifier après coup les valeurs reçues par une dépendance simulée."
     },
     {
       "number": 2,
       "dir": "down",
-      "row": 1,
-      "col": 4,
-      "answer": "SLICE",
-      "clue": "Test qui ne charge qu'une tranche de l'application : le web, ou les données.",
+      "row": 0,
+      "col": 5,
+      "answer": "DESIGN",
+      "clue": "Conception d'un code ou d'un test, à distinguer de son implémentation",
       "alt": [
-        "`@WebMvcTest` ou `@DataJpaTest` : deux tests de ce genre."
+        "Plan structuré de classes et de responsabilités, avant d'écrire le code"
       ],
-      "fact": "Il démarre bien plus vite qu'un `@SpringBootTest`, qui charge tout."
+      "fact": "Le patron Page Object encapsule les éléments d'une page web pour les tests."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 2,
-      "col": 11,
-      "answer": "LOGGER",
-      "clue": "On peut capturer ses messages dans un test avec `OutputCaptureExtension`.",
+      "row": 0,
+      "col": 10,
+      "answer": "METHOD",
+      "clue": "Fonction rattachée à une classe, par opposition à un attribut",
       "alt": [
-        "Objet de traces : un test peut vérifier qu'une erreur y a bien été écrite."
+        "Bloc d'instructions nommé, qu'on appelle avec ses arguments"
       ],
-      "fact": "Vérifier un message exact rend le test fragile : mieux vaut viser le niveau et l'événement."
+      "fact": "En Java, un test JUnit est une fonction annotée, rattachée à une classe de test."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 3,
+      "row": 0,
+      "col": 12,
+      "answer": "CSRF",
+      "clue": "Attaque qui fait agir un utilisateur connecté à son insu, distincte du XSS",
+      "alt": [
+        "Requête forgée depuis un autre site, envoyée avec les cookies de la victime"
+      ],
+      "fact": "Spring Security protège par défaut les requêtes modifiant des données, comme POST."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
       "col": 0,
-      "answer": "FIXTURE",
-      "clue": "Jeu de données de départ monté avant chaque test pour qu'il parte d'un état connu.",
+      "answer": "TAGS",
+      "clue": "Étiquette JUnit qui permet de filtrer les tests à exécuter",
       "alt": [
-        "`@BeforeEach` prépare cette base commune avant chaque test."
+        "Marqueur posé sur un test ou une classe de test pour le regrouper"
       ],
-      "fact": "Une base partagée et modifiée entre tests donne des échecs qui dépendent de l'ordre."
+      "fact": "Maven peut ne lancer que les tests portant une étiquette donnée, via Surefire."
     },
     {
-      "number": 5,
+      "number": 7,
       "dir": "down",
-      "row": 3,
-      "col": 9,
-      "answer": "ENTITY",
-      "clue": "On la construit dans un test (fixture), on la sauvegarde puis on la relit.",
+      "row": 2,
+      "col": 8,
+      "answer": "ADVICE",
+      "clue": "`@Controller___` : classe qui traite à un seul endroit les erreurs de tous les contrôleurs.",
       "alt": [
-        "Classe liée à une table, dont on teste l'enregistrement."
+        "`@RestController___` + `@ExceptionHandler` : transforme une exception en réponse propre."
       ],
-      "fact": "Un test de persistance relit l'objet : il vérifie ce que la base a vraiment gardé."
+      "fact": "Sans elle, chaque contrôleur répète son propre `try/catch`."
     },
     {
-      "number": 8,
+      "number": 10,
       "dir": "down",
-      "row": 6,
-      "col": 7,
-      "answer": "DTO",
-      "clue": "Dans un test web, on compare le JSON renvoyé aux champs de cet objet d'échange.",
+      "row": 5,
+      "col": 1,
+      "answer": "ORDERED",
+      "clue": "Tests exécutés dans un ordre défini, à opposer à un ordre non garanti",
       "alt": [
-        "Objet d'échange dont on compare les champs avec `jsonPath`."
+        "Suite de tests dont la séquence d'exécution est fixée explicitement"
       ],
-      "fact": "Un champ ajouté par erreur à l'API se voit dans un test de contrat."
-    },
-    {
-      "number": 9,
-      "dir": "down",
-      "row": 7,
-      "col": 4,
-      "answer": "ASSERTJ",
-      "clue": "Bibliothèque de vérifications en chaîne, incluse dans le starter de test de Spring Boot.",
-      "alt": [
-        "`org.___.core.api` : le paquet de cette bibliothèque, fournie avec le starter de test."
-      ],
-      "fact": "Ses messages d'échec sont plus détaillés que ceux d'un simple test d'égalité."
+      "fact": "Sans configuration, JUnit 5 n'ordonne pas les tests comme ils sont écrits dans le fichier."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 9,
-      "col": 10,
-      "answer": "JUNIT",
-      "clue": "Cadre de tests Java : `@Test` marque une méthode à exécuter et à vérifier.",
+      "row": 5,
+      "col": 3,
+      "answer": "TOKEN",
+      "clue": "Chaîne signée remise après connexion, renvoyée à chaque appel à la place du mot de passe.",
       "alt": [
-        "`org.___.jupiter.api.Test` : le paquet de l'annotation de test."
+        "`Authorization: Bearer eyJ...` : voilà ce que contient l'en-tête."
       ],
-      "fact": "Spring Boot l'inclut dans `spring-boot-starter-test`, avec Mockito et AssertJ."
+      "fact": "Un JWT a trois parties séparées par des points : en-tête, charge utile, signature."
     },
     {
-      "number": 12,
+      "number": 13,
+      "dir": "down",
+      "row": 5,
+      "col": 11,
+      "answer": "EXPECT",
+      "clue": "Après perform(), vérifie statut ou contenu de la réponse, sans l'exécuter",
+      "alt": [
+        "Étape de contrôle d'un test web, placée après l'appel à perform()"
+      ],
+      "fact": "Les vérifications des tests web se chaînent les unes aux autres, en style fluide."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 7,
+      "col": 7,
+      "answer": "POJO",
+      "clue": "Classe Java simple, sans héritage imposé par un framework, contrairement à un EJB",
+      "alt": [
+        "Objet de données qu'on peut créer et tester sans démarrer le contexte Spring"
+      ],
+      "fact": "Un objet métier simple se teste directement avec JUnit, sans démarrer Spring."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 9,
+      "col": 9,
+      "answer": "CIRCULAR",
+      "clue": "Boucle de dépendances entre beans, à distinguer d'une simple injection",
+      "alt": [
+        "Dépendance qui revient vers le bean de départ, bloquant le démarrage"
+      ],
+      "fact": "Spring Boot 2.6 refuse par défaut ces dépendances en boucle entre beans."
+    },
+    {
+      "number": 19,
       "dir": "down",
       "row": 10,
-      "col": 7,
-      "answer": "STATUT",
-      "clue": "`status().isNotFound()` : ce que l'on vérifie d'abord dans un test web.",
+      "col": 5,
+      "answer": "DYNAMIC",
+      "clue": "Propriété de test calculée au démarrage, à l'opposé d'une valeur figée",
       "alt": [
-        "Code `404` attendu quand la ressource n'existe pas."
+        "Valeur connue seulement au lancement du test, pas écrite dans le fichier"
       ],
-      "fact": "Ne tester que le 200 laisse les erreurs sans vérification."
+      "fact": "Testcontainers peut attribuer un port aléatoire, transmis ensuite à la configuration Spring."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 12,
+      "col": 7,
+      "answer": "MATCHER",
+      "clue": "Objet décrivant une condition à vérifier, plus expressif qu'un simple equals",
+      "alt": [
+        "Condition réutilisable qui indique si une valeur correspond à un critère"
+      ],
+      "fact": "Mockito propose any() pour accepter n'importe quelle valeur dans un appel simulé."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 12,
+      "answer": "DOCKER",
+      "clue": "Outil de conteneurisation, à distinguer d'une machine virtuelle",
+      "alt": [
+        "Logiciel qui lance une application dans un conteneur isolé du système hôte"
+      ],
+      "fact": "Testcontainers lance de vrais services, comme une base, dans des conteneurs éphémères."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 3,
+      "answer": "HEALTH",
+      "clue": "`GET /actuator/___` renvoie `{\"status\":\"UP\"}` quand l'application va bien.",
+      "alt": [
+        "Indicateurs de base, disque, broker : un seul `DOWN` rend le résultat global `DOWN`."
+      ],
+      "fact": "Par défaut, seul le statut global est visible : les détails demandent `show-details`."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 0,
+      "answer": "SPY",
+      "clue": "Double partiel qui garde les vraies méthodes, à la différence d'un bouchon pur",
+      "alt": [
+        "Objet réel observé, dont certaines méthodes peuvent être simulées"
+      ],
+      "fact": "Mockito permet de garder le comportement réel d'un objet tout en observant ses appels."
     }
   ]
 }

@@ -2,7 +2,7 @@
 mot: CONTROLLER
 titre: Contrôleur
 niveau: 1
-voir_aussi: [SERVICE, MAPPING, ENDPOINT, REQUETE]
+voir_aussi: [SERVICE, MAPPING, ENDPOINT]
 docs:
   - titre: Spring Framework – Annotated Controllers
     url: https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html

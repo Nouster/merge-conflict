@@ -2,7 +2,7 @@
 mot: SPRINGBOOT
 titre: Spring Boot
 niveau: 1
-voir_aussi: [SPRING, STARTER, TOMCAT, APPLICATION]
+voir_aussi: [SPRING, TOMCAT]
 docs:
   - titre: Spring Boot
     url: https://spring.io/projects/spring-boot

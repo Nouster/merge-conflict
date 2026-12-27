@@ -2,7 +2,7 @@
 mot: EXECUTOR
 titre: TaskExecutor
 niveau: 3
-voir_aussi: [ASYNC, THREAD, VIRTUAL]
+voir_aussi: [THREAD]
 docs:
   - titre: Spring Boot – Task Execution and Scheduling
     url: https://docs.spring.io/spring-boot/reference/features/task-execution-and-scheduling.html

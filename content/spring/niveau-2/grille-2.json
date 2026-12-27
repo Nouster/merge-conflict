@@ -4,7 +4,6 @@
   "title": "API REST solide",
   "branch": "feat/api",
   "seed": 1,
-  "dense": true,
   "mystery": {
     "answer": "REST",
     "clue": "Style d'API web : chaque ressource a une URL et se manipule avec les verbes HTTP.",
@@ -12,100 +11,100 @@
   },
   "words": [
     {
-      "answer": "CONTROLLER",
-      "clue": "`@Rest___` : classe dont les méthodes renvoient directement des données JSON.",
+      "answer": "TIMEOUT",
+      "clue": "Délai maximal accordé à une opération avant qu'elle soit abandonnée",
       "alt": [
-        "Reçoit l'appel HTTP, délègue au service, renvoie la réponse."
+        "Durée d'attente au-delà de laquelle un appel HTTP est considéré comme raté"
       ],
-      "fact": "Elle doit rester mince : la logique métier appartient au service."
+      "fact": "Un client HTTP sans délai configuré peut attendre indéfiniment une réponse qui ne vient jamais."
     },
     {
-      "answer": "JSON",
-      "clue": "Format texte `{\"nom\": \"Felix\"}` dans lequel Spring convertit les objets renvoyés.",
+      "answer": "STARTUP",
+      "clue": "`ApplicationStartedEvent` : la phase qui s'achève juste avant cet événement.",
       "alt": [
-        "Jackson transforme un objet Java en ce format, et inversement."
+        "Phase où le conteneur crée ses singletons : plus il y en a, plus elle dure."
       ],
-      "fact": "Spring Boot embarque Jackson : aucun code de conversion à écrire."
+      "fact": "`spring.main.lazy-initialization=true` la raccourcit, au prix d'erreurs tardives."
     },
     {
-      "answer": "STATUT",
-      "clue": "Code `201`, `404` ou `500` : la première chose que lit le client dans la réponse.",
+      "answer": "ONETOMANY",
+      "clue": "Association JPA où une entité détient une collection d'entités liées",
       "alt": [
-        "Un `POST` qui crée devrait renvoyer 201 ; une ressource absente, 404."
+        "Relation dont le côté « un » porte la liste, la clé étrangère étant côté « plusieurs »"
       ],
-      "fact": "Les 4xx sont des erreurs du client, les 5xx des erreurs du serveur."
+      "fact": "Charger une collection lazy pour chaque parent peut déclencher une requête SQL par élément."
     },
     {
-      "answer": "ENDPOINT",
-      "clue": "URL plus verbe HTTP qui exposent une opération : `GET /chats/3`.",
+      "answer": "INTERCEPTOR",
+      "clue": "Composant qui se glisse dans chaque requête HTTP avant ou après le contrôleur",
       "alt": [
-        "Chaque méthode annotée `@GetMapping` en crée un."
+        "Objet branché sur le cycle de chaque requête via preHandle et afterCompletion"
       ],
-      "fact": "Actuator en ajoute plusieurs, comme `/actuator/health`."
+      "fact": "Il se déclare dans une classe WebMvcConfigurer, qui le branche sur les routes choisies."
     },
     {
-      "answer": "MAPPING",
-      "clue": "Lien entre une URL, un verbe HTTP et la méthode Java qui traite l'appel.",
+      "answer": "ETAG",
+      "clue": "En-tête HTTP, empreinte d'une ressource permettant de savoir si elle a changé",
       "alt": [
-        "`@Get___(\"/chats\")` : relie `GET /chats` à la méthode qui suit."
+        "Valeur renvoyée par le serveur, que le client rend ensuite via If-None-Match"
       ],
-      "fact": "`@RequestMapping` est la forme générale ; `@GetMapping` en est un raccourci."
+      "fact": "Spring fournit un filtre qui calcule cette empreinte à partir du corps de la réponse."
     },
     {
-      "answer": "CORPS",
-      "clue": "Partie d'un message HTTP qui transporte les données, après les en-têtes.",
+      "answer": "VALID",
+      "clue": "Annotation qui demande la vérification des contraintes d'un argument de contrôleur",
       "alt": [
-        "`@RequestBody Chat chat` : l'objet vient de cette partie JSON de la requête."
+        "Annotation JSR 380 posée sur un @RequestBody pour rejeter les données incorrectes"
       ],
-      "fact": "Un `GET` n'en porte normalement pas ; `POST` et `PUT` si."
+      "fact": "Sans elle, les contraintes posées sur le DTO sont simplement ignorées à l'exécution."
     },
     {
-      "answer": "LOGGER",
-      "clue": "Objet qui écrit les traces de l'application avec un niveau (`info`, `error`).",
+      "answer": "DRIVER",
+      "clue": "Pilote JDBC qui traduit les appels Java vers le protocole d'une base de données",
       "alt": [
-        "`log.warn(\"stock bas\")` : la ligne écrite passe par cet objet."
+        "Composant technique chargé par le gestionnaire de connexions, selon l'URL jdbc:"
       ],
-      "fact": "Spring Boot utilise Logback par défaut."
+      "fact": "Spring Boot détecte souvent le bon pilote à partir de l'URL jdbc: dans les propriétés."
     },
     {
-      "answer": "DTO",
-      "clue": "Sigle : objet réduit à ce qu'on échange avec le client, distinct de l'entité.",
+      "answer": "SSO",
+      "clue": "Authentification unique : un seul login donne accès à plusieurs applications",
       "alt": [
-        "`record ChatReponse(String nom)` : ce que l'API expose à la place de l'entité JPA."
+        "Mécanisme où le fournisseur d'identité délivre une session partagée entre services"
       ],
-      "fact": "Exposer l'entité telle quelle peut fuiter des champs sensibles et lie l'API à la base."
+      "fact": "Le protocole OIDC s'appuie souvent sur ce principe pour les applications web."
     },
     {
-      "answer": "VALIDATION",
-      "clue": "Contrôle des données reçues par des contraintes comme `@NotBlank` ou `@Size`.",
+      "answer": "HATEOAS",
+      "clue": "Principe REST où la réponse contient les liens vers les actions possibles",
       "alt": [
-        "`@NotBlank String nom` : la contrainte est vérifiée avant que le contrôleur agisse."
+        "Contrainte REST : les liens du JSON guident le client vers la suite"
       ],
-      "fact": "En cas de violation, Spring répond 400 sans entrer dans la logique métier."
+      "fact": "Le client n'a ainsi pas besoin de connaître à l'avance toutes les URL en dur."
     },
     {
-      "answer": "ADVICE",
-      "clue": "`@Controller___` : classe qui traite à un seul endroit les erreurs de tous les contrôleurs.",
+      "answer": "THROTTLE",
+      "clue": "Limiter le nombre de requêtes qu'un client peut envoyer sur une période",
       "alt": [
-        "`@RestController___` + `@ExceptionHandler` : transforme une exception en réponse propre."
+        "Brider le débit des appels pour protéger le serveur contre les abus"
       ],
-      "fact": "Sans elle, chaque contrôleur répète son propre `try/catch`."
+      "fact": "Un dépassement renvoie souvent le code HTTP 429, Too Many Requests."
     },
     {
-      "answer": "RESPONSE",
-      "clue": "`___Entity<T>` : fixe le statut, les en-têtes et le corps de la réponse HTTP.",
+      "answer": "PAGE",
+      "clue": "Tranche de résultats demandée par numéro et taille, sans charger toute la table",
       "alt": [
-        "Ce que le serveur renvoie au client : statut, en-têtes et corps."
+        "Objet Spring Data qui porte une tranche de résultats et le total disponible"
       ],
-      "fact": "Renvoyer un simple objet donne toujours un statut 200 : cet objet permet d'en choisir un autre."
+      "fact": "Spring Data peut injecter directement les paramètres de pagination dans une méthode de contrôleur."
     },
     {
-      "answer": "PAGINATION",
-      "clue": "Renvoyer une longue liste par tranches : `page` et `size` dans l'URL.",
+      "answer": "MODEL",
+      "clue": "Interface Spring MVC où le contrôleur dépose les données destinées à la vue",
       "alt": [
-        "`GET /chats?page=2&size=20` : on ne lit que 20 lignes à la fois."
+        "Conteneur clé-valeur passé au moteur de template, distinct du corps de la requête"
       ],
-      "fact": "Sans elle, une table de millions de lignes serait chargée à chaque appel."
+      "fact": "Un contrôleur qui renvoie une String la désigne comme nom de vue à rendre."
     },
     {
       "answer": "CORS",
@@ -116,28 +115,190 @@
       "fact": "Le blocage vient du navigateur : un `curl` n'est jamais bloqué."
     },
     {
-      "answer": "HEADER",
-      "clue": "Ligne `Content-Type: application/json` : métadonnée placée avant le corps.",
+      "answer": "SALT",
+      "clue": "Valeur aléatoire ajoutée au mot de passe avant le hachage",
       "alt": [
-        "`Authorization: Bearer abc` : une ligne de ce type porte le jeton."
+        "Donnée unique par utilisateur : deux mots identiques donnent des hachages différents"
       ],
-      "fact": "Les noms ne sont pas sensibles à la casse : `content-type` vaut `Content-Type`."
+      "fact": "BCrypt génère son propre sel et l'intègre dans la chaîne produite."
     },
     {
-      "answer": "IDEMPOTENT",
-      "clue": "Se dit d'un appel qu'on peut répéter : l'état final est le même qu'une seule fois.",
+      "answer": "LOCK",
+      "clue": "Verrou posé sur une ligne pour éviter les modifications concurrentes",
       "alt": [
-        "`PUT` et `DELETE` ont cette propriété, pas `POST`."
+        "Mécanisme qui empêche deux transactions de modifier la même donnée en même temps"
       ],
-      "fact": "Un `DELETE` répété peut renvoyer 404, mais l'état du serveur ne change plus."
+      "fact": "Côté base, le verrou pessimiste est posé dès la lecture avec la clause FOR UPDATE."
     },
     {
-      "answer": "CONTRAT",
-      "clue": "Accord écrit entre serveur et client sur routes, formats et statuts d'une API.",
+      "answer": "HANDLER",
+      "clue": "Gestionnaire d'une requête HTTP, souvent une méthode annotée @GetMapping",
       "alt": [
-        "Un fichier OpenAPI décrit cet accord avant d'écrire le moindre code."
+        "Méthode qui répond à une URL donnée dans une classe de contrôleur"
       ],
-      "fact": "Le fixer d'abord permet de développer client et serveur en parallèle."
+      "fact": "Le DispatcherServlet choisit la méthode à appeler selon l'URL et le verbe HTTP."
+    },
+    {
+      "answer": "NOCONTENT",
+      "clue": "Statut HTTP 204 : la requête a réussi et la réponse n'a pas de corps",
+      "alt": [
+        "Réponse réussie sans contenu, souvent renvoyée après une suppression"
+      ],
+      "fact": "Spring expose cette valeur via HttpStatus.NO_CONTENT."
+    },
+    {
+      "answer": "FAILSAFE",
+      "clue": "Principe de conception qui garantit un comportement sûr en cas de panne",
+      "alt": [
+        "Stratégie où l'application retombe sur une réponse dégradée au lieu de planter"
+      ],
+      "fact": "Resilience4j propose des fallbacks, une des formes de ce principe."
+    },
+    {
+      "answer": "FACTORY",
+      "clue": "Classe ou méthode qui fabrique des objets pour les autres.",
+      "alt": [
+        "`Bean___` : l'interface racine du conteneur, qui fournit les beans à la demande."
+      ],
+      "fact": "`ApplicationContext` étend `BeanFactory` et ajoute événements, messages et profils."
+    },
+    {
+      "answer": "AWARE",
+      "clue": "Suffixe des interfaces de rappel Spring, qui donnent au bean accès au conteneur",
+      "alt": [
+        "Marque une interface qui fait recevoir au bean un élément comme le contexte ou le nom"
+      ],
+      "fact": "Spring appelle ces méthodes de rappel juste après la création du bean."
+    },
+    {
+      "answer": "GRANT",
+      "clue": "Terme OAuth2 : flux par lequel un client obtient un jeton d'accès",
+      "alt": [
+        "Mot-clé qui désigne le scénario, comme authorization_code ou client_credentials"
+      ],
+      "fact": "Le flux client_credentials n'a pas d'utilisateur humain : seule l'application s'authentifie."
+    },
+    {
+      "answer": "DETAIL",
+      "clue": "Classe Spring 6 qui structure une erreur HTTP selon la RFC 9457",
+      "alt": [
+        "Représentation JSON d'une erreur, avec type, title, status et instance"
+      ],
+      "fact": "Spring 6 la renvoie avec le type de média application/problem+json."
+    },
+    {
+      "answer": "SIZE",
+      "clue": "Paramètre de requête qui fixe le nombre d'éléments par page demandée",
+      "alt": [
+        "Taille de la tranche demandée, à combiner avec le numéro de page"
+      ],
+      "fact": "Par défaut, Spring Data renvoie 20 éléments si ce paramètre est absent."
+    },
+    {
+      "answer": "STREAM",
+      "clue": "Séquence d'éléments produite à la volée, qu'on ne parcourt qu'une fois",
+      "alt": [
+        "En Java, se transforme avec filter et map, sans stocker tous les éléments"
+      ],
+      "fact": "Spring MVC peut renvoyer une réponse HTTP écrite morceau par morceau au client."
+    },
+    {
+      "answer": "REALM",
+      "clue": "Nom de zone protégée présenté dans l'en-tête WWW-Authenticate",
+      "alt": [
+        "Nom affiché par le navigateur quand il demande un identifiant Basic"
+      ],
+      "fact": "Le navigateur affiche ce nom dans la fenêtre de saisie du mot de passe."
+    },
+    {
+      "answer": "MODULE",
+      "clue": "Sous-projet Maven ou Gradle découpant une application en unités autonomes",
+      "alt": [
+        "Unité de code qui a son propre pom.xml et peut être construite seule"
+      ],
+      "fact": "Le pom parent liste ses sous-projets dans une balise dédiée."
+    },
+    {
+      "answer": "EVENT",
+      "clue": "Objet diffusé à tous les écouteurs intéressés, sans que l'émetteur les connaisse.",
+      "alt": [
+        "Objet publié dans le conteneur : les `@___Listener` concernés sont appelés."
+      ],
+      "fact": "Par défaut, les écouteurs s'exécutent dans le thread de l'émetteur, l'un après l'autre."
+    },
+    {
+      "answer": "LOGIN",
+      "clue": "Étape où l'utilisateur prouve son identité par identifiant et mot de passe.",
+      "alt": [
+        "Spring Security en génère une page par défaut, avant toute configuration."
+      ],
+      "fact": "Sa page de connexion par défaut est servie par Spring Security lui-même, sans fichier HTML."
+    },
+    {
+      "answer": "RETRY",
+      "clue": "Relancer automatiquement un appel après un échec, selon des essais et un délai",
+      "alt": [
+        "Nouvel essai d'un appel après une erreur transitoire, pour éviter l'échec immédiat"
+      ],
+      "fact": "Une annotation dédiée de Spring permet de fixer le nombre de tentatives et le délai."
+    },
+    {
+      "answer": "FLAG",
+      "clue": "Interrupteur de configuration qui active une fonctionnalité sans redéployer",
+      "alt": [
+        "Booléen de configuration qui active une fonctionnalité pour certains utilisateurs"
+      ],
+      "fact": "Une simple propriété booléenne dans application.yml suffit souvent à la piloter."
+    },
+    {
+      "answer": "UNIT",
+      "clue": "Test qui vérifie une seule classe isolée, sans démarrer le contexte Spring",
+      "alt": [
+        "Test rapide qui se passe de base de données et de serveur HTTP"
+      ],
+      "fact": "Avec Mockito, les dépendances de la classe testée sont remplacées par des doubles."
+    },
+    {
+      "answer": "STUB",
+      "clue": "Faux objet qui renvoie des réponses prédéfinies, sans vérifier les appels",
+      "alt": [
+        "Doublure simple qui répond toujours la même chose à un appel donné"
+      ],
+      "fact": "Mockito permet de configurer ce comportement avec when(...).thenReturn(...)."
     }
+  ],
+  "layout": [
+    "2 3 across TIMEOUT",
+    "1 9 down STARTUP",
+    "9 12 down ONETOMANY",
+    "7 2 across INTERCEPTOR",
+    "1 3 down ETAG",
+    "16 6 across VALID",
+    "13 6 down DRIVER",
+    "9 10 across SSO",
+    "3 11 down HATEOAS",
+    "18 4 across THROTTLE",
+    "1 0 across PAGE",
+    "14 10 down MODEL",
+    "1 7 down CORS",
+    "9 0 across SALT",
+    "9 2 down LOCK",
+    "0 1 down HANDLER",
+    "10 4 down NOCONTENT",
+    "11 0 down FAILSAFE",
+    "11 0 across FACTORY",
+    "16 0 across AWARE",
+    "14 2 down GRANT",
+    "11 8 down DETAIL",
+    "9 10 down SIZE",
+    "4 7 across STREAM",
+    "14 6 across REALM",
+    "2 5 down MODULE",
+    "12 8 across EVENT",
+    "14 0 across LOGIN",
+    "7 6 down RETRY",
+    "4 0 across FLAG",
+    "6 3 down UNIT",
+    "9 5 across STUB"
   ]
 }

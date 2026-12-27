@@ -1,8 +1,8 @@
 ---
 mot: PROXY
 titre: Proxy
-niveau: 2
-voir_aussi: [CONFIGURATION, BEAN, SERVICE]
+niveau: 3
+voir_aussi: [BEAN, SERVICE]
 docs:
   - titre: Spring Framework – Proxying Mechanisms
     url: https://docs.spring.io/spring-framework/reference/core/aop/proxying.html

@@ -2,7 +2,7 @@
 mot: LOGIN
 titre: Login
 niveau: 2
-voir_aussi: [PRINCIPAL, SESSION, TOKEN]
+voir_aussi: [SESSION, TOKEN]
 docs:
   - titre: Spring Security – Form Login
     url: https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/form.html

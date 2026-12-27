@@ -2,7 +2,7 @@
 mot: THREAD
 titre: Thread
 niveau: 3
-voir_aussi: [ASYNC, EXECUTOR, VIRTUAL]
+voir_aussi: [EXECUTOR]
 docs:
   - titre: Oracle – Concurrency (Processes and Threads)
     url: https://docs.oracle.com/javase/tutorial/essential/concurrency/procthread.html

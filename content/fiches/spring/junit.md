@@ -2,7 +2,7 @@
 mot: JUNIT
 titre: JUnit
 niveau: 2
-voir_aussi: [ASSERTJ, MOCKBEAN, SLICE]
+voir_aussi: [ASSERTJ, SLICE]
 docs:
   - titre: JUnit 5 – User Guide
     url: https://junit.org/junit5/docs/current/user-guide/

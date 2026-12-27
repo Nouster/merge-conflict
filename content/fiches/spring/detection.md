@@ -2,7 +2,7 @@
 mot: DETECTION
 titre: Détection
 niveau: 3
-voir_aussi: [AUTOCONFIG, CLASSPATH, CONDITIONAL]
+voir_aussi: [CONDITIONAL]
 docs:
   - titre: Spring Boot – Auto-configuration
     url: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html

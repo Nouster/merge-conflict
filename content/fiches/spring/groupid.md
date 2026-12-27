@@ -1,8 +1,8 @@
 ---
 mot: GROUPID
 titre: Group ID
-niveau: 1
-voir_aussi: [ARTEFACT, MAVEN, INITIALIZR]
+niveau: 3
+voir_aussi: [MAVEN]
 docs:
   - titre: Apache Maven – Naming conventions
     url: https://maven.apache.org/guides/mini/guide-naming-conventions.html

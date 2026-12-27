@@ -4,7 +4,6 @@
   "title": "Performance et transactions",
   "branch": "perf/base",
   "seed": 1,
-  "dense": true,
   "mystery": {
     "answer": "CONTENTION",
     "clue": "Concurrence pour une ressource partagée : verrou, connexion, ligne.",
@@ -12,12 +11,28 @@
   },
   "words": [
     {
-      "answer": "CACHE",
-      "clue": "`@___able(\"chats\")` : le résultat d'une méthode est mémorisé pour les appels suivants.",
+      "answer": "HIT",
+      "clue": "Log `DEBUG ... cache ___ for key user:42` : la valeur vient du cache",
       "alt": [
-        "Mémoire rapide qui évite de refaire un calcul ou une requête déjà faits."
+        "Requête servie depuis le cache, sans toucher à la base de données"
       ],
-      "fact": "Sans expiration ni invalidation, elle sert des données périmées."
+      "fact": "Un bon taux de réussite du cache réduit fortement la charge sur la base."
+    },
+    {
+      "answer": "EMIT",
+      "clue": "Envoyer une valeur dans un flux à la main : `sink.try___Next(item)`",
+      "alt": [
+        "Action de pousser un signal dans un flux, depuis du code impératif"
+      ],
+      "fact": "Reactor renvoie un code de résultat au lieu de lever une exception en cas d'échec."
+    },
+    {
+      "answer": "MAXSIZE",
+      "clue": "Ton cache grossit sans fin : il faut le borner en nombre d'entrées",
+      "alt": [
+        "Plafond d'entrées qu'un cache peut contenir avant d'en retirer"
+      ],
+      "fact": "Caffeine retire les entrées les moins utiles quand la limite est atteinte."
     },
     {
       "answer": "ISOLATION",
@@ -28,132 +43,262 @@
       "fact": "Plus le niveau est strict, moins il y a d'anomalies, mais plus le débit baisse."
     },
     {
-      "answer": "ROLLBACK",
-      "clue": "Annulation de tous les changements de la transaction, par défaut sur `RuntimeException`.",
+      "answer": "MEMORY",
+      "clue": "Directive Redis qui plafonne la RAM du cache : `max___ 256mb` dans redis.conf",
       "alt": [
-        "Une `IOException` ne la provoque pas par défaut : il faut le demander."
+        "Quantité de mémoire vive qu'un serveur peut utiliser pour garder des données"
       ],
-      "fact": "Une exception attrapée dans la méthode ne l'annule pas : la transaction réussit."
+      "fact": "Quand la limite est atteinte, Redis applique la politique d'éviction configurée."
     },
     {
-      "answer": "DEADLOCK",
-      "clue": "Deux transactions attendent chacune le verrou que l'autre détient : aucune n'avance.",
+      "answer": "ZIPKIN",
+      "clue": "Serveur de traçage distribué : `spring.___.base-url=http://localhost:9411`",
       "alt": [
-        "La base détecte l'impasse et annule l'une des deux transactions."
+        "Outil qui affiche la durée de chaque étape d'une requête passant par plusieurs services"
       ],
-      "fact": "Prendre les verrous toujours dans le même ordre en évite beaucoup."
+      "fact": "Il reçoit les spans envoyés par les applications et reconstruit la trace complète."
     },
     {
-      "answer": "POOL",
-      "clue": "Réserve de connexions réutilisées plutôt que rouvertes à chaque requête.",
+      "answer": "EVICT",
+      "clue": "Retirer une entrée du cache après une modification : `@Cache___(key = \"#id\")`",
       "alt": [
-        "`spring.datasource.hikari.maximum-___-size=10` : au plus 10 connexions à la fois."
+        "Supprimer une donnée devenue fausse pour qu'elle soit relue depuis la base"
       ],
-      "fact": "Un trop petit fait attendre les requêtes, un trop grand sature la base."
+      "fact": "L'option allEntries permet de vider tout le cache d'un coup."
     },
     {
-      "answer": "HIKARI",
-      "clue": "Pool de connexions utilisé par défaut avec Spring Boot.",
+      "answer": "CONTRACT",
+      "clue": "Accord de test entre services : `spring-cloud-starter-___-verifier`",
       "alt": [
-        "`spring.datasource.___.maximum-pool-size` : le réglage principal de ce pool."
+        "Description écrite des requêtes et réponses attendues entre un client et un service"
       ],
-      "fact": "Son nom signifie « lumière » en japonais."
+      "fact": "Le fournisseur vérifie automatiquement qu'il respecte les attentes de chaque consommateur."
     },
     {
-      "answer": "BATCH",
-      "clue": "Regrouper plusieurs insertions en un seul aller-retour vers la base.",
+      "answer": "READINESS",
+      "clue": "Sonde Kubernetes : si elle échoue, le pod reste en vie mais ne reçoit plus de trafic.",
       "alt": [
-        "`saveAll(liste)` avec une taille de groupe réglée : moins d'allers-retours."
+        "`/actuator/health/___` : « l'application peut-elle servir des requêtes ? »."
       ],
-      "fact": "Avec une clé auto-incrémentée, Hibernate désactive ce groupement des insertions."
+      "fact": "À l'arrêt en douceur, elle passe à `OUT_OF_SERVICE` avant la fermeture."
     },
     {
-      "answer": "LAZYLOAD",
-      "clue": "Chargement à la demande d'une relation : lire hors transaction lève une exception.",
+      "answer": "WAR",
+      "clue": "Format de déploiement Java pour un serveur d'applications : `<packaging>___</packaging>`",
       "alt": [
-        "`@OneToMany` se charge ainsi par défaut : ses éléments ne sont lus qu'au premier accès."
+        "Archive Java qu'on dépose dans un serveur comme Tomcat, au lieu d'un jar exécutable"
       ],
-      "fact": "L'open-in-view le masque dans les contrôleurs, au prix de requêtes dans la vue."
+      "fact": "Un jar exécutable embarque déjà son propre serveur, contrairement à ce format."
     },
     {
-      "answer": "AUTOAPPEL",
-      "clue": "Une méthode `@Transactional` appelée depuis sa propre classe : le proxy est contourné.",
+      "answer": "ONERROR",
+      "clue": "Méthode d'un Subscriber appelée si le flux échoue : `public void ___(Throwable e) { }`",
       "alt": [
-        "`this.autre()` ne passe pas par le proxy : l'annotation est ignorée."
+        "Méthode du Subscriber qui reçoit l'exception, sans nouvelle valeur ensuite"
       ],
-      "fact": "On le corrige en déplaçant la méthode dans un autre bean."
+      "fact": "Après le signal d'erreur, le flux est terminé et ne transmet plus rien."
     },
     {
-      "answer": "REQUIRED",
-      "clue": "Propagation par défaut : rejoint la transaction en cours, ou en crée une sinon.",
+      "answer": "KEYSTORE",
+      "clue": "Ton serveur refuse de démarrer en HTTPS : le fichier de clés .p12 est introuvable",
       "alt": [
-        "`@Transactional(propagation = Propagation.___)` : valeur par défaut."
+        "Fichier protégé par mot de passe qui contient les clés et certificats TLS"
       ],
-      "fact": "`REQUIRES_NEW` suspend la transaction courante et en ouvre une indépendante."
+      "fact": "Le format PKCS12 (.p12) est un standard que Java lit nativement."
     },
     {
-      "answer": "TRANSACTION",
-      "clue": "Une `RuntimeException` non attrapée l'annule : tout est défait, rien n'est validé.",
+      "answer": "SIGNATURE",
+      "clue": "Troisième partie d'un JWT, qui prouve l'intégrité : `header.payload.___`",
       "alt": [
-        "Unité de travail en base : tout est validé, ou tout est annulé."
+        "Empreinte cryptographique calculée avec une clé secrète ou privée"
       ],
-      "fact": "Plus elle dure, plus elle garde de verrous et bloque les autres."
+      "fact": "Un JWT se lit sans clé, mais sa vérification garantit qu'il n'a pas été modifié."
     },
     {
-      "answer": "FETCH",
-      "clue": "`join ___` dans une requête JPQL évite de lire les relations une à une.",
+      "answer": "CONSENT",
+      "clue": "Une appli tierce veut lire ton profil : un écran te demande de valider l'accès",
       "alt": [
-        "`@ManyToOne(___ = LAZY)` : stratégie de chargement de la relation."
+        "Accord explicite de l'utilisateur, donné avant qu'une application n'accède à ses données"
       ],
-      "fact": "Lire 100 entités puis leurs relations une à une peut produire 101 requêtes : le problème N+1."
+      "fact": "OAuth2 demande cet accord sur un écran dédié, à chaque nouveau périmètre d'accès."
     },
     {
-      "answer": "TABLE",
-      "clue": "Un index sur une colonne de cette structure évite de la parcourir en entier.",
+      "answer": "VIEW",
+      "clue": "Ton contrôleur renvoie `users`, mais la page affichée signale un template introuvable",
       "alt": [
-        "`@___(name = \"chats\")` : où l'entité est stockée."
+        "Rendu HTML renvoyé au navigateur par un contrôleur MVC, désigné par son nom"
       ],
-      "fact": "Sans index, une recherche lit chaque ligne : le temps croît avec la taille."
+      "fact": "Thymeleaf est le moteur de rendu le plus courant avec Spring MVC."
     },
     {
-      "answer": "PAGINATION",
-      "clue": "`Pageable` : limite le nombre de lignes lues pour ne pas charger toute la table.",
+      "answer": "MATCH",
+      "clue": "Vrai si tout le texte correspond au motif : `s.___es(regex)` en Java",
       "alt": [
-        "`?page=0&size=20` : seule cette tranche est lue."
+        "Opération de correspondance qui exige que tout le texte corresponde au motif"
       ],
-      "fact": "Le décalage ralentit sur de très grandes pages ; la pagination par curseur y remédie."
+      "fact": "Le motif regex est interprété par le moteur d'expressions régulières de Java."
     },
     {
-      "answer": "JPQL",
-      "clue": "`join fetch` dans ce langage de requête évite le problème N+1 des relations.",
+      "answer": "REJECT",
+      "clue": "Exception levée quand un pool refuse une tâche : `___edExecutionException`",
       "alt": [
-        "`@Query` accepte ce langage ou du SQL natif."
+        "Refuser une tâche soumise quand le pool est plein et sa file aussi"
       ],
-      "fact": "Une jointure mal écrite peut renvoyer le produit cartésien de deux listes."
+      "fact": "La politique AbortPolicy lève cette exception, c'est le comportement par défaut."
     },
     {
-      "answer": "RELATION",
-      "clue": "Lien `@OneToMany` : le charger en `LAZY` évite de tirer tout le graphe.",
+      "answer": "BULK",
+      "clue": "Insérer 10 000 lignes une par une est lent : il vaut mieux les regrouper en lots",
       "alt": [
-        "Lien entre deux entités qui se traduit par une clé étrangère."
+        "Opération unique qui écrit un grand volume de lignes d'un coup, par lots"
       ],
-      "fact": "Une relation bidirectionnelle mal gérée peut boucler à la sérialisation JSON."
+      "fact": "Hibernate regroupe les insertions avec hibernate.jdbc.batch_size pour réduire les allers-retours."
     },
     {
-      "answer": "CASCADE",
-      "clue": "`@OneToMany(___ = ALL)` : effacer un parent efface ses enfants, parfois par milliers.",
+      "answer": "BROKER",
+      "clue": "Intermédiaire de messages : `spring.activemq.___-url=tcp://localhost:61616`",
       "alt": [
-        "Propagation d'une opération aux entités liées."
+        "Serveur qui reçoit les messages des producteurs et les transmet aux consommateurs"
       ],
-      "fact": "Les suppressions en cascade ralentissent quand les enfants sont nombreux."
+      "fact": "ActiveMQ Artemis est un exemple de ce type de serveur, libre et très répandu."
     },
     {
-      "answer": "FLYWAY",
-      "clue": "Une migration qui ajoute un index sur une grosse table peut la verrouiller longtemps.",
+      "answer": "RABBIT",
+      "clue": "Courtier de messages open source qui implémente AMQP : `spring.___mq.host=localhost`",
       "alt": [
-        "Scripts `V3__index.sql` appliqués dans l'ordre au démarrage."
+        "Serveur de messagerie qui route les messages via des échanges et des files"
       ],
-      "fact": "Certaines bases créent les index sans bloquer les écritures : à privilégier en production."
+      "fact": "Il est écrit en Erlang et s'administre via une console web."
+    },
+    {
+      "answer": "SHARED",
+      "clue": "Verrou de lecture qui bloque les écritures : `SELECT * FROM compte WHERE id = 1 FOR ___`",
+      "alt": [
+        "Verrou posé sur une ligne : d'autres peuvent la lire, personne ne peut la modifier"
+      ],
+      "fact": "Le verrou exclusif s'obtient avec FOR UPDATE et bloque aussi les lectures verrouillantes."
+    },
+    {
+      "answer": "TASK",
+      "clue": "Unité de travail confiée à un pool d'exécution : `ThreadPool___Executor`",
+      "alt": [
+        "Travail à exécuter en arrière-plan, soumis à un exécuteur de threads"
+      ],
+      "fact": "Un pool de threads de taille fixe limite le nombre d'unités exécutées en même temps."
+    },
+    {
+      "answer": "PESSIMIST",
+      "clue": "Verrou posé dès la lecture, qui suppose un conflit probable : `LockModeType.___IC_WRITE`",
+      "alt": [
+        "Verrouillage qui bloque la ligne dès la lecture, par prudence"
+      ],
+      "fact": "Il s'oppose au verrouillage optimiste, qui détecte les conflits au moment d'écrire."
+    },
+    {
+      "answer": "TTL",
+      "clue": "Ta clé Redis disparaît toute seule au bout de 60 secondes, sans rien supprimer",
+      "alt": [
+        "Durée de vie d'une entrée de cache, au terme de laquelle elle expire"
+      ],
+      "fact": "Une clé Redis peut recevoir une durée d'expiration avec la commande EXPIRE."
+    },
+    {
+      "answer": "CLAIM",
+      "clue": "Information d'un jeton JWT : `jwt.get___(\"roles\")` renvoie les rôles",
+      "alt": [
+        "Champ d'un jeton qui transporte une information, comme le nom ou l'expiration"
+      ],
+      "fact": "Le champ exp d'un JWT indique son heure d'expiration, en secondes depuis 1970."
+    },
+    {
+      "answer": "AWAIT",
+      "clue": "Attendre la fin d'une tâche asynchrone avant de poursuivre, sans bloquer le thread",
+      "alt": [
+        "Suspendre le code courant jusqu'au résultat d'une opération asynchrone"
+      ],
+      "fact": "Un thread bloqué en attente consomme une ressource, même sans rien calculer."
+    },
+    {
+      "answer": "LATENCY",
+      "clue": "Chaque appel HTTP prend 1,2 s alors que la base répond en 2 ms : le délai s'accumule",
+      "alt": [
+        "Temps d'attente entre l'envoi d'une demande et la réception de sa réponse"
+      ],
+      "fact": "La latence réseau entre deux services d'un même datacenter est souvent de l'ordre de la milliseconde."
+    },
+    {
+      "answer": "OVERHEAD",
+      "clue": "Une méthode simple met plus longtemps à répondre à cause de la couche proxy",
+      "alt": [
+        "Coût supplémentaire en temps ou mémoire qu'ajoute un mécanisme intermédiaire"
+      ],
+      "fact": "Le proxy de @Transactional ajoute un petit surcoût à chaque appel de méthode."
+    },
+    {
+      "answer": "STALE",
+      "clue": "En-tête HTTP `Cache-Control: max-age=60, ___-while-revalidate=30`",
+      "alt": [
+        "Donnée périmée encore servie depuis le cache, en attendant son rafraîchissement"
+      ],
+      "fact": "Servir une donnée périmée rapidement vaut souvent mieux qu'attendre la base."
+    },
+    {
+      "answer": "FAILED",
+      "clue": "Statut Spring Batch après une erreur : `BatchStatus.___`",
+      "alt": [
+        "État final d'un job dont une étape a levé une exception non gérée"
+      ],
+      "fact": "Un job en échec peut être relancé, en reprenant là où il s'était arrêté."
+    },
+    {
+      "answer": "ORDER",
+      "clue": "Clause SQL qui trie le résultat : `SELECT * FROM users ___ BY nom`",
+      "alt": [
+        "Clause qui impose un ordre aux lignes renvoyées, par exemple par date croissante"
+      ],
+      "fact": "Sans cette clause, la base ne garantit aucun ordre dans les lignes renvoyées."
+    },
+    {
+      "answer": "JMH",
+      "clue": "Harnais de microbenchmarks Java : `org.openjdk.___.infra.Blackhole`",
+      "alt": [
+        "Outil qui mesure proprement de petites méthodes Java, en évitant les pièges du JIT"
+      ],
+      "fact": "Il s'utilise avec l'annotation @Benchmark sur les méthodes à mesurer."
     }
+  ],
+  "layout": [
+    "0 4 down HIT",
+    "8 0 across EMIT",
+    "8 1 down MAXSIZE",
+    "1 4 across ISOLATION",
+    "13 6 down MEMORY",
+    "13 4 down ZIPKIN",
+    "2 0 across EVICT",
+    "5 10 down CONTRACT",
+    "14 0 across READINESS",
+    "3 10 across WAR",
+    "0 12 down ONERROR",
+    "1 0 down KEYSTORE",
+    "4 0 across SIGNATURE",
+    "2 3 down CONSENT",
+    "0 10 down VIEW",
+    "12 8 across MATCH",
+    "8 5 across REJECT",
+    "3 6 down BULK",
+    "7 5 down BROKER",
+    "17 6 across RABBIT",
+    "11 1 across SHARED",
+    "16 1 across TASK",
+    "7 8 down PESSIMIST",
+    "15 8 across TTL",
+    "14 10 down CLAIM",
+    "14 2 down AWAIT",
+    "18 0 across LATENCY",
+    "8 12 down OVERHEAD",
+    "10 8 across STALE",
+    "0 8 down FAILED",
+    "6 0 across ORDER",
+    "0 2 across JMH"
   ]
 }
