@@ -2,7 +2,7 @@
 mot: ACT
 titre: Act (motif AAA)
 niveau: 1
-voir_aussi: [ARRANGE, ASSERTION, CAS]
+voir_aussi: [ARRANGE, ASSERTION]
 docs:
   - titre: Microsoft – Bonnes pratiques des tests unitaires (AAA)
     url: https://learn.microsoft.com/fr-fr/dotnet/core/testing/unit-testing-best-practices

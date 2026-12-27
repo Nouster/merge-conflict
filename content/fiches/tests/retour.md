@@ -2,7 +2,7 @@
 mot: RETOUR
 titre: Boucle de retour (feedback)
 niveau: 2
-voir_aussi: [TDD, RAPIDE, PETITSPAS]
+voir_aussi: [TDD, PETITSPAS]
 docs:
   - titre: Martin Fowler – Self Testing Code
     url: https://martinfowler.com/bliki/SelfTestingCode.html

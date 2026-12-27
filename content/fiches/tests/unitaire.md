@@ -1,8 +1,8 @@
 ---
 mot: UNITAIRE
 titre: Test unitaire
-niveau: 1
-voir_aussi: [JUNIT, ASSERTION, DEBUG]
+niveau: 2
+voir_aussi: [ASSERTION, DEBUG]
 docs:
   - titre: JUnit 5 User Guide
     url: https://docs.junit.org/5.13.0/user-guide/

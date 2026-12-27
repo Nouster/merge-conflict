@@ -1,7 +1,7 @@
 ---
 mot: ATTENDU
 titre: Résultat attendu
-niveau: 1
+niveau: 2
 voir_aussi: [ASSERTION, ECHEC, VERT]
 docs:
   - titre: JUnit 5 User Guide – Assertions

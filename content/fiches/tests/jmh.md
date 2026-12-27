@@ -2,7 +2,7 @@
 mot: JMH
 titre: JMH
 niveau: 3
-voir_aussi: [CHARGE, JUNIT, MUTATION]
+voir_aussi: [CHARGE, MUTATION]
 docs:
   - titre: OpenJDK – JMH
     url: https://github.com/openjdk/jmh
