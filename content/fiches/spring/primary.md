@@ -1,8 +1,8 @@
 ---
 mot: PRIMARY
 titre: Primary
-niveau: 2
-voir_aussi: [QUALIFIER, AUTOWIRED, BEAN]
+niveau: 3
+voir_aussi: [AUTOWIRED, BEAN]
 docs:
   - titre: Spring Framework – Fine-tuning with @Primary
     url: https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-primary.html

@@ -1,8 +1,8 @@
 ---
 mot: REQUEST
 titre: Request
-niveau: 2
-voir_aussi: [SCOPE, SINGLETON, PROTOTYPE]
+niveau: 1
+voir_aussi: [SCOPE, SINGLETON]
 docs:
   - titre: Spring Framework – Request, Session, Application, and WebSocket Scopes
     url: https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html#beans-factory-scopes-request-session-application-websocket

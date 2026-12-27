@@ -1,8 +1,8 @@
 ---
 mot: BINDING
 titre: Binding
-niveau: 3
-voir_aussi: [PROPERTIES, VALUE, RELAXED]
+niveau: 2
+voir_aussi: [VALUE]
 docs:
   - titre: Spring Boot – Type-safe Configuration Properties
     url: https://docs.spring.io/spring-boot/reference/features/external-config.html#features.external-config.typesafe-configuration-properties

@@ -2,7 +2,7 @@
 mot: RUNNER
 titre: CommandLineRunner
 niveau: 3
-voir_aussi: [STARTUP, LISTENER, APPLICATION]
+voir_aussi: [STARTUP]
 docs:
   - titre: Spring Boot – Using the ApplicationRunner or CommandLineRunner
     url: https://docs.spring.io/spring-boot/reference/features/spring-application.html#features.spring-application.command-line-runner

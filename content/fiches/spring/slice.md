@@ -2,7 +2,7 @@
 mot: SLICE
 titre: Test de tranche
 niveau: 2
-voir_aussi: [WEBMVCTEST, DATAJPATEST, CONTEXTE]
+voir_aussi: []
 docs:
   - titre: Spring Boot – Auto-configured Tests
     url: https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html#testing.spring-boot-applications.autoconfigured-tests

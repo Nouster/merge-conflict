@@ -2,7 +2,7 @@
 mot: FATJAR
 titre: Fat jar
 niveau: 3
-voir_aussi: [ARTEFACT, EMBARQUE, LAYER]
+voir_aussi: [LAYER]
 docs:
   - titre: Spring Boot – Executable Jars
     url: https://docs.spring.io/spring-boot/specification/executable-jar/index.html

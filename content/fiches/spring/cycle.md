@@ -2,7 +2,7 @@
 mot: CYCLE
 titre: Cycle
 niveau: 2
-voir_aussi: [BEAN, LAZY, CONTEXTE]
+voir_aussi: [BEAN, LAZY]
 docs:
   - titre: Spring Framework – Lifecycle Callbacks
     url: https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html

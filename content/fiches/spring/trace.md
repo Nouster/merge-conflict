@@ -1,8 +1,8 @@
 ---
 mot: TRACE
 titre: Trace
-niveau: 3
-voir_aussi: [REQUEST, HEADER, MICROMETER]
+niveau: 1
+voir_aussi: [REQUEST, HEADER]
 docs:
   - titre: Spring Boot – Tracing
     url: https://docs.spring.io/spring-boot/reference/actuator/tracing.html

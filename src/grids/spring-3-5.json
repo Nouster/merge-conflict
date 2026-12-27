@@ -5,190 +5,66 @@
   "grid": 5,
   "title": "Packager et déployer",
   "branch": "build/paquet",
-  "dense": true,
-  "width": 12,
-  "height": 17,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
-    "answer": "LIVRAISON",
+    "answer": "DELIVERY",
     "clue": "Étape où l'application part du build vers l'endroit où elle tourne.",
     "fact": "Boot embarque son serveur : un seul jar suffit à livrer une application web.",
     "cells": [
       [
-        15,
-        7
-      ],
-      [
-        2,
-        3
-      ],
-      [
-        7,
-        0
-      ],
-      [
-        10,
-        10
-      ],
-      [
-        5,
-        6
-      ],
-      [
-        9,
-        3
-      ],
-      [
         12,
-        0
+        12
+      ],
+      [
+        3,
+        3
       ],
       [
         16,
-        1
+        0
       ],
       [
-        14,
-        5
+        3,
+        12
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        18,
+        8
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        16,
+        12
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 3,
       "dir": "across",
-      "row": 1,
-      "col": 0,
-      "answer": "FATJAR",
-      "clue": "Un seul jar exécutable qui contient l'application et toutes ses dépendances.",
+      "row": 0,
+      "col": 6,
+      "answer": "ONCLASS",
+      "clue": "Condition qui active un bean si une classe est présente : `@Conditional___`",
       "alt": [
-        "`java -jar app.jar` suffit : Boot sait lire les jars imbriqués."
+        "Annotation Spring Boot qui n'applique la configuration que si une classe existe"
       ],
-      "fact": "Le plugin Boot de Maven ou Gradle le produit : un jar ordinaire n'est pas exécutable seul."
-    },
-    {
-      "number": 4,
-      "dir": "across",
-      "row": 3,
-      "col": 1,
-      "answer": "EMBARQUE",
-      "clue": "Serveur intégré au jar : pas besoin d'en installer un sur la machine cible.",
-      "alt": [
-        "Tomcat inclus dans le jar : `java -jar` suffit."
-      ],
-      "fact": "Le même jar tourne partout où Java est installé."
+      "fact": "Ce mécanisme permet d'activer une configuration seulement si la bibliothèque est là."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 5,
-      "col": 3,
-      "answer": "GRAALVM",
-      "clue": "Machine virtuelle et compilateur qui produisent un exécutable natif d'une appli Spring.",
-      "alt": [
-        "`native-image` en fait partie : il compile le bytecode en binaire."
-      ],
-      "fact": "La compilation est longue : on la garde pour la livraison, pas pour le développement."
-    },
-    {
-      "number": 8,
-      "dir": "across",
-      "row": 7,
-      "col": 3,
-      "answer": "BUILDPACK",
-      "clue": "Construit une image de conteneur sans Dockerfile : `./mvnw spring-boot:build-image`.",
-      "alt": [
-        "Technologie Paketo derrière `build-image` : détecte le projet et fabrique l'image."
-      ],
-      "fact": "L'image obtenue contient un JRE choisi et réglé pour les conteneurs."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 9,
-      "col": 0,
-      "answer": "NATIVE",
-      "clue": "Image compilée en avance avec GraalVM : démarre en millisecondes, sans JVM à l'exécution.",
-      "alt": [
-        "Profil Maven `-P___` : compile l'application en exécutable sans JVM."
-      ],
-      "fact": "Les classes chargées par réflexion doivent être déclarées à la compilation."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 9,
-      "col": 9,
-      "answer": "TAG",
-      "clue": "Étiquette d'une image : `boutique:1.0`, ce qui suit les deux-points.",
-      "alt": [
-        "`latest` en est une, déconseillée en production car elle bouge."
-      ],
-      "fact": "Une étiquette précise (`1.0`) garantit de redéployer exactement la même image."
-    },
-    {
-      "number": 15,
-      "dir": "across",
-      "row": 12,
-      "col": 6,
-      "answer": "PROBE",
-      "clue": "Test régulier de Kubernetes pour savoir si le pod vit, peut servir ou a fini de démarrer.",
-      "alt": [
-        "Elle peut être de type `liveness`, `readiness` ou `startup`."
-      ],
-      "fact": "Celle de démarrage laisse le temps à une application lente avant de juger."
-    },
-    {
-      "number": 16,
-      "dir": "across",
-      "row": 14,
-      "col": 3,
-      "answer": "CONFIGMAP",
-      "clue": "Objet Kubernetes qui porte la configuration d'une application, en variables ou fichier.",
-      "alt": [
-        "Un fichier `application.yml` peut y être placé et lu sans reconstruire l'image."
-      ],
-      "fact": "Un changement ne met pas toujours l'application à jour : un redémarrage est souvent nécessaire."
-    },
-    {
-      "number": 17,
-      "dir": "across",
-      "row": 16,
-      "col": 0,
-      "answer": "PORT",
-      "clue": "`EXPOSE 8080` dans un Dockerfile documente ce numéro d'entrée du serveur.",
-      "alt": [
-        "Numéro sur lequel le conteneur écoute : 8080 par défaut avec Boot."
-      ],
-      "fact": "Un `EXPOSE` ne publie rien : c'est `-p` ou le service Kubernetes qui ouvre le passage."
-    },
-    {
-      "number": 18,
-      "dir": "across",
-      "row": 16,
-      "col": 6,
-      "answer": "HEALTH",
-      "clue": "`/actuator/___` : l'endpoint que lisent les sondes de Kubernetes.",
-      "alt": [
-        "Résumé `UP` ou `DOWN` de la base, du disque et du reste."
-      ],
-      "fact": "Les groupes `liveness` et `readiness` en sont des sous-ensembles."
-    },
-    {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 1,
-      "answer": "LAYER",
-      "clue": "Étage d'une image Docker : seul celui dont le contenu change est reconstruit et renvoyé.",
-      "alt": [
-        "Jar découpé en tranches (dépendances, code) : Docker réutilise celles inchangées."
-      ],
-      "fact": "Les dépendances changent rarement, le code souvent : on les range dans des étages séparés."
-    },
-    {
-      "number": 3,
-      "dir": "down",
       "row": 1,
-      "col": 3,
+      "col": 2,
       "answer": "JIB",
       "clue": "Plugin de Google qui construit et pousse une image de conteneur sans démon Docker.",
       "alt": [
@@ -197,76 +73,364 @@
       "fact": "Il range dépendances et classes dans des couches séparées automatiquement."
     },
     {
+      "number": 9,
+      "dir": "across",
+      "row": 2,
+      "col": 7,
+      "answer": "MARKER",
+      "clue": "Étiquette de log SLF4J qui classe un message : `import org.slf4j.___;`",
+      "alt": [
+        "Étiquette qui permet de filtrer ou router des messages de journalisation"
+      ],
+      "fact": "Un logger peut filtrer les messages selon leur étiquette."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "SIDECAR",
+      "clue": "Ton pod a deux conteneurs : ton appli, et un proxy ajouté à côté",
+      "alt": [
+        "Conteneur auxiliaire qui partage le réseau et le cycle de vie de l'application"
+      ],
+      "fact": "Istio injecte automatiquement un proxy de ce type dans chaque pod."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 4,
+      "col": 9,
+      "answer": "DOWN",
+      "clue": "Statut de `/actuator/health` pour un composant en panne : `{\"status\":\"___\"}`",
+      "alt": [
+        "État d'un composant injoignable ou en panne dans la réponse de santé"
+      ],
+      "fact": "Un statut global en panne fait répondre HTTP 503 à la sonde de santé."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 5,
+      "col": 5,
+      "answer": "SCALE",
+      "clue": "Changer le nombre de répliques : `kubectl ___ deployment app --replicas=3`",
+      "alt": [
+        "Augmenter ou réduire le nombre d'instances d'une application selon la charge"
+      ],
+      "fact": "Le nombre de pods peut être ajusté automatiquement selon la charge CPU mesurée."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "MOUNT",
+      "clue": "Chemin du conteneur où un volume est rattaché : `volume___s:` dans un manifeste",
+      "alt": [
+        "Attacher un dossier de l'hôte ou un volume à l'intérieur d'un conteneur"
+      ],
+      "fact": "Sans montage, les données d'un conteneur disparaissent à son arrêt."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "GRACEFUL",
+      "clue": "`server.shutdown=___` : le serveur termine les requêtes en cours avant de s'arrêter.",
+      "alt": [
+        "Arrêt qui laisse finir les appels commencés, dans la limite d'un délai."
+      ],
+      "fact": "Le délai se règle avec `spring.lifecycle.timeout-per-shutdown-phase`."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "SCHEDULED",
+      "clue": "`@___(fixedRate = 5000)` : exécute la méthode toutes les 5 secondes.",
+      "alt": [
+        "Tâche périodique : elle exige `@EnableScheduling` pour être prise en compte."
+      ],
+      "fact": "Avec plusieurs instances de l'application, chacune l'exécute : il faut un verrou."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "CONVERT",
+      "clue": "Changer le type d'une valeur : `conversionService.___(\"42\", Integer.class)`",
+      "alt": [
+        "Opération qui transforme une valeur String en type cible comme Integer"
+      ],
+      "fact": "Spring fournit un ConversionService qui gère ces transformations de types."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 11,
+      "col": 9,
+      "answer": "NODE",
+      "clue": "Machine qui fait tourner des pods Kubernetes : `kubectl get ___s`",
+      "alt": [
+        "Machine physique ou virtuelle qui héberge les conteneurs d'un cluster"
+      ],
+      "fact": "Un cluster regroupe un plan de contrôle et plusieurs workers de ce type."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 14,
+      "col": 2,
+      "answer": "MAPPER",
+      "clue": "Classe Jackson qui convertit objets Java et JSON : `new Object___()`",
+      "alt": [
+        "Objet qui sérialise un objet Java en texte JSON, et l'inverse"
+      ],
+      "fact": "Spring Boot fournit déjà un bean de ce type, configuré pour Jackson."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 15,
+      "col": 9,
+      "answer": "HOST",
+      "clue": "Adresse du serveur : `spring.data.redis.___=127.0.0.1`",
+      "alt": [
+        "Nom ou adresse IP de la machine à laquelle l'application se connecte"
+      ],
+      "fact": "Le port est une propriété distincte, souvent 6379 pour Redis."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 16,
+      "col": 2,
+      "answer": "SANITIZE",
+      "clue": "Un commentaire contient `<script>` qui s'exécute chez les autres lecteurs",
+      "alt": [
+        "Nettoyer une saisie pour retirer ce qui peut être dangereux, comme des balises HTML"
+      ],
+      "fact": "Le nettoyage se fait à l'entrée, et l'échappement à la sortie."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "REDUCE",
+      "clue": "Agrège les éléments d'un flux en une seule valeur : `.stream().___(0, Integer::sum)`",
+      "alt": [
+        "Opération qui combine tous les éléments d'une collection en un seul résultat"
+      ],
+      "fact": "Avec Reactor, un opérateur de même idée n'émet qu'un seul élément à la fin."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 18,
+      "col": 7,
+      "answer": "REMOVE",
+      "clue": "Supprimer une entité gérée par le `EntityManager` : `em.___(user);`",
+      "alt": [
+        "Action de supprimer un élément d'une collection ou d'une base de données"
+      ],
+      "fact": "En JPA, l'entité supprimée reste lisible en mémoire jusqu'à la fin de la transaction."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "MISS",
+      "clue": "`cache.gets{result=\"___\"}` : la valeur cherchée n'était pas en cache.",
+      "alt": [
+        "Une clé absente du cache : la méthode s'exécute vraiment."
+      ],
+      "fact": "Un taux d'échecs élevé signale souvent une clé mal choisie ou une durée de vie trop courte."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "PIPELINE",
+      "clue": "Suite d'étapes automatiques (build, tests, déploiement) déclenchée par un commit",
+      "alt": [
+        "Chaîne de CI/CD qui enchaîne compilation, tests et mise en production"
+      ],
+      "fact": "GitHub Actions et GitLab CI décrivent leurs étapes dans un fichier YAML."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "CRAC",
+      "clue": "Points de contrôle JVM pour restaurer une appli déjà démarrée : `-XX:___CheckpointTo`",
+      "alt": [
+        "Restauration d'une application JVM déjà démarrée, pour un démarrage quasi instantané"
+      ],
+      "fact": "Spring Framework 6.1 sait déclencher ce point de contrôle au démarrage."
+    },
+    {
       "number": 5,
       "dir": "down",
-      "row": 3,
-      "col": 5,
-      "answer": "READINESS",
-      "clue": "Sonde `/actuator/health/___` : un échec retire le pod du trafic sans le redémarrer.",
+      "row": 0,
+      "col": 10,
+      "answer": "ACK",
+      "clue": "Confirmer au broker qu'un message est traité : `channel.basic___(tag, false)`",
       "alt": [
-        "Question posée : « puis-je recevoir des requêtes ? »."
+        "Accusé de réception envoyé après le traitement, qui évite de perdre le message"
       ],
-      "fact": "Elle passe à indisponible pendant l'arrêt en douceur."
+      "fact": "Sans cet accusé, le broker renvoie le message si le consommateur plante."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 5,
-      "col": 0,
-      "answer": "LIVENESS",
-      "clue": "Sonde `/actuator/health/___` : un échec fait redémarrer le conteneur.",
+      "row": 0,
+      "col": 12,
+      "answer": "STRING",
+      "clue": "Type Java d'une chaîne de caractères : `___ nom = \"Ada\";`",
       "alt": [
-        "Question posée : « l'application est-elle vivante ? »."
+        "Type de texte immuable en Java, noté entre guillemets doubles"
       ],
-      "fact": "Elle ne doit jamais dépendre d'un service externe."
+      "fact": "Les chaînes Java sont immuables : une modification crée un nouvel objet."
     },
     {
-      "number": 9,
+      "number": 8,
       "dir": "down",
-      "row": 7,
-      "col": 7,
-      "answer": "DOCKERFILE",
-      "clue": "Fichier de recette d'une image : `FROM eclipse-temurin:21`, `COPY app.jar`, `ENTRYPOINT`.",
+      "row": 2,
+      "col": 5,
+      "answer": "VARS",
+      "clue": "Abréviation de variables, comme dans `${DB_URL}` placé dans un fichier de configuration",
       "alt": [
-        "Instructions lues de haut en bas, une couche par instruction."
+        "Valeurs nommées injectées dans la configuration d'une application ou d'un conteneur"
       ],
-      "fact": "L'ordre compte : une ligne modifiée invalide le cache de toutes celles qui suivent."
+      "fact": "Dans un fichier YAML Kubernetes, les variables d'environnement se déclarent sous env."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "down",
-      "row": 7,
+      "row": 3,
+      "col": 1,
+      "answer": "IMPORTS",
+      "clue": "Lignes en tête de fichier qui désignent les classes d'autres paquets",
+      "alt": [
+        "Lignes `import` qui indiquent au compilateur où trouver une classe"
+      ],
+      "fact": "Les classes de java.lang sont importées automatiquement."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 4,
       "col": 9,
-      "answer": "AOT",
-      "clue": "Compilation en avance : Spring analyse les beans au build au lieu du démarrage.",
+      "answer": "DEPENDENCY",
+      "clue": "Bloc Maven d'une bibliothèque : `<___><groupId>org.springframework</groupId></___>`",
       "alt": [
-        "Phase `process-___` : génère le code de configuration avant l'exécution."
+        "Bibliothèque externe que le projet déclare pour l'utiliser, que Maven télécharge"
       ],
-      "fact": "Elle fige certaines conditions : tout ne peut plus changer au démarrage."
-    },
-    {
-      "number": 13,
-      "dir": "down",
-      "row": 9,
-      "col": 10,
-      "answer": "ARTEFACT",
-      "clue": "Le fichier produit par le build : `demo-0.0.1.jar` dans `target/`.",
-      "alt": [
-        "Livrable publié dans un dépôt Maven avec son groupId et sa version."
-      ],
-      "fact": "Une version en `SNAPSHOT` signale un artefact encore en développement."
+      "fact": "Maven télécharge aussi les dépendances des dépendances, dites transitives."
     },
     {
       "number": 14,
       "dir": "down",
-      "row": 11,
-      "col": 3,
-      "answer": "TOMCAT",
-      "clue": "Serveur HTTP intégré par défaut dans le jar de `spring-boot-starter-web`.",
+      "row": 5,
+      "col": 6,
+      "answer": "CIRCUIT",
+      "clue": "Disjoncteur qui coupe les appels vers un service défaillant : `@___Breaker`",
       "alt": [
-        "Il écoute sur le port 8080 tant qu'on ne change rien."
+        "Mécanisme qui passe en mode dégradé après plusieurs échecs consécutifs"
       ],
-      "fact": "On peut le remplacer par Jetty ou Undertow en excluant le starter."
+      "fact": "Il repasse en test après un délai, puis referme le disjoncteur si l'appel réussit."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 8,
+      "col": 4,
+      "answer": "DEFER",
+      "clue": "Ne crée le flux qu'au moment de l'abonnement : `Mono.___(() -> Mono.just(x))`",
+      "alt": [
+        "Reporter la création d'un publisher jusqu'à ce qu'un abonné arrive"
+      ],
+      "fact": "Chaque abonnement recrée le flux, donc les valeurs sont recalculées."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 9,
+      "col": 2,
+      "answer": "CONSUMES",
+      "clue": "Format de requête accepté : `@PostMapping(___ = MediaType.APPLICATION_JSON_VALUE)`",
+      "alt": [
+        "Filtre HTTP qui n'accepte une requête que si son Content-Type correspond"
+      ],
+      "fact": "Une requête avec un mauvais Content-Type reçoit une réponse 415 Unsupported Media Type."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 10,
+      "col": 0,
+      "answer": "SCHEDULER",
+      "clue": "En WebFlux, `publishOn(...)` reçoit cet objet qui choisit les threads d'exécution.",
+      "alt": [
+        "Composant qui déclenche des tâches à intervalle fixe ou à heure fixe"
+      ],
+      "fact": "Par défaut, Spring exécute toutes les tâches planifiées sur un seul thread."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 10,
+      "col": 12,
+      "answer": "MEDIATYPE",
+      "clue": "Type MIME d'une réponse : `@GetMapping(produces = ___.APPLICATION_JSON_VALUE)`",
+      "alt": [
+        "Étiquette qui indique le format d'un contenu, comme text/html ou application/json"
+      ],
+      "fact": "Le Content-Type d'une réponse HTTP reprend ce type MIME."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 12,
+      "col": 7,
+      "answer": "CARRIER",
+      "clue": "Support qui transporte le contexte de trace : `propagator.inject(ctx, ___, setter)`",
+      "alt": [
+        "Objet, souvent une map d'en-têtes, qui véhicule des données entre deux processus"
+      ],
+      "fact": "OpenTelemetry injecte le contexte de trace dans les en-têtes HTTP sortants."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 13,
+      "col": 5,
+      "answer": "UPTIME",
+      "clue": "Métrique Micrometer de durée de fonctionnement : `process.___`",
+      "alt": [
+        "Durée écoulée depuis le démarrage d'un processus, sans redémarrage"
+      ],
+      "fact": "Cette durée se lit aussi dans l'endpoint /actuator/metrics."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 15,
+      "col": 9,
+      "answer": "HELM",
+      "clue": "Gestionnaire de paquets Kubernetes : `___ install app ./mychart`",
+      "alt": [
+        "Outil qui installe et met à jour des applications Kubernetes à partir de charts"
+      ],
+      "fact": "Un chart regroupe les modèles YAML d'une application, paramétrables par values."
     }
   ]
 }

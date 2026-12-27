@@ -4,49 +4,49 @@
   "level": 3,
   "title": "L'auto-configuration sous le capot",
   "branch": "docs/interne",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
     "answer": "DETECTION",
     "clue": "Ce que fait Boot au lancement : repérer ce qui est présent pour décider quoi configurer.",
     "fact": "Il lit le classpath, jamais ton intention : si une bibliothèque est présente, il la configure.",
     "cells": [
       [
-        16,
-        8
+        7,
+        5
       ],
       [
-        4,
-        11
+        17,
+        12
       ],
       [
-        11,
+        18,
         0
       ],
       [
-        5,
-        4
-      ],
-      [
-        8,
-        8
-      ],
-      [
         0,
-        2
+        1
       ],
       [
-        0,
+        7,
+        1
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        14,
+        7
+      ],
+      [
+        1,
         8
-      ],
-      [
-        12,
-        9
-      ],
-      [
-        12,
-        4
       ]
     ]
   },
@@ -56,113 +56,257 @@
       "dir": "across",
       "row": 0,
       "col": 0,
-      "answer": "AUTOCONFIG",
-      "clue": "Mécanisme qui déduit les beans à créer d'après les bibliothèques présentes dans le projet.",
+      "answer": "LEAK",
+      "clue": "Objets encore référencés sans être utilisés : la mémoire grimpe au fil du temps",
       "alt": [
-        "`--debug` affiche son rapport : ce qui a été configuré, et ce qui a été écarté."
+        "Problème où une collection statique grossit sans jamais se vider"
       ],
-      "fact": "Chaque bibliothèque de Boot apporte des classes qui ne s'activent que si elle est présente."
+      "fact": "Une simple liste statique qui ne se vide jamais suffit à provoquer ce problème."
     },
     {
-      "number": 4,
+      "number": 5,
       "dir": "across",
-      "row": 2,
-      "col": 6,
-      "answer": "BINDING",
-      "clue": "`@ConfigurationProperties(\"mail\")` : lie les clés `mail.*` aux champs d'une classe.",
+      "row": 1,
+      "col": 4,
+      "answer": "DEPENDSON",
+      "clue": "Force l'ordre de création d'un bean : `@___(\"bean\")`",
       "alt": [
-        "Conversion de `mail.port=25` en entier typé dans un objet Java."
+        "Indique un bean à créer avant celui-ci, sans l'injecter"
       ],
-      "fact": "Un `port=abc` pour un `int` provoque une `BindException` au démarrage."
+      "fact": "Cette annotation n'injecte rien : elle fixe seulement un ordre."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 5,
+      "row": 3,
       "col": 0,
-      "answer": "LISTENER",
-      "clue": "Bean qui réagit à un événement du cycle de démarrage, comme `ApplicationReadyEvent`.",
+      "answer": "DOMAIN",
+      "clue": "Package des entités JPA, à indiquer dans `@EntityScan(\"com.exemple.___\")`",
       "alt": [
-        "Méthode annotée `@Event___` : appelée quand l'événement attendu est publié."
+        "Couche qui modélise le métier, distincte de la couche web"
       ],
-      "fact": "Les événements du démarrage sont publiés dans un ordre fixe, de `starting` à `ready`."
+      "fact": "Boot scanne par défaut les entités sous le package de la classe principale."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 3,
+      "col": 7,
+      "answer": "REPORT",
+      "clue": "Rapport des auto-configurations appliquées ou non, via `ConditionEvaluation___`",
+      "alt": [
+        "Affiché au démarrage avec `debug=true`, il explique chaque condition"
+      ],
+      "fact": "Ce rapport liste chaque auto-configuration avec la raison de son activation ou de son refus."
     },
     {
       "number": 11,
       "dir": "across",
-      "row": 8,
-      "col": 6,
-      "answer": "BACKOFF",
-      "clue": "Principe : l'auto-configuration s'efface devant ton bean au lieu d'entrer en conflit.",
+      "row": 5,
+      "col": 0,
+      "answer": "READY",
+      "clue": "Publié quand l'appli est prête : `@EventListener(Application___Event.class)`",
       "alt": [
-        "Tu définis un `DataSource` : celui de Boot n'est pas créé, il se retire."
+        "Signale la fin complète du démarrage, quand le contexte est prêt à servir"
       ],
-      "fact": "En anglais, « to back off » veut dire reculer."
+      "fact": "Il n'est publié qu'une fois, après le démarrage complet du contexte."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "across",
-      "row": 10,
-      "col": 4,
-      "answer": "DEFAULTS",
-      "clue": "Valeurs que Boot choisit quand tu ne précises rien : le port est 8080, par exemple.",
+      "row": 5,
+      "col": 6,
+      "answer": "ORIGINS",
+      "clue": "Méthode CORS qui liste les sites autorisés : `.allowed___(\"https://app\")`",
       "alt": [
-        "`server.port` absent du fichier : l'application écoute quand même sur 8080."
+        "Liste de sites autorisés à appeler l'API depuis un navigateur"
       ],
-      "fact": "Boot est « opinionated » : il choisit pour toi, mais chaque choix se remplace."
+      "fact": "Le navigateur refuse la réponse si la page appelante ne figure pas dans la liste."
     },
     {
       "number": 15,
       "dir": "across",
-      "row": 12,
-      "col": 2,
-      "answer": "CONDITIONAL",
-      "clue": "`@___OnClass(DataSource.class)` : la config ne s'active que si cette classe est présente.",
+      "row": 7,
+      "col": 1,
+      "answer": "CLOUD",
+      "clue": "Projet Spring pour les systèmes distribués : `spring-___-starter-config`",
       "alt": [
-        "`@___OnMissingBean` : ne s'applique que si tu n'as pas défini le bean toi-même."
+        "Regroupe configuration, découverte et résilience pour des microservices"
       ],
-      "fact": "C'est ce qui laisse ta propre configuration prendre le pas sur celle de Boot."
+      "fact": "Le starter config récupère la configuration depuis un serveur centralisé."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "across",
-      "row": 14,
-      "col": 5,
-      "answer": "METADATA",
-      "clue": "Fichier `spring-configuration-___.json` : décrit chaque propriété pour l'IDE.",
+      "row": 7,
+      "col": 7,
+      "answer": "CACHE",
+      "clue": "`@___able(\"chats\")` : le résultat d'une méthode est mémorisé pour les appels suivants.",
       "alt": [
-        "Il vient de `spring-boot-configuration-processor` et alimente l'autocomplétion."
+        "Mémoire rapide qui évite de refaire un calcul ou une requête déjà faits."
       ],
-      "fact": "Sans lui, l'IDE ne connaît pas tes propriétés personnalisées."
+      "fact": "Sans expiration ni invalidation, elle sert des données périmées."
     },
     {
       "number": 18,
       "dir": "across",
-      "row": 16,
-      "col": 3,
-      "answer": "EXCLUDE",
-      "clue": "`@SpringBootApplication(___ = X.class)` : écarte une auto-configuration.",
+      "row": 9,
+      "col": 4,
+      "answer": "PINNING",
+      "clue": "Figer une version précise de dépendance, au lieu de la laisser au BOM",
       "alt": [
-        "`spring.autoconfigure.___=...` : liste des configurations à ne pas appliquer."
+        "Choisir une version précise pour éviter une mise à jour surprise"
       ],
-      "fact": "Utile pour un test sans base de données, alors que JPA est présent."
+      "fact": "Un BOM fournit des versions compatibles, qu'on peut surcharger ponctuellement."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "WEB",
+      "clue": "Starter `spring-boot-starter-___` qui embarque Tomcat et Spring MVC",
+      "alt": [
+        "Sans lui, Boot ne démarre pas de serveur HTTP intégré par défaut"
+      ],
+      "fact": "Un starter regroupe des dépendances compatibles, pour éviter de les choisir une à une."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 12,
+      "col": 7,
+      "answer": "THREAD",
+      "clue": "Fil d'exécution : `@Async` en lance un autre pour ne pas bloquer l'appelant.",
+      "alt": [
+        "`new ___(() -> ...).start()` : crée un fil qui tourne en parallèle."
+      ],
+      "fact": "Plusieurs fils partagent la même mémoire : d'où les conflits d'accès."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "MONO",
+      "clue": "Type réactif qui émet zéro ou une valeur, puis se termine : `___<Chat>`.",
+      "alt": [
+        "Équivalent réactif d'un `Optional` asynchrone : une valeur à venir, ou aucune."
+      ],
+      "fact": "Rien ne se passe tant qu'on ne s'y abonne pas."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 5,
+      "answer": "PROFILER",
+      "clue": "Outil d'échantillonnage CPU de la JVM, cité comme `async-___`",
+      "alt": [
+        "Mesure où le processeur passe son temps, sans modifier le code"
+      ],
+      "fact": "Il échantillonne régulièrement la pile d'appels pour trouver le code coûteux."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 5,
+      "answer": "STARTING",
+      "clue": "Hook de SpringApplicationRunListener appelé en tout premier : `void ___(...)`",
+      "alt": [
+        "Premier point d'extension du lancement, avant la création de tout bean"
+      ],
+      "fact": "Le premier événement du lancement est publié avant la création du moindre bean."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "TRACEID",
+      "clue": "Identifiant de requête propagé dans les logs, affiché par `%X{___}`",
+      "alt": [
+        "Clé de contexte de log qui suit une requête entre plusieurs services"
+      ],
+      "fact": "Micrometer Tracing ajoute automatiquement cet identifiant aux lignes de log."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "LOADER",
+      "clue": "Package qui charge les classes d'un jar : `org.springframework.boot.___.launch`",
+      "alt": [
+        "Mécanisme qui permet de lancer un jar Boot avec ses dépendances imbriquées"
+      ],
+      "fact": "Un jar exécutable Boot embarque ses bibliothèques dans un dossier BOOT-INF."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 7,
-      "answer": "FAILURE",
-      "clue": "Au démarrage raté, un analyseur de cette cause affiche « Description » puis « Action ».",
+      "col": 5,
+      "answer": "BEANS",
+      "clue": "Élément racine d'une configuration XML Spring : `<___>`",
       "alt": [
-        "Rapport qui suit un démarrage raté : le problème, puis quoi faire."
+        "Le fichier XML déclare chaque composant géré par le conteneur Spring"
       ],
-      "fact": "Boot convertit les erreurs courantes (port occupé, bean manquant) en message lisible."
+      "fact": "La configuration XML reste possible dans Spring, même si les annotations dominent."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
+      "col": 7,
+      "answer": "BEARER",
+      "clue": "Type d'authentification d'en-tête HTTP : `Authorization: ___ eyJhbGci...`",
+      "alt": [
+        "Jeton envoyé à chaque requête, sans cookie de session"
+      ],
+      "fact": "Ce jeton est souvent un JWT, signé pour être vérifié par le serveur."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "INIT",
+      "clue": "Étape qui suit l'injection et précède l'usage : `@PostConstruct` la marque.",
+      "alt": [
+        "Le bean a reçu ses dépendances et prépare son état avant d'être servi."
+      ],
+      "fact": "Elle ne s'exécute qu'une fois par bean, quand toutes ses dépendances sont déjà là."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 10,
+      "answer": "SLO",
+      "clue": "Objectif de niveau de service, configuré via `management.metrics.distribution.___`",
+      "alt": [
+        "Seuil de fiabilité mesuré, exprimé en pourcentage de requêtes réussies"
+      ],
+      "fact": "Un objectif de niveau de service fixe un seuil à respecter, souvent sur plusieurs semaines."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "SANDBOX",
+      "clue": "Environnement isolé qui limite les actions d'un code non fiable",
+      "alt": [
+        "Bac à sable : on y exécute du code sans risque pour le système hôte"
+      ],
+      "fact": "Java a longtemps proposé un gestionnaire de sécurité pour limiter les actions d'un code."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 3,
       "col": 11,
       "answer": "RUNNER",
       "clue": "`CommandLine___` : interface dont `run(args)` s'exécute juste après le démarrage.",
@@ -172,100 +316,124 @@
       "fact": "`ApplicationRunner` est son cousin : il reçoit les arguments déjà analysés."
     },
     {
-      "number": 5,
-      "dir": "down",
-      "row": 2,
-      "col": 9,
-      "answer": "DEBUG",
-      "clue": "`--___` : option de lancement qui affiche le rapport d'auto-configuration.",
-      "alt": [
-        "Niveau de journal plus bavard que `info`, mais moins que `trace`."
-      ],
-      "fact": "Le rapport s'appelle « Conditions Evaluation Report » et liste positive et negative matches."
-    },
-    {
-      "number": 6,
-      "dir": "down",
-      "row": 4,
-      "col": 0,
-      "answer": "CLASSPATH",
-      "clue": "`ClassNotFoundException` au lancement : un jar manque sur ce chemin de classes.",
-      "alt": [
-        "Liste des jars et dossiers où la JVM cherche les classes au lancement."
-      ],
-      "fact": "Un starter ajoute des jars à ce chemin : c'est ce qui déclenche l'auto-configuration."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 4,
-      "col": 4,
-      "answer": "RELAXED",
-      "clue": "Règles souples : `MAIL_HOST`, `mail.host` et `mail-host` sont reconnus comme la même clé.",
-      "alt": [
-        "Variable `SERVER_PORT` : elle remplace `server.port` grâce à ces règles de liaison."
-      ],
-      "fact": "Dans les fichiers, la forme `mail-host` est la recommandée."
-    },
-    {
-      "number": 9,
+      "number": 12,
       "dir": "down",
       "row": 5,
-      "col": 2,
-      "answer": "SPRING",
-      "clue": "`META-INF/___.factories` : fichier historique qui listait les configurations à charger.",
+      "col": 1,
+      "answer": "EXCLUDE",
+      "clue": "`@SpringBootApplication(___ = X.class)` : écarte une auto-configuration.",
       "alt": [
-        "`AutoConfiguration.imports` l'a remplacé pour l'auto-configuration depuis Boot 2.7."
+        "`spring.autoconfigure.___=...` : liste des configurations à ne pas appliquer."
       ],
-      "fact": "Le fichier existe toujours pour d'autres extensions, mais plus pour les auto-configurations."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 7,
-      "col": 10,
-      "answer": "PORT",
-      "clue": "`server.___=0` : choisit un numéro libre au hasard, pratique pour les tests.",
-      "alt": [
-        "Numéro d'entrée du serveur : 8080 tant qu'on ne le change pas."
-      ],
-      "fact": "Avec le numéro 0, le test lit le vrai numéro choisi grâce à `@LocalServerPort`."
-    },
-    {
-      "number": 13,
-      "dir": "down",
-      "row": 10,
-      "col": 11,
-      "answer": "STARTUP",
-      "clue": "`Started DemoApplication in 1.9 seconds` : la ligne qui annonce la fin de cette phase.",
-      "alt": [
-        "Phase où le conteneur crée ses singletons : plus il y en a, plus elle dure."
-      ],
-      "fact": "`spring.main.lazy-initialization=true` la raccourcit, au prix d'erreurs tardives."
+      "fact": "Utile pour un test sans base de données, alors que JPA est présent."
     },
     {
       "number": 14,
       "dir": "down",
-      "row": 11,
-      "col": 3,
-      "answer": "SOURCE",
-      "clue": "Origine d'une valeur de configuration : fichier, variable d'environnement, argument.",
+      "row": 6,
+      "col": 5,
+      "answer": "ADVISOR",
+      "clue": "Associe un pointcut à un advice dans AOP : `DefaultPointcut___`",
       "alt": [
-        "Le point d'accès `/actuator/env` indique de laquelle vient chaque propriété."
+        "Objet AOP qui combine une règle de sélection avec un comportement"
       ],
-      "fact": "Actuator peut montrer laquelle a fourni la valeur finale."
+      "fact": "Spring AOP n'intercepte un appel qu'en passant par le proxy du bean."
     },
     {
       "number": 16,
       "dir": "down",
-      "row": 12,
-      "col": 9,
-      "answer": "ORDRE",
-      "clue": "Dans quel ... les sources s'appliquent : la ligne de commande passe devant le fichier.",
+      "row": 7,
+      "col": 7,
+      "answer": "CONDITIONAL",
+      "clue": "`@___OnClass(DataSource.class)` : la config ne s'active que si cette classe est présente.",
       "alt": [
-        "`@Order(1)` règle cette priorité entre deux composants du même type."
+        "`@___OnMissingBean` : ne s'applique que si tu n'as pas défini le bean toi-même."
       ],
-      "fact": "Une variable d'environnement prime sur `application.properties`."
+      "fact": "C'est ce qui laisse ta propre configuration prendre le pas sur celle de Boot."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 7,
+      "col": 9,
+      "answer": "CONSTRAINT",
+      "clue": "Méta-annotation liant une règle de validation à sa classe : `@___(validatedBy=...)`",
+      "alt": [
+        "Restriction posée sur un champ, comme @NotNull ou @Size"
+      ],
+      "fact": "Bean Validation vérifie les contraintes déclarées sur les champs et paramètres."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 11,
+      "answer": "IMAGE",
+      "clue": "Goal Maven qui crée un conteneur : `mvn spring-boot:build-___`",
+      "alt": [
+        "Construit un conteneur sans Dockerfile, grâce aux buildpacks"
+      ],
+      "fact": "Par défaut, le conteneur est construit avec des buildpacks, sans Dockerfile."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 0,
+      "answer": "WARMUP",
+      "clue": "Période où les premières requêtes sont lentes, le temps que la JVM optimise",
+      "alt": [
+        "Le compilateur à la volée génère du code natif pour les méthodes fréquentes"
+      ],
+      "fact": "Le JIT compile les méthodes fréquentes, ce qui accélère l'application après un temps."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 11,
+      "col": 2,
+      "answer": "BOUND",
+      "clue": "Se dit d'une propriété de configuration liée à un objet Java typé",
+      "alt": [
+        "Valeurs lues au démarrage et affectées à une classe annotée"
+      ],
+      "fact": "Les propriétés se lient par préfixe, par exemple app.* vers une classe dédiée."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 14,
+      "col": 12,
+      "answer": "REGEX",
+      "clue": "Langage de motifs qui décrit une forme de texte, pour valider un champ",
+      "alt": [
+        "Motif écrit en symboles, qui sert à chercher ou valider une chaîne"
+      ],
+      "fact": "Un motif mal conçu peut mettre un temps énorme sur une entrée malveillante."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 16,
+      "col": 3,
+      "answer": "MDC",
+      "clue": "Classe SLF4J qui stocke des clés par thread : `___.put(\"user\", id)`",
+      "alt": [
+        "Contexte de diagnostic attaché au thread courant, affiché dans les logs"
+      ],
+      "fact": "Les valeurs posées dans ce contexte restent liées au thread qui les a créées."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 16,
+      "col": 5,
+      "answer": "SPI",
+      "clue": "Mécanisme Java de fournisseurs, découvert par ServiceLoader via META-INF/services",
+      "alt": [
+        "Point d'extension : l'implémentation est chargée sans être codée en dur"
+      ],
+      "fact": "Un fichier listé dans META-INF/services indique l'implémentation à charger."
     }
   ]
 }

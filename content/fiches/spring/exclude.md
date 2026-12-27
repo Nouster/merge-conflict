@@ -2,7 +2,7 @@
 mot: EXCLUDE
 titre: exclude
 niveau: 3
-voir_aussi: [AUTOCONFIG, CONDITIONAL, CLASSPATH]
+voir_aussi: [CONDITIONAL]
 docs:
   - titre: Spring Boot – Disabling Specific Auto-configuration Classes
     url: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html#using.auto-configuration.disabling-specific

@@ -2,7 +2,7 @@
 mot: DESTROY
 titre: Destroy
 niveau: 2
-voir_aussi: [CYCLE, CONTEXTE, LAZY]
+voir_aussi: [CYCLE, LAZY]
 docs:
   - titre: Spring Framework – Lifecycle Callbacks
     url: https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html

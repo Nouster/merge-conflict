@@ -2,7 +2,7 @@
 mot: FACTORY
 titre: Factory
 niveau: 2
-voir_aussi: [BEAN, CONFIGURATION, CONTEXTE]
+voir_aussi: [BEAN]
 docs:
   - titre: Spring Framework – The IoC Container
     url: https://docs.spring.io/spring-framework/reference/core/beans/introduction.html

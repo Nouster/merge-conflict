@@ -2,7 +2,7 @@
 mot: SCHEDULED
 titre: "@Scheduled"
 niveau: 3
-voir_aussi: [ASYNC, EXECUTOR, EVENT]
+voir_aussi: [EXECUTOR, EVENT]
 docs:
   - titre: Spring Framework – The @Scheduled annotation
     url: https://docs.spring.io/spring-framework/reference/integration/scheduling.html#scheduling-annotation-support-scheduled

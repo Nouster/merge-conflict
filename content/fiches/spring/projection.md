@@ -2,7 +2,7 @@
 mot: PROJECTION
 titre: Projection
 niveau: 2
-voir_aussi: [ENTITY, REPOSITORY, JPQL]
+voir_aussi: [ENTITY, JPQL]
 docs:
   - titre: Spring Data JPA – Projections
     url: https://docs.spring.io/spring-data/jpa/reference/repositories/projections.html

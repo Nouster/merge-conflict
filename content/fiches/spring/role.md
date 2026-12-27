@@ -2,7 +2,7 @@
 mot: ROLE
 titre: Rôle
 niveau: 2
-voir_aussi: [PRINCIPAL, AUTHORITY, ENDPOINT]
+voir_aussi: [ENDPOINT]
 docs:
   - titre: Spring Security – Authorization
     url: https://docs.spring.io/spring-security/reference/servlet/authorization/index.html

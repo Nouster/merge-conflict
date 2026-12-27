@@ -2,7 +2,7 @@
 mot: DEVTOOLS
 titre: DevTools
 niveau: 1
-voir_aussi: [STARTER, MAVEN, APPLICATION]
+voir_aussi: [MAVEN]
 docs:
   - titre: Spring Boot – Developer Tools
     url: https://docs.spring.io/spring-boot/reference/using/devtools.html
