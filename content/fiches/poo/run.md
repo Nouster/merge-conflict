@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Exécuter un programme, c'est **le faire tourner** : la JVM charge le bytecode et appelle `main`.
+Exécuter un programme, c'est **le faire tourner** : la JVM charge le bytecode et appelle `main`. `run` est aussi la **méthode de `Runnable`** qui contient une tâche : `Thread.start` la lance dans un nouveau fil, un appel direct reste dans le fil courant.
 
 ## Analogie
 

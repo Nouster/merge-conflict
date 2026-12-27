@@ -16,7 +16,7 @@
       "alt": [
         "Langage déclaratif de HashiCorp, partagé par Terraform et Packer."
       ],
-      "fact": "Il propose aussi des fonctions comme `cidrsubnet` ou `lookup`."
+      "fact": "Terraform y ajoute ses fonctions, comme `cidrsubnet` ou `lookup`."
     },
     {
       "answer": "CPU",
@@ -78,13 +78,13 @@
       "answer": "PLAY",
       "clue": "Partie d'un playbook qui associe un groupe de machines à des tâches.",
       "alt": [
-        "`- hosts: web` suivi de `tasks:` en forme un."
+        "Ce que forment, dans un playbook, `- hosts: web` et ses `tasks:`."
       ],
       "fact": "Un même fichier peut en enchaîner plusieurs : la base de données, puis le web."
     },
     {
       "answer": "UMASK",
-      "clue": "Masque qui retire des droits aux fichiers au moment de leur création.",
+      "clue": "Réglage du shell qui retire des droits aux fichiers dès leur création.",
       "alt": [
         "`___ 022` : les nouveaux fichiers naissent en 644."
       ],
@@ -126,7 +126,7 @@
       "answer": "GITLAB",
       "clue": "Forge qui sait héberger l'état Terraform, via un backend `http`.",
       "alt": [
-        "Forge au logo de renard, avec pipelines CI intégrés."
+        "Forge au logo de tanuki, avec pipelines CI intégrés."
       ],
       "fact": "Son état géré verrouille aussi les exécutions simultanées."
     },
@@ -144,9 +144,9 @@
     },
     {
       "answer": "NULLABLE",
-      "clue": "`___ = false` : la variable refuse la valeur `null`.",
+      "clue": "`___ = false` : interdire à la variable de recevoir un vide explicite.",
       "alt": [
-        "Option d'une variable qui interdit qu'on lui passe une valeur nulle."
+        "Option d'une variable : à `false`, l'appelant ne peut pas lui imposer le vide."
       ],
       "fact": "Avec elle à faux, passer `null` remet la valeur par défaut."
     },
@@ -198,7 +198,7 @@
       "answer": "CENTOS",
       "clue": "Distribution communautaire et gratuite, longtemps copie conforme de RHEL.",
       "alt": [
-        "`ansible_facts['distribution'] == \"___\"` : ni « RedHat » ni « Debian »."
+        "`ansible_facts['distribution'] == \"___\"` : le dérivé de RHEL passé à « Stream »."
       ],
       "fact": "Sa version Stream précède désormais RHEL au lieu de le suivre."
     },
@@ -214,7 +214,7 @@
       "answer": "ATHENA",
       "clue": "Service AWS qui interroge en SQL des fichiers posés dans S3.",
       "alt": [
-        "`resource \"aws____workgroup\"` : des requêtes sans serveur sur un lac de données."
+        "`resource \"aws_____workgroup\"` : des requêtes sans serveur sur un lac de données."
       ],
       "fact": "La facture suit les données lues : compresser et partitionner la réduit."
     },
@@ -254,7 +254,7 @@
       "answer": "APTGET",
       "clue": "Commande Debian aux deux mots liés par un tiret, préférée dans les scripts.",
       "alt": [
-        "Ancêtre d'`apt`, suivi de `update` puis `install -y` dans un Dockerfile."
+        "La commande à deux mots, avant `update` puis `install -y`, d'un Dockerfile Debian."
       ],
       "fact": "La sortie d'`apt` peut changer : pour les scripts, Debian conseille celle-ci."
     },

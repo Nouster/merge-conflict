@@ -206,7 +206,7 @@
       "answer": "CRUD",
       "clue": "Les quatre opérations de base sur des données : créer, lire, mettre à jour, supprimer.",
       "alt": [
-        "`POST` crée, `GET` lit, `PUT` modifie, `DELETE` supprime : à ces quatre actions."
+        "`POST`, `GET`, `PUT`, `DELETE` : les quatre actions que ce sigle résume."
       ],
       "fact": "Un écran de gestion (liste, formulaire, suppression) n'est le plus souvent que ces quatre actions."
     },

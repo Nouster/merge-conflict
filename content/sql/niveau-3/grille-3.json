@@ -28,9 +28,9 @@
     },
     {
       "answer": "ATOMICITY",
-      "clue": "`BEGIN;\n-- débit OK, crédit en erreur\nROLLBACK; -- A de ACID = ___`",
+      "clue": "`ROLLBACK;\n-- A de ACID, en anglais : ___`",
       "alt": [
-        "`# tout ou rien\nACID: A = ___`"
+        "`# all or nothing\nACID: A = ___`"
       ],
       "fact": "Elle empêche qu'un virement débite un compte sans créditer l'autre."
     },
@@ -48,7 +48,7 @@
       "alt": [
         "`___ TO SAVEPOINT s1;`"
       ],
-      "fact": "Après une erreur dans PostgreSQL, c'est la seule sortie de la transaction."
+      "fact": "Après une erreur dans PostgreSQL, il faut annuler, au moins jusqu'à un point de reprise."
     },
     {
       "answer": "HINT",
@@ -56,7 +56,7 @@
       "alt": [
         "`ERROR: column \"Nom\" does not exist\n___: Perhaps you meant \"nom\".`"
       ],
-      "fact": "PostgreSQL n'a pas d'indications au plan dans son cœur, contrairement à Oracle."
+      "fact": "Sans extension, PostgreSQL ignore ces directives, contrairement à Oracle."
     },
     {
       "answer": "CLUSTER",
@@ -84,7 +84,7 @@
     },
     {
       "answer": "DIAGRAM",
-      "clue": "`erDiagram\n  CLIENT ||--o{ COMMANDE : passe\n-- un ___ Mermaid`",
+      "clue": "`CLIENT ||--o{ COMMANDE : passe\n-- Mermaid : un ER ___`",
       "alt": [
         "`# dbdiagram.io\nexport: ER ___`"
       ],
@@ -132,7 +132,7 @@
     },
     {
       "answer": "DEFINER",
-      "clue": "`CREATE FUNCTION f() …\nSECURITY ___;`",
+      "clue": "`CREATE FUNCTION f() …\nSECURITY ___;\n-- droits du propriétaire`",
       "alt": [
         "`CREATE ___='app'@'%' VIEW v AS …`"
       ],
@@ -150,7 +150,7 @@
       "answer": "HASH",
       "clue": "`___ Join\n  Cond: (a.id = b.a_id)`",
       "alt": [
-        "`PARTITION BY ___ (client_id)`"
+        "`PARTITION BY ___ (client_id);\n-- WITH (MODULUS 4, REMAINDER 0)`"
       ],
       "fact": "Il sert l'égalité, pas les comparaisons d'ordre."
     },
@@ -166,7 +166,7 @@
       "answer": "LATCH",
       "clue": "`# SQL Server\nwait_type: PAGE____EX`",
       "alt": [
-        "`___: verrou court en mémoire,\n# pas un verrou de transaction`"
+        "`SELECT * FROM sys.dm_os_____stats;\n-- verrous courts en mémoire`"
       ],
       "fact": "Il protège une page en mémoire, le temps d'une lecture ou écriture."
     },
@@ -238,7 +238,7 @@
       "answer": "THETA",
       "clue": "`# jointure avec <, >, <>\n___-join : a.prix < b.prix`",
       "alt": [
-        "`σθ : R ⋈θ S  -- ___ join`"
+        "`R ⋈ (R.a < S.b) S  -- ___ join`"
       ],
       "fact": "L'égalité n'en est qu'un cas particulier."
     },
@@ -248,7 +248,7 @@
       "alt": [
         "`___;  -- synonyme PG de ROLLBACK`"
       ],
-      "fact": "PostgreSQL l'accepte comme équivalent de ROLLBACK."
+      "fact": "Héritage historique de PostgreSQL : le standard SQL ne connaît que ROLLBACK."
     },
     {
       "answer": "FIND",

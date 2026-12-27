@@ -6,7 +6,7 @@
   "seed": 1,
   "mystery": {
     "answer": "FLAKY",
-    "clue": "`1 ___, 41 passed` : Playwright a dû rejouer un test pour le voir vert.",
+    "clue": "Résumé Playwright `1 ___, 41 passed` : quel mot désigne le test qui hésite ?",
     "fact": "Un test instable est pire qu'un test absent quand l'équipe prend l'habitude d'ignorer le rouge."
   },
   "words": [
@@ -18,7 +18,7 @@
     {"answer": "FORK", "clue": "`<___Count>4</___Count>` : Surefire lance quatre JVM de test.", "alt": ["Gradle : `___Every = 1` recrée une JVM après chaque classe de test."], "fact": "Des JVM séparées isolent les champs statiques, mais pas la base de données ni les fichiers."},
     {"answer": "SELECTOR", "clue": "`await page.waitFor___('.toast');` : patienter jusqu'à l'élément du DOM.", "alt": ["`page.$eval(___, el => el.textContent)` : le 1er argument, par exemple `'#total'`."], "fact": "Un chemin CSS qui dépend de la mise en page casse au moindre changement de style."},
     {"answer": "ZONE", "clue": "`Clock.fixed(instant, ___Id.of(\"UTC\"))` : figer aussi le fuseau.", "alt": ["`LocalDate.now(___Id.of(\"Europe/Paris\"))` : un fuseau explicite, pas celui de la CI."], "fact": "Un serveur d'intégration est souvent réglé sur UTC, contrairement au poste du développeur."},
-    {"answer": "STALL", "clue": "`> :test 87% EXECUTING, build ___ed: no output for 20 min`", "alt": ["`WARN download ___ed, retrying` : le téléchargement des navigateurs n'avance plus."], "fact": "Un délai maximal par étape évite qu'un job bloqué occupe un runner pendant des heures."},
+    {"answer": "STALL", "clue": "`> :test 87% EXECUTING` depuis 20 min sans une ligne : le build est « ___ed ».", "alt": ["`WARN download ___ed` : plus aucun octet depuis 5 min, sans erreur ni abandon."], "fact": "Un délai maximal par étape évite qu'un job bloqué occupe un runner pendant des heures."},
     {"answer": "LENIENT", "clue": "`___().when(repo.byId(1)).thenReturn(ada);` : pas d'`UnnecessaryStubbingException`.", "alt": ["`@MockitoSettings(strictness = Strictness.___)` : tolérer les stubs inutilisés."], "fact": "Mockito permet d'assouplir un seul stubbing, ce qui évite de relâcher toute la classe."},
     {"answer": "FITNESS", "clue": "ArchUnit en CI : une règle qui protège l'architecture est une « ___ function ».", "alt": ["`// ___ function : p95 < 200 ms, vérifié à chaque build` (architecture évolutive)"], "fact": "L'expression vient des algorithmes génétiques, où elle note la qualité d'une solution."},
     {"answer": "SERIALIZER", "clue": "`expect.addSnapshot___(masqueDates);` : stabiliser les snapshots Jest.", "alt": ["`class DateIso extends Std___<Instant>` : figer le format JSON des dates avec Jackson."], "fact": "Remplacer les identifiants et les dates à l'écriture d'un snapshot évite des différences à chaque exécution."},
@@ -32,7 +32,7 @@
     {"answer": "ROW", "clue": "`expected 1 ___ but found 2` : la table n'a pas été nettoyée après le test.", "alt": ["`page.getByRole('___', { name: 'Ada' })` : cibler une ligne de tableau."], "fact": "Sans ORDER BY, une base ne garantit pas l'ordre des lignes renvoyées."},
     {"answer": "SATURATION", "clue": "SRE de Google, quatre signaux dorés : latency, traffic, errors et ___.", "alt": ["`Connection is not available` sous charge : symptôme de ___ du pool."], "fact": "La latence grimpe souvent bien avant qu'une ressource soit occupée à cent pour cent."},
     {"answer": "HASSIZE", "clue": "`assertThat(liste).___(3);` : AssertJ exige trois éléments.", "alt": ["Hamcrest : `assertThat(users, ___(2));`"], "fact": "Cette assertion affiche le contenu de la collection en cas d'échec, pas seulement un nombre."},
-    {"answer": "NANOS", "clue": "`System.___Time()` : mesurer une durée sans craindre un réglage de l'horloge.", "alt": ["`Duration.ofMillis(1).to___()` vaut `1_000_000`."], "fact": "La valeur brute de ce compteur Java n'a pas de sens seule : seule la différence compte."},
+    {"answer": "NANOS", "clue": "`ChronoUnit.___.between(t0, t1)` : compter un écart en milliardièmes de seconde.", "alt": ["`Duration.ofMillis(1).to___()` vaut `1_000_000`."], "fact": "La valeur brute de ce compteur Java n'a pas de sens seule : seule la différence compte."},
     {"answer": "STEPOVER", "clue": "VS Code, touche F10 : commande `workbench.action.debug.___`.", "alt": ["`Debugger.___` (DevTools) : avancer sans entrer dans la fonction appelée."], "fact": "Un point d'arrêt placé dans la fonction survolée interrompt quand même l'exécution."},
     {"answer": "OFFSET", "clue": "`SELECT * FROM t ORDER BY id LIMIT 10 ___ 20;`", "alt": ["`kafka-consumer-groups --reset-___s --to-earliest` : rejouer les messages."], "fact": "Une pagination par décalage saute ou répète des lignes si des données arrivent entre deux pages."},
     {"answer": "HOST", "clue": "`could not translate ___ name \"db\"` : le test ne joint pas la base.", "alt": ["`postgres.get___()` : Testcontainers donne l'adresse où joindre la base."], "fact": "Avec Docker, l'adresse d'un conteneur change selon la machine : mieux vaut la demander que la coder."},

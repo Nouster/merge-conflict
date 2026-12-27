@@ -20,7 +20,7 @@
     },
     {
       "answer": "SUBTOTAL",
-      "clue": "Somme partielle d'un groupe, avant le total général.",
+      "clue": "En anglais, la somme partielle d'un seul groupe, avant la somme globale.",
       "alt": [
         "`GROUPING()` repère une ligne de ___."
       ],
@@ -60,7 +60,7 @@
     },
     {
       "answer": "SIDE",
-      "clue": "Côté d'une jointure ; l'un des deux est dit « nullable ».",
+      "clue": "En anglais, le « côté » d'une jointure ; l'un des deux peut être « nullable ».",
       "alt": [
         "`build ___` d'un `Hash Join`."
       ],
@@ -102,7 +102,7 @@
       "answer": "TOCHAR",
       "clue": "Nom sans tiret de la fonction qui met une date en texte.",
       "alt": [
-        "`TO_CHAR` sans le tiret bas : ___."
+        "`___(now(), 'DD/MM/YYYY')`, écrit sans tiret bas."
       ],
       "fact": "Elle sert à l'affichage ; gardez les types dates pour les calculs."
     },
@@ -128,7 +128,7 @@
       "alt": [
         "`ON DELETE` agit quand la ligne ___ disparaît."
       ],
-      "fact": "Une table peut être son propre modèle parent, comme pour des catégories."
+      "fact": "Une table peut être sa propre table parente, comme pour des catégories."
     },
     {
       "answer": "REGEXP",
@@ -140,7 +140,7 @@
     },
     {
       "answer": "BUCKET",
-      "clue": "Paquet dans lequel on range des valeurs d'une même tranche.",
+      "clue": "En anglais, le « seau » où l'on range des valeurs d'une même tranche.",
       "alt": [
         "`width____(age, 0, 100, 10)`"
       ],
@@ -160,7 +160,7 @@
       "alt": [
         "`ALTER TABLE t ___ TO app;`"
       ],
-      "fact": "Seul lui, ou un superutilisateur, peut supprimer l'objet."
+      "fact": "Pour une table PostgreSQL, le propriétaire du schéma peut aussi la supprimer."
     },
     {
       "answer": "EXTRACT",
@@ -172,7 +172,7 @@
     },
     {
       "answer": "NOW",
-      "clue": "Fonction qui donne l'instant du début de la transaction.",
+      "clue": "Fonction PostgreSQL qui donne l'instant du début de la transaction.",
       "alt": [
         "`SELECT ___();`"
       ],
@@ -182,7 +182,7 @@
       "answer": "AUDIT",
       "clue": "Trace de qui a fait quoi et quand sur les données.",
       "alt": [
-        "`pg____.log = 'write'`"
+        "`pg___.log = 'write'`"
       ],
       "fact": "Ce journal doit être protégé de ceux qu'il surveille."
     },
@@ -206,7 +206,7 @@
       "answer": "STRINGAGG",
       "clue": "Nom sans tiret de l'agrégat qui colle des textes avec un séparateur.",
       "alt": [
-        "`STRING_AGG(nom, ', ')` sans `_` : ___."
+        "`___(nom, ', ')` sur un groupe, écrit sans tiret bas."
       ],
       "fact": "MySQL offre GROUP_CONCAT pour le même résultat."
     },
@@ -222,7 +222,7 @@
       "answer": "TUPLE",
       "clue": "Nom théorique d'une ligne.",
       "alt": [
-        "`dead ___s` : visibles dans `pg_stat`."
+        "`dead ___s` : versions mortes comptées dans `pg_stat_user_tables`."
       ],
       "fact": "PostgreSQL garde les anciennes versions jusqu'au passage de VACUUM."
     },

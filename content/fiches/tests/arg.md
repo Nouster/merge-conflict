@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **arg** est **une valeur transmise à une fonction** au moment de l'appel. Avec `page.evaluate`, c'est le seul moyen de passer une donnée du test à la page.
+Un **arg** est **une valeur transmise à une fonction** au moment de l'appel. Avec `page.evaluate`, c'est ainsi qu'une donnée du test parvient à la fonction exécutée dans la page.
 
 ## Analogie
 

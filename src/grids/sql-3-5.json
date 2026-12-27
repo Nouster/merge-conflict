@@ -80,9 +80,9 @@
       "answer": "ASSOCIATE",
       "clue": "`# Oracle\n___ STATISTICS WITH FUNCTIONS f …`",
       "alt": [
-        "`# table d'___ entre deux tables\netudiant_cours`"
+        "`-- Oracle : coût d'une fonction\n___ STATISTICS WITH FUNCTIONS f\nDEFAULT COST (10, 5, 0);`"
       ],
-      "fact": "La table de liaison devient une entité dès qu'elle porte ses attributs."
+      "fact": "Oracle permet ainsi d'indiquer à l'optimiseur ce que coûte une fonction."
     },
     {
       "number": 7,
@@ -90,7 +90,7 @@
       "row": 3,
       "col": 2,
       "answer": "NESTLOOP",
-      "clue": "`SET enable____ = off;\n-- coupe les Nested Loop`",
+      "clue": "`SET enable____ = off;\n-- coupe les boucles imbriquées`",
       "alt": [
         "`enable_hashjoin, enable____,\nenable_mergejoin`"
       ],
@@ -152,7 +152,7 @@
       "answer": "SYSTEM",
       "clue": "`ALTER ___ SET work_mem = '64MB';`",
       "alt": [
-        "`pg____ : tables internes`"
+        "`pg_catalog\n-- les ___ catalogs : tables internes`"
       ],
       "fact": "Les valeurs écrites ainsi vont dans postgresql.auto.conf."
     },
@@ -174,7 +174,7 @@
       "row": 13,
       "col": 0,
       "answer": "CAP",
-      "clue": "`___ theorem: C, A ou P en moins`",
+      "clue": "`-- Brewer, systèmes distribués\n___ theorem`",
       "alt": [
         "`# partition réseau : choisir\n# cohérence ou disponibilité = ___`"
       ],
@@ -186,7 +186,7 @@
       "row": 13,
       "col": 7,
       "answer": "REGION",
-      "clue": "`aws rds create-db-instance\n--source-___ eu-west-3`",
+      "clue": "`aws rds\ncreate-db-instance-read-replica\n--source-___ eu-west-3`",
       "alt": [
         "`primary: eu-west-1\n# copie dans une autre ___`"
       ],
@@ -236,7 +236,7 @@
       "answer": "EXCLUSIVE",
       "clue": "`LOCK TABLE t IN ACCESS ___ MODE;`",
       "alt": [
-        "`mode: RowExclusiveLock\n-- variante la plus forte : Access___`"
+        "`-- pg_locks : bloque même les SELECT\nmode: Access___Lock`"
       ],
       "fact": "La forme la plus forte bloque même les lectures, comme un DROP."
     },
@@ -306,9 +306,9 @@
       "row": 3,
       "col": 3,
       "answer": "ESTIMATE",
-      "clue": "`rows=100 (actual rows=5000)\n-- mauvaise ___`",
+      "clue": "`rows=100 (actual rows=5000)\n-- bad row ___`",
       "alt": [
-        "`SELECT reltuples FROM pg_class;\n-- nombre approché : un ___`"
+        "`SELECT reltuples FROM pg_class;\n-- approximate row count: an ___`"
       ],
       "fact": "Des erreurs d'estimation mènent aux plans les plus lents."
     },
@@ -320,7 +320,7 @@
       "answer": "ORPHAN",
       "clue": "`DELETE FROM cmd WHERE NOT EXISTS\n(SELECT 1 FROM client …) -- ___s`",
       "alt": [
-        "`pt-online : « ___ rows » trouvées`"
+        "`# contrôle d'intégrité\n12 « ___ rows » : client absent`"
       ],
       "fact": "Une clé étrangère les empêche de naître."
     },
@@ -438,9 +438,9 @@
       "row": 15,
       "col": 6,
       "answer": "PAIR",
-      "clue": "`# Cassandra / Redis\nclé-valeur : une ___ par entrée`",
+      "clue": "`# Cassandra / Redis\nkey-value ___ : une par entrée`",
       "alt": [
-        "`-- self join : chaque ___ d'élèves\nON a.id < b.id`"
+        "`-- self join : each ___ of students\nON a.id < b.id`"
       ],
       "fact": "La condition a.id < b.id évite de compter deux fois le même couple."
     }

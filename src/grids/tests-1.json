@@ -87,7 +87,7 @@
       "answer": "STUB",
       "clue": "Doublure qui renvoie des réponses préparées, sans rien vérifier.",
       "alt": [
-        "Faux dépôt écrit pour qu'un test reçoive toujours une liste vide."
+        "Doublure de dépôt qui répond toujours par une liste vide préparée, sans aucune logique."
       ],
       "fact": "En anglais, ce mot désigne aussi un talon ou un moignon : un petit bout qui tient la place du tout.",
       "confusion": {

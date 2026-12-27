@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Une **branche release** **prépare une version** : on la fige, on n'y corrige que des bugs, puis on la **fusionne dans `main`** et on la **tague**. `develop` continue d'avancer sans la gêner.
+Une **release** est une **version publiée** d'un logiciel, avec ses notes. Certaines équipes la préparent sur une **branche release** : on la fige, on n'y corrige que des bugs, puis on la fusionne dans `main` et on la **tague**.
 
 ## Analogie
 

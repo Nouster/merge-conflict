@@ -92,7 +92,7 @@
     },
     {
       "answer": "UNKNOWN",
-      "clue": "`(known after apply)` : en anglais, Terraform parle d'une valeur « ___ ».",
+      "clue": "Valeur qui n'existera qu'après l'`apply` : en anglais, Terraform la dit « ___ ».",
       "alt": [
         "`count = length(aws_instance.web.id)` échoue au plan : cette valeur est encore « ___ »."
       ],
@@ -126,7 +126,7 @@
       "answer": "NAT",
       "clue": "Il laisse un sous-réseau privé sortir vers Internet sans être joignable de l'extérieur.",
       "alt": [
-        "`resource \"aws_____gateway\" \"sortie\"`"
+        "`resource \"aws_____gateway\" \"sortie\"` : sortie Internet d'un sous-réseau privé."
       ],
       "fact": "La passerelle managée d'AWS est facturée à l'heure et au volume traité."
     },
@@ -180,7 +180,7 @@
     },
     {
       "answer": "HTTPAPI",
-      "clue": "`ansible_connection: ansible.netcommon.___`",
+      "clue": "`ansible_connection: ansible.netcommon.___` : piloter un équipement par son API web.",
       "alt": [
         "Connexion Ansible qui pilote un équipement réseau par son API web, et non par SSH."
       ],
@@ -188,7 +188,7 @@
     },
     {
       "answer": "ACM",
-      "clue": "`resource \"aws_____certificate\" \"site\"`",
+      "clue": "`resource \"aws_____certificate\" \"site\"` : le certificat TLS d'un site web.",
       "alt": [
         "Service AWS qui délivre et renouvelle les certificats TLS, en sigle."
       ],

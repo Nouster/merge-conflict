@@ -58,7 +58,7 @@
       "row": 0,
       "col": 0,
       "answer": "DISPLAY",
-      "clue": "Propriété CSS qui décide si un élément est un bloc, une ligne ou invisible",
+      "clue": "Propriété CSS qui décide si un élément est en bloc, en ligne ou invisible",
       "alt": [
         "Mode d'affichage d'une boîte : bloc, en ligne, flex, grid ou none"
       ],
@@ -170,7 +170,7 @@
       "alt": [
         "Ce qui décale un bloc par rapport à sa place normale dans le flux"
       ],
-      "fact": "Par défaut, la valeur static : un élément sans position suit simplement le flux normal de la page."
+      "fact": "La valeur par défaut est static : l'élément suit alors le flux normal de la page."
     },
     {
       "number": 23,
@@ -288,7 +288,7 @@
       "answer": "ELEMENT",
       "clue": "Brique du DOM qui correspond à une balise, par exemple p ou div",
       "alt": [
-        "Objet JavaScript représentant une balise ouverte dans la page, manipulable par le code"
+        "Objet JavaScript représentant une balise de la page, manipulable par le code"
       ],
       "fact": "document.createElement crée un élément en mémoire, qui n'apparaît dans la page qu'une fois ajouté."
     },
@@ -346,7 +346,7 @@
       "row": 8,
       "col": 5,
       "answer": "SCRIPT",
-      "clue": "Élément HTML qui charge ou écrit du code exécuté par le navigateur",
+      "clue": "Élément HTML qui charge ou contient du code exécuté par le navigateur",
       "alt": [
         "Balise qui intègre du code exécutable dans la page, en ligne ou via un fichier src"
       ],
@@ -394,7 +394,7 @@
       "row": 12,
       "col": 3,
       "answer": "DOCTYPE",
-      "clue": "Déclaration en début de fichier HTML qui indique au navigateur la version à utiliser",
+      "clue": "Déclaration en tête d'un fichier HTML qui évite au navigateur le mode « quirks »",
       "alt": [
         "Première ligne d'un document HTML, qui active le mode standard des navigateurs"
       ],

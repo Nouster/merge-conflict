@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`git reflog`** est le journal local de **tous les déplacements de HEAD** : commits, changements de branche, resets, rebases. Même un commit qui n'apparaît plus dans `git log` (après un `reset --hard` ou un rebase raté) y figure encore, pendant 90 jours par défaut. C'est le filet de sécurité de Git.
+**`git reflog`** est le journal local de **tous les déplacements de HEAD** : commits, changements de branche, resets, rebases. Même un commit qui n'apparaît plus dans `git log` (après un `reset --hard` ou un rebase raté) y figure encore, pendant 30 jours par défaut (90 pour les entrées toujours accessibles). C'est le filet de sécurité de Git.
 
 ## Analogie
 

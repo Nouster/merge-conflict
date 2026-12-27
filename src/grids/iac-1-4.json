@@ -298,7 +298,7 @@
       "alt": [
         "Conteneur S3 dont le nom doit être unique au monde."
       ],
-      "fact": "Son nom doit être unique dans le monde entier chez AWS."
+      "fact": "S3 n'a pas de vrais dossiers : le `/` n'est qu'un caractère dans le nom de l'objet."
     },
     {
       "number": 11,

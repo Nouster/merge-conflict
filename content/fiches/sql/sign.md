@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`SIGN(x)`** renvoie `-1` si `x` est négatif, `0` s'il vaut zéro, et `1` s'il est positif. SQLite ne l'a que dans les versions récentes compilées avec les fonctions mathématiques.
+**`SIGN(x)`** renvoie `-1` si `x` est négatif, `0` s'il vaut zéro, et `1` s'il est positif.
 
 ## Analogie
 

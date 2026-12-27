@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-L'**encodage** indique comment un texte est transformé en octets pour être stocké. UTF-8 représente la plupart des lettres et des emojis, et l'encodage de la base ou de la connexion doit correspondre à celui des données.
+L'**encodage** indique comment un texte est transformé en octets. `UTF-8` sait représenter tous les caractères Unicode, emojis compris ; l'encodage de la base ou de la connexion doit correspondre à celui des données.
 
 ## Analogie
 

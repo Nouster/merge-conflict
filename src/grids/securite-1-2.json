@@ -74,7 +74,7 @@
       "alt": [
         "« ___ denied » : le message quand les permissions manquent."
       ],
-      "fact": "La casse de ce contrôle est en tête du Top 10 OWASP 2021."
+      "fact": "Un contrôle d'accès défaillant est en tête du Top 10 OWASP depuis 2021."
     },
     {
       "number": 9,
@@ -108,7 +108,7 @@
       "answer": "OBJECTION",
       "clue": "Refus qu'on oppose à l'utilisation de ses données, pour ne plus être démarché.",
       "alt": [
-        "Right of ___ : dire « stop » à un traitement qui vous concerne."
+        "Le mot que crie l'avocat dans les séries ; ici, un « stop » à un traitement de données."
       ],
       "fact": "Pour la prospection commerciale, ce refus n'a pas à être justifié."
     },
@@ -154,7 +154,7 @@
       "row": 11,
       "col": 0,
       "answer": "TLS",
-      "clue": "Sigle de la couche qui sécurise les échanges web, visible derrière le cadenas.",
+      "clue": "Sigle du protocole actuel qui chiffre les échanges web, successeur de SSL.",
       "alt": [
         "Ce que SSL est devenu ; sa version 1.3 date de 2018."
       ],
@@ -206,7 +206,7 @@
       "alt": [
         "Même si le secret fuit, l'attaquant n'a pas ton téléphone."
       ],
-      "fact": "Microsoft estime qu'elle bloque plus de 99 % des piratages de comptes automatisés."
+      "fact": "Un code par SMS protège moins qu'une application : un numéro peut être détourné."
     },
     {
       "number": 29,
@@ -214,9 +214,9 @@
       "row": 17,
       "col": 6,
       "answer": "SALT",
-      "clue": "Valeur aléatoire ajoutée avant de hacher, différente pour chaque compte.",
+      "clue": "Aléa propre à chaque compte, enregistré à côté de l'empreinte, sans être secret.",
       "alt": [
-        "Grâce à lui, deux personnes au même secret n'ont pas la même empreinte."
+        "bcrypt en génère un nouveau et le range dans la chaîne qu'il produit."
       ],
       "fact": "Il rend inutiles les tables précalculées d'empreintes."
     },
@@ -228,9 +228,9 @@
       "answer": "LOGIN",
       "clue": "Action de s'identifier pour ouvrir une session ; désigne aussi le nom saisi.",
       "alt": [
-        "Page où l'on tape identifiant et secret, souvent imitée par les escrocs."
+        "___ page : celle où l'on tape identifiant et secret, souvent imitée par les escrocs."
       ],
-      "fact": "Ce terme vient du « log », le journal de bord où l'on notait les connexions."
+      "fact": "Il vient de « log in » : s'inscrire dans le journal où sont consignés les événements."
     },
     {
       "number": 1,
@@ -238,9 +238,9 @@
       "row": 0,
       "col": 0,
       "answer": "PASSWORD",
-      "clue": "Ce qu'on sait, par opposition à ce qu'on a ou ce qu'on est.",
+      "clue": "Secret fait de caractères, saisi avec l'identifiant : le facteur « ce qu'on sait ».",
       "alt": [
-        "« 123456 » reste en tête des plus utilisés, chaque année."
+        "Trop simple, comme « 123456 », il livre le compte en quelques essais."
       ],
       "fact": "Le premier facteur d'authentification, et le plus souvent volé."
     },
@@ -312,7 +312,7 @@
       "answer": "DEEPFAKE",
       "clue": "Vidéo ou voix truquée par une IA pour imiter une personne réelle.",
       "alt": [
-        "Faux visio où le « patron » ordonne un virement avec un visage généré."
+        "Fausse visio où le « patron » ordonne un virement avec un visage généré."
       ],
       "fact": "En 2024, à Hong Kong, un employé a viré 25 millions de dollars après une fausse visioconférence."
     },

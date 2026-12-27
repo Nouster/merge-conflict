@@ -6,17 +6,17 @@
   "seed": 6,
   "mystery": {
     "answer": "CLASS",
-    "clue": "Le plan à partir duquel `new` fabrique des objets, avec ses attributs et ses méthodes.",
+    "clue": "Elle réunit attributs et méthodes, et sert de gabarit à `new` (mot anglais).",
     "fact": "Son nom commence par une majuscule en Java : `Compte`, `Chat`."
   },
   "words": [
     {"answer": "HIDE", "clue": "Cacher les détails internes d'une classe (verbe anglais).", "alt": ["`private` sert à ___ un champ aux autres classes."], "fact": "Ce qui est caché peut changer sans casser le reste du code."},
-    {"answer": "FIELD", "clue": "`private String nom;` dans une classe déclare un tel membre.", "alt": ["En anglais, `this.x` désigne le ___ x, pas le paramètre."], "fact": "On le nomme aussi variable d'instance quand il n'est pas `static`."},
+    {"answer": "FIELD", "clue": "`private String nom;` dans une classe déclare un tel membre (mot anglais).", "alt": ["En anglais, `this.x` désigne le ___ x, pas le paramètre."], "fact": "On le nomme aussi variable d'instance quand il n'est pas `static`."},
     {"answer": "SHORT", "clue": "Entier de deux octets.", "alt": ["Il se place entre `byte` et `int` par la taille."], "fact": "Une addition de deux valeurs de ce type donne un `int`."},
     {"answer": "PARENT", "clue": "`super` donne accès à ce qui vient de lui (mot anglais).", "alt": ["Dans un arbre d'héritage, le nœud juste au-dessus."], "fact": "`Object` n'en a aucun."},
     {"answer": "EXPRESSION", "clue": "Morceau de code qui produit une valeur (mot anglais).", "alt": ["`a + b * 2` en est une."], "fact": "`i++` en est une qui modifie aussi la variable."},
     {"answer": "KEYWORD", "clue": "Mot réservé du langage, interdit comme nom (mot anglais).", "alt": ["`class`, `if` et `new` en sont chacun un."], "fact": "`goto` est réservé en Java mais ne sert à rien."},
-    {"answer": "CODE", "clue": "`javac` compile le ___ que tu as écrit.", "alt": ["Le bytecode est le ___ que lit la machine virtuelle."], "fact": "Un code mort n'est jamais exécuté, mais il faut quand même le relire."},
+    {"answer": "CODE", "clue": "`javac` compile le ___ que tu as écrit.", "alt": ["La JVM ne lit pas le ___ source, mais sa traduction par `javac`."], "fact": "Un code mort n'est jamais exécuté, mais il faut quand même le relire."},
     {"answer": "GET", "clue": "Méthode qui lit l'élément à une position d'une liste.", "alt": ["`noms.___(0)` renvoie le premier."], "fact": "Sur une `Map`, elle renvoie `null` si la clé est absente."},
     {"answer": "BUG", "clue": "Défaut qui fait agir un programme autrement que prévu.", "alt": ["Une boucle qui saute le dernier élément en est un."], "fact": "Grace Hopper a popularisé l'anecdote de l'insecte dans la machine."},
     {"answer": "TRUE", "clue": "Valeur booléenne d'une condition vérifiée.", "alt": ["`3 > 1` vaut ___."], "fact": "La boucle `while` qui le reçoit en condition ne s’arrête qu’avec `break`, `return` ou une exception."},
@@ -28,7 +28,7 @@
     {"answer": "TOSTRING", "clue": "Méthode qui donne la version texte d'un objet.", "alt": ["`println(obj)` l'appelle tout seul."], "fact": "Sans la redéfinir, on lit le nom de la classe suivi d'un code."},
     {"answer": "NAME", "clue": "Identifiant choisi pour une classe, un champ ou une méthode (mot anglais).", "alt": ["En anglais, `nom` se dit ___."], "fact": "Un bon choix évite bien des commentaires."},
     {"answer": "LONG", "clue": "Type entier sur 64 bits.", "alt": ["`___ population = 8_000_000_000L;`"], "fact": "Sans le `L` final, un grand nombre ne compile pas."},
-    {"answer": "NULL", "clue": "Une référence non initialisée dans un champ vaut cela.", "alt": ["Appeler une méthode dessus lève `NullPointerException`."], "fact": "`instanceof` répond toujours `false` pour cette valeur."},
+    {"answer": "NULL", "clue": "Une référence non initialisée dans un champ vaut cela.", "alt": ["Pour tester qu'une référence est vide : `if (s == ___)`."], "fact": "`instanceof` répond toujours `false` pour cette valeur."},
     {"answer": "BOOLEAN", "clue": "C'est le type d'une condition de `if`.", "alt": ["`___ fini = false;`"], "fact": "Contrairement au C, Java refuse un nombre à la place."},
     {"answer": "SUPER", "clue": "Mot-clé qui appelle le constructeur ou la version de la classe mère.", "alt": ["`___(nom);` en tête du constructeur fils."], "fact": "Sans appel explicite, Java insère celui sans paramètre."},
     {"answer": "PUBLIC", "clue": "Le mot-clé d'une méthode que tout le monde peut appeler.", "alt": ["`___ class Main`"], "fact": "Les méthodes d'une interface le sont par défaut."},
@@ -41,7 +41,7 @@
     {"answer": "CONSTANT", "clue": "Valeur nommée qui ne change jamais, déclarée `static final`.", "alt": ["`MAX_JOUEURS` en est une, écrite en majuscules."], "fact": "La convention des majuscules la repère au premier coup d'œil."},
     {"answer": "THROW", "clue": "Mot-clé qui lance une exception.", "alt": ["`___ new IllegalStateException();`"], "fact": "`throws`, avec un s, se met dans l'en-tête de la méthode."},
     {"answer": "EXTENDS", "clue": "Mot-clé de l'héritage entre classes.", "alt": ["`class Chat ___ Animal`"], "fact": "Java n'autorise qu'une seule classe après lui."},
-    {"answer": "ERROR", "clue": "`StackOverflowError` en est une sorte (mot anglais).", "alt": ["Le compilateur en affiche une quand le code est invalide."], "fact": "Lire sa première ligne et le numéro de ligne fait gagner du temps."}
+    {"answer": "ERROR", "clue": "Sorte de `Throwable` levée quand la pile d'appels déborde (mot anglais).", "alt": ["Famille de `Throwable` qui regroupe les pannes graves de la JVM."], "fact": "Lire sa première ligne et le numéro de ligne fait gagner du temps."}
   ],
   "layout": [
     "10 5 down HIDE",

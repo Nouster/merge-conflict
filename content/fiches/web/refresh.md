@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**Refresh** désigne l'action de recharger un contenu. L'en-tête `Refresh` est non standard et demande un rechargement après un délai ; plus couramment, un **refresh token** (jeton de rafraîchissement) renouvelle un accès sans nouvelle connexion.
+**Refresh** désigne l'action de recharger un contenu. L'en-tête `Refresh` demande de recharger la page, ou d'en ouvrir une autre, après un délai. Un **refresh token** renouvelle un accès sans nouvelle connexion.
 
 ## Analogie
 

@@ -110,7 +110,7 @@
       "row": 4,
       "col": 6,
       "answer": "RECREER",
-      "clue": "`-/+` dans l'aperçu : la ressource va être détruite puis ___.",
+      "clue": "`-/+` dans l'aperçu : Terraform va détruire la ressource puis la ___.",
       "alt": [
         "Verbe : supprimer une ressource puis la bâtir à nouveau."
       ],
@@ -158,7 +158,7 @@
       "row": 10,
       "col": 2,
       "answer": "GITOPS",
-      "clue": "Pratique : Git décrit l'état voulu, un outil l'applique en continu.",
+      "clue": "Pratique : le dépôt décrit l'état voulu, un outil l'applique en continu.",
       "alt": [
         "Argo CD et Flux mettent en œuvre ce modèle où le dépôt fait foi."
       ],
@@ -352,7 +352,7 @@
       "answer": "BGP",
       "clue": "Protocole par lequel des réseaux distincts s'annoncent les plages qu'ils savent joindre.",
       "alt": [
-        "`resource \"aws_dx____peer\"` : session de routage sur une liaison Direct Connect."
+        "`resource \"aws_dx_____peer\"` : session de routage sur une liaison Direct Connect."
       ],
       "fact": "Contrairement à des routes statiques, les chemins s'ajustent quand une liaison tombe."
     },

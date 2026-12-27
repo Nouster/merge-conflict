@@ -1,6 +1,6 @@
 ---
 mot: SEAL
-titre: Sceller une preuve
+titre: "Sceller"
 niveau: 3
 voir_aussi: [EVIDENCE, HASH]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**Sceller** une preuve numérique, c'est calculer son **empreinte** (SHA-256) dès sa création, la noter et la garder à part. Toute modification change l'empreinte. On tient aussi une **chaîne de possession** : qui a eu la preuve, quand, pour quoi faire.
+**Sceller** (*seal*), c'est **fermer** pour que rien ne soit lu ou modifié à l'insu de tous. `vault operator seal` referme Vault, `kubeseal` chiffre un Secret pour le versionner. Sceller une **preuve**, c'est noter son **empreinte** (SHA-256) dès sa création, et qui l'a manipulée.
 
 ## Analogie
 

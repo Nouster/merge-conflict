@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "SNAPSHOT",
-    "clue": "Photo de l'état du projet à un instant : c'est ce que Git enregistre à chaque commit.",
+    "clue": "Mot anglais : la vue figée de tous les fichiers, gardée par chaque commit.",
     "fact": "Git ne stocke pas des différences, mais des instantanés : les fichiers inchangés sont réutilisés.",
     "cells": [
       [
@@ -82,7 +82,7 @@
       "alt": [
         "`git rev-parse --show-toplevel` en donne le chemin."
       ],
-      "fact": "On peut lancer Git depuis un sous-dossier : il remonte jusqu'à elle."
+      "fact": "On peut lancer Git depuis un sous-dossier : il remonte jusqu'à la racine du dépôt."
     },
     {
       "number": 7,
@@ -116,7 +116,7 @@
       "answer": "CLEAN",
       "clue": "Commande qui efface les fichiers non suivis du dossier.",
       "alt": [
-        "`git ___ -n` montre d'abord ce qui serait effacé."
+        "`git ___ -n` : voir d'abord quels fichiers non suivis seraient effacés."
       ],
       "fact": "Ces fichiers n'ont jamais été validés : on ne peut pas les récupérer."
     },
@@ -274,7 +274,7 @@
       "alt": [
         "`git ___ --staged Panier.java` : le retirer de l'index."
       ],
-      "fact": "Sans `--staged`, les changements non validés sont perdus."
+      "fact": "Sans `--staged`, les changements non indexés du fichier sont définitivement perdus."
     },
     {
       "number": 3,
@@ -284,7 +284,7 @@
       "answer": "VERSION",
       "clue": "`git --___` : affiche le numéro de Git installé sur la machine.",
       "alt": [
-        "Utile pour savoir si une commande récente existe chez toi."
+        "`git --___` : quel Git as-tu ? Utile avant d'essayer une commande récente."
       ],
       "fact": "`switch` et `restore` sont apparues avec la 2.23 de Git."
     },
@@ -380,7 +380,7 @@
       "answer": "MASTER",
       "clue": "Ancien nom par défaut de la branche principale d'un dépôt.",
       "alt": [
-        "`git init` l'utilisait avant le passage à `main` chez beaucoup d'équipes."
+        "Nom que `git init` a longtemps donné à la première branche, avant `main`."
       ],
       "fact": "On la renomme avec `git branch -m main`."
     },
@@ -390,11 +390,11 @@
       "row": 10,
       "col": 2,
       "answer": "IDENTITY",
-      "clue": "Nom et adresse à régler avant le premier commit.",
+      "clue": "En anglais : ton nom et ton adresse, à régler avant le premier commit.",
       "alt": [
         "Ce que forment `user.name` et `user.email` dans Git (mot anglais)."
       ],
-      "fact": "Sans elle, Git refuse de créer un commit et demande de la configurer."
+      "fact": "Sans elle, Git peut refuser le commit, ou deviner une adresse d'après ta machine."
     },
     {
       "number": 22,

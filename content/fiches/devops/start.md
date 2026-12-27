@@ -1,6 +1,6 @@
 ---
 mot: START
-titre: "docker start"
+titre: "Start"
 niveau: 1
 voir_aussi: [FTP, OUTAGE, REVERT]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**docker start** relance un conteneur arrêté avec ses réglages. `npm start` lance l'application.
+**Start** lance un service ou un conteneur existant : `systemctl start api`, `docker start web`, qui garde ses réglages. `npm start` lance l'application.
 
 ## Analogie
 

@@ -10,7 +10,7 @@
     "fact": "L'abstraction est souvent citée comme le 4e pilier de la POO, avec l'encapsulation, l'héritage et le polymorphisme."
   },
   "words": [
-    {"answer": "FIELD", "clue": "Variable déclarée dans une classe, hors de toute méthode (terme Java).", "alt": ["Sans valeur donnée, un ___ de type `int` vaut 0 dès la création."], "fact": "Contrairement à une variable locale, il reçoit une valeur par défaut."},
+    {"answer": "FIELD", "clue": "Variable déclarée dans une classe, hors de toute méthode (mot anglais).", "alt": ["Sans valeur donnée, un ___ de type `int` vaut 0 dès la création."], "fact": "Contrairement à une variable locale, il reçoit une valeur par défaut."},
     {"answer": "FOR", "clue": "Boucle qui réunit départ, condition et pas sur sa première ligne.", "alt": ["`___ (int i = 0; i < 3; i++)`"], "fact": "Ses trois parties sont facultatives : `;;` entre parenthèses boucle sans fin."},
     {"answer": "MODULO", "clue": "Opération qui donne le reste d'une division, notée `%`.", "alt": ["`7 % 3` vaut 1 : c'est le ___."], "fact": "En Java, le résultat prend le signe du nombre de gauche : `-7 % 3` vaut -1."},
     {"answer": "LITERAL", "clue": "Valeur écrite telle quelle dans le code, comme `42` ou `\"abc\"`.", "alt": ["Dans `int n = 10;`, le `10` en est un."], "fact": "Depuis Java 7, on peut écrire `1_000_000` pour mieux lire les grands nombres."},

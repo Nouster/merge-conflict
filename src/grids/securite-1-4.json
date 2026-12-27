@@ -114,7 +114,7 @@
       "alt": [
         "___ modeling : imaginer qui pourrait attaquer, et comment."
       ],
-      "fact": "Le risque combine sa probabilité et l'impact qu'elle aurait."
+      "fact": "Le risque combine la probabilité d'une menace et l'impact qu'elle aurait."
     },
     {
       "number": 13,
@@ -218,9 +218,9 @@
       "row": 15,
       "col": 3,
       "answer": "SUDO",
-      "clue": "Commande Linux qui installe les mises à jour avec les droits d'administration.",
+      "clue": "Préfixe Linux pour lancer les mises à jour avec les droits d'administration.",
       "alt": [
-        "`___ apt upgrade` : installer en tant qu'administrateur."
+        "`___ -u postgres psql` : lancer une commande sous un autre compte."
       ],
       "fact": "Elle demande ton propre secret, pas celui de root."
     },
@@ -280,9 +280,9 @@
       "answer": "OWASP",
       "clue": "Fondation qui recommande de ne pas garder de composants vulnérables ou périmés.",
       "alt": [
-        "Son Top 10 liste les risques les plus courants des applis web."
+        "Elle publie aussi les « Cheat Sheets », des fiches pratiques pour les développeurs."
       ],
-      "fact": "« Composants vulnérables et obsolètes » figure dans son Top 10."
+      "fact": "Son Top 10 2025 a élargi les composants périmés aux failles de la chaîne logicielle."
     },
     {
       "number": 3,
@@ -340,7 +340,7 @@
       "answer": "BOTNET",
       "clue": "Ensemble de PC contaminés loués pour des attaques DDoS.",
       "alt": [
-        "Parc de machines zombies piloté à distance par un attaquant."
+        "Chaque poste infecté y attend les ordres, souvent à l'insu de son propriétaire."
       ],
       "fact": "L'accès à ces réseaux se loue en ligne, parfois pour quelques dizaines d'euros."
     },
@@ -412,7 +412,7 @@
       "answer": "TROJAN",
       "clue": "Cheval de Troie : un programme qui cache une fonction malveillante derrière une utile.",
       "alt": [
-        "Le faux jeu gratuit qui ouvre en douce un accès à distance."
+        "Un logiciel « craqué » téléchargé en ligne en cache souvent un."
       ],
       "fact": "Le nom vient de la ruse grecque : un cadeau qui cache des soldats."
     },

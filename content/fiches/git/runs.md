@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-La clé **`runs`** d'une action dit **comment l'exécuter**.
+La clé **`runs`** dit **comment exécuter** une action ; `runs-on` choisit la machine d'un job.
 
 ## Analogie
 

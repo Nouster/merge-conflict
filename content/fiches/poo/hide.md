@@ -1,6 +1,6 @@
 ---
 mot: HIDE
-titre: "Masquer l'information"
+titre: "Masquer"
 niveau: 1
 voir_aussi: [PRIVATE, GETTER]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Masquer, c'est **cacher les détails internes** d'une classe pour pouvoir les changer sans casser les appelants.
+Masquer, c'est **cacher les détails internes** d'une classe pour pouvoir les changer sans casser les appelants. En héritage, un champ ou une méthode `static` redéclaré dans la fille **masque** celui de la mère : le choix se fait à la compilation.
 
 ## Analogie
 

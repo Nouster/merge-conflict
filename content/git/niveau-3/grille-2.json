@@ -12,13 +12,13 @@
   "words": [
     {
       "answer": "RECOVER",
-      "clue": "`$ git reflog\n$ git branch ___ a1b2c3d`",
+      "clue": "`# ___ a lost commit\n$ git reflog\n$ git branch sauvetage a1b2c3d`",
       "alt": ["`# retrouver un commit « perdu »\ngit switch -c ___ HEAD@{2}`"],
       "fact": "Un commit sans branche reste récupérable tant que le ramasse-miettes n'est pas passé."
     },
     {
       "answer": "WORKDIR",
-      "clue": "`$ pwd\n/srv/app  # ___`",
+      "clue": "`# Dockerfile : répertoire de travail\n___ /srv/app`",
       "alt": ["`--git-dir=.git --work-tree=.\n# ___ = répertoire courant`"],
       "fact": "Le répertoire de travail est la copie des fichiers que l'on modifie."
     },
@@ -49,7 +49,7 @@
     {
       "answer": "RANGEDIFF",
       "clue": "`$ git ___ main v1 v2\n1:  a1b2c3d = 1:  d4e5f6a Panier`",
-      "alt": ["`git ___ @{u}...HEAD main`"],
+      "alt": ["`git ___ @{u}...HEAD`"],
       "fact": "`git range-diff` compare deux versions d'une même série de commits."
     },
     {
@@ -62,7 +62,7 @@
       "answer": "REVERT",
       "confusion": {"with": "RESET", "hint": "Ici, un nouveau commit annule : l'historique est conservé."},
       "clue": "`git ___ -m 1 a1b2c3d`",
-      "alt": ["`$ git ___ HEAD\n[main e4f5] Annule \"Panier\"`"],
+      "alt": ["`git ___ --no-edit HEAD`"],
       "fact": "Annuler un commit de fusion demande de dire quel parent conserver, avec `-m`."
     },
     {
@@ -75,18 +75,18 @@
       "answer": "MIXED",
       "clue": "`$ git reset --___ HEAD~1\nUnstaged changes after reset:\nM       app.js`",
       "alt": ["`git reset --___  # par défaut`"],
-      "fact": "Ce mode vide l'index mais garde les fichiers tels quels."
+      "fact": "Ce mode réaligne l'index sur le commit visé mais garde les fichiers tels quels."
     },
     {
       "answer": "LINK",
-      "clue": "`$ ln -s ../shared cfg\n# Git enregistre le ___`",
-      "alt": ["`<___ rel=\"next\">  # pagination API`"],
+      "clue": "`$ stat -c %F cfg\nsymbolic ___`",
+      "alt": ["`___: <https://api.ex.org?page=2>;\n  rel=\"next\"`"],
       "fact": "Un lien symbolique est stocké comme un blob qui contient le chemin visé."
     },
     {
       "answer": "OID",
       "clue": "`$ cat logo.psd\n___ sha256:4d7a21\nsize 12345`",
-      "alt": ["`GIT_EXTERNAL_DIFF old-___ new-___`"],
+      "alt": ["`# stdin du hook pre-receive\n<old-___> <new-___> <ref-name>`"],
       "fact": "« oid » abrège « object identifier », l'empreinte d'un objet."
     },
     {
@@ -115,7 +115,7 @@
     },
     {
       "answer": "BOARD",
-      "clue": "`GET /projects/1/___s`",
+      "clue": "`GET /projects/1/___s/2/lists`",
       "alt": ["`glab issue ___ view`"],
       "fact": "Un tableau GitLab range les tickets en colonnes selon leurs labels."
     },
@@ -146,7 +146,7 @@
     {
       "answer": "SOFT",
       "clue": "`$ git reset --___ HEAD~1\n$ git status -s\nM  app.js`",
-      "alt": ["`git reset --___ a1b2c3d`"],
+      "alt": ["`git reset --___ a1b2c3d\ngit diff --cached --stat`"],
       "fact": "Ce mode ne touche ni à l'index ni aux fichiers."
     },
     {
@@ -157,20 +157,20 @@
     },
     {
       "answer": "UNPIN",
-      "clue": "`$ gh issue ___ 12`",
-      "alt": ["`$ gh gist edit id ; gh repo ___`"],
+      "clue": "`$ gh issue pin 12\n$ gh issue ___ 12  # annule`",
+      "alt": ["`mutation {\n  ___Issue(input: {issueId: $id}) {\n    issue { id } } }`"],
       "fact": "Un ticket désépinglé reste ouvert, il quitte seulement le haut de la liste."
     },
     {
       "answer": "GHES",
-      "clue": "`$ gh auth login --hostname ___.corp`",
+      "clue": "`# sigle de GitHub Enterprise Server\ngh auth login --hostname ___.corp`",
       "alt": ["`# GitHub Enterprise Server\nGH_HOST=___.exemple.com`"],
       "fact": "GHES est la version de GitHub que l'entreprise héberge elle-même."
     },
     {
       "answer": "UNPACK",
       "clue": "`git ___-objects < pack-a1b2.pack`",
-      "alt": ["`$ git ___-file -p a1b2`"],
+      "alt": ["`$ git ___-file a1b2\n.merge_file_a1b2c3`"],
       "fact": "`git unpack-objects` redéplie un paquet en objets isolés."
     },
     {
@@ -194,7 +194,7 @@
     },
     {
       "answer": "REWRITE",
-      "clue": "`git ___ --list  # post-___`",
+      "clue": "`echo \"$old $new\" |\n  .git/hooks/post-___ amend`",
       "alt": ["`# .git/hooks/post-___`"],
       "fact": "Le hook `post-rewrite` suit un amend ou un rebase."
     },

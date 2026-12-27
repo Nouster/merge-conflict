@@ -92,7 +92,7 @@
       "alt": [
         "Option qui inscrit un service au démarrage de la machine."
       ],
-      "fact": "Démarré n'implique pas lui : un serveur qui redémarre perd sinon ses services."
+      "fact": "Un service démarré n'est pas forcément activé : au redémarrage, il peut ne pas revenir."
     },
     {
       "answer": "SRC",
@@ -148,7 +148,7 @@
       "alt": [
         "Distribution dont Ubuntu est dérivée."
       ],
-      "fact": "Sur Ubuntu, la famille porte son nom, mais la distribution reste `Ubuntu`."
+      "fact": "Sur Ubuntu, `os_family` garde le nom de la distribution mère, mais `distribution` non."
     },
     {
       "answer": "SERVER",
@@ -220,7 +220,7 @@
       "alt": [
         "Service que `dig` interroge pour savoir où pointe un nom."
       ],
-      "fact": "Ses réponses restent en cache le temps du TTL : un changement n'est pas vu partout."
+      "fact": "Une résolution interroge en chaîne la racine, l'extension, puis le serveur de la zone."
     },
     {
       "answer": "FORMAT",

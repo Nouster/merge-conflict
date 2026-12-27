@@ -7,7 +7,7 @@
   "mystery": {
     "answer": "REPOSITORY",
     "clue": "Le dossier suivi par Git : copie locale et copie distante partagent le même historique.",
-    "fact": "Un dépôt peut vivre sur plusieurs machines : chacun en possède une copie complète."
+    "fact": "Un dépôt peut vivre sur plusieurs machines : chacune en possède une copie complète."
   },
   "words": [
     {
@@ -30,20 +30,20 @@
     },
     {
       "answer": "KEY",
-      "clue": "La moitié publique s'ajoute à ton compte pour te connecter en SSH.",
-      "alt": ["`ssh-keygen` en fabrique une paire."],
+      "clue": "En anglais : la moitié publique s'ajoute à ton compte pour te connecter en SSH.",
+      "alt": ["En anglais : on en génère une paire, publique et privée, pour SSH."],
       "fact": "La partie privée ne quitte jamais ta machine : on ne l'envoie à personne."
     },
     {
       "answer": "GIT",
       "clue": "L'outil de gestion de versions créé par Linus Torvalds.",
-      "alt": ["`___ --version` : le logiciel est-il installé ?"],
+      "alt": ["`___ --version` : ton gestionnaire de versions est-il installé ?"],
       "fact": "Son nom est de l'argot britannique pour désigner un imbécile."
     },
     {
       "answer": "STAGE",
       "clue": "Grande phase d'un pipeline GitLab : construire, tester, déployer.",
-      "alt": ["`___s:` liste leur ordre dans `.gitlab-ci.yml`."],
+      "alt": ["`___s:` fixe l'ordre des grandes phases dans `.gitlab-ci.yml`."],
       "fact": "Les jobs d'une même phase tournent en parallèle."
     },
     {
@@ -54,7 +54,7 @@
     },
     {
       "answer": "COMMAND",
-      "clue": "Ce que l'on tape au terminal, comme `git status`.",
+      "clue": "En anglais : ce que l'on tape au terminal, comme `git status`.",
       "alt": ["En anglais, un ordre donné à un programme."],
       "fact": "`git help -a` liste toutes celles de Git."
     },
@@ -67,19 +67,19 @@
     {
       "answer": "TOKEN",
       "clue": "Jeton à créer chez l'hébergeur, qui remplace le mot de passe en HTTPS.",
-      "alt": ["Chaîne secrète à copier une seule fois : on ne peut plus la relire."],
+      "alt": ["En anglais : chaîne secrète à copier une seule fois, impossible à relire ensuite."],
       "fact": "On lui donne une durée de vie et des droits limités : s'il fuit, on le révoque."
     },
     {
       "answer": "HOST",
       "clue": "Plateforme qui héberge le dépôt, comme GitHub ou GitLab.",
-      "alt": ["Elle n'est pas Git : c'est un service construit autour de Git."],
+      "alt": ["En anglais, l'hébergeur : pas Git lui-même, mais un service bâti autour."],
       "fact": "On peut changer d'hébergeur sans perdre l'historique, grâce à `git remote`."
     },
     {
       "answer": "ACCOUNT",
       "clue": "Ce qu'on crée sur GitHub ou GitLab pour posséder des dépôts.",
-      "alt": ["Il a un nom d'utilisateur unique, affiché à côté de tes contributions."],
+      "alt": ["En anglais : le compte que l'on ouvre avec un nom d'utilisateur et un mot de passe."],
       "fact": "Un même compte GitHub peut relier plusieurs adresses e-mail pour attribuer tes commits."
     },
     {
@@ -121,8 +121,8 @@
     },
     {
       "answer": "LICENSE",
-      "clue": "Fichier qui dit ce que les autres ont le droit de faire avec ton code.",
-      "alt": ["Sans elle, personne n'a le droit de réutiliser un projet, même public."],
+      "clue": "Nom anglais du fichier qui dit ce que les autres ont le droit de faire de ton code.",
+      "alt": ["En anglais : sans elle, personne n'a le droit de réutiliser un projet, même public."],
       "fact": "MIT est très permissive ; GPL oblige à partager aussi les modifications."
     },
     {
@@ -133,7 +133,7 @@
     },
     {
       "answer": "SHA",
-      "clue": "Empreinte qui identifie un commit, abrégée en trois lettres.",
+      "clue": "Sigle de trois lettres qui désigne l'empreinte d'un commit.",
       "alt": ["`git rev-parse HEAD` affiche celui du commit courant."],
       "fact": "Historiquement calculée avec l'algorithme SHA-1."
     },
@@ -145,7 +145,7 @@
     },
     {
       "answer": "HASH",
-      "clue": "Empreinte qui identifie un commit, du genre `a1b2c3d`.",
+      "clue": "Suite de caractères calculée d'après le contenu d'un commit, du genre `a1b2c3d`.",
       "alt": ["On peut n'en donner que les premiers caractères pour désigner un commit."],
       "fact": "Elle dépend du contenu : un seul caractère changé modifie toute l'empreinte."
     },
@@ -169,7 +169,7 @@
     },
     {
       "answer": "NUMBER",
-      "clue": "Ce qui suit le `#` et relie un texte au ticket concerné.",
+      "clue": "En anglais : ce qui suit le `#` et relie un texte au ticket concerné.",
       "alt": ["Dans `Closes #42`, 42 en est un, propre à chaque ticket (mot anglais)."],
       "fact": "Écrire `#42` dans un message crée un lien automatique chez l'hébergeur."
     },
@@ -201,7 +201,7 @@
       "answer": "CHERRY",
       "clue": "Mot anglais pour « cerise », dans le nom de l'opération qui copie un commit.",
       "alt": ["`git ___-pick a1b2c3` : reprendre un seul commit."],
-      "fact": "`git cherry` seul liste les commits pas encore repris par la branche amont."
+      "fact": "`git cherry` compare avec l'amont : `+` pour un commit pas encore repris, `-` sinon."
     }
   ],
   "layout": [

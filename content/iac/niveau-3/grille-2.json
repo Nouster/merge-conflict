@@ -20,7 +20,7 @@
     },
     {
       "answer": "REGO",
-      "clue": "`deny[msg] { input.resource.public == true }` : une règle écrite dans ce langage.",
+      "clue": "`deny contains \"public\" if input.resource.public == true` : une règle dans ce langage.",
       "alt": [
         "Langage déclaratif des règles d'OPA."
       ],
@@ -86,7 +86,7 @@
       "answer": "SENTINEL",
       "clue": "Langage de règles payant de HashiCorp, exécuté entre plan et apply.",
       "alt": [
-        "Il refuse un plan qui crée une machine trop chère dans Terraform Cloud."
+        "Il refuse un plan qui crée une machine trop chère dans HCP Terraform."
       ],
       "fact": "Ses règles peuvent être consultatives, souples ou strictes."
     },
@@ -118,7 +118,7 @@
       "answer": "RUNNER",
       "clue": "Composant Python qui lance un playbook et renvoie statut et événements.",
       "alt": [
-        "Brique Python qui exécute des playbooks et rend statut et événements."
+        "`ansible-___ run /tmp/demo -p site.yml` : la commande de quelle bibliothèque ?"
       ],
       "fact": "AWX s'appuie sur elle : mieux vaut l'utiliser qu'analyser la sortie texte d'Ansible."
     },
@@ -134,7 +134,7 @@
       "answer": "GLACIER",
       "clue": "`storage_class = \"___\"` : des objets S3 archivés, à restaurer avant lecture.",
       "alt": [
-        "Classe d'archives S3 très peu chère, au nom de géant de glace."
+        "Classe d'archives S3 très peu chère, au nom de fleuve gelé des montagnes."
       ],
       "fact": "Le stockage coûte peu, mais la récupération prend du temps et se paie."
     },
@@ -156,7 +156,7 @@
     },
     {
       "answer": "ASSET",
-      "clue": "`lambda.Code.fromAsset(\"./src\")` : le dossier local devient un tel fichier CDK.",
+      "clue": "CDK : `lambda.Code.from___(\"./src\")` publie ce dossier local avec la pile.",
       "alt": [
         "Fichier ou image Docker locale que CDK publie avec la pile."
       ],
@@ -172,7 +172,7 @@
     },
     {
       "answer": "PHOENIX",
-      "clue": "Serveur ___ : détruit et reconstruit régulièrement depuis le code.",
+      "clue": "En anglais, un « ___ server » est détruit puis reconstruit régulièrement depuis le code.",
       "alt": [
         "Serveur qui renaît de ses cendres : on le remplace plutôt que de le retoucher."
       ],
@@ -188,7 +188,7 @@
     },
     {
       "answer": "TFLINT",
-      "clue": "`Warning: \"t1.2xlarge\" is an invalid value as instance_type` : cet outil le signale.",
+      "clue": "`Error: \"t1.2xlarge\" is an invalid value as instance_type` : cet outil le signale.",
       "alt": [
         "Analyseur pour Terraform qui connaît les règles propres à chaque cloud."
       ],

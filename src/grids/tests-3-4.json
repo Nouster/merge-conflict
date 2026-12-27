@@ -226,7 +226,7 @@
       "alt": [
         "`SELECT id FROM t ___ BY id;` : sans cela, le test devient instable"
       ],
-      "fact": "Des tests qui ne passent que dans une certaine suite partagent un état caché."
+      "fact": "Des tests qui ne passent que dans un certain ordre partagent un état caché."
     },
     {
       "number": 30,
@@ -258,7 +258,7 @@
       "row": 0,
       "col": 2,
       "answer": "LOCALE",
-      "clue": "`new ___(\"tr\", \"TR\")` : `\"i\".toUpperCase(it)` donne alors `İ`",
+      "clue": "`\"i\".toUpperCase(new ___(\"tr\", \"TR\"))` renvoie `İ`",
       "alt": [
         "Vert chez moi, rouge en CI : `1,5` au lieu de `1.5` (réglage régional)"
       ],
@@ -282,7 +282,7 @@
       "row": 1,
       "col": 5,
       "answer": "METRICS",
-      "clue": "`curl :8080/actuator/___` liste `jvm.memory.used` et ses voisines",
+      "clue": "`curl localhost:8080/actuator/___` liste `jvm.memory.used` et ses voisines",
       "alt": [
         "`GET /api/___/search` : SonarQube liste tout ce qu'il sait mesurer"
       ],
@@ -308,7 +308,7 @@
       "answer": "GOLDEN",
       "clue": "`assertEquals(read(\"facture.___.txt\"), rendu)` : sortie de référence",
       "alt": [
-        "`go test -update` réécrit les fichiers `testdata/*.___`"
+        "Convention Go : le drapeau maison `-update` réécrit les fichiers `testdata/*.___`"
       ],
       "fact": "Un fichier de référence mis à jour sans relecture valide aussi les bugs."
     },
@@ -334,7 +334,7 @@
       "alt": [
         "`onion___()` : ArchUnit protège le domaine des adaptateurs"
       ],
-      "fact": "ArchUnit lit le bytecode : ses règles tournent comme de simples tests unitaires."
+      "fact": "En « oignon », le domaine est au centre et les dépendances pointent vers lui."
     },
     {
       "number": 14,
@@ -404,7 +404,7 @@
       "answer": "LEAKS",
       "clue": "`jest --detect___` : traquer la mémoire jamais libérée",
       "alt": [
-        "`ERROR: detected memory ___` : AddressSanitizer à la fin du processus"
+        "`==42==ERROR: …: detected memory ___` : AddressSanitizer à la fin du processus"
       ],
       "fact": "En Java aussi la mémoire peut fuir : un objet encore référencé n'est jamais ramassé."
     },
@@ -418,7 +418,7 @@
       "alt": [
         "`1.4.0-___.2` : préversion ouverte à des utilisateurs, après l'alpha"
       ],
-      "fact": "Sans `--tag`, npm publie sous `latest` : même une préversion serait alors installée par tous."
+      "fact": "Depuis npm 11, publier une préversion sans `--tag` échoue : il faut choisir son étiquette."
     },
     {
       "number": 27,

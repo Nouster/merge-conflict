@@ -60,7 +60,7 @@
       "answer": "MONITORING",
       "clue": "Tableaux de bord et alertes sur l'état du système : quelle activité ?",
       "alt": [
-        "`ServiceMonitor` déclare une cible de ___."
+        "La pile `kube-prometheus-stack` installe tout le ___ du cluster."
       ],
       "fact": "Il répond à « ça marche ? », l'observabilité à « pourquoi ? »."
     },
@@ -96,7 +96,7 @@
       "answer": "ACK",
       "clue": "`PagerDuty: ___ à 03:12` : quelqu'un a pris l'alerte.",
       "alt": [
-        "`basicAck()` en file : quel accusé de réception ?"
+        "File de messages : le consommateur confirme la réception en envoyant un ___."
       ],
       "fact": "Acquitter n'est pas résoudre."
     },
@@ -132,7 +132,7 @@
       "answer": "USER",
       "clue": "`securityContext: runAs___: 1000`",
       "alt": [
-        "`denied: requested access` puis `docker login` : quel ___ ?"
+        "`docker run --___ 1000:1000 alpine id` : quel compte exécute ?"
       ],
       "fact": "Un UID numérique permet de vérifier qu'on n'est pas root."
     },
@@ -182,7 +182,7 @@
       "alt": [
         "`Ingress … host:` reçoit un nom de ___."
       ],
-      "fact": "Un joker `*.example.com` couvre les sous-domaines d'un niveau."
+      "fact": "Dans un certificat TLS, le joker `*.example.com` ne couvre qu'un niveau de sous-domaine."
     },
     {
       "number": 22,
@@ -216,7 +216,7 @@
       "answer": "CLEAN",
       "clue": "`mvn ___ verify` : repartir sans restes de build.",
       "alt": [
-        "`docker builder prune` : pour un cache ___."
+        "`git ___ -fdx` efface les fichiers non suivis avant de reconstruire."
       ],
       "fact": "Un build qui ne marche qu'à froid ou qu'à chaud cache un défaut."
     },
@@ -358,7 +358,7 @@
       "row": 7,
       "col": 8,
       "answer": "SYNC",
-      "clue": "`OutOfSync` : que faut-il relancer dans Argo CD ?",
+      "clue": "Argo CD voit un écart entre Git et le cluster : quelle opération relancer ?",
       "alt": [
         "`argocd app ___ api`"
       ],
@@ -384,7 +384,7 @@
       "answer": "TRIGGER",
       "clue": "`workflow_run:` : un ___ fondé sur un autre workflow.",
       "alt": [
-        "`rules: - if: $CI_PIPELINE_SOURCE == \"schedule\"`"
+        "`schedule`, `push`, `workflow_dispatch` : chacun est un ___ de pipeline. En anglais."
       ],
       "fact": "Un enchaînement de workflows se débogue moins bien qu'un seul."
     },
@@ -406,7 +406,7 @@
       "row": 11,
       "col": 1,
       "answer": "DEFAULT",
-      "clue": "`${TAG:-latest}` : « latest » est la valeur par ___.",
+      "clue": "`${TAG:-latest}` : comment dit-on en anglais la valeur prise sans précision ?",
       "alt": [
         "`namespace: ___` quand on ne précise rien."
       ],

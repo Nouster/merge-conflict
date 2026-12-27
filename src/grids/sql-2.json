@@ -9,7 +9,7 @@
   "height": 19,
   "mystery": {
     "answer": "CONSTRAINT",
-    "clue": "Règle que la base fait respecter à chaque écriture.",
+    "clue": "En anglais, la règle que la base fait respecter à chaque écriture.",
     "fact": "Clé primaire, unicité ou condition : la base la vérifie pour toutes les applications à la fois.",
     "cells": [
       [
@@ -63,7 +63,7 @@
       "answer": "EXPLICIT",
       "clue": "En anglais, qualifie une conversion demandée par le développeur.",
       "alt": [
-        "`CAST` réalise une conversion ___."
+        "`CAST` réalise une conversion dite, en anglais, « ___ »."
       ],
       "fact": "Elle évite les surprises des conversions que la base ferait toute seule."
     },
@@ -267,7 +267,7 @@
       "answer": "VIOLATION",
       "clue": "Ce que la base signale quand une règle d'intégrité n'est pas respectée.",
       "alt": [
-        "`ERROR: unique constraint ___`"
+        "En anglais, un doublon refusé est une « unique constraint ___ »."
       ],
       "fact": "La commande fautive est annulée en entier, pas seulement la ligne en cause."
     },
@@ -277,7 +277,7 @@
       "row": 0,
       "col": 5,
       "answer": "EAGER",
-      "clue": "Stratégie d'un ORM qui charge les liés tout de suite, à l'inverse de lazy.",
+      "clue": "Stratégie d'un ORM qui charge d'emblée les objets liés, à l'inverse de lazy.",
       "alt": [
         "`FetchType.___`"
       ],
@@ -291,7 +291,7 @@
       "answer": "PARAMETER",
       "clue": "En anglais, la valeur passée à part à une requête préparée.",
       "alt": [
-        "Java : `ps.getParameterMetaData()` décrit chaque ___."
+        "En anglais, `ps.setString(1, nom)` remplit le premier « ___ »."
       ],
       "fact": "Envoyé séparément du texte SQL, il ne peut pas être pris pour du code."
     },
@@ -303,7 +303,7 @@
       "answer": "CARTESIAN",
       "clue": "En anglais, qualifie le produit de toutes les lignes par toutes les autres.",
       "alt": [
-        "Un `CROSS JOIN` donne le produit ___."
+        "En anglais, un `CROSS JOIN` donne un « ___ product »."
       ],
       "fact": "Deux tables de mille lignes donnent alors un million de lignes."
     },
@@ -375,7 +375,7 @@
       "answer": "ELASTIC",
       "clue": "Surnom du moteur de recherche JSON bâti sur Lucene.",
       "alt": [
-        "`docker run ___search:8`"
+        "`docker pull ___search:9.5.5`"
       ],
       "fact": "On le place souvent à côté d'une base SQL pour la recherche en texte libre."
     },
@@ -387,7 +387,7 @@
       "answer": "SSL",
       "clue": "Ancien nom, resté d'usage, du chiffrement de la connexion au serveur.",
       "alt": [
-        "`sslmode=require` impose ___ au client."
+        "Le « S » de HTTPS : TLS, que beaucoup appellent encore ___."
       ],
       "fact": "Le protocole réellement utilisé aujourd'hui s'appelle TLS."
     },

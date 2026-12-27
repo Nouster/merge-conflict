@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`apply`** exécute **pour de bon** les changements d'un plan : il crée, modifie ou supprime les ressources, puis met à jour l'état. Il réaffiche le plan et demande de taper `yes`, sauf avec `-auto-approve`.
+**`apply`** exécute **pour de bon** les changements d'un plan : il crée, modifie ou supprime les ressources, puis met à jour l'état. Sans plan enregistré, il affiche le plan et demande de taper `yes`, sauf avec `-auto-approve`.
 
 ## Analogie
 

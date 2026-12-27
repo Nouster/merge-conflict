@@ -197,7 +197,7 @@
       "row": 15,
       "col": 7,
       "answer": "FIELD",
-      "clue": "Variable déclarée dans une classe, hors de toute méthode (terme Java).",
+      "clue": "Variable déclarée dans une classe, hors de toute méthode (mot anglais).",
       "alt": [
         "Sans valeur donnée, un ___ de type `int` vaut 0 dès la création."
       ],

@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **échange de clés** permet à deux parties de s'accorder sur un **secret commun** sans jamais l'envoyer : chacune garde une valeur secrète et n'échange que des valeurs publiques. Avec des clés **éphémères** (ECDHE dans TLS), voler une clé plus tard ne déchiffre pas les échanges passés.
+Un **échange de clés** permet à deux parties de s'accorder sur un **secret commun** sans jamais l'envoyer (ECDHE dans TLS). En OAuth, le **code exchange** est une autre étape : le serveur de l'application troque le code d'autorisation contre des jetons.
 
 ## Analogie
 

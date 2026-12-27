@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **text block** est une chaîne **sur plusieurs lignes**, entre `\"\"\"`.
+Un **text block** est une chaîne **sur plusieurs lignes**, entre `"""`.
 
 ## Analogie
 

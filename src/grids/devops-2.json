@@ -75,7 +75,7 @@
       "answer": "PROMOTE",
       "clue": "Faire passer le même artefact de la recette à la production, sans le reconstruire.",
       "alt": [
-        "`kubectl rollout ___` reprend un déploiement canari avec certains outils."
+        "`kubectl argo rollouts ___ web` : fait avancer un canari en pause."
       ],
       "fact": "Reconstruire entre deux environnements, c'est livrer autre chose que ce qui fut testé."
     },
@@ -281,7 +281,7 @@
       "alt": [
         "Les secrets d'Actions sont ___ à l'affichage."
       ],
-      "fact": "Encodé en base64, un secret n'est plus reconnu et s'affiche en clair."
+      "fact": "Réécrit à l'envers ou lettre par lettre, un secret échappe au masquage et s'affiche."
     },
     {
       "number": 5,
@@ -289,7 +289,7 @@
       "row": 2,
       "col": 1,
       "answer": "REMOVE",
-      "clue": "Ce que fait `docker rm` : supprimer, là où `stop` n'arrête que.",
+      "clue": "Ce que fait `docker rm` : supprimer, là où `stop` ne fait qu'arrêter.",
       "alt": [
         "`docker run --rm` demande de ___ le conteneur à la sortie."
       ],

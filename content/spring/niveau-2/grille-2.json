@@ -6,7 +6,7 @@
   "seed": 1,
   "mystery": {
     "answer": "REST",
-    "clue": "Style d'API web : chaque ressource a une URL et se manipule avec les verbes HTTP.",
+    "clue": "Sigle du style d'API défini par Roy Fielding dans sa thèse.",
     "fact": "Roy Fielding l'a défini dans sa thèse de doctorat, en 2000."
   },
   "words": [
@@ -108,7 +108,7 @@
     },
     {
       "answer": "CORS",
-      "clue": "Règle du navigateur qui bloque les appels vers un autre domaine, sauf accord du serveur.",
+      "clue": "Mécanisme par lequel un serveur autorise le navigateur à l'appeler d'une autre origine.",
       "alt": [
         "En-tête `Access-Control-Allow-Origin` : le serveur autorise un autre domaine."
       ],
@@ -232,7 +232,7 @@
       "alt": [
         "Spring Security en génère une page par défaut, avant toute configuration."
       ],
-      "fact": "Sa page de connexion par défaut est servie par Spring Security lui-même, sans fichier HTML."
+      "fact": "Spring Security ne limite pas les essais de mot de passe par défaut : c'est à ajouter."
     },
     {
       "answer": "RETRY",

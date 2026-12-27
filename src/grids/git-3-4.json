@@ -48,7 +48,7 @@
       "answer": "PIN",
       "clue": "`$ gh issue ___ 12`",
       "alt": [
-        "`- uses: actions/checkout@8f4b7f8 # ___`"
+        "`- uses: actions/checkout@8f4b7f8…\n# ___ : SHA complet, pas un tag`"
       ],
       "fact": "Fixer une action à son SHA complet la met à l'abri d'un tag déplacé."
     },
@@ -72,7 +72,7 @@
       "answer": "WITH",
       "clue": "`- uses: actions/setup-node@v4\n  ___:\n    node-version: 22`",
       "alt": [
-        "`git log --___-mainline # ___:`"
+        "`- uses: actions/checkout@v4\n  ___:\n    fetch-depth: 0`"
       ],
       "fact": "La clé `with` passe des paramètres à une action."
     },
@@ -94,9 +94,9 @@
       "row": 6,
       "col": 8,
       "answer": "NOREF",
-      "clue": "`git update-ref --___-deref HEAD $h`",
+      "clue": "`#define ___ NULL`",
       "alt": [
-        "`GIT_TRACE=1  # ___ = sans référence`"
+        "`return ___;  /* pas de référence */`"
       ],
       "fact": "`--no-deref` écrit dans la référence symbolique elle-même."
     },
@@ -168,7 +168,7 @@
       "answer": "DROP",
       "clue": "`pick a1b2 Panier\n___ 9f8e Traces de debug`",
       "alt": [
-        "`git stash ___ stash@{1}`"
+        "`$ git stash ___ stash@{1}\nDropped stash@{1}`"
       ],
       "fact": "Un commit retiré ainsi reste dans le reflog."
     },
@@ -190,9 +190,9 @@
       "row": 16,
       "col": 2,
       "answer": "ADMIN",
-      "clue": "`gh pr merge 12 --___`",
+      "clue": "`gh pr merge 12 --___ --squash\n# protections ignorées`",
       "alt": [
-        "`\"permission\": \"___\"`"
+        "`\"permission\": \"___\"  # rôle maximal`"
       ],
       "fact": "L'option `--admin` passe outre les règles, pour qui en a le droit."
     },
@@ -204,7 +204,7 @@
       "answer": "PICK",
       "clue": "`___ a1b2c3d Ajoute le panier\nsquash d4e5f6a Corrige`",
       "alt": [
-        "`git rebase -i main # « ___ »`"
+        "`git rebase -i main\n___ a1b2c3d Panier`"
       ],
       "fact": "Supprimer la ligne d'un commit dans la liste le retire."
     },
@@ -216,7 +216,7 @@
       "answer": "OVERLAY",
       "clue": "`git checkout --no-___ v1 -- src`",
       "alt": [
-        "`git config checkout.___Mode false`"
+        "`git restore --___ --source=v1 -- src`"
       ],
       "fact": "En mode « no-overlay », les fichiers absents de la source sont retirés."
     },
@@ -310,7 +310,7 @@
       "row": 6,
       "col": 12,
       "answer": "FIX",
-      "clue": "`git bisect terms --term-old=___ed`",
+      "clue": "`git bisect start --term-old=broken \\\n  --term-new=___ed`",
       "alt": [
         "`git commit -m \"___: total négatif\"`"
       ],
@@ -334,7 +334,7 @@
       "row": 9,
       "col": 3,
       "answer": "SERVE",
-      "clue": "`git upload-pack # git ___`",
+      "clue": "`$ hg ___ -p 8000\nlistening at http://localhost:8000/`",
       "alt": [
         "`npx ___ ./public`"
       ],
@@ -360,7 +360,7 @@
       "answer": "PREPUSH",
       "clue": "`# .git/hooks/___\nnpm test || exit 1`",
       "alt": [
-        "`git config hooks.___ 1`"
+        "`# lefthook.yml\n___:\n  commands:`"
       ],
       "fact": "Le hook `pre-push` s'exécute après le contrôle du distant, avant l'envoi."
     },
@@ -396,7 +396,7 @@
       "answer": "ONLY",
       "clue": "`job:\n  ___:\n    - main`",
       "alt": [
-        "`git log --author-date-order\ngit push --force-with-lease # ___`"
+        "`gh pr diff 12 --name-___`"
       ],
       "fact": "Sur GitLab, `rules` remplace désormais `only` et `except`."
     },

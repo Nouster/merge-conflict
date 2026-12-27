@@ -60,7 +60,7 @@
       "answer": "SIGNALR",
       "clue": "Bibliothèque .NET de temps réel, avec des `Hub` et des `HubConnection`",
       "alt": [
-        "Transport temps réel de Microsoft, qui se rabat sur le `long polling`"
+        "Bibliothèque temps réel de Microsoft, qui peut se rabattre sur le `long polling`"
       ],
       "fact": "SignalR bascule entre WebSocket, Server-Sent Events et long polling selon ce que le navigateur supporte."
     },
@@ -74,7 +74,7 @@
       "alt": [
         "Gestionnaire de tâches asynchrones Python, avec `Redis` ou RabbitMQ en broker"
       ],
-      "fact": "Celery peut utiliser Redis ou RabbitMQ comme broker, et plusieurs autres backends."
+      "fact": "Celery accepte Redis, RabbitMQ ou SQS comme broker ; les résultats vont dans un backend."
     },
     {
       "number": 7,
@@ -82,7 +82,7 @@
       "row": 3,
       "col": 3,
       "answer": "ONCLOSE",
-      "clue": "Gestionnaire `ws.on…` d'un WebSocket, appelé quand la connexion est fermée",
+      "clue": "Gestionnaire d'un WebSocket `ws`, appelé quand la connexion est fermée",
       "alt": [
         "Handler WebSocket appelé à la fin de la connexion, après un éventuel `onerror`"
       ],
@@ -178,7 +178,7 @@
       "row": 13,
       "col": 0,
       "answer": "PULL",
-      "clue": "Mode où le consommateur demande ses messages, ex. `consumer.poll()`",
+      "clue": "Mode opposé au push : le consommateur réclame ses messages quand il est prêt",
       "alt": [
         "Consommation où le client réclame les données au lieu de les recevoir"
       ],
@@ -192,7 +192,7 @@
       "answer": "GROUP",
       "clue": "Ensemble de consommateurs se répartissant les `partitions` d'un topic Kafka",
       "alt": [
-        "Ensemble d'abonnés qui se répartissent la charge d'un flux, ex. `--describe`"
+        "Abonnés qui se répartissent la charge d'un flux, identifiés par un même `___.id`"
       ],
       "fact": "Si un membre tombe, Kafka redistribue ses partitions aux autres membres du groupe."
     },
@@ -288,7 +288,7 @@
       "answer": "RESOLVER",
       "clue": "Service DNS qui parcourt la chaîne pour répondre à `getaddrinfo()` de votre appli",
       "alt": [
-        "Serveur DNS récursif qui répond à la place du client, comme `dig +recurse`"
+        "Serveur DNS récursif qui cherche la réponse à la place du client, comme `1.1.1.1`"
       ],
       "fact": "Sous Linux, `getaddrinfo()` consulte souvent `/etc/hosts` avant le DNS, selon `nsswitch.conf`."
     },
@@ -336,7 +336,7 @@
       "answer": "PROFILER",
       "clue": "Outil qui chronomètre les fonctions d'un programme, ex. l'onglet `Performance`",
       "alt": [
-        "Analyse de la pile d'appels pour repérer le goulot d'étranglement"
+        "Outil qui échantillonne la pile d'appels pour repérer le goulot d'étranglement"
       ],
       "fact": "Un profiler par échantillonnage lit la pile d'appels à intervalle régulier, sans modifier le code."
     },
@@ -372,7 +372,7 @@
       "answer": "SHEDDING",
       "clue": "Rejet volontaire de requêtes quand le serveur sature, réponse `503` immédiate",
       "alt": [
-        "Abandon des requêtes les moins prioritaires pour protéger la charge, ex. `429`"
+        "Abandon des requêtes les moins prioritaires pour soulager un serveur surchargé, ex. `429`"
       ],
       "fact": "Rejeter une requête coûte très peu, alors qu'une requête gardée trop longtemps consomme encore des ressources."
     },
@@ -396,9 +396,9 @@
       "answer": "AMQP",
       "clue": "Protocole binaire de messagerie, port `5672`, dont les messages portent une `routing key`",
       "alt": [
-        "Standard OASIS de messagerie, avec des `exchange` et des `binding`"
+        "Protocole de messagerie de RabbitMQ (0-9-1), avec des `exchange` et des `binding`"
       ],
-      "fact": "AMQP 1.0 est un standard OASIS, différent de la version 0-9-1 utilisée par RabbitMQ."
+      "fact": "AMQP 1.0, standard OASIS, diffère de la version 0-9-1 ; RabbitMQ 4 gère les deux."
     },
     {
       "number": 26,
@@ -418,7 +418,7 @@
       "row": 15,
       "col": 10,
       "answer": "QOS",
-      "clue": "Qualité de service : garantie de débit et de priorité, ex. `DSCP` ou `prefetch`",
+      "clue": "Réglage qui garantit débit et priorité à certains flux, ex. marquage `DSCP`",
       "alt": [
         "Niveaux MQTT `0`, `1` et `2` de garantie de livraison"
       ],

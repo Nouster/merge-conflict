@@ -10,7 +10,7 @@
   "mystery": {
     "answer": "INTERNET",
     "clue": "Réseau mondial de réseaux interconnectés par le protocole IP",
-    "fact": "Son ancêtre ARPANET a envoyé son premier message en 1969 entre deux universités américaines.",
+    "fact": "Son ancêtre ARPANET a transmis son premier message en 1969, de l'UCLA au SRI.",
     "cells": [
       [
         9,
@@ -53,7 +53,7 @@
       "row": 0,
       "col": 0,
       "answer": "DYNAMIC",
-      "clue": "Page générée par le serveur à chaque requête, selon le contexte",
+      "clue": "Se dit d'une page générée par le serveur à chaque requête, selon le contexte",
       "alt": [
         "Qui change selon le visiteur, le panier ou la langue, car calculé à la demande"
       ],
@@ -69,7 +69,7 @@
       "alt": [
         "Relié au réseau : l'état d'un appareil qui peut émettre et recevoir"
       ],
-      "fact": "navigator.onLine peut valoir true même si la machine n'a pas accès à Internet."
+      "fact": "Sur un téléphone, le mode avion coupe les radios ; le Wi-Fi peut souvent être réactivé."
     },
     {
       "number": 7,
@@ -93,7 +93,7 @@
       "alt": [
         "Instant de création d'une réponse, exprimé en GMT dans un en-tête"
       ],
-      "fact": "Les en-têtes HTTP de moment utilisent toujours le fuseau GMT, jamais le fuseau local."
+      "fact": "Les horodatages des en-têtes HTTP sont toujours en GMT, jamais en heure locale."
     },
     {
       "number": 9,
@@ -117,7 +117,7 @@
       "alt": [
         "Suite de caractères lisibles, comme du HTML ou du CSS"
       ],
-      "fact": "Le standard ASCII ne compte que 128 caractères de base ; UTF-8 couvre presque tout l'alphabet."
+      "fact": "L'ASCII ne compte que 128 caractères ; UTF-8 peut encoder tous les caractères d'Unicode."
     },
     {
       "number": 13,
@@ -185,7 +185,7 @@
       "row": 12,
       "col": 0,
       "answer": "TLS",
-      "clue": "Protocole de chiffrement des échanges, à la base du cadenas de HTTPS",
+      "clue": "Protocole de chiffrement qui a remplacé SSL, utilisé aujourd'hui par HTTPS",
       "alt": [
         "Successeur de SSL, qui chiffre et authentifie la connexion"
       ],
@@ -271,7 +271,7 @@
       "answer": "CONTENT",
       "clue": "Ce qu'un message transporte après ses en-têtes : son corps",
       "alt": [
-        "Ce qu'une page affiche, comme le corps d'une réponse HTTP"
+        "Ce qui est utile dans un message : texte, images, corps d'une réponse HTTP"
       ],
       "fact": "Content-Encoding (gzip, br) peut compresser le contenu sans changer son type."
     },
@@ -379,7 +379,7 @@
       "answer": "STATUS",
       "clue": "Code à trois chiffres renvoyé par le serveur, comme 404 ou 200",
       "alt": [
-        "Première ligne d'une réponse HTTP, avec le code et la phrase associée"
+        "Résultat d'une réponse HTTP, donné sur sa première ligne par un nombre et une phrase"
       ],
       "fact": "Le code 418 « I'm a teapot » vient d'un canular, et les serveurs l'utilisent rarement."
     },

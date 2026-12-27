@@ -236,9 +236,9 @@
       "answer": "SCHEDULE",
       "clue": "Déclencheur d'un workflow à heures fixes.",
       "alt": [
-        "`on: ___:` suivi d'un `cron`."
+        "`on.___` suivi d'un `cron`"
       ],
-      "fact": "Les horaires sont en UTC et peuvent être retardés quand le service est chargé."
+      "fact": "Les horaires sont en UTC par défaut et un run peut être retardé si le service est chargé."
     },
     {
       "number": 29,
@@ -344,7 +344,7 @@
       "answer": "PROCESS",
       "clue": "Programme en cours d'exécution, identifié par un PID.",
       "alt": [
-        "`ps` liste les ___es actifs."
+        "`ps` les liste : des programmes en cours d'exécution, au singulier anglais."
       ],
       "fact": "Un conteneur ne vit que tant que son processus principal tourne."
     },
@@ -366,7 +366,7 @@
       "row": 8,
       "col": 2,
       "answer": "DEBUG",
-      "clue": "Chercher et corriger la cause d'un bug.",
+      "clue": "Traquer puis corriger la cause d'un défaut dans un programme.",
       "alt": [
         "Niveau de log le plus bavard des deux : `___` ou `info`."
       ],

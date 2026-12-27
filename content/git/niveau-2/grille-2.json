@@ -38,7 +38,7 @@
       "answer": "EXTENSION",
       "clue": "`gh ___ install` : ajouter une commande à la CLI de GitHub.",
       "alt": ["Module qui ajoute des fonctions à `gh` ou à un éditeur."],
-      "fact": "N'importe qui peut en publier : un dépôt nommé `gh-…` suffit."
+      "fact": "N'importe qui peut en publier : un dépôt `gh-…` avec un exécutable du même nom."
     },
     {
       "answer": "USER",
@@ -49,7 +49,7 @@
     {
       "answer": "MERGETRAIN",
       "clue": "File de GitLab qui teste chaque demande avec celles qui la précèdent (en un mot).",
-      "alt": ["Le « merge ___ » de GitLab, des wagons qui fusionnent à la suite."],
+      "alt": ["Nom GitLab, en un mot, de la file où les demandes se suivent comme des wagons."],
       "fact": "Chaque pipeline inclut les demandes qui sont devant dans la file."
     },
     {
@@ -120,7 +120,7 @@
     },
     {
       "answer": "SUB",
-      "clue": "Préfixe des mots « submodule » et « subtree ».",
+      "clue": "`git ___module add <url>` : loger un dépôt dans un autre.",
       "alt": ["En Markdown GitHub, la balise `<___>` met un texte en indice."],
       "fact": "Un sous-module fige un commit précis d'un autre dépôt."
     },
@@ -132,7 +132,7 @@
     },
     {
       "answer": "TARGET",
-      "clue": "Branche qui recevra les changements d'une demande de fusion (mot anglais).",
+      "clue": "« Cible » d'une demande de fusion, telle que GitLab la nomme en anglais.",
       "alt": ["GitLab affiche « source branch » et « ___ branch »."],
       "fact": "On peut la modifier après avoir ouvert la demande."
     },

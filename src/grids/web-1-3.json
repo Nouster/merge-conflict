@@ -138,7 +138,7 @@
       "row": 9,
       "col": 0,
       "answer": "CODE",
-      "clue": "Nombre à trois chiffres renvoyé avec chaque réponse HTTP, comme `200` ou `404`",
+      "clue": "Les `200`, `301`, `404` ou `500` : un nombre qui résume le sort d'une requête",
       "alt": [
         "Nombre qui dit si une requête a réussi, échoué ou doit être redirigée"
       ],
@@ -200,7 +200,7 @@
       "answer": "MISSING",
       "clue": "Qui manque à l'appel : un champ ou un argument attendu n'est pas là",
       "alt": [
-        "Ce que dit un 404 : la ressource demandée n'est pas là"
+        "Qualifie une dépendance, un fichier ou un champ requis qu'on ne trouve pas"
       ],
       "fact": "Le 404 ne dit pas que la ressource a existé avant : il dit seulement qu'elle n'est pas trouvée."
     },
@@ -402,7 +402,7 @@
       "row": 11,
       "col": 9,
       "answer": "REASON",
-      "clue": "Texte court qui suit le code HTTP, par exemple « OK » ou « Bad Request »",
+      "clue": "Le premier mot de « ___ phrase », le texte court qui suit le code HTTP",
       "alt": [
         "Ce qui explique le statut en clair dans la ligne de réponse"
       ],

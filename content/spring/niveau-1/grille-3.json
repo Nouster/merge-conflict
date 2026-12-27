@@ -64,7 +64,7 @@
       "alt": [
         "`@Rest___ class ChatApi { }` : la porte d'entrée de l'API."
       ],
-      "fact": "Il fait partie du patron MVC (Modèle-Vue-Contrôleur) : lui seul parle au client."
+      "fact": "Il fait partie du patron MVC (Modèle-Vue-Contrôleur) : c'est lui qui reçoit les requêtes."
     },
     {
       "answer": "CONSUMER",
@@ -148,9 +148,9 @@
     },
     {
       "answer": "HEADER",
-      "clue": "Ligne `Content-Type: application/json` : métadonnée placée avant le corps.",
+      "clue": "En anglais : ligne comme `Content-Type: application/json`, placée avant le corps.",
       "alt": [
-        "`Authorization: Bearer abc` : une ligne de ce type porte le jeton."
+        "En anglais : la ligne `Authorization: Bearer abc` qui porte le jeton."
       ],
       "fact": "Les noms ne sont pas sensibles à la casse : `content-type` vaut `Content-Type`."
     },

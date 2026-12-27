@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-La clé **defaults** fixe des réglages communs à toutes les étapes d'un job ou d'un workflow.
+La clé **defaults** fixe des réglages communs aux étapes `run` d'un job ou d'un workflow.
 
 ## Analogie
 

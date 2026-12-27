@@ -28,9 +28,9 @@
     },
     {
       "answer": "PROXYGEN",
-      "clue": "`org.example.User$HibernateProxy$x1` : classe issue de la ___ (abrégé).",
+      "clue": "Création à l'exécution de classes mandataires : contraction anglaise de deux mots.",
       "alt": [
-        "Fabrication à l'exécution de classes mandataires."
+        "Génération de mandataires, en un mot anglais contracté."
       ],
       "fact": "Byte Buddy sert à cela."
     },
@@ -92,7 +92,7 @@
     },
     {
       "answer": "POLICY",
-      "clue": "`RetryPolicy`, `RejectedExecutionHandler` : des ___s remplaçables.",
+      "clue": "`RejectedExecutionHandler` applique une « saturation ___ » remplaçable.",
       "alt": [
         "Règle de décision rangée dans son propre objet."
       ],
@@ -108,7 +108,7 @@
     },
     {
       "answer": "TAG",
-      "clue": "`docker build -t api:1.4` attribue une ___.",
+      "clue": "`docker build -t api:1.4` attribue un ___.",
       "alt": [
         "`git ___ v1.0` marque un commit."
       ],
@@ -120,13 +120,13 @@
       "alt": [
         "Hasard ajouté aux reprises pour désynchroniser les clients."
       ],
-      "fact": "Sans elle, tous réessaient au même instant."
+      "fact": "Sans ce hasard, tous réessaient au même instant."
     },
     {
       "answer": "PROVIDER",
       "clue": "`ServiceLoader` charge des « service ___s ».",
       "alt": [
-        "`ObjectProvider<T>` en Spring."
+        "`Object___<T>` : en Spring, fournit un bean à la demande."
       ],
       "fact": "Le SPI est son contrat."
     },
@@ -168,7 +168,7 @@
       "alt": [
         "Composant qui choisit la destination."
       ],
-      "fact": "Spring Cloud Gateway en définit des routes."
+      "fact": "Spring Cloud Gateway aiguille ainsi chaque requête vers le bon service."
     },
     {
       "answer": "OPENS",
@@ -176,7 +176,7 @@
       "alt": [
         "Directive Java qui autorise la réflexion sur un package."
       ],
-      "fact": "Différente d'`exports`, qui ouvre à la compilation."
+      "fact": "`exports` expose l'API publique ; ici, il s'agit de réflexion à l'exécution."
     },
     {
       "answer": "ROW",
@@ -196,7 +196,7 @@
     },
     {
       "answer": "RETRY",
-      "clue": "`@Retryable(maxAttempts = 3)`",
+      "clue": "`@___able(maxAttempts = 3)`",
       "alt": [
         "Nouvelle tentative après un échec passager."
       ],
@@ -222,7 +222,7 @@
       "answer": "GATHER",
       "clue": "Scatter-___ : la phase qui réunit les réponses.",
       "alt": [
-        "`allOf(f1, f2, f3).thenApply(…)` en est le moment."
+        "En anglais, réunir les réponses : `allOf(f1, f2, f3).thenApply(…)`."
       ],
       "fact": "Il faut décider quoi faire des réponses manquantes."
     },

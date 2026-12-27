@@ -54,7 +54,7 @@
       "answer": "DENORM",
       "clue": "Table de lecture qui recopie le nom du client : ___ (abrégé).",
       "alt": [
-        "Dupliquer des données pour éviter des jointures."
+        "Dupliquer des données pour éviter des jointures (abrégé)."
       ],
       "fact": "Elle accélère la lecture et complique l'écriture."
     },
@@ -76,7 +76,7 @@
     },
     {
       "answer": "VALIDATOR",
-      "clue": "`ConstraintValidator<Email, String>` : un ___.",
+      "clue": "`class EmailCheck implements Constraint___<Email, String>`",
       "alt": [
         "Objet qui vérifie des règles sur une valeur."
       ],
@@ -84,7 +84,7 @@
     },
     {
       "answer": "ASSEMBLER",
-      "clue": "`UserAssembler.toDto(user)` : objet qui construit un DTO.",
+      "clue": "`User___.toDto(user)` : objet qui construit un DTO.",
       "alt": [
         "Composant qui monte une représentation à partir du domaine."
       ],
@@ -100,7 +100,7 @@
     },
     {
       "answer": "COLD",
-      "clue": "`Flux.defer(() -> load())` : ___, rien sans abonné.",
+      "clue": "`Flux.defer(() -> load())` : flux « ___ », le contraire de « hot ».",
       "alt": [
         "« ___ start » : première invocation lente."
       ],
@@ -182,7 +182,7 @@
       "answer": "AVAILABLE",
       "clue": "`99.9 %` : part du temps où le service est « ___ ».",
       "alt": [
-        "Le « A » du théorème CAP."
+        "Adjectif anglais : ce que le « A » du théorème CAP demande à un service."
       ],
       "fact": "Trois neuf autorisent 8 h 46 de panne par an."
     },
@@ -190,7 +190,7 @@
       "answer": "HARDCODE",
       "clue": "`String url = \"http://10.0.0.5\";` : ___r une valeur.",
       "alt": [
-        "Écrire une valeur dans le code au lieu de la configurer."
+        "Figer une valeur dans le programme au lieu de la configurer."
       ],
       "fact": "On le repère souvent au premier changement d'environnement."
     },
@@ -260,7 +260,7 @@
     },
     {
       "answer": "LAZYLOAD",
-      "clue": "`LazyInitializationException` hors session : ___ (en un mot).",
+      "clue": "Relation non initialisée hors session : effet du « ___ » (deux mots anglais collés).",
       "alt": [
         "Ne charger une relation qu'au premier accès."
       ],

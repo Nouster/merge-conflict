@@ -6,11 +6,11 @@
   "seed": 1,
   "mystery": {
     "answer": "MOCKITO",
-    "clue": "Bibliothèque Java qui génère des doublures de test, programmées puis vérifiées.",
+    "clue": "En Java, le duo `when` et `verify` : quelle bibliothèque le fournit ?",
     "fact": "Son nom est un clin d'œil au cocktail mojito."
   },
   "words": [
-    {"answer": "BEHAVIOR", "clue": "Ce qu'un bon test observe de l'extérieur, et non la façon dont le code s'y prend.", "alt": ["`___-driven development` : des scénarios écrits du point de vue de l'utilisateur."], "fact": "Dan North a proposé le BDD pour remplacer le mot « test » par des phrases commençant par « should »."},
+    {"answer": "BEHAVIOR", "clue": "Ce qu'un bon test observe de l'extérieur, et non la façon dont le code s'y prend.", "alt": ["`___-driven development` : des scénarios écrits du point de vue de l'utilisateur."], "fact": "Dan North, père du BDD, préférait dire « comportement » plutôt que « test »."},
     {"answer": "ERRORS", "clue": "Compteur Surefire des exceptions imprévues, distinct des assertions ratées.", "alt": ["`Tests run: 3, Failures: 0, ___: 1` : un `NullPointerException` est passé."], "fact": "JUnit 4 et Maven séparent les assertions fausses des exceptions imprévues : on ne les corrige pas pareil."},
     {"answer": "LIFECYCLE", "clue": "Réglage JUnit qui choisit : une instance de la classe par méthode, ou une seule.", "alt": ["`@TestInstance(___.PER_CLASS)` : les champs survivent d'un test à l'autre."], "fact": "Par défaut, JUnit 5 crée une nouvelle instance pour chaque méthode de test, ce qui isole les champs."},
     {"answer": "ARRANGE", "clue": "Première des trois phases AAA : préparer le décor avant d'exécuter quoi que ce soit.", "alt": ["Dans un test AAA, bloc qui crée les objets et règle les réponses des doublures."], "fact": "Un bloc de préparation très long signale souvent que la classe testée a trop de dépendances."},

@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **paramètre** est une valeur fournie **séparément du texte de la commande**. Dans une requête préparée, le moteur connaît la structure avant de recevoir la valeur : elle ne peut pas la changer.
+Un **paramètre** est une valeur fournie à part : `?id=7` dans une URL, ou la valeur liée à un `?` en SQL. Celui d'une URL est choisi par le client, donc à valider. Dans une requête préparée, il ne peut pas changer la structure de la commande.
 
 ## Analogie
 

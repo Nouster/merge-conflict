@@ -162,7 +162,7 @@
       "row": 8,
       "col": 0,
       "answer": "VIRTUAL",
-      "clue": "Proxy qui ne crée l'objet coûteux qu'au premier usage.",
+      "clue": "En anglais : qualifie le proxy qui ne crée l'objet coûteux qu'au premier usage.",
       "alt": [
         "« ___ proxy » : une image chargée quand on l'affiche."
       ],
@@ -212,7 +212,7 @@
       "answer": "CALLABLE",
       "clue": "Tâche qui renvoie un résultat et peut lever une exception, en Java.",
       "alt": [
-        "`___<Integer> task = () -> 42;`"
+        "`___<Integer> task = () -> { Thread.sleep(10); return 42; };`"
       ],
       "fact": "`Runnable`, lui, ne renvoie rien."
     },
@@ -320,7 +320,7 @@
       "answer": "SEGREGATE",
       "clue": "Verbe anglais du « I » de SOLID : préférer de petites interfaces ciblées.",
       "alt": [
-        "« Interface ___gation Principle »"
+        "ISP : mieux vaut « ___ » une grosse interface en plusieurs petites."
       ],
       "fact": "Un client ne doit pas dépendre de méthodes inutiles."
     },
@@ -392,7 +392,7 @@
       "answer": "SELECTOR",
       "clue": "Fonction qui extrait une vue calculée de l'état d'un store.",
       "alt": [
-        "`___(state) => state.cart.total`"
+        "`const ___ = (state) => state.cart.total`"
       ],
       "fact": "Reselect les mémorise pour éviter les recalculs."
     },
@@ -414,7 +414,7 @@
       "row": 10,
       "col": 11,
       "answer": "COLLEAGUE",
-      "clue": "Nom des objets qui communiquent à travers un médiateur.",
+      "clue": "En anglais, au singulier : nom d'un objet qui communique via un médiateur.",
       "alt": [
         "Chaque ___ ne connaît que le médiateur."
       ],

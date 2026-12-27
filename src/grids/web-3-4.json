@@ -62,7 +62,7 @@
       "row": 0,
       "col": 0,
       "answer": "STUN",
-      "clue": "Sortie `srflx` : serveur WebRTC qui renvoie son adresse publique au client",
+      "clue": "Serveur qui indique au client sa propre adresse publique : candidat `srflx` en WebRTC",
       "alt": [
         "Serveur d'aide au NAT traversal pour WebRTC, sans relayer le flux"
       ],
@@ -76,9 +76,9 @@
       "answer": "MISMATCH",
       "clue": "Deux valeurs qui devraient concorder ne concordent pas : `12` annoncé, 9 reçus",
       "alt": [
-        "Erreur de types incompatibles, comme `\"12\" === 12` qui vaut `false`"
+        "Types qui ne concordent pas, comme dans `\"12\" === 12`, qui vaut `false`"
       ],
-      "fact": "Les noms d'en-têtes HTTP ne tiennent pas compte de la casse : `Content-type` et `Content-Type` désignent le même en-tête."
+      "fact": "Un `Content-Length` faux crée ce désaccord : le client peut tronquer la réponse ou attendre."
     },
     {
       "number": 7,
@@ -160,7 +160,7 @@
       "answer": "AVIF",
       "clue": "Format d'image fondé sur le codec AV1, plus léger que `JPEG`",
       "alt": [
-        "Format d'image, à placer en premier dans une balise `picture` avec repli"
+        "Format dérivé d'un codec vidéo, à placer avant WebP dans une balise `<picture>`"
       ],
       "fact": "AVIF est standardisé par l'AOMedia, le consortium qui développe aussi le codec AV1."
     },
@@ -222,7 +222,7 @@
       "alt": [
         "Outil qui envoie une requête `GET` et affiche la réponse en onglets"
       ],
-      "fact": "Postman est aussi un client graphique : l'interface a été développée à l'origine comme une extension du navigateur."
+      "fact": "Postman a débuté comme extension de Chrome avant de devenir une application."
     },
     {
       "number": 29,
@@ -242,9 +242,9 @@
       "row": 17,
       "col": 0,
       "answer": "COOKIES",
-      "clue": "Petit fichier de session (ex. `sid=abc`) stocké par le navigateur",
+      "clue": "Petites données de session (ex. `sid=abc`) que le navigateur stocke et renvoie",
       "alt": [
-        "Donnée renvoyée à chaque requête vers le même domaine, sauf exception SameSite"
+        "Données renvoyées à chaque requête vers le même site, sauf restriction `SameSite`"
       ],
       "fact": "L'attribut `SameSite` existe pour limiter l'envoi de ces données lors de requêtes entre sites."
     },
@@ -314,11 +314,11 @@
       "row": 0,
       "col": 11,
       "answer": "CLOSE",
-      "clue": "Terminer un flux ou un socket : `res.end()`",
+      "clue": "Méthode Node qui libère un serveur ou un flux de fichier : `server.___()`",
       "alt": [
         "Clore une connexion WebSocket avec un code `1000`"
       ],
-      "fact": "En WebSocket, `close()` ne rouvre jamais la connexion : il faut créer une nouvelle instance."
+      "fact": "Après `close()`, un WebSocket ne se rouvre pas : il faut créer une nouvelle instance."
     },
     {
       "number": 8,
@@ -328,7 +328,7 @@
       "answer": "SSR",
       "clue": "Rendu HTML produit par le serveur à chaque `GET`, affiché sans attendre le JS",
       "alt": [
-        "Opposé du rendu côté client : le contenu n'apparaît qu'après le JavaScript"
+        "Opposé du rendu côté client : le HTML arrive déjà rempli par le serveur"
       ],
       "fact": "Le SSR livre un HTML complet, que le navigateur peut afficher avant d'exécuter le moindre JavaScript."
     },
@@ -376,7 +376,7 @@
       "answer": "VITALS",
       "clue": "Indicateurs de performance Google : `LCP`, `INP` et `CLS`",
       "alt": [
-        "Trois mesures de chargement et de stabilité de page, relevées sur le terrain"
+        "Trois mesures de chargement, réactivité et stabilité d'une page, relevées sur le terrain"
       ],
       "fact": "Les Core Web Vitals sont mesurés sur de vrais utilisateurs, pas seulement en laboratoire."
     },
@@ -398,7 +398,7 @@
       "row": 9,
       "col": 9,
       "answer": "THROTTLING",
-      "clue": "Bridage du débit côté serveur, signalé par `429 Too Many Requests`",
+      "clue": "Ralentir volontairement un client trop bavard pour protéger le serveur",
       "alt": [
         "Quota de requêtes : le client doit attendre `Retry-After` avant de réessayer"
       ],
@@ -426,7 +426,7 @@
       "alt": [
         "Bibliothèque C de cryptographie et de TLS, utilisée par de nombreux serveurs"
       ],
-      "fact": "La bibliothèque TLS la plus connue des serveurs web est souvent celle-ci, mais d'autres implémentations existent (BoringSSL, LibreSSL)."
+      "fact": "Bibliothèque TLS très répandue sur les serveurs, mais pas la seule : BoringSSL, LibreSSL."
     },
     {
       "number": 27,
@@ -434,7 +434,7 @@
       "row": 13,
       "col": 4,
       "answer": "HTTPIE",
-      "clue": "Client HTTP en ligne de commande, à sortie colorée : `http GET exemple.fr`",
+      "clue": "Client en ligne de commande écrit en Python, à sortie colorée, qui envoie du JSON",
       "alt": [
         "Alternative plus lisible à `curl` pour envoyer des requêtes `POST` en JSON"
       ],

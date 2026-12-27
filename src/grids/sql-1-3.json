@@ -280,7 +280,7 @@
       "answer": "OBJECT",
       "clue": "Tout élément créé dans la base : table, vue, index…",
       "alt": [
-        "`\\d` liste chaque ___ du schéma dans psql."
+        "`DROP VIEW`, `DROP INDEX` : chaque commande détruit un ___ de la base."
       ],
       "fact": "Chacun a un propriétaire, qui peut en donner l'accès."
     },
@@ -326,9 +326,9 @@
       "row": 4,
       "col": 2,
       "answer": "DECIMAL",
-      "clue": "Type des nombres à virgule exacts, à précision fixée.",
+      "clue": "Type à virgule exact, synonyme de `NUMERIC`.",
       "alt": [
-        "`prix ___(10, 2)`"
+        "`NUMERIC(10, 2)` peut aussi s'écrire `___(10, 2)`."
       ],
       "fact": "C'est le bon choix pour les montants d'argent."
     },
@@ -340,7 +340,7 @@
       "answer": "IMPORT",
       "clue": "Charger dans la base des données venues d'un fichier.",
       "alt": [
-        "SQLite : `.___ data.csv client`"
+        "SQLite : `.___ --csv data.csv client`"
       ],
       "fact": "Vérifiez l'encodage du fichier, sinon les accents arrivent abîmés."
     },
@@ -364,7 +364,7 @@
       "answer": "DUMP",
       "clue": "Export complet d'une base sous forme de fichier.",
       "alt": [
-        "`pg___ mydb > base.sql`"
+        "`pg____ mydb > base.sql`"
       ],
       "fact": "Il contient les commandes pour recréer les tables et leurs données."
     },
@@ -378,7 +378,7 @@
       "alt": [
         "`SELECT` sert à ___ des lignes."
       ],
-      "fact": "Le verbe le plus courant dans la documentation reste « query » ou « fetch »."
+      "fact": "La documentation de PostgreSQL résume `SELECT` par ces mots : « retrieve rows »."
     },
     {
       "number": 21,

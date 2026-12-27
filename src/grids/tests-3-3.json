@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "FLAKY",
-    "clue": "`1 ___, 41 passed` : Playwright a dû rejouer un test pour le voir vert.",
+    "clue": "Résumé Playwright `1 ___, 41 passed` : quel mot désigne le test qui hésite ?",
     "fact": "Un test instable est pire qu'un test absent quand l'équipe prend l'habitude d'ignorer le rouge.",
     "cells": [
       [
@@ -162,9 +162,9 @@
       "row": 13,
       "col": 8,
       "answer": "STALL",
-      "clue": "`> :test 87% EXECUTING, build ___ed: no output for 20 min`",
+      "clue": "`> :test 87% EXECUTING` depuis 20 min sans une ligne : le build est « ___ed ».",
       "alt": [
-        "`WARN download ___ed, retrying` : le téléchargement des navigateurs n'avance plus."
+        "`WARN download ___ed` : plus aucun octet depuis 5 min, sans erreur ni abandon."
       ],
       "fact": "Un délai maximal par étape évite qu'un job bloqué occupe un runner pendant des heures."
     },
@@ -390,7 +390,7 @@
       "row": 12,
       "col": 3,
       "answer": "NANOS",
-      "clue": "`System.___Time()` : mesurer une durée sans craindre un réglage de l'horloge.",
+      "clue": "`ChronoUnit.___.between(t0, t1)` : compter un écart en milliardièmes de seconde.",
       "alt": [
         "`Duration.ofMillis(1).to___()` vaut `1_000_000`."
       ],

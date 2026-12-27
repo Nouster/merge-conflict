@@ -126,7 +126,7 @@
       "row": 7,
       "col": 9,
       "answer": "GCM",
-      "clue": "Mode authentifié basé sur un compteur, contrairement à CBC qui chaîne les blocs.",
+      "clue": "Mode authentifié à compteur de Galois : le choix courant avec AES, loin devant CBC.",
       "alt": [
         "Sigle final de `AES/___/NoPadding`."
       ],
@@ -222,9 +222,9 @@
       "row": 16,
       "col": 5,
       "answer": "ZERODAY",
-      "clue": "Faille sans correctif, à la différence d'une faille connue mais pas encore patchée.",
+      "clue": "Faille exploitée avant que l'éditeur ait un correctif, et non faute de mise à jour.",
       "alt": [
-        "Les défenseurs ont eu zéro jour pour la corriger avant son exploitation."
+        "Les défenseurs n'ont eu aucun délai pour la corriger avant son exploitation."
       ],
       "fact": "Certaines failles de ce genre visant les téléphones se revendent plus d'un million de dollars."
     },

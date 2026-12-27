@@ -160,7 +160,7 @@
       "answer": "PART",
       "clue": "`// Commande crée ses lignes :\n// Ligne est une ___ du tout`",
       "alt": [
-        "`multipart/___ ; Commande *-- ___`"
+        "`// composition, côté contenu :\n// whole / ___`"
       ],
       "fact": "Elle n'est pas partagée entre plusieurs touts."
     },
@@ -198,7 +198,7 @@
       "alt": [
         "`new InputStreamReader(in)\n// patron ___`"
       ],
-      "fact": "`InputStreamReader` en est un autre exemple."
+      "fact": "`OutputStreamWriter` en est un autre exemple."
     },
     {
       "number": 23,
@@ -230,7 +230,7 @@
       "row": 14,
       "col": 0,
       "answer": "PROXY",
-      "clue": "`___.newProxyInstance(cl, i, h)`",
+      "clue": "`___.getInvocationHandler(o)`",
       "alt": [
         "`// @Transactional : Spring crée\n// un ___ autour du bean`"
       ],
@@ -280,7 +280,7 @@
       "answer": "HIDE",
       "clue": "`static void f() {} // en fille :\n// on ___ f, sans redéfinir`",
       "alt": [
-        "`// champ de même nom en fille :\n// field ___ing`"
+        "`// JLS : a subclass field can\n// ___ the parent one`"
       ],
       "fact": "`@Override` y provoque une erreur de compilation."
     },
@@ -362,7 +362,7 @@
       "row": 6,
       "col": 9,
       "answer": "CHECKED",
-      "clue": "`unreported exception; must be\ncaught // exception ___`",
+      "clue": "`unreported exception IOException;\nmust be caught // exception ___`",
       "alt": [
         "`class SoldeException\n  extends Exception {} // ___`"
       ],

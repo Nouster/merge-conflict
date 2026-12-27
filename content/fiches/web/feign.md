@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**Feign** est une bibliothèque Java qui décrit un client HTTP sous forme d'interface annotée : chaque méthode devient un appel réseau. Elle a été développée chez Netflix et reprise par Spring sous le nom OpenFeign.
+**Feign** est une bibliothèque Java qui décrit un client HTTP sous forme d'interface annotée : chaque méthode devient un appel réseau. Née chez Netflix, elle est devenue le projet communautaire OpenFeign, que Spring Cloud intègre.
 
 ## Analogie
 

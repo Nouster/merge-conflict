@@ -16,7 +16,7 @@
       "alt": [
         "`runs.using: composite` regroupe plusieurs étapes en une seule brique."
       ],
-      "fact": "Une version composite regroupe plusieurs étapes."
+      "fact": "Elle peut déclarer des entrées et des sorties, comme une fonction."
     },
     {
       "answer": "TERRAFORM",
@@ -28,7 +28,7 @@
     },
     {
       "answer": "RECIPE",
-      "clue": "La suite d'instructions qui fabrique toujours la même image.",
+      "clue": "La liste d'ingrédients et d'étapes qui décrit comment fabriquer une image.",
       "alt": [
         "Un Dockerfile est une ___ : mêmes ingrédients, même plat."
       ],
@@ -56,7 +56,7 @@
       "alt": [
         "`apt-get ___ -y` en une seule couche avec `update`."
       ],
-      "fact": "Séparer `update` et cette commande laisse un cache périmé."
+      "fact": "Sous `apt-get`, le même mot doit suivre `update` dans le même `RUN`."
     },
     {
       "answer": "SILO",
@@ -92,9 +92,9 @@
     },
     {
       "answer": "DORA",
-      "clue": "Programme de recherche derrière quatre mesures de la livraison.",
+      "clue": "Programme de recherche connu pour ses mesures de la performance de livraison.",
       "alt": [
-        "Fréquence, délai, taux d'échec et temps de rétablissement : les mesures ___."
+        "Fréquence, délai, échecs, rétablissement, reprises : les mesures ___."
       ],
       "fact": "Ses études montrent que vitesse et stabilité vont ensemble."
     },
@@ -156,7 +156,7 @@
     },
     {
       "answer": "MARKETPLACE",
-      "clue": "Catalogue d'actions où la version doit être épinglée.",
+      "clue": "Catalogue GitHub où l'on choisit une action, avant d'en épingler la version.",
       "alt": [
         "L'icône « vérifié » y distingue certains éditeurs."
       ],
@@ -212,7 +212,7 @@
     },
     {
       "answer": "TEST",
-      "clue": "Vérification qui doit passer avant de construire ou publier.",
+      "clue": "Vérification qui exécute le code et doit passer avant de publier.",
       "alt": [
         "`docker build --target ___`"
       ],
@@ -228,7 +228,7 @@
     },
     {
       "answer": "MANUAL",
-      "clue": "Approbation humaine avant la prod, à l'opposé du déploiement continu.",
+      "clue": "Qui exige un geste humain avant la prod, à l'inverse du déploiement continu.",
       "alt": [
         "La livraison continue garde une décision ___."
       ],

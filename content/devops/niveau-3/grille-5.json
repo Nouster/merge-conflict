@@ -54,7 +54,7 @@
       "answer": "README",
       "clue": "`## Runbook` dans le ___ du service.",
       "alt": [
-        "`docker scout` lit le ___ sur Docker Hub ? Non : le fichier d'accueil du dépôt."
+        "Fichier d'accueil affiché sur la page principale d'un dépôt GitHub : le ___."
       ],
       "fact": "Une commande de démarrage testée en CI ne périme pas."
     },
@@ -118,7 +118,7 @@
       "answer": "SHELL",
       "clue": "`CMD npm start` (sans crochets) passe par un ___.",
       "alt": [
-        "`___: /bin/bash` en tête d'un `Makefile`."
+        "`___ := /bin/bash` en tête d'un `Makefile`."
       ],
       "fact": "Ce détour empêche le signal d'arrêt d'atteindre l'application."
     },
@@ -134,7 +134,7 @@
       "answer": "DEFAULTS",
       "clue": "`___: run: shell: bash` au niveau du workflow.",
       "alt": [
-        "`values.yaml` d'un chart : ses valeurs par ___. En anglais."
+        "`helm show values` affiche les ___ d'un chart. En anglais."
       ],
       "fact": "Elles évitent de répéter la même clé à chaque job."
     },
@@ -222,7 +222,7 @@
       "answer": "PROCESS",
       "clue": "`ps aux` dans le pod montre chaque ___.",
       "alt": [
-        "`shareProcessNamespace: true` partage les ___."
+        "`kill 1` envoie un signal au ___ principal du conteneur."
       ],
       "fact": "Un conteneur ne devrait en faire tourner qu'un principal."
     },

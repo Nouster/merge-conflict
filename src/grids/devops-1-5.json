@@ -88,7 +88,7 @@
       "answer": "PATCH",
       "clue": "Troisième chiffre d'une version : correction compatible.",
       "alt": [
-        "2.4.___ : on l'augmente pour un correctif. Aussi un fichier de différences."
+        "`2.4.1` devient `2.4.2` : quel numéro a augmenté ? Aussi un fichier de différences."
       ],
       "fact": "La commande `git format-patch` en produit à envoyer par courriel."
     },
@@ -232,7 +232,7 @@
       "answer": "FTP",
       "clue": "Vieux protocole de transfert de fichiers, sans chiffrement.",
       "alt": [
-        "Port 21 ; on lui préfère SFTP."
+        "Port 21 ; on lui préfère aujourd'hui sa relève chiffrée."
       ],
       "fact": "Ses identifiants circulent en clair sur le réseau."
     },
@@ -244,7 +244,7 @@
       "answer": "COMMENT",
       "clue": "Texte ignoré par l'exécution, précédé de `#` en YAML.",
       "alt": [
-        "`# cache désactivé` : un ___aire. En anglais."
+        "`# cache désactivé` : ce genre de ligne, en anglais."
       ],
       "fact": "Le meilleur explique pourquoi, pas quoi."
     },
@@ -314,7 +314,7 @@
       "row": 1,
       "col": 8,
       "answer": "HTTPS",
-      "clue": "HTTP chiffré : le cadenas du navigateur.",
+      "clue": "Le web chiffré : l'adresse s'accompagne d'un cadenas dans le navigateur.",
       "alt": [
         "Il écoute sur le port 443."
       ],

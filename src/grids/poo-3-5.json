@@ -58,7 +58,7 @@
       "row": 0,
       "col": 2,
       "answer": "STUB",
-      "clue": "`when(repo.find(1)).thenReturn(u);\n// doublure : un ___`",
+      "clue": "`when(repo.find(1)).thenReturn(u);\n// sans verify, ce mock sert de ___`",
       "alt": [
         "`// réponses toutes faites,\n// sans vérification : un ___`"
       ],
@@ -86,7 +86,7 @@
       "alt": [
         "`// ne jamais « ___ » une erreur`"
       ],
-      "fact": "C'est le pire des diagnostics : plus de trace."
+      "fact": "C'est le pire pour le diagnostic : il ne reste aucune trace."
     },
     {
       "number": 8,
@@ -158,7 +158,7 @@
       "alt": [
         "`for (;;) { if (fin) ___; }`"
       ],
-      "fact": "Il n'est pas permis dans une lambda."
+      "fact": "Dans une lambda, il ne peut pas sortir d'une boucle située à l'extérieur."
     },
     {
       "number": 20,
@@ -194,7 +194,7 @@
       "alt": [
         "`Chien extends Animal // ___`"
       ],
-      "fact": "La réponse dépend du contrat, pas de la géométrie."
+      "fact": "Un carré « est un » rectangle ? Cela dépend du contrat, pas de la géométrie."
     },
     {
       "number": 23,
@@ -226,7 +226,7 @@
       "row": 17,
       "col": 1,
       "answer": "GENERICS",
-      "clue": "`error: ___ array creation`",
+      "clue": "`List<int> x; // interdit :\n// les ___ exigent des objets`",
       "alt": [
         "`class Boite<T> {} // les ___`"
       ],
@@ -264,7 +264,7 @@
       "answer": "UNARY",
       "clue": "`___Operator<String> up =\n  String::toUpperCase;`",
       "alt": [
-        "`i++ // opérateur ___`"
+        "`i++ // ___ operator`"
       ],
       "fact": "Il a le même type en entrée et en sortie."
     },
@@ -288,9 +288,9 @@
       "answer": "PEEK",
       "clue": "`stack.___() // lit sans dépiler`",
       "alt": [
-        "`queue.___(); // tête, ou null`"
+        "`queue.___(); // lit la tête sans\n// la retirer, ou null`"
       ],
-      "fact": "Sur un flux sans opération finale, il ne fait rien."
+      "fact": "Sur une pile vide, `Stack.peek` lève une exception ; `Deque.peek` renvoie `null`."
     },
     {
       "number": 5,
@@ -300,9 +300,9 @@
       "answer": "FLOAT",
       "clue": "`___ f = 1.5f;`",
       "alt": [
-        "`possible lossy conversion\nfrom double to ___`"
+        "`possible lossy conversion\nfrom double to ___\n// pour ___ f = 1.5;`"
       ],
-      "fact": "`0.1f * 3 == 0.3f` peut être faux ou vrai selon l'arrondi."
+      "fact": "`0.1f * 3 == 0.3f` est vrai, mais `0.1 * 3 == 0.3` est faux en `double`."
     },
     {
       "number": 6,
@@ -310,7 +310,7 @@
       "row": 2,
       "col": 11,
       "answer": "POLL",
-      "clue": "`queue.___() // null si vide`",
+      "clue": "`queue.___() // retire la tête,\n// ou null si vide`",
       "alt": [
         "`queue.___(1, TimeUnit.SECONDS)`"
       ],
@@ -326,7 +326,7 @@
       "alt": [
         "`do { x++; } while (x < 3); // ___`"
       ],
-      "fact": "Une boucle infinie avec `sleep` est une attente active déguisée."
+      "fact": "Interroger puis dormir en boucle avec `sleep`, c'est du *polling*."
     },
     {
       "number": 12,
@@ -334,9 +334,9 @@
       "row": 7,
       "col": 3,
       "answer": "PRIMITIVE",
-      "clue": "`// int, double, boolean :\n// types ___s`",
+      "clue": "`// int, double, boolean :\n// ce sont les ___s`",
       "alt": [
-        "`___ type cannot be dereferenced`"
+        "`int cannot be dereferenced\n// car int est une ___`"
       ],
       "fact": "Ils n'ont pas de méthodes."
     },
@@ -370,11 +370,11 @@
       "row": 7,
       "col": 12,
       "answer": "PEEKING",
-      "clue": "`.map(f)\n.___(System.out::println)\n// ___ : espionner`",
+      "clue": "`___Iterator<String> it; // Guava\n// voir le suivant sans avancer`",
       "alt": [
         "`Iterators.___Iterator(it) // Guava`"
       ],
-      "fact": "Il ne sert qu'au débogage."
+      "fact": "`PeekingIterator` de Guava montre l'élément suivant sans le consommer."
     },
     {
       "number": 17,
@@ -394,7 +394,7 @@
       "row": 11,
       "col": 7,
       "answer": "ANYMATCH",
-      "clue": "`noms.stream()\n  .___(String::isEmpty) // boolean`",
+      "clue": "`// vrai dès qu'un nom est vide\nnoms.stream().___(String::isEmpty)`",
       "alt": [
         "`.___(x -> x > 3) // au moins un`"
       ],
@@ -420,7 +420,7 @@
       "answer": "DEBUG",
       "clue": "`-agentlib:jdwp // port de ___`",
       "alt": [
-        "`log.___(\"x={}\", x);`"
+        "`log.___(\"x={}\", x);\n// niveau entre TRACE et INFO`"
       ],
       "fact": "On peut le faire à distance."
     },
@@ -432,7 +432,7 @@
       "answer": "STEP",
       "clue": "`jdb> ___ up // sort de la méthode`",
       "alt": [
-        "`___i // une instruction machine`"
+        "`___i // une instruction bytecode`"
       ],
       "fact": "Un « step filter » évite d'entrer dans le JDK."
     }

@@ -10,7 +10,7 @@ defis:
   - affirmation: "Une zone de stage remplace les tables finales."
     reponse: faux
     explication: "Elle sert d'étape intermédiaire ; les tables finales restent la destination."
-    phrase: "où l'on dépose des données brutes avant de les nettoyer et de les charger dans les tables finales"
+    phrase: "où l'on dépose des données brutes avant de les charger"
   - affirmation: "La zone de stage sert de tampon entre les données brutes et les tables finales."
     reponse: vrai
     explication: "Les données y sont vérifiées et nettoyées avant d'être chargées."
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**Une zone de stage** (*staging*) est une table intermédiaire où l'on dépose des données brutes avant de les nettoyer et de les charger dans les tables finales. Elle permet de vérifier les données sans toucher à la production.
+Un **stage** est une zone intermédiaire où l'on dépose des données brutes avant de les charger : une table tampon ou, dans Snowflake, un emplacement de fichiers lu par `COPY INTO`.
 
 ## Analogie
 

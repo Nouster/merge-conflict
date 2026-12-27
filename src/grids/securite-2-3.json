@@ -114,7 +114,7 @@
       "alt": [
         "`Set-Cookie: id=…; ___` : jamais envoyé en HTTP simple."
       ],
-      "fact": "Sans lui, un réseau Wi-Fi public peut lire le cookie en clair."
+      "fact": "Sans lui, quelqu'un sur le même Wi-Fi public peut intercepter le cookie en clair."
     },
     {
       "number": 15,
@@ -134,7 +134,7 @@
       "row": 8,
       "col": 4,
       "answer": "ALLOWLIST",
-      "clue": "Elle refuse par défaut, au contraire d'une liste d'interdits.",
+      "clue": "Elle refuse par défaut : son nom, sans couleur, a remplacé « whitelist ».",
       "alt": [
         "Seuls les domaines ou valeurs qui y figurent passent."
       ],
@@ -146,7 +146,7 @@
       "row": 10,
       "col": 0,
       "answer": "BCRYPT",
-      "clue": "Hachage lent à facteur de coût réglable, au contraire du rapide SHA-256.",
+      "clue": "Hachage lent tiré de Blowfish, à coût réglable, au contraire du rapide SHA-256.",
       "alt": [
         "Ses empreintes commencent souvent par `$2a$` ou `$2b$`."
       ],
@@ -256,7 +256,7 @@
       "answer": "PREFIXE",
       "clue": "`__Host-` en tête du nom d'un cookie : le navigateur impose alors des règles strictes.",
       "alt": [
-        "`__Secure-` ou `__Host-` : le navigateur vérifie les règles annoncées par ce début de nom."
+        "Ce qu'on ajoute au début du nom d'un cookie pour que le navigateur exige des garanties."
       ],
       "fact": "Un sous-domaine compromis ne peut plus écraser un cookie qui le porte."
     },
@@ -370,7 +370,7 @@
       "alt": [
         "Code malveillant qui se greffe sur un programme et se réplique avec lui."
       ],
-      "fact": "Creeper, en 1971, affichait « I'm the creeper, catch me if you can »."
+      "fact": "Elk Cloner, en 1982, passait d'un Apple II à l'autre en se logeant sur les disquettes."
     },
     {
       "number": 18,

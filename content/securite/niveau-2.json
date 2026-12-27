@@ -44,7 +44,7 @@
     },
     {
       "answer": "ESCAPE",
-      "clue": "Transformer `<` en `&lt;` pour qu'une donnée s'affiche au lieu de s'exécuter.",
+      "clue": "Neutraliser `<` en `&lt;` à l'affichage : le verbe aussi écrit sur la touche Échap.",
       "alt": [
         "Ce que fait un bon moteur de templates sur chaque variable affichée."
       ],
@@ -60,7 +60,7 @@
     },
     {
       "answer": "ALLOWLIST",
-      "clue": "Liste de ce qui est autorisé, tout le reste étant refusé.",
+      "clue": "Terme qui remplace « whitelist » : seul ce qui y figure passe, le reste est refusé.",
       "alt": [
         "Accepter seulement png, jpg et gif, plutôt que refuser exe et bat."
       ],
@@ -112,7 +112,7 @@
       "alt": [
         "Sans lui, une vulnérabilité reste théorique : il la transforme en attaque."
       ],
-      "fact": "La plupart des failles publiées ne sont jamais exploitées : KEV liste celles qui le sont vraiment."
+      "fact": "La plupart des failles publiées ne servent jamais : la CISA recense celles qui ont servi."
     },
     {
       "answer": "MAC",
@@ -254,7 +254,7 @@
       "answer": "PUBLICKEY",
       "clue": "Moitié diffusable d'une paire : elle vérifie ce que l'autre moitié a signé.",
       "alt": [
-        "Celle qu'on dépose dans `authorized_keys` sur le serveur SSH."
+        "Celle qu'on copie sur le serveur SSH pour se connecter sans mot de passe."
       ],
       "fact": "GitHub publie les vôtres à l'adresse `github.com/<pseudo>.keys`."
     },

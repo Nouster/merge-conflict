@@ -152,7 +152,7 @@
       "answer": "PRINT",
       "clue": "Demander à `System.out` d'écrire sur la même ligne (mot anglais).",
       "alt": [
-        "`printf` est la version formatée de cette méthode."
+        "Sa variante suffixée `ln` passe ensuite à la ligne."
       ],
       "fact": "L'affichage console reste le premier outil de débogage des débutants."
     },
@@ -308,9 +308,9 @@
       "answer": "CLASSPATH",
       "clue": "Liste des endroits où Java cherche les classes à charger.",
       "alt": [
-        "`java -cp lib/* Main` le règle."
+        "`java -cp \"lib/*\" Main` le règle."
       ],
-      "fact": "Une classe absente de cette liste donne `ClassNotFoundException`."
+      "fact": "Une classe absente de cette liste donne `NoClassDefFoundError` ou `ClassNotFoundException`."
     },
     {
       "number": 9,

@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "DEBUG",
-    "clue": "Chercher la cause d'un défaut dans le code, puis la corriger.",
+    "clue": "Traquer puis éliminer l'origine d'un comportement anormal du programme.",
     "fact": "En 1947, l'équipe de Grace Hopper a collé un vrai papillon de nuit trouvé dans un relais sur son journal.",
     "cells": [
       [
@@ -286,7 +286,7 @@
       "alt": [
         "Ruff pour Python et RuboCop pour Ruby appartiennent à cette famille d'outils."
       ],
-      "fact": "Le nom vient de « lint », les peluches du linge : l'outil d'origine visait le C, en 1978."
+      "fact": "Certains de ces outils corrigent seuls une partie des problèmes, comme ESLint avec `--fix`."
     },
     {
       "number": 11,

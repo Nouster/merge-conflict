@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **index bitmap** garde, pour chaque valeur d'une colonne, un tableau de bits qui marque les lignes concernées. Il combine vite plusieurs filtres sur des colonnes à peu de valeurs, typiquement dans un entrepôt de données (Oracle).
+Un **bitmap** est une carte de bits qui marque les lignes ou les pages utiles. PostgreSQL en construit une **à la volée** (`Bitmap Index Scan` puis `Bitmap Heap Scan`) ; Oracle a un **index bitmap**, avec un tableau de bits par valeur.
 
 ## Analogie
 

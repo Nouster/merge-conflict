@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-`@InjectMocks` crée l'**objet testé** et lui **passe** les doublures déclarées avec `@Mock` (par constructeur, sinon par setter ou par champ). Il faut l'extension `MockitoExtension`.
+`@InjectMocks` crée l'**objet testé** et lui **passe** les doublures déclarées avec `@Mock` (par constructeur, sinon par setter ou par champ). On l'active avec `MockitoExtension` ou `MockitoAnnotations.openMocks`.
 
 ## Analogie
 

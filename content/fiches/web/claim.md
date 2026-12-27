@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **claim** est une information affirmée dans un jeton JWT, sous forme de paire nom-valeur. Les claims registrés, comme `sub`, `iss`, `exp` ou `aud`, ont un sens normalisé par la RFC 7519.
+Un **claim** est une information affirmée dans un jeton JWT, sous forme de paire nom-valeur. Les claims enregistrés, comme `sub`, `iss`, `exp` ou `aud`, ont un sens normalisé par la RFC 7519.
 
 ## Analogie
 

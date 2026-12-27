@@ -114,7 +114,7 @@
       "row": 7,
       "col": 7,
       "answer": "TOGGLE",
-      "clue": "`if (flags.newCheckout)` : quel interrupteur ?",
+      "clue": "`if (flags.newCheckout)` : Martin Fowler appelle cela un « feature ___ ».",
       "alt": [
         "Feature ___ : activer sans redéployer."
       ],
@@ -128,7 +128,7 @@
       "answer": "REBOOT",
       "clue": "`sudo shutdown -r now` redémarre la machine : un ___.",
       "alt": [
-        "`node kured` planifie le ___ des nœuds après mise à jour."
+        "Sur Kubernetes, Kured planifie le ___ des nœuds après une mise à jour."
       ],
       "fact": "Vider le nœud avant évite de couper le trafic."
     },
@@ -138,7 +138,7 @@
       "row": 9,
       "col": 5,
       "answer": "REPORT",
-      "clue": "`gh run view` puis le ___ des tests en artefact.",
+      "clue": "Les tests publient leur ___ en artefact, même après un échec. En anglais.",
       "alt": [
         "`trivy --format table` produit un ___."
       ],
@@ -248,9 +248,9 @@
       "answer": "START",
       "clue": "`systemctl ___ api`",
       "alt": [
-        "`argocd rollout ___` : où commence le déploiement canari ?"
+        "`docker compose ___` : relancer des conteneurs arrêtés."
       ],
-      "fact": "`enable` fait en plus démarrer au boot."
+      "fact": "`start` lance le service tout de suite ; `enable` le programme pour le prochain boot."
     },
     {
       "number": 3,
@@ -282,7 +282,7 @@
       "row": 3,
       "col": 1,
       "answer": "TRIAGE",
-      "clue": "Trier les alertes par gravité avant d'agir.",
+      "clue": "Classer les alertes par gravité avant d'agir, comme aux urgences.",
       "alt": [
         "`label: needs-___` sur une issue fraîche."
       ],
@@ -306,7 +306,7 @@
       "row": 4,
       "col": 3,
       "answer": "SSL",
-      "clue": "`___ handshake failed` dans les logs d'un proxy.",
+      "clue": "Ancien protocole de chiffrement du web, remplacé par TLS mais encore souvent cité.",
       "alt": [
         "`openssl s_client` diagnostique une erreur ___ / TLS."
       ],
@@ -322,7 +322,7 @@
       "alt": [
         "`--no-___` pour éviter que git bloque un script."
       ],
-      "fact": "Le mot vient des bips portés par les médecins."
+      "fact": "Avant les smartphones, les médecins de garde en portaient un à la ceinture."
     },
     {
       "number": 13,

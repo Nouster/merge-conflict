@@ -7,12 +7,12 @@
   "mystery": {
     "answer": "VERROUILLER",
     "clue": "Empêcher deux personnes de modifier l'état Terraform en même temps.",
-    "fact": "Avec un backend distant, l'outil pose un verrou avant chaque apply et le retire après."
+    "fact": "Si le backend le permet, Terraform pose un verrou avant chaque apply et le retire après."
   },
   "words": [
     {
       "answer": "GITHUB",
-      "clue": "Forge de Microsoft qui héberge des dépôts Git et leurs pull requests.",
+      "clue": "Forge rachetée par Microsoft en 2018, connue pour ses pull requests et son octocat.",
       "alt": [
         "Sa CI intégrée s'appelle Actions, là où son rival a `.gitlab-ci.yml`."
       ],
@@ -52,7 +52,7 @@
     },
     {
       "answer": "ENCRYPT",
-      "clue": "`ansible-vault ___` : chiffre un fichier existant, à l'inverse de `decrypt`.",
+      "clue": "`ansible-vault ___ secrets.yml` : rendre illisible un fichier existant, sur place.",
       "alt": [
         "Sous-commande qui protège un YAML en clair ; `rekey` change seulement le mot de passe."
       ],
@@ -86,7 +86,7 @@
       "answer": "EBS",
       "clue": "Disques en mode bloc pour EC2, à la différence du stockage objet S3.",
       "alt": [
-        "`resource \"aws____volume\" \"data\"`"
+        "`resource \"aws_____volume\" \"data\"`"
       ],
       "fact": "Un volume vit dans une seule zone de disponibilité : pour le déplacer, on passe par un snapshot."
     },
@@ -100,11 +100,11 @@
     },
     {
       "answer": "TFSTATE",
-      "clue": "`terraform.___` : le fichier JSON où Terraform note tout ce qu'il a créé.",
+      "clue": "`terraform.___` : le fichier d'état local, en JSON, voisin de son `.backup`.",
       "alt": [
         "Extension du fichier d'état local, à ne pas confondre avec `.tfvars`."
       ],
-      "fact": "Il peut contenir des secrets en clair : on ne le committe jamais."
+      "fact": "Terraform garde la version précédente dans `terraform.tfstate.backup`."
     },
     {
       "answer": "SYSCTL",
@@ -124,7 +124,7 @@
     },
     {
       "answer": "LINTER",
-      "clue": "`ansible-lint` en est un : il analyse un playbook sans l'exécuter.",
+      "clue": "Relecteur automatique : il analyse un playbook sans jamais l'exécuter.",
       "alt": [
         "Outil qui signale les mauvaises pratiques, au-delà du simple contrôle de syntaxe."
       ],
@@ -148,9 +148,9 @@
     },
     {
       "answer": "AZURERM",
-      "clue": "`backend \"___\"` : ranger l'état Terraform dans un stockage Azure.",
+      "clue": "`backend \"___\"` : ranger l'état Terraform dans un blob chez Microsoft.",
       "alt": [
-        "Provider officiel d'Azure, distinct d'`azapi` et d'`azuread`."
+        "Provider historique du cloud de Microsoft, distinct d'`azapi` et d'`azuread`."
       ],
       "fact": "Ce backend verrouille l'état grâce au bail natif des blobs : aucune table à créer."
     },
@@ -188,7 +188,7 @@
     },
     {
       "answer": "UNARCHIVE",
-      "clue": "Module qui décompresse un `.tar.gz` sur la cible, à l'inverse d'`archive`.",
+      "clue": "Module qui décompresse un `.tar.gz` sur la cible, en l'y copiant au besoin.",
       "alt": [
         "`ansible.builtin.___: src=app.zip dest=/opt/app`"
       ],
@@ -198,7 +198,7 @@
       "answer": "VERSION",
       "clue": "`terraform ___` : quel binaire et quels providers sont en service ?",
       "alt": [
-        "`required_____` : contraindre le binaire Terraform accepté."
+        "`required____` : contraindre le binaire Terraform accepté."
       ],
       "fact": "La contrainte `~> 5.0` accepte les mises à jour mineures, pas la majeure suivante."
     },
@@ -244,7 +244,7 @@
     },
     {
       "answer": "DEPENDSON",
-      "clue": "`depends_on = [aws_iam_role.app]` : une dépendance écrite à la main.",
+      "clue": "Méta-argument qui écrit à la main un lien entre deux ressources.",
       "alt": [
         "Méta-argument pour forcer un ordre qu'aucune référence ne révèle."
       ],

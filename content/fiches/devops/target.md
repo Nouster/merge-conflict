@@ -1,6 +1,6 @@
 ---
 mot: TARGET
-titre: Dossier target
+titre: "Target"
 niveau: 1
 voir_aussi: [BUILD, JAR]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-`target/` est le dossier où **Maven range tout ce qu'il produit** : classes compilées, rapports de tests et livrable final. Il se recrée à chaque build.
+`target/` est le dossier où **Maven range tout ce qu'il produit** : classes, rapports, livrable. Avec Docker, `docker build --target test` arrête la construction à l'**étape nommée** par `FROM … AS test`.
 
 ## Analogie
 

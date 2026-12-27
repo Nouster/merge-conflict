@@ -1,6 +1,6 @@
 ---
 mot: VALUE
-titre: Objet valeur
+titre: "Valeur et objet valeur"
 niveau: 2
 voir_aussi: [IMMUTABLE, RECORD, EQUALS, IDENTITY]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **objet valeur** (*value object*) représente une **valeur** (somme d'argent, date, adresse mail) : on le compare par son **contenu**, il n'a **pas d'identité** propre et il est le plus souvent **immuable**.
+La **valeur** est la **donnée elle-même** ; Java passe toujours les arguments par valeur, donc par copie. Un **objet valeur** (somme d'argent, date) se compare par son **contenu**, n'a **pas d'identité** propre et est le plus souvent **immuable**.
 
 ## Analogie
 

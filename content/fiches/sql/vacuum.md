@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`VACUUM`** reconstruit la base pour **récupérer la place** libérée par les suppressions. Dans PostgreSQL, il recycle aussi les **anciennes versions** de lignes laissées par MVCC.
+**`VACUUM`** récupère la place des lignes mortes. Dans PostgreSQL, il rend réutilisables les **anciennes versions** laissées par MVCC, sans tout réécrire. Dans SQLite, il reconstruit la base.
 
 ## Analogie
 

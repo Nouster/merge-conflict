@@ -18,7 +18,7 @@
     },
     {
       "answer": "CLOSES",
-      "clue": "Mot-clé d'une description de PR qui ferme un ticket à la fusion.",
+      "clue": "Mot-clé d'une PR, au présent, 3e personne, qui ferme un ticket à la fusion.",
       "alt": ["« ___ #12 » dans la description de la pull request."],
       "fact": "« Fixes » et « Resolves » ont le même effet."
     },
@@ -43,7 +43,7 @@
     {
       "answer": "REVERT",
       "clue": "Annuler un commit en créant un commit inverse.",
-      "alt": ["`git ___ a1b2c3`"],
+      "alt": ["`git ___ a1b2c3` : défaire ce commit par un nouveau, sans réécrire l'historique"],
       "fact": "C'est la bonne façon d'annuler un commit déjà partagé."
     },
     {
@@ -116,12 +116,12 @@
       "answer": "SETTINGS",
       "clue": "Onglet des réglages d'un dépôt ou d'un compte (mot anglais).",
       "alt": ["On y gère les accès, les branches et les secrets."],
-      "fact": "Seuls les administrateurs voient celui d'un dépôt."
+      "fact": "Sur un dépôt, il faut des droits élevés (administration ou maintenance) pour le voir."
     },
     {
       "answer": "LINT",
       "clue": "Vérification automatique du style et des erreurs évidentes du code.",
-      "alt": ["`npm run ___` : une étape classique d'une CI."],
+      "alt": ["`npm run ___` : contrôle le style du code sans l'exécuter"],
       "fact": "Le nom vient d'un outil Unix des années 1970 pour le langage C."
     },
     {
@@ -145,7 +145,7 @@
     {
       "answer": "TREE",
       "clue": "Working ___ : les fichiers tels que tu les vois et les modifies sur ton disque.",
-      "alt": ["Dossier où tu modifies tes fichiers, à côté de `.git`."],
+      "alt": ["En anglais, « working ___ » : là où tu modifies tes fichiers, à côté de `.git`."],
       "fact": "Il ne garde que la version courante : l'historique, lui, est dans `.git`."
     },
     {
@@ -164,19 +164,19 @@
     {
       "answer": "VERSIONING",
       "clue": "Suivre l'évolution d'un fichier en gardant chaque état (mot anglais).",
-      "alt": ["Mot anglais pour ce que fait Git : la gestion de versions."],
+      "alt": ["Mot anglais pour ce que fait Git : garder chaque état d'un projet au fil du temps."],
       "fact": "Avant Git, on copiait souvent les dossiers : « projet_v2_final »."
     },
     {
       "answer": "GREP",
       "clue": "`git ___ TODO` : chercher un texte dans les fichiers suivis.",
-      "alt": ["Nom hérité d'une célèbre commande Unix de recherche."],
+      "alt": ["Héritée d'Unix : la commande qui cherche un motif dans le contenu des fichiers."],
       "fact": "Elle ignore les fichiers non suivis, comme node_modules."
     },
     {
       "answer": "TAG",
       "clue": "Étiquette fixe posée sur un commit, souvent pour une version.",
-      "alt": ["`git ___ v1.4.0`"],
+      "alt": ["`git ___ v1.4.0` : poser ce nom de version sur le commit courant"],
       "fact": "Un tag annoté (-a) garde son auteur, sa date et un message."
     },
     {
@@ -188,12 +188,12 @@
     {
       "answer": "SIGNIN",
       "clue": "Ce que propose le bouton « Se connecter » de GitHub (en anglais, attaché).",
-      "alt": ["L'action de s'identifier, comme « Sign in » en haut de GitHub."],
+      "alt": ["En anglais et attaché : le bouton en haut de GitHub pour retrouver son compte."],
       "fact": "GitHub recommande un second facteur à la connexion."
     },
     {
       "answer": "MENTION",
-      "clue": "`@ada` dans un commentaire : GitHub la prévient.",
+      "clue": "`@ada` dans un commentaire : ce signe qui envoie une notification à Ada.",
       "alt": ["Fonctionne aussi pour une équipe : `@organisation/equipe`."],
       "fact": "À utiliser avec modération : chaque personne visée reçoit une notification."
     }

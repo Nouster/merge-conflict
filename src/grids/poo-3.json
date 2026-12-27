@@ -127,7 +127,7 @@
       "answer": "OPEN",
       "clue": "`// ___/closed : étendre sans\n// modifier l'existant`",
       "alt": [
-        "`// S.O.L.I.D : le O\n// ___ à l'extension`"
+        "`// O de SOLID, en anglais :\n// ___ for extension`"
       ],
       "fact": "C'est le O de SOLID."
     },
@@ -153,7 +153,7 @@
       "alt": [
         "`cf.thenApply___(f) // ___hrone`"
       ],
-      "fact": "`join` à la fin recolle au résultat."
+      "fact": "Appeler `join` à la fin permet d'attendre et de récupérer le résultat."
     },
     {
       "number": 20,
@@ -211,7 +211,7 @@
       "answer": "TREEMAP",
       "clue": "`new ___<>() // clés triées`",
       "alt": [
-        "`___.firstKey() // plus petite clé`"
+        "`SortedMap<K, V> m = new ___<>();\nm.firstKey() // plus petite clé`"
       ],
       "fact": "Ses clés sont rangées dans un arbre équilibré."
     },
@@ -305,7 +305,7 @@
       "row": 1,
       "col": 1,
       "answer": "RAW",
-      "clue": "`List l = new ArrayList();\n// unchecked : type ___`",
+      "clue": "`List l = new ArrayList();\nl.add(1); // unchecked : type ___`",
       "alt": [
         "`Map m = new HashMap(); // type ___`"
       ],
@@ -377,7 +377,7 @@
       "row": 8,
       "col": 10,
       "answer": "CHILD",
-      "clue": "`// parent d'abord, puis le\n// ClassLoader ___`",
+      "clue": "`class Derived extends Base\n// Base : parent, Derived : ___`",
       "alt": [
         "`extends Base // Base : parent,\n// cette classe : ___`"
       ],

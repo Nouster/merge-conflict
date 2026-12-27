@@ -102,7 +102,7 @@
       "answer": "TRUE",
       "clue": "Valeur logique opposée à faux.",
       "alt": [
-        "`SELECT 1 = 1; -- résultat : ___`"
+        "`(1 = 1)` a la même valeur logique que le mot-clé `___`."
       ],
       "fact": "Seules les lignes dont la condition vaut ainsi sont gardées par WHERE."
     },
@@ -150,7 +150,7 @@
       "answer": "INNER",
       "clue": "Jointure qui ne garde que les lignes présentes des deux côtés.",
       "alt": [
-        "`___ JOIN commande USING (client_id)`"
+        "`JOIN` employé seul est un raccourci de `___ JOIN`."
       ],
       "fact": "C'est la jointure par défaut : ce mot est donc facultatif."
     },
@@ -214,7 +214,7 @@
       "answer": "ADMIN",
       "clue": "Personne qui gère le serveur et ses droits, en abrégé.",
       "alt": [
-        "`GRANT ___ OPTION` : pouvoir redonner un rôle."
+        "`GRANT lecteur TO ada WITH ___ OPTION;` : Ada pourra redonner ce rôle."
       ],
       "fact": "Mieux vaut ne pas utiliser son compte pour faire tourner une application."
     },

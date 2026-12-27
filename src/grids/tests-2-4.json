@@ -68,7 +68,7 @@
       "answer": "UNITS",
       "clue": "Base de la pyramide, en abrégé : nombreux, rapides, sans réseau ni vraie base.",
       "alt": [
-        "Dossier des essais d'une classe isolée, rangé à côté du dossier « e2e »."
+        "Tests d'une classe isolée, en abrégé anglais et au pluriel, à côté des « e2e »"
       ],
       "fact": "La taille d'une « unité » fait débat : une classe pour certains, un comportement pour d'autres."
     },
@@ -392,7 +392,7 @@
       "answer": "IMAGE",
       "clue": "Gabarit en lecture seule dont naît chaque conteneur lancé par Testcontainers.",
       "alt": [
-        "Playwright en CI : l'officielle pour Docker embarque déjà les navigateurs."
+        "Playwright en publie une officielle pour Docker, navigateurs déjà installés"
       ],
       "fact": "Préciser la version, comme `postgres:16`, évite qu'un `latest` change la base de test sans prévenir."
     },

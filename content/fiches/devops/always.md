@@ -1,6 +1,6 @@
 ---
 mot: ALWAYS
-titre: "Politique always"
+titre: "Always"
 niveau: 2
 voir_aussi: [NEEDS, STRING, WINDOWS]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-La politique **always** relance un conteneur chaque fois qu'il s'arrête. Elle vise les services permanents.
+**Always** veut dire « à chaque fois ». La politique `--restart always` relance un conteneur dès qu'il s'arrête, `imagePullPolicy: Always` revérifie l'image, `if: always()` lance une étape même après un échec.
 
 ## Analogie
 

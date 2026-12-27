@@ -1,6 +1,6 @@
 ---
 mot: RESTART
-titre: Politique de redémarrage
+titre: "Redémarrage"
 niveau: 2
 voir_aussi: [HEALTHCHECK, DOCKER]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-La **politique de redémarrage** (`--restart`) dit quand Docker **relance** un conteneur arrêté : `no` (défaut), `on-failure`, `always` ou `unless-stopped`.
+**Restart** arrête puis relance un service : `systemctl restart`, `kubectl rollout restart`. La **politique de redémarrage** de Docker (`--restart`) dit quand relancer un conteneur arrêté : `no` (défaut), `on-failure`, `always` ou `unless-stopped`.
 
 ## Analogie
 

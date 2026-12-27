@@ -1,47 +1,43 @@
 ---
 mot: RATELIMIT
-titre: Limite de taille
+titre: "Limitation de débit"
 niveau: 3
 voir_aussi: [DDOS, CAPTCHA]
 docs:
-  - titre: OWASP – File Upload Cheat Sheet
-    url: https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+  - titre: "MDN – 429 Too Many Requests"
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429
 defis:
-  - affirmation: "Sans plafond, le serveur gère n'importe quelle taille sans risque."
+  - affirmation: "Limiter par adresse IP suffit contre une attaque répartie."
     reponse: faux
-    explication: "Une requête énorme peut épuiser mémoire ou disque."
-    phrase: "Une requête énorme peut épuiser mémoire ou disque."
-  - affirmation: "Un plafond sur la taille des envois protège la mémoire et le disque."
+    explication: "Chaque machine reste sous le plafond."
+    phrase: "Compter seulement par adresse IP : une attaque répartie passe dessous."
+  - affirmation: "Un client bloqué reçoit le code `429`."
     reponse: vrai
-    explication: "Au-delà, refus."
-    phrase: "Un plafond fait refuser ce qui dépasse."
+    explication: "`Retry-After` lui dit souvent quand revenir."
+    phrase: "Au-delà du plafond : `429 Too Many Requests`."
 ---
 
 ## Définition
 
-Un **plafond** fixe une **limite haute** : taille d'une requête, d'un fichier envoyé, nombre d'éléments par page, profondeur d'un JSON. Sans lui, une seule requête énorme peut **épuiser** la mémoire ou le disque. Au-delà, le serveur refuse avec `413 Content Too Large`.
+La **limitation de débit** (*rate limit*) plafonne le **nombre de requêtes** acceptées par client sur une période. Au-delà, le serveur répond `429 Too Many Requests`, souvent avec `Retry-After`. Elle freine la force brute et les abus.
 
 ## Analogie
 
-La hauteur maximale à l'entrée d'un parking : les camions trop hauts restent dehors.
+Le tourniquet du métro : une personne à la fois, même si la foule pousse.
 
 ## En pratique
 
-```yaml
-# application.yml (Spring Boot)
-spring:
-  servlet:
-    multipart:
-      max-file-size: 5MB
-      max-request-size: 6MB
+```http
+HTTP/1.1 429 Too Many Requests
+Retry-After: 60
 ```
 
 ## Pièges courants
 
-- Accepter des fichiers sans taille maximale.
-- Laisser un client demander `?taille=1000000` éléments par page.
+- Compter seulement par adresse IP : une attaque répartie passe dessous.
+- Oublier la page de connexion, la première visée par la force brute.
 
 ## À retenir
 
-- Une requête énorme peut épuiser mémoire ou disque.
-- Un plafond fait refuser ce qui dépasse.
+- Un plafond de requêtes par client et par période.
+- Au-delà du plafond : `429 Too Many Requests`.

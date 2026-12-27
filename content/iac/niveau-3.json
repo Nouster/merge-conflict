@@ -172,9 +172,9 @@
     },
     {
       "answer": "ANYERRORS",
-      "clue": "`____fatal: true` : un échec sur une machine arrête le play pour toutes.",
+      "clue": "`____fatal: true` (réponse sans `_`) : un échec arrête le play pour toutes les machines.",
       "alt": [
-        "Préfixe de `_fatal` : au premier échec, plus aucune machine du play ne continue."
+        "Préfixe de `_fatal`, écrit sans `_` : au premier échec, le play s'arrête pour toutes."
       ],
       "fact": "La tâche fautive finit d'abord sur tout le lot en cours ; ensuite seulement le play s'arrête."
     },

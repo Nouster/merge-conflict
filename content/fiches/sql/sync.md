@@ -7,10 +7,10 @@ docs:
   - titre: Documentation PostgreSQL – serveurs de secours et réplication
     url: https://www.postgresql.org/docs/current/warm-standby.html
 defis:
-  - affirmation: "« En réplication synchrone, le serveur confirme avant que la copie soit écrite. »"
+  - affirmation: "« En réplication synchrone, le serveur confirme avant que la copie ait reçu l'écriture. »"
     reponse: faux
-    explication: "Il attend que la copie soit écrite avant de confirmer."
-    phrase: "En réplication synchrone, le serveur attend que la copie soit écrite avant de confirmer."
+    explication: "Il attend la réponse de la copie avant de confirmer."
+    phrase: "le serveur principal ne confirme une écriture qu'après que la copie (la réplique) l'a reçue"
   - affirmation: "« La réplication asynchrone est plus rapide mais peut perdre des validations récentes en cas de panne. »"
     reponse: vrai
     explication: "La confirmation n'attend pas la copie, donc une panne peut laisser des écritures non copiées."
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Dans une **réplication synchrone**, le serveur principal n'annonce une écriture validée qu'après que la **copie** (la réplique) l'a reçue. En réplication synchrone, le serveur attend que la copie soit écrite avant de confirmer. On ne perd rien en cas de panne, au prix d'une attente.
+Dans une **réplication synchrone** (`SYNC`), le serveur principal ne confirme une écriture qu'après que la copie (la réplique) l'a reçue. On ne perd rien en cas de panne, au prix d'une attente.
 
 ## Analogie
 

@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un modèle est une **représentation simplifiée** d'une réalité dans le code, qui ne garde que l'utile.
+Un modèle est une **représentation simplifiée** d'une réalité, qui ne garde que l'utile. Dans MVC, c'est la partie qui porte **les données et les règles métier**, sans gérer l'écran.
 
 ## Analogie
 

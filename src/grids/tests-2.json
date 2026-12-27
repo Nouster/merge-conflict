@@ -81,7 +81,7 @@
       "row": 2,
       "col": 8,
       "answer": "LIMIT",
-      "clue": "Valeur extrême permise : un bon test la vise juste avant, pile et juste après",
+      "clue": "Seuil à ne pas dépasser, en anglais : testez juste avant, pile et juste après",
       "alt": [
         "SQL : `___ 1` ne garde qu'une ligne dans le résultat vérifié par le test"
       ],

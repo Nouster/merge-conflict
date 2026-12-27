@@ -86,7 +86,7 @@
       "row": 1,
       "col": 0,
       "answer": "ENGINE",
-      "clue": "Le moteur Docker qui construit et exécute les conteneurs.",
+      "clue": "En anglais, le moteur de Docker, installé tel quel sur les serveurs Linux.",
       "alt": [
         "Docker ___ tourne sur un serveur, Docker Desktop sur un poste."
       ],
@@ -114,7 +114,7 @@
       "alt": [
         "Un backend d'état Terraform est souvent ___."
       ],
-      "fact": "Un état partagé évite que deux personnes appliquent en même temps."
+      "fact": "Avec un verrou, un état partagé évite deux `apply` en même temps."
     },
     {
       "number": 10,
@@ -196,7 +196,7 @@
       "answer": "MACOS",
       "clue": "Système requis pour signer une application Apple en CI.",
       "alt": [
-        "`runs-on: ___-14` : une version précise."
+        "`runs-on: ___-15` : une version précise."
       ],
       "fact": "Fixer la version évite les surprises quand `latest` change."
     },
@@ -206,7 +206,7 @@
       "row": 12,
       "col": 5,
       "answer": "ARTIFACT",
-      "clue": "Livrable versionné qu'on promeut d'un environnement à l'autre.",
+      "clue": "Nom anglais du livrable versionné qu'on promeut d'un environnement à l'autre.",
       "alt": [
         "Contrairement au cache, on ne doit pas le perdre."
       ],
@@ -254,7 +254,7 @@
       "row": 17,
       "col": 5,
       "answer": "SERVER",
-      "clue": "La partie de Docker qui exécute, face au client qui commande.",
+      "clue": "Dans `docker version`, le bloc opposé à « Client » : la partie qui exécute.",
       "alt": [
         "`docker version` affiche Client et ___."
       ],
@@ -290,11 +290,11 @@
       "row": 0,
       "col": 5,
       "answer": "CERT",
-      "clue": "Fichier qui prouve l'identité d'un serveur en TLS, à ne pas confondre avec sa clé.",
+      "clue": "En abrégé : fichier qui prouve l'identité d'un serveur en TLS, distinct de sa clé.",
       "alt": [
         "`tls.crt` contient ce ___, en abrégé."
       ],
-      "fact": "Ceux de Let's Encrypt durent 90 jours."
+      "fact": "Ceux de Let's Encrypt durent 90 jours, puis 64 à partir de février 2027."
     },
     {
       "number": 4,
@@ -410,7 +410,7 @@
       "row": 10,
       "col": 11,
       "answer": "SUCCESS",
-      "clue": "Résultat attendu pour qu'une étape conditionnelle par défaut s'exécute.",
+      "clue": "Résultat exigé des étapes précédentes pour que la suivante tourne par défaut.",
       "alt": [
         "`needs.test.result == '___'`"
       ],
@@ -450,7 +450,7 @@
       "alt": [
         "Le facteur « ___ processes » : des tâches ponctuelles isolées."
       ],
-      "fact": "Les migrations de base sont l'exemple type de ces tâches ponctuelles."
+      "fact": "Les douze facteurs nomment ainsi des tâches ponctuelles, comme les migrations."
     }
   ]
 }

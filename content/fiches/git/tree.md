@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **tree** est l'**objet Git qui représente un dossier** : une liste de noms associés à des **blobs** (fichiers) ou à d'autres **trees** (sous-dossiers). Chaque commit pointe vers le tree de la racine.
+Un **tree** est l'**objet Git qui représente un dossier** : une liste de noms associés à des **blobs** (fichiers) ou à d'autres **trees** (sous-dossiers). Le **working tree**, lui, est le dossier des fichiers que tu modifies.
 
 ## Analogie
 

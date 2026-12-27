@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "CONCURRENCY",
-    "clue": "Plusieurs tâches progressent en même temps et se partagent des données.",
+    "clue": "Des tâches avancent par tranches, même sur un seul cœur, et partagent des données.",
     "fact": "Les bugs de ce genre dépendent du timing : un test qui passe cent fois peut échouer à la cent unième.",
     "cells": [
       [
@@ -80,7 +80,7 @@
       "answer": "EXPORTS",
       "clue": "`module lib {\n  ___ lib.api;\n}`",
       "alt": [
-        "`package is not visible:\nmodule does not ___ it`"
+        "`// ouvre le paquet aux autres\n// modules : ___ lib.api;`"
       ],
       "fact": "Un paquet non exporté reste privé au module."
     },
@@ -116,9 +116,9 @@
       "answer": "PATTERN",
       "clue": "`if (o instanceof String s\n    && s.isEmpty()) // ___ matching`",
       "alt": [
-        "`___.compile(\"[a-z]+\")`"
+        "`case Circle c -> c.r();\n// ___ matching dans un switch`"
       ],
-      "fact": "`Pattern.compile` sert aussi aux expressions régulières."
+      "fact": "Ne pas confondre avec la classe `Pattern`, réservée aux expressions régulières."
     },
     {
       "number": 11,
@@ -150,7 +150,7 @@
       "row": 9,
       "col": 0,
       "answer": "CANONICAL",
-      "clue": "`record R(int a) {\n  R { … } // ___ compact`",
+      "clue": "`record R(int a) {\n  R { … } // compact ___ constructor`",
       "alt": [
         "`record R(int a) {\n  R(int a) {…} // constructeur ___`"
       ],
@@ -178,7 +178,7 @@
       "alt": [
         "`public ___ int hashCode();\n// corps hors du langage`"
       ],
-      "fact": "`native-image` compile Java en exécutable avec GraalVM."
+      "fact": "Le code natif, souvent en C, se charge avec `System.loadLibrary`."
     },
     {
       "number": 20,
@@ -186,7 +186,7 @@
       "row": 13,
       "col": 4,
       "answer": "LIVELOCK",
-      "clue": "`// ils se cèdent le passage sans\n// fin, actifs mais bloqués : ___`",
+      "clue": "`// ils se cèdent le passage sans\n// fin, actifs sans avancer : ___`",
       "alt": [
         "`while (autre.veut()) ceder();\n// des deux côtés : ___`"
       ],
@@ -200,7 +200,7 @@
       "answer": "JIT",
       "clue": "`-XX:+PrintCompilation // le ___`",
       "alt": [
-        "`-Djava.compiler=NONE // sans ___`"
+        "`-XX:+TieredCompilation\n// paliers C1 puis C2 du ___`"
       ],
       "fact": "Ses optimisations faussent les micro-mesures."
     },
@@ -262,7 +262,7 @@
       "alt": [
         "`.collect(___By(f, counting()))`"
       ],
-      "fact": "Le résultat est une `Map` de listes."
+      "fact": "Sans second collecteur, le résultat est une `Map` de listes."
     },
     {
       "number": 3,
@@ -282,7 +282,7 @@
       "row": 0,
       "col": 10,
       "answer": "MONITOR",
-      "clue": "`IllegalMonitorStateException\n// le fil n'a pas le ___`",
+      "clue": "`// wait() et notify() exigent de\n// détenir le ___ de l'objet`",
       "alt": [
         "`// synchronized prend le ___\n// de l'objet`"
       ],
@@ -294,11 +294,11 @@
       "row": 1,
       "col": 2,
       "answer": "EXCEPTION",
-      "clue": "`___ in thread \"main\"\njava.lang.ArithmeticException`",
+      "clue": "`___ in thread \"main\"\njava.lang.StackOverflowError`",
       "alt": [
-        "`catch (___ e) {}`"
+        "`// Throwable se divise en\n// Error et ___`"
       ],
-      "fact": "La classe `Run­timeException` n'est pas contrôlée."
+      "fact": "La classe `RuntimeException` n'est pas contrôlée."
     },
     {
       "number": 7,

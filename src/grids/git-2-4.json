@@ -60,7 +60,7 @@
       "answer": "EXPIRY",
       "clue": "Date à laquelle un jeton cesse de marcher (mot anglais).",
       "alt": [
-        "`git gc` attend ce délai avant de supprimer un objet (mot anglais)."
+        "Mot anglais pour « échéance » : la fin de validité d'un jeton."
       ],
       "fact": "GitHub prévient par e-mail avant la fin d'un jeton."
     },
@@ -118,7 +118,7 @@
       "row": 7,
       "col": 2,
       "answer": "LOGS",
-      "clue": "`gh run view --___`",
+      "clue": "Traces écrites par les étapes d'un job, affichées par `gh run view` (anglais, pluriel).",
       "alt": [
         "Ce qu'on ouvre pour comprendre un job en échec (mot anglais pluriel)."
       ],
@@ -168,7 +168,7 @@
       "answer": "DEPTH",
       "clue": "`git clone --___ 1`",
       "alt": [
-        "Nombre de commits récupérés par un clone partiel (mot anglais)."
+        "Nombre de commits récupérés par un clone superficiel (mot anglais)."
       ],
       "fact": "`actions/checkout` ne prend qu'un commit par défaut."
     },
@@ -194,7 +194,7 @@
       "alt": [
         "`on: push: ___: ['v*']`"
       ],
-      "fact": "`git fetch --prune-tags` supprime ceux qui ont disparu du serveur."
+      "fact": "`git fetch --prune --prune-tags` supprime les tags disparus du serveur."
     },
     {
       "number": 27,
@@ -204,7 +204,7 @@
       "answer": "CANARY",
       "clue": "Version ouverte à quelques utilisateurs d'abord, au nom d'un oiseau.",
       "alt": [
-        "Un « ___ release » : le petit échantillon qui alerte."
+        "Une « ___ release » : le petit échantillon qui donne l'alerte."
       ],
       "fact": "Le nom vient des oiseaux qui signalaient le gaz dans les mines."
     },
@@ -226,7 +226,7 @@
       "row": 18,
       "col": 0,
       "answer": "TRAIN",
-      "clue": "Convoi de demandes de fusion testées à la suite : « merge ___ ».",
+      "clue": "Convoi ferroviaire, en anglais : les livraisons à dates fixes empruntent son nom.",
       "alt": [
         "Mot anglais d'une livraison à dates fixes : « release ___ »."
       ],

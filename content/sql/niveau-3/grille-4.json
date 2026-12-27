@@ -28,7 +28,7 @@
     },
     {
       "answer": "SCALAR",
-      "clue": "`ERROR: more than one row returned\nby a ___ subquery`",
+      "clue": "`ERROR: more than one row returned by\na subquery used as an expression\n-- ___ subquery`",
       "alt": [
         "`SELECT (SELECT max(x) FROM t);\n-- sous-requête ___`"
       ],
@@ -36,7 +36,7 @@
     },
     {
       "answer": "NULLABLE",
-      "clue": "`SELECT is_____ FROM\ninformation_schema.columns;`",
+      "clue": "`SELECT is____ FROM\ninformation_schema.columns;`",
       "alt": [
         "`@Column(___ = false)\nString email;`"
       ],
@@ -46,7 +46,7 @@
       "answer": "LAZY",
       "clue": "`FetchType.___`",
       "alt": [
-        "`LazyInitializationException\n-- relation ___ lue trop tard`"
+        "`// could not initialize proxy\n// relation ___ lue trop tard`"
       ],
       "fact": "Il repousse la requête jusqu'au premier accès."
     },
@@ -54,13 +54,13 @@
       "answer": "INLINE",
       "clue": "`WITH t AS NOT MATERIALIZED (…)\n-- la CTE devient ___`",
       "alt": [
-        "`CREATE FUNCTION f(int) …\n  -- SQL simple : ___d au plan`"
+        "`CREATE FUNCTION f(int) …\n-- SQL simple : corps mis ___`"
       ],
       "fact": "Fondre la sous-requête dans la principale laisse l'optimiseur filtrer plus tôt."
     },
     {
       "answer": "UNDO",
-      "clue": "`# Oracle\nORA-01555: ___ tablespace trop petit`",
+      "clue": "`ORA-01555: snapshot too old\n-- tablespace ___ trop petit`",
       "alt": [
         "`InnoDB : ___ log\n-- ancienne version d'une ligne`"
       ],
@@ -84,7 +84,7 @@
     },
     {
       "answer": "REPLAY",
-      "clue": "`pg_last_xact____timestamp()`",
+      "clue": "`pg_last_xact_____timestamp()`",
       "alt": [
         "`SELECT pg_wal_____pause();`"
       ],
@@ -92,7 +92,7 @@
     },
     {
       "answer": "RECOVERY",
-      "clue": "`LOG: database system is in ___ mode`",
+      "clue": "`FATAL: the database system\nis in ___ mode`",
       "alt": [
         "`SELECT pg_is_in____();`"
       ],
@@ -100,9 +100,9 @@
     },
     {
       "answer": "SHARED",
-      "clue": "`LOCK IN ___ MODE   -- MySQL 5`",
+      "clue": "`-- InnoDB : lock mode S\n-- S = ___ lock`",
       "alt": [
-        "`____buffers = 4GB`"
+        "`-- plusieurs lecteurs, aucun écrivain\nlock type: ___`"
       ],
       "fact": "Plusieurs lecteurs peuvent le détenir ensemble, pas un écrivain."
     },
@@ -126,15 +126,15 @@
       "answer": "MATVIEW",
       "clue": "`SELECT * FROM pg____s;\n-- vues matérialisées`",
       "alt": [
-        "`# surnom collé d'une materialized view\nREFRESH <___>`"
+        "`\\dm  -- psql : liste les ___s`"
       ],
       "fact": "On la rafraîchit à la demande pour éviter un calcul coûteux."
     },
     {
       "answer": "NEW",
-      "clue": "`IF ___.prix < 0 THEN …`",
+      "clue": "`-- trigger BEFORE INSERT\nIF ___.prix < 0 THEN …`",
       "alt": [
-        "`RETURN ___;  -- dans un trigger`"
+        "`RETURN ___;  -- trigger BEFORE INSERT`"
       ],
       "fact": "OLD désigne la ligne d'avant, ce mot celle d'après."
     },
@@ -142,7 +142,7 @@
       "answer": "VERSION",
       "clue": "`SELECT ___();\n-- PostgreSQL 17.2`",
       "alt": [
-        "`UPDATE … SET ___ = ___ + 1`"
+        "`UPDATE … SET ___ = ___ + 1\n-- verrouillage optimiste`"
       ],
       "fact": "MVCC garde plusieurs états d'une même ligne."
     },
@@ -166,7 +166,7 @@
       "answer": "RELEASE",
       "clue": "`___ SAVEPOINT s1;`",
       "alt": [
-        "`SELECT ___S_LOCK('job'); -- MySQL`"
+        "`SELECT ____LOCK('job'); -- MySQL`"
       ],
       "fact": "Libérer un point de reprise garde les changements faits."
     },
@@ -220,7 +220,7 @@
     },
     {
       "answer": "SOURCE",
-      "clue": "`MERGE INTO t USING ___ s ON …`",
+      "clue": "`MERGE INTO cible USING ___ s ON …`",
       "alt": [
         "`mysql> ___ schema.sql;`"
       ],
@@ -236,9 +236,9 @@
     },
     {
       "answer": "SEQUENCE",
-      "clue": "`CREATE ___ facture_seq;`",
+      "clue": "`CREATE ___ num_facture;`",
       "alt": [
-        "`SELECT nextval('___'); -- son nom`"
+        "`ALTER ___ num_facture\nRESTART WITH 100;`"
       ],
       "fact": "Ses numéros ne sont pas rendus après un ROLLBACK : des trous sont normaux."
     },

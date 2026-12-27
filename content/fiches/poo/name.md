@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un nom identifie une variable, une méthode ou une classe. **Bien nommer**, c'est dire à quoi sert l'élément.
+Un nom identifie une variable, une méthode ou une classe : **bien nommer**, c'est dire à quoi sert l'élément. Sur un `enum`, `name()` renvoie le **nom exact** de la constante.
 
 ## Analogie
 

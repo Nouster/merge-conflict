@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "CLASS",
-    "clue": "Le plan à partir duquel `new` fabrique des objets, avec ses attributs et ses méthodes.",
+    "clue": "Elle réunit attributs et méthodes, et sert de gabarit à `new` (mot anglais).",
     "fact": "Son nom commence par une majuscule en Java : `Compte`, `Chat`.",
     "cells": [
       [
@@ -114,7 +114,7 @@
       "row": 9,
       "col": 0,
       "answer": "FIELD",
-      "clue": "`private String nom;` dans une classe déclare un tel membre.",
+      "clue": "`private String nom;` dans une classe déclare un tel membre (mot anglais).",
       "alt": [
         "En anglais, `this.x` désigne le ___ x, pas le paramètre."
       ],
@@ -152,7 +152,7 @@
       "answer": "NULL",
       "clue": "Une référence non initialisée dans un champ vaut cela.",
       "alt": [
-        "Appeler une méthode dessus lève `NullPointerException`."
+        "Pour tester qu'une référence est vide : `if (s == ___)`."
       ],
       "fact": "`instanceof` répond toujours `false` pour cette valeur."
     },
@@ -308,7 +308,7 @@
       "answer": "CODE",
       "clue": "`javac` compile le ___ que tu as écrit.",
       "alt": [
-        "Le bytecode est le ___ que lit la machine virtuelle."
+        "La JVM ne lit pas le ___ source, mais sa traduction par `javac`."
       ],
       "fact": "Un code mort n'est jamais exécuté, mais il faut quand même le relire."
     },
@@ -402,9 +402,9 @@
       "row": 14,
       "col": 9,
       "answer": "ERROR",
-      "clue": "`StackOverflowError` en est une sorte (mot anglais).",
+      "clue": "Sorte de `Throwable` levée quand la pile d'appels déborde (mot anglais).",
       "alt": [
-        "Le compilateur en affiche une quand le code est invalide."
+        "Famille de `Throwable` qui regroupe les pannes graves de la JVM."
       ],
       "fact": "Lire sa première ligne et le numéro de ligne fait gagner du temps."
     },

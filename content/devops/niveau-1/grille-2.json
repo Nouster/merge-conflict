@@ -30,7 +30,7 @@
       "answer": "MINOR",
       "clue": "Deuxième chiffre d'une version : nouveauté compatible.",
       "alt": [
-        "Dans 2.___.1, le numéro à augmenter pour une fonctionnalité rétrocompatible."
+        "`2.4.1` devient `2.5.0` : quel numéro a augmenté, en anglais ?"
       ],
       "fact": "Avec SemVer, l'augmenter remet le numéro de correctif à zéro."
     },
@@ -62,7 +62,7 @@
       "answer": "RETRO",
       "clue": "Réunion de fin de sprint : ce qui a marché et ce qu'il faut changer.",
       "alt": [
-        "Forme courte de la rétrospective agile."
+        "Forme courte du bilan que l'équipe agile dresse à la fin d'un sprint."
       ],
       "fact": "Sans action décidée à la fin, elle tourne vite au simple défouloir."
     },
@@ -260,7 +260,7 @@
     },
     {
       "answer": "DOCS",
-      "clue": "La documentation, en raccourci anglais.",
+      "clue": "Les guides et modes d'emploi d'un projet, en raccourci anglais.",
       "alt": [
         "`___/README.md` : le dossier habituel des guides d'un dépôt."
       ],

@@ -6,7 +6,7 @@
   "seed": 12,
   "mystery": {
     "answer": "NORMALIZATION",
-    "clue": "Découper des tables pour que chaque information ne soit écrite qu'une fois.",
+    "clue": "En anglais, découper des tables pour n'écrire chaque information qu'une fois.",
     "fact": "Les formes normales, proposées à partir de 1970 par Codd, en fixent les degrés."
   },
   "words": [
@@ -28,7 +28,7 @@
     },
     {
       "answer": "WAL",
-      "clue": "`SELECT pg_current____lsn();`",
+      "clue": "`SELECT pg_current_____lsn();`",
       "alt": [
         "`___ archiving failed\npg____/000000010000000A`"
       ],
@@ -52,7 +52,7 @@
     },
     {
       "answer": "SLA",
-      "clue": "`___ : 99,9 % de disponibilité\n=> 43 min d'arrêt par mois`",
+      "clue": "`___ du contrat client : 99,9 %\n=> 43 min d'arrêt par mois`",
       "alt": [
         "`# contrat client\n___:\n  uptime: 99.95%`"
       ],
@@ -78,7 +78,7 @@
       "answer": "ROLLING",
       "clue": "`# réplicas mis à jour un par un\nstrategy: ___Update`",
       "alt": [
-        "`kubectl ___-restart sts/pg`"
+        "`# redémarrage ___ : un pod à la fois\nkubectl rollout restart sts/pg`"
       ],
       "fact": "Mettre à jour les copies avant le primaire limite la coupure à une seule bascule."
     },
@@ -94,7 +94,7 @@
       "answer": "MIGRATION",
       "clue": "`# Flyway\nV3__add_email.sql  -- une ___`",
       "alt": [
-        "`npx prisma ___ dev --name init`"
+        "`npx prisma db push\n-- change le schéma sans ___`"
       ],
       "fact": "Une fois appliqué en production, un tel fichier ne se modifie plus : on en ajoute un."
     },
@@ -108,7 +108,7 @@
     },
     {
       "answer": "GRAPH",
-      "clue": "`MATCH (a)-[:SUIT]->(b)\n-- requête sur une base ___`",
+      "clue": "`MATCH (a)-[:SUIT]->(b)\n-- Cypher : ___ database`",
       "alt": [
         "`___ database: Neo4j\nnodes, edges, properties`"
       ],
@@ -134,7 +134,7 @@
       "answer": "ARRAYAGG",
       "clue": "`-- BigQuery, sans le _\nSELECT ___(x) FROM t;`",
       "alt": [
-        "`# ARRAY_AGG écrit sans tiret bas\n___`"
+        "`SELECT ville, ___(nom)\nFROM client GROUP BY ville;\n-- {Ada,Alan}, écrit sans _`"
       ],
       "fact": "PostgreSQL permet d'y ajouter un ORDER BY à l'intérieur même de l'appel."
     },
@@ -204,9 +204,9 @@
     },
     {
       "answer": "RESOLVE",
-      "clue": "`# conflit de réplication logique\nALTER SUBSCRIPTION s SKIP (lsn=…);\n-- pour ___ le blocage`",
+      "clue": "`ALTER SUBSCRIPTION s SKIP (lsn=…);\n-- ___ the conflict`",
       "alt": [
-        "`ERROR: could not ___ host \"db\"`"
+        "`curl: (6) Could not ___ host: db`"
       ],
       "fact": "Une subscription bloquée sur un doublon retient les journaux du primaire."
     },

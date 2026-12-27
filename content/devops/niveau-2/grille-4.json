@@ -52,7 +52,7 @@
     },
     {
       "answer": "DEBIAN",
-      "clue": "Distribution de base de beaucoup d'images officielles, à base de `apt`.",
+      "clue": "Distribution à `apt`, socle de nombreuses images officielles, dont Ubuntu dérive.",
       "alt": [
         "`bookworm` est une de ses versions."
       ],
@@ -136,7 +136,7 @@
       "alt": [
         "`git ___ -fdx` supprime tout ce qui n'est pas suivi."
       ],
-      "fact": "Un runner hébergé l'est par nature."
+      "fact": "Un runner hébergé démarre déjà sur une machine vierge."
     },
     {
       "answer": "DURATION",
@@ -156,7 +156,7 @@
     },
     {
       "answer": "STATUS",
-      "clue": "Résultat qu'un job transmet : success, failure, cancelled ou skipped.",
+      "clue": "État courant d'un job, interrogé par des fonctions comme `failure()`.",
       "alt": [
         "`job.___` vaut `success` quand tout va bien."
       ],
@@ -196,7 +196,7 @@
     },
     {
       "answer": "LOCAL",
-      "clue": "Essai sur son poste avant de laisser la CI juger.",
+      "clue": "Se dit d'un essai fait sur son poste, avant de laisser la CI juger.",
       "alt": [
         "`act` rejoue des workflows sur son poste."
       ],
@@ -206,7 +206,7 @@
       "answer": "LINTER",
       "clue": "Outil de contrôle statique à lancer en tête de pipeline.",
       "alt": [
-        "Hadolint est un ___ de Dockerfile."
+        "ShellCheck est un ___ pour les scripts shell."
       ],
       "fact": "Son échec coûte quelques secondes, pas un build complet."
     },
@@ -264,7 +264,7 @@
       "alt": [
         "`npm version ___` pour une correction."
       ],
-      "fact": "Les outils de mise à jour les appliquent souvent sans demander."
+      "fact": "Les outils de mise à jour peuvent être réglés pour les fusionner tout seuls."
     }
   ],
   "layout": [

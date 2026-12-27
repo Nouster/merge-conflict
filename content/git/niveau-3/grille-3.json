@@ -36,7 +36,7 @@
     },
     {
       "answer": "MOVE",
-      "clue": "`$ git branch --___ vieux neuf`",
+      "clue": "`$ git branch --___ vieux neuf\n$ git branch\n* neuf`",
       "alt": ["`git worktree ___ ../a ../b`"],
       "fact": "`git branch -m` est la forme courte du renommage."
     },
@@ -49,7 +49,7 @@
     {
       "answer": "WANT",
       "clue": "`# protocole fetch : objet demandé\n___ a1b2c3d…\nhave 9f8e…`",
-      "alt": ["`0032___ 0a53e9ddeaddad63ad106860`"],
+      "alt": ["`0032___ 0a53e9dd…\n0032have 74730d41…`"],
       "fact": "Le client demande les pointes qui l'intéressent, le serveur calcule le reste."
     },
     {
@@ -66,8 +66,8 @@
     },
     {
       "answer": "DAST",
-      "clue": "`include:\n  - template: ___.gitlab-ci.yml`",
-      "alt": ["`___:\n  target_url: https://recette`"],
+      "clue": "`include:\n  - template: ___.gitlab-ci.yml\nvariables:\n  ____FULL_SCAN: \"true\"`",
+      "alt": ["`___:\n  variables:\n    ____TARGET_URL: https://recette`"],
       "fact": "Le DAST attaque l'application en marche, de l'extérieur."
     },
     {
@@ -91,7 +91,7 @@
     {
       "answer": "PICKAXE",
       "clue": "`git log -S total --___-all`",
-      "alt": ["`git log -G 'total\\(' --___-regex`"],
+      "alt": ["`git log -S 'total\\(' --___-regex`"],
       "fact": "La « pioche » retrouve le commit où une chaîne apparaît ou disparaît."
     },
     {
@@ -102,8 +102,8 @@
     },
     {
       "answer": "SERIES",
-      "clue": "`git format-patch --___ main..dev`",
-      "alt": ["`$ git am --3way ___/*.patch`"],
+      "clue": "`git quiltimport \\\n  --___ debian/patches/___`",
+      "alt": ["`$ cat debian/patches/___\nfix-a.patch\nfix-b.patch`"],
       "fact": "Une série de correctifs s'applique dans l'ordre des numéros."
     },
     {
@@ -150,13 +150,13 @@
     },
     {
       "answer": "CODE",
-      "clue": "`git log -L :total:app.js  # ___`",
+      "clue": "`gh search ___ total --repo o/r`",
       "alt": ["`# .github/___OWNERS\necho ___`"],
       "fact": "`CODEOWNERS` désigne les relecteurs attendus, chemin par chemin."
     },
     {
       "answer": "REDIRECT",
-      "clue": "`fatal: unable to update url\nbase following ___`",
+      "clue": "`warning: ___ing to\nhttps://github.com/o/r2.git/`",
       "alt": ["`[http]\n  follow___s = initial`"],
       "fact": "Après un renommage, GitHub renvoie l'ancienne adresse vers la nouvelle."
     },
@@ -193,13 +193,13 @@
     {
       "answer": "FREEZE",
       "clue": "`deploy:\n  rules:\n    - if: $CI_DEPLOY____`",
-      "alt": ["`# gel des mises en production\non: { schedule: [] } # ___`"],
+      "alt": ["`POST /projects/1/____periods`"],
       "fact": "GitLab permet de définir des périodes de gel des déploiements."
     },
     {
       "answer": "PATH",
       "clue": "`echo \"$HOME/bin\" >> $GITHUB____`",
-      "alt": ["`git log --follow -- ___/app.js`"],
+      "alt": ["`on:\n  push:\n    ___s: ['src/**']`"],
       "fact": "Le fichier `GITHUB_PATH` ajoute un dossier aux étapes suivantes."
     }
   ],

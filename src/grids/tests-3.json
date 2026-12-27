@@ -151,7 +151,7 @@
       "answer": "AGENT",
       "clue": "`-java___:jacoco.jar=destfile=cov.exec` ajouté à la JVM des tests",
       "alt": [
-        "`Mockito is currently self-attaching` : déclarer Byte Buddy via `-java___`"
+        "`Mockito is currently self-attaching` : déclarer Mockito via `-java___`"
       ],
       "fact": "Depuis Java 21, charger dynamiquement cet outil dans une JVM déjà lancée déclenche un avertissement."
     },
@@ -307,7 +307,7 @@
       "answer": "RULESET",
       "clue": "`<___ name=\"equipe\">` ouvre le fichier XML des règles PMD",
       "alt": [
-        "`gh api repos/o/r/___s` liste les règles qui exigent `CI OK`"
+        "`gh api repos/o/r/___s` liste les jeux de règles d'un dépôt GitHub"
       ],
       "fact": "Sur GitHub, plusieurs de ces ensembles peuvent viser la même branche : leurs règles s'additionnent."
     },

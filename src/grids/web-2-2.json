@@ -10,7 +10,7 @@
   "height": 18,
   "mystery": {
     "answer": "IDENTIFIER",
-    "clue": "Ce qui désigne une ressource de façon unique, comme son URI ou son id",
+    "clue": "Valeur unique, comme un URI, qui distingue une ressource de toutes les autres",
     "fact": "Une URL est aussi une URI : elle identifie une ressource et indique en plus comment y accéder.",
     "cells": [
       [
@@ -100,7 +100,7 @@
       "answer": "ASSERT",
       "clue": "Vérification automatique d'une condition dans un test, qui échoue si elle est fausse",
       "alt": [
-        "Dans une réponse de test d'API, condition qui doit être vraie pour réussir"
+        "Dans un test d'API, instruction qui exige qu'une condition sur la réponse soit vraie"
       ],
       "fact": "Node.js fournit le module intégré node:assert pour écrire ces vérifications."
     },
@@ -114,7 +114,7 @@
       "alt": [
         "Lien vers la page qui précède la page courante, dans une liste paginée"
       ],
-      "fact": "La RFC 8288 enregistre des relations de pagination comme first, last, next et prev."
+      "fact": "La relation de lien enregistrée pour ce sens s'écrit en abrégé : `rel=\"prev\"`."
     },
     {
       "number": 13,
@@ -134,7 +134,7 @@
       "row": 6,
       "col": 0,
       "answer": "SINCE",
-      "clue": "Borne de début d'une période dans une requête, comme `?debut=…`",
+      "clue": "Paramètre anglais signifiant « depuis », qui borne le début d'une période",
       "alt": [
         "Mot de l'en-tête If-Modified-… : date à partir de laquelle la ressource a changé"
       ],
@@ -318,7 +318,7 @@
       "alt": [
         "Motif de conception qui traite un objet isolé et un groupe de la même façon"
       ],
-      "fact": "Dans le motif de conception composite, un objet isolé et un groupe sont traités de la même façon."
+      "fact": "En SQL, on la déclare par exemple avec `PRIMARY KEY (commande_id, ligne_id)`."
     },
     {
       "number": 9,
@@ -330,7 +330,7 @@
       "alt": [
         "Dernier élément d'une liste, en JavaScript, accessible via `at(-1)`"
       ],
-      "fact": "La RFC 8288 normalise les liens de pagination first, last, next et prev."
+      "fact": "Le registre IANA des relations de lien recense ces noms, à côté de first, next et prev."
     },
     {
       "number": 11,
@@ -342,7 +342,7 @@
       "alt": [
         "Dans une base de données, lien logique entre deux tables, souvent via une clé étrangère"
       ],
-      "fact": "Les types de lien sont enregistrés auprès de l'IANA et publiés dans la RFC 8288."
+      "fact": "Les types de lien sont recensés dans un registre de l'IANA, encadré par la RFC 8288."
     },
     {
       "number": 15,
@@ -352,9 +352,9 @@
       "answer": "FEIGN",
       "clue": "Client HTTP Java déclaratif : on décrit une API par une interface annotée",
       "alt": [
-        "Dans les tests, faire semblant de répondre à la place du vrai service"
+        "Verbe anglais pour « faire semblant », devenu le nom d'un client HTTP Java de Netflix"
       ],
-      "fact": "Feign a été développé chez Netflix, puis repris par Spring sous le nom OpenFeign."
+      "fact": "Netflix l'a confié à une communauté open source ; Spring Cloud sait l'intégrer."
     },
     {
       "number": 16,

@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**Survoler** un lien avec la souris (ou faire un appui long sur téléphone) affiche sa **vraie destination** sans l'ouvrir. Le texte visible peut dire n'importe quoi. On lit le **domaine**, juste avant le premier `/` : `banque.fr.arnaque.com` appartient à `arnaque.com`.
+**Survoler** un lien avec la souris (ou faire un appui long sur téléphone) affiche sa **vraie destination** sans l'ouvrir. Le texte visible peut dire n'importe quoi. On lit le **domaine**, juste avant le premier `/` qui suit `https://` : `banque.fr.arnaque.com` appartient à `arnaque.com`.
 
 ## Analogie
 

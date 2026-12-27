@@ -6,7 +6,7 @@
   "seed": 3,
   "mystery": {
     "answer": "WRAPPING",
-    "clue": "Entourer un objet d'un autre qui ajoute ou traduit, sans toucher à l'original.",
+    "clue": "En anglais, en -ing : entourer un objet pour ajouter ou traduire, sans le modifier.",
     "fact": "Décorateur, adaptateur et proxy reposent tous sur ce même geste."
   },
   "words": [
@@ -14,7 +14,7 @@
       "answer": "IMPL",
       "clue": "Suffixe courant de la classe qui réalise une interface.",
       "alt": [
-        "`class UserServiceImpl implements UserService`"
+        "`class UserService___ implements UserService`"
       ],
       "fact": "Un nom métier vaut souvent mieux que ce suffixe."
     },
@@ -28,7 +28,7 @@
     },
     {
       "answer": "ALL",
-      "clue": "Suffixe « ___Of » de l'attente de tous les CompletableFuture avant de continuer.",
+      "clue": "Dans « ___Of » : attend la fin de tous les CompletableFuture avant de continuer.",
       "alt": [
         "`CompletableFuture.___Of(a, b).join();`"
       ],
@@ -60,7 +60,7 @@
     },
     {
       "answer": "ORIGIN",
-      "clue": "Racine du nom du rôle qui crée le memento, ou point de départ, en anglais.",
+      "clue": "En anglais : point de départ, et nom par défaut du dépôt distant dans Git.",
       "alt": [
         "`git push ___ main`"
       ],
@@ -86,7 +86,7 @@
       "answer": "TEXT",
       "clue": "« ___ block » : chaîne sur plusieurs lignes, entre trois guillemets, en Java.",
       "alt": [
-        "`var q = \"\"\" … \"\"\";`"
+        "En Java, un « ___ block » s'écrit entre `\"\"\"`."
       ],
       "fact": "Disponible en Java depuis la version 15."
     },
@@ -152,7 +152,7 @@
       "alt": [
         "On tente, on note ce qui bloque, on revient, on commence par les feuilles."
       ],
-      "fact": "Le nom vient du jeu de baguettes japonais."
+      "fact": "Le nom vient du jeu de Mikado : retirer une baguette sans faire bouger les autres."
     },
     {
       "answer": "SURROGATE",
@@ -174,7 +174,7 @@
       "answer": "PARSER",
       "clue": "Objet qui transforme un texte en une structure exploitable.",
       "alt": [
-        "L'Interprète évalue l'arbre qu'il a produit."
+        "Le ___ construit l'arbre que l'Interprète évalue ensuite."
       ],
       "fact": "JSON, XML et SQL ont chacun le leur."
     },
@@ -184,21 +184,21 @@
       "alt": [
         "« ___ it simple »"
       ],
-      "fact": "L'option HTTP « alive » qui porte ce mot garde une connexion ouverte."
+      "fact": "En HTTP, « keep-alive » garde une connexion ouverte entre deux requêtes."
     },
     {
       "answer": "SEAL",
       "clue": "Verbe anglais : fermer la liste des sous-types autorisés.",
       "alt": [
-        "`sealed interface` : on veut « ___ » une hiérarchie."
+        "On veut « ___ » une hiérarchie : seules les classes de `permits` peuvent l'étendre."
       ],
-      "fact": "Java 17 a rendu ces types définitifs."
+      "fact": "La fonctionnalité des types scellés est devenue définitive avec Java 17."
     },
     {
       "answer": "EXPLICIT",
       "clue": "Qualifie une dépendance visible dans la signature, contraire d'implicite.",
       "alt": [
-        "Un constructeur à paramètres rend les besoins ___s."
+        "Un constructeur à paramètres rend les dépendances « ___ » (mot anglais)."
       ],
       "fact": "Le Zen de Python le préfère à l'implicite."
     },

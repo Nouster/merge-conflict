@@ -99,7 +99,7 @@
       "answer": "CAUSE",
       "clue": "Exception d'origine conservée dans une nouvelle (mot anglais).",
       "alt": [
-        "`e.getCause()` renvoie la ___."
+        "`new RuntimeException(\"lecture\", e)` : `e` devient la ___ de la nouvelle exception."
       ],
       "fact": "La perdre rend le débogage bien plus pénible."
     },
@@ -135,7 +135,7 @@
       "answer": "INNER",
       "clue": "Classe déclarée dans une autre et liée à un objet de celle-ci.",
       "alt": [
-        "Contrairement à une classe `static` imbriquée, elle voit les champs."
+        "Contrairement à une imbriquée `static`, elle lit les champs d'instance englobants."
       ],
       "fact": "Elle garde une référence cachée vers l'objet englobant."
     },
@@ -183,7 +183,7 @@
       "answer": "CLASSPATH",
       "clue": "Il dit à la JVM où chercher les classes, pas où sont les sources.",
       "alt": [
-        "`java -___ app.jar;lib/* Main`"
+        "`java -___ \"app.jar;lib/*\" Main` (Windows)"
       ],
       "fact": "Son séparateur est `;` sous Windows et `:` ailleurs."
     },
@@ -229,7 +229,7 @@
       "row": 15,
       "col": 5,
       "answer": "HASNEXT",
-      "clue": "Il dit s'il reste un élément, sans avancer, contrairement à `next`.",
+      "clue": "Méthode d'`Iterator` qui dit s'il reste un élément à lire, sans avancer.",
       "alt": [
         "`while (it.___()) { it.next(); }`"
       ],
@@ -245,7 +245,7 @@
       "alt": [
         "`.___(n -> n % 2 == 0)`"
       ],
-      "fact": "Elle ne modifie pas la liste d'origine : le flux en produit une nouvelle."
+      "fact": "La source n'est pas modifiée : cette opération renvoie un nouveau flux."
     },
     {
       "number": 30,
@@ -307,7 +307,7 @@
       "answer": "COUPLING",
       "clue": "Degré de dépendance entre deux classes (mot anglais) : on le veut faible.",
       "alt": [
-        "Passer par une interface réduit le ___."
+        "Passer par une interface réduit le ___ (mot anglais)."
       ],
       "fact": "Plus il est fort, plus un changement se propage loin."
     },
@@ -427,7 +427,7 @@
       "answer": "HIDE",
       "clue": "Pour une méthode `static`, une fille ne redéfinit pas : on dit qu'elle la ___.",
       "alt": [
-        "Contrairement à la redéfinition, le choix suit le type de la variable."
+        "Une méthode `static` redéclarée dans la fille ne redéfinit pas : elle ___ l'autre."
       ],
       "fact": "C'est un piège d'entretien classique, à éviter dans le vrai code."
     },
@@ -449,7 +449,7 @@
       "row": 14,
       "col": 5,
       "answer": "THROW",
-      "clue": "Il lance une exception, quand `throws` l'annonce seulement.",
+      "clue": "Mot-clé qui lance une exception à l'endroit précis où il est écrit.",
       "alt": [
         "`___ new IllegalArgumentException(\"âge\");`"
       ],

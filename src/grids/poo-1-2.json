@@ -164,7 +164,7 @@
       "answer": "ERROR",
       "clue": "Sous-classe de `Throwable` pour les problèmes graves de la machine virtuelle.",
       "alt": [
-        "`OutOfMemoryError` en est une."
+        "La JVM à court de mémoire en lève une."
       ],
       "fact": "On ne l'attrape pas : le programme n'est plus en état de continuer."
     },
@@ -356,7 +356,7 @@
       "answer": "INDEX",
       "clue": "Position d'un élément dans un tableau ou une liste, à partir de 0.",
       "alt": [
-        "`indexOf` renvoie cette position, ou -1."
+        "Dans `notes[2]`, le `2` en est un."
       ],
       "fact": "Lire la position `length` provoque une exception."
     },

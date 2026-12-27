@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Une **équijointure** relie deux tables avec une condition d'égalité, comme `m.client_id = c.id`. C'est la forme la plus courante de `JOIN` ; une jointure dont la condition n'est pas une égalité porte le nom de jointure « thêta ».
+Une **équijointure** relie deux tables avec une condition d'égalité, comme `m.client_id = c.id`. C'est le cas le plus courant de la jointure « thêta », qui accepte toute comparaison.
 
 ## Analogie
 

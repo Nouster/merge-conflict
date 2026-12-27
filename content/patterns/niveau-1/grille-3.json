@@ -22,7 +22,7 @@
       "answer": "NAME",
       "clue": "Ce qui permet à une équipe de désigner un patron d'un mot, en anglais.",
       "alt": [
-        "`getName()` renvoie ce que donne ce mot."
+        "« Singleton » ou « Proxy » : pour un patron, c'est son ___."
       ],
       "fact": "Dire « un proxy » évite dix minutes d'explication."
     },
@@ -52,7 +52,7 @@
     },
     {
       "answer": "CLOSED",
-      "clue": "Selon le « O » de SOLID, un module doit l'être à la modification.",
+      "clue": "Le « O » de SOLID : ce qu'est un code éprouvé face aux retouches, en anglais.",
       "alt": [
         "« Open for extension, ___ for modification. »"
       ],
@@ -110,7 +110,7 @@
       "answer": "SET",
       "clue": "Collection Java sans doublons.",
       "alt": [
-        "`___<String> tags = new HashSet<>();`"
+        "`___.of(\"a\", \"a\")` lève une exception : doublon interdit."
       ],
       "fact": "Ajouter deux fois la même valeur ne change rien."
     },
@@ -120,7 +120,7 @@
       "alt": [
         "Un fichier de différences qu'on applique sur des sources."
       ],
-      "fact": "Les premiers étaient collés sur des cartes perforées."
+      "fact": "Le mot vient des morceaux de bande perforée qu'on insérait pour corriger un programme."
     },
     {
       "answer": "DIRECTOR",
@@ -214,7 +214,7 @@
       "answer": "WHOLE",
       "clue": "L'ensemble qui contient des parties, en anglais.",
       "alt": [
-        "« Part-___ hierarchy »"
+        "En anglais, « as a ___ » signifie « dans son ensemble »."
       ],
       "fact": "En composition, les parties disparaissent avec lui."
     },
@@ -230,7 +230,7 @@
       "answer": "REUSE",
       "clue": "Utiliser à nouveau du code existant au lieu de le réécrire, en anglais.",
       "alt": [
-        "Ce que permet une bibliothèque : la ___ de code."
+        "En anglais, « code ___ » : ce que permet une bibliothèque."
       ],
       "fact": "Réutiliser trop tôt couple des besoins qui n'ont rien en commun."
     },

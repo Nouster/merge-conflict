@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**Pact** est une méthode de test de contrat : le consommateur d'une API écrit ses attentes, et le fournisseur vérifie que son code les respecte. Les deux équipes peuvent ainsi valider leurs changements séparément.
+**Pact** est un outil de test de contrat : le consommateur d'une API écrit ses attentes, et le fournisseur vérifie que son code les respecte. Les deux équipes peuvent ainsi valider leurs changements séparément.
 
 ## Analogie
 

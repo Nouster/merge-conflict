@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**DORA** (DevOps Research and Assessment) a défini **quatre mesures** de la livraison logicielle : fréquence de déploiement, délai de mise en production, taux d'échec des changements et temps de rétablissement.
+**DevOps Research and Assessment** mesure la livraison logicielle : fréquence de déploiement, délai des changements, taux d'échec, temps de rétablissement et taux de reprise des déploiements (cinq mesures, contre quatre à l'origine).
 
 ## Analogie
 

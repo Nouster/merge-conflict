@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Une **analysis** statique **examine le code sans l'exécuter** pour repérer défauts, failles et duplications. Elle donne un retour tôt, avant même que les tests tournent.
+L'**analyse statique** (*static analysis*) **examine le code sans l'exécuter** pour repérer défauts, failles et duplications. Elle donne un retour tôt, avant même que les tests tournent.
 
 ## Analogie
 

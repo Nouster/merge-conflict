@@ -1,6 +1,6 @@
 ---
 mot: ADMIN
-titre: Processus d'admin (facteur XII)
+titre: "Admin"
 niveau: 2
 voir_aussi: [RELEASE]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Les **tâches d'admin** (migration de base, script de correction) tournent comme des **processus ponctuels**, avec **le même code et la même config** que l'appli déployée.
+Un **admin** a **tous les droits** sur un système : on n'accorde ce rôle qu'au strict nécessaire. Les douze facteurs appellent aussi **tâches d'admin** les processus ponctuels (migration, correction de données), lancés avec **le même code et la même config** que l'appli.
 
 ## Analogie
 

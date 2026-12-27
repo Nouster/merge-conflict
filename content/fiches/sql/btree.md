@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **B-tree** (arbre B) est un arbre **équilibré** qui range des clés **triées**. C'est la structure des tables et des index de SQLite et de la plupart des bases : quelques sauts suffisent pour trouver une clé.
+Arbre équilibré de clés triées : l'index par défaut de la plupart des bases.
 
 ## Analogie
 

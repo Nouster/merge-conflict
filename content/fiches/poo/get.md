@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-`get(i)` **lit l'élément à la position i** d'une liste, sans le retirer.
+`get` annonce une **lecture**, sans rien retirer : `liste.get(i)` lit une position, `map.get(cle)` lit la valeur d'une clé (`null` si elle est absente), `getNom()` lit un champ.
 
 ## Analogie
 

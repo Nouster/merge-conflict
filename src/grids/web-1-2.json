@@ -254,7 +254,7 @@
       "row": 0,
       "col": 8,
       "answer": "NAME",
-      "clue": "Libellé d'un champ de formulaire, envoyé avec sa valeur au serveur",
+      "clue": "Clé sous laquelle la valeur d'un champ de formulaire est envoyée au serveur",
       "alt": [
         "Attribut qui donne le nom d'un champ, clé de la donnée envoyée"
       ],
@@ -422,7 +422,7 @@
       "row": 15,
       "col": 6,
       "answer": "URN",
-      "clue": "Schéma d'URL qui nomme une ressource sans dire où la trouver",
+      "clue": "Type d'URI qui nomme une ressource sans dire où la trouver",
       "alt": [
         "Nom pérenne d'une ressource, indépendant de son emplacement"
       ],

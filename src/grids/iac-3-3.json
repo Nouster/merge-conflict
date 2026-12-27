@@ -58,7 +58,7 @@
       "row": 0,
       "col": 0,
       "answer": "BAKE",
-      "clue": "Symptôme : 10 minutes d'`apt install` à chaque démarrage. Remède : ___ l'image.",
+      "clue": "Symptôme : 10 min d'`apt install` au démarrage. Remède, en anglais : ___ l'image.",
       "alt": [
         "« Cuire » l'image : le serveur démarre déjà prêt."
       ],
@@ -84,7 +84,7 @@
       "answer": "CONTAINS",
       "clue": "`___([\"dev\", \"prod\"], var.env)` renvoie `true` ou `false` (Terraform).",
       "alt": [
-        "`validation` : la fonction qui refuse une valeur absente de la liste permise."
+        "Dans un bloc `validation` : vérifie qu'une valeur figure dans la liste permise."
       ],
       "fact": "Elle cherche un élément dans une collection, pas un bout de texte : voir `strcontains`."
     },
@@ -288,7 +288,7 @@
       "answer": "BACKEND",
       "clue": "`___ \"s3\" { bucket = \"tfstate\" }` : où est rangé l'état, partagé par toute l'équipe.",
       "alt": [
-        "Un état stocké dans un bucket plutôt que sur un poste évite que chacun ait sa version."
+        "Réglage qui place l'état dans un bucket plutôt que sur le poste de chacun."
       ],
       "fact": "Beaucoup de stockages distants gèrent le verrouillage : deux `apply` simultanés ne s'écrasent plus."
     },
@@ -302,7 +302,7 @@
       "alt": [
         "`terraform plan -___` : prévisualiser la suppression de toute l'infrastructure."
       ],
-      "fact": "La commande montre un plan et demande confirmation : c'est le dernier moment pour reculer."
+      "fact": "Sans `-auto-approve`, un plan s'affiche et attend ta confirmation avant de supprimer."
     },
     {
       "number": 10,
@@ -326,7 +326,7 @@
       "alt": [
         "ALB : `mutual_authentication { mode = \"verify\" }` met en place ce protocole."
       ],
-      "fact": "Sigle très employé entre services : chacun prouve son identité, sans mot de passe partagé."
+      "fact": "Très utilisé entre services : chacun prouve son identité, sans mot de passe partagé."
     },
     {
       "number": 14,

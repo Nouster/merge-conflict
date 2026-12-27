@@ -106,7 +106,7 @@
       "alt": [
         "`it.___();`"
       ],
-      "fact": "La liste, elle, lèverait une exception pendant un `for-each`."
+      "fact": "Via la liste, pendant un `for-each`, cela finit souvent en `ConcurrentModificationException`."
     },
     {
       "number": 10,
@@ -116,7 +116,7 @@
       "answer": "GETTER",
       "clue": "Il expose une valeur en lecture, sans donner accès au champ lui-même.",
       "alt": [
-        "`Money.getAmount()` en est un."
+        "`montant()`, qui renvoie le champ privé `montant`, en est un."
       ],
       "fact": "Un objet bien conçu en a moins qu'on ne croit."
     },
@@ -126,11 +126,11 @@
       "row": 5,
       "col": 5,
       "answer": "COUPLING",
-      "clue": "Deux modules qui se connaissent trop souffrent d'un ___ fort.",
+      "clue": "Deux modules qui se connaissent trop souffrent d'un ___ fort (mot anglais).",
       "alt": [
-        "Injecter une interface plutôt qu'une classe le réduit."
+        "Injecter une abstraction plutôt qu'une classe concrète diminue le ___ (en anglais)."
       ],
-      "fact": "On le mesure souvent avec son contraire : la cohésion."
+      "fact": "On l'évalue souvent avec une autre mesure, la cohésion, qu'on veut forte."
     },
     {
       "number": 14,
@@ -140,7 +140,7 @@
       "answer": "IDE",
       "clue": "Contrairement à un simple éditeur, il compile, débogue et refactorise.",
       "alt": [
-        "Eclipse ou IntelliJ IDEA."
+        "Eclipse et IntelliJ en sont des exemples."
       ],
       "fact": "Il signale des erreurs avant même la compilation."
     },
@@ -152,7 +152,7 @@
       "answer": "BASE",
       "clue": "Dans le vocabulaire C++, la superclasse : la classe de ___.",
       "alt": [
-        "Elle ne connaît pas ses filles."
+        "En C++, la classe dont on hérite s'appelle la classe de ___."
       ],
       "fact": "Une classe de base fragile casse ses filles quand on la modifie."
     },
@@ -212,7 +212,7 @@
       "answer": "ENTRY",
       "clue": "Une paire clé-valeur d'une `Map` (type imbriqué).",
       "alt": [
-        "`for (Map.___<String,Integer> e : m.entrySet())`"
+        "`for (Map.___<String,Integer> e : paires)`"
       ],
       "fact": "La parcourir évite de rechercher chaque clé une seconde fois."
     },
@@ -238,7 +238,7 @@
       "alt": [
         "`Math.PI` en est une."
       ],
-      "fact": "Sa valeur primitive est recopiée dans les classes qui l'utilisent."
+      "fact": "Fixée dès la compilation, sa valeur est recopiée dans les classes qui l'utilisent."
     },
     {
       "number": 30,
@@ -250,7 +250,7 @@
       "alt": [
         "`record` et `enum` en sont des formes particulières."
       ],
-      "fact": "Elle n'est chargée qu'au premier usage."
+      "fact": "Ses blocs `static` ne s'exécutent qu'à son premier usage actif."
     },
     {
       "number": 1,
@@ -284,7 +284,7 @@
       "answer": "SUPERCLASS",
       "clue": "Celle qu'on nomme après `extends`, par opposition à la fille (anglais).",
       "alt": [
-        "`getClass().getSuperclass()` donne la ___."
+        "Avec `B extends A`, A est la ___ de B."
       ],
       "fact": "Une classe n'en a qu'une, mais peut implémenter plusieurs interfaces."
     },

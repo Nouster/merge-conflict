@@ -1,47 +1,48 @@
 ---
 mot: VALID
-titre: "@Valid"
+titre: "Valide (valid)"
 niveau: 1
 voir_aussi: [NOTNULL]
 docs:
-  - titre: Spring – Validation
-    url: https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html
+  - titre: "MDN – JSON.parse"
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse
 defis:
-  - affirmation: "`@Valid` vérifie seulement le premier champ en erreur."
+  - affirmation: "Un JSON avec une virgule après le dernier champ est valide."
     reponse: faux
-    explication: "Il les vérifie tous."
-    phrase: "`@Valid` collecte toutes les erreurs, pas seulement la première."
-  - affirmation: "Sans `@Valid`, les contraintes d'un objet reçu sont ignorées."
+    explication: "`JSON.parse` lève une `SyntaxError`."
+    phrase: "Laisser une virgule après le dernier champ d'un JSON."
+  - affirmation: "Un document valide peut contenir des données fausses."
     reponse: vrai
-    explication: "Spring ne les déclenche pas seul."
-    phrase: "Sans `@Valid`, les contraintes sont ignorées."
+    explication: "La syntaxe ne dit rien du sens."
+    phrase: "Valide veut dire bien écrit, pas forcément juste."
 ---
 
 ## Définition
 
-**@Valid**, posé sur un paramètre comme `@RequestBody`, **déclenche** la vérification des contraintes (`@NotNull`, `@Size`…). Si une contrainte échoue, Spring répond **400** sans appeler le code métier. Toutes les erreurs sont collectées, pas seulement la première.
+Un document est **valide** (valid) quand il respecte entièrement la **syntaxe** de son langage. Un JSON mal formé ne l'est pas : `JSON.parse` lève alors une `SyntaxError`.
 
 ## Analogie
 
-Le contrôle technique : on vérifie tous les points, puis on donne la liste des défauts.
+Une phrase sans faute de grammaire : bien écrite, même si elle dit une bêtise.
 
 ## En pratique
 
-```http
-POST /livres HTTP/1.1
-Content-Type: application/json
+```javascript
+JSON.parse('{"titre": "Dune"}');   // valide
 
-{"titre": "", "pages": -3}
-
-HTTP/1.1 400 Bad Request
+try {
+  JSON.parse('{"titre": "Dune",}');  // virgule en trop
+} catch (e) {
+  console.log(e.name);              // SyntaxError
+}
 ```
 
 ## Pièges courants
 
-- Annoter les champs mais oublier `@Valid` sur le paramètre.
-- Renvoyer un 500 au lieu d'un 400 quand la validation échoue.
+- Laisser une virgule après le dernier champ d'un JSON.
+- Croire qu'un document valide contient de bonnes données.
 
 ## À retenir
 
-- Sans `@Valid`, les contraintes sont ignorées.
-- `@Valid` collecte toutes les erreurs, pas seulement la première.
+- Valide veut dire bien écrit, pas forcément juste.
+- `JSON.parse` refuse un JSON mal formé.

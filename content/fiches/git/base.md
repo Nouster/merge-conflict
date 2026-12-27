@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-La **base** d'une branche est le **commit à partir duquel elle a été créée**. Un **rebase** change cette base : les commits sont rejoués par-dessus un autre point de départ.
+La **base** d'une branche est le **commit à partir duquel elle a été créée** ; un **rebase** la change en rejouant les commits ailleurs. Dans une demande de fusion, c'est la **branche qui doit recevoir** les changements.
 
 ## Analogie
 
