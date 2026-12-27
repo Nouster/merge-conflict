@@ -2,7 +2,7 @@
 mot: SUITE
 titre: Suite de tests
 niveau: 1
-voir_aussi: [UNITAIRE]
+voir_aussi: []
 docs:
   - titre: JUnit 5 – Suites
     url: https://junit.org/junit5/docs/current/user-guide/#junit-platform-suite-engine

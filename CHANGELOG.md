@@ -13,6 +13,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: Git level 1 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - feat: All Design patterns grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated within a level
 - feat: Tests & quality level 1 and 2 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- feat: Tests & quality grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- feat: Design patterns level 1 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - fix: The music no longer stays fast while your combo holds: it speeds up for a few seconds at each new combo step, then settles back
 - feat: After a grid, the back arrow now shows your filled grid again, with its git log and "Did you know?" facts, and a new home button sits under the results
 - feat: On phones, a `git log` button above the keyboard opens your commits, anecdotes and notion cards, and your combo now fills a ring around the flame

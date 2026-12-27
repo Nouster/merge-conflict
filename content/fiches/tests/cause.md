@@ -2,7 +2,7 @@
 mot: CAUSE
 titre: Cause d'un bug
 niveau: 1
-voir_aussi: [HYPOTHESE]
+voir_aussi: []
 docs:
   - titre: Wikipédia – Cinq pourquoi
     url: https://fr.wikipedia.org/wiki/Cinq_pourquoi

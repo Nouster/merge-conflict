@@ -2,7 +2,7 @@
 mot: TDD
 titre: TDD (développement piloté par les tests)
 niveau: 2
-voir_aussi: [COUVERTURE, REFACTORING]
+voir_aussi: [REFACTORING]
 docs:
   - titre: Martin Fowler – Test Driven Development
     url: https://martinfowler.com/bliki/TestDrivenDevelopment.html

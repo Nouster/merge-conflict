@@ -2,7 +2,7 @@
 mot: MUTATION
 titre: Test de mutation
 niveau: 3
-voir_aussi: [COUVERTURE, ASSERTJ, REFACTORING]
+voir_aussi: [REFACTORING]
 docs:
   - titre: PIT – Mutation testing
     url: https://pitest.org/

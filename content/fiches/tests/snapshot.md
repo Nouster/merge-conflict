@@ -2,7 +2,7 @@
 mot: SNAPSHOT
 titre: Test de snapshot
 niveau: 3
-voir_aussi: [GOLDEN, VISUEL]
+voir_aussi: [GOLDEN]
 docs:
   - titre: Jest – Snapshot Testing
     url: https://jestjs.io/docs/snapshot-testing
