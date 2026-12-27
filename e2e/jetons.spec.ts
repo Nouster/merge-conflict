@@ -120,6 +120,7 @@ test("#671 ◆ gagnés dans Notions pendant une grille : ajoutés au retour, emp
   await solveWord(page, g, ordered(g)[0]);
   await selectWord(page, g, unaided(g));
   await joker(page, "Lettre");
+  await expect(page.locator(".cell.revealed")).toHaveCount(1); // l'aide a agi : le ◆ est bien dépensé
   await expect(gems(page)).toHaveCount(2);
   await page.goto("./#/notions");
   await expect(page.locator(".grid")).toHaveCount(0);
