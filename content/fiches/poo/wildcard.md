@@ -2,7 +2,7 @@
 mot: WILDCARD
 titre: Joker
 niveau: 3
-voir_aussi: [BORNE, COVARIANCE, ERASURE, GENERIQUE]
+voir_aussi: [BORNE, COVARIANCE, ERASURE, GENERICS]
 docs:
   - titre: The Java Tutorials – Jokers (wildcards)
     url: https://docs.oracle.com/javase/tutorial/java/generics/wildcards.html

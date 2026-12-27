@@ -2,7 +2,7 @@
 mot: BORNE
 titre: Type borné
 niveau: 3
-voir_aussi: [WILDCARD, GENERIQUE, COMPARABLE, ERASURE]
+voir_aussi: [WILDCARD, GENERICS, COMPARABLE, ERASURE]
 docs:
   - titre: The Java Tutorials – Paramètres de type bornés
     url: https://docs.oracle.com/javase/tutorial/java/generics/bounded.html

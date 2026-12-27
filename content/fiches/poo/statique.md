@@ -1,7 +1,7 @@
 ---
 mot: STATIQUE
 titre: static
-niveau: 2
+niveau: 3
 voir_aussi: [ATTRIBUTE, METHOD, INSTANCE, SINGLETON]
 docs:
   - titre: The Java Tutorials – Understanding Class Members

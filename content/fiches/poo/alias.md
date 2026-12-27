@@ -1,7 +1,7 @@
 ---
 mot: ALIAS
 titre: Alias
-niveau: 3
+niveau: 2
 voir_aussi: [REFERENCE, IMMUABLE, DEEPCOPY, DEFENSIVE]
 docs:
   - titre: The Java Tutorials – Variables

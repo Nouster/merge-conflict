@@ -201,11 +201,7 @@
       "alt": [
         "`void Animal.crier(); // ___ par Chat`"
       ],
-      "fact": "En anglais : override. Java propose l'annotation @Override pour que le compilateur vérifie.",
-      "confusion": {
-        "with": "SURCHARGE",
-        "hint": "Une classe fille, même signature : la méthode du parent est remplacée."
-      }
+      "fact": "En anglais : override. Java propose l'annotation @Override pour que le compilateur vérifie."
     },
     {
       "number": 4,

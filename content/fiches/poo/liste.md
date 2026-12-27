@@ -1,7 +1,7 @@
 ---
 mot: LISTE
 titre: Liste
-niveau: 2
+niveau: 3
 voir_aussi: [ARRAY, INDEX]
 docs:
   - titre: The Java Tutorials – L'interface List

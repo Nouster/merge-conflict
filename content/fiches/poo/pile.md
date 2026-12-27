@@ -1,7 +1,7 @@
 ---
 mot: PILE
 titre: Pile (stack)
-niveau: 2
+niveau: 3
 voir_aussi: [TAS, REFERENCE, STACKTRACE, VARIABLE]
 docs:
   - titre: Wikipédia – Pile d'exécution

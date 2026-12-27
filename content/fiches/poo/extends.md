@@ -2,7 +2,7 @@
 mot: EXTENDS
 titre: extends
 niveau: 1
-voir_aussi: [INHERITANCE, INTERFACE, ABSTRAITE]
+voir_aussi: [INHERITANCE, INTERFACE]
 docs:
   - titre: Tutoriel Java (Oracle) – Inheritance
     url: https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html

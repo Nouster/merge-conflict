@@ -1,7 +1,7 @@
 ---
 mot: STREAM
 titre: Stream
-niveau: 3
+niveau: 2
 voir_aussi: [LAMBDA, DELEGATION, IMMUABLE]
 docs:
   - titre: Javadoc – java.util.stream

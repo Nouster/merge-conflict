@@ -2,7 +2,7 @@
 mot: SIGNATURE
 titre: Signature
 niveau: 1
-voir_aussi: [METHOD, PARAMETER, SURCHARGE]
+voir_aussi: [METHOD, PARAMETER, OVERLOAD]
 docs:
   - titre: The Java Tutorials – Définir des méthodes
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html

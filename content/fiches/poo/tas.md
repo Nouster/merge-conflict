@@ -1,7 +1,7 @@
 ---
 mot: TAS
 titre: Tas (heap)
-niveau: 2
+niveau: 3
 voir_aussi: [PILE, GARBAGE, NEW, REFERENCE]
 docs:
   - titre: Wikipédia – Tas (mémoire)

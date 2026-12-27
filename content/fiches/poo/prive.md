@@ -1,8 +1,8 @@
 ---
 mot: PRIVE
 titre: private
-niveau: 2
-voir_aussi: [PROTECTED, ENCAPSULATION, ACCESSEUR, ATTRIBUTE]
+niveau: 3
+voir_aussi: [PROTECTED, ENCAPSULATION, ACCESSOR, ATTRIBUTE]
 docs:
   - titre: The Java Tutorials – Controlling Access to Members of a Class
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html

@@ -2,7 +2,7 @@
 mot: DEFAULT
 titre: Méthode default
 niveau: 3
-voir_aussi: [INTERFACE, MIXIN, ABSTRAITE]
+voir_aussi: [INTERFACE, MIXIN]
 docs:
   - titre: Tutoriel Java (Oracle) – Default Methods
     url: https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html

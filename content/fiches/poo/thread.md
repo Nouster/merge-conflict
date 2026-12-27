@@ -1,7 +1,7 @@
 ---
 mot: THREAD
 titre: Thread
-niveau: 3
+niveau: 2
 voir_aussi: [RUNNABLE, SYNCHRONIZED, EXECUTOR, CONCURRENCE]
 docs:
   - titre: The Java Tutorials – Les threads

@@ -2,7 +2,7 @@
 mot: ABSTRACTION
 titre: Abstraction
 niveau: 1
-voir_aussi: [ABSTRAITE, INTERFACE, ENCAPSULATION, CLASS]
+voir_aussi: [INTERFACE, ENCAPSULATION, CLASS]
 docs:
   - titre: The Java Tutorials – Abstract Methods and Classes
     url: https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html

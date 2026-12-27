@@ -2,7 +2,7 @@
 mot: REDEFINITION
 titre: Redéfinition
 niveau: 3
-voir_aussi: [SURCHARGE, POLYMORPHISME, INHERITANCE, SUPER]
+voir_aussi: [OVERLOAD, INHERITANCE, SUPER]
 docs:
   - titre: The Java Tutorials – Overriding and Hiding Methods
     url: https://docs.oracle.com/javase/tutorial/java/IandI/override.html

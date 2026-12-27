@@ -4,272 +4,456 @@
   "level": 2,
   "title": "Les piliers",
   "branch": "feat/piliers",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
     "answer": "ENCAPSULATION",
     "clue": "Cacher l'intérieur, n'exposer que ce qui est utile.",
     "fact": "L'encapsulation permet de changer l'implémentation d'une classe sans casser le code qui l'utilise.",
     "cells": [
       [
-        11,
+        8,
         8
       ],
       [
-        3,
-        6
-      ],
-      [
-        16,
-        2
+        18,
+        1
       ],
       [
         0,
-        2
-      ],
-      [
-        7,
         0
       ],
       [
-        6,
-        10
-      ],
-      [
-        14,
+        17,
         11
       ],
       [
-        12,
-        4
+        7,
+        2
       ],
       [
-        8,
+        3,
+        12
+      ],
+      [
+        15,
+        3
+      ],
+      [
+        3,
         5
       ],
       [
-        0,
+        13,
+        8
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        1,
         9
       ],
       [
-        4,
-        4
-      ],
-      [
-        16,
-        6
-      ],
-      [
-        9,
+        12,
         2
+      ],
+      [
+        6,
+        6
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 2,
-      "answer": "ABSTRAITE",
-      "clue": "Classe qu'on ne peut pas instancier.",
+      "col": 0,
+      "answer": "CHECKED",
+      "clue": "Exception que le compilateur oblige à attraper ou à déclarer.",
       "alt": [
-        "`new Forme()` refusé : Forme est une classe ___."
+        "`IOException` en est une, `NullPointerException` non."
       ],
-      "fact": "Une classe abstraite peut contenir du code, contrairement à une interface classique.",
-      "confusion": {
-        "with": "INTERFACE",
-        "hint": "Une classe mère incomplète, qui peut déjà contenir du code et des attributs."
-      }
+      "fact": "Ce choix propre à Java reste débattu : Kotlin ne l'a pas repris."
+    },
+    {
+      "number": 3,
+      "dir": "across",
+      "row": 1,
+      "col": 7,
+      "answer": "SWITCH",
+      "clue": "Il remplace une chaîne de `else if` qui testent la même valeur.",
+      "alt": [
+        "Sa forme moderne s'écrit avec des flèches `->`."
+      ],
+      "fact": "Sur un `enum`, le compilateur peut vérifier que tous les cas sont là."
     },
     {
       "number": 5,
       "dir": "across",
-      "row": 3,
-      "col": 2,
-      "answer": "EXTENDS",
-      "clue": "Mot-clé d'héritage entre classes, à distinguer de implements.",
+      "row": 2,
+      "col": 0,
+      "answer": "CAUSE",
+      "clue": "Exception d'origine conservée dans une nouvelle (mot anglais).",
       "alt": [
-        "`class Chat ___ Animal` : une seule classe mère possible."
+        "`e.getCause()` renvoie la ___."
       ],
-      "fact": "Une interface peut aussi utiliser ce mot-clé, mais pour hériter d'autres interfaces, et de plusieurs à la fois."
+      "fact": "La perdre rend le débogage bien plus pénible."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 6,
-      "col": 8,
-      "answer": "CAST",
-      "clue": "Conversion explicite d'un type vers un autre : `(Chat) animal`.",
+      "row": 4,
+      "col": 0,
+      "answer": "UNBOXING",
+      "clue": "Passage automatique d'un objet `Integer` à un `int`.",
       "alt": [
-        "`(int) 3.7` en est un : il vaut 3, la partie décimale est perdue."
+        "`int n = Integer.valueOf(5);` fait un ___."
       ],
-      "fact": "Mal utilisé sur un objet, il lève une ClassCastException ; instanceof permet de vérifier avant."
+      "fact": "Sur un `null`, il lève `NullPointerException`."
     },
     {
-      "number": 9,
+      "number": 10,
+      "dir": "across",
+      "row": 4,
+      "col": 9,
+      "answer": "HASH",
+      "clue": "Entier calculé à partir d'un objet, qui choisit sa case dans une table.",
+      "alt": [
+        "`Objects.___(nom, age)` en calcule un."
+      ],
+      "fact": "Deux objets différents peuvent donner le même : c'est une collision."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 6,
+      "col": 5,
+      "answer": "INNER",
+      "clue": "Classe déclarée dans une autre et liée à un objet de celle-ci.",
+      "alt": [
+        "Contrairement à une classe `static` imbriquée, elle voit les champs."
+      ],
+      "fact": "Elle garde une référence cachée vers l'objet englobant."
+    },
+    {
+      "number": 12,
       "dir": "across",
       "row": 7,
       "col": 0,
-      "answer": "PRIVE",
-      "clue": "Visible seulement depuis l'intérieur de la classe.",
+      "answer": "IMPORT",
+      "clue": "Il évite le nom complet, sans rien charger en mémoire.",
       "alt": [
-        "`private` en français."
+        "`___ static java.lang.Math.max;`"
       ],
-      "fact": "En Python, rien n'est vraiment privé : le préfixe _ est une convention entre développeurs."
-    },
-    {
-      "number": 13,
-      "dir": "across",
-      "row": 12,
-      "col": 0,
-      "answer": "EQUALS",
-      "clue": "Compare le contenu de deux objets, là où == compare leurs adresses.",
-      "alt": [
-        "`a.___(b)` : vrai si les deux chaînes ont les mêmes lettres."
-      ],
-      "fact": "Piège : redéfinir cette méthode sans redéfinir hashCode casse HashMap et HashSet."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 14,
-      "col": 4,
-      "answer": "GENERIQUE",
-      "clue": "Type paramétré par un autre type, comme `List<String>`.",
-      "alt": [
-        "Le `<T>` de `class Boite<T>` en fait un type ___."
-      ],
-      "fact": "Les types de ce genre sont effacés à la compilation : à l'exécution, une List<String> est une simple List."
+      "fact": "Deux classes de même nom obligent à écrire l'une au complet."
     },
     {
       "number": 15,
       "dir": "across",
-      "row": 16,
-      "col": 4,
-      "answer": "PROTEGE",
-      "clue": "Visible en famille : la classe et ses héritières.",
+      "row": 8,
+      "col": 7,
+      "answer": "REDUCE",
+      "clue": "Opération de flux qui combine les éléments en une seule valeur (mot anglais).",
       "alt": [
-        "Accessible à la classe et à ses classes filles, pas aux autres."
+        "`notes.stream().___(0, Integer::sum)`"
       ],
-      "fact": "En Java, protected donne aussi accès à tout le package, ce qui surprend souvent."
+      "fact": "Sans valeur de départ, elle renvoie un `Optional`."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
+      "number": 17,
+      "dir": "across",
+      "row": 9,
       "col": 0,
-      "answer": "POLYMORPHISME",
-      "clue": "Un même appel, des comportements différents.",
+      "answer": "GET",
+      "clue": "Sur une `Map`, elle renvoie la valeur d'une clé, ou `null`.",
       "alt": [
-        "`Animal a = new Chat(); a.crier();` : c'est le chat qui miaule."
+        "`ages.___(\"Ada\")`"
       ],
-      "fact": "Le mot vient du grec : « plusieurs formes »."
+      "fact": "`getOrDefault` évite de tester le `null`."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 11,
+      "col": 4,
+      "answer": "CLASSPATH",
+      "clue": "Il dit à la JVM où chercher les classes, pas où sont les sources.",
+      "alt": [
+        "`java -___ app.jar;lib/* Main`"
+      ],
+      "fact": "Son séparateur est `;` sous Windows et `:` ailleurs."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "ROOT",
+      "clue": "`Object` occupe cette place dans l'arbre des classes (mot anglais).",
+      "alt": [
+        "La classe au sommet d'une hiérarchie."
+      ],
+      "fact": "Une interface, elle, n'hérite pas de `Object`."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 13,
+      "col": 6,
+      "answer": "DIAMOND",
+      "clue": "Les chevrons vides `<>` qui laissent le compilateur deviner le type, en anglais.",
+      "alt": [
+        "`new HashMap<>()` utilise l'opérateur ___."
+      ],
+      "fact": "Il date de Java 7 : avant, il fallait répéter les types des deux côtés."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 1,
+      "answer": "SHORT",
+      "clue": "Entre `byte` et `int` : deux octets, signé.",
+      "alt": [
+        "`(___) 40000` donne un nombre négatif."
+      ],
+      "fact": "La conversion vers un type plus petit coupe les bits de poids fort."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 15,
+      "col": 5,
+      "answer": "HASNEXT",
+      "clue": "Il dit s'il reste un élément, sans avancer, contrairement à `next`.",
+      "alt": [
+        "`while (it.___()) { it.next(); }`"
+      ],
+      "fact": "Appeler `next` sans reste lève `NoSuchElementException`."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "FILTER",
+      "clue": "Opération de flux qui garde les éléments vérifiant un test (mot anglais).",
+      "alt": [
+        "`.___(n -> n % 2 == 0)`"
+      ],
+      "fact": "Elle ne modifie pas la liste d'origine : le flux en produit une nouvelle."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 17,
+      "col": 5,
+      "answer": "OVERLOAD",
+      "clue": "Même nom, paramètres différents, dans la même classe (mot anglais).",
+      "alt": [
+        "`add(int, int)` et `add(double, double)`."
+      ],
+      "fact": "Le choix se fait à la compilation, selon les types des arguments.",
+      "confusion": {
+        "with": "OVERRIDE",
+        "hint": "Même classe, même nom, paramètres différents : rien n’est remplacé."
+      }
+    },
+    {
+      "number": 31,
+      "dir": "across",
+      "row": 18,
+      "col": 3,
+      "answer": "RAW",
+      "clue": "Une `List` sans type entre chevrons est un type « ___ » (mot anglais, brut).",
+      "alt": [
+        "`List noms = new ArrayList();` en crée un."
+      ],
+      "fact": "Il ne reste que pour compatibilité : le compilateur avertit."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 2,
-      "answer": "AGREGATION",
-      "clue": "Relation « a un » : la partie survit au tout.",
+      "col": 3,
+      "answer": "CUSTOM",
+      "clue": "Exception écrite par soi-même, dite « sur mesure » (mot anglais).",
       "alt": [
-        "Une équipe et ses joueurs : l'équipe dissoute, les joueurs restent."
+        "`class SoldeInsuffisant extends Exception`"
       ],
-      "fact": "En UML, l'agrégation se dessine avec un losange vide, la composition avec un losange plein.",
-      "confusion": {
-        "with": "COMPOSITION",
-        "hint": "Ici, la partie vit sans le tout : on la lui prête, elle existe déjà ailleurs."
-      }
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 0,
-      "col": 4,
-      "answer": "STATIQUE",
-      "clue": "Appartient à la classe, pas à ses instances.",
-      "alt": [
-        "On l'appelle par le nom de la classe : `Math.max(a, b)`."
-      ],
-      "fact": "Une méthode statique n'a pas accès à this : il n'y a pas d'objet courant."
+      "fact": "Elle porte un nom métier : le code appelant comprend mieux."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 2,
-      "col": 6,
-      "answer": "ENUM",
-      "clue": "Type qui n'accepte qu'une liste fixe de valeurs nommées.",
+      "row": 1,
+      "col": 12,
+      "answer": "HASHCODE",
+      "clue": "Méthode à redéfinir en même temps que `equals`.",
       "alt": [
-        "`___ Couleur { ROUGE, VERT, BLEU }`"
+        "Deux objets égaux doivent renvoyer le même ___()."
       ],
-      "fact": "En Java, c'est une vraie classe : elle peut avoir des attributs, des méthodes et un constructeur."
+      "fact": "Sans elle, une `HashMap` ne retrouve pas un objet pourtant « égal »."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "answer": "COUPLING",
+      "clue": "Degré de dépendance entre deux classes (mot anglais) : on le veut faible.",
+      "alt": [
+        "Passer par une interface réduit le ___."
+      ],
+      "fact": "Plus il est fort, plus un changement se propage loin."
     },
     {
       "number": 6,
       "dir": "down",
       "row": 3,
-      "col": 8,
-      "answer": "SURCHARGE",
-      "clue": "Même nom, signatures différentes, dans la même classe.",
+      "col": 5,
+      "answer": "LIMIT",
+      "clue": "Opération de flux qui ne garde que les n premiers éléments.",
       "alt": [
-        "`afficher(int)` et `afficher(String)` côte à côte."
+        "`Stream.iterate(0, n -> n + 1).___(5)`"
       ],
-      "fact": "Java et C# gèrent la surcharge. PHP et Python non : une seule méthode par nom.",
-      "confusion": {
-        "with": "REDEFINITION",
-        "hint": "Même classe, même nom, paramètres différents : rien n'est remplacé."
-      }
+      "fact": "Elle rend fini un flux infini."
     },
     {
       "number": 7,
       "dir": "down",
-      "row": 4,
-      "col": 10,
-      "answer": "TOSTRING",
-      "clue": "Méthode qui donne la représentation texte d'un objet.",
+      "row": 3,
+      "col": 9,
+      "answer": "SHARED",
+      "clue": "Partagé entre plusieurs objets ou fils, et non propre à chacun (mot anglais).",
       "alt": [
-        "`System.out.println(panier)` l'appelle sans qu'on l'écrive."
+        "Un champ `static` est ___ par toutes les instances."
       ],
-      "fact": "Sans redéfinition, elle affiche quelque chose comme Panier@1b6d3586 : le nom de la classe et un code."
+      "fact": "Un état modifiable de ce type est la source de bien des bugs."
     },
     {
-      "number": 10,
+      "number": 9,
+      "dir": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "GENERICS",
+      "clue": "Types paramétrés, comme `List<String>` (mot anglais).",
+      "alt": [
+        "Avec les ___, l'erreur de type sort à la compilation."
+      ],
+      "fact": "Le type disparaît à l'exécution : c'est l'effacement."
+    },
+    {
+      "number": 13,
       "dir": "down",
       "row": 7,
-      "col": 12,
-      "answer": "HASHCODE",
-      "clue": "Nombre calculé à partir d'un objet, qui range les clés d'une HashMap.",
+      "col": 2,
+      "answer": "PUT",
+      "clue": "Méthode qui associe une valeur à une clé dans une `Map`.",
       "alt": [
-        "Deux objets égaux doivent toujours avoir le même."
+        "`ages.___(\"Ada\", 36);`"
       ],
-      "fact": "Deux objets différents peuvent avoir le même : c'est une collision, et la HashMap sait la gérer."
+      "fact": "Si la clé existe, l'ancienne valeur est remplacée et renvoyée."
     },
     {
-      "number": 11,
+      "number": 14,
+      "dir": "down",
+      "row": 7,
+      "col": 4,
+      "answer": "REFACTOR",
+      "clue": "Réorganiser le code sans changer ce qu'il fait (verbe anglais).",
+      "alt": [
+        "Extraire une méthode, renommer : on vient de ___."
+      ],
+      "fact": "Sans tests, on ne peut pas prouver que le comportement est resté le même."
+    },
+    {
+      "number": 16,
       "dir": "down",
       "row": 8,
-      "col": 5,
-      "answer": "ACCESSEUR",
-      "clue": "Méthode qui donne accès en lecture à un attribut caché.",
+      "col": 11,
+      "answer": "CAST",
+      "clue": "Forcer le type d'une valeur avec des parenthèses, en un mot anglais.",
       "alt": [
-        "`getNom()` en est un."
+        "`(int) 3.9` donne 3 : c'est un ___."
       ],
-      "fact": "En anglais : getter. Son partenaire qui modifie la valeur est le mutateur, ou setter."
+      "fact": "Sur un objet, il ne change rien à l'objet, seulement la vue du compilateur."
     },
     {
-      "number": 12,
+      "number": 18,
+      "dir": "down",
+      "row": 9,
+      "col": 1,
+      "answer": "EXPRESSION",
+      "clue": "Elle produit une valeur, contrairement à une instruction (mot anglais).",
+      "alt": [
+        "`x > 0 ? \"+\" : \"-\"` en est une."
+      ],
+      "fact": "Un `switch` peut en être une depuis Java 14."
+    },
+    {
+      "number": 20,
       "dir": "down",
       "row": 11,
-      "col": 2,
-      "answer": "PUBLIC",
-      "clue": "Visible de partout : n'importe quelle autre classe peut s'en servir.",
+      "col": 6,
+      "answer": "ADD",
+      "clue": "Sur un `Set`, elle répond `false` si l'élément existe déjà.",
       "alt": [
-        "`___ class Panier` : toute autre classe peut l'utiliser."
+        "`vus.___(x)` sert aussi à repérer les doublons."
       ],
-      "fact": "En Java, une classe de ce genre doit se trouver dans un fichier qui porte exactement son nom."
+      "fact": "Le même nom, sur une liste, accepte toujours les doublons."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 11,
+      "col": 8,
+      "answer": "SCANNER",
+      "clue": "Plus pratique que `BufferedReader` pour lire des nombres saisis.",
+      "alt": [
+        "`___ sc = new ___(System.in);`"
+      ],
+      "fact": "Fermer celui de `System.in` ferme aussi le clavier pour la suite."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 11,
+      "col": 12,
+      "answer": "HIDE",
+      "clue": "Pour une méthode `static`, une fille ne redéfinit pas : on dit qu'elle la ___.",
+      "alt": [
+        "Contrairement à la redéfinition, le choix suit le type de la variable."
+      ],
+      "fact": "C'est un piège d'entretien classique, à éviter dans le vrai code."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 14,
+      "col": 3,
+      "answer": "OUTER",
+      "clue": "La classe qui contient une classe interne est dite « ___ » (mot anglais).",
+      "alt": [
+        "`Liste.this.taille` vise l'objet englobant."
+      ],
+      "fact": "Une classe interne accède même à ses membres privés."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 14,
+      "col": 5,
+      "answer": "THROW",
+      "clue": "Il lance une exception, quand `throws` l'annonce seulement.",
+      "alt": [
+        "`___ new IllegalArgumentException(\"âge\");`"
+      ],
+      "fact": "Le code qui suit dans le bloc n'est jamais atteint."
     }
   ]
 }

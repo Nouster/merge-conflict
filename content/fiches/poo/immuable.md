@@ -2,7 +2,7 @@
 mot: IMMUABLE
 titre: Objet immuable
 niveau: 3
-voir_aussi: [FINAL, ENCAPSULATION, ACCESSEUR, CONSTRUCTOR]
+voir_aussi: [FINAL, ENCAPSULATION, ACCESSOR, CONSTRUCTOR]
 docs:
   - titre: The Java Tutorials – Immutable Objects
     url: https://docs.oracle.com/javase/tutorial/essential/concurrency/immutable.html

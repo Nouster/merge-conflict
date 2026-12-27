@@ -1,7 +1,7 @@
 ---
 mot: COLLECTION
 titre: Collection
-niveau: 2
+niveau: 3
 voir_aussi: [LIST, SET, MAP, ITERATOR]
 docs:
   - titre: The Java Tutorials – Collections
