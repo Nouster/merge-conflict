@@ -2,7 +2,7 @@
 mot: "SHA"
 titre: "Empreinte SHA"
 niveau: 1
-voir_aussi: ["HASH", "COMMIT"]
+voir_aussi: [HASH, COMMIT]
 docs:
   - titre: "Documentation Git – Empreinte SHA"
     url: https://git-scm.com/docs/gitglossary

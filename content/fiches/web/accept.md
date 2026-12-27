@@ -1,8 +1,8 @@
 ---
 mot: ACCEPT
 titre: En-tête Accept
-niveau: 3
-voir_aussi: [MIME, GZIP, CORS]
+niveau: 2
+voir_aussi: [GZIP, CORS]
 docs:
   - titre: MDN – Accept
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Accept

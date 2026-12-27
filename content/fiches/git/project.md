@@ -2,7 +2,7 @@
 mot: "PROJECT"
 titre: "Projet GitLab"
 niveau: 1
-voir_aussi: ["DEPOT"]
+voir_aussi: []
 docs:
   - titre: "Documentation GitLab – Projet GitLab"
     url: https://docs.gitlab.com/user/project/

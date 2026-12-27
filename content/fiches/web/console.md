@@ -2,7 +2,7 @@
 mot: CONSOLE
 titre: Console du navigateur
 niveau: 1
-voir_aussi: [DEVTOOLS, JAVASCRIPT, DOM]
+voir_aussi: []
 docs:
   - titre: MDN – console
     url: https://developer.mozilla.org/fr/docs/Web/API/console

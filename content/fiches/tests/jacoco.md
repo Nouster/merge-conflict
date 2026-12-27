@@ -2,7 +2,7 @@
 mot: JACOCO
 titre: JaCoCo
 niveau: 3
-voir_aussi: [COUVERTURE, SONAR, MUTATION]
+voir_aussi: [MUTATION]
 docs:
   - titre: JaCoCo – Java Code Coverage Library
     url: https://www.jacoco.org/jacoco/

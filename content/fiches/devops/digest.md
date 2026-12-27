@@ -2,7 +2,7 @@
 mot: DIGEST
 titre: Digest d'image
 niveau: 2
-voir_aussi: [IMAGE, REGISTRE, ARTEFACT]
+voir_aussi: [IMAGE]
 docs:
   - titre: "Docker Docs – docker image pull : pull by digest"
     url: https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier

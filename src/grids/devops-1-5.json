@@ -5,220 +5,460 @@
   "grid": 5,
   "title": "La culture DevOps",
   "branch": "docs/equipe",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 10,
+  "height": 19,
   "mystery": {
-    "answer": "CULTURE",
-    "clue": "DevOps est d'abord ça : des habitudes et des valeurs partagées, avant les outils.",
-    "fact": "« La culture mange la stratégie au petit-déjeuner » : phrase souvent attribuée à Peter Drucker.",
+    "answer": "COLLABORATION",
+    "clue": "Travailler ensemble entre développement et exploitation, sans silos.",
+    "fact": "Partager les mêmes objectifs évite de se renvoyer la balle.",
     "cells": [
       [
         4,
-        7
+        12
       ],
       [
-        7,
+        17,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        18,
+        2
+      ],
+      [
+        10,
         10
       ],
       [
-        5,
-        1
-      ],
-      [
-        4,
-        12
+        13,
+        8
       ],
       [
         5,
         5
       ],
       [
-        9,
+        15,
+        10
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        12,
         1
       ],
       [
-        0,
-        12
+        10,
+        3
       ]
     ]
   },
   "words": [
     {
-      "number": 3,
+      "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 5,
-      "answer": "SILO",
-      "clue": "Équipe enfermée dans son coin, qui parle peu avec les autres.",
+      "col": 0,
+      "answer": "CALMS",
+      "clue": "Sigle : culture, automatisation, lean, mesure et partage.",
       "alt": [
-        "Comme ceux à grain : chaque service garde ses infos pour lui."
+        "Le modèle qui résume les piliers de DevOps."
       ],
-      "fact": "Casser ces cloisons entre développement et exploitation est l'idée de départ de DevOps."
+      "fact": "Il a été proposé par Jez Humble, sur une base de John Willis et Damon Edwards."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 4,
+      "answer": "PATCH",
+      "clue": "Troisième chiffre d'une version : correction compatible.",
+      "alt": [
+        "2.4.___ : on l'augmente pour un correctif. Aussi un fichier de différences."
+      ],
+      "fact": "La commande `git format-patch` en produit à envoyer par courriel."
     },
     {
       "number": 6,
       "dir": "across",
       "row": 2,
-      "col": 3,
-      "answer": "DEVOPS",
-      "clue": "Démarche qui fait travailler ensemble ceux qui codent et ceux qui exploitent.",
+      "col": 0,
+      "answer": "ERROR",
+      "clue": "Niveau de log qui signale qu'une opération a échoué.",
       "alt": [
-        "Mot né en 2009, lors d'une conférence organisée à Gand par Patrick Debois."
+        "`::___::` affiche une annotation rouge dans un run."
       ],
-      "fact": "Ce n'est ni un poste ni un outil, même si beaucoup d'offres d'emploi l'utilisent ainsi."
+      "fact": "Un message précis fait gagner des heures de recherche."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 4,
-      "col": 1,
-      "answer": "FEEDBACK",
-      "clue": "Retour rapide sur ce qu'on vient de faire : la CI le donne en quelques minutes.",
+      "row": 2,
+      "col": 8,
+      "answer": "TASK",
+      "clue": "Unité de travail d'un build Gradle.",
       "alt": [
-        "La deuxième des « trois voies » du Phoenix Project : écouter vite ce que dit la prod."
+        "`./gradlew ___s` les liste."
       ],
-      "fact": "Un bug trouvé en quelques minutes coûte bien moins cher qu'un bug trouvé en prod."
+      "fact": "Gradle saute celles dont les entrées n'ont pas changé."
     },
     {
-      "number": 10,
+      "number": 9,
       "dir": "across",
-      "row": 6,
-      "col": 0,
-      "answer": "TOIL",
-      "clue": "Travail manuel, répétitif, sans valeur durable : à automatiser (mot anglais).",
+      "row": 3,
+      "col": 4,
+      "answer": "INPUT",
+      "clue": "Paramètre qu'on donne à une action avec `with:`.",
       "alt": [
-        "Relancer un serveur à la main chaque matin : un exemple typique, selon Google."
+        "`workflow_dispatch` peut en demander un à l'utilisateur."
       ],
-      "fact": "Les SRE de Google visent à y consacrer moins de la moitié de leur temps."
+      "fact": "Une action le lit comme une variable `INPUT_...`."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "STATUS",
+      "clue": "État affiché d'un run : en attente, en cours, réussi ou échoué.",
+      "alt": [
+        "`git ___` montre les fichiers modifiés."
+      ],
+      "fact": "Une branche protégée peut exiger qu'il soit vert avant de fusionner."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 7,
-      "col": 7,
-      "answer": "MESURE",
-      "clue": "Le M des cinq piliers : décider sur des chiffres, pas sur des impressions.",
+      "row": 6,
+      "col": 9,
+      "answer": "LEAN",
+      "clue": "Démarche qui traque le gaspillage et livre en petits lots.",
       "alt": [
-        "Délai de livraison, taux d'échec : sans elle, impossible de savoir si l'on progresse."
+        "Le L de CALMS."
       ],
-      "fact": "Les quatre métriques DORA en sont l'exemple le plus connu."
+      "fact": "Elle vient du système de production de Toyota."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 9,
-      "col": 0,
-      "answer": "CRON",
-      "clue": "Tâche planifiée : l'automatisation la plus ancienne des admins Unix.",
+      "row": 7,
+      "col": 3,
+      "answer": "APT",
+      "clue": "Gestionnaire de paquets de Debian et Ubuntu.",
       "alt": [
-        "`0 2 * * *` : lancer un script chaque nuit à 2 h."
+        "`sudo ___ install curl`"
       ],
-      "fact": "Une crontab contient une tâche par ligne, avec ses cinq champs de date."
+      "fact": "Il résout seul les dépendances entre paquets."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 8,
+      "col": 8,
+      "answer": "ISSUE",
+      "clue": "Ticket d'un dépôt pour un bug ou une idée.",
+      "alt": [
+        "`Closes #12` la ferme à la fusion."
+      ],
+      "fact": "On peut proposer des formulaires pour la remplir correctement."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "SILO",
+      "clue": "Équipe isolée qui ne partage ni informations ni objectifs.",
+      "alt": [
+        "DevOps veut les casser."
+      ],
+      "fact": "Le mot vient des grandes tours à grains, fermées et séparées."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 10,
+      "col": 9,
+      "answer": "HOST",
+      "clue": "Machine qui fait tourner des services ou des conteneurs.",
+      "alt": [
+        "`-H` ou `ssh user@___` : on désigne cette machine."
+      ],
+      "fact": "Plusieurs conteneurs d'un même hôte partagent son noyau."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 1,
+      "answer": "PAGES",
+      "clue": "GitHub ___ : hébergement gratuit d'un site statique.",
+      "alt": [
+        "`actions/deploy-___` publie le site."
+      ],
+      "fact": "Le site de documentation de nombreux projets y vit."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 13,
+      "col": 6,
+      "answer": "SCRIPT",
+      "clue": "Fichier de commandes exécutées à la suite.",
+      "alt": [
+        "`\"___s\": { \"build\": \"vite build\" }`"
+      ],
+      "fact": "Commencer par `set -e` arrête tout à la première erreur."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "FTP",
+      "clue": "Vieux protocole de transfert de fichiers, sans chiffrement.",
+      "alt": [
+        "Port 21 ; on lui préfère SFTP."
+      ],
+      "fact": "Ses identifiants circulent en clair sur le réseau."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 15,
+      "col": 4,
+      "answer": "COMMENT",
+      "clue": "Texte ignoré par l'exécution, précédé de `#` en YAML.",
+      "alt": [
+        "`# cache désactivé` : un ___aire. En anglais."
+      ],
+      "fact": "Le meilleur explique pourquoi, pas quoi."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 16,
+      "col": 2,
+      "answer": "JAR",
+      "clue": "Archive Java qui contient les classes compilées.",
+      "alt": [
+        "`java -___ app.___`"
+      ],
+      "fact": "C'est un fichier zip avec un manifeste."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 18,
+      "col": 2,
+      "answer": "BINARY",
+      "clue": "Fichier compilé, lisible par la machine et pas par un humain.",
+      "alt": [
+        "`ELF ___` : ce que produit un compilateur sous Linux."
+      ],
+      "fact": "Git suit mal les différences entre deux versions de ces fichiers."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 1,
-      "answer": "WORKFLOW",
-      "clue": "Ce qu'on automatise d'abord : un fichier qui lance les tests à chaque push.",
+      "col": 0,
+      "answer": "CHECK",
+      "clue": "Contrôle affiché sur une pull request : vert ou rouge.",
       "alt": [
-        "Une automatisation GitHub qu'on lit et modifie comme du code."
+        "`npm run ___:changelog` : une vérification."
       ],
-      "fact": "Le garder dans le dépôt permet de le relire en revue, comme le reste du code."
+      "fact": "Une règle de branche peut le rendre obligatoire."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 3,
-      "answer": "BADGE",
-      "clue": "Image « passing » en tête du README : l'état de la CI, visible par tous.",
+      "col": 4,
+      "answer": "SPRINT",
+      "clue": "Période courte et fixe de travail en Scrum, souvent deux semaines.",
       "alt": [
-        "Petit signe de transparence : chacun voit si la branche principale est verte ou rouge."
+        "À sa fin, on montre ce qui est prêt."
       ],
-      "fact": "Un badge rouge depuis des jours en dit long sur l'attention que l'équipe porte à sa CI."
+      "fact": "Le Guide Scrum le limite à un mois."
     },
     {
-      "number": 4,
+      "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 8,
-      "answer": "OPS",
-      "clue": "Les équipes d'exploitation, en abrégé anglais : l'autre moitié du duo.",
+      "col": 6,
+      "answer": "HTTP",
+      "clue": "Protocole des requêtes et réponses du web.",
       "alt": [
-        "Serveurs, réseau, astreintes : leur métier, à côté des développeurs."
+        "`GET /index.html ___/1.1`"
       ],
-      "fact": "On parle aussi de « sysadmins » ou d'« exploitants »."
+      "fact": "Le code 503 signifie service indisponible."
     },
     {
       "number": 5,
       "dir": "down",
-      "row": 0,
-      "col": 12,
-      "answer": "EMPATHIE",
-      "clue": "Se mettre à la place de l'équipe qui sera réveillée la nuit par son code.",
+      "row": 1,
+      "col": 8,
+      "answer": "HTTPS",
+      "clue": "HTTP chiffré : le cadenas du navigateur.",
       "alt": [
-        "Comprendre les contraintes des autres équipes avant de les juger."
+        "Il écoute sur le port 443."
       ],
-      "fact": "Les devs qui participent aux astreintes écrivent souvent du code plus facile à exploiter."
+      "fact": "Let's Encrypt en a rendu les certificats gratuits."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 4,
-      "col": 5,
-      "answer": "BUILD",
-      "clue": "Automatisé, il met fin au « ça marche sur ma machine ».",
+      "row": 2,
+      "col": 10,
+      "answer": "SUCCESS",
+      "clue": "Statut vert d'un job qui s'est terminé sans erreur.",
       "alt": [
-        "Étape qu'une équipe rend rapide, car on la lance des dizaines de fois par jour."
+        "`if: ___()` : exécuter seulement si tout a réussi."
       ],
-      "fact": "L'Extreme Programming conseille qu'il dure moins de dix minutes."
+      "fact": "C'est la condition appliquée par défaut à chaque étape."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "down",
       "row": 4,
-      "col": 7,
-      "answer": "CALMS",
-      "clue": "Acronyme de cinq lettres qui résume les piliers de la démarche, du C au S.",
+      "col": 12,
+      "answer": "CONTEXT",
+      "clue": "Objet d'Actions qui donne des informations : `github`, `env`.",
       "alt": [
-        "Il sert de grille pour évaluer où en est une équipe, lettre par lettre."
+        "`docker build .` : le `.` désigne ce « build ___ »."
       ],
-      "fact": "Jez Humble l'a proposé en ajoutant le L de Lean au CAMS de Damon Edwards et John Willis."
+      "fact": "`.dockerignore` sert à l'alléger."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 6,
+      "row": 5,
       "col": 3,
-      "answer": "LEAN",
-      "clue": "Méthode venue de Toyota : chasser le gaspillage, livrer par petits lots.",
+      "answer": "SHARING",
+      "clue": "Le S de CALMS : diffuser les savoirs entre équipes.",
       "alt": [
-        "Hérité de l'industrie japonaise : réduire les stocks et le travail inutile."
+        "Knowledge ___ : démos, docs, retours d'incident."
       ],
-      "fact": "Le système de production de Toyota l'a inspiré dès les années 1950."
+      "fact": "Il évite qu'une seule personne détienne une information vitale."
     },
     {
       "number": 12,
       "dir": "down",
-      "row": 6,
-      "col": 10,
-      "answer": "MUR",
-      "clue": "Celui de la confusion : les devs lancent le code par-dessus, l'exploitation le rattrape.",
+      "row": 5,
+      "col": 5,
+      "answer": "ACTIONS",
+      "clue": "La CI/CD intégrée à GitHub.",
       "alt": [
-        "Celui de la confusion sépare ceux qui écrivent le code de ceux qui le font tourner."
+        "`GITHUB____` vaut `true` dans un run."
       ],
-      "fact": "En face, DevOps propose une seule équipe responsable du code jusqu'à la prod."
+      "fact": "Elle est arrivée pour tous fin 2019."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 9,
+      "answer": "SSH",
+      "clue": "Connexion chiffrée à un serveur distant en ligne de commande.",
+      "alt": [
+        "`___ -i key.pem deploy@host`"
+      ],
+      "fact": "On préfère des clés à un mot de passe."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 10,
+      "answer": "OUTPUT",
+      "clue": "Valeur qu'une étape transmet aux suivantes.",
+      "alt": [
+        "`echo \"v=1\" >> $GITHUB____`"
+      ],
+      "fact": "Les jobs peuvent aussi en publier pour ceux qui en dépendent."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 1,
+      "answer": "PORT",
+      "clue": "Numéro qui désigne un service sur une machine.",
+      "alt": [
+        "`-p 8080:80` associe deux d'entre eux."
+      ],
+      "fact": "Sous Linux, ceux sous 1024 demandent des droits particuliers."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 11,
+      "col": 8,
+      "answer": "MERGE",
+      "clue": "Réunir le travail d'une branche dans une autre.",
+      "alt": [
+        "`git ___ feat/login`"
+      ],
+      "fact": "Un « squash » condense tous les commits en un seul."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 6,
+      "answer": "SEMVER",
+      "clue": "Règle de numérotation `MAJOR.MINOR.PATCH`.",
+      "alt": [
+        "`^1.4.2` accepte les nouveautés compatibles selon cette règle."
+      ],
+      "fact": "La spécification a été proposée par un cofondateur de GitHub."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 15,
+      "col": 4,
+      "answer": "CRON",
+      "clue": "Expression à cinq champs qui fixe des horaires.",
+      "alt": [
+        "`0 6 * * 1` : chaque lundi à 6 h."
+      ],
+      "fact": "Son nom évoque Chronos, le temps."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 16,
+      "col": 2,
+      "answer": "JOB",
+      "clue": "Ensemble d'étapes qui tourne sur une même machine.",
+      "alt": [
+        "Dans `___s:`, `build` et `test` en sont deux."
+      ],
+      "fact": "Chacun démarre sur une machine vierge."
     }
   ],
   "lock": {
-    "word": 4,
+    "word": 12,
     "keys": [
-      11,
-      13,
-      9
+      29,
+      28,
+      26
     ]
   }
 }

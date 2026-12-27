@@ -2,7 +2,7 @@
 mot: PARENT
 titre: PARENT
 niveau: 2
-voir_aussi: [FOREIGN, ORPHELIN, CASCADE]
+voir_aussi: [FOREIGN, CASCADE]
 docs:
   - titre: Documentation PostgreSQL – Contraintes d'intégrité
     url: https://www.postgresql.org/docs/current/ddl-constraints.html

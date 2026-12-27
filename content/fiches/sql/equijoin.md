@@ -2,7 +2,7 @@
 mot: EQUIJOIN
 titre: EQUIJOIN
 niveau: 2
-voir_aussi: [JOINTURE, CARTESIAN]
+voir_aussi: [CARTESIAN]
 docs:
   - titre: Documentation PostgreSQL – Tables et jointures
     url: https://www.postgresql.org/docs/current/queries-table-expressions.html

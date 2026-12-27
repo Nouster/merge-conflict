@@ -2,7 +2,7 @@
 mot: LOCALE
 titre: Locale (langue et pays)
 niveau: 3
-voir_aussi: [FUSEAU, FLAKY]
+voir_aussi: [FLAKY]
 docs:
   - titre: Documentation Java – Locale
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Locale.html

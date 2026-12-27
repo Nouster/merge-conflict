@@ -1,27 +1,24 @@
-// #585 Cherry-pick et courant doré : la toile plein écran, les mesures prises dans la page et les sons.
+// #585 Cherry-pick : la toile plein écran, les mesures prises dans la page et les sons.
 // Le dessin de chaque univers est dans depdraw.js (maquette validée).
 import { sound } from "./audio";
 import { makeFx, type DrawBox, type DrawScene } from "./depdraw.js";
 import { SOUNDS, VOL, type Cue } from "./depsounds.js";
 
-export type DepKind = "cherry" | "gold";
-/** Instant où la lettre se pose (ou l'or arrive) puis fin de l'animation (ms). */
-export const LAND_MS: Record<DepKind, number> = { cherry: 1600, gold: 1600 };
-export const END_MS: Record<DepKind, number> = { cherry: 2300, gold: 2400 };
+/** Instant où la lettre se pose puis fin de l'animation (ms). */
+export const LAND_MS = 1600;
+export const END_MS = 2300;
 const SQUARE = ["os98", "zero"];
 const ROUND: Record<string, number> = { reseau: 0.5, ia: 0.5, quantique: 0.24, git: 0.09, silicium: 0.06 };
 
 export interface DepShot {
-  kind: DepKind;
   world: string;
-  /** Case de départ, case d'arrivée et case dorée (les inutiles peuvent répéter le départ). */
+  /** Case de départ et case d'arrivée. */
   src: HTMLElement;
   dst: HTMLElement;
-  gold: HTMLElement;
+  /** Bouton merge final : sa place donne la disposition (au-dessus ou sous la case). */
   target: HTMLElement;
   wrap: HTMLElement;
   letter: string;
-  goldLetter: string;
   ref: string;
   letters: HTMLElement[];
   hi: number;
@@ -53,19 +50,18 @@ function play(list: Cue[], vol: number, arrivalOnly: boolean) {
 
 /** Joue un effet ; renvoie de quoi le couper. Animations réduites (`still`) : seul le son d'arrivée. */
 export function depShot(shot: DepShot, still: boolean): () => void {
-  const { kind, world } = shot;
-  sound.sfx(kind);
-  const hush = play(SOUNDS[world][kind], VOL[world][kind], still);
+  const { world } = shot;
+  sound.sfx("cherry");
+  const hush = play(SOUNDS[world].cherry, VOL[world].cherry, still);
   if (still) return hush;
   const cv = document.createElement("canvas");
   cv.className = "dep-fx";
   cv.setAttribute("aria-hidden", "true");
-  cv.dataset.fx = kind;
+  cv.dataset.fx = "cherry";
   cv.dataset.world = world;
   document.body.append(cv);
   const c = cv.getContext("2d")!;
-  const pics = new Map<HTMLElement, HTMLCanvasElement>([[shot.src, sprite(shot.src, kind === "cherry" ? shot.letter : (shot.src.textContent ?? "").slice(-1))]]);
-  pics.set(shot.gold, sprite(shot.gold, shot.goldLetter));
+  const pics = new Map<HTMLElement, HTMLCanvasElement>([[shot.src, sprite(shot.src, shot.letter)]]);
   let raf = 0, start = 0;
   const box = (el: Element): DrawBox => {
     const r = el.getBoundingClientRect();
@@ -74,7 +70,7 @@ export function depShot(shot: DepShot, still: boolean): () => void {
   const frame = (now: number) => {
     start ||= now;
     const t = now - start;
-    if (t > END_MS[kind] || !shot.src.isConnected) return cv.remove();
+    if (t > END_MS || !shot.src.isConnected) return cv.remove();
     const W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
       cv.width = Math.round(W * dpr);
@@ -85,25 +81,22 @@ export function depShot(shot: DepShot, still: boolean): () => void {
     // Une cible hors de l'écran : la lettre disparaît sous le clavier fixe, elle ne vole pas par-dessus
     const keys = document.querySelector<HTMLElement>(".typing");
     c.save();
-    if (kind === "cherry" && keys && getComputedStyle(keys).position === "fixed") {
+    if (keys && getComputedStyle(keys).position === "fixed") {
       c.beginPath();
       c.rect(0, 0, W, keys.getBoundingClientRect().top);
       c.clip();
     }
-    const src = box(shot.src), gold = box(shot.gold), mc = box(shot.target);
+    const src = box(shot.src);
     const scene: DrawScene = {
       src,
       dst: box(shot.dst),
-      gold,
-      mc,
       wrap: box(shot.wrap),
       top: Math.max(0, document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0),
-      // La cible sous la case : l'or longe le bord droit (téléphone), sinon il passe par le haut
-      phone: mc.y > gold.y,
+      // La cible sous la case (téléphone) ou au-dessus (ordinateur)
+      phone: box(shot.target).y > src.y,
       sq: SQUARE.includes(world),
       rr: ROUND[world] ?? 0,
       letter: shot.letter,
-      goldLetter: shot.goldLetter,
       ref: shot.ref,
       letters: shot.letters.map((el) => {
         const b = box(el);
@@ -111,7 +104,7 @@ export function depShot(shot: DepShot, still: boolean): () => void {
       }),
       hi: shot.hi,
     };
-    makeFx(c, scene, (b) => pics.get(b === gold ? shot.gold : shot.src)!)[kind][world](t);
+    makeFx(c, scene, () => pics.get(shot.src)!).cherry[world](t);
     c.restore();
     raf = requestAnimationFrame(frame);
   };

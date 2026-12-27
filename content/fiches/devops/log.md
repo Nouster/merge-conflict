@@ -2,7 +2,7 @@
 mot: LOG
 titre: Logs
 niveau: 1
-voir_aussi: [MONITORING, OBSERVABILITE, ALERTE]
+voir_aussi: [MANUAL, RELEASE, STEP]
 docs:
   - titre: SLF4J – User manual
     url: https://www.slf4j.org/manual.html

@@ -2,7 +2,7 @@
 mot: DLQ
 titre: File des messages morts
 niveau: 3
-voir_aussi: [POISON, QUEUE, LECTEUR]
+voir_aussi: [POISON, QUEUE]
 docs:
   - titre: AWS – Files d'attente de lettres mortes
     url: https://docs.aws.amazon.com/fr_fr/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html

@@ -5,53 +5,49 @@
   "grid": 3,
   "title": "Mesurer la production",
   "branch": "feat/mesures",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
-    "answer": "TELEMETRIE",
-    "clue": "Collecte automatique des métriques, logs et traces envoyés par l'appli.",
-    "fact": "OpenTelemetry est devenu le standard ouvert pour la collecter.",
+    "answer": "TELEMETRY",
+    "clue": "Les mesures, journaux et traces qu'une application envoie pour qu'on la comprenne.",
+    "fact": "OpenTelemetry en propose un format commun.",
     "cells": [
       [
-        16,
-        8
+        17,
+        1
       ],
       [
-        0,
-        5
+        2,
+        12
+      ],
+      [
+        1,
+        1
       ],
       [
         13,
-        0
-      ],
-      [
-        8,
-        12
-      ],
-      [
-        0,
-        4
-      ],
-      [
-        14,
-        12
-      ],
-      [
-        10,
-        6
-      ],
-      [
-        4,
-        9
-      ],
-      [
-        7,
-        4
+        11
       ],
       [
         11,
-        10
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        8,
+        8
       ]
     ]
   },
@@ -60,217 +56,385 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 1,
-      "answer": "PROMETHEUS",
-      "clue": "Outil qui interroge les applis toutes les 15 s et stocke leurs métriques.",
+      "col": 2,
+      "answer": "MONITORING",
+      "clue": "Tableaux de bord et alertes sur l'état du système : quelle activité ?",
       "alt": [
-        "Son langage de requête s'appelle PromQL."
+        "`ServiceMonitor` déclare une cible de ___."
       ],
-      "fact": "Né chez SoundCloud en 2012, il a été le 2e projet accueilli par la CNCF, après Kubernetes."
+      "fact": "Il répond à « ça marche ? », l'observabilité à « pourquoi ? »."
     },
     {
       "number": 5,
       "dir": "across",
-      "row": 4,
-      "col": 7,
-      "answer": "SCRAPE",
-      "clue": "Action de venir lire `/metrics` sur chaque cible, à intervalle fixe.",
+      "row": 1,
+      "col": 0,
+      "answer": "SLA",
+      "clue": "Contrat : en dessous de 99,9 %, le client est remboursé.",
       "alt": [
-        "Modèle « pull » : le collecteur passe les ramasser, l'appli ne les envoie pas."
+        "Plus faible que le SLO, car il engage l'argent : quel accord ?"
       ],
-      "fact": "`scrape_interval: 15s` est la valeur la plus courante."
+      "fact": "Une marge sépare l'objectif interne de la promesse."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 2,
+      "col": 7,
+      "answer": "EXPIRE",
+      "clue": "`x509: certificate has ___d`",
+      "alt": [
+        "`Cache-Control: max-age=600` : quand la copie va-t-elle ___r ?"
+      ],
+      "fact": "Surveiller la date de fin évite la panne la plus évitable."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 7,
+      "row": 3,
       "col": 0,
-      "answer": "TRAFIC",
-      "clue": "Signal d'or : la demande reçue, en requêtes par seconde.",
+      "answer": "ACK",
+      "clue": "`PagerDuty: ___ à 03:12` : quelqu'un a pris l'alerte.",
       "alt": [
-        "Il double le jour des soldes : il faut le prévoir."
+        "`basicAck()` en file : quel accusé de réception ?"
       ],
-      "fact": "On le mesure côté serveur, mais aussi côté navigateur pour voir l'utilisateur réel."
+      "fact": "Acquitter n'est pas résoudre."
     },
     {
       "number": 9,
       "dir": "across",
-      "row": 7,
-      "col": 9,
-      "answer": "SLI",
-      "clue": "Indicateur mesuré : `% de requêtes en moins de 300 ms`.",
+      "row": 4,
+      "col": 5,
+      "answer": "CERT",
+      "clue": "`___-manager` renouvelle les certificats du cluster.",
       "alt": [
-        "Service Level Indicator : le chiffre réel qu'on compare à l'objectif."
+        "`tls.key` et `tls.crt` : la clé et le ___."
       ],
-      "fact": "Un bon indicateur se mesure du point de vue de l'utilisateur."
+      "fact": "Un renouvellement automatique se surveille aussi."
     },
     {
-      "number": 12,
+      "number": 10,
       "dir": "across",
-      "row": 10,
-      "col": 5,
+      "row": 5,
+      "col": 0,
       "answer": "STDOUT",
-      "clue": "Où l'appli écrit ses logs, que l'agent de collecte vient lire.",
+      "clue": "`console.log` écrit sur ___ et `docker logs` le lit.",
       "alt": [
-        "Le flux numéro 1, lu par la plateforme pour centraliser les journaux."
+        "`> /proc/1/fd/1` envoie vers le ___ du conteneur."
       ],
-      "fact": "Écrire un JSON par ligne permet de filtrer ensuite par champ."
+      "fact": "Écrire dans un fichier interne perd les logs avec le conteneur."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 6,
+      "col": 9,
+      "answer": "USER",
+      "clue": "`securityContext: runAs___: 1000`",
+      "alt": [
+        "`denied: requested access` puis `docker login` : quel ___ ?"
+      ],
+      "fact": "Un UID numérique permet de vérifier qu'on n'est pas root."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 12,
-      "col": 0,
-      "answer": "SATURATION",
-      "clue": "Signal d'or : à quel point une ressource est pleine (CPU, disque, file).",
+      "row": 7,
+      "col": 5,
+      "answer": "USES",
+      "clue": "`___: actions/cache@v4`",
       "alt": [
-        "Un des quatre signaux d'or de Google, avec la latence, les erreurs et le débit."
+        "`___: ./.github/workflows/deploy.yml`"
       ],
-      "fact": "Les problèmes commencent souvent bien avant 100 % : vers 80 %, les files s'allongent."
+      "fact": "Un workflow appelé hérite des secrets si on le demande."
     },
     {
-      "number": 15,
+      "number": 17,
+      "dir": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "DURATION",
+      "clue": "`histogram_quantile(0.95, …request_____seconds_bucket)`",
+      "alt": [
+        "`Run time: 12m 40s` : quelle mesure de la CI ?"
+      ],
+      "fact": "Un percentile dit plus qu'une moyenne."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 10,
+      "col": 8,
+      "answer": "CMD",
+      "clue": "`[\"node\",\"server.js\"]` après quelle instruction ?",
+      "alt": [
+        "`command:` de Kubernetes remplace ENTRYPOINT, `args:` remplace ___."
+      ],
+      "fact": "La confusion entre ces quatre noms est fréquente."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 11,
+      "col": 1,
+      "answer": "DOMAIN",
+      "clue": "`server_name shop.example.com;` : quel nom est servi ?",
+      "alt": [
+        "`Ingress … host:` reçoit un nom de ___."
+      ],
+      "fact": "Un joker `*.example.com` couvre les sous-domaines d'un niveau."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 12,
+      "col": 7,
+      "answer": "SCRIPT",
+      "clue": "`before____:` en GitLab CI : les commandes de préparation.",
+      "alt": [
+        "`#!/bin/sh` en tête : quel fichier ?"
+      ],
+      "fact": "Un script long mérite d'être testé comme du code."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 13,
+      "col": 1,
+      "answer": "FATIGUE",
+      "clue": "300 alertes par nuit : plus personne ne regarde. Quelle usure ?",
+      "alt": [
+        "`alert ___` : supprimer les alertes sans action."
+      ],
+      "fact": "Chaque alerte ignorée en prépare une ratée."
+    },
+    {
+      "number": 25,
       "dir": "across",
       "row": 14,
-      "col": 0,
-      "answer": "OBSERVABILITE",
-      "clue": "Pouvoir poser des questions nouvelles à son système, sans redéployer.",
+      "col": 7,
+      "answer": "CLEAN",
+      "clue": "`mvn ___ verify` : repartir sans restes de build.",
       "alt": [
-        "Ses trois piliers : logs, métriques et traces."
+        "`docker builder prune` : pour un cache ___."
       ],
-      "fact": "Le terme vient de la théorie du contrôle, en automatique."
+      "fact": "Un build qui ne marche qu'à froid ou qu'à chaud cache un défaut."
     },
     {
-      "number": 16,
+      "number": 26,
       "dir": "across",
-      "row": 16,
-      "col": 2,
-      "answer": "PERCENTILE",
-      "clue": "p99 = 800 ms : 99 % des requêtes vont plus vite que ça.",
+      "row": 15,
+      "col": 3,
+      "answer": "ERROR",
+      "clue": "`level=___ msg=\"connexion refusée\"`",
       "alt": [
-        "Mesure plus honnête que la moyenne pour juger d'une latence."
+        "`rate(http_requests_total{status=~\"5..\"}[5m])` : un taux d'___."
       ],
-      "fact": "La moyenne cache les utilisateurs les plus lents, souvent les plus gros clients."
+      "fact": "Le taux d'erreurs est l'un des quatre signaux dorés."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 17,
+      "col": 1,
+      "answer": "TEST",
+      "clue": "`helm ___ api` vérifie une release installée.",
+      "alt": [
+        "`mvn ___ -Dgroups=smoke`"
+      ],
+      "fact": "Un test après déploiement détecte ce que le build ne voit pas."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 7,
+      "answer": "TOKEN",
+      "clue": "`Error: Input required and not supplied: ___`",
+      "alt": [
+        "`id-___: write` pour demander une identité OIDC."
+      ],
+      "fact": "Un jeton de service a souvent trop de droits."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "MASKED",
+      "clue": "`Authorization: ***` : la valeur est ___.",
+      "alt": [
+        "Variable GitLab « ___ » : cachée dans les logs de job."
+      ],
+      "fact": "Une valeur découpée en morceaux échappe au masque."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 4,
-      "answer": "MONITORING",
-      "clue": "Surveiller des signaux connus à l'avance et prévenir s'ils dérapent.",
+      "col": 5,
+      "answer": "INJECT",
+      "clue": "`vault.hashicorp.com/agent-___: \"true\"`",
       "alt": [
-        "Répond à « est-ce que ça marche ? », l'observabilité à « pourquoi ? »."
+        "`envFrom: - secretRef:` sert à ___er des valeurs."
       ],
-      "fact": "Il s'appuie sur des seuils fixés à l'avance."
+      "fact": "L'image reste la même dans tous les environnements."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 12,
-      "answer": "BUDGET",
-      "clue": "D'erreur, il vaut 0,1 % pour un objectif à 99,9 % : 43 minutes par mois.",
+      "col": 7,
+      "answer": "OVERRIDE",
+      "clue": "`compose.___.yaml` complète `compose.yaml`.",
       "alt": [
-        "Une fois épuisé, on gèle les nouveautés pour fiabiliser."
+        "`helm upgrade --set tag=2.4` : on ___ une valeur."
       ],
-      "fact": "Il transforme la fiabilité en ressource à dépenser : livrer vite ou stabiliser."
+      "fact": "La dernière source gagne : d'où des surprises."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 2,
-      "col": 7,
-      "answer": "DASHBOARD",
-      "clue": "Écran qui regroupe les courbes clés d'un service.",
+      "row": 0,
+      "col": 10,
+      "answer": "NGINX",
+      "clue": "`upstream api { server app:3000; }`",
       "alt": [
-        "Tableau de bord en anglais, affiché en grand dans l'open space."
+        "`502 Bad Gateway … connect() failed` dans les logs de quel serveur ?"
       ],
-      "fact": "Trop de courbes noient l'info : on garde celles qui aident à décider."
+      "fact": "Un 502 indique que l'application derrière ne répond pas."
     },
     {
-      "number": 6,
+      "number": 5,
       "dir": "down",
-      "row": 6,
-      "col": 1,
-      "answer": "GRAFANA",
-      "clue": "Outil de tableaux de bord qui dessine des courbes à partir des métriques.",
+      "row": 1,
+      "col": 0,
+      "answer": "SNAPSHOT",
+      "clue": "`1.4.0-___` : version Maven non figée.",
       "alt": [
-        "Il affiche des graphiques, souvent à partir de requêtes PromQL."
+        "`etcdctl ___ save backup.db`"
       ],
-      "fact": "Il sait lire des dizaines de sources : bases SQL, logs, traces…"
+      "fact": "Une copie instantanée d'etcd permet de restaurer le cluster."
     },
     {
       "number": 7,
       "dir": "down",
-      "row": 6,
-      "col": 10,
-      "answer": "ALERTE",
-      "clue": "Elle doit être actionnable : si personne ne peut rien faire, on la supprime.",
-      "alt": [
-        "Elle réveille l'astreinte quand un objectif de service est en danger."
-      ],
-      "fact": "Trop de notifications inutiles et l'équipe finit par toutes les ignorer."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 8,
+      "row": 2,
       "col": 12,
-      "answer": "EXPORTER",
-      "clue": "Petit programme qui traduit les stats d'une base ou d'un OS en métriques.",
+      "answer": "ENVIRONMENT",
+      "clue": "`___: name: production` avec approbation.",
       "alt": [
-        "Le `node_…` en est un : il expose CPU, disque et réseau d'un serveur."
+        "`kubectl config use-context prod` change d'___."
       ],
-      "fact": "Il en existe pour PostgreSQL, Redis, Nginx et des centaines d'autres outils."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 10,
-      "col": 3,
-      "answer": "JAUGE",
-      "clue": "Métrique qui monte et descend : mémoire utilisée, connexions ouvertes.",
-      "alt": [
-        "Gauge en anglais, contrairement au compteur qui ne fait que monter."
-      ],
-      "fact": "Pour un nombre de requêtes, on utilise un compteur et on calcule un débit."
+      "fact": "Se tromper de contexte est une erreur classique."
     },
     {
       "number": 12,
       "dir": "down",
-      "row": 10,
-      "col": 5,
-      "answer": "SLA",
-      "clue": "Contrat avec le client : 99,9 % de disponibilité, sinon des pénalités.",
+      "row": 6,
+      "col": 10,
+      "answer": "SHARD",
+      "clue": "Découper une base en morceaux répartis sur plusieurs serveurs.",
       "alt": [
-        "Service Level Agreement : l'engagement écrit, moins strict que l'objectif interne."
+        "`--___=1/4` : quart de la suite de tests sur ce job."
       ],
-      "fact": "Il prévoit souvent un avoir pour le client si l'engagement n'est pas tenu."
-    },
-    {
-      "number": 13,
-      "dir": "down",
-      "row": 12,
-      "col": 0,
-      "answer": "SLO",
-      "clue": "Objectif interne : 99,9 % des requêtes réussies sur 30 jours.",
-      "alt": [
-        "Plus strict que le contrat client, il laisse une marge avant les pénalités."
-      ],
-      "fact": "Viser 100 % est une erreur : chaque neuf de plus coûte beaucoup plus cher."
+      "fact": "La clé de découpage se change très difficilement."
     },
     {
       "number": 14,
       "dir": "down",
-      "row": 12,
+      "row": 7,
       "col": 6,
-      "answer": "TRACE",
-      "clue": "Le parcours d'une requête à travers tous les services, avec ses durées.",
+      "answer": "SLI",
+      "clue": "`good_requests / total_requests` : quel indicateur ?",
       "alt": [
-        "Composée de spans : un par service ou opération traversée."
+        "`availability = 99.95 %` mesuré : c'est un ___."
       ],
-      "fact": "L'en-tête `traceparent` la fait suivre d'un service à l'autre."
+      "fact": "L'objectif, lui, se nomme SLO."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 7,
+      "col": 8,
+      "answer": "SYNC",
+      "clue": "`OutOfSync` : que faut-il relancer dans Argo CD ?",
+      "alt": [
+        "`argocd app ___ api`"
+      ],
+      "fact": "L'option « self heal » l'applique seule."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 3,
+      "answer": "PROMETHEUS",
+      "clue": "`scrape_configs:` : quel serveur de métriques ?",
+      "alt": [
+        "`rate(http_requests_total[5m])` s'écrit dans ___."
+      ],
+      "fact": "Il tire les métriques au lieu de les recevoir."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 9,
+      "col": 5,
+      "answer": "TRIGGER",
+      "clue": "`workflow_run:` : un ___ fondé sur un autre workflow.",
+      "alt": [
+        "`rules: - if: $CI_PIPELINE_SOURCE == \"schedule\"`"
+      ],
+      "fact": "Un enchaînement de workflows se débogue moins bien qu'un seul."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 10,
+      "col": 9,
+      "answer": "MERGE",
+      "clue": "`git ___ --no-ff release/2.4`",
+      "alt": [
+        "`___ queue` : tester la fusion avant d'intégrer."
+      ],
+      "fact": "Des branches courtes réduisent les conflits."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 11,
+      "col": 1,
+      "answer": "DEFAULT",
+      "clue": "`${TAG:-latest}` : « latest » est la valeur par ___.",
+      "alt": [
+        "`namespace: ___` quand on ne précise rien."
+      ],
+      "fact": "S'y fier en production cache souvent une erreur."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 7,
+      "answer": "SECRET",
+      "clue": "`kubectl create ___ generic db --from-literal=pwd=x`",
+      "alt": [
+        "`${{ ___s.DEPLOY_KEY }}`"
+      ],
+      "fact": "Kubernetes le stocke en base64, pas chiffré par défaut."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 12,
+      "col": 11,
+      "answer": "PENDING",
+      "clue": "`STATUS: ___` : aucun nœud n'a assez de ressources.",
+      "alt": [
+        "`0/3 nodes are available` : le pod reste ___."
+      ],
+      "fact": "`kubectl describe pod` en donne la raison."
     }
   ]
 }

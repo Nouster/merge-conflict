@@ -2,7 +2,7 @@
 mot: STYLE
 titre: Guide de style
 niveau: 2
-voir_aussi: [CHECKSTYLE, FORMATAGE]
+voir_aussi: []
 docs:
   - titre: Google Java Style Guide
     url: https://google.github.io/styleguide/javaguide.html

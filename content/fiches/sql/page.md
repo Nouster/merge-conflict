@@ -2,7 +2,7 @@
 mot: PAGE
 titre: PAGE
 niveau: 1
-voir_aussi: ["LIMIT", "OFFSET", "TRI"]
+voir_aussi: [LIMIT]
 docs:
   - titre: "Documentation PostgreSQL – LIMIT et OFFSET"
     url: https://www.postgresql.org/docs/current/queries-limit.html

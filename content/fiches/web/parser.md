@@ -2,7 +2,7 @@
 mot: PARSER
 titre: Parser du JSON
 niveau: 1
-voir_aussi: [JSON, SERIALISER, SYNTAXE]
+voir_aussi: [JSON]
 docs:
   - titre: MDN – JSON.parse()
     url: https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse

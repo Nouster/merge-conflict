@@ -2,7 +2,7 @@
 mot: LOGIN
 titre: LOGIN
 niveau: 1
-voir_aussi: [USER, PASSWORD, CONNEXION]
+voir_aussi: [USER, PASSWORD]
 docs:
   - titre: Documentation PostgreSQL – psql
     url: https://www.postgresql.org/docs/current/app-psql.html

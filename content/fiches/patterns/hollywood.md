@@ -1,8 +1,8 @@
 ---
 mot: HOLLYWOOD
 titre: Principe d'Hollywood
-niveau: 3
-voir_aussi: [IOC, TEMPLATE, CALLBACK, CROCHET]
+niveau: 2
+voir_aussi: ["IOC", "TEMPLATE"]
 docs:
   - titre: Wikipédia – Inversion de contrôle
     url: https://fr.wikipedia.org/wiki/Inversion_de_contr%C3%B4le

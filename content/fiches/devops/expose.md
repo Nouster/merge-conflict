@@ -2,7 +2,7 @@
 mot: EXPOSE
 titre: Instruction EXPOSE
 niveau: 2
-voir_aussi: [MAPPING, DOCKERFILE, CONTENEUR]
+voir_aussi: [DOCKERFILE]
 docs:
   - titre: "Docker Docs – Dockerfile reference : EXPOSE"
     url: https://docs.docker.com/reference/dockerfile/#expose

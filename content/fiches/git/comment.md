@@ -2,7 +2,7 @@
 mot: "COMMENT"
 titre: "Commentaire"
 niveau: 1
-voir_aussi: ["REVIEW", "THREAD"]
+voir_aussi: [REVIEW, THREAD]
 docs:
   - titre: "Documentation GitHub – Commentaire"
     url: https://docs.github.com/en/get-started/using-github/communicating-on-github

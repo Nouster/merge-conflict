@@ -2,7 +2,7 @@
 mot: LINT
 titre: Linter
 niveau: 1
-voir_aussi: [SONAR, REFACTORING, BDD]
+voir_aussi: [REFACTORING]
 docs:
   - titre: Checkstyle
     url: https://checkstyle.org/

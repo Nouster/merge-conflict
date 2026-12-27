@@ -2,7 +2,7 @@
 mot: "REOPEN"
 titre: "Rouvrir un ticket"
 niveau: 1
-voir_aussi: ["CLOSED", "OPEN"]
+voir_aussi: [CLOSED, OPEN]
 docs:
   - titre: "Documentation GitHub – Rouvrir un ticket"
     url: https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/closing-an-issue

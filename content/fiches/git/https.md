@@ -2,7 +2,7 @@
 mot: HTTPS
 titre: HTTPS
 niveau: 1
-voir_aussi: [SSH, TOKEN, DISTANT, CLONE]
+voir_aussi: [SSH, TOKEN, REMOTE, CLONE]
 docs:
   - titre: GitHub – Cloner un dépôt
     url: https://docs.github.com/fr/repositories/creating-and-managing-repositories/cloning-a-repository

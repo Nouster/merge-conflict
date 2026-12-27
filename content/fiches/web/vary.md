@@ -2,7 +2,7 @@
 mot: VARY
 titre: En-tête Vary
 niveau: 2
-voir_aussi: [CACHE, NEGOCIATION, CDN]
+voir_aussi: [CACHE, CDN]
 docs:
   - titre: MDN – Vary
     url: https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Vary

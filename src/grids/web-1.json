@@ -4,216 +4,432 @@
   "level": 1,
   "title": "Premières requêtes",
   "branch": "feat/echanges",
-  "dense": true,
-  "width": 10,
-  "height": 12,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
     "answer": "INTERNET",
-    "clue": "Réseau mondial de réseaux : le Web n'est qu'un des services qui l'utilisent.",
-    "fact": "Il existe depuis 1983 ; le Web n'est arrivé qu'en 1991, par-dessus. Les e-mails, eux, n'utilisent pas le Web.",
+    "clue": "Réseau mondial de réseaux interconnectés par le protocole IP",
+    "fact": "Son ancêtre ARPANET a envoyé son premier message en 1969 entre deux universités américaines.",
     "cells": [
       [
-        3,
-        7
-      ],
-      [
         9,
-        3
-      ],
-      [
-        11,
-        7
-      ],
-      [
-        6,
-        8
+        1
       ],
       [
         1,
-        3
+        10
       ],
       [
-        6,
-        4
+        17,
+        11
       ],
       [
-        7,
-        7
+        17,
+        2
       ],
       [
-        7,
-        1
+        8,
+        12
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        13,
+        6
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 6,
-      "answer": "DNS",
-      "clue": "Annuaire qui traduit un nom de domaine en adresse IP.",
+      "col": 0,
+      "answer": "DYNAMIC",
+      "clue": "Page générée par le serveur à chaque requête, selon le contexte",
       "alt": [
-        "Sans lui, il faudrait retenir l'adresse IP de chaque site."
+        "Qui change selon le visiteur, le panier ou la langue, car calculé à la demande"
       ],
-      "fact": "Un changement peut mettre des heures à se propager : chaque serveur garde l'ancienne réponse en cache pendant sa durée de vie (TTL)."
+      "fact": "Deux visites à la même URL peuvent renvoyer deux pages différentes, selon le cookie envoyé."
     },
     {
-      "number": 4,
+      "number": 6,
       "dir": "across",
       "row": 1,
-      "col": 1,
-      "answer": "CORPS",
-      "clue": "Partie d'un message HTTP qui transporte les données : la page HTML, le JSON…",
+      "col": 6,
+      "answer": "ONLINE",
+      "clue": "Connecté au réseau, joignable par les autres machines",
       "alt": [
-        "Body, en français : il vient après une ligne vide."
+        "Relié au réseau : l'état d'un appareil qui peut émettre et recevoir"
       ],
-      "fact": "Une simple ligne vide le sépare des en-têtes : c'est tout ce qui les distingue."
+      "fact": "navigator.onLine peut valoir true même si la machine n'a pas accès à Internet."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 3,
-      "col": 5,
-      "answer": "API",
-      "clue": "Ensemble de points d'entrée qu'un programme expose pour que d'autres l'utilisent.",
+      "row": 2,
+      "col": 3,
+      "answer": "JSON",
+      "clue": "Format texte léger d'objets clé-valeur, très utilisé par les API",
       "alt": [
-        "Application Programming Interface : la porte d'un service vers les autres programmes."
+        "Notation lisible d'objets et de tableaux, sans commentaires permis"
       ],
-      "fact": "Une API web renvoie des données, souvent du JSON, plutôt que des pages : c'est une autre appli qui les affiche."
+      "fact": "Son nom signifie JavaScript Object Notation, mais il est utilisé avec presque tous les langages."
     },
     {
       "number": 8,
       "dir": "across",
       "row": 4,
-      "col": 7,
-      "answer": "GET",
-      "clue": "Méthode HTTP pour lire une ressource, sans rien modifier sur le serveur.",
+      "col": 3,
+      "answer": "DATE",
+      "clue": "En-tête HTTP qui indique l'instant où la réponse a été générée",
       "alt": [
-        "La méthode qu'envoie le navigateur quand on clique sur un lien."
+        "Instant de création d'une réponse, exprimé en GMT dans un en-tête"
       ],
-      "fact": "Ses paramètres passent dans l'URL : ils finissent dans l'historique et les journaux. Jamais de mot de passe dedans."
+      "fact": "Les en-têtes HTTP de moment utilisent toujours le fuseau GMT, jamais le fuseau local."
     },
     {
-      "number": 10,
+      "number": 9,
       "dir": "across",
-      "row": 6,
-      "col": 3,
-      "answer": "ENTETE",
-      "clue": "Ligne « Nom: valeur » qui accompagne un message HTTP, comme Content-Type.",
+      "row": 5,
+      "col": 6,
+      "answer": "NETWORK",
+      "clue": "Ensemble de machines reliées pour échanger des données",
       "alt": [
-        "Header, en français : `Content-Type: text/html` en est un."
+        "Ensemble d'équipements reliés par des câbles ou des ondes"
       ],
-      "fact": "Leur nom ne tient pas compte des majuscules : content-type et Content-Type désignent le même."
+      "fact": "Internet est un réseau de réseaux : des milliers d'opérateurs interconnectés entre eux."
     },
     {
       "number": 11,
       "dir": "across",
-      "row": 7,
-      "col": 0,
-      "answer": "HTTP",
-      "clue": "Protocole qu'utilisent le navigateur et le serveur pour échanger pages et données.",
+      "row": 6,
+      "col": 3,
+      "answer": "TEXT",
+      "clue": "Contenu en caractères lisibles, par opposition au binaire",
       "alt": [
-        "Les lettres avant « :// » dans une adresse web non chiffrée."
+        "Suite de caractères lisibles, comme du HTML ou du CSS"
       ],
-      "fact": "Tim Berners-Lee l'a conçu au CERN entre 1989 et 1991, en même temps que le HTML et les URL."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 9,
-      "col": 0,
-      "answer": "JSON",
-      "clue": "Format texte de données, fait d'objets {…} et de tableaux […].",
-      "alt": [
-        "`{\"nom\": \"Ada\", \"age\": 36}` est écrit dans ce format."
-      ],
-      "fact": "Pas de commentaire ni de virgule après le dernier élément : un fichier qui en contient est refusé."
+      "fact": "Le standard ASCII ne compte que 128 caractères de base ; UTF-8 couvre presque tout l'alphabet."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 9,
-      "col": 5,
-      "answer": "PORT",
-      "clue": "Numéro qui désigne un service sur une machine : 443 pour HTTPS, 80 pour HTTP.",
+      "row": 7,
+      "col": 10,
+      "answer": "FTP",
+      "clue": "Protocole ancien de transfert de fichiers, qui circule en clair",
       "alt": [
-        "Le 8080 de `localhost:8080`."
+        "Protocole de transfert de fichiers entre client et serveur, sans chiffrement"
       ],
-      "fact": "Sous Linux, les numéros sous 1024 demandent par défaut des droits d'administrateur : d'où 8080 en développement."
+      "fact": "FTP envoie identifiants et fichiers en clair, sauf dans des variantes chiffrées comme FTPS."
     },
     {
-      "number": 14,
+      "number": 15,
+      "dir": "across",
+      "row": 8,
+      "col": 3,
+      "answer": "PROTOCOL",
+      "clue": "Ensemble de règles qui fixent comment deux machines échangent des données",
+      "alt": [
+        "Convention d'échange entre machines, comme HTTP ou FTP"
+      ],
+      "fact": "Le mot vient du grec « protokollon », la première feuille collée au début d'un manuscrit."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "SITE",
+      "clue": "Ensemble de pages web liées, publiées sous un même domaine",
+      "alt": [
+        "Ce qu'on trouve sous une adresse, avec toutes ses pages reliées"
+      ],
+      "fact": "Un site statique peut être servi sans aucun calcul côté serveur : des fichiers, tout simplement."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 10,
+      "col": 4,
+      "answer": "HOST",
+      "clue": "En-tête HTTP qui indique le nom de domaine visé par la requête",
+      "alt": [
+        "Machine connectée au réseau, identifiée par une adresse IP"
+      ],
+      "fact": "Un seul serveur IP peut héberger plusieurs sites : c'est l'en-tête Host qui les distingue."
+    },
+    {
+      "number": 19,
       "dir": "across",
       "row": 11,
-      "col": 2,
-      "answer": "REQUETE",
-      "clue": "Message que le client envoie au serveur : une méthode, une URL, des en-têtes.",
+      "col": 8,
+      "answer": "QUERY",
+      "clue": "Partie d'une URL après le point d'interrogation, qui porte des paramètres",
       "alt": [
-        "`GET /livres HTTP/1.1` en est la première ligne."
+        "Chaîne de paramètres ajoutée à une URL après le ?"
       ],
-      "fact": "Le navigateur en envoie des dizaines pour une seule page : le HTML, puis chaque image, feuille de style et script."
+      "fact": "Le fragment placé après le # n'est jamais envoyé au serveur, contrairement à la query."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "TLS",
+      "clue": "Protocole de chiffrement des échanges, à la base du cadenas de HTTPS",
+      "alt": [
+        "Successeur de SSL, qui chiffre et authentifie la connexion"
+      ],
+      "fact": "SSL est l'ancêtre de TLS ; ses versions sont obsolètes et ne doivent plus être utilisées."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 4,
+      "answer": "DATA",
+      "clue": "Informations brutes qu'un programme lit, traite ou transmet",
+      "alt": [
+        "Contenu informatif stocké ou échangé, avant tout traitement"
+      ],
+      "fact": "Une URL data: intègre directement un fichier dans la page, sans requête supplémentaire."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "CACHE",
+      "clue": "Mémoire qui garde une copie d'une ressource pour la servir plus vite",
+      "alt": [
+        "Stockage temporaire d'une réponse, réutilisé tant qu'il reste valide"
+      ],
+      "fact": "Le mot vient du français « cacher » : une cachette où l'on range une copie des données."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 15,
+      "col": 4,
+      "answer": "RESPONSE",
+      "clue": "Ce que le serveur renvoie après une requête, avec son code et son corps",
+      "alt": [
+        "Message de retour HTTP : ligne de statut, en-têtes et corps éventuel"
+      ],
+      "fact": "Le code 204 signifie « succès sans contenu » : la réponse n'a pas de corps."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 2,
+      "answer": "ETHERNET",
+      "clue": "Norme de réseau filaire la plus répandue pour les réseaux locaux",
+      "alt": [
+        "Câblage local relié à une prise RJ45, qui transporte des trames"
+      ],
+      "fact": "Ethernet a été développé au Xerox PARC, dans les années 1970."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 3,
-      "answer": "URL",
-      "clue": "Adresse complète d'une ressource sur le Web, comme https://exemple.fr/livres.",
+      "col": 0,
+      "answer": "DOWNLOAD",
+      "clue": "Action de récupérer un fichier depuis le réseau vers son appareil",
       "alt": [
-        "Ce qu'on tape dans la barre d'adresse du navigateur."
+        "Copie d'un fichier distant sur son appareil, à l'opposé de l'envoi"
       ],
-      "fact": "Tim Berners-Lee a dit regretter les deux barres obliques après « https: » : elles ne servent à rien."
+      "fact": "Une requête Range permet de reprendre un téléchargement interrompu là où il s'était arrêté."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "MESSAGE",
+      "clue": "Unité d'échange HTTP, émise par le client ou le serveur, avec un corps",
+      "alt": [
+        "Ce qui circule entre deux machines : une ligne de départ, des en-têtes, un corps"
+      ],
+      "fact": "Un message HTTP commence par une ligne de départ, suivie des en-têtes, puis d'un corps facultatif."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 7,
-      "answer": "NAVIGATEUR",
-      "clue": "Logiciel avec lequel on visite des sites : Firefox, Chrome, Safari…",
+      "col": 6,
+      "answer": "CONTENT",
+      "clue": "Ce qu'un message transporte après ses en-têtes : son corps",
       "alt": [
-        "Il affiche le HTML reçu du serveur et exécute son JavaScript."
+        "Ce qu'une page affiche, comme le corps d'une réponse HTTP"
       ],
-      "fact": "Le tout premier, écrit par Tim Berners-Lee en 1990, savait aussi modifier les pages qu'il affichait."
+      "fact": "Content-Encoding (gzip, br) peut compresser le contenu sans changer son type."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "CLIENT",
+      "clue": "Programme qui envoie des requêtes à un serveur, comme un navigateur",
+      "alt": [
+        "Machine ou logiciel qui demande une ressource à un autre"
+      ],
+      "fact": "Un même logiciel peut être client pour une requête et serveur pour une autre."
     },
     {
       "number": 5,
       "dir": "down",
-      "row": 1,
-      "col": 5,
-      "answer": "STATUT",
-      "clue": "Code à trois chiffres qui résume le résultat : 200 réussi, 404 introuvable…",
+      "row": 0,
+      "col": 11,
+      "answer": "SERVER",
+      "clue": "Machine ou logiciel qui attend les requêtes et renvoie des réponses",
       "alt": [
-        "Code de ___ : 2xx succès, 4xx erreur du client, 5xx erreur du serveur."
+        "Logiciel qui héberge un site et sert ses ressources aux clients"
       ],
-      "fact": "Le code 418 « I'm a teapot » vient d'un poisson d'avril de 1998 ; certains serveurs le renvoient vraiment."
+      "fact": "Un même serveur physique peut héberger de nombreux sites grâce à l'hébergement mutualisé."
     },
     {
-      "number": 6,
-      "dir": "down",
-      "row": 1,
-      "col": 9,
-      "answer": "POST",
-      "clue": "Méthode HTTP pour envoyer des données au serveur, par exemple un formulaire.",
-      "alt": [
-        "La méthode d'un formulaire d'inscription quand on clique sur « Envoyer »."
-      ],
-      "fact": "Recharger une page obtenue ainsi renvoie le formulaire : d'où l'alerte « Confirmer le renvoi » du navigateur."
-    },
-    {
-      "number": 9,
+      "number": 10,
       "dir": "down",
       "row": 5,
-      "col": 3,
-      "answer": "REPONSE",
-      "clue": "Message que le serveur renvoie au client, avec un code de statut.",
+      "col": 10,
+      "answer": "OFFLINE",
+      "clue": "Hors ligne : appareil sans accès au réseau",
       "alt": [
-        "`HTTP/1.1 200 OK` en est la première ligne."
+        "Sans connexion : l'appareil n'atteint plus aucun réseau"
       ],
-      "fact": "En HTTP, le serveur ne parle jamais le premier : il attend qu'on lui demande quelque chose."
+      "fact": "navigator.onLine peut valoir true alors que la connexion vers le web ne fonctionne pas."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 6,
+      "col": 3,
+      "answer": "TYPE",
+      "clue": "Étiquette MIME qui indique le format d'un contenu, ex. image/png",
+      "alt": [
+        "Nature d'un fichier, ex. image/jpeg ou application/pdf"
+      ],
+      "fact": "Un type MIME s'écrit en deux parties séparées par une barre oblique, comme image/png."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 7,
+      "answer": "POST",
+      "clue": "Méthode HTTP qui envoie des données dans le corps de la requête",
+      "alt": [
+        "Méthode HTTP des formulaires, qui n'affiche pas les données dans l'URL"
+      ],
+      "fact": "Recharger une page issue d'un POST peut proposer de renvoyer les données, ce qui est risqué."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 7,
+      "col": 12,
+      "answer": "PROXY",
+      "clue": "Intermédiaire qui relaie les requêtes entre un client et un serveur",
+      "alt": [
+        "Relais qui transmet les requêtes à la place du client et peut les filtrer"
+      ],
+      "fact": "Le mot « proxy » signifie « procuration » : celui qui agit à la place d'un autre."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 9,
+      "col": 0,
+      "answer": "STATIC",
+      "clue": "Qui reste identique pour tous les visiteurs, servi tel quel",
+      "alt": [
+        "Figé : le même fichier est renvoyé à chaque requête"
+      ],
+      "fact": "Un site statique peut tenir sur un simple hébergement de fichiers, sans serveur d'application."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 10,
+      "col": 4,
+      "answer": "HEADER",
+      "clue": "Ligne « nom: valeur » qui accompagne une requête ou une réponse",
+      "alt": [
+        "Métadonnée HTTP placée avant le corps d'un message"
+      ],
+      "fact": "Les noms d'en-têtes HTTP ne sont pas sensibles à la casse : Host et host sont équivalents."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 10,
+      "col": 6,
+      "answer": "STATUS",
+      "clue": "Code à trois chiffres renvoyé par le serveur, comme 404 ou 200",
+      "alt": [
+        "Première ligne d'une réponse HTTP, avec le code et la phrase associée"
+      ],
+      "fact": "Le code 418 « I'm a teapot » vient d'un canular, et les serveurs l'utilisent rarement."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 11,
+      "answer": "REQUEST",
+      "clue": "Message envoyé par un client pour demander une ressource à un serveur",
+      "alt": [
+        "Demande HTTP : méthode, URL, en-têtes et éventuellement un corps"
+      ],
+      "fact": "Un navigateur envoie plusieurs requêtes pour une seule page : HTML, CSS, images, scripts."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 2,
+      "answer": "SECURE",
+      "clue": "Qui est chiffré et vérifie l'identité du serveur, comme HTTPS",
+      "alt": [
+        "Protégé contre les écoutes grâce au chiffrement des échanges"
+      ],
+      "fact": "La géolocalisation n'est disponible que dans un contexte sécurisé, comme en HTTPS."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 13,
+      "col": 9,
+      "answer": "LENGTH",
+      "clue": "En-tête HTTP qui indique la taille du corps, en octets",
+      "alt": [
+        "Nombre d'octets d'un corps de message, donné à l'avance"
+      ],
+      "fact": "Content-Length compte des octets, pas des caractères : le « é » en UTF-8 en occupe deux."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 15,
+      "col": 7,
+      "answer": "PING",
+      "clue": "Requête de test qui vérifie qu'une machine répond sur le réseau",
+      "alt": [
+        "Commande qui mesure le temps d'aller-retour vers une machine"
+      ],
+      "fact": "Le nom de la commande rappelle le sonar : un signal part, un écho revient."
     }
   ]
 }

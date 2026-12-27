@@ -2,7 +2,7 @@
 mot: IMAGE
 titre: Image
 niveau: 2
-voir_aussi: [DOCKER, CONTENEUR, ARTEFACT, CACHE]
+voir_aussi: [DOCKER, CACHE]
 docs:
   - titre: Documentation Docker – Dockerfile reference
     url: https://docs.docker.com/reference/dockerfile/

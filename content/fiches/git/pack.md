@@ -2,7 +2,7 @@
 mot: "PACK"
 titre: "Fichier pack"
 niveau: 1
-voir_aussi: ["BLOB", "REF"]
+voir_aussi: [BLOB, REF]
 docs:
   - titre: "Documentation Git – Fichier pack"
     url: https://git-scm.com/docs/gitglossary

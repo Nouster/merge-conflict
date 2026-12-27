@@ -2,7 +2,7 @@
 mot: "MUTE"
 titre: "Mettre en sourdine"
 niveau: 1
-voir_aussi: ["INBOX", "SUBSCRIBE"]
+voir_aussi: [INBOX, SUBSCRIBE]
 docs:
   - titre: "Documentation GitHub – Mettre en sourdine"
     url: https://docs.github.com/en/get-started/learning-about-github/github-glossary

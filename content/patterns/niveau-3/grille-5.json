@@ -4,120 +4,301 @@
   "title": "Écrire et lire séparément",
   "branch": "perf/separer",
   "seed": 11,
-  "dense": true,
   "mystery": {
     "answer": "CQRS",
-    "clue": "Patron qui sépare le modèle qui écrit (commandes) du modèle qui lit (requêtes).",
-    "fact": "Greg Young l'a nommé vers 2010 ; il va souvent de pair avec l'Event Sourcing, sans l'imposer."
+    "clue": "Sigle : séparer les modèles d'écriture et de lecture.",
+    "fact": "`CommandHandler` et `QueryHandler` ne partagent pas leurs modèles."
   },
   "words": [
     {
-      "answer": "PROJECTION",
-      "clue": "Vue de lecture calculée à partir des événements, rangée exprès pour un écran.",
-      "alt": ["Côté lecture de CQRS : des données préparées pour être lues vite, sans calcul."],
-      "fact": "On peut la jeter et la reconstruire en rejouant les événements."
+      "answer": "DURABLE",
+      "clue": "`queueDeclare(q, true, …)` : la file survit au redémarrage, elle est ___.",
+      "alt": [
+        "Qualifie ce qui reste écrit après un redémarrage."
+      ],
+      "fact": "Elle demande d'écrire sur disque."
     },
     {
-      "answer": "LECTURE",
-      "clue": "Côté de CQRS qui ne modifie rien : il sert les écrans, vite, sans règle métier.",
-      "alt": ["Opération qui consulte les données sans les changer."],
-      "fact": "On peut l'optimiser à part : une table aplatie, un cache, une autre base."
+      "answer": "OSR",
+      "clue": "Sigle : le JIT remplace une boucle en cours d'exécution par son code compilé.",
+      "alt": [
+        "`%` dans `-XX:+PrintCompilation` signale cette compilation."
+      ],
+      "fact": "Une longue boucle n'attend pas la fin de la méthode."
     },
     {
-      "answer": "ECRITURE",
-      "clue": "Côté de CQRS qui reçoit les commandes, vérifie les règles et change l'état.",
-      "alt": ["Opération qui modifie les données, soumise aux règles métier."],
-      "fact": "Elle ne renvoie presque rien : un accusé, ou une erreur."
+      "answer": "CRDT",
+      "clue": "`GCounter` : compteur qui converge sans coordination (sigle).",
+      "alt": [
+        "Structure répliquée fusionnable sans conflit."
+      ],
+      "fact": "Les éditeurs collaboratifs s'en inspirent."
     },
     {
-      "answer": "MAPPER",
-      "clue": "Data ___ : couche qui passe les données des objets à la base, sans qu'ils se connaissent.",
-      "alt": ["Objet qui convertit un objet métier en ligne de table, ou en DTO, et l'inverse."],
-      "fact": "MapStruct en génère en Java à partir d'une simple interface."
+      "answer": "SWAP",
+      "clue": "`compareAndSet` : « compare-and-___ ».",
+      "alt": [
+        "`Collections.___(list, i, j);`"
+      ],
+      "fact": "La mémoire paginée sur disque ralentit toute une JVM."
     },
     {
-      "answer": "REJOUER",
-      "clue": "En Event Sourcing, relire tous les événements pour reconstruire l'état d'un objet.",
-      "alt": ["Repasser les événements passés un à un pour retrouver un état."],
-      "fact": "Sur une longue histoire, on part d'un instantané pour ne pas tout relire."
+      "answer": "WARMUP",
+      "clue": "Premières requêtes lentes, puis 10 fois plus rapides : « ___ ».",
+      "alt": [
+        "Période où le JIT apprend avant de mesurer."
+      ],
+      "fact": "Un benchmark sans chauffe ment."
     },
     {
-      "answer": "SOURCE",
-      "clue": "On stocke les événements, pas l'état : ils sont la seule ___, tout s'en déduit.",
-      "alt": ["___ de vérité : le seul endroit qui fait foi quand deux copies divergent."],
-      "fact": "En Event Sourcing, c'est le journal d'événements qui fait foi, pas les tables de lecture."
+      "answer": "DENORM",
+      "clue": "Table de lecture qui recopie le nom du client : ___ (abrégé).",
+      "alt": [
+        "Dupliquer des données pour éviter des jointures."
+      ],
+      "fact": "Elle accélère la lecture et complique l'écriture."
     },
     {
-      "answer": "FLUX",
-      "clue": "Suite ordonnée d'événements d'un même objet, comme toutes les étapes d'une commande.",
-      "alt": ["___ d'événements : l'historique qu'on lit dans l'ordre pour reconstruire un état."],
-      "fact": "On n'y modifie jamais rien : on ajoute un événement correctif."
+      "answer": "MVVM",
+      "clue": "`[(ngModel)]=\"name\"` : modèle à liaison bidirectionnelle (sigle).",
+      "alt": [
+        "Vue liée à un « ViewModel »."
+      ],
+      "fact": "Il est né chez Microsoft pour WPF."
     },
     {
-      "answer": "OUTBOX",
-      "clue": "Table où l'on écrit un message dans la transaction des données, pour l'envoyer ensuite.",
-      "alt": ["Patron qui garantit qu'un message part si, et seulement si, la donnée est enregistrée."],
-      "fact": "Il évite d'enregistrer en base puis de planter avant d'avoir prévenu les autres services."
+      "answer": "REDUCER",
+      "clue": "`(state, action) => newState` : un ___.",
+      "alt": [
+        "Fonction pure qui calcule le nouvel état."
+      ],
+      "fact": "Elle ne doit rien modifier en place."
     },
     {
-      "answer": "ASYNCHRONE",
-      "clue": "Se dit d'une mise à jour faite plus tard, sans faire attendre celui qui a écrit.",
-      "alt": ["Qui ne se fait pas tout de suite : l'appelant continue sans attendre la fin."],
-      "fact": "Les vues de lecture le sont souvent : elles ont un petit retard sur l'écriture."
+      "answer": "VALIDATOR",
+      "clue": "`ConstraintValidator<Email, String>` : un ___.",
+      "alt": [
+        "Objet qui vérifie des règles sur une valeur."
+      ],
+      "fact": "`@Valid` le déclenche."
     },
     {
-      "answer": "DECALAGE",
-      "clue": "Le court retard entre une écriture et son apparition dans la vue de lecture.",
-      "alt": ["Temps pendant lequel lecture et écriture ne montrent pas encore la même chose."],
-      "fact": "On le cache à l'écran en affichant tout de suite ce que l'utilisateur vient d'envoyer."
+      "answer": "ASSEMBLER",
+      "clue": "`UserAssembler.toDto(user)` : objet qui construit un DTO.",
+      "alt": [
+        "Composant qui monte une représentation à partir du domaine."
+      ],
+      "fact": "Spring HATEOAS en propose."
     },
     {
-      "answer": "HISTORIQUE",
-      "clue": "En Event Sourcing, on le garde en entier : chaque changement est un événement conservé.",
-      "alt": ["Suite complète des changements, qui permet de savoir comment on est arrivé là."],
-      "fact": "Il rend l'audit gratuit : on sait qui a fait quoi, et quand."
+      "answer": "LOOK",
+      "clue": "« ___ahead » : lire la suite avant de décider, comme un analyseur.",
+      "alt": [
+        "`(?=…)` en regex : un « ___ahead »."
+      ],
+      "fact": "Un jeton d'avance suffit à beaucoup de grammaires."
     },
     {
-      "answer": "EVENEMENT",
-      "clue": "`CommandeExpediee` : un fait passé, stocké pour ne jamais être modifié.",
-      "alt": ["Fait métier qui s'est produit, nommé au passé."],
-      "fact": "Les autres parties du système s'y abonnent pour mettre à jour leurs propres vues."
+      "answer": "COLD",
+      "clue": "`Flux.defer(() -> load())` : ___, rien sans abonné.",
+      "alt": [
+        "« ___ start » : première invocation lente."
+      ],
+      "fact": "Chaque abonné d'un flux froid rejoue depuis le début."
     },
     {
-      "answer": "COMMANDE",
-      "clue": "Côté écriture de CQRS, `Expedier` en est une : une intention, qui peut être refusée.",
-      "alt": ["Demande de changement envoyée au système, nommée à l'impératif."],
-      "fact": "Elle peut échouer ; l'événement qui en résulte, lui, est un fait accompli."
+      "answer": "LEDGER",
+      "clue": "Écritures en ajout seul, jamais modifiées : un ___.",
+      "alt": [
+        "Journal comptable, modèle de l'event sourcing."
+      ],
+      "fact": "Une erreur se corrige par une nouvelle écriture."
     },
     {
-      "answer": "DTO",
-      "clue": "Objet plat renvoyé par le côté lecture, taillé pour un écran.",
-      "alt": ["Objet de transfert de données, sans comportement."],
-      "fact": "Exposer directement l'objet métier à la place fuit des champs et lie l'API au modèle."
+      "answer": "NESTING",
+      "clue": "`if (a) { if (b) { if (c) … } }` : ___ excessif.",
+      "alt": [
+        "Profondeur des blocs les uns dans les autres."
+      ],
+      "fact": "Les clauses de garde la réduisent."
     },
     {
-      "answer": "MEMENTO",
-      "clue": "Comme lui, un instantané d'Event Sourcing fige l'état pour éviter de tout rejouer.",
-      "alt": ["Patron qui sauvegarde l'état d'un objet pour le restaurer plus tard."],
-      "fact": "L'objet sauvegardé garde son encapsulation : personne d'autre ne lit la sauvegarde."
+      "answer": "SHED",
+      "clue": "`503` sur les requêtes peu prioritaires : on « ___ » la charge.",
+      "alt": [
+        "Abandonner une partie du trafic pour survivre."
+      ],
+      "fact": "Rejeter vite vaut mieux que répondre trop tard."
     },
     {
-      "answer": "LAZY",
-      "clue": "Une projection peut être calculée de cette façon : seulement quand quelqu'un la demande.",
-      "alt": ["Paresseux, en anglais : on ne calcule qu'au premier besoin."],
-      "fact": "Le premier lecteur paie le calcul ; les suivants profitent du résultat."
+      "answer": "BRIDGE",
+      "clue": "`abstract class Shape { Renderer r; }` : patron ___.",
+      "alt": [
+        "Sépare une abstraction de son implémentation pour varier les deux."
+      ],
+      "fact": "Il évite l'explosion de sous-classes."
     },
     {
-      "answer": "ETAT",
-      "clue": "En Event Sourcing, on ne le stocke pas : on le recalcule à partir des événements.",
-      "alt": ["Valeurs courantes d'un objet à un instant donné."],
-      "fact": "Dans un CRUD classique, chaque `UPDATE` écrase l'ancien ; ici, rien ne s'efface."
+      "answer": "APPEND",
+      "clue": "`store.___(streamId, events, expectedVersion);`",
+      "alt": [
+        "Écrire à la fin sans modifier le passé."
+      ],
+      "fact": "La version attendue détecte les écritures concurrentes."
     },
     {
-      "answer": "COPIE",
-      "clue": "Une vue de lecture en est une, rangée autrement : on peut la jeter et la refaire.",
-      "alt": ["Duplicata des données, gardé pour lire vite, jamais pour décider."],
-      "fact": "Si elle diverge de la source, c'est elle qu'on reconstruit, jamais l'inverse."
+      "answer": "SEAM",
+      "clue": "`protected Clock clock()` redéfinie en test : une ___.",
+      "alt": [
+        "Endroit où changer le comportement sans modifier le code."
+      ],
+      "fact": "Michael Feathers en a fait un outil."
+    },
+    {
+      "answer": "AUDIT",
+      "clue": "`@CreatedBy`, `@LastModifiedDate` : des champs d'___.",
+      "alt": [
+        "Trace de qui a fait quoi et quand."
+      ],
+      "fact": "L'event sourcing l'offre presque gratuitement."
+    },
+    {
+      "answer": "SHALLOW",
+      "clue": "`new ArrayList<>(original)` : copie ___.",
+      "alt": [
+        "Copie qui partage les objets contenus."
+      ],
+      "fact": "Les éléments restent les mêmes instances."
+    },
+    {
+      "answer": "TICK",
+      "clue": "Horloge logique : `clock++` à chaque « ___ ».",
+      "alt": [
+        "`setInterval` en déclenche un à intervalles réguliers."
+      ],
+      "fact": "Lamport numérote les événements ainsi."
+    },
+    {
+      "answer": "AVAILABLE",
+      "clue": "`99.9 %` : part du temps où le service est « ___ ».",
+      "alt": [
+        "Le « A » du théorème CAP."
+      ],
+      "fact": "Trois neuf autorisent 8 h 46 de panne par an."
+    },
+    {
+      "answer": "HARDCODE",
+      "clue": "`String url = \"http://10.0.0.5\";` : ___r une valeur.",
+      "alt": [
+        "Écrire une valeur dans le code au lieu de la configurer."
+      ],
+      "fact": "On le repère souvent au premier changement d'environnement."
+    },
+    {
+      "answer": "SQL",
+      "clue": "`SELECT * FROM users WHERE id = ?` : requête en ___.",
+      "alt": [
+        "Langage des bases relationnelles."
+      ],
+      "fact": "Concaténer des entrées ouvre la porte aux injections."
+    },
+    {
+      "answer": "DLQ",
+      "clue": "Après 5 échecs, le message part dans la ___ (sigle).",
+      "alt": [
+        "File des messages impossibles à traiter."
+      ],
+      "fact": "Elle doit être surveillée, sinon on perd des messages en silence."
+    },
+    {
+      "answer": "HEADER",
+      "clue": "`Idempotency-Key: 3f2a` : un ___ HTTP.",
+      "alt": [
+        "Métadonnée placée avant le corps."
+      ],
+      "fact": "La corrélation passe souvent par là."
+    },
+    {
+      "answer": "LEAK",
+      "clue": "Le tas grimpe sans redescendre après chaque GC : « memory ___ ».",
+      "alt": [
+        "Ressource jamais rendue."
+      ],
+      "fact": "Un cache sans limite en est une cause courante."
+    },
+    {
+      "answer": "DRIFT",
+      "clue": "La prod diffère de la description versionnée : « configuration ___ ».",
+      "alt": [
+        "Écart qui se creuse entre l'intention et la réalité."
+      ],
+      "fact": "Le GitOps le corrige en réconciliant."
+    },
+    {
+      "answer": "TOLERANT",
+      "clue": "`@JsonIgnoreProperties(ignoreUnknown = true)` : lecteur ___.",
+      "alt": [
+        "Ignorer les champs inconnus pour survivre aux évolutions."
+      ],
+      "fact": "Le terme « tolerant reader » vient de Martin Fowler."
+    },
+    {
+      "answer": "ENRICHER",
+      "clue": "`msg.put(\"customer\", crm.find(id));` : un ___ de contenu.",
+      "alt": [
+        "Étape qui ajoute des données à un message."
+      ],
+      "fact": "C'est un patron d'intégration d'entreprise."
+    },
+    {
+      "answer": "GET",
+      "clue": "`future.___(2, SECONDS);` bloque jusqu'au résultat.",
+      "alt": [
+        "Verbe HTTP qui lit sans modifier."
+      ],
+      "fact": "Sur un `Optional` vide, il lève une exception."
+    },
+    {
+      "answer": "LAZYLOAD",
+      "clue": "`LazyInitializationException` hors session : ___ (en un mot).",
+      "alt": [
+        "Ne charger une relation qu'au premier accès."
+      ],
+      "fact": "Il peut provoquer le problème N+1."
     }
+  ],
+  "layout": [
+    "5 11 down DURABLE",
+    "7 9 across OSR",
+    "5 9 across CRDT",
+    "5 4 across SWAP",
+    "0 7 down WARMUP",
+    "15 5 across DENORM",
+    "15 10 down MVVM",
+    "17 0 across REDUCER",
+    "8 8 down VALIDATOR",
+    "9 0 down ASSEMBLER",
+    "15 0 across LOOK",
+    "14 2 down COLD",
+    "13 5 down LEDGER",
+    "1 0 down NESTING",
+    "11 0 across SHED",
+    "11 6 across BRIDGE",
+    "1 7 across APPEND",
+    "18 7 across SEAM",
+    "9 3 down AUDIT",
+    "0 1 across SHALLOW",
+    "4 0 across TICK",
+    "5 6 down AVAILABLE",
+    "0 2 down HARDCODE",
+    "5 4 down SQL",
+    "6 2 across DLQ",
+    "0 10 down HEADER",
+    "7 4 across LEAK",
+    "1 12 down DRIFT",
+    "13 3 across TOLERANT",
+    "2 0 across ENRICHER",
+    "11 10 down GET",
+    "9 2 across LAZYLOAD"
   ]
 }

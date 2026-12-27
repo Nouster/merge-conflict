@@ -2,7 +2,7 @@
 mot: RESTART
 titre: Politique de redémarrage
 niveau: 2
-voir_aussi: [CONTENEUR, HEALTHCHECK, DOCKER]
+voir_aussi: [HEALTHCHECK, DOCKER]
 docs:
   - titre: Docker Docs – Start containers automatically
     url: https://docs.docker.com/engine/containers/start-containers-automatically/

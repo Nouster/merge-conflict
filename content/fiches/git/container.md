@@ -2,7 +2,7 @@
 mot: "CONTAINER"
 titre: "Conteneur"
 niveau: 1
-voir_aussi: ["IMAGE", "RUNNER"]
+voir_aussi: [IMAGE, RUNNER]
 docs:
   - titre: "Documentation GitHub – Conteneur"
     url: https://docs.github.com/en/actions/get-started/understand-github-actions

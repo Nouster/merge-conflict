@@ -1,7 +1,7 @@
 ---
 mot: GZIP
 titre: Compression gzip
-niveau: 3
+niveau: 2
 voir_aussi: [ACCEPT, CACHE, CDN]
 docs:
   - titre: MDN – Compression en HTTP

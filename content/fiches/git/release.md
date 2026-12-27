@@ -2,7 +2,7 @@
 mot: RELEASE
 titre: Release
 niveau: 1
-voir_aussi: [GITFLOW, TAG, HOTFIX, SEMVER]
+voir_aussi: [TAG, HOTFIX, SEMVER]
 docs:
   - titre: Atlassian – Gitflow
     url: https://www.atlassian.com/fr/git/tutorials/comparing-workflows/gitflow-workflow

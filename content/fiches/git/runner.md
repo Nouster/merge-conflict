@@ -2,7 +2,7 @@
 mot: "RUNNER"
 titre: "Runner"
 niveau: 1
-voir_aussi: ["JOB", "WORKFLOW"]
+voir_aussi: [JOB, WORKFLOW]
 docs:
   - titre: "Documentation GitHub – Runner"
     url: https://docs.github.com/en/actions/concepts/runners/github-hosted-runners

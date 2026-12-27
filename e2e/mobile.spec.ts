@@ -329,6 +329,7 @@ test("#143 téléphone : le push refusé se lit dans la saisie du merge final, s
 
 test("#142 téléphone : le bandeau Deployed to production est visible avant l'écran de fin", async ({ page }) => {
   const g = loadGrid("poo", 1);
+  test.setTimeout(Math.max(60_000, g.words.length * 4_000)); // #615 32 mots tapés un à un sur téléphone
   await open(page, g);
   await guessMystery(page, g.mystery.answer);
   await expect(page.locator(".deploy-wait")).toBeVisible();

@@ -1,44 +1,43 @@
 ---
-mot: BACKPORT
-titre: Backport
-niveau: 2
-voir_aussi: [HOTFIX, RELEASE, TAG, MAIN]
+mot: "BACKPORT"
+titre: "Rétroportage"
+niveau: 3
+voir_aussi: [CHERRYPICK, RANGEDIFF]
 docs:
-  - titre: Documentation Git – git cherry-pick
+  - titre: "Documentation Git – Rétroportage"
     url: https://git-scm.com/docs/git-cherry-pick
 defis:
-  - affirmation: "Un backport reprend une nouveauté dans une ancienne version."
+  - affirmation: "Un backport fusionne toute la branche principale."
     reponse: faux
-    explication: "Il reprend un correctif, pas une nouveauté."
-    phrase: "Reporter une nouveauté : l'ancienne version change de comportement."
-  - affirmation: "On fait un backport avec `git cherry-pick`."
+    explication: "Il copie un commit précis."
+    phrase: "Reporter une fonctionnalité entière sous couvert de correctif."
+  - affirmation: "Des bots peuvent l'automatiser."
     reponse: vrai
-    explication: "On copie les commits du correctif sur l'ancienne branche."
-    phrase: "Correctif récent, version ancienne."
+    explication: "On reporte le correctif seul."
+    phrase: "On reporte le correctif seul."
 ---
 
 ## Définition
 
-Un **backport** est le fait de **reporter un correctif récent vers une ancienne version** encore maintenue. On copie les commits avec `git cherry-pick` sur la branche de cette version.
+Un **backport** **reporte un correctif** sur une version plus ancienne.
 
 ## Analogie
 
-Un rappel de sécurité qui concerne aussi les modèles plus anciens de la même voiture.
+Poser la rustine aussi sur l'ancien modèle.
 
 ## En pratique
 
 ```bash
-git switch release/1.2
-git cherry-pick 4f2a9bc          # reprend le correctif fait sur main
-git tag v1.2.5
+git switch release/1.x
+git cherry-pick -x a1b2c3d
 ```
 
 ## Pièges courants
 
-- Reporter une nouveauté : l'ancienne version change de comportement.
-- Oublier de tagger la version corrigée : personne ne peut la déployer.
+- Reporter une fonctionnalité entière sous couvert de correctif.
+- Oublier de tester sur l'ancienne branche.
 
 ## À retenir
 
-- Correctif récent, version ancienne.
-- `cherry-pick` fait le travail.
+- On reporte le correctif seul.
+- `-x` garde la trace.

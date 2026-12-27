@@ -2,7 +2,7 @@
 mot: WRAPPER
 titre: Wrapper (enveloppe)
 niveau: 1
-voir_aussi: ["DECORATEUR", "PROXY"]
+voir_aussi: ["PROXY"]
 docs:
   - titre: Refactoring.Guru – Décorateur
     url: https://refactoring.guru/fr/design-patterns/decorator

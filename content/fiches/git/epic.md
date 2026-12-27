@@ -2,7 +2,7 @@
 mot: "EPIC"
 titre: "Epic"
 niveau: 1
-voir_aussi: ["ISSUE", "MILESTONE"]
+voir_aussi: [ISSUE, ITERATION]
 docs:
   - titre: "Documentation GitLab – Epic"
     url: https://docs.gitlab.com/user/group/epics/

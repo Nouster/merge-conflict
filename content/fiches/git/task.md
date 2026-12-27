@@ -2,7 +2,7 @@
 mot: "TASK"
 titre: "Liste de tâches"
 niveau: 1
-voir_aussi: ["ISSUE"]
+voir_aussi: [ISSUE]
 docs:
   - titre: "Documentation GitHub – Liste de tâches"
     url: https://docs.github.com/en/issues/tracking-your-work-with-issues

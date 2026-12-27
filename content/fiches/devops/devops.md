@@ -2,7 +2,7 @@
 mot: DEVOPS
 titre: DevOps
 niveau: 1
-voir_aussi: [PIPELINE, INTEGRATION, DEPLOIEMENT]
+voir_aussi: [PIPELINE, INTEGRATION]
 docs:
   - titre: Atlassian – Qu'est-ce que DevOps ?
     url: https://www.atlassian.com/fr/devops

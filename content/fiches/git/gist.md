@@ -2,7 +2,7 @@
 mot: "GIST"
 titre: "Gist"
 niveau: 1
-voir_aussi: ["SNIPPET", "GITHUB"]
+voir_aussi: [SNIPPET, GITHUB]
 docs:
   - titre: "Documentation GitHub – Gist"
     url: https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists

@@ -2,7 +2,7 @@
 mot: DOCUMENTATION
 titre: Documentation d'API
 niveau: 2
-voir_aussi: [OPENAPI, EXEMPLE, PORTAIL]
+voir_aussi: [OPENAPI]
 docs:
   - titre: OpenAPI Initiative – Getting started
     url: https://learn.openapis.org/

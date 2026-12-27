@@ -2,7 +2,7 @@
 mot: PROMETHEUS
 titre: Prometheus
 niveau: 3
-voir_aussi: [SCRAPE, EXPORTER, GRAFANA]
+voir_aussi: [SCRAPE, EXPORTER]
 docs:
   - titre: Prometheus – Overview
     url: https://prometheus.io/docs/introduction/overview/

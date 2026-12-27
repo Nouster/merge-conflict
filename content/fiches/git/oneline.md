@@ -2,7 +2,7 @@
 mot: "ONELINE"
 titre: "git log --oneline"
 niveau: 1
-voir_aussi: ["LOG", "SHORT"]
+voir_aussi: [LOG, SHORT]
 docs:
   - titre: "Documentation Git – git log --oneline"
     url: https://git-scm.com/docs/git-log

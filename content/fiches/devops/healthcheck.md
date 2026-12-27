@@ -2,7 +2,7 @@
 mot: HEALTHCHECK
 titre: Healthcheck
 niveau: 2
-voir_aussi: [PROBE, CONTENEUR, COMPOSE]
+voir_aussi: [COMPOSE]
 docs:
   - titre: "Docker Docs – Dockerfile reference : HEALTHCHECK"
     url: https://docs.docker.com/reference/dockerfile/#healthcheck

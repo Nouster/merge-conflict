@@ -2,7 +2,7 @@
 mot: INVERSION
 titre: Inversion de dépendance
 niveau: 3
-voir_aussi: [SOLID, INJECTION, IOC, HEXAGONALE]
+voir_aussi: ["SOLID", "INJECTION", "IOC"]
 docs:
   - titre: Wikipédia – Inversion des dépendances
     url: https://fr.wikipedia.org/wiki/Inversion_des_d%C3%A9pendances

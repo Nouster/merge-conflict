@@ -2,7 +2,7 @@
 mot: "SEARCH"
 titre: "Recherche"
 niveau: 1
-voir_aussi: ["ISSUE", "REPO"]
+voir_aussi: [ISSUE, REPO]
 docs:
   - titre: "Documentation GitHub – Recherche"
     url: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests

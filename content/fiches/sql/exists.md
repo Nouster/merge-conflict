@@ -2,7 +2,7 @@
 mot: EXISTS
 titre: EXISTS
 niveau: 2
-voir_aussi: [JOINTURE, WHERE, "NULL"]
+voir_aussi: [WHERE, "NULL"]
 docs:
   - titre: Documentation PostgreSQL – EXISTS
     url: https://www.postgresql.org/docs/current/functions-subquery.html#FUNCTIONS-SUBQUERY-EXISTS

@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- feat: All 15 SQL grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - fix: In a duel on a phone, the progress dots no longer touch each other on the biggest grids
 - feat: OOP level 1 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers
 - feat: OOP level 2 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers
@@ -14,9 +15,11 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - fix: Fill-in-the-blank clues and facts now read correctly with the answer you are looking for, in its own language
 - feat: On phones, a ▾ button next to "merge final" stows the keyboard so you can see more of the grid; tap a cell to bring it back
 - feat: On phones, the top bar now fits on one line, and a pipeline with four checkpoints shows your progress through the grid
-- feat: Git level 1 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
-- feat: Tests & quality level 1 and 2 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
-- feat: Design patterns level 1 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- feat: All 15 Web & API grids are rebuilt: 32 words each, many more crossings and cascades, now with HTML, CSS and JavaScript, English answers
+- feat: All Design patterns grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated within a level
+- feat: DevOps grids are rebuilt on all three levels: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- feat: Tests & quality grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- feat: Git grids are rebuilt at all three levels: 32 words each, many more crossings and cascades, English answers and almost no word repeated from one grid to the next
 - fix: The music no longer stays fast while your combo holds: it speeds up for a few seconds at each new combo step, then settles back
 - feat: After a grid, the back arrow now shows your filled grid again, with its git log and "Did you know?" facts, and a new home button sits under the results
 - feat: On phones, a `git log` button above the keyboard opens your commits, anecdotes and notion cards, and your combo now fills a ring around the flame
@@ -29,7 +32,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - fix: Profile: without a grade, the Stagiaire step now offers `git init` to do the tutorial, instead of an exam button that did nothing
 - feat: Your profile now shows your career as one line that lights up to your grade: tap any grade to see its exam, and the arrival is celebrated after a promotion
 - feat: From a ×3 combo, a word you find can cherry-pick a free letter into a related word of the same grid (3 letters per grid at most)
-- feat: Finding a golden cell sends a current to the merge final button. Both effects and their sounds follow the Cascade chip of your Setup
+- feat: A golden cell you find is pressed like a key and bounces back, and "merge final" answers, with a note that climbs with each golden letter. The cherry-pick effect and these sounds follow the Cascade chip of your Setup
 - fix: After the tutorial, the last hint sits above your branches and just closes, so you pick a grid when you want. The menu tip now waits until your first grid
 - fix: Git is now the first branch, so you carry on where the tutorial left off
 - feat: Some words are now locked behind a merge conflict: find the words crossing them to free them

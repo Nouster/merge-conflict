@@ -2,7 +2,7 @@
 mot: "ACTION"
 titre: "GitHub Action"
 niveau: 1
-voir_aussi: ["WORKFLOW", "STEP"]
+voir_aussi: [WORKFLOW, STEP]
 docs:
   - titre: "Documentation GitHub – GitHub Action"
     url: https://docs.github.com/en/actions/get-started/understand-github-actions

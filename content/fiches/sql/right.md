@@ -2,7 +2,7 @@
 mot: RIGHT
 titre: RIGHT JOIN
 niveau: 2
-voir_aussi: [LEFT, FULL, JOINTURE]
+voir_aussi: [LEFT, FULL]
 docs:
   - titre: Documentation SQLite – SELECT (jointures)
     url: https://www.sqlite.org/lang_select.html#strange_join_names

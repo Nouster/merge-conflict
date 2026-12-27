@@ -2,7 +2,7 @@
 mot: POSTMORTEM
 titre: Postmortem
 niveau: 3
-voir_aussi: [ALERTE, ROLLBACK, CHAOS]
+voir_aussi: [ROLLBACK, CHAOS]
 docs:
   - titre: Google SRE Book – Postmortem Culture
     url: https://sre.google/sre-book/postmortem-culture/

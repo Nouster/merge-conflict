@@ -2,7 +2,7 @@
 mot: VERSION
 titre: Version
 niveau: 1
-voir_aussi: [CONFIG, CLONE, SWITCH, DEPOT]
+voir_aussi: [CONFIG, CLONE, SWITCH]
 docs:
   - titre: Documentation Git – git version
     url: https://git-scm.com/docs/git

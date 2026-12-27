@@ -2,7 +2,7 @@
 mot: INPUT
 titre: INPUT
 niveau: 1
-voir_aussi: ["INJECTION", "PREPAREE", "OUTPUT"]
+voir_aussi: [INJECTION, OUTPUT]
 docs:
   - titre: "Documentation PostgreSQL – PREPARE"
     url: https://www.postgresql.org/docs/current/sql-prepare.html

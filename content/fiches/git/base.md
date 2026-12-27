@@ -2,7 +2,7 @@
 mot: BASE
 titre: Base
 niveau: 2
-voir_aussi: [REBASE, ANCETRE, PARENT, MERGE]
+voir_aussi: [REBASE, ANCESTOR, PARENT, MERGE]
 docs:
   - titre: Documentation Git – git rebase
     url: https://git-scm.com/docs/git-rebase

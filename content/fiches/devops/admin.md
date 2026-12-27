@@ -2,7 +2,7 @@
 mot: ADMIN
 titre: Processus d'admin (facteur XII)
 niveau: 2
-voir_aussi: [PROCESSUS, RELEASE, CODEBASE]
+voir_aussi: [RELEASE]
 docs:
   - titre: The Twelve-Factor App – XII. Processus d'administration
     url: https://12factor.net/fr/admin-processes

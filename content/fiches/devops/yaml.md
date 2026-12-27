@@ -1,8 +1,8 @@
 ---
 mot: YAML
 titre: YAML
-niveau: 2
-voir_aussi: [PIPELINE, KUBERNETES, COMPOSE]
+niveau: 3
+voir_aussi: [PIPELINE, COMPOSE]
 docs:
   - titre: Spécification YAML
     url: https://yaml.org/spec/1.2.2/

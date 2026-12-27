@@ -2,7 +2,7 @@
 mot: "LOGOUT"
 titre: "Déconnexion"
 niveau: 1
-voir_aussi: ["LOGIN", "SESSION"]
+voir_aussi: [LOGIN, SESSION]
 docs:
   - titre: "Documentation GitHub – Déconnexion"
     url: https://docs.github.com/en/account-and-profile

@@ -2,7 +2,7 @@
 mot: WEBP
 titre: WebP
 niveau: 3
-voir_aussi: [POIDS, PERFORMANCE, HTML]
+voir_aussi: [PERFORMANCE]
 docs:
   - titre: MDN – Formats d'image
     url: https://developer.mozilla.org/fr/docs/Web/Media/Guides/Formats/Image_types

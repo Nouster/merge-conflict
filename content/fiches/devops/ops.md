@@ -2,7 +2,7 @@
 mot: OPS
 titre: Ops (exploitation)
 niveau: 1
-voir_aussi: [DEVOPS, MUR, EMPATHIE]
+voir_aussi: [DEVOPS]
 docs:
   - titre: Atlassian – What is DevOps?
     url: https://www.atlassian.com/devops

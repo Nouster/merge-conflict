@@ -2,7 +2,7 @@
 mot: DAEMONSET
 titre: DaemonSet
 niveau: 3
-voir_aussi: [POD, WORKER, SIDECAR]
+voir_aussi: [POD]
 docs:
   - titre: Kubernetes – DaemonSet
     url: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/

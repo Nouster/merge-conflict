@@ -2,7 +2,7 @@
 mot: "KEY"
 titre: "Clé SSH"
 niveau: 1
-voir_aussi: ["SSH", "TOKEN"]
+voir_aussi: [SSH, TOKEN]
 docs:
   - titre: "Documentation GitLab – Clé SSH"
     url: https://docs.gitlab.com/user/ssh/

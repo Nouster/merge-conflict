@@ -2,7 +2,7 @@
 mot: TEST
 titre: "@SpringBootTest"
 niveau: 1
-voir_aussi: [INTEGRATION, TRANCHE, DEMARRAGE]
+voir_aussi: [INTEGRATION]
 docs:
   - titre: Spring Boot – Testing
     url: https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html

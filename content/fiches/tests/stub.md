@@ -2,7 +2,7 @@
 mot: STUB
 titre: Stub
 niveau: 1
-voir_aussi: [MOCK, DOUBLURE, FIXTURE]
+voir_aussi: [MOCK, FIXTURE]
 docs:
   - titre: Martin Fowler – Mocks Aren't Stubs
     url: https://martinfowler.com/articles/mocksArentStubs.html

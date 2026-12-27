@@ -4,120 +4,77 @@
   "title": "En production",
   "branch": "chore/prod",
   "seed": 18,
-  "dense": true,
   "mystery": {
-    "answer": "DISPONIBILITE",
-    "clue": "« 99,9 % » dans le contrat de service : la part du temps où l'API répond.",
-    "fact": "99,9 % autorise encore près de 9 heures de panne par an ; 99,99 %, moins d'une heure."
+    "answer": "AVAILABILITY",
+    "clue": "Part du temps où le service répond correctement, ex. `uptime = 99.95 %` sur un mois.",
+    "fact": "Trois neuf (99,9 %) autorisent environ 8 h 45 d'indisponibilité par an."
   },
   "words": [
-    {
-      "answer": "ETAG",
-      "clue": "`___: \"33a64df5\"` dans la réponse, puis `If-None-Match` au prochain appel.",
-      "alt": ["Empreinte d'une version : si elle n'a pas changé, le serveur répond 304."],
-      "fact": "Le 304 Not Modified n'a pas de corps : le client réutilise sa copie, le réseau ne transporte presque rien."
-    },
-    {
-      "answer": "CACHE",
-      "clue": "`___-Control: max-age=3600` : réutiliser la réponse une heure sans redemander.",
-      "alt": ["Copie d'une réponse gardée et réutilisée tant qu'elle est fraîche."],
-      "fact": "no-cache n'interdit pas de garder la réponse, il oblige à la revalider : c'est no-store qui interdit."
-    },
-    {
-      "answer": "CORS",
-      "clue": "Console : `blocked by ___ policy: No 'Access-Control-Allow-Origin' header`",
-      "alt": ["Règles qui autorisent une page à appeler une API d'une autre origine."],
-      "fact": "Le blocage a lieu dans le navigateur, pas sur le serveur : curl reçoit la même réponse sans problème."
-    },
-    {
-      "answer": "PREFLIGHT",
-      "clue": "`OPTIONS /api/commandes` envoyé seul par le navigateur avant un `PUT` vers un autre site.",
-      "alt": ["Vérification CORS que le navigateur envoie avant la vraie demande."],
-      "fact": "`Access-Control-Max-Age` permet au navigateur de garder la réponse et d'éviter cet aller-retour à chaque fois."
-    },
-    {
-      "answer": "WEBHOOK",
-      "clue": "`POST https://monsite.fr/paiements` envoyé par le service de paiement quand c'est payé.",
-      "alt": ["Le service t'appelle quand l'événement arrive, au lieu que tu l'interroges en boucle."],
-      "fact": "N'importe qui peut appeler ton URL : on vérifie la signature envoyée dans un en-tête avant d'y croire."
-    },
-    {
-      "answer": "WEBSOCKET",
-      "clue": "`Upgrade: ___`, puis `101 Switching Protocols` : la connexion reste ouverte.",
-      "alt": ["Connexion permanente dans les deux sens, pour un chat ou un jeu en ligne."],
-      "fact": "Elle commence en HTTP puis change de protocole : d'où les adresses ws:// et wss://."
-    },
-    {
-      "answer": "TIMEOUT",
-      "clue": "`AbortSignal.___(5000)` : abandonner l'appel après 5 secondes sans réponse.",
-      "alt": ["Délai maximal d'attente d'une réponse, au-delà duquel on abandonne."],
-      "fact": "Sans lui, un service lent bloque ceux qui l'appellent, qui ralentissent à leur tour : la panne se propage."
-    },
-    {
-      "answer": "RATELIMIT",
-      "clue": "`429 Too Many Requests` : ce client a dépassé son quota d'appels par minute.",
-      "alt": ["Plafond d'appels par minute qu'une API accorde à chaque client."],
-      "fact": "L'en-tête Retry-After dit combien de secondes attendre : le respecter évite d'être bloqué plus longtemps."
-    },
-    {
-      "answer": "GATEWAY",
-      "clue": "`/commandes/*` → service commandes, `/comptes/*` → service comptes, jeton vérifié.",
-      "alt": ["API ___ : point d'entrée unique devant des microservices."],
-      "fact": "Le code 502 Bad Gateway signifie qu'un intermédiaire a reçu une réponse invalide du serveur derrière lui."
-    },
-    {
-      "answer": "GRAPHQL",
-      "clue": "`query { client(id: 7) { nom } }` : le client choisit les champs qu'il reçoit.",
-      "alt": ["Langage de requêtes d'API : un seul point d'entrée, on demande exactement ses champs."],
-      "fact": "Facebook l'a créé en 2012 pour son appli mobile, puis l'a rendu public en 2015."
-    },
-    {
-      "answer": "GZIP",
-      "clue": "`Content-Encoding: ___` : la réponse arrive compressée.",
-      "alt": ["Format de compression qui réduit souvent un JSON de plus de 70 %."],
-      "fact": "Le client annonce ce qu'il sait décompresser avec Accept-Encoding ; le serveur choisit."
-    },
-    {
-      "answer": "MIME",
-      "clue": "`Content-Type: application/json` : la valeur est un type ___.",
-      "alt": ["Type de contenu écrit type/sous-type, comme text/html ou image/png."],
-      "fact": "Le nom vient du courrier électronique (Multipurpose Internet Mail Extensions), bien avant le Web."
-    },
-    {
-      "answer": "REVERSEPROXY",
-      "clue": "`location /api/ { proxy_pass http://app:8080; }` dans la configuration nginx.",
-      "alt": ["Serveur placé devant l'application : il reçoit les appels et les lui transmet."],
-      "fact": "C'est souvent lui qui gère HTTPS : l'application derrière reçoit du HTTP simple et l'en-tête X-Forwarded-Proto."
-    },
-    {
-      "answer": "CDN",
-      "clue": "`x-cache: HIT` : l'image vient d'un serveur proche du visiteur, pas de l'origine.",
-      "alt": ["Réseau de serveurs dans le monde entier qui gardent une copie des fichiers statiques."],
-      "fact": "Même à la vitesse de la lumière dans la fibre, un aller-retour Paris–New York prend au moins 60 ms."
-    },
-    {
-      "answer": "LATENCE",
-      "clue": "`ping api.exemple.fr` : `time=48 ms` pour un aller-retour presque vide.",
-      "alt": ["Temps d'attente avant le premier octet, même pour une réponse minuscule."],
-      "fact": "Le débit dit combien de données passent, elle dit combien de temps met le trajet : une fibre plus rapide ne la réduit pas."
-    },
-    {
-      "answer": "ACCEPT",
-      "clue": "`___: application/json` : le client dit dans quel format il veut la réponse.",
-      "alt": ["En-tête de la négociation de contenu, envoyé par le client."],
-      "fact": "Si le serveur ne sait produire aucun des formats demandés, il peut répondre 406 Not Acceptable."
-    },
-    {
-      "answer": "HATEOAS",
-      "clue": "`\"_links\": {\"payer\": {\"href\": \"/commandes/42/paiement\"}}` dans la réponse.",
-      "alt": ["Principe REST : la réponse contient les liens des actions possibles ensuite."],
-      "fact": "C'est le dernier niveau du modèle de maturité de Richardson ; peu d'API publiques l'atteignent vraiment."
-    },
-    {
-      "answer": "CURL",
-      "clue": "`___ -i https://api.exemple.fr/livres` affiche la réponse et ses en-têtes.",
-      "alt": ["Outil en ligne de commande qui envoie des appels HTTP."],
-      "fact": "Il existe depuis 1998 et tourne dans des milliards d'appareils : voitures, téléviseurs, téléphones."
-    }
+    {"answer": "PURGE", "clue": "Vider de force une copie du cache CDN ; sans elle, l'ancienne version reste servie.", "alt": ["Effacer une entrée de cache sur demande, avant la fin de son `max-age`."], "fact": "Les navigateurs ne sont pas touchés par une purge CDN : chacun garde sa propre copie."},
+    {"answer": "THROTTLE", "clue": "Limiter le rythme d'appels : `429 Too Many Requests` si le client dépasse son quota.", "alt": ["Une seule exécution par intervalle, même si l'événement arrive très souvent."], "fact": "Les navigateurs brident souvent les minuteurs des onglets en arrière-plan, souvent à une fois par seconde."},
+    {"answer": "SHARD", "clue": "Tranche d'une base hébergée sur un serveur ; `user_id % 4` choisit laquelle.", "alt": ["Découpage d'une grosse table entre plusieurs bases, par exemple par plage d'identifiants."], "fact": "Le mot vient du verre brisé en morceaux : chaque morceau contient des lignes complètes."},
+    {"answer": "REPLICA", "clue": "Copie d'une base en lecture seule, mise à jour depuis le principal ; `SELECT` la vise.", "alt": ["Serveur qui recopie en continu les écritures du principal, avec un retard parfois visible."], "fact": "Un replica en retard peut renvoyer une donnée périmée juste après une écriture."},
+    {"answer": "CSRF", "clue": "Un autre site fait envoyer à la victime `<form action=\"https://banque.example\">`.", "alt": ["Attaque qui réutilise le cookie de session de la victime ; `SameSite=Lax` la limite."], "fact": "Le nom est l'abréviation de « Cross-Site Request Forgery »."},
+    {"answer": "PEER", "clue": "Machine d'un réseau pair-à-pair ; un `RTCDataChannel` la relie directement à l'autre.", "alt": ["Nœud qui échange avec ses voisins au même niveau, sans serveur central ni hiérarchie."], "fact": "Dans BitTorrent, chaque client qui télécharge est aussi un pair qui envoie des morceaux."},
+    {"answer": "JITTER", "clue": "Variation du délai entre paquets : `ping` affiche 20, 85 puis 31 ms sur la même route.", "alt": ["Écart irrégulier de latence qui dégrade la voix et la vidéo en temps réel."], "fact": "En VoIP, la gigue se compense avec un tampon qui retarde légèrement la lecture."},
+    {"answer": "HATEOAS", "clue": "Contrainte REST : la réponse contient ses liens d'action, ex. `\"next\": \"/orders?page=2\"`.", "alt": ["Le client suit les liens fournis par le serveur au lieu de construire lui-même les URL."], "fact": "Le sigle signifie « Hypermedia As The Engine Of Application State », une idée de Roy Fielding."},
+    {"answer": "ALPN", "clue": "Extension TLS : le client propose `h2` ou `http/1.1` pendant la poignée de main.", "alt": ["Négociation du protocole applicatif pendant le handshake TLS, sans aller-retour de plus."], "fact": "Grâce à cette négociation, HTTP/2 s'active dès la poignée de main TLS, sans aller-retour de plus."},
+    {"answer": "EDGE", "clue": "Serveur de périphérie d'un CDN ; `CF-Cache-Status: HIT` vient souvent de lui.", "alt": ["Nœud proche de l'utilisateur qui sert le cache avant d'atteindre le serveur d'origine."], "fact": "Le « edge » d'un CDN n'a rien à voir avec le navigateur Microsoft Edge, même si le nom est identique."},
+    {"answer": "CANARY", "clue": "Déploiement progressif : `weight: 5` envoie 5 % du trafic vers la nouvelle version.", "alt": ["Mise en ligne d'une version sur un petit échantillon d'utilisateurs, avant généralisation."], "fact": "Le nom vient des mineurs qui emportaient un oiseau sous terre pour repérer les gaz toxiques."},
+    {"answer": "MESH", "clue": "Sidecars `envoy` qui gèrent TLS, retries et métriques entre services.", "alt": ["Maillage de microservices : chaque service joint les autres via un proxy local."], "fact": "Les sidecars d'un service mesh interceptent le trafic sans que le code applicatif ne change."},
+    {"answer": "STALE", "clue": "Réponse périmée encore servie pendant qu'une copie fraîche est rechargée en arrière-plan.", "alt": ["Directive de cache qui accepte une réponse expirée un moment, le temps de la remplacer."], "fact": "Une page peut s'afficher tout de suite avec une copie un peu vieille, pendant que la nouvelle arrive."},
+    {"answer": "NETCAT", "clue": "Outil réseau en ligne de commande : `nc -l 8080` écoute sur le port TCP 8080.", "alt": ["Couteau suisse réseau : lire, écrire et tester des flux TCP ou UDP depuis le terminal."], "fact": "Le nom vient de « network cat », l'équivalent de cat pour le réseau."},
+    {"answer": "BURST", "clue": "Pic de requêtes en rafale : `429` déclenché alors que la moyenne reste sous le quota.", "alt": ["Nombre de requêtes admises d'un coup au-delà du débit moyen (`limit_req` dans nginx)."], "fact": "Dans nginx, `limit_req` combine un débit moyen et un `burst` pour absorber les pics."},
+    {"answer": "REVALIDATE", "clue": "Demander au serveur si `ETag` ou `Last-Modified` ont changé avant de réutiliser la copie.", "alt": ["Requête conditionnelle `If-None-Match` : le serveur répond `304 Not Modified` sans corps."], "fact": "Une réponse `304 Not Modified` n'a pas de corps : le navigateur réutilise sa copie en cache."},
+    {"answer": "PREFLIGHT", "clue": "Requête `OPTIONS` envoyée avant une requête CORS non simple, pour demander l'autorisation.", "alt": ["Contrôle CORS préalable, qui vérifie méthode et en-têtes avant l'envoi réel."], "fact": "Le navigateur envoie cette requête `OPTIONS` automatiquement ; le développeur ne l'écrit pas."},
+    {"answer": "SLI", "clue": "Mesure brute de qualité, ex. `good / total` des requêtes sur 5 minutes.", "alt": ["Indicateur chiffré du service, comme la part des réponses servies sous 300 ms."], "fact": "Un SLI est une mesure ; l'objectif fixé sur cette mesure est un objectif de niveau de service."},
+    {"answer": "ICE", "clue": "Procédure WebRTC qui teste les `candidate` réseau pour choisir le chemin entre pairs.", "alt": ["Cadre STUN et TURN pour traverser les NAT et établir une connexion directe."], "fact": "Le sigle signifie Interactive Connectivity Establishment, et la procédure teste plusieurs candidats."},
+    {"answer": "AFFINITY", "clue": "Répartiteur qui envoie un client toujours au même serveur, ex. `SERVERID=s2`.", "alt": ["Sticky session : une session reste sur une même instance, au lieu d'être répartie."], "fact": "Sans cette liaison, une session stockée en mémoire sur un serveur disparaît au prochain aiguillage."},
+    {"answer": "MTLS", "clue": "Connexion refusée car le client n'a pas présenté son certificat : TLS dans les deux sens.", "alt": ["TLS authentifié des deux côtés, courant entre microservices ou pour une API sensible."], "fact": "Avec mTLS, le certificat identifie aussi la machine ou le service appelant, pas seulement l'utilisateur."},
+    {"answer": "ROLLBACK", "clue": "Déploiement cassé : `kubectl rollout undo deployment/api` restaure la version d'avant.", "alt": ["Retour arrière vers l'artefact précédent, plutôt que corriger en urgence en production."], "fact": "`kubectl rollout undo` ramène un Deployment Kubernetes à sa révision précédente."},
+    {"answer": "CDN", "clue": "Serveurs-relais proches des utilisateurs ; `Via: 1.1 cloudfront` en témoigne.", "alt": ["Hébergement de fichiers statiques en périphérie, pour réduire la latence de l'utilisateur."], "fact": "Un CDN peut répondre sans contacter l'origine, si la copie est encore valable dans le cache."},
+    {"answer": "SNI", "clue": "Extension TLS qui annonce le nom d'hôte en clair : `server_name` du ClientHello.", "alt": ["Plusieurs sites HTTPS peuvent partager une IP : le certificat se choisit par nom demandé."], "fact": "Le nom d'hôte part en clair dans le ClientHello, sauf avec ECH, qui chiffre aussi cette partie."},
+    {"answer": "RESET", "clue": "Paquet TCP `RST` qui coupe brutalement la connexion, sans fermeture propre (`FIN`).", "alt": ["Interruption brutale d'un flux ou d'une connexion, sans la fermeture normale attendue."], "fact": "En HTTP/2, `RST_STREAM` annule un seul flux sans fermer toute la connexion."},
+    {"answer": "TRACING", "clue": "Suivi d'une requête entre services, grâce à un identifiant propagé d'appel en appel.", "alt": ["Temps passé dans chaque service pour une même requête, pour repérer le goulot."], "fact": "Le standard W3C `traceparent` transporte cet identifiant dans un en-tête HTTP."},
+    {"answer": "GRPC", "clue": "Appels de procédure distants sur HTTP/2 avec des messages Protobuf, typés par un `.proto`.", "alt": ["Framework RPC de Google : contrat fortement typé, streaming bidirectionnel possible."], "fact": "gRPC peut envoyer plusieurs messages dans un même flux HTTP/2, dans les deux sens."},
+    {"answer": "THROUGHPUT", "clue": "Données traitées par seconde, ex. `requests/sec` ou Mo/s, pas le délai d'une requête.", "alt": ["Travail utile par unité de temps, par opposition à la latence d'une seule requête."], "fact": "Un lien très rapide peut voir son débit réel limité par un serveur lent ou une fenêtre TCP trop petite."},
+    {"answer": "ANYCAST", "clue": "Une même `IP` annoncée depuis plusieurs lieux ; `BGP` envoie au plus proche.", "alt": ["Routage où plusieurs serveurs partagent une adresse, et le réseau choisit le plus proche."], "fact": "Les résolveurs DNS publics comme `1.1.1.1` utilisent cette technique pour répondre depuis de nombreux points."},
+    {"answer": "GRAPHQL", "clue": "Langage de requête d'API où le client choisit les champs : `{ user { name } }`.", "alt": ["Une seule URL : la forme de la réponse est décidée par le client, pas par la route."], "fact": "Un schéma GraphQL typé est introspectable : les outils peuvent lister tous les champs disponibles."},
+    {"answer": "METRICS", "clue": "Valeurs numériques collectées en continu, ex. `http_requests_total{status=\"500\"} 42`.", "alt": ["Mesures agrégées (taux d'erreur, latence) affichées sur un tableau de bord de supervision."], "fact": "Prometheus expose ses métriques en texte brut sur une route `/metrics`, lisible dans un navigateur."},
+    {"answer": "SLO", "clue": "Objectif chiffré de fiabilité, ex. `99.9 %` des requêtes réussies sur 30 jours.", "alt": ["Engagement interne de qualité de service, plus strict que le contrat commercial (SLA)."], "fact": "Un objectif interne est souvent fixé plus haut que le SLA contractuel, pour garder une marge."}
+  ],
+  "layout": [
+    "6 3 down PURGE",
+    "0 9 down THROTTLE",
+    "8 6 down SHARD",
+    "0 2 down REPLICA",
+    "2 7 across CSRF",
+    "10 1 across PEER",
+    "18 5 across JITTER",
+    "9 6 across HATEOAS",
+    "2 0 across ALPN",
+    "9 9 down EDGE",
+    "16 6 across CANARY",
+    "3 4 down MESH",
+    "14 9 down STALE",
+    "4 7 across NETCAT",
+    "0 12 down BURST",
+    "12 0 across REVALIDATE",
+    "10 1 down PREFLIGHT",
+    "14 0 across SLI",
+    "4 2 across ICE",
+    "9 11 down AFFINITY",
+    "6 12 down MTLS",
+    "10 4 down ROLLBACK",
+    "2 7 down CDN",
+    "14 9 across SNI",
+    "7 8 across RESET",
+    "0 0 down TRACING",
+    "16 1 across GRPC",
+    "0 0 across THROUGHPUT",
+    "12 7 down ANYCAST",
+    "6 0 across GRAPHQL",
+    "8 0 across METRICS",
+    "7 10 down SLO"
   ]
 }

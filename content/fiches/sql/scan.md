@@ -2,7 +2,7 @@
 mot: SCAN
 titre: Parcours complet (scan)
 niveau: 3
-voir_aussi: [EXPLAIN, INDEX, SELECTIVITE]
+voir_aussi: [EXPLAIN, INDEX]
 docs:
   - titre: Documentation SQLite – EXPLAIN QUERY PLAN
     url: https://www.sqlite.org/eqp.html

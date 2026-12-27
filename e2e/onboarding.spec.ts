@@ -146,7 +146,7 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   expect(s.tips).toEqual(expect.arrayContaining(["commit", "combo", "conflit"]));
   // #213 les 6 notions sont de vraies fiches Git, et la promotion ne revient pas
   const notions = await page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:notions:v1")!));
-  expect(notions.git.sort()).toEqual(["BRANCHE", "COMMIT", "GIT", "HEAD", "INIT", "MERGE"]);
+  expect(notions.git.sort()).toEqual(["BRANCH", "COMMIT", "GIT", "HEAD", "INIT", "MERGE"]);
   await page.goto("./#/");
   await expect(page.locator(".gitgraph")).toBeVisible();
   await page.waitForTimeout(800);

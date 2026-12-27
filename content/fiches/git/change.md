@@ -2,7 +2,7 @@
 mot: "CHANGE"
 titre: "Modification"
 niveau: 1
-voir_aussi: ["DIFF", "COMMIT"]
+voir_aussi: [DIFF, COMMIT]
 docs:
   - titre: "Documentation Git – Modification"
     url: https://git-scm.com/docs/gitglossary

@@ -2,7 +2,7 @@
 mot: OURS
 titre: ours
 niveau: 2
-voir_aussi: [THEIRS, CONFLIT, MERGE, REBASE]
+voir_aussi: [CONFLICT, MERGE, REBASE]
 docs:
   - titre: Documentation Git – git checkout
     url: https://git-scm.com/docs/git-checkout

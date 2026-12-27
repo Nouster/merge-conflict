@@ -2,7 +2,7 @@
 mot: RETRIEVE
 titre: RETRIEVE
 niveau: 1
-voir_aussi: ["SELECT", "FETCH", "CURSEUR"]
+voir_aussi: [SELECT, FETCH]
 docs:
   - titre: "Documentation PostgreSQL – FETCH"
     url: https://www.postgresql.org/docs/current/sql-fetch.html

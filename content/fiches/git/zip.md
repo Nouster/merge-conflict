@@ -2,7 +2,7 @@
 mot: "ZIP"
 titre: "Archive ZIP"
 niveau: 1
-voir_aussi: ["CLONE"]
+voir_aussi: [CLONE]
 docs:
   - titre: "Documentation GitHub – Archive ZIP"
     url: https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives

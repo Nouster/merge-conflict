@@ -2,7 +2,7 @@
 mot: FAILOVER
 titre: Failover (bascule de secours)
 niveau: 3
-voir_aussi: [BASCULE, REPLIQUE, SPOF]
+voir_aussi: [SPOF]
 docs:
   - titre: PostgreSQL – High Availability, Failover
     url: https://www.postgresql.org/docs/current/warm-standby-failover.html

@@ -2,7 +2,7 @@
 mot: "TRIGGER"
 titre: "Déclencheur"
 niveau: 1
-voir_aussi: ["EVENT", "WORKFLOW"]
+voir_aussi: [EVENT, WORKFLOW]
 docs:
   - titre: "Documentation GitHub – Déclencheur"
     url: https://docs.github.com/en/actions/get-started/understand-github-actions
