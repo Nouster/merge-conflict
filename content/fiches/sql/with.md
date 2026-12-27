@@ -2,7 +2,7 @@
 mot: WITH
 titre: WITH (CTE)
 niveau: 3
-voir_aussi: [JOINTURE]
+voir_aussi: [SELECT]
 docs:
   - titre: Documentation PostgreSQL – WITH Queries
     url: https://www.postgresql.org/docs/current/queries-with.html

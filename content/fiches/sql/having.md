@@ -2,7 +2,7 @@
 mot: HAVING
 titre: HAVING
 niveau: 2
-voir_aussi: [WHERE, TRI]
+voir_aussi: [WHERE]
 docs:
   - titre: Documentation PostgreSQL – Table Expressions (WHERE, GROUP BY, HAVING)
     url: https://www.postgresql.org/docs/current/queries-table-expressions.html

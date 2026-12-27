@@ -2,7 +2,7 @@
 mot: FIRST
 titre: FIRST
 niveau: 1
-voir_aussi: ["NULL", TRI, ISNULL]
+voir_aussi: ["NULL", ISNULL]
 docs:
   - titre: Documentation SQLite – SELECT
     url: https://www.sqlite.org/lang_select.html

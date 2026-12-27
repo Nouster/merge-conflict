@@ -2,7 +2,7 @@
 mot: SOFTWARE
 titre: SOFTWARE
 niveau: 1
-voir_aussi: [DATABASE, DRIVER, CONNEXION]
+voir_aussi: [DATABASE, DRIVER]
 docs:
   - titre: Documentation SQLite – langage SQL
     url: https://www.sqlite.org/lang.html

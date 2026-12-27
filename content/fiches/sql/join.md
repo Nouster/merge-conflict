@@ -2,7 +2,7 @@
 mot: JOIN
 titre: JOIN
 niveau: 1
-voir_aussi: [INNER, LEFT, JOINTURE]
+voir_aussi: [INNER, LEFT]
 docs:
   - titre: Documentation SQLite – SELECT
     url: https://www.sqlite.org/lang_select.html

@@ -2,7 +2,7 @@
 mot: ESCALATE
 titre: ESCALATE
 niveau: 2
-voir_aussi: [GRANT, VERROU, ADMIN]
+voir_aussi: [GRANT, ADMIN]
 docs:
   - titre: Documentation Microsoft – ALTER TABLE
     url: https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql

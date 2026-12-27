@@ -2,7 +2,7 @@
 mot: ALIAS
 titre: Alias
 niveau: 1
-voir_aussi: [JOINTURE, SELECT]
+voir_aussi: [SELECT]
 docs:
   - titre: Documentation PostgreSQL – Table and Column Aliases
     url: https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-TABLE-ALIASES

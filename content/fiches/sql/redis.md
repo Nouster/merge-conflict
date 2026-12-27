@@ -2,7 +2,7 @@
 mot: REDIS
 titre: REDIS
 niveau: 2
-voir_aussi: [NOSQL, SAUVEGARDE, SHARDING]
+voir_aussi: [NOSQL]
 docs:
   - titre: Documentation Redis
     url: https://redis.io/docs/latest/
