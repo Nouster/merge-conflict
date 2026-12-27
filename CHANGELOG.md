@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- fix: Clearer words in two grids: an odd answer is gone from the first Git grid, and two misleading clues are rewritten
 - fix: When you look back at a finished grid, the results button now stands out from "git log", and the back arrow returns to your results instead of the home screen
 - feat: On your profile, each promotion exam now stands as a boss on your career line, with your 5 latest notions on the way to the next one: tap a word to read it again
 - feat: After a grid, your career lights up and the words you just learned hook onto the line to your next exam, then fold into a card on the end screen

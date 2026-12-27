@@ -2,7 +2,7 @@
 mot: ROOT
 titre: Racine du dépôt
 niveau: 1
-voir_aussi: [DOTGIT, INIT]
+voir_aussi: [INIT]
 docs:
   - titre: Documentation Git – git rev-parse
     url: https://git-scm.com/docs/git-rev-parse
