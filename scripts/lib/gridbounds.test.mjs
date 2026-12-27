@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { GRID_VERSION, SCORE, SERIES_WORDS, cascadePoints, linksOf, maxScore, maxWordGain, minDuration, wordBase } from "../../src/scorecore.ts";
-import { TOKEN_CAP, TOKEN_POINTS, comboReward } from "../../src/tokencore.ts";
+import { GRID_VERSION, SCORE, cascadePoints, linksOf, maxScore, maxWordGain, minDuration, wordBase } from "../../src/scorecore.ts";
+import { TOKEN_CAP, TOKEN_POINTS, seriesStep } from "../../src/tokencore.ts";
 import { gridsSql, pendingRows } from "../grids-sql.mjs";
 import { placedWords } from "./cascade.mjs";
 
@@ -48,7 +48,7 @@ test("#633 partie parfaite de git-1 : 12 566 points dans le meilleur ordre trouv
   const placed = placedWords(g);
   const top = SCORE.combo[SCORE.combo.length - 1];
   const found = new Set();
-  let score = SCORE.mysteryBase + SCORE.mysteryEarlyMax, streak = 0, topRun = 0, given = false;
+  let score = SCORE.mysteryBase + SCORE.mysteryEarlyMax, streak = 0, series = { run: 0, paid: false, given: false };
   const tokens = TOKEN_CAP;
   for (const answer of order) {
     const i = g.words.findIndex((w) => w.answer === answer);
@@ -56,11 +56,10 @@ test("#633 partie parfaite de git-1 : 12 566 points dans le meilleur ordre trouv
     const mult = SCORE.combo[Math.min(streak, SCORE.combo.length - 1)];
     score += Math.round(wordBase(answer.length, g.level) * mult) + cascadePoints(linksOf(placed[i], placed, (o) => found.has(o)).length, mult);
     found.add(placed[i]);
-    if (mult >= top && ++topRun >= SERIES_WORDS) {
-      topRun = 0;
-      assert.notEqual(comboReward(tokens, given), "token", "main pleine : la série rapporte des points");
-      given = true;
-      score += TOKEN_POINTS;
+    if (mult >= top) {
+      series = seriesStep(series, tokens);
+      assert.notEqual(series.reward, "token", "main pleine : la série rapporte des points");
+      if (series.reward) score += TOKEN_POINTS;
     }
   }
   score += tokens * SCORE.tokenLeft;

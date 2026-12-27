@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { DAY, KEY, MIDNIGHT, T0, T1, asGrid, commitWord, incident, seedHotfix, startHotfix, stored, wrong } from "./hotfix-helpers";
 import { endOfDay } from "../src/hotfixcore";
-import { joker, selectWord } from "./helpers";
+import { gems, joker, selectWord } from "./helpers";
 
 // #173 Mode Hotfix : incidents de prod, grille de 6 mots chronométrée (ordinateur)
 
@@ -218,11 +218,11 @@ test("incident manqué à minuit : branche grise « incident manqué », ni vict
   expect(endOfDay(DAY)).toBe(MIDNIGHT);
 });
 
-test("jetons de debug du hotfix : 1 au grade Alternant·e", async ({ page }) => {
+test("debugs ◆ du hotfix : 1 au grade Alternant·e", async ({ page }) => {
   await seedHotfix(page);
   await page.goto("./#/");
   await startHotfix(page);
-  await expect(page.locator(".stats .hc-tok strong")).toHaveText("◆");
+  await expect(gems(page)).toHaveCount(1);
 });
 
 test("animations réduites : le flash et le −5 s disparaissent après 1,5 s", async ({ page }) => {
@@ -286,7 +286,7 @@ test("notifications d'incident : coupées par défaut, la permission n'est deman
   await expect(sw).toHaveAttribute("aria-checked", "false");
 });
 
-test("#443 le linter ne se paie qu'en jetons : sans jeton il est grisé, et le score ne bouge pas", async ({ page }) => {
+test("#443 le linter ne se paie qu'en ◆ : sans ◆ il est grisé, et le score ne bouge pas", async ({ page }) => {
   await seedHotfix(page);
   await page.goto("./#/");
   await expect(page.locator("button.gg-hotfix")).toBeVisible();
@@ -301,8 +301,8 @@ test("#443 le linter ne se paie qu'en jetons : sans jeton il est grisé, et le s
   expect(inc.level).toBe(2);
   await selectWord(page, asGrid(inc), inc.words[0]);
   await page.keyboard.type(inc.words[0].answer[0]);
-  await joker(page, "Linter"); // Alternant·e : un seul jeton
-  await expect(page.locator(".hc-tok strong")).toHaveText("◇");
+  await joker(page, "Linter"); // Alternant·e : un seul ◆
+  await expect(gems(page)).toHaveCount(0);
   await page.locator(".dbg-btn").click();
   const lint = page.locator(".dbg-item", { hasText: "Linter" });
   await expect(lint).toBeDisabled();

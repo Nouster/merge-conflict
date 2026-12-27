@@ -10,14 +10,13 @@ export const V4 = {
   liens: [0, 20, 60, 120, 200, 300, 420], cascadeCombo: true,
   mergeBase: 2500, mergeTot: 1500, mergeFaux: 200, erreur: [0, 0, 100, 100],
   jeton: 200, serie: 200, depart: [0, 3, 2, 1], excedentPoints: false,
-  linter: (_n, x) => 200 * x, // (n° du linter payé en points dans la grille, multiplicateur de combo en cours)
   serieMots: 2,
 };
 
 /** #633 Barème v5 (points/v5/BAREME-V5.md, validé le 26/12/2026) : chaque mot vaut deux fois moins, le merge final garde sa valeur. */
 export const V5 = {
   ...V4, base: [0, 25, 50, 75], lettre: 5, liens: [0, 10, 30, 60, 100, 150, 210], erreur: [0, 0, 50, 50],
-  jeton: 100, serie: 100, linter: (_n, x) => 100 * x, serieMots: 4,
+  jeton: 100, serie: 100, serieMots: 4,
 };
 
 /** Base d'un mot : un nombre, ou un par niveau. */
@@ -36,31 +35,34 @@ export function charge() {
 /** Une partie en cours : appeler les événements dans l'ordre, puis fin(). */
 export function partie(G, S, banque = 0) {
   const dispo = S.depart[G.niv] + banque, main = Math.min(5, dispo);
-  const p = { score: S.excedentPoints ? (dispo - main) * S.jeton : 0, streak: 0, top: 0, jetons: main, donne: false, lint: 0, fait: 0, revele: new Set(), offert: new Set(),
+  const p = { score: S.excedentPoints ? (dispo - main) * S.jeton : 0, streak: 0, serie: 0, jetons: main, donne: false, fait: 0, revele: new Set(), offert: new Set(),
     src: { mots: 0, cascade: 0, merge: 0, serie: 0, jetons: 0, malus: 0 }, gainMaxMot: 0, bonusMerge: 0 };
   p.src.jetons += p.score;
   const mult = () => S.combo[Math.min(p.streak, S.combo.length - 1)];
   const add = (k, v) => { p.score += v; p.src[k] += v; };
   p.mult = mult;
+  // #671 Le ◆ de la grille au 5e mot d'affilée (100 points si la main est pleine), à la place de la récompense du 8e ; puis tous les 4 mots
+  const serie = () => {
+    const n = p.streak, k = S.combo.length - 1;
+    if (n < k) return 0;
+    if (!p.donne) { p.donne = true; p.debut = p.serie; if (p.jetons < 5) { p.jetons++; return 0; } }
+    else if ((n - k + 1) % S.serieMots || (n === k + S.serieMots - 1 && p.debut === p.serie)) return 0;
+    add("serie", S.serie); return S.serie;
+  };
   p.mot = (i) => {
     const b = baseDe(S, G) + S.lettre * G.lettres[i]; let gain = 0;
-    if (G.cases[i].some((c) => p.revele.has(c))) { p.streak = 0; p.top = 0; gain = Math.round(b / 2); add("mots", gain); }
-    else {
-      p.streak++; gain = Math.round(b * mult()); add("mots", gain);
-      if (mult() >= S.combo.at(-1) && ++p.top >= S.serieMots) {
-        p.top = 0;
-        if (!p.donne && p.jetons < 5) p.jetons++; else { add("serie", S.serie); gain += S.serie; }
-        p.donne = true;
-      }
-    }
+    p.streak++; // #671 une aide ne casse plus le combo
+    gain = G.cases[i].some((c) => p.revele.has(c)) ? Math.round(b / 2) : Math.round(b * mult());
+    add("mots", gain);
+    gain += serie();
     const l = S.liens[Math.min(6, pop(G.adj[i] & p.fait))] * (S.cascadeCombo ? mult() : 1);
     add("cascade", Math.round(l)); gain += Math.round(l);
     p.fait |= 1 << i; p.gainMaxMot = Math.max(p.gainMaxMot, gain); return gain;
   };
-  p.faux = () => { p.streak = 0; p.top = 0; add("malus", -S.erreur[G.niv]); };
+  p.faux = () => { p.streak = 0; p.serie++; add("malus", -S.erreur[G.niv]); };
   p.lettre = (c) => { p.jetons--; p.revele.add(c); };
-  p.motRevele = (i) => { p.jetons -= 2; p.streak = 0; p.top = 0; for (const c of G.cases[i]) if (!p.verrou(c)) p.revele.add(c); p.fait |= 1 << i; };
-  p.linter = () => { if (p.jetons >= 1) p.jetons--; else add("malus", -S.linter(++p.lint, mult())); };
+  p.motRevele = (i) => { p.jetons -= 2; p.streak++; serie(); for (const c of G.cases[i]) if (!p.verrou(c)) p.revele.add(c); p.fait |= 1 << i; };
+  p.linter = () => { p.jetons--; };
   const acquise = (c) => p.revele.has(c) || G.cases.some((k, i) => p.fait & (1 << i) && k.includes(c));
   // #585 une lettre offerte verrouille sa case (ni joker ni frappe), sans compter contre le bonus du merge final
   p.verrou = (c) => p.offert.has(c) || acquise(c);

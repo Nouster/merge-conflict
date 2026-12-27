@@ -119,7 +119,7 @@ test("accueil et autres écrans : pastille complète, menu Réglages, Patch note
   await expect(page.locator(".gitgraph")).toBeVisible();
 });
 
-test("HUD : score, combo, jetons et erreurs se mettent à jour ; une erreur après un mot casse le combo", async ({ page }) => {
+test("HUD : score, combo, debugs et erreurs se mettent à jour ; une erreur après un mot casse le combo", async ({ page }) => {
   await open(page, g1);
   const hud = page.locator(".topbar .hud");
   await expect(hud).toHaveAttribute("role", "status");
@@ -130,7 +130,7 @@ test("HUD : score, combo, jetons et erreurs se mettent à jour ; une erreur apr�
   await expect(hud.locator(".hc-score")).toHaveClass(/bump/);
   await expect(hud.locator(".hc-score strong")).not.toHaveText("0", { timeout: 4000 });
   await expect(hud.locator(".combo")).toBeVisible();
-  await expect(hud.locator(".hc-tok strong")).not.toHaveText("");
+  await expect(hud.locator(".hc-tok .gems i")).toHaveCount(5);
   await typeWord(page, g1, b, "Z".repeat(b.answer.length));
   await page.keyboard.press("Enter");
   await expect(hud.locator(".hc-err strong")).toHaveText("1");

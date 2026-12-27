@@ -34,6 +34,7 @@ const ABOVE_TOP = 240;
 let current: { close: () => void } | null = null;
 
 export const closeBubble = () => current?.close();
+export const isBubbleOpen = () => current !== null;
 
 const rectOf = (t: Target): DOMRect | null => {
   const els = (Array.isArray(t) ? t : t ? [t] : []).filter((e) => e.isConnected);
@@ -179,7 +180,7 @@ export function tipOnce(id: keyof typeof EXTRA_TIPS, target: () => Target, avoid
 
 /**
  * Bulles des vraies parties : chacune une seule fois, la première fois que sa mécanique arrive
- * (premier conflit, premier palier de combo, premier jeton gagné, premier niveau 2 ou 3).
+ * (premier conflit, premier palier de combo, premier debug gagné, premier niveau 2 ou 3).
  */
 export function gameTips(game: () => Game | null) {
   const show = (id: keyof typeof GAME_TIPS, target: () => Target) => {

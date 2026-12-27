@@ -38,7 +38,7 @@ export function releaseDefis() {
 /** #505 ◆ encore en réserve, pour les grilles suivantes. */
 export const reservedTokens = () => loadDefis().bonus;
 
-/** Début ou reprise d'une grille (hors Hotfix) : les ◆ gagnées s'ajoutent à ses jetons, `room` au plus ; #497 le reste attend en réserve. */
+/** Début ou reprise d'une grille (hors Hotfix) : les ◆ gagnées s'ajoutent à ses debugs, `room` au plus ; #497 le reste attend en réserve. */
 export function takeBonusTokens(room: number): number {
   const { state, bonus } = takeBonus(loadDefis(), room);
   if (bonus) saveDefis(state);

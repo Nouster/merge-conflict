@@ -33,6 +33,7 @@ test("chaque mot validé est noté : seul, avec un jeton, révélé, et ses erre
 
   await selectWord(page, g, rev);
   await joker(page, "Mot");
+  await expect(page.locator(".clue-list li.done")).toHaveCount(4); // #671 les ◆ volent jusqu'au mot, puis il se remplit
 
   const h = await history(page);
   expect(h[`poo:${tok.answer}`]).toMatchObject({ how: "token", seen: 1, errors: 0 });

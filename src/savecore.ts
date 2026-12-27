@@ -21,11 +21,11 @@ export interface GameSave {
   bestStreak: number;
   errors: number;
   tokens: number;
-  /** Losanges du compteur (bonus compris) ; absent des anciennes sauvegardes. */
-  tokenSlots?: number;
   topRun: number;
+  /** #671 Le ◆ de la grille vient de tomber : il remplace la prochaine récompense de série. */
+  seriesPaid?: boolean;
   tokenEarned: boolean;
-  /** #277 Le jeton de combo de la grille est déjà tombé. */
+  /** #277 Le ◆ de la grille est déjà tombé. */
   comboToken?: boolean;
   mysteryFound: boolean;
   mysteryBonus: number;
@@ -91,8 +91,8 @@ export function parseSave(raw: unknown, cellKeys: readonly string[], wordCount: 
       bestStreak: s.bestStreak as number,
       errors: s.errors as number,
       tokens: s.tokens as number,
-      ...(nat(s.tokenSlots) && (s.tokenSlots as number) <= 5 ? { tokenSlots: s.tokenSlots as number } : {}),
       topRun: s.topRun as number,
+      ...(s.seriesPaid === true ? { seriesPaid: true } : {}),
       tokenEarned: s.tokenEarned as boolean,
       comboToken: s.comboToken === true,
       mysteryFound: s.mysteryFound as boolean,

@@ -18,7 +18,7 @@ test("mot révélé : aucun bonus pour lui, mais il compte pour les mots suivant
   await expect(page.locator(".clue-list li.done")).toHaveCount(2);
   expect(await score(page)).toBe(before);
   await selectWord(page, g, word("OPTION"));
-  await expect(page.locator(".cx-tag")).toHaveText("merge 1 commit +10"); // combo à zéro après le mot révélé : ×1
+  await expect(page.locator(".cx-tag")).toHaveText("merge 1 commit +20"); // #671 le mot révélé garde le combo : ×2
 });
 
 test("grille reprise : la pastille est là, et se cache pendant la saisie du merge final", async ({ page }) => {

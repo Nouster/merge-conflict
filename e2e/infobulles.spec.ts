@@ -35,11 +35,11 @@ test("#310 survol et focus clavier montrent l'infobulle, un clic l'épingle, Éc
   await expect(tip(page)).toBeHidden();
 });
 
-test("#310 une seule infobulle à la fois, jetons et erreurs avec leurs textes", async ({ page }) => {
+test("#310 une seule infobulle à la fois, debugs et erreurs avec leurs textes", async ({ page }) => {
   await open(page, loadGrid("poo", 1));
   await page.locator(".hc-tok").click();
-  await expect(tip(page)).toContainText("jetons ◆");
-  await expect(tip(page)).toContainText("◆2 Un mot entier");
+  await expect(tip(page)).toContainText("3 debugs ◆ sur 5");
+  await expect(tip(page)).toContainText("+1 ◆ : 5 mots d'affilée (0/5)");
   await page.locator(".hc-err").click();
   await expect(tip(page)).toHaveCount(1);
   await expect(tip(page)).toContainText("0 erreur");

@@ -23,6 +23,7 @@ test("un mot révélé avec un jeton est débloqué", async ({ page }) => {
   await open(page, g1);
   await page.locator(".clue-list li").first().click();
   await joker(page, "Mot");
+  await expect(page.locator(".clue-list li.done")).toHaveCount(1); // #671 les ◆ volent jusqu'au mot, puis il se remplit
   expect((await unlocked(page)).poo).toEqual([w.answer]);
 });
 
