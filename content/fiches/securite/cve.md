@@ -2,7 +2,7 @@
 mot: CVE
 titre: CVE
 niveau: 2
-voir_aussi: [AUTORISATION, BCRYPT]
+voir_aussi: [AUTHZ, BCRYPT]
 docs:
   - titre: CVE Program
     url: https://www.cve.org/

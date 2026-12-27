@@ -2,7 +2,7 @@
 mot: LATERAL
 titre: Mouvement latéral
 niveau: 3
-voir_aussi: [CLOISONNER, PRIVILEGE, SIEM]
+voir_aussi: [PRIVILEGE, SIEM]
 docs:
   - titre: MITRE ATT&CK – Lateral Movement
     url: https://attack.mitre.org/tactics/TA0008/

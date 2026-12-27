@@ -2,7 +2,7 @@
 mot: RGPD
 titre: RGPD
 niveau: 1
-voir_aussi: [CNIL, CONSENTEMENT, MINIMISER]
+voir_aussi: [CNIL, CONSENT, MINIMIZE]
 docs:
   - titre: CNIL – Le RGPD
     url: https://www.cnil.fr/fr/reglement-europeen-protection-donnees

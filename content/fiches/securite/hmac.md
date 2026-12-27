@@ -2,7 +2,7 @@
 mot: HMAC
 titre: HMAC
 niveau: 2
-voir_aussi: [HACHAGE, GCM, JWT]
+voir_aussi: [HASH, GCM, JWT]
 docs:
   - titre: RFC 2104 – HMAC
     url: https://www.rfc-editor.org/rfc/rfc2104

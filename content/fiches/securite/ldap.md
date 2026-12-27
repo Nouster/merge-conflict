@@ -2,7 +2,7 @@
 mot: LDAP
 titre: Injection LDAP
 niveau: 2
-voir_aussi: [ECHAPPER, ASSAINIR, SQLI]
+voir_aussi: [ESCAPE, SQLI]
 docs:
   - titre: OWASP – LDAP Injection Prevention Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.html

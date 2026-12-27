@@ -2,7 +2,7 @@
 mot: POSTINSTALL
 titre: Script postinstall
 niveau: 3
-voir_aussi: [TYPOSQUAT, MAINTENEUR, BACKDOOR]
+voir_aussi: [TYPOSQUAT, MAINTAINER, BACKDOOR]
 docs:
   - titre: npm – Scripts
     url: https://docs.npmjs.com/cli/v10/using-npm/scripts

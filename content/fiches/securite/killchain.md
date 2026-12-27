@@ -2,7 +2,7 @@
 mot: KILLCHAIN
 titre: Kill chain
 niveau: 3
-voir_aussi: [VECTEUR, LATERAL, EXFILTRER]
+voir_aussi: [VECTOR, LATERAL, EXFILTRATE]
 docs:
   - titre: MITRE ATT&CK
     url: https://attack.mitre.org/

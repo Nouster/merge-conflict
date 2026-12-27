@@ -2,7 +2,7 @@
 mot: AES
 titre: AES
 niveau: 2
-voir_aussi: [SYMETRIQUE, GCM, CHIFFRER]
+voir_aussi: [SYMMETRIC, GCM, ENCRYPT]
 docs:
   - titre: ANSSI – Mécanismes cryptographiques
     url: https://cyber.gouv.fr/publications/mecanismes-cryptographiques

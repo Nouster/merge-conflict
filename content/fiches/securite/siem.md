@@ -2,7 +2,7 @@
 mot: SIEM
 titre: SIEM
 niveau: 3
-voir_aussi: [TEMOIN, EDR, LATERAL]
+voir_aussi: [CANARY, EDR, LATERAL]
 docs:
   - titre: ANSSI – Recommandations de sécurité pour la journalisation
     url: https://cyber.gouv.fr/publications/recommandations-de-securite-pour-la-mise-en-oeuvre-dun-systeme-de-journalisation

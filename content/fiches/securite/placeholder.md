@@ -1,8 +1,8 @@
 ---
 mot: PLACEHOLDER
 titre: Paramètre de requête préparée
-niveau: 2
-voir_aussi: [SQLI, CONCATENER, ASSAINIR]
+niveau: 3
+voir_aussi: [SQLI, CONCAT]
 docs:
   - titre: OWASP – Query Parameterization Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html

@@ -2,7 +2,7 @@
 mot: SSO
 titre: SSO
 niveau: 1
-voir_aussi: [MFA, JETON, AUTHENTIFIER]
+voir_aussi: [MFA, TOKEN]
 docs:
   - titre: OWASP – Authentication Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html

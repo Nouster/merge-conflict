@@ -2,7 +2,7 @@
 mot: ACTUATOR
 titre: Spring Boot Actuator
 niveau: 3
-voir_aussi: [DURCISSEMENT, DEBOGAGE, SURFACE]
+voir_aussi: [DEBUG, SURFACE]
 docs:
   - titre: Spring Boot – Actuator Endpoints
     url: https://docs.spring.io/spring-boot/reference/actuator/endpoints.html

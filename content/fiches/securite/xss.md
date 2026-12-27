@@ -2,7 +2,7 @@
 mot: XSS
 titre: XSS
 niveau: 2
-voir_aussi: [ECHAPPER, CSP, HTTPONLY, CSRF]
+voir_aussi: [ESCAPE, CSP, HTTPONLY, CSRF]
 docs:
   - titre: OWASP – Cross Site Scripting Prevention Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html

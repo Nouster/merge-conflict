@@ -2,7 +2,7 @@
 mot: DENYLIST
 titre: Liste d'interdits
 niveau: 2
-voir_aussi: [ALLOWLIST, ASSAINIR, XSS]
+voir_aussi: [ALLOWLIST, XSS]
 docs:
   - titre: OWASP – Input Validation Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html

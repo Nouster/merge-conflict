@@ -2,7 +2,6 @@ import { expect, type Page } from "@playwright/test";
 import { incidentTimes, endOfDay } from "../src/hotfixcore";
 import type { Grid, Word } from "../src/types";
 import { loadGrid, selectWord } from "./helpers";
-import { AT } from "./examen-helpers";
 
 // #173 Mode Hotfix : un appareil connu, donc des heures d'incident connues, et un joueur Alternant·e.
 export const DEVICE = "e2e-device";
@@ -11,11 +10,10 @@ export const [T0, T1] = incidentTimes(DAY, DEVICE);
 export const MIDNIGHT = endOfDay(DAY);
 export const KEY = "merge-conflict:hotfix:v1";
 
-/** Un peu plus que le seuil Alternant·e (#633 : il suit le catalogue), en notions de niveau 1 sans compléter un niveau ; `few` : 5 notions seulement (Stagiaire). */
+/** 80 notions de niveau 1 (#633 Alternant·e : le seuil suit la taille du catalogue, sans compléter un niveau) ; `few` : 5 notions seulement (Stagiaire). */
 export function notionsFor(few = false) {
   const of = (theme: string, n: number) => loadGrid(theme, 1).words.slice(0, n).map((w) => w.answer);
-  const each = Math.ceil((AT[1] + 2) / 4);
-  return few ? { poo: of("poo", 5) } : { poo: of("poo", each), sql: of("sql", each), git: of("git", each), tests: of("tests", each) };
+  return few ? { poo: of("poo", 5) } : { poo: of("poo", 20), sql: of("sql", 20), git: of("git", 20), tests: of("tests", 20) };
 }
 
 export async function seedHotfix(

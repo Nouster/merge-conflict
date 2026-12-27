@@ -2,7 +2,7 @@
 mot: CHROOT
 titre: chroot
 niveau: 3
-voir_aussi: [APPARMOR, SECCOMP, CLOISONNER]
+voir_aussi: [APPARMOR, SECCOMP]
 docs:
   - titre: man7 – chroot(2)
     url: https://man7.org/linux/man-pages/man2/chroot.2.html

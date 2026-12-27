@@ -1,7 +1,7 @@
 ---
 mot: CSRF
 titre: CSRF
-niveau: 2
+niveau: 3
 voir_aussi: [SAMESITE, XSS, CAPTCHA]
 docs:
   - titre: OWASP – Cross-Site Request Forgery Prevention Cheat Sheet

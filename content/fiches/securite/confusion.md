@@ -2,7 +2,7 @@
 mot: CONFUSION
 titre: Confusion de dépendances
 niveau: 3
-voir_aussi: [TYPOSQUAT, MIROIR, EPINGLER]
+voir_aussi: [TYPOSQUAT, MIRROR, PIN]
 docs:
   - titre: Alex Birsan – Dependency Confusion
     url: https://medium.com/@alex.birsan/dependency-confusion-4a5d60fec610

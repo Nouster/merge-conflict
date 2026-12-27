@@ -5,166 +5,138 @@
   "grid": 3,
   "title": "Déjouer les arnaques",
   "branch": "docs/arnaques",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 16,
+  "height": 19,
   "mystery": {
-    "answer": "HAMECONNAGE",
+    "answer": "PHISHING",
     "clue": "Faux message qui imite une banque ou un service pour voler un accès ou de l'argent.",
     "fact": "En anglais phishing, de fishing : on lance l'appât et on attend que quelqu'un morde.",
     "cells": [
       [
         1,
-        3
+        2
       ],
       [
-        13,
-        9
+        18,
+        6
       ],
       [
         5,
-        1
+        12
       ],
       [
-        3,
-        11
-      ],
-      [
-        3,
-        7
+        10,
+        4
       ],
       [
         14,
         0
       ],
       [
-        15,
-        4
+        14,
+        11
       ],
       [
-        5,
+        12,
+        9
+      ],
+      [
+        2,
         6
-      ],
-      [
-        11,
-        5
-      ],
-      [
-        13,
-        7
-      ],
-      [
-        11,
-        12
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
-      "row": 1,
-      "col": 0,
-      "answer": "AUTHENTIFIER",
-      "clue": "Le faux site copie la page où l'on prouve son identité.",
+      "row": 0,
+      "col": 1,
+      "answer": "USER",
+      "clue": "Celui qui utilise un logiciel, souvent la cible des messages piégés.",
       "alt": [
-        "Vérifier que quelqu'un est bien qui il prétend être."
+        "___ name : l'identifiant qui accompagne le mot de passe."
       ],
-      "fact": "Un vrai service ne demande jamais de le faire depuis un lien reçu par message.",
-      "confusion": {
-        "with": "AUTORISATION",
-        "hint": "Ici, on vérifie qui tu es, pas ce que tu as le droit de faire."
-      }
+      "fact": "Former les personnes est une défense aussi utile que les outils."
     },
     {
       "number": 4,
       "dir": "across",
-      "row": 3,
-      "col": 0,
-      "answer": "CERTIFICAT",
-      "clue": "Délivré au domaine « banque-secure.co », il ne prouve pas que c'est ta banque.",
+      "row": 0,
+      "col": 6,
+      "answer": "MALWARE",
+      "clue": "Terme général pour tout programme hostile installé à votre insu.",
       "alt": [
-        "Document numérique qui lie une clé à un nom de domaine."
+        "Contraction anglaise de « malicious software »."
       ],
-      "fact": "Il dit à qui appartient le domaine, pas si on peut lui faire confiance."
+      "fact": "Il peut arriver par une pièce jointe, un site piégé ou une fausse mise à jour."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "across",
-      "row": 5,
+      "row": 2,
       "col": 0,
-      "answer": "SMISHING",
-      "clue": "Arnaque par SMS : « Votre colis est bloqué, payez 1,99 € ici ».",
+      "answer": "KEYLOGGER",
+      "clue": "Espion qui consigne chaque touche enfoncée pour voler vos identifiants.",
       "alt": [
-        "Le faux message, version texto."
+        "Il recopie votre saisie et l'envoie à l'attaquant."
       ],
-      "fact": "Le nom mêle SMS et phishing ; le lien mène presque toujours à un faux site de paiement."
+      "fact": "Un gestionnaire qui remplit à votre place réduit la frappe, sans protéger d'un poste infecté."
     },
     {
       "number": 9,
       "dir": "across",
-      "row": 8,
-      "col": 2,
-      "answer": "EXPEDITEUR",
-      "clue": "« service-client@banque-secure.co » : l'adresse de celui-ci est la première chose à lire.",
+      "row": 3,
+      "col": 8,
+      "answer": "EMAIL",
+      "clue": "Courrier électronique, principal canal des faux messages.",
       "alt": [
-        "Le nom affiché peut mentir : seule l'adresse complète de l'envoyeur compte."
+        "Adresse avec un @ ; son contenu et son expéditeur peuvent être falsifiés."
       ],
-      "fact": "Sans SPF, DKIM et DMARC côté domaine, n'importe qui peut écrire au nom d'un autre."
+      "fact": "Ray Tomlinson a choisi le signe @ en 1971."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "across",
-      "row": 11,
-      "col": 0,
-      "answer": "USURPATION",
-      "clue": "Se faire passer pour un autre : une banque, un collègue, un patron.",
+      "row": 5,
+      "col": 1,
+      "answer": "BROWSER",
+      "clue": "Application qui vous avertit avant d'ouvrir un site signalé comme trompeur.",
       "alt": [
-        "___ d'identité : le cœur de toute arnaque par faux message."
+        "C'est lui qui affiche la barre d'adresse et propose d'enregistrer vos secrets."
       ],
-      "fact": "La fraude au président joue là-dessus : un faux dirigeant exige un virement urgent."
+      "fact": "Les grands navigateurs comparent les adresses à des listes de sites piégés."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 13,
-      "col": 5,
-      "answer": "SIGNALER",
-      "clue": "Transférer le faux message au 33700 ou à Pharos plutôt que le supprimer.",
+      "row": 6,
+      "col": 9,
+      "answer": "PORT",
+      "clue": "Le 80 sert au web en clair, le 25 au courrier : qu'est-ce que ces numéros ?",
       "alt": [
-        "Le bon réflexe une fois l'arnaque repérée : prévenir pour protéger les autres."
+        "Numéro écrit après les deux-points dans `localhost:8080`."
       ],
-      "fact": "En entreprise, un signalement rapide permet de bloquer le message pour tous."
+      "fact": "Les numéros sous 1024 sont dits « bien connus » et réservés aux services standards."
     },
     {
-      "number": 14,
+      "number": 16,
       "dir": "across",
-      "row": 15,
-      "col": 3,
-      "answer": "INGENIERIE",
-      "clue": "___ sociale : manipuler les gens plutôt que les machines.",
+      "row": 8,
+      "col": 5,
+      "answer": "REUSE",
+      "clue": "Recycler un même mot de passe sur plusieurs services, une mauvaise habitude.",
       "alt": [
-        "Faire parler un humain coûte souvent moins cher que casser un système."
+        "Password ___ : ce qui permet à un pirate d'ouvrir d'autres comptes après une fuite."
       ],
-      "fact": "Kevin Mitnick a obtenu bien des accès par simple appel, en se faisant passer pour un collègue."
+      "fact": "Des robots testent automatiquement les couples fuités sur d'autres sites."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 11,
-      "answer": "URGENCE",
-      "clue": "« Votre compte sera bloqué dans 24 h » : la pression qui empêche de réfléchir.",
-      "alt": [
-        "Le levier préféré des arnaqueurs : agir vite, sans vérifier."
-      ],
-      "fact": "Une vraie banque ne demande jamais d'agir dans l'heure par un lien reçu."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 1,
-      "col": 3,
+      "number": 17,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
       "answer": "HTTPS",
       "clue": "Le cadenas qu'un faux site peut aussi afficher : chiffré ne veut pas dire honnête.",
       "alt": [
@@ -173,71 +145,299 @@
       "fact": "Les certificats gratuits ont rendu ce cadenas banal, faux sites compris."
     },
     {
+      "number": 19,
+      "dir": "across",
+      "row": 10,
+      "col": 6,
+      "answer": "SENDER",
+      "clue": "« service-client@banque-secure.co » : l'adresse de celui-ci est la première chose à lire.",
+      "alt": [
+        "Le nom affiché peut mentir : seule l'adresse complète de l'envoyeur compte."
+      ],
+      "fact": "Sans SPF, DKIM et DMARC côté domaine, n'importe qui peut écrire au nom d'un autre."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 3,
+      "answer": "SMISHING",
+      "clue": "Arnaque par SMS : « Votre colis est bloqué, payez 1,99 € ici ».",
+      "alt": [
+        "Le faux message, version texto."
+      ],
+      "fact": "Le nom mêle SMS et phishing ; le lien mène presque toujours à un faux site de paiement."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "HACKER",
+      "clue": "Personne qui s'introduit dans des systèmes en exploitant leurs faiblesses.",
+      "alt": [
+        "Silhouette à capuche des films ; en réalité, aussi des chercheurs salariés."
+      ],
+      "fact": "Kevin Mitnick, célèbre intrus, obtenait souvent ses accès par de simples appels."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 7,
+      "answer": "DOMAIN",
+      "clue": "Partie d'une adresse qui désigne le propriétaire, comme `exemple.fr`.",
+      "alt": [
+        "___ name : ce que l'escroc imite avec une lettre changée."
+      ],
+      "fact": "Des lettres d'un autre alphabet peuvent imiter à l'œil nu une adresse connue."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 1,
+      "answer": "KEY",
+      "clue": "Valeur secrète qui permet de chiffrer ou déchiffrer.",
+      "alt": [
+        "Public ___ : celle qu'on peut donner à tout le monde."
+      ],
+      "fact": "Le principe de Kerckhoffs : la sécurité doit reposer sur elle, pas sur le secret de la méthode."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 5,
+      "answer": "PASSCODE",
+      "clue": "Code, souvent numérique, qui déverrouille un téléphone.",
+      "alt": [
+        "Six chiffres à saisir quand l'empreinte n'est pas reconnue."
+      ],
+      "fact": "Passer de 4 à 6 chiffres multiplie par cent le nombre de possibilités."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 18,
+      "col": 6,
+      "answer": "HOTSPOT",
+      "clue": "Wi-Fi d'aéroport ou d'hôtel, à utiliser avec prudence pour sa banque.",
+      "alt": [
+        "Borne sans fil publique où un inconnu peut se trouver sur le même réseau."
+      ],
+      "fact": "Préférer la 4G de son téléphone évite bien des risques en déplacement."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "SPYWARE",
+      "clue": "Programme qui surveille l'utilisateur en secret et transmet ses informations.",
+      "alt": [
+        "Mouchard logiciel qui lit messages et positions sans prévenir."
+      ],
+      "fact": "Pegasus, un outil de ce type, a visé des téléphones de journalistes."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "answer": "ROOT",
+      "clue": "Super-utilisateur d'un système Linux, qui a tous les droits.",
+      "alt": [
+        "Son identifiant numérique est 0 et son invite finit par `#`."
+      ],
+      "fact": "Ubuntu désactive par défaut la connexion directe à ce compte."
+    },
+    {
       "number": 5,
       "dir": "down",
-      "row": 3,
-      "col": 5,
-      "answer": "FAILLE",
-      "clue": "L'humain pressé est souvent la plus exploitée.",
-      "alt": [
-        "Point faible dans lequel un attaquant s'engouffre."
-      ],
-      "fact": "On dit souvent que la plus grande se trouve entre la chaise et le clavier."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 7,
-      "col": 7,
-      "answer": "VISHING",
-      "clue": "Arnaque par appel vocal : un faux conseiller bancaire au téléphone.",
-      "alt": [
-        "Le faux message, version coup de fil."
-      ],
-      "fact": "Le numéro affiché peut être falsifié : rappeler soi-même le numéro officiel."
-    },
-    {
-      "number": 8,
-      "dir": "down",
-      "row": 7,
-      "col": 9,
-      "answer": "JETON",
-      "clue": "Le code à usage unique reçu par SMS : un faux conseiller le réclame au téléphone.",
-      "alt": [
-        "Petite valeur temporaire qui prouve un droit d'accès."
-      ],
-      "fact": "Ne jamais le dicter : aucun vrai conseiller n'en a besoin."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 10,
-      "col": 0,
-      "answer": "SURVOL",
-      "clue": "Passer la souris sur un lien sans cliquer, pour lire sa vraie adresse.",
-      "alt": [
-        "Le geste qui montre où mène vraiment « Cliquez ici »."
-      ],
-      "fact": "Sur téléphone, un appui long sur le lien fait la même chose."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 10,
-      "col": 12,
-      "answer": "LEURRE",
+      "row": 0,
+      "col": 8,
+      "answer": "LURE",
       "clue": "L'appât d'un faux message : un colis en attente, un remboursement, un gain.",
       "alt": [
         "Ce qui donne envie de cliquer, sans rien de vrai derrière."
       ],
       "fact": "Les plus efficaces collent à l'actualité : impôts, soldes, livraisons de fin d'année."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "EXPLOIT",
+      "clue": "Code qui profite d'une vulnérabilité précise pour attaquer.",
+      "alt": [
+        "Ce qu'un attaquant écrit une fois le bug trouvé, pour en tirer parti."
+      ],
+      "fact": "Publié avant le correctif, il est dit « zero-day »."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 2,
+      "col": 10,
+      "answer": "MACRO",
+      "clue": "Petit programme intégré à un document de bureautique, parfois malveillant.",
+      "alt": [
+        "Une facture Word qui réclame « Activer le contenu » veut lancer la sienne."
+      ],
+      "fact": "Depuis 2022, Office bloque par défaut celles des fichiers venus d'Internet."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "ERASURE",
+      "clue": "Suppression définitive d'informations, qu'un utilisateur peut réclamer.",
+      "alt": [
+        "Data ___ : à faire avant de revendre un vieux disque."
+      ],
+      "fact": "Vider la corbeille n'efface pas vraiment : les données restent souvent récupérables."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "SHARE",
+      "clue": "Partager un fichier ou une information : à faire seulement avec les bonnes personnes.",
+      "alt": [
+        "Bouton qui diffuse un document ; « tous avec le lien » ouvre très large."
+      ],
+      "fact": "Un lien public peut être transféré sans que vous le sachiez."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "PSEUDONYM",
+      "clue": "Nom d'emprunt ou identifiant qui masque l'identité réelle dans un fichier.",
+      "alt": [
+        "« Client 4821 » à la place de « Marie Martin » en est un."
+      ],
+      "fact": "Ces données restent personnelles au sens du RGPD, car on peut remonter à la personne."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 6,
+      "col": 11,
+      "answer": "REPORT",
+      "clue": "Transférer le faux message au 33700 ou à Pharos plutôt que le supprimer.",
+      "alt": [
+        "Le bon réflexe une fois l'arnaque repérée : prévenir pour protéger les autres."
+      ],
+      "fact": "En entreprise, un signalement rapide permet de bloquer le message pour tous."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 7,
+      "col": 1,
+      "answer": "CERT",
+      "clue": "Délivré au domaine « banque-secure.co », il ne prouve pas que c'est ta banque.",
+      "alt": [
+        "Document numérique qui lie une clé à un nom de domaine."
+      ],
+      "fact": "Il dit à qui appartient le domaine, pas si on peut lui faire confiance."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 10,
+      "col": 3,
+      "answer": "PASSKEY",
+      "clue": "Successeur du mot de passe, lié à un site et impossible à taper sur un faux.",
+      "alt": [
+        "Connexion FIDO : on valide avec son visage, rien à retenir."
+      ],
+      "fact": "Le secret privé n'est jamais envoyé au site : il signe seulement un défi."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 6,
+      "answer": "SMS",
+      "clue": "Texto : par ce canal arrivent de fausses amendes ou de faux colis.",
+      "alt": [
+        "Sigle de « Short Message Service »."
+      ],
+      "fact": "Sa limite de 160 caractères vient du peu de place disponible dans la signalisation mobile."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 1,
+      "answer": "CRACK",
+      "clue": "Parvenir à retrouver un mot de passe ou à casser une protection.",
+      "alt": [
+        "Version piratée d'un logiciel payant, souvent livrée avec un programme malveillant."
+      ],
+      "fact": "Un mot de passe de 8 lettres minuscules tombe très vite face à une carte graphique."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 12,
+      "answer": "CONSENT",
+      "clue": "Oui explicite, indispensable avant d'envoyer de la publicité par courriel.",
+      "alt": [
+        "« Cookie ___ » : la fenêtre qui demande votre permission."
+      ],
+      "fact": "Une case précochée ne vaut pas accord selon le RGPD."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 14,
+      "col": 5,
+      "answer": "RGPD",
+      "clue": "Sigle du texte qui donne aux Européens des droits sur leurs informations.",
+      "alt": [
+        "En anglais on dit GDPR ; en français, ce sigle."
+      ],
+      "fact": "Une amende peut atteindre 4 % du chiffre d'affaires mondial ou 20 millions d'euros."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 16,
+      "col": 7,
+      "answer": "SSO",
+      "clue": "Sigle de « Single Sign-On » : une authentification pour plusieurs services.",
+      "alt": [
+        "Le bouton « Se connecter avec le compte de l'entreprise » en est un exemple."
+      ],
+      "fact": "Pratique, mais ce compte unique doit être très bien protégé, idéalement par un second facteur."
+    },
+    {
+      "number": 29,
+      "dir": "down",
+      "row": 16,
+      "col": 10,
+      "answer": "OTP",
+      "clue": "Mot de passe à usage unique, à ne jamais dicter à quelqu'un au téléphone.",
+      "alt": [
+        "Jeton à six chiffres qui expire après environ trente secondes."
+      ],
+      "fact": "La norme TOTP, qui le calcule à partir de l'heure, est la RFC 6238."
     }
   ],
   "lock": {
-    "word": 0,
+    "word": 1,
     "keys": [
-      8,
-      7
+      17,
+      18
     ]
   }
 }

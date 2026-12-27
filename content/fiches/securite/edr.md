@@ -2,7 +2,7 @@
 mot: EDR
 titre: EDR
 niveau: 3
-voir_aussi: [ISOLER, SIEM, ANTIVIRUS]
+voir_aussi: [ISOLATE, SIEM, ANTIVIRUS]
 docs:
   - titre: ANSSI – Glossaire
     url: https://cyber.gouv.fr/glossaire
