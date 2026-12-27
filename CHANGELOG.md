@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- feat: Grids now start with a few letters in place, so you always have somewhere to begin: 10 words at level 1, 8 at level 2 and 5 at level 3 (fewer on the smallest grids)
 - feat: Promotion exams now grow with your grade: 16 to 20 words at first, then 24 to 28, 32, and 40 for the final one. Words cross each other more, more errors are allowed, and the clock follows the number of words
 - feat: All 15 SQL grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - fix: In a duel on a phone, the progress dots no longer touch each other on the biggest grids
