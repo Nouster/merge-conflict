@@ -402,6 +402,8 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     HEAP: ["poo-2-4", "tests-2-4"],
     SKIP: ["poo-2-5", "tests-1-2"],
     START: ["poo-2-5", "tests-1-2"],
+    // #615 POO en grilles croisées, réponses en anglais : le même mot sous l'angle du langage Java
+
   });
 });
 
