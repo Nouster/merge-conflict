@@ -5,25 +5,25 @@
   "grid": 5,
   "title": "Écrire le test d'abord",
   "branch": "test/avant",
-  "dense": true,
-  "width": 12,
-  "height": 17,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
     "answer": "TDD",
-    "clue": "Développement piloté par les tests : un test qui échoue, le code, puis le ménage.",
-    "fact": "Kent Beck l'a popularisé dans son livre « Test-Driven Development by Example » (2002).",
+    "clue": "Méthode : un test qui échoue, le code qui le fait passer, puis le nettoyage.",
+    "fact": "Kent Beck, qui l'a popularisé, dit l'avoir « redécouvert » : la pratique existait avant lui.",
     "cells": [
       [
-        5,
-        5
+        1,
+        10
       ],
       [
-        16,
-        6
+        17,
+        2
       ],
       [
-        10,
-        11
+        7,
+        4
       ]
     ]
   },
@@ -33,192 +33,384 @@
       "dir": "across",
       "row": 0,
       "col": 0,
-      "answer": "CLASSIQUE",
-      "clue": "École ___ (ou de Chicago) : le TDD qui vérifie surtout l'état, avec peu de mocks.",
+      "answer": "AUTOFIX",
+      "clue": "Correction qu'un linter applique lui-même au code, sans main humaine.",
       "alt": [
-        "Style de TDD qui préfère les vrais objets et vérifie les résultats."
+        "Règle ESLint marquée d'une clé à molette : l'outil sait réécrire le code fautif."
       ],
-      "fact": "Martin Fowler oppose ce style au style « mockiste » dans « Mocks Aren't Stubs »."
+      "fact": "Toutes les règles ne le permettent pas : l'outil ne devine pas l'intention du développeur."
     },
     {
-      "number": 5,
+      "number": 4,
       "dir": "across",
-      "row": 3,
-      "col": 3,
-      "answer": "OUTSIDEIN",
-      "clue": "Approche du TDD qui part de l'interface et descend vers les détails.",
+      "row": 1,
+      "col": 7,
+      "answer": "QUOTA",
+      "clue": "Volume d'appels alloué par une API sur une période, qu'un bouchon évite d'épuiser.",
       "alt": [
-        "On commence par le contrôleur et on simule ce qui n'existe pas encore."
+        "`{ \"error\": \"___ exceeded\" }` : réponse 429 à simuler en test."
       ],
-      "fact": "Elle utilise beaucoup de doublures pour les classes pas encore écrites."
+      "fact": "Simuler la réponse 429 permet de tester la reprise sans jamais atteindre la vraie limite."
     },
     {
       "number": 6,
       "dir": "across",
-      "row": 5,
-      "col": 3,
-      "answer": "KATA",
-      "clue": "Petit exercice de code refait souvent pour s'entraîner, comme FizzBuzz.",
+      "row": 2,
+      "col": 0,
+      "answer": "SUITES",
+      "clue": "Ligne du bilan Jest : « Test ___: 3 passed, 3 total », comptée par fichier.",
       "alt": [
-        "Entraînement court et répété, emprunté aux arts martiaux, pour pratiquer le TDD."
+        "Blocs que Playwright déclare avec `test.describe()`, au pluriel anglais."
       ],
-      "fact": "Le « Bowling Game » de Robert C. Martin est un des plus connus."
+      "fact": "Pour Jest, chaque fichier de test en est une, même sans aucun bloc `describe`."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 3,
+      "col": 5,
+      "answer": "UNSTABLE",
+      "clue": "Statut Jenkins d'un build abouti mais aux tests en échec, distinct de FAILURE.",
+      "alt": [
+        "`currentBuild.result = '___'` : build orange, et non rouge."
+      ],
+      "fact": "Le plugin JUnit de Jenkins marque ainsi le build dès qu'un test échoue, sans l'arrêter net."
     },
     {
       "number": 9,
       "dir": "across",
-      "row": 8,
-      "col": 4,
-      "answer": "FAIL",
-      "clue": "`___(\"à écrire\")` : un test qui échoue exprès, pour ne pas oublier un cas.",
+      "row": 4,
+      "col": 0,
+      "answer": "RESIDE",
+      "clue": "Verbe ArchUnit : « classes that ___ in a package », pour cibler par emplacement.",
       "alt": [
-        "Méthode de JUnit qui fait échouer un test à coup sûr."
+        "`classes().that().___InAPackage(\"..service..\")`"
       ],
-      "fact": "Certains la mettent dans une liste de tests à écrire, pour garder le fil."
+      "fact": "Avec ArchUnit, une règle d'architecture devient un test : une dépendance interdite casse le build."
     },
     {
-      "number": 11,
+      "number": 10,
       "dir": "across",
-      "row": 10,
-      "col": 2,
-      "answer": "ROUGE",
-      "clue": "Première étape du cycle : écrire un test qui échoue, pour la bonne raison.",
+      "row": 5,
+      "col": 6,
+      "answer": "FALSE",
+      "clue": "Valeur que rend par défaut un mock Mockito pour une méthode de type `boolean`.",
       "alt": [
-        "On s'assure d'abord que le nouveau test échoue, avant d'écrire le code."
+        "`expect(isAdult(12)).toBe(___);`"
       ],
-      "fact": "Un test qui passe tout de suite ne prouve pas qu'il teste quelque chose."
+      "fact": "Un mock non programmé répond sans se plaindre : `0`, `null`, collection vide ou booléen négatif."
     },
     {
       "number": 12,
       "dir": "across",
-      "row": 10,
-      "col": 8,
-      "answer": "ATDD",
-      "clue": "Variante du TDD où l'on écrit d'abord un test d'acceptation, avec le client.",
+      "row": 6,
+      "col": 0,
+      "answer": "SINK",
+      "clue": "Destination finale d'un flux de logs, qu'un test remplace par une liste en mémoire.",
       "alt": [
-        "Sigle : développement piloté par les tests d'acceptation."
+        "À l'opposé d'une source : point d'arrivée des données en Kafka Connect ou Flink."
       ],
-      "fact": "Elle forme une double boucle : un test d'acceptation dehors, des tests unitaires dedans."
+      "fact": "Capturer les logs en mémoire permet de vérifier une alerte sans relire un fichier."
     },
     {
-      "number": 14,
+      "number": 17,
+      "dir": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "ATOMIC",
+      "clue": "Se dit d'une opération indivisible : aucun thread ne la voit à moitié faite.",
+      "alt": [
+        "`___Integer compteur = new ___Integer();`"
+      ],
+      "fact": "`i++` cache trois étapes (lire, ajouter, écrire) : deux threads peuvent perdre une mise à jour."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 10,
+      "col": 1,
+      "answer": "TRIAGE",
+      "clue": "Revue des bugs signalés pour fixer priorité et responsable, avant de corriger.",
+      "alt": [
+        "Rôle GitHub « ___ » : gérer issues et pull requests sans pouvoir pousser de code."
+      ],
+      "fact": "Le mot vient de la médecine d'urgence : on traite d'abord selon la gravité, pas l'arrivée."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 6,
+      "answer": "REPORTS",
+      "clue": "Dossier `target/surefire-___` où Maven écrit les résultats des tests.",
+      "alt": [
+        "`build/___/tests/test/index.html` : le bilan HTML produit par Gradle."
+      ],
+      "fact": "Le format XML de JUnit est devenu la langue commune : la plupart des serveurs de CI le lisent."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "MESSAGE",
+      "clue": "Texte facultatif en dernier argument d'`assertEquals`, montré seulement en cas d'échec.",
+      "alt": [
+        "`expect(error.___).toBe('Panier vide');`"
+      ],
+      "fact": "JUnit 5 accepte un `Supplier<String>` : le texte n'est alors construit que si le test échoue."
+    },
+    {
+      "number": 22,
       "dir": "across",
       "row": 13,
-      "col": 4,
-      "answer": "VERT",
-      "clue": "Deuxième étape : le code le plus simple qui fait passer le test, même maladroit.",
+      "col": 6,
+      "answer": "DESIGN",
+      "clue": "Conception du code, que l'écriture préalable des tests fait émerger et simplifie.",
       "alt": [
-        "Étape où l'on cherche à faire passer le test, sans viser l'élégance."
+        "« ___ pattern » : solution de conception réutilisable, comme Strategy."
       ],
-      "fact": "La propreté vient juste après, une fois le test passé."
+      "fact": "Un code pénible à tester signale souvent trop de dépendances : le test sert de premier utilisateur."
     },
     {
-      "number": 15,
+      "number": 23,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "STYLE",
+      "clue": "Conventions d'écriture (retraits, accolades) sans effet sur le comportement du code.",
+      "alt": [
+        "`<p ___=\"color: red\">` : mise en forme posée sur un seul élément."
+      ],
+      "fact": "Confier la forme à un outil évite d'en débattre en revue : on y parle alors de conception."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 15,
+      "col": 8,
+      "answer": "BYTES",
+      "clue": "Unités de 8 bits que l'on compare pour vérifier deux fichiers binaires.",
+      "alt": [
+        "Playwright Python : `def screenshot(...) -> ___` rend l'image brute."
+      ],
+      "fact": "Depuis Java 12, `Files.mismatch` donne la position de la première différence entre deux fichiers."
+    },
+    {
+      "number": 27,
       "dir": "across",
       "row": 16,
       "col": 3,
-      "answer": "LONDRES",
-      "clue": "École de ___ : le TDD avec beaucoup de mocks, qui vérifie les échanges entre objets.",
+      "answer": "TREE",
+      "clue": "Hiérarchie d'éléments d'une page : « accessibility ___ », lue par les localisateurs.",
       "alt": [
-        "Ville qui donne son nom au style de TDD « mockiste »."
+        "`--details=___` : la console JUnit dessine classes et méthodes en hiérarchie."
       ],
-      "fact": "Son livre de référence est « Growing Object-Oriented Software, Guided by Tests » (2009)."
+      "fact": "Un localisateur par rôle suit ce que perçoit un lecteur d'écran, pas la structure des `div`."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 17,
+      "col": 1,
+      "answer": "ODC",
+      "clue": "Classification d'IBM : chaque défaut reçoit un type et un déclencheur.",
+      "alt": [
+        "Méthode « orthogonale » de Chillarege : la répartition des bugs juge le processus."
+      ],
+      "fact": "Son « déclencheur » note ce qui a fait surgir le défaut, ce qui montre les trous des tests."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 18,
+      "col": 3,
+      "answer": "HEADLESS",
+      "clue": "Mode d'un navigateur sans fenêtre visible, courant sur un serveur de CI.",
+      "alt": [
+        "`chromium.launch({ ___: false })` : voir le navigateur pendant le débogage."
+      ],
+      "fact": "Playwright lance les navigateurs sans fenêtre par défaut ; l'option `--headed` l'affiche."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
       "col": 0,
-      "answer": "CONCEPTION",
-      "clue": "Le TDD l'oriente : écrire le test d'abord montre si une classe est facile à utiliser.",
+      "answer": "ASSERTSAME",
+      "clue": "Vérification JUnit qui exige la même référence (`==`), et non un simple `equals`.",
       "alt": [
-        "Manière d'organiser les classes, guidée par les tests qu'on écrit avant."
+        "`___(Config.instance(), Config.instance()); // singleton`"
       ],
-      "fact": "Un test difficile à écrire signale souvent une classe mal découpée."
+      "fact": "Deux `new String(\"a\")` sont égaux pour `equals` et pourtant distincts en mémoire."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 8,
-      "answer": "EVIDENTE",
-      "clue": "Implémentation ___ : on écrit directement le vrai code quand on le connaît.",
+      "col": 5,
+      "answer": "ISSUE",
+      "clue": "Fiche GitHub qui décrit un défaut et ses étapes, avant tout correctif.",
       "alt": [
-        "Se dit d'une solution assez simple pour être écrite d'un coup, sans petits pas."
+        "`@___(\"BUG-42\")` : avec JUnit Pioneer, relie un test à son ticket."
       ],
-      "fact": "Si le test échoue quand même, on revient à des pas plus petits."
+      "fact": "Écrire `Closes #42` dans une pull request ferme le ticket à la fusion dans la branche par défaut."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
       "col": 10,
-      "answer": "MINIMAL",
-      "clue": "Le code écrit à l'étape verte doit l'être : juste assez pour passer le test.",
+      "answer": "STABLE",
+      "clue": "Qualifie un test au même verdict à chaque exécution, à l'opposé d'un test flaky.",
       "alt": [
-        "Se dit d'un code qui fait le strict nécessaire, rien de plus."
+        "Playwright attend qu'un élément soit « ___ », donc immobile, avant de cliquer."
       ],
-      "fact": "Ce qui n'est pas demandé par un test n'est pas encore écrit."
+      "fact": "Pour Playwright, un élément immobile garde la même boîte pendant deux images d'animation."
     },
     {
-      "number": 4,
+      "number": 5,
       "dir": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "MOCK",
-      "clue": "Il remplace une classe pas encore écrite et vérifie qu'on l'appelle comme prévu.",
+      "row": 1,
+      "col": 8,
+      "answer": "UNTIL",
+      "clue": "Mot d'Awaitility suivi de la condition à relire jusqu'à ce qu'elle soit vraie.",
       "alt": [
-        "Remplaçant qui enregistre ses appels pour que le test les vérifie."
+        "`await().atMost(5, SECONDS).___(() -> inbox.size() == 1);`"
       ],
-      "fact": "En TDD « outside-in », il remplace les classes qu'on n'a pas encore écrites."
+      "fact": "Contrairement à une pause fixe, cette attente s'arrête dès que la condition est remplie."
     },
     {
       "number": 7,
       "dir": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "THINK",
+      "clue": "« ___ time » : pause d'un utilisateur virtuel entre deux actions, en test de charge.",
+      "alt": [
+        "Cette durée de réflexion simulée par `sleep()` dans un script k6 : « ___ time »."
+      ],
+      "fact": "Sans ces pauses, cent utilisateurs virtuels frappent bien plus fort que cent vraies personnes."
+    },
+    {
+      "number": 11,
+      "dir": "down",
       "row": 5,
-      "col": 5,
-      "answer": "TRIANGULER",
-      "clue": "Ajouter un deuxième exemple pour forcer un code général au lieu d'une valeur en dur.",
-      "alt": [
-        "Écrire un autre cas qui casse la solution trop facile, pour faire émerger la vraie règle."
-      ],
-      "fact": "Avec un seul exemple, `return 4;` suffit ; avec deux, il faut vraiment calculer."
-    },
-    {
-      "number": 8,
-      "dir": "down",
-      "row": 6,
-      "col": 2,
-      "answer": "ASSERTION",
-      "clue": "En TDD, on l'écrit souvent en premier, puis on remonte vers la préparation.",
-      "alt": [
-        "La ligne qui dit ce qu'on attend : le cœur de chaque nouveau test."
-      ],
-      "fact": "Kent Beck conseille de commencer un test par elle : on sait où on va."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 8,
       "col": 9,
-      "answer": "PETITSPAS",
-      "clue": "Avancer à ___ : un test, quelques lignes, on relance, et on recommence.",
+      "answer": "SYNC",
+      "clue": "Suffixe des méthodes Node qui bloquent jusqu'au résultat, sans promesse à attendre.",
       "alt": [
-        "Rythme du TDD : des changements minuscules, vérifiés un par un."
+        "`const data = fs.readFile___('panier.json');`"
       ],
-      "fact": "Quand on se perd, on annule le dernier changement et on refait un pas plus petit."
+      "fact": "Pratique dans un script de préparation de tests, ce blocage fige tout un serveur en production."
     },
     {
       "number": 13,
       "dir": "down",
-      "row": 11,
-      "col": 7,
-      "answer": "RETOUR",
-      "clue": "Ce que donne le TDD toutes les deux minutes : on sait tout de suite si ça marche.",
+      "row": 6,
+      "col": 2,
+      "answer": "NEVER",
+      "clue": "Mode de vérification Mockito : la méthode ne doit avoir reçu aucun appel.",
       "alt": [
-        "Information rapide sur l'effet d'un changement, ce que les tests fournissent sans cesse."
+        "`verify(banque, ___()).debiter(anyInt());`"
       ],
-      "fact": "Plus la boucle est courte, plus une erreur est facile à retrouver."
+      "fact": "Il équivaut à `times(0)`, mais dit l'intention en un mot."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 6,
+      "col": 11,
+      "answer": "ACCEPTANCE",
+      "clue": "Niveau de test qui juge le besoin métier, avec des critères fixés avec le client.",
+      "alt": [
+        "UAT : « User ___ Testing », la recette menée par les utilisateurs."
+      ],
+      "fact": "Un code peut réussir tous ses tests unitaires et rater le besoin : ils ne posent pas la même question."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 7,
+      "col": 4,
+      "answer": "DATABASE",
+      "clue": "Stockage persistant qu'un test unitaire remplace et qu'un test d'intégration sollicite.",
+      "alt": [
+        "`spring.test.___.replace=none` : garder la vraie source de données en test."
+      ],
+      "fact": "H2 en mémoire n'imite pas tout PostgreSQL : une requête verte en test peut échouer en production."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 7,
+      "col": 6,
+      "answer": "COVERED",
+      "clue": "Dans un rapport JaCoCo, se dit d'une ligne exécutée, à l'opposé de « missed ».",
+      "alt": [
+        "`<counter type=\"LINE\" missed=\"3\" ___=\"42\"/>`"
+      ],
+      "fact": "Une ligne exécutée n'est pas forcément vérifiée : un test sans assertion colore aussi en vert."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 10,
+      "col": 1,
+      "answer": "THENTHROW",
+      "clue": "Programme un mock Mockito pour qu'il lève une exception au lieu de rendre une valeur.",
+      "alt": [
+        "`when(api.lire()).___(new IOException());`"
+      ],
+      "fact": "Mockito refuse une exception vérifiée que la signature de la méthode ne déclare pas."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 9,
+      "answer": "NOTIFY",
+      "clue": "En Java, réveille un seul thread en attente sur un moniteur, et non tous.",
+      "alt": [
+        "`synchronized (verrou) { verrou.___(); }`"
+      ],
+      "fact": "Appelée hors d'un bloc `synchronized` sur le même objet, cette méthode lève une exception."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 14,
+      "col": 3,
+      "answer": "LATCH",
+      "clue": "Barrière à compte à rebours : le test attend qu'elle tombe à zéro, sans `sleep`.",
+      "alt": [
+        "Loquet à usage unique : ouvert par `countDown()`, il ne se referme jamais."
+      ],
+      "fact": "Toujours attendre avec un délai maximal : sinon un thread en panne bloque toute la suite."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 15,
+      "col": 10,
+      "answer": "TAGS",
+      "clue": "Étiquettes JUnit qui permettent de ne lancer qu'une famille de tests.",
+      "alt": [
+        "Cucumber : `@smoke`, `@wip` posés sur un scénario pour le filtrer."
+      ],
+      "fact": "Maven Surefire filtre ces étiquettes avec `groups` et `excludedGroups`."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 16,
+      "col": 6,
+      "answer": "END",
+      "clue": "Complète « ___-to-___ » : le test qui traverse l'application d'un bout à l'autre.",
+      "alt": [
+        "Node : `res.___()` clôt la réponse d'un faux serveur HTTP de test."
+      ],
+      "fact": "Un scénario de bout en bout est lent et fragile : la pyramide des tests en recommande peu."
     }
   ]
 }

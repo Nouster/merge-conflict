@@ -2,7 +2,7 @@
 mot: STRICT
 titre: Mode strict (Mockito)
 niveau: 2
-voir_aussi: [STUB, MOCKITO, THENRETURN]
+voir_aussi: [STUB, MOCKITO]
 docs:
   - titre: Mockito – Strictness
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/quality/Strictness.html

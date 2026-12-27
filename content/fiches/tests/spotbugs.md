@@ -2,7 +2,7 @@
 mot: SPOTBUGS
 titre: SpotBugs
 niveau: 3
-voir_aussi: [ANALYSE, PMD, BUG]
+voir_aussi: [ANALYSE, PMD]
 docs:
   - titre: SpotBugs – Documentation
     url: https://spotbugs.readthedocs.io/en/latest/
