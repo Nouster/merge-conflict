@@ -7,9 +7,9 @@ import { THEMES } from "./config";
 import { GRADE_DEFS, LAST, gradeIndex, legacyGrade, thresholds, version, versionText } from "./careercore";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
-import { fichesOf } from "./fiche";
+import { ficheExists, fichesOf } from "./fiche";
 import { reducedMotion } from "./fx";
-import { isNotionFound } from "./notions";
+import { isNotionFound, unlockedNotions } from "./notions";
 import { sound } from "./audio";
 import { HOTFIX_GRADE } from "./hotfixcore";
 import { markMet } from "./onboarding";
@@ -94,9 +94,39 @@ function reasonFor(i: number, s: GradeState) {
 
 /** #272 Version au début d'une grille, pour la ligne « release vA → vB » de l'écran de fin. */
 let gridStartVersion: string | null = null;
-export const markGridStart = () => {
+export const markGridStart = (gridId: string, theme: string) => {
   gridStartVersion = gradeState().version;
+  // #661 Ce qui était déjà appris au début : gardé avec la grille, pour qu'une reprise montre tous ses mots
+  if (readStart()?.id === gridId) return;
+  try {
+    localStorage.setItem(XP_KEY, JSON.stringify({ id: gridId, n: unlockedNotions(theme).length }));
+  } catch {
+    /* navigation privée */
+  }
 };
+
+const XP_KEY = IS_DEVELOP ? "merge-conflict:develop:xp-start:v1" : "merge-conflict:xp-start:v1";
+
+function readStart(): { id: string; n: number } | null {
+  try {
+    return JSON.parse(localStorage.getItem(XP_KEY) ?? "null") as { id: string; n: number } | null;
+  } catch {
+    return null;
+  }
+}
+
+/** #661 Les notions apprises pendant la grille (branches ouvertes, avec fiche). À appeler une fois, à la fin. */
+export function takeGridNotions(gridId: string, theme: string): string[] {
+  const start = readStart();
+  if (start?.id !== gridId) return [];
+  try {
+    localStorage.removeItem(XP_KEY);
+  } catch {
+    /* navigation privée */
+  }
+  if (!THEMES.some((t) => t.id === theme && t.available)) return [];
+  return unlockedNotions(theme).slice(start.n).filter((m) => ficheExists(theme, m));
+}
 /** La version a bougé depuis le début de la grille : { from, to }, sinon null. À appeler une fois, à la fin. */
 export function takeVersionBump(): { from: string; to: string } | null {
   const to = gradeState().version;
@@ -129,6 +159,11 @@ function setSeen(i: number) {
 export function resetGrade() {
   setSeen(-1);
   resetGradeBar();
+  try {
+    localStorage.removeItem(XP_KEY);
+  } catch {
+    /* navigation privée */
+  }
 }
 
 /** Première visite avec cette fonction : le grade déjà atteint compte comme vu (pas de promotion rejouée). */
