@@ -64,7 +64,7 @@ test("fin de grille : plus de bloc « fiches à tester » (#362), les fiches se 
   await guessMystery(page, g.mystery.answer);
   for (const w of ordered(g)) await solveWord(page, g, w);
   const end = page.locator("dialog.end");
-  await expect(end.locator(".end-notions")).toBeVisible({ timeout: 15000 });
+  await expect(end.getByRole("button", { name: /^Rejouer/ })).toBeVisible({ timeout: 15000 });
   await expect(end.locator(".defi-cta")).toHaveCount(0);
 });
 

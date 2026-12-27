@@ -67,8 +67,8 @@ export function hasToTest(theme?: string): boolean {
   return branches().some((t) => (!theme || t.id === theme) && quizable(t.id, foundOf(t.id)).some((f) => canAnswer(s, cardKey(t.id, f.mot))));
 }
 
-/** La page Notions s'ouvrira sur cette branche (lien de fin de partie). */
-export function saveBranch(id: string) {
+/** La dernière branche regardée, rouverte à la prochaine visite. */
+function saveBranch(id: string) {
   try {
     localStorage.setItem(BRANCH_KEY, id);
   } catch {
@@ -575,7 +575,7 @@ export function notionsPage(): HTMLElement {
         h(
           "ul",
           { class: "np-stages" },
-          ...items.map((q) => h("li", {}, h("button", { class: "np-stage", type: "button", "aria-label": `${q.f.titre}, ${q.ok ? "testée" : "à revoir"}, lire la fiche`, onclick: () => read(branch.id, q.f.mot) }, resultRound(q), h("span", {}, q.f.titre), h("span", { class: "np-chev", "aria-hidden": "true" }, "›")))),
+          ...items.map((q) => h("li", {}, h("div", { class: "np-stage" }, resultRound(q), h("span", {}, q.f.titre, h("span", { class: "sr-only" }, q.ok ? ", testée" : ", à revoir"))))),
         ),
       ],
       [gauge(), termButton("git push", "", "git push : valider les notions testées", () => void push(), { go: true, typed: false })],

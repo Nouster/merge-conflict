@@ -14,6 +14,7 @@ test("5 dernières notions, feuille ouverte puis fermée, fiche, compteur avec u
   const rows = page.locator(".cl-commit");
   await expect(rows).toHaveCount(5);
   await expect(rows.first()).toContainText("PUBLIC");
+  await expect(rows.first().locator(".gitshow")).toHaveText("git show");
   await expect(page.locator(".cl-boss.next")).toContainText("notions");
   const sheet = page.locator(".word-sheet");
   await rows.first().click();

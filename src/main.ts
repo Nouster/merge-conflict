@@ -16,7 +16,7 @@ import { COMMIT, IS_DEVELOP } from "./env";
 import { playIntro, shouldPlayIntro } from "./intro";
 import { sound } from "./audio";
 import { Game } from "./game";
-import { ficheExists, fichesOf } from "./fiche";
+import { fichesOf } from "./fiche";
 import { releaseDefis } from "./defis";
 import { nextCounter, nextTarget } from "./endcore";
 import { endPage } from "./endscreen";
@@ -31,7 +31,7 @@ import { canPlayLevel } from "./testmode";
 import { testGameBar } from "./testpanel";
 import { patchNotesBanner, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
-import { hasToTest, notionsPage, saveBranch } from "./notionspage";
+import { hasToTest, notionsPage } from "./notionspage";
 import { notionsButton } from "./notionsbutton";
 import { ensureStickersSeen, nextBadgeLine } from "./badges";
 import { xpCard, xpScreen, xpSequenceOff } from "./xpscreen";
@@ -596,8 +596,6 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
   const clientId = sent?.clientId;
   const challenge = clientId && !duelCode ? duelButton({ clientId, score: r.score, text: challengeText(r.score, theme?.short ?? grid.theme, grid.level), out: duelOut }) : null;
   challenge?.classList.add("end-challenge");
-  const fresh = [...grid.words.map((w) => w.answer), grid.mystery.answer]
-    .filter((m, i, a) => a.indexOf(m) === i && ficheExists(grid.theme, m) && isNotionUnlocked(grid.theme, m));
   const page = endPage({
     grid,
     result: r,
@@ -615,7 +613,6 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
       page.el.querySelector<HTMLElement>(".end-main")?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }),
-    notions: { fresh: fresh.length, open: () => saveBranch(grid.theme) },
   });
   const show = () => {
     // #661 La carrière repliée en carte, avec ou sans nouvelle notion : on voit toujours où on en est
