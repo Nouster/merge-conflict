@@ -2,7 +2,7 @@
 mot: ORACLE
 titre: Oracle de test
 niveau: 3
-voir_aussi: [ATTENDU, PROPERTY, GOLDEN]
+voir_aussi: [PROPERTY, GOLDEN]
 docs:
   - titre: Wikipédia – Test oracle
     url: https://en.wikipedia.org/wiki/Test_oracle

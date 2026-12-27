@@ -1,8 +1,8 @@
 ---
 mot: FIXTURE
 titre: Fixture
-niveau: 2
-voir_aussi: [STUB, PARAMETRE, ISOLATION]
+niveau: 3
+voir_aussi: [STUB, ISOLATION]
 docs:
   - titre: JUnit 5 User Guide – Test Instance Lifecycle
     url: https://docs.junit.org/5.13.0/user-guide/#writing-tests-test-instance-lifecycle

@@ -1,7 +1,7 @@
 ---
 mot: SMOKE
 titre: Smoke test
-niveau: 3
+niveau: 2
 voir_aussi: [INTEGRATION, PYRAMIDE, CHARGE]
 docs:
   - titre: Wikipédia – Smoke testing
