@@ -182,6 +182,8 @@ export class Game {
   private cells = new Map<string, Cell>();
   private words: WordState[] = [];
   private current = { word: 0, cell: "" };
+  /** #653 Paire de mots gardée dans le sélecteur de sens après un toucher ; tout autre changement de sélection l'oublie. */
+  private sensePair: { words: number[]; word: number } | null = null;
 
   private score = 0;
   private streak = 0;
@@ -1074,6 +1076,7 @@ export class Game {
       this.closeMerge();
       if (this.current.cell === key) return;
     }
+    this.sensePair = null;
     const cell = this.cells.get(key)!;
     const cur = this.words[this.current.word];
     if (this.current.cell === key && cell.words.length > 1) {
@@ -1093,6 +1096,7 @@ export class Game {
 
   private selectWord(i: number, cellKey?: string) {
     const w = this.words[i];
+    this.sensePair = null;
     this.current.word = i;
     this.current.cell = cellKey ?? w.cells.find((c) => !this.isLocked(c) && !this.cells.get(c)!.value) ?? w.cells.find((c) => !this.isLocked(c)) ?? w.cells[0];
     this.paintSelection();
@@ -1123,9 +1127,14 @@ export class Game {
     const shown = order ? this.words[order[this.clueAt]] : w;
     for (const word of this.words) word.clueEl?.classList.toggle("active", word.index === shown.index);
     const clue = order && shown.solved ? `<s class="muted">${clueHtml(shown.clue)}</s>` : clueHtml(shown.clue);
-    if (!this.lock?.select(w)) this.clueBar.innerHTML = this.hotfix
-      ? `<span class="n">${order ? this.clueLetter(this.clueAt) : this.wordLabel(w)}</span> <span class="hf-clue"><span class="hf-th" style="--c: ${themeColor(shown.theme)}">${escapeHtml(shown.theme)}</span>${clue}</span>`
-      : `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clueHtml(w.clue)}`;
+    const focused = this.clueBar.contains(document.activeElement);
+    if (!this.lock?.select(w)) {
+      this.clueBar.innerHTML = this.hotfix
+        ? `<span class="n">${order ? this.clueLetter(this.clueAt) : this.wordLabel(w)}</span> <span class="hf-clue"><span class="hf-th" style="--c: ${themeColor(shown.theme)}">${escapeHtml(shown.theme)}</span>${clue}</span>`
+        : `<span class="n">${w.number}${w.dir === "across" ? "→" : "↓"}</span> ${clueHtml(w.clue)}`;
+      if (!this.hotfix) this.paintSense(w);
+      if (focused) this.clueBar.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    }
     this.refreshValidate();
     this.keepCellVisible();
     // On fait défiler la liste des définitions seulement quand elle a sa propre barre de défilement (écran large),
@@ -1138,6 +1147,46 @@ export class Game {
         side.scrollTop = top - side.clientHeight / 3;
     }
     this.refreshCascade();
+  }
+
+  /** #653 Sur un croisement, le numéro de la définition devient un sélecteur « 1→ | 2↓ ». */
+  private paintSense(w: WordState) {
+    if (this.sensePair?.word !== w.index) this.sensePair = null;
+    const pair = this.sensePair?.words ?? this.cells.get(this.current.cell)!.words;
+    if (pair.length < 2) return;
+    const tabs = [...pair]
+      .sort((a, b) => Number(this.words[a].dir === "down") - Number(this.words[b].dir === "down"))
+      .map((i) => {
+        const word = this.words[i];
+        const down = word.dir === "down";
+        // hors-modele: onglet de sens, traité comme les onglets (docs/boutons.md)
+        return h("button", {
+          type: "button",
+          class: "sense-tab",
+          "aria-pressed": String(i === w.index),
+          "aria-label": `Mot ${word.number} ${down ? "vertical" : "horizontal"}`,
+          onmousedown: (e: Event) => e.preventDefault(), // le clavier physique reste à la grille (Entrée, Espace)
+          onclick: () => this.pickSense(pair, i),
+        }, `${word.number}${down ? "↓" : "→"}`);
+      });
+    this.clueBar.querySelector(".n")!.remove();
+    this.clueBar.replaceChildren(
+      h("span", { class: "sense", role: "group", "aria-label": "Sens de lecture" }, ...tabs),
+      h("span", { class: "sense-clue" }, ...this.clueBar.childNodes),
+    );
+  }
+
+  /** Curseur sur la première case vide ou fausse du mot choisi ; sinon il reste s'il est dans ce mot. N'ouvre pas la fiche. */
+  private pickSense(pair: number[], i: number) {
+    const word = this.words[i];
+    const free = word.cells.find((key) => {
+      const cell = this.cells.get(key)!;
+      return !cell.value || cell.state === "wrong";
+    });
+    this.sensePair = { words: pair, word: i };
+    this.current.word = i;
+    this.current.cell = free ?? (word.cells.includes(this.current.cell) ? this.current.cell : word.cells[0]);
+    this.paintSelection();
   }
 
   /** « 3→ » ; sans numéro quand les définitions ne sont plus reliées aux cases (#550). */
@@ -1204,7 +1253,7 @@ export class Game {
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const key = e.key;
-    if ((key === "Enter" || key === " ") && t?.closest?.(".lw-keys")) return; // le bouton d'un mot clé fait son travail
+    if ((key === "Enter" || key === " ") && t?.closest?.(".lw-keys, .sense")) return; // le bouton d'un mot clé ou de sens fait son travail
     if (this.merging) return this.mergeKey(e);
     if (this.debug.isOpen) {
       // Panneau ouvert : Entrée, Espace et Tab servent à y choisir ; toute autre touche le ferme et reprend la saisie
@@ -1245,6 +1294,7 @@ export class Game {
       const next = this.cells.get(k(r, c));
       if (next) {
         const wi = next.words.find((i) => this.words[i].dir === dir) ?? next.words[0];
+        this.sensePair = null;
         this.current = { word: wi, cell: next.key };
         return this.paintSelection();
       }
