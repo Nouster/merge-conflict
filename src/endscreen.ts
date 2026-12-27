@@ -1,14 +1,14 @@
 // #514 Écran de fin « le pipeline » : la carte du run (les 3 checks en pastilles reliées, le score, la grille suivante),
-// puis « Défier un ami » et trois tuiles. Même langage visuel que la page Notions.
+// puis « Défier un ami » et les tuiles. Même langage visuel que la page Notions.
 import { avatarVersion, screenBar } from "./appbar";
 import { sound } from "./audio";
 import { button } from "./button";
 import { checksLabel } from "./checks";
 import { h } from "./dom";
-import { checkDots, maxErrors, notionsLinkText, notionsTileText } from "./endcore";
+import { checkDots, maxErrors } from "./endcore";
 import { reducedMotion } from "./fx";
 import { muteButton } from "./mute";
-import { DECK, ENTER, roundEl } from "./notionspanel";
+import { ENTER, roundEl } from "./notionspanel";
 import { octicon } from "./octicons";
 import { fmtNumber } from "./runcore";
 import type { Grid, Result } from "./types";
@@ -45,7 +45,6 @@ export interface EndPage {
   replay: () => void;
   /** #611 « ‹ » : revoir la grille remplie. */
   review: () => void;
-  notions: { fresh: number; open: () => void };
 }
 
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
@@ -156,11 +155,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
     sound.sfx("type");
     o.replay();
   });
-  const notions = tile("end-notions", DECK, notionsTileText(o.notions.fresh), { href: "#/notions", ...(o.notions.fresh ? { "aria-label": notionsLinkText(o.notions.fresh) } : {}) });
-  if (o.notions.fresh) notions.append(h("i", { class: "dot", "aria-hidden": "true" }));
-  notions.addEventListener("click", () => o.notions.open());
-
-  const side = h("div", { class: "end-side" }, o.challenge, h("div", { class: "end-tiles" }, rank, replay, notions), home);
+  const side = h("div", { class: "end-side" }, o.challenge, h("div", { class: "end-tiles" }, rank, replay), home);
   // Le focus reste sur la page à l'ouverture : pas d'anneau sur « ‹ », et ↵ ne passe pas l'écran par accident
   const main = h("main", { class: "end-main", tabindex: "-1", autofocus: "" }, card, side);
   const el = h("dialog", { class: "end", "aria-label": `Fin de partie : ${grid.title}` }, bar, main) as HTMLDialogElement;
