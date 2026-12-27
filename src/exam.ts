@@ -362,10 +362,9 @@ export class ExamRun {
     const row = (w: { answer: string; theme: string }) =>
       h(
         "button",
-        { class: "hf-pmr exam-w", type: "button", "aria-label": `${w.answer} : voir la fiche`, onclick: () => openFiche(w.theme, w.answer, { force: true, hotfix: true }) },
+        { class: "hf-pmr exam-w", type: "button", "aria-label": `git show ${w.answer} : voir la fiche`, onclick: () => openFiche(w.theme, w.answer, { force: true, hotfix: true }) },
         h("span", { class: "hf-dot", style: `--c: ${themeColor(w.theme)}`, "aria-hidden": "true" }),
-        h("span", { class: "hf-pmc" }, h("b", {}, w.answer), h("span", { class: "muted", html: clueHtml(this.grid.words.find((x) => x.answer === w.answer)!.clue) })),
-        h("span", { class: "muted", "aria-hidden": "true" }, "›"),
+        h("span", { class: "hf-pmc" }, h("span", { class: "exam-wt" }, h("b", {}, w.answer), h("span", { class: "gitshow" }, "git show")), h("span", { class: "muted", html: clueHtml(this.grid.words.find((x) => x.answer === w.answer)!.clue) })),
       );
     examDialog("reverted", `Examen ${g.name} refusé`, go.el, [
       h("div", { class: "hf-prh" }, badge("reverted", "x", "Changes requested"), h("strong", { class: "hf-prt" }, `Examen ${g.name}`)),

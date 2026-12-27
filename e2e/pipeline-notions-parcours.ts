@@ -117,9 +117,10 @@ export function pipelineTests() {
     await expect(page.locator(".np-card")).not.toContainText("2/5");
     await expect(page.locator(".np-stages .np-round.ok")).toHaveCount(2);
     await gauge(page, 0); // valeur d'avant le push
-    await page.getByRole("button", { name: `${b}, à revoir, lire la fiche` }).click();
-    await expect(page.locator(".fiche-panel h2")).toHaveText(b);
-    await page.getByRole("button", { name: "Fermer la fiche" }).click();
+    // #683 les lignes du résultat ne s'ouvrent pas : git push reste le seul geste
+    await expect(page.locator(".np-stages .np-stage")).toHaveCount(5);
+    await expect(page.locator(".np-stages .np-stage").filter({ hasText: b })).toHaveText(`✗${b}, à revoir`);
+    await expect(page.locator(".np-stages button")).toHaveCount(0);
 
     const before = (await events(page)).length;
     await pushBtn(page).click();
