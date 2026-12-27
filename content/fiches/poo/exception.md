@@ -1,7 +1,7 @@
 ---
 mot: EXCEPTION
 titre: Exception
-niveau: 2
+niveau: 1
 voir_aussi: [TRY, CATCH, THROW, CHECKED]
 docs:
   - titre: The Java Tutorials – Exceptions

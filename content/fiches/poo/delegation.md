@@ -2,7 +2,7 @@
 mot: DELEGATION
 titre: Délégation
 niveau: 3
-voir_aussi: [COMPOSITION, HERITAGE, COHESION, MIXIN]
+voir_aussi: [COMPOSITION, INHERITANCE, COHESION, MIXIN]
 docs:
   - titre: Wikipédia – Delegation pattern
     url: https://en.wikipedia.org/wiki/Delegation_pattern

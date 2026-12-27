@@ -2,7 +2,7 @@
 mot: POLYMORPHISME
 titre: Polymorphisme
 niveau: 2
-voir_aussi: [REDEFINITION, INTERFACE, ABSTRAITE, SURCHARGE]
+voir_aussi: [OVERRIDE, INTERFACE, ABSTRAITE, SURCHARGE]
 docs:
   - titre: The Java Tutorials – Polymorphism
     url: https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html

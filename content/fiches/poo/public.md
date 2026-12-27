@@ -1,8 +1,8 @@
 ---
 mot: PUBLIC
 titre: public
-niveau: 2
-voir_aussi: [PRIVE, PROTEGE, ENCAPSULATION]
+niveau: 1
+voir_aussi: [PRIVATE, PROTECTED, ENCAPSULATION]
 docs:
   - titre: Tutoriel Java (Oracle) – Controlling Access
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html

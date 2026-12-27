@@ -2,7 +2,7 @@
 mot: GENERIQUE
 titre: Types génériques
 niveau: 2
-voir_aussi: [CLASSE, CAST, INTERFACE]
+voir_aussi: [CLASS, CAST, INTERFACE]
 docs:
   - titre: Tutoriel Java (Oracle) – Generics
     url: https://docs.oracle.com/javase/tutorial/java/generics/index.html

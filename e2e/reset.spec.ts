@@ -8,7 +8,7 @@ const seeded = (page: Page) =>
     sessionStorage.setItem("seeded", "1");
     sessionStorage.setItem("merge-conflict:intro-seen", "1");
     localStorage.setItem("merge-conflict:progress:v1", JSON.stringify({ "poo-1": { best: 1240, stars: 3, plays: 2 }, "git-1": { best: 900, stars: 1, plays: 1 } }));
-    localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ poo: ["HERITAGE", "CLASSE"] }));
+    localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ poo: ["INHERITANCE", "CLASS"] }));
     localStorage.setItem("merge-conflict:head:v1", "poo-1");
     localStorage.setItem("merge-conflict:profile:v1", JSON.stringify({ name: "Nouster" }));
     localStorage.setItem("merge-conflict:settings:v1", JSON.stringify({ vibrations: false, reducedMotion: true }));

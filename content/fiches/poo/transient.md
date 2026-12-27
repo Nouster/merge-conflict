@@ -2,7 +2,7 @@
 mot: TRANSIENT
 titre: transient
 niveau: 3
-voir_aussi: [SERIALISATION, FINAL, STATIQUE, VOLATILE]
+voir_aussi: [SERIALISATION, FINAL, STATIC, VOLATILE]
 docs:
   - titre: Oracle – Sérialisation d'objets
     url: https://docs.oracle.com/en/java/javase/21/docs/specs/serialization/index.html

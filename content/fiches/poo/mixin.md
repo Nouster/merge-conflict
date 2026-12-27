@@ -2,7 +2,7 @@
 mot: MIXIN
 titre: Mixin
 niveau: 3
-voir_aussi: [INTERFACE, HERITAGE, DELEGATION, COMPOSITION]
+voir_aussi: [INTERFACE, INHERITANCE, DELEGATION, COMPOSITION]
 docs:
   - titre: Wikipédia – Trait (programmation)
     url: https://fr.wikipedia.org/wiki/Trait_(programmation)

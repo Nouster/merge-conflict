@@ -2,7 +2,7 @@
 mot: SET
 titre: Set
 niveau: 2
-voir_aussi: [COLLECTION, LISTE, HASHCODE, EQUALS]
+voir_aussi: [COLLECTION, LIST, HASHCODE, EQUALS]
 docs:
   - titre: The Java Tutorials – L'interface Set
     url: https://docs.oracle.com/javase/tutorial/collections/interfaces/set.html

@@ -2,7 +2,7 @@
 mot: VARARGS
 titre: Varargs
 niveau: 2
-voir_aussi: [PARAMETRE, TABLEAU, SURCHARGE, SIGNATURE]
+voir_aussi: [PARAMETER, ARRAY, SURCHARGE, SIGNATURE]
 docs:
   - titre: The Java Tutorials – Nombre d'arguments variable
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html

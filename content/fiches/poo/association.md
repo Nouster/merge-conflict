@@ -2,7 +2,7 @@
 mot: ASSOCIATION
 titre: Association
 niveau: 2
-voir_aussi: [AGREGATION, COMPOSITION, COUPLAGE, ATTRIBUT]
+voir_aussi: [AGREGATION, COMPOSITION, COUPLAGE, ATTRIBUTE]
 docs:
   - titre: Wikipédia – Association (UML)
     url: https://en.wikipedia.org/wiki/Association_(object-oriented_programming)

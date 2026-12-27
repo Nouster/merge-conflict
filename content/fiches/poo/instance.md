@@ -2,7 +2,7 @@
 mot: INSTANCE
 titre: Instance
 niveau: 1
-voir_aussi: [OBJET, CLASSE, NEW, STATIQUE]
+voir_aussi: [OBJECT, CLASS, NEW, STATIC]
 docs:
   - titre: The Java Tutorials – Understanding Class Members
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html

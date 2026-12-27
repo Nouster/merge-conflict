@@ -2,7 +2,7 @@
 mot: ANONYME
 titre: Classe anonyme
 niveau: 2
-voir_aussi: [INNER, INTERFACE, LAMBDA, CLASSE]
+voir_aussi: [INNER, INTERFACE, LAMBDA, CLASS]
 docs:
   - titre: The Java Tutorials – Classes anonymes
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/anonymousclasses.html

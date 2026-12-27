@@ -2,7 +2,7 @@
 mot: VARIABLE
 titre: Variable
 niveau: 1
-voir_aussi: [TYPE, STRING, INT, CONSTANTE]
+voir_aussi: [TYPE, STRING, INT, CONSTANT]
 docs:
   - titre: The Java Tutorials – Variables
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html

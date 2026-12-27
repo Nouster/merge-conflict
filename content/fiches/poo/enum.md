@@ -1,8 +1,8 @@
 ---
 mot: ENUM
 titre: enum
-niveau: 2
-voir_aussi: [CLASSE, STATIQUE, FINAL]
+niveau: 1
+voir_aussi: [CLASS, STATIC, FINAL]
 docs:
   - titre: Tutoriel Java (Oracle) – Enum Types
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/enum.html
