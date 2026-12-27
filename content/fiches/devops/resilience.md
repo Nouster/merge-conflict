@@ -2,7 +2,7 @@
 mot: RESILIENCE
 titre: Résilience
 niveau: 3
-voir_aussi: [ORCHESTRATION, SCALABILITE, ROLLBACK, MONITORING]
+voir_aussi: [ORCHESTRATION, ROLLBACK, MONITORING]
 docs:
   - titre: Google SRE Book – Addressing Cascading Failures
     url: https://sre.google/sre-book/addressing-cascading-failures/

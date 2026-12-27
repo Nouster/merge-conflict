@@ -2,7 +2,7 @@
 mot: PROBE
 titre: Sondes (probes)
 niveau: 3
-voir_aussi: [POD, KUBERNETES, RESILIENCE]
+voir_aussi: [POD, RESILIENCE]
 docs:
   - titre: Documentation Kubernetes – Liveness, Readiness and Startup Probes
     url: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/

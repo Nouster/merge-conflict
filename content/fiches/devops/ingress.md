@@ -2,7 +2,7 @@
 mot: INGRESS
 titre: Ingress
 niveau: 3
-voir_aussi: [SERVICE, KUBERNETES, LOADBALANCER]
+voir_aussi: [POD, CLUSTER, OPERATOR]
 docs:
   - titre: Kubernetes – Ingress
     url: https://kubernetes.io/docs/concepts/services-networking/ingress/

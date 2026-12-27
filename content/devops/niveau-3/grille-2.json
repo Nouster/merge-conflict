@@ -4,120 +4,301 @@
   "title": "Kubernetes au quotidien",
   "branch": "chore/k8s",
   "seed": 52,
-  "dense": true,
   "mystery": {
     "answer": "CLUSTER",
-    "clue": "Ensemble de machines pilotées comme une seule par Kubernetes.",
-    "fact": "Un plan de contrôle décide, des nœuds de travail exécutent."
+    "clue": "L'ensemble des machines, pilotées par un plan de contrôle, où tournent les conteneurs.",
+    "fact": "Perdre un nœud ne doit pas arrêter l'application."
   },
   "words": [
     {
-      "answer": "KUBECTL",
-      "clue": "`___ get pods` : l'outil en ligne de commande pour parler à Kubernetes.",
-      "alt": ["Prononcé « kube-control » ou « kube-cuttle », selon les équipes."],
-      "fact": "Il ne fait qu'appeler l'API du cluster : tout ce qu'il fait passe par elle."
+      "answer": "NEEDS",
+      "clue": "`___: [lint, test]` : le job attend ces deux-là.",
+      "alt": [
+        "`deploy:` + `___: build` dans un workflow."
+      ],
+      "fact": "Ces liens dessinent un graphe d'exécution sans cycle."
     },
     {
-      "answer": "SERVICE",
-      "clue": "Adresse stable devant des pods qui changent : `kind: ___`.",
-      "alt": ["Il répartit les requêtes entre les pods qui portent la bonne étiquette."],
-      "fact": "Chacun reçoit un nom DNS interne, comme `api.recette.svc`."
+      "answer": "LEAN",
+      "clue": "Petits lots, flux tiré, gaspillage traqué : quelle démarche ?",
+      "alt": [
+        "`WIP limit: 3` est un principe ___."
+      ],
+      "fact": "Elle vise le temps de traversée, pas l'occupation des gens."
     },
     {
-      "answer": "INGRESS",
-      "clue": "Porte d'entrée HTTP : `api.acme.fr` → la bonne appli à l'intérieur.",
-      "alt": ["Il route les requêtes externes selon le nom de domaine et le chemin."],
-      "fact": "Il faut un contrôleur, comme NGINX ou Traefik, pour qu'il fonctionne."
+      "answer": "DOWNTIME",
+      "clue": "`maxUnavailable: 0` vise zéro ___.",
+      "alt": [
+        "`503 Service Unavailable` pendant 4 min : quel temps perdu ?"
+      ],
+      "fact": "Il se compte dans le budget d'erreur."
     },
     {
-      "answer": "CONFIGMAP",
-      "clue": "Objet qui stocke les réglages non secrets et les injecte dans les pods.",
-      "alt": ["`kind: ___` : des paires clé-valeur montées en fichier ou en variables."],
-      "fact": "Le modifier ne redémarre pas les pods : il faut souvent les relancer."
+      "answer": "COMMENT",
+      "clue": "`# syntax=docker/dockerfile:1` ressemble à un ___.",
+      "alt": [
+        "`gh pr ___ 42 --body \"LGTM\"`"
+      ],
+      "fact": "Une directive cachée dans ce format modifie le build."
     },
     {
-      "answer": "WORKER",
-      "clue": "Nœud qui fait tourner les pods, par opposition au plan de contrôle.",
-      "alt": ["Machine de travail : elle exécute, elle ne décide pas."],
-      "fact": "On peut en ajouter ou en retirer sans tout arrêter."
+      "answer": "DEPLOY",
+      "clue": "`kubectl apply` puis `rollout status` : on ___ l'application.",
+      "alt": [
+        "`helm upgrade --install` sert à ___er."
+      ],
+      "fact": "Déployer souvent rend chaque changement plus petit."
     },
     {
-      "answer": "SELECTOR",
-      "clue": "`matchLabels: app: api` : il désigne quels pods sont concernés.",
-      "alt": ["Filtre sur les étiquettes qui relie un objet à ses pods."],
-      "fact": "Une faute de frappe dans l'étiquette et plus aucun pod ne reçoit de trafic."
-    },
-    {
-      "answer": "MANIFESTE",
-      "clue": "Fichier déclaratif qui décrit l'état voulu d'un objet Kubernetes.",
-      "alt": ["On le versionne dans Git, puis on l'applique à Kubernetes."],
-      "fact": "Kubernetes compare en continu ce fichier à la réalité, et corrige l'écart."
-    },
-    {
-      "answer": "NODEPORT",
-      "clue": "Type qui ouvre le même port, au-dessus de 30000, sur chaque nœud.",
-      "alt": ["Le plus simple pour sortir de Kubernetes : `type: ___`."],
-      "fact": "En prod, on lui préfère souvent un LoadBalancer ou un Ingress."
-    },
-    {
-      "answer": "CRONJOB",
-      "clue": "Objet qui lance un pod à heure fixe, par exemple un export chaque nuit.",
-      "alt": ["`schedule: \"0 3 * * *\"` dans un objet Kubernetes : une tâche planifiée."],
-      "fact": "`concurrencyPolicy: Forbid` empêche deux exécutions en même temps."
-    },
-    {
-      "answer": "DAEMONSET",
-      "clue": "Objet qui place un pod sur chaque nœud, par exemple un collecteur de logs.",
-      "alt": ["Un nœud de plus ? Il y démarre automatiquement sa copie."],
-      "fact": "Les agents de monitoring et de réseau sont souvent déployés ainsi."
-    },
-    {
-      "answer": "ETCD",
-      "clue": "Base clé-valeur où Kubernetes garde tout son état.",
-      "alt": ["Si on la perd sans sauvegarde, Kubernetes oublie tout ce qu'il gérait."],
-      "fact": "Elle utilise l'algorithme Raft pour rester cohérente entre plusieurs machines."
-    },
-    {
-      "answer": "KUBELET",
-      "clue": "Agent sur chaque nœud qui démarre les conteneurs demandés.",
-      "alt": ["Il lance les sondes et remonte l'état des pods au plan de contrôle."],
-      "fact": "Il ne gère que les pods que Kubernetes lui a confiés."
-    },
-    {
-      "answer": "CONTENEUR",
-      "clue": "Un pod en contient au moins un.",
-      "alt": ["Sous `containers:`, on décrit chacun avec son nom et ses ports."],
-      "fact": "Kubernetes peut les faire tourner avec containerd, sans Docker."
-    },
-    {
-      "answer": "IMAGE",
-      "clue": "`ghcr.io/acme/api:1.4` : ce que le nœud télécharge avant de démarrer un pod.",
-      "alt": ["Si son tag n'existe pas dans le registre, le pod reste en attente."],
-      "fact": "Préférer un tag précis, ou une empreinte, à `latest`."
-    },
-    {
-      "answer": "ROLLOUT",
-      "clue": "`… ___ undo deployment/api` : revenir à la révision précédente.",
-      "alt": ["Remplacement progressif des pods, quelques-uns à la fois."],
-      "fact": "`maxUnavailable` et `maxSurge` règlent sa vitesse."
-    },
-    {
-      "answer": "DOCKER",
-      "clue": "Kubernetes l'a abandonné comme moteur en 2022, mais ses images marchent toujours.",
-      "alt": ["Outil du poste de dev qui construit les images ensuite déployées par Kubernetes."],
-      "fact": "Le changement s'appelait le retrait de « dockershim », dans Kubernetes 1.24."
+      "answer": "DOCS",
+      "clue": "`README.md`, `adr/0007-queue.md` : quel dossier les range ?",
+      "alt": [
+        "`mkdocs gh-deploy` publie les ___."
+      ],
+      "fact": "Une décision d'architecture notée évite de la rediscuter."
     },
     {
       "answer": "MAPPING",
-      "clue": "`port: 80` → `targetPort: 8080` : la correspondance faite devant les pods.",
-      "alt": ["Correspondance entre le port exposé et le port réel de l'appli."],
-      "fact": "Un `targetPort` faux donne des erreurs 503 alors que les pods vont bien."
+      "clue": "`8080:80` côté Compose : quel type d'association ?",
+      "alt": [
+        "`ports: [\"127.0.0.1:5432:5432\"]` : un ___ limité à la machine."
+      ],
+      "fact": "Sans adresse, le port est ouvert sur toutes les interfaces."
+    },
+    {
+      "answer": "LABEL",
+      "clue": "`app: api` sous `metadata` : qu'est-ce que c'est ?",
+      "alt": [
+        "`kubectl get pods -l app=api` filtre par ___."
+      ],
+      "fact": "Les services s'en servent pour trouver leurs pods."
+    },
+    {
+      "answer": "SELECTOR",
+      "clue": "`matchLabels: { app: api }` sous quel champ ?",
+      "alt": [
+        "`Service … ___: app: web`"
+      ],
+      "fact": "Un sélecteur qui ne correspond à rien donne un service sans destination."
+    },
+    {
+      "answer": "SPIKE",
+      "clue": "`requests/s: 100 → 4000 en 30 s`",
+      "alt": [
+        "Test de ___ : un pic brutal, puis retour au calme."
+      ],
+      "fact": "L'autoscaler réagit avec un retard qu'il faut prévoir."
+    },
+    {
+      "answer": "LIVENESS",
+      "clue": "`___Probe` en échec : le conteneur est redémarré.",
+      "alt": [
+        "Différente de la readiness : ___ tue, readiness retire du trafic."
+      ],
+      "fact": "L'attacher à la base de données provoque des redémarrages en chaîne."
+    },
+    {
+      "answer": "AGENT",
+      "clue": "Programme installé sur chaque nœud pour collecter les métriques.",
+      "alt": [
+        "`DaemonSet` de `node-exporter` : un ___ par nœud."
+      ],
+      "fact": "En Jenkins, c'est aussi la machine qui exécute les jobs."
+    },
+    {
+      "answer": "DAEMONSET",
+      "clue": "`kind: ___` : un pod sur chaque nœud.",
+      "alt": [
+        "Collecteur de logs présent partout : quel objet ?"
+      ],
+      "fact": "Ajouter un nœud y ajoute le pod sans rien faire."
+    },
+    {
+      "answer": "CONFIGMAP",
+      "clue": "`envFrom: - ___Ref:` : des réglages non secrets.",
+      "alt": [
+        "`kubectl create ___ app --from-env-file=.env`"
+      ],
+      "fact": "Modifié, il ne met pas à jour les variables déjà injectées."
+    },
+    {
+      "answer": "IMAGE",
+      "clue": "`ImagePullBackOff` : que le nœud n'arrive-t-il pas à télécharger ?",
+      "alt": [
+        "`docker ___ ls`"
+      ],
+      "fact": "Une faute dans le tag suffit à provoquer cette erreur."
+    },
+    {
+      "answer": "PRUNE",
+      "clue": "`docker system ___ -af`",
+      "alt": [
+        "Argo CD supprime les objets retirés de Git avec `___: true`."
+      ],
+      "fact": "Cette commande peut effacer des volumes avec l'option `--volumes`."
+    },
+    {
+      "answer": "SILENCE",
+      "clue": "`amtool ___ add alertname=DiskFull`",
+      "alt": [
+        "Couper une alerte pendant une maintenance prévue."
+      ],
+      "fact": "Un silence sans date de fin fait oublier le problème."
+    },
+    {
+      "answer": "SILO",
+      "clue": "Ops reçoit un `.jar` sans doc ni contact : quel travers ?",
+      "alt": [
+        "`#dev` et `#ops` qui ne se parlent jamais : un ___."
+      ],
+      "fact": "Les revues d'incident communes aident à le casser."
+    },
+    {
+      "answer": "CHECK",
+      "clue": "`required status ___s` sur la branche `main`",
+      "alt": [
+        "`helm lint` en job obligatoire : un ___ de la PR."
+      ],
+      "fact": "Sans règle de protection, il n'est qu'indicatif."
+    },
+    {
+      "answer": "CRONJOB",
+      "clue": "`schedule: \"*/5 * * * *\"` avec `kind: ___`",
+      "alt": [
+        "`kubectl create ___ sync --schedule=\"0 * * * *\"`"
+      ],
+      "fact": "Il crée un Job à chaque échéance."
+    },
+    {
+      "answer": "ROLE",
+      "clue": "`kind: ___Binding` accorde quoi à un compte ?",
+      "alt": [
+        "`rules: - verbs: [\"get\",\"list\"]` : contenu d'un ___."
+      ],
+      "fact": "Le droit `*` partout est rarement nécessaire."
     },
     {
       "answer": "YAML",
-      "clue": "Format des manifestes : `apiVersion`, `kind`, `metadata`, `spec`.",
-      "alt": ["Format où un tiret commence chaque élément d'une liste."],
-      "fact": "`---` sépare plusieurs documents dans un même fichier."
+      "clue": "`error converting ___ to JSON: line 7`",
+      "alt": [
+        "`apiVersion: v1` : ce fichier est en ___."
+      ],
+      "fact": "Une indentation de travers change la structure."
+    },
+    {
+      "answer": "IMAGES",
+      "clue": "`docker ___` liste ce qu'on a en local.",
+      "alt": [
+        "`docker ___ -q` n'affiche que les identifiants."
+      ],
+      "fact": "Les anciennes, sans tag, s'accumulent sur le disque."
+    },
+    {
+      "answer": "ANSIBLE",
+      "clue": "`- hosts: web` puis `tasks:` : quel outil sans agent ?",
+      "alt": [
+        "`___-playbook -i hosts site.yml`"
+      ],
+      "fact": "Il agit par SSH et vise des tâches idempotentes."
+    },
+    {
+      "answer": "ALWAYS",
+      "clue": "`imagePullPolicy: ___`",
+      "alt": [
+        "`if: ___()` : l'étape tourne même après un échec."
+      ],
+      "fact": "`Always` est la valeur par défaut avec le tag `latest`."
+    },
+    {
+      "answer": "LAYER",
+      "clue": "`CACHED [3/6] RUN npm ci` : le build réutilise une ___.",
+      "alt": [
+        "`docker history app` liste chaque ___."
+      ],
+      "fact": "Placer ce qui change peu au début accélère les builds."
+    },
+    {
+      "answer": "RTO",
+      "clue": "Délai maximal pour remettre le service après un sinistre.",
+      "alt": [
+        "`___ = 4 h`, à ne pas confondre avec le RPO."
+      ],
+      "fact": "Le RPO mesure les données perdues, celui-ci le temps d'arrêt."
+    },
+    {
+      "answer": "TTY",
+      "clue": "`the input device is not a ___`",
+      "alt": [
+        "`docker exec -i` sans `-t` : pas de ___."
+      ],
+      "fact": "L'erreur est courante dans les scripts de CI."
+    },
+    {
+      "answer": "FAILURE",
+      "clue": "`if: ${{ ___() }}` : notifier seulement en cas d'échec.",
+      "alt": [
+        "`conclusion: \"___\"` dans la réponse de l'API."
+      ],
+      "fact": "Le taux d'échec des changements est une mesure DORA."
+    },
+    {
+      "answer": "ARTIFACT",
+      "clue": "`upload-___@v4` puis `download-___@v4` entre deux jobs.",
+      "alt": [
+        "`dependencies:` de GitLab récupère un ___ précédent."
+      ],
+      "fact": "Son empreinte permet de vérifier qu'on déploie le bon."
+    },
+    {
+      "answer": "PLAIN",
+      "clue": "`--progress=___` : des logs de build complets.",
+      "alt": [
+        "`kubectl get secret -o yaml` n'affiche que du base64, pas du texte « ___ »."
+      ],
+      "fact": "Le base64 n'est pas un chiffrement."
+    },
+    {
+      "answer": "BIND",
+      "clue": "`--mount type=___,src=.,dst=/app`",
+      "alt": [
+        "`listen: address already in use` : quelle opération sur le port échoue ?"
+      ],
+      "fact": "Un port déjà pris produit ce message."
     }
+  ],
+  "layout": [
+    "5 6 across NEEDS",
+    "12 8 across LEAN",
+    "5 9 down DOWNTIME",
+    "0 6 down COMMENT",
+    "13 3 down DEPLOY",
+    "13 3 across DOCS",
+    "11 0 across MAPPING",
+    "0 12 down LABEL",
+    "16 1 across SELECTOR",
+    "1 8 down SPIKE",
+    "8 5 across LIVENESS",
+    "6 2 across AGENT",
+    "10 1 down DAEMONSET",
+    "2 0 across CONFIGMAP",
+    "3 8 across IMAGE",
+    "4 2 across PRUNE",
+    "8 11 down SILENCE",
+    "10 4 down SILO",
+    "13 5 down CHECK",
+    "2 0 down CRONJOB",
+    "14 0 across ROLE",
+    "0 9 across YAML",
+    "8 6 down IMAGES",
+    "10 6 across ANSIBLE",
+    "0 10 down ALWAYS",
+    "12 8 down LAYER",
+    "0 1 down RTO",
+    "18 1 across TTY",
+    "0 4 down FAILURE",
+    "0 0 across ARTIFACT",
+    "4 2 down PLAIN",
+    "8 0 across BIND"
   ]
 }

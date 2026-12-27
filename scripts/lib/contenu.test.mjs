@@ -15,10 +15,10 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     // Spring Boot niveaux suivants : vocabulaire vu sous un autre angle (le framework, pas le concept général)
     RUNNER: ["git-1-3", "spring-3"],
     PROBE: ["devops-3", "spring-3-5"],
-    TRACE: ["devops-3", "spring-3-2"],
+    TRACE: ["devops-3-4", "spring-3-2"],
     CONFIGMAP: ["devops-3-2", "spring-3-5"],
     TAG: ["devops-1-3", "git-1", "spring-3-2"],
-    DEFAULTS: ["iac-2-2", "spring-3"],
+    DEFAULTS: ["devops-3-5", "iac-2-2", "spring-3"],
     ORDRE: ["patterns-2-2", "spring-3"],
     SOURCE: ["patterns-3-5", "spring-3"],
     FLUX: ["patterns-3-5", "spring-3-3"],
@@ -60,7 +60,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     MAVEN: ["devops-2", "spring-1"],
     YAML: ["devops-3-2", "spring-1-4"],
     MAPPING: ["devops-3-2", "spring-1-3"],
-    SERVICE: ["devops-3-2", "patterns-1", "spring-1-2"],
+    SERVICE: ["patterns-1", "spring-1-2"],
     DATASOURCE: ["iac-2-5", "spring-1-5"],
     CONTEXTE: ["patterns-2-2", "spring-1"],
     REPOSITORY: ["patterns-3", "spring-1-5"],
@@ -98,7 +98,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     VERSION: ["devops-1-2", "git-1-5"],
     // #178 Git niveaux 2 et 3 : une release (DevOps), un modèle (patterns), une clé (SQL), un secret ou une rotation (DevOps, Sécurité), une signature (POO)
     RELEASE: ["devops-1", "git-1-3"],
-    SECRET: ["devops-3", "git-1"],
+    SECRET: ["devops-3-3", "git-1"],
     SIGNATURE: ["git-3-4", "poo-1-5"],
     TEMPLATE: ["git-1-5", "patterns-3"],
     // #178 POO niveau 2 : la collection Java (interface), la classe interne (`INNER JOIN` en SQL)
@@ -116,7 +116,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     // #186 Autre angle : la requête SQL en SQL, le message HTTP du client en Web/API
     REQUETE: ["sql-1", "web-1"],
     // #194 Autre angle : le rôle Ansible (dossier de tâches réutilisable) en IaC, le rôle d'un utilisateur (droits) en Sécurité
-    ROLE: ["iac-2", "patterns-1", "securite-1", "spring-2-4"],
+    ROLE: ["devops-3-2", "iac-2", "patterns-1", "securite-1", "spring-2-4"],
     ROLLBACK: ["devops-3", "spring-3-4", "sql-3"],
     // #194 Autre angle : la condition d'une tâche Ansible en IaC, `when(...)` de Mockito en Tests
     WHEN: ["iac-3", "tests-2"],
@@ -127,7 +127,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     CAST: ["patterns-1-5", "poo-2", "sql-2-2"],
     COMMIT: ["devops-1-3", "git-1-4", "sql-3-3"],
     CRUD: ["spring-1-5", "sql-1-5", "web-2"],
-    DEFAULT: ["poo-3", "sql-1-3"],
+    DEFAULT: ["devops-3-3", "poo-3", "sql-1-3"],
     DROP: ["git-3-3", "sql-1-3"],
     DEPENDANCE: ["poo-2-2", "sql-2-5"],
     MARQUEUR: ["git-2-2", "sql-3-5"],
@@ -187,7 +187,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     EAGER: ["patterns-1", "spring-2"],
     GATEWAY: ["patterns-1", "web-3"],
     VOID: ["patterns-1", "poo-1"],
-    LAYER: ["patterns-1-2", "spring-3-5"],
+    LAYER: ["devops-3-2", "patterns-1-2", "spring-3-5"],
     UPDATE: ["devops-1", "patterns-1-2", "sql-1"],
     DATA: ["patterns-1-2", "web-3-3"],
     INSTANCE: ["patterns-1-2", "poo-1"],
@@ -206,7 +206,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     LISTENER: ["patterns-1-5", "spring-3"],
     DEMETER: ["patterns-1-5", "poo-3"],
     ASYNC: ["patterns-1-5", "spring-3-3"],
-    QUERY: ["patterns-1-5", "web-2"],
+    QUERY: ["devops-3-4", "patterns-1-5", "web-2"],
     // #615 DevOps, grilles croisées : le même mot sous l'angle de la chaîne de livraison
     ACTION: ["devops-1", "git-1-3"],
     APT: ["devops-1-5", "iac-1-2"],
@@ -275,6 +275,18 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     RESTORE: ["devops-2-5", "git-1-5"],
     SYNC: ["devops-2-2", "patterns-1-4"],
     TERRAFORM: ["devops-2-5", "iac-1"],
+    // #615 DevOps, grilles croisées : le même mot sous l'angle de la chaîne de livraison
+    AGENT: ["devops-3-2", "iac-3-4"],
+    ANSIBLE: ["devops-3-2", "iac-1"],
+    APPLY: ["devops-3-4", "iac-2"],
+    FAIL: ["devops-3-5", "tests-1"],
+    FAILURE: ["devops-3-2", "spring-3"],
+    LAMBDA: ["devops-3-4", "poo-3"],
+    LIVENESS: ["devops-3-2", "spring-3-2"],
+    OVERRIDE: ["devops-3-3", "poo-2-2"],
+    PRUNE: ["devops-3-2", "git-1-2"],
+    STARTUP: ["devops-3-4", "spring-3"],
+    TIMEOUT: ["devops-3-4", "web-3"],
   });
 });
 

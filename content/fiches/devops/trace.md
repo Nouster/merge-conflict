@@ -2,7 +2,7 @@
 mot: TRACE
 titre: Trace distribuée
 niveau: 3
-voir_aussi: [OBSERVABILITE, LOG, MONITORING]
+voir_aussi: [LOG, MONITORING]
 docs:
   - titre: Documentation OpenTelemetry – Traces
     url: https://opentelemetry.io/docs/concepts/signals/traces/

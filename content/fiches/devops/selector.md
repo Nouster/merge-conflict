@@ -2,7 +2,7 @@
 mot: SELECTOR
 titre: Sélecteur d'étiquettes
 niveau: 3
-voir_aussi: [SERVICE, POD, MANIFESTE]
+voir_aussi: [POD]
 docs:
   - titre: Kubernetes – Labels and Selectors
     url: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/

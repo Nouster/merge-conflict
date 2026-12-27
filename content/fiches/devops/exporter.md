@@ -2,7 +2,7 @@
 mot: EXPORTER
 titre: Exporter Prometheus
 niveau: 3
-voir_aussi: [PROMETHEUS, SCRAPE, JAUGE]
+voir_aussi: [PROMETHEUS, SCRAPE]
 docs:
   - titre: Prometheus – Exporters and integrations
     url: https://prometheus.io/docs/instrumenting/exporters/
