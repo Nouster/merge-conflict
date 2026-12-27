@@ -20,6 +20,11 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
       await expect(page.locator(".factcard .fact-text")).not.toBeEmpty();
       await page.getByRole("button", { name: "Voir le résultat" }).click();
       await expect(end.locator(".end-checks li.todo, .end-checks li.run")).toHaveCount(0);
+      // La flèche du haut ramène aussi à l'écran de fin, pas à l'accueil
+      await end.getByRole("link", { name: "Revoir la grille" }).click();
+      await page.locator(".review-bar").screenshot({ path: `/tmp/revoir-${viewport.width}.png` });
+      await page.getByRole("link", { name: "Retour au résultat" }).click();
+      await expect(end).toBeVisible();
       await end.getByRole("link", { name: "Retour à l'accueil" }).click();
       await expect(page).toHaveURL(/#\/$/);
     });
