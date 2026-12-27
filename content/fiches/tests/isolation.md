@@ -2,7 +2,7 @@
 mot: ISOLATION
 titre: Isolation des tests
 niveau: 2
-voir_aussi: [DOUBLURE, FIXTURE, BOUCHON]
+voir_aussi: [DOUBLURE, FIXTURE]
 docs:
   - titre: Martin Fowler – Eradicating Non-Determinism in Tests
     url: https://martinfowler.com/articles/nonDeterminism.html
