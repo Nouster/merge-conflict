@@ -5,6 +5,7 @@ import { checkScreen, expect, isPhone, quiet, safeAreas, submit, test, typeText 
 for (const g of allGrids()) {
   test(`grille ${g.id} jouée jusqu'au bout`, async ({ page }, info) => {
     const errors: string[] = [];
+    if (g.words.length >= 30) test.slow(); // grilles croisées (32 mots) : les jouer en entier dépasse le délai habituel
     page.on("pageerror", (e) => errors.push(e.message));
     await quiet(page);
     await safeAreas(page, info);

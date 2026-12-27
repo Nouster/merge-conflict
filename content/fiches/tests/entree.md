@@ -1,8 +1,8 @@
 ---
 mot: ENTREE
 titre: Donnée d'entrée
-niveau: 1
-voir_aussi: [CAS, ATTENDU, PARAMETRE]
+niveau: 2
+voir_aussi: [ATTENDU, PARAMETRE]
 docs:
   - titre: JUnit 5 – Tests paramétrés
     url: https://junit.org/junit5/docs/current/user-guide/#writing-tests-parameterized-tests

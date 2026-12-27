@@ -2,7 +2,7 @@
 mot: ARCHUNIT
 titre: ArchUnit
 niveau: 3
-voir_aussi: [JUNIT, LINT, SONAR]
+voir_aussi: [LINT, SONAR]
 docs:
   - titre: ArchUnit – User Guide
     url: https://www.archunit.org/userguide/html/000_Index.html
