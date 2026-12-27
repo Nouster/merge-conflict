@@ -2,7 +2,7 @@
 mot: TERRATEST
 titre: Terratest
 niveau: 3
-voir_aussi: [VERIFIER, KITCHEN, TESTINFRA]
+voir_aussi: [TESTINFRA]
 docs:
   - titre: Documentation de Terratest
     url: https://terratest.gruntwork.io/docs/

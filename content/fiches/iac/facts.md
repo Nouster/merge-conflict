@@ -2,7 +2,7 @@
 mot: FACTS
 titre: Facts
 niveau: 2
-voir_aussi: [PLAYBOOK, JINJA, REGISTER]
+voir_aussi: [PLAYBOOK, JINJA]
 docs:
   - titre: Documentation d'Ansible – Variables et facts
     url: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_vars_facts.html

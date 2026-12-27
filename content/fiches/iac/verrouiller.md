@@ -2,7 +2,7 @@
 mot: VERROUILLER
 titre: Verrouiller l'état
 niveau: 2
-voir_aussi: [LOCK, BACKEND, STATE]
+voir_aussi: [BACKEND, STATE]
 docs:
   - titre: Documentation de Terraform – Verrouillage de l'état
     url: https://developer.hashicorp.com/terraform/language/state/locking

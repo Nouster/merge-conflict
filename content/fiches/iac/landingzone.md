@@ -2,7 +2,7 @@
 mot: LANDINGZONE
 titre: Zone d'atterrissage
 niveau: 3
-voir_aussi: [COMPTE, SCP, GOUVERNANCE]
+voir_aussi: [COMPTE, SCP]
 docs:
   - titre: AWS – Qu'est-ce qu'une landing zone
     url: https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/understanding-landing-zones.html

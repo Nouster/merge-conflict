@@ -2,7 +2,7 @@
 mot: MOTIF
 titre: Motif de ciblage
 niveau: 1
-voir_aussi: [CIBLER, GROUPE, HOSTS]
+voir_aussi: [GROUPE, HOSTS]
 docs:
   - titre: Documentation d'Ansible – Motifs de ciblage
     url: https://docs.ansible.com/ansible/latest/inventory_guide/intro_patterns.html

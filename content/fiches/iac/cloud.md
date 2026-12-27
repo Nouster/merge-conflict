@@ -2,7 +2,7 @@
 mot: CLOUD
 titre: Cloud
 niveau: 1
-voir_aussi: [PROVISIONING, TERRAFORM]
+voir_aussi: [TERRAFORM]
 docs:
   - titre: Terraform – Les fournisseurs (providers)
     url: https://developer.hashicorp.com/terraform/language/providers

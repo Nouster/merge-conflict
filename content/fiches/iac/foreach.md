@@ -1,7 +1,7 @@
 ---
 mot: FOREACH
 titre: for_each
-niveau: 2
+niveau: 3
 voir_aussi: [BOUCLE, RESOURCE, MOVED]
 docs:
   - titre: Documentation de Terraform – for_each

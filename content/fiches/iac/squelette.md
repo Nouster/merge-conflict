@@ -1,7 +1,7 @@
 ---
 mot: SQUELETTE
 titre: Squelette de rôle
-niveau: 2
+niveau: 3
 voir_aussi: [ROLE, GALAXY, TASKS]
 docs:
   - titre: Documentation d'Ansible – ansible-galaxy role init
