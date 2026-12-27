@@ -6,7 +6,6 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
-- feat: Design patterns level 1 and 2 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated within a level
 - feat: SQL level 1 and 2 grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - fix: Fill-in-the-blank clues and facts now read correctly with the answer you are looking for, in its own language
 - feat: On phones, a ▾ button next to "merge final" stows the keyboard so you can see more of the grid; tap a cell to bring it back
