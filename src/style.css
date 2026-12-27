@@ -777,9 +777,7 @@ html.reduce-motion * { animation: none !important; transition: none !important; 
 .np-pipe .np-stage::before, .np-stages li + li .np-stage::before { content: ""; position: absolute; left: 10px; top: -50%; width: 2px; height: 100%; background: var(--line); }
 .np-pipe .np-stage:first-child::before { top: -30%; height: 80%; }
 .np-pipe.on .np-stage:first-child::before { background: var(--ours); }
-button.np-stage { min-height: 44px; cursor: pointer; }
-button.np-stage:hover > span:nth-child(2) { text-decoration: underline; }
-.np-chev { margin-left: auto; font-size: 18px; color: #6e7681; }
+.np-stages .np-stage { min-height: 44px; }
 .np-tag { font: .72rem var(--mono); color: var(--ours); }
 
 /* Question, résultat */
