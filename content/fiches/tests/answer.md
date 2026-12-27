@@ -2,7 +2,7 @@
 mot: ANSWER
 titre: Answer (réponse calculée)
 niveau: 2
-voir_aussi: [THENRETURN, MOCKITO, FAKE]
+voir_aussi: [MOCKITO, FAKE]
 docs:
   - titre: Mockito – Réponses avec Answer
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#answer_stubs

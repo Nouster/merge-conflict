@@ -2,7 +2,7 @@
 mot: CLOCK
 titre: java.time.Clock
 niveau: 3
-voir_aussi: [HORLOGE, FUSEAU, FLAKY]
+voir_aussi: [FUSEAU, FLAKY]
 docs:
   - titre: Documentation Java – Clock
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html

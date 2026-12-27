@@ -2,7 +2,7 @@
 mot: MOCK
 titre: Mock
 niveau: 1
-voir_aussi: [STUB, SPY, MOCKITO, DOUBLURE]
+voir_aussi: [STUB, MOCKITO, DOUBLURE]
 docs:
   - titre: Martin Fowler – Mocks Aren't Stubs
     url: https://martinfowler.com/articles/mocksArentStubs.html

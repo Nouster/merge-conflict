@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { loadGrid, open, selectWord } from "./helpers";
+import { loadGridK, open, selectWord } from "./helpers";
 
 // #206 Téléphone : bulle « ≠ STUB » au-dessus du clavier, carte en bas de l'écran, lisible sur 360 px
 test.use({ viewport: { width: 360, height: 740 } });
 
 test("téléphone 360 px : bulle courte, carte en bas, sans débordement", async ({ page }) => {
-  const g = loadGrid("tests", 2);
+  const g = loadGridK("tests", 1, 5);
   const mock = g.words.find((w) => w.answer === "MOCK")!;
   await open(page, g);
   await selectWord(page, g, mock);
