@@ -2,7 +2,7 @@
 mot: INNER
 titre: Classe interne
 niveau: 2
-voir_aussi: [CLASSE, STATIQUE, ENCAPSULATION, ANONYME]
+voir_aussi: [CLASS, STATIC, ENCAPSULATION, ANONYME]
 docs:
   - titre: The Java Tutorials – Classes imbriquées
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html

@@ -2,7 +2,7 @@
 mot: MAIN
 titre: Méthode main
 niveau: 1
-voir_aussi: [METHODE, STATIQUE, CLASSE]
+voir_aussi: [METHOD, STATIC, CLASS]
 docs:
   - titre: Tutoriel Java (Oracle) – Hello World
     url: https://docs.oracle.com/javase/tutorial/getStarted/application/index.html

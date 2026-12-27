@@ -2,7 +2,7 @@
 mot: INSTANCEOF
 titre: instanceof
 niveau: 2
-voir_aussi: [CAST, DOWNCAST, POLYMORPHISME, CLASSE]
+voir_aussi: [CAST, DOWNCAST, POLYMORPHISME, CLASS]
 docs:
   - titre: The Java Tutorials – Opérateurs de comparaison de types
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html

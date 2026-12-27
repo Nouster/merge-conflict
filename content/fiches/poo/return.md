@@ -2,7 +2,7 @@
 mot: RETURN
 titre: return
 niveau: 1
-voir_aussi: [METHODE, VOID, OBJET]
+voir_aussi: [METHOD, VOID, OBJECT]
 docs:
   - titre: Tutoriel Java (Oracle) – Returning a Value from a Method
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/returnvalue.html

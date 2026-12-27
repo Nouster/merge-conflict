@@ -7,6 +7,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Career Line & Cherry-pick
 
 - feat: All 15 SQL grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
+- fix: In a duel on a phone, the progress dots no longer touch each other on the biggest grids
+- feat: OOP level 1 grids are rebuilt: 32 words each, many more crossings and cascades, and English answers
 - fix: Fill-in-the-blank clues and facts now read correctly with the answer you are looking for, in its own language
 - feat: On phones, a ▾ button next to "merge final" stows the keyboard so you can see more of the grid; tap a cell to bring it back
 - feat: On phones, the top bar now fits on one line, and a pipeline with four checkpoints shows your progress through the grid

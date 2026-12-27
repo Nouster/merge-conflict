@@ -2,7 +2,7 @@
 mot: CAST
 titre: Cast (transtypage)
 niveau: 2
-voir_aussi: [POLYMORPHISME, HERITAGE, GENERIQUE]
+voir_aussi: [POLYMORPHISME, INHERITANCE, GENERIQUE]
 docs:
   - titre: Java Language Specification – Cast Expressions
     url: https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.16

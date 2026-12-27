@@ -51,7 +51,11 @@ test.describe("#2 « Le savais-tu ? » relisible", () => {
     await card.getByRole("button", { name: "Fermer l'anecdote" }).click();
     await expect(card).not.toContainText(w2.fact);
 
-    await cell(page, w1.row, w1.col).click();
+    // Une case propre à ce mot : sur une case partagée, le clic peut choisir l'autre mot
+    const cases = (w: typeof w1) => [...w.answer].map((_, i) => `${w.row + (w.dir === "down" ? i : 0)},${w.col + (w.dir === "across" ? i : 0)}`);
+    const shared = new Set(g.words.filter((w) => w !== w1).flatMap(cases));
+    const [row, col] = cases(w1).find((c) => !shared.has(c))!.split(",").map(Number);
+    await cell(page, row, col).click();
     await expect(card).toContainText(w1.fact);
     await page.locator(".clue-list li").nth(1).click();
     await expect(card).toContainText(w2.fact);

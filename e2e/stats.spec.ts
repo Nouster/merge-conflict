@@ -26,7 +26,7 @@ test("les chiffres suivent la progression sauvegardée", async ({ page }) => {
   await seed(
     page,
     { "poo-1": { best: 1240, stars: 3, plays: 2 }, "poo-2": { best: 800, stars: 1, plays: 1 }, "git-1": { best: 950, stars: 0, plays: 1 } },
-    { poo: ["HERITAGE", "CLASSE"], git: ["COMMIT"] },
+    { poo: ["INHERITANCE", "CLASS"], git: ["COMMIT"] },
   );
   await page.goto("./#/stats");
   await expect(page.locator(".st-count")).toHaveText(`3/${everyGrid().length} grilles · 4/${everyGrid().length * 3} checks`);

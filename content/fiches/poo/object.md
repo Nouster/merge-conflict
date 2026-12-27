@@ -2,7 +2,7 @@
 mot: OBJECT
 titre: Object
 niveau: 1
-voir_aussi: [SUPERCLASSE, HERITAGE, CLASSE]
+voir_aussi: [SUPERCLASS, INHERITANCE, CLASS]
 docs:
   - titre: The Java Tutorials – La classe Object
     url: https://docs.oracle.com/javase/tutorial/java/IandI/objectclass.html

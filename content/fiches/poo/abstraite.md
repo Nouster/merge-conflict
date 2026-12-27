@@ -2,7 +2,7 @@
 mot: ABSTRAITE
 titre: Classe abstraite
 niveau: 2
-voir_aussi: [INTERFACE, HERITAGE, POLYMORPHISME, ABSTRACTION]
+voir_aussi: [INTERFACE, INHERITANCE, POLYMORPHISME, ABSTRACTION]
 docs:
   - titre: The Java Tutorials – Abstract Methods and Classes
     url: https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html

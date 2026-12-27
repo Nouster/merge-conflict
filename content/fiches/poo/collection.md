@@ -2,7 +2,7 @@
 mot: COLLECTION
 titre: Collection
 niveau: 2
-voir_aussi: [LISTE, SET, MAP, ITERATOR]
+voir_aussi: [LIST, SET, MAP, ITERATOR]
 docs:
   - titre: The Java Tutorials – Collections
     url: https://docs.oracle.com/javase/tutorial/collections/index.html

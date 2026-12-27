@@ -53,7 +53,7 @@ test("intro sur téléphone : la grille du logo et la PR tiennent dans l'écran"
 test("fiche notion en plein écran sur mobile, croix accessible", async ({ page }) => {
   const g = loadGrid("poo", 1);
   await open(page, g);
-  await solveWord(page, g, g.words.find((w) => w.answer === "HERITAGE")!);
+  await solveWord(page, g, g.words.find((w) => w.answer === "INTERFACE")!);
   await page.locator(".typing .gl-btn").tap();
   await page.locator(".log .gitshow").click();
   const panel = page.locator(".fiche-panel");
@@ -127,6 +127,7 @@ test("#47 clavier fixé en bas : la case active et la définition restent visibl
 });
 
 test("#47 le clavier s'efface en fin de partie", async ({ page }) => {
+  test.slow(); // #615 32 mots tapés touche par touche
   const g = loadGrid("poo", 1);
   await open(page, g);
   await guessMystery(page, g.mystery.answer);
@@ -140,6 +141,7 @@ test("#47 le clavier s'efface en fin de partie", async ({ page }) => {
 });
 
 test("#58 grille validée : la saisie du merge final s'ouvre avec le clavier du jeu", async ({ page }) => {
+  test.slow(); // #615 32 mots tapés touche par touche
   const g = loadGrid("poo", 1);
   await open(page, g);
   await expect(page.locator(".typing")).toBeVisible();
