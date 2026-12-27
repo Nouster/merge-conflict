@@ -1,6 +1,6 @@
 // #699 Merge final trouvé, toutes les lettres posées : les mots remplis par leurs croisements se valident seuls et la grille se termine
 import { expect, test, type Page } from "@playwright/test";
-import { guessMystery, loadGrid, loadGridK, open, playable, solveWord } from "./helpers";
+import { guessMystery, loadGrid, loadGridK, open, ordered, playable, solveWord, typeWord } from "./helpers";
 import type { Grid } from "../src/types";
 
 const SAVES = "merge-conflict:grid-saves:v1";
@@ -49,6 +49,30 @@ export function closeOutTests() {
       localStorage.setItem(key, JSON.stringify(saves));
     }, [SAVES, g.id]);
     await open(page, g);
+    await expectEnd(page);
+  });
+
+  test("#701 mots tapés sans commit : la grille pleine va au premier, sans dire s'il est juste", async ({ page, hasTouch }) => {
+    const g = loadGrid("poo", 1);
+    await open(page, g);
+    await guessMystery(page, g.mystery.answer);
+    // MODEL faux et ADD juste, tapés sans commit ; le dernier mot commité remplit la grille
+    const [model, add] = ["MODEL", "ADD"].map((a) => g.words.find((w) => w.answer === a)!);
+    const rest = playable(g).filter((w) => w !== model && w !== add);
+    for (const w of rest.slice(0, -1)) await solveWord(page, g, w);
+    const free = (w: typeof add) => page.locator(".cell").evaluateAll((els, keys) => els.filter((e) => keys.includes(`${(e as HTMLElement).dataset.r},${(e as HTMLElement).dataset.c}`) && !e.classList.contains("locked")).length, [...w.answer].map((_, k) => (w.dir === "across" ? `${w.row},${w.col + k}` : `${w.row + k},${w.col}`)));
+    expect(await free(add) + (await free(model))).toBeGreaterThan(0);
+    await typeWord(page, g, model, "XXXXX");
+    await typeWord(page, g, add);
+    if (hasTouch) await page.locator(".kb-fold").click();
+    await solveWord(page, g, rest[rest.length - 1]);
+    await expect(page.locator(".toast")).toHaveText("Il reste 2 mots à commit.", { timeout: 30_000 });
+    await expect(page.locator(".typing")).not.toHaveClass(/stowed/);
+    await expect(page.locator(".clue-list li.done")).toHaveCount(g.words.length - 2);
+    await expect(page.locator(".cell.wrong")).toHaveCount(0);
+    await expect(page.locator(".clue-list li.active")).toHaveCount(1);
+    // les deux commits, l'un après l'autre
+    for (const w of ordered(g).filter((x) => x === model || x === add)) await solveWord(page, g, w);
     await expectEnd(page);
   });
 }
