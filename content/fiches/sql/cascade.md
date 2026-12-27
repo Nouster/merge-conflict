@@ -1,7 +1,7 @@
 ---
 mot: CASCADE
 titre: ON DELETE CASCADE
-niveau: 3
+niveau: 1
 voir_aussi: [ETRANGERE, INTEGRITE, DELETE]
 docs:
   - titre: Documentation PostgreSQL – Foreign Keys

@@ -4,98 +4,301 @@
   "title": "Premières requêtes",
   "branch": "feat/lire",
   "seed": 4,
-  "dense": true,
   "mystery": {
-    "answer": "RELATIONNEL",
-    "clue": "Modèle de base de données où les informations sont rangées dans des tables liées entre elles.",
-    "fact": "Edgar F. Codd, chercheur chez IBM, a décrit ce modèle en 1970. SQL est né quelques années plus tard, toujours chez IBM."
+    "answer": "RELATIONAL",
+    "clue": "Modèle de base où l'information vit dans des tables liées entre elles.",
+    "fact": "Edgar F. Codd, chercheur chez IBM, l'a décrit en 1970. SQL est né quelques années plus tard."
   },
   "words": [
     {
-      "answer": "TABLE",
-      "clue": "Ensemble de lignes qui ont toutes les mêmes colonnes.",
-      "alt": ["`CREATE ___ client (…)`"],
-      "fact": "Dans la théorie de Codd, une table s'appelle une relation, d'où le nom de base de données relationnelle."
-    },
-    {
       "answer": "SELECT",
-      "clue": "Mot-clé qui lit des données.",
-      "alt": ["`___ * FROM produit;`"],
-      "fact": "C'est de loin l'instruction la plus utilisée : la plupart des applications lisent bien plus qu'elles n'écrivent."
+      "clue": "Mot-clé qui lit des données dans une table.",
+      "alt": [
+        "`___ * FROM produit;`"
+      ],
+      "fact": "C'est l'instruction la plus courante : une application lit bien plus souvent qu'elle n'écrit."
     },
     {
-      "answer": "INSERT",
-      "clue": "Mot-clé qui ajoute une ligne.",
-      "alt": ["`___ INTO client VALUES (…);`"],
-      "fact": "On peut ajouter plusieurs lignes d'un coup : VALUES (…), (…), (…)."
+      "answer": "CREATE",
+      "clue": "Mot-clé qui fabrique un nouvel objet dans la base, comme une table.",
+      "alt": [
+        "`___ TABLE client (id INTEGER);`"
+      ],
+      "fact": "La même commande sert aussi à créer des vues, des index ou des utilisateurs."
     },
     {
-      "answer": "UPDATE",
-      "clue": "Mot-clé qui modifie des lignes existantes.",
-      "alt": ["`___ produit SET prix = 10 WHERE id = 3;`"],
-      "fact": "Oublier le WHERE avec cette instruction modifie toute la table : une erreur classique."
+      "answer": "DROP",
+      "clue": "Supprime une table entière, structure comprise.",
+      "alt": [
+        "`___ TABLE client;`"
+      ],
+      "fact": "Contrairement à DELETE, rien ne reste : ni les lignes, ni la définition de la table."
     },
     {
-      "answer": "DELETE",
-      "clue": "Mot-clé qui supprime des lignes.",
-      "alt": ["`___ FROM panier WHERE id = 7;`"],
-      "fact": "Sans WHERE, elle vide la table. TRUNCATE fait de même, en général plus vite."
+      "answer": "DEFINE",
+      "clue": "En anglais, fixer la forme d'un objet : ses colonnes et leurs règles.",
+      "alt": [
+        "Verbe que résume le D de DDL : `Data ___ition Language`."
+      ],
+      "fact": "Définir une structure et la remplir sont deux étapes distinctes : la base refuse d'écrire sans définition."
     },
     {
-      "answer": "WHERE",
-      "confusion": {"with": "HAVING", "hint": "Ici, on filtre les lignes une à une, avant tout regroupement."},
-      "clue": "Clause qui filtre les lignes.",
-      "alt": ["Oublier cette clause dans un DELETE vide toute la table."],
-      "fact": "Elle s'applique avant le regroupement ; pour filtrer après un GROUP BY, on utilise HAVING."
+      "answer": "DDL",
+      "clue": "Sigle des commandes SQL qui créent ou modifient la structure de la base.",
+      "alt": [
+        "`CREATE`, `ALTER` et `DROP` appartiennent à la famille ___."
+      ],
+      "fact": "Dans certaines bases, dont MySQL, ces commandes valident d'office la transaction en cours."
     },
     {
-      "answer": "COLONNE",
-      "clue": "Une information présente dans chaque ligne, sous un nom fixe.",
-      "alt": ["`prix DECIMAL(8,2)` en définit une."],
-      "fact": "Dans les sources anglaises, on parle aussi d'attribut ou de champ (field)."
+      "answer": "SET",
+      "clue": "Mot-clé d'un `UPDATE` qui donne les nouvelles valeurs.",
+      "alt": [
+        "`UPDATE client ___ ville = 'Lyon';`"
+      ],
+      "fact": "Sans WHERE, les valeurs qu'il annonce s'appliquent à toutes les lignes de la table."
     },
     {
-      "answer": "LIGNE",
-      "clue": "Un enregistrement de la table.",
-      "alt": ["Un INSERT simple en ajoute une à la table."],
-      "fact": "On dit aussi tuple ou enregistrement (record)."
+      "answer": "INTO",
+      "clue": "Mot-clé qui désigne la table qui reçoit les nouvelles lignes.",
+      "alt": [
+        "`INSERT ___ client (nom) VALUES ('Ada');`"
+      ],
+      "fact": "Certaines bases tolèrent son absence, mais le standard SQL l'exige après INSERT."
     },
     {
-      "answer": "REQUETE",
-      "clue": "Instruction envoyée à la base de données.",
-      "alt": ["Ce qu'on écrit en SQL pour interroger la base."],
-      "fact": "SQL signifie Structured Query Language : langage de requête structuré."
+      "answer": "NOT",
+      "clue": "Opérateur qui inverse une condition.",
+      "alt": [
+        "`WHERE ___ actif`"
+      ],
+      "fact": "Appliqué à une valeur inconnue, il donne encore inconnu, et la ligne est écartée."
     },
     {
-      "answer": "CLE",
-      "confusion": {"with": "INDEX", "hint": "Ici, c'est une règle : chaque ligne a sa valeur, sans doublon."},
-      "clue": "Colonne (ou groupe de colonnes) qui identifie une ligne.",
-      "alt": ["Une ___ primaire ne peut être ni NULL ni en double."],
-      "fact": "Une clé primaire ne peut pas être NULL et ne peut pas avoir de doublon."
+      "answer": "CONDITION",
+      "clue": "Test vrai ou faux qui décide si une ligne est gardée.",
+      "alt": [
+        "Ce qui suit `WHERE` en est une."
+      ],
+      "fact": "On peut en combiner plusieurs avec AND et OR, en ajoutant des parenthèses pour lever le doute."
     },
     {
-      "answer": "TYPE",
-      "clue": "Ce que chaque colonne impose à ses valeurs : INTEGER, TEXT, DATE…",
-      "alt": ["`prix DECIMAL(8,2)` : DECIMAL en est un."],
-      "fact": "Piège : SQLite accepte presque n'importe quelle valeur dans une colonne, alors que PostgreSQL refuse un texte dans un INTEGER."
+      "answer": "FALSE",
+      "clue": "Valeur logique opposée à vrai.",
+      "alt": [
+        "`SELECT 1 = 2; -- résultat : ___`"
+      ],
+      "fact": "MySQL n'a pas de vrai booléen : il range cette valeur sous la forme du nombre 0."
     },
     {
       "answer": "DISTINCT",
-      "clue": "Mot-clé qui retire les lignes en double d'un résultat.",
-      "alt": ["`SELECT ___ ville FROM client;` : chaque ville une seule fois."],
-      "fact": "Il porte sur toute la ligne du résultat, pas sur la première colonne seulement."
+      "clue": "Mot-clé qui élimine les lignes identiques d'un résultat.",
+      "alt": [
+        "`SELECT ___ ville FROM client;`"
+      ],
+      "fact": "Il porte sur la ligne entière du résultat, pas seulement sur la première colonne citée."
     },
     {
-      "answer": "LIMIT",
-      "clue": "Mot-clé qui garde seulement les N premières lignes du résultat.",
-      "alt": ["`… ORDER BY prix DESC ___ 3;` : les trois plus chers."],
-      "fact": "Sans ORDER BY, les lignes gardées sont imprévisibles : la base les rend dans l'ordre qui l'arrange."
+      "answer": "PATTERN",
+      "clue": "Modèle de texte, avec des caractères spéciaux, comparé aux valeurs.",
+      "alt": [
+        "`LIKE 'A%'` : `'A%'` est le ___ recherché."
+      ],
+      "fact": "Le signe % y remplace une suite de caractères, et _ un seul caractère."
     },
     {
-      "answer": "COUNT",
-      "clue": "Fonction qui compte les lignes d'un résultat.",
-      "alt": ["`SELECT ___(*) FROM commande;` : combien de commandes ?"],
-      "fact": "COUNT(*) compte toutes les lignes, COUNT(email) seulement celles où email n'est pas NULL."
+      "answer": "TYPE",
+      "clue": "Indique la nature des valeurs qu'une colonne accepte.",
+      "alt": [
+        "`ALTER COLUMN age ___ INTEGER`"
+      ],
+      "fact": "SQLite est plus souple que les autres : il accepte souvent une valeur d'une autre nature."
+    },
+    {
+      "answer": "FLOAT",
+      "clue": "Type des nombres à virgule approchés.",
+      "alt": [
+        "`SELECT 0.1::___ + 0.2::___;  -- 0.30000000000000004`"
+      ],
+      "fact": "Pour de l'argent, mieux vaut un type décimal exact : les arrondis s'accumulent sinon."
+    },
+    {
+      "answer": "DATETIME",
+      "clue": "Type MySQL qui garde à la fois le jour et l'heure.",
+      "alt": [
+        "`created_at ___ -- 2026-03-01 14:30:00`"
+      ],
+      "fact": "Dans MySQL, TIMESTAMP est converti selon le fuseau horaire, pas ce type."
+    },
+    {
+      "answer": "LEFT",
+      "clue": "Jointure qui garde toutes les lignes de la première table citée.",
+      "alt": [
+        "`FROM client ___ JOIN commande ON …`"
+      ],
+      "fact": "Les lignes sans correspondance apparaissent quand même, complétées par des NULL."
+    },
+    {
+      "answer": "ENTITY",
+      "clue": "Chose du monde réel que l'on modélise, comme un client ou un produit.",
+      "alt": [
+        "Dans un schéma conceptuel, chaque rectangle en représente une."
+      ],
+      "fact": "En passant au modèle relationnel, elle devient le plus souvent une table."
+    },
+    {
+      "answer": "CONNECTION",
+      "clue": "Lien ouvert entre un programme et le serveur de base de données.",
+      "alt": [
+        "`DriverManager.get___(url, user, pwd)`"
+      ],
+      "fact": "En ouvrir une coûte cher : les applications en gardent un lot prêt, réutilisé à tour de rôle."
+    },
+    {
+      "answer": "PORT",
+      "clue": "Numéro qui désigne un service précis sur une machine.",
+      "alt": [
+        "`postgresql://localhost:5432` : 5432 est le ___."
+      ],
+      "fact": "PostgreSQL écoute par défaut sur 5432 et MySQL sur 3306."
+    },
+    {
+      "answer": "LOGIN",
+      "clue": "Ouverture d'une session avec un nom et un secret.",
+      "alt": [
+        "`CREATE ROLE ada ___ PASSWORD 'x';`"
+      ],
+      "fact": "Dans PostgreSQL, un rôle sans ce droit ne peut pas ouvrir de session."
+    },
+    {
+      "answer": "PASSWORD",
+      "clue": "Secret qui prouve l'identité d'un compte.",
+      "alt": [
+        "`CREATE USER ada WITH ___ '…';`"
+      ],
+      "fact": "Un serveur sérieux n'en garde qu'une empreinte, jamais le texte lisible."
+    },
+    {
+      "answer": "MARIADB",
+      "clue": "Base libre née d'une copie de MySQL.",
+      "alt": [
+        "`sudo apt install ___-server`"
+      ],
+      "fact": "Ses auteurs sont partis de MySQL après son rachat par Oracle."
+    },
+    {
+      "answer": "ENGINE",
+      "clue": "En anglais, le moteur qui range et relit réellement les données.",
+      "alt": [
+        "`CREATE TABLE t (id INT) ___=InnoDB;`"
+      ],
+      "fact": "MySQL permet de le choisir table par table."
+    },
+    {
+      "answer": "PGADMIN",
+      "clue": "Interface graphique officielle pour administrer PostgreSQL.",
+      "alt": [
+        "Outil à l'icône d'éléphant : `___4`, souvent ouvert dans le navigateur."
+      ],
+      "fact": "Il affiche aussi le plan d'exécution d'une requête sous forme de schéma."
+    },
+    {
+      "answer": "PROMPT",
+      "clue": "Invite affichée par un outil en ligne de commande, qui attend votre saisie.",
+      "alt": [
+        "`mydb=#` est un exemple de ___."
+      ],
+      "fact": "Dans psql, le signe # à la fin indique un superutilisateur, > un compte ordinaire."
+    },
+    {
+      "answer": "COMMENT",
+      "clue": "Texte explicatif ignoré par la base.",
+      "alt": [
+        "`-- ceci est un ___`"
+      ],
+      "fact": "SQL en connaît deux formes : après deux tirets, ou entre /* et */."
+    },
+    {
+      "answer": "OUTPUT",
+      "clue": "En anglais, ce qu'un programme renvoie : l'inverse de l'entrée.",
+      "alt": [
+        "`psql -o result.txt` enregistre l'___ dans un fichier."
+      ],
+      "fact": "Dans SQL Server, ce mot sert aussi de clause pour récupérer les lignes modifiées."
+    },
+    {
+      "answer": "INSERTION",
+      "clue": "Ajout de nouvelles lignes dans une table.",
+      "alt": [
+        "Ce que réalise `INSERT INTO … VALUES …`."
+      ],
+      "fact": "Regrouper plusieurs lignes dans une même commande est bien plus rapide qu'une par une."
+    },
+    {
+      "answer": "LOG",
+      "clue": "Journal où le serveur note ce qui se passe, erreurs comprises.",
+      "alt": [
+        "`ls /var/___/postgresql/`"
+      ],
+      "fact": "On peut demander à PostgreSQL d'y noter les requêtes les plus lentes."
+    },
+    {
+      "answer": "PAGE",
+      "clue": "Portion d'un long résultat, affichée à l'écran en une fois.",
+      "alt": [
+        "`LIMIT 20 OFFSET 40` donne la 3e ___."
+      ],
+      "fact": "Un numéro très grand avec OFFSET est lent : la base lit puis jette les lignes précédentes."
+    },
+    {
+      "answer": "COPY",
+      "clue": "Commande PostgreSQL qui charge ou exporte d'un coup le contenu d'un fichier.",
+      "alt": [
+        "`___ client FROM STDIN CSV;`"
+      ],
+      "fact": "Elle est nettement plus rapide que des milliers d'insertions séparées."
+    },
+    {
+      "answer": "SAMPLE",
+      "clue": "Petit échantillon de données servant à tester.",
+      "alt": [
+        "`CREATE TABLE ____data AS SELECT …`"
+      ],
+      "fact": "PostgreSQL sait tirer un échantillon au hasard avec la clause TABLESAMPLE."
     }
+  ],
+  "layout": [
+    "0 12 down CONDITION",
+    "12 10 down FALSE",
+    "6 9 down FLOAT",
+    "5 10 across NOT",
+    "5 5 down CONNECTION",
+    "2 1 across SET",
+    "7 2 down LOG",
+    "9 3 down INSERTION",
+    "0 3 down OUTPUT",
+    "0 6 down TYPE",
+    "3 3 across PAGE",
+    "5 0 across PORT",
+    "8 11 down INTO",
+    "10 7 across ENTITY",
+    "7 0 across DDL",
+    "13 7 across CREATE",
+    "12 12 down DEFINE",
+    "9 7 down SELECT",
+    "12 0 across DATETIME",
+    "11 1 down MARIADB",
+    "14 0 across DISTINCT",
+    "16 6 across PATTERN",
+    "9 0 across ENGINE",
+    "0 1 down PASSWORD",
+    "0 1 across PROMPT",
+    "8 8 across LOGIN",
+    "2 6 across PGADMIN",
+    "0 10 down COMMENT",
+    "6 7 across LEFT",
+    "1 8 down SAMPLE",
+    "14 6 down COPY",
+    "16 1 across DROP"
   ]
 }

@@ -2,7 +2,7 @@
 mot: PRIMAIRE
 titre: Clé primaire
 niveau: 2
-voir_aussi: [CLE, ETRANGERE, UNIQUE]
+voir_aussi: [ETRANGERE, UNIQUE]
 docs:
   - titre: Documentation PostgreSQL – Primary Keys
     url: https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS
