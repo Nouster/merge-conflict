@@ -55,10 +55,11 @@ test("animations réduites : pas de séquence, la carte tout de suite", async ({
   await expect(page.locator(".xp-screen")).toHaveCount(0);
 });
 
-test("rien de nouveau : écran de fin sans carte", async ({ page }) => {
+test("rien de nouveau : pas de séquence, la carte montre quand même où on en est", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript((words) => localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ poo: words })), [...g.words.map((w) => w.answer), g.mystery.answer]);
   await finish(page);
   await expect(page.locator("dialog.end")).toBeVisible({ timeout: 20_000 });
-  await expect(page.locator(".xp-card")).toHaveCount(0);
+  await expect(page.locator("dialog.end .xp-card")).toContainText("notions");
+  await expect(page.locator(".xp-chips")).toHaveCount(0);
 });
