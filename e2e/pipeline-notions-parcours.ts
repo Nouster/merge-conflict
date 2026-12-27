@@ -125,9 +125,10 @@ export function pipelineTests() {
     await gauge(page, 0); // valeur d'avant le push
     await expect(page.locator(".np-gcap")).toBeVisible();
     await expect(page.locator(".np-win")).toHaveCount(0);
-    await page.getByRole("button", { name: `${b}, à revoir, lire la fiche` }).click();
-    await expect(page.locator(".fiche-panel h2")).toHaveText(b);
-    await page.getByRole("button", { name: "Fermer la fiche" }).click();
+    // #683 les lignes du résultat ne s'ouvrent pas : git push reste le seul geste
+    await expect(page.locator(".np-stages .np-stage")).toHaveCount(5);
+    await expect(page.locator(".np-stages .np-stage").filter({ hasText: b })).toHaveText(`✗${b}, à revoir`);
+    await expect(page.locator(".np-stages button")).toHaveCount(0);
 
     const before = (await events(page)).length;
     await pushBtn(page).click();

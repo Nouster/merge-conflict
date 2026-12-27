@@ -61,7 +61,10 @@
 .exam-ic svg { width: 26px; height: 26px; }
 .exam-w { flex: none; width: 100%; min-height: 48px; align-items: center; padding: 4px 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
 .exam-w .hf-pmc { flex: 1; }
+.exam-wt { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.exam-wt .gitshow { flex: none; margin: 0; }
 .exam-w:hover b { text-decoration: underline; }
+.exam-w:hover .gitshow { border-color: var(--info); }
 .exam-w code, .exam-code :is(.clue-list, .hf-clue) code { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Partie : l'écran du jeu, sans score, combo, jetons, anecdote ni git log */

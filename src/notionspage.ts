@@ -593,7 +593,7 @@ export function notionsPage(): HTMLElement {
         h(
           "ul",
           { class: "np-stages" },
-          ...items.map((q) => h("li", {}, h("button", { class: "np-stage", type: "button", "aria-label": `${q.f.titre}, ${q.ok ? "testée" : "à revoir"}, lire la fiche`, onclick: () => read(branch.id, q.f.mot) }, resultRound(q), h("span", {}, q.f.titre), h("span", { class: "np-chev", "aria-hidden": "true" }, "›")))),
+          ...items.map((q) => h("li", {}, h("div", { class: "np-stage" }, resultRound(q), h("span", {}, q.f.titre, h("span", { class: "sr-only" }, q.ok ? ", testée" : ", à revoir"))))),
         ),
       ],
       [gauge(), go],
