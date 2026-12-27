@@ -1,8 +1,8 @@
 ---
 mot: DOUBLON
 titre: Doublon
-niveau: 1
-voir_aussi: [DISTINCT, UNIQUE, CLE]
+niveau: 2
+voir_aussi: [DISTINCT, UNIQUE]
 docs:
   - titre: Documentation SQLite – SELECT (DISTINCT)
     url: https://www.sqlite.org/lang_select.html

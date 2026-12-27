@@ -2,7 +2,7 @@
 mot: AFTERALL
 titre: "@AfterAll"
 niveau: 1
-voir_aussi: [BEFOREALL, AFTEREACH]
+voir_aussi: [AFTEREACH]
 docs:
   - titre: JUnit 5 – Cycle de vie des tests
     url: https://junit.org/junit5/docs/current/user-guide/#writing-tests-classes-and-methods

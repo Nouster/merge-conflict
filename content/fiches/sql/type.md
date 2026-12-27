@@ -2,7 +2,7 @@
 mot: TYPE
 titre: Type de colonne
 niveau: 1
-voir_aussi: [COLONNE, TABLE, "NULL"]
+voir_aussi: [TABLE, "NULL"]
 docs:
   - titre: Documentation PostgreSQL – Data Types
     url: https://www.postgresql.org/docs/current/datatype.html

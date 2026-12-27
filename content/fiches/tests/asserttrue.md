@@ -2,7 +2,7 @@
 mot: ASSERTTRUE
 titre: assertTrue
 niveau: 1
-voir_aussi: [ASSERTION, ASSERTEQUALS, ECHEC]
+voir_aussi: [ASSERTION, ECHEC]
 docs:
   - titre: JUnit 5 – Assertions
     url: https://junit.org/junit5/docs/current/user-guide/#writing-tests-assertions

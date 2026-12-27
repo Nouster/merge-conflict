@@ -1,7 +1,7 @@
 ---
 mot: DUMP
 titre: Dump
-niveau: 3
+niveau: 1
 voir_aussi: [SAUVEGARDE, MIGRATION, SCHEMA]
 docs:
   - titre: Documentation SQLite – L'outil en ligne de commande

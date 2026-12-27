@@ -1,7 +1,7 @@
 ---
 mot: BUG
 titre: Bug
-niveau: 1
+niveau: 2
 voir_aussi: [DEBUG, REGRESSION, ECHEC, UNITAIRE]
 docs:
   - titre: Wikipédia – Bug (informatique)

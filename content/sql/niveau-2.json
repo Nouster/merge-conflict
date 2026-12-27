@@ -19,7 +19,6 @@
     },
     {
       "answer": "INDEX",
-      "confusion": {"with": "CLE", "hint": "Ici, rien n'est garanti : c'est un raccourci pour chercher plus vite."},
       "clue": "Structure qui accélère les recherches, comme celui d'un livre.",
       "alt": ["`CREATE ___ idx_nom ON client(nom);`"],
       "fact": "La plupart des bases utilisent des arbres B (B-tree) pour leurs index."

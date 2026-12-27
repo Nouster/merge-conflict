@@ -1,8 +1,8 @@
 ---
 mot: BOOLEEN
 titre: Booléen
-niveau: 1
-voir_aussi: [TYPE, ENTIER, PREDICAT]
+niveau: 2
+voir_aussi: [TYPE]
 docs:
   - titre: Documentation SQLite – Types de données (booléens)
     url: https://www.sqlite.org/datatype3.html#boolean_datatype

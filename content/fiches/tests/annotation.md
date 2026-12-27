@@ -2,7 +2,7 @@
 mot: ANNOTATION
 titre: Annotation de test
 niveau: 1
-voir_aussi: [JUNIT, ASSERTION]
+voir_aussi: [ASSERTION]
 docs:
   - titre: JUnit 5 User Guide – Annotations
     url: https://docs.junit.org/5.13.0/user-guide/#writing-tests-annotations

@@ -1,7 +1,7 @@
 ---
 mot: ARRANGE
 titre: Arrange (motif AAA)
-niveau: 1
+niveau: 2
 voir_aussi: [ACT, ASSERTION, BEFOREEACH]
 docs:
   - titre: Microsoft – Bonnes pratiques des tests unitaires (AAA)

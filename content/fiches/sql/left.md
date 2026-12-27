@@ -1,7 +1,7 @@
 ---
 mot: LEFT
 titre: LEFT JOIN
-niveau: 2
+niveau: 1
 voir_aussi: [JOINTURE, INNER, "NULL"]
 docs:
   - titre: Documentation PostgreSQL – Joined Tables
