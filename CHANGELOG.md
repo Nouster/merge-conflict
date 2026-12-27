@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- fix: In your profile, the latest notions now show "git show" instead of an arrow, so it is clear that a tap opens a card
 - fix: On the home screen, every fold arrow now sits at the right edge of its row, on phone and computer
 - feat: You can now tap or click the "merge commits" bubble to hide it when it covers cells; it comes back when you return to the word
 - feat: Debugs ◆ are easier to earn and to follow: 5 words in a row now give you one (it took 8), the gauge fills up word after word, and using a hint no longer breaks your combo. The linter now costs a ◆ and never points
