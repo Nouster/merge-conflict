@@ -233,6 +233,8 @@ export function examJourneys() {
     await expect(page.locator(".cell.wrong")).toHaveCount(0);
     for (const w of g.words.filter((x) => x === last || cellsOf(x).some((c) => cellsOf(last).includes(c)))) await write(page, w);
     await page.keyboard.press("Enter");
+    // les 20 mots se valident un à un : bien plus long sur une machine chargée
+    await expect(page.locator(".hf-count")).toHaveText("20/20", { timeout: 45_000 });
     await succeeded(page);
     expect(await stored(page, "grade-seen:v2")).toBe(4);
   });
