@@ -7,6 +7,13 @@ const keys = (w: Word) => [...w.answer].map((_, i) => at(w, i).join(","));
 const name = (w: Word) => `Mot ${w.number} ${w.dir === "down" ? "vertical" : "horizontal"}`;
 const shown = (w: Word) => w.clue.replace(/`/g, "");
 
+// #652 Des lettres sont posées au départ : le curseur va à la première case restée vide
+async function firstFree(page: Page, w: Word) {
+  for (let i = 0; i < w.answer.length; i++)
+    if (!(await cell(page, ...at(w, i)).getAttribute("class"))!.includes("given")) return at(w, i);
+  throw new Error(`${w.answer} : aucune case libre`);
+}
+
 export async function checkSense(page: Page) {
   const g = loadGrid("git", 1);
   const words = ordered(g);
@@ -41,12 +48,12 @@ export async function checkSense(page: Page) {
   await d.click();
   await expect(bar).toContainText(shown(down));
   await expect(d).toHaveAttribute("aria-pressed", "true");
-  await expect(cell(page, down.row, down.col)).toHaveClass(/selected/);
+  await expect(cell(page, ...(await firstFree(page, down)))).toHaveClass(/selected/);
   // La paire reste, même sur une case simple, et permet de revenir
   await expect(group.getByRole("button")).toHaveCount(2);
   await a.click();
   await expect(a).toHaveAttribute("aria-pressed", "true");
-  await expect(cell(page, across.row, across.col)).toHaveClass(/selected/);
+  await expect(cell(page, ...(await firstFree(page, across)))).toHaveClass(/selected/);
 
   // Un toucher sur la grille l'oublie : case simple, numéro seul
   await cell(page, ...at(across, lone(across))).click();
