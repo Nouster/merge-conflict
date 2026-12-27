@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { between, cardChips, commitLabels, goalText, wordDelay } from "../../src/xpcore.ts";
+import { between, cardChips, commitLabels, goalText, newSince, wordDelay } from "../../src/xpcore.ts";
 import { newestFirst, record } from "../../src/wordhistorycore.ts";
 
 const words = (n) => Array.from({ length: n }, (_, i) => `M${i + 1}`);
@@ -46,4 +46,8 @@ test("date de découverte posée une seule fois, plus récent d'abord, repli sur
   h["poo:OLD"] = { last: new Date(1500).toISOString(), how: null, seen: 1, errors: 0 };
   h["poo:MIGRE"] = { last: null, how: null, seen: 0, errors: 0 };
   assert.deepEqual(newestFirst(h), ["poo:B", "poo:OLD", "poo:A", "poo:MIGRE"]);
+});
+
+test("notions nouvelles, même si la synchronisation a retrié la liste", () => {
+  assert.deepEqual(newSince(["A", "B", "M", "Z"], ["Z", "M"]), ["A", "B"]);
 });

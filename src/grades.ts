@@ -14,6 +14,7 @@ import { sound } from "./audio";
 import { HOTFIX_GRADE } from "./hotfixcore";
 import { markMet } from "./onboarding";
 import { promoBubble, refreshAvatars } from "./appbar";
+import { newSince } from "./xpcore";
 
 export interface Grade {
   name: string;
@@ -99,7 +100,7 @@ export const markGridStart = (gridId: string, theme: string) => {
   // #661 Ce qui était déjà appris au début : gardé avec la grille, pour qu'une reprise montre tous ses mots
   if (readStart()?.id === gridId) return;
   try {
-    localStorage.setItem(XP_KEY, JSON.stringify({ id: gridId, n: unlockedNotions(theme).length }));
+    localStorage.setItem(XP_KEY, JSON.stringify({ id: gridId, had: unlockedNotions(theme) }));
   } catch {
     /* navigation privée */
   }
@@ -107,9 +108,10 @@ export const markGridStart = (gridId: string, theme: string) => {
 
 const XP_KEY = IS_DEVELOP ? "merge-conflict:develop:xp-start:v1" : "merge-conflict:xp-start:v1";
 
-function readStart(): { id: string; n: number } | null {
+function readStart(): { id: string; had: string[] } | null {
   try {
-    return JSON.parse(localStorage.getItem(XP_KEY) ?? "null") as { id: string; n: number } | null;
+    const v = JSON.parse(localStorage.getItem(XP_KEY) ?? "null") as { id: string; had?: unknown } | null;
+    return v && Array.isArray(v.had) ? (v as { id: string; had: string[] }) : null;
   } catch {
     return null;
   }
@@ -125,7 +127,7 @@ export function takeGridNotions(gridId: string, theme: string): string[] {
     /* navigation privée */
   }
   if (!THEMES.some((t) => t.id === theme && t.available)) return [];
-  return unlockedNotions(theme).slice(start.n).filter((m) => ficheExists(theme, m));
+  return newSince(unlockedNotions(theme), start.had).filter((m) => ficheExists(theme, m));
 }
 /** La version a bougé depuis le début de la grille : { from, to }, sinon null. À appeler une fois, à la fin. */
 export function takeVersionBump(): { from: string; to: string } | null {
