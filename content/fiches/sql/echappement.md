@@ -2,7 +2,7 @@
 mot: ECHAPPEMENT
 titre: Échappement
 niveau: 3
-voir_aussi: [INJECTION, PREPAREE, APOSTROPHE]
+voir_aussi: [INJECTION, PREPAREE]
 docs:
   - titre: OWASP – Prévenir l'injection SQL
     url: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html

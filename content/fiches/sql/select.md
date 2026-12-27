@@ -2,7 +2,7 @@
 mot: SELECT
 titre: SELECT
 niveau: 1
-voir_aussi: [WHERE, TRI, JOINTURE, REQUETE]
+voir_aussi: [WHERE, TRI, JOINTURE]
 docs:
   - titre: Documentation PostgreSQL – SELECT
     url: https://www.postgresql.org/docs/current/sql-select.html

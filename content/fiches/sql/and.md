@@ -2,7 +2,7 @@
 mot: AND
 titre: AND
 niveau: 1
-voir_aussi: [WHERE, NOT, BETWEEN, PREDICAT]
+voir_aussi: [WHERE, NOT, BETWEEN]
 docs:
   - titre: Documentation SQLite – Expressions
     url: https://www.sqlite.org/lang_expr.html
