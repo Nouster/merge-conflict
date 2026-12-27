@@ -1,6 +1,6 @@
 // #586 Profil · la carrière en une ligne : les 13 grades reliés, qui s'allument jusqu'au grade du joueur.
 import { sound } from "./audio";
-import { LAST, FIRST_MASTERED_GRADE, linePosition } from "./careercore";
+import { LAST, linePosition } from "./careercore";
 import { h } from "./dom";
 import { button } from "./button";
 import { eventButton, examWait, waitBar } from "./examcard";
@@ -39,7 +39,7 @@ export function careerCard(seen: number | undefined, save: (index: number) => vo
     const g = GRADES[i];
     const got = i <= s.index, isNext = i === nextI;
     const kind = i === 0 ? null : got ? "Examen réussi" : "Examen à venir";
-    const threshold = i === LAST ? "Toutes les notions" : `${s.progress[i].total} notions${i < FIRST_MASTERED_GRADE ? "" : " maîtrisées"}`;
+    const threshold = `${s.progress[i].total} notions`;
     const text = got || isNext ? (i === 0 ? "Tutoriel" : EXAMS[i]!.name) : threshold;
     const p = s.progress[i];
     return h(
@@ -53,7 +53,7 @@ export function careerCard(seen: number | undefined, save: (index: number) => vo
         kind ? h("div", { class: "cl-kind" }, kind) : null,
         h("div", { class: "cl-what" }, text),
         isNext ? h("div", { class: "cl-gauge", "aria-hidden": "true" }, h("i", { style: `width: ${Math.round((p.done / p.total) * 100)}%` })) : null,
-        isNext ? h("div", { class: "cl-kind" }, `${p.done} / ${p.total} ${i < FIRST_MASTERED_GRADE ? "notions" : "maîtrisées"}`) : null,
+        isNext ? h("div", { class: "cl-kind" }, `${p.done} / ${p.total} notions`) : null,
       ),
     );
   }

@@ -33,11 +33,13 @@ interface Seed {
   missing?: number;
   /** Joueur d'avant les examens : la clé des refus n'existe pas encore. */
   before?: boolean;
+  /** #659 Toutes les notions ont été prises dans le git log (mots révélés). */
+  revealed?: boolean;
 }
 
-export async function seedExam(page: Page, { exam, refused, missing = 0, before }: Seed) {
+export async function seedExam(page: Page, { exam, refused, missing = 0, before, revealed }: Seed) {
   await page.addInitScript(
-    ([unlocked, grade, exams]) => {
+    ([unlocked, grade, exams, revealed]) => {
       sessionStorage.setItem("merge-conflict:intro-seen", "1");
       if (sessionStorage.getItem("seeded")) return;
       sessionStorage.setItem("seeded", "1");
@@ -47,8 +49,9 @@ export async function seedExam(page: Page, { exam, refused, missing = 0, before 
       set("grade-seen:v2", String(grade));
       set("hotfix:v1", "{}");
       if (exams) set("exams:v1", exams);
+      if (revealed) set("word-history:v1", Object.fromEntries(Object.entries(unlocked).flatMap(([t, words]) => words.map((w) => [`${t}:${w}`, { last: null, how: "revealed", seen: 1, errors: 0 }]))));
     },
-    [notions(AT[exam] - missing), exam - 1, before ? null : refused ? { [exam]: refused } : {}] as const,
+    [notions(AT[exam] - missing), exam - 1, before ? null : refused ? { [exam]: refused } : {}, revealed ?? false] as const,
   );
 }
 

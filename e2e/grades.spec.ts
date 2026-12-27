@@ -119,9 +119,9 @@ test("#586 un seul grade déplié à la fois : réussi, à venir avec sa jauge, 
   await expect(row("Alternant·e")).toHaveAttribute("aria-expanded", "true");
   await expect(row("Stagiaire")).toHaveAttribute("aria-expanded", "false");
   await row("Senior").click();
-  await expect(panel).toHaveText(`Examen à venir${AT[5]} notions maîtrisées`); // #633 le seuil suit le catalogue
+  await expect(panel).toHaveText(`Examen à venir${AT[5]} notions`); // #633 le seuil suit le catalogue
   await row("Core maintainer").click();
-  await expect(panel).toHaveText("Examen à venirToutes les notions");
+  await expect(panel).toHaveText(`Examen à venir${AT[12]} notions`);
   await row("Core maintainer").click();
   await expect(panel).toHaveCount(0);
   await expect(page.locator(".exam-event")).toHaveCount(0);

@@ -4,9 +4,7 @@ import { gradeHeld, openExamFor, pruneRefusals } from "./examcore";
 import { currentRefusals, examSaveId, examsKnown, clearGridSave, saveRefusals } from "./storage";
 import { cmdButton } from "./cmdbutton";
 import { THEMES } from "./config";
-import { FIRST_MASTERED_GRADE, GRADE_DEFS, LAST, countFor, gradeIndex, isMastered, legacyGrade, thresholds, version, versionText } from "./careercore";
-import { loadWordHistory } from "./wordhistory";
-import { wordKey } from "./wordhistorycore";
+import { GRADE_DEFS, LAST, gradeIndex, legacyGrade, thresholds, version, versionText } from "./careercore";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
 import { fichesOf } from "./fiche";
@@ -20,21 +18,21 @@ import { promoBubble, refreshAvatars } from "./appbar";
 export interface Grade {
   name: string;
   color: string;
-  /** Condition, telle qu'affichée (« 120 notions découvertes »), au seuil minimal : voir `condAt` pour le catalogue actuel. */
+  /** Condition, telle qu'affichée (« 120 notions »), au seuil minimal : voir `condAt` pour le catalogue actuel. */
   cond: string;
   /** Seuil minimal de notions uniques (#633 : le seuil réel suit le catalogue, voir `thresholds`). */
   at: number;
 }
 
-/** #633 Condition d'un grade au seuil réel `at` (« 120 notions découvertes »). */
-export const condAt = (i: number, at: number) => (i === LAST ? "toutes les notions" : `${at} notions ${i < FIRST_MASTERED_GRADE ? "découvertes" : "maîtrisées"}`);
+/** #633 Condition d'un grade au seuil réel `at` (« 120 notions »). */
+export const condAt = (at: number) => `${at} notions`;
 
-/** #272 13 grades ; le dernier (« toutes les notions ») prend le seuil du catalogue dans `gradeState`. */
-export const GRADES: Grade[] = GRADE_DEFS.map((g, i) => ({
+/** #272 13 grades. */
+export const GRADES: Grade[] = GRADE_DEFS.map((g) => ({
   name: g.name,
   color: g.color,
   at: g.at,
-  cond: condAt(i, g.at),
+  cond: condAt(g.at),
 }));
 
 /** Où en est le joueur vers un grade. */
@@ -48,16 +46,13 @@ export interface Progress {
 export interface GradeState {
   /** Indice du grade atteint, -1 sous Stagiaire. */
   index: number;
-  /** Notions découvertes et maîtrisées (uniques), et total du catalogue. */
+  /** Notions débloquées (uniques), et total du catalogue. */
   unlocked: number;
-  mastered: number;
   total: number;
   /** #550 Grade dont l'examen est ouvert (seuil de notions atteint), 0 sinon. */
   exam: number;
   /** Version vX.Y.Z du joueur. */
   version: string;
-  /** Les notions qui comptent pour le grade actuel : « découvertes » jusqu'à Junior, « maîtrisées » ensuite. */
-  unit: "découvertes" | "maîtrisées";
   /** Progression vers chaque grade (même ceux déjà atteints). */
   progress: Progress[];
 }
@@ -68,22 +63,19 @@ const LEGACY_KEY = IS_DEVELOP ? "merge-conflict:develop:grade-seen:v1" : "merge-
 
 /** Calcul du grade à partir des notions débloquées sur l'appareil. */
 export function gradeState(): GradeState {
-  const hist = loadWordHistory();
-  let found = 0, mastered = 0, total = 0;
+  let found = 0, total = 0;
   for (const t of THEMES) {
     if (!t.available) continue;
     for (const f of fichesOf(t.id)) {
       total++;
-      if (!isNotionFound(t.id, f.mot)) continue;
-      found++;
-      if (isMastered(hist[wordKey(t.id, f.mot)]?.how)) mastered++;
+      if (isNotionFound(t.id, f.mot)) found++;
     }
   }
-  const counts = { found, mastered, total };
+  const counts = { found, total };
   const th = thresholds(total);
-  const progress = th.map((at, i) => {
-    const n = countFor(i, counts);
-    return { done: Math.min(n, at), total: at, where: `${Math.min(n, at)}/${at} notions` };
+  const progress = th.map((at) => {
+    const done = Math.min(found, at);
+    return { done, total: at, where: `${done}/${at} notions` };
   });
   // #189 Un grade obtenu reste acquis : quand une grille gagne des notions (densification) ou que l'échelle change,
   // le joueur ne redescend pas. Seul git reset --hard (resetGrade) le remet à zéro.
@@ -92,13 +84,12 @@ export function gradeState(): GradeState {
   const test = testGrade();
   const index = test ?? (examsKnown() ? gradeHeld(seen() ?? -1, earned) : Math.max(earned, seen() ?? -1));
   const exam = test === null ? openExamFor(index, earned) : openExamFor(test, LAST);
-  return { index, exam, unlocked: found, mastered, total, version: versionText(version(index, counts)), unit: index < FIRST_MASTERED_GRADE ? "découvertes" : "maîtrisées", progress };
+  return { index, exam, unlocked: found, total, version: versionText(version(index, counts)), progress };
 }
 
-/** Raison d'une promotion, pour la carte (« Toutes les notions de poo · niveau 1 débloquées »). */
+/** Raison d'une promotion, pour la carte (« 120 notions débloquées »). */
 function reasonFor(i: number, s: GradeState) {
-  if (i === LAST) return `Les ${s.total} notions maîtrisées`;
-  return `${s.progress[i].total} notions ${i < FIRST_MASTERED_GRADE ? "découvertes" : "maîtrisées"}`;
+  return `${s.progress[i].total} notions débloquées`;
 }
 
 /** #272 Version au début d'une grille, pour la ligne « release vA → vB » de l'écran de fin. */
@@ -229,7 +220,7 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
   const tag = gradeTag(to);
   const nx = GRADES[idx + 1];
   const feat = idx === HOTFIX_GRADE ? "mode Hotfix débloqué" : "nouveau titre sur ton profil";
-  const goal = nx ? `Prochain : ${nx.name} à ${condAt(idx + 1, gradeState().progress[idx + 1].total)}` : "Tu as tout débloqué. Chaque nouvelle branche rouvre Core maintainer.";
+  const goal = nx ? `Prochain : ${nx.name} à ${condAt(gradeState().progress[idx + 1].total)}` : "Tu as atteint le plus haut grade.";
   let close = () => {};
   const go = opts.modal ? cmdButton({ cmd: "continuer", label: "Continuer", run: () => close() }) : null;
   const card = h(
@@ -325,7 +316,7 @@ export function rankPill(pulse = false): HTMLElement {
             {},
             "Prochain : ",
             h("b", { style: `color: ${next.color}` }, next.name),
-            `, ${condAt(GRADES.indexOf(next), p.total)}.`,
+            `, ${condAt(p.total)}.`,
             h("div", { class: "rank-gauge", "aria-hidden": "true" }, h("span", { style: `width: ${Math.round((p.done / p.total) * 100)}%; background: ${next.color}` })),
             h("div", { class: "muted small" }, p.where),
           )
