@@ -51,15 +51,17 @@ test("lien depuis l'accueil avec compteur", async ({ page }) => {
   await expect(page.locator(".gitgraph")).toBeVisible();
 });
 
-test("après une partie : puces « nouvelles », fiche ouverte depuis la page, lien de fin de partie", async ({ page }) => {
+test("après une partie : puces « nouvelles », fiche ouverte depuis la page", async ({ page }) => {
   await open(page, g1);
   for (const w of ordered(g1)) await solveWord(page, g1, w);
   await guessMystery(page, g1.mystery.answer);
   const end = page.locator("dialog.end");
   await expect(end).toBeVisible();
-  await end.getByRole("link", { name: /nouvelles? notions?/ }).click();
+  await end.getByRole("link", { name: "Retour à l'accueil" }).click(); // #679 les Notions s'ouvrent depuis l'accueil
+  await page.getByRole("link", { name: /^Notions/ }).click();
   await expect(page).toHaveURL(/#\/notions$/);
   await expect(end).toHaveCount(0);
+  await page.locator('.np-branch[data-theme="poo"]').click();
 
   const answers = new Set([...g1.words.map((w) => w.answer), g1.mystery.answer]);
   const level1 = motsOf("poo", 1);
