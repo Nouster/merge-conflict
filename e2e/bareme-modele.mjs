@@ -1,4 +1,4 @@
-// #497 Modèle du barème v4, écrit à part du jeu (src/game.ts) : chaque événement d'une partie, avec un barème en paramètre.
+// #497 #633 Modèle du barème (v5), écrit à part du jeu (src/game.ts) : chaque événement d'une partie, avec un barème en paramètre.
 // e2e/bareme.spec.ts joue de vraies parties et compare le score du jeu à celui du modèle, au point près.
 import { readFileSync, readdirSync } from "node:fs";
 const D = new URL("../src/grids/", import.meta.url).pathname;
@@ -11,6 +11,13 @@ export const V4 = {
   mergeBase: 2500, mergeTot: 1500, mergeFaux: 200, erreur: [0, 0, 100, 100],
   jeton: 200, serie: 200, depart: [0, 3, 2, 1], excedentPoints: false,
   linter: (_n, x) => 200 * x, // (n° du linter payé en points dans la grille, multiplicateur de combo en cours)
+  serieMots: 2,
+};
+
+/** #633 Barème v5 (points/v5/BAREME-V5.md, validé le 26/12/2026) : chaque mot vaut deux fois moins, le merge final garde sa valeur. */
+export const V5 = {
+  ...V4, base: [0, 25, 50, 75], lettre: 5, liens: [0, 10, 30, 60, 100, 150, 210], erreur: [0, 0, 50, 50],
+  jeton: 100, serie: 100, linter: (_n, x) => 100 * x, serieMots: 4,
 };
 
 /** Base d'un mot : un nombre, ou un par niveau. */
@@ -40,7 +47,7 @@ export function partie(G, S, banque = 0) {
     if (G.cases[i].some((c) => p.revele.has(c))) { p.streak = 0; p.top = 0; gain = Math.round(b / 2); add("mots", gain); }
     else {
       p.streak++; gain = Math.round(b * mult()); add("mots", gain);
-      if (mult() >= S.combo.at(-1) && ++p.top >= 2) {
+      if (mult() >= S.combo.at(-1) && ++p.top >= S.serieMots) {
         p.top = 0;
         if (!p.donne && p.jetons < 5) p.jetons++; else { add("serie", S.serie); gain += S.serie; }
         p.donne = true;

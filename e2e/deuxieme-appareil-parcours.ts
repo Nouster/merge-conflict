@@ -6,7 +6,7 @@ const ANON = { session: { access: "a", refresh: "r", exp: Date.now() + 3_600_000
 const rec = { best: 500, stars: 2, plays: 3 };
 /** Le compte : 4 grilles dont une déjà jouée sur l'appareil, le pseudo Kira, HEAD sur git-1. */
 const account = () => ({
-  schema: 1, resets: 2, grade: 1,
+  schema: 6, resets: 2, grade: 1, // #633 barème v5 : un compte au format 5 perdrait ses records
   grids: { "git-1": rec, "git-1-2": rec, "sql-1": rec, "poo-1": { best: 100, stars: 1, plays: 9 } },
   unlocked: { git: ["COMMIT"] },
   choices: { name: { v: "Kira", at: 5 }, head: { v: "git-1-2", at: 5 } },

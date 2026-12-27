@@ -17,8 +17,12 @@ import { bestHow, type WordEntry, type WordHistory } from "./wordhistorycore.ts"
  * 3 (#493) : puces du Setup, qu'un jeu au format 2 effacerait de même.
  * 4 : grilles en pause, qu'un jeu au format 3 effacerait de même.
  * 5 (#550) : examens refusés ; un jeu au format 4 donnerait aussi les grades sans examen.
+ * 6 (#633) : barème v5. Une sauvegarde d'avant porte des points v4 : `withoutPoints` les retire à la relecture,
+ * et un jeu au format 5 ne renvoie plus les siens.
  */
-export const SAVE_SCHEMA = 5;
+export const SAVE_SCHEMA = 6;
+/** #633 Premier format dont les points sont au barème v5. */
+export const POINTS_SCHEMA = 6;
 /** Taille maximale du document côté serveur (octets). */
 export const SAVE_MAX_BYTES = 1_048_576;
 
@@ -291,6 +295,21 @@ export function mergeSaves(a: SaveDoc, b: SaveDoc): SaveDoc {
   });
 }
 
+/**
+ * #633 Nouveau barème : records, historique des points, puces achetées et parties en pause repartent de zéro.
+ * Notions, grades, examens, checks et grilles finies (`stars`, `plays`) restent. Les puces branchées restent aussi :
+ * une puce qui n'est plus possédée retombe sur Git, une puce gagnée à un examen reste branchée.
+ */
+export function withoutPoints<T extends Pick<SaveDoc, "grids" | "history" | "setup" | "pending">>(s: T): T {
+  return {
+    ...s,
+    grids: Object.fromEntries(Object.entries(s.grids).map(([id, g]) => [id, { ...g, best: 0 }])),
+    history: [],
+    setup: { owned: {}, plugged: s.setup.plugged },
+    pending: Object.fromEntries(Object.entries(s.pending).filter(([id]) => examOf(id))),
+  };
+}
+
 /** ◆ disponibles dans une sauvegarde. */
 export const saveBonus = (s: SaveDoc) => bonusOf(s.cards);
 
@@ -362,32 +381,30 @@ export function parseSaveDoc(raw: unknown): ParsedSave {
   const hints = obj(r.cardHints);
   const cards = mapOf(r.cards, (x) => obj(x) as unknown as CardState);
   const grids = mapOf(r.grids, (x) => ({ best: nat(obj(x).best), stars: Math.min(3, nat(obj(x).stars)), plays: nat(obj(x).plays) }));
-  return {
-    status: "ok",
-    save: settleExams({
-      schema: SAVE_SCHEMA,
-      resets: nat(r.resets),
-      grids,
-      unlocked: mapOf(r.unlocked, strings),
-      read: mapOf(r.read, strings),
-      words: mapOf(r.words, readWord),
-      grade: typeof r.grade === "number" && Number.isInteger(r.grade) ? Math.max(-1, r.grade) : -1,
-      // le document ne porte pas de compteur de ◆ : elles se déduisent des fiches déjà marquées
-      cards: parseDefis({ cards, bonus: bonusOf(cards) }).cards,
-      cardHints: { hinted: hints.hinted === true, failNoted: hints.failNoted === true },
-      hotfix: readHotfix(r.hotfix),
-      seen: Object.fromEntries((Object.keys(emptySeen()) as (keyof SeenOnce)[]).map((k) => [k, strings(obj(r.seen)[k])])) as unknown as SeenOnce,
-      ...(r.init === "done" || r.init === "skipped" ? { init: r.init } : {}),
-      choices,
-      headBy: mapOf(r.headBy, latestOf(isString)),
-      history: r.schema < 2 ? legacyHistory(grids) : parseHistory(r.history),
-      setup: parseSetup(r.setup),
-      pending: mapOf(r.pending, (x) => {
-        const p = obj(x);
-        const save = p.save && typeof p.save === "object" && !Array.isArray(p.save) ? (p.save as Raw) : null;
-        return save || p.save === null ? { at: nat(p.at), save } : null;
-      }),
-      exams: parseRefusals(r.exams),
+  const save: SaveDoc = settleExams({
+    schema: SAVE_SCHEMA,
+    resets: nat(r.resets),
+    grids,
+    unlocked: mapOf(r.unlocked, strings),
+    read: mapOf(r.read, strings),
+    words: mapOf(r.words, readWord),
+    grade: typeof r.grade === "number" && Number.isInteger(r.grade) ? Math.max(-1, r.grade) : -1,
+    // le document ne porte pas de compteur de ◆ : elles se déduisent des fiches déjà marquées
+    cards: parseDefis({ cards, bonus: bonusOf(cards) }).cards,
+    cardHints: { hinted: hints.hinted === true, failNoted: hints.failNoted === true },
+    hotfix: readHotfix(r.hotfix),
+    seen: Object.fromEntries((Object.keys(emptySeen()) as (keyof SeenOnce)[]).map((k) => [k, strings(obj(r.seen)[k])])) as unknown as SeenOnce,
+    ...(r.init === "done" || r.init === "skipped" ? { init: r.init } : {}),
+    choices,
+    headBy: mapOf(r.headBy, latestOf(isString)),
+    history: r.schema < 2 ? legacyHistory(grids) : parseHistory(r.history),
+    setup: parseSetup(r.setup),
+    pending: mapOf(r.pending, (x) => {
+      const p = obj(x);
+      const save = p.save && typeof p.save === "object" && !Array.isArray(p.save) ? (p.save as Raw) : null;
+      return save || p.save === null ? { at: nat(p.at), save } : null;
     }),
-  };
+    exams: parseRefusals(r.exams),
+  });
+  return { status: "ok", save: r.schema < POINTS_SCHEMA ? withoutPoints(save) : save };
 }

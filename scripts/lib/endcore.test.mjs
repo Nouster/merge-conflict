@@ -1,14 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkDots, notionsLinkText, notionsTileText, nextTarget, nextCounter } from "../../src/endcore.ts";
+import { checkDots, maxErrors, notionsLinkText, notionsTileText, nextTarget, nextCounter } from "../../src/endcore.ts";
 
-const glyphs = (r) => checkDots(r).map((d) => d.glyph).join("");
+const glyphs = (r, words = 14) => checkDots(r, words).map((d) => d.glyph).join("");
 
 test("pastilles : 3/3, 2/3, 0/3", () => {
   assert.equal(glyphs({ errors: 0, mysteryEarly: true }), "✓✓✓");
   assert.equal(glyphs({ errors: 3, mysteryEarly: true }), "✓✗✓");
   assert.equal(glyphs({ errors: 2, mysteryEarly: false }), "✓✓✗");
   assert.equal(glyphs({ errors: 5, mysteryEarly: false }), "✓✗✗"); // la grille finie passe toujours
+});
+
+test("#633 peu d'erreurs : 3 au plus au-delà de 20 mots, 2 sinon", () => {
+  assert.equal(maxErrors(14), 2);
+  assert.equal(maxErrors(20), 2);
+  assert.equal(maxErrors(21), 3);
+  assert.equal(glyphs({ errors: 3, mysteryEarly: true }, 32), "✓✓✓");
+  assert.equal(glyphs({ errors: 4, mysteryEarly: true }, 32), "✓✗✓");
 });
 
 test("lien des notions", () => {

@@ -50,10 +50,12 @@ test("ancien joueur : une ligne par grille jouée, identique à chaque passage",
   assert.deepEqual(mergeHistory(h, legacyHistory(grids)), h);
 });
 
-test("sauvegarde au format 1 : ses records deviennent des lignes ; au format 2, l'historique est relu tel quel", () => {
+test("#633 sauvegarde d'avant le barème v5 : records et historique repartent de zéro ; au format 6, l'historique est relu tel quel", () => {
   const { history: _, ...old } = { ...emptySave(), schema: 1, grids: { "git-1": rec(900) } };
-  assert.deepEqual(parseSaveDoc(old).save.history, legacyHistory(old.grids));
-  assert.deepEqual(parseSaveDoc({ ...old, schema: 2, history: [] }).save.history, []);
+  assert.deepEqual(parseSaveDoc(old).save.history, []);
+  assert.equal(parseSaveDoc(old).save.grids["git-1"].best, 0);
+  const history = legacyHistory(old.grids);
+  assert.deepEqual(parseSaveDoc({ ...old, schema: 6, history }).save.history, history);
 });
 
 test("deux appareils : ni doublon, ni perte", () => {

@@ -20,33 +20,44 @@ test("13 grades, seuils croissants, dernier = toutes les notions", () => {
   const th = c.thresholds(1400);
   for (let i = 1; i < th.length; i++) assert.ok(th[i] > th[i - 1]);
   assert.equal(th[12], 1400);
-  assert.deepEqual(th.slice(0, 5), [5, 25, 60, 110, 180]);
+  assert.deepEqual(th.slice(0, 5), [5, 50, 120, 220, 360]);
+});
+
+test("#633 les seuils suivent la taille du catalogue, jamais sous le minimum", () => {
+  assert.deepEqual(c.thresholds(4700), [5, 60, 150, 280, 460, 690, 970, 1310, 1690, 2150, 2690, 3200, 4700]);
+  assert.deepEqual(c.thresholds(1400).slice(0, 12), [5, 50, 120, 220, 360, 460, 570, 690, 820, 960, 1110, 1250]);
+  for (let total = 0; total <= 6000; total += 10) {
+    const th = c.thresholds(total);
+    for (let i = 1; i < th.length; i++) assert.ok(th[i] > th[i - 1], `${total} notions : ${th}`);
+    th.slice(0, 12).forEach((t, i) => assert.ok(t >= c.GRADE_DEFS[i].at));
+  }
 });
 
 test("Core maintainer ne passe jamais avant CTO même si le catalogue est petit", () => {
   assert.equal(c.thresholds(300)[12], 1251);
-  assert.equal(c.gradeIndex(cnt(300, 300, 300)), 5);
+  assert.equal(c.gradeIndex(cnt(300, 300, 300)), 3);
 });
 
 test("grade selon les notions", () => {
   assert.equal(c.gradeIndex(cnt(0)), -1);
   assert.equal(c.gradeIndex(cnt(4)), -1);
-  assert.equal(c.gradeIndex(cnt(5)), 0);
-  assert.equal(c.gradeIndex(cnt(25)), 1);
+  assert.equal(c.gradeIndex(cnt(5)), 0); // #633 Stagiaire reste à 5 : le tutoriel git init le donne
+  assert.equal(c.thresholds(6000)[0], 5);
+  assert.equal(c.gradeIndex(cnt(50)), 1);
   assert.equal(c.gradeIndex(cnt(1400)), 12);
   assert.equal(c.gradeIndex(cnt(1250, 1250)), 11);
 });
 
 test("jusqu'à Junior les découvertes comptent, ensuite seulement les maîtrisées", () => {
-  assert.equal(c.gradeIndex(cnt(60, 10)), 2);
-  assert.equal(c.gradeIndex(cnt(110, 50)), 2);
-  assert.equal(c.gradeIndex(cnt(110, 110)), 3);
+  assert.equal(c.gradeIndex(cnt(120, 10)), 2);
+  assert.equal(c.gradeIndex(cnt(220, 100)), 2);
+  assert.equal(c.gradeIndex(cnt(220, 220)), 3);
 });
 
 test("semver : majeur = rang, mineur = dizaines depuis le grade, patch = unités", () => {
-  assert.equal(c.versionText(c.version(2, cnt(83))), "v3.2.3");
-  assert.equal(c.versionText(c.version(2, cnt(92))), "v3.3.2");
-  assert.equal(c.versionText(c.version(3, cnt(110))), "v4.0.0");
+  assert.equal(c.versionText(c.version(2, cnt(143))), "v3.2.3");
+  assert.equal(c.versionText(c.version(2, cnt(152))), "v3.3.2");
+  assert.equal(c.versionText(c.version(3, cnt(220))), "v4.0.0");
   assert.equal(c.versionText(c.version(-1, cnt(3))), "v0.0.3");
   assert.equal(c.versionText(c.version(0, cnt(5))), "v1.0.0");
 });

@@ -58,7 +58,7 @@ export function examJourneys() {
     await go.click();
     await expect(page.locator(".home")).toBeVisible();
     await expect(page.locator(".ab-rank")).toHaveText(/^Alternant·e · v2\./);
-    await expect(exam.star(page, 2)).toHaveCount(0); // 25 notions : l'examen suivant n'est pas ouvert
+    await expect(exam.star(page, 2)).toHaveCount(0); // 50 notions : l'examen suivant n'est pas ouvert
   });
 
   test("échouer : la 3ᵉ erreur refuse, les mots manqués ouvrent leur fiche, l'accueil fait attendre", async ({ page }) => {

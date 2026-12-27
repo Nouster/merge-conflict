@@ -131,7 +131,7 @@ export function saveJourneys(phone: boolean) {
   });
 
   test("un autre appareil a écrit : fusion sans rien perdre, l'accueil se met à jour", async ({ page }) => {
-    const other = { schema: 1, resets: 0, grids: { "git-1": { best: 500, stars: 2, plays: 3 }, "poo-1": { best: 100, stars: 1, plays: 9 } }, unlocked: { git: ["COMMIT"] }, grade: 1 };
+    const other = { schema: 6, resets: 0, grids: { "git-1": { best: 500, stars: 2, plays: 3 }, "poo-1": { best: 100, stars: 1, plays: 9 } }, unlocked: { git: ["COMMIT"] }, grade: 1, history: [{ id: "o1", at: 3, grid: "git-1", pts: 500 }] };
     const save: FakeSave = { rev: 7, data: other };
     await fakeSupabase(page, { save, runs: {} });
     await seed(page, 2, { linked: true });
@@ -141,10 +141,10 @@ export function saveJourneys(phone: boolean) {
     expect(local).toEqual({ "git-1": { best: 500, stars: 2, plays: 3 }, "poo-1": { best: 900, stars: 3, plays: 9 }, "poo-1-2": played(2)["poo-1-2"] });
     expect((save.data as { grids: object }).grids).toEqual(local);
     expect(await stored(page, "grade-seen:v2")).toBe(1);
-    // #491 une sauvegarde d'avant l'historique : ses records y entrent, sans doublon avec ceux d'ici
+    // #491 l'historique de l'autre appareil s'ajoute à celui d'ici, sans doublon
     const history = [{ grid: "git-1", pts: 500 }, { grid: "poo-1", pts: 900 }, { grid: "poo-1-2", pts: 900 }];
     expect(await stored(page, "points-history:v1")).toMatchObject(history);
-    expect(save.data).toMatchObject({ schema: 5, history });
+    expect(save.data).toMatchObject({ schema: 6, history });
     await page.locator(".ab-me").click();
     await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText("3/"); // #494 toutes les grilles comptent
   });
@@ -195,7 +195,7 @@ export function saveJourneys(phone: boolean) {
     await seed(page, 3, { linked: true });
     await page.goto("./");
     await expect.poll(() => save.rev).toBe(1);
-    save.data = { schema: 1, resets: 1, grids: { "git-1": { best: 1, stars: 0, plays: 1 } } };
+    save.data = { schema: 6, resets: 1, grids: { "git-1": { best: 1, stars: 0, plays: 1 } } };
     save.rev = 2;
     await page.reload();
     await expect.poll(() => stored(page, "progress:v1")).toEqual({ "git-1": { best: 1, stars: 0, plays: 1 } });

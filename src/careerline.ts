@@ -39,7 +39,7 @@ export function careerCard(seen: number | undefined, save: (index: number) => vo
     const g = GRADES[i];
     const got = i <= s.index, isNext = i === nextI;
     const kind = i === 0 ? null : got ? "Examen réussi" : "Examen à venir";
-    const threshold = i === LAST ? "Toutes les notions" : `${g.at} notions${i < FIRST_MASTERED_GRADE ? "" : " maîtrisées"}`;
+    const threshold = i === LAST ? "Toutes les notions" : `${s.progress[i].total} notions${i < FIRST_MASTERED_GRADE ? "" : " maîtrisées"}`;
     const text = got || isNext ? (i === 0 ? "Tutoriel" : EXAMS[i]!.name) : threshold;
     const p = s.progress[i];
     return h(

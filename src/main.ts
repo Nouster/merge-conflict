@@ -4,7 +4,7 @@ import "./setupfx.css";
 import "./exam.css";
 import "./wonworlds.css";
 import { setupPage, setupButton } from "./setuppage";
-import { dress, kit, setWonGrade } from "./setupkit";
+import { dress, kit, setWonGrade, storedSetup, writeStoredSetup } from "./setupkit";
 import { applyUni, seedCells } from "./univers";
 import { ALL_GRIDS, LEVELS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
@@ -35,7 +35,7 @@ import { hasToTest, notionsPage, saveBranch } from "./notionspage";
 import { notionsButton } from "./notionsbutton";
 import { ensureStickersSeen, nextBadgeLine } from "./badges";
 import { GRADES, ensureGradeSeen, gradeState, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
-import { clearGridSave, discoverTrack, getHead, loadDuelNews, loadFolds, loadProgress, saveFolds, saveResult, setHead, takeHeadShown, takeHomeChanges } from "./storage";
+import { clearGridSave, discoverTrack, resetPointsOnce, getHead, loadDuelNews, loadFolds, loadProgress, saveFolds, saveResult, setHead, takeHeadShown, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage, settingsPage, statsPage, stickersPage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
 import { muteButton } from "./mute";
@@ -61,6 +61,8 @@ import { requestSync, saveCard, startSave } from "./saveui";
 
 const app = document.getElementById("app")!;
 applyPrefs();
+// #633 Barème v5 : les points et les achats du Setup d'un ancien barème repartent de zéro, avant toute synchro
+if (resetPointsOnce()) writeStoredSetup({ owned: {}, plugged: storedSetup().plugged });
 ensureReadState(); // #169 notions déjà débloquées avant cette version : comptées comme lues
 ensureGradeSeen(); // #170 grade déjà atteint : pas de promotion rejouée
 ensureStickersSeen(); // #300 stickers déjà gagnés : pas de « +N » d'un coup

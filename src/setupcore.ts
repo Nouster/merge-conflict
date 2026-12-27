@@ -34,16 +34,16 @@ export interface Item {
 }
 
 /** Les prix, en un seul endroit, dans l'ordre des univers payants : Prod, Bureau 98, Zero-day, Kernel. Git est offert.
- *  Chaque univers coûte plus cher que le précédent ; la première puce demande environ 5 grilles à un joueur moyen (barème v4). */
+ *  Chaque univers coûte plus cher que le précédent ; la première puce demande environ 60 mots trouvés à un joueur moyen (barème v5, #633 : prix divisés par 2). */
 export const SLOTS: { id: Slot; label: string; color: string; prices: [number, number, number, number] }[] = [
-  { id: "decor", label: "Décor", color: "#f0b429", prices: [131072, 196608, 262144, 327680] },
-  { id: "theme", label: "Grille", color: "#58a6ff", prices: [65536, 98304, 131072, 163840] },
-  { id: "frappe", label: "Clavier", color: "#f0883e", prices: [65536, 98304, 131072, 163840] },
-  { id: "combo", label: "Combo", color: "#ff6b3d", prices: [32768, 49152, 65536, 81920] },
-  { id: "curseur", label: "Curseur", color: "#3fb950", prices: [32768, 49152, 65536, 81920] },
-  { id: "push", label: "Push", color: "#a371f7", prices: [32768, 49152, 65536, 81920] },
-  { id: "merge", label: "Merge", color: "#ffd866", prices: [65536, 98304, 131072, 163840] },
-  { id: "cascade", label: "Cascade", color: "#d2a8ff", prices: [32768, 49152, 65536, 81920] },
+  { id: "decor", label: "Décor", color: "#f0b429", prices: [65536, 98304, 131072, 163840] },
+  { id: "theme", label: "Grille", color: "#58a6ff", prices: [32768, 49152, 65536, 81920] },
+  { id: "frappe", label: "Clavier", color: "#f0883e", prices: [32768, 49152, 65536, 81920] },
+  { id: "combo", label: "Combo", color: "#ff6b3d", prices: [16384, 24576, 32768, 40960] },
+  { id: "curseur", label: "Curseur", color: "#3fb950", prices: [16384, 24576, 32768, 40960] },
+  { id: "push", label: "Push", color: "#a371f7", prices: [16384, 24576, 32768, 40960] },
+  { id: "merge", label: "Merge", color: "#ffd866", prices: [32768, 49152, 65536, 81920] },
+  { id: "cascade", label: "Cascade", color: "#d2a8ff", prices: [16384, 24576, 32768, 40960] },
 ];
 
 export const UNIS: { id: Uni; name: string }[] = [

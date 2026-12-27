@@ -22,6 +22,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: DevOps grids are rebuilt on all three levels: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - feat: Tests & quality grids are rebuilt: 32 words each, many more crossings and cascades, English answers and no word repeated from one grid to the next
 - feat: Git grids are rebuilt at all three levels: 32 words each, many more crossings and cascades, English answers and almost no word repeated from one grid to the next
+- feat: A new point scale for the bigger grids: each word is worth half as much, the final merge keeps its value and stays the biggest win, a ×3 streak pays every 4 words, and the "few errors" check allows 3 errors on grids of more than 20 words. Best scores, points history, Setup chips and leaderboards start again from zero; notions, grades and checks are kept
+- feat: Setup chips cost half as much, and grades ask for more notions as grids now teach more of them (a grade you already have is kept)
 - fix: The music no longer stays fast while your combo holds: it speeds up for a few seconds at each new combo step, then settles back
 - feat: After a grid, the back arrow now shows your filled grid again, with its git log and "Did you know?" facts, and a new home button sits under the results
 - feat: On phones, a `git log` button above the keyboard opens your commits, anecdotes and notion cards, and your combo now fills a ring around the flame
