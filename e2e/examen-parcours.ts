@@ -73,6 +73,20 @@ export function examJourneys() {
     await expect(exam.card(page)).toContainText("4 erreurs · 1/16 mots");
     await expect(exam.card(page)).toContainText(`Nouvel essai dans ${NEED} grilles`);
     await expect(exam.card(page).getByRole("button", { name: /voir la fiche$/ })).toHaveCount(15);
+    // #683 « git show » est sur la ligne du mot, l'indice dessous garde toute la largeur
+    const row = exam.card(page).locator(".exam-w").first();
+    const [word, show, clue] = await Promise.all([".exam-wt b", ".gitshow", ".hf-pmc > .muted"].map(async (s) => (await row.locator(s).boundingBox())!));
+    await expect(row.locator(".gitshow")).toHaveText("git show");
+    expect(Math.abs(word.y + word.height / 2 - show.y - show.height / 2)).toBeLessThan(2);
+    expect(clue.y).toBeGreaterThanOrEqual(show.y + show.height);
+    expect(Math.abs(clue.x + clue.width - show.x - show.width)).toBeLessThan(2);
+    await noSideScroll(page);
+    const mot = await row.locator("b").innerText();
+    await row.locator(".gitshow").click();
+    await expect(page.locator(".fiche-panel")).toBeVisible();
+    await expect(page.locator(".fiche-panel")).toContainText(new RegExp(mot, "i"));
+    await page.getByRole("button", { name: "Fermer la fiche" }).click();
+    await expect(page.locator(".fiche-panel")).toHaveCount(0);
     expect(await stored(page, "exams:v1")).toEqual({ 1: { attempt: 1, done: [] } });
     expect(await stored(page, "grade-seen:v2")).toBe(0);
     const back = exam.card(page).getByRole("button", { name: "Revenir aux grilles" });
