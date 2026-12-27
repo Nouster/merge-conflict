@@ -1,7 +1,7 @@
 ---
 mot: INJECTION
 titre: Injection SQL
-niveau: 3
+niveau: 2
 voir_aussi: [JDBC, INTEGRITE]
 docs:
   - titre: OWASP – SQL Injection Prevention Cheat Sheet

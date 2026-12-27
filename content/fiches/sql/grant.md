@@ -1,7 +1,7 @@
 ---
 mot: GRANT
 titre: GRANT
-niveau: 3
+niveau: 2
 voir_aussi: [REVOKE, AUDIT, PROCEDURE]
 docs:
   - titre: Documentation PostgreSQL – GRANT

@@ -2,7 +2,7 @@
 mot: SERIAL
 titre: SERIAL
 niveau: 1
-voir_aussi: [AUTOINCREMENT, PRIMAIRE, TYPE]
+voir_aussi: [TYPE]
 docs:
   - titre: Documentation PostgreSQL – types numériques
     url: https://www.postgresql.org/docs/current/datatype-numeric.html

@@ -2,7 +2,7 @@
 mot: TOTAL
 titre: TOTAL
 niveau: 1
-voir_aussi: [SUM, AGREGAT, COUNT]
+voir_aussi: [SUM, COUNT]
 docs:
   - titre: Documentation SQLite – Fonctions d'agrégat
     url: https://www.sqlite.org/lang_aggfunc.html

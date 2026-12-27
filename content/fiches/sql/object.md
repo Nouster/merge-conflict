@@ -2,7 +2,7 @@
 mot: OBJECT
 titre: OBJECT
 niveau: 1
-voir_aussi: ["SCHEMA", "VUE", "INDEX"]
+voir_aussi: [SCHEMA, INDEX]
 docs:
   - titre: "Documentation PostgreSQL – Objets de base"
     url: https://www.postgresql.org/docs/current/ddl.html

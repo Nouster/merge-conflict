@@ -2,7 +2,7 @@
 mot: OUTPUT
 titre: OUTPUT
 niveau: 1
-voir_aussi: [RESULT, RETURNING, SELECT]
+voir_aussi: [RESULT, SELECT]
 docs:
   - titre: Documentation SQLite – RETURNING
     url: https://www.sqlite.org/lang_returning.html

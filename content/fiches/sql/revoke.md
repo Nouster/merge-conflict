@@ -1,7 +1,7 @@
 ---
 mot: REVOKE
 titre: REVOKE
-niveau: 3
+niveau: 2
 voir_aussi: [GRANT, AUDIT]
 docs:
   - titre: Documentation PostgreSQL – REVOKE

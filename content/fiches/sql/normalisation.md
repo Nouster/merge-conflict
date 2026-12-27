@@ -2,7 +2,7 @@
 mot: NORMALISATION
 titre: Normalisation
 niveau: 3
-voir_aussi: [ETRANGERE, INTEGRITE]
+voir_aussi: [INTEGRITE]
 docs:
   - titre: Wikipédia – Forme normale
     url: https://fr.wikipedia.org/wiki/Forme_normale_(bases_de_donn%C3%A9es_relationnelles)

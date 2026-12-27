@@ -2,7 +2,7 @@
 mot: REFERENCE
 titre: REFERENCE
 niveau: 1
-voir_aussi: [FOREIGN, ETRANGERE, PRIMARY]
+voir_aussi: [FOREIGN, PRIMARY]
 docs:
   - titre: Documentation SQLite – Clés étrangères
     url: https://www.sqlite.org/foreignkeys.html
