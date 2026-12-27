@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- fix: On the home screen, every fold arrow now sits at the right edge of its row, on phone and computer
 - fix: Clearer words in two grids: an odd answer is gone from the first Git grid, and two misleading clues are rewritten
 - fix: When you look back at a finished grid, the results and "git log" buttons now stay at the bottom of your phone screen, the results button stands out, and the back arrow returns to your results instead of the home screen
 - feat: On your profile, each promotion exam now stands as a boss on your career line, with your 5 latest notions on the way to the next one: tap a word to read it again

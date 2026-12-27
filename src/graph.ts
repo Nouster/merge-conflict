@@ -110,6 +110,8 @@ export function gitGraph(
   const pulse = just.length > 0; // #319 une grille vient d'être terminée : la ligne « suivante » pulse 3 fois
   /** La pastille de HEAD : un seul marqueur, bouton blanc en fin de ligne (sous le titre sur téléphone). */
   const headBtn = (label: string) => h("span", { class: "gg-headbtn", "aria-hidden": "true" }, label);
+  // #677 un seul emplacement pour tous les chevrons : au bord droit de la ligne
+  const caret = (open: boolean) => h("span", { class: "gg-caret", "aria-hidden": "true" }, open ? "▾" : "▸");
   const duelMark = (gridId: string, lane: number) => {
     const m = opts.duelMarks?.[gridId];
     return m ? h("span", { class: `gg-duel ${m.res}`, role: "img", "aria-label": markLabel(m), style: `left: calc(${x(lane)} - 19px)` }, GLYPH[m.res]) : null;
@@ -178,12 +180,11 @@ export function gitGraph(
       h("span", { class: "gg-msg muted" }, t.name),
       h("span", { class: "gg-pill gg-ref" }, t.branch),
       status,
-      t.available ? h("span", { class: "gg-caret", "aria-hidden": "true" }, folded ? "▸" : "▾") : null,
     );
     const head = node(lane, folded && complete ? "done" : "branch", color);
     if (t.available) {
       // #374 toute la ligne de titre plie ou déplie la branche
-      const btn = h("button", { class: "gg-row gg-branch", type: "button", "aria-expanded": String(!folded), style: `--c: ${color}` }, head, label);
+      const btn = h("button", { class: "gg-row gg-branch", type: "button", "aria-expanded": String(!folded), style: `--c: ${color}` }, head, label, caret(!folded));
       btn.addEventListener("click", () => opts.onFold?.(t.id));
       const li = h("li", { class: "gg-li gg-bhead" }, btn);
       li.dataset.head = t.id;
@@ -269,9 +270,9 @@ export function gitGraph(
             h("span", { class: "gg-msg" }, h("span", { class: "gg-prefix" }, `feat(${t.id}): `), `niveau ${lv.level}`),
             // badge « merged » seulement replié : déplié, le commit « Merge niveau-X » en bas dit déjà la même chose
             info.full ? (open ? null : h("span", { class: "gg-pill mrg" }, `✓ merged ${info.done}/${info.total}`)) : h("span", { class: `gg-pill${own ? " gold" : ""}` }, pillText(info)),
-            h("span", { class: "gg-caret", "aria-hidden": "true" }, open ? "▾" : "▸"),
             onLevelRow ? headBtn(open ? "HEAD" : "HEAD · Ouvrir ▸") : null,
           ),
+          caret(open),
         );
         btn.addEventListener("click", () => opts.onToggle?.(key, "open"));
         row(h("li", { class: ev === "merge" ? "gg-li gg-just gg-ev" : "gg-li" }, btn));
@@ -303,7 +304,8 @@ export function gitGraph(
             const s = h(
               "button",
               { class: "gg-row gg-sum", type: "button", "aria-expanded": String(all), style: `--c: ${color}` },
-              h("span", { class: "gg-txt" }, h("span", { class: "gg-msg muted" }, all ? "▴ masquer les grilles jouées" : `${summaryText(info.done)} ▾`)),
+              h("span", { class: "gg-txt" }, h("span", { class: "gg-msg muted" }, all ? "masquer les grilles jouées" : summaryText(info.done))),
+              caret(all),
             );
             s.addEventListener("click", () => opts.onToggle?.(key, "all"));
             sub(null, h("li", { class: "gg-li" }, s), true);
