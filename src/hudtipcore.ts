@@ -38,7 +38,7 @@ export function tokensTip(tokens: number, streak: number, earned: boolean): HudT
     text: "Pour en gagner :",
     rows: [
       { text: earned ? `${GOAL} mots d'affilée ✓` : `+1 ◆ : ${GOAL} mots d'affilée (${n}/${GOAL})`, dim: earned || tokens >= TOKEN_CAP },
-      { text: "+1 ◆ : 5 fiches réussies dans Notions", dim: false },
+      { text: "+1 ◆ : 5 bonnes réponses dans Notions", dim: false },
     ],
     label: `${stock} sur ${TOKEN_CAP}, ${earned ? "celui de la grille est gagné" : `${n} mot${n > 1 ? "s" : ""} d'affilée sur ${GOAL} pour le prochain`}`,
   };
