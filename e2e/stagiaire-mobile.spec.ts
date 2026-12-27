@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { guessMystery } from "./helpers";
 
-// #213 Sur téléphone : finir git init donne Stagiaire (carte « Continuer »), puis le bloc « Prochain grade » et la 9/9
+// #213 Sur téléphone : finir git init donne Stagiaire (carte « Continuer »), puis la barre de l'examen et la 9/9
 test.use({ storageState: { cookies: [], origins: [] }, viewport: { width: 360, height: 740 } });
 
 test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, dernière bulle", async ({ page }) => {
@@ -47,8 +47,8 @@ test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, 
   expect((await go.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await page.screenshot({ path: test.info().outputPath("promotion.png") });
   await go.tap();
-  const next = page.getByRole("region", { name: "Prochain grade" });
-  await expect(next).toContainText("6/60 notions");
+  const next = page.locator(".gg-exam");
+  await expect(next).toHaveText("Examen Alternant·e6/60");
   await expect(tip).toContainText("9/9");
   await next.scrollIntoViewIfNeeded();
   await page.waitForTimeout(1000);

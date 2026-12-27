@@ -50,16 +50,12 @@ export function eventButton(i: number): HTMLElement {
   );
 }
 
-/** Accueil : le bouton ★, ou l'attente après un refus, avec les grilles gagnées depuis la dernière visite. */
+/** Accueil, sur la carte de HEAD (#692) : le bouton ★, ou l'attente après un refus, avec les grilles gagnées depuis la dernière visite. */
 export function examCard(): HTMLElement | null {
   const { exam: i } = gradeState();
   if (!i) return null;
   const refusal = currentRefusals()[i];
-  const button = () => {
-    const b = eventButton(i);
-    b.classList.add("on-home");
-    return b;
-  };
+  const button = () => eventButton(i);
   if (!refusal) return button();
   const key = `${i}.${refusal.attempt}`;
   if (!examWait(i) && examShown(key) >= RETRY_NEED) return button();

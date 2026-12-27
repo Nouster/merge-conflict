@@ -2,7 +2,7 @@
 import { THEMES, gridsOf } from "./config";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
-import { badgeKey, earnedTiers, nextBadge, TIERS } from "./badgecore";
+import { badgeKey, earnedTiers, TIERS } from "./badgecore";
 import { unseenStickers } from "./seencore";
 import { loadProgress } from "./storage";
 
@@ -56,20 +56,6 @@ export function ensureStickersSeen() {
 /** git reset --hard : les badges repartent de zéro (les prochains seront nouveaux). */
 export function resetBadges() {
   writeSeen([]);
-}
-
-/** « ◉ Badge Reviewer de POO : encore 2 grilles », ou rien quand tous les badges de la branche sont gagnés. */
-export function nextBadgeLine(theme: string): HTMLElement | null {
-  const t = THEMES.find((x) => x.id === theme);
-  const nb = nextBadge(remainingByLevel(theme));
-  if (!t || !nb) return null;
-  return h(
-    "p",
-    { class: "muted small gg-d-badge" },
-    "◉ Badge ",
-    h("b", { style: `color: ${t.color}` }, TIERS[nb.tier].name),
-    ` de ${t.short} : encore ${nb.left} grille${nb.left > 1 ? "s" : ""}`,
-  );
 }
 
 /** Écran Stickers (#300, avant sur le profil) : « STICKERS DE BRANCHE · n/12 », trois stickers par branche (rond, hexagone, écusson doré). */

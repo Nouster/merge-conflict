@@ -40,7 +40,7 @@ import { DebugMenu } from "./debugmenu";
 import { comboTip, errorsTip, scoreTip, tokensTip, type HudTip } from "./hudtipcore";
 import { SAVE_VERSION, parseSave, progressKey, worthSaving, type GameSave } from "./savecore";
 import { clearGridSave, debugHintSeen, loadGridSave, loadProgress, markDebugHint, saveGridState } from "./storage";
-import { maxErrors } from "./endcore";
+import { checksOf } from "./checkcore";
 import { octicon } from "./octicons";
 
 const themeColor = (id: string) => THEMES.find((t) => t.id === id)?.color ?? "#8b949e";
@@ -2462,7 +2462,7 @@ export class Game {
     this.inFlight += Math.min(this.score, kept * SCORE.tokenLeft);
     if (kept) endAfter = Math.max(endAfter, CASH_AT_MS + 500 + kept * CASH_STEP_MS + 900); // le total reste lisible un instant
     this.refreshStats();
-    const stars = 1 + (this.errors <= maxErrors(this.words.length) ? 1 : 0) + (this.mysteryEarly ? 1 : 0);
+    const checks = checksOf({ errors: this.errors, mysteryEarly: this.mysteryEarly }, this.words.length);
     // #142 La partie est vraiment finie (grille complète et merge final trouvé) : mise en production, puis l'écran de fin
     this.fx.later(delay, () => this.deployBanner());
     const end = () => {
@@ -2473,7 +2473,7 @@ export class Game {
       this.cashed = this.tokens;
       this.paintDebugs();
       this.land(this.inFlight);
-      this.onFinish({ score: this.score, stars, errors: this.errors, tokensLeft: this.tokens, mysteryEarly: this.mysteryEarly, bestStreak: this.bestStreak, durationMs, mysteryMs: this.mysteryMs, wordTimesMs: [...this.wordTimesMs] });
+      this.onFinish({ score: this.score, ...checks, errors: this.errors, tokensLeft: this.tokens, mysteryEarly: this.mysteryEarly, bestStreak: this.bestStreak, durationMs, mysteryMs: this.mysteryMs, wordTimesMs: [...this.wordTimesMs] });
     };
     this.showEnd = end;
     setTimeout(end, delay + (reducedMotion() ? 900 : endAfter));

@@ -239,7 +239,7 @@ function randomSave(r) {
   const day = () => `2026-12-2${int(3)}`;
   return save({
     resets: r() < 0.15 ? 1 : 0,
-    grids: dict(["a", "b", "c"], () => ({ best: int(3), stars: int(4), plays: int(3) })),
+    grids: dict(["a", "b", "c"], () => ({ best: int(3), ...one([{ stars: 0 }, { stars: 1 }, { stars: 1, won: 1 }, { stars: 2 }, { stars: 2, won: 3 }, { stars: 2, won: 5 }, { stars: 3 }, { stars: 3, won: 7 }]), plays: int(3) })),
     unlocked: dict(["git", "sql"], () => some(["X", "Y", "Z"])),
     read: dict(["git", "sql"], () => some(["X", "Y"])),
     words: dict(["git:X", "git:Y"], () => ({ last: one([null, "2026-01-01", "2026-02-01"]), how: one([null, "solo", "token", "revealed"]), seen: int(3), errors: int(3) })),
@@ -256,6 +256,20 @@ function randomSave(r) {
     history: some(["old:a", "old:b", "x1", "x2", "x3"]).map((id) => ({ id, at: id.startsWith("old:") ? 0 : 1 + int(3), grid: one(["a", "b"]), pts: 1 + int(3), ...(r() < 0.5 ? { from: int(3) } : {}), ...(r() < 0.3 ? { duel: one(["Lina#1", "Kira#2"]) } : {}) })),
   });
 }
+
+test("#692 lesquels des checks : le côté qui en a le plus, jamais la réunion ; à égalité, le même choix des deux côtés", () => {
+  const g = (stars, won) => save({ grids: { "git-1": { best: 1, stars, plays: 1, ...(won ? { won } : {}) } } });
+  const both = (a, b) => {
+    const m = mergeSaves(a, b);
+    assert.ok(sameSave(m, mergeSaves(b, a)));
+    return m.grids["git-1"];
+  };
+  assert.deepEqual(both(g(2, 3), g(2, 5)), { best: 1, stars: 2, won: 5, plays: 1 });
+  assert.deepEqual(both(g(1, 1), g(2, 3)), { best: 1, stars: 2, won: 3, plays: 1 });
+  assert.deepEqual(both(g(2), g(2, 3)), { best: 1, stars: 2, won: 3, plays: 1 });
+  assert.deepEqual(both(g(3), g(2, 3)), { best: 1, stars: 3, plays: 1 });
+  assert.deepEqual(g(2, 7).grids["git-1"], { best: 1, stars: 2, plays: 1 }); // masque incohérent
+});
 
 test("fusion commutative, associative et idempotente", () => {
   const r = rng(404);

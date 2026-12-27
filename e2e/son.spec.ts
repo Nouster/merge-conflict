@@ -95,7 +95,7 @@ test.describe("#203 Son activé par défaut", () => {
     await page.locator(".clue-list li").first().click();
     await expect.poll(async () => (await log(page)).music.track).toBe("poo");
     await page.goto("./#/");
-    await expect(page.locator("a.level").first()).toBeVisible();
+    await expect(page.locator(".gg-dot").first()).toBeVisible();
     expect((await log(page)).music.track).toBe("home");
     await page.goto("./#/notions");
     expect((await log(page)).music.track).toBe("home"); // #482

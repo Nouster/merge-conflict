@@ -6,45 +6,42 @@ import "./wonworlds.css";
 import { setupPage, setupButton } from "./setuppage";
 import { dress, kit, setWonGrade, storedSetup, writeStoredSetup } from "./setupkit";
 import { applyUni, seedCells } from "./univers";
-import { ALL_GRIDS, LEVELS, THEMES, gridAt, gridsOf } from "./config";
+import { ALL_GRIDS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
 import { challengeText, duelHash, parseDuelHash, type DuelLookup, type DuelResult, type Ghost } from "./duelcore";
 import { duelButton, duelEnd, duelHud, duelLoadingScreen, duelMessageScreen, shareDuel, shareResult } from "./duel";
 import { GRID_VERSION } from "./scorecore";
 import { forkIcon } from "./forkicon";
 import { COMMIT, IS_DEVELOP } from "./env";
-import { playIntro, shouldPlayIntro } from "./intro";
+import { introClosed, playIntro, shouldPlayIntro } from "./intro";
 import { sound } from "./audio";
 import { Game } from "./game";
 import { fichesOf } from "./fiche";
 import { releaseDefis } from "./defis";
 import { nextCounter, nextTarget } from "./endcore";
 import { endPage } from "./endscreen";
-import { playGraphIntro } from "./ggintro";
 import { duelResultsBusy, leaveDuelResults, showDuelResults } from "./duelresult";
-import { bounce, collapse, expand } from "./fold";
 import { initFolds } from "./foldcore";
-import { gitGraph, headSpark, levelsOf, nextLevel, rowOf, takeGraphDraw } from "./graph";
-import { resolveHead, posKey } from "./headcore";
-import { levelInfo, ringLabel, visibleGrids } from "./levelcore";
+import { dotOf, gitGraph, mapBranches } from "./graph";
+import { headTarget, posKey } from "./headcore";
+import { levelInfo } from "./levelcore";
 import { canPlayLevel, testGrade } from "./testmode";
 import { testGameBar } from "./testpanel";
 import { patchNotesBanner, patchNotesPage } from "./patchnotes";
-import { ensureReadState, isNotionUnlocked } from "./notions";
+import { ensureReadState, isNotionUnlocked, takeNotionsShown } from "./notions";
 import { hasToTest, notionsPage } from "./notionspage";
 import { notionsButton } from "./notionsbutton";
-import { ensureStickersSeen, nextBadgeLine } from "./badges";
+import { ensureStickersSeen } from "./badges";
 import { xpCard, xpScreen, xpSequenceOff } from "./xpscreen";
 import "./xp.css";
-import { GRADES, ensureGradeSeen, gradeState, markGridStart, nextGradeBlock, takeGridNotions, takeVersionBump } from "./grades";
-import { clearGridSave, currentRefusals, discoverTrack, resetPointsOnce, getHead, loadDuelNews, loadFolds, loadProgress, saveFolds, saveResult, setHead, takeHeadShown, takeHomeChanges } from "./storage";
+import { GRADES, ensureGradeSeen, gradeState, markGridStart, takeGridNotions, takeVersionBump } from "./grades";
+import { clearGridSave, currentRefusals, discoverTrack, resetPointsOnce, getHead, loadDuelNews, loadFolds, loadProgress, saveFolds, saveResult, setHead, loadGridSave, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage, settingsPage, statsPage, stickersPage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
 import { muteButton } from "./mute";
 import { applyPrefs } from "./settings";
 import { reducedMotion } from "./fx";
 import { octicon } from "./octicons";
-import { checkRow } from "./checks";
 import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
 import { closeBubble, gameTips, tipOnce } from "./tips";
@@ -52,7 +49,7 @@ import { needsInit, loadOnboarding, markMet } from "./onboarding";
 import { countFirstGrid } from "./funnel";
 import { menuHint, playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
 import { openExam, type ExamRun } from "./exam";
-import { countForExam, examCard, examRow, examWait } from "./examcard";
+import { countForExam, examRow, examWait } from "./examcard";
 import { announcement, forgetAfter, keepAfter, keepsAfter } from "./examafter";
 import { examReveal } from "./examnext";
 import { HotfixRun, graphIncidents, hotfixHome, markShown, openHotfix, syncHotfix } from "./hotfix";
@@ -259,179 +256,72 @@ function home() {
     hf.top,
   );
 
-  // Ordinateur : un clic sélectionne le commit et ouvre le détail ; un second clic (ou le bouton) lance le niveau.
-  // Téléphone : pas de panneau, le lien lance directement le niveau.
-  const wide = () => matchMedia("(min-width: 900px)").matches;
-  const detail = h("aside", { class: "gg-detail", "aria-live": "polite" });
-  const select = (theme: string, level: number, k = 1) => {
-    const g = gridAt(theme, level, k);
-    const t = THEMES.find((x) => x.id === theme);
-    if (!g || !t) return;
-    detail.classList.remove("hf-side");
-    graph.querySelectorAll(".sel").forEach((a) => {
-      a.classList.remove("sel");
-      a.removeAttribute("aria-current");
-    });
-    const multi = gridsOf(theme, level).length > 1;
-    const row = graph.querySelector<HTMLElement>(`a.level[data-theme="${theme}"][data-level="${level}"]${multi ? `[data-grid="${k}"]` : ""}`);
-    row?.classList.add("sel");
-    row?.setAttribute("aria-current", "true");
-    selected = { theme, level, k };
-    const p = progress[g.id];
-    const words = [...g.words.map((w) => w.answer), g.mystery.answer];
-    const unlocked = words.filter((m) => isNotionUnlocked(theme, m)).length;
-    detail.style.setProperty("--c", t.color);
-    const lv = levelInfo(gridsOf(theme, level).map((x) => x.id), (id) => Boolean(progress[id]));
-    const levelLines = (th: string, l: number): HTMLElement[] => {
-      const out: (HTMLElement | null)[] = [];
-      if (!multi) return [];
-      const nextInfo = gridsOf(th, l + 1).length ? levelInfo(gridsOf(th, l + 1).map((x) => x.id), (id) => Boolean(progress[id])) : null;
-      out.push(
-        h("p", { class: "gg-d-gauge", role: "img", "aria-label": ringLabel(lv) }, ...lv.ids.map((_, i) => h("span", { class: i < lv.done ? "on" : "" }))),
-        h("p", { class: "muted small" }, `${lv.done}/${lv.total} grilles jouées`),
-        nextInfo ? h("p", { class: "muted small" }, canPlayLevel(lv, nextInfo) ? `Niveau ${l + 1} débloqué` : `Niveau ${l + 1} : encore ${lv.total - lv.done} grille${lv.total - lv.done > 1 ? "s" : ""} de ce niveau`) : null,
-      );
-      return out.filter((x): x is HTMLElement => x !== null);
-    };
-    const href = k > 1 ? `#/${theme}/${level}/${k}` : `#/${theme}/${level}`;
-    detail.replaceChildren(
-      h("p", { class: "gg-d-ref" }, `${t.branch} · ${t.name}`),
-      h("h3", {}, multi ? `Niveau ${level} · grille ${k} · ${g.title}` : `Niveau ${level} · ${g.title}`),
-      h("p", { class: "gg-d-checks" }, checkRow(p?.stars ?? 0), " ", h("small", { class: "muted" }, p ? `${p.stars}/3 checks · record ${p.best} · ${p.plays} partie${p.plays > 1 ? "s" : ""}` : "pas encore joué")),
-      h("p", { class: "muted small" }, LEVELS.find((l) => l.level === level)?.summary ?? ""),
-      h("p", { class: "muted small" }, `${unlocked}/${words.length} notions débloquées sur cette grille`),
-      ...levelLines(theme, level),
-      ...[nextBadgeLine(theme) ?? []].flat(),
-      h("a", { class: "btn primary gg-play", href }, p ? "Rejouer" : multi && lv.next === k - 1 ? `Jouer la suivante · grille ${k}` : "git checkout → Jouer"),
-    );
-  };
-  // #262 Niveaux dépliés sur le graph : par défaut, le niveau en cours
-  // #319 HEAD : la dernière grille jouée (repli : la prochaine à jouer, pour les anciennes sauvegardes)
-  const headInfo = resolveHead(getHead(), ALL_GRIDS, nextLevel(progress), (t, l) => {
-    const ls = levelsOf(t, (id) => Boolean(progress[id]));
-    const i = ls.findIndex((x) => x.level === l);
-    return i >= 0 && canPlayLevel(i > 0 ? ls[i - 1].info : null, ls[i].info);
-  });
-  const first = headInfo.pos;
-  let headFrom: string | null = takeHeadShown(posKey(first));
-  const open = new Set<string>(first ? [`${first.theme}:${first.level}`] : []);
-  const showAll = new Set<string>();
-  // la grille de HEAD est déjà jouée et repliée dans le résumé : on la montre
-  if (first) {
-    const hi = levelInfo(gridsOf(first.theme, first.level).map((x) => x.id), (id) => Boolean(progress[id]));
-    if (hi.total > 1 && !visibleGrids(hi, false).includes(first.grid - 1)) showAll.add(`${first.theme}:${first.level}`);
-  }
-  let selected = { theme: first?.theme ?? THEMES[0].id, level: first?.level ?? 1, k: first?.grid ?? 1 };
-  let drawNow = takeGraphDraw();
-  let since = takeHomeChanges(progress);
+  // #692 HEAD vise une grille à jouer : la dernière ouverte, ou la suivante quand elle est finie
+  const head = headTarget(getHead(), mapBranches(progress), (id) => Boolean(progress[id]));
+  const headId = head ? gridsOf(head.theme, head.level)[head.grid - 1].id : "";
+  const since = takeHomeChanges(progress);
+  const notionsWas = takeNotionsShown(gradeState().unlocked);
   // #374 Branches pliables : seule celle de HEAD est dépliée au départ, puis chaque branche garde son état
-  const branches = THEMES.filter((t) => t.available && levelsOf(t.id, () => false).length).map((t) => t.id);
-  const folds = initFolds(loadFolds(), branches, first?.theme);
+  const branches = THEMES.filter((t) => t.available).map((t) => t.id);
+  const folds = initFolds(loadFolds(), branches, head?.theme);
+  // une grille vient d'être gagnée : sa branche et celle où HEAD arrive se déplient
+  const wonIn = ALL_GRIDS.filter((g) => since.just.includes(g.id) && !since.before[g.id]).map((g) => g.theme);
+  if (wonIn.length) for (const id of [...wonIn, ...(head ? [head.theme] : [])]) folds[id] = false;
   saveFolds(folds);
-  const incidents = graphIncidents(hfState);
   // un incident à corriger ou à voir se merger : sa branche reste montrée le temps de cette visite
-  const forced = new Set(incidents.filter((i) => i.playable || i.fresh).map((i) => i.theme));
+  const forced = new Set(graphIncidents(hfState).filter((i) => i.playable || i.fresh).map((i) => i.theme));
   const isFolded = (id: string) => folds[id] && !forced.has(id);
-  // grille gagnée dans une branche pliée : elle se déplie toute seule
-  const wonIn = branches.filter((id) => isFolded(id) && since.just.some((g) => ALL_GRIDS.some((x) => x.id === g && x.theme === id)));
-  const build = (): HTMLElement => {
-    const el = gitGraph(progress, {
-      initDone: loadOnboarding().init === "done",
-      incidents: graphIncidents(hfState),
+  const build = (first: boolean) =>
+    gitGraph(progress, {
+      head,
+      paused: Boolean(loadGridSave(headId)),
+      since: first ? since : { just: [], before: progress },
+      notionsWas: first ? notionsWas : null,
       folded: new Set(branches.filter(isFolded)),
       onFold: (id) => {
-        void setFolded([id], !isFolded(id)).then(() => graph.querySelector<HTMLElement>(`[data-head="${id}"] button`)?.focus({ preventScroll: true }));
+        setFolded([id], !isFolded(id));
+        map.el.querySelector<HTMLElement>(`[data-head="${id}"] button`)?.focus({ preventScroll: true });
       },
+      incidents: graphIncidents(hfState),
       onIncident: (n, el) => {
+        document.querySelector(".gg-hfcard")?.remove();
         const card = hf.card(n, () => {
-          detail.classList.remove("hf-side");
-          if (wide()) select(selected.theme, selected.level, selected.k);
-          else detail.replaceChildren();
+          card?.remove();
           el.classList.remove("sel");
-          el.removeAttribute("aria-current");
           el.focus({ preventScroll: true });
         });
         if (!card) return;
-        graph.querySelectorAll(".sel").forEach((a) => {
-          a.classList.remove("sel");
-          a.removeAttribute("aria-current");
-        });
+        card.classList.add("gg-hfcard");
         el.classList.add("sel");
-        el.setAttribute("aria-current", "true");
-        detail.style.setProperty("--c", "#f85149");
-        detail.classList.add("hf-side");
-        detail.replaceChildren(card);
-        if (!wide()) detail.scrollIntoView({ block: "center" });
+        el.after(card);
+        card.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
         card.querySelector<HTMLElement>(".hf-go")?.focus({ preventScroll: true });
       },
-      draw: drawNow,
-      head: { ...headInfo, from: headFrom },
-      progressSince: since,
+      initDone: loadOnboarding().init === "done",
       duelMarks: loadDuelNews()?.marks,
-      open,
-      showAll,
-      onToggle: (key, what) => {
-        const set = what === "open" ? open : showAll;
-        if (!set.delete(key)) set.add(key);
-        // le graph se redessine sans rejouer l'ouverture ni les animations de progression
-        drawNow = false;
-        headFrom = null; // le déplacement de HEAD ne se rejoue pas
-        since = { just: [], before: progress };
-        const y = window.scrollY;
-        const fresh = build();
-        graph.replaceWith(fresh);
-        graph = fresh;
-        hf.watch();
-        window.scrollTo({ top: y });
-        const [t, l] = key.split(":");
-        graph.querySelector<HTMLElement>(`button.gg-lvl[data-theme="${t}"][data-level="${l}"]`)?.focus();
-        select(selected.theme, selected.level, selected.k);
-      },
-      onLevel: (theme, level, el, e, k) => {
-        if (!wide() || el.classList.contains("sel")) return; // second clic : on joue
-        e.preventDefault();
-        select(theme, level, k);
-      },
     });
-    return el;
-  };
-  let graph = build();
+  let map = build(true);
   markShown(hfState);
-  /** Redessine le graph sans rejouer l'ouverture (`keep` : en gardant l'animation du niveau qui vient de changer). */
-  const redraw = (keep = false) => {
-    drawNow = false;
-    headFrom = null;
-    if (!keep) since = { just: [], before: progress };
+  /** Redessine la carte, sans rien rejouer. */
+  const redraw = () => {
     const y = window.scrollY;
-    const fresh = build();
-    graph.replaceWith(fresh);
-    graph = fresh;
+    const fresh = build(false);
+    map.el.replaceWith(fresh.el);
+    map = fresh;
     hf.watch();
     window.scrollTo({ top: y });
-    select(selected.theme, selected.level, selected.k);
     paintFoldAll();
   };
-  let folding = false;
-  const setFolded = async (ids: string[], fold: boolean, keep = false) => {
-    const set = new Set(ids.filter((id) => isFolded(id) !== fold));
-    if (!set.size || folding) return;
-    folding = true;
-    try {
-      const reduced = reducedMotion();
-      if (fold && !reduced) await collapse(graph, set);
-      if (!graph.isConnected) return; // on a quitté l'accueil pendant l'animation
-      set.forEach((id) => {
-        folds[id] = fold;
-        forced.delete(id);
-      });
-      saveFolds(folds);
-      redraw(keep);
-      if (reduced) graph.animate([{ opacity: 0 }, { opacity: 1 }], 250);
-      else if (fold) bounce(graph, set);
-      else await expand(graph, set);
-    } finally {
-      folding = false;
-    }
+  const setFolded = (ids: string[], fold: boolean) => {
+    const set = ids.filter((id) => isFolded(id) !== fold);
+    if (!set.length) return;
+    set.forEach((id) => {
+      folds[id] = fold;
+      forced.delete(id);
+    });
+    saveFolds(folds);
+    redraw();
+    map.el.animate([{ opacity: 0 }, { opacity: 1 }], 250);
   };
   const foldAll = h("button", { class: "gg-foldall", type: "button" });
   const paintFoldAll = () => {
@@ -441,28 +331,14 @@ function home() {
   };
   paintFoldAll();
   foldAll.addEventListener("click", () => {
-    if (folding) return;
     const any = branches.some((id) => !isFolded(id));
     document.querySelector(".stash-toast")?.remove();
     const toast = h("p", { class: "rebase-toast stash-toast", role: "status" }, any ? "git stash" : "git stash pop");
     document.body.append(toast);
     window.setTimeout(() => toast.remove(), 1600);
-    void setFolded(branches, any);
+    setFolded(branches, any);
   });
-  const themes = h("section", { class: "themes" }, h("div", { class: "branches-head" }, h("h2", { class: "forkTitle" }, forkIcon(), h("span", { class: "fk-word" }, "Branches")), foldAll), saveCard(branchName(), gradeState().index), h("div", { class: "gg-layout" }, graph, detail));
-  const start = first ?? { theme: THEMES[0].id, level: 1, grid: 1 };
-  select(start.theme, start.level, start.grid);
-  // #262 Un niveau ou une branche vient de se terminer : le petit arpège
-  const evs = (graph.dataset.events ?? "").split(" ");
-  if (evs.includes("merge") || evs.includes("branch")) sound.sfx("lvmerge", 1);
-
-  // #148 Le niveau qui vient de changer s'anime : on l'amène à l'écran s'il est plus bas (après le retour en haut de route())
-  const justRow = graph.querySelector<HTMLElement>(".gg-just");
-  if (justRow)
-    requestAnimationFrame(() => {
-      const r = justRow.getBoundingClientRect();
-      if (r.bottom > window.innerHeight || r.top < 0) justRow.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
-    });
+  const themes = h("section", { class: "themes" }, h("div", { class: "branches-head" }, h("h2", { class: "forkTitle" }, forkIcon(), h("span", { class: "fk-word" }, "Branches")), foldAll), saveCard(branchName(), gradeState().index), h("div", { class: "gg-layout" }, map.el));
 
   app.replaceChildren(
     homeBar(muteButton(), hf.pill), // #239 #300 barre façon app : son et profil
@@ -470,7 +346,6 @@ function home() {
       "main",
       { class: "home" },
       hero,
-      examCard() ?? nextGradeBlock(),
       themes,
       // Google OAuth attend un lien vers la politique de confidentialité depuis l'accueil
       h("p", { class: "muted small pf-foot" }, h("a", { href: "./confidentialite.html" }, "Confidentialité")),
@@ -478,44 +353,34 @@ function home() {
   );
   hf.watch();
   void requestSync(false); // #405 notions lues, hotfix, profil : ce qui a changé depuis le dernier envoi
-  // #384 Résultats de défi à ouvrir ; « git pull » déplie la branche et le niveau de la grille, puis l'amène à l'écran
+  // #384 Résultats de défi à ouvrir ; « git pull » déplie la branche de la grille, puis l'amène à l'écran
+  const dotFor = (gridId: string) => {
+    const g = ALL_GRIDS.find((x) => x.id === gridId);
+    return g ? dotOf(map.el, posKey({ theme: g.theme, level: g.level, grid: g.grid ?? 1 })) : null;
+  };
   showDuelResults({
     reveal: async (gridId) => {
       const g = ALL_GRIDS.find((x) => x.id === gridId);
-      if (!g) return null;
-      const key = `${g.theme}:${g.level}`;
-      const info = levelInfo(gridsOf(g.theme, g.level).map((x) => x.id), (id) => Boolean(progress[id]));
-      open.add(key);
-      if (!visibleGrids(info, false).includes((g.grid ?? 1) - 1)) showAll.add(key);
-      if (branches.includes(g.theme) && isFolded(g.theme)) await setFolded([g.theme], false);
-      else redraw();
-      const row = rowOf(graph, `${key}:${g.grid ?? 1}`);
-      row?.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
-      return row;
+      if (g) setFolded([g.theme], false);
+      const dot = dotFor(gridId);
+      dot?.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
+      return dot;
     },
     marked: (gridId) => {
       redraw();
-      const g = ALL_GRIDS.find((x) => x.id === gridId);
-      const row = g ? rowOf(graph, `${g.theme}:${g.level}:${g.grid ?? 1}`) : null;
-      row?.querySelector(".gg-duel")?.classList.add("new");
-      return row;
+      const dot = dotFor(gridId);
+      dot?.querySelector(".gg-duel")?.classList.add("new");
+      return dot;
     },
   });
-  // #331 ouverture animée (Motion), puis l'étincelle de HEAD (#319) une fois le premier écran posé
-  const intro = graph.classList.contains("gg-motion") ? playGraphIntro(graph, reducedMotion()) : Promise.resolve();
-  const g0 = graph;
-  if (wonIn.length)
-    void intro.then(() =>
-      window.setTimeout(() => {
-        if (!g0.isConnected) return;
-        void setFolded(wonIn, false, true).then(() => graph.querySelector(".gg-just")?.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" }));
-      }, 500),
-    );
-  void intro.then(() => g0.isConnected && headSpark(g0, headFrom)); // #319 l'étincelle suit le chemin de HEAD, de l'ancienne grille à la nouvelle
   // #174 Juste après git init : la dernière bulle désigne le commit initial sur main
-  if (takeInitHomeTip()) {
-    const row = graph.querySelector<HTMLElement>(".gg-init");
-    showHomeTip(row);
+  const initTip = takeInitHomeTip();
+  // La page s'ouvre sur HEAD ; le retour d'une grille gagnée se joue une fois l'intro passée (après le retour en haut de route())
+  const here = map;
+  requestAnimationFrame(() => here.el.isConnected && !initTip && here.arrive());
+  void introClosed().then(() => here.play());
+  if (initTip) {
+    showHomeTip(map.el.querySelector<HTMLElement>(".gg-init"));
   } else if (menuHint(Object.keys(progress).length)) {
     // la bulle de l'avatar, après la première grille
   } else if (loadOnboarding().met.includes("hotfix-unlock")) {

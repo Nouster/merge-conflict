@@ -20,22 +20,16 @@ const noStar = async (page: Page, where: string) => {
   expect(labels, where).not.toMatch(/[★☆]|[ée]toile/i);
 };
 
-test("accueil : petits checks sur le git graph, détail du niveau et règles", async ({ page }) => {
+test("accueil : petits checks sur la carte et règles", async ({ page }) => {
   await seed(page, Object.fromEntries(Object.entries(progress).map(([k, v]) => [k.replace("poo", "git"), v])) as typeof progress);
   await page.goto("./#/");
-  await page.locator(".gg-sum").click(); // #262 la grille déjà jouée du niveau Git sont repliées sous « ✓ 3 grilles jouées » (#288 le test ne dépend plus du nombre de grilles des autres branches)
-  for (const [id, n] of [["git/1", 3], ["git/1/2", 2], ["git/1/3", 1]] as const) {
-    const row = page.locator(`.gitgraph a.level[href="#/${id}"] .checks`);
-    await expect(row).toHaveAttribute("aria-label", `${n} check${n > 1 ? "s" : ""} sur 3`);
-    await expect(row.locator(".mck")).toHaveCount(3);
-    await expect(row.locator(".mck.on")).toHaveCount(n);
-    await expect(row.locator(".mck.on svg.ck path")).toHaveCount(n);
+  for (const [k, n] of [[1, 3], [2, 2], [3, 1]]) {
+    const dot = page.locator(`.gg-dot[data-key="git:1:${k}"]`);
+    await expect(dot).toHaveAccessibleName(new RegExp(`${n} checks? sur 3$`));
+    await expect(dot.locator(".mck")).toHaveCount(3);
+    await expect(dot.locator(".mck.on")).toHaveCount(n);
   }
-  await expect(page.locator('.gitgraph a.level[href="#/git/1/4"] .checks')).toHaveCount(0); // pas encore joué
-  // panneau de détail (ordinateur)
-  await page.locator('.gitgraph a.level[href="#/git/1/2"]').click();
-  await expect(page.locator(".gg-detail")).toContainText("2/3 checks · record 980 · 1 partie");
-  await expect(page.locator(".gg-detail .checks .mck.on")).toHaveCount(2);
+  await expect(page.locator('.gg-dot[data-key="git:1:4"] .checks')).toHaveCount(0); // pas encore joué
   // règles (#174 dans git help)
   await page.locator(".appnav .ab-me").click(); // #300 git help est dans le menu de l'avatar
   await page.getByRole("menuitem", { name: "git help" }).click();
@@ -51,7 +45,7 @@ test("profil : checks au lieu d'étoiles, progression enregistrée inchangée", 
   await expect(page.locator(".st-count")).toContainText(`6/${everyGrid().length * 3} checks`);
   const poo = page.locator('.st-item[data-theme="poo"]');
   await poo.locator(".st-br").click();
-  await expect(poo.locator(".st-row").first().getByRole("img")).toHaveAttribute("aria-label", "3 checks sur 3");
+  await expect(poo.locator(".st-row").first().getByRole("img")).toHaveAttribute("aria-label", "Grille finie : gagné, 3 erreurs max : gagné, Merge anticipé : gagné");
   await noStar(page, "profil");
   expect(JSON.parse((await page.evaluate(() => localStorage.getItem("merge-conflict:progress:v1")))!)).toEqual(profileProgress);
 });
@@ -70,5 +64,5 @@ test("partie et écran de fin : aucune étoile, et le nombre de checks est enreg
   const saved = JSON.parse((await page.evaluate(() => localStorage.getItem("merge-conflict:progress:v1")))!);
   expect(saved["poo-1"].stars).toBe(3);
   await page.locator("dialog.end").getByRole("link", { name: "Retour à l'accueil" }).click();
-  await expect(page.locator('.gitgraph a.level[href="#/poo/1"] .checks .mck.on')).toHaveCount(3);
+  await expect(page.locator('.gg-dot[data-key="poo:1:1"] .mck.on')).toHaveCount(3);
 });

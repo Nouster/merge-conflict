@@ -3,6 +3,7 @@ import { examId, examOf, parseRefusals, pauseIsOver, type ExamSave, type Refusal
 import { testGrade } from "./testmode";
 import { parseFolds, type Folds } from "./foldcore";
 import { discover, parseKnown, type TrackId } from "./musiccore";
+import { afterGame, type Checks } from "./checkcore";
 import type { Result } from "./types";
 import { parseDuelNews, type DuelNews } from "./duelresultcore";
 import { parseByTheme } from "./headcore";
@@ -15,7 +16,7 @@ import { stamp } from "./syncstate";
 const KEY = IS_DEVELOP ? "merge-conflict:develop:progress:v1" : "merge-conflict:progress:v1";
 
 export interface Progress {
-  [gridId: string]: { best: number; stars: number; plays: number };
+  [gridId: string]: { best: number; plays: number } & Checks;
 }
 
 export function loadProgress(): Progress {
@@ -34,7 +35,7 @@ export function saveResult(gridId: string, r: Result, duel?: string): { newBest:
   const newBest = !prev || r.score > prev.best;
   p[gridId] = {
     best: Math.max(prev?.best ?? 0, r.score),
-    stars: Math.max(prev?.stars ?? 0, r.stars),
+    ...afterGame(prev, r),
     plays: (prev?.plays ?? 0) + 1,
   };
   try {
@@ -106,26 +107,14 @@ export function syncPointsSeen(after: Progress) {
 // HEAD : le dernier niveau lancé, affiché sur le git graph de l'accueil
 const HEAD_KEY = IS_DEVELOP ? "merge-conflict:develop:head:v1" : "merge-conflict:head:v1";
 
-// #319 Dernière grille jouée de chaque branche (pour changer de branche), et HEAD tel que l'accueil l'a montré (animation de déplacement)
+// #319 Dernière grille jouée de chaque branche
 const HEAD_BY_KEY = IS_DEVELOP ? "merge-conflict:develop:head-by:v1" : "merge-conflict:head-by:v1";
-const HEAD_SHOWN_KEY = IS_DEVELOP ? "merge-conflict:develop:head-shown:v1" : "merge-conflict:head-shown:v1";
 
 export function getHeadByTheme(): Record<string, string> {
   try {
     return parseByTheme(JSON.parse(localStorage.getItem(HEAD_BY_KEY) ?? "{}"));
   } catch {
     return {};
-  }
-}
-
-/** HEAD montré par l'accueil la dernière fois, et le nouveau (« posKey ») : renvoie l'ancien. */
-export function takeHeadShown(now: string): string | null {
-  try {
-    const was = localStorage.getItem(HEAD_SHOWN_KEY);
-    localStorage.setItem(HEAD_SHOWN_KEY, now);
-    return was;
-  } catch {
-    return null;
   }
 }
 
@@ -417,7 +406,6 @@ export function resetProgress() {
     localStorage.setItem(POINTS_SEEN_KEY, "{}");
     localStorage.removeItem(HEAD_KEY);
     localStorage.removeItem(HEAD_BY_KEY);
-    localStorage.removeItem(HEAD_SHOWN_KEY);
     localStorage.removeItem(DEBUG_HINT_KEY);
     localStorage.removeItem(SAVES_KEY);
     localStorage.removeItem(SAVES_AT_KEY);

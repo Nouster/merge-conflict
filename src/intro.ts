@@ -28,6 +28,21 @@ export function shouldPlayIntro(): boolean {
   }
 }
 
+/** Attend la fin de l'intro plein écran (classe `intro-on`, posée juste après le premier écran). */
+export async function introClosed(): Promise<void> {
+  await new Promise(requestAnimationFrame);
+  const html = document.documentElement;
+  if (!html.classList.contains("intro-on")) return;
+  await new Promise<void>((done) => {
+    const mo = new MutationObserver(() => {
+      if (html.classList.contains("intro-on")) return;
+      mo.disconnect();
+      done();
+    });
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+  });
+}
+
 export function playIntro() {
   try {
     sessionStorage.setItem(SEEN_KEY, "1");
@@ -134,7 +149,7 @@ export function playIntro() {
       p.cell.style.setProperty("--dy", `${Math.round(hub.top - r.top)}px`);
     }
     // Cible : le HEAD du git graph de l'accueil (déjà dessiné sous l'intro), sinon le haut du graph, sinon le coin haut gauche
-    const head = document.querySelector(".gitgraph .gg-head") ?? document.querySelector(".gitgraph");
+    const head = document.querySelector(".gitgraph .gg-dot.head") ?? document.querySelector(".gitgraph");
     const hr = head?.getBoundingClientRect();
     const tx = hr ? Math.max(16, Math.min(innerWidth - 16, hr.left + 12)) : 32;
     const ty = hr ? Math.max(16, Math.min(innerHeight - 16, hr.top + 12)) : 24;

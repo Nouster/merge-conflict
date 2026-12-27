@@ -69,6 +69,8 @@ export interface Theme {
 export interface Result {
   score: number;
   stars: number;
+  /** #692 Lesquels des 3 checks (voir checkcore.ts). */
+  won: number;
   errors: number;
   tokensLeft: number;
   mysteryEarly: boolean;
