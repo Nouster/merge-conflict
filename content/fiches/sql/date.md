@@ -2,7 +2,7 @@
 mot: DATE
 titre: Date
 niveau: 1
-voir_aussi: [TYPE, TEXTE, BETWEEN]
+voir_aussi: [TYPE, BETWEEN]
 docs:
   - titre: Documentation SQLite – Fonctions de date
     url: https://www.sqlite.org/lang_datefunc.html
