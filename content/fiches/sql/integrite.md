@@ -2,7 +2,7 @@
 mot: INTEGRITE
 titre: Intégrité des données
 niveau: 3
-voir_aussi: [CONTRAINTE, TRANSACTION, ETRANGERE, ACID]
+voir_aussi: [TRANSACTION, ACID]
 docs:
   - titre: Documentation PostgreSQL – Constraints
     url: https://www.postgresql.org/docs/current/ddl-constraints.html

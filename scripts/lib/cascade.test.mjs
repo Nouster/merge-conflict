@@ -34,7 +34,7 @@ test("une liaison par case partagée avec un mot déjà trouvé", () => {
   assert.equal(count("git-1", "MENTION", ["SHORT"]), 1);
   assert.equal(count("git-1", "MENTION", ["SHORT", "RESOLVE", "TAG"]), 3);
   assert.equal(count("git-1", "MENTION", ["STAR", "EDIT", "MENTION"]), 0, "ni un mot qui ne le croise pas, ni lui-même");
-  assert.equal(count("sql-2-2", "CONCATENATION", ["ROUND", "MIN", "LENGTH", "CAST", "CASE", "TRIM"]), 6);
+  assert.equal(count("sql-2-5", "GREATEST", ["STRINGAGG", "SUBTOTAL", "TUPLE", "REVERSE", "REGEXP", "ANTI"]), 6);
 });
 
 test("aucune grille ne dépasse 6 liaisons, le dernier palier du barème", () => {

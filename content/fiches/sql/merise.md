@@ -2,7 +2,7 @@
 mot: MERISE
 titre: Merise
 niveau: 2
-voir_aussi: [MCD, MODELISATION, ENTITE]
+voir_aussi: [MCD]
 docs:
   - titre: Wikipédia – Merise (informatique)
     url: https://fr.wikipedia.org/wiki/Merise_(informatique)

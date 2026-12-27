@@ -4,7 +4,8 @@ import { checkScreen, expect, isPhone, quiet, safeAreas, submit, test, typeText 
 // #200 Balayage : chaque grille jouée jusqu'au bout sur chaque taille d'écran, avec les contrôles de mise en page
 for (const g of allGrids()) {
   test(`grille ${g.id} jouée jusqu'au bout`, async ({ page }, info) => {
-    test.setTimeout(30_000 + g.words.length * 4_000); // une grille croisée (32 mots) demande bien plus que 60 s
+    // #615 une grille de 32 mots dépasse les 60 s par défaut sur un runner chargé
+    test.setTimeout(Math.max(60_000, g.words.length * 3_000));
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await quiet(page);
