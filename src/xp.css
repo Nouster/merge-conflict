@@ -33,7 +33,14 @@
 .xp-boss.done { --edge: var(--c); --fill: var(--c); --ico: #010409; }
 .xp-boss.next { --edge: #f0b429; --fill: #3b2f0b; --ico: #f0b429; filter: drop-shadow(0 0 8px rgba(240, 180, 41, .55)); }
 .xp-boss.fut.final { --edge: #ff7b72; filter: drop-shadow(0 0 12px rgba(255, 123, 114, .55)); }
-.xp-boss.wake { animation: xp-wake .9s ease-in-out 2; filter: drop-shadow(0 0 18px #f0b429); }
+/* #690 La ligne touche le logo, qui se remplit d'or et reste un peu plus grand */
+.xp-words-fill.reach { transition: height .38s cubic-bezier(.5, 0, .3, 1); }
+.xp-words-fill.reach::after { content: ""; position: absolute; inset: auto 0 0; height: 56px; max-height: 100%; border-radius: 2px; background: linear-gradient(transparent, #f0b429 80%); }
+.xp-boss.struck, .xp-boss.gold { --edge: #f0b429; --fill: #f0b429; --ico: #010409; z-index: 2; transform: scale(1.3); filter: drop-shadow(0 0 16px #f0b429); }
+.xp-boss.struck { animation: xp-struck .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+.xp-boss.struck::after { content: ""; position: absolute; inset: 0; border: 3px solid #f0b429; border-radius: 50%; animation: xp-ring .9s ease-out both; }
+@keyframes xp-struck { 0% { transform: none; } 40% { transform: scale(1.7) rotate(8deg); filter: drop-shadow(0 0 26px #f0b429) brightness(1.4); } 100% { transform: scale(1.3); } }
+@keyframes xp-ring { from { transform: scale(.8); opacity: 1; } to { transform: scale(3); opacity: 0; } }
 .xp-hex, .xp-hex-in { display: flex; align-items: center; justify-content: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
 .xp-hex { width: 100%; height: 100%; background: var(--edge); }
 .xp-hex-in { width: calc(100% - 5px); height: calc(100% - 5px); background: var(--fill); color: var(--ico); }
@@ -69,7 +76,6 @@
 }
 @keyframes xp-tick { from { transform: scale(1.35); } }
 @keyframes xp-born { from { transform: scale(2); filter: brightness(2.5); } }
-@keyframes xp-wake { 50% { transform: scale(1.28) rotate(6deg); } }
 @keyframes xp-shake { 20% { transform: translate(-8px, 3px); } 40% { transform: translate(7px, -3px); } 60% { transform: translate(-5px, 2px); } 80% { transform: translate(3px, 0); } }
 @keyframes xp-fold { from { transform: translateY(120px) scale(1.04, 2.2); opacity: .15; } }
 .reduce-motion .xp-screen *, .reduce-motion .xp-card { animation: none !important; transition: none !important; }
