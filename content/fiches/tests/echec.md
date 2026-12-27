@@ -1,7 +1,7 @@
 ---
 mot: ECHEC
 titre: Échec d'un test
-niveau: 1
+niveau: 2
 voir_aussi: [ASSERTION, ROUGE, FAIL, BUG]
 docs:
   - titre: JUnit 5 User Guide – Failed Assertions

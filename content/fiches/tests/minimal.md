@@ -1,8 +1,8 @@
 ---
 mot: MINIMAL
 titre: Exemple minimal
-niveau: 1
-voir_aussi: [REPRODUCTIBLE, BUG, CAUSE]
+niveau: 2
+voir_aussi: [BUG, CAUSE]
 docs:
   - titre: Stack Overflow – How to create a Minimal, Reproducible Example
     url: https://stackoverflow.com/help/minimal-reproducible-example

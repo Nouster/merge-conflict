@@ -1,8 +1,8 @@
 ---
 mot: RAPPORT
 titre: Rapport de tests
-niveau: 1
-voir_aussi: [ECHEC, NOMMAGE, SUITE]
+niveau: 2
+voir_aussi: [ECHEC, SUITE]
 docs:
   - titre: Maven Surefire – Rapports
     url: https://maven.apache.org/surefire/maven-surefire-plugin/
