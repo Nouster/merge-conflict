@@ -4,120 +4,301 @@
   "title": "Fiabilité et sécurité",
   "branch": "feat/fiable",
   "seed": 12,
-  "dense": true,
   "mystery": {
-    "answer": "NORMALISATION",
-    "clue": "1NF, 2NF, 3NF : découper les tables pour qu'une information ne soit stockée qu'une fois.",
-    "fact": "On « dénormalise » parfois volontairement pour accélérer les lectures, en acceptant des doublons."
+    "answer": "NORMALIZATION",
+    "clue": "Découper des tables pour que chaque information ne soit écrite qu'une fois.",
+    "fact": "Les formes normales, proposées à partir de 1970 par Codd, en fixent les degrés."
   },
   "words": [
     {
-      "answer": "TRANSACTION",
-      "clue": "`BEGIN; … COMMIT;` : tout ou rien.",
-      "alt": ["Débiter un compte et créditer l'autre doit se faire dans la même ___."],
-      "fact": "Un virement bancaire est l'exemple classique : débiter un compte sans créditer l'autre serait catastrophique."
-    },
-    {
-      "answer": "ACID",
-      "clue": "Le sigle des quatre garanties d'une transaction fiable.",
-      "alt": ["Atomicité, cohérence, isolation, durabilité."],
-      "fact": "Le sigle a été proposé en 1983 par Theo Härder et Andreas Reuter."
-    },
-    {
-      "answer": "TRIGGER",
-      "clue": "`CREATE ___ maj_stock AFTER INSERT ON commande …`",
-      "alt": ["Code lancé automatiquement par la base après un INSERT, un UPDATE ou un DELETE."],
-      "fact": "En français, on parle de déclencheur : du code lancé automatiquement par la base."
-    },
-    {
-      "answer": "VERROU",
-      "clue": "`SELECT … FOR UPDATE` en pose un sur les lignes lues.",
-      "alt": ["Empêche deux transactions de modifier la même ligne en même temps."],
-      "fact": "Deux transactions qui s'attendent mutuellement forment un interblocage (deadlock) ; la base en annule une."
-    },
-    {
-      "answer": "JDBC",
-      "clue": "`DriverManager.getConnection(url, user, mdp)` : l'API Java d'accès aux bases.",
-      "alt": ["L'API standard qui relie un programme Java à une base SQL."],
-      "fact": "L'API existe depuis Java 1.1, en 1997. Chaque base fournit son pilote."
-    },
-    {
-      "answer": "INJECTION",
-      "clue": "`\"… WHERE nom = '\" + saisie + \"'\"` : la faille classique.",
-      "alt": ["Les `PreparedStatement` et leurs `?` protègent de cette faille."],
-      "fact": "Elle figure depuis des années dans le classement OWASP des risques de sécurité web les plus critiques."
-    },
-    {
-      "answer": "ROLLBACK",
-      "clue": "`___;` : annuler toute la transaction en cours.",
-      "alt": ["Le contraire de COMMIT."],
-      "fact": "Un SAVEPOINT permet d'annuler seulement une partie de la transaction."
+      "answer": "RAISERROR",
+      "clue": "`-- SQL Server\n___('Stock vide', 16, 1);`",
+      "alt": [
+        "`IF @n < 0\n  ___(N'Négatif', 16, 1);`"
+      ],
+      "fact": "Microsoft conseille THROW dans le code neuf."
     },
     {
       "answer": "PROCEDURE",
-      "clue": "`CALL calculer_primes(2026);` : appel d'une ___ stockée.",
-      "alt": ["Bloc de code SQL enregistré dans la base et appelé par son nom."],
-      "fact": "Le code s'exécute dans la base, au plus près des données, sans aller-retour réseau."
+      "clue": "`CREATE ___ archive(p_an INT)\nLANGUAGE sql AS $$ … $$;`",
+      "alt": [
+        "`CALL maj();\nERROR: ___ maj() does not exist`"
+      ],
+      "fact": "Depuis PostgreSQL 11, elle peut valider des transactions en cours de route, contrairement à une fonction."
     },
     {
-      "answer": "CURSEUR",
-      "clue": "`ResultSet rs = st.executeQuery(…); while (rs.next())` : on avance ligne par ligne.",
-      "alt": ["Pointeur qui parcourt le résultat d'une requête ligne par ligne."],
-      "fact": "Côté base, un curseur parcourt un résultat ligne par ligne au lieu de tout charger en mémoire."
+      "answer": "WAL",
+      "clue": "`SELECT pg_current____lsn();`",
+      "alt": [
+        "`___ archiving failed\npg____/000000010000000A`"
+      ],
+      "fact": "Chaque modification y est écrite avant de toucher les fichiers de données."
     },
     {
-      "answer": "INTEGRITE",
-      "clue": "`ON DELETE RESTRICT` refuse d'effacer un client qui a des commandes : ___ référentielle.",
-      "alt": ["Les données restent justes et cohérentes, quoi qu'il arrive."],
-      "fact": "Contraintes, clés étrangères et transactions servent toutes ce même objectif."
+      "answer": "VARIANCE",
+      "clue": "`SELECT ___(temps_ms) FROM requete;\n-- écart type au carré`",
+      "alt": [
+        "`SELECT sqrt(___(x)) FROM m;\n-- égal à stddev(x)`"
+      ],
+      "fact": "Ses unités sont au carré, d'où la préférence fréquente pour l'écart type."
     },
     {
-      "answer": "EXPLAIN",
-      "clue": "`___ SELECT * FROM commande WHERE client_id = 7;` : le plan d'exécution.",
-      "alt": ["Elle montre si la base lit toute la table ou passe par un index."],
-      "fact": "Avec ANALYZE en plus, PostgreSQL exécute vraiment la requête et affiche les temps réels."
+      "answer": "PLPGSQL",
+      "clue": "`$$ BEGIN RETURN 1; END $$\nLANGUAGE ___;`",
+      "alt": [
+        "`DO $$ DECLARE n int; BEGIN END $$\n  LANGUAGE ___;`"
+      ],
+      "fact": "Ce langage ajoute variables, boucles et exceptions au SQL de PostgreSQL."
     },
     {
-      "answer": "DEADLOCK",
-      "clue": "Deux transactions s'attendent l'une l'autre : `ERROR: ___ detected`.",
-      "alt": ["A verrouille la ligne 1 puis veut la 2, B fait l'inverse : interblocage."],
-      "fact": "La base en annule une pour débloquer l'autre ; verrouiller toujours les lignes dans le même ordre l'évite."
+      "answer": "SLA",
+      "clue": "`___ : 99,9 % de disponibilité\n=> 43 min d'arrêt par mois`",
+      "alt": [
+        "`# contrat client\n___:\n  uptime: 99.95%`"
+      ],
+      "fact": "Chaque « neuf » supplémentaire divise par dix l'arrêt permis."
     },
     {
-      "answer": "SAVEPOINT",
-      "clue": "`___ avant_remise;` : un point où revenir sans tout annuler.",
-      "alt": ["Un point de retour au milieu d'une transaction."],
-      "fact": "Il permet de rattraper une erreur sans perdre tout le travail déjà fait dans la transaction."
+      "answer": "JSONB",
+      "clue": "`ALTER TABLE e ADD d ___;\nCREATE INDEX ON e USING gin (d);`",
+      "alt": [
+        "`SELECT '{\"a\":1}'::___ @> '{\"a\":1}';`"
+      ],
+      "fact": "Ce format binaire ne garde ni l'ordre des clés ni les doublons."
     },
     {
-      "answer": "CASCADE",
-      "clue": "`REFERENCES client(id) ON DELETE ___` : effacer un client efface ses commandes.",
-      "alt": ["Option d'une clé étrangère qui propage la suppression aux lignes liées."],
-      "fact": "Pratique mais dangereux : un seul DELETE peut effacer des milliers de lignes dans d'autres tables."
+      "answer": "BLOB",
+      "clue": "`-- MySQL\nphoto MEDIUM___`",
+      "alt": [
+        "`CREATE TABLE f (data ___);\n-- octets bruts`"
+      ],
+      "fact": "Beaucoup préfèrent ranger les gros fichiers hors de la base et n'y garder que leur adresse."
     },
     {
-      "answer": "WITH",
-      "clue": "`___ ventes AS (SELECT …) SELECT * FROM ventes;` : une sous-requête nommée.",
-      "alt": ["Common Table Expression : la requête temporaire nommée en tête."],
-      "fact": "Avec RECURSIVE, elle parcourt un arbre, comme une hiérarchie d'employés, en une seule requête."
+      "answer": "ROLLING",
+      "clue": "`# réplicas mis à jour un par un\nstrategy: ___Update`",
+      "alt": [
+        "`kubectl ___-restart sts/pg`"
+      ],
+      "fact": "Mettre à jour les copies avant le primaire limite la coupure à une seule bascule."
     },
     {
-      "answer": "OVER",
-      "clue": "`ROW_NUMBER() ___ (PARTITION BY client ORDER BY date)` : fonction de fenêtre.",
-      "alt": ["Le mot qui transforme un agrégat en fonction de fenêtre, sans regrouper les lignes."],
-      "fact": "Contrairement à GROUP BY, une fonction de fenêtre garde chaque ligne : on obtient par exemple un cumul ligne par ligne."
-    },
-    {
-      "answer": "COALESCE",
-      "clue": "`___(telephone, email, 'inconnu')` : la première valeur non NULL.",
-      "alt": ["Remplacer un NULL par une valeur par défaut, en une fonction."],
-      "fact": "Elle accepte autant d'arguments qu'on veut, là où IFNULL de MySQL n'en prend que deux."
+      "answer": "WHEN",
+      "clue": "`MERGE INTO s USING n ON s.id=n.id\n___ MATCHED THEN DELETE;`",
+      "alt": [
+        "`CASE ___ x > 0 THEN 1 END`"
+      ],
+      "fact": "Dans un trigger PostgreSQL, ce mot filtre aussi les lignes qui le déclenchent."
     },
     {
       "answer": "MIGRATION",
-      "clue": "`V2__ajout_email.sql` appliqué par Flyway : une ___ de schéma.",
-      "alt": ["Script versionné qui fait évoluer le schéma de la base, appliqué une seule fois."],
-      "fact": "On ne modifie jamais une migration déjà passée en production : on en écrit une nouvelle."
+      "clue": "`# Flyway\nV3__add_email.sql  -- une ___`",
+      "alt": [
+        "`npx prisma ___ dev --name init`"
+      ],
+      "fact": "Une fois appliqué en production, un tel fichier ne se modifie plus : on en ajoute un."
+    },
+    {
+      "answer": "REINDEX",
+      "clue": "`___ INDEX CONCURRENTLY idx_cmd;`",
+      "alt": [
+        "`-- index gonflé après churn\n___ TABLE commande;`"
+      ],
+      "fact": "Avec CONCURRENTLY, les écritures continuent pendant la reconstruction."
+    },
+    {
+      "answer": "GRAPH",
+      "clue": "`MATCH (a)-[:SUIT]->(b)\n-- requête sur une base ___`",
+      "alt": [
+        "`___ database: Neo4j\nnodes, edges, properties`"
+      ],
+      "fact": "Ces bases suivent les relations sans jointure à recalculer."
+    },
+    {
+      "answer": "LAKE",
+      "clue": "`s3://data-___/raw/2026/*.parquet`",
+      "alt": [
+        "`# stockage brut, schéma à la lecture\ndata ___: CSV, JSON, Parquet`"
+      ],
+      "fact": "Sans catalogue ni règles, on le surnomme vite marécage."
+    },
+    {
+      "answer": "HANDLER",
+      "clue": "`DECLARE CONTINUE ___ FOR NOT FOUND\n  SET fini = 1;`",
+      "alt": [
+        "`-- MySQL\nDECLARE EXIT ___ FOR SQLEXCEPTION\n  ROLLBACK;`"
+      ],
+      "fact": "MySQL s'en sert surtout pour détecter la fin d'un curseur."
+    },
+    {
+      "answer": "ARRAYAGG",
+      "clue": "`-- BigQuery, sans le _\nSELECT ___(x) FROM t;`",
+      "alt": [
+        "`# ARRAY_AGG écrit sans tiret bas\n___`"
+      ],
+      "fact": "PostgreSQL permet d'y ajouter un ORDER BY à l'intérieur même de l'appel."
+    },
+    {
+      "answer": "RPO",
+      "clue": "`___ = 5 min\n-- perte de données tolérée`",
+      "alt": [
+        "`backup: every 1h\n# pire cas ___: 1h de données`"
+      ],
+      "fact": "Il fixe la fréquence des sauvegardes ou le besoin d'une copie continue."
+    },
+    {
+      "answer": "TRIGGER",
+      "clue": "`CREATE ___ maj BEFORE UPDATE\nON client FOR EACH ROW …`",
+      "alt": [
+        "`ALTER TABLE t DISABLE ___ ALL;`"
+      ],
+      "fact": "Une logique cachée là surprend souvent : elle s'exécute sans être appelée."
+    },
+    {
+      "answer": "MERGE",
+      "clue": "`___ INTO stock s USING livr l\nON s.ref = l.ref`",
+      "alt": [
+        "`WHEN NOT MATCHED THEN INSERT …\n-- à la fin d'un ___`"
+      ],
+      "fact": "PostgreSQL ne propose cette instruction que depuis la version 15."
+    },
+    {
+      "answer": "LINK",
+      "clue": "`# Oracle : base distante\nCREATE DATABASE ___ ventes …`",
+      "alt": [
+        "`SELECT * FROM client@ventes;\n-- via un database ___`"
+      ],
+      "fact": "Une requête à travers ce pont cache un coût réseau qui peut être énorme."
+    },
+    {
+      "answer": "PARALLEL",
+      "clue": "`Gather\n  -> ___ Seq Scan on vente`",
+      "alt": [
+        "`SET max____workers_per_gather = 4;`"
+      ],
+      "fact": "Sur de petites tables, lancer des processus coûte plus qu'il ne rapporte."
+    },
+    {
+      "answer": "PITR",
+      "clue": "`# restaurer à 14:02 précises\nrecovery_target_time  # ___`",
+      "alt": [
+        "`___ = base backup + WAL rejoués`"
+      ],
+      "fact": "Il permet de revenir juste avant un DELETE catastrophique."
+    },
+    {
+      "answer": "CONTINUE",
+      "clue": "`LOOP\n  ___ WHEN x % 2 = 0;\nEND LOOP;`",
+      "alt": [
+        "`DECLARE ___ HANDLER FOR 1062\n  SET doublon = 1;`"
+      ],
+      "fact": "En PL/pgSQL, ce mot saute à l'itération suivante, tandis que EXIT sort de la boucle."
+    },
+    {
+      "answer": "SERIALIZE",
+      "clue": "`ERROR: could not ___ access\ndue to concurrent update`",
+      "alt": [
+        "`# code 40001\n\"could not ___ access\" : réessayer`"
+      ],
+      "fact": "Au niveau d'isolation le plus strict, l'application doit être prête à rejouer."
+    },
+    {
+      "answer": "RESOLVE",
+      "clue": "`# conflit de réplication logique\nALTER SUBSCRIPTION s SKIP (lsn=…);\n-- pour ___ le blocage`",
+      "alt": [
+        "`ERROR: could not ___ host \"db\"`"
+      ],
+      "fact": "Une subscription bloquée sur un doublon retient les journaux du primaire."
+    },
+    {
+      "answer": "AVERAGE",
+      "clue": "`-- Excel : =___(A1:A9)\n-- SQL : AVG(montant)`",
+      "alt": [
+        "`EXPLAIN ANALYZE : loops=3\n-- temps = ___ par boucle`"
+      ],
+      "fact": "La moyenne cache les requêtes lentes : on lui préfère les percentiles."
+    },
+    {
+      "answer": "WITH",
+      "clue": "`___ t AS (SELECT 1 AS n)\nSELECT n FROM t;`",
+      "alt": [
+        "`___ RECURSIVE arbre AS (…)`"
+      ],
+      "fact": "Il nomme des sous-requêtes et rend les longues requêtes lisibles."
+    },
+    {
+      "answer": "SPILL",
+      "clue": "`Hash  Batches: 8  Disk: 40MB\n-- le hachage a dû ___ sur disque`",
+      "alt": [
+        "`# Spark / SQL Server\nWarning: ___ to tempdb`"
+      ],
+      "fact": "Augmenter work_mem évite souvent ce débordement."
+    },
+    {
+      "answer": "LPAD",
+      "clue": "`SELECT ___('42', 5, '0');\n-- 00042`",
+      "alt": [
+        "`'F-' || ___(id::text, 6, '0')`"
+      ],
+      "fact": "Pratique pour des numéros de facture de largeur fixe."
+    },
+    {
+      "answer": "TOAST",
+      "clue": "`-- valeur > 2 kB : compressée ou\n-- déportée, mécanisme ___`",
+      "alt": [
+        "`ALTER TABLE t ALTER c\n  SET (____tuple_target = 4080);`"
+      ],
+      "fact": "PostgreSQL compresse ou déporte ainsi les valeurs trop grandes pour une page."
+    },
+    {
+      "answer": "STALE",
+      "clue": "`rows=1 (actual rows=900000)\n-- statistiques ___ : ANALYZE`",
+      "alt": [
+        "`# lecture sur une réplique en retard\n___ read`"
+      ],
+      "fact": "Après un gros chargement, relancer ANALYZE évite de mauvais plans."
+    },
+    {
+      "answer": "WORKER",
+      "clue": "`Gather  (planned: 2)\n-- un processus ___ de plus`",
+      "alt": [
+        "`max_parallel____s = 8`"
+      ],
+      "fact": "Chacun consomme sa propre part de mémoire de travail."
     }
+  ],
+  "layout": [
+    "12 2 across RAISERROR",
+    "5 2 down PROCEDURE",
+    "14 3 down WAL",
+    "2 0 across VARIANCE",
+    "3 8 down PLPGSQL",
+    "15 1 across SLA",
+    "14 1 down JSONB",
+    "18 1 across BLOB",
+    "6 2 across ROLLING",
+    "14 3 across WHEN",
+    "1 10 down MIGRATION",
+    "11 6 down REINDEX",
+    "0 4 down GRAPH",
+    "16 3 across LAKE",
+    "4 4 across HANDLER",
+    "11 10 down ARRAYAGG",
+    "7 0 across RPO",
+    "0 1 across TRIGGER",
+    "18 7 across MERGE",
+    "9 8 across LINK",
+    "0 12 down PARALLEL",
+    "2 9 across PITR",
+    "2 6 down CONTINUE",
+    "5 0 down SERIALIZE",
+    "12 8 down RESOLVE",
+    "9 0 across AVERAGE",
+    "11 4 down WITH",
+    "7 8 across SPILL",
+    "16 8 across LPAD",
+    "0 1 down TOAST",
+    "14 8 across STALE",
+    "10 12 down WORKER"
   ]
 }

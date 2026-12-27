@@ -2,7 +2,7 @@
 mot: DEFERRED
 titre: DEFERRED
 niveau: 2
-voir_aussi: [COMMIT, CONSTRAINT, TRANSACTION]
+voir_aussi: [COMMIT, CONSTRAINT]
 docs:
   - titre: Documentation PostgreSQL – SET CONSTRAINTS
     url: https://www.postgresql.org/docs/current/sql-set-constraints.html

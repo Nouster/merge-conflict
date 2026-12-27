@@ -2,7 +2,7 @@
 mot: WAL
 titre: WAL
 niveau: 3
-voir_aussi: [JOURNAL, DURABILITE, VERROU]
+voir_aussi: [SELECT]
 docs:
   - titre: Documentation SQLite – Write-Ahead Logging
     url: https://www.sqlite.org/wal.html

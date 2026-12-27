@@ -2,7 +2,7 @@
 mot: QUERY
 titre: QUERY
 niveau: 1
-voir_aussi: [SQL, INJECTION, PREPAREE]
+voir_aussi: [SQL, INJECTION]
 docs:
   - titre: Documentation SQLite – Référence du langage SQL
     url: https://www.sqlite.org/lang.html

@@ -2,7 +2,7 @@
 mot: EAGER
 titre: EAGER
 niveau: 2
-voir_aussi: [ORM, JOINTURE, NPLUSUN]
+voir_aussi: [ORM]
 docs:
   - titre: Documentation SQLAlchemy – chargement des relations
     url: https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html

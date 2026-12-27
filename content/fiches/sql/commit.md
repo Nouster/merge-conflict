@@ -2,7 +2,7 @@
 mot: COMMIT
 titre: COMMIT
 niveau: 3
-voir_aussi: [BEGIN, ROLLBACK, TRANSACTION]
+voir_aussi: [BEGIN, ROLLBACK]
 docs:
   - titre: Documentation SQLite – Transactions
     url: https://www.sqlite.org/lang_transaction.html

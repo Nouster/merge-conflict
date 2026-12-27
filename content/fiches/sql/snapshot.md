@@ -2,7 +2,7 @@
 mot: SNAPSHOT
 titre: SNAPSHOT
 niveau: 2
-voir_aussi: [MVCC, ISOLATION, TRANSACTION]
+voir_aussi: [SELECT]
 docs:
   - titre: Documentation PostgreSQL – niveaux d'isolation
     url: https://www.postgresql.org/docs/current/transaction-iso.html

@@ -2,7 +2,7 @@
 mot: USING
 titre: USING
 niveau: 2
-voir_aussi: [JOINTURE, NATURAL, INNER]
+voir_aussi: [NATURAL, INNER]
 docs:
   - titre: Documentation SQLite – SELECT (contrainte de jointure)
     url: https://www.sqlite.org/lang_select.html

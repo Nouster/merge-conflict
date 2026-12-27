@@ -2,7 +2,7 @@
 mot: FACT
 titre: FACT
 niveau: 2
-voir_aussi: [STAR, GROUP, JOINTURE]
+voir_aussi: [STAR, GROUP]
 docs:
   - titre: Documentation PostgreSQL – Tables et schémas
     url: https://www.postgresql.org/docs/current/ddl.html

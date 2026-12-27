@@ -2,7 +2,7 @@
 mot: BRIDGE
 titre: BRIDGE
 niveau: 2
-voir_aussi: [JOINTURE, RELATION]
+voir_aussi: [RELATION]
 docs:
   - titre: Documentation PostgreSQL – Clés étrangères
     url: https://www.postgresql.org/docs/current/ddl-constraints.html

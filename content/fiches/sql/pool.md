@@ -2,7 +2,7 @@
 mot: POOL
 titre: Pool de connexions
 niveau: 3
-voir_aussi: [CONNEXION, JDBC, DRIVER]
+voir_aussi: [JDBC, DRIVER]
 docs:
   - titre: Documentation Java – DataSource
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/javax/sql/DataSource.html

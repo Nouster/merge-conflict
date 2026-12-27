@@ -2,7 +2,7 @@
 mot: SYNC
 titre: SYNC
 niveau: 2
-voir_aussi: [REPLICA, WAL, DURABILITE]
+voir_aussi: [WAL]
 docs:
   - titre: Documentation PostgreSQL – serveurs de secours et réplication
     url: https://www.postgresql.org/docs/current/warm-standby.html
