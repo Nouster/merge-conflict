@@ -27,7 +27,7 @@ Dicter une commande au serveur en laissant le client finir la phrase à sa guise
 
 ## En pratique
 
-```sql
+```text
 PREPARE cherche AS
   SELECT nom FROM users WHERE email = $1;
 EXECUTE cherche('alice@example.com');

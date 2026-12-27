@@ -27,7 +27,7 @@ Remettre une clé précise, pour une pièce précise, plutôt que le trousseau e
 
 ## En pratique
 
-```sql
+```text
 GRANT SELECT, INSERT ON factures TO app_facturation;
 REVOKE INSERT ON factures FROM app_facturation;
 ```

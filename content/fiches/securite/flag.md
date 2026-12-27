@@ -28,6 +28,7 @@ Les autocollants « fragile » ou « ne pas ouvrir » : leur présence change la
 ## En pratique
 
 ```http
+HTTP/1.1 200 OK
 Set-Cookie: sid=abc123; Secure; HttpOnly; SameSite=Lax; Path=/
 ```
 
