@@ -17,11 +17,11 @@ test("un examen par grade après Stagiaire, avec les mots, les erreurs et le tem
   assert.equal(EXAMS[0], null);
   assert.deepEqual(EXAMS.slice(1).map((e) => e.words), [16, 18, 18, 20, 24, 24, 26, 28, 32, 32, 32, 40]);
   assert.deepEqual(EXAMS.slice(1).map((e) => e.errors), [4, 4, 4, 4, 5, 5, 1, 5, 6, 6, 3, 4]);
-  assert.deepEqual(EXAMS.slice(1).map((e) => startTime(e, e.words)), [0, 0, 216, 0, 0, 0, 0, 12, 0, 0, 320, 480]);
+  assert.deepEqual(EXAMS.slice(1).map((e) => startTime(e, e.words)), [0, 0, 216, 0, 0, 0, 0, 12, 0, 0, 320, 600]);
   assert.equal(EXAMS[3].say(18), "18 mots en 3 min 36.");
   assert.equal(EXAMS[6].say(24), "12 mots sur 24 n'ont pas de définition. Sers-toi des croisements.");
   assert.equal(EXAMS[11].say(32), "32 mots en 5 min 20. Deux erreurs permises.");
-  assert.equal(EXAMS[12].say(40), "40 trous dans du code, en 8 minutes. Trois erreurs permises.");
+  assert.equal(EXAMS[12].say(40), "40 trous dans du code, en 10 minutes. Trois erreurs permises.");
 });
 
 test("les notions ouvrent l'examen suivant, un seul à la fois, et ne donnent que Stagiaire", () => {

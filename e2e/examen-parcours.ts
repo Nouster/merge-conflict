@@ -224,7 +224,7 @@ export function examJourneys() {
       expect(g.words).toHaveLength(i === 5 ? 24 : 40);
       for (const w of g.words) expect(w.clue).toMatch(/^`[^`]*___[^`]*`$/);
       await expect(page.locator(".clue-main code").first()).toBeVisible();
-      if (i === 12) expect(await left(page)).toBeGreaterThan(450);
+      if (i === 12) expect(await left(page)).toBeGreaterThan(570);
     });
 
   test("Une sur deux : 12 mots n'ont pas de définition, et l'examen se réussit", async ({ page }) => {

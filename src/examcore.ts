@@ -54,7 +54,7 @@ export const EXAMS: (ExamRule | null)[] = [
   rule("full", "Plan perdu", "workflow", 32, () => "Les définitions ne sont plus reliées aux cases. À toi de placer les mots.", { kind: "arch" }),
   rule("full", "Copie à corriger", "pencil", 32, () => `La grille est déjà remplie, avec ${WRONG_WORDS} mots faux. Valide les bons, corrige les autres.`, { kind: "bug" }),
   rule("full", "Astreinte", "bell", 32, (n) => `${n} mots en ${fmtLong(n * 10)}. Deux erreurs permises.`, { errors: 3, perWord: 10 }),
-  rule("boss", "Release finale", "rocket", 40, (n) => `${n} trous dans du code, en ${fmtLong(n * 12)}. Trois erreurs permises.`, { errors: 4, perWord: 12, code: true }),
+  rule("boss", "Release finale", "rocket", 40, (n) => `${n} trous dans du code, en ${fmtLong(n * 15)}. Trois erreurs permises.`, { errors: 4, perWord: 15, code: true }),
 ];
 
 /** Temps au départ, en secondes (0 : sans chrono). */
