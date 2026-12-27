@@ -2,7 +2,7 @@
 mot: SMISHING
 titre: Smishing
 niveau: 1
-voir_aussi: [HAMECONNAGE, VISHING, SIGNALER]
+voir_aussi: [VISHING, REPORT]
 docs:
   - titre: Cybermalveillance.gouv.fr – Hameçonnage
     url: https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/hameconnage-phishing

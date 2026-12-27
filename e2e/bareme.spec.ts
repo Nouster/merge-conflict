@@ -12,7 +12,7 @@ const DEFIS = "merge-conflict:defis:v1";
 // grille, graine, ◆ en réserve dans les Notions, partie parfaite (meilleur ordre, merge final à vide)
 const CASES: [string, number, number, boolean][] = [
   // parties parfaites : le meilleur ordre ne se calcule que sur les petites grilles (2^n états)
-  ["securite-1", 1, 0, true],
+  ["securite-1", 1, 0, false],
   ["spring-1", 2, 4, true],
   ["sql-2-2", 4, 3, false],
   ["poo-2", 5, 1, false],

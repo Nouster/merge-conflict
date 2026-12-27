@@ -2,7 +2,7 @@
 mot: PASSKEY
 titre: Passkey (clé d'accès)
 niveau: 1
-voir_aussi: [MFA, MOTDEPASSE, HAMECONNAGE]
+voir_aussi: [MFA, PASSWORD]
 docs:
   - titre: FIDO Alliance – Passkeys
     url: https://fidoalliance.org/passkeys/

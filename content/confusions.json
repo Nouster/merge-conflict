@@ -309,20 +309,20 @@
     {
       "theme": "securite",
       "words": [
-        "AUTHENTIFIER",
-        "AUTORISATION"
+        "AUTHENTICATE",
+        "AUTHZ"
       ],
       "def": {
-        "AUTHENTIFIER": "Vérifier **qui** est l'utilisateur : mot de passe, MFA.",
-        "AUTORISATION": "Vérifier **ce qu'il a le droit de faire**, une fois identifié."
+        "AUTHENTICATE": "Vérifier **qui** est l'utilisateur : mot de passe, MFA.",
+        "AUTHZ": "Vérifier **ce qu'il a le droit de faire**, une fois identifié."
       },
       "code": {
         "label": "en HTTP",
-        "AUTHENTIFIER": [
+        "AUTHENTICATE": [
           "HTTP/1.1 401 Unauthorized",
           "→ on ne sait pas qui tu es"
         ],
-        "AUTORISATION": [
+        "AUTHZ": [
           "HTTP/1.1 403 Forbidden",
           "→ on le sait, mais c'est interdit"
         ]

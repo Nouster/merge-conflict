@@ -2,7 +2,7 @@
 mot: CRLF
 titre: Injection CRLF
 niveau: 2
-voir_aussi: [ECHAPPER, ASSAINIR, HTTPONLY]
+voir_aussi: [ESCAPE, HTTPONLY]
 docs:
   - titre: OWASP – CRLF Injection
     url: https://owasp.org/www-community/vulnerabilities/CRLF_Injection

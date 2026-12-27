@@ -5,61 +5,49 @@
   "grid": 5,
   "title": "Durcir une application",
   "branch": "chore/blinder",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 17,
+  "height": 19,
   "mystery": {
-    "answer": "DURCISSEMENT",
+    "answer": "HARDENING",
     "clue": "Réduire la surface d'attaque d'un serveur : retirer, fermer, restreindre.",
     "fact": "Les guides CIS Benchmarks listent des centaines de réglages pour chaque système.",
     "cells": [
       [
-        3,
-        0
-      ],
-      [
         11,
-        8
-      ],
-      [
-        16,
         0
-      ],
-      [
-        4,
-        12
-      ],
-      [
-        6,
-        5
-      ],
-      [
-        14,
-        6
-      ],
-      [
-        8,
-        11
-      ],
-      [
-        14,
-        12
-      ],
-      [
-        14,
-        0
-      ],
-      [
-        3,
-        7
       ],
       [
         0,
         10
       ],
       [
+        18,
+        7
+      ],
+      [
+        13,
+        5
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        10,
+        10
+      ],
+      [
         5,
-        3
+        9
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        3,
+        8
       ]
     ]
   },
@@ -69,162 +57,6 @@
       "dir": "across",
       "row": 0,
       "col": 0,
-      "answer": "CLICKJACKING",
-      "clue": "Page piégée qui cache ton site dans une iframe invisible pour te faire cliquer.",
-      "alt": [
-        "Détournement de clic : bloqué par `frame-ancestors` ou `X-Frame-Options`."
-      ],
-      "fact": "Le bouton « Supprimer mon compte » placé sous un faux bouton « Jouer »."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 2,
-      "col": 9,
-      "answer": "HSTS",
-      "clue": "En-tête qui oblige le navigateur à toujours utiliser HTTPS sur ce domaine.",
-      "alt": [
-        "`Strict-Transport-Security`, en sigle."
-      ],
-      "fact": "La liste de préchargement des navigateurs l'applique dès la toute première visite."
-    },
-    {
-      "number": 8,
-      "dir": "across",
-      "row": 3,
-      "col": 0,
-      "answer": "DEBOGAGE",
-      "clue": "Mode à couper en production : il affiche des détails internes en cas d'erreur.",
-      "alt": [
-        "Le mode verbeux d'un framework, utile en local, dangereux en ligne."
-      ],
-      "fact": "La console Werkzeug laissée active a permis d'exécuter du code à distance."
-    },
-    {
-      "number": 9,
-      "dir": "across",
-      "row": 5,
-      "col": 0,
-      "answer": "LISTING",
-      "clue": "Directory ___ : le serveur affiche la liste des fichiers d'un dossier.",
-      "alt": [
-        "Index automatique d'un dossier web, à désactiver."
-      ],
-      "fact": "On y trouve parfois des sauvegardes `.bak` ou des `.env` oubliés."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 5,
-      "col": 8,
-      "answer": "WAF",
-      "clue": "Pare-feu applicatif placé devant le site, en attendant le correctif.",
-      "alt": [
-        "Il filtre les requêtes HTTP suspectes, en sigle."
-      ],
-      "fact": "Cloudflare et AWS en proposent avec des règles toutes prêtes."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 8,
-      "col": 10,
-      "answer": "CSP",
-      "clue": "En-tête qui dit d'où une page peut charger ses scripts.",
-      "alt": [
-        "Content Security Policy, en sigle."
-      ],
-      "fact": "Sa directive `frame-ancestors` dit aussi qui peut afficher la page dans un cadre."
-    },
-    {
-      "number": 13,
-      "dir": "across",
-      "row": 9,
-      "col": 2,
-      "answer": "PAREFEU",
-      "clue": "Seuls les ports 443 et 22 restent ouverts : il ferme tout le reste.",
-      "alt": [
-        "Filtre réseau à règles."
-      ],
-      "fact": "Sur Linux, `nftables` a remplacé `iptables`."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 11,
-      "col": 5,
-      "answer": "ACTUATOR",
-      "clue": "Module Spring Boot de supervision : `/env` ou `/heapdump` ne doivent pas être publics.",
-      "alt": [
-        "`/___/health` : la seule adresse de ce module à exposer en général."
-      ],
-      "fact": "Un `heapdump` exposé peut contenir des mots de passe en mémoire."
-    },
-    {
-      "number": 16,
-      "dir": "across",
-      "row": 14,
-      "col": 0,
-      "answer": "MINIMISER",
-      "clue": "Retirer paquets, services et comptes inutiles du serveur.",
-      "alt": [
-        "Moins de logiciels installés, moins de failles possibles."
-      ],
-      "fact": "Les images de conteneur « distroless » n'ont même pas de shell."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 3,
-      "answer": "CHROOT",
-      "clue": "Enfermer un programme dans un dossier qu'il prend pour la racine.",
-      "alt": [
-        "Ancêtre des conteneurs, apparu dans Unix en 1979."
-      ],
-      "fact": "Il isole les fichiers, mais pas les processus ni le réseau."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 0,
-      "col": 10,
-      "answer": "NOSNIFF",
-      "clue": "`X-Content-Type-Options: ___` : le navigateur ne devine plus le type d'un fichier.",
-      "alt": [
-        "Valeur d'en-tête qui interdit au navigateur de deviner le format."
-      ],
-      "fact": "Sans elle, un fichier texte envoyé par un utilisateur pourrait être exécuté comme script."
-    },
-    {
-      "number": 4,
-      "dir": "down",
-      "row": 2,
-      "col": 1,
-      "answer": "SELINUX",
-      "clue": "Contrôle d'accès obligatoire du noyau Linux, conçu par la NSA.",
-      "alt": [
-        "Sur Red Hat, `setenforce 0` le désactive : mauvaise idée en production."
-      ],
-      "fact": "Chaque fichier et processus y porte une étiquette de sécurité."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 2,
-      "col": 5,
-      "answer": "BANNIERE",
-      "clue": "`Server: Apache/2.4.29` : cette ___ annonce une version précise à l'attaquant.",
-      "alt": [
-        "Message d'accueil d'un service qui trahit son logiciel et sa version."
-      ],
-      "fact": "La masquer ne corrige rien, mais retarde le repérage automatique."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 2,
-      "col": 12,
       "answer": "SECCOMP",
       "clue": "Filtre Linux sur les appels système qu'un processus a le droit de faire.",
       "alt": [
@@ -233,52 +65,376 @@
       "fact": "Le nom vient de secure computing."
     },
     {
-      "number": 11,
-      "dir": "down",
-      "row": 8,
-      "col": 10,
-      "answer": "CAPTCHA",
-      "clue": "Il freine les robots sur le formulaire de connexion.",
+      "number": 6,
+      "dir": "across",
+      "row": 1,
+      "col": 8,
+      "answer": "ABUSE",
+      "clue": "`___@domaine` : boîte à laquelle signaler un spam ou une attaque.",
       "alt": [
-        "Test pour distinguer un humain d'un robot."
+        "User story inversée : « en tant que fraudeur, je réutilise le coupon » : ___ case."
       ],
-      "fact": "Le nom est un acronyme : test de Turing public et automatique."
+      "fact": "Écrire ces scénarios hostiles oblige à penser aux usages que personne n'avait prévus."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "ALERT",
+      "clue": "`onerror=___(1)` injecté dans une image : le test d'une XSS.",
+      "alt": [
+        "`severity: critical` : l'___ réveille l'astreinte."
+      ],
+      "fact": "Les testeurs préfèrent parfois `print()`, car certains navigateurs bloquent la boîte dans des cadres."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "INTEGRITY",
+      "clue": "`<link href=\"a.css\" ___=\"sha384-…\">` : attribut de contrôle.",
+      "alt": [
+        "Le C, le I et le A : un fichier modifié sans droit atteint quelle propriété ?"
+      ],
+      "fact": "Chiffrer ne suffit pas toujours à la garantir : sans authentification, on peut altérer le message."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "SRI",
+      "clue": "`openssl dgst -sha384 -binary lib.js` : préparer une empreinte pour quel contrôle ?",
+      "alt": [
+        "Console : « Failed to find a valid digest in the integrity attribute » : sigle ?"
+      ],
+      "fact": "Elle protège contre un CDN compromis qui modifierait discrètement un script."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 5,
+      "col": 6,
+      "answer": "SELINUX",
+      "clue": "Contrôle d'accès obligatoire du noyau Linux, conçu par la NSA.",
+      "alt": [
+        "Sur Red Hat, `setenforce 0` le désactive : mauvaise idée en production."
+      ],
+      "fact": "Chaque fichier et processus y porte une étiquette de sécurité."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "IAM",
+      "clue": "`{\"Effect\":\"Allow\",\"Action\":\"s3:*\"}` : règle écrite dans quel service AWS ?",
+      "alt": [
+        "`gcloud projects add-___-policy-binding` attribue un rôle."
+      ],
+      "fact": "Le sigle désigne la gestion des identités et des accès : qui peut faire quoi."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 7,
+      "col": 7,
+      "answer": "SCHEMA",
+      "clue": "`ajv validate -s ___.json -d corps.json` : contrat de forme des données.",
+      "alt": [
+        "`type: object, additionalProperties: false` : un ___ JSON strict."
+      ],
+      "fact": "Refuser les champs inconnus bloque l'ajout sournois d'un `\"role\": \"admin\"`."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "CLICKJACKING",
+      "clue": "Page piégée qui cache ton site dans une iframe invisible pour te faire cliquer.",
+      "alt": [
+        "Détournement de clic : bloqué par `frame-ancestors` ou `X-Frame-Options`."
+      ],
+      "fact": "Le bouton « Supprimer mon compte » placé sous un faux bouton « Jouer »."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 12,
+      "col": 4,
+      "answer": "SECRET",
+      "clue": "`kubectl create ___ generic db --from-literal=pwd=x`",
+      "alt": [
+        "`${{ ___s.API_KEY }}` dans un workflow GitHub Actions."
+      ],
+      "fact": "Dans Kubernetes, il n'est par défaut qu'encodé en base64, pas chiffré."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "IDOR",
+      "clue": "`repo.findById(id)` sans vérifier le propriétaire : quelle faille, en sigle ?",
+      "alt": [
+        "`GET /api/users/1002/orders` passe avec le jeton de l'utilisateur 1001."
+      ],
+      "fact": "Des identifiants aléatoires compliquent la devinette, mais ne remplacent pas la vérification."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 14,
+      "col": 5,
+      "answer": "ROOTLESS",
+      "clue": "`dockerd-___-setuptool.sh install` : démon sans droits administrateur.",
+      "alt": [
+        "`podman` lancé par un simple compte, sans démon privilégié : mode ___."
+      ],
+      "fact": "Une évasion de conteneur n'y donne que les droits d'un utilisateur ordinaire."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "CONTAIN",
+      "clue": "Runbook : `Identify, ___, Eradicate, Recover`.",
+      "alt": [
+        "`kubectl cordon node-3` puis isolement : étape « ___ » de la réponse."
+      ],
+      "fact": "On limite d'abord les dégâts, on cherche la cause complète ensuite."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 16,
+      "col": 8,
+      "answer": "SCOPE",
+      "clue": "Réponse `403 insufficient___ _` : le jeton n'a pas le droit demandé.",
+      "alt": [
+        "`GH_TOKEN` avec `repo` coché : chaque case est un ___."
+      ],
+      "fact": "Demander le strict nécessaire rassure aussi l'utilisateur sur l'écran de consentement."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 1,
+      "answer": "EXFILTRATE",
+      "clue": "Log : `tar cz /srv/clients` puis envoi dehors. En anglais : to ___.",
+      "alt": [
+        "`Rule: attempt to ___ data over DNS` : requêtes géantes suspectes."
+      ],
+      "fact": "Le DNS sort souvent librement des réseaux, ce qui en fait un canal discret."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "STATE",
+      "clue": "`if (!req.query.___.equals(session.get(\"oauth\"))) refuser();`",
+      "alt": [
+        "Paramètre aléatoire comparé au retour d'autorisation pour lier requête et réponse."
+      ],
+      "fact": "Il doit être imprévisible et attaché à la session, sinon il ne protège rien."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "CHECKSUM",
+      "clue": "`sha256sum -c app.iso.sha256` répond `OK` : on a vérifié le ___.",
+      "alt": [
+        "Erreur npm `EINTEGRITY` : l'empreinte attendue ne correspond pas. Mauvais ___."
+      ],
+      "fact": "Publiée à côté du fichier sur le même serveur, elle détecte la corruption, pas un pirate."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "PENTEST",
+      "clue": "Ordre de mission signé, périmètre `*.test.fr`, du 3 au 7 : quel exercice ?",
+      "alt": [
+        "Rapport : « SQLi exploitée, preuve jointe, correctif conseillé »."
+      ],
+      "fact": "Sans autorisation écrite, les mêmes gestes peuvent être un délit."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "AUDIENCE",
+      "clue": "`\"aud\": \"facturation\"` : ce champ du jeton désigne son ___.",
+      "alt": [
+        "Jeton refusé : `invalid ___`, il était destiné à une autre API."
+      ],
+      "fact": "Ignorer ce contrôle permet de rejouer un jeton d'un service chez un autre."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "DENY",
+      "clue": "`___ from all` dans un vieux `.htaccess` ferme le dossier.",
+      "alt": [
+        "`.requestMatchers(\"/interne/**\").___All()` dans Spring Security."
+      ],
+      "fact": "Dans beaucoup de systèmes, un refus explicite l'emporte sur toutes les autorisations."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "ALG",
+      "clue": "Code qui impose HS256 sans croire le champ ___ annoncé par le jeton.",
+      "alt": [
+        "`\"___\":\"HS256\"` au lieu de `RS256` : la confusion classique."
+      ],
+      "fact": "Cette confusion fait vérifier un HMAC avec la clé publique, que tout le monde connaît."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "TIMING",
+      "clue": "`a.equals(b)` sur une clé d'API : risque d'attaque par ___.",
+      "alt": [
+        "`hmac.compare_digest(a, b)` en Python évite une fuite de ___."
+      ],
+      "fact": "Une comparaison qui s'arrête au premier écart donne un indice à chaque essai."
     },
     {
       "number": 12,
       "dir": "down",
-      "row": 9,
-      "col": 0,
-      "answer": "APPARMOR",
-      "clue": "Module Linux qui limite ce qu'un programme peut lire ou exécuter, par profil.",
+      "row": 5,
+      "col": 8,
+      "answer": "LOCK",
+      "clue": "`passwd -l jean` : l'option `-l` signifie « ___ ».",
       "alt": [
-        "Ubuntu l'active par défaut pour confiner les services."
+        "Session ouverte et poste sans surveillance : `Win + L`, ou « ___ screen »."
       ],
-      "fact": "Docker applique un de ses profils à chaque conteneur par défaut."
+      "fact": "Verrouiller son écran en partant est l'un des réflexes les plus simples et les plus négligés."
     },
     {
       "number": 13,
       "dir": "down",
-      "row": 9,
-      "col": 2,
-      "answer": "PLAFOND",
-      "clue": "Taille maximale d'une requête ou d'un envoi de fichier : au-delà, refus.",
+      "row": 5,
+      "col": 12,
+      "answer": "XPATH",
+      "clue": "`//user[name='\" + n + \"' and pwd='\" + p + \"']` : injection dans quel langage ?",
       "alt": [
-        "Limite haute qui empêche d'épuiser mémoire ou disque."
+        "`evaluate(\"//compte[1]/solde\", doc)` interroge du XML avec quoi ?"
       ],
-      "fact": "`spring.servlet.multipart.max-file-size` en fixe un pour les envois."
+      "fact": "Il n'a pas de droits d'accès internes : une injection peut lire tout le document."
     },
     {
-      "number": 15,
+      "number": 14,
+      "dir": "down",
+      "row": 6,
+      "col": 0,
+      "answer": "KILLCHAIN",
+      "clue": "Rapport : reconnaissance, livraison, exploitation, commande : quelle ___ ?",
+      "alt": [
+        "Couper un seul maillon arrête l'attaque : modèle de la cyber ___."
+      ],
+      "fact": "Le modèle a été popularisé par Lockheed Martin, inspiré du vocabulaire militaire."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 10,
+      "col": 2,
+      "answer": "IDTOKEN",
+      "clue": "`\"nonce\":\"n-0S6\",\"email\":\"a@b.fr\"` : JWT d'identité d'OpenID Connect.",
+      "alt": [
+        "Réponse au scope `openid` : quel jeton dit à l'appli qui s'est connecté ?"
+      ],
+      "fact": "Il s'adresse à l'application cliente : l'envoyer à une API à la place du jeton d'accès est une erreur."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 4,
+      "answer": "KMS",
+      "clue": "`aws ___ decrypt --ciphertext-blob fileb://k.bin` : service de clés géré.",
+      "alt": [
+        "Chiffrement d'enveloppe : la clé maîtresse reste dans quel service, en sigle ?"
+      ],
+      "fact": "Détruire une clé maîtresse rend les données illisibles : la suppression est souvent différée."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 10,
+      "col": 7,
+      "answer": "CHROOT",
+      "clue": "Enfermer un programme dans un dossier qu'il prend pour la racine.",
+      "alt": [
+        "Ancêtre des conteneurs, apparu dans Unix en 1979."
+      ],
+      "fact": "Il isole les fichiers, mais pas les processus ni le réseau."
+    },
+    {
+      "number": 21,
       "dir": "down",
       "row": 11,
       "col": 12,
-      "answer": "ROLE",
-      "clue": "Le compte de service de l'appli n'a que celui-ci : lecture sur sa base, rien d'autre.",
+      "answer": "PASSKEY",
+      "clue": "`navigator.credentials.get()` avec empreinte : on se connecte par ___.",
       "alt": [
-        "Ensemble de droits donné à une fonction."
+        "Plus de mot de passe à taper : la clé privée reste sur le téléphone."
       ],
-      "fact": "Un compte de service avec un rôle administrateur est une cible de choix."
+      "fact": "Synchronisée entre appareils, elle survit à la perte d'un téléphone."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 12,
+      "col": 5,
+      "answer": "EDR",
+      "clue": "Console : `processus powershell -enc bloqué sur PC-12` : quel agent, en sigle ?",
+      "alt": [
+        "Successeur de l'antivirus qui surveille le comportement des postes, en sigle."
+      ],
+      "fact": "Il enregistre les activités du poste, ce qui aide à reconstituer une attaque après coup."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 13,
+      "col": 10,
+      "answer": "REVOKE",
+      "clue": "`___ INSERT ON comptes FROM app_user;`",
+      "alt": [
+        "`POST /oauth/___ token=…` : rendre un jeton inutilisable."
+      ],
+      "fact": "Un JWT autoporteur reste accepté jusqu'à expiration si personne ne consulte une liste de blocage."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 16,
+      "col": 8,
+      "answer": "SHA",
+      "clue": "`___256sum fichier` affiche 64 caractères hexadécimaux.",
+      "alt": [
+        "`MessageDigest.getInstance(\"___-256\")`"
+      ],
+      "fact": "Une collision réelle sur sa première version, SHA-1, a été publiée en 2017."
     }
   ]
 }

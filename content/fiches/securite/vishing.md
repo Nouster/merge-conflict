@@ -2,7 +2,7 @@
 mot: VISHING
 titre: Vishing
 niveau: 1
-voir_aussi: [HAMECONNAGE, SMISHING, USURPATION]
+voir_aussi: [SMISHING, SPOOFING]
 docs:
   - titre: Cybermalveillance.gouv.fr – Arnaque au faux conseiller bancaire
     url: https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/arnaque-faux-conseiller-bancaire

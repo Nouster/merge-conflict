@@ -2,7 +2,7 @@
 mot: WAF
 titre: Pare-feu applicatif (WAF)
 niveau: 2
-voir_aussi: [OWASP, DENYLIST, PAREFEU]
+voir_aussi: [OWASP, DENYLIST, FIREWALL]
 docs:
   - titre: OWASP – ModSecurity Core Rule Set
     url: https://coreruleset.org/

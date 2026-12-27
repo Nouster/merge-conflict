@@ -2,7 +2,7 @@
 mot: STRIDE
 titre: STRIDE
 niveau: 3
-voir_aussi: [USURPATION, ELEVATION, SURFACE]
+voir_aussi: [SPOOFING, ESCALATION, SURFACE]
 docs:
   - titre: "Microsoft – Threat Modeling Tool : STRIDE"
     url: https://learn.microsoft.com/fr-fr/azure/security/develop/threat-modeling-tool-threats

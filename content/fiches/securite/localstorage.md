@@ -2,7 +2,7 @@
 mot: LOCALSTORAGE
 titre: localStorage
 niveau: 2
-voir_aussi: [XSS, HTTPONLY, JETON]
+voir_aussi: [XSS, HTTPONLY, TOKEN]
 docs:
   - titre: MDN – Window.localStorage
     url: https://developer.mozilla.org/fr/docs/Web/API/Window/localStorage

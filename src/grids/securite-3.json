@@ -4,49 +4,49 @@
   "level": 3,
   "title": "Audit",
   "branch": "test/audit",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 13,
+  "height": 19,
   "mystery": {
     "answer": "PRIVILEGE",
     "clue": "Principe du moindre ___ : chaque compte n'a que les droits dont il a besoin.",
     "fact": "Un service qui tourne en root transforme la moindre faille en prise de contrôle de toute la machine.",
     "cells": [
       [
-        9,
-        1
-      ],
-      [
-        0,
-        8
-      ],
-      [
-        11,
-        10
-      ],
-      [
-        10,
-        9
-      ],
-      [
-        3,
-        10
-      ],
-      [
-        0,
-        12
-      ],
-      [
-        2,
+        18,
         0
       ],
       [
-        5,
+        0,
+        9
+      ],
+      [
+        13,
         10
       ],
       [
+        4,
+        2
+      ],
+      [
         6,
-        4
+        11
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        16,
+        7
       ]
     ]
   },
@@ -55,7 +55,67 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 4,
+      "col": 6,
+      "answer": "ENTROPY",
+      "clue": "Au démarrage, une VM clonée génère les mêmes clés : `low ___`.",
+      "alt": [
+        "`cat /proc/sys/kernel/random/___ _avail` : réserve d'aléa du noyau."
+      ],
+      "fact": "En 2008, un correctif Debian avait réduit les clés OpenSSL à quelques dizaines de milliers de possibilités."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "answer": "SANDBOX",
+      "clue": "`<iframe ___=\"allow-scripts\">` : le contenu s'exécute avec des droits bridés.",
+      "alt": [
+        "Pièce jointe suspecte ouverte dans une machine jetable et isolée, pour l'observer."
+      ],
+      "fact": "Certains logiciels malveillants attendent plusieurs minutes avant d'agir, pour tromper l'analyse automatique."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 2,
+      "col": 6,
+      "answer": "PADDING",
+      "clue": "`javax.crypto.Bad___Exception` au déchiffrement : mauvaise clé ou données altérées.",
+      "alt": [
+        "`Cipher.getInstance(\"RSA/ECB/OAEP…\")` : OAEP désigne ce type de remplissage."
+      ],
+      "fact": "Une simple différence de message d'erreur sur le remplissage a permis de déchiffrer des données sans la clé."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "VENDOR",
+      "clue": "Portail de support : « faille confirmée chez l'éditeur, correctif sous 30 jours ».",
+      "alt": [
+        "`___/bibliotheque/` : dossier où l'on recopie le code de tiers dans le dépôt."
+      ],
+      "fact": "Recopier du code tiers dans son dépôt le rend invisible à certains outils d'analyse des dépendances."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 9,
+      "answer": "SIEM",
+      "clue": "Règle : 10 échecs sur le VPN puis un succès depuis un autre pays, alerte au SOC.",
+      "alt": [
+        "Pare-feu, serveurs et annuaire envoient leurs journaux ici pour les corréler."
+      ],
+      "fact": "Sans horloges synchronisées entre machines, corréler des événements devient un casse-tête."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
       "answer": "INNERHTML",
       "clue": "`el.___ = commentaire` : le `<img onerror=…>` du commentaire s'exécute.",
       "alt": [
@@ -64,190 +124,46 @@
       "fact": "Avec les Trusted Types, le navigateur refuse qu'on lui passe une simple chaîne."
     },
     {
-      "number": 4,
-      "dir": "across",
-      "row": 3,
-      "col": 5,
-      "answer": "ROTATION",
-      "clue": "Clé d'API publiée par erreur : on la révoque et on en crée une nouvelle.",
-      "alt": [
-        "Changer régulièrement clés et secrets, pour limiter la durée d'un vol."
-      ],
-      "fact": "Les secrets poussés sur un dépôt public sont souvent testés par des robots en quelques minutes."
-    },
-    {
-      "number": 9,
+      "number": 13,
       "dir": "across",
       "row": 6,
-      "col": 0,
-      "answer": "SCOPE",
-      "clue": "`___=lecture:agenda` : l'appli n'aura que ce droit-là sur ton compte.",
+      "col": 10,
+      "answer": "KID",
+      "clue": "`{\"alg\":\"RS256\",\"___\":\"2024-01\"}` : quelle clé publique vérifie ce jeton ?",
       "alt": [
-        "Périmètre des droits demandés dans un jeton OAuth."
+        "En-tête JWT à rapprocher des entrées du JWKS pour choisir la bonne clé."
       ],
-      "fact": "L'écran « Cette appli veut accéder à… » liste justement ces périmètres."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 7,
-      "col": 6,
-      "answer": "HSTS",
-      "clue": "`Strict-Transport-Security: max-age=31536000` : HTTPS obligatoire pendant un an.",
-      "alt": [
-        "En-tête qui interdit au navigateur de revenir en HTTP simple sur ce site."
-      ],
-      "fact": "Les navigateurs ont une liste « preload » de sites qui l'appliquent dès la toute première visite."
+      "fact": "Ce champ vient du jeton, donc de l'attaquant : l'injecter dans un chemin ou une requête SQL a déjà créé des failles."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 9,
-      "col": 0,
-      "answer": "OPENREDIRECT",
-      "clue": "`/connexion?suite=https://site-pirate.fr` : le site renvoie là où on lui dit.",
+      "row": 8,
+      "col": 2,
+      "answer": "BRUTEFORCE",
+      "clue": "`sshd: Failed password for root` 4000 fois en une minute, même adresse.",
       "alt": [
-        "Redirection vers une URL choisie par l'attaquant, qui rend un lien piégé crédible."
+        "`hashcat -a 3 -m 0 h.txt ?a?a?a?a?a?a` : quelle méthode d'attaque ?"
       ],
-      "fact": "Le lien commence par le vrai domaine : il trompe la victime, et parfois les filtres anti-spam."
+      "fact": "Chaque caractère ajouté à un secret aléatoire multiplie le nombre d'essais : la longueur bat la complexité."
     },
     {
       "number": 17,
       "dir": "across",
-      "row": 11,
-      "col": 7,
-      "answer": "CLAIM",
-      "clue": "`\"sub\": \"42\", \"exp\": 1767225600` : chaque paire est un ___ du jeton.",
+      "row": 10,
+      "col": 0,
+      "answer": "DAST",
+      "clue": "`zap-baseline.py -t https://staging.exemple.fr` : quel type de test, en sigle ?",
       "alt": [
-        "Information portée par un JWT, comme l'identifiant ou la date d'expiration."
+        "Scanner qui attaque l'application démarrée, sans lire son code source."
       ],
-      "fact": "exp, iat, sub : ces noms de trois lettres économisent de la place dans chaque requête."
+      "fact": "Il voit les erreurs de configuration du serveur, invisibles dans le code source seul."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "across",
-      "row": 12,
-      "col": 0,
-      "answer": "PENTEST",
-      "clue": "Rapport : « accès administrateur obtenu en 3 h grâce à un mot de passe par défaut ».",
-      "alt": [
-        "Test d'intrusion : des experts payés pour attaquer ton propre système."
-      ],
-      "fact": "Il se fait toujours avec une autorisation écrite : sans elle, c'est une attaque, punie par la loi."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 10,
-      "answer": "TIMING",
-      "clue": "`if (jeton.equals(attendu))` répond plus vite quand le premier caractère est faux.",
-      "alt": [
-        "Attaque qui déduit un secret du temps de réponse du serveur."
-      ],
-      "fact": "La parade : une comparaison en temps constant, comme MessageDigest.isEqual en Java."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 1,
-      "col": 0,
-      "answer": "REFRESH",
-      "clue": "Jeton longue durée échangé contre un nouveau jeton d'accès : le ___ token.",
-      "alt": [
-        "Il évite de redemander le mot de passe toutes les 15 minutes."
-      ],
-      "fact": "On le fait tourner : chaque usage l'invalide ; s'il ressert, c'est qu'il a été volé."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 3,
-      "col": 6,
-      "answer": "OAUTH",
-      "clue": "`/authorize?response_type=code&client_id=…` : déléguer un accès sans son mot de passe.",
-      "alt": [
-        "Protocole qui laisse une appli agir pour toi chez un autre service, sans ton mot de passe."
-      ],
-      "fact": "Il sert à autoriser, pas à identifier : pour savoir qui est l'utilisateur, on ajoute OpenID Connect."
-    },
-    {
-      "number": 6,
-      "dir": "down",
-      "row": 4,
-      "col": 4,
-      "answer": "XXE",
-      "clue": "`<!ENTITY x SYSTEM \"file:///etc/passwd\">` dans un XML envoyé au serveur.",
-      "alt": [
-        "Faille d'un analyseur XML qui accepte les entités externes."
-      ],
-      "fact": "La parade est simple : désactiver les DTD et les entités externes dans l'analyseur XML."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 5,
-      "col": 2,
-      "answer": "NONCE",
-      "clue": "`<script ___=\"r4nd0m\">` : seul ce script est autorisé par la CSP.",
-      "alt": [
-        "Valeur aléatoire à usage unique, pour empêcher de rejouer un message."
-      ],
-      "fact": "L'anglais l'explique comme « number used once » : un nombre qui ne sert qu'une fois."
-    },
-    {
-      "number": 8,
-      "dir": "down",
-      "row": 5,
-      "col": 8,
-      "answer": "JWT",
-      "clue": "`eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiJ9.SflKxw…` : en-tête, contenu, signature.",
-      "alt": [
-        "Jeton signé en trois parties encodées en base64, séparées par des points."
-      ],
-      "fact": "Son contenu n'est pas chiffré, seulement encodé : n'importe qui peut le lire."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 6,
-      "col": 11,
-      "answer": "SAST",
-      "clue": "Analyse du code source sans l'exécuter : `semgrep --config auto .` en CI.",
-      "alt": [
-        "Analyse de sécurité statique, lancée sur le code avant le déploiement."
-      ],
-      "fact": "Son pendant, DAST, attaque l'application en marche, de l'extérieur, comme un vrai attaquant."
-    },
-    {
-      "number": 12,
-      "dir": "down",
-      "row": 7,
-      "col": 7,
-      "answer": "SRI",
-      "clue": "`<script src=\"…\" integrity=\"sha384-oqVu…\">` : refuser le fichier s'il a changé.",
-      "alt": [
-        "Empreinte qui vérifie qu'un script chargé depuis un CDN n'a pas été modifié."
-      ],
-      "fact": "Si le CDN est piraté et le fichier modifié, le navigateur refuse de l'exécuter."
-    },
-    {
-      "number": 13,
-      "dir": "down",
-      "row": 8,
-      "col": 5,
-      "answer": "REDOS",
-      "clue": "`/^(a+)+$/` sur `aaaaaaaaaaaaaaaaaaaaaaaaaaaa!` : le processeur part à 100 %.",
-      "alt": [
-        "Déni de service par une expression régulière qui s'emballe sur une entrée piégée."
-      ],
-      "fact": "En 2019, une expression régulière de ce type a mis hors service une grande partie de Cloudflare pendant 27 minutes."
-    },
-    {
-      "number": 15,
-      "dir": "down",
-      "row": 9,
-      "col": 1,
+      "row": 10,
+      "col": 9,
       "answer": "PKCE",
       "clue": "`code_challenge=E9Mel…&code_challenge_method=S256` dans l'URL d'autorisation.",
       "alt": [
@@ -256,16 +172,268 @@
       "fact": "Ça se prononce « pixie » ; la future version 2.1 d'OAuth la rend obligatoire pour tous les clients."
     },
     {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 5,
+      "answer": "CWE",
+      "clue": "Rapport SAST : `___-89: SQL Injection`, la catégorie de faiblesse.",
+      "alt": [
+        "`___-79` désigne le XSS en général, pas une faille précise d'un produit."
+      ],
+      "fact": "MITRE publie chaque année le Top 25 des faiblesses logicielles les plus dangereuses."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 13,
+      "col": 7,
+      "answer": "ENTITY",
+      "clue": "`<!___ xxe SYSTEM \"file:///etc/hostname\">` dans le XML reçu.",
+      "alt": [
+        "`&lt;` affiche un chevron sans balise : une HTML ___."
+      ],
+      "fact": "En XML, une entité qui en appelle d'autres en cascade peut saturer la mémoire : le « billion laughs »."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 3,
+      "answer": "MFA",
+      "clue": "`{\"amr\":[\"pwd\",\"otp\"]}` : le jeton prouve qu'il y a eu une ___.",
+      "alt": [
+        "Mot de passe accepté, puis l'écran réclame le code de l'application du téléphone."
+      ],
+      "fact": "Des attaquants inondent de notifications jusqu'à ce que la victime, lassée, approuve."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "WIFI",
+      "clue": "`nmcli device ___ list` affiche les réseaux sans fil à portée.",
+      "alt": [
+        "Deux réseaux `Gare_Gratuit` dont un faux : attention à ce ___ public."
+      ],
+      "fact": "Le nom d'un réseau se copie librement : rien ne prouve qu'un point d'accès est le bon."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 15,
+      "col": 9,
+      "answer": "SRI",
+      "clue": "`<script src=\"…\" integrity=\"sha384-oqVu…\">` : refuser le fichier s'il a changé.",
+      "alt": [
+        "Empreinte qui vérifie qu'un script chargé depuis un CDN n'a pas été modifié."
+      ],
+      "fact": "Si le CDN est piraté et le fichier modifié, le navigateur refuse de l'exécuter."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 5,
+      "answer": "ALERT",
+      "clue": "`<script>___(document.domain)</script>` : la preuve classique d'une XSS.",
+      "alt": [
+        "`[SIEM] ___ haute : 500 échecs de connexion en 2 min` envoyée à l'astreinte."
+      ],
+      "fact": "Trop de fausses alarmes finissent par faire ignorer la vraie."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "PREAUTHORIZE",
+      "clue": "`@___(\"hasRole('ADMIN')\") void supprimer()` : règle vérifiée avant l'appel.",
+      "alt": [
+        "`@___(\"#id == authentication.name\")` pour protéger une méthode de service."
+      ],
+      "fact": "Appelée depuis la même classe, la méthode contourne le proxy Spring : la règle n'est pas vérifiée."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "EXPLOIT",
+      "clue": "`searchsploit apache 2.4.49` liste un script prêt à lancer contre cette version.",
+      "alt": [
+        "`python3 CVE-2021-41773.py cible` : ce code qui abuse de la faille."
+      ],
+      "fact": "Une faille sans code d'attaque public reste dangereuse, mais sa publication fait exploser le nombre de tentatives."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "REDOS",
+      "clue": "`/^(a+)+$/` sur `aaaaaaaaaaaaaaaaaaaaaaaaaaaa!` : le processeur part à 100 %.",
+      "alt": [
+        "Déni de service par une expression régulière qui s'emballe sur une entrée piégée."
+      ],
+      "fact": "En 2019, une expression régulière de ce type a mis hors service une grande partie de Cloudflare pendant 27 minutes."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 11,
+      "answer": "PIN",
+      "clue": "`uses: actions/checkout@<sha du commit>` : on appelle cette pratique « to ___ ».",
+      "alt": [
+        "`FROM node@sha256:9f3c…` : on « ___ » l'image par son empreinte, sans étiquette."
+      ],
+      "fact": "Une étiquette Git ou Docker peut être déplacée après coup, pas l'empreinte d'un contenu."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "STUFFING",
+      "clue": "Des milliers d'IP, un seul essai par compte, avec des couples issus d'une fuite.",
+      "alt": [
+        "Comptes volés sans essais répétés : les secrets venaient d'un autre site. Credential ___."
+      ],
+      "fact": "Cette attaque ne devine rien : elle mise sur la réutilisation des mots de passe."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "BANNER",
+      "clue": "`nc serveur 22` répond `SSH-2.0-OpenSSH_7.4` : ce message d'accueil bavard.",
+      "alt": [
+        "`server.server-header=` : vider cet en-tête coupe le server ___ bavard."
+      ],
+      "fact": "Masquer la version ne corrige rien, mais oblige l'attaquant à faire plus de bruit pour la deviner."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 12,
+      "answer": "GCM",
+      "clue": "`new ___ParameterSpec(128, iv)` : longueur du tag d'authentification et IV.",
+      "alt": [
+        "`Cipher.getInstance(\"AES/___/NoPadding\")` : le mode qui détecte l'altération."
+      ],
+      "fact": "Réutiliser un même IV avec la même clé dans ce mode ruine sa sécurité."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 4,
+      "col": 2,
+      "answer": "VPN",
+      "clue": "`wg-quick up wg0` : le trafic vers l'intranet passe dans un tunnel chiffré.",
+      "alt": [
+        "Intranet joignable de chez soi seulement après avoir lancé le client du tunnel."
+      ],
+      "fact": "Il protège le trajet jusqu'à son point de sortie, pas ce qui se passe ensuite ni le poste lui-même."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 4,
+      "col": 11,
+      "answer": "EVIDENCE",
+      "clue": "`sha256sum disque.img > ___.sha256` : sceller la preuve recueillie.",
+      "alt": [
+        "`tar -cf /mnt/___/var-log.tar /var/log` : mettre les preuves à part."
+      ],
+      "fact": "Une preuve ne vaut que si l'on peut retracer qui l'a détenue, et quand : la chaîne de possession."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
+      "col": 5,
+      "answer": "HSTS",
+      "clue": "`Strict-Transport-Security: max-age=31536000` : HTTPS obligatoire pendant un an.",
+      "alt": [
+        "En-tête qui interdit au navigateur de revenir en HTTP simple sur ce site."
+      ],
+      "fact": "Les navigateurs ont une liste « preload » de sites qui l'appliquent dès la toute première visite."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 8,
+      "col": 3,
+      "answer": "RATELIMIT",
+      "clue": "`HTTP/1.1 429 Too Many Requests` et `Retry-After: 60` : qu'est-ce qui a agi ?",
+      "alt": [
+        "`limit_req zone=login burst=5 nodelay;` dans nginx applique ce plafond."
+      ],
+      "fact": "Limiter seulement par adresse IP freine peu une attaque répartie sur des milliers de machines."
+    },
+    {
       "number": 16,
       "dir": "down",
       "row": 9,
-      "col": 9,
-      "answer": "EVAL",
-      "clue": "`___(params.get(\"calcul\"))` : le texte de l'utilisateur est exécuté comme du code.",
+      "col": 1,
+      "answer": "MAINTAINER",
+      "clue": "`npm owner add eve lodash` ferait d'eve un ___ du paquet.",
       "alt": [
-        "Fonction JavaScript qui exécute une chaîne de caractères comme du code."
+        "Log : nouveau compte avec droits de publication, puis version piégée. Un ___ ajouté."
       ],
-      "fact": "Une CSP sans 'unsafe-eval' l'interdit tout simplement dans la page."
+      "fact": "En 2024, la porte dérobée de xz venait d'un contributeur devenu mainteneur après des années de confiance."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 10,
+      "col": 7,
+      "answer": "DEFENSE",
+      "clue": "WAF, puis validation, puis requêtes préparées : ___ en profondeur.",
+      "alt": [
+        "`iptables -P INPUT DROP` : une ___ qui commence par tout refuser."
+      ],
+      "fact": "L'idée de défense en profondeur vient de la stratégie militaire : aucune ligne n'est supposée infaillible."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 9,
+      "answer": "PENTEST",
+      "clue": "Rapport : « accès administrateur obtenu en 3 h grâce à un mot de passe par défaut ».",
+      "alt": [
+        "Test d'intrusion : des experts payés pour attaquer ton propre système."
+      ],
+      "fact": "Il se fait toujours avec une autorisation écrite : sans elle, c'est une attaque, punie par la loi."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 13,
+      "col": 5,
+      "answer": "YARA",
+      "clue": "`rule Webshell { strings: $a = \"eval($_POST\" condition: $a }` : quel outil ?",
+      "alt": [
+        "Règles décrivant des motifs d'octets pour reconnaître une famille de malware."
+      ],
+      "fact": "Son nom se lit, au choix de son auteur, « Yet Another Ridiculous Acronym » : encore un acronyme ridicule."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 11,
+      "answer": "TRIAGE",
+      "clue": "40 alertes à 3 h : on classe d'abord par gravité et urgence.",
+      "alt": [
+        "Ticket : `priorité=P1, réel, à traiter maintenant` après un premier examen."
+      ],
+      "fact": "Le mot vient de la médecine de guerre, où l'on triait les blessés selon l'urgence."
     }
   ]
 }

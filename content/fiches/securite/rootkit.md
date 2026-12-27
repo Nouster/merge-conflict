@@ -2,7 +2,7 @@
 mot: ROOTKIT
 titre: Rootkit
 niveau: 3
-voir_aussi: [LATERAL, FORENSIQUE, PRIVILEGE]
+voir_aussi: [LATERAL, PRIVILEGE]
 docs:
   - titre: ANSSI – Glossaire
     url: https://cyber.gouv.fr/glossaire

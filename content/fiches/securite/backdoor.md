@@ -2,7 +2,7 @@
 mot: BACKDOOR
 titre: Porte dérobée
 niveau: 3
-voir_aussi: [MAINTENEUR, POSTINSTALL, PROVENANCE]
+voir_aussi: [MAINTAINER, POSTINSTALL, PROVENANCE]
 docs:
   - titre: CISA – XZ Utils (CVE-2024-3094)
     url: https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094

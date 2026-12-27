@@ -2,7 +2,7 @@
 mot: DREAD
 titre: DREAD
 niveau: 3
-voir_aussi: [STRIDE, RISQUE, IMPACT]
+voir_aussi: [STRIDE, RISK, IMPACT]
 docs:
   - titre: Wikipédia – DREAD (modèle de risque)
     url: https://en.wikipedia.org/wiki/DREAD_(risk_assessment_model)

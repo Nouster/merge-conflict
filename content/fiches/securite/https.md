@@ -2,7 +2,7 @@
 mot: HTTPS
 titre: HTTPS
 niveau: 1
-voir_aussi: [TLS, CERTIFICAT, CHIFFRER]
+voir_aussi: [TLS, CERT, ENCRYPT]
 docs:
   - titre: MDN – HTTPS (glossaire)
     url: https://developer.mozilla.org/fr/docs/Glossary/HTTPS

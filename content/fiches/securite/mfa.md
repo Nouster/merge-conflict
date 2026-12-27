@@ -2,7 +2,7 @@
 mot: MFA
 titre: Authentification multifacteur
 niveau: 1
-voir_aussi: [MOTDEPASSE, AUTHENTIFIER, SSO]
+voir_aussi: [PASSWORD, SSO]
 docs:
   - titre: ANSSI – Recommandations relatives à l'authentification multifacteur et aux mots de passe
     url: https://cyber.gouv.fr/publications/recommandations-relatives-lauthentification-multifacteur-et-aux-mots-de-passe

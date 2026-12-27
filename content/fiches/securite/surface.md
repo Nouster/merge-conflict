@@ -2,7 +2,7 @@
 mot: SURFACE
 titre: Surface d'attaque
 niveau: 3
-voir_aussi: [DURCISSEMENT, PERIMETRE, VECTEUR]
+voir_aussi: [PERIMETER, VECTOR]
 docs:
   - titre: OWASP – Attack Surface Analysis Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html
