@@ -22,7 +22,7 @@ const sweep = (name: string, use: object) => [{ name: `balayage-${name}`, use, t
 export default defineConfig({
   testDir: "e2e",
   timeout: 60_000,
-  expect: { timeout: 10_000 }, // les animations (pipeline, pull request) durent quelques secondes
+  expect: { timeout: 15_000 }, // les animations (pipeline, pull request, ◆ gardés en fin de grille #671) durent quelques secondes
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

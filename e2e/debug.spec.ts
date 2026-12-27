@@ -1,11 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
 import type { Word } from "../src/types";
-import { cell, joker, loadGrid, open, ordered, score, selectWord, solveWord, stat, typeWord } from "./helpers";
+import { cell, gems, joker, loadGrid, open, ordered, score, selectWord, solveWord, stat, typeWord } from "./helpers";
 
 // #443 Bouton « Debug ◆ » : lettre, linter (niveaux 2 et 3) et mot dans un panneau
 const cellsOf = (w: Word) => [...w.answer].map((_, i) => (w.dir === "across" ? [w.row, w.col + i] : [w.row + i, w.col]) as [number, number]);
 const other = (l: string) => (l === "Z" ? "Y" : "Z");
-const tokens = (page: Page) => page.locator(".hc-tok strong");
 const panel = (page: Page) => page.locator(".dbg-menu");
 const btn = (page: Page) => page.locator(".dbg-btn");
 
@@ -37,7 +36,7 @@ for (const level of [2, 3])
     await selectWord(page, g, w);
     await page.keyboard.type(w.answer[0] + other(w.answer[1]));
     const before = await score(page);
-    const stock = [...(await tokens(page).innerText())].filter((c) => c === "◆").length;
+    const stock = await gems(page).count();
     await joker(page, "Linter");
     const [a, b] = cellsOf(w);
     await expect(cell(page, ...a)).toHaveClass(/correct/);
@@ -46,12 +45,12 @@ for (const level of [2, 3])
     await expect(page.locator(".lint-stamp")).toHaveCount(0);
     expect(await stat(page, "erreurs")).toBe(0);
     expect(await score(page)).toBe(before);
-    expect([...(await tokens(page).innerText())].filter((c) => c === "◆").length).toBe(stock - 1);
+    await expect(gems(page)).toHaveCount(stock - 1);
     await expect(page.locator(".combo-val, .stat.combo strong").first()).toHaveText("×1.5");
   });
 
-test("sans jeton : lettre et mot grisés, le linter coûte 100 points × le combo et tamponne « lint clean ✓ »", async ({ page }) => {
-  const g = loadGrid("poo", 3); // un seul jeton au départ
+test("« lint clean ✓ », puis sans ◆ : les trois aides sont grisées, jamais payées en points", async ({ page }) => {
+  const g = loadGrid("poo", 3); // un seul ◆ au départ
   const w = ordered(g)[0];
   await open(page, g);
   await typeWord(page, g, w);
@@ -61,20 +60,21 @@ test("sans jeton : lettre et mot grisés, le linter coûte 100 points × le comb
   await btn(page).click();
   await expect(page.locator(".dbg-item", { hasText: "Lettre" })).toBeDisabled();
   await expect(page.locator(".dbg-item", { hasText: "Mot" })).toBeDisabled();
-  await expect(page.locator(".dbg-item", { hasText: "Linter" })).toContainText("−100");
-  await page.locator(".dbg-item", { hasText: "Linter" }).click();
-  expect(await score(page)).toBe(-100);
+  await expect(page.locator(".dbg-item", { hasText: "Linter" })).toBeDisabled();
+  await expect(page.locator(".dbg-item", { hasText: "Linter" })).toContainText("◆1");
+  await expect(panel(page)).not.toContainText(/série|affilée|Notions|\d\/\d/); // le menu ne dit que les aides et leur prix
+  expect(await score(page)).toBe(0);
   expect(await stat(page, "erreurs")).toBe(0);
   // les effets s'effacent, le mot reste à valider
   await expect(page.locator(".lint-beam, .lint-stamp, .fx-lint")).toHaveCount(0);
   await expect(page.locator(".clue-list li.done")).toHaveCount(0);
 });
 
-test("rien à linter : aucun jeton dépensé", async ({ page }) => {
+test("rien à linter : aucun ◆ dépensé", async ({ page }) => {
   await open(page, loadGrid("poo", 2));
   await joker(page, "Linter");
   await expect(page.locator(".toast")).toContainText("Remplis au moins une lettre");
-  await expect(tokens(page)).toHaveText("◆◆");
+  await expect(gems(page)).toHaveCount(2);
 });
 
 test("panneau ouvert : taper une lettre le ferme et écrit dans la grille", async ({ page }) => {

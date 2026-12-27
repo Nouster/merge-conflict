@@ -67,7 +67,7 @@ for (const [id, seed, bank, perfect] of CASES)
           const bad = G.cases[i].indexOf(free[0]);
           await typeWord(page, g, w, w.answer.slice(0, bad) + (w.answer[bad] === "Q" ? "Z" : "Q") + w.answer.slice(bad + 1));
           await page.keyboard.press("Enter");
-        } else if (x < 0.3 && G.niv > 1) {
+        } else if (x < 0.3 && G.niv > 1 && p.jetons >= 1) {
           p.linter();
           log.push(`linter ${w.answer}`);
           await typeWord(page, g, w);

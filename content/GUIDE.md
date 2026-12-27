@@ -97,5 +97,5 @@ Règles de relecture :
 4. **Relecture pédagogique** avec ce guide (sections 1 à 5).
 5. **`npm run grids`** : le script place les mots ; changer le `seed` si la grille déplaît ou si les mots ne s'emboîtent pas.
 6. **`npm run validate`** et **`npm run check:examples`**, puis la CI.
-7. **Test chronométré** sur `/develop/` : 70 à 85 % des mots trouvés sans jeton ; environ 15 à 20 minutes au niveau 1, 20 à 25 au niveau 2, 25 à 30 au niveau 3.
+7. **Test chronométré** sur `/develop/` : 70 à 85 % des mots trouvés sans debug ◆ ; environ 15 à 20 minutes au niveau 1, 20 à 25 au niveau 2, 25 à 30 au niveau 3.
 8. **Pull request** `content/<n>-…` vers `develop`.

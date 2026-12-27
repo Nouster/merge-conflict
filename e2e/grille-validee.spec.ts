@@ -46,5 +46,5 @@ test("merge final trouvé tôt : la PR s'ouvre dans la carte, et l'effet de fin 
   await expect(page.locator(".fx-pr")).toHaveCount(0); // plus de carte flottante
   for (const w of ordered(g)) await solveWord(page, g, w);
   await expect(page.locator(".checks-banner")).toBeVisible();
-  await expect(page.locator("dialog.end")).toBeVisible({ timeout: 10000 });
+  await expect(page.locator("dialog.end")).toBeVisible();
 });

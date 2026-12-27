@@ -15,7 +15,7 @@ Résous les conflits, trouve le merge final.
 
 Chaque thème (une « branche ») propose 3 niveaux de difficulté croissante, de 5 grilles chacun. Les cases dorées numérotées forment le **merge final**, un mot mystère à deviner. Le trouver tôt rapporte un gros bonus.
 
-| Niveau | Définitions | Vérification | Jetons |
+| Niveau | Définitions | Vérification | Debugs ◆ |
 |---|---|---|---|
 | 1 | directes | quand le joueur valide le mot ; les lettres fausses s'affichent | 3 |
 | 2 | détournées | quand le joueur valide le mot ; les lettres fausses s'affichent | 2 |
@@ -27,7 +27,7 @@ Le joueur tape librement : rien n'est vérifié à la frappe. Une erreur n'est c
 - Mot trouvé : 25, 50 ou 75 selon le niveau, + 5 par lettre, multiplié par le combo (jusqu'à ×3 en enchaînant les mots sans erreur).
 - Cascade : un mot qui croise des mots déjà trouvés gagne un bonus, multiplié par le combo : 10, 30, 60, 100, 150 ou 210 points pour 1 à 6 mots reliés. Rien en Hotfix ni pour un mot révélé.
 - Merge final : jamais révélé, le joueur le reconstitue avec les cases dorées. 2 500 + jusqu'à 1 500 de bonus selon la part de la grille encore vide : toujours plus que n'importe quel mot. Mauvaise proposition : −200. La grille n'est terminée qu'une fois le merge final trouvé.
-- Jetons de debug ◆, derrière le bouton « Debug ◆ » : révéler une lettre (1), linter un mot aux niveaux 2 et 3 (1, ou 100 points × le combo en cours sans jeton ; montre les lettres justes et fausses déjà tapées, sans compter d'erreur), révéler un mot (2, ne rapporte rien). Chaque jeton gardé vaut 100 points. On part avec 3, 2 ou 1 jeton selon le niveau ; tenir ×3 pendant 4 mots en rapporte un par grille (ensuite +100 points) ; 5 jetons au maximum, les ◆ des Notions en trop restent en réserve pour la grille suivante.
+- Debugs ◆, derrière le bouton « Debug ◆ » : révéler une lettre (1), linter un mot aux niveaux 2 et 3 (1 ; montre les lettres justes et fausses déjà tapées, sans compter d'erreur), révéler un mot (2, ne rapporte rien). Une aide se paie seulement en ◆ et ne casse pas le combo. Chaque ◆ gardé vaut 100 points. On part avec 3, 2 ou 1 ◆ selon le niveau ; 5 mots d'affilée en rapportent un par grille (puis +100 points aux 12e, 16e, 20e… mots ; aux 8e, 12e… si le ◆ est déjà gagné) ; 5 ◆ au maximum, les ◆ des Notions en trop restent en réserve pour la grille suivante.
 - Erreurs (mot validé faux) : niveau 1, combo remis à zéro ; niveaux 2 et 3, −50 en plus.
 - Checks (comme une CI) : ✓ grille finie · ✓ 2 erreurs au plus (3 sur une grille de plus de 20 mots) · ✓ merge final trouvé avant la fin de la grille.
 

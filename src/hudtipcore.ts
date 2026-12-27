@@ -1,11 +1,8 @@
+import { GOAL, TOKEN_CAP } from "./tokencore.ts";
+
 // #310 Infobulles de la barre du haut : textes et états, sans DOM (testé par node --test).
 
 export const COMBO_LADDER = [1, 1.5, 2, 2.5, 3];
-export const TOKEN_ROWS = [
-  { cost: 1, label: "Une lettre" },
-  { cost: 1, label: "Linter un mot" },
-  { cost: 2, label: "Un mot entier" },
-];
 export const MAX_ERRORS_FOR_CHECK = 2;
 
 const fmt = (m: number) => String(m).replace(".", ",");
@@ -32,14 +29,18 @@ export function comboTip(mult: number): HudTip {
   };
 }
 
-export function tokensTip(tokens: number): HudTip {
-  const title = `${plural(tokens, "jeton")} ◆`;
-  if (tokens <= 0) return { title, text: "Plus de jeton. Gagne-en en enchaînant ×3.", label: "0 jeton", rows: [] };
+/** #671 Comment gagner des debugs. `earned` : le ◆ de la grille est déjà tombé. */
+export function tokensTip(tokens: number, streak: number, earned: boolean): HudTip {
+  const n = Math.min(streak, GOAL);
+  const stock = plural(tokens, "debug");
   return {
-    title,
-    text: "Pour t'aider :",
-    rows: TOKEN_ROWS.map((r) => ({ text: `◆${r.cost} ${r.label}`, dim: r.cost > tokens })),
-    label: plural(tokens, "jeton"),
+    title: `${stock} ◆ sur ${TOKEN_CAP}`,
+    text: "Pour en gagner :",
+    rows: [
+      { text: earned ? `${GOAL} mots d'affilée ✓` : `+1 ◆ : ${GOAL} mots d'affilée (${n}/${GOAL})`, dim: earned || tokens >= TOKEN_CAP },
+      { text: "+1 ◆ : 5 fiches réussies dans Notions", dim: false },
+    ],
+    label: `${stock} sur ${TOKEN_CAP}, ${earned ? "celui de la grille est gagné" : `${n} mot${n > 1 ? "s" : ""} d'affilée sur ${GOAL} pour le prochain`}`,
   };
 }
 

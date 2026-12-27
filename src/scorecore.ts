@@ -12,7 +12,7 @@ export const SCORE = {
   mysteryBase: 2500, // #497 toujours plus qu'un mot, même trouvé en dernier
   mysteryEarlyMax: 1500, // bonus maximal si le merge final est trouvé avec la grille vide
   mysteryWrong: 200,
-  tokenLeft: 100, // un ◆ gardé à la fin, la série tenue, la base du linter
+  tokenLeft: 100, // un ◆ gardé à la fin, la série tenue
   links: [0, 10, 30, 60, 100, 150, 210], // #481 #497 #633 bonus selon le nombre de mots déjà trouvés que le mot relie (6 au plus), × combo
 };
 
@@ -40,9 +40,9 @@ export const GRID_VERSION = 3; // #633 barème v5
 
 /** Plafond du multiplicateur de combo. */
 const MAX_COMBO = Math.max(...SCORE.combo);
-/** Jetons en main au plus (comme TOKEN_CAP de tokencore.ts). */
+/** Debugs ◆ en main au plus (comme TOKEN_CAP de tokencore.ts). */
 const MAX_TOKENS = 5;
-/** #633 Mots à ×3 tenus pour une récompense de série (COMBO_TOKEN_WORDS de config.ts le reprend). */
+/** #633 Mots à ×3 tenus pour une récompense de série. #671 Le ◆ de la grille tombe dès le premier (tokencore.ts), sans changer le total. */
 export const SERIES_WORDS = 4;
 /** Durée plancher : une grille ne se joue pas plus vite qu'une frappe soutenue de 150 ms par case, plus 5 s de lecture. */
 const MS_PER_CELL = 150;

@@ -151,7 +151,7 @@ Ces tests ne jouent que la **grille 1** de chaque niveau. Les grilles 2 à 5 son
 
 ## 7. Ouvrir aux joueurs (PR 4)
 
-- [ ] Momo a joué les 3 niveaux sur le site de test et donné son accord. Repères : 70 à 85 % des mots trouvés sans jeton ; 15 à 20 minutes au niveau 1, 20 à 25 au niveau 2, 25 à 30 au niveau 3.
+- [ ] Momo a joué les 3 niveaux sur le site de test et donné son accord. Repères : 70 à 85 % des mots trouvés sans debug ◆ ; 15 à 20 minutes au niveau 1, 20 à 25 au niveau 2, 25 à 30 au niveau 3.
 - [ ] `src/branches.json` : `"available": true`, et retirer `preview`.
 - [ ] `scripts/lib/branches.test.mjs` : la branche est ouverte.
 - [ ] `CHANGELOG.md` : une ligne `- feat:` sous `## Upcoming`, en anglais, pour les joueurs.

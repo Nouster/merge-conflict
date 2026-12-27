@@ -92,7 +92,10 @@ export async function solveWord(page: Page, g: Grid, w: Word) {
   await page.keyboard.press("Enter");
 }
 
-/** #443 Un joker du panneau « Debug ◆ ». */
+/** #671 ◆ en main, dans la jauge du haut. */
+export const gems = (page: Page) => page.locator(".hc-tok .gems i.on");
+
+/** #443 Une aide du panneau « Debug ◆ ». */
 export async function joker(page: Page, name: "Lettre" | "Linter" | "Mot") {
   await page.locator(".dbg-btn").click();
   await page.locator(".dbg-item", { hasText: name }).click();

@@ -213,7 +213,7 @@ h2.forkTitle::before { content: none; }
 
 .tools { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
 
-/* ───────── #443 « Debug ◆ » : les jokers dans la barre de définition */
+/* ───────── #443 « Debug ◆ » : les aides dans la barre de définition */
 .clue-foot { display: flex; align-items: center; gap: .5rem; }
 .clue-foot .combo-gauge { flex: 1; min-width: 0; }
 .dbg-btn { position: relative; flex: none; min-height: 28px; padding: 0 .7rem; border: 1px solid #58a6ff; border-radius: 8px; background: var(--bg3); color: #a5d0ff; font: 600 .82rem var(--sans); white-space: nowrap; cursor: pointer; }
@@ -1316,9 +1316,6 @@ body:has(#app .game) .update-bar { display: none; }
 .combo-gauge.broken .cg-dot.on { border-color: var(--theirs); background: var(--theirs); box-shadow: 0 0 8px #f8514999; }
 @keyframes cg-shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
 .fx-float .fx-mult { color: var(--gold); margin-left: .35em; font-size: .85em; }
-/* #128 Jeton gagné au palier maximal */
-.tok-gain { animation: token-gain .7s cubic-bezier(.3, 1.8, .5, 1); color: #79c0ff; }
-@keyframes token-gain { 40% { transform: scale(1.5); text-shadow: 0 0 10px #58a6ff; } }
 
 /* ───────── Grades de carrière (#170) */
 .rank-slot { position: relative; display: inline-flex; flex: none; }

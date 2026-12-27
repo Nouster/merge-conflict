@@ -82,14 +82,14 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(bubble(page)).toContainText("4/9");
   await ok(page);
   await commit(page, "BRANCH");
-  await expect(bubble(page)).toContainText("Touche Debug ◆ puis Lettre : 1 jeton ◆ par lettre. ×3 sur 4 mots : +1 jeton (une fois par grille, 5 au plus).");
+  await expect(bubble(page)).toContainText("Touche Debug ◆ puis Lettre : 1 debug ◆ par lettre. 5 mots d'affilée : +1 debug (une fois par grille, 5 au plus).");
   await expect(bubble(page)).toContainText("5/9");
   await bubble(page).getByRole("button", { name: "Révéler une lettre" }).click();
   await expect(page.locator(".cell.revealed")).toHaveCount(1);
   await expect(bubble(page)).toHaveCount(0, { timeout: 3000 });
   await commit(page, "EAD"); // HEAD, sa première lettre révélée
   // #487 avant le dernier mot : la bulle désigne la pastille
-  await expect(page.locator(".cx-tag")).toContainText("merge 3 commits +60"); // #633 × combo : ×1 après HEAD aidé d'une lettre
+  await expect(page.locator(".cx-tag")).toContainText("merge 3 commits +180"); // #671 × combo : HEAD, aidé d'une lettre, garde le ×3
   await expect(bubble(page)).toContainText("Ce mot relie 3 mots déjà trouvés : commite, et chaque case partagée explose. Plus tu en relies, plus ça rapporte.");
   await expect(bubble(page)).toContainText("6/9");
   await expect(bubble(page)).not.toContainText("MERGE");
