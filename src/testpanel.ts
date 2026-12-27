@@ -11,7 +11,7 @@ import { setTestFlag, setTestGrade, testFlag, testGrade, type TestFlag } from ".
 const TOGGLES: [TestFlag, string, string][] = [
   ["unlock-all", "Tout débloquer", "Niveaux, fiches, Hotfix et puces du Setup"],
   ["infinite-points", "Points à volonté", "Pour les achats du Setup, à part de ton vrai Setup"],
-  ["infinite-tokens", "Jetons à volonté", "Les jokers ne coûtent rien"],
+  ["infinite-tokens", "Debugs à volonté", "Les aides ne coûtent rien"],
   ["game-tools", "Outils en partie", "Boutons pour résoudre un mot, le merge ou la grille"],
 ];
 

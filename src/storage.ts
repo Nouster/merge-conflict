@@ -129,6 +129,28 @@ export function takeHeadShown(now: string): string | null {
   }
 }
 
+// #671 Branches dont le départ du niveau 3 a déjà rappelé comment gagner des debugs ◆
+const DEBUG_HINT_KEY = IS_DEVELOP ? "merge-conflict:develop:debug-hint:v1" : "merge-conflict:debug-hint:v1";
+
+const debugHints = (): string[] => {
+  try {
+    const v: unknown = JSON.parse(localStorage.getItem(DEBUG_HINT_KEY) ?? "[]");
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+};
+
+export const debugHintSeen = (theme: string) => debugHints().includes(theme);
+
+export function markDebugHint(theme: string) {
+  try {
+    localStorage.setItem(DEBUG_HINT_KEY, JSON.stringify([...new Set([...debugHints(), theme])]));
+  } catch {
+    /* navigation privée */
+  }
+}
+
 export function setHead(gridId: string, theme?: string) {
   try {
     if (theme) localStorage.setItem(HEAD_BY_KEY, JSON.stringify({ ...getHeadByTheme(), [theme]: gridId }));
@@ -396,6 +418,7 @@ export function resetProgress() {
     localStorage.removeItem(HEAD_KEY);
     localStorage.removeItem(HEAD_BY_KEY);
     localStorage.removeItem(HEAD_SHOWN_KEY);
+    localStorage.removeItem(DEBUG_HINT_KEY);
     localStorage.removeItem(SAVES_KEY);
     localStorage.removeItem(SAVES_AT_KEY);
     localStorage.setItem(EXAMS_KEY, "{}");

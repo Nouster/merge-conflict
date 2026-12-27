@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { guessMystery, loadGrid, open, ordered, score, solveWord, stat, typeWord } from "./helpers";
+import { gems, guessMystery, loadGrid, open, ordered, score, solveWord, stat, typeWord } from "./helpers";
 
 // #273 Quitter une grille avant la fin la garde ; la rouvrir la reprend
 const g = loadGrid("poo", 1);
@@ -18,9 +18,9 @@ async function play(page: Page) {
   await typeWord(page, g, words[3], words[3].answer.slice(0, 2));
 }
 
-test("accueil puis retour dans la grille : mots, lettres, erreurs et jetons repris, avec « Grille reprise »", async ({ page }) => {
+test("accueil puis retour dans la grille : mots, lettres, erreurs et debugs repris, avec « Grille reprise »", async ({ page }) => {
   await play(page);
-  const before = { score: await score(page), tokens: await page.locator(".stats").innerText() };
+  const before = { score: await score(page), tokens: await gems(page).count() };
   await page.goto("./#/");
   await expect(page.locator(".gitgraph")).toBeVisible();
   expect(Object.keys(await saves(page))).toEqual(["poo-1"]);
@@ -29,8 +29,7 @@ test("accueil puis retour dans la grille : mots, lettres, erreurs et jetons repr
   await expect(page.locator(".clue-list li.done")).toHaveCount(2);
   expect(await stat(page, "erreurs")).toBe(1);
   await expect(page.locator(".cg-msg.show")).toHaveText("Grille reprise");
-  const text = await page.locator(".stats").innerText();
-  expect(text.match(/◆+◇*/)?.[0]).toBe(before.tokens.match(/◆+◇*/)?.[0]);
+  await expect(gems(page)).toHaveCount(before.tokens);
   expect(await score(page)).toBe(before.score);
   // les deux premières lettres du mot à moitié tapé sont revenues
   const first = page.locator(`.cell[data-r="${words[3].row}"][data-c="${words[3].col}"] .letter`);

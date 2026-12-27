@@ -1,7 +1,7 @@
 // #176 Historique par mot, enregistré sans rien afficher : comment chaque mot a été trouvé sur cet appareil.
 // Logique pure (sans DOM ni stockage), testée par scripts/lib/wordhistory.test.mjs.
 
-/** Du meilleur au moins bon : trouvé seul, trouvé avec un jeton (lettre révélée, linter), mot révélé. */
+/** Du meilleur au moins bon : trouvé seul, trouvé avec un debug (lettre révélée, linter), mot révélé. */
 export type How = "solo" | "token" | "revealed";
 
 export interface WordEntry {

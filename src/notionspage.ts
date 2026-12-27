@@ -1,6 +1,7 @@
 // #475 Page Notions : une collection de puces à allumer, et un pipeline de 5 questions (#562 : une définition, 4 notions).
 // Une branche et un niveau à la fois (#169). Chaque réponse est enregistrée tout de suite ; `git push` n'est que la fête.
 import { BRANCH_LOGOS } from "./branchlogos";
+import { PLAY } from "./playicon";
 import { ALL_GRIDS, LEVELS, THEMES } from "./config";
 import { answerDefi, loadDefis } from "./defis";
 import { canAnswer, cardKey, statusOf } from "./defiscore";
@@ -21,7 +22,6 @@ import type { Mood } from "./musiccore";
 import { loadProgress } from "./storage";
 
 const BRANCH_KEY = IS_DEVELOP ? "merge-conflict:develop:notions-branch" : "merge-conflict:notions-branch";
-const PLAY = `<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L13 8z" fill="#fff"/></svg>`;
 const MAX_HITS = 5;
 
 type Fiche = ReturnType<typeof fichesOf>[number];

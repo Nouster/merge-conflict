@@ -1,6 +1,6 @@
 // #601 #602 Mot verrouillé (docs/mot-verrouille.md) : parcours communs à l'ordinateur et au téléphone
 import { expect, test, type Page } from "@playwright/test";
-import { cell, everyGrid, loadGridK, open, ordered, stat } from "./helpers";
+import { cell, everyGrid, gems, loadGridK, open, ordered, stat } from "./helpers";
 import type { Grid, Word } from "../src/types";
 
 const locked = (g: Grid) => g.words[g.lock!.word];
@@ -115,7 +115,7 @@ export function lockTests({ phone }: { phone: boolean }) {
   test("verrouillé : écrire, valider et Debug sont refusés sans rien coûter", async ({ page }) => {
     await open(page, two);
     await solve(page, two, keys(two)[0]);
-    const combo = await page.locator(".combo-val").innerText(), tokens = await page.locator(".hc-tok").innerText();
+    const combo = await page.locator(".combo-val").innerText(), tokens = await gems(page).count();
     await select(page, two, locked(two));
     await page.keyboard.type(locked(two).answer);
     await page.keyboard.press("Enter");
@@ -127,7 +127,7 @@ export function lockTests({ phone }: { phone: boolean }) {
     expect(filled.filter(Boolean)).toHaveLength(1); // seulement le croisement trouvé
     expect(await stat(page, "erreurs")).toBe(0);
     expect(await page.locator(".combo-val").innerText()).toBe(combo);
-    expect(await page.locator(".hc-tok").innerText()).toBe(tokens);
+    await expect(gems(page)).toHaveCount(tokens);
     await expect(page.locator(".conflict-log")).toHaveCount(0);
     await expect(keyButtons(page).first()).toContainText("✓");
   });

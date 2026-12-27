@@ -79,7 +79,7 @@ test("site develop : le mode test débloque les niveaux et les puces sans rien e
 test("site develop : grade imposé, outils en partie et Hotfix à la demande", async ({ page }) => {
   await page.goto("./#/reglages");
   await page.getByRole("switch", { name: "Outils en partie" }).click();
-  await page.getByRole("switch", { name: "Jetons à volonté" }).click();
+  await page.getByRole("switch", { name: "Debugs à volonté" }).click();
   await page.getByRole("switch", { name: "Points à volonté" }).click();
   await page.getByRole("combobox", { name: "Grade imposé" }).selectOption("3");
 

@@ -143,7 +143,7 @@ export function openBrief(i: number) {
         "div",
         { class: "hf-checks" },
         checkLine("no", "x", rule.errors === 1 ? "Aucune erreur permise" : `Refusé à la ${rule.errors}ᵉ erreur`),
-        checkLine("mut", "lock", "Sans jeton ◆"),
+        checkLine("mut", "lock", "Sans debug ◆"),
         checkLine("mut", "history", `Échec : ${RETRY_NEED} grilles avant de réessayer`),
       ),
       go.el,
