@@ -178,7 +178,7 @@ test("#671 fin de grille : les ◆ gardés comptent 100 points chacun, un par un
   const line = page.locator(".dp-gems");
   await expect(line.locator("strong")).toHaveText("+400", { timeout: 20_000 }); // 3 au départ, 1 gagné
   await expect(gems(page)).toHaveCount(0);
-  await expect(page.locator("dialog.end")).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator("dialog.end")).toBeVisible();
 });
 
 test("#505 réserve annoncée sous les ◆, puis main déjà pleine à la reprise", async ({ page }) => {
