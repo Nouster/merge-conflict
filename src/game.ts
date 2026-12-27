@@ -675,7 +675,8 @@ export class Game {
 
   /** « Plan perdu » : la définition affichée, à part du mot sélectionné dans la grille. */
   private clueAt = 0;
-  private clueLetter = (at: number) => String.fromCharCode(65 + at);
+  /** A à Z, puis AA, AB… */
+  private clueLetter = (at: number): string => (at < 26 ? "" : this.clueLetter(Math.floor(at / 26) - 1)) + String.fromCharCode(65 + (at % 26));
 
   /** ‹ › de la barre : le mot suivant, ou la définition suivante quand elles ne sont plus reliées aux cases. */
   private turn(step: number) {
