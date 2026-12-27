@@ -117,7 +117,7 @@ test("examen de promotion : bouton, consigne, partie, refus et attente", async (
   await go.click();
   await playable(page);
   await checkScreen(page, info, "examen-partie", { shot: true });
-  expect((await examGrid(page, 8)).words).toHaveLength(16);
+  expect((await examGrid(page, 8)).words).toHaveLength(28);
   await expect(exam.card(page)).toBeVisible({ timeout: 20_000 }); // 12 secondes sans un mot
   await checkScreen(page, info, "examen-refuse", { shot: true });
   const back = exam.card(page).getByRole("button", { name: "Revenir aux grilles" });

@@ -1,9 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { LAST } from "../../src/careercore.ts";
+import { LAST, thresholds } from "../../src/careercore.ts";
 import { EXAMS, buildExam, codeSpans, countGrid, gradeHeld, nextAttempt, openExamFor, parseExamSave, parseRefusals, refuse, retryLeft, retryNeed, startTime } from "../../src/examcore.ts";
 import { checkCrossword } from "../../src/hotfixcore.ts";
+import { crossings } from "../../src/lockcore.ts";
 import { canonical, capPaused, emptySave, mergeSaves, parseSaveDoc } from "../../src/synccore.ts";
 
 // #550 Examens de promotion
@@ -14,13 +15,13 @@ const CODE = read("content/examens.json");
 test("un examen par grade après Stagiaire, avec les mots, les erreurs et le temps décidés", () => {
   assert.equal(EXAMS.length, LAST + 1);
   assert.equal(EXAMS[0], null);
-  assert.deepEqual(EXAMS.slice(1).map((e) => e.words), [14, 14, 14, 14, 16, 16, 16, 16, 16, 18, 18, 18]);
-  assert.deepEqual(EXAMS.slice(1).map((e) => e.errors), [3, 3, 3, 3, 3, 3, 1, 3, 3, 3, 2, 2]);
-  assert.deepEqual(EXAMS.slice(1).map((e) => startTime(e, e.words)), [0, 0, 168, 0, 0, 0, 0, 12, 0, 0, 180, 216]);
-  assert.equal(EXAMS[3].say(14), "14 mots en 2 min 48.");
-  assert.equal(EXAMS[6].say(16), "8 mots sur 16 n'ont pas de définition. Sers-toi des croisements.");
-  assert.equal(EXAMS[11].say(18), "18 mots en 3 minutes. Une seule erreur permise.");
-  assert.equal(EXAMS[12].say(18), "18 trous dans du code, en 3 min 36. Une seule erreur permise.");
+  assert.deepEqual(EXAMS.slice(1).map((e) => e.words), [16, 18, 18, 20, 24, 24, 26, 28, 32, 32, 32, 40]);
+  assert.deepEqual(EXAMS.slice(1).map((e) => e.errors), [4, 4, 4, 4, 5, 5, 1, 5, 6, 6, 3, 4]);
+  assert.deepEqual(EXAMS.slice(1).map((e) => startTime(e, e.words)), [0, 0, 216, 0, 0, 0, 0, 12, 0, 0, 320, 480]);
+  assert.equal(EXAMS[3].say(18), "18 mots en 3 min 36.");
+  assert.equal(EXAMS[6].say(24), "12 mots sur 24 n'ont pas de définition. Sers-toi des croisements.");
+  assert.equal(EXAMS[11].say(32), "32 mots en 5 min 20. Deux erreurs permises.");
+  assert.equal(EXAMS[12].say(40), "40 trous dans du code, en 8 minutes. Trois erreurs permises.");
 });
 
 test("les notions ouvrent l'examen suivant, un seul à la fois, et ne donnent que Stagiaire", () => {
@@ -63,8 +64,10 @@ for (const g of GRIDS)
     n.code.push(...[w.clue, ...(w.alt ?? [])].flatMap(codeSpans));
     notions.set(key, n);
   }
+for (const c of CODE) notions.get(`${c.branche}/${c.mot}`)?.code.unshift(c.code);
 const vocabulary = [...new Set([...notions.values()].map((n) => n.answer))];
-const AT = [5, 25, 60, 110, 180, 270, 380, 510, 660, 840, 1050, 1250, 1600];
+/** Les notions qu'il faut pour chaque grade (GIT, du tutoriel, en plus). */
+const AT = thresholds(notions.size + 1);
 const themes = [...new Set(GRIDS.map((g) => g.theme))].sort();
 /** Un joueur qui avance branche par branche, en commençant par la branche `from`. */
 const player = (count, from) => {
@@ -78,22 +81,24 @@ const player = (count, from) => {
 for (let i = 1; i <= LAST; i++)
   test(`examen ${i} « ${EXAMS[i].name} » : grille valide, faite de notions découvertes`, () => {
     const rule = EXAMS[i];
-    for (const from of [0, 4, 7]) {
+    for (const from of [0, 4, themes.indexOf("web")]) { // Web & API : la branche qui a le moins d'extraits de code
       const pool = player(AT[i], from);
       const g = buildExam(rule, pool, i * 100 + from, vocabulary);
       assert.ok(g, "aucune grille");
       assert.equal(g.words.length, rule.words);
       assert.deepEqual(checkCrossword({ ...g, words: g.words.map((w) => ({ ...w, fact: "" })) }), []);
-      assert.ok(g.width <= 13 && g.height <= 17, `${g.width}×${g.height}`);
+      assert.ok(g.width <= 13 && g.height <= rule.rows, `${g.width}×${g.height}`);
+      const held = crossings(g.words).filter((own) => own.length < 2).length;
+      assert.ok(held <= rule.words * 0.15, `${held} mots tenus par une seule case`);
       for (const w of g.words) {
         const n = pool.find((x) => x.theme === w.theme && x.answer === w.answer);
         assert.ok(n, `${w.answer} n'est pas découvert`);
         if (rule.code) assert.match(w.clue, /^`[^`]*___[^`]*`$/, "du code seulement");
         else assert.ok((n.others.length ? n.others : n.clues).includes(w.clue), "une autre définition quand il y en a une");
       }
-      assert.equal(g.words.filter((w) => w.blank).length, rule.kind === "half" ? 8 : 0);
+      assert.equal(g.words.filter((w) => w.blank).length, rule.kind === "half" ? 12 : 0);
       const bad = g.words.filter((w) => w.bad);
-      assert.equal(bad.length, rule.kind === "bug" ? 5 : 0);
+      assert.equal(bad.length, rule.kind === "bug" ? 8 : 0);
       for (const w of bad) assert.ok(w.bad !== w.answer && w.bad.length === w.answer.length && vocabulary.includes(w.bad));
       if (bad.length) sameCrossings(g);
     }
@@ -117,6 +122,12 @@ test("chaque essai a sa grille ; trop peu d'extraits de code : moins de mots, ja
   const g = buildExam(EXAMS[5], [...few, ...player(60, 3).filter((n) => !n.code.length)], 3);
   assert.ok(g.words.length >= 4 && g.words.length <= 9);
   assert.equal(buildExam(EXAMS[5], [], 1), null);
+});
+
+test("un examen mêle les branches connues", () => {
+  const g = buildExam(EXAMS[12], [...notions.values()], 4);
+  const by = Object.groupBy(g.words, (w) => w.theme);
+  assert.ok(Object.keys(by).length >= 7 && Object.values(by).every((l) => l.length <= 8), Object.entries(by).map(([t, l]) => `${t} ${l.length}`).join());
 });
 
 test("content/examens.json : un mot du jeu par extrait, un trou, aucune phrase ni réponse visible", () => {

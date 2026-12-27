@@ -24,7 +24,7 @@ export function examJourneys() {
     const brief = exam.card(page);
     await expect(brief).toHaveAccessibleName("Examen Alternant·e");
     await expect(brief).toContainText("Code review");
-    await expect(brief).toContainText("Trouve les 14 mots.");
+    await expect(brief).toContainText("Trouve les 16 mots.");
     await expect(brief).toContainText(`Échec : ${NEED} grilles avant de réessayer`);
     // « Plus tard » ne coûte rien
     await brief.getByRole("button", { name: "Plus tard" }).click();
@@ -40,10 +40,10 @@ export function examJourneys() {
     await expect(page.locator(".hc-score")).toBeHidden();
     await expect(page.locator(".hc-tok")).toBeHidden();
     const g = await examGrid(page, 1);
-    expect(g.words).toHaveLength(14);
+    expect(g.words).toHaveLength(16);
     await solveAll(page, g);
     await succeeded(page);
-    await expect(exam.card(page)).toContainText("14/14 mots");
+    await expect(exam.card(page)).toContainText("16/16 mots");
     await expect(exam.card(page)).toContainText("aucune erreur");
     // le grade est acquis avant même d'avoir fermé la carte
     expect(await stored(page, "grade-seen:v2")).toBe(1);
@@ -61,18 +61,18 @@ export function examJourneys() {
     await expect(exam.star(page, 2)).toHaveCount(0); // 50 notions : l'examen suivant n'est pas ouvert
   });
 
-  test("échouer : la 3ᵉ erreur refuse, les mots manqués ouvrent leur fiche, l'accueil fait attendre", async ({ page }) => {
+  test("échouer : la 4ᵉ erreur refuse, les mots manqués ouvrent leur fiche, l'accueil fait attendre", async ({ page }) => {
     await seedExam(page, { exam: 1 });
     const g = await startExam(page, 1);
     await commit(page, g.words[0]);
-    for (const [k, l] of ["Z", "Y", "X"].entries()) {
-      await commit(page, g.words[13], wrong(g.words[13], l));
-      await expect(errors(page)).toContainText(`${k + 1}/3`);
+    for (const [k, l] of ["Z", "Y", "X", "W"].entries()) {
+      await commit(page, g.words[15], wrong(g.words[15], l));
+      await expect(errors(page)).toContainText(`${k + 1}/4`);
     }
     await refused(page);
-    await expect(exam.card(page)).toContainText("3 erreurs · 1/14 mots");
+    await expect(exam.card(page)).toContainText("4 erreurs · 1/16 mots");
     await expect(exam.card(page)).toContainText(`Nouvel essai dans ${NEED} grilles`);
-    await expect(exam.card(page).getByRole("button", { name: /voir la fiche$/ })).toHaveCount(13);
+    await expect(exam.card(page).getByRole("button", { name: /voir la fiche$/ })).toHaveCount(15);
     expect(await stored(page, "exams:v1")).toEqual({ 1: { attempt: 1, done: [] } });
     expect(await stored(page, "grade-seen:v2")).toBe(0);
     const back = exam.card(page).getByRole("button", { name: "Revenir aux grilles" });
@@ -92,21 +92,21 @@ export function examJourneys() {
     const g = await startExam(page, 3);
     await commit(page, g.words[0]);
     await commit(page, g.words[13], wrong(g.words[13]));
-    await expect(errors(page)).toContainText("1/3");
+    await expect(errors(page)).toContainText("1/4");
     await page.getByRole("link", { name: /Retour/ }).first().click();
-    await expect(exam.resume(page)).toContainText("Reprendre l'examen Développeur·se · 1/14");
+    await expect(exam.resume(page)).toContainText("Reprendre l'examen Développeur·se · 1/18");
     const paused = (await stored(page, "grid-saves:v1"))["exam:3"];
     expect(paused).toMatchObject({ attempt: 1, found: 1, errors: 1 });
     await page.waitForTimeout(1500); // le temps ne passe pas pendant la pause
     await exam.resume(page).click();
     await playable(page); // pas de consigne à la reprise
-    await expect(errors(page)).toContainText("1/3");
-    await expect(page.locator(".hf-count")).toHaveText("1/14");
+    await expect(errors(page)).toContainText("1/4");
+    await expect(page.locator(".hf-count")).toHaveText("1/18");
     expect(Math.abs((await left(page)) - paused.left)).toBeLessThan(3);
     expect(await examGrid(page, 3)).toEqual(g);
     await page.reload();
     await playable(page);
-    await expect(page.locator(".hf-count")).toHaveText("1/14");
+    await expect(page.locator(".hf-count")).toHaveText("1/18");
     expect(await examGrid(page, 3)).toEqual(g);
     expect(await stored(page, "exams:v1")).toEqual({});
   });
@@ -116,7 +116,7 @@ export function examJourneys() {
     await startExam(page, 1);
     await holdAbort(page);
     await refused(page);
-    await expect(exam.card(page)).toContainText("abandonné · 0/14 mots");
+    await expect(exam.card(page)).toContainText("abandonné · 0/16 mots");
     expect(await stored(page, "exams:v1")).toEqual({ 1: { attempt: 1, done: [] } });
     expect((await stored(page, "grid-saves:v1"))?.["exam:1"]).toBeUndefined();
   });
@@ -176,7 +176,7 @@ export function examJourneys() {
     await seedExam(page, { exam: 2 });
     const g = await startExam(page, 2);
     await commit(page, g.words[0], wrong(g.words[0]));
-    await expect(errors(page)).toContainText("1/3");
+    await expect(errors(page)).toContainText("1/4");
     await expect(page.locator(".cell.wrong")).toHaveCount(0);
   });
 
@@ -191,12 +191,12 @@ export function examJourneys() {
     await page.clock.install();
     await seedExam(page, { exam: 3 });
     await page.goto("./#/examen");
-    await expect(page.locator(".hf-clock")).toHaveText(/^02:4\d$/);
+    await expect(page.locator(".hf-clock")).toHaveText(/^03:3\d$/);
     await page.clock.runFor(3000);
     await playable(page);
-    await page.clock.runFor(170_000);
+    await page.clock.runFor(218_000);
     await refused(page);
-    await expect(exam.card(page)).toContainText("temps écoulé · 0/14 mots");
+    await expect(exam.card(page)).toContainText("temps écoulé · 0/18 mots");
   });
 
   test("Un seul commit : la grille se valide d'un coup, quand elle est pleine", async ({ page }) => {
@@ -204,11 +204,11 @@ export function examJourneys() {
     const g = await startExam(page, 4);
     await commit(page, g.words[0]);
     await expect(page.locator(".toast")).toContainText("Remplis toute la grille");
-    await expect(page.locator(".hf-count")).toHaveText("0/14");
+    await expect(page.locator(".hf-count")).toHaveText("0/20");
     for (const w of g.words.slice(1)) await write(page, w);
-    const last = g.words[13];
+    const last = g.words[19];
     await commit(page, last, wrong(last));
-    await expect(errors(page)).toContainText("1/3");
+    await expect(errors(page)).toContainText("1/4");
     await expect(page.locator(".toast")).toContainText(/faux dans la grille/);
     await expect(page.locator(".cell.wrong")).toHaveCount(0);
     for (const w of g.words.filter((x) => x === last || cellsOf(x).some((c) => cellsOf(last).includes(c)))) await write(page, w);
@@ -221,16 +221,16 @@ export function examJourneys() {
     test(`${i === 5 ? "En code" : "Release finale"} : que des extraits de code, sans une phrase`, async ({ page }) => {
       await seedExam(page, { exam: i });
       const g = await startExam(page, i);
-      expect(g.words).toHaveLength(i === 5 ? 16 : 18);
+      expect(g.words).toHaveLength(i === 5 ? 24 : 40);
       for (const w of g.words) expect(w.clue).toMatch(/^`[^`]*___[^`]*`$/);
       await expect(page.locator(".clue-main code").first()).toBeVisible();
-      if (i === 12) expect(await left(page)).toBeGreaterThan(190);
+      if (i === 12) expect(await left(page)).toBeGreaterThan(450);
     });
 
-  test("Une sur deux : 8 mots n'ont pas de définition, et l'examen se réussit", async ({ page }) => {
+  test("Une sur deux : 12 mots n'ont pas de définition, et l'examen se réussit", async ({ page }) => {
     await seedExam(page, { exam: 6 });
     const g = await startExam(page, 6);
-    expect(g.words.filter((w) => w.blank)).toHaveLength(8);
+    expect(g.words.filter((w) => w.blank)).toHaveLength(12);
     const blank = g.words.find((w) => w.blank)!;
     await write(page, blank, "");
     await expect(page.locator(".clue-main")).toContainText("Pas de définition");
@@ -243,7 +243,7 @@ export function examJourneys() {
     const g = await startExam(page, 7);
     await commit(page, g.words[0], wrong(g.words[0]));
     await refused(page);
-    await expect(exam.card(page)).toContainText("1 erreur · 0/16 mots");
+    await expect(exam.card(page)).toContainText("1 erreur · 0/26 mots");
   });
 
   test("Flux tendu : chaque mot trouvé relance le chrono, 12 secondes sans mot et c'est fini", async ({ page }) => {
@@ -257,11 +257,11 @@ export function examJourneys() {
     await page.clock.runFor(6000);
     expect(await left(page)).toBeLessThan(7);
     await commit(page, g.words[0]);
-    await expect(page.locator(".hf-count")).toHaveText("1/16");
+    await expect(page.locator(".hf-count")).toHaveText("1/28");
     expect(await left(page)).toBeGreaterThan(9);
     await page.clock.runFor(13_000);
     await refused(page);
-    await expect(exam.card(page)).toContainText("temps écoulé · 1/16 mots");
+    await expect(exam.card(page)).toContainText("temps écoulé · 1/28 mots");
   });
 
   test("Plan perdu : les définitions sont des lettres, sans lien avec les cases", async ({ page }) => {
@@ -274,15 +274,18 @@ export function examJourneys() {
     await page.getByRole("button", { name: "Définition suivante" }).click();
     await expect(bar).toHaveText("B");
     await expect(page.locator(".cell .num:visible")).toHaveCount(0);
+    await page.getByRole("button", { name: "Définition précédente" }).click();
+    await page.getByRole("button", { name: "Définition précédente" }).click();
+    await expect(bar).toHaveText("AF"); // 32 définitions : après Z, AA, AB…
     await commit(page, g.words[3]);
-    await expect(page.locator(".hf-count")).toHaveText("1/16");
+    await expect(page.locator(".hf-count")).toHaveText("1/32");
   });
 
-  test("Copie à corriger : la grille est pleine, 5 mots sont faux", async ({ page }) => {
+  test("Copie à corriger : la grille est pleine, 8 mots sont faux", async ({ page }) => {
     await seedExam(page, { exam: 10 });
     const g: ExamGrid = await startExam(page, 10);
     const bad = g.words.filter((w) => w.bad);
-    expect(bad).toHaveLength(5);
+    expect(bad).toHaveLength(8);
     // un mot juste se valide tel quel, un mot faux est une erreur tant qu'il n'est pas corrigé
     const fine = g.words.find((w) => !w.bad)!;
     const wasBad = new Set(bad.flatMap(cellsOf));
@@ -290,18 +293,19 @@ export function examJourneys() {
     await commit(page, clean, clean === fine && cellsOf(fine).some((c) => wasBad.has(c)) ? fine.answer : "");
     await expect(page.locator(".hf-count")).toHaveText(`1/${g.words.length}`);
     await commit(page, bad[0], "");
-    await expect(errors(page)).toContainText("1/3");
+    await expect(errors(page)).toContainText("1/6");
     await commit(page, bad[0]);
     await expect(page.locator(".hf-count")).toHaveText(`2/${g.words.length}`);
   });
 
-  test("Astreinte : la deuxième erreur refuse l'examen", async ({ page }) => {
+  test("Astreinte : la troisième erreur refuse l'examen", async ({ page }) => {
     await seedExam(page, { exam: 11 });
     const g = await startExam(page, 11);
-    expect(await left(page)).toBeGreaterThan(150);
+    expect(await left(page)).toBeGreaterThan(300);
     await commit(page, g.words[0], wrong(g.words[0]));
-    await expect(errors(page)).toContainText("1/2");
+    await expect(errors(page)).toContainText("1/3");
     await commit(page, g.words[0], wrong(g.words[0], "Y"));
+    await commit(page, g.words[0], wrong(g.words[0], "X"));
     await refused(page);
   });
 
