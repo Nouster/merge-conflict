@@ -1452,7 +1452,7 @@ button:focus-visible, a.btn:focus-visible, a.back:focus-visible { outline: 2px s
 @keyframes hf-hintin { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 /* Carte : la branche hotfix/incident-<n>, sous le niveau d'où elle part */
 .gg-hf { min-height: 48px; }
-.gg-hf-fork, .gg-hf-back { left: var(--l); width: 22px; height: 50%; border: solid var(--hf); }
+.gg-hf-fork, .gg-hf-back { left: var(--l); width: 22px; height: 24px; border: solid var(--hf); }
 .gg-hf-fork { top: 0; border-width: 2px 2px 0 0; border-top-right-radius: 10px; }
 .gg-hf-back { top: 50%; border-width: 0 2px 2px 0; border-bottom-right-radius: 10px; }
 .gg-hf-missed .gg-hf-fork { border-color: #6e7681; }
@@ -1460,6 +1460,7 @@ button:focus-visible, a.btn:focus-visible, a.back:focus-visible { outline: 2px s
 .gg-hotfix { cursor: pointer; }
 .gg-hotfix:hover, .gg-hotfix.sel { background: rgba(248, 81, 73, .08); box-shadow: inset 0 0 0 1px rgba(248, 81, 73, .35); }
 .gg-hotfix:focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }
+.gg-hf:has(.gg-hfcard) { display: flow-root; }
 .gg-hfcard { --c: var(--hf); display: flex; flex-direction: column; max-width: 440px; box-sizing: border-box; margin: 6px 8px 14px 0; padding: .9rem 1rem; border: 1px solid var(--line); border-top: 3px solid var(--hf); border-radius: 12px; background: var(--bg2); }
 .gg-hfcard :is(h3, p) { margin: 0; }
 .gg-hfcard h3 { font-size: 1.2rem; }

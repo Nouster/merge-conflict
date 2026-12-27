@@ -141,7 +141,8 @@ export function gitGraph(progress: Progress, o: MapOptions): MapView {
     const slot = h("div", { class: "gg-card" }, inf);
     const show = (g: Grid, isHead: boolean) => {
       const p = progress[g.id];
-      const second = !p ? h("small", {}, `+${gainFor(g)} notion${gainFor(g) > 1 ? "s" : ""}`) : p.stars < 3 ? h("small", { class: "goal" }, `à gagner : ${missingText(p, g.words.length)}`) : h("small", {}, `record ${p.best.toLocaleString("fr-FR")}`);
+      const gain = p ? 0 : gainFor(g);
+      const second = !p ? (gain ? h("small", {}, `+${gain} notion${gain > 1 ? "s" : ""}`) : "") : p.stars < 3 ? h("small", { class: "goal" }, `à gagner : ${missingText(p, g.words.length)}`) : h("small", {}, `record ${p.best.toLocaleString("fr-FR")}`);
       inf.replaceChildren(h("b", {}, g.title), second);
       const text = p ? "Rejouer" : isHead ? `HEAD · ${o.paused ? "Reprendre" : "Jouer"}` : "Jouer";
       const go = h("a", { class: `gg-go${p ? " again" : ""}`, href: hrefOf(g), "aria-label": `${text}, ${g.title}` }, isHead && !p ? `${text} ▸` : text);
