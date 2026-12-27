@@ -39,6 +39,8 @@ export interface GameSave {
   cells: Record<string, SavedCell>;
   /** #585 Cases dont la lettre a été offerte par un cherry-pick. À part : une version plus ancienne l'ignore. */
   gifts?: string[];
+  /** #655 Mots signalés « plus qu'une lettre » : leur cadre revient à la reprise. */
+  almost?: number[];
   words: SavedWord[];
 }
 
@@ -102,6 +104,7 @@ export function parseSave(raw: unknown, cellKeys: readonly string[], wordCount: 
       current: { word: cur.word as number, cell: cur.cell },
       cells: outCells,
       ...(Array.isArray(s.gifts) ? { gifts: cellKeys.filter((k) => (s.gifts as unknown[]).includes(k)) } : {}),
+      ...(Array.isArray(s.almost) ? { almost: s.almost.filter((i): i is number => Number.isInteger(i) && i >= 0 && i < wordCount) } : {}),
       words: outWords,
     };
   } catch {

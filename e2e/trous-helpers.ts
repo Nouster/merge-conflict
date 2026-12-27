@@ -42,12 +42,14 @@ export async function playAndResume(page: Page) {
   const second = g.words[words[1]];
   await solveWord(page, g, second);
   const done = new Set([...cells, ...cellsOf(g, words[0]), ...cellsOf(g, words[1])]);
-  await expect(page.locator(".cell.locked")).toHaveCount(done.size);
+  await expect(page.locator(".cell.gift")).toHaveCount(2); // un cherry-pick par mot (#655)
+  for (const k of done) await expect(at(page, k)).toHaveClass(/locked/);
+  const locked = await page.locator(".cell.locked").count();
   await expect(page.locator(".cell.revealed")).toHaveCount(0);
   // Deux mots d'affilée, aidés d'une lettre de départ : le combo n'est pas cassé
   const save = () => page.evaluate(() => Object.entries(localStorage).filter(([, v]) => v.includes('"streak"')).map(([, v]) => v).join());
   await page.reload();
   await expect(page.locator(".grid")).toBeVisible();
-  await expect(page.locator(".cell.locked")).toHaveCount(done.size);
+  await expect(page.locator(".cell.locked")).toHaveCount(locked);
   expect(await save()).toContain('"streak":2');
 }
