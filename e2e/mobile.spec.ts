@@ -127,6 +127,7 @@ test("#47 clavier fixé en bas : la case active et la définition restent visibl
 });
 
 test("#47 le clavier s'efface en fin de partie", async ({ page }) => {
+  test.slow(); // #615 32 mots tapés touche par touche
   const g = loadGrid("poo", 1);
   await open(page, g);
   await guessMystery(page, g.mystery.answer);
@@ -140,6 +141,7 @@ test("#47 le clavier s'efface en fin de partie", async ({ page }) => {
 });
 
 test("#58 grille validée : la saisie du merge final s'ouvre avec le clavier du jeu", async ({ page }) => {
+  test.slow(); // #615 32 mots tapés touche par touche
   const g = loadGrid("poo", 1);
   await open(page, g);
   await expect(page.locator(".typing")).toBeVisible();
