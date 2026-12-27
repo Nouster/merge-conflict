@@ -2,7 +2,7 @@
 mot: REFERENCE
 titre: Référence
 niveau: 2
-voir_aussi: [OBJECT, "NULL", PRIMITIF, VARIABLE]
+voir_aussi: [OBJECT, "NULL", PRIMITIVE, VARIABLE]
 docs:
   - titre: The Java Tutorials – Variables
     url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html

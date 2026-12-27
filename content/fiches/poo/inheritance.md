@@ -2,7 +2,7 @@
 mot: INHERITANCE
 titre: Héritage
 niveau: 1
-voir_aussi: [OVERRIDE, SUPER, COMPOSITION, ABSTRAITE]
+voir_aussi: [OVERRIDE, SUPER, COMPOSITION]
 docs:
   - titre: The Java Tutorials – Inheritance
     url: https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html

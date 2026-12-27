@@ -2,7 +2,7 @@
 mot: GETCLASS
 titre: getClass()
 niveau: 3
-voir_aussi: [EQUALS, INSTANCE, IDENTITE, OBJECT]
+voir_aussi: [EQUALS, INSTANCE, IDENTITY, OBJECT]
 docs:
   - titre: Oracle – Object.getClass
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#getClass()

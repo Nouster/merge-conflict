@@ -2,7 +2,7 @@
 mot: NEW
 titre: new
 niveau: 1
-voir_aussi: [CONSTRUCTOR, INSTANCE, OBJECT, FABRIQUE]
+voir_aussi: [CONSTRUCTOR, INSTANCE, OBJECT, FACTORY]
 docs:
   - titre: The Java Tutorials – Creating Objects
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html

@@ -2,7 +2,7 @@
 mot: CONSTRUCTOR
 titre: Constructeur
 niveau: 1
-voir_aussi: [NEW, THIS, SUPER, SURCHARGE]
+voir_aussi: [NEW, THIS, SUPER, OVERLOAD]
 docs:
   - titre: The Java Tutorials – Providing Constructors for Your Classes
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html

@@ -2,7 +2,7 @@
 mot: COMPARABLE
 titre: Comparable
 niveau: 2
-voir_aussi: [COMPARATOR, TREEMAP, EQUALS, INTERFACE]
+voir_aussi: [TREEMAP, EQUALS, INTERFACE]
 docs:
   - titre: The Java Tutorials – Ordonner des objets
     url: https://docs.oracle.com/javase/tutorial/collections/interfaces/order.html

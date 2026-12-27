@@ -1,7 +1,7 @@
 ---
 mot: CLONE
 titre: clone()
-niveau: 3
+niveau: 2
 voir_aussi: [DEEPCOPY, DEFENSIVE, OBJECT, ALIAS]
 docs:
   - titre: Oracle – Object.clone

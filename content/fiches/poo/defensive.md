@@ -2,7 +2,7 @@
 mot: DEFENSIVE
 titre: Copie défensive
 niveau: 3
-voir_aussi: [ALIAS, DEEPCOPY, IMMUABLE, ENCAPSULATION]
+voir_aussi: [ALIAS, DEEPCOPY, IMMUTABLE, ENCAPSULATION]
 docs:
   - titre: Wikipédia – Programmation défensive
     url: https://fr.wikipedia.org/wiki/Programmation_d%C3%A9fensive

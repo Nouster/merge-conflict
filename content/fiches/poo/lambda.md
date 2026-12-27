@@ -2,7 +2,7 @@
 mot: LAMBDA
 titre: Lambda
 niveau: 3
-voir_aussi: [INTERFACE, STREAM, DELEGATION]
+voir_aussi: [INTERFACE, STREAM]
 docs:
   - titre: Tutoriel Java (Oracle) – Lambda Expressions
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html

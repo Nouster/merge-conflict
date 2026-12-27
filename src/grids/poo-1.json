@@ -165,11 +165,7 @@
       "alt": [
         "`class Canard implements Volant` : Volant en est une."
       ],
-      "fact": "Une classe Java peut en implémenter plusieurs.",
-      "confusion": {
-        "with": "ABSTRAITE",
-        "hint": "Un contrat pur : une liste de méthodes à fournir, sans état."
-      }
+      "fact": "Une classe Java peut en implémenter plusieurs."
     },
     {
       "number": 18,

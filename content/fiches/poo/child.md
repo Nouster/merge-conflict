@@ -2,7 +2,7 @@
 mot: CHILD
 titre: "Classe enfant"
 niveau: 1
-voir_aussi: [PARENT]
+voir_aussi: [PARENT, SUBCLASS]
 docs:
   - titre: "The Java Tutorials – Inheritance"
     url: https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html

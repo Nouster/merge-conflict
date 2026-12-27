@@ -2,7 +2,7 @@
 mot: DERIVED
 titre: "Classe dérivée"
 niveau: 1
-voir_aussi: [BASE, EXTENDS]
+voir_aussi: [BASE, SUBCLASS, EXTENDS]
 docs:
   - titre: "The Java Tutorials – Inheritance"
     url: https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html
