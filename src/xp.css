@@ -80,6 +80,8 @@
 .cl-last h3 { margin: 0; font: 400 .75rem var(--mono); color: var(--muted); }
 .cl-last ul { margin: 0; padding: 0; list-style: none; }
 .cl-commit { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: var(--text); font: 600 .875rem var(--mono); text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.cl-commit .gitshow { flex: none; margin: 0; }
+@media (hover: hover) { .cl-commit:hover .gitshow { border-color: var(--info); } }
 .cl-commit::before { content: ""; position: absolute; left: -42px; top: 18px; z-index: 1; box-sizing: border-box; width: 12px; height: 12px; border: 3px solid var(--c); border-radius: 50%; background: var(--bg2); }
 .cl-count { margin: 0; padding: 4px 10px 8px 58px; font-size: .875rem; }
 .cl-boss { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 4px 10px 4px 0; border: 0; border-radius: 8px; background: none; color: var(--text); font-family: var(--mono); text-align: left; cursor: pointer; }
