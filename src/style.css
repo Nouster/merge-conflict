@@ -2615,6 +2615,10 @@ html.reduce-motion .typing.merging .push-bar.nudge { animation: none; opacity: 1
 .cx-tag.t6 b { color: #2a1060; }
 .cx-tag.t6 .dots { bottom: -7px; }
 .cx-tag.t6 { animation: fxpop .3s cubic-bezier(.3, 1.8, .5, 1) both, cx-shine 2s linear infinite; }
+/* #675 La pastille s'écarte au toucher, avec une zone un peu plus large qu'elle */
+.cx-tag { pointer-events: auto; cursor: pointer; }
+.cx-tag::before { content: ""; position: absolute; inset: -9px -4px; }
+.cx-tag.bye { animation: none; opacity: 0; transform: scale(.85); transition: opacity .16s, transform .16s; pointer-events: none; }
 @keyframes cx-shine { to { background-position: -200% 0; } }
 .cx-veil { inset: 0; background: #01040999; animation: cx-veil .45s ease-out both; }
 .cx-veil.out { animation: cx-veil .3s ease-in reverse both; opacity: 0; }

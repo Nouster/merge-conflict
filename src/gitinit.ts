@@ -106,7 +106,7 @@ export function playInit(app: HTMLElement): Game {
       // Le temps que la pastille finisse d'arriver
       window.setTimeout(() => {
         if (!game.root.isConnected || solved !== before || !game.anchor("cascade")) return;
-        show("cascade", () => game.anchor("cascade"), { tip: { ...INIT_TIPS[at("cascade")], text: cascadeText(game.cascadeLinks()) } });
+        show("cascade", () => game.anchor("cascade") ?? game.anchor("word"), { tip: { ...INIT_TIPS[at("cascade")], text: cascadeText(game.cascadeLinks()) } });
       }, 350);
     };
     wait();
