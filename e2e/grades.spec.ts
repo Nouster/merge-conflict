@@ -1,3 +1,4 @@
+import { AT } from "./examen-helpers";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
@@ -118,7 +119,7 @@ test("#586 un seul grade déplié à la fois : réussi, à venir avec sa jauge, 
   await expect(row("Alternant·e")).toHaveAttribute("aria-expanded", "true");
   await expect(row("Stagiaire")).toHaveAttribute("aria-expanded", "false");
   await row("Senior").click();
-  await expect(panel).toHaveText("Examen à venir460 notions maîtrisées");
+  await expect(panel).toHaveText(`Examen à venir${AT[5]} notions maîtrisées`); // #633 le seuil suit le catalogue
   await row("Core maintainer").click();
   await expect(panel).toHaveText("Examen à venirToutes les notions");
   await row("Core maintainer").click();
