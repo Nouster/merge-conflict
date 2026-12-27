@@ -2,7 +2,7 @@
 mot: PACKAGE
 titre: package
 niveau: 1
-voir_aussi: [CLASSE, PUBLIC, MAIN]
+voir_aussi: [CLASS, PUBLIC, MAIN]
 docs:
   - titre: Tutoriel Java (Oracle) – Packages
     url: https://docs.oracle.com/javase/tutorial/java/package/index.html

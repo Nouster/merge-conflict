@@ -1,8 +1,8 @@
 ---
 mot: OBJET
 titre: Objet
-niveau: 1
-voir_aussi: [CLASSE, INSTANCE, NEW, ATTRIBUT]
+niveau: 2
+voir_aussi: [CLASS, INSTANCE, NEW, ATTRIBUTE]
 docs:
   - titre: The Java Tutorials – Objects
     url: https://docs.oracle.com/javase/tutorial/java/javaOO/objects.html

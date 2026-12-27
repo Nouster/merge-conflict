@@ -3,7 +3,7 @@ import { answerQuestion, askedMot, definitionsOf, titleOf } from "./defis-helper
 
 // #475 #562 Page Notions : le pipeline du QCM et le git push, joués à l'identique sur ordinateur et téléphone
 
-const POO = ["ABSTRACTION", "ATTRIBUT", "BOUCLE", "CLASSE", "CONSTANTE", "CONSTRUCTEUR", "HERITAGE"];
+const POO = ["ABSTRACTION", "ATTRIBUTE", "LOOP", "CLASS", "CONSTANT", "CONSTRUCTOR", "INHERITANCE"];
 type Log = { events: string[]; muted: boolean };
 const events = (page: Page) => page.evaluate(() => (window as unknown as { __mcSound: Log }).__mcSound.events);
 const stored = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:defis:v1") ?? "null"));

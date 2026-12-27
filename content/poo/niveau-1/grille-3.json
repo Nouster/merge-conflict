@@ -4,96 +4,77 @@
   "title": "Compiler et lancer",
   "branch": "build/lancer",
   "seed": 33,
-  "dense": true,
   "mystery": {
-    "answer": "PORTABILITE",
+    "answer": "PORTABILITY",
     "clue": "Un même programme tourne sans modification sur Windows, Linux ou macOS.",
     "fact": "Le slogan de Sun en 1995 : « Write once, run anywhere », écrire une fois, exécuter partout."
   },
   "words": [
-    {
-      "answer": "JDK",
-      "clue": "Kit à installer pour développer en Java : compilateur, outils, bibliothèques.",
-      "alt": ["`javac` et `jar` viennent avec lui ; un simple environnement d'exécution ne suffit pas."],
-      "fact": "Depuis Java 11, Oracle ne distribue plus d'environnement d'exécution séparé."
-    },
-    {
-      "answer": "JVM",
-      "clue": "Machine virtuelle qui exécute les programmes Java, quel que soit le système.",
-      "alt": ["Une par système (Windows, Linux, macOS) : la commande `java` la lance."],
-      "fact": "D'autres langages tournent dessus : Kotlin, Scala, Groovy."
-    },
-    {
-      "answer": "COMPILATEUR",
-      "clue": "Programme qui traduit le code source en code exécutable, ou signale les erreurs.",
-      "alt": ["`javac Chat.java` lance celui de Java."],
-      "fact": "Il repère des erreurs avant l'exécution, par exemple du texte affecté à un entier."
-    },
-    {
-      "answer": "BYTECODE",
-      "clue": "Code intermédiaire des fichiers `.class`, identique sur tous les systèmes.",
-      "alt": ["`javap -c Chat` l'affiche : des instructions comme `aload_0`."],
-      "fact": "C'est lui qui rend possible le « écrire une fois, exécuter partout »."
-    },
-    {
-      "answer": "IMPORT",
-      "clue": "Ligne qui permet d'utiliser une classe d'un autre package sans écrire son nom complet.",
-      "alt": ["`___ java.util.List;` en tête de fichier."],
-      "fact": "Les classes du package `java.lang`, comme `String`, sont importées automatiquement."
-    },
-    {
-      "answer": "JAVADOC",
-      "clue": "Commentaire `/** … */` dont un outil tire la documentation en pages HTML.",
-      "alt": ["`/** Calcule la TVA. @param prix … */` : ce commentaire devient de la documentation."],
-      "fact": "La documentation officielle de la bibliothèque standard Java est produite ainsi."
-    },
-    {
-      "answer": "CLASSPATH",
-      "clue": "Liste des dossiers et `.jar` où Java cherche les classes à charger.",
-      "alt": ["`java -cp lib/*:. Chat` : l'option `-cp` en règle la valeur."],
-      "fact": "Une `ClassNotFoundException` signale souvent qu'une bibliothèque manque de cette liste."
-    },
-    {
-      "answer": "MAIN",
-      "clue": "`public static void ___(String[] args)` : le point d'entrée du programme.",
-      "alt": ["Sans elle, `java Chat` refuse de démarrer la classe."],
-      "fact": "Son paramètre `args` reçoit les mots tapés après le nom de la classe sur la ligne de commande."
-    },
-    {
-      "answer": "PACKAGE",
-      "clue": "`___ fr.boutique.panier;` en première ligne : la classe y est rangée.",
-      "alt": ["Les dossiers du disque suivent ses points : `fr/boutique/panier/`."],
-      "fact": "Par convention, son nom est le domaine de l'entreprise à l'envers : `fr.boutique`."
-    },
-    {
-      "answer": "VOID",
-      "clue": "Type de retour de la méthode qui agit sans rien rendre, contrairement à `int`.",
-      "alt": ["Une méthode ainsi déclarée ne peut pas servir dans `int x = m();`."],
-      "fact": "Le mot vient de l'anglais « vide » ; le langage C l'emploie dans le même sens."
-    },
-    {
-      "answer": "THIS",
-      "clue": "`___.nom = nom;` : sépare l'attribut du paramètre qui porte le même nom.",
-      "alt": ["Dans une méthode, il désigne l'objet sur lequel on l'a appelée."],
-      "fact": "Il est interdit dans une méthode `static` : il n'y a alors aucun objet courant."
-    },
-    {
-      "answer": "INTERFACE",
-      "clue": "Contrat que des classes signent avec `implements` ; on ne peut pas l'instancier.",
-      "alt": ["`___ Volant { void voler(); }` : une liste de méthodes sans corps."],
-      "fact": "Une classe peut en implémenter plusieurs, alors qu'elle n'hérite que d'une seule classe."
-    },
-    {
-      "answer": "HERITAGE",
-      "clue": "Évite de recopier : `Chien` n'écrit pas `manger()`, il l'a reçue d'`Animal`.",
-      "alt": ["Relation « est un » : un `Chien` est un `Animal`."],
-      "fact": "Toutes les classes Java descendent de `Object`, même sans l'écrire."
-    },
-    {
-      "answer": "INSTANCE",
-      "clue": "Un objet vu comme exemplaire d'une classe : `felix` en est un de `Chat`.",
-      "alt": ["Chaque `new Chat()` en crée une, avec ses propres attributs."],
-      "fact": "`instanceof` teste si un objet appartient à ce type."
-    }
+    {"answer": "ACCESS", "clue": "Droit de lire ou d'utiliser un membre, réglé par un modificateur (mot anglais).", "alt": ["`private` restreint l'___ à la classe."], "fact": "Sans modificateur, un membre reste visible dans son paquet seulement."},
+    {"answer": "STATE", "clue": "Ce que mémorise un objet entre deux appels, en un mot anglais.", "alt": ["Un interrupteur allumé ou éteint : voilà son ___."], "fact": "Deux appels identiques peuvent répondre différemment à cause de lui."},
+    {"answer": "PROTECTED", "clue": "Visibilité ouverte au paquet et aux sous-classes (mot-clé).", "alt": ["`___ int solde;` : une classe fille peut l'utiliser."], "fact": "En Java, il est plus ouvert que l'accès par défaut, pas moins."},
+    {"answer": "THIS", "clue": "Il permet à un constructeur d'en appeler un autre de la même classe.", "alt": ["`___(0, 0);` en première ligne du constructeur."], "fact": "Il évite de recopier le code d'initialisation."},
+    {"answer": "PRINT", "clue": "Demander à `System.out` d'écrire sur la même ligne (mot anglais).", "alt": ["`printf` est la version formatée de cette méthode."], "fact": "L'affichage console reste le premier outil de débogage des débutants."},
+    {"answer": "PARENT", "clue": "Classe « mère » d'une autre (mot anglais).", "alt": ["`class B extends A` : A est le ___ de B."], "fact": "Une modification chez lui se propage à toutes les classes filles."},
+    {"answer": "ASSIGN", "clue": "Donner une valeur à une variable avec `=` (mot anglais).", "alt": ["`total = 0;` : on vient de le faire."], "fact": "`=` affecte, `==` compare : les confondre est un grand classique."},
+    {"answer": "EQUALS", "clue": "Méthode qui compare le contenu de deux objets.", "alt": ["`a.___(b)` plutôt que `a == b` pour deux chaînes."], "fact": "Par défaut, elle se contente de comparer les références."},
+    {"answer": "JAVADOC", "clue": "Documentation générée à partir des commentaires `/** */`.", "alt": ["`@param` et `@return` sont lus par cet outil."], "fact": "La documentation officielle du JDK est produite ainsi."},
+    {"answer": "INSTANCE", "clue": "Une variable ou méthode « d'___ » appartient à chaque objet, pas à la classe.", "alt": ["Sans `static`, un champ est propre à chaque ___."], "fact": "On y accède par une référence vers l'objet."},
+    {"answer": "STATIC", "clue": "Il marque un champ partagé par tous les objets d'une classe.", "alt": ["`___ int compteur;` : un seul exemplaire."], "fact": "Partagé, il devient risqué dès que plusieurs fils le modifient."},
+    {"answer": "PACKAGE", "clue": "Dossier logique qui range les classes, comme fr.boutique.panier.", "alt": ["`___ fr.boutique.panier;` en première ligne."], "fact": "Par convention, on le nomme avec le domaine du site à l'envers."},
+    {"answer": "CATCH", "clue": "Bloc qui reçoit et traite une exception.", "alt": ["`try { ... } ___ (IOException e) { ... }`"], "fact": "Un bloc vide avale l'erreur : le problème devient invisible."},
+    {"answer": "CONCAT", "clue": "Méthode de `String` qui colle un texte à la suite d'un autre.", "alt": ["`\"Java\".___(\" 21\")` donne \"Java 21\"."], "fact": "L'opérateur `+` fait la même chose, et accepte aussi les nombres."},
+    {"answer": "JAVA", "clue": "Langage créé chez Sun, dont les sources finissent par `.___`.", "alt": ["La commande `___ -version` affiche sa version installée."], "fact": "Il s'est d'abord appelé Oak, chêne en anglais."},
+    {"answer": "INT", "clue": "Type renvoyé par `length` sur un tableau.", "alt": ["`___ n = Integer.parseInt(\"42\");`"], "fact": "Diviser deux entiers coupe la partie décimale : `7 / 2` vaut 3."},
+    {"answer": "TYPE", "clue": "Il dit quelles valeurs une variable accepte et ce qu'on peut en faire.", "alt": ["En Java, `String` en est un, comme `int`."], "fact": "Java est typé statiquement : les erreurs sortent à la compilation."},
+    {"answer": "CASE", "clue": "Mot-clé d'une branche dans un `switch`.", "alt": ["`___ 1 -> \"lundi\";`"], "fact": "Avec la forme `:`, oublier `break` fait continuer dans la branche suivante."},
+    {"answer": "ELSE", "clue": "Il suit un `if` et couvre tous les autres cas.", "alt": ["`___ if (note > 10)` enchaîne un second test."], "fact": "Un retour anticipé permet souvent de s'en passer."},
+    {"answer": "CLASSPATH", "clue": "Liste des endroits où Java cherche les classes à charger.", "alt": ["`java -cp lib/* Main` le règle."], "fact": "Une classe absente de cette liste donne `ClassNotFoundException`."},
+    {"answer": "BOOLEAN", "clue": "Type qui ne vaut que `true` ou `false`.", "alt": ["`___ estMajeur = age >= 18;`"], "fact": "Son nom rend hommage au mathématicien George Boole."},
+    {"answer": "STEP", "clue": "Avancer d'une ligne avec le débogueur (mot anglais).", "alt": ["« ___ into » entre dans la méthode appelée."], "fact": "« Step over » exécute l'appel sans entrer dedans."},
+    {"answer": "JRE", "clue": "Environnement qui permet d'exécuter Java, sans les outils de développement.", "alt": ["Il réunit la JVM et les bibliothèques, sans `javac`."], "fact": "Depuis Java 11, Oracle ne le distribue plus séparément."},
+    {"answer": "SCOPE", "clue": "Zone du code où un nom est visible (mot anglais).", "alt": ["Un `i` déclaré dans un `for` n'existe pas après : question de ___."], "fact": "Plus elle est petite, moins on risque de confusion."},
+    {"answer": "CONSOLE", "clue": "Fenêtre texte où le programme affiche et lit.", "alt": ["`System.out` écrit généralement dans la ___."], "fact": "`System.console()` renvoie `null` quand il n'y en a pas."},
+    {"answer": "LITERAL", "clue": "Une chaîne entre guillemets dans le code porte ce nom (mot anglais).", "alt": ["`'a'`, `3.5` et `true` en sont chacun un."], "fact": "Les chaînes ainsi écrites sont partagées en mémoire."},
+    {"answer": "COMPILER", "clue": "L'outil `javac` en est un (mot anglais).", "alt": ["`javac Chat.java` lance celui de Java."], "fact": "Il repère les erreurs de type avant toute exécution."},
+    {"answer": "LIST", "clue": "Collection ordonnée qui accepte les doublons (interface de `java.util`).", "alt": ["`___<String> noms = new ArrayList<>();`"], "fact": "Déclarer avec l'interface permet de changer d'implémentation."},
+    {"answer": "CONTINUE", "clue": "Mot-clé qui passe directement au tour de boucle suivant.", "alt": ["`if (x < 0) ___;` ignore les négatifs."], "fact": "`break`, lui, quitte la boucle."},
+    {"answer": "CLASS", "clue": "Extension des fichiers compilés : `Main.___`.", "alt": ["`String.___` donne l'objet qui décrit le type String."], "fact": "Chaque objet connaît sa classe grâce à `getClass()`."},
+    {"answer": "PRIVATE", "clue": "Visibilité la plus fermée : la classe elle-même seulement.", "alt": ["`___ double solde;`"], "fact": "C'est la base de l'encapsulation."},
+    {"answer": "JDK", "clue": "Kit à installer pour développer en Java : compilateur, outils, bibliothèques.", "alt": ["`javac` et `jar` viennent avec lui."], "fact": "OpenJDK en est la version libre de référence."}
+  ],
+  "layout": [
+    "13 5 across ACCESS",
+    "11 5 down STATE",
+    "18 4 across PROTECTED",
+    "10 10 down THIS",
+    "10 6 across PRINT",
+    "4 4 down PARENT",
+    "13 1 down ASSIGN",
+    "11 0 across EQUALS",
+    "10 3 down JAVADOC",
+    "8 3 across INSTANCE",
+    "13 9 down STATIC",
+    "5 0 across PACKAGE",
+    "16 7 across CATCH",
+    "13 7 down CONCAT",
+    "13 0 across JAVA",
+    "12 10 across INT",
+    "12 12 down TYPE",
+    "0 3 down CASE",
+    "2 6 down ELSE",
+    "2 12 down CLASSPATH",
+    "0 1 down BOOLEAN",
+    "7 6 down STEP",
+    "9 0 down JRE",
+    "15 1 across SCOPE",
+    "2 0 across CONSOLE",
+    "3 6 across LITERAL",
+    "0 3 across COMPILER",
+    "0 8 down LIST",
+    "6 8 down CONTINUE",
+    "6 8 across CLASS",
+    "2 10 down PRIVATE",
+    "9 0 across JDK"
   ]
 }

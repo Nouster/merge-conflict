@@ -4,10 +4,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parseFiche, validateFiche } from "./fiches.mjs";
 
-const words = new Map([["HERITAGE", 1], ["SUPER", 3], ["COMPOSITION", 2]]);
-const ok = readFileSync(new URL("../../content/fiches/poo/heritage.md", import.meta.url), "utf8")
+const words = new Map([["INHERITANCE", 1], ["SUPER", 3], ["COMPOSITION", 2]]);
+const ok = readFileSync(new URL("../../content/fiches/poo/inheritance.md", import.meta.url), "utf8")
   .replace(/voir_aussi: \[.*\]/, "voir_aussi: [SUPER, COMPOSITION]");
-const check = (text, file = "heritage.md") => validateFiche(parseFiche(text), { file, words });
+const check = (text, file = "inheritance.md") => validateFiche(parseFiche(text), { file, words });
 const has = (errors, part) => assert.ok(errors.some((e) => e.includes(part)), `attendu : « ${part} » dans ${JSON.stringify(errors)}`);
 
 test("la fiche d'exemple est valide", () => {
@@ -15,11 +15,11 @@ test("la fiche d'exemple est valide", () => {
 });
 
 test("en-tête manquant", () => has(check("## Définition\n\ntexte"), "en-tête YAML manquant"));
-test("mot inconnu", () => has(check(ok.replace("mot: HERITAGE", "mot: CLASSE"), "classe.md"), "absent des grilles"));
+test("mot inconnu", () => has(check(ok.replace("mot: INHERITANCE", "mot: CLASSE"), "classe.md"), "absent des grilles"));
 test("mauvais niveau", () => has(check(ok.replace("niveau: 1", "niveau: 2")), "niveau 2"));
-test("nom de fichier incohérent", () => has(check(ok, "autre.md"), "heritage.md"));
+test("nom de fichier incohérent", () => has(check(ok, "autre.md"), "inheritance.md"));
 test("voir aussi inconnu", () => has(check(ok.replace("[SUPER, COMPOSITION]", "[SUPER, FOO]")), "« FOO »"));
-test("voir aussi vers soi-même", () => has(check(ok.replace("[SUPER, COMPOSITION]", "[HERITAGE]")), "elle-même"));
+test("voir aussi vers soi-même", () => has(check(ok.replace("[SUPER, COMPOSITION]", "[INHERITANCE]")), "elle-même"));
 test("lien de doc non https", () => has(check(ok.replace("https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html", "http://exemple.com")), "https://"));
 test("section manquante", () => has(check(ok.replace("## Analogie", "## Autre")), "sections attendues"));
 test("section vide", () => has(check(ok.replace(/## À retenir[\s\S]*$/, "## À retenir\n\n")), "« À retenir » vide"));
@@ -29,7 +29,7 @@ test("exemple Java obligatoire", () => has(check(ok.replace("```java", "```js"))
 // #260 NULL, NO, ON, OFF non guillemetés dans voir_aussi : YAML les lit comme null ou booléen
 test("#260 voir_aussi : NULL non guillemeté donne un message clair, entre guillemets il est accepté", () => {
   const words2 = new Map([...words, ["NULL", 1]]);
-  const run = (v) => validateFiche(parseFiche(ok.replace("voir_aussi: [SUPER, COMPOSITION]", `voir_aussi: [${v}]`)), { file: "heritage.md", words: words2 });
+  const run = (v) => validateFiche(parseFiche(ok.replace("voir_aussi: [SUPER, COMPOSITION]", `voir_aussi: [${v}]`)), { file: "inheritance.md", words: words2 });
   has(run("SUPER, NULL"), "entre guillemets");
   has(run("SUPER, NO"), "n'est pas un mot");
   assert.deepEqual(run('SUPER, "NULL"'), []);

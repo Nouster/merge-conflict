@@ -2,7 +2,7 @@
 mot: BYTECODE
 titre: Bytecode
 niveau: 1
-voir_aussi: [JVM, COMPILATEUR, PORTABILITE]
+voir_aussi: [JVM, COMPILER, PORTABILITY]
 docs:
   - titre: Spécification de la machine virtuelle Java
     url: https://docs.oracle.com/javase/specs/jvms/se21/html/index.html

@@ -49,11 +49,11 @@ test("reprise : les mots déjà débloqués entrent dans l'historique au résult
     sessionStorage.setItem("merge-conflict:intro-seen", "1");
     if (sessionStorage.getItem("seeded")) return;
     sessionStorage.setItem("seeded", "1");
-    localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ poo: ["CLASSE", "HERITAGE"] }));
+    localStorage.setItem("merge-conflict:notions:v1", JSON.stringify({ poo: ["CLASS", "INHERITANCE"] }));
   });
   await page.goto("./#/");
   await expect(page.locator(".gitgraph")).toBeVisible();
   const h = await history(page);
-  expect(h["poo:CLASSE"]).toEqual({ last: null, how: null, seen: 0, errors: 0 });
-  expect(h["poo:HERITAGE"]).toEqual({ last: null, how: null, seen: 0, errors: 0 });
+  expect(h["poo:CLASS"]).toEqual({ last: null, how: null, seen: 0, errors: 0 });
+  expect(h["poo:INHERITANCE"]).toEqual({ last: null, how: null, seen: 0, errors: 0 });
 });
