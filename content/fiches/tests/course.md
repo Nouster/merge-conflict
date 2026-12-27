@@ -2,7 +2,7 @@
 mot: COURSE
 titre: Condition de course
 niveau: 3
-voir_aussi: [PARALLELE, FLAKY, REPRODUCTIBLE]
+voir_aussi: [PARALLELE, FLAKY]
 docs:
   - titre: Wikipédia – Situation de compétition
     url: https://fr.wikipedia.org/wiki/Situation_de_comp%C3%A9tition

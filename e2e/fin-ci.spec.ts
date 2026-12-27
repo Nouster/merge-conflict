@@ -67,6 +67,7 @@ test("à l'ouverture, pas de focus sur « ‹ » ; le bouton marche avant la fin
 });
 
 test("1/3 : erreurs et merge final après la grille ; pas de record à la 2e partie", async ({ page }) => {
+  test.slow(); // #615 deux parties de 32 mots
   const end = await play(page);
   await end.getByRole("button", { name: "Rejouer" }).click();
   const end2 = await play(page, { errors: 3, early: false });

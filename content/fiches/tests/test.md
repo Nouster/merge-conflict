@@ -1,7 +1,7 @@
 ---
 mot: TEST
 titre: "@SpringBootTest"
-niveau: 3
+niveau: 1
 voir_aussi: [INTEGRATION, TRANCHE, DEMARRAGE]
 docs:
   - titre: Spring Boot – Testing
