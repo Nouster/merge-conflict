@@ -2,7 +2,7 @@
 mot: DRAFT
 titre: Brouillon
 niveau: 2
-voir_aussi: [APPROVER, CHECKS, PROTECTION, TEMPLATE]
+voir_aussi: [APPROVER, CHECKS, TEMPLATE]
 docs:
   - titre: GitHub – PR en brouillon
     url: https://docs.github.com/fr/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-stage-of-a-pull-request

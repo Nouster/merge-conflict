@@ -2,7 +2,7 @@
 mot: LEASE
 titre: force-with-lease
 niveau: 2
-voir_aussi: [FORCEPUSH, FETCH, PUSH, TRACKING]
+voir_aussi: [FORCEPUSH, FETCH, PUSH]
 docs:
   - titre: Documentation Git – git push
     url: https://git-scm.com/docs/git-push

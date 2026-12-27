@@ -2,7 +2,7 @@
 mot: STAGED
 titre: Fichier préparé
 niveau: 2
-voir_aussi: [INDEX, ADD, COMMIT, STATUS]
+voir_aussi: [ADD, COMMIT, STATUS]
 docs:
   - titre: Documentation Git – git status
     url: https://git-scm.com/docs/git-status

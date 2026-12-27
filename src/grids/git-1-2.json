@@ -148,7 +148,7 @@
       "answer": "CONTRIBUTE",
       "clue": "Participer à un projet en proposant un changement, même sans droit d'écriture.",
       "alt": [
-        "Verbe anglais : participer à un projet ouvert avec un fork, une branche, puis une demande de fusion."
+        "Verbe anglais : participer à un projet ouvert via un fork, puis une demande de fusion."
       ],
       "fact": "Un fichier `CONTRIBUTING.md` explique souvent comment s'y prendre."
     },

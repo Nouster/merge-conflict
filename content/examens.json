@@ -1,7 +1,6 @@
 [
   {"branche":"git","mot":"AMEND","code":"git commit -m \"Ajoute le logo\"\ngit commit --___ --no-edit"},
   {"branche":"git","mot":"STASH","code":"git ___ push\ngit switch main\ngit ___ pop"},
-  {"branche":"git","mot":"BISECT","code":"git ___ start\ngit ___ bad HEAD\ngit ___ good v1.0"},
   {"branche":"git","mot":"REBASE","code":"git ___ -i HEAD~3"},
   {"branche":"git","mot":"REFLOG","code":"$ git ___\na1b2c3 HEAD@{0}: commit: Panier"},
   {"branche":"git","mot":"REVERT","code":"git log --oneline\ngit ___ a1b2c3 --no-edit"},

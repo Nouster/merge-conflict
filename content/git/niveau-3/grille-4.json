@@ -4,7 +4,6 @@
   "title": "Signer et protéger",
   "branch": "feat/securite",
   "seed": 4,
-  "dense": true,
   "mystery": {
     "answer": "TAG",
     "clue": "Étiquette fixe sur un commit : signée, elle prouve que la version publiée est authentique.",
@@ -12,148 +11,230 @@
   },
   "words": [
     {
-      "answer": "SIGNATURE",
-      "clue": "`git log --show-___`",
-      "alt": [
-        "`git config log.show___ true`"
-      ],
-      "fact": "Sans elle, n'importe qui peut écrire `user.name` d'un collègue et commiter à sa place."
+      "answer": "MKTREE",
+      "clue": "`$ git ls-tree HEAD | git ___`",
+      "alt": ["`printf '100644 blob %s\\tx\\n' $h |\n  git ___`"],
+      "fact": "`git mktree` fabrique un arbre à partir d'une liste texte."
     },
     {
-      "answer": "SECRET",
-      "clue": "`gh ___ set API_KEY`",
-      "alt": [
-        "`run: deploy\nenv:\n  KEY: ${{ ___s.API_KEY }}`"
-      ],
-      "fact": "Une fois poussé, on considère qu'il est compromis : il faut le changer."
+      "answer": "WRITETREE",
+      "clue": "`$ git add app.js\n$ git ___\nd8329fc1cc93`",
+      "alt": ["`arbre=$(git ___)`"],
+      "fact": "`git write-tree` enregistre l'index sous forme d'arbre."
     },
     {
-      "answer": "FILTER",
-      "clue": "`git ___-repo --replace-text mdp.txt`",
-      "alt": [
-        "`git ___-repo --invert-paths\n  --path config/.env`"
-      ],
-      "fact": "Réécrire l'historique ne suffit pas après une fuite : un secret publié doit aussi être révoqué."
+      "answer": "SYMLINK",
+      "clue": "`$ git config core.___s false`",
+      "alt": ["`100644 blob … # fichier\n120000 blob … # ___`"],
+      "fact": "Le mode 120000 désigne un lien symbolique."
     },
     {
-      "answer": "PRECOMMIT",
-      "clue": "`$ ls .git/hooks\n___.sample  pre-push.sample`",
-      "alt": [
-        "`$ cat .___-config.yaml\nrepos:\n  - repo: local`"
-      ],
-      "fact": "`git commit --no-verify` le contourne : ce n'est donc pas une garantie, seulement un filet."
+      "answer": "ORPHAN",
+      "clue": "`$ git switch --___ gh-pages`",
+      "alt": ["`git checkout --___ neuve`"],
+      "fact": "Une branche orpheline démarre sans aucun parent."
     },
     {
-      "answer": "GPG",
-      "clue": "`git config ___.format ssh`",
-      "alt": [
-        "`$ git log --show-signature\n___: Signature made Mon Mar 2`"
-      ],
-      "fact": "La clé publique est déposée sur GitHub pour que les commits soient affichés « Verified »."
+      "answer": "BUNDLEURI",
+      "clue": "`git clone --___=$URL origine`",
+      "alt": ["`[transfer]\n  ___ = true`"],
+      "fact": "Le serveur peut proposer un paquet pré-calculé pour alléger un clone."
     },
     {
-      "answer": "VERIFIED",
-      "clue": "`\"verification\": {\n  \"___\": true,\n  \"reason\": \"valid\"\n}`",
-      "alt": [
-        "`\"___\": false,\n\"reason\": \"unsigned\"`"
-      ],
-      "fact": "Un commit signé par une clé non enregistrée apparaît comme « Unverified »."
+      "answer": "SIGNOFF",
+      "clue": "`git commit --___`",
+      "alt": ["`Signed-off-by: Lea # --___`"],
+      "fact": "Cette ligne atteste le droit de contribuer, elle ne signe rien."
     },
     {
-      "answer": "REMOTE",
-      "clue": "`git ___ set-url origin git@…`",
-      "alt": [
-        "`$ git ___ -v\norigin  git@… (fetch)`"
-      ],
-      "fact": "`origin` n'a rien de spécial : c'est seulement le nom que `git clone` donne au premier dépôt distant."
+      "answer": "ATTRIBUTES",
+      "clue": "`# .git/info/___\n*.png binary`",
+      "alt": ["`core.___File=~/.gitattr`"],
+      "fact": "Les attributs règlent fins de ligne, diff et fusion par motif."
     },
     {
-      "answer": "BLAME",
-      "clue": "`git ___ -L 3,3 app.yml`",
-      "alt": [
-        "`$ git ___ -s -L 1,1 app.yml\n9f8e7d 1) token: ghp_…`"
-      ],
-      "fact": "Il désigne le dernier commit qui a touché la ligne, pas forcément celui qui a introduit le problème."
+      "answer": "THIN",
+      "clue": "`git pack-objects --___ --stdout`",
+      "alt": ["`git push --___ origin main`"],
+      "fact": "Un paquet « thin » s'appuie sur des objets que le destinataire possède déjà."
     },
     {
-      "answer": "DEPLOYKEY",
-      "clue": "`gh repo ___ add ci.pub`",
-      "alt": [
-        "`gh repo ___ list`"
-      ],
-      "fact": "En lecture seule par défaut : on lui donne l'écriture seulement si c'est nécessaire."
+      "answer": "POINTER",
+      "clue": "`$ git lfs ___ --file=logo.psd\noid sha256:4d7a21\nsize 12345`",
+      "alt": ["`# Git suit un petit ___,\n# LFS garde le gros fichier`"],
+      "fact": "Le dépôt ne garde qu'un petit fichier texte à la place du gros binaire."
     },
     {
-      "answer": "RESTORE",
-      "clue": "`git ___ --staged .env`",
-      "alt": [
-        "`git ___ --source=HEAD~2 pom.xml`"
-      ],
-      "fact": "Apparu avec `switch` en 2019, il reprend une partie de ce que faisait `checkout`, devenu trop fourre-tout."
+      "answer": "ATOMIC",
+      "clue": "`$ git push --___ origin main v1.0`",
+      "alt": ["`git fetch --___ origin`"],
+      "fact": "Toutes les références sont mises à jour, ou aucune."
     },
     {
-      "answer": "TOKEN",
-      "clue": "`echo $___ | gh auth login\n  --with-___`",
-      "alt": [
-        "`Authorization: Bearer $GITHUB____`"
-      ],
-      "fact": "En CI, on utilise un jeton éphémère fourni par la plateforme plutôt qu'un jeton personnel."
+      "answer": "INPUTS",
+      "clue": "`on:\n  workflow_dispatch:\n    ___:\n      env: {}`",
+      "alt": ["`run: echo ${{ ___.env }}`"],
+      "fact": "Un lancement manuel peut demander des valeurs typées."
     },
     {
-      "answer": "SSH",
-      "clue": "`___-keygen -t ed25519`",
-      "alt": [
-        "`___ -T git@github.com`"
-      ],
-      "fact": "Une clé SSH peut aussi signer les commits, depuis Git 2.34."
+      "answer": "TOPO",
+      "clue": "`git log --___-order --graph`",
+      "alt": ["`git rev-list --___-order HEAD`"],
+      "fact": "L'ordre topologique n'intercale pas les branches par date."
     },
     {
-      "answer": "HTTPS",
-      "clue": "`git clone ___://github.com/a/b.git`",
-      "alt": [
-        "`git config --global\n  url.\"___://\".insteadOf git://`"
-      ],
-      "fact": "Un jeton saisi dans l'adresse (`https://TOKEN@...`) reste dans l'historique du terminal."
+      "answer": "SERVE",
+      "clue": "`git upload-pack # git ___`",
+      "alt": ["`npx ___ ./public`"],
+      "fact": "Côté serveur, `git http-backend` répond aux clones par HTTP."
     },
     {
-      "answer": "PROTECTION",
-      "clue": "`gh api\n  repos/o/r/branches/main/___`",
-      "alt": [
-        "`remote: error: GH006: Protected branch\nupdate failed\n$ gh api …/___`"
-      ],
-      "fact": "Appliquée aux administrateurs aussi, elle protège même contre une erreur de leur part."
+      "answer": "REWIND",
+      "clue": "`First, ___ing head to replay…`",
+      "alt": ["`git rebase main\n# ___ puis rejouer`"],
+      "fact": "Un rebase commence par revenir à la nouvelle base, puis rejoue les commits."
     },
     {
-      "answer": "CODEOWNERS",
-      "clue": "`$ cat .github/___\n*.sql  @equipe-data`",
-      "alt": [
-        "`git add .github/___`"
-      ],
-      "fact": "Les chemins sensibles (CI, déploiement) y figurent en premier."
+      "answer": "PIN",
+      "clue": "`$ gh issue ___ 12`",
+      "alt": ["`- uses: actions/checkout@8f4b7f8 # ___`"],
+      "fact": "Fixer une action à son SHA complet la met à l'abri d'un tag déplacé."
     },
     {
-      "answer": "CHECKS",
-      "clue": "`gh pr ___ --watch`",
-      "alt": [
-        "`$ gh pr ___\nAll ___ were successful`"
-      ],
-      "fact": "Un scan qui ne bloque rien finit ignoré : mieux vaut peu de règles, mais appliquées."
+      "answer": "CHERRYPICK",
+      "clue": "`$ git log -1 --format=%B\n(___ed from commit a1b2c3d)`",
+      "alt": ["`git config alias.cp ___`"],
+      "fact": "Le commit copié a un nouvel identifiant."
     },
     {
-      "answer": "STASH",
-      "clue": "`git ___ push -u\ngit switch main\ngit ___ pop`",
-      "alt": [
-        "`$ git ___ list\n___@{0}: WIP on main`"
-      ],
-      "fact": "Par défaut, il laisse de côté les fichiers non suivis : c'est le rôle de l'option `-u`."
+      "answer": "WITH",
+      "clue": "`- uses: actions/setup-node@v4\n  ___:\n    node-version: 22`",
+      "alt": ["`git log --___-mainline # ___:`"],
+      "fact": "La clé `with` passe des paramètres à une action."
     },
     {
-      "answer": "LEASE",
-      "clue": "`git push --force-with-___`",
-      "alt": [
-        "`git push --force-with-___=main:a1b2`"
-      ],
-      "fact": "Elle ne vérifie que ce que tu as vu : un `fetch` récent est indispensable."
+      "answer": "OCTOPUS",
+      "clue": "`$ git merge a b c\nMerge made by the '___' strategy.`",
+      "alt": ["`git merge -s ___ a b c`"],
+      "fact": "Cette fusion à plusieurs branches échoue dès qu'il faut résoudre à la main."
+    },
+    {
+      "answer": "REBASE",
+      "clue": "`git ___ -i --autosquash main`",
+      "alt": ["`git pull --___=merges`"],
+      "fact": "`--rebase-merges` conserve la forme des branches rejouées."
+    },
+    {
+      "answer": "GC",
+      "clue": "`git ___ --aggressive --prune=now`",
+      "alt": ["`git config ___.auto 0`"],
+      "fact": "Git lance ce ménage de lui-même quand les objets isolés s'accumulent."
+    },
+    {
+      "answer": "SOURCE",
+      "clue": "`git log --all --___ --oneline`",
+      "alt": ["`git restore --___=HEAD~2 app.js`"],
+      "fact": "L'option `--source` choisit l'arbre d'où restaurer un fichier."
+    },
+    {
+      "answer": "NEEDS",
+      "clue": "`deploy:\n  ___: [build, test]`",
+      "alt": ["`${{ ___.build.outputs.tag }}`"],
+      "fact": "Sans cette clé, les jobs s'exécutent en parallèle."
+    },
+    {
+      "answer": "PICK",
+      "clue": "`___ a1b2c3d Ajoute le panier\nsquash d4e5f6a Corrige`",
+      "alt": ["`git rebase -i main # « ___ »`"],
+      "fact": "Supprimer la ligne d'un commit dans la liste le retire."
+    },
+    {
+      "answer": "DROP",
+      "clue": "`pick a1b2 Panier\n___ 9f8e Traces de debug`",
+      "alt": ["`git stash ___ stash@{1}`"],
+      "fact": "Un commit retiré ainsi reste dans le reflog."
+    },
+    {
+      "answer": "PREPUSH",
+      "clue": "`# .git/hooks/___\nnpm test || exit 1`",
+      "alt": ["`git config hooks.___ 1`"],
+      "fact": "Le hook `pre-push` s'exécute après le contrôle du distant, avant l'envoi."
+    },
+    {
+      "answer": "ASSIGN",
+      "clue": "`/___ @lea\n/label ~bug`",
+      "alt": ["`gh issue edit 3 --add-___ee @me`"],
+      "fact": "Les actions rapides de GitLab s'écrivent dans un commentaire."
+    },
+    {
+      "answer": "ONLY",
+      "clue": "`job:\n  ___:\n    - main`",
+      "alt": ["`git log --author-date-order\ngit push --force-with-lease # ___`"],
+      "fact": "Sur GitLab, `rules` remplace désormais `only` et `except`."
+    },
+    {
+      "answer": "ADMIN",
+      "clue": "`gh pr merge 12 --___`",
+      "alt": ["`\"permission\": \"___\"`"],
+      "fact": "L'option `--admin` passe outre les règles, pour qui en a le droit."
+    },
+    {
+      "answer": "NOREF",
+      "clue": "`git update-ref --___-deref HEAD $h`",
+      "alt": ["`GIT_TRACE=1  # ___ = sans référence`"],
+      "fact": "`--no-deref` écrit dans la référence symbolique elle-même."
+    },
+    {
+      "answer": "FIX",
+      "clue": "`git bisect terms --term-old=___ed`",
+      "alt": ["`git commit -m \"___: total négatif\"`"],
+      "fact": "Le type `fix` fait monter le numéro de correctif."
+    },
+    {
+      "answer": "OVERLAY",
+      "clue": "`git checkout --no-___ v1 -- src`",
+      "alt": ["`git config checkout.___Mode false`"],
+      "fact": "En mode « no-overlay », les fichiers absents de la source sont retirés."
+    },
+    {
+      "answer": "PACKFILE",
+      "clue": "`error: ___ pack-a1b2.pack\n  does not match index`",
+      "alt": ["`.git/objects/pack/*.pack # ___`"],
+      "fact": "Un paquet regroupe des objets compressés, accompagné d'un index."
     }
+  ],
+  "layout": [
+    "6 6 down MKTREE",
+    "11 2 across WRITETREE",
+    "7 0 across SYMLINK",
+    "0 3 down ORPHAN",
+    "4 8 down BUNDLEURI",
+    "7 0 down SIGNOFF",
+    "4 3 across ATTRIBUTES",
+    "11 5 down THIN",
+    "0 10 down POINTER",
+    "0 1 across ATOMIC",
+    "0 5 down INPUTS",
+    "15 8 down TOPO",
+    "9 3 down SERVE",
+    "13 2 across REWIND",
+    "0 10 across PIN",
+    "9 10 down CHERRYPICK",
+    "3 0 across WITH",
+    "15 6 across OCTOPUS",
+    "13 2 down REBASE",
+    "9 0 across GC",
+    "9 3 across SOURCE",
+    "0 12 down NEEDS",
+    "17 8 across PICK",
+    "13 9 across DROP",
+    "10 12 down PREPUSH",
+    "0 1 down ASSIGN",
+    "15 6 down ONLY",
+    "16 2 across ADMIN",
+    "6 8 across NOREF",
+    "6 12 down FIX",
+    "18 0 across OVERLAY",
+    "2 5 across PACKFILE"
   ]
 }
