@@ -4,112 +4,77 @@
   "title": "API REST",
   "branch": "feat/api",
   "seed": 16,
-  "dense": true,
   "mystery": {
     "answer": "STATELESS",
-    "clue": "Principe REST : le serveur ne garde rien entre deux appels, chacun se suffit.",
-    "fact": "C'est ce qui permet d'ajouter des serveurs derrière un répartiteur de charge : n'importe lequel peut répondre."
+    "clue": "Se dit d'un serveur qui ne garde rien entre deux requêtes : chacune est autonome",
+    "fact": "REST impose cette propriété : chaque requête doit contenir toutes les informations nécessaires à son traitement."
   },
   "words": [
-    {
-      "answer": "REST",
-      "clue": "Style d'API : l'URL désigne une chose, la méthode HTTP dit quoi en faire.",
-      "alt": ["`GET /livres/42` plutôt que `POST /getLivre?id=42` : c'est le style ___."],
-      "fact": "Roy Fielding l'a décrit en 2000 dans sa thèse ; il était aussi l'un des auteurs de la norme HTTP/1.1."
-    },
-    {
-      "answer": "RESSOURCE",
-      "clue": "Ce que nomme une URL dans une API REST : un livre, une commande, un client…",
-      "alt": ["Dans `/clients/7`, le client numéro 7 en est une."],
-      "fact": "On la nomme avec un nom au pluriel, jamais un verbe : /commandes, pas /creerCommande."
-    },
-    {
-      "answer": "ENDPOINT",
-      "clue": "Couple méthode + URL qu'une API accepte, comme `DELETE /paniers/{id}`.",
-      "alt": ["La documentation d'une API les liste un par un, méthode et chemin."],
-      "fact": "Même URL, autre méthode : GET /livres et POST /livres sont deux points d'entrée différents."
-    },
-    {
-      "answer": "CRUD",
-      "clue": "Les quatre opérations de base sur des données : créer, lire, modifier, supprimer.",
-      "alt": ["Create, Read, Update, Delete : l'acronyme."],
-      "fact": "L'acronyme vient des bases de données des années 1980, bien avant les API web."
-    },
-    {
-      "answer": "PUT",
-      "confusion": {"with": "PATCH", "hint": "Ici, on remplace la ressource entière : un champ absent est effacé."},
-      "clue": "Remplacer une ressource entière par la version envoyée, même les champs absents.",
-      "alt": ["`___ /profils/7` avec le profil complet : un champ oublié est effacé."],
-      "fact": "Envoyée deux fois, elle donne le même résultat : un client peut la réessayer sans crainte."
-    },
-    {
-      "answer": "PATCH",
-      "confusion": {"with": "PUT", "hint": "Ici, on ne change que les champs envoyés."},
-      "clue": "Modifier seulement les champs envoyés d'une ressource, sans tout renvoyer.",
-      "alt": ["`___ /profils/7` avec `{\"ville\": \"Lyon\"}` : seule la ville change."],
-      "fact": "Cette méthode n'est arrivée qu'en 2010 (RFC 5789) : avant, on détournait PUT ou POST."
-    },
-    {
-      "answer": "DELETE",
-      "clue": "Méthode HTTP qui supprime une ressource ; la rejouer ne change plus rien.",
-      "alt": ["`___ /commandes/42`, puis la réponse `204 No Content`."],
-      "fact": "Une seconde suppression peut renvoyer 404 : le code change, mais l'état du serveur reste le même."
-    },
-    {
-      "answer": "IDEMPOTENT",
-      "clue": "Se dit d'un appel qui, répété, laisse le serveur dans le même état qu'une fois.",
-      "alt": ["GET, PUT et DELETE le sont ; POST ne l'est pas."],
-      "fact": "En maths, une opération l'est si f(f(x)) = f(x) : la valeur absolue, par exemple."
-    },
-    {
-      "answer": "QUERY",
-      "clue": "Partie d'URL après le « ? » qui filtre ou trie une liste : `?ville=Lyon`.",
-      "alt": ["`/livres?auteur=Hugo` : ce qui suit le point d'interrogation, la ___ string."],
-      "fact": "Les paires y sont séparées par & ; un espace s'y écrit %20 ou +."
-    },
-    {
-      "answer": "PAGINATION",
-      "clue": "Découper une longue liste en morceaux, par exemple 20 éléments à la fois.",
-      "alt": ["`?page=3&taille=20` : on demande le troisième morceau de la liste."],
-      "fact": "Avec des numéros de page, un ajout pendant la lecture décale tout : un curseur évite les doublons."
-    },
-    {
-      "answer": "COOKIE",
-      "confusion": {"with": "SESSION", "hint": "Ici, c'est le navigateur qui garde le texte et le renvoie."},
-      "clue": "Petit texte gardé par le navigateur et renvoyé tout seul au même site.",
-      "alt": ["Il arrive par l'en-tête `Set-___` et repart à chaque appel."],
-      "fact": "Netscape l'a ajouté au Web en 1994 pour retenir un panier d'achat entre deux pages."
-    },
-    {
-      "answer": "SESSION",
-      "confusion": {"with": "COOKIE", "hint": "Ici, c'est le serveur qui garde les données."},
-      "clue": "Données d'un utilisateur gardées côté serveur ; le client n'en a que l'identifiant.",
-      "alt": ["Le panier gardé côté serveur pendant ta visite, retrouvé grâce à un identifiant."],
-      "fact": "Gardée en mémoire, elle n'existe que sur un serveur : avec plusieurs serveurs, il faut la partager."
-    },
-    {
-      "answer": "REDIRECTION",
-      "clue": "Réponse 3xx qui envoie le client vers une autre URL, donnée dans `Location`.",
-      "alt": ["L'ancienne adresse d'un site renvoie un 301 vers la nouvelle."],
-      "fact": "301 est définitive et gardée en cache par le navigateur ; 302 est temporaire : se tromper coûte cher."
-    },
-    {
-      "answer": "OPENAPI",
-      "clue": "Fichier qui décrit tous les points d'entrée d'une API ; on en génère doc et clients.",
-      "alt": ["Anciennement Swagger : le contrat d'une API, en YAML ou en JSON."],
-      "fact": "La spécification s'appelait Swagger jusqu'en 2016 ; le nom reste pour des outils comme Swagger UI."
-    },
-    {
-      "answer": "SERIALISER",
-      "clue": "Transformer un objet en texte, souvent du JSON, pour l'envoyer sur le réseau.",
-      "alt": ["Passer de l'objet Java au JSON ; l'inverse se dit désérialiser."],
-      "fact": "Avec Jackson (Spring), un champ privé sans getter ni annotation n'apparaît pas dans le JSON."
-    },
-    {
-      "answer": "VERSIONING",
-      "clue": "Faire vivre l'ancien contrat d'API à côté du nouveau : `/v1/`, `/v2/`.",
-      "alt": ["Ce qui évite de casser les clients existants lors d'un changement incompatible."],
-      "fact": "Ajouter un champ ne casse en général personne ; en renommer ou en supprimer un, si : c'est là qu'une v2 sert."
-    }
+    {"answer": "OPENAPI", "clue": "Standard de description d'API REST en YAML ou JSON, né du projet Swagger", "alt": ["Document qui décrit routes, paramètres et réponses, lisible par des outils de génération"], "fact": "Avant d'être confié à la Linux Foundation, le standard s'appelait Swagger."},
+    {"answer": "MOCK", "clue": "Doublure de test qui imite un service et vérifie les appels qu'il reçoit", "alt": ["Simulation d'une API renvoyant des réponses fixes, sans vrai serveur derrière"], "fact": "En tests, un objet qui vérifie les appels reçus se distingue d'un simple objet qui renvoie une valeur fixe."},
+    {"answer": "FIELDS", "clue": "Propriétés d'une ressource qu'une requête peut limiter pour alléger la réponse", "alt": ["Attributs d'un enregistrement, lus ou écrits un à un (au pluriel)"], "fact": "Demander seulement certaines propriétés d'une ressource s'appelle une réponse partielle."},
+    {"answer": "UNIFORM", "clue": "Contrainte REST : une interface commune à toutes les ressources, quel que soit leur type", "alt": ["Principe de Roy Fielding : mêmes verbes et mêmes formats partout"], "fact": "Roy Fielding a défini les contraintes de REST dans sa thèse, publiée en 2000."},
+    {"answer": "REPLACE", "clue": "Mise à jour qui écrase toute la ressource par la nouvelle version, par opposition à PATCH", "alt": ["Ce que fait PUT : la représentation envoyée remplace l'ancienne en entier"], "fact": "Une requête PUT répétée donne le même résultat : elle est idempotente."},
+    {"answer": "BASIC", "clue": "Schéma d'authentification HTTP qui envoie identifiant et mot de passe encodés en base64", "alt": ["Méthode la plus simple d'authentification HTTP, à n'utiliser qu'en HTTPS"], "fact": "Le base64 est un encodage réversible, pas un chiffrement : il ne protège rien."},
+    {"answer": "GRANT", "clue": "En OAuth 2.0, flux qui permet à un client d'obtenir un jeton d'accès", "alt": ["Type d'autorisation, comme le code d'autorisation ou les identifiants client"], "fact": "OAuth 2.0 est standardisé dans la RFC 6749, publiée en 2012."},
+    {"answer": "ERRORCODE", "clue": "Identifiant lisible par machine d'une erreur métier, distinct du statut HTTP", "alt": ["Code du corps de réponse, ex. « USER_NOT_FOUND », qui précise la cause"], "fact": "Un même statut 400 peut cacher plusieurs causes : seul un code métier les distingue."},
+    {"answer": "ROUTING", "clue": "Association d'une URL et d'une méthode HTTP au code qui la traite", "alt": ["Ce que fait `app.get('/users', …)` dans Express"], "fact": "Le même principe d'aiguillage existe au niveau réseau, où un routeur choisit le prochain saut d'un paquet."},
+    {"answer": "PAGEABLE", "clue": "Se dit d'une liste découpable en lots demandés successivement (« paginable »)", "alt": ["Dans Spring, l'interface qui porte le numéro de lot demandé et sa taille"], "fact": "Avec un décalage (offset) élevé, la base doit parcourir toutes les lignes précédentes : les grands numéros sont lents."},
+    {"answer": "OPTIONS", "clue": "Méthode HTTP qui demande les verbes acceptés par une ressource, avant certaines requêtes", "alt": ["Sa réponse contient souvent l'en-tête Allow listant les méthodes autorisées"], "fact": "Le navigateur envoie seul une requête préalable avant certaines requêtes inter-origines : le préflight CORS."},
+    {"answer": "CRUD", "clue": "Acronyme des quatre opérations de base sur les données : créer, lire, modifier, supprimer", "alt": ["Correspond à POST, GET, PUT et DELETE en HTTP, ou à leurs équivalents SQL"], "fact": "Les quatre opérations restent le socle de la plupart des ORM et des bases de données."},
+    {"answer": "READ", "clue": "Opération CRUD de lecture, qui correspond à la méthode GET en HTTP", "alt": ["Le « R » de CRUD : consulter une donnée sans la modifier"], "fact": "Le sigle CRUD décrit les quatre opérations de base sur les données : créer, lire, modifier, supprimer."},
+    {"answer": "AVRO", "clue": "Format binaire compact d'Apache, qui décrit ses données par un schéma JSON", "alt": ["Très répandu dans les flux de messages, comme ceux de Kafka"], "fact": "Un fichier Avro embarque son schéma : on peut le relire même si le code a changé."},
+    {"answer": "DTO", "clue": "Objet sans logique métier qui transporte des données entre couches ou sur le réseau", "alt": ["Forme de la réponse JSON, distincte de l'entité stockée en base"], "fact": "Martin Fowler a décrit ce motif en 2002 pour limiter les appels distants coûteux."},
+    {"answer": "RPC", "clue": "Appel de fonction exécuté sur une autre machine, comme s'il était local", "alt": ["Les frameworks modernes fondés sur HTTP/2 et Protocol Buffers en sont une évolution"], "fact": "NFS s'appuie historiquement sur ONC RPC, un mécanisme d'appel distant né dans les années 1980."},
+    {"answer": "MIDDLEWARE", "clue": "Code intercalé entre la requête reçue et le traitement final, pour les logs ou l'auth", "alt": ["Dans Express, chaque appel de `app.use()` en ajoute un à la chaîne"], "fact": "Dans Express, un middleware appelle next() pour passer la main au suivant."},
+    {"answer": "TRACEID", "clue": "Identifiant unique propagé de service en service pour suivre une requête distribuée", "alt": ["Repris dans les journaux de chaque service traversé pour relier les événements"], "fact": "Le W3C a normalisé un en-tête standard pour transmettre cet identifiant entre services."},
+    {"answer": "REALM", "clue": "Nom de la zone protégée, annoncé dans l'en-tête WWW-Authenticate", "alt": ["Texte affiché par le navigateur dans sa fenêtre de connexion HTTP"], "fact": "Le navigateur affiche ce texte dans sa fenêtre de connexion : l'utilisateur voit quelle zone il déverrouille."},
+    {"answer": "NOUN", "clue": "En REST, une URL doit désigner une ressource par un nom, pas par une action", "alt": ["Dans /users/42, « users » est le nom de la collection, pas un verbe"], "fact": "Certaines API Google gèrent les actions non CRUD par un suffixe comme `:cancel` ajouté à l'URL."},
+    {"answer": "SOAP", "clue": "Protocole d'échange en XML très structuré, décrit par un WSDL, opposé à REST", "alt": ["Protocole des services web des années 2000, à enveloppe XML"], "fact": "Ce protocole a été conçu à la fin des années 1990 par Microsoft, DevelopMentor et UserLand."},
+    {"answer": "WSDL", "clue": "Document XML qui décrit les opérations et messages d'un service SOAP", "alt": ["Contrat XML que des outils lisent pour générer le code client"], "fact": "Un outil peut générer un client complet à partir d'un fichier WSDL."},
+    {"answer": "CLAIM", "clue": "Information affirmée dans un jeton JWT, comme son sujet (sub) ou son expiration (exp)", "alt": ["Paire nom-valeur de la charge utile d'un jeton signé"], "fact": "Les champs enregistrés comme exp ou iss sont normalisés par la RFC 7519."},
+    {"answer": "EXPAND", "clue": "Demander les ressources liées directement dans la réponse, au lieu d'appels séparés", "alt": ["Joindre une relation à la réponse, comme le font $select ou $filter pour les champs"], "fact": "Dans OData, un paramètre dédié ramène les entités liées en une seule requête."},
+    {"answer": "UPSERT", "clue": "Insérer une ligne, ou la modifier si elle existe déjà, en une seule opération", "alt": ["Mélange d'Update et d'Insert, parfois exposé via une méthode PUT"], "fact": "PostgreSQL propose INSERT ... ON CONFLICT DO UPDATE pour insérer ou modifier en une requête."},
+    {"answer": "CURSOR", "clue": "Jeton opaque qui marque l'emplacement de la page suivante, sans numéro de page", "alt": ["Pagination stable même si des lignes sont ajoutées entre deux requêtes"], "fact": "Une pagination par curseur reste plus stable que l'offset quand les données changent entre deux appels."},
+    {"answer": "SAFE", "clue": "Qualifie une méthode HTTP qui ne modifie pas l'état du serveur, comme GET", "alt": ["Propriété des méthodes en lecture seule, qu'on peut rejouer sans risque"], "fact": "Toute méthode sûre est idempotente, mais PUT l'est sans être sûre."},
+    {"answer": "NOTICE", "clue": "Avis non bloquant joint à une réponse, comme une annonce de fin de vie d'API", "alt": ["Information qui n'empêche pas le traitement, mais prévient le client"], "fact": "L'en-tête Sunset, défini dans la RFC 8594, annonce la date de retrait d'une ressource."},
+    {"answer": "CONTRACT", "clue": "Accord formel entre client et serveur, souvent écrit en OpenAPI ou WSDL", "alt": ["Description lisible par des outils pour générer clients, tests et documentation"], "fact": "Dans les tests « consumer-driven », chaque client écrit les attentes que le serveur doit respecter."},
+    {"answer": "PATCH", "clue": "Méthode HTTP de modification partielle, qui n'envoie que les champs à changer", "alt": ["Contrairement à PUT, elle ne remplace pas toute la ressource"], "fact": "Selon la RFC 5789, la méthode de modification partielle n'est ni sûre ni idempotente."},
+    {"answer": "ODATA", "clue": "Protocole REST normalisé par l'OASIS, avec des options comme $filter et $select", "alt": ["Protocole REST lancé par Microsoft, avec une syntaxe d'URL standardisée"], "fact": "OData a d'abord été lancé par Microsoft, avant d'être normalisé par l'OASIS."},
+    {"answer": "AUDIENCE", "clue": "Champ d'un jeton JWT qui désigne le serveur censé l'accepter", "alt": ["Valeur que le serveur vérifie lors de la validation du jeton"], "fact": "Un serveur doit refuser un jeton signé dont le destinataire ne le concerne pas."}
+  ],
+  "layout": [
+    "4 1 down OPENAPI",
+    "4 0 across MOCK",
+    "4 9 down FIELDS",
+    "4 6 across UNIFORM",
+    "11 6 across REPLACE",
+    "16 8 across BASIC",
+    "13 8 across GRANT",
+    "6 1 across ERRORCODE",
+    "2 6 across ROUTING",
+    "11 8 down PAGEABLE",
+    "9 0 across OPTIONS",
+    "0 0 across CRUD",
+    "8 6 across READ",
+    "2 0 across AVRO",
+    "0 3 down DTO",
+    "2 2 down RPC",
+    "8 3 down MIDDLEWARE",
+    "11 0 down TRACEID",
+    "12 0 across REALM",
+    "1 7 down NOUN",
+    "9 9 across SOAP",
+    "13 5 down WSDL",
+    "0 0 down CLAIM",
+    "15 0 across EXPAND",
+    "8 12 down UPSERT",
+    "6 6 down CURSOR",
+    "14 5 across SAFE",
+    "13 11 down NOTICE",
+    "0 11 down CONTRACT",
+    "0 8 across PATCH",
+    "9 10 down ODATA",
+    "18 4 across AUDIENCE"
   ]
 }

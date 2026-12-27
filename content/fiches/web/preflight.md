@@ -2,7 +2,7 @@
 mot: PREFLIGHT
 titre: Preflight
 niveau: 3
-voir_aussi: [CORS, ACCEPT, MIME]
+voir_aussi: [CORS, ACCEPT]
 docs:
   - titre: MDN – Requête de pré-vérification (glossaire)
     url: https://developer.mozilla.org/fr/docs/Glossary/Preflight_request

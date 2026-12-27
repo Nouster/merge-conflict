@@ -2,7 +2,7 @@
 mot: PERFORMANCE
 titre: Performance web
 niveau: 3
-voir_aussi: [VITALS, POIDS, CHARGEMENT]
+voir_aussi: [VITALS]
 docs:
   - titre: MDN – Performance web
     url: https://developer.mozilla.org/fr/docs/Web/Performance

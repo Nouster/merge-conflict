@@ -1,8 +1,8 @@
 ---
 mot: REST
 titre: REST
-niveau: 2
-voir_aussi: [RESSOURCE, ENDPOINT, STATELESS, HATEOAS]
+niveau: 1
+voir_aussi: [STATELESS, HATEOAS]
 docs:
   - titre: MDN – REST (glossaire)
     url: https://developer.mozilla.org/fr/docs/Glossary/REST

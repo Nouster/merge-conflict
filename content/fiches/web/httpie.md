@@ -2,7 +2,7 @@
 mot: HTTPIE
 titre: HTTPie
 niveau: 3
-voir_aussi: [CURL, POSTMAN, JSON]
+voir_aussi: [POSTMAN, JSON]
 docs:
   - titre: HTTPie – Documentation
     url: https://httpie.io/docs/cli
