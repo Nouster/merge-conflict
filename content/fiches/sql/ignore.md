@@ -2,7 +2,7 @@
 mot: IGNORE
 titre: INSERT OR IGNORE
 niveau: 2
-voir_aussi: [UPSERT, UNIQUE, DOUBLON]
+voir_aussi: [UPSERT, UNIQUE]
 docs:
   - titre: Documentation SQLite – ON CONFLICT
     url: https://www.sqlite.org/lang_conflict.html

@@ -5,236 +5,432 @@
   "grid": 2,
   "title": "Regrouper et calculer",
   "branch": "feat/totaux",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 10,
+  "height": 19,
   "mystery": {
-    "answer": "AGREGAT",
-    "clue": "`COUNT`, `SUM`, `AVG`, `MIN` ou `MAX` : une fonction qui résume plusieurs lignes.",
-    "fact": "Avec `GROUP BY`, on en obtient un par groupe au lieu d'un seul pour tout le résultat.",
+    "answer": "GROUPING",
+    "clue": "En anglais, le rassemblement des lignes pour calculer par paquet.",
+    "fact": "La fonction du même nom distingue les lignes de sous-total des vrais NULL.",
     "cells": [
       [
-        7,
+        4,
+        5
+      ],
+      [
+        17,
+        6
+      ],
+      [
+        10,
         0
       ],
       [
-        7,
-        7
-      ],
-      [
-        3,
+        11,
         12
       ],
       [
-        3,
-        4
-      ],
-      [
-        2,
-        0
-      ],
-      [
         9,
+        5
+      ],
+      [
+        6,
         10
       ],
       [
-        8,
-        4
+        2,
+        9
+      ],
+      [
+        7,
+        2
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 3,
-      "answer": "NULLIF",
-      "clue": "`___(stock, 0)` : renvoie `NULL` si le stock vaut 0, sinon le stock.",
+      "col": 5,
+      "answer": "DECODE",
+      "clue": "Fonction Oracle qui compare une valeur à une liste de cas.",
       "alt": [
-        "Fonction qui transforme une valeur précise en absence de valeur."
+        "`___(code, 'F', 'Femme', 'H', 'Homme')`"
       ],
-      "fact": "`total / NULLIF(nb, 0)` évite la division par zéro : le résultat devient vide."
+      "fact": "Contrairement à CASE, elle considère deux NULL comme égaux."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "CUBE",
+      "clue": "Regroupement qui calcule les sous-totaux de toutes les combinaisons.",
+      "alt": [
+        "`GROUP BY ___(ville, annee)`"
+      ],
+      "fact": "ROLLUP, lui, ne suit qu'une hiérarchie, de gauche à droite."
     },
     {
       "number": 5,
       "dir": "across",
       "row": 2,
-      "col": 0,
-      "answer": "GROUP",
-      "clue": "`___ BY ville` : rassemble les lignes qui ont la même ville, un résultat par ville.",
+      "col": 7,
+      "answer": "IFNULL",
+      "clue": "Remplace un NULL, dans MySQL et SQLite, avec deux arguments.",
       "alt": [
-        "Avec `BY`, mot-clé qui forme des paquets de lignes pour calculer un total par paquet."
+        "`SELECT ___(remise, 0);`"
       ],
-      "fact": "Toute colonne du `SELECT` doit y figurer, ou être dans une fonction comme `SUM`."
+      "fact": "COALESCE est la version standard de ce remplacement."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "MATERIAL",
+      "clue": "Adjectif anglais d'une vue dont le résultat est stocké sur disque.",
+      "alt": [
+        "`CREATE ___IZED VIEW v AS …`"
+      ],
+      "fact": "Ses données restent figées jusqu'au prochain REFRESH."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 4,
+      "row": 5,
       "col": 0,
-      "answer": "SUM",
-      "clue": "`SELECT ville, ___(montant) FROM vente GROUP BY ville` : un total par ville.",
+      "answer": "DML",
+      "clue": "Famille des commandes qui changent les lignes, à distinguer du DDL.",
       "alt": [
-        "Fonction qui additionne une colonne, pour tout le résultat ou pour chaque groupe."
+        "`INSERT`, `UPDATE`, `DELETE`."
       ],
-      "fact": "Avec `CASE` dedans, elle compte sous condition : `SUM(CASE WHEN paye THEN 1 ELSE 0 END)`."
+      "fact": "Certains classent aussi SELECT dans cette famille, d'autres à part."
     },
     {
-      "number": 9,
+      "number": 8,
       "dir": "across",
-      "row": 4,
+      "row": 5,
       "col": 4,
-      "answer": "REPLACE",
-      "clue": "`___(tel, ' ', '')` : enlève tous les espaces d'un numéro.",
+      "answer": "SNAPSHOT",
+      "clue": "Vue figée des données telles qu'elles étaient à un instant donné.",
       "alt": [
-        "Fonction qui remplace chaque occurrence d'un texte par un autre."
+        "`SET TRANSACTION ___ '00000003-1';`"
       ],
-      "fact": "Elle respecte la casse : chercher 'a' ne touche pas aux 'A'."
+      "fact": "Le MVCC s'en sert pour que les lecteurs ne bloquent pas les écrivains."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "ONE",
+      "clue": "Côté d'une relation où la clé n'apparaît qu'une fois, face à plusieurs.",
+      "alt": [
+        "`___-to-many`"
+      ],
+      "fact": "La clé étrangère se place de l'autre côté de cette relation."
     },
     {
       "number": 11,
       "dir": "across",
-      "row": 6,
-      "col": 0,
-      "answer": "CONCATENATION",
-      "clue": "`prenom || ' ' || nom` : coller des textes bout à bout.",
+      "row": 7,
+      "col": 4,
+      "answer": "CONTAINER",
+      "clue": "Processus isolé avec ses fichiers, dans lequel on lance une base de test.",
       "alt": [
-        "Opération qui assemble deux chaînes en une seule, avec `||` en SQL."
+        "Testcontainers : `new PostgreSQL___<>()`"
       ],
-      "fact": "Si un des morceaux est `NULL`, tout le résultat devient `NULL`."
+      "fact": "Sans volume, les données disparaissent quand on le supprime."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 8,
-      "col": 0,
-      "answer": "SUBSTR",
-      "clue": "`___(code, 1, 2)` : les deux premiers caractères d'un texte.",
+      "row": 9,
+      "col": 2,
+      "answer": "PREPARE",
+      "clue": "Fait analyser une requête une fois pour l'exécuter ensuite avec des valeurs.",
       "alt": [
-        "Fonction qui extrait un morceau de texte à partir d'une position et d'une longueur."
+        "`___ p AS SELECT * FROM t WHERE id=$1;`"
       ],
-      "fact": "En SQL, la première position vaut 1, pas 0 comme dans beaucoup de langages."
+      "fact": "La préparation disparaît à la fin de la session."
     },
     {
-      "number": 15,
+      "number": 18,
       "dir": "across",
-      "row": 9,
-      "col": 9,
-      "answer": "MAX",
-      "clue": "`SELECT client, ___(date) ... GROUP BY client` : la dernière commande de chacun.",
+      "row": 11,
+      "col": 6,
+      "answer": "CASE",
+      "clue": "Le « si… alors… sinon » de SQL, à l'intérieur d'une requête.",
       "alt": [
-        "Fonction qui renvoie la plus grande valeur, du résultat ou de chaque groupe."
+        "`___ WHEN n = 0 THEN 'vide' END`"
       ],
-      "fact": "Pour la ligne entière qui contient cette valeur, il faut une sous-requête ou une jointure."
+      "fact": "Les branches sont testées dans l'ordre et la première vraie gagne."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "NULLIF",
+      "clue": "Renvoie NULL si les deux valeurs sont égales, sinon la première.",
+      "alt": [
+        "`SELECT a / ___(b, 0);`"
+      ],
+      "fact": "C'est la parade classique à la division par zéro."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 9,
+      "answer": "TEMP",
+      "clue": "Abréviation qui rend une table limitée à la session.",
+      "alt": [
+        "`CREATE ___ TABLE brouillon (…);`"
+      ],
+      "fact": "La table est supprimée toute seule à la fin de la session."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 5,
+      "answer": "LOADDATA",
+      "clue": "Nom collé de la commande MySQL qui charge vite un fichier CSV.",
+      "alt": [
+        "`___ INFILE 'f.csv'` (sans espace)"
+      ],
+      "fact": "Le serveur limite par sécurité les dossiers depuis lesquels on peut lire."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "FORMAT",
+      "clue": "Fonction PostgreSQL qui compose un texte à partir d'un gabarit.",
+      "alt": [
+        "`___('SELECT * FROM %I', tbl)`"
+      ],
+      "fact": "Son marqueur %I protège un nom de table, %L une valeur."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 17,
+      "col": 3,
+      "answer": "CORRELATED",
+      "clue": "Sous-requête qui cite une colonne de la requête englobante.",
+      "alt": [
+        "`EXISTS (… WHERE c.id = o.client_id)` : ___."
+      ],
+      "fact": "Elle est en principe réévaluée pour chaque ligne, sauf si l'optimiseur la réécrit."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "BULK",
+      "clue": "Mode de chargement massif, par opposition au ligne à ligne.",
+      "alt": [
+        "SQL Server : `___ INSERT t FROM 'f.csv';`"
+      ],
+      "fact": "Couper index et contraintes pendant le chargement peut l'accélérer beaucoup."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 0,
-      "answer": "AVG",
-      "clue": "`SELECT classe, ___(note) ... GROUP BY classe` : une moyenne par classe.",
+      "col": 5,
+      "answer": "DESIGN",
+      "clue": "En anglais, la conception d'un schéma avant de coder.",
       "alt": [
-        "Fonction qui calcule une moyenne ; les valeurs vides n'y comptent pas."
+        "Database ___ : tables, clés, liens."
       ],
-      "fact": "Une note `NULL` n'est pas un zéro : elle ne compte ni au total ni dans le nombre."
+      "fact": "Une erreur à ce stade coûte bien plus cher à corriger en production."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "answer": "CEIL",
+      "clue": "Arrondit à l'entier supérieur.",
+      "alt": [
+        "`SELECT ___(total / 20.0);`"
+      ],
+      "fact": "Très utile pour calculer le nombre de pages d'un résultat."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 4,
-      "answer": "UPPER",
-      "clue": "`___('ada')` renvoie `'ADA'` : passe un texte en majuscules.",
+      "col": 10,
+      "answer": "EQUIJOIN",
+      "clue": "Jointure dont la condition est une simple égalité.",
       "alt": [
-        "Fonction qui met toutes les lettres en capitales ; `LOWER` fait l'inverse."
+        "`ON a.id = b.a_id` : une ___."
       ],
-      "fact": "Comparer `UPPER(nom) = 'DUPONT'` trouve Dupont quelle que soit la casse saisie."
+      "fact": "Elle peut profiter d'une jointure par hachage, pas les conditions d'inégalité."
     },
     {
       "number": 4,
       "dir": "down",
       "row": 1,
-      "col": 10,
-      "answer": "TYPE",
-      "clue": "`CAST(x AS INTEGER)` change celui d'une valeur : texte, entier, réel…",
+      "col": 2,
+      "answer": "CATALOG",
+      "clue": "Tables système qui décrivent les objets de la base elle-même.",
       "alt": [
-        "Ce que l'on donne après `AS` dans une conversion : `INTEGER`, `TEXT`, `REAL`."
+        "`SELECT relname FROM pg____.pg_class;`"
       ],
-      "fact": "Le mauvais choisi trie mal : en texte, '10' passe avant '9'."
+      "fact": "La vue standard information_schema en offre une version portable."
     },
     {
       "number": 6,
       "dir": "down",
       "row": 3,
-      "col": 12,
-      "answer": "ROUND",
-      "clue": "`___(AVG(note), 1)` : une moyenne affichée avec une seule décimale.",
+      "col": 0,
+      "answer": "MODEL",
+      "clue": "En anglais, la représentation des données et de leurs liens.",
       "alt": [
-        "Fonction qui arrondit, souvent posée autour d'une moyenne ou d'un calcul."
+        "Entity-relationship ___."
       ],
-      "fact": "On arrondit à l'affichage, pas avant le calcul : sinon les erreurs s'additionnent."
+      "fact": "Le schéma physique en est la traduction dans une base précise."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 4,
-      "col": 2,
-      "answer": "MIN",
-      "clue": "Avec `GROUP BY rayon`, `___(prix)` donne le produit le moins cher de chaque rayon.",
+      "row": 5,
+      "col": 4,
+      "answer": "SECRET",
+      "clue": "Valeur confidentielle, comme un mot de passe, à garder hors du code.",
       "alt": [
-        "Fonction qui renvoie la plus petite valeur, du résultat ou de chaque groupe."
+        "`kubectl create ___ generic db`"
       ],
-      "fact": "On ne peut pas l'écrire dans un `WHERE` : on filtre les groupes avec `HAVING`."
+      "fact": "Une fois poussé dans Git, il doit être considéré comme compromis et changé."
     },
     {
-      "number": 10,
+      "number": 9,
       "dir": "down",
-      "row": 4,
-      "col": 7,
-      "answer": "LENGTH",
-      "clue": "`___('Ada')` renvoie 3 : le nombre de caractères d'un texte.",
+      "row": 5,
+      "col": 8,
+      "answer": "STAGE",
+      "clue": "Palier intermédiaire où l'on dépose des données avant traitement.",
       "alt": [
-        "Fonction qui mesure la longueur d'une chaîne."
+        "Snowflake : `COPY INTO t FROM @mon____;`"
       ],
-      "fact": "Sur `NULL`, elle renvoie `NULL`, pas 0."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 6,
-      "col": 0,
-      "answer": "CAST",
-      "clue": "`___('42' AS INTEGER)` : convertit une valeur dans un autre type.",
-      "alt": [
-        "Fonction de conversion explicite : texte vers nombre, nombre vers texte…"
-      ],
-      "fact": "Convertir `'3,5'` en nombre échoue ou donne 3 : SQL attend un point décimal."
+      "fact": "Vérifier les données à ce palier évite de salir les tables finales."
     },
     {
       "number": 12,
       "dir": "down",
-      "row": 6,
-      "col": 3,
-      "answer": "CASE",
-      "clue": "`___ WHEN note >= 10 THEN 'reçu' ELSE 'refusé' END` : un « si » dans une requête.",
+      "row": 7,
+      "col": 12,
+      "answer": "ROLLUP",
+      "clue": "Regroupement qui ajoute des sous-totaux hiérarchiques puis le total.",
       "alt": [
-        "Expression conditionnelle de SQL, avec `WHEN`, `THEN`, `ELSE` et `END`."
+        "`GROUP BY ___(pays, ville)`"
       ],
-      "fact": "Sans `ELSE`, une ligne qui ne correspond à aucun `WHEN` reçoit `NULL`."
+      "fact": "Les lignes de sous-total portent NULL dans les colonnes repliées."
     },
     {
       "number": 13,
       "dir": "down",
-      "row": 6,
-      "col": 9,
-      "answer": "TRIM",
-      "clue": "`___('  Ada  ')` donne `'Ada'` : retire les espaces au début et à la fin.",
+      "row": 9,
+      "col": 0,
+      "answer": "COUNTIF",
+      "clue": "Fonction BigQuery qui compte les lignes où une condition est vraie.",
       "alt": [
-        "Fonction qui nettoie un texte de ses espaces en trop, aux deux bouts."
+        "`SELECT ___(montant > 100) FROM vente;`"
       ],
-      "fact": "Une saisie `'Lyon '` avec une espace finale n'est pas égale à `'Lyon'` sans elle."
+      "fact": "En PostgreSQL on écrit COUNT(*) FILTER (WHERE …)."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 9,
+      "col": 6,
+      "answer": "ASC",
+      "clue": "Sens de tri du plus petit au plus grand, celui par défaut.",
+      "alt": [
+        "`ORDER BY nom ___`"
+      ],
+      "fact": "Dans PostgreSQL, les NULL arrivent alors à la fin."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 10,
+      "col": 9,
+      "answer": "METADATA",
+      "clue": "Données qui décrivent d'autres données : noms, types, tailles.",
+      "alt": [
+        "JDBC : `conn.getMetaData()`"
+      ],
+      "fact": "Les outils graphiques s'en servent pour dessiner les tables."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 11,
+      "col": 2,
+      "answer": "FLOOR",
+      "clue": "Arrondit à l'entier inférieur.",
+      "alt": [
+        "`SELECT ___(2.9);  -- 2`"
+      ],
+      "fact": "Pour un négatif, elle s'éloigne de zéro : -2,1 donne -3."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 5,
+      "answer": "FILTER",
+      "clue": "Clause qui limite un seul agrégat à certaines lignes, sans toucher aux autres.",
+      "alt": [
+        "`COUNT(*) ___ (WHERE payee)`"
+      ],
+      "fact": "Elle évite d'écrire un CASE à l'intérieur de la fonction."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 11,
+      "answer": "MATCHED",
+      "clue": "Dans `MERGE`, condition des lignes source qui ont trouvé leur cible.",
+      "alt": [
+        "`WHEN ___ THEN UPDATE SET …`"
+      ],
+      "fact": "Sa forme négative sert à insérer les lignes absentes."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 7,
+      "answer": "TARGET",
+      "clue": "En anglais, la table qui reçoit les changements d'un `MERGE`.",
+      "alt": [
+        "`MERGE INTO ___ USING source ON …`"
+      ],
+      "fact": "La table qui fournit les lignes s'appelle la source."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 15,
+      "col": 3,
+      "answer": "MOCK",
+      "clue": "Faux objet qui remplace la base pendant un test unitaire.",
+      "alt": [
+        "Mockito : `Repo r = ___(Repo.class);`"
+      ],
+      "fact": "Il ne prouve pas que la requête SQL est correcte : un test d'intégration reste utile."
     }
   ]
 }

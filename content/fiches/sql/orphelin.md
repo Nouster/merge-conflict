@@ -1,8 +1,8 @@
 ---
 mot: ORPHELIN
 titre: Ligne orpheline
-niveau: 2
-voir_aussi: [ETRANGERE, LEFT, CASCADE]
+niveau: 3
+voir_aussi: [LEFT, CASCADE]
 docs:
   - titre: Documentation SQLite – Clés étrangères
     url: https://www.sqlite.org/foreignkeys.html

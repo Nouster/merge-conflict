@@ -2,7 +2,7 @@
 mot: STRING
 titre: STRING
 niveau: 1
-voir_aussi: ["LIKE", "LENGTH", "CONCATENATION"]
+voir_aussi: [LIKE, LENGTH]
 docs:
   - titre: "Documentation PostgreSQL – Fonctions de chaîne"
     url: https://www.postgresql.org/docs/current/functions-string.html
