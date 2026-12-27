@@ -3,6 +3,7 @@ import { openMerge, cell, guessMystery, levelIds, loadGrid, open, ordered, selec
 
 // Sur téléphone : on joue uniquement avec le clavier à l'écran.
 test("niveau 2 jouable au clavier à l'écran, jusqu'à la fin", async ({ page }) => {
+  test.slow(); // 32 mots tapés touche par touche : plus de 60 s sur une machine de CI chargée
   test.setTimeout(120_000); // 32 mots tapés touche par touche : environ 45 s
   const g = loadGrid("poo", 2);
   await open(page, g);
