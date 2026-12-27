@@ -1,7 +1,7 @@
 ---
 mot: GROUP
 titre: GROUP BY
-niveau: 2
+niveau: 1
 voir_aussi: [AGREGAT, HAVING, SUM, AVG]
 docs:
   - titre: Documentation SQLite – SELECT (GROUP BY)

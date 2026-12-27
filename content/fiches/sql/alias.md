@@ -1,7 +1,7 @@
 ---
 mot: ALIAS
 titre: Alias
-niveau: 2
+niveau: 1
 voir_aussi: [JOINTURE, SELECT, VUE]
 docs:
   - titre: Documentation PostgreSQL – Table and Column Aliases

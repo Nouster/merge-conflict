@@ -2,7 +2,7 @@
 mot: DISTINCT
 titre: DISTINCT
 niveau: 1
-voir_aussi: [SELECT, COUNT, LIGNE]
+voir_aussi: [SELECT, COUNT]
 docs:
   - titre: Documentation PostgreSQL – SELECT DISTINCT
     url: https://www.postgresql.org/docs/current/sql-select.html#SQL-DISTINCT
