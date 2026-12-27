@@ -1,7 +1,7 @@
 ---
 mot: SHOW
 titre: Show
-niveau: 3
+niveau: 2
 voir_aussi: [LOG, DIFF, TAG, BLAME]
 docs:
   - titre: Documentation Git – git show

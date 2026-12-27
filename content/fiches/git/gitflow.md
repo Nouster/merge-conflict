@@ -2,7 +2,7 @@
 mot: GITFLOW
 titre: Git flow
 niveau: 2
-voir_aussi: [TRUNK, BRANCHE, MERGE, TAG]
+voir_aussi: [TRUNK, BRANCH, MERGE, TAG]
 docs:
   - titre: A successful Git branching model (Vincent Driessen)
     url: https://nvie.com/posts/a-successful-git-branching-model/

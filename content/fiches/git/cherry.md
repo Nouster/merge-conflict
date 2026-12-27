@@ -2,7 +2,7 @@
 mot: "CHERRY"
 titre: "git cherry"
 niveau: 1
-voir_aussi: ["CHERRYPICK", "COMMIT"]
+voir_aussi: [CHERRYPICK, COMMIT]
 docs:
   - titre: "Documentation Git – git cherry"
     url: https://git-scm.com/docs/gitglossary

@@ -2,7 +2,7 @@
 mot: SSH
 titre: SSH
 niveau: 1
-voir_aussi: [HTTPS, TOKEN, DISTANT, SERVEUR]
+voir_aussi: [HTTPS, TOKEN, REMOTE]
 docs:
   - titre: GitHub – Se connecter avec SSH
     url: https://docs.github.com/fr/authentication/connecting-to-github-with-ssh

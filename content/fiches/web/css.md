@@ -2,7 +2,7 @@
 mot: CSS
 titre: CSS
 niveau: 1
-voir_aussi: [HTML, RENDU, DOM]
+voir_aussi: []
 docs:
   - titre: MDN – CSS
     url: https://developer.mozilla.org/fr/docs/Web/CSS

@@ -2,7 +2,7 @@
 mot: MOCK
 titre: MOCK
 niveau: 2
-voir_aussi: [SQLITE, ROLLBACK, TRANSACTION]
+voir_aussi: [SQLITE, ROLLBACK]
 docs:
   - titre: Documentation Python – unittest.mock
     url: https://docs.python.org/3/library/unittest.mock.html

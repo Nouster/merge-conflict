@@ -2,7 +2,7 @@
 mot: GHERKIN
 titre: Gherkin
 niveau: 2
-voir_aussi: [BDD, CONTRAT, INTEGRATION]
+voir_aussi: [INTEGRATION]
 docs:
   - titre: Cucumber – Gherkin Reference
     url: https://cucumber.io/docs/gherkin/reference/

@@ -2,7 +2,7 @@
 mot: ENGINE
 titre: ENGINE
 niveau: 1
-voir_aussi: ["TRANSACTION", "INDEX", "MYSQL"]
+voir_aussi: [INDEX, MYSQL]
 docs:
   - titre: "Documentation MySQL – Moteurs de stockage"
     url: https://dev.mysql.com/doc/refman/8.0/en/storage-engines.html

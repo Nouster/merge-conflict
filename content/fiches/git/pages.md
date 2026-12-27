@@ -2,7 +2,7 @@
 mot: "PAGES"
 titre: "GitHub Pages et GitLab Pages"
 niveau: 1
-voir_aussi: ["WIKI", "README"]
+voir_aussi: [WIKI, README]
 docs:
   - titre: "Documentation GitLab – GitHub Pages et GitLab Pages"
     url: https://docs.gitlab.com/user/project/pages/

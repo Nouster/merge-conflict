@@ -2,7 +2,7 @@
 mot: INTEGRATION
 titre: Intégration continue
 niveau: 1
-voir_aussi: [PIPELINE, BUILD, JOB, LIVRAISON]
+voir_aussi: [PIPELINE, BUILD, JOB]
 docs:
   - titre: Martin Fowler – Continuous Integration
     url: https://martinfowler.com/articles/continuousIntegration.html

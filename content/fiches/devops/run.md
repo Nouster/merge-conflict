@@ -2,7 +2,7 @@
 mot: RUN
 titre: Instruction RUN
 niveau: 2
-voir_aussi: [COUCHE, DOCKERFILE, CACHE]
+voir_aussi: [DOCKERFILE, CACHE]
 docs:
   - titre: "Docker Docs – Dockerfile reference : RUN"
     url: https://docs.docker.com/reference/dockerfile/#run

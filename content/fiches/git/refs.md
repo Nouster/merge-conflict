@@ -2,7 +2,7 @@
 mot: REFS
 titre: Références
 niveau: 2
-voir_aussi: [REFSPEC, TRACKING, TAG, HEAD]
+voir_aussi: [TAG, HEAD]
 docs:
   - titre: Pro Git – Références Git
     url: https://git-scm.com/book/fr/v2/Git-Interne-Références-Git

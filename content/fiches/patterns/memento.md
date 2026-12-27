@@ -2,7 +2,7 @@
 mot: MEMENTO
 titre: Memento
 niveau: 1
-voir_aussi: [COMMANDE, ETAT, PROTOTYPE]
+voir_aussi: []
 docs:
   - titre: Refactoring.Guru – Mémento
     url: https://refactoring.guru/fr/design-patterns/memento

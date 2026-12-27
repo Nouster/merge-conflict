@@ -2,7 +2,7 @@
 mot: PROXY
 titre: Proxy
 niveau: 2
-voir_aussi: [DECORATEUR, FACADE, DELEGATION]
+voir_aussi: ["FACADE"]
 docs:
   - titre: Refactoring.Guru – Proxy
     url: https://refactoring.guru/fr/design-patterns/proxy

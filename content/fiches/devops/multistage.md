@@ -2,7 +2,7 @@
 mot: MULTISTAGE
 titre: Build multi-étapes
 niveau: 2
-voir_aussi: [DOCKERFILE, DISTROLESS, TARGET]
+voir_aussi: [DOCKERFILE, TARGET]
 docs:
   - titre: Docker Docs – Multi-stage builds
     url: https://docs.docker.com/build/building/multi-stage/

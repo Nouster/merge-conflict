@@ -2,7 +2,7 @@
 mot: SOLUTION
 titre: Solution (d'un patron)
 niveau: 1
-voir_aussi: ["PROBLEME"]
+voir_aussi: []
 docs:
   - titre: Refactoring.Guru – Qu'est-ce qu'un patron de conception ?
     url: https://refactoring.guru/fr/design-patterns/what-is-pattern

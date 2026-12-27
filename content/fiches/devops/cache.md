@@ -2,7 +2,7 @@
 mot: CACHE
 titre: Cache de build
 niveau: 2
-voir_aussi: [RUNNER, IMAGE, MAVEN]
+voir_aussi: [IMAGE, MAVEN]
 docs:
   - titre: GitHub Docs – Caching dependencies to speed up workflows
     url: https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows

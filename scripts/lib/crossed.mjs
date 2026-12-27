@@ -133,8 +133,9 @@ function place(s, pool, w, start, dir) {
 }
 
 function remove(s, pool, w) {
-  const { codes } = pool[w], dir = s.dir[w], step = STEP[dir];
-  for (let i = 0, k = s.start[w]; i < codes.length; i++, k += step) {
+  if (s.start[w] < 0) return; // déjà sorti avec un voisin
+  const { codes } = pool[w], dir = s.dir[w], step = STEP[dir], start = s.start[w];
+  for (let i = 0, k = start; i < codes.length; i++, k += step) {
     s.by[dir][k] = -1;
     const other = s.by[1 - dir][k];
     if (other >= 0) s.cross[other]--;
@@ -144,6 +145,12 @@ function remove(s, pool, w) {
   s.cross[w] = 0;
   s.placed.splice(s.placed.indexOf(w), 1);
   if (codes.length > LONG_WORD) s.long--;
+  // Deux lettres restées côte à côte formeraient une suite imprévue : le mot qui croisait la seconde sort aussi
+  for (let i = 1, k = start; i < codes.length; i++, k += step)
+    if (s.letter[k] && s.letter[k + step]) {
+      const other = s.by[1 - dir][k + step];
+      if (other >= 0) remove(s, pool, other);
+    }
 }
 
 /** Mots qui croisent `w`. */

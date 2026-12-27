@@ -2,7 +2,7 @@
 mot: "OPTION"
 titre: "Option de commande"
 niveau: 1
-voir_aussi: ["COMMAND"]
+voir_aussi: [COMMAND]
 docs:
   - titre: "Documentation Git – Option de commande"
     url: https://git-scm.com/docs/gitglossary

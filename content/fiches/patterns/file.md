@@ -2,7 +2,7 @@
 mot: FILE
 titre: File d'attente
 niveau: 2
-voir_aussi: [COMMANDE, PUBLIER, BUS]
+voir_aussi: []
 docs:
   - titre: Documentation Java – Queue
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html

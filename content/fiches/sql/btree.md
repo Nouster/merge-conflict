@@ -2,7 +2,7 @@
 mot: BTREE
 titre: B-tree
 niveau: 3
-voir_aussi: [INDEX, TRI, SCAN]
+voir_aussi: [INDEX, SCAN]
 docs:
   - titre: Wikipédia – Arbre B
     url: https://fr.wikipedia.org/wiki/Arbre_B

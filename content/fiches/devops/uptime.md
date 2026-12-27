@@ -2,7 +2,7 @@
 mot: UPTIME
 titre: Uptime (disponibilité)
 niveau: 3
-voir_aussi: [SLA, SLO, BUDGET]
+voir_aussi: [SLA]
 docs:
   - titre: Google SRE Book – Embracing Risk
     url: https://sre.google/sre-book/embracing-risk/

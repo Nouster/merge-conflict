@@ -2,7 +2,7 @@
 mot: CYCLE
 titre: Cycle de dépendances
 niveau: 3
-voir_aussi: [INJECTION, CABLAGE, SPRING]
+voir_aussi: ["INJECTION"]
 docs:
   - titre: Spring – Circular dependencies
     url: https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html#beans-dependency-resolution

@@ -2,7 +2,7 @@
 mot: "WATCH"
 titre: "Watch"
 niveau: 1
-voir_aussi: ["STAR"]
+voir_aussi: [STAR]
 docs:
   - titre: "Documentation GitHub – Watch"
     url: https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications

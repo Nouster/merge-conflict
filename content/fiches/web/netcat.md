@@ -2,7 +2,7 @@
 mot: NETCAT
 titre: Netcat
 niveau: 3
-voir_aussi: [PORT, DIAGNOSTIC, DIG]
+voir_aussi: [DIAGNOSTIC, DIG]
 docs:
   - titre: Linux man – nc
     url: https://man.openbsd.org/nc.1

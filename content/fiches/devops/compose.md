@@ -2,7 +2,7 @@
 mot: COMPOSE
 titre: Docker Compose
 niveau: 2
-voir_aussi: [DOCKER, VOLUME, YAML, CONTENEUR]
+voir_aussi: [DOCKER, VOLUME]
 docs:
   - titre: Documentation Docker – Docker Compose
     url: https://docs.docker.com/compose/

@@ -2,7 +2,7 @@
 mot: "RULE"
 titre: "Règle de protection"
 niveau: 1
-voir_aussi: ["PROTECTION"]
+voir_aussi: []
 docs:
   - titre: "Documentation GitHub – Règle de protection"
     url: https://docs.github.com/en/get-started/learning-about-github/github-glossary

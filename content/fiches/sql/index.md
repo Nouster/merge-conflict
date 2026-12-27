@@ -2,7 +2,7 @@
 mot: INDEX
 titre: Index
 niveau: 2
-voir_aussi: [WHERE, JOINTURE, TRI]
+voir_aussi: [WHERE]
 docs:
   - titre: Documentation PostgreSQL – Indexes
     url: https://www.postgresql.org/docs/current/indexes.html

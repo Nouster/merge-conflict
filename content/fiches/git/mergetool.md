@@ -2,7 +2,7 @@
 mot: MERGETOOL
 titre: mergetool
 niveau: 2
-voir_aussi: [CONFLIT, MARQUEUR, OURS, THEIRS]
+voir_aussi: [CONFLICT, MARKER, OURS]
 docs:
   - titre: Documentation Git – git mergetool
     url: https://git-scm.com/docs/git-mergetool

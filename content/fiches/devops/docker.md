@@ -2,7 +2,7 @@
 mot: DOCKER
 titre: Docker
 niveau: 2
-voir_aussi: [CONTENEUR, IMAGE, VOLUME, COMPOSE]
+voir_aussi: [IMAGE, VOLUME, COMPOSE]
 docs:
   - titre: Documentation Docker – Get started
     url: https://docs.docker.com/get-started/

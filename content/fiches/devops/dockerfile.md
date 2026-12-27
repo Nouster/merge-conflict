@@ -2,7 +2,7 @@
 mot: DOCKERFILE
 titre: Dockerfile
 niveau: 2
-voir_aussi: [IMAGE, COUCHE, DOCKER]
+voir_aussi: [IMAGE, DOCKER]
 docs:
   - titre: Docker Docs – Dockerfile reference
     url: https://docs.docker.com/reference/dockerfile/

@@ -2,7 +2,7 @@
 mot: "CLOSED"
 titre: "État fermé"
 niveau: 1
-voir_aussi: ["OPEN", "ISSUE"]
+voir_aussi: [OPEN, ISSUE]
 docs:
   - titre: "Documentation GitLab – État fermé"
     url: https://docs.gitlab.com/user/project/issues/managing_issues/

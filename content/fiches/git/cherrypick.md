@@ -2,7 +2,7 @@
 mot: CHERRYPICK
 titre: Cherry-pick
 niveau: 3
-voir_aussi: [REVERT, REBASE, BRANCHE]
+voir_aussi: [REVERT, REBASE, BRANCH]
 docs:
   - titre: Documentation Git – git cherry-pick
     url: https://git-scm.com/docs/git-cherry-pick

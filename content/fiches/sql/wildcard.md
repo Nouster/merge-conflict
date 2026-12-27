@@ -2,7 +2,7 @@
 mot: WILDCARD
 titre: WILDCARD
 niveau: 1
-voir_aussi: [LIKE, PATTERN, ECHAPPEMENT]
+voir_aussi: [LIKE, PATTERN]
 docs:
   - titre: Documentation SQLite – Expressions (LIKE)
     url: https://www.sqlite.org/lang_expr.html

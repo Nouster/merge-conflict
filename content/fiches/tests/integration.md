@@ -2,7 +2,7 @@
 mot: INTEGRATION
 titre: Test d'intégration
 niveau: 3
-voir_aussi: [PYRAMIDE, CONTRAT, ISOLATION]
+voir_aussi: [ISOLATION]
 docs:
   - titre: Martin Fowler – Integration Test
     url: https://martinfowler.com/bliki/IntegrationTest.html

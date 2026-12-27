@@ -1,8 +1,8 @@
 ---
 mot: GATEWAY
 titre: API gateway
-niveau: 3
-voir_aussi: [REVERSEPROXY, RATELIMIT, TIMEOUT]
+niveau: 1
+voir_aussi: [TIMEOUT]
 docs:
   - titre: Microsoft – Modèle API Gateway
     url: https://learn.microsoft.com/fr-fr/azure/architecture/microservices/design/gateway

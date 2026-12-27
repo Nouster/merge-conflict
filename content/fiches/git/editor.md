@@ -2,7 +2,7 @@
 mot: "EDITOR"
 titre: "Éditeur de texte"
 niveau: 1
-voir_aussi: ["COMMIT", "MESSAGE"]
+voir_aussi: [COMMIT, MESSAGE]
 docs:
   - titre: "Documentation Git – Éditeur de texte"
     url: https://git-scm.com/docs/git-var

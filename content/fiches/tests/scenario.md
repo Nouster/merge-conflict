@@ -2,7 +2,7 @@
 mot: SCENARIO
 titre: Scénario de bout en bout
 niveau: 3
-voir_aussi: [PLAYWRIGHT, PYRAMIDE, INTEGRATION]
+voir_aussi: [INTEGRATION]
 docs:
   - titre: Martin Fowler – Test Pyramid
     url: https://martinfowler.com/bliki/TestPyramid.html

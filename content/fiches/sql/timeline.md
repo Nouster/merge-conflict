@@ -2,7 +2,7 @@
 mot: TIMELINE
 titre: TIMELINE
 niveau: 2
-voir_aussi: [SAUVEGARDE, RESTORE, WAL]
+voir_aussi: [RESTORE, WAL]
 docs:
   - titre: Documentation PostgreSQL – Archivage continu et restauration
     url: https://www.postgresql.org/docs/current/continuous-archiving.html

@@ -2,7 +2,7 @@
 mot: "ISSUE"
 titre: "Issue"
 niveau: 1
-voir_aussi: ["BUG"]
+voir_aussi: [BUG]
 docs:
   - titre: "Documentation GitLab – Issue"
     url: https://docs.gitlab.com/user/project/issues/

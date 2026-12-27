@@ -2,7 +2,7 @@
 mot: SAVE
 titre: SAVE
 niveau: 1
-voir_aussi: ["SAVEPOINT", "TRANSACTION", "ROLLBACK"]
+voir_aussi: [ROLLBACK]
 docs:
   - titre: "Documentation PostgreSQL – SAVEPOINT"
     url: https://www.postgresql.org/docs/current/sql-savepoint.html

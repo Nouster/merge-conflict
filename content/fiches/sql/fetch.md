@@ -2,7 +2,7 @@
 mot: FETCH
 titre: FETCH
 niveau: 1
-voir_aussi: [LIMIT, OFFSET, FIRST]
+voir_aussi: [LIMIT, FIRST]
 docs:
   - titre: Documentation PostgreSQL – SELECT
     url: https://www.postgresql.org/docs/current/sql-select.html

@@ -2,7 +2,7 @@
 mot: ONTO
 titre: --onto
 niveau: 3
-voir_aussi: [REBASE, BASE, CHERRYPICK, BRANCHE]
+voir_aussi: [REBASE, BASE, CHERRYPICK, BRANCH]
 docs:
   - titre: Documentation Git – git rebase
     url: https://git-scm.com/docs/git-rebase

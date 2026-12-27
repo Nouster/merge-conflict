@@ -2,7 +2,7 @@
 mot: "WIKI"
 titre: "Wiki du dépôt"
 niveau: 1
-voir_aussi: ["README", "PAGES"]
+voir_aussi: [README, PAGES]
 docs:
   - titre: "Documentation GitLab – Wiki du dépôt"
     url: https://docs.gitlab.com/user/project/wiki/

@@ -5,53 +5,45 @@
   "grid": 2,
   "title": "Envelopper un objet",
   "branch": "feat/emballer",
-  "dense": true,
+  "crossed": true,
   "width": 13,
   "height": 17,
   "mystery": {
-    "answer": "DECORATEUR",
-    "clue": "Patron qui ajoute un comportement à un objet en l'enveloppant, sans modifier sa classe.",
-    "fact": "Les flux de `java.io` en sont l'exemple le plus connu.",
+    "answer": "WRAPPING",
+    "clue": "Entourer un objet d'un autre qui ajoute ou traduit, sans toucher à l'original.",
+    "fact": "Décorateur, adaptateur et proxy reposent tous sur ce même geste.",
     "cells": [
       [
-        2,
-        3
-      ],
-      [
-        16,
-        12
-      ],
-      [
-        13,
-        5
-      ],
-      [
-        1,
-        9
-      ],
-      [
-        4,
+        10,
         11
       ],
       [
-        8,
-        7
-      ],
-      [
-        10,
+        3,
         2
       ],
       [
-        11,
-        12
+        3,
+        10
+      ],
+      [
+        15,
+        3
+      ],
+      [
+        6,
+        6
       ],
       [
         13,
         7
       ],
       [
-        14,
-        10
+        11,
+        3
+      ],
+      [
+        9,
+        1
       ]
     ]
   },
@@ -60,193 +52,385 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 1,
-      "answer": "PROBLEME",
-      "clue": "Ajouter des options sans exploser en sous-classes : celui que résout le Décorateur.",
+      "col": 0,
+      "answer": "SEMAPHORE",
+      "clue": "Compteur de permis qui limite le nombre de threads actifs en même temps.",
       "alt": [
-        "Situation à régler qui justifie l'emploi d'un patron."
+        "`new ___(3).acquire();`"
       ],
-      "fact": "On le décrit avant la solution : sans lui, le patron n'a pas de raison d'être."
+      "fact": "Dijkstra l'a introduit dans les années 1960."
     },
     {
-      "number": 6,
+      "number": 5,
       "dir": "across",
       "row": 2,
-      "col": 5,
-      "answer": "VIRTUEL",
-      "clue": "Proxy ___ : il ne crée l'objet coûteux qu'au premier vrai besoin.",
+      "col": 0,
+      "answer": "ACCEPT",
+      "clue": "Méthode qu'un élément expose pour laisser entrer un visiteur.",
       "alt": [
-        "Se dit d'un proxy qui retarde le chargement d'une grosse image ou d'une donnée."
+        "`void ___(Visitor v) { v.visit(this); }`"
       ],
-      "fact": "Hibernate en fabrique pour charger une relation seulement quand on la lit."
+      "fact": "C'est le premier des deux dispatchs du patron."
     },
     {
       "number": 7,
       "dir": "across",
-      "row": 4,
-      "col": 0,
-      "answer": "INTERCEPTEUR",
-      "clue": "Objet qui s'interpose avant ou après un appel, pour journaliser ou vérifier un droit.",
+      "row": 2,
+      "col": 7,
+      "answer": "SKIP",
+      "clue": "Opération de flux qui ignore les n premiers éléments.",
       "alt": [
-        "Code exécuté autour d'un appel, sans que la méthode appelée le sache."
+        "`Stream.of(1,2,3).___(1)` donne 2 et 3."
       ],
-      "fact": "Les frameworks Java en fabriquent avec des proxys générés à l'exécution."
+      "fact": "Associé à `limit`, il sert à paginer."
     },
     {
       "number": 9,
       "dir": "across",
-      "row": 6,
-      "col": 3,
-      "answer": "CONTEXTE",
-      "clue": "Proxy distant, virtuel, de protection : le même patron, selon lui, n'a pas le même rôle.",
+      "row": 3,
+      "col": 10,
+      "answer": "ACL",
+      "clue": "Sigle : couche qui traduit un modèle externe pour protéger le vôtre.",
       "alt": [
-        "Situation d'usage qui décide de la forme exacte que prend un patron."
+        "Anti-Corruption Layer, en DDD."
       ],
-      "fact": "Le patron reste le même ; son code s'adapte à la situation."
+      "fact": "Le même sigle désigne aussi les listes de contrôle d'accès."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "across",
-      "row": 8,
-      "col": 3,
-      "answer": "VARIANTE",
-      "clue": "Sucre, lait, chantilly : chaque option du café est une ___ ajoutée par décorateur.",
+      "row": 4,
+      "col": 1,
+      "answer": "SOURCE",
+      "clue": "Objet qui émet les événements auxquels on s'abonne.",
       "alt": [
-        "Option qu'on combine aux autres au lieu de créer une sous-classe par combinaison."
+        "`event.get___()` indique qui a envoyé."
       ],
-      "fact": "Avec 5 options, l'héritage demanderait 32 sous-classes ; les décorateurs en demandent 5."
+      "fact": "En réactif, c'est le début du flux."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 10,
-      "col": 0,
-      "answer": "INTENTION",
-      "clue": "Proxy et Décorateur se ressemblent ; seule elle diffère : contrôler ou enrichir.",
+      "row": 5,
+      "col": 9,
+      "answer": "BEAT",
+      "clue": "Signal périodique, comme « heart___ », prouvant qu'un service est vivant.",
       "alt": [
-        "Ce qui distingue deux patrons à la structure identique."
+        "`heart___` toutes les 10 s."
       ],
-      "fact": "Le livre du GoF l'écrit en tête de chaque patron."
+      "fact": "Son absence déclenche souvent une bascule."
     },
     {
       "number": 15,
       "dir": "across",
-      "row": 13,
-      "col": 2,
-      "answer": "SURCOUCHE",
-      "clue": "Couche ajoutée par-dessus un objet ou un système, sans le changer.",
+      "row": 6,
+      "col": 3,
+      "answer": "KEEP",
+      "clue": "Verbe anglais : garder, comme dans la seconde lettre du sigle KISS.",
       "alt": [
-        "Ce qu'ajoute un décorateur : une ___ de comportement autour de l'objet."
+        "« ___ it simple »"
       ],
-      "fact": "Trop de couches d'enveloppes rendent le débogage pénible : la pile d'appels s'allonge."
+      "fact": "L'option HTTP « alive » qui porte ce mot garde une connexion ouverte."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "across",
-      "row": 16,
-      "col": 4,
-      "answer": "INVISIBLE",
-      "clue": "Se dit d'un proxy que le client utilise sans savoir qu'il n'a pas l'objet réel.",
+      "row": 7,
+      "col": 8,
+      "answer": "IMPL",
+      "clue": "Suffixe courant de la classe qui réalise une interface.",
       "alt": [
-        "Qu'on ne remarque pas : l'appelant croit parler à l'objet d'origine."
+        "`class UserServiceImpl implements UserService`"
       ],
-      "fact": "C'est possible parce que l'enveloppe a exactement la même interface."
+      "fact": "Un nom métier vaut souvent mieux que ce suffixe."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "CHAINS",
+      "clue": "Smell : « message ___ » comme `a.getB().getC().getD()`.",
+      "alt": [
+        "Au pluriel : ces suites d'appels qui traversent les objets."
+      ],
+      "fact": "La loi de Déméter les vise directement."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "BASE",
+      "clue": "Classe mère d'une hiérarchie, en anglais court.",
+      "alt": [
+        "La « ___ class » d'un patron de méthode."
+      ],
+      "fact": "La fragilité d'une classe de base est un problème connu."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 11,
+      "col": 6,
+      "answer": "TOOLKIT",
+      "clue": "Ensemble de composants d'interface prêts à assembler, en anglais.",
+      "alt": [
+        "L'exemple classique de l'Abstract Factory : un ___ graphique."
+      ],
+      "fact": "AWT et Swing en sont."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "TEXT",
+      "clue": "« ___ block » : chaîne sur plusieurs lignes, entre trois guillemets, en Java.",
+      "alt": [
+        "`var q = \"\"\" … \"\"\";`"
+      ],
+      "fact": "Disponible en Java depuis la version 15."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 13,
+      "col": 3,
+      "answer": "REUSING",
+      "clue": "Fait d'employer à nouveau un composant existant, forme en -ing.",
+      "alt": [
+        "Le pool et le poids mouche consistent à « ___ » des objets."
+      ],
+      "fact": "Réutiliser par héritage crée un couplage fort."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "YOYO",
+      "clue": "Anti-patron : faire des allers-retours dans la hiérarchie pour comprendre un appel.",
+      "alt": [
+        "« ___ problem » : trop de niveaux d'héritage."
+      ],
+      "fact": "Il pousse à préférer la composition."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 15,
+      "col": 3,
+      "answer": "PREDICATE",
+      "clue": "Fonction qui prend une valeur et renvoie vrai ou faux.",
+      "alt": [
+        "`___<String> empty = String::isEmpty;`"
+      ],
+      "fact": "`filter` en attend un."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "SEAL",
+      "clue": "Verbe anglais : fermer la liste des sous-types autorisés.",
+      "alt": [
+        "`sealed interface` : on veut « ___ » une hiérarchie."
+      ],
+      "fact": "Java 17 a rendu ces types définitifs."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 3,
-      "answer": "ORDRE",
-      "clue": "Compresser puis chiffrer, ou l'inverse : avec des décorateurs, il change le résultat.",
+      "col": 2,
+      "answer": "MACRO",
+      "clue": "Commande composée qui en exécute plusieurs d'affilée.",
       "alt": [
-        "Suite dans laquelle les enveloppes sont posées, de l'intérieur vers l'extérieur."
+        "`new ___Command(List.of(cut, paste))`"
       ],
-      "fact": "L'enveloppe la plus extérieure agit en premier à l'appel, en dernier au retour."
+      "fact": "C'est la rencontre de Command et Composite."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 11,
-      "answer": "FILTRE",
-      "clue": "Un `BufferedReader` autour d'un `FileReader` : les flux Java en sont de ce genre.",
+      "col": 5,
+      "answer": "HOT",
+      "clue": "Qualifie un flux qui émet même sans abonné, par opposition à « cold ».",
       "alt": [
-        "Flux ___ : un flux qui en décore un autre pour transformer les données au passage."
+        "Un « ___ observable » : on peut manquer des valeurs."
       ],
-      "fact": "`java.io` est l'exemple classique du Décorateur : `InputStream` et ses enveloppes."
+      "fact": "La distinction est centrale en programmation réactive."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 1,
-      "col": 0,
-      "answer": "LISIBLE",
-      "clue": "Trois décorateurs bien nommés restent ___ ; dix enveloppes anonymes, beaucoup moins.",
+      "row": 0,
+      "col": 7,
+      "answer": "REST",
+      "clue": "Style d'API où des ressources sont manipulées par les verbes HTTP.",
       "alt": [
-        "Se dit d'un code que l'on suit sans effort, même avec des enveloppes."
+        "`GET /orders/42`"
       ],
-      "fact": "Un bon nom de classe dit l'effet ajouté : `ChiffrementFlux`, pas `Wrapper2`."
+      "fact": "Roy Fielding l'a décrit dans sa thèse en 2000."
     },
     {
-      "number": 5,
+      "number": 6,
       "dir": "down",
-      "row": 1,
-      "col": 9,
-      "answer": "OUVERT",
-      "clue": "Principe ___/fermé : on ajoute un comportement sans modifier la classe existante.",
+      "row": 2,
+      "col": 4,
+      "answer": "PARSER",
+      "clue": "Objet qui transforme un texte en une structure exploitable.",
       "alt": [
-        "Une classe devrait l'être à l'extension tout en restant fermée à la modification."
+        "L'Interprète évalue l'arbre qu'il a produit."
       ],
-      "fact": "Le Décorateur l'applique : nouvelles fonctions, aucune ligne de l'ancienne classe touchée."
+      "fact": "JSON, XML et SQL ont chacun le leur."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 4,
-      "col": 5,
-      "answer": "CONCRET",
-      "clue": "Le décorateur enveloppe un composant ___, ou un autre décorateur.",
+      "row": 2,
+      "col": 10,
+      "answer": "PAGE",
+      "clue": "Portion d'un long résultat renvoyée d'un coup.",
       "alt": [
-        "Se dit de la classe réelle au cœur des enveloppes, celle qui fait le vrai travail."
+        "`?___=2&size=20`"
       ],
-      "fact": "Le client manipule l'interface, jamais lui directement."
+      "fact": "La pagination par curseur résiste mieux aux insertions."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 3,
+      "col": 12,
+      "answer": "LET",
+      "clue": "En JavaScript, déclare une variable limitée à son bloc, réaffectable.",
+      "alt": [
+        "`___ i = 0; i++;`"
+      ],
+      "fact": "`const`, lui, interdit la réaffectation."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 8,
-      "col": 10,
-      "answer": "EMPILER",
-      "clue": "`new Gzip(new Chiffre(new Fichier()))` : on peut ___ les décorateurs.",
+      "row": 4,
+      "col": 1,
+      "answer": "SURROGATE",
+      "clue": "Objet qui tient la place d'un autre, rôle que joue le proxy (mot anglais).",
       "alt": [
-        "Poser plusieurs décorateurs les uns sur les autres, chacun ajoutant son effet."
+        "Le GoF résume le proxy par « provide a ___ or placeholder »."
       ],
-      "fact": "L'ordre compte : compresser puis chiffrer ne donne pas la même chose que l'inverse."
+      "fact": "La clé de substitution d'une base porte le même mot."
     },
     {
       "number": 12,
       "dir": "down",
-      "row": 8,
-      "col": 12,
-      "answer": "ENVELOPPE",
-      "clue": "Décorateur et Proxy en sont une : un objet qui en entoure un autre et relaie ses appels.",
+      "row": 4,
+      "col": 6,
+      "answer": "EXPLICIT",
+      "clue": "Qualifie une dépendance visible dans la signature, contraire d'implicite.",
       "alt": [
-        "Objet qui contient un autre objet de même interface et lui transmet les appels."
+        "Un constructeur à paramètres rend les besoins ___s."
       ],
-      "fact": "On dit aussi « wrapper » ; plusieurs patrons de structure partagent cette forme."
+      "fact": "Le Zen de Python le préfère à l'implicite."
     },
     {
       "number": 14,
       "dir": "down",
-      "row": 12,
-      "col": 8,
-      "answer": "ACCES",
-      "clue": "Proxy de protection : il vérifie les droits de l'appelant avant de laisser passer.",
+      "row": 5,
+      "col": 11,
+      "answer": "ALL",
+      "clue": "Suffixe « ___Of » de l'attente de tous les CompletableFuture avant de continuer.",
       "alt": [
-        "Contrôle d'___ : ce qu'un proxy peut filtrer avant d'appeler l'objet réel."
+        "`CompletableFuture.___Of(a, b).join();`"
       ],
-      "fact": "Le vrai objet n'a pas à savoir qui a le droit : le proxy s'en charge."
+      "fact": "`anyOf`, lui, n'en attend qu'un seul."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 6,
+      "col": 8,
+      "answer": "MIKADO",
+      "clue": "Refactoring guidé par un graphe de prérequis, en annulant ce qui casse.",
+      "alt": [
+        "On tente, on note ce qui bloque, on revient, on commence par les feuilles."
+      ],
+      "fact": "Le nom vient du jeu de baguettes japonais."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 7,
+      "col": 10,
+      "answer": "PIN",
+      "clue": "Verbe : fixer une version précise d'une dépendance, en anglais court.",
+      "alt": [
+        "`<version>5.10.2</version>` : on « ___ » la version."
+      ],
+      "fact": "Cela rend les builds reproductibles."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 9,
+      "col": 11,
+      "answer": "SWITCHES",
+      "clue": "Smell : les mêmes ___ sur un code de type, recopiés un peu partout.",
+      "alt": [
+        "Au pluriel : remplaçables par le polymorphisme."
+      ],
+      "fact": "Fowler les nomme « repeated », c'est-à-dire répétés."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 10,
+      "col": 3,
+      "answer": "ENTROPY",
+      "clue": "Dégradation progressive d'un code qu'on modifie sans l'entretenir.",
+      "alt": [
+        "« Software ___ » : le désordre croît avec le temps."
+      ],
+      "fact": "La théorie de la fenêtre brisée l'illustre."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 11,
+      "col": 7,
+      "answer": "ORIGIN",
+      "clue": "Racine du nom du rôle qui crée le memento, ou point de départ, en anglais.",
+      "alt": [
+        "`git push ___ main`"
+      ],
+      "fact": "Dans le Memento, « originator » désigne l'objet à sauvegarder."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 12,
+      "col": 0,
+      "answer": "TRY",
+      "clue": "Mot-clé qui ouvre un bloc surveillé pour les exceptions.",
+      "alt": [
+        "`___ (var r = open()) { … }` ferme la ressource seule."
+      ],
+      "fact": "Le catch et le finally sont facultatifs avec des ressources."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 12,
+      "col": 5,
+      "answer": "MUTEX",
+      "clue": "Verrou qui n'autorise qu'un seul thread à la fois dans une section.",
+      "alt": [
+        "`synchronized` en Java s'appuie sur ce principe."
+      ],
+      "fact": "Le nom abrège « mutual exclusion »."
     }
   ]
 }

@@ -2,7 +2,7 @@
 mot: AUTOSCALING
 titre: Autoscaling
 niveau: 3
-voir_aussi: [HPA, SCALABILITE, HORIZONTAL]
+voir_aussi: [HPA, HORIZONTAL]
 docs:
   - titre: Kubernetes – Autoscaling Workloads
     url: https://kubernetes.io/docs/concepts/workloads/autoscaling/

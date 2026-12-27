@@ -5,252 +5,440 @@
   "grid": 2,
   "title": "Concevoir ses URL d'API",
   "branch": "refactor/urls",
-  "dense": true,
-  "width": 12,
-  "height": 17,
+  "crossed": true,
+  "width": 13,
+  "height": 18,
   "mystery": {
-    "answer": "IDENTIFIANT",
-    "clue": "`42` dans `/livres/42` : la valeur qui désigne un élément précis.",
-    "fact": "Un numéro qui se suit (1, 2, 3…) laisse deviner combien d'éléments existent et lesquels essayer.",
+    "answer": "IDENTIFIER",
+    "clue": "Ce qui désigne une ressource de façon unique, comme son URI ou son id",
+    "fact": "Une URL est aussi une URI : elle identifie une ressource et indique en plus comment y accéder.",
     "cells": [
       [
-        2,
-        7
+        6,
+        1
       ],
       [
-        12,
-        2
+        8,
+        12
       ],
       [
         16,
-        11
-      ],
-      [
-        8,
-        6
-      ],
-      [
-        7,
-        0
+        5
       ],
       [
         0,
-        2
+        7
       ],
       [
-        11,
-        4
-      ],
-      [
-        4,
-        4
-      ],
-      [
-        8,
+        5,
         9
       ],
       [
-        11,
+        14,
         10
       ],
       [
-        6,
-        6
+        8,
+        5
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        3,
+        4
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
-      "dir": "across",
-      "row": 0,
-      "col": 1,
-      "answer": "MINUSCULE",
-      "clue": "`/Livres` et `/livres` peuvent être deux adresses différentes : on écrit tout ainsi.",
-      "alt": [
-        "Casse conseillée pour tout le chemin d'une adresse d'API."
-      ],
-      "fact": "Le nom de domaine, lui, ne fait jamais la différence entre les deux casses."
-    },
-    {
       "number": 3,
       "dir": "across",
-      "row": 2,
-      "col": 0,
-      "answer": "CONVENTION",
-      "clue": "Règle commune de nommage, la même pour toutes les adresses de l'API.",
+      "row": 0,
+      "col": 6,
+      "answer": "SNAKE",
+      "clue": "Convention de nommage en minuscules séparées par des tirets bas, comme `user_id`",
       "alt": [
-        "Mêmes formes partout : en suivre une rend une API devinable."
+        "Style de nommage Python pour variables et fonctions, comme `nombre_de_lignes`"
       ],
-      "fact": "Beaucoup d'entreprises publient leur guide de style d'API."
+      "fact": "Le guide PEP 8 de Python recommande le snake_case pour les variables et les fonctions."
     },
     {
-      "number": 5,
+      "number": 7,
       "dir": "across",
-      "row": 4,
-      "col": 0,
-      "answer": "PLURIEL",
-      "clue": "`/livres` plutôt que `/livre` : on nomme les collections ainsi.",
+      "row": 1,
+      "col": 2,
+      "answer": "AGE",
+      "clue": "En-tête HTTP donnant la durée passée dans un cache, en secondes",
       "alt": [
-        "La règle la plus répandue pour nommer une collection dans une adresse d'API."
+        "Temps écoulé depuis qu'un cache a récupéré une réponse"
       ],
-      "fact": "Garder la même règle partout compte plus que le choix lui-même."
+      "fact": "L'en-tête Age est exprimé en secondes, et c'est le cache intermédiaire qui l'ajoute à la réponse."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 6,
-      "col": 2,
-      "answer": "RELATIVE",
-      "clue": "Un lien `\"/livres/42\"` dans une réponse : adresse sans domaine.",
+      "row": 2,
+      "col": 4,
+      "answer": "WADL",
+      "clue": "Format XML de description d'API REST, concurrent d'OpenAPI, peu utilisé aujourd'hui",
       "alt": [
-        "Adresse qui suppose qu'on reste sur le même serveur."
+        "Langage XML proposé par Sun pour décrire les ressources et méthodes d'un service web"
       ],
-      "fact": "Le client doit la compléter avec l'adresse de base de l'API."
+      "fact": "WADL a été proposé par Sun Microsystems pour décrire les services REST en XML."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "across",
-      "row": 8,
-      "col": 1,
-      "answer": "SEGMENT",
-      "clue": "`/clients/7/commandes` en compte trois : la collection, l'élément, la sous-collection.",
+      "row": 3,
+      "col": 7,
+      "answer": "ASSERT",
+      "clue": "Vérification automatique d'une condition dans un test, qui échoue si elle est fausse",
       "alt": [
-        "Chaque morceau entre deux barres d'un chemin d'API."
+        "Dans une réponse de test d'API, condition qui doit être vraie pour réussir"
       ],
-      "fact": "Au-delà de deux niveaux d'emboîtement, les adresses deviennent difficiles à lire."
+      "fact": "Node.js fournit le module intégré node:assert pour écrire ces vérifications."
     },
     {
       "number": 12,
       "dir": "across",
-      "row": 11,
-      "col": 4,
-      "answer": "FRAGMENT",
-      "clue": "Il n'arrive jamais au serveur : inutile dans l'adresse d'une API.",
+      "row": 4,
+      "col": 0,
+      "answer": "PREVIOUS",
+      "clue": "Lien de pagination pointant vers la page précédente d'une liste",
       "alt": [
-        "Partie après `#` que le navigateur garde pour lui."
+        "Lien vers la page qui précède la page courante, dans une liste paginée"
       ],
-      "fact": "Il sert aux pages, pas aux échanges entre programmes."
+      "fact": "La RFC 8288 enregistre des relations de pagination comme first, last, next et prev."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 13,
-      "col": 0,
-      "answer": "SLASH",
-      "clue": "Le `/` qui sépare chaque morceau du chemin.",
+      "row": 5,
+      "col": 7,
+      "answer": "TOTAL",
+      "clue": "Champ d'une réponse paginée qui annonce le nombre global d'éléments disponibles",
       "alt": [
-        "`/livres/` ou `/livres` : celui de la fin peut changer l'adresse."
+        "Somme de tous les éléments d'une liste, comme le montant d'un panier"
       ],
-      "fact": "Certains serveurs redirigent vers la version avec, d'autres non : il faut choisir."
+      "fact": "Certaines API omettent ce champ par défaut, car le compter sur une grande table peut coûter cher."
     },
     {
       "number": 14,
       "dir": "across",
-      "row": 16,
-      "col": 3,
-      "answer": "RECHERCHE",
-      "clue": "`GET /livres?q=dune` : chercher un texte dans une collection.",
+      "row": 6,
+      "col": 0,
+      "answer": "SINCE",
+      "clue": "Borne de début d'une période dans une requête, comme `?debut=…`",
       "alt": [
-        "Le paramètre `q` sert souvent à ça, dans une barre en haut du site."
+        "Mot de l'en-tête If-Modified-… : date à partir de laquelle la ressource a changé"
       ],
-      "fact": "Pour du texte libre à grande échelle, on s'appuie sur un moteur dédié."
+      "fact": "Si la ressource n'a pas changé depuis la date donnée, le serveur répond 304 Not Modified."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 8,
+      "col": 2,
+      "answer": "SUFFIX",
+      "clue": "Partie finale d'un nom, comme l'extension « `.html` » d'un fichier",
+      "alt": [
+        "Terminaison d'un nom de domaine public, comme « `.co.uk` »"
+      ],
+      "fact": "La Public Suffix List recense les terminaisons comme .co.uk sous lesquelles on enregistre des sites."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 8,
+      "col": 9,
+      "answer": "ULID",
+      "clue": "Identifiant de 26 caractères, trié par date de création, proche d'un UUID",
+      "alt": [
+        "Identifiant trié lexicographiquement, encodé en base 32 Crockford"
+      ],
+      "fact": "Un ULID commence par un horodatage sur 48 bits, ce qui le rend triable par date."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 10,
+      "col": 6,
+      "answer": "NESTING",
+      "clue": "Sous-ressource placée dans l'URL de sa parente, comme `/auteurs/42/livres`",
+      "alt": [
+        "Insertion d'un élément dans un autre, comme une balise dans une autre balise"
+      ],
+      "fact": "En HTML bien formé, une balise imbriquée doit se fermer avant sa balise parente."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "COUNT",
+      "clue": "Fonction d'agrégation SQL qui renvoie le nombre de lignes d'un résultat",
+      "alt": [
+        "Dans une réponse API, nombre d'éléments renvoyés dans la page courante"
+      ],
+      "fact": "Map.prototype.size, en JavaScript, donne le nombre d'entrées sans les recompter."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 4,
+      "answer": "EXAMPLE",
+      "clue": "Valeur d'illustration d'un champ dans OpenAPI, sans effet sur la validation",
+      "alt": [
+        "Cas concret donné pour illustrer une règle dans une documentation d'API"
+      ],
+      "fact": "OpenAPI permet de déclarer des exemples qui servent à la documentation et à certains outils de test."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "MINOR",
+      "clue": "Deuxième numéro d'une version sémantique : ajout compatible de fonctionnalités",
+      "alt": [
+        "Mise à jour sans rupture, comme passer de `2.4.1` à `2.5.0`"
+      ],
+      "fact": "En versionnement sémantique, une version correctrice ne modifie que le dernier numéro."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 9,
+      "answer": "SIZE",
+      "clue": "Nombre d'éléments par page demandé à une API paginée, comme `?per_page=20`",
+      "alt": [
+        "Taille d'un message en octets, annoncée dans l'en-tête Content-Length"
+      ],
+      "fact": "Content-Length compte des octets : la lettre é en vaut deux en UTF-8."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 1,
+      "answer": "RANGE",
+      "clue": "En-tête HTTP demandant une partie d'une ressource, pour reprendre un téléchargement",
+      "alt": [
+        "Intervalle d'octets demandé à un serveur, comme `bytes=0-1023` dans une requête"
+      ],
+      "fact": "Une requête satisfaite pour une partie de fichier reçoit le code 206 Partial Content."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 7,
+      "answer": "REL",
+      "clue": "Attribut HTML de « a » ou « link » qui indique le type de lien vers la ressource cible",
+      "alt": [
+        "Valeur comme « stylesheet » ou « canonical » dans une balise link de HTML"
+      ],
+      "fact": "Un attribut rel accepte plusieurs valeurs séparées par des espaces, comme « preload stylesheet »."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 9,
+      "answer": "FLUX",
+      "clue": "Architecture front-end de Facebook où les données circulent dans un seul sens",
+      "alt": [
+        "Modèle d'état avec actions, dispatcher et stores, ancêtre de Redux"
+      ],
+      "fact": "Redux s'inspire de Flux, en gardant un flux à sens unique mais avec un seul store global."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "PATTERN",
+      "clue": "Modèle d'URL décrivant un chemin avec des paramètres, comme `/users/:id`",
+      "alt": [
+        "Motif décrivant un ensemble de chaînes, comme une expression régulière"
+      ],
+      "fact": "L'API URLPattern du navigateur fait correspondre une URL à un motif avec paramètres nommés."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 7,
-      "answer": "UUID",
-      "clue": "`550e8400-e29b-41d4-a716-446655440000` : un numéro unique impossible à deviner.",
+      "col": 4,
+      "answer": "REWRITE",
+      "clue": "Traduction d'une URL publique vers une autre route interne, sans redirection visible",
       "alt": [
-        "Identifiant de 128 bits qu'on peut créer partout sans se concerter."
+        "Réécrire un chemin côté serveur avec une règle, comme dans Apache ou Nginx"
       ],
-      "fact": "La version 7, récente, commence par l'heure : les nouveaux s'écrivent dans l'ordre."
+      "fact": "Une redirection 301 change l'URL affichée par le navigateur, alors qu'une réécriture interne ne le fait pas."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "VERBE",
-      "clue": "`/creerLivre` en contient un : la méthode HTTP fait déjà ce travail.",
+      "row": 0,
+      "col": 9,
+      "answer": "KEYSET",
+      "clue": "Pagination qui reprend après la dernière clé vue, sans décalage (`OFFSET`) en base",
       "alt": [
-        "Mot d'action à éviter dans le chemin d'une ressource."
+        "Ensemble de clés triées servant à parcourir les lignes d'une table"
       ],
-      "fact": "Exception admise : une action qui n'est pas une ressource, comme `/commandes/42/annuler`."
+      "fact": "Avec OFFSET, la base parcourt les lignes sautées : la pagination par clé évite ce coût."
     },
     {
       "number": 5,
       "dir": "down",
-      "row": 4,
-      "col": 0,
-      "answer": "POST",
-      "clue": "`___ /livres` : ajouter un élément à la collection.",
+      "row": 0,
+      "col": 12,
+      "answer": "NEXT",
+      "clue": "Lien de pagination pointant vers la page suivante d'une liste",
       "alt": [
-        "Méthode qui crée, sur l'adresse de la collection et non sur celle d'un élément."
+        "En JavaScript, méthode d'un itérateur qui renvoie l'élément suivant"
       ],
-      "fact": "Le serveur choisit alors l'identifiant du nouvel élément."
+      "fact": "Chaque appel à next() d'un itérateur renvoie un objet avec les propriétés value et done."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 5,
+      "row": 1,
+      "col": 0,
+      "answer": "COMPOSITE",
+      "clue": "Identifiant formé de plusieurs champs réunis, comme (commande, ligne) en base",
+      "alt": [
+        "Motif de conception qui traite un objet isolé et un groupe de la même façon"
+      ],
+      "fact": "Dans le motif de conception composite, un objet isolé et un groupe sont traités de la même façon."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 2,
       "col": 7,
-      "answer": "FILTRAGE",
-      "clue": "`?statut=paye&ville=Lyon` : ne garder que certains éléments d'une liste.",
+      "answer": "LAST",
+      "clue": "Lien de pagination vers la dernière page de résultats",
       "alt": [
-        "Réduire une collection avec des paramètres après le `?`."
+        "Dernier élément d'une liste, en JavaScript, accessible via `at(-1)`"
       ],
-      "fact": "Trop de filtres possibles finissent par réinventer un langage de requête."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 5,
-      "col": 9,
-      "answer": "KEBAB",
-      "clue": "`/bons-de-commande` : cette casse avec des tirets entre les mots.",
-      "alt": [
-        "Casse « en brochette » : des mots en minuscules reliés par des tirets."
-      ],
-      "fact": "On la préfère dans les adresses : les moteurs de recherche lisent les tirets comme des espaces."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 8,
-      "col": 2,
-      "answer": "ENCODAGE",
-      "clue": "`?q=caf%C3%A9` : le « é » d'un mot cherché passe par là.",
-      "alt": [
-        "Transformation des caractères spéciaux d'un paramètre avant l'envoi."
-      ],
-      "fact": "`encodeURIComponent` le fait en JavaScript."
+      "fact": "La RFC 8288 normalise les liens de pagination first, last, next et prev."
     },
     {
       "number": 11,
       "dir": "down",
-      "row": 8,
+      "row": 3,
       "col": 11,
-      "answer": "PROTOCOLE",
-      "clue": "Une API publique l'impose sécurisé : jamais `http://` en clair.",
+      "answer": "RELATION",
+      "clue": "Nature d'un lien entre deux ressources, comme « parent » ou « auteur » en HATEOAS",
       "alt": [
-        "Premier morceau de l'adresse d'une API, avant `://`."
+        "Dans une base de données, lien logique entre deux tables, souvent via une clé étrangère"
       ],
-      "fact": "Les navigateurs marquent désormais les sites en clair comme « non sécurisés »."
+      "fact": "Les types de lien sont enregistrés auprès de l'IANA et publiés dans la RFC 8288."
     },
     {
-      "number": 13,
+      "number": 15,
       "dir": "down",
-      "row": 13,
-      "col": 0,
-      "answer": "SLUG",
-      "clue": "`/articles/mon-premier-billet` : la fin lisible tirée du titre.",
+      "row": 6,
+      "col": 6,
+      "answer": "FEIGN",
+      "clue": "Client HTTP Java déclaratif : on décrit une API par une interface annotée",
       "alt": [
-        "Version d'un titre en minuscules, sans accents, avec des tirets."
+        "Dans les tests, faire semblant de répondre à la place du vrai service"
       ],
-      "fact": "Le mot vient de l'imprimerie, où il désignait un court titre de travail."
+      "fact": "Feign a été développé chez Netflix, puis repris par Spring sous le nom OpenFeign."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 2,
+      "answer": "SEQUENTIAL",
+      "clue": "Identifiant attribué dans l'ordre, un après l'autre, comme 1, 2, 3 par la base",
+      "alt": [
+        "Qui se fait l'un après l'autre, sans parallélisme ni concurrence"
+      ],
+      "fact": "Des identifiants séquentiels permettent de deviner les ressources voisines, ce qui favorise l'énumération."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 8,
+      "col": 4,
+      "answer": "FILTERING",
+      "clue": "Restriction des résultats d'une liste par des paramètres, comme `?statut=ouvert`",
+      "alt": [
+        "Ne garder que les éléments d'une liste qui respectent une condition"
+      ],
+      "fact": "Array.prototype.filter() renvoie un nouveau tableau et ne modifie pas l'original."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 8,
+      "col": 9,
+      "answer": "UNTIL",
+      "clue": "Borne de fin d'une période dans une requête, comme `?fin=…`",
+      "alt": [
+        "Dernière date incluse dans une fenêtre de temps demandée à une API"
+      ],
+      "fact": "En Ruby, le mot-clé until est l'inverse de while : la boucle tourne tant que la condition est fausse."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 0,
+      "answer": "CAMEL",
+      "clue": "Convention où chaque mot commence par une majuscule, sauf le premier : `userId`",
+      "alt": [
+        "Style de nommage JavaScript pour variables et fonctions, comme `getUserName`"
+      ],
+      "fact": "Les méthodes intégrées de JavaScript suivent le camelCase, comme Object.getOwnPropertyNames."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 7,
+      "answer": "MAJOR",
+      "clue": "Premier numéro d'une version sémantique X.Y.Z, incrémenté pour une rupture incompatible",
+      "alt": [
+        "Version d'une API qui casse la compatibilité, comme passer de `/v1` à `/v2`"
+      ],
+      "fact": "Selon SemVer, une version 0.y.z est en développement et peut changer sans préavis."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 12,
+      "col": 12,
+      "answer": "PREFIX",
+      "clue": "Partie initiale d'une chaîne, comme le « `https://` » au début d'une URL",
+      "alt": [
+        "Marque de moteur placée devant une propriété CSS non standard, comme `-webkit-`"
+      ],
+      "fact": "En CSS, un préfixe vendeur comme -webkit- ou -moz- signale une propriété non standard."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 14,
+      "col": 9,
+      "answer": "SELF",
+      "clue": "Lien pointant vers la ressource elle-même dans une réponse d'API (HATEOAS)",
+      "alt": [
+        "En JavaScript, variable globale désignant l'objet global, équivalent de window"
+      ],
+      "fact": "Dans une page web classique, self et window désignent le même objet global."
     }
   ]
 }

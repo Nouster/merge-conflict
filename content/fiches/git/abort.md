@@ -2,7 +2,7 @@
 mot: ABORT
 titre: --abort
 niveau: 2
-voir_aussi: [MERGE, CONFLIT, REBASE, MERGETOOL]
+voir_aussi: [MERGE, CONFLICT, REBASE, MERGETOOL]
 docs:
   - titre: Documentation Git – git merge
     url: https://git-scm.com/docs/git-merge

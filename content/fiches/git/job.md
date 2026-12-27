@@ -2,7 +2,7 @@
 mot: "JOB"
 titre: "Job"
 niveau: 1
-voir_aussi: ["STEP", "RUNNER", "WORKFLOW"]
+voir_aussi: [STEP, RUNNER, WORKFLOW]
 docs:
   - titre: "Documentation GitHub – Job"
     url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs

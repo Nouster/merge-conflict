@@ -2,7 +2,7 @@
 mot: "HISTORY"
 titre: "Historique des commits"
 niveau: 1
-voir_aussi: ["LOG", "GRAPHE", "PARENT"]
+voir_aussi: [LOG, PARENT]
 docs:
   - titre: "Documentation Git – Historique des commits"
     url: https://git-scm.com/docs/git-log

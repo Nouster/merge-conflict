@@ -2,7 +2,7 @@
 mot: "COMMAND"
 titre: "Commande"
 niveau: 1
-voir_aussi: ["OPTION", "CLI"]
+voir_aussi: [OPTION, CLI]
 docs:
   - titre: "Documentation Git – Commande"
     url: https://git-scm.com/docs/gitglossary

@@ -2,7 +2,7 @@
 mot: SCHEDULE
 titre: schedule (lancement planifié)
 niveau: 1
-voir_aussi: [CRON, DECLENCHEUR, WORKFLOW]
+voir_aussi: [CRON]
 docs:
   - titre: "GitHub Docs – Events : schedule"
     url: https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule

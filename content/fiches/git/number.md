@@ -2,7 +2,7 @@
 mot: "NUMBER"
 titre: "Numéro de ticket"
 niveau: 1
-voir_aussi: ["ISSUE"]
+voir_aussi: [ISSUE]
 docs:
   - titre: "Documentation GitLab – Numéro de ticket"
     url: https://docs.gitlab.com/user/markdown/

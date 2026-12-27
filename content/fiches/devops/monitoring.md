@@ -2,7 +2,7 @@
 mot: MONITORING
 titre: Monitoring
 niveau: 3
-voir_aussi: [ALERTE, OBSERVABILITE, LOG, CANARY]
+voir_aussi: [LOG]
 docs:
   - titre: Google SRE Book – Monitoring Distributed Systems
     url: https://sre.google/sre-book/monitoring-distributed-systems/

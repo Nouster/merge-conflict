@@ -2,7 +2,7 @@
 mot: ORCHESTRATION
 titre: Orchestration
 niveau: 2
-voir_aussi: [KUBERNETES, SCALABILITE, CONTENEUR, RESILIENCE]
+voir_aussi: [COLLABORATION, CONFIGURATION, DELIVERABLE]
 docs:
   - titre: Kubernetes – Vue d'ensemble
     url: https://kubernetes.io/fr/docs/concepts/overview/what-is-kubernetes/

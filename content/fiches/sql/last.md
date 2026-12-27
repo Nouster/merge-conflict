@@ -2,7 +2,7 @@
 mot: LAST
 titre: LAST
 niveau: 1
-voir_aussi: [TRI, "NULL", DESC]
+voir_aussi: ["NULL", DESC]
 docs:
   - titre: Documentation PostgreSQL – ORDER BY
     url: https://www.postgresql.org/docs/current/queries-order.html

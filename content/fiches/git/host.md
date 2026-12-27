@@ -2,7 +2,7 @@
 mot: HOST
 titre: Hébergeur
 niveau: 1
-voir_aussi: [SERVEUR, DISTANT, TOKEN, README]
+voir_aussi: [REMOTE, TOKEN, README]
 docs:
   - titre: GitHub – À propos de GitHub et de Git
     url: https://docs.github.com/fr/get-started/start-your-journey/about-github-and-git

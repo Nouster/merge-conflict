@@ -2,7 +2,7 @@
 mot: PREMATURE
 titre: Optimisation prématurée
 niveau: 1
-voir_aussi: [KISS, LISIBLE, YAGNI]
+voir_aussi: ["KISS", "YAGNI"]
 docs:
   - titre: Wikipédia – Optimisation de code
     url: https://fr.wikipedia.org/wiki/Optimisation_de_code

@@ -2,7 +2,7 @@
 mot: ENTRYPOINT
 titre: ENTRYPOINT
 niveau: 2
-voir_aussi: [IMAGE, CONTENEUR, DOCKER]
+voir_aussi: [IMAGE, DOCKER]
 docs:
   - titre: Référence Dockerfile – ENTRYPOINT
     url: https://docs.docker.com/reference/dockerfile/#entrypoint

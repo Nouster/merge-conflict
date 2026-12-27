@@ -2,7 +2,7 @@
 mot: MIGRATION
 titre: Migration de schéma
 niveau: 3
-voir_aussi: [SCHEMA, TRANSACTION, INTEGRITE]
+voir_aussi: [SCHEMA]
 docs:
   - titre: Documentation Flyway – Migrations
     url: https://documentation.red-gate.com/fd/migrations-271585107.html

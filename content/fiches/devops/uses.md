@@ -2,7 +2,7 @@
 mot: USES
 titre: uses (action réutilisable)
 niveau: 1
-voir_aussi: [ETAPE, SETUPJAVA, ACTIONS]
+voir_aussi: [ACTIONS]
 docs:
   - titre: "GitHub Docs – Workflow syntax : jobs.<job_id>.steps[*].uses"
     url: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsuses

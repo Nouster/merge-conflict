@@ -2,7 +2,7 @@
 mot: EXEC
 titre: docker exec
 niveau: 2
-voir_aussi: [ATTACH, CONTENEUR, DOCKER]
+voir_aussi: [ATTACH, DOCKER]
 docs:
   - titre: Docker Docs – docker container exec
     url: https://docs.docker.com/reference/cli/docker/container/exec/

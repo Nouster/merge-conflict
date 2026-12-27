@@ -5,41 +5,53 @@
   "grid": 4,
   "title": "Mettre en ligne",
   "branch": "feat/en-ligne",
-  "dense": true,
-  "width": 12,
-  "height": 15,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
-    "answer": "PREPROD",
-    "clue": "Copie fidèle de l'environnement réel, dernier arrêt avant la mise en ligne.",
-    "fact": "Plus il ressemble à la prod (données, réseau, versions), moins on a de surprises.",
+    "answer": "DEPLOYMENT",
+    "clue": "Mettre une nouvelle version de l'application en service.",
+    "fact": "Les équipes les plus performantes le font plusieurs fois par jour, par petits pas.",
     "cells": [
       [
         0,
-        1
+        9
       ],
       [
         12,
-        6
+        0
       ],
       [
-        4,
+        14,
         11
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        5,
+        5
       ],
       [
         7,
         0
       ],
       [
-        1,
-        6
+        18,
+        7
       ],
       [
-        8,
-        9
+        15,
+        3
       ],
       [
-        0,
-        9
+        11,
+        3
       ]
     ]
   },
@@ -48,176 +60,396 @@
       "number": 3,
       "dir": "across",
       "row": 1,
-      "col": 5,
-      "answer": "CRENEAU",
-      "clue": "Plage horaire réservée à une mise à jour, souvent la nuit ou le week-end.",
+      "col": 0,
+      "answer": "BACKUP",
+      "clue": "Copie de secours des données.",
       "alt": [
-        "Fenêtre de maintenance : le ___ prévu pour intervenir sans gêner."
+        "`pg_dump` en crée un pour PostgreSQL."
       ],
-      "fact": "On le choisit quand le trafic est le plus faible, ce que les métriques montrent."
+      "fact": "Une copie jamais restaurée est une copie dont on ne sait rien."
     },
     {
-      "number": 4,
+      "number": 5,
       "dir": "across",
-      "row": 2,
-      "col": 0,
-      "answer": "JOB",
-      "clue": "Dans une chaîne de mise en ligne, `deploy:` en est un, lancé après `test:`.",
+      "row": 1,
+      "col": 7,
+      "answer": "QUEUE",
+      "clue": "File d'attente où les jobs patientent jusqu'à un runner libre.",
       "alt": [
-        "Bloc de la chaîne qui tourne sur sa propre machine, avec ses étapes."
+        "`queued` : le statut d'un job qui y est."
       ],
-      "fact": "On peut le protéger : il attend alors qu'une personne autorisée l'approuve."
+      "fact": "Si elle grossit, il manque des machines."
     },
     {
       "number": 6,
       "dir": "across",
-      "row": 4,
-      "col": 5,
-      "answer": "COUPURE",
-      "clue": "Interruption de service pendant une mise à jour : on cherche à l'éviter.",
+      "row": 3,
+      "col": 4,
+      "answer": "DOWNLOAD",
+      "clue": "Récupérer un fichier sur sa machine ou son runner.",
       "alt": [
-        "« Service indisponible de 22 h à 23 h » : on prévient les utilisateurs."
+        "`actions/___-artifact` récupère un artefact."
       ],
-      "fact": "Les déploiements modernes visent zéro interruption, en remplaçant les serveurs un par un."
+      "fact": "Le cache des dépendances évite de tout retélécharger à chaque run."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "DEPLOY",
+      "clue": "Installer et activer une version sur un serveur.",
+      "alt": [
+        "`kubectl apply` est une façon de le faire sur Kubernetes."
+      ],
+      "fact": "Déployer n'est pas forcément ouvrir aux utilisateurs : un drapeau peut masquer."
     },
     {
       "number": 9,
       "dir": "across",
+      "row": 5,
+      "col": 9,
+      "answer": "STEP",
+      "clue": "Commande ou action à l'intérieur d'un job.",
+      "alt": [
+        "Une ligne `- run: npm test` en est une."
+      ],
+      "fact": "Si l'une échoue, les suivantes du même job ne sont pas lancées."
+    },
+    {
+      "number": 13,
+      "dir": "across",
       "row": 7,
       "col": 0,
-      "answer": "PIPELINE",
-      "clue": "Chaîne automatique qui emmène une version jusqu'aux utilisateurs.",
+      "answer": "METRIC",
+      "clue": "Mesure chiffrée suivie dans le temps : temps de réponse, erreurs.",
       "alt": [
-        "Si elle est rouge, rien ne part en ligne."
+        "Grafana en trace les courbes."
       ],
-      "fact": "Ses dernières étapes peuvent attendre une validation humaine avant d'aller plus loin."
+      "fact": "Une mesure qu'on ne regarde jamais ne sert à rien."
     },
     {
-      "number": 10,
+      "number": 15,
+      "dir": "across",
+      "row": 8,
+      "col": 5,
+      "answer": "ONCALL",
+      "clue": "Être joignable pour intervenir en cas de panne, la nuit aussi.",
+      "alt": [
+        "La personne de garde cette semaine : « who is ___ ? »."
+      ],
+      "fact": "Un bon planning tourne pour ne pas épuiser toujours les mêmes."
+    },
+    {
+      "number": 16,
       "dir": "across",
       "row": 9,
-      "col": 7,
-      "answer": "FUMEE",
-      "clue": "Test de ___ : vérifier en deux minutes que l'appli démarre et répond.",
+      "col": 0,
+      "answer": "DNS",
+      "clue": "Système qui traduit un nom de site en adresse IP.",
       "alt": [
-        "On allume et on regarde si ça fume : premier test rapide après une mise en ligne."
+        "`dig example.com` l'interroge."
       ],
-      "fact": "Le nom viendrait de l'électronique : on branche la carte et on regarde si elle fume."
+      "fact": "Ses réponses sont mises en cache : un changement peut mettre du temps."
     },
     {
-      "number": 11,
+      "number": 17,
       "dir": "across",
-      "row": 12,
-      "col": 2,
-      "answer": "VENDREDI",
-      "clue": "Jour où l'on évite de mettre en ligne, pour ne pas réparer pendant le week-end.",
+      "row": 10,
+      "col": 3,
+      "answer": "SHELL",
+      "clue": "Interpréteur de commandes, comme bash.",
       "alt": [
-        "« Pas de mise en prod le ___ » : règle répandue dans beaucoup d'équipes."
+        "`___: bash` choisit celui d'une étape."
       ],
-      "fact": "Une équipe qui livre souvent et sans peur finit par pouvoir livrer ce jour-là aussi."
+      "fact": "Sur Windows, les runners utilisent PowerShell par défaut."
     },
     {
-      "number": 12,
+      "number": 18,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "LINT",
+      "clue": "Analyser le code sans l'exécuter pour trouver les défauts.",
+      "alt": [
+        "`npm run ___`"
+      ],
+      "fact": "Placé en tête de pipeline, il échoue vite et coûte peu."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 3,
+      "answer": "GITHUB",
+      "clue": "Plateforme qui héberge des dépôts Git et propose Actions.",
+      "alt": [
+        "`___.com/org/repo`"
+      ],
+      "fact": "Microsoft l'a rachetée en 2018."
+    },
+    {
+      "number": 24,
       "dir": "across",
       "row": 14,
-      "col": 1,
-      "answer": "ANNONCE",
-      "clue": "Message aux utilisateurs avant une intervention : date, durée, impact.",
+      "col": 0,
+      "answer": "WIKI",
+      "clue": "Site de documentation que toute l'équipe peut modifier.",
       "alt": [
-        "« Maintenance samedi de 2 h à 4 h » : l'___ affichée en bandeau sur le site."
+        "GitHub en propose un onglet à côté du code."
       ],
-      "fact": "Une page de statut publique centralise ces messages et rassure les clients."
+      "fact": "Le mot hawaïen signifie « rapide »."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "PLUGIN",
+      "clue": "Extension qui ajoute des tâches à Maven ou Gradle.",
+      "alt": [
+        "`maven-surefire-___` lance les tests."
+      ],
+      "fact": "Chaque objectif Maven est en réalité fourni par l'un d'eux."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 7,
+      "answer": "UBUNTU",
+      "clue": "Distribution Linux du runner `___-latest`.",
+      "alt": [
+        "`FROM ___:24.04`"
+      ],
+      "fact": "Le mot vient des langues bantoues et évoque l'humanité partagée."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 1,
+      "answer": "BASH",
+      "clue": "Le shell par défaut des runners Linux.",
+      "alt": [
+        "`#!/usr/bin/env ___`"
+      ],
+      "fact": "Son nom signifie « Bourne-Again SHell »."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 6,
+      "answer": "HEALTH",
+      "clue": "`/___` : route qu'on interroge pour savoir si le service va bien.",
+      "alt": [
+        "`___check` : test périodique d'un conteneur."
+      ],
+      "fact": "Elle doit rester rapide : on l'appelle très souvent."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 1,
-      "answer": "PRODUCTION",
-      "clue": "L'environnement final : une erreur ici touche de vrais clients.",
+      "col": 9,
+      "answer": "DEVOPS",
+      "clue": "Rapprocher développement et exploitation pour livrer vite et bien.",
       "alt": [
-        "Là où la version testée arrive en dernier, pour tout le monde."
+        "Contraction de deux métiers longtemps séparés."
       ],
-      "fact": "On y limite les accès : peu de personnes peuvent s'y connecter directement."
+      "fact": "Le mot s'est répandu avec les conférences DevOpsDays, lancées à Gand en 2009."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 9,
-      "answer": "DEV",
-      "clue": "Environnement du développeur : on y casse tout sans gêner personne.",
+      "col": 11,
+      "answer": "README",
+      "clue": "Fichier qui présente un projet à l'ouverture du dépôt.",
       "alt": [
-        "Abrégé de développement : l'environnement où l'on code et essaie."
+        "`___.md` à la racine."
       ],
-      "fact": "On le remet souvent à zéro : rien de ce qu'il contient n'est précieux."
+      "fact": "GitHub l'affiche automatiquement sous la liste des fichiers."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 1,
+      "col": 0,
+      "answer": "BUILD",
+      "clue": "Compiler et assembler le code en un livrable.",
+      "alt": [
+        "`docker ___ .` fabrique une image."
+      ],
+      "fact": "Deux builds du même commit devraient donner le même résultat.",
+      "confusion": {
+        "with": "RELEASE",
+        "hint": "Ici, on fabrique le livrable à partir du code, à chaque commit."
+      }
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
       "col": 5,
-      "answer": "CHECKLIST",
-      "clue": "Liste des points à vérifier, cochés un par un, avant de mettre en ligne.",
+      "answer": "PROXY",
+      "clue": "Intermédiaire qui relaie les requêtes entre client et serveur.",
       "alt": [
-        "Les pilotes en suivent une avant chaque décollage ; les équipes aussi avant une livraison."
+        "Nginx en « reverse » reçoit les requêtes et les passe aux serveurs."
       ],
-      "fact": "Le chirurgien Atul Gawande a montré qu'une simple liste à cocher réduit les erreurs à l'hôpital."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 3,
-      "col": 11,
-      "answer": "DEPLOIEMENT",
-      "clue": "Copier la nouvelle version sur les serveurs et la démarrer.",
-      "alt": [
-        "Il peut être manuel, avec un script, ou automatique au bout de la chaîne."
-      ],
-      "fact": "Les équipes les plus rapides en font plusieurs par jour, chacun petit."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 6,
-      "col": 3,
-      "answer": "RECETTE",
-      "clue": "Environnement où le métier valide les fonctionnalités avant leur sortie.",
-      "alt": [
-        "Le client teste ici la nouvelle version et donne son accord."
-      ],
-      "fact": "En anglais, on parle souvent d'UAT : User Acceptance Testing."
+      "fact": "Placé devant des serveurs, on parle de « reverse proxy »."
     },
     {
       "number": 8,
       "dir": "down",
-      "row": 6,
-      "col": 9,
-      "answer": "PROMOTION",
-      "clue": "Faire passer la même version d'un environnement au suivant, sans la reconstruire.",
+      "row": 5,
+      "col": 2,
+      "answer": "PATHS",
+      "clue": "Filtre d'un workflow sur les fichiers modifiés.",
       "alt": [
-        "Le paquet testé monte d'un étage : on ne refait pas le build, on le déplace."
+        "`on: push: ___: ['src/**']`"
       ],
-      "fact": "C'est ce qui garantit que la prod tourne exactement ce qui a été testé."
+      "fact": "On évite ainsi de relancer la CI pour une simple faute dans la doc."
     },
     {
       "number": 10,
       "dir": "down",
-      "row": 9,
-      "col": 7,
-      "answer": "FREEZE",
-      "clue": "Code ___ : plus aucune mise en ligne autorisée, par exemple avant les fêtes.",
+      "row": 5,
+      "col": 10,
+      "answer": "TOIL",
+      "clue": "Travail manuel répétitif, sans valeur durable.",
       "alt": [
-        "Période de gel : on ne livre plus rien, sauf correction urgente."
+        "Le terme de Google SRE pour la corvée à automatiser."
       ],
-      "fact": "Les sites marchands en font souvent un avant le Black Friday."
+      "fact": "Les équipes SRE de Google visent à le garder sous 50 % de leur temps."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 5,
+      "col": 12,
+      "answer": "PUSH",
+      "clue": "Envoyer ses commits vers le dépôt distant.",
+      "alt": [
+        "`git ___ origin main`"
+      ],
+      "fact": "Le serveur le refuse s'il a des commits que tu n'as pas."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
+      "col": 7,
+      "answer": "LOCAL",
+      "clue": "Qui se passe sur sa propre machine.",
+      "alt": [
+        "`___host` désigne la machine elle-même."
+      ],
+      "fact": "« Ça marche chez moi » : le local n'est pas la production."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 7,
+      "col": 0,
+      "answer": "MODULE",
+      "clue": "Partie d'un projet qui se construit ou s'importe séparément.",
+      "alt": [
+        "`<___s>` liste les sous-projets d'un POM parent."
+      ],
+      "fact": "Maven construit les sous-projets dans l'ordre de leurs dépendances."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 7,
+      "col": 5,
+      "answer": "CODE",
+      "clue": "Le texte écrit par les développeurs.",
+      "alt": [
+        "Infrastructure as ___ : décrire les serveurs dans des fichiers."
+      ],
+      "fact": "Ce qui est versionné se relit, se teste et se restaure."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 10,
+      "col": 3,
+      "answer": "STAGING",
+      "clue": "Environnement de recette, copie de la prod, avant la mise en service.",
+      "alt": [
+        "On y valide la version juste avant la production."
+      ],
+      "fact": "Plus il ressemble à la prod, moins on a de surprises."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 11,
+      "col": 11,
+      "answer": "DISPATCH",
+      "clue": "`workflow____` : lancer un workflow à la main.",
+      "alt": [
+        "`repository____` : déclencher depuis l'extérieur via l'API."
+      ],
+      "fact": "Le bouton « Run workflow » n'apparaît qu'avec ce déclencheur sur la branche par défaut."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 5,
+      "answer": "STRING",
+      "clue": "Type de données : une chaîne de caractères.",
+      "alt": [
+        "`\"1.20\"` entre guillemets en YAML."
+      ],
+      "fact": "Sans guillemets, `1.20` devient le nombre 1.2."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 12,
+      "col": 7,
+      "answer": "CULTURE",
+      "clue": "Le C de CALMS : les habitudes et valeurs partagées d'une équipe.",
+      "alt": [
+        "DevOps est d'abord cela, avant les outils."
+      ],
+      "fact": "La culture « sans reproche » aide à parler franchement des erreurs."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 1,
+      "answer": "GITLAB",
+      "clue": "Plateforme avec CI intégrée, décrite dans `.___-ci.yml`.",
+      "alt": [
+        "Ses fusions s'appellent des merge requests."
+      ],
+      "fact": "Elle peut être installée sur ses propres serveurs."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 9,
+      "answer": "NULL",
+      "clue": "Valeur YAML pour « rien », aussi écrite `~`.",
+      "alt": [
+        "`tag: ___` : la clé existe mais n'a pas de valeur."
+      ],
+      "fact": "Une clé sans rien après les deux-points a aussi cette valeur."
     }
   ],
   "lock": {
-    "word": 10,
+    "word": 0,
     "keys": [
-      2,
-      4
+      18,
+      19
     ]
   }
 }

@@ -2,7 +2,7 @@
 mot: BUILD
 titre: Build
 niveau: 1
-voir_aussi: [PIPELINE, ARTEFACT, MAVEN, ETAPE]
+voir_aussi: [PIPELINE]
 docs:
   - titre: Apache Maven – Getting Started
     url: https://maven.apache.org/guides/getting-started/

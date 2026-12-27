@@ -2,7 +2,7 @@
 mot: HATEOAS
 titre: HATEOAS
 niveau: 3
-voir_aussi: [REST, PAGINATION, RESSOURCE]
+voir_aussi: [REST]
 docs:
   - titre: Martin Fowler – Richardson Maturity Model
     url: https://martinfowler.com/articles/richardsonMaturityModel.html

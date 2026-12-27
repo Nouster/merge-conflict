@@ -2,7 +2,7 @@
 mot: RELATE
 titre: RELATE
 niveau: 2
-voir_aussi: [RELATION, JOINTURE, MANY]
+voir_aussi: [RELATION, MANY]
 docs:
   - titre: Documentation PostgreSQL – Tables et jointures
     url: https://www.postgresql.org/docs/current/queries-table-expressions.html

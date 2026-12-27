@@ -2,7 +2,7 @@
 mot: "REF"
 titre: "Référence Git"
 niveau: 1
-voir_aussi: ["HEAD", "TAG", "BRANCH"]
+voir_aussi: [HEAD, TAG, BRANCH]
 docs:
   - titre: "Documentation Git – Référence Git"
     url: https://git-scm.com/docs/gitglossary

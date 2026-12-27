@@ -2,7 +2,7 @@
 mot: CASCADE
 titre: ON DELETE CASCADE
 niveau: 1
-voir_aussi: [INTEGRITE, DELETE]
+voir_aussi: [DELETE]
 docs:
   - titre: Documentation PostgreSQL – Foreign Keys
     url: https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK

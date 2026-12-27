@@ -2,7 +2,7 @@
 mot: "ARTIFACT"
 titre: "Artefact de workflow"
 niveau: 1
-voir_aussi: ["WORKFLOW", "JOB"]
+voir_aussi: [WORKFLOW, JOB]
 docs:
   - titre: "Documentation GitHub – Artefact de workflow"
     url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts

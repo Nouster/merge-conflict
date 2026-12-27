@@ -2,7 +2,7 @@
 mot: CLUSTER
 titre: Cluster Kubernetes
 niveau: 3
-voir_aussi: [KUBERNETES, WORKER, ETCD]
+voir_aussi: [ETCD]
 docs:
   - titre: Kubernetes – Cluster Architecture
     url: https://kubernetes.io/docs/concepts/architecture/

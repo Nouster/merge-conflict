@@ -2,7 +2,7 @@
 mot: CONFIGMAP
 titre: ConfigMap
 niveau: 3
-voir_aussi: [SECRET, PARAMETRAGE, POD]
+voir_aussi: [SECRET, POD]
 docs:
   - titre: Kubernetes – ConfigMaps
     url: https://kubernetes.io/docs/concepts/configuration/configmap/

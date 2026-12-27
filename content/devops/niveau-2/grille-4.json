@@ -4,108 +4,301 @@
   "title": "Lancer des conteneurs",
   "branch": "feat/lancer",
   "seed": 1,
-  "dense": true,
   "mystery": {
-    "answer": "EPHEMERE",
-    "clue": "Un conteneur l'est : supprimé, il emporte avec lui tout ce qu'il a écrit.",
-    "fact": "On le traite comme du bétail, pas comme un animal de compagnie : il est remplaçable."
+    "answer": "EPHEMERAL",
+    "clue": "Qui peut disparaître à tout moment : un conteneur ne garde rien sans volume.",
+    "fact": "C'est ce qui permet de le remplacer au lieu de le réparer."
   },
   "words": [
     {
-      "answer": "MAPPING",
-      "clue": "`-p 8080:80` : relier un port de l'hôte à un port interne.",
-      "alt": ["Correspondance entre le port de la machine et celui de l'appli isolée."],
-      "fact": "À gauche le port de l'hôte, à droite celui de l'intérieur : on les inverse souvent."
-    },
-    {
-      "answer": "EXEC",
-      "clue": "`___ -it api sh` : ouvrir un shell dans l'appli qui tourne.",
-      "alt": ["Lancer une commande de plus à l'intérieur d'une instance déjà démarrée."],
-      "fact": "Ce qu'on y change à la main disparaît au prochain redémarrage."
-    },
-    {
-      "answer": "PS",
-      "clue": "`___ -a` liste tout ce qui tourne, et aussi ce qui s'est arrêté.",
-      "alt": ["Deux lettres, comme la commande Unix qui liste les processus."],
-      "fact": "Ajouter `--format` permet de n'afficher que les colonnes utiles."
-    },
-    {
-      "answer": "DETACHE",
-      "clue": "Mode `-d` : lancé en arrière-plan, il rend la main au terminal.",
-      "alt": ["Option qui lance l'appli sans bloquer le terminal."],
-      "fact": "Pour revoir ce qu'il affiche, on utilise `docker logs -f`."
-    },
-    {
-      "answer": "HEALTHCHECK",
-      "clue": "Instruction qui teste régulièrement si l'appli répond : healthy ou unhealthy.",
-      "alt": ["`--health-cmd \"curl -f localhost/health\"` : un contrôle de santé intégré."],
-      "fact": "Compose peut attendre qu'un service soit sain avant de démarrer le suivant."
-    },
-    {
-      "answer": "MONTAGE",
-      "clue": "`-v $(pwd):/app` : partager un dossier de l'hôte avec l'intérieur.",
-      "alt": ["Bind mount en anglais : un dossier local visible à l'intérieur."],
-      "fact": "Pratique en dev pour voir ses modifications sans tout reconstruire."
-    },
-    {
-      "answer": "RESTART",
-      "clue": "`--___ unless-stopped` : relancer l'appli si elle plante.",
-      "alt": ["Politique qui relance automatiquement un processus arrêté tout seul."],
-      "fact": "`on-failure:5` limite à cinq tentatives."
-    },
-    {
-      "answer": "ATTACH",
-      "clue": "`___ api` : rebrancher son terminal sur une appli lancée en arrière-plan.",
-      "alt": ["Le contraire de `-d` : voir en direct ce que l'appli affiche."],
-      "fact": "Ctrl+P puis Ctrl+Q permet de repartir sans arrêter le conteneur."
+      "answer": "ITERATION",
+      "clue": "Cycle court qui produit un résultat à montrer et à corriger.",
+      "alt": [
+        "Chaque sprint en est une."
+      ],
+      "fact": "Des cycles courts réduisent le coût d'une mauvaise idée."
     },
     {
       "answer": "INSPECT",
-      "clue": "`___ api` : tout le détail en JSON : adresse IP, variables, réseau.",
-      "alt": ["Commande qui affiche la configuration complète d'une image ou d'un réseau."],
-      "fact": "`--format '{{.State.Status}}'` en extrait un seul champ."
+      "clue": "Commande qui renvoie en JSON la configuration détaillée d'un conteneur.",
+      "alt": [
+        "`docker ___ web`"
+      ],
+      "fact": "Elle révèle aussi les variables d'environnement, secrets compris."
     },
     {
-      "answer": "CGROUP",
-      "clue": "Mécanisme du noyau Linux qui plafonne le CPU et la mémoire d'un processus isolé.",
-      "alt": ["`--memory 512m` s'appuie dessus pour plafonner la RAM."],
-      "fact": "Les namespaces isolent ce qu'on voit, celui-ci limite ce qu'on consomme."
+      "answer": "CHMOD",
+      "clue": "Commande qui change les droits d'un fichier, comme le rendre exécutable.",
+      "alt": [
+        "`___ +x entrypoint.sh`"
+      ],
+      "fact": "`COPY --chmod` évite une couche supplémentaire."
     },
     {
-      "answer": "CONTENEUR",
-      "clue": "Processus isolé, qui croit être seul sur la machine.",
-      "alt": ["On en lance dix depuis la même image, chacun avec ses propres fichiers."],
-      "fact": "Il partage le noyau de l'hôte : il démarre bien plus vite qu'une machine virtuelle."
+      "answer": "ADD",
+      "clue": "Instruction qui copie et sait aussi extraire une archive ou lire une URL.",
+      "alt": [
+        "Préférez `COPY`, sauf pour ces cas, à ___."
+      ],
+      "fact": "Sa magie surprend : d'où la préférence pour `COPY`."
     },
     {
-      "answer": "VOLUME",
-      "clue": "Seul endroit où écrire les données à garder quand l'instance est recréée.",
-      "alt": ["`-v pgdata:/var/lib/postgresql/data` : un ___ nommé."],
-      "fact": "Docker le range sous `/var/lib/docker/volumes` sur l'hôte."
+      "answer": "CONTEXT",
+      "clue": "Dossier envoyé au moteur pour construire l'image.",
+      "alt": [
+        "`docker build -f api/Dockerfile .` : le `.` est le ___."
+      ],
+      "fact": "Un `.dockerignore` l'allège et évite d'y glisser des secrets."
+    },
+    {
+      "answer": "DEBIAN",
+      "clue": "Distribution de base de beaucoup d'images officielles, à base de `apt`.",
+      "alt": [
+        "`bookworm` est une de ses versions."
+      ],
+      "fact": "Ses images `slim` sont un bon compromis."
+    },
+    {
+      "answer": "HEALTHCHECK",
+      "clue": "Instruction qui fait tester régulièrement le conteneur par Docker.",
+      "alt": [
+        "`___ CMD curl -f http://localhost/`"
+      ],
+      "fact": "Kubernetes l'ignore et utilise ses propres sondes."
+    },
+    {
+      "answer": "CHECKOUT",
+      "clue": "Action qui récupère le code du dépôt sur le runner.",
+      "alt": [
+        "`uses: actions/___@v4`"
+      ],
+      "fact": "Par défaut elle ne récupère que le dernier commit."
+    },
+    {
+      "answer": "LABEL",
+      "clue": "Instruction Dockerfile qui ajoute des métadonnées à une image.",
+      "alt": [
+        "`___ org.opencontainers.image.source=…`"
+      ],
+      "fact": "Ces annotations relient l'image à son dépôt."
+    },
+    {
+      "answer": "APACHE",
+      "clue": "Serveur web à modules, là où Nginx mise sur les évènements.",
+      "alt": [
+        "`httpd` est l'image officielle du serveur ___."
+      ],
+      "fact": "Ses fichiers `.htaccess` règlent un dossier sans redémarrer."
+    },
+    {
+      "answer": "STEP",
+      "clue": "Unité d'un job ; partage le disque avec les autres du même job.",
+      "alt": [
+        "Une ___ peut avoir `if:` et `continue-on-error:`."
+      ],
+      "fact": "Les jobs, eux, ne partagent pas de disque."
     },
     {
       "answer": "COMPOSE",
-      "clue": "`up -d` lance tous les services décrits dans son fichier YAML.",
-      "alt": ["Outil pour décrire l'appli, sa base et son cache dans un seul fichier."],
-      "fact": "Depuis la v2, on l'appelle avec `docker compose`, sans tiret."
+      "clue": "Outil qui décrit plusieurs services et les lance ensemble.",
+      "alt": [
+        "`docker ___ up -d`"
+      ],
+      "fact": "Chaque projet reçoit son propre réseau."
     },
     {
-      "answer": "DOCKER",
-      "clue": "L'outil qui a rendu les conteneurs populaires en 2013.",
-      "alt": ["Sa ligne de commande dialogue avec un démon qui fait le vrai travail."],
-      "fact": "Il est né chez dotCloud, une petite société d'hébergement."
+      "answer": "VOLUME",
+      "clue": "Stockage géré par Docker qui survit au conteneur.",
+      "alt": [
+        "`-v pgdata:/var/lib/postgresql/data` crée un ___."
+      ],
+      "fact": "Un montage de dossier, lui, dépend de l'arborescence de l'hôte."
     },
     {
-      "answer": "STDOUT",
-      "clue": "`logs` affiche ce que l'appli écrit sur ce flux de sortie.",
-      "alt": ["La sortie standard ; un fichier de log interne, lui, reste invisible de l'extérieur."],
-      "fact": "La sortie d'erreur, `stderr`, est collectée de la même façon."
+      "answer": "DEBUG",
+      "clue": "Enquêter dans un conteneur qui se comporte mal.",
+      "alt": [
+        "`docker ___ web` ouvre un shell d'enquête, même sans outils dans l'image."
+      ],
+      "fact": "Une image distroless n'a pas de shell : il faut un conteneur d'aide."
     },
     {
-      "answer": "SANSETAT",
-      "clue": "Une appli conçue ainsi peut être tuée et relancée sans rien perdre.",
-      "alt": ["Stateless en anglais : aucune donnée locale importante."],
-      "fact": "Les données vivent ailleurs : base, cache partagé, stockage objet."
+      "answer": "TRIVY",
+      "clue": "Scanner open source de failles dans les images et les dépôts.",
+      "alt": [
+        "`___ image app:1.4`"
+      ],
+      "fact": "Il lit aussi les fichiers d'infrastructure pour y trouver des erreurs."
+    },
+    {
+      "answer": "CLEAN",
+      "clue": "Repartir d'un dossier de build vide pour ne rien réutiliser.",
+      "alt": [
+        "`git ___ -fdx` supprime tout ce qui n'est pas suivi."
+      ],
+      "fact": "Un runner hébergé l'est par nature."
+    },
+    {
+      "answer": "DURATION",
+      "clue": "Temps pris par une pipeline, qu'on cherche à réduire.",
+      "alt": [
+        "Une ___ de 30 minutes décourage les petits commits."
+      ],
+      "fact": "Le cache et la parallélisation sont les deux leviers usuels."
+    },
+    {
+      "answer": "PASS",
+      "clue": "Résultat d'un contrôle qui autorise la suite.",
+      "alt": [
+        "`--___WithNoTests` évite l'échec d'un projet sans test."
+      ],
+      "fact": "Un contrôle qui ne peut pas échouer ne vaut rien."
+    },
+    {
+      "answer": "STATUS",
+      "clue": "Résultat qu'un job transmet : success, failure, cancelled ou skipped.",
+      "alt": [
+        "`job.___` vaut `success` quand tout va bien."
+      ],
+      "fact": "La fonction `failure()` s'appuie dessus."
+    },
+    {
+      "answer": "SETUP",
+      "clue": "Étape d'installation de l'outillage avant le build.",
+      "alt": [
+        "`___-java` avec `distribution: temurin`."
+      ],
+      "fact": "Choisir la distribution Java est obligatoire dans cette action."
+    },
+    {
+      "answer": "TTY",
+      "clue": "Terminal alloué par `-t`, pour un shell confortable.",
+      "alt": [
+        "`docker exec -it web sh` : `-t` demande un ___."
+      ],
+      "fact": "En CI, demander un terminal fait souvent échouer la commande."
+    },
+    {
+      "answer": "CLIENT",
+      "clue": "La commande `docker` qui envoie ses ordres au démon.",
+      "alt": [
+        "Le ___ peut cibler une machine distante par `DOCKER_HOST`."
+      ],
+      "fact": "L'accès au socket du démon donne pratiquement les droits root."
+    },
+    {
+      "answer": "INPUT",
+      "clue": "Paramètre déclaré d'un workflow réutilisable, à fournir par l'appelant.",
+      "alt": [
+        "`workflow_call.___s`"
+      ],
+      "fact": "Il se déclare avec un type et peut être obligatoire."
+    },
+    {
+      "answer": "LOCAL",
+      "clue": "Essai sur son poste avant de laisser la CI juger.",
+      "alt": [
+        "`act` rejoue des workflows sur son poste."
+      ],
+      "fact": "Compose sert souvent à reproduire les services sur son poste."
+    },
+    {
+      "answer": "LINTER",
+      "clue": "Outil de contrôle statique à lancer en tête de pipeline.",
+      "alt": [
+        "Hadolint est un ___ de Dockerfile."
+      ],
+      "fact": "Son échec coûte quelques secondes, pas un build complet."
+    },
+    {
+      "answer": "UNIT",
+      "clue": "Test rapide qu'on lance avant de construire l'image.",
+      "alt": [
+        "Un job « ___ tests » précède « integration »."
+      ],
+      "fact": "Testcontainers sert à l'étage au-dessus."
+    },
+    {
+      "answer": "SONARQUBE",
+      "clue": "Plateforme d'analyse de code avec seuils de qualité.",
+      "alt": [
+        "Sa « Quality Gate » peut bloquer la fusion."
+      ],
+      "fact": "Elle suit la dette, les failles et la couverture."
+    },
+    {
+      "answer": "SCAN",
+      "clue": "Examen automatique d'une image ou du code à la recherche de failles.",
+      "alt": [
+        "`docker scout cves` : un autre ___ d'image."
+      ],
+      "fact": "Un résultat propre aujourd'hui peut ne plus l'être demain."
+    },
+    {
+      "answer": "ALPINE",
+      "clue": "Image de base minuscule bâtie sur musl et `apk`.",
+      "alt": [
+        "`FROM ___:3.20`"
+      ],
+      "fact": "Sa bibliothèque C diffère : certains binaires n'y tournent pas."
+    },
+    {
+      "answer": "MOUNT",
+      "clue": "Raccorder un volume ou un dossier dans le conteneur.",
+      "alt": [
+        "`--___ type=bind,src=.,dst=/app`"
+      ],
+      "fact": "`RUN --mount=type=secret` évite de graver un secret dans l'image."
+    },
+    {
+      "answer": "PROPERTIES",
+      "clue": "Fichiers clé=valeur que Spring lit pour se configurer.",
+      "alt": [
+        "`application.___` ou `.yml`."
+      ],
+      "fact": "Une variable d'environnement peut les surcharger."
+    },
+    {
+      "answer": "PATCH",
+      "clue": "Correctif qui monte le dernier chiffre de la version.",
+      "alt": [
+        "`npm version ___` pour une correction."
+      ],
+      "fact": "Les outils de mise à jour les appliquent souvent sans demander."
     }
+  ],
+  "layout": [
+    "12 2 across ITERATION",
+    "12 8 down INSPECT",
+    "14 2 across CHMOD",
+    "12 6 down ADD",
+    "6 7 down CONTEXT",
+    "16 7 across DEBIAN",
+    "0 1 across HEALTHCHECK",
+    "4 5 across CHECKOUT",
+    "5 0 across LABEL",
+    "0 3 down APACHE",
+    "8 11 down STEP",
+    "0 10 down COMPOSE",
+    "2 6 across VOLUME",
+    "16 1 across DEBUG",
+    "14 10 down TRIVY",
+    "14 2 down CLEAN",
+    "8 0 across DURATION",
+    "8 9 across PASS",
+    "3 12 down STATUS",
+    "14 8 across SETUP",
+    "18 8 across TTY",
+    "6 7 across CLIENT",
+    "6 9 down INPUT",
+    "2 8 down LOCAL",
+    "5 4 down LINTER",
+    "18 1 across UNIT",
+    "2 1 down SONARQUBE",
+    "2 1 across SCAN",
+    "12 12 down ALPINE",
+    "14 4 down MOUNT",
+    "10 3 across PROPERTIES",
+    "10 3 down PATCH"
   ]
 }

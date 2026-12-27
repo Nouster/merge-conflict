@@ -2,7 +2,7 @@
 mot: FLAKY
 titre: Test instable (flaky)
 niveau: 3
-voir_aussi: [ISOLATION, INTEGRATION, CHARGE]
+voir_aussi: [ISOLATION, INTEGRATION]
 docs:
   - titre: Martin Fowler – Eradicating Non-Determinism in Tests
     url: https://martinfowler.com/articles/nonDeterminism.html

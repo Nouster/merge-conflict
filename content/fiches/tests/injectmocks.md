@@ -2,7 +2,7 @@
 mot: INJECTMOCKS
 titre: "@InjectMocks"
 niveau: 2
-voir_aussi: [MOCK, MOCKITO, DOUBLURE]
+voir_aussi: [MOCK, MOCKITO]
 docs:
   - titre: Mockito – @InjectMocks
     url: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/InjectMocks.html

@@ -5,56 +5,56 @@
   "grid": 5,
   "title": "Tenir la charge",
   "branch": "perf/charge",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 16,
+  "height": 19,
   "mystery": {
     "answer": "AUTOSCALING",
     "clue": "Ajouter ou retirer des instances automatiquement selon la charge.",
-    "fact": "Il faut que l'appli démarre vite, sinon le renfort arrive après le pic.",
+    "fact": "La métrique choisie fait toute la qualité du réglage.",
     "cells": [
       [
-        13,
+        7,
+        3
+      ],
+      [
+        16,
+        7
+      ],
+      [
+        2,
         10
       ],
       [
-        7,
+        12,
         0
       ],
       [
         9,
-        5
+        12
       ],
       [
         3,
+        0
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        12,
         9
       ],
       [
-        0,
-        3
+        4,
+        6
       ],
       [
-        11,
-        11
-      ],
-      [
-        15,
-        2
-      ],
-      [
-        7,
-        8
-      ],
-      [
-        13,
+        6,
         5
       ],
       [
-        15,
-        8
-      ],
-      [
-        4,
+        0,
         2
       ]
     ]
@@ -64,217 +64,385 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 1,
-      "answer": "RESILIENCE",
-      "clue": "Encaisser la perte d'un centre de données sans que l'utilisateur le voie.",
+      "col": 0,
+      "answer": "PAGES",
+      "clue": "`actions/deploy-___@v4`",
       "alt": [
-        "Délais d'attente, nouvelles tentatives, repli : les outils de cette qualité."
+        "`environment: name: github-___`"
       ],
-      "fact": "On la prouve en provoquant des pannes, pas en l'espérant."
+      "fact": "Le site publié est statique."
     },
     {
-      "number": 4,
+      "number": 3,
+      "dir": "across",
+      "row": 0,
+      "col": 8,
+      "answer": "PING",
+      "clue": "`livenessProbe` naïve : `GET /___`.",
+      "alt": [
+        "`___ -c 3 db` : le réseau répond-il ?"
+      ],
+      "fact": "Une réponse « pong » ne prouve pas que la base suit."
+    },
+    {
+      "number": 7,
       "dir": "across",
       "row": 2,
-      "col": 1,
-      "answer": "PROBE",
-      "clue": "Readiness : tant qu'elle échoue, l'instance ne reçoit aucune requête.",
+      "col": 3,
+      "answer": "HORIZONTAL",
+      "clue": "`___PodAutoscaler` ajoute des pods.",
       "alt": [
-        "Sonde que le répartiteur consulte pour éviter les instances pas prêtes."
+        "Plus de machines plutôt qu'une plus grosse : passage à l'échelle ___."
       ],
-      "fact": "Une sonde trop sévère peut faire tomber toutes les instances d'un coup sous la charge."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 4,
-      "col": 0,
-      "answer": "INGRESS",
-      "clue": "Point d'entrée unique devant Kubernetes, qui encaisse tout le trafic web.",
-      "alt": [
-        "Son contrôleur doit lui-même tourner en plusieurs exemplaires."
-      ],
-      "fact": "Il peut aussi limiter le débit par client, avant même l'appli."
+      "fact": "Il demande une application sans état."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 6,
-      "col": 1,
-      "answer": "POD",
-      "clue": "L'autoscaler en ajoute ou en retire selon la charge.",
+      "row": 3,
+      "col": 0,
+      "answer": "CODE",
+      "clue": "`Exit ___ 137` : le conteneur a été tué.",
       "alt": [
-        "Il ne reçoit des requêtes que quand sa sonde readiness passe."
+        "Infrastructure as ___ : `main.tf`."
       ],
-      "fact": "Le planificateur le place sur un nœud qui a assez de ressources libres."
+      "fact": "137 vaut 128 plus le signal 9."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "MINIFY",
+      "clue": "`terser --compress --mangle`",
+      "alt": [
+        "`build.___: true` dans Vite."
+      ],
+      "fact": "Les source maps restent utiles pour lire les erreurs."
     },
     {
       "number": 11,
       "dir": "across",
-      "row": 7,
-      "col": 5,
-      "answer": "FAILOVER",
-      "clue": "Bascule automatique vers un secours quand le principal tombe.",
+      "row": 6,
+      "col": 0,
+      "answer": "SHARING",
+      "clue": "`git subtree` ou bibliothèque de pipeline commune : quel principe DevOps ?",
       "alt": [
-        "La base principale meurt, la copie de secours prend le relais : un ___."
+        "Le S de CALMS."
       ],
-      "fact": "Il faut éviter que les deux se croient principales en même temps : le « split brain »."
+      "fact": "Les bibliothèques communes évitent cent copies divergentes."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 9,
+      "row": 6,
+      "col": 8,
+      "answer": "DRILL",
+      "clue": "Exercice de panne planifié pour entraîner l'équipe.",
+      "alt": [
+        "Restauration répétée chaque trimestre : un ___."
+      ],
+      "fact": "Il révèle les accès manquants avant la vraie panne."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 8,
       "col": 0,
-      "answer": "THROTTLING",
-      "clue": "Ralentir volontairement les requêtes d'un client trop gourmand.",
+      "answer": "FAIL",
+      "clue": "`--___-fast` arrête au premier échec.",
       "alt": [
-        "Réponse `429 Too Many Requests` : on limite le débit."
+        "`set -o pipe___`"
       ],
-      "fact": "Il protège le service de ses propres clients un peu trop enthousiastes."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 11,
-      "col": 2,
-      "answer": "REPLIQUE",
-      "clue": "Copie identique d'une appli : `replicas: 3` en lance trois.",
-      "alt": [
-        "Avoir plusieurs copies, c'est survivre à la perte de l'une d'elles."
-      ],
-      "fact": "Trois est un nombre courant : on garde une marge pendant une mise à jour."
-    },
-    {
-      "number": 16,
-      "dir": "across",
-      "row": 13,
-      "col": 2,
-      "answer": "HORIZONTAL",
-      "clue": "Scaling ___ : ajouter des machines identiques.",
-      "alt": [
-        "Grandir en largeur, possible seulement si l'appli est sans état."
-      ],
-      "fact": "C'est ce que fait l'autoscaler de pods de Kubernetes."
+      "fact": "Échouer tôt économise des minutes de CI."
     },
     {
       "number": 17,
       "dir": "across",
-      "row": 15,
-      "col": 0,
-      "answer": "LOADBALANCER",
-      "clue": "Répartiteur qui distribue les requêtes entre plusieurs serveurs.",
+      "row": 8,
+      "col": 5,
+      "answer": "DEFAULTS",
+      "clue": "`___: run: shell: bash` au niveau du workflow.",
       "alt": [
-        "Il envoie chaque requête à une instance saine, à tour de rôle."
+        "`values.yaml` d'un chart : ses valeurs par ___. En anglais."
       ],
-      "fact": "Il retire de la rotation les instances qui ne répondent plus aux sondes."
+      "fact": "Elles évitent de répéter la même clé à chaque job."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "CHMOD",
+      "clue": "`RUN ___ 600 /root/.ssh/id_ed25519`",
+      "alt": [
+        "`___ +x gradlew` corrige `Permission denied`."
+      ],
+      "fact": "Git garde le droit d'exécution d'un fichier."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 10,
+      "col": 6,
+      "answer": "SCRAPE",
+      "clue": "`____interval: 15s`",
+      "alt": [
+        "`up == 0` : la ___ de la cible a échoué. En anglais."
+      ],
+      "fact": "Prometheus marque la cible à zéro quand il ne la joint pas."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 12,
+      "col": 5,
+      "answer": "SHELL",
+      "clue": "`CMD npm start` (sans crochets) passe par un ___.",
+      "alt": [
+        "`___: /bin/bash` en tête d'un `Makefile`."
+      ],
+      "fact": "Ce détour empêche le signal d'arrêt d'atteindre l'application."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "README",
+      "clue": "`## Runbook` dans le ___ du service.",
+      "alt": [
+        "`docker scout` lit le ___ sur Docker Hub ? Non : le fichier d'accueil du dépôt."
+      ],
+      "fact": "Une commande de démarrage testée en CI ne périme pas."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 15,
+      "col": 5,
+      "answer": "INSPECT",
+      "clue": "`docker ___ --format='{{.State.Health.Status}}' web`",
+      "alt": [
+        "`helm show` ou `docker image ___` : on examine."
+      ],
+      "fact": "La sortie JSON se filtre avec `jq`."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "FREEZE",
+      "clue": "`deploy: ___ 20/12 → 02/01`",
+      "alt": [
+        "Gel des livraisons pendant les soldes : code ___."
+      ],
+      "fact": "Il faut prévoir quand même les correctifs urgents."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 17,
+      "col": 7,
+      "answer": "MAJOR",
+      "clue": "`2.9.1 → 3.0.0` : quelle mise à jour ?",
+      "alt": [
+        "`ignore: update-types: [\"version-update:semver-___\"]`"
+      ],
+      "fact": "On la planifie à part, avec ses tests."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 1,
+      "answer": "SPOF",
+      "clue": "Un seul load balancer : sa panne coupe tout. Quel point ?",
+      "alt": [
+        "`replicas: 1` sur la base : quel risque en sigle ?"
+      ],
+      "fact": "On le cherche en demandant « et si ceci tombe ? »."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "answer": "PROCESS",
+      "clue": "`ps aux` dans le pod montre chaque ___.",
+      "alt": [
+        "`shareProcessNamespace: true` partage les ___."
+      ],
+      "fact": "Un conteneur ne devrait en faire tourner qu'un principal."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
       "col": 3,
-      "answer": "SLO",
-      "clue": "Objectif de latence à tenir même au pic : on ajoute des copies pour le respecter.",
+      "answer": "EPHEMERAL",
+      "clue": "`emptyDir: {}` : un stockage ___.",
       "alt": [
-        "Si on le rate au pic, le budget d'erreur fond."
+        "`kubectl debug` ajoute un conteneur ___."
       ],
-      "fact": "Ajouter des machines coûte : il aide à choisir jusqu'où aller."
+      "fact": "Il disparaît avec le pod."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 9,
-      "answer": "CHAOS",
-      "clue": "Couper exprès un centre de données un mardi à 10 h, pour voir si tout tient.",
+      "col": 8,
+      "answer": "PROXY",
+      "clue": "`X-Forwarded-For` est ajouté par un ___.",
       "alt": [
-        "Engineering qui injecte des pannes contrôlées."
+        "`kubectl ___` ouvre l'API en local."
       ],
-      "fact": "On commence petit, en recette, avant d'oser la prod."
+      "fact": "L'application doit lire cet en-tête pour voir la vraie adresse."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "NOTES",
+      "clue": "`helm install` affiche le fichier `___.txt`.",
+      "alt": [
+        "`gh release create --generate-___`"
+      ],
+      "fact": "Ces messages guident l'utilisateur après l'installation."
     },
     {
       "number": 5,
       "dir": "down",
-      "row": 2,
-      "col": 2,
-      "answer": "REGION",
-      "clue": "`eu-west-3` (Paris) en est une, chez AWS.",
-      "alt": [
-        "Groupe de centres de données d'un fournisseur cloud, dans une même ville."
-      ],
-      "fact": "Déployer dans deux d'entre elles protège même d'une catastrophe locale."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 4,
+      "row": 1,
       "col": 5,
-      "answer": "SPOF",
-      "clue": "Single Point Of Failure : la pièce unique dont la panne arrête tout.",
+      "answer": "CRON",
+      "clue": "`*/10 2-6 * * 1-5` : quelle syntaxe ?",
       "alt": [
-        "Une seule base, sans copie : c'est lui."
+        "`schedule: - ___: \"0 3 * * *\"`"
       ],
-      "fact": "Il se cache souvent là où on ne regarde pas : DNS, certificat, un seul admin."
+      "fact": "Le fuseau est souvent UTC : vérifier avant de s'étonner."
     },
     {
-      "number": 9,
+      "number": 6,
       "dir": "down",
-      "row": 6,
-      "col": 11,
-      "answer": "VERTICAL",
-      "clue": "Scaling ___ : une machine plus grosse, plus de CPU et de RAM.",
+      "row": 1,
+      "col": 12,
+      "answer": "BLAMELESS",
+      "clue": "« Qu'est-ce qui a permis l'erreur ? » plutôt que « qui ? » : revue ___.",
       "alt": [
-        "Grandir sans ajouter de machine : la limite, c'est le plus gros serveur."
+        "___ postmortem : culture de Google SRE."
       ],
-      "fact": "Simple, mais il demande souvent un redémarrage."
+      "fact": "Elle pousse à corriger le système."
     },
     {
       "number": 10,
       "dir": "down",
-      "row": 7,
-      "col": 0,
-      "answer": "UPTIME",
-      "clue": "Temps pendant lequel le service est disponible, en pourcentage.",
+      "row": 4,
+      "col": 6,
+      "answer": "INGRESS",
+      "clue": "`kind: ___` avec `rules: - host:`",
       "alt": [
-        "99,99 % de ce chiffre : moins d'une heure d'arrêt par an."
+        "Règles HTTP d'entrée vers les services du cluster : quel objet ?"
       ],
-      "fact": "La commande Unix du même nom affiche depuis quand la machine tourne."
+      "fact": "Il lui faut un contrôleur, sinon rien ne se passe."
     },
     {
       "number": 12,
       "dir": "down",
-      "row": 8,
-      "col": 3,
-      "answer": "ZONE",
-      "clue": "De disponibilité, elle a son courant et son réseau propres.",
+      "row": 6,
+      "col": 1,
+      "answer": "HPA",
+      "clue": "`kubectl get ___` : `TARGETS 80%/60%`",
       "alt": [
-        "Répartir les pods sur trois d'entre elles survit à l'incendie d'un centre."
+        "`autoscaling/v2` définit un ___."
       ],
-      "fact": "Les latences entre elles, dans une même région, restent de l'ordre de la milliseconde."
+      "fact": "Sans demandes de ressources, il ne peut pas calculer un pourcentage."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "REUSABLE",
+      "clue": "`on: workflow_call` rend un workflow ___.",
+      "alt": [
+        "___ workflow : appelé par `uses:` au niveau du job."
+      ],
+      "fact": "Un seul endroit à corriger pour tous les dépôts."
     },
     {
       "number": 15,
       "dir": "down",
-      "row": 11,
-      "col": 7,
-      "answer": "QUOTA",
-      "clue": "Limite de ressources par namespace : pas plus de 20 CPU pour cette équipe.",
+      "row": 8,
+      "col": 0,
+      "answer": "FACTOR",
+      "clue": "The Twelve-___ App.",
       "alt": [
-        "Plafond fixé par l'admin pour qu'une équipe ne prenne pas toutes les machines."
+        "« III. Config » : quel terme numérote ces règles ? En anglais."
       ],
-      "fact": "Avec lui, chaque pod doit déclarer ses besoins en CPU et en mémoire."
+      "fact": "Cette méthode vient d'Heroku."
     },
     {
       "number": 16,
       "dir": "down",
-      "row": 13,
+      "row": 8,
       "col": 2,
-      "answer": "HPA",
-      "clue": "Objet Kubernetes qui ajuste le nombre de copies d'une appli selon le CPU.",
+      "answer": "IMMUTABLE",
+      "clue": "`imageTagMutability: ___` : un tag ne change plus.",
       "alt": [
-        "Trois lettres : `minReplicas: 2`, `maxReplicas: 10`, cible 70 % de CPU."
+        "Serveur ___ : on le remplace au lieu de le modifier."
       ],
-      "fact": "Il vérifie les métriques toutes les 15 secondes par défaut."
+      "fact": "Plus de dérive entre deux machines censées identiques."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 10,
+      "col": 7,
+      "answer": "CHECKSUM",
+      "clue": "`sha256sum -c app.jar.sha256` vérifie quoi ?",
+      "alt": [
+        "`___/config` en annotation force le redémarrage quand la config change."
+      ],
+      "fact": "Comparer avant d'installer évite un fichier abîmé ou remplacé."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 10,
+      "col": 11,
+      "answer": "EXPORTER",
+      "clue": "`node____:9100/metrics`",
+      "alt": [
+        "Composant qui expose les métriques d'un tiers à Prometheus."
+      ],
+      "fact": "Il traduit les statistiques d'une base ou d'un serveur."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 5,
+      "answer": "SERIES",
+      "clue": "`http_requests_total{user_id=\"…\"}` : cela explose le nombre de ___.",
+      "alt": [
+        "Time ___ : des valeurs datées d'une même métrique."
+      ],
+      "fact": "La cardinalité trop forte fait tomber le serveur de métriques."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 16,
+      "col": 1,
+      "answer": "RPS",
+      "clue": "`k6 … --___ 500` : requêtes par seconde.",
+      "alt": [
+        "Débit d'une API : 1200 ___ en pointe."
+      ],
+      "fact": "La latence monte souvent avant que le débit plafonne."
     }
   ]
 }

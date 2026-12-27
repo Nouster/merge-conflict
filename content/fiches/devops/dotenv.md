@@ -1,46 +1,43 @@
 ---
 mot: DOTENV
-titre: Fichier .env
-niveau: 2
-voir_aussi: [PARAMETRAGE, VARIABLE, SECRET]
+titre: "Fichier .env"
+niveau: 3
+voir_aussi: [STATEFUL, EPHEMERAL, PREFIX]
 docs:
-  - titre: Docker Docs – Set environment variables (.env)
-    url: https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/
+  - titre: "Docker Docs – Fichier .env"
+    url: https://docs.docker.com/compose/how-tos/startup-order/
 defis:
-  - affirmation: "On commite le `.env` pour que toute l'équipe ait les mêmes secrets."
-    reponse: faux
-    explication: "On commite un `.env.example` sans valeurs."
-    phrase: "On commite un `.env.example` sans valeurs, jamais le `.env`."
-  - affirmation: "Docker Compose lit automatiquement un `.env` placé à côté de son fichier."
+  - affirmation: "Un fichier .env reste hors de Git."
     reponse: vrai
-    explication: "Les variables servent dans le YAML."
-    phrase: "Docker Compose lit automatiquement un `.env` placé à côté de son fichier."
+    explication: "Un fichier **.env** range des variables en lignes `CLE=valeur` chargées au démarrage."
+    phrase: "Variables locales."
+  - affirmation: "Un fichier .env chiffre ses valeurs."
+    reponse: faux
+    explication: "Le committer publie les secrets."
+    phrase: "Ce fichier n'est pas chiffré : ses secrets sont en clair."
 ---
 
 ## Définition
 
-Un fichier **`.env`** contient des variables `CLE=valeur`, une par ligne, chargées au lancement en **local**. Il ne doit **jamais être commité** : il contient souvent des mots de passe.
+Un fichier **.env** range des variables en lignes `CLE=valeur` chargées au démarrage.
 
 ## Analogie
 
-Le post-it de ses codes, rangé dans son tiroir : jamais affiché au mur.
+Le pense-bête à côté du poste.
 
 ## En pratique
 
-```bash
-cat > .env <<'FIN'
-DATABASE_URL=postgres://localhost:5432/boutique
-API_KEY=change-moi
-FIN
-echo ".env" >> .gitignore
+```ini
+DATABASE_URL=postgres://localhost/shop
+LOG_LEVEL=debug
 ```
 
 ## Pièges courants
 
-- Commiter le `.env` avec de vrais secrets.
-- S'en servir en production à la place d'un vrai gestionnaire de secrets.
+- Ce fichier n'est pas chiffré : ses secrets sont en clair.
+- Le committer publie les secrets.
 
 ## À retenir
 
-- Docker Compose lit automatiquement un `.env` placé à côté de son fichier.
-- On commite un `.env.example` sans valeurs, jamais le `.env`.
+- Variables locales.
+- Hors de Git.

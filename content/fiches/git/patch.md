@@ -2,7 +2,7 @@
 mot: PATCH
 titre: Patch
 niveau: 1
-voir_aussi: [DIFF, COMMIT, MESSAGE, HOTE]
+voir_aussi: [DIFF, COMMIT, MESSAGE, HOST]
 docs:
   - titre: Documentation Git – git format-patch
     url: https://git-scm.com/docs/git-format-patch

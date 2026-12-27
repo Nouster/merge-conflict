@@ -2,7 +2,7 @@
 mot: OPENAPI
 titre: OpenAPI
 niveau: 2
-voir_aussi: [ENDPOINT, VERSIONING, REST]
+voir_aussi: [REST]
 docs:
   - titre: OpenAPI Initiative – Spécification OpenAPI
     url: https://spec.openapis.org/oas/latest.html

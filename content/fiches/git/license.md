@@ -2,7 +2,7 @@
 mot: LICENSE
 titre: Licence
 niveau: 1
-voir_aussi: [README, DEPOT, HOTE, CLONE]
+voir_aussi: [README, HOST, CLONE]
 docs:
   - titre: Choose a License
     url: https://choosealicense.com/

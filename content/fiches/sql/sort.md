@@ -2,7 +2,7 @@
 mot: SORT
 titre: SORT
 niveau: 1
-voir_aussi: [ORDER, TRI, LIMIT]
+voir_aussi: [ORDER, LIMIT]
 docs:
   - titre: Documentation SQLite – SELECT
     url: https://www.sqlite.org/lang_select.html

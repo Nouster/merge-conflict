@@ -2,7 +2,7 @@
 mot: MAVEN
 titre: Maven
 niveau: 2
-voir_aussi: [BUILD, ARTEFACT, VERSION]
+voir_aussi: [BUILD, VERSION]
 docs:
   - titre: Apache Maven – Introduction to the Build Lifecycle
     url: https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html

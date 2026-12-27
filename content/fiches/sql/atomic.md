@@ -2,7 +2,7 @@
 mot: ATOMIC
 titre: ATOMIC
 niveau: 2
-voir_aussi: [TRANSACTION, COMMIT, ROLLBACK]
+voir_aussi: [COMMIT, ROLLBACK]
 docs:
   - titre: Documentation PostgreSQL – Transactions
     url: https://www.postgresql.org/docs/current/tutorial-transactions.html
