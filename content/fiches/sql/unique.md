@@ -2,7 +2,7 @@
 mot: UNIQUE
 titre: UNIQUE
 niveau: 2
-voir_aussi: [CONTRAINTE, PRIMAIRE, INDEX]
+voir_aussi: [INDEX]
 docs:
   - titre: Documentation PostgreSQL – Constraints
     url: https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS

@@ -1,8 +1,8 @@
 ---
 mot: COALESCE
 titre: COALESCE
-niveau: 3
-voir_aussi: ["NULL", SELECT, AGREGAT]
+niveau: 2
+voir_aussi: ["NULL", SELECT]
 docs:
   - titre: Documentation PostgreSQL – COALESCE
     url: https://www.postgresql.org/docs/current/functions-conditional.html#FUNCTIONS-COALESCE-NVL-IFNULL

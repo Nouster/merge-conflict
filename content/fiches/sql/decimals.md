@@ -2,7 +2,7 @@
 mot: DECIMALS
 titre: DECIMALS
 niveau: 1
-voir_aussi: [NUMERIC, ROUND, TYPE]
+voir_aussi: [NUMERIC, TYPE]
 docs:
   - titre: Documentation SQLite – Fonctions de base
     url: https://www.sqlite.org/lang_corefunc.html

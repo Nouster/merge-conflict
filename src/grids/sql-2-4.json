@@ -5,248 +5,436 @@
   "grid": 4,
   "title": "Garder des données propres",
   "branch": "fix/donnees",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 16,
+  "height": 19,
   "mystery": {
-    "answer": "CONTRAINTE",
-    "clue": "Règle posée sur une table : la base refuse toute ligne qui la viole.",
-    "fact": "`NOT NULL`, `UNIQUE`, `CHECK`, `PRIMARY KEY`, `FOREIGN KEY` : les plus courantes.",
+    "answer": "INTEGRITY",
+    "clue": "En anglais, la cohérence garantie des données et de leurs liens.",
+    "fact": "Une règle écrite dans la base protège aussi contre les scripts et les erreurs humaines.",
     "cells": [
       [
-        4,
-        3
-      ],
-      [
-        13,
-        8
-      ],
-      [
-        6,
-        11
-      ],
-      [
-        11,
-        2
-      ],
-      [
-        7,
-        1
-      ],
-      [
-        2,
-        7
-      ],
-      [
-        14,
-        0
-      ],
-      [
-        6,
+        8,
         5
       ],
       [
-        8,
+        16,
         12
       ],
       [
-        11,
-        10
+        18,
+        0
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        14,
+        7
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        7,
+        0
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
+      "number": 2,
       "dir": "across",
       "row": 0,
-      "col": 2,
-      "answer": "DOUBLON",
-      "clue": "Deux clients avec le même e-mail : `UNIQUE` sur la colonne l'aurait empêché.",
+      "col": 8,
+      "answer": "ROWID",
+      "clue": "Numéro interne de ligne dans SQLite, attribué tout seul.",
       "alt": [
-        "Donnée présente deux fois là où elle devrait être seule."
+        "`SELECT ___, nom FROM client;`"
       ],
-      "fact": "Mieux vaut l'empêcher à l'entrée que le traquer après coup."
+      "fact": "Une colonne INTEGER PRIMARY KEY en devient un autre nom."
     },
     {
-      "number": 5,
+      "number": 4,
       "dir": "across",
-      "row": 2,
-      "col": 3,
-      "answer": "ANOMALIE",
-      "clue": "Erreur de mise à jour due aux doublons : une adresse changée ici, pas là.",
+      "row": 1,
+      "col": 1,
+      "answer": "ESCALATE",
+      "clue": "Obtenir plus de droits que prévu, ou passer d'un verrou fin à un verrou large.",
       "alt": [
-        "Incohérence née d'une donnée en double : on corrige une copie, pas l'autre."
+        "`Lock ___` : SQL Server passe à la table."
       ],
-      "fact": "La normalisation sert d'abord à les éviter."
+      "fact": "Des fonctions mal protégées peuvent offrir ce passage à un attaquant."
+    },
+    {
+      "number": 6,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "EXCEPT",
+      "clue": "Garde les lignes du premier résultat absentes du second.",
+      "alt": [
+        "`SELECT id FROM a ___ SELECT id FROM b`"
+      ],
+      "fact": "Il élimine les doublons, sauf si on ajoute ALL."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 4,
-      "col": 3,
-      "answer": "CREATE",
-      "clue": "`___ UNIQUE INDEX ...` : pose une règle « pas de doublon » sur une colonne.",
+      "row": 3,
+      "col": 7,
+      "answer": "VOLUME",
+      "clue": "Espace Docker qui garde les données d'un conteneur après sa suppression.",
       "alt": [
-        "Mot-clé qui fabrique une table ou un index, avec ses règles."
+        "`-v pgdata:/var/lib/postgresql/data`"
       ],
-      "fact": "Les contraintes se déclarent au mieux ici, dès la naissance de la table."
+      "fact": "Sans lui, supprimer le conteneur efface la base."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "across",
-      "row": 6,
-      "col": 0,
-      "answer": "AUTOINCREMENT",
-      "clue": "`id INTEGER PRIMARY KEY ___` : la base choisit le numéro suivant toute seule.",
+      "row": 5,
+      "col": 7,
+      "answer": "SEMI",
+      "clue": "Jointure qui garde une ligne si une correspondance existe, sans la dupliquer.",
       "alt": [
-        "Mot-clé qui fait générer les identifiants par la base, sans jamais réutiliser un ancien."
+        "`Hash ___ Join`"
       ],
-      "fact": "En SQLite, `INTEGER PRIMARY KEY` numérote déjà : ce mot-clé interdit en plus le réemploi."
+      "fact": "EXISTS et IN sont souvent exécutés de cette façon."
     },
     {
       "number": 11,
       "dir": "across",
-      "row": 8,
-      "col": 6,
-      "answer": "DEFAULT",
-      "clue": "`date_creation TEXT ___ CURRENT_TIMESTAMP` : remplie seule à chaque `INSERT`.",
+      "row": 6,
+      "col": 0,
+      "answer": "RELATE",
+      "clue": "En anglais, relier des données de tables différentes.",
       "alt": [
-        "Valeur posée par la base quand l'insertion ne précise pas la colonne."
+        "`Foreign keys ___ tables.`"
       ],
-      "fact": "Un `NULL` écrit exprès ne la déclenche pas : elle ne vaut que si la colonne est omise."
+      "fact": "Ce verbe a donné le nom du modèle relationnel."
     },
     {
-      "number": 14,
+      "number": 12,
       "dir": "across",
-      "row": 11,
-      "col": 0,
-      "answer": "RETURNING",
-      "clue": "`INSERT ... ___ id` : renvoie l'identifiant de la ligne qu'on vient de créer.",
+      "row": 7,
+      "col": 7,
+      "answer": "GRANT",
+      "clue": "Commande qui donne un droit à un rôle.",
       "alt": [
-        "Clause qui fait renvoyer les lignes modifiées par `INSERT`, `UPDATE` ou `DELETE`."
+        "`___ SELECT ON client TO lecteur;`"
       ],
-      "fact": "SQLite l'accepte depuis la version 3.35, PostgreSQL depuis longtemps."
+      "fact": "Le principe du moindre privilège conseille de donner le strict nécessaire."
     },
     {
       "number": 15,
       "dir": "across",
-      "row": 15,
-      "col": 2,
-      "answer": "COMPOSEE",
-      "clue": "Clé ___ : `PRIMARY KEY (eleve_id, cours_id)`, faite de plusieurs colonnes.",
+      "row": 8,
+      "col": 0,
+      "answer": "POSITION",
+      "clue": "Fonction standard qui donne le rang d'un texte dans un autre.",
       "alt": [
-        "Se dit d'une clé formée de deux colonnes ou plus, unique seulement en combinaison."
+        "`___('@' IN email)`"
       ],
-      "fact": "L'ordre de ses colonnes compte pour l'index : la première sert seule, pas la seconde."
+      "fact": "Elle renvoie 0 quand le texte est absent."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 9,
+      "col": 8,
+      "answer": "LOWER",
+      "clue": "Met un texte en minuscules.",
+      "alt": [
+        "`WHERE ___(email) = 'a@b.fr'`"
+      ],
+      "fact": "Pour que l'index serve, il doit porter sur cette même expression."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 10,
+      "col": 0,
+      "answer": "IGNORE",
+      "clue": "Mot MySQL qui laisse passer les lignes en erreur d'une insertion.",
+      "alt": [
+        "`INSERT ___ INTO t VALUES (1);`"
+      ],
+      "fact": "Pratique, mais il peut masquer des problèmes de données."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 2,
+      "answer": "NESTED",
+      "clue": "En anglais, une requête placée à l'intérieur d'une autre.",
+      "alt": [
+        "`___ Loop` : une jointure dans `EXPLAIN`."
+      ],
+      "fact": "Plusieurs niveaux se lisent mal : une CTE clarifie souvent."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 12,
+      "col": 9,
+      "answer": "CAST",
+      "clue": "Conversion explicite d'un type à un autre, syntaxe standard.",
+      "alt": [
+        "`___(prix AS INTEGER)`"
+      ],
+      "fact": "PostgreSQL offre aussi la notation courte avec deux deux-points."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 1,
+      "answer": "IMPLICIT",
+      "clue": "En anglais, qualifie une conversion faite par la base sans qu'on la demande.",
+      "alt": [
+        "`WHERE id = '5'` : conversion ___."
+      ],
+      "fact": "Selon les bases, elle peut empêcher l'usage d'un index."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "ANY",
+      "clue": "Vrai si la comparaison réussit avec au moins une valeur de la liste.",
+      "alt": [
+        "`WHERE id = ___(ARRAY[1,2,3])`"
+      ],
+      "fact": "Le mot SOME est son synonyme exact."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 16,
+      "col": 4,
+      "answer": "SELECTION",
+      "clue": "En algèbre relationnelle, le choix des lignes, noté σ.",
+      "alt": [
+        "`σ age>18 (client)` : une ___."
+      ],
+      "fact": "En SQL, ce rôle revient à WHERE, pas au mot SELECT, qui fait la projection."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "TRUSTED",
+      "clue": "Qualifie un langage PostgreSQL que tout utilisateur peut employer sans danger.",
+      "alt": [
+        "`CREATE ___ LANGUAGE …`"
+      ],
+      "fact": "PL/pgSQL l'est ; les langages qui touchent au système ne le sont pas."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "MAX",
+      "clue": "Agrégat qui donne la plus grande valeur.",
+      "alt": [
+        "`SELECT ___(prix) FROM produit;`"
+      ],
+      "fact": "Il ignore les NULL, et un index peut le servir très vite."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 5,
-      "answer": "BOOLEEN",
-      "clue": "`actif INTEGER CHECK (actif IN (0, 1))` : une colonne vrai ou faux bien protégée.",
+      "col": 8,
+      "answer": "REVOKE",
+      "clue": "Commande qui retire un droit accordé.",
       "alt": [
-        "Valeur vrai ou faux ; sans contrainte, rien n'empêche d'y mettre 2."
+        "`___ INSERT ON t FROM lecteur;`"
       ],
-      "fact": "SQLite le range en entier : sans `CHECK`, `'oui'` ou 7 passent aussi."
+      "fact": "Un droit hérité d'un autre rôle reste actif malgré ce retrait."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 10,
-      "answer": "CHECK",
-      "clue": "`prix REAL ___ (prix >= 0)` : refuse toute ligne au prix négatif.",
+      "col": 12,
+      "answer": "DATEADD",
+      "clue": "Fonction SQL Server qui ajoute une durée à une date.",
       "alt": [
-        "Contrainte qui vérifie une condition à chaque insertion ou modification."
+        "`___(day, 7, GETDATE())`"
       ],
-      "fact": "Une condition qui vaut `NULL` passe : `CHECK (prix >= 0)` laisse entrer un prix vide."
+      "fact": "PostgreSQL additionne simplement un INTERVAL."
     },
     {
-      "number": 4,
+      "number": 5,
       "dir": "down",
-      "row": 0,
-      "col": 12,
-      "answer": "SUBSTITUT",
-      "clue": "Clé de ___ : un numéro `id` sans signification, créé par la base.",
+      "row": 1,
+      "col": 3,
+      "answer": "CTE",
+      "clue": "Sigle de la sous-requête nommée placée avant le SELECT avec WITH.",
       "alt": [
-        "Identifiant artificiel, souvent un entier qui s'incrémente, sans lien avec les données."
+        "`WITH x AS (…)` définit une ___."
       ],
-      "fact": "Il ne change jamais, même quand le client change d'e-mail ou de nom."
+      "fact": "Depuis PostgreSQL 12, elle peut être fondue dans la requête principale."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 2,
-      "col": 7,
-      "answer": "ALTER",
-      "clue": "`___ TABLE ... ADD COLUMN` : ajouter une colonne à une table qui a déjà des lignes.",
+      "row": 3,
+      "col": 0,
+      "answer": "ENCRYPTION",
+      "clue": "En anglais, le chiffrement qui rend les données illisibles sans clé.",
       "alt": [
-        "Mot-clé qui modifie la structure d'une table existante."
+        "Transparent Data ___ (TDE)."
       ],
-      "fact": "SQLite ne sait pas tout faire avec : pour certaines contraintes, il faut recréer la table."
+      "fact": "Chiffrer le disque ne protège pas d'une requête faite par un compte autorisé."
     },
     {
       "number": 7,
       "dir": "down",
       "row": 3,
-      "col": 1,
-      "answer": "NATURELLE",
-      "clue": "Clé ___ : une donnée du monde réel qui identifie déjà, comme un numéro ISBN.",
+      "col": 5,
+      "answer": "TIMELINE",
+      "clue": "Numéro de branche d'histoire du serveur, changé après une restauration.",
       "alt": [
-        "Se dit d'une clé tirée des données elles-mêmes, pas inventée par la base."
+        "`recovery_target_____ = 'latest'`"
       ],
-      "fact": "Elle peut changer (un e-mail, une plaque) : on lui préfère souvent un simple numéro."
+      "fact": "Il évite de confondre les journaux d'avant et d'après la reprise."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 3,
+      "col": 10,
+      "answer": "UNION",
+      "clue": "Empile les résultats de deux requêtes et retire les doublons.",
+      "alt": [
+        "`SELECT a FROM t ___ SELECT a FROM u`"
+      ],
+      "fact": "Les deux requêtes doivent avoir le même nombre de colonnes."
     },
     {
       "number": 10,
       "dir": "down",
-      "row": 8,
-      "col": 3,
-      "answer": "VALUES",
-      "clue": "`INSERT INTO t (a, b) ___ (1, 2)` : la ligne que les contraintes vont vérifier.",
+      "row": 5,
+      "col": 7,
+      "answer": "SIGN",
+      "clue": "Renvoie -1, 0 ou 1 selon le signe d'un nombre.",
       "alt": [
-        "Mot-clé qui suit la liste des colonnes dans un `INSERT`."
+        "`SELECT ___(-42);  -- -1`"
       ],
-      "fact": "Si une seule ligne viole une contrainte, toute l'instruction est refusée."
-    },
-    {
-      "number": 12,
-      "dir": "down",
-      "row": 8,
-      "col": 10,
-      "answer": "UPSERT",
-      "clue": "`INSERT ... ON CONFLICT DO UPDATE` : ajoute la ligne, ou la modifie si elle existe.",
-      "alt": [
-        "Mot-valise de « update » et « insert » : insérer ou mettre à jour en une instruction."
-      ],
-      "fact": "Il évite le duo « je cherche, puis j'insère », qui laisse un trou entre les deux."
+      "fact": "Pratique pour classer des écarts en hausse, stable ou baisse."
     },
     {
       "number": 13,
       "dir": "down",
-      "row": 10,
-      "col": 8,
-      "answer": "IGNORE",
-      "clue": "`INSERT OR ___ INTO ...` : saute la ligne en silence si elle viole une contrainte.",
+      "row": 7,
+      "col": 9,
+      "answer": "ATOMIC",
+      "clue": "En anglais : tout réussit ou rien, sans état intermédiaire.",
       "alt": [
-        "Mot de SQLite qui fait passer une insertion en conflit sans erreur ni effet."
+        "`BEGIN ___ … END` en SQL standard."
       ],
-      "fact": "Pratique pour un import, dangereux ailleurs : on ne sait plus ce qui a été rejeté."
+      "fact": "Le mot vient du grec « qu'on ne peut pas couper »."
     },
     {
       "number": 14,
       "dir": "down",
-      "row": 11,
-      "col": 0,
-      "answer": "ROWID",
-      "clue": "Numéro caché que SQLite donne à chaque ligne : `SELECT ___, * FROM client`.",
+      "row": 7,
+      "col": 11,
+      "answer": "THEN",
+      "clue": "Introduit le résultat d'une branche de `CASE`.",
       "alt": [
-        "Identifiant interne de SQLite, présent même quand on ne déclare aucune clé."
+        "`WHEN x > 0 ___ 'positif'`"
       ],
-      "fact": "Une colonne `INTEGER PRIMARY KEY` en devient simplement un autre nom."
+      "fact": "Tous les résultats doivent avoir des types compatibles."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 2,
+      "answer": "SYNONYM",
+      "clue": "Autre nom durable donné à un objet, chez Oracle et SQL Server.",
+      "alt": [
+        "`CREATE ___ cli FOR client;`"
+      ],
+      "fact": "Il masque le vrai emplacement d'une table aux applications."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 4,
+      "answer": "RESULTSET",
+      "clue": "Objet Java qui parcourt les lignes renvoyées par une requête.",
+      "alt": [
+        "`___ rs = ps.executeQuery();`"
+      ],
+      "fact": "La méthode next avance d'une ligne et renvoie faux à la fin."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 12,
+      "answer": "STAGING",
+      "clue": "Environnement ou table tampon qui précède la version définitive.",
+      "alt": [
+        "`CREATE TABLE ____client (…)`"
+      ],
+      "fact": "Il ressemble à la production pour y répéter les migrations."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 7,
+      "answer": "DRIVER",
+      "clue": "Bibliothèque qui traduit les appels du programme dans le protocole de la base.",
+      "alt": [
+        "`org.postgresql.___`"
+      ],
+      "fact": "Sans lui, JDBC ne sait parler à aucune base."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 12,
+      "col": 10,
+      "answer": "ASCII",
+      "clue": "Fonction qui donne le code numérique du premier caractère.",
+      "alt": [
+        "`SELECT ___('A');  -- 65`"
+      ],
+      "fact": "Le jeu d'origine ne contient que 128 caractères, sans accents."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 15,
+      "col": 0,
+      "answer": "SALT",
+      "clue": "Valeur aléatoire ajoutée à un mot de passe avant de le hacher.",
+      "alt": [
+        "`crypt(mdp, gen____('bf'))`"
+      ],
+      "fact": "Grâce à elle, deux mots de passe identiques donnent des empreintes différentes."
     }
   ]
 }

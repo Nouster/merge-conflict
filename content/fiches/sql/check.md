@@ -2,7 +2,7 @@
 mot: CHECK
 titre: CHECK
 niveau: 1
-voir_aussi: [CONTRAINTE, DOMAINE, BOOLEEN]
+voir_aussi: [SELECT]
 docs:
   - titre: Documentation SQLite – CREATE TABLE (CHECK)
     url: https://www.sqlite.org/lang_createtable.html#ckconst

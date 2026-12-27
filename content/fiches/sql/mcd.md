@@ -2,7 +2,7 @@
 mot: MCD
 titre: MCD
 niveau: 2
-voir_aussi: [MERISE, ENTITE, CARDINALITE]
+voir_aussi: [MERISE]
 docs:
   - titre: Wikipédia – Modèle conceptuel des données
     url: https://fr.wikipedia.org/wiki/Mod%C3%A8le_conceptuel_des_donn%C3%A9es
