@@ -3,47 +3,47 @@
   "theme": "iac",
   "level": 2,
   "grid": 5,
-  "title": "Modules et variables Terraform",
+  "title": "Fonctions, types et outils",
   "branch": "feat/briques",
-  "dense": true,
+  "crossed": true,
   "width": 13,
-  "height": 15,
+  "height": 19,
   "mystery": {
     "answer": "COMPOSER",
     "clue": "Assembler de petits modules pour bâtir une infrastructure complète.",
     "fact": "Un module réseau, un module base, un module appli : chacun testé à part, réunis à la racine.",
     "cells": [
       [
+        13,
+        6
+      ],
+      [
         5,
-        0
-      ],
-      [
-        11,
-        12
-      ],
-      [
-        11,
-        5
-      ],
-      [
-        7,
-        12
+        6
       ],
       [
         1,
-        5
+        0
       ],
       [
-        9,
-        8
+        17,
+        10
       ],
       [
-        14,
-        8
+        10,
+        7
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        11,
+        1
       ],
       [
         8,
-        2
+        4
       ]
     ]
   },
@@ -52,103 +52,279 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 1,
-      "answer": "TFVARS",
-      "clue": "`dev.___` et `prod.___` : les mêmes modules, des valeurs différentes.",
-      "alt": [
-        "Fichier de valeurs passé avec `-var-file`."
-      ],
-      "fact": "On n'y met pas de secrets s'il est commité."
-    },
-    {
-      "number": 3,
-      "dir": "across",
-      "row": 2,
       "col": 2,
-      "answer": "RESOURCE",
-      "clue": "Un module en regroupe plusieurs, créées ensemble.",
+      "answer": "ATHENA",
+      "clue": "Service AWS qui interroge en SQL des fichiers posés dans S3.",
       "alt": [
-        "Bloc qui déclare un objet géré par l'outil."
+        "`resource \"aws____workgroup\"` : des requêtes sans serveur sur un lac de données."
       ],
-      "fact": "Son adresse complète inclut le chemin du module : `module.reseau.aws_vpc.main`."
+      "fact": "La facture suit les données lues : compresser et partitionner la réduit."
     },
     {
       "number": 6,
       "dir": "across",
-      "row": 5,
+      "row": 2,
       "col": 0,
-      "answer": "CHILD",
-      "clue": "Module ___ : appelé par un bloc `module` depuis un autre module.",
+      "answer": "EIP",
+      "clue": "Adresse IPv4 publique AWS qui reste fixe, contrairement à celle par défaut.",
       "alt": [
-        "Module appelé par le module racine, en anglais."
+        "`resource \"aws____\" \"web\"` : réserver une adresse publique statique."
       ],
-      "fact": "Il ne voit que les variables qu'on lui passe."
+      "fact": "On peut la déplacer d'une instance à une autre sans changer le DNS."
     },
     {
-      "number": 11,
+      "number": 7,
       "dir": "across",
-      "row": 7,
-      "col": 4,
-      "answer": "TILDE",
-      "clue": "`version = \"~> 5.0\"` : l'opérateur ___ accepte les 5.x, pas la 6.0.",
+      "row": 3,
+      "col": 7,
+      "answer": "GALAXY",
+      "clue": "Dépôt public où l'on télécharge des contenus Ansible partagés par la communauté.",
       "alt": [
-        "Signe `~` d'une contrainte de version pessimiste."
+        "`ansible-___ role install geerlingguy.nginx` : récupérer un contenu communautaire."
       ],
-      "fact": "Il autorise les correctifs sans risquer une version majeure cassante."
+      "fact": "Le nom suit le schéma `auteur.nom` : `geerlingguy.nginx` est publié par Jeff Geerling."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "ANY",
+      "clue": "`list(___)` : Terraform devine lui-même le type des éléments.",
+      "alt": [
+        "Mot-clé de contrainte qui accepte n'importe quel type."
+      ],
+      "fact": "Ce n'est pas un vrai type : Terraform le remplace par un type précis."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "THROTTLE",
+      "clue": "Mot-clé qui limite les machines traitées en même temps pour une seule tâche.",
+      "alt": [
+        "`___: 1` sur une tâche, sans ralentir le reste du play."
+      ],
+      "fact": "Il peut réduire le parallélisme, mais pas dépasser `forks` ou `serial`."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 10,
-      "col": 8,
-      "answer": "INPUT",
-      "clue": "Variable d'entrée d'un module, déclarée par un bloc `variable`.",
+      "row": 7,
+      "col": 0,
+      "answer": "PLAY",
+      "clue": "Partie d'un playbook qui associe un groupe de machines à des tâches.",
       "alt": [
-        "Ce qu'un module reçoit de l'extérieur, en anglais."
+        "`- hosts: web` suivi de `tasks:` en forme un."
       ],
-      "fact": "Bien typée et documentée, elle rend le module facile à utiliser."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 11,
-      "col": 1,
-      "answer": "ARGUMENT",
-      "clue": "`cidr = \"10.0.0.0/16\"` passé dans l'appel d'un module.",
-      "alt": [
-        "Paire nom = valeur dans un bloc."
-      ],
-      "fact": "Un argument inconnu fait échouer la validation."
+      "fact": "Un même fichier peut en enchaîner plusieurs : la base de données, puis le web."
     },
     {
       "number": 15,
       "dir": "across",
-      "row": 13,
-      "col": 3,
-      "answer": "HCL",
-      "clue": "Les fichiers `variables.tf` et `outputs.tf` sont écrits dans ce langage.",
+      "row": 7,
+      "col": 5,
+      "answer": "GITLAB",
+      "clue": "Forge qui sait héberger l'état Terraform, via un backend `http`.",
       "alt": [
-        "Langage de HashiCorp aux blocs et accolades."
+        "Forge au logo de renard, avec pipelines CI intégrés."
       ],
-      "fact": "Il propose aussi des fonctions comme `cidrsubnet` ou `lookup`."
+      "fact": "Son état géré verrouille aussi les exécutions simultanées."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 8,
+      "col": 3,
+      "answer": "URI",
+      "clue": "Module Ansible qui appelle une API web en HTTP et lit la réponse.",
+      "alt": [
+        "`ansible.builtin.___:` avec `url:` et `status_code: 200`."
+      ],
+      "fact": "Il attend un code 200 par défaut et échoue sur les autres."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 9,
+      "col": 7,
+      "answer": "TUPLE",
+      "clue": "Type de suite où chaque position a son propre type, à la différence d'une liste.",
+      "alt": [
+        "`___([string, number, bool])` : trois éléments, trois types."
+      ],
+      "fact": "Une expression `[\"a\", 1]` en produit d'abord un, converti en liste si besoin.",
+      "confusion": {
+        "with": "LIST",
+        "hint": "Ici, chaque position a son type."
+      }
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "REQUIREMENTS",
+      "clue": "`___.yml` : liste des rôles et collections à installer pour un projet.",
+      "alt": [
+        "Fichier lu par `ansible-galaxy install -r` pour récupérer les dépendances."
+      ],
+      "fact": "Y fixer les versions évite qu'une mise à jour change le comportement sans prévenir."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 13,
+      "col": 6,
+      "answer": "CPU",
+      "clue": "Vagrant : `vb.___s = 2` attribue deux processeurs à la machine virtuelle.",
+      "alt": [
+        "Ce qu'on attribue à une VM pour calculer, à côté de la mémoire."
+      ],
+      "fact": "Donner tous les cœurs de l'hôte à une VM peut ralentir les deux."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "CURL",
+      "clue": "Outil en ligne de commande qui envoie des requêtes HTTP et affiche la réponse.",
+      "alt": [
+        "`___ -I https://example.com` : afficher seulement les en-têtes."
+      ],
+      "fact": "Sans `-f`, une réponse 404 ne le fait pas échouer : un piège dans les scripts."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 15,
+      "col": 4,
+      "answer": "JINJA",
+      "clue": "Moteur de modèles qui remplace les `{{ variables }}` dans les fichiers.",
+      "alt": [
+        "Langage des fichiers `.j2` d'Ansible."
+      ],
+      "fact": "Une valeur YAML qui commence par `{{` doit être mise entre guillemets."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "DENY",
+      "clue": "Valeur de `Effect` qui interdit et l'emporte sur toute autorisation.",
+      "alt": [
+        "`\"Effect\": \"___\"` : le contraire de `Allow`."
+      ],
+      "fact": "Sans aucune règle, l'accès est déjà refusé : c'est le refus implicite."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 17,
+      "col": 5,
+      "answer": "LOOKUP",
+      "clue": "`{{ ___('file', 'cle.pub') }}` : lire une donnée sur la machine qui lance Ansible.",
+      "alt": [
+        "Greffon Jinja qui va chercher une valeur dans un fichier ou une variable d'env."
+      ],
+      "fact": "Il lit sur le poste de contrôle, jamais sur la machine gérée."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
+      "col": 1,
+      "answer": "KEYS",
+      "clue": "Fonction qui renvoie les noms d'une map, et non ses valeurs.",
+      "alt": [
+        "`___({ b = 2, a = 1 })` donne `[\"a\", \"b\"]`."
+      ],
+      "fact": "Le résultat est trié par ordre alphabétique, pas par ordre d'écriture."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "answer": "APPLY",
+      "clue": "Étape Terraform qui crée, modifie ou supprime pour de bon les ressources.",
+      "alt": [
+        "`terraform ___ tfplan` : exécuter un plan enregistré."
+      ],
+      "fact": "Un plan enregistré s'exécute sans redemander de confirmation.",
+      "confusion": {
+        "with": "PLAN",
+        "hint": "Ici, on exécute pour de bon les changements."
+      }
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 5,
-      "answer": "ROOT",
-      "clue": "Module ___ : le dossier où l'on lance `terraform apply`.",
+      "col": 4,
+      "answer": "HEALTH",
+      "clue": "`____check { path = \"/ping\" }` : tester si une cible répond encore.",
       "alt": [
-        "Le module principal, en anglais, celui qui appelle tous les autres."
+        "Le contrôle « ___ check » écarte du trafic les machines en panne."
       ],
-      "fact": "Lui seul a un backend et un état."
+      "fact": "Une vérification trop stricte peut sortir des machines saines sous charge."
     },
     {
       "number": 3,
       "dir": "down",
-      "row": 2,
-      "col": 2,
+      "row": 0,
+      "col": 7,
+      "answer": "APTGET",
+      "clue": "Commande Debian aux deux mots liés par un tiret, préférée dans les scripts.",
+      "alt": [
+        "Ancêtre d'`apt`, suivi de `update` puis `install -y` dans un Dockerfile."
+      ],
+      "fact": "La sortie d'`apt` peut changer : pour les scripts, Debian conseille celle-ci."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "META",
+      "clue": "Dossier `___/main.yml` d'un rôle : auteur, plateformes et dépendances.",
+      "alt": [
+        "`ansible.builtin.___: flush_handlers` pilote Ansible lui-même."
+      ],
+      "fact": "Les dépendances de rôles qui y sont listées s'exécutent avant le rôle."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "HCL",
+      "clue": "Plus lisible que JSON et fait de blocs : le langage des fichiers `.tf`.",
+      "alt": [
+        "Langage déclaratif de HashiCorp, partagé par Terraform et Packer."
+      ],
+      "fact": "Il propose aussi des fonctions comme `cidrsubnet` ou `lookup`."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "NULLABLE",
+      "clue": "`___ = false` : la variable refuse la valeur `null`.",
+      "alt": [
+        "Option d'une variable qui interdit qu'on lui passe une valeur nulle."
+      ],
+      "fact": "Avec elle à faux, passer `null` remet la valeur par défaut."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 5,
+      "col": 5,
       "answer": "REGISTRY",
       "clue": "Catalogue public de modules et de plugins, tenu par HashiCorp.",
       "alt": [
@@ -157,58 +333,46 @@
       "fact": "On y lit le nombre de téléchargements et la date de mise à jour avant de choisir."
     },
     {
-      "number": 4,
-      "dir": "down",
-      "row": 3,
-      "col": 0,
-      "answer": "LOCALS",
-      "clue": "Bloc `___ { nom = \"${var.env}-web\" }` : des valeurs calculées une fois.",
-      "alt": [
-        "Valeurs internes d'un module, lues avec `local.nom`."
-      ],
-      "fact": "Elles évitent de répéter la même expression partout."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 4,
-      "col": 6,
-      "answer": "NULLABLE",
-      "clue": "`___ = false` : la variable refuse la valeur `null`.",
-      "alt": [
-        "Option d'une variable qui interdit qu'on lui passe une valeur nulle."
-      ],
-      "fact": "Avec lui à faux, passer `null` remet la valeur par défaut."
-    },
-    {
-      "number": 7,
+      "number": 12,
       "dir": "down",
       "row": 5,
-      "col": 4,
-      "answer": "DATASOURCE",
-      "clue": "Bloc `data` : lire une ressource existante sans la gérer.",
-      "alt": [
-        "`data \"aws_ami\" \"ubuntu\"` en est une : on lit, on ne crée rien."
-      ],
-      "fact": "Utile pour récupérer l'identifiant d'un réseau créé par une autre équipe."
-    },
-    {
-      "number": 8,
-      "dir": "down",
-      "row": 5,
-      "col": 10,
-      "answer": "WORKSPACE",
-      "clue": "`terraform ___ new staging` : un deuxième état pour le même code.",
-      "alt": [
-        "Espace qui garde un état séparé, sélectionné avec `___ select`."
-      ],
-      "fact": "Pratique pour des essais, risqué pour séparer production et test."
-    },
-    {
-      "number": 9,
-      "dir": "down",
-      "row": 6,
       "col": 8,
+      "answer": "TTL",
+      "clue": "Durée pendant laquelle une réponse DNS peut rester en cache.",
+      "alt": [
+        "`___ = 300` dans un `aws_route53_record`."
+      ],
+      "fact": "La baisser avant une migration permet de basculer plus vite."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 7,
+      "col": 3,
+      "answer": "YUM",
+      "clue": "Ancien gestionnaire de paquets de Red Hat, remplacé par DNF.",
+      "alt": [
+        "`___ install httpd` sur un vieux serveur CentOS 7."
+      ],
+      "fact": "Sur les versions récentes, la commande n'est souvent qu'un alias de `dnf`."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 7,
+      "col": 9,
+      "answer": "ALPINE",
+      "clue": "Distribution Linux minuscule qui installe ses paquets avec `apk`.",
+      "alt": [
+        "`FROM ___:3` : l'image de base légère bien connue de Docker."
+      ],
+      "fact": "Elle utilise musl et non glibc : certains binaires n'y tournent pas."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 8,
+      "col": 11,
       "answer": "SENSITIVE",
       "clue": "`___ = true` : la valeur est masquée dans le plan et les sorties.",
       "alt": [
@@ -217,28 +381,64 @@
       "fact": "La valeur reste en clair dans le fichier d'état : il faut aussi le protéger."
     },
     {
-      "number": 10,
+      "number": 19,
       "dir": "down",
-      "row": 6,
-      "col": 12,
-      "answer": "OPENTOFU",
-      "clue": "Ce fork libre lit les mêmes modules et le même registre.",
+      "row": 9,
+      "col": 7,
+      "answer": "TOMAP",
+      "clue": "Fonction qui convertit un objet en table clé-valeur d'un seul type.",
       "alt": [
-        "Alternative libre à l'outil de HashiCorp."
+        "`___({ a = 1, b = 2 })` : une table clé-valeur, pas une suite."
       ],
-      "fact": "Il a ajouté le chiffrement natif du fichier d'état."
+      "fact": "Les valeurs doivent partager un type : un texte mêlé à un booléen donne deux textes."
     },
     {
-      "number": 12,
+      "number": 20,
       "dir": "down",
-      "row": 10,
-      "col": 1,
-      "answer": "VAULT",
-      "clue": "Outil de HashiCorp qui fournit les secrets au lieu de les écrire en clair.",
+      "row": 11,
+      "col": 0,
+      "answer": "RUNCMD",
+      "clue": "Clé `#cloud-config` lancée au premier démarrage, pas à chaque fois.",
       "alt": [
-        "Coffre à secrets, lu par un `data` au moment du plan."
+        "cloud-init : `___:` puis une liste de commandes exécutées en fin de démarrage."
       ],
-      "fact": "Il peut créer des identifiants qui expirent tout seuls."
+      "fact": "`bootcmd`, lui, s'exécute tôt et à chaque démarrage."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 13,
+      "col": 6,
+      "answer": "CENTOS",
+      "clue": "Distribution communautaire et gratuite, longtemps copie conforme de RHEL.",
+      "alt": [
+        "`ansible_facts['distribution'] == \"___\"` : ni « RedHat » ni « Debian »."
+      ],
+      "fact": "Sa version Stream précède désormais RHEL au lieu de le suivre."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 8,
+      "answer": "UMASK",
+      "clue": "Masque qui retire des droits aux fichiers au moment de leur création.",
+      "alt": [
+        "`___ 022` : les nouveaux fichiers naissent en 644."
+      ],
+      "fact": "Contrairement à `chmod`, il ne change rien aux fichiers déjà là."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 14,
+      "col": 2,
+      "answer": "RANGE",
+      "clue": "Fonction Terraform qui fabrique une suite de nombres.",
+      "alt": [
+        "`___(3)` donne `[0, 1, 2]`."
+      ],
+      "fact": "La borne de fin est exclue, ce qui surprend souvent."
     }
   ]
 }

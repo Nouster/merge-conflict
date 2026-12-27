@@ -4,65 +4,65 @@
   "level": 1,
   "title": "Premiers playbooks",
   "branch": "feat/debuts",
-  "dense": true,
-  "width": 11,
-  "height": 15,
+  "crossed": true,
+  "width": 13,
+  "height": 19,
   "mystery": {
     "answer": "CONFIGURATION",
     "clue": "Régler une machine : paquets, services, fichiers, pour qu'elle serve à quelque chose.",
     "fact": "Puppet (2005) et Chef (2009) ont précédé Ansible pour remplacer les réglages faits à la main, serveur par serveur.",
     "cells": [
       [
-        6,
-        2
-      ],
-      [
-        0,
-        8
-      ],
-      [
-        12,
-        8
-      ],
-      [
-        8,
-        10
-      ],
-      [
-        1,
-        0
-      ],
-      [
-        8,
-        6
-      ],
-      [
-        13,
-        4
-      ],
-      [
-        9,
-        0
-      ],
-      [
-        0,
-        4
-      ],
-      [
-        4,
-        9
-      ],
-      [
         2,
         7
       ],
       [
-        9,
-        8
+        18,
+        2
       ],
       [
-        5,
+        10,
+        10
+      ],
+      [
+        12,
         0
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        17,
+        4
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        18,
+        11
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        16,
+        9
+      ],
+      [
+        6,
+        10
       ]
     ]
   },
@@ -71,67 +71,67 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 2,
-      "answer": "PLAYBOOK",
-      "clue": "Fichier YAML qui décrit quoi faire, et sur quelles machines.",
+      "col": 3,
+      "answer": "RESUME",
+      "clue": "Commande Vagrant qui réveille une machine suspendue.",
       "alt": [
-        "`ansible-___ site.yml` lance l'automatisation décrite dans ce fichier."
+        "`vagrant ___` : l'inverse de `vagrant suspend`."
       ],
-      "fact": "Le nom vient du sport : le cahier de tactiques d'une équipe, rejoué match après match."
+      "fact": "Reprendre ne relit pas le `Vagrantfile` : pour appliquer un changement, c'est `vagrant reload`."
     },
     {
-      "number": 4,
+      "number": 6,
       "dir": "across",
       "row": 2,
-      "col": 4,
-      "answer": "SCRIPT",
-      "clue": "Suite de commandes enregistrées dans un fichier, exécutées dans l'ordre.",
-      "alt": [
-        "`./deploy.sh` en est un : il dit comment faire, étape par étape."
-      ],
-      "fact": "Rejouer un script naïf peut tout casser : `useradd ada` échoue la deuxième fois. D'où l'idempotence."
-    },
-    {
-      "number": 7,
-      "dir": "across",
-      "row": 4,
       "col": 7,
-      "answer": "HOTE",
-      "clue": "Une machine gérée, nommée dans l'inventaire.",
+      "answer": "CREATE",
+      "clue": "Première action d'une pile CloudFormation, avant tout `update` ou `delete`.",
       "alt": [
-        "Sous `[web]`, chaque ligne comme `web1.example.com` en désigne un."
+        "`aws cloudformation ___-stack` lance une nouvelle pile depuis un modèle."
       ],
-      "fact": "C'est la ligne `hosts:` d'un play qui choisit sur lesquels agir."
+      "fact": "Par défaut, si cette première étape échoue, CloudFormation annule tout ce qu'il avait commencé."
     },
     {
       "number": 8,
       "dir": "across",
+      "row": 4,
+      "col": 5,
+      "answer": "PASSWORD",
+      "clue": "Secret saisi à la connexion, ou pour ouvrir un coffre chiffré.",
+      "alt": [
+        "`ansible____: \"{{ vault_secret }}\"` : secret de connexion à la machine."
+      ],
+      "fact": "Écrit en clair dans l'inventaire, il finit dans Git : mieux vaut Vault, ou une clé SSH."
+    },
+    {
+      "number": 9,
+      "dir": "across",
       "row": 6,
       "col": 0,
-      "answer": "TACHE",
-      "clue": "Une action unique d'un playbook, comme installer un paquet.",
+      "answer": "RECORD",
+      "clue": "Entrée d'une zone DNS, qui associe par exemple un nom à une adresse IP.",
       "alt": [
-        "Chaque entrée `- name: …` d'une liste, exécutée dans l'ordre."
+        "`resource \"aws_route53____\" \"www\"` déclare une entrée DNS."
       ],
-      "fact": "Par défaut, une tâche passe sur toutes les machines ciblées avant que la suivante démarre."
+      "fact": "Une réponse DNS reste en cache pendant la durée du TTL : un changement n'est pas vu tout de suite par tous."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 6,
+      "col": 7,
+      "answer": "KERNEL",
+      "clue": "Cœur du système d'exploitation, qui gère mémoire, processus et matériel.",
+      "alt": [
+        "`uname -r` affiche sa version."
+      ],
+      "fact": "Après sa mise à jour, l'ancienne version tourne toujours : il faut redémarrer la machine."
     },
     {
       "number": 12,
       "dir": "across",
-      "row": 11,
+      "row": 9,
       "col": 2,
-      "answer": "HCL",
-      "clue": "Langage de configuration de Terraform, fait de blocs et d'accolades.",
-      "alt": [
-        "Syntaxe `resource \"aws_instance\" \"web\" { … }`."
-      ],
-      "fact": "Sigle de « HashiCorp Configuration Language » : pensé pour être lu par des humains, plus que du JSON."
-    },
-    {
-      "number": 13,
-      "dir": "across",
-      "row": 12,
-      "col": 6,
       "answer": "PING",
       "clue": "Module qui vérifie qu'Ansible peut joindre une machine et y lancer Python.",
       "alt": [
@@ -140,82 +140,46 @@
       "fact": "Ce n'est pas un ping réseau (ICMP) : il teste la connexion SSH et la présence de Python."
     },
     {
-      "number": 14,
+      "number": 15,
+      "dir": "across",
+      "row": 9,
+      "col": 7,
+      "answer": "LOGOUT",
+      "clue": "Commande Terraform qui efface le jeton d'API enregistré sur le poste.",
+      "alt": [
+        "`terraform ___` : l'inverse de `terraform login`."
+      ],
+      "fact": "Le jeton n'est retiré que du poste : il reste valide côté serveur tant qu'on ne le révoque pas."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 11,
+      "col": 7,
+      "answer": "TYPE",
+      "clue": "Argument d'une variable Terraform qui fixe la forme attendue de sa valeur.",
+      "alt": [
+        "`___ = list(string)` dans un bloc `variable` impose une liste de textes."
+      ],
+      "fact": "Avec `string`, un nombre passé est converti en texte ; une liste, elle, est refusée."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 12,
+      "col": 3,
+      "answer": "PAUSE",
+      "clue": "Module qui suspend le playbook pendant une durée, ou jusqu'à une validation.",
+      "alt": [
+        "`ansible.builtin.___:` avec `seconds: 30` fait attendre avant la tâche suivante."
+      ],
+      "fact": "Attendre une durée fixe est fragile : pour un port ou un fichier, le module `wait_for` est plus sûr."
+    },
+    {
+      "number": 21,
       "dir": "across",
       "row": 13,
-      "col": 1,
-      "answer": "MODULE",
-      "clue": "Brique prête à l'emploi qu'Ansible lance : `apt`, `copy`, `service`…",
-      "alt": [
-        "Dans `ansible all -m ping`, ce que désigne l'option `-m`."
-      ],
-      "fact": "Les collections en contiennent des milliers ; chacun ne fait qu'une seule chose, par exemple copier un fichier."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 4,
-      "answer": "ANSIBLE",
-      "clue": "Outil qui configure des machines à distance, sans rien installer dessus.",
-      "alt": [
-        "On écrit ses instructions en YAML et il se connecte en SSH."
-      ],
-      "fact": "Créé par Michael DeHaan en 2012 ; Red Hat a racheté l'entreprise en 2015."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 1,
       "col": 0,
-      "answer": "INVENTAIRE",
-      "clue": "Liste des machines à gérer, rangées par groupes.",
-      "alt": [
-        "Fichier `hosts` ou `inventory.ini` que l'on passe avec `-i`."
-      ],
-      "fact": "Il peut aussi être dynamique : un plugin interroge le cloud pour obtenir la liste à jour."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 2,
-      "col": 8,
-      "answer": "PROVISIONING",
-      "clue": "Créer les machines et ressources dont on a besoin, avant de les configurer.",
-      "alt": [
-        "`terraform apply` en est un exemple : créer un serveur, un réseau, une base."
-      ],
-      "fact": "Une ressource oubliée reste facturée à l'heure ou à la seconde : une machine de test inutile coûte quand même."
-    },
-    {
-      "number": 6,
-      "dir": "down",
-      "row": 3,
-      "col": 10,
-      "answer": "TERRAFORM",
-      "clue": "Outil qui crée serveurs, réseaux et bases chez un fournisseur cloud, depuis des fichiers.",
-      "alt": [
-        "`___ apply` crée les ressources décrites dans les fichiers `.tf`."
-      ],
-      "fact": "Publié par HashiCorp en 2014 ; depuis 2023 sa licence n'est plus open source, d'où le fork OpenTofu."
-    },
-    {
-      "number": 9,
-      "dir": "down",
-      "row": 8,
-      "col": 6,
-      "answer": "GROUPE",
-      "clue": "Ensemble de machines de l'inventaire, écrit entre crochets : `[web]`.",
-      "alt": [
-        "`hosts: web` cible d'un coup tout cet ensemble."
-      ],
-      "fact": "Deux existent toujours : `all` (toutes les machines) et `ungrouped` (celles sans groupe)."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 9,
-      "col": 2,
       "answer": "SSH",
       "clue": "Protocole sécurisé par lequel Ansible se connecte aux machines.",
       "alt": [
@@ -224,16 +188,272 @@
       "fact": "Ansible n'a pas d'agent : il lui suffit de SSH et de Python sur la machine gérée."
     },
     {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 7,
+      "answer": "SHADOW",
+      "clue": "Fichier `/etc/___`, qui garde les mots de passe hachés sous Linux.",
+      "alt": [
+        "Seul root lit ce fichier, à côté de `/etc/passwd` qui est lisible par tous."
+      ],
+      "fact": "Les empreintes ont quitté `/etc/passwd` parce que tout le monde peut le lire."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 2,
+      "answer": "ASSERT",
+      "clue": "Module qui vérifie que des conditions sont vraies, et fait échouer la tâche sinon.",
+      "alt": [
+        "`ansible.builtin.___` avec une liste `that:` et un `fail_msg`."
+      ],
+      "fact": "Placé au début d'un playbook, il arrête tout de suite avec un message clair au lieu d'échouer au milieu."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "AWS",
+      "clue": "Cloud d'Amazon.",
+      "alt": [
+        "`provider \"___\"` avec `region = \"eu-west-3\"` : le cloud d'Amazon à Paris."
+      ],
+      "fact": "Chaque région est indépendante : une ressource créée à Paris n'apparaît pas dans la console d'une autre."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 16,
+      "col": 2,
+      "answer": "HTTPD",
+      "clue": "Nom du paquet du serveur web Apache chez Red Hat.",
+      "alt": [
+        "`dnf install ___` installe Apache ; sur Debian, le paquet est `apache2`."
+      ],
+      "fact": "Le nom change selon la distribution : un playbook pour Debian et Red Hat doit en tenir compte."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 16,
+      "col": 8,
+      "answer": "HOTE",
+      "clue": "Une machine gérée, nommée dans l'inventaire.",
+      "alt": [
+        "Sous `[web]`, chaque ligne comme `web1.example.com` en désigne un."
+      ],
+      "fact": "C'est la ligne `hosts:` d'un play qui choisit sur lesquels agir."
+    },
+    {
+      "number": 30,
+      "dir": "across",
+      "row": 18,
+      "col": 1,
+      "answer": "LOOP",
+      "clue": "Mot-clé qui répète une tâche pour chaque élément d'une liste.",
+      "alt": [
+        "`___: [git, curl]` puis `name: \"{{ item }}\"` : la tâche passe deux fois."
+      ],
+      "fact": "Pour installer plusieurs paquets, donner la liste à `name` est plus rapide que de répéter la tâche."
+    },
+    {
+      "number": 31,
+      "dir": "across",
+      "row": 18,
+      "col": 6,
+      "answer": "SOCKET",
+      "clue": "Point de communication par lequel deux processus échangent des données.",
+      "alt": [
+        "`/var/run/docker.sock` en est un : le client parle au démon par ce fichier."
+      ],
+      "fact": "Sous Linux, un socket Unix apparaît comme un fichier : ses droits disent qui peut s'y connecter."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "SKIPPED",
+      "clue": "Dans le récapitulatif d'Ansible, compteur des tâches ignorées.",
+      "alt": [
+        "`ok=3 changed=1 ___=2` : deux tâches dont la condition `when` était fausse."
+      ],
+      "fact": "Une tâche ignorée n'est pas un échec : sa condition n'était simplement pas remplie sur cette machine."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "answer": "MACOS",
+      "clue": "Système d'Apple, depuis lequel on peut aussi lancer Ansible.",
+      "alt": [
+        "Système des Mac : avec Linux, il peut servir de nœud de contrôle."
+      ],
+      "fact": "Windows natif ne peut pas piloter Ansible, même s'il peut être une machine gérée ; WSL contourne cela."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "KEYWORD",
+      "clue": "Mot réservé d'Ansible qui règle un play ou une tâche, comme `become`.",
+      "alt": [
+        "`ansible-doc -t ___ -l` liste ces mots : `when`, `loop`, `hosts`…"
+      ],
+      "fact": "Il se place au niveau de la tâche : indenté sous le module, il est pris pour un de ses paramètres."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 11,
+      "answer": "STARTED",
+      "clue": "`state: ___` : le service doit tourner maintenant.",
+      "alt": [
+        "Sous `service:`, valeur de `state` qui lance nginx s'il est arrêté."
+      ],
+      "fact": "Il ne relance pas un service qui tourne déjà : pour appliquer une nouvelle configuration, c'est `restarted`."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 2,
+      "answer": "BACKUP",
+      "clue": "Copie de sauvegarde qui permet de restaurer des données perdues.",
+      "alt": [
+        "`resource \"aws____plan\" \"nuit\"` : planifie des copies à restaurer en cas de perte."
+      ],
+      "fact": "Une copie jamais restaurée n'est qu'un espoir : il faut tester la restauration."
+    },
+    {
       "number": 11,
       "dir": "down",
-      "row": 10,
-      "col": 4,
-      "answer": "CLOUD",
-      "clue": "Serveurs et services loués à la demande chez un fournisseur, via internet.",
+      "row": 8,
+      "col": 10,
+      "answer": "ZONE",
+      "clue": "Partie isolée d'une région cloud : un ou plusieurs centres de données.",
       "alt": [
-        "AWS, Azure et Google en sont les trois grands acteurs."
+        "`eu-west-3a` en désigne une, à l'intérieur de la région `eu-west-3`."
       ],
-      "fact": "Créer une machine y prend quelques secondes : d'où l'intérêt de la décrire en code plutôt que de cliquer."
+      "fact": "Répartir les serveurs sur deux d'entre elles permet de survivre à la panne d'un site."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 9,
+      "col": 3,
+      "answer": "ICMP",
+      "clue": "Protocole réseau utilisé par la commande `ping` du système.",
+      "alt": [
+        "`protocol = \"___\"` dans une règle de pare-feu autorise l'écho du `ping` système."
+      ],
+      "fact": "Une machine qui ne répond pas au `ping` n'est pas forcément éteinte : un pare-feu bloque souvent ces messages."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 9,
+      "col": 5,
+      "answer": "GROUPE",
+      "clue": "Ensemble de machines de l'inventaire, écrit entre crochets : `[web]`.",
+      "alt": [
+        "`hosts: web` cible d'un coup tout cet ensemble."
+      ],
+      "fact": "Deux existent toujours : `all` (toutes les machines) et `ungrouped` (celles sans groupe)."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 9,
+      "col": 7,
+      "answer": "LATEST",
+      "clue": "Valeur de `state` qui met un paquet à la version la plus récente.",
+      "alt": [
+        "`apt: name=nginx state=___` : installe, ou met à jour si une version plus neuve existe."
+      ],
+      "fact": "`present` ne met rien à jour. Avec l'autre valeur, deux lancements à des dates différentes peuvent différer.",
+      "confusion": {
+        "with": "PRESENT",
+        "hint": "Ici, on met aussi à jour."
+      }
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 11,
+      "col": 9,
+      "answer": "PLAYBOOK",
+      "clue": "Fichier YAML qui décrit quoi faire, et sur quelles machines.",
+      "alt": [
+        "`ansible-___ site.yml` lance l'automatisation décrite dans ce fichier."
+      ],
+      "fact": "Le nom vient du sport : le cahier de tactiques d'une équipe, rejoué match après match."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 12,
+      "col": 0,
+      "answer": "FSTAB",
+      "clue": "Fichier Linux qui liste les disques à monter automatiquement.",
+      "alt": [
+        "`/etc/___` : le module `ansible.posix.mount` y écrit les montages à conserver."
+      ],
+      "fact": "Une ligne fausse peut bloquer le démarrage : teste avec `mount -a` avant de redémarrer."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 11,
+      "answer": "COMMENT",
+      "clue": "En YAML, texte ignoré qui commence par `#`.",
+      "alt": [
+        "Nom anglais de la ligne `# installe nginx` dans un playbook."
+      ],
+      "fact": "Un `#` collé à un mot fait partie de la valeur : il faut une espace devant pour qu'il soit ignoré."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 2,
+      "answer": "HASH",
+      "clue": "Empreinte calculée depuis une valeur, qui ne permet pas de la retrouver.",
+      "alt": [
+        "`{{ 'secret' | ___('sha256') }}` : filtre qui calcule l'empreinte."
+      ],
+      "fact": "Un mot de passe Linux se stocke sous forme d'empreinte : on compare les empreintes, sans jamais déchiffrer."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 14,
+      "col": 4,
+      "answer": "SETUP",
+      "clue": "Module qui collecte les informations d'une machine, les facts.",
+      "alt": [
+        "`ansible web1 -m ___` : affiche système, mémoire, adresses IP de `web1`."
+      ],
+      "fact": "Un play le lance tout seul au début ; `gather_facts: false` le désactive pour gagner du temps."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 14,
+      "col": 6,
+      "answer": "REDIS",
+      "clue": "Base clé-valeur gardée en mémoire, souvent utilisée comme cache.",
+      "alt": [
+        "`aws_elasticache_cluster` avec `engine = \"___\"` : un cache géré."
+      ],
+      "fact": "Lire en mémoire est bien plus rapide que sur disque, d'où son usage comme cache ou file d'attente."
     }
   ]
 }

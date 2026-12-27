@@ -2,7 +2,7 @@
 mot: DIFFMODE
 titre: Mode diff
 niveau: 3
-voir_aussi: [CHECKMODE, TEMPLATES, CHANGED]
+voir_aussi: [TEMPLATES, CHANGED]
 docs:
   - titre: Documentation d'Ansible – Mode check et mode diff
     url: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html

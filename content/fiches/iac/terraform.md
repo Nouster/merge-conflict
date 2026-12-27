@@ -2,7 +2,7 @@
 mot: TERRAFORM
 titre: Terraform
 niveau: 1
-voir_aussi: [PROVISIONING, HCL, CLOUD]
+voir_aussi: [HCL, CLOUD]
 docs:
   - titre: Introduction à Terraform
     url: https://developer.hashicorp.com/terraform/intro

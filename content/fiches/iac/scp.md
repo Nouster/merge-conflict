@@ -2,7 +2,7 @@
 mot: SCP
 titre: Service Control Policy
 niveau: 3
-voir_aussi: [IAM, LANDINGZONE, GOUVERNANCE]
+voir_aussi: [IAM, LANDINGZONE]
 docs:
   - titre: Documentation d'AWS – Service control policies
     url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html

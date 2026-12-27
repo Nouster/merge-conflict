@@ -1,7 +1,7 @@
 ---
 mot: VERSIONNER
 titre: Versionner son infrastructure
-niveau: 1
+niveau: 3
 voir_aussi: [TRACABLE, RELECTURE, TERRAFORM]
 docs:
   - titre: Documentation de Terraform – Bonnes pratiques de gestion de version

@@ -2,7 +2,7 @@
 mot: CONVERGENCE
 titre: Convergence
 niveau: 3
-voir_aussi: [DECLARATIF, IDEMPOTENCE, DERIVE]
+voir_aussi: [IDEMPOTENCE, DERIVE]
 docs:
   - titre: Terraform – Introduction
     url: https://developer.hashicorp.com/terraform/intro

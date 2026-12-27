@@ -2,7 +2,7 @@
 mot: BOUCLE
 titre: Boucle
 niveau: 2
-voir_aussi: [TACHE, MODULE, REGISTER]
+voir_aussi: [TACHE, MODULE]
 docs:
   - titre: Documentation d'Ansible – Les boucles
     url: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_loops.html

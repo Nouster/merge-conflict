@@ -2,7 +2,7 @@
 mot: REMPLACER
 titre: Remplacer plutôt que réparer
 niveau: 3
-voir_aussi: [PHOENIX, BAKE, ROLLING]
+voir_aussi: [PHOENIX, BAKE]
 docs:
   - titre: Martin Fowler – ImmutableServer
     url: https://martinfowler.com/bliki/ImmutableServer.html

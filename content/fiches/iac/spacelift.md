@@ -2,7 +2,7 @@
 mot: SPACELIFT
 titre: Spacelift
 niveau: 3
-voir_aussi: [ATLANTIS, POLICY, STACK]
+voir_aussi: [POLICY]
 docs:
   - titre: Documentation de Spacelift
     url: https://docs.spacelift.io/

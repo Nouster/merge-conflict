@@ -2,7 +2,7 @@
 mot: IMPERATIF
 titre: Impératif
 niveau: 2
-voir_aussi: [DECLARATIF, SCRIPT, IDEMPOTENCE]
+voir_aussi: [SCRIPT, IDEMPOTENCE]
 docs:
   - titre: Glossaire d'Ansible
     url: https://docs.ansible.com/ansible/latest/reference_appendices/glossary.html

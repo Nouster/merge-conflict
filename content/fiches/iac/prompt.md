@@ -1,7 +1,7 @@
 ---
 mot: PROMPT
 titre: vars_prompt
-niveau: 2
+niveau: 3
 voir_aussi: [EXTRAVARS, VARS, VAULT]
 docs:
   - titre: Documentation d'Ansible – Demander une valeur à l'utilisateur
