@@ -81,6 +81,8 @@ const covered = (x: number, y: number, w: number, ht: number, boxes: Box[]) =>
 export class Cascade {
   private tag: { el: HTMLElement; word: CascadeWord; id: string } | null = null;
   private selected: CascadeWord | null = null;
+  /** #675 Mot dont la pastille a été écartée : elle revient quand on quitte ce mot puis qu'on y revient. */
+  private dismissed: number | null = null;
   /** Pas de pastille avant cet instant : une cascade (ou la pipeline du mot) se joue. */
   private quietUntil = 0;
   private quietTimer = 0;
@@ -118,6 +120,7 @@ export class Cascade {
   /** Mot sélectionné (null : aucun à annoncer) : le bonus s'affiche à côté du mot, les cases gardent leurs couleurs. */
   select(w: CascadeWord | null) {
     this.selected = w;
+    if (w && w.index !== this.dismissed) this.dismissed = null;
     window.clearTimeout(this.quietTimer);
     const wait = this.quietUntil - performance.now();
     if (wait > 0) {
@@ -126,7 +129,7 @@ export class Cascade {
       return;
     }
     const n = w ? this.links(w).length : 0;
-    if (!w || !n || !this.g.root.isConnected) return this.hideTag();
+    if (!w || !n || w.index === this.dismissed || !this.g.root.isConnected) return this.hideTag();
     const m = this.g.mult(w);
     const id = `${w.index}:${n}:${m}`;
     if (this.tag?.id !== id) {
@@ -139,10 +142,23 @@ export class Cascade {
         this.g.quiet ? null : h("b", {}, `+${cascadePoints(n, m)}`),
         h("span", { class: "dots" }, ...Array.from({ length: n }, () => h("i"))),
       );
+      // #675 Toucher la pastille l'écarte, sans sélectionner la case qu'elle couvre
+      el.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); });
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        this.dismiss(el, w);
+      });
       this.g.fx.el.append(el);
       this.tag = { el, word: w, id };
     } else if (!this.outOfView(this.tag.el)) return; // une lettre tapée ne déplace pas la pastille
     this.layout();
+  }
+
+  private dismiss(el: HTMLElement, w: CascadeWord) {
+    this.dismissed = w.index;
+    if (reducedMotion()) return this.hideTag();
+    el.classList.add("bye");
+    window.setTimeout(() => { if (this.tag?.el === el) this.hideTag(); }, 160);
   }
 
   private hideTag() {
