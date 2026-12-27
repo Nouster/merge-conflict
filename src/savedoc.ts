@@ -81,7 +81,6 @@ export function collect(): SaveDoc {
       titles: get("titles-seen:v1"),
       merges: get("ngraph-merged:v1"),
       full: get("notions-full:v1"),
-      stickers: get("badges-seen:v1"),
     },
     init: help.init,
     choices,
@@ -120,7 +119,6 @@ export function apply(doc: SaveDoc) {
   writeJson("titles-seen:v1", doc.seen.titles);
   writeJson("ngraph-merged:v1", doc.seen.merges);
   writeJson("notions-full:v1", doc.seen.full);
-  writeJson("badges-seen:v1", doc.seen.stickers);
 
   const c = doc.choices;
   const profile = obj(get("profile:v1"));

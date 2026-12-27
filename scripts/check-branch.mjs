@@ -41,8 +41,6 @@ else {
   if (branch.available && [1, 2, 3].some((l) => !grids.some((g) => g.level === l))) errors.push("src/branches.json : branche ouverte alors qu'il manque un niveau");
 }
 if (!BRANCH_LOGOS[id]) errors.push("src/branchlogos.ts : logo manquant");
-// badges.ts a besoin du navigateur : on lit la ligne EMBLEM
-if (!new RegExp(`[{ ]${id}: "`).test(read("src/badges.ts").match(/const EMBLEM.*/)?.[0] ?? "")) errors.push("src/badges.ts : emblème des stickers manquant (EMBLEM), celui de git s'affiche à la place");
 if (!TRACKS.includes(id) || !TEMPO[id] || !TRACK_FNS[id]) errors.push("musique manquante (src/tracks.ts, src/musiccore.ts) : la piste de git joue à la place");
 
 for (const w of warnings) console.warn(`⚠ ${w}`);
