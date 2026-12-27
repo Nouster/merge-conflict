@@ -72,6 +72,31 @@ export function cascadeTests() {
     await expect(page.locator(".cx-stamp, .cx-layer, .cx-arm, .cx-glow, .cx-clip")).toHaveCount(0);
   });
 
+  test("#675 pastille écartée d'un toucher : la sélection reste, elle revient en revenant sur le mot", async ({ page, hasTouch }) => {
+    await open(page, git);
+    await solveAll(page, git, ["REVERT"]);
+    await selectWord(page, git, word(git, "REMOVE"));
+    await expect(tag(page)).toBeVisible();
+    await page.waitForTimeout(400); // fin du « pop » d'arrivée
+    const cells = () => page.locator(".cell").evaluateAll((els) => els.map((e) => e.className.replace(/ fx-[\w-]+/g, "")).join("|")); // sans les animations passagères
+    const before = await cells();
+    const box = (await tag(page).boundingBox())!;
+    // Juste au-dessus de la pastille : dans sa zone tactile élargie
+    const at = [box.x + box.width / 2, box.y - 5] as const;
+    if (hasTouch) await page.touchscreen.tap(...at);
+    else await page.mouse.click(...at);
+    await expect(tag(page)).toHaveCount(0);
+    expect(await cells()).toBe(before);
+    const first = word(git, "REMOVE");
+    await page.keyboard.type(first.answer[0]); // saisir dans le mot ne la ramène pas
+    await page.waitForTimeout(200);
+    await expect(tag(page)).toHaveCount(0);
+    const other = word(git, three[1]);
+    await selectWord(page, git, other);
+    await selectWord(page, git, first);
+    await expect(tag(page)).toBeVisible();
+  });
+
   test("6 mots reliés : « cthulhu merge » et +630 à ×3", async ({ page }) => {
     await open(page, sql);
     await solveAll(page, sql, six);
