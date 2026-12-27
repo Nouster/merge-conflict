@@ -1,7 +1,7 @@
 ---
 mot: ALEATOIRE
 titre: Données aléatoires
-niveau: 2
+niveau: 3
 voir_aussi: [GRAINE, PROPERTY, FLAKY]
 docs:
   - titre: Documentation Java – Random

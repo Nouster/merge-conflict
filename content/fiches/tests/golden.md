@@ -2,7 +2,7 @@
 mot: GOLDEN
 titre: Fichier golden
 niveau: 3
-voir_aussi: [SNAPSHOT, ORACLE, ATTENDU]
+voir_aussi: [SNAPSHOT, ORACLE]
 docs:
   - titre: Wikipédia – Characterization test
     url: https://en.wikipedia.org/wiki/Characterization_test

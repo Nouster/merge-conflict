@@ -1,8 +1,8 @@
 ---
 mot: MORT
 titre: Code mort
-niveau: 2
-voir_aussi: [COUVERTURE, EXCLURE, LINT]
+niveau: 3
+voir_aussi: [COUVERTURE, LINT]
 docs:
   - titre: Wikipédia – Code mort
     url: https://fr.wikipedia.org/wiki/Code_mort

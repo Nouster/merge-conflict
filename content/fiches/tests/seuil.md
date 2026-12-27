@@ -1,8 +1,8 @@
 ---
 mot: SEUIL
 titre: Seuil de couverture
-niveau: 2
-voir_aussi: [COUVERTURE, CIBLE, JACOCO]
+niveau: 3
+voir_aussi: [COUVERTURE, JACOCO]
 docs:
   - titre: JaCoCo – Goal check
     url: https://www.jacoco.org/jacoco/trunk/doc/check-mojo.html
