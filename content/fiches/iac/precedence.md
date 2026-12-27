@@ -2,7 +2,7 @@
 mot: PRECEDENCE
 titre: Priorité des variables
 niveau: 2
-voir_aussi: [SURCHARGER, EXTRAVARS, DEFAULTS]
+voir_aussi: [EXTRAVARS, DEFAULTS]
 docs:
   - titre: Documentation d'Ansible – Ordre de priorité des variables
     url: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html#understanding-variable-precedence

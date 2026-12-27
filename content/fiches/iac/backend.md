@@ -2,7 +2,7 @@
 mot: BACKEND
 titre: Backend
 niveau: 3
-voir_aussi: [STATE, TERRAFORM, LOCK]
+voir_aussi: [STATE, TERRAFORM]
 docs:
   - titre: Terraform – Les backends
     url: https://developer.hashicorp.com/terraform/language/backend

@@ -2,7 +2,7 @@
 mot: TESTINFRA
 titre: Testinfra
 niveau: 3
-voir_aussi: [MOLECULE, VERIFIER, KITCHEN]
+voir_aussi: [MOLECULE]
 docs:
   - titre: Documentation de Testinfra
     url: https://testinfra.readthedocs.io/

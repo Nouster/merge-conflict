@@ -2,7 +2,7 @@
 mot: STAGING
 titre: Préproduction
 niveau: 3
-voir_aussi: [DUPLIQUER, WORKSPACE, DOSSIER]
+voir_aussi: [DOSSIER]
 docs:
   - titre: Google SRE – Release engineering
     url: https://sre.google/sre-book/release-engineering/

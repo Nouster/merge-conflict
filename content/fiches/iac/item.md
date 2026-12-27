@@ -1,7 +1,7 @@
 ---
 mot: ITEM
 titre: item
-niveau: 2
+niveau: 3
 voir_aussi: [BOUCLE, JINJA, VARS]
 docs:
   - titre: Documentation d'Ansible – Les boucles

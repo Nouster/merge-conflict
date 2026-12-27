@@ -7,6 +7,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Career Line & Cherry-pick
 
 - feat: All 15 Security grids are rebuilt: 32 words each, many more crossings and cascades, fill-in letters at the start and English answers
+- feat: All 15 Infrastructure as Code grids are rebuilt: 32 words or so each, many more crossings and cascades, and many new notions to learn, with their cards
 - feat: The Notions pipeline never runs dry: replay it as often as you like, new notions first, then the ones you have not seen for the longest time, with a different wording. Every 5 correct answers give you a ◆, reviews included, and your reserve has no limit. A perfect build now fuses its 5 ✓ into that ◆, and a button takes you straight to your next grid
 - fix: In your profile, the latest notions now show "git show" instead of an arrow, so it is clear that a tap opens a card
 - fix: The end screen no longer shows a Notions button: it stays focused on your next grid, and notions are still one tap away on the home screen

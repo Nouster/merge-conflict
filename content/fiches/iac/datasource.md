@@ -1,8 +1,8 @@
 ---
 mot: DATASOURCE
 titre: Source de données
-niveau: 2
-voir_aussi: [RESOURCE, IMPORT, PROVIDER]
+niveau: 3
+voir_aussi: [RESOURCE, PROVIDER]
 docs:
   - titre: Documentation de Terraform – Les sources de données
     url: https://developer.hashicorp.com/terraform/language/data-sources

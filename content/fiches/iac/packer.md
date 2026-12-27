@@ -2,7 +2,7 @@
 mot: PACKER
 titre: Packer
 niveau: 3
-voir_aussi: [BAKE, AMI, REMPLACER]
+voir_aussi: [BAKE, AMI]
 docs:
   - titre: Documentation de Packer
     url: https://developer.hashicorp.com/packer/docs

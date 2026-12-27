@@ -2,7 +2,7 @@
 mot: DOSSIER
 titre: Un dossier par environnement
 niveau: 3
-voir_aussi: [WORKSPACE, STAGING, ROOT]
+voir_aussi: [STAGING, ROOT]
 docs:
   - titre: "Documentation de Terraform – Workspaces : quand ne pas les utiliser"
     url: https://developer.hashicorp.com/terraform/cli/workspaces#when-not-to-use-multiple-workspaces

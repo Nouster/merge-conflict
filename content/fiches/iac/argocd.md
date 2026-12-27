@@ -2,7 +2,7 @@
 mot: ARGOCD
 titre: Argo CD
 niveau: 3
-voir_aussi: [GITOPS, FLUXCD, AGENT]
+voir_aussi: [GITOPS, AGENT]
 docs:
   - titre: Documentation d'Argo CD
     url: https://argo-cd.readthedocs.io/en/stable/

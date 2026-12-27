@@ -1,8 +1,8 @@
 ---
 mot: VARS
 titre: vars
-niveau: 2
-voir_aussi: [VARSFILES, PRECEDENCE, PLAYBOOK]
+niveau: 3
+voir_aussi: [PRECEDENCE, PLAYBOOK]
 docs:
   - titre: Documentation d'Ansible – Utiliser les variables
     url: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html

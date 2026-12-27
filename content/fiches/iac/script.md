@@ -2,7 +2,7 @@
 mot: SCRIPT
 titre: Script
 niveau: 1
-voir_aussi: [PLAYBOOK, MODULE, CONFIGURATION]
+voir_aussi: [PLAYBOOK, MODULE]
 docs:
   - titre: Glossaire d'Ansible
     url: https://docs.ansible.com/ansible/latest/reference_appendices/glossary.html
