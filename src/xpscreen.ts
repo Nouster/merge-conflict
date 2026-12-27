@@ -125,8 +125,18 @@ function career(x: Xp) {
     lit.style.height = `${y[cur] - y[0]}px`;
     marks.forEach((m, row) => row < cur && m.classList.add("lit"));
   };
-  return { track, total, y, cur, words, light, boss: x.next === null ? null : bosses[cur + 1] };
+  const boss = x.next === null ? null : bosses[cur + 1];
+  /** #690 Seuil atteint : la ligne continue jusqu'au logo et finit en or. */
+  const reach = () => {
+    if (!boss) return;
+    wordsFill.classList.add("reach");
+    wordsFill.style.height = `${length + 4}px`;
+  };
+  return { track, total, y, cur, words, light, reach, boss };
 }
+
+/** Durée de la ligne qui file jusqu'au logo (xp.css). */
+const REACH_MS = 380;
 
 const OFF_KEY = IS_DEVELOP ? "merge-conflict:develop:xp-screen:v1" : "merge-conflict:xp-screen:v1";
 
@@ -189,15 +199,23 @@ export function xpScreen(fresh: string[], done: () => void): { el: HTMLElement; 
     }
     const end = 2200 + wordDelay(fresh.length) + 200;
     const reached = x.next !== null && x.before < x.goal && x.after >= x.goal;
+    const touch = reached && c.boss ? REACH_MS : 0; // le temps que la ligne arrive au logo
     later(end, () => {
-      if (!reached) return sound.sfx("ok", 0, 3);
-      el.classList.add("hit");
-      c.boss?.classList.add("wake");
-      el.append(party(colorOf(x.next!)));
-      sound.sfx("promo");
-      vibrate([30, 40, 60]);
+      if (x.next !== null && x.after >= x.goal) c.reach();
+      if (!reached) {
+        if (x.next !== null && x.after >= x.goal) c.boss?.classList.add("gold");
+        sound.sfx("ok", 0, 3);
+      }
     });
-    later(end + (reached ? 1500 : 900), finish);
+    if (reached)
+      later(end + touch, () => {
+        el.classList.add("hit");
+        c.boss?.classList.add("struck");
+        el.append(party(colorOf(x.next!)));
+        sound.sfx("promo");
+        vibrate([30, 40, 60]);
+      });
+    later(end + (reached ? touch + 1500 : 900), finish);
   };
   return { el, play };
 }
@@ -216,6 +234,10 @@ function unfold(x: Xp, host: HTMLElement, opener: HTMLElement) {
   const c = career(x);
   c.words(x.words.length);
   c.light();
+  if (x.next !== null && x.after >= x.goal) {
+    c.reach();
+    c.boss?.classList.add("gold");
+  }
   const stage = h("div", { class: "xp-stage scroll", tabindex: "0", "aria-label": "Carrière" }, c.track);
   const close = button({ model: "quiet", text: "▴ Replier", onPress: () => shut() }).el;
   close.classList.add("xp-fold");
@@ -234,7 +256,7 @@ function unfold(x: Xp, host: HTMLElement, opener: HTMLElement) {
 }
 
 /** La carte repliée de l'écran de fin ; `host` reçoit la carrière dépliée. */
-export function xpCard(fresh: string[], host: HTMLElement): { el: HTMLElement; exam: boolean } {
+export function xpCard(fresh: string[], host: HTMLElement, reveal = false): { el: HTMLElement; exam: boolean } {
   const x = xpData(fresh);
   const part = x.next === null ? 1 : between(x.after, x.from, x.goal);
   const pct = `${Math.round(part * 100)}%`;
@@ -254,8 +276,13 @@ export function xpCard(fresh: string[], host: HTMLElement): { el: HTMLElement; e
       x.next !== null && x.next > 0 ? hexagon(x.next, "next", 40) : null,
     ),
     fresh.length ? h("ul", { class: "xp-chips", "aria-label": `${fresh.length} notions apprises` }, ...cardChips(fresh).map((w) => h("li", {}, w))) : null,
-    exam ? eventButton(x.next!) : null,
+    exam && !reveal ? eventButton(x.next!) : null,
   );
+  // #690 En or tant que l'examen attend ; l'annonce, elle, passe en or après le score
+  if (exam && !reveal) {
+    el.classList.add("ready");
+    el.querySelector(".xp-head span")!.textContent = "Examen débloqué";
+  }
   if (fresh.length && !reducedMotion()) el.classList.add("folding"); // la carte ne se replie que si la séquence a pu la précéder
   el.addEventListener("click", (e) => {
     const b = (e.target as Element).closest("button");

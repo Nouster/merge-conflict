@@ -29,6 +29,18 @@ export interface NextStep {
   href: string;
 }
 
+/** #690 L'examen débloqué prend la place de la grille suivante. */
+export interface EndReveal {
+  command: HTMLButtonElement;
+  nodes: HTMLElement[];
+  /** Le score vient d'arriver ; `still` : sans animation. */
+  land: (root: HTMLElement, still: boolean) => void;
+  /** Termine tout de suite l'annonce en cours. */
+  finish: () => void;
+  /** Garde la grille suivante pour après l'examen. */
+  keepNext: () => void;
+}
+
 export interface EndPage {
   grid: Grid;
   result: Result;
@@ -43,27 +55,38 @@ export interface EndPage {
   /** Absent : le run n'est pas parti au classement. */
   leaderboard: (() => Promise<unknown>) | null;
   replay: () => void;
+  reveal?: EndReveal | null;
   /** #611 « ‹ » : revoir la grille remplie. */
   review: () => void;
 }
 
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
 
-/** La grille suivante : la commande `git switch`, tapée une fois le score arrivé ; le bouton marche dès le début. */
-function nextButton(next: NextStep): { el: HTMLButtonElement; type: (still: boolean) => number } {
-  const cmd = "git switch ";
-  const n = cmd.length + next.branch.length;
+/** La commande de l'écran de fin, vide puis tapée : `type` écrit « cmd cible » et renvoie la durée. */
+export function commandButton(label: string, sub: Node, extra?: Node | null): { el: HTMLButtonElement; type: (still: boolean, cmd: string, target: string, ms?: number) => number } {
   const line = h("span", { class: "np-ln", "aria-hidden": "true" }, h("span", { class: "np-cur" }));
-  const counter = next.counter ? h("em", {}, next.counter) : null;
+  // hors-modele: la commande tapée de l'écran de fin, un geste signature
   const el = h(
     "button",
-    { class: "np-sh end-next", type: "button", "aria-label": next.counter ? `Grille suivante : ${next.title}, ${next.counter}` : next.title },
+    { class: "np-sh end-next", type: "button", "aria-label": label },
     h("span", { class: "end-next-txt" },
       h("span", { class: "end-next-cmd" }, h("span", { class: "np-ps", "aria-hidden": "true" }, "$"), line),
-      h("span", { class: "end-next-sub", "aria-hidden": "true" }, h("span", {}, next.title), counter),
+      h("span", { class: "end-next-sub", "aria-hidden": "true" }, sub, extra),
     ),
     h("span", { class: "np-ent", "aria-hidden": "true", html: ENTER }),
   ) as HTMLButtonElement;
+  const type = (still: boolean, cmd: string, target: string, ms = TYPE_MS) => {
+    const n = cmd.length + target.length;
+    line.prepend(h("span", { class: still ? "np-ty still" : "np-ty", style: `--n: ${n}` }, cmd, h("b", {}, target)));
+    return still ? 0 : n * ms;
+  };
+  return { el, type };
+}
+
+/** La grille suivante : la commande `git switch`, tapée une fois le score arrivé ; le bouton marche dès le début. */
+function nextButton(next: NextStep): { el: HTMLButtonElement; type: (still: boolean) => number } {
+  const counter = next.counter ? h("em", {}, next.counter) : null;
+  const { el, type } = commandButton(next.counter ? `Grille suivante : ${next.title}, ${next.counter}` : next.title, h("span", {}, next.title), counter);
   el.addEventListener("click", () => {
     if (el.classList.contains("busy")) return;
     el.classList.add("busy");
@@ -72,12 +95,7 @@ function nextButton(next: NextStep): { el: HTMLButtonElement; type: (still: bool
     if (reducedMotion()) go();
     else window.setTimeout(go, 420);
   });
-  /** Tape la commande ; renvoie la durée. */
-  const type = (still: boolean) => {
-    line.prepend(h("span", { class: still ? "np-ty still" : "np-ty", style: `--n: ${n}` }, cmd, h("b", {}, next.branch)));
-    return still ? 0 : n * TYPE_MS;
-  };
-  return { el, type };
+  return { el, type: (still) => type(still, "git switch ", next.branch) };
 }
 
 function tile(cls: string, icon: string, label: string, attrs: Record<string, string> = {}): HTMLElement {
@@ -109,6 +127,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
   back.addEventListener("click", (e) => {
     e.preventDefault();
     settle();
+    o.reveal?.finish();
     o.review();
   });
   const home = button({ model: "quiet", text: "Accueil", href: "#/", label: "Retour à l'accueil" }).el;
@@ -120,7 +139,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
   );
   const score = h("b", { class: "ci-score", "data-target": String(r.score) }, "0");
   const record = o.newBest ? h("em", { class: "end-record" }, h("span", { "aria-hidden": "true", html: octicon("trophy") }), "record") : null;
-  const next = nextButton(o.next);
+  const next = o.reveal ? null : nextButton(o.next);
   const said = h("p", { class: "sr-only end-said", role: "status" });
   const card = h(
     "section",
@@ -136,7 +155,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
       record,
     ),
     o.duelOut,
-    next.el,
+    ...(o.reveal ? o.reveal.nodes : [next!.el]),
     said,
   );
 
@@ -172,7 +191,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
 
   /** La commande est tapée : ↵ lance la grille suivante, sans voler le focus à qui s'est déjà déplacé. */
   const focusNext = () => {
-    if (el.isConnected && (document.activeElement === main || document.activeElement === document.body) && !document.querySelector("dialog:modal, .ab-menu")) next.el.focus({ preventScroll: true });
+    if (el.isConnected && (document.activeElement === main || document.activeElement === document.body) && !document.querySelector("dialog:modal, .ab-menu")) next!.el.focus({ preventScroll: true });
   };
 
   /** Le score est arrivé : record, version, annonce, puis la commande. */
@@ -184,7 +203,8 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
     record?.classList.add("on");
     if (o.release) avatarVersion(bar, o.release.to);
     said.textContent = `${checksLabel(passed)}, ${fmtNumber(r.score)} points${o.newBest ? ", record" : ""}`;
-    const ms = next.type(still);
+    if (o.reveal) return o.reveal.land(el, still);
+    const ms = next!.type(still);
     for (let t = 60; t < ms; t += 95) sound.sfx("type", t);
     window.setTimeout(focusNext, ms);
   };

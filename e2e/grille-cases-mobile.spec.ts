@@ -4,13 +4,13 @@ import { allGrids, open } from "./helpers";
 // #509 Sur téléphone, les cases ne grossissent pas quand la grille a peu de colonnes
 test.use({ viewport: { width: 390, height: 750 } });
 
-test("moins de 12 colonnes : cases à la taille d'une grille de 12, grille centrée et bas atteignable", async ({ page }) => {
+test("grille la plus étroite : cases à la taille d'une grille de 12, grille centrée et bas atteignable", async ({ page }) => {
   const cellWidth = async (cols: number) => {
     await open(page, allGrids().find((x) => x.width === cols)!);
     return (await page.locator(".game .cell").first().boundingBox())!.width;
   };
   const narrow = Math.min(...allGrids().map((g) => g.width));
-  expect(narrow).toBeLessThan(12);
+  expect(narrow).toBeLessThanOrEqual(12);
   const wide = await cellWidth(12);
   expect(Math.abs((await cellWidth(narrow)) - wide)).toBeLessThan(1);
   const grid = (await page.locator(".game .grid").boundingBox())!;

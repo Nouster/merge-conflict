@@ -9,6 +9,7 @@ import { refreshBarLooks } from "./appbar";
 import { requestSync } from "./saveui";
 import { cascadePoints } from "./scorecore";
 import { cmdButton } from "./cmdbutton";
+import { nextBar } from "./examnext";
 import { keyFx } from "./wonfx";
 import { burst, flash, rise, solderButton, type Solder } from "./solder";
 import { comboIcon } from "./combofx";
@@ -523,7 +524,7 @@ function pageA(): HTMLElement {
     kit.trial = {};
   }
   new ResizeObserver(lay).observe(mobo);
-  return h("main", { class: "home notions setup" }, top.el, h("div", { class: "np-cols" }, card, h("section", { class: "np-coll" }, mobo, tray)), all);
+  return h("main", { class: "home notions setup" }, top.el, h("div", { class: "np-cols" }, card, h("section", { class: "np-coll" }, mobo, tray)), all, nextBar(all));
 }
 
 export const setupPage = () => { kit.trial = {}; return pageA(); };
