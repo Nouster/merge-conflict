@@ -6,9 +6,12 @@ import { button } from "./button";
 import { eventButton, examWait, waitBar } from "./examcard";
 import { EXAMS } from "./examcore";
 import { reducedMotion, vibrate } from "./fx";
+import { lastWords } from "./lastwords";
 import { GRADES, gradeState } from "./grades";
 import { lookAvatar } from "./look";
 import { octicon } from "./octicons";
+import { goalText } from "./xpcore";
+import { bossSize, hexagon } from "./xpscreen";
 
 /** 420 ms par grade, entre 0,7 et 2,6 s, après une courte attente. */
 const PER_GRADE = 420, MIN_MS = 700, MAX_MS = 2600, WAIT_MS = 350;
@@ -32,34 +35,34 @@ export function careerCard(seen: number | undefined, save: (index: number) => vo
   const colorOf = (i: number) => (i < 0 ? "#6e7681" : GRADES[i].color);
   const me = () => h("span", { class: "cl-me", "aria-hidden": "true" }, lookAvatar(38, undefined, 34));
 
-  let open: { li: HTMLElement; btn: HTMLElement; panel: HTMLElement } | null = null;
+  let open: { btn: HTMLElement; panel: HTMLElement } | null = null;
 
   /** Le panneau d'un grade : examen réussi, à venir avec sa jauge, ou seulement le seuil. */
   function panel(i: number): HTMLElement {
     const g = GRADES[i];
     const got = i <= s.index, isNext = i === nextI;
-    const kind = i === 0 ? null : got ? "Examen réussi" : "Examen à venir";
+    const kind = got ? "Examen réussi" : "Examen à venir";
     const threshold = `${s.progress[i].total} notions`;
-    const text = got || isNext ? (i === 0 ? "Tutoriel" : EXAMS[i]!.name) : threshold;
+    const text = got || isNext ? EXAMS[i]!.name : threshold;
     const p = s.progress[i];
     return h(
       "div",
       { class: "cl-panel", id: `cl-p${i}` },
       // #591 Pas de coche tant que le tutoriel n'a pas donné Stagiaire ; la place reste, pour l'alignement.
-      h("span", { class: "cl-exic", "aria-hidden": "true", style: `color: ${got || isNext ? g.color : "#8b949e"}${i === 0 && !got ? "; visibility: hidden" : ""}`, html: octicon(i === 0 ? "check" : EXAMS[i]!.icon) }),
+      h("span", { class: "cl-exic", "aria-hidden": "true", style: `color: ${got || isNext ? g.color : "#8b949e"}`, html: octicon(EXAMS[i]!.icon) }),
       h(
         "div",
         { class: "cl-pbody" },
         kind ? h("div", { class: "cl-kind" }, kind) : null,
         h("div", { class: "cl-what" }, text),
         isNext ? h("div", { class: "cl-gauge", "aria-hidden": "true" }, h("i", { style: `width: ${Math.round((p.done / p.total) * 100)}%` })) : null,
-        isNext ? h("div", { class: "cl-kind" }, `${p.done} / ${p.total} notions`) : null,
+        isNext ? h("div", { class: "cl-kind" }, goalText(p.done, p.total, i)) : null,
       ),
     );
   }
 
-  function toggle(li: HTMLElement, btn: HTMLElement, i: number) {
-    const again = open?.li === li;
+  function toggle(btn: HTMLElement, i: number) {
+    const again = open?.btn === btn;
     if (open) {
       open.panel.remove();
       open.btn.setAttribute("aria-expanded", "false");
@@ -71,8 +74,27 @@ export function careerCard(seen: number | undefined, save: (index: number) => vo
     btn.after(p);
     btn.setAttribute("aria-expanded", "true");
     btn.setAttribute("aria-controls", p.id);
-    open = { li, btn, panel: p };
+    open = { btn, panel: p };
     sound.sfx("tab");
+  }
+
+  /** #661 Le boss sur la ligne, avant le grade qu'il garde ; seul le prochain est nommé. */
+  function boss(i: number): HTMLElement[] {
+    const g = GRADES[i];
+    const got = i <= s.index, isNext = i === nextI;
+    const p = s.progress[i];
+    const hex = hexagon(i, got ? "done" : isNext ? "next" : "fut", Math.min(44, bossSize(i)));
+    // hors-modele: hexagone d'un examen, qui déplie son détail
+    const btn = h(
+      "button",
+      { class: `cl-boss${isNext ? " next" : ""}`, type: "button", "aria-expanded": "false", "aria-label": `Examen ${g.name} : ${got ? "réussi" : "à venir"}${isNext ? `, ${goalText(p.done, p.total, i)}` : ""}` },
+      h("span", { class: "cl-hex" }, hex, got ? h("i", { "aria-hidden": "true" }, "✓") : null),
+      isNext ? h("span", { class: "cl-bname" }, h("b", {}, EXAMS[i]!.name), h("span", {}, goalText(p.done, p.total, i))) : null,
+    );
+    btn.addEventListener("click", () => toggle(btn, i));
+    if (!isNext || s.exam !== i) return [btn];
+    const left = examWait(i);
+    return [btn, h("div", { class: "cl-exam" }, ...(left ? [h("p", { class: "cl-wait" }, `Examen dans ${left} grille${left > 1 ? "s" : ""}`), waitBar(i)] : [eventButton(i)]))];
   }
 
   const nameEls: HTMLElement[] = [];
@@ -89,18 +111,7 @@ export function careerCard(seen: number | undefined, save: (index: number) => vo
       style: `--c: ${colorOf(i)}; --cn: ${colorOf(Math.min(LAST, i + 1))}`,
       "aria-current": cur ? "true" : undefined,
     });
-    let head: HTMLElement;
-    if (i < 0) head = h("div", { class: "cl-row" }, name);
-    else {
-      // hors-modele: ligne d'un grade, qui se déplie
-      head = h(
-        "button",
-        { class: "cl-row", type: "button", "aria-expanded": "false", "aria-label": `${label} : ${i <= s.index ? "obtenu" : "à venir"}` },
-        name,
-        h("span", { class: "cl-chev", "aria-hidden": "true" }, "▸"),
-      );
-      head.addEventListener("click", () => toggle(li, head, i));
-    }
+    const head = h("div", { class: "cl-row" }, name);
     li.append(
       h("span", { class: "cl-rail", "aria-hidden": "true" }, h("span", { class: "cl-fill" }), h("span", { class: "cl-tip" })),
       h("span", { class: "cl-d", "aria-hidden": "true" }),
@@ -110,10 +121,13 @@ export function careerCard(seen: number | undefined, save: (index: number) => vo
     // #591 Stagiaire n'a pas d'examen (`s.exam` vaut 0 quand aucun n'est ouvert) : on propose le tutoriel.
     if (isNext && i === 0) {
       li.append(h("div", { class: "cl-exam" }, button({ model: "primary", text: "git init", sub: "Faire le tutoriel", onPress: () => (location.hash = "#/init") }).el));
-    } else if (ready) {
-      const left = examWait(i);
-      li.append(h("div", { class: "cl-exam" }, ...(left ? [h("p", { class: "cl-wait" }, `Examen dans ${left} grille${left > 1 ? "s" : ""}`), waitBar(i)] : [eventButton(i)])));
     }
+    if (cur) {
+      const last = lastWords();
+      if (last) li.append(last);
+      if (nextI === 0) li.append(h("p", { class: "cl-count" }, goalText(s.progress[0].done, s.progress[0].total, 0)));
+    }
+    if (row + 1 < GRADES.length + off && i + 1 > 0) li.append(...boss(i + 1));
     return li;
   });
   const list = h("ol", { class: "career", "aria-label": "Grades de carrière" }, ...rows);
@@ -167,7 +181,7 @@ export function careerCard(seen: number | undefined, save: (index: number) => vo
     if (!card.isConnected) return;
     if (still) {
       paint(target, false);
-      follow(target);
+      follow(Math.min(target, curRow));
       return;
     }
     const duration = Math.min(MAX_MS, Math.max(MIN_MS, target * PER_GRADE));
@@ -189,7 +203,7 @@ export function careerCard(seen: number | undefined, save: (index: number) => vo
       const k = Math.max(0, Math.min(1, (now - t0) / duration));
       const p = target * (1 - (1 - k) ** 3);
       paint(p, k < 1);
-      follow(p);
+      follow(Math.min(p, curRow));
       if (!landed && p >= curRow) {
         landed = true;
         decode(nameEls[curRow]);

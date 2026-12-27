@@ -184,8 +184,15 @@ const mergeGrid = (a: GridRecord, b: GridRecord): GridRecord => ({
   plays: Math.max(a.plays, b.plays),
 });
 
+/** #661 La découverte la plus ancienne des deux, sans créer le champ s'il n'existe nulle part. */
+const earliest = (a?: string, b?: string) => {
+  const first = !a ? b : !b ? a : a < b ? a : b;
+  return first ? { first } : {};
+};
+
 const mergeWord = (a: WordEntry, b: WordEntry): WordEntry => ({
   last: !a.last ? b.last : !b.last ? a.last : a.last > b.last ? a.last : b.last,
+  ...earliest(a.first, b.first),
   how: bestHow(a.how, b.how),
   seen: Math.max(a.seen, b.seen),
   errors: Math.max(a.errors, b.errors),
@@ -333,7 +340,7 @@ const isAvatar = (v: unknown): v is string | null => v === null || (isString(v) 
 
 const readWord = (x: unknown): WordEntry => {
   const w = obj(x);
-  return { last: isString(w.last) ? w.last : null, how: w.how === "solo" || w.how === "token" || w.how === "revealed" ? w.how : null, seen: nat(w.seen), errors: nat(w.errors) };
+  return { last: isString(w.last) ? w.last : null, ...(isString(w.first) ? { first: w.first } : {}), how: w.how === "solo" || w.how === "token" || w.how === "revealed" ? w.how : null, seen: nat(w.seen), errors: nat(w.errors) };
 };
 
 const isIncident = (x: unknown): x is Incident => {

@@ -34,7 +34,9 @@ import { ensureReadState, isNotionUnlocked } from "./notions";
 import { hasToTest, notionsPage, saveBranch } from "./notionspage";
 import { notionsButton } from "./notionsbutton";
 import { ensureStickersSeen, nextBadgeLine } from "./badges";
-import { GRADES, ensureGradeSeen, gradeState, markGridStart, nextGradeBlock, takeVersionBump } from "./grades";
+import { xpCard, xpScreen, xpSequenceOff } from "./xpscreen";
+import "./xp.css";
+import { GRADES, ensureGradeSeen, gradeState, markGridStart, nextGradeBlock, takeGridNotions, takeVersionBump } from "./grades";
 import { clearGridSave, discoverTrack, resetPointsOnce, getHead, loadDuelNews, loadFolds, loadProgress, saveFolds, saveResult, setHead, takeHeadShown, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage, settingsPage, statsPage, stickersPage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
@@ -544,7 +546,7 @@ function notions() {
 function play(grid: Grid, ghost?: Ghost) {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}${grid.title} · Merge Conflict`;
   setHead(grid.id, grid.theme);
-  markGridStart(); // #272 version de départ, pour « release vA → vB » à la fin
+  markGridStart(grid.id, grid.theme); // #272 version de départ, pour « release vA → vB » à la fin
   countFirstGrid(); // #593
   // #349 Duel : pas de reprise (le chrono repart de zéro, comme celui du fantôme) et les pistes au-dessus de la grille
   game = new Game(grid, (r) => end(grid, r, ghost), undefined, { onEvent: gameTips(() => game), aids: true, ...(ghost ? { duel: duelHud(ghost, grid.words.length) } : { resume: true }) });
@@ -615,15 +617,30 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
     }),
     notions: { fresh: fresh.length, open: () => saveBranch(grid.theme) },
   });
-  // #550 L'examen suivant est ouvert, ou il manque encore des grilles pour un nouvel essai
-  const row = examRow();
-  if (row) page.el.querySelector(".end-side")!.prepend(row);
-  app.replaceChildren(page.el);
-  page.el.show();
-  page.el.querySelector<HTMLElement>(".end-main")?.focus({ preventScroll: true }); // show() donne le focus à « ‹ »
+  const show = () => {
+    // #661 Des notions gagnées : la carrière repliée en carte
+    const main = page.el.querySelector<HTMLElement>(".end-main")!;
+    const xp = learned.length ? xpCard(learned, page.el) : null;
+    if (xp) {
+      main.prepend(xp.el);
+      main.classList.add("has-xp");
+    }
+    // #550 L'examen suivant est ouvert, ou il manque encore des grilles pour un nouvel essai
+    const row = xp?.exam ? null : examRow();
+    if (row) page.el.querySelector(".end-side")!.prepend(row);
+    app.replaceChildren(page.el);
+    page.el.show();
+    main.focus({ preventScroll: true }); // show() donne le focus à « ‹ »
+    window.scrollTo(0, 0);
+    page.play();
+    if (sent) announceRun(page.el, sent.clientId, duelOut, duelCode);
+  };
+  const learned = takeGridNotions(grid.id, grid.theme);
+  if (!learned.length || reducedMotion() || xpSequenceOff()) return show();
+  const screen = xpScreen(learned, show);
+  app.replaceChildren(screen.el);
   window.scrollTo(0, 0);
-  page.play();
-  if (sent) announceRun(page.el, sent.clientId, duelOut, duelCode);
+  screen.play();
 }
 
 /**

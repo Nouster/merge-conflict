@@ -9,8 +9,8 @@ const folds = JSON.stringify(
 const onboarded = {
   cookies: [],
   origins: [
-    { origin: "http://localhost:4173", localStorage: [{ name: "merge-conflict:onboarding:v1", value: done }, { name: "merge-conflict:folds:v1", value: folds }, { name: "merge-conflict:points-scale:v1", value: "5" }] },
-    { origin: "http://localhost:4174", localStorage: [{ name: "merge-conflict:develop:onboarding:v1", value: done }, { name: "merge-conflict:develop:folds:v1", value: folds }, { name: "merge-conflict:develop:points-scale:v1", value: "5" }] },
+    { origin: "http://localhost:4173", localStorage: [{ name: "merge-conflict:onboarding:v1", value: done }, { name: "merge-conflict:xp-screen:v1", value: "off" }, { name: "merge-conflict:folds:v1", value: folds }, { name: "merge-conflict:points-scale:v1", value: "5" }] },
+    { origin: "http://localhost:4174", localStorage: [{ name: "merge-conflict:develop:onboarding:v1", value: done }, { name: "merge-conflict:develop:xp-screen:v1", value: "off" }, { name: "merge-conflict:develop:folds:v1", value: folds }, { name: "merge-conflict:develop:points-scale:v1", value: "5" }] },
   ],
 };
 
