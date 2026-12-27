@@ -1,8 +1,8 @@
 ---
 mot: TRI
 titre: Tri (ORDER BY)
-niveau: 2
-voir_aussi: [SELECT, INDEX, AGREGAT]
+niveau: 3
+voir_aussi: [SELECT, INDEX]
 docs:
   - titre: Documentation PostgreSQL – Sorting Rows (ORDER BY)
     url: https://www.postgresql.org/docs/current/queries-order.html

@@ -1,8 +1,8 @@
 ---
 mot: JOINTURE
 titre: Jointure
-niveau: 2
-voir_aussi: [ETRANGERE, UNION, INDEX]
+niveau: 3
+voir_aussi: [UNION, INDEX]
 docs:
   - titre: Documentation PostgreSQL – Joins Between Tables
     url: https://www.postgresql.org/docs/current/tutorial-join.html

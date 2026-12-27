@@ -2,7 +2,7 @@
 mot: ERROR
 titre: ERROR
 niveau: 1
-voir_aussi: [TRANSACTION, ROLLBACK, CONTRAINTE]
+voir_aussi: [TRANSACTION, ROLLBACK]
 docs:
   - titre: Documentation SQLite – Codes de résultat
     url: https://www.sqlite.org/rescode.html

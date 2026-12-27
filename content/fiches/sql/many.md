@@ -2,7 +2,7 @@
 mot: MANY
 titre: MANY
 niveau: 1
-voir_aussi: ["ETRANGERE", "RELATION", "JOINTURE"]
+voir_aussi: [RELATION, JOINTURE]
 docs:
   - titre: "Documentation PostgreSQL – Clés étrangères"
     url: https://www.postgresql.org/docs/current/ddl-constraints.html
