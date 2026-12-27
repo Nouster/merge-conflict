@@ -371,7 +371,7 @@ export function setupTests() {
     await expect(page).toHaveURL(/#\/setup$/);
   });
 
-  test("menu de l'avatar à 7 entrées ; Réglages : [à propos] juste avant [danger], qui reste la dernière", async ({ page }) => {
+  test("menu de l'avatar à 6 entrées ; Réglages : [à propos] juste avant [danger], qui reste la dernière", async ({ page }) => {
     await seed(page, {});
     await page.goto("./#/");
     await page.locator(".appnav .ab-me, .appnav .ab-av").first().click();
