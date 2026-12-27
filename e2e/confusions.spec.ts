@@ -8,7 +8,7 @@ import type { Grid, Word } from "../src/types";
 const mockGrid = loadGridK("tests", 1, 5);
 const stubGrid = loadGrid("tests", 1);
 const poo2 = loadGrid("poo", 2);
-const git3 = loadGrid("git", 3);
+const git3 = loadGridK("git", 3, 2); // #615 RESET est dans la grille 2
 const word = (g: Grid, a: string) => g.words.find((w) => w.answer === a)!;
 const hint = (page: Page) => page.locator(".tip-bubble.cf-hint");
 const commit = async (page: Page, g: Grid, w: Word, text: string) => {
@@ -135,7 +135,7 @@ test("niveau 3 : la bulle au 2e commit faux d'un mot d'une paire", async ({ page
   await commit(page, git3, reset, wrong(reset, 0));
   await expect(hint(page)).toHaveCount(0);
   await commit(page, git3, reset, wrong(reset, 1));
-  await expect(hint(page)).toContainText("hint: Ici, on déplace la branche en arrière : l'historique est réécrit.");
+  await expect(hint(page)).toContainText("hint: Ici, la branche recule : l'historique est modifié.");
   await expect(hint(page).getByRole("button", { name: "Comparer RESET et REVERT" })).toBeVisible();
 });
 

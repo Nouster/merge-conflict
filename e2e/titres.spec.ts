@@ -5,13 +5,13 @@ import { seed } from "./defis-helpers";
 const CARDS = [
   { mot: "COMMIT", niveau: 1, kind: "typewriter", sound: "title1", title: "Commit" },
   { mot: "ABORT", niveau: 2, kind: "diff", sound: "title2", title: "--abort" },
-  { mot: "BISECT", niveau: 3, kind: "decode", sound: "title3", title: "git bisect" },
+  { mot: "REFLOG", niveau: 3, kind: "decode", sound: "title3", title: "git reflog" },
 ] as const;
 const events = (page: Page) => page.evaluate(() => (window as unknown as { __mcSound: { events: string[] } }).__mcSound.events);
 
 async function setup(page: Page) {
   await page.addInitScript(() => localStorage.setItem("merge-conflict:sound:v1", JSON.stringify({ ambiance: false, effets: true, asked: true, hinted: true })));
-  await seed(page, { git: ["COMMIT", "ABORT", "BISECT"] });
+  await seed(page, { git: ["COMMIT", "ABORT", "REFLOG"] });
   await page.goto("./#/notions");
 }
 async function openCard(page: Page, c: (typeof CARDS)[number]) {
@@ -54,7 +54,7 @@ test("un tap sur la fiche termine l'animation, tout est affiché", async ({ page
   await page.locator(".fiche-panel").click({ position: { x: 20, y: 300 } });
   await expect(page.locator(".tt-fx")).toHaveCount(0);
   await expect(page.locator(".fiche-body .tt-p, .fiche-body .tt-h")).toHaveCount(0);
-  await expect(page.locator(".fiche-panel h2")).toHaveText("git bisect");
+  await expect(page.locator(".fiche-panel h2")).toHaveText("git reflog");
 });
 
 test("mouvement réduit : le titre est affiché d'un coup, sans calque ni pulsation", async ({ page }) => {
