@@ -1,7 +1,7 @@
 ---
 mot: GRAINE
 titre: Graine (seed)
-niveau: 2
+niveau: 3
 voir_aussi: [ALEATOIRE, FLAKY]
 docs:
   - titre: Documentation Java – Random(long seed)

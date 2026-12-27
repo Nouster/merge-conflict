@@ -334,7 +334,11 @@
       "alt": [
         "`Horloge h = ___(Horloge.class);` : créer une fausse dépendance, sans code réel."
       ],
-      "fact": "Sans consigne, un mock Mockito renvoie 0, `false`, `null` ou une collection vide."
+      "fact": "Sans consigne, un mock Mockito renvoie 0, `false`, `null` ou une collection vide.",
+      "confusion": {
+        "with": "STUB",
+        "hint": "Celle-ci vérifie comment on l'a appelée."
+      }
     },
     {
       "number": 14,

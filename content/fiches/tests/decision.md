@@ -2,7 +2,7 @@
 mot: DECISION
 titre: Couverture de décision
 niveau: 2
-voir_aussi: [CONDITION, PARTIELLE, COUVERTURE]
+voir_aussi: [COUVERTURE]
 docs:
   - titre: Wikipédia – Couverture de code
     url: https://fr.wikipedia.org/wiki/Couverture_de_code
