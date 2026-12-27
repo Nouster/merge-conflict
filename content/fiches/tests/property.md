@@ -2,7 +2,7 @@
 mot: PROPERTY
 titre: Test property-based
 niveau: 3
-voir_aussi: [PARAMETRE, FUZZING, ASSERTJ]
+voir_aussi: [FUZZING, ASSERTJ]
 docs:
   - titre: jqwik – Property-Based Testing in Java
     url: https://jqwik.net/docs/current/user-guide.html
