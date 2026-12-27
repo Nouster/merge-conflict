@@ -4,6 +4,7 @@ import type { Game } from "./game";
 import { GRADES, showPromotion } from "./grades";
 import { testIncident } from "./hotfix";
 import { resetTestExams } from "./storage";
+import { loadOnboarding, saveOnboarding } from "./onboarding";
 import { WON } from "./setupcore";
 import { showWonWorld } from "./wonscreen";
 import { setTestFlag, setTestGrade, testFlag, testGrade, type TestFlag } from "./testmode";
@@ -26,6 +27,7 @@ export function testRows(toggle: (label: string, hint: string, get: () => boolea
   grade.addEventListener("change", () => {
     setTestGrade(grade.value === "" ? null : Number(grade.value));
     resetTestExams();
+    saveOnboarding({ met: loadOnboarding().met.filter((id) => !id.startsWith("test-exam:")) });
   });
   const button = (label: string, run: () => void) => h("button", { type: "button", class: "btn", onclick: run }, label);
   return [

@@ -27,7 +27,7 @@ import { initFolds } from "./foldcore";
 import { gitGraph, headSpark, levelsOf, nextLevel, rowOf, takeGraphDraw } from "./graph";
 import { resolveHead, posKey } from "./headcore";
 import { levelInfo, ringLabel, visibleGrids } from "./levelcore";
-import { canPlayLevel } from "./testmode";
+import { canPlayLevel, testGrade } from "./testmode";
 import { testGameBar } from "./testpanel";
 import { patchNotesBanner, patchNotesPage } from "./patchnotes";
 import { ensureReadState, isNotionUnlocked } from "./notions";
@@ -37,7 +37,7 @@ import { ensureStickersSeen, nextBadgeLine } from "./badges";
 import { xpCard, xpScreen, xpSequenceOff } from "./xpscreen";
 import "./xp.css";
 import { GRADES, ensureGradeSeen, gradeState, markGridStart, nextGradeBlock, takeGridNotions, takeVersionBump } from "./grades";
-import { clearGridSave, discoverTrack, resetPointsOnce, getHead, loadDuelNews, loadFolds, loadProgress, saveFolds, saveResult, setHead, takeHeadShown, takeHomeChanges } from "./storage";
+import { clearGridSave, currentRefusals, discoverTrack, resetPointsOnce, getHead, loadDuelNews, loadFolds, loadProgress, saveFolds, saveResult, setHead, takeHeadShown, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage, settingsPage, statsPage, stickersPage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
 import { muteButton } from "./mute";
@@ -48,11 +48,13 @@ import { checkRow } from "./checks";
 import { startOffline } from "./offline";
 import { installButton, startInstall } from "./install";
 import { closeBubble, gameTips, tipOnce } from "./tips";
-import { needsInit, loadOnboarding } from "./onboarding";
+import { needsInit, loadOnboarding, markMet } from "./onboarding";
 import { countFirstGrid } from "./funnel";
 import { menuHint, playInit, showHomeTip, takeInitHomeTip } from "./gitinit";
 import { openExam, type ExamRun } from "./exam";
-import { countForExam, examCard, examRow } from "./examcard";
+import { countForExam, examCard, examRow, examWait } from "./examcard";
+import { announcement, forgetAfter, keepAfter, keepsAfter } from "./examafter";
+import { examReveal } from "./examnext";
 import { HotfixRun, graphIncidents, hotfixHome, markShown, openHotfix, syncHotfix } from "./hotfix";
 import type { Grid, Result } from "./types";
 import { migrateWordHistory } from "./wordhistory";
@@ -108,6 +110,7 @@ function route() {
   window.clearInterval(homeWatch);
   leaveDuelResults(); // #384 la carte et la feuille de résultat appartiennent à l'accueil
   closeProfileMenu(); // #239 le menu du profil ne survit pas à un changement d'écran
+  if (!keepsAfter(location.hash)) forgetAfter(); // #690 une grille ouverte ou l'accueil : plus rien n'attend
   const hf = location.hash.match(/^#\/hotfix\/(\d+)$/);
   // #262 #/<branche>/<niveau> (grille 1) ou #/<branche>/<niveau>/<grille>
   const m = location.hash.match(/^#\/([a-z]+)\/(\d)(?:\/(\d+))?$/);
@@ -596,7 +599,21 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
   const clientId = sent?.clientId;
   const challenge = clientId && !duelCode ? duelButton({ clientId, score: r.score, text: challengeText(r.score, theme?.short ?? grid.theme, grid.level), out: duelOut }) : null;
   challenge?.classList.add("end-challenge");
+  // #690 Cette grille ouvre l'examen : annoncé une fois, et pas pendant un duel
+  const learned = takeGridNotions(grid.id, grid.theme);
+  const state = gradeState();
+  const announce = announcement({
+    open: Boolean(state.exam) && state.exam === state.index + 1 && !examWait(state.exam),
+    duel: Boolean(duelCode),
+    grade: state.exam,
+    attempt: currentRefusals()[state.exam]?.attempt ?? 0,
+    seen: loadOnboarding().met,
+    prefix: testGrade() === null ? "" : "test-",
+  });
+  if (announce) markMet(announce);
+  const reveal = announce ? examReveal(state.exam, next) : null;
   const page = endPage({
+    reveal,
     grid,
     result: r,
     theme: { id: grid.theme, color: theme?.color, branch: theme?.branch },
@@ -617,12 +634,16 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
   const show = () => {
     // #661 La carrière repliée en carte, avec ou sans nouvelle notion : on voit toujours où on en est
     const main = page.el.querySelector<HTMLElement>(".end-main")!;
-    const xp = xpCard(learned, page.el);
+    const xp = xpCard(learned, page.el, Boolean(reveal));
     main.prepend(xp.el);
     main.classList.add("has-xp");
     // #550 L'examen suivant est ouvert, ou il manque encore des grilles pour un nouvel essai
     const row = xp.exam ? null : examRow();
     if (row) page.el.querySelector(".end-side")!.prepend(row);
+    // Passer l'examen depuis cet écran (★ de la carte ou de la colonne) : la grille suivante attendra
+    page.el.addEventListener("click", (e) => {
+      if (next.counter && (e.target as Element).closest(".exam-event")) keepAfter(next);
+    }, true);
     app.replaceChildren(page.el);
     page.el.show();
     main.focus({ preventScroll: true }); // show() donne le focus à « ‹ »
@@ -630,7 +651,6 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
     page.play();
     if (sent) announceRun(page.el, sent.clientId, duelOut, duelCode);
   };
-  const learned = takeGridNotions(grid.id, grid.theme);
   if (!learned.length || reducedMotion() || xpSequenceOff()) return show();
   const screen = xpScreen(learned, show);
   app.replaceChildren(screen.el);

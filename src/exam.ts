@@ -19,6 +19,9 @@ import { clearGridSave, currentRefusals, examSaveId, loadGridSave, saveGridState
 import { testGrade } from "./testmode";
 import type { Grid } from "./types";
 import { showWonWorld } from "./wonscreen";
+import { wonAt } from "./setupkit";
+import { afterExam } from "./examafter";
+import { switchButton } from "./examnext";
 
 /** Temps de voir la dernière erreur avant la carte de refus, et le dernier mot avant la carte de réussite (ms). */
 const LOSE_WAIT = 1100;
@@ -335,7 +338,17 @@ export class ExamRun {
       guard: true,
       onPress: () => {
         el.remove();
-        showPromotion(GRADES[i - 1], to, "", { modal: true, onClose: () => showWonWorld(i, () => (location.hash = "#/")) });
+        // #690 Une grille attend : sans univers à montrer, la promotion y ramène (sinon c'est l'écran de l'univers)
+        const next = wonAt(i) ? null : afterExam();
+        if (!next) return showPromotion(GRADES[i - 1], to, "", { modal: true, onClose: () => showWonWorld(i, () => (location.hash = "#/")) });
+        showPromotion(GRADES[i - 1], to, "", {
+          modal: true,
+          actions: (close) => {
+            const go = switchButton(next, true);
+            go.addEventListener("click", close);
+            return [go, button({ model: "quiet", text: "Accueil", label: "Retour à l'accueil", onPress: () => { close(); location.hash = "#/"; } }).el];
+          },
+        });
       },
     });
     const el = examDialog("merged", `Examen ${to.name} réussi`, go.el, [
@@ -358,7 +371,11 @@ export class ExamRun {
     this.stopGame();
     const g = GRADES[this.i];
     sound.sfx("lose");
-    const go = button({ model: "primary", text: "git switch main", label: "Revenir aux grilles", guard: true, onPress: () => (location.hash = "#/") });
+    const next = afterExam(); // #690 la grille qui attendait, réussi ou raté
+    const go = next
+      ? { el: switchButton(next, true) }
+      : button({ model: "primary", text: "git switch main", label: "Revenir aux grilles", guard: true, onPress: () => (location.hash = "#/") });
+    const home = next ? button({ model: "quiet", text: "Accueil", label: "Retour à l'accueil", onPress: () => (location.hash = "#/") }).el : null;
     const row = (w: { answer: string; theme: string }) =>
       h(
         "button",
@@ -372,6 +389,7 @@ export class ExamRun {
       missed.length ? h("div", { class: "hf-pm" }, h("h3", {}, "## À revoir"), ...missed.map(row)) : null,
       h("div", { class: "exam-again", style: `--c: ${g.color}` }, h("p", { class: "exam-left" }, `Nouvel essai dans ${RETRY_NEED} grilles`), waitBar(this.i)),
       go.el,
+      home,
     ]);
   }
 }

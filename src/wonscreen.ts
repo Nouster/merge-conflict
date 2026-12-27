@@ -2,6 +2,8 @@
 import { sound } from "./audio";
 import { cmdButton } from "./cmdbutton";
 import { h } from "./dom";
+import { afterExam } from "./examafter";
+import { goAfter, nextGridButton } from "./examnext";
 import { reducedMotion, vibrate } from "./fx";
 import { lookCanvas } from "./look";
 import { avatar } from "./profile";
@@ -41,17 +43,21 @@ export function showWonWorld(grade: number, next: () => void) {
   };
   const leave = () => {
     close();
+    const next = afterExam();
+    if (next) next.setup = true; // #690 la grille reste épinglée en bas du Setup
     kit.arrival = u.id;
     location.hash = "#/setup";
   };
   const onKey = (e: KeyboardEvent) => {
     if (e.key === "Escape") { e.preventDefault(); leave(); }
-    if (e.key === "Tab") { e.preventDefault(); (act.querySelector("button") ?? el).focus(); } // un seul bouton : le focus y reste
+    if (e.key === "Tab") { e.preventDefault(); const all = [...act.querySelectorAll<HTMLElement>("button")]; (all[(all.indexOf(document.activeElement as HTMLElement) + 1) % all.length] ?? el).focus(); }
   };
   const done = () => {
     // Le bouton naît ici : sa protection contre le double appui part du moment où on le voit
     const go = cmdButton({ cmd: "ouvrir", target: "le Setup", label: "Ouvrir le Setup", run: leave });
     act.append(go);
+    const next = afterExam();
+    if (next) act.append(nextGridButton(next, () => { close(); goAfter(); }));
     el.classList.add("on");
     sound.sfx("universe", 0, WON.indexOf(u));
     vibrate([40, 40, 90]);

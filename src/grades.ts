@@ -12,7 +12,7 @@ import { reducedMotion } from "./fx";
 import { isNotionFound, unlockedNotions } from "./notions";
 import { sound } from "./audio";
 import { HOTFIX_GRADE } from "./hotfixcore";
-import { markMet } from "./onboarding";
+import { loadOnboarding, markMet, saveOnboarding } from "./onboarding";
 import { promoBubble, refreshAvatars } from "./appbar";
 import { newSince } from "./xpcore";
 
@@ -161,6 +161,7 @@ function setSeen(i: number) {
 export function resetGrade() {
   setSeen(-1);
   resetGradeBar();
+  saveOnboarding({ met: loadOnboarding().met.filter((id) => !id.startsWith("exam:")) }); // #690 les examens s'annonceront de nouveau
   try {
     localStorage.removeItem(XP_KEY);
   } catch {
@@ -236,6 +237,8 @@ export interface PromoOpts {
   modal?: boolean;
   why?: (s: GradeState) => string | undefined;
   onClose?: () => void;
+  /** #690 Boutons qui remplacent « continuer » ; `close` ferme la carte. */
+  actions?: (close: () => void) => HTMLElement[];
 }
 
 const TROPHY = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.217 6.962A3.75 3.75 0 0 1 0 3.25v-.5C0 1.784.784 1 1.75 1h1.356c.228-.585.796-1 1.462-1h6.864c.647 0 1.227.397 1.462 1h1.356c.966 0 1.75.784 1.75 1.75v.5a3.75 3.75 0 0 1-3.217 3.712 5.014 5.014 0 0 1-2.771 3.117l.144 1.446c.005.05.03.12.114.204.086.087.217.17.373.227.283.103.618.274.89.568.285.31.467.723.467 1.226v.75h1.25a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1 0-1.5H4v-.75c0-.503.182-.916.468-1.226.27-.294.606-.465.889-.568.139-.048.266-.126.373-.227.084-.085.109-.153.114-.204l.144-1.446a5.015 5.015 0 0 1-2.77-3.117ZM4.5 1.568V5.5a3.5 3.5 0 1 0 7 0V1.568a.068.068 0 0 0-.068-.068H4.568a.068.068 0 0 0-.068.068Zm2.957 8.902-.12 1.204c-.093.925-.858 1.47-1.467 1.691a.766.766 0 0 0-.3.176c-.037.04-.07.093-.07.21v.75h5v-.75c0-.117-.033-.17-.07-.21a.766.766 0 0 0-.3-.176c-.609-.221-1.374-.766-1.466-1.69l-.12-1.204a5.064 5.064 0 0 1-1.087 0ZM13 2.5v2.872a2.25 2.25 0 0 0 1.5-2.122v-.5a.25.25 0 0 0-.25-.25H13Zm-10 0H1.75a.25.25 0 0 0-.25.25v.5c0 .98.626 1.813 1.5 2.122Z"/></svg>`;
@@ -259,7 +262,9 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
   const feat = idx === HOTFIX_GRADE ? "mode Hotfix débloqué" : "nouveau titre sur ton profil";
   const goal = nx ? `Prochain : ${nx.name} à ${condAt(gradeState().progress[idx + 1].total)}` : "Tu as atteint le plus haut grade.";
   let close = () => {};
-  const go = opts.modal ? cmdButton({ cmd: "continuer", label: "Continuer", run: () => close() }) : null;
+  const actions = opts.modal && opts.actions ? opts.actions(() => close()) : null;
+  const go = !opts.modal ? null : actions ? actions[0] : cmdButton({ cmd: "continuer", label: "Continuer", run: () => close() });
+  const buttons = actions ?? (go ? [go] : []);
   const card = h(
     "div",
     opts.modal
@@ -284,7 +289,7 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
     ),
     why ? h("p", { class: "promo-why" }, why) : null,
     h("div", { class: "promo-tagl", "aria-hidden": "true" }, h("span", { class: "promo-typ" }, `$ git tag carriere/${tag}`)),
-    go,
+    ...buttons,
   );
   sound.sfx("promo");
   // #239 En partie : l'anneau de l'avatar brille et une bulle s'affiche 4 s, la grille reste visible
@@ -303,7 +308,8 @@ export function showPromotion(from: Grade | null, to: Grade, why: string, opts: 
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.preventDefault(); close(); }
-      if (e.key === "Tab") { e.preventDefault(); go.focus(); } // un seul bouton : le focus y reste
+      // le focus reste sur les boutons de la carte
+      if (e.key === "Tab") { e.preventDefault(); buttons[(buttons.indexOf(document.activeElement as HTMLElement) + 1) % buttons.length].focus(); }
     };
     document.addEventListener("keydown", onKey, true);
     document.body.append(scrim, card);
