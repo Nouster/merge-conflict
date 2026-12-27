@@ -1,8 +1,8 @@
 ---
 mot: COMPOSEE
 titre: Clé composée
-niveau: 2
-voir_aussi: [PRIMAIRE, LIAISON, INDEX]
+niveau: 3
+voir_aussi: [INDEX]
 docs:
   - titre: Documentation SQLite – CREATE TABLE (PRIMARY KEY)
     url: https://www.sqlite.org/lang_createtable.html#the_primary_key
