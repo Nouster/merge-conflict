@@ -1,6 +1,7 @@
 import { readdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { guessMystery, loadGrid, open, playable, solveWord } from "./helpers";
+import { AT } from "./examen-helpers";
 
 // #661 Écran d'XP après une grille, puis la carrière repliée en carte sur l'écran de fin
 const g = loadGrid("poo", 1);
@@ -35,7 +36,7 @@ test("la séquence se termine seule", async ({ page }) => {
 });
 
 test("seuil atteint : le bouton d'examen est dans la carte, une seule fois", async ({ page }) => {
-  const known = readdirSync("content/fiches/git").map((f) => f.replace(/\.md$/, "").toUpperCase()).slice(0, 45);
+  const known = readdirSync("content/fiches/git").map((f) => f.replace(/\.md$/, "").toUpperCase()).slice(0, AT[1] - 5);
   await page.addInitScript((words) => {
     localStorage.setItem("merge-conflict:grade-seen:v2", "0");
     localStorage.setItem("merge-conflict:exams:v1", "{}");
