@@ -41,8 +41,6 @@ test("#591 sans grade : la ligne propose git init, pas d'examen Stagiaire", asyn
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/profil");
   await expect(page.locator(".exam-event")).toHaveCount(0);
-  await page.getByRole("button", { name: /^Stagiaire :/ }).click();
-  await expect(page.locator(".cl-exic")).toBeHidden();
   await page.getByRole("button", { name: "git init, Faire le tutoriel" }).click();
   await expect(page).toHaveURL(/#\/init$/);
 });
@@ -105,24 +103,23 @@ test("#586 profil : la ligne montre les 13 grades et s'arrête au grade du joueu
   await expect(page.locator(".career-step.done")).toHaveCount(0);
 });
 
-test("#586 un seul grade déplié à la fois : réussi, à venir avec sa jauge, puis seulement le seuil", async ({ page }) => {
+test("#586 un seul examen déplié à la fois : à venir avec sa jauge, puis seulement le seuil", async ({ page }) => {
   await seed(page, { poo: motsOf("poo", 1).slice(0, 10) });
   await page.goto("./#/profil");
   const panel = page.locator(".cl-panel");
-  const row = (name: string) => page.getByRole("button", { name: new RegExp(`^${name} :`) });
+  const boss = (name: string) => page.getByRole("button", { name: new RegExp(`^Examen ${name} :`) });
   await expect(panel).toHaveCount(0);
-  await row("Stagiaire").click();
-  await expect(panel).toHaveText("Tutoriel");
-  await row("Alternant·e").click();
-  await expect(panel).toHaveCount(1);
+  await expect(page.getByRole("button", { name: /^Examen Stagiaire/ })).toHaveCount(0);
+  await boss("Alternant·e").click();
   await expect(panel).toContainText("Examen à venirCode review10 / 50 notions");
-  await expect(row("Alternant·e")).toHaveAttribute("aria-expanded", "true");
-  await expect(row("Stagiaire")).toHaveAttribute("aria-expanded", "false");
-  await row("Senior").click();
+  await expect(boss("Alternant·e")).toHaveAttribute("aria-expanded", "true");
+  await boss("Senior").click();
+  await expect(panel).toHaveCount(1);
   await expect(panel).toHaveText(`Examen à venir${AT[5]} notions`); // #633 le seuil suit le catalogue
-  await row("Core maintainer").click();
+  await expect(boss("Alternant·e")).toHaveAttribute("aria-expanded", "false");
+  await boss("Core maintainer").click();
   await expect(panel).toHaveText(`Examen à venir${AT[12]} notions`);
-  await row("Core maintainer").click();
+  await boss("Core maintainer").click();
   await expect(panel).toHaveCount(0);
   await expect(page.locator(".exam-event")).toHaveCount(0);
 });

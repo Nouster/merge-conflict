@@ -7,7 +7,7 @@ const T = Date.UTC(2026, 11, 7, 20, 0);
 
 test("#176 une rencontre crée l'entrée theme:MOT", () => {
   const h = record({}, "poo", "SINGLETON", "solo", 0, T);
-  assert.deepEqual(h[wordKey("poo", "SINGLETON")], { last: new Date(T).toISOString(), how: "solo", seen: 1, errors: 0 });
+  assert.deepEqual(h[wordKey("poo", "SINGLETON")], { last: new Date(T).toISOString(), first: new Date(T).toISOString(), how: "solo", seen: 1, errors: 0 });
   assert.ok("poo:SINGLETON" in h);
 });
 
@@ -19,7 +19,7 @@ test("#176 le meilleur résultat est gardé, seen et errors s'ajoutent", () => {
   h = record(h, "git", "COMMIT", "solo", 0, T + 2000);
   assert.equal(h["git:COMMIT"].how, "solo");
   h = record(h, "git", "COMMIT", "revealed", 0, T + 3000);
-  assert.deepEqual(h["git:COMMIT"], { last: new Date(T + 3000).toISOString(), how: "solo", seen: 4, errors: 3 });
+  assert.deepEqual(h["git:COMMIT"], { last: new Date(T + 3000).toISOString(), first: new Date(T).toISOString(), how: "solo", seen: 4, errors: 3 });
 });
 
 test("#176 bestHow : solo > token > revealed, un résultat inconnu cède la place", () => {

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { between, cardChips, commitLabels, goalText, wordDelay } from "../../src/xpcore.ts";
+import { newestFirst, record } from "../../src/wordhistorycore.ts";
 
 const words = (n) => Array.from({ length: n }, (_, i) => `M${i + 1}`);
 
@@ -35,4 +36,14 @@ test("aux derniers grades : « encore N »", () => {
   assert.equal(goalText(60, 120, 2), "60 / 120 notions");
   assert.equal(goalText(2000, 2180, 10), "encore 180 notions");
   assert.equal(goalText(130, 120, 2), "120 / 120 notions");
+});
+
+test("date de découverte posée une seule fois, plus récent d'abord, repli sur la dernière rencontre", () => {
+  let h = record({}, "poo", "A", "solo", 0, 1000);
+  h = record(h, "poo", "B", "solo", 0, 2000);
+  h = record(h, "poo", "A", "solo", 0, 3000);
+  assert.equal(h["poo:A"].first, new Date(1000).toISOString());
+  h["poo:OLD"] = { last: new Date(1500).toISOString(), how: null, seen: 1, errors: 0 };
+  h["poo:MIGRE"] = { last: null, how: null, seen: 0, errors: 0 };
+  assert.deepEqual(newestFirst(h), ["poo:B", "poo:OLD", "poo:A", "poo:MIGRE"]);
 });

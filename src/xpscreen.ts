@@ -35,10 +35,10 @@ function xpData(words: string[]): Xp {
 const colorOf = (i: number) => (i < 0 ? "#6e7681" : GRADES[i].color);
 const BITS = ["{ }", ";", "</>", "&&", "✓", "++", "=>", "#"];
 const countText = (x: Xp, value: number) => (x.next === null ? `${value.toLocaleString("fr-FR")} notions` : goalText(value, x.goal, x.next));
-const bossSize = (i: number) => (i <= 4 ? 34 : i <= 8 ? 42 : i <= 11 ? 52 : 70);
+export const bossSize = (i: number) => (i <= 4 ? 34 : i <= 8 ? 42 : i <= 11 ? 52 : 70);
 
 /** L'hexagone d'un examen (les mêmes icônes que la ligne du profil). */
-function hexagon(i: number, state: "done" | "next" | "fut", size: number): HTMLElement {
+export function hexagon(i: number, state: "done" | "next" | "fut", size: number): HTMLElement {
   return h(
     "span",
     { class: `xp-boss ${state}${i === LAST ? " final" : ""}`, style: `--s: ${size}px; --c: ${colorOf(i)}`, "aria-hidden": "true" },

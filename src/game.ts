@@ -23,7 +23,8 @@ import { avatarButton, capsule, closeProfileMenu, helpItem, type MenuItem } from
 import { closeCompare, isCompareOpen, openCompare } from "./confusion";
 import { closeBubble, showBubble } from "./tips";
 import { unlockNotion } from "./notions";
-import { recordWord } from "./wordhistory";
+import { loadWordHistory, recordWord } from "./wordhistory";
+import { wordKey } from "./wordhistorycore";
 import { checkPromotion } from "./grades";
 import { closeFiche, ficheData, ficheExists, isFicheOpen, openFiche } from "./fiche";
 import { FxLayer, RUN, STEP, goldStep, reducedMotion, vibrate } from "./fx";
@@ -2257,7 +2258,11 @@ export class Game {
       this.mysteryMs = this.elapsedMs();
       this.opts.duel?.mystery();
       this.mysteryEarly = !gridDone;
-      if (THEMES.some((t) => t.id === this.grid.theme)) unlockNotion(this.grid.theme, this.grid.mystery.answer);
+      if (THEMES.some((t) => t.id === this.grid.theme)) {
+        unlockNotion(this.grid.theme, this.grid.mystery.answer);
+        // #661 Le merge final entre aussi dans les dernières notions, à sa découverte seulement
+        if (!loadWordHistory()[wordKey(this.grid.theme, this.grid.mystery.answer)]) recordWord(this.grid.theme, this.grid.mystery.answer, "solo", 0);
+      }
       this.emit({ type: "mystery" });
       checkPromotion();
       this.mysteryBox.classList.remove("pending");
