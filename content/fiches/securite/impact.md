@@ -2,7 +2,7 @@
 mot: IMPACT
 titre: Impact
 niveau: 3
-voir_aussi: [RISQUE, ACTIF, RESIDUEL]
+voir_aussi: [RISK, ASSET, RESIDUAL]
 docs:
   - titre: ANSSI – Méthode EBIOS Risk Manager
     url: https://cyber.gouv.fr/la-methode-ebios-risk-manager

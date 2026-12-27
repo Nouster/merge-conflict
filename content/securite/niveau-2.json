@@ -4,111 +4,301 @@
   "title": "Attaques et parades",
   "branch": "fix/attaques",
   "seed": 16,
-  "dense": true,
   "mystery": {
-    "answer": "VULNERABILITE",
+    "answer": "VULNERABILITY",
     "clue": "Faiblesse qu'un attaquant peut exploiter ; le Top 10 OWASP en liste les familles.",
     "fact": "On note sa gravité de 0 à 10 avec le score CVSS : à partir de 9, elle est critique."
   },
   "words": [
     {
-      "answer": "XSS",
-      "confusion": {"with": "CSRF", "hint": "Ici, l'attaquant fait exécuter son script dans la page."},
-      "clue": "Injecter du JavaScript dans une page vue par d'autres, via une donnée non échappée.",
-      "alt": ["Un commentaire contenant `<script>` qui s'exécute chez chaque lecteur."],
-      "fact": "Le X remplace le C de « Cross-Site Scripting » pour ne pas confondre avec CSS."
-    },
-    {
-      "answer": "CSRF",
-      "confusion": {"with": "XSS", "hint": "Ici, aucun script injecté : le navigateur envoie une requête avec tes cookies."},
-      "clue": "Faire envoyer par le navigateur de la victime une requête qu'elle n'a pas voulue.",
-      "alt": ["Un site piégé poste un formulaire vers ta banque, avec tes cookies."],
-      "fact": "Le navigateur joint tout seul les cookies du site visé : c'est ce que l'attaque exploite."
-    },
-    {
-      "answer": "BRUTEFORCE",
-      "clue": "Essayer toutes les combinaisons jusqu'à tomber sur le bon mot de passe.",
-      "alt": ["Attaque qui teste aaaa, aaab, aaac… sans réfléchir."],
-      "fact": "8 minuscules, c'est 200 milliards d'essais ; 12 minuscules, 95 millions de milliards."
-    },
-    {
-      "answer": "IDOR",
-      "clue": "Changer `/factures/41` en `/factures/42` et lire la facture d'un autre client.",
-      "alt": ["Accéder à l'objet d'un autre par son identifiant, faute de vérification des droits."],
-      "fact": "C'est une forme du contrôle d'accès défaillant, premier risque du Top 10 OWASP."
-    },
-    {
-      "answer": "SSRF",
-      "clue": "Pousser le serveur à appeler une adresse interne choisie par l'attaquant.",
-      "alt": ["`?image=http://169.254.169.254/` : le serveur va chercher à ta place."],
-      "fact": "En 2019, une faille de ce type a permis de voler les données de 100 millions de clients de Capital One."
-    },
-    {
-      "answer": "TRAVERSAL",
-      "clue": "`../../etc/passwd` pour sortir du dossier autorisé : path ___.",
-      "alt": ["Remonter les dossiers avec « ../ » pour lire un fichier interdit."],
-      "fact": "Les attaquants encodent souvent les points et les barres (%2e%2e%2f) pour passer les filtres naïfs."
-    },
-    {
-      "answer": "ECHAPPER",
-      "clue": "Transformer `<` en `&lt;` pour qu'une donnée s'affiche au lieu de s'exécuter.",
-      "alt": ["Ce que fait un bon moteur de templates sur chaque variable affichée."],
-      "fact": "Les règles dépendent du contexte : HTML, attribut, URL et JavaScript ont chacun les leurs."
-    },
-    {
-      "answer": "CSP",
-      "clue": "En-tête qui dit au navigateur quels scripts il a le droit d'exécuter.",
-      "alt": ["`Content-Security-Policy: script-src 'self'` en est un exemple."],
-      "fact": "Elle n'empêche pas l'injection, elle en limite les dégâts : c'est une seconde ligne de défense."
-    },
-    {
-      "answer": "SAMESITE",
-      "clue": "Attribut de cookie qui le retient quand la requête vient d'un autre site.",
-      "alt": ["`Set-Cookie: id=42; ___=Strict`"],
-      "fact": "Depuis 2020, Chrome applique Lax par défaut aux cookies qui ne précisent rien."
-    },
-    {
-      "answer": "HTTPONLY",
-      "clue": "Attribut de cookie qui le rend illisible pour le JavaScript de la page.",
-      "alt": ["`Set-Cookie: session=a3f9; ___; Secure`"],
-      "fact": "Il n'empêche pas l'injection de script, mais il empêche ce script de voler le cookie de session."
-    },
-    {
-      "answer": "ALLOWLIST",
-      "clue": "Liste de ce qui est autorisé, tout le reste étant refusé.",
-      "alt": ["Accepter seulement png, jpg et gif, plutôt que refuser exe et bat."],
-      "fact": "On disait whitelist ; le terme allowlist, plus clair, s'est imposé dans la plupart des projets."
+      "answer": "CVE",
+      "clue": "Numéro public attribué à une faille connue, comme celle de Log4Shell en 2021.",
+      "alt": [
+        "`___-2021-44228` : l'identifiant de Log4Shell."
+      ],
+      "fact": "Le catalogue existe depuis 1999 ; plus de 40 000 failles y ont été ajoutées pour la seule année 2024."
     },
     {
       "answer": "CAPTCHA",
       "clue": "Test que réussit un humain mais pas un robot, avant d'envoyer un formulaire.",
-      "alt": ["« Cochez les cases contenant des feux de circulation. »"],
+      "alt": [
+        "« Cochez les cases contenant des feux de circulation. »"
+      ],
       "fact": "Le sigle signifie « test de Turing public et automatique pour distinguer ordinateurs et humains »."
     },
     {
-      "answer": "BCRYPT",
-      "clue": "Fonction de hachage volontairement lente, faite pour les mots de passe.",
-      "alt": ["`$2b$12$…` : une empreinte de mot de passe produite par cet algorithme."],
-      "fact": "Son coût est réglable : +1 double le temps de calcul, pour suivre la puissance des machines."
+      "answer": "TRAVERSAL",
+      "clue": "`../../etc/passwd` pour sortir du dossier autorisé : path ___.",
+      "alt": [
+        "Remonter les dossiers avec « ../ » pour lire un fichier interdit."
+      ],
+      "fact": "Les attaquants encodent souvent les points et les barres (%2e%2e%2f) pour passer les filtres naïfs."
     },
     {
-      "answer": "CVE",
-      "clue": "Numéro public attribué à une faille connue, comme celle de Log4Shell en 2021.",
-      "alt": ["`___-2021-44228` : l'identifiant de Log4Shell."],
-      "fact": "Le catalogue existe depuis 1999 ; plus de 40 000 failles y ont été ajoutées pour la seule année 2024."
+      "answer": "SAMESITE",
+      "clue": "Attribut de cookie qui le retient quand la requête vient d'un autre site.",
+      "alt": [
+        "`Set-Cookie: id=42; ___=Strict`"
+      ],
+      "fact": "Depuis 2020, Chrome applique Lax par défaut aux cookies qui ne précisent rien."
     },
     {
-      "answer": "AUTORISATION",
-      "confusion": {"with": "AUTHENTIFIER", "hint": "Ici, on sait déjà qui tu es : on vérifie ce que tu as le droit de faire."},
-      "clue": "Vérifier ce qu'un utilisateur déjà identifié a le droit de faire.",
-      "alt": ["Ada est bien connectée, mais a-t-elle le droit de supprimer ce compte ?"],
-      "fact": "Un 401 signale un problème d'identité ; un 403, un problème de droits."
+      "answer": "ESCAPE",
+      "clue": "Transformer `<` en `&lt;` pour qu'une donnée s'affiche au lieu de s'exécuter.",
+      "alt": [
+        "Ce que fait un bon moteur de templates sur chaque variable affichée."
+      ],
+      "fact": "Les règles dépendent du contexte : HTML, attribut, URL et JavaScript ont chacun les leurs."
     },
     {
-      "answer": "DDOS",
-      "clue": "Saturer un service avec des millions d'appels venus de nombreuses machines.",
-      "alt": ["Déni de service distribué : des milliers de machines piratées frappent ensemble."],
-      "fact": "Les plus grosses dépassent plusieurs térabits par seconde : on s'en protège en amont, chez l'hébergeur ou un CDN."
+      "answer": "IDOR",
+      "clue": "Changer `/factures/41` en `/factures/42` et lire la facture d'un autre client.",
+      "alt": [
+        "Accéder à l'objet d'un autre par son identifiant, faute de vérification des droits."
+      ],
+      "fact": "C'est une forme du contrôle d'accès défaillant, premier risque du Top 10 OWASP."
+    },
+    {
+      "answer": "ALLOWLIST",
+      "clue": "Liste de ce qui est autorisé, tout le reste étant refusé.",
+      "alt": [
+        "Accepter seulement png, jpg et gif, plutôt que refuser exe et bat."
+      ],
+      "fact": "On disait whitelist ; le terme allowlist, plus clair, s'est imposé dans la plupart des projets."
+    },
+    {
+      "answer": "FRAUD",
+      "clue": "Tromperie visant un gain, là où une panne ou une erreur reste involontaire.",
+      "alt": [
+        "Faux virement ordonné par un faux patron : un cas d'école de ce délit."
+      ],
+      "fact": "L'arnaque au président ne demande aucun piratage : un appel convaincant et un virement urgent suffisent."
+    },
+    {
+      "answer": "WAF",
+      "clue": "Il lit le contenu HTTP pour bloquer des attaques, quand le pare-feu réseau lit les ports.",
+      "alt": [
+        "Sigle du filtre web qui peut freiner une injection sans corriger le code."
+      ],
+      "fact": "Des attaquants contournent parfois ce filtre en encodant autrement la même charge : le code reste à corriger."
+    },
+    {
+      "answer": "RAINBOW",
+      "clue": "Table ___ : empreintes précalculées, que le sel rend inutiles.",
+      "alt": [
+        "Attaque par table « arc-en-ciel » : de l'espace disque contre du temps de calcul."
+      ],
+      "fact": "La technique a été formalisée en 2003 par Philippe Oechslin, à l'EPFL."
+    },
+    {
+      "answer": "SYMMETRIC",
+      "clue": "Famille de chiffrement rapide, mais dont le secret unique doit être partagé.",
+      "alt": [
+        "Comme AES, à l'opposé de RSA et de sa paire de clés."
+      ],
+      "fact": "TLS combine les deux familles : l'asymétrique pour établir le secret, puis la rapide pour les données."
+    },
+    {
+      "answer": "DIGEST",
+      "clue": "Résultat d'un hachage : une empreinte de taille fixe, qui ne se déchiffre pas.",
+      "alt": [
+        "Ce que calcule `sha256sum` pour chaque fichier."
+      ],
+      "fact": "Un seul bit modifié dans un fichier change environ la moitié des bits de son empreinte."
+    },
+    {
+      "answer": "EXPLOIT",
+      "clue": "La faille est le défaut ; lui est le code qui en tire profit.",
+      "alt": [
+        "Sans lui, une vulnérabilité reste théorique : il la transforme en attaque."
+      ],
+      "fact": "La plupart des failles publiées ne sont jamais exploitées : KEV liste celles qui le sont vraiment."
+    },
+    {
+      "answer": "MAC",
+      "clue": "Contrôle d'accès imposé par le système : le propriétaire ne peut pas l'assouplir.",
+      "alt": [
+        "Le modèle de SELinux et d'AppArmor, par opposition à DAC."
+      ],
+      "fact": "En cryptographie, les mêmes trois lettres désignent un code d'authentification de message."
+    },
+    {
+      "answer": "PARAM",
+      "clue": "Valeur transmise à part de la requête SQL, donc jamais lue comme du code.",
+      "alt": [
+        "Ce que remplace chaque `?` d'une requête préparée."
+      ],
+      "fact": "Un nom de table ou de colonne ne peut pas être passé ainsi : il faut le choisir dans une liste autorisée."
+    },
+    {
+      "answer": "SHA",
+      "clue": "Famille de fonctions de hachage du NIST, dont la version 1 est aujourd'hui cassée.",
+      "alt": [
+        "`___-256` : empreinte de 256 bits, rapide, inadaptée aux mots de passe."
+      ],
+      "fact": "En 2017, deux PDF différents avec la même empreinte SHA-1 ont été publiés : l'attaque SHAttered."
+    },
+    {
+      "answer": "BOT",
+      "clue": "Programme automatisé qui agit à la place d'un humain, pour le meilleur ou le pire.",
+      "alt": [
+        "Le CAPTCHA cherche à le distinguer d'une personne."
+      ],
+      "fact": "Une grande partie du trafic web vient de programmes, dont les robots d'indexation parfaitement légitimes."
+    },
+    {
+      "answer": "AUDIENCE",
+      "clue": "Champ `aud` d'un jeton : le service destinataire, et non l'émetteur.",
+      "alt": [
+        "Un jeton prévu pour une autre API doit être refusé à cause de ce champ."
+      ],
+      "fact": "Sans vérifier ce champ, un jeton obtenu pour une petite appli peut ouvrir une API bien plus sensible."
+    },
+    {
+      "answer": "SPRAYING",
+      "clue": "Password ___ : un mot de passe courant essayé sur une foule de comptes.",
+      "alt": [
+        "Variante de force brute qui passe sous le seuil de blocage par compte."
+      ],
+      "fact": "Trois essais par compte suffisent parfois : sur des milliers de comptes, quelqu'un a choisi « Ete2025! »."
+    },
+    {
+      "answer": "ACL",
+      "clue": "Elle part de l'objet et énumère les autorisés ; un rôle part de l'utilisateur.",
+      "alt": [
+        "Sur un bucket ou un fichier, la liste des droits accordés à chacun."
+      ],
+      "fact": "Sous Linux, `getfacl` montre des droits plus fins que le trio propriétaire, groupe, autres."
+    },
+    {
+      "answer": "BIOMETRICS",
+      "clue": "Preuve par ce que l'on est, et non par ce que l'on sait ou possède.",
+      "alt": [
+        "Empreinte du doigt ou visage pour ouvrir son téléphone."
+      ],
+      "fact": "Un mot de passe volé se change ; une empreinte digitale volée, jamais."
+    },
+    {
+      "answer": "BADGE",
+      "clue": "Objet que l'on possède et présente à un lecteur pour franchir une porte.",
+      "alt": [
+        "Il se porte autour du cou au bureau, et ouvre les accès physiques."
+      ],
+      "fact": "Certaines cartes anciennes se clonent en quelques secondes avec un lecteur bon marché."
+    },
+    {
+      "answer": "QUARANTINE",
+      "clue": "L'antivirus isole le fichier suspect sans le détruire : on peut le restaurer.",
+      "alt": [
+        "Zone isolée où un programme douteux ne peut plus s'exécuter."
+      ],
+      "fact": "Le mot vient de l'italien « quaranta giorni » : les quarante jours d'attente des navires à Venise."
+    },
+    {
+      "answer": "SECURE",
+      "clue": "Sans lui, un cookie peut partir en clair ; HttpOnly, lui, le cache aux scripts.",
+      "alt": [
+        "`Set-Cookie: id=42; ___` : envoi réservé à HTTPS."
+      ],
+      "fact": "Un préfixe `__Secure-` dans le nom oblige le navigateur à exiger cet attribut."
+    },
+    {
+      "answer": "TENANT",
+      "clue": "Une organisation cliente sur une plateforme partagée, avec ses propres utilisateurs.",
+      "alt": [
+        "Multi-___ : une même application sert plusieurs clients cloisonnés."
+      ],
+      "fact": "Oublier un simple filtre sur l'identifiant du client dans une requête suffit à mélanger leurs données."
+    },
+    {
+      "answer": "ABAC",
+      "clue": "Il décide selon le contexte (heure, lieu), là où RBAC ne regarde que le rôle.",
+      "alt": [
+        "Sigle : des règles calculées à partir d'attributs du sujet et de l'objet."
+      ],
+      "fact": "Il évite l'explosion des rôles du type « comptable-Lyon-lecture-seule »."
+    },
+    {
+      "answer": "RENEW",
+      "clue": "Donner un nouvel identifiant de session à la connexion, en anglais.",
+      "alt": [
+        "Verbe anglais : remplacer l'ancien identifiant de session par un neuf."
+      ],
+      "fact": "Spring Security change par défaut l'identifiant de session à la connexion."
+    },
+    {
+      "answer": "PREFIXE",
+      "clue": "`__Secure-` ou `__Host-` : mot placé devant le nom, qui durcit les règles.",
+      "alt": [
+        "Début de nom que le navigateur reconnaît pour exiger un cookie protégé."
+      ],
+      "fact": "`__Host-` interdit l'attribut `Domain` : un sous-domaine ne peut donc pas écraser le cookie."
+    },
+    {
+      "answer": "IAM",
+      "clue": "Sigle du service qui gère identités et droits, surtout chez les fournisseurs cloud.",
+      "alt": [
+        "Chez AWS, on y crée utilisateurs, rôles et politiques."
+      ],
+      "fact": "Dans les politiques AWS, un refus explicite l'emporte toujours sur une autorisation."
+    },
+    {
+      "answer": "HMAC",
+      "clue": "Hachage avec secret partagé : intégrité et origine, sans la preuve d'une signature.",
+      "alt": [
+        "La troisième partie d'un JWT en HS256 en est un."
+      ],
+      "fact": "Il évite l'attaque par extension de longueur qui touche un naïf `SHA256(secret + message)`."
+    },
+    {
+      "answer": "PUBLICKEY",
+      "clue": "Moitié diffusable d'une paire : elle vérifie ce que l'autre moitié a signé.",
+      "alt": [
+        "Celle qu'on dépose dans `authorized_keys` sur le serveur SSH."
+      ],
+      "fact": "GitHub publie les vôtres à l'adresse `github.com/<pseudo>.keys`."
+    },
+    {
+      "answer": "REPLAY",
+      "clue": "Renvoyer tel quel un message valide intercepté, sans le déchiffrer ni le modifier.",
+      "alt": [
+        "Attaque qu'un nonce ou un horodatage permet de déjouer."
+      ],
+      "fact": "Des voitures à télécommande sans code changeant ont pu être ouvertes en rejouant le signal enregistré."
     }
+  ],
+  "layout": [
+    "2 8 across FRAUD",
+    "0 8 down WAF",
+    "0 2 across RAINBOW",
+    "6 4 down SYMMETRIC",
+    "10 2 down DIGEST",
+    "2 0 across EXPLOIT",
+    "13 0 across CVE",
+    "9 4 across MAC",
+    "8 0 across PARAM",
+    "5 6 down CAPTCHA",
+    "6 4 across SHA",
+    "11 4 across TRAVERSAL",
+    "0 6 down BOT",
+    "4 8 down SAMESITE",
+    "0 12 down AUDIENCE",
+    "4 7 across ESCAPE",
+    "11 10 down SPRAYING",
+    "14 10 across ACL",
+    "16 3 across BIOMETRICS",
+    "10 0 across BADGE",
+    "0 4 down IDOR",
+    "0 10 down QUARANTINE",
+    "14 2 across SECURE",
+    "1 0 down TENANT",
+    "9 12 down ALLOWLIST",
+    "4 0 across ABAC",
+    "13 7 down RENEW",
+    "7 6 across PREFIXE",
+    "16 4 down IAM",
+    "18 3 across HMAC",
+    "8 0 down PUBLICKEY",
+    "0 2 down REPLAY"
   ]
 }

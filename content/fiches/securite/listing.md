@@ -2,7 +2,7 @@
 mot: LISTING
 titre: Listing de répertoire
 niveau: 3
-voir_aussi: [DURCISSEMENT, SURFACE, BANNIERE]
+voir_aussi: [SURFACE, BANNER]
 docs:
   - titre: OWASP – Testing Directory Traversal
     url: https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/04-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information

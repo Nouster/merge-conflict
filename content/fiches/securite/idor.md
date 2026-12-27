@@ -2,7 +2,7 @@
 mot: IDOR
 titre: IDOR
 niveau: 2
-voir_aussi: [AUTORISATION, SSRF, TRAVERSAL]
+voir_aussi: [AUTHZ, SSRF, TRAVERSAL]
 docs:
   - titre: OWASP – Insecure Direct Object Reference Prevention
     url: https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html

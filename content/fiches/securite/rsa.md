@@ -2,7 +2,7 @@
 mot: RSA
 titre: RSA
 niveau: 2
-voir_aussi: [CLEPUBLIQUE, CLEPRIVEE, CERTIFICAT]
+voir_aussi: [PUBLICKEY, PRIVATEKEY, CERT]
 docs:
   - titre: ANSSI – Mécanismes cryptographiques
     url: https://cyber.gouv.fr/publications/mecanismes-cryptographiques

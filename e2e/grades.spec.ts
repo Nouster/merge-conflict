@@ -75,7 +75,7 @@ test("joueur existant : le grade déjà atteint n'est pas rejoué, il s'affiche 
   await expect(av.locator(".ab-gt")).toHaveText("v1.0.5");
   await expect(av).toHaveAttribute("aria-label", /Stagiaire v1\.0\.5/);
   await av.click();
-  await expect(page.locator(".ab-menu")).toContainText(/Stagiaire · v1\.0\.5 · 10\/50 notions/);
+  await expect(page.locator(".ab-menu")).toContainText(/Stagiaire · v1\.0\.5 · 10\/60 notions/);
 });
 
 test("#586 profil : la ligne montre les 13 grades et s'arrête au grade du joueur", async ({ page }) => {
@@ -111,7 +111,7 @@ test("#586 un seul examen déplié à la fois : à venir avec sa jauge, puis seu
   await expect(panel).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Examen Stagiaire/ })).toHaveCount(0);
   await boss("Alternant·e").click();
-  await expect(panel).toContainText("Examen à venirCode review10 / 50 notions");
+  await expect(panel).toContainText("Examen à venirCode review10 / 60 notions");
   await expect(boss("Alternant·e")).toHaveAttribute("aria-expanded", "true");
   await boss("Senior").click();
   await expect(panel).toHaveCount(1);

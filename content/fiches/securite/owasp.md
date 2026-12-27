@@ -2,7 +2,7 @@
 mot: OWASP
 titre: OWASP
 niveau: 1
-voir_aussi: [FAILLE, AUTHENTIFIER]
+voir_aussi: [FLAW]
 docs:
   - titre: OWASP Top 10
     url: https://owasp.org/Top10/fr/

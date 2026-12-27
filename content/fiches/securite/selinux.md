@@ -2,7 +2,7 @@
 mot: SELINUX
 titre: SELinux
 niveau: 3
-voir_aussi: [APPARMOR, SECCOMP, MOINDRE]
+voir_aussi: [APPARMOR, SECCOMP, LEAST]
 docs:
   - titre: Red Hat – Utiliser SELinux
     url: https://docs.redhat.com/fr/documentation/red_hat_enterprise_linux/9/html/using_selinux/index

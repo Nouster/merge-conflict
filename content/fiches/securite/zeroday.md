@@ -1,8 +1,8 @@
 ---
 mot: ZERODAY
 titre: Faille zero-day
-niveau: 1
-voir_aussi: [EXPLOIT, MISEAJOUR, FAILLE]
+niveau: 2
+voir_aussi: [EXPLOIT, FLAW]
 docs:
   - titre: ANSSI – Glossaire
     url: https://cyber.gouv.fr/glossaire

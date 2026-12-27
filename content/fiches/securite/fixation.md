@@ -2,7 +2,7 @@
 mot: FIXATION
 titre: Fixation de session
 niveau: 2
-voir_aussi: [RENOUVELER, DETOURNER, JETON]
+voir_aussi: [RENEW, HIJACK, TOKEN]
 docs:
   - titre: OWASP – Session fixation
     url: https://owasp.org/www-community/attacks/Session_fixation

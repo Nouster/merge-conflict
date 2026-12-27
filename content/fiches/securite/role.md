@@ -2,7 +2,7 @@
 mot: ROLE
 titre: Rôle
 niveau: 1
-voir_aussi: [SUDO, JETON, AUTHENTIFIER]
+voir_aussi: [SUDO, TOKEN]
 docs:
   - titre: OWASP – Authorization Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html

@@ -4,108 +4,301 @@
   "title": "Contrôle d'accès",
   "branch": "feat/acces",
   "seed": 1,
-  "dense": true,
   "mystery": {
-    "answer": "CLOISONNER",
+    "answer": "SEGREGATE",
     "clue": "Séparer données et droits pour qu'une brèche dans une partie ne donne pas accès au reste.",
     "fact": "Comme les compartiments étanches d'un navire : une voie d'eau n'envoie pas tout par le fond."
   },
   "words": [
     {
-      "answer": "RBAC",
-      "clue": "Contrôle d'accès fondé sur la fonction : on donne des droits à « comptable », pas à Paul.",
-      "alt": ["Role-Based Access Control, en sigle."],
-      "fact": "Simple à auditer, mais le nombre de fonctions explose vite dans une grande entreprise."
-    },
-    {
-      "answer": "ABAC",
-      "clue": "Contrôle d'accès fondé sur des attributs : service, heure, pays, propriétaire du document.",
-      "alt": ["« Les managers de la région Ouest, en semaine » : ce modèle sait l'exprimer."],
-      "fact": "Plus fin que les rôles, mais plus dur à relire et à tester."
-    },
-    {
-      "answer": "PERMISSION",
-      "clue": "Droit élémentaire comme `facture:lire` ou `facture:supprimer`.",
-      "alt": ["Une action précise autorisée sur une ressource."],
-      "fact": "On les regroupe dans des rôles plutôt que de les donner une à une."
-    },
-    {
-      "answer": "ACL",
-      "clue": "Liste attachée à une ressource : qui peut lire, écrire ou supprimer.",
-      "alt": ["Access Control List, en sigle."],
-      "fact": "Les droits `rwx` d'un fichier Linux en sont une forme simple."
-    },
-    {
-      "answer": "PREAUTHORIZE",
-      "clue": "`@___(\"isAuthenticated()\")` : Spring vérifie la règle avant d'appeler la méthode.",
-      "alt": ["Annotation Spring Security qui contrôle l'accès à une méthode Java."],
-      "fact": "Elle doit être activée avec `@EnableMethodSecurity`, sinon elle est ignorée en silence."
-    },
-    {
-      "answer": "REFUS",
-      "clue": "___ par défaut : tout ce qui n'est pas explicitement permis est interdit.",
-      "alt": ["Le comportement sûr quand aucune règle ne s'applique."],
-      "fact": "Une nouvelle adresse oubliée dans la configuration reste ainsi fermée."
-    },
-    {
-      "answer": "ELEVATION",
+      "answer": "ESCALATION",
       "clue": "___ de privilèges : un simple utilisateur obtient des droits d'administrateur.",
-      "alt": ["Passer d'un compte normal à un compte puissant grâce à une faille."],
+      "alt": [
+        "Passer d'un compte normal à un compte puissant grâce à une faille."
+      ],
       "fact": "Verticale quand on monte en droits, horizontale quand on prend ceux d'un pair."
     },
     {
-      "answer": "MOINDRE",
-      "clue": "Principe du ___ privilège : chacun n'a que les droits strictement nécessaires.",
-      "alt": ["Le stagiaire n'a pas besoin d'accéder à la paie : ce principe le dit."],
-      "fact": "Il limite les dégâts d'un compte volé."
-    },
-    {
-      "answer": "TENANT",
-      "clue": "Client d'une appli SaaS dont les données doivent rester séparées des autres.",
-      "alt": ["Multi-___ : une même appli sert plusieurs entreprises clientes, chacune isolée."],
-      "fact": "Oublier le filtre `client_id` dans une seule requête suffit à mélanger deux clients."
-    },
-    {
-      "answer": "DETENTEUR",
+      "answer": "OWNER",
       "clue": "Propriétaire d'une ressource : seul lui peut modifier sa commande.",
-      "alt": ["Vérifier que la facture appartient bien à celui qui la demande : contrôle du ___."],
+      "alt": [
+        "Vérifier que la facture appartient bien à celui qui la demande : contrôle du ___."
+      ],
       "fact": "Le contrôle le plus souvent oublié dans les API."
+    },
+    {
+      "answer": "RBAC",
+      "clue": "Contrôle d'accès fondé sur la fonction : on donne des droits à « comptable », pas à Paul.",
+      "alt": [
+        "Role-Based Access Control, en sigle."
+      ],
+      "fact": "Simple à auditer, mais le nombre de fonctions explose vite dans une grande entreprise."
     },
     {
       "answer": "HASROLE",
       "clue": "`___('ADMIN')` dans une règle Spring Security.",
-      "alt": ["Expression Spring qui teste si l'utilisateur possède une fonction donnée."],
+      "alt": [
+        "Expression Spring qui teste si l'utilisateur possède une fonction donnée."
+      ],
       "fact": "Spring ajoute le préfixe `ROLE_` tout seul, source classique de confusion."
+    },
+    {
+      "answer": "ACL",
+      "clue": "Liste attachée à une ressource : qui peut lire, écrire ou supprimer.",
+      "alt": [
+        "Access Control List, en sigle."
+      ],
+      "fact": "Les droits `rwx` d'un fichier Linux en sont une forme simple."
+    },
+    {
+      "answer": "DENY",
+      "clue": "___ par défaut : tout ce qui n'est pas explicitement permis est interdit.",
+      "alt": [
+        "Le comportement sûr quand aucune règle ne s'applique."
+      ],
+      "fact": "Une nouvelle adresse oubliée dans la configuration reste ainsi fermée."
+    },
+    {
+      "answer": "LEAST",
+      "clue": "Principe du ___ privilège : chacun n'a que les droits strictement nécessaires.",
+      "alt": [
+        "Le stagiaire n'a pas besoin d'accéder à la paie : ce principe le dit."
+      ],
+      "fact": "Il limite les dégâts d'un compte volé."
     },
     {
       "answer": "IDOR",
       "clue": "Changer `/factures/41` en `/factures/42` et voir la facture d'un autre client.",
-      "alt": ["Référence directe à un objet sans contrôle, en sigle."],
+      "alt": [
+        "Référence directe à un objet sans contrôle, en sigle."
+      ],
       "fact": "Un identifiant aléatoire la rend moins facile, mais seul le contrôle la corrige."
     },
     {
-      "answer": "SUDO",
-      "clue": "Un fichier de configuration dit qui peut l'utiliser, et pour quelles commandes.",
-      "alt": ["Commande Linux pour agir avec les droits d'un autre compte."],
-      "fact": "On peut le limiter à une seule commande, sans donner tous les droits."
+      "answer": "PUBLICKEY",
+      "clue": "On chiffre avec elle ; seule sa jumelle gardée secrète peut déchiffrer.",
+      "alt": [
+        "L'autre est privée ; celle-ci, on la partage."
+      ],
+      "fact": "Le serveur TLS l'envoie dans son certificat à chaque visiteur."
     },
     {
-      "answer": "USURPATION",
-      "clue": "Agir sous l'identité d'un autre utilisateur grâce à un contrôle manquant.",
-      "alt": ["Se faire passer pour quelqu'un d'autre."],
-      "fact": "Les outils d'assistance qui permettent d'agir « en tant que » doivent être tracés."
+      "answer": "EXPIRY",
+      "clue": "Date limite inscrite d'avance, à la différence d'une révocation décidée ensuite.",
+      "alt": [
+        "Le champ `exp` d'un jeton fixe la sienne."
+      ],
+      "fact": "Un JWT volé reste souvent valable jusque-là : d'où des durées de vie courtes."
     },
     {
-      "answer": "PASSKEY",
-      "clue": "Elle prouve qui tu es ; ce que tu peux faire reste à vérifier à chaque requête.",
-      "alt": ["Clé d'accès sans secret à retenir, liée à l'appareil."],
-      "fact": "Une identité forte ne remplace pas le contrôle des droits."
+      "answer": "ROOT",
+      "clue": "`sudo` permet d'emprunter ses pouvoirs le temps d'une commande.",
+      "alt": [
+        "Le compte administrateur suprême sous Linux."
+      ],
+      "fact": "Son nom vient de la racine `/` du système de fichiers, qui était son dossier."
     },
     {
-      "answer": "TRAVERSAL",
-      "clue": "`../../etc/passwd` dans un nom de fichier : on sort du dossier autorisé.",
-      "alt": ["Path ___ : remonter l'arborescence avec des `../`."],
-      "fact": "On la bloque en résolvant le chemin réel puis en vérifiant qu'il reste dans le dossier prévu."
+      "answer": "AEAD",
+      "clue": "Sigle du chiffrement qui protège aussi l'intégrité et des données associées.",
+      "alt": [
+        "GCM et ChaCha20-Poly1305 en sont des exemples."
+      ],
+      "fact": "TLS 1.3 n'accepte plus que des suites de ce type."
+    },
+    {
+      "answer": "ESCAPE",
+      "clue": "Verbe : neutraliser les caractères spéciaux selon le contexte de sortie.",
+      "alt": [
+        "`&lt;` au lieu de `<` : c'est ce que fait ce verbe anglais."
+      ],
+      "fact": "Moustache `{{ }}` le fait par défaut ; les accolades triples le désactivent."
+    },
+    {
+      "answer": "CBC",
+      "clue": "Mode qui chaîne chaque bloc au précédent, sans vérifier l'intégrité.",
+      "alt": [
+        "Sigle de Cipher Block Chaining."
+      ],
+      "fact": "Une erreur de remplissage trop bavarde suffit à l'attaque dite « padding oracle »."
+    },
+    {
+      "answer": "ARGON",
+      "clue": "___2 : hachage de mots de passe qui coûte aussi beaucoup de mémoire.",
+      "alt": [
+        "Son nom est celui d'un gaz rare ; la variante `id` est recommandée."
+      ],
+      "fact": "Il a remporté en 2015 la Password Hashing Competition."
+    },
+    {
+      "answer": "BREACH",
+      "clue": "Data ___ : des données sont sorties ou ont été vues sans autorisation.",
+      "alt": [
+        "Violation de sécurité, au-delà de la simple faille encore inexploitée."
+      ],
+      "fact": "Des services comme Have I Been Pwned permettent de savoir si une adresse a fuité."
+    },
+    {
+      "answer": "VAULT",
+      "clue": "Coffre central qui délivre les secrets selon des droits et journalise les accès.",
+      "alt": [
+        "Password ___ : le coffre chiffré d'un gestionnaire de mots de passe."
+      ],
+      "fact": "HashiCorp Vault peut créer des identifiants de base temporaires, détruits après usage."
+    },
+    {
+      "answer": "CORS",
+      "clue": "Il assouplit la règle de même origine, mais ne protège pas ton API de `curl`.",
+      "alt": [
+        "`Access-Control-Allow-Origin` appartient à ce mécanisme."
+      ],
+      "fact": "Une erreur à ce sujet est affichée par le navigateur : la requête a parfois déjà atteint le serveur."
+    },
+    {
+      "answer": "RSA",
+      "clue": "Algorithme à paire de clés, là où AES n'en utilise qu'une seule.",
+      "alt": [
+        "Sigle formé des initiales de Rivest, Shamir et Adleman."
+      ],
+      "fact": "Un Britannique, Clifford Cocks, avait trouvé le principe dès 1973, resté secret défense."
+    },
+    {
+      "answer": "CRACK",
+      "clue": "Retrouver un mot de passe à partir de son empreinte, par essais massifs.",
+      "alt": [
+        "Ce que tentent de faire John the Ripper et hashcat."
+      ],
+      "fact": "On ne « déchiffre » pas une empreinte : on devine des candidats et on compare."
+    },
+    {
+      "answer": "PATCH",
+      "clue": "Correctif qui supprime la faille, quand un contournement ne fait que la masquer.",
+      "alt": [
+        "Mise à jour ciblée publiée par l'éditeur."
+      ],
+      "fact": "Les premiers « rustines » de code étaient de vrais morceaux collés sur des cartes perforées."
+    },
+    {
+      "answer": "SSRF",
+      "clue": "Le serveur fait la requête à la place de l'attaquant ; en CSRF, c'est ton navigateur.",
+      "alt": [
+        "Sigle d'une requête forgée côté serveur."
+      ],
+      "fact": "L'adresse `169.254.169.254` des métadonnées cloud en est une cible favorite."
+    },
+    {
+      "answer": "SNIFFING",
+      "clue": "Écoute passive du réseau : on lit les paquets sans les modifier.",
+      "alt": [
+        "Ce que permet Wireshark sur un trafic en clair."
+      ],
+      "fact": "Le chiffrement n'empêche pas la capture : il rend seulement le contenu illisible."
+    },
+    {
+      "answer": "CLOUD",
+      "clue": "Serveurs loués à un fournisseur : la sécurité des réglages reste à ta charge.",
+      "alt": [
+        "Le « nuage » : AWS, Azure, GCP."
+      ],
+      "fact": "Le modèle de responsabilité partagée laisse au client la configuration des accès."
+    },
+    {
+      "answer": "PATH",
+      "clue": "Il borne l'envoi d'un cookie à un préfixe d'URL, et non à un domaine.",
+      "alt": [
+        "`Set-Cookie: id=1; ___=/admin`"
+      ],
+      "fact": "Ce n'est pas une barrière de sécurité : un script de même origine peut contourner la limite."
+    },
+    {
+      "answer": "POLICY",
+      "clue": "Document de règles qui dit qui peut faire quoi ; le moteur l'applique.",
+      "alt": [
+        "IAM ___ : un JSON avec `Effect`, `Action` et `Resource`."
+      ],
+      "fact": "Open Policy Agent permet d'écrire ces règles à part du code de l'application."
+    },
+    {
+      "answer": "RESOURCE",
+      "clue": "Ce que l'on protège et vise : fichier, table ou URL, face au demandeur.",
+      "alt": [
+        "Dans une règle IAM, l'élément qui désigne l'objet concerné."
+      ],
+      "fact": "En REST, chaque URL en désigne une : le contrôle doit porter sur l'objet, pas seulement la route."
+    },
+    {
+      "answer": "INVALIDATE",
+      "clue": "Détruire la session côté serveur à la déconnexion, sans attendre son délai.",
+      "alt": [
+        "Verbe anglais : en servlet, la méthode `session.___()`."
+      ],
+      "fact": "Un jeton autoporteur ne s'annule pas ainsi : il faut une liste de révocation."
+    },
+    {
+      "answer": "FIXATION",
+      "clue": "Session ___ : l'identifiant est imposé avant la connexion, et non volé après.",
+      "alt": [
+        "La parade : un nouvel identifiant de session après authentification."
+      ],
+      "fact": "La victime se connecte réellement : c'est son identité qui remplit la session piégée."
+    },
+    {
+      "answer": "ANTIVIRUS",
+      "clue": "Il agit surtout sur des signatures connues ; un EDR observe les comportements.",
+      "alt": [
+        "Logiciel qui analyse les fichiers pour y chercher du code malveillant."
+      ],
+      "fact": "Le fichier de test EICAR, inoffensif, sert à vérifier qu'il réagit bien."
+    },
+    {
+      "answer": "EXCHANGE",
+      "clue": "Diffie-Hellman est un key ___ : il ne chiffre rien à lui seul.",
+      "alt": [
+        "Verbe anglais pour échanger."
+      ],
+      "fact": "Sans authentification des participants, ce protocole reste vulnérable à un intermédiaire."
+    },
+    {
+      "answer": "DIGEST",
+      "clue": "Version condensée et fixe d'un message, comparée pour détecter une altération.",
+      "alt": [
+        "`MessageDigest` la calcule en Java."
+      ],
+      "fact": "Publiée à côté d'un fichier sur le même serveur, elle ne protège pas d'un serveur piraté."
     }
+  ],
+  "layout": [
+    "9 3 down PUBLICKEY",
+    "9 1 across EXPIRY",
+    "16 3 across ESCALATION",
+    "0 4 down ROOT",
+    "13 5 across AEAD",
+    "13 6 down ESCAPE",
+    "9 8 across CBC",
+    "1 4 across OWNER",
+    "1 8 down RBAC",
+    "3 8 across ARGON",
+    "18 4 across BREACH",
+    "3 0 across VAULT",
+    "9 10 down CORS",
+    "11 5 down RSA",
+    "14 0 across CRACK",
+    "11 1 down HASROLE",
+    "14 9 down PATCH",
+    "5 9 across SSRF",
+    "12 1 across ACL",
+    "2 12 down SNIFFING",
+    "9 8 down CLOUD",
+    "14 9 across PATH",
+    "4 6 down POLICY",
+    "11 5 across RESOURCE",
+    "17 0 across DENY",
+    "0 1 down INVALIDATE",
+    "5 0 across FIXATION",
+    "7 1 across ANTIVIRUS",
+    "3 3 down LEAST",
+    "11 12 down EXCHANGE",
+    "0 1 across IDOR",
+    "1 10 down DIGEST"
   ]
 }

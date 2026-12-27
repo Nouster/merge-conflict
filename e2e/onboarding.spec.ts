@@ -115,7 +115,7 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(promo).toContainText("RELEASE MAJEURE v1.0.0");
   await expect(promo).toContainText("BREAKING tu passes Stagiaire");
   await expect(promo).toContainText("feat nouveau titre sur ton profil");
-  await expect(promo).toContainText("next Prochain : Alternant·e à 50 notions");
+  await expect(promo).toContainText("next Prochain : Alternant·e à 60 notions");
   await expect(promo).toContainText("$ git tag carriere/v1.0.0");
   await expect(promo).toContainText("6 notions débloquées avec git init : COMMIT, GIT, BRANCH, MERGE, HEAD et INIT.");
   await expect(bubble(page)).toHaveCount(0);
@@ -127,7 +127,7 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(page.locator(".ab-me.glow .ab-rank")).toContainText("Stagiaire");
   const next = page.getByRole("region", { name: "Prochain grade" });
   await expect(next).toContainText("Alternant·e · v2.0.0");
-  await expect(next).toContainText("6/50 notions");
+  await expect(next).toContainText("6/60 notions");
   await expect(next.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "6");
   await expect(next).toContainText("Au grade Alternant·e, la prod commence à tomber…");
   // La dernière bulle suit la promotion, au-dessus du commit initial : les branches restent visibles

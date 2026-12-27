@@ -1,8 +1,8 @@
 ---
 mot: ANTIVIRUS
 titre: Antivirus
-niveau: 1
-voir_aussi: [MALWARE, MISEAJOUR, PAREFEU]
+niveau: 2
+voir_aussi: [MALWARE, FIREWALL]
 docs:
   - titre: Cybermalveillance.gouv.fr – Bonnes pratiques
     url: https://www.cybermalveillance.gouv.fr/bonnes-pratiques

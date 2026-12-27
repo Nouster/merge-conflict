@@ -104,7 +104,7 @@ test("accueil et autres écrans : pastille complète, menu Réglages, Patch note
   await expect(me.locator(".ab-rank")).toHaveText("Stagiaire · v1.0.5");
   await me.click();
   const menu = page.getByRole("menu");
-  await expect(menu).toContainText(/Stagiaire · v1\.0\.5 · 10\/50 notions/);
+  await expect(menu).toContainText(/Stagiaire · v1\.0\.5 · 10\/60 notions/);
   await expect(menu.getByRole("menuitem")).toHaveText([/^Sauvegarder ma progression$/, /^Mon profil$/, /^Stickers$/, /^Stats\s*0\/\d+$/, /^Classement$/, /^git help$/, /^Réglages$/]); // #493 Notions et Patch notes ont quitté le menu
   // #254 des Octicons, sans glyphe Unicode
   await expect(menu.locator(".ab-mi .ab-ic svg path")).toHaveCount(7);
@@ -140,9 +140,9 @@ test("HUD : score, combo, debugs et erreurs se mettent à jour ; une erreur apr�
 
 test("#550 seuil atteint en partie : bulle « Examen Alternant·e · prêt » sous l'avatar 4 s, une seule fois, le grade attend l'examen", async ({ page }) => {
   const first = ordered(g1)[0];
-  // #633 49 notions : la 50e (le mot résolu) ouvre l'examen Alternant·e
+  // #633 59 notions : la 60e (le mot résolu) ouvre l'examen Alternant·e (seuil selon le catalogue)
   const unlocked: Record<string, string[]> = {};
-  let left = 49;
+  let left = 59;
   for (const theme of ["poo", "sql", "git"]) {
     const list = motsOf(theme, 1).filter((m) => m !== first.answer).slice(0, left);
     unlocked[theme] = list;
@@ -152,7 +152,7 @@ test("#550 seuil atteint en partie : bulle « Examen Alternant·e · prêt » so
   await seed(page, unlocked, 0);
   await open(page, g1);
   const av = page.locator(".topbar .ab-av");
-  await expect(av.locator(".ab-gt")).toHaveText("v1.4.4");
+  await expect(av.locator(".ab-gt")).toHaveText("v1.5.4");
   await solveWord(page, g1, first);
   const bub = page.locator(".ab-bub");
   await expect(bub).toHaveAttribute("role", "status");

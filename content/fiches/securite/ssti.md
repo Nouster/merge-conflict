@@ -2,7 +2,7 @@
 mot: SSTI
 titre: Injection de gabarit côté serveur
 niveau: 2
-voir_aussi: [ASSAINIR, ECHAPPER, EVAL]
+voir_aussi: [ESCAPE, EVAL]
 docs:
   - titre: PortSwigger – Server-side template injection
     url: https://portswigger.net/web-security/server-side-template-injection
