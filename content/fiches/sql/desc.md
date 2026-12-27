@@ -2,7 +2,7 @@
 mot: DESC
 titre: DESC
 niveau: 1
-voir_aussi: [ASC, LIMIT, MAX]
+voir_aussi: [LIMIT, MAX]
 docs:
   - titre: Documentation SQLite – SELECT (ORDER BY)
     url: https://www.sqlite.org/lang_select.html#orderby

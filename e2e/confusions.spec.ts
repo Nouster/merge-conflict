@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { loadGrid, open, ordered, selectWord, solveWord, typeWord } from "./helpers";
+import { loadGrid, loadGridK, open, ordered, selectWord, solveWord, typeWord } from "./helpers";
 import type { Grid, Word } from "../src/types";
 
 // #206 Ne pas confondre : bulle hint: après un mot faux d'une paire, carte git diff, section de la fiche
@@ -145,7 +145,7 @@ test("fiche : la section Ne pas confondre se voit aussi depuis l'écran de fin",
 
 // #185 Six nouvelles paires, dont une avec un mot mystère (REBASE / MERGE)
 test("nouvelles paires : WHERE tapé HAVING, REBASE comparé à MERGE, et MERGE devenu mot de grille (#189)", async ({ page }) => {
-  const sql1 = loadGrid("sql", 1);
+  const sql1 = loadGridK("sql", 1, 3);
   await open(page, sql1);
   const where = word(sql1, "WHERE");
   await commit(page, sql1, where, "HAVIN".slice(0, where.answer.length).padEnd(where.answer.length, "G"));

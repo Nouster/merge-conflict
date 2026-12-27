@@ -2,7 +2,7 @@
 mot: ALTER
 titre: ALTER
 niveau: 1
-voir_aussi: [CREATE, TABLE, COLONNE, DEFAULT]
+voir_aussi: [CREATE, TABLE, DEFAULT]
 docs:
   - titre: Documentation SQLite – ALTER TABLE
     url: https://www.sqlite.org/lang_altertable.html

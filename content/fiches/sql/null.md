@@ -1,7 +1,7 @@
 ---
 mot: "NULL"
 titre: "NULL"
-niveau: 2
+niveau: 1
 voir_aussi: [WHERE, AGREGAT, CONTRAINTE]
 docs:
   - titre: Documentation PostgreSQL – Comparison Functions and Operators

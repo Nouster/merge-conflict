@@ -180,35 +180,6 @@
     {
       "theme": "sql",
       "words": [
-        "INDEX",
-        "CLE"
-      ],
-      "def": {
-        "INDEX": "Structure **à côté de la table** qui accélère les recherches sur une colonne ; elle n'interdit rien, sauf si on la déclare `UNIQUE`.",
-        "CLE": "Colonne (ou groupe de colonnes) qui **identifie chaque ligne** : la base **refuse** les doublons."
-      },
-      "extra": {
-        "label": "ce qui change",
-        "INDEX": "Les lectures vont plus vite, les écritures un peu moins.",
-        "CLE": "Une contrainte : un `INSERT` en double est refusé."
-      },
-      "code": {
-        "label": "en SQL",
-        "INDEX": [
-          "CREATE INDEX idx_client_nom ON client(nom);"
-        ],
-        "CLE": [
-          "CREATE TABLE client (",
-          "  id INT PRIMARY KEY,",
-          "  nom VARCHAR(50)",
-          ");"
-        ]
-      },
-      "memo": "la clé est une **règle** (qui est qui ?), l'index un **raccourci** (où le trouver ?). Une clé primaire crée son index toute seule."
-    },
-    {
-      "theme": "sql",
-      "words": [
         "WHERE",
         "HAVING"
       ],

@@ -2,7 +2,7 @@
 mot: INSERT
 titre: INSERT
 niveau: 1
-voir_aussi: [TABLE, UPDATE, CLE]
+voir_aussi: [TABLE, UPDATE]
 docs:
   - titre: Documentation PostgreSQL – INSERT
     url: https://www.postgresql.org/docs/current/sql-insert.html

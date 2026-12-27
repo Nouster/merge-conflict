@@ -2,7 +2,7 @@
 mot: TUPLE
 titre: Tuple
 niveau: 2
-voir_aussi: [RELATION, RELATIONNEL, LIGNE]
+voir_aussi: [RELATION]
 docs:
   - titre: Wikipédia – Modèle relationnel
     url: https://fr.wikipedia.org/wiki/Mod%C3%A8le_relationnel
