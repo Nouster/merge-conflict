@@ -21,7 +21,7 @@ insert into public.grids (id, branch, version, max_score, min_duration_ms) value
   ('git-1-3', 'git', 3, 15955, 25700),
   ('git-1-4', 'git', 3, 15760, 24650),
   ('git-1-5', 'git', 3, 15775, 23900),
-  ('git-1', 'git', 3, 16495, 24050),
+  ('git-1', 'git', 3, 15090, 24050),
   ('git-2-2', 'git', 3, 18250, 26300),
   ('git-2-3', 'git', 3, 18010, 24800),
   ('git-2-4', 'git', 3, 18640, 26600),

@@ -11,20 +11,20 @@ const word = (answer: string) => g.words.find((w) => w.answer === answer)!;
 
 test("mot révélé : aucun bonus pour lui, mais il compte pour les mots suivants", async ({ page }) => {
   await open(page, g);
-  await solveAll(page, g, ["SHORT"]);
+  await solveAll(page, g, ["REVERT"]);
   const before = await score(page);
-  await selectWord(page, g, word("MENTION"));
+  await selectWord(page, g, word("REMOVE"));
   await joker(page, "Mot");
   await expect(page.locator(".clue-list li.done")).toHaveCount(2);
   expect(await score(page)).toBe(before);
-  await selectWord(page, g, word("TAG"));
+  await selectWord(page, g, word("OPTION"));
   await expect(page.locator(".cx-tag")).toHaveText("merge 1 commit +20"); // #671 le mot révélé garde le combo : ×2
 });
 
 test("grille reprise : la pastille est là, et se cache pendant la saisie du merge final", async ({ page }) => {
   await open(page, g);
-  await solveAll(page, g, ["SHORT", "RESOLVE"]);
-  await selectWord(page, g, word("MENTION"));
+  await solveAll(page, g, ["REVERT", "VERSIONING"]);
+  await selectWord(page, g, word("REMOVE"));
   await expect(page.locator(".cx-tag")).toHaveText("merge 2 commits +60"); // #633 30 × 2 : 3e mot d'affilée
   await page.goto("./#/");
   await expect(page.locator(".gitgraph")).toBeVisible();
@@ -38,8 +38,8 @@ test("grille reprise : la pastille est là, et se cache pendant la saisie du mer
 
 test("dernier mot : la saisie du merge final attend la fin de la cascade", async ({ page }) => {
   await open(page, g);
-  const answers = ordered(g).map((w) => w.answer).filter((a) => a !== "MENTION");
-  await solveAll(page, g, [...answers, "MENTION"]);
+  const answers = ordered(g).map((w) => w.answer).filter((a) => a !== "REMOVE");
+  await solveAll(page, g, [...answers, "REMOVE"]);
   // grille à 32 mots : le tampon du mot d'avant peut encore être là
   await expect(page.locator(".cx-stamp .cx-name").last()).toHaveText("octopus merge");
   await expect(page.locator(".merge-bar")).toBeHidden();
@@ -72,10 +72,10 @@ test.describe("animations réduites", () => {
 
   test("bonus ajouté tout de suite, tampon fixe avec le total, aucune explosion", async ({ page }) => {
     await open(page, g);
-    await solveAll(page, g, ["SHORT", "RESOLVE", "TAG"]);
+    await solveAll(page, g, ["REVERT", "VERSIONING", "OPTION"]);
     const before = await score(page);
-    await solveAll(page, g, ["MENTION"]);
-    await expect(page.locator(".stats .stat strong").first()).toHaveText(String(before + 150 + 150), { timeout: 300 }); // #633 MENTION 60 × 2,5 et cascade 60 × 2,5
+    await solveAll(page, g, ["REMOVE"]);
+    await expect(page.locator(".stats .stat strong").first()).toHaveText(String(before + 138 + 150), { timeout: 300 }); // #633 REMOVE 55 × 2,5 et cascade 60 × 2,5
     await expect(page.locator(".cx-stamp.still")).toContainText("3 commits +150");
     await expect(page.locator(".cx-layer, .cx-arms, .cx-arm, .cx-glow")).toHaveCount(0);
     await expect(page.locator(".cx-stamp")).toHaveCount(0);
