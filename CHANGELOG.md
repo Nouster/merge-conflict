@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- fix: In your profile, the latest notions now show "git show" instead of an arrow, so it is clear that a tap opens a card
 - fix: The end screen no longer shows a Notions button: it stays focused on your next grid, and notions are still one tap away on the home screen
 - fix: On the home screen, every fold arrow now sits at the right edge of its row, on phone and computer
 - feat: You can now tap or click the "merge commits" bubble to hide it when it covers cells; it comes back when you return to the word
