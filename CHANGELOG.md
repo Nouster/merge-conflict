@@ -7,6 +7,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 ## Upcoming · Career Line & Cherry-pick
 
 - fix: Every grid has been proofread: more than 700 clues and 150 "Did you know?" facts are corrected or clearer, and far fewer clues give the answer away or fit two words. 13 exam snippets and about 80 notion cards are fixed too
+- feat: The home map now shows every grid as a dot you can tap, with what you can still win and your progress towards the next exam
 - feat: Branch stickers are gone, along with their screen: your progress now lives on the home graph, your career line and the promotion exams
 - feat: All 15 Security grids are rebuilt: 32 words each, many more crossings and cascades, fill-in letters at the start and English answers
 - feat: When a grid unlocks a promotion exam, the end screen now announces it: your career card turns gold and the command becomes the exam, with your next grid one tap away. Pass or fail, the game then takes you back to that grid, even after unlocking a new universe

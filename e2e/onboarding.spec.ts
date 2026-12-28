@@ -109,7 +109,7 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await expect(bubble(page)).toContainText("8/9");
   await card.getByRole("button", { name: "git checkout main" }).click();
   await expect(page).toHaveURL(/#\/$/);
-  await expect(page.locator(".gg-init")).toContainText("Initial commit · git init ✓");
+  await expect(page.locator(".gg-init")).toContainText("git init ✓");
   // #213 la promotion passe d'abord, et attend « Continuer »
   const promo = page.getByRole("alertdialog");
   await expect(promo).toContainText("RELEASE MAJEURE v1.0.0");
@@ -125,11 +125,9 @@ test("git init de bout en bout : 9 bulles, Build #1, puis le commit initial sur 
   await promo.getByRole("button", { name: "Continuer" }).click();
   await expect(promo).toHaveCount(0);
   await expect(page.locator(".ab-me.glow .ab-rank")).toContainText("Stagiaire");
-  const next = page.getByRole("region", { name: "Prochain grade" });
-  await expect(next).toContainText("Alternant·e · v2.0.0");
-  await expect(next).toContainText("6/60 notions");
+  const next = page.locator(".gg-exam");
+  await expect(next).toHaveText("Examen Alternant·e6/60");
   await expect(next.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "6");
-  await expect(next).toContainText("Au grade Alternant·e, la prod commence à tomber…");
   // La dernière bulle suit la promotion, au-dessus du commit initial : les branches restent visibles
   await expect(bubble(page)).toContainText("Voici tes branches. Commence par Git ou choisis la tienne : chaque notion débloquée te fait monter en grade.");
   await expect(bubble(page)).toContainText("9/9");
@@ -204,15 +202,13 @@ test("#487 animations réduites : la bulle cascade parle de bonus, sans explosio
   await expect(page.locator(".cx-stamp.still")).toContainText("octopus merge");
 });
 
-test("Passer git init ne donne pas de grade : bloc « Premier grade » à 0/5", async ({ page }) => {
+test("Passer git init ne donne pas de grade : la carte vise Stagiaire, à 0/5", async ({ page }) => {
   await noIntro(page);
   await page.goto("./#/init");
   await page.getByRole("button", { name: "Passer" }).click();
   await expect(page).toHaveURL(/#\/$/);
-  const first = page.getByRole("region", { name: "Premier grade" });
-  await expect(first).toContainText("Stagiaire · v1.0.0");
-  await expect(first).toContainText("0/5 notions");
-  await expect(first).not.toContainText("la prod");
+  const first = page.locator(".gg-exam");
+  await expect(first).toHaveText("Grade Stagiaire0/5");
   await expect(page.locator(".ab-rank")).not.toContainText("Stagiaire");
   await expect(page.locator(".promo")).toHaveCount(0);
 });

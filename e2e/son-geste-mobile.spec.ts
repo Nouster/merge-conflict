@@ -41,7 +41,7 @@ test("la musique d'accueil part au toucher de « Jouer → », même si pointerd
 test("sans intro : le premier toucher sur l'accueil lance la musique", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
   await page.goto("./#/");
-  await expect(page.locator("a.level").first()).toBeVisible();
+  await expect(page.locator(".gg-dot").first()).toBeVisible();
   await page.locator("h1").tap();
   await expect.poll(() => state(page)).toEqual(["running"]);
 });

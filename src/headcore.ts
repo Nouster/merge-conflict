@@ -1,13 +1,6 @@
-// #319 HEAD suit la dernière grille ouverte ou jouée, sur n'importe quelle branche.
+// #319 #692 HEAD : la grille à jouer que l'accueil met en avant.
 // La logique pure, sans navigateur (testée par node --test).
 
-export interface GridRef {
-  id: string;
-  theme: string;
-  level: number;
-  /** Numéro de la grille dans son niveau (absent : grille 1). */
-  grid?: number;
-}
 export interface HeadPos {
   theme: string;
   level: number;
@@ -15,8 +8,13 @@ export interface HeadPos {
   grid: number;
 }
 
+/** Une branche de la carte : ses niveaux dans l'ordre, ouverts ou verrouillés, et leurs grilles. */
+export interface MapBranch {
+  theme: string;
+  levels: { level: number; open: boolean; ids: readonly string[] }[];
+}
+
 export const posKey = (p: HeadPos | null) => (p ? `${p.theme}:${p.level}:${p.grid}` : "");
-const posOf = (g: GridRef): HeadPos => ({ theme: g.theme, level: g.level, grid: g.grid ?? 1 });
 
 /** Dernière grille jouée par branche : lue sans planter sur des données abîmées. */
 export function parseByTheme(raw: unknown): Record<string, string> {
@@ -27,33 +25,18 @@ export function parseByTheme(raw: unknown): Record<string, string> {
 }
 
 /**
- * Où se pose HEAD : la dernière grille jouée si elle existe et si son niveau est débloqué, sinon (anciennes sauvegardes,
- * grille inconnue ou verrouillée) la prochaine grille à jouer. `fromHistory` dit si la position vient d'une vraie partie.
+ * #692 HEAD vise toujours une grille à jouer : la dernière ouverte si elle n'est pas finie, sinon la suivante de sa branche
+ * (puis celles sautées avant elle), sinon la première grille à jouer d'un niveau ouvert. Tout est fini : la dernière jouée.
  */
-export function resolveHead(
-  headId: string | null,
-  grids: readonly GridRef[],
-  next: HeadPos | null,
-  unlocked: (theme: string, level: number) => boolean,
-): { pos: HeadPos | null; fromHistory: boolean } {
-  const g = headId ? grids.find((x) => x.id === headId) : undefined;
-  if (g && unlocked(g.theme, g.level)) return { pos: posOf(g), fromHistory: true };
-  return { pos: next, fromHistory: false };
+export function headTarget(lastId: string | null, branches: readonly MapBranch[], finished: (id: string) => boolean): HeadPos | null {
+  const open = branches.flatMap((b) => b.levels.filter((l) => l.open).flatMap((l) => l.ids.map((id, i) => ({ id, pos: { theme: b.theme, level: l.level, grid: i + 1 } }))));
+  const at = open.findIndex((g) => g.id === lastId);
+  const last = open[at];
+  if (last && !finished(last.id)) return last.pos;
+  const todo = open.filter((g) => !finished(g.id));
+  const mine = last ? todo.filter((g) => g.pos.theme === last.pos.theme) : [];
+  return (mine.find((g) => open.indexOf(g) > at) ?? mine[0] ?? todo[0] ?? last ?? open.at(-1))?.pos ?? null;
 }
 
-/** HEAD quand on change de branche : sa dernière grille jouée, sinon sa grille 1 (« Jouer »). */
-export function branchHead(
-  theme: string,
-  byTheme: Record<string, string>,
-  grids: readonly GridRef[],
-  unlocked: (theme: string, level: number) => boolean,
-): { pos: HeadPos | null; fromHistory: boolean } {
-  const g = grids.find((x) => x.id === byTheme[theme] && x.theme === theme);
-  if (g && unlocked(g.theme, g.level)) return { pos: posOf(g), fromHistory: true };
-  const first = grids.filter((x) => x.theme === theme).sort((a, b) => a.level - b.level || (a.grid ?? 1) - (b.grid ?? 1))[0];
-  return { pos: first ? posOf(first) : null, fromHistory: false };
-}
-
-/** Le texte de la pastille : terminée « Rejouer », entamée « Reprendre », sinon « Jouer ». */
-export const headLabel = (finished: boolean, fromHistory: boolean): "Jouer" | "Reprendre" | "Rejouer" =>
-  finished ? "Rejouer" : fromHistory ? "Reprendre" : "Jouer";
+/** Notions qu'une grille apporterait vraiment : ses mots, sans doublon, pas encore trouvés. */
+export const gainOf = (answers: readonly string[], found: (mot: string) => boolean) => new Set(answers.filter((m) => !found(m))).size;

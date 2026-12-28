@@ -14,8 +14,8 @@ test("develop : les nouvelles branches sont sur le git graph, avec leur nom et l
   for (const b of NEW) {
     const row = page.locator(".gg-branch", { hasText: b.name });
     await expect(row).toBeVisible();
-    await expect(row).not.toHaveClass(/locked/);
-    await expect(row).toContainText(/0\/\d+ notions/);
+    await expect(page.locator(".gg-bhead:not(.locked)", { has: row })).toHaveCount(1);
+    await expect(row).toHaveAccessibleName(/, 0 grille sur \d+$/);
     expect(await row.evaluate((el) => getComputedStyle(el).getPropertyValue("--c").trim())).not.toBe("");
   }
 });

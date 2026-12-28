@@ -36,7 +36,7 @@ export async function openHome(page: Page, opponents: object[], o: Seed = {}) {
 export const card = (page: Page) => page.locator(".dr-card");
 export const sheet = (page: Page) => page.locator("dialog.dr-sheet");
 export const badge = (page: Page) => page.locator(".dr-badge button");
-const mark = (page: Page, theme: string) => page.locator(`.gitgraph .gg-row[data-theme="${theme}"] .gg-duel`);
+const mark = (page: Page, theme: string) => page.locator(`.gg-lv[data-theme="${theme}"] .gg-duel`);
 const news = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("merge-conflict:duel-news:v1") ?? "null") as { seen: string[] } | null);
 const noScrollX = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 const bigTarget = async (page: Page, sel: string) => {
@@ -80,13 +80,11 @@ export function resultatDefi() {
     await expect(card(page)).toHaveCount(0);
     const m = mark(page, "poo");
     await expect(m).toHaveText("✓");
-    await expect(m).toHaveAttribute("aria-label", "Défi contre kira : victoire");
-    // en bas à gauche du nœud, jamais sur le texte
-    const at = (sel: string) => page.locator(".gg-row", { has: page.locator(".gg-duel") }).locator(sel).first().boundingBox();
-    const [mk, node, txt] = [(await m.boundingBox())!, (await at(".gg-node"))!, (await at(".gg-txt"))!];
-    expect(mk.x + mk.width).toBeLessThanOrEqual(txt.x);
-    expect(mk.x + mk.width / 2).toBeLessThan(node.x + node.width / 2);
-    expect(mk.y + mk.height / 2).toBeGreaterThan(node.y + node.height / 2);
+    await expect(page.locator(".gg-dot", { has: page.locator(".gg-duel") })).toHaveAccessibleName(/, Défi contre kira : victoire$/);
+    // en haut à droite du point, au-dessus des checks de la grille
+    const [mk, node] = [(await m.boundingBox())!, (await page.locator(".gg-o", { has: page.locator(".gg-duel") }).boundingBox())!];
+    expect(mk.x + mk.width / 2).toBeGreaterThan(node.x + node.width / 2);
+    expect(mk.y + mk.height / 2).toBeLessThan(node.y + node.height / 2);
     // vu : il ne revient pas, la marque reste
     await page.reload();
     await expect(m).toHaveText("✓");
@@ -221,7 +219,7 @@ export function resultatDefiDonnees() {
   test("branche pliée : git pull la déplie et la marque est à l'écran", async ({ page }) => {
     await openHome(page, WIN, { reduced: true });
     await page.locator('.gg-bhead[data-head="poo"] button').click();
-    await expect(page.locator('.gitgraph .gg-row[data-theme="poo"]')).toHaveCount(0);
+    await expect(page.locator('.gg-lv[data-theme="poo"]')).toHaveCount(0);
     await card(page).getByRole("button", { name: "git pull" }).click();
     await sheet(page).getByRole("button", { name: "Fermer" }).first().click();
     await expect(mark(page, "poo")).toBeInViewport();

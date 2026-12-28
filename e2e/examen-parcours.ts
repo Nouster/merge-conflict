@@ -6,7 +6,7 @@ import { everyGrid, guessMystery, loadGrid, open, ordered, solveWord } from "./h
 // #550 Examens de promotion : les mêmes parcours sur ordinateur et sur téléphone
 const errors = (page: Page) => page.locator(".hc-err");
 const refused = (page: Page) => expect(exam.card(page)).toHaveAccessibleName(/^Examen .* refusé$/);
-const succeeded = (page: Page) => expect(exam.card(page)).toHaveAccessibleName(/^Examen .* réussi$/, { timeout: 15_000 });
+const succeeded = (page: Page) => expect(exam.card(page)).toHaveAccessibleName(/^Examen .* réussi$/, { timeout: 30_000 }); // une grille validée d'un coup enchaîne ses 20 animations avant la carte
 const left = async (page: Page) => {
   const [m, s] = (await page.locator(".hf-clock").innerText()).split(":").map(Number);
   return m * 60 + s;

@@ -9,7 +9,7 @@ const big = async (l: Locator) => {
   expect((await l.boundingBox())!.width).toBeGreaterThanOrEqual(44);
 };
 
-test("téléphone : toucher la branche ouvre la carte sous le graph sans lancer le hotfix", async ({ page }) => {
+test("téléphone : toucher la branche ouvre la carte sous sa ligne sans lancer le hotfix", async ({ page }) => {
   await seedHotfix(page);
   await page.goto("./#/");
   await expect(page.locator(".hf-pager")).toHaveCount(0);
@@ -17,7 +17,7 @@ test("téléphone : toucher la branche ouvre la carte sous le graph sans lancer 
   await page.locator("button.gg-hotfix").tap();
   await expect(page.locator(".hf-card")).toBeVisible();
   await expect(page).toHaveURL(/#\/$/);
-  const g = (await page.locator(".gitgraph").boundingBox())!;
+  const g = (await page.locator("button.gg-hotfix").boundingBox())!;
   const c = (await page.locator(".hf-card").boundingBox())!;
   expect(c.y).toBeGreaterThanOrEqual(g.y + g.height - 1);
   await page.locator(".hf-card .hf-go").tap();

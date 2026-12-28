@@ -4,6 +4,7 @@
 // La fusion est commutative, associative et idempotente : l'ordre des synchros ne change pas le résultat,
 // et refusionner la même sauvegarde ne change rien. Chaque règle est donc un maximum, une union ou
 // « le plus récent gagne » avec un départage fixe ; jamais une addition.
+import { mergeChecks, readWon, type Checks } from "./checkcore.ts";
 import { bonusOf, emptyCounts, freezeCards, parseCards, parseCounts, type CardState, type DebugCounts } from "./defiscore.ts";
 import { examOf, mergeRefusal, parseRefusals, pauseIsOver, pausedAttempt, pruneRefusals, type Refusals } from "./examcore.ts";
 import type { HotfixState, Incident, IncidentStatus } from "./hotfixcore.ts";
@@ -20,8 +21,9 @@ import { bestHow, type WordEntry, type WordHistory } from "./wordhistorycore.ts"
  * 6 (#633) : barème v5. Une sauvegarde d'avant porte des points v4 : `withoutPoints` les retire à la relecture,
  * et un jeu au format 5 ne renvoie plus les siens.
  * 7 (#684) : compteurs de bonnes réponses et de ◆ dépensées par appareil, qu'un jeu au format 6 effacerait.
+ * 8 (#692) : lesquels des 3 checks de chaque grille, qu'un jeu au format 7 effacerait.
  */
-export const SAVE_SCHEMA = 7;
+export const SAVE_SCHEMA = 8;
 /** #633 Premier format dont les points sont au barème v5. */
 export const POINTS_SCHEMA = 6;
 /** #684 Premier format qui compte les bonnes réponses. Avant, les ◆ se déduisaient des fiches testées. */
@@ -29,9 +31,8 @@ const COUNTS_SCHEMA = 7;
 /** Taille maximale du document côté serveur (octets). */
 export const SAVE_MAX_BYTES = 1_048_576;
 
-export interface GridRecord {
+export interface GridRecord extends Checks {
   best: number;
-  stars: number;
   plays: number;
 }
 
@@ -185,7 +186,7 @@ const latest = <T>(a: Latest<T>, b: Latest<T>) => pick(a, b, (x) => [x.at]);
 
 const mergeGrid = (a: GridRecord, b: GridRecord): GridRecord => ({
   best: Math.max(a.best, b.best),
-  stars: Math.max(a.stars, b.stars),
+  ...mergeChecks(a, b),
   plays: Math.max(a.plays, b.plays),
 });
 
@@ -403,7 +404,10 @@ export function parseSaveDoc(raw: unknown): ParsedSave {
   ) as Choices;
   const hints = obj(r.cardHints);
   const cards = parseCards(r.cards);
-  const grids = mapOf(r.grids, (x) => ({ best: nat(obj(x).best), stars: Math.min(3, nat(obj(x).stars)), plays: nat(obj(x).plays) }));
+  const grids = mapOf(r.grids, (x) => {
+    const g = obj(x), stars = Math.min(3, nat(g.stars));
+    return { best: nat(g.best), stars, ...readWon(stars, g.won), plays: nat(g.plays) };
+  });
   const save: SaveDoc = settleExams({
     schema: SAVE_SCHEMA,
     resets: nat(r.resets),

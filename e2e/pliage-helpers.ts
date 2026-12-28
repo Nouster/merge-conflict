@@ -18,11 +18,9 @@ test("seule la branche de HEAD est dépliée ; chaque branche se plie et garde s
   await page.goto("./");
   await expect(head(page, first)).toHaveAttribute("aria-expanded", "true");
   await expect(head(page, other)).toHaveAttribute("aria-expanded", "false");
-  await expect(head(page, other)).toContainText("niveaux");
   await expect(rows(page, other)).toHaveCount(0);
   await head(page, other).click();
   await expect(head(page, other)).toHaveAttribute("aria-expanded", "true");
-  await expect(head(page, other)).toContainText("notions");
   await expect(rows(page, other).first()).toBeVisible();
   await page.reload();
   await expect(head(page, other)).toHaveAttribute("aria-expanded", "true");

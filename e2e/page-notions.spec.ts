@@ -160,16 +160,3 @@ test("git grep : cherche les notions trouvées de toutes les branches, sans acce
   await page.keyboard.press("Escape");
   await expect(input).toBeFocused();
 });
-
-test("#435 retour à l'accueil : la carte « +N » file dans le bouton Notions, une seule fois", async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
-  await seedNotions(page, { poo: motsOf("poo", 1).slice(0, 3) }, { "merge-conflict:notions-home:v1": "1" });
-  await page.goto("./#/");
-  const link = page.getByRole("link", { name: /^Notions/ });
-  await expect(page.locator(".nbtn-card").first()).toBeAttached();
-  await expect(link).toContainText("3/5 → Stagiaire");
-  await expect(page.locator(".nbtn-card")).toHaveCount(0);
-  await page.reload();
-  await expect(link).toContainText("3/5 → Stagiaire");
-  await expect(page.locator(".nbtn-card")).toHaveCount(0);
-});

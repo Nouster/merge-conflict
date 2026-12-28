@@ -52,7 +52,7 @@ test("les records et étoiles existants ne sont pas touchés", async ({ page }) 
   expect(JSON.parse(progress!)).toEqual({ "poo-1": { best: 1234, stars: 2, plays: 3 } });
   await page.goto("./#/");
   // #319 HEAD reste sur la grille jouée : elle est montrée
-  await expect(page.locator("a.level.done").first().locator(".checks .mck.on")).toHaveCount(2); // HEAD cache le record sous sa pastille
+  await expect(page.locator(".gg-dot.done").first().locator(".checks .mck.on")).toHaveCount(2);
 });
 
 test("une grille complète débloque tous ses mots et son merge final", async ({ page }) => {

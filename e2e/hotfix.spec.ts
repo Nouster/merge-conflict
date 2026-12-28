@@ -91,7 +91,7 @@ test("ordinateur : un clic sur la branche ouvre la carte, Fixer la prod lance le
   await seedHotfix(page);
   await page.goto("./#/");
   await page.locator("button.gg-hotfix").click();
-  const side = page.locator(".gg-detail");
+  const side = page.locator(".gg-hfcard");
   const inc = await incident(page);
   await expect(side).toContainText("Incident #12 : la prod est tombée !");
   await expect(side).toContainText("INCIDENT EN PROD");

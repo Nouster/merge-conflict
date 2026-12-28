@@ -144,7 +144,7 @@ export function saveJourneys(phone: boolean) {
     // #491 l'historique de l'autre appareil s'ajoute à celui d'ici, sans doublon
     const history = [{ grid: "git-1", pts: 500 }, { grid: "poo-1", pts: 900 }, { grid: "poo-1-2", pts: 900 }];
     expect(await stored(page, "points-history:v1")).toMatchObject(history);
-    expect(save.data).toMatchObject({ schema: 7, history });
+    expect(save.data).toMatchObject({ schema: 8, history });
     await page.locator(".ab-me").click();
     await expect(page.getByRole("menuitem", { name: /Stats/ })).toContainText("3/"); // #494 toutes les grilles comptent
   });
@@ -167,7 +167,7 @@ export function saveJourneys(phone: boolean) {
     await page.reload();
     await expect(gauge).toHaveAttribute("aria-label", "3 sur 5 bonnes réponses avant le prochain debug, 1 en réserve");
     expect(await page.evaluate(() => localStorage.getItem("merge-conflict:defis:v1"))).toBeNull();
-    await expect.poll(() => save.data as Data).toMatchObject({ schema: 7, counts: { by: { autre: { good: 6, spent: 1 } }, extra: 0 } });
+    await expect.poll(() => save.data as Data).toMatchObject({ schema: 8, counts: { by: { autre: { good: 6, spent: 1 } }, extra: 0 } });
     await page.goto("./#/reglages");
     await page.getByRole("button", { name: "git reset --hard" }).click();
     await page.getByRole("button", { name: "Confirmer : tout effacer sur tous tes appareils" }).click();

@@ -13,9 +13,9 @@ import { loadDuelNews, saveDuelNews } from "./storage";
 
 /** Ce que l'accueil fait pour nous sur le graph. */
 export interface HomeGraph {
-  /** Montre la ligne de cette grille (branche et niveau dépliés) ; null si elle n'est pas sur le graph. */
+  /** Montre le point de cette grille (branche dépliée) ; null si elle n'est pas sur le graph. */
   reveal(gridId: string): Promise<HTMLElement | null>;
-  /** La marque de cette grille vient de changer ; renvoie sa ligne. */
+  /** La marque de cette grille vient de changer ; renvoie son point. */
   marked(gridId: string): HTMLElement | null;
 }
 
@@ -185,7 +185,7 @@ export function showDuelResults(graph: HomeGraph) {
 /** La branche violette de l'ami·e descend jusqu'au nœud de la grille, qui pulse en or. Renvoie de quoi tout retirer. */
 function drawMerge(row: HTMLElement): () => void {
   const graph = row.closest<HTMLElement>(".gitgraph")!;
-  const node = row.querySelector(".gg-node")!.getBoundingClientRect();
+  const node = row.querySelector(".gg-o")!.getBoundingClientRect();
   const g = graph.getBoundingClientRect();
   const x = node.left + node.width / 2 - g.left - graph.clientLeft;
   const y = node.top + node.height / 2 - g.top - graph.clientTop;
