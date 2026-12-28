@@ -23,8 +23,10 @@ test("▾ range le clavier, une case le ramène, les lettres restent ; un commit
   const fold = page.getByRole("button", { name: "Ranger le clavier" });
   const b = (await fold.boundingBox())!;
   expect(b.width + 12).toBeGreaterThanOrEqual(44); // zone tactile élargie par ::after
+  await expect(fold.locator(".chev:not(.up)")).toHaveCount(1);
   await fold.tap();
   await expect(keyboard).toBeHidden();
+  await expect(page.locator(".kb-fold .chev.up")).toHaveCount(1);
   await expect(page.locator(".typing .clue-text")).toBeVisible();
   await expect(page.locator(".merge-chip")).toBeVisible();
   await expect(page.locator(".typing .gl-btn")).toBeVisible();

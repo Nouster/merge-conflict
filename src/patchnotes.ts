@@ -1,4 +1,5 @@
 // Page Patch notes : les versions de CHANGELOG.md, façon « git log --tags », et le bandeau de l'accueil.
+import { chevron } from "./chevron";
 import releases from "virtual:changelog";
 import { h } from "./dom";
 import { IS_DEVELOP } from "./env";
@@ -87,7 +88,7 @@ export function patchNotesPage(): HTMLElement {
                 r.version === latest ? h("span", { class: "pn-tag latest" }, "Latest") : null,
                 h("span", { class: "pn-titre" }, r.titre),
               ),
-              h("span", { class: "pn-chev", "aria-hidden": "true" }, "▸"),
+              chevron(),
             ),
             h("ul", {}, ...r.items.map((it) => h("li", {}, h("span", { class: `pn-kind ${it.kind}` }, it.kind), h("span", {}, it.text)))),
           ),

@@ -1,5 +1,6 @@
 // #214 Pas à pas dans « En pratique » : bouton replié « ▶ voir pas à pas », puis un graphe git en 3 étapes
 // (◀ / ▶, légende annoncée, bascule entre deux modes comme revert ⇄ reset --hard). Jamais de lecture automatique.
+import { chevron } from "./chevron";
 import { h } from "./dom";
 import { sound } from "./audio";
 import { layout, nextStep, prevStep, stepView, type PasAPas } from "./pasapascore";
@@ -105,7 +106,7 @@ export function pasAPasEl(p: PasAPas): HTMLElement {
   nextBtn.addEventListener("click", () => go(nextStep(step, stepView(p, mode, step).count)));
   const paintFold = () => {
     fold.setAttribute("aria-expanded", String(open));
-    fold.textContent = `${open ? "▾" : "▶"} voir pas à pas`;
+    if (!fold.childNodes.length) fold.append("voir pas à pas", chevron());
     box.hidden = !open;
   };
   fold.addEventListener("click", () => {

@@ -75,7 +75,7 @@ test("fiche ouverte en pleine grille : lecture seule, puis retour à la grille",
   await open(page, g);
   const w = ordered(g)[0];
   await solveWord(page, g, w);
-  await page.locator(`.log .gitshow[aria-label="Ouvrir la fiche ${w.answer}"]`).dispatchEvent("click");
+  await page.locator(`.log .gitshow[aria-label="git show : ouvrir la fiche ${w.answer}"]`).dispatchEvent("click");
   await expect(page.locator(".fiche-panel h2")).toBeVisible();
   await expect(page.locator(NO_QUIZ)).toHaveCount(0);
   await page.getByRole("button", { name: "Fermer la fiche" }).click();

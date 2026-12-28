@@ -27,7 +27,7 @@ for (const g of allGrids()) {
     await expect(page.locator(".log .gitshow")).toHaveCount(g.words.length);
     if (!isPhone(info)) {
       for (const w of g.words) {
-        await page.locator(`.log .gitshow[aria-label="Ouvrir la fiche ${w.answer}"]`).dispatchEvent("click");
+        await page.locator(`.log .gitshow[aria-label="git show : ouvrir la fiche ${w.answer}"]`).dispatchEvent("click");
         await expect(page.locator(".fiche-panel h2"), `fiche de ${w.answer}`).toBeVisible();
         await page.keyboard.press("Escape");
         await expect(page.locator(".fiche-overlay")).toHaveCount(0);

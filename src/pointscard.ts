@@ -1,5 +1,6 @@
 // #491, #494 Stats : git shortlog --stats. Le total gagné, une barre par branche, puis le détail par grille ou l'historique.
 // Boutons : ▸ ▾ déplie, la pastille claire lance une grille ; une ligne qui ne fait rien n'a pas de survol.
+import { chevron } from "./chevron";
 import { sound } from "./audio";
 import { BRANCH_LOGOS } from "./branchlogos";
 import { checkRow } from "./checks";
@@ -96,14 +97,13 @@ function branchBar(list: Branch[]) {
 /** Une ligne par branche : toute la ligne la déplie, et plusieurs peuvent rester ouvertes. */
 function branchItem({ t, all, done, sum, gain }: Branch, progress: Progress, news: Record<string, number>) {
   const squares = all.map((g) => h("i", { class: `pf-sq${progress[g.id] ? ` done s${progress[g.id].stars}` : ""}${news[g.id] ? " new" : ""}` }));
-  const caret = h("span", { class: "gg-caret", "aria-hidden": "true" }, "▸");
   const btn = h(
     "button",
     { class: `st-br${done.length ? "" : " none"}`, type: "button", "aria-expanded": "false", "aria-controls": `st-sub-${t.id}` },
     logo(t.id, "st-ic"),
     h("span", { class: "st-mid" }, h("b", {}, t.short), h("span", { class: "st-sqs", role: "img", "aria-label": `${plural(done.length, "grille")} sur ${all.length}` }, ...squares)),
     h("span", { class: "st-right" }, h("span", { class: "st-pts" }, done.length ? fmt(sum) : "à jouer"), gain ? h("small", { class: "st-up" }, `+${fmt(gain)}`) : null),
-    caret,
+    chevron(),
   );
   const row = (g: Grid) => {
     const { best } = progress[g.id];
@@ -117,7 +117,6 @@ function branchItem({ t, all, done, sum, gain }: Branch, progress: Progress, new
   btn.addEventListener("click", () => {
     const open = el.classList.toggle("open");
     btn.setAttribute("aria-expanded", String(open));
-    caret.textContent = open ? "▾" : "▸";
     sub.inert = !open;
   });
   return el;

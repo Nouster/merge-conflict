@@ -15,6 +15,6 @@ test("écran d'XP puis carte, dépliée et repliée au doigt", async ({ page }) 
   await expect(card).toContainText("notions");
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844);
   await card.getByRole("button", { name: "Déplier la carrière" }).tap();
-  await page.getByRole("button", { name: "▴ Replier" }).tap();
+  await page.getByRole("button", { name: "Replier", exact: true }).tap();
   await expect(page.locator(".xp-screen")).toHaveCount(0);
 });

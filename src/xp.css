@@ -11,6 +11,7 @@
 .xp-screen:focus { outline: none; }
 .xp-skip:focus-visible { outline: 2px solid var(--info); outline-offset: -4px; }
 .xp-screen .xp-fold { flex: none; width: min(calc(100% - 24px), 396px); margin: 8px auto 12px; }
+.xp-fold .chev { display: inline-grid; vertical-align: -4px; margin-right: 6px; }
 .xp-track { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 0 0; }
 .xp-screen:not(.open) .xp-track.move { transition: transform .75s cubic-bezier(.6, 0, .2, 1); }
 .xp-track > * { position: absolute; }
@@ -53,10 +54,11 @@
 
 .xp-card { min-width: 0; box-sizing: border-box; padding: 8px 12px; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; font-family: var(--mono); cursor: pointer; }
 .xp-card.folding { transform-origin: top; animation: xp-fold .6s cubic-bezier(.3, 1.2, .4, 1) both; }
-.xp-head { display: flex; align-items: center; gap: 8px; }
+.xp-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .xp-head b { flex: 1; min-width: 0; color: var(--cur); font-size: .94rem; }
 .xp-head span { font-size: .75rem; color: var(--muted); }
-.xp-open { flex: none; width: 44px; height: 44px; margin: -10px -12px -10px -6px; border: 0; background: none; color: var(--muted); font-size: 1rem; cursor: pointer; }
+.xp-open { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: -10px -12px -10px -6px; border: 0; background: none; cursor: pointer; }
+.xp-open .chev { width: 28px; height: 28px; }
 .xp-bar-row { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
 .xp-av { display: flex; flex: none; }
 .xp-bar { position: relative; flex: 1; height: 4px; border-radius: 2px; background: #30363d; }

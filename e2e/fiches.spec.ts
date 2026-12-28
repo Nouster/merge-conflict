@@ -12,7 +12,7 @@ test("lien « git show » seulement pour les mots trouvés, qui ouvre la bonne f
   await solveWord(page, g1, byAnswer("INTERFACE"));
   const link = page.locator(".log .gitshow");
   await expect(link).toHaveCount(1);
-  await expect(link).toHaveText(/^git show [0-9a-f]{7}$/);
+  await expect(link).toHaveText("git show");
   await link.click();
   const fiche = page.locator(".fiche-panel");
   await expect(fiche).toBeVisible();
@@ -58,6 +58,7 @@ test("notions voisines : verrouillées sans spoiler, puis débloquées (#255)", 
   await expect(graph).not.toContainText(/OBJECT|ATTRIBUTE|METHOD|CONSTRUCTOR|Object|Attribut|Méthode|Constructeur/);
   await page.keyboard.press("Escape");
   await solveWord(page, g1, byAnswer("ATTRIBUTE"));
+  await page.locator(".log .commit").last().click();
   await page.locator(".log li").last().locator(".gitshow").click(); // commit de CLASS (le plus ancien)
   await expect(page.locator(".fiche-panel h2")).toHaveText("Classe");
   await graph.locator('.nv-row[data-mot="ATTRIBUTE"]').click();
@@ -91,6 +92,7 @@ test("toutes les fiches de la grille s'ouvrent une fois la grille finie", async 
   for (const w of W) await solveWord(page, g1, w);
   await expect(page.locator(".log .gitshow")).toHaveCount(g1.words.length);
   for (let i = 0; i < g1.words.length; i++) {
+    if (i) await page.locator(".log .commit").nth(i).click(); // #711 une seule carte ouverte, la première au départ
     await page.locator(".log .gitshow").nth(i).click();
     await expect(page.locator(".fiche-panel h2")).not.toBeEmpty();
     await expect(page.locator(".fiche-panel pre.code")).toBeVisible();
