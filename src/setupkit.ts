@@ -7,7 +7,7 @@ import { getProfile, setAutoLook } from "./profilestore";
 import { loadProgress } from "./storage";
 import { readJson, writeJson } from "./syncstate";
 import {
-  ITEMS, SLOTS, WON, activeLook, affordable, balance, complete, newlyAffordable, owns as ownsIn, parseSetup, plug, plugWorld, pluggedAll, trayOf, unlock, wonById, wonSlugs, type Item, type SetupState, type Slot, type Uni, type WonUni,
+  ITEMS, SLOTS, WON, activeLook, affordable, balance, complete, newlyAffordable, ownedIn as ownedOf, owns as ownsIn, parseSetup, plug, plugWorld, pluggedAll, trayOf, unlock, wonById, wonSlugs, type Item, type SetupState, type Slot, type Uni, type WonUni,
 } from "./setupcore";
 import { testFlag, unlockAll } from "./testmode";
 
@@ -77,7 +77,8 @@ export const wonLooks = () => {
   const s = loadSetup();
   return WON.filter((u) => ownsIn(s, ITEMS.find((i) => i.id === u.id)!));
 };
-const plugged = () => complete(pluggedAll(loadSetup()));
+/** L'univers branché en entier pour de vrai (sans les essais), sinon null. */
+export const plugged = () => complete(pluggedAll(loadSetup()));
 /** #552 Le look à dessiner autour de l'avatar, s'il y en a un. */
 export const currentLook = () => {
   const p = getProfile();
@@ -97,7 +98,9 @@ function commit(next: SetupState | null) {
 }
 /** Branche une puce débloquée. */
 export const plugIn = (it: Item): boolean => commit(plug(loadSetup(), it, Date.now()));
-/** Branche un univers entier. */
+/** #702 Les puces possédées d'un univers. */
+export const ownedIn = (id: Uni): Item[] => ownedOf(loadSetup(), id);
+/** Branche toutes les puces possédées d'un univers. */
 export const plugAllIn = (id: Uni): boolean => commit(plugWorld(loadSetup(), id, Date.now()));
 /** Le setup se lit sur un écran (la partie ou l'aperçu). */
 export function dress(el: HTMLElement | null) {
