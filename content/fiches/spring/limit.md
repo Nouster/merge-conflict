@@ -14,7 +14,7 @@ defis:
   - affirmation: "LIMIT 10 renvoie toujours la table entière."
     reponse: faux
     explication: "Il coupe le résultat au nombre demandé."
-    phrase: "Une limite vide tous les résultats."
+    phrase: "Tout charger puis couper en Java : `LIMIT` évite de lire les lignes en trop."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ SELECT * FROM users LIMIT 10;
 
 ## Pièges courants
 
-- Une limite vide tous les résultats.
-- LIMIT n'existe que dans le code Java.
+- Oublier `ORDER BY` : les lignes gardées ne sont pas prévisibles.
+- Tout charger puis couper en Java : `LIMIT` évite de lire les lignes en trop.
 
 ## À retenir
 

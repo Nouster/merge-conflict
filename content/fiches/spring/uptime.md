@@ -14,7 +14,7 @@ defis:
   - affirmation: "process.uptime est remis à zéro à chaque requête HTTP."
     reponse: faux
     explication: "Il ne repart de zéro qu'au redémarrage."
-    phrase: "L'uptime se remet à zéro à chaque requête"
+    phrase: "S'inquiéter d'un uptime court : un déploiement récent suffit à l'expliquer."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ process.uptime 3612.5 # secondes depuis le démarrage
 
 ## Pièges courants
 
-- L'uptime se remet à zéro à chaque requête
-- Uptime et disponibilité sont la même chose
+- Le confondre avec la disponibilité : il mesure la durée depuis le dernier démarrage.
+- S'inquiéter d'un uptime court : un déploiement récent suffit à l'expliquer.
 
 ## À retenir
 

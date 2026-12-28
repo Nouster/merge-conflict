@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un registry stocke les données métier des utilisateurs."
     reponse: faux
     explication: "Il ne conserve que la liste des services disponibles."
-    phrase: "Un registry remplace la base de données"
+    phrase: "Le registry liste les services"
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ eureka:
 
 ## Pièges courants
 
-- Un registry remplace la base de données
-- Le client ne s'inscrit jamais
+- Le confondre avec une base métier : il ne garde que l'adresse des services.
+- Oublier de s'y inscrire : les autres services ne nous trouvent pas.
 
 ## À retenir
 

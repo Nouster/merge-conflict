@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un @EventListener standard reçoit ce hook sans configuration."
     reponse: faux
     explication: "Il faut un SpringApplicationRunListener enregistré."
-    phrase: "Un @EventListener reçoit ce hook sans configuration"
+    phrase: "Pour écouter si tôt, il faut un SpringApplicationRunListener"
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class MonListener implements SpringApplicationRunListener {
 
 ## Pièges courants
 
-- Un @EventListener reçoit ce hook sans configuration
-- Il est appelé après la création des beans
+- L'écouter avec `@EventListener` : les beans n'existent pas encore.
+- Vouloir y lire la configuration : l'environnement n'est pas prêt.
 
 ## À retenir
 

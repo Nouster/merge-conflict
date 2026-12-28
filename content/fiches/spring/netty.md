@@ -14,7 +14,7 @@ defis:
   - affirmation: "Netty bloque un thread par connexion."
     reponse: faux
     explication: "Il est non bloquant, avec peu de threads."
-    phrase: "Netty est un serveur Spring MVC"
+    phrase: "Bloquer un de ses threads : quelques-uns servent toutes les connexions."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public void connexion(Channel canal) {
 
 ## Pièges courants
 
-- Netty est un serveur Spring MVC
-- Netty bloque un thread par connexion
+- Le confondre avec Tomcat : Netty est le serveur par défaut de WebFlux, pas de Spring MVC.
+- Bloquer un de ses threads : quelques-uns servent toutes les connexions.
 
 ## À retenir
 

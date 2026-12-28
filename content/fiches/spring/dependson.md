@@ -14,7 +14,7 @@ defis:
   - affirmation: "@DependsOn injecte automatiquement le bean désigné."
     reponse: faux
     explication: "Il n'injecte rien, il impose seulement l'ordre."
-    phrase: "@DependsOn injecte le bean dans un champ"
+    phrase: "Croire qu'elle injecte un bean : elle fixe seulement l'ordre de création."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public class Service {
 
 ## Pièges courants
 
-- @DependsOn injecte le bean dans un champ
-- Elle remplace @Autowired
+- Croire qu'elle injecte un bean : elle fixe seulement l'ordre de création.
+- L'utiliser à la place de `@Autowired` : une vraie dépendance s'injecte.
 
 ## À retenir
 

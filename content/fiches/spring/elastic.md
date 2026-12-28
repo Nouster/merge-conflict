@@ -14,7 +14,7 @@ defis:
   - affirmation: "Elasticsearch remplace une base relationnelle pour les transactions bancaires."
     reponse: faux
     explication: "Il vise la recherche et l'analyse, pas les transactions ACID."
-    phrase: "Elasticsearch est une base relationnelle"
+    phrase: "Le traiter comme une base relationnelle : il range des documents, sans vraies jointures."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ Comme l'index d'un livre géant : il dit en un instant sur quelles pages appara�
 
 ## Pièges courants
 
-- Elasticsearch est une base relationnelle
-- Une recherche équivaut à un LIKE SQL
+- Le traiter comme une base relationnelle : il range des documents, sans vraies jointures.
+- Comparer une recherche à un `LIKE` : elle découpe le texte et classe les résultats.
 
 ## À retenir
 

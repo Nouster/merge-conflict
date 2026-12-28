@@ -14,7 +14,7 @@ defis:
   - affirmation: "Les tâches @Scheduled s'exécutent toujours en parallèle par défaut."
     reponse: faux
     explication: "Un seul thread est utilisé par défaut."
-    phrase: "Il ne fait qu'un déclenchement, jamais répété"
+    phrase: "Oublier la taille du pool : par défaut, un seul thread, une tâche longue retarde les autres."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ spring.task.scheduling.pool.size=4 # tâches planifiées en parallèle
 
 ## Pièges courants
 
-- Il ne fait qu'un déclenchement, jamais répété
-- Le pool de planification est toujours grand
+- Croire qu'il ne déclenche qu'une fois : il répète la tâche à chaque échéance.
+- Oublier la taille du pool : par défaut, un seul thread, une tâche longue retarde les autres.
 
 ## À retenir
 

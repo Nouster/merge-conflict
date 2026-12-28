@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une propriété dynamique est figée dans le code Java."
     reponse: faux
     explication: "Son fournisseur est appelé au moment où le contexte démarre."
-    phrase: "Elle remplace toute la configuration du projet"
+    phrase: "Oublier `static` sur la méthode `@DynamicPropertySource` : le test échoue."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ static void config(DynamicPropertyRegistry reg) {
 
 ## Pièges courants
 
-- Elle remplace toute la configuration du projet
-- Elle ne vaut que pour une seule méthode de test
+- Écrire le port en dur : celui du conteneur de test change à chaque lancement.
+- Oublier `static` sur la méthode `@DynamicPropertySource` : le test échoue.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "existsById renvoie l'entité complète trouvée."
     reponse: faux
     explication: "Il renvoie seulement un booléen."
-    phrase: "existsById charge l'entité"
+    phrase: "Charger l'entité pour savoir si elle existe : `existsById` évite ce travail."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public boolean present(long id) {
 
 ## Pièges courants
 
-- existsById charge l'entité
-- existsById renvoie l'entité
+- Charger l'entité pour savoir si elle existe : `existsById` évite ce travail.
+- En attendre l'entité : la méthode renvoie `true` ou `false`.
 
 ## À retenir
 

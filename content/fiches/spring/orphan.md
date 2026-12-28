@@ -14,7 +14,7 @@ defis:
   - affirmation: "orphanRemoval supprime le parent quand un enfant est retiré."
     reponse: faux
     explication: "C'est l'enfant retiré qui est supprimé."
-    phrase: "orphanRemoval supprime aussi le parent."
+    phrase: "Croire que le parent est supprimé : seul l'enfant retiré de la collection l'est."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class Commande {
 
 ## Pièges courants
 
-- orphanRemoval supprime aussi le parent.
-- orphanRemoval fonctionne sans relation JPA.
+- Croire que le parent est supprimé : seul l'enfant retiré de la collection l'est.
+- Remplacer la collection par une neuve : Hibernate lève une erreur, il faut modifier l'existante.
 
 ## À retenir
 

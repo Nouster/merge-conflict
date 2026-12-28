@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le tri Spring Data s'exécute toujours en mémoire Java."
     reponse: faux
     explication: "Avec un Sort passé à la requête, le tri est fait côté base."
-    phrase: "Le tri se fait toujours en mémoire Java"
+    phrase: "Passer un Sort à la requête pour ordonner"
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public List<Client> clients(ClientRepository repo) {
 
 ## Pièges courants
 
-- Le tri se fait toujours en mémoire Java
-- Sans tri explicite, l'ordre des lignes est forcément celui d'insertion
+- Trier en Java après une pagination : seule la page est triée, pas l'ensemble.
+- Oublier de demander un tri : l'ordre des lignes n'est pas garanti.
 
 ## À retenir
 

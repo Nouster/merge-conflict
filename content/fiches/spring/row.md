@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une colonne représente un enregistrement complet."
     reponse: faux
     explication: "C'est une ligne qui le représente."
-    phrase: "Une ligne ne contient qu'une seule valeur."
+    phrase: "Confondre ligne et colonne : la ligne est un enregistrement, la colonne une information."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ INSERT INTO client (id, nom) VALUES (1, 'Ana');
 
 ## Pièges courants
 
-- Une ligne ne contient qu'une seule valeur.
-- Une ligne et une colonne sont la même chose.
+- Confondre ligne et colonne : la ligne est un enregistrement, la colonne une information.
+- Enregistrer deux fois la même : une clé primaire l'empêche.
 
 ## À retenir
 

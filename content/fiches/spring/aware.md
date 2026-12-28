@@ -14,7 +14,7 @@ defis:
   - affirmation: "Aware est une annotation qui injecte automatiquement un champ."
     reponse: faux
     explication: "C'est une interface, pas une annotation."
-    phrase: "Spring n'injecte pas le contexte dans un constructeur sans Aware."
+    phrase: "Les interfaces Aware sont des rappels de Spring."
 ---
 
 ## Définition
@@ -37,7 +37,7 @@ public class Bienvenue implements ApplicationContextAware {
 
 ## Pièges courants
 
-- Spring n'injecte pas le contexte dans un constructeur sans Aware.
+- S'en servir par réflexe : le contexte s'injecte aussi par le constructeur, plus simplement.
 - Ces interfaces servent surtout au code d'infrastructure, rarement au métier.
 
 ## À retenir

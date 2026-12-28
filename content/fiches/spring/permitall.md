@@ -14,7 +14,7 @@ defis:
   - affirmation: "permitAll() exige toujours une connexion préalable."
     reponse: faux
     explication: "C'est authenticated() qui exige une connexion."
-    phrase: "permitAll exige que l'utilisateur soit connecté"
+    phrase: "anyRequest().authenticated() protège le reste"
 ---
 
 ## Définition
@@ -38,8 +38,8 @@ SecurityFilterChain chaine(HttpSecurity http) throws Exception {
 
 ## Pièges courants
 
-- permitAll exige que l'utilisateur soit connecté
-- permitAll remplace toutes les autres règles
+- Croire qu'il faut être connecté : la page est ouverte à tous.
+- L'écrire après `anyRequest()` : l'application refuse de démarrer.
 
 ## À retenir
 

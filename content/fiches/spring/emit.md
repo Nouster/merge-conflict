@@ -14,7 +14,7 @@ defis:
   - affirmation: "tryEmitNext lève toujours une exception en cas d'échec."
     reponse: faux
     explication: "Il renvoie un code de résultat."
-    phrase: "Émettre bloque toujours le flux"
+    phrase: "Ignorer le résultat de `tryEmitNext` : l'émission peut avoir échoué."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo(Sinks.Many<String> sink) {
 
 ## Pièges courants
 
-- Émettre bloque toujours le flux
-- Le résultat d'émission peut être ignoré sans risque
+- Ignorer le résultat de `tryEmitNext` : l'émission peut avoir échoué.
+- Émettre depuis plusieurs threads à la fois : l'émission peut être refusée.
 
 ## À retenir
 

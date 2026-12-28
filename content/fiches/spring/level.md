@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le niveau d'isolation ne concerne que les lectures seules."
     reponse: faux
     explication: "Il concerne aussi les écritures concurrentes."
-    phrase: "Le niveau d'isolation change le SQL envoyé."
+    phrase: "Plus strict = moins de concurrence"
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public class Virement {
 
 ## Pièges courants
 
-- Le niveau d'isolation change le SQL envoyé.
-- Le réglage le plus strict est toujours le meilleur.
+- Choisir le plus strict par défaut : les transactions attendent davantage.
+- Croire que le SQL change : c'est ce que la transaction voit qui change.
 
 ## À retenir
 

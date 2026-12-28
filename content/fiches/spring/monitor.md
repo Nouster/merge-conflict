@@ -14,7 +14,7 @@ defis:
   - affirmation: "La surveillance corrige automatiquement les bugs."
     reponse: faux
     explication: "Elle observe, elle ne corrige pas."
-    phrase: "Une application surveillée ne peut pas tomber en panne."
+    phrase: "Surveiller = observer en continu"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ management.endpoints.web.exposure.include=health,metrics
 
 ## Pièges courants
 
-- Une application surveillée ne peut pas tomber en panne.
-- Il suffit de lire les logs une seule fois.
+- Croire qu'une appli surveillée ne tombe pas : on est seulement prévenu plus vite.
+- Regarder les logs une seule fois : la surveillance est continue.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une recherche ne peut pas filtrer les résultats."
     reponse: faux
     explication: "Les critères servent justement à filtrer."
-    phrase: "Une recherche modifie les données trouvées."
+    phrase: "Filtre selon des critères"
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public interface ClientRepository extends JpaRepository<Client, Long> {
 
 ## Pièges courants
 
-- Une recherche modifie les données trouvées.
-- Une recherche est toujours instantanée.
+- Tout charger puis chercher en Java : mieux vaut laisser la base filtrer.
+- Chercher dans une colonne sans index : c'est lent sur une grande table.
 
 ## À retenir
 

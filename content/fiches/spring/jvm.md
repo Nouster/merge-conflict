@@ -14,7 +14,7 @@ defis:
   - affirmation: "La JVM transforme le code source en langage machine à la compilation."
     reponse: faux
     explication: "C'est javac qui produit le bytecode ; la JVM l'exécute."
-    phrase: "La JVM est le compilateur Java."
+    phrase: "La prendre pour le compilateur : `javac` compile, la JVM exécute."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ java -Xmx512m -jar app.jar
 
 ## Pièges courants
 
-- La JVM est le compilateur Java.
-- Chaque programme Java a sa propre JVM différente.
+- La prendre pour le compilateur : `javac` compile, la JVM exécute.
+- Lancer un bytecode trop récent : une JVM plus ancienne le refuse.
 
 ## À retenir
 

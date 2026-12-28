@@ -14,7 +14,7 @@ defis:
   - affirmation: "OpenAPI est un langage de programmation pour Spring."
     reponse: faux
     explication: "C'est un format de description, en JSON ou YAML."
-    phrase: "OpenAPI est une bibliothèque Java"
+    phrase: "La prendre pour une bibliothèque Java : c'est un format de description d'API."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ paths: {}
 
 ## Pièges courants
 
-- OpenAPI est une bibliothèque Java
-- OpenAPI remplace le code du contrôleur
+- La prendre pour une bibliothèque Java : c'est un format de description d'API.
+- La laisser vieillir : une description qui ne suit plus le code trompe les clients.
 
 ## À retenir
 

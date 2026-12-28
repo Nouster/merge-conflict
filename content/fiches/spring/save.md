@@ -14,7 +14,7 @@ defis:
   - affirmation: "save ne peut jamais mettre à jour une entité."
     reponse: faux
     explication: "Elle est mise à jour si son identifiant existe."
-    phrase: "save ne fait jamais de mise à jour."
+    phrase: "Croire que `save` ne fait que créer : il met aussi à jour."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class ClientService {
 
 ## Pièges courants
 
-- save ne fait jamais de mise à jour.
-- save renvoie toujours void.
+- Croire que `save` ne fait que créer : il met aussi à jour.
+- Ignorer l'objet renvoyé : c'est lui qu'il faut continuer à utiliser.
 
 ## À retenir
 

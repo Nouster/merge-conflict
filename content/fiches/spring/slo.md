@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un SLO est une garantie qui empêche toute panne."
     reponse: faux
     explication: "Il fixe un objectif mesurable, sans empêcher les pannes."
-    phrase: "Un SLO est un test de charge"
+    phrase: "Viser 100 % : c'est hors de prix et bloque toute évolution."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ management.metrics.distribution.slo.http.server.requests=300ms,1s
 
 ## Pièges courants
 
-- Un SLO est un test de charge
-- Un SLO garantit que le service ne tombera jamais
+- Viser 100 % : c'est hors de prix et bloque toute évolution.
+- Confondre SLO et SLA : le premier est un objectif interne, le second un contrat.
 
 ## À retenir
 

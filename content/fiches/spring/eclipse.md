@@ -14,7 +14,7 @@ defis:
   - affirmation: "Eclipse est un serveur web qui héberge les applications Spring."
     reponse: faux
     explication: "Eclipse est un IDE, pas un serveur."
-    phrase: "Eclipse compile le code en ligne"
+    phrase: "Confondre l'IDE et le serveur : Eclipse aide à écrire le code, Tomcat le sert."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ File > Import > Existing Maven Projects # importe un projet Maven
 
 ## Pièges courants
 
-- Eclipse compile le code en ligne
-- Eclipse n'existe pas en Java
+- Confondre l'IDE et le serveur : Eclipse aide à écrire le code, Tomcat le sert.
+- Garder ses réglages dans Eclipse seul : le build doit marcher avec Maven, sans l'IDE.
 
 ## À retenir
 

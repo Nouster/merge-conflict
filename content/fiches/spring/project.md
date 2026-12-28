@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un projet Maven ne peut contenir aucune dépendance."
     reponse: faux
     explication: "Les dépendances sont justement déclarées dans le projet."
-    phrase: "Un projet est un seul fichier"
+    phrase: "Croire qu'un projet est un seul fichier : il a aussi ses réglages et ses dépendances."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ unzip demo.zip -d demo # projet généré à décompresser
 
 ## Pièges courants
 
-- Un projet est un seul fichier
-- Un projet ne contient pas de dépendances
+- Croire qu'un projet est un seul fichier : il a aussi ses réglages et ses dépendances.
+- Garder des réglages sur son poste seulement : personne d'autre ne peut le construire.
 
 ## À retenir
 

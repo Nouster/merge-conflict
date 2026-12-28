@@ -14,7 +14,7 @@ defis:
   - affirmation: "FOR SHARE interdit toute lecture concurrente de la ligne."
     reponse: faux
     explication: "Il autorise les lectures, pas les écritures."
-    phrase: "Le verrou partagé bloque les lectures"
+    phrase: "Lectures concurrentes autorisées"
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ SELECT * FROM compte WHERE id = 1 FOR SHARE;
 
 ## Pièges courants
 
-- Le verrou partagé bloque les lectures
-- Il est identique au verrou exclusif
+- Croire qu'il empêche de lire : il bloque seulement les écritures.
+- Vouloir écrire sous deux verrous partagés : chacun attend l'autre, c'est l'interblocage.
 
 ## À retenir
 

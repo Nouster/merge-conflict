@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un bean prototype est toujours détruit par Spring."
     reponse: faux
     explication: "Spring ne gère pas sa destruction."
-    phrase: "Le cycle de vie se termine à la création du bean."
+    phrase: "Compter sur la destruction d'un prototype : Spring ne s'en occupe pas."
 ---
 
 ## Définition
@@ -40,8 +40,8 @@ public class Cache {
 
 ## Pièges courants
 
-- Le cycle de vie se termine à la création du bean.
-- Un bean prototype est détruit automatiquement.
+- Croire qu'il finit à la création : il va jusqu'à la destruction du bean.
+- Compter sur la destruction d'un prototype : Spring ne s'en occupe pas.
 
 ## À retenir
 

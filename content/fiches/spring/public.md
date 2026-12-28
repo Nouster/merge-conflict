@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un membre public n'est accessible qu'au même paquet."
     reponse: faux
     explication: "Un membre public est accessible depuis tous les paquets."
-    phrase: "public garantit toujours la sécurité"
+    phrase: "Mettre tout en `public` : les détails internes deviennent difficiles à changer."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public class Panier {
 
 ## Pièges courants
 
-- public garantit toujours la sécurité
-- Tous les membres doivent être public
+- Mettre tout en `public` : les détails internes deviennent difficiles à changer.
+- Le confondre avec une sécurité : il règle la visibilité du code, pas les accès des utilisateurs.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "INSERT se fait avec SELECT."
     reponse: faux
     explication: "INSERT ajoute des lignes ; SELECT les lit."
-    phrase: "SELECT ajoute des lignes dans la table."
+    phrase: "Écrire `SELECT *` partout : on lit des colonnes inutiles."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ SELECT nom FROM client WHERE age >= 18;
 
 ## Pièges courants
 
-- SELECT ajoute des lignes dans la table.
-- SELECT modifie les données existantes.
+- Écrire `SELECT *` partout : on lit des colonnes inutiles.
+- Oublier `WHERE` : toute la table est renvoyée.
 
 ## À retenir
 

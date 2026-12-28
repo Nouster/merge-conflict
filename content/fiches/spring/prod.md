@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un environnement de dev doit contenir les vraies données clients."
     reponse: faux
     explication: "Les données réelles restent en prod, pas en développement."
-    phrase: "Tester directement en prod est sans risque"
+    phrase: "Partager la base avec le développement : un essai peut effacer de vraies données."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ spring.profiles.active=prod
 
 ## Pièges courants
 
-- Tester directement en prod est sans risque
-- La prod et le dev partagent toujours la même base
+- Tester directement en prod : une erreur touche de vrais utilisateurs.
+- Partager la base avec le développement : un essai peut effacer de vraies données.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le contexte de trace ne quitte jamais le service d'origine."
     reponse: faux
     explication: "Il est transmis via un carrier."
-    phrase: "Le carrier est une base de données"
+    phrase: "Oublier de le transmettre à l'appel sortant : la trace s'arrête au premier service."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo(Map<String, String> headers) {
 
 ## Pièges courants
 
-- Le carrier est une base de données
-- Le contexte de trace reste dans le service d'origine
+- Le prendre pour un stockage : il transporte le contexte, il ne le garde pas.
+- Oublier de le transmettre à l'appel sortant : la trace s'arrête au premier service.
 
 ## À retenir
 

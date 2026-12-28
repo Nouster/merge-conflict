@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un déploiement canari bascule tout le trafic immédiatement."
     reponse: faux
     explication: "Il augmente la part progressivement."
-    phrase: "Le canari remplace l'ancienne version d'un coup"
+    phrase: "Remplacer l'ancienne version d'un coup : le canari ne reçoit d'abord qu'une petite part du trafic."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ metadata:
 
 ## Pièges courants
 
-- Le canari remplace l'ancienne version d'un coup
-- Un déploiement de ce type n'a pas besoin de métriques
+- Remplacer l'ancienne version d'un coup : le canari ne reçoit d'abord qu'une petite part du trafic.
+- Déployer sans métriques : impossible de savoir si la nouvelle version va bien.
 
 ## À retenir
 

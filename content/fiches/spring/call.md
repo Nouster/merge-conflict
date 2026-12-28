@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un appel de méthode interrompt définitivement le programme."
     reponse: faux
     explication: "Le programme reprend après le retour de la méthode."
-    phrase: "Un appel copie le code de la méthode"
+    phrase: "Croire que l'appel copie la méthode : l'exécution y entre, puis revient."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public void demarrer() {
 
 ## Pièges courants
 
-- Un appel copie le code de la méthode
-- Un appel ne revient jamais
+- Croire que l'appel copie la méthode : l'exécution y entre, puis revient.
+- Oublier d'utiliser la valeur renvoyée : le résultat est perdu.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le code réactif bloque toujours un thread en attendant."
     reponse: faux
     explication: "Le but est justement de ne pas bloquer."
-    phrase: "Réactif veut dire plus rapide dans tous les cas"
+    phrase: "Pas de thread bloqué pendant l'attente"
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ void demo() {
 
 ## Pièges courants
 
-- Réactif veut dire plus rapide dans tous les cas
-- Il faut bloquer avec block() pour le résultat
+- En attendre toujours plus de vitesse : le gain vient quand beaucoup d'appels attendent.
+- Appeler `block()` : le thread s'arrête et l'intérêt disparaît.
 
 ## À retenir
 

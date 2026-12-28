@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un réglage du jar ne peut jamais être modifié."
     reponse: faux
     explication: "Une source extérieure peut le remplacer."
-    phrase: "Un réglage interne du jar ne peut jamais être remplacé."
+    phrase: "Croire les réglages du jar figés : une valeur externe passe devant."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ export SERVER_PORT=9090
 
 ## Pièges courants
 
-- Un réglage interne du jar ne peut jamais être remplacé.
-- Une variable d'environnement doit être écrite dans le code.
+- Croire les réglages du jar figés : une valeur externe passe devant.
+- Écrire la valeur dans le code : il faut alors recompiler pour la changer.
 
 ## À retenir
 

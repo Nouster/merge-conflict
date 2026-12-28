@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un index ne coûte rien à l'écriture."
     reponse: faux
     explication: "Chaque insertion doit aussi mettre à jour l'index."
-    phrase: "Un index remplace la clé primaire"
+    phrase: "En créer partout : chaque écriture doit aussi les mettre à jour."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public class Client {
 
 ## Pièges courants
 
-- Un index remplace la clé primaire
-- Plus d'index donne toujours des requêtes plus rapides
+- En créer partout : chaque écriture doit aussi les mettre à jour.
+- Le confondre avec la clé primaire : un index ordinaire accepte les doublons.
 
 ## À retenir
 

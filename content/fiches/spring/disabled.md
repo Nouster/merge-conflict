@@ -14,7 +14,7 @@ defis:
   - affirmation: "@Disabled fait réussir le test."
     reponse: faux
     explication: "Le test est simplement sauté, ni réussi ni échoué."
-    phrase: "@Disabled supprime le test du code."
+    phrase: "Test sauté, pas supprimé"
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ class PaiementTest {
 
 ## Pièges courants
 
-- @Disabled supprime le test du code.
-- @Disabled fait passer le test au vert.
+- Croire que le test est supprimé : il reste dans le code, mais ne s'exécute pas.
+- L'oublier là : le test est marqué ignoré, et le bug n'est plus surveillé.
 
 ## À retenir
 

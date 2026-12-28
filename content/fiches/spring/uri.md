@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une URI désigne toujours un fichier local uniquement."
     reponse: faux
     explication: "Elle peut désigner une ressource distante."
-    phrase: "Une URI est toujours une adresse web"
+    phrase: "Croire que toute URI est une adresse web : `urn:isbn:…` en est une aussi."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ https://exemple.com/chats/3 # identifiant de ressource
 
 ## Pièges courants
 
-- Une URI est toujours une adresse web
-- Une URI contient forcément un port
+- Croire que toute URI est une adresse web : `urn:isbn:…` en est une aussi.
+- Y mettre un espace ou un accent : il faut les encoder.
 
 ## À retenir
 

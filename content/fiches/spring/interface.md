@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une interface peut être instanciée directement avec new."
     reponse: faux
     explication: "Une interface ne s'instancie pas : elle s'implémente."
-    phrase: "Une interface contient des champs d'instance"
+    phrase: "Y chercher des champs d'instance : elle n'a que des constantes."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public interface Notifier {
 
 ## Pièges courants
 
-- Une interface contient des champs d'instance
-- Une classe peut étendre plusieurs classes
+- Y chercher des champs d'instance : elle n'a que des constantes.
+- La confondre avec une classe : une classe en implémente plusieurs, mais n'hérite que d'une classe.
 
 ## À retenir
 

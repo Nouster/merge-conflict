@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le contenu d'un JWT est forcément chiffré."
     reponse: faux
     explication: "Il est seulement signé et souvent lisible."
-    phrase: "Un JWT est chiffré, donc secret."
+    phrase: "Signé, pas forcément chiffré"
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ Comme un billet nominatif, daté et signé, qu'on peut vérifier à l'entrée.
 
 ## Pièges courants
 
-- Un JWT est chiffré, donc secret.
-- Un JWT peut être modifié sans que cela se voie.
+- Y mettre un secret : un JWT est signé, pas chiffré, tout le monde peut le lire.
+- Oublier de vérifier la signature : un jeton modifié serait accepté.
 
 ## À retenir
 

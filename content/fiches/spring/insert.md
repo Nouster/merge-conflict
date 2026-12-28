@@ -14,7 +14,7 @@ defis:
   - affirmation: "L'instruction INSERT supprime toutes les lignes d'une table."
     reponse: faux
     explication: "C'est le rôle de DELETE."
-    phrase: "INSERT modifie une ligne existante"
+    phrase: "Confondre `INSERT` et `UPDATE` : le premier ajoute une ligne, le second en modifie une."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ INSERT INTO chats (nom) VALUES ('Tom'); -- ajoute une ligne
 
 ## Pièges courants
 
-- INSERT modifie une ligne existante
-- INSERT supprime les lignes
+- Confondre `INSERT` et `UPDATE` : le premier ajoute une ligne, le second en modifie une.
+- Oublier une colonne obligatoire : la base refuse la ligne.
 
 ## À retenir
 

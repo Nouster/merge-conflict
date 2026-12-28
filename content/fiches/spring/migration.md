@@ -14,7 +14,7 @@ defis:
   - affirmation: "Flyway rejoue tous les scripts à chaque démarrage."
     reponse: faux
     explication: "Il ignore les versions déjà appliquées."
-    phrase: "Un script peut être modifié après application"
+    phrase: "Modifier un script déjà appliqué : l'outil refuse, il faut en ajouter un nouveau."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ ALTER TABLE client ADD COLUMN email VARCHAR(255);
 
 ## Pièges courants
 
-- Un script peut être modifié après application
-- Flyway rejoue tous les scripts à chaque démarrage
+- Modifier un script déjà appliqué : l'outil refuse, il faut en ajouter un nouveau.
+- Croire que tout est rejoué : seuls les scripts nouveaux s'exécutent.
 
 ## À retenir
 

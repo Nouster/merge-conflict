@@ -14,7 +14,7 @@ defis:
   - affirmation: "HTTP est un langage de programmation utilisé pour écrire des classes Java."
     reponse: faux
     explication: "HTTP est un protocole de communication."
-    phrase: "HTTP est un langage de programmation"
+    phrase: "Le prendre pour un langage : c'est un protocole d'échange."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ Host: localhost:8080
 
 ## Pièges courants
 
-- HTTP est un langage de programmation
-- HTTP ne transporte jamais de données
+- Le prendre pour un langage : c'est un protocole d'échange.
+- Croire que le serveur se souvient du client : chaque requête est indépendante.
 
 ## À retenir
 

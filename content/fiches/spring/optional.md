@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un Optional vide est égal à null."
     reponse: faux
     explication: "Un Optional vide est un objet, distinct de null."
-    phrase: "Optional remplace toute vérification"
+    phrase: "Renvoyer `null` à la place d'un `Optional` vide : on perd tout l'intérêt."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public Optional<String> nom(String id) {
 
 ## Pièges courants
 
-- Optional remplace toute vérification
-- Un Optional vide vaut null
+- Appeler `get()` sans vérifier : un `Optional` vide lève une exception.
+- Renvoyer `null` à la place d'un `Optional` vide : on perd tout l'intérêt.
 
 ## À retenir
 

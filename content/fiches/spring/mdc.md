@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une valeur MDC est visible par tous les threads de l'application."
     reponse: faux
     explication: "Elle est stockée par thread, pas globalement."
-    phrase: "MDC se partage entre tous les threads"
+    phrase: "Les valeurs suivent le thread, pas la requête"
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public void traiter(String user) {
 
 ## Pièges courants
 
-- MDC se partage entre tous les threads
-- Il suffit de le poser une fois au démarrage
+- Croire que les autres threads le voient : chaque thread a le sien.
+- Oublier de le vider : la requête suivante hérite de l'ancien identifiant.
 
 ## À retenir
 

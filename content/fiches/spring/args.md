@@ -14,7 +14,7 @@ defis:
   - affirmation: "Spring ne peut pas lire les arguments de ligne de commande."
     reponse: faux
     explication: "Spring Boot les lit automatiquement."
-    phrase: "Les arguments remplacent les fichiers de config mais sans effet sur le port."
+    phrase: "Croire que les arguments n'agissent pas sur le port : `--server.port=9000` le change."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ java -jar app.jar --server.port=9090
 
 ## Pièges courants
 
-- Les arguments remplacent les fichiers de config mais sans effet sur le port.
-- Les arguments doivent être écrits dans le code.
+- Croire que les arguments n'agissent pas sur le port : `--server.port=9000` le change.
+- Les écrire dans le code : ils se passent au lancement, après le nom du jar.
 
 ## À retenir
 

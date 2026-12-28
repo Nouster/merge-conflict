@@ -14,7 +14,7 @@ defis:
   - affirmation: "Les fichiers compilés sont rangés dans src."
     reponse: faux
     explication: "Les fichiers compilés vont dans target."
-    phrase: "src contient les fichiers compilés"
+    phrase: "Y chercher les classes compilées : elles sont dans `target`."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ src/test/java/com/exemple/DemoTest.java
 
 ## Pièges courants
 
-- src contient les fichiers compilés
-- Les tests se rangent à la racine du projet
+- Y chercher les classes compilées : elles sont dans `target`.
+- Mettre les tests avec le code : ils vont dans `src/test/java`.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "${...} ne fonctionne que dans les fichiers .java."
     reponse: faux
     explication: "Il fonctionne aussi dans les fichiers YAML et properties."
-    phrase: "Un placeholder est une variable Java."
+    phrase: "Le prendre pour une variable Java : Spring le remplace par une valeur de configuration."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ app:
 
 ## Pièges courants
 
-- Un placeholder est une variable Java.
-- Il ne fonctionne que dans le code Java.
+- Le prendre pour une variable Java : Spring le remplace par une valeur de configuration.
+- Oublier la valeur par défaut : une clé absente bloque le démarrage.
 
 ## À retenir
 

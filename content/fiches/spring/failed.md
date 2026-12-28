@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un job en statut FAILED ne peut jamais être relancé."
     reponse: faux
     explication: "Spring Batch sait le relancer."
-    phrase: "FAILED efface le job de la base"
+    phrase: "Relancer avec d'autres paramètres : Spring Batch crée une nouvelle instance au lieu de reprendre."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo(JobExecution exec) {
 
 ## Pièges courants
 
-- FAILED efface le job de la base
-- Un job FAILED ne peut pas être relancé
+- Croire que le job est effacé : son historique reste en base.
+- Relancer avec d'autres paramètres : Spring Batch crée une nouvelle instance au lieu de reprendre.
 
 ## À retenir
 

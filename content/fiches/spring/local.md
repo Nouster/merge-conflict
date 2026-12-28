@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une variable locale a automatiquement la valeur zéro en Java."
     reponse: faux
     explication: "Une variable locale doit être initialisée explicitement."
-    phrase: "Une variable locale vit dans toute la classe"
+    phrase: "Elle doit être initialisée"
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public void calcul() {
 
 ## Pièges courants
 
-- Une variable locale vit dans toute la classe
-- Une variable locale a une valeur par défaut
+- S'en servir hors de son bloc : elle n'y existe plus.
+- La lire avant de lui donner une valeur : le compilateur refuse.
 
 ## À retenir
 

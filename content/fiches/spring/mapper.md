@@ -14,7 +14,7 @@ defis:
   - affirmation: "ObjectMapper ne sait pas lire le JSON."
     reponse: faux
     explication: "Il sait lire et écrire du JSON."
-    phrase: "ObjectMapper ne sert qu'à lire des fichiers"
+    phrase: "Oublier le constructeur vide : la lecture du JSON peut échouer."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo(ObjectMapper om, User u) throws Exception {
 
 ## Pièges courants
 
-- ObjectMapper ne sert qu'à lire des fichiers
-- Il est inutile avec Spring
+- En créer un nouveau à chaque appel : Spring en fournit un déjà configuré.
+- Oublier le constructeur vide : la lecture du JSON peut échouer.
 
 ## À retenir
 

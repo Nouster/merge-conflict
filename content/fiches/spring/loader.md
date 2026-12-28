@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un jar Boot ne contient aucune bibliothèque."
     reponse: faux
     explication: "Il les embarque, imbriquées."
-    phrase: "Le jar exécutable contient les dépendances à plat"
+    phrase: "Chercher les dépendances à plat : elles sont dans `BOOT-INF/lib`."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ java -jar app.jar
 
 ## Pièges courants
 
-- Le jar exécutable contient les dépendances à plat
-- Il faut décompresser le jar pour le lancer
+- Chercher les dépendances à plat : elles sont dans `BOOT-INF/lib`.
+- Décompresser le jar pour le lancer : `java -jar` suffit.
 
 ## À retenir
 

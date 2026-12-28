@@ -14,7 +14,7 @@ defis:
   - affirmation: "Then prépare les données avant le test."
     reponse: faux
     explication: "Ce rôle revient à Given."
-    phrase: "Then exécute l'action à tester."
+    phrase: "Given prépare, When agit"
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ void virementDebiteLeCompte() {
 
 ## Pièges courants
 
-- Then exécute l'action à tester.
-- Then ne sert qu'avec Mockito.
+- Y lancer l'action : elle va dans `When`, `Then` vérifie.
+- Tout vérifier d'un coup : on ne sait plus ce qui a échoué.
 
 ## À retenir
 

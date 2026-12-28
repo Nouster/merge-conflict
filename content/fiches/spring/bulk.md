@@ -14,7 +14,7 @@ defis:
   - affirmation: "Écrire ligne par ligne est toujours plus rapide qu'un lot."
     reponse: faux
     explication: "Les lots réduisent les allers-retours."
-    phrase: "Le lot est toujours plus lent"
+    phrase: "Appeler `save` ligne par ligne sur un gros volume : c'est bien plus lent qu'un lot."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ spring.jpa.properties.hibernate.jdbc.batch_size=50 # 50 insertions par lot
 
 ## Pièges courants
 
-- Le lot est toujours plus lent
-- Il faut un appel à save par ligne
+- Appeler `save` ligne par ligne sur un gros volume : c'est bien plus lent qu'un lot.
+- Faire un lot trop gros : il occupe beaucoup de mémoire d'un coup.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un logger précis ignore toujours le root."
     reponse: faux
     explication: "Un logger précis peut au contraire surcharger le root."
-    phrase: "Le root règle toutes les applis Java du système."
+    phrase: "Surchargé par un logger plus précis"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ logging.level.root=WARN
 
 ## Pièges courants
 
-- Le root règle toutes les applis Java du système.
-- Le root est forcément en DEBUG.
+- Croire qu'il règle toute la machine : il ne concerne que cette application.
+- Le passer en `DEBUG` : les logs utiles se noient dans la masse.
 
 ## À retenir
 

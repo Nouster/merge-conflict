@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un getter doit toujours modifier la valeur de l'attribut."
     reponse: faux
     explication: "Il se contente de renvoyer la valeur."
-    phrase: "Un getter modifie l'attribut"
+    phrase: "Y modifier l'attribut : un getter doit seulement lire."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public String getNom() {
 
 ## Pièges courants
 
-- Un getter modifie l'attribut
-- Un getter doit toujours avoir un setter
+- Y modifier l'attribut : un getter doit seulement lire.
+- Créer un setter pour chaque getter : un champ peut rester en lecture seule.
 
 ## À retenir
 

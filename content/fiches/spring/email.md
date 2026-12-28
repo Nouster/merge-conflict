@@ -14,7 +14,7 @@ defis:
   - affirmation: "@Email prouve que la boîte existe."
     reponse: faux
     explication: "Il contrôle seulement la forme."
-    phrase: "@Email confirme que l'adresse est réelle."
+    phrase: "Croire que `@Email` prouve que l'adresse existe : elle ne vérifie que la forme."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public class Inscription {
 
 ## Pièges courants
 
-- @Email confirme que l'adresse est réelle.
-- @Email envoie un mail de test.
+- Croire que `@Email` prouve que l'adresse existe : elle ne vérifie que la forme.
+- Oublier l'e-mail de confirmation : c'est le seul moyen de vérifier l'adresse.
 
 ## À retenir
 

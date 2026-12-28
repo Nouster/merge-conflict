@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un filtre est forcément un intercepteur Spring MVC."
     reponse: faux
     explication: "Un intercepteur appartient à Spring MVC, le filtre au Servlet."
-    phrase: "Un filtre est un intercepteur Spring MVC."
+    phrase: "Le confondre avec un intercepteur Spring MVC : le filtre agit avant le `DispatcherServlet`."
 ---
 
 ## Définition
@@ -38,8 +38,8 @@ public class LogFiltre implements Filter {
 
 ## Pièges courants
 
-- Un filtre est un intercepteur Spring MVC.
-- Un filtre ne peut pas modifier la requête.
+- Le confondre avec un intercepteur Spring MVC : le filtre agit avant le `DispatcherServlet`.
+- Oublier `chain.doFilter` : la requête n'arrive jamais au contrôleur.
 
 ## À retenir
 

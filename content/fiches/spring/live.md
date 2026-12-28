@@ -14,7 +14,7 @@ defis:
   - affirmation: "LiveReload relance le serveur Java à chaque modification."
     reponse: faux
     explication: "Il rafraîchit le navigateur, sans relancer le serveur."
-    phrase: "Il faut relancer le serveur à chaque fois"
+    phrase: "Oublier l'extension du navigateur : la page ne se rafraîchit pas toute seule."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ spring.devtools.livereload.enabled=true # rechargement du navigateur
 
 ## Pièges courants
 
-- Il faut relancer le serveur à chaque fois
-- Il ne marche qu'en production
+- Oublier l'extension du navigateur : la page ne se rafraîchit pas toute seule.
+- L'attendre en production : DevTools y est désactivé.
 
 ## À retenir
 

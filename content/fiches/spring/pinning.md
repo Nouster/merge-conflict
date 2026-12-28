@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un BOM interdit de déclarer une version explicitement."
     reponse: faux
     explication: "On peut surcharger une version ponctuellement."
-    phrase: "Figer une version ne pose jamais de problème"
+    phrase: "Figer une version et l'oublier : les correctifs de sécurité n'arrivent plus."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ Fixer une **version précise** d'une dépendance au lieu de la laisser à la ges
 
 ## Pièges courants
 
-- Figer une version ne pose jamais de problème
-- Le BOM interdit toute version explicite
+- Figer une version et l'oublier : les correctifs de sécurité n'arrivent plus.
+- Choisir une version non prévue par le BOM : elle peut être incompatible avec le reste.
 
 ## À retenir
 

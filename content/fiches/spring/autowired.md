@@ -38,7 +38,7 @@ class Facture {
 ## Pièges courants
 
 - Oublier que la classe doit elle-même être un bean : sinon rien n'est injecté.
-- Chercher du `new Horloge()` à côté : le champ reste alors écrasé ou inutile.
+- Créer l'objet soi-même avec `new` : Spring n'y injecte rien.
 
 ## À retenir
 

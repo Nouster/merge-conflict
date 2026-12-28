@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une méthode void doit obligatoirement retourner une valeur."
     reponse: faux
     explication: "void signifie justement qu'elle ne retourne rien."
-    phrase: "En Java, une méthode peut exister hors de toute classe"
+    phrase: "Vouloir utiliser le résultat d'une méthode `void` : elle n'en renvoie pas."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class Calcul {
 
 ## Pièges courants
 
-- En Java, une méthode peut exister hors de toute classe
-- Une méthode void doit renvoyer une valeur
+- L'écrire hors d'une classe : en Java, elle doit appartenir à un type.
+- Vouloir utiliser le résultat d'une méthode `void` : elle n'en renvoie pas.
 
 ## À retenir
 

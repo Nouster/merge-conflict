@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un contrat concerne uniquement le schéma de la base."
     reponse: faux
     explication: "Il décrit les échanges entre services."
-    phrase: "Un contrat remplace les tests d'intégration"
+    phrase: "Croire qu'il remplace tous les tests : il ne vérifie que l'échange entre deux services."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ testImplementation 'org.springframework.cloud:spring-cloud-starter-contract-veri
 
 ## Pièges courants
 
-- Un contrat remplace les tests d'intégration
-- Le contrat ne concerne que la base de données
+- Croire qu'il remplace tous les tests : il ne vérifie que l'échange entre deux services.
+- Changer l'API sans changer le contrat : le test du fournisseur échoue.
 
 ## À retenir
 

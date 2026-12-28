@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le payload contient forcément les en-têtes HTTP."
     reponse: faux
     explication: "Les en-têtes sont séparés du payload."
-    phrase: "Le payload inclut toujours les en-têtes"
+    phrase: "Y compter les en-têtes : la charge utile est le contenu seul."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ Comme le contenu d'un colis, par opposition à l'étiquette qui indique l'adress
 
 ## Pièges courants
 
-- Le payload inclut toujours les en-têtes
-- Un payload doit être du texte brut
+- Y compter les en-têtes : la charge utile est le contenu seul.
+- Envoyer un contenu énorme : le serveur peut répondre 413.
 
 ## À retenir
 

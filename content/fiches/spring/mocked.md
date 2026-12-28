@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un bean remplacé reste celui de production dans le contexte."
     reponse: faux
     explication: "Il est remplacé par un double dans le contexte de test."
-    phrase: "Un objet mocké exécute le vrai code"
+    phrase: "Le bean réel est remplacé uniquement dans le test"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ private ClientRepository repo; // remplacé dans le contexte Spring
 
 ## Pièges courants
 
-- Un objet mocké exécute le vrai code
-- @MockBean reste recommandé en Boot 3.4
+- Croire qu'il exécute le vrai code : sans consigne, il renvoie `null`, `0` ou une liste vide.
+- Garder `@MockBean` : depuis Boot 3.4, `@MockitoBean` la remplace.
 
 ## À retenir
 

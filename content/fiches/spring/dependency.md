@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une dépendance doit être copiée à la main dans src/main/java."
     reponse: faux
     explication: "Maven la télécharge depuis un dépôt."
-    phrase: "Une dépendance est copiée dans le code source"
+    phrase: "Croire qu'elle est copiée dans le code source : elle est téléchargée et ajoutée au classpath."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ Comme une liste de courses : on note ce qu'il faut, le magasin fournit.
 
 ## Pièges courants
 
-- Une dépendance est copiée dans le code source
-- Il faut toujours écrire la version, même avec le parent Spring Boot
+- Croire qu'elle est copiée dans le code source : elle est téléchargée et ajoutée au classpath.
+- Écrire toutes les versions à la main : le parent Spring Boot en gère déjà beaucoup.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Chaque service génère un traceId indépendant pour une même requête."
     reponse: faux
     explication: "Le traceId est propagé, pas recréé à chaque service."
-    phrase: "traceId est propre à chaque service"
+    phrase: "Un même traceId suit une requête entre services"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ logging.pattern.level=%5p [%X{traceId:-}] %m%n
 
 ## Pièges courants
 
-- traceId est propre à chaque service
-- Il est identique pour toutes les requêtes
+- Croire que chaque service a le sien : il est commun à toute la requête.
+- Le confondre avec le `spanId` : celui-ci désigne une seule étape.
 
 ## À retenir
 

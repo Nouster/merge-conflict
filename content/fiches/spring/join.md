@@ -14,7 +14,7 @@ defis:
   - affirmation: "JOIN ne peut relier que deux tables identiques."
     reponse: faux
     explication: "Les deux tables peuvent avoir des structures différentes."
-    phrase: "JOIN duplique la table entière."
+    phrase: "Relie deux tables"
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ JOIN commande o ON o.client_id = c.id;
 
 ## Pièges courants
 
-- JOIN duplique la table entière.
-- JOIN n'existe qu'en JPQL.
+- Oublier la condition `ON` : chaque ligne est combinée avec toutes les autres.
+- Croire que `JOIN` n'existe qu'en JPQL : il vient de SQL.
 
 ## À retenir
 

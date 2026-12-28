@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un Selector crée un thread dédié pour chaque connexion."
     reponse: faux
     explication: "Il évite justement ce modèle en multiplexant les canaux."
-    phrase: "Un selector crée un thread par canal"
+    phrase: "Un thread peut surveiller beaucoup de canaux"
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public void boucle() throws IOException {
 
 ## Pièges courants
 
-- Un selector crée un thread par canal
-- Un selector lit les données à la place du canal
+- Croire qu'il faut un thread par canal : un seul en surveille beaucoup.
+- Oublier de retirer la clé traitée : le même événement revient.
 
 ## À retenir
 

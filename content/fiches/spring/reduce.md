@@ -14,7 +14,7 @@ defis:
   - affirmation: "reduce renvoie toujours une liste de même taille."
     reponse: faux
     explication: "Il réduit à une seule valeur."
-    phrase: "reduce renvoie une liste filtrée"
+    phrase: "En attendre une liste : `reduce` produit une seule valeur."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo(List<Integer> notes) {
 
 ## Pièges courants
 
-- reduce renvoie une liste filtrée
-- reduce ne sert qu'aux nombres
+- En attendre une liste : `reduce` produit une seule valeur.
+- Se tromper de valeur de départ : `0` pour une somme, `1` pour un produit.
 
 ## À retenir
 

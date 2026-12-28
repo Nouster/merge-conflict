@@ -14,7 +14,7 @@ defis:
   - affirmation: "YAML utilise des tabulations pour structurer les clés."
     reponse: faux
     explication: "YAML interdit les tabulations pour l'indentation."
-    phrase: "YAML accepte les tabulations pour indenter"
+    phrase: "Indenter avec une tabulation : YAML la refuse."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ spring:
 
 ## Pièges courants
 
-- YAML accepte les tabulations pour indenter
-- Les valeurs doivent toujours être entre guillemets
+- Indenter avec une tabulation : YAML la refuse.
+- Oublier les guillemets autour de `no` ou `08` : la valeur peut être mal comprise.
 
 ## À retenir
 

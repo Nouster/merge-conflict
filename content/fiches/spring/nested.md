@@ -14,7 +14,7 @@ defis:
   - affirmation: "NESTED ouvre toujours une transaction indépendante."
     reponse: faux
     explication: "C'est le rôle de REQUIRES_NEW."
-    phrase: "NESTED lance toujours une transaction indépendante."
+    phrase: "Le confondre avec `REQUIRES_NEW` : `NESTED` reste dans la transaction parente."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class Commande {
 
 ## Pièges courants
 
-- NESTED lance toujours une transaction indépendante.
-- NESTED ne fonctionne que sans transaction parente.
+- Le confondre avec `REQUIRES_NEW` : `NESTED` reste dans la transaction parente.
+- Croire son résultat définitif : si la parente est annulée, il l'est aussi.
 
 ## À retenir
 

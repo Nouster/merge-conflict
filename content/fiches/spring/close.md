@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une ressource se libère toute seule dès qu'on ne la référence plus."
     reponse: faux
     explication: "Java n'attend pas la fin de la référence pour fermer."
-    phrase: "Oublier de fermer une ressource fuit des connexions."
+    phrase: "Oublier de fermer une ressource : les connexions finissent par manquer."
 ---
 
 ## Définition
@@ -35,7 +35,7 @@ try (InputStream flux = new FileInputStream("data.txt")) {
 
 ## Pièges courants
 
-- Oublier de fermer une ressource fuit des connexions.
+- Oublier de fermer une ressource : les connexions finissent par manquer.
 - Une ressource fermée ne peut plus être lue.
 
 ## À retenir

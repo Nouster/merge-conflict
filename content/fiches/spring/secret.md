@@ -14,7 +14,7 @@ defis:
   - affirmation: "Spring chiffre automatiquement les mots de passe du YAML."
     reponse: faux
     explication: "Il faut le faire soi-même ou via un coffre."
-    phrase: "Mettre le mot de passe dans application.yml est sans risque si le dépôt est privé."
+    phrase: "Croire que Spring le chiffre : le fichier reste en clair."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ spring:
 
 ## Pièges courants
 
-- Mettre le mot de passe dans application.yml est sans risque si le dépôt est privé.
-- Spring chiffre tout seul les secrets du YAML.
+- Mettre le mot de passe dans `application.yml`, même en dépôt privé : l'historique Git le garde.
+- Croire que Spring le chiffre : le fichier reste en clair.
 
 ## À retenir
 

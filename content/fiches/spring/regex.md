@@ -14,7 +14,7 @@ defis:
   - affirmation: "find() exige que toute la chaîne corresponde au motif."
     reponse: faux
     explication: "C'est matches() qui impose la correspondance totale."
-    phrase: "Une regex se compare avec equals"
+    phrase: "matches() exige que tout le texte corresponde"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ public boolean valide(String s) { return MOTIF.matcher(s).matches(); }
 
 ## Pièges courants
 
-- Une regex se compare avec equals
-- \d et d sont équivalents
+- Comparer avec `equals` : il cherche le texte exact, pas le motif.
+- Écrire `\d` dans une chaîne Java : il faut doubler la barre, `\\d`.
 
 ## À retenir
 

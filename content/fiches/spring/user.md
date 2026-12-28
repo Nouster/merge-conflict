@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un utilisateur n'a jamais de rôle."
     reponse: faux
     explication: "Les rôles servent justement à fixer ses droits."
-    phrase: "Un utilisateur est forcément administrateur."
+    phrase: "Donner tous les droits à chacun : un compte ne doit avoir que l'utile."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public class Utilisateur {
 
 ## Pièges courants
 
-- Un utilisateur est forcément administrateur.
-- Un utilisateur se gère uniquement en SQL.
+- Donner tous les droits à chacun : un compte ne doit avoir que l'utile.
+- Garder son mot de passe en clair : il faut le hacher.
 
 ## À retenir
 

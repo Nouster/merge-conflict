@@ -14,7 +14,7 @@ defis:
   - affirmation: "HTTPS fonctionne sans aucun certificat ni clé."
     reponse: faux
     explication: "Un certificat est nécessaire côté serveur."
-    phrase: "Un keystore contient les mots de passe en clair"
+    phrase: "Laisser le certificat expirer : les clients refusent la connexion HTTPS."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ server.ssl.key-store-type=PKCS12
 
 ## Pièges courants
 
-- Un keystore contient les mots de passe en clair
-- Le HTTPS n'a pas besoin de certificat
+- Le mettre dans Git : il contient la clé privée.
+- Laisser le certificat expirer : les clients refusent la connexion HTTPS.
 
 ## À retenir
 

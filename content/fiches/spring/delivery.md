@@ -14,7 +14,7 @@ defis:
   - affirmation: "Exactly-once est toujours gratuit en performance."
     reponse: faux
     explication: "Il coûte plus de ressources."
-    phrase: "Exactly-once est gratuit"
+    phrase: "Croire « exactement une fois » gratuit : cette garantie coûte en débit et en complexité."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ exactly-once : une seule fois, plus coûteux
 
 ## Pièges courants
 
-- Exactly-once est gratuit
-- At-least-once ne duplique jamais
+- Croire « exactement une fois » gratuit : cette garantie coûte en débit et en complexité.
+- Oublier les doublons avec « au moins une fois » : le traitement doit les supporter.
 
 ## À retenir
 

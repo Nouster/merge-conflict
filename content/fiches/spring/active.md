@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un profil est actif dès qu'il existe dans le projet."
     reponse: faux
     explication: "Il faut le déclarer, sinon il reste inactif."
-    phrase: "Tous les profils existants sont actifs par défaut."
+    phrase: "Un profil actif charge son fichier de config."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ spring.profiles.active=dev,local
 
 ## Pièges courants
 
-- Tous les profils existants sont actifs par défaut.
-- Un profil actif remplace tout le fichier application.properties.
+- Croire que tous les profils sont actifs : sans réglage, seul `default` l'est.
+- Croire qu'un profil remplace tout `application.properties` : il ne change que les clés qu'il redéfinit.
 
 ## À retenir
 

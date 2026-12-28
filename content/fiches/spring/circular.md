@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une dépendance circulaire est acceptée par défaut depuis Spring Boot 2.6."
     reponse: faux
     explication: "Spring Boot 2.6 l'interdit par défaut."
-    phrase: "Une dépendance en boucle fonctionne toujours"
+    phrase: "Compter sur Spring pour la résoudre : depuis Boot 2.6, le démarrage échoue."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class ServiceA {
 
 ## Pièges courants
 
-- Une dépendance en boucle fonctionne toujours
-- Il suffit d'ajouter @Lazy pour tout accepter
+- Compter sur Spring pour la résoudre : depuis Boot 2.6, le démarrage échoue.
+- Poser `@Lazy` pour passer : cela cache un découpage à revoir.
 
 ## À retenir
 

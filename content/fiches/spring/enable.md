@@ -14,7 +14,7 @@ defis:
   - affirmation: "@EnableAsync doit être placé sur chaque méthode."
     reponse: faux
     explication: "Il se place sur une classe de configuration."
-    phrase: "@Async suffit sans l'activation"
+    phrase: "Répéter l'annotation sur chaque méthode : une seule suffit, sur une classe de configuration."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public class AppConfig { }
 
 ## Pièges courants
 
-- @Async suffit sans l'activation
-- Il faut @Enable sur chaque méthode
+- Mettre `@Async` sans `@EnableAsync` : la méthode reste synchrone.
+- Répéter l'annotation sur chaque méthode : une seule suffit, sur une classe de configuration.
 
 ## À retenir
 

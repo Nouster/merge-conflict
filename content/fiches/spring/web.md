@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le starter web ne contient aucune dépendance Spring."
     reponse: faux
     explication: "Il regroupe Spring MVC et Tomcat."
-    phrase: "Le starter web est un serveur séparé à installer"
+    phrase: "Un starter regroupe des dépendances compatibles"
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ Un kit de démarrage qui fournit tout le nécessaire d'un coup.
 
 ## Pièges courants
 
-- Le starter web est un serveur séparé à installer
-- Il faut ajouter Tomcat à la main en plus
+- Installer un serveur à part : le starter embarque Tomcat.
+- Ajouter aussi Tomcat à la main : il est déjà là.
 
 ## À retenir
 

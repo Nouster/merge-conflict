@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un long est un type sur 16 bits."
     reponse: faux
     explication: "Il est sur 64 bits, plus large que int."
-    phrase: "Un long ne se mélange pas avec un int sans conversion explicite."
+    phrase: "Ranger un `long` dans un `int` : il faut une conversion, et le nombre peut être faussé."
 ---
 
 ## Définition
@@ -33,7 +33,7 @@ long id = 42L; // suffixe L pour un littéral long
 
 ## Pièges courants
 
-- Un long ne se mélange pas avec un int sans conversion explicite.
+- Ranger un `long` dans un `int` : il faut une conversion, et le nombre peut être faussé.
 - Le suffixe L est obligatoire au-delà de la capacité d'un int.
 
 ## À retenir

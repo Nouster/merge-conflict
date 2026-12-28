@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un setter renvoie toujours la valeur de l'attribut."
     reponse: faux
     explication: "C'est le rôle du getter."
-    phrase: "Un setter lit la valeur"
+    phrase: "Le confondre avec le getter : le setter modifie la valeur."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public void setNom(String nom) {
 
 ## Pièges courants
 
-- Un setter lit la valeur
-- Un setter est obligatoire en Java
+- Le confondre avec le getter : le setter modifie la valeur.
+- En créer pour chaque champ : l'objet devient modifiable partout.
 
 ## À retenir
 

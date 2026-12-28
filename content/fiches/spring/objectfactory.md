@@ -14,7 +14,7 @@ defis:
   - affirmation: "getObject() renvoie toujours la même instance."
     reponse: faux
     explication: "Pour un prototype, chaque appel crée une instance."
-    phrase: "ObjectFactory est un bean singleton comme les autres."
+    phrase: "Appeler `getObject()` une seule fois et garder le résultat : on perd le bean de la requête suivante."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class Panier {
 
 ## Pièges courants
 
-- ObjectFactory est un bean singleton comme les autres.
-- getObject() renvoie toujours la même instance.
+- La confondre avec le bean lui-même : elle le fournit à la demande.
+- Appeler `getObject()` une seule fois et garder le résultat : on perd le bean de la requête suivante.
 
 ## À retenir
 

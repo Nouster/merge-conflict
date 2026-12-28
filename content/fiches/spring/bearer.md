@@ -14,7 +14,7 @@ defis:
   - affirmation: "Bearer désigne un cookie de session stocké par le serveur."
     reponse: faux
     explication: "Il désigne un jeton envoyé dans l'en-tête Authorization."
-    phrase: "Bearer est un nom d'utilisateur"
+    phrase: "Mettre le jeton dans l'URL : il finit dans les journaux, sa place est l'en-tête `Authorization`."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiJ9
 
 ## Pièges courants
 
-- Bearer est un nom d'utilisateur
-- Le jeton remplace l'URL de la requête
+- Prendre `Bearer` pour un nom d'utilisateur : ce mot annonce le type de jeton.
+- Mettre le jeton dans l'URL : il finit dans les journaux, sa place est l'en-tête `Authorization`.
 
 ## À retenir
 

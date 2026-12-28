@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un spy ignore toujours le code réel de l'objet."
     reponse: faux
     explication: "Il l'appelle sauf si une méthode a été remplacée."
-    phrase: "Un spy est un mock vide"
+    phrase: "Le confondre avec un mock : le spy exécute le vrai code par défaut."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ private List<String> noms = new ArrayList<>(); // vrai objet, observé
 
 ## Pièges courants
 
-- Un spy est un mock vide
-- Un spy ne peut jamais être vérifié
+- Le confondre avec un mock : le spy exécute le vrai code par défaut.
+- Programmer un spy avec `when(…)` : la vraie méthode est appelée, préférer `doReturn(…)`.
 
 ## À retenir
 

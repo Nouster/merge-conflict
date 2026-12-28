@@ -14,7 +14,7 @@ defis:
   - affirmation: "defer calcule la valeur une seule fois, à la création."
     reponse: faux
     explication: "Elle est recalculée à chaque abonnement."
-    phrase: "defer exécute le code tout de suite"
+    phrase: "Valeur recalculée à chaque abonné"
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo() {
 
 ## Pièges courants
 
-- defer exécute le code tout de suite
-- defer met le flux en cache
+- Croire que le code s'exécute tout de suite : il attend l'abonnement.
+- Le confondre avec un cache : le code est rejoué pour chaque abonné.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un sink recrée automatiquement les données d'une base."
     reponse: faux
     explication: "Il n'émet que ce que le code lui envoie."
-    phrase: "Un sink est un Flux comme un autre"
+    phrase: "Le confondre avec le flux : on émet dans le sink, on s'abonne à `asFlux()`."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ void demo() {
 
 ## Pièges courants
 
-- Un sink est un Flux comme un autre
-- Il reçoit automatiquement les données du réseau
+- Le confondre avec le flux : on émet dans le sink, on s'abonne à `asFlux()`.
+- Oublier d'émettre : rien ne sort tout seul.
 
 ## À retenir
 

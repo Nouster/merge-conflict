@@ -14,7 +14,7 @@ defis:
   - affirmation: "Les champs d'audit doivent être remplis à la main."
     reponse: faux
     explication: "Spring Data les remplit automatiquement."
-    phrase: "Il faut écrire la date à la main à chaque sauvegarde"
+    phrase: "Écrire la date à la main à chaque sauvegarde : Spring Data la remplit."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ private String creePar;
 
 ## Pièges courants
 
-- Il faut écrire la date à la main à chaque sauvegarde
-- L'audit ne concerne que les suppressions
+- Écrire la date à la main à chaque sauvegarde : Spring Data la remplit.
+- Oublier `@EnableJpaAuditing` : les champs restent vides.
 
 ## À retenir
 

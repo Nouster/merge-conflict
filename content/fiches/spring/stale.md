@@ -14,7 +14,7 @@ defis:
   - affirmation: "stale signifie que l'entrée a été supprimée du serveur."
     reponse: faux
     explication: "Il désigne une donnée périmée encore disponible."
-    phrase: "La donnée périmée n'est jamais servie"
+    phrase: "Croire qu'elle n'est jamais servie : elle l'est, le temps de la rafraîchir."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ Cache-Control: max-age=60, stale-while-revalidate=30
 
 ## Pièges courants
 
-- La donnée périmée n'est jamais servie
-- stale signifie supprimé
+- Croire qu'elle n'est jamais servie : elle l'est, le temps de la rafraîchir.
+- L'accepter partout : un prix ou un solde doit être à jour.
 
 ## À retenir
 

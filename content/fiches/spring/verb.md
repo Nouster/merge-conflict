@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le verbe DELETE sert à créer une nouvelle ressource."
     reponse: faux
     explication: "DELETE supprime une ressource, POST la crée."
-    phrase: "Un verbe HTTP est un chemin"
+    phrase: "Tout faire en `POST` : on perd le sens de `GET`, `PUT` et `DELETE`."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ curl -X DELETE http://localhost:8080/chats/3 # verbe HTTP
 
 ## Pièges courants
 
-- Un verbe HTTP est un chemin
-- Un verbe HTTP ne change jamais
+- Le mettre dans l'adresse : `POST /chats`, pas `/creerChat`.
+- Tout faire en `POST` : on perd le sens de `GET`, `PUT` et `DELETE`.
 
 ## À retenir
 

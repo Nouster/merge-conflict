@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une propriété liée est relue à chaque requête."
     reponse: faux
     explication: "La liaison se fait une fois, au démarrage."
-    phrase: "La liaison se refait à chaque appel de méthode"
+    phrase: "Croire que la liaison se refait à chaque appel : elle a lieu une fois, au démarrage."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public class AppProps {
 
 ## Pièges courants
 
-- La liaison se refait à chaque appel de méthode
-- Une propriété absente fait toujours planter le démarrage
+- Croire que la liaison se refait à chaque appel : elle a lieu une fois, au démarrage.
+- Croire qu'une propriété absente bloque le démarrage : le champ garde sa valeur par défaut, sauf contrainte.
 
 ## À retenir
 

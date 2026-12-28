@@ -14,7 +14,7 @@ defis:
   - affirmation: "PUT ne modifie qu'un champ, sans remplacer le reste."
     reponse: faux
     explication: "PUT remplace la ressource entière."
-    phrase: "PUT ne modifie qu'un champ"
+    phrase: "L'utiliser pour un seul champ : `PUT` remplace toute la ressource, `PATCH` en modifie une partie."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ curl -X PUT http://localhost:8080/chats/3 -d '{"nom":"Tom"}' # remplace la resso
 
 ## Pièges courants
 
-- PUT ne modifie qu'un champ
-- PUT crée toujours une nouvelle ressource
+- L'utiliser pour un seul champ : `PUT` remplace toute la ressource, `PATCH` en modifie une partie.
+- Oublier des champs dans le corps : ils peuvent être vidés.
 
 ## À retenir
 

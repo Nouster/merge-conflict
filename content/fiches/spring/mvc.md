@@ -14,7 +14,7 @@ defis:
   - affirmation: "Dans MVC, le modèle s'occupe de l'affichage."
     reponse: faux
     explication: "L'affichage relève de la vue."
-    phrase: "Un contrôleur renvoie toujours du JSON"
+    phrase: "Mettre la logique métier dans la vue : elle ne doit qu'afficher."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class ClientController {
 
 ## Pièges courants
 
-- Un contrôleur renvoie toujours du JSON
-- La vue doit contenir la logique métier
+- Croire qu'un contrôleur renvoie toujours du JSON : il peut renvoyer une vue HTML.
+- Mettre la logique métier dans la vue : elle ne doit qu'afficher.
 
 ## À retenir
 

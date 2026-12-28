@@ -14,7 +14,7 @@ defis:
   - affirmation: "SAML utilise des JSON Web Tokens."
     reponse: faux
     explication: "Il utilise des assertions XML, pas des JWT."
-    phrase: "SAML est un format JSON."
+    phrase: "Le croire en JSON : ses messages sont en XML."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ Comme une carte d'identité officielle délivrée par un organisme auquel l'appl
 
 ## Pièges courants
 
-- SAML est un format JSON.
-- SAML sert seulement à autoriser les appels d'API.
+- Le croire en JSON : ses messages sont en XML.
+- Le confondre avec OAuth2 : SAML sert d'abord à prouver l'identité.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "DevTools relance la JVM à chaque requête HTTP."
     reponse: faux
     explication: "Il se déclenche sur changement de fichier, pas sur requête."
-    phrase: "Il redémarre aussi l'application en production."
+    phrase: "Le chercher en production : DevTools y est désactivé."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ spring.devtools.restart.enabled=false
 
 ## Pièges courants
 
-- Il redémarre aussi l'application en production.
-- Il recompile le code source à chaque requête HTTP.
+- Le chercher en production : DevTools y est désactivé.
+- Croire qu'il compile : il attend que l'IDE ou Maven produise les nouvelles classes.
 
 ## À retenir
 

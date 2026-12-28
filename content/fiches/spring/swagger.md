@@ -14,7 +14,7 @@ defis:
   - affirmation: "Swagger UI est le format de la spécification OpenAPI."
     reponse: faux
     explication: "OpenAPI est le format, Swagger UI l'affiche."
-    phrase: "Swagger UI est le format de l'API"
+    phrase: "Confondre Swagger UI et OpenAPI : l'une est la page, l'autre le format décrit."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ springdoc.swagger-ui.path=/docs
 
 ## Pièges courants
 
-- Swagger UI est le format de l'API
-- Swagger UI remplace le code du contrôleur
+- Confondre Swagger UI et OpenAPI : l'une est la page, l'autre le format décrit.
+- La laisser ouverte en production : elle montre toute l'API.
 
 ## À retenir
 

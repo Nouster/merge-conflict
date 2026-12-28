@@ -14,7 +14,7 @@ defis:
   - affirmation: "onError est appelée à chaque élément reçu."
     reponse: faux
     explication: "Elle n'est appelée qu'en cas d'erreur."
-    phrase: "onError permet de reprendre la lecture du flux"
+    phrase: "Attendre d'autres éléments ensuite : une erreur termine le flux."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public void onError(Throwable e) {
 
 ## Pièges courants
 
-- onError permet de reprendre la lecture du flux
-- onError est appelée à chaque élément
+- Attendre d'autres éléments ensuite : une erreur termine le flux.
+- Oublier de la traiter : l'erreur n'est que journalisée, ou perdue.
 
 ## À retenir
 

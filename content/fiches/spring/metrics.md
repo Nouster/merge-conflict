@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une mesure est un texte d'erreur."
     reponse: faux
     explication: "C'est une valeur numérique."
-    phrase: "Une mesure est un message de log."
+    phrase: "Les confondre avec les logs : une métrique est un nombre, un log est un message."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ management.endpoints.web.exposure.include=metrics
 
 ## Pièges courants
 
-- Une mesure est un message de log.
-- Les mesures ne servent qu'en phase de test.
+- Les confondre avec les logs : une métrique est un nombre, un log est un message.
+- Les réserver aux tests : elles servent surtout en production.
 
 ## À retenir
 

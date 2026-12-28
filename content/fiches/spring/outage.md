@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une panne ne peut jamais être détectée par l'application."
     reponse: faux
     explication: "Une exception ou un timeout la signale."
-    phrase: "Une panne ralentit toujours le service"
+    phrase: "Croire qu'un timeout suffit : il faut aussi prévoir une réponse de secours."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ java.net.ConnectException: Connection refused
 
 ## Pièges courants
 
-- Une panne ralentit toujours le service
-- Un timeout suffit toujours à répondre
+- Compter seulement les arrêts complets : un service très lent est aussi inutilisable.
+- Croire qu'un timeout suffit : il faut aussi prévoir une réponse de secours.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "String.matches renvoie vrai si le motif apparaît n'importe où."
     reponse: faux
     explication: "Il faut une correspondance totale."
-    phrase: "matches cherche le motif n'importe où"
+    phrase: "Chercher un morceau de texte avec `matches` : tout le texte doit correspondre, sinon utiliser `find`."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo(String saisie) {
 
 ## Pièges courants
 
-- matches cherche le motif n'importe où
-- matches renvoie le premier résultat trouvé
+- Chercher un morceau de texte avec `matches` : tout le texte doit correspondre, sinon utiliser `find`.
+- En attendre le texte trouvé : la méthode renvoie `true` ou `false`.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un aspect modifie le code source des méthodes ciblées."
     reponse: faux
     explication: "Il est appliqué à l'exécution via un proxy."
-    phrase: "Un aspect remplace l'héritage."
+    phrase: "Croire qu'il modifie le code source : Spring passe par un proxy."
 ---
 
 ## Définition
@@ -38,8 +38,8 @@ public class Journal {
 
 ## Pièges courants
 
-- Un aspect remplace l'héritage.
-- Un aspect modifie le code source des classes ciblées.
+- Y mettre de la logique métier : un aspect sert aux besoins communs, comme les logs.
+- Croire qu'il modifie le code source : Spring passe par un proxy.
 
 ## À retenir
 

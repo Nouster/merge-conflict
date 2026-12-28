@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un appender ne peut écrire que dans un fichier."
     reponse: faux
     explication: "Il existe aussi pour la console et le réseau."
-    phrase: "Un appender définit le niveau de log."
+    phrase: "Le confondre avec le niveau de log : l'appender dit où écrire, pas quoi garder."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ Comme la boîte aux lettres qui reçoit le courrier et le range à la bonne adre
 
 ## Pièges courants
 
-- Un appender définit le niveau de log.
-- Il faut un appender par classe Java.
+- Le confondre avec le niveau de log : l'appender dit où écrire, pas quoi garder.
+- En créer un par classe : un même appender sert à toute l'application.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une tâche soumise à un pool bloque toujours l'appelant."
     reponse: faux
     explication: "L'exécution est déléguée au pool."
-    phrase: "La tâche s'exécute dans le thread appelant"
+    phrase: "Croire que l'appelant attend : la tâche s'exécute dans un autre thread."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo(ThreadPoolTaskExecutor pool) {
 
 ## Pièges courants
 
-- La tâche s'exécute dans le thread appelant
-- Une tâche ne peut pas être soumise à un pool
+- Croire que l'appelant attend : la tâche s'exécute dans un autre thread.
+- Ignorer ses erreurs : une exception dans un pool passe facilement inaperçue.
 
 ## À retenir
 

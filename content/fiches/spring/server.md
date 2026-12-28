@@ -14,7 +14,7 @@ defis:
   - affirmation: "Spring Boot exige l'installation d'un serveur Tomcat séparé."
     reponse: faux
     explication: "Tomcat est embarqué par défaut."
-    phrase: "Un serveur est toujours un ordinateur dédié"
+    phrase: "Tomcat est embarqué"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ server:
 
 ## Pièges courants
 
-- Un serveur est toujours un ordinateur dédié
-- Un serveur ne répond qu'une fois
+- Le réduire à une machine : c'est d'abord un programme qui écoute un port.
+- En lancer deux sur le même port : le second échoue.
 
 ## À retenir
 

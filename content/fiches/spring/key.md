@@ -14,7 +14,7 @@ defis:
   - affirmation: "Dans server.port=8081, 8081 est la clé."
     reponse: faux
     explication: "8081 est la valeur ; server.port est la clé."
-    phrase: "La clé doit toujours être en majuscules."
+    phrase: "Confondre clé et valeur : dans `server.port=8081`, la clé est `server.port`."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ server.port=8081
 
 ## Pièges courants
 
-- La clé doit toujours être en majuscules.
-- Une clé s'écrit forcément en camelCase.
+- Confondre clé et valeur : dans `server.port=8081`, la clé est `server.port`.
+- Mélanger les écritures : la forme conseillée est en minuscules avec des tirets.
 
 ## À retenir
 

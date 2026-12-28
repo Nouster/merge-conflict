@@ -14,7 +14,7 @@ defis:
   - affirmation: "CGLIB exige toujours une interface Java."
     reponse: faux
     explication: "C'est le proxy JDK qui en a besoin."
-    phrase: "CGLIB ne marche que sur les interfaces."
+    phrase: "Le confondre avec le proxy JDK : CGLIB crée une sous-classe, sans avoir besoin d'interface."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public class ServiceClient {
 
 ## Pièges courants
 
-- CGLIB ne marche que sur les interfaces.
-- CGLIB modifie le fichier source Java.
+- Le confondre avec le proxy JDK : CGLIB crée une sous-classe, sans avoir besoin d'interface.
+- Marquer la classe ou la méthode `final` : CGLIB ne peut pas la redéfinir.
 
 ## À retenir
 

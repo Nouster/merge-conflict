@@ -14,7 +14,7 @@ defis:
   - affirmation: "Accept décrit le format du corps envoyé par le client."
     reponse: faux
     explication: "C'est Content-Type qui le décrit."
-    phrase: "Accept décrit le corps envoyé par le client."
+    phrase: "Confondre `Accept` et `Content-Type` : le second décrit le corps envoyé."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ Accept: application/json
 
 ## Pièges courants
 
-- Accept décrit le corps envoyé par le client.
-- Accept ne concerne jamais JSON.
+- Confondre `Accept` et `Content-Type` : le second décrit le corps envoyé.
+- Demander un format que le serveur ne sait pas produire : il répond 406.
 
 ## À retenir
 

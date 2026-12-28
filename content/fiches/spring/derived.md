@@ -14,7 +14,7 @@ defis:
   - affirmation: "Il faut écrire le SQL pour toute méthode de repository."
     reponse: faux
     explication: "Pour les cas simples, le nom suffit."
-    phrase: "Le nom de méthode est libre"
+    phrase: "Ajouter `@Query` par réflexe : le nom suffit pour une requête simple."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ interface UserRepository extends JpaRepository<User, Long> {
 
 ## Pièges courants
 
-- Le nom de méthode est libre
-- Il faut toujours ajouter @Query
+- Se tromper dans un nom de champ : l'application refuse de démarrer.
+- Ajouter `@Query` par réflexe : le nom suffit pour une requête simple.
 
 ## À retenir
 

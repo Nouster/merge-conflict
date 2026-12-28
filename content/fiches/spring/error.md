@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une Error Java est un avertissement sans conséquence."
     reponse: faux
     explication: "Elle signale un problème grave."
-    phrase: "Une Error se rattrape comme une Exception"
+    phrase: "Error signale un problème grave"
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public void verifier() {
 
 ## Pièges courants
 
-- Une Error se rattrape comme une Exception
-- Une Error est toujours sans conséquence
+- Attraper une `Error` comme une `Exception` : le programme ne peut en général pas s'en remettre.
+- L'ignorer : `OutOfMemoryError` signale un état grave.
 
 ## À retenir
 

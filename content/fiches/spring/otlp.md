@@ -14,7 +14,7 @@ defis:
   - affirmation: "OTLP stocke les métriques de façon définitive."
     reponse: faux
     explication: "C'est un protocole de transport, pas un stockage."
-    phrase: "OTLP est une base de données"
+    phrase: "Le prendre pour un stockage : c'est un protocole de transport."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ management.otlp.tracing.endpoint=http://localhost:4318/v1/traces
 
 ## Pièges courants
 
-- OTLP est une base de données
-- OTLP remplace obligatoirement Prometheus
+- Le prendre pour un stockage : c'est un protocole de transport.
+- Envoyer sans collecteur en face : les données sont perdues.
 
 ## À retenir
 

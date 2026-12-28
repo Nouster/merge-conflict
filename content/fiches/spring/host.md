@@ -14,7 +14,7 @@ defis:
   - affirmation: "En production, le host doit toujours être localhost."
     reponse: faux
     explication: "C'est l'adresse réelle du serveur."
-    phrase: "Le host contient aussi le port"
+    phrase: "Laisser `localhost` en production : il désigne toujours la machine elle-même."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ spring.data.redis.port=6379
 
 ## Pièges courants
 
-- Le host contient aussi le port
-- Le host est toujours localhost en production
+- Confondre hôte et port : dans `localhost:8080`, l'hôte est `localhost`.
+- Laisser `localhost` en production : il désigne toujours la machine elle-même.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un matcher n'accepte que des valeurs égales à l'attendu."
     reponse: faux
     explication: "Il peut décrire une condition plus large qu'une égalité."
-    phrase: "Un matcher est une simple égalité"
+    phrase: "Un matcher exprime une condition, pas une valeur exacte"
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void test() {
 
 ## Pièges courants
 
-- Un matcher est une simple égalité
-- Un matcher ne peut pas être combiné
+- Écrire une valeur brute à côté d'un matcher : Mockito exige des matchers partout.
+- Mettre `any()` partout : le test n'examine plus les arguments.
 
 ## À retenir
 

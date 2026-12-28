@@ -14,7 +14,7 @@ defis:
   - affirmation: "Create supprime un enregistrement."
     reponse: faux
     explication: "C'est l'opération Delete."
-    phrase: "Create modifie une ligne existante."
+    phrase: "Confondre création et mise à jour : `create` ajoute une ligne, `update` en modifie une."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class ClientDao {
 
 ## Pièges courants
 
-- Create modifie une ligne existante.
-- Create ne se fait qu'en SQL brut.
+- Confondre création et mise à jour : `create` ajoute une ligne, `update` en modifie une.
+- Écrire le SQL à la main : `save` crée la ligne pour nous.
 
 ## À retenir
 

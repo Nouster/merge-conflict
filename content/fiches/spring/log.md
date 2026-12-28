@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un log est une sauvegarde complète de la base de données."
     reponse: faux
     explication: "Un log trace des événements, il ne sauvegarde pas les données."
-    phrase: "Un log n'est utile qu'en cas d'erreur"
+    phrase: "N'écrire que les erreurs : on ne sait plus ce qui s'est passé avant."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ Comme le journal de bord d'un bateau qui note chaque événement.
 
 ## Pièges courants
 
-- Un log n'est utile qu'en cas d'erreur
-- Les logs ne contiennent pas d'heure
+- N'écrire que les erreurs : on ne sait plus ce qui s'est passé avant.
+- Y écrire un mot de passe : il reste dans les fichiers.
 
 ## À retenir
 

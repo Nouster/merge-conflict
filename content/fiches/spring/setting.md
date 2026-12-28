@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un réglage Spring Boot ne peut jamais changer sans recompiler."
     reponse: faux
     explication: "Les réglages externes se modifient sans recompilation."
-    phrase: "Un setting se modifie seulement dans le code"
+    phrase: "L'écrire dans le code : il faut recompiler pour le changer."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ server.port=8080 # réglage du port
 
 ## Pièges courants
 
-- Un setting se modifie seulement dans le code
-- Chaque setting est obligatoire
+- L'écrire dans le code : il faut recompiler pour le changer.
+- Croire qu'il faut tous les remplir : beaucoup ont une valeur par défaut.
 
 ## À retenir
 

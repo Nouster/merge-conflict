@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le domaine doit contenir les contrôleurs HTTP."
     reponse: faux
     explication: "Les contrôleurs sont dans la couche web."
-    phrase: "Le domaine doit contenir les contrôleurs"
+    phrase: "Y mettre les contrôleurs : le domaine ne connaît ni HTTP ni l'affichage."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public class Client {
 
 ## Pièges courants
 
-- Le domaine doit contenir les contrôleurs
-- Une entité JPA n'a pas besoin d'identifiant
+- Y mettre les contrôleurs : le domaine ne connaît ni HTTP ni l'affichage.
+- Oublier `@Id` dans une entité : JPA refuse de démarrer.
 
 ## À retenir
 

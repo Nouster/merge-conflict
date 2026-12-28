@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un appel à toUpperCase modifie la chaîne d'origine."
     reponse: faux
     explication: "Il renvoie une nouvelle chaîne."
-    phrase: "Une String peut être modifiée sur place"
+    phrase: "Croire qu'on la modifie : chaque méthode renvoie un nouveau texte."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ void demo() {
 
 ## Pièges courants
 
-- Une String peut être modifiée sur place
-- == compare toujours le contenu
+- Croire qu'on la modifie : chaque méthode renvoie un nouveau texte.
+- Comparer avec `==` : il faut `equals` pour comparer le contenu.
 
 ## À retenir
 

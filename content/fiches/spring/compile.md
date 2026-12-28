@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le bytecode est directement compris par le processeur."
     reponse: faux
     explication: "Il est interprété par la JVM, pas par le processeur."
-    phrase: "La compilation exécute le programme"
+    phrase: "Prendre le bytecode pour du code machine : c'est la JVM qui l'exécute."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ javac Demo.java # produit Demo.class
 
 ## Pièges courants
 
-- La compilation exécute le programme
-- Le bytecode est du code machine natif
+- Croire que compiler exécute le programme : cela produit seulement des fichiers `.class`.
+- Prendre le bytecode pour du code machine : c'est la JVM qui l'exécute.
 
 ## À retenir
 

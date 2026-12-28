@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une base de données relationnelle ne peut pas être interrogée en SQL."
     reponse: faux
     explication: "Le SQL est justement son langage d'interrogation."
-    phrase: "Une base est un fichier texte"
+    phrase: "Une base structure les données"
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ spring.datasource.url=jdbc:postgresql://localhost:5432/chats
 
 ## Pièges courants
 
-- Une base est un fichier texte
-- Une base n'a pas de tables
+- La réduire à un fichier texte : elle gère aussi les accès simultanés et les transactions.
+- La modifier à la main en production : mieux vaut un script de migration.
 
 ## À retenir
 

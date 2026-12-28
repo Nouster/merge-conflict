@@ -14,7 +14,7 @@ defis:
   - affirmation: "CSRF vole le mot de passe de l'utilisateur."
     reponse: faux
     explication: "Il détourne la session, sans voler de mot de passe."
-    phrase: "CSRF et XSS sont la même attaque"
+    phrase: "Confondre CSRF et XSS : la première abuse de la session, la seconde injecte un script."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ SecurityFilterChain chaine(HttpSecurity http) throws Exception {
 
 ## Pièges courants
 
-- CSRF et XSS sont la même attaque
-- Les requêtes GET sont les plus dangereuses
+- Confondre CSRF et XSS : la première abuse de la session, la seconde injecte un script.
+- Modifier des données avec un `GET` : la protection CSRF ne le couvre pas.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un consumer publie lui-même les messages dans le topic."
     reponse: faux
     explication: "Il lit les messages, le producteur les publie."
-    phrase: "Un consumer publie les messages"
+    phrase: "Le confondre avec le producteur : le consommateur lit, il ne publie pas."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public void recevoir(String message) {
 
 ## Pièges courants
 
-- Un consumer publie les messages
-- Un message est toujours lu par tous les consumers
+- Le confondre avec le producteur : le consommateur lit, il ne publie pas.
+- Croire que tous reçoivent chaque message : dans un même groupe Kafka, un seul le lit.
 
 ## À retenir
 

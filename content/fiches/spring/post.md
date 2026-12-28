@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un POST est toujours sans effet sur le serveur."
     reponse: faux
     explication: "POST sert justement à envoyer des données et créer."
-    phrase: "POST ne modifie jamais rien"
+    phrase: "Croire qu'il ne fait que lire : `POST` crée en général une ressource."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ curl -X POST http://localhost:8080/chats -d '{"nom":"Tom"}' # crée une ressourc
 
 ## Pièges courants
 
-- POST ne modifie jamais rien
-- POST est toujours idempotent
+- Croire qu'il ne fait que lire : `POST` crée en général une ressource.
+- Le renvoyer après un échec : il n'est pas idempotent, la création peut se faire deux fois.
 
 ## À retenir
 

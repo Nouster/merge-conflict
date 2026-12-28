@@ -14,7 +14,7 @@ defis:
   - affirmation: "L'annotation Tag désactive le test pour toujours."
     reponse: faux
     explication: "@Disabled désactive ; Tag sert seulement à filtrer."
-    phrase: "Une étiquette désactive le test"
+    phrase: "Croire qu'une étiquette désactive le test : elle permet seulement de le filtrer."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ void sauvegarde() {
 
 ## Pièges courants
 
-- Une étiquette désactive le test
-- Un test ne peut porter qu'une seule étiquette
+- Croire qu'une étiquette désactive le test : elle permet seulement de le filtrer.
+- N'en mettre qu'une par habitude : un test peut en porter plusieurs.
 
 ## À retenir
 

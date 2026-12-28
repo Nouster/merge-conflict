@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un chart Helm est une image Docker."
     reponse: faux
     explication: "C'est un paquet de manifestes Kubernetes."
-    phrase: "Helm remplace Kubernetes"
+    phrase: "Confondre chart et image Docker : le chart décrit le déploiement, l'image contient l'application."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ helm install app ./mychart --set replicas=3
 
 ## Pièges courants
 
-- Helm remplace Kubernetes
-- Un chart est une image Docker
+- Croire qu'il remplace Kubernetes : il y installe des applications.
+- Confondre chart et image Docker : le chart décrit le déploiement, l'image contient l'application.
 
 ## À retenir
 

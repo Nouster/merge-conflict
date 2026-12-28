@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un counter peut diminuer quand la charge baisse."
     reponse: faux
     explication: "C'est un gauge qui varie dans les deux sens."
-    phrase: "Un counter peut baisser si la charge diminue"
+    phrase: "S'en servir pour une valeur qui baisse : un compteur ne fait que monter, il faut une jauge."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public void commander(MeterRegistry registry) {
 
 ## Pièges courants
 
-- Un counter peut baisser si la charge diminue
-- Un counter sert à mesurer une température
+- S'en servir pour une valeur qui baisse : un compteur ne fait que monter, il faut une jauge.
+- Lire sa valeur brute : c'est sa vitesse d'augmentation qui est utile.
 
 ## À retenir
 

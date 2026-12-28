@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un couplage fort facilite le remplacement d'un composant."
     reponse: faux
     explication: "Il rend au contraire le remplacement difficile."
-    phrase: "Le couplage est toujours bon"
+    phrase: "Vouloir supprimer tout couplage : l'objectif est de le garder faible."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ Couplage faible : elle ne connaît qu'une interface
 
 ## Pièges courants
 
-- Le couplage est toujours bon
-- Le couplage est un bug de syntaxe
+- Lier une classe à une implémentation précise : en changer oblige à la modifier.
+- Vouloir supprimer tout couplage : l'objectif est de le garder faible.
 
 ## À retenir
 

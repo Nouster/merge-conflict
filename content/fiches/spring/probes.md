@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une sonde liveness en échec met le pod en pause sans le redémarrer."
     reponse: faux
     explication: "Un échec liveness conduit à un redémarrage."
-    phrase: "Une sonde liveness teste la base de données"
+    phrase: "Tester la base dans la sonde liveness : une panne de base redémarre l'application pour rien."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ management.endpoint.health.probes.enabled=true
 
 ## Pièges courants
 
-- Une sonde liveness teste la base de données
-- Une sonde readiness redémarre le conteneur
+- Tester la base dans la sonde liveness : une panne de base redémarre l'application pour rien.
+- Confondre les deux : readiness coupe le trafic, liveness redémarre.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "La vue renvoyée est toujours un JSON brut."
     reponse: faux
     explication: "Le JSON passe par @ResponseBody ou @RestController."
-    phrase: "Le nom de vue doit être une URL"
+    phrase: "Ajouter `@ResponseBody` : le nom est renvoyé tel quel, sans page."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ String users(Model model) {
 
 ## Pièges courants
 
-- Le nom de vue doit être une URL
-- La vue est toujours un fichier JSON
+- La confondre avec une adresse : `accueil` désigne un fichier de template.
+- Ajouter `@ResponseBody` : le nom est renvoyé tel quel, sans page.
 
 ## À retenir
 

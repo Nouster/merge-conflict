@@ -14,7 +14,7 @@ defis:
   - affirmation: "Redis est une base relationnelle avec des jointures SQL."
     reponse: faux
     explication: "Il manipule des paires clé-valeur, sans jointures."
-    phrase: "Redis ne stocke que sur disque"
+    phrase: "L'utiliser comme une base relationnelle : il n'a ni tables ni jointures."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ spring.data.redis.port=6379
 
 ## Pièges courants
 
-- Redis ne stocke que sur disque
-- Redis est une base relationnelle
+- Croire qu'il travaille sur disque : il garde ses données en mémoire.
+- L'utiliser comme une base relationnelle : il n'a ni tables ni jointures.
 
 ## À retenir
 

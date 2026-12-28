@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un projet Java se compile sans aucun JDK sur la machine."
     reponse: faux
     explication: "Il faut un JDK pour compiler."
-    phrase: "Installer un outil le lance aussi"
+    phrase: "Croire qu'installer lance l'outil : il faut encore l'appeler."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ sudo apt install maven # installe Maven sur la machine
 
 ## Pièges courants
 
-- Installer un outil le lance aussi
-- Il n'y a pas besoin de droits
+- Croire qu'installer lance l'outil : il faut encore l'appeler.
+- Oublier le `PATH` : la commande reste introuvable.
 
 ## À retenir
 

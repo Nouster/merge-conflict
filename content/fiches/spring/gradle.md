@@ -14,7 +14,7 @@ defis:
   - affirmation: "Gradle ne gère pas les dépendances des projets."
     reponse: faux
     explication: "Il gère les dépendances comme Maven."
-    phrase: "Gradle est un langage de programmation Java"
+    phrase: "Lancer un Gradle installé à part : `gradlew` garantit la même version pour tous."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ plugins { id 'java' } // plugin Java de Gradle
 
 ## Pièges courants
 
-- Gradle est un langage de programmation Java
-- Gradle ne gère pas les dépendances
+- Le prendre pour un langage : c'est un outil, ses scripts s'écrivent en Groovy ou en Kotlin.
+- Lancer un Gradle installé à part : `gradlew` garantit la même version pour tous.
 
 ## À retenir
 

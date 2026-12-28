@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le statut DOWN renvoie toujours HTTP 200."
     reponse: faux
     explication: "Une appli DOWN renvoie 503."
-    phrase: "DOWN signifie que l'appli a redémarré"
+    phrase: "Oublier que le code HTTP change : la santé `DOWN` répond 503."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ Comme un voyant rouge sur le tableau de bord d'une voiture.
 
 ## Pièges courants
 
-- DOWN signifie que l'appli a redémarré
-- Le statut DOWN répond toujours HTTP 200
+- Lire `DOWN` comme un redémarrage : il signale qu'un composant ne répond pas.
+- Oublier que le code HTTP change : la santé `DOWN` répond 503.
 
 ## À retenir
 

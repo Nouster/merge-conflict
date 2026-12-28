@@ -14,7 +14,7 @@ defis:
   - affirmation: "@ConditionalOnMissingBean crée toujours le bean, même en double."
     reponse: faux
     explication: "La condition empêche justement le doublon."
-    phrase: "Elle vérifie une propriété, pas un bean"
+    phrase: "La confondre avec `@ConditionalOnProperty` : elle cherche un bean, pas une propriété."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public ClientService clientService() {
 
 ## Pièges courants
 
-- Elle vérifie une propriété, pas un bean
-- Elle fonctionne quel que soit l'ordre de chargement
+- La confondre avec `@ConditionalOnProperty` : elle cherche un bean, pas une propriété.
+- L'utiliser hors d'une auto-configuration : le résultat dépend de l'ordre de chargement.
 
 ## À retenir
 

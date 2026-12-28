@@ -14,7 +14,7 @@ defis:
   - affirmation: "Nettoyer une saisie chiffre les données stockées."
     reponse: faux
     explication: "Le chiffrement est un autre mécanisme."
-    phrase: "Nettoyer une saisie remplace le chiffrement"
+    phrase: "Compter seulement sur le nettoyage : il faut aussi échapper à l'affichage."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo(String html) {
 
 ## Pièges courants
 
-- Nettoyer une saisie remplace le chiffrement
-- Le nettoyage remplace l'échappement à l'affichage
+- Compter seulement sur le nettoyage : il faut aussi échapper à l'affichage.
+- Écrire son propre filtre : une bibliothèque éprouvée oublie moins de cas.
 
 ## À retenir
 

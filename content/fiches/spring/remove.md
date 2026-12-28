@@ -14,7 +14,7 @@ defis:
   - affirmation: "em.remove(user) envoie immédiatement un DELETE à la base."
     reponse: faux
     explication: "Le DELETE est différé jusqu'au flush ou au commit."
-    phrase: "remove efface immédiatement en base"
+    phrase: "Croire que la ligne disparaît tout de suite : le `DELETE` part au flush ou au commit."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo(EntityManager em, User user) {
 
 ## Pièges courants
 
-- remove efface immédiatement en base
-- remove fonctionne sur une entité détachée
+- Croire que la ligne disparaît tout de suite : le `DELETE` part au flush ou au commit.
+- L'appeler sur une entité détachée : JPA lève une exception.
 
 ## À retenir
 

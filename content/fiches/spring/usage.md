@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le mode d'emploi est inutile pour une bibliothèque."
     reponse: faux
     explication: "Il évite les erreurs d'utilisation."
-    phrase: "L'usage se devine toujours"
+    phrase: "Deviner au lieu de lire : `--help` l'affiche en une seconde."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ man ls # affiche l'usage d'une commande
 
 ## Pièges courants
 
-- L'usage se devine toujours
-- Un usage n'a pas d'exemple
+- Deviner au lieu de lire : `--help` l'affiche en une seconde.
+- Copier un exemple sans vérifier la version de l'outil.
 
 ## À retenir
 

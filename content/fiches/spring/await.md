@@ -14,7 +14,7 @@ defis:
   - affirmation: "join() renvoie le résultat sans jamais attendre."
     reponse: faux
     explication: "Il attend que la valeur soit disponible."
-    phrase: "Attendre ne bloque jamais le thread"
+    phrase: "Croire qu'attendre est gratuit : `join()` ou `get()` bloquent le thread courant."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo(CompletableFuture<String> futur) {
 
 ## Pièges courants
 
-- Attendre ne bloque jamais le thread
-- Un future se lit toujours immédiatement
+- Croire qu'attendre est gratuit : `join()` ou `get()` bloquent le thread courant.
+- Lire le résultat sans délai maximal : le programme peut attendre indéfiniment.
 
 ## À retenir
 

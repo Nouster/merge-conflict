@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un cache sans limite ne consomme jamais de mémoire."
     reponse: faux
     explication: "Il grossit au fil des entrées ajoutées."
-    phrase: "La taille se compte en mégaoctets seulement"
+    phrase: "Laisser un cache sans limite : il finit par remplir la mémoire."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ spring.cache.caffeine.spec=maximumSize=500
 
 ## Pièges courants
 
-- La taille se compte en mégaoctets seulement
-- Un cache sans limite est toujours plus rapide
+- Croire qu'il se compte en mégaoctets : c'est un nombre d'entrées.
+- Laisser un cache sans limite : il finit par remplir la mémoire.
 
 ## À retenir
 

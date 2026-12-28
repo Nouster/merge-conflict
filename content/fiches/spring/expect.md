@@ -14,7 +14,7 @@ defis:
   - affirmation: "andExpect envoie la requête HTTP au contrôleur."
     reponse: faux
     explication: "C'est perform qui envoie la requête."
-    phrase: "andExpect envoie la requête"
+    phrase: "Croire que `andExpect` envoie la requête : c'est `perform` qui le fait."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ void listeOk() throws Exception {
 
 ## Pièges courants
 
-- andExpect envoie la requête
-- perform et andExpect sont interchangeables
+- Croire que `andExpect` envoie la requête : c'est `perform` qui le fait.
+- Oublier `andExpect` : la requête part, mais rien n'est vérifié.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Il faut recompiler l'image pour changer une variable d'environnement."
     reponse: faux
     explication: "Elle se passe au moment du lancement."
-    phrase: "Les variables ne sont visibles que dans le code"
+    phrase: "Les écrire dans l'image Docker : on les donne au lancement du conteneur."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ env:
 
 ## Pièges courants
 
-- Les variables ne sont visibles que dans le code
-- Elles sont figées dans l'image Docker
+- Les écrire dans l'image Docker : on les donne au lancement du conteneur.
+- Y laisser un secret visible dans les logs.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un client HTTP ne peut jamais envoyer de requête."
     reponse: faux
     explication: "Envoyer des requêtes est son rôle principal."
-    phrase: "Un client héberge des données"
+    phrase: "Croire que le client héberge les données : il les demande au serveur."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ private final RestClient client = RestClient.create(); // envoie des requêtes
 
 ## Pièges courants
 
-- Un client héberge des données
-- Un client ne peut être qu'un navigateur
+- Croire que le client héberge les données : il les demande au serveur.
+- Réduire le client au navigateur : une appli mobile ou un autre service en est un aussi.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "SQL est un framework Java."
     reponse: faux
     explication: "C'est un langage de requêtes pour bases relationnelles."
-    phrase: "SQL est un moteur de base de données."
+    phrase: "Langage des bases relationnelles"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ SELECT * FROM client;
 
 ## Pièges courants
 
-- SQL est un moteur de base de données.
-- SQL ne sert qu'à créer des tables.
+- Le prendre pour une base de données : c'est le langage pour l'interroger.
+- Croire qu'il est identique partout : chaque moteur a ses variantes.
 
 ## À retenir
 

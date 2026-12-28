@@ -14,7 +14,7 @@ defis:
   - affirmation: "Avec ROLE_ADMIN > ROLE_USER, un user a les droits admin."
     reponse: faux
     explication: "L'héritage va du rôle supérieur vers celui qu'il domine."
-    phrase: "ROLE_USER hérite des droits d'ADMIN"
+    phrase: "L'héritage va du rôle supérieur vers le bas"
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ RoleHierarchy roleHierarchy() {
 
 ## Pièges courants
 
-- ROLE_USER hérite des droits d'ADMIN
-- Il faut répéter les droits de chaque rôle
+- Inverser le sens : `ADMIN` hérite des droits de `USER`, pas le contraire.
+- Répéter les droits de chaque rôle : la hiérarchie sert à l'éviter.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un attribut XML peut contenir d'autres balises imbriquées."
     reponse: faux
     explication: "Un attribut ne contient qu'une valeur simple, pas une structure."
-    phrase: "Un attribut et un élément sont la même chose"
+    phrase: "Confondre attribut et élément : l'attribut est une paire nom/valeur dans la balise."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ class ChatController {
 
 ## Pièges courants
 
-- Un attribut et un élément sont la même chose
-- Un attribut porte forcément une structure imbriquée
+- Confondre attribut et élément : l'attribut est une paire nom/valeur dans la balise.
+- Y ranger une donnée à plusieurs niveaux : il faut alors un élément.
 
 ## À retenir
 

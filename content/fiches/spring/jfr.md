@@ -14,7 +14,7 @@ defis:
   - affirmation: "JFR ralentit fortement la JVM et n'est pas utilisable en production."
     reponse: faux
     explication: "Son surcoût est volontairement faible."
-    phrase: "JFR nécessite un outil payant"
+    phrase: "Le réserver aux tests : son faible coût permet de l'utiliser en production."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ jcmd <pid> JFR.start duration=60s filename=trace.jfr
 
 ## Pièges courants
 
-- JFR nécessite un outil payant
-- Il ne fonctionne qu'en environnement de test
+- Croire qu'il est payant : il est inclus dans OpenJDK depuis Java 11.
+- Le réserver aux tests : son faible coût permet de l'utiliser en production.
 
 ## À retenir
 

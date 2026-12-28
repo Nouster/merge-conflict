@@ -14,7 +14,7 @@ defis:
   - affirmation: "@AfterAll s'exécute après chaque méthode de test."
     reponse: faux
     explication: "@AfterAll tourne une seule fois, à la fin de la classe."
-    phrase: "@AfterEach s'exécute avant le test"
+    phrase: "@AfterAll : une seule fois, à la fin de la classe"
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ void nettoyer() {
 
 ## Pièges courants
 
-- @AfterEach s'exécute avant le test
-- @AfterAll s'exécute après chaque test
+- Confondre `@AfterEach` et `@BeforeEach` : le premier s'exécute après chaque test.
+- Confondre `@AfterEach` et `@AfterAll` : le second ne s'exécute qu'une fois, à la fin.
 
 ## À retenir
 

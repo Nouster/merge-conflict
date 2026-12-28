@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un conteneur embarque toujours son propre noyau Linux."
     reponse: faux
     explication: "Il réutilise le noyau de la machine hôte."
-    phrase: "Un conteneur est une machine virtuelle complète"
+    phrase: "Prendre un conteneur pour une machine virtuelle : il partage le noyau de l'hôte."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 
 ## Pièges courants
 
-- Un conteneur est une machine virtuelle complète
-- Les données d'un conteneur survivent toujours à son arrêt
+- Prendre un conteneur pour une machine virtuelle : il partage le noyau de l'hôte.
+- Y ranger des données sans volume : elles disparaissent avec le conteneur.
 
 ## À retenir
 

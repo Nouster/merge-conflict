@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un circuit breaker répare automatiquement le service distant."
     reponse: faux
     explication: "Il protège l'appelant, sans réparer."
-    phrase: "Le circuit breaker répare le service défaillant"
+    phrase: "Croire qu'il répare le service en panne : il cesse seulement de l'appeler un moment."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ public String payer() { return "ok"; }
 
 ## Pièges courants
 
-- Le circuit breaker répare le service défaillant
-- Il est inutile en cas de timeout
+- Croire qu'il répare le service en panne : il cesse seulement de l'appeler un moment.
+- Oublier les timeouts : un appel trop lent doit aussi compter comme un échec.
 
 ## À retenir
 

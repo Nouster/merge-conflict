@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une méthode static peut utiliser this pour désigner l'objet courant."
     reponse: faux
     explication: "Elle n'a pas d'objet courant, donc pas de this."
-    phrase: "static signifie constant"
+    phrase: "Utiliser `this` dans une méthode `static` : aucun objet n'est là."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public static int compter() {
 
 ## Pièges courants
 
-- static signifie constant
-- Un membre static peut utiliser this
+- Le confondre avec une constante : il faut `static final`.
+- Utiliser `this` dans une méthode `static` : aucun objet n'est là.
 
 ## À retenir
 

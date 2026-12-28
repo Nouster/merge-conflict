@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un artefact Maven n'a pas de version."
     reponse: faux
     explication: "La version fait partie de ses coordonnées."
-    phrase: "Un artefact est un bug"
+    phrase: "Changer un artefact déjà publié sans changer sa version : les autres projets gardent l'ancien."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ Comme une référence de produit : elle indique le fabricant, le modèle et la v
 
 ## Pièges courants
 
-- Un artefact est un bug
-- Un artefact ne peut pas être téléchargé
+- Confondre l'artefact et le code source : l'artefact est le résultat du build.
+- Changer un artefact déjà publié sans changer sa version : les autres projets gardent l'ancien.
 
 ## À retenir
 

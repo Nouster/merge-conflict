@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un Counter peut diminuer à chaque appel."
     reponse: faux
     explication: "Pour cela on utilise une jauge (Gauge)."
-    phrase: "Un compteur remet à zéro tout seul"
+    phrase: "Compteur, jauge, timer"
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ void demo(MeterRegistry registry) {
 
 ## Pièges courants
 
-- Un compteur remet à zéro tout seul
-- Les métriques restent cachées sans configuration
+- Attendre qu'un compteur se vide : il ne repart de zéro qu'au redémarrage.
+- Chercher la métrique dans Actuator sans l'exposer : l'endpoint est masqué par défaut.
 
 ## À retenir
 

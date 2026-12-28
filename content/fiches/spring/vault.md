@@ -14,7 +14,7 @@ defis:
   - affirmation: "Mettre un mot de passe dans application.yml est sans risque."
     reponse: faux
     explication: "Le fichier est versionné et lisible."
-    phrase: "Mettre les secrets dans application.yml est sûr"
+    phrase: "Garder les secrets dans `application.yml` : Vault sert justement à les en sortir."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ spring:
 
 ## Pièges courants
 
-- Mettre les secrets dans application.yml est sûr
-- Vault est une base de données
+- Garder les secrets dans `application.yml` : Vault sert justement à les en sortir.
+- Écrire le jeton de Vault dans le code : tous les secrets sont alors exposés.
 
 ## À retenir
 

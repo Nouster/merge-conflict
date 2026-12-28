@@ -14,7 +14,7 @@ defis:
   - affirmation: "GET est le verbe conseillé pour supprimer une ressource."
     reponse: faux
     explication: "La suppression relève de DELETE."
-    phrase: "GET peut modifier une donnée"
+    phrase: "S'en servir pour supprimer : c'est le rôle de `DELETE`."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ curl http://localhost:8080/chats/3 # lecture sans modification
 
 ## Pièges courants
 
-- GET peut modifier une donnée
-- GET envoie toujours un corps
+- Modifier une donnée avec `GET` : il doit seulement lire.
+- S'en servir pour supprimer : c'est le rôle de `DELETE`.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Propagation.NEVER crée toujours une nouvelle transaction."
     reponse: faux
     explication: "C'est REQUIRES_NEW qui fait cela."
-    phrase: "NEVER ouvre toujours une nouvelle transaction"
+    phrase: "Croire qu'il ouvre une transaction : la méthode s'exécute sans."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ public void rapport() { }
 
 ## Pièges courants
 
-- NEVER ouvre toujours une nouvelle transaction
-- NEVER ignore une transaction existante
+- Croire qu'il ouvre une transaction : la méthode s'exécute sans.
+- L'appeler depuis une transaction : une exception est levée.
 
 ## À retenir
 

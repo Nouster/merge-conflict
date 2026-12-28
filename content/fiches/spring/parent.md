@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le parent Maven contient le code Java de chaque module."
     reponse: faux
     explication: "Il porte la configuration, pas le code applicatif."
-    phrase: "Un parent Maven ajoute du code Java"
+    phrase: "Croire qu'il ajoute du code Java : il transmet des réglages et des versions."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ Comme une charte graphique commune que chaque document d'une entreprise reprend.
 
 ## Pièges courants
 
-- Un parent Maven ajoute du code Java
-- On ne peut avoir qu'un seul parent par projet
+- Croire qu'il ajoute du code Java : il transmet des réglages et des versions.
+- Vouloir deux parents : Maven n'en accepte qu'un, un BOM s'importe en plus.
 
 ## À retenir
 

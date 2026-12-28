@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un pattern de conception est une bibliothèque téléchargeable."
     reponse: faux
     explication: "C'est un modèle de solution, pas un code à importer."
-    phrase: "Un pattern est une bibliothèque"
+    phrase: "Le prendre pour une bibliothèque : c'est une idée de conception à adapter."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ Observer : notifie les abonnés d'un changement
 
 ## Pièges courants
 
-- Un pattern est une bibliothèque
-- Un pattern doit toujours être utilisé
+- Le prendre pour une bibliothèque : c'est une idée de conception à adapter.
+- En mettre partout : un problème simple n'en a pas besoin.
 
 ## À retenir
 

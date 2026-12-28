@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un consentement donne accès à toutes les données de l'utilisateur."
     reponse: faux
     explication: "Il ne couvre que les scopes validés."
-    phrase: "Le consentement est donné une seule fois pour toujours"
+    phrase: "Le croire définitif : l'utilisateur peut le retirer."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ spring.security.oauth2.client.registration.github.scope=read:user # demande d'ac
 
 ## Pièges courants
 
-- Le consentement est donné une seule fois pour toujours
-- L'application peut lire tout le profil sans demander
+- Le croire définitif : l'utilisateur peut le retirer.
+- Demander plus que nécessaire : l'application n'accède qu'aux données acceptées.
 
 ## À retenir
 

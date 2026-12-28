@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une requête SELECT supprime les lignes correspondantes."
     reponse: faux
     explication: "La suppression relève de DELETE."
-    phrase: "Une requête modifie toujours les données"
+    phrase: "Croire qu'une requête modifie toujours : `SELECT` ne fait que lire."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ SELECT nom FROM chats WHERE id = 3; -- requête de lecture
 
 ## Pièges courants
 
-- Une requête modifie toujours les données
-- SELECT supprime des lignes
+- Croire qu'une requête modifie toujours : `SELECT` ne fait que lire.
+- Coller une valeur dans le texte SQL : c'est la porte ouverte à l'injection.
 
 ## À retenir
 

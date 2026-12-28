@@ -14,7 +14,7 @@ defis:
   - affirmation: "SPI est une annotation qui active un bean Spring."
     reponse: faux
     explication: "C'est un mécanisme Java de fournisseurs, sans annotation."
-    phrase: "ServiceLoader crée les objets sans constructeur"
+    phrase: "Oublier le constructeur sans argument : `ServiceLoader` ne peut pas créer l'objet."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ com.exemple.PluginImpl # l'implémentation à charger
 
 ## Pièges courants
 
-- ServiceLoader crée les objets sans constructeur
-- SPI est une annotation Spring
+- Oublier le constructeur sans argument : `ServiceLoader` ne peut pas créer l'objet.
+- Oublier le fichier de `META-INF/services` : l'implémentation reste invisible.
 
 ## À retenir
 

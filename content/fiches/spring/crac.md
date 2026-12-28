@@ -14,7 +14,7 @@ defis:
   - affirmation: "CRaC recompile l'application à chaque démarrage."
     reponse: faux
     explication: "Il sauvegarde l'état d'une application démarrée."
-    phrase: "CRaC recompile l'application à chaque démarrage"
+    phrase: "Le confondre avec une recompilation : CRaC restaure un processus déjà démarré."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ java -XX:CRaCRestoreFrom=/tmp/cp # restauration rapide
 
 ## Pièges courants
 
-- CRaC recompile l'application à chaque démarrage
-- Restaurer repart de zéro
+- Le confondre avec une recompilation : CRaC restaure un processus déjà démarré.
+- Garder fichiers et connexions ouverts : il faut les fermer avant le point de reprise.
 
 ## À retenir
 
