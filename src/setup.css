@@ -270,7 +270,7 @@ button.su-cpu { padding: 0; cursor: pointer; color: #e6edf3; font: inherit; flex
 @media (prefers-reduced-motion: reduce) { .su-lock, .su-lock .sh, .deny, .notion.off * { animation: none !important; transition: none !important; } }
 [data-uni="os98"] .notion.off .su-tag.can, [data-uni="os98"] .notion.off:has(.can) .su-lock { color: #ffd23f; }
 /* Le circuit sert de menu : la rangée prend la couleur de la partie touchée */
-.setup .su-tray { margin-top: 18px; border-top: 2px solid var(--c); padding-top: 26px; transition: border-color .2s; }
+.setup .su-tray { padding-top: 26px; }
 .su-mobo .notion, .su-cpu { cursor: pointer; } .su-mobo .notion:active, .su-cpu:active { filter: brightness(1.2); }
 .su-tray.deal li { animation: su-deal .26s cubic-bezier(.2, 1.2, .4, 1) backwards; } .su-tray.deal li:nth-child(2) { animation-delay: .05s; } .su-tray.deal li:nth-child(3) { animation-delay: .1s; } .su-tray.deal li:nth-child(4) { animation-delay: .15s; } .su-tray.deal li:nth-child(5) { animation-delay: .2s; }
 @keyframes su-deal { from { transform: translateY(-16px); opacity: 0; } }
@@ -329,3 +329,65 @@ html.reduce-motion .su-new.glint :is(.np-die, .su-uni)::after { display: none; }
   /* Les boutons collés en bas du Setup se posent sur la barre, qui garde la marge de sécurité */
   .setup :is(.su-next, .su-all) { bottom: calc(60px + env(safe-area-inset-bottom)); padding-bottom: 12px; }
 }
+
+/* ───────── #702 L'univers des puces (--u : sa couleur) */
+.su-band { position: absolute; left: 0; right: 0; top: 0; height: 20px; display: grid; grid-template-columns: 100%; place-items: center; border-radius: 5px 5px 0 0; background: var(--u); color: #0d1117; font: 800 .72rem/1 var(--sans); letter-spacing: -.02em; white-space: nowrap; }
+.notion.off .su-band { background: color-mix(in srgb, var(--u) 20%, #161b22); color: var(--u); }
+.su-tray .notion { --pin: color-mix(in srgb, var(--u) 75%, #59636e); height: 124px; }
+.su-tray .notion.off { --pin: #59636e; }
+.su-tray .notion .np-die { top: 23px; }
+.su-tray .notion .su-lock { top: 24px; right: 5px; width: 18px; height: 18px; background: none; border: 0; }
+:is(.su-mobo, .su-tray) .notion.ok .np-die { background: #262d36; color: #e6edf3; box-shadow: none; }
+.su-mobo .notion { --pin: var(--u, #59636e); }
+.su-mobo .notion.ok { border-color: var(--u); }
+.su-info .su-world { display: flex; align-items: center; gap: 6px; color: var(--u); }
+.su-logo svg { width: 20px; height: 20px; }
+/* Sur la carte mère : le logo de l'univers branché, ✓ ou cadenas quand on regarde un univers */
+.su-mark { position: absolute; z-index: 2; left: -8px; top: -9px; display: grid; border-radius: 6px; box-shadow: 0 0 0 1.5px var(--u); }
+.su-mark svg { width: 22px !important; height: 22px !important; }
+.su-in { position: absolute; z-index: 2; top: -8px; right: -8px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: #0d1117; box-shadow: 0 0 0 1.5px #3fb950; color: #7ee787; font: 800 .75rem/1 var(--mono); }
+.su-mobo :is(.notion, .su-cpu).locked { --pin: #59636e; border-style: dashed; border-color: #3d4651; }
+.su-mobo .locked .su-art { opacity: .4; filter: grayscale(1); }
+.su-mobo .locked :is(.np-name, .su-uni) { color: #9aa5b1; }
+.su-mobo .locked > .su-lock { position: absolute; z-index: 2; top: -8px; right: -8px; display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: #0d1117; border: 1px solid #3d4651; color: #9aa5b1; }
+.su-mobo .locked.reach > .su-lock { color: #ffd23f; border-color: #ffd23f; }
+.su-pop { animation: su-pop .3s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+@keyframes su-pop { from { transform: scale(.8); opacity: .2; } }
+/* Le tiroir par pièce ou par univers */
+.su-tabs { display: flex; margin-top: 12px; border-bottom: 1px solid var(--line); }
+.su-tab { flex: 1; min-height: 48px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: 700 .95rem var(--sans); cursor: pointer; }
+.su-tab[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--gold); }
+.su-tab:focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }
+.su-tray.worlds .notion { height: 108px; }
+.su-tray.worlds .su-tag { font-size: .8rem; }
+.su-tray.worlds .su-tag.full { color: #7ee787; }
+.su-tray.worlds .su-logo svg { width: 34px; height: 34px; }
+.su-head { display: flex; align-items: center; gap: 10px; margin: 14px 0 6px; }
+.su-head h2 { margin: 0; }
+.su-head .su-logo svg { width: 34px; height: 34px; }
+@media (max-width: 699px) {
+  .su-tabs { margin-top: 4px; }
+  .su-band { font-size: .7rem; letter-spacing: -.045em; }
+  .su-tray { padding-top: 16px; row-gap: 21px; }
+  .su-tray .notion { height: 106px; }
+  .su-tray .notion .su-lock { right: 0; }
+  .su-tray .su-lock svg { width: 13px; height: 13px; }
+  .su-tray.worlds .notion { height: 84px; }
+  .su-tray.worlds .notion .np-die { bottom: 22px; }
+  .su-tray.worlds .su-logo svg { width: 28px; height: 28px; }
+  .su-mark { left: -7px; }
+  .su-mark svg { width: 18px !important; height: 18px !important; }
+  .su-head { flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+  .su-head h2 { font-size: 1.08rem; }
+  .su-head .su-logo svg { width: 26px; height: 26px; }
+  .su-info .cmd-p { gap: 4px; padding: 0 8px; }
+  .su-info .cmd-p .cmd-line { font-size: .85rem; white-space: nowrap; }
+  .su-info .cmd-ent { display: none; }
+  .setup .np-card .np-body { min-height: 150px; }
+}
+[data-uni="os98"] .su-tab { color: #000; }
+[data-uni="os98"] .su-tray.worlds .notion.on { outline-color: #000080; }
+@media (max-width: 699px) { [data-uni="os98"] .su-info .cmd-p .cmd-line { font-size: .76rem; } }
+[data-uni="os98"] .su-info .su-world { color: #000080; }
+html.reduce-motion .su-pop { animation: none; }
+@media (prefers-reduced-motion: reduce) { .su-pop { animation: none; } }
