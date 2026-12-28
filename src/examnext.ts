@@ -68,7 +68,7 @@ export function examReveal(i: number, next: NextStep): EndReveal {
   const keepNext = () => (next.counter ? keepAfter(next) : forgetAfter());
   const other = next.counter
     ? nextGridButton(next, () => (location.hash = next.href))
-    : button({ model: "secondary", text: "Accueil", label: "Retour à l'accueil", onPress: () => (location.hash = "#/") }).el;
+    : button({ model: "secondary", text: "Branches", label: "Retour aux branches", onPress: () => (location.hash = "#/") }).el;
   other.classList.add("end-other");
   const said = h("p", { class: "sr-only", role: "status" });
 

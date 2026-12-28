@@ -7,7 +7,7 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
   test.describe(name, () => {
     test.use({ viewport });
 
-    test("« ‹ » montre la grille remplie, « Voir le résultat » revient, « Accueil » sort", async ({ page }) => {
+    test("« ‹ » montre la grille remplie, « Voir le résultat » revient, « Branches » sort", async ({ page }) => {
       await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
       await fakeSupabase(page, { runs: {} });
       const end = await playToEnd(page);
@@ -24,7 +24,7 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
       await end.getByRole("link", { name: "Revoir la grille" }).click();
       await page.getByRole("link", { name: "Retour au résultat" }).click();
       await expect(end).toBeVisible();
-      await end.getByRole("link", { name: "Retour à l'accueil" }).click();
+      await end.getByRole("link", { name: "Retour aux branches" }).click();
       await expect(page).toHaveURL(/#\/$/);
     });
   });

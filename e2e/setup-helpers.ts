@@ -356,21 +356,6 @@ export function setupTests() {
     expect(await flights(page)).toBe(0);
   });
 
-  test("accueil : Setup à côté de Notions, n/40 et point doré quand une puce est à portée", async ({ page }) => {
-    await seed(page, { "progress:v1": records(32768) });
-    await page.goto("./#/");
-    const setup = page.locator(".homenav a[href='#/setup']");
-    await expect(setup).toContainText("Setup");
-    await expect(setup).toContainText("8/40");
-    await expect(setup.locator(".ab-dot")).toHaveCount(1);
-    const notions = page.locator(".homenav a[href='#/notions']");
-    const [a, b] = [await notions.boundingBox(), await setup.boundingBox()];
-    expect(Math.abs(a!.y - b!.y)).toBeLessThan(4); // sur une ligne
-    await fits(page);
-    await setup.click();
-    await expect(page).toHaveURL(/#\/setup$/);
-  });
-
   test("menu de l'avatar à 6 entrées ; Réglages : [à propos] juste avant [danger], qui reste la dernière", async ({ page }) => {
     await seed(page, {});
     await page.goto("./#/");
@@ -400,7 +385,6 @@ export function setupTests() {
     await page.goto("./#/setup");
     await expect(page.locator("html")).toHaveAttribute("data-uni", "git");
     expect(await balance(page)).toBe(0);
-    await expect(page.locator(".homenav")).toHaveCount(0);
     expect(await stored(page)).toEqual({ owned: {}, plugged: {} });
   });
 }

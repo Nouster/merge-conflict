@@ -302,12 +302,12 @@ export function capsule(mute: HTMLElement | null, profile: HTMLElement): HTMLEle
   return h("div", { class: "ab-cap" }, mute, mute ? h("span", { class: "ab-sep", "aria-hidden": "true" }) : null, profile);
 }
 
-/** Autres écrans (Notions, profil, patch notes) : ‹ vers l'accueil, titre, son, avatar. */
-export function screenBar(title: string | (Node | string)[], mute: HTMLElement | null = null, back = "#/", sub?: string): HTMLElement {
+/** Autres écrans (Notions, profil, patch notes) : ‹ vers l'accueil, titre, son, avatar. `back` null : la barre d'onglets fait le chemin (#693). */
+export function screenBar(title: string | (Node | string)[], mute: HTMLElement | null = null, back: string | null = "#/", sub?: string): HTMLElement {
   return h(
     "header",
     { class: "appnav" },
-    h("a", { class: "back nav-b", href: back, "aria-label": back === "#/" ? "Retour à l'accueil" : "Retour" }, "‹"),
+    back && h("a", { class: "back nav-b", href: back, "aria-label": back === "#/" ? "Retour aux branches" : "Retour" }, "‹"),
     h("div", { class: "nav-ttl" }, h("span", { class: "nav-t" }, ...[title].flat()), sub ? h("span", { class: "nav-s" }, sub) : null),
     saveSlot(),
     capsule(mute, avatarButton(homeMenu)),

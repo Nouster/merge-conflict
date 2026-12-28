@@ -122,7 +122,6 @@ export function wonWorldJourneys() {
     await graded(page, 7);
     await page.goto("./#/");
     await expect(page.locator(".won")).toHaveCount(0);
-    await expect(page.locator(".homenav a[href='#/setup']")).toContainText("8/40"); // hors du compteur
     await page.goto("./#/setup");
     for (const name of ["Grille", "Cascade", "Décor"]) {
       await part(page, name).click();

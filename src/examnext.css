@@ -34,6 +34,8 @@
 .su-next { position: sticky; bottom: 0; z-index: 31; margin: 0 -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
 .su-next .mcb { max-width: 360px; margin: 0 auto; }
 .setup:has(.su-next) .su-all:not(:empty) { bottom: calc(68px + env(safe-area-inset-bottom)); margin-bottom: 0; padding-bottom: 8px; }
+/* #693 au-dessus de la barre d'onglets */
+@media (max-width: 899.98px) { .setup:has(.su-next) .su-all:not(:empty) { bottom: calc(130px + env(safe-area-inset-bottom)); } }
 
 .reduce-motion .xp-card.ready, .reduce-motion .xp-card.ready *, .reduce-motion .exam-next, .reduce-motion .exam-next * { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .xp-card.ready, .xp-card.ready *, .exam-next, .exam-next * { animation: none !important; transition: none !important; } }

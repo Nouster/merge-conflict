@@ -380,22 +380,6 @@ export function pipelineTests() {
     expect(await page.evaluate(() => (window as unknown as { __vib: unknown[] }).__vib)).toEqual([25, [40, 30, 40], [40, 30, 40]]);
   });
 
-  test("point doré de l'accueil : là quand une notion n'a jamais été posée, parti ensuite, même ratée", async ({ page }) => {
-    await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1"));
-    await start(page, { mots: POO.slice(0, 1) });
-    await page.goto("./#/");
-    const link = page.getByRole("link", { name: /^Notions/ });
-    await expect(link.locator(".ab-dot")).toBeVisible();
-    await expect(link).toContainText(", à tester");
-    await link.click();
-    await run(page, [false]);
-    await pushBtn(page).click();
-    await idle(page, "1 notion à revoir");
-    await page.goto("./#/");
-    await expect(link).toBeVisible();
-    await expect(link.locator(".ab-dot")).toHaveCount(0);
-  });
-
   test("partir en cours de route ne perd rien : le pipeline reprend avec la suite de la file", async ({ page }) => {
     await start(page);
     await launch(page);

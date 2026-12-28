@@ -139,7 +139,7 @@ export function duelMessageScreen(status: DuelStatus, owner: string | undefined,
     { class: "duel-msg" },
     h("h2", {}, "Duel introuvable"),
     h("p", { role: "status" }, duelMessage(status, owner)),
-    h("div", { class: "actions" }, status === "offline" ? h("button", { class: "btn primary", type: "button", onclick: retry }, "Réessayer") : null, h("a", { class: status === "offline" ? "btn" : "btn primary", href: "#/" }, "Accueil")),
+    h("div", { class: "actions" }, status === "offline" ? h("button", { class: "btn primary", type: "button", onclick: retry }, "Réessayer") : null, h("a", { class: status === "offline" ? "btn" : "btn primary", href: "#/", "aria-label": "Retour aux branches" }, "Branches")),
   );
 }
 

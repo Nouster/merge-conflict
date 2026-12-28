@@ -149,7 +149,7 @@ for (const [status, text] of [
     await playDuel(page, { get: { status, owner: "rebase_queen#2222" } });
     await expect(page.locator(".duel-msg p[role=status]")).toContainText(text);
     await expect(page.locator(".grid")).toHaveCount(0);
-    await page.getByRole("link", { name: "Accueil", exact: true }).click();
+    await page.locator(".duel-msg").getByRole("link", { name: "Retour aux branches" }).click();
     await expect(page).toHaveURL(/#\/$/);
   });
 }

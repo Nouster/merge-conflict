@@ -22,7 +22,7 @@ test("bandeau tant que la dernière version n'a pas été vue, puis plus rien", 
   await expect(banner).toContainText(versions[0].titre);
   await banner.click();
   await expect(page).toHaveURL(/#\/patch-notes$/);
-  await page.getByRole("link", { name: "Retour à l'accueil" }).click();
+  await page.getByRole("link", { name: "Retour aux branches" }).click();
   await expect(page.locator(".gitgraph")).toBeVisible();
   await expect(page.locator(".pn-banner")).toHaveCount(0);
   await page.reload();

@@ -21,7 +21,6 @@
   "src/main.ts": 1,
   "src/mute.ts": 1,
   "src/ngraph.ts": 3,
-  "src/notionsbutton.ts": 1,
   "src/notionspage.ts": 8,
   "src/notionspanel.ts": 1,
   "src/offline.ts": 2,
@@ -31,7 +30,7 @@
   "src/profile.ts": 9,
   "src/savejoin.ts": 2,
   "src/saveui.ts": 10,
-  "src/setuppage.ts": 5,
+  "src/setuppage.ts": 4,
   "src/solder.ts": 1,
   "src/testpanel.ts": 2,
   "src/tips.ts": 2

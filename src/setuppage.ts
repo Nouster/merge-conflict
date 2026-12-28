@@ -14,19 +14,21 @@ import { keyFx } from "./wonfx";
 import { burst, flash, rise, solderButton, type Solder } from "./solder";
 import { comboIcon } from "./combofx";
 import { applyUni, boot, deco, decrypt, seedCells } from "./univers";
-import { CHIP_COUNT, SLOTS, art, canAfford, countOwned, currentLook, dress, eq, fmt, install, itemOf, kit, owns, plugAllIn, plugIn, slotOf, tray as trayItems, uniOf, wallet, whole, type Item, type Slot, type Uni } from "./setupkit";
+import { SLOTS, art, currentLook, dress, eq, fmt, install, itemOf, itemBySlug, kit, markChipsSeen, newChips, owns, plugAllIn, plugIn, slotOf, tray as trayItems, uniOf, wallet, whole, type Item, type Slot, type Uni } from "./setupkit";
 import { wonById } from "./setupcore";
 import { GRADE_DEFS } from "./careercore";
 
 /** Trois emplacements à gauche, trois à droite, la cascade sous le processeur ; le décor est au centre. */
 const SOCK = SLOTS.filter((s) => s.id !== "decor");
 const SIDE = 3;
+/** Trois passages du reflet sur une puce nouvelle (setup.css). */
+const GLINT_MS = 3600;
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const again = (el: HTMLElement, cls: string, ms = 0) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); if (ms) window.setTimeout(() => el.classList.remove(cls), ms); };
 /** Le cadenas d'une puce verrouillée : l'anse s'ouvre au déblocage. */
 const padlock = () => h("span", { class: "su-lock", "aria-hidden": "true", html: `<svg viewBox="0 0 16 16"><path class="sh" d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><rect x="3" y="7" width="10" height="7" rx="1.500" fill="currentColor"/></svg>` });
-const CPU = `<svg viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M9 1.500v3M15 1.500v3M9 19.500v3M15 19.500v3M1.500 9h3M1.500 15h3M19.500 9h3M19.500 15h3" stroke="#8b949e" stroke-width="1.700"/><rect x="4.500" y="4.500" width="15" height="15" rx="2.500" fill="#21262d" stroke="#e6edf3" stroke-width="1.700"/><rect x="9" y="9" width="6" height="6" rx="1" stroke="#3fb950" stroke-width="1.700"/></svg>`;
+export const CPU = `<svg viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M9 1.500v3M15 1.500v3M9 19.500v3M15 19.500v3M1.500 9h3M1.500 15h3M19.500 9h3M19.500 15h3" stroke="#8b949e" stroke-width="1.700"/><rect x="4.500" y="4.500" width="15" height="15" rx="2.500" fill="#21262d" stroke="#e6edf3" stroke-width="1.700"/><rect x="9" y="9" width="6" height="6" rx="1" stroke="#3fb950" stroke-width="1.700"/></svg>`;
 
 // ───────── L'aperçu : une vraie petite grille
 const GRID: [number, number, string, string][] = [
@@ -285,6 +287,17 @@ function pageA(): HTMLElement {
     run(i, false, 60, c);
     window.setTimeout(() => { cpu.style.setProperty("--c", c); again(cpu, "hot", 700); SOCK.map((_, k) => k).filter((k) => k !== i).forEach((k) => run(k, true, 0, c)); }, 380);
   };
+  // #693 Les puces devenues abordables depuis la dernière visite : l'emplacement fermé brille, puis la puce dans le tiroir
+  const fresh = newChips().map((slug) => itemBySlug(slug)!);
+  markChipsSeen();
+  const glints = new Map<string, number>();
+  const glow = (el: HTMLElement, key: string, on: boolean) => {
+    el.classList.toggle("su-new", on);
+    if (on && !glints.has(key)) glints.set(key, performance.now());
+    // Le reflet passe à la première vue ; ensuite le contour suffit
+    el.classList.toggle("glint", on && performance.now() - glints.get(key)! < GLINT_MS);
+  };
+  const isNew = (it: Item) => fresh.includes(it) && !owns(it) && it.price <= wallet();
   const paint = () => {
     // #552 un univers branché peut donner son look à l'avatar : la barre du haut le suit
     const look = currentLook()?.id ?? "";
@@ -309,8 +322,10 @@ function pageA(): HTMLElement {
       const need = it.won ? `verrouillée, se débloque avec l'examen ${examOf(it)}` : `verrouillée, ${fmt(it.price)} points`;
       const b = h("button", { class: `notion${on && it.id !== "git" ? " ok" : own ? "" : " off"}${on ? " eq" : ""}${pick === it ? " on" : ""}`, type: "button", style: `--c: ${slotOf(slot).color}`, "data-id": it.id, "aria-label": `${it.name}, ${it.line.toLowerCase()}, ${on ? "branchée" : own ? "débloquée" : need}`, onclick: () => tap(it) },
         h("span", { class: "np-die" }, art(it), h("span", { class: "np-name" }, it.name)), own ? null : padlock(), h("span", { class: `su-tag${own ? "" : it.won ? " exam" : it.price <= w ? " can" : ""}` }, on ? "✓" : own ? "" : it.won ? "grille d'examen" : fmt(it.price)));
+      glow(b, it.slug, isNew(it));
       return h("li", {}, b);
     }));
+    for (const s of SLOTS) glow(spot(itemOf(s.id, "git")), s.id, s.id !== slot && fresh.some((it) => it.slot === s.id && isNew(it)));
     card.style.setProperty("--c", slotOf(slot).color);
     tray.style.setProperty("--c", slotOf(slot).color);
     tray.setAttribute("aria-label", `Puces ${slotOf(slot).label}`);
@@ -528,11 +543,3 @@ function pageA(): HTMLElement {
 }
 
 export const setupPage = () => { kit.trial = {}; return pageA(); };
-
-/** Le bouton de l'accueil, à côté de Notions. */
-export function setupButton(): HTMLElement {
-  const n = countOwned(), can = canAfford();
-  return h("a", { class: "btn nbtn", href: "#/setup" },
-    h("span", { class: "nbtn-icon", "aria-hidden": "true", html: `<svg class="nbtn-ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><circle class="nbtn-arc" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 - (n / CHIP_COUNT) * 100}" transform="rotate(-90 18 18)" style="stroke:#3fb950"/></svg>${CPU.replace("<svg", '<svg class="nbtn-deck"')}` }),
-    "Setup ", h("small", { class: "muted nbtn-count" }, `${n}/${CHIP_COUNT}`), can ? h("span", { class: "sr-only" }, ", une puce à ta portée") : null, can ? h("span", { class: "ab-dot", "aria-hidden": "true" }) : null);
-}

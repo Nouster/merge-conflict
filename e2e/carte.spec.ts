@@ -11,7 +11,7 @@ test("une partie gagnée se retrouve sur la carte, une seule fois, avec les chec
   await open(page, g);
   await guessMystery(page, g.mystery.answer);
   for (const w of ordered(g)) await solveWord(page, g, w);
-  await page.locator("dialog.end").getByRole("link", { name: "Retour à l'accueil" }).click();
+  await page.locator("dialog.end").getByRole("link", { name: "Retour aux branches" }).click();
   const won = page.locator('.gg-dot[data-key="git:1:1"]');
   await expect(page.locator(".gitgraph")).toHaveClass(/gg-won/);
   await expect(won).toHaveClass(/full/);

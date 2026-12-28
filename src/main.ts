@@ -3,8 +3,8 @@ import "./setup.css";
 import "./setupfx.css";
 import "./exam.css";
 import "./wonworlds.css";
-import { setupPage, setupButton } from "./setuppage";
-import { dress, kit, setWonGrade, storedSetup, writeStoredSetup } from "./setupkit";
+import { setupPage } from "./setuppage";
+import { dress, kit, markChipsSeen, setWonGrade, storedSetup, writeStoredSetup } from "./setupkit";
 import { applyUni, seedCells } from "./univers";
 import { ALL_GRIDS, THEMES, gridAt, gridsOf } from "./config";
 import { h } from "./dom";
@@ -16,7 +16,6 @@ import { COMMIT, IS_DEVELOP } from "./env";
 import { introClosed, playIntro, shouldPlayIntro } from "./intro";
 import { sound } from "./audio";
 import { Game } from "./game";
-import { fichesOf } from "./fiche";
 import { releaseDefis } from "./defis";
 import { nextCounter, nextTarget } from "./endcore";
 import { endPage } from "./endscreen";
@@ -28,12 +27,12 @@ import { levelInfo } from "./levelcore";
 import { canPlayLevel, testGrade } from "./testmode";
 import { testGameBar } from "./testpanel";
 import { patchNotesBanner, patchNotesPage } from "./patchnotes";
-import { ensureReadState, isNotionUnlocked, takeNotionsShown } from "./notions";
-import { hasToTest, notionsPage } from "./notionspage";
-import { notionsButton } from "./notionsbutton";
+import { ensureReadState, takeNotionsShown } from "./notions";
+import { notionsPage } from "./notionspage";
+import { tabBar } from "./tabbar";
 import { xpCard, xpScreen, xpSequenceOff } from "./xpscreen";
 import "./xp.css";
-import { GRADES, ensureGradeSeen, gradeState, markGridStart, takeGridNotions, takeVersionBump } from "./grades";
+import { ensureGradeSeen, gradeState, markGridStart, takeGridNotions, takeVersionBump } from "./grades";
 import { clearGridSave, currentRefusals, discoverTrack, resetPointsOnce, getHead, loadDuelNews, loadFolds, loadProgress, saveFolds, saveResult, setHead, loadGridSave, takeHomeChanges } from "./storage";
 import { branchName, identityNotice, profilePage, settingsPage, statsPage } from "./profile";
 import { closeProfileMenu, homeBar, screenBar } from "./appbar";
@@ -87,6 +86,7 @@ function route() {
   kit.trial = {}; // un essai ne quitte pas le Setup
   setWonGrade(gradeState().index); // #551 les univers gagnés aux examens
   applyUni();
+  if (from === "#/setup" && location.hash !== from) markChipsSeen(); // #693 acheter une puce n'en rend pas une autre « nouvelle »
   hotfix?.destroy();
   hotfix = null;
   document.querySelectorAll(".exam-ov").forEach((el) => el.remove());
@@ -120,7 +120,8 @@ function route() {
   else if (location.hash === "#/setup") {
     menuMusic();
     document.title = `${IS_DEVELOP ? "[develop] " : ""}Setup · Merge Conflict`;
-    app.replaceChildren(screenBar("Setup", muteButton()), setupPage());
+    const page = setupPage(); // d'abord la page : ce qui est à portée devient connu, l'onglet perd son point
+    app.replaceChildren(screenBar("Setup", muteButton(), null), tabBar("#/setup"), page);
   }
   else if (SCREENS[location.hash]) {
     // #300 Profil, Stats, Réglages : un écran court chacun, depuis le menu de l'avatar
@@ -230,9 +231,6 @@ function home() {
     if (!duelResultsBusy() && syncHotfix().created.length) route(); // jamais au milieu d'un résultat de défi
   }, 15_000);
 
-  const { unlocked, total } = notionCount();
-  const notionsLink = notionsButton(unlocked, total, nextGoal(), hasToTest());
-
   const hero = h(
     "header",
     { class: "hero" },
@@ -247,7 +245,7 @@ function home() {
     ),
     h("div", { class: "hero-title" }, h("h1", {}, "Merge ", h("span", { class: "accent" }, "Conflict"))),
     tagline(),
-    h("nav", { class: "homenav" }, notionsLink, setupButton(), installButton()),
+    h("div", { class: "homenav" }, installButton()),
     patchNotesBanner(),
     identityNotice(),
     hf.top,
@@ -337,8 +335,11 @@ function home() {
   });
   const themes = h("section", { class: "themes" }, h("div", { class: "branches-head" }, h("h2", { class: "forkTitle" }, forkIcon(), h("span", { class: "fk-word" }, "Branches")), foldAll), saveCard(branchName(), gradeState().index), h("div", { class: "gg-layout" }, map.el));
 
+  // #693 Des notions gagnées depuis la dernière visite : l'icône saute une fois
+  const tabs = tabBar("#/", { hop: notionsWas !== null && gradeState().unlocked > notionsWas, again: () => map.arrive() });
   app.replaceChildren(
     homeBar(muteButton(), hf.pill), // #239 #300 barre façon app : son et profil
+    tabs,
     h(
       "main",
       { class: "home" },
@@ -386,26 +387,11 @@ function home() {
   }
 }
 
-/** #450 Le prochain grade, que l'anneau du bouton Notions mesure. */
-function nextGoal() {
-  const s = gradeState();
-  const next = GRADES[s.index + 1];
-  if (!next) return null;
-  const p = s.progress[s.index + 1];
-  return { index: s.index + 1, name: next.name, color: next.color, done: p.done, total: p.total };
-}
-
-/** Notions débloquées sur l'ensemble des thèmes disponibles. */
-function notionCount() {
-  const all = THEMES.filter((t) => t.available).flatMap((t) => fichesOf(t.id).map((f) => isNotionUnlocked(t.id, f.mot)));
-  return { unlocked: all.filter(Boolean).length, total: all.length };
-}
-
 /** Page Notions (#169) : une branche et un niveau à la fois. */
 function notions() {
   document.title = `${IS_DEVELOP ? "[develop] " : ""}Notions · Merge Conflict`;
   menuMusic();
-  app.replaceChildren(screenBar("Notions", muteButton()), notionsPage());
+  app.replaceChildren(screenBar("Notions", muteButton(), null), tabBar("#/notions"), notionsPage());
 }
 
 function play(grid: Grid, ghost?: Ghost) {
@@ -454,7 +440,7 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
         counter: nextCounter(target, grid.level, gridsOf(grid.theme, target.level).length),
         href: `#/${target.theme}/${target.level}${(target.grid ?? 1) > 1 ? `/${target.grid}` : ""}`,
       }
-    : { branch: "main", title: "Retour à l'accueil", counter: "", href: "#/" };
+    : { branch: "main", title: "Retour aux branches", counter: "", href: "#/" };
 
   const theme = THEMES.find((t) => t.id === grid.theme);
   const duelOut = h("div", { class: "duel-out", role: "status", "aria-live": "polite" }, duelCode ? "Résultat du duel…" : "");
