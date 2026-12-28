@@ -56,8 +56,8 @@ Sur iPhone, le mode silencieux est respecté.
 
 ## Ajouter une grille
 
-1. Crée `content/<thème>/niveau-<N>.json` en copiant un fichier existant : titre, mot mystère, mots avec définition et « Le savais-tu ? ». Réponses en majuscules sans accent.
-2. Lance `npm run grids` : le script place les mots, choisit les cases du mot mystère et écrit `src/grids/<thème>-<N>.json`. Si les mots ne s'emboîtent pas, change le `seed` ou ajoute un mot.
+1. Écris `content/<thème>/niveau-<N>.json` en copiant un fichier existant : titre, merge final, mots avec définition, variante et « Le savais-tu ? ». Réponses en majuscules sans accent. Les mots sont choisis et placés avec `npm run grids:plan` ([`docs/grilles-croisees.md`](docs/grilles-croisees.md)).
+2. Lance `npm run grids` : le script choisit les cases du merge final et écrit `src/grids/<thème>-<N>.json`.
 3. Si c'est une nouvelle branche, suis [`docs/nouvelle-branche.md`](docs/nouvelle-branche.md).
 4. Commite le contenu **et** la grille générée.
 
