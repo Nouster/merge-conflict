@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  CHIP_COUNT, ITEMS, SLOTS, SYMBOLS, WON, activeLook, affordable, balance, complete, emptySetup, itemOf, itemsOf, mergeSetup, newlyAffordable, owns, parseSetup, plug, pluggedAll, pluggedOf, plugWorld, spent, trayOf, unlock, unlockLines, wonAt, wonSlugs,
+  CHIP_COUNT, ITEMS, SLOTS, SYMBOLS, WON, activeLook, affordable, balance, complete, emptySetup, itemOf, itemsOf, mergeSetup, newlyAffordable, owns, parseSetup, plug, pluggedAll, pluggedOf, plugWorld, ownedIn, spent, trayOf, unlock, unlockLines, wonAt, wonSlugs,
 } from "../../src/setupcore.ts";
 import { emptySave, mergeSaves, parseSaveDoc, SAVE_SCHEMA } from "../../src/synccore.ts";
 
@@ -171,6 +171,15 @@ test("« Brancher l'univers » : les 8 puces d'un coup, ou rien s'il n'est pas g
   assert.equal(complete(pluggedAll(s)), "silicium");
   assert.ok(SLOTS.every((x) => s.plugged[x.id].at === 5));
   assert.equal(plugWorld(withWon(3), "reseau", 5), null);
+});
+
+test("#702 un univers à moitié débloqué : on compte et on branche seulement ses puces", () => {
+  const s = { owned: { "theme-prod": 1, "push-prod": 1 }, plugged: { merge: { v: "os98", at: 1 }, push: { v: "os98", at: 1 } } };
+  assert.equal(ownedIn(s, "prod").length, 2);
+  assert.equal(ownedIn(s, "git").length, 8);
+  const after = plugWorld(s, "prod", 5);
+  assert.deepEqual(after.plugged, { merge: { v: "os98", at: 1 }, push: { v: "prod", at: 5 }, theme: { v: "prod", at: 5 } });
+  assert.equal(plugWorld(s, "kernel", 5), null);
 });
 
 test("#552 look : automatique tant que rien n'est choisi, puis le choix du joueur", () => {

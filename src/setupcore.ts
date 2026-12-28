@@ -117,6 +117,10 @@ export const itemOf = (slot: Slot, id: string): Item => ITEMS.find((i) => i.slot
 export const itemBySlug = (slug: string) => ITEMS.find((i) => i.slug === slug);
 export const itemsOf = (s: Slot) => SHOP.filter((i) => i.slot === s);
 export const slotOf = (s: Slot) => SLOTS.find((x) => x.id === s)!;
+/** #702 La couleur de chaque univers dans le Setup ; jamais seule : le nom ou le logo est toujours à côté. */
+export const UNI_COLOR: Record<Uni, string> = { git: "#ff7a33", prod: "#38bdf8", os98: "#c0c0c0", zero: "#c6ff3d", kernel: "#00e05a", silicium: "#5dffd0", reseau: "#4fd8ff", ia: "#c58bff", quantique: "#ff8fbd" };
+/** Tous les univers : ceux de la boutique, puis ceux des examens. */
+export const ALL_UNIS: Uni[] = [...UNIS, ...WON].map((u) => u.id);
 export const uniOf = (id: Uni): { id: Uni; name: string } => [...UNIS, ...WON].find((u) => u.id === id)!;
 
 export const emptySetup = (): SetupState => ({ owned: {}, plugged: {} });
@@ -132,9 +136,13 @@ export function trayOf(s: SetupState, slot: Slot): Item[] {
 /** #551 Les puces des univers gagnés avec ce grade. Elles se déduisent du grade : rien à enregistrer, et les joueurs déjà gradés les ont d'office. */
 export const wonSlugs = (grade: number) => ITEMS.filter((i) => i.won && wonById(i.id)!.grade <= grade).map((i) => i.slug);
 
-/** Branche les 8 puces d'un univers d'un coup ; refusé (null) s'il en manque une. */
+/** #702 Les puces d'un univers que le joueur possède, dans l'ordre des emplacements. */
+export const ownedIn = (s: SetupState, id: Uni): Item[] => SLOTS.map((x) => itemOf(x.id, id)).filter((it) => owns(s, it));
+
+/** Branche d'un coup toutes les puces possédées d'un univers, les autres emplacements ne bougent pas ; null s'il n'y en a aucune. */
 export function plugWorld(s: SetupState, id: Uni, at: number): SetupState | null {
-  return SLOTS.reduce<SetupState | null>((n, x) => n && plug(n, itemOf(x.id, id), at), s);
+  const mine = ownedIn(s, id);
+  return mine.length ? mine.reduce((n, it) => plug(n, it, at) ?? n, s) : null;
 }
 
 /** Points dépensés : seulement les puces connues (une puce d'un jeu plus récent ne coûte rien ici). */
