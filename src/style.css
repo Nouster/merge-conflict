@@ -571,7 +571,14 @@ html.reduce-motion * { animation: none !important; transition: none !important; 
 .icheck.ok .itick { opacity: 1; animation: fxpop 0.3s cubic-bezier(.3, 1.8, .5, 1) both; }
 .iapproved { font: 600 14px var(--sans); color: var(--ours); opacity: 0; }
 .iapproved.show { opacity: 1; animation: fxpop2 0.3s both; }
-.iplay { align-self: flex-start; background: #238636; color: #fff; border: 0; font: 700 15px var(--sans); padding: 9px 18px; min-height: 44px; border-radius: 6px; opacity: 0; cursor: pointer; }
+/* #712 Principal terminal, à la taille et à la place validées pour l'intro (exception notée dans docs/boutons.md) */
+.iplay { align-self: flex-start; box-sizing: border-box; min-width: 96px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--ours); border-radius: 6px; background: #010409; color: var(--text); font: 700 15px var(--mono); opacity: 0; cursor: pointer; }
+.iprompt { color: var(--ours); }
+.iplay:active, .intro.go .iplay { background: #3fb950; color: #010409; }
+.iplay:active .iprompt, .intro.go .iprompt { color: #010409; }
+@media (hover: hover) { .iplay:hover:not(:active) { background: #0d1a12; border-color: #56d364; } }
+/* Il prend le focus tout seul : le contour n'apparaît que si le joueur navigue au clavier */
+.intro:not(.kb) .iplay:focus-visible { outline: none !important; }
 .iplay.show { opacity: 1; animation: fxbadge 0.4s cubic-bezier(.3, 1.8, .5, 1) both; }
 .iskip { position: absolute; right: 16px; bottom: 16px; background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 6px; padding: 8px 14px; font: 600 14px var(--sans); cursor: pointer; }
 .iskip:hover, .iskip:focus-visible { color: var(--text); border-color: var(--muted); }
