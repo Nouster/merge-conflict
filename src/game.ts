@@ -175,6 +175,8 @@ export interface ExamHooks {
   /** « Copie à corriger » : ce qui est écrit à la place de chaque mot (vide : le mot est juste). */
   prefill?: string[];
 }
+/** Dernière lettre posée : le temps de la voir avant que les mots restants se valident seuls (ms). */
+const CLOSE_OUT_MS = 600;
 /** #655 Cherry-pick d'un mot : départ après la validation (ms) et vitesse ; la lettre se pose vers 1,5 s. */
 const CHERRY_AT = 500, CHERRY_SPEED = 1.6;
 /** #671 Bulles de la jauge des debugs, puis écart entre deux ◆ qui éclatent en fin de grille (ms). */
@@ -557,6 +559,7 @@ export class Game {
       else if (this.mysteryFound) this.finish(0);
       else this.askMystery(0);
     } else if (cur) this.selectWord(cur.solved ? (this.words.find((w) => !w.solved)?.index ?? 0) : cur.index, cur.cells.includes(s.current.cell) ? s.current.cell : undefined);
+    this.closeOut();
     if (this.hotfix?.exam) return this.say("Examen repris là où tu l'avais laissé.");
     this.flashGauge("Grille reprise", "up");
     this.say("Grille reprise là où tu l'avais laissée.");
@@ -638,6 +641,7 @@ export class Game {
     this.cascade?.destroy();
     this.lock?.destroy();
     this.stopDeps();
+    window.clearTimeout(this.closeOutTimer);
     this.abortHold?.destroy();
     this.persist();
     window.removeEventListener("pagehide", this.persist);
@@ -1632,6 +1636,7 @@ export class Game {
   private afterChange(_cell: Cell) {
     this.paintMystery();
     this.refreshValidate();
+    this.closeOut();
   }
 
   private isFull(w: WordState) {
@@ -1664,6 +1669,7 @@ export class Game {
     if (attempt === w.answer) return this.solve(w);
     if (attempt === w.lastAttempt) return this.showToast("Tu as déjà proposé ce mot : modifie-le avant un nouveau commit.");
     w.lastAttempt = attempt;
+    window.clearTimeout(this.closeOutTimer); // le résultat du commit passe avant le rappel
     if (this.lock?.word === w) this.lock.cut(); // libéré puis faux avant la fin de l'explosion : la place est au nouveau conflit
     const label = this.wordLabel(w);
     const penalty = this.rules.penalty;
@@ -1795,10 +1801,55 @@ export class Game {
       this.askMystery(reducedMotion() ? 0 : links.length ? cascadeMs : end + 250);
     } else if (!this.finished) {
       this.stayOrNext();
+      this.closeOut();
     }
     // À la suite du dernier message : une annonce à part l'effacerait avant sa lecture
     if (lockNews) this.say(`${this.live.textContent} ${lockNews}`);
     if (links.length) this.say(`${this.live.textContent} Merge de ${links.length} commit${links.length > 1 ? "s" : ""} : bonus ${linkPts}.`);
+  }
+
+  private closeOutTimer?: number;
+  /** Nombre de mots restants déjà annoncé : le rappel ne revient pas à chaque lettre corrigée. */
+  private reminded = 0;
+
+  /**
+   * Plus une case vide, mais il manque des commits.
+   * Merge final trouvé et lettres toutes acquises : les mots remplis par leurs seuls croisements (FOR, ADD…) ont l'air déjà
+   * validés, ils se valident un à un, chacun après la cascade du précédent. Sinon on rappelle ce qui reste, sans rien vérifier.
+   */
+  private closeOut() {
+    window.clearTimeout(this.closeOutTimer);
+    if (!this.uncommitted().length) return;
+    const busy = Math.max(this.cascade?.wait() ?? 0, this.depUntil - performance.now(), 0);
+    this.closeOutTimer = window.setTimeout(() => {
+      if (!this.root.isConnected) return;
+      if (this.frozen || this.cardPending || this.gifting.size || (this.cascade?.wait() ?? 0) > 0) return this.closeOut();
+      const left = this.uncommitted();
+      const next = left.find((w) => !this.lock?.closed(w));
+      if (!next) return;
+      if (this.mysteryFound && left.every((w) => w.cells.every((c) => this.isLocked(c)))) {
+        this.selectWord(next.index);
+        this.solve(next);
+      } else this.remind(next, left.length);
+    }, busy + CLOSE_OUT_MS);
+  }
+
+  /** Mots sans commit quand toute la grille est remplie (vide tant qu'il reste une case à remplir). */
+  private uncommitted() {
+    if (this.hotfix || this.opts.autoNext || this.finished || [...this.cells.values()].some((c) => !c.value)) return [];
+    return this.words.filter((w) => !w.solved);
+  }
+
+  /** #701 Va au premier mot sans commit ; un mot en cours de saisie n'est jamais quitté. */
+  private remind(next: WordState, left: number) {
+    if (this.merging) return;
+    if (this.words[this.current.word].solved) this.selectWord(next.index);
+    else if (left === 1 || this.reminded === left) return; // le mot qui reste est déjà sélectionné, sa touche commit est allumée
+    this.reminded = left;
+    this.stowKeyboard(false);
+    const msg = `Il reste ${left} mot${left > 1 ? "s" : ""} à commit.`;
+    this.showToast(msg);
+    this.say(msg);
   }
 
   // ───────────────────────────── #585 cherry-pick et #638 cases dorées
@@ -2430,6 +2481,7 @@ export class Game {
       }
       this.refreshCascade();
       if (gridDone) this.finish(duration + 300, 1200);
+      else this.closeOut();
     } else {
       this.score -= SCORE.mysteryWrong;
       this.refreshStats();
