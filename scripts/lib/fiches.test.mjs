@@ -123,3 +123,8 @@ test("#214 défis : un vrai et un faux, champs remplis", () => {
 test("#214 défis : la phrase doit être copiée telle quelle de la fiche", () => {
   has(check(ok.replace('phrase: "Toutes les classes héritent', 'phrase: "Toutes les classes Java héritent')), "phrase introuvable");
 });
+
+test("#719 un bloc ```python est un exemple accepté", () => {
+  const card = ok.replace("## En Java", "## En pratique").replace(/```java\n[\s\S]*?\n```/, "```python\nfrom sklearn.tree import DecisionTreeClassifier\n```");
+  assert.deepEqual(check(card), []);
+});

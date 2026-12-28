@@ -11,6 +11,7 @@
 //   hcl        → Terraform : blocs « type "nom" { … } » équilibrés, attributs « clé = valeur », chaînes fermées
 //   javascript → syntaxe (node --check)
 //   html       → balises bien fermées, scripts en ligne relus par node --check
+//   python     → syntaxe seulement, avec python3 (le bloc est analysé, jamais exécuté : aucune bibliothèque requise)
 // Usage : npm run check:examples   (REQUIRE_JAVA_LIBS=1 : échoue si les bibliothèques Java de test manquent)
 import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { availableParallelism, tmpdir } from "node:os";
@@ -150,6 +151,22 @@ function checkHtml(code, dir) {
   for (const [i, s] of [...code.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].entries()) checkJs(s[1], join(dir, `script${i}`));
 }
 
+// #719 Python : compile() analyse le bloc sans l'exécuter, les imports (pandas, scikit-learn…) ne sont donc pas résolus
+const PY_CHECK = `import sys
+try:
+    compile(sys.stdin.buffer.read(), "exemple.py", "exec")
+except (SyntaxError, ValueError) as e:
+    import traceback
+    sys.exit("".join(traceback.format_exception_only(e)))`;
+function checkPython(code) {
+  try {
+    execFileSync("python3", ["-I", "-c", PY_CHECK], { input: code, stdio: ["pipe", "pipe", "pipe"] });
+  } catch (e) {
+    if (e.code === "ENOENT") throw new Error("python3 introuvable : installez Python 3 pour vérifier les exemples Python");
+    throw e;
+  }
+}
+
 let sqlite;
 async function runSql(code) {
   sqlite ??= (await import("node:sqlite")).DatabaseSync;
@@ -213,6 +230,7 @@ async function check({ theme, file, i, lang, code }) {
         cont = l.endsWith("\\");
       }
     } else if (lang === "http") checkHttp(code);
+    else if (lang === "python") checkPython(code);
     else if (lang === "json") JSON.parse(code);
     else if (lang === "ini") checkIni(code);
     else if (lang === "hcl") checkHcl(code);
