@@ -148,7 +148,7 @@ export const joining = (local: SaveDoc, account: SaveDoc): SaveDoc => ({
 export function replaceBy(doc: SaveDoc) {
   clearGridSaves();
   // #684 les compteurs partent avec l'identifiant de l'appareil : il en prend un nouveau, ses prochaines réponses comptent toutes
-  for (const name of ["defis:v1", "defis:v2", "profile:v1", "hotfix:v1", "home-seen:v1", "head-shown:v1", "folds:v1"]) removeKey(name);
+  for (const name of ["defis:v1", "defis:v2", "profile:v1", "hotfix:v1", "home-seen:v1", "folds:v1"]) removeKey(name);
   apply(doc);
   forgetSync();
 }

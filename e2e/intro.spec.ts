@@ -28,8 +28,8 @@ test.describe("#13 Introduction", () => {
     await intro.locator(".iplay").click();
     // Puis l'accueil
     await expect(intro).toHaveCount(0);
-    await expect(page.locator("a.level").first()).toBeVisible();
-    await page.locator("a.level").first().click();
+    await expect(page.locator(".gg-dot").first()).toBeVisible();
+    await page.locator(".gg-dot").first().click();
     await expect(page.locator(".grid")).toBeVisible();
   });
 
@@ -39,7 +39,7 @@ test.describe("#13 Introduction", () => {
     await page.goto("./");
     await expect(page.locator(".iplay")).toHaveClass(/show/, { timeout: 8000 });
     await page.locator(".iplay").click();
-    await expect(page.locator("a.level").first()).toBeVisible();
+    await expect(page.locator(".gg-dot").first()).toBeVisible();
     await expect.poll(track).toBe("home");
     // Passée au clavier
     await page.goto("./?intro");
@@ -107,6 +107,6 @@ test.describe("#13 Introduction et « réduire les animations »", () => {
     await page.goto("./");
     await page.waitForTimeout(300);
     await expect(page.locator(".intro")).toHaveCount(0);
-    await expect(page.locator("a.level").first()).toBeVisible();
+    await expect(page.locator(".gg-dot").first()).toBeVisible();
   });
 });

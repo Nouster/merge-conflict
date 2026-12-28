@@ -160,7 +160,6 @@ function setSeen(i: number) {
 /** git reset --hard : le grade repart de zéro avec la progression. */
 export function resetGrade() {
   setSeen(-1);
-  resetGradeBar();
   saveOnboarding({ met: loadOnboarding().met.filter((id) => !id.startsWith("exam:")) }); // #690 les examens s'annonceront de nouveau
   try {
     localStorage.removeItem(XP_KEY);
@@ -380,55 +379,4 @@ export function rankPill(pulse = false): HTMLElement {
   });
   slot.append(btn);
   return slot;
-}
-
-const BAR_KEY = IS_DEVELOP ? "merge-conflict:develop:grade-bar:v1" : "merge-conflict:grade-bar:v1";
-
-/**
- * #213 Accueil : le chemin vers le grade suivant, tant qu'on est sous Junior.
- * Sans grade : « Premier grade Stagiaire · x/5 notions ». Stagiaire : « Prochain grade Alternant·e · x/50 notions »
- * et le teaser du Hotfix. La barre se remplit une fois, quand le nombre de notions a monté.
- */
-export function nextGradeBlock(): HTMLElement | null {
-  const s = gradeState();
-  if (s.index > 0) return null;
-  const next = GRADES[s.index + 1];
-  const p = s.progress[s.index + 1];
-  const pct = Math.round((Math.min(p.done, p.total) / p.total) * 100);
-  let before = pct;
-  try {
-    const v = localStorage.getItem(BAR_KEY);
-    before = v === null ? 0 : Math.min(pct, Number(v) || 0);
-    localStorage.setItem(BAR_KEY, String(pct));
-  } catch {
-    /* navigation privée */
-  }
-  const fill = h("span", { style: `width: ${pct}%; --from: ${before}%; background: ${next.color}` });
-  if (before < pct && !reducedMotion()) fill.classList.add("fill");
-  return h(
-    "section",
-    { class: "next-grade", "aria-label": s.index < 0 ? "Premier grade" : "Prochain grade" },
-    h(
-      "div",
-      { class: "ng-row" },
-      h("span", {}, s.index < 0 ? "Premier grade" : "Prochain grade"),
-      h("b", { style: `color: ${s.index < 0 ? "var(--text)" : next.color}` }, `${next.name} · ${gradeTag(next)}`),
-      h("span", { class: "muted ng-count" }, `${Math.min(p.done, p.total)}/${p.total} notions`),
-    ),
-    h(
-      "div",
-      { class: "ng-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(p.total), "aria-valuenow": String(Math.min(p.done, p.total)), "aria-label": `${Math.min(p.done, p.total)} notions sur ${p.total} vers ${next.name}` },
-      fill,
-    ),
-    s.index === 0 ? h("p", { class: "ng-teaser" }, "Au grade Alternant·e, la prod commence à tomber…") : null,
-  );
-}
-
-/** git reset --hard : la barre repartira de zéro. */
-export function resetGradeBar() {
-  try {
-    localStorage.removeItem(BAR_KEY);
-  } catch {
-    /* navigation privée */
-  }
 }

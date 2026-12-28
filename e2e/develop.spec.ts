@@ -63,13 +63,13 @@ test("site develop : le mode test débloque les niveaux et les puces sans rien e
   const sw = page.getByRole("switch", { name: "Tout débloquer" });
   await expect(sw).toHaveAttribute("aria-checked", "false");
   await page.goto("./");
-  await expect(page.locator("[data-locked=true]").first()).toBeVisible();
+  await expect(page.locator(".gg-lv.locked").first()).toBeVisible();
   await page.goto("./#/reglages");
   await sw.click();
   await expect(sw).toHaveAttribute("aria-checked", "true");
   await page.goto("./");
-  await expect(page.locator(".gg-row").first()).toBeVisible();
-  await expect(page.locator("[data-locked=true]")).toHaveCount(0);
+  await expect(page.locator(".gg-lv").first()).toBeVisible();
+  await expect(page.locator(".gg-lv.locked")).toHaveCount(0);
   await page.goto("./#/setup");
   await expect(page.locator(".su-lock")).toHaveCount(0);
   const owned = await page.evaluate(() => localStorage.getItem("merge-conflict:develop:setup:v1"));

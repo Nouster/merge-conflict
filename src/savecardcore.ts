@@ -18,8 +18,8 @@ export const showCard = (grids: number, signedIn: boolean, grade: number, m: Car
 
 export const later = (m: CardMemory, grade: number): CardMemory => ({ later: m.later + 1, grade });
 
-type Records = Record<string, { best: number; stars: number; plays: number }>;
-const mark = (r: Records[string]) => `${r.best}/${r.stars}/${r.plays}`;
+type Records = Record<string, { best: number; stars: number; won?: number; plays: number }>;
+const mark = (r: Records[string]) => `${r.best}/${r.stars}/${r.plays}${r.won === undefined ? "" : `/${r.won}`}`;
 
 /** Ce qui est envoyé, retenu en court pour compter les grilles qui attendent. */
 export const sentMarks = (grids: Records): Record<string, string> => Object.fromEntries(Object.entries(grids).map(([id, r]) => [id, mark(r)]));

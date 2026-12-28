@@ -2,7 +2,7 @@
 // Boutons : ▸ ▾ déplie, la pastille claire lance une grille ; une ligne qui ne fait rien n'a pas de survol.
 import { sound } from "./audio";
 import { BRANCH_LOGOS } from "./branchlogos";
-import { checksLabel } from "./checks";
+import { checkRow } from "./checks";
 import { ALL_GRIDS, THEMES } from "./config";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
@@ -106,8 +106,8 @@ function branchItem({ t, all, done, sum, gain }: Branch, progress: Progress, new
     caret,
   );
   const row = (g: Grid) => {
-    const { best, stars } = progress[g.id];
-    const checks = h("small", { class: "st-chk", role: "img", "aria-label": checksLabel(stars) }, h("i", {}, "✓".repeat(stars)), "○".repeat(3 - stars));
+    const { best } = progress[g.id];
+    const checks = checkRow(progress[g.id], g.words.length);
     return h("div", { class: "st-row" }, h("div", {}, h("span", {}, place(g)), checks), h("span", { class: "st-best" }, fmt(best)), goPill(g, "Rejouer", `Rejouer ${t.short}, ${place(g)}, record ${fmt(best)}`));
   };
   const rows = done.length ? done.map(row) : [h("div", { class: "st-row" }, h("div", {}, h("span", {}, place(all[0]))), goPill(all[0], "Jouer", `Jouer ${t.short}, ${place(all[0])}`))];
