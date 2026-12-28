@@ -1,6 +1,7 @@
 // #693 La barre d'onglets : Branches, Notions et Setup, sur ces trois pages seulement. En bas sur téléphone, dans la barre du haut sur ordinateur.
 import { sound } from "./audio";
 import { h } from "./dom";
+import { FORK_TAB } from "./forkicon";
 import { reducedMotion } from "./fx";
 import { introClosed } from "./intro";
 import { CPU } from "./setuppage";
@@ -9,8 +10,7 @@ import { newChips } from "./setupkit";
 type Tab = "#/" | "#/notions" | "#/setup";
 
 const ICONS: Record<Tab, string> = {
-  // Le logo du titre « Branches » (forkicon.ts), traits épaissis pour rester lisible en petit
-  "#/": '<svg class="tb-fork" viewBox="2 0 52 44" fill="none" stroke-linecap="round" stroke-width="4.6"><path stroke="#8b949e" d="M10 8V35"/><path stroke="#f85149" d="M10 29C10 19 20 15 30 15H44"/><g fill="var(--bg)" stroke-width="4"><circle cx="10" cy="7" r="5" stroke="#3fb950"/><circle cx="46" cy="15" r="5" stroke="#f85149"/></g><circle cx="10" cy="36" r="7" fill="#f0b429"/></svg>',
+  "#/": FORK_TAB,
   "#/notions":
     '<svg viewBox="0 0 16 16"><rect x="4.5" y="1" width="9" height="11" rx="1.5" fill="none" stroke="#8b949e" stroke-width="1.3" transform="rotate(9 9 6.5)"/>' +
     '<rect x="2.5" y="3" width="9" height="12" rx="1.5" fill="#21262d" stroke="#e6edf3" stroke-width="1.3"/>' +

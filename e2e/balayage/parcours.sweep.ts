@@ -120,9 +120,7 @@ test("examen de promotion : bouton, consigne, partie, refus et attente", async (
   expect((await examGrid(page, 8)).words).toHaveLength(28);
   await expect(exam.card(page)).toBeVisible({ timeout: 20_000 }); // 12 secondes sans un mot
   await checkScreen(page, info, "examen-refuse", { shot: true });
-  const back = exam.card(page).getByRole("button", { name: "Revenir aux grilles" });
-  await expect(back).not.toHaveAttribute("aria-disabled", "true");
-  await back.click();
+  await exam.card(page).getByRole("button", { name: "Retour aux branches" }).click(); // #718
   await expect(page.getByRole("region", { name: /^Examen/ })).toBeVisible();
   await checkScreen(page, info, "examen-attente", { shot: true });
 });

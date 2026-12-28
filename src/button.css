@@ -32,6 +32,10 @@
 .mcb-event { background: var(--bg2); }
 .mcb-icon { display: inline-flex; flex: none; margin-right: 8px; color: var(--gold); }
 .mcb-quiet { margin: 14px 0; background: none; border-color: transparent; color: #9da7b1; }
+/* #718 Tuile « Retour aux branches » */
+.mcb-home { gap: 10px; border-radius: 10px; background: var(--bg2); color: #c9d1d9; }
+.mcb-fork { display: inline-flex; flex: none; }
+.mcb-fork svg { width: 26px; height: 22px; overflow: visible; }
 .mcb-risky { background: none; border-color: #f85149aa; color: #ff7b72; }
 .mcb-confirm { background: #da3633; border-color: #da3633; color: #fff; }
 

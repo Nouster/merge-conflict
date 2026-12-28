@@ -9,8 +9,12 @@ Référence pour tout écran nouveau ou retouché. Maquette validée le 25/12/20
 | **Principal terminal** | Le geste principal de l'écran | `$ …`, bordure verte, 56 px, 16 px gras | touche « commit » (`keyenter`) | 15 ms |
 | **Événement** | Rare : défi, examen | couleur (grade, thème) sur l'icône seule, 48 px | deux clochettes (`branch`) | 30 ms |
 | **Secondaire** | Autre action utile | fond gris bordé, 48 px | clic doux (`type`) | aucune |
-| **Discret** | Sortir, reporter, voir plus | sans fond ni contour, zone de 48 px, environ 24 px d'air autour | aucun | aucune |
+| **Discret** | Reporter, voir plus | sans fond ni contour, zone de 48 px, environ 24 px d'air autour | aucun | aucune |
 | **Risqué** | Ouvre ou confirme une action qui efface | contour rouge pour ouvrir (`type`), rouge plein pour confirmer (`erase`) | selon l'étape | à la confirmation : 40 ms |
+
+## Rentrer à l'accueil : la tuile « Retour aux branches »
+
+Depuis une fin d'écran (fin de grille, promotion, examen refusé, duel introuvable), rentrer à l'accueil passe toujours par la même tuile, et non par un bouton Discret : logo fork de l'onglet Branches (26 x 22 px) et « Retour aux branches », modèle Secondaire sur fond `--bg2`, rayon 10 px (`homeTile` de `src/hometile.ts`). `git switch <branche>` sert seulement à avancer vers une grille ou un examen.
 
 ## Principal terminal
 

@@ -88,13 +88,12 @@ test("dernière grille d'un niveau : la suivante est au niveau d'après", async 
   await expect(nextButton(end).locator("em")).toHaveText("niv. 2 · 1/5");
 });
 
-test("plus de grille suivante : git switch main, retour à l'accueil", async ({ page }) => {
+test("#718 plus de grille suivante ici : la commande revient à la première grille à jouer de la branche", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const end = await play(page, { grid: loadGridK("poo", 3, 5) });
-  await expect(nextButton(end)).toContainText("git switch main");
-  await expect(nextButton(end)).toHaveAccessibleName("Retour aux branches");
+  await expect(nextButton(end)).toHaveAccessibleName(`Grille suivante : ${g.title}, 1/5`);
   await nextButton(end).click();
-  await expect(page).toHaveURL(/#\/$/);
+  await expect(page).toHaveURL(/#\/poo\/1$/);
 });
 
 test("animations réduites : état final tout de suite", async ({ page }) => {

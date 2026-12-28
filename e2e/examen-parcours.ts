@@ -89,10 +89,11 @@ export function examJourneys() {
     await expect(page.locator(".fiche-panel")).toHaveCount(0);
     expect(await stored(page, "exams:v1")).toEqual({ 1: { attempt: 1, done: [] } });
     expect(await stored(page, "grade-seen:v2")).toBe(0);
-    const back = exam.card(page).getByRole("button", { name: "Revenir aux grilles" });
-    await expect(back).toBeInViewport();
-    await expect(back).not.toHaveAttribute("aria-disabled", "true");
-    await back.click();
+    // #718 la prochaine grille à jouer en principal, puis la tuile de retour
+    const go = exam.card(page).getByRole("button", { name: /^Grille suivante : / });
+    await expect(go).toBeInViewport();
+    await expect(go).toContainText("git switch");
+    await exam.card(page).getByRole("button", { name: "Retour aux branches" }).click();
     await expect(page.getByRole("region", { name: "Examen Alternant·e" })).toBeVisible();
     await expect(exam.star(page, 1)).toHaveCount(0);
     // l'adresse de l'examen ne contourne pas l'attente

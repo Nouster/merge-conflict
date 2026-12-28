@@ -24,18 +24,33 @@ export function parseByTheme(raw: unknown): Record<string, string> {
   return out;
 }
 
+const openGrids = (branches: readonly MapBranch[]) =>
+  branches.flatMap((b) => b.levels.filter((l) => l.open).flatMap((l) => l.ids.map((id, i) => ({ id, pos: { theme: b.theme, level: l.level, grid: i + 1 } }))));
+
 /**
- * #692 HEAD vise toujours une grille à jouer : la dernière ouverte si elle n'est pas finie, sinon la suivante de sa branche
- * (puis celles sautées avant elle), sinon la première grille à jouer d'un niveau ouvert. Tout est fini : la dernière jouée.
+ * #718 La grille à jouer à partir de `lastId`, parmi les niveaux ouverts : elle-même si elle n'est pas finie, sinon la suivante
+ * de sa branche, puis celles sautées avant elle, puis les branches d'après dans l'ordre de l'accueil, en boucle.
+ * Grille inconnue : la première à jouer. null : tout est fini.
  */
-export function headTarget(lastId: string | null, branches: readonly MapBranch[], finished: (id: string) => boolean): HeadPos | null {
-  const open = branches.flatMap((b) => b.levels.filter((l) => l.open).flatMap((l) => l.ids.map((id, i) => ({ id, pos: { theme: b.theme, level: l.level, grid: i + 1 } }))));
+export function nextToPlay(lastId: string | null, branches: readonly MapBranch[], finished: (id: string) => boolean): HeadPos | null {
+  const open = openGrids(branches);
   const at = open.findIndex((g) => g.id === lastId);
-  const last = open[at];
-  if (last && !finished(last.id)) return last.pos;
+  if (open[at] && !finished(open[at].id)) return open[at].pos;
   const todo = open.filter((g) => !finished(g.id));
-  const mine = last ? todo.filter((g) => g.pos.theme === last.pos.theme) : [];
-  return (mine.find((g) => open.indexOf(g) > at) ?? mine[0] ?? todo[0] ?? last ?? open.at(-1))?.pos ?? null;
+  const from = branches.findIndex((b) => b.levels.some((l) => l.ids.includes(lastId ?? "")));
+  if (from < 0) return todo[0]?.pos ?? null;
+  for (let k = 0; k < branches.length; k++) {
+    const mine = todo.filter((g) => g.pos.theme === branches[(from + k) % branches.length].theme);
+    const found = (k === 0 && mine.find((g) => open.indexOf(g) > at)) || mine[0];
+    if (found) return found.pos;
+  }
+  return null;
+}
+
+/** #692 HEAD vise toujours une grille à jouer (la même que la commande de fin) ; tout est fini : la dernière jouée. */
+export function headTarget(lastId: string | null, branches: readonly MapBranch[], finished: (id: string) => boolean): HeadPos | null {
+  const open = openGrids(branches);
+  return nextToPlay(lastId, branches, finished) ?? (open.find((g) => g.id === lastId) ?? open.at(-1))?.pos ?? null;
 }
 
 /** Notions qu'une grille apporterait vraiment : ses mots, sans doublon, pas encore trouvés. */

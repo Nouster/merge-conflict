@@ -70,6 +70,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: The locked word now has its own look and sound in each universe of your Setup
 - feat: On a crossing square, the clue now shows both word numbers: tap one to pick the direction and jump to its first empty letter.
 - fix: The intro button now looks like the rest of the game: "$ jouer" replaces the green button
+- feat: a "Retour aux branches" button takes you home from every end screen, and "git switch" now always leads to your next grid, even on another branch.
 
 ## v2.5.0 · Promotion Exams & New Worlds
 
