@@ -1,6 +1,6 @@
 ---
 mot: OBJECT
-titre: Object
+titre: "Objet (Object)"
 niveau: 1
 voir_aussi: [SUPERCLASS, INHERITANCE, CLASS]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-`Object` est la **classe racine** de Java : toutes les classes en descendent, même celles qui ne le disent pas. Elle fournit les méthodes communes `equals`, `hashCode` et `toString`.
+Un **objet** est une **entité créée à partir d'une classe**, avec son état et ses méthodes. En Java, tous descendent de la classe racine `Object`, qui fournit `equals`, `hashCode` et `toString`.
 
 ## Analogie
 

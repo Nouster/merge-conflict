@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Le bloc **lifecycle** règle la façon dont Terraform **crée, remplace et supprime** une ressource : `prevent_destroy` refuse toute destruction, `create_before_destroy` évite une coupure, `ignore_changes` ignore un argument modifié ailleurs.
+Le bloc **lifecycle** règle la façon dont Terraform **crée, remplace et supprime** une ressource : `prevent_destroy` bloque sa destruction tant qu'elle reste dans le code, `create_before_destroy` évite une coupure, `ignore_changes` ignore un argument modifié ailleurs.
 
 ## Analogie
 

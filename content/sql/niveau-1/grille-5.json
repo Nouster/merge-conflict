@@ -22,7 +22,7 @@
       "answer": "DBMS",
       "clue": "Sigle anglais du logiciel qui gère les bases de données.",
       "alt": [
-        "PostgreSQL est un ___ libre."
+        "`PostgreSQL is an open source ___.`"
       ],
       "fact": "En français, on écrit SGBD."
     },
@@ -76,7 +76,7 @@
     },
     {
       "answer": "WORKBENCH",
-      "clue": "Outil graphique officiel de MySQL, « ___ » en anglais.",
+      "clue": "Outil graphique officiel de MySQL ; son nom anglais veut dire « établi ».",
       "alt": [
         "`MySQL ___` : éditeur et schémas."
       ],
@@ -142,7 +142,7 @@
       "answer": "RESTORE",
       "clue": "Recharger une base à partir d'une sauvegarde.",
       "alt": [
-        "`pg___ -d mydb base.dump`"
+        "`pg____ -d mydb base.dump`"
       ],
       "fact": "Une sauvegarde jamais rechargée n'est pas une sauvegarde sûre."
     },
@@ -150,7 +150,7 @@
       "answer": "CSV",
       "clue": "Format texte où les valeurs sont séparées par des virgules.",
       "alt": [
-        "`\\copy t TO 'f.___' WITH HEADER`"
+        "`\\copy t TO 'f.___' WITH (FORMAT ___, HEADER)`"
       ],
       "fact": "Le format ne dit rien du type des colonnes."
     },
@@ -196,7 +196,7 @@
     },
     {
       "answer": "TEXT",
-      "clue": "Type de texte sans longueur maximale fixée.",
+      "clue": "Type pour des chaînes sans longueur maximale fixée.",
       "alt": [
         "`bio ___`"
       ],
@@ -212,9 +212,9 @@
     },
     {
       "answer": "NUMERIC",
-      "clue": "Type à virgule exact, dont on fixe précision et échelle.",
+      "clue": "Type à virgule exact, synonyme de `DECIMAL`.",
       "alt": [
-        "`taux ___(5,4)`"
+        "`DECIMAL(5,4)` peut aussi s'écrire `___(5,4)`."
       ],
       "fact": "Ses calculs sont exacts mais plus lents que ceux des nombres flottants."
     },

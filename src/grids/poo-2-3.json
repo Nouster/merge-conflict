@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "ROBUSTNESS",
-    "clue": "Capacité d'un programme à continuer de fonctionner malgré des erreurs.",
+    "clue": "Qualité d'un programme qui tient bon malgré les erreurs (mot anglais).",
     "fact": "Une exception bien gérée évite qu'une erreur isolée ne fasse tomber tout le programme.",
     "cells": [
       [
@@ -64,7 +64,7 @@
       "answer": "JOIN",
       "clue": "Méthode qui attend la fin d'un autre fil.",
       "alt": [
-        "`t.___();`"
+        "`t.___();` puis on continue, une fois le fil `t` terminé."
       ],
       "fact": "Elle lève `InterruptedException`, à traiter."
     },
@@ -110,9 +110,9 @@
       "row": 4,
       "col": 0,
       "answer": "INT",
-      "clue": "`Integer.parseInt` renvoie ce type.",
+      "clue": "Type primitif entier sur 32 bits, le choix par défaut pour compter.",
       "alt": [
-        "`___ port = Integer.parseInt(texte);`"
+        "`(___) 3.9` donne 3."
       ],
       "fact": "Un texte invalide lève `NumberFormatException`."
     },
@@ -124,7 +124,7 @@
       "answer": "MESSAGE",
       "clue": "Texte descriptif porté par une exception (mot anglais).",
       "alt": [
-        "`e.getMessage()`"
+        "`new IllegalStateException(\"stock vide\")` : \"stock vide\" est son ___."
       ],
       "fact": "Y mettre la valeur fautive fait gagner des heures."
     },
@@ -208,7 +208,7 @@
       "answer": "RUN",
       "clue": "Méthode de l'interface `Runnable`.",
       "alt": [
-        "`public void ___() { }`"
+        "`class Tache implements Runnable { public void ___() { } }`"
       ],
       "fact": "L'appeler directement l'exécute dans le fil courant."
     },
@@ -232,7 +232,7 @@
       "answer": "PEEK",
       "clue": "Il regarde l'élément en tête sans le retirer.",
       "alt": [
-        "`file.___()`"
+        "`file.___()` lit la tête de la file et la laisse en place."
       ],
       "fact": "Sur une file vide, il renvoie `null` sans lever d'exception."
     },
@@ -328,7 +328,7 @@
       "answer": "STACKTRACE",
       "clue": "Liste des appels imprimée quand une exception remonte (un seul mot).",
       "alt": [
-        "`e.printStackTrace()` l'écrit."
+        "La console l'affiche sous le message, avec des lignes commençant par `at`."
       ],
       "fact": "La première ligne venant de ton code est souvent la bonne piste."
     },
@@ -350,7 +350,7 @@
       "row": 8,
       "col": 0,
       "answer": "CAST",
-      "clue": "Il peut échouer avec `ClassCastException`.",
+      "clue": "Conversion explicite qui échoue si l'objet n'est pas du type annoncé.",
       "alt": [
         "`(Chien) animal` en est un."
       ],
@@ -388,7 +388,7 @@
       "answer": "HASHSET",
       "clue": "Ensemble sans doublons, non trié, très rapide à interroger.",
       "alt": [
-        "`new ___<>(liste)` retire les doublons."
+        "`new ___<>(liste)` retire les doublons, sans trier."
       ],
       "fact": "Il s'appuie sur `hashCode` et `equals`."
     },
@@ -400,7 +400,7 @@
       "answer": "ERROR",
       "clue": "Contrairement à une exception, on ne cherche pas à la rattraper.",
       "alt": [
-        "`OutOfMemoryError`"
+        "Une mémoire épuisée en lève une, sous-classe de `Throwable`."
       ],
       "fact": "Attraper `Throwable` l'attrape aussi : à éviter."
     },
@@ -422,9 +422,9 @@
       "row": 15,
       "col": 6,
       "answer": "HASH",
-      "clue": "`hashCode` renvoie ce nombre, en un mot.",
+      "clue": "Empreinte entière d'un objet, comparée avant même d'appeler `equals`.",
       "alt": [
-        "Il sert à choisir la case d'une `HashMap`."
+        "Deux clés égales selon `equals` doivent avoir le même."
       ],
       "fact": "Il doit rester stable tant que l'objet sert de clé."
     },

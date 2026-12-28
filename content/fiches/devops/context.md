@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **contexte** d'Actions est un objet qui décrit le run : dépôt, variables, secrets. On le lit dans des expressions.
+Dans GitHub Actions, un **contexte** est un objet qui décrit le run : dépôt, variables, secrets. Avec `docker build`, c'est le **dossier transmis au moteur** : `COPY` y puise, `.dockerignore` en exclut.
 
 ## Analogie
 

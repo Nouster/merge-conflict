@@ -6,7 +6,7 @@
   "seed": 4,
   "mystery": {
     "answer": "SCALABILITY",
-    "clue": "La capacité d'un système à tenir une charge croissante en ajoutant des ressources.",
+    "clue": "Capacité à tenir une charge croissante en ajoutant des ressources. En anglais.",
     "fact": "Elle se vérifie par des tests de charge, pas seulement sur le papier."
   },
   "words": [
@@ -84,7 +84,7 @@
     },
     {
       "answer": "PROBE",
-      "clue": "`livenessProbe:` : de quel mécanisme s'agit-il ?",
+      "clue": "Test de santé que Kubernetes répète sur un conteneur. En anglais.",
       "alt": [
         "`Readiness ___ failed: HTTP 503`"
       ],
@@ -132,7 +132,7 @@
     },
     {
       "answer": "GITOPS",
-      "clue": "`git revert` suffit à revenir en production : quelle pratique ?",
+      "clue": "`git revert` suffit à annuler un déploiement : quelle pratique ?",
       "alt": [
         "Flux observe un dépôt et applique : c'est le ___."
       ],
@@ -140,7 +140,7 @@
     },
     {
       "answer": "SERVER",
-      "clue": "`kubectl ___-side apply` : où se calcule la fusion ?",
+      "clue": "`kubectl apply --___-side` : où se calcule alors la fusion ?",
       "alt": [
         "`docker version` sépare la partie Client et la partie ___."
       ],
@@ -212,9 +212,9 @@
     },
     {
       "answer": "WIKI",
-      "clue": "`runbook: https://___.acme.io/api-down`",
+      "clue": "`https://___.acme.io` : des pages que toute l'équipe peut corriger.",
       "alt": [
-        "Le lien d'une alerte pointe vers une page du ___."
+        "L'alerte renvoie au ___ d'équipe, où chacun peut corriger la procédure."
       ],
       "fact": "Une procédure introuvable à 3 h du matin n'existe pas."
     },
@@ -228,7 +228,7 @@
     },
     {
       "answer": "POD",
-      "clue": "`CrashLoopBackOff` : quel objet Kubernetes redémarre en boucle ?",
+      "clue": "`CrashLoopBackOff` : dans quel objet Kubernetes un conteneur redémarre-t-il en boucle ?",
       "alt": [
         "`kubectl get ___s -w`"
       ],
@@ -246,7 +246,7 @@
       "answer": "DEPENDS",
       "clue": "`needs: [build]` en CI ; en Compose : `____on`.",
       "alt": [
-        "`helm ___ency update` : ce qu'attend le chart."
+        "`condition: service_healthy` se place sous `____on:` dans Compose."
       ],
       "fact": "Une dépendance cachée se découvre souvent pendant une panne."
     },
@@ -260,7 +260,7 @@
     },
     {
       "answer": "JAEGER",
-      "clue": "Interface qui affiche la cascade des spans d'une requête.",
+      "clue": "Outil de tracing né chez Uber : il affiche la cascade des spans d'une requête.",
       "alt": [
         "`all-in-one` sur le port 16686 : quel outil de tracing ?"
       ],

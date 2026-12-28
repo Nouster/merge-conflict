@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-La « classe de base » est **celle dont d'autres héritent**. Le terme vient de C++ et C# ; Java dit superclasse.
+La « classe de base » est **celle dont d'autres héritent**. Le terme est courant en C++ et C# ; Java dit superclasse.
 
 ## Analogie
 

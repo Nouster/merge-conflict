@@ -30,7 +30,7 @@
       "answer": "INTRINSIC",
       "clue": "Dans le poids mouche, l'état partagé qui ne dépend pas du contexte.",
       "alt": [
-        "La forme d'une lettre, mais pas sa position : état ___."
+        "La forme d'une lettre, mais pas sa position : « ___ state »."
       ],
       "fact": "Il doit être immuable pour être partagé."
     },
@@ -68,7 +68,7 @@
     },
     {
       "answer": "TRAIT",
-      "clue": "Unité de comportement réutilisable, proche d'une interface avec du code.",
+      "clue": "Unité de comportement réutilisable que Scala et PHP déclarent avec un mot-clé dédié.",
       "alt": [
         "Scala et PHP ont ce mot-clé."
       ],
@@ -112,11 +112,11 @@
       "alt": [
         "La façade connaît le ___, pas l'inverse."
       ],
-      "fact": "Le client n'en voit rien."
+      "fact": "La façade n'interdit pas d'accéder directement à ces classes si besoin."
     },
     {
       "answer": "FACTORIES",
-      "clue": "Au pluriel : les objets spécialisés dans la création d'autres objets.",
+      "clue": "En anglais, au pluriel : les objets spécialisés dans la création d'autres objets.",
       "alt": [
         "L'Abstract Factory les regroupe par famille."
       ],
@@ -142,7 +142,7 @@
       "answer": "EXTRINSIC",
       "clue": "Dans le poids mouche, l'état propre à chaque usage, passé en paramètre.",
       "alt": [
-        "La position d'une lettre à l'écran : état ___."
+        "La position d'une lettre à l'écran : « ___ state »."
       ],
       "fact": "Le sortir de l'objet permet de le partager."
     },
@@ -204,7 +204,7 @@
     },
     {
       "answer": "SELF",
-      "clue": "Référence de l'objet à lui-même dans d'autres langages (mot anglais).",
+      "clue": "Référence de l'objet à lui-même en Python ou en Ruby (mot anglais).",
       "alt": [
         "Python : premier paramètre `___`."
       ],

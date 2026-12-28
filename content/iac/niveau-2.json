@@ -52,7 +52,7 @@
       "alt": [
         "`___ { name = \"tag:Name\" values = [\"web\"] }` dans un `data`."
       ],
-      "fact": "Si une source au singulier comme `aws_ami` trouve plusieurs résultats, Terraform s'arrête en erreur."
+      "fact": "Sans `most_recent = true`, `aws_ami` s'arrête en erreur si plusieurs images correspondent."
     },
     {
       "answer": "HANDLER",
@@ -64,7 +64,7 @@
     },
     {
       "answer": "EXTRAVARS",
-      "clue": "`-e version=2.4` : ces variables passées en ligne de commande gagnent toujours.",
+      "clue": "`-e version=2.4` : ce qu'on passe ainsi en ligne de commande gagne toujours.",
       "alt": [
         "Les valeurs passées avec `-e`, au sommet des priorités."
       ],
@@ -76,7 +76,7 @@
       "alt": [
         "Dans `port: 80`, ce qu'est `80` pour YAML : une valeur atomique."
       ],
-      "fact": "Sans guillemets, `yes` peut être lu comme un booléen : citer la chaîne évite la surprise."
+      "fact": "Sans guillemets, `yes` peut être lu comme un booléen : mettre le texte entre guillemets."
     },
     {
       "answer": "TENANT",
@@ -146,7 +146,7 @@
       "answer": "COLLECTION",
       "clue": "Paquet distribuable de modules et plugins, nommé `espace.nom` : `community.general`.",
       "alt": [
-        "Dans `ansible.builtin.copy`, `ansible.builtin` est celle livrée avec Ansible."
+        "Dans `ansible.builtin.copy`, ce qu'est `ansible.builtin` : un lot de modules livré d'office."
       ],
       "fact": "Depuis Ansible 2.10 (2020), la plupart des modules ont quitté le cœur pour des paquets mis à jour séparément."
     },
@@ -192,7 +192,7 @@
       "alt": [
         "Bloc qui contient `create_before_destroy` ou `ignore_changes`."
       ],
-      "fact": "`prevent_destroy` fait échouer tout plan qui supprimerait la ressource."
+      "fact": "`prevent_destroy` bloque la destruction, tant que le bloc de la ressource reste dans le code."
     },
     {
       "answer": "DYNAMIC",
@@ -214,7 +214,7 @@
       "answer": "EPHEMERAL",
       "clue": "Bloc Terraform dont les valeurs ne sont écrites ni dans l'état ni dans le plan.",
       "alt": [
-        "`___ \"random_password\" \"db\" {}` : un secret qui ne laisse pas de trace."
+        "`___ \"random_password\" \"db\" { length = 16 }` : un secret qui ne laisse pas de trace."
       ],
       "fact": "`sensitive` masque l'affichage mais garde la valeur dans l'état ; ici, rien n'y est enregistré."
     },
@@ -230,7 +230,7 @@
       "answer": "DEFAULTS",
       "clue": "Dossier d'un rôle avec les valeurs les plus faibles, faites pour être remplacées.",
       "alt": [
-        "`roles/web/___/main.yml` : les réglages par défaut d'un rôle."
+        "`roles/web/___/main.yml` : des réglages que presque tout autre niveau peut écraser."
       ],
       "fact": "Presque au bas de l'échelle : inventaire, variables de play et `-e` l'emportent tous."
     },
@@ -268,9 +268,9 @@
     },
     {
       "answer": "IMPERATIF",
-      "clue": "Décrire les étapes à suivre une à une : l'état final n'en est que la conséquence.",
+      "clue": "Adjectif : approche qui dicte les étapes une à une, sans décrire l'état final voulu.",
       "alt": [
-        "`useradd ada` puis `mkdir /srv/app` : des commandes à exécuter dans l'ordre."
+        "Adjectif : style où l'on dicte chaque commande, comme `useradd ada` puis `mkdir /srv/app`."
       ],
       "fact": "Un script shell est impératif : lancé deux fois, il refait tout, et peut échouer la seconde fois."
     }

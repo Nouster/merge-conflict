@@ -62,7 +62,7 @@
       "alt": [
         "La moitié, en anglais : état intermédiaire avant de refermer."
       ],
-      "fact": "Un seul échec le rouvre."
+      "fact": "Trop d'échecs le rouvrent ; des essais réussis le referment."
     },
     {
       "number": 5,
@@ -132,7 +132,7 @@
       "answer": "CONDITION",
       "clue": "`Lock lock = …; var c = lock.new___();`",
       "alt": [
-        "`while (queue.isEmpty()) notEmpty.await();`"
+        "`notEmpty.await();` : `notEmpty` est un objet de type ___."
       ],
       "fact": "On attend toujours dans une boucle : des réveils parasites existent."
     },
@@ -274,7 +274,7 @@
       "row": 0,
       "col": 11,
       "answer": "FENCE",
-      "clue": "`if (token < lastToken) reject();` : un « ___ token ».",
+      "clue": "`if (token < lastToken) reject();` : une « ___ » contre l'ancien détenteur.",
       "alt": [
         "Barrière contre un ancien détenteur de verrou revenu à la vie."
       ],
@@ -288,7 +288,7 @@
       "answer": "SINK",
       "clue": "`source -> filtre -> ___` : la fin d'un flux.",
       "alt": [
-        "`Sinks.many().multicast()` en Reactor."
+        "Destination finale d'un flux, en anglais : comme un évier."
       ],
       "fact": "La « source » émet, lui reçoit."
     },
@@ -302,7 +302,7 @@
       "alt": [
         "Entité qui garde les règles d'un agrégat."
       ],
-      "fact": "Un dépôt ne charge qu'elle."
+      "fact": "Seule elle a un dépôt, qui charge tout l'agrégat."
     },
     {
       "number": 10,
@@ -336,9 +336,9 @@
       "answer": "ONE",
       "clue": "`@___ToMany(mappedBy = \"order\")`",
       "alt": [
-        "`findFirst` ou `findAny` : on n'en veut qu'___."
+        "`findFirst` ou `findAny` : le nombre d'éléments voulus, en anglais."
       ],
-      "fact": "Une relation de ce type est chargée paresseusement pour les collections."
+      "fact": "En JPA, `@OneToMany` charge sa collection paresseusement par défaut."
     },
     {
       "number": 14,
@@ -408,7 +408,7 @@
       "answer": "PLUG",
       "clue": "« ___ and play » : brancher un adaptateur sans toucher au cœur.",
       "alt": [
-        "Verbe anglais : se brancher sur un port."
+        "Verbe anglais : enfoncer une prise pour se connecter."
       ],
       "fact": "Un port bien défini permet cela."
     },

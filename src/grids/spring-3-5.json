@@ -152,7 +152,7 @@
       "answer": "SCHEDULED",
       "clue": "`@___(fixedRate = 5000)` : exécute la méthode toutes les 5 secondes.",
       "alt": [
-        "Tâche périodique : elle exige `@EnableScheduling` pour être prise en compte."
+        "Tâche périodique : la méthode est relancée selon un délai fixe ou une expression cron."
       ],
       "fact": "Avec plusieurs instances de l'application, chacune l'exécute : il faut un verrou."
     },

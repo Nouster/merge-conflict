@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **coffre** est un espace **chiffré** qui garde des secrets : mots de passe, clés d'API, codes de récupération. Il est ouvert par un secret maître, et le chiffrement se fait **sur l'appareil** : même son éditeur ne peut pas le lire. Côté serveur, on parle aussi de coffre pour les services comme Vault.
+Un **coffre** (vault) est un espace **chiffré** qui garde des secrets : mots de passe, clés d'API. Un gestionnaire de mots de passe chiffre le sien sur l'appareil ; côté serveur, un service comme HashiCorp Vault délivre les secrets selon des droits et journalise les accès.
 
 ## Analogie
 

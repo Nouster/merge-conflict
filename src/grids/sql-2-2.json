@@ -90,7 +90,7 @@
       "row": 3,
       "col": 0,
       "answer": "MATERIAL",
-      "clue": "Adjectif anglais d'une vue dont le résultat est stocké sur disque.",
+      "clue": "Début du mot anglais qui qualifie une vue stockée sur disque, avant « IZED ».",
       "alt": [
         "`CREATE ___IZED VIEW v AS …`"
       ],
@@ -126,7 +126,7 @@
       "row": 6,
       "col": 2,
       "answer": "ONE",
-      "clue": "Côté d'une relation où la clé n'apparaît qu'une fois, face à plusieurs.",
+      "clue": "En anglais, le côté « un » d'une relation, face à « plusieurs ».",
       "alt": [
         "`___-to-many`"
       ],
@@ -138,7 +138,7 @@
       "row": 7,
       "col": 4,
       "answer": "CONTAINER",
-      "clue": "Processus isolé avec ses fichiers, dans lequel on lance une base de test.",
+      "clue": "En anglais, processus isolé avec ses fichiers, pour lancer une base de test.",
       "alt": [
         "Testcontainers : `new PostgreSQL___<>()`"
       ],
@@ -222,7 +222,7 @@
       "row": 17,
       "col": 3,
       "answer": "CORRELATED",
-      "clue": "Sous-requête qui cite une colonne de la requête englobante.",
+      "clue": "En anglais, se dit d'une sous-requête qui cite une colonne de la requête englobante.",
       "alt": [
         "`EXISTS (… WHERE c.id = o.client_id)` : ___."
       ],
@@ -270,7 +270,7 @@
       "row": 0,
       "col": 10,
       "answer": "EQUIJOIN",
-      "clue": "Jointure dont la condition est une simple égalité.",
+      "clue": "En anglais, jointure dont la condition est une simple égalité.",
       "alt": [
         "`ON a.id = b.a_id` : une ___."
       ],
@@ -368,7 +368,7 @@
       "answer": "METADATA",
       "clue": "Données qui décrivent d'autres données : noms, types, tailles.",
       "alt": [
-        "JDBC : `conn.getMetaData()`"
+        "JDBC : `conn.get___()` décrit la base."
       ],
       "fact": "Les outils graphiques s'en servent pour dessiner les tables."
     },

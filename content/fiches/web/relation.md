@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Une **relation** décrit le sens d'un lien entre la ressource courante et une autre, par exemple « next » pour la page suivante. Elle est portée par l'attribut `rel` ou l'en-tête `Link`, et ses valeurs standard sont normalisées par la RFC 8288.
+Une **relation** décrit le sens d'un lien entre la ressource courante et une autre, par exemple « next » pour la page suivante. Elle est portée par l'attribut `rel` ou l'en-tête `Link`, et ses valeurs standard sont enregistrées à l'IANA (cadre : RFC 8288).
 
 ## Analogie
 

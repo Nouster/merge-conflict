@@ -6,7 +6,7 @@
   "seed": 1,
   "mystery": {
     "answer": "GITOPS",
-    "clue": "Le dépôt Git est la seule source de vérité : un merge déploie, un revert annule.",
+    "clue": "Le dépôt est la seule source de vérité : un merge déploie, un revert annule.",
     "fact": "Un contrôleur compare sans cesse le dépôt et la réalité, et rapproche la réalité du dépôt."
   },
   "words": [
@@ -68,9 +68,9 @@
     },
     {
       "answer": "RELECTURE",
-      "clue": "`+ destroy` repéré dans la pull request : cette étape humaine a évité la casse.",
+      "clue": "`- destroy` repéré dans la pull request : cette étape humaine a évité la casse.",
       "alt": [
-        "Lecture du changement par un pair avant fusion."
+        "Avant la fusion, un pair parcourt le diff et le plan : comment nomme-t-on cette étape ?"
       ],
       "fact": "Un plan court et lisible se relit mieux qu'un énorme diff."
     },
@@ -120,7 +120,7 @@
       "alt": [
         "Variable spéciale d'Ansible qui retire un paramètre facultatif d'un module."
       ],
-      "fact": "Sans elle, on enverrait une chaîne vide, que le module prendrait pour une vraie valeur."
+      "fact": "Avec `default('')`, le module recevrait une chaîne vide et la prendrait pour une vraie valeur."
     },
     {
       "answer": "PTY",
@@ -256,7 +256,7 @@
       "alt": [
         "Base relationnelle libre rachetée par Oracle, dont MariaDB est issue."
       ],
-      "fact": "En service géré, le fournisseur s'occupe des sauvegardes et correctifs, pas de vos requêtes."
+      "fact": "En service géré, le fournisseur gère sauvegardes et correctifs, pas tes requêtes."
     },
     {
       "answer": "ENI",

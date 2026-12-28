@@ -58,7 +58,7 @@
       "row": 1,
       "col": 1,
       "answer": "HOSTVARS",
-      "clue": "Dossier `host_vars` : les variables d'une seule machine.",
+      "clue": "Dossier Ansible où ranger les variables propres à une seule machine.",
       "alt": [
         "`___/db1.yml` : le réglage qui ne vaut que pour db1."
       ],
@@ -98,7 +98,7 @@
       "alt": [
         "`id -g` affiche celui du groupe principal de l'utilisateur."
       ],
-      "fact": "Le noyau compare des numéros, pas des noms : un même nom peut en avoir deux différents."
+      "fact": "Le noyau compare des numéros : d'une machine à l'autre, un même nom peut en changer."
     },
     {
       "number": 11,
@@ -158,7 +158,7 @@
       "alt": [
         "Extension courante du fichier de clé privée passé à `ssh -i`."
       ],
-      "fact": "Le contenu est encodé en Base64, pas chiffré : encodé ne veut pas dire protégé."
+      "fact": "L'encodage Base64 ne protège rien : sans phrase de passe, une clé privée est exposée."
     },
     {
       "number": 19,
@@ -278,7 +278,7 @@
       "alt": [
         "Ensemble implicite toujours présent, même si on ne l'a jamais écrit."
       ],
-      "fact": "Il existe toujours, même si on ne l'a jamais écrit."
+      "fact": "Ses variables sont les moins prioritaires : celles de tout autre groupe l'emportent."
     },
     {
       "number": 6,
@@ -310,7 +310,7 @@
       "row": 5,
       "col": 0,
       "answer": "GROUPVARS",
-      "clue": "Dossier `group_vars` : les variables communes à plusieurs machines.",
+      "clue": "Dossier Ansible des variables partagées par les machines d'un même ensemble.",
       "alt": [
         "`___/web.yml` : les réglages de tous les serveurs web."
       ],
@@ -398,7 +398,7 @@
       "alt": [
         "Il écoute souvent sur le port 80 et lit des fichiers `VirtualHost`."
       ],
-      "fact": "Le paquet change de nom selon la distribution : un playbook portable doit en tenir compte."
+      "fact": "S'ils sont autorisés, les fichiers `.htaccess` règlent un dossier sans redémarrage."
     },
     {
       "number": 23,

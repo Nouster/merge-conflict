@@ -91,7 +91,7 @@
     {
       "answer": "PERM",
       "clue": "Diminutif anglais d'un droit d'accès.",
-      "alt": ["`chmod` change celle d'un fichier, en abrégé."],
+      "alt": ["Abrégé anglais des droits de lecture, d'écriture et d'exécution réglés par `chmod`."],
       "fact": "Git ne suit que le droit d'exécution d'un fichier."
     },
     {
@@ -108,7 +108,7 @@
     },
     {
       "answer": "REPORT",
-      "clue": "`gh ___` n'existe pas, mais « ___ abuse » signale un contenu.",
+      "clue": "« ___ abuse » : le lien de GitHub qui permet de dénoncer un contenu.",
       "alt": ["Mot anglais : « Block or ___ user », sur un profil GitHub."],
       "fact": "Un bon signalement donne les étapes pour reproduire."
     },
@@ -127,7 +127,7 @@
     {
       "answer": "DIVERGENCE",
       "clue": "Deux branches qui ont chacune des commits que l'autre n'a pas.",
-      "alt": ["`your branch and origin/main have diverged` : le nom de cette situation."],
+      "alt": ["Nom de la situation où deux historiques se séparent après un ancêtre commun."],
       "fact": "`git pull --rebase` la résorbe sans commit de fusion."
     },
     {
@@ -193,7 +193,7 @@
     },
     {
       "answer": "DOC",
-      "clue": "Diminutif anglais de la documentation.",
+      "clue": "Diminutif anglais des textes qui expliquent un projet.",
       "alt": ["Préfixe courant d'une branche qui ne touche que les textes : `___s/`."],
       "fact": "`docs:` est le type de commit pour la documentation."
     },

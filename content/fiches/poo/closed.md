@@ -1,6 +1,6 @@
 ---
 mot: CLOSED
-titre: "Fermé à la modification"
+titre: "Fermé (closed)"
 niveau: 3
 voir_aussi: [OPEN, SOLID]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-« Fermé » signifie qu'on **n'a pas besoin de réécrire** du code éprouvé pour ajouter un cas. Un flux déjà consommé est aussi « fermé ».
+« Fermé » (*closed*) se dit d'un flux ou d'une ressource **qu'on ne peut plus utiliser**. Dans SOLID, un code « fermé » **n'a pas besoin d'être réécrit** pour ajouter un cas.
 
 ## Analogie
 

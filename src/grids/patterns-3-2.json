@@ -80,9 +80,9 @@
       "answer": "ESCAPE",
       "clue": "« ___ analysis » : le JIT peut éviter d'allouer un objet qui reste local.",
       "alt": [
-        "Un objet « s'___ » quand une référence sort de la méthode."
+        "En anglais, ce que fait un objet dont une référence sort de la méthode."
       ],
-      "fact": "L'objet peut alors rester hors du tas."
+      "fact": "Un objet resté local peut ne jamais être alloué sur le tas."
     },
     {
       "number": 8,
@@ -90,7 +90,7 @@
       "row": 2,
       "col": 7,
       "answer": "BUSY",
-      "clue": "`while (!ready.get()) {}` : attente « ___ », qui brûle le CPU.",
+      "clue": "`while (!ready.get()) {}` : attente « occupée », en anglais, qui brûle le CPU.",
       "alt": [
         "État d'un thread qui travaille sans pause."
       ],
@@ -174,7 +174,7 @@
       "row": 12,
       "col": 1,
       "answer": "LINEAR",
-      "clue": "Lecture qui voit toujours la dernière écriture : cohérence ___ (abrégé).",
+      "clue": "Cohérence « ___izable » : chaque opération paraît instantanée.",
       "alt": [
         "`O(n)` : une complexité ___."
       ],
@@ -186,7 +186,7 @@
       "row": 14,
       "col": 0,
       "answer": "DAG",
-      "clue": "Sigle : graphe orienté sans cycle, comme l'arbre des commits.",
+      "clue": "Sigle : graphe orienté sans cycle, comme l'historique des commits.",
       "alt": [
         "`build -> test -> deploy` sans retour : un ___."
       ],
@@ -202,7 +202,7 @@
       "alt": [
         "Ce qui distingue une entité d'un objet valeur."
       ],
-      "fact": "Deux jumeaux ont les mêmes traits, pas la même."
+      "fact": "Deux jumeaux ont les mêmes traits, mais restent deux personnes distinctes."
     },
     {
       "number": 27,
@@ -210,7 +210,7 @@
       "row": 16,
       "col": 0,
       "answer": "INLINE",
-      "clue": "`-XX:+PrintInlining` montre les méthodes que le JIT a choisi d'___.",
+      "clue": "Le JIT a choisi d'___ une méthode : son corps remplace l'appel.",
       "alt": [
         "Remplacer un appel par le corps de la méthode."
       ],
@@ -258,7 +258,7 @@
       "row": 0,
       "col": 7,
       "answer": "HUB",
-      "clue": "`MessageBus` au centre, tous les services reliés à lui : topologie en ___.",
+      "clue": "Un courtier au centre, tous les services reliés à lui seul : « ___ and spoke ».",
       "alt": [
         "Point central qui relaie les échanges."
       ],
@@ -318,7 +318,7 @@
       "row": 4,
       "col": 10,
       "answer": "FOLD",
-      "clue": "`events.stream().reduce(empty, State::apply)` : un ___ des événements.",
+      "clue": "`events.reduce(apply, emptyState)` : un ___ des événements.",
       "alt": [
         "Recalculer un état en repliant une liste sur une valeur."
       ],
@@ -354,7 +354,7 @@
       "row": 6,
       "col": 6,
       "answer": "BARRIER",
-      "clue": "`new CyclicBarrier(4).await();`",
+      "clue": "`new Cyclic___(4).await();`",
       "alt": [
         "Point où des threads s'attendent tous avant de continuer."
       ],
@@ -366,7 +366,7 @@
       "row": 7,
       "col": 11,
       "answer": "ENDPOINT",
-      "clue": "`GET /orders/{id}` en est un, d'une API.",
+      "clue": "`GET /orders/{id}` : c'en est un, exposé par une API.",
       "alt": [
         "Adresse où un service répond à une opération."
       ],
@@ -392,7 +392,7 @@
       "answer": "ASIDE",
       "clue": "`v = cache.get(k); if (v == null) v = db.load(k);` : stratégie « cache-___ ».",
       "alt": [
-        "Le code de l'application remplit le cache lui-même."
+        "« Cache-___ » : le code de l'application remplit le cache lui-même."
       ],
       "fact": "Le cache ne contient que ce qui est demandé."
     },
@@ -402,7 +402,7 @@
       "row": 13,
       "col": 0,
       "answer": "ADVICE",
-      "clue": "`@Around(\"execution(* *(..))\")` définit le code d'un ___.",
+      "clue": "En AOP, la méthode `@Around` est un ___, rangé dans un aspect.",
       "alt": [
         "En AOP, le code exécuté au point de coupe."
       ],

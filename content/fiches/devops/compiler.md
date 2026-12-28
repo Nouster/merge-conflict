@@ -1,6 +1,6 @@
 ---
 mot: COMPILER
-titre: Compiler
+titre: "Compiler (compilateur)"
 niveau: 1
 voir_aussi: [BUILD, JAR, PHASE]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**Compiler**, c'est traduire le code source (`.java`) en **bytecode** (`.class`) que la JVM sait exécuter. C'est la première vraie étape d'un build Java : `javac` le fait, Maven l'appelle pour nous.
+Un **compiler** (compilateur) traduit le code source (`.java`) en **bytecode** (`.class`) que la JVM sait exécuter. `javac` en est un, Maven l'appelle pour nous ; l'image finale, elle, n'en a plus besoin.
 
 ## Analogie
 

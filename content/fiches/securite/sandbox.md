@@ -1,43 +1,43 @@
 ---
 mot: SANDBOX
-titre: Confinement d'un incident
+titre: "Bac à sable (sandbox)"
 niveau: 3
 voir_aussi: [ISOLATE, REVOKE, LATERAL]
 docs:
-  - titre: NIST – SP 800-61 Incident Handling Guide
-    url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - titre: "MDN – iframe"
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe
 defis:
-  - affirmation: "La première chose à faire est de tout réinstaller."
+  - affirmation: "Un `<iframe sandbox>` sans valeur peut exécuter des scripts."
     reponse: faux
-    explication: "On confine d'abord."
-    phrase: "On confine avant de nettoyer."
-  - affirmation: "Confiner, c'est empêcher l'attaque de s'étendre sans détruire les traces."
+    explication: "Tout est interdit tant qu'on ne l'autorise pas."
+    phrase: "`sandbox` seul bloque tout, on autorise ensuite au cas par cas."
+  - affirmation: "Un malware peut se faire passer pour inoffensif dans un bac à sable."
     reponse: vrai
-    explication: "L'enquête vient ensuite."
-    phrase: "Confiner empêche la propagation sans détruire les traces."
+    explication: "Certains attendent ou détectent la machine virtuelle."
+    phrase: "Croire un fichier sain parce que rien ne s'est passé : certains malwares attendent."
 ---
 
 ## Définition
 
-**Confiner** un incident, c'est **arrêter sa propagation** : isoler les machines touchées, bloquer les adresses de l'attaquant, désactiver les comptes compromis. On le fait **avant** de nettoyer, et sans effacer les traces utiles à l'enquête.
+Un **sandbox** (bac à sable) est un **environnement isolé** aux droits limités : on y exécute un contenu non fiable sans qu'il puisse atteindre le reste du système. Exemples : `<iframe sandbox>`, ou une machine virtuelle jetable pour observer un fichier suspect.
 
 ## Analogie
 
-Fermer les portes coupe-feu avant d'éteindre l'incendie pièce par pièce.
+La boîte à gants d'un laboratoire : on manipule le produit dangereux sans le toucher.
 
 ## En pratique
 
-```bash
-# Bloquer le serveur de commande de l'attaquant sur le pare-feu
-sudo nft add rule inet filter output ip daddr 203.0.113.66 drop
+```html
+<!-- scripts permis, mais ni formulaires ni accès à la page parente -->
+<iframe src="https://widget.exemple/" sandbox="allow-scripts"></iframe>
 ```
 
 ## Pièges courants
 
-- Tout réinstaller avant de comprendre par où l'attaquant est entré.
-- Prévenir l'attaquant en agissant de façon visible trop tôt.
+- Mettre `allow-scripts` et `allow-same-origin` sur un contenu de sa propre origine : il peut retirer le bac à sable.
+- Croire un fichier sain parce que rien ne s'est passé : certains malwares attendent.
 
 ## À retenir
 
-- On confine avant de nettoyer.
-- Confiner empêche la propagation sans détruire les traces.
+- On isole ce à quoi on ne fait pas confiance.
+- `sandbox` seul bloque tout, on autorise ensuite au cas par cas.

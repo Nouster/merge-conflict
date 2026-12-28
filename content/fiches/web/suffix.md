@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **suffixe** est la partie finale d'une chaîne, comme l'extension `.html` d'un fichier ou la terminaison `.co.uk` d'un nom de domaine. Dans la Public Suffix List, il sert à repérer le premier niveau qu'un particulier peut enregistrer.
+Un **suffixe** est la partie finale d'une chaîne, comme l'extension `.html` d'un fichier ou la terminaison `.co.uk` d'un nom de domaine. La Public Suffix List recense les suffixes sous lesquels on peut enregistrer un nom.
 
 ## Analogie
 

@@ -182,7 +182,7 @@
       "answer": "SCOPE",
       "clue": "Zone du programme où un nom est visible, en anglais.",
       "alt": [
-        "`{ int x = 1; } x++;` ne compile pas : `x` est hors de sa ___."
+        "`{ int x = 1; } x++;` ne compile pas : `x` est hors de son ___."
       ],
       "fact": "Une portée réduite limite le nombre d'endroits qui peuvent casser une variable."
     },
@@ -198,7 +198,7 @@
       "answer": "STEP",
       "clue": "Une étape, en anglais, comme celles qu'une méthode patron laisse redéfinir.",
       "alt": [
-        "`abstract void parseStep();` : une ___ de l'algorithme."
+        "`abstract void parseRows();` : une ___ de l'algorithme, en anglais."
       ],
       "fact": "Le patron de méthode fixe l'ordre, les sous-classes remplissent les blancs."
     },
@@ -206,7 +206,7 @@
       "answer": "SERVICE",
       "clue": "Classe qui porte la logique métier entre le contrôleur et les données.",
       "alt": [
-        "`class OrderService { void checkout(Cart c) {} }`"
+        "`@___ class Checkout { void pay(Cart c) {} }` : la logique métier, avec Spring."
       ],
       "fact": "Un contrôleur mince délègue le travail à cette couche."
     },

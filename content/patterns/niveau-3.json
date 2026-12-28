@@ -12,7 +12,7 @@
   "words": [
     {
       "answer": "INBOUND",
-      "clue": "`interface PlaceOrderUseCase {}` : port ___, appelé par le web.",
+      "clue": "`interface PlaceOrderUseCase {}` : port « ___ » (entrant), appelé par le web.",
       "alt": [
         "Le contrôleur REST est un adaptateur « ___ »."
       ],
@@ -52,9 +52,9 @@
     },
     {
       "answer": "HANDLE",
-      "clue": "`VarHandle` et `MethodHandle` : le mot après « Var » et « Method ».",
+      "clue": "Référence typée vers un champ ou une méthode, fournie par `java.lang.invoke`.",
       "alt": [
-        "`private static final VarHandle VALUE;` : une référence vers une variable."
+        "Poignée, en anglais : un accès direct et typé à une variable ou une méthode."
       ],
       "fact": "Elle permet des opérations atomiques sans créer d'objet atomique."
     },
@@ -68,7 +68,7 @@
     },
     {
       "answer": "MUTABLE",
-      "clue": "`map.put(key, v)` après insertion : la clé ___ est devenue introuvable.",
+      "clue": "`map.put(key, v); key.setId(2);` : la clé ___ devient introuvable.",
       "alt": [
         "Objet dont l'état peut changer après sa création."
       ],
@@ -118,7 +118,7 @@
       "answer": "ANY",
       "clue": "`CompletableFuture.___Of(a, b)` : la première réponse l'emporte.",
       "alt": [
-        "`List<?>` se lit « liste de n'importe quel type »."
+        "En TypeScript, le type qui désactive toute vérification."
       ],
       "fact": "Utile pour interroger deux répliques et prendre la plus rapide."
     },
@@ -214,7 +214,7 @@
       "answer": "OUTBOUND",
       "clue": "`interface PaymentPort {}` implémenté par un client HTTP : port ___.",
       "alt": [
-        "La base de données se branche sur un port de ce côté."
+        "Port « ___ » : celui où se branche la base de données, côté sortie."
       ],
       "fact": "Le cœur appelle, l'adaptateur exécute."
     },
@@ -230,7 +230,7 @@
       "answer": "PRECOND",
       "clue": "`Objects.requireNonNull(x)` en tête de méthode : une ___ (abrégé).",
       "alt": [
-        "Ce qui doit être vrai avant d'appeler une méthode."
+        "Ce qui doit être vrai avant d'appeler une méthode (abrégé)."
       ],
       "fact": "La conception par contrat en a fait un outil central."
     },

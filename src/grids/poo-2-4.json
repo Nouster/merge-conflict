@@ -146,7 +146,7 @@
       "row": 7,
       "col": 6,
       "answer": "ENTRY",
-      "clue": "`map.entrySet()` contient des éléments de ce type.",
+      "clue": "Type d'un élément qui expose `getKey()` et `getValue()`.",
       "alt": [
         "`e.getKey()` et `e.getValue()`"
       ],
@@ -184,7 +184,7 @@
       "answer": "DERIVED",
       "clue": "Contraire de la classe de base, en anglais.",
       "alt": [
-        "Elle spécialise ce dont elle part."
+        "En anglais, se dit d'une classe qui part d'une autre et la spécialise."
       ],
       "fact": "Le terme vient de C++ ; Java dit sous-classe."
     },
@@ -232,7 +232,7 @@
       "answer": "CHILD",
       "clue": "Contraire du parent dans une hiérarchie (mot anglais).",
       "alt": [
-        "`class B extends A` : B."
+        "`class B extends A` : B est le ___ de A (mot anglais)."
       ],
       "fact": "Il doit pouvoir être utilisé partout où le parent est attendu."
     },
@@ -242,7 +242,7 @@
       "row": 16,
       "col": 0,
       "answer": "ENUM",
-      "clue": "Il peut servir de clé à une `EnumMap`.",
+      "clue": "Type dont toutes les valeurs sont listées d'avance dans sa déclaration.",
       "alt": [
         "`Jour.values()` vient avec lui."
       ],
@@ -256,7 +256,7 @@
       "answer": "ASSIGN",
       "clue": "`x += 1` le fait aussi : mettre une valeur dans une variable (anglais).",
       "alt": [
-        "Contrairement à comparer."
+        "`=` sert à cela, tandis que `==` compare."
       ],
       "fact": "Une variable `final` ne l'accepte qu'une fois."
     },
@@ -304,7 +304,7 @@
       "answer": "QUEUE",
       "clue": "Interface d'une file : premier entré, premier sorti.",
       "alt": [
-        "`___<Task> file = new ArrayDeque<>();`"
+        "Interface de `ArrayDeque` pour l'ordre premier entré, premier sorti."
       ],
       "fact": "`offer` et `poll` évitent les exceptions."
     },
@@ -316,7 +316,7 @@
       "answer": "COMPARABLE",
       "clue": "Interface qui donne à un objet son ordre naturel.",
       "alt": [
-        "`class Joueur implements ___<Joueur>`"
+        "`class Joueur implements ___<Joueur>` : un ordre naturel."
       ],
       "fact": "`compareTo` doit rester cohérent avec `equals`."
     },
@@ -364,7 +364,7 @@
       "answer": "ITEM",
       "clue": "Un élément quelconque d'une collection (mot anglais court).",
       "alt": [
-        "`for (String ___ : panier)`"
+        "Un élément quelconque du panier, en anglais : un ___."
       ],
       "fact": "Ce nom vague mérite souvent d'être précisé."
     },
@@ -388,7 +388,7 @@
       "answer": "OVERRIDE",
       "clue": "Remplacer le comportement hérité, avec la même signature (mot anglais).",
       "alt": [
-        "Le choix se fait à l'exécution, selon l'objet réel."
+        "Méthode héritée réécrite dans la fille : l'annotation `@___` le vérifie."
       ],
       "fact": "On ne peut pas réduire la visibilité en le faisant.",
       "confusion": {
@@ -428,7 +428,7 @@
       "answer": "HASHMAP",
       "clue": "Table clé-valeur sans ordre garanti, à accès très rapide.",
       "alt": [
-        "`new ___<String,Integer>()`"
+        "`new ___<String,Integer>()` : aucun ordre de parcours garanti."
       ],
       "fact": "Elle accepte une clé `null`, pas `TreeMap`."
     },
@@ -438,7 +438,7 @@
       "row": 13,
       "col": 7,
       "answer": "ACCESS",
-      "clue": "`IllegalAccessError` parle d'un problème d'___ (mot anglais).",
+      "clue": "Droit d'utiliser un membre, que la JVM peut refuser à l'exécution (anglais).",
       "alt": [
         "Les modificateurs le règlent."
       ],

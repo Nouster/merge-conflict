@@ -62,7 +62,7 @@
       "answer": "SIGNAL",
       "clue": "Valeur réactive qui prévient ceux qui la lisent quand elle change.",
       "alt": [
-        "`count.set(1)` dans Angular ou Solid : `count` est un ___."
+        "`count.set(1)` dans Angular : `count` est un ___."
       ],
       "fact": "C'est une forme moderne du patron observateur."
     },
@@ -88,7 +88,7 @@
       "alt": [
         "HTML, CSS et JavaScript dans le navigateur."
       ],
-      "fact": "Il ne faut jamais lui confier les contrôles de sécurité à lui seul."
+      "fact": "Les contrôles de sécurité ne doivent jamais reposer sur lui seul."
     },
     {
       "answer": "REFACTOR",
@@ -166,7 +166,7 @@
       "answer": "MAP",
       "clue": "Structure qui associe une clé à une valeur.",
       "alt": [
-        "`___<String, Integer> ages = new HashMap<>();`"
+        "`___.of(\"Ada\", 36)` associe le nom `\"Ada\"` à l'âge 36."
       ],
       "fact": "Elle remplace souvent une longue suite de `if`."
     },
@@ -182,7 +182,7 @@
       "answer": "SYNC",
       "clue": "Mode où l'appelant attend la réponse avant de continuer, en abrégé.",
       "alt": [
-        "`readFileSync` en Node.js en porte le suffixe."
+        "En Node.js, suffixe de la version bloquante de `readFile`."
       ],
       "fact": "Simple à lire, mais bloquant."
     },
@@ -238,7 +238,7 @@
       "answer": "DAO",
       "clue": "Objet qui isole les accès à la base, en 3 lettres.",
       "alt": [
-        "`UserDao.findById(1L)`"
+        "`interface User___ { User findById(long id); }` : l'accès à la base isolé."
       ],
       "fact": "Il travaille au niveau des tables, plus bas qu'un Repository."
     },
@@ -262,7 +262,7 @@
       "answer": "MESS",
       "clue": "Désordre, en anglais, comme un code que plus personne ne comprend.",
       "alt": [
-        "« Big ___ » de boue : un système sans architecture."
+        "« What a ___ ! » : le cri devant un code sans aucune structure."
       ],
       "fact": "Un « big ball of mud » est un anti-patron décrit en 1997."
     }

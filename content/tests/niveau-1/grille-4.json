@@ -6,7 +6,7 @@
   "seed": 3,
   "mystery": {
     "answer": "SUITE",
-    "clue": "Ensemble de tests regroupés pour être lancés d'un seul coup.",
+    "clue": "Lot de tests, parfois tout un projet, qu'une seule commande exécute.",
     "fact": "Jest appelle ainsi chaque fichier de tests dans son bilan final."
   },
   "words": [
@@ -19,8 +19,8 @@
     {"answer": "DEFECT", "clue": "Anomalie d'un produit, consignée dans un ticket : synonyme formel de bug.", "alt": ["Écart entre l'exigence et le logiciel livré, à corriger."], "fact": "Plus une anomalie est découverte tard, plus elle coûte en général cher à corriger."},
     {"answer": "NAME", "clue": "Ce qu'on choisit pour qu'un test annonce le comportement qu'il vérifie.", "alt": ["`page.getByRole('button', { ___: 'Valider' })` : cibler par libellé accessible."], "fact": "Un titre comme `test1` n'aide personne quand il passe au rouge en CI."},
     {"answer": "KEY", "clue": "Identifiant qui permet de retrouver une valeur dans une `Map`.", "alt": ["`expect(user).toHaveProperty('id');` : `id` en est une, liée à une valeur."], "fact": "Dans une `HashMap` Java, `get` renvoie `null` quand l'identifiant est absent, sans erreur."},
-    {"answer": "CLI", "clue": "Interface où l'on tape des commandes, comme `npx jest` dans un terminal.", "alt": ["Sigle de Command Line Interface."], "fact": "La CI lance les tests en ligne de commande, car personne n'est là pour cliquer."},
-    {"answer": "CODE", "clue": "Ce que le développeur écrit et que les tests exécutent pour le contrôler.", "alt": ["Instructions d'un programme : les tests en sont eux-mêmes."], "fact": "Un test est lui aussi un programme : il peut contenir des bugs et mérite une relecture."},
+    {"answer": "CLI", "clue": "Interface où l'on tape des commandes, comme `npx jest` dans un terminal.", "alt": ["Sigle : l'interface d'un outil qu'on pilote au clavier, sans fenêtre ni bouton."], "fact": "La CI lance les tests en ligne de commande, car personne n'est là pour cliquer."},
+    {"answer": "CODE", "clue": "Ce que le développeur écrit et que les tests exécutent pour le contrôler.", "alt": ["Instructions écrites d'un programme : les tests en sont eux aussi."], "fact": "Un test est lui aussi un programme : il peut contenir des bugs et mérite une relecture."},
     {"answer": "QUALITY", "clue": "Aptitude d'un logiciel à répondre aux attentes : le « Q » de QA.", "alt": ["Ce que tests, revues et analyse statique cherchent à améliorer (en anglais)."], "fact": "Les tests ne l'ajoutent pas à eux seuls : ils révèlent des problèmes qu'il reste à corriger."},
     {"answer": "FILE", "clue": "Élément du disque avec un nom et une extension, comme `LoginTest.java`.", "alt": ["`java.io.___` : classe Java qui désigne un chemin sur le disque."], "fact": "En Java, une classe `public` doit se trouver dans un `.java` qui porte exactement son nom."},
     {"answer": "LENGTH", "clue": "Propriété JavaScript qui donne le nombre d'éléments d'un tableau.", "alt": ["`assertEquals(3, names.___);` : compter les cases d'un tableau Java."], "fact": "En Java, un tableau a `length`, une `String` a `length()` et une `List` a `size()`."},

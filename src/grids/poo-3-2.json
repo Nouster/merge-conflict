@@ -106,7 +106,7 @@
       "row": 7,
       "col": 2,
       "answer": "LOCAL",
-      "clue": "`___ variables referenced from a\nlambda must be final`",
+      "clue": "`___ variables referenced from a\nlambda expression must be final\nor effectively final`",
       "alt": [
         "`void f() {\n  int x = 1; // portée : ___e`"
       ],
@@ -132,9 +132,9 @@
       "answer": "NPE",
       "clue": "`String s = null;\ns.length(); // lève une ___`",
       "alt": [
-        "`catch (NullPointerException ___)`"
+        "`// NullPointerException,\n// en abrégé : ___`"
       ],
-      "fact": "Depuis Java 14, le message nomme la variable fautive."
+      "fact": "Depuis Java 15, le message dit par défaut ce qui valait `null`."
     },
     {
       "number": 16,
@@ -166,7 +166,7 @@
       "row": 11,
       "col": 8,
       "answer": "STEP",
-      "clue": "`jdb> ___ // ligne suivante`",
+      "clue": "`jdb> ___ // entre dans la méthode`",
       "alt": [
         "`___ into / ___ over / ___ out`"
       ],
@@ -230,7 +230,7 @@
       "alt": [
         "`jcmd 1 GC.heap_dump d.hprof\n// analyse : « GC ___ »`"
       ],
-      "fact": "Un objet inaccessible depuis eux est récupérable."
+      "fact": "Un objet inaccessible depuis ces racines est récupérable."
     },
     {
       "number": 29,
@@ -370,7 +370,7 @@
       "row": 10,
       "col": 0,
       "answer": "SUPPLIER",
-      "clue": "`___<List<String>> s =\n  ArrayList::new;`",
+      "clue": "`___<List<String>> s =\n  ArrayList::new;\ns.get();`",
       "alt": [
         "`___<Double> r = Math::random;\nr.get();`"
       ],
@@ -408,7 +408,7 @@
       "answer": "INPUT",
       "clue": "`InputMismatchException\n// ___ du mauvais type`",
       "alt": [
-        "`var in = System.___Stream();`"
+        "`___Stream in = System.in;`"
       ],
       "fact": "Valider dès la frontière évite des états invalides."
     },

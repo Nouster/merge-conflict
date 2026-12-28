@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**Redis** est une base **clé-valeur** qui garde ses données en mémoire. Les données de Redis vivent d'abord en mémoire, ce qui les rend très rapides. On lit une donnée en donnant sa clé ; Redis sert souvent de **cache**, pour éviter de refaire une requête coûteuse.
+**Redis** est une base **clé-valeur** qui garde ses données en mémoire, ce qui la rend très rapide. On lit une donnée en donnant sa clé ; Redis sert souvent de **cache**, pour éviter de refaire une requête coûteuse.
 
 ## Analogie
 

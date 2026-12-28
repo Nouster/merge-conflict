@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "SIMPLICITY",
-    "clue": "Qualité d'un code sans détours ni pièces inutiles.",
+    "clue": "Qualité d'un code sans détours ni pièces inutiles, en anglais.",
     "fact": "KISS et YAGNI la défendent tous les deux : moins de code, moins de choses à casser.",
     "cells": [
       [
@@ -86,7 +86,7 @@
       "row": 1,
       "col": 10,
       "answer": "IOC",
-      "clue": "Sigle : le framework crée les objets et appelle votre code.",
+      "clue": "Sigle : principe d'Hollywood, « ne nous appelez pas, nous vous appellerons ».",
       "alt": [
         "Le principe derrière un conteneur Spring, en 3 lettres."
       ],
@@ -160,7 +160,7 @@
       "answer": "LISTENER",
       "clue": "Objet inscrit pour réagir aux événements d'une source, en anglais.",
       "alt": [
-        "`button.addActionListener(e -> save());` : la lambda est un ___."
+        "Un bouton Swing reçoit `e -> save()` pour réagir au clic : la lambda est son ___."
       ],
       "fact": "C'est le nom Java le plus courant d'un observateur."
     },
@@ -218,7 +218,7 @@
       "row": 14,
       "col": 5,
       "answer": "ACCESSOR",
-      "clue": "Méthode qui donne accès à un champ, comme un getter.",
+      "clue": "Méthode qui permet de lire un champ privé, comme un getter, en anglais.",
       "alt": [
         "`String name() { return name; }`"
       ],
@@ -268,7 +268,7 @@
       "answer": "MAKE",
       "clue": "Verbe anglais courant pour « fabriquer », aussi un outil de build.",
       "alt": [
-        "`Makefile` configure l'outil qui porte ce nom."
+        "`___ test` lance la cible `test` d'un projet en C."
       ],
       "fact": "L'outil date de 1976."
     },

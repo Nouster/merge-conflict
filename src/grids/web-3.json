@@ -227,7 +227,7 @@
       "answer": "GRPC",
       "clue": "Appels de procédure distants sur HTTP/2 avec des messages Protobuf, typés par un `.proto`.",
       "alt": [
-        "Framework RPC de Google : contrat fortement typé, streaming bidirectionnel possible."
+        "Framework de Google pour appels distants : contrat typé, flux dans les deux sens."
       ],
       "fact": "gRPC peut envoyer plusieurs messages dans un même flux HTTP/2, dans les deux sens."
     },
@@ -345,9 +345,9 @@
       "row": 6,
       "col": 12,
       "answer": "MTLS",
-      "clue": "Connexion refusée car le client n'a pas présenté son certificat : TLS dans les deux sens.",
+      "clue": "Rejet : le client n'a pas montré de certificat, exigé des deux côtés.",
       "alt": [
-        "TLS authentifié des deux côtés, courant entre microservices ou pour une API sensible."
+        "Client et serveur s'authentifient par certificat, courant entre microservices."
       ],
       "fact": "Avec mTLS, le certificat identifie aussi la machine ou le service appelant, pas seulement l'utilisateur."
     },
@@ -393,7 +393,7 @@
       "row": 9,
       "col": 11,
       "answer": "AFFINITY",
-      "clue": "Répartiteur qui envoie un client toujours au même serveur, ex. `SERVERID=s2`.",
+      "clue": "Fait d'envoyer un client toujours au même serveur, ex. cookie `SERVERID=s2`",
       "alt": [
         "Sticky session : une session reste sur une même instance, au lieu d'être répartie."
       ],
@@ -443,7 +443,7 @@
       "answer": "STALE",
       "clue": "Réponse périmée encore servie pendant qu'une copie fraîche est rechargée en arrière-plan.",
       "alt": [
-        "Directive de cache qui accepte une réponse expirée un moment, le temps de la remplacer."
+        "Qualificatif d'une réponse en cache expirée, encore servie le temps de la remplacer"
       ],
       "fact": "Une page peut s'afficher tout de suite avec une copie un peu vieille, pendant que la nouvelle arrive."
     }

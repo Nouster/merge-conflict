@@ -50,7 +50,7 @@
       "row": 0,
       "col": 8,
       "answer": "MASK",
-      "clue": "Cacher une partie d'une donnée sensible à certains utilisateurs.",
+      "clue": "En anglais, remplacer les chiffres d'une carte bancaire par des étoiles.",
       "alt": [
         "`SECURITY LABEL … IS '___ED WITH …'`"
       ],
@@ -124,7 +124,7 @@
       "answer": "TODATE",
       "clue": "Nom sans tiret de la fonction qui lit un texte comme une date.",
       "alt": [
-        "PostgreSQL : `TO_DATE` s'écrit ici ___."
+        "`___('31/12/2026', 'DD/MM/YYYY')`, écrit sans tiret bas."
       ],
       "fact": "Il faut lui donner le format, par exemple 'DD/MM/YYYY'."
     },
@@ -244,7 +244,7 @@
       "answer": "ATTRIBUTE",
       "clue": "En anglais, une caractéristique d'une entité, future colonne.",
       "alt": [
-        "Un ___ devient une colonne."
+        "En anglais, un « entity ___ » devient une colonne."
       ],
       "fact": "En théorie relationnelle, l'ordre de ces caractéristiques n'a pas de sens."
     },
@@ -314,7 +314,7 @@
       "row": 6,
       "col": 10,
       "answer": "FACT",
-      "clue": "Table centrale d'un entrepôt, qui enregistre les événements mesurés.",
+      "clue": "En anglais, le mot qui nomme la table centrale d'un entrepôt, celle des mesures.",
       "alt": [
         "___ table : `ventes(date_id, montant)`"
       ],
@@ -326,9 +326,9 @@
       "row": 8,
       "col": 0,
       "answer": "SOFTDELETE",
-      "clue": "Marquer une ligne comme effacée sans la retirer.",
+      "clue": "En anglais, marquer une ligne comme effacée sans la retirer.",
       "alt": [
-        "`SET deleted_at = now()` : un ___."
+        "`SET archived_at = now()` et la ligne reste en base : un ___."
       ],
       "fact": "Chaque requête doit alors penser à écarter les lignes marquées."
     },
@@ -376,7 +376,7 @@
       "answer": "DIVISION",
       "clue": "Opération relationnelle qui trouve les lignes liées à toutes les valeurs d'une liste.",
       "alt": [
-        "`5 / 2` en SQL : ___ entière, soit 2."
+        "`5 / 2` en PostgreSQL : ___ entière, soit 2."
       ],
       "fact": "SQL n'a pas de mot-clé pour elle : on l'écrit avec deux NOT EXISTS."
     },
@@ -426,7 +426,7 @@
       "alt": [
         "`SELECT ___(7, 3);  -- 1`"
       ],
-      "fact": "On s'en sert pour repartir des lignes en paquets réguliers."
+      "fact": "On s'en sert pour répartir des lignes en paquets réguliers."
     }
   ]
 }

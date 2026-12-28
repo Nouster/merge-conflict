@@ -18,7 +18,7 @@
     },
     {
       "answer": "APPLY",
-      "clue": "`$ git ___ --check fix.patch`",
+      "clue": "`$ git ___ --index fix.patch`",
       "alt": ["`git stash ___ stash@{1}`"],
       "fact": "`git stash apply` garde la remise, contrairement à `pop`."
     },
@@ -85,7 +85,7 @@
     {
       "answer": "DIND",
       "clue": "`services:\n  - docker:27-___`",
-      "alt": ["`variables:\n  DOCKER_HOST: tcp://___:2375`"],
+      "alt": ["`image: docker:___\nprivileged: true`"],
       "fact": "« Docker in Docker » demande un runner privilégié : à manier avec soin."
     },
     {
@@ -132,7 +132,7 @@
     },
     {
       "answer": "PSEUDOREF",
-      "clue": "`# ORIG_HEAD, MERGE_HEAD : « ___ »`",
+      "clue": "`# FETCH_HEAD, MERGE_HEAD : « ___ »`",
       "alt": ["`cat .git/FETCH_HEAD # ___`"],
       "fact": "Ces fichiers ressemblent à des références sans vivre sous `refs/`."
     },
@@ -198,7 +198,7 @@
     },
     {
       "answer": "CARD",
-      "clue": "`gh project item-add 1 --url $U # ___`",
+      "clue": "`gh project item-add 1 --url $U\n# new ___ on board`",
       "alt": ["`<meta name=\"twitter:___\"/>`"],
       "fact": "Sur un tableau de projet, chaque élément est une carte."
     }

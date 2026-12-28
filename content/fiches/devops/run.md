@@ -1,6 +1,6 @@
 ---
 mot: RUN
-titre: Instruction RUN
+titre: "RUN et docker run"
 niveau: 2
 voir_aussi: [DOCKERFILE, CACHE]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-`RUN` exécute une commande **pendant la construction** de l'image, par exemple installer un paquet. Son résultat est gravé dans une nouvelle couche.
+Dans un Dockerfile, `RUN` exécute une commande **pendant la construction** de l'image et grave le résultat dans une couche. En ligne de commande, `docker run` crée et démarre un **nouveau conteneur** à partir d'une image.
 
 ## Analogie
 

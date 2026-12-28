@@ -11,7 +11,7 @@
   "mystery": {
     "answer": "PHISHING",
     "clue": "Faux message qui imite une banque ou un service pour voler un accès ou de l'argent.",
-    "fact": "En anglais phishing, de fishing : on lance l'appât et on attend que quelqu'un morde.",
+    "fact": "Le mot anglais vient de « fishing », la pêche : on lance l'appât et on attend.",
     "cells": [
       [
         1,
@@ -150,9 +150,9 @@
       "row": 10,
       "col": 6,
       "answer": "SENDER",
-      "clue": "« service-client@banque-secure.co » : l'adresse de celui-ci est la première chose à lire.",
+      "clue": "Celui qui envoie le courriel : vérifiez son adresse, comme `aide@banque-secure.co`.",
       "alt": [
-        "Le nom affiché peut mentir : seule l'adresse complète de l'envoyeur compte."
+        "Il figure après « De : » en haut du courriel : vérifiez le domaine de son adresse."
       ],
       "fact": "Sans SPF, DKIM et DMARC côté domaine, n'importe qui peut écrire au nom d'un autre."
     },
@@ -210,7 +210,7 @@
       "row": 16,
       "col": 5,
       "answer": "PASSCODE",
-      "clue": "Code, souvent numérique, qui déverrouille un téléphone.",
+      "clue": "Suite de chiffres, le plus souvent, qui déverrouille un téléphone.",
       "alt": [
         "Six chiffres à saisir quand l'empreinte n'est pas reconnue."
       ],
@@ -258,9 +258,9 @@
       "row": 0,
       "col": 8,
       "answer": "LURE",
-      "clue": "L'appât d'un faux message : un colis en attente, un remboursement, un gain.",
+      "clue": "La fausse promesse qui attire la victime, comme le poisson factice du pêcheur.",
       "alt": [
-        "Ce qui donne envie de cliquer, sans rien de vrai derrière."
+        "Poisson factice au bout de la ligne ; ici, le faux cadeau qui fait cliquer."
       ],
       "fact": "Les plus efficaces collent à l'actualité : impôts, soldes, livraisons de fin d'année."
     },
@@ -330,11 +330,11 @@
       "row": 6,
       "col": 11,
       "answer": "REPORT",
-      "clue": "Transférer le faux message au 33700 ou à Pharos plutôt que le supprimer.",
+      "clue": "Transférer un SMS frauduleux au 33700 au lieu de simplement le supprimer.",
       "alt": [
         "Le bon réflexe une fois l'arnaque repérée : prévenir pour protéger les autres."
       ],
-      "fact": "En entreprise, un signalement rapide permet de bloquer le message pour tous."
+      "fact": "Le 33700 transmet les alertes aux opérateurs, qui peuvent agir contre l'expéditeur."
     },
     {
       "number": 15,
@@ -346,7 +346,7 @@
       "alt": [
         "Document numérique qui lie une clé à un nom de domaine."
       ],
-      "fact": "Il dit à qui appartient le domaine, pas si on peut lui faire confiance."
+      "fact": "Le plus courant atteste qu'on contrôle le domaine, pas qu'on est honnête."
     },
     {
       "number": 18,
@@ -354,7 +354,7 @@
       "row": 10,
       "col": 3,
       "answer": "PASSKEY",
-      "clue": "Successeur du mot de passe, lié à un site et impossible à taper sur un faux.",
+      "clue": "Successeur du mot de passe, lié à un site et inutilisable sur une copie piégée.",
       "alt": [
         "Connexion FIDO : on valide avec son visage, rien à retenir."
       ],
@@ -390,7 +390,7 @@
       "row": 12,
       "col": 12,
       "answer": "CONSENT",
-      "clue": "Oui explicite, indispensable avant d'envoyer de la publicité par courriel.",
+      "clue": "Oui explicite, en principe requis avant d'envoyer une pub par courriel à un particulier.",
       "alt": [
         "« Cookie ___ » : la fenêtre qui demande votre permission."
       ],
@@ -416,7 +416,7 @@
       "answer": "SSO",
       "clue": "Sigle de « Single Sign-On » : une authentification pour plusieurs services.",
       "alt": [
-        "Le bouton « Se connecter avec le compte de l'entreprise » en est un exemple."
+        "On s'identifie une fois le matin, puis la messagerie et l'intranet s'ouvrent."
       ],
       "fact": "Pratique, mais ce compte unique doit être très bien protégé, idéalement par un second facteur."
     },

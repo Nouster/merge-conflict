@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-La **biometrics** (biométrie) vérifie l'identité par le **corps** : empreinte, visage. Pratique, mais un trait physique ne se change pas s'il est copié.
+La **biométrie** (*biometrics*) vérifie l'identité par le **corps** : empreinte, visage. Pratique, mais un trait physique ne se change pas s'il est copié.
 
 ## Analogie
 

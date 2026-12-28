@@ -1,6 +1,6 @@
 ---
 mot: INFO
-titre: Informationnel (1xx)
+titre: "Info"
 niveau: 1
 voir_aussi: [CODE, LOG]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Les codes **1xx** sont dits « informationnels » : ils annoncent qu'une partie de l'échange se poursuit, sans être la réponse finale. Le plus connu est `100 Continue`, qui invite le client à envoyer la suite de sa requête.
+Le niveau **info** d'un journal signale un événement normal, entre `debug` (détail de mise au point) et `warn` (avertissement). En HTTP, les codes **1xx** sont dits informationnels.
 
 ## Analogie
 

@@ -104,7 +104,7 @@
       "answer": "REDUCE",
       "clue": "`sum` sur un flux est un cas particulier de cette opération.",
       "alt": [
-        "Elle agrège vers une valeur unique."
+        "On lui donne une valeur de départ et une fonction qui cumule."
       ],
       "fact": "L'opération doit être associative pour un flux parallèle."
     },
@@ -284,7 +284,7 @@
       "answer": "MODULO",
       "clue": "Ranger un hash dans `n` cases passe par ce calcul.",
       "alt": [
-        "`Math.floorMod(h, n)` en donne une version positive."
+        "`17 % 5` vaut 2 : c'est un ___."
       ],
       "fact": "`%` peut donner un reste négatif."
     },
@@ -308,9 +308,9 @@
       "answer": "LOOP",
       "clue": "`for-each` en est une (mot anglais).",
       "alt": [
-        "Sa condition de sortie doit finir par être fausse."
+        "Sa condition de continuation doit finir par devenir fausse."
       ],
-      "fact": "Modifier la collection qu'elle parcourt provoque une exception."
+      "fact": "Dans un `for-each`, ajouter à la liste parcourue peut lever une exception."
     },
     {
       "number": 12,
@@ -320,7 +320,7 @@
       "answer": "ASSIGN",
       "clue": "`a = b = 0` le fait deux fois (verbe anglais).",
       "alt": [
-        "Le résultat de l'opération est la valeur donnée."
+        "`=` réalise cela, et l'expression vaut alors la valeur rangée."
       ],
       "fact": "`if (x = true)` compile avec un booléen : piège."
     },
@@ -332,7 +332,7 @@
       "answer": "IDENTITY",
       "clue": "Deux objets égaux peuvent différer par leur ___ (mot anglais).",
       "alt": [
-        "`==` teste l'___ d'un objet."
+        "`==` teste l'___ d'un objet (mot anglais)."
       ],
       "fact": "`IdentityHashMap` compare avec `==`."
     },
@@ -342,9 +342,9 @@
       "row": 9,
       "col": 3,
       "answer": "PARAMETER",
-      "clue": "Il est local à sa méthode et reçoit une copie de l'argument.",
+      "clue": "Local à sa méthode, il reçoit une copie de l'argument (mot anglais).",
       "alt": [
-        "`void f(int x)` : x."
+        "Dans `void f(int x)`, x est un ___ (mot anglais)."
       ],
       "fact": "Le réaffecter n'affecte pas l'appelant."
     },
@@ -390,7 +390,7 @@
       "row": 14,
       "col": 7,
       "answer": "CLONE",
-      "clue": "Il exige d'implémenter `Cloneable`, sinon une exception survient.",
+      "clue": "Cette copie superficielle lève une exception sans l'interface marqueur requise.",
       "alt": [
         "`array.___()`"
       ],

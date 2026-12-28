@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-L'en-tête **`Prefer`** exprime une préférence du client, par exemple `return=minimal` pour ne pas recevoir le corps d'une création. Le serveur peut l'ignorer, et il le signale dans `Preference-Applied`.
+L'en-tête **`Prefer`** exprime une préférence du client, par exemple `return=minimal` pour ne pas recevoir le corps d'une création. Le serveur peut l'ignorer ; quand il l'applique, il peut le confirmer dans `Preference-Applied`.
 
 ## Analogie
 

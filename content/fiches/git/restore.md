@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`git restore`** remet un **fichier** dans l'état d'une version connue : celle du dernier commit, ou celle de l'index avec `--staged`. Elle ne change ni de branche ni de commit, contrairement à `switch` ou `reset`.
+**`git restore`** restaure un **fichier** : sans option, le fichier de travail d'après l'**index** ; avec `--staged`, l'index d'après le **dernier commit**. Elle ne change ni de branche ni de commit.
 
 ## Analogie
 

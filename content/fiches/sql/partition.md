@@ -1,6 +1,6 @@
 ---
 mot: PARTITION
-titre: PARTITION BY
+titre: "Partition"
 niveau: 3
 voir_aussi: [OVER, GROUP]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`PARTITION BY`** découpe les lignes en groupes **pour une fonction de fenêtre**. Le calcul repart de zéro dans chaque groupe, mais **chaque ligne reste** dans le résultat.
+Une **partition** est un morceau d'une table découpée (`PARTITION OF`). Dans une fenêtre, `PARTITION BY` forme des groupes : le calcul repart de zéro dans chacun.
 
 ## Analogie
 

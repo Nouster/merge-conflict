@@ -1,6 +1,6 @@
 ---
 mot: "CHERRY"
-titre: "git cherry"
+titre: "cherry et cherry-pick"
 niveau: 1
 voir_aussi: [CHERRYPICK, COMMIT]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`git cherry`** liste les commits **pas encore repris** en amont ; `cherry-pick` en copie un.
+**`git cherry-pick`** copie un commit précis sur la branche courante. À ne pas confondre avec `git cherry`, qui compare les commits avec l'amont.
 
 ## Analogie
 

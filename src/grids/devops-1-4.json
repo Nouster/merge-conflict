@@ -76,7 +76,7 @@
       "answer": "QUEUE",
       "clue": "File d'attente où les jobs patientent jusqu'à un runner libre.",
       "alt": [
-        "`queued` : le statut d'un job qui y est."
+        "Les jobs y patientent tant qu'aucun runner n'est libre. Nom anglais."
       ],
       "fact": "Si elle grossit, il manque des machines."
     },
@@ -102,7 +102,7 @@
       "alt": [
         "`kubectl apply` est une façon de le faire sur Kubernetes."
       ],
-      "fact": "Déployer n'est pas forcément ouvrir aux utilisateurs : un drapeau peut masquer."
+      "fact": "Déployer n'est pas forcément ouvrir aux utilisateurs : un feature flag peut tout cacher."
     },
     {
       "number": 9,
@@ -170,9 +170,9 @@
       "row": 11,
       "col": 0,
       "answer": "LINT",
-      "clue": "Analyser le code sans l'exécuter pour trouver les défauts.",
+      "clue": "La passe qui épluche le style du code avant même les tests.",
       "alt": [
-        "`npm run ___`"
+        "`npm run ___` : repère défauts et style sans exécuter le code."
       ],
       "fact": "Placé en tête de pipeline, il échoue vite et coûte peu."
     },
@@ -308,7 +308,7 @@
       "answer": "PATHS",
       "clue": "Filtre d'un workflow sur les fichiers modifiés.",
       "alt": [
-        "`on: push: ___: ['src/**']`"
+        "`on.push.___: ['src/**']`"
       ],
       "fact": "On évite ainsi de relancer la CI pour une simple faute dans la doc."
     },
@@ -334,7 +334,7 @@
       "alt": [
         "`git ___ origin main`"
       ],
-      "fact": "Le serveur le refuse s'il a des commits que tu n'as pas."
+      "fact": "Le serveur le refuse s'il possède des commits absents de votre dépôt."
     },
     {
       "number": 12,

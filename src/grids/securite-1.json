@@ -69,9 +69,9 @@
       "row": 0,
       "col": 0,
       "answer": "PASSWORD",
-      "clue": "Secret que l'utilisateur tape pour prouver qui il est.",
+      "clue": "Secret fait de lettres, chiffres et symboles, tapé avec l'identifiant pour se connecter.",
       "alt": [
-        "`123456` arrive chaque année en tête des pires exemples."
+        "Avec un identifiant, il ouvre un compte ; `123456` en est un très mauvais exemple."
       ],
       "fact": "Une phrase de quatre mots au hasard est plus longue, donc plus dure à deviner, que « P@ssw0rd! »."
     },
@@ -251,7 +251,7 @@
       "answer": "ACCESS",
       "clue": "Possibilité d'entrer dans un système ou de lire une ressource, accordée ou refusée.",
       "alt": [
-        "Droit d'___ (right of ___) : obtenir une copie des données détenues sur vous."
+        "Right of ___ : obtenir une copie des données détenues sur vous."
       ],
       "fact": "Le jour du départ d'un salarié, on coupe ses entrées : un compte oublié reste exploitable."
     },
@@ -323,7 +323,7 @@
       "answer": "COOKIE",
       "clue": "Petit fichier qu'un site dépose dans le navigateur pour vous reconnaître.",
       "alt": [
-        "Il permet de rester connecté d'une page à l'autre ."
+        "Il permet de rester connecté d'une page à l'autre."
       ],
       "fact": "Son nom vient des « magic cookies » d'Unix, de petits jetons échangés entre programmes."
     },

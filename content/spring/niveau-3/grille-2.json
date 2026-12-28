@@ -124,11 +124,11 @@
     },
     {
       "answer": "FATJAR",
-      "clue": "Un seul jar exécutable qui contient l'application et toutes ses dépendances.",
+      "clue": "En anglais, le « gros » exécutable qui contient l'application et ses dépendances.",
       "alt": [
         "`java -jar app.jar` suffit : Boot sait lire les jars imbriqués."
       ],
-      "fact": "Le plugin Boot de Maven ou Gradle le produit : un jar ordinaire n'est pas exécutable seul."
+      "fact": "Le plugin Boot le produit : un jar ordinaire n'embarque pas ses dépendances."
     },
     {
       "answer": "ONBEAN",
@@ -230,7 +230,7 @@
       "answer": "AOT",
       "clue": "Compilation en avance : Spring analyse les beans au build au lieu du démarrage.",
       "alt": [
-        "Phase `process-___` : génère le code de configuration avant l'exécution."
+        "Goal Maven `process-___` : génère le code de configuration avant l'exécution."
       ],
       "fact": "Elle fige certaines conditions : tout ne peut plus changer au démarrage."
     },

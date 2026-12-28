@@ -104,7 +104,7 @@
       "answer": "SWAP",
       "clue": "Échange de deux valeurs en JS : `[a, b] = [b, a]`",
       "alt": [
-        "Remplacer l'affichage d'une ressource par une autre, sans rechargement de page"
+        "Verbe anglais : intervertir le contenu de deux variables `x` et `y`"
       ],
       "fact": "La déstructuration JS permet cet échange sans variable temporaire."
     },
@@ -114,7 +114,7 @@
       "row": 5,
       "col": 5,
       "answer": "SHAKING",
-      "clue": "Retrait, au build, du code jamais importé par `import { used } from './lib.js'`",
+      "clue": "Second mot de « tree ___ » : retrait, au build, du code jamais importé",
       "alt": [
         "Les `import` statiques permettent au bundler de savoir ce qui n'est jamais appelé"
       ],
@@ -188,7 +188,7 @@
       "answer": "WEBP",
       "clue": "Format d'image de Google, type MIME `image/…`, souvent plus léger que le JPEG",
       "alt": [
-        "Format d'image avec compression avec ou sans perte, qui gère la transparence"
+        "Format d'image de Google, compressé avec ou sans perte, qui gère la transparence"
       ],
       "fact": "Ce format gère la transparence et l'animation, ce que le JPEG ne fait pas."
     },
@@ -330,9 +330,9 @@
       "row": 5,
       "col": 0,
       "answer": "SPRITE",
-      "clue": "Une seule image ou feuille SVG qui regroupe plusieurs icônes, selon `background-position`",
+      "clue": "Image unique regroupant des icônes, affichées une à une via `background-position`",
       "alt": [
-        "Icône SVG réutilisée par son identifiant, ex. `<use href=\"#home\">`"
+        "Fichier SVG groupant des icônes, appelées par id : `<use href=\"icons.svg#home\">`"
       ],
       "fact": "Un `<symbol>` SVG ne s'affiche pas tant qu'un `<use>` ne le référence pas."
     },
@@ -354,7 +354,7 @@
       "row": 7,
       "col": 11,
       "answer": "FONTSWAP",
-      "clue": "Valeur de `font-display` : texte affiché tout de suite avec une police de secours",
+      "clue": "En un mot anglais composé : la police de secours est échangée contre la police web",
       "alt": [
         "Police de secours affichée puis remplacée dès que la police web est chargée"
       ],
@@ -390,7 +390,7 @@
       "row": 12,
       "col": 2,
       "answer": "SOURCES",
-      "clue": "Valeurs des directives CSP comme `script-src 'self'` : origines autorisées",
+      "clue": "Dans une CSP, valeurs comme `'self'` ou `https:` qu'une directive autorise",
       "alt": [
         "Dans `<picture>`, les éléments qui proposent chacun un format ou une taille"
       ],
@@ -404,7 +404,7 @@
       "answer": "DEFER",
       "clue": "Attribut de `<script src=\"app.js\" …>` : exécution après le HTML, dans l'ordre",
       "alt": [
-        "Reporter une tâche : en JS, `setTimeout` la repousse à plus tard"
+        "Mot-clé Go qui reporte un appel à la sortie de la fonction"
       ],
       "fact": "Un script `defer` s'exécute avant l'événement `DOMContentLoaded`."
     },

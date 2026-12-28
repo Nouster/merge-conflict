@@ -58,7 +58,7 @@
       "row": 0,
       "col": 1,
       "answer": "IDOR",
-      "clue": "Changer `/factures/41` en `/factures/42` et voir la facture d'un autre client.",
+      "clue": "Sigle : le serveur livre un objet d'après son numéro sans vérifier à qui il appartient.",
       "alt": [
         "Référence directe à un objet sans contrôle, en sigle."
       ],
@@ -70,9 +70,9 @@
       "row": 1,
       "col": 4,
       "answer": "OWNER",
-      "clue": "Propriétaire d'une ressource : seul lui peut modifier sa commande.",
+      "clue": "Propriétaire d'une ressource : lui seul peut modifier sa commande.",
       "alt": [
-        "Vérifier que la facture appartient bien à celui qui la demande : contrôle du ___."
+        "Vérifier que la facture est bien à celui qui la demande : en est-il l'___ ?"
       ],
       "fact": "Le contrôle le plus souvent oublié dans les API."
     },
@@ -216,7 +216,7 @@
       "answer": "PATH",
       "clue": "Il borne l'envoi d'un cookie à un préfixe d'URL, et non à un domaine.",
       "alt": [
-        "`Set-Cookie: id=1; ___=/admin`"
+        "En Express, `res.cookie('id', 1, { ___: '/admin' })`."
       ],
       "fact": "Ce n'est pas une barrière de sécurité : un script de même origine peut contourner la limite."
     },
@@ -226,7 +226,7 @@
       "row": 16,
       "col": 3,
       "answer": "ESCALATION",
-      "clue": "___ de privilèges : un simple utilisateur obtient des droits d'administrateur.",
+      "clue": "Privilege ___ : un simple utilisateur obtient des droits d'administrateur.",
       "alt": [
         "Passer d'un compte normal à un compte puissant grâce à une faille."
       ],
@@ -238,7 +238,7 @@
       "row": 17,
       "col": 0,
       "answer": "DENY",
-      "clue": "___ par défaut : tout ce qui n'est pas explicitement permis est interdit.",
+      "clue": "___ by default : tout ce qui n'est pas explicitement permis est interdit.",
       "alt": [
         "Le comportement sûr quand aucune règle ne s'applique."
       ],
@@ -300,7 +300,7 @@
       "answer": "DIGEST",
       "clue": "Version condensée et fixe d'un message, comparée pour détecter une altération.",
       "alt": [
-        "`MessageDigest` la calcule en Java."
+        "En Java, ce que renvoie une fonction de hachage sous forme de tableau d'octets."
       ],
       "fact": "Publiée à côté d'un fichier sur le même serveur, elle ne protège pas d'un serveur piraté."
     },
@@ -322,7 +322,7 @@
       "row": 3,
       "col": 3,
       "answer": "LEAST",
-      "clue": "Principe du ___ privilège : chacun n'a que les droits strictement nécessaires.",
+      "clue": "Principle of ___ privilege : chacun n'a que les droits strictement nécessaires.",
       "alt": [
         "Le stagiaire n'a pas besoin d'accéder à la paie : ce principe le dit."
       ],
@@ -394,7 +394,7 @@
       "row": 11,
       "col": 5,
       "answer": "RSA",
-      "clue": "Algorithme à paire de clés, là où AES n'en utilise qu'une seule.",
+      "clue": "Algorithme à paire de clés de 1977, nommé par trois initiales ; AES n'a qu'une clé.",
       "alt": [
         "Sigle formé des initiales de Rivest, Shamir et Adleman."
       ],
@@ -418,7 +418,7 @@
       "row": 13,
       "col": 6,
       "answer": "ESCAPE",
-      "clue": "Verbe : neutraliser les caractères spéciaux selon le contexte de sortie.",
+      "clue": "Neutraliser des caractères spéciaux : le verbe anglais aussi écrit sur la touche Échap.",
       "alt": [
         "`&lt;` au lieu de `<` : c'est ce que fait ce verbe anglais."
       ],
@@ -434,7 +434,7 @@
       "alt": [
         "Mise à jour ciblée publiée par l'éditeur."
       ],
-      "fact": "Les premiers « rustines » de code étaient de vrais morceaux collés sur des cartes perforées."
+      "fact": "Les premières « rustines » de code étaient de vrais bouts collés sur des cartes perforées."
     }
   ]
 }

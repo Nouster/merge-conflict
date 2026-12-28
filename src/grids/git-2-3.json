@@ -128,7 +128,7 @@
       "answer": "TRUNK",
       "clue": "Branche unique où tout le monde intègre souvent : « ___-based development ».",
       "alt": [
-        "Mot anglais pour le tronc, ancien nom de la branche principale dans Subversion."
+        "Mot anglais pour le tronc, nom de la ligne principale dans Subversion."
       ],
       "fact": "Les branches y vivent quelques heures, pas des semaines."
     },
@@ -258,7 +258,7 @@
       "row": 0,
       "col": 8,
       "answer": "MIT",
-      "clue": "Licence libre très courte et permissive, au nom d'une université de Boston.",
+      "clue": "Licence libre très courte et permissive, au nom d'un institut du Massachusetts.",
       "alt": [
         "`gh repo create --license ___`"
       ],
@@ -428,7 +428,7 @@
       "answer": "OAUTH",
       "clue": "Protocole qui permet à une appli d'agir pour toi sans ton mot de passe.",
       "alt": [
-        "`gh auth login` ouvre le navigateur et suit ce protocole."
+        "La connexion de `gh` par le navigateur repose sur ce protocole."
       ],
       "fact": "L'accès accordé se révoque dans les réglages du compte."
     }

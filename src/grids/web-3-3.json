@@ -120,7 +120,7 @@
       "answer": "DLQ",
       "clue": "File où atterrissent les messages en échec, ex. `RedrivePolicy` sur SQS",
       "alt": [
-        "Dead letter queue : file de rebut où l'on range les messages en échec"
+        "File de rebut pour les messages que le consommateur n'arrive pas à traiter"
       ],
       "fact": "Les messages de cette file gardent leur contenu : on peut les relire après correction du bug."
     },
@@ -142,7 +142,7 @@
       "row": 9,
       "col": 1,
       "answer": "ANSWER",
-      "clue": "Réponse SDP qui répond à l'offre, côté `setRemoteDescription`",
+      "clue": "SDP renvoyé après l'offre, que l'appelant applique avec `setRemoteDescription`",
       "alt": [
         "Le second SDP échangé dans une session WebRTC, après l'offre"
       ],
@@ -240,7 +240,7 @@
       "answer": "DATAGRAM",
       "clue": "Paquet non fiable et sans ordre envoyé sur WebTransport, sans flux à ouvrir",
       "alt": [
-        "Message UDP-like, sans accusé ni reprise, côté `WebTransport`"
+        "Message à la façon d'UDP, sans accusé ni reprise, côté `WebTransport`"
       ],
       "fact": "WebTransport expose des datagrammes non fiables, à côté de flux fiables sur la même connexion."
     },
@@ -264,7 +264,7 @@
       "answer": "REDIS",
       "clue": "Magasin clé-valeur en mémoire, interrogé avec `GET` et `SET`",
       "alt": [
-        "Serveur souvent placé derrière un cache applicatif, sur le port `6379`"
+        "Serveur en mémoire souvent utilisé comme cache applicatif, sur le port `6379`"
       ],
       "fact": "Une commande Redis est exécutée d'un bloc : aucune autre commande ne s'intercale pendant son exécution."
     },
@@ -300,7 +300,7 @@
       "answer": "TBT",
       "clue": "Métrique Lighthouse qui additionne le temps bloqué des `long tasks` au chargement",
       "alt": [
-        "Mesure de réactivité : `Total Blocking Time`, à garder sous 200 ms"
+        "Mesure de réactivité en labo : temps cumulé où le thread principal bloque, sous 200 ms"
       ],
       "fact": "Un script qui tourne 300 ms d'affilée bloque les clics pendant toute la durée."
     },
@@ -336,7 +336,7 @@
       "answer": "SQS",
       "clue": "Service de file d'attente managée d'AWS, interrogé par `ReceiveMessage`",
       "alt": [
-        "Acronyme de Simple Queue Service, la file gérée d'Amazon"
+        "Service d'Amazon : un consommateur lit un message dans la file, puis le supprime"
       ],
       "fact": "SQS garantit au moins une livraison en standard, mais un message peut arriver deux fois."
     },
@@ -394,7 +394,7 @@
       "row": 13,
       "col": 3,
       "answer": "REPLAY",
-      "clue": "Reprendre les événements manqués grâce à l'en-tête `Last-Event-ID`",
+      "clue": "Rediffuser les événements manqués après coupure, via l'en-tête `Last-Event-ID`",
       "alt": [
         "Rejouer les messages depuis un identifiant : `id:` dans un flux SSE"
       ],
@@ -408,7 +408,7 @@
       "answer": "SHARED",
       "clue": "Traduction anglaise de « partagé », à placer devant `Worker`",
       "alt": [
-        "Mot-clé de l'API Web qui relie un `Worker` à plusieurs onglets"
+        "Préfixe du type de `Worker` unique auquel plusieurs onglets se connectent"
       ],
       "fact": "Un SharedWorker ne partage pas les variables : chaque onglet ne lui parle que par son `port`."
     },
@@ -420,7 +420,7 @@
       "answer": "EMIT",
       "clue": "Verbe qui envoie un événement nommé, dans `socket.?('msg', data)`",
       "alt": [
-        "Déclenche les écouteurs d'un nom donné, ex. `element.dispatchEvent`"
+        "Méthode d'`EventEmitter` (Node) qui déclenche les écouteurs : `bus.___('ready')`"
       ],
       "fact": "Dans Socket.IO, `socket.emit` accepte un callback final qui reçoit un accusé de réception."
     },

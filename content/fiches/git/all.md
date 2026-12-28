@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`--all`** élargit une commande à **tout** : toutes les branches pour `log` et `fetch`, les branches distantes en plus pour `branch`.
+**`--all`** élargit une commande : toutes les références pour `log`, tous les dépôts distants pour `fetch`, branches locales et distantes pour `branch`.
 
 ## Analogie
 

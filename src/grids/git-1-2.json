@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "BRANCH",
-    "clue": "Ligne de travail parallèle : on y essaie sans toucher à la version principale.",
+    "clue": "Elle part d'un commit et avance seule : on y teste une idée sans risque pour le reste.",
     "fact": "Créer une branche ne coûte presque rien : Git ne copie pas les fichiers.",
     "cells": [
       [
@@ -242,7 +242,7 @@
       "row": 0,
       "col": 12,
       "answer": "SNAPSHOT",
-      "clue": "Ce que Git enregistre à chaque commit : un instantané, en anglais.",
+      "clue": "En anglais : un cliché complet du projet, pris à un moment précis.",
       "alt": [
         "Image complète des fichiers à un moment donné."
       ],
@@ -256,7 +256,7 @@
       "answer": "CODESPACE",
       "clue": "Environnement de développement hébergé par GitHub, ouvert dans le navigateur.",
       "alt": [
-        "On y code dans le cloud, sans rien installer."
+        "Ton poste de développement GitHub dans le cloud, sans rien installer."
       ],
       "fact": "Il se configure avec un fichier `devcontainer.json`."
     },
@@ -304,7 +304,7 @@
       "answer": "APP",
       "clue": "Programme installé sur un compte GitHub pour automatiser des tâches.",
       "alt": [
-        "Sigle anglais court d'une application."
+        "Abréviation anglaise d'un programme, comme ceux qu'on installe sur un téléphone."
       ],
       "fact": "Une GitHub App demande des droits précis, dépôt par dépôt."
     },
@@ -328,7 +328,7 @@
       "answer": "PACK",
       "clue": "Fichier compressé où Git range beaucoup d'objets ensemble.",
       "alt": [
-        "Ils se trouvent dans `.git/objects/___`."
+        "Les objets compressés ensemble sont rangés dans `.git/objects/___`."
       ],
       "fact": "Git les crée pour gagner de la place et du temps de transfert."
     },

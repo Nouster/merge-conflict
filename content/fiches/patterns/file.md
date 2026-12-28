@@ -1,53 +1,52 @@
 ---
 mot: FILE
-titre: File d'attente
+titre: "Fichier (file)"
 niveau: 2
 voir_aussi: []
 docs:
-  - titre: Documentation Java – Queue
-    url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html
+  - titre: "Documentation Java – Files"
+    url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html
 defis:
-  - affirmation: "Une file d'attente sert le dernier arrivé en premier."
-    reponse: faux
-    explication: "Le premier arrivé est servi en premier."
-    phrase: "Une file sert le premier arrivé en premier."
-  - affirmation: "Une commande peut attendre dans une file pour être exécutée plus tard ou ailleurs."
+  - affirmation: "`Files.readString` charge tout le fichier en mémoire."
     reponse: vrai
-    explication: "C'est un objet : on peut la ranger."
-    phrase: "Une commande peut attendre dans une file pour être exécutée plus tard."
+    explication: "À éviter pour un très gros fichier."
+    phrase: "Lire d'un bloc un fichier énorme : mieux vaut le parcourir ligne par ligne."
+  - affirmation: "Un flux ouvert sur un fichier se ferme toujours tout seul."
+    reponse: faux
+    explication: "Il faut le fermer, par exemple avec `try (…)`."
+    phrase: "Un flux ouvert se ferme : `try (…)` s'en charge."
 ---
 
 ## Définition
 
-Une **file** d'attente sert les éléments **dans leur ordre d'arrivée** (premier entré, premier sorti). Comme une commande est un objet, on peut la **mettre en file** et l'exécuter plus tard. Entre services, une file de messages (comme RabbitMQ) joue le même rôle.
+Un **fichier** (*file*) est une **suite de données** nommée et enregistrée sur disque. En Java, on le désigne avec `Path` et on le lit avec `Files` ; un flux ouvert dessus doit être **fermé** après usage.
 
 ## Analogie
 
-La file à la boulangerie : premier arrivé, premier servi.
+Un classeur emprunté aux archives : on le consulte, puis on le rend.
 
 ## En Java
 
 ```java
-import java.util.ArrayDeque;
-import java.util.Queue;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
-class Imprimante {
-    private final Queue<Runnable> file = new ArrayDeque<>();
-
-    void ajouter(Runnable travail) { file.add(travail); }   // en fin de file
-
-    void traiter() {
-        while (!file.isEmpty()) file.poll().run();   // le plus ancien d'abord
+class Lecture {
+    long lignes(Path fichier) throws IOException {
+        try (var flux = Files.lines(fichier)) {   // fermé à la fin du bloc
+            return flux.count();
+        }
     }
 }
 ```
 
 ## Pièges courants
 
-- Confondre file (premier arrivé, premier servi) et pile (dernier arrivé, premier servi).
-- Laisser une file grossir sans limite quand le traitement ne suit pas.
+- Lire d'un bloc un fichier énorme : mieux vaut le parcourir ligne par ligne.
+- Oublier de fermer un flux : le système finit par manquer de descripteurs.
 
 ## À retenir
 
-- Une file sert le premier arrivé en premier.
-- Une commande peut attendre dans une file pour être exécutée plus tard.
+- `Path` désigne le fichier, `Files` agit dessus.
+- Un flux ouvert se ferme : `try (…)` s'en charge.

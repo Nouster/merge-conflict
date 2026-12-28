@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Un **candidat** ICE est une adresse (IP et port) qu'un pair propose pour joindre l'autre en WebRTC. Un candidat est une adresse IP et un port que le pair peut tenter ; les pairs échangent les candidats jusqu'à trouver une route qui marche.
+Un **candidat** ICE est une adresse (IP et port) qu'un pair propose pour joindre l'autre en WebRTC. Les pairs échangent leurs candidats jusqu'à trouver une route qui marche.
 
 ## Analogie
 

@@ -60,7 +60,7 @@
     },
     {
       "answer": "ENTITY",
-      "clue": "Classe annotée dont chaque objet correspond à une ligne d'une table.",
+      "clue": "Classe `@___` : chacun de ses objets correspond à une ligne d'une table.",
       "alt": [
         "`@___ class Chat { @Id Long id; }` : classe suivie par JPA."
       ],

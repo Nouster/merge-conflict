@@ -103,7 +103,7 @@
       "answer": "RELEASE",
       "clue": "Contraire d'« acquire » : rendre une ressource pour que d'autres la prennent.",
       "alt": [
-        "`lock.lock(); try {} finally { lock.unlock(); }` : le bloc « finally » le fait."
+        "`semaphore.acquire(); try {} finally { semaphore.___(); }`"
       ],
       "fact": "Oublier cette étape finit par épuiser la réserve."
     },
@@ -199,7 +199,7 @@
       "answer": "TIMEOUT",
       "clue": "Limite d'attente au-delà de laquelle on abandonne un appel distant.",
       "alt": [
-        "`client.setReadTimeout(Duration.ofSeconds(2));`"
+        "`client.setRead___(Duration.ofSeconds(2));`"
       ],
       "fact": "Sans lui, un service lent bloque ses appelants."
     },
@@ -221,7 +221,7 @@
       "row": 16,
       "col": 0,
       "answer": "MIXIN",
-      "clue": "Morceau de comportement ajouté à une classe sans être son parent « métier ».",
+      "clue": "Comportement greffé à des classes sans rapport ; son nom anglais évoque un mélange.",
       "alt": [
         "En Java, une interface à méthodes `default` s'en rapproche."
       ],
@@ -393,7 +393,7 @@
       "row": 11,
       "col": 8,
       "answer": "COMMENTS",
-      "clue": "Texte ignoré par le compilateur, qui devient un smell s'il excuse un code obscur.",
+      "clue": "En anglais, au pluriel : textes ignorés du compilateur, smell s'ils excusent un code flou.",
       "alt": [
         "`/** … */` et `//` en sont deux formes, en anglais au pluriel."
       ],
@@ -405,7 +405,7 @@
       "row": 12,
       "col": 1,
       "answer": "PROXIED",
-      "clue": "Qualifie l'objet placé derrière un mandataire, qui ne voit que les appels filtrés.",
+      "clue": "En anglais : qualifie l'objet placé derrière un mandataire, qui filtre les appels.",
       "alt": [
         "Spring crée des beans « ___ » pour appliquer les transactions."
       ],

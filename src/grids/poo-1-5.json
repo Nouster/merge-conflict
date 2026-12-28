@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "INSTANCE",
-    "clue": "Un attribut non `static` s'appelle une variable d'___ : chaque objet a la sienne.",
+    "clue": "Ce qu'est un objet par rapport à sa classe : `rex` en est une de `Chien`.",
     "fact": "Le verbe « instancier » veut dire créer un exemplaire d'une classe.",
     "cells": [
       [
@@ -78,7 +78,7 @@
       "row": 2,
       "col": 0,
       "answer": "SCOPE",
-      "clue": "Une variable locale a une ___ limitée à son bloc (mot anglais).",
+      "clue": "Une variable locale a un ___ limité à son bloc (mot anglais).",
       "alt": [
         "La portée, en anglais."
       ],
@@ -116,7 +116,7 @@
       "answer": "IDE",
       "clue": "Logiciel qui réunit éditeur, compilation et débogueur.",
       "alt": [
-        "IntelliJ IDEA ou Eclipse en sont."
+        "Eclipse et NetBeans en sont."
       ],
       "fact": "Ses refactorisations renomment partout sans oublier un appel."
     },
@@ -202,7 +202,7 @@
       "alt": [
         "`if (x == 0) ___;`"
       ],
-      "fact": "Il ne quitte que la boucle la plus proche."
+      "fact": "Sans étiquette, il ne quitte que la boucle ou le `switch` le plus proche."
     },
     {
       "number": 27,
@@ -210,7 +210,7 @@
       "row": 15,
       "col": 5,
       "answer": "TRY",
-      "clue": "Bloc toujours suivi d'un `catch` ou d'un `finally`.",
+      "clue": "Bloc suivi d'un `catch` ou d'un `finally`, sauf s'il déclare des ressources.",
       "alt": [
         "`___ (var in = ouvrir()) { }`"
       ],
@@ -380,7 +380,7 @@
       "answer": "EXCEPTION",
       "clue": "Objet qui signale un problème pendant l'exécution.",
       "alt": [
-        "`IOException` en est une."
+        "Lire un fichier introuvable en déclenche une."
       ],
       "fact": "La pile d'appels qu'elle garde dit où tout a commencé."
     },
@@ -428,7 +428,7 @@
       "answer": "BYTE",
       "clue": "Un tableau de ce type contient les octets d'un fichier.",
       "alt": [
-        "`___[] data = fichier.readAllBytes();`"
+        "`___[] tampon = new ___[1024];` pour lire un fichier."
       ],
       "fact": "256 valeurs possibles, de -128 à 127."
     }

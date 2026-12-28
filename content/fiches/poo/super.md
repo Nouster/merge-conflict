@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-`super` désigne **la partie héritée de l'objet courant**. `super.methode()` appelle la version de la classe mère d'une méthode redéfinie ; `super(...)`, en première ligne d'un constructeur, appelle le constructeur de la classe mère.
+`super` désigne **la partie héritée de l'objet courant**. `super.methode()` appelle la version de la classe mère d'une méthode redéfinie ; `super(...)`, dans un constructeur, appelle le constructeur de la classe mère.
 
 ## Analogie
 

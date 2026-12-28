@@ -136,7 +136,7 @@
     },
     {
       "answer": "COMPILER",
-      "clue": "Programme qui traduit le code source, comme `javac` ou `tsc`.",
+      "clue": "`javac` ou `tsc` : le nom anglais de ce genre de programme.",
       "alt": [
         "`javac` en est un, fourni avec le JDK."
       ],
@@ -204,7 +204,7 @@
       "alt": [
         "`mvn ___` : compile, teste, emballe et contrôle sans installer."
       ],
-      "fact": "C'est la phase la plus utilisée en CI quand on n'a pas besoin d'installer l'artefact."
+      "fact": "En CI, elle suffit souvent quand on n'a pas besoin d'installer l'artefact."
     },
     {
       "answer": "BUNDLE",
@@ -242,7 +242,7 @@
       "answer": "OPS",
       "clue": "L'équipe qui exploite et surveille les serveurs, face aux développeurs.",
       "alt": [
-        "La moitié droite du mot DevOps."
+        "L'équipe qui garde les serveurs en marche, en abrégé anglais."
       ],
       "fact": "Séparée du développement, elle recevait le code « par-dessus le mur »."
     },

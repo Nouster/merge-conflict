@@ -16,7 +16,7 @@
       "alt": [
         "La moitié secrète d'une paire de clés."
       ],
-      "fact": "La perdre, c'est permettre à quelqu'un de signer à ta place."
+      "fact": "La laisser fuiter, c'est permettre à quelqu'un de signer à ta place."
     },
     {
       "answer": "ECB",
@@ -24,7 +24,7 @@
       "alt": [
         "Le mode qui laisse voir la silhouette d'une image chiffrée."
       ],
-      "fact": "L'image du manchot Tux chiffrée dans ce mode reste parfaitement reconnaissable."
+      "fact": "En Java, `Cipher.getInstance(\"AES\")` choisit ce mode par défaut : précisez toujours le mode."
     },
     {
       "answer": "SYMMETRIC",
@@ -80,7 +80,7 @@
       "alt": [
         "Droit d'exécuter une action précise sur une ressource."
       ],
-      "fact": "Sur Android, l'utilisateur peut retirer chacune d'elles après l'installation."
+      "fact": "Sur Android, on peut retirer après coup l'accès à la caméra, mais pas l'accès à Internet."
     },
     {
       "answer": "HEADER",
@@ -120,7 +120,7 @@
       "alt": [
         "Sigle anglais du contrôle d'accès obligatoire."
       ],
-      "fact": "Le mot « mandatory » vient des systèmes militaires et de leurs niveaux « secret défense »."
+      "fact": "Ce modèle vient des systèmes militaires et de leurs niveaux « secret défense »."
     },
     {
       "answer": "HTTPONLY",
@@ -156,7 +156,7 @@
     },
     {
       "answer": "DIGEST",
-      "clue": "Il ne dépend d'aucune clé, à la différence d'un HMAC.",
+      "clue": "Empreinte calculée sans aucune clé, à la différence d'un HMAC.",
       "alt": [
         "L'empreinte d'un fichier."
       ],
@@ -252,11 +252,11 @@
     },
     {
       "answer": "AUTHZ",
-      "clue": "Abréviation d'autorisation, souvent opposée à sa voisine AuthN.",
+      "clue": "Abréviation de la vérification des droits, celle qui suit l'identification.",
       "alt": [
         "Le contrôle qui manque dans une faille IDOR."
       ],
-      "fact": "AuthN et AuthZ ne diffèrent que d'une lettre, d'où ces abréviations.",
+      "fact": "Les deux mots anglais commencent pareil : une dernière lettre suffit à les distinguer.",
       "confusion": {
         "with": "AUTHENTICATE",
         "hint": "Ici, on sait déjà qui tu es : on vérifie ce que tu as le droit de faire."

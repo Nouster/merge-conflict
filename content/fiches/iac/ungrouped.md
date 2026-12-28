@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**ungrouped** est un groupe automatique qui contient les machines **rangées dans aucun groupe**. Avec `all`, il garantit que chaque machine appartient toujours à au moins deux groupes.
+**ungrouped** est un groupe automatique qui contient les machines **qui ne sont rangées dans aucun autre groupe**. Avec `all`, il garantit que chaque machine appartient toujours à au moins deux groupes.
 
 ## Analogie
 

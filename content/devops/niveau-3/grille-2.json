@@ -44,17 +44,17 @@
     },
     {
       "answer": "DEPLOY",
-      "clue": "`kubectl apply` puis `rollout status` : on ___ l'application.",
+      "clue": "`kubectl apply` puis `rollout status` : quelle action, en anglais ?",
       "alt": [
-        "`helm upgrade --install` sert à ___er."
+        "Job `___:` d'un workflow : il lance `helm upgrade --install`."
       ],
       "fact": "Déployer souvent rend chaque changement plus petit."
     },
     {
       "answer": "DOCS",
-      "clue": "`README.md`, `adr/0007-queue.md` : quel dossier les range ?",
+      "clue": "`adr/0007-queue.md`, `runbooks/api.md` : quel dossier les range ?",
       "alt": [
-        "`mkdocs gh-deploy` publie les ___."
+        "Le dossier `___/` du dépôt, publié en site avec ses guides."
       ],
       "fact": "Une décision d'architecture notée évite de la rediscuter."
     },
@@ -166,7 +166,7 @@
       "answer": "CRONJOB",
       "clue": "`schedule: \"*/5 * * * *\"` avec `kind: ___`",
       "alt": [
-        "`kubectl create ___ sync --schedule=\"0 * * * *\"`"
+        "`kubectl create ___ sync --image=busybox --schedule=\"0 * * * *\"`"
       ],
       "fact": "Il crée un Job à chaque échéance."
     },

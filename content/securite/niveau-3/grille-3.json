@@ -16,11 +16,11 @@
       "alt": [
         "Pot de miel : personne n'a de raison légitime d'y toucher."
       ],
-      "fact": "Toute connexion dessus est donc suspecte, sans faux positif."
+      "fact": "Toute connexion dessus est donc suspecte : les fausses alertes sont rares."
     },
     {
       "answer": "PRIVILEGE",
-      "clue": "Le compte administrateur du domaine : celui que l'attaquant cherche à obtenir.",
+      "clue": "Chaque ___ en plus rapproche l'attaquant du compte administrateur du domaine.",
       "alt": [
         "Droit particulier accordé à un compte."
       ],
@@ -30,7 +30,7 @@
       "answer": "EDR",
       "clue": "Alerte sur un poste : Word vient de lancer PowerShell. Cet agent l'a vu, en sigle.",
       "alt": [
-        "Endpoint Detection and Response, en sigle."
+        "La console signale « WINWORD.EXE → powershell.exe » et isole le poste : quel agent ?"
       ],
       "fact": "Il garde un historique des processus, précieux pour l'enquête."
     },
@@ -52,7 +52,7 @@
     },
     {
       "answer": "REDIRECT",
-      "clue": "`___ _uri=https://appli.fr/callback` : où renvoyer le code OAuth.",
+      "clue": "OAuth : la « ___ URI » dit où renvoyer le code, ici `https://appli.fr/callback`.",
       "alt": [
         "`HTTP/1.1 302 Found` avec `Location:` : quelle sorte de réponse ?"
       ],
@@ -148,7 +148,7 @@
     },
     {
       "answer": "DEVICE",
-      "clue": "`grant_type=…:___ _code` : connecter une TV sans clavier à son compte.",
+      "clue": "OAuth « ___ flow » : connecter une TV sans clavier à son compte.",
       "alt": [
         "Mail : « nouvelle connexion depuis un ___ inconnu : iPhone, Lyon »."
       ],
@@ -160,7 +160,7 @@
       "alt": [
         "Fiche risque : `___ : 5 (fuite de toute la clientèle)`."
       ],
-      "fact": "Une faille facile à exploiter mais sans conséquence passe après une difficile et grave."
+      "fact": "Une faille facile mais sans conséquence passe après une faille difficile mais grave."
     },
     {
       "answer": "TIMING",
@@ -174,7 +174,7 @@
       "answer": "JWT",
       "clue": "`base64url(header).base64url(payload).signature` : quel format de jeton ?",
       "alt": [
-        "`Authorization: Bearer eyJ…` avec deux points dans la valeur : format ?"
+        "`Authorization: Bearer eyJ…` avec deux `.` dans la valeur : quel format ?"
       ],
       "fact": "Le RFC propose de le prononcer comme le mot anglais « jot »."
     },
@@ -212,7 +212,7 @@
     },
     {
       "answer": "GADGET",
-      "clue": "`ysoserial CommonsCollections6 \"id\"` fabrique une chaîne de ___.",
+      "clue": "`ysoserial CommonsCollections6 \"id\"` fabrique une ___ chain.",
       "alt": [
         "Classe déjà présente, détournée pendant la désérialisation : un ___."
       ],
@@ -244,7 +244,7 @@
     },
     {
       "answer": "RECOVER",
-      "clue": "`mysql < sauvegarde_propre.sql` après l'attaque : l'étape ___.",
+      "clue": "NIST CSF : après Respond vient ___, qui remet les services en état.",
       "alt": [
         "Plan NIST : Detect, Respond, puis ___."
       ],

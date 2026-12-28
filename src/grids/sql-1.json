@@ -135,7 +135,7 @@
       "answer": "LEFT",
       "clue": "Jointure qui garde toutes les lignes de la première table citée.",
       "alt": [
-        "`FROM client ___ JOIN commande ON …`"
+        "`client ___ JOIN commande` : tous les clients, même ceux sans commande."
       ],
       "fact": "Les lignes sans correspondance apparaissent quand même, complétées par des NULL."
     },
@@ -411,7 +411,7 @@
       "answer": "FALSE",
       "clue": "Valeur logique opposée à vrai.",
       "alt": [
-        "`SELECT 1 = 2; -- résultat : ___`"
+        "`(1 = 2)` a la même valeur logique que le mot-clé `___`."
       ],
       "fact": "MySQL n'a pas de vrai booléen : il range cette valeur sous la forme du nombre 0."
     },
@@ -423,7 +423,7 @@
       "answer": "DEFINE",
       "clue": "En anglais, fixer la forme d'un objet : ses colonnes et leurs règles.",
       "alt": [
-        "Verbe que résume le D de DDL : `Data ___ition Language`."
+        "Verbe anglais caché derrière le premier D de DDL."
       ],
       "fact": "Définir une structure et la remplir sont deux étapes distinctes : la base refuse d'écrire sans définition."
     },

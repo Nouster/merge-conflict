@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "SECURITY",
-    "clue": "Module qui protège les accès : authentification, puis autorisation.",
+    "clue": "Module Spring `___` : protège les accès, authentification puis autorisation.",
     "fact": "Dès qu'on l'ajoute, tout est protégé et un mot de passe temporaire est affiché au démarrage.",
     "cells": [
       [
@@ -274,7 +274,7 @@
       "alt": [
         "`BCryptPassword___` : le choix usuel pour hacher les mots de passe."
       ],
-      "fact": "Il sale chaque mot de passe : deux utilisateurs identiques ont des empreintes différentes."
+      "fact": "Il sale chaque mot de passe : deux mots de passe égaux ont des empreintes différentes."
     },
     {
       "number": 3,
@@ -382,7 +382,7 @@
       "alt": [
         "Ce que le serveur renvoie au client : statut, en-têtes et corps."
       ],
-      "fact": "Renvoyer un simple objet donne toujours un statut 200 : cet objet permet d'en choisir un autre."
+      "fact": "Un objet renvoyé tel quel donne 200 par défaut : `ResponseEntity` permet de choisir."
     },
     {
       "number": 23,

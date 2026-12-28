@@ -72,7 +72,7 @@
       "answer": "UNSTABLE",
       "clue": "Statut Jenkins d'un build abouti mais aux tests en échec, distinct de FAILURE.",
       "alt": [
-        "`currentBuild.result = '___'` : build orange, et non rouge."
+        "`currentBuild.result = '___'` : build jaune, et non rouge."
       ],
       "fact": "Le plugin JUnit de Jenkins marque ainsi le build dès qu'un test échoue, sans l'arrêter net."
     },
@@ -98,7 +98,7 @@
       "alt": [
         "`expect(isAdult(12)).toBe(___);`"
       ],
-      "fact": "Un mock non programmé répond sans se plaindre : `0`, `null`, collection vide ou booléen négatif."
+      "fact": "Un mock non programmé répond sans se plaindre : `0`, `null`, collection vide ou `false`."
     },
     {
       "number": 12,
@@ -238,7 +238,7 @@
       "row": 0,
       "col": 0,
       "answer": "ASSERTSAME",
-      "clue": "Vérification JUnit qui exige la même référence (`==`), et non un simple `equals`.",
+      "clue": "Contrôle JUnit qui échoue pour deux objets jumeaux mais distincts en mémoire",
       "alt": [
         "`___(Config.instance(), Config.instance()); // singleton`"
       ],

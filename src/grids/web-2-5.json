@@ -294,7 +294,7 @@
       "alt": [
         "Principe de robustesse : strict à l'envoi, souple à la réception"
       ],
-      "fact": "Le principe de robustesse recommande d'être strict en émission et souple en réception."
+      "fact": "Cette idée rejoint la loi de Postel, du nom de Jon Postel, éditeur de la RFC 793."
     },
     {
       "number": 4,
@@ -302,7 +302,7 @@
       "row": 1,
       "col": 0,
       "answer": "OKHTTP",
-      "clue": "Bibliothèque Java d'appels HTTP, très utilisée sur Android",
+      "clue": "Bibliothèque Java de Square pour les appels réseau, très répandue sur Android",
       "alt": [
         "Client HTTP de Square, qui réutilise les connexions et gère un cache"
       ],
@@ -436,7 +436,7 @@
       "answer": "EMBED",
       "clue": "Balise HTML qui affiche un contenu externe dans la page",
       "alt": [
-        "Balise vide, à fermer seule, pour insérer une ressource externe"
+        "Élément HTML vide, sans balise fermante, pour insérer un PDF ou un autre contenu"
       ],
       "fact": "La balise embed est une balise vide : elle n'accepte aucun contenu entre ses balises."
     },
@@ -446,7 +446,7 @@
       "row": 14,
       "col": 12,
       "answer": "QUOTA",
-      "clue": "Nombre maximal d'appels autorisés sur une période, souvent par clé",
+      "clue": "Part d'appels allouée à chaque client par jour ou par mois, avant tout refus",
       "alt": [
         "Limite de consommation fixée par un fournisseur ; la dépasser déclenche une erreur 429"
       ],

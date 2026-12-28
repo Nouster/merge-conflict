@@ -204,7 +204,7 @@
       "answer": "DELETION",
       "clue": "Retrait de lignes d'une table.",
       "alt": [
-        "`ON ___ CASCADE` se dit en SQL `ON DELETE`."
+        "En anglais, la suppression : ce que `CASCADE` propage aux lignes liées."
       ],
       "fact": "Beaucoup d'applications marquent la ligne comme effacée au lieu de la retirer."
     },
@@ -346,7 +346,7 @@
       "row": 8,
       "col": 1,
       "answer": "RELATIONAL",
-      "clue": "Qualifie une base faite de tables liées entre elles.",
+      "clue": "Adjectif du modèle décrit par Codd, sur lequel repose SQL.",
       "alt": [
         "`R` de RDBMS."
       ],

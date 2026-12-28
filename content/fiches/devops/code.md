@@ -1,6 +1,6 @@
 ---
 mot: CODE
-titre: "Code source"
+titre: "Code"
 niveau: 1
 voir_aussi: [TAG, BADGE, DEBUG]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Le **code** source est le texte que les développeurs écrivent. La machine le compile ou l'interprète.
+Le **code** source est le texte que les développeurs écrivent. Un **code de sortie** est le nombre qu'un programme renvoie en finissant : `0` veut dire réussite.
 
 ## Analogie
 

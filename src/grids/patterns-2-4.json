@@ -256,7 +256,7 @@
       "answer": "ACK",
       "clue": "Message qui confirme qu'un autre a bien été reçu (abrégé).",
       "alt": [
-        "`channel.basic___(tag)` en RabbitMQ."
+        "`channel.basic___(tag, false);`"
       ],
       "fact": "Sans lui, le courtier peut redonner le message."
     },
@@ -304,7 +304,7 @@
       "answer": "MIDDLEMAN",
       "clue": "Smell : classe dont presque toutes les méthodes ne font que relayer.",
       "alt": [
-        "« ___ » : on parle alors directement à l'objet réel."
+        "« Remove ___ » : on parle alors directement à l'objet réel."
       ],
       "fact": "Un proxy utile ajoute au moins un contrôle."
     },
@@ -328,7 +328,7 @@
       "answer": "URL",
       "clue": "Adresse d'une ressource sur le web, en 3 lettres.",
       "alt": [
-        "`https://exemple.fr/users/42`"
+        "`URI.create(s).to___().openStream()`"
       ],
       "fact": "Elle précise le schéma, l'hôte et le chemin."
     },
@@ -352,7 +352,7 @@
       "answer": "MODE",
       "clue": "Réglage qui change la façon de fonctionner, en anglais.",
       "alt": [
-        "`synchronized` mis à part, on parle de « strict ___ »."
+        "En JavaScript, `\"use strict\";` active le « strict ___ »."
       ],
       "fact": "Un booléen de mode est souvent un drapeau déguisé."
     },
@@ -376,7 +376,7 @@
       "answer": "EMIT",
       "clue": "Envoyer un événement ou une valeur dans un flux, en anglais.",
       "alt": [
-        "`sink.___Next(\"a\");`"
+        "`sink.try___Next(\"a\");`"
       ],
       "fact": "Le sujet produit, les abonnés reçoivent."
     },
@@ -390,7 +390,7 @@
       "alt": [
         "Les points de départ du ramasse-miettes : « GC ___ »."
       ],
-      "fact": "Un dépôt ne sert qu'à charger ces entités."
+      "fact": "On ne crée un dépôt que pour ces entités, jamais pour leurs objets internes."
     },
     {
       "number": 21,

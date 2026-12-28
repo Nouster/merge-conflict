@@ -224,7 +224,7 @@
       "alt": [
         "Projet de la fondation Apache, tournant dans le même processus que ton code."
       ],
-      "fact": "Boot peut le remplacer par Jetty ou Undertow en changeant une dépendance."
+      "fact": "Boot peut le remplacer par Jetty en changeant de dépendance."
     },
     {
       "answer": "REMEMBERME",

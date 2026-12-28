@@ -24,7 +24,7 @@
     },
     {
       "answer": "LINEAGE",
-      "clue": "Mot anglais pour la lignée d'un code : de quels commits il descend.",
+      "clue": "Mot anglais pour la généalogie d'un code : de quels commits il descend.",
       "alt": ["`git log -L` en retrace une pour quelques lignes (mot anglais)."],
       "fact": "`git log -L 10,20:app.js` suit l'évolution de ces seules lignes."
     },
@@ -72,7 +72,7 @@
     },
     {
       "answer": "PORTS",
-      "clue": "Clé d'un job GitHub Actions qui expose ceux d'un conteneur de service.",
+      "clue": "Clé qui publie les numéros d'accès réseau d'un conteneur de service GitHub Actions.",
       "alt": ["`services: db: ___: - 5432:5432`"],
       "fact": "Un job qui tourne directement sur le runner en a besoin pour joindre ses services."
     },
@@ -126,8 +126,8 @@
     },
     {
       "answer": "INSPECT",
-      "clue": "Verbe anglais : examiner en détail un objet ou un état.",
-      "alt": ["`git bisect` mis à part, « ___ a commit » : c'est le rôle de `git show`."],
+      "clue": "Verbe anglais, celui de `docker ___` : afficher la fiche détaillée d'un objet.",
+      "alt": ["Verbe de la commande `docker ___`, cousine de `git show` pour détailler un objet."],
       "fact": "`git cat-file -p` permet d'ouvrir n'importe quel objet Git."
     },
     {
@@ -162,7 +162,7 @@
     },
     {
       "answer": "KEYS",
-      "clue": "`gh ssh-key list` les affiche (mot anglais pluriel).",
+      "clue": "Paires publiques et privées qui servent à se connecter en SSH (anglais, pluriel).",
       "alt": ["Page « SSH and GPG ___ » des réglages GitHub."],
       "fact": "`https://github.com/octocat.keys` publie les clés publiques d'un compte."
     },
@@ -175,12 +175,12 @@
     {
       "answer": "ROTATE",
       "clue": "Remplacer un secret par un neuf, puis couper l'ancien (verbe anglais).",
-      "alt": ["Verbe anglais : ce qu'on fait en premier d'un jeton qui a fuité."],
+      "alt": ["Verbe anglais « faire tourner » : remplacer régulièrement un secret par un neuf."],
       "fact": "Effacer le commit ne suffit pas : le secret doit être changé."
     },
     {
       "answer": "NOTE",
-      "clue": "`git tag -a` demande un message ; `gh release create --___s` en publie une.",
+      "clue": "`gh release create --___s \"…\"` : le texte qui accompagne une version.",
       "alt": ["Encadré Markdown `> [!___]` de GitHub."],
       "fact": "`git notes` attache un commentaire à un commit sans le modifier."
     },

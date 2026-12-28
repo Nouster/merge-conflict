@@ -68,7 +68,7 @@
       "answer": "LATENCY",
       "clue": "Toxiproxy ralentit la base : `toxics().___(\"lent\", DOWNSTREAM, 2000);`",
       "alt": [
-        "Grafana : débit stable, mais le p99 passe de 80 ms à 3 s. La ___ explose."
+        "Grafana : débit stable, mais le p99 passe de 80 ms à 3 s. En anglais : « high ___ »."
       ],
       "fact": "La moyenne cache les requêtes lentes : on surveille plutôt les percentiles p95 ou p99."
     },
@@ -366,7 +366,7 @@
       "row": 9,
       "col": 2,
       "answer": "EQUIVALENT",
-      "clue": "PIT : mutant `i != 10` pour `i < 10`, impossible à tuer. C'est un « ___ mutant ».",
+      "clue": "Dans `for (i = 0; i < 10; i++)`, le mutant `i != 10` est intuable : « ___ mutant ».",
       "alt": [
         "`x * 1` muté en `x / 1` survit à tous les tests : « ___ mutant »."
       ],

@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "SUITE",
-    "clue": "Ensemble de tests regroupés pour être lancés d'un seul coup.",
+    "clue": "Lot de tests, parfois tout un projet, qu'une seule commande exécute.",
     "fact": "Jest appelle ainsi chaque fichier de tests dans son bilan final.",
     "cells": [
       [
@@ -248,7 +248,7 @@
       "answer": "CODE",
       "clue": "Ce que le développeur écrit et que les tests exécutent pour le contrôler.",
       "alt": [
-        "Instructions d'un programme : les tests en sont eux-mêmes."
+        "Instructions écrites d'un programme : les tests en sont eux aussi."
       ],
       "fact": "Un test est lui aussi un programme : il peut contenir des bugs et mérite une relecture."
     },
@@ -296,7 +296,7 @@
       "answer": "CLI",
       "clue": "Interface où l'on tape des commandes, comme `npx jest` dans un terminal.",
       "alt": [
-        "Sigle de Command Line Interface."
+        "Sigle : l'interface d'un outil qu'on pilote au clavier, sans fenêtre ni bouton."
       ],
       "fact": "La CI lance les tests en ligne de commande, car personne n'est là pour cliquer."
     },

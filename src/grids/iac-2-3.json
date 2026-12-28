@@ -94,7 +94,7 @@
       "row": 2,
       "col": 3,
       "answer": "CSV",
-      "clue": "Format de texte à virgules que lit `csvdecode` en Terraform.",
+      "clue": "Format tabulaire dont la première ligne nomme les colonnes, séparées par des virgules.",
       "alt": [
         "`___decode(file(\"users.___\"))` : une liste d'objets, une par ligne."
       ],
@@ -170,7 +170,7 @@
       "alt": [
         "`copy: src=logo.png` le cherche dans ce dossier du rôle."
       ],
-      "fact": "Pour un fichier qui contient des variables, on utilise l'autre dossier."
+      "fact": "Un fichier qui contient des variables passe par Jinja : on le range ailleurs."
     },
     {
       "number": 17,
@@ -216,7 +216,7 @@
       "answer": "BOOTCMD",
       "clue": "Clé cloud-init : commandes lancées très tôt, à chaque démarrage.",
       "alt": [
-        "Contrairement à `runcmd`, cette clé cloud-init rejoue à chaque boot."
+        "Contrairement à `runcmd`, cette clé cloud-init rejoue à chaque démarrage."
       ],
       "fact": "Comme elle rejoue souvent, ses commandes doivent supporter la répétition."
     },
@@ -226,9 +226,9 @@
       "row": 13,
       "col": 4,
       "answer": "ARGSPEC",
-      "clue": "`argument_specs.yml` : décrire et valider les variables attendues par un rôle.",
+      "clue": "Abrégé de la description, dans `meta/`, qui valide les variables attendues par un rôle.",
       "alt": [
-        "Spécification des arguments d'un rôle : types, obligatoires, valeurs par défaut."
+        "En abrégé : ce qui déclare types, valeurs permises et variables obligatoires d'un rôle."
       ],
       "fact": "Le rôle échoue tout de suite si une variable obligatoire manque."
     },
@@ -408,7 +408,7 @@
       "answer": "TEMPLATES",
       "clue": "Dossier des fichiers `.j2`, remplis avec les variables avant d'être copiés.",
       "alt": [
-        "`template: src=nginx.conf.j2` les cherche dans ce dossier du rôle."
+        "`src: nginx.conf.j2` est cherché d'office dans ce dossier du rôle."
       ],
       "fact": "On ajoute souvent en tête un commentaire « géré par Ansible, ne pas modifier »."
     },

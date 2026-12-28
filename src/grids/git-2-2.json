@@ -102,7 +102,7 @@
       "row": 4,
       "col": 6,
       "answer": "TARGET",
-      "clue": "Branche qui recevra les changements d'une demande de fusion (mot anglais).",
+      "clue": "« Cible » d'une demande de fusion, telle que GitLab la nomme en anglais.",
       "alt": [
         "GitLab affiche « source branch » et « ___ branch »."
       ],
@@ -214,7 +214,7 @@
       "alt": [
         "Module qui ajoute des fonctions à `gh` ou à un éditeur."
       ],
-      "fact": "N'importe qui peut en publier : un dépôt nommé `gh-…` suffit."
+      "fact": "N'importe qui peut en publier : un dépôt `gh-…` avec un exécutable du même nom."
     },
     {
       "number": 29,
@@ -318,7 +318,7 @@
       "row": 4,
       "col": 2,
       "answer": "SUB",
-      "clue": "Préfixe des mots « submodule » et « subtree ».",
+      "clue": "`git ___module add <url>` : loger un dépôt dans un autre.",
       "alt": [
         "En Markdown GitHub, la balise `<___>` met un texte en indice."
       ],
@@ -368,7 +368,7 @@
       "answer": "MERGETRAIN",
       "clue": "File de GitLab qui teste chaque demande avec celles qui la précèdent (en un mot).",
       "alt": [
-        "Le « merge ___ » de GitLab, des wagons qui fusionnent à la suite."
+        "Nom GitLab, en un mot, de la file où les demandes se suivent comme des wagons."
       ],
       "fact": "Chaque pipeline inclut les demandes qui sont devant dans la file."
     },

@@ -1,50 +1,50 @@
 ---
 mot: DIAMOND
-titre: Problème du diamant
+titre: "Opérateur diamant"
 niveau: 2
 voir_aussi: [INHERITANCE, INTERFACE, MIXIN]
 docs:
-  - titre: The Java Tutorials – Héritage multiple de types
-    url: https://docs.oracle.com/javase/tutorial/java/IandI/multipleinheritance.html
+  - titre: "The Java Tutorials – Generic Types"
+    url: https://docs.oracle.com/javase/tutorial/java/generics/types.html
 defis:
-  - affirmation: "Java autorise une classe à hériter de deux classes pour éviter le diamant."
+  - affirmation: "`new ArrayList<>()` crée une liste sans type."
     reponse: faux
-    explication: "Java interdit l'héritage multiple de classes : une seule classe mère."
-    phrase: "Croire que le problème n'existe pas en Java : les méthodes `default` le ramènent."
-  - affirmation: "Avec des méthodes `default`, une classe peut hériter de deux implémentations du même nom."
+    explication: "Le compilateur déduit le type depuis la variable."
+    phrase: "Oublier les chevrons : `new ArrayList()` crée un type brut, sans vérification."
+  - affirmation: "Avec `<>`, on n'écrit les types génériques qu'une fois."
     reponse: vrai
-    explication: "Elle doit alors choisir en redéfinissant la méthode."
-    phrase: "`A.super.m()` choisit la version voulue."
+    explication: "Le compilateur les recopie à droite."
+    phrase: "`<>` évite de répéter les types."
 ---
 
 ## Définition
 
-Le **problème du diamant** apparaît quand une classe hérite de **deux parents qui ont eux-mêmes un ancêtre commun** : quelle version d'une méthode appeler ? Java l'évite en **interdisant** l'héritage multiple de classes, mais l'autorise pour les interfaces.
+L'**opérateur diamant** `<>` demande au compilateur de **déduire les types génériques** à la construction. À ne pas confondre avec le **problème du diamant** : deux parents qui offrent la même méthode.
 
 ## Analogie
 
-Deux recettes héritées de la même grand-mère, mais modifiées chacune de leur côté : laquelle suivre ?
+« La même chose » au restaurant : inutile de répéter toute la commande.
 
 ## En Java
 
 ```java
-interface A { default String nom() { return "A"; } }
-interface B { default String nom() { return "B"; } }
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-class C implements A, B {
-    @Override
-    public String nom() {
-        return A.super.nom();   // on tranche explicitement
-    }
+class Demo {
+    List<String> noms = new ArrayList<>();            // String est déduit
+    Map<String, List<Integer>> notes = new HashMap<>();
 }
 ```
 
 ## Pièges courants
 
-- Croire que le problème n'existe pas en Java : les méthodes `default` le ramènent.
-- Ne pas redéfinir la méthode en conflit : la classe ne compile pas.
+- Oublier les chevrons : `new ArrayList()` crée un type brut, sans vérification.
+- Écrire `var noms = new ArrayList<>()` : sans type à gauche, Java déduit `Object`.
 
 ## À retenir
 
-- Une seule classe mère, plusieurs interfaces.
-- `A.super.m()` choisit la version voulue.
+- `<>` évite de répéter les types.
+- Le type vient de la variable à gauche.

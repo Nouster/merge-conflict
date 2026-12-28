@@ -46,7 +46,7 @@
       "answer": "IMPLICIT",
       "clue": "En anglais, qualifie une conversion faite par la base sans qu'on la demande.",
       "alt": [
-        "`WHERE id = '5'` : conversion ___."
+        "`WHERE id = '5'` : conversion qualifiée en anglais d'« ___ »."
       ],
       "fact": "Selon les bases, elle peut empêcher l'usage d'un index."
     },
@@ -68,7 +68,7 @@
     },
     {
       "answer": "NESTED",
-      "clue": "En anglais, une requête placée à l'intérieur d'une autre.",
+      "clue": "En anglais, « imbriqué » : une requête placée à l'intérieur d'une autre.",
       "alt": [
         "`___ Loop` : une jointure dans `EXPLAIN`."
       ],
@@ -80,7 +80,7 @@
       "alt": [
         "`Foreign keys ___ tables.`"
       ],
-      "fact": "Ce verbe a donné le nom du modèle relationnel."
+      "fact": "Le modèle relationnel, lui, tient son nom de la « relation » mathématique : la table."
     },
     {
       "answer": "SELECTION",
@@ -110,7 +110,7 @@
       "answer": "VOLUME",
       "clue": "Espace Docker qui garde les données d'un conteneur après sa suppression.",
       "alt": [
-        "`-v pgdata:/var/lib/postgresql/data`"
+        "`-v pgdata:/var/lib/postgresql`"
       ],
       "fact": "Sans lui, supprimer le conteneur efface la base."
     },
@@ -172,9 +172,9 @@
     },
     {
       "answer": "ESCALATE",
-      "clue": "Obtenir plus de droits que prévu, ou passer d'un verrou fin à un verrou large.",
+      "clue": "En anglais, passer à plus de droits que prévu, ou à un verrou plus large.",
       "alt": [
-        "`Lock ___` : SQL Server passe à la table."
+        "SQL Server : row locks may ___ to a table lock."
       ],
       "fact": "Des fonctions mal protégées peuvent offrir ce passage à un attaquant."
     },
@@ -244,7 +244,7 @@
     },
     {
       "answer": "DRIVER",
-      "clue": "Bibliothèque qui traduit les appels du programme dans le protocole de la base.",
+      "clue": "En anglais, la bibliothèque qui traduit les appels du code pour une base.",
       "alt": [
         "`org.postgresql.___`"
       ],

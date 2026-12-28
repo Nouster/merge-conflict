@@ -107,7 +107,7 @@
       "answer": "MOCK",
       "clue": "Doublure de test qui imite un service et vérifie les appels qu'il reçoit",
       "alt": [
-        "Simulation d'une API renvoyant des réponses fixes, sans vrai serveur derrière"
+        "Faux service programmé avec des attentes, dont on vérifie ensuite les appels reçus"
       ],
       "fact": "En tests, un objet qui vérifie les appels reçus se distingue d'un simple objet qui renvoie une valeur fixe."
     },
@@ -131,7 +131,7 @@
       "answer": "ERRORCODE",
       "clue": "Identifiant lisible par machine d'une erreur métier, distinct du statut HTTP",
       "alt": [
-        "Code du corps de réponse, ex. « USER_NOT_FOUND », qui précise la cause"
+        "Valeur stable du corps de réponse, ex. « USER_NOT_FOUND », qui précise la cause"
       ],
       "fact": "Un même statut 400 peut cacher plusieurs causes : seul un code métier les distingue."
     },
@@ -227,7 +227,7 @@
       "answer": "EXPAND",
       "clue": "Demander les ressources liées directement dans la réponse, au lieu d'appels séparés",
       "alt": [
-        "Joindre une relation à la réponse, comme le font $select ou $filter pour les champs"
+        "Joindre à la réponse les entités liées, plutôt que de les demander par d'autres appels"
       ],
       "fact": "Dans OData, un paramètre dédié ramène les entités liées en une seule requête."
     },
@@ -253,7 +253,7 @@
       "alt": [
         "Valeur que le serveur vérifie lors de la validation du jeton"
       ],
-      "fact": "Un serveur doit refuser un jeton signé dont le destinataire ne le concerne pas."
+      "fact": "Un serveur doit refuser un jeton dont il n'est pas le destinataire, même bien signé."
     },
     {
       "number": 1,
@@ -297,7 +297,7 @@
       "row": 1,
       "col": 7,
       "answer": "NOUN",
-      "clue": "En REST, une URL doit désigner une ressource par un nom, pas par une action",
+      "clue": "Catégorie grammaticale attendue dans une URL REST, à la place du verbe (en anglais)",
       "alt": [
         "Dans /users/42, « users » est le nom de la collection, pas un verbe"
       ],
@@ -405,7 +405,7 @@
       "row": 11,
       "col": 8,
       "answer": "PAGEABLE",
-      "clue": "Se dit d'une liste découpable en lots demandés successivement (« paginable »)",
+      "clue": "Qualifie une liste que le serveur ne livre que lot par lot, à la demande (en anglais)",
       "alt": [
         "Dans Spring, l'interface qui porte le numéro de lot demandé et sa taille"
       ],

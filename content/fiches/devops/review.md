@@ -1,6 +1,6 @@
 ---
 mot: REVIEW
-titre: "Revue de code"
+titre: "Revue"
 niveau: 1
 voir_aussi: [SCRUM, WASTE, DEVOPS]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-La **revue** fait relire un changement avant fusion. Elle trouve des défauts et diffuse le savoir.
+La **revue** est une **relecture humaine** avant d'avancer : un changement avant sa fusion, ou un déploiement avant un environnement protégé. Elle trouve des défauts et diffuse le savoir.
 
 ## Analogie
 

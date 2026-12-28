@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`FALSE`** est la valeur logique **opposée à vrai**. Dans PostgreSQL et MySQL, c'est un vrai type booléen ; dans SQLite, c'est un alias de `0`.
+**`FALSE`** est la valeur logique **opposée à vrai**. PostgreSQL a un vrai type booléen ; MySQL et SQLite traitent `FALSE` comme le nombre `0`.
 
 ## Analogie
 

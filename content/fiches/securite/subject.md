@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Le **sujet** est **l'entité qui demande un accès** : personne, service ou processus. Une décision d'autorisation répond à la question : ce sujet peut-il faire cette action sur cette ressource ?
+Le **sujet** (*subject*) est **l'entité désignée** : dans un certificat, celle qu'il identifie (un serveur, par exemple) ; dans un jeton (`sub`), l'utilisateur ou le service concerné. En autorisation, c'est celui qui demande à agir.
 
 ## Analogie
 

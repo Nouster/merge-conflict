@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`--mixed`**, le mode par défaut, **vide l'index** et garde les fichiers.
+**`--mixed`**, le mode par défaut, **réinitialise l'index** et garde les fichiers.
 
 ## Analogie
 

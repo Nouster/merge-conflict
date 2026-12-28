@@ -124,7 +124,7 @@
       "answer": "LINT",
       "clue": "Vérification statique qui vaut aussi pour les Dockerfile et les workflows.",
       "alt": [
-        "Hadolint le fait pour un Dockerfile."
+        "`npm run ___` : l'analyse statique lancée avant les tests."
       ],
       "fact": "actionlint repère les erreurs d'un workflow avant le push."
     },
@@ -218,7 +218,7 @@
       "row": 15,
       "col": 3,
       "answer": "COMPILER",
-      "clue": "Programme que l'image finale d'un build en étapes n'a plus besoin d'embarquer.",
+      "clue": "Nom anglais de l'outil qui traduit le source ; l'image finale s'en passe.",
       "alt": [
         "L'étape `builder` le contient, l'image livrée non."
       ],
@@ -242,7 +242,7 @@
       "row": 0,
       "col": 2,
       "answer": "ARGOCD",
-      "clue": "Outil GitOps qui synchronise un cluster depuis un dépôt Git.",
+      "clue": "Outil GitOps à interface web qui signale les écarts entre le cluster et Git.",
       "alt": [
         "Son interface montre « Synced » ou « OutOfSync »."
       ],
@@ -294,7 +294,7 @@
       "alt": [
         "`docker ___ -f web`"
       ],
-      "fact": "Sans rotation, ces fichiers peuvent remplir le disque."
+      "fact": "Sans rotation, les fichiers où Docker les conserve peuvent remplir le disque."
     },
     {
       "number": 9,
@@ -316,7 +316,7 @@
       "answer": "MIGRATION",
       "clue": "Changement versionné du schéma d'une base, livré avec le code.",
       "alt": [
-        "`flyway migrate` applique chaque ___."
+        "`V2__ajout_email.sql` : une ___ versionnée par Flyway."
       ],
       "fact": "La rendre compatible avec l'ancienne version permet de revenir en arrière."
     },
@@ -326,7 +326,7 @@
       "row": 6,
       "col": 3,
       "answer": "STAGING",
-      "clue": "Dernier environnement avant la production, nourri de données factices.",
+      "clue": "Nom anglais du dernier environnement avant la prod, nourri de données factices.",
       "alt": [
         "`environment: ___` : sans approbation, contrairement à la prod."
       ],
@@ -352,7 +352,7 @@
       "answer": "HTTP",
       "clue": "Protocole de la sonde qui attend un code 2xx ou 3xx.",
       "alt": [
-        "`httpGet` : une sonde Kubernetes en ___."
+        "`livenessProbe` qui envoie un GET et lit le code : une sonde ___."
       ],
       "fact": "Un code 503 retire l'instance du trafic."
     },
@@ -388,7 +388,7 @@
       "answer": "SSL",
       "clue": "Nom historique encore porté par des options : le protocole réel est TLS.",
       "alt": [
-        "`openssl` : la boîte à outils au nom hérité de ___."
+        "« ___ Labs » : le site de Qualys qui note la configuration TLS d'un serveur."
       ],
       "fact": "SSL 3.0 a été retiré en 2015."
     },

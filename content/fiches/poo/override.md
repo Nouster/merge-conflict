@@ -1,6 +1,6 @@
 ---
 mot: OVERRIDE
-titre: Override
+titre: "Redéfinir (override)"
 niveau: 1
 voir_aussi: [OVERLOAD, SIGNATURE, EXTENDS]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`@Override`** est une **annotation** qui indique qu'une méthode redéfinit celle d'une classe mère ou d'une interface. Le compilateur vérifie alors que la **signature** correspond vraiment.
+**Redéfinir** (*override*), c'est remplacer dans une classe fille une méthode héritée, avec la **même signature**. L'annotation `@Override` le fait vérifier.
 
 ## Analogie
 

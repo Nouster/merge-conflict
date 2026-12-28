@@ -76,7 +76,7 @@
       "answer": "AUTOWIRED",
       "clue": "Demande à Spring de fournir l'objet dont une classe a besoin, sans écrire `new`.",
       "alt": [
-        "Mot anglais pour « câblé » : le conteneur branche lui-même la dépendance."
+        "Mot anglais pour « câblé automatiquement » : le conteneur branche la dépendance."
       ],
       "fact": "Depuis Spring 4.3, un constructeur unique est injecté sans même cette annotation."
     },
@@ -208,7 +208,7 @@
       "answer": "ROLE",
       "clue": "Étiquette de droits comme ADMIN ou USER, attribuée à un utilisateur.",
       "alt": [
-        "Chaque utilisateur en porte au moins une : ADMIN ouvre plus que USER."
+        "Un utilisateur peut en porter plusieurs : ADMIN ouvre plus de portes que USER."
       ],
       "fact": "Spring ajoute le préfixe `ROLE_` en interne : `ADMIN` devient `ROLE_ADMIN`."
     },
@@ -314,9 +314,9 @@
       "row": 5,
       "col": 3,
       "answer": "TOKEN",
-      "clue": "Chaîne signée remise après connexion, renvoyée à chaque appel à la place du mot de passe.",
+      "clue": "En anglais : chaîne signée renvoyée à chaque appel à la place du mot de passe.",
       "alt": [
-        "`Authorization: Bearer eyJ...` : voilà ce que contient l'en-tête."
+        "En anglais : ce que porte `Authorization: Bearer eyJ...`."
       ],
       "fact": "Un JWT a trois parties séparées par des points : en-tête, charge utile, signature."
     },

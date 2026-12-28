@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Observer avec `peek`, c'est **regarder les éléments au passage** pour déboguer.
+*Peeking* : **regarder un élément au passage**, sans le consommer.
 
 ## Analogie
 

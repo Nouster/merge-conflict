@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**Cloner** produit un **double indépendant ou superficiel**.
+**Cloner** produit un **double** d'un objet, en copie **superficielle** ou **profonde**.
 
 ## Analogie
 

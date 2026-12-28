@@ -1,6 +1,6 @@
 ---
 mot: RUNTIME
-titre: RuntimeException
+titre: "Runtime"
 niveau: 2
 voir_aussi: [EXCEPTION, CHECKED, "NULL", THROW]
 docs:
@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-**`RuntimeException`** est la famille des exceptions **non vérifiées** : elles signalent en général un **bug du programme** (référence nulle, indice hors limites). Le compilateur n'impose pas de les traiter.
+Le **runtime** est le **moment de l'exécution**, par opposition à la compilation. **`RuntimeException`** regroupe les exceptions **non vérifiées** qui surviennent alors et signalent en général un **bug du programme**.
 
 ## Analogie
 

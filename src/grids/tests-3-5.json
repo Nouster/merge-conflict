@@ -130,7 +130,7 @@
       "alt": [
         "`___-junit5-plugin` : sans lui, l'outil Java ne voit pas vos tests Jupiter."
       ],
-      "fact": "Cet outil modifie le bytecode, pas vos fichiers sources."
+      "fact": "Il ne lance contre chaque mutant que les tests qui couvrent la ligne modifiée."
     },
     {
       "number": 17,
@@ -406,7 +406,7 @@
       "alt": [
         "`docker history app` : chaque ligne utile correspond à quel élément de l'image ?"
       ],
-      "fact": "ArchUnit analyse le bytecode compilé : les règles de couches tournent comme de simples tests."
+      "fact": "ArchUnit permet aussi de préciser qui a le droit d'appeler chaque couche."
     },
     {
       "number": 28,

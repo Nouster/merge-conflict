@@ -52,7 +52,7 @@
     },
     {
       "answer": "HEAP",
-      "clue": "`Bitmap ___ Scan on client`",
+      "clue": "`-- lignes sans ordre, hors des index\n-- HOT = ___-Only Tuple`",
       "alt": [
         "`___ Fetches: 0\n-- la table n'a pas été lue`"
       ],
@@ -78,7 +78,7 @@
       "answer": "PAGINATE",
       "clue": "`# Laravel\n$users = User::___(20);`",
       "alt": [
-        "`-- LIMIT 20 OFFSET 40\n-- façon naïve de ___`"
+        "`LIMIT 20 OFFSET 40\n-- naive way to ___`"
       ],
       "fact": "La méthode par clé, après le dernier identifiant vu, reste rapide loin dans la liste."
     },
@@ -94,7 +94,7 @@
       "answer": "BEFORE",
       "clue": "`CREATE TRIGGER t ___ INSERT ON c`",
       "alt": [
-        "`FOR EACH ROW ___ UPDATE\n  SET NEW.maj = now();`"
+        "`CREATE TRIGGER m ___ UPDATE ON c\nFOR EACH ROW SET NEW.maj = now();`"
       ],
       "fact": "Seul ce moment permet de modifier la ligne avant qu'elle soit écrite."
     },
@@ -126,7 +126,7 @@
       "answer": "PLANNER",
       "clue": "`EXPLAIN: 0.4 ms\n-- travail du ___`",
       "alt": [
-        "`SET ___.random_page_cost…\nLOG: ___ estimate off`"
+        "`-- random_page_cost : réglage lu\n-- par le query ___`"
       ],
       "fact": "Il choisit le plan le moins cher d'après des statistiques."
     },
@@ -156,7 +156,7 @@
     },
     {
       "answer": "BUFFER",
-      "clue": "`shared_____s = 2GB`",
+      "clue": "`shared____s = 2GB`",
       "alt": [
         "`EXPLAIN (ANALYZE, ___S)\n-- shared hit=12 read=3`"
       ],
@@ -166,7 +166,7 @@
       "answer": "DERIVE",
       "clue": "`# table ___d\nSELECT * FROM (SELECT 1) AS d;`",
       "alt": [
-        "`-- colonne calculable, à ne pas\n-- stocker : on peut la ___`"
+        "`-- colonne calculée à la lecture\n-- we can ___ it`"
       ],
       "fact": "Stocker un calcul risque de le laisser diverger de ses sources."
     },
@@ -188,7 +188,7 @@
     },
     {
       "answer": "ROWS",
-      "clue": "`___ BETWEEN 2 PRECEDING\n  AND CURRENT ROW`",
+      "clue": "`___ BETWEEN 2 PRECEDING\n  AND 1 FOLLOWING\n-- compte les lignes`",
       "alt": [
         "`UPDATE 0\n-- aucune des ___ touchées`"
       ],
@@ -198,7 +198,7 @@
       "answer": "CURRENT",
       "clue": "`SELECT ____timestamp;`",
       "alt": [
-        "`ROWS UNBOUNDED PRECEDING\n  AND ___ ROW`"
+        "`ROWS BETWEEN UNBOUNDED PRECEDING\n  AND ___ ROW`"
       ],
       "fact": "Ces mots-clés du standard s'écrivent sans parenthèses."
     },
@@ -212,7 +212,7 @@
     },
     {
       "answer": "IMMUTABLE",
-      "clue": "`CREATE FUNCTION f(int) … ___;`",
+      "clue": "`CREATE FUNCTION f(int) … ___;\n-- même entrée, même résultat`",
       "alt": [
         "`ERROR: functions in index expression\nmust be marked ___`"
       ],
@@ -228,7 +228,7 @@
     },
     {
       "answer": "HOTUPDATE",
-      "clue": "`# UPDATE « HOT », sans toucher\n# à l'index : collez ___`",
+      "clue": "`-- nouvelle version dans la même page,\n-- index intacts (nom collé) : ___`",
       "alt": [
         "`n_tup_hot_upd\n-- compteur de chaque ___`"
       ],
@@ -244,7 +244,7 @@
     },
     {
       "answer": "DSN",
-      "clue": "`postgres://app@db:5432/shop\n-- une chaîne ___`",
+      "clue": "`$___ = 'pgsql:host=db;dbname=shop';`",
       "alt": [
         "`new PDO($___, $user, $pwd);`"
       ],
@@ -260,7 +260,7 @@
     },
     {
       "answer": "MUTEX",
-      "clue": "`wait_event_type: LWLock\n-- sorte de ___ interne`",
+      "clue": "`wait_event_type: LWLock\n-- un seul thread à la fois,\n-- proche d'un ___`",
       "alt": [
         "`pthread____t lock;\npthread____lock(&lock);`"
       ],

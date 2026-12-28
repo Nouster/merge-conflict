@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-La **confiance** permet de signaler une erreur sans crainte. Les équipes agissent alors plus vite.
+La **confiance** permet à une équipe de signaler une erreur sans crainte. Entre systèmes, une **relation de confiance** fait accepter les jetons signés d'un autre (OIDC), sans secret partagé durable.
 
 ## Analogie
 

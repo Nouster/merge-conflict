@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "MOCKITO",
-    "clue": "Bibliothèque Java qui génère des doublures de test, programmées puis vérifiées.",
+    "clue": "En Java, le duo `when` et `verify` : quelle bibliothèque le fournit ?",
     "fact": "Son nom est un clin d'œil au cocktail mojito.",
     "cells": [
       [
@@ -186,7 +186,7 @@
       "alt": [
         "`___-driven development` : des scénarios écrits du point de vue de l'utilisateur."
       ],
-      "fact": "Dan North a proposé le BDD pour remplacer le mot « test » par des phrases commençant par « should »."
+      "fact": "Dan North, père du BDD, préférait dire « comportement » plutôt que « test »."
     },
     {
       "number": 25,

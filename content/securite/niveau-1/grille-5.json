@@ -6,7 +6,7 @@
   "seed": 27,
   "mystery": {
     "answer": "CONFIDENTIAL",
-    "clue": "Réservé aux seules personnes autorisées : le C de la triade CIA.",
+    "clue": "Adjectif anglais : se dit d'une information réservée aux seules personnes autorisées.",
     "fact": "La triade CIA de la sécurité : confidentialité, intégrité, disponibilité."
   },
   "words": [
@@ -20,7 +20,7 @@
     },
     {
       "answer": "VAULT",
-      "clue": "Les données de santé y vont : chiffrées, isolées, accès tracés.",
+      "clue": "Espace chiffré, ouvert par un secret maître, où sont rangés mots de passe et clés.",
       "alt": [
         "Lieu chiffré où l'on garde ce qui est le plus sensible."
       ],
@@ -116,7 +116,7 @@
     },
     {
       "answer": "UPDATE",
-      "clue": "Mettre un logiciel à niveau pour le protéger des failles connues.",
+      "clue": "Installer les derniers correctifs d'un logiciel contre les failles connues.",
       "alt": [
         "Une fausse fenêtre qui l'exige sur un site web est un piège fréquent."
       ],
@@ -124,7 +124,7 @@
     },
     {
       "answer": "ACCOUNT",
-      "clue": "Ce qu'on ouvre sur un site avec une adresse et un mot de passe.",
+      "clue": "Espace à votre nom qu'on crée sur un site, avec une adresse et un mot de passe.",
       "alt": [
         "___ takeover : quand un autre prend le contrôle de votre espace."
       ],
@@ -136,7 +136,7 @@
       "alt": [
         "___ policy : la page qui dit ce qu'un site fait de vos données."
       ],
-      "fact": "Le « privacy by design » est inscrit dans le RGPD."
+      "fact": "L'article 25 du RGPD impose la protection des données dès la conception."
     },
     {
       "answer": "VISHING",
@@ -196,7 +196,7 @@
     },
     {
       "answer": "HTTP",
-      "clue": "Langage des requêtes et réponses du web, sans protection à lui seul.",
+      "clue": "Protocole des requêtes et réponses du web, sans protection à lui seul.",
       "alt": [
         "Ses codes 200 ou 404 sont célèbres."
       ],
@@ -208,7 +208,7 @@
       "alt": [
         "___ breach : violation qui expose les informations des clients."
       ],
-      "fact": "Le principe de minimisation : ce qu'on ne collecte pas ne peut pas fuiter."
+      "fact": "Une donnée volée ne se reprend pas : des copies peuvent circuler sans contrôle."
     },
     {
       "answer": "CRACK",
@@ -216,7 +216,7 @@
       "alt": [
         "Outil ou fichier qui contourne une licence, à éviter absolument."
       ],
-      "fact": "John the Ripper et Hashcat servent aux audits à tester la solidité des secrets."
+      "fact": "Lors d'audits, John the Ripper et Hashcat testent la solidité des secrets."
     },
     {
       "answer": "LENGTH",
@@ -240,7 +240,7 @@
       "alt": [
         "Barrière logicielle ou matérielle entre votre réseau et Internet."
       ],
-      "fact": "Le terme vient du mur coupe-feu des bâtiments."
+      "fact": "Un WAF est une variante qui inspecte les requêtes HTTP envoyées à un site."
     },
     {
       "answer": "SSH",

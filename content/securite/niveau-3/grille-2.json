@@ -24,21 +24,21 @@
       "alt": [
         "Nom presque identique à un paquet connu, pour profiter d'une faute de frappe."
       ],
-      "fact": "Des centaines sont retirés chaque mois des registres publics."
+      "fact": "Les registres publics retirent régulièrement de tels paquets piégés."
     },
     {
       "answer": "PIN",
       "clue": "Fixer une version exacte ou une empreinte, plutôt que « la dernière ».",
       "alt": [
-        "`uses: actions/checkout@8f4b7f8…` : ___ une action à son commit."
+        "`requests==2.32.3` dans `requirements.txt` : on a choisi de « ___ » la version."
       ],
-      "fact": "Une étiquette comme `v4` peut être déplacée ; une empreinte, non."
+      "fact": "Épingler fige aussi les correctifs : il faut un robot ou une routine pour mettre à jour."
     },
     {
       "answer": "SCA",
       "clue": "`trivy fs .` liste les failles connues de tes paquets tiers : cette analyse, en sigle.",
       "alt": [
-        "Software Composition Analysis, en sigle."
+        "`log4j-core` arrive par une dépendance indirecte : quelle analyse le repère, en sigle ?"
       ],
       "fact": "Snyk, OWASP Dependency-Check ou Trivy en font."
     },
@@ -54,7 +54,7 @@
       "answer": "SLSA",
       "clue": "Cadre en quatre niveaux pour sécuriser la chaîne de fabrication logicielle.",
       "alt": [
-        "Supply-chain Levels for Software Artifacts, en sigle."
+        "Provenance signée, build isolé : quel cadre gradue ces exigences, en sigle ?"
       ],
       "fact": "On le prononce « salsa »."
     },
@@ -132,7 +132,7 @@
     },
     {
       "answer": "REFRESH",
-      "clue": "`grant_type=___ _token` : obtenir un nouvel accès sans se reconnecter.",
+      "clue": "OAuth : `POST /token` avec un jeton longue durée, c'est le flux « ___ ».",
       "alt": [
         "Jeton d'accès expiré : le client envoie son ___ token pour en avoir un neuf."
       ],
@@ -188,9 +188,9 @@
     },
     {
       "answer": "ISOLATE",
-      "clue": "`aws ec2 modify-instance-attribute --groups sg-vide` # ___ the server",
+      "clue": "`aws ec2 modify-instance-attribute --instance-id i-0abc --groups sg-vide` # ___ the server",
       "alt": [
-        "EDR : bouton `___ host`, la machine ne parle plus qu'à la console."
+        "Microsoft Defender : bouton `___ device`, seule la console reste jointe."
       ],
       "fact": "On débranche le réseau plutôt que l'alimentation : la mémoire garde des indices précieux."
     },
@@ -240,7 +240,7 @@
       "alt": [
         "`script-src 'unsafe-___'` : la CSP autorise à exécuter des chaînes comme du code."
       ],
-      "fact": "Même `JSON.parse` existe pour éviter qu'on lise des données avec cette fonction."
+      "fact": "`JSON.parse` a remplacé cette fonction pour lire des données sans rien exécuter."
     },
     {
       "answer": "SURFACE",
@@ -252,7 +252,7 @@
     },
     {
       "answer": "ALERT",
-      "clue": "`if (echecs > 100) securite.___(\"force brute ?\");`",
+      "clue": "Seuil dépassé : PagerDuty réveille l'astreinte avec une ___ (mot anglais).",
       "alt": [
         "Prometheus : `___ FailedLoginsHigh firing` à 3 h du matin."
       ],

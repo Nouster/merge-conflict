@@ -7,7 +7,7 @@
   "mystery": {
     "answer": "UNITTEST",
     "clue": "Petit contrôle rapide d'une seule méthode, sans base de données ni réseau.",
-    "fact": "Ils s'exécutent en quelques millisecondes et aident à situer vite une panne."
+    "fact": "Ces tests s'exécutent en quelques millisecondes et aident à situer vite une panne."
   },
   "words": [
     {"answer": "UNIT", "clue": "La plus petite brique de code que l'on vérifie seule, isolée du reste.", "alt": ["`@Tag(\"___\")` : étiquette des vérifications d'une seule méthode, sans base de données."], "fact": "Selon les équipes, la brique isolée est une méthode, une classe ou un petit groupe de classes."},

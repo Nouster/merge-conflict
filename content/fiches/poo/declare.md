@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Déclarer, c'est **annoncer le nom et le type** d'une variable avant de l'utiliser.
+Déclarer, c'est **annoncer** avant d'utiliser : le **nom et le type** d'une variable, ou avec `throws` l'**exception** qu'une méthode peut lancer, que l'appelant devra traiter.
 
 ## Analogie
 

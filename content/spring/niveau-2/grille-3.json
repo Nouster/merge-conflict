@@ -12,9 +12,9 @@
   "words": [
     {
       "answer": "BINDING",
-      "clue": "`@ConfigurationProperties(\"mail\")` : lie les clés `mail.*` aux champs d'une classe.",
+      "clue": "En anglais : ce que fait `@ConfigurationProperties` entre les clés `mail.*` et les champs.",
       "alt": [
-        "Conversion de `mail.port=25` en entier typé dans un objet Java."
+        "En anglais : ce qui convertit `mail.port=25` en entier typé dans un objet Java."
       ],
       "fact": "Un `port=abc` pour un `int` provoque une `BindException` au démarrage."
     },
@@ -46,7 +46,7 @@
       "answer": "EAGER",
       "clue": "Se dit d'un bean créé dès le démarrage : le mode des singletons par défaut.",
       "alt": [
-        "À l'inverse du paresseux, une config fausse y fait échouer le lancement."
+        "Contraire de `lazy` : le bean est créé au lancement, où ses erreurs éclatent."
       ],
       "fact": "Le mot veut dire « impatient » : le bean est prêt avant la première requête."
     },

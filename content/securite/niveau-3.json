@@ -44,7 +44,7 @@
     },
     {
       "answer": "INNERHTML",
-      "clue": "`el.___ = commentaire` : le `<img onerror=…>` du commentaire s'exécute.",
+      "clue": "`el.___ = commentaire` remplace le contenu de `el`, et `<img onerror=…>` s'exécute.",
       "alt": [
         "Propriété du DOM qui interprète du HTML ; textContent, elle, affiche du texte."
       ],
@@ -60,7 +60,7 @@
     },
     {
       "answer": "EVIDENCE",
-      "clue": "`sha256sum disque.img > ___.sha256` : sceller la preuve recueillie.",
+      "clue": "En anglais : ce qu'on recueille et scelle après une intrusion, pour la plainte.",
       "alt": [
         "`tar -cf /mnt/___/var-log.tar /var/log` : mettre les preuves à part."
       ],
@@ -68,7 +68,7 @@
     },
     {
       "answer": "EXPLOIT",
-      "clue": "`searchsploit apache 2.4.49` liste un script prêt à lancer contre cette version.",
+      "clue": "Une base publique propose un script prêt à l'emploi contre Apache 2.4.49 : un ___.",
       "alt": [
         "`python3 CVE-2021-41773.py cible` : ce code qui abuse de la faille."
       ],
@@ -84,7 +84,7 @@
     },
     {
       "answer": "VENDOR",
-      "clue": "Portail de support : « faille confirmée chez l'éditeur, correctif sous 30 jours ».",
+      "clue": "Portail de support : « faille confirmée chez le ___, correctif sous 30 jours ».",
       "alt": [
         "`___/bibliotheque/` : dossier où l'on recopie le code de tiers dans le dépôt."
       ],
@@ -120,7 +120,7 @@
       "alt": [
         "Règles décrivant des motifs d'octets pour reconnaître une famille de malware."
       ],
-      "fact": "Son nom se lit, au choix de son auteur, « Yet Another Ridiculous Acronym » : encore un acronyme ridicule."
+      "fact": "Son auteur propose deux lectures au choix, dont « Yet Another Ridiculous Acronym »."
     },
     {
       "answer": "PIN",
@@ -142,7 +142,7 @@
       "answer": "MFA",
       "clue": "`{\"amr\":[\"pwd\",\"otp\"]}` : le jeton prouve qu'il y a eu une ___.",
       "alt": [
-        "Mot de passe accepté, puis l'écran réclame le code de l'application du téléphone."
+        "Mot de passe accepté, mais une seconde preuve est exigée : le principe en sigle."
       ],
       "fact": "Des attaquants inondent de notifications jusqu'à ce que la victime, lassée, approuve."
     },
@@ -158,7 +158,7 @@
       "answer": "ALERT",
       "clue": "`<script>___(document.domain)</script>` : la preuve classique d'une XSS.",
       "alt": [
-        "`[SIEM] ___ haute : 500 échecs de connexion en 2 min` envoyée à l'astreinte."
+        "`[SIEM] ___ severity=high` : 500 échecs de connexion en 2 min, envoyé à l'astreinte."
       ],
       "fact": "Trop de fausses alarmes finissent par faire ignorer la vraie."
     },
@@ -166,7 +166,7 @@
       "answer": "BANNER",
       "clue": "`nc serveur 22` répond `SSH-2.0-OpenSSH_7.4` : ce message d'accueil bavard.",
       "alt": [
-        "`server.server-header=` : vider cet en-tête coupe le server ___ bavard."
+        "`server_tokens off;` dans nginx retire la version du server ___."
       ],
       "fact": "Masquer la version ne corrige rien, mais oblige l'attaquant à faire plus de bruit pour la deviner."
     },
@@ -222,9 +222,9 @@
       "answer": "ENTROPY",
       "clue": "Au démarrage, une VM clonée génère les mêmes clés : `low ___`.",
       "alt": [
-        "`cat /proc/sys/kernel/random/___ _avail` : réserve d'aléa du noyau."
+        "Jadis, `/dev/random` bloquait quand le noyau jugeait son « ___ » (en anglais) trop faible."
       ],
-      "fact": "En 2008, un correctif Debian avait réduit les clés OpenSSL à quelques dizaines de milliers de possibilités."
+      "fact": "En 2008, on découvre qu'un correctif Debian de 2006 rendait les clés OpenSSL devinables."
     },
     {
       "answer": "STUFFING",

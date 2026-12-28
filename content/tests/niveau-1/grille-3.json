@@ -6,7 +6,7 @@
   "seed": 1,
   "mystery": {
     "answer": "DEBUG",
-    "clue": "Chercher la cause d'un défaut dans le code, puis la corriger.",
+    "clue": "Traquer puis éliminer l'origine d'un comportement anormal du programme.",
     "fact": "En 1947, l'équipe de Grace Hopper a collé un vrai papillon de nuit trouvé dans un relais sur son journal."
   },
   "words": [
@@ -39,7 +39,7 @@
     {"answer": "MODEL", "clue": "En MVC, objet qui transporte les données du contrôleur jusqu'à la vue.", "alt": ["`andExpect(___().attributeExists(\"user\"))` : assertion MockMvc."], "fact": "MockMvc permet de vérifier ces données sans analyser le HTML produit."},
     {"answer": "LOOP", "clue": "Boucle, en anglais : elle peut générer un test par jeu de données.", "alt": ["Structure `for` ou `while` qui répète des instructions (mot anglais)."], "fact": "Jest propose `test.each` pour obtenir un test par ligne de données sans l'écrire soi-même."},
     {"answer": "WAIT", "clue": "Attendre, en anglais : Playwright le fait seul avant de cliquer.", "alt": ["`locator.___For()` : patiente jusqu'à ce que l'élément soit visible."], "fact": "Une pause fixe ralentit les tests et les rend instables : mieux vaut attendre une condition."},
-    {"answer": "LINTER", "clue": "Outil qui signale variables inutilisées et maladresses sans exécuter le code.", "alt": ["Ruff pour Python et RuboCop pour Ruby appartiennent à cette famille d'outils."], "fact": "Le nom vient de « lint », les peluches du linge : l'outil d'origine visait le C, en 1978."},
+    {"answer": "LINTER", "clue": "Outil qui signale variables inutilisées et maladresses sans exécuter le code.", "alt": ["Ruff pour Python et RuboCop pour Ruby appartiennent à cette famille d'outils."], "fact": "Certains de ces outils corrigent seuls une partie des problèmes, comme ESLint avec `--fix`."},
     {"answer": "PERCENT", "clue": "Le « % » écrit en anglais : un seuil de couverture s'exprime ainsi.", "alt": ["`80 ___` : en anglais, ce que représentent 80 lignes couvertes sur 100."], "fact": "Une couverture de 100 % ne prouve pas l'absence de bugs : une ligne exécutée peut rester non vérifiée."},
     {"answer": "REQUEST", "clue": "Demande HTTP envoyée par un client, qui attend une réponse.", "alt": ["`async ({ ___ }) => { await ___.get('/api'); }` : test d'API Playwright."], "fact": "La fixture Playwright de ce nom appelle une API sans ouvrir de page."}
   ],

@@ -138,7 +138,7 @@
       "alt": [
         "Champ d'une opération OpenAPI qui la range sous un groupe dans la documentation"
       ],
-      "fact": "Dans OpenAPI, un regroupement n'a aucun effet sur le comportement de l'API : il ne sert qu'à l'affichage."
+      "fact": "Ce regroupement ne change rien à l'API : il organise la documentation et le code généré."
     },
     {
       "number": 14,
@@ -266,11 +266,11 @@
       "row": 0,
       "col": 5,
       "answer": "WEBCLIENT",
-      "clue": "Client HTTP réactif et non bloquant de Spring, qui remplace RestTemplate",
+      "clue": "Outil réactif et non bloquant de Spring pour appeler des API, apparu avec Spring 5",
       "alt": [
         "Client HTTP de Spring fondé sur Reactor, qui renvoie des Mono ou des Flux"
       ],
-      "fact": "Spring présente RestTemplate comme étant en mode maintenance, au profit de WebClient."
+      "fact": "Spring 7 annonce la dépréciation de RestTemplate : RestClient ou WebClient le remplacent."
     },
     {
       "number": 4,
@@ -398,7 +398,7 @@
       "row": 12,
       "col": 9,
       "answer": "FIRST",
-      "clue": "Méthode d'un Stream Java qui renvoie le premier élément, dans un Optional",
+      "clue": "Complétez `stream.find___()`, qui renvoie l'élément de tête dans un Optional",
       "alt": [
         "Opération terminale de l'API Stream qui extrait l'élément en tête du flux"
       ],
@@ -424,7 +424,7 @@
       "answer": "MATRIX",
       "clue": "Paramètres insérés dans un segment de chemin, séparés par « ; » : /livres;genre=sf",
       "alt": [
-        "Ils se distinguent du query string placé après le point d'interrogation"
+        "Complétez `@___Param`, qui lit en JAX-RS des valeurs placées avant le « ? »"
       ],
       "fact": "Beaucoup de frameworks les ignorent, car ils ne font pas partie des paramètres de requête classiques."
     },

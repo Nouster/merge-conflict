@@ -1,50 +1,46 @@
 ---
 mot: NOTNULL
-titre: "@NotNull"
+titre: "NOT NULL"
 niveau: 2
 voir_aussi: [VALID]
 docs:
-  - titre: Jakarta Bean Validation – @NotNull
-    url: https://jakarta.ee/specifications/bean-validation/3.0/apidocs/jakarta/validation/constraints/notnull
+  - titre: "PostgreSQL – Contraintes"
+    url: https://www.postgresql.org/docs/current/ddl-constraints.html
 defis:
-  - affirmation: "`@NotNull` refuse aussi une chaîne vide."
+  - affirmation: "`NOT NULL` refuse aussi une chaîne vide."
     reponse: faux
-    explication: "Il refuse seulement `null` ; `@NotBlank` refuse le vide."
-    phrase: "Il refuse `null` mais accepte une chaîne vide ; `@NotBlank` refuse le vide."
-  - affirmation: "`@NotNull` seul ne vérifie rien sans `@Valid`."
+    explication: "Une chaîne vide est une valeur, sauf chez Oracle."
+    phrase: "Croire que `NOT NULL` refuse `''` : une chaîne vide est une valeur, sauf chez Oracle."
+  - affirmation: "Une insertion sans valeur pour une colonne `NOT NULL` peut réussir."
     reponse: vrai
-    explication: "Il faut déclencher la validation."
-    phrase: "`@NotNull` ne vérifie rien tant que la validation n'est pas déclenchée."
+    explication: "Si la colonne a une valeur par défaut."
+    phrase: "Une valeur par défaut évite le rejet."
 ---
 
 ## Définition
 
-**@NotNull** est une contrainte de validation : le champ doit être **fourni**. Elle ne s'applique que si la validation est déclenchée, par exemple avec `@Valid`. Elle accepte une chaîne vide : pour la refuser, on utilise `@NotBlank`.
+**NOT NULL** est une **contrainte SQL** qui interdit l'absence de valeur dans une colonne : une insertion ou une mise à jour qui la laisserait vide est **rejetée**. Côté Java, l'annotation `@NotNull` joue ce rôle avant même la base.
 
 ## Analogie
 
-La case « signature obligatoire » d'un formulaire : vide, il est renvoyé.
+La case « signature obligatoire » d'un formulaire : sans elle, il est renvoyé.
 
 ## En pratique
 
-```http
-POST /livres HTTP/1.1
-Content-Type: application/json
-
-{"pages": 412}
-
-HTTP/1.1 400 Bad Request
-Content-Type: application/json
-
-{"champ": "titre", "message": "ne doit pas être nul"}
+```sql
+CREATE TABLE livre (
+  titre TEXT NOT NULL,
+  langue TEXT NOT NULL DEFAULT 'fr'
+);
+INSERT INTO livre (titre) VALUES ('Dune');   -- accepté, langue vaut 'fr'
 ```
 
 ## Pièges courants
 
-- Poser `@NotNull` sur un champ sans `@Valid` sur le paramètre : rien n'est vérifié.
-- Croire que `@NotNull` refuse `""`.
+- Croire que `NOT NULL` refuse `''` : une chaîne vide est une valeur, sauf chez Oracle.
+- Ajouter `NOT NULL` à une table remplie sans valeur par défaut.
 
 ## À retenir
 
-- `@NotNull` ne vérifie rien tant que la validation n'est pas déclenchée.
-- Il refuse `null` mais accepte une chaîne vide ; `@NotBlank` refuse le vide.
+- `NOT NULL` oblige chaque ligne à avoir une valeur.
+- Une valeur par défaut évite le rejet.

@@ -126,7 +126,7 @@
       "row": 6,
       "col": 4,
       "answer": "GODCLASS",
-      "clue": "Classe qui sait tout et fait tout, au détriment du reste, en un mot.",
+      "clue": "Surnom anglais, en un mot, du monstre qui sait tout et fait tout dans le code.",
       "alt": [
         "3 000 lignes, 40 champs, tout passe par elle : une ___."
       ],
@@ -152,7 +152,7 @@
       "answer": "PROBLEM",
       "clue": "Ce qu'un patron résout, décrit avant la solution, en anglais.",
       "alt": [
-        "« Quand l'utiliser ? » : la fiche d'un patron commence par ce ___."
+        "« Quand l'utiliser ? » : la question renvoie au ___ que le patron résout."
       ],
       "fact": "Sans le problème, un patron n'est que de la complexité en plus."
     },
@@ -246,7 +246,7 @@
       "row": 0,
       "col": 4,
       "answer": "CLONING",
-      "clue": "Action de copier un objet existant au lieu d'en construire un neuf.",
+      "clue": "Action de copier un objet existant au lieu d'en construire un neuf, en anglais.",
       "alt": [
         "La technique du patron Prototype, en anglais."
       ],
@@ -296,7 +296,7 @@
       "answer": "LIST",
       "clue": "Collection ordonnée qui accepte les doublons, en anglais.",
       "alt": [
-        "`___<String> names = new ArrayList<>();`"
+        "`___.of(\"a\", \"a\")` garde les deux éléments, dans l'ordre."
       ],
       "fact": "Programmer avec l'interface permet de changer d'implémentation en une ligne."
     },
@@ -306,7 +306,7 @@
       "row": 3,
       "col": 11,
       "answer": "KISS",
-      "clue": "Sigle : « Keep it simple, stupid », préférer la solution la plus simple.",
+      "clue": "Sigle de quatre lettres : préférer toujours la solution la plus simple.",
       "alt": [
         "Un `if` suffit ? Alors pas de patron : ce principe le rappelle."
       ],
@@ -380,7 +380,7 @@
       "answer": "PARENT",
       "clue": "Dans un arbre d'objets, le nœud qui contient les autres.",
       "alt": [
-        "`node.getParent()`"
+        "`<ul><li>A</li></ul>` : pour le `li`, le `ul` est son ___."
       ],
       "fact": "Garder ce lien facilite la remontée dans un composite."
     },

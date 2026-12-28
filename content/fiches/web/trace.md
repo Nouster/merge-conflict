@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Une **trace** est la liste des fonctions appelées jusqu'au point où un programme affiche un message ou plante, de la plus récente à la plus ancienne. Une trace liste les appels qui ont mené au point courant, ce qui permet de remonter à l'origine d'un problème.
+Une **trace** est la liste des fonctions appelées jusqu'au point où un programme affiche un message ou plante, de la plus récente à la plus ancienne. Elle aide à remonter à l'origine d'un problème.
 
 ## Analogie
 

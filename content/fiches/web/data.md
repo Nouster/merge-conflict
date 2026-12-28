@@ -1,46 +1,44 @@
 ---
 mot: DATA
-titre: Champ data des SSE
+titre: "Données (data)"
 niveau: 1
 voir_aussi: [SSE, STREAMING, JSON]
 docs:
-  - titre: MDN – Format d'un flux d'évènements
-    url: https://developer.mozilla.org/fr/docs/Web/API/Server-sent_events/Using_server-sent_events#format_du_flux_dévènements
+  - titre: "MDN – JSON"
+    url: https://developer.mozilla.org/en-US/docs/Glossary/JSON
 defis:
-  - affirmation: "Un message SSE se termine par une seule fin de ligne."
+  - affirmation: "Des données reçues d'un client sont fiables par défaut."
     reponse: faux
-    explication: "Il faut une ligne vide."
-    phrase: "Un message SSE se termine par une ligne vide."
-  - affirmation: "Le champ `data:` peut contenir du JSON."
+    explication: "Il faut les vérifier côté serveur."
+    phrase: "Faire confiance aux données reçues sans les vérifier."
+  - affirmation: "Un même contenu peut s'écrire en JSON ou en XML."
     reponse: vrai
-    explication: "Le client le parse ensuite."
-    phrase: "Le champ `data:` peut contenir du JSON, lu ensuite par le client."
+    explication: "Le format change, pas les données."
+    phrase: "Le format change, les données restent."
 ---
 
 ## Définition
 
-Dans un flux SSE, chaque message porte son contenu dans un ou plusieurs champs **`data:`**, suivi d'une **ligne vide**. On y met souvent du **JSON**, que le client lit avec `JSON.parse`. D'autres champs existent : `event:`, `id:`, `retry:`.
+Les **données** (data) sont des **informations brutes** qu'un programme lit, traite, stocke ou transmet : textes, nombres, images. Un format comme **JSON** sert souvent à les échanger.
 
 ## Analogie
 
-Le corps d'une carte postale, après l'adresse.
+Les ingrédients d'une recette : rien n'est encore cuisiné.
 
 ## En pratique
 
 ```javascript
-const flux = new EventSource("/scores");
-flux.onmessage = (e) => {
-  const score = JSON.parse(e.data);
-  console.log(score.equipe, score.points);
-};
+const data = { equipe: "Lyon", points: 3 };
+const texte = JSON.stringify(data);   // prêt à être envoyé
+console.log(JSON.parse(texte).points); // 3
 ```
 
 ## Pièges courants
 
-- Oublier la ligne vide : le message n'est jamais livré.
-- Envoyer un JSON sur plusieurs lignes sans préfixer chacune de `data:`.
+- Faire confiance aux données reçues sans les vérifier.
+- Confondre les données et leur affichage.
 
 ## À retenir
 
-- Le champ `data:` peut contenir du JSON, lu ensuite par le client.
-- Un message SSE se termine par une ligne vide.
+- Le format change, les données restent.
+- JSON est le format d'échange le plus courant du web.

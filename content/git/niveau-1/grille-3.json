@@ -151,7 +151,7 @@
     {
       "answer": "HELP",
       "clue": "`git ___ commit` : ouvre le manuel d'une autre commande.",
-      "alt": ["`git commit --___` : la liste des options."],
+      "alt": ["`git commit --___` : ouvre le manuel de la commande, avec toutes ses options."],
       "fact": "`git help -a` liste toutes les commandes disponibles."
     },
     {
@@ -199,7 +199,7 @@
     {
       "answer": "FORCE",
       "clue": "Option `--___` d'un push : écrase la version du serveur.",
-      "alt": ["À manier avec précaution sur une branche partagée."],
+      "alt": ["`git push --___` : remplacer l'historique du serveur, avec précaution."],
       "fact": "`--force-with-lease` refuse si quelqu'un d'autre a poussé entre-temps."
     }
   ],
