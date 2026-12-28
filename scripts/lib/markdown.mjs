@@ -1,6 +1,6 @@
 // Mini rendu Markdown des fiches, fait au moment du build (aucun Markdown ni HTML brut n'arrive au navigateur).
 // Gère seulement ce que les fiches utilisent : paragraphes, listes à puces, **gras**, *italique*,
-// `code`, blocs ```java, sql, bash, yaml, dockerfile, http, json, html, javascript, ini, hcl, xml, properties, text (avec coloration simple). Tout le texte est échappé.
+// `code`, blocs ```java, sql, bash, yaml, dockerfile, http, json, html, javascript, ini, hcl, xml, properties, python, text (avec coloration simple). Tout le texte est échappé.
 
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -99,7 +99,16 @@ export const highlightJs = (code) =>
 export const highlightHtml = (code) =>
   highlightWith(code, /(<!--[\s\S]*?-->)|("[^"]*"|'[^']*')|(?<=<\/?)([a-zA-Z][a-zA-Z0-9-]*)|(\u0000)|(\b[a-z-]+(?==))/g);
 
-const HIGHLIGHT = { java: (c) => highlightJava(c), sql: highlightSql, bash: highlightBash, yaml: highlightYaml, dockerfile: highlightDockerfile, http: highlightHttp, json: highlightJson, html: highlightHtml, javascript: highlightJs, ini: highlightIni, hcl: highlightHcl, xml: highlightHtml, properties: highlightIni };
+// #719 Python : commentaires, chaînes (préfixes f, r, b ; triples guillemets), mots-clés, nombres, décorateurs
+const PYTHON_KEYWORDS = new Set("False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield".split(" "));
+export const highlightPython = (code) =>
+  highlightWith(
+    code,
+    /(#[^\n]*)|((?:\b[rRbBuUfF]{1,2})?(?:"""(?:\\[\s\S]|(?!""")[^\\])*"""|\x27\x27\x27(?:\\[\s\S]|(?!\x27\x27\x27)[^\\])*\x27\x27\x27|"(?:[^"\\\n]|\\[\s\S])*"|\x27(?:[^\x27\\\n]|\\[\s\S])*\x27))|\b([A-Za-z_]\w*)\b|\b(0[xXoObB][\da-fA-F_]+|\d[\d_]*(?:\.[\d_]*)?(?:[eE][+-]?\d+)?[jJ]?)(?!\w)|(?<=^[ \t]*)(@[A-Za-z_][\w.]*)/gm,
+    (w) => PYTHON_KEYWORDS.has(w),
+  );
+
+const HIGHLIGHT = { java: (c) => highlightJava(c), sql: highlightSql, bash: highlightBash, yaml: highlightYaml, dockerfile: highlightDockerfile, http: highlightHttp, json: highlightJson, html: highlightHtml, javascript: highlightJs, ini: highlightIni, hcl: highlightHcl, xml: highlightHtml, properties: highlightIni, python: highlightPython };
 
 /** Rend le contenu d'une section en HTML. */
 export function renderMarkdown(md) {

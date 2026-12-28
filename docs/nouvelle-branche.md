@@ -27,7 +27,7 @@ Momo joue aux grilles : **ne jamais lui montrer un mot, un indice ni un merge fi
   - **logo** 24×24 d'une seule couleur, **forme du circuit** (`curves`, `tables` ou `chips`), **musique**.
 
 Un développement se fait dans un ticket à part, **avant** la PR 1 :
-- un **langage d'exemple absent de la liste** de l'étape 5 (Python, par exemple).
+- un **langage d'exemple absent de la liste** de l'étape 5 (Kotlin, par exemple).
 
 ## 2. Tickets et pull requests
 
@@ -115,7 +115,7 @@ Une fiche par mot et par merge final : `content/fiches/<id>/<mot en minuscules>.
 - [ ] **Pièges courants** : chaque puce est une **erreur à éviter, suivie de la correction**, jamais une idée fausse écrite comme une vérité.
   - À éviter : « Un hit signifie que la donnée est à jour. »
   - Mieux : « Croire que la donnée est à jour : le cache peut contenir une ancienne valeur. »
-- [ ] Langages des exemples : `java`, `sql`, `bash`, `yaml`, `dockerfile`, `http`, `json`, `html`, `javascript`, `ini`, `hcl`, `xml`, `properties`, `text`. Un autre langage s'ajoute à **trois** endroits : `LANGS` dans `scripts/lib/fiches.mjs`, la coloration dans `scripts/lib/markdown.mjs` et la vérification dans `scripts/check-examples.mjs`. Ne pas se rabattre sur `text`, que rien ne vérifie, pour du vrai code.
+- [ ] Langages des exemples : `java`, `sql`, `bash`, `yaml`, `dockerfile`, `http`, `json`, `html`, `javascript`, `ini`, `hcl`, `xml`, `properties`, `python`, `text`. Un autre langage s'ajoute à **trois** endroits : `LANGS` dans `scripts/lib/fiches.mjs`, la coloration dans `scripts/lib/markdown.mjs` et la vérification dans `scripts/check-examples.mjs`. Ne pas se rabattre sur `text`, que rien ne vérifie, pour du vrai code.
 - [ ] Un exemple Java n'a pas de classe `public`. S'il utilise une bibliothèque, l'ajouter à `scripts/java-libs.mjs` et adapter `needsLibs` dans `scripts/check-examples.mjs`.
 
 **Examens.** Les examens de promotion piochent dans toutes les branches ouvertes, sans rien déclarer. Mais « En code » et « Release finale » ne montrent que du code : il faut au moins 45 notions de la branche avec un extrait à trou, dans leurs indices ou dans `content/examens.json` (`{"branche":"<id>","mot":"…","code":"…"}`, un seul par mot, sans phrase, réponse jamais écrite ailleurs dans l'extrait). Un niveau 3 en code seul suffit.

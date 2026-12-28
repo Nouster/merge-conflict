@@ -31,7 +31,7 @@ test("annotations et types", () => {
   assert.match(h, /<span class="tk-k">null<\/span>/);
 });
 
-import { highlightSql, highlightBash, highlightYaml, highlightDockerfile, highlightHttp, highlightJson, highlightHtml, highlightJs, highlightIni, highlightHcl } from "./markdown.mjs";
+import { highlightSql, highlightBash, highlightYaml, highlightDockerfile, highlightHttp, highlightJson, highlightHtml, highlightJs, highlightIni, highlightHcl, highlightPython } from "./markdown.mjs";
 test("#30 coloration SQL (mots-clés insensibles à la casse, chaînes échappées)", () => {
   const h = highlightSql("SELECT nom FROM eleve WHERE nom = '<b>'; -- fin");
   assert.match(h, /<span class="tk-k">SELECT<\/span>/);
@@ -91,4 +91,16 @@ test("#194 coloration INI et HCL", () => {
   assert.match(h, /<span class="tk-k">resource<\/span>/);
   assert.match(h, /<span class="tk-a">\s*instance_type<\/span> = <span class="tk-s">&quot;t3.micro&quot;<\/span>/);
   assert.match(h, /<span class="tk-n">2<\/span>/);
+});
+
+test("#719 coloration Python : # dans une chaîne, triples guillemets, décorateur, échappement", () => {
+  const h = highlightPython('@app.route("/a#b")\ndef f(x):\n    """Doc\n    # pas un commentaire"""\n    return f"<{x}>" if x is not None else 3.5  # fin');
+  assert.match(h, /<span class="tk-a">@app\.route<\/span>/);
+  assert.match(h, /<span class="tk-s">&quot;\/a#b&quot;<\/span>/);
+  assert.match(h, /<span class="tk-s">&quot;&quot;&quot;Doc\n    # pas un commentaire&quot;&quot;&quot;<\/span>/);
+  assert.match(h, /<span class="tk-s">f&quot;&lt;\{x\}&gt;&quot;<\/span>/);
+  for (const k of ["def", "return", "is", "not", "None"]) assert.ok(h.includes(`<span class="tk-k">${k}</span>`), k);
+  assert.match(h, /<span class="tk-n">3\.5<\/span>/);
+  assert.match(h, /<span class="tk-c"># fin<\/span>$/);
+  assert.match(renderMarkdown("```python\nx = a @ b\n```"), /data-lang="python"><code>x = a @ b<\/code>/);
 });
