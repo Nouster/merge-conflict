@@ -1636,6 +1636,7 @@ export class Game {
   private afterChange(_cell: Cell) {
     this.paintMystery();
     this.refreshValidate();
+    this.closeOut();
   }
 
   private isFull(w: WordState) {
@@ -1668,6 +1669,7 @@ export class Game {
     if (attempt === w.answer) return this.solve(w);
     if (attempt === w.lastAttempt) return this.showToast("Tu as déjà proposé ce mot : modifie-le avant un nouveau commit.");
     w.lastAttempt = attempt;
+    window.clearTimeout(this.closeOutTimer); // le résultat du commit passe avant le rappel
     if (this.lock?.word === w) this.lock.cut(); // libéré puis faux avant la fin de l'explosion : la place est au nouveau conflit
     const label = this.wordLabel(w);
     const penalty = this.rules.penalty;
@@ -1807,25 +1809,47 @@ export class Game {
   }
 
   private closeOutTimer?: number;
+  /** Nombre de mots restants déjà annoncé : le rappel ne revient pas à chaque lettre corrigée. */
+  private reminded = 0;
 
   /**
-   * Merge final trouvé et plus une lettre à poser : les mots remplis par leurs seuls croisements (FOR, ADD…) ont l'air
-   * déjà validés. Ils se valident un à un, chacun après la cascade du précédent, pour que la grille se termine.
+   * Plus une case vide, mais il manque des commits.
+   * Merge final trouvé et lettres toutes acquises : les mots remplis par leurs seuls croisements (FOR, ADD…) ont l'air déjà
+   * validés, ils se valident un à un, chacun après la cascade du précédent. Sinon on rappelle ce qui reste, sans rien vérifier.
    */
   private closeOut() {
     window.clearTimeout(this.closeOutTimer);
-    if (this.hotfix || this.finished || !this.mysteryFound) return;
-    const left = this.words.filter((w) => !w.solved);
-    if (!left.length || !left.every((w) => w.cells.every((c) => this.isLocked(c)))) return;
-    const busy = Math.max(this.cascade?.wait() ?? 0, this.depUntil - performance.now());
+    if (!this.uncommitted().length) return;
+    const busy = Math.max(this.cascade?.wait() ?? 0, this.depUntil - performance.now(), 0);
     this.closeOutTimer = window.setTimeout(() => {
-      if (!this.root.isConnected || this.finished) return;
+      if (!this.root.isConnected) return;
       if (this.frozen || this.cardPending || this.gifting.size || (this.cascade?.wait() ?? 0) > 0) return this.closeOut();
-      const w = this.words.find((x) => !x.solved && !this.lock?.closed(x));
-      if (!w) return;
-      this.selectWord(w.index);
-      this.solve(w);
-    }, Math.max(0, busy) + CLOSE_OUT_MS);
+      const left = this.uncommitted();
+      const next = left.find((w) => !this.lock?.closed(w));
+      if (!next) return;
+      if (this.mysteryFound && left.every((w) => w.cells.every((c) => this.isLocked(c)))) {
+        this.selectWord(next.index);
+        this.solve(next);
+      } else this.remind(next, left.length);
+    }, busy + CLOSE_OUT_MS);
+  }
+
+  /** Mots sans commit quand toute la grille est remplie (vide tant qu'il reste une case à remplir). */
+  private uncommitted() {
+    if (this.hotfix || this.opts.autoNext || this.finished || [...this.cells.values()].some((c) => !c.value)) return [];
+    return this.words.filter((w) => !w.solved);
+  }
+
+  /** #701 Va au premier mot sans commit ; un mot en cours de saisie n'est jamais quitté. */
+  private remind(next: WordState, left: number) {
+    if (this.merging) return;
+    if (this.words[this.current.word].solved) this.selectWord(next.index);
+    else if (left === 1 || this.reminded === left) return; // le mot qui reste est déjà sélectionné, sa touche commit est allumée
+    this.reminded = left;
+    this.stowKeyboard(false);
+    const msg = `Il reste ${left} mot${left > 1 ? "s" : ""} à commit.`;
+    this.showToast(msg);
+    this.say(msg);
   }
 
   // ───────────────────────────── #585 cherry-pick et #638 cases dorées
@@ -2233,7 +2257,6 @@ export class Game {
     this.emit({ type: "reveal" });
     const before = this.current.word;
     this.afterChange(cell);
-    this.closeOut();
     if (!this.finished && this.current.word === before && this.current.cell === cell.key) this.step(1);
   }
 
