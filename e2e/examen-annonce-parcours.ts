@@ -109,7 +109,6 @@ export function announceJourneys() {
     const card = exam.card(page);
     await expect(card).toHaveAccessibleName(/refusé$/, { timeout: 15_000 });
     await expect(card.getByRole("button", { name: NEXT_NAME })).toContainText("git switch");
-    await expect(card.getByRole("button", { name: "Revenir aux grilles" })).toHaveCount(0);
     await card.getByRole("button", { name: "Retour aux branches" }).click();
     await expect(page.locator(".home")).toBeVisible();
   });

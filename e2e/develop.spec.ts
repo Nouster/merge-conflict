@@ -116,7 +116,7 @@ test("#567 mode test : choisir un grade rouvre son examen, même refusé avant",
   await page.getByRole("button", { name: "Commencer l'examen Développeur·se" }).click();
   await playable(page);
   await holdAbort(page);
-  await page.getByRole("button", { name: "Revenir aux grilles" }).click();
+  await page.getByRole("button", { name: "Retour aux branches" }).click(); // #718
   await expect(page.getByRole("region", { name: "Examen Développeur·se" })).toBeVisible(); // refusé : l'attente
 
   await impose("Développeur·se");
