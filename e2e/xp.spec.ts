@@ -23,9 +23,11 @@ test("des notions gagnées : l'écran passe d'un appui, la carte se déplie et s
   const card = page.locator("dialog.end .xp-card");
   await expect(card).toBeVisible();
   await expect(card.locator(".xp-chips li").last()).toHaveText(/^\+\d+ notions$/);
+  await expect(card.locator(".xp-open > .chev:not(.up)")).toHaveCount(1);
   await card.getByRole("button", { name: "Déplier la carrière" }).click();
+  await expect(page.locator(".xp-fold > .chev.up")).toHaveCount(1);
   await expect(page.locator(".xp-screen.open .xp-name")).toHaveCount(13);
-  await page.getByRole("button", { name: "▴ Replier" }).click();
+  await page.getByRole("button", { name: "Replier", exact: true }).click();
   await expect(page.locator(".xp-screen")).toHaveCount(0);
 });
 

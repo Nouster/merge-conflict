@@ -1,3 +1,4 @@
+import { turnChevron } from "./chevron";
 import "./style.css";
 import "./setup.css";
 import "./setupfx.css";
@@ -276,6 +277,7 @@ function home() {
       onFold: (id) => {
         setFolded([id], !isFolded(id));
         map.el.querySelector<HTMLElement>(`[data-head="${id}"] button`)?.focus({ preventScroll: true });
+        turnChevron(map.el.querySelector<HTMLElement>(`[data-head="${id}"] button`));
       },
       incidents: graphIncidents(hfState),
       onIncident: (n, el) => {

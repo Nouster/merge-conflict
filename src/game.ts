@@ -1,3 +1,4 @@
+import { chevron } from "./chevron";
 import { testFlag } from "./testmode";
 import { abortButton } from "./abortbutton";
 import { pipeline } from "./pipeline";
@@ -1418,7 +1419,7 @@ export class Game {
   private stowKeyboard(stowed: boolean) {
     this.typing.classList.toggle("stowed", stowed);
     if (!this.foldBtn) return;
-    this.foldBtn.textContent = stowed ? "▴" : "▾";
+    this.foldBtn.replaceChildren(chevron("bare", stowed));
     this.foldBtn.setAttribute("aria-label", stowed ? "Sortir le clavier" : "Ranger le clavier");
   }
 

@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- feat: Everything that unfolds now shows the same round chevron, pointing down when closed and up when open
 - feat: Every chip in Setup now shows its universe, and a new tab lets you pick and plug chips by universe
 - feat: A tab bar brings Branches, Notions and Setup one tap away, and tells you when a new chip is within reach
 - feat: The home map now shows every grid as a dot you can tap, with what you can still win and your progress towards the next exam

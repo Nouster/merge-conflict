@@ -1,5 +1,6 @@
 // #661 Après une grille : toute la carrière s'allume, la caméra zoome sur le grade tenu, les mots appris
 // s'accrochent à la ligne, puis le tout se replie en carte sur l'écran de fin. Un appui passe.
+import { chevron } from "./chevron";
 import { sound } from "./audio";
 import { button } from "./button";
 import { LAST } from "./careercore";
@@ -229,7 +230,7 @@ function party(color: string): HTMLElement {
   return h("div", { class: "cl-party", "aria-hidden": "true", style: `--c: #f0b429` }, ...bits);
 }
 
-/** La carrière dépliée depuis la carte : à faire défiler, « ▴ Replier » la referme. */
+/** La carrière dépliée depuis la carte : à faire défiler, « Replier » la referme. */
 function unfold(x: Xp, host: HTMLElement, opener: HTMLElement) {
   const c = career(x);
   c.words(x.words.length);
@@ -239,7 +240,8 @@ function unfold(x: Xp, host: HTMLElement, opener: HTMLElement) {
     c.boss?.classList.add("gold");
   }
   const stage = h("div", { class: "xp-stage scroll", tabindex: "0", "aria-label": "Carrière" }, c.track);
-  const close = button({ model: "quiet", text: "▴ Replier", onPress: () => shut() }).el;
+  const close = button({ model: "quiet", text: "Replier", onPress: () => shut() }).el;
+  close.prepend(chevron("bare", true));
   close.classList.add("xp-fold");
   const el = h("div", { class: "xp-screen open", role: "dialog", "aria-label": "Carrière", style: `--c: ${colorOf(x.next ?? x.index)}` }, stage, close);
   const shut = () => {
@@ -263,7 +265,7 @@ export function xpCard(fresh: string[], host: HTMLElement, reveal = false): { el
   const exam = x.next !== null && x.next > 0 && gradeState().exam === x.next && !examWait(x.next);
   const name = x.index < 0 ? "Sans grade" : GRADES[x.index].name;
   // hors-modele: chevron qui déplie la carte
-  const open = h("button", { class: "xp-open", type: "button", "aria-label": "Déplier la carrière" }, "▾");
+  const open = h("button", { class: "xp-open", type: "button", "aria-label": "Déplier la carrière" }, chevron());
   const el = h(
     "section",
     { class: "xp-card", "aria-label": `Carrière : ${name}, ${countText(x, x.after)}`, style: `--c: ${colorOf(x.next ?? x.index)}; --cur: ${colorOf(x.index)}` },

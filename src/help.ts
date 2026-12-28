@@ -1,4 +1,5 @@
 // #174 git help, #459 quatre thèmes pliables : fenêtre de terminal ouverte depuis le menu de l'avatar (#300).
+import { chevron } from "./chevron";
 import { GRADE_DEFS } from "./careercore";
 import { h } from "./dom";
 import { reducedMotion } from "./fx";
@@ -145,6 +146,7 @@ export function openHelp(opener?: HTMLElement) {
       h("span", { class: "gh-k" }, name),
       dot,
       h("span", { class: "gh-sub" }, sub),
+      chevron(),
     );
     const set = (open: boolean) => {
       btn.setAttribute("aria-expanded", String(open));

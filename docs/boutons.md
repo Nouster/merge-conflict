@@ -38,6 +38,16 @@ Réservés aux icônes connues de tous : ✕ (fermer), ← (revenir), ‹ › (p
 
 Zone tactile de 48 px, nom lu par les lecteurs d'écran (`aria-label`), place fixe (fermer en haut à droite, revenir en haut à gauche), aucun son.
 
+## Chevron « ça se déplie »
+
+Validé le 28/12/2026. Une pastille ronde avec un chevron veut toujours dire « ça se déplie ici ».
+
+- Un seul composant : `chevron()` dans `src/chevron.ts` (dessin et CSS). Ne pas écrire ▸, ▾, + ou − à la main.
+- Octicon `chevron-right` 16 px, pivoté : vers le bas fermé, vers le haut ouvert, rotation de 240 ms (aucune en animations réduites).
+- Pastille de 32 px à droite, bleue fermée, dorée ouverte. Toute la ligne reste la zone tactile. Le sens suit `aria-expanded` (ou `details[open]`).
+- Sans pastille (`chevron("bare")`) : « Replier » et le rangement du clavier.
+- Les ‹ › qui mènent ailleurs et le ▸ « jouer » ne changent pas.
+
 ## Interrupteurs
 
 Pour activer ou couper un réglage (Profil) : l'effet est immédiat. Libellé à gauche, interrupteur à droite (`role="switch"`). L'état se lit à la position, pas seulement à la couleur. Zone tactile de 48 px, clic doux (`type`), sans vibration.

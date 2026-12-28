@@ -1,5 +1,6 @@
 // #692 Accueil : la carte. Chaque niveau est un rail de grilles sur sa branche, HEAD montre laquelle jouer.
 // Les lignes sont décoratives ; les boutons et leurs textes portent tout le sens.
+import { chevron } from "./chevron";
 import { sound } from "./audio";
 import { missingText, checksText, shownFlags } from "./checkcore";
 import { checkRow, checksLabel, missIcon } from "./checks";
@@ -164,7 +165,7 @@ export function gitGraph(progress: Progress, o: MapOptions): MapView {
       { class: "gg-branch", type: "button", "aria-expanded": String(!folded), "aria-label": `${t.name}, ${done} grille${done > 1 ? "s" : ""} sur ${total}` },
       h("b", {}, t.name),
       complete ? merged() : done ? h("span", { class: "gg-count" }, `${done}/${total}`) : null,
-      h("span", { class: "gg-caret", "aria-hidden": "true" }, folded ? "▸" : "▾"),
+      chevron(),
     );
     btn.addEventListener("click", () => o.onFold(t.id));
     rows.push(h("li", { class: `gg-bhead${cur ? " cur" : ""}${done || cur ? " used" : ""}`, style, "data-head": t.id }, line("gg-trunk"), line("gg-fork"), folded ? null : line("gg-lane from"), line("gg-knot"), btn));
