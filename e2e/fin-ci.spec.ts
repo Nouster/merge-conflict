@@ -92,7 +92,7 @@ test("plus de grille suivante : git switch main, retour à l'accueil", async ({ 
   await page.emulateMedia({ reducedMotion: "reduce" });
   const end = await play(page, { grid: loadGridK("poo", 3, 5) });
   await expect(nextButton(end)).toContainText("git switch main");
-  await expect(nextButton(end)).toHaveAccessibleName("Retour à l'accueil");
+  await expect(nextButton(end)).toHaveAccessibleName("Retour aux branches");
   await nextButton(end).click();
   await expect(page).toHaveURL(/#\/$/);
 });

@@ -6,6 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- feat: A tab bar brings Branches, Notions and Setup one tap away, and tells you when a new chip is within reach
 - feat: The home map now shows every grid as a dot you can tap, with what you can still win and your progress towards the next exam
 - feat: Branch stickers are gone, along with their screen: your progress now lives on the home graph, your career line and the promotion exams
 - feat: All 15 Security grids are rebuilt: 32 words each, many more crossings and cascades, fill-in letters at the start and English answers

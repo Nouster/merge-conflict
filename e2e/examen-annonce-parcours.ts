@@ -96,12 +96,12 @@ export function announceJourneys() {
     await solveAll(page, await take(page, 1));
     await press(exam.card(page).getByRole("button", { name: `Devenir ${GRADES[1]}` }));
     const promo = page.getByRole("alertdialog");
-    await expect(promo.getByRole("button", { name: "Retour à l'accueil" })).toBeVisible();
+    await expect(promo.getByRole("button", { name: "Retour aux branches" })).toBeVisible();
     await press(promo.getByRole("button", { name: NEXT_NAME }));
     await expect(page).toHaveURL(new RegExp(`#/poo/1/2$`));
   });
 
-  test("raté : la grille suivante, et « Accueil » mène à l'accueil", async ({ page }) => {
+  test("raté : la grille suivante, et « Branches » mène à l'accueil", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await seed(page, 1);
     const grid = await take(page, 1);
@@ -110,7 +110,7 @@ export function announceJourneys() {
     await expect(card).toHaveAccessibleName(/refusé$/, { timeout: 15_000 });
     await expect(card.getByRole("button", { name: NEXT_NAME })).toContainText("git switch");
     await expect(card.getByRole("button", { name: "Revenir aux grilles" })).toHaveCount(0);
-    await card.getByRole("button", { name: "Retour à l'accueil" }).click();
+    await card.getByRole("button", { name: "Retour aux branches" }).click();
     await expect(page.locator(".home")).toBeVisible();
   });
 

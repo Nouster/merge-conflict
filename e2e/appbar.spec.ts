@@ -115,7 +115,7 @@ test("accueil et autres écrans : pastille complète, menu Réglages, Patch note
   await page.locator(".pf-apropos").getByRole("link", { name: /Patch notes/ }).click();
   await expect(page).toHaveURL(/#\/patch-notes$/);
   await expect(page.locator(".appnav .nav-t")).toHaveText("Patch notes");
-  await page.getByRole("link", { name: "Retour à l'accueil" }).click();
+  await page.getByRole("link", { name: "Retour aux branches" }).click();
   await expect(page.locator(".gitgraph")).toBeVisible();
 });
 

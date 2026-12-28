@@ -83,7 +83,7 @@ export interface MapView {
   el: HTMLElement;
   /** Le retour d'une grille gagnée se rejoue ; sans rien à montrer, ne fait rien. */
   play(): void;
-  /** Amène HEAD à l'écran (après la grille qui vient d'être gagnée, si elle est loin). */
+  /** Amène HEAD à l'écran (la première fois, après la grille qui vient d'être gagnée si elle est loin). */
   arrive(): void;
 }
 
@@ -364,6 +364,7 @@ export function gitGraph(progress: Progress, o: MapOptions): MapView {
     const r = target.getBoundingClientRect();
     window.scrollTo({ top: Math.max(0, r.top + r.height / 2 + window.scrollY - window.innerHeight / 2), behavior: smooth && !reducedMotion() ? "smooth" : "auto" });
   };
+  let arrived = false;
   const headRow = () => el.querySelector(".gg-lv.cur");
 
   return {
@@ -372,7 +373,9 @@ export function gitGraph(progress: Progress, o: MapOptions): MapView {
       for (const [ms, f] of steps) window.setTimeout(() => el.isConnected && f(), ms);
     },
     arrive() {
-      if (!anim) return centre(headRow(), true);
+      const again = arrived;
+      arrived = true;
+      if (!anim || again) return centre(headRow(), true);
       // Grille gagnée loin de HEAD (autre branche) : elle d'abord, puis on suit la ligne
       const from = el.querySelector("[data-won]") ?? el.querySelector("[data-better]");
       const far = from && headRow() && Math.abs(from.getBoundingClientRect().top - headRow()!.getBoundingClientRect().top) > window.innerHeight * 0.4;
