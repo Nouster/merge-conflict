@@ -102,7 +102,7 @@ test("les réglages mènent à la politique de confidentialité", async ({ page 
   await expect(page.getByRole("heading", { level: 1, name: "Politique de confidentialité" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Ajuster la difficulté des grilles" })).toBeVisible();
   await page.getByRole("link", { name: "← Retour au jeu" }).click();
-  await expect(page.locator(".homenav")).toBeVisible();
+  await expect(page.locator(".gitgraph")).toBeVisible();
 });
 
 test("session expirée : la suppression n'annonce pas de succès et demande de se reconnecter", async ({ page }) => {

@@ -346,7 +346,7 @@ export class ExamRun {
           actions: (close) => {
             const go = switchButton(next, true);
             go.addEventListener("click", close);
-            return [go, button({ model: "quiet", text: "Accueil", label: "Retour à l'accueil", onPress: () => { close(); location.hash = "#/"; } }).el];
+            return [go, button({ model: "quiet", text: "Branches", label: "Retour aux branches", onPress: () => { close(); location.hash = "#/"; } }).el];
           },
         });
       },
@@ -375,7 +375,7 @@ export class ExamRun {
     const go = next
       ? { el: switchButton(next, true) }
       : button({ model: "primary", text: "git switch main", label: "Revenir aux grilles", guard: true, onPress: () => (location.hash = "#/") });
-    const home = next ? button({ model: "quiet", text: "Accueil", label: "Retour à l'accueil", onPress: () => (location.hash = "#/") }).el : null;
+    const home = next ? button({ model: "quiet", text: "Branches", label: "Retour aux branches", onPress: () => (location.hash = "#/") }).el : null;
     const row = (w: { answer: string; theme: string }) =>
       h(
         "button",

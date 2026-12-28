@@ -40,24 +40,13 @@ test("aucune notion : seulement la jauge et la prise vide, « Jouer » mène à 
   await expect(page.locator(".grid")).toBeVisible();
 });
 
-test("lien depuis l'accueil avec compteur", async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("merge-conflict:intro-seen", "1")); // #221 l'intro attend un geste
-  await page.goto("./#/");
-  const link = page.getByRole("link", { name: /^Notions/ });
-  await expect(link).toContainText("0/5 → Stagiaire");
-  await link.click();
-  await expect(page).toHaveURL(/#\/notions$/);
-  await page.getByRole("link", { name: "Retour à l'accueil" }).click();
-  await expect(page.locator(".gitgraph")).toBeVisible();
-});
-
 test("après une partie : puces « nouvelles », fiche ouverte depuis la page", async ({ page }) => {
   await open(page, g1);
   for (const w of ordered(g1)) await solveWord(page, g1, w);
   await guessMystery(page, g1.mystery.answer);
   const end = page.locator("dialog.end");
   await expect(end).toBeVisible();
-  await end.getByRole("link", { name: "Retour à l'accueil" }).click(); // #679 les Notions s'ouvrent depuis l'accueil
+  await end.getByRole("link", { name: "Retour aux branches" }).click(); // #679 les Notions s'ouvrent depuis l'accueil
   await page.getByRole("link", { name: /^Notions/ }).click();
   await expect(page).toHaveURL(/#\/notions$/);
   await expect(end).toHaveCount(0);
@@ -83,10 +72,6 @@ test("après une partie : puces « nouvelles », fiche ouverte depuis la page", 
   await expect(iface).toBeFocused();
   await expect(iface).toHaveAttribute("aria-label", "Interface, à tester"); // lue
   await expect(fresh).toHaveCount(inLevel1 - 1);
-
-  // l'accueil reflète la progression
-  await page.goto("./#/");
-  await expect(page.getByRole("link", { name: /^Notions/ })).toContainText("→");
 });
 
 test("choix de la branche : puce avec logo, branche retenue", async ({ page }) => {

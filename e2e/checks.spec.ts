@@ -63,6 +63,6 @@ test("partie et écran de fin : aucune étoile, et le nombre de checks est enreg
   await noStar(page, "fin");
   const saved = JSON.parse((await page.evaluate(() => localStorage.getItem("merge-conflict:progress:v1")))!);
   expect(saved["poo-1"].stars).toBe(3);
-  await page.locator("dialog.end").getByRole("link", { name: "Retour à l'accueil" }).click();
+  await page.locator("dialog.end").getByRole("link", { name: "Retour aux branches" }).click();
   await expect(page.locator('.gg-dot[data-key="poo:1:1"] .mck.on')).toHaveCount(3);
 });

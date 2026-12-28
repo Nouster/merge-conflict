@@ -59,7 +59,7 @@ test("après confirmation : plus de stats, de progression ni de notions ; profil
   await page.goto("./#/");
   await expect(page.locator(".gg-dot.done")).toHaveCount(0);
   await expect(page.locator(".gg-dot.head")).toHaveCount(1); // HEAD revient sur le premier niveau
-  await expect(page.locator(".homenav")).toContainText("0/5 → Stagiaire");
+  await expect(page.locator(".gg-exam")).toHaveText("Grade Stagiaire0/5");
   await expect(page.locator(".ab-me .ab-name")).toHaveText("Nouster");
 });
 

@@ -6,7 +6,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
-- fix: Every grid has been proofread: more than 700 clues and 150 "Did you know?" facts are corrected or clearer, and far fewer clues give the answer away or fit two words. 13 exam snippets and about 80 notion cards are fixed too
+- feat: A tab bar brings Branches, Notions and Setup one tap away, and tells you when a new chip is within reach
 - feat: The home map now shows every grid as a dot you can tap, with what you can still win and your progress towards the next exam
 - feat: Branch stickers are gone, along with their screen: your progress now lives on the home graph, your career line and the promotion exams
 - feat: All 15 Security grids are rebuilt: 32 words each, many more crossings and cascades, fill-in letters at the start and English answers
@@ -20,6 +20,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: You can now tap or click the "merge commits" bubble to hide it when it covers cells; it comes back when you return to the word
 - feat: Debugs ◆ are easier to earn and to follow: 5 words in a row now give you one (it took 8), the gauge fills up word after word, and using a hint no longer breaks your combo. The linter now costs a ◆ and never points
 - fix: A grid no longer stays open when its last words are already filled in by the words crossing them: once the final merge is found, they commit themselves, with their points, and the grid ends. And if you fill every cell but forget a commit, the game now takes you to the word that is waiting for it
+- fix: Every grid has been proofread: more than 700 clues and 150 "Did you know?" facts are corrected or clearer, and far fewer clues give the answer away or fit two words. 13 exam snippets and about 80 notion cards are fixed too
 - fix: Clearer words in two grids: an odd answer is gone from the first Git grid, and two misleading clues are rewritten
 - fix: When you look back at a finished grid, the results and "git log" buttons now stay at the bottom of your phone screen, the results button stands out, and the back arrow returns to your results instead of the home screen
 - feat: On your profile, each promotion exam now stands as a boss on your career line, with your 5 latest notions on the way to the next one: tap a word to read it again

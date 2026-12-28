@@ -22,7 +22,7 @@ const TYPE_MS = 26;
 export interface NextStep {
   /** Branche de la grille suivante, ou `main` quand il n'y en a plus. */
   branch: string;
-  /** Titre de la grille suivante, ou « Retour à l'accueil ». */
+  /** Titre de la grille suivante, ou « Retour aux branches ». */
   title: string;
   /** « 2/5 », « niv. 2 · 1/5 » ; vide vers l'accueil. */
   counter: string;
@@ -130,7 +130,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
     o.reveal?.finish();
     o.review();
   });
-  const home = button({ model: "quiet", text: "Accueil", href: "#/", label: "Retour à l'accueil" }).el;
+  const home = button({ model: "quiet", text: "Branches", href: "#/", label: "Retour aux branches" }).el;
   home.classList.add("end-home");
 
   const count = h("b", { class: "end-count" });

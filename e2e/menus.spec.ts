@@ -38,7 +38,7 @@ test("chaque entrée du menu mène à son écran, ‹ revient à l'accueil, plus
     await expect(page.locator(".appnav .nav-t")).toHaveText(title);
     await expect(page.locator(sel)).toBeVisible();
     await expect(page.locator(".helpbtn")).toHaveCount(0);
-    await page.getByRole("link", { name: "Retour à l'accueil" }).click();
+    await page.getByRole("link", { name: "Retour aux branches" }).click();
     await expect(page.locator(".gitgraph")).toBeVisible();
   }
   // le profil ne porte plus les réglages, ni les stats

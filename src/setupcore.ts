@@ -158,10 +158,10 @@ export function complete(eq: Record<Slot, Uni>): Uni | null {
   return SLOTS.every((x) => eq[x.id] === u) ? u : null;
 }
 
-export const countOwned = (s: SetupState) => SHOP.filter((i) => owns(s, i)).length;
-
-/** Une puce verrouillée est à portée. */
-export const affordable = (total: number, s: SetupState) => SHOP.some((i) => !owns(s, i) && i.price <= balance(total, s));
+/** Les puces verrouillées à portée. */
+export const affordable = (total: number, s: SetupState): string[] => SHOP.filter((i) => !owns(s, i) && i.price <= balance(total, s)).map((i) => i.slug);
+/** #693 Les puces devenues abordables depuis la dernière visite du Setup ; première fois (`seen` null) : rien n'est nouveau. */
+export const newlyAffordable = (now: string[], seen: readonly string[] | null) => (seen ? now.filter((slug) => !seen.includes(slug)) : []);
 
 /** Débloque une puce ; refusé (null) si elle l'est déjà ou si les points manquent. */
 export function unlock(s: SetupState, it: Item, total: number, at: number): SetupState | null {
