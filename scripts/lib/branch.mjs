@@ -5,6 +5,10 @@
 export const GRIDS_PER_LEVEL = 5;
 /** Longueur maximale d'une définition sans code (content/GUIDE.md). */
 export const MAX_CLUE = 90;
+/** Notions déjà vues dans la branche, au plus par grille. */
+export const MAX_SEEN = 2;
+/** Notions avec un extrait de code à trou : l'examen le plus long en demande 40, pris dans toutes les branches. */
+export const MIN_CODE = 45;
 
 const words = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().match(/[A-Z]+/g) ?? [];
 
@@ -27,11 +31,11 @@ export function branchIssues(grids) {
     if (!n) warnings.push(`niveau ${level} : pas encore de grille`);
     else if (n !== GRIDS_PER_LEVEL) errors.push(`niveau ${level} : ${n} grille(s), ${GRIDS_PER_LEVEL} attendues`);
   }
-  for (const { id, level, grid, src } of grids) {
+  for (const { id, level, src } of grids) {
     if (!src.title?.trim()) errors.push(`${id} : titre manquant`);
     else if (titles.has(src.title)) errors.push(`${id} : même titre que ${titles.get(src.title)}`);
     titles.set(src.title, id);
-    if (!src.dense && !src.layout) errors.push(`${id} : « "dense": true » manquant`);
+    if (!src.layout) errors.push(`${id} : « layout » manquant (docs/grilles-croisees.md)`);
     const { mystery = {} } = src;
     for (const k of ["clue", "fact"]) if (!mystery[k]?.trim()) errors.push(`${id} : merge final sans « ${k} »`);
     if (src.words.some((w) => w.answer === mystery.answer)) errors.push(`${id} : le merge final ${mystery.answer} est déjà un mot de la grille`);
@@ -50,9 +54,9 @@ export function branchIssues(grids) {
       phrases.set(w.answer, used);
     }
 
-    const fresh = src.words.filter((w) => !known.has(w.answer)).length / src.words.length;
+    const seen = src.words.filter((w) => known.has(w.answer)).length;
     src.words.forEach((w) => known.add(w.answer));
-    if (grid > 1 && (fresh < 0.5 || fresh > 0.75)) warnings.push(`${id} : ${Math.round(fresh * 100)} % de notions nouvelles, environ 60 % visés`);
+    if (seen > MAX_SEEN) warnings.push(`${id} : ${seen} notions déjà vues dans la branche, ${MAX_SEEN} au plus visées`);
     if (level === 3) {
       const code = src.words.filter((w) => w.clue.includes("`")).length;
       if (code < src.words.length * 0.8) warnings.push(`${id} : ${code} définitions sur ${src.words.length} avec du code ; les autres doivent être un symptôme ou une sortie de commande (8 sur 10 au total)`);
