@@ -124,7 +124,7 @@
       "answer": "ORDER",
       "clue": "Clause SQL qui trie le résultat : `SELECT * FROM users ___ BY nom`",
       "alt": [
-        "Clause qui impose un ordre aux lignes renvoyées, par exemple par date croissante"
+        "Clause qui trie les lignes renvoyées, par exemple par date croissante"
       ],
       "fact": "Sans cette clause, la base ne garantit aucun ordre dans les lignes renvoyées."
     },
@@ -170,7 +170,7 @@
       "row": 11,
       "col": 1,
       "answer": "SHARED",
-      "clue": "Verrou de lecture qui bloque les écritures : `SELECT * FROM compte WHERE id = 1 FOR ___`",
+      "clue": "Adjectif anglais du verrou de lecture : plusieurs le détiennent, aucun n'écrit la ligne",
       "alt": [
         "Verrou posé sur une ligne : d'autres peuvent la lire, personne ne peut la modifier"
       ],
@@ -218,7 +218,7 @@
       "row": 16,
       "col": 1,
       "answer": "TASK",
-      "clue": "Unité de travail confiée à un pool d'exécution : `ThreadPool___Executor`",
+      "clue": "Unité de travail soumise à un pool de threads, souvent un `Runnable`",
       "alt": [
         "Travail à exécuter en arrière-plan, soumis à un exécuteur de threads"
       ],
@@ -374,7 +374,7 @@
       "row": 8,
       "col": 1,
       "answer": "MAXSIZE",
-      "clue": "Ton cache grossit sans fin : il faut le borner en nombre d'entrées",
+      "clue": "Borne du nombre d'entrées d'un cache, en deux mots anglais collés : plafond et taille",
       "alt": [
         "Plafond d'entrées qu'un cache peut contenir avant d'en retirer"
       ],
@@ -398,7 +398,7 @@
       "row": 13,
       "col": 4,
       "answer": "ZIPKIN",
-      "clue": "Serveur de traçage distribué : `spring.___.base-url=http://localhost:9411`",
+      "clue": "Serveur de traces distribuées : `management.___.tracing.endpoint` (port 9411)",
       "alt": [
         "Outil qui affiche la durée de chaque étape d'une requête passant par plusieurs services"
       ],
@@ -422,7 +422,7 @@
       "row": 14,
       "col": 2,
       "answer": "AWAIT",
-      "clue": "Attendre la fin d'une tâche asynchrone avant de poursuivre, sans bloquer le thread",
+      "clue": "Mot-clé JavaScript ou C# qui suspend une fonction jusqu'au résultat, sans bloquer",
       "alt": [
         "Suspendre le code courant jusqu'au résultat d'une opération asynchrone"
       ],

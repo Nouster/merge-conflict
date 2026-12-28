@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-Valeur aléatoire **unique** ajoutée au mot de passe **avant** le hachage, pour que deux mots identiques ne donnent pas le même hash.
+Valeur aléatoire **unique** ajoutée au mot de passe **avant** le hachage, pour que deux mots de passe identiques ne donnent pas le même hash.
 
 ## Analogie
 

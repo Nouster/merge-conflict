@@ -246,9 +246,9 @@
       "row": 18,
       "col": 6,
       "answer": "PROBLEM",
-      "clue": "Anomalie JPA où une requête par parent déclenche une requête par enfant",
+      "clue": "`N+1 ___` : une requête pour lister les parents, puis une autre pour chaque parent",
       "alt": [
-        "Piège de performance où le lazy loading multiplie les requêtes SQL"
+        "`N+1 ___` : piège de performance où le lazy loading multiplie les requêtes SQL"
       ],
       "fact": "Un fetch join ou un @EntityGraph permet de charger les relations en une seule requête."
     },
@@ -296,7 +296,7 @@
       "answer": "COMMIT",
       "clue": "Validation définitive d'une transaction : ses modifications deviennent visibles",
       "alt": [
-        "Action qui rend durables les écritures en attente, ou les annule avec ROLLBACK"
+        "Action qui rend durables les écritures en attente, à l'opposé de ROLLBACK"
       ],
       "fact": "Dans Spring, une méthode @Transactional valide automatiquement à sa sortie normale."
     },

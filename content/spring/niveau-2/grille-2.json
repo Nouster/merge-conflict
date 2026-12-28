@@ -20,9 +20,9 @@
     },
     {
       "answer": "STARTUP",
-      "clue": "`ApplicationStartedEvent` : la phase qui s'achève juste avant cet événement.",
+      "clue": "Temps entre le lancement de l'application et sa disponibilité, qu'on cherche à réduire",
       "alt": [
-        "Phase où le conteneur crée ses singletons : plus il y en a, plus elle dure."
+        "Temps de mise en route d'une application : plus elle a de singletons, plus il est long"
       ],
       "fact": "`spring.main.lazy-initialization=true` la raccourcit, au prix d'erreurs tardives."
     },
@@ -32,7 +32,7 @@
       "alt": [
         "Relation dont le côté « un » porte la liste, la clé étrangère étant côté « plusieurs »"
       ],
-      "fact": "Charger une collection lazy pour chaque parent peut déclencher une requête SQL par élément."
+      "fact": "Charger la collection lazy de chaque parent peut déclencher une requête SQL par parent."
     },
     {
       "answer": "INTERCEPTOR",
@@ -102,7 +102,7 @@
       "answer": "MODEL",
       "clue": "Interface Spring MVC où le contrôleur dépose les données destinées à la vue",
       "alt": [
-        "Conteneur clé-valeur passé au moteur de template, distinct du corps de la requête"
+        "Conteneur clé-valeur transmis au moteur de template pour remplir la vue"
       ],
       "fact": "Un contrôleur qui renvoie une String la désigne comme nom de vue à rendre."
     },
@@ -118,7 +118,7 @@
       "answer": "SALT",
       "clue": "Valeur aléatoire ajoutée au mot de passe avant le hachage",
       "alt": [
-        "Donnée unique par utilisateur : deux mots identiques donnent des hachages différents"
+        "Donnée unique par utilisateur : deux mots de passe égaux donnent des hachages différents"
       ],
       "fact": "BCrypt génère son propre sel et l'intègre dans la chaîne produite."
     },
@@ -150,7 +150,7 @@
       "answer": "FAILSAFE",
       "clue": "Principe de conception qui garantit un comportement sûr en cas de panne",
       "alt": [
-        "Stratégie où l'application retombe sur une réponse dégradée au lieu de planter"
+        "Conception où une panne laisse le système dans un état sûr, sans danger"
       ],
       "fact": "Resilience4j propose des fallbacks, une des formes de ce principe."
     },
@@ -180,9 +180,9 @@
     },
     {
       "answer": "DETAIL",
-      "clue": "Classe Spring 6 qui structure une erreur HTTP selon la RFC 9457",
+      "clue": "`Problem___` : la classe Spring 6 qui structure une erreur HTTP (RFC 9457)",
       "alt": [
-        "Représentation JSON d'une erreur, avec type, title, status et instance"
+        "`Problem___` : représentation JSON d'une erreur, avec type, title et status"
       ],
       "fact": "Spring 6 la renvoie avec le type de média application/problem+json."
     },

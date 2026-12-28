@@ -102,7 +102,7 @@
       "alt": [
         "Programme qui télécharge et affiche les pages HTML pour l'utilisateur"
       ],
-      "fact": "Chaque page web est chargée par une requête HTTP GET envoyée par le logiciel qui l'affiche."
+      "fact": "Saisir une adresse dans ce logiciel déclenche une requête HTTP `GET` vers le serveur."
     },
     {
       "number": 10,
@@ -196,7 +196,7 @@
       "answer": "REDIRECT",
       "clue": "Réponse qui indique au demandeur de consulter une autre adresse",
       "alt": [
-        "Code 3xx qui envoie vers une nouvelle adresse, sans changer la requête"
+        "Réponse de code 3xx qui envoie le navigateur vers une nouvelle adresse"
       ],
       "fact": "Le code 301 signale un déplacement définitif de la ressource vers une autre adresse."
     },

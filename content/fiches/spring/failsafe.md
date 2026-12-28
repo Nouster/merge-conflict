@@ -2,24 +2,24 @@
 mot: FAILSAFE
 titre: "Fail-safe (repli sûr)"
 niveau: 2
-voir_aussi: ["TIMEOUT", "THROTTLE"]
+voir_aussi: ["DENY", "TIMEOUT"]
 docs:
-  - titre: "Spring Framework – Web on Servlet Stack"
-    url: https://docs.spring.io/spring-framework/reference/web/webmvc.html
+  - titre: "Spring Security – Authorize HttpServletRequests"
+    url: https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html
 defis:
-  - affirmation: "Un repli sûr renvoie une réponse dégradée quand un service échoue."
+  - affirmation: "Si le contrôle des droits tombe en panne, une conception sûre bloque la requête."
     reponse: vrai
-    explication: "L'application continue de répondre, même partiellement."
-    phrase: "Préférer une réponse dégradée à une erreur totale."
-  - affirmation: "Un repli sûr corrige la panne du service distant."
+    explication: "L'état sûr est ici le refus."
+    phrase: "En cas de doute, refuser plutôt qu'autoriser."
+  - affirmation: "Un fallback et un fail-safe désignent la même chose."
     reponse: faux
-    explication: "Il contourne la panne sans la réparer."
-    phrase: "Le repli sûr n'est pas une correction : la panne reste là."
+    explication: "Le premier garde le service utile, le second évite le danger."
+    phrase: "Confondre avec un fallback, qui renvoie une réponse dégradée pour continuer à servir."
 ---
 
 ## Définition
 
-Principe où, en cas de panne d'un service, l'application **retombe sur une réponse dégradée** plutôt que de planter.
+Principe où une panne laisse le système dans un **état sûr**, par exemple en refusant un accès, plutôt que dans un état dangereux.
 
 ## Analogie
 
@@ -28,18 +28,21 @@ Comme un ascenseur qui se bloque en position sûre au lieu de tomber.
 ## En Java
 
 ```java
-@CircuitBreaker(name = "catalogue", fallbackMethod = "repli")
-public String lire(long id) {
-    return "appel distant"; // en cas d'échec, repli() est appelée
+boolean autorise(long id) {
+    try {
+        return droits.verifie(id);
+    } catch (RuntimeException e) {
+        return false; // service en panne : on refuse
+    }
 }
 ```
 
 ## Pièges courants
 
-- Le repli sûr n'est pas une correction : la panne reste là.
-- Une valeur par défaut trompeuse peut cacher un vrai problème.
+- Confondre avec un fallback, qui renvoie une réponse dégradée pour continuer à servir.
+- Attraper l'erreur et autoriser quand même : la panne ouvre la porte.
 
 ## À retenir
 
-- Préférer une réponse dégradée à une erreur totale.
-- Resilience4j propose des fallbacks pour cela.
+- La panne mène à un état sans danger.
+- En cas de doute, refuser plutôt qu'autoriser.

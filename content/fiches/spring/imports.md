@@ -1,45 +1,44 @@
 ---
 mot: IMPORTS
-titre: "import"
+titre: "AutoConfiguration.imports"
 niveau: 3
-voir_aussi: ["MARKER", "REDUCE"]
+voir_aussi: ["ONCLASS", "ENABLE"]
 docs:
-  - titre: "Spring Boot – Packaging"
-    url: https://docs.spring.io/spring-boot/reference/packaging/index.html
+  - titre: "Spring Boot – Creating Your Own Auto-configuration"
+    url: https://docs.spring.io/spring-boot/reference/features/developing-auto-configuration.html
 defis:
-  - affirmation: "java.lang est importé automatiquement en Java."
-    reponse: vrai
-    explication: "Ses classes, comme String, sont disponibles sans import."
-    phrase: "Un import par classe externe"
-  - affirmation: "Il faut importer String en Java."
+  - affirmation: "Depuis Boot 3, une auto-configuration peut encore se déclarer dans `spring.factories`."
     reponse: faux
-    explication: "java.lang est implicite."
-    phrase: "L'import copie le code de la classe"
+    explication: "Elle n'y est plus lue, il faut le fichier `.imports`."
+    phrase: "Garder l'ancien `spring.factories` : Boot 3 n'y cherche plus les auto-configurations."
+  - affirmation: "Une classe listée dans ce fichier peut ne pas être appliquée."
+    reponse: vrai
+    explication: "Ses conditions (`@ConditionalOnClass`…) décident."
+    phrase: "Être listée ne suffit pas : les conditions de la classe décident."
 ---
 
 ## Définition
 
-Déclarations en tête de fichier Java qui rendent des **classes d'autres paquets** utilisables sans nom complet.
+Fichier `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` qui liste les classes d'**auto-configuration** que Boot doit examiner.
 
 ## Analogie
 
-Comme un carnet d'adresses ouvert au début d'une réunion.
+La liste des invités à l'entrée : Boot vérifie chaque nom, puis décide qui entre.
 
-## En Java
+## En pratique
 
-```java
-import java.util.List;
-import java.util.ArrayList;
-
-class Demo { List<String> l = new ArrayList<>(); }
+```text
+# un nom de classe complet par ligne
+com.exemple.mail.MailAutoConfiguration
+com.exemple.sms.SmsAutoConfiguration
 ```
 
 ## Pièges courants
 
-- L'import copie le code de la classe
-- java.lang doit être importé à la main
+- Garder l'ancien `spring.factories` : Boot 3 n'y cherche plus les auto-configurations.
+- Se tromper dans le nom du fichier : Boot l'ignore sans rien dire.
 
 ## À retenir
 
-- Un import par classe externe
-- java.lang est automatique
+- Une classe d'auto-configuration par ligne.
+- Être listée ne suffit pas : les conditions de la classe décident.

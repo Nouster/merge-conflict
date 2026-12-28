@@ -78,9 +78,9 @@
       "row": 2,
       "col": 3,
       "answer": "BCRYPT",
-      "clue": "Algorithme de hachage de mot de passe qui intègre un sel et un coût ajustable",
+      "clue": "Hachage de mots de passe de 1999, dérivé de Blowfish, avec un coût réglable",
       "alt": [
-        "Fonction lente et adaptative, recommandée pour stocker les mots de passe"
+        "Fonction lente fondée sur Blowfish, aux hachages commençant souvent par `$2a$`"
       ],
       "fact": "Spring Security fournit un encodeur dédié à cet algorithme, avec un facteur de coût."
     },
@@ -114,7 +114,7 @@
       "row": 5,
       "col": 3,
       "answer": "DENY",
-      "clue": "Refuser explicitement une requête ou un accès, sans suivre la règle d'autorisation",
+      "clue": "Refuser explicitement un accès, quel que soit l'utilisateur, à l'inverse de permettre",
       "alt": [
         "Règle qui bloque l'accès, par opposition à permitAll ou authenticated"
       ],
@@ -200,7 +200,7 @@
       "answer": "TLS",
       "clue": "Protocole de chiffrement qui succède à SSL pour sécuriser les échanges réseau",
       "alt": [
-        "Couche de chiffrement et d'authentification du serveur, placée sous HTTP"
+        "Successeur de SSL : chiffre les échanges et authentifie le serveur, sous HTTP"
       ],
       "fact": "Le certificat présenté au client prouve l'identité du serveur."
     },
@@ -212,7 +212,7 @@
       "answer": "FILE",
       "clue": "Objet java.io qui représente un chemin vers un fichier local",
       "alt": [
-        "Représentation Java d'un chemin, utilisée pour lire un fichier sur le disque"
+        "Classe historique de java.io désignant un document ou un dossier sur le disque"
       ],
       "fact": "Depuis Java 7, Path, dans le paquet nio, remplace peu à peu cette classe."
     },
@@ -238,7 +238,7 @@
       "alt": [
         "Protège une méthode en la rendant accessible aux seuls rôles listés"
       ],
-      "fact": "Il faut activer le support des annotations de sécurité par @EnableMethodSecurity."
+      "fact": "Il faut l'activer avec `@EnableMethodSecurity(securedEnabled = true)`."
     },
     {
       "number": 29,
@@ -294,9 +294,9 @@
       "row": 1,
       "col": 8,
       "answer": "HTTPS",
-      "clue": "Protocole HTTP chiffré, reconnaissable au cadenas affiché par le navigateur",
+      "clue": "Protocole web chiffré, reconnaissable au cadenas affiché par le navigateur",
       "alt": [
-        "Version sécurisée de HTTP qui chiffre les échanges, avec un certificat du serveur"
+        "Protocole du web sécurisé, qui chiffre les échanges avec un certificat du serveur"
       ],
       "fact": "Spring Boot le configure via les propriétés server.ssl, avec un magasin de certificats."
     },
@@ -330,7 +330,7 @@
       "row": 5,
       "col": 9,
       "answer": "LOOKUP",
-      "clue": "Recherche d'une valeur dans une table ou un annuaire à partir d'une clé",
+      "clue": "Accès direct à une entrée par sa clé, à distinguer d'une recherche plein texte",
       "alt": [
         "Action de retrouver une entrée à partir d'un identifiant, sans parcourir tout"
       ],

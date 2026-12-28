@@ -82,9 +82,9 @@
       "row": 5,
       "col": 0,
       "answer": "CREATE",
-      "clue": "Action CRUD qui ajoute une nouvelle ligne en base",
+      "clue": "La lettre C de CRUD : l'opération qui produit un nouvel enregistrement",
       "alt": [
-        "Opération qui insère un enregistrement pour la première fois, par exemple avec save"
+        "Dans CRUD, l'opération qui précède la lecture, la mise à jour et la suppression"
       ],
       "fact": "Dans CRUD, les quatre opérations sont lire, créer, mettre à jour et supprimer."
     },
@@ -158,7 +158,7 @@
       "alt": [
         "Opération CRUD qui met à jour un enregistrement déjà présent en base"
       ],
-      "fact": "En JPA, une entité modifiée est enregistrée au flush sans appel explicite."
+      "fact": "En JPA, une entité gérée puis modifiée est enregistrée au flush, sans appel à `save`."
     },
     {
       "number": 21,
@@ -266,7 +266,7 @@
       "alt": [
         "Horodatage posé automatiquement à la première sauvegarde d'un enregistrement"
       ],
-      "fact": "Avec @EnableJpaAuditing, Spring remplit les champs d'audit automatiquement."
+      "fact": "Avec `@EnableJpaAuditing` et `AuditingEntityListener`, Spring remplit `@CreatedDate` seul."
     },
     {
       "number": 5,

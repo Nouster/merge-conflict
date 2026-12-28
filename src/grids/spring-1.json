@@ -303,7 +303,7 @@
       "answer": "GRADLE",
       "clue": "Outil de build dont les scripts s'écrivent en Groovy ou Kotlin",
       "alt": [
-        "Alternative à Maven qui décrit le projet dans un fichier dédié à ses scripts"
+        "Alternative à Maven qui décrit le projet par un script plutôt qu'en XML"
       ],
       "fact": "Spring Boot fournit aussi des plugins pour l'outil de build concurrent de Maven."
     },
@@ -375,7 +375,7 @@
       "answer": "TARGET",
       "clue": "Dossier où Maven range les fichiers produits par la compilation",
       "alt": [
-        "Dossier généré au fil des compilations, à supprimer avant de livrer"
+        "Dossier généré par le build, absent de Git et vidé par `mvn clean`"
       ],
       "fact": "La commande mvn clean supprime le dossier de sortie généré par Maven."
     },
@@ -435,7 +435,7 @@
       "answer": "SRC",
       "clue": "Dossier qui contient le code source d'un projet, par convention",
       "alt": [
-        "Abréviation de source, dossier racine des fichiers Java"
+        "Dossier racine des fichiers Java, au nom abrégé en trois lettres"
       ],
       "fact": "Par convention, Maven sépare le code de production et les tests dans des dossiers distincts."
     }
