@@ -142,7 +142,7 @@ test("niveau 3 : la bulle au 2e commit faux d'un mot d'une paire", async ({ page
 test("fiche : la section Ne pas confondre se voit aussi depuis l'écran de fin", async ({ page }) => {
   await open(page, stubGrid);
   for (const w of ordered(stubGrid)) await solveWord(page, stubGrid, w);
-  await page.locator(".log .gitshow[aria-label='Ouvrir la fiche STUB']").dispatchEvent("click");
+  await page.locator(".log .gitshow[aria-label='git show : ouvrir la fiche STUB']").dispatchEvent("click");
   await expect(page.locator(".fiche-panel .fiche-cmp .dh")).toHaveText("diff --notions a/MOCK b/STUB");
 });
 
