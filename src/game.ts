@@ -1,3 +1,4 @@
+import { colorAt } from "./branchcolor";
 import { chevron } from "./chevron";
 import { testFlag } from "./testmode";
 import { abortButton } from "./abortbutton";
@@ -804,7 +805,9 @@ export class Game {
     if (this.hotfix || !theme) return h("div", { class: "grid-wrap" }, boardWrap);
     this.circuit = circuit(theme.id);
     this.circuit.update(0, this.words.length, false);
-    return h("div", { class: "grid-wrap tinted", style: `--br: ${theme.color}` }, this.circuit.el, boardWrap);
+    // #720 Deux couleurs : bord en dégradé, fond à mi-chemin (les zones du circuit ont chacune la leur)
+    const style = theme.color2 ? `--c1: ${theme.color}; --c2: ${theme.color2}; --br: ${colorAt(theme, 0.5)}` : `--br: ${theme.color}`;
+    return h("div", { class: `grid-wrap tinted${theme.color2 ? " two" : ""}`, style }, this.circuit.el, boardWrap);
   }
 
   private build() {

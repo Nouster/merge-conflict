@@ -64,6 +64,8 @@ export interface Theme {
   preview?: boolean;
   /** Couleur de la branche dans le git graph de l'accueil. */
   color: string;
+  /** #720 Seconde couleur, optionnelle : la branche se dégrade de `color` à `color2`. */
+  color2?: string;
 }
 
 export interface Result {

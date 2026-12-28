@@ -1,6 +1,7 @@
 // #475 Page Notions : une collection de puces à allumer, et un pipeline de 5 questions (#562 : une définition, 4 notions).
 // Une branche et un niveau à la fois (#169). Chaque réponse est enregistrée tout de suite ; `git push` n'est que la fête.
-import { BRANCH_LOGOS } from "./branchlogos";
+import { colorAt } from "./branchcolor";
+import { branchLogo } from "./branchlogo";
 import { PLAY } from "./playicon";
 import { ALL_GRIDS, LEVELS, THEMES, gridAt } from "./config";
 import { answerDefi, loadDefis } from "./defis";
@@ -57,7 +58,6 @@ function definitionsOf(theme: string, mot: string): string[] | undefined {
 const definitionOf = (theme: string, mot: string) => definitionsOf(theme, mot)?.[0];
 /** Les notions qu'on peut tester : une notion sans définition dans les grilles reste hors du QCM. */
 const quizable = (theme: string, list = fichesOf(theme)) => list.filter((f) => definitionOf(theme, f.mot));
-const logo = (theme: string) => h("span", { class: "np-logo", "aria-hidden": "true", html: `<svg viewBox="0 0 24 24"><path d="${BRANCH_LOGOS[theme] ?? ""}"/></svg>` });
 
 function savedBranch(): string | null {
   try {
@@ -183,7 +183,7 @@ export function notionsPage(): HTMLElement {
     const b = h(
       "button",
       { type: "button", "data-theme": branch.id, "data-mot": f.mot, "data-title": f.titre, onclick: () => read(b.dataset.theme!, f.mot) },
-      h("span", { class: "np-die" }, logo(branch.id), h("span", { class: "np-name" }, breakable(f.titre))),
+      h("span", { class: "np-die" }, branchLogo(branch.id, "", true), h("span", { class: "np-name" }, breakable(f.titre))),
       h("span", { class: "np-new" }),
       h("span", { class: "np-mark" }),
     );
@@ -207,7 +207,8 @@ export function notionsPage(): HTMLElement {
       h(
         "ul",
         { class: "np-board" },
-        ...shown.map((k) => h("li", {}, chipEl(byChip.get(k)!))),
+        // #720 Deux couleurs : chaque notion en prend une, unie, selon son rang parmi les puces montrées
+        ...shown.map((k, i) => h("li", branch.color2 ? { style: `--c: ${colorAt(branch, i / Math.max(1, shown.length - 1))}` } : {}, chipEl(byChip.get(k)!))),
         missing
           ? h("li", {}, h("a", { class: "np-socket", href: playHref(branch.id, list[0].niveau), "aria-label": `Jouer, ${plural(missing, "notion")} à trouver` }, h("b", {}, String(missing)), h("span", {}, "à trouver"), h("span", { class: "np-go" }, "Jouer ▸")))
           : null,
@@ -264,6 +265,9 @@ export function notionsPage(): HTMLElement {
 
   const renderBranches = () => {
     page.style.setProperty("--c", branch.color);
+    // #720 Branche à deux couleurs : puce choisie, jauges et liseré de la carte
+    page.classList.toggle("two", !!branch.color2);
+    page.style.setProperty("--c2", branch.color2 ?? branch.color);
     chips.querySelectorAll<HTMLElement>(".np-branch").forEach((b) => {
       const id = b.dataset.theme!, todo = hasToTest(id);
       b.setAttribute("aria-pressed", String(id === branch.id));
@@ -299,7 +303,7 @@ export function notionsPage(): HTMLElement {
             live.textContent = card.dataset.phase === "folded" ? "Rien à tester" : "";
           },
         },
-        logo(t.id),
+        branchLogo(t.id),
         t.short,
         h("span", { class: "ab-dot", "aria-hidden": "true" }),
       ),
@@ -339,7 +343,7 @@ export function notionsPage(): HTMLElement {
                   read(t.id, f.mot);
                 },
               },
-              logo(t.id),
+              branchLogo(t.id),
               h("b", {}, f.titre),
               h("span", {}, `${t.short} · ${f.niveau}`),
             ),

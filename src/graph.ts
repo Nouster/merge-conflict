@@ -1,3 +1,4 @@
+import { colorAt } from "./branchcolor";
 // #692 Accueil : la carte. Chaque niveau est un rail de grilles sur sa branche, HEAD montre laquelle jouer.
 // Les lignes sont décoratives ; les boutons et leurs textes portent tout le sens.
 import { chevron } from "./chevron";
@@ -195,19 +196,22 @@ export function gitGraph(progress: Progress, o: MapOptions): MapView {
       rows.push(level(t, lv, levels[i - 1], ends && !incidents.length));
       incidents.forEach((inc, k) => rows.push(hotfixRow(inc, style, ends && k === incidents.length - 1)));
     });
-    if (complete) rows.push(h("li", { class: "gg-merge", style }, line("gg-trunk"), line("gg-back"), line("gg-knot"), merged("✓ mergée dans main")));
+    if (complete) rows.push(h("li", { class: "gg-merge", style: `--c: ${t.color2 ?? t.color}` }, line("gg-trunk"), line("gg-back"), line("gg-knot"), merged("✓ mergée dans main")));
   }
 
   function level(t: Theme, lv: MapLevel, above: MapLevel | undefined, ends: boolean): HTMLElement {
     const { info, open } = lv;
     const cur = head?.theme === t.id && head.level === lv.level;
+    // #720 Deux couleurs : chaque niveau prend celle de sa hauteur (le milieu de son tronçon de la branche)
+    const n = levelsOf(t.id, () => false).length, from = (lv.level - 1) / n, to = lv.level / n;
+    const tint = t.color2 ? `--c: ${colorAt(t, (from + to) / 2)}; --c1: ${t.color}; --from: ${colorAt(t, from)}; --to: ${colorAt(t, to)}` : `--c: ${t.color}`;
     const note = !open ? lock() : info.full ? merged() : cur ? h("span", { class: "gg-left" }, leftText(info.total - info.done)) : null;
     const rail = h("div", { class: "gg-rail", role: "group", "aria-label": `Niveau ${lv.level}` });
     const c = card(cur ? exam : null);
     c.el.hidden = true;
     const li = h(
       "li",
-      { class: `gg-lv${cur ? " cur" : ""}${open ? "" : " locked"}`, style: `--c: ${t.color}`, "data-theme": t.id, "data-level": String(lv.level) },
+      { class: `gg-lv${cur ? " cur" : ""}${open ? "" : " locked"}${t.color2 ? " two" : ""}`, style: tint, "data-theme": t.id, "data-level": String(lv.level) },
       line("gg-trunk"),
       line(`gg-lane${ends ? " last" : ""}${info.full ? " on" : ""}`),
       line(`gg-bend${info.done ? " on" : ""}`),

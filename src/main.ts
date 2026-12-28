@@ -467,7 +467,7 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
     reveal,
     grid,
     result: r,
-    theme: { id: grid.theme, color: theme?.color, branch: theme?.branch },
+    theme: { id: grid.theme, color: theme?.color, color2: theme?.color2, branch: theme?.branch },
     branch: grid.branch ?? "main",
     newBest,
     release: takeVersionBump(),
