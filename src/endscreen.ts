@@ -44,7 +44,7 @@ export interface EndReveal {
 export interface EndPage {
   grid: Grid;
   result: Result;
-  theme: { id: string; color?: string; branch?: string };
+  theme: { id: string; color?: string; color2?: string; branch?: string };
   branch: string;
   newBest: boolean;
   release?: { from: string; to: string } | null;
@@ -143,7 +143,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
   const said = h("p", { class: "sr-only end-said", role: "status" });
   const card = h(
     "section",
-    { class: "end-card", style: `--c: ${o.theme.color ?? "var(--info)"}` },
+    { class: `end-card${o.theme.color2 ? " two" : ""}`, style: `--c: ${o.theme.color ?? "var(--info)"}${o.theme.color2 ? `; --c2: ${o.theme.color2}` : ""}` },
     h("p", { class: "end-cmd" }, h("span", {}, `$ git merge ${o.branch}`), count),
     h("h2", {}, grid.title),
     h("ul", { class: "end-checks", "aria-label": checksLabel(passed) }, ...rows),

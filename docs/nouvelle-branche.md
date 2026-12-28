@@ -23,11 +23,10 @@ Momo joue aux grilles : **ne jamais lui montrer un mot, un indice ni un merge fi
 - [ ] **Identité**, sur une maquette faite à partir du vrai jeu (ordinateur et téléphone) :
   - `id` : **lettres minuscules seulement**, sans accent, chiffre ni tiret (l'adresse `#/<id>/1` ne reconnaît rien d'autre). `home`, `init` et `hotfix` sont pris. Il ne change plus une fois la branche ouverte : sauvegardes, classements et futures traductions s'en servent ;
   - nom complet et nom court (8 caractères au plus, comme les plus longs aujourd'hui) ;
-  - **couleur** : un seul code `#rrggbb`, différent des autres branches, contraste d'au moins 4,5:1 sur le fond `#0d1117` ;
+  - **couleur** : `color`, un code `#rrggbb`, différent des autres branches, contraste d'au moins 4,5:1 sur le fond `#0d1117` ; une **seconde couleur** `color2` est possible (mêmes règles, la paire différente des autres branches) : la branche se dégrade alors de `color` (départ) à `color2` (arrivée) sur l'accueil, la grille, la fin de grille, les Notions et les Stats (#720), et le texte garde `color` ;
   - **logo** 24×24 d'une seule couleur, **forme du circuit** (`curves`, `tables` ou `chips`), **musique**.
 
-Deux développements se font dans un ticket à part, **avant** la PR 1 :
-- le **dégradé de deux couleurs** prévu pour Java, Python et IA (décision du 23/12/2026) : le code n'accepte qu'une couleur ;
+Un développement se fait dans un ticket à part, **avant** la PR 1 :
 - un **langage d'exemple absent de la liste** de l'étape 5 (Python, par exemple).
 
 ## 2. Tickets et pull requests
@@ -127,7 +126,7 @@ La colonne de droite dit ce qui arrive en cas d'oubli : plusieurs oublis ne font
 
 | Fichier | À ajouter | En cas d'oubli |
 |---|---|---|
-| `src/branches.json` | `id`, `name`, `short`, `branch: "feature/<id>"`, `available: false`, `preview: true`, `color`. L'ordre du fichier est celui de l'accueil | branche invisible |
+| `src/branches.json` | `id`, `name`, `short`, `branch: "feature/<id>"`, `available: false`, `preview: true`, `color` (et `color2` pour un dégradé). L’ordre du fichier est celui de l'accueil | branche invisible |
 | `src/branchlogos.ts` | tracé du logo ; origine et licence dans `THIRD_PARTY_NOTICES.md` | `check:branch` échoue (pas pour la licence) |
 | `src/circuitcore.ts`, `shapeOf` | la branche, si sa forme est `tables` ou `chips` | **silencieux** : forme `curves` |
 | `src/musiccore.ts`, `TRACKS` et `TEMPO` | la piste et ses 5 tempos, strictement croissants | `check:branch` échoue ; en jeu, la piste de git |
