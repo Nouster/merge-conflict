@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le garbage collector libère toujours un objet inutile."
     reponse: faux
     explication: "Un objet encore référencé reste en mémoire."
-    phrase: "Le garbage collector supprime toujours les objets inutiles"
+    phrase: "Croire que le ramasse-miettes suffit : il garde tout objet encore référencé."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public void traiter(String x) {
 
 ## Pièges courants
 
-- Le garbage collector supprime toujours les objets inutiles
-- Une fuite mémoire provoque une erreur immédiate
+- Croire que le ramasse-miettes suffit : il garde tout objet encore référencé.
+- Attendre une erreur immédiate : la mémoire se remplit peu à peu, pendant des heures.
 
 ## À retenir
 

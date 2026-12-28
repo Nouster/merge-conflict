@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une route est forcément une requête SQL."
     reponse: faux
     explication: "Elle concerne les URL et les appels HTTP."
-    phrase: "Une route est une table SQL."
+    phrase: "La confondre avec un fichier : une route relie une adresse à du code."
 ---
 
 ## Définition
@@ -38,8 +38,8 @@ public class ClientController {
 
 ## Pièges courants
 
-- Une route est une table SQL.
-- Une route ne peut pas contenir de variable.
+- La confondre avec un fichier : une route relie une adresse à du code.
+- Déclarer deux fois la même : Spring refuse de démarrer.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un advisor est uniquement une annotation de classe."
     reponse: faux
     explication: "C'est un objet qui associe pointcut et advice."
-    phrase: "Un advisor est une annotation @Aspect"
+    phrase: "Le confondre avec une classe `@Aspect` : Spring en tire un ou plusieurs advisors."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public DefaultPointcutAdvisor journal(MonAdvice advice) {
 
 ## Pièges courants
 
-- Un advisor est une annotation @Aspect
-- L'advice seul suffit à choisir les méthodes
+- Le confondre avec une classe `@Aspect` : Spring en tire un ou plusieurs advisors.
+- Oublier le pointcut : l'advice seul ne dit pas quelles méthodes viser.
 
 ## À retenir
 

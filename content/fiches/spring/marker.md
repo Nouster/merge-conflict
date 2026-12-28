@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un Marker remplace le niveau de log, comme WARN."
     reponse: faux
     explication: "Le niveau et l'étiquette sont distincts."
-    phrase: "Un marker change le niveau de log"
+    phrase: "Le confondre avec le niveau : il ajoute une étiquette, sans changer la gravité."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ void demo() {
 
 ## Pièges courants
 
-- Un marker change le niveau de log
-- Un marker est une classe Spring
+- Le confondre avec le niveau : il ajoute une étiquette, sans changer la gravité.
+- Le poser sans filtre dans la configuration : il ne change rien aux logs.
 
 ## À retenir
 

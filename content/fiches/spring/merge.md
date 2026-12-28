@@ -14,7 +14,7 @@ defis:
   - affirmation: "merge ne fait jamais de requête SQL."
     reponse: faux
     explication: "Il peut déclencher un SELECT pour charger l'entité."
-    phrase: "merge modifie l'objet passé en paramètre."
+    phrase: "Continuer avec l'objet passé en paramètre : c'est l'objet renvoyé qui est géré."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class ClientService {
 
 ## Pièges courants
 
-- merge modifie l'objet passé en paramètre.
-- merge insère toujours une nouvelle ligne.
+- Continuer avec l'objet passé en paramètre : c'est l'objet renvoyé qui est géré.
+- Croire qu'il insère toujours : il met à jour la ligne si elle existe.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Dans /clients/2, le 2 est un paramètre d'URL."
     reponse: faux
     explication: "C'est un segment du chemin, pas un paramètre."
-    phrase: "Un paramètre d'URL remplace le chemin."
+    phrase: "Le confondre avec la variable de chemin : le paramètre vient après le `?`."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public String liste(@RequestParam int page) { // lit ?page=2
 
 ## Pièges courants
 
-- Un paramètre d'URL remplace le chemin.
-- Un paramètre d'URL est toujours obligatoire.
+- Le confondre avec la variable de chemin : le paramètre vient après le `?`.
+- Oublier de le fournir : sans valeur par défaut, la réponse est 400.
 
 ## À retenir
 

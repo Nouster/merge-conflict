@@ -14,7 +14,7 @@ defis:
   - affirmation: "La passerelle stocke les données métier de chaque service."
     reponse: faux
     explication: "Elle transmet seulement les requêtes."
-    phrase: "La passerelle remplace chaque microservice"
+    phrase: "Croire qu'elle remplace les microservices : elle dirige les requêtes vers eux."
 ---
 
 ## Définition
@@ -38,8 +38,8 @@ spring:
 
 ## Pièges courants
 
-- La passerelle remplace chaque microservice
-- Les routes se déclarent seulement dans le code
+- Croire qu'elle remplace les microservices : elle dirige les requêtes vers eux.
+- Y mettre de la logique métier : elle sert au routage et aux règles communes.
 
 ## À retenir
 

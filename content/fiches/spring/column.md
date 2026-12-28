@@ -14,7 +14,7 @@ defis:
   - affirmation: "@Column ignore le champ en base."
     reponse: faux
     explication: "C'est plutôt @Transient qui l'ignore."
-    phrase: "@Column est obligatoire sur chaque champ."
+    phrase: "Mettre `@Column` partout : sans elle, le nom de la colonne est déduit du champ."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class Client {
 
 ## Pièges courants
 
-- @Column est obligatoire sur chaque champ.
-- @Column empêche tout changement de nom en base.
+- Mettre `@Column` partout : sans elle, le nom de la colonne est déduit du champ.
+- Compter sur `nullable = false` sans contrainte en base : l'attribut sert surtout à créer la table.
 
 ## À retenir
 

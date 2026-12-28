@@ -14,7 +14,7 @@ defis:
   - affirmation: "consumes filtre le format de la réponse renvoyée."
     reponse: faux
     explication: "C'est produces qui décrit la réponse."
-    phrase: "consumes décrit la réponse"
+    phrase: "Le confondre avec `produces` : `consumes` décrit le corps reçu, pas la réponse."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ public void creer(@RequestBody Commande c) { }
 
 ## Pièges courants
 
-- consumes décrit la réponse
-- Une requête sans Content-Type est toujours acceptée
+- Le confondre avec `produces` : `consumes` décrit le corps reçu, pas la réponse.
+- Oublier `Content-Type` dans la requête : le serveur peut répondre 415.
 
 ## À retenir
 

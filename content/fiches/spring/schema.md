@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un schéma contient les lignes de la base."
     reponse: faux
     explication: "Les lignes sont les données, pas le schéma."
-    phrase: "Le schéma contient toutes les données."
+    phrase: "Le confondre avec les données : il décrit les tables, pas leur contenu."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ CREATE TABLE client (
 
 ## Pièges courants
 
-- Le schéma contient toutes les données.
-- Le schéma change à chaque requête.
+- Le confondre avec les données : il décrit les tables, pas leur contenu.
+- Le modifier à la main : un script de migration garde la trace.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "@Autowired crée une copie du composant à chaque appel."
     reponse: faux
     explication: "Il injecte une référence au bean du conteneur."
-    phrase: "Le câblage se fait à la main"
+    phrase: "Autowired demande l'injection"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ private ChatService service;
 
 ## Pièges courants
 
-- Le câblage se fait à la main
-- Il n'existe qu'avec XML
+- Tout relier à la main avec `new` : le conteneur s'en charge.
+- Croire qu'il faut du XML : les annotations suffisent.
 
 ## À retenir
 

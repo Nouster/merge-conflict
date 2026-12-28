@@ -14,7 +14,7 @@ defis:
   - affirmation: "Les applications poussent elles-mêmes leurs métriques vers Prometheus."
     reponse: faux
     explication: "Avec le modèle pull, Prometheus vient chercher les métriques."
-    phrase: "Prometheus reçoit les métriques poussées par l'application"
+    phrase: "Croire que l'application envoie ses métriques : c'est Prometheus qui vient les lire."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ scrape_configs:
 
 ## Pièges courants
 
-- Prometheus reçoit les métriques poussées par l'application
-- Le scrape se fait à chaque requête HTTP
+- Croire que l'application envoie ses métriques : c'est Prometheus qui vient les lire.
+- Bloquer `/actuator/prometheus` par la sécurité : la collecte échoue.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "CORS bloque toutes les requêtes venant de curl."
     reponse: faux
     explication: "curl n'est pas un navigateur et n'est pas soumis à CORS."
-    phrase: "CORS protège le serveur de tout appel"
+    phrase: "Tester avec `curl` : il ignore CORS, seul le navigateur l'applique."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public void configurer(CorsRegistry registry) {
 
 ## Pièges courants
 
-- CORS protège le serveur de tout appel
-- Un outil comme curl est bloqué par CORS
+- Croire que CORS protège l'API : il limite seulement les pages web d'autres sites.
+- Tester avec `curl` : il ignore CORS, seul le navigateur l'applique.
 
 ## À retenir
 

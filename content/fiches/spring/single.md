@@ -14,7 +14,7 @@ defis:
   - affirmation: "Chaque injection d'un bean Spring crée une nouvelle instance par défaut."
     reponse: faux
     explication: "La portée singleton partage une seule instance."
-    phrase: "Chaque injection crée un bean"
+    phrase: "Croire que chaque injection crée un bean : toutes reçoivent le même."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ class Cache {
 
 ## Pièges courants
 
-- Chaque injection crée un bean
-- Le singleton est thread-safe par défaut
+- Croire que chaque injection crée un bean : toutes reçoivent le même.
+- Y garder un champ modifiable : plusieurs threads l'écrivent en même temps.
 
 ## À retenir
 

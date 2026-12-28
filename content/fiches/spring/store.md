@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un store est forcément une table SQL."
     reponse: faux
     explication: "Il peut aussi être un cache ou un fichier."
-    phrase: "Un store ne peut être qu'une base SQL."
+    phrase: "Le réduire à une base SQL : un cache ou un fichier en est un aussi."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ spring.data.redis.host=localhost
 
 ## Pièges courants
 
-- Un store ne peut être qu'une base SQL.
-- Les données d'un store restent après tout arrêt, sans exception.
+- Le réduire à une base SQL : un cache ou un fichier en est un aussi.
+- Croire que tout y est durable : un store en mémoire se vide à l'arrêt.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "La latence mesure le nombre de requêtes par seconde."
     reponse: faux
     explication: "C'est le débit."
-    phrase: "La latence est égale au débit"
+    phrase: "Confondre latence et débit : l'une est un délai, l'autre une quantité par seconde."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ http_server_requests_seconds_max{uri="/users"} 1.2
 
 ## Pièges courants
 
-- La latence est égale au débit
-- Une bonne bande passante supprime la latence
+- Confondre latence et débit : l'une est un délai, l'autre une quantité par seconde.
+- Regarder la seule moyenne : elle cache les requêtes les plus lentes.
 
 ## À retenir
 

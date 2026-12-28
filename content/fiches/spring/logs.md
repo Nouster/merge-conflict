@@ -14,7 +14,7 @@ defis:
   - affirmation: "Les logs sont la sauvegarde des données de la base."
     reponse: faux
     explication: "Ce sont des traces, pas des sauvegardes."
-    phrase: "Les logs sont inutiles en production"
+    phrase: "Les logs sont horodatés"
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ tail -f app.log # suit les logs en direct
 
 ## Pièges courants
 
-- Les logs sont inutiles en production
-- Un log ne contient jamais d'erreur
+- Les couper en production : c'est là qu'ils servent le plus.
+- Tout garder sans limite : le disque finit par se remplir.
 
 ## À retenir
 

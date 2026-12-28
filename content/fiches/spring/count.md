@@ -14,7 +14,7 @@ defis:
   - affirmation: "COUNT renvoie les lignes elles-mêmes."
     reponse: faux
     explication: "Il renvoie seulement un nombre."
-    phrase: "COUNT renvoie la liste des lignes."
+    phrase: "Attendre la liste des lignes : `COUNT` ne renvoie que leur nombre."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ SELECT COUNT(*) FROM client WHERE age >= 18;
 
 ## Pièges courants
 
-- COUNT renvoie la liste des lignes.
-- COUNT ne fonctionne qu'avec une colonne précise.
+- Attendre la liste des lignes : `COUNT` ne renvoie que leur nombre.
+- Confondre `COUNT(*)` et `COUNT(colonne)` : le second ignore les `NULL`.
 
 ## À retenir
 

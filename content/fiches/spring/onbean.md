@@ -14,7 +14,7 @@ defis:
   - affirmation: "@ConditionalOnBean vérifie seulement la présence d'une classe."
     reponse: faux
     explication: "Elle teste la présence d'un bean, pas d'une classe."
-    phrase: "La condition vérifie une classe présente sur le classpath"
+    phrase: "La confondre avec `@ConditionalOnClass` : elle cherche un bean, pas une classe."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public JdbcTemplate jdbc(DataSource source) {
 
 ## Pièges courants
 
-- La condition vérifie une classe présente sur le classpath
-- Elle est toujours vraie dans une auto-configuration
+- La confondre avec `@ConditionalOnClass` : elle cherche un bean, pas une classe.
+- L'utiliser hors d'une auto-configuration : le bean cherché n'est peut-être pas encore déclaré.
 
 ## À retenir
 

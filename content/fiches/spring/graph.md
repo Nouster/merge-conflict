@@ -14,7 +14,7 @@ defis:
   - affirmation: "Maven ignore les dépendances transitives."
     reponse: faux
     explication: "Maven résout les dépendances transitives et les affiche dans le graphe."
-    phrase: "Les dépendances forment une liste plate"
+    phrase: "Lire seulement les dépendances directes : chacune en amène d'autres."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ mvn dependency:tree # affiche le graphe des dépendances
 
 ## Pièges courants
 
-- Les dépendances forment une liste plate
-- Un graphe ne peut pas avoir de boucle
+- Lire seulement les dépendances directes : chacune en amène d'autres.
+- Créer une boucle entre deux beans : le démarrage échoue.
 
 ## À retenir
 

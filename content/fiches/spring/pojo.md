@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un POJO doit hériter d'une classe de Spring."
     reponse: faux
     explication: "Un POJO n'impose aucun héritage de framework."
-    phrase: "Un POJO doit implémenter Serializable"
+    phrase: "Lui faire hériter d'une classe du framework : ce n'est plus un POJO."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public class Client {
 
 ## Pièges courants
 
-- Un POJO doit implémenter Serializable
-- Un bean Spring n'est jamais un POJO
+- Lui faire hériter d'une classe du framework : ce n'est plus un POJO.
+- Croire qu'un bean ne peut pas en être un : Spring gère très bien de simples classes.
 
 ## À retenir
 

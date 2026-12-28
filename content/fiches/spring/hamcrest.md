@@ -14,7 +14,7 @@ defis:
   - affirmation: "Hamcrest est un framework de conteneurs Docker."
     reponse: faux
     explication: "Hamcrest fournit des matchers pour les vérifications."
-    phrase: "Hamcrest remplace JUnit"
+    phrase: "Croire qu'il remplace JUnit : il ne fournit que des vérifications lisibles."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ void nomContient() {
 
 ## Pièges courants
 
-- Hamcrest remplace JUnit
-- Un matcher Hamcrest ne peut pas être personnalisé
+- Croire qu'il remplace JUnit : il ne fournit que des vérifications lisibles.
+- Mélanger Hamcrest et AssertJ : deux styles pour le même besoin.
 
 ## À retenir
 

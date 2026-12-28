@@ -14,7 +14,7 @@ defis:
   - affirmation: "La JVM est aussi rapide dès la première requête."
     reponse: faux
     explication: "Elle compile les méthodes fréquentes au fil de l'exécution."
-    phrase: "Les premières requêtes lentes signalent toujours un bug"
+    phrase: "Le JIT compile le code fréquent au fil de l'exécution"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ java -XX:+PrintCompilation -jar app.jar
 
 ## Pièges courants
 
-- Les premières requêtes lentes signalent toujours un bug
-- Le warm-up se fait à la compilation du projet
+- Prendre les premières requêtes lentes pour un bug : la JVM n'a pas encore optimisé le code.
+- Envoyer tout le trafic dès le démarrage : mieux vaut monter peu à peu.
 
 ## À retenir
 

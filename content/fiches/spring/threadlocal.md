@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une ThreadLocal est visible par tous les threads de l'application."
     reponse: faux
     explication: "Chaque fil ne voit que sa propre copie."
-    phrase: "Une ThreadLocal est partagée entre tous les threads"
+    phrase: "Croire que tous les threads la partagent : chacun a sa valeur."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ void demo() { ID.set("req-42"); }
 
 ## Pièges courants
 
-- Une ThreadLocal est partagée entre tous les threads
-- Elle se nettoie toute seule
+- Croire que tous les threads la partagent : chacun a sa valeur.
+- Oublier `remove()` : dans un pool, le thread garde l'ancienne valeur.
 
 ## À retenir
 

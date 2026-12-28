@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un System.nanoTime suffit toujours pour mesurer du Java."
     reponse: faux
     explication: "Le JIT peut fausser la mesure."
-    phrase: "Un benchmark simple avec System.nanoTime suffit"
+    phrase: "Mesurer avec un simple `System.nanoTime()` : la chauffe de la JVM fausse le résultat."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public long mesurer(Blackhole bh) {
 
 ## Pièges courants
 
-- Un benchmark simple avec System.nanoTime suffit
-- Le JIT n'affecte pas les mesures
+- Mesurer avec un simple `System.nanoTime()` : la chauffe de la JVM fausse le résultat.
+- Ne pas utiliser le résultat calculé : le JIT peut supprimer le code mesuré.
 
 ## À retenir
 

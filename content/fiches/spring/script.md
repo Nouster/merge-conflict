@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un script doit toujours être compilé avant d'être lancé."
     reponse: faux
     explication: "Un script est interprété directement par son interpréteur."
-    phrase: "Un script doit être compilé avant exécution"
+    phrase: "Croire qu'il faut le compiler : l'interpréteur le lit directement."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ mvn package
 
 ## Pièges courants
 
-- Un script doit être compilé avant exécution
-- Le shebang est un commentaire sans effet
+- Croire qu'il faut le compiler : l'interpréteur le lit directement.
+- Oublier le shebang ou le droit d'exécution : le fichier ne se lance pas seul.
 
 ## À retenir
 

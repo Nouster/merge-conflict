@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le préfixe est une valeur stockée dans la base."
     reponse: faux
     explication: "C'est une partie du nom des clés de configuration."
-    phrase: "Le préfixe est une valeur, pas une partie de clé"
+    phrase: "Les confondre avec les valeurs : ils commencent la clé, comme `spring.datasource`."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ app:
 
 ## Pièges courants
 
-- Le préfixe est une valeur, pas une partie de clé
-- Il faut le répéter dans chaque champ
+- Les confondre avec les valeurs : ils commencent la clé, comme `spring.datasource`.
+- Les répéter dans chaque champ : l'annotation les donne une fois pour toute la classe.
 
 ## À retenir
 

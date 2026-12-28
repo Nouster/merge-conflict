@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un Flux ne peut contenir qu'un seul élément."
     reponse: faux
     explication: "Flux peut en contenir plusieurs, c'est Mono qui en a au plus un."
-    phrase: "Un Flux renvoie toujours exactement un élément"
+    phrase: "Confondre `Mono` et `Flux` : le premier donne au plus un élément, le second zéro à plusieurs."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public void exemples() {
 
 ## Pièges courants
 
-- Un Flux renvoie toujours exactement un élément
-- Mono et Flux bloquent le thread jusqu'à la fin
+- Confondre `Mono` et `Flux` : le premier donne au plus un élément, le second zéro à plusieurs.
+- Oublier de s'abonner : rien ne s'exécute.
 
 ## À retenir
 

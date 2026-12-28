@@ -14,7 +14,7 @@ defis:
   - affirmation: "@Override est nécessaire pour que la méthode soit appelée."
     reponse: faux
     explication: "Une méthode redéfinie est appelée sans cette annotation : elle ne sert qu'à la vérification."
-    phrase: "@Override crée la méthode"
+    phrase: "Croire que `@Override` crée la méthode : elle demande seulement au compilateur de vérifier."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public String toString() {
 
 ## Pièges courants
 
-- @Override crée la méthode
-- Une faute de frappe sans @Override passe inaperçue
+- Croire que `@Override` crée la méthode : elle demande seulement au compilateur de vérifier.
+- L'oublier : une faute de frappe crée une autre méthode, sans erreur.
 
 ## À retenir
 

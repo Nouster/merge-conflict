@@ -14,7 +14,7 @@ defis:
   - affirmation: "CDS accélère le calcul des méthodes longues."
     reponse: faux
     explication: "Son effet porte sur le chargement des classes."
-    phrase: "CDS rend le code plus rapide à l'exécution"
+    phrase: "En attendre un code plus rapide : CDS accélère surtout le démarrage."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ java -XX:SharedArchiveFile=app.jsa -jar app.jar # lancements suivants
 
 ## Pièges courants
 
-- CDS rend le code plus rapide à l'exécution
-- Il faut recompiler l'application
+- En attendre un code plus rapide : CDS accélère surtout le démarrage.
+- Garder l'archive après un changement de JDK ou de classpath : elle n'est plus utilisable.
 
 ## À retenir
 

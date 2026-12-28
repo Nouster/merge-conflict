@@ -14,7 +14,7 @@ defis:
   - affirmation: "La phase deploy démarre l'application sur le serveur."
     reponse: faux
     explication: "Elle publie l'artefact, elle ne l'exécute pas."
-    phrase: "deploy lance l'application sur le serveur"
+    phrase: "Croire que `deploy` lance l'application : il publie l'artefact dans un dépôt."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ mvn clean deploy
 
 ## Pièges courants
 
-- deploy lance l'application sur le serveur
-- deploy n'exécute pas les tests
+- Croire que `deploy` lance l'application : il publie l'artefact dans un dépôt.
+- Oublier que les phases d'avant s'exécutent : un test en échec bloque la publication.
 
 ## À retenir
 

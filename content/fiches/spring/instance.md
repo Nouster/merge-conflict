@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une classe ne peut produire qu'une seule instance."
     reponse: faux
     explication: "Une classe peut en produire autant qu'on veut."
-    phrase: "Une instance est une classe"
+    phrase: "Confondre instance et classe : l'instance est un objet créé d'après la classe."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ private Chat chat = new Chat(); // une instance de Chat
 
 ## Pièges courants
 
-- Une instance est une classe
-- Une classe ne peut avoir qu'une instance
+- Confondre instance et classe : l'instance est un objet créé d'après la classe.
+- Croire qu'il n'y en a qu'une : chaque `new` en crée une autre.
 
 ## À retenir
 

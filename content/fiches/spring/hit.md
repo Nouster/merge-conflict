@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un cache hit garantit que la donnée n'est pas périmée."
     reponse: faux
     explication: "Il peut rester une valeur périmée dans le cache."
-    phrase: "Un hit signifie que la donnée est à jour"
+    phrase: "Croire que la donnée est à jour : le cache peut contenir une ancienne valeur."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ DEBUG c.e.Cache : cache HIT for key user:42
 
 ## Pièges courants
 
-- Un hit signifie que la donnée est à jour
-- Un hit coûte aussi cher qu'un appel à la base
+- Croire que la donnée est à jour : le cache peut contenir une ancienne valeur.
+- Viser 100 % de hits : garder les données trop longtemps les rend périmées.
 
 ## À retenir
 

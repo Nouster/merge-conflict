@@ -14,7 +14,7 @@ defis:
   - affirmation: "Spring Boot ne peut pas démarrer de serveur web."
     reponse: faux
     explication: "Il embarque un serveur comme Tomcat par défaut."
-    phrase: "Spring Boot remplace Spring."
+    phrase: "Croire que Spring Boot remplace Spring : il le configure."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ java -jar demo.jar
 
 ## Pièges courants
 
-- Spring Boot remplace Spring.
-- Spring Boot exige toujours un fichier XML.
+- Croire que Spring Boot remplace Spring : il le configure.
+- Chercher un fichier XML à remplir : Boot s'en passe.
 
 ## À retenir
 

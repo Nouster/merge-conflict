@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le conteneur crée les objets en dehors de Spring."
     reponse: faux
     explication: "C'est Spring qui les crée et les relie."
-    phrase: "Le conteneur est une base de données."
+    phrase: "Le confondre avec un conteneur Docker : ici, c'est l'objet Spring qui crée et relie les beans."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class Demo {
 
 ## Pièges courants
 
-- Le conteneur est une base de données.
-- Le conteneur n'existe que dans les tests.
+- Le confondre avec un conteneur Docker : ici, c'est l'objet Spring qui crée et relie les beans.
+- Croire qu'il ne sert qu'aux tests : il vit tant que l'application tourne.
 
 ## À retenir
 

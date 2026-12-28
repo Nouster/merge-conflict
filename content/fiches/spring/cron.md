@@ -14,7 +14,7 @@ defis:
   - affirmation: "Spring cron commence par l'année, comme dans Quartz."
     reponse: faux
     explication: "C'est le champ des secondes qui vient en premier."
-    phrase: "cron commence par l'année"
+    phrase: "Oublier les secondes : dans Spring, elles sont le premier des six champs."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ void rapport() { }
 
 ## Pièges courants
 
-- cron commence par l'année
-- cron compte les minutes en premier
+- Oublier les secondes : dans Spring, elles sont le premier des six champs.
+- Copier une expression Linux : elle n'a que cinq champs et commence par les minutes.
 
 ## À retenir
 

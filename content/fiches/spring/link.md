@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un lien entre deux tables duplique toujours les lignes."
     reponse: faux
     explication: "La clé étrangère référence la ligne sans la copier."
-    phrase: "Un lien copie l'objet lié"
+    phrase: "Un lien relie deux entités"
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ private Adresse adresse; // lien vers une autre entité
 
 ## Pièges courants
 
-- Un lien copie l'objet lié
-- Un lien n'existe qu'en base
+- Croire que l'objet lié est copié : seule une référence est gardée.
+- Supprimer un parent encore lié : la base refuse à cause de la clé étrangère.
 
 ## À retenir
 

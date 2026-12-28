@@ -14,7 +14,7 @@ defis:
   - affirmation: "PATCH remplace entièrement la ressource côté serveur."
     reponse: faux
     explication: "Le remplacement complet est le rôle de PUT."
-    phrase: "PATCH remplace toute la ressource"
+    phrase: "Le confondre avec `PUT` : `PATCH` n'envoie que ce qui change."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ curl -X PATCH http://localhost:8080/chats/3 -d '{"nom":"Tom"}' # un seul champ
 
 ## Pièges courants
 
-- PATCH remplace toute la ressource
-- PATCH est identique à GET
+- Le confondre avec `PUT` : `PATCH` n'envoie que ce qui change.
+- Traiter un champ absent comme `null` : on efface une donnée sans le vouloir.
 
 ## À retenir
 

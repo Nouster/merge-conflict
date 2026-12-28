@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un goal est forcément une étape du cycle de vie."
     reponse: faux
     explication: "Les étapes regroupent des goals, pas l'inverse."
-    phrase: "Un goal est une étape du cycle"
+    phrase: "Confondre goal et phase : la phase est une étape du cycle, le goal une tâche d'un plugin."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ mvn spring-boot:run
 
 ## Pièges courants
 
-- Un goal est une étape du cycle
-- Un goal s'appelle toujours avec le cycle complet
+- Confondre goal et phase : la phase est une étape du cycle, le goal une tâche d'un plugin.
+- Croire qu'il faut tout le cycle : `mvn spring-boot:run` appelle un goal directement.
 
 ## À retenir
 

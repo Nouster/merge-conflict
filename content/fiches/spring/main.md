@@ -14,7 +14,7 @@ defis:
   - affirmation: "La JVM peut démarrer un programme sans méthode main."
     reponse: faux
     explication: "La JVM cherche une méthode main pour démarrer un programme classique."
-    phrase: "main peut porter un autre nom"
+    phrase: "La renommer : Java cherche une méthode nommée `main`."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public static void main(String[] args) {
 
 ## Pièges courants
 
-- main peut porter un autre nom
-- main doit être une méthode d'instance
+- La renommer : Java cherche une méthode nommée `main`.
+- Oublier `static` : la plupart des versions de Java ne la trouvent pas.
 
 ## À retenir
 

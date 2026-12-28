@@ -14,7 +14,7 @@ defis:
   - affirmation: "Jackson ne peut pas convertir un objet Java en JSON."
     reponse: faux
     explication: "C'est justement sa fonction de sérialisation."
-    phrase: "Jackson est un framework web"
+    phrase: "Le prendre pour un framework web : il convertit seulement entre Java et JSON."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ private String nomChat;
 
 ## Pièges courants
 
-- Jackson est un framework web
-- Jackson ne sait pas lire le JSON
+- Le prendre pour un framework web : il convertit seulement entre Java et JSON.
+- Oublier les getters : le champ n'apparaît pas dans le JSON.
 
 ## À retenir
 

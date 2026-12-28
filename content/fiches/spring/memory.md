@@ -14,7 +14,7 @@ defis:
   - affirmation: "maxmemory limite la taille du fichier de sauvegarde sur disque."
     reponse: faux
     explication: "Cette directive concerne la mémoire vive."
-    phrase: "maxmemory limite le disque"
+    phrase: "Croire que `maxmemory` limite le disque : il ne concerne que la mémoire."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ maxmemory-policy allkeys-lru
 
 ## Pièges courants
 
-- maxmemory limite le disque
-- Sans maxmemory, Redis se règle tout seul
+- Croire que `maxmemory` limite le disque : il ne concerne que la mémoire.
+- Oublier la politique d'éviction : une fois plein, Redis peut refuser les écritures.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une lecture fantôme est une ligne modifiée par une autre transaction."
     reponse: faux
     explication: "Ici ce sont de nouvelles lignes qui apparaissent."
-    phrase: "Concerne seulement les lignes modifiées"
+    phrase: "La confondre avec la lecture non répétable : ici, des lignes apparaissent, elles ne changent pas."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ SELECT COUNT(*) FROM commande WHERE statut = 'NEW'; -- résultat différent
 
 ## Pièges courants
 
-- Concerne seulement les lignes modifiées
-- SERIALIZABLE n'est jamais utile
+- La confondre avec la lecture non répétable : ici, des lignes apparaissent, elles ne changent pas.
+- Passer en `SERIALIZABLE` par réflexe : les transactions attendent ou échouent plus souvent.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un champ created est mis à jour à chaque modification."
     reponse: faux
     explication: "Il est posé une fois ; le champ de modification suit les changements."
-    phrase: "Le champ created se met à jour à chaque modification."
+    phrase: "Le confondre avec la date de modification : il ne change plus après la création."
 ---
 
 ## Définition
@@ -38,8 +38,8 @@ public class Commande {
 
 ## Pièges courants
 
-- Le champ created se met à jour à chaque modification.
-- Il faut le remplir à la main.
+- Le confondre avec la date de modification : il ne change plus après la création.
+- Le remplir à la main : l'audit de Spring Data s'en charge.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "@NotNull refuse une chaîne vide."
     reponse: faux
     explication: "Pour cela, il faut @NotBlank."
-    phrase: "@NotNull refuse les chaînes vides."
+    phrase: "Croire que `@NotNull` refuse une chaîne vide : c'est le rôle de `@NotBlank`."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public class Inscription {
 
 ## Pièges courants
 
-- @NotNull refuse les chaînes vides.
-- @NotNull vérifie la longueur du texte.
+- Croire que `@NotNull` refuse une chaîne vide : c'est le rôle de `@NotBlank`.
+- S'en servir pour la longueur : il faut `@Size`.
 
 ## À retenir
 

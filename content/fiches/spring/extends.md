@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une classe peut étendre plusieurs classes parentes en Java."
     reponse: faux
     explication: "Java n'autorise qu'un seul parent de classe."
-    phrase: "extends sert à implémenter une interface"
+    phrase: "Vouloir hériter de deux classes : Java n'en accepte qu'une."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ interface UserRepository extends JpaRepository<User, Long> {
 
 ## Pièges courants
 
-- extends sert à implémenter une interface
-- Une classe peut hériter de plusieurs classes
+- Le confondre avec `implements` : `extends` hérite d'une classe.
+- Vouloir hériter de deux classes : Java n'en accepte qu'une.
 
 ## À retenir
 

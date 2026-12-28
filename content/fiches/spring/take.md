@@ -14,7 +14,7 @@ defis:
   - affirmation: "take(3) garde les trois derniers éléments du flux."
     reponse: faux
     explication: "C'est un opérateur qui prend le début du flux."
-    phrase: "take(3) garde les trois derniers éléments"
+    phrase: "Croire que `take(3)` garde les derniers : il garde les premiers."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo() {
 
 ## Pièges courants
 
-- take(3) garde les trois derniers éléments
-- take(3) laisse la source tourner sans fin
+- Croire que `take(3)` garde les derniers : il garde les premiers.
+- Oublier qu'il arrête la source : elle est annulée après le troisième élément.
 
 ## À retenir
 

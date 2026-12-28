@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le design d'un code se décide toujours après son écriture."
     reponse: faux
     explication: "Il précède en principe l'implémentation."
-    phrase: "Le design se fait après le code"
+    phrase: "Croire qu'un bon design évite tout refactoring : le besoin change, le code aussi."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public class PagePanier {
 
 ## Pièges courants
 
-- Le design se fait après le code
-- Un bon design évite tout refactoring
+- Tout concevoir après coup : corriger la structure coûte plus cher.
+- Croire qu'un bon design évite tout refactoring : le besoin change, le code aussi.
 
 ## À retenir
 

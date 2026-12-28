@@ -14,7 +14,7 @@ defis:
   - affirmation: "Grafana collecte les métriques directement sur les applications."
     reponse: faux
     explication: "Il lit une source déjà alimentée, comme Prometheus."
-    phrase: "Grafana stocke lui-même les métriques"
+    phrase: "Croire qu'il collecte les métriques : il affiche celles d'une source, comme Prometheus."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ datasources:
 
 ## Pièges courants
 
-- Grafana stocke lui-même les métriques
-- Un tableau de bord n'a pas besoin de source
+- Croire qu'il collecte les métriques : il affiche celles d'une source, comme Prometheus.
+- Oublier de déclarer la source : le tableau de bord reste vide.
 
 ## À retenir
 

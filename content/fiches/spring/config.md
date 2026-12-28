@@ -14,7 +14,7 @@ defis:
   - affirmation: "La configuration Spring Boot ne peut être écrite qu'en XML."
     reponse: faux
     explication: "Elle peut aussi être écrite en properties ou en YAML."
-    phrase: "La configuration est compilée dans le JAR"
+    phrase: "Chercher du XML : Boot lit `application.properties` ou `application.yml`."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ app:
 
 ## Pièges courants
 
-- La configuration est compilée dans le JAR
-- La configuration est toujours en XML
+- Croire la configuration figée dans le jar : on peut la remplacer de l'extérieur.
+- Chercher du XML : Boot lit `application.properties` ou `application.yml`.
 
 ## À retenir
 

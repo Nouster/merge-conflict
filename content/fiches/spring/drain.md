@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un arrêt immédiat termine proprement toutes les requêtes."
     reponse: faux
     explication: "Il coupe les requêtes en cours."
-    phrase: "L'arrêt graceful coupe les requêtes en cours"
+    phrase: "Couper d'un coup : les requêtes en cours échouent."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ spring.lifecycle.timeout-per-shutdown-phase=30s
 
 ## Pièges courants
 
-- L'arrêt graceful coupe les requêtes en cours
-- Le délai d'attente n'a pas d'importance
+- Couper d'un coup : les requêtes en cours échouent.
+- Fixer un délai trop court : les requêtes longues sont coupées quand même.
 
 ## À retenir
 

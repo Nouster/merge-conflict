@@ -14,7 +14,7 @@ defis:
   - affirmation: "mvn clean supprime le fichier pom.xml."
     reponse: faux
     explication: "Le pom.xml est une source et reste en place."
-    phrase: "clean corrige le code source."
+    phrase: "Croire que `clean` touche au code source : il ne supprime que `target`."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ mvn clean package
 
 ## Pièges courants
 
-- clean corrige le code source.
-- clean supprime les fichiers sources.
+- Croire que `clean` touche au code source : il ne supprime que `target`.
+- Le lancer à chaque fois par réflexe : tout est recompilé, le build est plus long.
 
 ## À retenir
 

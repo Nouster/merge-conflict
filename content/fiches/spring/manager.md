@@ -14,7 +14,7 @@ defis:
   - affirmation: "L'EntityManager n'a aucun lien avec JPA."
     reponse: faux
     explication: "C'est l'interface centrale de JPA."
-    phrase: "L'EntityManager se crée à la main avec new."
+    phrase: "Le créer avec `new` : il s'injecte."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public class ClientDao {
 
 ## Pièges courants
 
-- L'EntityManager se crée à la main avec new.
-- Il ne sert qu'aux requêtes de lecture.
+- Le créer avec `new` : il s'injecte.
+- Le réserver aux lectures : il enregistre et supprime aussi.
 
 ## À retenir
 

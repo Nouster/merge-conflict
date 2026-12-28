@@ -14,7 +14,7 @@ defis:
   - affirmation: "La signature d'un JWT chiffre son contenu."
     reponse: faux
     explication: "Elle garantit l'intégrité, pas la confidentialité."
-    phrase: "Le contenu du JWT est secret grâce à la signature"
+    phrase: "Garantit l'intégrité"
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ eyJhbGciOi.eyJzdWIiOiJhZGEifQ.dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
 
 ## Pièges courants
 
-- Le contenu du JWT est secret grâce à la signature
-- Une signature protège contre la lecture
+- Croire qu'elle cache le contenu : elle prouve seulement qu'il n'a pas changé.
+- Lire le jeton sans la vérifier : n'importe qui peut en fabriquer un.
 
 ## À retenir
 

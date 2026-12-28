@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une variable d'environnement ne peut jamais être utilisée par Spring."
     reponse: faux
     explication: "Spring les lit comme source de réglages."
-    phrase: "Une variable env est un fichier"
+    phrase: "Confondre la variable et le fichier `.env` : le fichier sert seulement à la définir."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ export SPRING_PROFILES_ACTIVE=prod # lue au démarrage
 
 ## Pièges courants
 
-- Une variable env est un fichier
-- Elle se modifie pendant l'exécution
+- Confondre la variable et le fichier `.env` : le fichier sert seulement à la définir.
+- La changer pendant l'exécution : le programme garde la valeur lue au départ.
 
 ## À retenir
 

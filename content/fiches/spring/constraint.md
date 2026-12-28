@@ -14,7 +14,7 @@ defis:
   - affirmation: "@Constraint valide les champs sans classe de validateur."
     reponse: faux
     explication: "Il faut toujours fournir un validateur via validatedBy."
-    phrase: "@Constraint est une annotation de validation prête à l'emploi"
+    phrase: "validatedBy indique la classe de vérification"
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public @interface CodeValide {
 
 ## Pièges courants
 
-- @Constraint est une annotation de validation prête à l'emploi
-- Elle fonctionne sans annotation de contrainte
+- La poser seule sur un champ : elle sert à créer sa propre annotation.
+- Oublier `validatedBy` : sans validateur, la règle ne vérifie rien.
 
 ## À retenir
 

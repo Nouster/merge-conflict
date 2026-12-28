@@ -14,7 +14,7 @@ defis:
   - affirmation: "L'origine d'une requête comprend obligatoirement le chemin complet."
     reponse: faux
     explication: "Elle se limite au schéma, à l'hôte et au port."
-    phrase: "L'origine inclut le chemin"
+    phrase: "Y inclure le chemin : l'origine se limite au protocole, à l'hôte et au port."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ spring.web.cors.allowed-origins=https://exemple.com # origine autorisée
 
 ## Pièges courants
 
-- L'origine inclut le chemin
-- L'origine ne sert à rien
+- Y inclure le chemin : l'origine se limite au protocole, à l'hôte et au port.
+- Oublier le port : `localhost:3000` et `localhost:8080` sont deux origines.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un code 4xx indique une erreur du serveur."
     reponse: faux
     explication: "4xx désigne une erreur du client."
-    phrase: "Un 404 signifie que le serveur est en panne."
+    phrase: "Renvoyer 200 pour une erreur : le client croit que tout va bien."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ Content-Type: application/json
 
 ## Pièges courants
 
-- Un 404 signifie que le serveur est en panne.
-- Un 200 signifie que l'appel a échoué.
+- Lire un 404 comme une panne : le serveur répond, mais la ressource n'existe pas.
+- Renvoyer 200 pour une erreur : le client croit que tout va bien.
 
 ## À retenir
 

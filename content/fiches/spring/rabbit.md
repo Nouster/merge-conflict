@@ -14,7 +14,7 @@ defis:
   - affirmation: "RabbitMQ n'a pas de notion de file d'attente."
     reponse: faux
     explication: "Les files sont au cœur de son fonctionnement."
-    phrase: "RabbitMQ n'utilise pas de file"
+    phrase: "Le confondre avec Kafka : ici, un message lu et confirmé quitte la file."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ spring.rabbitmq.port=5672
 
 ## Pièges courants
 
-- RabbitMQ n'utilise pas de file
-- RabbitMQ ne fonctionne qu'avec Spring
+- Le confondre avec Kafka : ici, un message lu et confirmé quitte la file.
+- Croire qu'il exige Spring : il a des clients pour de nombreux langages.
 
 ## À retenir
 

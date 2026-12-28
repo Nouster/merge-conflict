@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le TTL ne supprime jamais une entrée."
     reponse: faux
     explication: "Il provoque l'expiration automatique."
-    phrase: "Le TTL supprime la base de données"
+    phrase: "Expiration automatique"
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ SET session:42 "actif" EX 60   # expire après 60 secondes
 
 ## Pièges courants
 
-- Le TTL supprime la base de données
-- Une clé avec TTL ne peut jamais être lue
+- Croire que tout le cache est vidé : chaque clé expire à son tour.
+- Donner le même TTL à toutes les clés : elles expirent ensemble et la base encaisse tout.
 
 ## À retenir
 

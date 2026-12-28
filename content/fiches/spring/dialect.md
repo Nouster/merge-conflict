@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le dialecte est le même pour tous les moteurs SQL."
     reponse: faux
     explication: "Chaque moteur a ses particularités."
-    phrase: "Un dialecte remplace le SQL par un autre langage."
+    phrase: "Croire qu'il remplace le SQL : il l'adapte au moteur utilisé."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ spring.jpa.database=mysql
 
 ## Pièges courants
 
-- Un dialecte remplace le SQL par un autre langage.
-- Le dialecte est inutile avec JPA.
+- Croire qu'il remplace le SQL : il l'adapte au moteur utilisé.
+- Le fixer à la main sans raison : Hibernate le devine d'après la base.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Chaque étape Maven est indépendante des autres."
     reponse: faux
     explication: "Une étape déclenche celles qui la précèdent."
-    phrase: "Lancer package ne compile pas le code"
+    phrase: "Une étape déclenche les précédentes"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ mvn package
 
 ## Pièges courants
 
-- Lancer package ne compile pas le code
-- Chaque étape est indépendante des autres
+- Lancer `compile` puis `package` : le second fait déjà le premier.
+- Croire que `package` installe : il faut `install` pour le dépôt local.
 
 ## À retenir
 

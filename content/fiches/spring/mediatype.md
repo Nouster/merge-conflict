@@ -14,7 +14,7 @@ defis:
   - affirmation: "MediaType sert à définir une table de base de données."
     reponse: faux
     explication: "Il décrit des formats de contenu."
-    phrase: "MediaType est une classe de base de données"
+    phrase: "Type MIME = format du contenu"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ public List<User> users() { return List.of(); }
 
 ## Pièges courants
 
-- MediaType est une classe de base de données
-- application/json désigne une image
+- Se tromper de type : `application/json` pour du JSON, `image/png` pour une image.
+- Écrire le texte à la main : `MediaType.APPLICATION_JSON` évite les fautes.
 
 ## À retenir
 

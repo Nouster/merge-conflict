@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un broker est une base relationnelle pour les requêtes SQL."
     reponse: faux
     explication: "C'est un intermédiaire de messages."
-    phrase: "Le broker lit les messages à la place des consommateurs"
+    phrase: "S'en servir comme d'une base de données : il transporte des messages, il ne remplace pas le stockage."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ spring.activemq.broker-url=tcp://localhost:61616 # adresse du broker
 
 ## Pièges courants
 
-- Le broker lit les messages à la place des consommateurs
-- Le broker est une base de données
+- Croire qu'il traite les messages : il les reçoit et les distribue, les consommateurs les traitent.
+- S'en servir comme d'une base de données : il transporte des messages, il ne remplace pas le stockage.
 
 ## À retenir
 

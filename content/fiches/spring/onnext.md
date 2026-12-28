@@ -14,7 +14,7 @@ defis:
   - affirmation: "onNext est appelée une seule fois, à la fin du flux."
     reponse: faux
     explication: "C'est onComplete qui marque la fin."
-    phrase: "onNext n'est appelée qu'une seule fois"
+    phrase: "Croire qu'elle n'est appelée qu'une fois : elle l'est pour chaque élément."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public void onNext(String valeur) {
 
 ## Pièges courants
 
-- onNext n'est appelée qu'une seule fois
-- onNext peut lever une exception sans conséquence
+- Croire qu'elle n'est appelée qu'une fois : elle l'est pour chaque élément.
+- Y faire un appel bloquant : tout le flux attend.
 
 ## À retenir
 

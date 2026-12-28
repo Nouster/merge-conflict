@@ -14,7 +14,7 @@ defis:
   - affirmation: "En YAML, l'indentation est purement décorative."
     reponse: faux
     explication: "Elle définit la structure, donc elle compte."
-    phrase: "Une tabulation suffit pour indenter en YAML."
+    phrase: "Utiliser une tabulation : YAML n'accepte que les espaces."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ server:
 
 ## Pièges courants
 
-- Une tabulation suffit pour indenter en YAML.
-- L'indentation n'a aucune importance en YAML.
+- Utiliser une tabulation : YAML n'accepte que les espaces.
+- Décaler une ligne d'un espace : elle change de parent ou le fichier est refusé.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "ArgumentCaptor modifie les arguments avant l'appel."
     reponse: faux
     explication: "Il se contente de les capturer pour inspection."
-    phrase: "Un captor remplace le mock"
+    phrase: "Lire l'argument avant l'appel : rien n'a encore été capturé."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ ArgumentCaptor<Client> capteur; // récupère le Client passé
 
 ## Pièges courants
 
-- Un captor remplace le mock
-- On peut lire l'argument avant l'appel
+- Croire qu'il remplace le mock : il récupère l'argument reçu par le mock.
+- Lire l'argument avant l'appel : rien n'a encore été capturé.
 
 ## À retenir
 

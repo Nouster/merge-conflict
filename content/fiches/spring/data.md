@@ -14,7 +14,7 @@ defis:
   - affirmation: "Spring Data remplace le besoin d'une base de données."
     reponse: faux
     explication: "Il permet d'accéder à une base, sans la remplacer."
-    phrase: "Les données sont toujours des fichiers texte"
+    phrase: "Croire que Spring Data est une base de données : il aide à y accéder."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public interface ChatRepository extends JpaRepository<Chat, Long> {
 
 ## Pièges courants
 
-- Les données sont toujours des fichiers texte
-- Spring Data remplace toute base
+- Croire que Spring Data est une base de données : il aide à y accéder.
+- Faire confiance à une donnée reçue sans la vérifier.
 
 ## À retenir
 

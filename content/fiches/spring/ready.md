@@ -14,7 +14,7 @@ defis:
   - affirmation: "ApplicationReadyEvent est publié à chaque requête HTTP."
     reponse: faux
     explication: "Il n'est publié qu'une fois, au démarrage."
-    phrase: "Cet événement est publié avant les beans"
+    phrase: "Croire qu'il revient à chaque requête : il est publié une fois par démarrage."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public void prete() {
 
 ## Pièges courants
 
-- Cet événement est publié avant les beans
-- Il se déclenche à chaque requête HTTP
+- Le confondre avec `ApplicationStartedEvent` : `ready` vient après les runners.
+- Croire qu'il revient à chaque requête : il est publié une fois par démarrage.
 
 ## À retenir
 

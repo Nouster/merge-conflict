@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une bibliothèque doit être copiée à la main dans le code source."
     reponse: faux
     explication: "Maven la récupère automatiquement à partir de sa déclaration."
-    phrase: "Une bibliothèque se copie dans les sources"
+    phrase: "Copier ses sources dans le projet : on la déclare plutôt en dépendance."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ Comme un kit d'outils qu'on emprunte pour un chantier précis.
 
 ## Pièges courants
 
-- Une bibliothèque se copie dans les sources
-- Une bibliothèque n'a pas de version
+- Copier ses sources dans le projet : on la déclare plutôt en dépendance.
+- Oublier sa version : une mise à jour peut casser le code.
 
 ## À retenir
 

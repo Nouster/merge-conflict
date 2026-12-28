@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une base embarquée tourne sur un serveur séparé."
     reponse: faux
     explication: "Elle tourne dans le même processus que l'application."
-    phrase: "Une base H2 en mémoire garde ses données après l'arrêt."
+    phrase: "S'y fier pour tester : son SQL diffère parfois de celui de la vraie base."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ spring.datasource.url=jdbc:h2:mem:testdb
 
 ## Pièges courants
 
-- Une base H2 en mémoire garde ses données après l'arrêt.
-- Une base embarquée exige un serveur séparé.
+- Croire que H2 en mémoire garde ses données : elles disparaissent à l'arrêt.
+- S'y fier pour tester : son SQL diffère parfois de celui de la vraie base.
 
 ## À retenir
 

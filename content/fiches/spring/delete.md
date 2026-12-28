@@ -14,7 +14,7 @@ defis:
   - affirmation: "DELETE sert à modifier une ressource existante."
     reponse: faux
     explication: "Ce sont PATCH ou PUT qui modifient une ressource."
-    phrase: "Il renvoie toujours un corps de réponse"
+    phrase: "S'en servir pour retirer un seul champ : `DELETE` supprime la ressource, `PATCH` la modifie."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public void supprimer(@PathVariable long id) {
 
 ## Pièges courants
 
-- Il renvoie toujours un corps de réponse
-- Il sert à modifier une partie de la ressource
+- Attendre un corps dans la réponse : elle est souvent vide, avec un code 204.
+- S'en servir pour retirer un seul champ : `DELETE` supprime la ressource, `PATCH` la modifie.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Java ignore les types à la compilation."
     reponse: faux
     explication: "Java est fortement typé et vérifie les types à la compilation."
-    phrase: "Un type est une valeur"
+    phrase: "Le compilateur les vérifie"
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public <T> T premier(java.util.List<T> items) {
 
 ## Pièges courants
 
-- Un type est une valeur
-- Java n'a aucun typage
+- Le confondre avec la valeur : dans `int x = 5`, le type est `int`.
+- Ranger un `double` dans un `int` : le compilateur demande une conversion.
 
 ## À retenir
 

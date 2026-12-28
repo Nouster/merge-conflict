@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le setup est une étape de production qui n'existe qu'en ligne."
     reponse: faux
     explication: "Le setup est une préparation locale faite avant le développement."
-    phrase: "Le setup se fait une seule fois pour toutes"
+    phrase: "Le setup prépare le terrain"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ mvn archetype:generate -DgroupId=com.demo
 
 ## Pièges courants
 
-- Le setup se fait une seule fois pour toutes
-- Un projet généré n'a plus besoin de configuration
+- Le garder dans sa tête : sans README, le suivant ne sait pas lancer le projet.
+- Croire un projet généré déjà prêt : il faut encore régler la base et les secrets.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une classe est toujours une instance d'elle-même."
     reponse: faux
     explication: "La classe est le modèle ; ses instances sont des objets."
-    phrase: "Une classe et un objet sont la même chose."
+    phrase: "Confondre classe et objet : la classe est le modèle, l'objet en est un exemplaire."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public class Serveur {
 
 ## Pièges courants
 
-- Une classe et un objet sont la même chose.
-- Une classe n'existe qu'à l'exécution.
+- Confondre classe et objet : la classe est le modèle, l'objet en est un exemplaire.
+- Tout mettre dans une seule classe : elle devient dure à lire et à tester.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "kubectl scale modifie le code source de l'application."
     reponse: faux
     explication: "Il change seulement le nombre de répliques."
-    phrase: "Scale modifie le code de l'application"
+    phrase: "Répliques = instances"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ kubectl get deployment app
 
 ## Pièges courants
 
-- Scale modifie le code de l'application
-- Scale supprime les anciennes versions
+- Garder un état en mémoire : chaque copie a le sien.
+- Ajouter des copies sans regarder la base : elle peut devenir le point lent.
 
 ## À retenir
 

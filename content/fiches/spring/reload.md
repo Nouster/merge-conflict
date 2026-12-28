@@ -14,7 +14,7 @@ defis:
   - affirmation: "refresh enregistre les modifications en base."
     reponse: faux
     explication: "Il fait le contraire : il lit depuis la base."
-    phrase: "refresh enregistre les modifications en base."
+    phrase: "Croire que `refresh` enregistre : il écrase au contraire les modifications en mémoire."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class ClientService {
 
 ## Pièges courants
 
-- refresh enregistre les modifications en base.
-- Une entité en mémoire est toujours à jour.
+- Croire que `refresh` enregistre : il écrase au contraire les modifications en mémoire.
+- Croire une entité toujours à jour : une autre transaction a pu changer la ligne.
 
 ## À retenir
 

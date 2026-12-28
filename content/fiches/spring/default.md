@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une valeur par défaut ne peut pas être remplacée."
     reponse: faux
     explication: "Elle peut toujours être surchargée par la configuration."
-    phrase: "La valeur par défaut doit toujours être écrite."
+    phrase: "Peut être surchargée"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ server.port=8080
 
 ## Pièges courants
 
-- La valeur par défaut doit toujours être écrite.
-- Une valeur par défaut ne peut jamais être changée.
+- La réécrire dans la configuration : c'est inutile si elle convient.
+- La croire figée : il suffit de donner une autre valeur.
 
 ## À retenir
 

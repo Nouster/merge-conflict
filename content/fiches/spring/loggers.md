@@ -14,7 +14,7 @@ defis:
   - affirmation: "Changer un niveau de log exige de redémarrer l'application."
     reponse: faux
     explication: "C'est justement ce que permet l'endpoint loggers."
-    phrase: "Il faut redémarrer pour appliquer le niveau"
+    phrase: "Redémarrer pour changer un niveau : Actuator le modifie à chaud."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ Content-Type: application/json
 
 ## Pièges courants
 
-- Il faut redémarrer pour appliquer le niveau
-- Le niveau ne concerne que la console
+- Redémarrer pour changer un niveau : Actuator le modifie à chaud.
+- Laisser cet endpoint ouvert à tous : n'importe qui changerait les niveaux.
 
 ## À retenir
 

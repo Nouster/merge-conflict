@@ -14,7 +14,7 @@ defis:
   - affirmation: "Exposer tous les endpoints Actuator est toujours recommandé."
     reponse: faux
     explication: "Il faut n'ouvrir que les endpoints utiles."
-    phrase: "Le monitoring remplace les tests"
+    phrase: "N'exposer que les endpoints utiles"
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ management:
 
 ## Pièges courants
 
-- Le monitoring remplace les tests
-- Exposer tous les endpoints est sans risque
+- Croire qu'il remplace les tests : il constate les problèmes en production.
+- Exposer tous les endpoints : certains révèlent des données sensibles.
 
 ## À retenir
 

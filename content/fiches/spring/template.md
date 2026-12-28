@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un template contient toutes les données de la base."
     reponse: faux
     explication: "Il ne contient que la structure et les emplacements."
-    phrase: "Un template est une page figée"
+    phrase: "Le confondre avec une page finie : ses emplacements sont remplis à l'exécution."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ Comme une lettre type où l'on remplace seulement le nom du destinataire.
 
 ## Pièges courants
 
-- Un template est une page figée
-- Un template contient les données
+- Le confondre avec une page finie : ses emplacements sont remplis à l'exécution.
+- Y mettre des calculs : il ne doit qu'afficher.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une image est modifiée par son conteneur en cours."
     reponse: faux
     explication: "L'image reste figée, le conteneur écrit dans sa couche."
-    phrase: "Une image contient toujours la base de données"
+    phrase: "Une image est figée, un conteneur en est une instance"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ mvn spring-boot:build-image
 
 ## Pièges courants
 
-- Une image contient toujours la base de données
-- Une image se modifie après sa création
+- Y mettre un mot de passe : quiconque a l'image peut le lire.
+- Vouloir modifier une image : on en construit une nouvelle.
 
 ## À retenir
 

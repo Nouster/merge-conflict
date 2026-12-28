@@ -14,7 +14,7 @@ defis:
   - affirmation: "L'offset est le contenu du message stocké."
     reponse: faux
     explication: "C'est sa position dans le journal."
-    phrase: "L'offset est le contenu du message"
+    phrase: "Le confondre avec le message : c'est sa position dans la partition."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ spring.kafka.consumer.auto-offset-reset=earliest # position si aucune n'est sauv
 
 ## Pièges courants
 
-- L'offset est le contenu du message
-- Il revient à zéro à chaque redémarrage
+- Le confondre avec le message : c'est sa position dans la partition.
+- L'enregistrer avant le traitement : en cas de panne, le message est sauté.
 
 ## À retenir
 

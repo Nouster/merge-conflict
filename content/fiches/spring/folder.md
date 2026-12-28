@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un dossier ne peut contenir qu'un seul fichier."
     reponse: faux
     explication: "Il regroupe autant d'entrées que nécessaire."
-    phrase: "Un dossier est un fichier spécial."
+    phrase: "Conteneur de fichiers"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ spring.flyway.locations=classpath:db/migration
 
 ## Pièges courants
 
-- Un dossier est un fichier spécial.
-- Flyway ne lit que les dossiers à la racine du projet.
+- Placer un script hors de `db/migration` : Flyway ne le voit pas.
+- Se tromper dans le nom du dossier : aucune migration n'est appliquée.
 
 ## À retenir
 

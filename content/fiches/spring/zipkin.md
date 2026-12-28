@@ -14,7 +14,7 @@ defis:
   - affirmation: "Zipkin remplace la base de données de l'application."
     reponse: faux
     explication: "C'est un outil de traçage, pas un stockage métier."
-    phrase: "Zipkin stocke les logs métier de l'application"
+    phrase: "Y chercher les logs : Zipkin montre des traces, pas des messages."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ spring:
 
 ## Pièges courants
 
-- Zipkin stocke les logs métier de l'application
-- Il n'est utile qu'avec une seule application
+- Y chercher les logs : Zipkin montre des traces, pas des messages.
+- L'installer pour une seule application : il est utile quand une requête traverse plusieurs services.
 
 ## À retenir
 

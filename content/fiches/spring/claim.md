@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un claim est chiffré et invisible sans clé."
     reponse: faux
     explication: "Le payload se lit, il est seulement signé."
-    phrase: "Un claim se modifie librement côté client"
+    phrase: "Y mettre un secret : un claim se lit sans clé."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo(Jwt jwt) {
 
 ## Pièges courants
 
-- Un claim se modifie librement côté client
-- Un claim est le même que la signature
+- Croire que le client peut le modifier : la signature ne correspond plus.
+- Y mettre un secret : un claim se lit sans clé.
 
 ## À retenir
 

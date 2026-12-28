@@ -14,7 +14,7 @@ defis:
   - affirmation: "@ConditionalOnClass crée la classe manquante."
     reponse: faux
     explication: "Elle ne fait que tester sa présence."
-    phrase: "Elle vérifie la présence d'un bean"
+    phrase: "La confondre avec `@ConditionalOnBean` : elle cherche une classe dans le classpath."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public class DbConfig { }
 
 ## Pièges courants
 
-- Elle vérifie la présence d'un bean
-- Elle crée la classe si elle manque
+- La confondre avec `@ConditionalOnBean` : elle cherche une classe dans le classpath.
+- Oublier la bibliothèque : la configuration est ignorée sans erreur.
 
 ## À retenir
 

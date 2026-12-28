@@ -14,7 +14,7 @@ defis:
   - affirmation: "Deux classes ne peuvent jamais porter le même nom simple, même dans des packages différents."
     reponse: faux
     explication: "Les packages permettent justement de les distinguer."
-    phrase: "Un package est un simple dossier sans effet"
+    phrase: "Placer une classe hors du package principal : Spring ne la trouve pas."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public class Chat {
 
 ## Pièges courants
 
-- Un package est un simple dossier sans effet
-- Deux classes de même nom sont interdites dans un même projet
+- Placer une classe hors du package principal : Spring ne la trouve pas.
+- Mettre toutes les classes au même endroit : le projet devient dur à parcourir.
 
 ## À retenir
 

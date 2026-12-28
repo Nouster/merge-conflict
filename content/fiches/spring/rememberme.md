@@ -14,7 +14,7 @@ defis:
   - affirmation: "Remember-me disparaît dès la fermeture du navigateur."
     reponse: faux
     explication: "C'est justement son rôle de persister."
-    phrase: "Remember-me supprime pour toujours le besoin de mot de passe."
+    phrase: "Croire qu'on ne se reconnectera plus : le cookie finit par expirer."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class Securite {
 
 ## Pièges courants
 
-- Remember-me supprime pour toujours le besoin de mot de passe.
-- Remember-me est la même chose qu'une session.
+- Croire qu'on ne se reconnectera plus : le cookie finit par expirer.
+- Le confondre avec la session : il sert à en rouvrir une quand elle est finie.
 
 ## À retenir
 

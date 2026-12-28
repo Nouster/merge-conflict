@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un sidecar tourne dans un pod distinct de l'application."
     reponse: faux
     explication: "Il est dans le même pod."
-    phrase: "Un sidecar tourne forcément dans un autre pod"
+    phrase: "Le chercher dans un autre pod : il tourne dans le même que l'application."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ containers:
 
 ## Pièges courants
 
-- Un sidecar tourne forcément dans un autre pod
-- Le sidecar remplace l'application
+- Le chercher dans un autre pod : il tourne dans le même que l'application.
+- Oublier ses ressources : il consomme aussi mémoire et processeur.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un dummy renvoie des réponses programmées."
     reponse: faux
     explication: "C'est le rôle d'un stub ou d'un mock, pas d'un dummy."
-    phrase: "Un dummy renvoie des valeurs prévues"
+    phrase: "En attendre une réponse : un dummy sert seulement à remplir un paramètre."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ void test(Service service) {
 
 ## Pièges courants
 
-- Un dummy renvoie des valeurs prévues
-- Un dummy se vérifie comme un mock
+- En attendre une réponse : un dummy sert seulement à remplir un paramètre.
+- Le vérifier comme un mock : il ne devrait jamais être utilisé.
 
 ## À retenir
 

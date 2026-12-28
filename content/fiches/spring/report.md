@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le rapport des conditions est toujours affiché sans configuration."
     reponse: faux
     explication: "Il faut activer debug pour le voir."
-    phrase: "Le rapport signale forcément un bug"
+    phrase: "debug=true affiche le rapport"
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ debug=true
 
 ## Pièges courants
 
-- Le rapport signale forcément un bug
-- Il n'apparaît qu'avec un fichier de config dédié
+- Lire chaque ligne comme un bug : une configuration refusée est souvent normale.
+- Chercher un fichier à créer : `--debug` au lancement suffit.
 
 ## À retenir
 

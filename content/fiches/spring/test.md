@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un test réussi prouve qu'il n'y a aucun bug."
     reponse: faux
     explication: "Il prouve seulement les cas testés."
-    phrase: "Un test réussi prouve l'absence de bug."
+    phrase: "Croire qu'un test réussi prouve l'absence de bug : il ne vérifie que ses propres cas."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ class ClientServiceTest {
 
 ## Pièges courants
 
-- Un test réussi prouve l'absence de bug.
-- Un test ne peut pas vérifier une base de données.
+- Croire qu'un test réussi prouve l'absence de bug : il ne vérifie que ses propres cas.
+- Écrire un test sans vérification : il passe toujours.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "@Lob ne peut pas servir pour un long texte."
     reponse: faux
     explication: "Un long texte est un cas typique de LOB."
-    phrase: "@Lob limite la taille à 255 caractères."
+    phrase: "Croire que `@Lob` limite la taille : elle sert justement aux gros contenus."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public class Produit {
 
 ## Pièges courants
 
-- @Lob limite la taille à 255 caractères.
-- @Lob ne concerne que les nombres.
+- Croire que `@Lob` limite la taille : elle sert justement aux gros contenus.
+- Charger de gros fichiers avec chaque entité : la mémoire se remplit.
 
 ## À retenir
 

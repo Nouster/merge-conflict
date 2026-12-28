@@ -14,7 +14,7 @@ defis:
   - affirmation: "Kafka supprime chaque message dès qu'un consommateur le lit."
     reponse: faux
     explication: "C'est la rétention, pas la lecture, qui décide."
-    phrase: "Kafka supprime le message dès qu'il est lu"
+    phrase: "Croire qu'un message lu est supprimé : il reste jusqu'à la fin de sa durée de conservation."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ spring.kafka.consumer.group-id=commandes
 
 ## Pièges courants
 
-- Kafka supprime le message dès qu'il est lu
-- Un groupe de consommateurs n'est pas nécessaire
+- Croire qu'un message lu est supprimé : il reste jusqu'à la fin de sa durée de conservation.
+- Oublier le groupe de consommateurs : c'est lui qui retient où la lecture s'est arrêtée.
 
 ## À retenir
 

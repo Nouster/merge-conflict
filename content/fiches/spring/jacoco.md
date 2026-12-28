@@ -14,7 +14,7 @@ defis:
   - affirmation: "JaCoCo corrige automatiquement les lignes non couvertes."
     reponse: faux
     explication: "Il mesure seulement, il ne corrige rien."
-    phrase: "Une couverture de 100 % garantit l'absence de bugs"
+    phrase: "La couverture mesure les lignes exécutées, pas la qualité des tests"
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ Un plan de ronde qui montre les pièces non visitées.
 
 ## Pièges courants
 
-- Une couverture de 100 % garantit l'absence de bugs
-- JaCoCo exécute les tests à votre place
+- Viser 100 % de couverture : une ligne exécutée n'est pas forcément vérifiée.
+- Croire qu'il écrit ou lance les tests : il mesure le code qu'ils parcourent.
 
 ## À retenir
 

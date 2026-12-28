@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une List Java est toujours de taille fixe."
     reponse: faux
     explication: "Une ArrayList grandit au besoin."
-    phrase: "Une list refuse les doublons"
+    phrase: "Ajouter un élément à `List.of(…)` : cette liste ne se modifie pas."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public List<String> noms() {
 
 ## Pièges courants
 
-- Une list refuse les doublons
-- Une list a une taille fixe
+- Croire qu'elle refuse les doublons : c'est le rôle d'un `Set`.
+- Ajouter un élément à `List.of(…)` : cette liste ne se modifie pas.
 
 ## À retenir
 

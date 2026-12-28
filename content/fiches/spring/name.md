@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le nom d'un paramètre n'a aucun rôle dans la requête HTTP."
     reponse: faux
     explication: "Il permet de relier la valeur au paramètre Java."
-    phrase: "Le nom doit toujours être le nom Java"
+    phrase: "Donner un autre nom à la variable Java sans le préciser : la valeur n'est pas reliée."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public String saluer(@RequestParam(name = "nom") String nom) {
 
 ## Pièges courants
 
-- Le nom doit toujours être le nom Java
-- Un paramètre nommé est facultatif
+- Donner un autre nom à la variable Java sans le préciser : la valeur n'est pas reliée.
+- Croire le paramètre facultatif : il est exigé, sauf avec `required = false`.
 
 ## À retenir
 

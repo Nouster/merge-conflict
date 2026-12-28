@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un upload fait descendre un fichier du serveur."
     reponse: faux
     explication: "C'est un téléchargement."
-    phrase: "Un upload est un téléchargement depuis le serveur."
+    phrase: "Le confondre avec le téléchargement : l'upload va du navigateur vers le serveur."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public String envoyer(@RequestParam MultipartFile fichier) { // fichier reçu du
 
 ## Pièges courants
 
-- Un upload est un téléchargement depuis le serveur.
-- Un upload ne peut dépasser que quelques kilo-octets.
+- Le confondre avec le téléchargement : l'upload va du navigateur vers le serveur.
+- Oublier la limite de taille : Boot refuse par défaut un fichier de plus de 1 Mo.
 
 ## À retenir
 

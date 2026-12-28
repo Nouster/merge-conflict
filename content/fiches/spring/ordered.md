@@ -14,7 +14,7 @@ defis:
   - affirmation: "JUnit exécute toujours les tests dans l'ordre écrit."
     reponse: faux
     explication: "L'ordre par défaut n'est pas celui du fichier."
-    phrase: "Les tests dépendent toujours de leur ordre"
+    phrase: "Compter sur l'ordre du fichier : JUnit ne le garantit pas."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ class ClientTest {
 
 ## Pièges courants
 
-- Les tests dépendent toujours de leur ordre
-- JUnit exécute les tests dans l'ordre du fichier
+- Rendre les tests dépendants entre eux : un échec entraîne tous les suivants.
+- Compter sur l'ordre du fichier : JUnit ne le garantit pas.
 
 ## À retenir
 

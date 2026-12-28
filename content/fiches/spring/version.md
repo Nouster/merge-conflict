@@ -14,7 +14,7 @@ defis:
   - affirmation: "Spring Boot 3 fonctionne avec Java 8 sans restriction."
     reponse: faux
     explication: "Spring Boot 3 exige au moins Java 17."
-    phrase: "La version est facultative dans un POM"
+    phrase: "Changer de version majeure sans lire les notes : Spring Boot 3 exige par exemple Java 17."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ Comme l'édition d'un livre : 2e édition corrigée, 3e édition enrichie.
 
 ## Pièges courants
 
-- La version est facultative dans un POM
-- La version est toujours un nombre seul
+- L'oublier pour une dépendance non gérée par le parent : le build échoue.
+- Changer de version majeure sans lire les notes : Spring Boot 3 exige par exemple Java 17.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un WAR se lance directement avec java -jar, sans serveur."
     reponse: faux
     explication: "C'est le rôle d'un jar exécutable."
-    phrase: "Un WAR contient son propre serveur"
+    phrase: "Le jar exécutable embarque son serveur"
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ Comme un meuble livré en kit qu'on monte dans l'appartement d'un autre.
 
 ## Pièges courants
 
-- Un WAR contient son propre serveur
-- Un WAR se lance avec java -jar
+- Croire qu'il contient toujours son serveur : il se déploie d'habitude dans un Tomcat externe.
+- Choisir un WAR par habitude : le jar exécutable suffit dans la plupart des cas.
 
 ## À retenir
 

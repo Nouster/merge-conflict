@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le message est supprimé dès sa réception, sans accusé."
     reponse: faux
     explication: "Il reste en attente tant que l'accusé manque."
-    phrase: "Un ack est envoyé avant le traitement"
+    phrase: "Envoyer l'ack avant le traitement : en cas de panne, le message est perdu."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo(Channel channel, long tag) throws Exception {
 
 ## Pièges courants
 
-- Un ack est envoyé avant le traitement
-- Sans ack, le message disparaît
+- Envoyer l'ack avant le traitement : en cas de panne, le message est perdu.
+- Oublier l'ack : le message est livré une nouvelle fois.
 
 ## À retenir
 

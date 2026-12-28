@@ -14,7 +14,7 @@ defis:
   - affirmation: "Mono.delay bloque le thread pendant toute l'attente."
     reponse: faux
     explication: "C'est Thread.sleep qui bloque, pas Mono.delay."
-    phrase: "Mono.delay bloque le thread pendant l'attente"
+    phrase: "Croire que `Mono.delay` bloque : le thread reste libre pendant l'attente."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public Mono<Long> attendre() {
 
 ## Pièges courants
 
-- Mono.delay bloque le thread pendant l'attente
-- Thread.sleep et Mono.delay sont équivalents
+- Croire que `Mono.delay` bloque : le thread reste libre pendant l'attente.
+- Le remplacer par `Thread.sleep` : le thread est alors immobilisé.
 
 ## À retenir
 

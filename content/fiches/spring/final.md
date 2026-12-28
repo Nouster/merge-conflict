@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une variable final peut recevoir une nouvelle valeur."
     reponse: faux
     explication: "Elle ne peut être affectée qu'une fois."
-    phrase: "final rend l'objet pointé immuable en profondeur."
+    phrase: "Une variable final ne se réaffecte pas"
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public final class Config {
 
 ## Pièges courants
 
-- final rend l'objet pointé immuable en profondeur.
-- final veut dire static.
+- Croire que l'objet devient immuable : seule la variable ne peut plus changer.
+- Confondre `final` et `static` : le second rattache le membre à la classe.
 
 ## À retenir
 

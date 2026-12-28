@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un code HTTP 4xx désigne toujours une panne du serveur."
     reponse: faux
     explication: "Les codes 4xx désignent une erreur de la requête côté client."
-    phrase: "Un code 200 signifie toujours que tout est juste"
+    phrase: "Confondre 4xx et 5xx : l'erreur vient de la requête, ou du serveur."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ HTTP/1.1 404 Not Found
 
 ## Pièges courants
 
-- Un code 200 signifie toujours que tout est juste
-- Les codes 4xx viennent du serveur
+- Lire 200 sans regarder le corps : certaines API y cachent une erreur.
+- Confondre 4xx et 5xx : l'erreur vient de la requête, ou du serveur.
 
 ## À retenir
 

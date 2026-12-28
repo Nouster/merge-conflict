@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un test sans vérification échoue toujours."
     reponse: faux
     explication: "Il réussit tant qu'aucune exception n'est levée."
-    phrase: "assertEquals ne sert qu'aux nombres"
+    phrase: "Oublier toute vérification : le test passe sans rien prouver."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ void somme() {
 
 ## Pièges courants
 
-- assertEquals ne sert qu'aux nombres
-- Un test sans vérification échoue forcément
+- Réserver `assertEquals` aux nombres : il compare aussi des textes et des objets.
+- Oublier toute vérification : le test passe sans rien prouver.
 
 ## À retenir
 

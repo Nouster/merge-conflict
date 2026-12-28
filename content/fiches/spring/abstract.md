@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une classe abstraite se crée avec new."
     reponse: faux
     explication: "Il faut une sous-classe concrète."
-    phrase: "Une classe abstraite ne peut contenir aucune méthode concrète."
+    phrase: "Écrire `new` sur une classe abstraite : le compilateur refuse."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public abstract class Animal {
 
 ## Pièges courants
 
-- Une classe abstraite ne peut contenir aucune méthode concrète.
-- On peut faire new sur une classe abstraite.
+- Croire qu'elle ne contient que des méthodes abstraites : elle peut aussi avoir des méthodes complètes.
+- Écrire `new` sur une classe abstraite : le compilateur refuse.
 
 ## À retenir
 

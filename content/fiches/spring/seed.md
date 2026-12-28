@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un seed crée la structure des tables."
     reponse: faux
     explication: "Cela relève du schéma, pas des données."
-    phrase: "Les données initiales remplacent les migrations de schéma."
+    phrase: "Le confondre avec une migration : le seed ajoute des données, pas des tables."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ INSERT INTO role (nom) VALUES ('ADMIN');
 
 ## Pièges courants
 
-- Les données initiales remplacent les migrations de schéma.
-- Un seed est une valeur aléatoire obligatoire.
+- Le confondre avec une migration : le seed ajoute des données, pas des tables.
+- Le rejouer à chaque démarrage : les lignes sont créées en double.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un pool saturé accepte toujours la tâche en silence."
     reponse: faux
     explication: "Il peut la refuser et lever une exception."
-    phrase: "Une tâche refusée est toujours relancée"
+    phrase: "Croire que la tâche sera relancée : par défaut, elle est perdue et une exception est levée."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo(ExecutorService pool, Runnable tache) {
 
 ## Pièges courants
 
-- Une tâche refusée est toujours relancée
-- Le pool accepte toujours la tâche
+- Croire que la tâche sera relancée : par défaut, elle est perdue et une exception est levée.
+- Agrandir la file sans fin : la mémoire se remplit au lieu du refus.
 
 ## À retenir
 

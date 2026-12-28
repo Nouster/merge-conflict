@@ -14,7 +14,7 @@ defis:
   - affirmation: "PostgreSQL ne gère pas les transactions."
     reponse: faux
     explication: "Elle est transactionnelle (ACID)."
-    phrase: "PostgreSQL est une base NoSQL"
+    phrase: "Le classer en NoSQL : c'est une base relationnelle."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ services:
 
 ## Pièges courants
 
-- PostgreSQL est une base NoSQL
-- Chaque table a son propre driver
+- Le classer en NoSQL : c'est une base relationnelle.
+- Oublier son pilote dans les dépendances : la connexion échoue.
 
 ## À retenir
 

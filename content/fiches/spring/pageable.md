@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le numéro de page commence à 1 en Spring Data."
     reponse: faux
     explication: "Il commence à 0."
-    phrase: "Pageable contient les données de la page"
+    phrase: "Commencer à la page 1 : la première page porte le numéro 0."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ void demo(UserRepository repo) {
 
 ## Pièges courants
 
-- Pageable contient les données de la page
-- Le numéro de page commence à 1
+- Le confondre avec `Page` : `Pageable` est la demande, `Page` le résultat.
+- Commencer à la page 1 : la première page porte le numéro 0.
 
 ## À retenir
 

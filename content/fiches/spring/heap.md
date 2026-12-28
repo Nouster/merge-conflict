@@ -14,7 +14,7 @@ defis:
   - affirmation: "En Java, le développeur libère le tas à la main."
     reponse: faux
     explication: "Le ramasse-miettes s'en charge."
-    phrase: "Le tas et la pile sont la même chose"
+    phrase: "Vouloir libérer la mémoire à la main : le ramasse-miettes s'en charge."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ java.lang.OutOfMemoryError: Java heap space
 
 ## Pièges courants
 
-- Le tas et la pile sont la même chose
-- Le programmeur libère le tas à la main
+- Confondre tas et pile : le tas contient les objets, la pile les appels en cours.
+- Vouloir libérer la mémoire à la main : le ramasse-miettes s'en charge.
 
 ## À retenir
 

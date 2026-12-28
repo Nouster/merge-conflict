@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le préfixe est la valeur de la propriété."
     reponse: faux
     explication: "C'est la partie gauche, la clé, pas la valeur."
-    phrase: "Le préfixe est la valeur de la propriété."
+    phrase: "Le confondre avec la valeur : il est le début commun des clés."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ app:
 
 ## Pièges courants
 
-- Le préfixe est la valeur de la propriété.
-- Le préfixe rend les clés plus longues sans rien regrouper.
+- Le confondre avec la valeur : il est le début commun des clés.
+- L'oublier dans `@ConfigurationProperties` : les champs restent vides.
 
 ## À retenir
 

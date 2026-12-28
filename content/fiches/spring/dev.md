@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le profil dev doit être écrit dans le code Java."
     reponse: faux
     explication: "Il se règle dans les fichiers de configuration ou en ligne de commande."
-    phrase: "Le profil dev s'active tout seul, sans rien déclarer."
+    phrase: "Croire que `dev` s'active tout seul : il faut `spring.profiles.active=dev`."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ spring.profiles.active=dev
 
 ## Pièges courants
 
-- Le profil dev s'active tout seul, sans rien déclarer.
-- Un profil remplace le code Java.
+- Croire que `dev` s'active tout seul : il faut `spring.profiles.active=dev`.
+- Y laisser un réglage utile à tous : il manquera en production.
 
 ## À retenir
 

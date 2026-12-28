@@ -14,7 +14,7 @@ defis:
   - affirmation: "convert modifie la chaîne d'origine en place."
     reponse: faux
     explication: "Il renvoie une nouvelle valeur."
-    phrase: "convert modifie la valeur d'origine"
+    phrase: "Croire que la valeur d'origine change : une nouvelle valeur est renvoyée."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ void demo(ConversionService cs) {
 
 ## Pièges courants
 
-- convert modifie la valeur d'origine
-- Il faut écrire le convertisseur à la main pour chaque type
+- Croire que la valeur d'origine change : une nouvelle valeur est renvoyée.
+- Écrire un convertisseur pour chaque type : Spring en fournit déjà beaucoup.
 
 ## À retenir
 

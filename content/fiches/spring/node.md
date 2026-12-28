@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un node est un conteneur Docker."
     reponse: faux
     explication: "C'est une machine du cluster."
-    phrase: "Un node est un conteneur"
+    phrase: "Confondre nœud et conteneur : le nœud est la machine qui fait tourner les pods."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ worker-1  Ready    <none>
 
 ## Pièges courants
 
-- Un node est un conteneur
-- Il y a un node par pod
+- Confondre nœud et conteneur : le nœud est la machine qui fait tourner les pods.
+- Croire qu'il faut un nœud par pod : un nœud en héberge plusieurs.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Dans un tas min, la racine est la plus grande valeur."
     reponse: faux
     explication: "C'est le cas du tas max."
-    phrase: "Le tas garantit une liste entièrement triée"
+    phrase: "Confondre tas min et tas max : ici, la racine est la plus petite valeur."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ void demo() {
 
 ## Pièges courants
 
-- Le tas garantit une liste entièrement triée
-- La racine d'un tas min est la plus grande valeur
+- Croire le tas entièrement trié : seule la racine est garantie.
+- Confondre tas min et tas max : ici, la racine est la plus petite valeur.
 
 ## À retenir
 

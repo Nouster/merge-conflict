@@ -14,7 +14,7 @@ defis:
   - affirmation: "409 signale une requête mal formée."
     reponse: faux
     explication: "C'est plutôt le statut 400."
-    phrase: "409 signifie que la requête est mal formée."
+    phrase: "Confondre 409 et 400 : avec 409, la requête est bien formée mais contredit l'état actuel."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ Content-Type: application/json
 
 ## Pièges courants
 
-- 409 signifie que la requête est mal formée.
-- 409 veut dire que le serveur est en panne.
+- Confondre 409 et 400 : avec 409, la requête est bien formée mais contredit l'état actuel.
+- Le prendre pour une panne : c'est au client de relire puis de réessayer.
 
 ## À retenir
 

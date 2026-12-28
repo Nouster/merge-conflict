@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une URL ne peut pas contenir de paramètres de requête."
     reponse: faux
     explication: "Elle peut en contenir, après le point d'interrogation."
-    phrase: "Une URL n'a pas de protocole"
+    phrase: "Oublier le protocole : `https://` en fait partie."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ https://exemple.com/chats?id=3 # URL complète
 
 ## Pièges courants
 
-- Une URL n'a pas de protocole
-- Une URL ne contient jamais de paramètres
+- Oublier le protocole : `https://` en fait partie.
+- Y mettre un mot de passe : elle finit dans l'historique et les journaux.
 
 ## À retenir
 

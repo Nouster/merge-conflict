@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le niveau INFO affiche les messages de debug."
     reponse: faux
     explication: "Ces messages relèvent du niveau DEBUG."
-    phrase: "Un message INFO signale forcément un problème."
+    phrase: "Lire `INFO` comme un problème : ce niveau raconte le fonctionnement normal."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ logging.level.root=INFO
 
 ## Pièges courants
 
-- Un message INFO signale forcément un problème.
-- INFO affiche les messages de debug.
+- Lire `INFO` comme un problème : ce niveau raconte le fonctionnement normal.
+- Y chercher les messages de debug : ils sont plus bas et restent masqués.
 
 ## À retenir
 

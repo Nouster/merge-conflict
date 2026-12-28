@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un build ne produit aucun fichier exécutable."
     reponse: faux
     explication: "Un build produit un livrable, comme un jar."
-    phrase: "Un build ne lance pas les tests"
+    phrase: "Ignorer un test en échec : le build s'arrête, et le livrable n'est pas produit."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ mvn clean package # produit un livrable dans target
 
 ## Pièges courants
 
-- Un build ne lance pas les tests
-- Le build se limite à compiler
+- Croire que le build se limite à compiler : il lance aussi les tests et fabrique le jar.
+- Ignorer un test en échec : le build s'arrête, et le livrable n'est pas produit.
 
 ## À retenir
 

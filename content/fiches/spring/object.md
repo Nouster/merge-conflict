@@ -14,7 +14,7 @@ defis:
   - affirmation: "Deux objets d'une même classe partagent toujours tous leurs champs."
     reponse: faux
     explication: "Seuls les champs statiques sont partagés."
-    phrase: "Un objet et une classe sont identiques"
+    phrase: "Comparer deux objets avec `==` : on compare les références, pas le contenu."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ private Chat chat = new Chat(); // objet créé depuis la classe
 
 ## Pièges courants
 
-- Un objet et une classe sont identiques
-- Deux objets partagent toujours leurs champs
+- Confondre objet et classe : l'objet est créé d'après la classe.
+- Comparer deux objets avec `==` : on compare les références, pas le contenu.
 
 ## À retenir
 

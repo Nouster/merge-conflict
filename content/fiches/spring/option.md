@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une option doit toujours être fournie pour que la commande démarre."
     reponse: faux
     explication: "Une option est facultative par nature."
-    phrase: "Une option est toujours obligatoire"
+    phrase: "Croire qu'il faut toutes les remplir : une option est facultative."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ spring.jpa.open-in-view=false # réglage désactivé
 
 ## Pièges courants
 
-- Une option est toujours obligatoire
-- Une option n'a pas de valeur par défaut
+- Croire qu'il faut toutes les remplir : une option est facultative.
+- Ignorer sa valeur par défaut : elle s'applique quand on ne dit rien.
 
 ## À retenir
 

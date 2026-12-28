@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le pom.xml est produit automatiquement par le compilateur Java."
     reponse: faux
     explication: "Il est écrit par le développeur ou généré par un outil."
-    phrase: "Le POM est généré par le compilateur"
+    phrase: "Croire qu'il est généré à la compilation : c'est toi qui l'écris."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ Comme la fiche d'identité d'un projet, avec la liste de ce qu'il emporte.
 
 ## Pièges courants
 
-- Le POM est généré par le compilateur
-- On peut se passer de dépendances dans le POM
+- Croire qu'il est généré à la compilation : c'est toi qui l'écris.
+- Ajouter une bibliothèque sans la déclarer ici : le build ne la trouve pas.
 
 ## À retenir
 

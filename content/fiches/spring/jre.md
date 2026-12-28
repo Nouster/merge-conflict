@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un JRE suffit pour compiler un programme Java."
     reponse: faux
     explication: "La compilation demande le JDK, qui contient javac."
-    phrase: "Le JRE permet de compiler du code Java"
+    phrase: "Vouloir compiler avec un JRE : il faut un JDK."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 
 ## Pièges courants
 
-- Le JRE permet de compiler du code Java
-- Le JRE est le même que le JDK
+- Vouloir compiler avec un JRE : il faut un JDK.
+- Confondre JRE et JVM : le JRE contient la JVM et les bibliothèques.
 
 ## À retenir
 

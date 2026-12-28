@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un profiler corrige automatiquement les lenteurs."
     reponse: faux
     explication: "Il mesure, il ne modifie pas le code."
-    phrase: "Un profiler modifie le code pour mesurer"
+    phrase: "Optimiser sans mesurer : le code lent est rarement celui qu'on croit."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ Un chronomètre qui note régulièrement où en est le travail.
 
 ## Pièges courants
 
-- Un profiler modifie le code pour mesurer
-- Il mesure seulement le temps réel écoulé
+- Optimiser sans mesurer : le code lent est rarement celui qu'on croit.
+- Regarder le seul temps écoulé : un profileur montre aussi le processeur et la mémoire.
 
 ## À retenir
 

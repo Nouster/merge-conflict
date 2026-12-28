@@ -14,7 +14,7 @@ defis:
   - affirmation: "Les champs d'un record sont modifiables par défaut."
     reponse: faux
     explication: "Ils sont final."
-    phrase: "Un record peut modifier ses champs après création."
+    phrase: "Vouloir changer un champ : un record ne se modifie pas, on en crée un autre."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ public record Client(Long id, String nom) {}
 
 ## Pièges courants
 
-- Un record peut modifier ses champs après création.
-- Un record remplace toutes les classes.
+- Vouloir changer un champ : un record ne se modifie pas, on en crée un autre.
+- En faire une entité JPA : elle a besoin d'un constructeur vide et de champs modifiables.
 
 ## À retenir
 

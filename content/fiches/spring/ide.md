@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un IDE est un serveur d'application."
     reponse: faux
     explication: "C'est un outil d'édition et de développement."
-    phrase: "Un IDE est obligatoire pour lancer une appli Spring."
+    phrase: "Croire l'IDE obligatoire : `mvn spring-boot:run` suffit pour lancer l'appli."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ mvn spring-boot:run
 
 ## Pièges courants
 
-- Un IDE est obligatoire pour lancer une appli Spring.
-- L'IDE remplace Maven.
+- Croire l'IDE obligatoire : `mvn spring-boot:run` suffit pour lancer l'appli.
+- Croire qu'il remplace Maven : le build doit marcher sans lui.
 
 ## À retenir
 

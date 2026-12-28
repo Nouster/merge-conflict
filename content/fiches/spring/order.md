@@ -14,7 +14,7 @@ defis:
   - affirmation: "Sans ORDER BY, les lignes sont toujours triées par clé primaire."
     reponse: faux
     explication: "Aucun ordre n'est garanti."
-    phrase: "Sans ORDER BY, le tri est alphabétique"
+    phrase: "Compter sur un ordre sans `ORDER BY` : la base n'en garantit aucun."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ ORDER BY date_inscription DESC; -- plus récents d'abord
 
 ## Pièges courants
 
-- Sans ORDER BY, le tri est alphabétique
-- ORDER BY modifie les données
+- Compter sur un ordre sans `ORDER BY` : la base n'en garantit aucun.
+- Croire que les données changent : seul l'affichage du résultat est trié.
 
 ## À retenir
 

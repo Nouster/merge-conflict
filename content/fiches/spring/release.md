@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une release peut être réécrite sans nouveau numéro."
     reponse: faux
     explication: "Un numéro publié ne doit pas changer."
-    phrase: "Une release peut être modifiée sans changer de numéro."
+    phrase: "Republier avec le même numéro : personne ne sait quelle version il utilise."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ Comme une édition imprimée d'un livre : le texte ne change plus.
 
 ## Pièges courants
 
-- Une release peut être modifiée sans changer de numéro.
-- Une release est une version de développement.
+- Republier avec le même numéro : personne ne sait quelle version il utilise.
+- La confondre avec un `SNAPSHOT` : celui-ci est encore en développement.
 
 ## À retenir
 

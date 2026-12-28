@@ -14,7 +14,7 @@ defis:
   - affirmation: "Maven exécute uniquement la phase demandée."
     reponse: faux
     explication: "Les phases précédentes sont toujours exécutées."
-    phrase: "Une phase s'exécute seule"
+    phrase: "Croire qu'elle s'exécute seule : Maven lance d'abord toutes les précédentes."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ mvn package # exécute validate, compile, test puis package
 
 ## Pièges courants
 
-- Une phase s'exécute seule
-- L'ordre des phases n'a pas d'importance
+- Croire qu'elle s'exécute seule : Maven lance d'abord toutes les précédentes.
+- La confondre avec un goal : le goal est la tâche accrochée à la phase.
 
 ## À retenir
 

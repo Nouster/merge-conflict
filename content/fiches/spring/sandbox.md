@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une sandbox rend tout code automatiquement sûr."
     reponse: faux
     explication: "L'isolation limite les dégâts, sans garantir la sûreté."
-    phrase: "Une sandbox empêche toute erreur"
+    phrase: "Croire qu'elle évite toute erreur : elle en limite seulement les effets."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ java -Djava.security.manager=allow -jar app.jar
 
 ## Pièges courants
 
-- Une sandbox empêche toute erreur
-- La sandbox est une option de Spring Boot
+- Croire qu'elle évite toute erreur : elle en limite seulement les effets.
+- Y mettre de vraies données : un essai peut les divulguer.
 
 ## À retenir
 

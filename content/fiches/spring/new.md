@@ -14,7 +14,7 @@ defis:
   - affirmation: "L'opérateur new détruit l'objet précédent."
     reponse: faux
     explication: "Java ne détruit pas d'objet avec new : c'est le ramasse-miettes."
-    phrase: "new crée une variable"
+    phrase: "Le confondre avec une déclaration : `Chat c;` ne crée aucun objet."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public Chat creer() {
 
 ## Pièges courants
 
-- new crée une variable
-- new est facultatif pour un objet
+- Le confondre avec une déclaration : `Chat c;` ne crée aucun objet.
+- Créer un bean avec `new` : Spring n'y injecte rien.
 
 ## À retenir
 

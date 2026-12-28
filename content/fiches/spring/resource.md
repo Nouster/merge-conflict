@@ -14,7 +14,7 @@ defis:
   - affirmation: "ClassPathResource lit un fichier à un chemin absolu du disque."
     reponse: faux
     explication: "Il cible le classpath, pas un chemin absolu."
-    phrase: "ClassPathResource lit un chemin absolu du disque"
+    phrase: "Donner un chemin du disque à `ClassPathResource` : elle cherche dans le classpath."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public String lire() throws IOException {
 
 ## Pièges courants
 
-- ClassPathResource lit un chemin absolu du disque
-- Une ressource ne peut pas venir d'une URL
+- Donner un chemin du disque à `ClassPathResource` : elle cherche dans le classpath.
+- Lire avec `getFile()` : cela échoue dans un jar, il faut `getInputStream()`.
 
 ## À retenir
 

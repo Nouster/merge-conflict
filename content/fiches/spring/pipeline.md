@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le déploiement est toujours lancé avant les tests."
     reponse: faux
     explication: "Les tests précèdent le déploiement."
-    phrase: "Un pipeline se lance seulement à la main"
+    phrase: "Déployer avant les tests : une erreur arrive en production."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ stages:
 
 ## Pièges courants
 
-- Un pipeline se lance seulement à la main
-- Le déploiement se fait avant les tests
+- Le lancer à la main : il doit démarrer à chaque push.
+- Déployer avant les tests : une erreur arrive en production.
 
 ## À retenir
 

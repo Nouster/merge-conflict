@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un canal ne peut être lu que par un seul consommateur."
     reponse: faux
     explication: "Plusieurs groupes peuvent le lire."
-    phrase: "Un canal est supprimé après lecture"
+    phrase: "Croire qu'un seul consommateur est possible : plusieurs groupes lisent le même topic."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ public void recevoir(String message) { }
 
 ## Pièges courants
 
-- Un canal est supprimé après lecture
-- Un canal n'a qu'un seul consommateur possible
+- Croire que le message disparaît après lecture : dans Kafka, il reste un temps donné.
+- Croire qu'un seul consommateur est possible : plusieurs groupes lisent le même topic.
 
 ## À retenir
 

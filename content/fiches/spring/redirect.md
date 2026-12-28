@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une réponse 301 signale une erreur serveur de type 5xx."
     reponse: faux
     explication: "Le 301 est une redirection, pas une erreur serveur."
-    phrase: "Une redirection renvoie une erreur 5xx"
+    phrase: "La lire comme une erreur : les codes 3xx disent d'aller à une autre adresse."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ Location: /chats/new
 
 ## Pièges courants
 
-- Une redirection renvoie une erreur 5xx
-- La redirection garde la même adresse
+- La lire comme une erreur : les codes 3xx disent d'aller à une autre adresse.
+- Créer une boucle : le navigateur finit par abandonner.
 
 ## À retenir
 

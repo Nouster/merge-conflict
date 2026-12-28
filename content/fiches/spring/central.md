@@ -14,7 +14,7 @@ defis:
   - affirmation: "Maven Central n'héberge que des plugins Gradle."
     reponse: faux
     explication: "Il héberge des bibliothèques Maven."
-    phrase: "Maven Central est propre à chaque projet."
+    phrase: "Croire que chaque projet a le sien : Maven Central est un dépôt public commun."
 ---
 
 ## Définition
@@ -39,8 +39,8 @@ Comme une grande bibliothèque nationale où l'on emprunte les livres dont on a 
 
 ## Pièges courants
 
-- Maven Central est propre à chaque projet.
-- Il faut publier chaque dépendance sur Central soi-même.
+- Croire que chaque projet a le sien : Maven Central est un dépôt public commun.
+- Publier soi-même les dépendances : elles y sont déjà, Maven les télécharge.
 
 ## À retenir
 

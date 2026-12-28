@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le verrouillage pessimiste ne bloque jamais les autres transactions."
     reponse: faux
     explication: "Il bloque justement la ligne."
-    phrase: "Le verrou pessimiste ne bloque rien"
+    phrase: "L'utiliser partout : les autres transactions attendent."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ interface Depot {
 
 ## Pièges courants
 
-- Le verrou pessimiste ne bloque rien
-- Il est utile seulement pour les lectures
+- L'utiliser partout : les autres transactions attendent.
+- Garder la transaction longue : le verrou n'est rendu qu'à la fin.
 
 ## À retenir
 

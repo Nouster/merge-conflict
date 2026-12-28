@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une valeur générée ne peut jamais être relue."
     reponse: faux
     explication: "Elle se lit comme les autres champs après l'insertion."
-    phrase: "Il faut toujours fournir l'id soi-même."
+    phrase: "La base ou JPA remplit la valeur"
 ---
 
 ## Définition
@@ -38,8 +38,8 @@ public class Client {
 
 ## Pièges courants
 
-- Il faut toujours fournir l'id soi-même.
-- Généré veut dire modifiable à la main.
+- Donner soi-même l'identifiant : la base ou Hibernate s'en charge.
+- Le lire avant la sauvegarde : il est encore `null`.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Spring Cloud est obligatoire pour démarrer une appli Boot."
     reponse: faux
     explication: "Une appli Boot fonctionne sans Spring Cloud."
-    phrase: "Spring Cloud est un fournisseur de serveurs"
+    phrase: "Le prendre pour un hébergeur : Spring Cloud est un ensemble de bibliothèques."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ Une boîte à outils commune pour un réseau de magasins.
 
 ## Pièges courants
 
-- Spring Cloud est un fournisseur de serveurs
-- Il est nécessaire pour toute appli Boot
+- Le prendre pour un hébergeur : Spring Cloud est un ensemble de bibliothèques.
+- L'ajouter à toute appli Boot : il ne sert qu'aux systèmes à plusieurs services.
 
 ## À retenir
 

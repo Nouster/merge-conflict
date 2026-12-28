@@ -14,7 +14,7 @@ defis:
   - affirmation: "curl est un serveur web qui héberge des pages."
     reponse: faux
     explication: "curl est un client en ligne de commande."
-    phrase: "curl ne sait faire que du GET"
+    phrase: "Le prendre pour un serveur : c'est un client en ligne de commande."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ curl -i http://localhost:8080/chats # affiche les en-têtes
 
 ## Pièges courants
 
-- curl ne sait faire que du GET
-- curl est un serveur
+- Croire qu'il ne fait que des `GET` : `-X POST` ou `-d` changent la méthode.
+- Le prendre pour un serveur : c'est un client en ligne de commande.
 
 ## À retenir
 

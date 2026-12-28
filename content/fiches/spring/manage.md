@@ -14,7 +14,7 @@ defis:
   - affirmation: "Actuator remplace la base de données de l'application."
     reponse: faux
     explication: "Il sert à surveiller, pas à stocker les données."
-    phrase: "Actuator est activé sans configuration"
+    phrase: "Actuator surveille"
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ management.endpoints.web.exposure.include=health # expose la santé
 
 ## Pièges courants
 
-- Actuator est activé sans configuration
-- Tous les points sont exposés par défaut
+- Chercher les endpoints sans le starter `actuator` : ils n'existent pas.
+- Tout exposer sur le web : par défaut, seul `health` l'est.
 
 ## À retenir
 

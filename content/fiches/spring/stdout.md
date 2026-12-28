@@ -14,7 +14,7 @@ defis:
   - affirmation: "Les erreurs passent toujours par stdout."
     reponse: faux
     explication: "Elles vont sur stderr, un flux séparé."
-    phrase: "stdout sert aux messages d'erreur."
+    phrase: "Y envoyer les erreurs : elles vont sur `stderr`."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ java -jar app.jar > app.log
 
 ## Pièges courants
 
-- stdout sert aux messages d'erreur.
-- stdout ne peut pas être redirigé.
+- Y envoyer les erreurs : elles vont sur `stderr`.
+- Écrire dans un fichier du conteneur : la plateforme lit plutôt la sortie standard.
 
 ## À retenir
 

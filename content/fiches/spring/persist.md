@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une variable locale Java est persistante après l'arrêt du programme."
     reponse: faux
     explication: "Elle disparaît avec l'exécution, sans stockage externe."
-    phrase: "Une variable Java est persistante"
+    phrase: "Croire qu'une variable suffit : elle disparaît à l'arrêt du programme."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ chatRepository.save(chat); // écrit l'entité dans la base
 
 ## Pièges courants
 
-- Une variable Java est persistante
-- save() ne fait rien en base
+- Croire qu'une variable suffit : elle disparaît à l'arrêt du programme.
+- Oublier `save` sur un nouvel objet : rien n'arrive en base.
 
 ## À retenir
 

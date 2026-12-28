@@ -14,7 +14,7 @@ defis:
   - affirmation: "@CacheEvict ajoute toujours une nouvelle entrée au cache."
     reponse: faux
     explication: "Son rôle est de retirer des entrées."
-    phrase: "Évincer supprime la donnée en base"
+    phrase: "Confondre `@CacheEvict` et `@CachePut` : le second met à jour l'entrée."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ public void supprimer(long id) { }
 
 ## Pièges courants
 
-- Évincer supprime la donnée en base
-- @CacheEvict ajoute une entrée au cache
+- Croire que l'éviction supprime la donnée en base : elle ne vide que le cache.
+- Confondre `@CacheEvict` et `@CachePut` : le second met à jour l'entrée.
 
 ## À retenir
 

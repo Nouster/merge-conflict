@@ -14,7 +14,7 @@ defis:
   - affirmation: "@PathVariable lit une valeur dans le corps de la requête."
     reponse: faux
     explication: "Elle lit une partie de l'adresse."
-    phrase: "Le path est une variable du POM"
+    phrase: "La confondre avec un paramètre `?cle=valeur` : elle fait partie du chemin."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public String lire(@PathVariable long id) {
 
 ## Pièges courants
 
-- Le path est une variable du POM
-- Le path ne peut pas contenir de valeur
+- La confondre avec un paramètre `?cle=valeur` : elle fait partie du chemin.
+- Donner un autre nom à la variable Java : la liaison échoue si on ne le précise pas.
 
 ## À retenir
 

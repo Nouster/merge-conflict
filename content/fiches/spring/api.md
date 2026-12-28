@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une API montre l'intérieur du code du service."
     reponse: faux
     explication: "Elle cache l'implémentation."
-    phrase: "Une API est forcément une base de données."
+    phrase: "Exposer le code interne du service : l'API ne montre que ce qui est utile au client."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ Accept: application/json
 
 ## Pièges courants
 
-- Une API est forcément une base de données.
-- Une API montre le code interne du service.
+- Confondre l'API et la base de données : l'API est la porte d'entrée, pas le stockage.
+- Exposer le code interne du service : l'API ne montre que ce qui est utile au client.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le logout supprime le compte utilisateur."
     reponse: faux
     explication: "Il ne touche qu'à la session, pas au compte."
-    phrase: "Un logout supprime le compte de l'utilisateur."
+    phrase: "Croire que le compte est supprimé : seule la session se termine."
 ---
 
 ## Définition
@@ -39,8 +39,8 @@ public class Securite {
 
 ## Pièges courants
 
-- Un logout supprime le compte de l'utilisateur.
-- Le logout est inutile si la session expire seule.
+- Croire que le compte est supprimé : seule la session se termine.
+- Compter sur l'expiration seule : sur un poste partagé, la session reste ouverte.
 
 ## À retenir
 

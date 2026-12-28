@@ -14,7 +14,7 @@ defis:
   - affirmation: "Spring Boot impose une configuration XML obligatoire."
     reponse: faux
     explication: "Boot fonctionne sans XML, avec annotations et propriétés."
-    phrase: "Le XML est obligatoire dans Spring Boot"
+    phrase: "Croire le XML obligatoire : Boot préfère les annotations et les classes `@Configuration`."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ Le catalogue d'un fournisseur qui liste chaque pièce disponible.
 
 ## Pièges courants
 
-- Le XML est obligatoire dans Spring Boot
-- Un bean déclaré en XML ne peut pas être injecté
+- Croire le XML obligatoire : Boot préfère les annotations et les classes `@Configuration`.
+- Croire qu'un bean déclaré en XML est à part : il s'injecte comme les autres.
 
 ## À retenir
 

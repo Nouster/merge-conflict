@@ -14,7 +14,7 @@ defis:
   - affirmation: "UPDATE crée toujours une nouvelle ligne."
     reponse: faux
     explication: "Il modifie des lignes déjà présentes."
-    phrase: "UPDATE ajoute une nouvelle ligne."
+    phrase: "Le confondre avec `INSERT` : `UPDATE` ne crée pas de ligne."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ UPDATE client SET nom = 'Ana' WHERE id = 1;
 
 ## Pièges courants
 
-- UPDATE ajoute une nouvelle ligne.
-- UPDATE sans WHERE ne touche aucune ligne.
+- Oublier `WHERE` : toutes les lignes sont modifiées.
+- Le confondre avec `INSERT` : `UPDATE` ne crée pas de ligne.
 
 ## À retenir
 

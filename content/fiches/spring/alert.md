@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une alerte avec clause for se déclenche à la première mesure dépassée."
     reponse: faux
     explication: "La clause for impose que la condition dure avant notification."
-    phrase: "Une alerte se déclenche à la première valeur haute"
+    phrase: "Alerter à la première valeur haute : mieux vaut attendre que le dépassement dure."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ groups:
 
 ## Pièges courants
 
-- Une alerte se déclenche à la première valeur haute
-- Une alerte remplace un tableau de bord
+- Alerter à la première valeur haute : mieux vaut attendre que le dépassement dure.
+- Compter sur les alertes seules : un tableau de bord aide à comprendre la cause.
 
 ## À retenir
 

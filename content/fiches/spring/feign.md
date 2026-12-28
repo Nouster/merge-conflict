@@ -14,7 +14,7 @@ defis:
   - affirmation: "OpenFeign exige d'écrire à la main chaque requête HTTP."
     reponse: faux
     explication: "L'interface suffit, la requête est générée."
-    phrase: "Il faut écrire l'implémentation HTTP à la main"
+    phrase: "Écrire l'appel HTTP à la main : Feign le crée à partir de l'interface."
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ public interface CatalogueClient {
 
 ## Pièges courants
 
-- Il faut écrire l'implémentation HTTP à la main
-- Feign n'est utilisable qu'avec Eureka
+- Écrire l'appel HTTP à la main : Feign le crée à partir de l'interface.
+- Croire qu'Eureka est obligatoire : une adresse fixe dans `url` suffit.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un navigateur héberge lui-même les pages web qu'il affiche."
     reponse: faux
     explication: "Il les télécharge depuis un serveur distant."
-    phrase: "Le navigateur exécute le serveur"
+    phrase: "Croire qu'il exécute le code Java du serveur : il ne reçoit que la réponse."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ xdg-open http://localhost:8080 # ouvre la page dans le navigateur
 
 ## Pièges courants
 
-- Le navigateur exécute le serveur
-- Un navigateur ne peut pas envoyer de requête
+- Croire qu'il exécute le code Java du serveur : il ne reçoit que la réponse.
+- Tester une API avec la seule barre d'adresse : elle n'envoie que des `GET`.
 
 ## À retenir
 

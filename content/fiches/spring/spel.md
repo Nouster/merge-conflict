@@ -14,7 +14,7 @@ defis:
   - affirmation: "${...} est une expression SpEL complète."
     reponse: faux
     explication: "${...} lit une propriété, il ne calcule pas."
-    phrase: "SpEL et ${...} sont strictement identiques."
+    phrase: "Confondre `#{…}` et `${…}` : le premier calcule, le second lit une propriété."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ public class Config {
 
 ## Pièges courants
 
-- SpEL et ${...} sont strictement identiques.
-- SpEL ne fonctionne que dans les tests.
+- Confondre `#{…}` et `${…}` : le premier calcule, le second lit une propriété.
+- Y écrire de la logique métier : elle est difficile à tester.
 
 ## À retenir
 

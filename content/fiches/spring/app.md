@@ -14,7 +14,7 @@ defis:
   - affirmation: "Spring Boot exige toujours un serveur Tomcat installé à part."
     reponse: faux
     explication: "Tomcat est embarqué par défaut dans le projet."
-    phrase: "Un projet Spring Boot a besoin d'un serveur séparé"
+    phrase: "Chercher un serveur à installer : il est embarqué dans l'application."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public static void main(String[] args) {
 
 ## Pièges courants
 
-- Un projet Spring Boot a besoin d'un serveur séparé
-- La méthode main est facultative
+- Chercher un serveur à installer : il est embarqué dans l'application.
+- Oublier la méthode `main` : rien ne peut démarrer.
 
 ## À retenir
 

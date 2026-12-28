@@ -14,7 +14,7 @@ defis:
   - affirmation: "Une suite ne peut contenir qu'une seule classe."
     reponse: faux
     explication: "Elle regroupe plusieurs classes de test."
-    phrase: "Une suite de tests remplace les tests unitaires."
+    phrase: "Groupe de classes de test"
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public class TousLesTests {}
 
 ## Pièges courants
 
-- Une suite de tests remplace les tests unitaires.
-- Une suite lance les tests en parallèle par défaut.
+- Y mettre des tests qui dépendent les uns des autres : un échec en cache d'autres.
+- La laisser devenir trop lente : on finit par ne plus la lancer.
 
 ## À retenir
 

@@ -14,7 +14,7 @@ defis:
   - affirmation: "Le dossier target contient les sources du projet."
     reponse: faux
     explication: "Les sources sont dans src."
-    phrase: "target est un dossier à versionner"
+    phrase: "target reçoit les sorties"
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ mvn clean # supprime le dossier de sortie
 
 ## Pièges courants
 
-- target est un dossier à versionner
-- target contient les sources
+- Le versionner : il est recréé à chaque build.
+- Y modifier un fichier : il sera écrasé.
 
 ## À retenir
 

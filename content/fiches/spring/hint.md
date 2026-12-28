@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un hint de requête force la base à créer un index."
     reponse: faux
     explication: "Un hint ne crée aucun index : il oriente seulement."
-    phrase: "Un hint est une obligation pour l'ORM"
+    phrase: "Le confondre avec un index : il ne change rien dans la base."
 ---
 
 ## Définition
@@ -36,8 +36,8 @@ interface Depot {
 
 ## Pièges courants
 
-- Un hint est une obligation pour l'ORM
-- Un hint crée un index en base
+- Compter dessus comme sur un ordre : le fournisseur JPA peut l'ignorer.
+- Le confondre avec un index : il ne change rien dans la base.
 
 ## À retenir
 

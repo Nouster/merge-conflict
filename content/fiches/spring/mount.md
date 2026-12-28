@@ -14,7 +14,7 @@ defis:
   - affirmation: "volumeMounts crée le volume physique sur le disque."
     reponse: faux
     explication: "Le volume est déclaré à part, dans volumes."
-    phrase: "Le volume est copié dans l'image"
+    phrase: "Lié à un volume déclaré dans le pod"
 ---
 
 ## Définition
@@ -37,8 +37,8 @@ containers:
 
 ## Pièges courants
 
-- Le volume est copié dans l'image
-- Un volume se monte sans aucune déclaration
+- Croire que le volume est copié dans l'image : il est attaché au lancement.
+- Monter un volume sur un dossier rempli : son contenu d'origine est masqué.
 
 ## À retenir
 

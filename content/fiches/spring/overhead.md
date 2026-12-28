@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un proxy n'ajoute jamais aucun coût à l'exécution."
     reponse: faux
     explication: "Il introduit toujours un petit surcoût."
-    phrase: "Le proxy n'a aucun coût"
+    phrase: "Croire un proxy gratuit : chaque appel fait un petit détour."
 ---
 
 ## Définition
@@ -34,8 +34,8 @@ public void enregistrer() { }
 
 ## Pièges courants
 
-- Le proxy n'a aucun coût
-- L'overhead est toujours négligeable
+- Croire un proxy gratuit : chaque appel fait un petit détour.
+- Optimiser sans mesurer : ce coût est souvent minime face à un appel réseau.
 
 ## À retenir
 

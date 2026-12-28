@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un fichier jar contient uniquement des fichiers texte."
     reponse: faux
     explication: "Il contient des classes compilées et des ressources."
-    phrase: "Un jar ne contient que du code source"
+    phrase: "Croire qu'il contient le code source : il contient surtout des classes compilées."
 ---
 
 ## Définition
@@ -33,8 +33,8 @@ java -jar target/demo-0.0.1.jar # lance l'archive
 
 ## Pièges courants
 
-- Un jar ne contient que du code source
-- Un jar ne peut pas être lancé
+- Croire qu'il contient le code source : il contient surtout des classes compilées.
+- Lancer un jar sans classe principale : Java ne sait pas par où commencer.
 
 ## À retenir
 

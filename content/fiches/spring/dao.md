@@ -14,7 +14,7 @@ defis:
   - affirmation: "Un DAO contient les règles métier de l'application."
     reponse: faux
     explication: "Il se limite à l'accès aux données."
-    phrase: "Un DAO contient la logique métier"
+    phrase: "Y mettre la logique métier : un DAO ne s'occupe que de l'accès aux données."
 ---
 
 ## Définition
@@ -35,8 +35,8 @@ public interface ChatDao {
 
 ## Pièges courants
 
-- Un DAO contient la logique métier
-- Un DAO est un framework
+- Y mettre la logique métier : un DAO ne s'occupe que de l'accès aux données.
+- Le prendre pour un framework : c'est un patron de conception.
 
 ## À retenir
 
