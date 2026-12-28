@@ -49,13 +49,20 @@ for (const [id, seed, bank, perfect] of CASES)
       p.merge();
       log.push("merge");
       await guessMystery(page, g.mystery.answer);
+      for (const c of g.mystery.cells) p.offert.add(c.join()); // #449 les cases dorées sont remplies et verrouillées
     };
     for (let s = 0; s < order.length; s++) {
       if (s === mergeAt) await merge();
       const i = order[s];
       const w = g.words[i];
       // #585 #652 Les cases servies par un cherry-pick ou posées au départ sont prises dans la page : elles ne changent aucun point
-      for (const c of await page.locator(".cell.gift, .cell.given").evaluateAll((els) => els.map((e) => `${(e as HTMLElement).dataset.r},${(e as HTMLElement).dataset.c}`))) p.offert.add(c);
+      // (lues dans la sauvegarde, qui compte aussi une lettre encore en vol : sa case est déjà verrouillée pour le jeu)
+      const offered = await page.evaluate((grid) => {
+        window.dispatchEvent(new Event("pagehide"));
+        const gifts: string[] = JSON.parse(localStorage.getItem("merge-conflict:grid-saves:v1") ?? "{}")[grid]?.gifts ?? [];
+        return [...gifts, ...[...document.querySelectorAll<HTMLElement>(".cell.given")].map((e) => `${e.dataset.r},${e.dataset.c}`)];
+      }, id);
+      for (const c of offered) p.offert.add(c);
       const free: string[] = G.cases[i].filter((c: string) => !p.verrou(c));
       if (!perfect && free.length) {
         const x = r();
