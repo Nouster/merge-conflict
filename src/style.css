@@ -271,7 +271,6 @@ h2.forkTitle::before { content: none; }
   padding: 0.2rem 0.5rem; cursor: pointer; color: var(--text);
 }
 .logbtn .badge { color: var(--gold); }
-.log li { cursor: pointer; }
 .log-wrap { scroll-margin-top: 4rem; border-radius: 8px; }
 .log-wrap.flash { animation: flashbg 1.2s; }
 @keyframes flashbg { from { background: rgba(240, 180, 41, 0.18); } }
@@ -335,13 +334,9 @@ h2.forkTitle::before { content: none; }
 .clue-list li.done { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ours); }
 /* #297 un jeton (JWT, hash) en code dans une définition passe à la ligne au lieu d'élargir la page sur 320 px */
 .clue-list li code, .clue-text code { overflow-wrap: anywhere; }
-.log { list-style: none; padding: 0; margin: 0; font-size: 0.82rem; }
-.log li { border-left: 2px solid var(--ours); padding: 0.2rem 0 0.4rem 0.6rem; margin-bottom: 0.4rem; }
-.commit { display: flex; gap: 0.5rem; font-family: var(--mono); align-items: baseline; }
 .hash { color: var(--gold); }
 .pts { margin-left: auto; color: var(--ours); }
 .pts.zero { color: var(--muted); }
-.fact { margin: 0.2rem 0 0; color: var(--muted); }
 
 /* #514 Écran de fin « le pipeline » : une page (dialog non modal) sous la barre habituelle */
 dialog.end { position: static; display: block; width: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--text); text-align: left; overflow: visible; outline: none; }
@@ -1214,7 +1209,6 @@ html.reduce-motion .gg-bar i.next { transition: none; }
 @keyframes cfup { 0% { opacity: 0; transform: translateY(6px) scale(.8); } 20% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
 .cf-pill { margin-left: .4rem; font: 700 .62rem var(--mono); padding: 1px 6px; border-radius: 999px; background: #2d1517; color: #ff7b72; border: 1px solid rgba(248, 81, 73, .4); vertical-align: middle; }
 .cf-pill.ok { background: #0f2a17; color: #3fb950; border-color: rgba(46, 160, 67, .4); }
-.log .conflict-log { color: #ff7b72; font-family: var(--mono); font-size: .78rem; cursor: default; }
 @media (max-width: 700px) { .cf-mark { font-size: .56rem; padding: 0 3px; } }
 
 /* Merge final envoyé par « git push » (#97) */
@@ -1269,8 +1263,6 @@ html.reduce-motion .gg-bar i.next { transition: none; }
 .pf-reset.armed { background: #da3633; border-color: #da3633; color: #fff; font-family: var(--sans); }
 .pf-reset-out { flex-basis: 100%; margin: 0; font: .8rem var(--mono); color: var(--ours); }
 .pf-reset-out:empty { display: none; }
-.log .author { display: flex; align-items: center; gap: .35rem; margin: .1rem 0 0; font: .75rem var(--mono); color: var(--muted); }
-.log .author .avatar { border-width: 0; }
 /* #108 : les marqueurs persistants arrivent quand les étiquettes HEAD/main temporaires (≈ 2 s) ont disparu */
 .cf-late { animation: cf-in .3s ease-out 2.1s both; }
 @keyframes cf-in { from { opacity: 0; } to { opacity: 1; } }
@@ -2755,6 +2747,7 @@ code.code-block { display: block; white-space: pre-wrap; overflow-wrap: anywhere
   .hud-msg .cg-msg { padding: .15rem .6rem; border-radius: 999px; background: var(--bg2); white-space: normal; text-align: center; }
   .hud-msg .cg-msg:not(.show) { width: 0; padding-inline: 0; overflow: hidden; white-space: nowrap; }
   .log-sheet { width: 100%; max-width: 100%; max-height: 70dvh; margin: auto 0 0; padding: 0; border: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; background: var(--bg2); color: inherit; }
+  .log-sheet:focus { outline: none; }
   .log-sheet[open] { display: flex; flex-direction: column; animation: ls-up .28s ease-out; }
   .log-sheet::backdrop { background: rgba(1, 4, 9, .6); }
   .ls-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px 0 16px; font: 700 1rem var(--mono); }

@@ -14,6 +14,7 @@ import { active } from "./setupkit";
 import type { DuelHud } from "./duel";
 import { COMBO_MAX_STREAK, COMBO_TIERS, SCORE, TOKEN_COST, THEMES, rulesFor } from "./config";
 import { clueHtml, escapeHtml, fakeHash, h, normalize } from "./dom";
+import { addCommit, factHtml } from "./gitlog";
 import { trackFor } from "./musiccore";
 import { reservedTokens, takeBonusTokens } from "./defis";
 import { sound } from "./audio";
@@ -34,7 +35,7 @@ import { comboIcon } from "./combofx";
 import { keyFx } from "./wonfx";
 import { HIT_AT, flyPoints, mergeFinale } from "./pointsfx";
 import type { Dir, Grid, LevelRules, Result } from "./types";
-import { avatar, playerName } from "./profile";
+import { playerName } from "./profile";
 import { DebugGauge, burst, floatText, gemIcon, gemRow, paintGems, playDisc, replay } from "./debuggauge";
 import { GOAL, TOKEN_CAP, TOKEN_POINTS, openingTokens, roadToToken, seriesStep, tokenRoom } from "./tokencore";
 import { DebugMenu } from "./debugmenu";
@@ -537,7 +538,7 @@ export class Game {
       if (w.solved) {
         w.clueEl?.classList.add("done");
         for (const key of w.cells) this.mergeIcon(this.cells.get(key)!, null);
-        this.commit(w, w.pts);
+        this.commit(w, w.pts, false);
       }
     this.pipe?.set(this.words.filter((w) => w.solved).length, false);
     this.streak = streak;
@@ -1072,7 +1073,7 @@ export class Game {
       const close = () => this.logSheet?.close();
       this.logSheet = h(
         "dialog",
-        { class: "log-sheet", "aria-label": "git log", onclick: (e: Event) => { if (e.target === this.logSheet) close(); } },
+        { class: "log-sheet", tabindex: "-1", "aria-label": "git log", onclick: (e: Event) => { if (e.target === this.logSheet) close(); } },
         // hors-modele: ✕ de fermeture du panneau
         h("div", { class: "ls-head" }, h("span", { "aria-hidden": "true" }, "git log"), h("button", { type: "button", class: "icon", "aria-label": "Fermer le git log", onclick: close }, "✕")),
         logWrap,
@@ -1324,7 +1325,7 @@ export class Game {
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const key = e.key;
-    if ((key === "Enter" || key === " ") && t?.closest?.(".lw-keys, .sense")) return; // le bouton d'un mot clé ou de sens fait son travail
+    if ((key === "Enter" || key === " ") && t?.closest?.(".lw-keys, .sense, .log")) return; // le bouton d'un mot clé, de sens ou du git log fait son travail
     if (this.merging) return this.mergeKey(e);
     if (this.debug.isOpen) {
       // Panneau ouvert : Entrée, Espace et Tab servent à y choisir ; toute autre touche le ferme et reprend la saisie
@@ -2073,40 +2074,17 @@ export class Game {
     return SCORE.combo[Math.min(this.streak, SCORE.combo.length - 1)];
   }
 
-  private commit(w: WordState, pts: number) {
+  /** `fresh` : le mot vient d'être trouvé (faux à la reprise d'une partie). */
+  private commit(w: WordState, pts: number, fresh = true) {
     this.logList.querySelector(".empty")?.remove();
-    const theme = THEMES.find((t) => t.id === w.theme)?.short.toLowerCase() ?? w.theme;
-    const hash = fakeHash();
-    const li = h(
-      "li",
-      {},
-      h(
-        "div",
-        { class: "commit" },
-        h("span", { class: "hash" }, hash),
-        h("span", {}, w.conflict ? `fix(${theme}): ${w.answer} · conflict resolved` : `feat(${theme}): ${w.answer}`),
-        h("span", { class: pts ? "pts" : "pts zero" }, pts ? `+${pts}` : "+0"),
-      ),
-      h("p", { class: "author" }, "Author: ", avatar(16), h("span", {}, playerName())),
-      h("p", { class: "fact" }, w.fact),
-      ficheExists(w.theme, w.answer)
-        ? h(
-            "button",
-            {
-              class: "gitshow",
-              type: "button",
-              "aria-label": `Ouvrir la fiche ${w.answer}`,
-              onclick: (e: Event) => {
-                e.stopPropagation();
-                openFiche(w.theme, w.answer, { hotfix: Boolean(this.hotfix) });
-              },
-            },
-            `git show ${hash}`,
-          )
-        : null,
-    );
-    li.addEventListener("click", () => this.showFact(w));
-    this.logList.prepend(li);
+    addCommit(this.logList, {
+      theme: w.theme,
+      answer: w.answer,
+      fact: w.fact,
+      pts,
+      fresh,
+      onShow: ficheExists(w.theme, w.answer) ? () => openFiche(w.theme, w.answer, { hotfix: Boolean(this.hotfix) }) : undefined,
+    });
     this.logCount.textContent = String(this.words.filter((x) => x.solved).length);
     this.subCount.textContent = `${this.logCount.textContent}/${this.words.length} mots`;
     w.pts = pts;
@@ -3270,7 +3248,7 @@ export class Game {
   private setFact(title: string, text: string, mot = "", theme = this.grid.theme) {
     this.fact.theme = theme;
     this.fact.title.innerHTML = `<span class="tag">Le savais-tu ?</span> ${escapeHtml(title)}`;
-    this.fact.text.textContent = text;
+    this.fact.text.innerHTML = factHtml(text);
     this.fact.box.classList.remove("empty");
     this.fact.mot = mot;
     this.fact.more.hidden = !mot || !ficheExists(theme, mot);
@@ -3289,6 +3267,7 @@ export class Game {
     if (this.logSheet) {
       this.logOpen?.classList.remove("glow");
       this.logSheet.showModal();
+      this.logSheet.focus(); // pas d'anneau de focus sur ✕ à l'ouverture
       return;
     }
     const wrap = this.root.querySelector<HTMLElement>("#git-log");

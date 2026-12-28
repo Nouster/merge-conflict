@@ -15,6 +15,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: When a grid unlocks a promotion exam, the end screen now announces it: your career card turns gold and the command becomes the exam, with your next grid one tap away. Pass or fail, the game then takes you back to that grid, even after unlocking a new universe
 - feat: All 15 Infrastructure as Code grids are rebuilt: 32 words or so each, many more crossings and cascades, and many new notions to learn, with their cards
 - feat: The Notions pipeline never runs dry: replay it as often as you like, new notions first, then the ones you have not seen for the longest time, with a different wording. Every 5 correct answers give you a ◆, reviews included, and your reserve has no limit. A perfect build now fuses its 5 ✓ into that ◆, and a button takes you straight to your next grid
+- feat: The git log is now easy to read: one card per word found, with its "Did you know?" in large text. Tap a card to open it, and "git show" to read the notion
 - fix: In your profile, the latest notions now show "git show" instead of an arrow, so it is clear that a tap opens a card
 - fix: The end screen no longer shows a Notions button: it stays focused on your next grid, and notions are still one tap away on the home screen
 - fix: When a promotion exam is refused, each word to review now has a clear "git show" button that opens its card, and the results of a notions test are easier to read: "git push" is the only button left
