@@ -97,7 +97,7 @@
       "alt": [
         "Annotation de validation qui interdit l'absence de valeur, sans contrôler le contenu"
       ],
-      "fact": "Une chaîne vide passe la contrainte de null, mais échoue avec @NotBlank."
+      "fact": "Une chaîne vide passe cette contrainte, mais échoue avec `@NotBlank`."
     },
     {
       "number": 10,
@@ -117,7 +117,7 @@
       "row": 5,
       "col": 1,
       "answer": "DISABLED",
-      "clue": "Annotation JUnit 5 qui saute un test sans le retirer, contrairement à @Ignore",
+      "clue": "Annotation JUnit 5 qui saute un test sans le retirer, l'équivalent de `@Ignore` en JUnit 4",
       "alt": [
         "Test ou classe marqué pour être ignoré à l'exécution, mais toujours présent dans le code"
       ],
@@ -385,7 +385,7 @@
       "alt": [
         "Classe annotée qui regroupe des advices, par exemple de journalisation"
       ],
-      "fact": "La programmation orientée aop ajoute des comportements sans toucher au code métier."
+      "fact": "L'AOP ajoute des comportements sans toucher au code métier."
     },
     {
       "number": 23,

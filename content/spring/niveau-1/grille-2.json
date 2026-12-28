@@ -38,7 +38,7 @@
       "answer": "LOGS",
       "clue": "Enregistrements horodatés produits par un programme en fonctionnement",
       "alt": [
-        "Traces écrites par un programme pour suivre son exécution ou diagnostiquer"
+        "Lignes qu'on consulte après coup pour comprendre un incident en production"
       ],
       "fact": "Dans un journal d'exécution, chaque ligne commence souvent par la date et le niveau."
     },
@@ -48,7 +48,7 @@
       "alt": [
         "Opérateur qui alloue un objet sur le tas et appelle son constructeur"
       ],
-      "fact": "Sans lui, une référence d'objet reste simplement null, sans rien pointer."
+      "fact": "Un champ objet déclaré sans valeur vaut `null` : aucun objet n'est créé pour lui."
     },
     {
       "answer": "OPTION",
@@ -88,7 +88,7 @@
       "alt": [
         "Nature d'une variable ou d'un paramètre, vérifiée à la compilation"
       ],
-      "fact": "En Java, les génériques permettent de paramétrer une classe par un autre."
+      "fact": "En Java, les génériques permettent de paramétrer une classe par un autre type."
     },
     {
       "answer": "SCAN",
@@ -184,13 +184,13 @@
       "alt": [
         "Instruction SQL qui crée des lignes à partir de valeurs fournies"
       ],
-      "fact": "En SQL, l'instruction d'ajout ne modifie que les lignes qu'elle crée."
+      "fact": "En SQL, une seule instruction d'ajout peut créer plusieurs lignes à la fois."
     },
     {
       "answer": "SINGLE",
-      "clue": "Portée où un seul exemplaire d'un bean est partagé, par défaut",
+      "clue": "Adjectif anglais : un seul, comme l'exemplaire d'un bean partagé par défaut",
       "alt": [
-        "Un seul exemplaire partagé, à l'opposé d'une portée prototype"
+        "Mot anglais pour « unique » : un exemplaire et pas davantage"
       ],
       "fact": "Par défaut, Spring crée un seul exemplaire de chaque bean, partagé dans tout le contexte."
     },
@@ -244,7 +244,7 @@
     },
     {
       "answer": "INSTANCE",
-      "clue": "Objet créé à partir d'une classe, avec ses propres valeurs",
+      "clue": "Exemplaire particulier : Félix en est un pour la classe `Chat`",
       "alt": [
         "Exemplaire concret d'une classe, créé en mémoire"
       ],

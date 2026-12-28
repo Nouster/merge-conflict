@@ -184,7 +184,7 @@
       "answer": "RESOURCE",
       "clue": "Fichier lu depuis le classpath : `new ClassPath___(\"app.yml\")`",
       "alt": [
-        "Ressource lue du classpath, sans chemin absolu sur le disque"
+        "Abstraction Spring d'un fichier lu du classpath, sans chemin absolu sur le disque"
       ],
       "fact": "Dans Spring, une ressource peut venir du classpath, d'un fichier ou d'une URL."
     },

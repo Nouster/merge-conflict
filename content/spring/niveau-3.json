@@ -22,7 +22,7 @@
       "answer": "WEB",
       "clue": "Starter `spring-boot-starter-___` qui embarque Tomcat et Spring MVC",
       "alt": [
-        "Sans lui, Boot ne démarre pas de serveur HTTP intégré par défaut"
+        "Starter qui fait d'une appli Boot un serveur HTTP avec Spring MVC"
       ],
       "fact": "Un starter regroupe des dépendances compatibles, pour éviter de les choisir une à une."
     },
@@ -156,15 +156,15 @@
     },
     {
       "answer": "BOUND",
-      "clue": "Se dit d'une propriété de configuration liée à un objet Java typé",
+      "clue": "Participe anglais : une propriété de configuration rattachée à un objet Java typé",
       "alt": [
-        "Valeurs lues au démarrage et affectées à une classe annotée"
+        "En anglais, état d'une propriété rattachée à un objet Java typé"
       ],
       "fact": "Les propriétés se lient par préfixe, par exemple app.* vers une classe dédiée."
     },
     {
       "answer": "DOMAIN",
-      "clue": "Package des entités JPA, à indiquer dans `@EntityScan(\"com.exemple.___\")`",
+      "clue": "Cœur métier selon le DDD, où vivent les entités : `@EntityScan(\"com.exemple.___\")`",
       "alt": [
         "Couche qui modélise le métier, distincte de la couche web"
       ],
@@ -172,11 +172,11 @@
     },
     {
       "answer": "IMAGE",
-      "clue": "Goal Maven qui crée un conteneur : `mvn spring-boot:build-___`",
+      "clue": "Goal Maven qui produit un artefact OCI pour Docker : `mvn spring-boot:build-___`",
       "alt": [
-        "Construit un conteneur sans Dockerfile, grâce aux buildpacks"
+        "Modèle figé qui sert à lancer des conteneurs, ici bâti sans Dockerfile"
       ],
-      "fact": "Par défaut, le conteneur est construit avec des buildpacks, sans Dockerfile."
+      "fact": "Par défaut, ce goal s'appuie sur des buildpacks : aucun Dockerfile n'est nécessaire."
     },
     {
       "answer": "CLOUD",
@@ -196,7 +196,7 @@
     },
     {
       "answer": "ADVISOR",
-      "clue": "Associe un pointcut à un advice dans AOP : `DefaultPointcut___`",
+      "clue": "Objet AOP Spring liant un filtre de méthodes à une action : `DefaultPointcut___`",
       "alt": [
         "Objet AOP qui combine une règle de sélection avec un comportement"
       ],
@@ -214,7 +214,7 @@
       "answer": "WARMUP",
       "clue": "Période où les premières requêtes sont lentes, le temps que la JVM optimise",
       "alt": [
-        "Le compilateur à la volée génère du code natif pour les méthodes fréquentes"
+        "Phase de chauffe de la JVM, avant qu'elle atteigne sa pleine vitesse"
       ],
       "fact": "Le JIT compile les méthodes fréquentes, ce qui accélère l'application après un temps."
     },

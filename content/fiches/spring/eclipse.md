@@ -19,7 +19,7 @@ defis:
 
 ## Définition
 
-IDE Java libre et répandu, sur lequel est dérivé Spring Tools.
+IDE Java libre et répandu, sur lequel s'appuie une version de Spring Tools.
 
 ## Analogie
 

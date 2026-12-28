@@ -38,7 +38,7 @@
       "row": 0,
       "col": 10,
       "answer": "MVC",
-      "clue": "Modèle-Vue-Contrôleur : rend des pages HTML, à distinguer d'une API JSON",
+      "clue": "Patron d'architecture web qui sert des pages HTML, à distinguer d'une API JSON",
       "alt": [
         "Séparation des données, de l'affichage et du traitement des requêtes web"
       ],
@@ -112,7 +112,7 @@
       "answer": "OPENAPI",
       "clue": "Spécification d'une API REST au format JSON ou YAML, distincte de son interface",
       "alt": [
-        "Standard décrivant les routes, paramètres et réponses d'une API web"
+        "Standard issu de Swagger pour décrire les routes et réponses d'une API web"
       ],
       "fact": "Avec springdoc, la description de l'API se génère à partir des contrôleurs Spring."
     },
@@ -198,7 +198,7 @@
       "alt": [
         "Membre accessible depuis n'importe quelle classe, même dans un autre paquet"
       ],
-      "fact": "En Java, un fichier source ne peut contenir qu'une seule classe ouverte, et son nom doit la reprendre."
+      "fact": "Un fichier Java n'a qu'une classe `public` de premier niveau, qui lui donne son nom."
     },
     {
       "number": 27,
@@ -278,9 +278,9 @@
       "row": 2,
       "col": 0,
       "answer": "TAGS",
-      "clue": "Étiquette JUnit qui permet de filtrer les tests à exécuter",
+      "clue": "Étiquettes JUnit qui permettent de filtrer les tests à exécuter",
       "alt": [
-        "Marqueur posé sur un test ou une classe de test pour le regrouper"
+        "Marqueurs posés sur des tests ou des classes de test pour les regrouper"
       ],
       "fact": "Maven peut ne lancer que les tests portant une étiquette donnée, via Surefire."
     },
@@ -302,7 +302,7 @@
       "row": 5,
       "col": 1,
       "answer": "ORDERED",
-      "clue": "Tests exécutés dans un ordre défini, à opposer à un ordre non garanti",
+      "clue": "Qualifie des tests dont la séquence d'exécution est imposée explicitement",
       "alt": [
         "Suite de tests dont la séquence d'exécution est fixée explicitement"
       ],
@@ -326,9 +326,9 @@
       "row": 5,
       "col": 11,
       "answer": "EXPECT",
-      "clue": "Après perform(), vérifie statut ou contenu de la réponse, sans l'exécuter",
+      "clue": "`perform(...).and___(status().isOk())` : contrôle la réponse dans un test MockMvc",
       "alt": [
-        "Étape de contrôle d'un test web, placée après l'appel à perform()"
+        "MockMvc : la fin de la méthode `and___`, chaînée après `perform()`"
       ],
       "fact": "Les vérifications des tests web se chaînent les unes aux autres, en style fluide."
     },
@@ -350,7 +350,7 @@
       "row": 9,
       "col": 9,
       "answer": "CIRCULAR",
-      "clue": "Boucle de dépendances entre beans, à distinguer d'une simple injection",
+      "clue": "Qualifie des dépendances entre beans qui se referment en boucle",
       "alt": [
         "Dépendance qui revient vers le bean de départ, bloquant le démarrage"
       ],
@@ -362,9 +362,9 @@
       "row": 10,
       "col": 5,
       "answer": "DYNAMIC",
-      "clue": "Propriété de test calculée au démarrage, à l'opposé d'une valeur figée",
+      "clue": "Qualifie une propriété de test calculée au démarrage, à l'opposé d'une valeur figée",
       "alt": [
-        "Valeur connue seulement au lancement du test, pas écrite dans le fichier"
+        "Se dit d'une valeur connue seulement au lancement du test, pas écrite dans un fichier"
       ],
       "fact": "Testcontainers peut attribuer un port aléatoire, transmis ensuite à la configuration Spring."
     },

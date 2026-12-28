@@ -94,7 +94,7 @@
       "alt": [
         "Conteneur auxiliaire qui partage le réseau et le cycle de vie de l'application"
       ],
-      "fact": "Istio injecte automatiquement un proxy de ce type dans chaque pod."
+      "fact": "Istio peut injecter automatiquement un proxy de ce type dans les pods d'un namespace."
     },
     {
       "number": 12,
@@ -130,7 +130,7 @@
       "alt": [
         "Attacher un dossier de l'hôte ou un volume à l'intérieur d'un conteneur"
       ],
-      "fact": "Sans montage, les données d'un conteneur disparaissent à son arrêt."
+      "fact": "Sans volume, les données écrites dans un conteneur sont perdues quand il est recréé."
     },
     {
       "number": 16,
@@ -210,7 +210,7 @@
       "row": 16,
       "col": 2,
       "answer": "SANITIZE",
-      "clue": "Un commentaire contient `<script>` qui s'exécute chez les autres lecteurs",
+      "clue": "Verbe anglais : nettoyer une saisie pour qu'un `<script>` posté ne s'exécute pas",
       "alt": [
         "Nettoyer une saisie pour retirer ce qui peut être dangereux, comme des balises HTML"
       ],
@@ -236,7 +236,7 @@
       "answer": "REMOVE",
       "clue": "Supprimer une entité gérée par le `EntityManager` : `em.___(user);`",
       "alt": [
-        "Action de supprimer un élément d'une collection ou d'une base de données"
+        "Méthode JPA ou `List` qui retire un élément, là où SQL dit `DELETE`"
       ],
       "fact": "En JPA, l'entité supprimée reste lisible en mémoire jusqu'à la fin de la transaction."
     },
@@ -306,7 +306,7 @@
       "row": 2,
       "col": 5,
       "answer": "VARS",
-      "clue": "Abréviation de variables, comme dans `${DB_URL}` placé dans un fichier de configuration",
+      "clue": "Diminutif des valeurs nommées comme `${DB_URL}`, lues par la configuration",
       "alt": [
         "Valeurs nommées injectées dans la configuration d'une application ou d'un conteneur"
       ],
@@ -320,9 +320,9 @@
       "answer": "IMPORTS",
       "clue": "`AutoConfiguration.___` : le fichier qui liste les configurations automatiques.",
       "alt": [
-        "Lignes `import` qui indiquent au compilateur où trouver une classe"
+        "Extension du fichier de `META-INF/spring` qui liste les auto-configurations"
       ],
-      "fact": "Les classes de java.lang sont importées automatiquement."
+      "fact": "Depuis Boot 3, ce fichier remplace `spring.factories` pour déclarer les auto-configurations."
     },
     {
       "number": 12,
@@ -378,7 +378,7 @@
       "row": 10,
       "col": 0,
       "answer": "SCHEDULER",
-      "clue": "En WebFlux, `publishOn(...)` reçoit cet objet qui choisit les threads d'exécution.",
+      "clue": "Bean Spring qui lance les méthodes `@Scheduled` : `ThreadPoolTask___`",
       "alt": [
         "Composant qui déclenche des tâches à intervalle fixe ou à heure fixe"
       ],

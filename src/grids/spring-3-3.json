@@ -162,7 +162,7 @@
       "row": 9,
       "col": 6,
       "answer": "DERIVED",
-      "clue": "Tu écris `findByEmail(String email)` sans une ligne de SQL, et ça marche",
+      "clue": "Adjectif anglais de la requête que Spring Data tire du nom `findByEmail`",
       "alt": [
         "Requête qu'on n'écrit pas en SQL : Spring la déduit du nom de la méthode"
       ],
@@ -186,7 +186,7 @@
       "row": 13,
       "col": 1,
       "answer": "GATEWAY",
-      "clue": "Passerelle qui route les requêtes : `spring.cloud.___.routes[0].id=users`",
+      "clue": "Passerelle qui route les requêtes : `spring.cloud.___.server.webflux.routes[0].id=users`",
       "alt": [
         "Point d'entrée unique qui redirige chaque requête vers le bon microservice"
       ],
@@ -198,7 +198,7 @@
       "row": 14,
       "col": 8,
       "answer": "METER",
-      "clue": "Ton compteur n'apparaît pas dans `/actuator/prometheus` tant qu'il n'est pas enregistré",
+      "clue": "Type commun aux compteurs, jauges et timers, rangés dans un `___Registry`",
       "alt": [
         "Instrument de mesure qui compte, chronomètre ou suit une valeur dans un registre"
       ],
@@ -258,11 +258,11 @@
       "row": 0,
       "col": 2,
       "answer": "DRAIN",
-      "clue": "Au redémarrage, les requêtes en cours sont coupées net au lieu d'être terminées",
+      "clue": "Avant l'arrêt, il faut « vidanger » les requêtes en cours : quel mot anglais ?",
       "alt": [
         "Laisser finir les traitements en cours avant de fermer, sans en accepter de nouveaux"
       ],
-      "fact": "Spring Boot propose un arrêt progressif via `server.shutdown=graceful`."
+      "fact": "Depuis Spring Boot 3.4, l'arrêt progressif (`server.shutdown=graceful`) est activé par défaut."
     },
     {
       "number": 3,
@@ -270,7 +270,7 @@
       "row": 0,
       "col": 6,
       "answer": "MIN",
-      "clue": "Le plus petit de tous : dans `___HEAP`, la racine est la plus petite valeur",
+      "clue": "Préfixe du nom d'un tas dont la racine est la plus petite valeur",
       "alt": [
         "Ordre d'une file de priorité dont la tête est la plus petite valeur"
       ],
@@ -344,7 +344,7 @@
       "answer": "PREFIXES",
       "clue": "Débuts communs des clés regroupées par `@ConfigurationProperties`",
       "alt": [
-        "Chaîne fixe qui précède chaque clé d'un bloc de configuration, comme `app.mail`"
+        "Chaînes fixes placées devant les clés d'un bloc de configuration, comme `app.mail`"
       ],
       "fact": "Avec `@ConfigurationProperties(\"app.mail\")`, la clé app.mail.host devient un champ."
     },
@@ -354,9 +354,9 @@
       "row": 9,
       "col": 3,
       "answer": "ELASTIC",
-      "clue": "Moteur de recherche plein texte distribué, souvent couplé à Kibana",
+      "clue": "Moteur de recherche plein texte distribué, couplé à Kibana : `___search`",
       "alt": [
-        "Moteur qui indexe des documents JSON pour répondre vite à une recherche"
+        "Ce moteur indexe des documents JSON ; son nom complet finit par « search »"
       ],
       "fact": "Les données y sont rangées dans des index, eux-mêmes découpés en shards."
     },
