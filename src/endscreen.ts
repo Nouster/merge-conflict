@@ -2,11 +2,11 @@
 // puis « Défier un ami » et les tuiles. Même langage visuel que la page Notions.
 import { avatarVersion, screenBar } from "./appbar";
 import { sound } from "./audio";
-import { button } from "./button";
 import { checksLabel } from "./checks";
 import { h } from "./dom";
 import { checkDots, maxErrors } from "./endcore";
 import { reducedMotion } from "./fx";
+import { homeTile } from "./hometile";
 import { muteButton } from "./mute";
 import { ENTER, roundEl } from "./notionspanel";
 import { octicon } from "./octicons";
@@ -20,11 +20,11 @@ const COUNT_MS = 800;
 const TYPE_MS = 26;
 
 export interface NextStep {
-  /** Branche de la grille suivante, ou `main` quand il n'y en a plus. */
+  /** Branche de la grille suivante. */
   branch: string;
-  /** Titre de la grille suivante, ou « Retour aux branches ». */
+  /** Titre de la grille suivante, précédé du nom court de sa branche quand elle change. */
   title: string;
-  /** « 2/5 », « niv. 2 · 1/5 » ; vide vers l'accueil. */
+  /** « 2/5 », « niv. 2 · 1/5 ». */
   counter: string;
   href: string;
 }
@@ -48,7 +48,8 @@ export interface EndPage {
   branch: string;
   newBest: boolean;
   release?: { from: string; to: string } | null;
-  next: NextStep;
+  /** null : tout est fini, il ne reste que la tuile de retour. */
+  next: NextStep | null;
   /** Le diff de fin de duel (ou son attente), entre le score et la grille suivante. */
   duelOut: HTMLElement;
   challenge: HTMLElement | null;
@@ -85,8 +86,8 @@ export function commandButton(label: string, sub: Node, extra?: Node | null): { 
 
 /** La grille suivante : la commande `git switch`, tapée une fois le score arrivé ; le bouton marche dès le début. */
 function nextButton(next: NextStep): { el: HTMLButtonElement; type: (still: boolean) => number } {
-  const counter = next.counter ? h("em", {}, next.counter) : null;
-  const { el, type } = commandButton(next.counter ? `Grille suivante : ${next.title}, ${next.counter}` : next.title, h("span", {}, next.title), counter);
+  const counter = h("em", {}, next.counter);
+  const { el, type } = commandButton(`Grille suivante : ${next.title}, ${next.counter}`, h("span", {}, next.title), counter);
   el.addEventListener("click", () => {
     if (el.classList.contains("busy")) return;
     el.classList.add("busy");
@@ -121,7 +122,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
     o.theme.branch,
   );
   if (o.release) avatarVersion(bar, o.release.from, true);
-  // #611 Ici « ‹ » revient à la grille terminée ; l'accueil a son bouton discret
+  // #611 Ici « ‹ » revient à la grille terminée ; l'accueil a sa tuile
   const back = bar.querySelector<HTMLAnchorElement>(".back")!;
   back.setAttribute("aria-label", "Revoir la grille");
   back.addEventListener("click", (e) => {
@@ -130,8 +131,6 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
     o.reveal?.finish();
     o.review();
   });
-  const home = button({ model: "quiet", text: "Branches", href: "#/", label: "Retour aux branches" }).el;
-  home.classList.add("end-home");
 
   const count = h("b", { class: "end-count" });
   const rows = checks.map((c, i) =>
@@ -139,7 +138,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
   );
   const score = h("b", { class: "ci-score", "data-target": String(r.score) }, "0");
   const record = o.newBest ? h("em", { class: "end-record" }, h("span", { "aria-hidden": "true", html: octicon("trophy") }), "record") : null;
-  const next = o.reveal ? null : nextButton(o.next);
+  const next = o.reveal || !o.next ? null : nextButton(o.next);
   const said = h("p", { class: "sr-only end-said", role: "status" });
   const card = h(
     "section",
@@ -155,7 +154,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
       record,
     ),
     o.duelOut,
-    ...(o.reveal ? o.reveal.nodes : [next!.el]),
+    ...(o.reveal ? o.reveal.nodes : next ? [next.el] : []),
     said,
   );
 
@@ -174,7 +173,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
     sound.sfx("type");
     o.replay();
   });
-  const side = h("div", { class: "end-side" }, o.challenge, h("div", { class: "end-tiles" }, rank, replay), home);
+  const side = h("div", { class: "end-side" }, o.challenge, h("div", { class: "end-tiles" }, rank, replay), homeTile({ href: "#/" }));
   // Le focus reste sur la page à l'ouverture : pas d'anneau sur « ‹ », et ↵ ne passe pas l'écran par accident
   const main = h("main", { class: "end-main", tabindex: "-1", autofocus: "" }, card, side);
   const el = h("dialog", { class: "end", "aria-label": `Fin de partie : ${grid.title}` }, bar, main) as HTMLDialogElement;
@@ -191,7 +190,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
 
   /** La commande est tapée : ↵ lance la grille suivante, sans voler le focus à qui s'est déjà déplacé. */
   const focusNext = () => {
-    if (el.isConnected && (document.activeElement === main || document.activeElement === document.body) && !document.querySelector("dialog:modal, .ab-menu")) next!.el.focus({ preventScroll: true });
+    if (el.isConnected && (document.activeElement === main || document.activeElement === document.body) && !document.querySelector("dialog:modal, .ab-menu")) next?.el.focus({ preventScroll: true });
   };
 
   /** Le score est arrivé : record, version, annonce, puis la commande. */
@@ -204,7 +203,7 @@ export function endPage(o: EndPage): { el: HTMLDialogElement; play: () => void }
     if (o.release) avatarVersion(bar, o.release.to);
     said.textContent = `${checksLabel(passed)}, ${fmtNumber(r.score)} points${o.newBest ? ", record" : ""}`;
     if (o.reveal) return o.reveal.land(el, still);
-    const ms = next!.type(still);
+    const ms = next?.type(still) ?? 0;
     for (let t = 60; t < ms; t += 95) sound.sfx("type", t);
     window.setTimeout(focusNext, ms);
   };

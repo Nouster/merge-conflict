@@ -47,7 +47,7 @@ export function nextBar(all: HTMLElement): HTMLElement | null {
 const RUN_AT = 550, HIT_AT = 1000, SPARK_AT = 1350, FLY = 520, TYPE_MS = 26;
 
 /** L'annonce de l'examen du grade `i` : la commande de l'écran de fin attend le score, puis devient l'examen. */
-export function examReveal(i: number, next: NextStep): EndReveal {
+export function examReveal(i: number, next: NextStep | null): EndReveal {
   const g = GRADES[i];
   const cmd = examPause(i) ? "reprendre" : "passer";
   const go = commandButton(`${cmd === "passer" ? "Passer" : "Reprendre"} l'examen ${g.name}`, h("span", {}, `${g.name} · ${EXAMS[i]!.name}`));
@@ -64,12 +64,10 @@ export function examReveal(i: number, next: NextStep): EndReveal {
       openBrief(i);
     }, reducedMotion() ? 0 : 420);
   });
-  /** Sur la dernière grille d'une branche, rien n'attend : l'examen ramène à l'accueil. */
-  const keepNext = () => (next.counter ? keepAfter(next) : forgetAfter());
-  const other = next.counter
-    ? nextGridButton(next, () => (location.hash = next.href))
-    : button({ model: "secondary", text: "Branches", label: "Retour aux branches", onPress: () => (location.hash = "#/") }).el;
-  other.classList.add("end-other");
+  /** Tout est fini : rien n'attend pendant l'examen. */
+  const keepNext = () => (next ? keepAfter(next) : forgetAfter());
+  const other = next ? nextGridButton(next, () => (location.hash = next.href)) : null;
+  other?.classList.add("end-other");
   const said = h("p", { class: "sr-only", role: "status" });
 
   const timers: number[] = [];
@@ -129,7 +127,7 @@ export function examReveal(i: number, next: NextStep): EndReveal {
       write(false);
     });
   };
-  return { command: go.el, nodes: [go.el, other, said], land, finish, keepNext };
+  return { command: go.el, nodes: other ? [go.el, other, said] : [go.el, said], land, finish, keepNext };
 }
 
 /** Une étincelle part du logo et tombe dans la commande : l'œil suit. */

@@ -101,7 +101,7 @@ export function announceJourneys() {
     await expect(page).toHaveURL(new RegExp(`#/poo/1/2$`));
   });
 
-  test("raté : la grille suivante, et « Branches » mène à l'accueil", async ({ page }) => {
+  test("raté : la grille suivante, et la tuile de retour mène à l'accueil", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await seed(page, 1);
     const grid = await take(page, 1);
@@ -109,7 +109,6 @@ export function announceJourneys() {
     const card = exam.card(page);
     await expect(card).toHaveAccessibleName(/refusé$/, { timeout: 15_000 });
     await expect(card.getByRole("button", { name: NEXT_NAME })).toContainText("git switch");
-    await expect(card.getByRole("button", { name: "Revenir aux grilles" })).toHaveCount(0);
     await card.getByRole("button", { name: "Retour aux branches" }).click();
     await expect(page.locator(".home")).toBeVisible();
   });

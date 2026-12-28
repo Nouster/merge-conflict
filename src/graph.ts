@@ -5,12 +5,13 @@ import { chevron } from "./chevron";
 import { sound } from "./audio";
 import { missingText, checksText, shownFlags } from "./checkcore";
 import { checkRow, checksLabel, missIcon } from "./checks";
-import { LEVELS, THEMES, gridsOf } from "./config";
+import { ALL_GRIDS, LEVELS, THEMES, gridsOf } from "./config";
 import { h } from "./dom";
 import { GLYPH, markLabel, type DuelMark } from "./duelresultcore";
 import { ficheExists } from "./fiche";
 import { reducedMotion, vibrate } from "./fx";
-import { gainOf, type HeadPos, type MapBranch } from "./headcore";
+import type { NextStep } from "./endscreen";
+import { gainOf, nextToPlay, type HeadPos, type MapBranch } from "./headcore";
 import type { GraphIncident } from "./hotfix";
 import { levelInfo, type LevelInfo } from "./levelcore";
 import { examLine, type ExamLine } from "./mapexam";
@@ -55,6 +56,17 @@ export const mapBranches = (progress: Progress): MapBranch[] =>
 const plural = (n: number) => `${n} grille${n > 1 ? "s" : ""}`;
 const leftText = (n: number) => (n === 1 ? "plus qu'une grille" : `plus que ${plural(n)}`);
 const hrefOf = (g: Grid) => `#/${g.theme}/${g.level}${(g.grid ?? 1) > 1 ? `/${g.grid}` : ""}`;
+
+/** #718 La commande `git switch` quand le niveau n'a plus de grille suivante (`skip` : la grille qu'on vient de finir). */
+export function stepToPlay(fromId: string | null, progress: Progress, skip?: string): NextStep | null {
+  const pos = nextToPlay(fromId, mapBranches(progress), (id) => id === skip || Boolean(progress[id]));
+  if (!pos) return null;
+  const level = gridsOf(pos.theme, pos.level);
+  const g = level[pos.grid - 1];
+  const from = ALL_GRIDS.find((x) => x.id === fromId)?.theme;
+  const short = THEMES.find((t) => t.id === pos.theme)?.short;
+  return { branch: g.branch ?? "main", title: from && from !== pos.theme ? `${short} · ${g.title}` : g.title, counter: `${pos.grid}/${level.length}`, href: hrefOf(g) };
+}
 const gainFor = (g: Grid) => gainOf([...g.words.map((w) => w.answer), g.mystery.answer].filter((m) => ficheExists(g.theme, m)), (m) => isNotionFound(g.theme, m));
 const line = (cls: string) => h("i", { class: cls, "aria-hidden": "true" });
 const merged = (text = "✓ merged") => h("span", { class: "gg-pill mrg" }, text);

@@ -22,7 +22,7 @@ import { nextCounter, nextTarget } from "./endcore";
 import { endPage } from "./endscreen";
 import { duelResultsBusy, leaveDuelResults, showDuelResults } from "./duelresult";
 import { initFolds } from "./foldcore";
-import { dotOf, gitGraph, mapBranches } from "./graph";
+import { dotOf, gitGraph, mapBranches, stepToPlay } from "./graph";
 import { headTarget, posKey } from "./headcore";
 import { levelInfo } from "./levelcore";
 import { canPlayLevel, testGrade } from "./testmode";
@@ -435,6 +435,7 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
   const infoOf = (level: number) => levelInfo(gridsOf(grid.theme, level).map((x) => x.id), (id) => Boolean(prog[id]));
   const up = gridAt(grid.theme, grid.level + 1, 1);
   const target = nextTarget(gridAt(grid.theme, grid.level, (grid.grid ?? 1) + 1), up, Boolean(up) && canPlayLevel(infoOf(grid.level), infoOf(grid.level + 1)));
+  // #718 Plus de grille suivante ici : la prochaine à jouer, dans la branche puis dans les suivantes
   const next = target
     ? {
         branch: target.branch ?? "main",
@@ -442,7 +443,7 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
         counter: nextCounter(target, grid.level, gridsOf(grid.theme, target.level).length),
         href: `#/${target.theme}/${target.level}${(target.grid ?? 1) > 1 ? `/${target.grid}` : ""}`,
       }
-    : { branch: "main", title: "Retour aux branches", counter: "", href: "#/" };
+    : stepToPlay(grid.id, prog, grid.id);
 
   const theme = THEMES.find((t) => t.id === grid.theme);
   const duelOut = h("div", { class: "duel-out", role: "status", "aria-live": "polite" }, duelCode ? "Résultat du duel…" : "");
@@ -492,7 +493,7 @@ function end(grid: Grid, r: Result, ghost?: Ghost) {
     if (row) page.el.querySelector(".end-side")!.prepend(row);
     // Passer l'examen depuis cet écran (★ de la carte ou de la colonne) : la grille suivante attendra
     page.el.addEventListener("click", (e) => {
-      if (next.counter && (e.target as Element).closest(".exam-event")) keepAfter(next);
+      if (next && (e.target as Element).closest(".exam-event")) keepAfter(next);
     }, true);
     app.replaceChildren(page.el);
     page.el.show();

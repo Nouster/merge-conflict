@@ -384,7 +384,7 @@ dialog.end .end-card h2 { margin: 8px 0 6px; font: 700 1.3rem/1.3 var(--sans); c
 .end-next .np-cur { animation: endblink 1.1s steps(1) infinite; }
 .end-side { display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
 .end-tiles { display: flex; gap: .5rem; }
-.end-home { align-self: center; }
+.end-side .mcb-home { max-width: none; }
 /* #611 Grille terminée relue : plus d'abandon ni de validation */
 .reviewing .hud .abort, .reviewing .tools { display: none; }
 .review-bar { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; padding: .5rem 0; }
