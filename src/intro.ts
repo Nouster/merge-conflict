@@ -99,7 +99,7 @@ export function playIntro() {
   const checks = ["lint", "tests", "build"].map(check);
   const pill = h("span", { class: "ipill open" }, "Open");
   const approved = h("div", { class: "iapproved" }, "✓ Review approved · All checks have passed");
-  const play = h("button", { class: "iplay", type: "button" }, "Jouer →");
+  const play = h("button", { class: "iplay", type: "button" }, h("span", { class: "iprompt", "aria-hidden": "true" }, "$"), " jouer");
   const card = h(
     "div",
     { class: "ipr" },
@@ -163,6 +163,12 @@ export function playIntro() {
   const onKey = (e: KeyboardEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    // #712 Bouton affiché : Tab passe de l'un à l'autre des deux boutons et montre le contour de focus
+    if (e.key === "Tab" && !merging && play.classList.contains("show")) {
+      if (overlay.classList.contains("kb")) (document.activeElement === play ? skip : play).focus({ preventScroll: true });
+      else overlay.classList.add("kb"); // le bouton a déjà le focus : le premier Tab montre où l'on est
+      return;
+    }
     if (!merging && e.target === play && (e.key === "Enter" || e.key === " ")) return go();
     end(true);
   };
