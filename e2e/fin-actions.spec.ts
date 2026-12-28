@@ -21,7 +21,7 @@ for (const [name, viewport] of [["ordinateur", { width: 1280, height: 800 }], ["
       await expect(end.getByRole("button", { name: "Rejouer" })).toBeVisible();
       await expect(end.locator(".end-tile")).toHaveCount(2); // #679 plus de tuile Notions
       await expect(end.locator('a[href="#/notions"]')).toHaveCount(0);
-      await expect(end.getByRole("link", { name: "Retour aux branches" })).toHaveCount(1); // le « ‹ » de la barre
+      await expect(end.getByRole("link", { name: "Retour aux branches" })).toHaveCount(1); // #718 la tuile de retour
       // tailles tactiles
       const h = async (sel: string) => Math.round((await end.locator(sel).first().boundingBox())!.height * 100) / 100;
       expect(await h(".end-next")).toBeGreaterThanOrEqual(68);

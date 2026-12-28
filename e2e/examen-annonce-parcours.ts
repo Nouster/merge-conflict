@@ -101,7 +101,7 @@ export function announceJourneys() {
     await expect(page).toHaveURL(new RegExp(`#/poo/1/2$`));
   });
 
-  test("raté : la grille suivante, et « Branches » mène à l'accueil", async ({ page }) => {
+  test("raté : la grille suivante, et la tuile de retour mène à l'accueil", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await seed(page, 1);
     const grid = await take(page, 1);
