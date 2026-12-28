@@ -18,6 +18,7 @@ Référence pour tout écran nouveau ou retouché. Maquette validée le 25/12/20
 - Vraie commande git quand elle est exacte, sinon le mot français après `$`. La commande git ne se traduit pas.
 - La 2e ligne est facultative : seulement une information que la commande ne donne pas (nom de grille, « 2/5 », score). Elle n'explique jamais la commande.
 - Repère à droite : `↵` sur ordinateur, `›` sur téléphone.
+- Intro : `$ jouer` garde sa petite taille (96 × 44 px) dans la carte de la pull request, exception validée le 28/12/2026.
 - En pleine grille : version compacte sur une ligne (`$ commit`), 48 px.
 - Hotfix : même bouton en rouge (urgence), son `go` (les deux bips), vibration 40 ms.
 

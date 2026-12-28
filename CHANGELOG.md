@@ -67,6 +67,7 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 - feat: Some words are now locked behind a merge conflict: find the words crossing them to free them
 - feat: The locked word now has its own look and sound in each universe of your Setup
 - feat: On a crossing square, the clue now shows both word numbers: tap one to pick the direction and jump to its first empty letter.
+- fix: The intro button now looks like the rest of the game: "$ jouer" replaces the green button
 
 ## v2.5.0 · Promotion Exams & New Worlds
 

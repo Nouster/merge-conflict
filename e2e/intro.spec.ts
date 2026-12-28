@@ -50,6 +50,36 @@ test.describe("#13 Introduction", () => {
     await expect.poll(track).toBe("home");
   });
 
+  test("#712 « $ jouer » : bouton terminal dans la carte, contour de focus seulement au clavier", async ({ page }) => {
+    await page.goto("./");
+    const intro = page.locator(".intro");
+    const play = intro.getByRole("button", { name: "jouer", exact: true });
+    await expect(play).toHaveClass(/show/, { timeout: 8000 });
+    await expect(play).toHaveText("$ jouer");
+    await expect(intro.locator(".itag")).toHaveText("Des mots croisés pour développeurs");
+    // Même taille et même place que l'ancien bouton
+    await play.evaluate((el) => Promise.all(el.getAnimations().map((x) => x.finished))); // après son apparition
+    const box = await play.evaluate((el) => {
+      const card = el.closest(".ipr") as HTMLElement;
+      return { w: (el as HTMLElement).offsetWidth, h: (el as HTMLElement).offsetHeight, x: (el as HTMLElement).getBoundingClientRect().left - card.getBoundingClientRect().left };
+    });
+    expect(Math.abs(box.w - 96)).toBeLessThanOrEqual(2);
+    expect(box.h).toBe(44);
+    expect(box.x).toBeLessThan(20);
+    // Il a le focus sans le montrer, Tab le montre puis passe à « Passer »
+    await expect(play).toBeFocused();
+    await expect(play).toHaveCSS("outline-style", "none");
+    await page.keyboard.press("Tab");
+    await expect(play).toBeFocused();
+    await expect(play).toHaveCSS("outline-style", "solid");
+    await page.keyboard.press("Tab");
+    await expect(intro.locator(".iskip")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await expect(intro).toHaveClass(/go/);
+    await expect(intro).toHaveCount(0);
+  });
+
   test("une seule fois par visite", async ({ page }) => {
     await page.goto("./");
     await page.locator(".iskip").click();
