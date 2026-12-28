@@ -2,7 +2,7 @@
 // Boutons : ▸ ▾ déplie, la pastille claire lance une grille ; une ligne qui ne fait rien n'a pas de survol.
 import { chevron } from "./chevron";
 import { sound } from "./audio";
-import { BRANCH_LOGOS } from "./branchlogos";
+import { branchLogo as logo } from "./branchlogo";
 import { checkRow } from "./checks";
 import { ALL_GRIDS, THEMES } from "./config";
 import { h } from "./dom";
@@ -24,7 +24,6 @@ const fmt = (n: number) => n.toLocaleString("fr-FR").replace(/\s/g, "\u00a0");
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
 const place = (g: Grid) => `Niveau ${g.level} · grille ${g.grid ?? 1}`;
 const link = (g: Grid) => `#/${g.theme}/${g.level}${(g.grid ?? 1) > 1 ? `/${g.grid}` : ""}`;
-const logo = (theme: string, cls = "") => h("span", { class: `np-logo ${cls}`, "aria-hidden": "true", html: `<svg viewBox="0 0 24 24"><path d="${BRANCH_LOGOS[theme] ?? ""}"/></svg>` });
 const goPill = (g: Grid, text: string, label: string) => h("a", { class: "np-go st-go", href: link(g), "aria-label": label }, `${text} ▸`);
 
 interface Branch {
@@ -77,7 +76,7 @@ function branchBar(list: Branch[]) {
   const pct = (n: number, b: Branch) => `${(n / b.all.length) * 100}%`;
   const slots = list.map((b) => {
     const fill = h("i", { style: `width: ${pct(b.done.length - b.firsts, b)}` });
-    const el = h("span", { class: `st-seg${b.done.length ? "" : " none"}`, "data-theme": b.t.id, style: `--c: ${b.t.color}`, title: `${b.t.short} · ${b.done.length}/${b.all.length} grilles` }, h("span", { class: "st-fill" }, fill), logo(b.t.id));
+    const el = h("span", { class: `st-seg${b.done.length ? "" : " none"}${b.t.color2 ? " two" : ""}`, "data-theme": b.t.id, style: `--c: ${b.t.color}; --c2: ${b.t.color2 ?? b.t.color}`, title: `${b.t.short} · ${b.done.length}/${b.all.length} grilles` }, h("span", { class: "st-fill" }, fill), logo(b.t.id));
     return { b, el, fill };
   });
   const sum = (k: "done" | "all") => list.reduce((n, b) => n + b[k].length, 0);
