@@ -38,7 +38,7 @@ spring:
 ## Pièges courants
 
 - Indenter avec une tabulation : YAML la refuse.
-- Oublier les guillemets autour de `no` ou `08` : la valeur peut être mal comprise.
+- Oublier les guillemets autour de `no` ou `010` : la valeur peut être mal comprise.
 
 ## À retenir
 

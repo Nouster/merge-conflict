@@ -36,7 +36,7 @@ public static void main(String[] args) {
 ## Pièges courants
 
 - La renommer : Java cherche une méthode nommée `main`.
-- Oublier `static` : la plupart des versions de Java ne la trouvent pas.
+- Oublier `static` : avant Java 25, Java refuse de lancer le programme.
 
 ## À retenir
 

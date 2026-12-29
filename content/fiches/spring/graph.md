@@ -34,7 +34,7 @@ mvn dependency:tree # affiche le graphe des dépendances
 ## Pièges courants
 
 - Lire seulement les dépendances directes : chacune en amène d'autres.
-- Créer une boucle entre deux beans : le démarrage échoue.
+- Croire toutes les versions gardées : en cas de conflit, Maven n'en retient qu'une.
 
 ## À retenir
 
