@@ -197,3 +197,12 @@ test("#505 réserve annoncée sous les ◆, puis main déjà pleine à la repris
   await page.reload();
   await expect(note).toHaveText("main pleine · 2 ◆ en réserve");
 });
+
+// #736 Une variable CSS enregistrée est globale : elle ne doit pas écraser le remplissage des losanges.
+test("#736 la jauge montre le vrai stock : un losange vide est masqué", async ({ page }) => {
+  await open(page, loadGrid("poo", 1));
+  await expect(gems(page)).toHaveCount(3);
+  const fill = (i: number) => page.locator(".hc-tok .gems i").nth(i).locator(".f");
+  await expect(fill(0)).toHaveCSS("clip-path", /^inset\(0% /);
+  await expect(fill(4)).toHaveCSS("clip-path", /^inset\(100% /);
+});
