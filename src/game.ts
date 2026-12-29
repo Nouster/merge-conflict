@@ -1437,7 +1437,7 @@ export class Game {
     if (this.merging || this.finished || this.frozen || this.mysteryFound || this.cardPending || this.hotfix) return;
     this.merging = true;
     this.mergeErr.textContent = "";
-    this.activeGap = nextGap(this.givenLetters(), this.typed, 0);
+    this.activeGap = nextGap(this.givenLetters(), this.typed, 0, !!this.refusedGuess);
     this.debug.close();
     this.hideConfusion();
     this.typing.classList.add("merging");
@@ -2474,7 +2474,9 @@ export class Game {
       this.fx.later(3300, () => chip.remove());
       this.closeOut();
       this.paintSelection();
+      document.documentElement.style.setProperty("--typing-h", `${this.typing.offsetHeight}px`); // le clavier revient : la page reprend sa hauteur avant le centrage
       this.centerGrid();
+      this.keepCellVisible();
     });
   }
 
@@ -2502,6 +2504,7 @@ export class Game {
       if (this.showEnd !== end) return;
       this.showEnd = null;
       // Animation passée ou finie : le HUD de la grille relue montre le total
+      this.root.querySelector(".deploy-dock")?.remove(); // il couvrirait « Voir le résultat » en relisant la grille
       this.cashed = this.tokens;
       this.paintDebugs();
       this.land(this.inFlight);

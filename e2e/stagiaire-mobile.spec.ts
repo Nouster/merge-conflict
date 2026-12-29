@@ -31,8 +31,9 @@ test("téléphone 360 px : promotion Stagiaire après git init, prochain grade, 
   await expect(tip).toHaveCount(0, { timeout: 3000 });
   await commit("EAD");
   await expect(tip).toContainText("6/9");
-  await commit("EG");
+  await tip.locator(".tp-ok").tap(); // merge final, puis la cascade
   await expect(tip).toContainText("7/9");
+  await commit("EG");
   await guessMystery(page, "INIT");
   await page.getByRole("button", { name: "git checkout main" }).tap({ timeout: 20_000 });
 

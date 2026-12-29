@@ -90,6 +90,8 @@ export function playInit(app: HTMLElement): Game {
     showBubble({ tip: INIT_TIPS[i], target, avoid, count: `${i + 1}/${N}`, ...extra });
   };
   const current = (id: string) => step === at(id);
+  /** La case dorée la plus haute : au-dessus d'elle, la bulle laisse le mot en cours visible. */
+  const gold = [...INIT_GRID.mystery.cells].sort((a, b) => a[0] - b[0])[0];
   /** #487 La bulle attend la fin de la cascade en cours (au moins `min` ms) : rien ne la cache. */
   const calm = (fn: () => void, min = 0) =>
     window.setTimeout(() => {
@@ -134,7 +136,7 @@ export function playInit(app: HTMLElement): Game {
             onOk: () => game.revealLetter(),
           });
         // #732 La pull request s'ouvre d'elle-même à la dernière case : « merge final » se découvre avant le dernier mot
-        if (solved === INIT_GRID.words.length - 1) calm(() => show("merge", () => game.anchor("mystery"), { onOk: cascadeTip }));
+        if (solved === INIT_GRID.words.length - 1) calm(() => show("merge", () => game.cellEl(gold[0], gold[1]), { onOk: cascadeTip }));
       }
       if (e.type === "debug" && current("jetons")) closeBubble(); // le panneau s'ouvre là où est la bulle
       if (e.type === "reveal" && current("jetons")) window.setTimeout(() => current("jetons") && closeBubble(), 1200);

@@ -132,6 +132,7 @@ export async function pressMerge(page: Page) {
  * Grille déjà validée (#732) : la carte s'ouvre seule, il ne reste qu'à presser. Trouvé avant la fin, attend que la main revienne (`wait: false` : non).
  */
 export async function guessMystery(page: Page, answer: string, { wait = true } = {}) {
+  await expect(page.locator(".clue-list li").first()).toBeAttached(); // grille affichée
   const solved = await page.locator(".clue-list li:not(.done)").count() === 0;
   if (!solved) {
     await openMerge(page);

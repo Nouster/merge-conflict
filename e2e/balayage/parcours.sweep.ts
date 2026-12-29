@@ -63,11 +63,12 @@ test("git init : le tutoriel joué jusqu'au Build #1", async ({ page }, info) =>
   await typeText(page, info, "EAD");
   await submit(page, info);
   await expect(bubble).toContainText("6/9");
+  await checkScreen(page, info, "init-merge", { shot: true });
+  await ok();
+  await expect(bubble).toContainText("7/9");
   await checkScreen(page, info, "init-cascade", { shot: true });
   await typeText(page, info, "EG");
   await submit(page, info);
-  await expect(bubble).toContainText("7/9");
-  await checkScreen(page, info, "init-6", { shot: true });
   await guessMystery(page, "INIT");
   const card = page.getByRole("dialog", { name: "Build #1 · git init" });
   await expect(card).toBeVisible({ timeout: 20_000 });

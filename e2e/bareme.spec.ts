@@ -41,7 +41,7 @@ for (const [id, seed, bank, perfect] of CASES)
     const mergeAt = perfect ? 0 : Math.floor(r() * (G.n + 1));
     const log: string[] = [];
     const merge = async () => {
-      if (!perfect && r() < 0.4) {
+      if (!perfect && mergeAt < order.length && r() < 0.4) { // grille finie : la pull request s'ouvre seule, rien à proposer
         p.mergeRate();
         log.push("merge raté");
         await guessMystery(page, "Z".repeat(g.mystery.answer.length));
