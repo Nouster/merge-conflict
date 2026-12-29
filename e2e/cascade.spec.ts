@@ -42,9 +42,9 @@ test("dernier mot : la saisie du merge final attend la fin de la cascade", async
   await solveAll(page, g, [...answers, "REMOVE"]);
   // grille à 32 mots : le tampon du mot d'avant peut encore être là
   await expect(page.locator(".cx-stamp .cx-name").last()).toHaveText("octopus merge");
-  await expect(page.locator(".merge-bar")).toBeHidden();
+  await expect(page.locator(".pr-card")).toHaveCount(0);
   await expect(page.locator(".checks-banner")).toHaveCount(0);
-  await expect(page.locator(".merge-bar")).toBeVisible();
+  await expect(page.locator(".pr-card")).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(".cx-stamp, .cx-tag")).toHaveCount(0);
 });
 

@@ -6,6 +6,8 @@ The "Upcoming" section lists what is already on develop and not yet in productio
 
 ## Upcoming · Career Line & Cherry-pick
 
+- feat: The final merge is now a fill-the-gaps puzzle: golden letters you found are already placed, you earn up to 3 000 points for guessing the rest and 1 000 for finishing the grid, and leaderboards start over
+- feat: Once the final word is in, you press "Merge pull request" yourself, with the story behind the word and an example to read first
 - fix: Words that did not belong to their branch (such as agile ceremonies in DevOps) have been replaced, and the grids concerned were rebuilt
 - feat: Everything that unfolds now shows the same round chevron, pointing down when closed and up when open
 - feat: Every chip in Setup now shows its universe, and a new tab lets you pick and plug chips by universe

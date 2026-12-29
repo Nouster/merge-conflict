@@ -16,20 +16,19 @@ test("le score maximal dépasse toujours une partie parfaite, la durée minimale
     // partie parfaite : tous les mots au palier ×3, cascades ×3 (#481 #497), merge final à vide, 5 jetons gardés
     const placed = placedWords(g);
     const cascades = placed.reduce((n, w, i) => n + cascadePoints(linksOf(w, placed, (o) => placed.indexOf(o) < i).length, 3), 0);
-    const perfect = cascades + g.words.reduce((n, w) => n + Math.round(wordBase(w.answer.length, g.level) * 3), 0) + SCORE.mysteryBase + SCORE.mysteryEarlyMax + 5 * SCORE.tokenLeft;
+    const perfect = cascades + g.words.reduce((n, w) => n + Math.round(wordBase(w.answer.length, g.level) * 3), 0) + SCORE.mysteryGuess + SCORE.delivered + 5 * SCORE.tokenLeft;
     assert.ok(maxScore(g) > perfect, `${g.id} : max_score ${maxScore(g)} ≤ partie parfaite ${perfect}`);
     const min = minDuration(g);
     assert.ok(min >= 10_000 && min <= 60_000, `${g.id} : durée minimale ${min} ms hors de l'intervalle humain`);
   }
 });
 
-// #497 Le merge final reste le plus gros gain d'un coup, même trouvé en dernier : vérifié sur chaque mot de chaque grille, même future.
-test("aucun mot ne peut rapporter plus que le merge final (2 500 au minimum)", () => {
+// #732 Un mot peut désormais rapporter plus qu'un merge final presque donné (voulu) ; le plafond d'un mot reste surveillé.
+test("plus gros gain possible d'un seul mot, toutes grilles", () => {
   let top = { gain: 0, id: "" };
   for (const g of grids)
     g.words.forEach((w, i) => {
       const gain = maxWordGain(g, i);
-      assert.ok(gain < SCORE.mysteryBase, `${g.id} : ${w.answer} peut rapporter ${gain} ≥ ${SCORE.mysteryBase}`);
       if (gain > top.gain) top = { gain, id: `${g.id} ${w.answer}` };
     });
   assert.equal(top.gain, 1135, `plus gros mot possible : ${top.id}`);
@@ -48,7 +47,7 @@ test("#633 partie parfaite de git-1 : 12 566 points dans le meilleur ordre trouv
   const placed = placedWords(g);
   const top = SCORE.combo[SCORE.combo.length - 1];
   const found = new Set();
-  let score = SCORE.mysteryBase + SCORE.mysteryEarlyMax, streak = 0, series = { run: 0, paid: false, given: false };
+  let score = SCORE.mysteryGuess + SCORE.delivered, streak = 0, series = { run: 0, paid: false, given: false };
   const tokens = TOKEN_CAP;
   for (const answer of order) {
     const i = g.words.findIndex((w) => w.answer === answer);
@@ -76,7 +75,7 @@ test("une grille plus grande demande plus de temps et plus de points", () => {
 
 test("supabase/grids.sql correspond à src/grids (npm run grids:sql)", () => {
   assert.equal(readFileSync(new URL("../../supabase/grids.sql", import.meta.url), "utf8"), gridsSql());
-  assert.equal(GRID_VERSION, 3, "#633 barème v5 : nouveau départ des classements");
+  assert.equal(GRID_VERSION, 4, "#732 merge final deviné : nouveau départ des classements");
 });
 
 // #452 Sans migration, une nouvelle grille n'arriverait jamais dans les bases Supabase.
