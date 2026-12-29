@@ -28,7 +28,11 @@ Des annuaires : un nom mène à un numéro.
 ## En Java
 
 ```java
-Map<String, Integer> ages = Map.of("Ana", 30); // immuable
+import java.util.Map;
+
+class Annuaire {
+    Map<String, Integer> ages = Map.of("Ana", 30); // immuable
+}
 ```
 
 ## Pièges courants

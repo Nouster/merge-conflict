@@ -28,7 +28,9 @@ Une valise qu'on remplit sans jamais rien retirer.
 ## En Java
 
 ```java
-void traiter(String a, String b, int c, boolean d, boolean e) {} // trop de paramètres
+class Commande {
+    void traiter(String a, String b, int c, boolean d, boolean e) {} // trop de paramètres
+}
 ```
 
 ## Pièges courants

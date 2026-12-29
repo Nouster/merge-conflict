@@ -28,7 +28,13 @@ La répartition des rôles dans une équipe selon qui sait.
 ## En Java
 
 ```java
-class Panier { int total() { return lignes.stream().mapToInt(Ligne::prix).sum(); } } // expert
+import java.util.List;
+
+record Panier(List<Integer> prix) {
+    int total() { // expert : il détient les données
+        return prix.stream().mapToInt(Integer::intValue).sum();
+    }
+}
 ```
 
 ## Pièges courants

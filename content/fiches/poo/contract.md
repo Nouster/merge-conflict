@@ -28,7 +28,15 @@ Un distributeur : une pièce correcte donne une boisson.
 ## En Java
 
 ```java
-Objects.requireNonNull(nom); // précondition vérifiée
+import java.util.Objects;
+
+class Client {
+    private final String nom;
+
+    Client(String nom) {
+        this.nom = Objects.requireNonNull(nom); // précondition vérifiée
+    }
+}
 ```
 
 ## Pièges courants

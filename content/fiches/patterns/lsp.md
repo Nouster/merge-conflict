@@ -28,7 +28,13 @@ Un remplaçant qui tient le même poste sans surprendre.
 ## En Java
 
 ```java
-List<String> l = new ArrayList<>(); // toute List doit convenir ici
+import java.util.List;
+
+class Rapport {
+    int compter(List<String> lignes) { // toute List doit convenir ici
+        return lignes.size();
+    }
+}
 ```
 
 ## Pièges courants

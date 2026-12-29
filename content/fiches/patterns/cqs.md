@@ -28,8 +28,10 @@ Lire l'heure ne doit pas régler la montre.
 ## En Java
 
 ```java
-int size();      // requête : ne change rien
-void add(T item); // commande : ne renvoie rien
+interface Pile<T> {
+    int size();       // requête : ne change rien
+    void add(T item); // commande : ne renvoie rien
+}
 ```
 
 ## Pièges courants

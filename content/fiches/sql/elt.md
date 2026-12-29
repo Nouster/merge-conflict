@@ -28,7 +28,9 @@ Ranger d'abord les courses, cuisiner ensuite.
 ## En pratique
 
 ```sql
-CREATE TABLE ventes_propres AS SELECT * FROM ventes_brutes WHERE total > 0; -- transformation après chargement
+CREATE TABLE ventes_brutes (id INTEGER, total INTEGER);
+CREATE TABLE ventes_propres AS
+  SELECT * FROM ventes_brutes WHERE total > 0; -- transformation après chargement
 ```
 
 ## Pièges courants

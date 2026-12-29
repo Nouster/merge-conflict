@@ -28,7 +28,13 @@ Cuisiner un plat et laisser la cuisine en désordre.
 ## En Java
 
 ```java
-total += prix; // effet de bord sur une variable externe
+class Caisse {
+    private int total;
+
+    void encaisser(int prix) {
+        total += prix; // effet de bord sur un champ
+    }
+}
 ```
 
 ## Pièges courants

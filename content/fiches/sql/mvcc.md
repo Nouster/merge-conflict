@@ -27,8 +27,8 @@ Chacun relit sa photocopie pendant qu'on prépare la nouvelle édition.
 
 ## En pratique
 
-```sql
-SELECT xmin, xmax, * FROM comptes; -- versions de ligne sous PostgreSQL
+```text
+SELECT xmin, xmax, * FROM comptes;  -- versions de ligne sous PostgreSQL
 ```
 
 ## Pièges courants

@@ -28,7 +28,9 @@ Regarder la personne juste devant dans la file.
 ## En pratique
 
 ```sql
-SELECT mois, total - LAG(total) OVER (ORDER BY mois) AS ecart FROM ventes; -- ligne précédente
+CREATE TABLE ventes (mois INTEGER, total INTEGER);
+SELECT mois, total - LAG(total) OVER (ORDER BY mois) AS ecart -- ligne précédente
+FROM ventes;
 ```
 
 ## Pièges courants

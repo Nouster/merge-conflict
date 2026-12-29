@@ -28,10 +28,17 @@ Vérifier la porte, puis revérifier une fois la clé en main.
 ## En Java
 
 ```java
-private static volatile Db i; // volatile obligatoire
-static Db get() {
-  if (i == null) synchronized (Db.class) { if (i == null) i = new Db(); }
-  return i;
+class Db {
+    private static volatile Db instance; // volatile obligatoire
+
+    static Db get() {
+        if (instance == null) {
+            synchronized (Db.class) {
+                if (instance == null) instance = new Db();
+            }
+        }
+        return instance;
+    }
 }
 ```
 

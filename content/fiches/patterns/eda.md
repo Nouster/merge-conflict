@@ -28,7 +28,15 @@ Une radio : l'émetteur ignore qui écoute.
 ## En Java
 
 ```java
-bus.publish(new OrderPaid(id)); // l'émetteur ignore les abonnés
+import java.util.function.Consumer;
+
+class Caisse {
+    record OrderPaid(String id) {}
+
+    void payer(String id, Consumer<OrderPaid> bus) {
+        bus.accept(new OrderPaid(id)); // l'émetteur ignore les abonnés
+    }
+}
 ```
 
 ## Pièges courants
