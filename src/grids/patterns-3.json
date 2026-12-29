@@ -25,67 +25,79 @@
         3
       ],
       [
-        2,
-        12
+        6,
+        8
       ],
       [
         13,
         0
       ],
       [
-        8,
-        12
+        2,
+        11
       ],
       [
         10,
         5
       ],
       [
-        1,
-        5
+        2,
+        4
       ],
       [
-        16,
-        5
+        8,
+        12
       ],
       [
         9,
         1
       ],
       [
-        8,
-        8
+        15,
+        6
       ],
       [
-        18,
-        7
+        15,
+        12
       ]
     ]
   },
   "words": [
     {
+      "number": 2,
+      "dir": "across",
+      "row": 0,
+      "col": 6,
+      "answer": "MAILBOX",
+      "clue": "`actor ! Msg` range le message dans sa ___.",
+      "alt": [
+        "File d'attente privée d'un acteur."
+      ],
+      "fact": "L'acteur traite un message à la fois."
+    },
+    {
       "number": 5,
       "dir": "across",
       "row": 1,
       "col": 1,
-      "answer": "DATACLASS",
-      "clue": "`getX(); setX(v);` partout, aucune règle : le smell « ___ ».",
+      "answer": "KATA",
+      "clue": "« Gilded Rose » : un ___ classique pour s'entraîner au refactoring.",
       "alt": [
-        "Une classe qui n'est qu'un sac de champs."
+        "Exercice qu'on répète pour apprendre à appliquer un patron ou un refactoring."
       ],
-      "fact": "Un record immuable pour transporter n'est pas forcément un défaut."
+      "fact": "Le mot vient des arts martiaux."
     },
     {
       "number": 7,
       "dir": "across",
       "row": 2,
-      "col": 9,
-      "answer": "PATH",
-      "clue": "`___.of(\"a\", \"b\")` : où trouver un fichier, en anglais.",
+      "col": 4,
+      "answer": "COPYPASTE",
+      "clue": "Anti-patron : dupliquer un bloc puis le retoucher au lieu de le factoriser.",
       "alt": [
-        "`GET /orders/{id}` : la partie après l'hôte."
+        "Un bug corrigé ici revit dans trois clones : c'est du « ___ programming »."
       ],
-      "fact": "Java préfère ce type à l'ancienne classe `File`."
+      "fact": "Chaque clone évolue à part, et les corrections n'atteignent qu'une partie d'entre eux."
     },
     {
       "number": 8,
@@ -102,29 +114,17 @@
     {
       "number": 9,
       "dir": "across",
-      "row": 3,
-      "col": 7,
-      "answer": "ANY",
-      "clue": "`CompletableFuture.___Of(a, b)` : la première réponse l'emporte.",
-      "alt": [
-        "En TypeScript, le type qui désactive toute vérification."
-      ],
-      "fact": "Utile pour interroger deux répliques et prendre la plus rapide."
-    },
-    {
-      "number": 10,
-      "dir": "across",
       "row": 4,
       "col": 10,
       "answer": "JOB",
-      "clue": "`@Scheduled(cron = \"0 0 2 * * *\")` : un traitement de nuit, en 3 lettres.",
+      "clue": "Competing Consumers : chaque ___ de la file n'est pris que par un seul worker.",
       "alt": [
-        "Tâche mise en file pour être exécutée plus tard."
+        "Patron Commande : un traitement différé, mis en file pour la nuit (3 lettres)."
       ],
       "fact": "Elle doit supporter d'être relancée."
     },
     {
-      "number": 11,
+      "number": 10,
       "dir": "across",
       "row": 5,
       "col": 0,
@@ -153,9 +153,9 @@
       "row": 9,
       "col": 0,
       "answer": "MUTABLE",
-      "clue": "`map.put(key, v); key.setId(2);` : la clé ___ devient introuvable.",
+      "clue": "Flyweight partagé avec un `setColor()` : tous changent de couleur, car il est ___.",
       "alt": [
-        "Objet dont l'état peut changer après sa création."
+        "Ce qu'un Value Object ne doit jamais être : modifiable après création (anglais)."
       ],
       "fact": "Une clé de map de ce genre produit des bugs sournois."
     },
@@ -189,9 +189,9 @@
       "row": 12,
       "col": 0,
       "answer": "REPLICA",
-      "clue": "`kind: Deployment` demande 3 copies : 3 ___s.",
+      "clue": "`write(primary); read(___);` : en CQRS, la valeur lue peut être ancienne.",
       "alt": [
-        "Copie d'une base servant les lectures, avec un peu de retard."
+        "« Read ___ » : copie de la base qui sert les lectures, avec un peu de retard."
       ],
       "fact": "Le retard de réplication surprend après une écriture."
     },
@@ -201,9 +201,9 @@
       "row": 13,
       "col": 8,
       "answer": "AWAIT",
-      "clue": "`latch.___(2, TimeUnit.SECONDS);`",
+      "clue": "`barrier.___();` : chaque thread attend ici les autres (patron Barrier).",
       "alt": [
-        "`const user = ___ fetchUser();` suspend la fonction."
+        "`___ Promise.all(calls);` : Scatter-Gather attend toutes les réponses."
       ],
       "fact": "Il attend sans bloquer en JavaScript."
     },
@@ -237,9 +237,9 @@
       "row": 16,
       "col": 3,
       "answer": "NOTIFY",
-      "clue": "`synchronized(q) { q.add(x); q.___All(); }`",
+      "clue": "`state = x; ___Observers();` : le sujet du patron Observer prévient ses abonnés.",
       "alt": [
-        "Réveille un thread en attente sur un moniteur."
+        "Guarded Suspension : `synchronized(q) { q.add(x); q.___All(); }`"
       ],
       "fact": "La variante « All » est plus sûre quand plusieurs conditions coexistent."
     },
@@ -273,35 +273,23 @@
       "row": 0,
       "col": 2,
       "answer": "HANDLE",
-      "clue": "Référence typée vers un champ ou une méthode, fournie par `java.lang.invoke`.",
+      "clue": "`class Str { StrImpl* p; }` : un Bridge, ou idiome « ___/Body ».",
       "alt": [
-        "Poignée, en anglais : un accès direct et typé à une variable ou une méthode."
+        "Idiome Pimpl : la classe publique joue ce rôle et délègue à un corps caché (anglais)."
       ],
-      "fact": "Elle permet des opérations atomiques sans créer d'objet atomique."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 4,
-      "answer": "MAILBOX",
-      "clue": "`actor ! Msg` range le message dans sa ___.",
-      "alt": [
-        "File d'attente privée d'un acteur."
-      ],
-      "fact": "L'acteur traite un message à la fois."
+      "fact": "L'idiome Pimpl du C++ est de cette famille : il évite de recompiler les clients."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 7,
-      "answer": "KATA",
-      "clue": "Exercice répété pour affiner une technique, comme « FizzBuzz » en TDD.",
+      "col": 8,
+      "answer": "ISP",
+      "clue": "Sigle : aucun client ne doit dépendre de méthodes qu'il n'utilise pas.",
       "alt": [
-        "« Code ___ » : on refait le même problème pour le style, pas pour la solution."
+        "Un `Robot` forcé d'implémenter `eat()` dans `Worker` : quel principe de SOLID ?"
       ],
-      "fact": "Le mot vient des arts martiaux."
+      "fact": "Il est né d'un travail de Robert C. Martin pour Xerox, sur un logiciel d'imprimante."
     },
     {
       "number": 4,
@@ -319,13 +307,13 @@
       "number": 6,
       "dir": "down",
       "row": 1,
-      "col": 9,
-      "answer": "SPY",
-      "clue": "`List<String> list = ___(new ArrayList<>());` en Mockito.",
+      "col": 4,
+      "answer": "ACL",
+      "clue": "Sigle DDD : traducteur qui empêche le modèle d'un vieux système de contaminer le vôtre.",
       "alt": [
-        "Un vrai objet dont on observe les appels."
+        "`LegacyCustomerTranslator` convertit `CUST_NM` avant l'entrée dans le domaine : une ___."
       ],
-      "fact": "À la différence d'un mock, il exécute le vrai code."
+      "fact": "Dans « Anti-Corruption Layer », la corruption vise le modèle métier, pas les données."
     },
     {
       "number": 8,
@@ -340,7 +328,7 @@
       "fact": "La variante à vue passive facilite les tests."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "down",
       "row": 5,
       "col": 1,
@@ -350,6 +338,18 @@
         "En REST, chaque URL désigne une ___."
       ],
       "fact": "En REST, le même mot désigne ce que désigne une URL."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "CONWAY",
+      "clue": "Loi de ___ : l'architecture reproduit la communication entre les équipes.",
+      "alt": [
+        "Quatre équipes écrivent un compilateur : il aura quatre passes. Quelle loi ?"
+      ],
+      "fact": "La manœuvre inverse réorganise les équipes pour obtenir l'architecture voulue."
     },
     {
       "number": 13,
@@ -369,9 +369,9 @@
       "row": 7,
       "col": 5,
       "answer": "IDLE",
-      "clue": "`keepAliveTime` : durée d'un thread ___ avant sa suppression.",
+      "clue": "`pool.setMax___(8);` : plafond d'objets au repos dans un Object Pool.",
       "alt": [
-        "État d'un pool sans tâche à traiter."
+        "`keepAliveTime` : un worker en trop, resté ___ ce temps-là, quitte le Thread Pool."
       ],
       "fact": "Les threads principaux restent par défaut."
     },

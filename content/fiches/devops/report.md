@@ -1,7 +1,7 @@
 ---
 mot: REPORT
 titre: "Rapport"
-niveau: 1
+niveau: 3
 voir_aussi: [PASS, SHELL, TEST]
 docs:
   - titre: "GitHub Docs – Rapport"

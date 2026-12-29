@@ -90,9 +90,9 @@
       "row": 6,
       "col": 0,
       "answer": "INPUT",
-      "clue": "Données reçues par le programme (mot anglais).",
+      "clue": "`System.in` est un `___Stream`, classe abstraite des flux d'octets lus.",
       "alt": [
-        "Le clavier en fournit via `System.in`."
+        "`new ___StreamReader(System.in)` : transformer les octets lus en caractères."
       ],
       "fact": "Une donnée reçue de l'extérieur se vérifie toujours."
     },
@@ -186,9 +186,9 @@
       "row": 14,
       "col": 0,
       "answer": "BUG",
-      "clue": "Défaut qui fait agir un programme autrement que prévu.",
+      "clue": "Une `NullPointerException` imprévue, sur un objet jamais créé, en révèle un.",
       "alt": [
-        "Une boucle qui saute le dernier élément en est un."
+        "`==` au lieu de `equals` entre deux `String` : un ___ classique en Java."
       ],
       "fact": "Grace Hopper a popularisé l'anecdote de l'insecte dans la machine."
     },
@@ -282,9 +282,9 @@
       "row": 3,
       "col": 2,
       "answer": "COMPILE",
-      "clue": "Traduire le code source avant l'exécution (verbe anglais).",
+      "clue": "Ce que Java fait avant d'exécuter : vérifier les types des classes (verbe anglais).",
       "alt": [
-        "`javac` sert à ___ les fichiers `.java`."
+        "Oublier une méthode de son interface provoque une « ___ error »."
       ],
       "fact": "Une erreur de type l'empêche : aucun `.class` n'est produit."
     },
@@ -306,9 +306,9 @@
       "row": 6,
       "col": 11,
       "answer": "CODE",
-      "clue": "`javac` compile le ___ que tu as écrit.",
+      "clue": "L'encapsulation empêche le reste du ___ de toucher directement aux champs.",
       "alt": [
-        "La JVM ne lit pas le ___ source, mais sa traduction par `javac`."
+        "Placé dans une classe mère, il n'est plus dupliqué dans les classes filles."
       ],
       "fact": "Un code mort n'est jamais exécuté, mais il faut quand même le relire."
     },
@@ -330,9 +330,9 @@
       "row": 9,
       "col": 0,
       "answer": "FIND",
-      "clue": "Chercher un élément (verbe anglais).",
+      "clue": "`stream().filter(…).___First()` rend le premier objet qui convient.",
       "alt": [
-        "`indexOf` sert à ___ la position d'une valeur."
+        "`matcher.___()` avance à l'occurrence suivante d'un motif dans un `String`."
       ],
       "fact": "Dans une liste non triée, il faut parcourir élément par élément."
     },

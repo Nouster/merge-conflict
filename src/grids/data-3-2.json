@@ -104,6 +104,18 @@
       "number": 10,
       "dir": "across",
       "row": 5,
+      "col": 0,
+      "answer": "KDE",
+      "clue": "`sns.___plot(data=df, x=\"age\")`",
+      "alt": [
+        "`df[\"age\"].plot(kind=\"___\")`"
+      ],
+      "fact": "La largeur de bande compte plus que le noyau : trop petite, la courbe se hérisse."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 5,
       "col": 7,
       "answer": "SERIES",
       "clue": "`>>> type(df[\"age\"]).__name__\n'___'`",
@@ -113,7 +125,7 @@
       "fact": "Additionner deux Series aligne sur l'index, pas sur la position : des `NaN` peuvent surgir."
     },
     {
-      "number": 11,
+      "number": 12,
       "dir": "across",
       "row": 7,
       "col": 0,
@@ -125,7 +137,7 @@
       "fact": "Le terme vient de la physique statistique : la loi de Boltzmann divise l'énergie par elle."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -137,7 +149,7 @@
       "fact": "Un adaptateur pèse souvent quelques mégaoctets, là où le modèle de base se compte en gigaoctets."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "across",
       "row": 9,
       "col": 5,
@@ -149,7 +161,7 @@
       "fact": "Piège PyTorch : dans BatchNorm, ce réglage pèse la nouvelle statistique, pas l'historique."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "across",
       "row": 11,
       "col": 5,
@@ -161,7 +173,7 @@
       "fact": "Un changement d'unité en amont ne lève aucune erreur : seule une règle explicite l'arrête."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "across",
       "row": 13,
       "col": 4,
@@ -173,7 +185,7 @@
       "fact": "Timsort, l'algorithme de tri historique de Python, a été écrit par Tim Peters en 2002."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "across",
       "row": 13,
       "col": 9,
@@ -185,7 +197,7 @@
       "fact": "Pour adapter un réseau pré-entraîné à de nouvelles classes, on change souvent sa seule dernière couche."
     },
     {
-      "number": 23,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 0,
@@ -197,7 +209,7 @@
       "fact": "Un `y` de forme `(n, 1)` au lieu de `(n,)` déclenche un avertissement chez plusieurs modèles scikit-learn."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 4,
@@ -293,7 +305,7 @@
       "fact": "Chez scikit-learn, un score plus grand est toujours meilleur : d'où le nom `neg_mean_squared_error`."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "down",
       "row": 5,
       "col": 7,
@@ -305,7 +317,7 @@
       "fact": "InstructGPT (2022) enchaînait un apprentissage sur des démonstrations puis du RLHF."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "down",
       "row": 7,
       "col": 1,
@@ -317,7 +329,7 @@
       "fact": "Le nom est un jeu de mots : en anglais, il se prononce comme la lettre I de la matrice identité."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "down",
       "row": 7,
       "col": 3,
@@ -329,7 +341,7 @@
       "fact": "`pct_change` renvoie une fraction, pas un pourcentage : 0.05 veut dire 5 %."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "down",
       "row": 9,
       "col": 0,
@@ -341,7 +353,7 @@
       "fact": "Le `float16` plafonne à 65504 et écrase les tout petits gradients : d'où la mise à l'échelle de la perte."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "down",
       "row": 9,
       "col": 2,
@@ -353,7 +365,7 @@
       "fact": "Un pouce baissé n'est qu'un signal partiel : beaucoup d'utilisateurs ne votent jamais."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "down",
       "row": 9,
       "col": 5,
@@ -365,7 +377,7 @@
       "fact": "Cette moyenne donne le même poids à une classe de 10 exemples qu'à une classe de 10 000."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "down",
       "row": 9,
       "col": 7,
@@ -377,7 +389,7 @@
       "fact": "Surveiller la seule latence ne suffit pas : un modèle peut répondre très vite et très faux."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "down",
       "row": 9,
       "col": 10,
@@ -389,7 +401,7 @@
       "fact": "En algèbre, la somme de la diagonale égale aussi la somme des valeurs propres."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "down",
       "row": 9,
       "col": 12,
@@ -401,7 +413,7 @@
       "fact": "Noter le commit et la version des données permet de reconstruire un modèle des mois plus tard."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "down",
       "row": 13,
       "col": 4,
@@ -413,7 +425,7 @@
       "fact": "Un modèle exposé en HTTP doit préparer les données exactement comme à l'entraînement."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "down",
       "row": 13,
       "col": 9,
@@ -423,18 +435,6 @@
         "`>>> x = rng.exponential(size=99_999)\n>>> az.___(x, prob=0.94).round(2)\narray([0.  , 2.82])`"
       ],
       "fact": "Contrairement à l'intervalle à queues égales, celui-ci contient toujours le mode d'une loi unimodale."
-    },
-    {
-      "number": 25,
-      "dir": "down",
-      "row": 15,
-      "col": 6,
-      "answer": "TTL",
-      "clue": "`> SET pred:42 0.83 EX 60\nOK\n> ___ pred:42\n(integer) 57`",
-      "alt": [
-        "`kind: Job\nspec:\n  ___SecondsAfterFinished: 600`"
-      ],
-      "fact": "En IPv4, ce champ d'un paquet baisse à chaque routeur : à zéro, le paquet est jeté."
     }
   ]
 }

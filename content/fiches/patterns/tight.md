@@ -1,7 +1,7 @@
 ---
 mot: "TIGHT"
 titre: "Couplage fort"
-niveau: 1
+niveau: 2
 voir_aussi: ["RULE", "OPEN", "YAGNI"]
 docs:
   - titre: "Refactoring.Guru – Les patrons de conception"

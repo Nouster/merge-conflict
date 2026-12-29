@@ -2,7 +2,7 @@
 mot: SPIKE
 titre: "Pic de charge"
 niveau: 3
-voir_aussi: [SHARD, HPA, STICKY]
+voir_aussi: [HPA, STICKY]
 docs:
   - titre: "grafana.com – Pic de charge"
     url: https://grafana.com/docs/k6/latest/

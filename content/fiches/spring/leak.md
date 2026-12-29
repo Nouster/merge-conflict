@@ -2,7 +2,7 @@
 mot: LEAK
 titre: "Fuite mémoire"
 niveau: 3
-voir_aussi: ["BOUND", "SANDBOX"]
+voir_aussi: []
 docs:
   - titre: "Spring Boot – Auto-configuration"
     url: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html

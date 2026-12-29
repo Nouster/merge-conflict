@@ -2,7 +2,7 @@
 mot: ENCRYPTION
 titre: ENCRYPTION
 niveau: 2
-voir_aussi: [PASSWORD, SECRET, SSL]
+voir_aussi: [PASSWORD, SSL]
 docs:
   - titre: Documentation PostgreSQL – pgcrypto
     url: https://www.postgresql.org/docs/current/pgcrypto.html

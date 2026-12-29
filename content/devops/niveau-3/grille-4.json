@@ -4,268 +4,40 @@
   "title": "Gérer un incident",
   "branch": "fix/panne",
   "seed": 2,
-  "mystery": {
-    "answer": "INCIDENT",
-    "clue": "Un évènement imprévu qui dégrade le service et demande une réponse organisée.",
-    "fact": "Un responsable unique coordonne la réponse."
-  },
+  "mystery": {"answer": "INCIDENT", "clue": "Un évènement imprévu qui dégrade le service et demande une réponse organisée.", "fact": "Un responsable unique coordonne la réponse."},
   "words": [
-    {
-      "answer": "STARTUP",
-      "clue": "`___Probe` : laisser une application lente démarrer.",
-      "alt": [
-        "`failureThreshold: 30` pour le démarrage : quelle sonde ?"
-      ],
-      "fact": "Tant qu'elle n'a pas réussi, les autres sondes attendent."
-    },
-    {
-      "answer": "TEAM",
-      "clue": "`CODEOWNERS` : `/infra/ @acme/ops` désigne une ___.",
-      "alt": [
-        "Une ___ « you build it, you run it »."
-      ],
-      "fact": "La taille de l'équipe limite ce qu'elle peut exploiter."
-    },
-    {
-      "answer": "POSTMORTEM",
-      "clue": "Chronologie, causes, actions : quel document après la panne ?",
-      "alt": [
-        "« Blameless ___ » : analyse sans chercher de coupable."
-      ],
-      "fact": "Sans actions suivies, la panne revient."
-    },
-    {
-      "answer": "BLAME",
-      "clue": "`git ___ deploy.yaml` : qui a touché cette ligne ?",
-      "alt": [
-        "Une revue sans « ___ » cherche les causes, pas les fautifs."
-      ],
-      "fact": "Punir l'erreur la fait cacher."
-    },
-    {
-      "answer": "SCALE",
-      "clue": "`kubectl ___ deploy/api --replicas=6`",
-      "alt": [
-        "`docker compose up --___ worker=3`"
-      ],
-      "fact": "L'HPA le fait selon des métriques."
-    },
-    {
-      "answer": "QUERY",
-      "clue": "`PromQL` : `sum(rate(x[5m]))` est une ___.",
-      "alt": [
-        "`EXPLAIN ANALYZE` étudie une ___ lente."
-      ],
-      "fact": "Une requête lente est une cause fréquente d'incident."
-    },
-    {
-      "answer": "RESTART",
-      "clue": "`kubectl rollout ___ deploy/api`",
-      "alt": [
-        "`systemctl ___ nginx` : arrêter puis relancer."
-      ],
-      "fact": "Relancer soulage, mais ne corrige pas la cause."
-    },
-    {
-      "answer": "REBOOT",
-      "clue": "`sudo shutdown -r now` redémarre la machine : un ___.",
-      "alt": [
-        "Sur Kubernetes, Kured planifie le ___ des nœuds après une mise à jour."
-      ],
-      "fact": "Vider le nœud avant évite de couper le trafic."
-    },
-    {
-      "answer": "TIMEOUT",
-      "clue": "`504 Gateway ___`",
-      "alt": [
-        "`context deadline exceeded` : quelle limite est dépassée ?"
-      ],
-      "fact": "Sans limite, un appel bloqué consomme des connexions jusqu'à la panne."
-    },
-    {
-      "answer": "PAGER",
-      "clue": "`___Duty` réveille la personne d'astreinte.",
-      "alt": [
-        "`--no-___` pour éviter que git bloque un script."
-      ],
-      "fact": "Avant les smartphones, les médecins de garde en portaient un à la ceinture."
-    },
-    {
-      "answer": "APPLY",
-      "clue": "`kubectl ___ -f deploy.yaml`",
-      "alt": [
-        "`terraform ___ tf.plan`"
-      ],
-      "fact": "La commande déclarative se relance sans risque de doublon."
-    },
-    {
-      "answer": "FAILOVER",
-      "clue": "La base principale tombe, le réplica prend le relais.",
-      "alt": [
-        "`patroni` : un `___` automatique de PostgreSQL."
-      ],
-      "fact": "Une bascule jamais testée échoue souvent le jour J."
-    },
-    {
-      "answer": "PAGE",
-      "clue": "Envoyer un appel urgent à la personne d'astreinte.",
-      "alt": [
-        "`severity: ___` sur une alerte : elle réveille quelqu'un."
-      ],
-      "fact": "Ce qui peut attendre le matin doit devenir un ticket."
-    },
-    {
-      "answer": "ALERT",
-      "clue": "`expr: error_rate > 0.05 … for: 10m` : quelle règle ?",
-      "alt": [
-        "`[FIRING:1] HighLatency` : un message d'___."
-      ],
-      "fact": "La durée `for` évite de sonner au moindre pic."
-    },
-    {
-      "answer": "CHAOS",
-      "clue": "Tuer des pods au hasard en production : quelle ingénierie ?",
-      "alt": [
-        "`___ Monkey` de Netflix."
-      ],
-      "fact": "On commence petit, avec un bouton d'arrêt."
-    },
-    {
-      "answer": "NAMESPACE",
-      "clue": "`kubectl get pods -n prod` : que désigne `-n` ?",
-      "alt": [
-        "`metadata: ___: shop`"
-      ],
-      "fact": "Il isole les noms, pas à lui seul le réseau."
-    },
-    {
-      "answer": "TRACE",
-      "clue": "`span_id=00f067…` : à quelle donnée appartient ce fragment ?",
-      "alt": [
-        "Suivre une requête à travers 8 services : quelle donnée ?"
-      ],
-      "fact": "Elle montre où le temps est passé."
-    },
-    {
-      "answer": "REPORT",
-      "clue": "Les tests publient leur ___ en artefact, même après un échec. En anglais.",
-      "alt": [
-        "`trivy --format table` produit un ___."
-      ],
-      "fact": "Un rapport publié même en échec aide au diagnostic."
-    },
-    {
-      "answer": "OPERATOR",
-      "clue": "Contrôleur qui gère une application avec des ressources personnalisées.",
-      "alt": [
-        "`CustomResourceDefinition` + contrôleur : quel motif ?"
-      ],
-      "fact": "Il encode le savoir d'exploitation dans du code."
-    },
-    {
-      "answer": "START",
-      "clue": "`systemctl ___ api`",
-      "alt": [
-        "`docker compose ___` : relancer des conteneurs arrêtés."
-      ],
-      "fact": "`start` lance le service tout de suite ; `enable` le programme pour le prochain boot."
-    },
-    {
-      "answer": "TRIAGE",
-      "clue": "Classer les alertes par gravité avant d'agir, comme aux urgences.",
-      "alt": [
-        "`label: needs-___` sur une issue fraîche."
-      ],
-      "fact": "La première question : qui est touché ?"
-    },
-    {
-      "answer": "SSL",
-      "clue": "Ancien protocole de chiffrement du web, remplacé par TLS mais encore souvent cité.",
-      "alt": [
-        "`openssl s_client` diagnostique une erreur ___ / TLS."
-      ],
-      "fact": "La chaîne de certificats incomplète est une cause courante."
-    },
-    {
-      "answer": "EXEC",
-      "clue": "`kubectl ___ -it api-7f9 -- sh`",
-      "alt": [
-        "`livenessProbe: ___: command: [cat, /tmp/ok]`"
-      ],
-      "fact": "Une correction faite à la main dans un pod disparaît avec lui."
-    },
-    {
-      "answer": "LAMBDA",
-      "clue": "`handler(event, context)` déployé sans serveur : quel service AWS ?",
-      "alt": [
-        "`sam deploy` publie une fonction ___."
-      ],
-      "fact": "Sa durée d'exécution est plafonnée à 15 minutes."
-    },
-    {
-      "answer": "ALPINE",
-      "clue": "`apk add --no-cache curl` : quelle image de base ?",
-      "alt": [
-        "`FROM golang:1.23-___`"
-      ],
-      "fact": "Elle utilise musl au lieu de glibc."
-    },
-    {
-      "answer": "ETCD",
-      "clue": "Base clé-valeur qui garde l'état du cluster.",
-      "alt": [
-        "`___ctl snapshot save`"
-      ],
-      "fact": "La perdre sans sauvegarde, c'est perdre le cluster."
-    },
-    {
-      "answer": "ONBUILD",
-      "clue": "Instruction qui s'exécutera dans les images construites sur celle-ci.",
-      "alt": [
-        "`___ COPY . /app`"
-      ],
-      "fact": "Son effet caché la rend rare aujourd'hui."
-    },
-    {
-      "answer": "MTTR",
-      "clue": "Temps moyen pour rétablir le service après une panne.",
-      "alt": [
-        "Détection 5 min + correction 25 min : contribue au ___."
-      ],
-      "fact": "Des retours arrière rapides le réduisent plus qu'une chasse au bug."
-    },
-    {
-      "answer": "RELEASE",
-      "clue": "`helm list` montre chaque ___ installée.",
-      "alt": [
-        "`gh ___ create v2.5.0`"
-      ],
-      "fact": "Helm en garde l'historique pour revenir en arrière."
-    },
-    {
-      "answer": "COVERAGE",
-      "clue": "`lines: 62 % (min 80 %)` fait échouer le job : quelle mesure ?",
-      "alt": [
-        "`jacoco:check` bloque selon la ___."
-      ],
-      "fact": "Un seuil sur le code nouveau est plus juste que sur tout."
-    },
-    {
-      "answer": "TOGGLE",
-      "clue": "`if (flags.newCheckout)` : Martin Fowler appelle cela un « feature ___ ».",
-      "alt": [
-        "Feature ___ : activer sans redéployer."
-      ],
-      "fact": "Un interrupteur oublié devient de la dette."
-    },
-    {
-      "answer": "EXPRESSION",
-      "clue": "`${{ github.ref == 'refs/heads/main' }}` est une ___.",
-      "alt": [
-        "`expr:` d'une alerte Prometheus est une ___ PromQL."
-      ],
-      "fact": "Une expression fausse reste parfois silencieuse."
-    }
+    {"answer": "STARTUP", "clue": "`___Probe` : laisser une application lente démarrer.", "alt": ["`failureThreshold: 30` pour le démarrage : quelle sonde ?"], "fact": "Tant qu'elle n'a pas réussi, les autres sondes attendent."},
+    {"answer": "TEAM", "clue": "`CODEOWNERS` : `/infra/ @acme/ops` désigne une ___.", "alt": ["Une ___ « you build it, you run it »."], "fact": "La taille de l'équipe limite ce qu'elle peut exploiter."},
+    {"answer": "POSTMORTEM", "clue": "Chronologie, causes, actions : quel document après la panne ?", "alt": ["« Blameless ___ » : analyse sans chercher de coupable."], "fact": "Sans actions suivies, la panne revient."},
+    {"answer": "BLAME", "clue": "`git ___ deploy.yaml` : qui a touché cette ligne ?", "alt": ["Une revue sans « ___ » cherche les causes, pas les fautifs."], "fact": "Punir l'erreur la fait cacher."},
+    {"answer": "SCALE", "clue": "`kubectl ___ deploy/api --replicas=6`", "alt": ["`docker compose up --___ worker=3`"], "fact": "L'HPA le fait selon des métriques."},
+    {"answer": "QUERY", "clue": "`PromQL` : `sum(rate(x[5m]))` est une ___.", "alt": ["`EXPLAIN ANALYZE` étudie une ___ lente."], "fact": "Une requête lente est une cause fréquente d'incident."},
+    {"answer": "RESTART", "clue": "`kubectl rollout ___ deploy/api`", "alt": ["`systemctl ___ nginx` : arrêter puis relancer."], "fact": "Relancer soulage, mais ne corrige pas la cause."},
+    {"answer": "REBOOT", "clue": "`sudo shutdown -r now` redémarre la machine : un ___.", "alt": ["Sur Kubernetes, Kured planifie le ___ des nœuds après une mise à jour."], "fact": "Vider le nœud avant évite de couper le trafic."},
+    {"answer": "TIMEOUT", "clue": "`504 Gateway ___`", "alt": ["`context deadline exceeded` : quelle limite est dépassée ?"], "fact": "Sans limite, un appel bloqué consomme des connexions jusqu'à la panne."},
+    {"answer": "PAGER", "clue": "`___Duty` réveille la personne d'astreinte.", "alt": ["`--no-___` pour éviter que git bloque un script."], "fact": "Avant les smartphones, les médecins de garde en portaient un à la ceinture."},
+    {"answer": "APPLY", "clue": "`kubectl ___ -f deploy.yaml`", "alt": ["`terraform ___ tf.plan`"], "fact": "La commande déclarative se relance sans risque de doublon."},
+    {"answer": "FAILOVER", "clue": "La base principale tombe, le réplica prend le relais.", "alt": ["`patroni` : un `___` automatique de PostgreSQL."], "fact": "Une bascule jamais testée échoue souvent le jour J."},
+    {"answer": "PAGE", "clue": "Envoyer un appel urgent à la personne d'astreinte.", "alt": ["`severity: ___` sur une alerte : elle réveille quelqu'un."], "fact": "Ce qui peut attendre le matin doit devenir un ticket."},
+    {"answer": "ALERT", "clue": "`expr: error_rate > 0.05 … for: 10m` : quelle règle ?", "alt": ["`[FIRING:1] HighLatency` : un message d'___."], "fact": "La durée `for` évite de sonner au moindre pic."},
+    {"answer": "CHAOS", "clue": "Tuer des pods au hasard en production : quelle ingénierie ?", "alt": ["`___ Monkey` de Netflix."], "fact": "On commence petit, avec un bouton d'arrêt."},
+    {"answer": "NAMESPACE", "clue": "`kubectl get pods -n prod` : que désigne `-n` ?", "alt": ["`metadata: ___: shop`"], "fact": "Il isole les noms, pas à lui seul le réseau."},
+    {"answer": "TRACE", "clue": "`span_id=00f067…` : à quelle donnée appartient ce fragment ?", "alt": ["Suivre une requête à travers 8 services : quelle donnée ?"], "fact": "Elle montre où le temps est passé."},
+    {"answer": "REPORT", "clue": "Les tests publient leur ___ en artefact, même après un échec. En anglais.", "alt": ["`trivy --format table` produit un ___."], "fact": "Un rapport publié même en échec aide au diagnostic."},
+    {"answer": "OPERATOR", "clue": "Contrôleur qui gère une application avec des ressources personnalisées.", "alt": ["`CustomResourceDefinition` + contrôleur : quel motif ?"], "fact": "Il encode le savoir d'exploitation dans du code."},
+    {"answer": "START", "clue": "`systemctl ___ api`", "alt": ["`docker compose ___` : relancer des conteneurs arrêtés."], "fact": "`start` lance le service tout de suite ; `enable` le programme pour le prochain boot."},
+    {"answer": "TRIAGE", "clue": "Classer les alertes par gravité avant d'agir, comme aux urgences.", "alt": ["`label: needs-___` sur une issue fraîche."], "fact": "La première question : qui est touché ?"},
+    {"answer": "SSL", "clue": "`curl: (60) ___ certificate problem` : le healthcheck échoue après la livraison.", "alt": ["`error:0A000086:___ routines::certificate verify failed` : la sonde échoue."], "fact": "La chaîne de certificats incomplète est une cause courante."},
+    {"answer": "EXEC", "clue": "`kubectl ___ -it api-7f9 -- sh`", "alt": ["`livenessProbe: ___: command: [cat, /tmp/ok]`"], "fact": "Une correction faite à la main dans un pod disparaît avec lui."},
+    {"answer": "LAMBDA", "clue": "`handler(event, context)` déployé sans serveur : quel service AWS ?", "alt": ["`sam deploy` publie une fonction ___."], "fact": "Sa durée d'exécution est plafonnée à 15 minutes."},
+    {"answer": "ALPINE", "clue": "`apk add --no-cache curl` : quelle image de base ?", "alt": ["`FROM golang:1.23-___`"], "fact": "Elle utilise musl au lieu de glibc."},
+    {"answer": "ETCD", "clue": "Base clé-valeur qui garde l'état du cluster.", "alt": ["`___ctl snapshot save`"], "fact": "La perdre sans sauvegarde, c'est perdre le cluster."},
+    {"answer": "ONBUILD", "clue": "Instruction qui s'exécutera dans les images construites sur celle-ci.", "alt": ["`___ COPY . /app`"], "fact": "Son effet caché la rend rare aujourd'hui."},
+    {"answer": "MTTR", "clue": "Temps moyen pour rétablir le service après une panne.", "alt": ["Détection 5 min + correction 25 min : contribue au ___."], "fact": "Des retours arrière rapides le réduisent plus qu'une chasse au bug."},
+    {"answer": "RELEASE", "clue": "`helm list` montre chaque ___ installée.", "alt": ["`gh ___ create v2.5.0`"], "fact": "Helm en garde l'historique pour revenir en arrière."},
+    {"answer": "COVERAGE", "clue": "`lines: 62 % (min 80 %)` fait échouer le job : quelle mesure ?", "alt": ["`jacoco:check` bloque selon la ___."], "fact": "Un seuil sur le code nouveau est plus juste que sur tout."},
+    {"answer": "TOGGLE", "clue": "`if (flags.newCheckout)` : Martin Fowler appelle cela un « feature ___ ».", "alt": ["Feature ___ : activer sans redéployer."], "fact": "Un interrupteur oublié devient de la dette."},
+    {"answer": "EXPRESSION", "clue": "`${{ github.ref == 'refs/heads/main' }}` est une ___.", "alt": ["`expr:` d'une alerte Prometheus est une ___ PromQL."], "fact": "Une expression fausse reste parfois silencieuse."}
   ],
   "layout": [
     "3 7 down STARTUP",

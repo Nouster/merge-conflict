@@ -2,7 +2,7 @@
 mot: RECOVERY
 titre: RECOVERY (mode de récupération)
 niveau: 3
-voir_aussi: [OUTAGE, PITR, REPLAY]
+voir_aussi: [PITR, REPLAY]
 docs:
   - titre: Documentation PostgreSQL – Archivage continu et PITR
     url: https://www.postgresql.org/docs/current/continuous-archiving.html

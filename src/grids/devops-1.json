@@ -17,32 +17,32 @@
         2
       ],
       [
-        2,
+        17,
+        9
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        9,
         12
       ],
       [
-        17,
-        10
-      ],
-      [
-        17,
-        0
-      ],
-      [
-        2,
-        3
-      ],
-      [
-        7,
-        10
-      ],
-      [
-        13,
-        7
-      ],
-      [
         16,
-        4
+        6
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        4,
+        0
       ],
       [
         6,
@@ -50,44 +50,20 @@
       ],
       [
         11,
-        12
+        5
       ],
       [
-        3,
-        0
+        9,
+        7
       ]
     ]
   },
   "words": [
     {
-      "number": 3,
+      "number": 1,
       "dir": "across",
-      "row": 1,
-      "col": 0,
-      "answer": "REPO",
-      "clue": "Dépôt, en abrégé : le code, son historique et ses workflows.",
-      "alt": [
-        "Avec un « mono » devant, il réunit tous les projets d'une équipe."
-      ],
-      "fact": "GitHub cherche les workflows dans son dossier `.github/workflows`."
-    },
-    {
-      "number": 4,
-      "dir": "across",
-      "row": 2,
-      "col": 3,
-      "answer": "GZIP",
-      "clue": "Format de compression d'un fichier, extension `.gz`.",
-      "alt": [
-        "L'archive `.tar.gz` est d'abord groupée par tar, puis passée à cet outil."
-      ],
-      "fact": "Les serveurs web l'utilisent aussi pour alléger les pages envoyées."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 4,
-      "col": 0,
+      "row": 0,
+      "col": 2,
       "answer": "CLEAN",
       "clue": "Phase Maven qui efface les fichiers du build précédent.",
       "alt": [
@@ -96,33 +72,21 @@
       "fact": "Un build qui ne passe qu'après ce grand ménage cache souvent une erreur de cache."
     },
     {
-      "number": 12,
+      "number": 2,
       "dir": "across",
-      "row": 4,
-      "col": 8,
-      "answer": "EVENT",
-      "clue": "Ce qui déclenche un workflow : push, pull request ou minuterie.",
+      "row": 2,
+      "col": 0,
+      "answer": "NPM",
+      "clue": "`___ ci` dans un job : installer exactement les versions du lockfile.",
       "alt": [
-        "`github.____name` vaut `push` ou `schedule`."
+        "`cache: '___'` avec `setup-node` garde les paquets entre deux runs."
       ],
-      "fact": "Le même fichier peut réagir à plusieurs de ces déclencheurs."
+      "fact": "`ci` supprime d'abord `node_modules` : idéal pour la CI."
     },
     {
-      "number": 13,
+      "number": 5,
       "dir": "across",
-      "row": 6,
-      "col": 2,
-      "answer": "COMPILE",
-      "clue": "Traduire le code source en code exécutable par la machine ou la JVM.",
-      "alt": [
-        "`javac App.java` : ce que fait cette commande."
-      ],
-      "fact": "En Java, le résultat est du bytecode, que la JVM exécute sur tout système."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 6,
+      "row": 2,
       "col": 10,
       "answer": "OPS",
       "clue": "L'équipe qui exploite et surveille les serveurs, face aux développeurs.",
@@ -132,19 +96,79 @@
       "fact": "Séparée du développement, elle recevait le code « par-dessus le mur »."
     },
     {
-      "number": 17,
+      "number": 7,
+      "dir": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "EVENT",
+      "clue": "Ce qui déclenche un workflow : push, pull request ou minuterie.",
+      "alt": [
+        "`github.____name` vaut `push` ou `schedule`."
+      ],
+      "fact": "Le même fichier peut réagir à plusieurs de ces déclencheurs."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "TAINT",
+      "clue": "Marque posée sur un nœud Kubernetes pour repousser les pods qui ne la tolèrent pas.",
+      "alt": [
+        "`kubectl ___ nodes n1 gpu=true:NoSchedule`"
+      ],
+      "fact": "Une toleration autorise un pod à venir sur le nœud, mais ne l'y attire pas."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 10,
+      "answer": "RPO",
+      "clue": "Sigle de la perte de données maximale acceptée après un incident, en durée.",
+      "alt": [
+        "Objectif qui fixe la fréquence des sauvegardes : de combien peut-on reculer ?"
+      ],
+      "fact": "Une sauvegarde par nuit autorise jusqu'à près de 24 heures de données perdues."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "COMPILE",
+      "clue": "Étape d'un pipeline CI qui traduit le source en code exécutable, avant les tests.",
+      "alt": [
+        "`mvn ___` : la phase Maven qui produit les `.class` avant la phase `test`."
+      ],
+      "fact": "En Java, le résultat est du bytecode, que la JVM exécute sur tout système."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 6,
+      "col": 10,
+      "answer": "LOG",
+      "clue": "Message écrit par l'application ou la CI pour raconter ce qu'elle fait.",
+      "alt": [
+        "`docker ___s` les affiche : la trace relue après un crash."
+      ],
+      "fact": "Un jeton ou un mot de passe ne doit jamais y apparaître."
+    },
+    {
+      "number": 15,
       "dir": "across",
       "row": 8,
       "col": 8,
-      "answer": "SETUP",
-      "clue": "Préfixe des actions qui installent un outil : `___-node`, `___-java`.",
+      "answer": "SWARM",
+      "clue": "Mode de Docker qui réunit plusieurs machines en un cluster de conteneurs.",
       "alt": [
-        "`uses: actions/___-python@v5` prépare l'interpréteur."
+        "`docker ___ init` : transformer ce moteur en premier manager d'un cluster."
       ],
-      "fact": "Ces actions savent aussi mettre en cache les dépendances du projet."
+      "fact": "Il lit des fichiers proches de ceux de Compose grâce à `docker stack deploy`."
     },
     {
-      "number": 18,
+      "number": 16,
       "dir": "across",
       "row": 9,
       "col": 1,
@@ -156,7 +180,7 @@
       "fact": "Dans beaucoup d'outils, une pipeline rouge bloque la fusion de la demande."
     },
     {
-      "number": 20,
+      "number": 17,
       "dir": "across",
       "row": 11,
       "col": 1,
@@ -168,19 +192,7 @@
       "fact": "On la fige sur un SHA de commit pour éviter qu'elle change dans votre dos."
     },
     {
-      "number": 21,
-      "dir": "across",
-      "row": 11,
-      "col": 10,
-      "answer": "SLO",
-      "clue": "Objectif chiffré de fiabilité qu'une équipe se fixe, comme 99,9 % (sigle).",
-      "alt": [
-        "Il borne le budget d'erreur d'un service."
-      ],
-      "fact": "Viser 100 % interdirait tout changement : on garde une marge d'échec."
-    },
-    {
-      "number": 22,
+      "number": 18,
       "dir": "across",
       "row": 12,
       "col": 6,
@@ -192,7 +204,7 @@
       "fact": "Les versions récentes d'OpenSSH utilisent SFTP sous le capot."
     },
     {
-      "number": 24,
+      "number": 20,
       "dir": "across",
       "row": 13,
       "col": 0,
@@ -204,19 +216,19 @@
       "fact": "Relancer masque parfois un test instable qu'il faudrait corriger."
     },
     {
-      "number": 25,
+      "number": 21,
       "dir": "across",
       "row": 14,
       "col": 5,
       "answer": "BUNDLE",
-      "clue": "Fichier unique qui rassemble le code JavaScript d'une application web.",
+      "clue": "Artefact d'un build front-end : le JavaScript regroupé qu'on déploie.",
       "alt": [
-        "Vite et webpack le produisent à partir de nombreux modules."
+        "Le job CI échoue si le « ___ size » dépasse le budget autorisé."
       ],
       "fact": "Le découper en morceaux accélère le premier affichage."
     },
     {
-      "number": 28,
+      "number": 24,
       "dir": "across",
       "row": 16,
       "col": 2,
@@ -228,19 +240,19 @@
       "fact": "Une grande partie des pannes en production suit un changement : déploiement ou configuration."
     },
     {
-      "number": 29,
+      "number": 25,
       "dir": "across",
       "row": 17,
       "col": 7,
       "answer": "LINTER",
-      "clue": "Outil qui lit le code sans l'exécuter pour signaler les défauts de style et les pièges.",
+      "clue": "Outil qu'un job CI lance avant les tests : il lit le code sans l'exécuter.",
       "alt": [
-        "ESLint en est un pour JavaScript."
+        "GitHub Super-___ : une action qui contrôle tous les fichiers d'un dépôt."
       ],
       "fact": "Le premier, nommé lint, date de 1978 et visait le langage C."
     },
     {
-      "number": 30,
+      "number": 26,
       "dir": "across",
       "row": 18,
       "col": 0,
@@ -255,28 +267,40 @@
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 0,
-      "answer": "BRANCH",
-      "clue": "Ligne de développement parallèle dans un dépôt.",
+      "col": 2,
+      "answer": "COMPILER",
+      "clue": "Programme présent dans l'image de build d'un pipeline, comme `javac` ou `tsc`.",
       "alt": [
-        "`git switch -c feat/login` en crée une."
+        "`maven-___-plugin` : le greffon qui lance `javac` pendant le build CI."
       ],
-      "fact": "Des branches courtes évitent les gros conflits au moment de fusionner."
+      "fact": "Ses messages d'erreur arrêtent la pipeline bien avant les tests."
     },
     {
       "number": 2,
       "dir": "down",
-      "row": 0,
-      "col": 3,
-      "answer": "LOG",
-      "clue": "Message écrit par l'application ou la CI pour raconter ce qu'elle fait.",
+      "row": 2,
+      "col": 0,
+      "answer": "NOTES",
+      "clue": "Release ___ : la liste des changements publiée avec une version.",
       "alt": [
-        "`docker ___s` les affiche : la trace relue après un crash."
+        "GitHub peut rédiger ces « release ___ » à partir des pull requests."
       ],
-      "fact": "Un jeton ou un mot de passe ne doit jamais y apparaître."
+      "fact": "Un fichier CHANGELOG bien tenu permet de les écrire en un instant."
     },
     {
-      "number": 5,
+      "number": 3,
+      "dir": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "FETCH",
+      "clue": "Télécharger les nouveautés d'un dépôt distant sans toucher à son travail.",
+      "alt": [
+        "`git ___ origin` : voir avant de fusionner."
+      ],
+      "fact": "`git pull` enchaîne en réalité ce téléchargement puis une fusion."
+    },
+    {
+      "number": 4,
       "dir": "down",
       "row": 2,
       "col": 6,
@@ -292,30 +316,18 @@
       "dir": "down",
       "row": 2,
       "col": 12,
-      "answer": "NOTES",
-      "clue": "Release ___ : la liste des changements publiée avec une version.",
+      "answer": "SLO",
+      "clue": "Objectif chiffré de fiabilité qu'une équipe se fixe, comme 99,9 % (sigle).",
       "alt": [
-        "GitHub peut rédiger ces « release ___ » à partir des pull requests."
+        "Il borne le budget d'erreur d'un service."
       ],
-      "fact": "Un fichier CHANGELOG bien tenu permet de les écrire en un instant."
+      "fact": "Viser 100 % interdirait tout changement : on garde une marge d'échec."
     },
     {
-      "number": 7,
+      "number": 9,
       "dir": "down",
-      "row": 3,
-      "col": 2,
-      "answer": "FETCH",
-      "clue": "Télécharger les nouveautés d'un dépôt distant sans toucher à son travail.",
-      "alt": [
-        "`git ___ origin` : voir avant de fusionner."
-      ],
-      "fact": "`git pull` enchaîne en réalité ce téléchargement puis une fusion."
-    },
-    {
-      "number": 8,
-      "dir": "down",
-      "row": 3,
-      "col": 8,
+      "row": 4,
+      "col": 10,
       "answer": "RELEASE",
       "clue": "Version publiée pour les utilisateurs, avec ses notes de changements.",
       "alt": [
@@ -328,43 +340,31 @@
       }
     },
     {
-      "number": 9,
+      "number": 12,
       "dir": "down",
-      "row": 3,
-      "col": 10,
-      "answer": "REPORT",
-      "clue": "Fichier de résultats produit par les tests ou l'analyse, à consulter après le run.",
+      "row": 6,
+      "col": 12,
+      "answer": "GAMEDAY",
+      "clue": "Exercice planifié où l'équipe provoque une panne pour répéter sa réaction.",
       "alt": [
-        "Maven dépose celui des tests dans `target/surefire-*`."
+        "Répétition générale d'incident, organisée en équipe à une date choisie."
       ],
-      "fact": "Le format XML de JUnit est lu par presque tous les outils de CI."
+      "fact": "On y teste autant les alertes et les procédures que le système lui-même."
     },
     {
-      "number": 11,
-      "dir": "down",
-      "row": 4,
-      "col": 4,
-      "answer": "NPM",
-      "clue": "Gestionnaire de paquets livré avec Node.js.",
-      "alt": [
-        "`___ ci` installe exactement les versions du lockfile."
-      ],
-      "fact": "`ci` supprime d'abord `node_modules` : idéal pour la CI."
-    },
-    {
-      "number": 15,
+      "number": 13,
       "dir": "down",
       "row": 8,
       "col": 1,
       "answer": "UPDATE",
-      "clue": "Mise à jour d'une dépendance ou d'un paquet déjà installé.",
+      "clue": "Dans un Dockerfile, `apt-get ___` rafraîchit l'index avant d'installer.",
       "alt": [
-        "`apt-get ___` rafraîchit la liste des paquets disponibles."
+        "`type: Rolling___` : remplacer les pods d'un Deployment petit à petit."
       ],
       "fact": "`apt-get update` n'installe rien : il faut ensuite `upgrade` ou `install`."
     },
     {
-      "number": 16,
+      "number": 14,
       "dir": "down",
       "row": 8,
       "col": 4,
@@ -376,19 +376,19 @@
       "fact": "En CI, elle suffit souvent quand on n'a pas besoin d'installer l'artefact."
     },
     {
-      "number": 19,
+      "number": 15,
       "dir": "down",
-      "row": 10,
-      "col": 12,
-      "answer": "COMPILER",
-      "clue": "`javac` ou `tsc` : le nom anglais de ce genre de programme.",
+      "row": 8,
+      "col": 8,
+      "answer": "SETUP",
+      "clue": "Préfixe des actions qui installent un outil : `___-node`, `___-java`.",
       "alt": [
-        "`javac` en est un, fourni avec le JDK."
+        "`uses: actions/___-python@v5` prépare l'interpréteur."
       ],
-      "fact": "Ses messages d'erreur arrêtent la pipeline bien avant les tests."
+      "fact": "Ces actions savent aussi mettre en cache les dépendances du projet."
     },
     {
-      "number": 23,
+      "number": 19,
       "dir": "down",
       "row": 12,
       "col": 7,
@@ -400,7 +400,7 @@
       "fact": "Arrêter les runs périmés économise des minutes de CI."
     },
     {
-      "number": 24,
+      "number": 20,
       "dir": "down",
       "row": 13,
       "col": 0,
@@ -412,7 +412,7 @@
       "fact": "Les petites demandes sont relues plus vite et avec plus d'attention."
     },
     {
-      "number": 25,
+      "number": 21,
       "dir": "down",
       "row": 14,
       "col": 5,
@@ -424,7 +424,7 @@
       "fact": "Malgré son nom, elle sert surtout à retrouver le contexte d'un changement."
     },
     {
-      "number": 26,
+      "number": 22,
       "dir": "down",
       "row": 14,
       "col": 10,
@@ -436,7 +436,7 @@
       "fact": "En CI, tout code différent de zéro fait échouer l'étape."
     },
     {
-      "number": 27,
+      "number": 23,
       "dir": "down",
       "row": 15,
       "col": 3,

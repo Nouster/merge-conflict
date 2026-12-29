@@ -14,24 +14,24 @@
     "fact": "C'est ce qui permet de le remplacer au lieu de le réparer.",
     "cells": [
       [
-        6,
-        10
-      ],
-      [
-        1,
+        5,
         3
       ],
       [
         14,
-        3
-      ],
-      [
-        17,
         12
       ],
       [
+        15,
+        3
+      ],
+      [
         2,
-        10
+        11
+      ],
+      [
+        3,
+        1
       ],
       [
         10,
@@ -42,12 +42,12 @@
         2
       ],
       [
-        12,
-        12
+        5,
+        8
       ],
       [
-        5,
-        0
+        0,
+        4
       ]
     ]
   },
@@ -68,13 +68,13 @@
       "number": 4,
       "dir": "across",
       "row": 2,
-      "col": 1,
-      "answer": "SCAN",
-      "clue": "Examen automatique d'une image ou du code à la recherche de failles.",
+      "col": 0,
+      "answer": "CLEAN",
+      "clue": "Repartir d'un dossier de build vide pour ne rien réutiliser.",
       "alt": [
-        "`docker scout cves` : un autre ___ d'image."
+        "`git ___ -fdx` supprime tout ce qui n'est pas suivi."
       ],
-      "fact": "Un résultat propre aujourd'hui peut ne plus l'être demain."
+      "fact": "Un runner hébergé démarre déjà sur une machine vierge."
     },
     {
       "number": 5,
@@ -137,7 +137,7 @@
       "fact": "Le cache et la parallélisation sont les deux leviers usuels."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "across",
       "row": 8,
       "col": 9,
@@ -149,31 +149,31 @@
       "fact": "Un contrôle qui ne peut pas échouer ne vaut rien."
     },
     {
-      "number": 16,
-      "dir": "across",
-      "row": 10,
-      "col": 3,
-      "answer": "PROPERTIES",
-      "clue": "Fichiers clé=valeur que Spring lit pour se configurer.",
-      "alt": [
-        "`application.___` ou `.yml`."
-      ],
-      "fact": "Une variable d'environnement peut les surcharger."
-    },
-    {
       "number": 17,
       "dir": "across",
-      "row": 12,
-      "col": 1,
-      "answer": "GATE",
-      "clue": "Point de contrôle qui bloque la promotion tant qu'une condition n'est pas remplie.",
+      "row": 10,
+      "col": 6,
+      "answer": "TEKTON",
+      "clue": "Cadre de CI/CD natif de Kubernetes, où pipelines et tâches sont des ressources.",
       "alt": [
-        "Sonar : « Quality ___ » en échec, le pipeline s'arrête."
+        "Ici un `PipelineRun` lance les étapes dans des pods, sans serveur Jenkins."
       ],
-      "fact": "Une approbation manuelle avant la production en est une."
+      "fact": "Chaque Task s'exécute dans un pod, dont chaque étape est un conteneur."
     },
     {
       "number": 18,
+      "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "STEP",
+      "clue": "Unité d'un job ; partage le disque avec les autres du même job.",
+      "alt": [
+        "Une ___ peut avoir `if:` et `continue-on-error:`."
+      ],
+      "fact": "Les jobs, eux, ne partagent pas de disque."
+    },
+    {
+      "number": 20,
       "dir": "across",
       "row": 12,
       "col": 7,
@@ -185,19 +185,19 @@
       "fact": "`docker run --init` l'ajoute sans modifier l'image."
     },
     {
-      "number": 21,
+      "number": 23,
       "dir": "across",
-      "row": 14,
-      "col": 2,
-      "answer": "CHMOD",
-      "clue": "Commande qui change les droits d'un fichier, comme le rendre exécutable.",
+      "row": 13,
+      "col": 1,
+      "answer": "GATE",
+      "clue": "Point de contrôle qui bloque la promotion tant qu'une condition n'est pas remplie.",
       "alt": [
-        "`___ +x entrypoint.sh`"
+        "Sonar : « Quality ___ » en échec, le pipeline s'arrête."
       ],
-      "fact": "`COPY --chmod` évite une couche supplémentaire."
+      "fact": "Une approbation manuelle avant la production en est une."
     },
     {
-      "number": 23,
+      "number": 25,
       "dir": "across",
       "row": 14,
       "col": 8,
@@ -209,19 +209,19 @@
       "fact": "Choisir la distribution Java est obligatoire dans cette action."
     },
     {
-      "number": 25,
+      "number": 27,
       "dir": "across",
-      "row": 16,
-      "col": 1,
-      "answer": "DEBUG",
-      "clue": "Enquêter dans un conteneur qui se comporte mal.",
+      "row": 15,
+      "col": 2,
+      "answer": "CHMOD",
+      "clue": "Commande qui change les droits d'un fichier, comme le rendre exécutable.",
       "alt": [
-        "`docker ___ web` ouvre un shell d'enquête, même sans outils dans l'image."
+        "`___ +x entrypoint.sh`"
       ],
-      "fact": "Une image distroless n'a pas de shell : il faut un conteneur d'aide."
+      "fact": "`COPY --chmod` évite une couche supplémentaire."
     },
     {
-      "number": 26,
+      "number": 28,
       "dir": "across",
       "row": 16,
       "col": 7,
@@ -233,19 +233,19 @@
       "fact": "Ses images `slim` sont un bon compromis."
     },
     {
-      "number": 27,
+      "number": 29,
       "dir": "across",
-      "row": 18,
-      "col": 1,
-      "answer": "UNIT",
-      "clue": "Test rapide qu'on lance avant de construire l'image.",
+      "row": 17,
+      "col": 2,
+      "answer": "SCAN",
+      "clue": "Examen automatique d'une image ou du code à la recherche de failles.",
       "alt": [
-        "Un job « ___ tests » précède « integration »."
+        "`docker scout cves` : un autre ___ d'image."
       ],
-      "fact": "Testcontainers sert à l'étage au-dessus."
+      "fact": "Un résultat propre aujourd'hui peut ne plus l'être demain."
     },
     {
-      "number": 28,
+      "number": 30,
       "dir": "across",
       "row": 18,
       "col": 8,
@@ -255,6 +255,18 @@
         "`docker exec -it web sh` : `-t` demande un ___."
       ],
       "fact": "En CI, demander un terminal fait souvent échouer la commande."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "answer": "HELM",
+      "clue": "Gestionnaire de paquets de Kubernetes, qui installe des « charts ».",
+      "alt": [
+        "À la différence de `kubectl apply`, il garde des révisions et permet un rollback."
+      ],
+      "fact": "Depuis sa version 3, il fonctionne sans le composant Tiller installé dans le cluster."
     },
     {
       "number": 2,
@@ -279,18 +291,6 @@
         "`docker ___ up -d`"
       ],
       "fact": "Chaque projet reçoit son propre réseau."
-    },
-    {
-      "number": 4,
-      "dir": "down",
-      "row": 2,
-      "col": 1,
-      "answer": "SONARQUBE",
-      "clue": "Plateforme d'analyse de code avec seuils de qualité.",
-      "alt": [
-        "Sa « Quality Gate » peut bloquer la fusion."
-      ],
-      "fact": "Elle suit la dette, les failles et la couverture."
     },
     {
       "number": 6,
@@ -353,21 +353,33 @@
       "fact": "Il se déclare avec un type et peut être obligatoire."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "down",
       "row": 8,
-      "col": 11,
-      "answer": "STEP",
-      "clue": "Unité d'un job ; partage le disque avec les autres du même job.",
+      "col": 1,
+      "answer": "UNIT",
+      "clue": "Test rapide qu'on lance avant de construire l'image.",
       "alt": [
-        "Une ___ peut avoir `if:` et `continue-on-error:`."
+        "Un job « ___ tests » précède « integration »."
       ],
-      "fact": "Les jobs, eux, ne partagent pas de disque."
+      "fact": "Testcontainers sert à l'étage au-dessus."
     },
     {
       "number": 16,
       "dir": "down",
-      "row": 10,
+      "row": 8,
+      "col": 11,
+      "answer": "SYNC",
+      "clue": "Opération Argo CD qui applique au cluster ce que décrit le dépôt Git.",
+      "alt": [
+        "`argocd app ___ boutique`"
+      ],
+      "fact": "En automatique, l'option `selfHeal` annule aussi les modifications faites à la main."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 11,
       "col": 3,
       "answer": "PATCH",
       "clue": "Correctif qui monte le dernier chiffre de la version.",
@@ -377,7 +389,7 @@
       "fact": "Les outils de mise à jour peuvent être réglés pour les fusionner tout seuls."
     },
     {
-      "number": 19,
+      "number": 21,
       "dir": "down",
       "row": 12,
       "col": 8,
@@ -389,7 +401,7 @@
       "fact": "Elle révèle aussi les variables d'environnement, secrets compris."
     },
     {
-      "number": 20,
+      "number": 22,
       "dir": "down",
       "row": 12,
       "col": 12,
@@ -401,22 +413,10 @@
       "fact": "Sa bibliothèque C diffère : certains binaires n'y tournent pas."
     },
     {
-      "number": 21,
+      "number": 24,
       "dir": "down",
       "row": 14,
-      "col": 2,
-      "answer": "CLEAN",
-      "clue": "Repartir d'un dossier de build vide pour ne rien réutiliser.",
-      "alt": [
-        "`git ___ -fdx` supprime tout ce qui n'est pas suivi."
-      ],
-      "fact": "Un runner hébergé démarre déjà sur une machine vierge."
-    },
-    {
-      "number": 22,
-      "dir": "down",
-      "row": 14,
-      "col": 4,
+      "col": 5,
       "answer": "MOUNT",
       "clue": "Raccorder un volume ou un dossier dans le conteneur.",
       "alt": [
@@ -425,7 +425,7 @@
       "fact": "`RUN --mount=type=secret` évite de graver un secret dans l'image."
     },
     {
-      "number": 24,
+      "number": 26,
       "dir": "down",
       "row": 14,
       "col": 10,

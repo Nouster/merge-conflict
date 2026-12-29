@@ -2,7 +2,7 @@
 mot: "CARETAKER"
 titre: "Gardien"
 niveau: 2
-voir_aussi: ["ORIGIN", "ACCEPT", "PREDICATE"]
+voir_aussi: ["ACCEPT", "PREDICATE"]
 docs:
   - titre: "Refactoring.Guru – Patrons comportementaux"
     url: https://refactoring.guru/fr/design-patterns/behavioral-patterns

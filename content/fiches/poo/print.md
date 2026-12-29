@@ -1,7 +1,7 @@
 ---
 mot: PRINT
 titre: "Méthode print"
-niveau: 1
+niveau: 3
 voir_aussi: [CONSOLE, STRING]
 docs:
   - titre: "The Java Tutorials – I/O from the Command Line"

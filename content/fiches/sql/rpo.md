@@ -2,7 +2,7 @@
 mot: RPO
 titre: RPO
 niveau: 3
-voir_aussi: [SLA, PITR, SNAPSHOT]
+voir_aussi: [PITR, SNAPSHOT]
 docs:
   - titre: Wikipédia – Recovery point objective
     url: https://en.wikipedia.org/wiki/Recovery_point_objective

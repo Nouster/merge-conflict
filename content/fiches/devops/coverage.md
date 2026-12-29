@@ -2,7 +2,7 @@
 mot: COVERAGE
 titre: "Couverture de code"
 niveau: 2
-voir_aussi: [BUMP, GZIP, MINOR]
+voir_aussi: [BUMP, MINOR]
 docs:
   - titre: "www.jacoco.org – Couverture de code"
     url: https://www.jacoco.org/jacoco/trunk/doc/

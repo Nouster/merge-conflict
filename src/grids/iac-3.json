@@ -137,7 +137,7 @@
       "row": 7,
       "col": 10,
       "answer": "LXC",
-      "clue": "Conteneurs système Linux : un système complet, sans noyau à lui.",
+      "clue": "`resource \"proxmox____\"` : un conteneur système Proxmox déclaré en Terraform.",
       "alt": [
         "`vagrant up --provider=___` : des conteneurs système à la place de VM (greffon)."
       ],
@@ -149,9 +149,9 @@
       "row": 8,
       "col": 0,
       "answer": "STAGING",
-      "clue": "Environnement de préproduction, copie fidèle de la production.",
+      "clue": "`envs/___/` : préproduction où l'on applique les modules Terraform avant la prod.",
       "alt": [
-        "On y répète la livraison avant la `prod`, avec le même code et d'autres variables."
+        "`-var-file=___.tfvars` : répéter la livraison avec les valeurs de préproduction."
       ],
       "fact": "S'il diffère trop de la production, un test réussi n'y prouve plus grand-chose."
     },
@@ -317,9 +317,9 @@
       "row": 2,
       "col": 0,
       "answer": "SUDOERS",
-      "clue": "Fichier Linux `/etc/___` : il dit qui peut élever ses droits, et comment.",
+      "clue": "Fichier qu'Ansible modifie avec `validate: 'visudo -cf %s'`.",
       "alt": [
-        "On l'édite avec `visudo` pour autoriser un compte à utiliser `sudo`."
+        "`community.general.___` : module Ansible qui déclare qui peut élever ses droits."
       ],
       "fact": "Une faute de syntaxe peut bloquer `sudo` : dans Ansible, ajoute `validate: visudo -cf %s`."
     },
@@ -437,9 +437,9 @@
       "row": 16,
       "col": 3,
       "answer": "CRD",
-      "clue": "`kind: CustomResourceDefinition`, en trois lettres.",
+      "clue": "`kubernetes_manifest` échoue au `plan` tant que la ___ n'est pas installée.",
       "alt": [
-        "Objet qui ajoute à Kubernetes un nouveau type, comme `Application` pour Argo CD."
+        "`helm install --skip-___s` : ne pas poser les nouveaux types du chart."
       ],
       "fact": "Seule, elle ne fait que stocker des objets : il faut un contrôleur pour qu'il se passe quelque chose."
     }

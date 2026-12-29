@@ -2,7 +2,7 @@
 mot: DEFAULTS
 titre: "Clé defaults"
 niveau: 3
-voir_aussi: [CRON, LABEL, "NULL"]
+voir_aussi: [CRON, LABEL]
 docs:
   - titre: "GitHub Docs – Clé defaults"
     url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax

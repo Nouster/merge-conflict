@@ -2,7 +2,7 @@
 mot: QUEUE
 titre: QUEUE (file de tâches)
 niveau: 3
-voir_aussi: [NOWAIT, LOCK, WORKER]
+voir_aussi: [NOWAIT, LOCK]
 docs:
   - titre: Documentation PostgreSQL – SELECT
     url: https://www.postgresql.org/docs/current/sql-select.html

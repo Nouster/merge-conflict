@@ -61,11 +61,11 @@
       "row": 0,
       "col": 1,
       "answer": "GRAPH",
-      "clue": "Structure de nœuds reliés par des arêtes, comme les dépendances d'un projet",
+      "clue": "`@Entity___` : dit à Spring Data JPA quelles relations charger d'un coup",
       "alt": [
-        "Ensemble de nœuds et de liens, dont un arbre est un cas particulier"
+        "`___QlSource` : objet de Spring for GraphQL qui porte le schéma à exécuter"
       ],
-      "fact": "La commande mvn dependency:tree affiche les dépendances sous forme d'arborescence."
+      "fact": "Un `@EntityGraph` aide à éviter le problème des N+1 requêtes avec Spring Data JPA."
     },
     {
       "number": 3,
@@ -97,9 +97,9 @@
       "row": 2,
       "col": 7,
       "answer": "PARENT",
-      "clue": "Projet dont hérite un autre, pour partager sa configuration",
+      "clue": "`spring-boot-starter-___` : POM Maven dont on hérite pour les versions Spring",
       "alt": [
-        "Projet Maven amont dont les réglages sont repris par les modules enfants"
+        "Balise `<___>` du `pom.xml` où figure la version de Spring Boot"
       ],
       "fact": "Spring Boot fournit un projet Maven amont qui fixe les versions compatibles des dépendances."
     },
@@ -109,11 +109,11 @@
       "row": 4,
       "col": 0,
       "answer": "REGISTRY",
-      "clue": "Annuaire central où des services s'inscrivent pour être trouvés",
+      "clue": "`Meter___` : objet Micrometer injecté par Spring pour créer compteurs et timers",
       "alt": [
-        "Service qui liste les instances disponibles, comme Eureka"
+        "`ResourceHandler___` : on y déclare les fichiers statiques dans un `WebMvcConfigurer`"
       ],
-      "fact": "Eureka est un serveur de découverte de services, utilisé avec Spring Cloud."
+      "fact": "Spring Boot configure un `MeterRegistry` pour chaque système de supervision présent au classpath."
     },
     {
       "number": 9,
@@ -121,9 +121,9 @@
       "row": 4,
       "col": 9,
       "answer": "DATA",
-      "clue": "Ensemble d'informations brutes, stockées ou transmises",
+      "clue": "Spring ___ JPA : génère les repositories à partir de simples interfaces",
       "alt": [
-        "Contenu d'une base ou d'un flux, sur lequel travaille le programme"
+        "`@___JpaTest` : démarre seulement la couche JPA pour la tester"
       ],
       "fact": "Un module Spring simplifie l'accès aux bases de données relationnelles et NoSQL."
     },
@@ -157,9 +157,9 @@
       "row": 8,
       "col": 10,
       "answer": "LOG",
-      "clue": "Trace écrite des événements d'un programme, utile au diagnostic",
+      "clue": "`___.info(\"Démarré\")` : appel SLF4J dans un service Spring",
       "alt": [
-        "Message écrit dans un fichier ou la console pour suivre l'exécution"
+        "`@Slf4j` de Lombok crée ce champ pour tracer dans un bean Spring"
       ],
       "fact": "Spring Boot affiche des messages de démarrage dès que le programme se lance."
     },
@@ -181,9 +181,9 @@
       "row": 10,
       "col": 5,
       "answer": "PROD",
-      "clue": "Environnement réel, opposé aux tests, où vivent les vraies données",
+      "clue": "`spring.profiles.active=___` : profil Spring réservé à l'environnement réel",
       "alt": [
-        "Abréviation d'environnement opérationnel, en opposition à dev ou test"
+        "`application-___.yml` : réglages Spring chargés face aux vrais utilisateurs"
       ],
       "fact": "Les profils Spring Boot adaptent la configuration selon l'environnement d'exécution."
     },
@@ -241,9 +241,9 @@
       "row": 15,
       "col": 7,
       "answer": "STATUS",
-      "clue": "Champ de la réponse HTTP indiquant le succès (200) ou l'échec (404)",
+      "clue": "`ResponseEntity.___(201)` : fixe le code HTTP renvoyé par un contrôleur Spring",
       "alt": [
-        "Information de la réponse qui dit si la requête a abouti"
+        "`@Response___(HttpStatus.CREATED)` : impose le code de la réponse d'une méthode Spring"
       ],
       "fact": "Un code 404 signifie que la ressource demandée n'a pas été trouvée sur le serveur."
     },
@@ -277,11 +277,11 @@
       "row": 0,
       "col": 3,
       "answer": "ATTRIBUTE",
-      "clue": "Paire nom=valeur placée dans une balise XML ou HTML",
+      "clue": "`@Model___` : lie les champs d'un formulaire à un objet Java dans Spring MVC",
       "alt": [
-        "Donnée nommée décrivant un élément, comme id ou class en HTML"
+        "`@Session___` : lit dans un contrôleur Spring une valeur gardée entre deux requêtes"
       ],
-      "fact": "En Java, une annotation peut recevoir des valeurs écrites sous la forme nom = valeur."
+      "fact": "Avec `model.addAttribute`, un contrôleur Spring transmet des données à la vue."
     },
     {
       "number": 4,
@@ -313,9 +313,9 @@
       "row": 2,
       "col": 7,
       "answer": "PAYLOAD",
-      "clue": "Contenu utile transporté par un message, hors en-têtes",
+      "clue": "Contenu JSON qu'un `@RequestBody` de Spring convertit en objet Java",
       "alt": [
-        "Données portées par une requête ou une réponse HTTP, comme un corps JSON"
+        "`@___` : désigne en STOMP le contenu reçu par une méthode `@MessageMapping`"
       ],
       "fact": "La partie utile d'un message est séparée des en-têtes qui décrivent l'envoi."
     },
@@ -325,9 +325,9 @@
       "row": 6,
       "col": 5,
       "answer": "SCRIPT",
-      "clue": "Suite de commandes enregistrée dans un fichier pour être exécutée",
+      "clue": "Genre de fichier qu'est `schema.sql`, exécuté par Spring Boot au démarrage",
       "alt": [
-        "Fichier d'instructions lancé par un interpréteur, comme un shell"
+        "`@Sql(\"/users.sql\")` lance ce genre de fichier avant un test Spring"
       ],
       "fact": "Un fichier bash commence souvent par une ligne shebang qui indique l'interpréteur."
     },
@@ -349,9 +349,9 @@
       "row": 8,
       "col": 8,
       "answer": "ENDPOINT",
-      "clue": "Adresse d'une API à laquelle un client envoie un appel, comme `GET /chats`.",
+      "clue": "`@___` : annotation Actuator qui crée ton propre chemin sous `/actuator`",
       "alt": [
-        "`/chats/42` en est un : une URL précise qui répond."
+        "`management.___.health.show-details` : détaille ou non la réponse de `/actuator/health`"
       ],
       "fact": "Une même URL peut en cacher plusieurs : `GET /chats` lit, `POST /chats` crée."
     },
@@ -385,9 +385,9 @@
       "row": 10,
       "col": 12,
       "answer": "PERSIST",
-      "clue": "Enregistrer durablement des données, par exemple dans une base",
+      "clue": "`entityManager.___(user)` : rend une entité neuve gérée par JPA, puis insérée",
       "alt": [
-        "Sauvegarder un objet en base pour qu'il survive à un redémarrage"
+        "`CascadeType.___` : enregistrer le parent JPA enregistre aussi ses nouveaux enfants"
       ],
       "fact": "Avec Spring Data, la méthode save() de JpaRepository écrit l'entité dans la base."
     },
@@ -397,9 +397,9 @@
       "row": 13,
       "col": 0,
       "answer": "BUILD",
-      "clue": "Action de compiler et d'assembler un projet en un livrable",
+      "clue": "Étape, lancée par `./mvnw package`, qui produit le jar exécutable Spring Boot",
       "alt": [
-        "Étape qui transforme le code source en artefact exécutable"
+        "`spring-boot:___-image` : fabrique une image OCI de ton application"
       ],
       "fact": "Maven et Gradle sont deux outils courants pour compiler et packager un projet Java."
     },
@@ -409,9 +409,9 @@
       "row": 13,
       "col": 2,
       "answer": "APP",
-      "clue": "Logiciel conçu pour rendre un service à l'utilisateur final",
+      "clue": "`java -jar ___.jar` : nom court du programme Spring Boot que l'on lance ainsi",
       "alt": [
-        "Programme qui s'exécute pour l'utilisateur, à distinguer des bibliothèques"
+        "`COPY target/*.jar ___.jar` : ton service Spring Boot dans son image Docker"
       ],
       "fact": "Un projet Spring Boot généré contient une classe avec une méthode main, point d'entrée."
     },
@@ -421,9 +421,9 @@
       "row": 13,
       "col": 5,
       "answer": "SETUP",
-      "clue": "Préparation initiale d'un projet avant son premier usage",
+      "clue": "`@BeforeEach void ___()` : méthode qui prépare chaque test d'un service Spring",
       "alt": [
-        "Mise en place d'un environnement de travail, comme installer les outils"
+        "Avec JUnit sous Spring : la préparation d'un test, à l'opposé du « teardown »"
       ],
       "fact": "L'assistant Spring Initializr prépare l'arborescence et les dépendances d'un nouveau projet."
     },
@@ -433,9 +433,9 @@
       "row": 15,
       "col": 7,
       "answer": "SRC",
-      "clue": "Dossier qui contient le code source d'un projet, par convention",
+      "clue": "Dossier `___/main/resources` : là que vit `application.properties`",
       "alt": [
-        "Dossier racine des fichiers Java, au nom abrégé en trois lettres"
+        "`___/test/java` : emplacement conventionnel de tes classes `@SpringBootTest`"
       ],
       "fact": "Par convention, Maven sépare le code de production et les tests dans des dossiers distincts."
     }

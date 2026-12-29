@@ -4,301 +4,71 @@
   "title": "Conteneurs et livrables",
   "branch": "build/paquet",
   "seed": 5,
-  "mystery": {
-    "answer": "ORCHESTRATION",
-    "clue": "Piloter de nombreux conteneurs : où les lancer, combien, et les relancer en cas de panne.",
-    "fact": "Kubernetes est devenu l'outil le plus répandu pour cela."
-  },
+  "mystery": {"answer": "ORCHESTRATION", "clue": "Piloter de nombreux conteneurs : où les lancer, combien, et les relancer en cas de panne.", "fact": "Kubernetes est devenu l'outil le plus répandu pour cela."},
   "words": [
-    {
-      "answer": "OUTPUTS",
-      "clue": "Clé d'un job qui publie des valeurs lues par les jobs suivants via `needs`.",
-      "alt": [
-        "`needs.build.___.tag` : ce que le job précédent a transmis."
-      ],
-      "fact": "Contrairement aux artefacts, elles ne portent que de petits textes."
-    },
-    {
-      "answer": "CACHE",
-      "clue": "Copie gardée d'un résultat pour ne pas le recalculer d'un run à l'autre.",
-      "alt": [
-        "Contrairement à l'artefact, on peut le perdre sans rien casser."
-      ],
-      "fact": "Sa clé contient souvent l'empreinte du lockfile pour l'invalider au bon moment."
-    },
-    {
-      "answer": "GRADLE",
-      "clue": "Outil de build à scripts Kotlin ou Groovy, là où Maven décrit en XML.",
-      "alt": [
-        "`build.___.kts` : le fichier qui le configure."
-      ],
-      "fact": "Son démon reste en mémoire pour accélérer les builds suivants."
-    },
-    {
-      "answer": "PROVISION",
-      "clue": "Créer les machines et les réseaux avant d'y installer l'application.",
-      "alt": [
-        "Terraform sert surtout à cette étape, Ansible à configurer ensuite."
-      ],
-      "fact": "Le verbe anglais vient de l'idée d'approvisionner un stock."
-    },
-    {
-      "answer": "RESTART",
-      "clue": "Politique Docker qui relance un conteneur tombé ou après un redémarrage.",
-      "alt": [
-        "`--___ unless-stopped`"
-      ],
-      "fact": "Sans elle, un conteneur arrêté par un crash reste arrêté."
-    },
-    {
-      "answer": "COVERAGE",
-      "clue": "Part du code exécutée par les tests, à ne pas confondre avec leur qualité.",
-      "alt": [
-        "JaCoCo la mesure pour Java."
-      ],
-      "fact": "On peut atteindre 100 % sans vérifier quoi que ce soit."
-    },
-    {
-      "answer": "HOSTED",
-      "clue": "Qui est fourni par le service, à l'opposé de « self-managed ».",
-      "alt": [
-        "GitHub-___ runners : machines jetables après chaque job."
-      ],
-      "fact": "La machine jetable évite que les traces d'un job polluent le suivant."
-    },
-    {
-      "answer": "ERROR",
-      "clue": "Niveau de log d'un échec réel, au-dessus de `warn`.",
-      "alt": [
-        "`log.___(\"paiement refusé\", e)`"
-      ],
-      "fact": "Un service qui journalise tout à ce niveau ne sait plus alerter."
-    },
-    {
-      "answer": "SSH",
-      "clue": "Accès chiffré qui sert à piloter un serveur, sans interface graphique.",
-      "alt": [
-        "`git@github.com:org/repo.git` utilise ce protocole."
-      ],
-      "fact": "Une clé ed25519 est courte et recommandée aujourd'hui."
-    },
-    {
-      "answer": "SEMVER",
-      "clue": "Convention où seul le premier chiffre annonce une rupture.",
-      "alt": [
-        "`~1.4.2` n'accepte que les correctifs, selon quelle convention ?"
-      ],
-      "fact": "Avant 1.0.0, même une version mineure peut casser."
-    },
-    {
-      "answer": "DNS",
-      "clue": "Annuaire dont le délai de propagation peut fausser une bascule.",
-      "alt": [
-        "Changer un enregistrement A ne prend effet qu'après le TTL, dans ce système."
-      ],
-      "fact": "Une bascule par cet annuaire n'est jamais instantanée."
-    },
-    {
-      "answer": "PROD",
-      "clue": "Raccourci pour l'environnement qui sert les vrais clients, pas la recette.",
-      "alt": [
-        "Secrets de ___ : les plus protégés de tous."
-      ],
-      "fact": "Un accès direct y est souvent réservé à quelques personnes."
-    },
-    {
-      "answer": "PAGES",
-      "clue": "Service de GitHub qui héberge un site sans serveur à gérer.",
-      "alt": [
-        "`configure-___` puis `deploy-___` : publier la doc."
-      ],
-      "fact": "Il ne sert que des fichiers statiques."
-    },
-    {
-      "answer": "MEMORY",
-      "clue": "Ressource dont la limite dépassée fait tuer un conteneur.",
-      "alt": [
-        "`--___=512m`"
-      ],
-      "fact": "Un conteneur tué pour ce motif affiche le code de sortie 137."
-    },
-    {
-      "answer": "MASKED",
-      "clue": "Se dit d'un secret remplacé par des astérisques dans les logs.",
-      "alt": [
-        "Les secrets d'Actions sont ___ à l'affichage."
-      ],
-      "fact": "Réécrit à l'envers ou lettre par lettre, un secret échappe au masquage et s'affiche."
-    },
-    {
-      "answer": "STRING",
-      "clue": "Type de toute variable d'environnement, même si elle contient un nombre.",
-      "alt": [
-        "`ENV PORT=8080` : l'application reçoit une ___."
-      ],
-      "fact": "Il faut la convertir soi-même en entier ou en booléen."
-    },
-    {
-      "answer": "CHECKLIST",
-      "clue": "Liste de points à vérifier avant et après une livraison.",
-      "alt": [
-        "Elle évite d'oublier la sauvegarde avant la migration."
-      ],
-      "fact": "Les pilotes d'avion en utilisent depuis les années 1930."
-    },
-    {
-      "answer": "DOCKER",
-      "clue": "Outil qui construit et lance des conteneurs, à partir d'images.",
-      "alt": [
-        "`___ compose up` démarre toute la pile."
-      ],
-      "fact": "Il s'appuie sur des fonctions du noyau Linux : namespaces et cgroups."
-    },
-    {
-      "answer": "PORT",
-      "clue": "Numéro qu'un conteneur doit publier pour être joint de l'extérieur.",
-      "alt": [
-        "`EXPOSE 8080` documente ce numéro sans l'ouvrir."
-      ],
-      "fact": "Deux conteneurs peuvent utiliser le même en interne, pas sur l'hôte."
-    },
-    {
-      "answer": "REMOVE",
-      "clue": "Ce que fait `docker rm` : supprimer, là où `stop` ne fait qu'arrêter.",
-      "alt": [
-        "`docker run --rm` demande de ___ le conteneur à la sortie."
-      ],
-      "fact": "Les volumes nommés survivent à la suppression du conteneur."
-    },
-    {
-      "answer": "HOST",
-      "clue": "La machine qui porte les conteneurs, par opposition à eux.",
-      "alt": [
-        "`--network ___` partage son réseau."
-      ],
-      "fact": "Ce mode de réseau supprime l'isolation des ports."
-    },
-    {
-      "answer": "PROMOTE",
-      "clue": "Faire passer le même artefact de la recette à la production, sans le reconstruire.",
-      "alt": [
-        "`kubectl argo rollouts ___ web` : fait avancer un canari en pause."
-      ],
-      "fact": "Reconstruire entre deux environnements, c'est livrer autre chose que ce qui fut testé."
-    },
-    {
-      "answer": "RUN",
-      "clue": "Instruction Dockerfile exécutée au build, pas au démarrage.",
-      "alt": [
-        "`___ apt-get update && apt-get install -y curl`"
-      ],
-      "fact": "Chacune ajoute une couche à l'image."
-    },
-    {
-      "answer": "STDERR",
-      "clue": "Flux de sortie réservé aux messages d'erreur, distinct de la sortie normale.",
-      "alt": [
-        "`2>&1` redirige ce flux vers le premier."
-      ],
-      "fact": "Docker capture les deux flux et `docker logs` les affiche."
-    },
-    {
-      "answer": "EVENT",
-      "clue": "Fait qui déclenche un workflow, décrit par son type et ses filtres.",
-      "alt": [
-        "`on.pull_request.types` affine ce déclencheur."
-      ],
-      "fact": "Un même déclencheur peut lancer plusieurs workflows."
-    },
-    {
-      "answer": "AUDIT",
-      "clue": "Examen des dépendances à la recherche de failles connues.",
-      "alt": [
-        "`npm ___` liste les vulnérabilités."
-      ],
-      "fact": "Toutes les failles signalées ne sont pas exploitables dans votre code."
-    },
-    {
-      "answer": "STATS",
-      "clue": "Commande Docker qui montre CPU et mémoire en direct.",
-      "alt": [
-        "`docker ___ web`"
-      ],
-      "fact": "La colonne mémoire montre aussi la limite fixée."
-    },
-    {
-      "answer": "MINOR",
-      "clue": "Numéro qui monte pour un ajout sans rupture, à ne pas confondre avec patch.",
-      "alt": [
-        "`npm version ___` : 2.4.1 devient 2.5.0."
-      ],
-      "fact": "Il remet le troisième chiffre à zéro."
-    },
-    {
-      "answer": "NEVER",
-      "clue": "Politique de redémarrage d'un pod ou d'un conteneur : ne pas relancer.",
-      "alt": [
-        "`restartPolicy: ___` convient à un job unique."
-      ],
-      "fact": "`docker run` applique `no` par défaut, l'équivalent."
-    },
-    {
-      "answer": "REVERT",
-      "clue": "Annuler par un nouveau commit, au lieu de réécrire l'historique.",
-      "alt": [
-        "Retour arrière d'un déploiement GitOps : `git ___`."
-      ],
-      "fact": "En GitOps, annuler le commit ramène l'ancienne version en production."
-    },
-    {
-      "answer": "MAVEN",
-      "clue": "Outil de build Java à fichier XML, là où Gradle écrit des scripts.",
-      "alt": [
-        "`settings.xml` configure ses dépôts."
-      ],
-      "fact": "Ses dépôts locaux sont rangés dans `~/.m2`."
-    },
-    {
-      "answer": "README",
-      "clue": "Fichier d'accueil du dépôt, à distinguer du CHANGELOG.",
-      "alt": [
-        "Il explique comment lancer le projet."
-      ],
-      "fact": "Un README à jour évite des heures de questions."
-    }
+    {"answer": "OUTPUTS", "clue": "Clé d'un job qui publie des valeurs lues par les jobs suivants via `needs`.", "alt": ["`needs.build.___.tag` : ce que le job précédent a transmis."], "fact": "Contrairement aux artefacts, elles ne portent que de petits textes."},
+    {"answer": "CACHE", "clue": "Copie gardée d'un résultat pour ne pas le recalculer d'un run à l'autre.", "alt": ["Contrairement à l'artefact, on peut le perdre sans rien casser."], "fact": "Sa clé contient souvent l'empreinte du lockfile pour l'invalider au bon moment."},
+    {"answer": "GRADLE", "clue": "Outil de build à scripts Kotlin ou Groovy, là où Maven décrit en XML.", "alt": ["`build.___.kts` : le fichier qui le configure."], "fact": "Son démon reste en mémoire pour accélérer les builds suivants."},
+    {"answer": "PROVISION", "clue": "Créer les machines et les réseaux avant d'y installer l'application.", "alt": ["Terraform sert surtout à cette étape, Ansible à configurer ensuite."], "fact": "Le verbe anglais vient de l'idée d'approvisionner un stock."},
+    {"answer": "RESTART", "clue": "Politique Docker qui relance un conteneur tombé ou après un redémarrage.", "alt": ["`--___ unless-stopped`"], "fact": "Sans elle, un conteneur arrêté par un crash reste arrêté."},
+    {"answer": "COVERAGE", "clue": "Seuil imposé par un pipeline : part du code exécutée par les tests, pas leur qualité.", "alt": ["Clé `___:` de GitLab CI : lire ce pourcentage dans le log du job."], "fact": "On peut atteindre 100 % sans vérifier quoi que ce soit."},
+    {"answer": "HOSTED", "clue": "Qui est fourni par le service, à l'opposé de « self-managed ».", "alt": ["GitHub-___ runners : machines jetables après chaque job."], "fact": "La machine jetable évite que les traces d'un job polluent le suivant."},
+    {"answer": "ERROR", "clue": "Niveau de log d'un échec réel, au-dessus de `warn`.", "alt": ["`log.___(\"paiement refusé\", e)`"], "fact": "Un service qui journalise tout à ce niveau ne sait plus alerter."},
+    {"answer": "SEMVER", "clue": "Convention où seul le premier chiffre annonce une rupture.", "alt": ["`~1.4.2` n'accepte que les correctifs, selon quelle convention ?"], "fact": "Avant 1.0.0, même une version mineure peut casser."},
+    {"answer": "PROD", "clue": "Raccourci pour l'environnement qui sert les vrais clients, pas la recette.", "alt": ["Secrets de ___ : les plus protégés de tous."], "fact": "Un accès direct y est souvent réservé à quelques personnes."},
+    {"answer": "PAGES", "clue": "Service de GitHub qui héberge un site sans serveur à gérer.", "alt": ["`configure-___` puis `deploy-___` : publier la doc."], "fact": "Il ne sert que des fichiers statiques."},
+    {"answer": "MEMORY", "clue": "Ressource dont la limite dépassée fait tuer un conteneur.", "alt": ["`--___=512m`"], "fact": "Un conteneur tué pour ce motif affiche le code de sortie 137."},
+    {"answer": "MASKED", "clue": "Se dit d'un secret remplacé par des astérisques dans les logs.", "alt": ["Les secrets d'Actions sont ___ à l'affichage."], "fact": "Réécrit à l'envers ou lettre par lettre, un secret échappe au masquage et s'affiche."},
+    {"answer": "CHECKLIST", "clue": "Liste de points à vérifier avant et après une livraison.", "alt": ["Elle évite d'oublier la sauvegarde avant la migration."], "fact": "Les pilotes d'avion en utilisent depuis les années 1930."},
+    {"answer": "DOCKER", "clue": "Outil qui construit et lance des conteneurs, à partir d'images.", "alt": ["`___ compose up` démarre toute la pile."], "fact": "Il s'appuie sur des fonctions du noyau Linux : namespaces et cgroups."},
+    {"answer": "PORT", "clue": "Numéro qu'un conteneur doit publier pour être joint de l'extérieur.", "alt": ["`EXPOSE 8080` documente ce numéro sans l'ouvrir."], "fact": "Deux conteneurs peuvent utiliser le même en interne, pas sur l'hôte."},
+    {"answer": "REMOVE", "clue": "Ce que fait `docker rm` : supprimer, là où `stop` ne fait qu'arrêter.", "alt": ["`docker run --rm` demande de ___ le conteneur à la sortie."], "fact": "Les volumes nommés survivent à la suppression du conteneur."},
+    {"answer": "HOST", "clue": "La machine qui porte les conteneurs, par opposition à eux.", "alt": ["`--network ___` partage son réseau."], "fact": "Ce mode de réseau supprime l'isolation des ports."},
+    {"answer": "PROMOTE", "clue": "Faire passer le même artefact de la recette à la production, sans le reconstruire.", "alt": ["`kubectl argo rollouts ___ web` : fait avancer un canari en pause."], "fact": "Reconstruire entre deux environnements, c'est livrer autre chose que ce qui fut testé."},
+    {"answer": "RUN", "clue": "Instruction Dockerfile exécutée au build, pas au démarrage.", "alt": ["`___ apt-get update && apt-get install -y curl`"], "fact": "Chacune ajoute une couche à l'image."},
+    {"answer": "STDERR", "clue": "Flux d'erreurs d'un conteneur, que `docker logs` restitue avec la sortie normale.", "alt": ["`2>&1` dans une étape CI envoie ce flux avec la sortie standard."], "fact": "Docker capture les deux flux et `docker logs` les affiche."},
+    {"answer": "EVENT", "clue": "Fait qui déclenche un workflow, décrit par son type et ses filtres.", "alt": ["`on.pull_request.types` affine ce déclencheur."], "fact": "Un même déclencheur peut lancer plusieurs workflows."},
+    {"answer": "AUDIT", "clue": "Étape CI qui cherche les failles connues des dépendances : `npm ___`.", "alt": ["`pip-___` : le scanner de paquets Python à placer dans le pipeline."], "fact": "Toutes les failles signalées ne sont pas exploitables dans votre code."},
+    {"answer": "STATS", "clue": "Commande Docker qui montre CPU et mémoire en direct.", "alt": ["`docker ___ web`"], "fact": "La colonne mémoire montre aussi la limite fixée."},
+    {"answer": "MINOR", "clue": "Numéro qui monte pour un ajout sans rupture, à ne pas confondre avec patch.", "alt": ["`npm version ___` : 2.4.1 devient 2.5.0."], "fact": "Il remet le troisième chiffre à zéro."},
+    {"answer": "NEVER", "clue": "Politique de redémarrage d'un pod ou d'un conteneur : ne pas relancer.", "alt": ["`restartPolicy: ___` convient à un job unique."], "fact": "`docker run` applique `no` par défaut, l'équivalent."},
+    {"answer": "REVERT", "clue": "Annuler par un nouveau commit, au lieu de réécrire l'historique.", "alt": ["Retour arrière d'un déploiement GitOps : `git ___`."], "fact": "En GitOps, annuler le commit ramène l'ancienne version en production."},
+    {"answer": "MAVEN", "clue": "Outil de build Java à fichier XML, là où Gradle écrit des scripts.", "alt": ["`settings.xml` configure ses dépôts."], "fact": "Ses dépôts locaux sont rangés dans `~/.m2`."},
+    {"answer": "README", "clue": "Il explique comment lancer le projet, là où le CHANGELOG raconte les versions.", "alt": ["Docker Hub l'affiche comme présentation ; le Dockerfile, lui, construit l'image."], "fact": "Un README à jour évite des heures de questions."},
+    {"answer": "CRIO", "clue": "Runtime de conteneurs léger, créé pour Kubernetes et son interface CRI.", "alt": ["Alternative à containerd, utilisée par défaut par OpenShift."], "fact": "Son nom réunit l'interface CRI et la norme OCI qu'il met en œuvre."},
+    {"answer": "ROLLING", "clue": "Mise à jour qui remplace les pods petit à petit, à l'opposé de tout recréer.", "alt": ["`___Update` : la stratégie par défaut d'un Deployment Kubernetes."], "fact": "Pendant la bascule, deux versions servent le trafic : elles doivent rester compatibles."}
   ],
   "layout": [
     "2 7 down OUTPUTS",
-    "10 5 across CACHE",
-    "5 9 down GRADLE",
-    "2 0 across PROVISION",
-    "3 11 down RESTART",
-    "10 7 down COVERAGE",
-    "5 0 across HOSTED",
-    "5 4 down ERROR",
-    "16 2 down SSH",
-    "12 4 across SEMVER",
-    "17 0 across DNS",
-    "14 0 down PROD",
     "5 7 across PAGES",
-    "7 0 across MEMORY",
-    "0 5 down MASKED",
-    "16 2 across STRING",
+    "3 11 down RESTART",
+    "3 9 across PORT",
+    "0 10 down CRIO",
+    "1 9 across PROD",
+    "5 9 down GRADLE",
+    "10 5 across CACHE",
     "10 5 down CHECKLIST",
-    "14 2 across DOCKER",
-    "13 3 down PORT",
-    "2 1 down REMOVE",
     "18 2 across HOST",
-    "0 2 across PROMOTE",
-    "11 0 across RUN",
-    "8 7 across STDERR",
-    "17 7 across EVENT",
+    "12 4 across SEMVER",
+    "12 9 down README",
     "15 7 across AUDIT",
     "14 11 down STATS",
-    "7 0 down MINOR",
-    "9 0 across NEVER",
-    "0 3 down REVERT",
+    "10 7 down COVERAGE",
+    "2 0 across PROVISION",
+    "2 1 down REMOVE",
+    "7 0 across MEMORY",
     "7 2 down MAVEN",
-    "12 9 down README"
+    "9 0 across NEVER",
+    "11 0 across RUN",
+    "7 0 down MINOR",
+    "5 4 down ERROR",
+    "5 0 across HOSTED",
+    "0 5 down MASKED",
+    "0 2 across PROMOTE",
+    "0 3 down REVERT",
+    "8 7 across STDERR",
+    "17 7 across EVENT",
+    "14 2 across DOCKER",
+    "16 1 across ROLLING"
   ]
 }

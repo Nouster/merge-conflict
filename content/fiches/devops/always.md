@@ -2,7 +2,7 @@
 mot: ALWAYS
 titre: "Always"
 niveau: 2
-voir_aussi: [NEEDS, STRING, WINDOWS]
+voir_aussi: [NEEDS, WINDOWS]
 docs:
   - titre: "Docker Docs – Politique always"
     url: https://docs.docker.com/engine/containers/start-containers-automatically/

@@ -14,28 +14,28 @@
     "fact": "KISS et YAGNI la défendent tous les deux : moins de code, moins de choses à casser.",
     "cells": [
       [
-        9,
-        2
+        8,
+        11
       ],
       [
-        1,
-        10
+        17,
+        1
       ],
       [
-        13,
-        8
+        2,
+        3
       ],
       [
         6,
         7
       ],
       [
-        17,
+        9,
         0
       ],
       [
-        2,
-        5
+        1,
+        10
       ],
       [
         16,
@@ -46,12 +46,12 @@
         5
       ],
       [
-        3,
+        14,
         0
       ],
       [
-        17,
-        6
+        12,
+        10
       ]
     ]
   },
@@ -62,9 +62,9 @@
       "row": 0,
       "col": 5,
       "answer": "CLASS",
-      "clue": "Modèle qui décrit l'état et le comportement de ses objets, en anglais.",
+      "clue": "Selon le SRP, elle ne doit avoir qu'une seule raison de changer (anglais).",
       "alt": [
-        "`___ Dog { String name; }`"
+        "Refactoring « Extract ___ » : scinder ce qui porte deux responsabilités."
       ],
       "fact": "En Java, un record en est une forme abrégée."
     },
@@ -81,16 +81,16 @@
       "fact": "Oublier de se désabonner provoque des fuites de mémoire."
     },
     {
-      "number": 5,
+      "number": 6,
       "dir": "across",
-      "row": 1,
-      "col": 10,
-      "answer": "IOC",
-      "clue": "Sigle : principe d'Hollywood, « ne nous appelez pas, nous vous appellerons ».",
+      "row": 2,
+      "col": 7,
+      "answer": "YAGNI",
+      "clue": "Sigle : refuser d'ajouter une option « au cas où » que personne ne demande.",
       "alt": [
-        "Le principe derrière un conteneur Spring, en 3 lettres."
+        "Un système de plugins pour un seul format d'export : rappelez-vous ___."
       ],
-      "fact": "L'injection de dépendances en est la forme la plus connue."
+      "fact": "Ce principe vient de l'Extreme Programming : You Aren't Gonna Need It."
     },
     {
       "number": 7,
@@ -98,9 +98,9 @@
       "row": 3,
       "col": 0,
       "answer": "TREE",
-      "clue": "Structure hiérarchique à une racine, en anglais.",
+      "clue": "La structure que le Composite permet de manipuler comme un seul objet (anglais).",
       "alt": [
-        "Le composite sert à traiter ce genre de structure."
+        "« Abstract Syntax ___ » : ce que le patron Interprète évalue."
       ],
       "fact": "Le DOM d'une page web en est un."
     },
@@ -153,7 +153,19 @@
       "fact": "Rapprocher le code des données réduit le couplage."
     },
     {
-      "number": 17,
+      "number": 16,
+      "dir": "across",
+      "row": 8,
+      "col": 9,
+      "answer": "CQS",
+      "clue": "Sigle : une méthode modifie l'état ou répond, jamais les deux.",
+      "alt": [
+        "`int pop()` viole ce principe de Meyer (sigle)."
+      ],
+      "fact": "Bertrand Meyer l'a formulé avec le langage Eiffel."
+    },
+    {
+      "number": 18,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -165,19 +177,7 @@
       "fact": "C'est le nom Java le plus courant d'un observateur."
     },
     {
-      "number": 19,
-      "dir": "across",
-      "row": 10,
-      "col": 8,
-      "answer": "FIELD",
-      "clue": "Variable déclarée dans une classe, en anglais.",
-      "alt": [
-        "`private int count;` en est un."
-      ],
-      "fact": "Un champ `static` est partagé par toutes les instances."
-    },
-    {
-      "number": 21,
+      "number": 22,
       "dir": "across",
       "row": 11,
       "col": 0,
@@ -189,7 +189,7 @@
       "fact": "Vous déclarez les pièces, il les assemble."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "across",
       "row": 12,
       "col": 8,
@@ -201,7 +201,7 @@
       "fact": "Les événements découplent aussi dans le temps."
     },
     {
-      "number": 23,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 0,
@@ -213,19 +213,19 @@
       "fact": "Une couche est logique, celui-ci est souvent une machine distincte."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "across",
       "row": 14,
       "col": 5,
       "answer": "ACCESSOR",
-      "clue": "Méthode qui permet de lire un champ privé, comme un getter, en anglais.",
+      "clue": "« Tell, don't ask » : ne pas abuser de ce genre de méthode qui lit l'état (anglais).",
       "alt": [
-        "`String name() { return name; }`"
+        "`o.getTotal()` : un modèle qui n'a que cela est dit anémique (nom anglais)."
       ],
       "fact": "Exposer tous les champs ainsi affaiblit l'encapsulation."
     },
     {
-      "number": 27,
+      "number": 28,
       "dir": "across",
       "row": 16,
       "col": 6,
@@ -237,7 +237,7 @@
       "fact": "Le client ne voit souvent que son interface."
     },
     {
-      "number": 28,
+      "number": 29,
       "dir": "across",
       "row": 17,
       "col": 0,
@@ -253,12 +253,12 @@
       "dir": "down",
       "row": 0,
       "col": 3,
-      "answer": "MAKE",
-      "clue": "Verbe anglais courant pour « fabriquer », aussi un outil de build.",
+      "answer": "NAME",
+      "clue": "Élément d'un patron qui crée un vocabulaire commun : « mettons un Proxy ».",
       "alt": [
-        "`___ test` lance la cible `test` d'un projet en C."
+        "Le GoF décrit chaque patron par quatre éléments : ___, problème, solution, conséquences."
       ],
-      "fact": "L'outil date de 1976."
+      "fact": "Un bon intitulé de patron remplace un long paragraphe d'explication en revue de code."
     },
     {
       "number": 2,
@@ -266,9 +266,9 @@
       "row": 0,
       "col": 5,
       "answer": "CHILD",
-      "clue": "Élément contenu dans un nœud d'un arbre, en anglais.",
+      "clue": "Dans le Composite, élément rangé sous un autre, ajouté avec `add` (anglais).",
       "alt": [
-        "`parent.add(___);`"
+        "`composite.add(___); composite.remove(___);`"
       ],
       "fact": "Un composite en garde une liste."
     },
@@ -295,18 +295,6 @@
         "`new OrderService(repository)` : on ___ le dépôt."
       ],
       "fact": "L'objet ne fabrique plus ce dont il a besoin."
-    },
-    {
-      "number": 6,
-      "dir": "down",
-      "row": 1,
-      "col": 12,
-      "answer": "CQS",
-      "clue": "Sigle : une méthode modifie l'état ou répond, jamais les deux.",
-      "alt": [
-        "`int pop()` viole ce principe de Meyer (sigle)."
-      ],
-      "fact": "Bertrand Meyer l'a formulé avec le langage Eiffel."
     },
     {
       "number": 8,
@@ -350,14 +338,14 @@
       "row": 7,
       "col": 5,
       "answer": "CONFIG",
-      "clue": "Réglages externes au code, en abrégé anglais.",
+      "clue": "Réglages sortis du code et centralisés pour tous les microservices (abrégé anglais).",
       "alt": [
-        "`application.yml` porte la ___ d'une application."
+        "« ___ Server » : le service qui distribue leurs réglages aux microservices."
       ],
       "fact": "Un singleton est souvent utilisé pour la lire une fois."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "down",
       "row": 8,
       "col": 10,
@@ -369,7 +357,7 @@
       "fact": "`SELECT` en SQL en est l'exemple type."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "down",
       "row": 9,
       "col": 2,
@@ -381,7 +369,7 @@
       "fact": "C'est le principe SOLID le plus cité."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "down",
       "row": 10,
       "col": 8,
@@ -393,7 +381,7 @@
       "fact": "Une bibliothèque, on l'appelle ; lui, il vous appelle."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "down",
       "row": 10,
       "col": 12,
@@ -409,7 +397,7 @@
       }
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "down",
       "row": 11,
       "col": 0,
@@ -421,19 +409,19 @@
       "fact": "On résume parfois par le principe d'Hollywood."
     },
     {
-      "number": 25,
+      "number": 26,
       "dir": "down",
       "row": 14,
       "col": 6,
       "answer": "COPY",
-      "clue": "Double d'un objet, en anglais.",
+      "clue": "Ce que le Prototype fabrique à partir d'un objet modèle (anglais).",
       "alt": [
-        "`List.___Of(items)`"
+        "`___OnWriteArrayList` : itérer sans risque pendant que d'autres écrivent."
       ],
       "fact": "Une copie défensive protège l'état interne."
     },
     {
-      "number": 26,
+      "number": 27,
       "dir": "down",
       "row": 15,
       "col": 4,
@@ -448,9 +436,9 @@
   "lock": {
     "word": 15,
     "keys": [
-      29,
-      31,
-      30
+      28,
+      30,
+      29
     ]
   }
 }

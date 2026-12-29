@@ -2,7 +2,7 @@
 mot: CODEC
 titre: "CODEC : compression audio ou vidéo"
 niveau: 3
-voir_aussi: [SDP, FRAME]
+voir_aussi: [SDP]
 docs:
   - titre: "MDN – Glossaire : codec"
     url: https://developer.mozilla.org/en-US/docs/Glossary/Codec

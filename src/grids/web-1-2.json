@@ -194,9 +194,9 @@
       "row": 13,
       "col": 8,
       "answer": "ASCII",
-      "clue": "Codage de 128 caractères de base : lettres sans accents, chiffres, ponctuation",
+      "clue": "Jeu de caractères auquel une URL est limitée : le reste passe en `%XX`.",
       "alt": [
-        "Jeu de 128 caractères de base, ancêtre d'Unicode"
+        "Un domaine accentué est converti en Punycode pour tenir dans ce jeu de caractères."
       ],
       "fact": "Le caractère « A » a le code 65 en ASCII, et « a » le code 97."
     },
@@ -266,11 +266,11 @@
       "row": 0,
       "col": 12,
       "answer": "HOME",
-      "clue": "Dossier personnel d'un utilisateur Linux, noté `~`",
+      "clue": "Bouton ou logo « ___ » : il ramène à la page d'accueil d'un site.",
       "alt": [
-        "Premier écran d'un site, aussi nommé page d'accueil"
+        "Touche du clavier qui ramène le navigateur tout en haut de la page."
       ],
-      "fact": "Sur Linux, `~` est une abréviation que le shell remplace par le chemin du dossier personnel."
+      "fact": "L'expression « home page » désignait d'abord la page ouverte au démarrage du navigateur."
     },
     {
       "number": 6,
@@ -278,9 +278,9 @@
       "row": 3,
       "col": 5,
       "answer": "ENCODE",
-      "clue": "Transformer une donnée dans une autre forme, p. ex. en base64",
+      "clue": "`___URIComponent()` rend un texte sûr à placer dans une URL.",
       "alt": [
-        "Convertir une donnée pour la transporter, sans la chiffrer"
+        "Transformer un espace en `%20` pour bâtir une adresse web (verbe anglais)."
       ],
       "fact": "Le caractère espace devient `%20` dans une URL, mais `+` dans un formulaire HTML encodé."
     },
@@ -398,11 +398,11 @@
       "row": 12,
       "col": 8,
       "answer": "CASE",
-      "clue": "Majuscule ou minuscule : distinction qui compte souvent dans un chemin",
+      "clue": "Les noms d'en-têtes HTTP l'ignorent : ils sont « ___-insensitive ».",
       "alt": [
-        "Capitale ou petite : la forme d'une lettre dans un nom de fichier"
+        "`kebab-___` : le style des URL lisibles, comme `/mon-article`."
       ],
-      "fact": "Le domaine d'une URL ignore la casse : `EXEMPLE.fr` et `exemple.fr` mènent au même site."
+      "fact": "En HTTP/2, les noms d'en-têtes doivent même être envoyés en minuscules."
     },
     {
       "number": 24,

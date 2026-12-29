@@ -2,7 +2,7 @@
 mot: ASC
 titre: ASC
 niveau: 2
-voir_aussi: [ORDER, DESC]
+voir_aussi: [ORDER]
 docs:
   - titre: Documentation PostgreSQL – ORDER BY
     url: https://www.postgresql.org/docs/current/queries-order.html

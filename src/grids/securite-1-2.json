@@ -262,9 +262,9 @@
       "row": 0,
       "col": 5,
       "answer": "USER",
-      "clue": "Personne qui se sert d'un système, avec son propre compte.",
+      "clue": "Compte ordinaire, à préférer à `root` pour limiter les dégâts d'une attaque.",
       "alt": [
-        "`whoami` affiche le nom de celui sous lequel vous travaillez."
+        "`sudo --___=www-data whoami` : agir avec une identité aux droits réduits."
       ],
       "fact": "Un compte par personne permet de savoir qui a fait quoi."
     },
@@ -370,9 +370,9 @@
       "row": 9,
       "col": 5,
       "answer": "PORT",
-      "clue": "Numéro qui désigne un service sur une machine, comme 443 ou 22.",
+      "clue": "Point d'entrée numéroté d'un serveur : le pare-feu ferme ceux qui sont inutiles.",
       "alt": [
-        "Point d'écoute numéroté par lequel un serveur reçoit les connexions."
+        "Avec `nmap`, on scanne une machine pour trouver chaque ___ ouvert."
       ],
       "fact": "Il en existe 65 535 par protocole, TCP ou UDP."
     },

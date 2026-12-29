@@ -2,7 +2,7 @@
 mot: ROTATE
 titre: "Rotation de secret"
 niveau: 3
-voir_aussi: [PROPERTIES, DOTENV, OVERRIDE]
+voir_aussi: [DOTENV, OVERRIDE]
 docs:
   - titre: "docs.aws.amazon.com – Rotation de secret"
     url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html

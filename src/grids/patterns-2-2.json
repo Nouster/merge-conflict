@@ -7,35 +7,35 @@
   "branch": "feat/emballer",
   "crossed": true,
   "width": 13,
-  "height": 18,
+  "height": 19,
   "mystery": {
     "answer": "WRAPPING",
     "clue": "En anglais, en -ing : entourer un objet pour ajouter ou traduire, sans le modifier.",
     "fact": "Décorateur, adaptateur et proxy reposent tous sur ce même geste.",
     "cells": [
       [
-        10,
-        11
-      ],
-      [
-        3,
-        2
-      ],
-      [
-        3,
+        7,
         10
       ],
       [
-        15,
-        3
+        18,
+        0
+      ],
+      [
+        2,
+        0
       ],
       [
         17,
         9
       ],
       [
-        8,
-        6
+        12,
+        5
+      ],
+      [
+        3,
+        8
       ],
       [
         13,
@@ -63,6 +63,18 @@
     {
       "number": 5,
       "dir": "across",
+      "row": 1,
+      "col": 10,
+      "answer": "BFF",
+      "clue": "Sigle : une API intermédiaire dédiée à chaque type d'interface, web ou mobile.",
+      "alt": [
+        "L'application mobile reçoit des réponses taillées pour elle par son propre ___."
+      ],
+      "fact": "Le motif a été popularisé chez SoundCloud, pour éviter une API unique qui contente mal chacun."
+    },
+    {
+      "number": 7,
+      "dir": "across",
       "row": 2,
       "col": 0,
       "answer": "ACCEPT",
@@ -73,31 +85,19 @@
       "fact": "C'est le premier des deux dispatchs du patron."
     },
     {
-      "number": 7,
-      "dir": "across",
-      "row": 2,
-      "col": 7,
-      "answer": "SKIP",
-      "clue": "Opération de flux qui ignore les n premiers éléments.",
-      "alt": [
-        "`Stream.of(1,2,3).___(1)` donne 2 et 3."
-      ],
-      "fact": "Associé à `limit`, il sert à paginer."
-    },
-    {
       "number": 9,
       "dir": "across",
       "row": 3,
-      "col": 10,
-      "answer": "ACL",
-      "clue": "Sigle : couche qui traduit un modèle externe pour protéger le vôtre.",
+      "col": 7,
+      "answer": "TIGHT",
+      "clue": "`new MySqlRepo()` au cœur du service crée un couplage fort, dit « ___ coupling ».",
       "alt": [
-        "Anti-Corruption Layer, en DDD."
+        "Opposé de « loose » : le moindre détail interne d'une classe se répercute sur l'autre."
       ],
-      "fact": "Le même sigle désigne aussi les listes de contrôle d'accès."
+      "fact": "Passer par une interface injectée suffit souvent à desserrer ce lien."
     },
     {
-      "number": 11,
+      "number": 10,
       "dir": "across",
       "row": 4,
       "col": 1,
@@ -109,19 +109,7 @@
       "fact": "En réactif, c'est le début du flux."
     },
     {
-      "number": 13,
-      "dir": "across",
-      "row": 5,
-      "col": 9,
-      "answer": "BEAT",
-      "clue": "Signal périodique, comme « heart___ », prouvant qu'un service est vivant.",
-      "alt": [
-        "`heart___` toutes les 10 s."
-      ],
-      "fact": "Son absence déclenche souvent une bascule."
-    },
-    {
-      "number": 15,
+      "number": 12,
       "dir": "across",
       "row": 6,
       "col": 3,
@@ -133,19 +121,31 @@
       "fact": "En HTTP, « keep-alive » garde une connexion ouverte entre deux requêtes."
     },
     {
-      "number": 17,
+      "number": 13,
       "dir": "across",
-      "row": 7,
+      "row": 6,
       "col": 8,
-      "answer": "IMPL",
-      "clue": "Suffixe courant de la classe qui réalise une interface.",
+      "answer": "MUTEX",
+      "clue": "Verrou qui n'autorise qu'un seul thread à la fois dans une section.",
       "alt": [
-        "`class UserService___ implements UserService`"
+        "`synchronized` en Java s'appuie sur ce principe."
       ],
-      "fact": "Un nom métier vaut souvent mieux que ce suffixe."
+      "fact": "Le nom abrège « mutual exclusion »."
     },
     {
-      "number": 18,
+      "number": 15,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "YOYO",
+      "clue": "Anti-patron : faire des allers-retours dans la hiérarchie pour comprendre un appel.",
+      "alt": [
+        "« ___ problem » : trop de niveaux d'héritage."
+      ],
+      "fact": "Il pousse à préférer la composition."
+    },
+    {
+      "number": 16,
       "dir": "across",
       "row": 9,
       "col": 6,
@@ -157,88 +157,88 @@
       "fact": "La loi de Déméter les vise directement."
     },
     {
-      "number": 20,
+      "number": 18,
       "dir": "across",
       "row": 10,
       "col": 0,
       "answer": "BASE",
-      "clue": "Classe mère d'une hiérarchie, en anglais court.",
+      "clue": "Template Method : la classe de ___ fixe le squelette, les filles les étapes.",
       "alt": [
-        "La « ___ class » d'un patron de méthode."
+        "« Fragile ___ class » : la modifier casse à distance les sous-classes."
       ],
       "fact": "La fragilité d'une classe de base est un problème connu."
     },
     {
-      "number": 22,
+      "number": 20,
       "dir": "across",
       "row": 11,
       "col": 6,
       "answer": "TOOLKIT",
-      "clue": "Ensemble de composants d'interface prêts à assembler, en anglais.",
+      "clue": "Jeu de widgets que l'Abstract Factory instancie dans un style cohérent (anglais).",
       "alt": [
-        "L'exemple classique de l'Abstract Factory : un ___ graphique."
+        "Exemple du GoF : une fabrique par « look-and-feel » d'un même ___ graphique."
       ],
       "fact": "AWT et Swing en sont."
     },
     {
-      "number": 24,
+      "number": 21,
       "dir": "across",
       "row": 12,
       "col": 0,
-      "answer": "TEXT",
-      "clue": "« ___ block » : chaîne sur plusieurs lignes, entre trois guillemets, en Java.",
+      "answer": "BEAT",
+      "clue": "Signal périodique, comme « heart___ », prouvant qu'un service est vivant.",
       "alt": [
-        "En Java, un « ___ block » s'écrit entre `\"\"\"`."
+        "`heart___` toutes les 10 s."
       ],
-      "fact": "Disponible en Java depuis la version 15."
+      "fact": "Son absence déclenche souvent une bascule."
     },
     {
-      "number": 26,
+      "number": 23,
       "dir": "across",
       "row": 13,
       "col": 3,
       "answer": "REUSING",
-      "clue": "Fait d'employer à nouveau un composant existant, forme en -ing.",
+      "clue": "Ce que fait un Poids mouche en servant à nouveau le même objet (anglais, en -ing).",
       "alt": [
-        "Le pool et le poids mouche consistent à « ___ » des objets."
+        "Principe d'un Object Pool : ne pas recréer, resservir ce qui a été rendu (en -ing)."
       ],
       "fact": "Réutiliser par héritage crée un couplage fort."
     },
     {
-      "number": 28,
-      "dir": "across",
-      "row": 14,
-      "col": 0,
-      "answer": "YOYO",
-      "clue": "Anti-patron : faire des allers-retours dans la hiérarchie pour comprendre un appel.",
-      "alt": [
-        "« ___ problem » : trop de niveaux d'héritage."
-      ],
-      "fact": "Il pousse à préférer la composition."
-    },
-    {
-      "number": 29,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 3,
       "answer": "PREDICATE",
-      "clue": "Fonction qui prend une valeur et renvoie vrai ou faux.",
+      "clue": "Forme fonctionnelle d'une Specification : un objet en entrée, vrai ou faux en sortie.",
       "alt": [
-        "`___<String> empty = String::isEmpty;`"
+        "`___<Order> ok = paid.and(shipped);` : des critères métier combinés."
       ],
       "fact": "`filter` en attend un."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
+      "number": 27,
+      "dir": "across",
+      "row": 16,
       "col": 0,
-      "answer": "SEAL",
-      "clue": "Verbe anglais : fermer la liste des sous-types autorisés.",
+      "answer": "DUTY",
+      "clue": "Charge confiée à une classe ; avec le SRP, elle n'en a qu'une, en anglais.",
       "alt": [
-        "On veut « ___ » une hiérarchie : seules les classes de `permits` peuvent l'étendre."
+        "Synonyme de « responsibility » : le devoir qu'un objet assume dans la conception."
       ],
-      "fact": "La fonctionnalité des types scellés est devenue définitive avec Java 17."
+      "fact": "Robert C. Martin définit la responsabilité comme une raison de changer."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 7,
+      "answer": "PIPE",
+      "clue": "Dans « ___ and filter », le canal qui relie deux traitements.",
+      "alt": [
+        "`cat log | grep ERROR` : le caractère `|` en est l'exemple Unix."
+      ],
+      "fact": "Doug McIlroy a défendu cette idée chez Bell Labs avant son arrivée dans Unix en 1973."
     },
     {
       "number": 2,
@@ -270,50 +270,38 @@
       "row": 0,
       "col": 7,
       "answer": "REST",
-      "clue": "Style d'API où des ressources sont manipulées par les verbes HTTP.",
+      "clue": "Style d'architecture de Fielding : ressources, sans état, interface uniforme.",
       "alt": [
-        "`GET /orders/42`"
+        "Architecture que le modèle de Richardson note par niveaux de maturité, de 0 à 3."
       ],
       "fact": "Roy Fielding l'a décrit dans sa thèse en 2000."
     },
     {
       "number": 6,
       "dir": "down",
-      "row": 2,
-      "col": 4,
-      "answer": "PARSER",
-      "clue": "Objet qui transforme un texte en une structure exploitable.",
+      "row": 1,
+      "col": 11,
+      "answer": "FUTURE",
+      "clue": "Résultat d'un calcul asynchrone qu'on lit, sans pouvoir le compléter soi-même.",
       "alt": [
-        "Le ___ construit l'arbre que l'Interprète évalue ensuite."
+        "`executor.submit(task)` renvoie ce type, dont `get()` bloque jusqu'au résultat."
       ],
-      "fact": "JSON, XML et SQL ont chacun le leur."
+      "fact": "L'interface Java de ce nom existe depuis Java 5, mais n'offre aucun callback."
     },
     {
       "number": 8,
       "dir": "down",
       "row": 2,
-      "col": 10,
-      "answer": "PAGE",
-      "clue": "Portion d'un long résultat renvoyée d'un coup.",
+      "col": 4,
+      "answer": "PARSER",
+      "clue": "Dans le patron Interprète, ce qui bâtit l'arbre avant qu'on l'évalue.",
       "alt": [
-        "`?___=2&size=20`"
+        "`Expr e = new ___(tokens).read();` puis `e.evaluate()`."
       ],
-      "fact": "La pagination par curseur résiste mieux aux insertions."
+      "fact": "JSON, XML et SQL ont chacun le leur."
     },
     {
       "number": 10,
-      "dir": "down",
-      "row": 3,
-      "col": 12,
-      "answer": "LET",
-      "clue": "En JavaScript, déclare une variable limitée à son bloc, réaffectable.",
-      "alt": [
-        "`___ i = 0; i++;`"
-      ],
-      "fact": "`const`, lui, interdit la réaffectation."
-    },
-    {
-      "number": 11,
       "dir": "down",
       "row": 4,
       "col": 1,
@@ -325,7 +313,7 @@
       "fact": "La clé de substitution d'une base porte le même mot."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "down",
       "row": 4,
       "col": 6,
@@ -337,19 +325,7 @@
       "fact": "Le Zen de Python le préfère à l'implicite."
     },
     {
-      "number": 14,
-      "dir": "down",
-      "row": 5,
-      "col": 11,
-      "answer": "ALL",
-      "clue": "Dans « ___Of » : attend la fin de tous les CompletableFuture avant de continuer.",
-      "alt": [
-        "`CompletableFuture.___Of(a, b).join();`"
-      ],
-      "fact": "`anyOf`, lui, n'en attend qu'un seul."
-    },
-    {
-      "number": 16,
+      "number": 13,
       "dir": "down",
       "row": 6,
       "col": 8,
@@ -361,7 +337,19 @@
       "fact": "Le nom vient du jeu de Mikado : retirer une baguette sans faire bouger les autres."
     },
     {
-      "number": 19,
+      "number": 14,
+      "dir": "down",
+      "row": 6,
+      "col": 10,
+      "answer": "TWIN",
+      "clue": "Patron à deux objets liés qui simule l'héritage multiple en Java : « ___ ».",
+      "alt": [
+        "Deux objets se référencent, chacun héritant d'un parent différent."
+      ],
+      "fact": "Ce patron, décrit par Hanspeter Mössenböck, ne figure pas dans le livre du GoF."
+    },
+    {
+      "number": 17,
       "dir": "down",
       "row": 9,
       "col": 11,
@@ -373,7 +361,7 @@
       "fact": "Fowler les nomme « repeated », c'est-à-dire répétés."
     },
     {
-      "number": 21,
+      "number": 19,
       "dir": "down",
       "row": 10,
       "col": 3,
@@ -385,43 +373,31 @@
       "fact": "La théorie de la fenêtre brisée l'illustre."
     },
     {
-      "number": 23,
-      "dir": "down",
-      "row": 11,
-      "col": 7,
-      "answer": "ORIGIN",
-      "clue": "En anglais : point de départ, et nom par défaut du dépôt distant dans Git.",
-      "alt": [
-        "`git push ___ main`"
-      ],
-      "fact": "Dans le Memento, « originator » désigne l'objet à sauvegarder."
-    },
-    {
-      "number": 24,
+      "number": 21,
       "dir": "down",
       "row": 12,
       "col": 0,
-      "answer": "TRY",
-      "clue": "Mot-clé qui ouvre un bloc surveillé pour les exceptions.",
+      "answer": "BUILDER",
+      "clue": "Patron qui assemble un objet étape par étape avant de livrer le résultat complet.",
       "alt": [
-        "`___ (var r = open()) { … }` ferme la ressource seule."
+        "Remède au constructeur à dix paramètres dont plusieurs sont facultatifs."
       ],
-      "fact": "Le catch et le finally sont facultatifs avec des ressources."
+      "fact": "`StringBuilder` en a le nom et l'esprit : on accumule, puis on demande le résultat."
     },
     {
-      "number": 25,
+      "number": 22,
       "dir": "down",
       "row": 12,
       "col": 5,
-      "answer": "MUTEX",
-      "clue": "Verrou qui n'autorise qu'un seul thread à la fois dans une section.",
+      "answer": "PUREDI",
+      "clue": "Injection de dépendances câblée à la main avec `new`, sans conteneur.",
       "alt": [
-        "`synchronized` en Java s'appuie sur ce principe."
+        "`new App(new Service(new Repo()))` dans `main`, sans framework : on parle de « ___ »."
       ],
-      "fact": "Le nom abrège « mutual exclusion »."
+      "fact": "Mark Seemann a proposé ce nom pour remplacer « Poor Man's DI », jugé péjoratif."
     },
     {
-      "number": 27,
+      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 9,
@@ -431,6 +407,18 @@
         "Information Expert et Low Coupling en font partie."
       ],
       "fact": "Il complète les patrons du GoF en expliquant à qui confier quoi."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 15,
+      "col": 7,
+      "answer": "IMPL",
+      "clue": "Suffixe courant de la classe qui réalise une interface.",
+      "alt": [
+        "`class UserService___ implements UserService`"
+      ],
+      "fact": "Un nom métier vaut souvent mieux que ce suffixe."
     }
   ]
 }

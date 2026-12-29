@@ -4,268 +4,40 @@
   "title": "Sécuriser et exploiter",
   "branch": "chore/service",
   "seed": 11,
-  "mystery": {
-    "answer": "REPLICATION",
-    "clue": "En anglais, la copie continue d'une base vers d'autres serveurs.",
-    "fact": "Une réplique n'est pas une sauvegarde : une suppression s'y propage aussi."
-  },
+  "mystery": {"answer": "REPLICATION", "clue": "En anglais, la copie continue d'une base vers d'autres serveurs.", "fact": "Une réplique n'est pas une sauvegarde : une suppression s'y propage aussi."},
   "words": [
-    {
-      "answer": "NESTLOOP",
-      "clue": "`SET enable____ = off;\n-- coupe les boucles imbriquées`",
-      "alt": [
-        "`enable_hashjoin, enable____,\nenable_mergejoin`"
-      ],
-      "fact": "Excellente sur peu de lignes, ruineuse sur des millions."
-    },
-    {
-      "answer": "ORPHAN",
-      "clue": "`DELETE FROM cmd WHERE NOT EXISTS\n(SELECT 1 FROM client …) -- ___s`",
-      "alt": [
-        "`# contrôle d'intégrité\n12 « ___ rows » : client absent`"
-      ],
-      "fact": "Une clé étrangère les empêche de naître."
-    },
-    {
-      "answer": "ASSOCIATE",
-      "clue": "`# Oracle\n___ STATISTICS WITH FUNCTIONS f …`",
-      "alt": [
-        "`-- Oracle : coût d'une fonction\n___ STATISTICS WITH FUNCTIONS f\nDEFAULT COST (10, 5, 0);`"
-      ],
-      "fact": "Oracle permet ainsi d'indiquer à l'optimiseur ce que coûte une fonction."
-    },
-    {
-      "answer": "TIMEOUT",
-      "clue": "`SET statement____ = '5s';`",
-      "alt": [
-        "`ERROR: canceling statement due to\nlock ___`"
-      ],
-      "fact": "Mieux vaut échouer vite que d'empiler des sessions bloquées."
-    },
-    {
-      "answer": "SYSTEM",
-      "clue": "`ALTER ___ SET work_mem = '64MB';`",
-      "alt": [
-        "`pg_catalog\n-- les ___ catalogs : tables internes`"
-      ],
-      "fact": "Les valeurs écrites ainsi vont dans postgresql.auto.conf."
-    },
-    {
-      "answer": "POOL",
-      "clue": "`HikariCP: ___ size = 10`",
-      "alt": [
-        "`# PgBouncer\ndefault_____size = 20`"
-      ],
-      "fact": "Un petit nombre de connexions sert souvent mieux qu'un grand."
-    },
-    {
-      "answer": "URL",
-      "clue": "`DATABASE____=postgres://u@h/db`",
-      "alt": [
-        "`spring.datasource.___=jdbc:…`"
-      ],
-      "fact": "Elle contient parfois un mot de passe : ne la versionnez pas."
-    },
-    {
-      "answer": "STRUCTURE",
-      "clue": "`pg_dump --schema-only\n-- la ___ sans les données`",
-      "alt": [
-        "`DESCRIBE client; -- MySQL\n-- montre sa ___`"
-      ],
-      "fact": "Sauver le seul schéma permet de recréer une base vide."
-    },
-    {
-      "answer": "VACUUM",
-      "clue": "`___ (VERBOSE, ANALYZE) commande;`",
-      "alt": [
-        "`auto___: table \"cmd\": removed 90000`"
-      ],
-      "fact": "Il récupère la place des lignes mortes sans bloquer les lectures."
-    },
-    {
-      "answer": "MASTER",
-      "clue": "`CHANGE ___ TO ____HOST='db1';\n-- ancienne syntaxe MySQL`",
-      "alt": [
-        "`git branch -m ___ main`"
-      ],
-      "fact": "MySQL dit désormais source à la place de ce terme."
-    },
-    {
-      "answer": "HISTORY",
-      "clue": "`client____ (id, nom, valid_from,\n  valid_to)`",
-      "alt": [
-        "`SELECT * FROM flyway_schema____;`"
-      ],
-      "fact": "Garder les anciennes valeurs permet de répondre à « avant, c'était quoi ? »."
-    },
-    {
-      "answer": "POLICY",
-      "clue": "`CREATE ___ p ON doc\nUSING (owner = current_user);`",
-      "alt": [
-        "`ALTER TABLE doc ENABLE ROW LEVEL\nSECURITY; -- puis une ___`"
-      ],
-      "fact": "Elle filtre les lignes visibles selon le rôle connecté."
-    },
-    {
-      "answer": "CAP",
-      "clue": "`-- Brewer, systèmes distribués\n___ theorem`",
-      "alt": [
-        "`# partition réseau : choisir\n# cohérence ou disponibilité = ___`"
-      ],
-      "fact": "En pleine coupure réseau, il faut sacrifier l'une ou l'autre."
-    },
-    {
-      "answer": "EXCLUSIVE",
-      "clue": "`LOCK TABLE t IN ACCESS ___ MODE;`",
-      "alt": [
-        "`-- pg_locks : bloque même les SELECT\nmode: Access___Lock`"
-      ],
-      "fact": "La forme la plus forte bloque même les lectures, comme un DROP."
-    },
-    {
-      "answer": "FRAME",
-      "clue": "`SUM(x) OVER (ORDER BY d ROWS\n  2 PRECEDING) -- le ___`",
-      "alt": [
-        "`ERROR: ___ starting offset must\nnot be negative`"
-      ],
-      "fact": "Par défaut, avec un tri, il va du début à la ligne courante."
-    },
-    {
-      "answer": "GENERATED",
-      "clue": "`total NUMERIC ___ ALWAYS AS\n  (qte * prix) STORED`",
-      "alt": [
-        "`id INT ___ BY DEFAULT AS IDENTITY`"
-      ],
-      "fact": "La colonne calculée ne peut pas être écrite à la main."
-    },
-    {
-      "answer": "NOTIFY",
-      "clue": "`___ canal, 'commande 42';`",
-      "alt": [
-        "`SELECT pg____('canal', 'ok');`"
-      ],
-      "fact": "Le message n'est envoyé qu'à la validation de la transaction."
-    },
-    {
-      "answer": "PROXY",
-      "clue": "`app -> pgbouncer -> postgres\n-- un ___ de base`",
-      "alt": [
-        "`RDS ___ endpoint`"
-      ],
-      "fact": "Il mutualise les connexions et peut masquer une bascule."
-    },
-    {
-      "answer": "ESTIMATE",
-      "clue": "`rows=100 (actual rows=5000)\n-- bad row ___`",
-      "alt": [
-        "`SELECT reltuples FROM pg_class;\n-- approximate row count: an ___`"
-      ],
-      "fact": "Des erreurs d'estimation mènent aux plans les plus lents."
-    },
-    {
-      "answer": "REDO",
-      "clue": "`InnoDB : ___ log (ib_logfile)`",
-      "alt": [
-        "`# rejouer après crash\n___ phase`"
-      ],
-      "fact": "Il rejoue les changements validés mais pas encore écrits en place."
-    },
-    {
-      "answer": "DATEDIFF",
-      "clue": "`SELECT ___(day, debut, fin) …`",
-      "alt": [
-        "`-- MySQL\nSELECT ___('2026-12-31', now());`"
-      ],
-      "fact": "Les arguments diffèrent entre MySQL et SQL Server."
-    },
-    {
-      "answer": "PARTITION",
-      "clue": "`CREATE TABLE v2026 ___ OF vente\nFOR VALUES FROM … TO …;`",
-      "alt": [
-        "`rank() OVER (___ BY ville)`"
-      ],
-      "fact": "Supprimer un morceau entier est bien plus rapide qu'un DELETE."
-    },
-    {
-      "answer": "REGION",
-      "clue": "`aws rds\ncreate-db-instance-read-replica\n--source-___ eu-west-3`",
-      "alt": [
-        "`primary: eu-west-1\n# copie dans une autre ___`"
-      ],
-      "fact": "Une copie lointaine protège d'une panne totale d'une zone géographique."
-    },
-    {
-      "answer": "FENCING",
-      "clue": "`# couper l'ancien primaire (STONITH)\nnode ___ : power off`",
-      "alt": [
-        "`# éviter deux primaires\n___ token = 34`"
-      ],
-      "fact": "Sans cela, deux serveurs peuvent écrire en même temps."
-    },
-    {
-      "answer": "ANOMALY",
-      "clue": "`# mise à jour oubliée dans 1 copie\nupdate ___ (non normalisé)`",
-      "alt": [
-        "`serialization ___ : write skew`"
-      ],
-      "fact": "La normalisation vise à rendre ces incohérences impossibles."
-    },
-    {
-      "answer": "EXPLAIN",
-      "clue": "`___ ANALYZE SELECT * FROM c;`",
-      "alt": [
-        "`___ QUERY PLAN SELECT 1; -- SQLite`"
-      ],
-      "fact": "Avec ANALYZE, la requête est réellement exécutée."
-    },
-    {
-      "answer": "ROUND",
-      "clue": "`SELECT ___(2.5);  -- 3 (numeric)`",
-      "alt": [
-        "`SELECT ___(prix * 1.2, 2);`"
-      ],
-      "fact": "Sur les flottants, PostgreSQL peut arrondir un demi vers le pair."
-    },
-    {
-      "answer": "ARRAY",
-      "clue": "`tags TEXT[]  -- ou TEXT ___`",
-      "alt": [
-        "`SELECT ___[1,2,3] @> ___[2];`"
-      ],
-      "fact": "PostgreSQL indexe ces colonnes avec GIN."
-    },
-    {
-      "answer": "MLD",
-      "clue": "`MCD -> ___ -> MPD`",
-      "alt": [
-        "`___ : CLIENT(id, nom)\nCOMMANDE(id, #id_client)`"
-      ],
-      "fact": "Les associations plusieurs à plusieurs y deviennent des tables."
-    },
-    {
-      "answer": "BSON",
-      "clue": "`mongodump => dump/shop/client.___`",
-      "alt": [
-        "`# JSON binaire de MongoDB\n___`"
-      ],
-      "fact": "Ce format ajoute des types absents du JSON, comme les dates."
-    },
-    {
-      "answer": "ORM",
-      "clue": "`___: persist(client) => INSERT …`",
-      "alt": [
-        "`# N+1 queries généré par l'___`"
-      ],
-      "fact": "Il écrit le SQL à votre place : surveillez ce qu'il envoie."
-    },
-    {
-      "answer": "PAIR",
-      "clue": "`# Cassandra / Redis\nkey-value ___ : une par entrée`",
-      "alt": [
-        "`-- self join : each ___ of students\nON a.id < b.id`"
-      ],
-      "fact": "La condition a.id < b.id évite de compter deux fois le même couple."
-    }
+    {"answer": "NESTLOOP", "clue": "`SET enable____ = off;\n-- coupe les boucles imbriquées`", "alt": ["`enable_hashjoin, enable____,\nenable_mergejoin`"], "fact": "Excellente sur peu de lignes, ruineuse sur des millions."},
+    {"answer": "ORPHAN", "clue": "`DELETE FROM cmd WHERE NOT EXISTS\n(SELECT 1 FROM client …) -- ___s`", "alt": ["`# contrôle d'intégrité\n12 « ___ rows » : client absent`"], "fact": "Une clé étrangère les empêche de naître."},
+    {"answer": "ASSOCIATE", "clue": "`# Oracle\n___ STATISTICS WITH FUNCTIONS f …`", "alt": ["`-- Oracle : coût d'une fonction\n___ STATISTICS WITH FUNCTIONS f\nDEFAULT COST (10, 5, 0);`"], "fact": "Oracle permet ainsi d'indiquer à l'optimiseur ce que coûte une fonction."},
+    {"answer": "TIMEOUT", "clue": "`SET statement____ = '5s';`", "alt": ["`ERROR: canceling statement due to\nlock ___`"], "fact": "Mieux vaut échouer vite que d'empiler des sessions bloquées."},
+    {"answer": "SYSTEM", "clue": "`ALTER ___ SET work_mem = '64MB';`", "alt": ["`pg_catalog\n-- les ___ catalogs : tables internes`"], "fact": "Les valeurs écrites ainsi vont dans postgresql.auto.conf."},
+    {"answer": "POOL", "clue": "`HikariCP: ___ size = 10`", "alt": ["`# PgBouncer\ndefault_____size = 20`"], "fact": "Un petit nombre de connexions sert souvent mieux qu'un grand."},
+    {"answer": "URL", "clue": "`DATABASE____=postgres://u@h/db`", "alt": ["`spring.datasource.___=jdbc:…`"], "fact": "Elle contient parfois un mot de passe : ne la versionnez pas."},
+    {"answer": "STRUCTURE", "clue": "`pg_dump --schema-only\n-- la ___ sans les données`", "alt": ["`DESCRIBE client; -- MySQL\n-- montre sa ___`"], "fact": "Sauver le seul schéma permet de recréer une base vide."},
+    {"answer": "VACUUM", "clue": "`___ (VERBOSE, ANALYZE) commande;`", "alt": ["`auto___: table \"cmd\": removed 90000`"], "fact": "Il récupère la place des lignes mortes sans bloquer les lectures."},
+    {"answer": "MASTER", "clue": "`CHANGE ___ TO ____HOST='db1';\n-- ancienne syntaxe MySQL`", "alt": ["`git branch -m ___ main`"], "fact": "MySQL dit désormais source à la place de ce terme."},
+    {"answer": "HISTORY", "clue": "`client____ (id, nom, valid_from,\n  valid_to)`", "alt": ["`SELECT * FROM flyway_schema____;`"], "fact": "Garder les anciennes valeurs permet de répondre à « avant, c'était quoi ? »."},
+    {"answer": "POLICY", "clue": "`CREATE ___ p ON doc\nUSING (owner = current_user);`", "alt": ["`ALTER TABLE doc ENABLE ROW LEVEL\nSECURITY; -- puis une ___`"], "fact": "Elle filtre les lignes visibles selon le rôle connecté."},
+    {"answer": "CAP", "clue": "`-- Brewer, systèmes distribués\n___ theorem`", "alt": ["`# partition réseau : choisir\n# cohérence ou disponibilité = ___`"], "fact": "En pleine coupure réseau, il faut sacrifier l'une ou l'autre."},
+    {"answer": "EXCLUSIVE", "clue": "`LOCK TABLE t IN ACCESS ___ MODE;`", "alt": ["`-- pg_locks : bloque même les SELECT\nmode: Access___Lock`"], "fact": "La forme la plus forte bloque même les lectures, comme un DROP."},
+    {"answer": "FRAME", "clue": "`SUM(x) OVER (ORDER BY d ROWS\n  2 PRECEDING) -- le ___`", "alt": ["`ERROR: ___ starting offset must\nnot be negative`"], "fact": "Par défaut, avec un tri, il va du début à la ligne courante."},
+    {"answer": "GENERATED", "clue": "`total NUMERIC ___ ALWAYS AS\n  (qte * prix) STORED`", "alt": ["`id INT ___ BY DEFAULT AS IDENTITY`"], "fact": "La colonne calculée ne peut pas être écrite à la main."},
+    {"answer": "NOTIFY", "clue": "`___ canal, 'commande 42';`", "alt": ["`SELECT pg____('canal', 'ok');`"], "fact": "Le message n'est envoyé qu'à la validation de la transaction."},
+    {"answer": "PROXY", "clue": "`app -> pgbouncer -> postgres\n-- un ___ de base`", "alt": ["`RDS ___ endpoint`"], "fact": "Il mutualise les connexions et peut masquer une bascule."},
+    {"answer": "ESTIMATE", "clue": "`rows=100 (actual rows=5000)\n-- bad row ___`", "alt": ["`SELECT reltuples FROM pg_class;\n-- approximate row count: an ___`"], "fact": "Des erreurs d'estimation mènent aux plans les plus lents."},
+    {"answer": "REDO", "clue": "`InnoDB : ___ log (ib_logfile)`", "alt": ["`# rejouer après crash\n___ phase`"], "fact": "Il rejoue les changements validés mais pas encore écrits en place."},
+    {"answer": "DATEDIFF", "clue": "`SELECT ___(day, debut, fin) …`", "alt": ["`-- MySQL\nSELECT ___('2026-12-31', now());`"], "fact": "Les arguments diffèrent entre MySQL et SQL Server."},
+    {"answer": "PARTITION", "clue": "`CREATE TABLE v2026 ___ OF vente\nFOR VALUES FROM … TO …;`", "alt": ["`rank() OVER (___ BY ville)`"], "fact": "Supprimer un morceau entier est bien plus rapide qu'un DELETE."},
+    {"answer": "REGION", "clue": "`ALTER DATABASE app\n  PRIMARY ___ \"eu-west-1\";`", "alt": ["`ALTER TABLE users\n  SET LOCALITY ___AL BY ROW;`"], "fact": "Une copie lointaine protège d'une panne totale d'une zone géographique."},
+    {"answer": "FENCING", "clue": "`# couper l'ancien primaire (STONITH)\nnode ___ : power off`", "alt": ["`# éviter deux primaires\n___ token = 34`"], "fact": "Sans cela, deux serveurs peuvent écrire en même temps."},
+    {"answer": "ANOMALY", "clue": "`# mise à jour oubliée dans 1 copie\nupdate ___ (non normalisé)`", "alt": ["`serialization ___ : write skew`"], "fact": "La normalisation vise à rendre ces incohérences impossibles."},
+    {"answer": "EXPLAIN", "clue": "`___ ANALYZE SELECT * FROM c;`", "alt": ["`___ QUERY PLAN SELECT 1; -- SQLite`"], "fact": "Avec ANALYZE, la requête est réellement exécutée."},
+    {"answer": "ROUND", "clue": "`SELECT ___(2.5);  -- 3 (numeric)`", "alt": ["`SELECT ___(prix * 1.2, 2);`"], "fact": "Sur les flottants, PostgreSQL peut arrondir un demi vers le pair."},
+    {"answer": "ARRAY", "clue": "`tags TEXT[]  -- ou TEXT ___`", "alt": ["`SELECT ___[1,2,3] @> ___[2];`"], "fact": "PostgreSQL indexe ces colonnes avec GIN."},
+    {"answer": "MLD", "clue": "`MCD -> ___ -> MPD`", "alt": ["`___ : CLIENT(id, nom)\nCOMMANDE(id, #id_client)`"], "fact": "Les associations plusieurs à plusieurs y deviennent des tables."},
+    {"answer": "BSON", "clue": "`mongodump => dump/shop/client.___`", "alt": ["`# JSON binaire de MongoDB\n___`"], "fact": "Ce format ajoute des types absents du JSON, comme les dates."},
+    {"answer": "ORM", "clue": "`___: persist(client) => INSERT …`", "alt": ["`# N+1 queries généré par l'___`"], "fact": "Il écrit le SQL à votre place : surveillez ce qu'il envoie."},
+    {"answer": "PAIR", "clue": "`# Cassandra / Redis\nkey-value ___ : une par entrée`", "alt": ["`-- self join : each ___ of students\nON a.id < b.id`"], "fact": "La condition a.id < b.id évite de compter deux fois le même couple."}
   ],
   "layout": [
     "3 2 across NESTLOOP",

@@ -1,7 +1,7 @@
 ---
 mot: VARIABLE
 titre: Variable
-niveau: 1
+niveau: 3
 voir_aussi: [TYPE, STRING, INT, CONSTANT]
 docs:
   - titre: The Java Tutorials – Variables

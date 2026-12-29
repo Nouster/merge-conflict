@@ -4,301 +4,73 @@
   "title": "Toutes les jointures",
   "branch": "feat/ponts",
   "seed": 1,
-  "mystery": {
-    "answer": "JOINING",
-    "clue": "En anglais, l'action de réunir les lignes de plusieurs tables.",
-    "fact": "La base choisit seule entre boucle, hachage et fusion pour le faire."
-  },
+  "mystery": {"answer": "JOINING", "clue": "En anglais, l'action de réunir les lignes de plusieurs tables.", "fact": "La base choisit seule entre boucle, hachage et fusion pour le faire."},
   "words": [
-    {
-      "answer": "TOKEN",
-      "clue": "Jeton qui prouve une identité et remplace un mot de passe, souvent expirant.",
-      "alt": [
-        "RDS : `generate-db-auth-___`"
-      ],
-      "fact": "Sa durée de vie courte limite les dégâts d'une fuite."
-    },
-    {
-      "answer": "DIVISION",
-      "clue": "Opération relationnelle qui trouve les lignes liées à toutes les valeurs d'une liste.",
-      "alt": [
-        "`5 / 2` en PostgreSQL : ___ entière, soit 2."
-      ],
-      "fact": "SQL n'a pas de mot-clé pour elle : on l'écrit avec deux NOT EXISTS."
-    },
-    {
-      "answer": "EXCLUDE",
-      "clue": "Contrainte PostgreSQL qui interdit deux lignes qui se chevauchent.",
-      "alt": [
-        "`___ USING gist (salle WITH =, p WITH &&)`"
-      ],
-      "fact": "Elle empêche les réservations en double, ce que UNIQUE ne sait pas faire."
-    },
-    {
-      "answer": "CURDATE",
-      "clue": "Fonction MySQL qui donne la date du jour, sans l'heure.",
-      "alt": [
-        "MySQL : `SELECT ___();`"
-      ],
-      "fact": "Le standard SQL l'écrit CURRENT_DATE."
-    },
-    {
-      "answer": "RIGHT",
-      "clue": "Jointure qui garde toutes les lignes de la seconde table citée.",
-      "alt": [
-        "`a ___ JOIN b ON …`"
-      ],
-      "fact": "On peut toujours la réécrire en LEFT en inversant les tables."
-    },
-    {
-      "answer": "DOMAIN",
-      "clue": "Type personnalisé qui ajoute des règles à un type existant.",
-      "alt": [
-        "`CREATE ___ age AS INT CHECK (VALUE>=0);`"
-      ],
-      "fact": "La règle est ensuite partagée par toutes les colonnes de ce type."
-    },
-    {
-      "answer": "ATTRIBUTE",
-      "clue": "En anglais, une caractéristique d'une entité, future colonne.",
-      "alt": [
-        "En anglais, un « entity ___ » devient une colonne."
-      ],
-      "fact": "En théorie relationnelle, l'ordre de ces caractéristiques n'a pas de sens."
-    },
-    {
-      "answer": "SCALE",
-      "clue": "Dans `NUMERIC(10,2)`, le 2 : chiffres après la virgule.",
-      "alt": [
-        "`NUMERIC(precision, ___)`"
-      ],
-      "fact": "La précision, elle, compte tous les chiffres significatifs."
-    },
-    {
-      "answer": "COMPOSITE",
-      "clue": "Qualifie une clé ou un index fait de plusieurs colonnes.",
-      "alt": [
-        "`PRIMARY KEY (a, b)` : clé ___."
-      ],
-      "fact": "Dans un tel index, l'ordre des colonnes décide des recherches servies."
-    },
-    {
-      "answer": "REPEAT",
-      "clue": "Fonction qui recopie un texte le nombre de fois demandé.",
-      "alt": [
-        "`SELECT ___('-', 20);`"
-      ],
-      "fact": "Elle sert souvent à fabriquer rapidement des données de test."
-    },
-    {
-      "answer": "RPAD",
-      "clue": "Complète un texte par la droite jusqu'à une longueur donnée.",
-      "alt": [
-        "`___(code, 6, '0')`"
-      ],
-      "fact": "Si le texte est déjà trop long, il est coupé."
-    },
-    {
-      "answer": "MAPPER",
-      "clue": "Objet qui convertit les lignes SQL en objets du code.",
-      "alt": [
-        "MyBatis : `@___ interface ClientDao`"
-      ],
-      "fact": "Un ORM joue ce rôle en générant aussi le SQL."
-    },
-    {
-      "answer": "OPERATOR",
-      "clue": "En anglais, un symbole ou mot qui agit sur des valeurs, comme `+`.",
-      "alt": [
-        "`ERROR: ___ does not exist`"
-      ],
-      "fact": "PostgreSQL permet de définir les siens avec CREATE OPERATOR."
-    },
-    {
-      "answer": "BRIDGE",
-      "clue": "Surnom anglais de la table de liaison d'une relation plusieurs à plusieurs.",
-      "alt": [
-        "___ table : `etudiant_cours`."
-      ],
-      "fact": "Sa clé est souvent faite des deux clés étrangères réunies."
-    },
-    {
-      "answer": "MOD",
-      "clue": "Reste d'une division entière.",
-      "alt": [
-        "`SELECT ___(7, 3);  -- 1`"
-      ],
-      "fact": "On s'en sert pour répartir des lignes en paquets réguliers."
-    },
-    {
-      "answer": "MASK",
-      "clue": "En anglais, remplacer les chiffres d'une carte bancaire par des étoiles.",
-      "alt": [
-        "`SECURITY LABEL … IS '___ED WITH …'`"
-      ],
-      "fact": "Des données masquées permettent de tester sans exposer de vraies personnes."
-    },
-    {
-      "answer": "END",
-      "clue": "Mot qui referme une expression `CASE` ou un bloc.",
-      "alt": [
-        "`CASE WHEN x THEN 1 ___`"
-      ],
-      "fact": "L'oublier provoque une erreur de syntaxe souvent signalée plus loin."
-    },
-    {
-      "answer": "FACT",
-      "clue": "En anglais, le mot qui nomme la table centrale d'un entrepôt, celle des mesures.",
-      "alt": [
-        "___ table : `ventes(date_id, montant)`"
-      ],
-      "fact": "Elle est entourée de tables de dimensions, en forme d'étoile."
-    },
-    {
-      "answer": "INJECTION",
-      "clue": "Attaque où une saisie devient du code SQL.",
-      "alt": [
-        "`' OR '1'='1` : une ___."
-      ],
-      "fact": "Les requêtes préparées sont la défense de référence."
-    },
-    {
-      "answer": "SYNC",
-      "clue": "Mode de réplication où le serveur attend la copie avant de confirmer.",
-      "alt": [
-        "`___hronous_commit = on`"
-      ],
-      "fact": "Cette sûreté se paie en temps d'attente à chaque écriture."
-    },
-    {
-      "answer": "TODATE",
-      "clue": "Nom sans tiret de la fonction qui lit un texte comme une date.",
-      "alt": [
-        "`___('31/12/2026', 'DD/MM/YYYY')`, écrit sans tiret bas."
-      ],
-      "fact": "Il faut lui donner le format, par exemple 'DD/MM/YYYY'."
-    },
-    {
-      "answer": "DUPLICATE",
-      "clue": "En anglais, une ligne répétée à l'identique.",
-      "alt": [
-        "MySQL : `ON ___ KEY UPDATE`"
-      ],
-      "fact": "Une contrainte d'unicité est la meilleure prévention."
-    },
-    {
-      "answer": "CROSS",
-      "clue": "Jointure sans condition : chaque ligne avec chaque autre.",
-      "alt": [
-        "`a ___ JOIN b`"
-      ],
-      "fact": "Elle est utile pour fabriquer toutes les combinaisons, comme dates et magasins."
-    },
-    {
-      "answer": "INITCAP",
-      "clue": "Met une majuscule au début de chaque mot.",
-      "alt": [
-        "`SELECT ___('ada lovelace');`"
-      ],
-      "fact": "Elle transforme aussi McDonald en Mcdonald : prudence avec les noms."
-    },
-    {
-      "answer": "DEFERRED",
-      "clue": "Contrainte vérifiée seulement à la validation de la transaction.",
-      "alt": [
-        "`SET CONSTRAINTS ALL ___;`"
-      ],
-      "fact": "Cela permet d'insérer deux lignes qui se référencent l'une l'autre."
-    },
-    {
-      "answer": "INDEX",
-      "clue": "Structure à part qui accélère les recherches, sans rien interdire en soi.",
-      "alt": [
-        "`CREATE ___ idx_nom ON client(nom);`"
-      ],
-      "fact": "Chaque écriture doit aussi le tenir à jour : il n'est pas gratuit."
-    },
-    {
-      "answer": "COLUMN",
-      "clue": "En anglais, une colonne.",
-      "alt": [
-        "`ALTER TABLE t ADD ___ age INT;`"
-      ],
-      "fact": "Une colonne a un seul type pour toutes les lignes."
-    },
-    {
-      "answer": "FULL",
-      "clue": "Jointure qui garde les lignes sans correspondance des deux côtés.",
-      "alt": [
-        "`a ___ OUTER JOIN b ON …`"
-      ],
-      "fact": "MySQL ne la propose pas : on unit une LEFT et une RIGHT."
-    },
-    {
-      "answer": "EXCLUDED",
-      "clue": "Dans un upsert PostgreSQL, désigne la ligne qu'on voulait insérer.",
-      "alt": [
-        "`DO UPDATE SET nom = ___.nom`"
-      ],
-      "fact": "La ligne déjà présente, elle, se désigne par le nom de la table."
-    },
-    {
-      "answer": "ESCAPE",
-      "clue": "Clause qui choisit le caractère rendant un joker ordinaire.",
-      "alt": [
-        "`LIKE '10!%' ___ '!'`"
-      ],
-      "fact": "Sans elle, PostgreSQL utilise la barre oblique inverse."
-    },
-    {
-      "answer": "SOCKET",
-      "clue": "Point de communication local utilisé sans passer par le réseau TCP.",
-      "alt": [
-        "`/var/run/postgresql/.s.PGSQL.5432`"
-      ],
-      "fact": "Sur la même machine, il évite la pile réseau et se protège par les droits."
-    },
-    {
-      "answer": "SOFTDELETE",
-      "clue": "En anglais, marquer une ligne comme effacée sans la retirer.",
-      "alt": [
-        "`SET archived_at = now()` et la ligne reste en base : un ___."
-      ],
-      "fact": "Chaque requête doit alors penser à écarter les lignes marquées."
-    }
+    {"answer": "DIVISION", "clue": "Opération relationnelle qui trouve les lignes liées à toutes les valeurs d'une liste.", "alt": ["`5 / 2` en PostgreSQL : ___ entière, soit 2."], "fact": "SQL n'a pas de mot-clé pour elle : on l'écrit avec deux NOT EXISTS."},
+    {"answer": "EXCLUDE", "clue": "Contrainte PostgreSQL qui interdit deux lignes qui se chevauchent.", "alt": ["`___ USING gist (salle WITH =, p WITH &&)`"], "fact": "Elle empêche les réservations en double, ce que UNIQUE ne sait pas faire."},
+    {"answer": "CURDATE", "clue": "Fonction MySQL qui donne la date du jour, sans l'heure.", "alt": ["MySQL : `SELECT ___();`"], "fact": "Le standard SQL l'écrit CURRENT_DATE."},
+    {"answer": "RIGHT", "clue": "Jointure qui garde toutes les lignes de la seconde table citée.", "alt": ["`a ___ JOIN b ON …`"], "fact": "On peut toujours la réécrire en LEFT en inversant les tables."},
+    {"answer": "DOMAIN", "clue": "Type personnalisé qui ajoute des règles à un type existant.", "alt": ["`CREATE ___ age AS INT CHECK (VALUE>=0);`"], "fact": "La règle est ensuite partagée par toutes les colonnes de ce type."},
+    {"answer": "COMPOSITE", "clue": "Qualifie une clé ou un index fait de plusieurs colonnes.", "alt": ["`PRIMARY KEY (a, b)` : clé ___."], "fact": "Dans un tel index, l'ordre des colonnes décide des recherches servies."},
+    {"answer": "OPERATOR", "clue": "`ERROR: ___ does not exist: integer = text` : `=` refuse ces types.", "alt": ["`CREATE ___` : PostgreSQL permet de définir son propre symbole de calcul."], "fact": "PostgreSQL permet de définir les siens avec CREATE OPERATOR."},
+    {"answer": "MOD", "clue": "Fonction SQL qui donne le reste d'une division entière.", "alt": ["`WHERE ___(id, 2) = 0` : ne garder que les identifiants pairs."], "fact": "On s'en sert pour répartir des lignes en paquets réguliers."},
+    {"answer": "MASK", "clue": "SQL Server : `___ED WITH (FUNCTION = 'email()')` cache la donnée.", "alt": ["PostgreSQL Anonymizer : `SECURITY LABEL … IS '___ED WITH …'`."], "fact": "Des données masquées permettent de tester sans exposer de vraies personnes."},
+    {"answer": "END", "clue": "Mot qui referme une expression `CASE` ou un bloc.", "alt": ["`CASE WHEN x THEN 1 ___`"], "fact": "L'oublier provoque une erreur de syntaxe souvent signalée plus loin."},
+    {"answer": "FACT", "clue": "En anglais, le mot qui nomme la table centrale d'un entrepôt, celle des mesures.", "alt": ["___ table : `ventes(date_id, montant)`"], "fact": "Elle est entourée de tables de dimensions, en forme d'étoile."},
+    {"answer": "INJECTION", "clue": "Attaque où une saisie devient du code SQL.", "alt": ["`' OR '1'='1` : une ___."], "fact": "Les requêtes préparées sont la défense de référence."},
+    {"answer": "SYNC", "clue": "Mode de réplication où le serveur attend la copie avant de confirmer.", "alt": ["`___hronous_commit = on`"], "fact": "Cette sûreté se paie en temps d'attente à chaque écriture."},
+    {"answer": "TODATE", "clue": "Nom sans tiret de la fonction qui lit un texte comme une date.", "alt": ["`___('31/12/2026', 'DD/MM/YYYY')`, écrit sans tiret bas."], "fact": "Il faut lui donner le format, par exemple 'DD/MM/YYYY'."},
+    {"answer": "CROSS", "clue": "Jointure sans condition : chaque ligne avec chaque autre.", "alt": ["`a ___ JOIN b`"], "fact": "Elle est utile pour fabriquer toutes les combinaisons, comme dates et magasins."},
+    {"answer": "DEFERRED", "clue": "Contrainte vérifiée seulement à la validation de la transaction.", "alt": ["`SET CONSTRAINTS ALL ___;`"], "fact": "Cela permet d'insérer deux lignes qui se référencent l'une l'autre."},
+    {"answer": "INDEX", "clue": "Structure à part qui accélère les recherches, sans rien interdire en soi.", "alt": ["`CREATE ___ idx_nom ON client(nom);`"], "fact": "Chaque écriture doit aussi le tenir à jour : il n'est pas gratuit."},
+    {"answer": "COLUMN", "clue": "En anglais, une colonne.", "alt": ["`ALTER TABLE t ADD ___ age INT;`"], "fact": "Une colonne a un seul type pour toutes les lignes."},
+    {"answer": "FULL", "clue": "Jointure qui garde les lignes sans correspondance des deux côtés.", "alt": ["`a ___ OUTER JOIN b ON …`"], "fact": "MySQL ne la propose pas : on unit une LEFT et une RIGHT."},
+    {"answer": "EXCLUDED", "clue": "Dans un upsert PostgreSQL, désigne la ligne qu'on voulait insérer.", "alt": ["`DO UPDATE SET nom = ___.nom`"], "fact": "La ligne déjà présente, elle, se désigne par le nom de la table."},
+    {"answer": "ESCAPE", "clue": "Clause qui choisit le caractère rendant un joker ordinaire.", "alt": ["`LIKE '10!%' ___ '!'`"], "fact": "Sans elle, PostgreSQL utilise la barre oblique inverse."},
+    {"answer": "SOCKET", "clue": "Le fichier `.s.PGSQL.5432` : `psql` joint par lui le serveur local, sans TCP.", "alt": ["`mysql -S /run/mysqld/mysqld.sock` : `-S` désigne ce point d'accès local."], "fact": "Sur la même machine, il évite la pile réseau et se protège par les droits."},
+    {"answer": "SOFTDELETE", "clue": "En anglais, marquer une ligne comme effacée sans la retirer.", "alt": ["`SET archived_at = now()` et la ligne reste en base : un ___."], "fact": "Chaque requête doit alors penser à écarter les lignes marquées."},
+    {"answer": "MONEY", "clue": "Type PostgreSQL pour des montants, affichés selon la locale du serveur.", "alt": ["Type monétaire de SQL Server, à 4 décimales fixes, à côté de `smallmoney`."], "fact": "Son affichage dépend de `lc_monetary` : on lui préfère souvent `numeric`."},
+    {"answer": "ILIKE", "clue": "Opérateur PostgreSQL de recherche par motif qui ignore la casse.", "alt": ["`WHERE nom ___ 'a%'` : trouve « Ada » comme « alan »."], "fact": "C'est une extension : en SQL standard, on écrirait `LOWER(nom) LIKE 'a%'`."},
+    {"answer": "SIMILAR", "clue": "`___ TO` : motif entre `LIKE` et les expressions régulières.", "alt": ["`WHERE code ___ TO '(A|B)%'`"], "fact": "Il doit couvrir toute la chaîne, alors qu'une expression POSIX peut n'en viser qu'un bout."},
+    {"answer": "SCD", "clue": "Sigle d'une dimension d'entrepôt dont les valeurs évoluent lentement.", "alt": ["Son « type 2 » ajoute une ligne datée au lieu d'écraser l'ancienne adresse."], "fact": "Le type 1 écrase la valeur : les anciens rapports changent alors de résultat."},
+    {"answer": "DUAL", "clue": "Table Oracle d'une seule ligne, pour un `SELECT` sans vraie table.", "alt": ["`SELECT SYSDATE FROM ___;`"], "fact": "Depuis Oracle 23ai, on peut enfin écrire un `SELECT` sans clause `FROM`."},
+    {"answer": "LEAD", "clue": "Fonction de fenêtre qui lit la valeur d'une ligne suivante.", "alt": ["`___(montant) OVER (ORDER BY jour)` : le montant du lendemain, l'inverse de `LAG`."], "fact": "Sur la dernière ligne, elle renvoie `NULL` si aucune valeur par défaut n'est donnée."},
+    {"answer": "SEEDING", "clue": "Remplissage d'une base neuve avec des données de départ ou d'essai (en anglais).", "alt": ["Étape lancée par `prisma db seed` après la création des tables."], "fact": "Un script rejouable évite de créer des doublons à chaque lancement."},
+    {"answer": "REAL", "clue": "Type SQL à virgule flottante sur 4 octets dans PostgreSQL, donc approché.", "alt": ["Plus court que `double precision`, `float4` porte aussi ce nom."], "fact": "Il ne garantit qu'environ 6 chiffres significatifs : à éviter pour de l'argent."},
+    {"answer": "DUMP", "clue": "Fichier de script SQL qui permet de recréer ailleurs les tables et leurs lignes.", "alt": ["`mysql___ shop > shop.sql`"], "fact": "Au format SQL, ce fichier est lisible : il contient les instructions à rejouer."}
   ],
   "layout": [
-    "8 5 down TOKEN",
-    "11 10 down DIVISION",
-    "6 0 across EXCLUDE",
-    "0 6 down CURDATE",
-    "2 0 across RIGHT",
-    "12 0 across DOMAIN",
-    "0 4 down ATTRIBUTE",
-    "0 10 down SCALE",
-    "16 4 across COMPOSITE",
-    "2 6 across REPEAT",
-    "18 3 across RPAD",
-    "0 8 down MAPPER",
-    "9 5 across OPERATOR",
-    "1 0 down BRIDGE",
-    "16 6 down MOD",
-    "0 8 across MASK",
-    "4 10 across END",
-    "6 10 down FACT",
-    "14 4 across INJECTION",
-    "18 8 across SYNC",
-    "7 7 across TODATE",
-    "4 0 across DUPLICATE",
-    "14 8 down CROSS",
-    "12 4 down INITCAP",
-    "4 12 down DEFERRED",
-    "13 12 down INDEX",
-    "8 2 down COLUMN",
-    "10 0 across FULL",
-    "11 5 across EXCLUDED",
-    "9 7 down ESCAPE",
-    "8 0 across SOCKET",
-    "8 0 down SOFTDELETE"
+    "4 8 down DEFERRED",
+    "7 2 across CURDATE",
+    "6 6 down FACT",
+    "11 1 across EXCLUDED",
+    "8 1 down MONEY",
+    "11 6 down DIVISION",
+    "18 4 across SYNC",
+    "14 4 down CROSS",
+    "14 0 across INJECTION",
+    "13 8 down INDEX",
+    "13 8 across ILIKE",
+    "10 10 down SIMILAR",
+    "10 10 across SCD",
+    "8 12 down TODATE",
+    "15 8 across DUAL",
+    "9 3 down ESCAPE",
+    "9 1 across OPERATOR",
+    "5 7 across LEAD",
+    "2 10 down SEEDING",
+    "3 9 across REAL",
+    "0 12 down EXCLUDE",
+    "0 3 across SOFTDELETE",
+    "0 3 down SOCKET",
+    "3 0 across MASK",
+    "0 1 down DOMAIN",
+    "2 3 across COLUMN",
+    "0 5 down FULL",
+    "8 8 across RIGHT",
+    "16 0 across COMPOSITE",
+    "16 2 down MOD",
+    "18 0 across END",
+    "0 7 down DUMP"
   ]
 }

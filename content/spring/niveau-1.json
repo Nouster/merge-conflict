@@ -4,268 +4,40 @@
   "title": "Démarrer un projet",
   "branch": "feat/demarrer",
   "seed": 1,
-  "mystery": {
-    "answer": "SPRINGBOOT",
-    "clue": "Surcouche du framework qui configure presque tout seul : un `main` suffit pour démarrer.",
-    "fact": "Sorti en 2014, il a mis fin aux longues configurations XML des projets Spring."
-  },
+  "mystery": {"answer": "SPRINGBOOT", "clue": "Surcouche du framework qui configure presque tout seul : un `main` suffit pour démarrer.", "fact": "Sorti en 2014, il a mis fin aux longues configurations XML des projets Spring."},
   "words": [
-    {
-      "answer": "OVERRIDE",
-      "clue": "Redéfinir dans une sous-classe une méthode déjà héritée",
-      "alt": [
-        "Remplacer le comportement d'une méthode héritée d'une classe parente"
-      ],
-      "fact": "Cette annotation fait échouer la compilation si aucune méthode parente ne correspond."
-    },
-    {
-      "answer": "STATUS",
-      "clue": "Champ de la réponse HTTP indiquant le succès (200) ou l'échec (404)",
-      "alt": [
-        "Information de la réponse qui dit si la requête a abouti"
-      ],
-      "fact": "Un code 404 signifie que la ressource demandée n'a pas été trouvée sur le serveur."
-    },
-    {
-      "answer": "ATTRIBUTE",
-      "clue": "Paire nom=valeur placée dans une balise XML ou HTML",
-      "alt": [
-        "Donnée nommée décrivant un élément, comme id ou class en HTML"
-      ],
-      "fact": "En Java, une annotation peut recevoir des valeurs écrites sous la forme nom = valeur."
-    },
-    {
-      "answer": "APP",
-      "clue": "Logiciel conçu pour rendre un service à l'utilisateur final",
-      "alt": [
-        "Programme qui s'exécute pour l'utilisateur, à distinguer des bibliothèques"
-      ],
-      "fact": "Un projet Spring Boot généré contient une classe avec une méthode main, point d'entrée."
-    },
-    {
-      "answer": "SETUP",
-      "clue": "Préparation initiale d'un projet avant son premier usage",
-      "alt": [
-        "Mise en place d'un environnement de travail, comme installer les outils"
-      ],
-      "fact": "L'assistant Spring Initializr prépare l'arborescence et les dépendances d'un nouveau projet."
-    },
-    {
-      "answer": "PAYLOAD",
-      "clue": "Contenu utile transporté par un message, hors en-têtes",
-      "alt": [
-        "Données portées par une requête ou une réponse HTTP, comme un corps JSON"
-      ],
-      "fact": "La partie utile d'un message est séparée des en-têtes qui décrivent l'envoi."
-    },
-    {
-      "answer": "BEAN",
-      "clue": "Objet que le conteneur crée, garde et fournit aux classes qui en ont besoin.",
-      "alt": [
-        "Une classe annotée `@Component` en devient un au démarrage."
-      ],
-      "fact": "Le mot vient de JavaBeans (« grain de café ») ; chez Spring, il désigne tout objet géré par le conteneur."
-    },
-    {
-      "answer": "PACKAGE",
-      "clue": "Dossier logique regroupant des classes Java liées",
-      "alt": [
-        "Espace de noms qui évite les collisions entre classes du même nom"
-      ],
-      "fact": "En Java, la déclaration de regroupement doit être la première instruction d'un fichier source."
-    },
-    {
-      "answer": "REGISTRY",
-      "clue": "Annuaire central où des services s'inscrivent pour être trouvés",
-      "alt": [
-        "Service qui liste les instances disponibles, comme Eureka"
-      ],
-      "fact": "Eureka est un serveur de découverte de services, utilisé avec Spring Cloud."
-    },
-    {
-      "answer": "SCRIPT",
-      "clue": "Suite de commandes enregistrée dans un fichier pour être exécutée",
-      "alt": [
-        "Fichier d'instructions lancé par un interpréteur, comme un shell"
-      ],
-      "fact": "Un fichier bash commence souvent par une ligne shebang qui indique l'interpréteur."
-    },
-    {
-      "answer": "PROD",
-      "clue": "Environnement réel, opposé aux tests, où vivent les vraies données",
-      "alt": [
-        "Abréviation d'environnement opérationnel, en opposition à dev ou test"
-      ],
-      "fact": "Les profils Spring Boot adaptent la configuration selon l'environnement d'exécution."
-    },
-    {
-      "answer": "POM",
-      "clue": "Fichier de configuration Maven décrivant un projet et ses dépendances",
-      "alt": [
-        "Descripteur XML à la racine d'un projet Maven"
-      ],
-      "fact": "Dans Maven, ce fichier XML déclare les dépendances, les plugins et la version du projet."
-    },
-    {
-      "answer": "DATA",
-      "clue": "Ensemble d'informations brutes, stockées ou transmises",
-      "alt": [
-        "Contenu d'une base ou d'un flux, sur lequel travaille le programme"
-      ],
-      "fact": "Un module Spring simplifie l'accès aux bases de données relationnelles et NoSQL."
-    },
-    {
-      "answer": "SPRING",
-      "clue": "Framework Java qui crée et relie les objets de l'application à ta place.",
-      "alt": [
-        "`import org.___framework.stereotype.Service;` : le début du paquet."
-      ],
-      "fact": "Son nom évoque le printemps après l'« hiver » des lourds serveurs Java EE de l'époque."
-    },
-    {
-      "answer": "ANNOTATION",
-      "clue": "Étiquette commençant par `@` qui ajoute une information à une classe ou une méthode.",
-      "alt": [
-        "`@Override`, `@Deprecated` : deux exemples livrés avec Java."
-      ],
-      "fact": "Sans effet seule : c'est un programme (compilateur, Spring) qui lit l'étiquette et agit."
-    },
-    {
-      "answer": "LOG",
-      "clue": "Trace écrite des événements d'un programme, utile au diagnostic",
-      "alt": [
-        "Message écrit dans un fichier ou la console pour suivre l'exécution"
-      ],
-      "fact": "Spring Boot affiche des messages de démarrage dès que le programme se lance."
-    },
-    {
-      "answer": "IMPORT",
-      "clue": "Annotation qui ajoute à une configuration les beans d'une autre configuration.",
-      "alt": [
-        "`@___(SecuriteConfig.class)` : rattache d'autres déclarations de beans."
-      ],
-      "fact": "Beaucoup d'annotations `@EnableXxx` s'appuient sur elle en coulisse."
-    },
-    {
-      "answer": "BUILD",
-      "clue": "Action de compiler et d'assembler un projet en un livrable",
-      "alt": [
-        "Étape qui transforme le code source en artefact exécutable"
-      ],
-      "fact": "Maven et Gradle sont deux outils courants pour compiler et packager un projet Java."
-    },
-    {
-      "answer": "GRAPH",
-      "clue": "Structure de nœuds reliés par des arêtes, comme les dépendances d'un projet",
-      "alt": [
-        "Ensemble de nœuds et de liens, dont un arbre est un cas particulier"
-      ],
-      "fact": "La commande mvn dependency:tree affiche les dépendances sous forme d'arborescence."
-    },
-    {
-      "answer": "JAR",
-      "clue": "Archive Java regroupant classes et ressources dans un seul fichier",
-      "alt": [
-        "Archive zip de classes compilées et de ressources, facile à distribuer"
-      ],
-      "fact": "Un fichier exécutable Spring Boot embarque souvent ses dépendances, ce qui le rend autonome."
-    },
-    {
-      "answer": "PARENT",
-      "clue": "Projet dont hérite un autre, pour partager sa configuration",
-      "alt": [
-        "Projet Maven amont dont les réglages sont repris par les modules enfants"
-      ],
-      "fact": "Spring Boot fournit un projet Maven amont qui fixe les versions compatibles des dépendances."
-    },
-    {
-      "answer": "MAIN",
-      "clue": "Méthode Java qui sert de point d'entrée à l'exécution d'un programme",
-      "alt": [
-        "Méthode statique lancée en premier par la machine virtuelle"
-      ],
-      "fact": "En Java classique, le point d'entrée attend un tableau de String en paramètre."
-    },
-    {
-      "answer": "SRC",
-      "clue": "Dossier qui contient le code source d'un projet, par convention",
-      "alt": [
-        "Dossier racine des fichiers Java, au nom abrégé en trois lettres"
-      ],
-      "fact": "Par convention, Maven sépare le code de production et les tests dans des dossiers distincts."
-    },
-    {
-      "answer": "COMPILE",
-      "clue": "Traduire le code source en bytecode exécutable par la JVM",
-      "alt": [
-        "Vérifier et transformer le code Java en fichiers .class"
-      ],
-      "fact": "Le compilateur javac transforme un fichier .java en fichier .class."
-    },
-    {
-      "answer": "ENDPOINT",
-      "clue": "Adresse d'une API à laquelle un client envoie un appel, comme `GET /chats`.",
-      "alt": [
-        "`/chats/42` en est un : une URL précise qui répond."
-      ],
-      "fact": "Une même URL peut en cacher plusieurs : `GET /chats` lit, `POST /chats` crée."
-    },
-    {
-      "answer": "TARGET",
-      "clue": "Dossier où Maven range les fichiers produits par la compilation",
-      "alt": [
-        "Dossier généré par le build, absent de Git et vidé par `mvn clean`"
-      ],
-      "fact": "La commande mvn clean supprime le dossier de sortie généré par Maven."
-    },
-    {
-      "answer": "PHASE",
-      "clue": "Étape nommée d'un cycle de vie, comme compile ou test dans Maven",
-      "alt": [
-        "Étape nommée d'un cycle de vie, par exemple validate ou verify"
-      ],
-      "fact": "Demander une étape Maven exécute aussi toutes celles qui la précèdent dans le cycle."
-    },
-    {
-      "answer": "GETTER",
-      "clue": "Méthode qui renvoie la valeur d'un attribut privé",
-      "alt": [
-        "Méthode d'accès en lecture, souvent nommée getNom()"
-      ],
-      "fact": "Lombok peut générer automatiquement les accesseurs à partir d'une annotation sur la classe."
-    },
-    {
-      "answer": "PERSIST",
-      "clue": "Enregistrer durablement des données, par exemple dans une base",
-      "alt": [
-        "Sauvegarder un objet en base pour qu'il survive à un redémarrage"
-      ],
-      "fact": "Avec Spring Data, la méthode save() de JpaRepository écrit l'entité dans la base."
-    },
-    {
-      "answer": "SCOPE",
-      "clue": "Durée de vie d'un bean : un seul pour toute l'appli, ou un neuf à chaque demande.",
-      "alt": [
-        "`@___(\"prototype\")` : choisit combien d'instances le conteneur crée."
-      ],
-      "fact": "Le défaut est singleton ; request et session n'existent que dans une appli web."
-    },
-    {
-      "answer": "STATIC",
-      "clue": "Membre rattaché à la classe plutôt qu'à une instance",
-      "alt": [
-        "Mot-clé Java qui rend un membre commun à tous les objets d'une classe"
-      ],
-      "fact": "Math.max(a, b) s'appelle sans créer d'objet Math, car la méthode est rattachée à la classe."
-    },
-    {
-      "answer": "GRADLE",
-      "clue": "Outil de build dont les scripts s'écrivent en Groovy ou Kotlin",
-      "alt": [
-        "Alternative à Maven qui décrit le projet par un script plutôt qu'en XML"
-      ],
-      "fact": "Spring Boot fournit aussi des plugins pour l'outil de build concurrent de Maven."
-    }
+    {"answer": "OVERRIDE", "clue": "Redéfinir dans une sous-classe une méthode déjà héritée", "alt": ["Remplacer le comportement d'une méthode héritée d'une classe parente"], "fact": "Cette annotation fait échouer la compilation si aucune méthode parente ne correspond."},
+    {"answer": "STATUS", "clue": "`ResponseEntity.___(201)` : fixe le code HTTP renvoyé par un contrôleur Spring", "alt": ["`@Response___(HttpStatus.CREATED)` : impose le code de la réponse d'une méthode Spring"], "fact": "Un code 404 signifie que la ressource demandée n'a pas été trouvée sur le serveur."},
+    {"answer": "ATTRIBUTE", "clue": "`@Model___` : lie les champs d'un formulaire à un objet Java dans Spring MVC", "alt": ["`@Session___` : lit dans un contrôleur Spring une valeur gardée entre deux requêtes"], "fact": "Avec `model.addAttribute`, un contrôleur Spring transmet des données à la vue."},
+    {"answer": "APP", "clue": "`java -jar ___.jar` : nom court du programme Spring Boot que l'on lance ainsi", "alt": ["`COPY target/*.jar ___.jar` : ton service Spring Boot dans son image Docker"], "fact": "Un projet Spring Boot généré contient une classe avec une méthode main, point d'entrée."},
+    {"answer": "SETUP", "clue": "`@BeforeEach void ___()` : méthode qui prépare chaque test d'un service Spring", "alt": ["Avec JUnit sous Spring : la préparation d'un test, à l'opposé du « teardown »"], "fact": "L'assistant Spring Initializr prépare l'arborescence et les dépendances d'un nouveau projet."},
+    {"answer": "PAYLOAD", "clue": "Contenu JSON qu'un `@RequestBody` de Spring convertit en objet Java", "alt": ["`@___` : désigne en STOMP le contenu reçu par une méthode `@MessageMapping`"], "fact": "La partie utile d'un message est séparée des en-têtes qui décrivent l'envoi."},
+    {"answer": "BEAN", "clue": "Objet que le conteneur crée, garde et fournit aux classes qui en ont besoin.", "alt": ["Une classe annotée `@Component` en devient un au démarrage."], "fact": "Le mot vient de JavaBeans (« grain de café ») ; chez Spring, il désigne tout objet géré par le conteneur."},
+    {"answer": "PACKAGE", "clue": "Dossier logique regroupant des classes Java liées", "alt": ["Espace de noms qui évite les collisions entre classes du même nom"], "fact": "En Java, la déclaration de regroupement doit être la première instruction d'un fichier source."},
+    {"answer": "REGISTRY", "clue": "`Meter___` : objet Micrometer injecté par Spring pour créer compteurs et timers", "alt": ["`ResourceHandler___` : on y déclare les fichiers statiques dans un `WebMvcConfigurer`"], "fact": "Spring Boot configure un `MeterRegistry` pour chaque système de supervision présent au classpath."},
+    {"answer": "SCRIPT", "clue": "Genre de fichier qu'est `schema.sql`, exécuté par Spring Boot au démarrage", "alt": ["`@Sql(\"/users.sql\")` lance ce genre de fichier avant un test Spring"], "fact": "Un fichier bash commence souvent par une ligne shebang qui indique l'interpréteur."},
+    {"answer": "PROD", "clue": "`spring.profiles.active=___` : profil Spring réservé à l'environnement réel", "alt": ["`application-___.yml` : réglages Spring chargés face aux vrais utilisateurs"], "fact": "Les profils Spring Boot adaptent la configuration selon l'environnement d'exécution."},
+    {"answer": "POM", "clue": "Fichier de configuration Maven décrivant un projet et ses dépendances", "alt": ["Descripteur XML à la racine d'un projet Maven"], "fact": "Dans Maven, ce fichier XML déclare les dépendances, les plugins et la version du projet."},
+    {"answer": "DATA", "clue": "Spring ___ JPA : génère les repositories à partir de simples interfaces", "alt": ["`@___JpaTest` : démarre seulement la couche JPA pour la tester"], "fact": "Un module Spring simplifie l'accès aux bases de données relationnelles et NoSQL."},
+    {"answer": "SPRING", "clue": "Framework Java qui crée et relie les objets de l'application à ta place.", "alt": ["`import org.___framework.stereotype.Service;` : le début du paquet."], "fact": "Son nom évoque le printemps après l'« hiver » des lourds serveurs Java EE de l'époque."},
+    {"answer": "ANNOTATION", "clue": "Étiquette commençant par `@` qui ajoute une information à une classe ou une méthode.", "alt": ["`@Override`, `@Deprecated` : deux exemples livrés avec Java."], "fact": "Sans effet seule : c'est un programme (compilateur, Spring) qui lit l'étiquette et agit."},
+    {"answer": "LOG", "clue": "`___.info(\"Démarré\")` : appel SLF4J dans un service Spring", "alt": ["`@Slf4j` de Lombok crée ce champ pour tracer dans un bean Spring"], "fact": "Spring Boot affiche des messages de démarrage dès que le programme se lance."},
+    {"answer": "IMPORT", "clue": "Annotation qui ajoute à une configuration les beans d'une autre configuration.", "alt": ["`@___(SecuriteConfig.class)` : rattache d'autres déclarations de beans."], "fact": "Beaucoup d'annotations `@EnableXxx` s'appuient sur elle en coulisse."},
+    {"answer": "BUILD", "clue": "Étape, lancée par `./mvnw package`, qui produit le jar exécutable Spring Boot", "alt": ["`spring-boot:___-image` : fabrique une image OCI de ton application"], "fact": "Maven et Gradle sont deux outils courants pour compiler et packager un projet Java."},
+    {"answer": "GRAPH", "clue": "`@Entity___` : dit à Spring Data JPA quelles relations charger d'un coup", "alt": ["`___QlSource` : objet de Spring for GraphQL qui porte le schéma à exécuter"], "fact": "Un `@EntityGraph` aide à éviter le problème des N+1 requêtes avec Spring Data JPA."},
+    {"answer": "JAR", "clue": "Archive Java regroupant classes et ressources dans un seul fichier", "alt": ["Archive zip de classes compilées et de ressources, facile à distribuer"], "fact": "Un fichier exécutable Spring Boot embarque souvent ses dépendances, ce qui le rend autonome."},
+    {"answer": "PARENT", "clue": "`spring-boot-starter-___` : POM Maven dont on hérite pour les versions Spring", "alt": ["Balise `<___>` du `pom.xml` où figure la version de Spring Boot"], "fact": "Spring Boot fournit un projet Maven amont qui fixe les versions compatibles des dépendances."},
+    {"answer": "MAIN", "clue": "Méthode Java qui sert de point d'entrée à l'exécution d'un programme", "alt": ["Méthode statique lancée en premier par la machine virtuelle"], "fact": "En Java classique, le point d'entrée attend un tableau de String en paramètre."},
+    {"answer": "SRC", "clue": "Dossier `___/main/resources` : là que vit `application.properties`", "alt": ["`___/test/java` : emplacement conventionnel de tes classes `@SpringBootTest`"], "fact": "Par convention, Maven sépare le code de production et les tests dans des dossiers distincts."},
+    {"answer": "COMPILE", "clue": "Traduire le code source en bytecode exécutable par la JVM", "alt": ["Vérifier et transformer le code Java en fichiers .class"], "fact": "Le compilateur javac transforme un fichier .java en fichier .class."},
+    {"answer": "ENDPOINT", "clue": "`@___` : annotation Actuator qui crée ton propre chemin sous `/actuator`", "alt": ["`management.___.health.show-details` : détaille ou non la réponse de `/actuator/health`"], "fact": "Une même URL peut en cacher plusieurs : `GET /chats` lit, `POST /chats` crée."},
+    {"answer": "TARGET", "clue": "Dossier où Maven range les fichiers produits par la compilation", "alt": ["Dossier généré par le build, absent de Git et vidé par `mvn clean`"], "fact": "La commande mvn clean supprime le dossier de sortie généré par Maven."},
+    {"answer": "PHASE", "clue": "Étape nommée d'un cycle de vie, comme compile ou test dans Maven", "alt": ["Étape nommée d'un cycle de vie, par exemple validate ou verify"], "fact": "Demander une étape Maven exécute aussi toutes celles qui la précèdent dans le cycle."},
+    {"answer": "GETTER", "clue": "Méthode qui renvoie la valeur d'un attribut privé", "alt": ["Méthode d'accès en lecture, souvent nommée getNom()"], "fact": "Lombok peut générer automatiquement les accesseurs à partir d'une annotation sur la classe."},
+    {"answer": "PERSIST", "clue": "`entityManager.___(user)` : rend une entité neuve gérée par JPA, puis insérée", "alt": ["`CascadeType.___` : enregistrer le parent JPA enregistre aussi ses nouveaux enfants"], "fact": "Avec Spring Data, la méthode save() de JpaRepository écrit l'entité dans la base."},
+    {"answer": "SCOPE", "clue": "Durée de vie d'un bean : un seul pour toute l'appli, ou un neuf à chaque demande.", "alt": ["`@___(\"prototype\")` : choisit combien d'instances le conteneur crée."], "fact": "Le défaut est singleton ; request et session n'existent que dans une appli web."},
+    {"answer": "STATIC", "clue": "Membre rattaché à la classe plutôt qu'à une instance", "alt": ["Mot-clé Java qui rend un membre commun à tous les objets d'une classe"], "fact": "Math.max(a, b) s'appelle sans créer d'objet Math, car la méthode est rattachée à la classe."},
+    {"answer": "GRADLE", "clue": "Outil de build dont les scripts s'écrivent en Groovy ou Kotlin", "alt": ["Alternative à Maven qui décrit le projet par un script plutôt qu'en XML"], "fact": "Spring Boot fournit aussi des plugins pour l'outil de build concurrent de Maven."}
   ],
   "layout": [
     "8 1 across OVERRIDE",

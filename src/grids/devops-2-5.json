@@ -142,9 +142,9 @@
       "row": 9,
       "col": 7,
       "answer": "PREFIX",
-      "clue": "Début de nom commun qui regroupe des variables de configuration.",
+      "clue": "Début commun de variables, comme `TF_VAR_` pour passer des valeurs en CI.",
       "alt": [
-        "`VITE_` est le ___ des variables exposées au navigateur."
+        "Cache Actions : `restore-keys` retrouve une clé par son ___."
       ],
       "fact": "Tout ce qui porte ce préfixe finit public dans le bundle."
     },
@@ -226,9 +226,9 @@
       "row": 17,
       "col": 0,
       "answer": "COMMENT",
-      "clue": "Ligne précédée de `#` et ignorée au build.",
+      "clue": "Ligne `#` d'un Dockerfile ignorée au build, à la différence d'une directive.",
       "alt": [
-        "`# syntax=docker/dockerfile:1` ressemble à un ___aire mais règle le build."
+        "`gh pr ___ 42 -b \"Deployed\"` : le job CI écrit sur la pull request."
       ],
       "fact": "La directive `syntax` doit être en première ligne."
     },

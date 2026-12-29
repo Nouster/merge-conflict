@@ -1,7 +1,7 @@
 ---
 mot: FORK
 titre: Fork
-niveau: 1
+niveau: 2
 voir_aussi: [REMOTE, ORIGIN, CLONE]
 docs:
   - titre: GitHub Docs – About forks

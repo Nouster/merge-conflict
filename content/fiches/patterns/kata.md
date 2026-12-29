@@ -2,7 +2,7 @@
 mot: "KATA"
 titre: "Kata"
 niveau: 3
-voir_aussi: ["DATACLASS", "SEAM", "HARDCODE"]
+voir_aussi: ["SEAM", "HARDCODE"]
 docs:
   - titre: "Refactoring.Guru – Les patrons de conception"
     url: https://refactoring.guru/fr/design-patterns

@@ -2,7 +2,7 @@
 mot: STAGING
 titre: STAGING
 niveau: 2
-voir_aussi: [COPY, IMPORT, MIGRATION]
+voir_aussi: [IMPORT, MIGRATION]
 docs:
   - titre: Documentation PostgreSQL – COPY
     url: https://www.postgresql.org/docs/current/sql-copy.html

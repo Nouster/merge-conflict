@@ -2,7 +2,7 @@
 mot: "TERMINAL"
 titre: "Terminal"
 niveau: 2
-voir_aussi: [MAKE, PAGER]
+voir_aussi: []
 docs:
   - titre: "Documentation Git – Terminal"
     url: https://git-scm.com/docs/git

@@ -2,7 +2,7 @@
 mot: PING
 titre: "ping"
 niveau: 2
-voir_aussi: [REVERT, STOP, DAEMON]
+voir_aussi: [REVERT, STOP]
 docs:
   - titre: "MDN – ping"
     url: https://developer.mozilla.org/en-US/docs/Glossary/Latency

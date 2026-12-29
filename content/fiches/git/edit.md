@@ -2,7 +2,7 @@
 mot: "EDIT"
 titre: "Modifier en ligne"
 niveau: 1
-voir_aussi: [FILE, COMMIT]
+voir_aussi: [COMMIT]
 docs:
   - titre: "Documentation Git – Modifier en ligne"
     url: https://git-scm.com/docs/git-rebase

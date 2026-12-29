@@ -49,31 +49,31 @@
   },
   "words": [
     {
-      "number": 3,
+      "number": 2,
       "dir": "across",
       "row": 0,
-      "col": 8,
-      "answer": "RDS",
-      "clue": "`aws_db_instance` crée une base dans ce service géré d'AWS, en sigle.",
+      "col": 7,
+      "answer": "SOPS",
+      "clue": "`___ -d secrets.enc.yaml` : déchiffrer un fichier dont seules les valeurs sont chiffrées.",
       "alt": [
-        "Service où AWS gère sauvegardes et correctifs de ton PostgreSQL ou MySQL."
+        "Outil de chiffrement de secrets qui laisse les clés YAML lisibles."
       ],
-      "fact": "Supprimer une instance sans instantané final peut faire perdre les données."
+      "fact": "Les clés restant en clair, les diffs Git d'un fichier chiffré restent compréhensibles."
+    },
+    {
+      "number": 4,
+      "dir": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "REF",
+      "clue": "`SubnetId: !___ MonSubnet`",
+      "alt": [
+        "Fonction CloudFormation qui renvoie l'identifiant d'un paramètre ou d'une ressource."
+      ],
+      "fact": "Ce que renvoie cette fonction dépend du type de ressource : un nom, un ID ou un ARN."
     },
     {
       "number": 5,
-      "dir": "across",
-      "row": 1,
-      "col": 0,
-      "answer": "SNOWFLAKE",
-      "clue": "Serveur flocon de neige : unique, retouché à la main, impossible à reproduire.",
-      "alt": [
-        "En anglais, le serveur irremplaçable dont personne ne connaît la configuration exacte."
-      ],
-      "fact": "Sa panne fait peur, car personne ne sait le reconstruire à l'identique."
-    },
-    {
-      "number": 6,
       "dir": "across",
       "row": 2,
       "col": 8,
@@ -85,7 +85,7 @@
       "fact": "On ne peut pas mettre de `loop` sur ce regroupement : il faut passer par un fichier inclus."
     },
     {
-      "number": 8,
+      "number": 7,
       "dir": "across",
       "row": 3,
       "col": 0,
@@ -97,7 +97,7 @@
       "fact": "Molecule peut l'utiliser comme vérificateur après avoir joué le rôle."
     },
     {
-      "number": 11,
+      "number": 10,
       "dir": "across",
       "row": 5,
       "col": 0,
@@ -109,7 +109,7 @@
       "fact": "CDK le publie dans un bucket ou un registre d'amorçage : d'où le `cdk bootstrap`."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "across",
       "row": 5,
       "col": 7,
@@ -121,7 +121,7 @@
       "fact": "Il se lit comme des requêtes : la règle est vraie si toutes ses lignes le sont."
     },
     {
-      "number": 14,
+      "number": 13,
       "dir": "across",
       "row": 7,
       "col": 1,
@@ -133,7 +133,7 @@
       "fact": "Un sous-réseau n'y devient public que si sa table de routage mène à une passerelle Internet."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "across",
       "row": 7,
       "col": 6,
@@ -145,7 +145,7 @@
       "fact": "Le stockage coûte peu, mais la récupération prend du temps et se paie."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "across",
       "row": 9,
       "col": 3,
@@ -157,7 +157,7 @@
       "fact": "C'est le niveau idéal pour roder une nouvelle règle avant de la rendre bloquante."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "across",
       "row": 11,
       "col": 1,
@@ -169,7 +169,7 @@
       "fact": "Une tâche `shell` sans `creates` ni `changed_when` la casse souvent."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "across",
       "row": 13,
       "col": 1,
@@ -181,7 +181,7 @@
       "fact": "Il peut préparer une configuration candidate, puis la valider d'un bloc."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 15,
       "col": 0,
@@ -193,19 +193,19 @@
       "fact": "Ses règles peuvent être consultatives, souples ou strictes."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 16,
       "col": 7,
       "answer": "DNSSEC",
-      "clue": "Des enregistrements `RRSIG` et `DS` : quelle extension signe les réponses DNS ?",
+      "clue": "`aws_route53_hosted_zone____` : activer la signature des réponses d'une zone.",
       "alt": [
-        "Protection qui permet de vérifier qu'une réponse DNS n'a pas été falsifiée."
+        "Protection d'une zone que Terraform active avec une clé de signature KSK."
       ],
       "fact": "Elle signe les réponses mais ne les chiffre pas : les requêtes restent lisibles."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 18,
       "col": 0,
@@ -217,7 +217,7 @@
       "fact": "Elles l'emportent sur celles d'un inventaire, mais pas sur celles passées en ligne de commande."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 18,
       "col": 7,
@@ -232,18 +232,6 @@
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 2,
-      "answer": "SOPS",
-      "clue": "`___ -d secrets.enc.yaml` : déchiffrer un fichier dont seules les valeurs sont chiffrées.",
-      "alt": [
-        "Outil de chiffrement de secrets qui laisse les clés YAML lisibles."
-      ],
-      "fact": "Les clés restant en clair, les diffs Git d'un fichier chiffré restent compréhensibles."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
       "col": 4,
       "answer": "TFLINT",
       "clue": "`Error: \"t1.2xlarge\" is an invalid value as instance_type` : cet outil le signale.",
@@ -256,28 +244,40 @@
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 8,
-      "answer": "REBASE",
-      "clue": "`git pull --___` : rejouer ses commits locaux au-dessus de la branche distante.",
-      "alt": [
-        "Commande Git qui déplace une branche sur une nouvelle base, sans commit de fusion."
-      ],
-      "fact": "Elle réécrit les commits : à éviter sur une branche que d'autres utilisent."
-    },
-    {
-      "number": 4,
-      "dir": "down",
-      "row": 0,
       "col": 10,
       "answer": "SSO",
-      "clue": "`aws ___ login` : une seule connexion web pour accéder à plusieurs comptes.",
+      "clue": "`aws configure ___` : profil à connexion unique pour lancer Terraform.",
       "alt": [
-        "Sigle anglais de la connexion unique : un identifiant ouvre toutes les applications."
+        "`data \"aws____admin_instances\"` : retrouver IAM Identity Center en Terraform."
       ],
       "fact": "Il fournit des identifiants temporaires, ce qui évite les clés d'accès permanentes."
     },
     {
-      "number": 7,
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "RDS",
+      "clue": "`aws_db_instance` crée une base dans ce service géré d'AWS, en sigle.",
+      "alt": [
+        "Service où AWS gère sauvegardes et correctifs de ton PostgreSQL ou MySQL."
+      ],
+      "fact": "Supprimer une instance sans instantané final peut faire perdre les données."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "BASE",
+      "clue": "`user_data = ___64gzip(local.script)`",
+      "alt": [
+        "`___64decode(data.valeur)` : retrouver le texte d'origine en Terraform."
+      ],
+      "fact": "Cet encodage n'est pas un chiffrement : un secret ainsi codé reste lisible par tous."
+    },
+    {
+      "number": 6,
       "dir": "down",
       "row": 2,
       "col": 12,
@@ -289,19 +289,19 @@
       "fact": "Il dépend d'horloges synchronisées : un décalage de quelques minutes fait échouer."
     },
     {
-      "number": 9,
+      "number": 8,
       "dir": "down",
       "row": 3,
       "col": 1,
       "answer": "EKS",
-      "clue": "`aws ___ update-kubeconfig --name prod` : configurer `kubectl` pour ce service.",
+      "clue": "`aws ___ update-kubeconfig` : joindre le cluster que Terraform vient de créer.",
       "alt": [
-        "Sigle du Kubernetes géré par AWS : le plan de contrôle n'est plus ton affaire."
+        "`resource \"aws_____cluster\"` : déclarer le Kubernetes géré d'AWS."
       ],
       "fact": "Le plan de contrôle est géré, mais les mises à jour de version restent à planifier."
     },
     {
-      "number": 10,
+      "number": 9,
       "dir": "down",
       "row": 4,
       "col": 10,
@@ -313,7 +313,7 @@
       "fact": "Elle bloque l'erreur avant le déploiement plutôt qu'à l'audit."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "down",
       "row": 5,
       "col": 2,
@@ -325,7 +325,7 @@
       "fact": "Elle n'accorde aucun droit : elle fixe seulement le maximum possible."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "down",
       "row": 5,
       "col": 7,
@@ -337,7 +337,7 @@
       "fact": "Sans le plugin du fournisseur, TFLint ignore qu'un type de machine n'existe pas."
     },
     {
-      "number": 14,
+      "number": 13,
       "dir": "down",
       "row": 7,
       "col": 1,
@@ -349,7 +349,7 @@
       "fact": "Le fichier d'état, lui, ne va pas dans Git : il peut contenir des secrets."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "down",
       "row": 9,
       "col": 3,
@@ -361,7 +361,7 @@
       "fact": "Aucun identifiant de production ne quitte alors le cluster."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "down",
       "row": 9,
       "col": 9,
@@ -373,7 +373,7 @@
       "fact": "AWX s'appuie sur elle : mieux vaut l'utiliser qu'analyser la sortie texte d'Ansible."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "down",
       "row": 10,
       "col": 11,
@@ -385,7 +385,7 @@
       "fact": "Ses tests coûtent du temps et de l'argent : on les garde pour l'essentiel."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "down",
       "row": 11,
       "col": 5,
@@ -397,7 +397,7 @@
       "fact": "Le reconstruire souvent prouve que le code suffit et efface les retouches manuelles."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 13,
       "col": 7,
@@ -409,7 +409,7 @@
       "fact": "Avec `|`, les retours à la ligne sont gardés : confondre les deux casse un script."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 15,
       "col": 3,
@@ -421,7 +421,7 @@
       "fact": "Une tâche étiquetée `always` s'exécute même si on demande une autre étiquette."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "down",
       "row": 16,
       "col": 9,

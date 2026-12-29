@@ -2,7 +2,7 @@
 mot: BUFFER
 titre: "Tampon mémoire"
 niveau: 3
-voir_aussi: [LAG, SHEDDING]
+voir_aussi: [LAG]
 docs:
   - titre: "MDN – WebSocket.bufferedAmount"
     url: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/bufferedAmount

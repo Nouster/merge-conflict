@@ -13,48 +13,48 @@
     "fact": "L'abstraction est souvent citée comme le 4e pilier de la POO, avec l'encapsulation, l'héritage et le polymorphisme.",
     "cells": [
       [
-        12,
+        8,
+        3
+      ],
+      [
+        7,
         9
       ],
       [
-        0,
-        2
+        14,
+        9
       ],
       [
-        16,
-        1
-      ],
-      [
-        3,
-        10
-      ],
-      [
-        8,
+        15,
         2
       ],
       [
         4,
+        1
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        11,
         6
       ],
       [
-        7,
-        12
-      ],
-      [
-        10,
-        6
-      ],
-      [
-        15,
-        8
+        0,
+        4
       ],
       [
         17,
         10
       ],
       [
-        5,
-        11
+        16,
+        5
       ]
     ]
   },
@@ -64,15 +64,15 @@
       "dir": "across",
       "row": 0,
       "col": 2,
-      "answer": "BUILD",
-      "clue": "Étape qui transforme le code source en un programme livrable (mot anglais).",
+      "answer": "CHILD",
+      "clue": "Classe « enfant », qui hérite d'une autre (mot anglais).",
       "alt": [
-        "`mvn package` en lance un complet avec Maven."
+        "`class Chien extends Animal` : Chien joue ce rôle."
       ],
-      "fact": "Il enchaîne souvent compilation, tests et création de l'archive."
+      "fact": "Une classe Java n'a qu'un parent, mais autant d'enfants qu'on veut."
     },
     {
-      "number": 3,
+      "number": 4,
       "dir": "across",
       "row": 1,
       "col": 8,
@@ -84,19 +84,7 @@
       "fact": "Chaque appel empile un cadre sur la pile, retiré au retour."
     },
     {
-      "number": 5,
-      "dir": "across",
-      "row": 2,
-      "col": 1,
-      "answer": "STATIC",
-      "clue": "Mot-clé d'un membre qui appartient à la classe, pas à un objet.",
-      "alt": [
-        "`Math.abs` s'appelle sans créer d'objet : la méthode est ___."
-      ],
-      "fact": "Une méthode ainsi marquée ne peut pas utiliser `this`."
-    },
-    {
-      "number": 7,
+      "number": 8,
       "dir": "across",
       "row": 3,
       "col": 6,
@@ -108,16 +96,16 @@
       "fact": "Sur une chaîne, c'est une méthode, avec parenthèses : un piège classique."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "across",
-      "row": 5,
+      "row": 4,
       "col": 0,
-      "answer": "CLASS",
-      "clue": "Plan de fabrication des objets (mot-clé Java).",
+      "answer": "TRAIT",
+      "clue": "Scala : bloc de méthodes et de champs qu'une classe mélange à d'autres avec `with`.",
       "alt": [
-        "`___ Voiture { }` : le moule."
+        "PHP : `use` l'insère dans une classe pour partager du code sans héritage."
       ],
-      "fact": "Un fichier Java porte le nom de sa classe publique."
+      "fact": "Les interfaces Java avec méthodes `default` s'en rapprochent, mais sans champs d'instance."
     },
     {
       "number": 10,
@@ -134,17 +122,17 @@
     {
       "number": 11,
       "dir": "across",
-      "row": 7,
-      "col": 0,
-      "answer": "INT",
-      "clue": "Type entier le plus courant, sur 32 bits.",
+      "row": 6,
+      "col": 2,
+      "answer": "SCOPE",
+      "clue": "Région du programme dans laquelle une variable existe.",
       "alt": [
-        "`___ age = 30;`"
+        "Déclarée dans un bloc `for`, `i` ne sort pas de ce périmètre."
       ],
-      "fact": "Au-delà de 2 147 483 647, il repart dans les négatifs sans prévenir."
+      "fact": "Plus elle est petite, moins on risque de confusion."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "across",
       "row": 7,
       "col": 7,
@@ -156,19 +144,31 @@
       "fact": "Ce qu'on rend visible devient difficile à changer : d'autres en dépendent."
     },
     {
-      "number": 15,
+      "number": 16,
+      "dir": "across",
+      "row": 9,
+      "col": 0,
+      "answer": "THIS",
+      "clue": "Mot-clé qui désigne l'objet courant.",
+      "alt": [
+        "`___.nom = nom;` dans un constructeur."
+      ],
+      "fact": "En Python, l'objet courant s'appelle self, et ce n'est qu'une convention."
+    },
+    {
+      "number": 17,
       "dir": "across",
       "row": 9,
       "col": 5,
-      "answer": "NESTED",
-      "clue": "Se dit d'une classe déclarée à l'intérieur d'une autre (anglais).",
+      "answer": "VECTOR",
+      "clue": "Ancienne liste Java à tableau, dont les méthodes sont synchronisées.",
       "alt": [
-        "`static class` dans une classe : on la dit ___."
+        "`Stack` hérite de cette classe de `java.util`, ancêtre d'`ArrayList`."
       ],
-      "fact": "Une classe imbriquée peut lire les champs privés de sa classe englobante."
+      "fact": "Ses méthodes synchronisées ne suffisent pas à rendre sûr un test suivi d'un ajout."
     },
     {
-      "number": 16,
+      "number": 18,
       "dir": "across",
       "row": 11,
       "col": 4,
@@ -180,7 +180,7 @@
       "fact": "Une classe Java peut en implémenter plusieurs."
     },
     {
-      "number": 18,
+      "number": 21,
       "dir": "across",
       "row": 13,
       "col": 1,
@@ -192,7 +192,7 @@
       "fact": "Les constructeurs, eux, n'en sont pas selon la spécification Java."
     },
     {
-      "number": 19,
+      "number": 23,
       "dir": "across",
       "row": 13,
       "col": 8,
@@ -204,7 +204,7 @@
       "fact": "Sa précision est faible : environ 7 chiffres significatifs."
     },
     {
-      "number": 22,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 7,
@@ -216,19 +216,19 @@
       "fact": "Contrairement à une variable locale, il reçoit une valeur par défaut."
     },
     {
-      "number": 24,
+      "number": 27,
       "dir": "across",
       "row": 16,
       "col": 1,
-      "answer": "SCOPE",
-      "clue": "Région du programme dans laquelle une variable existe.",
+      "answer": "MEMENTO",
+      "clue": "Patron qui garde l'état d'un objet à un instant donné pour pouvoir y revenir.",
       "alt": [
-        "Déclarée dans un bloc `for`, `i` ne sort pas de ce périmètre."
+        "Instantané qu'un `Editeur` confie à son historique pour annuler la saisie."
       ],
-      "fact": "Plus elle est petite, moins on risque de confusion."
+      "fact": "L'historique conserve ces instantanés sans jamais lire leur contenu : l'encapsulation tient."
     },
     {
-      "number": 26,
+      "number": 29,
       "dir": "across",
       "row": 17,
       "col": 7,
@@ -240,31 +240,19 @@
       "fact": "Sur une liste d'`Integer`, l'appel avec un `int` vise une position, pas une valeur."
     },
     {
-      "number": 27,
-      "dir": "across",
-      "row": 18,
-      "col": 1,
-      "answer": "MODEL",
-      "clue": "Représentation simplifiée d'une chose réelle dans le code (mot anglais).",
-      "alt": [
-        "Une classe `Client` en est un d'un vrai client."
-      ],
-      "fact": "On n'y garde que les détails utiles au programme, pas tout le réel."
-    },
-    {
-      "number": 1,
+      "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 2,
-      "answer": "BYTE",
-      "clue": "Plus petit type entier de Java, sur 8 bits.",
+      "col": 4,
+      "answer": "INT",
+      "clue": "Type entier le plus courant, sur 32 bits.",
       "alt": [
-        "`___ octet = 127;` : une valeur de plus déborde."
+        "`___ age = 30;`"
       ],
-      "fact": "Il va de -128 à 127 : en Java, il est signé."
+      "fact": "Au-delà de 2 147 483 647, il repart dans les négatifs sans prévenir."
     },
     {
-      "number": 2,
+      "number": 3,
       "dir": "down",
       "row": 0,
       "col": 6,
@@ -276,7 +264,7 @@
       "fact": "En Java, lire une variable locale jamais initialisée ne compile pas."
     },
     {
-      "number": 3,
+      "number": 4,
       "dir": "down",
       "row": 1,
       "col": 8,
@@ -288,7 +276,7 @@
       "fact": "Sans aucun écrit, Java en ajoute un vide, sans paramètre."
     },
     {
-      "number": 4,
+      "number": 5,
       "dir": "down",
       "row": 1,
       "col": 10,
@@ -303,31 +291,7 @@
       "number": 6,
       "dir": "down",
       "row": 2,
-      "col": 4,
-      "answer": "THIS",
-      "clue": "Mot-clé qui désigne l'objet courant.",
-      "alt": [
-        "`___.nom = nom;` dans un constructeur."
-      ],
-      "fact": "En Python, l'objet courant s'appelle self, et ce n'est qu'une convention."
-    },
-    {
-      "number": 8,
-      "dir": "down",
-      "row": 5,
       "col": 0,
-      "answer": "CHILD",
-      "clue": "Classe « enfant », qui hérite d'une autre (mot anglais).",
-      "alt": [
-        "`class Chien extends Animal` : Chien joue ce rôle."
-      ],
-      "fact": "Une classe Java n'a qu'un parent, mais autant d'enfants qu'on veut."
-    },
-    {
-      "number": 9,
-      "dir": "down",
-      "row": 5,
-      "col": 2,
       "answer": "ATTRIBUTE",
       "clue": "Donnée qui décrit un objet, au sens du vocabulaire objet (mot anglais).",
       "alt": [
@@ -336,7 +300,31 @@
       "fact": "En Java, on le réalise avec un champ ; en HTML, le mot désigne autre chose."
     },
     {
-      "number": 13,
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "MAPS",
+      "clue": "Pluriel des structures clé-valeur, comme `HashMap` et `TreeMap`.",
+      "alt": [
+        "`Map.of` en crée d'immuables : des ___."
+      ],
+      "fact": "`Map` n'hérite pas de `Collection`."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
+      "col": 3,
+      "answer": "CLASS",
+      "clue": "Plan de fabrication des objets (mot-clé Java).",
+      "alt": [
+        "`___ Voiture { }` : le moule."
+      ],
+      "fact": "Un fichier Java porte le nom de sa classe publique."
+    },
+    {
+      "number": 14,
       "dir": "down",
       "row": 7,
       "col": 12,
@@ -348,7 +336,7 @@
       "fact": "Il doit expliquer le pourquoi : le code dit déjà le quoi."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "down",
       "row": 8,
       "col": 6,
@@ -360,7 +348,7 @@
       "fact": "Il permet de refuser une valeur invalide avant de l'enregistrer."
     },
     {
-      "number": 17,
+      "number": 19,
       "dir": "down",
       "row": 11,
       "col": 9,
@@ -372,19 +360,31 @@
       "fact": "Un champ `boolean` non initialisé contient cette valeur."
     },
     {
-      "number": 18,
+      "number": 20,
       "dir": "down",
-      "row": 13,
-      "col": 1,
-      "answer": "MAPS",
-      "clue": "Pluriel des structures clé-valeur, comme `HashMap` et `TreeMap`.",
+      "row": 12,
+      "col": 2,
+      "answer": "NESTED",
+      "clue": "Se dit d'une classe déclarée à l'intérieur d'une autre (anglais).",
       "alt": [
-        "`Map.of` en crée d'immuables : des ___."
+        "`static class` dans une classe : on la dit ___."
       ],
-      "fact": "`Map` n'hérite pas de `Collection`."
+      "fact": "Une classe imbriquée peut lire les champs privés de sa classe englobante."
     },
     {
-      "number": 20,
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 4,
+      "answer": "BYTE",
+      "clue": "Plus petit type entier de Java, sur 8 bits.",
+      "alt": [
+        "`___ octet = 127;` : une valeur de plus déborde."
+      ],
+      "fact": "Il va de -128 à 127 : en Java, il est signé."
+    },
+    {
+      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 11,
@@ -396,19 +396,7 @@
       "fact": "Sur un `Set`, elle renvoie `false` si l'élément est déjà présent."
     },
     {
-      "number": 21,
-      "dir": "down",
-      "row": 15,
-      "col": 3,
-      "answer": "VOID",
-      "clue": "Type de retour d'une méthode qui ne renvoie rien.",
-      "alt": [
-        "`public ___ afficher()`"
-      ],
-      "fact": "Le mot veut dire « vide » en anglais."
-    },
-    {
-      "number": 22,
+      "number": 25,
       "dir": "down",
       "row": 15,
       "col": 7,
@@ -420,7 +408,7 @@
       "fact": "Ses trois parties sont facultatives : `;;` entre parenthèses boucle sans fin."
     },
     {
-      "number": 23,
+      "number": 26,
       "dir": "down",
       "row": 15,
       "col": 10,
@@ -432,7 +420,7 @@
       "fact": "Une condition qui ne devient jamais fausse bloque le programme."
     },
     {
-      "number": 25,
+      "number": 28,
       "dir": "down",
       "row": 16,
       "col": 12,

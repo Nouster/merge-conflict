@@ -102,9 +102,9 @@
       "row": 8,
       "col": 1,
       "answer": "SCRIPT",
-      "clue": "Commande nommée dans `package.json`, lancée avec `npm run`.",
+      "clue": "Commande nommée dans `package.json`, comme `test`, que lance `npm test`.",
       "alt": [
-        "`\"___s\": { \"test\": \"jest\" }` : bloc qui nomme les commandes du projet."
+        "`\"___s\": { \"test\": \"jest\" }` : bloc qui déclare comment lancer les tests."
       ],
       "fact": "`npm test` est un raccourci : il lance la commande nommée `test` du projet."
     },
@@ -150,9 +150,9 @@
       "row": 13,
       "col": 1,
       "answer": "STOP",
-      "clue": "Bouton carré de l'IDE qui interrompt tout de suite une exécution.",
+      "clue": "`await context.tracing.___({ path: 'trace.zip' });` : clôt la trace d'un test.",
       "alt": [
-        "`await context.tracing.___({ path: 'trace.zip' });` : fin de l'enregistrement."
+        "Méthode de `Tracing` qui termine l'enregistrement Playwright et écrit le fichier."
       ],
       "fact": "Un test interrompu de force peut laisser un serveur ou un navigateur encore ouvert."
     },
@@ -198,9 +198,9 @@
       "row": 18,
       "col": 0,
       "answer": "CRASH",
-      "clue": "Plantage brutal qui interrompt net un programme ou un onglet.",
+      "clue": "Plantage d'un onglet ou du programme testé, qui interrompt net le scénario.",
       "alt": [
-        "`page.on('___', () => console.log('onglet planté'));`"
+        "`page.on('___', () => echec());` : réagir quand l'onglet testé plante."
       ],
       "fact": "Après un tel incident, la page Playwright ne répond plus : il faut en ouvrir une autre."
     },
@@ -210,9 +210,9 @@
       "row": 18,
       "col": 6,
       "answer": "READ",
-      "clue": "`fs.___FileSync('rapport.json')` : relire un résultat dans un test Node.",
+      "clue": "`fs.___FileSync('rapport.json')` : relire un rapport de test avec Node.",
       "alt": [
-        "Après l'écriture, le test d'intégration doit ___ la valeur en base."
+        "`jest.spyOn(fs, '___FileSync')` : remplacer la lecture par une doublure."
       ],
       "fact": "Vérifier par une relecture prouve que l'écriture a vraiment eu lieu."
     },
@@ -222,9 +222,9 @@
       "row": 0,
       "col": 0,
       "answer": "MODEL",
-      "clue": "En MVC, objet qui transporte les données du contrôleur jusqu'à la vue.",
+      "clue": "En test MockMvc, données passées par le contrôleur à la page.",
       "alt": [
-        "`andExpect(___().attributeExists(\"user\"))` : assertion MockMvc."
+        "`andExpect(___().attributeExists(\"user\"))`"
       ],
       "fact": "MockMvc permet de vérifier ces données sans analyser le HTML produit."
     },
@@ -318,7 +318,7 @@
       "row": 8,
       "col": 10,
       "answer": "REQUEST",
-      "clue": "Demande HTTP envoyée par un client, qui attend une réponse.",
+      "clue": "Appel qu'un test d'API envoie au serveur avant d'en vérifier la réponse.",
       "alt": [
         "`async ({ ___ }) => { await ___.get('/api'); }` : test d'API Playwright."
       ],
@@ -330,9 +330,9 @@
       "row": 9,
       "col": 12,
       "answer": "TASK",
-      "clue": "Unité de travail d'un build, comme `test` ou `jar`, avec ses dépendances.",
+      "clue": "Unité Gradle comme `test`, que `check` déclenche avec ses dépendances.",
       "alt": [
-        "`___s.register(\"smoke\")` : en Kotlin DSL, déclare une nouvelle unité de build."
+        "`___s.register<Test>(\"smoke\")` : ajoute à Gradle un second lot de tests."
       ],
       "fact": "Demander `build` exécute aussi les tests : les unités dont il dépend passent avant."
     },
@@ -390,9 +390,9 @@
       "row": 15,
       "col": 3,
       "answer": "ARGS",
-      "clue": "Nom habituel du tableau reçu par `main`, lu depuis la ligne de commande.",
+      "clue": "`chromium.launch({ ___: ['--lang=fr'] })` : options du navigateur de test.",
       "alt": [
-        "`chromium.launch({ ___: ['--lang=fr'] })` : options passées au navigateur."
+        "`main(String[] ___)` : un test l'appelle avec `new String[]{}`."
       ],
       "fact": "En Java, le nom est libre : seul le type `String[]` (ou `String...`) compte."
     },
@@ -402,7 +402,7 @@
       "row": 15,
       "col": 11,
       "answer": "NODE",
-      "clue": "Moteur qui exécute du JavaScript hors du navigateur, et donc les tests Jest.",
+      "clue": "Moteur JavaScript hors navigateur qui exécute les tests Jest.",
       "alt": [
         "`testEnvironment: '___'` : réglage Jest sans DOM simulé."
       ],

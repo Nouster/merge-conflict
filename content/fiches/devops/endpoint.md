@@ -2,7 +2,7 @@
 mot: ENDPOINT
 titre: "Point d'accès"
 niveau: 2
-voir_aussi: [LOGS, ADMIN, PROPERTIES]
+voir_aussi: [LOGS, ADMIN]
 docs:
   - titre: "MDN – Point d'accès"
     url: https://developer.mozilla.org/en-US/docs/Web/URI

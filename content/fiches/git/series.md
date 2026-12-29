@@ -2,7 +2,7 @@
 mot: "SERIES"
 titre: "Série de correctifs"
 niveau: 3
-voir_aussi: [RANGEDIFF, APPLY]
+voir_aussi: [APPLY]
 docs:
   - titre: "Documentation Git – Série de correctifs"
     url: https://git-scm.com/docs/git-format-patch

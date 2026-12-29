@@ -2,7 +2,7 @@
 mot: CIRCUIT
 titre: "Circuit breaker"
 niveau: 3
-voir_aussi: ["SCHEDULER", "SCALE"]
+voir_aussi: ["SCHEDULER"]
 docs:
   - titre: "Spring Boot – Packaging"
     url: https://docs.spring.io/spring-boot/reference/packaging/index.html

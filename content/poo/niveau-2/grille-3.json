@@ -4,15 +4,11 @@
   "title": "Exceptions",
   "branch": "fix/erreurs",
   "seed": 49,
-  "mystery": {
-    "answer": "ROBUSTNESS",
-    "clue": "Qualité d'un programme qui tient bon malgré les erreurs (mot anglais).",
-    "fact": "Une exception bien gérée évite qu'une erreur isolée ne fasse tomber tout le programme."
-  },
+  "mystery": {"answer": "ROBUSTNESS", "clue": "Qualité d'une classe qui valide ses paramètres et gère ses exceptions (anglais).", "fact": "Une exception bien gérée évite qu'une erreur isolée ne fasse tomber tout le programme."},
   "words": [
     {"answer": "GARBAGE", "clue": "Le ramasse-miettes s'appelle en anglais « ___ collector ».", "alt": ["Objets que plus rien ne référence : des déchets (anglais)."], "fact": "Il libère la mémoire, pas les fichiers ni les connexions."},
     {"answer": "STACKTRACE", "clue": "Liste des appels imprimée quand une exception remonte (un seul mot).", "alt": ["La console l'affiche sous le message, avec des lignes commençant par `at`."], "fact": "La première ligne venant de ton code est souvent la bonne piste."},
-    {"answer": "RUNTIME", "clue": "Le moment de l'exécution, par opposition à la compilation (un mot).", "alt": ["`___Exception` n'a pas à être déclarée."], "fact": "Les erreurs de ce moment n'apparaissent que si le chemin est exécuté."},
+    {"answer": "RUNTIME", "clue": "La redéfinition se résout à ce moment ; la surcharge, à la compilation (un mot).", "alt": ["`___Exception` n'a pas à être déclarée, contrairement à `IOException`."], "fact": "Les erreurs de ce moment n'apparaissent que si le chemin est exécuté."},
     {"answer": "MESSAGE", "clue": "Texte descriptif porté par une exception (mot anglais).", "alt": ["`new IllegalStateException(\"stock vide\")` : \"stock vide\" est son ___."], "fact": "Y mettre la valeur fautive fait gagner des heures."},
     {"answer": "ERROR", "clue": "Contrairement à une exception, on ne cherche pas à la rattraper.", "alt": ["Une mémoire épuisée en lève une, sous-classe de `Throwable`."], "fact": "Attraper `Throwable` l'attrape aussi : à éviter."},
     {"answer": "THREAD", "clue": "Fil d'exécution : un programme peut en avoir plusieurs (mot anglais).", "alt": ["`new ___(tache).start();`"], "fact": "Appeler `run` au lieu de `start` n'en crée aucun."},

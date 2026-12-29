@@ -2,7 +2,7 @@
 mot: "TOKEN"
 titre: "Jeton"
 niveau: 3
-voir_aussi: ["THROTTLE", "SNAPSHOT", "GRAMMAR"]
+voir_aussi: ["THROTTLE", "SNAPSHOT"]
 docs:
   - titre: "Refactoring.Guru – Patrons comportementaux"
     url: https://refactoring.guru/fr/design-patterns/behavioral-patterns

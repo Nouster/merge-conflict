@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "SYNTAX",
-    "clue": "Règles d'écriture qui dictent la forme exacte d'un programme ou d'un JSON",
+    "clue": "Une virgule en trop l'enfreint : le JSON reçu par l'API est rejeté (anglais).",
     "fact": "En JavaScript, une seule erreur de syntaxe empêche tout le script de s'exécuter, même sa première ligne.",
     "cells": [
       [
@@ -58,9 +58,9 @@
       "row": 1,
       "col": 1,
       "answer": "PARSE",
-      "clue": "Transformer un texte brut en structure de données exploitable par le programme",
+      "clue": "`JSON.___()` : transformer le texte reçu d'une API en objet.",
       "alt": [
-        "Analyser une chaîne de caractères pour en extraire sa structure"
+        "`URL.___(str)` renvoie `null` si l'adresse est invalide."
       ],
       "fact": "JSON.parse() peut recevoir une fonction « reviver » qui transforme chaque valeur pendant la lecture."
     },
@@ -70,9 +70,9 @@
       "row": 2,
       "col": 5,
       "answer": "SWITCH",
-      "clue": "Instruction qui compare une valeur à plusieurs cas, avec case et default",
+      "clue": "`___ (res.status) { case 404: … }` : aiguiller selon le code HTTP.",
       "alt": [
-        "Alternative à une longue suite de if et else quand on teste une seule valeur"
+        "En ARIA, `role=\"___\"` décrit un interrupteur activé ou désactivé."
       ],
       "fact": "Un switch compare avec ===, donc la chaîne '1' ne correspond pas au cas 1."
     },
@@ -94,9 +94,9 @@
       "row": 4,
       "col": 7,
       "answer": "BREAK",
-      "clue": "Instruction qui quitte immédiatement la boucle ou le « switch » en cours",
+      "clue": "CSS `line-___: anywhere` : autoriser le retour à la ligne n'importe où.",
       "alt": [
-        "Mot-clé qui interrompt une boucle avant la fin de ses tours"
+        "`if (res.ok) ___;` : sortir de la boucle qui retente un appel d'API."
       ],
       "fact": "Sans break, un switch enchaîne aussi sur le cas suivant : c'est le « fallthrough »."
     },
@@ -142,9 +142,9 @@
       "row": 10,
       "col": 7,
       "answer": "CONCAT",
-      "clue": "Assembler bout à bout deux chaînes de texte ou deux tableaux",
+      "clue": "`base.___(path)` : coller un chemin à une URL, mais `new URL()` est plus sûr.",
       "alt": [
-        "Renvoie un nouveau texte ou un nouveau tableau, l'original restant intact"
+        "`all = all.___(page.items);` : cumuler les pages d'une API paginée."
       ],
       "fact": "Sur un tableau, concat renvoie une copie : le tableau d'origine n'est jamais modifié."
     },
@@ -190,9 +190,9 @@
       "row": 14,
       "col": 5,
       "answer": "ITERATOR",
-      "clue": "Objet qui parcourt une collection élément par élément via sa méthode next()",
+      "clue": "`headers.entries()` ne renvoie pas un tableau, mais un ___.",
       "alt": [
-        "Chaque appel à next() renvoie un objet { value, done } et fait avancer le parcours"
+        "Ce que `URLSearchParams` fournit pour parcourir ses paires avec `for…of`."
       ],
       "fact": "Un tableau sait être parcouru avec for...of, mais il n'a pas de méthode next() lui-même."
     },
@@ -226,9 +226,9 @@
       "row": 18,
       "col": 2,
       "answer": "REGEXP",
-      "clue": "Motif de recherche dans un texte, écrit entre barres obliques, comme `/a+/`",
+      "clue": "`new ___('^/users/[0-9]+$')` : un motif qui reconnaît une route d'API.",
       "alt": [
-        "Objet JavaScript qui décrit un motif de texte, utilisable avec test() ou exec()"
+        "`url.match(/id=([0-9]+)/)` : le motif entre barres obliques est un objet ___."
       ],
       "fact": "Un motif mal écrit peut figer un navigateur : c'est le « ReDoS », un retour arrière catastrophique."
     },
@@ -250,9 +250,9 @@
       "row": 0,
       "col": 5,
       "answer": "NESTED",
-      "clue": "Se dit d'une structure placée à l'intérieur d'une autre, sur plusieurs niveaux",
+      "clue": "Qualifie un objet JSON rangé dans un autre, comme dans `user.address.city` (anglais).",
       "alt": [
-        "Une structure imbriquée se lit avec un chemin comme utilisateur.adresse.ville"
+        "`/users/7/orders` : une route « ___ », une ressource sous une autre."
       ],
       "fact": "Dans un JSON imbriqué, une seule accolade oubliée rend tout le document invalide."
     },
@@ -262,9 +262,9 @@
       "row": 0,
       "col": 8,
       "answer": "LITERAL",
-      "clue": "Valeur écrite telle quelle dans le code source, comme 42 ou 'Ada'",
+      "clue": "`/users/${id}` entre accents graves : un « template ___ » pour bâtir une URL.",
       "alt": [
-        "Notation directe d'un objet ou d'un tableau, entre accolades ou crochets"
+        "« Object ___ » : la notation `{}` de JavaScript dont JSON s'est inspiré."
       ],
       "fact": "Une écriture comme {} crée un nouvel objet à chaque exécution, même si elle semble identique."
     },
@@ -274,9 +274,9 @@
       "row": 1,
       "col": 1,
       "answer": "PARSER",
-      "clue": "Programme qui analyse un texte selon une grammaire pour produire une structure",
+      "clue": "`new DOM___()` : l'objet qui transforme une chaîne HTML en document.",
       "alt": [
-        "Composant qui découpe du JSON ou du code en jetons, puis en arbre"
+        "Composant du navigateur qui lit le HTML et construit le DOM."
       ],
       "fact": "Une virgule finale fait échouer JSON.parse, alors que le même objet écrit dans du code JavaScript passe."
     },
@@ -286,9 +286,9 @@
       "row": 4,
       "col": 10,
       "answer": "ARRAY",
-      "clue": "Liste ordonnée d'éléments indexés à partir de zéro, écrite entre crochets",
+      "clue": "Le type JSON noté entre crochets `[ ]` : une liste ordonnée (anglais).",
       "alt": [
-        "Structure à indices numériques, comme ['pomme', 'poire'] en JavaScript"
+        "`await res.___Buffer()` : lire le corps binaire d'une réponse."
       ],
       "fact": "Un tableau JavaScript peut mélanger des nombres, des textes et d'autres tableaux."
     },
@@ -334,9 +334,9 @@
       "row": 10,
       "col": 10,
       "answer": "CONST",
-      "clue": "Mot-clé qui déclare une variable dont la référence ne peut plus être réassignée",
+      "clue": "`___ res = await fetch(url);` : la variable ne sera pas réassignée.",
       "alt": [
-        "Déclaration à privilégier par défaut en JavaScript moderne ; let sert si la valeur change"
+        "`___ API_URL = '/api/v1';` : une adresse de base figée."
       ],
       "fact": "Avec const, un tableau peut encore recevoir des éléments avec push(), car sa référence ne change pas."
     },
@@ -370,9 +370,9 @@
       "row": 11,
       "col": 5,
       "answer": "VARIABLE",
-      "clue": "Nom associé à une valeur stockée en mémoire, qu'on peut lire ou réaffecter",
+      "clue": "`{{baseUrl}}` dans Postman : une ___ à définir pour chaque environnement.",
       "alt": [
-        "Déclarée avec let, var ou const en JavaScript, ou nommée dans un programme"
+        "`:root { --accent: #06f; }` déclare en CSS une ___ réutilisable."
       ],
       "fact": "Lire une variable let avant sa déclaration lève une ReferenceError."
     },
@@ -406,9 +406,9 @@
       "row": 15,
       "col": 3,
       "answer": "ELSE",
-      "clue": "Bloc qui s'exécute quand la condition du if précédent est fausse",
+      "clue": "`if (res.ok) {…} ___ {…}` : le bloc qui traite la réponse en erreur.",
       "alt": [
-        "Mot-clé qui ouvre la branche par défaut d'une condition, après un if"
+        "Gabarit Handlebars : `{{___}}` sert le HTML de repli."
       ],
       "fact": "Un « else if » n'est pas un mot-clé à part : c'est un if placé dans un else."
     },
@@ -418,9 +418,9 @@
       "row": 16,
       "col": 11,
       "answer": "POP",
-      "clue": "Méthode de tableau qui retire et renvoie son dernier élément",
+      "clue": "`addEventListener('___state', …)` : réagir au bouton Retour du navigateur.",
       "alt": [
-        "Opération de pile : on retire le dernier élément ajouté avec push"
+        "`undoStack.___()` reprend le dernier état ajouté avec `push` dans l'éditeur."
       ],
       "fact": "Sur un tableau vide, pop() renvoie undefined sans lever d'erreur."
     }

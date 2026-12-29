@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "REST",
-    "clue": "Sigle du style d'API défini par Roy Fielding dans sa thèse.",
+    "clue": "`@___Controller` : annotation Spring d'une API au style décrit par Roy Fielding.",
     "fact": "Roy Fielding l'a défini dans sa thèse de doctorat, en 2000.",
     "cells": [
       [
@@ -38,9 +38,9 @@
       "row": 1,
       "col": 0,
       "answer": "PAGE",
-      "clue": "Tranche de résultats demandée par numéro et taille, sans charger toute la table",
+      "clue": "`___<User> findAll(Pageable p)` : tranche de résultats Spring Data, avec le total",
       "alt": [
-        "Objet Spring Data qui porte une tranche de résultats et le total disponible"
+        "`___Request.of(0, 20)` : demande à Spring Data les vingt premiers résultats"
       ],
       "fact": "Spring Data peut injecter directement les paramètres de pagination dans une méthode de contrôleur."
     },
@@ -50,9 +50,9 @@
       "row": 2,
       "col": 3,
       "answer": "TIMEOUT",
-      "clue": "Délai maximal accordé à une opération avant qu'elle soit abandonnée",
+      "clue": "`@Transactional(___ = 5)` : Spring annule la transaction trop longue",
       "alt": [
-        "Durée d'attente au-delà de laquelle un appel HTTP est considéré comme raté"
+        "`spring.mvc.async.request-___` : durée au-delà de laquelle Spring abandonne"
       ],
       "fact": "Un client HTTP sans délai configuré peut attendre indéfiniment une réponse qui ne vient jamais."
     },
@@ -62,9 +62,9 @@
       "row": 4,
       "col": 0,
       "answer": "FLAG",
-      "clue": "Interrupteur de configuration qui active une fonctionnalité sans redéployer",
+      "clue": "Booléen lu par `@ConditionalOnProperty` pour activer une fonctionnalité",
       "alt": [
-        "Booléen de configuration qui active une fonctionnalité pour certains utilisateurs"
+        "`app.nouveau-panier.enabled=false` : interrupteur d'une fonction, côté Spring"
       ],
       "fact": "Une simple propriété booléenne dans application.yml suffit souvent à la piloter."
     },
@@ -98,9 +98,9 @@
       "row": 9,
       "col": 0,
       "answer": "SALT",
-      "clue": "Valeur aléatoire ajoutée au mot de passe avant le hachage",
+      "clue": "Valeur aléatoire que `BCryptPasswordEncoder` ajoute avant de hacher",
       "alt": [
-        "Donnée unique par utilisateur : deux mots de passe égaux donnent des hachages différents"
+        "Grâce à lui, deux `encode(\"abc\")` de Spring Security diffèrent"
       ],
       "fact": "BCrypt génère son propre sel et l'intègre dans la chaîne produite."
     },
@@ -110,9 +110,9 @@
       "row": 9,
       "col": 5,
       "answer": "STUB",
-      "clue": "Faux objet qui renvoie des réponses prédéfinies, sans vérifier les appels",
+      "clue": "Doublure Spring réglée par `thenReturn`, sans qu'on vérifie ses appels",
       "alt": [
-        "Doublure simple qui répond toujours la même chose à un appel donné"
+        "`___For(get(\"/prix\"))` : réponse WireMock préparée pour un client Spring"
       ],
       "fact": "Mockito permet de configurer ce comportement avec when(...).thenReturn(...)."
     },
@@ -122,9 +122,9 @@
       "row": 9,
       "col": 10,
       "answer": "SSO",
-      "clue": "Authentification unique : un seul login donne accès à plusieurs applications",
+      "clue": "Avec `oauth2Login()` et Keycloak : un seul login pour toutes les applis Spring",
       "alt": [
-        "Mécanisme où le fournisseur d'identité délivre une session partagée entre services"
+        "Spring Security et un IdP : connecté à une appli, tu l'es déjà aux autres"
       ],
       "fact": "Le protocole OIDC s'appuie souvent sur ce principe pour les applications web."
     },
@@ -134,9 +134,9 @@
       "row": 11,
       "col": 0,
       "answer": "FACTORY",
-      "clue": "Classe ou méthode qui fabrique des objets pour les autres.",
+      "clue": "`Bean___` : interface racine du conteneur Spring, qui fournit les beans",
       "alt": [
-        "`Bean___` : l'interface racine du conteneur, qui fournit les beans à la demande."
+        "`___Bean<T>` : interface Spring d'un bean qui fabrique un autre objet"
       ],
       "fact": "`ApplicationContext` étend `BeanFactory` et ajoute événements, messages et profils."
     },
@@ -146,9 +146,9 @@
       "row": 12,
       "col": 8,
       "answer": "EVENT",
-      "clue": "Objet diffusé à tous les écouteurs intéressés, sans que l'émetteur les connaisse.",
+      "clue": "`@___Listener` : méthode Spring appelée quand on publie l'objet attendu",
       "alt": [
-        "Objet publié dans le conteneur : les `@___Listener` concernés sont appelés."
+        "`Application___Publisher` : diffuse aux écouteurs Spring sans les connaître"
       ],
       "fact": "Par défaut, les écouteurs s'exécutent dans le thread de l'émetteur, l'un après l'autre."
     },
@@ -158,9 +158,9 @@
       "row": 14,
       "col": 0,
       "answer": "LOGIN",
-      "clue": "Étape où l'utilisateur prouve son identité par identifiant et mot de passe.",
+      "clue": "`.form___()` : page d'identification que Spring Security sait générer",
       "alt": [
-        "Spring Security en génère une page par défaut, avant toute configuration."
+        "`.oauth2___()` : se connecter à une application Spring avec Google"
       ],
       "fact": "Spring Security ne limite pas les essais de mot de passe par défaut : c'est à ajouter."
     },
@@ -170,9 +170,9 @@
       "row": 14,
       "col": 6,
       "answer": "REALM",
-      "clue": "Nom de zone protégée présenté dans l'en-tête WWW-Authenticate",
+      "clue": "`httpBasic(b -> b.___Name(\"admin\"))` : nom de la zone protégée en Spring",
       "alt": [
-        "Nom affiché par le navigateur quand il demande un identifiant Basic"
+        "`WWW-Authenticate: Basic ___=\"app\"` : en-tête d'un 401 de Spring Security"
       ],
       "fact": "Le navigateur affiche ce nom dans la fenêtre de saisie du mot de passe."
     },
@@ -206,9 +206,9 @@
       "row": 18,
       "col": 4,
       "answer": "THROTTLE",
-      "clue": "Limiter le nombre de requêtes qu'un client peut envoyer sur une période",
+      "clue": "`Concurrency___Interceptor` : intercepteur Spring qui borne les appels simultanés",
       "alt": [
-        "Brider le débit des appels pour protéger le serveur contre les abus"
+        "Brider le débit des requêtes d'une API Spring, par exemple avec Resilience4j"
       ],
       "fact": "Un dépassement renvoie souvent le code HTTP 429, Too Many Requests."
     },
@@ -230,9 +230,9 @@
       "row": 1,
       "col": 3,
       "answer": "ETAG",
-      "clue": "En-tête HTTP, empreinte d'une ressource permettant de savoir si elle a changé",
+      "clue": "`ResponseEntity.ok().___(\"v42\")` : empreinte qui permettra un 304",
       "alt": [
-        "Valeur renvoyée par le serveur, que le client rend ensuite via If-None-Match"
+        "`Shallow___HeaderFilter` : filtre Spring qui calcule l'empreinte de la réponse"
       ],
       "fact": "Spring fournit un filtre qui calcule cette empreinte à partir du corps de la réponse."
     },
@@ -242,9 +242,9 @@
       "row": 1,
       "col": 7,
       "answer": "CORS",
-      "clue": "Mécanisme par lequel un serveur autorise le navigateur à l'appeler d'une autre origine.",
+      "clue": "Ce qu'autorise `@CrossOrigin` sur un contrôleur : l'appel depuis un autre domaine",
       "alt": [
-        "En-tête `Access-Control-Allow-Origin` : le serveur autorise un autre domaine."
+        "`http.___(withDefaults())` : Spring Security laisse passer la pré-requête"
       ],
       "fact": "Le blocage vient du navigateur : un `curl` n'est jamais bloqué."
     },
@@ -254,9 +254,9 @@
       "row": 1,
       "col": 9,
       "answer": "STARTUP",
-      "clue": "Temps entre le lancement de l'application et sa disponibilité, qu'on cherche à réduire",
+      "clue": "`/actuator/___` : détaille la durée des étapes de lancement de Spring",
       "alt": [
-        "Temps de mise en route d'une application : plus elle a de singletons, plus il est long"
+        "`BufferingApplication___` : enregistre chaque étape du démarrage de Spring Boot"
       ],
       "fact": "`spring.main.lazy-initialization=true` la raccourcit, au prix d'erreurs tardives."
     },
@@ -278,9 +278,9 @@
       "row": 3,
       "col": 11,
       "answer": "HATEOAS",
-      "clue": "Principe REST où la réponse contient les liens vers les actions possibles",
+      "clue": "`spring-boot-starter-___` : ajoute au JSON les liens vers les actions possibles",
       "alt": [
-        "Contrainte REST : les liens du JSON guident le client vers la suite"
+        "Avec `EntityModel` et `linkTo`, Spring applique ce principe REST"
       ],
       "fact": "Le client n'a ainsi pas besoin de connaître à l'avance toutes les URL en dur."
     },
@@ -302,9 +302,9 @@
       "row": 7,
       "col": 6,
       "answer": "RETRY",
-      "clue": "Relancer automatiquement un appel après un échec, selon des essais et un délai",
+      "clue": "`@___able` : Spring relance la méthode après une exception",
       "alt": [
-        "Nouvel essai d'un appel après une erreur transitoire, pour éviter l'échec immédiat"
+        "`___Template` : classe Spring qui réessaie un appel, avec un délai entre les essais"
       ],
       "fact": "Une annotation dédiée de Spring permet de fixer le nombre de tentatives et le délai."
     },
@@ -314,9 +314,9 @@
       "row": 9,
       "col": 2,
       "answer": "LOCK",
-      "clue": "Verrou posé sur une ligne pour éviter les modifications concurrentes",
+      "clue": "`@___(PESSIMISTIC_WRITE)` : Spring Data JPA bloque les lignes lues",
       "alt": [
-        "Mécanisme qui empêche deux transactions de modifier la même donnée en même temps"
+        "`@Scheduler___` : ShedLock évite qu'une tâche Spring tourne sur deux instances"
       ],
       "fact": "Côté base, le verrou pessimiste est posé dès la lecture avec la clause FOR UPDATE."
     },
@@ -326,9 +326,9 @@
       "row": 9,
       "col": 10,
       "answer": "SIZE",
-      "clue": "Paramètre de requête qui fixe le nombre d'éléments par page demandée",
+      "clue": "`?page=0&___=20` : paramètre que `Pageable` lit pour la taille d'une tranche",
       "alt": [
-        "Taille de la tranche demandée, à combiner avec le numéro de page"
+        "`spring.data.web.pageable.default-page-___` : éléments renvoyés sans précision"
       ],
       "fact": "Par défaut, Spring Data renvoie 20 éléments si ce paramètre est absent."
     },
@@ -350,9 +350,9 @@
       "row": 10,
       "col": 4,
       "answer": "NOCONTENT",
-      "clue": "Statut HTTP 204 : la requête a réussi et la réponse n'a pas de corps",
+      "clue": "`ResponseEntity.___().build()` : le 204 après une suppression, pas un 200",
       "alt": [
-        "Réponse réussie sans contenu, souvent renvoyée après une suppression"
+        "Réponse 204 d'un `@DeleteMapping` Spring qui réussit sans renvoyer de corps"
       ],
       "fact": "Spring expose cette valeur via HttpStatus.NO_CONTENT."
     },
@@ -362,11 +362,11 @@
       "row": 11,
       "col": 0,
       "answer": "FAILSAFE",
-      "clue": "Principe de conception qui garantit un comportement sûr en cas de panne",
+      "clue": "`maven-___-plugin` : lance les tests d'intégration `*IT` de Spring",
       "alt": [
-        "Conception où une panne laisse le système dans un état sûr, sans danger"
+        "Lance les `*IT` de Spring, mais ne fait échouer Maven qu'à `verify`"
       ],
-      "fact": "Resilience4j propose des fallbacks, une des formes de ce principe."
+      "fact": "Surefire lance les tests unitaires ; Failsafe laisse le nettoyage se faire avant d'échouer."
     },
     {
       "number": 21,
@@ -398,9 +398,9 @@
       "row": 14,
       "col": 2,
       "answer": "GRANT",
-      "clue": "Terme OAuth2 : flux par lequel un client obtient un jeton d'accès",
+      "clue": "`authorization-___-type` : propriété Spring qui choisit le scénario OAuth2",
       "alt": [
-        "Mot-clé qui désigne le scénario, comme authorization_code ou client_credentials"
+        "`Authorization___Type` : classe Spring Security, comme `CLIENT_CREDENTIALS`"
       ],
       "fact": "Le flux client_credentials n'a pas d'utilisateur humain : seule l'application s'authentifie."
     },

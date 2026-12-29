@@ -1,8 +1,8 @@
 ---
 mot: CODE
 titre: "Code"
-niveau: 1
-voir_aussi: [TAG, BADGE, DEBUG]
+niveau: 3
+voir_aussi: [TAG, BADGE]
 docs:
   - titre: "Documentation Git – Code source"
     url: https://git-scm.com/book/en/v2

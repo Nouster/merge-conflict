@@ -2,7 +2,7 @@
 mot: POSTGRES
 titre: POSTGRES
 niveau: 1
-voir_aussi: [PSQL, SERIAL, ORACLE]
+voir_aussi: [SERIAL, ORACLE]
 docs:
   - titre: Documentation PostgreSQL
     url: https://www.postgresql.org/docs/current/

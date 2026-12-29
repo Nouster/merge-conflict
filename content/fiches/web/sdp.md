@@ -2,7 +2,7 @@
 mot: SDP
 titre: "SDP : description de session"
 niveau: 3
-voir_aussi: [ANSWER, CANDIDATE]
+voir_aussi: [CANDIDATE]
 docs:
   - titre: "MDN – Glossaire : SDP"
     url: https://developer.mozilla.org/en-US/docs/Glossary/SDP

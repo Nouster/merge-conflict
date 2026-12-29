@@ -86,9 +86,9 @@
       "row": 3,
       "col": 10,
       "answer": "USB",
-      "clue": "Sigle de la prise universelle, aussi celle des clés de stockage.",
+      "clue": "Prise des clés piégées laissées sur un parking, qui infectent le poste branché.",
       "alt": [
-        "___ stick : support amovible qui peut transporter un programme malveillant."
+        "« ___ drop attack » : abandonner un support piégé pour qu'un curieux le branche."
       ],
       "fact": "Stuxnet aurait atteint des installations isolées grâce à des clés de stockage."
     },
@@ -206,9 +206,9 @@
       "row": 13,
       "col": 4,
       "answer": "NETWORK",
-      "clue": "Ensemble de machines reliées qui peuvent communiquer.",
+      "clue": "Ce qu'un pare-feu filtre et qu'on segmente pour freiner un attaquant (en anglais).",
       "alt": [
-        "Un ver s'y propage de poste en poste."
+        "Un ver s'y propage de poste en poste, sans aucun clic (anglais)."
       ],
       "fact": "Séparer en zones limite la propagation d'une infection."
     },
@@ -266,9 +266,9 @@
       "row": 18,
       "col": 1,
       "answer": "DOMAIN",
-      "clue": "Nom réservé auprès d'un bureau d'enregistrement pour un site.",
+      "clue": "Un escroc en achète un presque identique au tien : c'est du typosquatting (anglais).",
       "alt": [
-        "Ce que le DNS traduit en adresse IP."
+        "Le groupe « ___ Admins » de Windows contrôle tous les postes : cible des pirates."
       ],
       "fact": "Des escrocs en réservent qui ne diffèrent que d'un tiret du vrai."
     },
@@ -374,11 +374,11 @@
       "row": 8,
       "col": 5,
       "answer": "DEVICE",
-      "clue": "Appareil : téléphone, ordinateur ou tablette.",
+      "clue": "« ___ code phishing » : faire valider par la victime la connexion de l'attaquant.",
       "alt": [
-        "« New ___ signed in » : une alerte à vérifier de près."
+        "« ___ trust » : en Zero Trust, l’appareil doit être géré, chiffré et à jour."
       ],
-      "fact": "Beaucoup de services préviennent quand une connexion vient d'un matériel inconnu."
+      "fact": "Dans cette attaque, la victime saisit le code sur le vrai site : l'adresse paraît sûre."
     },
     {
       "number": 18,

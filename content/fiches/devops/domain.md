@@ -2,7 +2,7 @@
 mot: DOMAIN
 titre: "Nom de domaine"
 niveau: 1
-voir_aussi: [SSH, HEALTH]
+voir_aussi: [SSH]
 docs:
   - titre: "MDN – Nom de domaine"
     url: https://developer.mozilla.org/en-US/docs/Glossary/Domain_name

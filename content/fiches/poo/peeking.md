@@ -2,7 +2,7 @@
 mot: PEEKING
 titre: "Observer un flux (peek)"
 niveau: 3
-voir_aussi: [STREAM, DEBUG]
+voir_aussi: [STREAM]
 docs:
   - titre: "The Java Tutorials – Strings"
     url: https://docs.oracle.com/javase/tutorial/java/data/strings.html

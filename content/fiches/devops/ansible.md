@@ -2,7 +2,7 @@
 mot: ANSIBLE
 titre: "Ansible"
 niveau: 3
-voir_aussi: [DORA, PROGRESSIVE, SONARQUBE]
+voir_aussi: [DORA, PROGRESSIVE]
 docs:
   - titre: "docs.ansible.com – Ansible"
     url: https://docs.ansible.com/

@@ -2,7 +2,7 @@
 mot: "ASSET"
 titre: "Fichier de release"
 niveau: 2
-voir_aussi: [PRERELEASE, SBOM]
+voir_aussi: [PRERELEASE]
 docs:
   - titre: "Documentation GitHub – Fichier de release"
     url: https://cli.github.com/manual/gh_release_upload

@@ -2,7 +2,7 @@
 mot: STALE
 titre: "Réponse périmée"
 niveau: 3
-voir_aussi: [REVALIDATE, PURGE]
+voir_aussi: [PURGE]
 docs:
   - titre: "MDN – Cache-Control"
     url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control

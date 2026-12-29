@@ -2,7 +2,7 @@
 mot: "THREAD"
 titre: "Fil de discussion"
 niveau: 1
-voir_aussi: [COMMENT, RESOLVE]
+voir_aussi: [COMMENT]
 docs:
   - titre: "Documentation GitLab – Fil de discussion"
     url: https://docs.gitlab.com/user/discussions/

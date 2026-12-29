@@ -2,7 +2,7 @@
 mot: NORMALIZATION
 titre: NORMALIZATION
 niveau: 3
-voir_aussi: [DUPLICATE, MODEL, DESIGN]
+voir_aussi: [MODEL, DESIGN]
 docs:
   - titre: Wikipédia – Normalisation de base de données
     url: https://en.wikipedia.org/wiki/Database_normalization

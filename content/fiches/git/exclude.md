@@ -2,7 +2,7 @@
 mot: "EXCLUDE"
 titre: "Exclusions locales"
 niveau: 2
-voir_aussi: [GLOB, USER]
+voir_aussi: [GLOB]
 docs:
   - titre: "Documentation Git – Exclusions locales"
     url: https://git-scm.com/docs/gitignore

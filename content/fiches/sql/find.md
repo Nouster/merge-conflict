@@ -2,7 +2,7 @@
 mot: FIND
 titre: Find (MongoDB)
 niveau: 3
-voir_aussi: [CRUD, JSON, NOSQL]
+voir_aussi: [JSON, NOSQL]
 docs:
   - titre: Documentation MongoDB – db.collection.find()
     url: https://www.mongodb.com/docs/manual/reference/method/db.collection.find/

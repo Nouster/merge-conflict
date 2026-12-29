@@ -2,7 +2,7 @@
 mot: PARAM
 titre: "@param"
 niveau: 2
-voir_aussi: [JAVADOC, PARAMETER]
+voir_aussi: [PARAMETER]
 docs:
   - titre: "JLS – Lexical Structure"
     url: https://docs.oracle.com/javase/specs/jls/se21/html/jls-3.html

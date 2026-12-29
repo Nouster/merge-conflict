@@ -218,9 +218,9 @@
       "row": 15,
       "col": 3,
       "answer": "COMPILER",
-      "clue": "Nom anglais de l'outil qui traduit le source ; l'image finale s'en passe.",
+      "clue": "L'étape `builder` d'un build multi-étapes le contient ; l'image livrée, non.",
       "alt": [
-        "L'étape `builder` le contient, l'image livrée non."
+        "Nom anglais de `javac` ; une image JRE de production ne l'embarque pas."
       ],
       "fact": "Un binaire Go peut partir dans une image presque vide."
     },
@@ -386,9 +386,9 @@
       "row": 9,
       "col": 9,
       "answer": "SSL",
-      "clue": "Nom historique encore porté par des options : le protocole réel est TLS.",
+      "clue": "Sigle des directives `____protocols` de Nginx, qui activent pourtant TLS.",
       "alt": [
-        "« ___ Labs » : le site de Qualys qui note la configuration TLS d'un serveur."
+        "`http.___Verify=false` en CI : le réglage Git dangereux à ne jamais laisser."
       ],
       "fact": "SSL 3.0 a été retiré en 2015."
     },

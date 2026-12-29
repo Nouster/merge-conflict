@@ -54,9 +54,9 @@
       "row": 0,
       "col": 0,
       "answer": "CLOSE",
-      "clue": "Action de terminer une session ou un flux pour libérer ses ressources",
+      "clue": "`context.___()` : arrête un `ApplicationContext` et détruit ses beans",
       "alt": [
-        "Libération explicite d'une ressource en fin d'usage, idéalement via try-with-resources"
+        "`destroyMethod = \"___\"` : méthode appelée à l'arrêt pour libérer un bean Spring"
       ],
       "fact": "Un bloc try-with-resources appelle automatiquement cette méthode à la fin."
     },
@@ -66,9 +66,9 @@
       "row": 1,
       "col": 8,
       "answer": "HTML",
-      "clue": "Langage de balisage qui décrit la structure d'une page web",
+      "clue": "Ce que Thymeleaf produit côté serveur Spring à partir de `templates/`",
       "alt": [
-        "Format texte des pages web, à échapper pour éviter les injections"
+        "Format d'une vue `@Controller`, à l'inverse du JSON d'un `@RestController`"
       ],
       "fact": "Un navigateur interprète les balises : un texte utilisateur doit donc être échappé."
     },
@@ -78,9 +78,9 @@
       "row": 2,
       "col": 3,
       "answer": "BCRYPT",
-      "clue": "Hachage de mots de passe de 1999, dérivé de Blowfish, avec un coût réglable",
+      "clue": "`___PasswordEncoder` : hachage Spring au coût réglable, préfixe `$2a$`",
       "alt": [
-        "Fonction lente fondée sur Blowfish, aux hachages commençant souvent par `$2a$`"
+        "`{___}$2a$10$...` : format par défaut du `DelegatingPasswordEncoder`"
       ],
       "fact": "Spring Security fournit un encodeur dédié à cet algorithme, avec un facteur de coût."
     },
@@ -90,9 +90,9 @@
       "row": 3,
       "col": 10,
       "answer": "XSS",
-      "clue": "Faille où un script malveillant est injecté dans une page vue par d'autres",
+      "clue": "Faille que Thymeleaf prévient avec `th:text` en échappant les scripts",
       "alt": [
-        "Injection de code côté navigateur, qui s'exécute dans le contexte du site"
+        "Avec `th:utext`, le script saisi par un visiteur s'exécute : quelle faille ?"
       ],
       "fact": "Thymeleaf échappe par défaut les expressions th:text, ce qui limite ce risque."
     },
@@ -114,9 +114,9 @@
       "row": 5,
       "col": 3,
       "answer": "DENY",
-      "clue": "Refuser explicitement un accès, quel que soit l'utilisateur, à l'inverse de permettre",
+      "clue": "`.anyRequest().___All()` : Spring Security ferme la porte à tout le monde",
       "alt": [
-        "Règle qui bloque l'accès, par opposition à permitAll ou authenticated"
+        "`X-Frame-Options: ___` : valeur envoyée par défaut par Spring Security"
       ],
       "fact": "Une bonne pratique est de refuser par défaut, puis d'ouvrir les seules routes utiles."
     },
@@ -138,9 +138,9 @@
       "row": 7,
       "col": 0,
       "answer": "NULL",
-      "clue": "Absence de valeur dans une colonne SQL, distincte d'une chaîne vide",
+      "clue": "`@Not___` : Spring exige la présence du champ, même s'il peut être vide",
       "alt": [
-        "Valeur marquant l'absence d'objet, qui doit être testée avant usage"
+        "`@Column(___able = false)` : la colonne JPA refuse l'absence de valeur"
       ],
       "fact": "En SQL, comparer une absence avec le signe égal ne renvoie jamais vrai."
     },
@@ -150,9 +150,9 @@
       "row": 7,
       "col": 7,
       "answer": "COOKIE",
-      "clue": "Petit fichier texte stocké par le navigateur et renvoyé à chaque requête",
+      "clue": "`@___Value(\"theme\")` : Spring lit une valeur renvoyée par le navigateur",
       "alt": [
-        "Mécanisme qui conserve un identifiant de session côté navigateur"
+        "`server.servlet.session.___.http-only` : protège l'identifiant de session"
       ],
       "fact": "L'attribut HttpOnly empêche le JavaScript de la page de lire ce petit fichier."
     },
@@ -162,9 +162,9 @@
       "row": 9,
       "col": 5,
       "answer": "IDP",
-      "clue": "Service qui authentifie l'utilisateur et délivre son identité aux applications",
+      "clue": "Keycloak vu d'une appli Spring : le service d'`issuer-uri` qui authentifie",
       "alt": [
-        "Fournisseur d'identité, comme Keycloak ou Google, vers lequel on délègue le login"
+        "En SAML, l'« asserting party » de Spring Security porte ce sigle courant"
       ],
       "fact": "OpenID Connect permet à l'application de faire confiance à ce service d'identité."
     },
@@ -174,9 +174,9 @@
       "row": 10,
       "col": 1,
       "answer": "ARGON",
-      "clue": "Algorithme de hachage de mots de passe vainqueur du concours de hachage en 2015",
+      "clue": "`___2PasswordEncoder` : hachage Spring primé en 2015, coûteux en mémoire",
       "alt": [
-        "Fonction résistante aux attaques GPU, recommandée par l'OWASP avec un coût mémoire"
+        "`{___2}` : préfixe Spring d'un hachage qui résiste aux GPU par la mémoire"
       ],
       "fact": "Spring Security propose un encodeur dédié à cet algorithme, qui demande une bibliothèque externe."
     },
@@ -186,9 +186,9 @@
       "row": 10,
       "col": 7,
       "answer": "EXPIRY",
-      "clue": "Date au-delà de laquelle un jeton ou une session n'est plus valable",
+      "clue": "Interface Caffeine qui donne à chaque entrée d'un cache Spring sa durée de vie",
       "alt": [
-        "Durée de validité après laquelle le jeton est refusé et doit être renouvelé"
+        "`Jwt.getExpiresAt()` : Spring refuse le jeton passé cette échéance"
       ],
       "fact": "Un jeton d'accès court limite le risque s'il est volé."
     },
@@ -198,9 +198,9 @@
       "row": 11,
       "col": 5,
       "answer": "TLS",
-      "clue": "Protocole de chiffrement qui succède à SSL pour sécuriser les échanges réseau",
+      "clue": "`server.ssl.enabled-protocols=___v1.3` : successeur de SSL exigé par Spring",
       "alt": [
-        "Successeur de SSL : chiffre les échanges et authentifie le serveur, sous HTTP"
+        "`server.ssl.client-auth=need` : Spring exige un certificat, en ___ mutuel"
       ],
       "fact": "Le certificat présenté au client prouve l'identité du serveur."
     },
@@ -222,9 +222,9 @@
       "row": 14,
       "col": 2,
       "answer": "OAUTH",
-      "clue": "Protocole d'autorisation : une appli accède aux ressources sans voir le mot de passe",
+      "clue": "`.___2Login()` : accès délégué sans confier son mot de passe à l'appli",
       "alt": [
-        "Standard où le fournisseur délivre un jeton d'accès à la place du mot de passe"
+        "`spring.security.___2.client` : réglages pour obtenir des jetons d'accès"
       ],
       "fact": "La version 2 du standard reste celle que Spring Security implémente aujourd'hui."
     },
@@ -294,9 +294,9 @@
       "row": 1,
       "col": 8,
       "answer": "HTTPS",
-      "clue": "Protocole web chiffré, reconnaissable au cadenas affiché par le navigateur",
+      "clue": "Ce que sert Spring Boot une fois `server.ssl.key-store` configuré",
       "alt": [
-        "Protocole du web sécurisé, qui chiffre les échanges avec un certificat du serveur"
+        "`requiresSecure()` : Spring Security impose alors ce protocole chiffré"
       ],
       "fact": "Spring Boot le configure via les propriétés server.ssl, avec un magasin de certificats."
     },
@@ -306,11 +306,11 @@
       "row": 1,
       "col": 10,
       "answer": "MAX",
-      "clue": "Fonction SQL qui renvoie la plus grande valeur d'une colonne",
+      "clue": "`@___(100)` : Spring refuse une valeur au-delà de la borne dans un DTO",
       "alt": [
-        "Agrégat SQL qui ignore les NULL et renvoie la valeur la plus haute"
+        "`spring.data.web.pageable.___-page-size` : plafond du paramètre `size`"
       ],
-      "fact": "Ce type de fonction s'utilise souvent avec GROUP BY pour résumer des lignes."
+      "fact": "En SQL, `MAX` renvoie la plus grande valeur d'une colonne ; `@Query` permet de l'appeler."
     },
     {
       "number": 8,
@@ -330,11 +330,11 @@
       "row": 5,
       "col": 9,
       "answer": "LOOKUP",
-      "clue": "Accès direct à une entrée par sa clé, à distinguer d'une recherche plein texte",
+      "clue": "`@___` : Spring redéfinit la méthode pour fournir un bean neuf à chaque appel",
       "alt": [
-        "Action de retrouver une entrée à partir d'un identifiant, sans parcourir tout"
+        "`JndiTemplate.___(\"jdbc/db\")` : Spring retrouve une ressource par son nom"
       ],
-      "fact": "Un index sur la colonne de recherche accélère ce type d'opération."
+      "fact": "`@Lookup` permet à un singleton d'obtenir une nouvelle instance d'un bean prototype."
     },
     {
       "number": 13,
@@ -342,9 +342,9 @@
       "row": 6,
       "col": 7,
       "answer": "SCOPES",
-      "clue": "Liste de permissions demandées au serveur d'autorisation, comme openid ou profile",
+      "clue": "`ClientRegistration.get___()` : permissions demandées, comme openid, profile",
       "alt": [
-        "Périmètres d'accès, comme read ou write, attachés au jeton"
+        "Claim `scp` d'un JWT : Spring en tire les autorités, comme read et write"
       ],
       "fact": "Le consentement de l'utilisateur porte généralement sur les périmètres demandés."
     },
@@ -390,9 +390,9 @@
       "row": 12,
       "col": 9,
       "answer": "FIXTURE",
-      "clue": "Jeu de données de départ monté avant chaque test pour qu'il parte d'un état connu.",
+      "clue": "Jeu de données qu'un `@Sql` charge avant chaque test Spring",
       "alt": [
-        "`@BeforeEach` prépare cette base commune avant chaque test."
+        "Ce que `@BeforeEach` monte avec `saveAll` pour partir d'un état connu"
       ],
       "fact": "Une base partagée et modifiée entre tests donne des échecs qui dépendent de l'ordre."
     },
@@ -402,9 +402,9 @@
       "row": 12,
       "col": 11,
       "answer": "LOGGER",
-      "clue": "Objet qui écrit les messages du programme avec un niveau : INFO, WARN, ERROR…",
+      "clue": "Objet SLF4J, un par classe Spring, sur lequel on appelle `info` ou `warn`",
       "alt": [
-        "`log.info(\"Commande {} reçue\", id)` : `log` est de ce type."
+        "`/actuator/___s` : change à chaud la verbosité de chaque classe"
       ],
       "fact": "Préfère-le à `System.out.println` : on filtre par niveau, on horodate, on envoie vers un fichier."
     },
@@ -414,9 +414,9 @@
       "row": 14,
       "col": 0,
       "answer": "LDAP",
-      "clue": "Protocole d'annuaire qui stocke et interroge les utilisateurs d'une entreprise",
+      "clue": "`spring.___.urls` : adresse de l'annuaire d'entreprise que Spring interroge",
       "alt": [
-        "Annuaire hiérarchique interrogé par Spring Security pour vérifier un login"
+        "`___Template` : classe Spring pour chercher les comptes dans un annuaire"
       ],
       "fact": "Il s'appelle Lightweight Directory Access Protocol en version complète."
     },
@@ -426,9 +426,9 @@
       "row": 14,
       "col": 6,
       "answer": "HASH",
-      "clue": "Empreinte de taille fixe calculée à partir d'une donnée, à sens unique",
+      "clue": "Ce que `PasswordEncoder.encode` fait stocker : une empreinte à sens unique",
       "alt": [
-        "Résultat d'une fonction qui ne permet pas de retrouver la donnée d'origine"
+        "`opsFor___()` : avec `RedisTemplate`, des champs et valeurs sous une clé"
       ],
       "fact": "Deux données différentes peuvent, rarement, produire la même empreinte : c'est une collision."
     }

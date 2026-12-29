@@ -4,16 +4,12 @@
   "title": "Collections",
   "branch": "feat/ranger",
   "seed": 2,
-  "mystery": {
-    "answer": "ENCAPSULATION",
-    "clue": "Une `ArrayList` cache son tableau interne : on passe par `add` et `get`.",
-    "fact": "Un objet qui expose ses attributs ne peut plus changer sa structure interne sans casser ses utilisateurs."
-  },
+  "mystery": {"answer": "ENCAPSULATION", "clue": "Une `ArrayList` cache son tableau interne : on passe par `add` et `get`.", "fact": "Un objet qui expose ses attributs ne peut plus changer sa structure interne sans casser ses utilisateurs."},
   "words": [
     {"answer": "HASHMAP", "clue": "Table clé-valeur sans ordre garanti, à accès très rapide.", "alt": ["`new ___<String,Integer>()` : aucun ordre de parcours garanti."], "fact": "Elle accepte une clé `null`, pas `TreeMap`."},
     {"answer": "POP", "clue": "Contrairement à `peek`, il enlève l'élément qu'il renvoie.", "alt": ["Il dépile."], "fact": "`Deque` remplace avantageusement l'ancienne classe `Stack`."},
     {"answer": "WIDENING", "clue": "Conversion sûre vers un type plus grand, sans cast (mot anglais).", "alt": ["`long x = 5;` : un ___."], "fact": "De `long` vers `float`, il peut pourtant perdre de la précision."},
-    {"answer": "PARAM", "clue": "Étiquette Javadoc qui décrit un argument (abréviation).", "alt": ["`@___ montant la somme à verser`"], "fact": "Elle documente le nom déclaré, pas la valeur passée."},
+    {"answer": "PARAM", "clue": "Tag Javadoc qui documente un argument de méthode, à distinguer de `@return`.", "alt": ["`@___ montant la somme à verser`"], "fact": "Elle documente le nom déclaré, pas la valeur passée."},
     {"answer": "MUTATOR", "clue": "Méthode qui modifie l'état de l'objet (mot anglais savant du setter).", "alt": ["Un objet immuable n'en a aucun."], "fact": "Contrairement à l'accesseur, il change quelque chose."},
     {"answer": "PROTECTED", "clue": "Plus ouvert que le paquet : les filles d'un autre paquet y ont accès.", "alt": ["`___ void calculer()`"], "fact": "Il engage envers toutes les futures sous-classes."},
     {"answer": "ASSIGN", "clue": "`x += 1` le fait aussi : mettre une valeur dans une variable (anglais).", "alt": ["`=` sert à cela, tandis que `==` compare."], "fact": "Une variable `final` ne l'accepte qu'une fois."},
@@ -21,7 +17,7 @@
     {"answer": "ITEM", "clue": "Un élément quelconque d'une collection (mot anglais court).", "alt": ["Un élément quelconque du panier, en anglais : un ___."], "fact": "Ce nom vague mérite souvent d'être précisé."},
     {"answer": "CHILD", "clue": "Contraire du parent dans une hiérarchie (mot anglais).", "alt": ["`class B extends A` : B est le ___ de A (mot anglais)."], "fact": "Il doit pouvoir être utilisé partout où le parent est attendu."},
     {"answer": "COMPARABLE", "clue": "Interface qui donne à un objet son ordre naturel.", "alt": ["`class Joueur implements ___<Joueur>` : un ordre naturel."], "fact": "`compareTo` doit rester cohérent avec `equals`."},
-    {"answer": "COMMENT", "clue": "Il explique une intention que le code ne dit pas (mot anglais).", "alt": ["`// pourquoi ce délai`"], "fact": "Un mauvais nom se corrige mieux qu'il ne s'explique."},
+    {"answer": "COMMENT", "clue": "Dans du Java, il dit pourquoi ; la Javadoc `/** */` en est une forme (anglais).", "alt": ["`// pourquoi ce délai` : une ligne que `javac` ignore."], "fact": "Un mauvais nom se corrige mieux qu'il ne s'explique."},
     {"answer": "HEAP", "clue": "Zone mémoire où vivent les objets (mot anglais).", "alt": ["`-Xmx2g` en fixe la taille maximale."], "fact": "La pile garde les références, lui les objets."},
     {"answer": "CLONE", "clue": "Méthode héritée d'`Object` qui copie un objet.", "alt": ["`int[] b = a.___();`"], "fact": "La copie est superficielle : les objets internes restent partagés."},
     {"answer": "QUEUE", "clue": "Interface d'une file : premier entré, premier sorti.", "alt": ["Interface de `ArrayDeque` pour l'ordre premier entré, premier sorti."], "fact": "`offer` et `poll` évitent les exceptions."},

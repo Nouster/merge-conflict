@@ -2,7 +2,7 @@
 mot: CLIENT
 titre: CLIENT
 niveau: 1
-voir_aussi: [DRIVER, SERVER]
+voir_aussi: [DRIVER]
 docs:
   - titre: Documentation SQLite – Interface en ligne de commande
     url: https://www.sqlite.org/cli.html

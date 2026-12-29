@@ -4,268 +4,40 @@
   "title": "GitOps et mots d'experts",
   "branch": "ci/livraison",
   "seed": 1,
-  "mystery": {
-    "answer": "GITOPS",
-    "clue": "Le dépôt est la seule source de vérité : un merge déploie, un revert annule.",
-    "fact": "Un contrôleur compare sans cesse le dépôt et la réalité, et rapproche la réalité du dépôt."
-  },
+  "mystery": {"answer": "GITOPS", "clue": "Le dépôt est la seule source de vérité : un merge déploie, un revert annule.", "fact": "Un contrôleur compare sans cesse le dépôt et la réalité, et rapproche la réalité du dépôt."},
   "words": [
-    {
-      "answer": "PYTHON",
-      "clue": "Langage que les machines Linux gérées par Ansible doivent avoir installé.",
-      "alt": [
-        "Sur un serveur nu, `gather_facts` échoue : cet interpréteur manque."
-      ],
-      "fact": "Le module `raw` fonctionne sans lui : on s'en sert justement pour l'installer."
-    },
-    {
-      "answer": "DRYRUN",
-      "clue": "`ansible-playbook site.yml --check` : tout simuler, rien modifier.",
-      "alt": [
-        "Répétition à blanc : annoncer les changements sans les appliquer."
-      ],
-      "fact": "Un module qui ne gère pas le mode check est simplement ignoré : la simulation reste partielle."
-    },
-    {
-      "answer": "FIND",
-      "clue": "`ansible.builtin.___:` avec `paths` et `age: 7d` : lister les vieux fichiers.",
-      "alt": [
-        "Module Ansible qui recherche des fichiers selon leur âge, leur taille ou leur nom."
-      ],
-      "fact": "Il ne supprime rien : on boucle ensuite sur `files` avec le module `file`."
-    },
-    {
-      "answer": "IPSEC",
-      "clue": "`type = \"___.1\"` sur une connexion VPN AWS : la suite qui chiffre les tunnels.",
-      "alt": [
-        "Protocole qui chiffre et authentifie les paquets IP d'un tunnel VPN site à site."
-      ],
-      "fact": "AWS fournit deux tunnels par connexion VPN : n'en configurer qu'un expose à une coupure."
-    },
-    {
-      "answer": "OVERLAY",
-      "clue": "Kustomize : `kustomize build` assemble la base et l'___ de production.",
-      "alt": [
-        "Surcouche Kustomize qui retouche quelques valeurs d'une base commune."
-      ],
-      "fact": "La base ne sait rien de ses surcouches : on les ajoute sans la toucher."
-    },
-    {
-      "answer": "PREPARE",
-      "clue": "`molecule ___` : joue `___.yml` pour mettre l'instance dans l'état de départ.",
-      "alt": [
-        "Étape Molecule qui installe les prérequis de test, avant `converge`."
-      ],
-      "fact": "Ce qu'on y installe ne fait pas partie du rôle : un prérequis oublié peut ainsi passer inaperçu."
-    },
-    {
-      "answer": "DECRYPT",
-      "clue": "`ansible-vault ___ secrets.yml` : remettre le fichier en clair.",
-      "alt": [
-        "Action de Vault inverse du chiffrement, à ne pas confondre avec `view`."
-      ],
-      "fact": "Pour lire ou modifier, préférer `view` ou `edit` : aucun secret en clair ne reste sur le disque."
-    },
-    {
-      "answer": "RELECTURE",
-      "clue": "`- destroy` repéré dans la pull request : cette étape humaine a évité la casse.",
-      "alt": [
-        "Avant la fusion, un pair parcourt le diff et le plan : comment nomme-t-on cette étape ?"
-      ],
-      "fact": "Un plan court et lisible se relit mieux qu'un énorme diff."
-    },
-    {
-      "answer": "PROMPT",
-      "clue": "`vars____:` : demander une valeur à l'utilisateur au lancement du playbook.",
-      "alt": [
-        "Invite à l'écran qui attend une saisie avant de continuer."
-      ],
-      "fact": "La saisie est masquée par défaut : il faut `private: false` pour la voir."
-    },
-    {
-      "answer": "LOG",
-      "clue": "`____path` dans `ansible.cfg` : fichier où garder la trace des exécutions.",
-      "alt": [
-        "Journal où un programme écrit ses événements, ligne après ligne."
-      ],
-      "fact": "Ansible n'en écrit aucun par défaut. `no_log: true` évite d'y laisser des secrets."
-    },
-    {
-      "answer": "RULEBOOK",
-      "clue": "Fichier YAML d'Event-Driven Ansible : des sources, des conditions, des actions.",
-      "alt": [
-        "`ansible-___ -r alertes.yml -i hosts.yml` : réagir aux événements."
-      ],
-      "fact": "Contrairement à un playbook, il reste à l'écoute et ne s'arrête pas après une passe."
-    },
-    {
-      "answer": "GUARDRAIL",
-      "clue": "En anglais, garde-fou préventif posé sur les comptes d'une organisation cloud.",
-      "alt": [
-        "Terme anglais d'AWS Control Tower pour une règle qui encadre tous les comptes."
-      ],
-      "fact": "Un garde-fou préventif bloque l'action ; un détectif se contente de signaler l'écart."
-    },
-    {
-      "answer": "SYNTH",
-      "clue": "`cdk ___` : produire le template CloudFormation à partir du code.",
-      "alt": [
-        "Commande CDK qui traduit les constructs en template, sans rien déployer."
-      ],
-      "fact": "Lire le template produit aide à comprendre ce que les constructs créent vraiment."
-    },
-    {
-      "answer": "OMIT",
-      "clue": "`mode: \"{{ item.mode | default(___) }}\"` : ne pas passer le paramètre s'il manque.",
-      "alt": [
-        "Variable spéciale d'Ansible qui retire un paramètre facultatif d'un module."
-      ],
-      "fact": "Avec `default('')`, le module recevrait une chaîne vide et la prendrait pour une vraie valeur."
-    },
-    {
-      "answer": "PTY",
-      "clue": "Sigle du pseudo-terminal que SSH alloue avec `ssh -t`.",
-      "alt": [
-        "Sigle du terminal virtuel derrière `/dev/pts/0`, où P veut dire « pseudo »."
-      ],
-      "fact": "Le pipelining d'Ansible peut échouer si `sudo` exige un terminal (`requiretty`)."
-    },
-    {
-      "answer": "GENERATE",
-      "clue": "`___ \"provider\" {` : bloc Terragrunt qui écrit un fichier dans le module.",
-      "alt": [
-        "Bloc de `terragrunt.hcl` qui fabrique un `.tf` avant de lancer Terraform."
-      ],
-      "fact": "Il évite de recopier la même configuration de provider dans chaque module."
-    },
-    {
-      "answer": "SPOT",
-      "clue": "Instance AWS à prix cassé, reprise avec deux minutes de préavis.",
-      "alt": [
-        "`market_type = \"___\"` : payer moins cher en acceptant l'interruption."
-      ],
-      "fact": "Idéale pour des tâches relançables, risquée pour une base de données unique."
-    },
-    {
-      "answer": "METRICS",
-      "clue": "Argo CD les expose sur `/___`, où Prometheus vient les lire.",
-      "alt": [
-        "En anglais, mesures chiffrées d'un service, collectées pour la supervision."
-      ],
-      "fact": "Prometheus vient les chercher à intervalle régulier : c'est un modèle pull."
-    },
-    {
-      "answer": "AUTOMERGE",
-      "clue": "Renovate fusionne seul une mise à jour mineure de provider si les tests passent.",
-      "alt": [
-        "Fusion automatique d'une pull request dès que les contrôles sont verts."
-      ],
-      "fact": "On la réserve aux changements à faible risque, comme un correctif de version."
-    },
-    {
-      "answer": "ANYCAST",
-      "clue": "Une même adresse IP annoncée depuis plusieurs lieux : le plus proche répond.",
-      "alt": [
-        "Routage où le réseau choisit le site le plus proche parmi ceux qui partagent une IP."
-      ],
-      "fact": "Si un site cesse d'annoncer l'adresse, le trafic rejoint un autre sans changer le DNS."
-    },
-    {
-      "answer": "MUTABLE",
-      "clue": "Infrastructure corrigée en place, sur les mêmes serveurs : elle est dite ___.",
-      "alt": [
-        "Se dit d'un serveur qu'on modifie au fil du temps au lieu de le remplacer."
-      ],
-      "fact": "Les retouches s'accumulent : deux serveurs censés être identiques finissent par diverger."
-    },
-    {
-      "answer": "OIDC",
-      "clue": "`permissions: id-token: write` : le pipeline obtient un jeton court par ce protocole.",
-      "alt": [
-        "Fédération d'identité qui évite de stocker des clés cloud dans la CI."
-      ],
-      "fact": "Le jeton dure quelques minutes : une fuite ne sert presque à rien."
-    },
-    {
-      "answer": "ALLTRUE",
-      "clue": "`condition = ___([for p in var.ports : p > 0])` : tous les ports sont valides.",
-      "alt": [
-        "Fonction Terraform vraie seulement si chaque élément d'une liste est vrai."
-      ],
-      "fact": "Sur une liste vide, elle renvoie `true` : la validation peut passer sans rien vérifier."
-    },
-    {
-      "answer": "APPROBATION",
-      "clue": "`Waiting for review` : le pipeline attend ce feu vert humain avant de déployer.",
-      "alt": [
-        "Accord explicite d'un responsable avant d'appliquer un changement sensible."
-      ],
-      "fact": "En production, on exige souvent deux personnes : celle qui écrit et celle qui valide."
-    },
-    {
-      "answer": "SYNC",
-      "clue": "`argocd app ___ mon-app` : aligner le cluster sur le dépôt, à la demande.",
-      "alt": [
-        "Action d'Argo CD qui applique au cluster ce que décrit Git."
-      ],
-      "fact": "Sans `prune`, les ressources supprimées du dépôt restent dans le cluster."
-    },
-    {
-      "answer": "NOCLOUD",
-      "clue": "Source de données locale, sans fournisseur : un disque `cidata` suffit.",
-      "alt": [
-        "`ds=___` au démarrage : la machine lit `user-data` sans service distant."
-      ],
-      "fact": "Elle attend aussi un fichier `meta-data`, en plus de `user-data`."
-    },
-    {
-      "answer": "STS",
-      "clue": "Service AWS qui délivre des identifiants temporaires.",
-      "alt": [
-        "`aws ___ get-caller-identity` : savoir sous quelle identité on agit."
-      ],
-      "fact": "`AssumeRole` renvoie trois valeurs : sans le jeton de session, les clés sont refusées."
-    },
-    {
-      "answer": "SCOPE",
-      "clue": "`target___ = 'subscription'` : en Bicep, choisir le niveau où déployer.",
-      "alt": [
-        "Propriété d'un module Bicep : `___: resourceGroup('reseau')`."
-      ],
-      "fact": "Par défaut, un fichier Bicep se déploie dans un groupe de ressources."
-    },
-    {
-      "answer": "ARGOCD",
-      "clue": "`OutOfSync` en jaune dans son interface : le cluster ne suit plus le dépôt.",
-      "alt": [
-        "Contrôleur Kubernetes de la CNCF qui synchronise depuis Git, avec une interface web."
-      ],
-      "fact": "Son statut `Synced` ou `OutOfSync` se lit d'un coup d'œil pour chaque application."
-    },
-    {
-      "answer": "EFS",
-      "clue": "Système de fichiers AWS partagé, monté en NFS par plusieurs machines.",
-      "alt": [
-        "Sigle du stockage AWS élastique que plusieurs instances lisent et écrivent."
-      ],
-      "fact": "Un volume EBS vit dans une seule zone ; ce service peut en couvrir plusieurs."
-    },
-    {
-      "answer": "MYSQL",
-      "clue": "`engine = \"___\"` sur RDS : la base relationnelle au dauphin.",
-      "alt": [
-        "Base relationnelle libre rachetée par Oracle, dont MariaDB est issue."
-      ],
-      "fact": "En service géré, le fournisseur gère sauvegardes et correctifs, pas tes requêtes."
-    },
-    {
-      "answer": "ENI",
-      "clue": "Sigle AWS de la carte réseau virtuelle qu'on attache à une instance.",
-      "alt": [
-        "Sigle de ce que crée `aws_network_interface`."
-      ],
-      "fact": "Détachée puis rattachée ailleurs, elle garde son adresse IP privée."
-    }
+    {"answer": "PYTHON", "clue": "Langage que les machines Linux gérées par Ansible doivent avoir installé.", "alt": ["Sur un serveur nu, `gather_facts` échoue : cet interpréteur manque."], "fact": "Le module `raw` fonctionne sans lui : on s'en sert justement pour l'installer."},
+    {"answer": "DRYRUN", "clue": "`ansible-playbook site.yml --check` : tout simuler, rien modifier.", "alt": ["Répétition à blanc : annoncer les changements sans les appliquer."], "fact": "Un module qui ne gère pas le mode check est simplement ignoré : la simulation reste partielle."},
+    {"answer": "FIND", "clue": "`ansible.builtin.___:` avec `paths` et `age: 7d` : lister les vieux fichiers.", "alt": ["Module Ansible qui recherche des fichiers selon leur âge, leur taille ou leur nom."], "fact": "Il ne supprime rien : on boucle ensuite sur `files` avec le module `file`."},
+    {"answer": "IPSEC", "clue": "`type = \"___.1\"` sur une connexion VPN AWS : la suite qui chiffre les tunnels.", "alt": ["Protocole qui chiffre et authentifie les paquets IP d'un tunnel VPN site à site."], "fact": "AWS fournit deux tunnels par connexion VPN : n'en configurer qu'un expose à une coupure."},
+    {"answer": "OVERLAY", "clue": "Kustomize : `kustomize build` assemble la base et l'___ de production.", "alt": ["Surcouche Kustomize qui retouche quelques valeurs d'une base commune."], "fact": "La base ne sait rien de ses surcouches : on les ajoute sans la toucher."},
+    {"answer": "PREPARE", "clue": "`molecule ___` : joue `___.yml` pour mettre l'instance dans l'état de départ.", "alt": ["Étape Molecule qui installe les prérequis de test, avant `converge`."], "fact": "Ce qu'on y installe ne fait pas partie du rôle : un prérequis oublié peut ainsi passer inaperçu."},
+    {"answer": "DECRYPT", "clue": "`ansible-vault ___ secrets.yml` : remettre le fichier en clair.", "alt": ["Action de Vault inverse du chiffrement, à ne pas confondre avec `view`."], "fact": "Pour lire ou modifier, préférer `view` ou `edit` : aucun secret en clair ne reste sur le disque."},
+    {"answer": "RELECTURE", "clue": "`- destroy` repéré dans la pull request : cette étape humaine a évité la casse.", "alt": ["Avant la fusion, un pair parcourt le diff et le plan : comment nomme-t-on cette étape ?"], "fact": "Un plan court et lisible se relit mieux qu'un énorme diff."},
+    {"answer": "PROMPT", "clue": "`vars____:` : demander une valeur à l'utilisateur au lancement du playbook.", "alt": ["Invite à l'écran qui attend une saisie avant de continuer."], "fact": "La saisie est masquée par défaut : il faut `private: false` pour la voir."},
+    {"answer": "LOG", "clue": "`____path` dans `ansible.cfg` : fichier où garder la trace des exécutions.", "alt": ["Journal où un programme écrit ses événements, ligne après ligne."], "fact": "Ansible n'en écrit aucun par défaut. `no_log: true` évite d'y laisser des secrets."},
+    {"answer": "RULEBOOK", "clue": "Fichier YAML d'Event-Driven Ansible : des sources, des conditions, des actions.", "alt": ["`ansible-___ -r alertes.yml -i hosts.yml` : réagir aux événements."], "fact": "Contrairement à un playbook, il reste à l'écoute et ne s'arrête pas après une passe."},
+    {"answer": "GUARDRAIL", "clue": "En anglais, garde-fou préventif posé sur les comptes d'une organisation cloud.", "alt": ["Terme anglais d'AWS Control Tower pour une règle qui encadre tous les comptes."], "fact": "Un garde-fou préventif bloque l'action ; un détectif se contente de signaler l'écart."},
+    {"answer": "SYNTH", "clue": "`cdk ___` : produire le template CloudFormation à partir du code.", "alt": ["Commande CDK qui traduit les constructs en template, sans rien déployer."], "fact": "Lire le template produit aide à comprendre ce que les constructs créent vraiment."},
+    {"answer": "OMIT", "clue": "`mode: \"{{ item.mode | default(___) }}\"` : ne pas passer le paramètre s'il manque.", "alt": ["Variable spéciale d'Ansible qui retire un paramètre facultatif d'un module."], "fact": "Avec `default('')`, le module recevrait une chaîne vide et la prendrait pour une vraie valeur."},
+    {"answer": "PTY", "clue": "`config.ssh.___ = true` : Vagrant demande un pseudo-terminal pour provisionner.", "alt": ["`requiretty` dans sudoers gêne Ansible : il exige que SSH alloue un ___."], "fact": "Le pipelining d'Ansible peut échouer si `sudo` exige un terminal (`requiretty`)."},
+    {"answer": "GENERATE", "clue": "`___ \"provider\" {` : bloc Terragrunt qui écrit un fichier dans le module.", "alt": ["Bloc de `terragrunt.hcl` qui fabrique un `.tf` avant de lancer Terraform."], "fact": "Il évite de recopier la même configuration de provider dans chaque module."},
+    {"answer": "SPOT", "clue": "Instance AWS à prix cassé, reprise avec deux minutes de préavis.", "alt": ["`market_type = \"___\"` : payer moins cher en acceptant l'interruption."], "fact": "Idéale pour des tâches relançables, risquée pour une base de données unique."},
+    {"answer": "METRICS", "clue": "`argocd-___` : le Service qui expose les mesures d'Argo CD à Prometheus.", "alt": ["`___-server` : chart à installer par `helm_release` pour l'autoscaling des pods."], "fact": "Prometheus vient les chercher à intervalle régulier : c'est un modèle pull."},
+    {"answer": "AUTOMERGE", "clue": "Renovate fusionne seul une mise à jour mineure de provider si les tests passent.", "alt": ["Fusion automatique d'une pull request dès que les contrôles sont verts."], "fact": "On la réserve aux changements à faible risque, comme un correctif de version."},
+    {"answer": "ANYCAST", "clue": "AWS Global Accelerator : les mêmes IP annoncées depuis plusieurs sites.", "alt": ["Type des IP fixes d'un `aws_globalaccelerator_accelerator` : le plus proche répond."], "fact": "Si un site cesse d'annoncer l'adresse, le trafic rejoint un autre sans changer le DNS."},
+    {"answer": "MUTABLE", "clue": "Infrastructure corrigée en place, sur les mêmes serveurs : elle est dite ___.", "alt": ["Se dit d'un serveur qu'on modifie au fil du temps au lieu de le remplacer."], "fact": "Les retouches s'accumulent : deux serveurs censés être identiques finissent par diverger."},
+    {"answer": "OIDC", "clue": "`permissions: id-token: write` : le pipeline obtient un jeton court par ce protocole.", "alt": ["Fédération d'identité qui évite de stocker des clés cloud dans la CI."], "fact": "Le jeton dure quelques minutes : une fuite ne sert presque à rien."},
+    {"answer": "ALLTRUE", "clue": "`condition = ___([for p in var.ports : p > 0])` : tous les ports sont valides.", "alt": ["Fonction Terraform vraie seulement si chaque élément d'une liste est vrai."], "fact": "Sur une liste vide, elle renvoie `true` : la validation peut passer sans rien vérifier."},
+    {"answer": "APPROBATION", "clue": "`Waiting for review` : le déploiement Terraform attend ce feu vert humain.", "alt": ["Feu vert donné en tapant `yes` après lecture du plan, avant que `apply` agisse."], "fact": "En production, on exige souvent deux personnes : celle qui écrit et celle qui valide."},
+    {"answer": "SYNC", "clue": "`argocd app ___ mon-app` : aligner le cluster sur le dépôt, à la demande.", "alt": ["Action d'Argo CD qui applique au cluster ce que décrit Git."], "fact": "Sans `prune`, les ressources supprimées du dépôt restent dans le cluster."},
+    {"answer": "NOCLOUD", "clue": "Source de données locale, sans fournisseur : un disque `cidata` suffit.", "alt": ["`ds=___` au démarrage : la machine lit `user-data` sans service distant."], "fact": "Elle attend aussi un fichier `meta-data`, en plus de `user-data`."},
+    {"answer": "STS", "clue": "`assume_role {}` du provider AWS : quel service délivre les clés temporaires ?", "alt": ["`aws ___ get-caller-identity` : vérifier sous quelle identité Terraform va agir."], "fact": "`AssumeRole` renvoie trois valeurs : sans le jeton de session, les clés sont refusées."},
+    {"answer": "SCOPE", "clue": "`target___ = 'subscription'` : en Bicep, choisir le niveau où déployer.", "alt": ["Propriété d'un module Bicep : `___: resourceGroup('reseau')`."], "fact": "Par défaut, un fichier Bicep se déploie dans un groupe de ressources."},
+    {"answer": "ARGOCD", "clue": "`OutOfSync` en jaune dans son interface : le cluster ne suit plus le dépôt.", "alt": ["Contrôleur Kubernetes de la CNCF qui synchronise depuis Git, avec une interface web."], "fact": "Son statut `Synced` ou `OutOfSync` se lit d'un coup d'œil pour chaque application."},
+    {"answer": "EFS", "clue": "Système de fichiers AWS partagé, monté en NFS par plusieurs machines.", "alt": ["Sigle du stockage AWS élastique que plusieurs instances lisent et écrivent."], "fact": "Un volume EBS vit dans une seule zone ; ce service peut en couvrir plusieurs."},
+    {"answer": "MYSQL", "clue": "`engine = \"___\"` sur RDS : la base relationnelle au dauphin.", "alt": ["Base relationnelle libre rachetée par Oracle, dont MariaDB est issue."], "fact": "En service géré, le fournisseur gère sauvegardes et correctifs, pas tes requêtes."},
+    {"answer": "ENI", "clue": "Sigle AWS de la carte réseau virtuelle qu'on attache à une instance.", "alt": ["Sigle de ce que crée `aws_network_interface`."], "fact": "Détachée puis rattachée ailleurs, elle garde son adresse IP privée."}
   ],
   "layout": [
     "5 7 across PYTHON",

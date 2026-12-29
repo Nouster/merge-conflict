@@ -74,9 +74,9 @@
       "row": 1,
       "col": 4,
       "answer": "COMMENT",
-      "clue": "Il explique une intention que le code ne dit pas (mot anglais).",
+      "clue": "Dans du Java, il dit pourquoi ; la Javadoc `/** */` en est une forme (anglais).",
       "alt": [
-        "`// pourquoi ce délai`"
+        "`// pourquoi ce délai` : une ligne que `javac` ignore."
       ],
       "fact": "Un mauvais nom se corrige mieux qu'il ne s'explique."
     },
@@ -98,7 +98,7 @@
       "row": 3,
       "col": 8,
       "answer": "PARAM",
-      "clue": "Étiquette Javadoc qui décrit un argument (abréviation).",
+      "clue": "Tag Javadoc qui documente un argument de méthode, à distinguer de `@return`.",
       "alt": [
         "`@___ montant la somme à verser`"
       ],

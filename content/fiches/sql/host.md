@@ -2,7 +2,7 @@
 mot: HOST
 titre: HOST
 niveau: 1
-voir_aussi: [SERVER, CLIENT, PORT]
+voir_aussi: [CLIENT, PORT]
 docs:
   - titre: Documentation PostgreSQL – Connexion à la base (libpq)
     url: https://www.postgresql.org/docs/current/libpq-connect.html

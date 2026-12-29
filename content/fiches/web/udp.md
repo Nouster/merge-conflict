@@ -2,7 +2,7 @@
 mot: UDP
 titre: "UDP : transport sans connexion"
 niveau: 3
-voir_aussi: [DATAGRAM, MQTT]
+voir_aussi: []
 docs:
   - titre: "MDN – Glossaire : UDP"
     url: https://developer.mozilla.org/en-US/docs/Glossary/UDP

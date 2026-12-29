@@ -246,9 +246,9 @@
       "row": 0,
       "col": 2,
       "answer": "PRIVATE",
-      "clue": "En anglais : se dit d'un sous-réseau qu'internet ne peut pas joindre.",
+      "clue": "`____ip` : attribut Terraform de l'adresse interne d'une instance EC2.",
       "alt": [
-        "`___ip` : l'adresse interne d'une instance, invisible d'internet."
+        "`vm.network \"____network\"` : réseau Vagrant fermé à l'extérieur."
       ],
       "fact": "Une base de données s'y place pour ne pas être exposée à internet."
     },
@@ -306,9 +306,9 @@
       "row": 6,
       "col": 1,
       "answer": "RPM",
-      "clue": "Format des paquets Red Hat, installés par `dnf`.",
+      "clue": "`ansible.builtin.____key` : importer la clé GPG d'un dépôt Red Hat.",
       "alt": [
-        "`nginx-1.24.x86_64.___` : l'extension d'un paquet sous Fedora."
+        "`nginx-1.24.x86_64.___` : fichier que le module `dnf` sait installer."
       ],
       "fact": "`dnf` résout les dépendances, contrairement à la commande `rpm` seule."
     },
@@ -354,9 +354,9 @@
       "row": 11,
       "col": 2,
       "answer": "PUBLIC",
-      "clue": "En anglais : se dit d'une adresse IP joignable depuis internet.",
+      "clue": "`map_____ip_on_launch = true` : le sous-réseau donne une IP ouverte sur internet.",
       "alt": [
-        "`map____ip_on_launch = true` : chaque nouvelle machine est joignable."
+        "`associate_____ip_address = true` : l'instance EC2 devient joignable du dehors."
       ],
       "fact": "Une adresse ainsi exposée reste filtrée par les groupes de sécurité."
     },
@@ -414,9 +414,9 @@
       "row": 16,
       "col": 4,
       "answer": "UDP",
-      "clue": "Protocole de transport qui envoie ses paquets sans ouvrir de connexion.",
+      "clue": "`protocol = \"___\"` : ouvrir le port 53 sans connexion dans un groupe de sécurité.",
       "alt": [
-        "`protocol = \"___\"` : dans un groupe de sécurité, le choix pour le DNS classique."
+        "Module `ufw` : `proto: ___` pour ouvrir le port de WireGuard."
       ],
       "fact": "Il ne garantit ni l'arrivée ni l'ordre : l'application doit s'en charger."
     }

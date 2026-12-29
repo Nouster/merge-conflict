@@ -2,7 +2,7 @@
 mot: CONSTRAINT
 titre: "@Constraint"
 niveau: 3
-voir_aussi: ["BOUND", "ORIGINS"]
+voir_aussi: ["ORIGINS"]
 docs:
   - titre: "Spring Boot – Auto-configuration"
     url: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html

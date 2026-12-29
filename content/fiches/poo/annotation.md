@@ -2,7 +2,7 @@
 mot: ANNOTATION
 titre: "Annotation"
 niveau: 2
-voir_aussi: [OVERRIDE, JAVADOC]
+voir_aussi: [OVERRIDE]
 docs:
   - titre: "JLS – Lexical Structure"
     url: https://docs.oracle.com/javase/specs/jls/se21/html/jls-3.html

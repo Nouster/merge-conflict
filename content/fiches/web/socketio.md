@@ -2,7 +2,7 @@
 mot: SOCKETIO
 titre: "SOCKETIO : WebSocket avec événements et rooms"
 niveau: 3
-voir_aussi: [ROOM, EMIT]
+voir_aussi: [ROOM]
 docs:
   - titre: "Socket.IO – documentation officielle"
     url: https://socket.io/docs/v4/

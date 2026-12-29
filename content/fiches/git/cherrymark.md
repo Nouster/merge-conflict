@@ -2,7 +2,7 @@
 mot: "CHERRYMARK"
 titre: "--cherry-mark"
 niveau: 3
-voir_aussi: [BACKPORT, RANGEDIFF]
+voir_aussi: [BACKPORT]
 docs:
   - titre: "Documentation Git – --cherry-mark"
     url: https://git-scm.com/docs/git-log

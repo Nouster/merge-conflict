@@ -185,7 +185,7 @@
       "fact": "Un tableau GitLab range les tickets en colonnes selon leurs labels."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 13,
       "col": 0,
@@ -197,7 +197,7 @@
       "fact": "Cette vérification contrôle la cohérence de toute la base d'objets."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 6,
@@ -211,14 +211,14 @@
     {
       "number": 29,
       "dir": "across",
-      "row": 15,
+      "row": 16,
       "col": 3,
-      "answer": "LINK",
-      "clue": "`$ stat -c %F cfg\nsymbolic ___`",
+      "answer": "MIXED",
+      "clue": "`$ git reset --___ HEAD~1\nUnstaged changes after reset:\nM       app.js`",
       "alt": [
-        "`___: <https://api.ex.org?page=2>;\n  rel=\"next\"`"
+        "`git reset --___  # par défaut`"
       ],
-      "fact": "Un lien symbolique est stocké comme un blob qui contient le chemin visé."
+      "fact": "Ce mode réaligne l'index sur le commit visé mais garde les fichiers tels quels."
     },
     {
       "number": 30,
@@ -235,14 +235,14 @@
     {
       "number": 31,
       "dir": "across",
-      "row": 17,
-      "col": 0,
-      "answer": "RANGEDIFF",
-      "clue": "`$ git ___ main v1 v2\n1:  a1b2c3d = 1:  d4e5f6a Panier`",
+      "row": 18,
+      "col": 1,
+      "answer": "BACKMERGE",
+      "clue": "`git switch develop\ngit merge main -m \"___ v2.1\"`",
       "alt": [
-        "`git ___ @{u}...HEAD`"
+        "`gh pr create -H main -B develop\ngh pr merge --merge -t \"___ 2.1.1\"`"
       ],
-      "fact": "`git range-diff` compare deux versions d'une même série de commits."
+      "fact": "Sans ce retour vers la branche de développement, un correctif peut disparaître à la version suivante."
     },
     {
       "number": 1,
@@ -274,9 +274,9 @@
       "row": 0,
       "col": 6,
       "answer": "CHANGESET",
-      "clue": "`$ npx ___ add\n# .___/nice-owls.md`",
+      "clue": "`- uses: ___s/action@v1\n  with:\n    publish: npm run release`",
       "alt": [
-        "`# .___/panier.md\n'@app/web': minor`"
+        "`$ git add .___/nice-owls.md\n$ git commit -m \"chore: add ___\"`"
       ],
       "fact": "Un changeset note, avec chaque changement, la version qu'il faudra monter."
     },
@@ -377,31 +377,19 @@
       "fact": "Le flux « device » connecte un terminal sans navigateur intégré."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "down",
-      "row": 12,
+      "row": 13,
       "col": 6,
-      "answer": "WORKDIR",
-      "clue": "`# Dockerfile : répertoire de travail\n___ /srv/app`",
+      "answer": "FREEZE",
+      "clue": "`if [ -n \"$CI_DEPLOY____\" ]; then\n  exit 1\nfi`",
       "alt": [
-        "`--git-dir=.git --work-tree=.\n# ___ = répertoire courant`"
+        "`glab api projects/:id/____periods`"
       ],
-      "fact": "Le répertoire de travail est la copie des fichiers que l'on modifie."
+      "fact": "GitLab ne bloque rien tout seul : le pipeline doit tester la variable de gel."
     },
     {
-      "number": 24,
-      "dir": "down",
-      "row": 14,
-      "col": 4,
-      "answer": "MIXED",
-      "clue": "`$ git reset --___ HEAD~1\nUnstaged changes after reset:\nM       app.js`",
-      "alt": [
-        "`git reset --___  # par défaut`"
-      ],
-      "fact": "Ce mode réaligne l'index sur le commit visé mais garde les fichiers tels quels."
-    },
-    {
-      "number": 26,
+      "number": 25,
       "dir": "down",
       "row": 14,
       "col": 10,
@@ -413,7 +401,7 @@
       "fact": "La sous-commande `view` accepte `--json` chez `gh`."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "down",
       "row": 14,
       "col": 12,
@@ -429,7 +417,7 @@
       }
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "down",
       "row": 15,
       "col": 1,
@@ -439,6 +427,18 @@
         "`$ ___ ci status`"
       ],
       "fact": "`glab` est la CLI officielle de GitLab."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 15,
+      "col": 4,
+      "answer": "LINK",
+      "clue": "`$ git config core.sym___s\nfalse`",
+      "alt": [
+        "`$ gh api -i repos/o/r/commits\nHTTP/2.0 200 OK\n___: <…?page=2>; rel=\"next\"`"
+      ],
+      "fact": "Un lien symbolique est stocké comme un blob qui contient le chemin visé."
     }
   ]
 }

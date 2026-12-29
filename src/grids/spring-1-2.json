@@ -130,9 +130,9 @@
       "row": 7,
       "col": 9,
       "answer": "LOGS",
-      "clue": "Enregistrements horodatés produits par un programme en fonctionnement",
+      "clue": "Ce que Spring Boot fait défiler dans la console sous sa bannière",
       "alt": [
-        "Lignes qu'on consulte après coup pour comprendre un incident en production"
+        "`docker ___ boutique` : relit ce que ton application Spring Boot a affiché"
       ],
       "fact": "Dans un journal d'exécution, chaque ligne commence souvent par la date et le niveau."
     },
@@ -166,9 +166,9 @@
       "row": 11,
       "col": 0,
       "answer": "GET",
-      "clue": "Verbe HTTP qui lit une ressource sans la modifier",
+      "clue": "`@___Mapping` : méthode d'un contrôleur Spring qui lit sans rien modifier",
       "alt": [
-        "Méthode HTTP de lecture, sans corps de requête habituellement"
+        "`mockMvc.perform(___(\"/chats\"))` : requête de lecture dans un test Spring"
       ],
       "fact": "Un verbe de lecture HTTP doit rester sans effet de bord sur le serveur."
     },
@@ -214,9 +214,9 @@
       "row": 16,
       "col": 0,
       "answer": "TYPE",
-      "clue": "Catégorie qui définit les valeurs et opérations d'une donnée",
+      "clue": "Ce que `@Autowired` compare d'abord pour choisir le bean Spring à injecter",
       "alt": [
-        "Nature d'une variable ou d'un paramètre, vérifiée à la compilation"
+        "`MethodArgument___MismatchException` : `/users/abc` alors que Spring attend un `Long`"
       ],
       "fact": "En Java, les génériques permettent de paramétrer une classe par un autre type."
     },
@@ -250,9 +250,9 @@
       "row": 0,
       "col": 2,
       "answer": "PATCH",
-      "clue": "Verbe HTTP qui modifie partiellement une ressource",
+      "clue": "`@___Mapping` : route Spring qui ne modifie que certains champs",
       "alt": [
-        "Méthode HTTP qui n'envoie que les champs à changer"
+        "`restClient.___()` : envoie depuis Spring une mise à jour partielle"
       ],
       "fact": "Ce verbe HTTP ne modifie qu'une partie de la ressource, à l'inverse du remplacement complet."
     },
@@ -274,9 +274,9 @@
       "row": 0,
       "col": 11,
       "answer": "COUPLING",
-      "clue": "Degré de dépendance entre deux composants d'un logiciel",
+      "clue": "L'injection de dépendances de Spring le réduit : un service ignore la classe reçue",
       "alt": [
-        "Lien plus ou moins fort qui rend un module dépendant d'un autre"
+        "Un `new` dans un `@Service`, au lieu d'une injection Spring, le rend fort"
       ],
       "fact": "Injecter une interface plutôt qu'une classe réduit la dépendance entre composants."
     },
@@ -286,9 +286,9 @@
       "row": 1,
       "col": 4,
       "answer": "INSERT",
-      "clue": "Ajouter une nouvelle ligne dans une table SQL",
+      "clue": "Instruction SQL qu'Hibernate émet quand `save()` reçoit une entité neuve",
       "alt": [
-        "Instruction SQL qui crée des lignes à partir de valeurs fournies"
+        "`SimpleJdbc___` : classe Spring qui ajoute une ligne sans écrire la requête"
       ],
       "fact": "En SQL, une seule instruction d'ajout peut créer plusieurs lignes à la fois."
     },
@@ -310,9 +310,9 @@
       "row": 4,
       "col": 7,
       "answer": "LINK",
-      "clue": "Relation qui unit deux éléments, comme une référence entre objets",
+      "clue": "Objet de Spring HATEOAS qui pointe vers une autre ressource, avec un `rel`",
       "alt": [
-        "Lien hypertexte, ou relation qui unit deux entités d'un modèle"
+        "`WebMvc___Builder` : construit des adresses à partir d'un contrôleur Spring"
       ],
       "fact": "Une clé étrangère crée un lien entre deux tables relationnelles."
     },
@@ -322,9 +322,9 @@
       "row": 4,
       "col": 9,
       "answer": "CALL",
-      "clue": "Action d'invoquer une méthode ou un service distant",
+      "clue": "`SimpleJdbc___` : classe Spring qui exécute une procédure stockée",
       "alt": [
-        "Appel d'une méthode, qui transfère l'exécution au code appelé"
+        "`___NotPermittedException` : Resilience4j refuse, le disjoncteur du service est ouvert"
       ],
       "fact": "Un appel de méthode Java empile un cadre sur la pile d'exécution."
     },
@@ -358,9 +358,9 @@
       "row": 7,
       "col": 10,
       "answer": "OPTION",
-      "clue": "Paramètre facultatif passé à une commande ou à un outil",
+      "clue": "Argument facultatif de `java -jar`, comme `--server.port=9090` pour Spring Boot",
       "alt": [
-        "Réglage qu'on peut activer ou non, comme -v dans une ligne de commande"
+        "`--debug` en est une : au lancement, Spring Boot explique alors son auto-configuration"
       ],
       "fact": "Les arguments de la ligne de commande suivent souvent la forme --nom=valeur."
     },
@@ -406,11 +406,11 @@
       "row": 12,
       "col": 3,
       "answer": "PATTERN",
-      "clue": "Solution éprouvée à un problème de conception qui revient souvent",
+      "clue": "`@JsonFormat(___ = \"dd/MM/yyyy\")` : fixe la forme d'une date dans le JSON Spring",
       "alt": [
-        "Modèle de conception réutilisable, comme Singleton ou Observer"
+        "`@___(regexp = \"[0-9]{5}\")` : valide la forme d'un champ reçu par Spring"
       ],
-      "fact": "Les 23 modèles du Gang of Four sont la référence historique des conceptions orientées objet."
+      "fact": "En conception, un « design pattern » est une solution éprouvée, comme le Singleton des beans Spring."
     },
     {
       "number": 23,
@@ -418,9 +418,9 @@
       "row": 14,
       "col": 6,
       "answer": "ERROR",
-      "clue": "Problème grave signalé par le programme, souvent non rattrapable",
+      "clue": "`/___` : chemin où Spring Boot affiche sa page « Whitelabel »",
       "alt": [
-        "Message d'échec renvoyé quand une opération ne peut pas aboutir"
+        "`___Response` : interface Spring qui décrit un échec au format `ProblemDetail`"
       ],
       "fact": "En Java, les problèmes graves de la machine virtuelle sont signalés par une sous-classe de Throwable."
     },
@@ -430,11 +430,11 @@
       "row": 14,
       "col": 10,
       "answer": "USAGE",
-      "clue": "Manière d'employer un outil, décrite par sa syntaxe ou son exemple",
+      "clue": "`system.cpu.___` : métrique Actuator de la part de processeur occupée",
       "alt": [
-        "Façon habituelle d'utiliser une bibliothèque ou une commande"
+        "`process.cpu.___` : mesure Micrometer du CPU pris par la JVM de ton appli Spring"
       ],
-      "fact": "La documentation officielle de Spring décrit la façon recommandée d'utiliser chaque module."
+      "fact": "Ces mesures Micrometer sont des ratios compris entre 0 et 1."
     }
   ]
 }

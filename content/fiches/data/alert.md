@@ -2,7 +2,7 @@
 mot: ALERT
 titre: "Alerte"
 niveau: 3
-voir_aussi: [MONITOR, DRIFT, SLO]
+voir_aussi: [MONITOR, DRIFT]
 docs:
   - titre: "Prometheus – Alerting rules"
     url: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/

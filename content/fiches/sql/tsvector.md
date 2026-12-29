@@ -2,7 +2,7 @@
 mot: TSVECTOR
 titre: TSVECTOR
 niveau: 3
-voir_aussi: ["SEARCH", "TEXT", "JSONB"]
+voir_aussi: ["TEXT", "JSONB"]
 docs:
   - titre: "Documentation PostgreSQL – Types de recherche plein texte"
     url: https://www.postgresql.org/docs/current/datatype-textsearch.html

@@ -2,7 +2,7 @@
 mot: "DEFER"
 titre: "Attribut defer"
 niveau: 3
-voir_aussi: [HINT, SPLITTING]
+voir_aussi: [SPLITTING]
 docs:
   - titre: MDN
     url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script

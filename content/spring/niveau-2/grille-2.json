@@ -4,268 +4,40 @@
   "title": "API REST solide",
   "branch": "feat/api",
   "seed": 1,
-  "mystery": {
-    "answer": "REST",
-    "clue": "Sigle du style d'API défini par Roy Fielding dans sa thèse.",
-    "fact": "Roy Fielding l'a défini dans sa thèse de doctorat, en 2000."
-  },
+  "mystery": {"answer": "REST", "clue": "`@___Controller` : annotation Spring d'une API au style décrit par Roy Fielding.", "fact": "Roy Fielding l'a défini dans sa thèse de doctorat, en 2000."},
   "words": [
-    {
-      "answer": "TIMEOUT",
-      "clue": "Délai maximal accordé à une opération avant qu'elle soit abandonnée",
-      "alt": [
-        "Durée d'attente au-delà de laquelle un appel HTTP est considéré comme raté"
-      ],
-      "fact": "Un client HTTP sans délai configuré peut attendre indéfiniment une réponse qui ne vient jamais."
-    },
-    {
-      "answer": "STARTUP",
-      "clue": "Temps entre le lancement de l'application et sa disponibilité, qu'on cherche à réduire",
-      "alt": [
-        "Temps de mise en route d'une application : plus elle a de singletons, plus il est long"
-      ],
-      "fact": "`spring.main.lazy-initialization=true` la raccourcit, au prix d'erreurs tardives."
-    },
-    {
-      "answer": "ONETOMANY",
-      "clue": "Association JPA où une entité détient une collection d'entités liées",
-      "alt": [
-        "Relation dont le côté « un » porte la liste, la clé étrangère étant côté « plusieurs »"
-      ],
-      "fact": "Charger la collection lazy de chaque parent peut déclencher une requête SQL par parent."
-    },
-    {
-      "answer": "INTERCEPTOR",
-      "clue": "Composant qui se glisse dans chaque requête HTTP avant ou après le contrôleur",
-      "alt": [
-        "Objet branché sur le cycle de chaque requête via preHandle et afterCompletion"
-      ],
-      "fact": "Il se déclare dans une classe WebMvcConfigurer, qui le branche sur les routes choisies."
-    },
-    {
-      "answer": "ETAG",
-      "clue": "En-tête HTTP, empreinte d'une ressource permettant de savoir si elle a changé",
-      "alt": [
-        "Valeur renvoyée par le serveur, que le client rend ensuite via If-None-Match"
-      ],
-      "fact": "Spring fournit un filtre qui calcule cette empreinte à partir du corps de la réponse."
-    },
-    {
-      "answer": "VALID",
-      "clue": "Annotation qui demande la vérification des contraintes d'un argument de contrôleur",
-      "alt": [
-        "Annotation JSR 380 posée sur un @RequestBody pour rejeter les données incorrectes"
-      ],
-      "fact": "Sans elle, les contraintes posées sur le DTO sont simplement ignorées à l'exécution."
-    },
-    {
-      "answer": "DRIVER",
-      "clue": "Pilote JDBC qui traduit les appels Java vers le protocole d'une base de données",
-      "alt": [
-        "Composant technique chargé par le gestionnaire de connexions, selon l'URL jdbc:"
-      ],
-      "fact": "Spring Boot détecte souvent le bon pilote à partir de l'URL jdbc: dans les propriétés."
-    },
-    {
-      "answer": "SSO",
-      "clue": "Authentification unique : un seul login donne accès à plusieurs applications",
-      "alt": [
-        "Mécanisme où le fournisseur d'identité délivre une session partagée entre services"
-      ],
-      "fact": "Le protocole OIDC s'appuie souvent sur ce principe pour les applications web."
-    },
-    {
-      "answer": "HATEOAS",
-      "clue": "Principe REST où la réponse contient les liens vers les actions possibles",
-      "alt": [
-        "Contrainte REST : les liens du JSON guident le client vers la suite"
-      ],
-      "fact": "Le client n'a ainsi pas besoin de connaître à l'avance toutes les URL en dur."
-    },
-    {
-      "answer": "THROTTLE",
-      "clue": "Limiter le nombre de requêtes qu'un client peut envoyer sur une période",
-      "alt": [
-        "Brider le débit des appels pour protéger le serveur contre les abus"
-      ],
-      "fact": "Un dépassement renvoie souvent le code HTTP 429, Too Many Requests."
-    },
-    {
-      "answer": "PAGE",
-      "clue": "Tranche de résultats demandée par numéro et taille, sans charger toute la table",
-      "alt": [
-        "Objet Spring Data qui porte une tranche de résultats et le total disponible"
-      ],
-      "fact": "Spring Data peut injecter directement les paramètres de pagination dans une méthode de contrôleur."
-    },
-    {
-      "answer": "MODEL",
-      "clue": "Interface Spring MVC où le contrôleur dépose les données destinées à la vue",
-      "alt": [
-        "Conteneur clé-valeur transmis au moteur de template pour remplir la vue"
-      ],
-      "fact": "Un contrôleur qui renvoie une String la désigne comme nom de vue à rendre."
-    },
-    {
-      "answer": "CORS",
-      "clue": "Mécanisme par lequel un serveur autorise le navigateur à l'appeler d'une autre origine.",
-      "alt": [
-        "En-tête `Access-Control-Allow-Origin` : le serveur autorise un autre domaine."
-      ],
-      "fact": "Le blocage vient du navigateur : un `curl` n'est jamais bloqué."
-    },
-    {
-      "answer": "SALT",
-      "clue": "Valeur aléatoire ajoutée au mot de passe avant le hachage",
-      "alt": [
-        "Donnée unique par utilisateur : deux mots de passe égaux donnent des hachages différents"
-      ],
-      "fact": "BCrypt génère son propre sel et l'intègre dans la chaîne produite."
-    },
-    {
-      "answer": "LOCK",
-      "clue": "Verrou posé sur une ligne pour éviter les modifications concurrentes",
-      "alt": [
-        "Mécanisme qui empêche deux transactions de modifier la même donnée en même temps"
-      ],
-      "fact": "Côté base, le verrou pessimiste est posé dès la lecture avec la clause FOR UPDATE."
-    },
-    {
-      "answer": "HANDLER",
-      "clue": "Gestionnaire d'une requête HTTP, souvent une méthode annotée @GetMapping",
-      "alt": [
-        "Méthode qui répond à une URL donnée dans une classe de contrôleur"
-      ],
-      "fact": "Le DispatcherServlet choisit la méthode à appeler selon l'URL et le verbe HTTP."
-    },
-    {
-      "answer": "NOCONTENT",
-      "clue": "Statut HTTP 204 : la requête a réussi et la réponse n'a pas de corps",
-      "alt": [
-        "Réponse réussie sans contenu, souvent renvoyée après une suppression"
-      ],
-      "fact": "Spring expose cette valeur via HttpStatus.NO_CONTENT."
-    },
-    {
-      "answer": "FAILSAFE",
-      "clue": "Principe de conception qui garantit un comportement sûr en cas de panne",
-      "alt": [
-        "Conception où une panne laisse le système dans un état sûr, sans danger"
-      ],
-      "fact": "Resilience4j propose des fallbacks, une des formes de ce principe."
-    },
-    {
-      "answer": "FACTORY",
-      "clue": "Classe ou méthode qui fabrique des objets pour les autres.",
-      "alt": [
-        "`Bean___` : l'interface racine du conteneur, qui fournit les beans à la demande."
-      ],
-      "fact": "`ApplicationContext` étend `BeanFactory` et ajoute événements, messages et profils."
-    },
-    {
-      "answer": "AWARE",
-      "clue": "Suffixe des interfaces de rappel Spring, qui donnent au bean accès au conteneur",
-      "alt": [
-        "Marque une interface qui fait recevoir au bean un élément comme le contexte ou le nom"
-      ],
-      "fact": "Spring appelle ces méthodes de rappel juste après la création du bean."
-    },
-    {
-      "answer": "GRANT",
-      "clue": "Terme OAuth2 : flux par lequel un client obtient un jeton d'accès",
-      "alt": [
-        "Mot-clé qui désigne le scénario, comme authorization_code ou client_credentials"
-      ],
-      "fact": "Le flux client_credentials n'a pas d'utilisateur humain : seule l'application s'authentifie."
-    },
-    {
-      "answer": "DETAIL",
-      "clue": "`Problem___` : la classe Spring 6 qui structure une erreur HTTP (RFC 9457)",
-      "alt": [
-        "`Problem___` : représentation JSON d'une erreur, avec type, title et status"
-      ],
-      "fact": "Spring 6 la renvoie avec le type de média application/problem+json."
-    },
-    {
-      "answer": "SIZE",
-      "clue": "Paramètre de requête qui fixe le nombre d'éléments par page demandée",
-      "alt": [
-        "Taille de la tranche demandée, à combiner avec le numéro de page"
-      ],
-      "fact": "Par défaut, Spring Data renvoie 20 éléments si ce paramètre est absent."
-    },
-    {
-      "answer": "STREAM",
-      "clue": "Séquence d'éléments produite à la volée, qu'on ne parcourt qu'une fois",
-      "alt": [
-        "En Java, se transforme avec filter et map, sans stocker tous les éléments"
-      ],
-      "fact": "Spring MVC peut renvoyer une réponse HTTP écrite morceau par morceau au client."
-    },
-    {
-      "answer": "REALM",
-      "clue": "Nom de zone protégée présenté dans l'en-tête WWW-Authenticate",
-      "alt": [
-        "Nom affiché par le navigateur quand il demande un identifiant Basic"
-      ],
-      "fact": "Le navigateur affiche ce nom dans la fenêtre de saisie du mot de passe."
-    },
-    {
-      "answer": "MODULE",
-      "clue": "Sous-projet Maven ou Gradle découpant une application en unités autonomes",
-      "alt": [
-        "Unité de code qui a son propre pom.xml et peut être construite seule"
-      ],
-      "fact": "Le pom parent liste ses sous-projets dans une balise dédiée."
-    },
-    {
-      "answer": "EVENT",
-      "clue": "Objet diffusé à tous les écouteurs intéressés, sans que l'émetteur les connaisse.",
-      "alt": [
-        "Objet publié dans le conteneur : les `@___Listener` concernés sont appelés."
-      ],
-      "fact": "Par défaut, les écouteurs s'exécutent dans le thread de l'émetteur, l'un après l'autre."
-    },
-    {
-      "answer": "LOGIN",
-      "clue": "Étape où l'utilisateur prouve son identité par identifiant et mot de passe.",
-      "alt": [
-        "Spring Security en génère une page par défaut, avant toute configuration."
-      ],
-      "fact": "Spring Security ne limite pas les essais de mot de passe par défaut : c'est à ajouter."
-    },
-    {
-      "answer": "RETRY",
-      "clue": "Relancer automatiquement un appel après un échec, selon des essais et un délai",
-      "alt": [
-        "Nouvel essai d'un appel après une erreur transitoire, pour éviter l'échec immédiat"
-      ],
-      "fact": "Une annotation dédiée de Spring permet de fixer le nombre de tentatives et le délai."
-    },
-    {
-      "answer": "FLAG",
-      "clue": "Interrupteur de configuration qui active une fonctionnalité sans redéployer",
-      "alt": [
-        "Booléen de configuration qui active une fonctionnalité pour certains utilisateurs"
-      ],
-      "fact": "Une simple propriété booléenne dans application.yml suffit souvent à la piloter."
-    },
-    {
-      "answer": "UNIT",
-      "clue": "Test qui vérifie une seule classe isolée, sans démarrer le contexte Spring",
-      "alt": [
-        "Test rapide qui se passe de base de données et de serveur HTTP"
-      ],
-      "fact": "Avec Mockito, les dépendances de la classe testée sont remplacées par des doubles."
-    },
-    {
-      "answer": "STUB",
-      "clue": "Faux objet qui renvoie des réponses prédéfinies, sans vérifier les appels",
-      "alt": [
-        "Doublure simple qui répond toujours la même chose à un appel donné"
-      ],
-      "fact": "Mockito permet de configurer ce comportement avec when(...).thenReturn(...)."
-    }
+    {"answer": "TIMEOUT", "clue": "`@Transactional(___ = 5)` : Spring annule la transaction trop longue", "alt": ["`spring.mvc.async.request-___` : durée au-delà de laquelle Spring abandonne"], "fact": "Un client HTTP sans délai configuré peut attendre indéfiniment une réponse qui ne vient jamais."},
+    {"answer": "STARTUP", "clue": "`/actuator/___` : détaille la durée des étapes de lancement de Spring", "alt": ["`BufferingApplication___` : enregistre chaque étape du démarrage de Spring Boot"], "fact": "`spring.main.lazy-initialization=true` la raccourcit, au prix d'erreurs tardives."},
+    {"answer": "ONETOMANY", "clue": "Association JPA où une entité détient une collection d'entités liées", "alt": ["Relation dont le côté « un » porte la liste, la clé étrangère étant côté « plusieurs »"], "fact": "Charger la collection lazy de chaque parent peut déclencher une requête SQL par parent."},
+    {"answer": "INTERCEPTOR", "clue": "Composant qui se glisse dans chaque requête HTTP avant ou après le contrôleur", "alt": ["Objet branché sur le cycle de chaque requête via preHandle et afterCompletion"], "fact": "Il se déclare dans une classe WebMvcConfigurer, qui le branche sur les routes choisies."},
+    {"answer": "ETAG", "clue": "`ResponseEntity.ok().___(\"v42\")` : empreinte qui permettra un 304", "alt": ["`Shallow___HeaderFilter` : filtre Spring qui calcule l'empreinte de la réponse"], "fact": "Spring fournit un filtre qui calcule cette empreinte à partir du corps de la réponse."},
+    {"answer": "VALID", "clue": "Annotation qui demande la vérification des contraintes d'un argument de contrôleur", "alt": ["Annotation JSR 380 posée sur un @RequestBody pour rejeter les données incorrectes"], "fact": "Sans elle, les contraintes posées sur le DTO sont simplement ignorées à l'exécution."},
+    {"answer": "DRIVER", "clue": "Pilote JDBC qui traduit les appels Java vers le protocole d'une base de données", "alt": ["Composant technique chargé par le gestionnaire de connexions, selon l'URL jdbc:"], "fact": "Spring Boot détecte souvent le bon pilote à partir de l'URL jdbc: dans les propriétés."},
+    {"answer": "SSO", "clue": "Avec `oauth2Login()` et Keycloak : un seul login pour toutes les applis Spring", "alt": ["Spring Security et un IdP : connecté à une appli, tu l'es déjà aux autres"], "fact": "Le protocole OIDC s'appuie souvent sur ce principe pour les applications web."},
+    {"answer": "HATEOAS", "clue": "`spring-boot-starter-___` : ajoute au JSON les liens vers les actions possibles", "alt": ["Avec `EntityModel` et `linkTo`, Spring applique ce principe REST"], "fact": "Le client n'a ainsi pas besoin de connaître à l'avance toutes les URL en dur."},
+    {"answer": "THROTTLE", "clue": "`Concurrency___Interceptor` : intercepteur Spring qui borne les appels simultanés", "alt": ["Brider le débit des requêtes d'une API Spring, par exemple avec Resilience4j"], "fact": "Un dépassement renvoie souvent le code HTTP 429, Too Many Requests."},
+    {"answer": "PAGE", "clue": "`___<User> findAll(Pageable p)` : tranche de résultats Spring Data, avec le total", "alt": ["`___Request.of(0, 20)` : demande à Spring Data les vingt premiers résultats"], "fact": "Spring Data peut injecter directement les paramètres de pagination dans une méthode de contrôleur."},
+    {"answer": "MODEL", "clue": "Interface Spring MVC où le contrôleur dépose les données destinées à la vue", "alt": ["Conteneur clé-valeur transmis au moteur de template pour remplir la vue"], "fact": "Un contrôleur qui renvoie une String la désigne comme nom de vue à rendre."},
+    {"answer": "CORS", "clue": "Ce qu'autorise `@CrossOrigin` sur un contrôleur : l'appel depuis un autre domaine", "alt": ["`http.___(withDefaults())` : Spring Security laisse passer la pré-requête"], "fact": "Le blocage vient du navigateur : un `curl` n'est jamais bloqué."},
+    {"answer": "SALT", "clue": "Valeur aléatoire que `BCryptPasswordEncoder` ajoute avant de hacher", "alt": ["Grâce à lui, deux `encode(\"abc\")` de Spring Security diffèrent"], "fact": "BCrypt génère son propre sel et l'intègre dans la chaîne produite."},
+    {"answer": "LOCK", "clue": "`@___(PESSIMISTIC_WRITE)` : Spring Data JPA bloque les lignes lues", "alt": ["`@Scheduler___` : ShedLock évite qu'une tâche Spring tourne sur deux instances"], "fact": "Côté base, le verrou pessimiste est posé dès la lecture avec la clause FOR UPDATE."},
+    {"answer": "HANDLER", "clue": "Gestionnaire d'une requête HTTP, souvent une méthode annotée @GetMapping", "alt": ["Méthode qui répond à une URL donnée dans une classe de contrôleur"], "fact": "Le DispatcherServlet choisit la méthode à appeler selon l'URL et le verbe HTTP."},
+    {"answer": "NOCONTENT", "clue": "`ResponseEntity.___().build()` : le 204 après une suppression, pas un 200", "alt": ["Réponse 204 d'un `@DeleteMapping` Spring qui réussit sans renvoyer de corps"], "fact": "Spring expose cette valeur via HttpStatus.NO_CONTENT."},
+    {"answer": "FAILSAFE", "clue": "`maven-___-plugin` : lance les tests d'intégration `*IT` de Spring", "alt": ["Lance les `*IT` de Spring, mais ne fait échouer Maven qu'à `verify`"], "fact": "Surefire lance les tests unitaires ; Failsafe laisse le nettoyage se faire avant d'échouer."},
+    {"answer": "FACTORY", "clue": "`Bean___` : interface racine du conteneur Spring, qui fournit les beans", "alt": ["`___Bean<T>` : interface Spring d'un bean qui fabrique un autre objet"], "fact": "`ApplicationContext` étend `BeanFactory` et ajoute événements, messages et profils."},
+    {"answer": "AWARE", "clue": "Suffixe des interfaces de rappel Spring, qui donnent au bean accès au conteneur", "alt": ["Marque une interface qui fait recevoir au bean un élément comme le contexte ou le nom"], "fact": "Spring appelle ces méthodes de rappel juste après la création du bean."},
+    {"answer": "GRANT", "clue": "`authorization-___-type` : propriété Spring qui choisit le scénario OAuth2", "alt": ["`Authorization___Type` : classe Spring Security, comme `CLIENT_CREDENTIALS`"], "fact": "Le flux client_credentials n'a pas d'utilisateur humain : seule l'application s'authentifie."},
+    {"answer": "DETAIL", "clue": "`Problem___` : la classe Spring 6 qui structure une erreur HTTP (RFC 9457)", "alt": ["`Problem___` : représentation JSON d'une erreur, avec type, title et status"], "fact": "Spring 6 la renvoie avec le type de média application/problem+json."},
+    {"answer": "SIZE", "clue": "`?page=0&___=20` : paramètre que `Pageable` lit pour la taille d'une tranche", "alt": ["`spring.data.web.pageable.default-page-___` : éléments renvoyés sans précision"], "fact": "Par défaut, Spring Data renvoie 20 éléments si ce paramètre est absent."},
+    {"answer": "STREAM", "clue": "Séquence d'éléments produite à la volée, qu'on ne parcourt qu'une fois", "alt": ["En Java, se transforme avec filter et map, sans stocker tous les éléments"], "fact": "Spring MVC peut renvoyer une réponse HTTP écrite morceau par morceau au client."},
+    {"answer": "REALM", "clue": "`httpBasic(b -> b.___Name(\"admin\"))` : nom de la zone protégée en Spring", "alt": ["`WWW-Authenticate: Basic ___=\"app\"` : en-tête d'un 401 de Spring Security"], "fact": "Le navigateur affiche ce nom dans la fenêtre de saisie du mot de passe."},
+    {"answer": "MODULE", "clue": "Sous-projet Maven ou Gradle découpant une application en unités autonomes", "alt": ["Unité de code qui a son propre pom.xml et peut être construite seule"], "fact": "Le pom parent liste ses sous-projets dans une balise dédiée."},
+    {"answer": "EVENT", "clue": "`@___Listener` : méthode Spring appelée quand on publie l'objet attendu", "alt": ["`Application___Publisher` : diffuse aux écouteurs Spring sans les connaître"], "fact": "Par défaut, les écouteurs s'exécutent dans le thread de l'émetteur, l'un après l'autre."},
+    {"answer": "LOGIN", "clue": "`.form___()` : page d'identification que Spring Security sait générer", "alt": ["`.oauth2___()` : se connecter à une application Spring avec Google"], "fact": "Spring Security ne limite pas les essais de mot de passe par défaut : c'est à ajouter."},
+    {"answer": "RETRY", "clue": "`@___able` : Spring relance la méthode après une exception", "alt": ["`___Template` : classe Spring qui réessaie un appel, avec un délai entre les essais"], "fact": "Une annotation dédiée de Spring permet de fixer le nombre de tentatives et le délai."},
+    {"answer": "FLAG", "clue": "Booléen lu par `@ConditionalOnProperty` pour activer une fonctionnalité", "alt": ["`app.nouveau-panier.enabled=false` : interrupteur d'une fonction, côté Spring"], "fact": "Une simple propriété booléenne dans application.yml suffit souvent à la piloter."},
+    {"answer": "UNIT", "clue": "Test qui vérifie une seule classe isolée, sans démarrer le contexte Spring", "alt": ["Test rapide qui se passe de base de données et de serveur HTTP"], "fact": "Avec Mockito, les dépendances de la classe testée sont remplacées par des doubles."},
+    {"answer": "STUB", "clue": "Doublure Spring réglée par `thenReturn`, sans qu'on vérifie ses appels", "alt": ["`___For(get(\"/prix\"))` : réponse WireMock préparée pour un client Spring"], "fact": "Mockito permet de configurer ce comportement avec when(...).thenReturn(...)."}
   ],
   "layout": [
     "2 3 across TIMEOUT",

@@ -213,9 +213,9 @@
       "row": 15,
       "col": 0,
       "answer": "WIFI",
-      "clue": "`nmcli device ___ list` affiche les réseaux sans fil à portée.",
+      "clue": "`nmcli device ___ list` : repérer deux réseaux de même nom, dont un faux.",
       "alt": [
-        "Deux réseaux `Gare_Gratuit` dont un faux : attention à ce ___ public."
+        "WPA3 succède à WPA2 pour protéger ce réseau sans fil."
       ],
       "fact": "Le nom d'un réseau se copie librement : rien ne prouve qu'un point d'accès est le bon."
     },

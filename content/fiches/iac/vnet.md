@@ -2,7 +2,7 @@
 mot: VNET
 titre: Azure Virtual Network
 niveau: 3
-voir_aussi: [CLOUD, LANDINGZONE]
+voir_aussi: [CLOUD]
 docs:
   - titre: Documentation Azure – Réseau virtuel
     url: https://learn.microsoft.com/azure/virtual-network/virtual-networks-overview

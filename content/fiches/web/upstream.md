@@ -2,7 +2,7 @@
 mot: UPSTREAM
 titre: "UPSTREAM : sens client vers serveur"
 niveau: 3
-voir_aussi: [OPCODE, EMIT]
+voir_aussi: [OPCODE]
 docs:
   - titre: "MDN – WebSocket"
     url: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket

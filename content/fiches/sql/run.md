@@ -2,7 +2,7 @@
 mot: RUN
 titre: RUN
 niveau: 1
-voir_aussi: [SCRIPT, EXECUTE, SHELL]
+voir_aussi: [SCRIPT, EXECUTE]
 docs:
   - titre: Documentation SQLite – Interface en ligne de commande
     url: https://www.sqlite.org/cli.html

@@ -2,7 +2,7 @@
 mot: BUFFER
 titre: Tampon (buffer)
 niveau: 3
-voir_aussi: [CACHE, DISK]
+voir_aussi: [CACHE]
 docs:
   - titre: Documentation PostgreSQL – Ressources mémoire
     url: https://www.postgresql.org/docs/current/runtime-config-resource.html

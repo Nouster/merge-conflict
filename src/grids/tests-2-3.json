@@ -78,9 +78,9 @@
       "row": 2,
       "col": 2,
       "answer": "PROFILE",
-      "clue": "Jeu de réglages Spring ou Maven activé selon le contexte, par exemple pour tester.",
+      "clue": "`@Active___s(\"test\")` : charge les réglages Spring réservés aux tests.",
       "alt": [
-        "`@Active___s(\"test\")` : choisit quels beans et propriétés Spring charger."
+        "Jeu de réglages Maven activé par `-P`, par exemple pour les tests lents."
       ],
       "fact": "Spring ne charge `application-test.properties` que si `test` est activé."
     },
@@ -90,9 +90,9 @@
       "row": 3,
       "col": 8,
       "answer": "SPLIT",
-      "clue": "Découpe une chaîne en tableau selon un séparateur, pour vérifier une ligne CSV.",
+      "clue": "`\"a;b\".___(\";\")` : découper une ligne d'un jeu de données CSV dans un test.",
       "alt": [
-        "`\"a;b\".___(\";\")` : donne un tableau de deux éléments à comparer."
+        "`circleci tests ___` : répartit les fichiers de test entre plusieurs machines."
       ],
       "fact": "En Java, `\"a,b,,\".split(\",\")` renvoie deux éléments : les chaînes vides de fin sont retirées."
     },
@@ -102,9 +102,9 @@
       "row": 5,
       "col": 0,
       "answer": "FUTURE",
-      "clue": "Résultat d'un calcul asynchrone pas forcément fini ; `get()` bloque pour l'obtenir.",
+      "clue": "Résultat asynchrone qu'un test attend avec `get(1, SECONDS)` sans bloquer à vie.",
       "alt": [
-        "`Completable___` : variante Java chaînable, dont `join()` attend la valeur."
+        "`Completable___` : type chaînable dont le test attend la valeur avec `join()`."
       ],
       "fact": "Dans un test, préférez `get(1, TimeUnit.SECONDS)` : sans délai, un calcul bloqué fige l'exécution."
     },
@@ -114,9 +114,9 @@
       "row": 5,
       "col": 7,
       "answer": "SIGNAL",
-      "clue": "Notification envoyée à un processus, comme `SIGTERM` pour demander son arrêt.",
+      "clue": "`process.on('SIGINT', fermer)` : le serveur de test réagit à ce message système.",
       "alt": [
-        "`process.on('SIGINT', fermer)` : le serveur de test réagit à quel message système ?"
+        "`SIGKILL` en est un : en test de robustesse, il coupe le processus sans préavis."
       ],
       "fact": "`SIGKILL` ne peut pas être intercepté : aucun nettoyage n'a alors lieu."
     },
@@ -126,9 +126,9 @@
       "row": 7,
       "col": 2,
       "answer": "ARGUMENT",
-      "clue": "Valeur réelle passée à l'appel, par opposition au paramètre déclaré.",
+      "clue": "`___Captor` : récupère la valeur passée à un mock pour l'examiner.",
       "alt": [
-        "`___Captor` : récupère la valeur reçue par une doublure pour l'examiner."
+        "`___Matchers.anyString()` : accepte toute chaîne reçue par la doublure."
       ],
       "fact": "`verify(repo).save(captor.capture())` permet ensuite d'inspecter l'objet réellement transmis."
     },
@@ -138,9 +138,9 @@
       "row": 8,
       "col": 0,
       "answer": "URL",
-      "clue": "Adresse complète d'une ressource : schéma, hôte et chemin.",
+      "clue": "`await expect(page).toHave___(/panier/);` : vérifie la navigation.",
       "alt": [
-        "`await expect(page).toHave___(/panier/);` : vérifie la navigation."
+        "Adresse que `page.goto()` ouvre au début d'un test de bout en bout."
       ],
       "fact": "Avec `baseURL` dans les réglages, `page.goto('/panier')` suffit, sans répéter l'hôte."
     },
@@ -150,9 +150,9 @@
       "row": 9,
       "col": 5,
       "answer": "VIEWPORT",
-      "clue": "Zone d'affichage de la page, distincte de l'écran ; réduite pour imiter un mobile.",
+      "clue": "Zone d'affichage qu'un test Playwright réduit pour imiter un mobile.",
       "alt": [
-        "`{ width: 390, height: 844 }` : quelle zone Playwright dimensionne-t-il ainsi ?"
+        "`page.set___Size({ width: 390, height: 844 })`"
       ],
       "fact": "Les profils d'appareils de Playwright fixent aussi l'agent utilisateur et la densité de pixels."
     },
@@ -234,9 +234,9 @@
       "row": 18,
       "col": 7,
       "answer": "TARGET",
-      "clue": "Dossier où Maven dépose classes compilées et rapports de tests.",
+      "clue": "Dossier Maven des classes et rapports Surefire, effacé par `mvn clean`.",
       "alt": [
-        "`<a ___=\"_blank\">` : ouvre un nouvel onglet que Playwright doit attendre."
+        "`___/surefire-reports` : où lire le détail d'un test en échec."
       ],
       "fact": "`mvn clean` supprime ce dossier pour repartir d'une compilation propre."
     },
@@ -246,9 +246,9 @@
       "row": 0,
       "col": 4,
       "answer": "BROKER",
-      "clue": "Intermédiaire qui reçoit les messages des producteurs pour les consommateurs.",
+      "clue": "Serveur de messages que Testcontainers démarre pour un test d'intégration.",
       "alt": [
-        "Kafka ou RabbitMQ : un test d'intégration le lance souvent dans un conteneur."
+        "`@EmbeddedKafka` en démarre un en mémoire pour les tests Spring."
       ],
       "fact": "Testcontainers propose des modules prêts à l'emploi pour Kafka et RabbitMQ."
     },
@@ -270,9 +270,9 @@
       "row": 0,
       "col": 10,
       "answer": "POLLING",
-      "clue": "Technique : interroger l'état à intervalle régulier au lieu d'attendre un avis.",
+      "clue": "Dans un test, revérifier à intervalle régulier au lieu d'un `sleep` fixe.",
       "alt": [
-        "`toPass()` et Awaitility reposent dessus : revérifier en boucle jusqu'au succès."
+        "Technique d'Awaitility et de `toPass()` : retenter la vérification en boucle."
       ],
       "fact": "Revérifier à intervalle court évite les pauses fixes, trop longues ou trop courtes selon la machine."
     },
@@ -282,11 +282,11 @@
       "row": 0,
       "col": 12,
       "answer": "RESTCLIENT",
-      "clue": "API HTTP fluide et synchrone de Spring 6.1, relève moderne de `RestTemplate`.",
+      "clue": "Client HTTP de Spring 6.1 qu'un test simule avec `MockRestServiceServer`.",
       "alt": [
-        "`___.builder().baseUrl(url)` : prépare des appels HTTP synchrones en Spring."
+        "`@___Test(MeteoService.class)` : tranche Spring Boot pour tester un appel sortant."
       ],
-      "fact": "`@RestClientTest` charge un contexte réduit et fournit un `MockRestServiceServer`."
+      "fact": "`@RestClientTest` fournit un `MockRestServiceServer` qui simule le serveur distant."
     },
     {
       "number": 6,
@@ -294,11 +294,11 @@
       "row": 1,
       "col": 8,
       "answer": "SESSION",
-      "clue": "État gardé entre plusieurs requêtes d'un même utilisateur, dès sa connexion.",
+      "clue": "`scope=\"___\"` : la fixture pytest vit pendant toute l'exécution des tests.",
       "alt": [
-        "pytest : `scope=\"___\"` crée la fixture une seule fois pour toute l'exécution."
+        "Portée pytest la plus large : la fixture n'est créée qu'une fois pour la suite."
       ],
-      "fact": "Playwright peut enregistrer cookies et stockage local avec `storageState` pour éviter de se reconnecter."
+      "fact": "pytest propose les portées `function`, `class`, `module`, `package` et `session`."
     },
     {
       "number": 7,
@@ -342,9 +342,9 @@
       "row": 7,
       "col": 7,
       "answer": "EVENT",
-      "clue": "Fait signalé par le navigateur (clic, saisie) auquel un gestionnaire réagit.",
+      "clue": "`page.waitFor___('download')` : le test attend le signal émis par la page.",
       "alt": [
-        "`page.waitFor___('download')` : attend que la page émette le fait nommé."
+        "`fire___.click(bouton)` : Testing Library simule l'action de l'utilisateur."
       ],
       "fact": "Avec Playwright, on commence à attendre avant l'action déclenchante, sinon on risque de tout manquer."
     },
@@ -390,9 +390,9 @@
       "row": 11,
       "col": 8,
       "answer": "AVG",
-      "clue": "Agrégat SQL de la moyenne ; il ignore les `NULL`, à vérifier dans un jeu de test.",
+      "clue": "`SELECT ___(duree_ms) FROM executions;` : durée moyenne des tests.",
       "alt": [
-        "`SELECT ___(duree_ms) FROM executions;` : durée moyenne des tests."
+        "k6 affiche `___=120ms` pour la durée moyenne des requêtes d'un test de charge."
       ],
       "fact": "Sur zéro ligne, `AVG` renvoie `NULL` et non 0."
     },
@@ -414,9 +414,9 @@
       "row": 13,
       "col": 10,
       "answer": "STRING",
-      "clue": "Type du texte, immuable en Java : on compare avec `equals`, pas avec `==`.",
+      "clue": "Type de la valeur attendue dans `assertEquals(\"ok\", statut)`.",
       "alt": [
-        "`assertEquals(\"ok\", statut);` : de quel type Java est la valeur attendue ?"
+        "`assertThat(statut).isInstanceOf(___.class);` : vérifier qu'on reçoit du texte."
       ],
       "fact": "`assertEquals` compare le contenu avec `equals`, alors que `assertSame` compare les références."
     },

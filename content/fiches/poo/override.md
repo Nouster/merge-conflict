@@ -2,7 +2,7 @@
 mot: OVERRIDE
 titre: "Redéfinir (override)"
 niveau: 1
-voir_aussi: [OVERLOAD, SIGNATURE, EXTENDS]
+voir_aussi: [OVERLOAD, EXTENDS]
 docs:
   - titre: The Java Tutorials – Redéfinir une méthode
     url: https://docs.oracle.com/javase/tutorial/java/IandI/override.html

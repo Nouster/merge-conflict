@@ -2,7 +2,7 @@
 mot: "SET"
 titre: "Verbe set"
 niveau: 2
-voir_aussi: [USER, EXTENSION]
+voir_aussi: [EXTENSION]
 docs:
   - titre: "Documentation GitHub – Verbe set"
     url: https://cli.github.com/manual/gh_secret_set

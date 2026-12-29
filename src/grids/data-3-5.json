@@ -70,11 +70,11 @@
       "row": 2,
       "col": 1,
       "answer": "COMPOSE",
-      "clue": "`$ docker ___ up -d`",
+      "clue": "`from torchvision.transforms import v2\ntf = v2.___([v2.ToImage()])`",
       "alt": [
-        "`tfm = transforms.___([\n    transforms.ToTensor()])`"
+        "`with initialize(config_path=\"conf\"):\n  cfg = ___(config_name=\"train\")`"
       ],
-      "fact": "La première version de cet outil Docker s'appelait Fig, un projet racheté par Docker en 2014."
+      "fact": "L'ordre compte : `Normalize` attend un tenseur, la conversion doit donc passer avant."
     },
     {
       "number": 9,
@@ -106,11 +106,11 @@
       "row": 4,
       "col": 4,
       "answer": "REPLICA",
-      "clue": "`spec:\n  ___s: 3`",
+      "clue": "`s = DistributedSampler(ds,\n  num____s=world_size, rank=rank)`",
       "alt": [
-        "`$ kubectl scale deploy/rag-api \\\n    --___s=5`"
+        "`batch = (64 *\n    strategy.num____s_in_sync)`"
       ],
-      "fact": "Multiplier les copies d'un service LLM multiplie aussi les GPU réservés : la facture suit de près."
+      "fact": "En entraînement distribué synchrone, chaque copie du modèle traite sa part du batch."
     },
     {
       "number": 14,
@@ -190,9 +190,9 @@
       "row": 13,
       "col": 8,
       "answer": "PARSE",
-      "clue": "`tree = ast.___(code)`",
+      "clue": "`df = pd.read_csv(\"ventes.csv\",\n  ____dates=[\"date\"])`",
       "alt": [
-        "`tree = ET.___(\"sitemap.xml\")`"
+        "`xl = pd.ExcelFile(\"ventes.xlsx\")\ndf = xl.___(\"2026\")`"
       ],
       "fact": "Un agent ne doit jamais passer la sortie d'un modèle à eval : décodez-la, puis validez son schéma."
     },
@@ -214,9 +214,9 @@
       "row": 15,
       "col": 8,
       "answer": "DUPE",
-      "clue": "`$ f___s -r docs/`",
+      "clue": "`import de___\nm = de___.Gazetteer(fields)`",
       "alt": [
-        "`$ j___s -r corpus/`"
+        "`___s = set(train.id) & set(test.id)\nassert not ___s`"
       ],
       "fact": "Des passages en double dans un index RAG occupent plusieurs places du top k et évincent les autres sources."
     },
@@ -370,9 +370,9 @@
       "row": 8,
       "col": 3,
       "answer": "SHARD",
-      "clue": "`client.create_collection(\n    \"docs\",\n    ____number=4)`",
+      "clue": "`part = tf_ds.___(\n  num_workers, worker_index)`",
       "alt": [
-        "`part = ds.___(8, index=rank)`"
+        "`model.save_pretrained(\"out\",\n  max_____size=\"2GB\")`"
       ],
       "fact": "Une clé de répartition mal choisie crée un point chaud : un nœud sature pendant que les autres dorment."
     },
@@ -381,12 +381,12 @@
       "dir": "down",
       "row": 8,
       "col": 11,
-      "answer": "CONSISTENCY",
-      "clue": "`cqlsh> ___ QUORUM;`",
+      "answer": "PANDAS",
+      "clue": "`import ___ as pd`",
       "alt": [
-        "`client.query_points(\n    \"docs\", query=v,\n    ___=\"majority\")`"
+        "`df = ___.read_csv(\"ventes.csv\")`"
       ],
-      "fact": "Exiger l'accord de plus de répliques réduit les lectures périmées, au prix de la latence et de la disponibilité."
+      "fact": "Son nom vient de « panel data », terme d'économétrie, et non de l'animal."
     },
     {
       "number": 19,

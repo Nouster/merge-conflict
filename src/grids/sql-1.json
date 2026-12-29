@@ -6,7 +6,7 @@
   "branch": "feat/lire",
   "crossed": true,
   "width": 13,
-  "height": 18,
+  "height": 19,
   "mystery": {
     "answer": "RELATIONAL",
     "clue": "Modèle de base où l'information vit dans des tables liées entre elles.",
@@ -21,36 +21,36 @@
         10
       ],
       [
-        14,
-        10
+        11,
+        7
       ],
       [
         1,
         1
       ],
       [
-        0,
+        18,
         6
       ],
       [
-        9,
-        3
+        15,
+        12
       ],
       [
         6,
         5
       ],
       [
-        10,
+        8,
+        12
+      ],
+      [
+        13,
+        10
+      ],
+      [
+        8,
         8
-      ],
-      [
-        16,
-        7
-      ],
-      [
-        7,
-        9
       ]
     ]
   },
@@ -61,9 +61,9 @@
       "row": 0,
       "col": 1,
       "answer": "PROMPT",
-      "clue": "Invite affichée par un outil en ligne de commande, qui attend votre saisie.",
+      "clue": "Dans `psql`, le `mydb=#` qui attend ta requête ; `mydb-#` attend la suite.",
       "alt": [
-        "`mydb=#` est un exemple de ___."
+        "`\\set ___1 '%/> '` personnalise ce que `psql` affiche avant ta saisie."
       ],
       "fact": "Dans psql, le signe # à la fin indique un superutilisateur, > un compte ordinaire."
     },
@@ -97,9 +97,9 @@
       "row": 3,
       "col": 3,
       "answer": "PAGE",
-      "clue": "Portion d'un long résultat, affichée à l'écran en une fois.",
+      "clue": "Tranche de résultats obtenue avec `LIMIT` et `OFFSET`, comme les lignes 41 à 60.",
       "alt": [
-        "`LIMIT 20 OFFSET 40` donne la 3e ___."
+        "Avec `LIMIT 20 OFFSET 40`, la requête renvoie la 3e ___ de la liste."
       ],
       "fact": "Un numéro très grand avec OFFSET est lent : la base lit puis jette les lignes précédentes."
     },
@@ -109,9 +109,9 @@
       "row": 5,
       "col": 0,
       "answer": "PORT",
-      "clue": "Numéro qui désigne un service précis sur une machine.",
+      "clue": "PostgreSQL écoute sur le 5432, MySQL sur le 3306 : c'est son numéro de ___.",
       "alt": [
-        "`postgresql://localhost:5432` : 5432 est le ___."
+        "`psql -p 5433` : `-p` choisit ce numéro pour joindre le serveur."
       ],
       "fact": "PostgreSQL écoute par défaut sur 5432 et MySQL sur 3306."
     },
@@ -121,9 +121,9 @@
       "row": 5,
       "col": 10,
       "answer": "NOT",
-      "clue": "Opérateur qui inverse une condition.",
+      "clue": "`IS ___ NULL` : garder seulement les lignes où la colonne est renseignée.",
       "alt": [
-        "`WHERE ___ actif`"
+        "`___ EXISTS (SELECT …)` : trouver les clients sans aucune commande."
       ],
       "fact": "Appliqué à une valeur inconnue, il donne encore inconnu, et la ligne est écartée."
     },
@@ -157,7 +157,7 @@
       "row": 8,
       "col": 8,
       "answer": "LOGIN",
-      "clue": "Ouverture d'une session avec un nom et un secret.",
+      "clue": "Attribut d'un rôle PostgreSQL sans lequel il ne peut pas se connecter.",
       "alt": [
         "`CREATE ROLE ada ___ PASSWORD 'x';`"
       ],
@@ -200,7 +200,7 @@
       "fact": "Dans MySQL, TIMESTAMP est converti selon le fuseau horaire, pas ce type."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 13,
       "col": 7,
@@ -212,7 +212,7 @@
       "fact": "La même commande sert aussi à créer des vues, des index ou des utilisateurs."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 14,
       "col": 0,
@@ -238,8 +238,8 @@
     {
       "number": 31,
       "dir": "across",
-      "row": 16,
-      "col": 6,
+      "row": 18,
+      "col": 4,
       "answer": "PATTERN",
       "clue": "Modèle de texte, avec des caractères spéciaux, comparé aux valeurs.",
       "alt": [
@@ -253,9 +253,9 @@
       "row": 0,
       "col": 1,
       "answer": "PASSWORD",
-      "clue": "Secret qui prouve l'identité d'un compte.",
+      "clue": "Mot-clé de `CREATE ROLE` qui fixe le secret demandé à la connexion.",
       "alt": [
-        "`CREATE USER ada WITH ___ '…';`"
+        "La variable `PG___` fournit ce secret à `psql`, qui ne le demande plus."
       ],
       "fact": "Un serveur sérieux n'en garde qu'une empreinte, jamais le texte lisible."
     },
@@ -265,9 +265,9 @@
       "row": 0,
       "col": 3,
       "answer": "OUTPUT",
-      "clue": "En anglais, ce qu'un programme renvoie : l'inverse de l'entrée.",
+      "clue": "`EXPLAIN (VERBOSE)` liste sous « ___ » les colonnes que renvoie chaque nœud.",
       "alt": [
-        "`psql -o result.txt` enregistre l'___ dans un fichier."
+        "`psql --___=res.txt` écrit le résultat des requêtes dans un fichier."
       ],
       "fact": "Dans SQL Server, ce mot sert aussi de clause pour récupérer les lignes modifiées."
     },
@@ -313,9 +313,9 @@
       "row": 1,
       "col": 8,
       "answer": "SAMPLE",
-      "clue": "Petit échantillon de données servant à tester.",
+      "clue": "`TABLE___ BERNOULLI(10)` lit environ 10 % des lignes d'une table.",
       "alt": [
-        "`CREATE TABLE ____data AS SELECT …`"
+        "MongoDB : l'étape `$___` tire des documents au hasard."
       ],
       "fact": "PostgreSQL sait tirer un échantillon au hasard avec la clause TABLESAMPLE."
     },
@@ -337,9 +337,9 @@
       "row": 6,
       "col": 9,
       "answer": "FLOAT",
-      "clue": "Type des nombres à virgule approchés.",
+      "clue": "Type SQL approché, à éviter pour des montants : préférer `NUMERIC`.",
       "alt": [
-        "`SELECT 0.1::___ + 0.2::___;  -- 0.30000000000000004`"
+        "`SELECT 0.1::___ + 0.2::___;` donne `0.30000000000000004`."
       ],
       "fact": "Pour de l'argent, mieux vaut un type décimal exact : les arrondis s'accumulent sinon."
     },
@@ -349,9 +349,9 @@
       "row": 7,
       "col": 2,
       "answer": "LOG",
-      "clue": "Journal où le serveur note ce qui se passe, erreurs comprises.",
+      "clue": "Fichier où PostgreSQL note ses erreurs et, sur demande, les requêtes lentes.",
       "alt": [
-        "`ls /var/___/postgresql/`"
+        "`____min_duration_statement` : repérer les requêtes trop lentes."
       ],
       "fact": "On peut demander à PostgreSQL d'y noter les requêtes les plus lentes."
     },
@@ -407,18 +407,6 @@
       "number": 25,
       "dir": "down",
       "row": 12,
-      "col": 10,
-      "answer": "FALSE",
-      "clue": "Valeur logique opposée à vrai.",
-      "alt": [
-        "`(1 = 2)` a la même valeur logique que le mot-clé `___`."
-      ],
-      "fact": "MySQL n'a pas de vrai booléen : il range cette valeur sous la forme du nombre 0."
-    },
-    {
-      "number": 26,
-      "dir": "down",
-      "row": 12,
       "col": 12,
       "answer": "DEFINE",
       "clue": "En anglais, fixer la forme d'un objet : ses colonnes et leurs règles.",
@@ -428,16 +416,28 @@
       "fact": "Définir une structure et la remplir sont deux étapes distinctes : la base refuse d'écrire sans définition."
     },
     {
-      "number": 29,
+      "number": 28,
       "dir": "down",
       "row": 14,
       "col": 6,
-      "answer": "COPY",
-      "clue": "Commande PostgreSQL qui charge ou exporte d'un coup le contenu d'un fichier.",
+      "answer": "COUNT",
+      "clue": "Fonction qui compte des lignes ou des valeurs.",
       "alt": [
-        "`___ client FROM STDIN CSV;`"
+        "`SELECT ___(*) FROM client;`"
       ],
-      "fact": "Elle est nettement plus rapide que des milliers d'insertions séparées."
+      "fact": "Avec une étoile elle compte toutes les lignes ; avec une colonne, elle ignore les NULL."
+    },
+    {
+      "number": 29,
+      "dir": "down",
+      "row": 15,
+      "col": 10,
+      "answer": "JOIN",
+      "clue": "Mot-clé qui réunit les lignes de deux tables.",
+      "alt": [
+        "`FROM a ___ b ON a.id = b.a_id`"
+      ],
+      "fact": "Seul, il équivaut à INNER JOIN."
     }
   ]
 }

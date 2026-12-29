@@ -30,12 +30,12 @@
         4
       ],
       [
-        3,
-        4
+        14,
+        0
       ],
       [
-        15,
-        0
+        5,
+        5
       ]
     ]
   },
@@ -74,9 +74,9 @@
       "row": 4,
       "col": 3,
       "answer": "CHANGE",
-      "clue": "Mot anglais pour une modification apportée à un fichier.",
+      "clue": "« Request ___s » : la revue qui demande des retouches avant de fusionner.",
       "alt": [
-        "« Files ___d » : l'onglet d'une pull request qui les montre."
+        "`git status` : « ___s to be committed » liste ce qui est indexé."
       ],
       "fact": "GitHub affiche en vert les lignes ajoutées et en rouge les lignes retirées."
     },
@@ -131,6 +131,18 @@
     {
       "number": 14,
       "dir": "across",
+      "row": 9,
+      "col": 7,
+      "answer": "REVIEW",
+      "clue": "Relecture d'une pull request par quelqu'un d'autre.",
+      "alt": [
+        "`gh pr ___ --approve`"
+      ],
+      "fact": "Elle attrape des bugs et partage la connaissance dans l'équipe."
+    },
+    {
+      "number": 15,
+      "dir": "across",
       "row": 10,
       "col": 0,
       "answer": "SNIPPET",
@@ -153,7 +165,7 @@
       "fact": "Un fichier `CONTRIBUTING.md` explique souvent comment s'y prendre."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "across",
       "row": 13,
       "col": 0,
@@ -165,7 +177,7 @@
       "fact": "GitHub affiche l'avancement, comme « 3 of 5 tasks »."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 14,
       "col": 4,
@@ -177,7 +189,7 @@
       "fact": "Elle affiche une empreinte courte suivie du titre du commit."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 16,
       "col": 1,
@@ -189,7 +201,7 @@
       "fact": "Ce site est servi à une adresse du type `utilisateur.github.io`."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
       "row": 16,
       "col": 7,
@@ -199,6 +211,18 @@
         "`git config --___ user.name \"Ada\"`"
       ],
       "fact": "Ces réglages sont écrits dans le fichier `~/.gitconfig`."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 18,
+      "col": 0,
+      "answer": "SSH",
+      "clue": "Protocole sécurisé qui parle au dépôt distant avec une clé, sans mot de passe.",
+      "alt": [
+        "`git@github.com:equipe/projet.git` l'utilise."
+      ],
+      "fact": "La clé publique va chez l'hébergeur, la privée reste chez toi."
     },
     {
       "number": 28,
@@ -309,7 +333,7 @@
       "fact": "Une GitHub App demande des droits précis, dépôt par dépôt."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "down",
       "row": 10,
       "col": 0,
@@ -321,7 +345,7 @@
       "fact": "Elle refuse de partir si des changements risquent d'être écrasés."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "down",
       "row": 10,
       "col": 3,
@@ -333,7 +357,7 @@
       "fact": "Git les crée pour gagner de la place et du temps de transfert."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "down",
       "row": 10,
       "col": 6,
@@ -343,18 +367,6 @@
         "Séparée du corps par une ligne vide."
       ],
       "fact": "Sous 50 caractères, elle reste entière dans la plupart des outils."
-    },
-    {
-      "number": 17,
-      "dir": "down",
-      "row": 10,
-      "col": 10,
-      "answer": "PRUNE",
-      "clue": "Nettoyer les références à des branches disparues du serveur.",
-      "alt": [
-        "`git fetch --___` : le ménage des origin/…"
-      ],
-      "fact": "Sans lui, une branche supprimée reste listée par `git branch -r`."
     },
     {
       "number": 18,
@@ -369,19 +381,7 @@
       "fact": "Il évite d'entasser toute la documentation dans le README."
     },
     {
-      "number": 20,
-      "dir": "down",
-      "row": 12,
-      "col": 12,
-      "answer": "EMAIL",
-      "clue": "Adresse enregistrée dans chaque commit, à côté de ton nom.",
-      "alt": [
-        "`git config user.___ \"ada@exemple.fr\"`"
-      ],
-      "fact": "L'hébergeur s'en sert pour relier un commit à ton compte."
-    },
-    {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 13,
       "col": 2,
@@ -393,7 +393,7 @@
       "fact": "Pratique pour effacer les « correction typo » de l'historique."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "down",
       "row": 14,
       "col": 4,
@@ -405,7 +405,7 @@
       "fact": "Un ticket le reste tant que personne ne le ferme."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 14,
       "col": 7,
@@ -417,7 +417,7 @@
       "fact": "Cette commande ouvre le navigateur et enregistre un jeton."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "down",
       "row": 16,
       "col": 10,

@@ -2,7 +2,7 @@
 mot: THROWS
 titre: throws
 niveau: 2
-voir_aussi: [THROW, CHECKED, EXCEPTION, SIGNATURE]
+voir_aussi: [THROW, CHECKED, EXCEPTION]
 docs:
   - titre: The Java Tutorials – Spécifier les exceptions lancées
     url: https://docs.oracle.com/javase/tutorial/essential/exceptions/declaring.html

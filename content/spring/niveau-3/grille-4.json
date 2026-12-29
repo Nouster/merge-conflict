@@ -4,301 +4,73 @@
   "title": "Performance et transactions",
   "branch": "perf/base",
   "seed": 1,
-  "mystery": {
-    "answer": "CONTENTION",
-    "clue": "Concurrence pour une ressource partagée : verrou, connexion, ligne.",
-    "fact": "Elle limite le débit bien avant le processeur : c'est souvent la vraie cause de lenteur."
-  },
+  "mystery": {"answer": "CONTENTION", "clue": "Pool HikariCP saturé ou verrou dans un bean Spring : les threads se disputent.", "fact": "Elle limite le débit bien avant le processeur : c'est souvent la vraie cause de lenteur."},
   "words": [
-    {
-      "answer": "HIT",
-      "clue": "Log `DEBUG ... cache ___ for key user:42` : la valeur vient du cache",
-      "alt": [
-        "Requête servie depuis le cache, sans toucher à la base de données"
-      ],
-      "fact": "Un bon taux de réussite du cache réduit fortement la charge sur la base."
-    },
-    {
-      "answer": "EMIT",
-      "clue": "Envoyer une valeur dans un flux à la main : `sink.try___Next(item)`",
-      "alt": [
-        "Action de pousser un signal dans un flux, depuis du code impératif"
-      ],
-      "fact": "Reactor renvoie un code de résultat au lieu de lever une exception en cas d'échec."
-    },
-    {
-      "answer": "MAXSIZE",
-      "clue": "Borne du nombre d'entrées d'un cache, en deux mots anglais collés : plafond et taille",
-      "alt": [
-        "Plafond d'entrées qu'un cache peut contenir avant d'en retirer"
-      ],
-      "fact": "Caffeine retire les entrées les moins utiles quand la limite est atteinte."
-    },
-    {
-      "answer": "ISOLATION",
-      "clue": "`@Transactional(___ = SERIALIZABLE)` : règle ce que voit une transaction des autres.",
-      "alt": [
-        "`READ_COMMITTED` ou `SERIALIZABLE` : plus il est strict, plus on attend."
-      ],
-      "fact": "Plus le niveau est strict, moins il y a d'anomalies, mais plus le débit baisse."
-    },
-    {
-      "answer": "MEMORY",
-      "clue": "Directive Redis qui plafonne la RAM du cache : `max___ 256mb` dans redis.conf",
-      "alt": [
-        "Quantité de mémoire vive qu'un serveur peut utiliser pour garder des données"
-      ],
-      "fact": "Quand la limite est atteinte, Redis applique la politique d'éviction configurée."
-    },
-    {
-      "answer": "ZIPKIN",
-      "clue": "Serveur de traces distribuées : `management.___.tracing.endpoint` (port 9411)",
-      "alt": [
-        "Outil qui affiche la durée de chaque étape d'une requête passant par plusieurs services"
-      ],
-      "fact": "Il reçoit les spans envoyés par les applications et reconstruit la trace complète."
-    },
-    {
-      "answer": "EVICT",
-      "clue": "Retirer une entrée du cache après une modification : `@Cache___(key = \"#id\")`",
-      "alt": [
-        "Supprimer une donnée devenue fausse pour qu'elle soit relue depuis la base"
-      ],
-      "fact": "L'option allEntries permet de vider tout le cache d'un coup."
-    },
-    {
-      "answer": "CONTRACT",
-      "clue": "Accord de test entre services : `spring-cloud-starter-___-verifier`",
-      "alt": [
-        "Description écrite des requêtes et réponses attendues entre un client et un service"
-      ],
-      "fact": "Le fournisseur vérifie automatiquement qu'il respecte les attentes de chaque consommateur."
-    },
-    {
-      "answer": "READINESS",
-      "clue": "Sonde Kubernetes : si elle échoue, le pod reste en vie mais ne reçoit plus de trafic.",
-      "alt": [
-        "`/actuator/health/___` : « l'application peut-elle servir des requêtes ? »."
-      ],
-      "fact": "À l'arrêt en douceur, elle passe à `OUT_OF_SERVICE` avant la fermeture."
-    },
-    {
-      "answer": "WAR",
-      "clue": "Format de déploiement Java pour un serveur d'applications : `<packaging>___</packaging>`",
-      "alt": [
-        "Archive Java qu'on dépose dans un serveur comme Tomcat, au lieu d'un jar exécutable"
-      ],
-      "fact": "Un jar exécutable embarque déjà son propre serveur, contrairement à ce format."
-    },
-    {
-      "answer": "ONERROR",
-      "clue": "Méthode d'un Subscriber appelée si le flux échoue : `public void ___(Throwable e) { }`",
-      "alt": [
-        "Méthode du Subscriber qui reçoit l'exception, sans nouvelle valeur ensuite"
-      ],
-      "fact": "Après le signal d'erreur, le flux est terminé et ne transmet plus rien."
-    },
-    {
-      "answer": "KEYSTORE",
-      "clue": "Ton serveur refuse de démarrer en HTTPS : le fichier de clés .p12 est introuvable",
-      "alt": [
-        "Fichier protégé par mot de passe qui contient les clés et certificats TLS"
-      ],
-      "fact": "Le format PKCS12 (.p12) est un standard que Java lit nativement."
-    },
-    {
-      "answer": "SIGNATURE",
-      "clue": "Troisième partie d'un JWT, qui prouve l'intégrité : `header.payload.___`",
-      "alt": [
-        "Empreinte cryptographique calculée avec une clé secrète ou privée"
-      ],
-      "fact": "Un JWT se lit sans clé, mais sa vérification garantit qu'il n'a pas été modifié."
-    },
-    {
-      "answer": "CONSENT",
-      "clue": "Une appli tierce veut lire ton profil : un écran te demande de valider l'accès",
-      "alt": [
-        "Accord explicite de l'utilisateur, donné avant qu'une application n'accède à ses données"
-      ],
-      "fact": "OAuth2 demande cet accord sur un écran dédié, à chaque nouveau périmètre d'accès."
-    },
-    {
-      "answer": "VIEW",
-      "clue": "Ton contrôleur renvoie `users`, mais la page affichée signale un template introuvable",
-      "alt": [
-        "Rendu HTML renvoyé au navigateur par un contrôleur MVC, désigné par son nom"
-      ],
-      "fact": "Thymeleaf est le moteur de rendu le plus courant avec Spring MVC."
-    },
-    {
-      "answer": "MATCH",
-      "clue": "Vrai si tout le texte correspond au motif : `s.___es(regex)` en Java",
-      "alt": [
-        "Opération de correspondance qui exige que tout le texte corresponde au motif"
-      ],
-      "fact": "Le motif regex est interprété par le moteur d'expressions régulières de Java."
-    },
-    {
-      "answer": "REJECT",
-      "clue": "Exception levée quand un pool refuse une tâche : `___edExecutionException`",
-      "alt": [
-        "Refuser une tâche soumise quand le pool est plein et sa file aussi"
-      ],
-      "fact": "La politique AbortPolicy lève cette exception, c'est le comportement par défaut."
-    },
-    {
-      "answer": "BULK",
-      "clue": "Insérer 10 000 lignes une par une est lent : il vaut mieux les regrouper en lots",
-      "alt": [
-        "Opération unique qui écrit un grand volume de lignes d'un coup, par lots"
-      ],
-      "fact": "Hibernate regroupe les insertions avec hibernate.jdbc.batch_size pour réduire les allers-retours."
-    },
-    {
-      "answer": "BROKER",
-      "clue": "Intermédiaire de messages : `spring.activemq.___-url=tcp://localhost:61616`",
-      "alt": [
-        "Serveur qui reçoit les messages des producteurs et les transmet aux consommateurs"
-      ],
-      "fact": "ActiveMQ Artemis est un exemple de ce type de serveur, libre et très répandu."
-    },
-    {
-      "answer": "RABBIT",
-      "clue": "Courtier de messages open source qui implémente AMQP : `spring.___mq.host=localhost`",
-      "alt": [
-        "Serveur de messagerie qui route les messages via des échanges et des files"
-      ],
-      "fact": "Il est écrit en Erlang et s'administre via une console web."
-    },
-    {
-      "answer": "SHARED",
-      "clue": "Adjectif anglais du verrou de lecture : plusieurs le détiennent, aucun n'écrit la ligne",
-      "alt": [
-        "Verrou posé sur une ligne : d'autres peuvent la lire, personne ne peut la modifier"
-      ],
-      "fact": "Le verrou exclusif s'obtient avec FOR UPDATE et bloque aussi les lectures verrouillantes."
-    },
-    {
-      "answer": "TASK",
-      "clue": "Unité de travail soumise à un pool de threads, souvent un `Runnable`",
-      "alt": [
-        "Travail à exécuter en arrière-plan, soumis à un exécuteur de threads"
-      ],
-      "fact": "Un pool de threads de taille fixe limite le nombre d'unités exécutées en même temps."
-    },
-    {
-      "answer": "PESSIMIST",
-      "clue": "Verrou posé dès la lecture, qui suppose un conflit probable : `LockModeType.___IC_WRITE`",
-      "alt": [
-        "Verrouillage qui bloque la ligne dès la lecture, par prudence"
-      ],
-      "fact": "Il s'oppose au verrouillage optimiste, qui détecte les conflits au moment d'écrire."
-    },
-    {
-      "answer": "TTL",
-      "clue": "Ta clé Redis disparaît toute seule au bout de 60 secondes, sans rien supprimer",
-      "alt": [
-        "Durée de vie d'une entrée de cache, au terme de laquelle elle expire"
-      ],
-      "fact": "Une clé Redis peut recevoir une durée d'expiration avec la commande EXPIRE."
-    },
-    {
-      "answer": "CLAIM",
-      "clue": "Information d'un jeton JWT : `jwt.get___(\"roles\")` renvoie les rôles",
-      "alt": [
-        "Champ d'un jeton qui transporte une information, comme le nom ou l'expiration"
-      ],
-      "fact": "Le champ exp d'un JWT indique son heure d'expiration, en secondes depuis 1970."
-    },
-    {
-      "answer": "AWAIT",
-      "clue": "Mot-clé JavaScript ou C# qui suspend une fonction jusqu'au résultat, sans bloquer",
-      "alt": [
-        "Suspendre le code courant jusqu'au résultat d'une opération asynchrone"
-      ],
-      "fact": "Un thread bloqué en attente consomme une ressource, même sans rien calculer."
-    },
-    {
-      "answer": "LATENCY",
-      "clue": "Chaque appel HTTP prend 1,2 s alors que la base répond en 2 ms : le délai s'accumule",
-      "alt": [
-        "Temps d'attente entre l'envoi d'une demande et la réception de sa réponse"
-      ],
-      "fact": "La latence réseau entre deux services d'un même datacenter est souvent de l'ordre de la milliseconde."
-    },
-    {
-      "answer": "OVERHEAD",
-      "clue": "Une méthode simple met plus longtemps à répondre à cause de la couche proxy",
-      "alt": [
-        "Coût supplémentaire en temps ou mémoire qu'ajoute un mécanisme intermédiaire"
-      ],
-      "fact": "Le proxy de @Transactional ajoute un petit surcoût à chaque appel de méthode."
-    },
-    {
-      "answer": "STALE",
-      "clue": "En-tête HTTP `Cache-Control: max-age=60, ___-while-revalidate=30`",
-      "alt": [
-        "Donnée périmée encore servie depuis le cache, en attendant son rafraîchissement"
-      ],
-      "fact": "Servir une donnée périmée rapidement vaut souvent mieux qu'attendre la base."
-    },
-    {
-      "answer": "FAILED",
-      "clue": "Statut Spring Batch après une erreur : `BatchStatus.___`",
-      "alt": [
-        "État final d'un job dont une étape a levé une exception non gérée"
-      ],
-      "fact": "Un job en échec peut être relancé, en reprenant là où il s'était arrêté."
-    },
-    {
-      "answer": "ORDER",
-      "clue": "Clause SQL qui trie le résultat : `SELECT * FROM users ___ BY nom`",
-      "alt": [
-        "Clause qui trie les lignes renvoyées, par exemple par date croissante"
-      ],
-      "fact": "Sans cette clause, la base ne garantit aucun ordre dans les lignes renvoyées."
-    },
-    {
-      "answer": "JMH",
-      "clue": "Harnais de microbenchmarks Java : `org.openjdk.___.infra.Blackhole`",
-      "alt": [
-        "Outil qui mesure proprement de petites méthodes Java, en évitant les pièges du JIT"
-      ],
-      "fact": "Il s'utilise avec l'annotation @Benchmark sur les méthodes à mesurer."
-    }
+    {"answer": "HIT", "clue": "`cache.gets{result=\"___\"}` : métrique Spring d'une valeur trouvée", "alt": ["Un `@Cacheable` répond sans exécuter la méthode : c'est un cache ___"], "fact": "Un bon taux de réussite du cache réduit fortement la charge sur la base."},
+    {"answer": "EMIT", "clue": "Envoyer une valeur dans un flux à la main : `sink.try___Next(item)`", "alt": ["Action de pousser un signal dans un flux, depuis du code impératif"], "fact": "Reactor renvoie un code de résultat au lieu de lever une exception en cas d'échec."},
+    {"answer": "MAXSIZE", "clue": "Plafond d'entrées d'un cache Caffeine, réglable via `spring.cache.caffeine.spec`", "alt": ["Quand un cache Spring géré par Caffeine dépasse ce nombre d'entrées, il en évince"], "fact": "Caffeine retire les entrées les moins utiles quand la limite est atteinte."},
+    {"answer": "ISOLATION", "clue": "`@Transactional(___ = SERIALIZABLE)` : règle ce que voit une transaction des autres.", "alt": ["`READ_COMMITTED` ou `SERIALIZABLE` : plus il est strict, plus on attend."], "fact": "Plus le niveau est strict, moins il y a d'anomalies, mais plus le débit baisse."},
+    {"answer": "MEMORY", "clue": "Redis derrière `@Cacheable` : `max___ 256mb` plafonne sa RAM", "alt": ["`jvm.___.used` : métrique Actuator de la RAM prise par ton appli Spring"], "fact": "Quand la limite est atteinte, Redis applique la politique d'éviction configurée."},
+    {"answer": "ZIPKIN", "clue": "Serveur de traces distribuées : `management.___.tracing.endpoint` (port 9411)", "alt": ["Outil qui affiche la durée de chaque étape d'une requête passant par plusieurs services"], "fact": "Il reçoit les spans envoyés par les applications et reconstruit la trace complète."},
+    {"answer": "EVICT", "clue": "Retirer une entrée du cache après une modification : `@Cache___(key = \"#id\")`", "alt": ["Supprimer une donnée devenue fausse pour qu'elle soit relue depuis la base"], "fact": "L'option allEntries permet de vider tout le cache d'un coup."},
+    {"answer": "CONTRACT", "clue": "Accord de test entre services : `spring-cloud-starter-___-verifier`", "alt": ["Description écrite des requêtes et réponses attendues entre un client et un service"], "fact": "Le fournisseur vérifie automatiquement qu'il respecte les attentes de chaque consommateur."},
+    {"answer": "READINESS", "clue": "`/actuator/health/___` : l'appli Spring peut-elle recevoir du trafic ?", "alt": ["`___State.REFUSING_TRAFFIC` : état publié par Spring Boot, pod toujours en vie"], "fact": "À l'arrêt en douceur, elle passe à `OUT_OF_SERVICE` avant la fermeture."},
+    {"answer": "WAR", "clue": "Format de déploiement Java pour un serveur d'applications : `<packaging>___</packaging>`", "alt": ["Archive Java qu'on dépose dans un serveur comme Tomcat, au lieu d'un jar exécutable"], "fact": "Un jar exécutable embarque déjà son propre serveur, contrairement à ce format."},
+    {"answer": "ONERROR", "clue": "Méthode d'un Subscriber appelée si le flux échoue : `public void ___(Throwable e) { }`", "alt": ["Méthode du Subscriber qui reçoit l'exception, sans nouvelle valeur ensuite"], "fact": "Après le signal d'erreur, le flux est terminé et ne transmet plus rien."},
+    {"answer": "KEYSTORE", "clue": "Ton serveur refuse de démarrer en HTTPS : le fichier de clés .p12 est introuvable", "alt": ["Fichier protégé par mot de passe qui contient les clés et certificats TLS"], "fact": "Le format PKCS12 (.p12) est un standard que Java lit nativement."},
+    {"answer": "SIGNATURE", "clue": "`___Algorithm.RS256` : comment Spring Security vérifie l'intégrité d'un JWT", "alt": ["`JwtDecoder` rejette le jeton retouché : sa 3e partie ne correspond plus"], "fact": "Un JWT se lit sans clé, mais sa vérification garantit qu'il n'a pas été modifié."},
+    {"answer": "CONSENT", "clue": "Écran de Spring Authorization Server où l'utilisateur approuve les accès", "alt": ["`requireAuthorization___(true)` : Spring demande l'accord de l'utilisateur"], "fact": "OAuth2 demande cet accord sur un écran dédié, à chaque nouveau périmètre d'accès."},
+    {"answer": "VIEW", "clue": "Ton contrôleur renvoie `users`, mais la page affichée signale un template introuvable", "alt": ["Rendu HTML renvoyé au navigateur par un contrôleur MVC, désigné par son nom"], "fact": "Thymeleaf est le moteur de rendu le plus courant avec Spring MVC."},
+    {"answer": "MATCH", "clue": "Vrai si tout le texte correspond au motif : `s.___es(regex)` en Java", "alt": ["Opération de correspondance qui exige que tout le texte corresponde au motif"], "fact": "Le motif regex est interprété par le moteur d'expressions régulières de Java."},
+    {"answer": "REJECT", "clue": "Exception levée quand un pool refuse une tâche : `___edExecutionException`", "alt": ["Refuser une tâche soumise quand le pool est plein et sa file aussi"], "fact": "La politique AbortPolicy lève cette exception, c'est le comportement par défaut."},
+    {"answer": "BULK", "clue": "`@Modifying @Query` : mise à jour « ___ », sans charger les entités", "alt": ["`___Operations` : interface Spring Data MongoDB pour écrire en masse"], "fact": "Hibernate regroupe les insertions avec hibernate.jdbc.batch_size pour réduire les allers-retours."},
+    {"answer": "BROKER", "clue": "Intermédiaire de messages : `spring.activemq.___-url=tcp://localhost:61616`", "alt": ["Serveur qui reçoit les messages des producteurs et les transmet aux consommateurs"], "fact": "ActiveMQ Artemis est un exemple de ce type de serveur, libre et très répandu."},
+    {"answer": "RABBIT", "clue": "Courtier de messages open source qui implémente AMQP : `spring.___mq.host=localhost`", "alt": ["Serveur de messagerie qui route les messages via des échanges et des files"], "fact": "Il est écrit en Erlang et s'administre via une console web."},
+    {"answer": "SHARED", "clue": "`PESSIMISTIC_READ` : Spring Data pose un verrou « ___ » entre lecteurs", "alt": ["Verrou JPA compatible avec d'autres lecteurs, au contraire de `PESSIMISTIC_WRITE`"], "fact": "Le verrou exclusif s'obtient avec FOR UPDATE et bloque aussi les lectures verrouillantes."},
+    {"answer": "TASK", "clue": "Unité de travail soumise à un pool de threads, souvent un `Runnable`", "alt": ["Travail à exécuter en arrière-plan, soumis à un exécuteur de threads"], "fact": "Un pool de threads de taille fixe limite le nombre d'unités exécutées en même temps."},
+    {"answer": "PESSIMIST", "clue": "Verrou posé dès la lecture, qui suppose un conflit probable : `LockModeType.___IC_WRITE`", "alt": ["Verrouillage qui bloque la ligne dès la lecture, par prudence"], "fact": "Il s'oppose au verrouillage optimiste, qui détecte les conflits au moment d'écrire."},
+    {"answer": "TTL", "clue": "Sigle de la durée réglée par `spring.cache.redis.time-to-live`", "alt": ["`RedisCacheConfiguration.entry___(...)` : Spring fait expirer les entrées"], "fact": "Une clé Redis peut recevoir une durée d'expiration avec la commande EXPIRE."},
+    {"answer": "CLAIM", "clue": "Information d'un jeton JWT : `jwt.get___(\"roles\")` renvoie les rôles", "alt": ["Champ d'un jeton qui transporte une information, comme le nom ou l'expiration"], "fact": "Le champ exp d'un JWT indique son heure d'expiration, en secondes depuis 1970."},
+    {"answer": "LATENCY", "clue": "Ce que `http.server.requests` révèle : le délai de réponse de ton API Spring", "alt": ["Dix appels `RestClient` de 1,2 s à la suite : c'est ce délai réseau qui s'additionne"], "fact": "La latence réseau entre deux services d'un même datacenter est souvent de l'ordre de la milliseconde."},
+    {"answer": "OVERHEAD", "clue": "Une méthode simple met plus longtemps à répondre à cause de la couche proxy", "alt": ["Coût supplémentaire en temps ou mémoire qu'ajoute un mécanisme intermédiaire"], "fact": "Le proxy de @Transactional ajoute un petit surcoût à chaque appel de méthode."},
+    {"answer": "STALE", "clue": "`CacheControl...___WhileRevalidate(...)` : Spring autorise du périmé", "alt": ["`___ObjectStateException` : Hibernate, sous Spring, voit une entité dépassée"], "fact": "Servir une donnée périmée rapidement vaut souvent mieux qu'attendre la base."},
+    {"answer": "FAILED", "clue": "Statut Spring Batch après une erreur : `BatchStatus.___`", "alt": ["État final d'un job dont une étape a levé une exception non gérée"], "fact": "Un job en échec peut être relancé, en reprenant là où il s'était arrêté."},
+    {"answer": "ORDER", "clue": "`@___(1)` : fixe le rang d'une `SecurityFilterChain` Spring", "alt": ["`findByUser___ByDateDesc` : Spring Data trie d'après le nom de la méthode"], "fact": "Sans cette clause, la base ne garantit aucun ordre dans les lignes renvoyées."},
+    {"answer": "JMH", "clue": "Harnais de microbenchmarks Java : `org.openjdk.___.infra.Blackhole`", "alt": ["Outil qui mesure proprement de petites méthodes Java, en évitant les pièges du JIT"], "fact": "Il s'utilise avec l'annotation @Benchmark sur les méthodes à mesurer."},
+    {"answer": "AOT", "clue": "`mvn spring-boot:process-___` : générer au build le code des beans", "alt": ["`-Dspring.___.enabled=true` : la JVM utilise les classes générées au build"], "fact": "Les images natives GraalVM d'une application Spring s'appuient sur cette étape."}
   ],
   "layout": [
     "0 4 down HIT",
+    "0 2 across JMH",
+    "2 0 across EVICT",
+    "2 3 down CONSENT",
+    "6 0 across ORDER",
+    "4 0 across SIGNATURE",
+    "0 8 down FAILED",
+    "3 6 down BULK",
     "8 0 across EMIT",
     "8 1 down MAXSIZE",
-    "1 4 across ISOLATION",
-    "13 6 down MEMORY",
-    "13 4 down ZIPKIN",
-    "2 0 across EVICT",
-    "5 10 down CONTRACT",
-    "14 0 across READINESS",
-    "3 10 across WAR",
-    "0 12 down ONERROR",
-    "1 0 down KEYSTORE",
-    "4 0 across SIGNATURE",
-    "2 3 down CONSENT",
-    "0 10 down VIEW",
-    "12 8 across MATCH",
-    "8 5 across REJECT",
-    "3 6 down BULK",
-    "7 5 down BROKER",
-    "17 6 across RABBIT",
     "11 1 across SHARED",
-    "16 1 across TASK",
+    "7 5 down BROKER",
+    "8 5 across REJECT",
     "7 8 down PESSIMIST",
+    "10 8 across STALE",
+    "8 12 down OVERHEAD",
     "15 8 across TTL",
     "14 10 down CLAIM",
-    "14 2 down AWAIT",
+    "17 6 across RABBIT",
+    "13 6 down MEMORY",
     "18 0 across LATENCY",
-    "8 12 down OVERHEAD",
-    "10 8 across STALE",
-    "0 8 down FAILED",
-    "6 0 across ORDER",
-    "0 2 across JMH"
+    "13 4 down ZIPKIN",
+    "16 1 across TASK",
+    "12 8 across MATCH",
+    "5 10 down CONTRACT",
+    "14 0 across READINESS",
+    "1 0 down KEYSTORE",
+    "1 4 across ISOLATION",
+    "0 10 down VIEW",
+    "3 10 across WAR",
+    "0 12 down ONERROR",
+    "16 2 down AOT"
   ]
 }

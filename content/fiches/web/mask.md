@@ -2,7 +2,7 @@
 mot: "MASK"
 titre: "Masque CSS"
 niveau: 3
-voir_aussi: [SPRITE]
+voir_aussi: []
 docs:
   - titre: MDN
     url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask

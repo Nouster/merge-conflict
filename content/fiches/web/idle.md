@@ -2,7 +2,7 @@
 mot: IDLE
 titre: "IDLE : connexion au repos"
 niveau: 3
-voir_aussi: [RECONNECT, REALTIME]
+voir_aussi: []
 docs:
   - titre: "MDN – WebSocket"
     url: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket

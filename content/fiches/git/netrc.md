@@ -2,7 +2,7 @@
 mot: "NETRC"
 titre: "Fichier .netrc"
 niveau: 3
-voir_aussi: [HELPER, CORE]
+voir_aussi: [HELPER]
 docs:
   - titre: "Documentation Git – Fichier .netrc"
     url: https://git-scm.com/docs/gitcredentials

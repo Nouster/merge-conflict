@@ -2,7 +2,7 @@
 mot: STACKSET
 titre: "StackSet"
 niveau: 3
-voir_aussi: [LANDINGZONE, COMPTE]
+voir_aussi: [COMPTE]
 docs:
   - titre: "AWS CloudFormation – StackSets"
     url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/what-is-cfnstacksets.html

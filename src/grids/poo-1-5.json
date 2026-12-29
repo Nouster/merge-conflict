@@ -34,34 +34,22 @@
         10
       ],
       [
-        8,
-        1
+        18,
+        11
       ],
       [
-        11,
-        3
+        6,
+        2
       ],
       [
-        5,
-        4
+        13,
+        12
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
-      "dir": "across",
-      "row": 0,
-      "col": 2,
-      "answer": "POJO",
-      "clue": "Objet Java simple, sans héritage ni annotation imposés par un framework.",
-      "alt": [
-        "Sigle : Plain Old Java Object."
-      ],
-      "fact": "Martin Fowler et ses collègues ont créé ce terme pour le rendre désirable."
-    },
-    {
-      "number": 5,
+      "number": 3,
       "dir": "across",
       "row": 1,
       "col": 7,
@@ -73,7 +61,7 @@
       "fact": "Un `record` en génère un par composant, sans le préfixe get."
     },
     {
-      "number": 6,
+      "number": 4,
       "dir": "across",
       "row": 2,
       "col": 0,
@@ -85,7 +73,7 @@
       "fact": "Deux boucles voisines peuvent réutiliser le même nom de compteur."
     },
     {
-      "number": 8,
+      "number": 6,
       "dir": "across",
       "row": 3,
       "col": 6,
@@ -97,7 +85,7 @@
       "fact": "Dans une longue boucle, `StringBuilder` est bien plus efficace."
     },
     {
-      "number": 10,
+      "number": 8,
       "dir": "across",
       "row": 4,
       "col": 2,
@@ -109,19 +97,7 @@
       "fact": "Kotlin et Scala tournent aussi dessus."
     },
     {
-      "number": 12,
-      "dir": "across",
-      "row": 5,
-      "col": 0,
-      "answer": "IDE",
-      "clue": "Logiciel qui réunit éditeur, compilation et débogueur.",
-      "alt": [
-        "Eclipse et NetBeans en sont."
-      ],
-      "fact": "Ses refactorisations renomment partout sans oublier un appel."
-    },
-    {
-      "number": 13,
+      "number": 10,
       "dir": "across",
       "row": 6,
       "col": 2,
@@ -133,7 +109,7 @@
       "fact": "Le JIT, dans la machine virtuelle, recompile ensuite à la volée."
     },
     {
-      "number": 16,
+      "number": 13,
       "dir": "across",
       "row": 7,
       "col": 0,
@@ -145,7 +121,7 @@
       "fact": "Pour un booléen, la convention préfère `is`."
     },
     {
-      "number": 18,
+      "number": 15,
       "dir": "across",
       "row": 8,
       "col": 6,
@@ -157,7 +133,7 @@
       "fact": "L'accès par défaut s'arrête à ses frontières."
     },
     {
-      "number": 20,
+      "number": 17,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -169,7 +145,7 @@
       "fact": "Il ne peut pas remonter de deux niveaux d'un coup."
     },
     {
-      "number": 23,
+      "number": 20,
       "dir": "across",
       "row": 11,
       "col": 3,
@@ -181,7 +157,7 @@
       "fact": "Dans un `while`, attention à ne pas sauter l'incrémentation."
     },
     {
-      "number": 26,
+      "number": 23,
       "dir": "across",
       "row": 14,
       "col": 0,
@@ -193,7 +169,7 @@
       "fact": "Pour des primitifs, l'algorithme est un tri rapide à deux pivots."
     },
     {
-      "number": 27,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 7,
@@ -205,7 +181,7 @@
       "fact": "Sans étiquette, il ne quitte que la boucle ou le `switch` le plus proche."
     },
     {
-      "number": 28,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 5,
@@ -217,7 +193,7 @@
       "fact": "Sa forme avec ressource ferme celle-ci même en cas d'erreur."
     },
     {
-      "number": 29,
+      "number": 26,
       "dir": "across",
       "row": 16,
       "col": 7,
@@ -229,16 +205,28 @@
       "fact": "Comparer un booléen avec `==` à une valeur est inutile : `if (ok)` suffit."
     },
     {
-      "number": 30,
+      "number": 28,
       "dir": "across",
       "row": 17,
       "col": 1,
       "answer": "CONSOLE",
-      "clue": "Là où s'affiche le résultat de `println`.",
+      "clue": "Là où `e.printStackTrace()` déverse par défaut la pile d'une exception.",
       "alt": [
-        "Fenêtre noire des entrées et sorties texte."
+        "Là où apparaît le texte d'un `println` quand le programme n'a pas de fenêtre."
       ],
       "fact": "Les journaux remplacent ses affichages dans un vrai projet."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 9,
+      "answer": "LONG",
+      "clue": "`___ n = liste.stream().count();`",
+      "alt": [
+        "Primitif Java de 8 octets, plus large que `int`."
+      ],
+      "fact": "Sans le suffixe `L`, un grand littéral est lu comme un `int` et ne compile pas."
     },
     {
       "number": 1,
@@ -253,19 +241,7 @@
       "fact": "Un `record` la fournit déjà."
     },
     {
-      "number": 3,
-      "dir": "down",
-      "row": 0,
-      "col": 4,
-      "answer": "JRE",
-      "clue": "Il suffit pour lancer une application, mais pas pour la compiler.",
-      "alt": [
-        "JVM plus bibliothèques standard."
-      ],
-      "fact": "`jlink` permet aujourd'hui d'en fabriquer un sur mesure."
-    },
-    {
-      "number": 4,
+      "number": 2,
       "dir": "down",
       "row": 0,
       "col": 11,
@@ -277,19 +253,19 @@
       "fact": "Un objet immuable n'en a aucun."
     },
     {
-      "number": 5,
+      "number": 3,
       "dir": "down",
       "row": 1,
       "col": 7,
       "answer": "GLOBAL",
-      "clue": "Variable visible partout, à éviter (mot anglais).",
+      "clue": "Un champ `public static` modifiable crée un état ___ que tous peuvent changer.",
       "alt": [
-        "Un champ `public static` modifiable joue ce rôle : un état ___."
+        "Critique du Singleton : il offre un accès ___, qui masque les dépendances."
       ],
       "fact": "Java n'en a pas vraiment : tout vit dans une classe."
     },
     {
-      "number": 7,
+      "number": 5,
       "dir": "down",
       "row": 2,
       "col": 2,
@@ -301,7 +277,7 @@
       "fact": "Une classe sans `extends` en hérite automatiquement."
     },
     {
-      "number": 9,
+      "number": 7,
       "dir": "down",
       "row": 3,
       "col": 9,
@@ -313,7 +289,7 @@
       "fact": "On peut lui ajouter 1 : c'est aussi un nombre."
     },
     {
-      "number": 11,
+      "number": 9,
       "dir": "down",
       "row": 4,
       "col": 4,
@@ -325,7 +301,7 @@
       "fact": "Chacun a son propre modificateur de visibilité."
     },
     {
-      "number": 14,
+      "number": 11,
       "dir": "down",
       "row": 6,
       "col": 6,
@@ -337,7 +313,7 @@
       "fact": "Il ne charge rien : c'est un simple raccourci d'écriture."
     },
     {
-      "number": 15,
+      "number": 12,
       "dir": "down",
       "row": 6,
       "col": 12,
@@ -349,7 +325,7 @@
       "fact": "Une faute dans le nom créerait une autre méthode sans l'annotation."
     },
     {
-      "number": 17,
+      "number": 14,
       "dir": "down",
       "row": 7,
       "col": 1,
@@ -361,19 +337,19 @@
       "fact": "Chaque valeur est un objet unique : `==` suffit."
     },
     {
-      "number": 19,
+      "number": 16,
       "dir": "down",
       "row": 8,
       "col": 8,
       "answer": "COUNTER",
-      "clue": "Variable qu'on incrémente à chaque passage (mot anglais).",
+      "clue": "Champ `static` qu'un constructeur incrémente pour compter les objets (anglais).",
       "alt": [
-        "Dans une boucle, `i` en est un."
+        "`class ___` : un `private int n` et une méthode `increment()`."
       ],
       "fact": "Commencer à 1 au lieu de 0 donne l'erreur « d'un cran »."
     },
     {
-      "number": 21,
+      "number": 18,
       "dir": "down",
       "row": 9,
       "col": 3,
@@ -385,7 +361,7 @@
       "fact": "La pile d'appels qu'elle garde dit où tout a commencé."
     },
     {
-      "number": 22,
+      "number": 19,
       "dir": "down",
       "row": 10,
       "col": 10,
@@ -397,19 +373,19 @@
       "fact": "`var` permet de le faire sans répéter le type."
     },
     {
-      "number": 24,
+      "number": 21,
       "dir": "down",
       "row": 13,
       "col": 1,
       "answer": "SOURCE",
-      "clue": "Code ___ : ce que le programmeur écrit (mot anglais).",
+      "clue": "Un fichier ___ `Chat.java` peut déclarer plusieurs classes, une seule publique.",
       "alt": [
-        "Il se trouve souvent dans le dossier `src`."
+        "`java Main.java` : depuis Java 11, on lance un fichier ___ sans appeler `javac`."
       ],
       "fact": "Publier ce code, c'est ce que signifie « open source »."
     },
     {
-      "number": 25,
+      "number": 22,
       "dir": "down",
       "row": 13,
       "col": 5,
@@ -421,7 +397,7 @@
       "fact": "Si deux partagent un nom, leurs paramètres doivent différer."
     },
     {
-      "number": 27,
+      "number": 24,
       "dir": "down",
       "row": 14,
       "col": 7,
@@ -431,14 +407,26 @@
         "`___[] tampon = new ___[1024];` pour lire un fichier."
       ],
       "fact": "256 valeurs possibles, de -128 à 127."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 16,
+      "col": 9,
+      "answer": "UML",
+      "clue": "Notation graphique standard pour dessiner classes et relations d'un logiciel.",
+      "alt": [
+        "Dans ses diagrammes, un triangle vide désigne l'héritage."
+      ],
+      "fact": "Il décrit un modèle avec plusieurs sortes de diagrammes, pas seulement des classes."
     }
   ],
   "lock": {
-    "word": 8,
+    "word": 6,
     "keys": [
-      23,
-      26,
-      24
+      21,
+      24,
+      22
     ]
   }
 }

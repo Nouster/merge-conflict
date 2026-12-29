@@ -2,7 +2,7 @@
 mot: "STAT"
 titre: "Option --stat"
 niveau: 2
-voir_aussi: [SHORTLOG, PAGER]
+voir_aussi: [SHORTLOG]
 docs:
   - titre: "Documentation Git – Option --stat"
     url: https://git-scm.com/docs/git-diff

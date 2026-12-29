@@ -2,7 +2,7 @@
 mot: DOMAIN
 titre: "Domaine (entités)"
 niveau: 3
-voir_aussi: ["DEPENDSON", "WEB"]
+voir_aussi: ["DEPENDSON"]
 docs:
   - titre: "Spring Boot – Auto-configuration"
     url: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html

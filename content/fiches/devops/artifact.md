@@ -1,7 +1,7 @@
 ---
 mot: ARTIFACT
 titre: "Artefact"
-niveau: 1
+niveau: 2
 voir_aussi: [GITLAB, OUTPUT, RETRY]
 docs:
   - titre: "GitHub Docs – Artefact"

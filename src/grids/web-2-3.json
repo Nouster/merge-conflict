@@ -210,9 +210,9 @@
       "row": 13,
       "col": 10,
       "answer": "BOM",
-      "clue": "Marque d'octets en tête d'un fichier texte, qui indique son encodage",
+      "clue": "`U+FEFF` au début d'un texte JSON : `JSON.parse` le refuse (sigle).",
       "alt": [
-        "Caractère invisible U+FEFF placé au tout début d'un fichier texte"
+        "Excel s'y fie pour lire en UTF-8 un CSV téléchargé depuis un site (sigle)."
       ],
       "fact": "Un caractère U+FEFF en tête de fichier peut faire échouer `JSON.parse`, sans rien afficher."
     },
@@ -246,9 +246,9 @@
       "row": 17,
       "col": 0,
       "answer": "BINARY",
-      "clue": "Données à octets bruts, sans décodage de caractères, comme une image ou un zip",
+      "clue": "`ws.___Type = 'arraybuffer'` : choisir le format des messages non textuels.",
       "alt": [
-        "Type de réponse lu en `ArrayBuffer` ou `Blob`, par opposition au texte"
+        "Protobuf et les images voyagent ainsi, à l'opposé du texte JSON (anglais)."
       ],
       "fact": "Un fichier PNG commence toujours par l'octet 137, soit 0x89 en hexadécimal."
     },
@@ -258,9 +258,9 @@
       "row": 18,
       "col": 7,
       "answer": "ADVICE",
-      "clue": "Code greffé autour d'une méthode en AOP, et fin de l'annotation `@Controller___`",
+      "clue": "`@RestController___` : traiter en un seul lieu les erreurs d'une API REST Spring.",
       "alt": [
-        "Conseil, en anglais : en AOP Spring, le code exécuté avant ou après une méthode"
+        "Classe `@Controller___` : elle choisit le code HTTP d'erreur pour toute l'API."
       ],
       "fact": "En anglais, « advice » est un nom non comptable : on dit « a piece of advice »."
     },
@@ -270,9 +270,9 @@
       "row": 0,
       "col": 1,
       "answer": "UUID",
-      "clue": "Identifiant de la RFC 9562 : 128 bits en hexadécimal, souvent tirés au hasard (v4)",
+      "clue": "`crypto.random___()` : le navigateur génère un identifiant pour une requête.",
       "alt": [
-        "Identifiant universel unique de 36 caractères, tirets compris"
+        "`/files/550e8400-e29b-41d4-…` : le type d'identifiant présent dans cette URL."
       ],
       "fact": "Le navigateur sait produire un identifiant de ce type avec `crypto.randomUUID()`."
     },
@@ -318,11 +318,11 @@
       "row": 2,
       "col": 8,
       "answer": "REF",
-      "clue": "Nom Git qui pointe vers un commit, comme `main` ou `v1.2.0`",
+      "clue": "`$___` dans OpenAPI : pointer vers un schéma défini ailleurs dans le document.",
       "alt": [
-        "Étiquette lisible d'un commit, rangée sous `heads` pour les branches"
+        "React : `___={input}` donne accès à l'élément du DOM."
       ],
-      "fact": "`HEAD` est lui-même une référence symbolique : il désigne la branche courante."
+      "fact": "`$ref` vient de JSON Schema : il évite de recopier le même modèle dans chaque réponse."
     },
     {
       "number": 9,

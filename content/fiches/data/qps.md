@@ -2,7 +2,7 @@
 mot: QPS
 titre: QPS (requêtes par seconde)
 niveau: 3
-voir_aussi: [BENCHMARK, SLO, REPLICA]
+voir_aussi: [BENCHMARK, REPLICA]
 docs:
   - titre: Google SRE Book – Monitoring Distributed Systems
     url: https://sre.google/sre-book/monitoring-distributed-systems/

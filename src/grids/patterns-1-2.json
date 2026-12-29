@@ -14,36 +14,36 @@
     "fact": "La « méthode patron » fixe les étapes d'un algorithme et laisse les sous-classes en remplir certaines.",
     "cells": [
       [
-        15,
-        10
+        7,
+        0
       ],
       [
-        0,
-        3
+        17,
+        12
       ],
       [
         18,
         0
       ],
       [
+        0,
+        7
+      ],
+      [
         8,
-        6
+        10
       ],
       [
-        11,
-        0
-      ],
-      [
-        3,
-        9
+        12,
+        12
       ],
       [
         14,
         4
       ],
       [
-        9,
-        12
+        7,
+        6
       ]
     ]
   },
@@ -52,76 +52,64 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 0,
-      "answer": "OBJECT",
-      "clue": "Mot anglais : un élément qui regroupe un état et un comportement.",
+      "col": 4,
+      "answer": "COUPLING",
+      "clue": "Degré de dépendance entre deux modules, qu'un bon design cherche à réduire.",
       "alt": [
-        "La racine de toutes les classes Java s'appelle `___`."
+        "Modifier `Invoice` oblige à retoucher `Mailer` et `Report` : signe d'un fort « ___ »."
       ],
-      "fact": "Un patron décrit comment ces éléments collaborent."
+      "fact": "Un couplage nul est impossible : des modules qui ne se connaissent pas du tout ne coopèrent pas."
     },
     {
       "number": 4,
       "dir": "across",
-      "row": 1,
-      "col": 6,
-      "answer": "UPDATE",
-      "clue": "Méthode qu'un sujet appelle sur ses abonnés quand il change, en anglais.",
-      "alt": [
-        "`void ___(Event e);` dans l'interface de l'abonné."
-      ],
-      "fact": "Le sujet peut pousser les données ou laisser l'abonné les chercher."
-    },
-    {
-      "number": 7,
-      "dir": "across",
       "row": 2,
       "col": 2,
-      "answer": "LOOP",
-      "clue": "Structure qui répète des instructions, en anglais.",
+      "answer": "PROMISE",
+      "clue": "Objet qu'on complète plus tard avec un résultat ou un échec, côté producteur.",
       "alt": [
-        "`for` et `while` en sont deux formes."
+        "`CompletableFuture` : version Java de la « ___ », qu'on peut compléter soi-même."
       ],
-      "fact": "Un itérateur cache la façon d'avancer dans la collection."
+      "fact": "En JavaScript, une fois tenue ou rompue, cette valeur ne change plus jamais d'état."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 3,
-      "col": 0,
+      "row": 4,
+      "col": 2,
       "answer": "API",
-      "clue": "Ensemble des opérations qu'un code offre aux autres, en 3 lettres.",
+      "clue": "Ce qu'une Façade simplifie : les opérations qu'un sous-système offre, en 3 lettres.",
       "alt": [
-        "`List.add`, `List.get` : une partie de l'___ Java."
+        "Patron « ___ Gateway » : une porte d'entrée unique devant les microservices."
       ],
       "fact": "Une fois publiée et utilisée, elle devient difficile à changer."
     },
     {
       "number": 9,
       "dir": "across",
-      "row": 3,
-      "col": 7,
-      "answer": "STACK",
-      "clue": "Structure où le dernier élément posé est le premier repris, en anglais.",
+      "row": 4,
+      "col": 8,
+      "answer": "FANIN",
+      "clue": "Métrique : nombre de modules qui appellent ou utilisent un module donné.",
       "alt": [
-        "`push`, `pop` et `peek` sont ses opérations."
+        "30 classes importent `Money` et `Money` n'en importe aucune : son ___ vaut 30."
       ],
-      "fact": "La pile d'annulation d'un éditeur en est l'exemple courant."
+      "fact": "Une valeur élevée signale une brique très réutilisée, mais aussi risquée à modifier."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "answer": "WET",
+      "clue": "Sigle moqueur d'un code où la même règle est écrite à plusieurs endroits.",
+      "alt": [
+        "La même formule de TVA collée dans trois classes : un code ___, à l'opposé de DRY."
+      ],
+      "fact": "On le lit souvent « Write Everything Twice », soit « tout écrire deux fois »."
     },
     {
       "number": 11,
-      "dir": "across",
-      "row": 4,
-      "col": 2,
-      "answer": "SWITCH",
-      "clue": "Instruction à plusieurs branches, souvent remplaçable par le polymorphisme.",
-      "alt": [
-        "`___ (type) { case A -> a(); case B -> b(); }`"
-      ],
-      "fact": "Répété à plusieurs endroits, il oblige à tout modifier pour un nouveau cas."
-    },
-    {
-      "number": 12,
       "dir": "across",
       "row": 6,
       "col": 4,
@@ -133,19 +121,19 @@
       "fact": "Le remède : extraire des classes, une responsabilité à la fois."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "across",
       "row": 8,
       "col": 0,
-      "answer": "DATA",
-      "clue": "Informations manipulées par un programme, en anglais.",
+      "answer": "CLEAN",
+      "clue": "« ___ Architecture » : le domaine au centre, les dépendances pointent vers lui.",
       "alt": [
-        "Ce que transporte un DTO."
+        "« ___ Code », le livre de Robert C. Martin sur les noms clairs et les petites fonctions."
       ],
-      "fact": "Séparer les données de leur affichage est le point de départ de MVC."
+      "fact": "Dans cette architecture, la base de données et le web sont traités comme des détails remplaçables."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "across",
       "row": 8,
       "col": 6,
@@ -157,7 +145,7 @@
       "fact": "Sans le problème, un patron n'est que de la complexité en plus."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "across",
       "row": 10,
       "col": 5,
@@ -169,7 +157,7 @@
       "fact": "Deux patrons au code identique se distinguent par elle."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "across",
       "row": 11,
       "col": 0,
@@ -181,31 +169,31 @@
       "fact": "Une couche haute dépend de la couche basse, jamais l'inverse."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 13,
       "col": 3,
       "answer": "QUEUE",
-      "clue": "Structure où le premier arrivé est le premier servi, en anglais.",
+      "clue": "File où un Producteur dépose ses tâches pour le Consommateur (anglais).",
       "alt": [
-        "`offer` et `poll` sont ses opérations en Java."
+        "`Blocking___<Task> tasks` relie les producteurs aux consommateurs."
       ],
       "fact": "Une file de commandes permet de les exécuter plus tard."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
       "row": 13,
       "col": 9,
       "answer": "INIT",
-      "clue": "Abréviation courante de la préparation d'un objet à son démarrage.",
+      "clue": "« Lazy ___ » : ne créer le Singleton qu'à son premier usage.",
       "alt": [
-        "`git ___`, `npm ___` : on prépare."
+        "`static Db get() { if (db == null) ___(); return db; }`"
       ],
       "fact": "En Java, le constructeur joue ce rôle."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 15,
       "col": 0,
@@ -217,7 +205,7 @@
       "fact": "Un seul endroit détient l'état : les vues ne font que le lire."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 15,
       "col": 6,
@@ -229,19 +217,31 @@
       "fact": "Il repose sur le « double dispatch »."
     },
     {
-      "number": 29,
+      "number": 28,
       "dir": "across",
       "row": 17,
       "col": 0,
       "answer": "INSTANCE",
-      "clue": "Objet concret créé à partir d'une classe.",
+      "clue": "Ce que le Singleton limite à un seul exemplaire pour toute l'application.",
       "alt": [
-        "Chaque `new Dog()` en produit une nouvelle."
+        "`static Db get___()` : la méthode d'accès classique au Singleton."
       ],
       "fact": "Le singleton en interdit une deuxième."
     },
     {
-      "number": 2,
+      "number": 29,
+      "dir": "across",
+      "row": 17,
+      "col": 9,
+      "answer": "MOVE",
+      "clue": "« ___ Method » : déplacer un comportement près des données qu'il manipule.",
+      "alt": [
+        "Remède au « Feature Envy » : `___ Method` vers la classe tant convoitée."
+      ],
+      "fact": "Une méthode qui lit surtout les champs d'une autre classe est souvent mal rangée."
+    },
+    {
+      "number": 1,
       "dir": "down",
       "row": 0,
       "col": 4,
@@ -253,21 +253,9 @@
       "fact": "Copie superficielle ou profonde : le piège classique."
     },
     {
-      "number": 3,
+      "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 9,
-      "answer": "LASAGNA",
-      "clue": "« ___ code » : tant de couches empilées qu'on s'y perd.",
-      "alt": [
-        "L'excès inverse du code spaghetti, en 7 lettres et au singulier."
-      ],
-      "fact": "Chaque couche ajoutée doit apporter quelque chose, sinon elle gêne."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 1,
       "col": 7,
       "answer": "PUSH",
       "clue": "Mode où le sujet envoie lui-même les données à ses abonnés, en anglais.",
@@ -277,31 +265,31 @@
       "fact": "Les notifications d'un téléphone portent ce nom."
     },
     {
-      "number": 6,
+      "number": 3,
       "dir": "down",
-      "row": 2,
-      "col": 0,
-      "answer": "BACKEND",
-      "clue": "Partie d'une application qui tourne sur le serveur, loin de l'écran.",
-      "alt": [
-        "API, base de données et règles métier vivent côté ___."
-      ],
-      "fact": "L'utilisateur ne la voit jamais directement."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 2,
+      "row": 1,
       "col": 2,
-      "answer": "LIST",
-      "clue": "Collection ordonnée qui accepte les doublons, en anglais.",
+      "answer": "UPDATE",
+      "clue": "Méthode qu'un sujet appelle sur ses abonnés quand il change, en anglais.",
       "alt": [
-        "`___.of(\"a\", \"a\")` garde les deux éléments, dans l'ordre."
+        "`void ___(Event e);` dans l'interface de l'abonné."
       ],
-      "fact": "Programmer avec l'interface permet de changer d'implémentation en une ligne."
+      "fact": "Le sujet peut pousser les données ou laisser l'abonné les chercher."
     },
     {
-      "number": 10,
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "DATA",
+      "clue": "« ___ Transfer Object » : le patron qui transporte des champs entre deux couches.",
+      "alt": [
+        "« ___ Mapper » : patron de Fowler qui sépare les objets métier de la base."
+      ],
+      "fact": "Séparer les données de leur affichage est le point de départ de MVC."
+    },
+    {
+      "number": 6,
       "dir": "down",
       "row": 3,
       "col": 11,
@@ -313,7 +301,19 @@
       "fact": "La formule est attribuée à l'ingénieur aéronautique Kelly Johnson."
     },
     {
-      "number": 13,
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 0,
+      "answer": "SWITCH",
+      "clue": "Instruction à plusieurs branches, souvent remplaçable par le polymorphisme.",
+      "alt": [
+        "`___ (type) { case A -> a(); case B -> b(); }`"
+      ],
+      "fact": "Répété à plusieurs endroits, il oblige à tout modifier pour un nouveau cas."
+    },
+    {
+      "number": 12,
       "dir": "down",
       "row": 6,
       "col": 6,
@@ -325,7 +325,7 @@
       "fact": "C'est la phrase qui résume l'inversion des dépendances."
     },
     {
-      "number": 14,
+      "number": 13,
       "dir": "down",
       "row": 6,
       "col": 8,
@@ -337,7 +337,7 @@
       "fact": "Les interfaces et l'injection de dépendances y mènent."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "down",
       "row": 6,
       "col": 10,
@@ -349,19 +349,19 @@
       "fact": "Un patron décrit l'idée, jamais un code à copier tel quel."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "down",
       "row": 7,
       "col": 3,
       "answer": "CACHE",
-      "clue": "Copie gardée en mémoire pour éviter de recalculer ou de recharger.",
+      "clue": "Ce qu'un Proxy garde sous la main pour ne pas rappeler l'objet réel à chaque fois.",
       "alt": [
-        "`map.computeIfAbsent(id, this::load)` : un petit ___."
+        "Patron « ___-aside » : lire la copie, sinon la base, puis remplir la copie."
       ],
       "fact": "Le difficile n'est pas de le remplir mais de savoir quand le vider."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "down",
       "row": 8,
       "col": 12,
@@ -373,7 +373,7 @@
       "fact": "Il remplace un réseau de liens entre objets par une étoile."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "down",
       "row": 10,
       "col": 1,
@@ -385,31 +385,31 @@
       "fact": "Garder ce lien facilite la remontée dans un composite."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "down",
       "row": 11,
       "col": 4,
       "answer": "ROUTE",
-      "clue": "Association entre une adresse demandée et le code qui la traite, en anglais.",
+      "clue": "Ce que suit un Front Controller pour confier une adresse au bon contrôleur (anglais).",
       "alt": [
-        "`GET /users/{id}` en déclare une."
+        "`app.get(\"/users/:id\", show);` : on vient d'y déclarer une ___."
       ],
       "fact": "Le contrôleur frontal s'en sert pour aiguiller les requêtes."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 12,
       "col": 7,
       "answer": "RECIPE",
-      "clue": "Suite d'instructions à suivre pour obtenir un résultat, en anglais.",
+      "clue": "Le Template Method la fige : des étapes suivies dans l'ordre, comme en cuisine (anglais).",
       "alt": [
-        "Un « cookbook » en est un recueil."
+        "Dans un « cookbook », chaque solution de conception prête à suivre."
       ],
       "fact": "Un patron n'en est pas une : il s'adapte au contexte."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "down",
       "row": 13,
       "col": 9,
@@ -421,7 +421,7 @@
       "fact": "Il ne se transpose pas forcément dans un autre langage."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "down",
       "row": 15,
       "col": 0,

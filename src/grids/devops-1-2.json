@@ -110,9 +110,9 @@
       "row": 5,
       "col": 9,
       "answer": "UNIT",
-      "clue": "Type de test qui vérifie une seule petite partie du code, isolée.",
+      "clue": "Les ___ tests : isolés et rapides, la CI les lance à chaque commit.",
       "alt": [
-        "___ test : rapide, il n'appelle ni réseau ni base."
+        "`- name: Run ___ tests` : l'étape sans base ni réseau, avant l'intégration."
       ],
       "fact": "La pyramide des tests en recommande beaucoup, à la base."
     },
@@ -158,9 +158,9 @@
       "row": 9,
       "col": 6,
       "answer": "DOMAIN",
-      "clue": "Nom lisible d'un site, comme `example.com`.",
+      "clue": "Nom comme `acme.io` qu'un Ingress ou un CNAME dirige vers le service déployé.",
       "alt": [
-        "On l'achète chez un registraire et on le relie à une IP."
+        "GitHub Pages : « Custom ___ » pour publier sur sa propre adresse."
       ],
       "fact": "`example.com` est réservé aux exemples : personne ne peut l'acheter."
     },
@@ -218,9 +218,9 @@
       "row": 14,
       "col": 5,
       "answer": "PIP",
-      "clue": "Gestionnaire de paquets de Python.",
+      "clue": "Dans un Dockerfile Python : `RUN ___ install -r requirements.txt`.",
       "alt": [
-        "`___ install -r requirements.txt`."
+        "`cache: '___'` avec `setup-python` évite de retélécharger les paquets à chaque run."
       ],
       "fact": "Un environnement virtuel évite de mélanger les versions entre projets."
     },
@@ -266,9 +266,9 @@
       "row": 0,
       "col": 2,
       "answer": "SSL",
-      "clue": "Ancêtre de TLS ; son nom désigne encore les certificats web.",
+      "clue": "Ancêtre de TLS, resté dans l'annotation `___-redirect` d'un Ingress NGINX.",
       "alt": [
-        "« Certificat ___ » : l'expression courante pour le HTTPS."
+        "Dans Nginx, `____certificate` pointe vers le fichier monté dans le conteneur."
       ],
       "fact": "Toutes ses versions sont aujourd'hui abandonnées au profit de TLS."
     },
@@ -350,9 +350,9 @@
       "row": 6,
       "col": 2,
       "answer": "SYNTAX",
-      "clue": "Règles d'écriture d'un langage ; une faute arrête tout avant l'exécution.",
+      "clue": "`___ error near unexpected token` : le script `bash` du job est mal écrit.",
       "alt": [
-        "`bash -n script.sh` ne vérifie que cela."
+        "`bash -n deploy.sh` ne contrôle que cela, sans rien déployer."
       ],
       "fact": "Un seul espace de travers suffit à casser un fichier YAML."
     },
@@ -410,9 +410,9 @@
       "row": 12,
       "col": 9,
       "answer": "STATIC",
-      "clue": "Se dit d'un site fait de fichiers envoyés tels quels, sans calcul serveur.",
+      "clue": "Se dit d'un site publié en copiant ses fichiers, sans serveur d'application.",
       "alt": [
-        "GitHub Pages n'héberge que ce type de site."
+        "`actions/upload-pages-artifact` dépose les fichiers d'un site ___ à publier."
       ],
       "fact": "Peu de serveur, donc rapide, peu coûteux et difficile à pirater."
     },
@@ -434,9 +434,9 @@
       "row": 13,
       "col": 3,
       "answer": "DOCS",
-      "clue": "Les guides et modes d'emploi d'un projet, en raccourci anglais.",
+      "clue": "Dossier `/___` que GitHub Pages peut publier depuis la branche `main`.",
       "alt": [
-        "`___/README.md` : le dossier habituel des guides d'un dépôt."
+        "Le « ___ as code » : guides en Markdown, relus en PR, publiés par le pipeline."
       ],
       "fact": "Écrite à côté du code, elle se relit dans la même pull request."
     },
@@ -446,9 +446,9 @@
       "row": 13,
       "col": 12,
       "answer": "TOKEN",
-      "clue": "Jeton secret qui prouve son identité à la place d'un mot de passe.",
+      "clue": "Secret éphémère qu'un job reçoit pour agir sur le dépôt : `GITHUB____`.",
       "alt": [
-        "`GITHUB____` est créé pour chaque job."
+        "`id-___: write` : le job CI s'authentifie au cloud sans mot de passe stocké."
       ],
       "fact": "Il expire à la fin du job : un voleur a peu de temps pour s'en servir."
     }

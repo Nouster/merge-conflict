@@ -14,35 +14,35 @@
     "fact": "Avant SQL, on parcourait souvent les données enregistrement par enregistrement.",
     "cells": [
       [
-        2,
-        0
-      ],
-      [
-        16,
+        7,
         11
       ],
       [
-        6,
+        17,
+        2
+      ],
+      [
+        14,
         10
       ],
       [
-        10,
+        1,
         3
       ],
       [
-        10,
-        12
+        12,
+        0
       ],
       [
         0,
         7
       ],
       [
-        17,
-        0
+        10,
+        7
       ],
       [
-        15,
+        6,
         3
       ]
     ]
@@ -54,38 +54,26 @@
       "row": 0,
       "col": 3,
       "answer": "COMPARISON",
-      "clue": "En anglais, le test entre deux valeurs, par `<` ou `>=`.",
+      "clue": "`=`, `<>` ou `>=` dans un `WHERE` : en anglais, des « ___ operators ».",
       "alt": [
-        "`___ operators` : `=`, `<>`, `<`."
+        "`IS DISTINCT FROM` : la doc PostgreSQL le classe dans les « ___ Predicates »."
       ],
       "fact": "Les comparaisons avec NULL ne donnent jamais vrai."
     },
     {
-      "number": 4,
-      "dir": "across",
-      "row": 2,
-      "col": 0,
-      "answer": "DBMS",
-      "clue": "Sigle anglais du logiciel qui gère les bases de données.",
-      "alt": [
-        "`PostgreSQL is an open source ___.`"
-      ],
-      "fact": "En français, on écrit SGBD."
-    },
-    {
-      "number": 5,
+      "number": 6,
       "dir": "across",
       "row": 3,
-      "col": 3,
-      "answer": "CELL",
-      "clue": "En anglais, la case au croisement d'une ligne et d'une colonne.",
+      "col": 0,
+      "answer": "ORACLE",
+      "clue": "Base commerciale d'un grand éditeur, célèbre pour PL/SQL.",
       "alt": [
-        "Une ___ de tableur correspond à une valeur."
+        "Sa table à une ligne s'appelle `DUAL` : ___."
       ],
-      "fact": "La première forme normale demande une seule valeur dans chacune."
+      "fact": "L'entreprise qui la vend possède aussi MySQL et Java."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "across",
       "row": 3,
       "col": 8,
@@ -97,7 +85,7 @@
       "fact": "Le sigle se lit aujourd'hui « pas seulement SQL »."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "across",
       "row": 5,
       "col": 8,
@@ -109,7 +97,7 @@
       "fact": "Relier plusieurs à plusieurs demande une table intermédiaire."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "across",
       "row": 6,
       "col": 2,
@@ -126,9 +114,9 @@
       "row": 7,
       "col": 8,
       "answer": "READ",
-      "clue": "En anglais, consulter des données sans les changer.",
+      "clue": "`SET TRANSACTION ___ ONLY;` interdit toute écriture.",
       "alt": [
-        "`SET TRANSACTION ___ ONLY;`"
+        "`___ COMMITTED` : le niveau d'isolation par défaut de PostgreSQL."
       ],
       "fact": "Des copies en lecture seule permettent de répartir la charge."
     },
@@ -157,7 +145,7 @@
       "fact": "Il peut aussi s'employer seul pour fabriquer une petite table."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "across",
       "row": 12,
       "col": 6,
@@ -169,55 +157,55 @@
       "fact": "Sans droit sur la base, la tentative est refusée."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "across",
       "row": 13,
-      "col": 1,
-      "answer": "SEARCH",
-      "clue": "En anglais, chercher.",
+      "col": 2,
+      "answer": "FETCH",
+      "clue": "`___ NEXT FROM curseur;`",
       "alt": [
-        "`SET ____path TO app, public;`"
+        "`___ FIRST 10 ROWS ONLY` : la forme standard pour borner un résultat."
       ],
-      "fact": "Le texte se cherche mieux avec la recherche plein texte qu'avec LIKE."
+      "fact": "La forme standard pour limiter les lignes n'est pas `LIMIT`, pourtant très répandu."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "across",
       "row": 14,
       "col": 8,
       "answer": "MATCH",
-      "clue": "En anglais, une correspondance entre deux valeurs.",
+      "clue": "MongoDB : l'étape `$___` d'un pipeline filtre les documents, comme `WHERE`.",
       "alt": [
-        "`___ FULL` : option d'une clé étrangère."
+        "`FOREIGN KEY … ___ FULL` : refuser une clé composite à moitié `NULL`."
       ],
       "fact": "MySQL utilise MATCH … AGAINST pour la recherche plein texte."
     },
     {
-      "number": 23,
+      "number": 24,
       "dir": "across",
       "row": 15,
-      "col": 0,
-      "answer": "DIRECTORY",
-      "clue": "En anglais, un dossier.",
+      "col": 2,
+      "answer": "STANDBY",
+      "clue": "Serveur de secours qui suit le primaire et peut prendre sa place (en anglais).",
       "alt": [
-        "`SHOW data____ ;` : où PostgreSQL range ses fichiers."
+        "Réplique PostgreSQL prête à être promue si le serveur principal tombe."
       ],
-      "fact": "Il ne faut jamais modifier à la main les fichiers de ce dossier."
+      "fact": "Une réplique ne remplace pas une archive : une suppression accidentelle s'y propage."
     },
     {
-      "number": 24,
+      "number": 26,
       "dir": "across",
       "row": 17,
       "col": 0,
-      "answer": "SERVER",
-      "clue": "Programme qui attend les demandes et garde les données.",
+      "answer": "PHANTOM",
+      "clue": "Lecture où une requête relancée voit surgir des lignes validées par un autre.",
       "alt": [
-        "`ERROR: could not connect to ___`"
+        "`___ read` : le même `COUNT(*)` grossit dans une seule transaction."
       ],
-      "fact": "Plusieurs applications peuvent lui parler en même temps."
+      "fact": "Le standard l'autorise en `REPEATABLE READ`, mais PostgreSQL l'y empêche."
     },
     {
-      "number": 25,
+      "number": 27,
       "dir": "across",
       "row": 17,
       "col": 8,
@@ -229,7 +217,7 @@
       "fact": "Le mot désigne le plus souvent une lecture, mais une écriture en est une aussi."
     },
     {
-      "number": 26,
+      "number": 28,
       "dir": "across",
       "row": 18,
       "col": 6,
@@ -256,16 +244,28 @@
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 6,
-      "answer": "PSQL",
-      "clue": "Console officielle de PostgreSQL.",
+      "col": 5,
+      "answer": "MODE",
+      "clue": "`___() WITHIN GROUP (ORDER BY ville)` : la valeur la plus fréquente.",
       "alt": [
-        "`___ -d mydb -c 'SELECT 1'`"
+        "En statistique, la valeur qui revient le plus souvent dans une colonne."
       ],
-      "fact": "Sa commande \\d décrit une table."
+      "fact": "Si plusieurs valeurs sont à égalité, PostgreSQL n'en renvoie qu'une."
     },
     {
       "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "INTO",
+      "clue": "`MERGE ___ stock USING arrivage ON …` : fusionner deux tables.",
+      "alt": [
+        "SQL Server : `SELECT * ___ copie FROM client;` crée une nouvelle table."
+      ],
+      "fact": "En PostgreSQL, `SELECT INTO` crée une table, mais PL/pgSQL y remplit des variables."
+    },
+    {
+      "number": 4,
       "dir": "down",
       "row": 0,
       "col": 12,
@@ -277,19 +277,19 @@
       "fact": "Ce n'est ni zéro ni une chaîne vide."
     },
     {
-      "number": 4,
+      "number": 5,
       "dir": "down",
-      "row": 2,
-      "col": 0,
-      "answer": "DEVELOPER",
-      "clue": "En anglais, la personne qui écrit le code des applications.",
+      "row": 1,
+      "col": 1,
+      "answer": "ERROR",
+      "clue": "Message qui signale qu'une requête a échoué.",
       "alt": [
-        "Oracle SQL ___ : outil graphique gratuit."
+        "`___: relation \"x\" does not exist`"
       ],
-      "fact": "Cette personne écrit souvent des requêtes sans les voir : un ORM les fabrique."
+      "fact": "Dans PostgreSQL, elle bloque toute la transaction jusqu'à son annulation."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "down",
       "row": 3,
       "col": 8,
@@ -301,19 +301,19 @@
       "fact": "Ses calculs sont exacts mais plus lents que ceux des nombres flottants."
     },
     {
-      "number": 7,
+      "number": 8,
       "dir": "down",
       "row": 3,
       "col": 10,
       "answer": "SYNTAX",
-      "clue": "Règles d'écriture d'un langage.",
+      "clue": "`ERROR: ___ error at or near \"FORM\"` : la requête est mal écrite.",
       "alt": [
-        "`ERROR: ___ error at or near \"FORM\"`"
+        "Une virgule juste avant `FROM` : PostgreSQL répond « ___ error »."
       ],
       "fact": "Une virgule en trop avant FROM suffit à la violer."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "down",
       "row": 5,
       "col": 6,
@@ -325,24 +325,12 @@
       "fact": "Il sait dessiner le schéma d'une base existante."
     },
     {
-      "number": 11,
-      "dir": "down",
-      "row": 6,
-      "col": 4,
-      "answer": "SHELL",
-      "clue": "Interpréteur de commandes qui lit ce que vous tapez.",
-      "alt": [
-        "`sqlite3` ouvre un ___ interactif."
-      ],
-      "fact": "On y enchaîne des programmes en les reliant par des tubes."
-    },
-    {
       "number": 13,
       "dir": "down",
       "row": 8,
       "col": 2,
       "answer": "CSV",
-      "clue": "Format texte où les valeurs sont séparées par des virgules.",
+      "clue": "`COPY … WITH (FORMAT ___)` : importer des valeurs séparées par des virgules.",
       "alt": [
         "`\\copy t TO 'f.___' WITH (FORMAT ___, HEADER)`"
       ],
@@ -352,16 +340,28 @@
       "number": 15,
       "dir": "down",
       "row": 10,
+      "col": 4,
+      "answer": "LEFT",
+      "clue": "`FROM client ___ JOIN commande` : les clients sans achat restent affichés.",
+      "alt": [
+        "Jointure externe qui complète par `NULL` quand la table de droite n'a rien."
+      ],
+      "fact": "Un filtre `WHERE` sur la table de droite peut l'annuler en jointure interne."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 10,
       "col": 12,
       "answer": "BATCH",
-      "clue": "Lot d'opérations envoyées d'un coup.",
+      "clue": "JDBC : `ps.add___()` empile des `INSERT` pour les envoyer ensemble.",
       "alt": [
-        "JDBC : `ps.add___();`"
+        "Cassandra : `BEGIN ___ … APPLY ___` groupe plusieurs écritures."
       ],
       "fact": "Il évite un aller-retour réseau par ligne."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "down",
       "row": 11,
       "col": 10,
@@ -373,31 +373,31 @@
       "fact": "Dans PostgreSQL, il n'est pas plus lent que VARCHAR."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "down",
       "row": 12,
-      "col": 4,
-      "answer": "ORACLE",
-      "clue": "Base commerciale d'un grand éditeur, célèbre pour PL/SQL.",
+      "col": 0,
+      "answer": "BACKUP",
+      "clue": "Copie des données conservée à part, pour les récupérer après un incident.",
       "alt": [
-        "Sa table à une ligne s'appelle `DUAL` : ___."
+        "`pg_dump` en produit un sous forme logique, `pg_basebackup` sous forme physique."
       ],
-      "fact": "L'entreprise qui la vend possède aussi MySQL et Java."
-    },
-    {
-      "number": 20,
-      "dir": "down",
-      "row": 13,
-      "col": 2,
-      "answer": "ERROR",
-      "clue": "Message qui signale qu'une requête a échoué.",
-      "alt": [
-        "`___: relation \"x\" does not exist`"
-      ],
-      "fact": "Dans PostgreSQL, elle bloque toute la transaction jusqu'à son annulation."
+      "fact": "Un RAID n'en est pas un : une ligne effacée disparaît de tous les disques."
     },
     {
       "number": 21,
+      "dir": "down",
+      "row": 13,
+      "col": 3,
+      "answer": "EXTENT",
+      "clue": "Bloc de pages contiguës qu'un SGBD réserve d'un coup à une table.",
+      "alt": [
+        "Dans SQL Server, groupe de 8 pages de 8 Ko, soit 64 Ko."
+      ],
+      "fact": "Réserver plusieurs pages à la fois limite la dispersion des données sur le disque."
+    },
+    {
+      "number": 22,
       "dir": "down",
       "row": 14,
       "col": 8,
@@ -409,7 +409,7 @@
       "fact": "Son logo est un dauphin."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "down",
       "row": 14,
       "col": 11,
@@ -421,24 +421,24 @@
       "fact": "PostgreSQL complète avec des espaces les valeurs trop courtes."
     },
     {
-      "number": 23,
+      "number": 25,
       "dir": "down",
       "row": 15,
-      "col": 0,
-      "answer": "DESC",
-      "clue": "Mot-clé qui trie du plus grand au plus petit.",
+      "col": 6,
+      "answer": "DBMS",
+      "clue": "Sigle anglais du logiciel qui gère les bases de données.",
       "alt": [
-        "`ORDER BY date_creation ___`"
+        "`PostgreSQL is an open source ___.`"
       ],
-      "fact": "Dans MySQL, ce mot sert aussi à décrire une table."
+      "fact": "En français, on écrit SGBD."
     }
   ],
   "lock": {
-    "word": 13,
+    "word": 12,
     "keys": [
-      31,
+      27,
       28,
-      27
+      31
     ]
   }
 }

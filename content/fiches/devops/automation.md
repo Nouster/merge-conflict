@@ -2,7 +2,7 @@
 mot: AUTOMATION
 titre: "Automatisation"
 niveau: 1
-voir_aussi: [SCRIPT, TASK, BRANCH]
+voir_aussi: [SCRIPT, TASK]
 docs:
   - titre: "GitHub Docs – Automatisation"
     url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows

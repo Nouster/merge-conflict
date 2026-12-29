@@ -14,40 +14,40 @@
     "fact": "Un `fetch` expose `response.body` comme `ReadableStream`, lisible morceau par morceau.",
     "cells": [
       [
-        11,
-        6
+        10,
+        0
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        13,
+        10
       ],
       [
         0,
-        11
-      ],
-      [
-        18,
-        10
-      ],
-      [
-        5,
-        1
-      ],
-      [
-        17,
-        3
-      ],
-      [
-        6,
-        10
-      ],
-      [
-        2,
-        4
-      ],
-      [
-        9,
         2
       ],
       [
-        18,
-        9
+        17,
+        5
+      ],
+      [
+        12,
+        6
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        16,
+        11
+      ],
+      [
+        3,
+        6
       ]
     ]
   },
@@ -55,19 +55,67 @@
     {
       "number": 2,
       "dir": "across",
-      "row": 0,
-      "col": 3,
-      "answer": "RECONNECT",
-      "clue": "Rétablir une connexion coupée, avec un délai qui croît : `setTimeout` à chaque essai",
+      "row": 1,
+      "col": 2,
+      "answer": "DLQ",
+      "clue": "File où atterrissent les messages en échec, ex. `RedrivePolicy` sur SQS",
       "alt": [
-        "Action que `socket.io` fait seule après une coupure, avec un délai"
+        "File de rebut pour les messages que le consommateur n'arrive pas à traiter"
       ],
-      "fact": "Socket.IO reconnecte automatiquement avec un délai qui s'allonge à chaque essai."
+      "fact": "Les messages de cette file gardent leur contenu : on peut les relire après correction du bug."
     },
     {
-      "number": 4,
+      "number": 6,
       "dir": "across",
       "row": 2,
+      "col": 10,
+      "answer": "UDP",
+      "clue": "Transport sans connexion ni accusé : `dgram` en Node, `SOCK_DGRAM` en C",
+      "alt": [
+        "Le transport qu'utilisent WebRTC et QUIC, sans garantie d'ordre"
+      ],
+      "fact": "Le protocole QUIC, derrière HTTP/3, tourne sur UDP et gère lui-même la fiabilité."
+    },
+    {
+      "number": 7,
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "PREFLIGHT",
+      "clue": "Requête `OPTIONS` envoyée avant une requête CORS non simple, pour demander l'autorisation.",
+      "alt": [
+        "Contrôle CORS préalable, qui vérifie méthode et en-têtes avant l'envoi réel."
+      ],
+      "fact": "Le navigateur envoie cette requête `OPTIONS` automatiquement ; le développeur ne l'écrit pas."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "GRPC",
+      "clue": "Appels de procédure distants sur HTTP/2 avec des messages Protobuf, typés par un `.proto`.",
+      "alt": [
+        "Framework de Google pour appels distants : contrat typé, flux dans les deux sens."
+      ],
+      "fact": "gRPC peut envoyer plusieurs messages dans un même flux HTTP/2, dans les deux sens."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 5,
+      "col": 9,
+      "answer": "PEER",
+      "clue": "Machine d'un réseau pair-à-pair ; un `RTCDataChannel` la relie directement à l'autre.",
+      "alt": [
+        "Nœud qui échange avec ses voisins au même niveau, sans serveur central ni hiérarchie."
+      ],
+      "fact": "Dans BitTorrent, chaque client qui télécharge est aussi un pair qui envoie des morceaux."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 7,
       "col": 0,
       "answer": "CANDIDATE",
       "clue": "Adresse réseau proposée pour une liaison WebRTC, par ex. `typ host`",
@@ -77,9 +125,21 @@
       "fact": "Un candidat `typ relay` passe par un serveur TURN : c'est le plan B quand le NAT bloque tout."
     },
     {
-      "number": 6,
+      "number": 15,
       "dir": "across",
-      "row": 4,
+      "row": 8,
+      "col": 10,
+      "answer": "REM",
+      "clue": "`font-size: 1.5___` : relatif à la taille de police de la racine",
+      "alt": [
+        "Unité CSS calée sur `html`, qui ne se cumule pas d'un parent à l'autre"
+      ],
+      "fact": "La racine fait 16 px par défaut dans les navigateurs courants, mais l'utilisateur peut la changer."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 9,
       "col": 3,
       "answer": "SOCKETIO",
       "clue": "Bibliothèque JS temps réel avec `io()` côté client et `emit` côté serveur",
@@ -89,21 +149,21 @@
       "fact": "Socket.IO peut retomber sur du long-polling si WebSocket est bloqué, sans changer le code applicatif."
     },
     {
-      "number": 8,
+      "number": 18,
       "dir": "across",
-      "row": 6,
-      "col": 1,
-      "answer": "LCP",
-      "clue": "Métrique du plus grand élément affiché au chargement, mesurée via `PerformanceObserver`",
+      "row": 10,
+      "col": 0,
+      "answer": "SDP",
+      "clue": "Format texte des offres WebRTC : lignes `v=0`, `m=audio`, `a=rtpmap`",
       "alt": [
-        "Core Web Vital de vitesse de chargement, visé sous 2,5 s"
+        "Format de l'offre WebRTC, produite par `createOffer()`"
       ],
-      "fact": "Le plus grand élément mesuré peut être une image, un bloc de texte ou la vignette d'une vidéo."
+      "fact": "Une offre WebRTC est une suite de lignes `clé=valeur`, lisible à l'œil nu dans la console."
     },
     {
-      "number": 11,
+      "number": 20,
       "dir": "across",
-      "row": 6,
+      "row": 11,
       "col": 7,
       "answer": "STOMP",
       "clue": "Protocole texte de messagerie au-dessus de WebSocket, avec `SEND` et `SUBSCRIBE`",
@@ -113,238 +173,46 @@
       "fact": "Une trame STOMP est du texte qui se termine par un octet nul."
     },
     {
-      "number": 13,
+      "number": 22,
       "dir": "across",
-      "row": 7,
-      "col": 5,
-      "answer": "DLQ",
-      "clue": "File où atterrissent les messages en échec, ex. `RedrivePolicy` sur SQS",
+      "row": 12,
+      "col": 0,
+      "answer": "RABBITMQ",
+      "clue": "Courtier AMQP open source écrit en `Erlang`, dont la console écoute sur `15672`",
       "alt": [
-        "File de rebut pour les messages que le consommateur n'arrive pas à traiter"
+        "Broker AMQP qui route les messages via des `exchange`s vers des files"
       ],
-      "fact": "Les messages de cette file gardent leur contenu : on peut les relire après correction du bug."
+      "fact": "Son plugin de gestion expose une API HTTP et une console web, ce qui simplifie la supervision."
     },
     {
-      "number": 14,
-      "dir": "across",
-      "row": 8,
-      "col": 7,
-      "answer": "SOCKJS",
-      "clue": "Bibliothèque JS qui imite l'API WebSocket, avec des transports de repli",
-      "alt": [
-        "Émulation de WebSocket pour navigateurs anciens, via `/info` côté serveur"
-      ],
-      "fact": "Le client SockJS interroge d'abord le point `/info` pour choisir le transport."
-    },
-    {
-      "number": 15,
-      "dir": "across",
-      "row": 9,
-      "col": 1,
-      "answer": "ANSWER",
-      "clue": "SDP renvoyé après l'offre, que l'appelant applique avec `setRemoteDescription`",
-      "alt": [
-        "Le second SDP échangé dans une session WebRTC, après l'offre"
-      ],
-      "fact": "Dans WebRTC, on ne crée le SDP renvoyé qu'après avoir appliqué l'offre reçue avec `setRemoteDescription()`."
-    },
-    {
-      "number": 16,
-      "dir": "across",
-      "row": 10,
-      "col": 7,
-      "answer": "CRDT",
-      "clue": "Structure de données répliquée qui fusionne sans conflit, ex. `Yjs` ou `Automerge`",
-      "alt": [
-        "Ce qu'utilisent Yjs ou Automerge pour éditer à plusieurs sans verrou"
-      ],
-      "fact": "Un CRDT garantit la convergence des copies, pas que le résultat soit celui qu'un humain aurait voulu."
-    },
-    {
-      "number": 17,
-      "dir": "across",
-      "row": 11,
-      "col": 1,
-      "answer": "PUBLISH",
-      "clue": "Commande Redis qui diffuse un message vers un canal, ex. `news hello`",
-      "alt": [
-        "Mettre une version d'un paquet à disposition sur le registre npm"
-      ],
-      "fact": "`npm publish` refuse une version déjà publiée : un numéro de version ne se réécrit pas."
-    },
-    {
-      "number": 20,
+      "number": 24,
       "dir": "across",
       "row": 13,
-      "col": 2,
-      "answer": "PRESENCE",
-      "clue": "Statut « en ligne » partagé entre clients, avec `on('join')` et `on('leave')`",
+      "col": 7,
+      "answer": "SHARED",
+      "clue": "Traduction anglaise de « partagé », à placer devant `Worker`",
       "alt": [
-        "Liste des utilisateurs connectés à un canal, mise à jour en direct"
+        "Préfixe du type de `Worker` unique auquel plusieurs onglets se connectent"
       ],
-      "fact": "Le `navigator.onLine` du navigateur ne dit que si la machine a un réseau, pas si le serveur vous voit."
-    },
-    {
-      "number": 25,
-      "dir": "across",
-      "row": 14,
-      "col": 9,
-      "answer": "MQTT",
-      "clue": "Protocole léger de messagerie pour capteurs et objets connectés, port `1883`",
-      "alt": [
-        "Protocole à topics hiérarchiques, avec QoS `0`, `1` ou `2`"
-      ],
-      "fact": "Le protocole a été conçu pour surveiller des oléoducs via satellite."
+      "fact": "Un SharedWorker ne partage pas les variables : chaque onglet ne lui parle que par son `port`."
     },
     {
       "number": 26,
       "dir": "across",
-      "row": 15,
+      "row": 14,
       "col": 1,
-      "answer": "SDP",
-      "clue": "Format texte des offres WebRTC : lignes `v=0`, `m=audio`, `a=rtpmap`",
+      "answer": "PULL",
+      "clue": "Mode opposé au push : le consommateur réclame ses messages quand il est prêt",
       "alt": [
-        "Format de l'offre WebRTC, produite par `createOffer()`"
+        "Consommation où le client réclame les données au lieu de les recevoir"
       ],
-      "fact": "Une offre WebRTC est une suite de lignes `clé=valeur`, lisible à l'œil nu dans la console."
+      "fact": "RabbitMQ permet aussi de tirer un seul message avec `basic.get`, sans abonnement."
     },
     {
       "number": 27,
       "dir": "across",
-      "row": 16,
-      "col": 5,
-      "answer": "REALTIME",
-      "clue": "Qualificatif d'une app qui pousse les données sans rafraîchir, ex. `WebSocket`",
-      "alt": [
-        "Ce que visent `SSE` ou `WebRTC` : des données reçues dès qu'elles existent"
-      ],
-      "fact": "Le « temps réel » des jeux vidéo vise souvent environ 16 ms par image, soit 60 images par seconde."
-    },
-    {
-      "number": 28,
-      "dir": "across",
-      "row": 17,
-      "col": 1,
-      "answer": "FRAME",
-      "clue": "Image d'un flux vidéo, ou morceau de message WebSocket avec bit `FIN`",
-      "alt": [
-        "Image d'une animation, produite par la boucle de rendu du navigateur"
-      ],
-      "fact": "Une trame WebSocket longue peut être fragmentée en plusieurs morceaux, reliés par un bit FIN."
-    },
-    {
-      "number": 29,
-      "dir": "across",
-      "row": 18,
-      "col": 5,
-      "answer": "DATAGRAM",
-      "clue": "Paquet non fiable et sans ordre envoyé sur WebTransport, sans flux à ouvrir",
-      "alt": [
-        "Message à la façon d'UDP, sans accusé ni reprise, côté `WebTransport`"
-      ],
-      "fact": "WebTransport expose des datagrammes non fiables, à côté de flux fiables sur la même connexion."
-    },
-    {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 1,
-      "answer": "CHANNEL",
-      "clue": "Flux nommé auquel on `subscribe('news')` pour recevoir des messages",
-      "alt": [
-        "Dans Redis, `PUBLISH news hello` envoie un message vers ce flux `news`"
-      ],
-      "fact": "Un message publié sur un canal sans abonné connecté est simplement perdu : Redis ne le stocke pas."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 3,
-      "answer": "REDIS",
-      "clue": "Magasin clé-valeur en mémoire, interrogé avec `GET` et `SET`",
-      "alt": [
-        "Serveur en mémoire souvent utilisé comme cache applicatif, sur le port `6379`"
-      ],
-      "fact": "Une commande Redis est exécutée d'un bloc : aucune autre commande ne s'intercale pendant son exécution."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 0,
-      "col": 5,
-      "answer": "CODEC",
-      "clue": "Algorithme qui compresse la vidéo ou l'audio, ex. `VP8`, `H264` ou `opus`",
-      "alt": [
-        "Compresseur et décompresseur de flux, comme `opus` ou `vp9`"
-      ],
-      "fact": "Un même conteneur `.mp4` peut contenir du H.264 ou du H.265 : le format de fichier ne fixe pas le codec."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 3,
-      "col": 10,
-      "answer": "ROOM",
-      "clue": "Groupe nommé de sockets côté serveur, rejoint avec `socket.join('salon')`",
-      "alt": [
-        "Dans Socket.IO, `io.to(nom).emit()` diffuse à tout ce groupe"
-      ],
-      "fact": "Dans Socket.IO, chaque socket est aussi automatiquement placé dans une room à son propre identifiant."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 4,
-      "col": 8,
-      "answer": "TBT",
-      "clue": "Métrique Lighthouse qui additionne le temps bloqué des `long tasks` au chargement",
-      "alt": [
-        "Mesure de réactivité en labo : temps cumulé où le thread principal bloque, sous 200 ms"
-      ],
-      "fact": "Un script qui tourne 300 ms d'affilée bloque les clics pendant toute la durée."
-    },
-    {
-      "number": 9,
-      "dir": "down",
-      "row": 6,
-      "col": 3,
-      "answer": "PUBSUB",
-      "clue": "Modèle où l'émetteur ne connaît pas ses abonnés, comme sur Redis",
-      "alt": [
-        "Diffusion découplée des émetteurs et des abonnés, par un canal"
-      ],
-      "fact": "Dans Redis, un abonné qui se connecte après la publication ne reçoit jamais le message passé."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 6,
-      "col": 5,
-      "answer": "IDLE",
-      "clue": "État d'une connexion sans trafic, à éviter via un `ping` régulier",
-      "alt": [
-        "Au repos, sans tâche en cours : l'état d'un `Worker` qui attend"
-      ],
-      "fact": "Les NAT et pare-feux coupent souvent une connexion inactive au bout de quelques minutes."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 6,
-      "col": 7,
-      "answer": "SQS",
-      "clue": "Service de file d'attente managée d'AWS, interrogé par `ReceiveMessage`",
-      "alt": [
-        "Service d'Amazon : un consommateur lit un message dans la file, puis le supprime"
-      ],
-      "fact": "SQS garantit au moins une livraison en standard, mais un message peut arriver deux fois."
-    },
-    {
-      "number": 12,
-      "dir": "down",
-      "row": 6,
-      "col": 9,
+      "row": 15,
+      "col": 6,
       "answer": "OPCODE",
       "clue": "Champ de l'en-tête WebSocket qui dit si la trame est texte (`0x1`) ou binaire",
       "alt": [
@@ -353,33 +221,45 @@
       "fact": "Un message de fermeture (opcode `0x8`) peut porter un code de statut de deux octets."
     },
     {
-      "number": 16,
-      "dir": "down",
-      "row": 10,
-      "col": 7,
-      "answer": "CHUNK",
-      "clue": "Morceau de réponse HTTP en `Transfer-Encoding`, précédé de sa taille en hexa",
+      "number": 30,
+      "dir": "across",
+      "row": 17,
+      "col": 3,
+      "answer": "CHANNEL",
+      "clue": "Flux nommé auquel on `subscribe('news')` pour recevoir des messages",
       "alt": [
-        "Tronçon d'un flux, ex. `reader.read()` qui renvoie un `value`"
+        "Dans Redis, `PUBLISH news hello` envoie un message vers ce flux `news`"
       ],
-      "fact": "En HTTP, la taille de chaque morceau transféré est écrite en hexadécimal."
+      "fact": "Un message publié sur un canal sans abonné connecté est simplement perdu : Redis ne le stocke pas."
     },
     {
-      "number": 18,
+      "number": 1,
       "dir": "down",
-      "row": 11,
+      "row": 0,
       "col": 2,
-      "answer": "UDP",
-      "clue": "Transport sans connexion ni accusé : `dgram` en Node, `SOCK_DGRAM` en C",
+      "answer": "EDGE",
+      "clue": "Serveur de périphérie d'un CDN ; `CF-Cache-Status: HIT` vient souvent de lui.",
       "alt": [
-        "Le transport qu'utilisent WebRTC et QUIC, sans garantie d'ordre"
+        "Nœud proche de l'utilisateur qui sert le cache avant d'atteindre le serveur d'origine."
       ],
-      "fact": "Le protocole QUIC, derrière HTTP/3, tourne sur UDP et gère lui-même la fiabilité."
+      "fact": "Le « edge » d'un CDN n'a rien à voir avec le navigateur Microsoft Edge, même si le nom est identique."
     },
     {
-      "number": 19,
+      "number": 3,
       "dir": "down",
-      "row": 11,
+      "row": 1,
+      "col": 10,
+      "answer": "PURGE",
+      "clue": "Vider de force une copie du cache CDN ; sans elle, l'ancienne version reste servie.",
+      "alt": [
+        "Effacer une entrée de cache sur demande, avant la fin de son `max-age`."
+      ],
+      "fact": "Les navigateurs ne sont pas touchés par une purge CDN : chacun garde sa propre copie."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
       "col": 12,
       "answer": "UPSTREAM",
       "clue": "Sens client → serveur, le contraire du `downstream`",
@@ -389,52 +269,172 @@
       "fact": "Chez beaucoup d'abonnés ADSL, le débit montant est bien plus faible que le descendant."
     },
     {
-      "number": 21,
+      "number": 5,
       "dir": "down",
-      "row": 13,
-      "col": 3,
-      "answer": "REPLAY",
-      "clue": "Rediffuser les événements manqués après coupure, via l'en-tête `Last-Event-ID`",
+      "row": 2,
+      "col": 7,
+      "answer": "THROTTLE",
+      "clue": "Limiter le rythme d'appels : `429 Too Many Requests` si le client dépasse son quota.",
       "alt": [
-        "Rejouer les messages depuis un identifiant : `id:` dans un flux SSE"
+        "Une seule exécution par intervalle, même si l'événement arrive très souvent."
       ],
-      "fact": "En SSE, le navigateur renvoie automatiquement le dernier `id` reçu lors d'une reconnexion."
+      "fact": "Les navigateurs brident souvent les minuteurs des onglets en arrière-plan, souvent à une fois par seconde."
     },
     {
-      "number": 22,
+      "number": 8,
       "dir": "down",
-      "row": 13,
-      "col": 5,
-      "answer": "SHARED",
-      "clue": "Traduction anglaise de « partagé », à placer devant `Worker`",
+      "row": 3,
+      "col": 4,
+      "answer": "LCP",
+      "clue": "Métrique du plus grand élément affiché au chargement, mesurée via `PerformanceObserver`",
       "alt": [
-        "Préfixe du type de `Worker` unique auquel plusieurs onglets se connectent"
+        "Core Web Vital de vitesse de chargement, visé sous 2,5 s"
       ],
-      "fact": "Un SharedWorker ne partage pas les variables : chaque onglet ne lui parle que par son `port`."
+      "fact": "Le plus grand élément mesuré peut être une image, un bloc de texte ou la vignette d'une vidéo."
+    },
+    {
+      "number": 9,
+      "dir": "down",
+      "row": 5,
+      "col": 0,
+      "answer": "SOCKJS",
+      "clue": "Bibliothèque JS qui imite l'API WebSocket, avec des transports de repli",
+      "alt": [
+        "Émulation de WebSocket pour navigateurs anciens, via `/info` côté serveur"
+      ],
+      "fact": "Le client SockJS interroge d'abord le point `/info` pour choisir le transport."
+    },
+    {
+      "number": 11,
+      "dir": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "REDIS",
+      "clue": "Cache d'API : `SET user:42 \"…\" EX 60` évite de relire la base à chaque requête.",
+      "alt": [
+        "Rate limiting : `INCR` puis `EXPIRE` sur une clé par client d'API, dans ce serveur."
+      ],
+      "fact": "Une commande Redis est exécutée d'un bloc : aucune autre commande ne s'intercale pendant son exécution."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "CODEC",
+      "clue": "Algorithme qui compresse la vidéo ou l'audio, ex. `VP8`, `H264` ou `opus`",
+      "alt": [
+        "Compresseur et décompresseur de flux, comme `opus` ou `vp9`"
+      ],
+      "fact": "Un même conteneur `.mp4` peut contenir du H.264 ou du H.265 : le format de fichier ne fixe pas le codec."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 8,
+      "col": 10,
+      "answer": "ROOM",
+      "clue": "Groupe nommé de sockets côté serveur, rejoint avec `socket.join('salon')`",
+      "alt": [
+        "Dans Socket.IO, `io.to(nom).emit()` diffuse à tout ce groupe"
+      ],
+      "fact": "Dans Socket.IO, chaque socket est aussi automatiquement placé dans une room à son propre identifiant."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 9,
+      "col": 8,
+      "answer": "TBT",
+      "clue": "Métrique Lighthouse qui additionne le temps bloqué des `long tasks` au chargement",
+      "alt": [
+        "Mesure de réactivité en labo : temps cumulé où le thread principal bloque, sous 200 ms"
+      ],
+      "fact": "Un script qui tourne 300 ms d'affilée bloque les clics pendant toute la durée."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 10,
+      "col": 2,
+      "answer": "PUBSUB",
+      "clue": "Modèle où l'émetteur ne connaît pas ses abonnés, comme sur Redis",
+      "alt": [
+        "Diffusion découplée des émetteurs et des abonnés, par un canal"
+      ],
+      "fact": "Dans Redis, un abonné qui se connecte après la publication ne reçoit jamais le message passé."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 7,
+      "answer": "SQS",
+      "clue": "Service de file d'attente managée d'AWS, interrogé par `ReceiveMessage`",
+      "alt": [
+        "Service d'Amazon : un consommateur lit un message dans la file, puis le supprime"
+      ],
+      "fact": "SQS garantit au moins une livraison en standard, mais un message peut arriver deux fois."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 11,
+      "col": 11,
+      "answer": "PRESENCE",
+      "clue": "Statut « en ligne » partagé entre clients, avec `on('join')` et `on('leave')`",
+      "alt": [
+        "Liste des utilisateurs connectés à un canal, mise à jour en direct"
+      ],
+      "fact": "Le `navigator.onLine` du navigateur ne dit que si la machine a un réseau, pas si le serveur vous voit."
     },
     {
       "number": 23,
       "dir": "down",
-      "row": 13,
-      "col": 9,
-      "answer": "EMIT",
-      "clue": "Verbe qui envoie un événement nommé, dans `socket.?('msg', data)`",
+      "row": 12,
+      "col": 4,
+      "answer": "IDLE",
+      "clue": "État d'une connexion sans trafic, à éviter via un `ping` régulier",
       "alt": [
-        "Méthode d'`EventEmitter` (Node) qui déclenche les écouteurs : `bus.___('ready')`"
+        "Au repos, sans tâche en cours : l'état d'un `Worker` qui attend"
       ],
-      "fact": "Dans Socket.IO, `socket.emit` accepte un callback final qui reçoit un accusé de réception."
+      "fact": "Les NAT et pare-feux coupent souvent une connexion inactive au bout de quelques minutes."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "down",
-      "row": 14,
-      "col": 1,
-      "answer": "LSOF",
-      "clue": "Commande Unix qui liste les fichiers ouverts, ex. `-i :8080` pour un port",
+      "row": 13,
+      "col": 9,
+      "answer": "APOLLO",
+      "clue": "`const { data, loading } = useQuery(LIVRES)` : quel client GraphQL pour React ?",
       "alt": [
-        "Sur `EADDRINUSE`, c'est souvent la première commande à lancer"
+        "`@___/client` : le paquet npm qui garde les réponses GraphQL dans un cache normalisé"
       ],
-      "fact": "Sous Linux, « tout est fichier » : une socket réseau est listée comme un fichier ouvert."
+      "fact": "Son cache range chaque objet sous `__typename` et `id`, donc une mise à jour se voit partout."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 15,
+      "col": 7,
+      "answer": "PONG",
+      "clue": "Réponse attendue à `PING` côté Redis ou WebSocket",
+      "alt": [
+        "Réponse à un test de disponibilité, qui prouve qu'un pair répond"
+      ],
+      "fact": "Le protocole WebSocket définit les trames ping et pong dans la RFC 6455."
+    },
+    {
+      "number": 29,
+      "dir": "down",
+      "row": 16,
+      "col": 5,
+      "answer": "LAG",
+      "clue": "Retard d'un consommateur derrière le dernier `offset`, en nombre de messages",
+      "alt": [
+        "Écart d'offset entre la tête du journal et le consommateur"
+      ],
+      "fact": "Un lag qui ne cesse de croître signale un consommateur trop lent ou bloqué."
     }
   ]
 }

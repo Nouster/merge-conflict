@@ -97,7 +97,7 @@
       "fact": "L'ouvrir tout de suite évite d'oublier le reste à faire."
     },
     {
-      "number": 11,
+      "number": 12,
       "dir": "across",
       "row": 4,
       "col": 9,
@@ -109,7 +109,7 @@
       "fact": "GitHub affiche alors le badge « Verified »."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "across",
       "row": 6,
       "col": 0,
@@ -121,7 +121,7 @@
       "fact": "`gh pr ready` la passe en relecture."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "across",
       "row": 6,
       "col": 6,
@@ -133,19 +133,19 @@
       "fact": "Les branches y vivent quelques heures, pas des semaines."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "across",
       "row": 8,
       "col": 3,
-      "answer": "YAML",
-      "clue": "Format indenté des fichiers de workflow et de pipeline (nom complet).",
+      "answer": "CAT",
+      "clue": "`git ___-file -p HEAD` : ouvrir un objet de Git.",
       "alt": [
-        "Les espaces y comptent, et les tabulations y sont interdites."
+        "Commande Unix qui affiche le contenu d'un fichier."
       ],
-      "fact": "La clé `on` peut y être lue comme un booléen par certains outils."
+      "fact": "`git cat-file -t` dit s'il s'agit d'un blob, d'un arbre ou d'un commit."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "across",
       "row": 9,
       "col": 9,
@@ -157,7 +157,7 @@
       "fact": "Une PR en brouillon le dit plus clairement qu'un titre."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "across",
       "row": 10,
       "col": 2,
@@ -171,6 +171,18 @@
     {
       "number": 21,
       "dir": "across",
+      "row": 11,
+      "col": 0,
+      "answer": "SHA",
+      "clue": "Abrégé à 7 caractères, il suffit souvent pour viser un commit dans `git show`.",
+      "alt": [
+        "Empreinte qui change si l'on modifie le message ou le parent d'un commit."
+      ],
+      "fact": "Amender un commit n'en modifie aucun : Git en crée un nouveau avec une autre empreinte."
+    },
+    {
+      "number": 22,
+      "dir": "across",
       "row": 12,
       "col": 6,
       "answer": "FORK",
@@ -179,18 +191,6 @@
         "Copie d'un dépôt sous son propre compte, pour proposer des changements."
       ],
       "fact": "`gh repo sync` met cette copie à jour depuis l'original."
-    },
-    {
-      "number": 22,
-      "dir": "across",
-      "row": 13,
-      "col": 0,
-      "answer": "CVE",
-      "clue": "Identifiant public d'une faille connue, comme `___-2021-44228` (sigle).",
-      "alt": [
-        "Sigle des numéros que cite une alerte Dependabot."
-      ],
-      "fact": "GitHub peut en demander un pour les failles que tu publies."
     },
     {
       "number": 23,
@@ -205,31 +205,19 @@
       "fact": "Celui que deux branches partagent sert de base à la fusion à trois."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 16,
       "col": 0,
       "answer": "ITERATION",
-      "clue": "Période de travail courte et répétée à laquelle on rattache des tickets (mot anglais).",
+      "clue": "Champ de GitHub Projects qui range les issues par période répétée (mot anglais).",
       "alt": [
-        "Champ de GitHub Projects pour un sprint."
+        "Sur GitLab, tranche de temps d'une cadence où l'on place des issues (anglais)."
       ],
       "fact": "GitLab les enchaîne automatiquement selon un calendrier."
     },
     {
-      "number": 28,
-      "dir": "across",
-      "row": 17,
-      "col": 8,
-      "answer": "CAT",
-      "clue": "`git ___-file -p HEAD` : ouvrir un objet de Git.",
-      "alt": [
-        "Commande Unix qui affiche le contenu d'un fichier."
-      ],
-      "fact": "`git cat-file -t` dit s'il s'agit d'un blob, d'un arbre ou d'un commit."
-    },
-    {
-      "number": 29,
+      "number": 27,
       "dir": "across",
       "row": 18,
       "col": 0,
@@ -241,7 +229,7 @@
       "fact": "La forme longue `.yaml` désigne le même format."
     },
     {
-      "number": 30,
+      "number": 28,
       "dir": "across",
       "row": 18,
       "col": 4,
@@ -258,9 +246,9 @@
       "row": 0,
       "col": 8,
       "answer": "MIT",
-      "clue": "Licence libre très courte et permissive, au nom d'un institut du Massachusetts.",
+      "clue": "Licence de dépôt courte et permissive, au nom d'un institut du Massachusetts.",
       "alt": [
-        "`gh repo create --license ___`"
+        "`gh repo create --license ___` : licence au sigle d'une école de Cambridge (USA)."
       ],
       "fact": "Elle demande seulement de conserver la notice de droit d'auteur."
     },
@@ -293,12 +281,12 @@
       "dir": "down",
       "row": 1,
       "col": 2,
-      "answer": "PAYLOAD",
-      "clue": "Contenu envoyé par un webhook, souvent en JSON (mot anglais).",
+      "answer": "YAML",
+      "clue": "Format indenté des fichiers de workflow et de pipeline (nom complet).",
       "alt": [
-        "`${{ github.event }}` donne celui qui a déclenché le workflow."
+        "Les espaces y comptent, et les tabulations y sont interdites."
       ],
-      "fact": "Sa signature permet de vérifier qu'il vient bien de GitHub."
+      "fact": "La clé `on` peut y être lue comme un booléen par certains outils."
     },
     {
       "number": 5,
@@ -318,14 +306,26 @@
       "row": 2,
       "col": 7,
       "answer": "EXPORT",
-      "clue": "`___ GH_TOKEN=…` : rendre une variable visible des programmes lancés.",
+      "clue": "`___ GIT_EDITOR=vim` : la variable sera vue par les commandes Git lancées ensuite.",
       "alt": [
-        "Sortir des données d'un outil pour les reprendre ailleurs (mot anglais)."
+        "`git fast-___` écrit tout l'historique d'un dépôt dans un flux."
       ],
       "fact": "`git fast-export` sort un historique sous forme de flux."
     },
     {
       "number": 10,
+      "dir": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "OURS",
+      "clue": "Option de stratégie `-X` qui, en cas de conflit, garde les lignes de ta branche.",
+      "alt": [
+        "`git merge -s ___ vieux` : fusionner en ignorant tout le contenu de l'autre branche."
+      ],
+      "fact": "Pendant un rebase, ce côté désigne la branche d'arrivée et non ton propre travail."
+    },
+    {
+      "number": 11,
       "dir": "down",
       "row": 4,
       "col": 4,
@@ -337,7 +337,7 @@
       "fact": "Le commentaire reste lisible, replié dans la conversation."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "down",
       "row": 6,
       "col": 9,
@@ -349,7 +349,7 @@
       "fact": "Elle montre qui a avancé par rapport au dépôt d'origine."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "down",
       "row": 7,
       "col": 11,
@@ -361,31 +361,31 @@
       "fact": "GitLab peut interdire à l'auteur de valider sa propre demande."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "down",
       "row": 10,
       "col": 2,
       "answer": "CADENCE",
-      "clue": "Rythme régulier des livraisons d'un projet (mot anglais ou français).",
+      "clue": "Sur GitLab, réglage qui crée les itérations à intervalle régulier.",
       "alt": [
-        "La « release ___ » : toutes les deux semaines, par exemple."
+        "Release ___ : rythme auquel un dépôt publie ses tags, par exemple mensuel."
       ],
       "fact": "Un rythme court rend chaque livraison plus petite."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "down",
       "row": 10,
       "col": 7,
       "answer": "SCOPE",
-      "clue": "Liste de ce qu'un jeton d'accès a le droit de faire (mot anglais).",
+      "clue": "Droit coché sur un token classique GitHub, comme `repo` ou `workflow`.",
       "alt": [
-        "Dans `feat(api): …`, le mot entre parenthèses."
+        "Dans `feat(api): …`, ce que désigne le mot entre parenthèses."
       ],
       "fact": "`gh auth refresh -s workflow` en ajoute un au jeton de `gh`."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "down",
       "row": 11,
       "col": 0,
@@ -419,18 +419,6 @@
         "Option qui ne garde que les commits plus récents qu'une date."
       ],
       "fact": "`--until` pose la borne opposée."
-    },
-    {
-      "number": 26,
-      "dir": "down",
-      "row": 14,
-      "col": 10,
-      "answer": "OAUTH",
-      "clue": "Protocole qui permet à une appli d'agir pour toi sans ton mot de passe.",
-      "alt": [
-        "La connexion de `gh` par le navigateur repose sur ce protocole."
-      ],
-      "fact": "L'accès accordé se révoque dans les réglages du compte."
     }
   ]
 }

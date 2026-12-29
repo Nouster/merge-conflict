@@ -106,9 +106,9 @@
       "row": 4,
       "col": 8,
       "answer": "CHOWN",
-      "clue": "Commande Linux qui change le propriétaire d'un fichier.",
+      "clue": "Commande que les paramètres `owner` et `group` d'Ansible évitent d'écrire.",
       "alt": [
-        "`___ www-data:www-data /srv/app` : donner le dossier au serveur web."
+        "`remote-exec` : `sudo ___ www-data /srv/app` donne le dossier au serveur web."
       ],
       "fact": "Dans un playbook, `owner:` évite de la lancer à la main et reste idempotent."
     },
@@ -118,9 +118,9 @@
       "row": 5,
       "col": 1,
       "answer": "ADMIN",
-      "clue": "Compte ou rôle aux droits très étendus, à réserver à peu de personnes.",
+      "clue": "Politique AWS `___istratorAccess` : tous les droits, à éviter pour un pipeline.",
       "alt": [
-        "Le rôle tout-puissant d'une équipe cloud, à l'opposé du moindre privilège."
+        "`___istrator_login` : compte tout-puissant d'un serveur SQL Azure en Terraform."
       ],
       "fact": "S'en servir au quotidien transforme la moindre fausse manœuvre en incident."
     },
@@ -130,9 +130,9 @@
       "row": 6,
       "col": 9,
       "answer": "CERT",
-      "clue": "Abréviation courante du fichier qui prouve l'identité d'un site en HTTPS.",
+      "clue": "`tls_self_signed____` : ressource Terraform qui s'auto-signe pour HTTPS.",
       "alt": [
-        "`openssl x509` le lit ; en 4 lettres, il accompagne la clé privée."
+        "`ansible_winrm_____pem` : la pièce d'identité du client Windows géré."
       ],
       "fact": "Il a une date d'expiration : un renouvellement oublié coupe le site."
     },
@@ -154,11 +154,11 @@
       "row": 8,
       "col": 7,
       "answer": "CLONE",
-      "clue": "Ce que Git crée en rapatriant un dépôt entier avec son historique.",
+      "clue": "Bloc `___ {}` qui crée une `vsphere_virtual_machine` à partir d'un modèle.",
       "alt": [
-        "Machine virtuelle obtenue en copiant une autre : un ___ lié ou complet."
+        "`vb.linked____ = true` : Vagrant crée une VM légère à partir d'une image de base."
       ],
-      "fact": "Un clone lié de machine virtuelle est rapide, mais dépend de la machine d'origine."
+      "fact": "En clonage lié, les VM partagent le disque de base et n'écrivent que leurs différences."
     },
     {
       "number": 16,
@@ -178,9 +178,9 @@
       "row": 12,
       "col": 0,
       "answer": "DAEMON",
-      "clue": "Programme qui tourne en arrière-plan sur un système, comme `sshd`.",
+      "clue": "`____reload: true` : le module `systemd_service` relit les fichiers d'unité.",
       "alt": [
-        "Le `d` final de `sshd` ou `dockerd` : un service sans terminal."
+        "`/etc/docker/___.json` : réglages du service Docker, posés par un playbook."
       ],
       "fact": "Modifier son fichier de configuration ne suffit pas : il faut souvent le recharger."
     },
@@ -382,9 +382,9 @@
       "row": 10,
       "col": 5,
       "answer": "CDN",
-      "clue": "Réseau de serveurs qui livre le contenu depuis un point proche du visiteur.",
+      "clue": "`azurerm_____profile` : déclarer en Azure la diffusion au plus près du visiteur.",
       "alt": [
-        "CloudFront ou Cloudflare jouent ce rôle de ___, près des utilisateurs."
+        "Rôle d'une `aws_cloudfront_distribution` : servir le contenu depuis la périphérie."
       ],
       "fact": "Après un déploiement, son cache peut servir l'ancienne version tant qu'il n'est pas purgé."
     },
@@ -430,7 +430,7 @@
       "row": 15,
       "col": 6,
       "answer": "ETC",
-      "clue": "Dossier Linux qui regroupe les fichiers de configuration du système.",
+      "clue": "`/___/ansible/ansible.cfg` : la configuration Ansible commune à la machine.",
       "alt": [
         "`/___/ansible/hosts` : l'emplacement de l'inventaire par défaut."
       ],

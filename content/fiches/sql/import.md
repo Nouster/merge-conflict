@@ -2,7 +2,7 @@
 mot: IMPORT
 titre: IMPORT
 niveau: 1
-voir_aussi: [CSV, EXPORT, DUMP]
+voir_aussi: [CSV, DUMP]
 docs:
   - titre: Documentation SQLite – Interface en ligne de commande
     url: https://www.sqlite.org/cli.html

@@ -166,9 +166,9 @@
       "row": 10,
       "col": 7,
       "answer": "STRING",
-      "clue": "En anglais, une chaîne de caractères.",
+      "clue": "`____AGG` : l'agrégat qui concatène les textes d'un groupe.",
       "alt": [
-        "`____AGG(nom, ', ')`"
+        "`____TO_ARRAY('a,b', ',')` découpe un texte en tableau."
       ],
       "fact": "En SQL, elle s'écrit entre apostrophes."
     },
@@ -178,9 +178,9 @@
       "row": 12,
       "col": 8,
       "answer": "MIN",
-      "clue": "Fonction qui donne la plus petite valeur.",
+      "clue": "Agrégat SQL qui rend la plus petite valeur d'un groupe.",
       "alt": [
-        "`SELECT ___(prix) FROM produit;`"
+        "`SELECT ___(date_commande) FROM commande;` : la toute première."
       ],
       "fact": "Elle marche aussi sur du texte et des dates."
     },
@@ -202,9 +202,9 @@
       "row": 14,
       "col": 0,
       "answer": "HOST",
-      "clue": "Machine sur laquelle tourne le serveur.",
+      "clue": "La machine du serveur dans `postgresql://ada@___:5432/app`.",
       "alt": [
-        "`psql -h db.local` : `-h` désigne le ___."
+        "`psql -h db.local` : `-h` désigne ce paramètre de connexion."
       ],
       "fact": "La valeur localhost désigne votre propre machine."
     },
@@ -226,9 +226,9 @@
       "row": 17,
       "col": 0,
       "answer": "CLIENT",
-      "clue": "Programme qui envoie des requêtes au serveur.",
+      "clue": "`psql` ou DBeaver : programme qui se connecte au serveur de base pour l'interroger.",
       "alt": [
-        "`psql` est un ___ de PostgreSQL."
+        "`SET ____encoding = 'UTF8';` : l'encodage côté programme connecté."
       ],
       "fact": "Il peut tourner sur une autre machine que le serveur."
     },
@@ -238,9 +238,9 @@
       "row": 17,
       "col": 7,
       "answer": "SCRIPT",
-      "clue": "Fichier qui enchaîne plusieurs commandes à lancer.",
+      "clue": "Fichier `.sql` enchaînant des requêtes, rejoué par `psql -f`.",
       "alt": [
-        "`psql -f migration.sql` exécute un ___."
+        "Flyway applique dans l'ordre chaque ___ de migration, une seule fois."
       ],
       "fact": "Le versionner avec le code permet de rejouer l'évolution de la base."
     },
@@ -394,9 +394,9 @@
       "row": 11,
       "col": 6,
       "answer": "WRITE",
-      "clue": "En anglais, modifier des données, par opposition à les lire.",
+      "clue": "`___-Ahead Log` : PostgreSQL journalise avant de modifier les fichiers de données.",
       "alt": [
-        "WAL signifie `___-Ahead Log`."
+        "MongoDB : le ___ concern fixe combien de nœuds confirment une modification."
       ],
       "fact": "La base note d'abord le changement dans un journal avant de toucher les fichiers."
     },
@@ -406,9 +406,9 @@
       "row": 13,
       "col": 12,
       "answer": "LENGTH",
-      "clue": "Fonction qui donne le nombre de caractères d'un texte.",
+      "clue": "Fonction PostgreSQL qui compte les caractères d'une colonne texte.",
       "alt": [
-        "`SELECT ___('SQL'); -- 3`"
+        "`WHERE ___(code_postal) <> 5` repère les codes mal saisis."
       ],
       "fact": "Dans MySQL, elle compte des octets : un é en UTF-8 en vaut deux."
     },
@@ -442,9 +442,9 @@
       "row": 15,
       "col": 7,
       "answer": "LAST",
-      "clue": "En anglais, « dernier » : la fin d'un résultat trié.",
+      "clue": "`ORDER BY prix NULLS ___` : renvoyer les valeurs inconnues à la fin.",
       "alt": [
-        "`ORDER BY x NULLS ___`"
+        "`____VALUE(x) OVER (…)` : la valeur de la ligne qui ferme la fenêtre."
       ],
       "fact": "Pour obtenir la dernière ligne, on inverse le tri et on en garde une."
     }

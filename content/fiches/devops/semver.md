@@ -2,7 +2,7 @@
 mot: SEMVER
 titre: "Versionnage sémantique"
 niveau: 1
-voir_aussi: [PACKAGE, SMOKE, WRAPPER]
+voir_aussi: [PACKAGE, WRAPPER]
 docs:
   - titre: "semver.org – Versionnage sémantique"
     url: https://semver.org/

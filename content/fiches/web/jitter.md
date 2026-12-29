@@ -2,7 +2,7 @@
 mot: JITTER
 titre: "Gigue réseau"
 niveau: 3
-voir_aussi: [THROTTLE, METRICS]
+voir_aussi: [THROTTLE]
 docs:
   - titre: "MDN – Glossaire : Jitter"
     url: https://developer.mozilla.org/en-US/docs/Glossary/Jitter

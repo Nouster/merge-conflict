@@ -2,7 +2,7 @@
 mot: TENANT
 titre: Tenant Azure
 niveau: 2
-voir_aussi: [IAM, CLOUD, LANDINGZONE]
+voir_aussi: [IAM, CLOUD]
 docs:
   - titre: "Microsoft Learn – Qu'est-ce que Microsoft Entra ?"
     url: https://learn.microsoft.com/en-us/entra/fundamentals/whatis

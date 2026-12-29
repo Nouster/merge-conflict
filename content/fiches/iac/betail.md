@@ -2,7 +2,7 @@
 mot: BETAIL
 titre: Bétail plutôt qu'animaux de compagnie
 niveau: 1
-voir_aussi: [SNOWFLAKE, ARTISANAL]
+voir_aussi: [ARTISANAL]
 docs:
   - titre: Microsoft Learn – Pets vs Cattle
     url: https://learn.microsoft.com/fr-fr/dotnet/architecture/cloud-native/definition#modern-design

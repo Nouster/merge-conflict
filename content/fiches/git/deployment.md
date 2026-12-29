@@ -2,7 +2,7 @@
 mot: "DEPLOYMENT"
 titre: "Déploiement"
 niveau: 2
-voir_aussi: [ENV, CANARY]
+voir_aussi: [ENV]
 docs:
   - titre: "Documentation GitHub – Déploiement"
     url: https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments

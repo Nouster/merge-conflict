@@ -2,7 +2,7 @@
 mot: "SRCSET"
 titre: "srcset"
 niveau: 3
-voir_aussi: [SPRITE, FCP]
+voir_aussi: [FCP]
 docs:
   - titre: MDN
     url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img

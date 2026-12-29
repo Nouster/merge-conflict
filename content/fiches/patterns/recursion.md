@@ -2,7 +2,7 @@
 mot: "RECURSION"
 titre: "Récursion"
 niveau: 3
-voir_aussi: ["HANDLE", "PATH", "LOG"]
+voir_aussi: ["HANDLE", "LOG"]
 docs:
   - titre: "Refactoring.Guru – Patrons structurels"
     url: https://refactoring.guru/fr/design-patterns/structural-patterns

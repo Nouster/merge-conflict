@@ -2,7 +2,7 @@
 mot: ACCOUNT
 titre: "Compte AWS (account)"
 niveau: 1
-voir_aussi: [FACTURE, IAM, LANDINGZONE]
+voir_aussi: [IAM]
 docs:
   - titre: "AWS – Organiser avec plusieurs comptes"
     url: https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html

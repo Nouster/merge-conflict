@@ -2,7 +2,7 @@
 mot: "PRECOND"
 titre: "Précondition"
 niveau: 3
-voir_aussi: ["MUTABLE", "FAILFAST", "INVERSION"]
+voir_aussi: ["MUTABLE", "INVERSION"]
 docs:
   - titre: "Refactoring.Guru – Les patrons de conception"
     url: https://refactoring.guru/fr/design-patterns

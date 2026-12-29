@@ -10,381 +10,105 @@
   "height": 19,
   "mystery": {
     "answer": "REVERSIBLE",
-    "clue": "Qualifie une action qu'on peut défaire pour revenir en arrière.",
+    "clue": "Qualifie une Commande qui sait défaire son effet avec `undo()` (anglais).",
     "fact": "Le patron Commande rend des actions de ce genre en gardant de quoi les annuler.",
     "cells": [
       [
-        7,
-        1
+        6,
+        0
       ],
       [
-        15,
-        12
+        18,
+        8
       ],
       [
-        17,
-        5
-      ],
-      [
-        3,
-        6
-      ],
-      [
-        0,
-        12
-      ],
-      [
-        8,
-        5
-      ],
-      [
-        3,
-        11
-      ],
-      [
-        0,
-        3
+        14,
+        4
       ],
       [
         6,
-        10
+        12
+      ],
+      [
+        4,
+        5
       ],
       [
         11,
         9
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        12,
+        6
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        10,
+        2
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
+      "number": 2,
       "dir": "across",
-      "row": 0,
+      "row": 1,
       "col": 3,
-      "answer": "BOATANCHOR",
-      "clue": "Anti-patron : composant inutile gardé « au cas où ».",
+      "answer": "PATCH",
+      "clue": "« Monkey ___ » : modifier une classe ou une fonction à l'exécution.",
       "alt": [
-        "« ___ » : une bibliothèque achetée, jamais utilisée, mais entretenue."
+        "`datetime.now = fake_now` sur un module tiers : on parle de monkey ___."
       ],
-      "fact": "Il coûte en maintenance sans rien apporter."
-    },
-    {
-      "number": 4,
-      "dir": "across",
-      "row": 2,
-      "col": 0,
-      "answer": "ROLLBACK",
-      "clue": "Annuler les changements d'une transaction qui a échoué.",
-      "alt": [
-        "Ce que fait la base après une erreur avant le `COMMIT`."
-      ],
-      "fact": "Spring le fait sur exception non vérifiée par défaut."
+      "fact": "Pratique en test, cette technique surprend en production : le code lu n'est plus celui exécuté."
     },
     {
       "number": 8,
       "dir": "across",
-      "row": 4,
-      "col": 3,
-      "answer": "HOLLYWOOD",
-      "clue": "« Ne nous appelez pas, on vous appellera » : le nom de ce principe.",
-      "alt": [
-        "« ___ principle » : le framework rappelle votre code."
-      ],
-      "fact": "La formule vient des castings de cinéma."
-    },
-    {
-      "number": 9,
-      "dir": "across",
-      "row": 5,
-      "col": 0,
-      "answer": "LIVE",
-      "clue": "« ___ness » : sonde qui dit si le service doit être redémarré.",
-      "alt": [
-        "`/actuator/health/___ness`"
-      ],
-      "fact": "Une sonde « readiness », elle, coupe seulement le trafic."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 6,
-      "col": 8,
-      "answer": "TELL",
-      "clue": "« ___, don't ask » : demander à l'objet d'agir au lieu d'interroger ses données.",
-      "alt": [
-        "`account.withdraw(10)` plutôt que lire puis modifier le solde."
-      ],
-      "fact": "Le principe rapproche comportement et données."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 7,
-      "col": 0,
-      "answer": "CRUD",
-      "clue": "Sigle des quatre opérations de base sur des données.",
-      "alt": [
-        "Create, Read, Update, Delete."
-      ],
-      "fact": "Une API peut vouloir plus que ces quatre verbes."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 8,
-      "col": 7,
-      "answer": "ORM",
-      "clue": "Sigle : outil qui fait correspondre objets et tables.",
-      "alt": [
-        "Hibernate en est un."
-      ],
-      "fact": "Il évite du SQL répétitif mais peut le cacher."
-    },
-    {
-      "number": 16,
-      "dir": "across",
-      "row": 9,
-      "col": 2,
-      "answer": "LOCAL",
-      "clue": "Qualifie un proxy ou un appel qui reste dans le même processus, contraire de distant.",
-      "alt": [
-        "Une variable ___e n'existe que dans sa méthode."
-      ],
-      "fact": "Un appel distant n'est jamais aussi fiable qu'un appel de ce type."
-    },
-    {
-      "number": 18,
-      "dir": "across",
-      "row": 10,
-      "col": 9,
-      "answer": "DONE",
-      "clue": "Méthode d'un Future qui dit si la tâche est finie, préfixée par « is ».",
-      "alt": [
-        "`future.is___()`"
-      ],
-      "fact": "Elle ne bloque pas, contrairement à `get`."
-    },
-    {
-      "number": 20,
-      "dir": "across",
-      "row": 11,
-      "col": 4,
-      "answer": "REMOTE",
-      "clue": "« ___ proxy » : représente un objet situé dans un autre processus.",
-      "alt": [
-        "`git ___ -v` liste les dépôts liés."
-      ],
-      "fact": "Le réseau peut échouer : le proxy distant ne peut pas le cacher."
-    },
-    {
-      "number": 22,
-      "dir": "across",
-      "row": 12,
-      "col": 1,
-      "answer": "UNDO",
-      "clue": "Défaire la dernière commande exécutée, en anglais.",
-      "alt": [
-        "`history.pop().___();`"
-      ],
-      "fact": "Il suppose que chaque commande sache s'inverser."
-    },
-    {
-      "number": 23,
-      "dir": "across",
-      "row": 13,
-      "col": 7,
-      "answer": "ROBUST",
-      "clue": "Qualifie un code qui continue correctement face aux entrées inattendues.",
-      "alt": [
-        "Le principe de ___esse de Postel."
-      ],
-      "fact": "La robustesse ne veut pas dire avaler les erreurs."
-    },
-    {
-      "number": 26,
-      "dir": "across",
-      "row": 14,
-      "col": 0,
-      "answer": "ADAPTIVE",
-      "clue": "Qualifie un réglage qui s'ajuste seul selon la charge observée.",
-      "alt": [
-        "« ___ retry », « ___ concurrency »"
-      ],
-      "fact": "Les limites adaptatives protègent un service saturé."
-    },
-    {
-      "number": 27,
-      "dir": "across",
-      "row": 15,
-      "col": 9,
-      "answer": "FILE",
-      "clue": "Ressource sur disque, objet à fermer après lecture, en anglais.",
-      "alt": [
-        "`Files.readString(path)` lit un ___ entier."
-      ],
-      "fact": "La classe `java.io` du même nom est ancienne ; préférer `Path`."
-    },
-    {
-      "number": 28,
-      "dir": "across",
-      "row": 17,
-      "col": 3,
-      "answer": "DIVERGENT",
-      "clue": "Smell : « ___ change », une classe modifiée pour des raisons sans rapport.",
-      "alt": [
-        "L'inverse de la chirurgie au fusil."
-      ],
-      "fact": "Le remède : découper la classe."
-    },
-    {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 3,
-      "answer": "BULKHEAD",
-      "clue": "Isoler les ressources par dépendance pour qu'une panne ne noie pas tout.",
-      "alt": [
-        "Un pool de threads par service distant : patron « ___ »."
-      ],
-      "fact": "Le nom vient des cloisons étanches des navires."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 7,
-      "answer": "ACK",
-      "clue": "Message qui confirme qu'un autre a bien été reçu (abrégé).",
-      "alt": [
-        "`channel.basic___(tag, false);`"
-      ],
-      "fact": "Sans lui, le courtier peut redonner le message."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 0,
-      "col": 9,
-      "answer": "COMPOSE",
-      "clue": "Enchaîner deux fonctions en une seule, en anglais.",
-      "alt": [
-        "`f.___(g)` applique `g` puis `f`."
-      ],
-      "fact": "`andThen` fait l'ordre inverse."
-    },
-    {
-      "number": 5,
-      "dir": "down",
       "row": 2,
-      "col": 1,
+      "col": 7,
       "answer": "OSGI",
-      "clue": "Sigle : plateforme Java de modules chargés et remplacés à chaud.",
+      "clue": "Plateforme Java à plugins, exemple type de l'architecture Microkernel (sigle).",
       "alt": [
-        "L'IDE Eclipse repose dessus."
+        "Sigle : des « bundles » Java y publient et trouvent des services à chaud."
       ],
       "fact": "Ses modules s'appellent des bundles."
     },
     {
-      "number": 6,
-      "dir": "down",
-      "row": 2,
-      "col": 6,
-      "answer": "CELL",
-      "clue": "Unité isolée d'une architecture, répliquée pour limiter les pannes.",
-      "alt": [
-        "« ___-based architecture » : chaque lot de clients a la sienne."
-      ],
-      "fact": "Une panne ne touche qu'une cellule."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 2,
-      "col": 11,
-      "answer": "MIDDLEMAN",
-      "clue": "Smell : classe dont presque toutes les méthodes ne font que relayer.",
-      "alt": [
-        "« Remove ___ » : on parle alors directement à l'objet réel."
-      ],
-      "fact": "Un proxy utile ajoute au moins un contrôle."
-    },
-    {
       "number": 9,
-      "dir": "down",
-      "row": 5,
+      "dir": "across",
+      "row": 3,
       "col": 0,
-      "answer": "LOCK",
-      "clue": "Objet qu'un thread prend avant une section critique, puis rend.",
+      "answer": "TOGGLE",
+      "clue": "« Feature ___ » : interrupteur qui active du code déployé, sans redéployer.",
       "alt": [
-        "`private final ___ guard = new ReentrantLock();`"
+        "`if (flags.isOn(\"new-cart\"))` : ce test lit un « feature ___ »."
       ],
-      "fact": "Deux verrous pris dans un ordre différent mènent à l'interblocage."
+      "fact": "Un interrupteur jamais retiré devient une dette : deux chemins de code à maintenir."
     },
     {
-      "number": 12,
-      "dir": "down",
-      "row": 7,
-      "col": 2,
-      "answer": "UML",
-      "clue": "`A <|-- B` en PlantUML : une notation ___.",
-      "alt": [
-        "Diagrammes de classes et de séquence : notation ___."
-      ],
-      "fact": "Il est normalisé par l'OMG."
-    },
-    {
-      "number": 13,
-      "dir": "down",
-      "row": 8,
+      "number": 10,
+      "dir": "across",
+      "row": 4,
       "col": 5,
-      "answer": "SAFE",
-      "clue": "Qualifie un appel qui ne modifie rien, comme GET en HTTP (mot anglais).",
+      "answer": "ROLLBACK",
+      "clue": "Retour en arrière qu'une Saga remplace par des actions de compensation.",
       "alt": [
-        "`thread-___` : utilisable par plusieurs threads."
+        "Unit of Work : une écriture échoue, tout le lot est annulé par un ___."
       ],
-      "fact": "GET, HEAD et OPTIONS sont dits « safe »."
+      "fact": "Spring le fait sur exception non vérifiée par défaut."
     },
     {
-      "number": 15,
-      "dir": "down",
-      "row": 8,
-      "col": 9,
-      "answer": "MODE",
-      "clue": "Réglage qui change la façon de fonctionner, en anglais.",
-      "alt": [
-        "En JavaScript, `\"use strict\";` active le « strict ___ »."
-      ],
-      "fact": "Un booléen de mode est souvent un drapeau déguisé."
-    },
-    {
-      "number": 17,
-      "dir": "down",
-      "row": 10,
-      "col": 1,
-      "answer": "BOUNDED",
-      "clue": "« ___ Context » : frontière à l'intérieur de laquelle un terme a un seul sens.",
-      "alt": [
-        "« Client » ne veut pas dire la même chose en vente et en facturation."
-      ],
-      "fact": "C'est un concept central du DDD stratégique."
-    },
-    {
-      "number": 19,
-      "dir": "down",
-      "row": 10,
-      "col": 12,
-      "answer": "EMIT",
-      "clue": "Envoyer un événement ou une valeur dans un flux, en anglais.",
-      "alt": [
-        "`sink.try___Next(\"a\");`"
-      ],
-      "fact": "Le sujet produit, les abonnés reçoivent."
-    },
-    {
-      "number": 20,
-      "dir": "down",
-      "row": 11,
-      "col": 4,
+      "number": 11,
+      "dir": "across",
+      "row": 6,
+      "col": 0,
       "answer": "ROOTS",
       "clue": "Au pluriel : les « aggregate ___ », seules portes d'entrée de leurs agrégats.",
       "alt": [
@@ -393,10 +117,250 @@
       "fact": "On ne crée un dépôt que pour ces entités, jamais pour leurs objets internes."
     },
     {
-      "number": 21,
-      "dir": "down",
+      "number": 12,
+      "dir": "across",
+      "row": 6,
+      "col": 9,
+      "answer": "MODE",
+      "clue": "Quand le Circuit Breaker s'ouvre, le service passe en ___ dégradé.",
+      "alt": [
+        "Patron State : lecture ou édition, chaque ___ d'un éditeur a sa classe."
+      ],
+      "fact": "Un booléen de mode est souvent un drapeau déguisé."
+    },
+    {
+      "number": 13,
+      "dir": "across",
+      "row": 7,
+      "col": 6,
+      "answer": "YOYO",
+      "clue": "Anti-patron ___ : suivre un appel fait monter et descendre l'arbre des classes.",
+      "alt": [
+        "Sept niveaux d'héritage où chaque méthode renvoie au parent : problème du ___."
+      ],
+      "fact": "Préférer la composition à l'héritage profond est le remède le plus courant."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "EMIT",
+      "clue": "Envoyer un événement ou une valeur dans un flux, en anglais.",
+      "alt": [
+        "`sink.try___Next(\"a\");`"
+      ],
+      "fact": "Le sujet produit, les abonnés reçoivent."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 8,
+      "col": 9,
+      "answer": "CRUD",
+      "clue": "Les quatre opérations qu'un Repository couvre et que CQRS répartit, en sigle.",
+      "alt": [
+        "`interface UserRepo extends ___Repository<User, Long>`"
+      ],
+      "fact": "Une API peut vouloir plus que ces quatre verbes."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 10,
+      "col": 1,
+      "answer": "REMOTE",
+      "clue": "« ___ proxy » : représente un objet situé dans un autre processus.",
+      "alt": [
+        "`git ___ -v` liste les dépôts liés."
+      ],
+      "fact": "Le réseau peut échouer : le proxy distant ne peut pas le cacher."
+    },
+    {
+      "number": 19,
+      "dir": "across",
       "row": 11,
+      "col": 9,
+      "answer": "SAFE",
+      "clue": "« Thread-___ » : un Singleton paresseux doit l'être, sinon il peut naître deux fois.",
+      "alt": [
+        "« Fail-___ » : en cas de panne, le système retombe dans un état sans danger."
+      ],
+      "fact": "« Thread-safe » ne veut pas dire rapide : un verrou global protège le code mais le ralentit."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 12,
+      "col": 0,
+      "answer": "ACK",
+      "clue": "Message qui confirme qu'un autre a bien été reçu (abrégé).",
+      "alt": [
+        "`channel.basic___(tag, false);`"
+      ],
+      "fact": "Sans lui, le courtier peut redonner le message."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 12,
+      "col": 4,
+      "answer": "ROBUST",
+      "clue": "« ___ness principle » de Postel : tolérant en entrée, strict en sortie.",
+      "alt": [
+        "Qualifie un système que ses disjoncteurs protègent des pannes en cascade (anglais)."
+      ],
+      "fact": "La robustesse ne veut pas dire avaler les erreurs."
+    },
+    {
+      "number": 23,
+      "dir": "across",
+      "row": 13,
+      "col": 10,
+      "answer": "UML",
+      "clue": "`A <|-- B` en PlantUML : une notation ___.",
+      "alt": [
+        "Diagrammes de classes et de séquence : notation ___."
+      ],
+      "fact": "Il est normalisé par l'OMG."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 6,
+      "answer": "UNDO",
+      "clue": "Défaire la dernière commande exécutée, en anglais.",
+      "alt": [
+        "`history.pop().___();`"
+      ],
+      "fact": "Il suppose que chaque commande sache s'inverser."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 15,
+      "col": 1,
+      "answer": "DESIGN",
+      "clue": "« ___ pattern » : solution réutilisable à un problème de conception récurrent.",
+      "alt": [
+        "« Big ___ Up Front » : tout concevoir en détail avant d'écrire du code."
+      ],
+      "fact": "Le livre du GoF, paru en 1994, a popularisé l'idée de patrons en logiciel."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
       "col": 8,
+      "answer": "LOCK",
+      "clue": "Objet qu'un thread prend avant une section critique, puis rend.",
+      "alt": [
+        "`private final ___ guard = new ReentrantLock();`"
+      ],
+      "fact": "Deux verrous pris dans un ordre différent mènent à l'interblocage."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 3,
+      "answer": "MIDDLEMAN",
+      "clue": "Smell : classe dont presque toutes les méthodes ne font que relayer.",
+      "alt": [
+        "« Remove ___ » : on parle alors directement à l'objet réel."
+      ],
+      "fact": "Un proxy utile ajoute au moins un contrôle."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "answer": "SPAGHETTI",
+      "clue": "Anti-patron : des `goto` et des drapeaux globaux, un flux impossible à suivre.",
+      "alt": [
+        "« ___ code » : tout est enchevêtré, tirer un fil remue tout le plat."
+      ],
+      "fact": "La critique du `goto` par Dijkstra en 1968 a aidé à imposer la programmation structurée."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "TIER",
+      "clue": "« Three-___ » : client, serveur d'application et base sur des machines séparées.",
+      "alt": [
+        "Niveau physique de déploiement, à distinguer de « layer », découpage logique."
+      ],
+      "fact": "Trois couches logiques peuvent très bien tourner sur une seule machine."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "HOLLYWOOD",
+      "clue": "« Ne nous appelez pas, on vous appellera » : le nom de ce principe.",
+      "alt": [
+        "« ___ principle » : le framework rappelle votre code."
+      ],
+      "fact": "La formule vient des castings de cinéma."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 1,
+      "col": 10,
+      "answer": "MIKADO",
+      "clue": "Méthode : tenter le changement, noter ce qui bloque, annuler, traiter les feuilles.",
+      "alt": [
+        "Son nom vient d'un jeu de baguettes à retirer sans faire bouger les autres."
+      ],
+      "fact": "Annuler après chaque essai garde le code toujours compilable et livrable."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 12,
+      "answer": "BULKHEAD",
+      "clue": "Isoler les ressources par dépendance pour qu'une panne ne noie pas tout.",
+      "alt": [
+        "Un pool de threads par service distant : patron « ___ »."
+      ],
+      "fact": "Le nom vient des cloisons étanches des navires."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "COMPOSE",
+      "clue": "Enchaîner deux fonctions en une seule, en anglais.",
+      "alt": [
+        "`f.___(g)` applique `g` puis `f`."
+      ],
+      "fact": "`andThen` fait l'ordre inverse."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "MOCKIST",
+      "clue": "Style de TDD qui vérifie les appels entre objets à l'aide de doublures.",
+      "alt": [
+        "L'école de Londres, opposée au style « classicist » qui vérifie l'état final."
+      ],
+      "fact": "Martin Fowler a détaillé cette opposition dans « Mocks Aren't Stubs »."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 8,
+      "col": 4,
       "answer": "TWO",
       "clue": "« ___-phase commit » : protocole de validation répartie en deux temps.",
       "alt": [
@@ -405,40 +369,76 @@
       "fact": "Le commit en deux phases bloque si le coordinateur tombe."
     },
     {
-      "number": 23,
+      "number": 17,
       "dir": "down",
-      "row": 13,
-      "col": 7,
+      "row": 10,
+      "col": 1,
       "answer": "RECORD",
-      "clue": "Type Java compact pour des données immuables, avec égalité par contenu.",
+      "clue": "« Active ___ » : patron où l'objet sait lui-même se sauvegarder en base.",
       "alt": [
-        "`___ Point(int x, int y) {}`"
+        "`___ Money(BigDecimal amount) {}` : un Value Object immuable en Java."
       ],
       "fact": "Disponible depuis Java 16."
     },
     {
-      "number": 24,
+      "number": 18,
       "dir": "down",
-      "row": 13,
-      "col": 9,
-      "answer": "BUFFER",
-      "clue": "Zone qui accumule des données pour les traiter par lots.",
+      "row": 10,
+      "col": 12,
+      "answer": "TELL",
+      "clue": "« ___, don't ask » : demander à l'objet d'agir au lieu d'interroger ses données.",
       "alt": [
-        "Entre un producteur rapide et un disque lent, les octets y attendent."
+        "`account.withdraw(10)` plutôt que lire puis modifier le solde."
       ],
-      "fact": "Il lisse les écarts de vitesse entre deux parties."
+      "fact": "Le principe rapproche comportement et données."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 12,
+      "col": 4,
+      "answer": "RAVIOLI",
+      "clue": "Excès inverse du plat emmêlé : des classes minuscules éparpillées, « ___ code ».",
+      "alt": [
+        "Trente mini-classes pour additionner deux prix : chaque pâte est bien fermée, et seule."
+      ],
+      "fact": "Le découpage a un coût : il faut ensuite reconstituer le fil entre tous les morceaux."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 12,
+      "col": 6,
+      "answer": "BOUNDED",
+      "clue": "« ___ Context » : frontière à l'intérieur de laquelle un terme a un seul sens.",
+      "alt": [
+        "« Client » ne veut pas dire la même chose en vente et en facturation."
+      ],
+      "fact": "C'est un concept central du DDD stratégique."
     },
     {
       "number": 25,
       "dir": "down",
-      "row": 13,
-      "col": 11,
-      "answer": "SPLIT",
-      "clue": "Couper en plusieurs parties, verbe de refactorings comme « ___ Phase ».",
+      "row": 14,
+      "col": 8,
+      "answer": "DAL",
+      "clue": "Sigle : la couche qui regroupe tous les accès à la base de données.",
       "alt": [
-        "`\"a,b\".___(\",\")`"
+        "Présentation, métier, puis cette couche en 3 lettres, seule à parler SQL."
       ],
-      "fact": "Le point, passé à `String.split`, est lu comme une regex."
+      "fact": "Isoler le SQL permet de changer de stockage sans réécrire les règles métier."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 16,
+      "col": 9,
+      "answer": "ORM",
+      "clue": "Sigle : outil qui fait correspondre objets et tables.",
+      "alt": [
+        "Hibernate en est un."
+      ],
+      "fact": "Il évite du SQL répétitif mais peut le cacher."
     }
   ]
 }

@@ -2,7 +2,7 @@
 mot: "TARGET"
 titre: "Interface cible"
 niveau: 1
-voir_aussi: ["WRAP", "LAYER", "STACK"]
+voir_aussi: ["WRAP", "LAYER"]
 docs:
   - titre: "Refactoring.Guru – Adapter"
     url: https://refactoring.guru/fr/design-patterns/adapter

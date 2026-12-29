@@ -14,48 +14,48 @@
     "fact": "Elle s'écrit en code elle aussi : garde-fous, étiquettes obligatoires, droits minimaux.",
     "cells": [
       [
-        12,
-        0
+        15,
+        1
       ],
       [
         5,
         10
       ],
       [
-        18,
-        5
+        2,
+        1
       ],
       [
-        2,
+        7,
+        8
+      ],
+      [
+        18,
+        8
+      ],
+      [
+        0,
         11
       ],
       [
         4,
-        3
-      ],
-      [
-        14,
-        8
-      ],
-      [
-        10,
-        8
-      ],
-      [
-        8,
-        2
-      ],
-      [
-        1,
         4
       ],
       [
         13,
-        4
+        10
       ],
       [
-        7,
-        6
+        1,
+        7
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        9,
+        1
       ]
     ]
   },
@@ -64,13 +64,13 @@
       "number": 4,
       "dir": "across",
       "row": 1,
-      "col": 2,
-      "answer": "CONFORMITE",
-      "clue": "`CIS Benchmark: 87 % passed` : le score de ___ du cloud.",
+      "col": 3,
+      "answer": "RECONCILE",
+      "clue": "Boucle qui ramène sans cesse le cluster à l'état décrit, à la façon de GitOps.",
       "alt": [
-        "Respect des normes et règles imposées : RGPD, ISO 27001, règles internes."
+        "`flux ___ kustomization app --with-source`"
       ],
-      "fact": "Vérifiée en continu par des règles écrites en code, plus seulement à l'audit."
+      "fact": "Un changement manuel finit par être écrasé : la correction doit passer par Git."
     },
     {
       "number": 6,
@@ -109,7 +109,7 @@
       "fact": "Sa condition est déjà du Jinja : on l'écrit sans les doubles accolades."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "across",
       "row": 5,
       "col": 6,
@@ -121,7 +121,7 @@
       "fact": "`count` et `for_each` ont besoin de valeurs connues dès le plan."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "across",
       "row": 6,
       "col": 0,
@@ -133,7 +133,7 @@
       "fact": "Avec `>`, un script de plusieurs lignes se retrouve souvent collé sur une seule."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "across",
       "row": 7,
       "col": 8,
@@ -145,7 +145,7 @@
       "fact": "Deux de ces réseaux ne se parlent pas sans appairage (`peering`) ou passerelle."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -157,19 +157,19 @@
       "fact": "Le CDK passe par CloudFormation : en cas d'échec, la pile revient en arrière par défaut."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "across",
       "row": 9,
       "col": 7,
       "answer": "PROXY",
-      "clue": "Intermédiaire qui relaie les requêtes entre un client et un serveur.",
+      "clue": "`https____` : à passer dans `environment:` pour qu'Ansible traverse le filtrage.",
       "alt": [
-        "Dans un réseau d'entreprise filtré, les sorties vers Internet passent souvent par lui."
+        "`resource \"aws_db____\"` : intermédiaire qui mutualise les connexions vers RDS."
       ],
       "fact": "Oublier `no_proxy` envoie aussi les appels internes vers lui, et ils échouent."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "across",
       "row": 11,
       "col": 4,
@@ -181,76 +181,64 @@
       "fact": "Seules les ressources qui le prévoient l'acceptent : la documentation du provider le précise."
     },
     {
-      "number": 24,
+      "number": 22,
       "dir": "across",
-      "row": 14,
-      "col": 2,
-      "answer": "CLOUDTRAIL",
-      "clue": "`eventName: DeleteBucket, userIdentity: alice` : ce journal AWS a tout noté.",
+      "row": 13,
+      "col": 9,
+      "answer": "SAML",
+      "clue": "`resource \"aws_iam_____provider\" \"annuaire\"`",
       "alt": [
-        "Service AWS qui enregistre chaque appel d'API : qui, quoi, quand."
+        "Norme de fédération d'identité qui échange des assertions XML, en sigle."
       ],
-      "fact": "On le centralise dans un espace d'archive que personne ne peut effacer."
+      "fact": "Pour une CI moderne, on préfère souvent OIDC, qui s'appuie sur des jetons JSON."
     },
     {
       "number": 25,
       "dir": "across",
-      "row": 15,
+      "row": 14,
       "col": 0,
-      "answer": "NAT",
-      "clue": "Il laisse un sous-réseau privé sortir vers Internet sans être joignable de l'extérieur.",
+      "answer": "LAMBDA",
+      "clue": "Contrairement à `aws_instance`, code déclaré qui ne tourne que sur événement.",
       "alt": [
-        "`resource \"aws_____gateway\" \"sortie\"` : sortie Internet d'un sous-réseau privé."
+        "`resource \"aws_____function\" \"resize\"`"
       ],
-      "fact": "La passerelle managée d'AWS est facturée à l'heure et au volume traité."
-    },
-    {
-      "number": 26,
-      "dir": "across",
-      "row": 16,
-      "col": 2,
-      "answer": "UNIT",
-      "clue": "`___ \"vpc\" { source = \"…\" path = \"vpc\" }` dans `terragrunt.stack.hcl`.",
-      "alt": [
-        "Terragrunt : un dossier avec son `terragrunt.hcl`, déployé seul, en anglais."
-      ],
-      "fact": "Chacune a son propre état : une erreur touche moins de ressources."
-    },
-    {
-      "number": 27,
-      "dir": "across",
-      "row": 16,
-      "col": 9,
-      "answer": "BASH",
-      "clue": "Shell courant des scripts Linux, souvent lancé au premier démarrage d'une machine.",
-      "alt": [
-        "`#!/bin/___` : la première ligne d'un script de démarrage."
-      ],
-      "fact": "Sans `set -e`, un script continue après une commande en échec : c'est un piège classique."
+      "fact": "Une exécution est limitée à 15 minutes : les longs traitements vont ailleurs."
     },
     {
       "number": 29,
       "dir": "across",
-      "row": 18,
-      "col": 0,
-      "answer": "CLEANUP",
-      "clue": "`molecule ___` : défaire les effets d'un test sur des ressources externes.",
+      "row": 15,
+      "col": 6,
+      "answer": "DYNAMIC",
+      "clue": "`___ \"ingress\" { for_each = var.ports }`",
       "alt": [
-        "Étape Molecule, en anglais, qui nettoie hors de l'instance avant sa destruction."
+        "Mot qui répète un bloc imbriqué, là où `for_each` seul répéterait la ressource."
       ],
-      "fact": "Détruire l'instance ne suffit pas : un enregistrement DNS créé ailleurs, lui, reste."
+      "fact": "La documentation Terraform conseille d'en abuser le moins possible, pour la lisibilité."
     },
     {
       "number": 30,
       "dir": "across",
-      "row": 18,
-      "col": 9,
-      "answer": "ACM",
-      "clue": "`resource \"aws_____certificate\" \"site\"` : le certificat TLS d'un site web.",
+      "row": 16,
+      "col": 0,
+      "answer": "PETS",
+      "clue": "« ___ vs cattle » : serveurs choyés et réparés à la main, qu'on évite en IaC.",
       "alt": [
-        "Service AWS qui délivre et renouvelle les certificats TLS, en sigle."
+        "Serveurs uniques, baptisés par leur nom, à l'opposé d'un bétail interchangeable."
       ],
-      "fact": "Pour CloudFront, le certificat doit être créé dans la région `us-east-1`."
+      "fact": "Avec une infrastructure immuable, on remplace un serveur malade au lieu de le soigner."
+    },
+    {
+      "number": 31,
+      "dir": "across",
+      "row": 17,
+      "col": 5,
+      "answer": "DRIFTCTL",
+      "clue": "Outil en ligne de commande qui signale les ressources cloud absentes du code Terraform.",
+      "alt": [
+        "`___ scan` : comparer l'état Terraform à ce qui existe réellement dans le cloud."
+      ],
+      "fact": "Un `terraform plan` ignore les ressources créées à la main, hors de son état."
     },
     {
       "number": 1,
@@ -282,9 +270,9 @@
       "row": 0,
       "col": 11,
       "answer": "REVIEW",
-      "clue": "Examen d'un changement par un collègue avant sa fusion, en anglais.",
+      "clue": "Le `plan` posté sur la pull request : l'équipe en fait la ___ avant l'apply.",
       "alt": [
-        "Sur une pull request : lire le diff, commenter, puis approuver."
+        "`___dog` : outil qui commente les alertes de `tflint` sur une pull request."
       ],
       "fact": "En GitOps, fusionner c'est déployer : ce regard est un vrai garde-fou."
     },
@@ -325,7 +313,19 @@
       "fact": "Elle a besoin d'un plugin adapté à la plateforme, désigné par `ansible_network_os`."
     },
     {
-      "number": 11,
+      "number": 10,
+      "dir": "down",
+      "row": 5,
+      "col": 0,
+      "answer": "CLOUDTRAIL",
+      "clue": "`resource \"aws____\" \"audit\"` : journaliser les appels d'API du compte.",
+      "alt": [
+        "Journal AWS qui révèle qui a modifié à la main une ressource gérée par Terraform."
+      ],
+      "fact": "On le centralise dans un espace d'archive que personne ne peut effacer."
+    },
+    {
+      "number": 12,
       "dir": "down",
       "row": 5,
       "col": 8,
@@ -337,7 +337,7 @@
       "fact": "Il peut aussi modifier ou générer des ressources, pas seulement les refuser."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "down",
       "row": 5,
       "col": 10,
@@ -349,19 +349,7 @@
       "fact": "Elle est pratique avec `count = var.actif ? 1 : 0`, où `[0]` casserait sur une liste vide."
     },
     {
-      "number": 13,
-      "dir": "down",
-      "row": 6,
-      "col": 0,
-      "answer": "LANDINGZONE",
-      "clue": "Socle prêt à l'emploi : réseau, journaux et droits posés avant la première appli.",
-      "alt": [
-        "Environnement cloud de départ, multi-comptes et déjà sécurisé, en anglais."
-      ],
-      "fact": "AWS Control Tower en déploie une automatiquement."
-    },
-    {
-      "number": 15,
+      "number": 16,
       "dir": "down",
       "row": 7,
       "col": 11,
@@ -373,7 +361,7 @@
       "fact": "Le pipelining accélère Ansible, mais `requiretty` doit alors être désactivé dans sudoers."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "down",
       "row": 10,
       "col": 6,
@@ -385,57 +373,9 @@
       "fact": "La clé ne sort jamais du service : on lui demande de chiffrer pour nous."
     },
     {
-      "number": 20,
-      "dir": "down",
-      "row": 11,
-      "col": 11,
-      "answer": "SAML",
-      "clue": "`resource \"aws_iam_____provider\" \"annuaire\"`",
-      "alt": [
-        "Norme de fédération d'identité qui échange des assertions XML, en sigle."
-      ],
-      "fact": "Pour une CI moderne, on préfère souvent OIDC, qui s'appuie sur des jetons JSON."
-    },
-    {
       "number": 21,
       "dir": "down",
-      "row": 12,
-      "col": 2,
-      "answer": "FACTURE",
-      "clue": "`+300 %` ce mois-ci : une machine GPU oubliée l'a fait exploser.",
-      "alt": [
-        "Ce que le fournisseur cloud envoie à la fin du mois."
-      ],
-      "fact": "Des alertes de budget la surveillent avant qu'il soit trop tard."
-    },
-    {
-      "number": 22,
-      "dir": "down",
-      "row": 13,
-      "col": 4,
-      "answer": "COSIGN",
-      "clue": "`___ sign --key ci.key ghcr.io/acme/app@sha256:…`",
-      "alt": [
-        "Outil du projet Sigstore qui signe les images pour prouver leur origine."
-      ],
-      "fact": "Signe le digest et non le tag : un tag peut être déplacé vers une autre image."
-    },
-    {
-      "number": 23,
-      "dir": "down",
-      "row": 13,
-      "col": 9,
-      "answer": "LAMBDA",
-      "clue": "Contrairement à une VM : ta fonction s'exécute sur événement, sans serveur à gérer (AWS).",
-      "alt": [
-        "`resource \"aws_____function\" \"resize\"`"
-      ],
-      "fact": "Une exécution est limitée à 15 minutes : les longs traitements vont ailleurs."
-    },
-    {
-      "number": 28,
-      "dir": "down",
-      "row": 16,
+      "row": 11,
       "col": 11,
       "answer": "SSM",
       "clue": "`aws ___ start-session --target i-0abc` : un shell sans ouvrir le port 22.",
@@ -443,6 +383,66 @@
         "Service AWS d'administration des instances, qui héberge aussi le Parameter Store."
       ],
       "fact": "La session exige un agent sur l'instance et un rôle IAM qui l'y autorise."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 10,
+      "answer": "ACM",
+      "clue": "`resource \"aws_____certificate\" \"site\"` : le certificat TLS d'un site web.",
+      "alt": [
+        "Service AWS qui délivre et renouvelle les certificats TLS, en sigle."
+      ],
+      "fact": "Pour CloudFront, le certificat doit être créé dans la région `us-east-1`."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 13,
+      "col": 12,
+      "answer": "LOCALS",
+      "clue": "`___ { prefix = \"app-${var.env}\" }`",
+      "alt": [
+        "Bloc Terraform de valeurs calculées une fois, que l'appelant ne peut pas changer."
+      ],
+      "fact": "On le déclare au pluriel, mais on lit ses valeurs avec `local.` au singulier."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 14,
+      "col": 1,
+      "answer": "AGENT",
+      "clue": "`puppet ___ --test --noop`",
+      "alt": [
+        "Programme installé sur chaque nœud Puppet ; Ansible, lui, s'en passe."
+      ],
+      "fact": "Un nœud Puppet consulte son serveur toutes les 30 minutes par défaut."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 14,
+      "col": 3,
+      "answer": "BASH",
+      "clue": "`#!/bin/___` : première ligne d'un script `user_data` lancé au démarrage.",
+      "alt": [
+        "`executable: /bin/___` : le module `shell` d'Ansible obtient ainsi `pipefail`."
+      ],
+      "fact": "Sans `set -e`, un script continue après une commande en échec : c'est un piège classique."
+    },
+    {
+      "number": 28,
+      "dir": "down",
+      "row": 14,
+      "col": 8,
+      "answer": "KNIFE",
+      "clue": "Outil en ligne de commande de Chef pour gérer nœuds et cookbooks.",
+      "alt": [
+        "`___ node list` : voir les machines connues du serveur Chef."
+      ],
+      "fact": "Chef file la métaphore culinaire : recettes, livres de cuisine et couteau."
     }
   ]
 }

@@ -2,7 +2,7 @@
 mot: CANDIDATE
 titre: "CANDIDATE : adresse ICE proposée"
 niveau: 3
-voir_aussi: [SDP, ANSWER]
+voir_aussi: [SDP]
 docs:
   - titre: "MDN – Glossaire : ICE"
     url: https://developer.mozilla.org/en-US/docs/Glossary/ICE

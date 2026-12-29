@@ -2,7 +2,7 @@
 mot: INTEGER
 titre: INTEGER
 niveau: 1
-voir_aussi: ["BIGINT", "FLOAT", "DECIMAL"]
+voir_aussi: ["FLOAT", "DECIMAL"]
 docs:
   - titre: "Documentation PostgreSQL – Types numériques"
     url: https://www.postgresql.org/docs/current/datatype-numeric.html

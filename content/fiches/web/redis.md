@@ -2,7 +2,7 @@
 mot: REDIS
 titre: "REDIS : magasin clé-valeur en mémoire"
 niveau: 3
-voir_aussi: [PUBLISH, CHANNEL]
+voir_aussi: [CHANNEL]
 docs:
   - titre: "Redis – documentation officielle"
     url: https://redis.io/docs/

@@ -2,7 +2,7 @@
 mot: CLONE
 titre: Clone
 niveau: 1
-voir_aussi: [SNOWFLAKE]
+voir_aussi: []
 docs:
   - titre: Documentation de Git – git clone
     url: https://git-scm.com/docs/git-clone

@@ -26,44 +26,44 @@
         9
       ],
       [
-        16,
+        13,
         0
       ],
       [
-        13,
-        5
+        11,
+        7
       ],
       [
         10,
         12
       ],
       [
-        10,
-        2
+        15,
+        8
       ],
       [
-        18,
-        6
-      ],
-      [
-        2,
-        7
-      ],
-      [
-        5,
-        3
-      ],
-      [
-        0,
+        8,
         10
       ],
       [
-        14,
+        7,
         2
       ],
       [
-        1,
-        5
+        0,
+        11
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        5,
+        0
       ]
     ]
   },
@@ -165,7 +165,7 @@
       "fact": "Elle n'est pas partagée entre plusieurs touts."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "across",
       "row": 8,
       "col": 7,
@@ -177,19 +177,19 @@
       "fact": "Son argument est évalué même si la valeur existe."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "across",
       "row": 9,
-      "col": 1,
-      "answer": "CARRIER",
-      "clue": "`-Djdk.virtualThreadScheduler\n  .parallelism=4 // fils ___s`",
+      "col": 2,
+      "answer": "MARKER",
+      "clue": "`package patterns.___;\ninterface Auditable {}\nclass Prix implements Auditable {}`",
       "alt": [
-        "`// fil virtuel monté sur son\n// ___ thread`"
+        "`boolean est___(Class<?> c) {\n  return c.isInterface()\n    && c.getMethods().length == 0;\n}`"
       ],
-      "fact": "Ils sont peu nombreux, souvent un par cœur."
+      "fact": "Les annotations remplissent souvent ce rôle aujourd'hui, avec des paramètres en plus."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "across",
       "row": 11,
       "col": 4,
@@ -201,7 +201,7 @@
       "fact": "`OutputStreamWriter` en est un autre exemple."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 13,
       "col": 5,
@@ -213,22 +213,34 @@
       "fact": "`Math.abs` en est une."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
-      "row": 13,
-      "col": 10,
-      "answer": "JRE",
-      "clue": "`$ java -version   # présent\n$ javac           # absent : ___`",
+      "row": 14,
+      "col": 0,
+      "answer": "SET",
+      "clue": "`new Hash___<>(list).size()\n  < list.size() // doublons`",
       "alt": [
-        "`// JVM + bibliothèques = ___`"
+        "`___<String> vus = new HashSet<>();`"
       ],
-      "fact": "Les images Docker « JRE » sont plus légères."
+      "fact": "Un set repose sur `equals`."
     },
     {
       "number": 26,
       "dir": "across",
-      "row": 14,
-      "col": 0,
+      "row": 15,
+      "col": 6,
+      "answer": "ENUMSET",
+      "clue": "`___.of(Jour.LUNDI, Jour.MARDI)`",
+      "alt": [
+        "`Set<Droit> d =\n    ___.allOf(Droit.class);`"
+      ],
+      "fact": "Il se représente en interne par des bits, ce qui le rend très compact."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 16,
+      "col": 1,
       "answer": "PROXY",
       "clue": "`___.getInvocationHandler(o)`",
       "alt": [
@@ -237,40 +249,16 @@
       "fact": "Les frameworks l'utilisent pour les transactions."
     },
     {
-      "number": 27,
-      "dir": "across",
-      "row": 15,
-      "col": 5,
-      "answer": "REQUIRES",
-      "clue": "`module app {\n  ___ java.sql;\n}`",
-      "alt": [
-        "`___ transitive java.logging;`"
-      ],
-      "fact": "`java.base` est toujours requis, sans l'écrire."
-    },
-    {
       "number": 28,
       "dir": "across",
-      "row": 16,
-      "col": 0,
+      "row": 17,
+      "col": 7,
       "answer": "ALIAS",
       "clue": "`int[] b = a;\nb[0] = 9; // a change : b est un ___`",
       "alt": [
         "`import x.Y; // pas d'___ en Java\nusing L = List; // ___ en C#`"
       ],
       "fact": "La mutation par l'un se voit par l'autre."
-    },
-    {
-      "number": 30,
-      "dir": "across",
-      "row": 18,
-      "col": 2,
-      "answer": "GETCLASS",
-      "clue": "`if (o.___() != Point.class)\n  return false;`",
-      "alt": [
-        "`o.___().getSimpleName()`"
-      ],
-      "fact": "Elle diffère d'`instanceof` face aux sous-classes."
     },
     {
       "number": 1,
@@ -381,16 +369,28 @@
       "fact": "Un fil « démon » n'empêche pas la JVM de s'arrêter."
     },
     {
+      "number": 17,
+      "dir": "down",
+      "row": 8,
+      "col": 0,
+      "answer": "GETCLASS",
+      "clue": "`if (o.___() != Point.class)\n  return false;`",
+      "alt": [
+        "`o.___().getSimpleName()`"
+      ],
+      "fact": "Elle diffère d'`instanceof` face aux sous-classes."
+    },
+    {
       "number": 19,
       "dir": "down",
       "row": 9,
       "col": 2,
-      "answer": "AUTOBOXING",
-      "clue": "`List<Integer> l = …;\nl.add(1); // ___`",
+      "answer": "MEDIATOR",
+      "clue": "`class Salon implements ___ {\n  void envoyer(String m, Membre de) {}\n}`",
       "alt": [
-        "`Integer n = 42; // ___`"
+        "`void clic() {\n  ___.notifier(this, \"clic\");\n}`"
       ],
-      "fact": "Elle crée des objets à répétition dans les boucles."
+      "fact": "Il réduit les liens entre objets, mais peut finir par tout savoir et trop en faire."
     },
     {
       "number": 20,
@@ -405,19 +405,7 @@
       "fact": "Ce choix a gardé la compatibilité avec l'ancien code."
     },
     {
-      "number": 21,
-      "dir": "down",
-      "row": 11,
-      "col": 0,
-      "answer": "TEMPLATE",
-      "clue": "`abstract void etape();\nfinal void traiter() { etape(); }\n// ___ method`",
-      "alt": [
-        "`jdbc___.query(sql, mapper);`"
-      ],
-      "fact": "Le nom complet est « template method »."
-    },
-    {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 13,
       "col": 8,
@@ -431,26 +419,14 @@
     {
       "number": 25,
       "dir": "down",
-      "row": 13,
-      "col": 10,
-      "answer": "JAR",
-      "clue": "`Error: Unable to access\n___file app.___`",
+      "row": 14,
+      "col": 11,
+      "answer": "REUSE",
+      "clue": "`// ___ par composition\nclass Voiture {\n  private Moteur moteur;\n}`",
       "alt": [
-        "`$ java -___ app.___`"
+        "`// copier-coller : faux ___\nint ttc = ht * 120 / 100;\nint ttc2 = ht2 * 120 / 100;`"
       ],
-      "fact": "Un JAR exécutable nomme sa classe principale dans le manifeste."
-    },
-    {
-      "number": 29,
-      "dir": "down",
-      "row": 16,
-      "col": 4,
-      "answer": "SET",
-      "clue": "`new Hash___<>(list).size()\n  < list.size() // doublons`",
-      "alt": [
-        "`___<String> vus = new HashSet<>();`"
-      ],
-      "fact": "Un set repose sur `equals`."
+      "fact": "La composition permet d'emprunter un comportement sans exposer toute une classe mère."
     }
   ]
 }

@@ -2,7 +2,7 @@
 mot: ROOM
 titre: "ROOM : groupe de sockets"
 niveau: 3
-voir_aussi: [CHANNEL, EMIT]
+voir_aussi: [CHANNEL]
 docs:
   - titre: "Socket.IO – documentation officielle"
     url: https://socket.io/docs/v4/

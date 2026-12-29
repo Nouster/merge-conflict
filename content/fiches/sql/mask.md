@@ -2,7 +2,7 @@
 mot: MASK
 titre: MASK
 niveau: 2
-voir_aussi: [SECRET, ENCRYPTION, GRANT]
+voir_aussi: [ENCRYPTION, GRANT]
 docs:
   - titre: Documentation SQL Server – Masquage dynamique des données
     url: https://learn.microsoft.com/en-us/sql/relational-databases/security/dynamic-data-masking

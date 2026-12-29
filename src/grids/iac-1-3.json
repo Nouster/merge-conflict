@@ -94,9 +94,9 @@
       "row": 5,
       "col": 0,
       "answer": "GID",
-      "clue": "Numéro qui identifie un groupe sous Linux.",
+      "clue": "Paramètre du module `group` d'Ansible qui fixe le numéro : `___: 1500`.",
       "alt": [
-        "`id -g` affiche celui du groupe principal de l'utilisateur."
+        "`ansible_user____` : le fait qui donne le numéro du groupe principal."
       ],
       "fact": "Le noyau compare des numéros : d'une machine à l'autre, un même nom peut en changer."
     },
@@ -154,9 +154,9 @@
       "row": 9,
       "col": 0,
       "answer": "PEM",
-      "clue": "Format texte d'une clé ou d'un certificat, encadré par `-----BEGIN`.",
+      "clue": "`private_key____` : sortie texte encadrée par `-----BEGIN` de `tls_private_key`.",
       "alt": [
-        "Extension courante du fichier de clé privée passé à `ssh -i`."
+        "`ansible_ssh_private_key_file: cle.___` : la clé d'une instance EC2."
       ],
       "fact": "L'encodage Base64 ne protège rien : sans phrase de passe, une clé privée est exposée."
     },
@@ -202,9 +202,9 @@
       "row": 14,
       "col": 8,
       "answer": "HOME",
-      "clue": "Dossier personnel d'un utilisateur Linux.",
+      "clue": "Paramètre `___: /opt/app` du module `user` : le dossier personnel du compte.",
       "alt": [
-        "La variable `$___` contient ce chemin, abrégé `~`."
+        "`ansible_env.___` : le chemin abrégé `~` sur la machine gérée."
       ],
       "fact": "Celui de root est `/root`, à part des autres."
     },
@@ -322,9 +322,9 @@
       "row": 5,
       "col": 2,
       "answer": "DEB",
-      "clue": "Extension des paquets qu'installe `dpkg`, sous Ubuntu par exemple.",
+      "clue": "Paramètre du module `apt` qui installe un paquet local : `___: /tmp/outil.___`.",
       "alt": [
-        "`dpkg -i outil.___` installe ce fichier à la main."
+        "`dpkg -i outil.___` : dans un provisioner, installer ce fichier à la main."
       ],
       "fact": "`dpkg` n'installe pas les dépendances manquantes, `apt` sait le faire."
     },
@@ -334,9 +334,9 @@
       "row": 5,
       "col": 4,
       "answer": "DHCP",
-      "clue": "Protocole qui attribue automatiquement les adresses IP.",
+      "clue": "`aws_vpc_____options` : réglages réseau distribués aux instances d'un VPC.",
       "alt": [
-        "`config.vm.network \"private_network\", type: \"___\"`"
+        "`config.vm.network \"private_network\", type: \"___\"` : adresse attribuée à la VM."
       ],
       "fact": "L'adresse reçue peut changer : pour un inventaire écrit à la main, mieux vaut une IP fixe."
     },
@@ -394,9 +394,9 @@
       "row": 10,
       "col": 8,
       "answer": "APACHE",
-      "clue": "Serveur web historique, nommé `httpd` sur Red Hat.",
+      "clue": "`community.general.___2_module` : Ansible active `rewrite` sur le serveur web.",
       "alt": [
-        "Il écoute souvent sur le port 80 et lit des fichiers `VirtualHost`."
+        "Serveur web qu'un playbook installe via le paquet `httpd` sur Red Hat."
       ],
       "fact": "S'ils sont autorisés, les fichiers `.htaccess` règlent un dossier sans redémarrage."
     },

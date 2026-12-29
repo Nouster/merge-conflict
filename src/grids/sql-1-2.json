@@ -14,97 +14,61 @@
     "fact": "Plus on écarte tôt les lignes inutiles, moins la base a de travail ensuite.",
     "cells": [
       [
-        6,
-        0
+        12,
+        8
       ],
       [
-        18,
-        6
-      ],
-      [
-        7,
-        11
-      ],
-      [
-        10,
+        2,
         4
       ],
       [
         14,
+        1
+      ],
+      [
+        1,
         12
       ],
       [
-        2,
-        3
+        17,
+        12
       ],
       [
-        14,
+        5,
+        0
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        9,
         2
       ],
       [
-        0,
-        9
-      ],
-      [
-        12,
+        6,
         10
       ]
     ]
   },
   "words": [
     {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "answer": "RUN",
+      "clue": "`docker ___ -e POSTGRES_PASSWORD=x -d postgres:17` : un PostgreSQL jetable.",
+      "alt": [
+        "MongoDB : `db.___Command({ ping: 1 })` interroge le serveur."
+      ],
+      "fact": "Dans la console SQLite, la commande .read lance un fichier entier."
+    },
+    {
       "number": 3,
       "dir": "across",
-      "row": 1,
-      "col": 4,
-      "answer": "WILDCARD",
-      "clue": "Caractère joker qui remplace un ou plusieurs autres.",
-      "alt": [
-        "Le `%` et le `_` de `LIKE` en sont."
-      ],
-      "fact": "Pour chercher un vrai signe %, il faut l'échapper."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 3,
-      "col": 1,
-      "answer": "PREDICATE",
-      "clue": "En anglais, une expression qui répond vrai, faux ou inconnu.",
-      "alt": [
-        "`x IS NULL` est un ___ SQL."
-      ],
-      "fact": "SQL a trois réponses possibles, pas deux, à cause des valeurs NULL."
-    },
-    {
-      "number": 9,
-      "dir": "across",
-      "row": 5,
-      "col": 0,
-      "answer": "EXPORT",
-      "clue": "Sortir des données de la base vers un fichier.",
-      "alt": [
-        "Menu `___ Data` d'un outil, pour obtenir un CSV."
-      ],
-      "fact": "Un fichier exporté échappe aux droits de la base : attention aux données personnelles."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 5,
+      "row": 0,
       "col": 9,
-      "answer": "SUM",
-      "clue": "Fonction qui additionne les valeurs d'une colonne.",
-      "alt": [
-        "`SELECT ___(montant) FROM commande;`"
-      ],
-      "fact": "Sur aucune ligne, elle renvoie NULL et non 0."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 6,
-      "col": 6,
       "answer": "LIKE",
       "clue": "Opérateur qui compare un texte à un modèle.",
       "alt": [
@@ -113,9 +77,9 @@
       "fact": "En PostgreSQL, il distingue majuscules et minuscules, contrairement à ILIKE."
     },
     {
-      "number": 12,
+      "number": 5,
       "dir": "across",
-      "row": 7,
+      "row": 1,
       "col": 2,
       "answer": "ADD",
       "clue": "Mot-clé qui ajoute une colonne ou une contrainte à une table existante.",
@@ -125,45 +89,33 @@
       "fact": "Ajouter une colonne obligatoire à une table remplie exige une valeur par défaut."
     },
     {
-      "number": 14,
+      "number": 7,
       "dir": "across",
-      "row": 8,
+      "row": 2,
       "col": 0,
-      "answer": "RUN",
-      "clue": "En anglais, lancer une commande ou un script.",
+      "answer": "SUM",
+      "clue": "Fonction qui additionne les valeurs d'une colonne.",
       "alt": [
-        "`docker ___ -d postgres:17`"
+        "`SELECT ___(montant) FROM commande;`"
       ],
-      "fact": "Dans la console SQLite, la commande .read lance un fichier entier."
+      "fact": "Sur aucune ligne, elle renvoie NULL et non 0."
     },
     {
-      "number": 16,
+      "number": 8,
       "dir": "across",
-      "row": 8,
-      "col": 9,
-      "answer": "DISK",
-      "clue": "Support où les données restent après extinction de la machine.",
+      "row": 2,
+      "col": 6,
+      "answer": "PARTIAL",
+      "clue": "Se dit d'un index limité aux lignes qui vérifient un `WHERE` (en anglais).",
       "alt": [
-        "`EXPLAIN` : `Sort Method: external merge  ___`"
+        "`CREATE INDEX` suivi d'un filtre `WHERE actif` : quel genre d'index obtient-on ?"
       ],
-      "fact": "Lire sur ce support est bien plus lent qu'en mémoire."
+      "fact": "Plus petit, il coûte aussi moins cher à maintenir lors des écritures."
     },
     {
-      "number": 18,
+      "number": 11,
       "dir": "across",
-      "row": 9,
-      "col": 2,
-      "answer": "DOC",
-      "clue": "Abréviation familière des pages qui expliquent comment utiliser l'outil.",
-      "alt": [
-        "`\\h SELECT` évite d'ouvrir la ___ en ligne."
-      ],
-      "fact": "Celle de PostgreSQL est réputée pour sa précision."
-    },
-    {
-      "number": 19,
-      "dir": "across",
-      "row": 10,
+      "row": 4,
       "col": 4,
       "answer": "TRUNCATE",
       "clue": "Vide entièrement une table, d'un coup, sans condition.",
@@ -173,21 +125,33 @@
       "fact": "Bien plus rapide qu'un DELETE sans WHERE, car les lignes ne sont pas traitées une à une."
     },
     {
-      "number": 22,
+      "number": 13,
       "dir": "across",
-      "row": 12,
-      "col": 3,
-      "answer": "SORT",
-      "clue": "En anglais, le fait de ranger des résultats selon un critère.",
+      "row": 6,
+      "col": 4,
+      "answer": "OUTER",
+      "clue": "Mot facultatif des jointures qui conservent les lignes sans correspondance.",
       "alt": [
-        "`EXPLAIN` affiche `___ Key: nom`."
+        "`LEFT ___ JOIN` = `LEFT JOIN`"
       ],
-      "fact": "Un index déjà rangé dans le bon sens évite cette étape à la base."
+      "fact": "LEFT, RIGHT et FULL acceptent ce mot sans changer de sens."
     },
     {
-      "number": 23,
+      "number": 14,
       "dir": "across",
-      "row": 14,
+      "row": 6,
+      "col": 10,
+      "answer": "GIN",
+      "clue": "Index PostgreSQL adapté aux `jsonb`, aux tableaux et à la recherche plein texte.",
+      "alt": [
+        "`CREATE INDEX ON doc USING ___ (tags);`"
+      ],
+      "fact": "Son nom vient de « Generalized Inverted Index » : chaque élément pointe vers ses lignes."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 8,
       "col": 0,
       "answer": "PRIMARY",
       "clue": "Premier mot de la contrainte qui désigne l'identifiant de la table.",
@@ -197,21 +161,21 @@
       "fact": "La clé ainsi déclarée est unique, non nulle et indexée automatiquement."
     },
     {
-      "number": 25,
+      "number": 17,
       "dir": "across",
-      "row": 14,
+      "row": 8,
       "col": 9,
       "answer": "TRUE",
-      "clue": "Valeur logique opposée à faux.",
+      "clue": "Seule valeur pour laquelle un `WHERE` garde la ligne.",
       "alt": [
-        "`(1 = 1)` a la même valeur logique que le mot-clé `___`."
+        "`actif BOOLEAN DEFAULT ___` : le compte est actif dès sa création."
       ],
       "fact": "Seules les lignes dont la condition vaut ainsi sont gardées par WHERE."
     },
     {
-      "number": 27,
+      "number": 18,
       "dir": "across",
-      "row": 16,
+      "row": 10,
       "col": 0,
       "answer": "EMPTY",
       "clue": "En anglais, l'état d'une table qui ne contient aucune ligne.",
@@ -221,46 +185,94 @@
       "fact": "Une chaîne vide n'est pas NULL, sauf dans Oracle."
     },
     {
-      "number": 28,
+      "number": 20,
+      "dir": "across",
+      "row": 12,
+      "col": 4,
+      "answer": "SNOWFLAKE",
+      "clue": "Modèle d'entrepôt en étoile dont les dimensions sont elles-mêmes normalisées.",
+      "alt": [
+        "Schéma décisionnel où la table `produit` renvoie à une table `categorie` à part."
+      ],
+      "fact": "Il répète moins les données qu'une étoile, mais demande plus de jointures."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "ALIAS",
+      "clue": "`SELECT c.nom FROM client AS c` : ce qu'est la lettre `c` pour la table.",
+      "alt": [
+        "Surnom posé avec `AS`, valable le temps d'une seule requête."
+      ],
+      "fact": "En SQL standard, `WHERE` ne voit pas le surnom d'une colonne défini dans le `SELECT`."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 7,
+      "answer": "ENUM",
+      "clue": "Type de colonne limité à une liste de valeurs fixée à l'avance.",
+      "alt": [
+        "PostgreSQL : `CREATE TYPE statut AS ___ ('neuf', 'payé');`"
+      ],
+      "fact": "En PostgreSQL, ses valeurs se trient dans l'ordre de déclaration, pas par alphabet."
+    },
+    {
+      "number": 27,
       "dir": "across",
       "row": 16,
-      "col": 7,
-      "answer": "OUTER",
-      "clue": "Mot facultatif des jointures qui conservent les lignes sans correspondance.",
+      "col": 4,
+      "answer": "REFERENCE",
+      "clue": "Lien par lequel une colonne pointe vers la clé d'une autre table.",
       "alt": [
-        "`LEFT ___ JOIN` = `LEFT JOIN`"
+        "`client_id INT ___S client(id)`"
       ],
-      "fact": "LEFT, RIGHT et FULL acceptent ce mot sans changer de sens."
+      "fact": "La base refuse alors une valeur qui ne pointe vers aucune ligne existante."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 1,
+      "answer": "TEXT",
+      "clue": "`CREATE TABLE avis (contenu ___);` : colonne pour un long commentaire.",
+      "alt": [
+        "Dans PostgreSQL, type à préférer à `VARCHAR(n)` sans limite de longueur utile."
+      ],
+      "fact": "En PostgreSQL, ce type n'est pas plus lent que `VARCHAR(n)`."
     },
     {
       "number": 29,
       "dir": "across",
       "row": 18,
-      "col": 2,
-      "answer": "TERMINAL",
-      "clue": "Fenêtre où l'on tape des commandes texte.",
+      "col": 10,
+      "answer": "AND",
+      "clue": "Opérateur d'un `WHERE` qui exige les deux conditions ; il passe avant `OR`.",
       "alt": [
-        "On y lance `psql -d mydb`."
+        "`prix BETWEEN 1 ___ 9` : relier les deux bornes de l'intervalle."
       ],
-      "fact": "psql y affiche les grands résultats page par page."
+      "fact": "Il est prioritaire sur OR : des parenthèses évitent les surprises."
     },
     {
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 5,
-      "answer": "BIGINT",
-      "clue": "Type entier sur 8 octets, pour de très grands nombres.",
+      "col": 0,
+      "answer": "RESTORE",
+      "clue": "SQL Server : `___ DATABASE ventes FROM DISK = 'v.bak';`",
       "alt": [
-        "`id ___ -- jusqu'à 9,2 × 10¹⁸`"
+        "Rejouer un fichier d'archive pour retrouver une base dans son état passé."
       ],
-      "fact": "Des compteurs ayant dépassé 2 milliards ont causé des pannes célèbres : on passe alors à ce type."
+      "fact": "Une copie de secours jamais rejouée n'offre aucune garantie : il faut la tester."
     },
     {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 9,
+      "col": 2,
       "answer": "NAME",
       "clue": "En anglais, le nom : une colonne que presque toute table possède.",
       "alt": [
@@ -271,79 +283,19 @@
     {
       "number": 4,
       "dir": "down",
+      "row": 0,
+      "col": 12,
+      "answer": "ETL",
+      "clue": "Sigle : extraire des données, les transformer, puis les charger dans un entrepôt.",
+      "alt": [
+        "Contrairement à l'ELT, ce traitement remodèle les données avant de les déposer."
+      ],
+      "fact": "Le cloud a popularisé l'ordre inverse, où l'entrepôt fait lui-même les calculs."
+    },
+    {
+      "number": 6,
+      "dir": "down",
       "row": 1,
-      "col": 11,
-      "answer": "DECIMALS",
-      "clue": "En anglais, les chiffres situés après la virgule.",
-      "alt": [
-        "`ROUND(prix, 2)` garde 2 ___."
-      ],
-      "fact": "Le type NUMERIC permet de fixer leur nombre à l'avance."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "RECORD",
-      "clue": "En anglais, un enregistrement : les valeurs d'un même objet dans une table.",
-      "alt": [
-        "PL/pgSQL : `DECLARE ligne ___;`"
-      ],
-      "fact": "En SQL on dit plutôt ligne, mais les développeurs emploient les deux mots."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 3,
-      "col": 7,
-      "answer": "ADMIN",
-      "clue": "Personne qui gère le serveur et ses droits, en abrégé.",
-      "alt": [
-        "`GRANT lecteur TO ada WITH ___ OPTION;` : Ada pourra redonner ce rôle."
-      ],
-      "fact": "Mieux vaut ne pas utiliser son compte pour faire tourner une application."
-    },
-    {
-      "number": 8,
-      "dir": "down",
-      "row": 4,
-      "col": 0,
-      "answer": "REFERENCE",
-      "clue": "Lien par lequel une colonne pointe vers la clé d'une autre table.",
-      "alt": [
-        "`client_id INT ___S client(id)`"
-      ],
-      "fact": "La base refuse alors une valeur qui ne pointe vers aucune ligne existante."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 5,
-      "col": 9,
-      "answer": "SEED",
-      "clue": "Données de départ injectées dans une base neuve.",
-      "alt": [
-        "`npm run db:___`"
-      ],
-      "fact": "Le même jeu de départ pour toute l'équipe rend les tests reproductibles."
-    },
-    {
-      "number": 12,
-      "dir": "down",
-      "row": 7,
-      "col": 2,
-      "answer": "AND",
-      "clue": "Opérateur qui exige que deux conditions soient réunies.",
-      "alt": [
-        "`WHERE age > 18 ___ ville = 'Lyon'`"
-      ],
-      "fact": "Il est prioritaire sur OR : des parenthèses évitent les surprises."
-    },
-    {
-      "number": 13,
-      "dir": "down",
-      "row": 7,
       "col": 4,
       "answer": "DICTIONARY",
       "clue": "En anglais, le catalogue interne qui décrit toutes les tables.",
@@ -353,46 +305,106 @@
       "fact": "Ce catalogue se consulte avec des requêtes SQL ordinaires."
     },
     {
+      "number": 9,
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "RECORD",
+      "clue": "En anglais, un enregistrement : les valeurs d'un même objet dans une table.",
+      "alt": [
+        "PL/pgSQL : `DECLARE ligne ___;`"
+      ],
+      "fact": "En SQL on dit plutôt ligne, mais les développeurs emploient les deux mots."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 2,
+      "col": 10,
+      "answer": "INTEGER",
+      "clue": "Type SQL des nombres entiers écrit en toutes lettres, pour une quantité.",
+      "alt": [
+        "Déclaration d'une colonne : `age ___ CHECK (age >= 0)`."
+      ],
+      "fact": "Sur 4 octets, il plafonne à un peu plus de 2 milliards."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 5,
+      "col": 12,
+      "answer": "ONDELETE",
+      "clue": "Clause d'une clé étrangère qui règle le sort des lignes filles à la suppression.",
+      "alt": [
+        "`REFERENCES client(id) ___ CASCADE` : effacer aussi les commandes liées."
+      ],
+      "fact": "Sans cette clause, la suppression d'un parent encore référencé est refusée."
+    },
+    {
       "number": 15,
       "dir": "down",
       "row": 8,
-      "col": 6,
-      "answer": "COUNT",
-      "clue": "Fonction qui compte des lignes ou des valeurs.",
+      "col": 0,
+      "answer": "PREDICATE",
+      "clue": "En anglais, une expression qui répond vrai, faux ou inconnu.",
       "alt": [
-        "`SELECT ___(*) FROM client;`"
+        "`x IS NULL` est un ___ SQL."
       ],
-      "fact": "Avec une étoile elle compte toutes les lignes ; avec une colonne, elle ignore les NULL."
+      "fact": "SQL a trois réponses possibles, pas deux, à cause des valeurs NULL."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 2,
+      "answer": "INPUT",
+      "clue": "Saisie de l'utilisateur à passer en paramètre, jamais collée au SQL (en anglais).",
+      "alt": [
+        "Requête préparée : la parade contre un ___ qui tente une injection."
+      ],
+      "fact": "Coller directement la saisie d'un utilisateur dans une requête ouvre la porte à l'injection."
     },
     {
       "number": 17,
       "dir": "down",
       "row": 8,
-      "col": 10,
-      "answer": "INTEGER",
-      "clue": "Type des nombres sans virgule, écrit en toutes lettres.",
+      "col": 9,
+      "answer": "TOTAL",
+      "clue": "SQLite : `___(prix)` additionne comme `SUM`, mais rend 0.0 sans aucune ligne.",
       "alt": [
-        "`age ___ CHECK (age >= 0)`"
+        "Alias courant : `SELECT SUM(montant) AS ___ FROM ligne_commande;`"
       ],
-      "fact": "Sur 4 octets, il plafonne à un peu plus de 2 milliards."
+      "fact": "La clause ROLLUP ajoute une telle ligne récapitulative à un regroupement."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "down",
       "row": 10,
-      "col": 8,
-      "answer": "CRUD",
-      "clue": "Sigle des quatre actions de base : créer, lire, modifier, supprimer.",
+      "col": 7,
+      "answer": "ROWLEVEL",
+      "clue": "`ENABLE ___ SECURITY` : PostgreSQL filtre alors les lignes visibles par rôle.",
       "alt": [
-        "`POST`, `GET`, `PUT`, `DELETE` : une API ___ classique."
+        "Contrôle d'accès ligne par ligne, et non sur la table entière."
       ],
-      "fact": "En SQL, ces actions correspondent à INSERT, SELECT, UPDATE et DELETE."
+      "fact": "Le propriétaire de la table échappe à ce filtre, sauf avec `FORCE`."
     },
     {
       "number": 21,
       "dir": "down",
-      "row": 11,
-      "col": 12,
+      "row": 12,
+      "col": 10,
+      "answer": "ADMIN",
+      "clue": "`WITH ___ OPTION` : le membre d'un rôle peut à son tour le donner à d'autres.",
+      "alt": [
+        "MongoDB : la base `___` stocke les comptes valables sur tout le serveur."
+      ],
+      "fact": "Mieux vaut ne pas utiliser son compte pour faire tourner une application."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 14,
+      "col": 2,
       "answer": "INNER",
       "clue": "Jointure qui ne garde que les lignes présentes des deux côtés.",
       "alt": [
@@ -404,37 +416,25 @@
       "number": 24,
       "dir": "down",
       "row": 14,
-      "col": 2,
-      "answer": "INPUT",
-      "clue": "En anglais, l'entrée : ce qu'un programme reçoit.",
+      "col": 4,
+      "answer": "SORT",
+      "clue": "Nœud d'un plan d'exécution quand aucun index ne fournit l'ordre demandé.",
       "alt": [
-        "Une requête préparée protège contre un ___ malveillant."
+        "`EXPLAIN` affiche `___ Key: nom` pour un `ORDER BY nom`."
       ],
-      "fact": "Coller directement la saisie d'un utilisateur dans une requête ouvre la porte à l'injection."
-    },
-    {
-      "number": 25,
-      "dir": "down",
-      "row": 14,
-      "col": 9,
-      "answer": "TOTAL",
-      "clue": "Somme de l'ensemble, souvent ajoutée en bas d'un rapport.",
-      "alt": [
-        "`SELECT SUM(prix) AS ___ FROM panier;`"
-      ],
-      "fact": "La clause ROLLUP ajoute une telle ligne récapitulative à un regroupement."
+      "fact": "Un index déjà rangé dans le bon sens évite cette étape à la base."
     },
     {
       "number": 26,
       "dir": "down",
       "row": 15,
-      "col": 7,
-      "answer": "JOIN",
-      "clue": "Mot-clé qui réunit les lignes de deux tables.",
+      "col": 12,
+      "answer": "SEED",
+      "clue": "Données de départ injectées dans une base neuve.",
       "alt": [
-        "`FROM a ___ b ON a.id = b.a_id`"
+        "`npm run db:___`"
       ],
-      "fact": "Seul, il équivaut à INNER JOIN."
+      "fact": "Le même jeu de départ pour toute l'équipe rend les tests reproductibles."
     }
   ]
 }

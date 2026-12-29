@@ -2,7 +2,7 @@
 mot: MESSAGING
 titre: "Échange de messages entre services"
 niveau: 3
-voir_aussi: [AMQP, KAFKA, NATS]
+voir_aussi: [KAFKA, NATS]
 docs:
   - titre: "microservices.io – Messaging"
     url: https://microservices.io/patterns/communication-style/messaging.html

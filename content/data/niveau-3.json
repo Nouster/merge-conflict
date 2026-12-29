@@ -4,301 +4,73 @@
   "title": "Manipuler ses données en Python",
   "branch": "feat/tableaux",
   "seed": 21,
-  "mystery": {
-    "answer": "DATAFRAME",
-    "clue": "Table en mémoire aux colonnes nommées et typées, que l'on filtre, joint et agrège.",
-    "fact": "Wes McKinney a lancé pandas en 2008, dans un fonds d'investissement, autour de cet objet."
-  },
+  "mystery": {"answer": "DATAFRAME", "clue": "Table en mémoire aux colonnes nommées et typées, que l'on filtre, joint et agrège.", "fact": "Wes McKinney a lancé pandas en 2008, dans un fonds d'investissement, autour de cet objet."},
   "words": [
-    {
-      "answer": "ZEROS",
-      "clue": "`>>> np.___((2, 2), dtype=int)\narray([[0, 0],\n       [0, 0]])`",
-      "alt": [
-        "`acc = torch.____like(w)\nfor x in micro_batches:\n    acc += grad(w, x)`"
-      ],
-      "fact": "`np.empty` réserve la mémoire sans l'initialiser : son contenu est imprévisible."
-    },
-    {
-      "answer": "ISIN",
-      "clue": "`df[df.country.___([\"FR\", \"BE\"])]`",
-      "alt": [
-        "`seen = test.uid.___(train.uid)\nclean = test[~seen]`"
-      ],
-      "fact": "La méthode de pandas refuse une simple chaîne : elle attend une collection de valeurs."
-    },
-    {
-      "answer": "PAYLOAD",
-      "clue": "`tok = \"eyJhbGci.eyJzdWIi.SflKxw\"\nheader, ___, sig = tok.split(\".\")`",
-      "alt": [
-        "`client.subscribe(\"capteurs/#\")\ndef on_message(client, ud, msg):\n  mesure = json.loads(msg.___)`"
-      ],
-      "fact": "Un JWT signé n'est pas chiffré : n'importe qui peut relire ses données encodées en base64url."
-    },
-    {
-      "answer": "FLATTEN",
-      "clue": "`>>> a = np.array([[1, 2], [3, 4]])\n>>> a.___()\narray([1, 2, 3, 4])`",
-      "alt": [
-        "`nn.Sequential(\n  nn.Conv2d(1, 8, 3), nn.ReLU(),\n  nn.___(), nn.LazyLinear(10))`"
-      ],
-      "fact": "En NumPy, cette méthode copie toujours les données, alors que `ravel` renvoie une vue si possible."
-    },
-    {
-      "answer": "LSTM",
-      "clue": "`rnn = nn.___(16, 32)\nout, (h, c) = rnn(x)`",
-      "alt": [
-        "`tf.keras.layers.___(\n  64, unit_forget_bias=True)`"
-      ],
-      "fact": "Publiée en 1997 par Hochreiter et Schmidhuber, la cellule n'a reçu sa porte d'oubli qu'ensuite."
-    },
-    {
-      "answer": "NDIM",
-      "clue": "`>>> np.ones((2, 3, 4)).___\n3`",
-      "alt": [
-        "`ValueError: Expected 2D array, got 1D\n>>> X.___, X.shape\n(1, (500,))`"
-      ],
-      "fact": "NumPy 2.0 a porté le nombre maximal de dimensions d'un tableau de 32 à 64."
-    },
-    {
-      "answer": "APPEND",
-      "clue": "`>>> a = [1]\n>>> a.___([2, 3])\n>>> a\n[1, [2, 3]]`",
-      "alt": [
-        "`df.to_sql(\"events\", engine,\n  if_exists=\"___\")`"
-      ],
-      "fact": "pandas 2.0 a retiré la méthode du même nom sur les tables : on empile désormais avec `concat`."
-    },
-    {
-      "answer": "HOT",
-      "clue": "`from sklearn.preprocessing import (\n  One___Encoder)`",
-      "alt": [
-        "`y = F.one____(labels,\n  num_classes=3)`"
-      ],
-      "fact": "Sur une colonne à milliers de valeurs, cet encodage crée autant de colonnes et peut saturer la RAM."
-    },
-    {
-      "answer": "ZSCORE",
-      "clue": "`z = stats.___(latency)\nalerts = latency[np.abs(z) > 3]`",
-      "alt": [
-        "`>>> stats.___([2, 4, 6])\narray([-1.22,  0.  ,  1.22])`"
-      ],
-      "fact": "Une valeur extrême gonfle l'écart-type et peut ainsi se cacher sous le seuil d'alerte."
-    },
-    {
-      "answer": "TOOL",
-      "clue": "`@mcp.___()\ndef ticket(id: int) -> str:\n    return db.get(id)`",
-      "alt": [
-        "`\"stop_reason\": \"____use\"`"
-      ],
-      "fact": "Le modèle n'exécute pas votre fonction : il demande l'appel, et c'est votre code qui l'exécute."
-    },
-    {
-      "answer": "EXPANDING",
-      "clue": "`>>> s = pd.Series([2, 4, 9])\n>>> s.___().mean().tolist()\n[2.0, 3.0, 5.0]`",
-      "alt": [
-        "`by_user = df.groupby(\"uid\").amt\nrecord = by_user.___().max()`"
-      ],
-      "fact": "Sans `shift(1)` au préalable, la statistique cumulée inclut la ligne à prédire : c'est une fuite."
-    },
-    {
-      "answer": "ITERROWS",
-      "clue": "`for i, row in df.___():\n    print(i, row[\"price\"])`",
-      "alt": [
-        "`>>> i, r = next(df.___())\n>>> type(r).__name__\n'Series'`"
-      ],
-      "fact": "Chaque ligne devient une Series : les types des colonnes ne sont pas préservés, et c'est lent."
-    },
-    {
-      "answer": "ARANGE",
-      "clue": "`>>> np.___(0, 1, 0.25)\narray([0.  , 0.25, 0.5 , 0.75])`",
-      "alt": [
-        "`for i in np.___(0, len(X), 64):\n    batch = X[i:i + 64]`"
-      ],
-      "fact": "Avec un pas décimal, les arrondis peuvent ajouter un élément inattendu : préférez `linspace`."
-    },
-    {
-      "answer": "SQUEEZE",
-      "clue": "`>>> out.shape\ntorch.Size([64, 1])\n>>> out.___(-1).shape\ntorch.Size([64])`",
-      "alt": [
-        "`>>> x = np.ones((1, 3, 1, 2))\n>>> x.___().shape\n(3, 2)`"
-      ],
-      "fact": "Sans préciser l'axe, un batch d'un seul élément perd aussi sa dimension : bug fréquent en production."
-    },
-    {
-      "answer": "GAUSSIAN",
-      "clue": "`from sklearn.naive_bayes import (\n  ___NB)`",
-      "alt": [
-        "`y = ndi.____filter1d(\n  latence, sigma=3)`"
-      ],
-      "fact": "Gauss et sa courbe en cloche figuraient sur le dernier billet allemand de 10 marks, avant l'euro."
-    },
-    {
-      "answer": "CORPUS",
-      "clue": "`from nltk.___ import stopwords`",
-      "alt": [
-        "`model = Word2Vec(\n  ____file=\"wiki.txt\")`"
-      ],
-      "fact": "Le Brown Corpus, réuni dans les années 1960, comptait environ un million de mots anglais."
-    },
-    {
-      "answer": "INGEST",
-      "clue": "`PUT ____/pipeline/logs\n{\"processors\": [\n  {\"lowercase\": {\"field\": \"lvl\"}}]}`",
-      "alt": [
-        "`es.___.put_pipeline(\n  id=\"logs\", processors=steps)`"
-      ],
-      "fact": "Un pipeline Elasticsearch ne retouche pas les documents déjà indexés : il faut les retraiter."
-    },
-    {
-      "answer": "GLM",
-      "clue": "`m = sm.___(y, X,\n  family=sm.families.Poisson())`",
-      "alt": [
-        "`smf.___(\"click ~ age\", data=df,\n  family=sm.families.Binomial())`"
-      ],
-      "fact": "Nelder et Wedderburn ont unifié en 1972 les régressions linéaire, logistique et de Poisson."
-    },
-    {
-      "answer": "FISHER",
-      "clue": "`tab = [[1, 9], [11, 3]]\nodds, p = stats.____exact(tab)`",
-      "alt": [
-        "`from scipy.stats import (\n  chi2_contingency, ____exact)`"
-      ],
-      "fact": "Son test est né d'un défi : une dame affirmait deviner si le lait avait été versé avant le thé."
-    },
-    {
-      "answer": "NJOBS",
-      "clue": "`RandomForestClassifier(\n  n_estimators=500, ___=-1)`",
-      "alt": [
-        "`[Parallel(___=-1)]: Using backend\nLokyBackend with 64 concurrent\nworkers.`"
-      ],
-      "fact": "Paralléliser à deux niveaux à la fois peut lancer bien plus de threads que de cœurs et tout ralentir."
-    },
-    {
-      "answer": "REACT",
-      "clue": "`agent = dspy.___(\n  \"question -> answer\",\n  [search_web])`",
-      "alt": [
-        "`agent: ___\nThought: chercher le SLA\nAction: search[\"SLA\"]\nObservation: 99.9 %`"
-      ],
-      "fact": "Décrit en 2022, ce schéma alterne raisonnement et action ; sans limite d'étapes, il peut boucler."
-    },
-    {
-      "answer": "BENTO",
-      "clue": "`$ ___ml build\n$ ___ml containerize iris:latest`",
-      "alt": [
-        "`@___ml.service(\n  resources={\"cpu\": \"2\"})\nclass IrisClassifier:`"
-      ],
-      "fact": "Le nom évoque la boîte-repas japonaise : code, modèle et dépendances rangés dans un même paquet."
-    },
-    {
-      "answer": "GMM",
-      "clue": "`[___] k=3 covariance_type=full\nEM converged in 14 iterations\nweights_=[0.5 0.3 0.2]`",
-      "alt": [
-        "`w, mu = ___.weights_, ___.means_\nS = ___.covariances_\naic = ___.aic(X)`"
-      ],
-      "fact": "k-means en est un cas limite : des cloches rondes, de même largeur, rendues infiniment étroites."
-    },
-    {
-      "answer": "HANDOFF",
-      "clue": "`triage = Agent(\n  name=\"triage\",\n  ___s=[billing, refunds])`",
-      "alt": [
-        "`from agents import Agent, ___\nbilling = ___(billing_agent)`"
-      ],
-      "fact": "Dans l'Agents SDK d'OpenAI, ce transfert est présenté au modèle comme un outil à appeler."
-    },
-    {
-      "answer": "QPS",
-      "clue": "`queries = 12_000\nelapsed_s = 60\n___ = queries / elapsed_s`",
-      "alt": [
-        "`SELECT count(*) / 60.0 AS ___\nFROM query_log\nWHERE ts > now() - interval '1 min';`"
-      ],
-      "fact": "Loi de Little : requêtes en cours = débit × latence. Un service qui ralentit empile les appels."
-    },
-    {
-      "answer": "NESTED",
-      "clue": "`with mlflow.start_run(\n  run_name=\"trial\", ___=True):`",
-      "alt": [
-        "`____score = cross_val_score(\n  GridSearchCV(svc, grid, cv=3),\n  X, y, cv=5)`"
-      ],
-      "fact": "Choisir les réglages et noter le modèle sur les mêmes plis donne un score trop optimiste."
-    },
-    {
-      "answer": "PROMOTE",
-      "clue": "`>>> np.____types(\"i4\", \"f4\")\ndtype('float64')`",
-      "alt": [
-        "`Status: Paused\nMessage: CanaryPauseStep\n$ kubectl argo rollouts ___ api --full`"
-      ],
-      "fact": "Mélanger `int64` et `uint64` en NumPy donne des `float64`, avec une perte de précision possible."
-    },
-    {
-      "answer": "LORA",
-      "clue": "`$ vllm serve $BASE \\\n  --enable-___ \\\n  --___-modules sql=./adapter`",
-      "alt": [
-        "`\"peft_type\": \"___\",\n\"r\": 16,\n\"use_dora\": false`"
-      ],
-      "fact": "La méthode, publiée par Microsoft en 2021, gèle le modèle et n'apprend que deux petites matrices."
-    },
-    {
-      "answer": "RIDGELINE",
-      "clue": "`g = sns.FacetGrid(df, row=\"mois\")\ng.map(sns.kdeplot, \"ms\", fill=True)\ng.figure.subplots_adjust(hspace=-.6)\ng.savefig(\"___.png\")`",
-      "alt": [
-        "`plot_type: ___\nx: latency_ms\nrows: month\noverlap: 0.6`"
-      ],
-      "fact": "La pochette d'Unknown Pleasures de Joy Division empile ainsi les signaux d'un pulsar."
-    },
-    {
-      "answer": "REASONING",
-      "clue": "`client.responses.create(\n  model=MODEL, input=q,\n  ___={\"effort\": \"low\"})`",
-      "alt": [
-        "`\"output_tokens_details\": {\n  \"____tokens\": 812}`"
-      ],
-      "fact": "Ces jetons de réflexion, souvent invisibles dans la réponse, sont pourtant facturés en sortie."
-    },
-    {
-      "answer": "TRITON",
-      "clue": "`$ docker pull nvcr.io/nvidia/\\\n___server:$TAG\n$ ___server \\\n  --model-repository=/models`",
-      "alt": [
-        "`import ___.language as tl\n\n@___.jit\ndef add_kernel(x_ptr, n):`"
-      ],
-      "fact": "Homonymie piégeuse : le langage de noyaux GPU d'OpenAI et le serveur de NVIDIA n'ont rien à voir."
-    },
-    {
-      "answer": "WASSERSTEIN",
-      "clue": "`from scipy.stats import (\n  ____distance)\nd = ____distance(train, prod)`",
-      "alt": [
-        "`import ot\nd = ot.____1d(prod, train)`"
-      ],
-      "fact": "Aussi appelée « distance du terrassier » : le coût minimal pour déplacer un tas de terre en un autre."
-    }
+    {"answer": "ZEROS", "clue": "`>>> np.___((2, 2), dtype=int)\narray([[0, 0],\n       [0, 0]])`", "alt": ["`acc = torch.____like(w)\nfor x in micro_batches:\n    acc += grad(w, x)`"], "fact": "`np.empty` réserve la mémoire sans l'initialiser : son contenu est imprévisible."},
+    {"answer": "ISIN", "clue": "`df[df.country.___([\"FR\", \"BE\"])]`", "alt": ["`seen = test.uid.___(train.uid)\nclean = test[~seen]`"], "fact": "La méthode de pandas refuse une simple chaîne : elle attend une collection de valeurs."},
+    {"answer": "FLATTEN", "clue": "`>>> a = np.array([[1, 2], [3, 4]])\n>>> a.___()\narray([1, 2, 3, 4])`", "alt": ["`nn.Sequential(\n  nn.Conv2d(1, 8, 3), nn.ReLU(),\n  nn.___(), nn.LazyLinear(10))`"], "fact": "En NumPy, cette méthode copie toujours les données, alors que `ravel` renvoie une vue si possible."},
+    {"answer": "LSTM", "clue": "`rnn = nn.___(16, 32)\nout, (h, c) = rnn(x)`", "alt": ["`tf.keras.layers.___(\n  64, unit_forget_bias=True)`"], "fact": "Publiée en 1997 par Hochreiter et Schmidhuber, la cellule n'a reçu sa porte d'oubli qu'ensuite."},
+    {"answer": "NDIM", "clue": "`>>> np.ones((2, 3, 4)).___\n3`", "alt": ["`ValueError: Expected 2D array, got 1D\n>>> X.___, X.shape\n(1, (500,))`"], "fact": "NumPy 2.0 a porté le nombre maximal de dimensions d'un tableau de 32 à 64."},
+    {"answer": "APPEND", "clue": "`frames = []\nfor f in glob(\"raw/*.csv\"):\n  frames.___(pd.read_csv(f))`", "alt": ["`df.to_sql(\"events\", engine,\n  if_exists=\"___\")`"], "fact": "pandas 2.0 a retiré la méthode du même nom sur les tables : on empile désormais avec `concat`."},
+    {"answer": "HOT", "clue": "`from sklearn.preprocessing import (\n  One___Encoder)`", "alt": ["`y = F.one____(labels,\n  num_classes=3)`"], "fact": "Sur une colonne à milliers de valeurs, cet encodage crée autant de colonnes et peut saturer la RAM."},
+    {"answer": "ZSCORE", "clue": "`z = stats.___(latency)\nalerts = latency[np.abs(z) > 3]`", "alt": ["`>>> stats.___([2, 4, 6])\narray([-1.22,  0.  ,  1.22])`"], "fact": "Une valeur extrême gonfle l'écart-type et peut ainsi se cacher sous le seuil d'alerte."},
+    {"answer": "TOOL", "clue": "`llm = ChatOpenAI(model=\"gpt-4o\")\nllm.bind____s([predict_churn])`", "alt": ["`msg = model.invoke(\"churn ?\")\nfor c in msg.____calls:\n    print(c[\"name\"])`"], "fact": "Le modèle n'exécute pas votre fonction : il demande l'appel, et c'est votre code qui l'exécute."},
+    {"answer": "EXPANDING", "clue": "`>>> s = pd.Series([2, 4, 9])\n>>> s.___().mean().tolist()\n[2.0, 3.0, 5.0]`", "alt": ["`by_user = df.groupby(\"uid\").amt\nrecord = by_user.___().max()`"], "fact": "Sans `shift(1)` au préalable, la statistique cumulée inclut la ligne à prédire : c'est une fuite."},
+    {"answer": "ITERROWS", "clue": "`for i, row in df.___():\n    print(i, row[\"price\"])`", "alt": ["`>>> i, r = next(df.___())\n>>> type(r).__name__\n'Series'`"], "fact": "Chaque ligne devient une Series : les types des colonnes ne sont pas préservés, et c'est lent."},
+    {"answer": "ARANGE", "clue": "`>>> np.___(0, 1, 0.25)\narray([0.  , 0.25, 0.5 , 0.75])`", "alt": ["`for i in np.___(0, len(X), 64):\n    batch = X[i:i + 64]`"], "fact": "Avec un pas décimal, les arrondis peuvent ajouter un élément inattendu : préférez `linspace`."},
+    {"answer": "SQUEEZE", "clue": "`>>> out.shape\ntorch.Size([64, 1])\n>>> out.___(-1).shape\ntorch.Size([64])`", "alt": ["`>>> x = np.ones((1, 3, 1, 2))\n>>> x.___().shape\n(3, 2)`"], "fact": "Sans préciser l'axe, un batch d'un seul élément perd aussi sa dimension : bug fréquent en production."},
+    {"answer": "GAUSSIAN", "clue": "`from sklearn.naive_bayes import (\n  ___NB)`", "alt": ["`y = ndi.____filter1d(\n  latence, sigma=3)`"], "fact": "Gauss et sa courbe en cloche figuraient sur le dernier billet allemand de 10 marks, avant l'euro."},
+    {"answer": "CORPUS", "clue": "`from nltk.___ import stopwords`", "alt": ["`model = Word2Vec(\n  ____file=\"wiki.txt\")`"], "fact": "Le Brown Corpus, réuni dans les années 1960, comptait environ un million de mots anglais."},
+    {"answer": "INGEST", "clue": "`p = ___ionPipeline(\n  transformations=[splitter, embed])\np.run(documents=docs)`", "alt": ["`$ python ___.py --src data/raw/\n10000 rows -> bronze.events`"], "fact": "Un pipeline Elasticsearch ne retouche pas les documents déjà indexés : il faut les retraiter."},
+    {"answer": "GLM", "clue": "`m = sm.___(y, X,\n  family=sm.families.Poisson())`", "alt": ["`smf.___(\"click ~ age\", data=df,\n  family=sm.families.Binomial())`"], "fact": "Nelder et Wedderburn ont unifié en 1972 les régressions linéaire, logistique et de Poisson."},
+    {"answer": "FISHER", "clue": "`tab = [[1, 9], [11, 3]]\nodds, p = stats.____exact(tab)`", "alt": ["`from scipy.stats import (\n  chi2_contingency, ____exact)`"], "fact": "Son test est né d'un défi : une dame affirmait deviner si le lait avait été versé avant le thé."},
+    {"answer": "NJOBS", "clue": "`RandomForestClassifier(\n  n_estimators=500, ___=-1)`", "alt": ["`[Parallel(___=-1)]: Using backend\nLokyBackend with 64 concurrent\nworkers.`"], "fact": "Paralléliser à deux niveaux à la fois peut lancer bien plus de threads que de cœurs et tout ralentir."},
+    {"answer": "REACT", "clue": "`agent = dspy.___(\n  \"question -> answer\",\n  [search_web])`", "alt": ["`agent: ___\nThought: chercher le SLA\nAction: search[\"SLA\"]\nObservation: 99.9 %`"], "fact": "Décrit en 2022, ce schéma alterne raisonnement et action ; sans limite d'étapes, il peut boucler."},
+    {"answer": "BENTO", "clue": "`$ ___ml build\n$ ___ml containerize iris:latest`", "alt": ["`@___ml.service(\n  resources={\"cpu\": \"2\"})\nclass IrisClassifier:`"], "fact": "Le nom évoque la boîte-repas japonaise : code, modèle et dépendances rangés dans un même paquet."},
+    {"answer": "GMM", "clue": "`[___] k=3 covariance_type=full\nEM converged in 14 iterations\nweights_=[0.5 0.3 0.2]`", "alt": ["`w, mu = ___.weights_, ___.means_\nS = ___.covariances_\naic = ___.aic(X)`"], "fact": "k-means en est un cas limite : des cloches rondes, de même largeur, rendues infiniment étroites."},
+    {"answer": "HANDOFF", "clue": "`if clf.predict_proba(x).max() < 0.6:\n    return ____to_human(x)`", "alt": ["`triage = Agent(\n  name=\"triage\",\n  model=\"gpt-4o-mini\",\n  ___s=[billing, refunds])`"], "fact": "Dans l'Agents SDK d'OpenAI, ce transfert est présenté au modèle comme un outil à appeler."},
+    {"answer": "QPS", "clue": "`r = load_test(model_endpoint)\n___ = r.n_predictions / r.seconds`", "alt": ["`# mlperf.conf\n*.Server.target____ = 100`"], "fact": "Loi de Little : requêtes en cours = débit × latence. Un service qui ralentit empile les appels."},
+    {"answer": "NESTED", "clue": "`with mlflow.start_run(\n  run_name=\"trial\", ___=True):`", "alt": ["`____score = cross_val_score(\n  GridSearchCV(svc, grid, cv=3),\n  X, y, cv=5)`"], "fact": "Choisir les réglages et noter le modèle sur les mêmes plis donne un score trop optimiste."},
+    {"answer": "PROMOTE", "clue": "`>>> np.____types(\"i4\", \"f4\")\ndtype('float64')`", "alt": ["`Status: Paused\nMessage: CanaryPauseStep\n$ kubectl argo rollouts ___ api --full`"], "fact": "Mélanger `int64` et `uint64` en NumPy donne des `float64`, avec une perte de précision possible."},
+    {"answer": "LORA", "clue": "`$ vllm serve $BASE \\\n  --enable-___ \\\n  --___-modules sql=./adapter`", "alt": ["`\"peft_type\": \"___\",\n\"r\": 16,\n\"use_dora\": false`"], "fact": "La méthode, publiée par Microsoft en 2021, gèle le modèle et n'apprend que deux petites matrices."},
+    {"answer": "RIDGELINE", "clue": "`g = sns.FacetGrid(df, row=\"mois\")\ng.map(sns.kdeplot, \"ms\", fill=True)\ng.figure.subplots_adjust(hspace=-.6)\ng.savefig(\"___.png\")`", "alt": ["`plot_type: ___\nx: latency_ms\nrows: month\noverlap: 0.6`"], "fact": "La pochette d'Unknown Pleasures de Joy Division empile ainsi les signaux d'un pulsar."},
+    {"answer": "REASONING", "clue": "`client.responses.create(\n  model=MODEL, input=q,\n  ___={\"effort\": \"low\"})`", "alt": ["`\"output_tokens_details\": {\n  \"____tokens\": 812}`"], "fact": "Ces jetons de réflexion, souvent invisibles dans la réponse, sont pourtant facturés en sortie."},
+    {"answer": "TRITON", "clue": "`$ docker pull nvcr.io/nvidia/\\\n___server:$TAG\n$ ___server \\\n  --model-repository=/models`", "alt": ["`import ___.language as tl\n\n@___.jit\ndef add_kernel(x_ptr, n):`"], "fact": "Homonymie piégeuse : le langage de noyaux GPU d'OpenAI et le serveur de NVIDIA n'ont rien à voir."},
+    {"answer": "WASSERSTEIN", "clue": "`from scipy.stats import (\n  ____distance)\nd = ____distance(train, prod)`", "alt": ["`import ot\nd = ot.____1d(prod, train)`"], "fact": "Aussi appelée « distance du terrassier » : le coût minimal pour déplacer un tas de terre en un autre."},
+    {"answer": "LIKELIHOOD", "clue": "`posterior = ___ * prior / evidence`", "alt": ["`log____ = norm.logpdf(x, mu, s).sum()`"], "fact": "C'est une fonction des paramètres, données fixées : son intégrale sur eux ne vaut pas 1."}
   ],
   "layout": [
     "6 0 across FISHER",
-    "6 5 down RIDGELINE",
-    "14 4 across REASONING",
-    "6 12 down PAYLOAD",
-    "10 9 down EXPANDING",
-    "14 4 down REACT",
-    "10 3 down NDIM",
-    "12 7 across APPEND",
-    "7 5 across INGEST",
-    "0 0 down HANDOFF",
-    "1 4 down ZSCORE",
-    "10 0 across ARANGE",
-    "16 1 across LORA",
-    "2 0 across NJOBS",
-    "18 1 across FLATTEN",
-    "13 0 across LSTM",
-    "11 7 down GAUSSIAN",
+    "1 2 down CORPUS",
     "4 2 across PROMOTE",
-    "6 3 down HOT",
-    "15 2 down TOOL",
+    "0 6 down TRITON",
     "1 4 across ZEROS",
-    "6 1 down ITERROWS",
-    "10 8 across BENTO",
+    "1 8 down SQUEEZE",
+    "2 8 across QPS",
     "0 10 down WASSERSTEIN",
+    "10 8 across BENTO",
+    "10 9 down EXPANDING",
+    "16 7 across ISIN",
+    "11 7 down GAUSSIAN",
+    "18 1 across FLATTEN",
+    "15 2 down TOOL",
+    "16 1 across LORA",
+    "14 4 down REACT",
+    "12 7 across APPEND",
+    "14 4 across REASONING",
+    "7 5 across INGEST",
     "7 7 down GLM",
     "9 5 across GMM",
-    "1 8 down SQUEEZE",
-    "0 6 down TRITON",
-    "2 8 across QPS",
-    "16 7 across ISIN",
-    "1 2 down CORPUS",
-    "8 0 across NESTED"
+    "2 0 across NJOBS",
+    "6 1 down ITERROWS",
+    "8 0 across NESTED",
+    "13 0 across LSTM",
+    "10 3 down NDIM",
+    "10 0 across ARANGE",
+    "6 3 down HOT",
+    "1 4 down ZSCORE",
+    "0 0 down HANDOFF",
+    "6 5 down RIDGELINE",
+    "3 12 down LIKELIHOOD"
   ]
 }

@@ -17,52 +17,52 @@
         6
       ],
       [
-        18,
-        3
+        16,
+        1
       ],
       [
-        12,
-        12
-      ],
-      [
-        1,
+        13,
         10
       ],
       [
-        9,
+        18,
+        7
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        7,
+        11
+      ],
+      [
+        8,
         0
       ],
       [
-        16,
-        8
+        12,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        13,
+        4
       ],
       [
         0,
         3
       ],
       [
-        12,
-        0
+        6,
+        3
       ],
       [
-        14,
-        10
-      ],
-      [
-        4,
-        1
-      ],
-      [
-        9,
-        9
-      ],
-      [
-        7,
-        2
-      ],
-      [
-        14,
-        6
+        6,
+        7
       ]
     ]
   },
@@ -121,9 +121,9 @@
       "row": 6,
       "col": 2,
       "answer": "ROLLING",
-      "clue": "`# réplicas mis à jour un par un\nstrategy: ___Update`",
+      "clue": "`kind: StatefulSet\nmetadata: {name: postgres}\nspec:\n  updateStrategy: {type: ___Update}`",
       "alt": [
-        "`# redémarrage ___ : un pod à la fois\nkubectl rollout restart sts/pg`"
+        "`- hosts: cassandra\n  serial: 1\n  tags: [___-restart]`"
       ],
       "fact": "Mettre à jour les copies avant le primaire limite la coupure à une seule bascule."
     },
@@ -157,9 +157,9 @@
       "row": 9,
       "col": 0,
       "answer": "AVERAGE",
-      "clue": "`-- Excel : =___(A1:A9)\n-- SQL : AVG(montant)`",
+      "clue": "`SELECT AVG(prix) AS ____price\nFROM produit;`",
       "alt": [
-        "`EXPLAIN ANALYZE : loops=3\n-- temps = ___ par boucle`"
+        "`EVALUATE ROW(\n  \"moyenne\",\n  ___(Ventes[montant]))`"
       ],
       "fact": "La moyenne cache les requêtes lentes : on lui préfère les percentiles."
     },
@@ -214,29 +214,17 @@
     {
       "number": 26,
       "dir": "across",
-      "row": 15,
-      "col": 1,
-      "answer": "SLA",
-      "clue": "`___ du contrat client : 99,9 %\n=> 43 min d'arrêt par mois`",
+      "row": 16,
+      "col": 0,
+      "answer": "COLLATE",
+      "clue": "`ORDER BY nom ___ \"fr-x-icu\";`",
       "alt": [
-        "`# contrat client\n___:\n  uptime: 99.95%`"
+        "`email TEXT ___ NOCASE UNIQUE`"
       ],
-      "fact": "Chaque « neuf » supplémentaire divise par dix l'arrêt permis."
+      "fact": "La règle de tri change l'ordre des lettres accentuées et parfois les égalités."
     },
     {
       "number": 27,
-      "dir": "across",
-      "row": 16,
-      "col": 3,
-      "answer": "LAKE",
-      "clue": "`s3://data-___/raw/2026/*.parquet`",
-      "alt": [
-        "`# stockage brut, schéma à la lecture\ndata ___: CSV, JSON, Parquet`"
-      ],
-      "fact": "Sans catalogue ni règles, on le surnomme vite marécage."
-    },
-    {
-      "number": 28,
       "dir": "across",
       "row": 16,
       "col": 8,
@@ -248,7 +236,7 @@
       "fact": "Pratique pour des numéros de facture de largeur fixe."
     },
     {
-      "number": 29,
+      "number": 28,
       "dir": "across",
       "row": 18,
       "col": 1,
@@ -260,7 +248,7 @@
       "fact": "Beaucoup préfèrent ranger les gros fichiers hors de la base et n'y garder que leur adresse."
     },
     {
-      "number": 30,
+      "number": 29,
       "dir": "across",
       "row": 18,
       "col": 7,
@@ -370,18 +358,6 @@
     {
       "number": 17,
       "dir": "down",
-      "row": 10,
-      "col": 12,
-      "answer": "WORKER",
-      "clue": "`Gather  (planned: 2)\n-- un processus ___ de plus`",
-      "alt": [
-        "`max_parallel____s = 8`"
-      ],
-      "fact": "Chacun consomme sa propre part de mémoire de travail."
-    },
-    {
-      "number": 18,
-      "dir": "down",
       "row": 11,
       "col": 4,
       "answer": "WITH",
@@ -392,7 +368,7 @@
       "fact": "Il nomme des sous-requêtes et rend les longues requêtes lisibles."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "down",
       "row": 11,
       "col": 6,
@@ -404,7 +380,7 @@
       "fact": "Avec CONCURRENTLY, les écritures continuent pendant la reconstruction."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "down",
       "row": 11,
       "col": 10,
@@ -414,6 +390,18 @@
         "`SELECT ville, ___(nom)\nFROM client GROUP BY ville;\n-- {Ada,Alan}, écrit sans _`"
       ],
       "fact": "PostgreSQL permet d'y ajouter un ORDER BY à l'intérieur même de l'appel."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 12,
+      "answer": "LAKE",
+      "clue": "`from delta___ import DeltaTable\ndt = DeltaTable(\"s3://bkt/ventes\")\ndf = dt.to_pandas()`",
+      "alt": [
+        "`CREATE SCHEMA ___house.bronze;`"
+      ],
+      "fact": "Sans catalogue ni règles, on le surnomme vite marécage."
     },
     {
       "number": 22,

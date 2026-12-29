@@ -22,20 +22,20 @@
         12
       ],
       [
-        0,
-        2
-      ],
-      [
-        15,
-        2
-      ],
-      [
         18,
-        7
+        8
       ],
       [
-        14,
-        11
+        1,
+        2
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        4,
+        8
       ]
     ]
   },
@@ -163,18 +163,6 @@
     {
       "number": 19,
       "dir": "across",
-      "row": 11,
-      "col": 8,
-      "answer": "STEP",
-      "clue": "`jdb> ___ // entre dans la méthode`",
-      "alt": [
-        "`___ into / ___ over / ___ out`"
-      ],
-      "fact": "Reculer d'une image est possible dans certains IDE."
-    },
-    {
-      "number": 21,
-      "dir": "across",
       "row": 12,
       "col": 0,
       "answer": "PERMITS",
@@ -185,7 +173,7 @@
       "fact": "Il peut être omis si les filles sont dans le même fichier."
     },
     {
-      "number": 23,
+      "number": 21,
       "dir": "across",
       "row": 14,
       "col": 2,
@@ -197,7 +185,7 @@
       "fact": "Les ressources se ferment dans l'ordre inverse."
     },
     {
-      "number": 24,
+      "number": 22,
       "dir": "across",
       "row": 14,
       "col": 7,
@@ -209,7 +197,7 @@
       "fact": "`Thread.yield()` existe aussi et n'est qu'un indice pour l'ordonnanceur."
     },
     {
-      "number": 27,
+      "number": 25,
       "dir": "across",
       "row": 16,
       "col": 5,
@@ -221,19 +209,19 @@
       "fact": "Un couplage fort rend les tests difficiles."
     },
     {
-      "number": 28,
+      "number": 26,
       "dir": "across",
       "row": 17,
       "col": 0,
       "answer": "ROOTS",
-      "clue": "`// GC ___ : piles, statiques…`",
+      "clue": "`for (File f : File.list___())\n  System.out.println(f);`",
       "alt": [
-        "`jcmd 1 GC.heap_dump d.hprof\n// analyse : « GC ___ »`"
+        "`var ___ = noeuds.stream()\n    .filter(n -> n.parent() == null)\n    .toList();`"
       ],
-      "fact": "Un objet inaccessible depuis ces racines est récupérable."
+      "fact": "`File.listRoots()` renvoie un élément par lecteur sous Windows, et seulement `/` sous Linux."
     },
     {
-      "number": 29,
+      "number": 27,
       "dir": "across",
       "row": 18,
       "col": 6,
@@ -379,18 +367,6 @@
     {
       "number": 20,
       "dir": "down",
-      "row": 11,
-      "col": 9,
-      "answer": "TYPE",
-      "clue": "`incompatible ___s: String cannot\nbe converted to int`",
-      "alt": [
-        "`___ erasure // effacement de ___`"
-      ],
-      "fact": "Les paramètres de type disparaissent à l'exécution."
-    },
-    {
-      "number": 22,
-      "dir": "down",
       "row": 12,
       "col": 2,
       "answer": "RETHROW",
@@ -401,7 +377,7 @@
       "fact": "Le compilateur garde les types précis relancés depuis Java 7."
     },
     {
-      "number": 25,
+      "number": 23,
       "dir": "down",
       "row": 14,
       "col": 8,
@@ -413,7 +389,7 @@
       "fact": "Valider dès la frontière évite des états invalides."
     },
     {
-      "number": 26,
+      "number": 24,
       "dir": "down",
       "row": 15,
       "col": 6,

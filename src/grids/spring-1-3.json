@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "REQUEST",
-    "clue": "Message HTTP qu'un client envoie au serveur : méthode, URL, en-têtes, parfois un corps.",
+    "clue": "`@___Mapping` : annotation Spring qui relie une URL à une méthode de contrôleur.",
     "fact": "Le navigateur en envoie souvent des dizaines pour afficher une seule page : HTML, images, scripts…",
     "cells": [
       [
@@ -50,9 +50,9 @@
       "row": 0,
       "col": 1,
       "answer": "PUT",
-      "clue": "Verbe HTTP qui remplace entièrement une ressource à une adresse donnée",
+      "clue": "`@___Mapping` : route Spring qui remplace entièrement une ressource",
       "alt": [
-        "Méthode HTTP idempotente qui écrit une ressource à une URL fixe"
+        "`@Cache___` : Spring exécute toujours la méthode puis range le résultat en cache"
       ],
       "fact": "Envoyer deux fois la même requête de remplacement donne le même résultat."
     },
@@ -62,9 +62,9 @@
       "row": 0,
       "col": 9,
       "answer": "VERB",
-      "clue": "Action demandée par une requête HTTP, comme lire ou supprimer",
+      "clue": "Ce qui distingue `@GetMapping` de `@PostMapping` dans la requête HTTP",
       "alt": [
-        "Mot de la requête HTTP qui indique l'opération à réaliser"
+        "`@RequestMapping(method = ...)` : on y choisit lequel la route Spring accepte"
       ],
       "fact": "Les actions HTTP les plus courantes sont GET, POST, PUT, PATCH et DELETE."
     },
@@ -86,9 +86,9 @@
       "row": 3,
       "col": 0,
       "answer": "HTTP",
-      "clue": "Protocole de communication du web, basé sur des requêtes et des réponses",
+      "clue": "`___Security` : objet Spring Security qui règle l'accès aux requêtes web",
       "alt": [
-        "Protocole de transfert d'hypertexte, sur lequel repose le web"
+        "`___Status.NOT_FOUND` : énumération Spring des codes de réponse"
       ],
       "fact": "Les codes de statut comme 200 ou 404 font partie de cette norme de communication."
     },
@@ -110,9 +110,9 @@
       "row": 5,
       "col": 0,
       "answer": "DATABASE",
-      "clue": "Ensemble structuré de données stocké pour être interrogé",
+      "clue": "`@AutoConfigureTest___` : décide si un test Spring garde ta vraie base",
       "alt": [
-        "Système qui stocke et restitue les tables, comme PostgreSQL"
+        "`spring.jpa.___` : précise à Spring le SGBD visé, comme `postgresql`"
       ],
       "fact": "PostgreSQL est un système de gestion de bases relationnelles open source."
     },
@@ -122,9 +122,9 @@
       "row": 6,
       "col": 7,
       "answer": "CONFIG",
-      "clue": "Fichier ou ensemble de réglages qui adaptent le comportement d'un programme",
+      "clue": "`spring.___.import` : fait charger un autre fichier de réglages à Spring Boot",
       "alt": [
-        "Paramétrage externe chargé au démarrage, sans recompilation"
+        "`@Test___uration` : déclare des beans Spring réservés aux tests"
       ],
       "fact": "Spring Boot lit application.yml au démarrage pour régler ses composants."
     },
@@ -134,9 +134,9 @@
       "row": 7,
       "col": 1,
       "answer": "QUERY",
-      "clue": "Demande de données adressée à une base, souvent écrite en SQL",
+      "clue": "`@___(\"select u from User u\")` : écrit la requête d'une méthode Spring Data",
       "alt": [
-        "Instruction de lecture envoyée à une base pour obtenir des lignes"
+        "`___ByExampleExecutor` : interface Spring Data qui cherche d'après un objet modèle"
       ],
       "fact": "En SQL, l'instruction SELECT sert à lire des lignes d'une table."
     },
@@ -146,9 +146,9 @@
       "row": 9,
       "col": 2,
       "answer": "INSTALL",
-      "clue": "Mettre en place un logiciel sur une machine pour l'utiliser",
+      "clue": "`mvn ___` : range le jar de ton module Spring dans le dépôt local `~/.m2`",
       "alt": [
-        "Copier et préparer un outil sur son poste, pour qu'il soit utilisable"
+        "Phase Maven après `verify` : rend ton starter maison utilisable par tes autres projets"
       ],
       "fact": "Le JDK doit être présent sur la machine pour compiler un projet Java."
     },
@@ -170,9 +170,9 @@
       "row": 11,
       "col": 5,
       "answer": "NAME",
-      "clue": "Chaîne qui identifie un élément, comme le libellé d'un champ",
+      "clue": "`spring.application.___` : identifie ton service dans les traces et l'annuaire",
       "alt": [
-        "Identifiant textuel donné à une ressource ou à un paramètre"
+        "`@RequestParam(___ = \"q\")` : désigne le paramètre HTTP lié à l'argument Spring"
       ],
       "fact": "Dans une adresse, le segment final désigne souvent la ressource demandée."
     },
@@ -182,9 +182,9 @@
       "row": 12,
       "col": 0,
       "answer": "PATH",
-      "clue": "Suite de dossiers qui mène à un fichier ou une ressource",
+      "clue": "`@___Variable` : récupère le 42 de `/users/42` dans un contrôleur Spring",
       "alt": [
-        "Partie d'une URL qui suit le domaine et désigne la ressource"
+        "`server.servlet.context-___` : préfixe de toutes les routes Spring Boot"
       ],
       "fact": "Une annotation Spring peut déclarer une partie variable dans l'adresse, comme /chats/{id}."
     },
@@ -194,9 +194,9 @@
       "row": 13,
       "col": 5,
       "answer": "SETTING",
-      "clue": "Réglage ou paramètre d'une application, défini dans un fichier",
+      "clue": "Valeur fixée dans `application.yml`, comme `server.port`, qui adapte Spring Boot",
       "alt": [
-        "Valeur fixée pour une option du programme, comme un numéro de port"
+        "`@Value(\"${app.taux}\")` injecte dans un bean Spring la valeur d'un tel réglage"
       ],
       "fact": "Spring Boot lit ses réglages dans application.properties ou application.yml."
     },
@@ -206,9 +206,9 @@
       "row": 15,
       "col": 1,
       "answer": "REDIRECT",
-      "clue": "Réponse qui indique au demandeur de consulter une autre adresse",
+      "clue": "`return \"___:/chats\";` : un contrôleur Spring envoie le navigateur ailleurs",
       "alt": [
-        "Réponse de code 3xx qui envoie le navigateur vers une nouvelle adresse"
+        "`___Attributes` : transporte un message flash après un POST en Spring MVC"
       ],
       "fact": "Le code 301 signale un déplacement définitif de la ressource vers une autre adresse."
     },
@@ -218,9 +218,9 @@
       "row": 15,
       "col": 10,
       "answer": "URL",
-      "clue": "Adresse complète d'une ressource sur le web, avec protocole et chemin",
+      "clue": "`spring.datasource.___=jdbc:h2:mem:test` : dit à Spring où trouver la base",
       "alt": [
-        "Chaîne qui indique le protocole, l'hôte et le chemin d'une ressource"
+        "`request.getRequest___()` : adresse appelée, protocole et hôte compris"
       ],
       "fact": "Le protocole placé au début d'une adresse web indique comment joindre la ressource."
     },
@@ -230,9 +230,9 @@
       "row": 17,
       "col": 10,
       "answer": "ENV",
-      "clue": "Ensemble des réglages du système où s'exécute le programme",
+      "clue": "`/actuator/___` : montre les propriétés et variables vues par l'application Spring",
       "alt": [
-        "Variables de configuration lues au lancement du processus"
+        "Fichier `.___` lu par Docker Compose pour passer des variables à ton appli Spring"
       ],
       "fact": "Spring peut lire une variable système pour remplacer une valeur du fichier de configuration."
     },
@@ -254,9 +254,9 @@
       "row": 0,
       "col": 1,
       "answer": "POST",
-      "clue": "Verbe HTTP qui envoie des données pour créer une ressource",
+      "clue": "`@___Mapping` : route Spring qui reçoit un corps pour créer une ressource",
       "alt": [
-        "Méthode HTTP qui transmet un corps pour créer ou traiter une donnée"
+        "`restTemplate.___ForObject(...)` : envoie un objet et lit la réponse"
       ],
       "fact": "Une requête HTTP de création peut transporter un corps au format JSON."
     },
@@ -266,9 +266,9 @@
       "row": 0,
       "col": 3,
       "answer": "TEMPLATE",
-      "clue": "Modèle de page ou de fichier, rempli avec des données variables",
+      "clue": "`Jdbc___` : classe Spring qui exécute du SQL sans gérer la connexion",
       "alt": [
-        "Gabarit réutilisable qui se remplit avec des valeurs à l'exécution"
+        "`Rest___` : client HTTP synchrone historique de Spring, avec `getForObject`"
       ],
       "fact": "Thymeleaf est un moteur de gabarits souvent utilisé avec Spring MVC."
     },
@@ -278,9 +278,9 @@
       "row": 0,
       "col": 9,
       "answer": "VERSION",
-      "clue": "Numéro qui identifie l'état d'un logiciel après une livraison",
+      "clue": "`@___` : champ qu'Hibernate incrémente pour détecter les écritures concurrentes",
       "alt": [
-        "Identifiant d'une édition, souvent au format majeur.mineur.correctif"
+        "La BOM `spring-boot-dependencies` la fixe pour que tu n'aies pas à l'écrire"
       ],
       "fact": "Spring Boot 3 exige au minimum Java 17 pour fonctionner."
     },
@@ -302,9 +302,9 @@
       "row": 1,
       "col": 5,
       "answer": "LIBRARY",
-      "clue": "Ensemble de classes réutilisables qu'un projet importe pour ses besoins",
+      "clue": "Jackson ou Hibernate, tirée par un starter Spring Boot dans ton classpath",
       "alt": [
-        "Dépendance externe qui fournit des fonctions prêtes à l'emploi"
+        "Jar sans `main` partagé entre services Spring : on n'y fait pas de `repackage`"
       ],
       "fact": "Ajouter spring-boot-starter-web au POM importe les outils pour exposer des API REST."
     },
@@ -338,9 +338,9 @@
       "row": 7,
       "col": 2,
       "answer": "URI",
-      "clue": "Identifiant textuel d'une ressource, dont l'URL est un cas particulier",
+      "clue": "`___ComponentsBuilder` : classe Spring qui construit proprement une adresse",
       "alt": [
-        "Format standard qui désigne une ressource par un nom ou une adresse"
+        "`ResponseEntity.created(___.create(\"/chats/1\"))` : adresse de la ressource créée"
       ],
       "fact": "L'URL est une forme particulière de cet identifiant, avec un protocole."
     },
@@ -350,9 +350,9 @@
       "row": 7,
       "col": 4,
       "answer": "REST",
-      "clue": "Style d'API web où chaque ressource a une URL et où la méthode HTTP dit l'action.",
+      "clue": "`@___Controller` : chaque méthode Spring renvoie des données, pas une vue",
       "alt": [
-        "`GET`, `POST`, `PUT`, `DELETE` appliqués à des URL de ressources, comme `/chats`."
+        "`@___ControllerAdvice` : traite au même endroit les exceptions d'une API Spring"
       ],
       "fact": "Roy Fielding l'a défini dans sa thèse de doctorat, en 2000."
     },
@@ -362,9 +362,9 @@
       "row": 8,
       "col": 6,
       "answer": "MANAGE",
-      "clue": "Piloter et contrôler le cycle de vie d'une ressource ou d'un service",
+      "clue": "`___ment.endpoints.web.exposure.include` : ouvre Actuator sur le web",
       "alt": [
-        "Administrer le fonctionnement d'un service, via des points d'accès dédiés"
+        "`@___dResource` : expose un bean Spring en JMX"
       ],
       "fact": "Le module Actuator de Spring Boot expose des points de terminaison de surveillance."
     },
@@ -374,9 +374,9 @@
       "row": 8,
       "col": 8,
       "answer": "CLIENT",
-      "clue": "Programme qui envoie des requêtes à un autre programme",
+      "clue": "`Rest___` : interface fluide de Spring 6.1 pour appeler une autre API",
       "alt": [
-        "Partie qui demande une ressource à un service distant"
+        "`spring-boot-starter-oauth2-___` : pour se connecter via Google avec Spring"
       ],
       "fact": "Le navigateur et curl sont deux exemples d'outils qui envoient des requêtes HTTP."
     },
@@ -386,9 +386,9 @@
       "row": 10,
       "col": 1,
       "answer": "HEADER",
-      "clue": "En anglais : ligne comme `Content-Type: application/json`, placée avant le corps.",
+      "clue": "`@Request___(\"Authorization\")` : lit un en-tête dans un contrôleur Spring",
       "alt": [
-        "En anglais : la ligne `Authorization: Bearer abc` qui porte le jeton."
+        "`ResponseEntity.ok().___(\"X-Total\", \"42\")` : ajoute une ligne avant le corps"
       ],
       "fact": "Les noms ne sont pas sensibles à la casse : `content-type` vaut `Content-Type`."
     },
@@ -410,9 +410,9 @@
       "row": 11,
       "col": 10,
       "answer": "CONSUMER",
-      "clue": "Composant qui reçoit et traite les messages d'une file",
+      "clue": "`spring.kafka.___.group-id` : réglage Spring du côté qui lit les messages",
       "alt": [
-        "Partie d'un système qui lit les messages publiés par un producteur"
+        "`___Record<String, Order>` : ce que peut recevoir une méthode `@KafkaListener`"
       ],
       "fact": "Dans Kafka, chaque groupe de lecture suit sa propre progression dans le topic."
     },
@@ -422,9 +422,9 @@
       "row": 13,
       "col": 5,
       "answer": "SERVER",
-      "clue": "Machine ou programme qui répond aux requêtes des autres programmes",
+      "clue": "`___.port=9090` : préfixe des réglages du Tomcat embarqué par Spring Boot",
       "alt": [
-        "Logiciel qui écoute un port et traite les demandes entrantes"
+        "`___.servlet.context-path` : préfixe toutes les URL de ton application Spring"
       ],
       "fact": "Spring Boot embarque par défaut Tomcat, un moteur qui écoute sur le port 8080."
     },
@@ -434,9 +434,9 @@
       "row": 15,
       "col": 12,
       "answer": "LIVE",
-      "clue": "Mot qui qualifie un rechargement du navigateur, sans relancer le serveur",
+      "clue": "`spring.devtools.___reload.enabled` : rafraîchit le navigateur après un changement",
       "alt": [
-        "Qualifie une fonction de rechargement immédiat, activée dans DevTools"
+        "DevTools : le serveur `___Reload` écoute sur le port 35729"
       ],
       "fact": "Spring Boot DevTools inclut un serveur de rechargement qui rafraîchit le navigateur."
     }

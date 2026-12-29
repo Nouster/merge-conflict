@@ -2,7 +2,7 @@
 mot: STAGING
 titre: "Staging"
 niveau: 1
-voir_aussi: [SSH, APACHE, HEALTH]
+voir_aussi: [SSH, APACHE]
 docs:
   - titre: "GitHub Docs – Staging"
     url: https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments

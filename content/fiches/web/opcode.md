@@ -2,7 +2,7 @@
 mot: OPCODE
 titre: "OPCODE : type de trame WebSocket"
 niveau: 3
-voir_aussi: [FRAME, DATAGRAM]
+voir_aussi: []
 docs:
   - titre: "MDN – Écrire des serveurs WebSocket"
     url: https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API

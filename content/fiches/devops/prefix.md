@@ -2,7 +2,7 @@
 mot: PREFIX
 titre: "Préfixe de variable"
 niveau: 2
-voir_aussi: [ADMIN, PROPERTIES, EPHEMERAL]
+voir_aussi: [ADMIN, EPHEMERAL]
 docs:
   - titre: "vite.dev – Préfixe de variable"
     url: https://vite.dev/guide/build

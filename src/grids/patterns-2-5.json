@@ -14,20 +14,20 @@
     "fact": "Un refactoring de Fowler remplace ainsi l'accès direct à une variable par des méthodes.",
     "cells": [
       [
-        9,
+        13,
         9
       ],
       [
-        1,
-        5
+        4,
+        1
       ],
       [
         18,
         4
       ],
       [
-        15,
-        11
+        3,
+        12
       ],
       [
         11,
@@ -35,27 +35,27 @@
       ],
       [
         0,
-        12
+        3
       ],
       [
-        8,
-        4
+        5,
+        6
       ],
       [
         13,
         5
       ],
       [
-        2,
+        18,
+        9
+      ],
+      [
+        15,
         0
       ],
       [
-        4,
+        7,
         10
-      ],
-      [
-        13,
-        0
       ]
     ]
   },
@@ -87,18 +87,6 @@
     {
       "number": 9,
       "dir": "across",
-      "row": 2,
-      "col": 10,
-      "answer": "ARG",
-      "clue": "Abréviation de la valeur passée à un appel, opposée au paramètre.",
-      "alt": [
-        "`String[] ___s` : les valeurs de la ligne de commande."
-      ],
-      "fact": "Le paramètre est déclaré, l'argument est passé."
-    },
-    {
-      "number": 10,
-      "dir": "across",
       "row": 3,
       "col": 5,
       "answer": "MESH",
@@ -109,7 +97,7 @@
       "fact": "Les proxys s'appellent des sidecars."
     },
     {
-      "number": 12,
+      "number": 10,
       "dir": "across",
       "row": 5,
       "col": 5,
@@ -121,115 +109,103 @@
       "fact": "Le nom honore le logicien Haskell Curry."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "across",
       "row": 6,
       "col": 0,
-      "answer": "HOME",
-      "clue": "Répertoire personnel d'un utilisateur, ou page d'arrivée, en anglais.",
+      "answer": "KEEP",
+      "clue": "« ___ It Simple » : la solution la plus simple qui marche.",
       "alt": [
-        "`System.getProperty(\"user.___\")`"
+        "Premier mot du sigle KISS, qui met en garde contre la complication inutile."
       ],
-      "fact": "Sous Unix, une variable d'environnement porte ce nom."
+      "fact": "On attribue ce sigle à Kelly Johnson, ingénieur en aéronautique chez Lockheed."
     },
     {
       "number": 14,
       "dir": "across",
       "row": 7,
-      "col": 6,
-      "answer": "CONTEXT",
-      "clue": "Objet qui délègue à sa stratégie ou à son état courant.",
+      "col": 8,
+      "answer": "THEME",
+      "clue": "Famille de styles d'interface cohérents, produite par une fabrique.",
       "alt": [
-        "`class ___ { private State state; }`"
+        "Clair ou sombre : chaque ___ a ses boutons."
       ],
-      "fact": "Le client parle à lui, pas aux états."
+      "fact": "Le patron Abstract Factory garantit la cohérence."
+    },
+    {
+      "number": 15,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "STEP",
+      "clue": "Dans Template Method, chaque « ___ » abstraite est remplie par une sous-classe.",
+      "alt": [
+        "`parse()` enchaîne `open`, `read`, `close` : chacun est un ___ de l'algorithme."
+      ],
+      "fact": "La méthode patron fixe l'ordre : les sous-classes ne changent que le contenu."
     },
     {
       "number": 16,
       "dir": "across",
       "row": 8,
-      "col": 0,
-      "answer": "VIRTUAL",
-      "clue": "En anglais : qualifie le proxy qui ne crée l'objet coûteux qu'au premier usage.",
+      "col": 5,
+      "answer": "DRY",
+      "clue": "Sigle : chaque règle métier n'a qu'une représentation dans le code.",
       "alt": [
-        "« ___ proxy » : une image chargée quand on l'affiche."
+        "Corriger un calcul à quatre endroits trahit l'oubli de ce principe en 3 lettres."
       ],
-      "fact": "Les threads légers de Java 21 portent aussi cet adjectif."
+      "fact": "Il vise la connaissance dupliquée : deux codes identiques par hasard peuvent rester séparés."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "across",
       "row": 10,
       "col": 0,
       "answer": "SESSION",
-      "clue": "Suite d'échanges d'un utilisateur, gardée côté serveur.",
+      "clue": "« Open ___ in View » : anti-patron Hibernate qui garde la base ouverte au rendu.",
       "alt": [
-        "`request.get___()`"
+        "« Sticky ___ » : le load balancer renvoie l'utilisateur au même serveur."
       ],
       "fact": "HTTP seul n'a pas de mémoire."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "across",
       "row": 10,
       "col": 9,
-      "answer": "MOCK",
-      "clue": "Faux objet qui vérifie les appels qu'il reçoit.",
+      "answer": "LOCK",
+      "clue": "Verrou que deux threads se disputent pour accéder à une donnée, en anglais.",
       "alt": [
-        "`verify(___).send(\"ok\");`"
+        "`private final Object ___ = new Object();` puis `synchronized (___)`."
       ],
-      "fact": "Un stub répond, un simulacre vérifie."
+      "fact": "Deux threads qui prennent deux verrous dans l'ordre inverse peuvent s'interbloquer."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "across",
       "row": 11,
-      "col": 6,
-      "answer": "EDGE",
-      "clue": "Serveur proche de l'utilisateur qui exécute du code avant l'origine.",
+      "col": 7,
+      "answer": "DAO",
+      "clue": "Sigle : objet qui isole le SQL d'une table derrière `find`, `insert`, `delete`.",
       "alt": [
-        "« ___ computing »"
+        "`UserDao` : ce suffixe de 3 lettres annonce l'objet d'accès aux données."
       ],
-      "fact": "Les CDN y mettent le cache."
+      "fact": "Un Repository lui ressemble, mais parle le langage du métier plutôt que celui des tables."
     },
     {
       "number": 23,
       "dir": "across",
-      "row": 12,
-      "col": 10,
-      "answer": "ALL",
-      "clue": "`CompletableFuture.___Of(a, b).join()`",
-      "alt": [
-        "`___Of` attend que chaque tâche soit finie."
-      ],
-      "fact": "`anyOf`, lui, n'en attend qu'un seul."
-    },
-    {
-      "number": 24,
-      "dir": "across",
       "row": 13,
       "col": 2,
       "answer": "CALLABLE",
-      "clue": "Tâche qui renvoie un résultat et peut lever une exception, en Java.",
+      "clue": "Commande qui renvoie un résultat, là où `Runnable` ne rend rien.",
       "alt": [
-        "`___<Integer> task = () -> { Thread.sleep(10); return 42; };`"
+        "`Future<Integer> f = pool.submit(task);` : `task` est une Commande de type ___."
       ],
       "fact": "`Runnable`, lui, ne renvoie rien."
     },
     {
-      "number": 26,
-      "dir": "across",
-      "row": 14,
-      "col": 10,
-      "answer": "LET",
-      "clue": "`___ total = 0;` en JavaScript : portée limitée au bloc.",
-      "alt": [
-        "`for (___ i = 0; i < n; i++)`"
-      ],
-      "fact": "`const`, lui, interdit la réaffectation."
-    },
-    {
-      "number": 27,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 0,
@@ -241,7 +217,7 @@
       "fact": "Il limite la fraîcheur perdue."
     },
     {
-      "number": 28,
+      "number": 26,
       "dir": "across",
       "row": 16,
       "col": 5,
@@ -253,19 +229,7 @@
       "fact": "La liaison bidirectionnelle peut créer des boucles."
     },
     {
-      "number": 29,
-      "dir": "across",
-      "row": 17,
-      "col": 0,
-      "answer": "ROT",
-      "clue": "« Software ___ » : un code qui se dégrade alors que son environnement change.",
-      "alt": [
-        "« Bit ___ » désigne aussi ce vieillissement."
-      ],
-      "fact": "Un code non exécuté pourrit vite."
-    },
-    {
-      "number": 30,
+      "number": 27,
       "dir": "across",
       "row": 18,
       "col": 4,
@@ -329,42 +293,66 @@
       "dir": "down",
       "row": 0,
       "col": 12,
-      "answer": "SEGREGATE",
-      "clue": "Verbe anglais du « I » de SOLID : préférer de petites interfaces ciblées.",
+      "answer": "STRANGLE",
+      "clue": "Remplacer peu à peu un ancien système en détournant ses appels vers le neuf.",
       "alt": [
-        "ISP : mieux vaut « ___ » une grosse interface en plusieurs petites."
+        "« ___ the monolith » : une façade détourne les fonctions une à une vers le neuf."
       ],
-      "fact": "Un client ne doit pas dépendre de méthodes inutiles."
+      "fact": "Martin Fowler a tiré ce nom de figuiers australiens qui enveloppent leur arbre hôte."
     },
     {
       "number": 8,
       "dir": "down",
       "row": 2,
       "col": 1,
-      "answer": "COMPOSITE",
-      "clue": "Patron qui traite un objet seul et un groupe de la même façon.",
+      "answer": "CONTEXT",
+      "clue": "Objet qui délègue à sa stratégie ou à son état courant.",
       "alt": [
-        "`Folder` et `File` partagent `size()`."
+        "`class ___ { private State state; }`"
       ],
-      "fact": "Les arbres de composants d'interface l'utilisent."
+      "fact": "Le client parle à lui, pas aux états."
     },
     {
       "number": 11,
       "dir": "down",
       "row": 5,
-      "col": 3,
-      "answer": "TEST",
-      "clue": "Code qui vérifie un comportement attendu.",
+      "col": 8,
+      "answer": "ROT",
+      "clue": "« Software ___ » : un code qui se dégrade alors que son environnement change.",
       "alt": [
-        "`@___ void addsTwoNumbers()`"
+        "« Bit ___ » désigne aussi ce vieillissement."
       ],
-      "fact": "Il sert aussi de filet pour refactoriser."
+      "fact": "Un code non exécuté pourrit vite."
     },
     {
-      "number": 14,
+      "number": 13,
       "dir": "down",
-      "row": 7,
-      "col": 6,
+      "row": 6,
+      "col": 3,
+      "answer": "PIPES",
+      "clue": "« ___ and Filters » : une chaîne d'étapes indépendantes reliées par des canaux.",
+      "alt": [
+        "Lire, filtrer, convertir, écrire : chaque maillon relié au suivant par des ___."
+      ],
+      "fact": "Chaque étape peut être testée, remplacée ou multipliée sans toucher aux autres."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 8,
+      "col": 5,
+      "answer": "DTO",
+      "clue": "Sigle : objet sans règle métier qui transporte des données entre client et serveur.",
+      "alt": [
+        "`record UserResponse(String name)` renvoyé par l'API à la place de l'entité."
+      ],
+      "fact": "Renvoyer l'entité directement risque d'exposer des champs sensibles."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 9,
+      "col": 9,
       "answer": "CLONE",
       "clue": "Produire un double d'un objet existant, en anglais.",
       "alt": [
@@ -373,19 +361,7 @@
       "fact": "La méthode héritée d'`Object` est réputée piégeuse en Java."
     },
     {
-      "number": 15,
-      "dir": "down",
-      "row": 7,
-      "col": 9,
-      "answer": "THEME",
-      "clue": "Famille de styles d'interface cohérents, produite par une fabrique.",
-      "alt": [
-        "Clair ou sombre : chaque ___ a ses boutons."
-      ],
-      "fact": "Le patron Abstract Factory garantit la cohérence."
-    },
-    {
-      "number": 17,
+      "number": 18,
       "dir": "down",
       "row": 10,
       "col": 0,
@@ -397,7 +373,7 @@
       "fact": "Reselect les mémorise pour éviter les recalculs."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "down",
       "row": 10,
       "col": 2,
@@ -409,7 +385,7 @@
       "fact": "Fowler nomme ce smell « speculative generality »."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "down",
       "row": 10,
       "col": 11,
@@ -433,14 +409,14 @@
       "fact": "Le terme vient des interrupteurs électriques."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 5,
       "answer": "LAMBDA",
-      "clue": "Fonction anonyme écrite en une expression.",
+      "clue": "Elle remplace une classe Strategy à une seule méthode, sans lui donner de nom.",
       "alt": [
-        "`x -> x * 2`"
+        "`sort(list, (a, b) -> a.age() - b.age());` : ici la Strategy est une ___."
       ],
       "fact": "Java 8 les a introduites."
     }

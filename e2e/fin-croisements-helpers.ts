@@ -56,8 +56,8 @@ export function closeOutTests() {
     const g = loadGrid("poo", 1);
     await open(page, g);
     await guessMystery(page, g.mystery.answer);
-    // MODEL faux et ADD juste, tapés sans commit ; le dernier mot commité remplit la grille
-    const [model, add] = ["MODEL", "ADD"].map((a) => g.words.find((w) => w.answer === a)!);
+    // CHILD faux et ADD juste, tapés sans commit ; le dernier mot commité remplit la grille
+    const [model, add] = ["CHILD", "ADD"].map((a) => g.words.find((w) => w.answer === a)!);
     const rest = playable(g).filter((w) => w !== model && w !== add);
     for (const w of rest.slice(0, -1)) await solveWord(page, g, w);
     const free = (w: typeof add) => page.locator(".cell").evaluateAll((els, keys) => els.filter((e) => keys.includes(`${(e as HTMLElement).dataset.r},${(e as HTMLElement).dataset.c}`) && !e.classList.contains("locked")).length, [...w.answer].map((_, k) => (w.dir === "across" ? `${w.row},${w.col + k}` : `${w.row + k},${w.col}`)));

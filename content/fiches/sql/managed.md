@@ -2,7 +2,7 @@
 mot: MANAGED
 titre: MANAGED (base managée)
 niveau: 3
-voir_aussi: [PITR, MIGRATION, OUTAGE]
+voir_aussi: [PITR, MIGRATION]
 docs:
   - titre: Amazon RDS – Guide de l'utilisateur
     url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html

@@ -18,72 +18,96 @@
         1
       ],
       [
-        11,
+        0,
+        10
+      ],
+      [
+        12,
         12
       ],
       [
-        1,
-        1
-      ],
-      [
         5,
-        8
-      ],
-      [
-        10,
         3
       ],
       [
-        14,
-        8
+        15,
+        6
       ],
       [
-        6,
-        2
+        8,
+        9
       ],
       [
-        14,
-        2
+        12,
+        3
       ],
       [
         17,
-        4
+        11
       ],
       [
-        2,
-        9
+        4,
+        8
+      ],
+      [
+        3,
+        5
       ]
     ]
   },
   "words": [
     {
-      "number": 4,
+      "number": 2,
       "dir": "across",
       "row": 0,
-      "col": 7,
-      "answer": "COLLAB",
-      "clue": "Travail à plusieurs sur le même code (forme courte, en anglais).",
+      "col": 5,
+      "answer": "MONOREPO",
+      "clue": "Un seul dépôt Git qui héberge plusieurs projets ou services d'une équipe.",
       "alt": [
-        "Travail à plusieurs, en abrégé : une ___."
+        "À l'opposé d'un dépôt par service : un commit peut modifier l'API et le client ensemble."
       ],
-      "fact": "Une bonne description de pull request facilite la relecture à plusieurs."
+      "fact": "`git sparse-checkout` permet de n'extraire que quelques dossiers d'un très gros dépôt."
     },
     {
-      "number": 7,
+      "number": 5,
       "dir": "across",
       "row": 1,
       "col": 0,
-      "answer": "ORIGIN",
-      "clue": "Nom habituel du serveur d'où l'on a cloné le projet.",
+      "answer": "REMOTE",
+      "clue": "Se dit du dépôt hébergé ailleurs, sur GitHub ou GitLab, avec lequel on échange.",
       "alt": [
-        "`git push ___ main`"
+        "`origin` désigne en général ce dépôt."
       ],
-      "fact": "Ce n'est qu'une convention : on peut le renommer."
+      "fact": "Ta copie locale ne se met à jour que si tu récupères ses changements."
     },
     {
-      "number": 8,
+      "number": 6,
       "dir": "across",
-      "row": 3,
+      "row": 2,
+      "col": 8,
+      "answer": "INDEX",
+      "clue": "Autre nom de la zone de préparation que remplit `git add`.",
+      "alt": [
+        "Fichier binaire de `.git` qui liste le contenu du prochain commit."
+      ],
+      "fact": "C'est pour cela que la commande de diff accepte `--cached` comme `--staged`."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "PIPELINE",
+      "clue": "Enchaînement automatique d'étapes après un push, sur GitLab.",
+      "alt": [
+        "Ses étapes : construire, tester, déployer."
+      ],
+      "fact": "Il se décrit dans le fichier `.gitlab-ci.yml`."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 6,
       "col": 0,
       "answer": "CHECKOUT",
       "clue": "Ancienne commande à tout faire : changer de branche ou restaurer un fichier.",
@@ -93,67 +117,43 @@
       "fact": "Git 2.23 l'a scindée en `switch` et `restore`."
     },
     {
-      "number": 9,
-      "dir": "across",
-      "row": 5,
-      "col": 6,
-      "answer": "HISTORY",
-      "clue": "Suite des commits d'un projet, chacun relié à son parent.",
-      "alt": [
-        "`git log` l'affiche, du plus récent au plus ancien."
-      ],
-      "fact": "Avec Git, chaque clone l'a en entier : il sert aussi de sauvegarde."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 7,
-      "col": 1,
-      "answer": "HEAD",
-      "clue": "Repère qui désigne le commit sur lequel tu te trouves.",
-      "alt": [
-        "« detached ___ » : on ne pointe plus sur une branche."
-      ],
-      "fact": "C'est un petit fichier dans `.git`, au nom écrit en majuscules."
-    },
-    {
-      "number": 13,
+      "number": 14,
       "dir": "across",
       "row": 8,
-      "col": 5,
-      "answer": "WORKFLOW",
-      "clue": "Automatisation décrite en YAML, rangée dans `.github/`.",
+      "col": 7,
+      "answer": "REOPEN",
+      "clue": "Rouvrir un ticket fermé (mot anglais).",
       "alt": [
-        "Le fichier qui liste les jobs à exécuter."
+        "`gh issue ___ 12`"
       ],
-      "fact": "GitHub Actions peut le lancer à chaque push."
+      "fact": "Un ticket fermé par erreur n'est jamais perdu."
     },
     {
       "number": 15,
       "dir": "across",
-      "row": 10,
-      "col": 0,
-      "answer": "SPRINT",
-      "clue": "Période courte et fixe pendant laquelle l'équipe livre des tickets.",
+      "row": 9,
+      "col": 3,
+      "answer": "SHA",
+      "clue": "`git log` en affiche un de 40 caractères pour chaque commit : c'est son identifiant.",
       "alt": [
-        "Deux semaines, souvent, dans la méthode Scrum."
+        "Famille d'algorithmes de hachage, en version 1 par défaut, qui nomme les objets Git."
       ],
-      "fact": "GitHub Projects les gère avec des « iterations »."
+      "fact": "Git sait aussi créer des dépôts en SHA-256, mais ils restent peu pris en charge par les forges."
     },
     {
       "number": 17,
       "dir": "across",
       "row": 11,
       "col": 8,
-      "answer": "MERGE",
-      "clue": "Commande qui rapatrie les commits d'une autre branche dans la tienne.",
+      "answer": "RESET",
+      "clue": "Commande qui replace la branche sur un commit antérieur.",
       "alt": [
-        "`git ___ --no-ff` force la création d'un commit qui réunit deux branches."
+        "`git ___ --soft HEAD~1` : défaire le dernier commit sans rien perdre."
       ],
-      "fact": "Si la cible n'a pas bougé, Git avance juste son pointeur (fast-forward)."
+      "fact": "`--soft` garde les changements préparés, `--hard` les supprime."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "across",
       "row": 12,
       "col": 0,
@@ -181,12 +181,12 @@
       "dir": "across",
       "row": 14,
       "col": 7,
-      "answer": "NODE",
-      "clue": "Environnement qui exécute du JavaScript hors du navigateur.",
+      "answer": "INIT",
+      "clue": "Commande qui fait d'un dossier existant un dépôt, en y créant `.git`.",
       "alt": [
-        "`actions/setup-___` l'installe sur un runner."
+        "Première commande d'un projet neuf, avant tout `git add`."
       ],
-      "fact": "Son nom complet s'écrit avec « .js »."
+      "fact": "Relancer cette commande dans un dépôt existant ne détruit ni l'historique ni la configuration."
     },
     {
       "number": 25,
@@ -217,12 +217,12 @@
       "dir": "across",
       "row": 17,
       "col": 7,
-      "answer": "RESET",
-      "clue": "Commande qui replace la branche sur un commit antérieur.",
+      "answer": "ORIGIN",
+      "clue": "Nom habituel du serveur d'où l'on a cloné le projet.",
       "alt": [
-        "`git ___ --soft HEAD~1` : défaire le dernier commit sans rien perdre."
+        "`git push ___ main`"
       ],
-      "fact": "`--soft` garde les changements préparés, `--hard` les supprime."
+      "fact": "Ce n'est qu'une convention : on peut le renommer."
     },
     {
       "number": 28,
@@ -241,108 +241,96 @@
       "dir": "down",
       "row": 0,
       "col": 0,
+      "answer": "TRAFFIC",
+      "clue": "Page des Insights GitHub qui compte les visites et les clones d'un dépôt.",
+      "alt": [
+        "Rapport GitHub montrant d'où viennent les visiteurs de ton dépôt."
+      ],
+      "fact": "GitHub ne garde que les 14 derniers jours de ces chiffres : au-delà, il faut les archiver."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "MERGE",
+      "clue": "Commande qui rapatrie les commits d'une autre branche dans la tienne.",
+      "alt": [
+        "`git ___ --no-ff` force la création d'un commit qui réunit deux branches."
+      ],
+      "fact": "Si la cible n'a pas bougé, Git avance juste son pointeur (fast-forward)."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "answer": "RUNNER",
+      "clue": "Machine qui exécute les jobs d'un workflow.",
+      "alt": [
+        "`runs-on: ubuntu-latest` choisit lequel."
+      ],
+      "fact": "On peut héberger le sien au lieu d'utiliser ceux de GitHub."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 11,
+      "answer": "PEEL",
+      "clue": "Suivre un tag annoté jusqu'au commit qu'il désigne : en anglais, l'« éplucher ».",
+      "alt": [
+        "`git rev-parse v1.0^{}` fait cela : retirer l'enveloppe du tag pour atteindre le commit."
+      ],
+      "fact": "Dans la sortie de `git ls-remote`, la ligne finissant par `^{}` donne le commit visé par le tag."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "DISCUSSION",
+      "clue": "Forum d'un dépôt GitHub, pour questions et idées qui ne sont pas des tâches.",
+      "alt": [
+        "Fil GitHub où une réponse peut être marquée comme solution, contrairement à une issue."
+      ],
+      "fact": "Une issue qui n'est qu'une question peut être convertie en ce type de fil."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "HISTORY",
+      "clue": "Suite des commits d'un projet, chacun relié à son parent.",
+      "alt": [
+        "`git log` l'affiche, du plus récent au plus ancien."
+      ],
+      "fact": "Avec Git, chaque clone l'a en entier : il sert aussi de sauvegarde."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 5,
+      "col": 11,
+      "answer": "RELEASE",
+      "clue": "Version publiée d'un logiciel, avec ses notes.",
+      "alt": [
+        "`gh ___ create v1.0.0`"
+      ],
+      "fact": "Sur GitHub, elle s'appuie sur un tag Git."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 9,
       "answer": "FORCE",
       "clue": "Option `--___` d'un push : écrase la version du serveur.",
       "alt": [
         "`git push --___` : remplacer l'historique du serveur, avec précaution."
       ],
       "fact": "`--force-with-lease` refuse si quelqu'un d'autre a poussé entre-temps."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 2,
-      "answer": "PIPELINE",
-      "clue": "Enchaînement automatique d'étapes après un push, sur GitLab.",
-      "alt": [
-        "Ses étapes : construire, tester, déployer."
-      ],
-      "fact": "Il se décrit dans le fichier `.gitlab-ci.yml`."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 0,
-      "col": 5,
-      "answer": "INBOX",
-      "clue": "Page GitHub qui regroupe toutes tes notifications (mot anglais).",
-      "alt": [
-        "La « boîte de réception » en anglais."
-      ],
-      "fact": "On peut y marquer une notification comme lue ou l'archiver."
-    },
-    {
-      "number": 4,
-      "dir": "down",
-      "row": 0,
-      "col": 7,
-      "answer": "CONTAINER",
-      "clue": "Boîte isolée qui contient un programme et ses dépendances.",
-      "alt": [
-        "Un job peut tourner dedans : clé `___:` du workflow."
-      ],
-      "fact": "Docker a popularisé cet emballage portable des applications."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 0,
-      "col": 9,
-      "answer": "LOGOUT",
-      "clue": "`gh auth ___` : se déconnecter.",
-      "alt": [
-        "Le contraire de la connexion, en anglais."
-      ],
-      "fact": "À faire sur une machine partagée."
-    },
-    {
-      "number": 6,
-      "dir": "down",
-      "row": 0,
-      "col": 11,
-      "answer": "AVATAR",
-      "clue": "Image qui représente un compte à côté de ses commits et commentaires.",
-      "alt": [
-        "La petite photo ronde de ton profil."
-      ],
-      "fact": "Sans photo, GitHub génère un motif géométrique unique."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 7,
-      "col": 1,
-      "answer": "HELP",
-      "clue": "`git ___ commit` : ouvre le manuel d'une autre commande.",
-      "alt": [
-        "`git commit --___` : ouvre le manuel de la commande, avec toutes ses options."
-      ],
-      "fact": "`git help -a` liste toutes les commandes disponibles."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 7,
-      "col": 3,
-      "answer": "ACTION",
-      "clue": "Brique réutilisable de GitHub, appelée avec `uses:` dans un job.",
-      "alt": [
-        "`uses: docker/login-___@v3` en est une."
-      ],
-      "fact": "Le Marketplace GitHub en propose des milliers, à choisir avec prudence."
-    },
-    {
-      "number": 12,
-      "dir": "down",
-      "row": 7,
-      "col": 11,
-      "answer": "JOB",
-      "clue": "Ensemble d'étapes d'un workflow exécuté sur une même machine.",
-      "alt": [
-        "Sous `jobs:`, chaque entrée en est un."
-      ],
-      "fact": "Par défaut, ils tournent en parallèle."
     },
     {
       "number": 13,
@@ -357,55 +345,43 @@
       "fact": "On peut choisir de ne suivre que les nouvelles versions publiées."
     },
     {
-      "number": 14,
-      "dir": "down",
-      "row": 8,
-      "col": 9,
-      "answer": "FILE",
-      "clue": "Mot anglais pour « fichier ».",
-      "alt": [
-        "`git add <___>` : on désigne ce qu'on prépare."
-      ],
-      "fact": "Git suit les contenus, pas les dossiers vides."
-    },
-    {
-      "number": 15,
+      "number": 16,
       "dir": "down",
       "row": 10,
       "col": 0,
       "answer": "SUBSCRIBE",
-      "clue": "S'abonner à un fil pour recevoir ses nouveautés (mot anglais).",
+      "clue": "Bouton dans la marge d'une issue GitHub : recevoir ses prochains commentaires.",
       "alt": [
-        "Le bouton à côté d'une issue pour être prévenu."
+        "Sur GitLab, la commande rapide `/___` sert à suivre une merge request."
       ],
       "fact": "Commenter un fil abonne automatiquement."
-    },
-    {
-      "number": 16,
-      "dir": "down",
-      "row": 10,
-      "col": 12,
-      "answer": "REMOTE",
-      "clue": "Se dit du dépôt hébergé ailleurs, sur GitHub ou GitLab, avec lequel on échange.",
-      "alt": [
-        "`origin` désigne en général ce dépôt."
-      ],
-      "fact": "Ta copie locale ne se met à jour que si tu récupères ses changements."
     },
     {
       "number": 18,
       "dir": "down",
       "row": 11,
       "col": 10,
-      "answer": "RELEASE",
-      "clue": "Version publiée d'un logiciel, avec ses notes.",
+      "answer": "SETTINGS",
+      "clue": "Onglet GitHub où l'on renomme, protège ou supprime un dépôt.",
       "alt": [
-        "`gh ___ create v1.0.0`"
+        "Sur GitHub, page où l'on gère les collaborateurs, les secrets et les webhooks."
       ],
-      "fact": "Sur GitHub, elle s'appuie sur un tag Git."
+      "fact": "La suppression d'un dépôt se cache tout en bas, dans la « Danger Zone »."
     },
     {
-      "number": 20,
+      "number": 19,
+      "dir": "down",
+      "row": 11,
+      "col": 12,
+      "answer": "TRACKING",
+      "clue": "Branche locale `origin/main` : la copie suivie d'une branche distante.",
+      "alt": [
+        "Lien entre ta branche et l'amont qui permet à `git status` d'afficher « ahead »."
+      ],
+      "fact": "`git push -u` crée ce lien : ensuite `git pull` sait tout seul d'où tirer."
+    },
+    {
+      "number": 21,
       "dir": "down",
       "row": 12,
       "col": 2,
@@ -417,7 +393,7 @@
       "fact": "Pratique pour les longues commandes, à condition que l'équipe les connaisse aussi."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "down",
       "row": 12,
       "col": 4,
@@ -429,23 +405,23 @@
       "fact": "Le texte accepte le Markdown et les mentions."
     },
     {
-      "number": 22,
+      "number": 24,
       "dir": "down",
-      "row": 12,
+      "row": 14,
       "col": 7,
-      "answer": "RUNNER",
-      "clue": "Machine qui exécute les jobs d'un workflow.",
+      "answer": "INBOX",
+      "clue": "Page GitHub qui regroupe toutes tes notifications (mot anglais).",
       "alt": [
-        "`runs-on: ubuntu-latest` choisit lequel."
+        "La « boîte de réception » en anglais."
       ],
-      "fact": "On peut héberger le sien au lieu d'utiliser ceux de GitHub."
+      "fact": "On peut y marquer une notification comme lue ou l'archiver."
     }
   ],
   "lock": {
-    "word": 19,
+    "word": 1,
     "keys": [
-      0,
-      3
+      15,
+      16
     ]
   }
 }

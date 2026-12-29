@@ -206,9 +206,9 @@
       "row": 13,
       "col": 0,
       "answer": "ALERT",
-      "clue": "Seuil dépassé : PagerDuty réveille l'astreinte avec une ___ (mot anglais).",
+      "clue": "`___ FailedLoginsHigh firing` : la supervision signale une force brute.",
       "alt": [
-        "Prometheus : `___ FailedLoginsHigh firing` à 3 h du matin."
+        "« Dependabot ___ » : une dépendance du dépôt a une faille connue."
       ],
       "fact": "Une bonne alerte dit quoi faire ; sinon, ce n'est qu'un bruit de plus."
     },

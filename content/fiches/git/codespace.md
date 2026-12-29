@@ -2,7 +2,7 @@
 mot: "CODESPACE"
 titre: "GitHub Codespaces"
 niveau: 1
-voir_aussi: [CONTAINER, EDITOR]
+voir_aussi: []
 docs:
   - titre: "Documentation GitHub – GitHub Codespaces"
     url: https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces

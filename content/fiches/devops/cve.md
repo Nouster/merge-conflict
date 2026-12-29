@@ -2,7 +2,7 @@
 mot: CVE
 titre: "CVE"
 niveau: 2
-voir_aussi: [SYNC, LEADTIME, SONARQUBE]
+voir_aussi: [SYNC, LEADTIME]
 docs:
   - titre: "www.cve.org – CVE"
     url: https://www.cve.org/About/Overview

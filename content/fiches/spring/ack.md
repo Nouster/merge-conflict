@@ -2,7 +2,7 @@
 mot: ACK
 titre: "Acknowledgment"
 niveau: 3
-voir_aussi: ["PIPELINE", "CIRCUIT"]
+voir_aussi: ["CIRCUIT"]
 docs:
   - titre: "Spring Boot – Packaging"
     url: https://docs.spring.io/spring-boot/reference/packaging/index.html

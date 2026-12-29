@@ -114,9 +114,9 @@
       "row": 6,
       "col": 6,
       "answer": "STORY",
-      "clue": "CSF : `export const Vide: ___ = { args: { items: [] } };`",
+      "clue": "Storybook : `export const Vide: ___ = { args: { items: [] } };` à tester.",
       "alt": [
-        "« En tant que client, je veux payer » et ses `Given/When/Then` : une user ___."
+        "User ___ : ses critères `Given/When/Then` deviennent des tests d'acceptation."
       ],
       "fact": "Un exemple de composant écrit pour Storybook peut aussi servir de point de départ à un test."
     },
@@ -150,11 +150,11 @@
       "row": 12,
       "col": 1,
       "answer": "SANDBOX",
-      "clue": "`<iframe ___=\"allow-scripts\">` : attribut qui bride la page embarquée.",
+      "clue": "Environnement isolé d'un prestataire de paiement, pour tester sans argent réel.",
       "alt": [
-        "`chromium.launch({ args: ['--no-___'] })` : réglage risqué vu en CI Docker."
+        "`args: ['--no-___']` : réglage risqué pour lancer Chromium de test sous Docker."
       ],
-      "fact": "Ce mot désigne à l'origine le bac à sable où un enfant joue sans abîmer le reste du jardin."
+      "fact": "Les prestataires de paiement fournissent des numéros de carte réservés aux essais."
     },
     {
       "number": 24,
@@ -270,11 +270,11 @@
       "row": 0,
       "col": 11,
       "answer": "OFFSET",
-      "clue": "`SELECT * FROM t ORDER BY id LIMIT 10 ___ 20;`",
+      "clue": "`LIMIT 10 ___ 20` : la troisième page qu'un test de pagination doit obtenir.",
       "alt": [
-        "`kafka-consumer-groups --reset-___s --to-earliest` : rejouer les messages."
+        "`Clock.___(base, Duration.ofDays(1))` : avancer l'horloge d'un test."
       ],
-      "fact": "Une pagination par décalage saute ou répète des lignes si des données arrivent entre deux pages."
+      "fact": "`Clock.fixed` fige au contraire l'heure, pour des tests reproductibles."
     },
     {
       "number": 7,
@@ -354,9 +354,9 @@
       "row": 8,
       "col": 10,
       "answer": "SATURATION",
-      "clue": "SRE de Google, quatre signaux dorés : latency, traffic, errors et ___.",
+      "clue": "Test de charge : `Connection is not available` révèle la ___ du pool.",
       "alt": [
-        "`Connection is not available` sous charge : symptôme de ___ du pool."
+        "Signal doré SRE qu'un test de stress pousse à bout, avec latence et erreurs."
       ],
       "fact": "La latence grimpe souvent bien avant qu'une ressource soit occupée à cent pour cent."
     },
@@ -414,9 +414,9 @@
       "row": 16,
       "col": 0,
       "answer": "SUM",
-      "clue": "`IntStream.of(1, 2, 3).___()` renvoie `6`.",
+      "clue": "`assertEquals(6, IntStream.of(1, 2, 3).___());`",
       "alt": [
-        "`DoubleStream.of(0.1, 0.2).___()` : comparez le résultat avec une tolérance."
+        "`assert ___([0.1, 0.2]) == pytest.approx(0.3)`"
       ],
       "fact": "En virgule flottante, additionner les mêmes nombres dans un autre ordre peut changer le résultat."
     }

@@ -2,7 +2,7 @@
 mot: "DELIVERY"
 titre: "Livraison d'un webhook"
 niveau: 2
-voir_aussi: [PAYLOAD, ENDPOINT]
+voir_aussi: []
 docs:
   - titre: "Documentation GitHub – Livraison d'un webhook"
     url: https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/viewing-webhook-deliveries

@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "REACTIVE",
-    "clue": "Style non bloquant, fondé sur des flux de données et la contre-pression.",
+    "clue": "Style non bloquant de Spring WebFlux : `Mono`, `Flux` et contre-pression.",
     "fact": "Le Reactive Manifesto date de 2014 ; Project Reactor a donné Mono et Flux à Spring.",
     "cells": [
       [
@@ -54,9 +54,9 @@
       "row": 0,
       "col": 0,
       "answer": "AUDIT",
-      "clue": "Tu veux savoir qui a modifié une ligne et quand, sans coder le suivi à la main",
+      "clue": "`@EnableJpa___ing` : Spring note seul qui a modifié une ligne et quand",
       "alt": [
-        "Enregistrement automatique de la date et de l'auteur d'une création ou modification"
+        "`___ingEntityListener` : remplit `@CreatedDate` et `@LastModifiedDate`"
       ],
       "fact": "Spring Data remplit ces champs automatiquement à chaque sauvegarde."
     },
@@ -90,9 +90,9 @@
       "row": 3,
       "col": 7,
       "answer": "OFFSET",
-      "clue": "Ton consommateur relit tout le journal depuis le début après chaque redémarrage",
+      "clue": "`spring.kafka.consumer.auto-___-reset=earliest` : relit depuis le début",
       "alt": [
-        "Numéro de position d'un message dans une partition, en partant de zéro"
+        "`@Header(KafkaHeaders.___)` : position du message reçu dans sa partition"
       ],
       "fact": "Le consommateur enregistre sa position pour reprendre là où il s'était arrêté."
     },
@@ -174,9 +174,9 @@
       "row": 11,
       "col": 1,
       "answer": "PHANTOM",
-      "clue": "Ta transaction recompte les lignes, et une nouvelle apparaît entre les deux",
+      "clue": "`Isolation.SERIALIZABLE` de Spring évite les « ___ reads », lignes surgies",
       "alt": [
-        "Anomalie d'isolation : une requête voit de nouvelles lignes ajoutées ailleurs"
+        "Deux `count()` du même `@Transactional` diffèrent : c'est une « ___ read »"
       ],
       "fact": "Le niveau SERIALIZABLE protège de cette anomalie, au prix de plus de verrous."
     },
@@ -210,9 +210,9 @@
       "row": 15,
       "col": 0,
       "answer": "BATCH",
-      "clue": "Regrouper plusieurs insertions en un seul aller-retour vers la base.",
+      "clue": "`hibernate.jdbc.____size=50` : Spring JPA groupe les insertions",
       "alt": [
-        "`saveAll(liste)` avec une taille de groupe réglée : moins d'allers-retours."
+        "`spring-boot-starter-___` : des jobs Spring qui traitent les données par lots"
       ],
       "fact": "Avec une clé auto-incrémentée, Hibernate désactive ce groupement des insertions."
     },
@@ -258,9 +258,9 @@
       "row": 0,
       "col": 2,
       "answer": "DRAIN",
-      "clue": "Avant l'arrêt, il faut « vidanger » les requêtes en cours : quel mot anglais ?",
+      "clue": "Avec `server.shutdown=graceful` : finir les requêtes en cours sans en accepter d'autres",
       "alt": [
-        "Laisser finir les traitements en cours avant de fermer, sans en accepter de nouveaux"
+        "`timeout-per-shutdown-phase` borne cette vidange des requêtes par Spring"
       ],
       "fact": "Depuis Spring Boot 3.4, l'arrêt progressif (`server.shutdown=graceful`) est activé par défaut."
     },
@@ -270,11 +270,11 @@
       "row": 0,
       "col": 6,
       "answer": "MIN",
-      "clue": "Préfixe du nom d'un tas dont la racine est la plus petite valeur",
+      "clue": "`@___(18)` : Spring refuse un âge trop petit dans un DTO validé",
       "alt": [
-        "Ordre d'une file de priorité dont la tête est la plus petite valeur"
+        "`hikari.___imum-idle` : connexions que Spring garde au moins au repos"
       ],
-      "fact": "Un tas de priorité est souvent implémenté avec un simple tableau."
+      "fact": "Une file de priorité Java sert par défaut la plus petite valeur : on parle de tas min."
     },
     {
       "number": 4,
@@ -282,9 +282,9 @@
       "row": 0,
       "col": 12,
       "answer": "POSTGRES",
-      "clue": "Base relationnelle libre : `image: ___:16` dans un docker-compose.yml",
+      "clue": "`jdbc:___ql://db:5432/shop` : adresse de la base dans `application.yml`",
       "alt": [
-        "Base de données relationnelle libre, très utilisée avec Spring Data JPA"
+        "`image: ___:16` : base du `compose.yaml` que Spring Boot sait détecter"
       ],
       "fact": "Elle prend en charge le type JSONB, pratique pour des documents semi-structurés."
     },
@@ -318,9 +318,9 @@
       "row": 4,
       "col": 1,
       "answer": "OUTAGE",
-      "clue": "Interruption totale d'un service : ton appel échoue avec `ConnectException`",
+      "clue": "Panne totale d'un voisin que `@CircuitBreaker` aide ton service Spring à subir",
       "alt": [
-        "Interruption complète d'un service ou d'une dépendance, que le système doit encaisser"
+        "`ConnectException` sur chaque appel Spring : le service visé est en panne totale"
       ],
       "fact": "Un disjoncteur (circuit breaker) évite de rappeler inutilement un service en panne."
     },
@@ -354,9 +354,9 @@
       "row": 9,
       "col": 3,
       "answer": "ELASTIC",
-      "clue": "Moteur de recherche plein texte distribué, couplé à Kibana : `___search`",
+      "clue": "`spring-boot-starter-data-___search` : indexer et chercher du texte",
       "alt": [
-        "Ce moteur indexe des documents JSON ; son nom complet finit par « search »"
+        "`___searchOperations` : interface Spring Data qui interroge ce moteur"
       ],
       "fact": "Les données y sont rangées dans des index, eux-mêmes découpés en shards."
     },

@@ -138,9 +138,9 @@
       "row": 8,
       "col": 1,
       "answer": "HOTFIX",
-      "clue": "Correctif urgent livré en production, hors du rythme normal des versions.",
+      "clue": "Correctif urgent en production, à couvrir aussitôt d'un test de non-régression.",
       "alt": [
-        "Branche partie de la version en ligne ; un test de non-régression l'accompagne."
+        "Branche `___/1.2.1` : réparation pressée, testée puis livrée hors calendrier."
       ],
       "fact": "En Gitflow, il part de `main` puis revient aussi dans `develop`, sinon le bug réapparaît à la version suivante."
     },
@@ -186,9 +186,9 @@
       "row": 13,
       "col": 1,
       "answer": "ADAPTER",
-      "clue": "Patron qui enveloppe une bibliothèque tierce derrière votre interface, facile à doubler.",
+      "clue": "Enveloppe d'une bibliothèque tierce derrière votre interface, facile à doubler.",
       "alt": [
-        "En architecture hexagonale, il implémente un port ; les tests le remplacent par un faux."
+        "`InMemoryRepo___` : implémentation d'un port, écrite pour les tests."
       ],
       "fact": "Mockito conseille de ne pas mocker les types qu'on ne possède pas : on les enveloppe, puis on teste l'enveloppe en intégration."
     },
@@ -198,9 +198,9 @@
       "row": 14,
       "col": 7,
       "answer": "THREAD",
-      "clue": "Fil d'exécution : il partage la mémoire de son processus, contrairement à un fork.",
+      "clue": "Fil d'exécution que `jstack` montre avec sa pile quand un test reste bloqué.",
       "alt": [
-        "Dans une sortie `jstack`, chacun apparaît avec sa pile et son état (`BLOCKED`…)."
+        "JMeter : un « ___ Group » fixe le nombre d'utilisateurs virtuels."
       ],
       "fact": "`assertTimeoutPreemptively` exécute le code testé à part : un contexte lié à l'appelant, comme une transaction Spring, peut s'y perdre."
     },
@@ -222,9 +222,9 @@
       "row": 16,
       "col": 7,
       "answer": "PERIOD",
-      "clue": "Type `java.time` d'un écart en années, mois et jours, à la différence de `Duration`.",
+      "clue": "Écart en années, mois, jours (pas `Duration`) pour vieillir une date de test.",
       "alt": [
-        "`___.ofMonths(3)` : avancer la date d'un jeu de données d'essai."
+        "`today.minus(___.ofDays(30))` : dater en test un abonnement expiré."
       ],
       "fact": "Ajouter un mois au 31 janvier donne le dernier jour de février : un cas à tester."
     },
@@ -294,9 +294,9 @@
       "row": 2,
       "col": 0,
       "answer": "COLUMN",
-      "clue": "Annotation JPA `@___(nullable = false)` sur le champ d'une entité.",
+      "clue": "Dans `@CsvSource`, ce que la virgule sépare ; chacune nourrit un paramètre.",
       "alt": [
-        "Dans `@CsvSource`, ce que la virgule sépare ; chacune nourrit un paramètre."
+        "`@___(nullable = false)` : contrainte qu'un test `@DataJpaTest` peut vérifier."
       ],
       "fact": "Avec Hibernate, `nullable = false` agit sur le schéma généré : un schéma écrit à la main doit le redire."
     },
@@ -318,9 +318,9 @@
       "row": 6,
       "col": 6,
       "answer": "MAX",
-      "clue": "`Math.___(3, 7)` rend 7.",
+      "clue": "`SELECT ___(id) FROM users` : retrouver le plus grand identifiant semé par un test.",
       "alt": [
-        "SQL : `SELECT ___(id) FROM users` rend le plus grand identifiant semé."
+        "`jest --___Workers=1` : les tests s'exécutent avec un seul processus de travail."
       ],
       "fact": "En Java, `Math.abs(Integer.MIN_VALUE)` reste négatif : les extrêmes méritent leurs propres tests."
     },
@@ -342,9 +342,9 @@
       "row": 8,
       "col": 1,
       "answer": "HEAP",
-      "clue": "Zone des objets Java : trop petite, la suite finit en `OutOfMemoryError`.",
+      "clue": "Mémoire des objets Java : saturée, la suite de tests finit en `OutOfMemoryError`.",
       "alt": [
-        "`-Xmx` fixe sa taille maximale ; à distinguer de la pile d'appels."
+        "`-XX:+___DumpOnOutOfMemoryError` : garder la mémoire d'un test planté."
       ],
       "fact": "Gradle lance les tests dans une JVM à part : c'est `maxHeapSize` de la tâche `test` qui règle sa mémoire."
     },

@@ -2,7 +2,7 @@
 mot: "POOL"
 titre: "Réserve de machines"
 niveau: 2
-voir_aussi: [RERUN, CANARY]
+voir_aussi: [RERUN]
 docs:
   - titre: "Documentation GitHub – Réserve de machines"
     url: https://docs.github.com/en/actions/concepts/runners/runner-groups

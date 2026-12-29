@@ -190,9 +190,9 @@
       "row": 14,
       "col": 0,
       "answer": "CURL",
-      "clue": "Outil en ligne de commande qui envoie des requêtes HTTP et affiche la réponse.",
+      "clue": "`local-exec` : `___ -f https://app/health` vérifie le service après l'apply.",
       "alt": [
-        "`___ -I https://example.com` : afficher seulement les en-têtes."
+        "Outil que le module `uri` d'Ansible évite d'appeler en `shell` pour une requête."
       ],
       "fact": "Sans `-f`, une réponse 404 ne le fait pas échouer : un piège dans les scripts."
     },
@@ -278,9 +278,9 @@
       "row": 0,
       "col": 7,
       "answer": "APTGET",
-      "clue": "Commande Debian aux deux mots liés par un tiret, préférée dans les scripts.",
+      "clue": "Commande à tiret qu'un `user_data` Debian lance avec `update` puis `install -y`.",
       "alt": [
-        "La commande à deux mots, avant `update` puis `install -y`, d'un Dockerfile Debian."
+        "Commande Debian à tiret d'un `provisioner`, pour installer nginx sans dialogue."
       ],
       "fact": "La sortie d'`apt` peut changer : pour les scripts, Debian conseille celle-ci."
     },
@@ -338,9 +338,9 @@
       "row": 5,
       "col": 8,
       "answer": "TTL",
-      "clue": "Durée pendant laquelle une réponse DNS peut rester en cache.",
+      "clue": "`___ = 300` dans un `aws_route53_record` : la durée de mise en cache.",
       "alt": [
-        "`___ = 300` dans un `aws_route53_record`."
+        "Dans `aws_dynamodb_table`, le bloc `___ {}` fait expirer les éléments."
       ],
       "fact": "La baisser avant une migration permet de basculer plus vite."
     },
@@ -350,9 +350,9 @@
       "row": 7,
       "col": 3,
       "answer": "YUM",
-      "clue": "Ancien gestionnaire de paquets de Red Hat, remplacé par DNF.",
+      "clue": "`ansible.builtin.___` : ancien module Red Hat, qui renvoie désormais vers `dnf`.",
       "alt": [
-        "`___ install httpd` sur un vieux serveur CentOS 7."
+        "`/etc/___.repos.d/` : Ansible y dépose les définitions de dépôts Red Hat."
       ],
       "fact": "Sur les versions récentes, la commande n'est souvent qu'un alias de `dnf`."
     },
@@ -362,9 +362,9 @@
       "row": 7,
       "col": 9,
       "answer": "ALPINE",
-      "clue": "Distribution Linux minuscule qui installe ses paquets avec `apk`.",
+      "clue": "`FROM ___:3` : petite base d'un conteneur d'outils Ansible, avec `apk`.",
       "alt": [
-        "`FROM ___:3` : l'image de base légère bien connue de Docker."
+        "`ansible_os_family == \"___\"` : hôte minuscule fondé sur musl."
       ],
       "fact": "Elle utilise musl et non glibc : certains binaires n'y tournent pas."
     },
@@ -410,9 +410,9 @@
       "row": 13,
       "col": 6,
       "answer": "CENTOS",
-      "clue": "Distribution communautaire et gratuite, longtemps copie conforme de RHEL.",
+      "clue": "`ansible_facts['distribution'] == \"___\"` : le dérivé de RHEL passé à Stream.",
       "alt": [
-        "`ansible_facts['distribution'] == \"___\"` : le dérivé de RHEL passé à « Stream »."
+        "`box = \"___/stream9\"` : image Vagrant proche de Red Hat."
       ],
       "fact": "Sa version Stream précède désormais RHEL au lieu de le suivre."
     },
@@ -422,9 +422,9 @@
       "row": 13,
       "col": 8,
       "answer": "UMASK",
-      "clue": "Réglage du shell qui retire des droits aux fichiers dès leur création.",
+      "clue": "`___: '0022'` sur la tâche `pip` : droits retirés aux fichiers qu'elle crée.",
       "alt": [
-        "`___ 022` : les nouveaux fichiers naissent en 644."
+        "`___ 022` en tête d'un script `user_data` : les fichiers naissent en 644."
       ],
       "fact": "Contrairement à `chmod`, il ne change rien aux fichiers déjà là."
     },

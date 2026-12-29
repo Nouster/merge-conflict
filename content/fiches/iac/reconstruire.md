@@ -2,7 +2,7 @@
 mot: RECONSTRUIRE
 titre: Reconstruire depuis le code
 niveau: 1
-voir_aussi: [SNOWFLAKE, BETAIL]
+voir_aussi: [BETAIL]
 docs:
   - titre: Documentation de Terraform – Qu'est-ce que l'infrastructure as code
     url: https://developer.hashicorp.com/terraform/intro

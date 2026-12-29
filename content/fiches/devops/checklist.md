@@ -2,7 +2,7 @@
 mot: CHECKLIST
 titre: "Checklist"
 niveau: 2
-voir_aussi: [DAEMON, HEALTH, NGINX]
+voir_aussi: [NGINX]
 docs:
   - titre: "Google SRE – Checklist"
     url: https://sre.google/sre-book/managing-incidents/

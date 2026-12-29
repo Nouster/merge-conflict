@@ -186,9 +186,9 @@
       "row": 13,
       "col": 7,
       "answer": "REGION",
-      "clue": "`aws rds\ncreate-db-instance-read-replica\n--source-___ eu-west-3`",
+      "clue": "`ALTER DATABASE app\n  PRIMARY ___ \"eu-west-1\";`",
       "alt": [
-        "`primary: eu-west-1\n# copie dans une autre ___`"
+        "`ALTER TABLE users\n  SET LOCALITY ___AL BY ROW;`"
       ],
       "fact": "Une copie lointaine protège d'une panne totale d'une zone géographique."
     },

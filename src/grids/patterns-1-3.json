@@ -14,44 +14,44 @@
     "fact": "On l'appelle aussi observateur : le sujet ne connaît de lui que son interface.",
     "cells": [
       [
-        3,
-        5
-      ],
-      [
-        13,
-        12
-      ],
-      [
-        2,
-        10
-      ],
-      [
         17,
-        0
-      ],
-      [
-        11,
-        2
-      ],
-      [
-        8,
-        9
+        11
       ],
       [
         1,
-        1
+        10
       ],
       [
         8,
         4
       ],
       [
-        15,
-        5
+        10,
+        12
       ],
       [
-        0,
-        8
+        2,
+        2
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        14,
+        9
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        8,
+        9
       ]
     ]
   },
@@ -71,41 +71,41 @@
     {
       "number": 5,
       "dir": "across",
-      "row": 2,
-      "col": 0,
-      "answer": "CATALOG",
-      "clue": "Recueil de patrons classés, chacun sous un nom, en anglais.",
+      "row": 1,
+      "col": 10,
+      "answer": "UML",
+      "clue": "Langage de modélisation par diagrammes, en 3 lettres.",
       "alt": [
-        "Le livre du GoF en est un, avec 23 entrées."
+        "Les losanges de composition appartiennent à sa notation."
       ],
-      "fact": "Martin Fowler en a aussi publié un pour les refactorings."
+      "fact": "Il est normalisé par l'OMG."
     },
     {
       "number": 6,
       "dir": "across",
-      "row": 3,
-      "col": 7,
-      "answer": "PUBLIC",
-      "clue": "Mot-clé Java : visible depuis tout le programme.",
+      "row": 2,
+      "col": 0,
+      "answer": "FACADE",
+      "clue": "Patron qui donne une seule porte d’entrée, simple, à un ensemble de classes complexes.",
       "alt": [
-        "`___ static void main(String[] args)`"
+        "`video.convert(f)` cache codecs, tampons et fichiers."
       ],
-      "fact": "Tout ce qui l'est devient un engagement envers les autres classes."
+      "fact": "Le mot vient de l'architecture : le mur propre qui cache la tuyauterie."
     },
     {
       "number": 8,
       "dir": "across",
       "row": 4,
-      "col": 1,
-      "answer": "REUSE",
-      "clue": "Utiliser à nouveau du code existant au lieu de le réécrire, en anglais.",
+      "col": 7,
+      "answer": "DESIGN",
+      "clue": "Activité qui décide de la structure d'un logiciel, en anglais.",
       "alt": [
-        "En anglais, « code ___ » : ce que permet une bibliothèque."
+        "« ___ patterns »"
       ],
-      "fact": "Réutiliser trop tôt couple des besoins qui n'ont rien en commun."
+      "fact": "Elle continue pendant tout le codage, pas seulement avant."
     },
     {
-      "number": 10,
+      "number": 9,
       "dir": "across",
       "row": 6,
       "col": 0,
@@ -117,43 +117,43 @@
       "fact": "L'expression a été popularisée par Kent Beck et Martin Fowler."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "across",
       "row": 6,
       "col": 6,
       "answer": "PATCH",
-      "clue": "Petite correction appliquée à du code existant, en anglais.",
+      "clue": "« Monkey ___ » : modifier une classe à l'exécution sans toucher à sa source.",
       "alt": [
-        "Un fichier de différences qu'on applique sur des sources."
+        "Rustine posée sur un symptôme, sans refactorer la cause (anglais)."
       ],
       "fact": "Le mot vient des morceaux de bande perforée qu'on insérait pour corriger un programme."
     },
     {
-      "number": 14,
+      "number": 13,
       "dir": "across",
       "row": 8,
       "col": 4,
       "answer": "BLUEPRINT",
-      "clue": "Plan détaillé dont on tire des objets, comme une classe, en anglais.",
+      "clue": "Plan dont une Factory tire des objets ; le Prototype, lui, clone un exemplaire (anglais).",
       "alt": [
-        "En architecture, le tirage bleu d'un bâtiment."
+        "`bird = model.clone()` : un modèle vivant remplace ce plan de construction (anglais)."
       ],
       "fact": "Le mot vient du procédé de copie qui donnait des plans bleus."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "across",
       "row": 9,
       "col": 0,
       "answer": "PART",
-      "clue": "Élément contenu dans un tout, en anglais.",
+      "clue": "Morceau que le Builder ajoute étape par étape au produit (anglais).",
       "alt": [
-        "« ___-whole hierarchy » : ce que modélise le composite."
+        "`car.add(new Wheel());` : la roue en est une, que le Builder assemble."
       ],
       "fact": "Le composite traite l'élément isolé et le groupe de la même façon."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "across",
       "row": 11,
       "col": 2,
@@ -165,14 +165,14 @@
       "fact": "Les filtres d'un serveur web fonctionnent souvent ainsi."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "across",
       "row": 11,
       "col": 8,
       "answer": "WHOLE",
-      "clue": "L'ensemble qui contient des parties, en anglais.",
+      "clue": "L'ensemble que le Composite traite comme chacun de ses éléments (anglais).",
       "alt": [
-        "En anglais, « as a ___ » signifie « dans son ensemble »."
+        "Dans un Composite, le dossier avec tout son contenu, vu comme une unité (anglais)."
       ],
       "fact": "En composition, les parties disparaissent avec lui."
     },
@@ -189,40 +189,40 @@
       "fact": "Des parties découplées se testent et se remplacent séparément."
     },
     {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 0,
+      "answer": "REDO",
+      "clue": "Après une annulation, la commande repasse de la pile annulée à la pile active.",
+      "alt": [
+        "Ctrl+Y : relancer `execute()` sur la commande que Ctrl+Z venait de défaire."
+      ],
+      "fact": "Dans la plupart des éditeurs, taper du neuf après une annulation vide la pile des commandes à refaire."
+    },
+    {
       "number": 25,
       "dir": "across",
       "row": 15,
-      "col": 0,
-      "answer": "FACADE",
-      "clue": "Patron qui donne une seule porte d’entrée, simple, à un ensemble de classes complexes.",
+      "col": 5,
+      "answer": "COHESION",
+      "clue": "Qualité d'une classe dont toutes les méthodes servent un même but.",
       "alt": [
-        "`video.convert(f)` cache codecs, tampons et fichiers."
+        "Une classe `Utils` mêle dates, e-mails et PDF : elle manque de ___."
       ],
-      "fact": "Le mot vient de l'architecture : le mur propre qui cache la tuyauterie."
-    },
-    {
-      "number": 26,
-      "dir": "across",
-      "row": 15,
-      "col": 7,
-      "answer": "DESIGN",
-      "clue": "Activité qui décide de la structure d'un logiciel, en anglais.",
-      "alt": [
-        "« ___ patterns »"
-      ],
-      "fact": "Elle continue pendant tout le codage, pas seulement avant."
+      "fact": "On résume souvent un bon découpage ainsi : forte à l'intérieur, couplage faible à l'extérieur."
     },
     {
       "number": 27,
       "dir": "across",
-      "row": 17,
-      "col": 0,
-      "answer": "SET",
-      "clue": "Collection Java sans doublons.",
+      "row": 16,
+      "col": 1,
+      "answer": "DEAD",
+      "clue": "« ___ code » : du code qui n'est jamais exécuté.",
       "alt": [
-        "`___.of(\"a\", \"a\")` lève une exception : doublon interdit."
+        "`return x; log(x);` : la seconde instruction est du code ___."
       ],
-      "fact": "Ajouter deux fois la même valeur ne change rien."
+      "fact": "Le gestionnaire de versions garde l'historique : on peut supprimer sans crainte."
     },
     {
       "number": 28,
@@ -230,9 +230,9 @@
       "row": 17,
       "col": 5,
       "answer": "RESPONSE",
-      "clue": "Ce que le serveur renvoie après avoir traité une demande, en anglais.",
+      "clue": "En mode synchrone, l'appelant l'attend avant de continuer (anglais).",
       "alt": [
-        "`res.status(200)` : `res` en est l'abréviation."
+        "`filter.apply(req, ___);` : chaque filtre peut la compléter au retour."
       ],
       "fact": "En HTTP, elle porte un code de statut."
     },
@@ -253,12 +253,12 @@
       "dir": "down",
       "row": 0,
       "col": 5,
-      "answer": "CLOSED",
-      "clue": "Le « O » de SOLID : ce qu'est un code éprouvé face aux retouches, en anglais.",
+      "answer": "CLEAN",
+      "clue": "« ___ Code » : des noms parlants et de petites fonctions, selon Robert C. Martin.",
       "alt": [
-        "« Open for extension, ___ for modification. »"
+        "L'opposé de « dirty », pour un code qu'un collègue comprend à la première lecture."
       ],
-      "fact": "On ajoute du comportement par de nouvelles classes, pas en retouchant l'existant."
+      "fact": "Un code se lit bien plus souvent qu'il ne s'écrit : c'est l'argument central du livre."
     },
     {
       "number": 3,
@@ -266,9 +266,9 @@
       "row": 0,
       "col": 8,
       "answer": "REQUEST",
-      "clue": "Demande envoyée par un client à un serveur, en anglais.",
+      "clue": "Ce que la Commande transforme en objet, pour le mettre en file ou l'annuler (anglais).",
       "alt": [
-        "`HttpServlet___ req`"
+        "`void handle(___ r) { next.handle(r); }` : elle parcourt la chaîne."
       ],
       "fact": "La chaîne de responsabilité la fait passer d'un maillon à l'autre."
     },
@@ -289,27 +289,15 @@
       "dir": "down",
       "row": 3,
       "col": 12,
-      "answer": "CLIENT",
-      "clue": "Code qui utilise les objets d'un patron sans connaître leurs détails.",
+      "answer": "INJECT",
+      "clue": "`new Service(new SqlRepo())` : on choisit d'___ la dépendance par le constructeur.",
       "alt": [
-        "Celui qui appelle l'interface, côté appelant."
+        "`@___` : annotation Jakarta qui demande au conteneur de fournir un objet."
       ],
-      "fact": "Un bon patron simplifie la vie de ce code-là."
+      "fact": "Injecter par le constructeur permet des champs `final` et un objet complet dès sa création."
     },
     {
       "number": 9,
-      "dir": "down",
-      "row": 4,
-      "col": 3,
-      "answer": "UML",
-      "clue": "Langage de modélisation par diagrammes, en 3 lettres.",
-      "alt": [
-        "Les losanges de composition appartiennent à sa notation."
-      ],
-      "fact": "Il est normalisé par l'OMG."
-    },
-    {
-      "number": 10,
       "dir": "down",
       "row": 6,
       "col": 0,
@@ -321,7 +309,7 @@
       "fact": "Faire simple demande souvent plus de travail que faire compliqué."
     },
     {
-      "number": 11,
+      "number": 10,
       "dir": "down",
       "row": 6,
       "col": 2,
@@ -333,7 +321,7 @@
       "fact": "C'est l'un des refactorings les plus utilisés."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "down",
       "row": 6,
       "col": 6,
@@ -345,7 +333,7 @@
       "fact": "C'est une application directe du principe ouvert/fermé."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "down",
       "row": 6,
       "col": 9,
@@ -357,7 +345,7 @@
       "fact": "Il ne dépend ni du web ni de la base."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "down",
       "row": 10,
       "col": 4,
@@ -369,19 +357,19 @@
       "fact": "Dire « un proxy » évite dix minutes d'explication."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "down",
       "row": 10,
       "col": 10,
       "answer": "NODE",
-      "clue": "Élément d'un arbre ou d'un graphe, en anglais.",
+      "clue": "Élément d'un Composite, feuille ou branche, vu sous le même type (anglais).",
       "alt": [
-        "`record ___(int value, ___ next) {}`"
+        "`interface ___ { void accept(Visitor v); }` : le Visiteur parcourt l'arbre."
       ],
       "fact": "Dans un composite, il est soit une feuille, soit un groupe."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "down",
       "row": 10,
       "col": 12,
@@ -393,43 +381,43 @@
       "fact": "Il est idéal pour expliquer qui appelle qui dans un patron."
     },
     {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 7,
+      "answer": "PUSH",
+      "clue": "Dans Observer, modèle où la notification apporte elle-même la nouvelle valeur.",
+      "alt": [
+        "`observer.update(newPrice)` : modèle ___, l'observateur n'interroge rien."
+      ],
+      "fact": "Le modèle inverse, pull, laisse chaque observateur aller chercher ce qui l'intéresse."
+    },
+    {
       "number": 21,
       "dir": "down",
       "row": 13,
       "col": 1,
-      "answer": "SHARE",
-      "clue": "Verbe anglais : réutiliser un même objet à plusieurs endroits.",
+      "answer": "LEADER",
+      "clue": "Nœud élu qui coordonne les autres et décide seul des écritures, en anglais.",
       "alt": [
-        "Le poids mouche en ___ un seul entre des milliers d'usages."
+        "« ___ election » : après une panne, le cluster se choisit un nouveau chef."
       ],
-      "fact": "Un objet partagé doit de préférence être immuable."
+      "fact": "Raft limite chaque mandat à un seul élu, grâce à un vote à la majorité."
     },
     {
       "number": 22,
       "dir": "down",
       "row": 13,
       "col": 3,
-      "answer": "DEAD",
-      "clue": "« ___ code » : du code qui n'est jamais exécuté.",
+      "answer": "DOMAIN",
+      "clue": "En DDD, le métier que le logiciel modélise, avec ses règles et son vocabulaire.",
       "alt": [
-        "`return x; log(x);` : la seconde instruction est du code ___."
+        "« ___ Model » : des objets métier qui portent à la fois données et règles."
       ],
-      "fact": "Le gestionnaire de versions garde l'historique : on peut supprimer sans crainte."
+      "fact": "Eric Evans a popularisé le DDD en 2003 : le code doit parler la langue des experts métier."
     },
     {
       "number": 23,
-      "dir": "down",
-      "row": 13,
-      "col": 5,
-      "answer": "CLEAR",
-      "clue": "Méthode qui retire tous les éléments d'une collection Java.",
-      "alt": [
-        "`names.___(); names.size() == 0`"
-      ],
-      "fact": "Vider une collection partagée surprend les autres qui la lisent."
-    },
-    {
-      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 9,
@@ -439,13 +427,25 @@
         "Barbara ___ a donné son nom au « L » de SOLID."
       ],
       "fact": "Barbara Liskov a reçu le prix Turing en 2008."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 15,
+      "col": 6,
+      "answer": "OPEN",
+      "clue": "« ___/Closed » : ajouter une classe plutôt que de retoucher le code qui marche.",
+      "alt": [
+        "Une nouvelle Strategy s'ajoute sans rien modifier : le code est ___ aux extensions."
+      ],
+      "fact": "Bertrand Meyer a formulé ce principe en 1988, avant que Robert C. Martin ne l'intègre à SOLID."
     }
   ],
   "lock": {
-    "word": 12,
+    "word": 2,
     "keys": [
-      31,
-      27
+      15,
+      16
     ]
   }
 }

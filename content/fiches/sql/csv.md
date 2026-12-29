@@ -2,7 +2,7 @@
 mot: CSV
 titre: CSV
 niveau: 1
-voir_aussi: [IMPORT, EXPORT, COPY]
+voir_aussi: [IMPORT]
 docs:
   - titre: Documentation SQLite – Interface en ligne de commande
     url: https://www.sqlite.org/cli.html

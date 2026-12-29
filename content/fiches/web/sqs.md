@@ -2,7 +2,7 @@
 mot: SQS
 titre: "SQS : file de messages AWS"
 niveau: 3
-voir_aussi: [DLQ, REPLAY]
+voir_aussi: [DLQ]
 docs:
   - titre: "AWS – Amazon SQS"
     url: https://aws.amazon.com/sqs/

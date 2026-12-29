@@ -21,32 +21,32 @@
         10
       ],
       [
-        10,
-        11
+        18,
+        5
       ],
       [
         1,
         0
       ],
       [
-        18,
-        1
-      ],
-      [
         6,
-        5
+        0
       ],
       [
-        17,
-        7
+        4,
+        3
+      ],
+      [
+        13,
+        9
       ],
       [
         9,
         7
       ],
       [
-        4,
-        8
+        6,
+        12
       ]
     ]
   },
@@ -81,14 +81,14 @@
       "row": 2,
       "col": 8,
       "answer": "QPS",
-      "clue": "`queries = 12_000\nelapsed_s = 60\n___ = queries / elapsed_s`",
+      "clue": "`r = load_test(model_endpoint)\n___ = r.n_predictions / r.seconds`",
       "alt": [
-        "`SELECT count(*) / 60.0 AS ___\nFROM query_log\nWHERE ts > now() - interval '1 min';`"
+        "`# mlperf.conf\n*.Server.target____ = 100`"
       ],
       "fact": "Loi de Little : requêtes en cours = débit × latence. Un service qui ralentit empile les appels."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "across",
       "row": 4,
       "col": 2,
@@ -100,7 +100,7 @@
       "fact": "Mélanger `int64` et `uint64` en NumPy donne des `float64`, avec une perte de précision possible."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "across",
       "row": 6,
       "col": 0,
@@ -117,9 +117,9 @@
       "row": 7,
       "col": 5,
       "answer": "INGEST",
-      "clue": "`PUT ____/pipeline/logs\n{\"processors\": [\n  {\"lowercase\": {\"field\": \"lvl\"}}]}`",
+      "clue": "`p = ___ionPipeline(\n  transformations=[splitter, embed])\np.run(documents=docs)`",
       "alt": [
-        "`es.___.put_pipeline(\n  id=\"logs\", processors=steps)`"
+        "`$ python ___.py --src data/raw/\n10000 rows -> bronze.events`"
       ],
       "fact": "Un pipeline Elasticsearch ne retouche pas les documents déjà indexés : il faut les retraiter."
     },
@@ -177,7 +177,7 @@
       "row": 12,
       "col": 7,
       "answer": "APPEND",
-      "clue": "`>>> a = [1]\n>>> a.___([2, 3])\n>>> a\n[1, [2, 3]]`",
+      "clue": "`frames = []\nfor f in glob(\"raw/*.csv\"):\n  frames.___(pd.read_csv(f))`",
       "alt": [
         "`df.to_sql(\"events\", engine,\n  if_exists=\"___\")`"
       ],
@@ -249,9 +249,9 @@
       "row": 0,
       "col": 0,
       "answer": "HANDOFF",
-      "clue": "`triage = Agent(\n  name=\"triage\",\n  ___s=[billing, refunds])`",
+      "clue": "`if clf.predict_proba(x).max() < 0.6:\n    return ____to_human(x)`",
       "alt": [
-        "`from agents import Agent, ___\nbilling = ___(billing_agent)`"
+        "`triage = Agent(\n  name=\"triage\",\n  model=\"gpt-4o-mini\",\n  ___s=[billing, refunds])`"
       ],
       "fact": "Dans l'Agents SDK d'OpenAI, ce transfert est présenté au modèle comme un outil à appeler."
     },
@@ -316,7 +316,19 @@
       "fact": "Sans préciser l'axe, un batch d'un seul élément perd aussi sa dimension : bug fréquent en production."
     },
     {
-      "number": 11,
+      "number": 9,
+      "dir": "down",
+      "row": 3,
+      "col": 12,
+      "answer": "LIKELIHOOD",
+      "clue": "`posterior = ___ * prior / evidence`",
+      "alt": [
+        "`log____ = norm.logpdf(x, mu, s).sum()`"
+      ],
+      "fact": "C'est une fonction des paramètres, données fixées : son intégrale sur eux ne vaut pas 1."
+    },
+    {
+      "number": 12,
       "dir": "down",
       "row": 6,
       "col": 1,
@@ -328,7 +340,7 @@
       "fact": "Chaque ligne devient une Series : les types des colonnes ne sont pas préservés, et c'est lent."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "down",
       "row": 6,
       "col": 3,
@@ -340,7 +352,7 @@
       "fact": "Sur une colonne à milliers de valeurs, cet encodage crée autant de colonnes et peut saturer la RAM."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "down",
       "row": 6,
       "col": 5,
@@ -350,18 +362,6 @@
         "`plot_type: ___\nx: latency_ms\nrows: month\noverlap: 0.6`"
       ],
       "fact": "La pochette d'Unknown Pleasures de Joy Division empile ainsi les signaux d'un pulsar."
-    },
-    {
-      "number": 14,
-      "dir": "down",
-      "row": 6,
-      "col": 12,
-      "answer": "PAYLOAD",
-      "clue": "`tok = \"eyJhbGci.eyJzdWIi.SflKxw\"\nheader, ___, sig = tok.split(\".\")`",
-      "alt": [
-        "`client.subscribe(\"capteurs/#\")\ndef on_message(client, ud, msg):\n  mesure = json.loads(msg.___)`"
-      ],
-      "fact": "Un JWT signé n'est pas chiffré : n'importe qui peut relire ses données encodées en base64url."
     },
     {
       "number": 16,
@@ -429,9 +429,9 @@
       "row": 15,
       "col": 2,
       "answer": "TOOL",
-      "clue": "`@mcp.___()\ndef ticket(id: int) -> str:\n    return db.get(id)`",
+      "clue": "`llm = ChatOpenAI(model=\"gpt-4o\")\nllm.bind____s([predict_churn])`",
       "alt": [
-        "`\"stop_reason\": \"____use\"`"
+        "`msg = model.invoke(\"churn ?\")\nfor c in msg.____calls:\n    print(c[\"name\"])`"
       ],
       "fact": "Le modèle n'exécute pas votre fonction : il demande l'appel, et c'est votre code qui l'exécute."
     }

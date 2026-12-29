@@ -4,268 +4,40 @@
   "title": "Concevoir le modèle",
   "branch": "docs/plan",
   "seed": 9,
-  "mystery": {
-    "answer": "MODELING",
-    "clue": "En anglais, représenter les données avant de créer les tables.",
-    "fact": "On modélise d'abord le métier, les tables viennent ensuite."
-  },
+  "mystery": {"answer": "MODELING", "clue": "En anglais, représenter les données avant de créer les tables.", "fact": "On modélise d'abord le métier, les tables viennent ensuite."},
   "words": [
-    {
-      "answer": "SPLIT",
-      "clue": "Verbe anglais pour découper un texte selon un séparateur.",
-      "alt": [
-        "`____part('a-b-c', '-', 2)`"
-      ],
-      "fact": "Ranger plusieurs valeurs dans une colonne oblige à ce découpage : mauvais signe."
-    },
-    {
-      "answer": "SUBTOTAL",
-      "clue": "En anglais, la somme partielle d'un seul groupe, avant la somme globale.",
-      "alt": [
-        "`GROUPING()` repère une ligne de ___."
-      ],
-      "fact": "Les tableurs et ROLLUP produisent la même chose."
-    },
-    {
-      "answer": "SUBSTR",
-      "clue": "Extrait un morceau de texte à partir d'une position.",
-      "alt": [
-        "`SELECT ___('postgres', 1, 4);`"
-      ],
-      "fact": "En SQL la première position est 1, pas 0."
-    },
-    {
-      "answer": "SYSDATE",
-      "clue": "Mot d'Oracle qui donne la date et l'heure du serveur.",
-      "alt": [
-        "`SELECT ___ FROM dual;`"
-      ],
-      "fact": "Il suit l'horloge de la machine, pas le fuseau de la session."
-    },
-    {
-      "answer": "INTERVAL",
-      "clue": "Type qui représente une durée plutôt qu'un instant.",
-      "alt": [
-        "`now() - ___ '7 days'`"
-      ],
-      "fact": "Un mois n'a pas de durée fixe : PostgreSQL le garde à part des jours."
-    },
-    {
-      "answer": "UPPER",
-      "clue": "Met un texte en majuscules.",
-      "alt": [
-        "`SELECT ___(ville) FROM client;`"
-      ],
-      "fact": "La règle dépend de la langue : le i turc a sa propre majuscule."
-    },
-    {
-      "answer": "SIDE",
-      "clue": "En anglais, le « côté » d'une jointure ; l'un des deux peut être « nullable ».",
-      "alt": [
-        "`build ___` d'un `Hash Join`."
-      ],
-      "fact": "Dans un LEFT JOIN, c'est le côté droit qui peut se remplir de NULL."
-    },
-    {
-      "answer": "CHR",
-      "clue": "Renvoie le caractère correspondant à un code numérique.",
-      "alt": [
-        "`SELECT ___(65);  -- 'A'`"
-      ],
-      "fact": "MySQL nomme cette fonction CHAR."
-    },
-    {
-      "answer": "STRPOS",
-      "clue": "Fonction PostgreSQL : rang d'un texte dans un autre, texte fouillé en premier.",
-      "alt": [
-        "`___('a@b.fr', '@')`"
-      ],
-      "fact": "Elle équivaut à POSITION, avec les arguments dans l'ordre inverse."
-    },
-    {
-      "answer": "LEAST",
-      "clue": "Renvoie la plus petite de plusieurs valeurs d'une même ligne.",
-      "alt": [
-        "`SELECT ___(3, 1, 2);`"
-      ],
-      "fact": "MIN travaille sur des lignes, elle sur des colonnes ou des valeurs."
-    },
-    {
-      "answer": "POWER",
-      "clue": "Élève un nombre à une puissance.",
-      "alt": [
-        "`SELECT ___(2, 10);  -- 1024`"
-      ],
-      "fact": "PostgreSQL accepte aussi le signe ^, que d'autres bases lisent autrement."
-    },
-    {
-      "answer": "TOCHAR",
-      "clue": "Nom sans tiret de la fonction qui met une date en texte.",
-      "alt": [
-        "`___(now(), 'DD/MM/YYYY')`, écrit sans tiret bas."
-      ],
-      "fact": "Elle sert à l'affichage ; gardez les types dates pour les calculs."
-    },
-    {
-      "answer": "MCD",
-      "clue": "Sigle du schéma Merise qui montre entités et associations, sans technique.",
-      "alt": [
-        "Du ___ on tire le MLD."
-      ],
-      "fact": "Il se lit sans rien connaître de la base utilisée."
-    },
-    {
-      "answer": "AVG",
-      "clue": "Agrégat qui calcule la moyenne.",
-      "alt": [
-        "`SELECT ___(note) FROM examen;`"
-      ],
-      "fact": "Les NULL sont ignorés : la moyenne porte sur les valeurs connues."
-    },
-    {
-      "answer": "PARENT",
-      "clue": "La ligne référencée par une clé étrangère, face à l'enfant.",
-      "alt": [
-        "`ON DELETE` agit quand la ligne ___ disparaît."
-      ],
-      "fact": "Une table peut être sa propre table parente, comme pour des catégories."
-    },
-    {
-      "answer": "REGEXP",
-      "clue": "Opérateur MySQL qui compare à une expression régulière.",
-      "alt": [
-        "`WHERE nom ___ '^Du'`"
-      ],
-      "fact": "PostgreSQL utilise le signe tilde pour le même besoin."
-    },
-    {
-      "answer": "BUCKET",
-      "clue": "En anglais, le « seau » où l'on range des valeurs d'une même tranche.",
-      "alt": [
-        "`width____(age, 0, 100, 10)`"
-      ],
-      "fact": "Ce découpage sert à dessiner des histogrammes."
-    },
-    {
-      "answer": "ABS",
-      "clue": "Valeur sans son signe.",
-      "alt": [
-        "`SELECT ___(-7);  -- 7`"
-      ],
-      "fact": "Très utile pour trier par écart à une cible."
-    },
-    {
-      "answer": "OWNER",
-      "clue": "Rôle qui possède un objet et a tous les droits dessus.",
-      "alt": [
-        "`ALTER TABLE t ___ TO app;`"
-      ],
-      "fact": "Pour une table PostgreSQL, le propriétaire du schéma peut aussi la supprimer."
-    },
-    {
-      "answer": "EXTRACT",
-      "clue": "Tire une partie d'une date, comme l'année.",
-      "alt": [
-        "`___(YEAR FROM naissance)`"
-      ],
-      "fact": "Filtrer avec elle peut empêcher l'usage d'un index : préférez un intervalle."
-    },
-    {
-      "answer": "NOW",
-      "clue": "Fonction PostgreSQL qui donne l'instant du début de la transaction.",
-      "alt": [
-        "`SELECT ___();`"
-      ],
-      "fact": "Sa valeur ne bouge pas pendant toute la transaction."
-    },
-    {
-      "answer": "AUDIT",
-      "clue": "Trace de qui a fait quoi et quand sur les données.",
-      "alt": [
-        "`pg___.log = 'write'`"
-      ],
-      "fact": "Ce journal doit être protégé de ceux qu'il surveille."
-    },
-    {
-      "answer": "ANTI",
-      "clue": "Jointure qui garde les lignes sans aucune correspondance.",
-      "alt": [
-        "`Hash ___ Join`"
-      ],
-      "fact": "On l'écrit avec NOT EXISTS ; NOT IN piège dès qu'un NULL apparaît."
-    },
-    {
-      "answer": "GREATEST",
-      "clue": "Renvoie la plus grande de plusieurs valeurs d'une même ligne.",
-      "alt": [
-        "`SELECT ___(a, b, c);`"
-      ],
-      "fact": "Dans PostgreSQL elle ignore les NULL, dans MySQL elle renvoie NULL."
-    },
-    {
-      "answer": "STRINGAGG",
-      "clue": "Nom sans tiret de l'agrégat qui colle des textes avec un séparateur.",
-      "alt": [
-        "`___(nom, ', ')` sur un groupe, écrit sans tiret bas."
-      ],
-      "fact": "MySQL offre GROUP_CONCAT pour le même résultat."
-    },
-    {
-      "answer": "NATURAL",
-      "clue": "Jointure qui relie d'office toutes les colonnes de même nom.",
-      "alt": [
-        "`a ___ JOIN b`"
-      ],
-      "fact": "Ajouter une colonne peut changer le résultat sans erreur : à éviter."
-    },
-    {
-      "answer": "TUPLE",
-      "clue": "Nom théorique d'une ligne.",
-      "alt": [
-        "`dead ___s` : versions mortes comptées dans `pg_stat_user_tables`."
-      ],
-      "fact": "PostgreSQL garde les anciennes versions jusqu'au passage de VACUUM."
-    },
-    {
-      "answer": "MERISE",
-      "clue": "Méthode française de conception des bases et des systèmes.",
-      "alt": [
-        "___ : `MCD`, puis `MLD`, puis `MPD`."
-      ],
-      "fact": "Née dans les années 1970, elle reste très enseignée en France."
-    },
-    {
-      "answer": "COALESCE",
-      "clue": "Renvoie la première valeur non NULL de sa liste.",
-      "alt": [
-        "`SELECT ___(surnom, prenom, '?');`"
-      ],
-      "fact": "Elle est standard, contrairement à NVL ou IFNULL."
-    },
-    {
-      "answer": "REVERSE",
-      "clue": "Renvoie un texte à l'envers.",
-      "alt": [
-        "`SELECT ___('abc');  -- 'cba'`"
-      ],
-      "fact": "Indexer le texte retourné aide à chercher par la fin."
-    },
-    {
-      "answer": "REGCLASS",
-      "clue": "Type PostgreSQL qui convertit un nom de table en identifiant interne.",
-      "alt": [
-        "`SELECT 'client'::___;`"
-      ],
-      "fact": "Il évite de fouiller le catalogue pour retrouver un objet."
-    },
-    {
-      "answer": "CONCAT",
-      "clue": "Fonction qui colle plusieurs textes bout à bout.",
-      "alt": [
-        "`SELECT ___(prenom, ' ', nom);`"
-      ],
-      "fact": "Dans PostgreSQL elle ignore les NULL, alors que l'opérateur || renvoie NULL."
-    }
+    {"answer": "SPLIT", "clue": "`____PART(email, '@', 2)` extrait le domaine en découpant le texte.", "alt": ["MongoDB : `$___` transforme une chaîne en tableau selon un séparateur."], "fact": "Ranger plusieurs valeurs dans une colonne oblige à ce découpage : mauvais signe."},
+    {"answer": "SUBTOTAL", "clue": "En anglais, la somme partielle d'un seul groupe, avant la somme globale.", "alt": ["`GROUPING()` repère une ligne de ___."], "fact": "Les tableurs et ROLLUP produisent la même chose."},
+    {"answer": "SUBSTR", "clue": "Extrait un morceau de texte à partir d'une position.", "alt": ["`SELECT ___('postgres', 1, 4);`"], "fact": "En SQL la première position est 1, pas 0."},
+    {"answer": "SYSDATE", "clue": "Mot d'Oracle qui donne la date et l'heure du serveur.", "alt": ["`SELECT ___ FROM dual;`"], "fact": "Il suit l'horloge de la machine, pas le fuseau de la session."},
+    {"answer": "INTERVAL", "clue": "Type qui représente une durée plutôt qu'un instant.", "alt": ["`now() - ___ '7 days'`"], "fact": "Un mois n'a pas de durée fixe : PostgreSQL le garde à part des jours."},
+    {"answer": "UPPER", "clue": "Fonction SQL qui renvoie un texte en majuscules.", "alt": ["`SELECT ___(pays) FROM client;  -- 'FRANCE'`"], "fact": "La règle dépend de la langue : le i turc a sa propre majuscule."},
+    {"answer": "SIDE", "clue": "En anglais, le « côté » d'une jointure ; l'un des deux peut être « nullable ».", "alt": ["`build ___` d'un `Hash Join`."], "fact": "Dans un LEFT JOIN, c'est le côté droit qui peut se remplir de NULL."},
+    {"answer": "CHR", "clue": "Renvoie le caractère correspondant à un code numérique.", "alt": ["`SELECT ___(65);  -- 'A'`"], "fact": "MySQL nomme cette fonction CHAR."},
+    {"answer": "STRPOS", "clue": "Fonction PostgreSQL : rang d'un texte dans un autre, texte fouillé en premier.", "alt": ["`___('a@b.fr', '@')`"], "fact": "Elle équivaut à POSITION, avec les arguments dans l'ordre inverse."},
+    {"answer": "LEAST", "clue": "Renvoie la plus petite de plusieurs valeurs d'une même ligne.", "alt": ["`SELECT ___(3, 1, 2);`"], "fact": "MIN travaille sur des lignes, elle sur des colonnes ou des valeurs."},
+    {"answer": "POWER", "clue": "Fonction SQL qui élève un nombre à une puissance.", "alt": ["`SELECT ___(2, 10);  -- 1024`"], "fact": "PostgreSQL accepte aussi le signe ^, que d'autres bases lisent autrement."},
+    {"answer": "TOCHAR", "clue": "Nom sans tiret de la fonction qui met une date en texte.", "alt": ["`___(now(), 'DD/MM/YYYY')`, écrit sans tiret bas."], "fact": "Elle sert à l'affichage ; gardez les types dates pour les calculs."},
+    {"answer": "MCD", "clue": "Sigle du schéma Merise qui montre entités et associations, sans technique.", "alt": ["Du ___ on tire le MLD."], "fact": "Il se lit sans rien connaître de la base utilisée."},
+    {"answer": "AVG", "clue": "Agrégat qui calcule la moyenne.", "alt": ["`SELECT ___(note) FROM examen;`"], "fact": "Les NULL sont ignorés : la moyenne porte sur les valeurs connues."},
+    {"answer": "PARENT", "clue": "La ligne référencée par une clé étrangère, face à l'enfant.", "alt": ["`ON DELETE` agit quand la ligne ___ disparaît."], "fact": "Une table peut être sa propre table parente, comme pour des catégories."},
+    {"answer": "REGEXP", "clue": "Opérateur MySQL qui compare à une expression régulière.", "alt": ["`WHERE nom ___ '^Du'`"], "fact": "PostgreSQL utilise le signe tilde pour le même besoin."},
+    {"answer": "BUCKET", "clue": "`width____(age, 0, 100, 10)` range chaque ligne dans une tranche.", "alt": ["MongoDB : l'étape `$___` regroupe des documents par tranches de valeurs."], "fact": "Ce découpage sert à dessiner des histogrammes."},
+    {"answer": "ABS", "clue": "Fonction SQL qui rend une valeur sans son signe.", "alt": ["`ORDER BY ___(prix - 100)` : les prix les plus proches de 100 d'abord."], "fact": "Très utile pour trier par écart à une cible."},
+    {"answer": "OWNER", "clue": "Rôle qui possède un objet et a tous les droits dessus.", "alt": ["`ALTER TABLE t ___ TO app;`"], "fact": "Pour une table PostgreSQL, le propriétaire du schéma peut aussi la supprimer."},
+    {"answer": "EXTRACT", "clue": "Tire une partie d'une date, comme l'année.", "alt": ["`___(YEAR FROM naissance)`"], "fact": "Filtrer avec elle peut empêcher l'usage d'un index : préférez un intervalle."},
+    {"answer": "NOW", "clue": "Fonction PostgreSQL qui donne l'instant du début de la transaction.", "alt": ["`SELECT ___();`"], "fact": "Sa valeur ne bouge pas pendant toute la transaction."},
+    {"answer": "AUDIT", "clue": "Trace de qui a fait quoi et quand sur les données.", "alt": ["`pg___.log = 'write'`"], "fact": "Ce journal doit être protégé de ceux qu'il surveille."},
+    {"answer": "ANTI", "clue": "Jointure qui garde les lignes sans aucune correspondance.", "alt": ["`Hash ___ Join`"], "fact": "On l'écrit avec NOT EXISTS ; NOT IN piège dès qu'un NULL apparaît."},
+    {"answer": "GREATEST", "clue": "Renvoie la plus grande de plusieurs valeurs d'une même ligne.", "alt": ["`SELECT ___(a, b, c);`"], "fact": "Dans PostgreSQL elle ignore les NULL, dans MySQL elle renvoie NULL."},
+    {"answer": "STRINGAGG", "clue": "Nom sans tiret de l'agrégat qui colle des textes avec un séparateur.", "alt": ["`___(nom, ', ')` sur un groupe, écrit sans tiret bas."], "fact": "MySQL offre GROUP_CONCAT pour le même résultat."},
+    {"answer": "NATURAL", "clue": "Jointure qui relie d'office toutes les colonnes de même nom.", "alt": ["`a ___ JOIN b`"], "fact": "Ajouter une colonne peut changer le résultat sans erreur : à éviter."},
+    {"answer": "TUPLE", "clue": "Nom théorique d'une ligne.", "alt": ["`dead ___s` : versions mortes comptées dans `pg_stat_user_tables`."], "fact": "PostgreSQL garde les anciennes versions jusqu'au passage de VACUUM."},
+    {"answer": "MERISE", "clue": "Méthode française de conception des bases et des systèmes.", "alt": ["___ : `MCD`, puis `MLD`, puis `MPD`."], "fact": "Née dans les années 1970, elle reste très enseignée en France."},
+    {"answer": "COALESCE", "clue": "Renvoie la première valeur non NULL de sa liste.", "alt": ["`SELECT ___(surnom, prenom, '?');`"], "fact": "Elle est standard, contrairement à NVL ou IFNULL."},
+    {"answer": "REVERSE", "clue": "Fonction SQL qui renvoie une chaîne à l'envers.", "alt": ["MongoDB : `$___Array` retourne l'ordre d'un tableau."], "fact": "Indexer le texte retourné aide à chercher par la fin."},
+    {"answer": "REGCLASS", "clue": "Type PostgreSQL qui convertit un nom de table en identifiant interne.", "alt": ["`SELECT 'client'::___;`"], "fact": "Il évite de fouiller le catalogue pour retrouver un objet."},
+    {"answer": "CONCAT", "clue": "Fonction qui colle plusieurs textes bout à bout.", "alt": ["`SELECT ___(prenom, ' ', nom);`"], "fact": "Dans PostgreSQL elle ignore les NULL, alors que l'opérateur || renvoie NULL."}
   ],
   "layout": [
     "11 5 across SPLIT",

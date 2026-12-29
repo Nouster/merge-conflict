@@ -166,9 +166,9 @@
       "row": 9,
       "col": 1,
       "answer": "ENCODE",
-      "clue": "URL ___ : transformer un espace en `%20`.",
+      "clue": "Base64 permet de le faire, sans clé ni secret : ce n'est pas chiffrer (verbe anglais).",
       "alt": [
-        "Représenter des octets en Base64, sans les protéger."
+        "`___URIComponent()` neutralise `<` avant de placer une saisie dans une URL."
       ],
       "fact": "Encoder deux fois est un classique pour tromper un filtre qui ne décode qu'une fois."
     },
@@ -202,9 +202,9 @@
       "row": 12,
       "col": 7,
       "answer": "HEADER",
-      "clue": "Ligne `Nom: valeur` qui accompagne une requête ou une réponse HTTP.",
+      "clue": "HSTS, CSP ou `X-Frame-Options` : une protection envoyée sous cette forme (anglais).",
       "alt": [
-        "CSP et HSTS s'envoient dans un tel élément de la réponse."
+        "La ligne `Authorization: Bearer …` porte le jeton : un ___ à ne jamais journaliser."
       ],
       "fact": "`Referer` est mal orthographié depuis les débuts du protocole, et la faute est restée."
     },
@@ -362,9 +362,9 @@
       "row": 6,
       "col": 8,
       "answer": "STATELESS",
-      "clue": "Le serveur ne garde aucune session : chaque requête apporte tout.",
+      "clue": "Qualifie une auth par JWT sans session au serveur, difficile à révoquer (anglais).",
       "alt": [
-        "Comme une API dont le jeton signé suffit à identifier l'appelant."
+        "Pare-feu ___ : il juge chaque paquet sans suivre les connexions."
       ],
       "fact": "Le revers : déconnecter immédiatement un utilisateur devient plus difficile."
     },
@@ -374,9 +374,9 @@
       "row": 9,
       "col": 3,
       "answer": "COOKIE",
-      "clue": "Petit texte déposé par un site et renvoyé par le navigateur à chaque requête.",
+      "clue": "Contrairement à localStorage, il part seul avec la requête, d'où le risque CSRF.",
       "alt": [
-        "Contrairement à localStorage, il part tout seul avec les requêtes."
+        "`SameSite=Strict` l'empêche d'accompagner une requête venue d'un autre site."
       ],
       "fact": "Lou Montulli l'a inventé en 1994 chez Netscape pour un panier d'achat."
     },
@@ -434,9 +434,9 @@
       "row": 14,
       "col": 2,
       "answer": "PORT",
-      "clue": "Numéro qui désigne un service sur une machine, 443 pour le web chiffré.",
+      "clue": "Changer celui de SSH (22) réduit le bruit, sans remplacer une vraie défense.",
       "alt": [
-        "`ssh -p 2222` change celui-ci."
+        "`nmap -p 1-1024` teste chacun de ces numéros pour trouver les services exposés."
       ],
       "fact": "Les numéros vont de 0 à 65535 ; ceux sous 1024 sont dits bien connus."
     },

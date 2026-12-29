@@ -2,7 +2,7 @@
 mot: "HUSKY"
 titre: "Husky"
 niveau: 2
-voir_aussi: [COMMITLINT, LINTER]
+voir_aussi: [LINTER]
 docs:
   - titre: "Documentation référence – Husky"
     url: https://typicode.github.io/husky/

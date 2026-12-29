@@ -21,12 +21,12 @@
         6
       ],
       [
-        9,
-        3
+        4,
+        11
       ],
       [
-        4,
-        10
+        7,
+        3
       ],
       [
         10,
@@ -37,30 +37,30 @@
         1
       ],
       [
-        1,
-        8
+        2,
+        9
       ],
       [
         3,
         0
       ],
       [
-        12,
-        9
-      ],
-      [
-        16,
-        11
-      ],
-      [
         11,
-        7
+        5
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        13,
+        12
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 3,
       "dir": "across",
       "row": 0,
       "col": 9,
@@ -72,7 +72,7 @@
       "fact": "L'option `--jq` de `gh` filtre ce format sans autre outil."
     },
     {
-      "number": 5,
+      "number": 6,
       "dir": "across",
       "row": 1,
       "col": 1,
@@ -84,19 +84,19 @@
       "fact": "Sans lui, deux PR vertes séparément peuvent casser `main` ensemble."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "across",
       "row": 2,
       "col": 8,
       "answer": "ABORT",
-      "clue": "Option qui annule une opération en cours et revient à l'état d'avant.",
+      "clue": "Option qui annule un rebase en plein conflit et rend la branche d'avant.",
       "alt": [
-        "`git merge --___` : on abandonne la fusion."
+        "`git cherry-pick --___` : renoncer quand le conflit est trop gros."
       ],
       "fact": "La même option existe pour rebase, cherry-pick et revert."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "across",
       "row": 3,
       "col": 0,
@@ -108,43 +108,43 @@
       "fact": "`git remote -v` affiche les adresses de lecture et d'écriture."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "across",
       "row": 4,
       "col": 4,
-      "answer": "INSPECT",
-      "clue": "Verbe anglais, celui de `docker ___` : afficher la fiche détaillée d'un objet.",
+      "answer": "INSIGHTS",
+      "clue": "Onglet GitHub des statistiques d'un dépôt : contributeurs, rythme, dépendances.",
       "alt": [
-        "Verbe de la commande `docker ___`, cousine de `git show` pour détailler un objet."
+        "Onglet où lire l'activité d'un projet en graphiques, et non son code."
       ],
-      "fact": "`git cat-file -p` permet d'ouvrir n'importe quel objet Git."
-    },
-    {
-      "number": 11,
-      "dir": "across",
-      "row": 5,
-      "col": 1,
-      "answer": "KEYS",
-      "clue": "Paires publiques et privées qui servent à se connecter en SSH (anglais, pluriel).",
-      "alt": [
-        "Page « SSH and GPG ___ » des réglages GitHub."
-      ],
-      "fact": "`https://github.com/octocat.keys` publie les clés publiques d'un compte."
+      "fact": "Le graphe des contributeurs ignore par défaut les commits de fusion."
     },
     {
       "number": 12,
       "dir": "across",
-      "row": 6,
-      "col": 4,
-      "answer": "SHIP",
-      "clue": "Verbe anglais familier pour livrer une fonctionnalité aux utilisateurs.",
+      "row": 5,
+      "col": 1,
+      "answer": "KEYS",
+      "clue": "`github.com/<pseudo>.___` liste les clés SSH publiques d'un compte.",
       "alt": [
-        "« ___ it! » : le feu vert d'un relecteur pressé."
+        "La page « SSH and GPG ___ » des réglages GitHub."
       ],
-      "fact": "L'écureuil « ship it » est un emoji célèbre chez GitHub."
+      "fact": "`https://github.com/octocat.keys` publie les clés publiques d'un compte."
     },
     {
-      "number": 16,
+      "number": 13,
+      "dir": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "STEP",
+      "clue": "Élément de la liste `steps:` d'un job GitHub Actions, avec `run` ou `uses`.",
+      "alt": [
+        "Plus petit que le job : une seule commande ou action, exécutée dans l'ordre."
+      ],
+      "fact": "Les étapes d'un job partagent le même disque, alors que deux jobs n'en partagent pas."
+    },
+    {
+      "number": 17,
       "dir": "across",
       "row": 7,
       "col": 7,
@@ -156,7 +156,7 @@
       "fact": "Ce n'est qu'un nom par défaut : `git remote rename` le change."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "across",
       "row": 9,
       "col": 3,
@@ -168,7 +168,7 @@
       "fact": "`git fetch --unshallow` récupère le reste de l'historique."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "across",
       "row": 11,
       "col": 1,
@@ -180,55 +180,55 @@
       "fact": "`git restore` fait revenir un fichier effacé par erreur."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "across",
       "row": 12,
       "col": 7,
       "answer": "ROTATE",
-      "clue": "Remplacer un secret par un neuf, puis couper l'ancien (verbe anglais).",
+      "clue": "Secret commité dans Git : en créer un neuf puis couper l'ancien (verbe anglais).",
       "alt": [
-        "Verbe anglais « faire tourner » : remplacer régulièrement un secret par un neuf."
+        "API GitLab `…/access_tokens/:id/___` : un nouveau token, l'ancien meurt."
       ],
       "fact": "Effacer le commit ne suffit pas : le secret doit être changé."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "across",
       "row": 14,
       "col": 0,
       "answer": "LIST",
-      "clue": "Option longue qui affiche les éléments au lieu d'en créer.",
+      "clue": "`git stash ___` : montrer les remises au lieu d'en créer une.",
       "alt": [
-        "`git stash ___` : voir tout ce qui est de côté."
+        "`git config --___` affiche tous les réglages en vigueur."
       ],
       "fact": "`git tag --list \"v2.*\"` filtre les tags par motif."
     },
     {
-      "number": 26,
+      "number": 27,
       "dir": "across",
       "row": 14,
-      "col": 5,
-      "answer": "PORTS",
-      "clue": "Clé qui publie les numéros d'accès réseau d'un conteneur de service GitHub Actions.",
+      "col": 7,
+      "answer": "RESET",
+      "clue": "Déplacer la branche en arrière, au lieu d'ajouter un commit inverse comme `revert`.",
       "alt": [
-        "`services: db: ___: - 5432:5432`"
+        "`git ___ --soft HEAD~1` : défaire le dernier commit en gardant son contenu indexé."
       ],
-      "fact": "Un job qui tourne directement sur le runner en a besoin pour joindre ses services."
+      "fact": "Seul le mode `--hard` écrase aussi les fichiers de travail non enregistrés."
     },
     {
-      "number": 28,
+      "number": 29,
       "dir": "across",
       "row": 16,
       "col": 0,
       "answer": "GLOB",
-      "clue": "Motif à jokers comme `*.log`, qui désigne plusieurs fichiers d'un coup.",
+      "clue": "Style de motifs de `.gitignore` (`*.log`), plus simple qu'une expression régulière.",
       "alt": [
-        "Nom du style de motifs utilisé dans `.gitignore`."
+        "`git log --___='heads/feat/*'` : parcourir les refs qui suivent un motif."
       ],
       "fact": "Dans `.gitignore`, `**` traverse les dossiers."
     },
     {
-      "number": 29,
+      "number": 30,
       "dir": "across",
       "row": 16,
       "col": 5,
@@ -240,14 +240,14 @@
       "fact": "`git log -L 10,20:app.js` suit l'évolution de ces seules lignes."
     },
     {
-      "number": 30,
+      "number": 31,
       "dir": "across",
       "row": 18,
       "col": 2,
       "answer": "COVERAGE",
-      "clue": "Part du code exécutée par les tests (mot anglais).",
+      "clue": "Chiffre d'une merge request GitLab : la part du code testée (mot anglais).",
       "alt": [
-        "Pourcentage affiché par un badge « ___ 87 % »."
+        "Dans `.gitlab-ci.yml`, la clé `___:` lit ce pourcentage dans le log du job."
       ],
       "fact": "GitLab peut l'afficher dans la demande de fusion."
     },
@@ -264,7 +264,19 @@
       "fact": "GitHub demande un motif, visible de tous."
     },
     {
-      "number": 3,
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "HTTPS",
+      "clue": "Transport de clone authentifié par un jeton, à la différence des clés SSH.",
+      "alt": [
+        "`git clone ___://github.com/org/app.git`"
+      ],
+      "fact": "GitHub refuse depuis 2021 le mot de passe du compte pour les opérations Git par ce transport."
+    },
+    {
+      "number": 4,
       "dir": "down",
       "row": 0,
       "col": 10,
@@ -276,7 +288,7 @@
       "fact": "Elle sert souvent à préparer les notes d'une version."
     },
     {
-      "number": 4,
+      "number": 5,
       "dir": "down",
       "row": 0,
       "col": 12,
@@ -288,7 +300,7 @@
       "fact": "`git notes` attache un commentaire à un commit sans le modifier."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "down",
       "row": 1,
       "col": 2,
@@ -300,19 +312,19 @@
       "fact": "`HEAD~2` vise le grand-parent, `HEAD^2` le deuxième parent d'une fusion."
     },
     {
-      "number": 7,
+      "number": 8,
       "dir": "down",
       "row": 1,
       "col": 8,
-      "answer": "BASE",
-      "clue": "Branche dans laquelle une demande de fusion veut entrer.",
+      "answer": "RANGE",
+      "clue": "`git ___-diff` : comparer deux versions d'une même série de commits.",
       "alt": [
-        "`gh pr create --___ develop`"
+        "Notation `A..B` : un ensemble de commits, et non un commit isolé."
       ],
-      "fact": "GitHub compare toujours la branche proposée à celle-ci."
+      "fact": "Avec deux points ou trois points, `git log` ne sélectionne pas les mêmes commits."
     },
     {
-      "number": 11,
+      "number": 12,
       "dir": "down",
       "row": 5,
       "col": 1,
@@ -324,19 +336,19 @@
       "fact": "La fermeture n'a lieu qu'à la fusion dans la branche par défaut."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "down",
       "row": 6,
       "col": 7,
       "answer": "POOL",
-      "clue": "Ensemble de machines en attente, prêtes à prendre des jobs.",
+      "clue": "Réserve de runners partagés où GitHub Actions ou GitLab CI puise pour tes jobs.",
       "alt": [
-        "Mot anglais pour une réserve partagée de runners."
+        "Un ___ de runners GitLab ou GitHub sert les jobs de plusieurs projets."
       ],
       "fact": "Un job attend tant qu'aucune machine de la réserve n'est libre."
     },
     {
-      "number": 14,
+      "number": 15,
       "dir": "down",
       "row": 6,
       "col": 12,
@@ -348,7 +360,7 @@
       "fact": "Un `git add` après correction fait sortir le fichier de cet état."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "down",
       "row": 7,
       "col": 3,
@@ -360,7 +372,7 @@
       "fact": "Cocher une case modifie le texte du ticket, sans commentaire en plus."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "down",
       "row": 9,
       "col": 5,
@@ -372,52 +384,40 @@
       "fact": "`gh auth setup-git` fait de `gh` l'assistant d'identification de Git."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "down",
       "row": 9,
       "col": 9,
       "answer": "WHITESPACE",
-      "clue": "Mot anglais pour les espaces et tabulations invisibles d'un fichier.",
+      "clue": "Différences invisibles que `git diff -w` ignore, contrairement au texte visible.",
       "alt": [
-        "`git diff --ignore-all-space` les oublie : de quoi s'agit-il (en anglais) ?"
+        "`git apply --___=fix` nettoie les blancs superflus d'un patch."
       ],
       "fact": "`git diff --check` signale les espaces en fin de ligne avant de les valider."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "down",
       "row": 11,
       "col": 7,
       "answer": "DRYRUN",
-      "clue": "Essai à blanc : la commande annonce ce qu'elle ferait, sans le faire (en un mot).",
+      "clue": "Avec `git push -n`, rien ne part : Git montre seulement ce qu'il ferait (en un mot).",
       "alt": [
-        "Ce que demande l'option `-n` de `git clean` ou de `git push`."
+        "`git clean -n` : voir ce qui serait supprimé avant de risquer `-f`."
       ],
       "fact": "`git push --dry-run` vérifie ce qui partirait, sans rien envoyer."
     },
     {
-      "number": 23,
+      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 0,
       "answer": "FLAG",
-      "clue": "Interrupteur dans le code qui active une fonction sans redéployer : un feature ___.",
+      "clue": "`--no-ff` ou `--force` : interrupteur ajouté à une commande Git (mot anglais).",
       "alt": [
-        "Autre nom d'une option de ligne de commande, comme `--force`."
+        "Trunk-based : fusionner tôt un travail inachevé, caché par un feature ___."
       ],
       "fact": "Cet interrupteur permet de fusionner tôt une fonction encore cachée."
-    },
-    {
-      "number": 25,
-      "dir": "down",
-      "row": 14,
-      "col": 2,
-      "answer": "SSO",
-      "clue": "Connexion unique via l'annuaire de l'entreprise (sigle anglais).",
-      "alt": [
-        "Sigle : un seul identifiant pour GitHub, GitLab et les autres outils."
-      ],
-      "fact": "Avec lui, un jeton doit parfois être autorisé pour l'organisation."
     },
     {
       "number": 26,
@@ -432,16 +432,16 @@
       "fact": "On y choisit la période, d'un jour à un mois."
     },
     {
-      "number": 27,
+      "number": 28,
       "dir": "down",
       "row": 14,
       "col": 11,
-      "answer": "BREW",
-      "clue": "`___ install gh` : installer la CLI de GitHub sur macOS.",
+      "answer": "TREE",
+      "clue": "Objet Git qui représente un dossier : des noms qui pointent vers des blobs.",
       "alt": [
-        "Nom court de la commande du gestionnaire Homebrew."
+        "`git cat-file -p HEAD^{___}` : lister le contenu racine du dernier commit."
       ],
-      "fact": "Homebrew installe aussi Git et `glab`."
+      "fact": "Deux commits dont les fichiers sont identiques partagent exactement le même objet de dossier."
     }
   ]
 }

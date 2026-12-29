@@ -2,7 +2,7 @@
 mot: COLD
 titre: "Démarrage à froid"
 niveau: 3
-voir_aussi: [WARMUP, LATENCY, STARTUP, HOT]
+voir_aussi: [WARMUP, LATENCY, STARTUP]
 docs:
   - titre: "AWS Lambda – Execution environment"
     url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html

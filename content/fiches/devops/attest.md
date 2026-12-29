@@ -2,7 +2,7 @@
 mot: ATTEST
 titre: "Attestation"
 niveau: 2
-voir_aussi: [LEADTIME, SONARQUBE, DORA]
+voir_aussi: [LEADTIME, DORA]
 docs:
   - titre: "GitHub Docs – Attestation"
     url: https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations

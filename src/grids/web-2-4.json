@@ -31,11 +31,11 @@
       ],
       [
         16,
-        0
+        2
       ],
       [
-        10,
-        2
+        15,
+        12
       ],
       [
         6,
@@ -50,8 +50,8 @@
         12
       ],
       [
-        16,
-        5
+        1,
+        3
       ]
     ]
   },
@@ -98,11 +98,11 @@
       "row": 3,
       "col": 0,
       "answer": "SERVICE",
-      "clue": "Classe métier qui porte la logique, appelée par les contrôleurs et les tests",
+      "clue": "« ___ worker » : script du navigateur qui intercepte les requêtes, même hors ligne.",
       "alt": [
-        "Composant Spring annoté pour la logique métier, entre le contrôleur et le dépôt"
+        "`503 ___ Unavailable` : l'API ne peut pas répondre pour le moment."
       ],
-      "fact": "L'annotation @Service n'ajoute presque aucun comportement : elle sert surtout à la lisibilité."
+      "fact": "Un service worker exige HTTPS, sauf en développement local sur `localhost`."
     },
     {
       "number": 9,
@@ -122,11 +122,11 @@
       "row": 5,
       "col": 1,
       "answer": "PROFILE",
-      "clue": "Ensemble nommé de réglages activé selon l'environnement (dev, prod…) dans Spring ou Maven",
+      "clue": "`scope=openid ___ email` : demander aussi le nom et la photo de l'utilisateur.",
       "alt": [
-        "Réglages propres à un environnement, sélectionnés au lancement par un paramètre"
+        "Ce que renvoie souvent `GET /me` : la fiche de l'utilisateur connecté (anglais)."
       ],
-      "fact": "Dans Spring Boot, plusieurs profils peuvent être actifs en même temps, séparés par des virgules."
+      "fact": "OpenID Connect définit ce scope : il couvre notamment le nom, la photo et la langue."
     },
     {
       "number": 11,
@@ -158,11 +158,11 @@
       "row": 8,
       "col": 0,
       "answer": "INJECT",
-      "clue": "Fournir automatiquement une dépendance à une classe, sans la créer soi-même",
+      "clue": "Ce que fait une faille XSS : introduire du script dans la page (verbe anglais).",
       "alt": [
-        "Relier un bean à ses collaborateurs au démarrage, confié au conteneur IoC"
+        "Glisser du SQL dans un champ de formulaire pour détourner l'API (verbe anglais)."
       ],
-      "fact": "L'annotation @Inject est définie par la spécification JSR-330, partagée par Spring et Jakarta CDI."
+      "fact": "Afficher une saisie avec `textContent` plutôt qu'`innerHTML` évite qu'elle soit exécutée."
     },
     {
       "number": 18,
@@ -189,38 +189,38 @@
       "fact": "Sans @Consumes, une méthode JAX-RS accepte n'importe quel type de corps de requête."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 12,
       "col": 6,
       "answer": "CONFIG",
-      "clue": "Ensemble des réglages d'une application, chargés au démarrage (ports, bases, clés)",
+      "clue": "Objet passé à Axios : URL, méthode, en-têtes et délai de la requête (abrégé).",
       "alt": [
-        "Fichier de réglages séparé du code, comme application.yml ou web.xml"
+        "`error.___` dans Axios : retrouver les réglages de l'appel qui a échoué."
       ],
-      "fact": "Spring Boot peut lire ses réglages dans des variables d'environnement, qui l'emportent sur le fichier application.yml."
+      "fact": "Les intercepteurs d'Axios peuvent modifier ces réglages avant chaque envoi."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 14,
+      "col": 1,
+      "answer": "WADL",
+      "clue": "Décrit des ressources REST en XML, à la différence du WSDL né pour SOAP (sigle)",
+      "alt": [
+        "`application.___` : le fichier que Jersey génère pour décrire une API REST"
+      ],
+      "fact": "WADL a été proposé au W3C par Sun en 2009, sans jamais devenir une recommandation."
     },
     {
       "number": 26,
       "dir": "across",
       "row": 14,
-      "col": 0,
-      "answer": "GRADLE",
-      "clue": "Outil de build Java, piloté par des scripts Groovy ou Kotlin",
-      "alt": [
-        "Successeur d'Ant et de Maven, qui décrit le build dans un fichier de script"
-      ],
-      "fact": "Le script wrapper du projet télécharge automatiquement la version de l'outil qu'il demande."
-    },
-    {
-      "number": 27,
-      "dir": "across",
-      "row": 14,
       "col": 7,
       "answer": "THREAD",
-      "clue": "Chemin d'exécution léger d'un processus, qui partage sa mémoire avec les autres",
+      "clue": "« Main ___ » : dans le navigateur, un calcul trop long y fige l'interface.",
       "alt": [
-        "Dans un serveur, souvent réutilisé via un pool plutôt que créé à chaque requête"
+        "Un Web Worker exécute du JavaScript sur un autre ___ que celui de la page."
       ],
       "fact": "Un thread daemon ne bloque pas la fermeture de la JVM, contrairement à un thread normal."
     },
@@ -242,9 +242,9 @@
       "row": 18,
       "col": 1,
       "answer": "EXCEPTION",
-      "clue": "Signal d'erreur levé par throw, qui remonte jusqu'à un catch ou stoppe le programme",
+      "clue": "`DOM___` : l'erreur levée par les API du navigateur, comme `AbortError`.",
       "alt": [
-        "Objet Java qui interrompt le flux normal, contrairement à un simple code de retour"
+        "En Spring, `@___Handler` transforme l'erreur levée en réponse HTTP."
       ],
       "fact": "En Java, une RuntimeException n'a pas besoin d'être déclarée dans throws."
     },
@@ -278,9 +278,9 @@
       "row": 0,
       "col": 11,
       "answer": "SORTING",
-      "clue": "Ordonner des éléments selon un critère, par exemple des produits par prix",
+      "clue": "« Filtering, ___ and pagination » : le trio des listes d'une API REST.",
       "alt": [
-        "Classer une liste côté serveur (ORDER BY) ou côté client, selon le critère choisi"
+        "`GET /products?orderBy=price` : la fonction d'API utilisée ici (anglais, en -ing)."
       ],
       "fact": "Le tri utilisé par Java pour les objets (TimSort) est stable : les égalités gardent leur ordre."
     },
@@ -290,11 +290,11 @@
       "row": 2,
       "col": 9,
       "answer": "ENTITY",
-      "clue": "Classe Java mappée sur une table de base de données, dont chaque ligne devient un objet",
+      "clue": "`Response___<User>` : en Spring, la réponse HTTP avec statut, en-têtes et corps.",
       "alt": [
-        "Objet persistant, identifié par une clé primaire et géré couramment par JPA"
+        "« ___ tag » : le nom complet de l'en-tête `ETag` d'une ressource HTTP."
       ],
-      "fact": "JPA exige un constructeur sans argument sur une entité, sinon le chargement échoue."
+      "fact": "L'en-tête `ETag` identifie une version d'une ressource et permet de répondre `304`."
     },
     {
       "number": 9,
@@ -314,11 +314,11 @@
       "row": 5,
       "col": 1,
       "answer": "PLAN",
-      "clue": "Racine d'un test de charge JMeter, qui contient les requêtes HTTP à rejouer",
+      "clue": "Offre d'une API, gratuite ou pro, qui fixe le quota de requêtes du client.",
       "alt": [
-        "Élément racine d'un test JMeter : groupes de threads, requêtes et listeners"
+        "`429` sur une API payante : le quota du ___ d'abonnement est épuisé."
       ],
-      "fact": "Un Test Plan JMeter s'enregistre dans un fichier .jmx, qui est du XML."
+      "fact": "Après un `429`, l'en-tête `Retry-After` peut indiquer combien de temps attendre."
     },
     {
       "number": 12,
@@ -350,9 +350,9 @@
       "row": 9,
       "col": 6,
       "answer": "HMAC",
-      "clue": "Code d'authentification de message à clé secrète, basé sur une fonction de hachage",
+      "clue": "Signature d'un webhook : hachage du corps avec un secret partagé, à recalculer.",
       "alt": [
-        "Signature symétrique : la même clé signe et vérifie le message"
+        "JWT en `HS256` : la même clé secrète signe le jeton et le vérifie (sigle)."
       ],
       "fact": "Le H de cette construction vient de « hash-based » : elle s'appuie sur une fonction de hachage comme SHA-256."
     },
@@ -393,31 +393,19 @@
       "fact": "Jakarta EE, successeur de Java EE, continue de publier la spécification de ce composant."
     },
     {
-      "number": 22,
-      "dir": "down",
-      "row": 11,
-      "col": 0,
-      "answer": "LOGGER",
-      "clue": "Objet qui écrit des messages horodatés par niveau (info, warn, error)",
-      "alt": [
-        "Composant qui consigne les événements d'une application, filtrables par niveau"
-      ],
-      "fact": "SLF4J est une façade : elle laisse le choix de l'implémentation, comme Logback, derrière son API."
-    },
-    {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 12,
       "col": 9,
       "answer": "FIRST",
-      "clue": "Complétez `stream.find___()`, qui renvoie l'élément de tête dans un Optional",
+      "clue": "« Mobile ___ » : concevoir pour le petit écran, puis élargir avec les media queries.",
       "alt": [
-        "Opération terminale de l'API Stream qui extrait l'élément en tête du flux"
+        "`li:___-child` : sélecteur CSS de l'élément en tête d'une liste."
       ],
-      "fact": "Sur un flux parallèle, la méthode findAny va souvent plus vite, car elle ignore l'ordre des éléments."
+      "fact": "En « mobile first », on enrichit les grands écrans surtout avec des règles `min-width`."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 2,
@@ -429,16 +417,28 @@
       "fact": "Beaucoup de frameworks les ignorent, car ils ne font pas partie des paramètres de requête classiques."
     },
     {
+      "number": 27,
+      "dir": "down",
+      "row": 14,
+      "col": 12,
+      "answer": "DOM",
+      "clue": "Arbre d'objets que JavaScript modifie, distinct du fichier HTML reçu (sigle)",
+      "alt": [
+        "`document.querySelector` y cherche un élément de la page (sigle)"
+      ],
+      "fact": "Le navigateur ajoute un `<tbody>` dans l'arbre d'un tableau même si le HTML n'en contient pas."
+    },
+    {
       "number": 28,
       "dir": "down",
       "row": 15,
       "col": 6,
       "answer": "SORT",
-      "clue": "Méthode Java qui réordonne une liste en place, selon un Comparator",
+      "clue": "`?___=-created_at` : demander à une API les éléments les plus récents en tête.",
       "alt": [
-        "Trie la liste elle-même : elle ne renvoie pas une copie triée"
+        "`aria-___=\"ascending\"` : signaler la colonne qui ordonne un tableau HTML."
       ],
-      "fact": "La méthode List.sort ne renvoie rien : elle modifie la liste elle-même."
+      "fact": "En JavaScript, `sort()` compare par défaut du texte : `10` passe avant `2`."
     }
   ]
 }

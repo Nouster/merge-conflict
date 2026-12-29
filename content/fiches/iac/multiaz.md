@@ -2,7 +2,7 @@
 mot: MULTIAZ
 titre: "Multi-AZ"
 niveau: 3
-voir_aussi: [ARN, DDOS]
+voir_aussi: [ARN]
 docs:
   - titre: "Amazon RDS – Déploiements Multi-AZ"
     url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html

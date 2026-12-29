@@ -2,7 +2,7 @@
 mot: "MUTABLE"
 titre: "Mutable"
 niveau: 3
-voir_aussi: ["PRECOND", "FAILFAST", "INVERSION"]
+voir_aussi: ["PRECOND", "INVERSION"]
 docs:
   - titre: "Refactoring.Guru – Les patrons de conception"
     url: https://refactoring.guru/fr/design-patterns

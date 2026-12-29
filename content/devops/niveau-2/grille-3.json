@@ -4,268 +4,40 @@
   "title": "Écrire un Dockerfile",
   "branch": "build/recette",
   "seed": 3,
-  "mystery": {
-    "answer": "DOCKERFILE",
-    "clue": "La recette texte qui décrit, instruction par instruction, comment construire une image.",
-    "fact": "Chaque instruction qui modifie les fichiers ajoute une couche."
-  },
+  "mystery": {"answer": "DOCKERFILE", "clue": "La recette texte qui décrit, instruction par instruction, comment construire une image.", "fact": "Chaque instruction qui modifie les fichiers ajoute une couche."},
   "words": [
-    {
-      "answer": "ATTEST",
-      "clue": "Joindre à un artefact une preuve signée de la façon dont il fut construit.",
-      "alt": [
-        "`actions/___-build-provenance`"
-      ],
-      "fact": "Elle permet de vérifier qu'une image vient bien de votre pipeline."
-    },
-    {
-      "answer": "STDOUT",
-      "clue": "Sortie standard où une application en conteneur doit écrire ses logs.",
-      "alt": [
-        "Les douze facteurs : les logs vont sur ___, pas dans un fichier."
-      ],
-      "fact": "La plateforme se charge ensuite de les collecter."
-    },
-    {
-      "answer": "USER",
-      "clue": "Instruction qui évite de faire tourner le conteneur en root.",
-      "alt": [
-        "`___ 1001`"
-      ],
-      "fact": "Par défaut, un conteneur tourne avec l'utilisateur root."
-    },
-    {
-      "answer": "ENTRYPOINT",
-      "clue": "Instruction qui fixe le programme lancé, que les arguments complètent.",
-      "alt": [
-        "Avec `CMD`, l'un fixe la commande, l'autre les arguments par défaut."
-      ],
-      "fact": "En forme « shell », les signaux n'atteignent pas l'application."
-    },
-    {
-      "answer": "MULTISTAGE",
-      "clue": "Build en plusieurs `FROM` pour ne garder que le livrable dans l'image finale.",
-      "alt": [
-        "`COPY --from=build` : la signature d'un build ___."
-      ],
-      "fact": "Les outils de compilation restent hors de l'image livrée."
-    },
-    {
-      "answer": "TAR",
-      "clue": "Format des archives que forment les couches d'une image.",
-      "alt": [
-        "`docker save` produit une archive ___."
-      ],
-      "fact": "`docker save` garde les couches, `export` aplatit un conteneur."
-    },
-    {
-      "answer": "USES",
-      "clue": "Clé qui appelle une action ou un workflow réutilisable, là où `run` lance un shell.",
-      "alt": [
-        "`___: ./.github/actions/setup`"
-      ],
-      "fact": "Un workflow réutilisable s'appelle avec elle au niveau du job."
-    },
-    {
-      "answer": "TRIGGER",
-      "clue": "Déclencheur d'une pipeline : push, demande de fusion, horaire ou appel.",
-      "alt": [
-        "GitLab permet de ___ un pipeline depuis un autre."
-      ],
-      "fact": "Trop de déclencheurs font tourner le même code plusieurs fois."
-    },
-    {
-      "answer": "MERGE",
-      "clue": "Fusion qui, sur `main`, déclenche souvent le déploiement.",
-      "alt": [
-        "___ request : le nom GitLab d'une pull request."
-      ],
-      "fact": "Une file de fusion teste le résultat avant de l'intégrer."
-    },
-    {
-      "answer": "TARGET",
-      "clue": "Option `docker build --___` qui s'arrête à une étape nommée.",
-      "alt": [
-        "`--___ test` : ne construire que l'étape de test."
-      ],
-      "fact": "Pratique pour avoir une image de développement et une de production."
-    },
-    {
-      "answer": "MATRIX",
-      "clue": "Lancer un même job avec plusieurs combinaisons de versions.",
-      "alt": [
-        "`strategy: ___:`"
-      ],
-      "fact": "`fail-fast` annule les autres combinaisons au premier échec."
-    },
-    {
-      "answer": "LOGS",
-      "clue": "Commande Docker qui affiche les sorties d'un conteneur.",
-      "alt": [
-        "`docker ___ -f web`"
-      ],
-      "fact": "Sans rotation, les fichiers où Docker les conserve peuvent remplir le disque."
-    },
-    {
-      "answer": "MANIFEST",
-      "clue": "Fichier qui décrit ce qu'on veut déployer, en YAML.",
-      "alt": [
-        "Une image multi-architecture est une liste de ces ___s."
-      ],
-      "fact": "Il se range dans Git à côté du code."
-    },
-    {
-      "answer": "COMPILER",
-      "clue": "Nom anglais de l'outil qui traduit le source ; l'image finale s'en passe.",
-      "alt": [
-        "L'étape `builder` le contient, l'image livrée non."
-      ],
-      "fact": "Un binaire Go peut partir dans une image presque vide."
-    },
-    {
-      "answer": "ALERT",
-      "clue": "Signal qui réveille quelqu'un, à distinguer d'un simple log.",
-      "alt": [
-        "___manager les regroupe et les route."
-      ],
-      "fact": "On alerte sur les symptômes plus que sur les causes."
-    },
-    {
-      "answer": "SKIP",
-      "clue": "Sauter une étape ou un run, sans le faire échouer.",
-      "alt": [
-        "`[___ ci]` dans un message de commit."
-      ],
-      "fact": "Un job sauté compte comme réussi pour les checks obligatoires."
-    },
-    {
-      "answer": "CHECK",
-      "clue": "Vérification obligatoire avant fusion dans une branche protégée.",
-      "alt": [
-        "Status ___ : vert ou rouge sur la demande."
-      ],
-      "fact": "Il faut le déclarer obligatoire dans les règles de branche."
-    },
-    {
-      "answer": "STAGING",
-      "clue": "Nom anglais du dernier environnement avant la prod, nourri de données factices.",
-      "alt": [
-        "`environment: ___` : sans approbation, contrairement à la prod."
-      ],
-      "fact": "Y tester la migration évite les mauvaises surprises."
-    },
-    {
-      "answer": "TOKEN",
-      "clue": "Secret de courte durée préférable à un mot de passe en CI.",
-      "alt": [
-        "OIDC échange une identité contre un ___ temporaire."
-      ],
-      "fact": "Plus sa durée est courte, moins une fuite coûte."
-    },
-    {
-      "answer": "UPDATE",
-      "clue": "Proposer une version plus récente d'une dépendance, ce que fait Dependabot.",
-      "alt": [
-        "`helm repo ___`"
-      ],
-      "fact": "Des mises à jour régulières évitent les grands sauts risqués."
-    },
-    {
-      "answer": "IMAGE",
-      "clue": "Modèle en lecture seule, dont le conteneur est l'instance vivante.",
-      "alt": [
-        "`docker pull` en télécharge une."
-      ],
-      "fact": "Elle est faite de couches empilées et partagées."
-    },
-    {
-      "answer": "PING",
-      "clue": "Test réseau le plus simple : la machine répond-elle ?",
-      "alt": [
-        "`___ db` depuis un conteneur : le nom se résout-il ?"
-      ],
-      "fact": "Beaucoup de réseaux bloquent ce message sans que le service soit mort."
-    },
-    {
-      "answer": "MIGRATION",
-      "clue": "Changement versionné du schéma d'une base, livré avec le code.",
-      "alt": [
-        "`V2__ajout_email.sql` : une ___ versionnée par Flyway."
-      ],
-      "fact": "La rendre compatible avec l'ancienne version permet de revenir en arrière."
-    },
-    {
-      "answer": "CVE",
-      "clue": "Identifiant public d'une faille de sécurité connue.",
-      "alt": [
-        "`___-2021-44228` : Log4Shell."
-      ],
-      "fact": "Les scanners d'images comparent vos paquets à ces identifiants."
-    },
-    {
-      "answer": "HTTP",
-      "clue": "Protocole de la sonde qui attend un code 2xx ou 3xx.",
-      "alt": [
-        "`livenessProbe` qui envoie un GET et lit le code : une sonde ___."
-      ],
-      "fact": "Un code 503 retire l'instance du trafic."
-    },
-    {
-      "answer": "ARGOCD",
-      "clue": "Outil GitOps à interface web qui signale les écarts entre le cluster et Git.",
-      "alt": [
-        "Son interface montre « Synced » ou « OutOfSync »."
-      ],
-      "fact": "Il tire les changements au lieu de les recevoir d'une pipeline."
-    },
-    {
-      "answer": "LINT",
-      "clue": "Vérification statique qui vaut aussi pour les Dockerfile et les workflows.",
-      "alt": [
-        "`npm run ___` : l'analyse statique lancée avant les tests."
-      ],
-      "fact": "actionlint repère les erreurs d'un workflow avant le push."
-    },
-    {
-      "answer": "VARIABLE",
-      "clue": "Valeur non secrète réglable par environnement, contrairement à un secret.",
-      "alt": [
-        "`vars.API_URL` lit une ___ de dépôt."
-      ],
-      "fact": "Elle s'affiche en clair dans les logs."
-    },
-    {
-      "answer": "ROOT",
-      "clue": "Utilisateur tout-puissant, à éviter dans un conteneur.",
-      "alt": [
-        "`USER 0` désigne ___."
-      ],
-      "fact": "Un échappement de conteneur avec lui compromet l'hôte."
-    },
-    {
-      "answer": "LEAN",
-      "clue": "Démarche des petits lots et du flux continu, héritée de l'industrie.",
-      "alt": [
-        "Limiter le travail en cours est un principe ___."
-      ],
-      "fact": "Un petit lot se teste et s'annule plus facilement."
-    },
-    {
-      "answer": "SSL",
-      "clue": "Nom historique encore porté par des options : le protocole réel est TLS.",
-      "alt": [
-        "« ___ Labs » : le site de Qualys qui note la configuration TLS d'un serveur."
-      ],
-      "fact": "SSL 3.0 a été retiré en 2015."
-    },
-    {
-      "answer": "CMD",
-      "clue": "Instruction qui donne la commande par défaut, remplaçable au lancement.",
-      "alt": [
-        "`docker run image sh` remplace ce que dit ___."
-      ],
-      "fact": "Seule la dernière du Dockerfile compte."
-    }
+    {"answer": "ATTEST", "clue": "Joindre à un artefact une preuve signée de la façon dont il fut construit.", "alt": ["`actions/___-build-provenance`"], "fact": "Elle permet de vérifier qu'une image vient bien de votre pipeline."},
+    {"answer": "STDOUT", "clue": "Sortie standard où une application en conteneur doit écrire ses logs.", "alt": ["Les douze facteurs : les logs vont sur ___, pas dans un fichier."], "fact": "La plateforme se charge ensuite de les collecter."},
+    {"answer": "USER", "clue": "Instruction qui évite de faire tourner le conteneur en root.", "alt": ["`___ 1001`"], "fact": "Par défaut, un conteneur tourne avec l'utilisateur root."},
+    {"answer": "ENTRYPOINT", "clue": "Instruction qui fixe le programme lancé, que les arguments complètent.", "alt": ["Avec `CMD`, l'un fixe la commande, l'autre les arguments par défaut."], "fact": "En forme « shell », les signaux n'atteignent pas l'application."},
+    {"answer": "MULTISTAGE", "clue": "Build en plusieurs `FROM` pour ne garder que le livrable dans l'image finale.", "alt": ["`COPY --from=build` : la signature d'un build ___."], "fact": "Les outils de compilation restent hors de l'image livrée."},
+    {"answer": "TAR", "clue": "Format des archives que forment les couches d'une image.", "alt": ["`docker save` produit une archive ___."], "fact": "`docker save` garde les couches, `export` aplatit un conteneur."},
+    {"answer": "USES", "clue": "Clé qui appelle une action ou un workflow réutilisable, là où `run` lance un shell.", "alt": ["`___: ./.github/actions/setup`"], "fact": "Un workflow réutilisable s'appelle avec elle au niveau du job."},
+    {"answer": "TRIGGER", "clue": "Déclencheur d'une pipeline : push, demande de fusion, horaire ou appel.", "alt": ["GitLab permet de ___ un pipeline depuis un autre."], "fact": "Trop de déclencheurs font tourner le même code plusieurs fois."},
+    {"answer": "MERGE", "clue": "Fusion qui, sur `main`, déclenche souvent le déploiement.", "alt": ["___ request : le nom GitLab d'une pull request."], "fact": "Une file de fusion teste le résultat avant de l'intégrer."},
+    {"answer": "TARGET", "clue": "Option `docker build --___` qui s'arrête à une étape nommée.", "alt": ["`--___ test` : ne construire que l'étape de test."], "fact": "Pratique pour avoir une image de développement et une de production."},
+    {"answer": "MATRIX", "clue": "Lancer un même job avec plusieurs combinaisons de versions.", "alt": ["`strategy: ___:`"], "fact": "`fail-fast` annule les autres combinaisons au premier échec."},
+    {"answer": "LOGS", "clue": "Commande Docker qui affiche les sorties d'un conteneur.", "alt": ["`docker ___ -f web`"], "fact": "Sans rotation, les fichiers où Docker les conserve peuvent remplir le disque."},
+    {"answer": "MANIFEST", "clue": "Fichier qui décrit ce qu'on veut déployer, en YAML.", "alt": ["Une image multi-architecture est une liste de ces ___s."], "fact": "Il se range dans Git à côté du code."},
+    {"answer": "COMPILER", "clue": "L'étape `builder` d'un build multi-étapes le contient ; l'image livrée, non.", "alt": ["Nom anglais de `javac` ; une image JRE de production ne l'embarque pas."], "fact": "Un binaire Go peut partir dans une image presque vide."},
+    {"answer": "ALERT", "clue": "Signal qui réveille quelqu'un, à distinguer d'un simple log.", "alt": ["___manager les regroupe et les route."], "fact": "On alerte sur les symptômes plus que sur les causes."},
+    {"answer": "SKIP", "clue": "Sauter une étape ou un run, sans le faire échouer.", "alt": ["`[___ ci]` dans un message de commit."], "fact": "Un job sauté compte comme réussi pour les checks obligatoires."},
+    {"answer": "CHECK", "clue": "Vérification obligatoire avant fusion dans une branche protégée.", "alt": ["Status ___ : vert ou rouge sur la demande."], "fact": "Il faut le déclarer obligatoire dans les règles de branche."},
+    {"answer": "STAGING", "clue": "Nom anglais du dernier environnement avant la prod, nourri de données factices.", "alt": ["`environment: ___` : sans approbation, contrairement à la prod."], "fact": "Y tester la migration évite les mauvaises surprises."},
+    {"answer": "TOKEN", "clue": "Secret de courte durée préférable à un mot de passe en CI.", "alt": ["OIDC échange une identité contre un ___ temporaire."], "fact": "Plus sa durée est courte, moins une fuite coûte."},
+    {"answer": "UPDATE", "clue": "Proposer une version plus récente d'une dépendance, ce que fait Dependabot.", "alt": ["`helm repo ___`"], "fact": "Des mises à jour régulières évitent les grands sauts risqués."},
+    {"answer": "IMAGE", "clue": "Modèle en lecture seule, dont le conteneur est l'instance vivante.", "alt": ["`docker pull` en télécharge une."], "fact": "Elle est faite de couches empilées et partagées."},
+    {"answer": "PING", "clue": "Test réseau le plus simple : la machine répond-elle ?", "alt": ["`___ db` depuis un conteneur : le nom se résout-il ?"], "fact": "Beaucoup de réseaux bloquent ce message sans que le service soit mort."},
+    {"answer": "MIGRATION", "clue": "Changement versionné du schéma d'une base, livré avec le code.", "alt": ["`V2__ajout_email.sql` : une ___ versionnée par Flyway."], "fact": "La rendre compatible avec l'ancienne version permet de revenir en arrière."},
+    {"answer": "CVE", "clue": "Identifiant public d'une faille de sécurité connue.", "alt": ["`___-2021-44228` : Log4Shell."], "fact": "Les scanners d'images comparent vos paquets à ces identifiants."},
+    {"answer": "HTTP", "clue": "Protocole de la sonde qui attend un code 2xx ou 3xx.", "alt": ["`livenessProbe` qui envoie un GET et lit le code : une sonde ___."], "fact": "Un code 503 retire l'instance du trafic."},
+    {"answer": "ARGOCD", "clue": "Outil GitOps à interface web qui signale les écarts entre le cluster et Git.", "alt": ["Son interface montre « Synced » ou « OutOfSync »."], "fact": "Il tire les changements au lieu de les recevoir d'une pipeline."},
+    {"answer": "LINT", "clue": "Vérification statique qui vaut aussi pour les Dockerfile et les workflows.", "alt": ["`npm run ___` : l'analyse statique lancée avant les tests."], "fact": "actionlint repère les erreurs d'un workflow avant le push."},
+    {"answer": "VARIABLE", "clue": "Valeur non secrète réglable par environnement, contrairement à un secret.", "alt": ["`vars.API_URL` lit une ___ de dépôt."], "fact": "Elle s'affiche en clair dans les logs."},
+    {"answer": "ROOT", "clue": "Utilisateur tout-puissant, à éviter dans un conteneur.", "alt": ["`USER 0` désigne ___."], "fact": "Un échappement de conteneur avec lui compromet l'hôte."},
+    {"answer": "LEAN", "clue": "Démarche des petits lots et du flux continu, héritée de l'industrie.", "alt": ["Limiter le travail en cours est un principe ___."], "fact": "Un petit lot se teste et s'annule plus facilement."},
+    {"answer": "SSL", "clue": "Sigle des directives `____protocols` de Nginx, qui activent pourtant TLS.", "alt": ["`http.___Verify=false` en CI : le réglage Git dangereux à ne jamais laisser."], "fact": "SSL 3.0 a été retiré en 2015."},
+    {"answer": "CMD", "clue": "Instruction qui donne la commande par défaut, remplaçable au lancement.", "alt": ["`docker run image sh` remplace ce que dit ___."], "fact": "Seule la dernière du Dockerfile compte."}
   ],
   "layout": [
     "1 4 down ATTEST",

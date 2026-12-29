@@ -2,7 +2,7 @@
 mot: CLEAN
 titre: "Phase clean"
 niveau: 1
-voir_aussi: [PATCH, SMOKE, WRAPPER]
+voir_aussi: [PATCH, WRAPPER]
 docs:
   - titre: "Apache Maven – Phase clean"
     url: https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html

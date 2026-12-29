@@ -2,7 +2,7 @@
 mot: "CURL"
 titre: "curl"
 niveau: 2
-voir_aussi: [REST, JSON]
+voir_aussi: [JSON]
 docs:
   - titre: "Documentation référence – curl"
     url: https://curl.se/docs/manpage.html

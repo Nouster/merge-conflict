@@ -118,9 +118,9 @@
       "row": 8,
       "col": 4,
       "answer": "ATOMIC",
-      "clue": "Se dit d'une opération indivisible : aucun thread ne la voit à moitié faite.",
+      "clue": "`___Integer` : compteur sûr pour compter en test des appels concurrents.",
       "alt": [
-        "`___Integer compteur = new ___Integer();`"
+        "Se dit d'une opération indivisible ; sinon un test concurrent devient instable."
       ],
       "fact": "`i++` cache trois étapes (lire, ajouter, écrire) : deux threads peuvent perdre une mise à jour."
     },
@@ -190,9 +190,9 @@
       "row": 15,
       "col": 8,
       "answer": "BYTES",
-      "clue": "Unités de 8 bits que l'on compare pour vérifier deux fichiers binaires.",
+      "clue": "`Files.readAll___(p)` : comparer un fichier produit à l'attendu, octet par octet.",
       "alt": [
-        "Playwright Python : `def screenshot(...) -> ___` rend l'image brute."
+        "`def screenshot(...) -> ___` : Playwright Python rend l'image à comparer."
       ],
       "fact": "Depuis Java 12, `Files.mismatch` donne la position de la première différence entre deux fichiers."
     },
@@ -370,11 +370,11 @@
       "row": 10,
       "col": 9,
       "answer": "NOTIFY",
-      "clue": "En Java, réveille un seul thread en attente sur un moniteur, et non tous.",
+      "clue": "`jest --___` : affiche une alerte du système avec le résultat des tests.",
       "alt": [
-        "`synchronized (verrou) { verrou.___(); }`"
+        "`___Mode: 'failure'` : réglage Jest, être prévenu seulement en cas d'échec."
       ],
-      "fact": "Appelée hors d'un bloc `synchronized` sur le même objet, cette méthode lève une exception."
+      "fact": "Le réglage `notifyMode` de Jest permet aussi d'être prévenu seulement quand le résultat change."
     },
     {
       "number": 24,

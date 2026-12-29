@@ -2,7 +2,7 @@
 mot: LOADER
 titre: "Loader (jar exécutable)"
 niveau: 3
-voir_aussi: ["WARMUP", "PINNING"]
+voir_aussi: ["PINNING"]
 docs:
   - titre: "Spring Boot – Auto-configuration"
     url: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html

@@ -2,7 +2,7 @@
 mot: README
 titre: "README"
 niveau: 1
-voir_aussi: [DEVOPS, OPS]
+voir_aussi: [OPS]
 docs:
   - titre: "GitHub Docs – README"
     url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes

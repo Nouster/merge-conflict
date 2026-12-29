@@ -2,7 +2,7 @@
 mot: "JSON"
 titre: "Sortie JSON"
 niveau: 2
-voir_aussi: [GRAPHQL, REST]
+voir_aussi: [GRAPHQL]
 docs:
   - titre: "Documentation GitHub – Sortie JSON"
     url: https://cli.github.com/manual/gh_help_formatting

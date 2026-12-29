@@ -118,9 +118,9 @@
       "row": 7,
       "col": 2,
       "answer": "WARNING",
-      "clue": "En anglais, message qui signale un risque sans bloquer le build.",
+      "clue": "Alerte d'un compilateur ou d'un analyseur de code qui n'arrête pas le build.",
       "alt": [
-        "Avec `-Xlint:deprecation`, `javac` écrit ce mot devant un appel déprécié, sans s'arrêter."
+        "`[___] Tests run: 8, Failures: 0, Skipped: 1` : bilan Maven d'un test ignoré."
       ],
       "fact": "Avec `javac -Werror`, le moindre avertissement fait échouer la compilation."
     },
@@ -238,9 +238,9 @@
       "row": 18,
       "col": 0,
       "answer": "RESPONSE",
-      "clue": "Ce que le serveur renvoie à une requête : statut, en-têtes et corps.",
+      "clue": "Ce que le test d'API reçoit et vérifie : statut, en-têtes et corps.",
       "alt": [
-        "`const ___ = await request.get('/api/users');` puis vérifier son statut."
+        "`const ___ = await request.get('/api'); expect(___).toBeOK();`"
       ],
       "fact": "Playwright ne lève pas d'erreur sur un statut 404 ou 500 : le test doit le vérifier lui-même."
     },
@@ -262,11 +262,11 @@
       "row": 0,
       "col": 10,
       "answer": "MISSING",
-      "clue": "Adjectif anglais d'un élément absent : fichier, import ou dépendance introuvable.",
+      "clue": "Lignes jamais exécutées, listées par `--cov-report=term-___`.",
       "alt": [
-        "pytest : `TypeError: f() ___ 1 required positional argument`."
+        "Échec pytest : `TypeError: f() ___ 1 required positional argument`."
       ],
-      "fact": "Jest signale un instantané absent mais le crée au premier passage, sauf avec l'option `--ci`."
+      "fact": "L'option `term-missing` de pytest-cov ajoute au rapport les numéros des lignes non couvertes."
     },
     {
       "number": 3,
@@ -274,9 +274,9 @@
       "row": 0,
       "col": 12,
       "answer": "FOUND",
-      "clue": "Code HTTP 404 `Not ___` : la ressource demandée n'existe pas.",
+      "clue": "Jest écrit `No tests ___` quand aucun fichier de test ne correspond au motif.",
       "alt": [
-        "Jest : `No tests ___` quand aucun fichier ne correspond au motif."
+        "`Error: No tests ___` : Playwright, quand le filtre ne retient aucun cas."
       ],
       "fact": "Par défaut, Jest échoue s'il ne trouve aucun test, sauf avec `--passWithNoTests`."
     },
@@ -298,9 +298,9 @@
       "row": 2,
       "col": 5,
       "answer": "TRUE",
-      "clue": "Booléen qu'une condition remplie doit produire.",
+      "clue": "Valeur que doit produire la condition pour que l'assertion booléenne passe.",
       "alt": [
-        "`expect(2 > 1).toBe(___);`"
+        "`expect(panier.estVide()).toBe(___);` : le panier doit être vide."
       ],
       "fact": "En JavaScript, `toBeTruthy()` accepte aussi `1` ou `\"oui\"` : `toBe(true)` est plus strict."
     },
@@ -310,9 +310,9 @@
       "row": 4,
       "col": 2,
       "answer": "VIEW",
-      "clue": "En MVC, la partie qui affiche les données à l'écran.",
+      "clue": "En test MockMvc, page choisie par le contrôleur, dont on vérifie le nom.",
       "alt": [
-        "Test Spring avec MockMvc : `andExpect(___().name(\"home\"))`."
+        "`andExpect(___().name(\"home\"))` : assertion Spring sur la page rendue."
       ],
       "fact": "Avec MockMvc, on peut vérifier le nom de la page choisie par un contrôleur sans ouvrir de navigateur."
     },

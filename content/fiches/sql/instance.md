@@ -2,7 +2,7 @@
 mot: INSTANCE
 titre: INSTANCE
 niveau: 1
-voir_aussi: [SERVER, DATABASE, HOST]
+voir_aussi: [DATABASE, HOST]
 docs:
   - titre: Documentation PostgreSQL – Fonctionnement du serveur
     url: https://www.postgresql.org/docs/current/runtime.html

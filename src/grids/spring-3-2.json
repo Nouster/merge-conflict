@@ -10,48 +10,48 @@
   "height": 19,
   "mystery": {
     "answer": "MONITORING",
-    "clue": "Observer l'application en continu : santé, mesures et traces.",
+    "clue": "Surveiller une appli Spring avec Actuator et Micrometer : santé et mesures.",
     "fact": "Les trois piliers d'observabilité sont souvent résumés par logs, métriques et traces.",
     "cells": [
       [
         5,
-        8
-      ],
-      [
-        13,
-        1
-      ],
-      [
-        15,
-        11
-      ],
-      [
-        4,
-        1
-      ],
-      [
-        0,
         4
       ],
       [
-        16,
-        5
+        13,
+        11
       ],
       [
-        9,
-        12
+        6,
+        10
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        0,
+        7
       ],
       [
         11,
         8
       ],
       [
-        4,
-        5
+        15,
+        7
       ],
       [
-        18,
-        3
+        6,
+        0
       ]
     ]
   },
@@ -122,9 +122,9 @@
       "row": 6,
       "col": 0,
       "answer": "GRAFANA",
-      "clue": "Visualisation des métriques Prometheus, sous forme de tableaux de bord",
+      "clue": "Trace en courbes ce que Prometheus collecte sur `/actuator/prometheus`",
       "alt": [
-        "Interface web de graphiques, branchée sur des sources de données"
+        "L'outil des tableaux « JVM Micrometer » qui montrent ton appli Spring"
       ],
       "fact": "Elle affiche les métriques sous forme de panneaux, rafraîchis automatiquement."
     },
@@ -157,12 +157,12 @@
       "dir": "across",
       "row": 9,
       "col": 6,
-      "answer": "SWAGGER",
-      "clue": "Chemin de l'interface graphique de l'API : `springdoc.___-ui.path=/docs`",
+      "answer": "STARTER",
+      "clue": "`spring-boot-___-web` : une dépendance qui amène Tomcat, Jackson et MVC",
       "alt": [
-        "Interface web qui affiche et teste une spécification OpenAPI"
+        "`acme-spring-boot-___` : le nom conseillé pour ta dépendance prête à l'emploi"
       ],
-      "fact": "Cette interface se génère à partir des annotations de l'API, sans code séparé."
+      "fact": "Le préfixe `spring-boot-` est réservé à l'équipe Spring : un tiers met son nom en tête."
     },
     {
       "number": 17,
@@ -191,8 +191,8 @@
     {
       "number": 22,
       "dir": "across",
-      "row": 13,
-      "col": 0,
+      "row": 14,
+      "col": 4,
       "answer": "AOT",
       "clue": "Compilation en avance : Spring analyse les beans au build au lieu du démarrage.",
       "alt": [
@@ -202,18 +202,6 @@
     },
     {
       "number": 24,
-      "dir": "across",
-      "row": 14,
-      "col": 2,
-      "answer": "ALERT",
-      "clue": "Clé d'une règle Prometheus qui déclenche une notification : `- ___: HighLatency`",
-      "alt": [
-        "Notification envoyée quand une règle reste vraie pendant une durée"
-      ],
-      "fact": "Une règle utilise souvent une clause for pour attendre avant de notifier."
-    },
-    {
-      "number": 26,
       "dir": "across",
       "row": 15,
       "col": 6,
@@ -225,7 +213,7 @@
       "fact": "Pour être fiable, elle doit être évaluée après les beans de l'utilisateur."
     },
     {
-      "number": 27,
+      "number": 25,
       "dir": "across",
       "row": 16,
       "col": 0,
@@ -237,7 +225,7 @@
       "fact": "Mono désigne zéro ou un élément, Flux une suite d'éléments."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 17,
       "col": 7,
@@ -249,16 +237,16 @@
       "fact": "Lancer une étape exécute aussi toutes celles qui la précèdent dans le cycle."
     },
     {
-      "number": 29,
+      "number": 28,
       "dir": "across",
       "row": 18,
-      "col": 1,
-      "answer": "TAG",
-      "clue": "Étiquette `application=boutique` attachée à une mesure pour la filtrer ou la regrouper.",
+      "col": 0,
+      "answer": "SWAGGER",
+      "clue": "Chemin de l'interface graphique de l'API : `springdoc.___-ui.path=/docs`",
       "alt": [
-        "Paire clé/valeur ajoutée à une mesure : `uri=/chats`, `status=200`."
+        "Interface web qui affiche et teste une spécification OpenAPI"
       ],
-      "fact": "Trop de valeurs différentes (un identifiant d'utilisateur) fait exploser le nombre de séries."
+      "fact": "Cette interface se génère à partir des annotations de l'API, sans code séparé."
     },
     {
       "number": 2,
@@ -290,9 +278,9 @@
       "row": 1,
       "col": 9,
       "answer": "JSON",
-      "clue": "Format texte d'échange `{ \"nom\": \"Felix\" }` que les API renvoient le plus souvent.",
+      "clue": "Ce que Jackson produit quand un `@RestController` renvoie un objet Java",
       "alt": [
-        "Spring le fabrique à partir d'un objet Java grâce à la bibliothèque Jackson."
+        "`@___Ignore` : cache un champ dans la réponse d'une API Spring"
       ],
       "fact": "Il vient de JavaScript mais se lit partout : `{}` pour un objet, `[]` pour une liste."
     },
@@ -349,12 +337,12 @@
       "dir": "down",
       "row": 6,
       "col": 10,
-      "answer": "FEIGN",
-      "clue": "Client HTTP déclaratif Spring Cloud : `@___Client(name = \"catalogue\")`",
+      "answer": "NETTY",
+      "clue": "Serveur réseau asynchrone utilisé par WebFlux : `io.___.channel`",
       "alt": [
-        "Une interface suffit, l'implémentation HTTP est générée"
+        "Cadre de communication non bloquant, avec tampons et canaux"
       ],
-      "fact": "Avec ce client déclaratif, un appel distant ressemble à un appel de méthode locale."
+      "fact": "Avec WebFlux, le serveur non bloquant par défaut est différent de Tomcat."
     },
     {
       "number": 14,
@@ -362,9 +350,9 @@
       "row": 7,
       "col": 12,
       "answer": "SCRAPE",
-      "clue": "Clé Prometheus qui décrit les cibles à interroger : `____configs:`",
+      "clue": "`____configs` avec `metrics_path: /actuator/prometheus` pour ton appli Spring",
       "alt": [
-        "Collecte périodique des métriques exposées par une application"
+        "Collecte périodique de `/actuator/prometheus` faite par Prometheus"
       ],
       "fact": "Prometheus interroge ces cibles à intervalle régulier pour lire leurs métriques."
     },
@@ -397,12 +385,12 @@
       "dir": "down",
       "row": 12,
       "col": 0,
-      "answer": "CANARY",
-      "clue": "Label Kubernetes d'un déploiement progressif : `track: ___`",
+      "answer": "IMPORTS",
+      "clue": "`META-INF/spring/…AutoConfiguration.___` : la liste lue par Boot dans ton jar",
       "alt": [
-        "Petite part du trafic envoyée à la nouvelle version avant généralisation"
+        "Depuis Boot 3, ce suffixe de fichier remplace `spring.factories` pour l'auto-config"
       ],
-      "fact": "Un déploiement progressif expose d'abord une minorité d'utilisateurs à la nouveauté."
+      "fact": "Ce fichier contient simplement un nom de classe complet par ligne."
     },
     {
       "number": 21,
@@ -419,18 +407,6 @@
     {
       "number": 23,
       "dir": "down",
-      "row": 13,
-      "col": 4,
-      "answer": "NETTY",
-      "clue": "Serveur réseau asynchrone utilisé par WebFlux : `io.___.channel`",
-      "alt": [
-        "Cadre de communication non bloquant, avec tampons et canaux"
-      ],
-      "fact": "Avec WebFlux, le serveur non bloquant par défaut est différent de Tomcat."
-    },
-    {
-      "number": 25,
-      "dir": "down",
       "row": 14,
       "col": 9,
       "answer": "DELAY",
@@ -439,6 +415,18 @@
         "Retarde l'émission d'un élément sans bloquer le thread"
       ],
       "fact": "Ce temps d'attente n'immobilise pas le thread, contrairement à Thread.sleep."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 16,
+      "col": 4,
+      "answer": "TAG",
+      "clue": "`Counter.builder(\"vente\").___(\"canal\", \"web\")` : étiquette Micrometer",
+      "alt": [
+        "`uri=/chats`, `status=200` : Spring ajoute ces étiquettes à ses mesures"
+      ],
+      "fact": "Trop de valeurs différentes (un identifiant d'utilisateur) fait exploser le nombre de séries."
     }
   ]
 }

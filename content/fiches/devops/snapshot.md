@@ -2,7 +2,7 @@
 mot: SNAPSHOT
 titre: "Version SNAPSHOT"
 niveau: 1
-voir_aussi: [TARGET, BINARY, GRADLE]
+voir_aussi: [TARGET, GRADLE]
 docs:
   - titre: "Apache Maven – Version SNAPSHOT"
     url: https://maven.apache.org/guides/getting-started/

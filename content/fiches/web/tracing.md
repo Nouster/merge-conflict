@@ -2,7 +2,7 @@
 mot: TRACING
 titre: "Traçage distribué"
 niveau: 3
-voir_aussi: [METRICS, MESH]
+voir_aussi: []
 docs:
   - titre: "MDN – Developer tools"
     url: https://developer.mozilla.org/en-US/docs/Glossary/Developer_tools

@@ -2,7 +2,7 @@
 mot: CLOUDTRAIL
 titre: CloudTrail
 niveau: 3
-voir_aussi: [IAM, CONFORMITE, TRACABLE]
+voir_aussi: [IAM, TRACABLE]
 docs:
   - titre: Documentation d'AWS – CloudTrail
     url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html

@@ -50,9 +50,9 @@
       "row": 2,
       "col": 0,
       "answer": "SESSION",
-      "clue": "Mémoire côté serveur qui retient l'utilisateur connecté entre deux requêtes.",
+      "clue": "`spring-___-data-redis` : partage entre instances l'état d'un utilisateur connecté",
       "alt": [
-        "Un cookie renvoyé à chaque appel permet de retrouver cet état gardé par le serveur."
+        "`___CreationPolicy.STATELESS` : Spring Security ne crée alors aucun état serveur"
       ],
       "fact": "C'est l'opposé d'une API sans état, qui ne garde rien."
     },
@@ -74,9 +74,9 @@
       "row": 4,
       "col": 1,
       "answer": "INDENT",
-      "clue": "Espaces en début de ligne qui structurent les niveaux d'un fichier YAML",
+      "clue": "Retrait qui, dans `application.yml`, place `port` sous `server` pour Spring",
       "alt": [
-        "Retrait de texte qui marque une hiérarchie, indispensable en YAML"
+        "`spring.jackson.serialization.___-output` : met en forme le JSON renvoyé"
       ],
       "fact": "En YAML, les tabulations sont interdites pour décaler les lignes."
     },
@@ -122,9 +122,9 @@
       "row": 9,
       "col": 0,
       "answer": "SELECT",
-      "clue": "Requête SQL qui lit des lignes d'une table sans les modifier",
+      "clue": "Instruction SQL qu'Hibernate émet quand `findById` va lire en base",
       "alt": [
-        "Instruction SQL de lecture, avec WHERE pour filtrer les résultats"
+        "Avec `show-sql`, un N+1 répète cette instruction pour chaque entité liée"
       ],
       "fact": "Une requête de lecture ne modifie jamais les données de la table."
     },
@@ -170,9 +170,9 @@
       "row": 14,
       "col": 7,
       "answer": "SECRET",
-      "clue": "Information sensible, comme un mot de passe, qu'on ne publie jamais",
+      "clue": "`client-___` : en OAuth2 avec Spring Security, le mot de passe de l'application",
       "alt": [
-        "Valeur confidentielle qu'on injecte via l'environnement plutôt que de la versionner"
+        "`___KeySpec` : enveloppe Java de la clé HMAC donnée au `JwtDecoder` de Spring"
       ],
       "fact": "Une variable d'environnement permet de fournir un mot de passe sans le versionner."
     },
@@ -206,9 +206,9 @@
       "row": 0,
       "col": 1,
       "answer": "PREFIX",
-      "clue": "Début commun de plusieurs clés de configuration, qui les regroupe",
+      "clue": "`@ConfigurationProperties(___ = \"app.mail\")` : regroupe des clés Spring",
       "alt": [
-        "Partie gauche d'une propriété, mise en tête pour regrouper ses réglages"
+        "`spring.thymeleaf.___` : vaut `classpath:/templates/` par défaut"
       ],
       "fact": "Spring peut lier toutes les propriétés d'un même préfixe à une seule classe."
     },
@@ -218,9 +218,9 @@
       "row": 0,
       "col": 6,
       "answer": "MONITOR",
-      "clue": "Observer en continu la santé et les métriques d'une application",
+      "clue": "Ce qu'Actuator aide à faire : suivre en continu santé et métriques de Spring",
       "alt": [
-        "Vérifier régulièrement que l'application répond et que ses indicateurs restent corrects"
+        "Rôle de Spring Boot Admin : garder l'œil sur tes instances grâce à leur Actuator"
       ],
       "fact": "Spring Boot Actuator expose des endpoints comme /actuator/health pour le suivi."
     },
@@ -230,11 +230,11 @@
       "row": 0,
       "col": 10,
       "answer": "IDE",
-      "clue": "Environnement de développement intégré, comme IntelliJ ou Eclipse, où l'on écrit le code",
+      "clue": "Spring Tools s'installe dans VS Code ou Eclipse : quel type de logiciel (sigle) ?",
       "alt": [
-        "Logiciel qui réunit édition, compilation et débogage dans une seule fenêtre"
+        "DevTools : un Build dans cet environnement suffit à redémarrer l'appli (sigle)"
       ],
-      "fact": "IntelliJ et VS Code sont des outils courants pour développer en Spring."
+      "fact": "IntelliJ ne compile pas à chaque enregistrement : DevTools attend alors un Build."
     },
     {
       "number": 4,
@@ -242,9 +242,9 @@
       "row": 0,
       "col": 12,
       "answer": "GENERATED",
-      "clue": "Se dit d'une valeur créée automatiquement par la base, comme un identifiant",
+      "clue": "`@___Value` : la base ou JPA fournit l'identifiant d'une entité Spring",
       "alt": [
-        "Qualifie une valeur fournie par la base plutôt que par le code Java"
+        "`___KeyHolder` : récupère avec `JdbcTemplate` l'identifiant créé par la base"
       ],
       "fact": "Avec IDENTITY, la base attribue l'identifiant au moment de l'insertion."
     },
@@ -254,9 +254,9 @@
       "row": 2,
       "col": 3,
       "answer": "STDOUT",
-      "clue": "Flux standard où un programme écrit ses messages par défaut dans la console",
+      "clue": "Flux où Spring Boot écrit par défaut ses messages, repris par `docker logs`",
       "alt": [
-        "Sortie par défaut d'un processus, qu'on peut rediriger vers un fichier"
+        "Le `ConsoleAppender` de Logback, utilisé par Spring Boot, vise ce flux par défaut"
       ],
       "fact": "Spring Boot écrit ses logs sur la sortie standard par défaut."
     },
@@ -290,9 +290,9 @@
       "row": 6,
       "col": 0,
       "answer": "ARGS",
-      "clue": "Paramètres passés à un programme au lancement, après son nom",
+      "clue": "`SpringApplication.run(App.class, ___)` : transmet la ligne de commande",
       "alt": [
-        "Valeurs saisies sur la ligne de commande, comme --server.port=9090"
+        "`run(String... ___)` : ce que reçoit un `CommandLineRunner` de Spring Boot"
       ],
       "fact": "Spring Boot lit les paramètres de ligne de commande de la forme --cle=valeur."
     },
@@ -302,9 +302,9 @@
       "row": 9,
       "col": 2,
       "answer": "LIMIT",
-      "clue": "Plafond qui borne une quantité, comme le nombre de lignes renvoyées",
+      "clue": "`___.of(10)` : borne le nombre de résultats d'une requête Spring Data",
       "alt": [
-        "Clause SQL qui ne garde que les N premières lignes d'un résultat"
+        "`findTop10By...` : Spring Data ajoute ce plafond à la requête SQL"
       ],
       "fact": "Borner un résultat évite de charger des milliers de lignes d'un coup."
     },
@@ -314,11 +314,11 @@
       "row": 9,
       "col": 5,
       "answer": "TRACE",
-      "clue": "Identifiant qui suit une requête de bout en bout, d'un service à l'autre.",
+      "clue": "Niveau de log le plus détaillé de Spring Boot, sous DEBUG",
       "alt": [
-        "Un en-tête normalisé W3C transporte cet identifiant d'un appel HTTP au suivant."
+        "`java -jar app.jar --___` : Spring Boot affiche alors ses détails les plus fins"
       ],
-      "fact": "Dans Boot 3, Micrometer Tracing a remplacé Spring Cloud Sleuth."
+      "fact": "Avec Micrometer Tracing, un identifiant `traceId` suit une requête d'un service Spring à l'autre."
     },
     {
       "number": 17,
@@ -326,9 +326,9 @@
       "row": 9,
       "col": 7,
       "answer": "KEY",
-      "clue": "Nom d'une propriété de configuration, situé à gauche du signe égal ou des deux-points",
+      "clue": "`@Cacheable(___ = \"#id\")` : choisit sous quel nom Spring range le résultat",
       "alt": [
-        "Identifiant textuel qui permet de retrouver une valeur dans une map ou un fichier"
+        "`@Map___Column` : colonne JPA qui indexe une `Map` dans une entité"
       ],
       "fact": "En properties, la clé et la valeur sont séparées par = ou par :."
     },
@@ -374,11 +374,11 @@
       "row": 13,
       "col": 1,
       "answer": "CODE",
-      "clue": "Nombre à trois chiffres d'une réponse HTTP qui indique le résultat de l'appel",
+      "clue": "`authorization____` : flux OAuth2 de Spring Security avec redirection",
       "alt": [
-        "Valeur comme 404 ou 200 qui résume le résultat d'une requête HTTP"
+        "`getStatus___()` : donne le 404 ou le 200 porté par une `ResponseEntity`"
       ],
-      "fact": "Un statut 2xx indique que la requête a réussi."
+      "fact": "En OAuth2, ce code à usage unique est échangé contre un jeton, côté serveur."
     },
     {
       "number": 24,
@@ -386,9 +386,9 @@
       "row": 13,
       "col": 3,
       "answer": "INFO",
-      "clue": "Niveau de journalisation du déroulement normal, entre DEBUG et WARN",
+      "clue": "Niveau de log par défaut de Spring Boot, entre DEBUG et WARN",
       "alt": [
-        "Niveau par défaut de Spring Boot : étapes importantes affichées, sans détail technique"
+        "`/actuator/___` : expose la version ou le commit de ton application Spring"
       ],
       "fact": "Par défaut, le logger racine de Spring Boot affiche les étapes normales du démarrage."
     },
@@ -398,9 +398,9 @@
       "row": 16,
       "col": 0,
       "answer": "ROW",
-      "clue": "Ligne d'une table SQL qui regroupe les valeurs d'un même enregistrement",
+      "clue": "`___Mapper` : interface Spring JDBC qui transforme chaque ligne en objet",
       "alt": [
-        "Enregistrement complet d'une table, avec une valeur par colonne"
+        "`BeanProperty___Mapper` : remplit un objet Java depuis un résultat SQL"
       ],
       "fact": "Une ligne correspond souvent à une entité JPA."
     },

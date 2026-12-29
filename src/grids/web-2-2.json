@@ -62,9 +62,9 @@
       "row": 0,
       "col": 6,
       "answer": "SNAKE",
-      "clue": "Convention de nommage en minuscules séparées par des tirets bas, comme `user_id`",
+      "clue": "Style `created_at` des champs JSON de nombreuses API, dit « ___ case ».",
       "alt": [
-        "Style de nommage Python pour variables et fonctions, comme `nombre_de_lignes`"
+        "Style de `per_page` dans l'API GitHub, à l'inverse de `perPage` (anglais)."
       ],
       "fact": "Le guide PEP 8 de Python recommande le snake_case pour les variables et les fonctions."
     },
@@ -98,9 +98,9 @@
       "row": 3,
       "col": 7,
       "answer": "ASSERT",
-      "clue": "Vérification automatique d'une condition dans un test, qui échoue si elle est fausse",
+      "clue": "`___.equal(res.status, 200)` : vérifier la réponse d'une API avec Chai.",
       "alt": [
-        "Dans un test d'API, instruction qui exige qu'une condition sur la réponse soit vraie"
+        "`console.___()` n'écrit dans le navigateur que si la condition est fausse."
       ],
       "fact": "Node.js fournit le module intégré node:assert pour écrire ces vérifications."
     },
@@ -158,9 +158,9 @@
       "row": 8,
       "col": 9,
       "answer": "ULID",
-      "clue": "Identifiant de 26 caractères, trié par date de création, proche d'un UUID",
+      "clue": "Identifiant de ressource de 26 caractères, sûr dans une URL et triable par date.",
       "alt": [
-        "Identifiant trié lexicographiquement, encodé en base 32 Crockford"
+        "Comme un UUID v4, mais dans `/orders/01J…` il se classe par date de création."
       ],
       "fact": "Un ULID commence par un horodatage sur 48 bits, ce qui le rend triable par date."
     },
@@ -182,11 +182,11 @@
       "row": 11,
       "col": 0,
       "answer": "COUNT",
-      "clue": "Fonction d'agrégation SQL qui renvoie le nombre de lignes d'un résultat",
+      "clue": "Champ `total____` d'une réponse de recherche : le nombre de résultats.",
       "alt": [
-        "Dans une réponse API, nombre d'éléments renvoyés dans la page courante"
+        "OData : `$___=true` ajoute à la réponse le nombre total d'éléments."
       ],
-      "fact": "Map.prototype.size, en JavaScript, donne le nombre d'entrées sans les recompter."
+      "fact": "Compter tous les résultats peut coûter cher : bien des API ne donnent que la page suivante."
     },
     {
       "number": 21,
@@ -206,9 +206,9 @@
       "row": 13,
       "col": 0,
       "answer": "MINOR",
-      "clue": "Deuxième numéro d'une version sémantique : ajout compatible de fonctionnalités",
+      "clue": "En SemVer, numéro d'API augmenté pour un nouvel endpoint sans casser les clients.",
       "alt": [
-        "Mise à jour sans rupture, comme passer de `2.4.1` à `2.5.0`"
+        "`2.4.1` → `2.5.0` : nouveaux champs dans la réponse, anciens clients intacts."
       ],
       "fact": "En versionnement sémantique, une version correctrice ne modifie que le dernier numéro."
     },
@@ -314,11 +314,11 @@
       "row": 1,
       "col": 0,
       "answer": "COMPOSITE",
-      "clue": "Identifiant formé de plusieurs champs réunis, comme (commande, ligne) en base",
+      "clue": "« ___ API » : un seul appel HTTP regroupe plusieurs sous-requêtes liées.",
       "alt": [
-        "Motif de conception qui traite un objet isolé et un groupe de la même façon"
+        "Ressource qui assemble les réponses de plusieurs services en une seule (anglais)."
       ],
-      "fact": "En SQL, on la déclare par exemple avec `PRIMARY KEY (commande_id, ligne_id)`."
+      "fact": "Regrouper les appels économise des allers-retours, très sensibles sur un réseau mobile."
     },
     {
       "number": 9,
@@ -362,9 +362,9 @@
       "row": 8,
       "col": 2,
       "answer": "SEQUENTIAL",
-      "clue": "Identifiant attribué dans l'ordre, un après l'autre, comme 1, 2, 3 par la base",
+      "clue": "`/users/41`, `/users/42` : des identifiants faciles à deviner, car ___ (anglais).",
       "alt": [
-        "Qui se fait l'un après l'autre, sans parallélisme ni concurrence"
+        "Qualifie des `fetch` enchaînés par `await`, à l'opposé de `Promise.all` (anglais)."
       ],
       "fact": "Des identifiants séquentiels permettent de deviner les ressources voisines, ce qui favorise l'énumération."
     },
@@ -398,9 +398,9 @@
       "row": 11,
       "col": 0,
       "answer": "CAMEL",
-      "clue": "Convention où chaque mot commence par une majuscule, sauf le premier : `userId`",
+      "clue": "Style `userId` courant dans les champs JSON, dit « ___ case ».",
       "alt": [
-        "Style de nommage JavaScript pour variables et fonctions, comme `getUserName`"
+        "Le DOM l'emploie : `background-color` devient `backgroundColor` en JavaScript."
       ],
       "fact": "Les méthodes intégrées de JavaScript suivent le camelCase, comme Object.getOwnPropertyNames."
     },
@@ -410,9 +410,9 @@
       "row": 12,
       "col": 7,
       "answer": "MAJOR",
-      "clue": "Premier numéro d'une version sémantique X.Y.Z, incrémenté pour une rupture incompatible",
+      "clue": "Version à augmenter quand un champ d'API disparaît : `/v1` devient `/v2` (anglais).",
       "alt": [
-        "Version d'une API qui casse la compatibilité, comme passer de `/v1` à `/v2`"
+        "Changement de version qui casse les clients, à l'opposé d'un simple ajout (anglais)."
       ],
       "fact": "Selon SemVer, une version 0.y.z est en développement et peut changer sans préavis."
     },

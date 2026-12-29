@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "MOCK",
-    "clue": "Doublure d'un objet réel, programmée pour répondre comme le test l'a prévu.",
+    "clue": "`@___itoBean` : remplace un bean Spring par une doublure réglée par le test.",
     "fact": "Mockito, présente dans le starter de test, est l'outil standard pour en créer.",
     "cells": [
       [
@@ -38,9 +38,9 @@
       "row": 0,
       "col": 10,
       "answer": "MVC",
-      "clue": "Patron d'architecture web qui sert des pages HTML, à distinguer d'une API JSON",
+      "clue": "`spring.___.*` : réglages du web Servlet de Spring, avec ses contrôleurs",
       "alt": [
-        "Séparation des données, de l'affichage et du traitement des requêtes web"
+        "`Mock___` : teste les contrôleurs Spring sans démarrer de serveur"
       ],
       "fact": "Dans Spring, un contrôleur annoté reçoit les requêtes HTTP et choisit la réponse."
     },
@@ -50,9 +50,9 @@
       "row": 1,
       "col": 2,
       "answer": "ASSERT",
-      "clue": "Vérifie le résultat d'un test, à distinguer de verify qui contrôle les appels",
+      "clue": "`___That(user.getName()).isEqualTo(\"Ada\")` : contrôle le résultat, pas l'appel",
       "alt": [
-        "Fait échouer le test si la condition sur le résultat est fausse"
+        "`___.notNull(id, \"id requis\")` : classe utilitaire de Spring qui vérifie"
       ],
       "fact": "Un test sans vérification explicite passe même si le code produit un résultat faux."
     },
@@ -62,9 +62,9 @@
       "row": 2,
       "col": 8,
       "answer": "AFTER",
-      "clue": "Exécuté à la fin de chaque test, à l'opposé de la version par classe",
+      "clue": "`@___Each` : nettoie à la fin de chaque test Spring, pas une fois par classe",
       "alt": [
-        "Annotation JUnit qui lance un code de nettoyage une fois le test terminé"
+        "`@___Returning` : conseil AOP Spring exécuté quand la méthode a réussi"
       ],
       "fact": "En JUnit 5, une méthode annotée s'exécute à la fin de chaque test."
     },
@@ -86,9 +86,9 @@
       "row": 5,
       "col": 0,
       "answer": "SORTING",
-      "clue": "Ordre des lignes renvoyées par une requête, à distinguer de leur filtrage",
+      "clue": "`PagingAnd___Repository` : Spring Data pagine et ordonne les résultats",
       "alt": [
-        "Ordonner les résultats selon un champ, à distinguer de la pagination"
+        "`ListPagingAnd___Repository` : ses résultats arrivent en `List`"
       ],
       "fact": "Dans Spring Data, un paramètre Pageable peut aussi transporter l'ordre des résultats."
     },
@@ -98,9 +98,9 @@
       "row": 5,
       "col": 8,
       "answer": "INDEX",
-      "clue": "Structure accélérant les recherches sur une colonne, distincte de la clé primaire",
+      "clue": "`@Table(___es = ...)` : JPA accélère la recherche sur une colonne non clé",
       "alt": [
-        "Liste ordonnée des valeurs d'une colonne, qui rend les lectures plus rapides"
+        "`@___ed` : Spring Data MongoDB accélère les recherches sur ce champ"
       ],
       "fact": "Une telle structure accélère les lectures mais ralentit les écritures."
     },
@@ -110,9 +110,9 @@
       "row": 7,
       "col": 6,
       "answer": "OPENAPI",
-      "clue": "Spécification d'une API REST au format JSON ou YAML, distincte de son interface",
+      "clue": "`springdoc-___` : décrit en JSON l'API de tes contrôleurs Spring",
       "alt": [
-        "Standard issu de Swagger pour décrire les routes et réponses d'une API web"
+        "Standard issu de Swagger que `springdoc` génère depuis ton appli Spring"
       ],
       "fact": "Avec springdoc, la description de l'API se génère à partir des contrôleurs Spring."
     },
@@ -122,9 +122,9 @@
       "row": 8,
       "col": 0,
       "answer": "DELETE",
-      "clue": "Verbe HTTP qui supprime une ressource, à distinguer de PUT ou PATCH",
+      "clue": "`@___Mapping` : route Spring qui supprime, à distinguer d'un remplacement",
       "alt": [
-        "Méthode HTTP demandant la suppression d'une ressource identifiée par son URL"
+        "`void ___ById(Long id);` : retire une ligne avec Spring Data"
       ],
       "fact": "Une suppression réussie renvoie souvent le statut 204, sans contenu."
     },
@@ -158,9 +158,9 @@
       "row": 11,
       "col": 1,
       "answer": "DUMMY",
-      "clue": "Objet factice qui ne sert qu'à remplir un paramètre, sans comportement simulé",
+      "clue": "Valeur bidon passée à un service Spring en test, jamais utilisée",
       "alt": [
-        "Valeur de remplissage passée à un test, qui n'est jamais réellement utilisée"
+        "Le `null` de `new OrderService(repo, null)`, là juste pour compiler le test"
       ],
       "fact": "Un objet de remplissage n'a aucun comportement, il sert seulement à compléter un appel."
     },
@@ -206,9 +206,9 @@
       "row": 16,
       "col": 9,
       "answer": "ROLE",
-      "clue": "Étiquette de droits comme ADMIN ou USER, attribuée à un utilisateur.",
+      "clue": "`has___(\"ADMIN\")` : réserve une route Spring Security à certains profils",
       "alt": [
-        "Un utilisateur peut en porter plusieurs : ADMIN ouvre plus de portes que USER."
+        "`___Hierarchy` : Spring fait hériter ADMIN des droits de USER"
       ],
       "fact": "Spring ajoute le préfixe `ROLE_` en interne : `ADMIN` devient `ROLE_ADMIN`."
     },
@@ -230,9 +230,9 @@
       "row": 0,
       "col": 2,
       "answer": "CAPTOR",
-      "clue": "Récupère les arguments passés à un double, pour les inspecter ensuite",
+      "clue": "`@___` : Mockito retient l'argument passé à un bean simulé, pour l'inspecter",
       "alt": [
-        "Objet qui conserve les valeurs reçues, à lire après l'exécution du test"
+        "`Argument___` : récupère l'`Order` passé à `save()` dans un test Spring"
       ],
       "fact": "Mockito permet de vérifier après coup les valeurs reçues par une dépendance simulée."
     },
@@ -242,9 +242,9 @@
       "row": 0,
       "col": 5,
       "answer": "DESIGN",
-      "clue": "Conception d'un code ou d'un test, à distinguer de son implémentation",
+      "clue": "Répartir les rôles entre `@Service` et `@Repository` avant de les implémenter",
       "alt": [
-        "Plan structuré de classes et de responsabilités, avant d'écrire le code"
+        "Choisir l'injection par constructeur dans Spring : un choix de ___"
       ],
       "fact": "Le patron Page Object encapsule les éléments d'une page web pour les tests."
     },
@@ -266,9 +266,9 @@
       "row": 0,
       "col": 12,
       "answer": "CSRF",
-      "clue": "Attaque qui fait agir un utilisateur connecté à son insu, distincte du XSS",
+      "clue": "Attaque bloquée par le jeton de formulaire que Spring Security exige par défaut",
       "alt": [
-        "Requête forgée depuis un autre site, envoyée avec les cookies de la victime"
+        "Un POST finit en 403 sans l'en-tête `X-XSRF-TOKEN` : quelle protection ?"
       ],
       "fact": "Spring Security protège par défaut les requêtes modifiant des données, comme POST."
     },
@@ -302,11 +302,11 @@
       "row": 5,
       "col": 1,
       "answer": "ORDERED",
-      "clue": "Qualifie des tests dont la séquence d'exécution est imposée explicitement",
+      "clue": "Interface Spring `___` : donne un rang de priorité à un composant",
       "alt": [
-        "Suite de tests dont la séquence d'exécution est fixée explicitement"
+        "`FilterRegistrationBean implements ___` : Spring peut classer ce filtre"
       ],
-      "fact": "Sans configuration, JUnit 5 n'ordonne pas les tests comme ils sont écrits dans le fichier."
+      "fact": "Avec `@Order` comme avec cette interface, la valeur la plus basse passe en premier."
     },
     {
       "number": 11,
@@ -314,9 +314,9 @@
       "row": 5,
       "col": 3,
       "answer": "TOKEN",
-      "clue": "En anglais : chaîne signée renvoyée à chaque appel à la place du mot de passe.",
+      "clue": "`Csrf___` : secret que Spring Security attend avec chaque formulaire",
       "alt": [
-        "En anglais : ce que porte `Authorization: Bearer eyJ...`."
+        "`JwtAuthentication___` : identité Spring bâtie sur un jeton Bearer"
       ],
       "fact": "Un JWT a trois parties séparées par des points : en-tête, charge utile, signature."
     },
@@ -374,9 +374,9 @@
       "row": 12,
       "col": 7,
       "answer": "MATCHER",
-      "clue": "Objet décrivant une condition à vérifier, plus expressif qu'un simple equals",
+      "clue": "`Request___` : objet Spring Security qui dit si une règle vise la requête",
       "alt": [
-        "Condition réutilisable qui indique si une valeur correspond à un critère"
+        "`MockMvcResult___s.status()` : conditions vérifiées sur une réponse Spring"
       ],
       "fact": "Mockito propose any() pour accepter n'importe quelle valeur dans un appel simulé."
     },
@@ -386,9 +386,9 @@
       "row": 12,
       "col": 12,
       "answer": "DOCKER",
-      "clue": "Outil de conteneurisation, à distinguer d'une machine virtuelle",
+      "clue": "`spring-boot-___-compose` : lance la base de `compose.yaml` au démarrage",
       "alt": [
-        "Logiciel qui lance une application dans un conteneur isolé du système hôte"
+        "`spring.___.compose.enabled` : Spring Boot pilote ou non tes conteneurs locaux"
       ],
       "fact": "Testcontainers lance de vrais services, comme une base, dans des conteneurs éphémères."
     },
@@ -410,9 +410,9 @@
       "row": 15,
       "col": 0,
       "answer": "SPY",
-      "clue": "Double partiel qui garde les vraies méthodes, à la différence d'un bouchon pur",
+      "clue": "`@Mockito___Bean` : garde le vrai bean Spring tout en l'observant",
       "alt": [
-        "Objet réel observé, dont certaines méthodes peuvent être simulées"
+        "`@___` : vraies méthodes conservées, sauf celles que Mockito simule"
       ],
       "fact": "Mockito permet de garder le comportement réel d'un objet tout en observant ses appels."
     }

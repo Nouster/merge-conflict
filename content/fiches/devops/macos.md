@@ -2,7 +2,7 @@
 mot: MACOS
 titre: "Runner macOS"
 niveau: 1
-voir_aussi: [DOWNLOAD, "NULL", TOKEN]
+voir_aussi: [TOKEN]
 docs:
   - titre: "GitHub Docs – Runner macOS"
     url: https://docs.github.com/en/actions/concepts/runners/github-hosted-runners
