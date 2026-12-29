@@ -2,7 +2,7 @@
 mot: "WHITESPACE"
 titre: "Espaces blancs"
 niveau: 2
-voir_aussi: [CRLF, STAT]
+voir_aussi: [STAT]
 docs:
   - titre: "Documentation Git – Espaces blancs"
     url: https://git-scm.com/docs/git-diff

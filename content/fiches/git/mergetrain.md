@@ -2,7 +2,7 @@
 mot: "MERGETRAIN"
 titre: "Merge train"
 niveau: 2
-voir_aussi: [QUEUE, TRAIN]
+voir_aussi: []
 docs:
   - titre: "Documentation GitLab – Merge train"
     url: https://docs.gitlab.com/ci/pipelines/merge_trains/

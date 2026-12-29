@@ -2,7 +2,7 @@
 mot: REGEXP
 titre: REGEXP
 niveau: 2
-voir_aussi: [LIKE, PATTERN, WILDCARD]
+voir_aussi: [LIKE, PATTERN]
 docs:
   - titre: Documentation MySQL – REGEXP
     url: https://dev.mysql.com/doc/refman/8.0/en/regexp.html

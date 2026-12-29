@@ -13,40 +13,40 @@
     "fact": "Il lit le classpath, jamais ton intention : si une bibliothèque est présente, il la configure.",
     "cells": [
       [
-        7,
-        5
+        10,
+        1
       ],
       [
         17,
         12
       ],
       [
-        18,
-        0
-      ],
-      [
-        0,
-        1
-      ],
-      [
-        7,
-        1
-      ],
-      [
         3,
         12
       ],
       [
-        10,
-        11
+        18,
+        4
       ],
       [
-        14,
+        7,
         7
       ],
       [
+        11,
+        9
+      ],
+      [
+        3,
+        4
+      ],
+      [
         1,
-        8
+        0
+      ],
+      [
+        15,
+        7
       ]
     ]
   },
@@ -56,12 +56,12 @@
       "dir": "across",
       "row": 0,
       "col": 0,
-      "answer": "LEAK",
-      "clue": "Objets encore référencés sans être utilisés : la mémoire grimpe au fil du temps",
+      "answer": "LAZY",
+      "clue": "`@___ @Service class ReportService {}` : un bean créé à son premier usage",
       "alt": [
-        "Problème où une collection statique grossit sans jamais se vider"
+        "`@ManyToOne(fetch = FetchType.___)` : ne charger l'auteur qu'à la demande"
       ],
-      "fact": "Une simple liste statique qui ne se vide jamais suffit à provoquer ce problème."
+      "fact": "En JPA, `@ManyToOne` est chargé immédiatement par défaut, contrairement à `@OneToMany`."
     },
     {
       "number": 5,
@@ -76,7 +76,7 @@
       "fact": "Cette annotation n'injecte rien : elle fixe seulement un ordre."
     },
     {
-      "number": 8,
+      "number": 7,
       "dir": "across",
       "row": 3,
       "col": 0,
@@ -88,7 +88,7 @@
       "fact": "Boot scanne par défaut les entités sous le package de la classe principale."
     },
     {
-      "number": 9,
+      "number": 8,
       "dir": "across",
       "row": 3,
       "col": 7,
@@ -100,7 +100,7 @@
       "fact": "Ce rapport liste chaque auto-configuration avec la raison de son activation ou de son refus."
     },
     {
-      "number": 11,
+      "number": 10,
       "dir": "across",
       "row": 5,
       "col": 0,
@@ -164,12 +164,12 @@
       "dir": "across",
       "row": 11,
       "col": 0,
-      "answer": "WEB",
-      "clue": "Starter `spring-boot-starter-___` qui embarque Tomcat et Spring MVC",
+      "answer": "LEAK",
+      "clue": "`spring.datasource.hikari.___-detection-threshold` : connexion jamais rendue",
       "alt": [
-        "Starter qui fait d'une appli Boot un serveur HTTP avec Spring MVC"
+        "Une `static Map` grossit dans un bean Spring jusqu'à l'`OutOfMemoryError`"
       ],
-      "fact": "Un starter regroupe des dépendances compatibles, pour éviter de les choisir une à une."
+      "fact": "Une simple liste statique qui ne se vide jamais suffit à provoquer ce problème."
     },
     {
       "number": 22,
@@ -187,18 +187,6 @@
       "number": 23,
       "dir": "across",
       "row": 14,
-      "col": 0,
-      "answer": "MONO",
-      "clue": "Type réactif qui émet zéro ou une valeur, puis se termine : `___<Chat>`.",
-      "alt": [
-        "Équivalent réactif d'un `Optional` asynchrone : une valeur à venir, ou aucune."
-      ],
-      "fact": "Rien ne se passe tant qu'on ne s'y abonne pas."
-    },
-    {
-      "number": 24,
-      "dir": "across",
-      "row": 14,
       "col": 5,
       "answer": "PROFILER",
       "clue": "Outil d'échantillonnage CPU de la JVM, cité comme `async-___`",
@@ -206,6 +194,18 @@
         "Mesure où le processeur passe son temps, sans modifier le code"
       ],
       "fact": "Il échantillonne régulièrement la pile d'appels pour trouver le code coûteux."
+    },
+    {
+      "number": 25,
+      "dir": "across",
+      "row": 15,
+      "col": 0,
+      "answer": "IOC",
+      "clue": "Tu n'écris aucun `new` : le conteneur crée les beans. Quel principe (sigle) ?",
+      "alt": [
+        "« Spring ___ container » : ce qu'incarne l'`ApplicationContext`"
+      ],
+      "fact": "L'injection de dépendances n'est qu'une des façons d'appliquer ce principe."
     },
     {
       "number": 27,
@@ -261,9 +261,9 @@
       "row": 0,
       "col": 7,
       "answer": "BEARER",
-      "clue": "Type d'authentification d'en-tête HTTP : `Authorization: ___ eyJhbGci...`",
+      "clue": "`Authorization: ___ eyJ...` : ce que lit `oauth2ResourceServer` de Spring",
       "alt": [
-        "Jeton envoyé à chaque requête, sans cookie de session"
+        "`headers.set___Auth(jwt)` : joint le jeton à un appel sortant de Spring"
       ],
       "fact": "Ce jeton est souvent un JWT, signé pour être vérifié par le serveur."
     },
@@ -292,19 +292,7 @@
       "fact": "Un objectif de niveau de service fixe un seuil à respecter, souvent sur plusieurs semaines."
     },
     {
-      "number": 7,
-      "dir": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "SANDBOX",
-      "clue": "Environnement isolé qui limite les actions d'un code non fiable",
-      "alt": [
-        "Bac à sable : on y exécute du code sans risque pour le système hôte"
-      ],
-      "fact": "Java a longtemps proposé un gestionnaire de sécurité pour limiter les actions d'un code."
-    },
-    {
-      "number": 10,
+      "number": 9,
       "dir": "down",
       "row": 3,
       "col": 11,
@@ -316,7 +304,7 @@
       "fact": "`ApplicationRunner` est son cousin : il reçoit les arguments déjà analysés."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "down",
       "row": 5,
       "col": 1,
@@ -326,6 +314,18 @@
         "`spring.autoconfigure.___=...` : liste des configurations à ne pas appliquer."
       ],
       "fact": "Utile pour un test sans base de données, alors que JPA est présent."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "DAO",
+      "clue": "`class User___ { JdbcTemplate jdbc; }` : la classe d'accès aux données (sigle)",
+      "alt": [
+        "`Jdbc___Support` : classe Spring de base qui fournit un `JdbcTemplate`"
+      ],
+      "fact": "`@Repository` traduit les erreurs propres à la base en `DataAccessException` de Spring."
     },
     {
       "number": 14,
@@ -380,34 +380,34 @@
       "dir": "down",
       "row": 11,
       "col": 0,
-      "answer": "WARMUP",
-      "clue": "Période où les premières requêtes sont lentes, le temps que la JVM optimise",
+      "answer": "LAZYINIT",
+      "clue": "`___ializationException: could not initialize proxy - no Session`",
       "alt": [
-        "Phase de chauffe de la JVM, avant qu'elle atteigne sa pleine vitesse"
+        "`@OneToMany` lue après la transaction : Hibernate lève `___ializationException`"
       ],
-      "fact": "Le JIT compile les méthodes fréquentes, ce qui accélère l'application après un temps."
+      "fact": "Le réglage `spring.jpa.open-in-view`, actif par défaut, masque souvent cette erreur en web."
     },
     {
       "number": 21,
       "dir": "down",
       "row": 11,
       "col": 2,
-      "answer": "BOUND",
-      "clue": "Participe anglais : une propriété de configuration rattachée à un objet Java typé",
+      "answer": "ASYNC",
+      "clue": "`@___` et `@Enable___` : la méthode rend la main et s'exécute ailleurs",
       "alt": [
-        "En anglais, état d'une propriété rattachée à un objet Java typé"
+        "`spring.mvc.___.request-timeout` : délai d'une réponse hors du thread servlet"
       ],
-      "fact": "Les propriétés se lient par préfixe, par exemple app.* vers une classe dédiée."
+      "fact": "Appelée depuis sa propre classe, la méthode annotée reste synchrone : le proxy est contourné."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "down",
       "row": 14,
       "col": 12,
       "answer": "REGEX",
-      "clue": "Langage de motifs qui décrit une forme de texte, pour valider un champ",
+      "clue": "Motif que `@Pattern` attend pour valider la forme d'un champ reçu par Spring",
       "alt": [
-        "Motif écrit en symboles, qui sert à chercher ou valider une chaîne"
+        "`[0-9]{5}` passé à `@Pattern` dans un DTO Spring : de quoi s'agit-il ?"
       ],
       "fact": "Un motif mal conçu peut mettre un temps énorme sur une entrée malveillante."
     },

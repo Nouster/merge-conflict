@@ -2,7 +2,7 @@
 mot: DECIMAL
 titre: DECIMAL
 niveau: 1
-voir_aussi: [FLOAT, NUMERIC, DECIMALS]
+voir_aussi: [FLOAT, NUMERIC]
 docs:
   - titre: Documentation MySQL – Types à virgule fixe
     url: https://dev.mysql.com/doc/refman/8.0/en/fixed-point-types.html

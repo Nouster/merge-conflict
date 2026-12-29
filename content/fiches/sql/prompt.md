@@ -2,7 +2,7 @@
 mot: PROMPT
 titre: PROMPT
 niveau: 1
-voir_aussi: ["SHELL", "TERMINAL", "CONNECTION"]
+voir_aussi: ["CONNECTION"]
 docs:
   - titre: "Documentation PostgreSQL – psql"
     url: https://www.postgresql.org/docs/current/app-psql.html

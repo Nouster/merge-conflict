@@ -4,268 +4,40 @@
   "title": "Aller plus vite",
   "branch": "perf/requetes",
   "seed": 18,
-  "mystery": {
-    "answer": "OPTIMIZER",
-    "clue": "Composant qui choisit la façon la moins coûteuse d'exécuter une requête.",
-    "fact": "Il se trompe surtout quand ses statistiques sont périmées."
-  },
+  "mystery": {"answer": "OPTIMIZER", "clue": "Composant qui choisit la façon la moins coûteuse d'exécuter une requête.", "fact": "Il se trompe surtout quand ses statistiques sont périmées."},
   "words": [
-    {
-      "answer": "BOTTLENECK",
-      "clue": "`# CPU 5 %, disque 100 %\n-- goulot : the ___ is I/O`",
-      "alt": [
-        "`top query: 82 % of total time\n-- the main ___`"
-      ],
-      "fact": "Optimiser ailleurs ne change presque rien au temps total."
-    },
-    {
-      "answer": "LATENCY",
-      "clue": "`avg ___: 2.1 ms (p99: 40 ms)`",
-      "alt": [
-        "`pgbench: ___ average = 4.2 ms`"
-      ],
-      "fact": "Elle mesure l'attente d'une opération, pas le débit."
-    },
-    {
-      "answer": "SCALAR",
-      "clue": "`ERROR: more than one row returned by\na subquery used as an expression\n-- ___ subquery`",
-      "alt": [
-        "`SELECT (SELECT max(x) FROM t);\n-- sous-requête ___`"
-      ],
-      "fact": "Une telle sous-requête doit donner une seule colonne et une ligne au plus."
-    },
-    {
-      "answer": "NULLABLE",
-      "clue": "`SELECT is____ FROM\ninformation_schema.columns;`",
-      "alt": [
-        "`@Column(___ = false)\nString email;`"
-      ],
-      "fact": "MySQL et PostgreSQL l'indiquent dans information_schema."
-    },
-    {
-      "answer": "LAZY",
-      "clue": "`FetchType.___`",
-      "alt": [
-        "`// could not initialize proxy\n// relation ___ lue trop tard`"
-      ],
-      "fact": "Il repousse la requête jusqu'au premier accès."
-    },
-    {
-      "answer": "INLINE",
-      "clue": "`WITH t AS NOT MATERIALIZED (…)\n-- la CTE devient ___`",
-      "alt": [
-        "`CREATE FUNCTION f(int) …\n-- SQL simple : corps mis ___`"
-      ],
-      "fact": "Fondre la sous-requête dans la principale laisse l'optimiseur filtrer plus tôt."
-    },
-    {
-      "answer": "UNDO",
-      "clue": "`ORA-01555: snapshot too old\n-- tablespace ___ trop petit`",
-      "alt": [
-        "`InnoDB : ___ log\n-- ancienne version d'une ligne`"
-      ],
-      "fact": "Ces anciennes versions servent à annuler et à lire un état cohérent."
-    },
-    {
-      "answer": "CDC",
-      "clue": "`# Debezium lit le WAL\n___: postgres -> kafka`",
-      "alt": [
-        "`op: \"u\", before: {…}, after: {…}\n# événement ___`"
-      ],
-      "fact": "Il publie les changements sans interroger les tables en boucle."
-    },
-    {
-      "answer": "REDUCE",
-      "clue": "`# Mongo\nmap-___`",
-      "alt": [
-        "`# moins de lignes lues\nindex to ___ I/O`"
-      ],
-      "fact": "Le modèle en deux étapes a popularisé le traitement distribué."
-    },
-    {
-      "answer": "REPLAY",
-      "clue": "`pg_last_xact_____timestamp()`",
-      "alt": [
-        "`SELECT pg_wal_____pause();`"
-      ],
-      "fact": "L'écart avec le primaire mesure le retard d'une réplique."
-    },
-    {
-      "answer": "RECOVERY",
-      "clue": "`FATAL: the database system\nis in ___ mode`",
-      "alt": [
-        "`SELECT pg_is_in____();`"
-      ],
-      "fact": "Au redémarrage après un crash, les journaux sont rejoués."
-    },
-    {
-      "answer": "SHARED",
-      "clue": "`-- InnoDB : lock mode S\n-- S = ___ lock`",
-      "alt": [
-        "`-- plusieurs lecteurs, aucun écrivain\nlock type: ___`"
-      ],
-      "fact": "Plusieurs lecteurs peuvent le détenir ensemble, pas un écrivain."
-    },
-    {
-      "answer": "LEAK",
-      "clue": "`HikariPool: connection ___\ndetection triggered`",
-      "alt": [
-        "`# connexion jamais fermée\nconnection ___`"
-      ],
-      "fact": "Une connexion oubliée finit par vider le pool."
-    },
-    {
-      "answer": "MEDIAN",
-      "clue": "`SELECT percentile_cont(0.5) …\n-- soit la ___`",
-      "alt": [
-        "`-- Oracle\nSELECT ___(salaire) FROM emp;`"
-      ],
-      "fact": "PostgreSQL n'a pas cette fonction : il passe par un percentile."
-    },
-    {
-      "answer": "MATVIEW",
-      "clue": "`SELECT * FROM pg____s;\n-- vues matérialisées`",
-      "alt": [
-        "`\\dm  -- psql : liste les ___s`"
-      ],
-      "fact": "On la rafraîchit à la demande pour éviter un calcul coûteux."
-    },
-    {
-      "answer": "NEW",
-      "clue": "`-- trigger BEFORE INSERT\nIF ___.prix < 0 THEN …`",
-      "alt": [
-        "`RETURN ___;  -- trigger BEFORE INSERT`"
-      ],
-      "fact": "OLD désigne la ligne d'avant, ce mot celle d'après."
-    },
-    {
-      "answer": "VERSION",
-      "clue": "`SELECT ___();\n-- PostgreSQL 17.2`",
-      "alt": [
-        "`UPDATE … SET ___ = ___ + 1\n-- verrouillage optimiste`"
-      ],
-      "fact": "MVCC garde plusieurs états d'une même ligne."
-    },
-    {
-      "answer": "WINDOW",
-      "clue": "`SELECT sum(x) OVER w FROM t\n___ w AS (ORDER BY d);`",
-      "alt": [
-        "`ERROR: ___ functions are not allowed\nin WHERE`"
-      ],
-      "fact": "On filtre leur résultat dans une requête englobante."
-    },
-    {
-      "answer": "BTREE",
-      "clue": "`CREATE INDEX ON c USING ___ (nom);`",
-      "alt": [
-        "`-- index par défaut : arbre B\n-- mot-clé : ___`"
-      ],
-      "fact": "Il sert l'égalité, les intervalles et le tri."
-    },
-    {
-      "answer": "RELEASE",
-      "clue": "`___ SAVEPOINT s1;`",
-      "alt": [
-        "`SELECT ____LOCK('job'); -- MySQL`"
-      ],
-      "fact": "Libérer un point de reprise garde les changements faits."
-    },
-    {
-      "answer": "REFERENCES",
-      "clue": "`cid INT ___ client(id)`",
-      "alt": [
-        "`ALTER TABLE cmd ADD FOREIGN KEY (c)\n  ___ client;`"
-      ],
-      "fact": "La colonne visée doit être une clé primaire ou unique."
-    },
-    {
-      "answer": "SKEW",
-      "clue": "`# 1 valeur = 90 % des lignes\ndata ___ sur ce shard`",
-      "alt": [
-        "`worker 1: 9M rows, worker 2: 10k\n-- ___`"
-      ],
-      "fact": "Un déséquilibre fait attendre tout le monde sur le plus chargé."
-    },
-    {
-      "answer": "REFRESH",
-      "clue": "`___ MATERIALIZED VIEW stats;`",
-      "alt": [
-        "`___ … VIEW CONCURRENTLY v;`"
-      ],
-      "fact": "Avec CONCURRENTLY, il faut un index unique et les lectures continuent."
-    },
-    {
-      "answer": "RETRY",
-      "clue": "`# 40P01 deadlock detected\n=> ___ the transaction`",
-      "alt": [
-        "`@___able(value = SQLException.class)`"
-      ],
-      "fact": "Sans délai croissant, les nouveaux essais aggravent la surcharge."
-    },
-    {
-      "answer": "DECLARE",
-      "clue": "`___ cur CURSOR FOR SELECT * FROM t;`",
-      "alt": [
-        "`$$ ___ n INT := 0; BEGIN … $$`"
-      ],
-      "fact": "Elle ouvre la section des variables d'un bloc."
-    },
-    {
-      "answer": "QUEUE",
-      "clue": "`SELECT … FOR UPDATE SKIP LOCKED\n-- une file (job ___)`",
-      "alt": [
-        "`wait: 12 clients in ___`"
-      ],
-      "fact": "Une table peut servir de file de travail sans outil externe."
-    },
-    {
-      "answer": "SOURCE",
-      "clue": "`MERGE INTO cible USING ___ s ON …`",
-      "alt": [
-        "`mysql> ___ schema.sql;`"
-      ],
-      "fact": "Le mot désigne aussi le serveur d'origine d'une réplication MySQL."
-    },
-    {
-      "answer": "MANAGED",
-      "clue": "`# Amazon RDS, Cloud SQL\n___ database service`",
-      "alt": [
-        "`sauvegardes et patchs automatiques\n-- base « ___ »`"
-      ],
-      "fact": "On délègue l'exploitation, pas la conception du schéma."
-    },
-    {
-      "answer": "SEQUENCE",
-      "clue": "`CREATE ___ num_facture;`",
-      "alt": [
-        "`ALTER ___ num_facture\nRESTART WITH 100;`"
-      ],
-      "fact": "Ses numéros ne sont pas rendus après un ROLLBACK : des trous sont normaux."
-    },
-    {
-      "answer": "COST",
-      "clue": "`(___=0.29..8.31 rows=1 width=40)`",
-      "alt": [
-        "`SET random_page____ = 1.1;`"
-      ],
-      "fact": "Ce nombre est une unité abstraite, pas des millisecondes."
-    },
-    {
-      "answer": "LOCK",
-      "clue": "`SELECT * FROM pg____s\nWHERE NOT granted;`",
-      "alt": [
-        "`___ TABLE t IN EXCLUSIVE MODE;`"
-      ],
-      "fact": "La plupart sont pris automatiquement par les commandes."
-    },
-    {
-      "answer": "VIEW",
-      "clue": "`CREATE ___ actifs AS\nSELECT * FROM u WHERE actif;`",
-      "alt": [
-        "`DROP ___ IF EXISTS v CASCADE;`"
-      ],
-      "fact": "C'est une requête enregistrée, sans données propres."
-    }
+    {"answer": "BOTTLENECK", "clue": "`slow_query_report:\n  ___: \"Seq Scan on orders\"\n  share_of_total_time: 92%`", "alt": ["`wait_event_type | wait_event\nIO              | DataFileRead\n___: disk`"], "fact": "Optimiser ailleurs ne change presque rien au temps total."},
+    {"answer": "LATENCY", "clue": "`$ pgbench -T 60 bench\n___ average = 4.213 ms\ntps = 2371.5`", "alt": ["`$ redis-cli --___\nmin: 0, max: 1, avg: 0.17`"], "fact": "Elle mesure l'attente d'une opération, pas le débit."},
+    {"answer": "SCALAR", "clue": "`ERROR: more than one row returned by\na subquery used as an expression\n-- ___ subquery`", "alt": ["`SELECT (SELECT max(x) FROM t);\n-- sous-requête ___`"], "fact": "Une telle sous-requête doit donner une seule colonne et une ligne au plus."},
+    {"answer": "NULLABLE", "clue": "`SELECT is____ FROM\ninformation_schema.columns;`", "alt": ["`@Column(___ = false)\nString email;`"], "fact": "MySQL et PostgreSQL l'indiquent dans information_schema."},
+    {"answer": "LAZY", "clue": "`FetchType.___`", "alt": ["`// could not initialize proxy\n// relation ___ lue trop tard`"], "fact": "Il repousse la requête jusqu'au premier accès."},
+    {"answer": "INLINE", "clue": "`WITH t AS NOT MATERIALIZED (…)\n-- la CTE devient ___`", "alt": ["`CREATE FUNCTION f(int) …\n-- SQL simple : corps mis ___`"], "fact": "Fondre la sous-requête dans la principale laisse l'optimiseur filtrer plus tôt."},
+    {"answer": "UNDO", "clue": "`ORA-01555: snapshot too old\n-- tablespace ___ trop petit`", "alt": ["`InnoDB : ___ log\n-- ancienne version d'une ligne`"], "fact": "Ces anciennes versions servent à annuler et à lire un état cohérent."},
+    {"answer": "CDC", "clue": "`# Debezium lit le WAL\n___: postgres -> kafka`", "alt": ["`op: \"u\", before: {…}, after: {…}\n# événement ___`"], "fact": "Il publie les changements sans interroger les tables en boucle."},
+    {"answer": "REDUCE", "clue": "`# Mongo\nmap-___`", "alt": ["`# moins de lignes lues\nindex to ___ I/O`"], "fact": "Le modèle en deux étapes a popularisé le traitement distribué."},
+    {"answer": "REPLAY", "clue": "`pg_last_xact_____timestamp()`", "alt": ["`SELECT pg_wal_____pause();`"], "fact": "L'écart avec le primaire mesure le retard d'une réplique."},
+    {"answer": "RECOVERY", "clue": "`FATAL: the database system\nis in ___ mode`", "alt": ["`SELECT pg_is_in____();`"], "fact": "Au redémarrage après un crash, les journaux sont rejoués."},
+    {"answer": "SHARED", "clue": "`-- InnoDB : lock mode S\n-- S = ___ lock`", "alt": ["`-- plusieurs lecteurs, aucun écrivain\nlock type: ___`"], "fact": "Plusieurs lecteurs peuvent le détenir ensemble, pas un écrivain."},
+    {"answer": "LEAK", "clue": "`HikariPool: connection ___\ndetection triggered`", "alt": ["`# connexion jamais fermée\nconnection ___`"], "fact": "Une connexion oubliée finit par vider le pool."},
+    {"answer": "MEDIAN", "clue": "`SELECT percentile_cont(0.5) …\n-- soit la ___`", "alt": ["`-- Oracle\nSELECT ___(salaire) FROM emp;`"], "fact": "PostgreSQL n'a pas cette fonction : il passe par un percentile."},
+    {"answer": "MATVIEW", "clue": "`SELECT * FROM pg____s;\n-- vues matérialisées`", "alt": ["`\\dm  -- psql : liste les ___s`"], "fact": "On la rafraîchit à la demande pour éviter un calcul coûteux."},
+    {"answer": "NEW", "clue": "`-- trigger BEFORE INSERT\nIF ___.prix < 0 THEN …`", "alt": ["`RETURN ___;  -- trigger BEFORE INSERT`"], "fact": "OLD désigne la ligne d'avant, ce mot celle d'après."},
+    {"answer": "VERSION", "clue": "`SELECT ___();\n-- PostgreSQL 17.2`", "alt": ["`UPDATE … SET ___ = ___ + 1\n-- verrouillage optimiste`"], "fact": "MVCC garde plusieurs états d'une même ligne."},
+    {"answer": "WINDOW", "clue": "`SELECT sum(x) OVER w FROM t\n___ w AS (ORDER BY d);`", "alt": ["`ERROR: ___ functions are not allowed\nin WHERE`"], "fact": "On filtre leur résultat dans une requête englobante."},
+    {"answer": "BTREE", "clue": "`CREATE INDEX ON c USING ___ (nom);`", "alt": ["`-- index par défaut : arbre B\n-- mot-clé : ___`"], "fact": "Il sert l'égalité, les intervalles et le tri."},
+    {"answer": "RELEASE", "clue": "`___ SAVEPOINT s1;`", "alt": ["`SELECT ____LOCK('job'); -- MySQL`"], "fact": "Libérer un point de reprise garde les changements faits."},
+    {"answer": "REFERENCES", "clue": "`cid INT ___ client(id)`", "alt": ["`ALTER TABLE cmd ADD FOREIGN KEY (c)\n  ___ client;`"], "fact": "La colonne visée doit être une clé primaire ou unique."},
+    {"answer": "SKEW", "clue": "`# 1 valeur = 90 % des lignes\ndata ___ sur ce shard`", "alt": ["`worker 1: 9M rows, worker 2: 10k\n-- ___`"], "fact": "Un déséquilibre fait attendre tout le monde sur le plus chargé."},
+    {"answer": "REFRESH", "clue": "`___ MATERIALIZED VIEW stats;`", "alt": ["`___ … VIEW CONCURRENTLY v;`"], "fact": "Avec CONCURRENTLY, il faut un index unique et les lectures continuent."},
+    {"answer": "RETRY", "clue": "`# 40P01 deadlock detected\n=> ___ the transaction`", "alt": ["`@___able(value = SQLException.class)`"], "fact": "Sans délai croissant, les nouveaux essais aggravent la surcharge."},
+    {"answer": "DECLARE", "clue": "`___ cur CURSOR FOR SELECT * FROM t;`", "alt": ["`$$ ___ n INT := 0; BEGIN … $$`"], "fact": "Elle ouvre la section des variables d'un bloc."},
+    {"answer": "QUEUE", "clue": "`SELECT … FOR UPDATE SKIP LOCKED\n-- une file (job ___)`", "alt": ["`wait: 12 clients in ___`"], "fact": "Une table peut servir de file de travail sans outil externe."},
+    {"answer": "SOURCE", "clue": "`MERGE INTO cible USING ___ s ON …`", "alt": ["`mysql> ___ schema.sql;`"], "fact": "Le mot désigne aussi le serveur d'origine d'une réplication MySQL."},
+    {"answer": "MANAGED", "clue": "`# Amazon RDS, Cloud SQL\n___ database service`", "alt": ["`sauvegardes et patchs automatiques\n-- base « ___ »`"], "fact": "On délègue l'exploitation, pas la conception du schéma."},
+    {"answer": "SEQUENCE", "clue": "`CREATE ___ num_facture;`", "alt": ["`ALTER ___ num_facture\nRESTART WITH 100;`"], "fact": "Ses numéros ne sont pas rendus après un ROLLBACK : des trous sont normaux."},
+    {"answer": "COST", "clue": "`(___=0.29..8.31 rows=1 width=40)`", "alt": ["`SET random_page____ = 1.1;`"], "fact": "Ce nombre est une unité abstraite, pas des millisecondes."},
+    {"answer": "LOCK", "clue": "`SELECT * FROM pg____s\nWHERE NOT granted;`", "alt": ["`___ TABLE t IN EXCLUSIVE MODE;`"], "fact": "La plupart sont pris automatiquement par les commandes."},
+    {"answer": "VIEW", "clue": "`CREATE ___ actifs AS\nSELECT * FROM u WHERE actif;`", "alt": ["`DROP ___ IF EXISTS v CASCADE;`"], "fact": "C'est une requête enregistrée, sans données propres."}
   ],
   "layout": [
     "3 1 across BOTTLENECK",

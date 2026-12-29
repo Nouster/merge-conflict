@@ -1,7 +1,7 @@
 ---
 mot: TREE
 titre: Tree
-niveau: 1
+niveau: 2
 voir_aussi: [BLOB, HASH, SNAPSHOT]
 docs:
   - titre: Pro Git – Les objets Git

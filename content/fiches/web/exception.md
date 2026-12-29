@@ -2,7 +2,7 @@
 mot: EXCEPTION
 titre: "Exception"
 niveau: 2
-voir_aussi: [RETRY, LOGGER]
+voir_aussi: [RETRY]
 docs:
   - titre: "MDN – Glossaire Exception"
     url: https://developer.mozilla.org/en-US/docs/Glossary/Exception

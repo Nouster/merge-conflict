@@ -2,7 +2,7 @@
 mot: OUTBOX
 titre: "Boîte d'envoi transactionnelle"
 niveau: 3
-voir_aussi: [DEDUP, TEMPORAL]
+voir_aussi: [DEDUP]
 docs:
   - titre: "microservices.io – Transactional outbox"
     url: https://microservices.io/patterns/data/transactional-outbox.html

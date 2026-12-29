@@ -2,7 +2,7 @@
 mot: "DELETE"
 titre: "Supprimer"
 niveau: 2
-voir_aussi: [REVOKE, DELETED]
+voir_aussi: [DELETED]
 docs:
   - titre: "Documentation Git – Supprimer"
     url: https://git-scm.com/docs/git-push

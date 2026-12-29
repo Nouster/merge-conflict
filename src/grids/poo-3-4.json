@@ -18,44 +18,44 @@
         11
       ],
       [
-        16,
-        0
-      ],
-      [
-        9,
+        12,
         4
       ],
       [
-        13,
-        10
+        6,
+        6
       ],
       [
-        3,
-        6
+        4,
+        0
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        1,
+        5
       ],
       [
         8,
         9
       ],
       [
-        6,
-        5
+        17,
+        12
       ],
       [
-        1,
-        0
-      ],
-      [
-        11,
-        0
-      ],
-      [
-        3,
+        9,
         2
       ],
       [
-        7,
-        0
+        13,
+        10
+      ],
+      [
+        1,
+        8
       ]
     ]
   },
@@ -133,7 +133,7 @@
       "fact": "Les guillemets du shell regroupent un argument."
     },
     {
-      "number": 15,
+      "number": 16,
       "dir": "across",
       "row": 8,
       "col": 9,
@@ -145,7 +145,7 @@
       "fact": "Le bug apparaît rarement, donc il est difficile à reproduire."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -173,15 +173,15 @@
       "dir": "across",
       "row": 11,
       "col": 0,
-      "answer": "NATIVE",
-      "clue": "`___ long currentTimeMillis();`",
+      "answer": "REMOVE",
+      "clue": "`List<String> l = new ArrayList<>(a);\nl.___(\"b\");`",
       "alt": [
-        "`public ___ int hashCode();\n// corps hors du langage`"
+        "`if (it.next().isEmpty()) {\n  it.___();\n}`"
       ],
-      "fact": "Le code natif, souvent en C, se charge avec `System.loadLibrary`."
+      "fact": "Sur une `List<Integer>`, un argument `int` désigne une position et non une valeur."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "across",
       "row": 13,
       "col": 4,
@@ -193,19 +193,19 @@
       "fact": "Contrairement à l'interblocage, les fils ne sont pas bloqués."
     },
     {
-      "number": 25,
+      "number": 26,
       "dir": "across",
-      "row": 15,
-      "col": 2,
-      "answer": "JIT",
-      "clue": "`-XX:+PrintCompilation // le ___`",
+      "row": 14,
+      "col": 1,
+      "answer": "JAVA",
+      "clue": "`package demo;\nimport ___.util.List;`",
       "alt": [
-        "`-XX:+TieredCompilation\n// paliers C1 puis C2 du ___`"
+        "`___.lang.Object o =\n    new ___.lang.Object();`"
       ],
-      "fact": "Ses optimisations faussent les micro-mesures."
+      "fact": "Les paquets en `java.` sont réservés au JDK."
     },
     {
-      "number": 26,
+      "number": 27,
       "dir": "across",
       "row": 15,
       "col": 6,
@@ -217,7 +217,7 @@
       "fact": "Avec `sorted` avant, tout le flux est lu."
     },
     {
-      "number": 29,
+      "number": 30,
       "dir": "across",
       "row": 17,
       "col": 2,
@@ -229,7 +229,7 @@
       "fact": "Java passe toujours par valeur."
     },
     {
-      "number": 30,
+      "number": 31,
       "dir": "across",
       "row": 18,
       "col": 6,
@@ -328,6 +328,18 @@
       "number": 14,
       "dir": "down",
       "row": 8,
+      "col": 5,
+      "answer": "SIZE",
+      "clue": "`int n = liste.___();`",
+      "alt": [
+        "`if (map.___() == 0) {\n  return;\n}`"
+      ],
+      "fact": "Un tableau Java a un champ `length`, une `String` a une méthode `length()`."
+    },
+    {
+      "number": 15,
+      "dir": "down",
+      "row": 8,
       "col": 7,
       "answer": "FACADE",
       "clue": "`Files.readString(p)\n// cache flux et encodage : ___`",
@@ -337,7 +349,7 @@
       "fact": "Elle ne bloque pas l'accès au sous-système."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "down",
       "row": 8,
       "col": 10,
@@ -347,30 +359,6 @@
         "`___Reference<String> ref;`"
       ],
       "fact": "`LongAdder` est préférable sous forte contention."
-    },
-    {
-      "number": 17,
-      "dir": "down",
-      "row": 9,
-      "col": 0,
-      "answer": "CONDITION",
-      "clue": "`var c = lock.new___();`",
-      "alt": [
-        "`c.await(); // c : une ___`"
-      ],
-      "fact": "Elle permet plusieurs files d'attente sur un même verrou."
-    },
-    {
-      "number": 18,
-      "dir": "down",
-      "row": 9,
-      "col": 5,
-      "answer": "IDE",
-      "clue": "`// Run configuration, points\n// d'arrêt : dans l'___`",
-      "alt": [
-        "`// IntelliJ, Eclipse : un ___`"
-      ],
-      "fact": "Il indexe le projet pour naviguer vite."
     },
     {
       "number": 21,
@@ -385,7 +373,19 @@
       "fact": "`count++` reste non atomique avec lui."
     },
     {
-      "number": 23,
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 2,
+      "answer": "NATIVE",
+      "clue": "`___ long currentTimeMillis();`",
+      "alt": [
+        "`public ___ int hashCode();\n// corps hors du langage`"
+      ],
+      "fact": "Le code natif, souvent en C, se charge avec `System.loadLibrary`."
+    },
+    {
+      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 6,
@@ -397,7 +397,7 @@
       "fact": "La méthode renvoie une copie à chaque appel."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "down",
       "row": 13,
       "col": 8,
@@ -409,19 +409,7 @@
       "fact": "`this` y désigne l'objet englobant, pas la lambda."
     },
     {
-      "number": 25,
-      "dir": "down",
-      "row": 15,
-      "col": 2,
-      "answer": "JAVA",
-      "clue": "`$ ___ -XX:+PrintFlagsFinal -version`",
-      "alt": [
-        "`$ ___ Main.___`"
-      ],
-      "fact": "Les paquets en `java.` sont réservés au JDK."
-    },
-    {
-      "number": 27,
+      "number": 28,
       "dir": "down",
       "row": 15,
       "col": 10,
@@ -433,7 +421,7 @@
       "fact": "Ce principe garde la logique près des données."
     },
     {
-      "number": 28,
+      "number": 29,
       "dir": "down",
       "row": 15,
       "col": 12,

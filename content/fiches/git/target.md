@@ -2,7 +2,7 @@
 mot: "TARGET"
 titre: "Branche cible"
 niveau: 2
-voir_aussi: [TRAIN, APPROVER]
+voir_aussi: [APPROVER]
 docs:
   - titre: "Documentation GitLab – Branche cible"
     url: https://docs.gitlab.com/user/project/merge_requests/

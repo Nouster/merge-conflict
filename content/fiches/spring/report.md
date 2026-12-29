@@ -2,7 +2,7 @@
 mot: REPORT
 titre: "Rapport d'auto-configuration"
 niveau: 3
-voir_aussi: ["WEB", "BEANS"]
+voir_aussi: ["BEANS"]
 docs:
   - titre: "Spring Boot – Auto-configuration"
     url: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html

@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "REFACTOR",
-    "clue": "Réorganiser le code sans changer ce qu'il fait (mot anglais).",
+    "clue": "Type Conventional Commits d'un commit qui réorganise le code sans corriger ni ajouter.",
     "fact": "Le préfixe `refactor:` signale un tel commit dans la convention des messages.",
     "cells": [
       [

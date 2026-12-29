@@ -2,7 +2,7 @@
 mot: WAIT
 titre: Attente (wait event)
 niveau: 3
-voir_aussi: [LOCK, LATENCY, OLTP]
+voir_aussi: [LOCK, LATENCY]
 docs:
   - titre: Documentation PostgreSQL – Supervision et statistiques
     url: https://www.postgresql.org/docs/current/monitoring-stats.html

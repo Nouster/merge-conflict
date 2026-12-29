@@ -2,7 +2,7 @@
 mot: LCP
 titre: "LCP : plus grand élément affiché"
 niveau: 3
-voir_aussi: [TBT, REALTIME]
+voir_aussi: [TBT]
 docs:
   - titre: "MDN – Glossaire : Largest Contentful Paint"
     url: https://developer.mozilla.org/en-US/docs/Glossary/Largest_Contentful_Paint

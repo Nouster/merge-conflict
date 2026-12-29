@@ -2,7 +2,7 @@
 mot: VARIABLE
 titre: Variable d'environnement
 niveau: 2
-voir_aussi: [COMMENT, LABEL, "NULL"]
+voir_aussi: [COMMENT, LABEL]
 docs:
   - titre: The Twelve-Factor App – Configuration
     url: https://12factor.net/fr/config

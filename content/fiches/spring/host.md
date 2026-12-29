@@ -2,7 +2,7 @@
 mot: HOST
 titre: "Host (Redis)"
 niveau: 3
-voir_aussi: ["VARS", "DOWN"]
+voir_aussi: ["DOWN"]
 docs:
   - titre: "Spring Boot – Packaging"
     url: https://docs.spring.io/spring-boot/reference/packaging/index.html

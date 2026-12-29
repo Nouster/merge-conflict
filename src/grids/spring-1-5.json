@@ -34,9 +34,9 @@
       "row": 0,
       "col": 5,
       "answer": "METRICS",
-      "clue": "Mesures chiffrées de l'état d'une application, comme le temps de réponse ou la mémoire",
+      "clue": "`/actuator/___` : liste les mesures Micrometer de l'application Spring",
       "alt": [
-        "Indicateurs collectés en continu et exposés, par exemple via Actuator"
+        "`management.___.enable.jvm=false` : coupe les mesures de la JVM"
       ],
       "fact": "Micrometer est la bibliothèque de Spring Boot pour collecter des mesures."
     },
@@ -46,9 +46,9 @@
       "row": 1,
       "col": 0,
       "answer": "SCHEMA",
-      "clue": "Structure d'une base : tables, colonnes et contraintes, sans les données",
+      "clue": "`___.sql` : fichier où Spring Boot attend la création des tables",
       "alt": [
-        "Description formelle des tables et de leurs liens dans une base"
+        "`hibernate.default____` : espace de noms des tables, réglé via `spring.jpa`"
       ],
       "fact": "Flyway et Liquibase font évoluer la structure d'une base par versions."
     },
@@ -82,9 +82,9 @@
       "row": 5,
       "col": 0,
       "answer": "CREATE",
-      "clue": "La lettre C de CRUD : l'opération qui produit un nouvel enregistrement",
+      "clue": "`spring.jpa.hibernate.ddl-auto=___` : Hibernate recrée le schéma au démarrage",
       "alt": [
-        "Dans CRUD, l'opération qui précède la lecture, la mise à jour et la suppression"
+        "`ResponseEntity.___d(uri)` : un contrôleur Spring répond 201"
       ],
       "fact": "Dans CRUD, les quatre opérations sont lire, créer, mettre à jour et supprimer."
     },
@@ -94,11 +94,11 @@
       "row": 6,
       "col": 5,
       "answer": "RELOAD",
-      "clue": "Relire une donnée depuis la base pour remplacer la copie en mémoire",
+      "clue": "`___ableResourceBundleMessageSource` : relit les messages sans redémarrer Spring",
       "alt": [
-        "Action qui recharge une entité depuis la base, par exemple avec EntityManager.refresh"
+        "`Live___` : DevTools rafraîchit la page du navigateur après tes changements"
       ],
-      "fact": "Dans une même session, une entité déjà chargée n'est pas relue depuis la base."
+      "fact": "Côté JPA, `EntityManager.refresh` relit une entité et écrase sa copie en mémoire."
     },
     {
       "number": 13,
@@ -118,9 +118,9 @@
       "row": 10,
       "col": 1,
       "answer": "CRUD",
-      "clue": "Les quatre opérations de base sur des données : créer, lire, mettre à jour, supprimer.",
+      "clue": "`___Repository` : interface Spring Data qui offre `save`, `findById`, `delete`",
       "alt": [
-        "`POST`, `GET`, `PUT`, `DELETE` : les quatre actions que ce sigle résume."
+        "`List___Repository` : variante de Spring Data 3 qui renvoie des `List`"
       ],
       "fact": "Un écran de gestion (liste, formulaire, suppression) n'est le plus souvent que ces quatre actions."
     },
@@ -130,9 +130,9 @@
       "row": 10,
       "col": 6,
       "answer": "DEFAULT",
-      "clue": "Valeur ou comportement utilisé quand rien n'est précisé explicitement",
+      "clue": "`@RequestParam(___Value = \"0\")` : valeur prise si le paramètre manque",
       "alt": [
-        "Réglage appliqué automatiquement si l'utilisateur ou le développeur n'en fournit pas"
+        "`spring.profiles.___` : profil Spring retenu quand aucun autre n'est activé"
       ],
       "fact": "Spring Boot démarre sur le port 8080 par défaut."
     },
@@ -142,9 +142,9 @@
       "row": 12,
       "col": 1,
       "answer": "UPDATE",
-      "clue": "Instruction SQL qui modifie des lignes existantes",
+      "clue": "`ddl-auto=___` : Hibernate complète le schéma sans le recréer",
       "alt": [
-        "Opération CRUD qui met à jour un enregistrement déjà présent en base"
+        "Avec `@Modifying`, un `@Query` peut lancer cette instruction de modification"
       ],
       "fact": "En JPA, une entité gérée puis modifiée est enregistrée au flush, sans appel à `save`."
     },
@@ -166,11 +166,11 @@
       "row": 14,
       "col": 0,
       "answer": "STORE",
-      "clue": "Espace de stockage où les données sont conservées pour être relues plus tard",
+      "clue": "`server.ssl.key-___` : fichier qui porte le certificat HTTPS de Spring Boot",
       "alt": [
-        "Magasin de données, qu'il soit une base, un fichier ou un cache"
+        "`Vector___` : interface de Spring AI qui conserve les embeddings"
       ],
-      "fact": "Redis peut servir de magasin clé-valeur, en mémoire et très rapide."
+      "fact": "Spring Boot accepte un magasin PKCS12 ou JKS, et aussi des certificats au format PEM."
     },
     {
       "number": 22,
@@ -178,11 +178,11 @@
       "row": 14,
       "col": 8,
       "answer": "LEVEL",
-      "clue": "Réglage d'isolation d'une transaction, plus ou moins strict face aux autres",
+      "clue": "`logging.___.root=WARN` : règle la verbosité de toute l'appli Spring Boot",
       "alt": [
-        "Valeur comme READ_COMMITTED ou SERIALIZABLE qui fixe l'isolation transactionnelle"
+        "`Log___.DEBUG` : énumération des seuils de journalisation de Spring Boot"
       ],
-      "fact": "READ_COMMITTED est un réglage fréquent, plus permissif que SERIALIZABLE."
+      "fact": "L'isolation d'une transaction Spring se règle avec `@Transactional(isolation = ...)`."
     },
     {
       "number": 25,
@@ -274,9 +274,9 @@
       "row": 1,
       "col": 0,
       "answer": "SEARCH",
-      "clue": "Retrouver des éléments selon des critères saisis, avec filtres et tri",
+      "clue": "`spring-boot-starter-data-elastic___` : starter de recherche plein texte",
       "alt": [
-        "Requête qui renvoie les résultats correspondant à un texte ou un filtre"
+        "`___Hits<Product>` : résultats d'une requête `ElasticsearchOperations` de Spring"
       ],
       "fact": "Un index sur la colonne recherchée accélère souvent ce type de requête."
     },
@@ -286,9 +286,9 @@
       "row": 5,
       "col": 8,
       "answer": "JOIN",
-      "clue": "Opération SQL qui combine les lignes de deux tables selon une condition",
+      "clue": "`@___Column` : désigne la clé étrangère d'une relation JPA",
       "alt": [
-        "Clause SQL qui relie deux tables sur une clé commune"
+        "`___ FETCH` : en JPQL, charge l'association avec l'entité et évite le N+1"
       ],
       "fact": "Sans condition, relier deux tables produit toutes les combinaisons possibles de lignes."
     },
@@ -298,9 +298,9 @@
       "row": 6,
       "col": 6,
       "answer": "EMBEDDED",
-      "clue": "Base de données lancée dans le même processus que l'application",
+      "clue": "`___DatabaseBuilder` : crée avec Spring une base H2 dans le processus",
       "alt": [
-        "Base légère, comme H2, idéale pour les tests et le développement"
+        "`@___Kafka` : lance un broker dans la JVM des tests Spring"
       ],
       "fact": "Spring Boot configure automatiquement H2 quand il est sur le classpath."
     },
@@ -310,9 +310,9 @@
       "row": 7,
       "col": 2,
       "answer": "USER",
-      "clue": "Personne qui se connecte à l'application et dont les droits sont vérifiés",
+      "clue": "`@WithMock___` : simule une personne connectée dans un test Spring Security",
       "alt": [
-        "Entité représentant un compte, souvent stockée dans une table dédiée"
+        "`___Details` : ce que Spring Security charge pour vérifier un compte"
       ],
       "fact": "Spring Security s'appuie sur un objet de compte pour vérifier les droits."
     },
@@ -322,9 +322,9 @@
       "row": 8,
       "col": 11,
       "answer": "RELEASE",
-      "clue": "Version publiée et figée d'une bibliothèque, qui ne change plus ensuite",
+      "clue": "Version définitive de Spring Boot, à l'opposé d'un `SNAPSHOT`",
       "alt": [
-        "Livraison officielle d'un logiciel, identifiée par un numéro de version"
+        "`maven.compiler.___` : version de Java visée, au moins 17 pour Spring Boot 3"
       ],
       "fact": "Un SNAPSHOT Maven peut changer d'un téléchargement à l'autre, contrairement à une version figée."
     },
@@ -334,9 +334,9 @@
       "row": 10,
       "col": 1,
       "answer": "COUNT",
-      "clue": "Fonction SQL d'agrégation qui renvoie le nombre de lignes d'un résultat",
+      "clue": "`long ___ByStatus(String s);` : Spring Data renvoie le nombre de lignes",
       "alt": [
-        "Méthode Spring Data qui renvoie un nombre plutôt qu'une liste d'entités"
+        "`repository.___()` : combien d'entités en base, sans les charger"
       ],
       "fact": "Spring Data peut écrire une requête de comptage à partir du nom de la méthode."
     },
@@ -358,9 +358,9 @@
       "row": 10,
       "col": 9,
       "answer": "API",
-      "clue": "Interface de programmation qu'un composant expose pour être utilisé par d'autres",
+      "clue": "Ce qu'expose un `@RestController` pour que d'autres programmes l'appellent",
       "alt": [
-        "Contrat qui décrit comment appeler un service, souvent en HTTP et JSON"
+        "`/___/chats` : préfixe courant des routes d'un contrôleur Spring qui sert du JSON"
       ],
       "fact": "Spring Boot peut générer une documentation des endpoints avec springdoc."
     },
@@ -382,9 +382,9 @@
       "row": 14,
       "col": 0,
       "answer": "SQL",
-      "clue": "Langage standard pour interroger et modifier des bases relationnelles",
+      "clue": "`@___(statements = \"DELETE FROM chat\")` : prépare la base d'un test Spring",
       "alt": [
-        "Langage déclaratif de requêtes, avec SELECT, INSERT, UPDATE et DELETE"
+        "`spring.jpa.show-___` : affiche les requêtes envoyées par Hibernate"
       ],
       "fact": "Chaque moteur de base relationnelle a de légères variantes de syntaxe, appelées dialectes."
     },
@@ -406,9 +406,9 @@
       "row": 14,
       "col": 12,
       "answer": "LAYER",
-      "clue": "Étage d'une image Docker : seul celui dont le contenu change est reconstruit et renvoyé.",
+      "clue": "`java -Djarmode=tools -jar app.jar list-___s` : découpage du jar Spring Boot",
       "alt": [
-        "Jar découpé en tranches (dépendances, code) : Docker réutilise celles inchangées."
+        "`___s.idx` : fichier du jar Spring Boot qui répartit dépendances et code"
       ],
       "fact": "Les dépendances changent rarement, le code souvent : on les range dans des étages séparés."
     }

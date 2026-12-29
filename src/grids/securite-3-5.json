@@ -142,9 +142,9 @@
       "row": 7,
       "col": 7,
       "answer": "SCHEMA",
-      "clue": "`ajv validate -s ___.json -d corps.json` : contrat de forme des données.",
+      "clue": "`additionalProperties: false` dans un ___ JSON : rejeter les champs injectés.",
       "alt": [
-        "`type: object, additionalProperties: false` : un ___ JSON strict."
+        "Valider chaque corps reçu contre un ___ bloque l'affectation de masse."
       ],
       "fact": "Refuser les champs inconnus bloque l'ajout sournois d'un `\"role\": \"admin\"`."
     },

@@ -14,55 +14,55 @@
     "fact": "Une spécification OpenAPI décrit l'API dans un fichier JSON ou YAML, et des outils en tirent la documentation.",
     "cells": [
       [
-        18,
-        8
+        17,
+        12
       ],
       [
         1,
         0
       ],
       [
-        6,
-        10
+        14,
+        2
+      ],
+      [
+        7,
+        11
+      ],
+      [
+        5,
+        5
       ],
       [
         11,
-        3
-      ],
-      [
-        12,
-        12
-      ],
-      [
-        1,
-        8
+        6
       ],
       [
         14,
-        7
+        9
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        2,
+        8
       ],
       [
         9,
         8
-      ],
-      [
-        18,
-        1
-      ],
-      [
-        6,
-        3
       ],
       [
         9,
         4
       ],
       [
-        16,
-        12
+        6,
+        1
       ],
       [
-        15,
+        12,
         10
       ]
     ]
@@ -146,38 +146,50 @@
       "row": 7,
       "col": 9,
       "answer": "STUB",
-      "clue": "Fausse dépendance renvoyant une réponse fixe, utilisée pendant les tests",
+      "clue": "Réponse d'API factice et figée, pour coder l'interface avant que le serveur existe.",
       "alt": [
-        "Implémentation minimale qui renvoie des valeurs préparées, sans logique"
+        "WireMock : `___For(get(\"/users\"))` simule une API HTTP."
       ],
       "fact": "Dans la terminologie de Martin Fowler, un stub renvoie des réponses figées, alors qu'un mock vérifie les appels."
     },
     {
       "number": 15,
       "dir": "across",
-      "row": 9,
-      "col": 6,
-      "answer": "BETA",
-      "clue": "Version d'essai publique, encore susceptible de changer avant la sortie",
+      "row": 8,
+      "col": 1,
+      "answer": "SLOT",
+      "clue": "Dans un Web Component, la place laissée au contenu fourni par la page (balise)",
       "alt": [
-        "Étape de test qui suit l'alpha et précède la sortie officielle"
+        "`<___ name=\"titre\">Sans titre</___>` : texte par défaut d'un composant web"
       ],
-      "fact": "Dans l'alphabet grec, alpha est suivi de bêta, d'où ces noms pour les phases de test."
+      "fact": "Le contenu projeté reste dans le DOM de la page, dont le CSS continue de le styler."
     },
     {
       "number": 16,
       "dir": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "BETA",
+      "clue": "`/v1___/models` : un chemin d'API encore à l'essai, susceptible de changer.",
+      "alt": [
+        "Canal d'un navigateur qui teste la prochaine version avant sa sortie pour tous."
+      ],
+      "fact": "Dans l'alphabet grec, alpha est suivi de bêta, d'où ces noms pour les phases de test."
+    },
+    {
+      "number": 17,
+      "dir": "across",
       "row": 10,
       "col": 0,
       "answer": "SLA",
-      "clue": "Engagement contractuel sur le taux de disponibilité d'un service",
+      "clue": "Contrat d'une API payante : disponibilité promise et pénalités si elle n'est pas tenue.",
       "alt": [
-        "Contrat fixant la disponibilité minimale promise par un fournisseur"
+        "`99,9 %` d'uptime garanti par écrit au client d'une API : clause de ce contrat."
       ],
       "fact": "Une disponibilité de 99,9 % autorise environ 8 h 45 d'indisponibilité par an."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "across",
       "row": 10,
       "col": 9,
@@ -189,7 +201,7 @@
       "fact": "Les API d'import en masse peuvent renvoyer le statut 207 pour détailler le succès de chaque élément."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "across",
       "row": 11,
       "col": 2,
@@ -201,19 +213,19 @@
       "fact": "L'en-tête HTTP Sunset indique aux clients la date prévue de retrait d'une ressource."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "across",
       "row": 12,
       "col": 9,
       "answer": "ENUM",
-      "clue": "Liste fermée de valeurs autorisées pour un champ",
+      "clue": "`\"status\": { \"___\": [\"open\", \"closed\"] }` dans un JSON Schema.",
       "alt": [
-        "Dans OpenAPI, mot-clé qui limite une valeur à une liste de choix"
+        "OpenAPI : au lieu d'un `string` libre, ce mot-clé n'autorise que la liste donnée."
       ],
       "fact": "En Java, un enum est une classe à part entière, pas une simple constante entière."
     },
     {
-      "number": 23,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 2,
@@ -230,9 +242,9 @@
       "row": 16,
       "col": 0,
       "answer": "SUMMARY",
-      "clue": "Résumé court qui condense un contenu plus long, souvent en tête de page",
+      "clue": "Balise `<___>` : le titre cliquable d'un bloc `<details>`.",
       "alt": [
-        "Balise HTML donnant le titre cliquable d'un bloc qui se déplie"
+        "OpenAPI : champ `___` qui décrit une opération en une ligne dans la doc."
       ],
       "fact": "En HTML, la balise summary s'utilise dans details pour afficher un titre cliquable."
     },
@@ -338,11 +350,11 @@
       "row": 3,
       "col": 12,
       "answer": "FEEDBACK",
-      "clue": "Retour qu'un lecteur adresse aux auteurs, souvent via un formulaire",
+      "clue": "Retour visible d'une interface après un clic : spinner, bouton enfoncé (anglais).",
       "alt": [
-        "Avis recueilli sous forme de bouton « utile » ou de commentaire"
+        "Bootstrap : la classe `invalid-___` affiche le message d'erreur sous un champ."
       ],
-      "fact": "Le terme rétroaction est un équivalent français de feedback, notamment en automatique."
+      "fact": "Au-delà d'environ un dixième de seconde sans réaction, une interface semble moins directe."
     },
     {
       "number": 10,
@@ -362,9 +374,9 @@
       "row": 6,
       "col": 2,
       "answer": "RELEASE",
-      "clue": "Version figée d'un logiciel, publiée et étiquetée pour les utilisateurs",
+      "clue": "`GET /repos/{owner}/{repo}/___s/latest` : la dernière version publiée.",
       "alt": [
-        "Mise à disposition officielle d'une version, avec numéro et notes"
+        "`element.___PointerCapture(id)` : l'élément rend la main sur le pointeur."
       ],
       "fact": "Dans le versionnage sémantique, incrémenter la version majeure signale un changement incompatible."
     },
@@ -386,14 +398,14 @@
       "row": 7,
       "col": 9,
       "answer": "STABLE",
-      "clue": "Qualifie une version sur laquelle les clients peuvent compter sans surprise",
+      "clue": "Canal grand public d'un navigateur, à l'opposé des canaux Beta et Canary (anglais).",
       "alt": [
-        "Se dit d'une version figée et non expérimentale, prête pour la production"
+        "Étiquette d'une version d'API sur laquelle les clients peuvent compter (anglais)."
       ],
       "fact": "Le versionnage sémantique ne garantit la compatibilité qu'à partir de la version 1.0.0."
     },
     {
-      "number": 16,
+      "number": 17,
       "dir": "down",
       "row": 10,
       "col": 0,
@@ -405,7 +417,7 @@
       "fact": "Dans OpenAPI, un même fichier peut déclarer plusieurs serveurs, par exemple production et préproduction."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "down",
       "row": 11,
       "col": 5,
@@ -417,19 +429,19 @@
       "fact": "Un contrat de support peut prévoir un délai de réponse garanti selon la gravité."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "down",
       "row": 12,
-      "col": 10,
-      "answer": "NOTNULL",
-      "clue": "Contrainte SQL qui interdit une valeur absente dans une colonne",
+      "col": 12,
+      "answer": "METHOD",
+      "clue": "GET ou POST dans une requête : le verbe, distinct de l'URL (terme anglais)",
       "alt": [
-        "Règle de base de données obligeant chaque ligne à avoir une valeur"
+        "`fetch(url, { ___: 'DELETE' })` : l'option qui remplace le GET par défaut"
       ],
-      "fact": "En SQL, NULL n'est égal à aucune valeur, pas même à un autre NULL."
+      "fact": "Le verbe est sensible à la casse : pour HTTP, `get` n'est pas la même chose que `GET`."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "down",
       "row": 13,
       "col": 3,
@@ -441,7 +453,7 @@
       "fact": "Un type MIME se compose d'un type et d'un sous-type séparés par une barre oblique, comme text/html."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "down",
       "row": 14,
       "col": 8,
@@ -451,18 +463,6 @@
         "Élément HTML vide, sans balise fermante, pour insérer un PDF ou un autre contenu"
       ],
       "fact": "La balise embed est une balise vide : elle n'accepte aucun contenu entre ses balises."
-    },
-    {
-      "number": 25,
-      "dir": "down",
-      "row": 14,
-      "col": 12,
-      "answer": "QUOTA",
-      "clue": "Part d'appels allouée à chaque client par jour ou par mois, avant tout refus",
-      "alt": [
-        "Limite de consommation fixée par un fournisseur ; la dépasser déclenche une erreur 429"
-      ],
-      "fact": "Une erreur HTTP 429 signale qu'un client a envoyé trop de requêtes sur une période donnée."
     }
   ]
 }

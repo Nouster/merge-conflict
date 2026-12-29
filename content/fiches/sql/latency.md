@@ -2,7 +2,7 @@
 mot: LATENCY
 titre: Latence
 niveau: 3
-voir_aussi: [WAIT, OLTP, CACHE]
+voir_aussi: [WAIT, CACHE]
 docs:
   - titre: Documentation PostgreSQL – Statistiques et supervision
     url: https://www.postgresql.org/docs/current/monitoring-stats.html

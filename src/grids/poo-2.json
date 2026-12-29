@@ -13,28 +13,28 @@
     "fact": "L'encapsulation permet de changer l'implémentation d'une classe sans casser le code qui l'utilise.",
     "cells": [
       [
-        8,
-        8
+        7,
+        9
       ],
       [
         18,
         1
       ],
       [
-        0,
+        2,
         0
       ],
       [
-        17,
-        11
-      ],
-      [
-        7,
-        2
-      ],
-      [
-        3,
+        16,
         12
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        15,
+        7
       ],
       [
         15,
@@ -45,24 +45,24 @@
         5
       ],
       [
-        13,
+        10,
+        4
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        10,
         8
       ],
       [
-        11,
-        11
-      ],
-      [
-        1,
-        9
-      ],
-      [
-        12,
-        2
-      ],
-      [
-        6,
-        6
+        13,
+        10
       ]
     ]
   },
@@ -71,28 +71,16 @@
       "number": 1,
       "dir": "across",
       "row": 0,
-      "col": 0,
-      "answer": "CHECKED",
-      "clue": "Exception que le compilateur oblige à attraper ou à déclarer.",
+      "col": 2,
+      "answer": "SCANNER",
+      "clue": "Plus pratique que `BufferedReader` pour lire des nombres saisis.",
       "alt": [
-        "`IOException` en est une, `NullPointerException` non."
+        "`___ sc = new ___(System.in);`"
       ],
-      "fact": "Ce choix propre à Java reste débattu : Kotlin ne l'a pas repris."
+      "fact": "Fermer celui de `System.in` ferme aussi le clavier pour la suite."
     },
     {
       "number": 3,
-      "dir": "across",
-      "row": 1,
-      "col": 7,
-      "answer": "SWITCH",
-      "clue": "Il remplace une chaîne de `else if` qui testent la même valeur.",
-      "alt": [
-        "Sa forme moderne s'écrit avec des flèches `->`."
-      ],
-      "fact": "Sur un `enum`, le compilateur peut vérifier que tous les cas sont là."
-    },
-    {
-      "number": 5,
       "dir": "across",
       "row": 2,
       "col": 0,
@@ -104,7 +92,7 @@
       "fact": "La perdre rend le débogage bien plus pénible."
     },
     {
-      "number": 8,
+      "number": 7,
       "dir": "across",
       "row": 4,
       "col": 0,
@@ -116,7 +104,7 @@
       "fact": "Sur un `null`, il lève `NullPointerException`."
     },
     {
-      "number": 10,
+      "number": 9,
       "dir": "across",
       "row": 4,
       "col": 9,
@@ -128,7 +116,7 @@
       "fact": "Deux objets différents peuvent donner le même : c'est une collision."
     },
     {
-      "number": 11,
+      "number": 10,
       "dir": "across",
       "row": 6,
       "col": 5,
@@ -140,7 +128,7 @@
       "fact": "Elle garde une référence cachée vers l'objet englobant."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "across",
       "row": 7,
       "col": 0,
@@ -152,7 +140,7 @@
       "fact": "Deux classes de même nom obligent à écrire l'une au complet."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "across",
       "row": 8,
       "col": 7,
@@ -164,7 +152,7 @@
       "fact": "Sans valeur de départ, elle renvoie un `Optional`."
     },
     {
-      "number": 17,
+      "number": 15,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -176,19 +164,19 @@
       "fact": "`getOrDefault` évite de tester le `null`."
     },
     {
-      "number": 19,
+      "number": 17,
       "dir": "across",
-      "row": 11,
-      "col": 4,
-      "answer": "CLASSPATH",
-      "clue": "Il dit à la JVM où chercher les classes, pas où sont les sources.",
+      "row": 10,
+      "col": 3,
+      "answer": "HASHCODE",
+      "clue": "Méthode à redéfinir en même temps que `equals`.",
       "alt": [
-        "`java -___ \"app.jar;lib/*\" Main` (Windows)"
+        "Deux objets égaux doivent renvoyer le même ___()."
       ],
-      "fact": "Son séparateur est `;` sous Windows et `:` ailleurs."
+      "fact": "Sans elle, une `HashMap` ne retrouve pas un objet pourtant « égal »."
     },
     {
-      "number": 23,
+      "number": 18,
       "dir": "across",
       "row": 12,
       "col": 1,
@@ -200,19 +188,19 @@
       "fact": "Une interface, elle, n'hérite pas de `Object`."
     },
     {
-      "number": 24,
+      "number": 21,
       "dir": "across",
       "row": 13,
-      "col": 6,
-      "answer": "DIAMOND",
-      "clue": "Les chevrons vides `<>` qui laissent le compilateur deviner le type, en anglais.",
+      "col": 8,
+      "answer": "FINAL",
+      "clue": "Devant une classe, ce mot-clé interdit d'en hériter.",
       "alt": [
-        "`new HashMap<>()` utilise l'opérateur ___."
+        "`String` est déclarée ainsi : impossible d'écrire une sous-classe."
       ],
-      "fact": "Il date de Java 7 : avant, il fallait répéter les types des deux côtés."
+      "fact": "Une référence ainsi déclarée reste fixe, mais l'objet visé peut encore changer."
     },
     {
-      "number": 25,
+      "number": 22,
       "dir": "across",
       "row": 14,
       "col": 1,
@@ -224,7 +212,7 @@
       "fact": "La conversion vers un type plus petit coupe les bits de poids fort."
     },
     {
-      "number": 28,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 5,
@@ -236,7 +224,7 @@
       "fact": "Appeler `next` sans reste lève `NoSuchElementException`."
     },
     {
-      "number": 29,
+      "number": 26,
       "dir": "across",
       "row": 16,
       "col": 0,
@@ -248,7 +236,7 @@
       "fact": "La source n'est pas modifiée : cette opération renvoie un nouveau flux."
     },
     {
-      "number": 30,
+      "number": 28,
       "dir": "across",
       "row": 17,
       "col": 5,
@@ -264,7 +252,7 @@
       }
     },
     {
-      "number": 31,
+      "number": 29,
       "dir": "across",
       "row": 18,
       "col": 3,
@@ -288,19 +276,7 @@
       "fact": "Elle porte un nom métier : le code appelant comprend mieux."
     },
     {
-      "number": 4,
-      "dir": "down",
-      "row": 1,
-      "col": 12,
-      "answer": "HASHCODE",
-      "clue": "Méthode à redéfinir en même temps que `equals`.",
-      "alt": [
-        "Deux objets égaux doivent renvoyer le même ___()."
-      ],
-      "fact": "Sans elle, une `HashMap` ne retrouve pas un objet pourtant « égal »."
-    },
-    {
-      "number": 5,
+      "number": 3,
       "dir": "down",
       "row": 2,
       "col": 0,
@@ -312,7 +288,7 @@
       "fact": "Plus il est fort, plus un changement se propage loin."
     },
     {
-      "number": 6,
+      "number": 4,
       "dir": "down",
       "row": 3,
       "col": 5,
@@ -324,7 +300,7 @@
       "fact": "Elle rend fini un flux infini."
     },
     {
-      "number": 7,
+      "number": 5,
       "dir": "down",
       "row": 3,
       "col": 9,
@@ -336,7 +312,19 @@
       "fact": "Un état modifiable de ce type est la source de bien des bugs."
     },
     {
-      "number": 9,
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 12,
+      "answer": "CHECKED",
+      "clue": "Exception que le compilateur oblige à attraper ou à déclarer.",
+      "alt": [
+        "`IOException` en est une, `NullPointerException` non."
+      ],
+      "fact": "Ce choix propre à Java reste débattu : Kotlin ne l'a pas repris."
+    },
+    {
+      "number": 8,
       "dir": "down",
       "row": 4,
       "col": 7,
@@ -348,7 +336,7 @@
       "fact": "Le type disparaît à l'exécution : c'est l'effacement."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "down",
       "row": 7,
       "col": 2,
@@ -360,31 +348,19 @@
       "fact": "Si la clé existe, l'ancienne valeur est remplacée et renvoyée."
     },
     {
-      "number": 14,
+      "number": 13,
       "dir": "down",
       "row": 7,
       "col": 4,
       "answer": "REFACTOR",
-      "clue": "Réorganiser le code sans changer ce qu'il fait (verbe anglais).",
+      "clue": "Remplacer un `switch` sur les types par du polymorphisme, à résultat égal (anglais).",
       "alt": [
-        "Extraire une méthode, renommer : on vient de ___."
+        "Remonter une méthode dans la classe mère sans changer le comportement (anglais)."
       ],
       "fact": "Sans tests, on ne peut pas prouver que le comportement est resté le même."
     },
     {
       "number": 16,
-      "dir": "down",
-      "row": 8,
-      "col": 11,
-      "answer": "CAST",
-      "clue": "Forcer le type d'une valeur avec des parenthèses, en un mot anglais.",
-      "alt": [
-        "`(int) 3.9` donne 3 : c'est un ___."
-      ],
-      "fact": "Sur un objet, il ne change rien à l'objet, seulement la vue du compilateur."
-    },
-    {
-      "number": 18,
       "dir": "down",
       "row": 9,
       "col": 1,
@@ -396,34 +372,10 @@
       "fact": "Un `switch` peut en être une depuis Java 14."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "down",
-      "row": 11,
-      "col": 6,
-      "answer": "ADD",
-      "clue": "Sur un `Set`, elle répond `false` si l'élément existe déjà.",
-      "alt": [
-        "`vus.___(x)` sert aussi à repérer les doublons."
-      ],
-      "fact": "Le même nom, sur une liste, accepte toujours les doublons."
-    },
-    {
-      "number": 21,
-      "dir": "down",
-      "row": 11,
-      "col": 8,
-      "answer": "SCANNER",
-      "clue": "Plus pratique que `BufferedReader` pour lire des nombres saisis.",
-      "alt": [
-        "`___ sc = new ___(System.in);`"
-      ],
-      "fact": "Fermer celui de `System.in` ferme aussi le clavier pour la suite."
-    },
-    {
-      "number": 22,
-      "dir": "down",
-      "row": 11,
-      "col": 12,
+      "row": 12,
+      "col": 9,
       "answer": "HIDE",
       "clue": "Pour une méthode `static`, une fille ne redéfinit pas : on dit qu'elle la ___.",
       "alt": [
@@ -432,7 +384,19 @@
       "fact": "C'est un piège d'entretien classique, à éviter dans le vrai code."
     },
     {
-      "number": 26,
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 11,
+      "answer": "CAST",
+      "clue": "Forcer le type d'une valeur avec des parenthèses, en un mot anglais.",
+      "alt": [
+        "`(int) 3.9` donne 3 : c'est un ___."
+      ],
+      "fact": "Sur un objet, il ne change rien à l'objet, seulement la vue du compilateur."
+    },
+    {
+      "number": 23,
       "dir": "down",
       "row": 14,
       "col": 3,
@@ -444,7 +408,7 @@
       "fact": "Une classe interne accède même à ses membres privés."
     },
     {
-      "number": 27,
+      "number": 24,
       "dir": "down",
       "row": 14,
       "col": 5,
@@ -454,6 +418,18 @@
         "`___ new IllegalArgumentException(\"âge\");`"
       ],
       "fact": "Le code qui suit dans le bloc n'est jamais atteint."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 16,
+      "col": 12,
+      "answer": "ADD",
+      "clue": "Sur un `Set`, elle répond `false` si l'élément existe déjà.",
+      "alt": [
+        "`vus.___(x)` sert aussi à repérer les doublons."
+      ],
+      "fact": "Le même nom, sur une liste, accepte toujours les doublons."
     }
   ]
 }

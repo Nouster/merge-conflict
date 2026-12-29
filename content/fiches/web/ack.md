@@ -2,7 +2,7 @@
 mot: ACK
 titre: "Accusé de réception"
 niveau: 3
-voir_aussi: [AMQP, QOS]
+voir_aussi: []
 docs:
   - titre: "RFC 9293 – TCP"
     url: https://www.rfc-editor.org/rfc/rfc9293

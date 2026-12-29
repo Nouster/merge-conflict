@@ -4,260 +4,39 @@
   "title": "Premiers pas avec Terraform",
   "branch": "feat/nuage",
   "seed": 4,
-  "mystery": {
-    "answer": "DECLARER",
-    "clue": "Décrire l'état voulu (« un bucket nommé logs ») plutôt que les étapes pour y arriver.",
-    "fact": "On dit quoi, l'outil trouve comment : créer, modifier ou ne rien faire."
-  },
+  "mystery": {"answer": "DECLARER", "clue": "Décrire l'état voulu (« un bucket nommé logs ») plutôt que les étapes pour y arriver.", "fact": "On dit quoi, l'outil trouve comment : créer, modifier ou ne rien faire."},
   "words": [
-    {
-      "answer": "IAC",
-      "clue": "Sigle anglais : décrire son infrastructure dans des fichiers de code.",
-      "alt": [
-        "Ce sigle résume la démarche : serveurs et réseaux écrits, relus et rejoués."
-      ],
-      "fact": "Le code se relit et se rejoue, là où une suite de clics s'oublie."
-    },
-    {
-      "answer": "GATEWAY",
-      "clue": "`aws_internet____` : la passerelle qui relie un VPC à internet.",
-      "alt": [
-        "Passerelle, en anglais, entre un réseau privé et l'extérieur."
-      ],
-      "fact": "Attacher la passerelle ne suffit pas : il faut aussi une route qui pointe vers elle."
-    },
-    {
-      "answer": "RESOURCE",
-      "clue": "`___ \"aws_instance\" \"web\"` : un objet à créer chez le fournisseur.",
-      "alt": [
-        "Le mot clé qui déclare une machine ou un réseau."
-      ],
-      "fact": "Son type commence par le nom du fournisseur : `aws_`, `google_`, `azurerm_`."
-    },
-    {
-      "answer": "LOWER",
-      "clue": "`___(\"ABC\")` renvoie `\"abc\"` en HCL.",
-      "alt": [
-        "La fonction Terraform qui met un texte en minuscules."
-      ],
-      "fact": "Pratique pour les noms de buckets S3, qui refusent les majuscules."
-    },
-    {
-      "answer": "UBUNTU",
-      "clue": "Distribution Linux de Canonical, où `cloud-init` est né.",
-      "alt": [
-        "`ami` « jammy » ou « noble » : de quelle distribution s'agit-il ?"
-      ],
-      "fact": "`cloud-init` s'est ensuite répandu sur beaucoup d'autres distributions."
-    },
-    {
-      "answer": "UDP",
-      "clue": "Protocole de transport qui envoie ses paquets sans ouvrir de connexion.",
-      "alt": [
-        "`protocol = \"___\"` : dans un groupe de sécurité, le choix pour le DNS classique."
-      ],
-      "fact": "Il ne garantit ni l'arrivée ni l'ordre : l'application doit s'en charger."
-    },
-    {
-      "answer": "PRIVATE",
-      "clue": "En anglais : se dit d'un sous-réseau qu'internet ne peut pas joindre.",
-      "alt": [
-        "`___ip` : l'adresse interne d'une instance, invisible d'internet."
-      ],
-      "fact": "Une base de données s'y place pour ne pas être exposée à internet."
-    },
-    {
-      "answer": "AZURE",
-      "clue": "Le cloud de Microsoft.",
-      "alt": [
-        "Bicep décrit des ressources pour ce cloud."
-      ],
-      "fact": "Son fournisseur Terraform s'appelle `azurerm`."
-    },
-    {
-      "answer": "AUTO",
-      "clue": "`terraform apply -___-approve` : aucune confirmation demandée.",
-      "alt": [
-        "`-___-approve` : l'option des pipelines, où personne ne tape « yes »."
-      ],
-      "fact": "Sans relecture du plan, cette option peut détruire sans prévenir."
-    },
-    {
-      "answer": "LABEL",
-      "clue": "Nom entre guillemets qui suit le type d'un bloc HCL, en anglais.",
-      "alt": [
-        "Dans `module \"network\"`, le terme anglais pour `\"network\"`."
-      ],
-      "fact": "Un bloc `resource` en prend deux : le type, puis le nom local."
-    },
-    {
-      "answer": "TFVARS",
-      "clue": "`prod.___` : fichier qui donne leurs valeurs aux variables.",
-      "alt": [
-        "`-var-file=prod.___` choisit les valeurs d'un environnement."
-      ],
-      "fact": "Un fichier `terraform.tfvars` est chargé tout seul."
-    },
-    {
-      "answer": "UPDATE",
-      "clue": "`aws cloudformation ___-stack` : modifie une pile existante.",
-      "alt": [
-        "Action CloudFormation entre la création et la suppression d'une pile."
-      ],
-      "fact": "Certaines propriétés modifiées forcent le remplacement de la ressource."
-    },
-    {
-      "answer": "NUMBER",
-      "clue": "`type = ___` : la variable attend `3` ou `0.5`, pas du texte.",
-      "alt": [
-        "Le type HCL des valeurs numériques."
-      ],
-      "fact": "HCL ne distingue pas les entiers des décimaux : un seul type pour les deux."
-    },
-    {
-      "answer": "TABLE",
-      "clue": "`resource \"aws_dynamodb____\"` : là où DynamoDB range ses éléments.",
-      "alt": [
-        "Structure d'une base de données où l'on insère des éléments."
-      ],
-      "fact": "DynamoDB n'impose que la clé : les autres attributs varient d'un élément à l'autre."
-    },
-    {
-      "answer": "MODE",
-      "clue": "`___: \"0644\"` : les droits du fichier posé par une tâche Ansible.",
-      "alt": [
-        "Paramètre Ansible qui fixe les permissions d'un fichier."
-      ],
-      "fact": "Sans guillemets ni zéro initial, `644` donne des droits inattendus."
-    },
-    {
-      "answer": "RPM",
-      "clue": "Format des paquets Red Hat, installés par `dnf`.",
-      "alt": [
-        "`nginx-1.24.x86_64.___` : l'extension d'un paquet sous Fedora."
-      ],
-      "fact": "`dnf` résout les dépendances, contrairement à la commande `rpm` seule."
-    },
-    {
-      "answer": "CONSOLE",
-      "clue": "`terraform ___` : évaluer des expressions en interactif.",
-      "alt": [
-        "La sous-commande où l'on tape `max(3, 7)` pour voir le résultat."
-      ],
-      "fact": "Idéale pour tester une fonction avant de l'écrire dans un fichier `.tf`."
-    },
-    {
-      "answer": "MAIN",
-      "clue": "En GitOps, la branche Git principale, souvent celle qui reflète la production.",
-      "alt": [
-        "`git push origin ___` : on envoie sur la branche principale."
-      ],
-      "fact": "La protéger par des revues évite qu'un changement parte seul en production."
-    },
-    {
-      "answer": "MSG",
-      "clue": "`debug:` puis `___: \"Bonjour\"` : le texte à afficher.",
-      "alt": [
-        "Paramètre du module `debug` qui contient le message."
-      ],
-      "fact": "Pour afficher une variable seule, `debug` propose aussi `var`."
-    },
-    {
-      "answer": "TOFU",
-      "clue": "`___ plan` : la commande du fork libre de Terraform.",
-      "alt": [
-        "Le binaire que l'on tape à la place de `terraform` après la bascule."
-      ],
-      "fact": "Les sous-commandes `init`, `plan` et `apply` gardent les mêmes noms."
-    },
-    {
-      "answer": "COPY",
-      "clue": "Module Ansible qui envoie un fichier tel quel vers les machines gérées.",
-      "alt": [
-        "`ansible.builtin.___:` avec `src` sur ton poste et `dest` sur la cible."
-      ],
-      "fact": "Il n'interprète pas Jinja dans le fichier source : c'est le rôle de `template`."
-    },
-    {
-      "answer": "ACCOUNT",
-      "clue": "Espace AWS isolé, avec sa facture et ses droits : un AWS ___.",
-      "alt": [
-        "`data \"aws_caller_identity\"` donne `___id`, le numéro à 12 chiffres."
-      ],
-      "fact": "Séparer la production des tests ainsi limite les dégâts d'une erreur."
-    },
-    {
-      "answer": "OPENTOFU",
-      "clue": "Fork libre, sous la fondation Linux, de l'outil de HashiCorp.",
-      "alt": [
-        "Le projet né quand Terraform a quitté sa licence libre."
-      ],
-      "fact": "Il est né en 2023 après le changement de licence de Terraform."
-    },
-    {
-      "answer": "FMT",
-      "clue": "`terraform ___` : remet les fichiers au style canonique.",
-      "alt": [
-        "La sous-commande courte qui aligne les `=` et corrige l'indentation."
-      ],
-      "fact": "En intégration continue, `-check` fait échouer sans rien réécrire."
-    },
-    {
-      "answer": "LOGIN",
-      "clue": "`terraform ___` : enregistre un jeton d'API pour HCP Terraform.",
-      "alt": [
-        "La sous-commande à lancer avant d'utiliser HCP Terraform depuis son poste."
-      ],
-      "fact": "Le jeton est écrit en clair dans `credentials.tfrc.json` : protège ton poste."
-    },
-    {
-      "answer": "GIT",
-      "clue": "`ansible.builtin.___:` clone un dépôt sur la machine gérée.",
-      "alt": [
-        "Module avec `repo`, `dest` et `version` pour récupérer du code."
-      ],
-      "fact": "La machine cible doit avoir l'outil installé et le droit de lire le dépôt."
-    },
-    {
-      "answer": "PUBLIC",
-      "clue": "En anglais : se dit d'une adresse IP joignable depuis internet.",
-      "alt": [
-        "`map____ip_on_launch = true` : chaque nouvelle machine est joignable."
-      ],
-      "fact": "Une adresse ainsi exposée reste filtrée par les groupes de sécurité."
-    },
-    {
-      "answer": "BUCKET",
-      "clue": "Conteneur de fichiers dans un stockage objet comme S3.",
-      "alt": [
-        "Conteneur S3 dont le nom doit être unique au monde."
-      ],
-      "fact": "S3 n'a pas de vrais dossiers : le `/` n'est qu'un caractère dans le nom de l'objet."
-    },
-    {
-      "answer": "SCRIPT",
-      "clue": "Suite de commandes shell : l'approche impérative que l'IaC remplace.",
-      "alt": [
-        "`create_vm.sh` : il échoue si la machine existe déjà."
-      ],
-      "fact": "Relancé deux fois, il risque de créer deux fois la même chose."
-    },
-    {
-      "answer": "REBOOT",
-      "clue": "`ansible.builtin.___:` redémarre la machine et attend son retour.",
-      "alt": [
-        "Module à appeler après une mise à jour du noyau."
-      ],
-      "fact": "Lancer `shutdown` avec `shell` coupe la connexion et fait souvent échouer la tâche."
-    },
-    {
-      "answer": "ANSIBLE",
-      "clue": "Outil qui configure des machines à distance, sans rien installer dessus.",
-      "alt": [
-        "On écrit ses instructions en YAML et il se connecte en SSH."
-      ],
-      "fact": "Créé par Michael DeHaan en 2012 ; Red Hat a racheté l'entreprise en 2015."
-    }
+    {"answer": "IAC", "clue": "Sigle anglais : décrire son infrastructure dans des fichiers de code.", "alt": ["Ce sigle résume la démarche : serveurs et réseaux écrits, relus et rejoués."], "fact": "Le code se relit et se rejoue, là où une suite de clics s'oublie."},
+    {"answer": "GATEWAY", "clue": "`aws_internet____` : la passerelle qui relie un VPC à internet.", "alt": ["Passerelle, en anglais, entre un réseau privé et l'extérieur."], "fact": "Attacher la passerelle ne suffit pas : il faut aussi une route qui pointe vers elle."},
+    {"answer": "RESOURCE", "clue": "`___ \"aws_instance\" \"web\"` : un objet à créer chez le fournisseur.", "alt": ["Le mot clé qui déclare une machine ou un réseau."], "fact": "Son type commence par le nom du fournisseur : `aws_`, `google_`, `azurerm_`."},
+    {"answer": "LOWER", "clue": "`___(\"ABC\")` renvoie `\"abc\"` en HCL.", "alt": ["La fonction Terraform qui met un texte en minuscules."], "fact": "Pratique pour les noms de buckets S3, qui refusent les majuscules."},
+    {"answer": "UBUNTU", "clue": "Distribution Linux de Canonical, où `cloud-init` est né.", "alt": ["`ami` « jammy » ou « noble » : de quelle distribution s'agit-il ?"], "fact": "`cloud-init` s'est ensuite répandu sur beaucoup d'autres distributions."},
+    {"answer": "UDP", "clue": "`protocol = \"___\"` : ouvrir le port 53 sans connexion dans un groupe de sécurité.", "alt": ["Module `ufw` : `proto: ___` pour ouvrir le port de WireGuard."], "fact": "Il ne garantit ni l'arrivée ni l'ordre : l'application doit s'en charger."},
+    {"answer": "PRIVATE", "clue": "`____ip` : attribut Terraform de l'adresse interne d'une instance EC2.", "alt": ["`vm.network \"____network\"` : réseau Vagrant fermé à l'extérieur."], "fact": "Une base de données s'y place pour ne pas être exposée à internet."},
+    {"answer": "AZURE", "clue": "Le cloud de Microsoft.", "alt": ["Bicep décrit des ressources pour ce cloud."], "fact": "Son fournisseur Terraform s'appelle `azurerm`."},
+    {"answer": "AUTO", "clue": "`terraform apply -___-approve` : aucune confirmation demandée.", "alt": ["`-___-approve` : l'option des pipelines, où personne ne tape « yes »."], "fact": "Sans relecture du plan, cette option peut détruire sans prévenir."},
+    {"answer": "LABEL", "clue": "Nom entre guillemets qui suit le type d'un bloc HCL, en anglais.", "alt": ["Dans `module \"network\"`, le terme anglais pour `\"network\"`."], "fact": "Un bloc `resource` en prend deux : le type, puis le nom local."},
+    {"answer": "TFVARS", "clue": "`prod.___` : fichier qui donne leurs valeurs aux variables.", "alt": ["`-var-file=prod.___` choisit les valeurs d'un environnement."], "fact": "Un fichier `terraform.tfvars` est chargé tout seul."},
+    {"answer": "UPDATE", "clue": "`aws cloudformation ___-stack` : modifie une pile existante.", "alt": ["Action CloudFormation entre la création et la suppression d'une pile."], "fact": "Certaines propriétés modifiées forcent le remplacement de la ressource."},
+    {"answer": "NUMBER", "clue": "`type = ___` : la variable attend `3` ou `0.5`, pas du texte.", "alt": ["Le type HCL des valeurs numériques."], "fact": "HCL ne distingue pas les entiers des décimaux : un seul type pour les deux."},
+    {"answer": "TABLE", "clue": "`resource \"aws_dynamodb____\"` : là où DynamoDB range ses éléments.", "alt": ["Structure d'une base de données où l'on insère des éléments."], "fact": "DynamoDB n'impose que la clé : les autres attributs varient d'un élément à l'autre."},
+    {"answer": "MODE", "clue": "`___: \"0644\"` : les droits du fichier posé par une tâche Ansible.", "alt": ["Paramètre Ansible qui fixe les permissions d'un fichier."], "fact": "Sans guillemets ni zéro initial, `644` donne des droits inattendus."},
+    {"answer": "RPM", "clue": "`ansible.builtin.____key` : importer la clé GPG d'un dépôt Red Hat.", "alt": ["`nginx-1.24.x86_64.___` : fichier que le module `dnf` sait installer."], "fact": "`dnf` résout les dépendances, contrairement à la commande `rpm` seule."},
+    {"answer": "CONSOLE", "clue": "`terraform ___` : évaluer des expressions en interactif.", "alt": ["La sous-commande où l'on tape `max(3, 7)` pour voir le résultat."], "fact": "Idéale pour tester une fonction avant de l'écrire dans un fichier `.tf`."},
+    {"answer": "MAIN", "clue": "En GitOps, la branche Git principale, souvent celle qui reflète la production.", "alt": ["`git push origin ___` : on envoie sur la branche principale."], "fact": "La protéger par des revues évite qu'un changement parte seul en production."},
+    {"answer": "MSG", "clue": "`debug:` puis `___: \"Bonjour\"` : le texte à afficher.", "alt": ["Paramètre du module `debug` qui contient le message."], "fact": "Pour afficher une variable seule, `debug` propose aussi `var`."},
+    {"answer": "TOFU", "clue": "`___ plan` : la commande du fork libre de Terraform.", "alt": ["Le binaire que l'on tape à la place de `terraform` après la bascule."], "fact": "Les sous-commandes `init`, `plan` et `apply` gardent les mêmes noms."},
+    {"answer": "COPY", "clue": "Module Ansible qui envoie un fichier tel quel vers les machines gérées.", "alt": ["`ansible.builtin.___:` avec `src` sur ton poste et `dest` sur la cible."], "fact": "Il n'interprète pas Jinja dans le fichier source : c'est le rôle de `template`."},
+    {"answer": "ACCOUNT", "clue": "Espace AWS isolé, avec sa facture et ses droits : un AWS ___.", "alt": ["`data \"aws_caller_identity\"` donne `___id`, le numéro à 12 chiffres."], "fact": "Séparer la production des tests ainsi limite les dégâts d'une erreur."},
+    {"answer": "OPENTOFU", "clue": "Fork libre, sous la fondation Linux, de l'outil de HashiCorp.", "alt": ["Le projet né quand Terraform a quitté sa licence libre."], "fact": "Il est né en 2023 après le changement de licence de Terraform."},
+    {"answer": "FMT", "clue": "`terraform ___` : remet les fichiers au style canonique.", "alt": ["La sous-commande courte qui aligne les `=` et corrige l'indentation."], "fact": "En intégration continue, `-check` fait échouer sans rien réécrire."},
+    {"answer": "LOGIN", "clue": "`terraform ___` : enregistre un jeton d'API pour HCP Terraform.", "alt": ["La sous-commande à lancer avant d'utiliser HCP Terraform depuis son poste."], "fact": "Le jeton est écrit en clair dans `credentials.tfrc.json` : protège ton poste."},
+    {"answer": "GIT", "clue": "`ansible.builtin.___:` clone un dépôt sur la machine gérée.", "alt": ["Module avec `repo`, `dest` et `version` pour récupérer du code."], "fact": "La machine cible doit avoir l'outil installé et le droit de lire le dépôt."},
+    {"answer": "PUBLIC", "clue": "`map_____ip_on_launch = true` : le sous-réseau donne une IP ouverte sur internet.", "alt": ["`associate_____ip_address = true` : l'instance EC2 devient joignable du dehors."], "fact": "Une adresse ainsi exposée reste filtrée par les groupes de sécurité."},
+    {"answer": "BUCKET", "clue": "Conteneur de fichiers dans un stockage objet comme S3.", "alt": ["Conteneur S3 dont le nom doit être unique au monde."], "fact": "S3 n'a pas de vrais dossiers : le `/` n'est qu'un caractère dans le nom de l'objet."},
+    {"answer": "SCRIPT", "clue": "Suite de commandes shell : l'approche impérative que l'IaC remplace.", "alt": ["`create_vm.sh` : il échoue si la machine existe déjà."], "fact": "Relancé deux fois, il risque de créer deux fois la même chose."},
+    {"answer": "REBOOT", "clue": "`ansible.builtin.___:` redémarre la machine et attend son retour.", "alt": ["Module à appeler après une mise à jour du noyau."], "fact": "Lancer `shutdown` avec `shell` coupe la connexion et fait souvent échouer la tâche."},
+    {"answer": "ANSIBLE", "clue": "Outil qui configure des machines à distance, sans rien installer dessus.", "alt": ["On écrit ses instructions en YAML et il se connecte en SSH."], "fact": "Créé par Michael DeHaan en 2012 ; Red Hat a racheté l'entreprise en 2015."}
   ],
   "layout": [
     "3 8 down GATEWAY",

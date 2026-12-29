@@ -337,9 +337,9 @@
       "row": 1,
       "col": 0,
       "answer": "TENANT",
-      "clue": "Une organisation cliente sur une plateforme partagée, avec ses propres utilisateurs.",
+      "clue": "Client d'un SaaS : une faille de cloisonnement lui montrerait les données d'un autre.",
       "alt": [
-        "Multi-___ : une même application sert plusieurs clients cloisonnés."
+        "« Cross-___ access » : lire les ressources d'une autre organisation hébergée."
       ],
       "fact": "Oublier un simple filtre sur l'identifiant du client dans une requête suffit à mélanger leurs données."
     },

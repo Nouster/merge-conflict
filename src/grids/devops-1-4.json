@@ -14,36 +14,36 @@
     "fact": "Les équipes les plus performantes le font plusieurs fois par jour, par petits pas.",
     "cells": [
       [
-        0,
-        9
-      ],
-      [
-        12,
+        9,
         0
       ],
       [
-        14,
-        11
-      ],
-      [
-        5,
-        3
-      ],
-      [
-        6,
+        17,
         10
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        1,
+        11
       ],
       [
         5,
         5
       ],
       [
-        7,
-        0
+        15,
+        11
       ],
       [
-        18,
-        7
+        10,
+        5
       ],
       [
         15,
@@ -51,13 +51,13 @@
       ],
       [
         11,
-        3
+        10
       ]
     ]
   },
   "words": [
     {
-      "number": 3,
+      "number": 2,
       "dir": "across",
       "row": 1,
       "col": 0,
@@ -69,31 +69,43 @@
       "fact": "Une copie jamais restaurée est une copie dont on ne sait rien."
     },
     {
-      "number": 5,
+      "number": 4,
       "dir": "across",
       "row": 1,
       "col": 7,
-      "answer": "QUEUE",
-      "clue": "File d'attente où les jobs patientent jusqu'à un runner libre.",
+      "answer": "CORDON",
+      "clue": "Interdire tout nouveau pod sur un nœud, sans toucher à ceux qui tournent.",
       "alt": [
-        "Les jobs y patientent tant qu'aucun runner n'est libre. Nom anglais."
+        "`kubectl ___ node-1` : le nœud passe en `SchedulingDisabled`."
       ],
-      "fact": "Si elle grossit, il manque des machines."
+      "fact": "La commande inverse est `kubectl uncordon` : sans elle, le nœud reste à l'écart."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "TOIL",
+      "clue": "Travail manuel répétitif, sans valeur durable.",
+      "alt": [
+        "Le terme de Google SRE pour la corvée à automatiser."
+      ],
+      "fact": "Les équipes SRE de Google visent à le garder sous 50 % de leur temps."
     },
     {
       "number": 6,
       "dir": "across",
-      "row": 3,
-      "col": 4,
-      "answer": "DOWNLOAD",
-      "clue": "Récupérer un fichier sur sa machine ou son runner.",
+      "row": 4,
+      "col": 7,
+      "answer": "TRAVIS",
+      "clue": "Service d'intégration continue configuré par un fichier `.___.yml`.",
       "alt": [
-        "`actions/___-artifact` récupère un artefact."
+        "___ CI : pionnier de l'intégration continue hébergée pour les projets GitHub."
       ],
-      "fact": "Le cache des dépendances évite de tout retélécharger à chaque run."
+      "fact": "Il a popularisé l'idée de versionner le pipeline dans le dépôt, à côté du code."
     },
     {
-      "number": 7,
+      "number": 8,
       "dir": "across",
       "row": 5,
       "col": 0,
@@ -105,19 +117,19 @@
       "fact": "Déployer n'est pas forcément ouvrir aux utilisateurs : un feature flag peut tout cacher."
     },
     {
-      "number": 9,
+      "number": 11,
       "dir": "across",
-      "row": 5,
-      "col": 9,
-      "answer": "STEP",
-      "clue": "Commande ou action à l'intérieur d'un job.",
+      "row": 6,
+      "col": 7,
+      "answer": "README",
+      "clue": "Fichier du dépôt qui affiche d'ordinaire le badge de statut du pipeline.",
       "alt": [
-        "Une ligne `- run: npm test` en est une."
+        "`___.md` à la racine : comment construire et lancer le projet."
       ],
-      "fact": "Si l'une échoue, les suivantes du même job ne sont pas lancées."
+      "fact": "GitHub l'affiche automatiquement sous la liste des fichiers."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "across",
       "row": 7,
       "col": 0,
@@ -129,19 +141,19 @@
       "fact": "Une mesure qu'on ne regarde jamais ne sert à rien."
     },
     {
-      "number": 15,
+      "number": 13,
       "dir": "across",
       "row": 8,
-      "col": 5,
-      "answer": "ONCALL",
-      "clue": "Être joignable pour intervenir en cas de panne, la nuit aussi.",
+      "col": 8,
+      "answer": "LOCAL",
+      "clue": "Se dit d'un volume ou d'un registre Docker sur ta propre machine, pas dans le cloud.",
       "alt": [
-        "La personne de garde cette semaine : « who is ___ ? »."
+        "`driver: ___` : un volume Compose gardé sur la machine hôte."
       ],
-      "fact": "Un bon planning tourne pour ne pas épuiser toujours les mêmes."
+      "fact": "« Ça marche chez moi » : le local n'est pas la production."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -153,16 +165,16 @@
       "fact": "Ses réponses sont mises en cache : un changement peut mettre du temps."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "across",
       "row": 10,
       "col": 3,
-      "answer": "SHELL",
-      "clue": "Interpréteur de commandes, comme bash.",
+      "answer": "STEP",
+      "clue": "Commande ou action à l'intérieur d'un job.",
       "alt": [
-        "`___: bash` choisit celui d'une étape."
+        "Une ligne `- run: npm test` en est une."
       ],
-      "fact": "Sur Windows, les runners utilisent PowerShell par défaut."
+      "fact": "Si l'une échoue, les suivantes du même job ne sont pas lancées."
     },
     {
       "number": 18,
@@ -177,7 +189,19 @@
       "fact": "Placé en tête de pipeline, il échoue vite et coûte peu."
     },
     {
-      "number": 22,
+      "number": 19,
+      "dir": "across",
+      "row": 11,
+      "col": 6,
+      "answer": "UBUNTU",
+      "clue": "Distribution Linux du runner `___-latest`.",
+      "alt": [
+        "`FROM ___:24.04`"
+      ],
+      "fact": "Le mot vient des langues bantoues et évoque l'humanité partagée."
+    },
+    {
+      "number": 21,
       "dir": "across",
       "row": 13,
       "col": 3,
@@ -194,9 +218,9 @@
       "row": 14,
       "col": 0,
       "answer": "WIKI",
-      "clue": "Site de documentation que toute l'équipe peut modifier.",
+      "clue": "Pages d'un dépôt GitHub où l'équipe tient ses runbooks, à côté du code.",
       "alt": [
-        "GitHub en propose un onglet à côté du code."
+        "Onglet GitHub où chacun peut compléter la procédure de déploiement."
       ],
       "fact": "Le mot hawaïen signifie « rapide »."
     },
@@ -215,14 +239,14 @@
     {
       "number": 27,
       "dir": "across",
-      "row": 16,
-      "col": 7,
-      "answer": "UBUNTU",
-      "clue": "Distribution Linux du runner `___-latest`.",
+      "row": 17,
+      "col": 5,
+      "answer": "KUBELET",
+      "clue": "Agent présent sur chaque nœud, qui lance les conteneurs des pods et les surveille.",
       "alt": [
-        "`FROM ___:24.04`"
+        "Composant du nœud qui exécute les sondes de vie et relance les conteneurs."
       ],
-      "fact": "Le mot vient des langues bantoues et évoque l'humanité partagée."
+      "fact": "Il peut aussi lancer des « pods statiques » lus dans un dossier, sans passer par l'API."
     },
     {
       "number": 28,
@@ -237,43 +261,19 @@
       "fact": "Son nom signifie « Bourne-Again SHell »."
     },
     {
-      "number": 29,
-      "dir": "across",
-      "row": 18,
-      "col": 6,
-      "answer": "HEALTH",
-      "clue": "`/___` : route qu'on interroge pour savoir si le service va bien.",
-      "alt": [
-        "`___check` : test périodique d'un conteneur."
-      ],
-      "fact": "Elle doit rester rapide : on l'appelle très souvent."
-    },
-    {
       "number": 1,
       "dir": "down",
       "row": 0,
       "col": 9,
-      "answer": "DEVOPS",
-      "clue": "Rapprocher développement et exploitation pour livrer vite et bien.",
+      "answer": "GRAFANA",
+      "clue": "Outil de tableaux de bord qui trace les métriques de Prometheus et d'autres sources.",
       "alt": [
-        "Contraction de deux métiers longtemps séparés."
+        "Interface qui affiche en graphiques des données qu'elle ne collecte pas elle-même."
       ],
-      "fact": "Le mot s'est répandu avec les conférences DevOpsDays, lancées à Gand en 2009."
+      "fact": "Ses tableaux de bord s'exportent en JSON et peuvent donc être versionnés dans Git."
     },
     {
       "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 11,
-      "answer": "README",
-      "clue": "Fichier qui présente un projet à l'ouverture du dépôt.",
-      "alt": [
-        "`___.md` à la racine."
-      ],
-      "fact": "GitHub l'affiche automatiquement sous la liste des fichiers."
-    },
-    {
-      "number": 3,
       "dir": "down",
       "row": 1,
       "col": 0,
@@ -289,7 +289,7 @@
       }
     },
     {
-      "number": 4,
+      "number": 3,
       "dir": "down",
       "row": 1,
       "col": 5,
@@ -301,7 +301,31 @@
       "fact": "Placé devant des serveurs, on parle de « reverse proxy »."
     },
     {
-      "number": 8,
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "CULTURE",
+      "clue": "Le C de CALMS : les habitudes et valeurs partagées d'une équipe.",
+      "alt": [
+        "DevOps est d'abord cela, avant les outils."
+      ],
+      "fact": "La culture « sans reproche » aide à parler franchement des erreurs."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 4,
+      "col": 12,
+      "answer": "SHELL",
+      "clue": "`___: bash` choisit l'interpréteur d'une étape GitHub Actions.",
+      "alt": [
+        "La forme « ___ » de `RUN npm ci` passe par `/bin/sh -c`, pas la forme exec."
+      ],
+      "fact": "Sur Windows, les runners utilisent PowerShell par défaut."
+    },
+    {
+      "number": 9,
       "dir": "down",
       "row": 5,
       "col": 2,
@@ -316,64 +340,40 @@
       "number": 10,
       "dir": "down",
       "row": 5,
-      "col": 10,
-      "answer": "TOIL",
-      "clue": "Travail manuel répétitif, sans valeur durable.",
+      "col": 4,
+      "answer": "OCI",
+      "clue": "Sigle de l'initiative qui normalise les images et les runtimes de conteneurs.",
       "alt": [
-        "Le terme de Google SRE pour la corvée à automatiser."
+        "Grâce à cette norme, une image bâtie par Docker tourne aussi sous Podman."
       ],
-      "fact": "Les équipes SRE de Google visent à le garder sous 50 % de leur temps."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 5,
-      "col": 12,
-      "answer": "PUSH",
-      "clue": "Envoyer ses commits vers le dépôt distant.",
-      "alt": [
-        "`git ___ origin main`"
-      ],
-      "fact": "Le serveur le refuse s'il possède des commits absents de votre dépôt."
+      "fact": "Les registres suivent aussi sa norme de distribution, et stockent même des charts Helm."
     },
     {
       "number": 12,
       "dir": "down",
-      "row": 6,
-      "col": 7,
-      "answer": "LOCAL",
-      "clue": "Qui se passe sur sa propre machine.",
-      "alt": [
-        "`___host` désigne la machine elle-même."
-      ],
-      "fact": "« Ça marche chez moi » : le local n'est pas la production."
-    },
-    {
-      "number": 13,
-      "dir": "down",
       "row": 7,
       "col": 0,
       "answer": "MODULE",
-      "clue": "Partie d'un projet qui se construit ou s'importe séparément.",
+      "clue": "Partie d'un projet Maven que la CI peut construire à part avec `-pl`.",
       "alt": [
-        "`<___s>` liste les sous-projets d'un POM parent."
+        "`<___s>` liste les sous-projets d'un POM parent pour le build."
       ],
       "fact": "Maven construit les sous-projets dans l'ordre de leurs dépendances."
     },
     {
       "number": 14,
       "dir": "down",
-      "row": 7,
-      "col": 5,
-      "answer": "CODE",
-      "clue": "Le texte écrit par les développeurs.",
+      "row": 8,
+      "col": 10,
+      "answer": "CONTEXT",
+      "clue": "Fichiers accessibles à `docker build`, désignés par le `.` final de la commande.",
       "alt": [
-        "Infrastructure as ___ : décrire les serveurs dans des fichiers."
+        "`docker ___ use prod` : changer le moteur Docker que l'on pilote."
       ],
-      "fact": "Ce qui est versionné se relit, se teste et se restaure."
+      "fact": "Un `.dockerignore` évite d'envoyer au builder des fichiers inutiles ou secrets."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "down",
       "row": 10,
       "col": 3,
@@ -385,31 +385,19 @@
       "fact": "Plus il ressemble à la prod, moins on a de surprises."
     },
     {
-      "number": 19,
+      "number": 17,
       "dir": "down",
-      "row": 11,
-      "col": 11,
-      "answer": "DISPATCH",
-      "clue": "`workflow____` : lancer un workflow à la main.",
+      "row": 10,
+      "col": 6,
+      "answer": "PUSH",
+      "clue": "Envoyer ses commits vers le dépôt distant.",
       "alt": [
-        "`repository____` : déclencher depuis l'extérieur via l'API."
+        "`git ___ origin main`"
       ],
-      "fact": "Le bouton « Run workflow » n'apparaît qu'avec ce déclencheur sur la branche par défaut."
+      "fact": "Le serveur le refuse s'il possède des commits absents de votre dépôt."
     },
     {
       "number": 20,
-      "dir": "down",
-      "row": 12,
-      "col": 7,
-      "answer": "CULTURE",
-      "clue": "Le C de CALMS : les habitudes et valeurs partagées d'une équipe.",
-      "alt": [
-        "DevOps est d'abord cela, avant les outils."
-      ],
-      "fact": "La culture « sans reproche » aide à parler franchement des erreurs."
-    },
-    {
-      "number": 21,
       "dir": "down",
       "row": 13,
       "col": 1,
@@ -421,7 +409,7 @@
       "fact": "Elle peut être installée sur ses propres serveurs."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "down",
       "row": 13,
       "col": 5,
@@ -433,16 +421,28 @@
       "fact": "Des drapeaux de fonctionnalité permettent d'y fusionner du travail inachevé."
     },
     {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 8,
+      "answer": "BUDGET",
+      "clue": "« Error ___ » : la marge de pannes qu'un SLO autorise avant de geler les livraisons.",
+      "alt": [
+        "PodDisruption___ : combien de pods peuvent manquer pendant une maintenance."
+      ],
+      "fact": "Un objectif de 99,9 % laisse environ 43 minutes d'indisponibilité par mois de 30 jours."
+    },
+    {
       "number": 25,
       "dir": "down",
       "row": 15,
-      "col": 9,
-      "answer": "NULL",
-      "clue": "Valeur YAML pour « rien », aussi écrite `~`.",
+      "col": 11,
+      "answer": "MTTD",
+      "clue": "Sigle du temps moyen écoulé avant de détecter un incident.",
       "alt": [
-        "`tag: ___` : la clé existe mais n'a pas de valeur."
+        "Délai entre le début d'une panne et l'alerte, qu'une bonne supervision raccourcit."
       ],
-      "fact": "Une clé sans rien après les deux-points a aussi cette valeur."
+      "fact": "Quand les clients signalent la panne avant les alertes, c'est ce délai qui en souffre."
     }
   ],
   "lock": {

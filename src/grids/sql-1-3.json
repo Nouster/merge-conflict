@@ -58,9 +58,9 @@
       "row": 2,
       "col": 0,
       "answer": "KEYWORD",
-      "clue": "En anglais, un mot réservé par le langage.",
+      "clue": "`SELECT`, `FROM` ou `WHERE` : un mot réservé par SQL (nom anglais).",
       "alt": [
-        "`SELECT` ou `FROM` en sont des exemples."
+        "Une table nommée `order` casse la requête : ce nom est un ___ SQL."
       ],
       "fact": "SQL les accepte en majuscules ou en minuscules."
     },
@@ -110,9 +110,9 @@
       "row": 7,
       "col": 2,
       "answer": "INT",
-      "clue": "Abréviation du type des nombres entiers.",
+      "clue": "Alias court du type entier sur 4 octets : `id ___ PRIMARY KEY`.",
       "alt": [
-        "`quantite ___ NOT NULL`"
+        "`CAST('42' AS ___)` : obtenir un nombre entier en PostgreSQL."
       ],
       "fact": "PostgreSQL le traite exactement comme le mot écrit en entier."
     },
@@ -146,9 +146,9 @@
       "row": 10,
       "col": 5,
       "answer": "REMOVE",
-      "clue": "Verbe anglais courant pour « retirer », que SQL n'emploie pas pour ses lignes.",
+      "clue": "Méthode MongoDB dépréciée, remplacée par `deleteOne` et `deleteMany`.",
       "alt": [
-        "`docker volume ___ pgdata` s'abrège en `rm`."
+        "Cypher (Neo4j) : la clause `___` ôte une propriété ou un label d'un nœud."
       ],
       "fact": "SQL a choisi DELETE pour les lignes et DROP pour les objets."
     },
@@ -170,7 +170,7 @@
       "row": 12,
       "col": 2,
       "answer": "SEPARATOR",
-      "clue": "En anglais, le caractère placé entre deux valeurs.",
+      "clue": "Mot-clé MySQL de `GROUP_CONCAT` qui choisit ce qui s'intercale entre les valeurs.",
       "alt": [
         "`GROUP_CONCAT(nom ___ ';')`"
       ],
@@ -182,7 +182,7 @@
       "row": 14,
       "col": 6,
       "answer": "BOOLEAN",
-      "clue": "Type qui ne vaut que vrai ou faux.",
+      "clue": "Type d'une colonne qui vaut `TRUE`, `FALSE` ou `NULL`.",
       "alt": [
         "`actif ___ DEFAULT TRUE`"
       ],
@@ -302,9 +302,9 @@
       "row": 2,
       "col": 8,
       "answer": "FILE",
-      "clue": "En anglais, un fichier sur le disque.",
+      "clue": "`psql --___=schema.sql` : exécuter les requêtes d'un script.",
       "alt": [
-        "`psql -f` lit un ___ de requêtes."
+        "MySQL : `SELECT … INTO OUT___` écrit le résultat côté serveur."
       ],
       "fact": "SQLite range toute une base dans un seul d'entre eux."
     },
@@ -374,9 +374,9 @@
       "row": 9,
       "col": 10,
       "answer": "RETRIEVE",
-      "clue": "En anglais, aller chercher des données et les rapporter.",
+      "clue": "Rôle d'un `SELECT` : « ___ data », aller chercher sans rien changer.",
       "alt": [
-        "`SELECT` sert à ___ des lignes."
+        "Doc MySQL : « SELECT is used to ___ rows » d'une ou plusieurs tables."
       ],
       "fact": "La documentation de PostgreSQL résume `SELECT` par ces mots : « retrieve rows »."
     },
@@ -398,7 +398,7 @@
       "row": 11,
       "col": 3,
       "answer": "DEFAULT",
-      "clue": "Valeur utilisée quand aucune n'est fournie.",
+      "clue": "Clause d'une colonne qui fournit sa valeur quand l'`INSERT` l'omet.",
       "alt": [
         "`statut TEXT ___ 'nouveau'`"
       ],

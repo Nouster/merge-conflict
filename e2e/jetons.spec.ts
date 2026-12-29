@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { gems, guessMystery, joker, loadGrid, open, ordered, playable, score, selectWord, solveWord, typeWord, unaided } from "./helpers";
+import { gems, guessMystery, joker, loadGrid, open, ordered, playable, score, selectWord, solveWord, typeWord, unaided, unaidedAll } from "./helpers";
 
 // #277 #671 Debugs ◆ : départ 3 / 2 / 1, un ◆ au 5e mot d'affilée par grille, 5 au plus (#497 le surplus des Notions reste en réserve, la série en trop : +100)
 const count = (page: Page) => gems(page).count();
@@ -117,8 +117,11 @@ test("#671 toucher la bulle la referme, sans sélectionner une case", async ({ p
 test("#671 ◆ gagnés dans Notions pendant une grille : ajoutés au retour, emplacements gardés", async ({ page }) => {
   const g = loadGrid("poo", 1);
   await open(page, g);
-  await solveWord(page, g, ordered(g)[0]);
-  await selectWord(page, g, unaided(g));
+  const [first, ...others] = unaidedAll(g);
+  await solveWord(page, g, first);
+  await expect(page.locator(".cell.gift")).not.toHaveCount(0); // lettre offerte par le mot trouvé : le ◆ ne s'y dépense pas
+  const locked = await page.locator(".cell.locked").evaluateAll((els) => els.map((e) => `${(e as HTMLElement).dataset.r},${(e as HTMLElement).dataset.c}`));
+  await selectWord(page, g, others.find((w) => !locked.includes(`${w.row},${w.col}`))!);
   await joker(page, "Lettre");
   await expect(page.locator(".cell.revealed")).toHaveCount(1); // l'aide a agi : le ◆ est bien dépensé
   await expect(gems(page)).toHaveCount(2);

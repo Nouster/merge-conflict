@@ -4,237 +4,71 @@
   "title": "Travailler en pull request",
   "branch": "feat/revue",
   "seed": 1,
-  "mystery": {
-    "answer": "FEEDBACK",
-    "clue": "Retours des relecteurs sur un travail, avant qu'il soit fusionné (mot anglais).",
-    "fact": "Un retour précis sur le code vaut mieux qu'un jugement sur la personne."
-  },
+  "mystery": {"answer": "FEEDBACK", "clue": "Retours des relecteurs sur un travail, avant qu'il soit fusionné (mot anglais).", "fact": "Un retour précis sur le code vaut mieux qu'un jugement sur la personne."},
   "words": [
-    {
-      "answer": "ITERATION",
-      "clue": "Période de travail courte et répétée à laquelle on rattache des tickets (mot anglais).",
-      "alt": ["Champ de GitHub Projects pour un sprint."],
-      "fact": "GitLab les enchaîne automatiquement selon un calendrier."
-    },
-    {
-      "answer": "PAYLOAD",
-      "clue": "Contenu envoyé par un webhook, souvent en JSON (mot anglais).",
-      "alt": ["`${{ github.event }}` donne celui qui a déclenché le workflow."],
-      "fact": "Sa signature permet de vérifier qu'il vient bien de GitHub."
-    },
-    {
-      "answer": "EXPORT",
-      "clue": "`___ GH_TOKEN=…` : rendre une variable visible des programmes lancés.",
-      "alt": ["Sortir des données d'un outil pour les reprendre ailleurs (mot anglais)."],
-      "fact": "`git fast-export` sort un historique sous forme de flux."
-    },
-    {
-      "answer": "SCOPE",
-      "clue": "Liste de ce qu'un jeton d'accès a le droit de faire (mot anglais).",
-      "alt": ["Dans `feat(api): …`, le mot entre parenthèses."],
-      "fact": "`gh auth refresh -s workflow` en ajoute un au jeton de `gh`."
-    },
-    {
-      "answer": "CVE",
-      "clue": "Identifiant public d'une faille connue, comme `___-2021-44228` (sigle).",
-      "alt": ["Sigle des numéros que cite une alerte Dependabot."],
-      "fact": "GitHub peut en demander un pour les failles que tu publies."
-    },
-    {
-      "answer": "MINOR",
-      "clue": "Numéro de version qui monte pour une nouveauté compatible (mot anglais).",
-      "alt": ["Dans `2.4.1`, ce que désigne le 4."],
-      "fact": "Un commit `feat:` le fait monter avec le versionnage automatique."
-    },
-    {
-      "answer": "WIP",
-      "clue": "Sigle anglais d'un travail pas encore fini.",
-      "alt": ["Préfixe d'un commit provisoire : `___: panier`."],
-      "fact": "Une PR en brouillon le dit plus clairement qu'un titre."
-    },
-    {
-      "answer": "SINCE",
-      "clue": "`git log --___=\"2 weeks ago\"`",
-      "alt": ["Option qui ne garde que les commits plus récents qu'une date."],
-      "fact": "`--until` pose la borne opposée."
-    },
-    {
-      "answer": "CHILD",
-      "clue": "Commit qui descend directement d'un autre : son « enfant » en anglais.",
-      "alt": ["L'inverse d'un parent, dans le graphe des commits."],
-      "fact": "Un commit ne connaît pas ses descendants : Git les recalcule."
-    },
-    {
-      "answer": "OAUTH",
-      "clue": "Protocole qui permet à une appli d'agir pour toi sans ton mot de passe.",
-      "alt": ["La connexion de `gh` par le navigateur repose sur ce protocole."],
-      "fact": "L'accès accordé se révoque dans les réglages du compte."
-    },
-    {
-      "answer": "MIT",
-      "clue": "Licence libre très courte et permissive, au nom d'un institut du Massachusetts.",
-      "alt": ["`gh repo create --license ___`"],
-      "fact": "Elle demande seulement de conserver la notice de droit d'auteur."
-    },
-    {
-      "answer": "NITPICK",
-      "clue": "Petite remarque de détail dans une relecture (mot anglais).",
-      "alt": ["Commentaire préfixé `nit:`, version longue."],
-      "fact": "Elle ne doit pas bloquer la fusion."
-    },
-    {
-      "answer": "SIGN",
-      "clue": "Option `-S` de `git commit` : prouver qui en est l'auteur (verbe anglais).",
-      "alt": ["`git config commit.gpg___ true`"],
-      "fact": "GitHub affiche alors le badge « Verified »."
-    },
-    {
-      "answer": "CADENCE",
-      "clue": "Rythme régulier des livraisons d'un projet (mot anglais ou français).",
-      "alt": ["La « release ___ » : toutes les deux semaines, par exemple."],
-      "fact": "Un rythme court rend chaque livraison plus petite."
-    },
-    {
-      "answer": "OUTDATED",
-      "clue": "Étiquette d'un commentaire de relecture dont la ligne a changé depuis (en anglais).",
-      "alt": ["Mot anglais pour « périmé », affiché par `gh` et `npm`."],
-      "fact": "Le commentaire reste lisible, replié dans la conversation."
-    },
-    {
-      "answer": "RERUN",
-      "clue": "Relancer un workflow qui a échoué (en anglais, un seul mot).",
-      "alt": ["`gh run ___ --failed`"],
-      "fact": "On peut ne relancer que les jobs en échec."
-    },
-    {
-      "answer": "FOLLOWUP",
-      "clue": "Ticket ou PR qui complète plus tard un travail déjà fusionné (en un mot).",
-      "alt": ["Mot anglais pour « la suite à donner »."],
-      "fact": "L'ouvrir tout de suite évite d'oublier le reste à faire."
-    },
-    {
-      "answer": "SHOW",
-      "clue": "`git ___ HEAD:README.md` : lire un fichier tel qu'il est dans un commit.",
-      "alt": ["Commande qui détaille un commit : message et diff."],
-      "fact": "Sur un tag annoté, elle affiche aussi son message."
-    },
-    {
-      "answer": "ANCESTOR",
-      "clue": "Commit plus ancien dont un autre descend (mot anglais).",
-      "alt": ["`git merge-base --is-___ A B`"],
-      "fact": "Celui que deux branches partagent sert de base à la fusion à trois."
-    },
-    {
-      "answer": "PATCHSET",
-      "clue": "Série de correctifs envoyés ensemble pour être relus (en un mot anglais).",
-      "alt": ["Ce que `git send-email` expédie au noyau Linux."],
-      "fact": "`git format-patch` numérote chacun : 1/5, 2/5…"
-    },
-    {
-      "answer": "TRUNK",
-      "clue": "Branche unique où tout le monde intègre souvent : « ___-based development ».",
-      "alt": ["Mot anglais pour le tronc, nom de la ligne principale dans Subversion."],
-      "fact": "Les branches y vivent quelques heures, pas des semaines."
-    },
-    {
-      "answer": "APPROVER",
-      "clue": "Personne dont l'accord est requis avant de fusionner (mot anglais).",
-      "alt": ["Rôle anglais, chez GitLab, de qui peut valider une demande."],
-      "fact": "GitLab peut interdire à l'auteur de valider sa propre demande."
-    },
-    {
-      "answer": "FORK",
-      "clue": "`gh repo ___ cli/cli --clone`",
-      "alt": ["Copie d'un dépôt sous son propre compte, pour proposer des changements."],
-      "fact": "`gh repo sync` met cette copie à jour depuis l'original."
-    },
-    {
-      "answer": "TAR",
-      "clue": "`git archive --format=___ HEAD` : empaqueter les sources.",
-      "alt": ["Format d'archive souvent suivi de `.gz`."],
-      "fact": "GitHub propose ce format pour chaque release."
-    },
-    {
-      "answer": "CHECKS",
-      "clue": "Ce que la CI doit faire passer au vert avant la fusion (mot anglais pluriel).",
-      "alt": ["Onglet d'une pull request qui liste les résultats de la CI (mot anglais)."],
-      "fact": "Une règle peut les rendre obligatoires pour fusionner."
-    },
-    {
-      "answer": "SECURITY",
-      "clue": "Onglet d'un dépôt qui réunit avis et alertes (mot anglais).",
-      "alt": ["`___.md` explique comment signaler une faille."],
-      "fact": "Le signalement privé évite de publier la faille trop tôt."
-    },
-    {
-      "answer": "YML",
-      "clue": "Extension courte des fichiers de workflow : `ci.___`.",
-      "alt": ["`.gitlab-ci.___`"],
-      "fact": "La forme longue `.yaml` désigne le même format."
-    },
-    {
-      "answer": "CAT",
-      "clue": "`git ___-file -p HEAD` : ouvrir un objet de Git.",
-      "alt": ["Commande Unix qui affiche le contenu d'un fichier."],
-      "fact": "`git cat-file -t` dit s'il s'agit d'un blob, d'un arbre ou d'un commit."
-    },
-    {
-      "answer": "NETWORK",
-      "clue": "Page d'un dépôt qui dessine les branches de tous ses forks : « ___ graph ».",
-      "alt": ["Mot anglais pour « réseau »."],
-      "fact": "Elle montre qui a avancé par rapport au dépôt d'origine."
-    },
-    {
-      "answer": "YAML",
-      "clue": "Format indenté des fichiers de workflow et de pipeline (nom complet).",
-      "alt": ["Les espaces y comptent, et les tabulations y sont interdites."],
-      "fact": "La clé `on` peut y être lue comme un booléen par certains outils."
-    },
-    {
-      "answer": "BADGE",
-      "clue": "Petite image d'un README qui affiche l'état de la CI ou la version.",
-      "alt": ["`[![CI](…/___.svg)](…)`"],
-      "fact": "GitHub et GitLab fournissent celui de leurs workflows et pipelines."
-    },
-    {
-      "answer": "DRAFT",
-      "clue": "`gh pr create --___`",
-      "alt": ["Une pull request en brouillon (mot anglais)."],
-      "fact": "`gh pr ready` la passe en relecture."
-    }
+    {"answer": "ITERATION", "clue": "Champ de GitHub Projects qui range les issues par période répétée (mot anglais).", "alt": ["Sur GitLab, tranche de temps d'une cadence où l'on place des issues (anglais)."], "fact": "GitLab les enchaîne automatiquement selon un calendrier."},
+    {"answer": "EXPORT", "clue": "`___ GIT_EDITOR=vim` : la variable sera vue par les commandes Git lancées ensuite.", "alt": ["`git fast-___` écrit tout l'historique d'un dépôt dans un flux."], "fact": "`git fast-export` sort un historique sous forme de flux."},
+    {"answer": "SCOPE", "clue": "Droit coché sur un token classique GitHub, comme `repo` ou `workflow`.", "alt": ["Dans `feat(api): …`, ce que désigne le mot entre parenthèses."], "fact": "`gh auth refresh -s workflow` en ajoute un au jeton de `gh`."},
+    {"answer": "MINOR", "clue": "Numéro de version qui monte pour une nouveauté compatible (mot anglais).", "alt": ["Dans `2.4.1`, ce que désigne le 4."], "fact": "Un commit `feat:` le fait monter avec le versionnage automatique."},
+    {"answer": "WIP", "clue": "Sigle anglais d'un travail pas encore fini.", "alt": ["Préfixe d'un commit provisoire : `___: panier`."], "fact": "Une PR en brouillon le dit plus clairement qu'un titre."},
+    {"answer": "SINCE", "clue": "`git log --___=\"2 weeks ago\"`", "alt": ["Option qui ne garde que les commits plus récents qu'une date."], "fact": "`--until` pose la borne opposée."},
+    {"answer": "CHILD", "clue": "Commit qui descend directement d'un autre : son « enfant » en anglais.", "alt": ["L'inverse d'un parent, dans le graphe des commits."], "fact": "Un commit ne connaît pas ses descendants : Git les recalcule."},
+    {"answer": "MIT", "clue": "Licence de dépôt courte et permissive, au nom d'un institut du Massachusetts.", "alt": ["`gh repo create --license ___` : licence au sigle d'une école de Cambridge (USA)."], "fact": "Elle demande seulement de conserver la notice de droit d'auteur."},
+    {"answer": "NITPICK", "clue": "Petite remarque de détail dans une relecture (mot anglais).", "alt": ["Commentaire préfixé `nit:`, version longue."], "fact": "Elle ne doit pas bloquer la fusion."},
+    {"answer": "SIGN", "clue": "Option `-S` de `git commit` : prouver qui en est l'auteur (verbe anglais).", "alt": ["`git config commit.gpg___ true`"], "fact": "GitHub affiche alors le badge « Verified »."},
+    {"answer": "CADENCE", "clue": "Sur GitLab, réglage qui crée les itérations à intervalle régulier.", "alt": ["Release ___ : rythme auquel un dépôt publie ses tags, par exemple mensuel."], "fact": "Un rythme court rend chaque livraison plus petite."},
+    {"answer": "OUTDATED", "clue": "Étiquette d'un commentaire de relecture dont la ligne a changé depuis (en anglais).", "alt": ["Mot anglais pour « périmé », affiché par `gh` et `npm`."], "fact": "Le commentaire reste lisible, replié dans la conversation."},
+    {"answer": "RERUN", "clue": "Relancer un workflow qui a échoué (en anglais, un seul mot).", "alt": ["`gh run ___ --failed`"], "fact": "On peut ne relancer que les jobs en échec."},
+    {"answer": "FOLLOWUP", "clue": "Ticket ou PR qui complète plus tard un travail déjà fusionné (en un mot).", "alt": ["Mot anglais pour « la suite à donner »."], "fact": "L'ouvrir tout de suite évite d'oublier le reste à faire."},
+    {"answer": "SHOW", "clue": "`git ___ HEAD:README.md` : lire un fichier tel qu'il est dans un commit.", "alt": ["Commande qui détaille un commit : message et diff."], "fact": "Sur un tag annoté, elle affiche aussi son message."},
+    {"answer": "ANCESTOR", "clue": "Commit plus ancien dont un autre descend (mot anglais).", "alt": ["`git merge-base --is-___ A B`"], "fact": "Celui que deux branches partagent sert de base à la fusion à trois."},
+    {"answer": "PATCHSET", "clue": "Série de correctifs envoyés ensemble pour être relus (en un mot anglais).", "alt": ["Ce que `git send-email` expédie au noyau Linux."], "fact": "`git format-patch` numérote chacun : 1/5, 2/5…"},
+    {"answer": "TRUNK", "clue": "Branche unique où tout le monde intègre souvent : « ___-based development ».", "alt": ["Mot anglais pour le tronc, nom de la ligne principale dans Subversion."], "fact": "Les branches y vivent quelques heures, pas des semaines."},
+    {"answer": "APPROVER", "clue": "Personne dont l'accord est requis avant de fusionner (mot anglais).", "alt": ["Rôle anglais, chez GitLab, de qui peut valider une demande."], "fact": "GitLab peut interdire à l'auteur de valider sa propre demande."},
+    {"answer": "FORK", "clue": "`gh repo ___ cli/cli --clone`", "alt": ["Copie d'un dépôt sous son propre compte, pour proposer des changements."], "fact": "`gh repo sync` met cette copie à jour depuis l'original."},
+    {"answer": "TAR", "clue": "`git archive --format=___ HEAD` : empaqueter les sources.", "alt": ["Format d'archive souvent suivi de `.gz`."], "fact": "GitHub propose ce format pour chaque release."},
+    {"answer": "CHECKS", "clue": "Ce que la CI doit faire passer au vert avant la fusion (mot anglais pluriel).", "alt": ["Onglet d'une pull request qui liste les résultats de la CI (mot anglais)."], "fact": "Une règle peut les rendre obligatoires pour fusionner."},
+    {"answer": "SECURITY", "clue": "Onglet d'un dépôt qui réunit avis et alertes (mot anglais).", "alt": ["`___.md` explique comment signaler une faille."], "fact": "Le signalement privé évite de publier la faille trop tôt."},
+    {"answer": "YML", "clue": "Extension courte des fichiers de workflow : `ci.___`.", "alt": ["`.gitlab-ci.___`"], "fact": "La forme longue `.yaml` désigne le même format."},
+    {"answer": "CAT", "clue": "`git ___-file -p HEAD` : ouvrir un objet de Git.", "alt": ["Commande Unix qui affiche le contenu d'un fichier."], "fact": "`git cat-file -t` dit s'il s'agit d'un blob, d'un arbre ou d'un commit."},
+    {"answer": "NETWORK", "clue": "Page d'un dépôt qui dessine les branches de tous ses forks : « ___ graph ».", "alt": ["Mot anglais pour « réseau »."], "fact": "Elle montre qui a avancé par rapport au dépôt d'origine."},
+    {"answer": "YAML", "clue": "Format indenté des fichiers de workflow et de pipeline (nom complet).", "alt": ["Les espaces y comptent, et les tabulations y sont interdites."], "fact": "La clé `on` peut y être lue comme un booléen par certains outils."},
+    {"answer": "BADGE", "clue": "Petite image d'un README qui affiche l'état de la CI ou la version.", "alt": ["`[![CI](…/___.svg)](…)`"], "fact": "GitHub et GitLab fournissent celui de leurs workflows et pipelines."},
+    {"answer": "DRAFT", "clue": "`gh pr create --___`", "alt": ["Une pull request en brouillon (mot anglais)."], "fact": "`gh pr ready` la passe en relecture."},
+    {"answer": "OURS", "clue": "Option de stratégie `-X` qui, en cas de conflit, garde les lignes de ta branche.", "alt": ["`git merge -s ___ vieux` : fusionner en ignorant tout le contenu de l'autre branche."], "fact": "Pendant un rebase, ce côté désigne la branche d'arrivée et non ton propre travail."},
+    {"answer": "SHA", "clue": "Abrégé à 7 caractères, il suffit souvent pour viser un commit dans `git show`.", "alt": ["Empreinte qui change si l'on modifie le message ou le parent d'un commit."], "fact": "Amender un commit n'en modifie aucun : Git en crée un nouveau avec une autre empreinte."}
   ],
   "layout": [
-    "16 0 across ITERATION",
-    "1 2 down PAYLOAD",
-    "2 7 down EXPORT",
+    "6 9 down NETWORK",
+    "12 6 across FORK",
     "10 7 down SCOPE",
-    "13 0 across CVE",
-    "0 8 across MINOR",
-    "9 9 across WIP",
-    "14 8 down SINCE",
-    "14 6 down CHILD",
-    "14 10 down OAUTH",
-    "0 8 down MIT",
-    "0 10 down NITPICK",
-    "4 9 across SIGN",
-    "10 2 down CADENCE",
+    "10 2 across CHECKS",
     "4 4 down OUTDATED",
-    "0 12 down RERUN",
+    "6 0 across DRAFT",
+    "4 1 down OURS",
     "4 0 across FOLLOWUP",
     "1 5 down SHOW",
-    "14 4 across ANCESTOR",
     "2 1 across PATCHSET",
-    "6 6 across TRUNK",
-    "7 11 down APPROVER",
-    "12 6 across FORK",
+    "0 8 down MIT",
+    "0 8 across MINOR",
+    "0 12 down RERUN",
     "2 10 across TAR",
-    "10 2 across CHECKS",
+    "4 9 across SIGN",
+    "0 10 down NITPICK",
+    "2 7 down EXPORT",
+    "1 2 down YAML",
+    "8 3 across CAT",
+    "10 2 down CADENCE",
+    "11 0 across SHA",
     "11 0 down SECURITY",
     "18 0 across YML",
-    "17 8 across CAT",
-    "6 9 down NETWORK",
-    "8 3 across YAML",
+    "16 0 across ITERATION",
+    "14 6 down CHILD",
     "18 4 across BADGE",
-    "6 0 across DRAFT"
+    "14 4 across ANCESTOR",
+    "7 11 down APPROVER",
+    "6 6 across TRUNK",
+    "9 9 across WIP",
+    "14 8 down SINCE"
   ]
 }

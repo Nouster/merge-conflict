@@ -4,268 +4,40 @@
   "title": "Tenir la charge",
   "branch": "perf/charge",
   "seed": 12,
-  "mystery": {
-    "answer": "AUTOSCALING",
-    "clue": "Ajouter ou retirer des instances automatiquement selon la charge.",
-    "fact": "La métrique choisie fait toute la qualité du réglage."
-  },
+  "mystery": {"answer": "AUTOSCALING", "clue": "Ajouter ou retirer des instances automatiquement selon la charge.", "fact": "La métrique choisie fait toute la qualité du réglage."},
   "words": [
-    {
-      "answer": "SERIES",
-      "clue": "`http_requests_total{user_id=\"…\"}` : cela explose le nombre de ___.",
-      "alt": [
-        "Time ___ : des valeurs datées d'une même métrique."
-      ],
-      "fact": "La cardinalité trop forte fait tomber le serveur de métriques."
-    },
-    {
-      "answer": "FAIL",
-      "clue": "`--___-fast` arrête au premier échec.",
-      "alt": [
-        "`set -o pipe___`"
-      ],
-      "fact": "Échouer tôt économise des minutes de CI."
-    },
-    {
-      "answer": "FREEZE",
-      "clue": "`deploy: ___ 20/12 → 02/01`",
-      "alt": [
-        "Gel des livraisons pendant les soldes : code ___."
-      ],
-      "fact": "Il faut prévoir quand même les correctifs urgents."
-    },
-    {
-      "answer": "MINIFY",
-      "clue": "`terser --compress --mangle`",
-      "alt": [
-        "`build.___: true` dans Vite."
-      ],
-      "fact": "Les source maps restent utiles pour lire les erreurs."
-    },
-    {
-      "answer": "EPHEMERAL",
-      "clue": "`emptyDir: {}` : un stockage ___.",
-      "alt": [
-        "`kubectl debug` ajoute un conteneur ___."
-      ],
-      "fact": "Il disparaît avec le pod."
-    },
-    {
-      "answer": "README",
-      "clue": "`## Runbook` dans le ___ du service.",
-      "alt": [
-        "Fichier d'accueil affiché sur la page principale d'un dépôt GitHub : le ___."
-      ],
-      "fact": "Une commande de démarrage testée en CI ne périme pas."
-    },
-    {
-      "answer": "EXPORTER",
-      "clue": "`node____:9100/metrics`",
-      "alt": [
-        "Composant qui expose les métriques d'un tiers à Prometheus."
-      ],
-      "fact": "Il traduit les statistiques d'une base ou d'un serveur."
-    },
-    {
-      "answer": "SCRAPE",
-      "clue": "`____interval: 15s`",
-      "alt": [
-        "`up == 0` : la ___ de la cible a échoué. En anglais."
-      ],
-      "fact": "Prometheus marque la cible à zéro quand il ne la joint pas."
-    },
-    {
-      "answer": "SHARING",
-      "clue": "`git subtree` ou bibliothèque de pipeline commune : quel principe DevOps ?",
-      "alt": [
-        "Le S de CALMS."
-      ],
-      "fact": "Les bibliothèques communes évitent cent copies divergentes."
-    },
-    {
-      "answer": "CRON",
-      "clue": "`*/10 2-6 * * 1-5` : quelle syntaxe ?",
-      "alt": [
-        "`schedule: - ___: \"0 3 * * *\"`"
-      ],
-      "fact": "Le fuseau est souvent UTC : vérifier avant de s'étonner."
-    },
-    {
-      "answer": "INGRESS",
-      "clue": "`kind: ___` avec `rules: - host:`",
-      "alt": [
-        "Règles HTTP d'entrée vers les services du cluster : quel objet ?"
-      ],
-      "fact": "Il lui faut un contrôleur, sinon rien ne se passe."
-    },
-    {
-      "answer": "BLAMELESS",
-      "clue": "« Qu'est-ce qui a permis l'erreur ? » plutôt que « qui ? » : revue ___.",
-      "alt": [
-        "___ postmortem : culture de Google SRE."
-      ],
-      "fact": "Elle pousse à corriger le système."
-    },
-    {
-      "answer": "RPS",
-      "clue": "`k6 … --___ 500` : requêtes par seconde.",
-      "alt": [
-        "Débit d'une API : 1200 ___ en pointe."
-      ],
-      "fact": "La latence monte souvent avant que le débit plafonne."
-    },
-    {
-      "answer": "SHELL",
-      "clue": "`CMD npm start` (sans crochets) passe par un ___.",
-      "alt": [
-        "`___ := /bin/bash` en tête d'un `Makefile`."
-      ],
-      "fact": "Ce détour empêche le signal d'arrêt d'atteindre l'application."
-    },
-    {
-      "answer": "MAJOR",
-      "clue": "`2.9.1 → 3.0.0` : quelle mise à jour ?",
-      "alt": [
-        "`ignore: update-types: [\"version-update:semver-___\"]`"
-      ],
-      "fact": "On la planifie à part, avec ses tests."
-    },
-    {
-      "answer": "DEFAULTS",
-      "clue": "`___: run: shell: bash` au niveau du workflow.",
-      "alt": [
-        "`helm show values` affiche les ___ d'un chart. En anglais."
-      ],
-      "fact": "Elles évitent de répéter la même clé à chaque job."
-    },
-    {
-      "answer": "CODE",
-      "clue": "`Exit ___ 137` : le conteneur a été tué.",
-      "alt": [
-        "Infrastructure as ___ : `main.tf`."
-      ],
-      "fact": "137 vaut 128 plus le signal 9."
-    },
-    {
-      "answer": "HORIZONTAL",
-      "clue": "`___PodAutoscaler` ajoute des pods.",
-      "alt": [
-        "Plus de machines plutôt qu'une plus grosse : passage à l'échelle ___."
-      ],
-      "fact": "Il demande une application sans état."
-    },
-    {
-      "answer": "PROXY",
-      "clue": "`X-Forwarded-For` est ajouté par un ___.",
-      "alt": [
-        "`kubectl ___` ouvre l'API en local."
-      ],
-      "fact": "L'application doit lire cet en-tête pour voir la vraie adresse."
-    },
-    {
-      "answer": "IMMUTABLE",
-      "clue": "`imageTagMutability: ___` : un tag ne change plus.",
-      "alt": [
-        "Serveur ___ : on le remplace au lieu de le modifier."
-      ],
-      "fact": "Plus de dérive entre deux machines censées identiques."
-    },
-    {
-      "answer": "SPOF",
-      "clue": "Un seul load balancer : sa panne coupe tout. Quel point ?",
-      "alt": [
-        "`replicas: 1` sur la base : quel risque en sigle ?"
-      ],
-      "fact": "On le cherche en demandant « et si ceci tombe ? »."
-    },
-    {
-      "answer": "REUSABLE",
-      "clue": "`on: workflow_call` rend un workflow ___.",
-      "alt": [
-        "___ workflow : appelé par `uses:` au niveau du job."
-      ],
-      "fact": "Un seul endroit à corriger pour tous les dépôts."
-    },
-    {
-      "answer": "DRILL",
-      "clue": "Exercice de panne planifié pour entraîner l'équipe.",
-      "alt": [
-        "Restauration répétée chaque trimestre : un ___."
-      ],
-      "fact": "Il révèle les accès manquants avant la vraie panne."
-    },
-    {
-      "answer": "NOTES",
-      "clue": "`helm install` affiche le fichier `___.txt`.",
-      "alt": [
-        "`gh release create --generate-___`"
-      ],
-      "fact": "Ces messages guident l'utilisateur après l'installation."
-    },
-    {
-      "answer": "INSPECT",
-      "clue": "`docker ___ --format='{{.State.Health.Status}}' web`",
-      "alt": [
-        "`helm show` ou `docker image ___` : on examine."
-      ],
-      "fact": "La sortie JSON se filtre avec `jq`."
-    },
-    {
-      "answer": "HPA",
-      "clue": "`kubectl get ___` : `TARGETS 80%/60%`",
-      "alt": [
-        "`autoscaling/v2` définit un ___."
-      ],
-      "fact": "Sans demandes de ressources, il ne peut pas calculer un pourcentage."
-    },
-    {
-      "answer": "PROCESS",
-      "clue": "`ps aux` dans le pod montre chaque ___.",
-      "alt": [
-        "`kill 1` envoie un signal au ___ principal du conteneur."
-      ],
-      "fact": "Un conteneur ne devrait en faire tourner qu'un principal."
-    },
-    {
-      "answer": "PAGES",
-      "clue": "`actions/deploy-___@v4`",
-      "alt": [
-        "`environment: name: github-___`"
-      ],
-      "fact": "Le site publié est statique."
-    },
-    {
-      "answer": "CHECKSUM",
-      "clue": "`sha256sum -c app.jar.sha256` vérifie quoi ?",
-      "alt": [
-        "`___/config` en annotation force le redémarrage quand la config change."
-      ],
-      "fact": "Comparer avant d'installer évite un fichier abîmé ou remplacé."
-    },
-    {
-      "answer": "FACTOR",
-      "clue": "The Twelve-___ App.",
-      "alt": [
-        "« III. Config » : quel terme numérote ces règles ? En anglais."
-      ],
-      "fact": "Cette méthode vient d'Heroku."
-    },
-    {
-      "answer": "PING",
-      "clue": "`livenessProbe` naïve : `GET /___`.",
-      "alt": [
-        "`___ -c 3 db` : le réseau répond-il ?"
-      ],
-      "fact": "Une réponse « pong » ne prouve pas que la base suit."
-    },
-    {
-      "answer": "CHMOD",
-      "clue": "`RUN ___ 600 /root/.ssh/id_ed25519`",
-      "alt": [
-        "`___ +x gradlew` corrige `Permission denied`."
-      ],
-      "fact": "Git garde le droit d'exécution d'un fichier."
-    }
+    {"answer": "SERIES", "clue": "`http_requests_total{user_id=\"…\"}` : cela explose le nombre de ___.", "alt": ["Time ___ : des valeurs datées d'une même métrique."], "fact": "La cardinalité trop forte fait tomber le serveur de métriques."},
+    {"answer": "FAIL", "clue": "`___-fast: false` laisse finir les autres jobs de la matrice.", "alt": ["`curl --___ $URL/health` fait échouer l'étape sur une réponse 500."], "fact": "Échouer tôt économise des minutes de CI."},
+    {"answer": "FREEZE", "clue": "`deploy: ___ 20/12 → 02/01`", "alt": ["Gel des livraisons pendant les soldes : code ___."], "fact": "Il faut prévoir quand même les correctifs urgents."},
+    {"answer": "MINIFY", "clue": "`esbuild app.js --bundle --___` : le job produit un fichier compact pour la prod.", "alt": ["`build.___: true` dans la config Vite, avant le déploiement."], "fact": "Les source maps restent utiles pour lire les erreurs."},
+    {"answer": "EPHEMERAL", "clue": "`emptyDir: {}` : un stockage ___.", "alt": ["`kubectl debug` ajoute un conteneur ___."], "fact": "Il disparaît avec le pod."},
+    {"answer": "README", "clue": "`## Runbook` dans le ___ du service.", "alt": ["Fichier d'accueil affiché sur la page principale d'un dépôt GitHub : le ___."], "fact": "Une commande de démarrage testée en CI ne périme pas."},
+    {"answer": "EXPORTER", "clue": "`node____:9100/metrics`", "alt": ["Composant qui expose les métriques d'un tiers à Prometheus."], "fact": "Il traduit les statistiques d'une base ou d'un serveur."},
+    {"answer": "SCRAPE", "clue": "`____interval: 15s`", "alt": ["`up == 0` : la ___ de la cible a échoué. En anglais."], "fact": "Prometheus marque la cible à zéro quand il ne la joint pas."},
+    {"answer": "SHARING", "clue": "`git subtree` ou bibliothèque de pipeline commune : quel principe DevOps ?", "alt": ["Le S de CALMS."], "fact": "Les bibliothèques communes évitent cent copies divergentes."},
+    {"answer": "CRON", "clue": "`*/10 2-6 * * 1-5` : quelle syntaxe ?", "alt": ["`schedule: - ___: \"0 3 * * *\"`"], "fact": "Le fuseau est souvent UTC : vérifier avant de s'étonner."},
+    {"answer": "INGRESS", "clue": "`kind: ___` avec `rules: - host:`", "alt": ["Règles HTTP d'entrée vers les services du cluster : quel objet ?"], "fact": "Il lui faut un contrôleur, sinon rien ne se passe."},
+    {"answer": "BLAMELESS", "clue": "« Qu'est-ce qui a permis l'erreur ? » plutôt que « qui ? » : revue ___.", "alt": ["___ postmortem : culture de Google SRE."], "fact": "Elle pousse à corriger le système."},
+    {"answer": "RPS", "clue": "`k6 … --___ 500` : requêtes par seconde.", "alt": ["Débit d'une API : 1200 ___ en pointe."], "fact": "La latence monte souvent avant que le débit plafonne."},
+    {"answer": "SHELL", "clue": "`CMD npm start` (sans crochets) passe par un ___.", "alt": ["`___ := /bin/bash` en tête d'un `Makefile`."], "fact": "Ce détour empêche le signal d'arrêt d'atteindre l'application."},
+    {"answer": "MAJOR", "clue": "`2.9.1 → 3.0.0` : quelle mise à jour ?", "alt": ["`ignore: update-types: [\"version-update:semver-___\"]`"], "fact": "On la planifie à part, avec ses tests."},
+    {"answer": "DEFAULTS", "clue": "`___: run: shell: bash` au niveau du workflow.", "alt": ["`helm show values` affiche les ___ d'un chart. En anglais."], "fact": "Elles évitent de répéter la même clé à chaque job."},
+    {"answer": "CODE", "clue": "`Exit ___ 137` : le conteneur a été tué.", "alt": ["Infrastructure as ___ : `main.tf`."], "fact": "137 vaut 128 plus le signal 9."},
+    {"answer": "HORIZONTAL", "clue": "`___PodAutoscaler` ajoute des pods.", "alt": ["Plus de machines plutôt qu'une plus grosse : passage à l'échelle ___."], "fact": "Il demande une application sans état."},
+    {"answer": "PROXY", "clue": "`X-Forwarded-For` est ajouté par un ___.", "alt": ["`kubectl ___` ouvre l'API en local."], "fact": "L'application doit lire cet en-tête pour voir la vraie adresse."},
+    {"answer": "IMMUTABLE", "clue": "`imageTagMutability: ___` : un tag ne change plus.", "alt": ["Serveur ___ : on le remplace au lieu de le modifier."], "fact": "Plus de dérive entre deux machines censées identiques."},
+    {"answer": "SPOF", "clue": "Un seul load balancer : sa panne coupe tout. Quel point ?", "alt": ["`replicas: 1` sur la base : quel risque en sigle ?"], "fact": "On le cherche en demandant « et si ceci tombe ? »."},
+    {"answer": "REUSABLE", "clue": "`on: workflow_call` rend un workflow ___.", "alt": ["___ workflow : appelé par `uses:` au niveau du job."], "fact": "Un seul endroit à corriger pour tous les dépôts."},
+    {"answer": "DRILL", "clue": "Exercice de panne planifié pour entraîner l'équipe.", "alt": ["Restauration répétée chaque trimestre : un ___."], "fact": "Il révèle les accès manquants avant la vraie panne."},
+    {"answer": "NOTES", "clue": "`helm install` affiche le fichier `___.txt`.", "alt": ["`gh release create --generate-___`"], "fact": "Ces messages guident l'utilisateur après l'installation."},
+    {"answer": "INSPECT", "clue": "`docker ___ --format='{{.State.Health.Status}}' web`", "alt": ["`helm show` ou `docker image ___` : on examine."], "fact": "La sortie JSON se filtre avec `jq`."},
+    {"answer": "HPA", "clue": "`kubectl get ___` : `TARGETS 80%/60%`", "alt": ["`autoscaling/v2` définit un ___."], "fact": "Sans demandes de ressources, il ne peut pas calculer un pourcentage."},
+    {"answer": "PROCESS", "clue": "`ps aux` dans le pod montre chaque ___.", "alt": ["`kill 1` envoie un signal au ___ principal du conteneur."], "fact": "Un conteneur ne devrait en faire tourner qu'un principal."},
+    {"answer": "PAGES", "clue": "`actions/deploy-___@v4`", "alt": ["`environment: name: github-___`"], "fact": "Le site publié est statique."},
+    {"answer": "CHECKSUM", "clue": "`sha256sum -c app.jar.sha256` vérifie quoi ?", "alt": ["`___/config` en annotation force le redémarrage quand la config change."], "fact": "Comparer avant d'installer évite un fichier abîmé ou remplacé."},
+    {"answer": "FACTOR", "clue": "The Twelve-___ App.", "alt": ["« III. Config » : quel terme numérote ces règles ? En anglais."], "fact": "Cette méthode vient d'Heroku."},
+    {"answer": "PING", "clue": "`livenessProbe` naïve : `GET /___`.", "alt": ["`___ -c 3 db` : le réseau répond-il ?"], "fact": "Une réponse « pong » ne prouve pas que la base suit."},
+    {"answer": "CHMOD", "clue": "`RUN ___ 600 /root/.ssh/id_ed25519`", "alt": ["`___ +x gradlew` corrige `Permission denied`."], "fact": "Git garde le droit d'exécution d'un fichier."}
   ],
   "layout": [
     "12 5 down SERIES",

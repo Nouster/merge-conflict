@@ -137,7 +137,7 @@
       "fact": "Un UID numérique permet de vérifier qu'on n'est pas root."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "across",
       "row": 7,
       "col": 5,
@@ -149,7 +149,7 @@
       "fact": "Un workflow appelé hérite des secrets si on le demande."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "across",
       "row": 9,
       "col": 1,
@@ -161,7 +161,7 @@
       "fact": "Un percentile dit plus qu'une moyenne."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "across",
       "row": 10,
       "col": 8,
@@ -173,7 +173,7 @@
       "fact": "La confusion entre ces quatre noms est fréquente."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "across",
       "row": 11,
       "col": 1,
@@ -185,7 +185,7 @@
       "fact": "Dans un certificat TLS, le joker `*.example.com` ne couvre qu'un niveau de sous-domaine."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "across",
       "row": 12,
       "col": 7,
@@ -197,7 +197,7 @@
       "fact": "Un script long mérite d'être testé comme du code."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "across",
       "row": 13,
       "col": 1,
@@ -209,7 +209,7 @@
       "fact": "Chaque alerte ignorée en prépare une ratée."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 7,
@@ -221,7 +221,7 @@
       "fact": "Un build qui ne marche qu'à froid ou qu'à chaud cache un défaut."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 3,
@@ -233,7 +233,7 @@
       "fact": "Le taux d'erreurs est l'un des quatre signaux dorés."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 17,
       "col": 1,
@@ -245,7 +245,7 @@
       "fact": "Un test après déploiement détecte ce que le build ne voit pas."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 17,
       "col": 7,
@@ -329,19 +329,7 @@
       "fact": "Se tromper de contexte est une erreur classique."
     },
     {
-      "number": 12,
-      "dir": "down",
-      "row": 6,
-      "col": 10,
-      "answer": "SHARD",
-      "clue": "Découper une base en morceaux répartis sur plusieurs serveurs.",
-      "alt": [
-        "`--___=1/4` : quart de la suite de tests sur ce job."
-      ],
-      "fact": "La clé de découpage se change très difficilement."
-    },
-    {
-      "number": 14,
+      "number": 13,
       "dir": "down",
       "row": 7,
       "col": 6,
@@ -353,7 +341,7 @@
       "fact": "L'objectif, lui, se nomme SLO."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "down",
       "row": 7,
       "col": 8,
@@ -365,7 +353,7 @@
       "fact": "L'option « self heal » l'applique seule."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "down",
       "row": 8,
       "col": 3,
@@ -377,7 +365,7 @@
       "fact": "Il tire les métriques au lieu de les recevoir."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "down",
       "row": 9,
       "col": 5,
@@ -389,7 +377,7 @@
       "fact": "Un enchaînement de workflows se débogue moins bien qu'un seul."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "down",
       "row": 10,
       "col": 9,
@@ -401,7 +389,7 @@
       "fact": "Des branches courtes réduisent les conflits."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "down",
       "row": 11,
       "col": 1,
@@ -413,7 +401,7 @@
       "fact": "S'y fier en production cache souvent une erreur."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 12,
       "col": 7,
@@ -425,7 +413,7 @@
       "fact": "Kubernetes le stocke en base64, pas chiffré par défaut."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "down",
       "row": 12,
       "col": 11,

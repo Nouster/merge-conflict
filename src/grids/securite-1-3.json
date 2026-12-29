@@ -114,9 +114,9 @@
       "row": 6,
       "col": 9,
       "answer": "PORT",
-      "clue": "Le 80 sert au web en clair, le 25 au courrier : qu'est-ce que ces numéros ?",
+      "clue": "Le pare-feu ouvre le 443 et bloque le 23 de Telnet : ce sont des numéros de ___.",
       "alt": [
-        "Numéro écrit après les deux-points dans `localhost:8080`."
+        "`sudo ufw deny 23` ferme ce numéro à toute connexion entrante."
       ],
       "fact": "Les numéros sous 1024 sont dits « bien connus » et réservés aux services standards."
     },
@@ -186,9 +186,9 @@
       "row": 14,
       "col": 7,
       "answer": "DOMAIN",
-      "clue": "Partie d'une adresse qui désigne le propriétaire, comme `exemple.fr`.",
+      "clue": "Dans `paypa1.com`, c'est lui qui est faux : à vérifier avant de cliquer (anglais).",
       "alt": [
-        "___ name : ce que l'escroc imite avec une lettre changée."
+        "`example.com` en est un : SPF dit quels serveurs envoient ses mails (anglais)."
       ],
       "fact": "Des lettres d'un autre alphabet peuvent imiter à l'œil nu une adresse connue."
     },

@@ -2,7 +2,7 @@
 mot: SYNTAX
 titre: "Syntaxe"
 niveau: 1
-voir_aussi: [SETUP, ACTION, DOWNLOAD]
+voir_aussi: [SETUP, ACTION]
 docs:
   - titre: "Manuel GNU – Syntaxe"
     url: https://www.gnu.org/software/bash/manual/

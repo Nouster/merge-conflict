@@ -2,7 +2,7 @@
 mot: CULTURE
 titre: Culture DevOps
 niveau: 1
-voir_aussi: [DEVOPS, SILO]
+voir_aussi: [SILO]
 docs:
   - titre: Atlassian – DevOps culture
     url: https://www.atlassian.com/devops/what-is-devops/devops-culture

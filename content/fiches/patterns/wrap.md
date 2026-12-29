@@ -2,7 +2,7 @@
 mot: "WRAP"
 titre: "Envelopper"
 niveau: 1
-voir_aussi: ["TARGET", "LAYER", "STACK"]
+voir_aussi: ["TARGET", "LAYER"]
 docs:
   - titre: "Refactoring.Guru – Decorator"
     url: https://refactoring.guru/fr/design-patterns/decorator

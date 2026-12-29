@@ -4,237 +4,73 @@
   "title": "Réparer l'histoire",
   "branch": "fix/histoire",
   "seed": 11,
-  "mystery": {
-    "answer": "PULLREQUEST",
-    "clue": "Demande de fusion qu'on relit et commente avant de l'accepter.",
-    "fact": "GitLab parle de merge request. Sur GitHub, la fonctionnalité existe depuis 2008."
-  },
+  "mystery": {"answer": "PULLREQUEST", "clue": "Demande de fusion qu'on relit et commente avant de l'accepter.", "fact": "GitLab parle de merge request. Sur GitHub, la fonctionnalité existe depuis 2008."},
   "words": [
-    {
-      "answer": "MERGEQUEUE",
-      "clue": "`repository(owner: \"o\", name: \"r\") {\n  ___(branch: \"main\") { url } }`",
-      "alt": ["`$ gh pr merge 12 --auto\n✓ added to the ___`"],
-      "fact": "`merge_group` est l'événement qui lance la CI des demandes en file."
-    },
-    {
-      "answer": "REVPARSE",
-      "clue": "`$ git ___ HEAD\na1b2c3d4e5f6`",
-      "alt": ["`git ___ --show-toplevel`"],
-      "fact": "`git rev-parse --abbrev-ref HEAD` donne le nom de la branche courante."
-    },
-    {
-      "answer": "SECRETS",
-      "clue": "`${{ ___.DEPLOY_TOKEN }}`",
-      "alt": ["`jobs:\n  call:\n    ___: inherit`"],
-      "fact": "Leur valeur est masquée dans les journaux d'un workflow."
-    },
-    {
-      "answer": "MATRIX",
-      "clue": "`strategy:\n  ___:\n    node: [20, 22]`",
-      "alt": ["`runs-on: ${{ ___.os }}`"],
-      "fact": "Chaque combinaison devient un job séparé, en parallèle."
-    },
-    {
-      "answer": "CNAME",
-      "clue": "`www  ___  lea.github.io.`",
-      "alt": ["`# enregistrement DNS d'un sous-domaine\nblog IN ___ lea.github.io.`"],
-      "fact": "GitHub Pages lit aussi un fichier `CNAME` à la racine du site publié."
-    },
-    {
-      "answer": "HASHOBJECT",
-      "clue": "`$ echo test | git ___ --stdin\n9daeafb9864c`",
-      "alt": ["`git ___ -w notes.txt`"],
-      "fact": "`git hash-object` calcule l'empreinte d'un contenu : une brique de base de `git add`."
-    },
-    {
-      "answer": "WRITE",
-      "clue": "`permissions:\n  contents: ___`",
-      "alt": ["`permissions:\n  issues: ___`"],
-      "fact": "Le droit d'écriture du jeton d'un workflow doit être demandé au plus juste."
-    },
-    {
-      "answer": "EOF",
-      "clue": "`cat <<___ > .gitignore\n*.log\n___`",
-      "alt": ["`git credential fill <<___\nprotocol=https\n___`"],
-      "fact": "Ce marqueur « end of file » délimite un texte sur plusieurs lignes dans le shell."
-    },
-    {
-      "answer": "REVERSE",
-      "clue": "`git log --___ --oneline`",
-      "alt": ["`git rev-list --___ HEAD | head -1`"],
-      "fact": "L'option `--reverse` affiche les commits du plus ancien au plus récent."
-    },
-    {
-      "answer": "OIDC",
-      "clue": "`permissions:\n  id-token: write # ___`",
-      "alt": ["`# jeton ___ échangé avec AWS\npermissions:\n  id-token: write`"],
-      "fact": "Avec OIDC, un workflow s'authentifie auprès d'un cloud sans secret durable."
-    },
-    {
-      "answer": "CHERRYMARK",
-      "clue": "`git log --___\n  --left-right main...panier`",
-      "alt": ["`$ git log --oneline --___ a...b\n= a1b2c3d Panier`"],
-      "fact": "`--cherry-mark` signale les commits présents des deux côtés sous un autre SHA."
-    },
-    {
-      "answer": "SYMREF",
-      "clue": "`$ git ls-remote --___ origin HEAD\nref: refs/heads/main\tHEAD`",
-      "alt": ["`# capacité annoncée par le serveur\n___=HEAD:refs/heads/main`"],
-      "fact": "Une référence symbolique pointe vers une autre référence, comme `HEAD`."
-    },
-    {
-      "answer": "ODB",
-      "clue": "`git_blob_lookup(&blob, repo, &id);\n// lit dans la base d'objets : ___`",
-      "alt": ["`GIT_ALTERNATE_OBJECT_DIRECTORIES\n# chemins d'autres ___`"],
-      "fact": "La base d'objets (« object database ») range blobs, trees, commits et tags."
-    },
-    {
-      "answer": "FILTER",
-      "clue": "`[___ \"lfs\"]\n  smudge = git-lfs smudge -- %f`",
-      "alt": ["`git clone --___=blob:none url`"],
-      "fact": "Un clone filtré ne télécharge les fichiers qu'au moment de les lire."
-    },
-    {
-      "answer": "ZLIB",
-      "clue": "`# objets compressés avec ___`",
-      "alt": ["`import ___\n___.decompress(objet)`"],
-      "fact": "Chaque objet isolé de `.git/objects` est compressé avec zlib."
-    },
-    {
-      "answer": "CORE",
-      "clue": "`[___]\n  autocrlf = input\n  pager = less`",
-      "alt": ["`git config ___.hooksPath .githooks`"],
-      "fact": "La section `core` regroupe les réglages de base de Git."
-    },
-    {
-      "answer": "TIP",
-      "clue": "`hint: Updates were rejected\nhint: because the ___ of your current\nhint: branch is behind`",
-      "alt": ["`> [!___]\n> Utilise git switch.`"],
-      "fact": "La « pointe » d'une branche est son dernier commit."
-    },
-    {
-      "answer": "HARD",
-      "clue": "`$ git reset --___ HEAD~1\nHEAD is now at a1b2c3d`",
-      "alt": ["`git checkout .\ngit reset --___`"],
-      "fact": "Ce mode écrase aussi le répertoire de travail : les modifications sont perdues."
-    },
-    {
-      "answer": "SCAN",
-      "clue": "`# .github/workflows/codeql.yml\n# secret ___ning activé`",
-      "alt": ["`$ detect-secrets ___ .`"],
-      "fact": "La recherche de secrets parcourt aussi l'historique, pas seulement la version courante."
-    },
-    {
-      "answer": "HELPER",
-      "clue": "`[credential]\n  ___ = cache --timeout=3600`",
-      "alt": ["`git config credential.___ store`"],
-      "fact": "Un assistant d'identification évite de ressaisir son jeton à chaque push."
-    },
-    {
-      "answer": "BYPASS",
-      "clue": "`\"____actors\": [\n  { \"actor_type\": \"Team\" } ]`",
-      "alt": ["`# acteurs autorisés à passer outre\n____actors: admins`"],
-      "fact": "Une liste de contournement permet à certains de passer outre les règles."
-    },
-    {
-      "answer": "ALERT",
-      "clue": "`gh api repos/o/r/code-scanning/___s`",
-      "alt": ["`/dependabot/___s?state=open`"],
-      "fact": "Chaque alerte peut être rejetée avec un motif, gardé dans l'historique."
-    },
-    {
-      "answer": "ABBREV",
-      "clue": "`git log --___=12 --oneline`",
-      "alt": ["`git config core.___ 12`"],
-      "fact": "Git allonge de lui-même les empreintes courtes quand le dépôt grossit."
-    },
-    {
-      "answer": "REPAIR",
-      "clue": "`$ git worktree ___`",
-      "alt": ["`$ mv ../fix ../fix-panier\n$ git worktree ___ ../fix-panier`"],
-      "fact": "Cette sous-commande recolle les liens après le déplacement d'un worktree."
-    },
-    {
-      "answer": "REFLOG",
-      "clue": "`$ git ___ show main\na1b2c3d main@{0}: commit: Panier`",
-      "alt": ["`git ___ delete HEAD@{2}`"],
-      "fact": "Chaque clone a son propre journal : il n'est jamais envoyé au serveur."
-    },
-    {
-      "answer": "SYMBOLIC",
-      "clue": "`git ___-ref HEAD refs/heads/main`",
-      "alt": ["`$ git ___-ref --short HEAD\nmain`"],
-      "fact": "`git symbolic-ref` lit ou déplace une référence qui en désigne une autre."
-    },
-    {
-      "answer": "SERVICE",
-      "clue": "`docker compose config --___s`",
-      "alt": ["`jobs:\n  test:\n    ___s:\n      db: …`"],
-      "fact": "Un conteneur de service accompagne le job et s'arrête avec lui."
-    },
-    {
-      "answer": "PATHSPEC",
-      "clue": "`git add --___-from-file=liste.txt`",
-      "alt": ["`error: ___ 'app.jss' did not\nmatch any file(s) known to git`"],
-      "fact": "Le « pathspec » est le motif de chemin accepté par beaucoup de commandes."
-    },
-    {
-      "answer": "NETRC",
-      "clue": "`# ~/.___\nmachine github.com\nlogin lea password ghp_…`",
-      "alt": ["`curl --___ https://api.github.com`"],
-      "fact": "Ce fichier garde des identifiants en clair : mieux vaut un assistant chiffré."
-    },
-    {
-      "answer": "GRAFT",
-      "clue": "`git replace --___ a1b2c3d e4f5a6b`",
-      "alt": ["`# greffer un parent à un commit\ngit replace --___ HEAD~5 v1.0`"],
-      "fact": "Une greffe change les parents vus par Git, sans réécrire les commits."
-    },
-    {
-      "answer": "BITMAP",
-      "clue": "`git repack -a -d --write-___-index`",
-      "alt": ["`[repack]\n  write___s = true`"],
-      "fact": "Ces index de bits accélèrent le calcul des objets à envoyer lors d'un clone."
-    },
-    {
-      "answer": "HAVE",
-      "clue": "`# protocole fetch : objets déjà là\nwant a1b2…\n___ 9f8e…`",
-      "alt": ["`0032___ 7e47fe2b…  # déjà en local`"],
-      "fact": "Le client annonce ce qu'il possède pour ne recevoir que le manque."
-    }
+    {"answer": "MERGEQUEUE", "clue": "`repository(owner: \"o\", name: \"r\") {\n  ___(branch: \"main\") { url } }`", "alt": ["`$ gh pr merge 12 --auto\n✓ added to the ___`"], "fact": "`merge_group` est l'événement qui lance la CI des demandes en file."},
+    {"answer": "REVPARSE", "clue": "`$ git ___ HEAD\na1b2c3d4e5f6`", "alt": ["`git ___ --show-toplevel`"], "fact": "`git rev-parse --abbrev-ref HEAD` donne le nom de la branche courante."},
+    {"answer": "SECRETS", "clue": "`${{ ___.DEPLOY_TOKEN }}`", "alt": ["`jobs:\n  call:\n    ___: inherit`"], "fact": "Leur valeur est masquée dans les journaux d'un workflow."},
+    {"answer": "MATRIX", "clue": "`strategy:\n  ___:\n    node: [20, 22]`", "alt": ["`runs-on: ${{ ___.os }}`"], "fact": "Chaque combinaison devient un job séparé, en parallèle."},
+    {"answer": "HASHOBJECT", "clue": "`$ echo test | git ___ --stdin\n9daeafb9864c`", "alt": ["`git ___ -w notes.txt`"], "fact": "`git hash-object` calcule l'empreinte d'un contenu : une brique de base de `git add`."},
+    {"answer": "WRITE", "clue": "`permissions:\n  contents: ___`", "alt": ["`permissions:\n  issues: ___`"], "fact": "Le droit d'écriture du jeton d'un workflow doit être demandé au plus juste."},
+    {"answer": "REVERSE", "clue": "`git log --___ --oneline`", "alt": ["`git rev-list --___ HEAD | head -1`"], "fact": "L'option `--reverse` affiche les commits du plus ancien au plus récent."},
+    {"answer": "OIDC", "clue": "`permissions:\n  id-token: write # ___`", "alt": ["`# jeton ___ échangé avec AWS\npermissions:\n  id-token: write`"], "fact": "Avec OIDC, un workflow s'authentifie auprès d'un cloud sans secret durable."},
+    {"answer": "CHERRYMARK", "clue": "`git log --___\n  --left-right main...panier`", "alt": ["`$ git log --oneline --___ a...b\n= a1b2c3d Panier`"], "fact": "`--cherry-mark` signale les commits présents des deux côtés sous un autre SHA."},
+    {"answer": "SYMREF", "clue": "`$ git ls-remote --___ origin HEAD\nref: refs/heads/main\tHEAD`", "alt": ["`# capacité annoncée par le serveur\n___=HEAD:refs/heads/main`"], "fact": "Une référence symbolique pointe vers une autre référence, comme `HEAD`."},
+    {"answer": "ODB", "clue": "`git_blob_lookup(&blob, repo, &id);\n// lit dans la base d'objets : ___`", "alt": ["`GIT_ALTERNATE_OBJECT_DIRECTORIES\n# chemins d'autres ___`"], "fact": "La base d'objets (« object database ») range blobs, trees, commits et tags."},
+    {"answer": "FILTER", "clue": "`[___ \"lfs\"]\n  smudge = git-lfs smudge -- %f`", "alt": ["`git clone --___=blob:none url`"], "fact": "Un clone filtré ne télécharge les fichiers qu'au moment de les lire."},
+    {"answer": "TIP", "clue": "`hint: Updates were rejected\nhint: because the ___ of your current\nhint: branch is behind`", "alt": ["`> [!___]\n> Utilise git switch.`"], "fact": "La « pointe » d'une branche est son dernier commit."},
+    {"answer": "HARD", "clue": "`$ git reset --___ HEAD~1\nHEAD is now at a1b2c3d`", "alt": ["`git checkout .\ngit reset --___`"], "fact": "Ce mode écrase aussi le répertoire de travail : les modifications sont perdues."},
+    {"answer": "SCAN", "clue": "`# .github/workflows/codeql.yml\n# secret ___ning activé`", "alt": ["`$ detect-secrets ___ .`"], "fact": "La recherche de secrets parcourt aussi l'historique, pas seulement la version courante."},
+    {"answer": "HELPER", "clue": "`[credential]\n  ___ = cache --timeout=3600`", "alt": ["`git config credential.___ store`"], "fact": "Un assistant d'identification évite de ressaisir son jeton à chaque push."},
+    {"answer": "BYPASS", "clue": "`\"____actors\": [\n  { \"actor_type\": \"Team\" } ]`", "alt": ["`# acteurs autorisés à passer outre\n____actors: admins`"], "fact": "Une liste de contournement permet à certains de passer outre les règles."},
+    {"answer": "ALERT", "clue": "`gh api repos/o/r/code-scanning/___s`", "alt": ["`/dependabot/___s?state=open`"], "fact": "Chaque alerte peut être rejetée avec un motif, gardé dans l'historique."},
+    {"answer": "ABBREV", "clue": "`git log --___=12 --oneline`", "alt": ["`git config core.___ 12`"], "fact": "Git allonge de lui-même les empreintes courtes quand le dépôt grossit."},
+    {"answer": "REPAIR", "clue": "`$ git worktree ___`", "alt": ["`$ mv ../fix ../fix-panier\n$ git worktree ___ ../fix-panier`"], "fact": "Cette sous-commande recolle les liens après le déplacement d'un worktree."},
+    {"answer": "REFLOG", "clue": "`$ git ___ show main\na1b2c3d main@{0}: commit: Panier`", "alt": ["`git ___ delete HEAD@{2}`"], "fact": "Chaque clone a son propre journal : il n'est jamais envoyé au serveur."},
+    {"answer": "SYMBOLIC", "clue": "`git ___-ref HEAD refs/heads/main`", "alt": ["`$ git ___-ref --short HEAD\nmain`"], "fact": "`git symbolic-ref` lit ou déplace une référence qui en désigne une autre."},
+    {"answer": "PATHSPEC", "clue": "`git add --___-from-file=liste.txt`", "alt": ["`error: ___ 'app.jss' did not\nmatch any file(s) known to git`"], "fact": "Le « pathspec » est le motif de chemin accepté par beaucoup de commandes."},
+    {"answer": "NETRC", "clue": "`# ~/.___\nmachine github.com\nlogin lea password ghp_…`", "alt": ["`curl --___ https://api.github.com`"], "fact": "Ce fichier garde des identifiants en clair : mieux vaut un assistant chiffré."},
+    {"answer": "GRAFT", "clue": "`git replace --___ a1b2c3d e4f5a6b`", "alt": ["`# greffer un parent à un commit\ngit replace --___ HEAD~5 v1.0`"], "fact": "Une greffe change les parents vus par Git, sans réécrire les commits."},
+    {"answer": "BITMAP", "clue": "`git repack -a -d --write-___-index`", "alt": ["`[repack]\n  write___s = true`"], "fact": "Ces index de bits accélèrent le calcul des objets à envoyer lors d'un clone."},
+    {"answer": "HAVE", "clue": "`# protocole fetch : objets déjà là\nwant a1b2…\n___ 9f8e…`", "alt": ["`0032___ 7e47fe2b…  # déjà en local`"], "fact": "Le client annonce ce qu'il possède pour ne recevoir que le manque."},
+    {"answer": "COMMIT", "clue": "`git ___ --amend --no-edit`", "alt": ["`git ___ -m \"Corrige le panier\"`"], "fact": "Seuls les changements indexés partent : le reste du disque n'est pas enregistré."},
+    {"answer": "TEST", "clue": "`stages:\n  - build\n  - ___\n  - deploy`", "alt": ["`git rebase -x \"npm ___\" main`"], "fact": "L'option `-x` lance la commande après chaque commit rejoué et s'arrête au premier échec."},
+    {"answer": "STAT", "clue": "`git show --___ HEAD`", "alt": ["`git stash show --___ stash@{0}`"], "fact": "La variante `--shortstat` ne garde que la dernière ligne, celle des totaux."},
+    {"answer": "APP", "clue": "`actions/create-github-___-token@v2`", "alt": ["`gh api /___/installations`"], "fact": "Un jeton d'installation de ce type expire au bout d'une heure."},
+    {"answer": "GITWEB", "clue": "`git config ___.owner \"Léa\"`", "alt": ["`ScriptAlias /g /usr/share/___/___.cgi`"], "fact": "La commande `git instaweb` lance cette interface web locale sur le dépôt courant."}
   ],
   "layout": [
-    "0 12 down MERGEQUEUE",
-    "9 5 across REVPARSE",
-    "11 5 down SECRETS",
-    "16 3 across MATRIX",
-    "13 3 down CNAME",
-    "9 0 down HASHOBJECT",
-    "8 10 down WRITE",
-    "12 7 down EOF",
-    "12 4 across REVERSE",
-    "13 0 across OIDC",
+    "5 2 across BYPASS",
+    "3 2 down ABBREV",
+    "4 0 across ODB",
+    "0 0 down SYMBOLIC",
+    "0 0 across SCAN",
     "7 0 across CHERRYMARK",
     "5 6 down SYMREF",
-    "4 0 across ODB",
-    "2 7 across FILTER",
-    "0 8 down ZLIB",
-    "17 0 across CORE",
-    "11 10 across TIP",
+    "9 5 across REVPARSE",
+    "8 10 down WRITE",
+    "12 4 across REVERSE",
+    "11 5 down SECRETS",
+    "16 3 across MATRIX",
+    "13 3 down COMMIT",
+    "18 0 across TEST",
+    "9 0 down HASHOBJECT",
+    "11 0 across STAT",
     "10 2 down HARD",
-    "11 0 across SCAN",
-    "2 4 down HELPER",
-    "5 2 across BYPASS",
-    "3 2 across ALERT",
-    "3 2 down ABBREV",
-    "7 8 down REPAIR",
+    "13 0 across OIDC",
     "14 5 across REFLOG",
-    "0 0 down SYMBOLIC",
-    "0 0 across SERVICE",
-    "11 12 down PATHSPEC",
-    "18 8 across NETRC",
     "14 10 down GRAFT",
+    "18 8 across NETRC",
+    "11 12 down PATHSPEC",
+    "16 10 across APP",
+    "11 10 across TIP",
+    "0 12 down MERGEQUEUE",
+    "2 4 down HELPER",
+    "7 8 down REPAIR",
+    "3 2 across ALERT",
+    "2 7 across FILTER",
     "0 10 down BITMAP",
-    "4 9 across HAVE"
+    "4 9 across HAVE",
+    "0 5 across GITWEB"
   ]
 }

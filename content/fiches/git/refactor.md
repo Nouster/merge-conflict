@@ -2,7 +2,7 @@
 mot: "REFACTOR"
 titre: "Refactor"
 niveau: 3
-voir_aussi: ["FIX", "CHANGESET"]
+voir_aussi: ["CHANGESET"]
 docs:
   - titre: "Conventional Commits – refactor"
     url: https://www.conventionalcommits.org/fr/v1.0.0/

@@ -2,7 +2,7 @@
 mot: "HANDLE"
 titre: "Poignée"
 niveau: 3
-voir_aussi: ["PATH", "LOG", "IDLE"]
+voir_aussi: ["LOG", "IDLE"]
 docs:
   - titre: "Refactoring.Guru – Patrons structurels"
     url: https://refactoring.guru/fr/design-patterns/structural-patterns

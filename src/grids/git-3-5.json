@@ -42,8 +42,8 @@
         8
       ],
       [
-        18,
-        6
+        17,
+        11
       ],
       [
         11,
@@ -81,7 +81,7 @@
       "fact": "Dans un worktree ou un sous-module, `.git` est un simple fichier."
     },
     {
-      "number": 8,
+      "number": 7,
       "dir": "across",
       "row": 3,
       "col": 0,
@@ -93,7 +93,7 @@
       "fact": "`--check` signale les marqueurs de conflit et les espaces en trop."
     },
     {
-      "number": 11,
+      "number": 10,
       "dir": "across",
       "row": 3,
       "col": 8,
@@ -105,7 +105,7 @@
       "fact": "Le propriétaire est la première moitié de `propriétaire/dépôt`."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "across",
       "row": 5,
       "col": 0,
@@ -117,7 +117,7 @@
       "fact": "Cette règle réécrit les adresses à la volée, sans toucher au dépôt."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "across",
       "row": 6,
       "col": 8,
@@ -142,18 +142,6 @@
     },
     {
       "number": 16,
-      "dir": "across",
-      "row": 9,
-      "col": 0,
-      "answer": "SAFE",
-      "clue": "`$ git config --global \\\n  --add ___.directory /srv/app`",
-      "alt": [
-        "`fatal: detected dubious ownership\n# ___.directory`"
-      ],
-      "fact": "Cette protection évite d'exécuter la configuration d'un autre utilisateur."
-    },
-    {
-      "number": 17,
       "dir": "across",
       "row": 9,
       "col": 5,
@@ -287,18 +275,6 @@
     {
       "number": 6,
       "dir": "down",
-      "row": 1,
-      "col": 10,
-      "answer": "DIND",
-      "clue": "`services:\n  - docker:27-___`",
-      "alt": [
-        "`image: docker:___\nprivileged: true`"
-      ],
-      "fact": "« Docker in Docker » demande un runner privilégié : à manier avec soin."
-    },
-    {
-      "number": 7,
-      "dir": "down",
       "row": 2,
       "col": 6,
       "answer": "CARD",
@@ -309,7 +285,7 @@
       "fact": "Sur un tableau de projet, chaque élément est une carte."
     },
     {
-      "number": 9,
+      "number": 8,
       "dir": "down",
       "row": 3,
       "col": 1,
@@ -321,7 +297,7 @@
       "fact": "Cette poignée de main fixe les capacités communes au client et au serveur."
     },
     {
-      "number": 10,
+      "number": 9,
       "dir": "down",
       "row": 3,
       "col": 3,
@@ -333,16 +309,28 @@
       "fact": "`git cat-file` est la loupe de la base d'objets."
     },
     {
-      "number": 11,
+      "number": 10,
       "dir": "down",
       "row": 3,
       "col": 8,
       "answer": "OFFLINE",
-      "clue": "`npm ci --___`",
+      "clue": "`$ git pull\nCould not resolve host: github.com\n$ git commit -m \"wip, ___\"`",
       "alt": [
-        "`# travail sans réseau :\ngit log ; git commit  # ___`"
+        "`- uses: actions/setup-node@v4\n  with:\n    cache: npm\n- run: npm ci --prefer-___`"
       ],
       "fact": "La plupart des commandes Git marchent sans réseau."
+    },
+    {
+      "number": 13,
+      "dir": "down",
+      "row": 6,
+      "col": 10,
+      "answer": "ONTO",
+      "clue": "`git rebase --___ main api api-v2`",
+      "alt": [
+        "`git rebase --___ HEAD~5 HEAD~3 main`"
+      ],
+      "fact": "L'option sépare le point d'arrivée de la limite à partir de laquelle les commits sont rejoués."
     },
     {
       "number": 15,
@@ -355,6 +343,18 @@
         "`git config core.___ lf`"
       ],
       "fact": "`eol` fixe la fin de ligne écrite sur le disque."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 9,
+      "col": 6,
+      "answer": "SAFE",
+      "clue": "`$ git config --global \\\n  --add ___.directory /srv/app`",
+      "alt": [
+        "`fatal: detected dubious ownership\n# ___.directory`"
+      ],
+      "fact": "Cette protection évite d'exécuter la configuration d'un autre utilisateur."
     },
     {
       "number": 18,

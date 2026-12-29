@@ -10,12 +10,12 @@
   "height": 19,
   "mystery": {
     "answer": "BEHAVIOR",
-    "clue": "Ce qu'un objet fait quand on lui envoie un message.",
+    "clue": "Ce que Strategy et State rendent interchangeable : la façon d'agir d'un objet (anglais).",
     "fact": "Les patrons comportementaux du GoF organisent justement cela.",
     "cells": [
       [
         2,
-        7
+        9
       ],
       [
         18,
@@ -23,36 +23,36 @@
       ],
       [
         0,
-        7
-      ],
-      [
-        13,
         9
       ],
       [
-        3,
+        12,
+        5
+      ],
+      [
+        15,
         0
       ],
       [
-        12,
-        2
+        2,
+        0
       ],
       [
-        5,
-        10
+        17,
+        8
       ],
       [
         9,
-        6
+        10
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
+      "number": 2,
       "dir": "across",
       "row": 0,
-      "col": 1,
+      "col": 3,
       "answer": "CLAIMCHECK",
       "clue": "Le message porte une clé S3 au lieu du fichier de 200 Mo.",
       "alt": [
@@ -61,22 +61,22 @@
       "fact": "Le nom vient du vestiaire."
     },
     {
-      "number": 4,
+      "number": 6,
       "dir": "across",
       "row": 2,
-      "col": 0,
-      "answer": "ESCAPE",
-      "clue": "« ___ analysis » : le JIT peut éviter d'allouer un objet qui reste local.",
+      "col": 2,
+      "answer": "CAP",
+      "clue": "Coupure réseau : il faut choisir cohérence ou disponibilité (sigle).",
       "alt": [
-        "En anglais, ce que fait un objet dont une référence sort de la méthode."
+        "Théorème de Brewer en trois lettres."
       ],
-      "fact": "Un objet resté local peut ne jamais être alloué sur le tas."
+      "fact": "Le choix ne se pose qu'en cas de partition."
     },
     {
-      "number": 7,
+      "number": 8,
       "dir": "across",
       "row": 2,
-      "col": 7,
+      "col": 9,
       "answer": "BUSY",
       "clue": "`while (!ready.get()) {}` : attente « occupée », en anglais, qui brûle le CPU.",
       "alt": [
@@ -85,19 +85,19 @@
       "fact": "`Thread.onSpinWait()` l'adoucit."
     },
     {
-      "number": 8,
+      "number": 9,
       "dir": "across",
-      "row": 4,
-      "col": 0,
-      "answer": "EXPORTS",
-      "clue": "`module shop { ___ com.shop.api; }`",
+      "row": 3,
+      "col": 6,
+      "answer": "DIP",
+      "clue": "Sigle : le métier et la base dépendent tous deux d'une abstraction.",
       "alt": [
-        "Directive Java qui ouvre un package aux autres modules."
+        "`OrderService` reçoit `OrderRepository`, jamais `MySqlDriver` : quel principe ?"
       ],
-      "fact": "Le reste reste caché, même s'il est `public`."
+      "fact": "C'est un principe de conception ; l'injection de dépendances n'est qu'un moyen de l'appliquer."
     },
     {
-      "number": 10,
+      "number": 11,
       "dir": "across",
       "row": 5,
       "col": 7,
@@ -109,7 +109,19 @@
       "fact": "Elle s'oppose à la cohérence à terme."
     },
     {
-      "number": 14,
+      "number": 15,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "ISP",
+      "clue": "Sigle : préférer plusieurs interfaces fines à une seule trop large.",
+      "alt": [
+        "`throw new UnsupportedOperationException()` trahit souvent son non-respect."
+      ],
+      "fact": "C'est le « I » de SOLID."
+    },
+    {
+      "number": 16,
       "dir": "across",
       "row": 7,
       "col": 4,
@@ -121,7 +133,7 @@
       "fact": "Un verrou par clé ou un TTL aléatoire l'évitent."
     },
     {
-      "number": 16,
+      "number": 18,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -133,19 +145,19 @@
       "fact": "Il évite qu'un nœud mort garde un verrou pour toujours."
     },
     {
-      "number": 17,
+      "number": 19,
       "dir": "across",
       "row": 9,
       "col": 6,
       "answer": "RECORDS",
-      "clue": "Au pluriel, les types Java immuables déclarés en une ligne.",
+      "clue": "`sealed interface Shape` et des ___ : la programmation orientée données en Java.",
       "alt": [
-        "`consumer.poll()` renvoie des ___ Kafka."
+        "Event Sourcing sur Kafka : `consumer.poll(d)` renvoie les ___ à traiter."
       ],
       "fact": "Ils sont apparus avec Java 16."
     },
     {
-      "number": 18,
+      "number": 20,
       "dir": "across",
       "row": 11,
       "col": 6,
@@ -157,7 +169,7 @@
       "fact": "Des tests d'architecture la freinent."
     },
     {
-      "number": 20,
+      "number": 22,
       "dir": "across",
       "row": 12,
       "col": 1,
@@ -169,43 +181,43 @@
       "fact": "La linéarisabilité coûte de la latence."
     },
     {
-      "number": 24,
+      "number": 26,
       "dir": "across",
       "row": 14,
       "col": 0,
       "answer": "DAG",
-      "clue": "Sigle : graphe orienté sans cycle, comme l'historique des commits.",
+      "clue": "`build -> test -> deploy` : un orchestrateur de tâches sans cycle suit un ___.",
       "alt": [
-        "`build -> test -> deploy` sans retour : un ___."
+        "`a.then(b).then(c)` sans aucune boucle : le workflow forme un ___ (sigle)."
       ],
       "fact": "Les outils de build s'en servent pour ordonner les tâches."
     },
     {
-      "number": 25,
+      "number": 27,
       "dir": "across",
       "row": 14,
       "col": 5,
       "answer": "IDENTITY",
-      "clue": "`a == b` teste l'___, pas l'égalité de contenu.",
+      "clue": "`if (loaded.containsKey(id)) return loaded.get(id);` : une « ___ Map ».",
       "alt": [
-        "Ce qui distingue une entité d'un objet valeur."
+        "DDD : ce qui distingue une Entity d'un Value Object (anglais)."
       ],
       "fact": "Deux jumeaux ont les mêmes traits, mais restent deux personnes distinctes."
     },
     {
-      "number": 27,
+      "number": 29,
       "dir": "across",
       "row": 16,
       "col": 0,
       "answer": "INLINE",
-      "clue": "Le JIT a choisi d'___ une méthode : son corps remplace l'appel.",
+      "clue": "`return isBig(n);` devient `return n > 5;` : refactoring « ___ Method ».",
       "alt": [
-        "Remplacer un appel par le corps de la méthode."
+        "L'inverse d'« Extract Method » : le corps revient à la place de l'appel."
       ],
-      "fact": "C'est une des optimisations les plus payantes."
+      "fact": "Fowler conseille ce refactoring quand le corps d'une méthode est aussi clair que son nom."
     },
     {
-      "number": 29,
+      "number": 30,
       "dir": "across",
       "row": 17,
       "col": 7,
@@ -217,7 +229,7 @@
       "fact": "Ils appartiennent au domaine."
     },
     {
-      "number": 30,
+      "number": 31,
       "dir": "across",
       "row": 18,
       "col": 0,
@@ -232,19 +244,31 @@
       "number": 1,
       "dir": "down",
       "row": 0,
-      "col": 1,
-      "answer": "CAS",
-      "clue": "`count.compareAndSet(old, old + 1)` repose sur cette instruction (sigle).",
+      "col": 0,
+      "answer": "POISONPILL",
+      "clue": "Message spécial mis dans la file pour dire au consommateur de s'arrêter.",
       "alt": [
-        "Mise à jour sans verrou : on réessaie si la valeur a changé."
+        "`if (task == STOP) break;` : cet objet `STOP` déposé par le producteur est une ___."
       ],
-      "fact": "C'est la base des classes `Atomic*`."
+      "fact": "Avec plusieurs consommateurs, il en faut en général une par consommateur."
     },
     {
-      "number": 2,
+      "number": 3,
       "dir": "down",
       "row": 0,
       "col": 7,
+      "answer": "MIXINS",
+      "clue": "Briques de méthodes qu'on ajoute à des classes sans en faire des classes mères.",
+      "alt": [
+        "`Object.assign(User.prototype, canLog, canSave)` compose deux ___."
+      ],
+      "fact": "Le terme viendrait d'un glacier qui mélangeait des garnitures à la demande."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 9,
       "answer": "HUB",
       "clue": "Un courtier au centre, tous les services reliés à lui seul : « ___ and spoke ».",
       "alt": [
@@ -253,10 +277,10 @@
       "fact": "Simple à raisonner, mais point de passage obligé."
     },
     {
-      "number": 3,
+      "number": 5,
       "dir": "down",
       "row": 0,
-      "col": 10,
+      "col": 12,
       "answer": "KEY",
       "clue": "`record(\"orders\", orderId, payload)` : `orderId` choisit la partition.",
       "alt": [
@@ -265,31 +289,19 @@
       "fact": "Une même clé garde l'ordre dans une partition."
     },
     {
-      "number": 4,
-      "dir": "down",
-      "row": 2,
-      "col": 0,
-      "answer": "EVENTUAL",
-      "clue": "`POST` puis `GET` renvoie l'ancienne valeur : cohérence ___.",
-      "alt": [
-        "Les répliques finissent par converger, sans délai garanti."
-      ],
-      "fact": "C'est un choix courant des systèmes répartis."
-    },
-    {
-      "number": 5,
+      "number": 6,
       "dir": "down",
       "row": 2,
       "col": 2,
-      "answer": "CAP",
-      "clue": "Coupure réseau : il faut choisir cohérence ou disponibilité (sigle).",
+      "answer": "CAS",
+      "clue": "`count.compareAndSet(old, old + 1)` repose sur cette instruction (sigle).",
       "alt": [
-        "Théorème de Brewer en trois lettres."
+        "Mise à jour sans verrou : on réessaie si la valeur a changé."
       ],
-      "fact": "Le choix ne se pose qu'en cas de partition."
+      "fact": "C'est la base des classes `Atomic*`."
     },
     {
-      "number": 6,
+      "number": 7,
       "dir": "down",
       "row": 2,
       "col": 4,
@@ -301,7 +313,7 @@
       "fact": "JPA en est la norme Java."
     },
     {
-      "number": 9,
+      "number": 10,
       "dir": "down",
       "row": 4,
       "col": 10,
@@ -313,7 +325,7 @@
       "fact": "C'est le cœur de l'event sourcing."
     },
     {
-      "number": 11,
+      "number": 12,
       "dir": "down",
       "row": 5,
       "col": 8,
@@ -325,7 +337,7 @@
       "fact": "Kafka le découpe en partitions."
     },
     {
-      "number": 12,
+      "number": 13,
       "dir": "down",
       "row": 6,
       "col": 2,
@@ -337,7 +349,7 @@
       "fact": "Les événements écrits ne se réécrivent pas."
     },
     {
-      "number": 13,
+      "number": 14,
       "dir": "down",
       "row": 6,
       "col": 6,
@@ -349,19 +361,19 @@
       "fact": "Une barrière cyclique se réutilise, un compte à rebours non."
     },
     {
-      "number": 15,
+      "number": 17,
       "dir": "down",
       "row": 7,
       "col": 11,
       "answer": "ENDPOINT",
-      "clue": "`GET /orders/{id}` : c'en est un, exposé par une API.",
+      "clue": "API Gateway : `GET /orders/{id}` en est un, redirigé vers le bon service.",
       "alt": [
-        "Adresse où un service répond à une opération."
+        "Service Discovery : l'adresse où un microservice peut être appelé (anglais)."
       ],
       "fact": "Spring Boot Actuator en expose plusieurs."
     },
     {
-      "number": 19,
+      "number": 21,
       "dir": "down",
       "row": 11,
       "col": 9,
@@ -373,7 +385,7 @@
       "fact": "La réponse la plus lente fixe la latence totale."
     },
     {
-      "number": 21,
+      "number": 23,
       "dir": "down",
       "row": 12,
       "col": 5,
@@ -385,7 +397,7 @@
       "fact": "Le cache ne contient que ce qui est demandé."
     },
     {
-      "number": 22,
+      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 0,
@@ -397,7 +409,7 @@
       "fact": "`@Before` et `@After` en sont d'autres formes."
     },
     {
-      "number": 23,
+      "number": 25,
       "dir": "down",
       "row": 13,
       "col": 7,
@@ -409,7 +421,7 @@
       "fact": "Sans lui, une livraison « au moins une fois » double les effets."
     },
     {
-      "number": 26,
+      "number": 28,
       "dir": "down",
       "row": 15,
       "col": 3,
@@ -419,18 +431,6 @@
         "`log.info()` dans un calcul : un ___ effect."
       ],
       "fact": "Les fonctions pures n'en ont aucun, d'où des tests très simples."
-    },
-    {
-      "number": 28,
-      "dir": "down",
-      "row": 16,
-      "col": 11,
-      "answer": "ISP",
-      "clue": "Sigle : préférer plusieurs interfaces fines à une seule trop large.",
-      "alt": [
-        "`throw new UnsupportedOperationException()` trahit souvent son non-respect."
-      ],
-      "fact": "C'est le « I » de SOLID."
     }
   ]
 }

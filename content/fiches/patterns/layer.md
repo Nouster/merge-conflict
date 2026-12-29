@@ -2,7 +2,7 @@
 mot: "LAYER"
 titre: "Couche"
 niveau: 1
-voir_aussi: ["TARGET", "WRAP", "STACK"]
+voir_aussi: ["TARGET", "WRAP"]
 docs:
   - titre: "Refactoring.Guru – Patrons structurels"
     url: https://refactoring.guru/fr/design-patterns/structural-patterns

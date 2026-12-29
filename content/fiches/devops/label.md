@@ -2,7 +2,7 @@
 mot: LABEL
 titre: "Label"
 niveau: 1
-voir_aussi: ["NULL", TOKEN]
+voir_aussi: [TOKEN]
 docs:
   - titre: "GitHub Docs – Label"
     url: https://docs.github.com/en/actions/concepts/runners/self-hosted-runners

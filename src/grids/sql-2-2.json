@@ -18,32 +18,32 @@
         5
       ],
       [
-        17,
-        6
+        15,
+        2
       ],
       [
-        10,
-        0
-      ],
-      [
-        11,
+        8,
         12
       ],
       [
-        9,
-        5
-      ],
-      [
-        6,
+        2,
         10
       ],
       [
-        2,
-        9
+        9,
+        2
       ],
       [
-        7,
-        2
+        12,
+        4
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        16,
+        7
       ]
     ]
   },
@@ -123,29 +123,17 @@
     {
       "number": 11,
       "dir": "across",
-      "row": 6,
-      "col": 2,
-      "answer": "ONE",
-      "clue": "En anglais, le côté « un » d'une relation, face à « plusieurs ».",
-      "alt": [
-        "`___-to-many`"
-      ],
-      "fact": "La clé étrangère se place de l'autre côté de cette relation."
-    },
-    {
-      "number": 12,
-      "dir": "across",
       "row": 7,
       "col": 4,
       "answer": "CONTAINER",
-      "clue": "En anglais, processus isolé avec ses fichiers, pour lancer une base de test.",
+      "clue": "Testcontainers : `new PostgreSQL___<>()` lance une vraie base pour les tests.",
       "alt": [
-        "Testcontainers : `new PostgreSQL___<>()`"
+        "Oracle : la base ___ (CDB) héberge des bases enfichables."
       ],
       "fact": "Sans volume, les données disparaissent quand on le supprime."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "across",
       "row": 9,
       "col": 2,
@@ -157,7 +145,7 @@
       "fact": "La préparation disparaît à la fin de la session."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "across",
       "row": 11,
       "col": 6,
@@ -169,7 +157,7 @@
       "fact": "Les branches sont testées dans l'ordre et la première vraie gagne."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "across",
       "row": 12,
       "col": 0,
@@ -181,7 +169,7 @@
       "fact": "C'est la parade classique à la division par zéro."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "across",
       "row": 12,
       "col": 9,
@@ -193,7 +181,7 @@
       "fact": "La table est supprimée toute seule à la fin de la session."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 5,
@@ -205,7 +193,7 @@
       "fact": "Le serveur limite par sécurité les dossiers depuis lesquels on peut lire."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 0,
@@ -246,9 +234,9 @@
       "row": 0,
       "col": 7,
       "answer": "CEIL",
-      "clue": "Arrondit à l'entier supérieur.",
+      "clue": "Arrondi SQL à l'entier supérieur, pour compter des pages de résultats.",
       "alt": [
-        "`SELECT ___(total / 20.0);`"
+        "`SELECT ___(COUNT(*) / 20.0) FROM produit;`"
       ],
       "fact": "Très utile pour calculer le nombre de pages d'un résultat."
     },
@@ -301,18 +289,6 @@
       "fact": "Le schéma physique en est la traduction dans une base précise."
     },
     {
-      "number": 9,
-      "dir": "down",
-      "row": 5,
-      "col": 4,
-      "answer": "SECRET",
-      "clue": "Valeur confidentielle, comme un mot de passe, à garder hors du code.",
-      "alt": [
-        "`kubectl create ___ generic db`"
-      ],
-      "fact": "Une fois poussé dans Git, il doit être considéré comme compromis et changé."
-    },
-    {
       "number": 10,
       "dir": "down",
       "row": 5,
@@ -325,7 +301,7 @@
       "fact": "Vérifier les données à ce palier évite de salir les tables finales."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "down",
       "row": 7,
       "col": 12,
@@ -337,7 +313,7 @@
       "fact": "Les lignes de sous-total portent NULL dans les colonnes repliées."
     },
     {
-      "number": 14,
+      "number": 13,
       "dir": "down",
       "row": 9,
       "col": 0,
@@ -349,7 +325,7 @@
       "fact": "En PostgreSQL on écrit COUNT(*) FILTER (WHERE …)."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "down",
       "row": 9,
       "col": 6,
@@ -361,31 +337,31 @@
       "fact": "Dans PostgreSQL, les NULL arrivent alors à la fin."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "down",
       "row": 10,
       "col": 9,
       "answer": "METADATA",
-      "clue": "Données qui décrivent d'autres données : noms, types, tailles.",
+      "clue": "Ce qu'expose `information_schema` : la description des tables et colonnes.",
       "alt": [
-        "JDBC : `conn.get___()` décrit la base."
+        "JDBC : `conn.get___()` renvoie les infos sur la base et ses tables."
       ],
       "fact": "Les outils graphiques s'en servent pour dessiner les tables."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "down",
       "row": 11,
       "col": 2,
       "answer": "FLOOR",
-      "clue": "Arrondit à l'entier inférieur.",
+      "clue": "Arrondi SQL à l'entier inférieur : `-2.5` donne `-3`.",
       "alt": [
         "`SELECT ___(2.9);  -- 2`"
       ],
       "fact": "Pour un négatif, elle s'éloigne de zéro : -2,1 donne -3."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "down",
       "row": 12,
       "col": 5,
@@ -397,7 +373,7 @@
       "fact": "Elle évite d'écrire un CASE à l'intérieur de la fonction."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "down",
       "row": 12,
       "col": 11,
@@ -409,7 +385,7 @@
       "fact": "Sa forme négative sert à insérer les lignes absentes."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 13,
       "col": 7,
@@ -419,6 +395,18 @@
         "`MERGE INTO ___ USING source ON …`"
       ],
       "fact": "La table qui fournit les lignes s'appelle la source."
+    },
+    {
+      "number": 26,
+      "dir": "down",
+      "row": 15,
+      "col": 1,
+      "answer": "ONE",
+      "clue": "En anglais, le côté « un » d'une relation, face à « plusieurs ».",
+      "alt": [
+        "`___-to-many`"
+      ],
+      "fact": "La clé étrangère se place de l'autre côté de cette relation."
     },
     {
       "number": 27,

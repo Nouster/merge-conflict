@@ -2,7 +2,7 @@
 mot: OUTPUT
 titre: "Sortie d'étape"
 niveau: 1
-voir_aussi: [BRANCH, DEPLOY, JOB]
+voir_aussi: [DEPLOY, JOB]
 docs:
   - titre: "GitHub Docs – Sortie d'étape"
     url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs

@@ -4,268 +4,40 @@
   "title": "Logiciels malveillants",
   "branch": "fix/infection",
   "seed": 4,
-  "mystery": {
-    "answer": "UPGRADE",
-    "clue": "Installer la nouvelle version qui corrige les failles connues.",
-    "fact": "La plupart des attaques réussies visent des failles déjà corrigées, mais pas encore installées."
-  },
+  "mystery": {"answer": "UPGRADE", "clue": "Installer la nouvelle version qui corrige les failles connues.", "fact": "La plupart des attaques réussies visent des failles déjà corrigées, mais pas encore installées."},
   "words": [
-    {
-      "answer": "SUDO",
-      "clue": "Préfixe Linux pour lancer les mises à jour avec les droits d'administration.",
-      "alt": [
-        "`___ -u postgres psql` : lancer une commande sous un autre compte."
-      ],
-      "fact": "Elle demande ton propre secret, pas celui de root."
-    },
-    {
-      "answer": "OWASP",
-      "clue": "Fondation qui recommande de ne pas garder de composants vulnérables ou périmés.",
-      "alt": [
-        "Elle publie aussi les « Cheat Sheets », des fiches pratiques pour les développeurs."
-      ],
-      "fact": "Son Top 10 2025 a élargi les composants périmés aux failles de la chaîne logicielle."
-    },
-    {
-      "answer": "TROJAN",
-      "clue": "Cheval de Troie : un programme qui cache une fonction malveillante derrière une utile.",
-      "alt": [
-        "Un logiciel « craqué » téléchargé en ligne en cache souvent un."
-      ],
-      "fact": "Le nom vient de la ruse grecque : un cadeau qui cache des soldats."
-    },
-    {
-      "answer": "FIREWALL",
-      "clue": "Filtre qui laisse passer ou bloque le trafic réseau selon des règles.",
-      "alt": [
-        "Entre ton réseau et Internet, il n'ouvre que les ports que tu autorises."
-      ],
-      "fact": "Le nom vient du bâtiment : un mur qui empêche l'incendie de passer d'une pièce à l'autre."
-    },
-    {
-      "answer": "RANSOMWARE",
-      "clue": "Il chiffre les fichiers puis exige une rançon pour les rendre.",
-      "alt": [
-        "Rançongiciel : hôpitaux et mairies en sont des cibles fréquentes."
-      ],
-      "fact": "Une sauvegarde hors ligne et testée reste la meilleure parade."
-    },
-    {
-      "answer": "THREAT",
-      "clue": "Danger potentiel qui pourrait nuire à un système : la menace.",
-      "alt": [
-        "___ modeling : imaginer qui pourrait attaquer, et comment."
-      ],
-      "fact": "Le risque combine la probabilité d'une menace et l'impact qu'elle aurait."
-    },
-    {
-      "answer": "ADWARE",
-      "clue": "Logiciel qui impose des publicités intempestives.",
-      "alt": [
-        "Programme souvent glissé dans un installateur gratuit, qui ouvre des fenêtres de pub."
-      ],
-      "fact": "Il arrive fréquemment par des cases précochées pendant une installation."
-    },
-    {
-      "answer": "REUSE",
-      "clue": "Employer partout le même secret : une seule fuite suffit alors.",
-      "alt": [
-        "« Don't ___ passwords » : la consigne que le gestionnaire permet de suivre."
-      ],
-      "fact": "Une fuite sur un petit forum peut ainsi ouvrir votre messagerie."
-    },
-    {
-      "answer": "NETWORK",
-      "clue": "Ensemble de machines reliées qui peuvent communiquer.",
-      "alt": [
-        "Un ver s'y propage de poste en poste."
-      ],
-      "fact": "Séparer en zones limite la propagation d'une infection."
-    },
-    {
-      "answer": "HTTP",
-      "clue": "Protocole du web dont les échanges circulent sans chiffrement.",
-      "alt": [
-        "Sans le S final, n'importe qui sur le chemin peut lire la page."
-      ],
-      "fact": "Les navigateurs signalent ces pages comme « Non sécurisé »."
-    },
-    {
-      "answer": "FLAW",
-      "clue": "Défaut de conception ou de code qui affaiblit la sécurité.",
-      "alt": [
-        "Synonyme anglais de faiblesse, comblée par un correctif."
-      ],
-      "fact": "Les failles publiques reçoivent un identifiant CVE."
-    },
-    {
-      "answer": "BIOMETRICS",
-      "clue": "Authentification par le corps : empreinte, visage, iris.",
-      "alt": [
-        "Facteur « ce que vous êtes »."
-      ],
-      "fact": "Une empreinte ne se change pas comme un mot de passe : elle reste en général sur l'appareil."
-    },
-    {
-      "answer": "SPAM",
-      "clue": "Courrier non sollicité envoyé en masse.",
-      "alt": [
-        "Dossier des indésirables de la messagerie."
-      ],
-      "fact": "Le nom vient d'un sketch des Monty Python où une conserve de viande est partout."
-    },
-    {
-      "answer": "RECTIFY",
-      "clue": "Corriger une information erronée, un droit prévu par le règlement.",
-      "alt": [
-        "Right to ___ : faire modifier une adresse fausse dans un fichier."
-      ],
-      "fact": "L'organisme doit en principe aussi informer ceux à qui il a transmis la donnée."
-    },
-    {
-      "answer": "DOMAIN",
-      "clue": "Nom réservé auprès d'un bureau d'enregistrement pour un site.",
-      "alt": [
-        "Ce que le DNS traduit en adresse IP."
-      ],
-      "fact": "Des escrocs en réservent qui ne diffèrent que d'un tiret du vrai."
-    },
-    {
-      "answer": "UPDATE",
-      "clue": "Nouvelle version d'un logiciel, qui corrige souvent des failles.",
-      "alt": [
-        "Bouton « Installer maintenant » qu'on ne devrait pas repousser des semaines."
-      ],
-      "fact": "WannaCry a frappé des machines non corrigées deux mois après la sortie du correctif."
-    },
-    {
-      "answer": "RGPD",
-      "clue": "Règlement que la CNIL fait appliquer en France.",
-      "alt": [
-        "Sigle qui impose de prévenir d'une violation de données sous 72 heures."
-      ],
-      "fact": "Il peut s'appliquer à une entreprise hors d'Europe qui cible des Européens."
-    },
-    {
-      "answer": "REPORT",
-      "clue": "Prévenir les bonnes personnes d'un incident ou d'un message piégé.",
-      "alt": [
-        "___ phishing : l'option de la messagerie face à un courriel douteux."
-      ],
-      "fact": "Avouer vite un clic imprudent limite beaucoup les dégâts."
-    },
-    {
-      "answer": "ENTROPY",
-      "clue": "Quantité de hasard d'une clé, exprimée en bits.",
-      "alt": [
-        "Plus elle est haute, plus la force brute a d'essais à faire."
-      ],
-      "fact": "Chaque bit supplémentaire double le nombre de possibilités à essayer."
-    },
-    {
-      "answer": "WIFI",
-      "clue": "Liaison radio locale, à protéger avec WPA2 ou WPA3.",
-      "alt": [
-        "La box le diffuse : son mot de passe d'usine mérite d'être changé."
-      ],
-      "fact": "L'ancienne protection WEP se casse en quelques minutes."
-    },
-    {
-      "answer": "DEVICE",
-      "clue": "Appareil : téléphone, ordinateur ou tablette.",
-      "alt": [
-        "« New ___ signed in » : une alerte à vérifier de près."
-      ],
-      "fact": "Beaucoup de services préviennent quand une connexion vient d'un matériel inconnu."
-    },
-    {
-      "answer": "TRACKER",
-      "clue": "Mouchard publicitaire qui suit votre navigation d'un site à l'autre.",
-      "alt": [
-        "Un bloqueur arrête ce script ou pixel qui piste."
-      ],
-      "fact": "Une image invisible d'un seul pixel peut signaler qu'un courriel a été ouvert."
-    },
-    {
-      "answer": "USB",
-      "clue": "Sigle de la prise universelle, aussi celle des clés de stockage.",
-      "alt": [
-        "___ stick : support amovible qui peut transporter un programme malveillant."
-      ],
-      "fact": "Stuxnet aurait atteint des installations isolées grâce à des clés de stockage."
-    },
-    {
-      "answer": "LEAK",
-      "clue": "Fuite d'informations qui se retrouvent hors de leur cercle.",
-      "alt": [
-        "Data ___ : une base clients publiée sur un forum."
-      ],
-      "fact": "Le site Have I Been Pwned permet de savoir si une adresse a figuré dans une fuite."
-    },
-    {
-      "answer": "IDENTITY",
-      "clue": "Ensemble d'éléments qui disent qui vous êtes.",
-      "alt": [
-        "___ theft : ouvrir un crédit à votre nom."
-      ],
-      "fact": "Une simple copie de pièce d'identité peut suffire à un usurpateur."
-    },
-    {
-      "answer": "ACCOUNT",
-      "clue": "Espace personnel sur un service, protégé par des identifiants.",
-      "alt": [
-        "On le crée à l'inscription, et mieux vaut le supprimer s'il ne sert plus."
-      ],
-      "fact": "Les espaces oubliés restent exposés aux fuites pendant des années."
-    },
-    {
-      "answer": "BOTNET",
-      "clue": "Ensemble de PC contaminés loués pour des attaques DDoS.",
-      "alt": [
-        "Chaque poste infecté y attend les ordres, souvent à l'insu de son propriétaire."
-      ],
-      "fact": "L'accès à ces réseaux se loue en ligne, parfois pour quelques dizaines d'euros."
-    },
-    {
-      "answer": "USER",
-      "clue": "Personne qui se connecte et dont les droits doivent rester limités.",
-      "alt": [
-        "Dans `alice@serveur`, alice désigne ce compte."
-      ],
-      "fact": "Sur Linux, chaque fichier appartient à un propriétaire précis."
-    },
-    {
-      "answer": "VPN",
-      "clue": "Tunnel chiffré entre votre appareil et un réseau distant.",
-      "alt": [
-        "Il permet de rejoindre le réseau de l'entreprise depuis chez soi."
-      ],
-      "fact": "Il ne rend pas anonyme : son fournisseur voit passer votre trafic."
-    },
-    {
-      "answer": "BOT",
-      "clue": "Script automatique qui teste des milliers de connexions sans se lasser.",
-      "alt": [
-        "Faux compte automatisé qui publie des messages tout seul."
-      ],
-      "fact": "Certains sont utiles, comme ceux qui indexent les pages pour les moteurs de recherche."
-    },
-    {
-      "answer": "WHITEHAT",
-      "clue": "Pirate éthique, qui teste avec autorisation et signale les failles.",
-      "alt": [
-        "Le gentil « chapeau » des westerns appliqué à la sécurité."
-      ],
-      "fact": "Des programmes de « bug bounty » les paient pour leurs découvertes."
-    },
-    {
-      "answer": "PHONE",
-      "clue": "Appareil qui reçoit vos codes et les appels des faux conseillers.",
-      "alt": [
-        "___ call : le canal d'une arnaque vocale."
-      ],
-      "fact": "Un voleur de numéro peut recevoir vos codes : on parle de « SIM swapping »."
-    }
+    {"answer": "SUDO", "clue": "Préfixe Linux pour lancer les mises à jour avec les droits d'administration.", "alt": ["`___ -u postgres psql` : lancer une commande sous un autre compte."], "fact": "Elle demande ton propre secret, pas celui de root."},
+    {"answer": "OWASP", "clue": "Fondation qui recommande de ne pas garder de composants vulnérables ou périmés.", "alt": ["Elle publie aussi les « Cheat Sheets », des fiches pratiques pour les développeurs."], "fact": "Son Top 10 2025 a élargi les composants périmés aux failles de la chaîne logicielle."},
+    {"answer": "TROJAN", "clue": "Cheval de Troie : un programme qui cache une fonction malveillante derrière une utile.", "alt": ["Un logiciel « craqué » téléchargé en ligne en cache souvent un."], "fact": "Le nom vient de la ruse grecque : un cadeau qui cache des soldats."},
+    {"answer": "FIREWALL", "clue": "Filtre qui laisse passer ou bloque le trafic réseau selon des règles.", "alt": ["Entre ton réseau et Internet, il n'ouvre que les ports que tu autorises."], "fact": "Le nom vient du bâtiment : un mur qui empêche l'incendie de passer d'une pièce à l'autre."},
+    {"answer": "RANSOMWARE", "clue": "Il chiffre les fichiers puis exige une rançon pour les rendre.", "alt": ["Rançongiciel : hôpitaux et mairies en sont des cibles fréquentes."], "fact": "Une sauvegarde hors ligne et testée reste la meilleure parade."},
+    {"answer": "THREAT", "clue": "Danger potentiel qui pourrait nuire à un système : la menace.", "alt": ["___ modeling : imaginer qui pourrait attaquer, et comment."], "fact": "Le risque combine la probabilité d'une menace et l'impact qu'elle aurait."},
+    {"answer": "ADWARE", "clue": "Logiciel qui impose des publicités intempestives.", "alt": ["Programme souvent glissé dans un installateur gratuit, qui ouvre des fenêtres de pub."], "fact": "Il arrive fréquemment par des cases précochées pendant une installation."},
+    {"answer": "REUSE", "clue": "Employer partout le même secret : une seule fuite suffit alors.", "alt": ["« Don't ___ passwords » : la consigne que le gestionnaire permet de suivre."], "fact": "Une fuite sur un petit forum peut ainsi ouvrir votre messagerie."},
+    {"answer": "NETWORK", "clue": "Ce qu'un pare-feu filtre et qu'on segmente pour freiner un attaquant (en anglais).", "alt": ["Un ver s'y propage de poste en poste, sans aucun clic (anglais)."], "fact": "Séparer en zones limite la propagation d'une infection."},
+    {"answer": "HTTP", "clue": "Protocole du web dont les échanges circulent sans chiffrement.", "alt": ["Sans le S final, n'importe qui sur le chemin peut lire la page."], "fact": "Les navigateurs signalent ces pages comme « Non sécurisé »."},
+    {"answer": "FLAW", "clue": "Défaut de conception ou de code qui affaiblit la sécurité.", "alt": ["Synonyme anglais de faiblesse, comblée par un correctif."], "fact": "Les failles publiques reçoivent un identifiant CVE."},
+    {"answer": "BIOMETRICS", "clue": "Authentification par le corps : empreinte, visage, iris.", "alt": ["Facteur « ce que vous êtes »."], "fact": "Une empreinte ne se change pas comme un mot de passe : elle reste en général sur l'appareil."},
+    {"answer": "SPAM", "clue": "Courrier non sollicité envoyé en masse.", "alt": ["Dossier des indésirables de la messagerie."], "fact": "Le nom vient d'un sketch des Monty Python où une conserve de viande est partout."},
+    {"answer": "RECTIFY", "clue": "Corriger une information erronée, un droit prévu par le règlement.", "alt": ["Right to ___ : faire modifier une adresse fausse dans un fichier."], "fact": "L'organisme doit en principe aussi informer ceux à qui il a transmis la donnée."},
+    {"answer": "DOMAIN", "clue": "Un escroc en achète un presque identique au tien : c'est du typosquatting (anglais).", "alt": ["Le groupe « ___ Admins » de Windows contrôle tous les postes : cible des pirates."], "fact": "Des escrocs en réservent qui ne diffèrent que d'un tiret du vrai."},
+    {"answer": "UPDATE", "clue": "Nouvelle version d'un logiciel, qui corrige souvent des failles.", "alt": ["Bouton « Installer maintenant » qu'on ne devrait pas repousser des semaines."], "fact": "WannaCry a frappé des machines non corrigées deux mois après la sortie du correctif."},
+    {"answer": "RGPD", "clue": "Règlement que la CNIL fait appliquer en France.", "alt": ["Sigle qui impose de prévenir d'une violation de données sous 72 heures."], "fact": "Il peut s'appliquer à une entreprise hors d'Europe qui cible des Européens."},
+    {"answer": "REPORT", "clue": "Prévenir les bonnes personnes d'un incident ou d'un message piégé.", "alt": ["___ phishing : l'option de la messagerie face à un courriel douteux."], "fact": "Avouer vite un clic imprudent limite beaucoup les dégâts."},
+    {"answer": "ENTROPY", "clue": "Quantité de hasard d'une clé, exprimée en bits.", "alt": ["Plus elle est haute, plus la force brute a d'essais à faire."], "fact": "Chaque bit supplémentaire double le nombre de possibilités à essayer."},
+    {"answer": "WIFI", "clue": "Liaison radio locale, à protéger avec WPA2 ou WPA3.", "alt": ["La box le diffuse : son mot de passe d'usine mérite d'être changé."], "fact": "L'ancienne protection WEP se casse en quelques minutes."},
+    {"answer": "DEVICE", "clue": "« ___ code phishing » : faire valider par la victime la connexion de l'attaquant.", "alt": ["« ___ trust » : en Zero Trust, l’appareil doit être géré, chiffré et à jour."], "fact": "Dans cette attaque, la victime saisit le code sur le vrai site : l'adresse paraît sûre."},
+    {"answer": "TRACKER", "clue": "Mouchard publicitaire qui suit votre navigation d'un site à l'autre.", "alt": ["Un bloqueur arrête ce script ou pixel qui piste."], "fact": "Une image invisible d'un seul pixel peut signaler qu'un courriel a été ouvert."},
+    {"answer": "USB", "clue": "Prise des clés piégées laissées sur un parking, qui infectent le poste branché.", "alt": ["« ___ drop attack » : abandonner un support piégé pour qu'un curieux le branche."], "fact": "Stuxnet aurait atteint des installations isolées grâce à des clés de stockage."},
+    {"answer": "LEAK", "clue": "Fuite d'informations qui se retrouvent hors de leur cercle.", "alt": ["Data ___ : une base clients publiée sur un forum."], "fact": "Le site Have I Been Pwned permet de savoir si une adresse a figuré dans une fuite."},
+    {"answer": "IDENTITY", "clue": "Ensemble d'éléments qui disent qui vous êtes.", "alt": ["___ theft : ouvrir un crédit à votre nom."], "fact": "Une simple copie de pièce d'identité peut suffire à un usurpateur."},
+    {"answer": "ACCOUNT", "clue": "Espace personnel sur un service, protégé par des identifiants.", "alt": ["On le crée à l'inscription, et mieux vaut le supprimer s'il ne sert plus."], "fact": "Les espaces oubliés restent exposés aux fuites pendant des années."},
+    {"answer": "BOTNET", "clue": "Ensemble de PC contaminés loués pour des attaques DDoS.", "alt": ["Chaque poste infecté y attend les ordres, souvent à l'insu de son propriétaire."], "fact": "L'accès à ces réseaux se loue en ligne, parfois pour quelques dizaines d'euros."},
+    {"answer": "USER", "clue": "Personne qui se connecte et dont les droits doivent rester limités.", "alt": ["Dans `alice@serveur`, alice désigne ce compte."], "fact": "Sur Linux, chaque fichier appartient à un propriétaire précis."},
+    {"answer": "VPN", "clue": "Tunnel chiffré entre votre appareil et un réseau distant.", "alt": ["Il permet de rejoindre le réseau de l'entreprise depuis chez soi."], "fact": "Il ne rend pas anonyme : son fournisseur voit passer votre trafic."},
+    {"answer": "BOT", "clue": "Script automatique qui teste des milliers de connexions sans se lasser.", "alt": ["Faux compte automatisé qui publie des messages tout seul."], "fact": "Certains sont utiles, comme ceux qui indexent les pages pour les moteurs de recherche."},
+    {"answer": "WHITEHAT", "clue": "Pirate éthique, qui teste avec autorisation et signale les failles.", "alt": ["Le gentil « chapeau » des westerns appliqué à la sécurité."], "fact": "Des programmes de « bug bounty » les paient pour leurs découvertes."},
+    {"answer": "PHONE", "clue": "Appareil qui reçoit vos codes et les appels des faux conseillers.", "alt": ["___ call : le canal d'une arnaque vocale."], "fact": "Un voleur de numéro peut recevoir vos codes : on parle de « SIM swapping »."}
   ],
   "layout": [
     "5 7 across THREAT",

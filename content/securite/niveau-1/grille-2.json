@@ -4,268 +4,40 @@
   "title": "Protéger ses comptes",
   "branch": "feat/comptes",
   "seed": 1,
-  "mystery": {
-    "answer": "SAFEGUARD",
-    "clue": "Protéger un bien ou des données contre la perte et les abus (verbe anglais).",
-    "fact": "En anglais, « a safeguard » désigne aussi une mesure de protection, comme un garde-fou."
-  },
+  "mystery": {"answer": "SAFEGUARD", "clue": "Protéger un bien ou des données contre la perte et les abus (verbe anglais).", "fact": "En anglais, « a safeguard » désigne aussi une mesure de protection, comme un garde-fou."},
   "words": [
-    {
-      "answer": "SSO",
-      "clue": "Une seule connexion pour toutes les applis de l'entreprise : moins de secrets à retenir.",
-      "alt": [
-        "« Se connecter avec le compte de l'école » : l'authentification unique."
-      ],
-      "fact": "Quand on quitte l'entreprise, couper ce compte ferme toutes les portes d'un coup."
-    },
-    {
-      "answer": "SALT",
-      "clue": "Aléa propre à chaque compte, enregistré à côté de l'empreinte, sans être secret.",
-      "alt": [
-        "bcrypt en génère un nouveau et le range dans la chaîne qu'il produit."
-      ],
-      "fact": "Il rend inutiles les tables précalculées d'empreintes."
-    },
-    {
-      "answer": "PASSWORD",
-      "clue": "Secret fait de caractères, saisi avec l'identifiant : le facteur « ce qu'on sait ».",
-      "alt": [
-        "Trop simple, comme « 123456 », il livre le compte en quelques essais."
-      ],
-      "fact": "Le premier facteur d'authentification, et le plus souvent volé."
-    },
-    {
-      "answer": "HASH",
-      "clue": "Le site garde son résultat, jamais le secret en clair.",
-      "alt": [
-        "Une empreinte à sens unique : on ne remonte pas au secret."
-      ],
-      "fact": "À la connexion, le site recalcule l'empreinte et compare les deux."
-    },
-    {
-      "answer": "MFA",
-      "clue": "Un code reçu sur le téléphone en plus du secret : c'est elle.",
-      "alt": [
-        "Même si le secret fuit, l'attaquant n'a pas ton téléphone."
-      ],
-      "fact": "Un code par SMS protège moins qu'une application : un numéro peut être détourné."
-    },
-    {
-      "answer": "INCOGNITO",
-      "clue": "Mode de navigation qui n'enregistre pas l'historique sur l'appareil.",
-      "alt": [
-        "Fenêtre privée : en la fermant, les traces locales disparaissent, pas celles du réseau."
-      ],
-      "fact": "Ce mode ne vous rend pas anonyme : les sites et le fournisseur d'accès vous voient toujours."
-    },
-    {
-      "answer": "TOKEN",
-      "clue": "Objet ou chaîne que l'on présente pour prouver qu'on a déjà ouvert une session.",
-      "alt": [
-        "API ___ : clé qu'un script envoie à la place de votre mot de passe."
-      ],
-      "fact": "GitHub préfixe les siens, par exemple avec ghp_, pour repérer ceux qui fuitent."
-    },
-    {
-      "answer": "LOGIN",
-      "clue": "Action de s'identifier pour ouvrir une session ; désigne aussi le nom saisi.",
-      "alt": [
-        "___ page : celle où l'on tape identifiant et secret, souvent imitée par les escrocs."
-      ],
-      "fact": "Il vient de « log in » : s'inscrire dans le journal où sont consignés les événements."
-    },
-    {
-      "answer": "BOTNET",
-      "clue": "Flotte d'ordinateurs piratés qui obéissent ensemble à un serveur de commande.",
-      "alt": [
-        "Des milliers d'objets connectés contaminés qui attaquent en chœur."
-      ],
-      "fact": "Le propriétaire d'une machine enrôlée ne remarque souvent rien."
-    },
-    {
-      "answer": "SENDER",
-      "clue": "Expéditeur d'un message, dont il faut vérifier l'adresse complète.",
-      "alt": [
-        "Celui dont le nom affiché peut mentir : on regarde ce qui suit le @."
-      ],
-      "fact": "Le nom affiché d'un courriel est librement choisi par celui qui l'envoie."
-    },
-    {
-      "answer": "DEEPFAKE",
-      "clue": "Vidéo ou voix truquée par une IA pour imiter une personne réelle.",
-      "alt": [
-        "Fausse visio où le « patron » ordonne un virement avec un visage généré."
-      ],
-      "fact": "En 2024, à Hong Kong, un employé a viré 25 millions de dollars après une fausse visioconférence."
-    },
-    {
-      "answer": "COOKIE",
-      "clue": "Trace stockée par le navigateur, qui sert à la session ou à la publicité.",
-      "alt": [
-        "Celui « de session » est à effacer sur un ordinateur partagé en se déconnectant."
-      ],
-      "fact": "Voler celui de session permet d'entrer sans connaître le mot de passe."
-    },
-    {
-      "answer": "OBJECTION",
-      "clue": "Refus qu'on oppose à l'utilisation de ses données, pour ne plus être démarché.",
-      "alt": [
-        "Le mot que crie l'avocat dans les séries ; ici, un « stop » à un traitement de données."
-      ],
-      "fact": "Pour la prospection commerciale, ce refus n'a pas à être justifié."
-    },
-    {
-      "answer": "ADMIN",
-      "clue": "Compte qui peut installer des logiciels et modifier les réglages de la machine.",
-      "alt": [
-        "Personne qui gère les serveurs et les droits des autres."
-      ],
-      "fact": "Naviguer au quotidien avec ce compte donne à un logiciel malveillant les mêmes pouvoirs."
-    },
-    {
-      "answer": "KEYLOGGER",
-      "clue": "Mouchard qui enregistre tout ce qui est tapé au clavier.",
-      "alt": [
-        "Logiciel ou petit boîtier qui capture vos secrets pendant la frappe."
-      ],
-      "fact": "Certains sont matériels : un adaptateur discret entre le clavier et l'ordinateur."
-    },
-    {
-      "answer": "PORT",
-      "clue": "Numéro qui désigne un service sur une machine, comme 443 ou 22.",
-      "alt": [
-        "Point d'écoute numéroté par lequel un serveur reçoit les connexions."
-      ],
-      "fact": "Il en existe 65 535 par protocole, TCP ou UDP."
-    },
-    {
-      "answer": "PLAINTEXT",
-      "clue": "Message lisible tel quel, avant toute protection cryptographique.",
-      "alt": [
-        "Stocker des mots de passe en ___ : la faute qui rend une fuite catastrophique."
-      ],
-      "fact": "Un service qui peut vous renvoyer votre ancien mot de passe le conserve de façon lisible."
-    },
-    {
-      "answer": "HOVER",
-      "clue": "Laisser le curseur sur un bouton sans appuyer, pour vérifier où il mène.",
-      "alt": [
-        "___ over a link : le réflexe avant tout clic douteux."
-      ],
-      "fact": "Sur mobile, un appui long sur le lien remplace ce geste."
-    },
-    {
-      "answer": "SPOOFING",
-      "clue": "Falsification d'une adresse ou d'un numéro pour paraître légitime.",
-      "alt": [
-        "Un appel semble venir de votre banque alors que le numéro affiché est faux."
-      ],
-      "fact": "Le protocole du courriel, à l'origine, ne vérifiait pas du tout l'expéditeur."
-    },
-    {
-      "answer": "SCAN",
-      "clue": "Analyse d'un fichier ou d'un disque par l'antivirus pour y chercher une menace.",
-      "alt": [
-        "Balayage d'un réseau pour repérer les services ouverts."
-      ],
-      "fact": "Une machine exposée sur Internet est sondée par des robots en quelques minutes."
-    },
-    {
-      "answer": "CIPHER",
-      "clue": "Algorithme qui transforme un message en texte secret, et inversement.",
-      "alt": [
-        "César en a utilisé un très simple : décaler chaque lettre de trois rangs."
-      ],
-      "fact": "Le mot vient de l'arabe « sifr », zéro, qui a aussi donné « chiffre »."
-    },
-    {
-      "answer": "ROLE",
-      "clue": "Étiquette qui réunit des permissions et qu'on attribue à des personnes.",
-      "alt": [
-        "Changer de poste, c'est changer celui-ci : les droits suivent."
-      ],
-      "fact": "Gérer des groupes évite de régler les droits personne par personne, et les oublis."
-    },
-    {
-      "answer": "BACKUP",
-      "clue": "Copie de secours qui permet de restaurer après une panne ou une attaque.",
-      "alt": [
-        "La règle 3-2-1 dit combien en faire et où les garder."
-      ],
-      "fact": "Une copie jamais restaurée pour essai peut se révéler inutilisable le jour J."
-    },
-    {
-      "answer": "TLS",
-      "clue": "Sigle du protocole actuel qui chiffre les échanges web, successeur de SSL.",
-      "alt": [
-        "Ce que SSL est devenu ; sa version 1.3 date de 2018."
-      ],
-      "fact": "La version 1.3 a retiré les anciens algorithmes jugés fragiles."
-    },
-    {
-      "answer": "USER",
-      "clue": "Personne qui se sert d'un système, avec son propre compte.",
-      "alt": [
-        "`whoami` affiche le nom de celui sous lequel vous travaillez."
-      ],
-      "fact": "Un compte par personne permet de savoir qui a fait quoi."
-    },
-    {
-      "answer": "ACCESS",
-      "clue": "Ce qu'un contrôle de droits autorise ou refuse : entrer, lire, modifier.",
-      "alt": [
-        "« ___ denied » : le message quand les permissions manquent."
-      ],
-      "fact": "Un contrôle d'accès défaillant est en tête du Top 10 OWASP depuis 2021."
-    },
-    {
-      "answer": "URL",
-      "clue": "Adresse complète d'une page, à lire avec attention avant de saisir un secret.",
-      "alt": [
-        "Elle commence par `https://` et s'affiche dans la barre du navigateur."
-      ],
-      "fact": "Dans `banque.fr.exemple.com`, le vrai propriétaire est exemple.com."
-    },
-    {
-      "answer": "PRETEXTING",
-      "clue": "Scénario inventé pour obtenir une information en se donnant un rôle crédible.",
-      "alt": [
-        "« Je suis du support, il me faut votre code » : toute l'histoire est montée."
-      ],
-      "fact": "L'escroc prépare souvent son histoire avec des informations publiques sur la victime."
-    },
-    {
-      "answer": "TROJAN",
-      "clue": "Logiciel en apparence utile qui ouvre en secret la porte à un attaquant.",
-      "alt": [
-        "Faux jeu gratuit qui installe en douce un accès à distance."
-      ],
-      "fact": "Contrairement à un ver, il compte sur vous pour l'installer."
-    },
-    {
-      "answer": "HACKER",
-      "clue": "Passionné qui explore les systèmes et contourne leurs limites, pour le bien ou le mal.",
-      "alt": [
-        "On parle souvent de « pirate », mais le terme anglais n'est pas forcément négatif."
-      ],
-      "fact": "Au MIT, dans les années 1960, ce terme désignait un bidouilleur ingénieux."
-    },
-    {
-      "answer": "SSH",
-      "clue": "Protocole chiffré pour piloter un serveur à distance en ligne de commande.",
-      "alt": [
-        "`___ -i ma_cle alice@serveur` ouvre un terminal distant."
-      ],
-      "fact": "Tatu Ylönen l'a créé en 1995 après une attaque qui interceptait des mots de passe."
-    },
-    {
-      "answer": "VIRUS",
-      "clue": "Programme malveillant qui se greffe à un fichier et se propage avec lui.",
-      "alt": [
-        "Code qui se réplique dans d'autres fichiers quand on ouvre le fichier infecté."
-      ],
-      "fact": "Le terme a été popularisé par les travaux de Fred Cohen au début des années 1980."
-    }
+    {"answer": "SSO", "clue": "Une seule connexion pour toutes les applis de l'entreprise : moins de secrets à retenir.", "alt": ["« Se connecter avec le compte de l'école » : l'authentification unique."], "fact": "Quand on quitte l'entreprise, couper ce compte ferme toutes les portes d'un coup."},
+    {"answer": "SALT", "clue": "Aléa propre à chaque compte, enregistré à côté de l'empreinte, sans être secret.", "alt": ["bcrypt en génère un nouveau et le range dans la chaîne qu'il produit."], "fact": "Il rend inutiles les tables précalculées d'empreintes."},
+    {"answer": "PASSWORD", "clue": "Secret fait de caractères, saisi avec l'identifiant : le facteur « ce qu'on sait ».", "alt": ["Trop simple, comme « 123456 », il livre le compte en quelques essais."], "fact": "Le premier facteur d'authentification, et le plus souvent volé."},
+    {"answer": "HASH", "clue": "Le site garde son résultat, jamais le secret en clair.", "alt": ["Une empreinte à sens unique : on ne remonte pas au secret."], "fact": "À la connexion, le site recalcule l'empreinte et compare les deux."},
+    {"answer": "MFA", "clue": "Un code reçu sur le téléphone en plus du secret : c'est elle.", "alt": ["Même si le secret fuit, l'attaquant n'a pas ton téléphone."], "fact": "Un code par SMS protège moins qu'une application : un numéro peut être détourné."},
+    {"answer": "INCOGNITO", "clue": "Mode de navigation qui n'enregistre pas l'historique sur l'appareil.", "alt": ["Fenêtre privée : en la fermant, les traces locales disparaissent, pas celles du réseau."], "fact": "Ce mode ne vous rend pas anonyme : les sites et le fournisseur d'accès vous voient toujours."},
+    {"answer": "TOKEN", "clue": "Objet ou chaîne que l'on présente pour prouver qu'on a déjà ouvert une session.", "alt": ["API ___ : clé qu'un script envoie à la place de votre mot de passe."], "fact": "GitHub préfixe les siens, par exemple avec ghp_, pour repérer ceux qui fuitent."},
+    {"answer": "LOGIN", "clue": "Action de s'identifier pour ouvrir une session ; désigne aussi le nom saisi.", "alt": ["___ page : celle où l'on tape identifiant et secret, souvent imitée par les escrocs."], "fact": "Il vient de « log in » : s'inscrire dans le journal où sont consignés les événements."},
+    {"answer": "BOTNET", "clue": "Flotte d'ordinateurs piratés qui obéissent ensemble à un serveur de commande.", "alt": ["Des milliers d'objets connectés contaminés qui attaquent en chœur."], "fact": "Le propriétaire d'une machine enrôlée ne remarque souvent rien."},
+    {"answer": "SENDER", "clue": "Expéditeur d'un message, dont il faut vérifier l'adresse complète.", "alt": ["Celui dont le nom affiché peut mentir : on regarde ce qui suit le @."], "fact": "Le nom affiché d'un courriel est librement choisi par celui qui l'envoie."},
+    {"answer": "DEEPFAKE", "clue": "Vidéo ou voix truquée par une IA pour imiter une personne réelle.", "alt": ["Fausse visio où le « patron » ordonne un virement avec un visage généré."], "fact": "En 2024, à Hong Kong, un employé a viré 25 millions de dollars après une fausse visioconférence."},
+    {"answer": "COOKIE", "clue": "Trace stockée par le navigateur, qui sert à la session ou à la publicité.", "alt": ["Celui « de session » est à effacer sur un ordinateur partagé en se déconnectant."], "fact": "Voler celui de session permet d'entrer sans connaître le mot de passe."},
+    {"answer": "OBJECTION", "clue": "Refus qu'on oppose à l'utilisation de ses données, pour ne plus être démarché.", "alt": ["Le mot que crie l'avocat dans les séries ; ici, un « stop » à un traitement de données."], "fact": "Pour la prospection commerciale, ce refus n'a pas à être justifié."},
+    {"answer": "ADMIN", "clue": "Compte qui peut installer des logiciels et modifier les réglages de la machine.", "alt": ["Personne qui gère les serveurs et les droits des autres."], "fact": "Naviguer au quotidien avec ce compte donne à un logiciel malveillant les mêmes pouvoirs."},
+    {"answer": "KEYLOGGER", "clue": "Mouchard qui enregistre tout ce qui est tapé au clavier.", "alt": ["Logiciel ou petit boîtier qui capture vos secrets pendant la frappe."], "fact": "Certains sont matériels : un adaptateur discret entre le clavier et l'ordinateur."},
+    {"answer": "PORT", "clue": "Point d'entrée numéroté d'un serveur : le pare-feu ferme ceux qui sont inutiles.", "alt": ["Avec `nmap`, on scanne une machine pour trouver chaque ___ ouvert."], "fact": "Il en existe 65 535 par protocole, TCP ou UDP."},
+    {"answer": "PLAINTEXT", "clue": "Message lisible tel quel, avant toute protection cryptographique.", "alt": ["Stocker des mots de passe en ___ : la faute qui rend une fuite catastrophique."], "fact": "Un service qui peut vous renvoyer votre ancien mot de passe le conserve de façon lisible."},
+    {"answer": "HOVER", "clue": "Laisser le curseur sur un bouton sans appuyer, pour vérifier où il mène.", "alt": ["___ over a link : le réflexe avant tout clic douteux."], "fact": "Sur mobile, un appui long sur le lien remplace ce geste."},
+    {"answer": "SPOOFING", "clue": "Falsification d'une adresse ou d'un numéro pour paraître légitime.", "alt": ["Un appel semble venir de votre banque alors que le numéro affiché est faux."], "fact": "Le protocole du courriel, à l'origine, ne vérifiait pas du tout l'expéditeur."},
+    {"answer": "SCAN", "clue": "Analyse d'un fichier ou d'un disque par l'antivirus pour y chercher une menace.", "alt": ["Balayage d'un réseau pour repérer les services ouverts."], "fact": "Une machine exposée sur Internet est sondée par des robots en quelques minutes."},
+    {"answer": "CIPHER", "clue": "Algorithme qui transforme un message en texte secret, et inversement.", "alt": ["César en a utilisé un très simple : décaler chaque lettre de trois rangs."], "fact": "Le mot vient de l'arabe « sifr », zéro, qui a aussi donné « chiffre »."},
+    {"answer": "ROLE", "clue": "Étiquette qui réunit des permissions et qu'on attribue à des personnes.", "alt": ["Changer de poste, c'est changer celui-ci : les droits suivent."], "fact": "Gérer des groupes évite de régler les droits personne par personne, et les oublis."},
+    {"answer": "BACKUP", "clue": "Copie de secours qui permet de restaurer après une panne ou une attaque.", "alt": ["La règle 3-2-1 dit combien en faire et où les garder."], "fact": "Une copie jamais restaurée pour essai peut se révéler inutilisable le jour J."},
+    {"answer": "TLS", "clue": "Sigle du protocole actuel qui chiffre les échanges web, successeur de SSL.", "alt": ["Ce que SSL est devenu ; sa version 1.3 date de 2018."], "fact": "La version 1.3 a retiré les anciens algorithmes jugés fragiles."},
+    {"answer": "USER", "clue": "Compte ordinaire, à préférer à `root` pour limiter les dégâts d'une attaque.", "alt": ["`sudo --___=www-data whoami` : agir avec une identité aux droits réduits."], "fact": "Un compte par personne permet de savoir qui a fait quoi."},
+    {"answer": "ACCESS", "clue": "Ce qu'un contrôle de droits autorise ou refuse : entrer, lire, modifier.", "alt": ["« ___ denied » : le message quand les permissions manquent."], "fact": "Un contrôle d'accès défaillant est en tête du Top 10 OWASP depuis 2021."},
+    {"answer": "URL", "clue": "Adresse complète d'une page, à lire avec attention avant de saisir un secret.", "alt": ["Elle commence par `https://` et s'affiche dans la barre du navigateur."], "fact": "Dans `banque.fr.exemple.com`, le vrai propriétaire est exemple.com."},
+    {"answer": "PRETEXTING", "clue": "Scénario inventé pour obtenir une information en se donnant un rôle crédible.", "alt": ["« Je suis du support, il me faut votre code » : toute l'histoire est montée."], "fact": "L'escroc prépare souvent son histoire avec des informations publiques sur la victime."},
+    {"answer": "TROJAN", "clue": "Logiciel en apparence utile qui ouvre en secret la porte à un attaquant.", "alt": ["Faux jeu gratuit qui installe en douce un accès à distance."], "fact": "Contrairement à un ver, il compte sur vous pour l'installer."},
+    {"answer": "HACKER", "clue": "Passionné qui explore les systèmes et contourne leurs limites, pour le bien ou le mal.", "alt": ["On parle souvent de « pirate », mais le terme anglais n'est pas forcément négatif."], "fact": "Au MIT, dans les années 1960, ce terme désignait un bidouilleur ingénieux."},
+    {"answer": "SSH", "clue": "Protocole chiffré pour piloter un serveur à distance en ligne de commande.", "alt": ["`___ -i ma_cle alice@serveur` ouvre un terminal distant."], "fact": "Tatu Ylönen l'a créé en 1995 après une attaque qui interceptait des mots de passe."},
+    {"answer": "VIRUS", "clue": "Programme malveillant qui se greffe à un fichier et se propage avec lui.", "alt": ["Code qui se réplique dans d'autres fichiers quand on ouvre le fichier infecté."], "fact": "Le terme a été popularisé par les travaux de Fred Cohen au début des années 1980."}
   ],
   "layout": [
     "0 8 down INCOGNITO",

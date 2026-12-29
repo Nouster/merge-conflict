@@ -2,7 +2,7 @@
 mot: MYSQL
 titre: MYSQL
 niveau: 1
-voir_aussi: [SQLITE, POSTGRES, SERVER]
+voir_aussi: [SQLITE, POSTGRES]
 docs:
   - titre: Documentation officielle de MySQL
     url: https://dev.mysql.com/doc/

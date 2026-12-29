@@ -2,7 +2,7 @@
 mot: SLO
 titre: "Objectif de niveau de service"
 niveau: 3
-voir_aussi: [SLI, METRICS]
+voir_aussi: [SLI]
 docs:
   - titre: "Google SRE – Service Level Objectives"
     url: https://sre.google/sre-book/service-level-objectives/

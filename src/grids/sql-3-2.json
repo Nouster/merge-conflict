@@ -30,8 +30,8 @@
         5
       ],
       [
-        18,
-        7
+        0,
+        1
       ],
       [
         2,
@@ -42,12 +42,12 @@
         12
       ],
       [
-        5,
-        0
+        18,
+        7
       ],
       [
-        18,
-        12
+        9,
+        11
       ]
     ]
   },
@@ -92,13 +92,13 @@
       "number": 9,
       "dir": "across",
       "row": 3,
-      "col": 4,
-      "answer": "OUTAGE",
-      "clue": "`# 02:14 primary down\n# incident: major ___`",
+      "col": 7,
+      "answer": "AGE",
+      "clue": "`SELECT ___(timestamp '2026-03-01',\n  timestamp '2026-01-01');\n-- 2 mons`",
       "alt": [
-        "`status: partial ___\nwrites: rejected`"
+        "`SELECT ___(date_naissance)\nFROM client;`"
       ],
-      "fact": "La durée de la coupure se compare à l'objectif de reprise."
+      "fact": "Avec un seul argument, PostgreSQL compte à partir de la date du jour à minuit."
     },
     {
       "number": 10,
@@ -173,7 +173,7 @@
       "fact": "Seul ce moment permet de modifier la ligne avant qu'elle soit écrite."
     },
     {
-      "number": 25,
+      "number": 26,
       "dir": "across",
       "row": 15,
       "col": 9,
@@ -185,7 +185,7 @@
       "fact": "Un parcours complet n'est pas toujours mauvais : sur une petite table il est idéal."
     },
     {
-      "number": 26,
+      "number": 27,
       "dir": "across",
       "row": 16,
       "col": 0,
@@ -197,7 +197,7 @@
       "fact": "C'est un raccourci d'un CASE à deux branches."
     },
     {
-      "number": 27,
+      "number": 28,
       "dir": "across",
       "row": 16,
       "col": 4,
@@ -209,7 +209,7 @@
       "fact": "Il regroupe les pages à lire avant de toucher la table."
     },
     {
-      "number": 28,
+      "number": 29,
       "dir": "across",
       "row": 18,
       "col": 0,
@@ -219,18 +219,6 @@
         "`-- colonne calculée à la lecture\n-- we can ___ it`"
       ],
       "fact": "Stocker un calcul risque de le laisser diverger de ses sources."
-    },
-    {
-      "number": 29,
-      "dir": "across",
-      "row": 18,
-      "col": 7,
-      "answer": "OLTP",
-      "clue": "`# milliers de petites transactions\nworkload: ___`",
-      "alt": [
-        "`sysbench ____read_write run`"
-      ],
-      "fact": "Son contraire, l'analytique, lit beaucoup de lignes en peu de requêtes."
     },
     {
       "number": 1,
@@ -334,9 +322,9 @@
       "row": 5,
       "col": 10,
       "answer": "PAGINATE",
-      "clue": "`# Laravel\n$users = User::___(20);`",
+      "clue": "`$rows = DB::table('orders')\n  ->orderBy('id')\n  ->___(20);`",
       "alt": [
-        "`LIMIT 20 OFFSET 40\n-- naive way to ___`"
+        "`const r = await Book.___(\n  {}, { page: 3, limit: 20 });`"
       ],
       "fact": "La méthode par clé, après le dernier identifiant vu, reste rapide loin dans la liste."
     },
@@ -435,6 +423,18 @@
         "`-> nœud ___ d'un plan\n-- Sort > Seq Scan`"
       ],
       "fact": "Indexer la clé étrangère de ces lignes évite un parcours à chaque suppression."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 7,
+      "answer": "XMIN",
+      "clue": "`SELECT ___, xmax, * FROM compte;`",
+      "alt": [
+        "`UPDATE doc SET titre = 'b'\nWHERE id = 1 AND ___ = '742';`"
+      ],
+      "fact": "Cette colonne cachée change à chaque nouvelle version : utile pour un verrou optimiste."
     }
   ]
 }

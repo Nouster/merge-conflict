@@ -70,9 +70,9 @@
       "row": 2,
       "col": 4,
       "answer": "ANYCAST",
-      "clue": "Une même adresse IP annoncée depuis plusieurs lieux : le plus proche répond.",
+      "clue": "AWS Global Accelerator : les mêmes IP annoncées depuis plusieurs sites.",
       "alt": [
-        "Routage où le réseau choisit le site le plus proche parmi ceux qui partagent une IP."
+        "Type des IP fixes d'un `aws_globalaccelerator_accelerator` : le plus proche répond."
       ],
       "fact": "Si un site cesse d'annoncer l'adresse, le trafic rejoint un autre sans changer le DNS."
     },
@@ -106,9 +106,9 @@
       "row": 7,
       "col": 0,
       "answer": "METRICS",
-      "clue": "Argo CD les expose sur `/___`, où Prometheus vient les lire.",
+      "clue": "`argocd-___` : le Service qui expose les mesures d'Argo CD à Prometheus.",
       "alt": [
-        "En anglais, mesures chiffrées d'un service, collectées pour la supervision."
+        "`___-server` : chart à installer par `helm_release` pour l'autoscaling des pods."
       ],
       "fact": "Prometheus vient les chercher à intervalle régulier : c'est un modèle pull."
     },
@@ -214,9 +214,9 @@
       "row": 0,
       "col": 2,
       "answer": "APPROBATION",
-      "clue": "`Waiting for review` : le pipeline attend ce feu vert humain avant de déployer.",
+      "clue": "`Waiting for review` : le déploiement Terraform attend ce feu vert humain.",
       "alt": [
-        "Accord explicite d'un responsable avant d'appliquer un changement sensible."
+        "Feu vert donné en tapant `yes` après lecture du plan, avant que `apply` agisse."
       ],
       "fact": "En production, on exige souvent deux personnes : celle qui écrit et celle qui valide."
     },
@@ -322,9 +322,9 @@
       "row": 8,
       "col": 10,
       "answer": "PTY",
-      "clue": "Sigle du pseudo-terminal que SSH alloue avec `ssh -t`.",
+      "clue": "`config.ssh.___ = true` : Vagrant demande un pseudo-terminal pour provisionner.",
       "alt": [
-        "Sigle du terminal virtuel derrière `/dev/pts/0`, où P veut dire « pseudo »."
+        "`requiretty` dans sudoers gêne Ansible : il exige que SSH alloue un ___."
       ],
       "fact": "Le pipelining d'Ansible peut échouer si `sudo` exige un terminal (`requiretty`)."
     },
@@ -370,9 +370,9 @@
       "row": 10,
       "col": 9,
       "answer": "STS",
-      "clue": "Service AWS qui délivre des identifiants temporaires.",
+      "clue": "`assume_role {}` du provider AWS : quel service délivre les clés temporaires ?",
       "alt": [
-        "`aws ___ get-caller-identity` : savoir sous quelle identité on agit."
+        "`aws ___ get-caller-identity` : vérifier sous quelle identité Terraform va agir."
       ],
       "fact": "`AssumeRole` renvoie trois valeurs : sans le jeton de session, les clés sont refusées."
     },

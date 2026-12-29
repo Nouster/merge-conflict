@@ -2,7 +2,7 @@
 mot: ROUND
 titre: ROUND
 niveau: 3
-voir_aussi: [CEIL, FLOOR, TRUNC]
+voir_aussi: [CEIL, FLOOR]
 docs:
   - titre: PostgreSQL – Fonctions mathématiques
     url: https://www.postgresql.org/docs/current/functions-math.html

@@ -2,7 +2,7 @@
 mot: "AUTH"
 titre: "gh auth"
 niveau: 2
-voir_aussi: [PAT, OAUTH]
+voir_aussi: [PAT]
 docs:
   - titre: "Documentation GitHub – gh auth"
     url: https://cli.github.com/manual/gh_auth

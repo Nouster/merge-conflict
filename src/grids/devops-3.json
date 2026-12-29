@@ -125,9 +125,9 @@
       "row": 5,
       "col": 0,
       "answer": "WIKI",
-      "clue": "`https://___.acme.io` : des pages que toute l'équipe peut corriger.",
+      "clue": "L'alerte pointe `https://___.acme.io/api-down` : un runbook éditable par tous.",
       "alt": [
-        "L'alerte renvoie au ___ d'équipe, où chacun peut corriger la procédure."
+        "`git clone git@github.com:acme/app.___.git` récupère les runbooks de l'équipe."
       ],
       "fact": "Une procédure introuvable à 3 h du matin n'existe pas."
     },
@@ -161,9 +161,9 @@
       "row": 8,
       "col": 7,
       "answer": "STRESS",
-      "clue": "Test qui pousse au-delà du prévu jusqu'à la rupture.",
+      "clue": "`k6 run` ajoute des utilisateurs jusqu'à ce que l'API casse : test de ___.",
       "alt": [
-        "`k6 run` avec 10 fois le trafic normal : un test de ___."
+        "Avant le Black Friday, pousser les pods au-delà du prévu : un ___ test."
       ],
       "fact": "Il montre comment le système casse et se relève."
     },

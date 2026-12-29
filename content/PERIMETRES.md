@@ -7,7 +7,7 @@
 
 ## Git & versioning
 - Dedans : commandes et objets de Git, historique, travail à plusieurs, GitHub et GitLab (revue, automatisation, sécurité et suivi de projet intégrés).
-- Dehors : conteneurs, hébergement et programmation sans lien avec un dépôt.
+- Dehors : conteneurs (Docker, Kubernetes), hébergement, vocabulaire agile et programmation sans lien avec un dépôt.
 
 ## Programmation orientée objet
 - Dedans : concepts objet, syntaxe et types Java qui les expriment, principes de conception de base, collections et exceptions.
@@ -48,3 +48,6 @@
 ## ML/Data
 - Dedans : préparation des données, statistiques, modèles, évaluation, visualisation, bibliothèques Python associées.
 - Dehors : informatique générale sans lien avec les données.
+
+## Mots refusés
+Les mots retirés parce qu'ils appartenaient à un autre domaine sont listés par branche dans [`hors-perimetre.json`](hors-perimetre.json). Les tests refusent leur retour ; tout nouveau mot écarté à la relecture s'y ajoute.

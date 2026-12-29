@@ -14,40 +14,40 @@
     "fact": "Un dépôt peut vivre sur plusieurs machines : chacune en possède une copie complète.",
     "cells": [
       [
-        11,
+        10,
+        4
+      ],
+      [
+        0,
         10
       ],
       [
-        1,
-        3
+        17,
+        11
       ],
       [
-        12,
-        0
+        2,
+        2
+      ],
+      [
+        9,
+        11
       ],
       [
         16,
-        5
-      ],
-      [
-        15,
-        9
-      ],
-      [
-        3,
-        10
+        0
       ],
       [
         5,
         0
       ],
       [
-        6,
-        6
+        5,
+        7
       ],
       [
-        10,
-        4
+        12,
+        1
       ],
       [
         18,
@@ -57,40 +57,40 @@
   },
   "words": [
     {
+      "number": 1,
+      "dir": "across",
+      "row": 0,
+      "col": 5,
+      "answer": "JOB",
+      "clue": "Ensemble d'étapes d'un workflow exécuté sur une même machine.",
+      "alt": [
+        "Sous `jobs:`, chaque entrée en est un."
+      ],
+      "fact": "Par défaut, ils tournent en parallèle."
+    },
+    {
       "number": 3,
       "dir": "across",
-      "row": 1,
-      "col": 3,
-      "answer": "EDITOR",
-      "clue": "Programme que Git ouvre pour écrire un message quand `-m` est absent.",
+      "row": 0,
+      "col": 9,
+      "answer": "HEAD",
+      "clue": "Repère qui désigne le commit sur lequel tu te trouves.",
       "alt": [
-        "Vim ou Nano en sont un (mot anglais)."
+        "« detached ___ » : on ne pointe plus sur une branche."
       ],
-      "fact": "`git config --global core.editor` permet d'en choisir un autre."
+      "fact": "C'est un petit fichier dans `.git`, au nom écrit en majuscules."
     },
     {
       "number": 5,
       "dir": "across",
       "row": 2,
-      "col": 0,
-      "answer": "BLOB",
-      "clue": "Objet Git qui contient le contenu d'un fichier, sans son nom.",
+      "col": 1,
+      "answer": "WORKFLOW",
+      "clue": "Automatisation décrite en YAML, rangée dans `.github/`.",
       "alt": [
-        "`git cat-file -t` répond « tree », « commit » ou ceci."
+        "Le fichier qui liste les jobs à exécuter."
       ],
-      "fact": "Son nom vient de « binary large object »."
-    },
-    {
-      "number": 6,
-      "dir": "across",
-      "row": 3,
-      "col": 8,
-      "answer": "API",
-      "clue": "Interface qui permet à un programme d'interroger GitHub (sigle).",
-      "alt": [
-        "`gh ___ repos/git/git` l'interroge depuis le terminal."
-      ],
-      "fact": "GitHub propose deux styles : REST et GraphQL."
+      "fact": "GitHub Actions peut le lancer à chaque push."
     },
     {
       "number": 9,
@@ -230,9 +230,9 @@
       "row": 17,
       "col": 0,
       "answer": "TODO",
-      "clue": "Note laissée dans le code pour une tâche à faire plus tard.",
+      "clue": "Pendant un `git rebase -i`, le fichier `git-rebase-___` liste les étapes.",
       "alt": [
-        "Commentaire `// ___ : gérer l'erreur`"
+        "GitLab : la commande rapide `/___` ajoute l'issue à ta liste à traiter."
       ],
       "fact": "Les éditeurs savent les lister toutes."
     },
@@ -261,44 +261,40 @@
       "fact": "La partie privée ne quitte jamais ta machine : on ne l'envoie à personne."
     },
     {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 3,
-      "answer": "REBASE",
-      "clue": "Rejouer ses commits par-dessus une autre branche.",
-      "alt": [
-        "`git ___ main` donne un historique linéaire."
-      ],
-      "fact": "Règle d'or : ne pas l'appliquer à des commits déjà partagés.",
-      "confusion": {
-        "with": "MERGE",
-        "hint": "Ici, les commits sont rejoués : l'historique est réécrit."
-      }
-    },
-    {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 10,
-      "answer": "EXPIRATION",
-      "clue": "Date à laquelle un jeton d'accès cesse de fonctionner.",
+      "col": 7,
+      "answer": "BLOB",
+      "clue": "Objet Git qui contient le contenu d'un fichier, sans son nom.",
       "alt": [
-        "À régler quand on crée un token sur GitHub."
+        "`git cat-file -t` répond « tree », « commit » ou ceci."
       ],
-      "fact": "Un jeton de courte durée limite les dégâts en cas de fuite."
+      "fact": "Son nom vient de « binary large object »."
     },
     {
       "number": 4,
       "dir": "down",
-      "row": 1,
-      "col": 8,
-      "answer": "README",
-      "clue": "Fichier d'accueil qui explique le projet : à quoi il sert, comment l'installer.",
+      "row": 0,
+      "col": 10,
+      "answer": "EXPIRATION",
+      "clue": "Champ d'un token GitHub : la date après laquelle `git push` sera refusé avec lui.",
       "alt": [
-        "`___.md` s'affiche sur la page du dépôt."
+        "« ___ : 30 days » dans le formulaire d'un personal access token."
       ],
-      "fact": "Sans lui, un projet paraît abandonné."
+      "fact": "Un jeton de courte durée limite les dégâts en cas de fuite."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "RULE",
+      "clue": "Contrainte imposée à une branche, comme exiger une relecture.",
+      "alt": [
+        "Au singulier, en anglais : une règle de protection."
+      ],
+      "fact": "Les « rulesets » de GitHub en regroupent plusieurs."
     },
     {
       "number": 7,
@@ -446,10 +442,10 @@
     }
   ],
   "lock": {
-    "word": 0,
+    "word": 2,
     "keys": [
-      17,
-      19
+      19,
+      17
     ]
   }
 }

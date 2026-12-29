@@ -2,7 +2,7 @@
 mot: WAR
 titre: "Archive WAR"
 niveau: 3
-voir_aussi: [PLUGIN, TARGET, BINARY]
+voir_aussi: [PLUGIN, TARGET]
 docs:
   - titre: "tomcat.apache.org – Archive WAR"
     url: https://tomcat.apache.org/tomcat-11.0-doc/deployer-howto.html

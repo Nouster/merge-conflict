@@ -2,7 +2,7 @@
 mot: SCRIPT
 titre: SCRIPT
 niveau: 1
-voir_aussi: [DUMP, BATCH, TERMINAL]
+voir_aussi: [DUMP, BATCH]
 docs:
   - titre: Documentation PostgreSQL – psql
     url: https://www.postgresql.org/docs/current/app-psql.html

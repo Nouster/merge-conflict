@@ -2,7 +2,7 @@
 mot: TASK
 titre: "Tâche (TaskExecutor)"
 niveau: 3
-voir_aussi: ["REJECT", "AWAIT"]
+voir_aussi: ["REJECT"]
 docs:
   - titre: "Spring Framework – Data Access"
     url: https://docs.spring.io/spring-framework/reference/data-access.html

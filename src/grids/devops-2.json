@@ -17,8 +17,8 @@
         3
       ],
       [
-        3,
-        11
+        1,
+        10
       ],
       [
         10,
@@ -37,28 +37,28 @@
         5
       ],
       [
-        18,
-        5
+        6,
+        11
       ],
       [
         11,
         0
       ],
       [
-        7,
-        9
+        8,
+        2
       ],
       [
-        9,
-        11
+        18,
+        5
       ],
       [
         15,
         10
       ],
       [
-        16,
-        0
+        0,
+        6
       ],
       [
         16,
@@ -80,7 +80,19 @@
       "fact": "Reconstruire entre deux environnements, c'est livrer autre chose que ce qui fut testé."
     },
     {
-      "number": 4,
+      "number": 5,
+      "dir": "across",
+      "row": 1,
+      "col": 9,
+      "answer": "PROD",
+      "clue": "Raccourci pour l'environnement qui sert les vrais clients, pas la recette.",
+      "alt": [
+        "Secrets de ___ : les plus protégés de tous."
+      ],
+      "fact": "Un accès direct y est souvent réservé à quelques personnes."
+    },
+    {
+      "number": 6,
       "dir": "across",
       "row": 2,
       "col": 0,
@@ -92,7 +104,19 @@
       "fact": "Le verbe anglais vient de l'idée d'approvisionner un stock."
     },
     {
-      "number": 8,
+      "number": 9,
+      "dir": "across",
+      "row": 3,
+      "col": 9,
+      "answer": "PORT",
+      "clue": "Numéro qu'un conteneur doit publier pour être joint de l'extérieur.",
+      "alt": [
+        "`EXPOSE 8080` documente ce numéro sans l'ouvrir."
+      ],
+      "fact": "Deux conteneurs peuvent utiliser le même en interne, pas sur l'hôte."
+    },
+    {
+      "number": 11,
       "dir": "across",
       "row": 5,
       "col": 0,
@@ -104,7 +128,7 @@
       "fact": "La machine jetable évite que les traces d'un job polluent le suivant."
     },
     {
-      "number": 10,
+      "number": 13,
       "dir": "across",
       "row": 5,
       "col": 7,
@@ -116,7 +140,7 @@
       "fact": "Il ne sert que des fichiers statiques."
     },
     {
-      "number": 12,
+      "number": 15,
       "dir": "across",
       "row": 7,
       "col": 0,
@@ -128,19 +152,19 @@
       "fact": "Un conteneur tué pour ce motif affiche le code de sortie 137."
     },
     {
-      "number": 14,
+      "number": 17,
       "dir": "across",
       "row": 8,
       "col": 7,
       "answer": "STDERR",
-      "clue": "Flux de sortie réservé aux messages d'erreur, distinct de la sortie normale.",
+      "clue": "Flux d'erreurs d'un conteneur, que `docker logs` restitue avec la sortie normale.",
       "alt": [
-        "`2>&1` redirige ce flux vers le premier."
+        "`2>&1` dans une étape CI envoie ce flux avec la sortie standard."
       ],
       "fact": "Docker capture les deux flux et `docker logs` les affiche."
     },
     {
-      "number": 15,
+      "number": 18,
       "dir": "across",
       "row": 9,
       "col": 0,
@@ -152,7 +176,7 @@
       "fact": "`docker run` applique `no` par défaut, l'équivalent."
     },
     {
-      "number": 16,
+      "number": 19,
       "dir": "across",
       "row": 10,
       "col": 5,
@@ -164,7 +188,7 @@
       "fact": "Sa clé contient souvent l'empreinte du lockfile pour l'invalider au bon moment."
     },
     {
-      "number": 18,
+      "number": 21,
       "dir": "across",
       "row": 11,
       "col": 0,
@@ -176,7 +200,7 @@
       "fact": "Chacune ajoute une couche à l'image."
     },
     {
-      "number": 19,
+      "number": 22,
       "dir": "across",
       "row": 12,
       "col": 4,
@@ -188,7 +212,7 @@
       "fact": "Avant 1.0.0, même une version mineure peut casser."
     },
     {
-      "number": 23,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 2,
@@ -200,40 +224,28 @@
       "fact": "Il s'appuie sur des fonctions du noyau Linux : namespaces et cgroups."
     },
     {
-      "number": 25,
+      "number": 26,
       "dir": "across",
       "row": 15,
       "col": 7,
       "answer": "AUDIT",
-      "clue": "Examen des dépendances à la recherche de failles connues.",
+      "clue": "Étape CI qui cherche les failles connues des dépendances : `npm ___`.",
       "alt": [
-        "`npm ___` liste les vulnérabilités."
+        "`pip-___` : le scanner de paquets Python à placer dans le pipeline."
       ],
       "fact": "Toutes les failles signalées ne sont pas exploitables dans votre code."
     },
     {
-      "number": 26,
-      "dir": "across",
-      "row": 16,
-      "col": 2,
-      "answer": "STRING",
-      "clue": "Type de toute variable d'environnement, même si elle contient un nombre.",
-      "alt": [
-        "`ENV PORT=8080` : l'application reçoit une ___."
-      ],
-      "fact": "Il faut la convertir soi-même en entier ou en booléen."
-    },
-    {
       "number": 27,
       "dir": "across",
-      "row": 17,
-      "col": 0,
-      "answer": "DNS",
-      "clue": "Annuaire dont le délai de propagation peut fausser une bascule.",
+      "row": 16,
+      "col": 1,
+      "answer": "ROLLING",
+      "clue": "Mise à jour qui remplace les pods petit à petit, à l'opposé de tout recréer.",
       "alt": [
-        "Changer un enregistrement A ne prend effet qu'après le TTL, dans ce système."
+        "`___Update` : la stratégie par défaut d'un Deployment Kubernetes."
       ],
-      "fact": "Une bascule par cet annuaire n'est jamais instantanée."
+      "fact": "Pendant la bascule, deux versions servent le trafic : elles doivent rester compatibles."
     },
     {
       "number": 28,
@@ -284,7 +296,19 @@
       "fact": "Réécrit à l'envers ou lettre par lettre, un secret échappe au masquage et s'affiche."
     },
     {
-      "number": 5,
+      "number": 4,
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "CRIO",
+      "clue": "Runtime de conteneurs léger, créé pour Kubernetes et son interface CRI.",
+      "alt": [
+        "Alternative à containerd, utilisée par défaut par OpenShift."
+      ],
+      "fact": "Son nom réunit l'interface CRI et la norme OCI qu'il met en œuvre."
+    },
+    {
+      "number": 7,
       "dir": "down",
       "row": 2,
       "col": 1,
@@ -296,7 +320,7 @@
       "fact": "Les volumes nommés survivent à la suppression du conteneur."
     },
     {
-      "number": 6,
+      "number": 8,
       "dir": "down",
       "row": 2,
       "col": 7,
@@ -308,7 +332,7 @@
       "fact": "Contrairement aux artefacts, elles ne portent que de petits textes."
     },
     {
-      "number": 7,
+      "number": 10,
       "dir": "down",
       "row": 3,
       "col": 11,
@@ -320,7 +344,7 @@
       "fact": "Sans elle, un conteneur arrêté par un crash reste arrêté."
     },
     {
-      "number": 9,
+      "number": 12,
       "dir": "down",
       "row": 5,
       "col": 4,
@@ -332,7 +356,7 @@
       "fact": "Un service qui journalise tout à ce niveau ne sait plus alerter."
     },
     {
-      "number": 11,
+      "number": 14,
       "dir": "down",
       "row": 5,
       "col": 9,
@@ -344,7 +368,7 @@
       "fact": "Son démon reste en mémoire pour accélérer les builds suivants."
     },
     {
-      "number": 12,
+      "number": 15,
       "dir": "down",
       "row": 7,
       "col": 0,
@@ -356,7 +380,7 @@
       "fact": "Il remet le troisième chiffre à zéro."
     },
     {
-      "number": 13,
+      "number": 16,
       "dir": "down",
       "row": 7,
       "col": 2,
@@ -368,7 +392,7 @@
       "fact": "Ses dépôts locaux sont rangés dans `~/.m2`."
     },
     {
-      "number": 16,
+      "number": 19,
       "dir": "down",
       "row": 10,
       "col": 5,
@@ -380,55 +404,31 @@
       "fact": "Les pilotes d'avion en utilisent depuis les années 1930."
     },
     {
-      "number": 17,
+      "number": 20,
       "dir": "down",
       "row": 10,
       "col": 7,
       "answer": "COVERAGE",
-      "clue": "Part du code exécutée par les tests, à ne pas confondre avec leur qualité.",
+      "clue": "Seuil imposé par un pipeline : part du code exécutée par les tests, pas leur qualité.",
       "alt": [
-        "JaCoCo la mesure pour Java."
+        "Clé `___:` de GitLab CI : lire ce pourcentage dans le log du job."
       ],
       "fact": "On peut atteindre 100 % sans vérifier quoi que ce soit."
     },
     {
-      "number": 20,
+      "number": 23,
       "dir": "down",
       "row": 12,
       "col": 9,
       "answer": "README",
-      "clue": "Fichier d'accueil du dépôt, à distinguer du CHANGELOG.",
+      "clue": "Il explique comment lancer le projet, là où le CHANGELOG raconte les versions.",
       "alt": [
-        "Il explique comment lancer le projet."
+        "Docker Hub l'affiche comme présentation ; le Dockerfile, lui, construit l'image."
       ],
       "fact": "Un README à jour évite des heures de questions."
     },
     {
-      "number": 21,
-      "dir": "down",
-      "row": 13,
-      "col": 3,
-      "answer": "PORT",
-      "clue": "Numéro qu'un conteneur doit publier pour être joint de l'extérieur.",
-      "alt": [
-        "`EXPOSE 8080` documente ce numéro sans l'ouvrir."
-      ],
-      "fact": "Deux conteneurs peuvent utiliser le même en interne, pas sur l'hôte."
-    },
-    {
-      "number": 22,
-      "dir": "down",
-      "row": 14,
-      "col": 0,
-      "answer": "PROD",
-      "clue": "Raccourci pour l'environnement qui sert les vrais clients, pas la recette.",
-      "alt": [
-        "Secrets de ___ : les plus protégés de tous."
-      ],
-      "fact": "Un accès direct y est souvent réservé à quelques personnes."
-    },
-    {
-      "number": 24,
+      "number": 25,
       "dir": "down",
       "row": 14,
       "col": 11,
@@ -438,18 +438,6 @@
         "`docker ___ web`"
       ],
       "fact": "La colonne mémoire montre aussi la limite fixée."
-    },
-    {
-      "number": 26,
-      "dir": "down",
-      "row": 16,
-      "col": 2,
-      "answer": "SSH",
-      "clue": "Accès chiffré qui sert à piloter un serveur, sans interface graphique.",
-      "alt": [
-        "`git@github.com:org/repo.git` utilise ce protocole."
-      ],
-      "fact": "Une clé ed25519 est courte et recommandée aujourd'hui."
     }
   ]
 }

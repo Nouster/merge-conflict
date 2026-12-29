@@ -2,7 +2,7 @@
 mot: "CHANGESET"
 titre: "Changeset"
 niveau: 3
-voir_aussi: [FIX, BACKPORT]
+voir_aussi: [BACKPORT]
 docs:
   - titre: "Documentation GitHub – Changeset"
     url: https://github.com/changesets/changesets

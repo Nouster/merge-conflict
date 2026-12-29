@@ -2,7 +2,7 @@
 mot: "SNAPSHOT"
 titre: "Instantané"
 niveau: 3
-voir_aussi: ["THROTTLE", "TOKEN", "GRAMMAR"]
+voir_aussi: ["THROTTLE", "TOKEN"]
 docs:
   - titre: "Refactoring.Guru – Patrons comportementaux"
     url: https://refactoring.guru/fr/design-patterns/behavioral-patterns

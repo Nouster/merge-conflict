@@ -2,7 +2,7 @@
 mot: BLAME
 titre: "git blame"
 niveau: 1
-voir_aussi: [CULTURE, ONCALL, SHARING]
+voir_aussi: [CULTURE, SHARING]
 docs:
   - titre: "Documentation Git – git blame"
     url: https://git-scm.com/docs/git-blame

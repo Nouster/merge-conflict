@@ -2,7 +2,7 @@
 mot: "ENUM"
 titre: "Enum"
 niveau: 1
-voir_aussi: ["SCOPE", "VOID", "OBJECT"]
+voir_aussi: ["SCOPE"]
 docs:
   - titre: "Refactoring.Guru – Les patrons de conception"
     url: https://refactoring.guru/fr/design-patterns

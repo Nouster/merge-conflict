@@ -2,7 +2,7 @@
 mot: TRUSTED
 titre: TRUSTED
 niveau: 2
-voir_aussi: [PSQL, PROCEDURE]
+voir_aussi: [PROCEDURE]
 docs:
   - titre: Documentation PostgreSQL – langages procéduraux
     url: https://www.postgresql.org/docs/current/xplang.html

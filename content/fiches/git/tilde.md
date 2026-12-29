@@ -2,7 +2,7 @@
 mot: "TILDE"
 titre: "Tilde (~)"
 niveau: 2
-voir_aussi: [CARET, RANGE]
+voir_aussi: [RANGE]
 docs:
   - titre: "Documentation Git – Tilde (~)"
     url: https://git-scm.com/docs/git-rev-parse

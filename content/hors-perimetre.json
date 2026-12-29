@@ -1,0 +1,12 @@
+{
+  "data": ["CONSISTENCY", "PAYLOAD", "SLO", "TTL"],
+  "devops": ["BINARY", "DEBUG", "GZIP", "NULL", "PROPERTIES", "RETRO", "SHARD", "STRING"],
+  "git": ["BREW", "CANARY", "CNAME", "CONTAINER", "CRLF", "CVE", "DIND", "EOF", "INSPECT", "MAKE", "NODE", "NOREF", "NPM", "OAUTH", "PAGER", "PORTS", "PROD", "REST", "ROADMAP", "ROLLOUT", "SBOM", "SERVICE", "SESSION", "SHIP", "SPRINT", "SSO", "TRAIN", "WORKDIR", "ZLIB"],
+  "iac": ["COSIGN", "DDOS", "REBASE"],
+  "patterns": ["AGENT", "ALL", "ANY", "APP", "ARG", "BEAN", "BUG", "CARRIER", "CLEAR", "DONE", "EDGE", "ESCAPE", "EXPORTS", "FIELD", "FILE", "HOME", "JPA", "LET", "LIST", "LIVE", "LOOK", "LOOP", "MAKE", "MOCK", "OPENS", "ORIGIN", "PAGE", "PATH", "PUBLIC", "PUT", "RAW", "REFERENT", "RETURN", "SEAL", "SEALED", "SELF", "SET", "SKIP", "SOAP", "SPY", "SUPER", "TAG", "TEST", "TEXT", "THIS", "TRY", "VOID", "WAR"],
+  "poo": ["BUILD", "CARRIER", "CLASSPATH", "DEBUG", "IDE", "JAR", "JAVADOC", "JIT", "JRE", "MANIFEST", "METASPACE", "STEP"],
+  "spring": ["ALERT", "AWAIT", "CANARY", "DELIVERY", "HELM", "MOUNT", "NODE", "PIPELINE", "SANDBOX", "SCALE", "SIDECAR"],
+  "sql": ["DOC", "OUTAGE", "SECRET", "SLA", "TERMINAL", "TOKEN", "VOLUME"],
+  "tests": ["HOT", "INDENT", "LEAF", "LEAKAGE", "PINNING"],
+  "web": ["CANARY", "FOLLOWER", "GRADLE", "LEADER", "LSOF", "MESH", "MTR", "NOTNULL", "QOS", "REPLICA", "ROLLBACK", "SHARD", "TEMPORAL"]
+}

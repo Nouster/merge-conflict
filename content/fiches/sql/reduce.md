@@ -2,7 +2,7 @@
 mot: REDUCE
 titre: REDUCE
 niveau: 3
-voir_aussi: [MAPPER, AGGREGATE, GROUP]
+voir_aussi: [AGGREGATE, GROUP]
 docs:
   - titre: MongoDB – mapReduce
     url: https://www.mongodb.com/docs/manual/reference/command/mapReduce/

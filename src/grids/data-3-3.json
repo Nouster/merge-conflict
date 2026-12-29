@@ -102,11 +102,11 @@
       "row": 4,
       "col": 1,
       "answer": "SELECTOR",
-      "clue": "`spec:\n  ___:\n    matchLabels:\n      app: scorer`",
+      "clue": "`num = make_column____(\n  dtype_include=\"number\")`",
       "alt": [
-        "`$ kubectl get svc scorer \\\n  -o jsonpath='{.spec.___}'\n{\"app\":\"scorer\"}`"
+        "`from sklearn.compose import (\n  make_column____)`"
       ],
-      "fact": "Choisir les colonnes par type évite une liste écrite à la main, mais un identifiant numérique sera alors mis à l'échelle aussi."
+      "fact": "Ajusté sur tout le jeu, test compris, le choix des variables crée une fuite de données."
     },
     {
       "number": 12,
@@ -354,9 +354,9 @@
       "row": 10,
       "col": 1,
       "answer": "TYPO",
-      "clue": "`\"___Tolerance\": {\n  \"enabled\": true\n}`",
+      "clue": "`___s = {\"Pariss\": \"Paris\"}\ndf[\"ville\"] = df.ville.replace(___s)`",
       "alt": [
-        "`{\"alert\": \"___squatting\",\n \"package\": \"reqeusts\"}`"
+        "`aug = nac.KeyboardAug()\nX_noisy = add____s(aug, X_train)`"
       ],
       "fact": "Le typosquattage exploite nos fautes de frappe : de faux paquets aux noms presque exacts ont été publiés sur PyPI."
     },

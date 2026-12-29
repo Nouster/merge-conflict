@@ -2,7 +2,7 @@
 mot: SLA
 titre: Accord de niveau de service
 niveau: 2
-voir_aussi: [SUPPORT, QUOTA]
+voir_aussi: [SUPPORT]
 docs:
   - titre: MDN
     url: https://developer.mozilla.org/en-US/docs/Glossary/API

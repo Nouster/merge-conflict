@@ -1,7 +1,7 @@
 ---
 mot: DIAMOND
 titre: "Opérateur diamant"
-niveau: 2
+niveau: 3
 voir_aussi: [INHERITANCE, INTERFACE, MIXIN]
 docs:
   - titre: "The Java Tutorials – Generic Types"

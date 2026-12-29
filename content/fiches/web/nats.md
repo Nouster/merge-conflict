@@ -2,7 +2,7 @@
 mot: NATS
 titre: "Messagerie NATS"
 niveau: 3
-voir_aussi: [KAFKA, AMQP]
+voir_aussi: [KAFKA]
 docs:
   - titre: "NATS – documentation"
     url: https://docs.nats.io/

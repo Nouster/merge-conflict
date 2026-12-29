@@ -2,7 +2,7 @@
 mot: NUMERIC
 titre: NUMERIC
 niveau: 1
-voir_aussi: [DECIMAL, DECIMALS, INT]
+voir_aussi: [DECIMAL, INT]
 docs:
   - titre: Documentation PostgreSQL – Types numériques
     url: https://www.postgresql.org/docs/current/datatype-numeric.html

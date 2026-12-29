@@ -14,27 +14,27 @@
     "fact": "La Navigation Timing API expose les étapes chronométrées d'un chargement de page.",
     "cells": [
       [
+        14,
+        11
+      ],
+      [
         1,
-        3
+        1
       ],
       [
-        16,
-        12
-      ],
-      [
-        15,
-        2
+        9,
+        6
       ],
       [
         7,
         11
       ],
       [
-        4,
-        9
+        13,
+        2
       ],
       [
-        7,
+        6,
         0
       ],
       [
@@ -42,20 +42,20 @@
         9
       ],
       [
-        9,
-        7
-      ],
-      [
-        17,
+        15,
         6
       ],
       [
-        14,
-        5
+        18,
+        9
       ],
       [
-        11,
-        10
+        15,
+        0
+      ],
+      [
+        2,
+        5
       ]
     ]
   },
@@ -65,12 +65,12 @@
       "dir": "across",
       "row": 0,
       "col": 0,
-      "answer": "SRCSET",
-      "clue": "Attribut d'`<img>` qui liste plusieurs fichiers selon la largeur : `480w, 960w`",
+      "answer": "GRAPHQL",
+      "clue": "Langage de requête d'API où le client choisit les champs : `{ user { name } }`.",
       "alt": [
-        "Liste de fichiers d'image avec descripteurs `w` ou `x` que le navigateur choisit"
+        "Une seule URL : la forme de la réponse est décidée par le client, pas par la route."
       ],
-      "fact": "Le navigateur choisit l'image selon la largeur utile et la densité de pixels de l'écran."
+      "fact": "Un schéma GraphQL typé est introspectable : les outils peuvent lister tous les champs disponibles."
     },
     {
       "number": 7,
@@ -125,15 +125,27 @@
       "dir": "across",
       "row": 7,
       "col": 2,
-      "answer": "MAXAGE",
-      "clue": "Directive `Cache-Control` : durée de fraîcheur en secondes, ex. `…=3600`",
+      "answer": "IFRAME",
+      "clue": "`X-Frame-Options: DENY` interdit d'afficher ta page dans quelle balise ?",
       "alt": [
-        "Dans `Cache-Control`, nombre de secondes pendant lesquelles une réponse reste fraîche"
+        "`el.contentWindow.postMessage(…)` : parler à la page intégrée par quelle balise ?"
       ],
-      "fact": "`max-age=0` impose en principe de revalider auprès du serveur avant chaque usage."
+      "fact": "L'attribut `sandbox` coupe par défaut les scripts et les formulaires de la page intégrée."
     },
     {
       "number": 16,
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "answer": "SPA",
+      "clue": "Navigation sans rechargement : `history.pushState` change l'URL, le JS redessine",
+      "alt": [
+        "Application qui réécrit la page en JS à partir d'un seul `index.html`"
+      ],
+      "fact": "Le premier chargement d'une SPA est souvent plus lourd que celui d'une page classique."
+    },
+    {
+      "number": 17,
       "dir": "across",
       "row": 9,
       "col": 3,
@@ -145,7 +157,7 @@
       "fact": "Une page rendue côté serveur s'affiche avant le JS, mais ne réagit aux clics qu'après cette étape."
     },
     {
-      "number": 18,
+      "number": 19,
       "dir": "across",
       "row": 11,
       "col": 8,
@@ -157,7 +169,7 @@
       "fact": "Un navigateur peut servir une réponse en cache sans envoyer la moindre requête réseau."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "across",
       "row": 12,
       "col": 1,
@@ -169,7 +181,7 @@
       "fact": "Zstandard accepte des niveaux de compression négatifs, plus rapides que gzip."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "across",
       "row": 14,
       "col": 4,
@@ -181,7 +193,7 @@
       "fact": "Google considère un FCP bon en dessous de 1,8 seconde."
     },
     {
-      "number": 25,
+      "number": 26,
       "dir": "across",
       "row": 14,
       "col": 8,
@@ -193,7 +205,7 @@
       "fact": "Ce format gère la transparence et l'animation, ce que le JPEG ne fait pas."
     },
     {
-      "number": 26,
+      "number": 27,
       "dir": "across",
       "row": 15,
       "col": 0,
@@ -205,7 +217,7 @@
       "fact": "Un robot qui n'exécute pas le JS peut voir une page presque vide."
     },
     {
-      "number": 27,
+      "number": 28,
       "dir": "across",
       "row": 16,
       "col": 2,
@@ -217,7 +229,7 @@
       "fact": "Les navigateurs embarquent une liste d'autorités racines auxquelles ils font confiance."
     },
     {
-      "number": 28,
+      "number": 29,
       "dir": "across",
       "row": 17,
       "col": 0,
@@ -229,7 +241,7 @@
       "fact": "`EventSource` se reconnecte tout seul si la connexion tombe."
     },
     {
-      "number": 29,
+      "number": 30,
       "dir": "across",
       "row": 18,
       "col": 2,
@@ -257,12 +269,12 @@
       "dir": "down",
       "row": 0,
       "col": 3,
-      "answer": "SPA",
-      "clue": "Navigation sans rechargement : `history.pushState` change l'URL, le JS redessine",
+      "answer": "PWA",
+      "clue": "Site installable hors ligne, via un `manifest.json` et un service worker",
       "alt": [
-        "Application qui réécrit la page en JS à partir d'un seul `index.html`"
+        "Application web qui s'installe sur l'écran d'accueil et fonctionne sans réseau"
       ],
-      "fact": "Le premier chargement d'une SPA est souvent plus lourd que celui d'une page classique."
+      "fact": "Une PWA peut s'installer sans passer par un store d'applications."
     },
     {
       "number": 4,
@@ -294,9 +306,9 @@
       "row": 1,
       "col": 9,
       "answer": "MEMOIZE",
-      "clue": "`const f = cache(fn)` : résultat d'une fonction pure gardé selon ses arguments",
+      "clue": "`const get = ___(fetchUser);` : mêmes arguments, pas de second appel d'API.",
       "alt": [
-        "Appel suivant `f(2)` : le résultat déjà calculé est renvoyé sans recalcul"
+        "Garder un calcul d'interface pour les mêmes entrées entre deux rendus (verbe anglais)."
       ],
       "fact": "Le terme a été proposé par Donald Michie en 1968."
     },
@@ -329,24 +341,24 @@
       "dir": "down",
       "row": 5,
       "col": 0,
-      "answer": "SPRITE",
-      "clue": "Image unique regroupant des icônes, affichées une à une via `background-position`",
+      "answer": "SRCSET",
+      "clue": "Attribut d'`<img>` qui liste plusieurs fichiers selon la largeur : `480w, 960w`",
       "alt": [
-        "Fichier SVG groupant des icônes, appelées par id : `<use href=\"icons.svg#home\">`"
+        "Liste de fichiers d'image avec descripteurs `w` ou `x` que le navigateur choisit"
       ],
-      "fact": "Un `<symbol>` SVG ne s'affiche pas tant qu'un `<use>` ne le référence pas."
+      "fact": "Le navigateur choisit l'image selon la largeur utile et la densité de pixels de l'écran."
     },
     {
       "number": 12,
       "dir": "down",
       "row": 5,
-      "col": 3,
-      "answer": "PWA",
-      "clue": "Site installable hors ligne, via un `manifest.json` et un service worker",
+      "col": 2,
+      "answer": "ARIA",
+      "clue": "`___-expanded=\"false\"` : annoncer qu'un menu est replié",
       "alt": [
-        "Application web qui s'installe sur l'écran d'accueil et fonctionne sans réseau"
+        "`___-live=\"polite\"` : faire lire un message sans couper la parole"
       ],
-      "fact": "Une PWA peut s'installer sans passer par un store d'applications."
+      "fact": "La première règle de ce standard : préférer une balise HTML native quand elle existe."
     },
     {
       "number": 15,
@@ -361,19 +373,7 @@
       "fact": "`font-display` accepte aussi `block`, `fallback` et `optional`."
     },
     {
-      "number": 16,
-      "dir": "down",
-      "row": 9,
-      "col": 3,
-      "answer": "HINT",
-      "clue": "Famille de `rel=\"preconnect\"`, `prefetch`, `preload` pour anticiper le réseau",
-      "alt": [
-        "Indication donnée au navigateur pour anticiper une connexion ou un chargement"
-      ],
-      "fact": "Un `preconnect` prépare la résolution DNS, la connexion TCP et le TLS avant la première requête."
-    },
-    {
-      "number": 17,
+      "number": 18,
       "dir": "down",
       "row": 9,
       "col": 9,
@@ -385,7 +385,7 @@
       "fact": "Pendant la régénération, la version précédente reste servie aux visiteurs."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "down",
       "row": 12,
       "col": 2,
@@ -397,7 +397,7 @@
       "fact": "Une CSP `default-src 'self'` bloque les scripts venant d'un autre domaine."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "down",
       "row": 12,
       "col": 4,
@@ -409,7 +409,7 @@
       "fact": "Un script `defer` s'exécute avant l'événement `DOMContentLoaded`."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "down",
       "row": 12,
       "col": 6,
@@ -421,7 +421,7 @@
       "fact": "Animer `transform` ou `opacity` évite souvent le repaint, car le compositeur gère ces propriétés."
     },
     {
-      "number": 23,
+      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 9,
@@ -433,7 +433,7 @@
       "fact": "`sendBeacon` renvoie seulement un booléen : la réponse du serveur n'est pas lisible."
     },
     {
-      "number": 26,
+      "number": 27,
       "dir": "down",
       "row": 15,
       "col": 0,

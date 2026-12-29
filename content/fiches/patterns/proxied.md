@@ -2,7 +2,7 @@
 mot: "PROXIED"
 titre: "Objet mandaté"
 niveau: 2
-voir_aussi: ["POOL", "UNIFORM", "PUT"]
+voir_aussi: ["POOL", "UNIFORM"]
 docs:
   - titre: "Refactoring.Guru – Patrons structurels"
     url: https://refactoring.guru/fr/design-patterns/structural-patterns

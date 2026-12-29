@@ -102,9 +102,9 @@
       "row": 6,
       "col": 7,
       "answer": "BUCKET",
-      "clue": "En anglais, le « seau » où l'on range des valeurs d'une même tranche.",
+      "clue": "`width____(age, 0, 100, 10)` range chaque ligne dans une tranche.",
       "alt": [
-        "`width____(age, 0, 100, 10)`"
+        "MongoDB : l'étape `$___` regroupe des documents par tranches de valeurs."
       ],
       "fact": "Ce découpage sert à dessiner des histogrammes."
     },
@@ -162,9 +162,9 @@
       "row": 11,
       "col": 5,
       "answer": "SPLIT",
-      "clue": "Verbe anglais pour découper un texte selon un séparateur.",
+      "clue": "`____PART(email, '@', 2)` extrait le domaine en découpant le texte.",
       "alt": [
-        "`____part('a-b-c', '-', 2)`"
+        "MongoDB : `$___` transforme une chaîne en tableau selon un séparateur."
       ],
       "fact": "Ranger plusieurs valeurs dans une colonne oblige à ce découpage : mauvais signe."
     },
@@ -198,9 +198,9 @@
       "row": 14,
       "col": 0,
       "answer": "UPPER",
-      "clue": "Met un texte en majuscules.",
+      "clue": "Fonction SQL qui renvoie un texte en majuscules.",
       "alt": [
-        "`SELECT ___(ville) FROM client;`"
+        "`SELECT ___(pays) FROM client;  -- 'FRANCE'`"
       ],
       "fact": "La règle dépend de la langue : le i turc a sa propre majuscule."
     },
@@ -210,7 +210,7 @@
       "row": 15,
       "col": 4,
       "answer": "POWER",
-      "clue": "Élève un nombre à une puissance.",
+      "clue": "Fonction SQL qui élève un nombre à une puissance.",
       "alt": [
         "`SELECT ___(2, 10);  -- 1024`"
       ],
@@ -306,9 +306,9 @@
       "row": 2,
       "col": 4,
       "answer": "ABS",
-      "clue": "Valeur sans son signe.",
+      "clue": "Fonction SQL qui rend une valeur sans son signe.",
       "alt": [
-        "`SELECT ___(-7);  -- 7`"
+        "`ORDER BY ___(prix - 100)` : les prix les plus proches de 100 d'abord."
       ],
       "fact": "Très utile pour trier par écart à une cible."
     },
@@ -342,9 +342,9 @@
       "row": 6,
       "col": 5,
       "answer": "REVERSE",
-      "clue": "Renvoie un texte à l'envers.",
+      "clue": "Fonction SQL qui renvoie une chaîne à l'envers.",
       "alt": [
-        "`SELECT ___('abc');  -- 'cba'`"
+        "MongoDB : `$___Array` retourne l'ordre d'un tableau."
       ],
       "fact": "Indexer le texte retourné aide à chercher par la fin."
     },

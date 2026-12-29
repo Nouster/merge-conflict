@@ -13,68 +13,68 @@
     "fact": "Pour économiser la place, un fichier qui n'a pas changé n'est pas recopié : le nouveau snapshot pointe vers l'ancienne version.",
     "cells": [
       [
-        9,
-        0
+        12,
+        7
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        6,
+        9
       ],
       [
         18,
         12
       ],
       [
-        0,
-        7
+        10,
+        0
       ],
       [
-        11,
-        9
-      ],
-      [
-        5,
-        12
-      ],
-      [
-        17,
+        18,
         4
       ],
       [
-        4,
-        4
+        13,
+        3
       ],
       [
-        9,
-        5
+        1,
+        6
       ]
     ]
   },
   "words": [
     {
-      "number": 1,
+      "number": 2,
       "dir": "across",
-      "row": 0,
-      "col": 5,
-      "answer": "STAR",
-      "clue": "Marque posée sur un dépôt pour le retrouver plus tard.",
+      "row": 1,
+      "col": 3,
+      "answer": "MASTER",
+      "clue": "Branche que `git init` créait d'office avant que beaucoup passent à `main`.",
       "alt": [
-        "Bouton « étoile » en anglais sur la page d'un projet."
+        "`git branch -m ___ main` : renommer l'ancienne branche principale."
       ],
-      "fact": "Elle ne t'abonne pas à ses notifications : pour ça, il y a Watch."
+      "fact": "Le réglage `init.defaultBranch` permet de choisir soi-même le nom de la première branche."
     },
     {
-      "number": 8,
+      "number": 4,
       "dir": "across",
       "row": 3,
-      "col": 2,
-      "answer": "SSH",
-      "clue": "Protocole sécurisé qui parle au dépôt distant avec une clé, sans mot de passe.",
+      "col": 0,
+      "answer": "SPONSOR",
+      "clue": "Personne qui finance un mainteneur directement depuis son profil GitHub.",
       "alt": [
-        "`git@github.com:equipe/projet.git` l'utilise."
+        "Le bouton à cœur d'un dépôt propose de le devenir, pour soutenir le projet."
       ],
-      "fact": "La clé publique va chez l'hébergeur, la privée reste chez toi."
+      "fact": "Le bouton de soutien se configure avec un fichier `.github/FUNDING.yml`."
     },
     {
-      "number": 9,
+      "number": 7,
       "dir": "across",
-      "row": 3,
+      "row": 4,
       "col": 7,
       "answer": "REMOVE",
       "clue": "Mot anglais pour retirer un fichier : `git rm` en est la forme courte.",
@@ -84,9 +84,21 @@
       "fact": "`git rm` supprime le fichier et prépare la suppression."
     },
     {
-      "number": 11,
+      "number": 9,
       "dir": "across",
       "row": 5,
+      "col": 0,
+      "answer": "TAG",
+      "clue": "Étiquette fixe posée sur un commit, souvent pour une version.",
+      "alt": [
+        "`git ___ v1.4.0` : poser ce nom de version sur le commit courant"
+      ],
+      "fact": "Un tag annoté (-a) garde son auteur, sa date et un message."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 6,
       "col": 7,
       "answer": "STATUS",
       "clue": "Commande qui montre les fichiers modifiés, préparés ou non suivis.",
@@ -96,21 +108,21 @@
       "fact": "Elle ne modifie rien : on peut la lancer autant qu'on veut."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "across",
-      "row": 6,
+      "row": 7,
       "col": 0,
       "answer": "INVITE",
-      "clue": "Donner accès à un projet à quelqu'un, qui devra accepter.",
+      "clue": "Sur GitHub, proposer à quelqu'un de rejoindre un dépôt ; il doit accepter.",
       "alt": [
-        "Verbe anglais : ajouter un collègue à son dépôt en lui envoyant une demande d'accès."
+        "Sur GitLab, le bouton « ___ members » ajoute des personnes à un projet."
       ],
       "fact": "Une invitation GitHub en attente expire au bout de 7 jours."
     },
     {
       "number": 13,
       "dir": "across",
-      "row": 8,
+      "row": 9,
       "col": 7,
       "answer": "SIGNIN",
       "clue": "Ce que propose le bouton « Se connecter » de GitHub (en anglais, attaché).",
@@ -122,7 +134,7 @@
     {
       "number": 15,
       "dir": "across",
-      "row": 9,
+      "row": 10,
       "col": 0,
       "answer": "SECRET",
       "clue": "Clé d'API confiée à GitHub et masquée dans les journaux.",
@@ -132,21 +144,21 @@
       "fact": "Une fois exposé dans Git, il faut le changer."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "across",
-      "row": 10,
-      "col": 5,
-      "answer": "REOPEN",
-      "clue": "Rouvrir un ticket fermé (mot anglais).",
+      "row": 11,
+      "col": 6,
+      "answer": "MENTION",
+      "clue": "`@ada` dans un commentaire : ce signe qui envoie une notification à Ada.",
       "alt": [
-        "`gh issue ___ 12`"
+        "Fonctionne aussi pour une équipe : `@organisation/equipe`."
       ],
-      "fact": "Un ticket fermé par erreur n'est jamais perdu."
+      "fact": "À utiliser avec modération : chaque personne visée reçoit une notification."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "across",
-      "row": 12,
+      "row": 13,
       "col": 1,
       "answer": "CLOSES",
       "clue": "Mot-clé d'une PR, au présent, 3e personne, qui ferme un ticket à la fusion.",
@@ -156,21 +168,21 @@
       "fact": "« Fixes » et « Resolves » ont le même effet."
     },
     {
-      "number": 25,
+      "number": 23,
       "dir": "across",
-      "row": 13,
+      "row": 14,
       "col": 6,
       "answer": "HOTFIX",
-      "clue": "Correctif urgent d'un bug en production.",
+      "clue": "Branche de Git Flow tirée de `main` pour réparer la production en urgence.",
       "alt": [
-        "Branche partie de `main` pour réparer sans attendre la prochaine version."
+        "`git switch -c ___/login-500 main` : réparer sans attendre la version suivante."
       ],
       "fact": "Il faut penser à reporter le correctif sur `develop`."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
-      "row": 14,
+      "row": 15,
       "col": 2,
       "answer": "BLAME",
       "clue": "Commande qui dit qui a écrit chaque ligne d'un fichier, et quand.",
@@ -182,8 +194,212 @@
     {
       "number": 27,
       "dir": "across",
-      "row": 15,
+      "row": 16,
+      "col": 6,
+      "answer": "LINT",
+      "clue": "Job de CI qui contrôle le style du code à chaque pull request, sans l'exécuter.",
+      "alt": [
+        "`- run: npm run ___` : l'étape du workflow qui refuse un code mal écrit."
+      ],
+      "fact": "Le nom vient d'un outil Unix des années 1970 pour le langage C."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 17,
+      "col": 2,
+      "answer": "LOCAL",
+      "clue": "Se dit de la copie sur ton disque, par opposition à celle du serveur.",
+      "alt": [
+        "Se dit d'une branche pas encore poussée : elle n'existe que sur ta machine."
+      ],
+      "fact": "Un commit qui reste là n'est pas sauvegardé ailleurs : un `push` le partage."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 9,
+      "answer": "HELP",
+      "clue": "`git ___ commit` : ouvre le manuel d'une autre commande.",
+      "alt": [
+        "`git commit --___` : ouvre le manuel de la commande, avec toutes ses options."
+      ],
+      "fact": "`git help -a` liste toutes les commandes disponibles."
+    },
+    {
+      "number": 1,
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "answer": "STAR",
+      "clue": "Marque posée sur un dépôt pour le retrouver plus tard.",
+      "alt": [
+        "Bouton « étoile » en anglais sur la page d'un projet."
+      ],
+      "fact": "Elle ne t'abonne pas à ses notifications : pour ça, il y a Watch."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 1,
       "col": 8,
+      "answer": "REVERT",
+      "clue": "Annuler un commit en créant un commit inverse.",
+      "alt": [
+        "`git ___ a1b2c3` : défaire ce commit par un nouveau, sans réécrire l'historique"
+      ],
+      "fact": "C'est la bonne façon d'annuler un commit déjà partagé."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 3,
+      "col": 0,
+      "answer": "SETTINGS",
+      "clue": "Onglet des réglages d'un dépôt ou d'un compte (mot anglais).",
+      "alt": [
+        "On y gère les accès, les branches et les secrets."
+      ],
+      "fact": "Sur un dépôt, il faut des droits élevés (administration ou maintenance) pour le voir."
+    },
+    {
+      "number": 5,
+      "dir": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "SHORT",
+      "clue": "`git status --___` : version compacte, deux lettres d'état par fichier.",
+      "alt": [
+        "Mot anglais pour « court », option de `git status`."
+      ],
+      "fact": "`M` y signale un fichier modifié, `??` un fichier non suivi."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 3,
+      "col": 12,
+      "answer": "VERSIONING",
+      "clue": "Suivre l'évolution d'un fichier en gardant chaque état (mot anglais).",
+      "alt": [
+        "Mot anglais pour ce que fait Git : garder chaque état d'un projet au fil du temps."
+      ],
+      "fact": "Avant Git, on copiait souvent les dossiers : « projet_v2_final »."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 4,
+      "col": 10,
+      "answer": "OPTION",
+      "clue": "`--amend` en est une pour `git commit` : elle change ce que fait la commande.",
+      "alt": [
+        "`git push --push-___=ci.skip` : un message transmis au serveur."
+      ],
+      "fact": "Une option courte s'écrit avec un seul tiret."
+    },
+    {
+      "number": 10,
+      "dir": "down",
+      "row": 6,
+      "col": 7,
+      "answer": "STASHES",
+      "clue": "Au pluriel anglais, les travaux non terminés mis de côté pour plus tard.",
+      "alt": [
+        "Ils forment une pile : le dernier rangé est le premier repris."
+      ],
+      "fact": "Chacun est en réalité un commit, rangé hors des branches."
+    },
+    {
+      "number": 12,
+      "dir": "down",
+      "row": 7,
+      "col": 5,
+      "answer": "EDIT",
+      "clue": "Bouton GitHub en forme de crayon : modifier un fichier en ligne.",
+      "alt": [
+        "`gh issue ___ 12` : changer un ticket."
+      ],
+      "fact": "Modifier un fichier sur le site crée directement un commit."
+    },
+    {
+      "number": 14,
+      "dir": "down",
+      "row": 9,
+      "col": 9,
+      "answer": "GITK",
+      "clue": "Explorateur graphique de l'historique, écrit en Tcl/Tk, souvent livré avec Git.",
+      "alt": [
+        "Tape son nom avec `--all` : une fenêtre dessine le graphe de toutes les branches."
+      ],
+      "fact": "Il accepte les mêmes filtres que `git log`, comme un chemin de fichier ou `--since`."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 10,
+      "col": 1,
+      "answer": "EPIC",
+      "clue": "Sur GitLab, objet d'un groupe qui rassemble des issues de plusieurs projets.",
+      "alt": [
+        "Plus grand qu'une issue GitLab : il en réunit plusieurs sous un même objectif."
+      ],
+      "fact": "Le terme vient des méthodes agiles."
+    },
+    {
+      "number": 17,
+      "dir": "down",
+      "row": 10,
+      "col": 3,
+      "answer": "REPO",
+      "clue": "Forme courte, très courante, du dossier suivi par Git avec son historique.",
+      "alt": [
+        "`gh ___ clone cli/cli` le copie sur ta machine."
+      ],
+      "fact": "On peut en avoir plusieurs sur la même machine : chacun a son propre historique."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 13,
+      "col": 2,
+      "answer": "LABEL",
+      "clue": "Étiquette colorée posée sur une PR ou un ticket.",
+      "alt": [
+        "`bug`, `docs` ou `urgent` en sont."
+      ],
+      "fact": "Une dizaine bien choisie vaut mieux que cinquante."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 13,
+      "col": 4,
+      "answer": "SEARCH",
+      "clue": "Fonction qui retrouve du code, des tickets ou des dépôts (mot anglais).",
+      "alt": [
+        "`gh ___ repos grid`"
+      ],
+      "fact": "La barre de GitHub accepte des filtres comme `is:open`."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 6,
+      "answer": "SHELL",
+      "clue": "Dans un alias Git, le `!` fait exécuter la suite par ce programme, et non par `git`.",
+      "alt": [
+        "La clé `___:` d'une étape GitHub Actions choisit `bash` ou `pwsh`."
+      ],
+      "fact": "Son nom évoque la coquille qui entoure le noyau du système."
+    },
+    {
+      "number": 24,
+      "dir": "down",
+      "row": 14,
+      "col": 9,
       "answer": "FETCH",
       "clue": "Rapatrier les nouveautés du serveur sans rien fusionner.",
       "alt": [
@@ -196,232 +412,16 @@
       }
     },
     {
-      "number": 29,
-      "dir": "across",
-      "row": 16,
-      "col": 2,
-      "answer": "LOCAL",
-      "clue": "Se dit de la copie sur ton disque, par opposition à celle du serveur.",
-      "alt": [
-        "Se dit d'une branche pas encore poussée : elle n'existe que sur ta machine."
-      ],
-      "fact": "Un commit qui reste là n'est pas sauvegardé ailleurs : un `push` le partage."
-    },
-    {
-      "number": 30,
-      "dir": "across",
-      "row": 18,
-      "col": 6,
-      "answer": "MENTION",
-      "clue": "`@ada` dans un commentaire : ce signe qui envoie une notification à Ada.",
-      "alt": [
-        "Fonctionne aussi pour une équipe : `@organisation/equipe`."
-      ],
-      "fact": "À utiliser avec modération : chaque personne visée reçoit une notification."
-    },
-    {
-      "number": 2,
+      "number": 26,
       "dir": "down",
-      "row": 0,
-      "col": 6,
-      "answer": "TAG",
-      "clue": "Étiquette fixe posée sur un commit, souvent pour une version.",
-      "alt": [
-        "`git ___ v1.4.0` : poser ce nom de version sur le commit courant"
-      ],
-      "fact": "Un tag annoté (-a) garde son auteur, sa date et un message."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 0,
-      "col": 8,
-      "answer": "REVERT",
-      "clue": "Annuler un commit en créant un commit inverse.",
-      "alt": [
-        "`git ___ a1b2c3` : défaire ce commit par un nouveau, sans réécrire l'historique"
-      ],
-      "fact": "C'est la bonne façon d'annuler un commit déjà partagé."
-    },
-    {
-      "number": 4,
-      "dir": "down",
-      "row": 1,
-      "col": 2,
-      "answer": "RESOLVE",
-      "clue": "Bouton qui marque un fil de relecture comme réglé (mot anglais).",
-      "alt": [
-        "`___ conversation` sous un commentaire de PR."
-      ],
-      "fact": "On peut exiger que tout soit réglé avant de fusionner."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 2,
-      "col": 0,
-      "answer": "SETTINGS",
-      "clue": "Onglet des réglages d'un dépôt ou d'un compte (mot anglais).",
-      "alt": [
-        "On y gère les accès, les branches et les secrets."
-      ],
-      "fact": "Sur un dépôt, il faut des droits élevés (administration ou maintenance) pour le voir."
-    },
-    {
-      "number": 6,
-      "dir": "down",
-      "row": 2,
-      "col": 4,
-      "answer": "SHORT",
-      "clue": "`git status --___` : version compacte, deux lettres d'état par fichier.",
-      "alt": [
-        "Mot anglais pour « court », option de `git status`."
-      ],
-      "fact": "`M` y signale un fichier modifié, `??` un fichier non suivi."
-    },
-    {
-      "number": 7,
-      "dir": "down",
-      "row": 2,
+      "row": 15,
       "col": 12,
-      "answer": "VERSIONING",
-      "clue": "Suivre l'évolution d'un fichier en gardant chaque état (mot anglais).",
-      "alt": [
-        "Mot anglais pour ce que fait Git : garder chaque état d'un projet au fil du temps."
-      ],
-      "fact": "Avant Git, on copiait souvent les dossiers : « projet_v2_final »."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 3,
-      "col": 10,
-      "answer": "OPTION",
-      "clue": "Réglage ajouté à une commande, souvent précédé de `--`.",
-      "alt": [
-        "`--all` ou `-m` en sont."
-      ],
-      "fact": "Une option courte s'écrit avec un seul tiret."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 5,
-      "col": 7,
-      "answer": "SESSION",
-      "clue": "Période pendant laquelle tu restes connecté à un service.",
-      "alt": [
-        "On peut fermer les anciennes depuis les réglages de GitHub."
-      ],
-      "fact": "Une session ouverte sur une machine inconnue doit être révoquée."
-    },
-    {
-      "number": 14,
-      "dir": "down",
-      "row": 8,
-      "col": 9,
       "answer": "GREP",
       "clue": "`git ___ TODO` : chercher un texte dans les fichiers suivis.",
       "alt": [
         "Héritée d'Unix : la commande qui cherche un motif dans le contenu des fichiers."
       ],
       "fact": "Elle ignore les fichiers non suivis, comme node_modules."
-    },
-    {
-      "number": 16,
-      "dir": "down",
-      "row": 9,
-      "col": 1,
-      "answer": "EPIC",
-      "clue": "Gros chantier qui regroupe plusieurs tickets liés.",
-      "alt": [
-        "Plus grand qu'une issue, sur GitLab : un ___."
-      ],
-      "fact": "Le terme vient des méthodes agiles."
-    },
-    {
-      "number": 17,
-      "dir": "down",
-      "row": 9,
-      "col": 3,
-      "answer": "REPO",
-      "clue": "Forme courte, très courante, du dossier suivi par Git avec son historique.",
-      "alt": [
-        "`gh ___ clone cli/cli` le copie sur ta machine."
-      ],
-      "fact": "On peut en avoir plusieurs sur la même machine : chacun a son propre historique."
-    },
-    {
-      "number": 18,
-      "dir": "down",
-      "row": 9,
-      "col": 5,
-      "answer": "TREE",
-      "clue": "Working ___ : les fichiers tels que tu les vois et les modifies sur ton disque.",
-      "alt": [
-        "En anglais, « working ___ » : là où tu modifies tes fichiers, à côté de `.git`."
-      ],
-      "fact": "Il ne garde que la version courante : l'historique, lui, est dans `.git`."
-    },
-    {
-      "number": 21,
-      "dir": "down",
-      "row": 12,
-      "col": 2,
-      "answer": "LABEL",
-      "clue": "Étiquette colorée posée sur une PR ou un ticket.",
-      "alt": [
-        "`bug`, `docs` ou `urgent` en sont."
-      ],
-      "fact": "Une dizaine bien choisie vaut mieux que cinquante."
-    },
-    {
-      "number": 22,
-      "dir": "down",
-      "row": 12,
-      "col": 4,
-      "answer": "SEARCH",
-      "clue": "Fonction qui retrouve du code, des tickets ou des dépôts (mot anglais).",
-      "alt": [
-        "`gh ___ repos grid`"
-      ],
-      "fact": "La barre de GitHub accepte des filtres comme `is:open`."
-    },
-    {
-      "number": 23,
-      "dir": "down",
-      "row": 12,
-      "col": 6,
-      "answer": "SHELL",
-      "clue": "Programme qui lit les commandes tapées : bash, zsh, PowerShell.",
-      "alt": [
-        "La clé `___:` choisit celui d'une étape de workflow."
-      ],
-      "fact": "Son nom évoque la coquille qui entoure le noyau du système."
-    },
-    {
-      "number": 24,
-      "dir": "down",
-      "row": 12,
-      "col": 10,
-      "answer": "LINT",
-      "clue": "Vérification automatique du style et des erreurs évidentes du code.",
-      "alt": [
-        "`npm run ___` : contrôle le style du code sans l'exécuter"
-      ],
-      "fact": "Le nom vient d'un outil Unix des années 1970 pour le langage C."
-    },
-    {
-      "number": 28,
-      "dir": "down",
-      "row": 15,
-      "col": 9,
-      "answer": "EDIT",
-      "clue": "Bouton GitHub en forme de crayon : modifier un fichier en ligne.",
-      "alt": [
-        "`gh issue ___ 12` : changer un ticket."
-      ],
-      "fact": "Modifier un fichier sur le site crée directement un commit."
     }
   ]
 }

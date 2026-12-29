@@ -2,7 +2,7 @@
 mot: REVIEW
 titre: "Revue"
 niveau: 1
-voir_aussi: [WASTE, DEVOPS]
+voir_aussi: [WASTE]
 docs:
   - titre: "GitHub Docs – Revue de code"
     url: https://docs.github.com/en/pull-requests

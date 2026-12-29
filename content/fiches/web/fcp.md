@@ -2,7 +2,7 @@
 mot: "FCP"
 titre: "First Contentful Paint"
 niveau: 3
-voir_aussi: [CLS, HINT]
+voir_aussi: [CLS]
 docs:
   - titre: MDN
     url: https://developer.mozilla.org/en-US/docs/Glossary/First_contentful_paint

@@ -40,9 +40,9 @@ test("#497 #633 un niveau plus dur rapporte plus : 25, 50, 75 + 5 par lettre", (
 
 // #633 Partie parfaite de git-1 rejouée avec les règles du jeu (game.ts) : merge final trouvé sur la grille vide,
 // 5 ◆ en main dès le départ et gardés, sans erreur, dans un très bon ordre trouvé par recherche locale (barème b).
-test("#633 partie parfaite de git-1 : 12 566 points dans le meilleur ordre trouvé", () => {
+test("#633 partie parfaite de git-1 : 12 641 points dans le meilleur ordre trouvé", () => {
   const g = grids.find((x) => x.id === "git-1");
-  const order = ["TAG", "LINT", "EPIC", "GREP", "SHELL", "REPO", "MENTION", "SETTINGS", "LABEL", "OPTION", "REVERT", "FETCH", "RESOLVE", "SHORT", "SESSION", "VERSIONING", "TREE", "STAR", "EDIT", "REMOVE", "SEARCH", "BLAME", "STATUS", "SIGNIN", "SSH", "LOCAL", "INVITE", "SECRET", "CLOSES", "HOTFIX", "REOPEN"];
+  const order = ["TAG", "LINT", "HELP", "EPIC", "HOTFIX", "SETTINGS", "OPTION", "LABEL", "REPO", "FETCH", "VERSIONING", "REVERT", "STASHES", "REMOVE", "GITK", "STATUS", "STAR", "SEARCH", "MENTION", "CLOSES", "GREP", "BLAME", "LOCAL", "MASTER", "SHORT", "SPONSOR", "EDIT", "INVITE", "SECRET", "SHELL", "SIGNIN"];
   assert.equal(order.length, g.words.length);
   const placed = placedWords(g);
   const top = SCORE.combo[SCORE.combo.length - 1];
@@ -62,7 +62,7 @@ test("#633 partie parfaite de git-1 : 12 566 points dans le meilleur ordre trouv
     }
   }
   score += tokens * SCORE.tokenLeft;
-  assert.equal(score, 12566);
+  assert.equal(score, 12641);
 });
 
 test("une grille plus grande demande plus de temps et plus de points", () => {

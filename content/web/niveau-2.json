@@ -4,11 +4,7 @@
   "title": "API REST",
   "branch": "feat/api",
   "seed": 16,
-  "mystery": {
-    "answer": "STATELESS",
-    "clue": "Se dit d'un serveur qui ne garde rien entre deux requêtes : chacune est autonome",
-    "fact": "REST impose cette propriété : chaque requête doit contenir toutes les informations nécessaires à son traitement."
-  },
+  "mystery": {"answer": "STATELESS", "clue": "Se dit d'un serveur qui ne garde rien entre deux requêtes : chacune est autonome", "fact": "REST impose cette propriété : chaque requête doit contenir toutes les informations nécessaires à son traitement."},
   "words": [
     {"answer": "OPENAPI", "clue": "Standard de description d'API REST en YAML ou JSON, né du projet Swagger", "alt": ["Document qui décrit routes, paramètres et réponses, lisible par des outils de génération"], "fact": "Avant d'être confié à la Linux Foundation, le standard s'appelait Swagger."},
     {"answer": "MOCK", "clue": "Doublure de test qui imite un service et vérifie les appels qu'il reçoit", "alt": ["Faux service programmé avec des attentes, dont on vérifie ensuite les appels reçus"], "fact": "En tests, un objet qui vérifie les appels reçus se distingue d'un simple objet qui renvoie une valeur fixe."},
@@ -34,7 +30,7 @@
     {"answer": "WSDL", "clue": "Document XML qui décrit les opérations et messages d'un service SOAP", "alt": ["Contrat XML que des outils lisent pour générer le code client"], "fact": "Un outil peut générer un client complet à partir d'un fichier WSDL."},
     {"answer": "CLAIM", "clue": "Information affirmée dans un jeton JWT, comme son sujet (sub) ou son expiration (exp)", "alt": ["Paire nom-valeur de la charge utile d'un jeton signé"], "fact": "Les champs enregistrés comme exp ou iss sont normalisés par la RFC 7519."},
     {"answer": "EXPAND", "clue": "Demander les ressources liées directement dans la réponse, au lieu d'appels séparés", "alt": ["Joindre à la réponse les entités liées, plutôt que de les demander par d'autres appels"], "fact": "Dans OData, un paramètre dédié ramène les entités liées en une seule requête."},
-    {"answer": "UPSERT", "clue": "Insérer une ligne, ou la modifier si elle existe déjà, en une seule opération", "alt": ["Mélange d'Update et d'Insert, parfois exposé via une méthode PUT"], "fact": "PostgreSQL propose INSERT ... ON CONFLICT DO UPDATE pour insérer ou modifier en une requête."},
+    {"answer": "UPSERT", "clue": "Effet d'un `PUT /users/7` : créer la ressource, ou la remplacer si elle existe.", "alt": ["Dans une API, un seul appel pour créer ou mettre à jour, sans doublon (anglais)."], "fact": "PostgreSQL propose INSERT ... ON CONFLICT DO UPDATE pour insérer ou modifier en une requête."},
     {"answer": "CURSOR", "clue": "Jeton opaque qui marque l'emplacement de la page suivante, sans numéro de page", "alt": ["Pagination stable même si des lignes sont ajoutées entre deux requêtes"], "fact": "Une pagination par curseur reste plus stable que l'offset quand les données changent entre deux appels."},
     {"answer": "SAFE", "clue": "Qualifie une méthode HTTP qui ne modifie pas l'état du serveur, comme GET", "alt": ["Propriété des méthodes en lecture seule, qu'on peut rejouer sans risque"], "fact": "Toute méthode sûre est idempotente, mais PUT l'est sans être sûre."},
     {"answer": "NOTICE", "clue": "Avis non bloquant joint à une réponse, comme une annonce de fin de vie d'API", "alt": ["Information qui n'empêche pas le traitement, mais prévient le client"], "fact": "L'en-tête Sunset, défini dans la RFC 8594, annonce la date de retrait d'une ressource."},

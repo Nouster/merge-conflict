@@ -2,7 +2,7 @@
 mot: BUG
 titre: "Bug"
 niveau: 1
-voir_aussi: [DEBUG, ERROR]
+voir_aussi: [ERROR]
 docs:
   - titre: "The jdb Command"
     url: https://docs.oracle.com/en/java/javase/21/docs/specs/man/jdb.html

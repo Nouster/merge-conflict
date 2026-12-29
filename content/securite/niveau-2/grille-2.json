@@ -4,272 +4,40 @@
   "title": "Les injections",
   "branch": "fix/saisie",
   "seed": 1,
-  "mystery": {
-    "answer": "SANITIZE",
-    "clue": "Nettoyer une entrée avant usage : retirer ou neutraliser ce qui est dangereux.",
-    "fact": "On assainit pour un contexte précis : ce qui est sûr en HTML ne l'est pas forcément en SQL."
-  },
+  "mystery": {"answer": "SANITIZE", "clue": "Nettoyer une entrée avant usage : retirer ou neutraliser ce qui est dangereux.", "fact": "On assainit pour un contexte précis : ce qui est sûr en HTML ne l'est pas forcément en SQL."},
   "words": [
-    {
-      "answer": "CONCAT",
-      "clue": "Coller une saisie dans une chaîne SQL : la cause de presque toutes les injections.",
-      "alt": [
-        "`\"... WHERE nom = '\" + nom + \"'\"` : ce qu'il ne faut jamais faire."
-      ],
-      "fact": "Un ORM n'en protège pas si l'on écrit soi-même des requêtes en assemblant des textes."
-    },
-    {
-      "answer": "WAF",
-      "clue": "Pare-feu applicatif qui filtre les requêtes HTTP suspectes devant le site.",
-      "alt": [
-        "Web Application Firewall, en sigle."
-      ],
-      "fact": "Il gagne du temps face à une faille connue, mais ne remplace pas un code correct."
-    },
-    {
-      "answer": "LDAP",
-      "clue": "Annuaire d'entreprise interrogé avec des filtres comme `(uid=*)`, injectable lui aussi.",
-      "alt": [
-        "Protocole d'annuaire dont les filtres de recherche peuvent être détournés."
-      ],
-      "fact": "Un `*` mal échappé dans un filtre peut renvoyer tous les comptes de l'annuaire."
-    },
-    {
-      "answer": "PHARMING",
-      "clue": "Détourner vers un faux site même quand la victime tape la bonne adresse.",
-      "alt": [
-        "Contrairement au phishing, aucun lien piégé : la résolution de noms est faussée."
-      ],
-      "fact": "Il peut passer par le routeur de la maison : un DNS modifié trompe tous les appareils du foyer."
-    },
-    {
-      "answer": "TROJAN",
-      "clue": "Il compte sur la victime pour l'installer, alors que le ver se propage seul.",
-      "alt": [
-        "Malveillant déguisé en logiciel légitime, sans se répliquer."
-      ],
-      "fact": "Dans la légende grecque, ce sont les Troyens eux-mêmes qui font entrer le cheval dans la ville."
-    },
-    {
-      "answer": "TIMEOUT",
-      "clue": "Fin de session déclenchée par le temps, sans action de l'utilisateur.",
-      "alt": [
-        "Session ___ : la durée d'inactivité au-delà de laquelle il faut se reconnecter."
-      ],
-      "fact": "Il en faut souvent deux : un pour l'inactivité et un autre, absolu, même si l'on reste actif."
-    },
-    {
-      "answer": "LOCKOUT",
-      "clue": "Account ___ : compte bloqué après trop d'échecs de connexion.",
-      "alt": [
-        "Blocage d'un compte, plus brutal qu'un simple ralentissement des essais."
-      ],
-      "fact": "Mal réglé, il devient une arme : un attaquant bloque exprès les comptes des autres."
-    },
-    {
-      "answer": "MIME",
-      "clue": "Type ___ : annonce la nature d'un contenu, comme `image/png`.",
-      "alt": [
-        "Le type que `nosniff` interdit au navigateur de deviner."
-      ],
-      "fact": "Le sigle signifie Multipurpose Internet Mail Extensions : il vient du courrier électronique."
-    },
-    {
-      "answer": "CNIL",
-      "clue": "Sigle du gendarme français des données, à distinguer de l'ANSSI, chargée des attaques.",
-      "alt": [
-        "En France, c'est à elle qu'on signale une violation de données personnelles."
-      ],
-      "fact": "Elle est née en 1978, quarante ans avant le RGPD, après le scandale du fichier SAFARI."
-    },
-    {
-      "answer": "SHA",
-      "clue": "Sigle de « Secure Hash Algorithm », la famille standard d'empreintes.",
-      "alt": [
-        "`___-3` repose sur une construction nommée Keccak, choisie par concours."
-      ],
-      "fact": "Git identifie historiquement chaque commit par une empreinte SHA-1."
-    },
-    {
-      "answer": "ZERODAY",
-      "clue": "Faille exploitée avant que l'éditeur ait un correctif, et non faute de mise à jour.",
-      "alt": [
-        "Les défenseurs n'ont eu aucun délai pour la corriger avant son exploitation."
-      ],
-      "fact": "Certaines failles de ce genre visant les téléphones se revendent plus d'un million de dollars."
-    },
-    {
-      "answer": "ECB",
-      "clue": "Mode sans vecteur initial, qui laisse voir les motifs du message clair.",
-      "alt": [
-        "Sigle du mode le plus naïf : chaque bloc est chiffré isolément."
-      ],
-      "fact": "L'image d'un manchot chiffrée avec ce mode reste parfaitement reconnaissable."
-    },
-    {
-      "answer": "MITM",
-      "clue": "Sigle : l'attaquant s'intercale entre les deux parties et peut modifier les échanges.",
-      "alt": [
-        "Sigle anglais de « l'homme du milieu »."
-      ],
-      "fact": "Sur un Wi-Fi public, TLS avec certificat vérifié bloque ce scénario, sauf si l'on ignore l'alerte."
-    },
-    {
-      "answer": "DNS",
-      "clue": "Il traduit un nom de domaine en adresse IP : l'annuaire d'Internet.",
-      "alt": [
-        "Sigle du service visé quand on empoisonne un cache de résolution."
-      ],
-      "fact": "Par défaut, ses requêtes circulent en clair : DoH et DoT servent à les chiffrer."
-    },
-    {
-      "answer": "TOKEN",
-      "clue": "Il est émis après la preuve d'identité, et évite de renvoyer le mot de passe.",
-      "alt": [
-        "Ce qui suit `Authorization: Bearer`."
-      ],
-      "fact": "« Bearer » veut dire porteur : quiconque le détient peut s'en servir, comme un billet de banque."
-    },
-    {
-      "answer": "GCM",
-      "clue": "Mode authentifié à compteur de Galois : le choix courant avec AES, loin devant CBC.",
-      "alt": [
-        "Sigle final de `AES/___/NoPadding`."
-      ],
-      "fact": "Réutiliser son vecteur initial avec la même clé peut permettre de forger des messages."
-    },
-    {
-      "answer": "CERT",
-      "clue": "Fichier signé par une autorité : il lie une clé publique à un nom de domaine.",
-      "alt": [
-        "`openssl x509` permet d'en lire les dates et le sujet."
-      ],
-      "fact": "Ceux de Let's Encrypt ne vivent que quelques mois au plus : le renouvellement doit être automatisé."
-    },
-    {
-      "answer": "RSA",
-      "clue": "Sigle asymétrique fondé sur la factorisation, à l'inverse d'ECC sur les courbes.",
-      "alt": [
-        "`ssh-keygen -t ___ -b 4096`"
-      ],
-      "fact": "Un ordinateur quantique assez puissant le casserait avec l'algorithme de Shor."
-    },
-    {
-      "answer": "SUBJECT",
-      "clue": "Celui qui demande l'accès (personne ou service), face à l'objet demandé.",
-      "alt": [
-        "En anglais, le `sub` d'un jeton est l'abréviation de ce mot."
-      ],
-      "fact": "Le sujet n'est pas forcément un humain : un service ou un script en est un aussi."
-    },
-    {
-      "answer": "PAYLOAD",
-      "clue": "Partie utile d'une attaque : ce qui agit une fois la faille atteinte.",
-      "alt": [
-        "`<script>alert(1)</script>` dans un champ de test XSS en est un."
-      ],
-      "fact": "La deuxième partie d'un JWT porte aussi ce nom, et elle est lisible par tous."
-    },
-    {
-      "answer": "UPLOAD",
-      "clue": "Envoi d'un fichier vers le serveur : extension et contenu sont à contrôler.",
-      "alt": [
-        "File ___ : formulaire risqué si un `.php` peut être exécuté ensuite."
-      ],
-      "fact": "L'en-tête `Content-Type` du fichier envoyé est choisi par le client : il ne prouve rien."
-    },
-    {
-      "answer": "DOWNLOAD",
-      "clue": "Transfert du serveur vers ta machine : vérifie sa source et son empreinte.",
-      "alt": [
-        "Drive-by ___ : un fichier arrive rien qu'en visitant une page piégée."
-      ],
-      "fact": "Beaucoup de projets publient une empreinte SHA-256 à côté du fichier pour détecter toute altération."
-    },
-    {
-      "answer": "QUERY",
-      "clue": "Requête adressée à une base ; en la concaténant, on ouvre la porte à l'injection.",
-      "alt": [
-        "`SELECT * FROM users` en est une."
-      ],
-      "fact": "Le « Q » de SQL vient précisément de ce mot : Structured Query Language."
-    },
-    {
-      "answer": "REUSE",
-      "clue": "Password ___ : le même secret sur plusieurs sites, carburant du credential stuffing.",
-      "alt": [
-        "Verbe anglais : resservir un identifiant ou une clé déjà utilisé."
-      ],
-      "fact": "Une fuite chez un petit forum peut ainsi ouvrir une boîte mail, puis tous les comptes qui en dépendent."
-    },
-    {
-      "answer": "DAC",
-      "clue": "Modèle où le propriétaire d'un objet choisit qui y accède, à l'inverse de MAC.",
-      "alt": [
-        "Sigle anglais du contrôle d'accès discrétionnaire, comme `chmod`."
-      ],
-      "fact": "Un programme lancé par vous hérite de vos droits : un malveillant peut donc partager vos fichiers."
-    },
-    {
-      "answer": "AUTHZ",
-      "clue": "Abréviation de l'étape « as-tu le droit ? », après « qui es-tu ? ».",
-      "alt": [
-        "Son échec donne un 403, pas un 401."
-      ],
-      "fact": "Le contrôle d'accès défaillant occupe la première place du Top 10 OWASP 2021.",
-      "confusion": {
-        "with": "AUTHENTICATE",
-        "hint": "Ici, on sait déjà qui tu es : on vérifie ce que tu as le droit de faire."
-      }
-    },
-    {
-      "answer": "ISSUER",
-      "clue": "Champ `iss` d'un jeton : qui l'a émis, et non à qui il est destiné.",
-      "alt": [
-        "Autorité de certification inscrite comme émettrice d'un certificat."
-      ],
-      "fact": "Une API doit comparer ce champ à une valeur attendue avant de faire confiance à la signature."
-    },
-    {
-      "answer": "CIPHER",
-      "clue": "Algorithme de chiffrement : réversible avec la clé, contrairement au hachage.",
-      "alt": [
-        "`___.getInstance(...)` en Java."
-      ],
-      "fact": "Le mot vient de l'arabe « sifr », qui a aussi donné « chiffre » et « zéro »."
-    },
-    {
-      "answer": "PADDING",
-      "clue": "Remplissage qui porte un message à la taille d'un bloc, avant chiffrement.",
-      "alt": [
-        "___ oracle : une erreur trop bavarde aide à déchiffrer un message CBC."
-      ],
-      "fact": "Un message dont la taille tombe juste reçoit quand même un bloc entier de remplissage."
-    },
-    {
-      "answer": "GRANT",
-      "clue": "Ordre SQL qui accorde un droit, l'inverse de `REVOKE`.",
-      "alt": [
-        "`___ SELECT ON factures TO lecteur;`"
-      ],
-      "fact": "Avec `WITH GRANT OPTION`, le bénéficiaire peut à son tour transmettre le droit."
-    },
-    {
-      "answer": "SMUGGLING",
-      "clue": "Request ___ : deux serveurs découpent différemment une même requête HTTP.",
-      "alt": [
-        "Contrebande de requêtes, née d'un désaccord entre proxy et serveur."
-      ],
-      "fact": "Le conflit classique oppose `Content-Length` et `Transfer-Encoding`."
-    },
-    {
-      "answer": "POISONING",
-      "clue": "Cache ___ : faire stocker une réponse piégée, servie ensuite à d'autres.",
-      "alt": [
-        "DNS ___ : glisser une fausse adresse dans la mémoire d'un résolveur."
-      ],
-      "fact": "En 2008, Dan Kaminsky a montré une faille DNS de ce type qui a mobilisé tout Internet."
-    }
+    {"answer": "CONCAT", "clue": "Coller une saisie dans une chaîne SQL : la cause de presque toutes les injections.", "alt": ["`\"... WHERE nom = '\" + nom + \"'\"` : ce qu'il ne faut jamais faire."], "fact": "Un ORM n'en protège pas si l'on écrit soi-même des requêtes en assemblant des textes."},
+    {"answer": "WAF", "clue": "Pare-feu applicatif qui filtre les requêtes HTTP suspectes devant le site.", "alt": ["Web Application Firewall, en sigle."], "fact": "Il gagne du temps face à une faille connue, mais ne remplace pas un code correct."},
+    {"answer": "LDAP", "clue": "Annuaire d'entreprise interrogé avec des filtres comme `(uid=*)`, injectable lui aussi.", "alt": ["Protocole d'annuaire dont les filtres de recherche peuvent être détournés."], "fact": "Un `*` mal échappé dans un filtre peut renvoyer tous les comptes de l'annuaire."},
+    {"answer": "PHARMING", "clue": "Détourner vers un faux site même quand la victime tape la bonne adresse.", "alt": ["Contrairement au phishing, aucun lien piégé : la résolution de noms est faussée."], "fact": "Il peut passer par le routeur de la maison : un DNS modifié trompe tous les appareils du foyer."},
+    {"answer": "TROJAN", "clue": "Il compte sur la victime pour l'installer, alors que le ver se propage seul.", "alt": ["Malveillant déguisé en logiciel légitime, sans se répliquer."], "fact": "Dans la légende grecque, ce sont les Troyens eux-mêmes qui font entrer le cheval dans la ville."},
+    {"answer": "TIMEOUT", "clue": "Fin de session déclenchée par le temps, sans action de l'utilisateur.", "alt": ["Session ___ : la durée d'inactivité au-delà de laquelle il faut se reconnecter."], "fact": "Il en faut souvent deux : un pour l'inactivité et un autre, absolu, même si l'on reste actif."},
+    {"answer": "LOCKOUT", "clue": "Account ___ : compte bloqué après trop d'échecs de connexion.", "alt": ["Blocage d'un compte, plus brutal qu'un simple ralentissement des essais."], "fact": "Mal réglé, il devient une arme : un attaquant bloque exprès les comptes des autres."},
+    {"answer": "MIME", "clue": "`X-Content-Type-Options: nosniff` interdit de deviner un autre type ___ que l'annoncé.", "alt": ["« ___ sniffing » : un faux `.jpg` interprété comme une page piégée."], "fact": "Le sigle signifie Multipurpose Internet Mail Extensions : il vient du courrier électronique."},
+    {"answer": "CNIL", "clue": "Sigle du gendarme français des données, à distinguer de l'ANSSI, chargée des attaques.", "alt": ["En France, c'est à elle qu'on signale une violation de données personnelles."], "fact": "Elle est née en 1978, quarante ans avant le RGPD, après le scandale du fichier SAFARI."},
+    {"answer": "SHA", "clue": "Sigle de « Secure Hash Algorithm », la famille standard d'empreintes.", "alt": ["`___-3` repose sur une construction nommée Keccak, choisie par concours."], "fact": "Git identifie historiquement chaque commit par une empreinte SHA-1."},
+    {"answer": "ZERODAY", "clue": "Faille exploitée avant que l'éditeur ait un correctif, et non faute de mise à jour.", "alt": ["Les défenseurs n'ont eu aucun délai pour la corriger avant son exploitation."], "fact": "Certaines failles de ce genre visant les téléphones se revendent plus d'un million de dollars."},
+    {"answer": "ECB", "clue": "Mode sans vecteur initial, qui laisse voir les motifs du message clair.", "alt": ["Sigle du mode le plus naïf : chaque bloc est chiffré isolément."], "fact": "L'image d'un manchot chiffrée avec ce mode reste parfaitement reconnaissable."},
+    {"answer": "MITM", "clue": "Sigle : l'attaquant s'intercale entre les deux parties et peut modifier les échanges.", "alt": ["Sigle anglais de « l'homme du milieu »."], "fact": "Sur un Wi-Fi public, TLS avec certificat vérifié bloque ce scénario, sauf si l'on ignore l'alerte."},
+    {"answer": "DNS", "clue": "Son empoisonnement mène à un faux serveur, même avec la bonne adresse tapée.", "alt": ["`___SEC` signe les réponses pour empêcher qu'on les falsifie."], "fact": "Par défaut, ses requêtes circulent en clair : DoH et DoT servent à les chiffrer."},
+    {"answer": "TOKEN", "clue": "Il est émis après la preuve d'identité, et évite de renvoyer le mot de passe.", "alt": ["Ce qui suit `Authorization: Bearer`."], "fact": "« Bearer » veut dire porteur : quiconque le détient peut s'en servir, comme un billet de banque."},
+    {"answer": "GCM", "clue": "Mode authentifié à compteur de Galois : le choix courant avec AES, loin devant CBC.", "alt": ["Sigle final de `AES/___/NoPadding`."], "fact": "Réutiliser son vecteur initial avec la même clé peut permettre de forger des messages."},
+    {"answer": "CERT", "clue": "Fichier signé par une autorité : il lie une clé publique à un nom de domaine.", "alt": ["`openssl x509` permet d'en lire les dates et le sujet."], "fact": "Ceux de Let's Encrypt ne vivent que quelques mois au plus : le renouvellement doit être automatisé."},
+    {"answer": "RSA", "clue": "Sigle asymétrique fondé sur la factorisation, à l'inverse d'ECC sur les courbes.", "alt": ["`ssh-keygen -t ___ -b 4096`"], "fact": "Un ordinateur quantique assez puissant le casserait avec l'algorithme de Shor."},
+    {"answer": "SUBJECT", "clue": "Celui qui demande l'accès (personne ou service), face à l'objet demandé.", "alt": ["En anglais, le `sub` d'un jeton est l'abréviation de ce mot."], "fact": "Le sujet n'est pas forcément un humain : un service ou un script en est un aussi."},
+    {"answer": "PAYLOAD", "clue": "Partie utile d'une attaque : ce qui agit une fois la faille atteinte.", "alt": ["`<script>alert(1)</script>` dans un champ de test XSS en est un."], "fact": "La deuxième partie d'un JWT porte aussi ce nom, et elle est lisible par tous."},
+    {"answer": "UPLOAD", "clue": "Envoi d'un fichier vers le serveur : extension et contenu sont à contrôler.", "alt": ["File ___ : formulaire risqué si un `.php` peut être exécuté ensuite."], "fact": "L'en-tête `Content-Type` du fichier envoyé est choisi par le client : il ne prouve rien."},
+    {"answer": "DOWNLOAD", "clue": "Transfert du serveur vers ta machine : vérifie sa source et son empreinte.", "alt": ["Drive-by ___ : un fichier arrive rien qu'en visitant une page piégée."], "fact": "Beaucoup de projets publient une empreinte SHA-256 à côté du fichier pour détecter toute altération."},
+    {"answer": "QUERY", "clue": "Requête adressée à une base ; en la concaténant, on ouvre la porte à l'injection.", "alt": ["`SELECT * FROM users` en est une."], "fact": "Le « Q » de SQL vient précisément de ce mot : Structured Query Language."},
+    {"answer": "REUSE", "clue": "Password ___ : le même secret sur plusieurs sites, carburant du credential stuffing.", "alt": ["Verbe anglais : resservir un identifiant ou une clé déjà utilisé."], "fact": "Une fuite chez un petit forum peut ainsi ouvrir une boîte mail, puis tous les comptes qui en dépendent."},
+    {"answer": "DAC", "clue": "Modèle où le propriétaire d'un objet choisit qui y accède, à l'inverse de MAC.", "alt": ["Sigle anglais du contrôle d'accès discrétionnaire, comme `chmod`."], "fact": "Un programme lancé par vous hérite de vos droits : un malveillant peut donc partager vos fichiers."},
+    {"answer": "AUTHZ", "clue": "Abréviation de l'étape « as-tu le droit ? », après « qui es-tu ? ».", "alt": ["Son échec donne un 403, pas un 401."], "fact": "Le contrôle d'accès défaillant occupe la première place du Top 10 OWASP 2021.", "confusion": {"with": "AUTHENTICATE", "hint": "Ici, on sait déjà qui tu es : on vérifie ce que tu as le droit de faire."}},
+    {"answer": "ISSUER", "clue": "Champ `iss` d'un jeton : qui l'a émis, et non à qui il est destiné.", "alt": ["Autorité de certification inscrite comme émettrice d'un certificat."], "fact": "Une API doit comparer ce champ à une valeur attendue avant de faire confiance à la signature."},
+    {"answer": "CIPHER", "clue": "Algorithme de chiffrement : réversible avec la clé, contrairement au hachage.", "alt": ["`___.getInstance(...)` en Java."], "fact": "Le mot vient de l'arabe « sifr », qui a aussi donné « chiffre » et « zéro »."},
+    {"answer": "PADDING", "clue": "Remplissage qui porte un message à la taille d'un bloc, avant chiffrement.", "alt": ["___ oracle : une erreur trop bavarde aide à déchiffrer un message CBC."], "fact": "Un message dont la taille tombe juste reçoit quand même un bloc entier de remplissage."},
+    {"answer": "GRANT", "clue": "Ordre SQL qui accorde un droit, l'inverse de `REVOKE`.", "alt": ["`___ SELECT ON factures TO lecteur;`"], "fact": "Avec `WITH GRANT OPTION`, le bénéficiaire peut à son tour transmettre le droit."},
+    {"answer": "SMUGGLING", "clue": "Request ___ : deux serveurs découpent différemment une même requête HTTP.", "alt": ["Contrebande de requêtes, née d'un désaccord entre proxy et serveur."], "fact": "Le conflit classique oppose `Content-Length` et `Transfer-Encoding`."},
+    {"answer": "POISONING", "clue": "Cache ___ : faire stocker une réponse piégée, servie ensuite à d'autres.", "alt": ["DNS ___ : glisser une fausse adresse dans la mémoire d'un résolveur."], "fact": "En 2008, Dan Kaminsky a montré une faille DNS de ce type qui a mobilisé tout Internet."}
   ],
   "layout": [
     "0 9 down PHARMING",

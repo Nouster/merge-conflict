@@ -1,7 +1,7 @@
 ---
 mot: MINIFY
 titre: "Minification"
-niveau: 1
+niveau: 3
 voir_aussi: [MODULE, PHASE, SNAPSHOT]
 docs:
   - titre: "MDN – Minification"

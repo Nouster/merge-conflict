@@ -2,7 +2,7 @@
 mot: "BACKPORT"
 titre: "Rétroportage"
 niveau: 3
-voir_aussi: [CHERRYPICK, RANGEDIFF]
+voir_aussi: [CHERRYPICK]
 docs:
   - titre: "Documentation Git – Rétroportage"
     url: https://git-scm.com/docs/git-cherry-pick

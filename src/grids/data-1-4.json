@@ -90,9 +90,9 @@
       "row": 3,
       "col": 0,
       "answer": "DEGREE",
-      "clue": "Plus grande puissance d'un polynôme (en anglais)",
+      "clue": "Puissance maximale des variables polynomiales ajoutées à un modèle (en anglais).",
       "alt": [
-        "`PolynomialFeatures(___=3)` ajoute carrés et cubes"
+        "`SVC(kernel='poly', ___=3)` règle la puissance du noyau polynomial."
       ],
       "fact": "Monter trop haut fait coller la courbe aux points connus, puis partir dans le décor juste après le dernier."
     },

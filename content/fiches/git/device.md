@@ -2,7 +2,7 @@
 mot: "DEVICE"
 titre: "Flux « device »"
 niveau: 3
-voir_aussi: [OAUTH, GLAB]
+voir_aussi: [GLAB]
 docs:
   - titre: "Documentation GitHub – Flux « device »"
     url: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps

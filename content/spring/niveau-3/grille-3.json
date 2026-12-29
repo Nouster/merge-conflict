@@ -4,268 +4,40 @@
   "title": "Asynchrone et réactif",
   "branch": "perf/attente",
   "seed": 9,
-  "mystery": {
-    "answer": "REACTIVE",
-    "clue": "Style non bloquant, fondé sur des flux de données et la contre-pression.",
-    "fact": "Le Reactive Manifesto date de 2014 ; Project Reactor a donné Mono et Flux à Spring."
-  },
+  "mystery": {"answer": "REACTIVE", "clue": "Style non bloquant de Spring WebFlux : `Mono`, `Flux` et contre-pression.", "fact": "Le Reactive Manifesto date de 2014 ; Project Reactor a donné Mono et Flux à Spring."},
   "words": [
-    {
-      "answer": "THREADLOCAL",
-      "clue": "Chaque fil d'exécution garde sa copie : `static final ___<Contexte> CTX`",
-      "alt": [
-        "Variable statique qui garde le contexte d'une requête, séparé pour chaque fil"
-      ],
-      "fact": "Spring s'appuie sur ce mécanisme pour garder le contexte de sécurité de chaque requête."
-    },
-    {
-      "answer": "KAFKA",
-      "clue": "Plateforme de flux d'événements : `spring.___.bootstrap-servers=localhost:9092`",
-      "alt": [
-        "Journal distribué d'événements, que les consommateurs relisent à leur rythme"
-      ],
-      "fact": "Les messages y restent stockés pendant une durée configurable, même après lecture."
-    },
-    {
-      "answer": "SINK",
-      "clue": "Ton flux reste vide tant que personne n'appelle `tryEmitNext` sur cet objet",
-      "alt": [
-        "Point d'entrée de Reactor pour pousser des valeurs à la main dans un flux"
-      ],
-      "fact": "On s'en sert surtout pour relier du code impératif à un flux Reactor."
-    },
-    {
-      "answer": "ONNEXT",
-      "clue": "Méthode du Subscriber, appelée à chaque élément : `public void ___(String v) { }`",
-      "alt": [
-        "Méthode du Subscriber appelée à chaque élément, avant la fin ou l'erreur du flux"
-      ],
-      "fact": "Une fois onComplete ou onError appelé, le Subscriber ne reçoit plus d'élément."
-    },
-    {
-      "answer": "DERIVED",
-      "clue": "Adjectif anglais de la requête que Spring Data tire du nom `findByEmail`",
-      "alt": [
-        "Requête qu'on n'écrit pas en SQL : Spring la déduit du nom de la méthode"
-      ],
-      "fact": "Spring Data analyse le nom de la méthode pour en déduire la clause WHERE."
-    },
-    {
-      "answer": "RELATION",
-      "clue": "Lien entre deux entités : `@OneToMany`, `@ManyToOne`, `@ManyToMany`.",
-      "alt": [
-        "Un chat a un propriétaire, un propriétaire a plusieurs chats."
-      ],
-      "fact": "Une relation bidirectionnelle a un côté propriétaire, qui porte la clé étrangère."
-    },
-    {
-      "answer": "TAKE",
-      "clue": "`flux.___(3)` ne garde que les 3 premiers éléments d'un flux Reactor",
-      "alt": [
-        "Opérateur Reactor qui limite un flux à ses n premiers éléments, puis termine"
-      ],
-      "fact": "Après le dernier élément demandé, l'opérateur annule la souscription à la source."
-    },
-    {
-      "answer": "CDS",
-      "clue": "Archive de classes JVM pour démarrer plus vite, via `-XX:ArchiveClassesAtExit=app.jsa`",
-      "alt": [
-        "Mécanisme de la JVM qui précharge les classes depuis un fichier `.jsa`"
-      ],
-      "fact": "Le démarrage d'une application Spring Boot passe beaucoup de temps à charger des classes."
-    },
-    {
-      "answer": "MIN",
-      "clue": "Préfixe du nom d'un tas dont la racine est la plus petite valeur",
-      "alt": [
-        "Ordre d'une file de priorité dont la tête est la plus petite valeur"
-      ],
-      "fact": "Un tas de priorité est souvent implémenté avec un simple tableau."
-    },
-    {
-      "answer": "HEAP",
-      "clue": "Zone de la JVM où vivent les objets : `OutOfMemoryError: Java ___ space`",
-      "alt": [
-        "Zone mémoire partagée par tous les threads, où sont créés les objets"
-      ],
-      "fact": "Sa taille maximale se règle avec l'option -Xmx de la JVM."
-    },
-    {
-      "answer": "PREFIXES",
-      "clue": "Débuts communs des clés regroupées par `@ConfigurationProperties`",
-      "alt": [
-        "Chaînes fixes placées devant les clés d'un bloc de configuration, comme `app.mail`"
-      ],
-      "fact": "Avec `@ConfigurationProperties(\"app.mail\")`, la clé app.mail.host devient un champ."
-    },
-    {
-      "answer": "CRON",
-      "clue": "Expression qui planifie une tâche : `@Scheduled(___ = \"0 0 8 * * MON\")`",
-      "alt": [
-        "Format de planification à champs (secondes, minutes, heures...) pour un job"
-      ],
-      "fact": "Dans Spring, le premier champ d'une expression de planification désigne les secondes."
-    },
-    {
-      "answer": "ELASTIC",
-      "clue": "Moteur de recherche plein texte distribué, couplé à Kibana : `___search`",
-      "alt": [
-        "Ce moteur indexe des documents JSON ; son nom complet finit par « search »"
-      ],
-      "fact": "Les données y sont rangées dans des index, eux-mêmes découpés en shards."
-    },
-    {
-      "answer": "NEVER",
-      "clue": "`@Transactional(propagation = Propagation.___)` : erreur si une transaction est ouverte",
-      "alt": [
-        "Mode de propagation qui exige qu'aucune transaction ne soit en cours"
-      ],
-      "fact": "La propagation décide si une méthode rejoint une transaction existante ou non."
-    },
-    {
-      "answer": "VAULT",
-      "clue": "Coffre-fort de secrets : `spring.cloud.___.uri=https://localhost:8200`",
-      "alt": [
-        "Service qui range mots de passe et jetons, chiffrés et protégés par des droits"
-      ],
-      "fact": "Un secret ne devrait jamais figurer en clair dans le dépôt Git d'un projet."
-    },
-    {
-      "answer": "BATCH",
-      "clue": "Regrouper plusieurs insertions en un seul aller-retour vers la base.",
-      "alt": [
-        "`saveAll(liste)` avec une taille de groupe réglée : moins d'allers-retours."
-      ],
-      "fact": "Avec une clé auto-incrémentée, Hibernate désactive ce groupement des insertions."
-    },
-    {
-      "answer": "HINT",
-      "clue": "Indice d'optimisation passé à l'ORM : Hibernate peut l'ignorer, sans obligation",
-      "alt": [
-        "Suggestion transmise au fournisseur JPA pour guider sa requête, sans garantie"
-      ],
-      "fact": "Dans Hibernate, un indice de requête reste un conseil que l'ORM peut ignorer."
-    },
-    {
-      "answer": "REDIS",
-      "clue": "Base clé-valeur en mémoire : `spring.data.___.host=localhost`",
-      "alt": [
-        "Magasin clé-valeur en mémoire, souvent utilisé comme cache partagé"
-      ],
-      "fact": "Il peut aussi conserver ses données sur disque, sans être une base relationnelle."
-    },
-    {
-      "answer": "POSTGRES",
-      "clue": "Base relationnelle libre : `image: ___:16` dans un docker-compose.yml",
-      "alt": [
-        "Base de données relationnelle libre, très utilisée avec Spring Data JPA"
-      ],
-      "fact": "Elle prend en charge le type JSONB, pratique pour des documents semi-structurés."
-    },
-    {
-      "answer": "PAGEABLE",
-      "clue": "Paramètre de pagination d'un repository : `Page<User> findAll(___ p);`",
-      "alt": [
-        "Objet Spring Data qui décrit la page demandée : numéro, taille et tri"
-      ],
-      "fact": "Un objet Page contient les éléments demandés et le nombre total de pages."
-    },
-    {
-      "answer": "PHANTOM",
-      "clue": "Ta transaction recompte les lignes, et une nouvelle apparaît entre les deux",
-      "alt": [
-        "Anomalie d'isolation : une requête voit de nouvelles lignes ajoutées ailleurs"
-      ],
-      "fact": "Le niveau SERIALIZABLE protège de cette anomalie, au prix de plus de verrous."
-    },
-    {
-      "answer": "EXECUTOR",
-      "clue": "`ThreadPoolTask___` : réserve de threads des méthodes `@Async`.",
-      "alt": [
-        "Bean `Task___` à déclarer pour régler la taille du pool des tâches asynchrones."
-      ],
-      "fact": "Sans réglage, la file de ce pool par défaut n'a pas de limite."
-    },
-    {
-      "answer": "GROUPID",
-      "clue": "Identifiant de l'organisation dans un projet Maven, écrit comme un nom de domaine inversé.",
-      "alt": [
-        "`com.exemple` dans le `pom.xml` : il dit qui publie le projet."
-      ],
-      "fact": "Par convention, il sert aussi de paquet Java racine, d'où sa forme `com.exemple`."
-    },
-    {
-      "answer": "EXTENDS",
-      "clue": "Mot-clé d'héritage : `interface UserRepo ___ JpaRepository<User, Long> {}`",
-      "alt": [
-        "Mot-clé qui fait hériter une classe ou une interface d'une classe parente"
-      ],
-      "fact": "Une classe Java ne peut hériter que d'une seule classe, mais implémenter plusieurs interfaces."
-    },
-    {
-      "answer": "GATEWAY",
-      "clue": "Passerelle qui route les requêtes : `spring.cloud.___.server.webflux.routes[0].id=users`",
-      "alt": [
-        "Point d'entrée unique qui redirige chaque requête vers le bon microservice"
-      ],
-      "fact": "Elle est construite sur WebFlux, la pile réactive de Spring."
-    },
-    {
-      "answer": "OUTAGE",
-      "clue": "Interruption totale d'un service : ton appel échoue avec `ConnectException`",
-      "alt": [
-        "Interruption complète d'un service ou d'une dépendance, que le système doit encaisser"
-      ],
-      "fact": "Un disjoncteur (circuit breaker) évite de rappeler inutilement un service en panne."
-    },
-    {
-      "answer": "METER",
-      "clue": "Type commun aux compteurs, jauges et timers, rangés dans un `___Registry`",
-      "alt": [
-        "Instrument de mesure qui compte, chronomètre ou suit une valeur dans un registre"
-      ],
-      "fact": "Les métriques Spring Boot sont exposées via Actuator, puis lues par Prometheus."
-    },
-    {
-      "answer": "ENABLE",
-      "clue": "Annotations qui activent une option globale : `@___Async` et `@___Scheduling`",
-      "alt": [
-        "Interrupteur d'une fonctionnalité globale, posé sur la classe de configuration"
-      ],
-      "fact": "Sans cette activation sur la configuration, la fonctionnalité reste désactivée."
-    },
-    {
-      "answer": "DRAIN",
-      "clue": "Avant l'arrêt, il faut « vidanger » les requêtes en cours : quel mot anglais ?",
-      "alt": [
-        "Laisser finir les traitements en cours avant de fermer, sans en accepter de nouveaux"
-      ],
-      "fact": "Depuis Spring Boot 3.4, l'arrêt progressif (`server.shutdown=graceful`) est activé par défaut."
-    },
-    {
-      "answer": "TOPIC",
-      "clue": "Canal nommé : `@KafkaListener(___s = \"commandes\")` écoute ce canal",
-      "alt": [
-        "Canal dans lequel les producteurs publient et où les abonnés lisent"
-      ],
-      "fact": "Dans Kafka, chaque canal est découpé en partitions pour le parallélisme."
-    },
-    {
-      "answer": "OFFSET",
-      "clue": "Ton consommateur relit tout le journal depuis le début après chaque redémarrage",
-      "alt": [
-        "Numéro de position d'un message dans une partition, en partant de zéro"
-      ],
-      "fact": "Le consommateur enregistre sa position pour reprendre là où il s'était arrêté."
-    },
-    {
-      "answer": "AUDIT",
-      "clue": "Tu veux savoir qui a modifié une ligne et quand, sans coder le suivi à la main",
-      "alt": [
-        "Enregistrement automatique de la date et de l'auteur d'une création ou modification"
-      ],
-      "fact": "Spring Data remplit ces champs automatiquement à chaque sauvegarde."
-    }
+    {"answer": "THREADLOCAL", "clue": "Chaque fil d'exécution garde sa copie : `static final ___<Contexte> CTX`", "alt": ["Variable statique qui garde le contexte d'une requête, séparé pour chaque fil"], "fact": "Spring s'appuie sur ce mécanisme pour garder le contexte de sécurité de chaque requête."},
+    {"answer": "KAFKA", "clue": "Plateforme de flux d'événements : `spring.___.bootstrap-servers=localhost:9092`", "alt": ["Journal distribué d'événements, que les consommateurs relisent à leur rythme"], "fact": "Les messages y restent stockés pendant une durée configurable, même après lecture."},
+    {"answer": "SINK", "clue": "Ton flux reste vide tant que personne n'appelle `tryEmitNext` sur cet objet", "alt": ["Point d'entrée de Reactor pour pousser des valeurs à la main dans un flux"], "fact": "On s'en sert surtout pour relier du code impératif à un flux Reactor."},
+    {"answer": "ONNEXT", "clue": "Méthode du Subscriber, appelée à chaque élément : `public void ___(String v) { }`", "alt": ["Méthode du Subscriber appelée à chaque élément, avant la fin ou l'erreur du flux"], "fact": "Une fois onComplete ou onError appelé, le Subscriber ne reçoit plus d'élément."},
+    {"answer": "DERIVED", "clue": "Adjectif anglais de la requête que Spring Data tire du nom `findByEmail`", "alt": ["Requête qu'on n'écrit pas en SQL : Spring la déduit du nom de la méthode"], "fact": "Spring Data analyse le nom de la méthode pour en déduire la clause WHERE."},
+    {"answer": "RELATION", "clue": "Lien entre deux entités : `@OneToMany`, `@ManyToOne`, `@ManyToMany`.", "alt": ["Un chat a un propriétaire, un propriétaire a plusieurs chats."], "fact": "Une relation bidirectionnelle a un côté propriétaire, qui porte la clé étrangère."},
+    {"answer": "TAKE", "clue": "`flux.___(3)` ne garde que les 3 premiers éléments d'un flux Reactor", "alt": ["Opérateur Reactor qui limite un flux à ses n premiers éléments, puis termine"], "fact": "Après le dernier élément demandé, l'opérateur annule la souscription à la source."},
+    {"answer": "CDS", "clue": "Archive de classes JVM pour démarrer plus vite, via `-XX:ArchiveClassesAtExit=app.jsa`", "alt": ["Mécanisme de la JVM qui précharge les classes depuis un fichier `.jsa`"], "fact": "Le démarrage d'une application Spring Boot passe beaucoup de temps à charger des classes."},
+    {"answer": "MIN", "clue": "`@___(18)` : Spring refuse un âge trop petit dans un DTO validé", "alt": ["`hikari.___imum-idle` : connexions que Spring garde au moins au repos"], "fact": "Une file de priorité Java sert par défaut la plus petite valeur : on parle de tas min."},
+    {"answer": "HEAP", "clue": "Zone de la JVM où vivent les objets : `OutOfMemoryError: Java ___ space`", "alt": ["Zone mémoire partagée par tous les threads, où sont créés les objets"], "fact": "Sa taille maximale se règle avec l'option -Xmx de la JVM."},
+    {"answer": "PREFIXES", "clue": "Débuts communs des clés regroupées par `@ConfigurationProperties`", "alt": ["Chaînes fixes placées devant les clés d'un bloc de configuration, comme `app.mail`"], "fact": "Avec `@ConfigurationProperties(\"app.mail\")`, la clé app.mail.host devient un champ."},
+    {"answer": "CRON", "clue": "Expression qui planifie une tâche : `@Scheduled(___ = \"0 0 8 * * MON\")`", "alt": ["Format de planification à champs (secondes, minutes, heures...) pour un job"], "fact": "Dans Spring, le premier champ d'une expression de planification désigne les secondes."},
+    {"answer": "ELASTIC", "clue": "`spring-boot-starter-data-___search` : indexer et chercher du texte", "alt": ["`___searchOperations` : interface Spring Data qui interroge ce moteur"], "fact": "Les données y sont rangées dans des index, eux-mêmes découpés en shards."},
+    {"answer": "NEVER", "clue": "`@Transactional(propagation = Propagation.___)` : erreur si une transaction est ouverte", "alt": ["Mode de propagation qui exige qu'aucune transaction ne soit en cours"], "fact": "La propagation décide si une méthode rejoint une transaction existante ou non."},
+    {"answer": "VAULT", "clue": "Coffre-fort de secrets : `spring.cloud.___.uri=https://localhost:8200`", "alt": ["Service qui range mots de passe et jetons, chiffrés et protégés par des droits"], "fact": "Un secret ne devrait jamais figurer en clair dans le dépôt Git d'un projet."},
+    {"answer": "BATCH", "clue": "`hibernate.jdbc.____size=50` : Spring JPA groupe les insertions", "alt": ["`spring-boot-starter-___` : des jobs Spring qui traitent les données par lots"], "fact": "Avec une clé auto-incrémentée, Hibernate désactive ce groupement des insertions."},
+    {"answer": "HINT", "clue": "Indice d'optimisation passé à l'ORM : Hibernate peut l'ignorer, sans obligation", "alt": ["Suggestion transmise au fournisseur JPA pour guider sa requête, sans garantie"], "fact": "Dans Hibernate, un indice de requête reste un conseil que l'ORM peut ignorer."},
+    {"answer": "REDIS", "clue": "Base clé-valeur en mémoire : `spring.data.___.host=localhost`", "alt": ["Magasin clé-valeur en mémoire, souvent utilisé comme cache partagé"], "fact": "Il peut aussi conserver ses données sur disque, sans être une base relationnelle."},
+    {"answer": "POSTGRES", "clue": "`jdbc:___ql://db:5432/shop` : adresse de la base dans `application.yml`", "alt": ["`image: ___:16` : base du `compose.yaml` que Spring Boot sait détecter"], "fact": "Elle prend en charge le type JSONB, pratique pour des documents semi-structurés."},
+    {"answer": "PAGEABLE", "clue": "Paramètre de pagination d'un repository : `Page<User> findAll(___ p);`", "alt": ["Objet Spring Data qui décrit la page demandée : numéro, taille et tri"], "fact": "Un objet Page contient les éléments demandés et le nombre total de pages."},
+    {"answer": "PHANTOM", "clue": "`Isolation.SERIALIZABLE` de Spring évite les « ___ reads », lignes surgies", "alt": ["Deux `count()` du même `@Transactional` diffèrent : c'est une « ___ read »"], "fact": "Le niveau SERIALIZABLE protège de cette anomalie, au prix de plus de verrous."},
+    {"answer": "EXECUTOR", "clue": "`ThreadPoolTask___` : réserve de threads des méthodes `@Async`.", "alt": ["Bean `Task___` à déclarer pour régler la taille du pool des tâches asynchrones."], "fact": "Sans réglage, la file de ce pool par défaut n'a pas de limite."},
+    {"answer": "GROUPID", "clue": "Identifiant de l'organisation dans un projet Maven, écrit comme un nom de domaine inversé.", "alt": ["`com.exemple` dans le `pom.xml` : il dit qui publie le projet."], "fact": "Par convention, il sert aussi de paquet Java racine, d'où sa forme `com.exemple`."},
+    {"answer": "EXTENDS", "clue": "Mot-clé d'héritage : `interface UserRepo ___ JpaRepository<User, Long> {}`", "alt": ["Mot-clé qui fait hériter une classe ou une interface d'une classe parente"], "fact": "Une classe Java ne peut hériter que d'une seule classe, mais implémenter plusieurs interfaces."},
+    {"answer": "GATEWAY", "clue": "Passerelle qui route les requêtes : `spring.cloud.___.server.webflux.routes[0].id=users`", "alt": ["Point d'entrée unique qui redirige chaque requête vers le bon microservice"], "fact": "Elle est construite sur WebFlux, la pile réactive de Spring."},
+    {"answer": "OUTAGE", "clue": "Panne totale d'un voisin que `@CircuitBreaker` aide ton service Spring à subir", "alt": ["`ConnectException` sur chaque appel Spring : le service visé est en panne totale"], "fact": "Un disjoncteur (circuit breaker) évite de rappeler inutilement un service en panne."},
+    {"answer": "METER", "clue": "Type commun aux compteurs, jauges et timers, rangés dans un `___Registry`", "alt": ["Instrument de mesure qui compte, chronomètre ou suit une valeur dans un registre"], "fact": "Les métriques Spring Boot sont exposées via Actuator, puis lues par Prometheus."},
+    {"answer": "ENABLE", "clue": "Annotations qui activent une option globale : `@___Async` et `@___Scheduling`", "alt": ["Interrupteur d'une fonctionnalité globale, posé sur la classe de configuration"], "fact": "Sans cette activation sur la configuration, la fonctionnalité reste désactivée."},
+    {"answer": "DRAIN", "clue": "Avec `server.shutdown=graceful` : finir les requêtes en cours sans en accepter d'autres", "alt": ["`timeout-per-shutdown-phase` borne cette vidange des requêtes par Spring"], "fact": "Depuis Spring Boot 3.4, l'arrêt progressif (`server.shutdown=graceful`) est activé par défaut."},
+    {"answer": "TOPIC", "clue": "Canal nommé : `@KafkaListener(___s = \"commandes\")` écoute ce canal", "alt": ["Canal dans lequel les producteurs publient et où les abonnés lisent"], "fact": "Dans Kafka, chaque canal est découpé en partitions pour le parallélisme."},
+    {"answer": "OFFSET", "clue": "`spring.kafka.consumer.auto-___-reset=earliest` : relit depuis le début", "alt": ["`@Header(KafkaHeaders.___)` : position du message reçu dans sa partition"], "fact": "Le consommateur enregistre sa position pour reprendre là où il s'était arrêté."},
+    {"answer": "AUDIT", "clue": "`@EnableJpa___ing` : Spring note seul qui a modifié une ligne et quand", "alt": ["`___ingEntityListener` : remplit `@CreatedDate` et `@LastModifiedDate`"], "fact": "Spring Data remplit ces champs automatiquement à chaque sauvegarde."}
   ],
   "layout": [
     "4 6 down THREADLOCAL",

@@ -4,237 +4,69 @@
   "title": "Livrer une version",
   "branch": "chore/livrer",
   "seed": 1,
-  "mystery": {
-    "answer": "REMOTE",
-    "clue": "Version du dépôt hébergée ailleurs, avec laquelle on échange par fetch et push.",
-    "fact": "Un même dépôt local peut en avoir plusieurs, chacun avec son nom."
-  },
+  "mystery": {"answer": "REMOTE", "clue": "Version du dépôt hébergée ailleurs, avec laquelle on échange par fetch et push.", "fact": "Un même dépôt local peut en avoir plusieurs, chacun avec son nom."},
   "words": [
-    {
-      "answer": "STAGED",
-      "clue": "`git restore --___ app.js` : retirer de l'index.",
-      "alt": ["Se dit d'un fichier prêt pour le prochain commit (en anglais)."],
-      "fact": "`git diff --cached` et `--staged` montrent la même chose."
-    },
-    {
-      "answer": "PROD",
-      "clue": "Diminutif de l'environnement réel, celui des utilisateurs.",
-      "alt": ["`deploy:___` : le job GitLab que l'on déclenche à la main."],
-      "fact": "Un environnement protégé peut exiger un accord avant d'y déployer."
-    },
-    {
-      "answer": "APACHE",
-      "clue": "Licence libre qui ajoute une clause sur les brevets, en version 2.0.",
-      "alt": ["`gh repo create --license ___-2.0`"],
-      "fact": "Elle tient son nom d'une fondation et de son serveur web."
-    },
-    {
-      "answer": "BREAKING",
-      "clue": "Se dit d'un changement qui casse la compatibilité (en anglais).",
-      "alt": ["`___ CHANGE:` en pied de message de commit."],
-      "fact": "Il fait monter le numéro majeur de version."
-    },
-    {
-      "answer": "QUEUE",
-      "clue": "File d'attente qui fusionne les pull requests l'une après l'autre (mot anglais).",
-      "alt": ["« Merge ___ », sur GitHub."],
-      "fact": "Chaque demande y est testée avec celles qui la précèdent."
-    },
-    {
-      "answer": "TAGS",
-      "clue": "`git push --___` : envoyer les étiquettes de version.",
-      "alt": ["`on: push: ___: ['v*']`"],
-      "fact": "`git fetch --prune --prune-tags` supprime les tags disparus du serveur."
-    },
-    {
-      "answer": "DEPLOYMENT",
-      "clue": "Mise en ligne d'une version dans un environnement (mot anglais).",
-      "alt": ["GitHub en garde l'historique à côté du dépôt : « ___ history »."],
-      "fact": "Chaque environnement affiche sa dernière mise en ligne."
-    },
-    {
-      "answer": "ENDPOINT",
-      "clue": "Adresse précise d'une API, comme `/repos/{owner}/{repo}` (mot anglais).",
-      "alt": ["Ce que l'on passe à `gh api`."],
-      "fact": "La documentation de l'API en donne la méthode et les droits requis."
-    },
-    {
-      "answer": "TERMINAL",
-      "clue": "Fenêtre où l'on tape les commandes Git, sans interface graphique.",
-      "alt": ["`gh` et `glab` s'y utilisent."],
-      "fact": "Git garde les mêmes commandes d'un système à l'autre."
-    },
-    {
-      "answer": "HUSKY",
-      "clue": "Outil JavaScript qui installe des hooks Git partagés, au nom d'un chien.",
-      "alt": ["`npx ___ init`"],
-      "fact": "Les hooks de `.git/hooks` ne sont pas versionnés : cet outil contourne cela."
-    },
-    {
-      "answer": "PAT",
-      "clue": "Jeton lié à un utilisateur, utilisé à la place du mot de passe (sigle).",
-      "alt": ["Sigle de « personal access token »."],
-      "fact": "La version « fine-grained » se limite à des dépôts précis."
-    },
-    {
-      "answer": "FINGERPRINT",
-      "clue": "Empreinte courte qui identifie une clé SSH ou GPG (mot anglais).",
-      "alt": ["`ssh-keygen -lf id.pub` l'affiche."],
-      "fact": "On la compare à la première connexion à un serveur."
-    },
-    {
-      "answer": "OURS",
-      "clue": "`git checkout --___ app.js` : garder sa version dans un conflit.",
-      "alt": ["`git merge -X ___`"],
-      "fact": "Pendant un rebase, les deux côtés semblent inversés."
-    },
-    {
-      "answer": "CRLF",
-      "clue": "Fin de ligne de Windows, en quatre lettres.",
-      "alt": ["`core.auto___` la convertit à la volée."],
-      "fact": "`.gitattributes` peut imposer la même fin de ligne à toute l'équipe."
-    },
-    {
-      "answer": "DELIVERY",
-      "clue": "Envoi d'un webhook, avec sa réponse, consultable dans les réglages (mot anglais).",
-      "alt": ["« Continuous ___ » : toujours prêt à livrer."],
-      "fact": "Un envoi raté peut être rejoué."
-    },
-    {
-      "answer": "SYNC",
-      "clue": "`gh repo ___` : mettre un fork à jour.",
-      "alt": ["Bouton « ___ fork » de GitHub."],
-      "fact": "La mise à jour échoue plutôt que d'écraser des commits."
-    },
-    {
-      "answer": "CANARY",
-      "clue": "Version ouverte à quelques utilisateurs d'abord, au nom d'un oiseau.",
-      "alt": ["Une « ___ release » : le petit échantillon qui donne l'alerte."],
-      "fact": "Le nom vient des oiseaux qui signalaient le gaz dans les mines."
-    },
-    {
-      "answer": "LINTER",
-      "clue": "Outil qui signale les erreurs de style et les maladresses du code (mot anglais).",
-      "alt": ["ESLint en est un."],
-      "fact": "Un hook `pre-commit` peut le lancer avant chaque commit."
-    },
-    {
-      "answer": "TAG",
-      "clue": "`git ___ -d v0.9` : supprimer une étiquette locale.",
-      "alt": ["Étiquette fixe posée sur un commit, comme `v2.1.0`."],
-      "fact": "Il n'est pas envoyé par un simple `git push`."
-    },
-    {
-      "answer": "IMPORT",
-      "clue": "Reprendre un dépôt depuis une autre forge, avec son historique (mot anglais).",
-      "alt": ["Page « New project › ___ project » de GitLab."],
-      "fact": "Les tickets et demandes peuvent suivre, selon la source."
-    },
-    {
-      "answer": "ORG",
-      "clue": "`gh repo create mon-___/projet`",
-      "alt": ["Diminutif d'un compte partagé par une entreprise sur GitHub."],
-      "fact": "Ses équipes reçoivent des droits dépôt par dépôt."
-    },
-    {
-      "answer": "EXPIRY",
-      "clue": "Date à laquelle un jeton cesse de marcher (mot anglais).",
-      "alt": ["Mot anglais pour « échéance » : la fin de validité d'un jeton."],
-      "fact": "GitHub prévient par e-mail avant la fin d'un jeton."
-    },
-    {
-      "answer": "MERGETOOL",
-      "clue": "`git ___` : ouvre un outil visuel sur chaque fichier en conflit.",
-      "alt": ["Commande en un mot qui lance vimdiff ou Meld après une fusion bloquée."],
-      "fact": "Des fichiers `.orig` peuvent rester ensuite, selon le réglage."
-    },
-    {
-      "answer": "STRATEGY",
-      "clue": "`git merge --___=ort`",
-      "alt": ["Méthode choisie pour fusionner des historiques (mot anglais)."],
-      "fact": "La clé `strategy.matrix` d'un workflow multiplie les jobs."
-    },
-    {
-      "answer": "CARET",
-      "clue": "Nom anglais du signe `^`, qui choisit un parent.",
-      "alt": ["Dans `HEAD^2`, le signe entre `HEAD` et le chiffre."],
-      "fact": "`HEAD^` et `HEAD~1` désignent le même commit."
-    },
-    {
-      "answer": "LOGS",
-      "clue": "Traces écrites par les étapes d'un job, affichées par `gh run view` (anglais, pluriel).",
-      "alt": ["Ce qu'on ouvre pour comprendre un job en échec (mot anglais pluriel)."],
-      "fact": "`--log-failed` ne montre que les étapes ratées."
-    },
-    {
-      "answer": "STALE",
-      "clue": "Se dit d'une branche ou d'un ticket sans activité depuis longtemps (en anglais).",
-      "alt": ["`git remote show` marque ainsi une branche disparue du serveur."],
-      "fact": "Une action officielle peut fermer les tickets oubliés."
-    },
-    {
-      "answer": "PUSHRULES",
-      "clue": "Règles GitLab qui refusent un envoi selon son message ou ses fichiers (en un mot).",
-      "alt": ["« Settings › Repository › ___ » de GitLab (mot anglais)."],
-      "fact": "Elles s'appliquent au serveur : on ne les contourne pas avec `--no-verify`."
-    },
-    {
-      "answer": "DEPTH",
-      "clue": "`git clone --___ 1`",
-      "alt": ["Nombre de commits récupérés par un clone superficiel (mot anglais)."],
-      "fact": "`actions/checkout` ne prend qu'un commit par défaut."
-    },
-    {
-      "answer": "REVISION",
-      "clue": "Toute écriture qui désigne un commit : empreinte, branche, `HEAD~2` (mot anglais).",
-      "alt": ["`git rev-parse` en traduit une en empreinte."],
-      "fact": "Le manuel `gitrevisions` détaille toutes les écritures."
-    },
-    {
-      "answer": "TRAIN",
-      "clue": "Convoi ferroviaire, en anglais : les livraisons à dates fixes empruntent son nom.",
-      "alt": ["Mot anglais d'une livraison à dates fixes : « release ___ »."],
-      "fact": "Ce qui n'est pas prêt attend le départ suivant."
-    },
-    {
-      "answer": "SKIP",
-      "clue": "`git rebase --___` : laisser tomber le commit en cours.",
-      "alt": ["Verbe anglais : passer au suivant."],
-      "fact": "`[skip ci]` dans un message évite de lancer la CI."
-    }
+    {"answer": "STAGED", "clue": "`git restore --___ app.js` : retirer de l'index.", "alt": ["Se dit d'un fichier prêt pour le prochain commit (en anglais)."], "fact": "`git diff --cached` et `--staged` montrent la même chose."},
+    {"answer": "APACHE", "clue": "Licence d'un dépôt qui, contrairement à MIT, parle des brevets (version 2.0).", "alt": ["`gh repo create --license ___-2.0` crée le dépôt avec son fichier `LICENSE`."], "fact": "Elle tient son nom d'une fondation et de son serveur web."},
+    {"answer": "BREAKING", "clue": "Se dit d'un changement qui casse la compatibilité (en anglais).", "alt": ["`___ CHANGE:` en pied de message de commit."], "fact": "Il fait monter le numéro majeur de version."},
+    {"answer": "TAGS", "clue": "`git push --___` : envoyer les étiquettes de version.", "alt": ["`on: push: ___: ['v*']`"], "fact": "`git fetch --prune --prune-tags` supprime les tags disparus du serveur."},
+    {"answer": "DEPLOYMENT", "clue": "Mise en ligne d'une version dans un environnement (mot anglais).", "alt": ["GitHub en garde l'historique à côté du dépôt : « ___ history »."], "fact": "Chaque environnement affiche sa dernière mise en ligne."},
+    {"answer": "TERMINAL", "clue": "Fenêtre où l'on tape les commandes Git, sans interface graphique.", "alt": ["`gh` et `glab` s'y utilisent."], "fact": "Git garde les mêmes commandes d'un système à l'autre."},
+    {"answer": "HUSKY", "clue": "Outil JavaScript qui installe des hooks Git partagés, au nom d'un chien.", "alt": ["`npx ___ init`"], "fact": "Les hooks de `.git/hooks` ne sont pas versionnés : cet outil contourne cela."},
+    {"answer": "PAT", "clue": "Jeton lié à un utilisateur, utilisé à la place du mot de passe (sigle).", "alt": ["Sigle de « personal access token »."], "fact": "La version « fine-grained » se limite à des dépôts précis."},
+    {"answer": "FINGERPRINT", "clue": "GitHub l'affiche sous chaque clé SSH ajoutée : une courte empreinte (mot anglais).", "alt": ["`git log --format=%GF` donne celle de la clé qui a signé le commit."], "fact": "On la compare à la première connexion à un serveur."},
+    {"answer": "OURS", "clue": "`git checkout --___ app.js` : garder sa version dans un conflit.", "alt": ["`git merge -X ___`"], "fact": "Pendant un rebase, les deux côtés semblent inversés."},
+    {"answer": "DELIVERY", "clue": "Un envoi de webhook GitHub avec sa réponse, qu'on peut rejouer (mot anglais).", "alt": ["L'en-tête `X-GitHub-___` identifie chaque webhook reçu."], "fact": "Un envoi raté peut être rejoué."},
+    {"answer": "SYNC", "clue": "`gh repo ___` : mettre un fork à jour.", "alt": ["Bouton « ___ fork » de GitHub."], "fact": "La mise à jour échoue plutôt que d'écraser des commits."},
+    {"answer": "LINTER", "clue": "Outil qu'un workflow lance sur chaque PR pour signaler les fautes de style (anglais).", "alt": ["GitHub Super-___ : une action qui contrôle le style de tout le dépôt."], "fact": "Un hook `pre-commit` peut le lancer avant chaque commit."},
+    {"answer": "IMPORT", "clue": "Reprendre un dépôt depuis une autre forge, avec son historique (mot anglais).", "alt": ["Page « New project › ___ project » de GitLab."], "fact": "Les tickets et demandes peuvent suivre, selon la source."},
+    {"answer": "ORG", "clue": "`gh repo create mon-___/projet`", "alt": ["Diminutif d'un compte partagé par une entreprise sur GitHub."], "fact": "Ses équipes reçoivent des droits dépôt par dépôt."},
+    {"answer": "EXPIRY", "clue": "Date limite d'un token de dépôt : passée, `git fetch` échoue (nom anglais court).", "alt": ["`git config --type=___-date` lit une échéance comme « 2.weeks.ago »."], "fact": "GitHub prévient par e-mail avant la fin d'un jeton."},
+    {"answer": "MERGETOOL", "clue": "`git ___` : ouvre un outil visuel sur chaque fichier en conflit.", "alt": ["Commande en un mot qui lance vimdiff ou Meld après une fusion bloquée."], "fact": "Des fichiers `.orig` peuvent rester ensuite, selon le réglage."},
+    {"answer": "STRATEGY", "clue": "`git merge --___=ort`", "alt": ["Méthode choisie pour fusionner des historiques (mot anglais)."], "fact": "La clé `strategy.matrix` d'un workflow multiplie les jobs."},
+    {"answer": "LOGS", "clue": "Traces écrites par les étapes d'un job, affichées par `gh run view` (anglais, pluriel).", "alt": ["Ce qu'on ouvre pour comprendre un job en échec (mot anglais pluriel)."], "fact": "`--log-failed` ne montre que les étapes ratées."},
+    {"answer": "STALE", "clue": "Se dit d'une branche ou d'un ticket sans activité depuis longtemps (en anglais).", "alt": ["`git remote show` marque ainsi une branche disparue du serveur."], "fact": "Une action officielle peut fermer les tickets oubliés."},
+    {"answer": "PUSHRULES", "clue": "Règles GitLab qui refusent un envoi selon son message ou ses fichiers (en un mot).", "alt": ["« Settings › Repository › ___ » de GitLab (mot anglais)."], "fact": "Elles s'appliquent au serveur : on ne les contourne pas avec `--no-verify`."},
+    {"answer": "DEPTH", "clue": "`git clone --___ 1`", "alt": ["Nombre de commits récupérés par un clone superficiel (mot anglais)."], "fact": "`actions/checkout` ne prend qu'un commit par défaut."},
+    {"answer": "SKIP", "clue": "`git rebase --___` : laisser tomber le commit en cours.", "alt": ["Verbe anglais : passer au suivant."], "fact": "`[skip ci]` dans un message évite de lancer la CI."},
+    {"answer": "COAUTHOR", "clue": "Seconde personne créditée par la ligne `Co-authored-by` d'un message de commit.", "alt": ["En binôme, celui qui a écrit le code avec l'auteur, sans être l'auteur du commit."], "fact": "GitHub n'attribue le crédit que si l'adresse de la ligne est liée à un compte."},
+    {"answer": "TRAILER", "clue": "Ligne « Clé: valeur » placée à la fin d'un message de commit, comme `Signed-off-by`.", "alt": ["`git commit --___ \"Refs: #42\"` : ajouter une métadonnée en pied de message."], "fact": "`git interpret-trailers` sait lire et ajouter ces lignes, sans analyser le texte à la main."},
+    {"answer": "RECEIVE", "clue": "Côté serveur, verbe des hooks `pre-` et `post-` déclenchés par un push.", "alt": ["`git config ___.denyNonFastForwards true` : interdire les réécritures sur le serveur."], "fact": "Le programme `git-receive-pack` est celui que ton push lance à distance."},
+    {"answer": "SET", "clue": "`git remote ___-url origin URL` : changer l'adresse d'un dépôt distant.", "alt": ["`git sparse-checkout ___ src docs` : choisir les seuls dossiers à extraire."], "fact": "GitHub n'affiche jamais la valeur d'un secret enregistré : on peut seulement la remplacer."},
+    {"answer": "UNION", "clue": "Pilote de fusion qui garde les lignes des deux côtés sans marquer de conflit.", "alt": ["`CHANGELOG.md merge=___` : dans `.gitattributes`, cumuler les ajouts des branches."], "fact": "L'ordre des lignes ainsi réunies n'est pas garanti : à réserver aux listes sans ordre."},
+    {"answer": "ACTIVE", "clue": "Branche « vivante » dans la page Branches de GitHub, à l'opposé de « stale ».", "alt": ["Onglet GitHub des branches ayant reçu un commit ces trois derniers mois."], "fact": "GitHub considère une branche comme périmée après trois mois sans commit."},
+    {"answer": "GERRIT", "clue": "Outil de revue où chaque commit est relu et noté avant d'entrer dans la branche.", "alt": ["Plateforme de revue d'Android, où l'on pousse vers `refs/for/main`."], "fact": "Il relie les versions successives d'un même changement grâce à une ligne `Change-Id`."}
   ],
   "layout": [
-    "3 2 across STAGED",
-    "0 7 down PROD",
-    "13 10 down APACHE",
+    "11 3 down COAUTHOR",
+    "13 1 across TRAILER",
+    "12 6 down RECEIVE",
+    "11 1 down PAT",
+    "15 1 across SET",
+    "11 0 across APACHE",
+    "7 5 down STALE",
+    "7 2 across LOGS",
     "0 4 down BREAKING",
-    "18 6 across QUEUE",
-    "13 9 across TAGS",
-    "4 9 down DEPLOYMENT",
-    "11 0 down ENDPOINT",
-    "5 0 across TERMINAL",
-    "11 12 down HUSKY",
-    "0 7 across PAT",
-    "1 11 down FINGERPRINT",
-    "8 9 across OURS",
-    "11 2 down CRLF",
-    "13 0 across DELIVERY",
-    "12 7 down SYNC",
-    "15 7 across CANARY",
-    "5 7 down LINTER",
-    "0 9 down TAG",
-    "6 7 across IMPORT",
-    "2 7 across ORG",
     "1 0 across EXPIRY",
     "0 0 down MERGETOOL",
-    "9 2 across STRATEGY",
-    "11 2 across CARET",
-    "7 2 across LOGS",
-    "7 5 down STALE",
-    "1 2 down PUSHRULES",
+    "3 2 across STAGED",
+    "5 0 across TERMINAL",
+    "5 7 down LINTER",
+    "6 7 across IMPORT",
+    "1 11 down FINGERPRINT",
+    "8 9 across OURS",
+    "2 9 across SKIP",
     "11 8 across DEPTH",
-    "11 4 down REVISION",
-    "18 0 across TRAIN",
-    "16 2 across SKIP"
+    "11 12 down HUSKY",
+    "13 9 across TAGS",
+    "4 9 down DEPLOYMENT",
+    "1 2 down PUSHRULES",
+    "9 2 across STRATEGY",
+    "18 5 across DELIVERY",
+    "15 1 down SYNC",
+    "17 0 across UNION",
+    "13 10 down ACTIVE",
+    "15 5 across GERRIT",
+    "14 8 down ORG"
   ]
 }

@@ -14,31 +14,11 @@
     "fact": "Ces tests sont plus lents que les tests unitaires, mais voient les erreurs de câblage et de SQL.",
     "cells": [
       [
-        9,
-        6
+        2,
+        11
       ],
       [
-        18,
-        9
-      ],
-      [
-        0,
-        2
-      ],
-      [
-        4,
-        12
-      ],
-      [
-        1,
-        8
-      ],
-      [
-        5,
-        4
-      ],
-      [
-        14,
+        17,
         2
       ],
       [
@@ -46,16 +26,36 @@
         12
       ],
       [
-        7,
-        9
-      ],
-      [
-        7,
+        3,
         1
       ],
       [
-        2,
+        11,
+        8
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        15,
+        6
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        1,
         5
+      ],
+      [
+        18,
+        9
       ]
     ]
   },
@@ -162,9 +162,9 @@
       "row": 11,
       "col": 8,
       "answer": "GRAPH",
-      "clue": "Build Gradle : `gradle.task___.whenReady { println(it.allTasks) }`",
+      "clue": "Test en N+1 : `@NamedEntity___` liste les relations à charger d'un coup.",
       "alt": [
-        "JPA, test en N+1 : `@NamedEntity___` liste ce qu'il faut charger d'un coup."
+        "`gradle.task___.whenReady {}` : voir si `test` figure parmi les tâches prévues."
       ],
       "fact": "Gradle construit tout le graphe des tâches avant d'en exécuter la première."
     },
@@ -193,19 +193,19 @@
       "fact": "Une couverture de 100 % peut cacher un faible taux de mutants tués si les assertions manquent."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 15,
-      "col": 2,
-      "answer": "LEAKAGE",
-      "clue": "Modèle à 99 % en test, nul en prod : des données de test entraînaient. « Data ___ ».",
+      "col": 0,
+      "answer": "DELTA",
+      "clue": "`assertEquals(0.3, 0.1 + 0.2, 1e-9)` : comment JUnit nomme le 3e argument ?",
       "alt": [
-        "Vert seul, rouge en suite : un champ `static` garde des données. « State ___ »."
+        "« expected: <0.3> but was: <0.30000000000000004> » : quel paramètre manque ?"
       ],
-      "fact": "Lancer les tests dans un ordre aléatoire aide à débusquer ceux qui se transmettent de l'état."
+      "fact": "En binaire, 0,1 n'a pas d'écriture exacte, d'où ces écarts infimes entre deux `double`."
     },
     {
-      "number": 29,
+      "number": 28,
       "dir": "across",
       "row": 16,
       "col": 8,
@@ -217,7 +217,7 @@
       "fact": "Une requête interceptée reste en attente tant qu'on n'appelle pas `fulfill`, `continue` ou `abort`."
     },
     {
-      "number": 30,
+      "number": 29,
       "dir": "across",
       "row": 17,
       "col": 4,
@@ -229,7 +229,7 @@
       "fact": "Netflix a popularisé la pratique avec Chaos Monkey, qui arrête des instances en production."
     },
     {
-      "number": 31,
+      "number": 30,
       "dir": "across",
       "row": 18,
       "col": 0,
@@ -241,7 +241,7 @@
       "fact": "En Python, on remplace le nom là où il est utilisé, pas forcément là où il est défini."
     },
     {
-      "number": 32,
+      "number": 31,
       "dir": "across",
       "row": 18,
       "col": 9,
@@ -279,6 +279,18 @@
     {
       "number": 4,
       "dir": "down",
+      "row": 0,
+      "col": 10,
+      "answer": "PMD",
+      "clue": "`mvn ___:check` échoue sur une variable locale inutilisée dans ton code Java",
+      "alt": [
+        "Analyseur statique Java livré avec CPD, son détecteur de copier-coller"
+      ],
+      "fact": "Cet outil lit le code source, alors que SpotBugs analyse le bytecode compilé."
+    },
+    {
+      "number": 5,
+      "dir": "down",
       "row": 1,
       "col": 8,
       "answer": "GLUE",
@@ -287,18 +299,6 @@
         "Cucumber dit `Undefined step` : le package des steps manque dans l'option `--___`."
       ],
       "fact": "Le nom vient de la « colle » qui relie chaque phrase Gherkin à une méthode Java."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 1,
-      "col": 11,
-      "answer": "PINNING",
-      "clue": "Java 21 : I/O dans `synchronized`, les virtual threads calent. « Thread ___ ».",
-      "alt": [
-        "L'appli mobile refuse le proxy de test malgré son CA installé : « certificate ___ »."
-      ],
-      "fact": "Depuis Java 24, `synchronized` ne retient presque plus un thread virtuel sur son porteur."
     },
     {
       "number": 7,
@@ -354,9 +354,9 @@
       "row": 8,
       "col": 4,
       "answer": "CACHE",
-      "clue": "CI lente, tout est retéléchargé : ajouter `___: maven` à `actions/setup-java`.",
+      "clue": "`@DirtiesContext` retire le contexte Spring du ___ : le test suivant le recrée.",
       "alt": [
-        "Log Gradle `compileJava FROM-___` : la sortie est reprise d'un build précédent."
+        "`jest --no-___` : tester sans réutiliser les fichiers déjà transformés."
       ],
       "fact": "Spring réutilise le contexte d'un test à l'autre tant que sa configuration ne change pas."
     },
@@ -414,9 +414,9 @@
       "row": 13,
       "col": 10,
       "answer": "VOLUME",
-      "clue": "`docker run -v pgdata:/var/lib/postgresql/data` : `pgdata` est un « named ___ ».",
+      "clue": "`docker compose down -v` efface aussi ce stockage : la base de test repart vide.",
       "alt": [
-        "`compose.yaml` : `___s: [\"pgdata:/var/lib/postgresql/data\"]`"
+        "`___s: [\"./init:/docker-entrypoint-initdb.d\"]` : semer la base de test."
       ],
       "fact": "Les données d'un volume survivent au conteneur : une base de test peut donc rester sale."
     },

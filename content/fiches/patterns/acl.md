@@ -1,7 +1,7 @@
 ---
 mot: "ACL"
 titre: "Couche anticorruption"
-niveau: 2
+niveau: 3
 voir_aussi: ["POOL", "PROXIED", "UNIFORM"]
 docs:
   - titre: "Refactoring.Guru – Patrons structurels"

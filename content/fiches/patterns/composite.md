@@ -1,7 +1,7 @@
 ---
 mot: COMPOSITE
 titre: Composite
-niveau: 2
+niveau: 3
 voir_aussi: []
 docs:
   - titre: Refactoring.Guru – Composite

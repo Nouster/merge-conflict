@@ -2,7 +2,7 @@
 mot: UPTIME
 titre: "Uptime (process.uptime)"
 niveau: 3
-voir_aussi: ["DOWN", "NODE"]
+voir_aussi: ["DOWN"]
 docs:
   - titre: "Spring Boot – Packaging"
     url: https://docs.spring.io/spring-boot/reference/packaging/index.html

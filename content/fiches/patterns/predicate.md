@@ -2,7 +2,7 @@
 mot: "PREDICATE"
 titre: "Prédicat"
 niveau: 2
-voir_aussi: ["ORIGIN", "ACCEPT", "PARSER"]
+voir_aussi: ["ACCEPT", "PARSER"]
 docs:
   - titre: "Refactoring.Guru – Patrons comportementaux"
     url: https://refactoring.guru/fr/design-patterns/behavioral-patterns

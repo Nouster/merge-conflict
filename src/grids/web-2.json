@@ -369,9 +369,9 @@
       "row": 8,
       "col": 12,
       "answer": "UPSERT",
-      "clue": "Insérer une ligne, ou la modifier si elle existe déjà, en une seule opération",
+      "clue": "Effet d'un `PUT /users/7` : créer la ressource, ou la remplacer si elle existe.",
       "alt": [
-        "Mélange d'Update et d'Insert, parfois exposé via une méthode PUT"
+        "Dans une API, un seul appel pour créer ou mettre à jour, sans doublon (anglais)."
       ],
       "fact": "PostgreSQL propose INSERT ... ON CONFLICT DO UPDATE pour insérer ou modifier en une requête."
     },

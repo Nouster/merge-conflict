@@ -2,7 +2,7 @@
 mot: "UNIFORM"
 titre: "Traitement uniforme"
 niveau: 2
-voir_aussi: ["POOL", "PROXIED", "PUT"]
+voir_aussi: ["POOL", "PROXIED"]
 docs:
   - titre: "Refactoring.Guru – Patrons structurels"
     url: https://refactoring.guru/fr/design-patterns/structural-patterns

@@ -2,7 +2,7 @@
 mot: ADVISOR
 titre: "Advisor (AOP)"
 niveau: 3
-voir_aussi: ["BOUND", "CONSTRAINT"]
+voir_aussi: ["CONSTRAINT"]
 docs:
   - titre: "Spring Boot – Auto-configuration"
     url: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html

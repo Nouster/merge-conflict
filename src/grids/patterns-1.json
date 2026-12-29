@@ -111,18 +111,6 @@
       "number": 13,
       "dir": "across",
       "row": 8,
-      "col": 0,
-      "answer": "VOID",
-      "clue": "Mot-clé Java : la méthode ne renvoie aucune valeur.",
-      "alt": [
-        "`public ___ run() {}`"
-      ],
-      "fact": "Les commandes sont souvent écrites avec une méthode sans retour."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 8,
       "col": 9,
       "answer": "OPEN",
       "clue": "Selon le « O » de SOLID, un module doit l'être à l'extension.",
@@ -132,7 +120,7 @@
       "fact": "Le principe ouvert/fermé a été formulé par Bertrand Meyer en 1988."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "across",
       "row": 9,
       "col": 3,
@@ -144,19 +132,19 @@
       "fact": "Michael Feathers le définit comme du code sans tests."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "across",
       "row": 10,
       "col": 0,
       "answer": "RULE",
-      "clue": "Consigne métier qu'un programme doit faire respecter, en anglais.",
+      "clue": "Ce que le patron Specification emballe dans un objet : une condition métier (anglais).",
       "alt": [
-        "`Money apply(___ discount);` : un objet par condition métier."
+        "`interface Discount___ { Money apply(Order o); }` : une Strategy par condition."
       ],
       "fact": "Sortir chaque condition métier dans son objet rend le code plus facile à tester."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "across",
       "row": 10,
       "col": 8,
@@ -168,7 +156,7 @@
       "fact": "Un même utilisateur peut tenir plusieurs rôles sur un diagramme."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "across",
       "row": 13,
       "col": 0,
@@ -180,19 +168,19 @@
       "fact": "Le terme désignait à l'origine les programmes remplis de `goto`."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 9,
       "answer": "ENUM",
-      "clue": "Type Java dont les seules valeurs sont une liste de constantes, en abrégé.",
+      "clue": "Type à instances fixes : la façon la plus sûre d'écrire un Singleton en Java.",
       "alt": [
-        "`___ Color { RED, GREEN, BLUE }`"
+        "`___ Registry { INSTANCE; }` : un Singleton en trois mots."
       ],
       "fact": "Une enum à une seule valeur est une façon simple d'écrire un singleton."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 0,
@@ -204,7 +192,7 @@
       "fact": "Les écouteurs d'événements des interfaces graphiques reposent sur ce patron."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 16,
       "col": 9,
@@ -216,7 +204,7 @@
       "fact": "Leur livre, paru en 1994, reste la référence du vocabulaire des patrons."
     },
     {
-      "number": 29,
+      "number": 28,
       "dir": "across",
       "row": 18,
       "col": 2,
@@ -267,13 +255,13 @@
       "number": 5,
       "dir": "down",
       "row": 0,
-      "col": 8,
-      "answer": "DTO",
-      "clue": "Objet qui ne fait que transporter des données entre deux couches, en 3 lettres.",
+      "col": 7,
+      "answer": "LASAGNA",
+      "clue": "Anti-patron : un appel traverse dix couches qui ne font que le relayer.",
       "alt": [
-        "`record UserView(long id, String name) {}` envoyé à l'écran : un ___."
+        "« ___ architecture » : trop de couches d'abstraction superposées."
       ],
-      "fact": "Il évite d'exposer l'entité interne au monde extérieur."
+      "fact": "C'est le pendant du code spaghetti : ici le désordre ne vient pas des sauts, mais de l'empilement."
     },
     {
       "number": 6,
@@ -317,14 +305,14 @@
       "row": 5,
       "col": 3,
       "answer": "HANDLER",
-      "clue": "Objet ou fonction chargé de traiter un événement ou une demande, en anglais.",
+      "clue": "Maillon d'une chaîne de responsabilité : il traite la demande ou la passe au suivant.",
       "alt": [
-        "`interface ___ { void on(Request r); }`"
+        "`abstract class ___ { ___ next; }` : la base d'une chaîne de responsabilité."
       ],
       "fact": "Dans la chaîne de responsabilité, chacun traite la demande ou la passe au suivant."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "down",
       "row": 8,
       "col": 10,
@@ -336,7 +324,7 @@
       "fact": "Le livre du Gang of Four en catalogue 23, publiés en 1994."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "down",
       "row": 9,
       "col": 6,
@@ -348,7 +336,7 @@
       "fact": "Envelopper coûte souvent moins cher que modifier un code qu'on ne maîtrise pas."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "down",
       "row": 9,
       "col": 8,
@@ -360,7 +348,7 @@
       "fact": "Il vient de l'Extreme Programming."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "down",
       "row": 10,
       "col": 12,
@@ -372,19 +360,19 @@
       "fact": "Les IDE le font sans risque en mettant à jour toutes les références."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 13,
       "col": 0,
       "answer": "SCOPE",
-      "clue": "Zone du programme où un nom est visible, en anglais.",
+      "clue": "Portée d'un bean injecté : unique (Singleton) ou neuf à chaque demande (anglais).",
       "alt": [
-        "`{ int x = 1; } x++;` ne compile pas : `x` est hors de son ___."
+        "`@___(\"prototype\")` : une nouvelle instance à chaque injection, pas un Singleton."
       ],
       "fact": "Une portée réduite limite le nombre d'endroits qui peuvent casser une variable."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "down",
       "row": 13,
       "col": 5,
@@ -396,7 +384,7 @@
       "fact": "Le remède habituel : déplacer la méthode vers la classe qui détient les données."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 13,
       "col": 7,
@@ -408,7 +396,7 @@
       "fact": "L'adaptateur implémente la cible et traduit les appels vers l'objet existant."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "down",
       "row": 14,
       "col": 9,
@@ -420,7 +408,7 @@
       "fact": "C'est le contraire de la création paresseuse, et elle évite les problèmes de threads."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "down",
       "row": 15,
       "col": 2,

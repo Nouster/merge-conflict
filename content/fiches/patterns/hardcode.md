@@ -2,7 +2,7 @@
 mot: "HARDCODE"
 titre: "Codage en dur"
 niveau: 3
-voir_aussi: ["DATACLASS", "KATA", "SEAM"]
+voir_aussi: ["KATA", "SEAM"]
 docs:
   - titre: "Refactoring.Guru – Les patrons de conception"
     url: https://refactoring.guru/fr/design-patterns

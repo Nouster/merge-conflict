@@ -306,9 +306,9 @@
       "row": 4,
       "col": 3,
       "answer": "SSL",
-      "clue": "Ancien protocole de chiffrement du web, remplacé par TLS mais encore souvent cité.",
+      "clue": "`curl: (60) ___ certificate problem` : le healthcheck échoue après la livraison.",
       "alt": [
-        "`openssl s_client` diagnostique une erreur ___ / TLS."
+        "`error:0A000086:___ routines::certificate verify failed` : la sonde échoue."
       ],
       "fact": "La chaîne de certificats incomplète est une cause courante."
     },

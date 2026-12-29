@@ -2,7 +2,7 @@
 mot: VERIFY
 titre: "Phase verify"
 niveau: 1
-voir_aussi: [PIP, TAR, BINARY]
+voir_aussi: [PIP, TAR]
 docs:
   - titre: "Apache Maven – Phase verify"
     url: https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html

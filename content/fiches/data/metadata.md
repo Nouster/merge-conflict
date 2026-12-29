@@ -2,7 +2,7 @@
 mot: METADATA
 titre: "Métadonnées"
 niveau: 3
-voir_aussi: [CONTRACT, TRACE, TTL]
+voir_aussi: [CONTRACT, TRACE]
 docs:
   - titre: "MLflow – Tracking"
     url: https://mlflow.org/docs/latest/ml/tracking/tracking-api/

@@ -54,9 +54,9 @@
       "row": 0,
       "col": 1,
       "answer": "SAMPLING",
-      "clue": "`TraceIdRatioBased(0.1)` garde 10 % des traces : nom de ce tri en anglais ?",
+      "clue": "Profilage d'un test de charge par relevés de pile périodiques, sans instrumenter.",
       "alt": [
-        "Profileur qui relève la pile toutes les 10 ms sans instrumenter : quelle technique ?"
+        "N'analyser qu'une trace sur dix d'un test de charge : quelle technique ?"
       ],
       "fact": "Une méthode très brève peut passer entre deux relevés et manquer au profil."
     },
@@ -234,9 +234,9 @@
       "row": 0,
       "col": 1,
       "answer": "STAGE",
-      "clue": "`___('Test') { steps { sh 'mvn verify' } }` dans un Jenkinsfile.",
+      "clue": "`___('Test') { steps { sh 'mvn verify' } }` : les tests dans un Jenkinsfile.",
       "alt": [
-        "`Completion___<User> f` : le test fait `f.toCompletableFuture().join()`."
+        "GitLab : `___: test` range un job dans la phase des tests."
       ],
       "fact": "Dans un pipeline Jenkins déclaratif, l'échec d'une étape fait par défaut sauter les suivantes."
     },
@@ -330,9 +330,9 @@
       "row": 8,
       "col": 10,
       "answer": "RUNTIME",
-      "clue": "`___Exception` : parent de `NullPointerException`, sans `throws`.",
+      "clue": "`@Retention(RetentionPolicy.___)` : sans cela, JUnit ne voit pas l'annotation.",
       "alt": [
-        "Annotation invisible au framework sans `@Retention(RetentionPolicy.___)`."
+        "`assertThrows(___Exception.class, …)` : la famille des erreurs non vérifiées."
       ],
       "fact": "Sans `@Retention`, une annotation Java reste dans le `.class` mais n'est pas lisible par réflexion."
     },

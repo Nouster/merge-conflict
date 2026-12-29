@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { joker, loadGrid, open, ordered, selectWord, solveWord, typeWord } from "./helpers";
+import { joker, loadGrid, open, ordered, selectWord, solveWord, typeWord, unaided } from "./helpers";
 import type { Word } from "../src/types";
 
 // #176 Historique par mot, enregistré sans rien afficher
@@ -13,10 +13,10 @@ test("chaque mot validé est noté : seul, avec un jeton, révélé, et ses erre
   await page.addInitScript(() => localStorage.setItem("merge-conflict:defis:v1", JSON.stringify({ cards: {}, tested: 0, bonus: 1, hinted: false, failNoted: false })));
   const g = loadGrid("poo", 2);
   const words = ordered(g);
-  const tok = words[0];
+  const tok = unaided(g); // aucune lettre donnée au départ
   const first = cellsOf(tok)[0];
   // Les autres mots ne passent pas par la case révélée
-  const [solo, err, rev] = words.slice(1).filter((w) => !cellsOf(w).includes(first));
+  const [solo, err, rev] = words.filter((w) => w !== tok && !cellsOf(w).includes(first));
   await open(page, g);
 
   // Lettre révélée sur la 1re case, puis le reste tapé

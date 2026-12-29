@@ -125,9 +125,9 @@
       "row": 6,
       "col": 3,
       "answer": "TEXT",
-      "clue": "Contenu en caractères lisibles, par opposition au binaire",
+      "clue": "Type MIME `___/html` : la famille des contenus lisibles, comme HTML ou CSS.",
       "alt": [
-        "Suite de caractères lisibles, comme du HTML ou du CSS"
+        "`await response.___()` : lire le corps d'une réponse sous forme de chaîne."
       ],
       "fact": "L'ASCII ne compte que 128 caractères ; UTF-8 peut encoder tous les caractères d'Unicode."
     },
@@ -209,9 +209,9 @@
       "row": 13,
       "col": 4,
       "answer": "DATA",
-      "clue": "Informations brutes qu'un programme lit, traite ou transmet",
+      "clue": "URL `___:image/png;base64,…` : le contenu est inscrit dans l'adresse même.",
       "alt": [
-        "Contenu informatif stocké ou échangé, avant tout traitement"
+        "Attribut HTML `___-id` : glisser une valeur personnalisée dans une balise."
       ],
       "fact": "Une URL data: intègre directement un fichier dans la page, sans requête supplémentaire."
     },

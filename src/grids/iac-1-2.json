@@ -78,9 +78,9 @@
       "row": 2,
       "col": 7,
       "answer": "SERVER",
-      "clue": "En anglais, la machine qui fournit un service à d'autres.",
+      "clue": "`resource \"hcloud____\" \"web\"` : Terraform déclare une machine chez Hetzner.",
       "alt": [
-        "`___ { listen 80; }` : le bloc nginx qui déclare un site."
+        "`___ { listen 80; }` : bloc d'un template nginx déployé par Ansible."
       ],
       "fact": "Le mot désigne aussi bien la machine que le programme qui répond aux requêtes."
     },
@@ -102,9 +102,9 @@
       "row": 4,
       "col": 9,
       "answer": "APK",
-      "clue": "Le gestionnaire de paquets d'Alpine Linux.",
+      "clue": "Module Ansible `community.general.___` : gérer les paquets d'Alpine.",
       "alt": [
-        "`___ add nginx` : installer nginx sur Alpine."
+        "`RUN ___ add ansible` : installer Ansible dans une image Alpine."
       ],
       "fact": "Avec `--no-cache`, il n'enregistre pas l'index localement : les images restent légères."
     },
@@ -198,9 +198,9 @@
       "row": 15,
       "col": 6,
       "answer": "DNS",
-      "clue": "Annuaire qui traduit un nom comme `exemple.fr` en adresse IP.",
+      "clue": "`enable_____hostnames = true` : réglage d'un `aws_vpc` pour nommer les instances.",
       "alt": [
-        "Service que `dig` interroge pour savoir où pointe un nom."
+        "Provider `hashicorp/___` : Terraform y lit des enregistrements de noms."
       ],
       "fact": "Une résolution interroge en chaîne la racine, l'extension, puis le serveur de la zone."
     },
@@ -210,9 +210,9 @@
       "row": 16,
       "col": 0,
       "answer": "HTTPS",
-      "clue": "Le protocole web chiffré, sur le port 443.",
+      "clue": "`port = 443`, `protocol = \"___\"` : l'écouteur chiffré d'un `aws_lb_listener`.",
       "alt": [
-        "Le préfixe d'une adresse dont les échanges sont protégés par un certificat."
+        "`url: ___://api.exemple.fr` : le module `uri` d'Ansible vérifie le certificat."
       ],
       "fact": "Le cadenas prouve que la liaison est chiffrée, pas que le site est honnête."
     },
@@ -246,11 +246,11 @@
       "row": 18,
       "col": 10,
       "answer": "TLS",
-      "clue": "Protocole qui chiffre les échanges sur le réseau et authentifie le serveur.",
+      "clue": "Provider Terraform `hashicorp/___` : il génère clés privées et certificats.",
       "alt": [
-        "Successeur de SSL : il protège HTTP, les e-mails et bien d'autres protocoles."
+        "`resource \"____private_key\" \"deploy\"` : créer une clé avec Terraform."
       ],
-      "fact": "On dit souvent « certificat SSL », mais les versions de SSL sont abandonnées."
+      "fact": "Le provider `tls` conserve les clés privées générées dans l'état Terraform."
     },
     {
       "number": 2,
@@ -282,9 +282,9 @@
       "row": 2,
       "col": 9,
       "answer": "RSA",
-      "clue": "Algorithme classique de paire de clés publique et privée, nommé par trois initiales.",
+      "clue": "`algorithm = \"___\"` dans `tls_private_key`, avec 4096 bits.",
       "alt": [
-        "`ssh-keygen -t ___ -b 4096` : générer une paire de clés de 4096 bits."
+        "`ssh-keygen -t ___ -b 4096` : la paire de clés à fournir à Ansible."
       ],
       "fact": "On lui préfère souvent Ed25519 : des clés bien plus courtes et rapides."
     },
@@ -294,9 +294,9 @@
       "row": 3,
       "col": 4,
       "answer": "DOMAIN",
-      "clue": "En anglais, le nom lisible sous lequel on publie un service sur Internet.",
+      "clue": "`____name = \"api.exemple.fr\"` : le nom public d'un certificat ACM en Terraform.",
       "alt": [
-        "`____name = \"api.exemple.fr\"` : déclarer le nom public en Terraform."
+        "`aws_api_gateway_____name` : publier en Terraform une API sous ton propre nom."
       ],
       "fact": "On le loue pour une durée : oublier de le renouveler peut couper un site."
     },
@@ -358,9 +358,9 @@
       "row": 8,
       "col": 7,
       "answer": "CHMOD",
-      "clue": "Commande Linux qui change les permissions d'un fichier.",
+      "clue": "Commande que le paramètre `mode: '0600'` d'Ansible évite de lancer à la main.",
       "alt": [
-        "`___ 600 cle.pem` : seul le propriétaire peut lire et modifier la clé."
+        "`remote-exec` : `___ 600 cle.pem` restreint la clé à son seul propriétaire."
       ],
       "fact": "SSH refuse une clé privée lisible par les autres : on resserre alors ses droits."
     },
@@ -394,9 +394,9 @@
       "row": 13,
       "col": 6,
       "answer": "FEDORA",
-      "clue": "Distribution communautaire en amont de Red Hat Enterprise Linux.",
+      "clue": "`ansible_distribution == \"___\"` : hôte aux versions numérotées comme 41, avec `dnf`",
       "alt": [
-        "Les nouveautés arrivent chez elle avant d'atteindre RHEL ; son outil est `dnf`."
+        "Distribution communautaire soutenue par Red Hat, dont dérive CentOS Stream"
       ],
       "fact": "Ansible la range dans la famille `RedHat`, alors que sa distribution porte son propre nom."
     },
@@ -430,9 +430,9 @@
       "row": 16,
       "col": 2,
       "answer": "TMP",
-      "clue": "`/___` : le dossier des fichiers temporaires sous Linux.",
+      "clue": "`dest: /___/app.tar.gz` : dépôt passager d'une archive par le module `copy`.",
       "alt": [
-        "Dossier où chacun peut écrire, et qu'il ne faut pas croire durable."
+        "Dossier `/___` où `provisioner \"file\"` pose un script avant de l'exécuter."
       ],
       "fact": "Il peut être vidé au redémarrage : n'y garde rien d'important."
     },

@@ -101,9 +101,9 @@
       "row": 3,
       "col": 0,
       "answer": "FARGATE",
-      "clue": "Service AWS qui exécute des conteneurs sans que l'on gère de serveurs.",
+      "clue": "`requires_compatibilities = [\"___\"]` : tâche ECS sans instance EC2 à déclarer.",
       "alt": [
-        "`launch_type = \"___\"` sur un service ECS : aucune instance EC2 à administrer."
+        "`aws_eks_____profile` : lancer des pods EKS sans groupe de nœuds à gérer."
       ],
       "fact": "On paie le CPU et la mémoire réservés par la tâche, même si le conteneur reste inactif."
     },
@@ -153,9 +153,9 @@
       "row": 8,
       "col": 0,
       "answer": "STICKY",
-      "clue": "Qualifie la session qu'un répartiteur de charge renvoie toujours au même serveur.",
+      "clue": "Sessions « ___ » : un bloc d'`aws_lb_target_group` colle le client à une cible.",
       "alt": [
-        "`___ sessions` : un cookie colle le client à la même instance."
+        "Qualifie ces sessions d'ALB qu'un cookie renvoie toujours vers la même cible."
       ],
       "fact": "C'est commode pour une session en mémoire, mais la charge peut alors se répartir inégalement."
     },
@@ -265,9 +265,9 @@
       "row": 18,
       "col": 3,
       "answer": "CRONTAB",
-      "clue": "Table des tâches planifiées d'un utilisateur sous Linux.",
+      "clue": "Table planifiée que le module `ansible.builtin.cron` modifie pour toi.",
       "alt": [
-        "`___ -e` : ajouter une ligne `0 3 * * * /opt/backup.sh`."
+        "`___ -e` : éditer à la main ce qu'un playbook gère avec le module `cron`."
       ],
       "fact": "Les tâches y tournent avec un environnement réduit : préférez les chemins absolus."
     },
@@ -313,9 +313,9 @@
       "row": 0,
       "col": 11,
       "answer": "TENANT",
-      "clue": "Instance d'annuaire Microsoft Entra ID dédiée à une organisation.",
+      "clue": "`____id` du provider `azurerm` : il désigne l'annuaire Entra ID visé.",
       "alt": [
-        "`az login --___ <id>` : choisir l'annuaire où se connecter."
+        "`ARM_____ID` : variable qui dit à Terraform quel annuaire Azure utiliser."
       ],
       "fact": "Un abonnement Azure fait confiance à un seul annuaire, mais un annuaire peut en regrouper plusieurs."
     },

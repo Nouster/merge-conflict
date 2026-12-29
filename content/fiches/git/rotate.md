@@ -2,7 +2,7 @@
 mot: "ROTATE"
 titre: "Renouveler un secret"
 niveau: 2
-voir_aussi: [REVOKE, EXPIRY]
+voir_aussi: [EXPIRY]
 docs:
   - titre: "Documentation GitHub – Renouveler un secret"
     url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository

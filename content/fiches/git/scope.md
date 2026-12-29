@@ -2,7 +2,7 @@
 mot: "SCOPE"
 titre: "Portée d'un jeton"
 niveau: 2
-voir_aussi: [PAT, REVOKE]
+voir_aussi: [PAT]
 docs:
   - titre: "Documentation GitHub – Portée d'un jeton"
     url: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps

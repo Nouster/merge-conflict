@@ -1,7 +1,7 @@
 ---
 mot: "CLOSED"
 titre: "Fermé à la modification"
-niveau: 1
+niveau: 3
 voir_aussi: ["RULE", "OPEN", "YAGNI"]
 docs:
   - titre: "Refactoring.Guru – Les patrons de conception"

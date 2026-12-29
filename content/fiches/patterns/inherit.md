@@ -2,7 +2,7 @@
 mot: "INHERIT"
 titre: "Hériter"
 niveau: 1
-voir_aussi: ["ENUM", "SCOPE", "VOID"]
+voir_aussi: ["ENUM", "SCOPE"]
 docs:
   - titre: "Refactoring.Guru – Les patrons de conception"
     url: https://refactoring.guru/fr/design-patterns

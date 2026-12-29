@@ -2,7 +2,7 @@
 mot: RABBITMQ
 titre: "Courtier de messages open source"
 niveau: 3
-voir_aussi: [AMQP, QUEUE, ACK]
+voir_aussi: [QUEUE, ACK]
 docs:
   - titre: "RabbitMQ – documentation"
     url: https://www.rabbitmq.com/docs/

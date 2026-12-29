@@ -2,7 +2,7 @@
 mot: CONSUMES
 titre: "consumes"
 niveau: 3
-voir_aussi: ["MEDIATYPE", "CONVERT"]
+voir_aussi: ["CONVERT"]
 docs:
   - titre: "Spring Boot – Packaging"
     url: https://docs.spring.io/spring-boot/reference/packaging/index.html

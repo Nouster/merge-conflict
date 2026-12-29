@@ -2,7 +2,7 @@
 mot: ARTISANAL
 titre: Infrastructure artisanale
 niveau: 2
-voir_aussi: [SNOWFLAKE, CLICKOPS, SCRIPT]
+voir_aussi: [CLICKOPS, SCRIPT]
 docs:
   - titre: Martin Fowler – InfrastructureAsCode
     url: https://martinfowler.com/bliki/InfrastructureAsCode.html

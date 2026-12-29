@@ -82,9 +82,9 @@
       "row": 2,
       "col": 1,
       "answer": "MIRROR",
-      "clue": "`npm config set registry https://npm.interne/` pointe vers quelle copie ?",
+      "clue": "`pip install -i https://pypi.interne/simple` : passer par un ___ contrôlé.",
       "alt": [
-        "`pip install -i https://pypi.entreprise/simple` : on passe par un ___."
+        "Copie interne du registre npm, où l'on bloque les paquets malveillants (anglais)."
       ],
       "fact": "Une copie interne protège aussi des pannes et des suppressions dans le registre public."
     },
@@ -166,9 +166,9 @@
       "row": 9,
       "col": 4,
       "answer": "LOGS",
-      "clue": "`journalctl -u nginx --since today` affiche quoi ?",
+      "clue": "`journalctl -u sshd` les affiche : on y traque les mots de passe refusés (anglais).",
       "alt": [
-        "`tail -f /var/log/auth.log` : on suit les ___ d'authentification."
+        "Après une intrusion, l'attaquant tente d'effacer ces traces horodatées (anglais)."
       ],
       "fact": "Un mot de passe ou un jeton écrit dedans devient un secret copié partout."
     },
@@ -214,9 +214,9 @@
       "row": 15,
       "col": 0,
       "answer": "BACKUP",
-      "clue": "`0 2 * * * pg_dump app > /mnt/___/app.sql` : tâche de nuit.",
+      "clue": "`restic restore latest` après un rançongiciel : on repart d'un ___ sain.",
       "alt": [
-        "`restic restore latest --target /srv/app` : on repart d'un ___."
+        "Règle du ___ 3-2-1 : trois copies, deux supports, une hors site."
       ],
       "fact": "Une copie jamais restaurée n'est qu'une hypothèse : on teste la restauration."
     },
@@ -238,9 +238,9 @@
       "row": 17,
       "col": 2,
       "answer": "PLACEHOLDER",
-      "clue": "`WHERE id = :id` : `:id` joue le rôle d'un ___ rempli à part.",
+      "clue": "`WHERE id = ?` : ce `?`, rempli à part, bloque l'injection SQL (mot anglais).",
       "alt": [
-        "`ps.setString(1, nom)` remplit le premier ___ de la requête."
+        "`ps.setString(1, nom)` remplit le premier sans concaténer (anglais)."
       ],
       "fact": "Il ne fonctionne que pour des valeurs : un nom de table se contrôle par liste blanche."
     },

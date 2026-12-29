@@ -101,9 +101,9 @@
       "row": 4,
       "col": 5,
       "answer": "INSPECT",
-      "clue": "Examiner de près un élément ou une variable, sans rien changer au code.",
+      "clue": "Examiner, sur un test en pause, variables et éléments de page sans rien modifier.",
       "alt": [
-        "Clic droit sur une page web, puis cette commande montre le HTML de l'élément visé."
+        "`node --___-brk node_modules/.bin/jest -i` : déboguer les tests pas à pas."
       ],
       "fact": "Dans la console d'un navigateur, $0 désigne l'élément sélectionné dans l'onglet des éléments."
     },
@@ -113,9 +113,9 @@
       "row": 5,
       "col": 0,
       "answer": "BUTTON",
-      "clue": "Élément d'une page sur lequel on clique pour déclencher une action.",
+      "clue": "Élément qu'un test d'interface clique, trouvé par son rôle et son libellé.",
       "alt": [
-        "`page.getByRole('___', { name: 'Envoyer' })`"
+        "`await page.getByRole('___').click();` : action d'un test Playwright."
       ],
       "fact": "Dans un formulaire HTML, un bouton sans attribut type envoie le formulaire par défaut."
     },
@@ -137,9 +137,9 @@
       "row": 8,
       "col": 2,
       "answer": "BOOLEAN",
-      "clue": "Type qui n'a que deux valeurs : vrai ou faux.",
+      "clue": "Type de la condition attendue par `assertTrue` : vrai ou faux.",
       "alt": [
-        "`___ actif = true;` en Java"
+        "`___ ok = panier.estVide(); assertTrue(ok);`"
       ],
       "fact": "Le nom du type rend hommage à George Boole, logicien du XIXe siècle."
     },
@@ -161,7 +161,7 @@
       "row": 10,
       "col": 5,
       "answer": "DISABLED",
-      "clue": "Se dit d'un champ grisé, avec lequel on ne peut pas interagir.",
+      "clue": "État d'un bouton grisé qu'un test Playwright vérifie avec `toBe___()`.",
       "alt": [
         "`@___(\"bug #12\")` : JUnit 5 ignore ce test et le signale dans le rapport."
       ],
@@ -209,9 +209,9 @@
       "row": 14,
       "col": 10,
       "answer": "LOG",
-      "clue": "Message horodaté qu'un programme écrit pour raconter ce qu'il fait.",
+      "clue": "Trace écrite à l'exécution, qu'on relit pour comprendre l'échec d'un test.",
       "alt": [
-        "`console.___('total =', total);`"
+        "`cy.___('panier rempli');` : Cypress inscrit un message dans le journal du test."
       ],
       "fact": "Le mot vient du « log book », le journal de bord des marins."
     },
@@ -293,9 +293,9 @@
       "row": 1,
       "col": 6,
       "answer": "WARN",
-      "clue": "Niveau de message qui alerte d'un souci sans arrêter le programme.",
+      "clue": "Niveau de journal d'un souci non bloquant, qu'un test peut surveiller avec un espion.",
       "alt": [
-        "`console.___('Méthode dépréciée');`"
+        "`jest.spyOn(console, '___')` : guetter les alertes émises pendant un test."
       ],
       "fact": "La bibliothèque java.util.logging nomme ce niveau WARNING, alors que SLF4J propose la méthode warn()."
     },
@@ -305,9 +305,9 @@
       "row": 1,
       "col": 9,
       "answer": "DELETE",
-      "clue": "Méthode HTTP qui supprime une ressource.",
+      "clue": "Méthode HTTP qu'un test d'API envoie pour effacer le compte créé pour l'essai.",
       "alt": [
-        "`await request.___('/users/7');` efface le compte de test."
+        "`await request.___('/users/7');` : nettoyage après un test Playwright."
       ],
       "fact": "Cette méthode est idempotente : la répéter laisse le serveur dans le même état, même si la réponse change."
     },
@@ -317,11 +317,11 @@
       "row": 1,
       "col": 11,
       "answer": "STATUS",
-      "clue": "Code à trois chiffres d'une réponse HTTP, comme 200 ou 404.",
+      "clue": "Verdict d'un test dans un rapport : réussi, échoué ou ignoré.",
       "alt": [
-        "`assert response.___ == 200  # Playwright Python`"
+        "`expect(response.___()).toBe(200);` : vérifier le code renvoyé à un test d'API."
       ],
-      "fact": "Un code 200 ne prouve pas que la réponse est bonne : un test d'API vérifie aussi le corps."
+      "fact": "Le rapport HTML de Playwright permet de filtrer les tests selon leur verdict."
     },
     {
       "number": 8,
@@ -329,9 +329,9 @@
       "row": 3,
       "col": 0,
       "answer": "SUBMIT",
-      "clue": "Envoyer un formulaire au serveur.",
+      "clue": "Action qu'un test d'interface déclenche pour envoyer un formulaire rempli.",
       "alt": [
-        "`<input type=\"___\" value=\"Envoyer\">`"
+        "`cy.get('form').___();` : Cypress envoie le formulaire testé."
       ],
       "fact": "Appuyer sur Entrée dans un champ de texte peut envoyer un formulaire sans aucun clic."
     },
@@ -353,11 +353,11 @@
       "row": 5,
       "col": 3,
       "answer": "THROWS",
-      "clue": "Mot-clé Java qui annonce, dans une signature, les exceptions possibles.",
+      "clue": "Mot-clé qui laisse une méthode de test propager une exception vérifiée, sans `catch`.",
       "alt": [
-        "`void lire() ___ IOException {}`"
+        "`@Test void lire() ___ IOException { lecteur.lire(); }`"
       ],
-      "fact": "Ne pas confondre : throws déclare des exceptions possibles, tandis que throw en lance une."
+      "fact": "Une exception qui sort d'une méthode de test fait échouer ce test dans JUnit."
     },
     {
       "number": 14,
@@ -413,9 +413,9 @@
       "row": 12,
       "col": 3,
       "answer": "CONSOLE",
-      "clue": "Panneau de texte où s'affichent les messages d'un programme.",
+      "clue": "Sortie où le lanceur de tests affiche ses résultats et les messages du code testé.",
       "alt": [
-        "`___.error('Oups');` affiche un message en rouge dans le navigateur."
+        "`page.on('___', m => logs.push(m.text()))` : un test capte les messages de la page."
       ],
       "fact": "Par défaut, pytest capture ce qu'affiche un test et ne le montre que s'il échoue ; l'option -s le laisse passer."
     },

@@ -2,7 +2,7 @@
 mot: "DAST"
 titre: "Test dynamique"
 niveau: 3
-voir_aussi: [SAST, DIND]
+voir_aussi: [SAST]
 docs:
   - titre: "Documentation GitLab – Test dynamique"
     url: https://docs.gitlab.com/user/application_security/dast/

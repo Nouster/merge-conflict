@@ -78,9 +78,9 @@
       "row": 3,
       "col": 0,
       "answer": "CLASS",
-      "clue": "Modèle Java qui regroupe champs et méthodes, et sert à créer des objets.",
+      "clue": "Mot-clé qui déclare le conteneur Java des méthodes `@Test`.",
       "alt": [
-        "`___ PanierTest { @Test void total() {} }` : quel mot-clé manque ?"
+        "`___ PanierTest { @Test void total() {} }`"
       ],
       "fact": "Avec JUnit 5, la classe de test n'a pas besoin d'être `public`."
     },
@@ -102,11 +102,11 @@
       "row": 4,
       "col": 4,
       "answer": "EXIT",
-      "clue": "`System.___(1);` : arrêter la JVM en signalant un échec.",
+      "clue": "`System.___(1);` : code non nul qui fait échouer le job lançant ce test maison.",
       "alt": [
-        "`process.___(1);` : quitter Node en signalant un échec."
+        "`process.___Code = 1;` : signaler des tests en échec sans couper Node."
       ],
-      "fact": "Un code de sortie différent de 0 fait échouer l'étape d'intégration continue."
+      "fact": "Un job de CI est en échec quand une commande se termine avec un code non nul."
     },
     {
       "number": 10,
@@ -114,11 +114,11 @@
       "row": 5,
       "col": 8,
       "answer": "ITEM",
-      "clue": "Un élément d'une liste ou d'un panier (mot anglais).",
+      "clue": "Objet pytest qui représente un cas de test collecté : `pytest.___`.",
       "alt": [
-        "`for (const ___ of panier) total += ___.prix;` : un article à la fois."
+        "`def pytest_runtest_setup(___):` : hook appelé avant chaque cas collecté."
       ],
-      "fact": "`assertEquals(3, items.size())` vérifie le nombre d'éléments, pas leur contenu."
+      "fact": "Le hook `pytest_collection_modifyitems` permet de filtrer ou réordonner les tests collectés."
     },
     {
       "number": 12,
@@ -126,11 +126,11 @@
       "row": 6,
       "col": 0,
       "answer": "RETURN",
-      "clue": "Mot-clé qui termine la méthode et renvoie son résultat à l'appelant.",
+      "clue": "`when(repo.find(1)).then___(user);` : fixer la réponse d'un mock Mockito.",
       "alt": [
-        "`int doubler(int n) { ___ n * 2; }` : quel mot-clé manque ?"
+        "`jest.fn().mock___Value(42)` : ce que la doublure doit renvoyer."
       ],
-      "fact": "Dans Jest, oublier `return` devant une promesse peut terminer le test trop tôt."
+      "fact": "Un mock non configuré renvoie une valeur par défaut, comme `null`, `0` ou `false`."
     },
     {
       "number": 13,
@@ -138,9 +138,9 @@
       "row": 8,
       "col": 0,
       "answer": "CATCH",
-      "clue": "`try { lire(); } ___ (Exception e) {}` : le mot-clé qui intercepte l'erreur.",
+      "clue": "`try { payer(); fail(); } ___ (Exception e) {}` : ancien test d'exception.",
       "alt": [
-        "Bloc Java qui reçoit l'exception pour la traiter au lieu de la laisser remonter."
+        "Bloc Java qui intercepte l'erreur ; `assertThrows` évite de l'écrire dans un test."
       ],
       "fact": "Un bloc `catch` vide avale l'erreur : un test peut alors réussir à tort."
     },
@@ -150,9 +150,9 @@
       "row": 8,
       "col": 7,
       "answer": "STACK",
-      "clue": "Structure « dernier entré, premier sorti » qui mémorise les appels en cours.",
+      "clue": "Pile des appels affichée sous un test en échec : la « ___ trace ».",
       "alt": [
-        "`new Error().___` : texte JavaScript qui liste les appels en cours."
+        "`new Error().___` : texte JavaScript que Jest exploite pour situer un échec."
       ],
       "fact": "Une récursion sans fin remplit la pile d'appels et lève `StackOverflowError` en Java."
     },
@@ -162,9 +162,9 @@
       "row": 9,
       "col": 5,
       "answer": "TRY",
-      "clue": "Mot-clé Java du bloc qui entoure le code risqué, avant `catch`.",
+      "clue": "`___ (var m = mockStatic(Util.class)) {}` : bloc qui referme la doublure.",
       "alt": [
-        "`___ { lire(); } finally { fermer(); }` : quel mot-clé ouvre le bloc surveillé ?"
+        "Bloc dont le `finally` ferme le navigateur même si le test échoue."
       ],
       "fact": "En Java, ce bloc exige un `catch` ou un `finally`, sauf s'il déclare des ressources."
     },
@@ -198,9 +198,9 @@
       "row": 12,
       "col": 0,
       "answer": "SAVE",
-      "clue": "Enregistrer des données pour les retrouver plus tard (verbe anglais).",
+      "clue": "`verify(repo).___(commande);` : contrôler que le service a enregistré la commande.",
       "alt": [
-        "`verify(repo).___(commande);` : on contrôle que la commande a bien été enregistrée."
+        "Méthode d'un dépôt Spring Data qu'un test `@DataJpaTest` appelle pour persister."
       ],
       "fact": "Avec un mock du dépôt, on vérifie la demande d'enregistrement sans toucher à une vraie base."
     },
@@ -222,9 +222,9 @@
       "row": 15,
       "col": 0,
       "answer": "PRINTLN",
-      "clue": "`System.out.___(total);` : afficher une valeur puis passer à la ligne.",
+      "clue": "`System.out.___(total);` : débogage de fortune dans un test, avec saut de ligne.",
       "alt": [
-        "Méthode Java de débogage qui écrit en console et termine par un retour à la ligne."
+        "Trace console Java que SonarQube conseille de remplacer par un logger."
       ],
       "fact": "En Java, `print` n'ajoute pas de fin de ligne, contrairement à `println`."
     },
@@ -234,11 +234,11 @@
       "row": 15,
       "col": 8,
       "answer": "FINAL",
-      "clue": "`___ int taux = 20;` : mot-clé Java qui interdit de réaffecter.",
+      "clue": "Mot-clé d'une classe que Mockito ne peut simuler sans son moteur « inline ».",
       "alt": [
-        "Mot-clé Java qui, posé sur une classe, empêche d'en hériter."
+        "`___ int ATTENDU = 20;` : valeur de référence d'un test, non réaffectable."
       ],
-      "fact": "Depuis Mockito 5, les classes `final` peuvent être simulées sans réglage particulier."
+      "fact": "Depuis Mockito 5, le moteur « inline » est utilisé par défaut."
     },
     {
       "number": 27,
@@ -270,9 +270,9 @@
       "row": 0,
       "col": 2,
       "answer": "FATAL",
-      "clue": "Se dit d'une erreur si grave que le programme ne peut pas continuer (anglais).",
+      "clue": "`___ ERROR: Reached heap limit` : Jest s'arrête net, mémoire épuisée.",
       "alt": [
-        "Niveau de journal le plus grave de Log4j, au-dessus de `ERROR`."
+        "`log.___(\"base de test absente\");` : niveau Log4j au-dessus d'`ERROR`."
       ],
       "fact": "SLF4J n'a pas ce niveau de journal, contrairement à Log4j."
     },
@@ -306,9 +306,9 @@
       "row": 3,
       "col": 4,
       "answer": "SEARCH",
-      "clue": "Chercher un texte dans le code ou dans une page (verbe anglais).",
+      "clue": "`page.getByRole('___box')` : cibler le champ de recherche dans un test.",
       "alt": [
-        "`page.getByRole('___box')` : cibler le champ où l'on tape sa requête."
+        "`getByRole('___')` : repérer en test la zone ARIA dédiée à la recherche."
       ],
       "fact": "Playwright conseille de cibler les éléments par leur rôle et leur nom visible."
     },
@@ -418,11 +418,11 @@
       "row": 12,
       "col": 2,
       "answer": "VALID",
-      "clue": "Se dit d'une donnée qui respecte les règles attendues (adjectif anglais).",
+      "clue": "Classe d'équivalence des entrées acceptées, testée à côté des entrées refusées.",
       "alt": [
-        "`@___` devant un paramètre Spring demande de contrôler ses contraintes."
+        "`@___` sur un corps Spring : un test MockMvc attend alors 400 si une règle échoue."
       ],
-      "fact": "On teste aussi les données refusées : les bugs se cachent souvent là."
+      "fact": "Le partitionnement en classes d'équivalence évite de tester toutes les valeurs possibles."
     },
     {
       "number": 25,

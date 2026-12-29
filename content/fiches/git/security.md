@@ -2,7 +2,7 @@
 mot: "SECURITY"
 titre: "Sécurité du dépôt"
 niveau: 2
-voir_aussi: [CVE, AUDIT]
+voir_aussi: [AUDIT]
 docs:
   - titre: "Documentation GitHub – Sécurité du dépôt"
     url: https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository

@@ -2,7 +2,7 @@
 mot: "CSR"
 titre: "Rendu côté client"
 niveau: 3
-voir_aussi: [SPA, HINT]
+voir_aussi: [SPA]
 docs:
   - titre: MDN
     url: https://developer.mozilla.org/en-US/docs/Glossary/CSR

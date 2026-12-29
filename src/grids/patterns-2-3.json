@@ -10,161 +10,65 @@
   "height": 19,
   "mystery": {
     "answer": "HIERARCHY",
-    "clue": "Organisation en niveaux, parents au-dessus de leurs enfants.",
+    "clue": "Étages parent-enfants que le Composite et le Visiteur parcourent.",
     "fact": "Le composite modélise ce genre de structure, comme des dossiers et des fichiers.",
     "cells": [
       [
-        15,
-        0
-      ],
-      [
-        2,
-        8
-      ],
-      [
-        13,
-        12
-      ],
-      [
-        5,
-        0
-      ],
-      [
-        10,
-        5
-      ],
-      [
-        18,
-        6
-      ],
-      [
-        8,
-        2
-      ],
-      [
-        9,
+        12,
         1
       ],
       [
-        6,
-        4
+        2,
+        5
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        18,
+        9
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        7,
+        5
       ]
     ]
   },
   "words": [
     {
-      "number": 2,
+      "number": 1,
       "dir": "across",
       "row": 0,
       "col": 3,
-      "answer": "SUBSYSTEM",
-      "clue": "Ensemble de classes qu'une façade cache derrière une interface simple.",
+      "answer": "POSTEL",
+      "clue": "« Loi de ___ » : strict dans ce qu'on envoie, tolérant dans ce qu'on reçoit.",
       "alt": [
-        "La façade connaît le ___, pas l'inverse."
+        "Aussi appelée principe de robustesse."
       ],
-      "fact": "La façade n'interdit pas d'accéder directement à ces classes si besoin."
+      "fact": "Jon Postel l'a formulée pour les protocoles d'Internet."
     },
     {
-      "number": 6,
+      "number": 4,
       "dir": "across",
-      "row": 2,
-      "col": 3,
-      "answer": "PIPELINE",
-      "clue": "Suite d'étapes où chacune transforme la sortie de la précédente.",
-      "alt": [
-        "`lines.stream().map(…).filter(…).toList()` en forme un."
-      ],
-      "fact": "L'idée vient des tubes d'Unix."
-    },
-    {
-      "number": 8,
-      "dir": "across",
-      "row": 3,
+      "row": 1,
       "col": 0,
-      "answer": "TYPE",
-      "clue": "Classe de valeurs et les opérations permises dessus, en anglais.",
-      "alt": [
-        "`record Email(String value)` crée un ___ métier."
-      ],
-      "fact": "Un type précis évite de confondre deux chaînes."
-    },
-    {
-      "number": 9,
-      "dir": "across",
-      "row": 3,
-      "col": 10,
-      "answer": "MAP",
-      "clue": "`registry = new Hash___<String, Supplier<Shape>>();`",
-      "alt": [
-        "`stream.___(mapper::toDto)`"
-      ],
-      "fact": "Elle remplace souvent une longue suite de `if`."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 4,
-      "col": 3,
-      "answer": "RESOURCE",
-      "clue": "Chose limitée à ouvrir puis fermer : fichier, connexion, socket.",
-      "alt": [
-        "`try (var ___ = open())` la ferme seul."
-      ],
-      "fact": "En REST, le même mot désigne ce que désigne une URL."
-    },
-    {
-      "number": 13,
-      "dir": "across",
-      "row": 6,
-      "col": 2,
-      "answer": "LAYERED",
-      "clue": "Qualifie une architecture où chaque niveau ne s'appuie que sur celui d'en dessous.",
-      "alt": [
-        "« ___ architecture » : présentation, métier, données."
-      ],
-      "fact": "C'est le style le plus répandu et le plus simple à expliquer."
-    },
-    {
-      "number": 14,
-      "dir": "across",
-      "row": 6,
-      "col": 10,
-      "answer": "TEE",
-      "clue": "Branchement qui envoie un flux vers deux destinations.",
-      "alt": [
-        "`ls | ___ out.txt`"
-      ],
-      "fact": "Le nom vient du raccord en T de plomberie."
-    },
-    {
-      "number": 15,
-      "dir": "across",
-      "row": 8,
-      "col": 7,
-      "answer": "ACTION",
-      "clue": "Objet qui décrit ce qui s'est passé, envoyé à un store.",
-      "alt": [
-        "`dispatch({ type: \"todo/added\" })` envoie une ___."
-      ],
-      "fact": "Elle porte un type et parfois une charge utile."
-    },
-    {
-      "number": 16,
-      "dir": "across",
-      "row": 9,
-      "col": 0,
-      "answer": "SHARD",
-      "clue": "Morceau d'une base réparti sur un autre serveur.",
-      "alt": [
-        "`___ = hash(userId) % 4`"
-      ],
-      "fact": "La clé de répartition se change difficilement."
-    },
-    {
-      "number": 18,
-      "dir": "across",
-      "row": 10,
-      "col": 4,
       "answer": "RACE",
       "clue": "« ___ condition » : résultat qui dépend de l'ordre des threads.",
       "alt": [
@@ -173,130 +77,10 @@
       "fact": "Ces bugs sont difficiles à reproduire."
     },
     {
-      "number": 19,
-      "dir": "across",
-      "row": 10,
-      "col": 9,
-      "answer": "FAIL",
-      "clue": "« ___ fast » : signaler l'erreur dès qu'elle survient.",
-      "alt": [
-        "`Objects.requireNonNull(x)` applique « ___ fast »."
-      ],
-      "fact": "Un échec précoce est plus facile à diagnostiquer."
-    },
-    {
-      "number": 21,
-      "dir": "across",
-      "row": 12,
-      "col": 1,
-      "answer": "GRAPH",
-      "clue": "Ensemble de nœuds reliés, où les cycles sont permis.",
-      "alt": [
-        "`Map<Node, List<Node>>` en représente un."
-      ],
-      "fact": "Un arbre en est un cas sans cycle."
-    },
-    {
-      "number": 24,
-      "dir": "across",
-      "row": 13,
-      "col": 6,
-      "answer": "RESTORE",
-      "clue": "Remettre un objet dans l'état sauvegardé, en anglais.",
-      "alt": [
-        "`editor.___(memento);`"
-      ],
-      "fact": "L'annulation s'appuie sur cette opération."
-    },
-    {
-      "number": 27,
-      "dir": "across",
-      "row": 15,
-      "col": 5,
-      "answer": "REFERENT",
-      "clue": "Objet visé par un pointeur, par exemple un pointeur faible.",
-      "alt": [
-        "`weakRef.get()` renvoie le ___."
-      ],
-      "fact": "Le ramasse-miettes peut le supprimer s'il n'est que faiblement référencé."
-    },
-    {
-      "number": 28,
-      "dir": "across",
-      "row": 17,
-      "col": 0,
-      "answer": "SAVE",
-      "clue": "Persister un objet, nom de méthode courant d'un dépôt, en anglais.",
-      "alt": [
-        "`repository.___(user);`"
-      ],
-      "fact": "Avec Spring Data, il insère ou met à jour."
-    },
-    {
-      "number": 29,
-      "dir": "across",
-      "row": 18,
-      "col": 3,
-      "answer": "EXTRINSIC",
-      "clue": "Dans le poids mouche, l'état propre à chaque usage, passé en paramètre.",
-      "alt": [
-        "La position d'une lettre à l'écran : « ___ state »."
-      ],
-      "fact": "Le sortir de l'objet permet de le partager."
-    },
-    {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 0,
-      "answer": "POLTERGEIST",
-      "clue": "Anti-patron : objet éphémère qui ne fait que déclencher d'autres objets.",
-      "alt": [
-        "Un « ___ » apparaît, appelle, disparaît : on peut le supprimer."
-      ],
-      "fact": "Le nom allemand signifie « esprit frappeur »."
-    },
-    {
-      "number": 2,
-      "dir": "down",
-      "row": 0,
-      "col": 3,
-      "answer": "SUPER",
-      "clue": "Mot-clé Java qui appelle la méthode ou le constructeur du parent.",
-      "alt": [
-        "`___.close();`"
-      ],
-      "fact": "Le patron de méthode évite qu'on doive l'appeler."
-    },
-    {
-      "number": 3,
-      "dir": "down",
-      "row": 0,
-      "col": 8,
-      "answer": "SPI",
-      "clue": "Sigle : interface qu'un fournisseur implémente pour se brancher sur un framework.",
-      "alt": [
-        "`ServiceLoader` charge les implémentations d'un ___."
-      ],
-      "fact": "L'API s'appelle ; le SPI s'implémente."
-    },
-    {
-      "number": 4,
-      "dir": "down",
-      "row": 0,
-      "col": 10,
-      "answer": "ELEMENT",
-      "clue": "Dans le visiteur, l'objet visité qui expose une méthode d'acceptation.",
-      "alt": [
-        "`interface ___ { void accept(Visitor v); }`"
-      ],
-      "fact": "Ajouter un type d'élément oblige à changer les visiteurs."
-    },
-    {
       "number": 5,
-      "dir": "down",
-      "row": 1,
-      "col": 12,
+      "dir": "across",
+      "row": 2,
+      "col": 10,
       "answer": "SRP",
       "clue": "Sigle : une classe n'a qu'une seule raison de changer.",
       "alt": [
@@ -306,57 +90,165 @@
     },
     {
       "number": 7,
-      "dir": "down",
-      "row": 2,
-      "col": 5,
-      "answer": "POSTEL",
-      "clue": "« Loi de ___ » : strict dans ce qu'on envoie, tolérant dans ce qu'on reçoit.",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "answer": "SHARD",
+      "clue": "Morceau d'une base réparti sur un autre serveur.",
       "alt": [
-        "Aussi appelée principe de robustesse."
+        "`___ = hash(userId) % 4`"
       ],
-      "fact": "Jon Postel l'a formulée pour les protocoles d'Internet."
+      "fact": "La clé de répartition se change difficilement."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 3,
+      "col": 7,
+      "answer": "MAP",
+      "clue": "`registry = new Hash___<String, Supplier<Shape>>();`",
+      "alt": [
+        "`stream.___(mapper::toDto)`"
+      ],
+      "fact": "Elle remplace souvent une longue suite de `if`."
     },
     {
       "number": 11,
-      "dir": "down",
-      "row": 4,
-      "col": 7,
-      "answer": "USECASE",
-      "clue": "Classe qui réalise une intention de l'utilisateur, en un seul mot anglais.",
+      "dir": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "ACTION",
+      "clue": "Objet qui décrit ce qui s'est passé, envoyé à un store.",
       "alt": [
-        "`class RegisterUser___` : ni web ni base."
+        "`dispatch({ type: \"todo/added\" })` envoie une ___."
       ],
-      "fact": "La Clean Architecture les met au centre."
+      "fact": "Elle porte un type et parfois une charge utile."
     },
     {
       "number": 12,
-      "dir": "down",
-      "row": 5,
-      "col": 12,
-      "answer": "KERNEL",
-      "clue": "« Shared ___ » : petit modèle commun à deux contextes en DDD.",
+      "dir": "across",
+      "row": 6,
+      "col": 7,
+      "answer": "TTL",
+      "clue": "Sigle : passé ce délai, l'entrée d'un cache est périmée et doit être rechargée.",
       "alt": [
-        "Le noyau d'un système d'exploitation porte ce nom."
+        "`cache.put(key, value, Duration.ofMinutes(5))` : ces 5 minutes sont le ___."
       ],
-      "fact": "Chaque changement demande l'accord des deux équipes."
+      "fact": "Ajouter un aléa à cette durée évite que mille clés expirent au même instant."
     },
     {
-      "number": 13,
-      "dir": "down",
-      "row": 6,
-      "col": 2,
-      "answer": "LOCATOR",
-      "clue": "« Service ___ » : annuaire qu'un objet interroge pour trouver ses dépendances.",
+      "number": 14,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "ENTITY",
+      "clue": "En DDD, objet reconnu à son identité, même si tous ses attributs changent.",
       "alt": [
-        "`Services.lookup(Mailer.class)` en est un."
+        "Deux clients homonymes restent distincts grâce à leur `id` : chacun est une « ___ »."
       ],
-      "fact": "Il cache les dépendances, contrairement à l'injection."
+      "fact": "Son contraire, le Value Object, n'a pas d'identité et se compare par ses valeurs."
     },
     {
       "number": 17,
-      "dir": "down",
+      "dir": "across",
+      "row": 8,
+      "col": 8,
+      "answer": "PROXY",
+      "clue": "Doublure qui retarde la création du vrai objet ou vérifie les droits avant lui.",
+      "alt": [
+        "Hibernate en glisse un à la place d'une entité `LAZY`, chargée au premier accès."
+      ],
+      "fact": "Le JDK sait en fabriquer à l'exécution pour des interfaces, avec `java.lang.reflect`."
+    },
+    {
+      "number": 18,
+      "dir": "across",
       "row": 9,
-      "col": 4,
+      "col": 1,
+      "answer": "RESOURCE",
+      "clue": "Ce que l'idiome RAII libère tout seul : fichier, verrou, connexion (anglais).",
+      "alt": [
+        "Object Pool : la chose coûteuse qu'il prête puis reprend, comme une connexion (anglais)."
+      ],
+      "fact": "En REST, le même mot désigne ce que désigne une URL."
+    },
+    {
+      "number": 20,
+      "dir": "across",
+      "row": 10,
+      "col": 10,
+      "answer": "TEE",
+      "clue": "Nom Unix du raccord d'un « Wire Tap » : chaque message file aussi vers un 2e canal.",
+      "alt": [
+        "`new ___OutputStream(file, console)` : écrire aux deux endroits."
+      ],
+      "fact": "Le nom vient du raccord en T de plomberie."
+    },
+    {
+      "number": 22,
+      "dir": "across",
+      "row": 11,
+      "col": 1,
+      "answer": "SERVANT",
+      "clue": "Patron : un objet rend le même service à des classes qui ne le codent pas.",
+      "alt": [
+        "`mover.moveTo(shape, p)` : `mover` tient le rôle de « ___ » pour toutes les formes."
+      ],
+      "fact": "Les objets servis n'ont qu'à offrir une petite interface, sans classe mère commune."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "SAVE",
+      "clue": "Persister un objet, nom de méthode courant d'un dépôt, en anglais.",
+      "alt": [
+        "`repository.___(user);`"
+      ],
+      "fact": "Avec Spring Data, il insère ou met à jour."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 14,
+      "col": 3,
+      "answer": "ROLE",
+      "clue": "Subject, Observer : chacun désigne un « ___ » à jouer, pas une classe imposée.",
+      "alt": [
+        "Une même classe peut être « Component » ici et « Subject » ailleurs : un ___ par patron."
+      ],
+      "fact": "Les noms du GoF désignent des rôles : vos classes n'ont pas à les porter."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 15,
+      "col": 8,
+      "answer": "FAIL",
+      "clue": "« ___ fast » : signaler l'erreur dès qu'elle survient.",
+      "alt": [
+        "`Objects.requireNonNull(x)` applique « ___ fast »."
+      ],
+      "fact": "Un échec précoce est plus facile à diagnostiquer."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "PIPELINE",
+      "clue": "Suite d'étapes où chacune transforme la sortie de la précédente.",
+      "alt": [
+        "`lines.stream().map(…).filter(…).toList()` en forme un."
+      ],
+      "fact": "L'idée vient des tubes d'Unix."
+    },
+    {
+      "number": 29,
+      "dir": "across",
+      "row": 18,
+      "col": 8,
       "answer": "DROP",
       "clue": "Rejeter des éléments quand le consommateur ne suit plus (mot anglais).",
       "alt": [
@@ -365,34 +257,70 @@
       "fact": "Jeter vaut parfois mieux que saturer la mémoire."
     },
     {
-      "number": 19,
+      "number": 1,
       "dir": "down",
-      "row": 10,
-      "col": 9,
-      "answer": "FACTORIES",
-      "clue": "En anglais, au pluriel : les objets spécialisés dans la création d'autres objets.",
-      "alt": [
-        "L'Abstract Factory les regroupe par famille."
-      ],
-      "fact": "Passer par elles évite d'éparpiller les `new`."
-    },
-    {
-      "number": 20,
-      "dir": "down",
-      "row": 10,
-      "col": 11,
-      "answer": "INTRINSIC",
-      "clue": "Dans le poids mouche, l'état partagé qui ne dépend pas du contexte.",
-      "alt": [
-        "La forme d'une lettre, mais pas sa position : « ___ state »."
-      ],
-      "fact": "Il doit être immuable pour être partagé."
-    },
-    {
-      "number": 22,
-      "dir": "down",
-      "row": 12,
+      "row": 0,
       "col": 3,
+      "answer": "PEER",
+      "clue": "Nœud à la fois client et serveur d'un autre, son égal dans le réseau.",
+      "alt": [
+        "« ___-to-___ » : architecture sans serveur central, comme BitTorrent."
+      ],
+      "fact": "Plus il y a de participants, plus un tel réseau gagne en capacité."
+    },
+    {
+      "number": 2,
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "answer": "SPI",
+      "clue": "Sigle : interface qu'un fournisseur implémente pour se brancher sur un framework.",
+      "alt": [
+        "`ServiceLoader` charge les implémentations d'un ___."
+      ],
+      "fact": "L'API s'appelle ; le SPI s'implémente."
+    },
+    {
+      "number": 3,
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "answer": "ELEMENT",
+      "clue": "Dans le visiteur, l'objet visité qui expose une méthode d'acceptation.",
+      "alt": [
+        "`interface ___ { void accept(Visitor v); }`"
+      ],
+      "fact": "Ajouter un type d'élément oblige à changer les visiteurs."
+    },
+    {
+      "number": 4,
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "answer": "RESTORE",
+      "clue": "Remettre un objet dans l'état sauvegardé, en anglais.",
+      "alt": [
+        "`editor.___(memento);`"
+      ],
+      "fact": "L'annulation s'appuie sur cette opération."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 2,
+      "col": 12,
+      "answer": "PROTOTYPE",
+      "clue": "Patron qui crée un objet en copiant un exemplaire déjà configuré.",
+      "alt": [
+        "`registry.get(\"orc\").copy()` : chaque monstre naît d'un modèle, sans `new`."
+      ],
+      "fact": "En JavaScript, l'héritage lui-même repose sur une chaîne d'objets modèles."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 3,
+      "col": 2,
       "answer": "ADAPTEE",
       "clue": "L'objet existant, à l'interface incompatible, qu'on enveloppe pour le brancher.",
       "alt": [
@@ -401,40 +329,112 @@
       "fact": "Il ignore qu'on l'adapte."
     },
     {
-      "number": 23,
+      "number": 10,
       "dir": "down",
-      "row": 12,
-      "col": 7,
-      "answer": "SELF",
-      "clue": "Référence de l'objet à lui-même en Python ou en Ruby (mot anglais).",
+      "row": 3,
+      "col": 9,
+      "answer": "POOL",
+      "clue": "« Object ___ » : des connexions déjà ouvertes, empruntées puis restituées.",
       "alt": [
-        "Python : premier paramètre `___`."
+        "HikariCP en gère un : `close()` rend la connexion au ___ sans la fermer."
       ],
-      "fact": "En Java, c'est le rôle de `this`."
+      "fact": "Oublier de rendre les connexions finit par bloquer toutes les requêtes en attente."
     },
     {
-      "number": 25,
+      "number": 13,
       "dir": "down",
-      "row": 14,
-      "col": 5,
-      "answer": "TRAIT",
-      "clue": "Unité de comportement réutilisable que Scala et PHP déclarent avec un mot-clé dédié.",
+      "row": 6,
+      "col": 8,
+      "answer": "TYPE",
+      "clue": "Patron « ___ Object » : un objet joue le rôle de catégorie pour d'autres objets.",
       "alt": [
-        "Scala et PHP ont ce mot-clé."
+        "`record Email(String value)` : un ___ métier contre la « Primitive Obsession »."
       ],
-      "fact": "Le concept a été formalisé en 2003."
+      "fact": "Un type précis évite de confondre deux chaînes."
     },
     {
-      "number": 26,
+      "number": 15,
       "dir": "down",
-      "row": 15,
-      "col": 0,
+      "row": 7,
+      "col": 4,
+      "answer": "TWO",
+      "clue": "« ___-phase commit » : tous les participants votent, puis on valide partout.",
+      "alt": [
+        "Saga évite le protocole 2PC, c'est-à-dire « ___ Phase Commit », et ses verrous."
+      ],
+      "fact": "Si le coordinateur tombe après les votes, les participants peuvent rester bloqués."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 7,
+      "col": 10,
       "answer": "HOST",
       "clue": "Programme qui charge et exécute des extensions, en anglais.",
       "alt": [
         "Les plugins se branchent sur un ___."
       ],
       "fact": "L'en-tête HTTP du même nom désigne le serveur visé."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 9,
+      "col": 3,
+      "answer": "SERVERLESS",
+      "clue": "Architecture où des fonctions démarrent à la demande, sans serveur à administrer.",
+      "alt": [
+        "AWS Lambda en est l'exemple : facturé à l'exécution, zéro instance au repos."
+      ],
+      "fact": "Il y a bien des serveurs, mais leur gestion revient au fournisseur."
+    },
+    {
+      "number": 21,
+      "dir": "down",
+      "row": 10,
+      "col": 11,
+      "answer": "EVENTLOOP",
+      "clue": "Un seul thread dépile les évènements et lance leur traitement, sans fin.",
+      "alt": [
+        "Dans Node.js, un calcul long la bloque et plus aucune requête n'avance."
+      ],
+      "fact": "Elle permet de servir des milliers de connexions sans créer un thread pour chacune."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 11,
+      "col": 1,
+      "answer": "SHARDING",
+      "clue": "Répartir les lignes d'une base sur plusieurs serveurs selon une clé.",
+      "alt": [
+        "Clients A à M sur un serveur, N à Z sur un autre : on fait du ___."
+      ],
+      "fact": "Une clé mal choisie crée un « hot shard » qui reçoit presque tout le trafic."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 12,
+      "col": 9,
+      "answer": "LOCATOR",
+      "clue": "« Service ___ » : annuaire qu'un objet interroge pour trouver ses dépendances.",
+      "alt": [
+        "`Services.lookup(Mailer.class)` en est un."
+      ],
+      "fact": "Il cache les dépendances, contrairement à l'injection."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 13,
+      "col": 6,
+      "answer": "KERNEL",
+      "clue": "« Shared ___ » : petit modèle commun à deux contextes en DDD.",
+      "alt": [
+        "Le noyau d'un système d'exploitation porte ce nom."
+      ],
+      "fact": "Chaque changement demande l'accord des deux équipes."
     }
   ]
 }

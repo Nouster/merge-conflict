@@ -2,7 +2,7 @@
 mot: PLAIN
 titre: "Sortie de build simple"
 niveau: 3
-voir_aussi: [PROPERTIES, CERT, MASKED]
+voir_aussi: [CERT, MASKED]
 docs:
   - titre: "Docker Docs – Sortie de build simple"
     url: https://docs.docker.com/reference/cli/docker/buildx/build/

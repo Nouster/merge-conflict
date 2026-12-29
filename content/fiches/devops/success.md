@@ -2,7 +2,7 @@
 mot: SUCCESS
 titre: "Condition success"
 niveau: 1
-voir_aussi: [BASH, DEBUG, INPUT]
+voir_aussi: [BASH, INPUT]
 docs:
   - titre: "GitHub Docs – Condition success"
     url: https://docs.github.com/en/actions/reference/workflows-and-actions/expressions

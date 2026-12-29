@@ -161,7 +161,7 @@
       "fact": "Par défaut, un Deployment remplace ses pods petit à petit : deux versions du modèle peuvent alors répondre en même temps."
     },
     {
-      "number": 17,
+      "number": 18,
       "dir": "across",
       "row": 11,
       "col": 0,
@@ -173,19 +173,7 @@
       "fact": "Ce critère seul pousse à créer toujours plus de groupes : avec un point par cluster, il devient parfait."
     },
     {
-      "number": 20,
-      "dir": "across",
-      "row": 11,
-      "col": 10,
-      "answer": "SLO",
-      "clue": "`kind: ___\nmetadata: {name: scoring}\nspec: {budgetingMethod: Occurrences}`",
-      "alt": [
-        "`___ = 0.999\nerror_budget = 1 - ___`"
-      ],
-      "fact": "Viser 100 % de disponibilité interdit tout déploiement : le budget d'erreur sert justement à oser livrer."
-    },
-    {
-      "number": 21,
+      "number": 22,
       "dir": "across",
       "row": 13,
       "col": 0,
@@ -197,7 +185,7 @@
       "fact": "Ce projet est né sous le nom KFServing, au sein de Kubeflow, avant de prendre son indépendance."
     },
     {
-      "number": 23,
+      "number": 24,
       "dir": "across",
       "row": 13,
       "col": 7,
@@ -209,7 +197,7 @@
       "fact": "Calculez la médiane sur le train et réutilisez-la en production : la recalculer sur chaque lot change le modèle en douce."
     },
     {
-      "number": 24,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 2,
@@ -221,7 +209,7 @@
       "fact": "NumPy étire les petites dimensions sans les copier : pratique, mais une forme (n,) contre (n, 1) produit une matrice n × n."
     },
     {
-      "number": 26,
+      "number": 27,
       "dir": "across",
       "row": 17,
       "col": 8,
@@ -233,7 +221,7 @@
       "fact": "Pour des ratios ou des taux de croissance, la moyenne arithmétique flatte le résultat."
     },
     {
-      "number": 27,
+      "number": 28,
       "dir": "across",
       "row": 18,
       "col": 0,
@@ -365,7 +353,19 @@
       "fact": "Autant d'entraînements que d'exemples : parfait sur cinquante lignes, ruineux sur un million."
     },
     {
-      "number": 18,
+      "number": 17,
+      "dir": "down",
+      "row": 10,
+      "col": 1,
+      "answer": "LOSS",
+      "clue": "`model.compile(___=\"mse\")`",
+      "alt": [
+        "`___ = criterion(pred, y)\n___.backward()`"
+      ],
+      "fact": "On optimise souvent une autre fonction que la métrique affichée, car elle doit se dériver."
+    },
+    {
+      "number": 19,
       "dir": "down",
       "row": 11,
       "col": 3,
@@ -377,7 +377,7 @@
       "fact": "Une barre peut montrer l'écart-type, l'erreur standard ou un intervalle de confiance : sans légende, impossible à lire."
     },
     {
-      "number": 19,
+      "number": 20,
       "dir": "down",
       "row": 11,
       "col": 7,
@@ -389,7 +389,7 @@
       "fact": "L'article de Lee et Seung dans Nature, en 1999, l'a rendue célèbre en montrant qu'elle découpe des visages en parties."
     },
     {
-      "number": 20,
+      "number": 21,
       "dir": "down",
       "row": 11,
       "col": 10,
@@ -401,19 +401,19 @@
       "fact": "Tirer les seuils au hasard paraît absurde, mais c'est ce qui permet aux forêts « extra-trees » de décorréler leurs arbres."
     },
     {
-      "number": 21,
+      "number": 22,
       "dir": "down",
       "row": 13,
       "col": 0,
       "answer": "KWARGS",
-      "clue": "`>>> m = Mock(); _ = m(lr=0.1)\n>>> m.call_args.___\n{'lr': 0.1}`",
+      "clue": "`def train(X, y, **___):\n    clf = XGBClassifier(**___)\n    return clf.fit(X, y)`",
       "alt": [
-        "`def log(*args, **___):\n    print(args, ___)`"
+        "`def hist(col, **___):\n    df[col].hist(**___)`"
       ],
       "fact": "Ce nom n'est qu'une convention : un paramètre mal orthographié y est avalé sans la moindre erreur."
     },
     {
-      "number": 22,
+      "number": 23,
       "dir": "down",
       "row": 13,
       "col": 5,
@@ -425,7 +425,7 @@
       "fact": "Oublier ce mode laisse le dropout actif : la même entrée donne alors des réponses différentes."
     },
     {
-      "number": 25,
+      "number": 26,
       "dir": "down",
       "row": 15,
       "col": 8,

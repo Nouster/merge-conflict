@@ -13,40 +13,40 @@
     "fact": "Clé primaire, unicité ou condition : la base la vérifie pour toutes les applications à la fois.",
     "cells": [
       [
-        16,
-        11
-      ],
-      [
-        2,
-        2
-      ],
-      [
-        6,
-        12
-      ],
-      [
-        13,
-        0
-      ],
-      [
-        14,
-        6
-      ],
-      [
-        8,
-        4
-      ],
-      [
-        1,
+        0,
         10
       ],
       [
-        18,
-        3
+        16,
+        1
       ],
       [
-        10,
-        9
+        11,
+        8
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        16,
+        7
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        18,
+        4
       ],
       [
         6,
@@ -61,9 +61,9 @@
       "row": 0,
       "col": 5,
       "answer": "EXPLICIT",
-      "clue": "En anglais, qualifie une conversion demandée par le développeur.",
+      "clue": "Se dit d'une conversion écrite avec `CAST`, pas faite toute seule (en anglais).",
       "alt": [
-        "`CAST` réalise une conversion dite, en anglais, « ___ »."
+        "Ouverte par `BEGIN`, pas en autocommit : une « ___ transaction »."
       ],
       "fact": "Elle évite les surprises des conversions que la base ferait toute seule."
     },
@@ -73,9 +73,9 @@
       "row": 1,
       "col": 0,
       "answer": "UUID",
-      "clue": "Identifiant de 128 bits, unique sans compteur central.",
+      "clue": "Type de clé primaire sur 128 bits, générable sans séquence centrale.",
       "alt": [
-        "`550e8400-e29b-41d4-a716-446655440000`"
+        "Type PostgreSQL de `550e8400-e29b-41d4-a716-446655440000`."
       ],
       "fact": "La version 7 commence par l'horodatage, ce qui ménage les index."
     },
@@ -85,9 +85,9 @@
       "row": 2,
       "col": 9,
       "answer": "TRIM",
-      "clue": "Fonction qui ôte les espaces au début et à la fin d'un texte.",
+      "clue": "Fonction SQL qui ôte les espaces au début et à la fin d'une valeur.",
       "alt": [
-        "`SELECT ___('  abc  ');`"
+        "`UPDATE client SET nom = ___(nom);` nettoie les blancs saisis en trop."
       ],
       "fact": "Elle sait aussi retirer d'autres caractères qu'on lui désigne."
     },
@@ -133,9 +133,9 @@
       "row": 7,
       "col": 6,
       "answer": "REPLACE",
-      "clue": "Fonction qui substitue un morceau de texte par un autre.",
+      "clue": "Fonction SQL qui substitue un morceau de texte par un autre dans une colonne.",
       "alt": [
-        "`SELECT ___(tel, ' ', '');`"
+        "`CREATE OR ___ VIEW v AS …` : redéfinir une vue sans la supprimer."
       ],
       "fact": "MySQL a aussi une instruction du même nom, qui supprime puis réinsère la ligne."
     },
@@ -145,14 +145,14 @@
       "row": 8,
       "col": 0,
       "answer": "BINARY",
-      "clue": "Données stockées en octets bruts, à la différence du texte.",
+      "clue": "Type MySQL d'octets bruts de longueur fixe, à la différence de `CHAR`.",
       "alt": [
-        "MySQL : `___(16)` pour un identifiant compact."
+        "MySQL : `___(16)` range un UUID en 16 octets plutôt qu'en texte."
       ],
       "fact": "PostgreSQL nomme son type pour ces données bytea."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "across",
       "row": 10,
       "col": 0,
@@ -164,31 +164,19 @@
       "fact": "Si on l'omet, le résultat de ce cas est NULL."
     },
     {
-      "number": 18,
-      "dir": "across",
-      "row": 10,
-      "col": 9,
-      "answer": "NVL",
-      "clue": "Fonction Oracle à deux arguments qui remplace un NULL.",
-      "alt": [
-        "`SELECT ___(remise, 0) FROM vente;`"
-      ],
-      "fact": "COALESCE fait la même chose partout et accepte plus de deux valeurs."
-    },
-    {
-      "number": 19,
+      "number": 17,
       "dir": "across",
       "row": 11,
-      "col": 5,
-      "answer": "TRUNC",
-      "clue": "Coupe un nombre ou une date sans arrondir.",
+      "col": 7,
+      "answer": "UNION",
+      "clue": "Empile les résultats de deux requêtes et retire les doublons.",
       "alt": [
-        "`SELECT date____('month', now());`"
+        "`SELECT a FROM t ___ SELECT a FROM u`"
       ],
-      "fact": "Appliquée à une colonne filtrée, elle empêche l'index ordinaire de servir."
+      "fact": "Les deux requêtes doivent avoir le même nombre de colonnes."
     },
     {
-      "number": 21,
+      "number": 18,
       "dir": "across",
       "row": 12,
       "col": 0,
@@ -200,7 +188,7 @@
       "fact": "Sans lui, la base doit dédoublonner, ce qui coûte un tri ou un hachage."
     },
     {
-      "number": 23,
+      "number": 20,
       "dir": "across",
       "row": 13,
       "col": 7,
@@ -212,31 +200,31 @@
       "fact": "Une moyenne identique peut cacher des écarts très différents."
     },
     {
-      "number": 25,
+      "number": 22,
       "dir": "across",
       "row": 14,
       "col": 0,
       "answer": "TEMPLATE",
-      "clue": "Modèle dont on part pour fabriquer un nouvel objet à l'identique.",
+      "clue": "`CREATE DATABASE app ___ base_vierge;` : cloner une base existante.",
       "alt": [
-        "`CREATE DATABASE app ___ base_vierge;`"
+        "PostgreSQL copie `___1` par défaut pour créer chaque nouvelle base."
       ],
       "fact": "PostgreSQL crée toute nouvelle base en copiant une base modèle."
     },
     {
-      "number": 27,
+      "number": 24,
       "dir": "across",
       "row": 15,
       "col": 7,
       "answer": "RANDOM",
-      "clue": "Fonction qui tire un nombre au hasard entre 0 et 1.",
+      "clue": "Fonction PostgreSQL : un nombre entre 0 et 1, différent à chaque ligne.",
       "alt": [
-        "`ORDER BY ___() LIMIT 1`"
+        "`ORDER BY ___() LIMIT 1` : une ligne prise au hasard."
       ],
       "fact": "Trier une grande table ainsi oblige à la lire en entier."
     },
     {
-      "number": 28,
+      "number": 26,
       "dir": "across",
       "row": 16,
       "col": 0,
@@ -248,7 +236,7 @@
       "fact": "MySQL obtient un effet voisin avec ON DUPLICATE KEY UPDATE."
     },
     {
-      "number": 29,
+      "number": 27,
       "dir": "across",
       "row": 18,
       "col": 1,
@@ -313,7 +301,7 @@
       "row": 0,
       "col": 12,
       "answer": "TIMEZONE",
-      "clue": "Réglage qui fixe le décalage utilisé pour afficher les heures.",
+      "clue": "Paramètre PostgreSQL qui décide de l'heure locale affichée d'un `timestamptz`.",
       "alt": [
         "`SET ___ = 'Europe/Paris';`"
       ],
@@ -358,18 +346,6 @@
     {
       "number": 15,
       "dir": "down",
-      "row": 9,
-      "col": 9,
-      "answer": "ENCODING",
-      "clue": "Façon de traduire les caractères en octets, comme UTF8.",
-      "alt": [
-        "`SHOW server____;`"
-      ],
-      "fact": "Dans MySQL, l'ancien utf8 ne stockait pas les emojis : il faut utf8mb4."
-    },
-    {
-      "number": 16,
-      "dir": "down",
       "row": 10,
       "col": 0,
       "answer": "ELASTIC",
@@ -380,19 +356,19 @@
       "fact": "On le place souvent à côté d'une base SQL pour la recherche en texte libre."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "down",
       "row": 10,
       "col": 2,
       "answer": "SSL",
-      "clue": "Ancien nom, resté d'usage, du chiffrement de la connexion au serveur.",
+      "clue": "Chiffrement de la connexion au serveur, exigé par `___mode=require`.",
       "alt": [
-        "Le « S » de HTTPS : TLS, que beaucoup appellent encore ___."
+        "`postgresql.conf` : `___ = on` autorise les connexions chiffrées."
       ],
       "fact": "Le protocole réellement utilisé aujourd'hui s'appelle TLS."
     },
     {
-      "number": 20,
+      "number": 17,
       "dir": "down",
       "row": 11,
       "col": 7,
@@ -404,7 +380,7 @@
       "fact": "Le mot fond ensemble « update » et « insert » ; le standard SQL propose plutôt MERGE."
     },
     {
-      "number": 22,
+      "number": 19,
       "dir": "down",
       "row": 13,
       "col": 5,
@@ -420,19 +396,19 @@
       }
     },
     {
-      "number": 24,
+      "number": 21,
       "dir": "down",
       "row": 13,
       "col": 11,
       "answer": "EPOCH",
-      "clue": "Instant zéro depuis lequel l'informatique compte les secondes : 1er janvier 1970.",
+      "clue": "`EXTRACT(___ FROM now())` : les secondes écoulées depuis 1970.",
       "alt": [
-        "`EXTRACT(___ FROM now())`"
+        "Champ à extraire d'un `timestamp` pour l'obtenir en secondes depuis 1970."
       ],
       "fact": "Compté sur 32 bits, ce compteur déborde en janvier 2038."
     },
     {
-      "number": 26,
+      "number": 23,
       "dir": "down",
       "row": 14,
       "col": 2,
@@ -442,6 +418,18 @@
         "Oracle : `SELECT a FROM t ___ SELECT a FROM u`"
       ],
       "fact": "PostgreSQL et le standard appellent ce même opérateur EXCEPT."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 9,
+      "answer": "NVL",
+      "clue": "Fonction Oracle à deux arguments qui remplace un NULL.",
+      "alt": [
+        "`SELECT ___(remise, 0) FROM vente;`"
+      ],
+      "fact": "COALESCE fait la même chose partout et accepte plus de deux valeurs."
     }
   ]
 }

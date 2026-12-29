@@ -114,9 +114,9 @@
       "row": 4,
       "col": 3,
       "answer": "MINIFY",
-      "clue": "`terser --compress --mangle`",
+      "clue": "`esbuild app.js --bundle --___` : le job produit un fichier compact pour la prod.",
       "alt": [
-        "`build.___: true` dans Vite."
+        "`build.___: true` dans la config Vite, avant le déploiement."
       ],
       "fact": "Les source maps restent utiles pour lire les erreurs."
     },
@@ -150,9 +150,9 @@
       "row": 8,
       "col": 0,
       "answer": "FAIL",
-      "clue": "`--___-fast` arrête au premier échec.",
+      "clue": "`___-fast: false` laisse finir les autres jobs de la matrice.",
       "alt": [
-        "`set -o pipe___`"
+        "`curl --___ $URL/health` fait échouer l'étape sur une réponse 500."
       ],
       "fact": "Échouer tôt économise des minutes de CI."
     },

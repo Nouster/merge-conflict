@@ -2,7 +2,7 @@
 mot: SLI
 titre: "Indicateur de service"
 niveau: 3
-voir_aussi: [SLO, METRICS]
+voir_aussi: [SLO]
 docs:
   - titre: "Google SRE – Service Level Objectives"
     url: https://sre.google/sre-book/service-level-objectives/

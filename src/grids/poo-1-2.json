@@ -15,47 +15,47 @@
     "cells": [
       [
         18,
-        1
+        0
       ],
       [
         2,
         11
       ],
       [
-        15,
-        9
+        18,
+        11
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        12,
+        11
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        14,
+        2
       ],
       [
         7,
-        5
+        4
       ],
       [
-        10,
-        12
-      ],
-      [
-        1,
-        1
-      ],
-      [
-        1,
-        6
-      ],
-      [
-        11,
-        1
-      ],
-      [
-        6,
-        1
-      ],
-      [
-        17,
-        5
-      ],
-      [
-        11,
+        15,
         7
+      ],
+      [
+        7,
+        10
       ]
     ]
   },
@@ -159,30 +159,6 @@
     {
       "number": 16,
       "dir": "across",
-      "row": 9,
-      "col": 2,
-      "answer": "ERROR",
-      "clue": "Sous-classe de `Throwable` pour les problèmes graves de la machine virtuelle.",
-      "alt": [
-        "La JVM à court de mémoire en lève une."
-      ],
-      "fact": "On ne l'attrape pas : le programme n'est plus en état de continuer."
-    },
-    {
-      "number": 19,
-      "dir": "across",
-      "row": 10,
-      "col": 9,
-      "answer": "CHAR",
-      "clue": "Type d'un seul caractère, écrit entre apostrophes.",
-      "alt": [
-        "`___ lettre = 'A';`"
-      ],
-      "fact": "Il occupe 16 bits : certains émojis en demandent deux."
-    },
-    {
-      "number": 20,
-      "dir": "across",
       "row": 11,
       "col": 0,
       "answer": "PARAMETER",
@@ -193,7 +169,7 @@
       "fact": "La valeur donnée à l'appel s'appelle, elle, un argument."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "across",
       "row": 12,
       "col": 9,
@@ -217,34 +193,10 @@
       "fact": "`0.1 + 0.2` n'y donne pas exactement `0.3`."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "across",
       "row": 14,
-      "col": 0,
-      "answer": "CODE",
-      "clue": "Texte écrit dans un langage de programmation.",
-      "alt": [
-        "Les fichiers `.java` contiennent le ___ source."
-      ],
-      "fact": "On le lit bien plus souvent qu'on ne l'écrit."
-    },
-    {
-      "number": 26,
-      "dir": "across",
-      "row": 15,
-      "col": 5,
-      "answer": "JAR",
-      "clue": "Archive qui regroupe des classes compilées, au format ZIP.",
-      "alt": [
-        "L’option `-___` de `java` lance une archive de classes."
-      ],
-      "fact": "Le nom vient de « Java ARchive » et veut aussi dire bocal en anglais."
-    },
-    {
-      "number": 27,
-      "dir": "across",
-      "row": 16,
-      "col": 2,
+      "col": 1,
       "answer": "BASE",
       "clue": "Classe « de ___ » : celle dont d'autres partent, comme en C++ (mot anglais).",
       "alt": [
@@ -253,28 +205,52 @@
       "fact": "Java l'appelle plutôt superclasse et utilise `super`."
     },
     {
+      "number": 24,
+      "dir": "across",
+      "row": 14,
+      "col": 9,
+      "answer": "MAPS",
+      "clue": "Objets Java qui associent chacun des clés uniques à des valeurs.",
+      "alt": [
+        "Objets Java où `put(cle, valeur)` range et `get(cle)` retrouve (pluriel)."
+      ],
+      "fact": "En Java, ces structures n'héritent pas de l'interface `Collection`."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 0,
+      "answer": "SELF",
+      "clue": "En Python, premier paramètre d'une méthode : l'objet courant.",
+      "alt": [
+        "`def saluer(___): print(___.nom)`"
+      ],
+      "fact": "Ce n'est pas un mot réservé en Python : le nom n'est qu'une convention très suivie."
+    },
+    {
       "number": 28,
       "dir": "across",
       "row": 16,
-      "col": 8,
-      "answer": "MODEL",
-      "clue": "Dans MVC, partie qui contient les données et les règles du métier.",
+      "col": 5,
+      "answer": "PROPERTY",
+      "clue": "Membre qui se lit comme un champ mais passe par un accesseur, en C# ou Kotlin.",
       "alt": [
-        "En UML, on dessine le ___ avant de coder."
+        "`@___` en Python : une méthode se lit alors comme un attribut."
       ],
-      "fact": "Il ne devrait rien savoir de l'écran qui l'affiche."
+      "fact": "Java n'a pas ce mécanisme dans le langage : on écrit des getters et des setters."
     },
     {
       "number": 29,
       "dir": "across",
       "row": 18,
       "col": 0,
-      "answer": "SIGNATURE",
-      "clue": "Nom d'une méthode et types de ses paramètres.",
+      "answer": "ITERABLE",
+      "clue": "Interface Java à implémenter pour qu'un objet soit parcouru par un for-each.",
       "alt": [
-        "`add(int, int)` en est une ; le type de retour n'y figure pas."
+        "Parent de `Collection`, ce contrat impose la méthode `iterator()`."
       ],
-      "fact": "C'est elle qui permet de distinguer deux méthodes de même nom."
+      "fact": "Un tableau Java accepte le for-each sans implémenter cette interface."
     },
     {
       "number": 1,
@@ -366,41 +342,65 @@
       "row": 5,
       "col": 3,
       "answer": "RUN",
-      "clue": "Lancer un programme (mot anglais).",
+      "clue": "Méthode qu'un objet `Thread` exécute après `start()`, souvent redéfinie.",
       "alt": [
-        "Le triangle vert de l'IDE sert à ___ le programme."
+        "`Thread t = new Thread() { public void ___() { } };`"
       ],
-      "fact": "Depuis Java 11, `java Hello.java` compile et lance d'un coup."
+      "fact": "Appeler `run()` directement ne crée aucun thread : le code s'exécute dans le thread appelant."
     },
     {
       "number": 15,
       "dir": "down",
-      "row": 9,
-      "col": 0,
-      "answer": "SUPERCLASS",
-      "clue": "Classe dont une autre hérite (nom Java, en un mot).",
+      "row": 8,
+      "col": 7,
+      "answer": "CASE",
+      "clue": "`switch (jour) { ___ LUNDI, MARDI -> ouvrir(); }`",
       "alt": [
-        "Pour `class Chat extends Animal`, Animal est la ___."
+        "Mot-clé placé devant chaque valeur possible d'un `switch` Java."
       ],
-      "fact": "Sans `extends`, elle est `java.lang.Object`."
+      "fact": "Avec la flèche `->`, l'exécution ne tombe plus dans la branche suivante."
     },
     {
       "number": 17,
       "dir": "down",
-      "row": 9,
-      "col": 11,
-      "answer": "VARIABLE",
-      "clue": "Emplacement nommé qui garde une valeur pouvant changer.",
+      "row": 11,
+      "col": 4,
+      "answer": "MODEL",
+      "clue": "Dans MVC, partie qui contient les données et les règles du métier.",
       "alt": [
-        "Dans `int score = 0; score++;`, score en est une."
+        "En UML, on dessine le ___ avant de coder."
       ],
-      "fact": "Déclarée dans une méthode, elle disparaît à la fin de celle-ci."
+      "fact": "Il ne devrait rien savoir de l'écran qui l'affiche."
     },
     {
       "number": 18,
       "dir": "down",
-      "row": 10,
-      "col": 7,
+      "row": 11,
+      "col": 6,
+      "answer": "TRUE",
+      "clue": "Valeur booléenne que renvoie `\"a\".equals(\"a\")`.",
+      "alt": [
+        "`boolean actif = !false;` : valeur rangée dans `actif`."
+      ],
+      "fact": "En Java, ce littéral n'est pas un entier : on ne peut pas le remplacer par 1."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 11,
+      "col": 11,
+      "answer": "DISPATCH",
+      "clue": "Choix, à l'exécution, de la méthode redéfinie selon le type réel de l'objet.",
+      "alt": [
+        "`Animal a = new Chat(); a.crier();` : mécanisme qui mène au code de `Chat`."
+      ],
+      "fact": "Java ne l'applique qu'à l'objet appelé : les surcharges se choisissent à la compilation."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 12,
+      "col": 9,
       "answer": "MEMBER",
       "clue": "Terme commun pour un champ ou une méthode d'une classe (mot anglais).",
       "alt": [
@@ -411,20 +411,8 @@
     {
       "number": 21,
       "dir": "down",
-      "row": 12,
-      "col": 9,
-      "answer": "METHOD",
-      "clue": "Fonction qui appartient à une classe (mot anglais).",
-      "alt": [
-        "Dans `voiture.demarrer()`, demarrer en est une."
-      ],
-      "fact": "En Smalltalk, l'appeler se dit « envoyer un message »."
-    },
-    {
-      "number": 23,
-      "dir": "down",
       "row": 13,
-      "col": 5,
+      "col": 1,
       "answer": "OBJECT",
       "clue": "Entité créée à partir d'une classe, avec un état et des méthodes.",
       "alt": [
@@ -435,14 +423,26 @@
     {
       "number": 25,
       "dir": "down",
-      "row": 14,
-      "col": 2,
-      "answer": "DEBUG",
-      "clue": "Exécuter pas à pas pour trouver l'origine d'un problème (mot anglais).",
+      "row": 15,
+      "col": 7,
+      "answer": "CODE",
+      "clue": "Les méthodes d'un objet le contiennent ; ses champs, eux, gardent les données.",
       "alt": [
-        "Poser un point d'arrêt sert à ___ le programme."
+        "L'héritage réutilise celui de la classe mère sans le recopier."
       ],
-      "fact": "En 1947, un insecte trouvé dans un relais du Mark II a été collé dans le journal."
+      "fact": "On le lit bien plus souvent qu'on ne l'écrit."
+    },
+    {
+      "number": 27,
+      "dir": "down",
+      "row": 16,
+      "col": 3,
+      "answer": "FOR",
+      "clue": "`___ (int i = 0; i < n; i++)`",
+      "alt": [
+        "Mot-clé Java qui parcourt une `List` sous la forme `(String s : noms)`."
+      ],
+      "fact": "Les trois parties de son en-tête sont facultatives : avec deux `;` seuls, la boucle est sans fin."
     }
   ]
 }

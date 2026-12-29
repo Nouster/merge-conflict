@@ -66,11 +66,11 @@
       "row": 3,
       "col": 1,
       "answer": "TRACE",
-      "clue": "Suivi pas à pas des appels, ou liste des fonctions appelées avant une erreur",
+      "clue": "Méthode HTTP qui renvoie la requête telle que reçue, pour diagnostiquer le trajet.",
       "alt": [
-        "Ce que la console affiche : les fonctions appelées jusqu'à un point donné"
+        "`console.___()` affiche dans le navigateur la pile des appels."
       ],
-      "fact": "Une trace de pile liste les fonctions appelées, de la plus récente à la plus ancienne."
+      "fact": "La méthode HTTP TRACE est souvent désactivée sur les serveurs, par prudence."
     },
     {
       "number": 7,
@@ -78,9 +78,9 @@
       "row": 3,
       "col": 10,
       "answer": "LOG",
-      "clue": "Journal d'événements qu'un programme écrit ligne après ligne pour suivre son activité",
+      "clue": "`console.___()` : écrire un message dans la console du navigateur.",
       "alt": [
-        "Fichier où un serveur note chaque requête reçue, avec la date et le statut"
+        "Fichier `access.___` : le serveur web y note chaque requête et son statut."
       ],
       "fact": "Le mot vient des journaux de bord des marins, où l'on notait la route et la vitesse du navire."
     },
@@ -114,9 +114,9 @@
       "row": 6,
       "col": 8,
       "answer": "WHILE",
-      "clue": "Boucle qui répète un bloc tant que sa condition reste vraie",
+      "clue": "`___ (!done) { await poll(); }` : interroger une API jusqu'à la fin du traitement.",
       "alt": [
-        "Boucle qui teste sa condition avant chaque tour, donc peut ne jamais s'exécuter"
+        "`___ (url) { … url = page.next; }` : suivre la pagination d'une API."
       ],
       "fact": "Une boucle sans condition de sortie bloque le navigateur : la page ne répond plus."
     },
@@ -186,9 +186,9 @@
       "row": 12,
       "col": 3,
       "answer": "EMPTY",
-      "clue": "Qualifie une liste ou une réponse qui ne contient aucun élément",
+      "clue": "Qualifie le corps d'une réponse `204` ou `304` (anglais).",
       "alt": [
-        "Qualifie une réponse HTTP sans corps, comme celle d'un statut 204"
+        "`ERR_____RESPONSE` : le serveur a coupé sans rien envoyer au navigateur."
       ],
       "fact": "Une chaîne vide et null sont deux choses différentes : l'une est du texte, l'autre une absence de valeur."
     },
@@ -198,9 +198,9 @@
       "row": 14,
       "col": 6,
       "answer": "MISSING",
-      "clue": "Qui manque à l'appel : un champ ou un argument attendu n'est pas là",
+      "clue": "Qualifie un paramètre obligatoire absent d'une requête, cause d'un `400` (anglais).",
       "alt": [
-        "Qualifie une dépendance, un fichier ou un champ requis qu'on ne trouve pas"
+        "`400: ___ required header` : un en-tête attendu par l'API n'est pas là."
       ],
       "fact": "Le 404 ne dit pas que la ressource a existé avant : il dit seulement qu'elle n'est pas trouvée."
     },
@@ -234,9 +234,9 @@
       "row": 18,
       "col": 0,
       "answer": "VALID",
-      "clue": "Qualifie un document qui respecte entièrement la syntaxe de son langage",
+      "clue": "Qualifie un HTML ou un JSON conforme à sa syntaxe, sans aucune erreur (anglais).",
       "alt": [
-        "Qualifie un JSON bien formé, que JSON.parse peut donc lire sans erreur"
+        "`input:___` : sélecteur CSS d'un champ dont la saisie respecte les contraintes."
       ],
       "fact": "Une page peut être HTML valide et pourtant inaccessible : la validation ne vérifie pas tout."
     },
@@ -270,9 +270,9 @@
       "row": 0,
       "col": 11,
       "answer": "INFO",
-      "clue": "Niveau de journal pour un message normal, entre DEBUG et WARN",
+      "clue": "`console.___()` : le message ordinaire, entre `debug` et `warn` dans la console.",
       "alt": [
-        "Famille de codes HTTP 1xx, qui annoncent une suite de l'échange"
+        "OpenAPI : l'objet `___` donne le titre et la version de l'API."
       ],
       "fact": "Le code 100 Continue fait partie des 1xx : il dit au client de poursuivre l'envoi de la requête."
     },
@@ -294,9 +294,9 @@
       "row": 3,
       "col": 4,
       "answer": "CRASH",
-      "clue": "Arrêt brutal d'un programme, qui s'interrompt net sans prévenir",
+      "clue": "Onglet « Aw, Snap! » : le processus qui affiche la page a subi cela (anglais).",
       "alt": [
-        "Plantage : le programme s'arrête soudain, souvent à cause d'une erreur non gérée"
+        "`unhandledRejection` : par défaut, ce cas provoque le ___ d'un serveur Node."
       ],
       "fact": "Les navigateurs isolent souvent chaque onglet, pour qu'un crash ne fasse pas tomber tout le navigateur."
     },
@@ -306,9 +306,9 @@
       "row": 3,
       "col": 10,
       "answer": "LOGIN",
-      "clue": "Connexion à un compte avec un identifiant et un mot de passe",
+      "clue": "`POST /___` : envoyer identifiant et mot de passe pour ouvrir une session.",
       "alt": [
-        "Formulaire où l'on prouve qui l'on est avant d'entrer dans un espace privé"
+        "Après cette étape, le serveur pose un cookie de session dans le navigateur."
       ],
       "fact": "Un mot de passe ne doit jamais figurer dans l'URL : il finirait dans l'historique et les journaux."
     },
@@ -330,9 +330,9 @@
       "row": 4,
       "col": 0,
       "answer": "BUG",
-      "clue": "Défaut dans un programme qui produit un comportement inattendu",
+      "clue": "Défaut qu'on traque avec les DevTools : bouton mort, page mal affichée.",
       "alt": [
-        "Anomalie logicielle : le programme ne fait pas ce qui était prévu"
+        "Un `500` reproductible sur la même requête en révèle souvent un côté serveur."
       ],
       "fact": "Le mot est souvent associé à un insecte trouvé dans un ordinateur de Harvard en 1947."
     },
@@ -354,9 +354,9 @@
       "row": 4,
       "col": 8,
       "answer": "DOWNTIME",
-      "clue": "Période pendant laquelle un service est injoignable, par exemple pour maintenance",
+      "clue": "Durée pendant laquelle une API renvoie `503` à tous : le service est coupé (anglais).",
       "alt": [
-        "Arrêt d'un site ou d'une API, prévu ou non, qui le rend inaccessible"
+        "Un déploiement « zero ___ » met à jour un site sans couper les visiteurs."
       ],
       "fact": "Le statut 503 signale une indisponibilité temporaire ; l'en-tête Retry-After peut indiquer quand revenir."
     },

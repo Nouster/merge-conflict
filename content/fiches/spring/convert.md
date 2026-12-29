@@ -2,7 +2,7 @@
 mot: CONVERT
 titre: "ConversionService"
 niveau: 3
-voir_aussi: ["STRING", "MEDIATYPE"]
+voir_aussi: ["STRING"]
 docs:
   - titre: "Spring Boot – Packaging"
     url: https://docs.spring.io/spring-boot/reference/packaging/index.html

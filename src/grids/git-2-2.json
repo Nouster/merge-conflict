@@ -18,32 +18,32 @@
         4
       ],
       [
-        18,
-        9
+        16,
+        7
       ],
       [
-        14,
-        4
+        1,
+        11
       ],
       [
         17,
         0
       ],
       [
+        9,
+        6
+      ],
+      [
         6,
-        9
+        10
       ],
       [
-        0,
-        8
+        5,
+        1
       ],
       [
-        12,
-        8
-      ],
-      [
-        4,
-        0
+        13,
+        12
       ]
     ]
   },
@@ -233,12 +233,12 @@
       "dir": "across",
       "row": 18,
       "col": 5,
-      "answer": "ROLLOUT",
-      "clue": "Déploiement progressif à une part croissante d'utilisateurs (mot anglais).",
+      "answer": "GITLINK",
+      "clue": "Entrée d'arbre en mode 160000 qui fige le commit d'un sous-module.",
       "alt": [
-        "Passer de 1 % à 100 % des utilisateurs : un ___ par paliers."
+        "Ce que le dépôt parent enregistre d'un sous-module : un SHA, pas ses fichiers."
       ],
-      "fact": "On peut l'arrêter dès que les erreurs montent."
+      "fact": "C'est pourquoi mettre à jour un sous-module exige aussi un commit dans le dépôt parent."
     },
     {
       "number": 1,
@@ -390,9 +390,9 @@
       "row": 12,
       "col": 8,
       "answer": "CHANNEL",
-      "clue": "Canal de diffusion d'une version : stable, beta, nightly (mot anglais).",
+      "clue": "Une branche `beta` ou `next` alimente un flux de versions à part : un release ___.",
       "alt": [
-        "Une « release ___ » par laquelle les utilisateurs reçoivent les mises à jour."
+        "semantic-release : `{name: 'beta', ___: 'beta'}` choisit où la version est diffusée."
       ],
       "fact": "Chaque canal peut suivre sa propre branche."
     },
@@ -402,9 +402,9 @@
       "row": 14,
       "col": 3,
       "answer": "AGENT",
-      "clue": "`eval \"$(ssh-___ -s)\"` : lancer le gardien des clés.",
+      "clue": "`eval \"$(ssh-___ -s)\"` : lancer le gardien des clés avant un `git push` en SSH.",
       "alt": [
-        "Programme qui garde en mémoire une clé SSH déverrouillée."
+        "Il garde ta clé SSH déverrouillée : `git fetch` ne redemande plus la phrase secrète."
       ],
       "fact": "`ssh-add` lui confie une clé, la phrase secrète n'est tapée qu'une fois."
     },
@@ -424,13 +424,13 @@
       "number": 27,
       "dir": "down",
       "row": 15,
-      "col": 5,
-      "answer": "USER",
-      "clue": "`git config ___.name \"Ada\"`",
+      "col": 6,
+      "answer": "WIKI",
+      "clue": "Espace de pages GitHub qui a son propre dépôt Git, séparé du code.",
       "alt": [
-        "`gh api ___` : qui suis-je, côté GitHub ?"
+        "Documentation collaborative d'un projet, clonable à l'adresse `projet.___.git`."
       ],
-      "fact": "Git ne vérifie pas ce nom : la signature des commits sert à cela."
+      "fact": "Ses modifications ne passent pas par des pull requests, contrairement au dossier `docs`."
     }
   ]
 }

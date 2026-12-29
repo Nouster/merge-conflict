@@ -2,7 +2,7 @@
 mot: "STRICT"
 titre: "Branche à jour exigée"
 niveau: 2
-voir_aussi: [QUEUE, PROTECTED]
+voir_aussi: [PROTECTED]
 docs:
   - titre: "Documentation GitHub – Branche à jour exigée"
     url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches

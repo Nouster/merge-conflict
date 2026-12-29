@@ -2,7 +2,7 @@
 mot: PEER
 titre: "Pair"
 niveau: 3
-voir_aussi: [ICE, MESH]
+voir_aussi: [ICE]
 docs:
   - titre: "MDN – Glossaire : P2P"
     url: https://developer.mozilla.org/en-US/docs/Glossary/P2P

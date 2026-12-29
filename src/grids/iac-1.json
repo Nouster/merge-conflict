@@ -97,9 +97,9 @@
       "row": 4,
       "col": 5,
       "answer": "PASSWORD",
-      "clue": "Secret saisi à la connexion, ou pour ouvrir un coffre chiffré.",
+      "clue": "`ansible____` : variable qui fournit le secret de connexion à un hôte.",
       "alt": [
-        "`ansible____: \"{{ vault_secret }}\"` : secret de connexion à la machine."
+        "`resource \"random____\" \"db\"` : Terraform génère un secret pour la base."
       ],
       "fact": "Écrit en clair dans l'inventaire, il finit dans Git : mieux vaut Vault, ou une clé SSH."
     },
@@ -109,9 +109,9 @@
       "row": 6,
       "col": 0,
       "answer": "RECORD",
-      "clue": "Entrée d'une zone DNS, qui associe par exemple un nom à une adresse IP.",
+      "clue": "`resource \"aws_route53____\" \"www\"` : déclarer une entrée de zone DNS.",
       "alt": [
-        "`resource \"aws_route53____\" \"www\"` déclare une entrée DNS."
+        "`resource \"cloudflare_dns____\"` : ajouter en Terraform un nom et son adresse."
       ],
       "fact": "Une réponse DNS reste en cache pendant la durée du TTL : un changement n'est pas vu tout de suite par tous."
     },
@@ -121,9 +121,9 @@
       "row": 6,
       "col": 7,
       "answer": "KERNEL",
-      "clue": "Cœur du système d'exploitation, qui gère mémoire, processus et matériel.",
+      "clue": "Fait Ansible `ansible____` : la version du cœur du système de l'hôte géré.",
       "alt": [
-        "`uname -r` affiche sa version."
+        "`reboot` après la mise à jour de ce cœur Linux, qu'un playbook vient d'installer."
       ],
       "fact": "Après sa mise à jour, l'ancienne version tourne toujours : il faut redémarrer la machine."
     },
@@ -193,9 +193,9 @@
       "row": 13,
       "col": 7,
       "answer": "SHADOW",
-      "clue": "Fichier `/etc/___`, qui garde les mots de passe hachés sous Linux.",
+      "clue": "Fichier `/etc/___` où le module Ansible `user` range le mot de passe haché.",
       "alt": [
-        "Seul root lit ce fichier, à côté de `/etc/passwd` qui est lisible par tous."
+        "Fichier que seul root lit, modifié quand un playbook change un mot de passe."
       ],
       "fact": "Les empreintes ont quitté `/etc/passwd` parce que tout le monde peut le lire."
     },
@@ -229,9 +229,9 @@
       "row": 16,
       "col": 2,
       "answer": "HTTPD",
-      "clue": "Nom du paquet du serveur web Apache chez Red Hat.",
+      "clue": "Nom qu'un playbook donne à `dnf` pour installer le serveur web Apache.",
       "alt": [
-        "`dnf install ___` installe Apache ; sur Debian, le paquet est `apache2`."
+        "`name: ___` dans une tâche `service` : démarrer Apache sur un hôte Red Hat."
       ],
       "fact": "Le nom change selon la distribution : un playbook pour Debian et Red Hat doit en tenir compte."
     },
@@ -265,9 +265,9 @@
       "row": 18,
       "col": 6,
       "answer": "SOCKET",
-      "clue": "Point de communication par lequel deux processus échangent des données.",
+      "clue": "Fichier `unix://` que vise le provider Docker de Terraform pour joindre le démon.",
       "alt": [
-        "`/var/run/docker.sock` en est un : le client parle au démon par ce fichier."
+        "`/var/run/docker.sock` en est un, qu'un playbook monte dans un conteneur."
       ],
       "fact": "Sous Linux, un socket Unix apparaît comme un fichier : ses droits disent qui peut s'y connecter."
     },
@@ -337,11 +337,11 @@
       "row": 4,
       "col": 2,
       "answer": "BACKUP",
-      "clue": "Copie de sauvegarde qui permet de restaurer des données perdues.",
+      "clue": "Option Ansible qui garde une copie du fichier avant de l'écraser : `___: true`.",
       "alt": [
-        "`resource \"aws____plan\" \"nuit\"` : planifie des copies à restaurer en cas de perte."
+        "`resource \"aws_____plan\" \"nuit\"` : planifier en Terraform des copies restaurables."
       ],
-      "fact": "Une copie jamais restaurée n'est qu'un espoir : il faut tester la restauration."
+      "fact": "Le module `template` d'Ansible sait garder une copie horodatée du fichier remplacé."
     },
     {
       "number": 12,
@@ -361,9 +361,9 @@
       "row": 9,
       "col": 3,
       "answer": "ICMP",
-      "clue": "Protocole réseau utilisé par la commande `ping` du système.",
+      "clue": "Protocole à autoriser dans un `aws_security_group` pour que `ping` réponde.",
       "alt": [
-        "`protocol = \"___\"` dans une règle de pare-feu autorise l'écho du `ping` système."
+        "`protocol = \"___\"`, `from_port = 8` : la règle Terraform qui autorise l'écho."
       ],
       "fact": "Une machine qui ne répond pas au `ping` n'est pas forcément éteinte : un pare-feu bloque souvent ces messages."
     },
@@ -413,9 +413,9 @@
       "row": 12,
       "col": 0,
       "answer": "FSTAB",
-      "clue": "Fichier Linux qui liste les disques à monter automatiquement.",
+      "clue": "Fichier que `ansible.posix.mount` complète pour remonter un disque au démarrage.",
       "alt": [
-        "`/etc/___` : le module `ansible.posix.mount` y écrit les montages à conserver."
+        "`/etc/___` : là où un playbook rend les montages persistants."
       ],
       "fact": "Une ligne fausse peut bloquer le démarrage : teste avec `mount -a` avant de redémarrer."
     },
@@ -437,9 +437,9 @@
       "row": 13,
       "col": 2,
       "answer": "HASH",
-      "clue": "Empreinte calculée depuis une valeur, qui ne permet pas de la retrouver.",
+      "clue": "Filtre Ansible qui calcule l'empreinte d'une valeur, avec `sha256` par exemple.",
       "alt": [
-        "`{{ 'secret' | ___('sha256') }}` : filtre qui calcule l'empreinte."
+        "`{{ 'secret' | ___('sha256') }}` : filtre d'un template Ansible."
       ],
       "fact": "Un mot de passe Linux se stocke sous forme d'empreinte : on compare les empreintes, sans jamais déchiffrer."
     },

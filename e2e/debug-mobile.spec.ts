@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { loadGrid, open, ordered, selectWord } from "./helpers";
+import { loadGrid, open, selectWord, unaided } from "./helpers";
 
 // #443 Téléphone : « Debug ◆ » reste à l'écran au-dessus du clavier, son panneau aussi
 for (const width of [320, 360, 390])
@@ -7,7 +7,7 @@ for (const width of [320, 360, 390])
     await page.setViewportSize({ width, height: 740 });
     const g = loadGrid("poo", 2);
     await open(page, g);
-    const w = ordered(g)[0];
+    const w = unaided(g); // aucune lettre donnée au départ
     await selectWord(page, g, w);
     await page.locator(".typing .key", { hasText: new RegExp(`^${w.answer[0]}$`) }).tap();
     const btn = page.locator(".dbg-btn");

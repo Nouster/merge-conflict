@@ -2,7 +2,7 @@
 mot: FLOOR
 titre: FLOOR
 niveau: 2
-voir_aussi: [CEIL, TRUNC]
+voir_aussi: [CEIL]
 docs:
   - titre: Documentation PostgreSQL – fonctions mathématiques
     url: https://www.postgresql.org/docs/current/functions-math.html

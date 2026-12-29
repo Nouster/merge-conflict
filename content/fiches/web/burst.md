@@ -2,7 +2,7 @@
 mot: BURST
 titre: "Rafale de requêtes"
 niveau: 3
-voir_aussi: [THROTTLE, THROUGHPUT]
+voir_aussi: [THROTTLE]
 docs:
   - titre: "MDN – Glossaire : Rate limit"
     url: https://developer.mozilla.org/en-US/docs/Glossary/Rate_limit

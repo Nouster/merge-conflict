@@ -2,7 +2,7 @@
 mot: "REDIRECT"
 titre: "Redirection"
 niveau: 3
-voir_aussi: [CNAME, PROXY]
+voir_aussi: [PROXY]
 docs:
   - titre: "Documentation Git – Redirection"
     url: https://git-scm.com/docs/git-config

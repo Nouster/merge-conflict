@@ -113,19 +113,7 @@
       "fact": "La fonction ne lit pas le disque : elle ne fait que découper la chaîne."
     },
     {
-      "number": 12,
-      "dir": "across",
-      "row": 6,
-      "col": 7,
-      "answer": "DDOS",
-      "clue": "Trafic x100 depuis des milliers d'IP, site à genoux : une attaque ___, que Shield contre.",
-      "alt": [
-        "AWS Shield et une règle de limitation de débit WAF servent à amortir une attaque ___."
-      ],
-      "fact": "La version standard d'AWS Shield est incluse sans supplément."
-    },
-    {
-      "number": 14,
+      "number": 13,
       "dir": "across",
       "row": 8,
       "col": 0,
@@ -137,19 +125,19 @@
       "fact": "Le bloc ne demande que ce qui identifie la ressource, comme son nom."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "across",
       "row": 10,
       "col": 2,
       "answer": "AKS",
-      "clue": "`az ___ get-credentials` : brancher `kubectl` sur un cluster Kubernetes géré d'Azure.",
+      "clue": "`az ___ get-credentials` : joindre le cluster Azure que Terraform vient de créer.",
       "alt": [
-        "`Microsoft.ContainerService/managedClusters` : le type Bicep de ce service Azure."
+        "`azure.azcollection.azure_rm____` : module Ansible du Kubernetes géré d'Azure."
       ],
       "fact": "Azure gère le plan de contrôle ; les nœuds restent visibles dans ton abonnement."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "across",
       "row": 10,
       "col": 6,
@@ -161,7 +149,7 @@
       "fact": "La variable reste disponible dans les plays suivants du même lancement."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 11,
       "col": 0,
@@ -173,7 +161,7 @@
       "fact": "Un refus explicite l'emporte toujours sur une autorisation."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 12,
       "col": 6,
@@ -185,7 +173,7 @@
       "fact": "Chaque région AWS a ses propres identifiants d'images."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
       "row": 13,
       "col": 0,
@@ -197,7 +185,7 @@
       "fact": "Par défaut, le fichier est rangé sous un dossier au nom de l'hôte, pour éviter les écrasements."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 14,
       "col": 4,
@@ -209,7 +197,7 @@
       "fact": "Les exécuteurs appellent HCP Terraform : aucun port entrant n'est à ouvrir."
     },
     {
-      "number": 29,
+      "number": 28,
       "dir": "across",
       "row": 15,
       "col": 0,
@@ -221,7 +209,7 @@
       "fact": "Il n'est pas réservé à l'infrastructure : il sert aussi à autoriser des requêtes d'API."
     },
     {
-      "number": 31,
+      "number": 30,
       "dir": "across",
       "row": 18,
       "col": 4,
@@ -317,19 +305,19 @@
       "fact": "Cet encodage n'est pas du chiffrement : n'importe qui peut le décoder."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "down",
       "row": 7,
       "col": 4,
       "answer": "MTLS",
-      "clue": "`curl --cert client.crt --key client.key` : le serveur vérifie aussi le client, en ___.",
+      "clue": "Bloc `mutual_authentication` d'un `aws_lb_listener` : sigle de la protection.",
       "alt": [
-        "ALB : `mutual_authentication { mode = \"verify\" }` met en place ce protocole."
+        "Istio : `PeerAuthentication` en `STRICT` impose ce chiffrement à double certificat."
       ],
       "fact": "Très utilisé entre services : chacun prouve son identité, sans mot de passe partagé."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "down",
       "row": 8,
       "col": 2,
@@ -341,7 +329,7 @@
       "fact": "Des plages qui se chevauchent empêchent de relier deux VPC par un appairage."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "down",
       "row": 8,
       "col": 7,
@@ -353,7 +341,7 @@
       "fact": "En mode Autopilot, Google gère aussi les nœuds à ta place."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "down",
       "row": 9,
       "col": 10,
@@ -365,7 +353,7 @@
       "fact": "Un `destroy` ne supprime pas ce qu'un tel bloc se contente de lire."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "down",
       "row": 10,
       "col": 0,
@@ -377,7 +365,7 @@
       "fact": "Combiné à `--check`, il montre ce qui changerait sans rien toucher."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "down",
       "row": 10,
       "col": 6,
@@ -389,7 +377,7 @@
       "fact": "Ses règles sont écrites en Rego, le langage d'Open Policy Agent."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "down",
       "row": 10,
       "col": 8,
@@ -401,7 +389,7 @@
       "fact": "Elle est dépréciée : on préfère `apply -replace`, qui montre l'effet dans le plan."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 10,
       "col": 12,
@@ -413,7 +401,7 @@
       "fact": "Les variables sont remplacées au moment du déploiement, pas dans le dépôt."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 12,
       "col": 4,
@@ -425,7 +413,7 @@
       "fact": "Un playbook idempotent relancé doit afficher zéro à cet endroit."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "down",
       "row": 13,
       "col": 2,
@@ -437,7 +425,7 @@
       "fact": "Ces journaux peuvent contenir des données sensibles : on les relit avant de les partager."
     },
     {
-      "number": 30,
+      "number": 29,
       "dir": "down",
       "row": 16,
       "col": 8,

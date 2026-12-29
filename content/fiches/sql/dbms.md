@@ -2,7 +2,7 @@
 mot: DBMS
 titre: DBMS
 niveau: 1
-voir_aussi: ["SQL", "DATABASE", "SERVER"]
+voir_aussi: ["SQL", "DATABASE"]
 docs:
   - titre: "Documentation PostgreSQL – Introduction"
     url: https://www.postgresql.org/docs/current/intro-whatis.html

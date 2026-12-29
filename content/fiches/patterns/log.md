@@ -2,7 +2,7 @@
 mot: "LOG"
 titre: "Journal"
 niveau: 3
-voir_aussi: ["HANDLE", "PATH", "IDLE"]
+voir_aussi: ["HANDLE", "IDLE"]
 docs:
   - titre: "Refactoring.Guru – Patrons structurels"
     url: https://refactoring.guru/fr/design-patterns/structural-patterns

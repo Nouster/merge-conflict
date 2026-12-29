@@ -94,9 +94,9 @@
       "row": 3,
       "col": 1,
       "answer": "BOTTLENECK",
-      "clue": "`# CPU 5 %, disque 100 %\n-- goulot : the ___ is I/O`",
+      "clue": "`slow_query_report:\n  ___: \"Seq Scan on orders\"\n  share_of_total_time: 92%`",
       "alt": [
-        "`top query: 82 % of total time\n-- the main ___`"
+        "`wait_event_type | wait_event\nIO              | DataFileRead\n___: disk`"
       ],
       "fact": "Optimiser ailleurs ne change presque rien au temps total."
     },
@@ -358,9 +358,9 @@
       "row": 6,
       "col": 4,
       "answer": "LATENCY",
-      "clue": "`avg ___: 2.1 ms (p99: 40 ms)`",
+      "clue": "`$ pgbench -T 60 bench\n___ average = 4.213 ms\ntps = 2371.5`",
       "alt": [
-        "`pgbench: ___ average = 4.2 ms`"
+        "`$ redis-cli --___\nmin: 0, max: 1, avg: 0.17`"
       ],
       "fact": "Elle mesure l'attente d'une opération, pas le débit."
     },

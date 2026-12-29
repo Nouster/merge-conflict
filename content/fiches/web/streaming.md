@@ -2,7 +2,7 @@
 mot: STREAMING
 titre: Streaming
 niveau: 3
-voir_aussi: [SSE, CHUNK]
+voir_aussi: [SSE]
 docs:
   - titre: MDN – Streams API
     url: https://developer.mozilla.org/fr/docs/Web/API/Streams_API

@@ -2,7 +2,7 @@
 mot: FETCH
 titre: "git fetch"
 niveau: 1
-voir_aussi: [SMOKE, WRAPPER, COMPILE]
+voir_aussi: [WRAPPER, COMPILE]
 docs:
   - titre: "Documentation Git – git fetch"
     url: https://git-scm.com/docs/git-fetch

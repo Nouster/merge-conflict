@@ -34,20 +34,20 @@
         1
       ],
       [
-        0,
-        8
+        13,
+        7
       ],
       [
-        14,
-        7
+        11,
+        9
       ],
       [
         2,
         3
       ],
       [
-        7,
-        0
+        13,
+        2
       ]
     ]
   },
@@ -93,15 +93,15 @@
       "dir": "across",
       "row": 3,
       "col": 7,
-      "answer": "VOLUME",
-      "clue": "Espace Docker qui garde les données d'un conteneur après sa suppression.",
+      "answer": "TODATE",
+      "clue": "Fonction d'Oracle et PostgreSQL qui lit un texte selon un format et rend un jour.",
       "alt": [
-        "`-v pgdata:/var/lib/postgresql`"
+        "Conversion Oracle et PostgreSQL d'une chaîne en date, à l'inverse de `TO_CHAR`."
       ],
-      "fact": "Sans lui, supprimer le conteneur efface la base."
+      "fact": "Préciser le format évite de confondre le jour et le mois selon les réglages."
     },
     {
-      "number": 10,
+      "number": 9,
       "dir": "across",
       "row": 5,
       "col": 7,
@@ -113,7 +113,7 @@
       "fact": "EXISTS et IN sont souvent exécutés de cette façon."
     },
     {
-      "number": 11,
+      "number": 10,
       "dir": "across",
       "row": 6,
       "col": 0,
@@ -125,7 +125,7 @@
       "fact": "Le modèle relationnel, lui, tient son nom de la « relation » mathématique : la table."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "across",
       "row": 7,
       "col": 7,
@@ -137,31 +137,31 @@
       "fact": "Le principe du moindre privilège conseille de donner le strict nécessaire."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "across",
       "row": 8,
       "col": 0,
       "answer": "POSITION",
-      "clue": "Fonction standard qui donne le rang d'un texte dans un autre.",
+      "clue": "`___('@' IN email)` : le rang du premier `@` dans la colonne.",
       "alt": [
-        "`___('@' IN email)`"
+        "Fonction SQL standard qui dit à quel caractère commence une sous-chaîne."
       ],
       "fact": "Elle renvoie 0 quand le texte est absent."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "across",
       "row": 9,
       "col": 8,
       "answer": "LOWER",
-      "clue": "Met un texte en minuscules.",
+      "clue": "Fonction SQL qui met en minuscules, pour comparer sans tenir compte de la casse.",
       "alt": [
-        "`WHERE ___(email) = 'a@b.fr'`"
+        "`CREATE INDEX ON client (___(email));`"
       ],
       "fact": "Pour que l'index serve, il doit porter sur cette même expression."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "across",
       "row": 10,
       "col": 0,
@@ -173,7 +173,7 @@
       "fact": "Pratique, mais il peut masquer des problèmes de données."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "across",
       "row": 12,
       "col": 2,
@@ -185,19 +185,19 @@
       "fact": "Plusieurs niveaux se lisent mal : une CTE clarifie souvent."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 12,
       "col": 9,
       "answer": "CAST",
-      "clue": "Conversion explicite d'un type à un autre, syntaxe standard.",
+      "clue": "Syntaxe standard SQL de conversion : `___(x AS INTEGER)`.",
       "alt": [
-        "`___(prix AS INTEGER)`"
+        "En PostgreSQL, `'42'::int` est le raccourci de cette conversion."
       ],
       "fact": "PostgreSQL offre aussi la notation courte avec deux deux-points."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 1,
@@ -209,7 +209,7 @@
       "fact": "Selon les bases, elle peut empêcher l'usage d'un index."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 16,
       "col": 0,
@@ -221,7 +221,7 @@
       "fact": "Le mot SOME est son synonyme exact."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 16,
       "col": 4,
@@ -233,7 +233,7 @@
       "fact": "En SQL, ce rôle revient à WHERE, pas au mot SELECT, qui fait la projection."
     },
     {
-      "number": 29,
+      "number": 28,
       "dir": "across",
       "row": 18,
       "col": 0,
@@ -298,9 +298,9 @@
       "row": 3,
       "col": 0,
       "answer": "ENCRYPTION",
-      "clue": "En anglais, le chiffrement qui rend les données illisibles sans clé.",
+      "clue": "SQL Server TDE, « Transparent Data ___ » : fichiers illisibles sans la clé.",
       "alt": [
-        "Transparent Data ___ (TDE)."
+        "MySQL : `CREATE TABLE t (…) ___='Y';` protège la table sur le disque."
       ],
       "fact": "Chiffrer le disque ne protège pas d'une requête faite par un compte autorisé."
     },
@@ -319,29 +319,17 @@
     {
       "number": 9,
       "dir": "down",
-      "row": 3,
-      "col": 10,
-      "answer": "UNION",
-      "clue": "Empile les résultats de deux requêtes et retire les doublons.",
-      "alt": [
-        "`SELECT a FROM t ___ SELECT a FROM u`"
-      ],
-      "fact": "Les deux requêtes doivent avoir le même nombre de colonnes."
-    },
-    {
-      "number": 10,
-      "dir": "down",
       "row": 5,
       "col": 7,
       "answer": "SIGN",
-      "clue": "Renvoie -1, 0 ou 1 selon le signe d'un nombre.",
+      "clue": "Fonction SQL qui rend -1, 0 ou 1 selon qu'un montant est négatif, nul ou positif.",
       "alt": [
-        "`SELECT ___(-42);  -- -1`"
+        "`SELECT ___(solde) FROM compte;` : `-1` signale un découvert."
       ],
       "fact": "Pratique pour classer des écarts en hausse, stable ou baisse."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "down",
       "row": 7,
       "col": 9,
@@ -353,7 +341,7 @@
       "fact": "Le mot vient du grec « qu'on ne peut pas couper »."
     },
     {
-      "number": 14,
+      "number": 13,
       "dir": "down",
       "row": 7,
       "col": 11,
@@ -365,7 +353,7 @@
       "fact": "Tous les résultats doivent avoir des types compatibles."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "down",
       "row": 8,
       "col": 2,
@@ -377,7 +365,7 @@
       "fact": "Il masque le vrai emplacement d'une table aux applications."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "down",
       "row": 10,
       "col": 4,
@@ -389,7 +377,7 @@
       "fact": "La méthode next avance d'une ligne et renvoie faux à la fin."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "down",
       "row": 11,
       "col": 12,
@@ -401,7 +389,7 @@
       "fact": "Il ressemble à la production pour y répéter les migrations."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 12,
       "col": 7,
@@ -413,26 +401,26 @@
       "fact": "Sans lui, JDBC ne sait parler à aucune base."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 12,
       "col": 10,
       "answer": "ASCII",
-      "clue": "Fonction qui donne le code numérique du premier caractère.",
+      "clue": "Fonction SQL qui donne le code numérique du premier caractère d'un texte.",
       "alt": [
         "`SELECT ___('A');  -- 65`"
       ],
       "fact": "Le jeu d'origine ne contient que 128 caractères, sans accents."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "down",
       "row": 15,
       "col": 0,
       "answer": "SALT",
-      "clue": "Valeur aléatoire ajoutée à un mot de passe avant de le hacher.",
+      "clue": "Aléa que `gen____('bf')` fournit à `crypt` avant de hacher un mot de passe.",
       "alt": [
-        "`crypt(mdp, gen____('bf'))`"
+        "Stocké près du hachage, il déjoue les tables précalculées sur `users`."
       ],
       "fact": "Grâce à elle, deux mots de passe identiques donnent des empreintes différentes."
     }

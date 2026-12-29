@@ -2,7 +2,7 @@
 mot: PORT
 titre: PORT
 niveau: 1
-voir_aussi: ["CONNECTION", "SERVER", "HOST"]
+voir_aussi: ["CONNECTION", "HOST"]
 docs:
   - titre: "Documentation PostgreSQL – Connexions"
     url: https://www.postgresql.org/docs/current/runtime-config-connection.html

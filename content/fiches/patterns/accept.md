@@ -2,7 +2,7 @@
 mot: "ACCEPT"
 titre: "accept"
 niveau: 2
-voir_aussi: ["ORIGIN", "PREDICATE", "PARSER"]
+voir_aussi: ["PREDICATE", "PARSER"]
 docs:
   - titre: "Refactoring.Guru – Patrons comportementaux"
     url: https://refactoring.guru/fr/design-patterns/behavioral-patterns

@@ -2,7 +2,7 @@
 mot: RPS
 titre: "Requêtes par seconde"
 niveau: 3
-voir_aussi: [RESILIENCE, COLDSTART, SHARD]
+voir_aussi: [RESILIENCE, COLDSTART]
 docs:
   - titre: "Google SRE – Requêtes par seconde"
     url: https://sre.google/sre-book/service-level-objectives/

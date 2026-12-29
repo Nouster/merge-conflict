@@ -2,7 +2,7 @@
 mot: TBT
 titre: "TBT : temps bloquant total"
 niveau: 3
-voir_aussi: [LCP, FRAME]
+voir_aussi: [LCP]
 docs:
   - titre: "MDN – Glossaire : long task"
     url: https://developer.mozilla.org/en-US/docs/Glossary/Long_task

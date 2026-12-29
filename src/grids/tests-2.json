@@ -105,9 +105,9 @@
       "row": 4,
       "col": 10,
       "answer": "SLO",
-      "clue": "Objectif interne de fiabilité, par exemple 99,9 % ; à distinguer du contrat SLA",
+      "clue": "Cible de fiabilité qu'un test de charge vérifie, à distinguer du contrat SLA.",
       "alt": [
-        "Seuil visé par l'équipe sur un indicateur (SLI), plus strict que l'engagement client"
+        "Visée interne comme « p95 < 200 ms », que les `thresholds` de k6 font respecter."
       ],
       "fact": "Viser 100 % est presque toujours une erreur : plus rien ne pourrait changer."
     },
@@ -177,9 +177,9 @@
       "row": 11,
       "col": 9,
       "answer": "DROP",
-      "clue": "SQL de nettoyage radical : `___ TABLE commandes;` détruit aussi la structure",
+      "clue": "`ddl-auto=create-___` : Hibernate détruit le schéma à la fin des tests.",
       "alt": [
-        "Contrairement à `DELETE`, cet ordre SQL fait disparaître la table elle-même"
+        "`___ TABLE commandes;` : script de nettoyage qui supprime la table d'essai."
       ],
       "fact": "Sous MySQL, cet ordre valide la transaction : le rollback du test ne ramène rien."
     },
@@ -321,9 +321,9 @@
       "row": 3,
       "col": 2,
       "answer": "COOKIE",
-      "clue": "Petit témoin posé par le serveur dans le navigateur, qui revient à chaque requête",
+      "clue": "Jeton de connexion que `storageState` sauvegarde pour les tests Playwright.",
       "alt": [
-        "`await context.clear___s();` fait repartir le test sans session mémorisée"
+        "`await context.clear___s();` : repartir pour un test sans session mémorisée."
       ],
       "fact": "Chaque contexte Playwright a les siens : deux tests ne partagent pas leur connexion."
     },
@@ -405,9 +405,9 @@
       "row": 11,
       "col": 12,
       "answer": "PARSE",
-      "clue": "Transformer un texte brut en données structurées : testez aussi le texte mal formé",
+      "clue": "`Date.___('abc')` rend `NaN` : un cas d'entrée mal formée à tester.",
       "alt": [
-        "`JSON.___(corps)` lève `SyntaxError` sur une réponse invalide"
+        "`expect(() => JSON.___('{x')).toThrow(SyntaxError);`"
       ],
       "fact": "En JSON, une clé sans guillemets doubles ou une virgule finale sont refusées."
     },

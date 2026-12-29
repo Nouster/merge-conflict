@@ -2,7 +2,7 @@
 mot: REBOOT
 titre: "Redémarrage de machine"
 niveau: 3
-voir_aussi: [TLS, DAEMON, HEALTH]
+voir_aussi: [TLS]
 docs:
   - titre: "Kubernetes – Redémarrage de machine"
     url: https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/

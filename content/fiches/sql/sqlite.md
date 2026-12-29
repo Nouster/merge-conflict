@@ -2,7 +2,7 @@
 mot: SQLITE
 titre: SQLITE
 niveau: 1
-voir_aussi: [POSTGRES, MYSQL, SERVER]
+voir_aussi: [POSTGRES, MYSQL]
 docs:
   - titre: Documentation SQLite – Quand utiliser SQLite
     url: https://www.sqlite.org/whentouse.html

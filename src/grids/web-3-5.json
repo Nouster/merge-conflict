@@ -14,48 +14,240 @@
     "fact": "Les brokers comme Kafka, RabbitMQ ou NATS appliquent ce modèle, à la différence des appels HTTP directs.",
     "cells": [
       [
-        0,
-        3
+        4,
+        2
+      ],
+      [
+        17,
+        11
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        18,
+        6
       ],
       [
         13,
         12
       ],
       [
-        2,
-        11
-      ],
-      [
-        17,
-        10
-      ],
-      [
-        15,
-        0
-      ],
-      [
-        13,
-        6
-      ],
-      [
-        12,
-        3
-      ],
-      [
-        6,
-        1
-      ],
-      [
         18,
-        2
+        7
       ]
     ]
   },
   "words": [
     {
-      "number": 3,
+      "number": 1,
       "dir": "across",
       "row": 0,
+      "col": 0,
+      "answer": "POISON",
+      "clue": "Message qui fait échouer chaque tentative de traitement, ex. un `JSON.parse` invalide",
+      "alt": [
+        "Message qui boucle sans fin à chaque `nack`, jusqu'à bloquer le consommateur"
+      ],
+      "fact": "Une pratique courante : après quelques échecs, le message est déplacé vers une dead-letter queue."
+    },
+    {
+      "number": 5,
+      "dir": "across",
+      "row": 1,
+      "col": 8,
+      "answer": "ACK",
+      "clue": "Accusé de réception renvoyé au `broker` une fois le traitement fini",
+      "alt": [
+        "Confirmation positive d'un paquet TCP reçu ou d'un message traité"
+      ],
+      "fact": "Dans TCP, le drapeau ACK est présent dans presque tous les segments, sauf le tout premier SYN."
+    },
+    {
+      "number": 8,
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "answer": "TLS",
+      "clue": "`curl -v` affiche « ___v1.3 » pendant la poignée de main d'un appel HTTPS",
+      "alt": [
+        "Certificat expiré : la négociation échoue avant tout échange HTTP (sigle)"
+      ],
+      "fact": "Sa version 1.3 établit la connexion en un aller-retour, contre deux auparavant."
+    },
+    {
+      "number": 9,
+      "dir": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "BUFFER",
+      "clue": "Node : `res.write()` renvoie `false` quand ce tampon de la réponse est plein.",
+      "alt": [
+        "SSE qui arrive par gros paquets : un proxy retient la réponse dans son ___."
+      ],
+      "fact": "Dans Node.js, `stream.write()` renvoie `false` quand le tampon dépasse `highWaterMark`."
+    },
+    {
+      "number": 10,
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "BOM",
+      "clue": "Trois octets `EF BB BF` qui peuvent casser un parseur JSON.",
+      "alt": [
+        "Invisible en tête d'un fichier UTF-8 (sigle)."
+      ],
+      "fact": "Un caractère U+FEFF en tête de fichier peut faire échouer `JSON.parse`, sans rien afficher."
+    },
+    {
+      "number": 11,
+      "dir": "across",
+      "row": 4,
+      "col": 9,
+      "answer": "SASS",
+      "clue": "`$primary: #333;` et `@mixin centre { … }` : quel préprocesseur CSS ?",
+      "alt": [
+        "`@use 'variables';` dans un fichier `.scss` : quel outil le compile en CSS ?"
+      ],
+      "fact": "Sa syntaxe d'origine se passe d'accolades et de points-virgules : seul le retrait compte."
+    },
+    {
+      "number": 12,
+      "dir": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "NEXTJS",
+      "clue": "`app/blog/page.tsx` crée la route `/blog` : quel framework React ?",
+      "alt": [
+        "`export async function getServerSideProps()` : rendu serveur de quel framework ?"
+      ],
+      "fact": "Avec l'App Router, les composants s'exécutent côté serveur, sauf avec `'use client'`."
+    },
+    {
+      "number": 14,
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "answer": "DIALOG",
+      "clue": "`<___>` puis `el.showModal()` : une fenêtre modale sans bibliothèque",
+      "alt": [
+        "`<form method=\"___\">` : le bouton ferme la modale sans une ligne de JavaScript"
+      ],
+      "fact": "Ouverte avec `showModal()`, cette fenêtre se ferme aussi avec la touche Échap."
+    },
+    {
+      "number": 16,
+      "dir": "across",
+      "row": 7,
+      "col": 8,
+      "answer": "QPACK",
+      "clue": "Compression des en-têtes HTTP/3, alternative à `HPACK` de HTTP/2",
+      "alt": [
+        "Compresseur d'en-têtes de HTTP/3 à tables dynamiques, décrit par la RFC `9204`"
+      ],
+      "fact": "QPACK sépare ses instructions sur des flux dédiés pour éviter les blocages que HPACK subirait sur QUIC."
+    },
+    {
+      "number": 17,
+      "dir": "across",
+      "row": 9,
+      "col": 7,
+      "answer": "KEYSET",
+      "clue": "`WHERE id > :last ORDER BY id LIMIT 20` : une pagination dite ___",
+      "alt": [
+        "`?after_id=981` au lieu de `?page=50` : rapide même très loin (terme anglais)"
+      ],
+      "fact": "Avec un grand `OFFSET`, la base doit quand même lire puis jeter les lignes sautées."
+    },
+    {
+      "number": 18,
+      "dir": "across",
+      "row": 10,
+      "col": 1,
+      "answer": "ROLLUP",
+      "clue": "`___.config.js` : empaqueteur de modules ES, prisé pour les bibliothèques",
+      "alt": [
+        "Empaqueteur qui a popularisé le « tree shaking » des modules ES"
+      ],
+      "fact": "Son créateur, Rich Harris, est aussi celui de Svelte."
+    },
+    {
+      "number": 19,
+      "dir": "across",
+      "row": 11,
+      "col": 7,
+      "answer": "DEDUP",
+      "clue": "Élimination des doublons dans un flux, souvent via une clé `idempotency-key`",
+      "alt": [
+        "Ignorer un événement déjà vu grâce à un `id` mémorisé"
+      ],
+      "fact": "La plupart des brokers livrent au moins une fois : un même message peut donc arriver en double."
+    },
+    {
+      "number": 21,
+      "dir": "across",
+      "row": 13,
+      "col": 0,
+      "answer": "WORKER",
+      "clue": "Thread isolé qui calcule sans bloquer l'interface, relié par `postMessage()`",
+      "alt": [
+        "Processus d'arrière-plan qui consomme les jobs d'une file, ex. `job-runner.js`"
+      ],
+      "fact": "Un Web Worker ne peut pas toucher au DOM : la page et lui échangent uniquement des messages."
+    },
+    {
+      "number": 24,
+      "dir": "across",
+      "row": 13,
+      "col": 7,
+      "answer": "OPTION",
+      "clue": "`<select><___ value=\"fr\">France</___></select>`",
+      "alt": [
+        "`new ___('France', 'fr')` : ajouter en JavaScript un choix à un `select`"
+      ],
+      "fact": "Dans un `datalist`, ces choix ne sont que des suggestions : la saisie reste libre."
+    },
+    {
+      "number": 26,
+      "dir": "across",
+      "row": 16,
+      "col": 5,
+      "answer": "OFFER",
+      "clue": "SDP envoyé par l'appelant pour négocier un flux, réponse attendue en `answer`",
+      "alt": [
+        "Première proposition d'une négociation WebRTC, décrite au format `SDP`"
+      ],
+      "fact": "SDP est un format texte : chaque ligne commence par une lettre suivie de `=`, comme `m=` ou `a=`."
+    },
+    {
+      "number": 27,
+      "dir": "across",
+      "row": 17,
+      "col": 1,
+      "answer": "REACT",
+      "clue": "`const [n, setN] = useState(0);` : un hook de quelle bibliothèque d'interface ?",
+      "alt": [
+        "`createRoot(el).render(<App />)` : quelle bibliothèque affiche ainsi la page ?"
+      ],
+      "fact": "En mode strict, elle lance deux fois le rendu en développement pour révéler les effets cachés."
+    },
+    {
+      "number": 28,
+      "dir": "across",
+      "row": 18,
       "col": 5,
       "answer": "SIGNALR",
       "clue": "Bibliothèque .NET de temps réel, avec des `Hub` et des `HubConnection`",
@@ -65,322 +257,22 @@
       "fact": "SignalR bascule entre WebSocket, Server-Sent Events et long polling selon ce que le navigateur supporte."
     },
     {
-      "number": 6,
-      "dir": "across",
-      "row": 2,
-      "col": 1,
-      "answer": "BOM",
-      "clue": "Trois octets `EF BB BF` qui peuvent casser un parseur JSON.",
-      "alt": [
-        "Invisible en tête d'un fichier UTF-8 (sigle)."
-      ],
-      "fact": "Un caractère U+FEFF en tête de fichier peut faire échouer `JSON.parse`, sans rien afficher."
-    },
-    {
-      "number": 7,
-      "dir": "across",
-      "row": 3,
-      "col": 3,
-      "answer": "ONCLOSE",
-      "clue": "Gestionnaire d'un WebSocket `ws`, appelé quand la connexion est fermée",
-      "alt": [
-        "Handler WebSocket appelé à la fin de la connexion, après un éventuel `onerror`"
-      ],
-      "fact": "Un WebSocket peut se fermer proprement ou après une erreur : le gestionnaire de fin est appelé dans les deux cas."
-    },
-    {
-      "number": 8,
-      "dir": "across",
-      "row": 5,
-      "col": 0,
-      "answer": "LAZY",
-      "clue": "Chargement différé d'une ressource hors écran, avec `loading` sur `img`",
-      "alt": [
-        "Chargement reporté à la première utilisation, à ne pas confondre avec `async`"
-      ],
-      "fact": "Un `img` avec `loading=\"lazy\"` ne télécharge l'image qu'à l'approche de l'écran."
-    },
-    {
-      "number": 10,
-      "dir": "across",
-      "row": 6,
-      "col": 5,
-      "answer": "WAF",
-      "clue": "Pare-feu applicatif qui filtre le trafic HTTP, ex. des règles `ModSecurity`",
-      "alt": [
-        "Filtre HTTP placé devant l'application, qui bloque les `<script>` injectés"
-      ],
-      "fact": "Un WAF lit le contenu des requêtes HTTP et ignore le trafic TCP qui n'est pas du HTTP."
-    },
-    {
-      "number": 12,
-      "dir": "across",
-      "row": 7,
-      "col": 7,
-      "answer": "OFFER",
-      "clue": "SDP envoyé par l'appelant pour négocier un flux, réponse attendue en `answer`",
-      "alt": [
-        "Première proposition d'une négociation WebRTC, décrite au format `SDP`"
-      ],
-      "fact": "SDP est un format texte : chaque ligne commence par une lettre suivie de `=`, comme `m=` ou `a=`."
-    },
-    {
-      "number": 13,
-      "dir": "across",
-      "row": 8,
-      "col": 0,
-      "answer": "TEMPORAL",
-      "clue": "Moteur d'orchestration durable : les `Workflow` et `Activity` survivent aux pannes",
-      "alt": [
-        "Plateforme open source de workflows durables, dont le serveur est écrit en `Go`"
-      ],
-      "fact": "Temporal est né de Cadence, un moteur de workflows développé chez Uber."
-    },
-    {
-      "number": 15,
-      "dir": "across",
-      "row": 9,
-      "col": 7,
-      "answer": "LEADER",
-      "clue": "Nœud élu qui reçoit les écritures d'un cluster, ex. avec Raft ou `etcd`",
-      "alt": [
-        "Rôle d'un nœud qui décide de l'`ordre` des écritures d'un cluster"
-      ],
-      "fact": "Dans Raft, un nœud devient leader après une élection, s'il obtient le vote d'une majorité."
-    },
-    {
-      "number": 18,
-      "dir": "across",
-      "row": 11,
-      "col": 0,
-      "answer": "BUFFER",
-      "clue": "Mémoire intermédiaire qui absorbe les pics : `stream.write()` renvoie `false` si plein",
-      "alt": [
-        "Mémoire intermédiaire dont la taille limite se règle avec `highWaterMark`"
-      ],
-      "fact": "Dans Node.js, `stream.write()` renvoie `false` quand le tampon dépasse `highWaterMark`."
-    },
-    {
-      "number": 19,
-      "dir": "across",
-      "row": 11,
-      "col": 9,
-      "answer": "DDOS",
-      "clue": "Attaque distribuée qui sature un service depuis un `botnet`, par ex. un `SYN flood`",
-      "alt": [
-        "Déni de service lancé depuis plusieurs sources, ex. un `HTTP flood`"
-      ],
-      "fact": "Certaines attaques volumétriques saturent la bande passante avant même d'atteindre le serveur."
-    },
-    {
-      "number": 21,
-      "dir": "across",
-      "row": 13,
-      "col": 0,
-      "answer": "PULL",
-      "clue": "Mode opposé au push : le consommateur réclame ses messages quand il est prêt",
-      "alt": [
-        "Consommation où le client réclame les données au lieu de les recevoir"
-      ],
-      "fact": "RabbitMQ permet aussi de tirer un seul message avec `basic.get`, sans abonnement."
-    },
-    {
-      "number": 22,
-      "dir": "across",
-      "row": 13,
-      "col": 6,
-      "answer": "GROUP",
-      "clue": "Ensemble de consommateurs se répartissant les `partitions` d'un topic Kafka",
-      "alt": [
-        "Abonnés qui se répartissent la charge d'un flux, identifiés par un même `___.id`"
-      ],
-      "fact": "Si un membre tombe, Kafka redistribue ses partitions aux autres membres du groupe."
-    },
-    {
-      "number": 25,
-      "dir": "across",
-      "row": 15,
-      "col": 3,
-      "answer": "RABBITMQ",
-      "clue": "Courtier AMQP open source écrit en `Erlang`, dont la console écoute sur `15672`",
-      "alt": [
-        "Broker AMQP qui route les messages via des `exchange`s vers des files"
-      ],
-      "fact": "Son plugin de gestion expose une API HTTP et une console web, ce qui simplifie la supervision."
-    },
-    {
-      "number": 29,
-      "dir": "across",
-      "row": 17,
-      "col": 0,
-      "answer": "QPACK",
-      "clue": "Compression des en-têtes HTTP/3, alternative à `HPACK` de HTTP/2",
-      "alt": [
-        "Compresseur d'en-têtes de HTTP/3 à tables dynamiques, décrit par la RFC `9204`"
-      ],
-      "fact": "QPACK sépare ses instructions sur des flux dédiés pour éviter les blocages que HPACK subirait sur QUIC."
-    },
-    {
-      "number": 30,
-      "dir": "across",
-      "row": 17,
-      "col": 7,
-      "answer": "POISON",
-      "clue": "Message qui fait échouer chaque tentative de traitement, ex. un `JSON.parse` invalide",
-      "alt": [
-        "Message qui boucle sans fin à chaque `nack`, jusqu'à bloquer le consommateur"
-      ],
-      "fact": "Une pratique courante : après quelques échecs, le message est déplacé vers une dead-letter queue."
-    },
-    {
-      "number": 1,
-      "dir": "down",
-      "row": 0,
-      "col": 1,
-      "answer": "REBALANCE",
-      "clue": "Redistribution des `partitions` entre consommateurs, quand un membre arrive ou part",
-      "alt": [
-        "Réaffectation automatique des partitions, déclenchée par un `max.poll.interval.ms` dépassé"
-      ],
-      "fact": "Avec le protocole eager, tous les consommateurs d'un groupe arrêtent de lire pendant la redistribution."
-    },
-    {
       "number": 2,
       "dir": "down",
       "row": 0,
-      "col": 3,
-      "answer": "MEMORY",
-      "clue": "Ressource RAM d'un broker dont le seuil bloque les publications, ex. `free -m`",
+      "col": 2,
+      "answer": "INSOMNIA",
+      "clue": "Client d'API de Kong, rival de Postman, pour composer et rejouer des requêtes",
       "alt": [
-        "Mesure de la RAM utilisée, affichée par `free -m` sur la ligne `Mem:`"
+        "`inso` lance en ligne de commande les tests créés dans quel client d'API ?"
       ],
-      "fact": "Les brokers comme RabbitMQ bloquent les publications au-delà d'un seuil de RAM pour protéger le nœud."
+      "fact": "Cet outil sait importer une spécification OpenAPI ou une commande `curl`."
     },
     {
       "number": 3,
       "dir": "down",
       "row": 0,
-      "col": 5,
-      "answer": "SYNC",
-      "clue": "Appel bloquant qui fige le thread jusqu'à obtenir le résultat, ex. `Thread.join()`",
-      "alt": [
-        "Mode où l'appelant bloque jusqu'au résultat, à l'inverse de `await`"
-      ],
-      "fact": "Dans Node.js, `fs.readFileSync` bloque tout le thread jusqu'à la fin de la lecture."
-    },
-    {
-      "number": 4,
-      "dir": "down",
-      "row": 0,
-      "col": 8,
-      "answer": "NATS",
-      "clue": "Messagerie légère du CNCF, écrite en `Go`, avec des sujets comme `orders.eu.*`",
-      "alt": [
-        "Bus publish/subscribe léger, avec des `queue groups` pour répartir la charge"
-      ],
-      "fact": "NATS est un projet hébergé par le CNCF, la fondation qui héberge aussi Kubernetes."
-    },
-    {
-      "number": 5,
-      "dir": "down",
-      "row": 0,
-      "col": 11,
-      "answer": "RESOLVER",
-      "clue": "Service DNS qui parcourt la chaîne pour répondre à `getaddrinfo()` de votre appli",
-      "alt": [
-        "Serveur DNS récursif qui cherche la réponse à la place du client, comme `1.1.1.1`"
-      ],
-      "fact": "Sous Linux, `getaddrinfo()` consulte souvent `/etc/hosts` avant le DNS, selon `nsswitch.conf`."
-    },
-    {
-      "number": 9,
-      "dir": "down",
-      "row": 5,
-      "col": 9,
-      "answer": "KAFKA",
-      "clue": "Journal de messages distribué, relu par `offset`, écrit en Scala et Java",
-      "alt": [
-        "Plateforme de streaming Apache, découpée en `partition`s répliquées"
-      ],
-      "fact": "Kafka conserve les messages sur disque pendant une durée configurable, même après leur lecture."
-    },
-    {
-      "number": 10,
-      "dir": "down",
-      "row": 6,
-      "col": 5,
-      "answer": "WORKER",
-      "clue": "Thread isolé qui calcule sans bloquer l'interface, relié par `postMessage()`",
-      "alt": [
-        "Processus d'arrière-plan qui consomme les jobs d'une file, ex. `job-runner.js`"
-      ],
-      "fact": "Un Web Worker ne peut pas toucher au DOM : la page et lui échangent uniquement des messages."
-    },
-    {
-      "number": 11,
-      "dir": "down",
-      "row": 6,
-      "col": 7,
-      "answer": "FOLLOWER",
-      "clue": "Réplica qui recopie le journal du `leader` et n'ordonne aucune écriture",
-      "alt": [
-        "Nœud passif d'un cluster qui réplique les écritures et peut être promu"
-      ],
-      "fact": "Dans Raft, un follower qui ne reçoit plus de nouvelles du leader passe candidat et demande des votes."
-    },
-    {
-      "number": 14,
-      "dir": "down",
-      "row": 8,
-      "col": 3,
-      "answer": "PROFILER",
-      "clue": "Outil qui chronomètre les fonctions d'un programme, ex. l'onglet `Performance`",
-      "alt": [
-        "Outil qui échantillonne la pile d'appels pour repérer le goulot d'étranglement"
-      ],
-      "fact": "Un profiler par échantillonnage lit la pile d'appels à intervalle régulier, sans modifier le code."
-    },
-    {
-      "number": 16,
-      "dir": "down",
-      "row": 9,
-      "col": 10,
-      "answer": "DEDUP",
-      "clue": "Élimination des doublons dans un flux, souvent via une clé `idempotency-key`",
-      "alt": [
-        "Ignorer un événement déjà vu grâce à un `id` mémorisé"
-      ],
-      "fact": "La plupart des brokers livrent au moins une fois : un même message peut donc arriver en double."
-    },
-    {
-      "number": 17,
-      "dir": "down",
-      "row": 10,
-      "col": 1,
-      "answer": "QUEUE",
-      "clue": "Structure FIFO : on ajoute à l'arrière, on retire à l'avant, ex. `arr.push()`",
-      "alt": [
-        "File d'attente de messages qui attend qu'un processus la consomme"
-      ],
-      "fact": "Le mot anglais queue désigne aussi une file d'attente, comme celle qu'on fait au guichet."
-    },
-    {
-      "number": 20,
-      "dir": "down",
-      "row": 11,
-      "col": 12,
-      "answer": "SHEDDING",
-      "clue": "Rejet volontaire de requêtes quand le serveur sature, réponse `503` immédiate",
-      "alt": [
-        "Abandon des requêtes les moins prioritaires pour soulager un serveur surchargé, ex. `429`"
-      ],
-      "fact": "Rejeter une requête coûte très peu, alors qu'une requête gardée trop longtemps consomme encore des ressources."
-    },
-    {
-      "number": 23,
-      "dir": "down",
-      "row": 13,
-      "col": 8,
+      "col": 4,
       "answer": "OUTBOX",
       "clue": "Table d'événements écrite dans la même `transaction` que la donnée, puis publiée",
       "alt": [
@@ -389,52 +281,160 @@
       "fact": "Le relais qui publie les lignes peut être un simple processus qui relit la table en boucle."
     },
     {
-      "number": 24,
+      "number": 4,
       "dir": "down",
-      "row": 15,
+      "row": 1,
+      "col": 6,
+      "answer": "WAF",
+      "clue": "Pare-feu applicatif qui filtre le trafic HTTP, ex. des règles `ModSecurity`",
+      "alt": [
+        "Filtre HTTP placé devant l'application, qui bloque les `<script>` injectés"
+      ],
+      "fact": "Un WAF lit le contenu des requêtes HTTP et ignore le trafic TCP qui n'est pas du HTTP."
+    },
+    {
+      "number": 6,
+      "dir": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "CORS",
+      "clue": "Console : « blocked by ___ policy », alors que `curl` reçoit bien la réponse",
+      "alt": [
+        "Une requête `OPTIONS` précède ton `PUT` vers une autre origine : quel sigle ?"
+      ],
+      "fact": "C'est le navigateur qui bloque la lecture : le serveur a souvent reçu et traité la requête."
+    },
+    {
+      "number": 7,
+      "dir": "down",
+      "row": 1,
+      "col": 12,
+      "answer": "WEBSOCKET",
+      "clue": "`new ___('wss://chat.exemple.com')` : un canal ouvert dans les deux sens",
+      "alt": [
+        "`101 Switching Protocols`, puis le serveur pousse des messages quand il veut"
+      ],
+      "fact": "La connexion démarre par une requête HTTP avec `Upgrade`, sur les ports 80 ou 443 habituels."
+    },
+    {
+      "number": 8,
+      "dir": "down",
+      "row": 2,
       "col": 0,
-      "answer": "AMQP",
-      "clue": "Protocole binaire de messagerie, port `5672`, dont les messages portent une `routing key`",
+      "answer": "TABINDEX",
+      "clue": "`<div ___=\"0\">` : le clavier peut alors atteindre cet élément",
       "alt": [
-        "Protocole de messagerie de RabbitMQ (0-9-1), avec des `exchange` et des `binding`"
+        "Valeur `-1` : focus possible par script, mais sauté au clavier. Quel attribut ?"
       ],
-      "fact": "AMQP 1.0, standard OASIS, diffère de la version 0-9-1 ; RabbitMQ 4 gère les deux."
+      "fact": "Une valeur positive bouscule l'ordre naturel du clavier : mieux vaut s'en tenir à `0` et `-1`."
     },
     {
-      "number": 26,
+      "number": 13,
       "dir": "down",
-      "row": 15,
-      "col": 4,
-      "answer": "ACK",
-      "clue": "Accusé de réception renvoyé au `broker` une fois le traitement fini",
-      "alt": [
-        "Confirmation positive d'un paquet TCP reçu ou d'un message traité"
-      ],
-      "fact": "Dans TCP, le drapeau ACK est présent dans presque tous les segments, sauf le tout premier SYN."
-    },
-    {
-      "number": 27,
-      "dir": "down",
-      "row": 15,
+      "row": 6,
       "col": 10,
-      "answer": "QOS",
-      "clue": "Réglage qui garantit débit et priorité à certains flux, ex. marquage `DSCP`",
+      "answer": "NATS",
+      "clue": "Messagerie légère du CNCF, écrite en `Go`, avec des sujets comme `orders.eu.*`",
       "alt": [
-        "Niveaux MQTT `0`, `1` et `2` de garantie de livraison"
+        "Bus publish/subscribe léger, avec des `queue groups` pour répartir la charge"
       ],
-      "fact": "MQTT définit trois niveaux de garantie, de 0 (au plus une fois) à 2 (exactement une fois)."
+      "fact": "NATS est un projet hébergé par le CNCF, la fondation qui héberge aussi Kubernetes."
     },
     {
-      "number": 28,
+      "number": 15,
       "dir": "down",
-      "row": 16,
-      "col": 2,
-      "answer": "LAG",
-      "clue": "Retard d'un consommateur derrière le dernier `offset`, en nombre de messages",
+      "row": 7,
+      "col": 4,
+      "answer": "ONCLOSE",
+      "clue": "Gestionnaire d'un WebSocket `ws`, appelé quand la connexion est fermée",
       "alt": [
-        "Écart d'offset entre la tête du journal et le consommateur"
+        "Handler WebSocket appelé à la fin de la connexion, après un éventuel `onerror`"
       ],
-      "fact": "Un lag qui ne cesse de croître signale un consommateur trop lent ou bloqué."
+      "fact": "Un WebSocket peut se fermer proprement ou après une erreur : le gestionnaire de fin est appelé dans les deux cas."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 7,
+      "col": 8,
+      "answer": "QUEUE",
+      "clue": "Pour éviter les `429`, les appels d'API patientent dans une ___ et partent un à un.",
+      "alt": [
+        "`202 Accepted` : la demande part en ___, un worker la traitera plus tard."
+      ],
+      "fact": "Le mot anglais queue désigne aussi une file d'attente, comme celle qu'on fait au guichet."
+    },
+    {
+      "number": 18,
+      "dir": "down",
+      "row": 10,
+      "col": 1,
+      "answer": "RESOLVER",
+      "clue": "Service DNS qui parcourt la chaîne pour répondre à `getaddrinfo()` de votre appli",
+      "alt": [
+        "Serveur DNS récursif qui cherche la réponse à la place du client, comme `1.1.1.1`"
+      ],
+      "fact": "Sous Linux, `getaddrinfo()` consulte souvent `/etc/hosts` avant le DNS, selon `nsswitch.conf`."
+    },
+    {
+      "number": 19,
+      "dir": "down",
+      "row": 11,
+      "col": 7,
+      "answer": "DDOS",
+      "clue": "Des milliers de machines inondent une API de requêtes : le site tombe (sigle).",
+      "alt": [
+        "Un CDN et un WAF absorbent ce `HTTP flood` venu de nombreuses sources (sigle)."
+      ],
+      "fact": "Certaines attaques volumétriques saturent la bande passante avant même d'atteindre le serveur."
+    },
+    {
+      "number": 20,
+      "dir": "down",
+      "row": 11,
+      "col": 11,
+      "answer": "PROFILER",
+      "clue": "Outil qui chronomètre les fonctions d'un programme, ex. l'onglet `Performance`",
+      "alt": [
+        "Outil qui échantillonne la pile d'appels pour repérer le goulot d'étranglement"
+      ],
+      "fact": "Un profiler par échantillonnage lit la pile d'appels à intervalle régulier, sans modifier le code."
+    },
+    {
+      "number": 22,
+      "dir": "down",
+      "row": 13,
+      "col": 3,
+      "answer": "KAFKA",
+      "clue": "Journal de messages distribué, relu par `offset`, écrit en Scala et Java",
+      "alt": [
+        "Plateforme de streaming Apache, découpée en `partition`s répliquées"
+      ],
+      "fact": "Kafka conserve les messages sur disque pendant une durée configurable, même après leur lecture."
+    },
+    {
+      "number": 23,
+      "dir": "down",
+      "row": 13,
+      "col": 5,
+      "answer": "ROBOTS",
+      "clue": "`/___.txt` : `Disallow: /admin` y demande aux crawlers de passer leur chemin",
+      "alt": [
+        "`<meta name=\"___\" content=\"noindex\">` : garder une page hors de Google"
+      ],
+      "fact": "Ce fichier n'est pas une protection : il est public et rien n'oblige à le respecter."
+    },
+    {
+      "number": 25,
+      "dir": "down",
+      "row": 15,
+      "col": 9,
+      "answer": "ARIA",
+      "clue": "`___-label=\"Fermer\"` : le nom lu à voix haute sur un bouton à icône",
+      "alt": [
+        "`role=\"tab\"` et `___-selected=\"true\"` : rendre des onglets accessibles"
+      ],
+      "fact": "La première règle de cette norme est de préférer l'élément HTML natif quand il existe."
     }
   ]
 }

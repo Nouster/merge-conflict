@@ -2,7 +2,7 @@
 mot: DDOS
 titre: "Déni de service distribué"
 niveau: 3
-voir_aussi: [SHEDDING, WAF]
+voir_aussi: [WAF]
 docs:
   - titre: "OWASP – Denial of Service"
     url: https://owasp.org/www-community/attacks/Denial_of_Service

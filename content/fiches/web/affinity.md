@@ -2,7 +2,7 @@
 mot: AFFINITY
 titre: "Affinité de session"
 niveau: 3
-voir_aussi: [SHARD, MESH]
+voir_aussi: []
 docs:
   - titre: "MDN – Glossaire : Cookie"
     url: https://developer.mozilla.org/en-US/docs/Glossary/Cookie

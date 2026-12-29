@@ -2,7 +2,7 @@
 mot: LAG
 titre: "Retard de consommation"
 niveau: 3
-voir_aussi: [KAFKA, GROUP]
+voir_aussi: [KAFKA]
 docs:
   - titre: "Apache Kafka – documentation"
     url: https://kafka.apache.org/documentation/

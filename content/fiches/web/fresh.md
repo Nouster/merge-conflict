@@ -2,7 +2,7 @@
 mot: "FRESH"
 titre: "Réponse fraîche"
 niveau: 3
-voir_aussi: [MAXAGE, MEMOIZE]
+voir_aussi: [MEMOIZE]
 docs:
   - titre: MDN
     url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching

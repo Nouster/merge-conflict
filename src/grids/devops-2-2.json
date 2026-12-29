@@ -54,16 +54,16 @@
         12
       ],
       [
-        1,
-        3
+        15,
+        0
       ],
       [
         7,
         6
       ],
       [
-        0,
-        7
+        1,
+        4
       ]
     ]
   },
@@ -74,9 +74,9 @@
       "row": 0,
       "col": 5,
       "answer": "CDN",
-      "clue": "Réseau de serveurs proches des visiteurs pour livrer les fichiers statiques.",
+      "clue": "Relais proches des visiteurs où le pipeline envoie les fichiers, puis purge le cache.",
       "alt": [
-        "Il faut le purger après une mise en ligne."
+        "CloudFront ou Fastly : ce qu'on invalide après une mise en ligne."
       ],
       "fact": "Des noms de fichiers avec empreinte évitent la purge."
     },
@@ -167,18 +167,6 @@
     {
       "number": 19,
       "dir": "across",
-      "row": 8,
-      "col": 0,
-      "answer": "RETRO",
-      "clue": "Réunion régulière d'amélioration, à distinguer du post-mortem d'incident.",
-      "alt": [
-        "Sa sortie : une ou deux actions à essayer."
-      ],
-      "fact": "Elle porte sur la façon de travailler, pas sur le produit."
-    },
-    {
-      "number": 20,
-      "dir": "across",
       "row": 9,
       "col": 4,
       "answer": "SLIM",
@@ -189,7 +177,7 @@
       "fact": "Elle garde la glibc, contrairement à Alpine."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "across",
       "row": 10,
       "col": 7,
@@ -201,7 +189,7 @@
       "fact": "Fixer la version évite les surprises quand `latest` change."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 12,
       "col": 5,
@@ -213,7 +201,7 @@
       "fact": "Son empreinte garantit qu'il n'a pas changé."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
       "row": 14,
       "col": 0,
@@ -225,7 +213,7 @@
       "fact": "Aussi appelé « trafic miroir »."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 14,
       "col": 7,
@@ -237,7 +225,7 @@
       "fact": "Elle évite que deux PR vertes cassent ensemble la branche."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 16,
       "col": 0,
@@ -249,7 +237,7 @@
       "fact": "Le plugin Failsafe y vérifie ses résultats."
     },
     {
-      "number": 29,
+      "number": 28,
       "dir": "across",
       "row": 17,
       "col": 5,
@@ -290,9 +278,9 @@
       "row": 0,
       "col": 5,
       "answer": "CERT",
-      "clue": "En abrégé : fichier qui prouve l'identité d'un serveur en TLS, distinct de sa clé.",
+      "clue": "`kubectl create secret tls --___=tls.crt --key=tls.key` : le fichier public.",
       "alt": [
-        "`tls.crt` contient ce ___, en abrégé."
+        "`___-manager` renouvelle tout seul le TLS des Ingress dans Kubernetes."
       ],
       "fact": "Ceux de Let's Encrypt durent 90 jours, puis 64 à partir de février 2027."
     },
@@ -302,9 +290,9 @@
       "row": 0,
       "col": 7,
       "answer": "NPM",
-      "clue": "Registre et outil des paquets JavaScript.",
+      "clue": "Dockerfile Node : `RUN ___ ci --omit=dev` écarte les outils de développement.",
       "alt": [
-        "`___ publish` envoie un paquet."
+        "`___ publish` : l'étape de release qui envoie le paquet au registre."
       ],
       "fact": "Publier une version déjà prise est refusé."
     },
@@ -405,7 +393,7 @@
       "fact": "Il peut être automatique ou demandé à la main."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 10,
       "col": 11,
@@ -417,7 +405,7 @@
       "fact": "Un job sauté n'a pas ce résultat."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "down",
       "row": 12,
       "col": 5,
@@ -429,7 +417,7 @@
       "fact": "Avec Docker, un conteneur arrêté à la main repart au redémarrage du démon."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 12,
       "col": 9,
@@ -441,14 +429,14 @@
       "fact": "Il réduit le risque mais empile les changements à livrer ensuite."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 3,
       "answer": "ADMIN",
-      "clue": "Rôle aux droits complets, à limiter au strict nécessaire.",
+      "clue": "12 facteurs : « ___ processes », les migrations lancées à part du service web.",
       "alt": [
-        "Le facteur « ___ processes » : des tâches ponctuelles isolées."
+        "`--clusterrole=cluster-___` : tous les droits, à éviter pour un pipeline."
       ],
       "fact": "Les douze facteurs nomment ainsi des tâches ponctuelles, comme les migrations."
     }

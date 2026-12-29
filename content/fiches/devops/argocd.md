@@ -2,7 +2,7 @@
 mot: ARGOCD
 titre: "Argo CD"
 niveau: 2
-voir_aussi: [SYNC, LEADTIME, SONARQUBE]
+voir_aussi: [SYNC, LEADTIME]
 docs:
   - titre: "argo-cd.readthedocs.io – Argo CD"
     url: https://argo-cd.readthedocs.io/en/stable/

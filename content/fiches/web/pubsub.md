@@ -2,7 +2,7 @@
 mot: PUBSUB
 titre: "PUBSUB : publication et abonnement"
 niveau: 3
-voir_aussi: [CHANNEL, PUBLISH]
+voir_aussi: [CHANNEL]
 docs:
   - titre: "Wikipedia – Publish–subscribe pattern"
     url: https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern

@@ -98,9 +98,9 @@
       "row": 4,
       "col": 0,
       "answer": "CNAME",
-      "clue": "Enregistrement DNS qui renvoie un nom vers un autre nom, et non vers une adresse IP.",
+      "clue": "`type = \"___\"` dans `aws_route53_record` : pointer vers un autre nom, pas une IP.",
       "alt": [
-        "`type = \"___\"` : `www.exemple.fr` pointe vers `app.exemple.net`."
+        "Type d'enregistrement Terraform dont `records` contient un nom d'hôte."
       ],
       "fact": "Il est interdit à la racine d'un domaine, d'où les enregistrements `alias` de Route 53."
     },
@@ -170,9 +170,9 @@
       "row": 11,
       "col": 0,
       "answer": "TCP",
-      "clue": "Transport qui ouvre une connexion et retransmet les pertes, contrairement à UDP.",
+      "clue": "`protocol = \"___\"`, port 22 : la règle de groupe de sécurité qui ouvre SSH.",
       "alt": [
-        "Trois messages (SYN, SYN-ACK, ACK) ouvrent une session de ce protocole."
+        "Health check de NLB qui ouvre juste une connexion : `protocol = \"___\"`."
       ],
       "fact": "Un port joignable avec lui ne prouve pas que l'application répond correctement."
     },
@@ -218,9 +218,9 @@
       "row": 17,
       "col": 0,
       "answer": "LINT",
-      "clue": "Vérifier le style et les erreurs probables d'un code sans l'exécuter.",
+      "clue": "`ansible-___ site.yml` : repérer les mauvaises pratiques sans rien exécuter.",
       "alt": [
-        "`ansible-___ site.yml`"
+        "`tf___` : analyser du code Terraform sans rien appliquer."
       ],
       "fact": "En CI, cette vérification coûte quelques secondes et évite des échecs tardifs."
     },
@@ -350,9 +350,9 @@
       "row": 9,
       "col": 2,
       "answer": "BGP",
-      "clue": "Protocole par lequel des réseaux distincts s'annoncent les plages qu'ils savent joindre.",
+      "clue": "`resource \"aws_dx_____peer\"` : session de routage sur une liaison Direct Connect.",
       "alt": [
-        "`resource \"aws_dx_____peer\"` : session de routage sur une liaison Direct Connect."
+        "Routage dynamique d'un `aws_vpn_connection` quand `static_routes_only = false`."
       ],
       "fact": "Contrairement à des routes statiques, les chemins s'ajustent quand une liaison tombe."
     },

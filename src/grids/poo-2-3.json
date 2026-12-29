@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "ROBUSTNESS",
-    "clue": "Qualité d'un programme qui tient bon malgré les erreurs (mot anglais).",
+    "clue": "Qualité d'une classe qui valide ses paramètres et gère ses exceptions (anglais).",
     "fact": "Une exception bien gérée évite qu'une erreur isolée ne fasse tomber tout le programme.",
     "cells": [
       [
@@ -254,9 +254,9 @@
       "row": 0,
       "col": 6,
       "answer": "RUNTIME",
-      "clue": "Le moment de l'exécution, par opposition à la compilation (un mot).",
+      "clue": "La redéfinition se résout à ce moment ; la surcharge, à la compilation (un mot).",
       "alt": [
-        "`___Exception` n'a pas à être déclarée."
+        "`___Exception` n'a pas à être déclarée, contrairement à `IOException`."
       ],
       "fact": "Les erreurs de ce moment n'apparaissent que si le chemin est exécuté."
     },

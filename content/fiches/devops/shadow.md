@@ -2,7 +2,7 @@
 mot: SHADOW
 titre: "Trafic miroir"
 niveau: 2
-voir_aussi: [DORA, SONARQUBE, CVE]
+voir_aussi: [DORA, CVE]
 docs:
   - titre: "martinfowler.com – Trafic miroir"
     url: https://martinfowler.com/articles/patterns-legacy-displacement/dark-launching.html

@@ -2,7 +2,7 @@
 mot: COMMENT
 titre: "Commentaire"
 niveau: 1
-voir_aussi: [JAVADOC, CODE]
+voir_aussi: [CODE]
 docs:
   - titre: "JLS – Lexical Structure"
     url: https://docs.oracle.com/javase/specs/jls/se21/html/jls-3.html

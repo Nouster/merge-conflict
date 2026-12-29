@@ -2,7 +2,7 @@
 mot: VALID
 titre: "Valide (valid)"
 niveau: 1
-voir_aussi: [NOTNULL]
+voir_aussi: []
 docs:
   - titre: "MDN – JSON.parse"
     url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse

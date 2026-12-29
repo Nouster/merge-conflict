@@ -118,9 +118,9 @@
       "row": 4,
       "col": 3,
       "answer": "UID",
-      "clue": "Numéro qui identifie un utilisateur sous Linux.",
+      "clue": "Paramètre du module `user` d'Ansible qui fixe le numéro du compte : `___:`.",
       "alt": [
-        "`id -u` l'affiche ; celui de root vaut `0`."
+        "`ansible_user____` : fait Ansible du numéro de compte, qui vaut `0` pour root."
       ],
       "fact": "Le noyau contrôle les droits avec ce numéro, pas avec le nom du compte."
     },
@@ -286,9 +286,9 @@
       "row": 0,
       "col": 7,
       "answer": "PROD",
-      "clue": "Environnement réel, celui des utilisateurs, en abrégé.",
+      "clue": "`envs/___/` : le dossier Terraform qu'on applique en dernier, après le staging.",
       "alt": [
-        "`envs/___/` : le dossier qu'on applique en dernier, après le staging."
+        "`apply -var-file=___.tfvars` : viser l'environnement réel des utilisateurs."
       ],
       "fact": "Lui donner son propre état limite les dégâts d'une erreur faite ailleurs."
     },
@@ -370,9 +370,9 @@
       "row": 8,
       "col": 4,
       "answer": "AURORA",
-      "clue": "Base relationnelle maison d'AWS, compatible avec MySQL et PostgreSQL.",
+      "clue": "`engine = \"___-postgresql\"` dans la ressource `aws_rds_cluster`.",
       "alt": [
-        "`engine = \"___-postgresql\"` dans la ressource `aws_rds_cluster`."
+        "`engine = \"___-mysql\"` : déclarer le moteur maison d'AWS compatible MySQL."
       ],
       "fact": "Son stockage est répliqué sur plusieurs zones de disponibilité."
     },
@@ -418,9 +418,9 @@
       "row": 12,
       "col": 0,
       "answer": "HELM",
-      "clue": "Gestionnaire de paquets Kubernetes, basé sur des charts.",
+      "clue": "`resource \"____release\"` : Terraform installe un chart dans le cluster.",
       "alt": [
-        "`___ upgrade --install web ./chart`"
+        "Module `kubernetes.core.___` : Ansible déploie un chart."
       ],
       "fact": "Il garde l'historique des versions déployées, ce qui permet de revenir en arrière."
     },

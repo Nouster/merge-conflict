@@ -4,268 +4,40 @@
   "title": "Le conteneur Spring",
   "branch": "feat/coeur",
   "seed": 3,
-  "mystery": {
-    "answer": "CONTAINER",
-    "clue": "Le cœur de Spring : il crée les beans, les relie et gère leur vie.",
-    "fact": "Même mot que pour Docker, mais ici il ne contient que des objets Java."
-  },
+  "mystery": {"answer": "CONTAINER", "clue": "Le cœur de Spring : il crée les beans, les relie et gère leur vie.", "fact": "Même mot que pour Docker, mais ici il ne contient que des objets Java."},
   "words": [
-    {
-      "answer": "DISABLED",
-      "clue": "Annotation JUnit 5 qui saute un test sans le retirer, l'équivalent de `@Ignore` en JUnit 4",
-      "alt": [
-        "Test ou classe marqué pour être ignoré à l'exécution, mais toujours présent dans le code"
-      ],
-      "fact": "En JUnit 4, la même idée s'exprimait avec l'annotation @Ignore."
-    },
-    {
-      "answer": "NOTNULL",
-      "clue": "Contrainte qui refuse null mais accepte une chaîne vide, à la différence de @NotBlank",
-      "alt": [
-        "Annotation de validation qui interdit l'absence de valeur, sans contrôler le contenu"
-      ],
-      "fact": "Une chaîne vide passe cette contrainte, mais échoue avec `@NotBlank`."
-    },
-    {
-      "answer": "MERGE",
-      "clue": "Opération JPA qui rattache un objet détaché et renvoie sa copie, au lieu de persist",
-      "alt": [
-        "Fusion d'un état externe dans l'entité gérée, avec un SELECT préalable si besoin"
-      ],
-      "fact": "Avec cette opération, l'objet passé reste détaché ; l'appel renvoie la copie gérée."
-    },
-    {
-      "answer": "SPEL",
-      "clue": "Langage d'expressions de Spring, plus riche que les placeholders ${...}",
-      "alt": [
-        "Syntaxe #{...} qui permet d'appeler des méthodes et de calculer dans une annotation"
-      ],
-      "fact": "Une expression peut référencer un bean par son nom et appeler ses méthodes."
-    },
-    {
-      "answer": "JPQL",
-      "clue": "Langage de requête de JPA qui interroge les entités, pas les tables.",
-      "alt": [
-        "`SELECT c FROM Chat c WHERE c.age > 3` : requête sur des classes."
-      ],
-      "fact": "Il s'écrit avec des noms de classes et d'attributs Java, pas de colonnes."
-    },
-    {
-      "answer": "OBJECTFACTORY",
-      "clue": "Interface qui fournit une instance à chaque appel, contrairement à une injection unique",
-      "alt": [
-        "Fabrique générique de Spring, souvent utilisée pour des beans de portée prototype"
-      ],
-      "fact": "Un champ de ce type peut être injecté dans un singleton pour obtenir un prototype à la demande."
-    },
-    {
-      "answer": "BOOT",
-      "clue": "Extension de Spring qui configure seule l'application, sans le XML de Spring classique",
-      "alt": [
-        "Projet qui lance une application autonome avec un serveur embarqué et des starters"
-      ],
-      "fact": "Un jar exécutable de l'application embarque son serveur Tomcat par défaut."
-    },
-    {
-      "answer": "ACCEPT",
-      "clue": "En-tête HTTP qui liste les formats de réponse souhaités, contrairement à Content-Type",
-      "alt": [
-        "En-tête de requête négocié avec le serveur, comme application/json ou text/html"
-      ],
-      "fact": "Le serveur choisit le format de réponse qui correspond le mieux à cet en-tête."
-    },
-    {
-      "answer": "NESTED",
-      "clue": "Propagation de transaction qui crée un point de sauvegarde, pas une transaction à part",
-      "alt": [
-        "Sous-transaction annulée seule grâce à un savepoint, sans annuler la transaction parente"
-      ],
-      "fact": "Le support des points de sauvegarde dépend du pilote JDBC et de la base."
-    },
-    {
-      "answer": "EMAIL",
-      "clue": "Contrainte qui vérifie la forme d'une adresse, sans prouver qu'elle est joignable",
-      "alt": [
-        "Annotation de validation qui contrôle un texte au format adresse@domaine"
-      ],
-      "fact": "La validation de format ne garantit pas que la boîte mail existe."
-    },
-    {
-      "answer": "SAML",
-      "clue": "Protocole XML de connexion unique, plus lourd que OAuth et OIDC",
-      "alt": [
-        "Standard d'échange d'assertions signées entre un fournisseur d'identité et un service"
-      ],
-      "fact": "Les assertions signées sont souvent utilisées dans les intranets d'entreprise."
-    },
-    {
-      "answer": "CGLIB",
-      "clue": "Proxy par sous-classe, sans interface requise, contrairement aux proxies JDK",
-      "alt": [
-        "Bibliothèque de bytecode que Spring utilise pour créer des proxies de classes concrètes"
-      ],
-      "fact": "Spring Boot utilise par défaut les proxies de sous-classe pour l'AOP."
-    },
-    {
-      "answer": "PARAM",
-      "clue": "Valeur d'URL après le point d'interrogation, à la différence du segment de chemin",
-      "alt": [
-        "Clé=valeur ajoutée à une requête GET, par exemple ?page=2"
-      ],
-      "fact": "Spring lit ces valeurs via une annotation distincte de celle des segments de chemin."
-    },
-    {
-      "answer": "FILTER",
-      "clue": "Composant Servlet qui traite la requête avant le contrôleur, pas un intercepteur Spring",
-      "alt": [
-        "Maillon de la chaîne qui s'exécute avant DispatcherServlet, au niveau du conteneur"
-      ],
-      "fact": "Spring Security s'insère dans cette chaîne par un proxy de filtre."
-    },
-    {
-      "answer": "ORPHAN",
-      "clue": "Option JPA qui supprime un enfant retiré de sa collection, pas un simple détachement",
-      "alt": [
-        "Réglage de relation qui fait disparaître en base un enfant détaché de son parent"
-      ],
-      "fact": "Retirer un enfant d'une collection peut le supprimer en base, selon ce réglage."
-    },
-    {
-      "answer": "LOGOUT",
-      "clue": "Action qui met fin à la session de l'utilisateur, contrairement à une expiration",
-      "alt": [
-        "Déconnexion explicite, qui invalide la session ou le jeton côté serveur"
-      ],
-      "fact": "Spring Security expose un filtre de déconnexion qui invalide la session par défaut."
-    },
-    {
-      "answer": "LOB",
-      "clue": "Annotation JPA pour un gros contenu binaire ou texte, au lieu d'une colonne VARCHAR",
-      "alt": [
-        "Colonne de grande taille, stockant une image, un PDF ou un texte très long"
-      ],
-      "fact": "Certaines bases stockent ces gros contenus dans un espace séparé de la table."
-    },
-    {
-      "answer": "COLUMN",
-      "clue": "Annotation JPA qui règle le nom ou la taille d'un champ, à l'inverse de @Transient",
-      "alt": [
-        "Réglage d'un champ stocké : nom de colonne, nullabilité, longueur maximale"
-      ],
-      "fact": "Sans annotation, JPA prend en général le nom du champ pour la colonne."
-    },
-    {
-      "answer": "LAZY",
-      "clue": "Se dit d'un bean créé à son premier usage plutôt qu'au démarrage.",
-      "alt": [
-        "`@___ @Component class Rapport { }` : instancié seulement quand on en a besoin."
-      ],
-      "fact": "Il accélère le lancement, mais une erreur de config n'apparaît qu'à l'usage."
-    },
-    {
-      "answer": "SINGLETON",
-      "clue": "Scope par défaut : une seule instance, partagée par tous ceux qui l'injectent.",
-      "alt": [
-        "Deux classes qui injectent ce bean reçoivent exactement le même objet."
-      ],
-      "fact": "Il est unique par conteneur, pas par JVM : ce n'est pas le patron de même nom."
-    },
-    {
-      "answer": "JWT",
-      "clue": "Jeton signé et autonome, qui porte ses infos, contrairement à un identifiant de session",
-      "alt": [
-        "Jeton au format en trois parties séparées par des points, vérifiable sans base"
-      ],
-      "fact": "Le contenu d'un jeton signé est lisible par tous, seule sa signature est protégée."
-    },
-    {
-      "answer": "CONFLICT",
-      "clue": "Réponse 409 renvoyée quand une modification contredit l'état actuel, contrairement à 400",
-      "alt": [
-        "Statut HTTP qui signale une requête contraire à la ressource, par exemple un doublon"
-      ],
-      "fact": "Un 400 signale une requête mal formée, alors qu'un 409 signale un état incompatible."
-    },
-    {
-      "answer": "UPLOAD",
-      "clue": "Transfert d'un fichier du client vers le serveur, à l'inverse du téléchargement",
-      "alt": [
-        "Requête multipart/form-data qui envoie un fichier avec ses champs de formulaire"
-      ],
-      "fact": "Spring limite la taille des fichiers envoyés par défaut, via une propriété de configuration."
-    },
-    {
-      "answer": "SUITE",
-      "clue": "Groupe de tests lancés ensemble, à la différence d'un test isolé",
-      "alt": [
-        "Classe qui regroupe plusieurs classes de test avec @SelectClasses en JUnit 5"
-      ],
-      "fact": "Avec JUnit 5, on déclare un groupe de tests avec des annotations de la plateforme."
-    },
-    {
-      "answer": "THEN",
-      "clue": "Étape finale d'un test en trois temps, qui vérifie le résultat, après l'action",
-      "alt": [
-        "Vérification du résultat attendu, à la différence de l'étape qui agit sur le système"
-      ],
-      "fact": "Le style en trois temps se popularise avec le BDD, pour lire les tests comme des scénarios."
-    },
-    {
-      "answer": "ASPECT",
-      "clue": "Module transversal appliqué à plusieurs méthodes sans les modifier, pas par héritage",
-      "alt": [
-        "Classe annotée qui regroupe des advices, par exemple de journalisation"
-      ],
-      "fact": "L'AOP ajoute des comportements sans toucher au code métier."
-    },
-    {
-      "answer": "TOMCAT",
-      "clue": "Serveur web Java choisi par défaut par Boot pour exécuter l'application.",
-      "alt": [
-        "Projet de la fondation Apache, tournant dans le même processus que ton code."
-      ],
-      "fact": "Boot peut le remplacer par Jetty en changeant de dépendance."
-    },
-    {
-      "answer": "REMEMBERME",
-      "clue": "Cookie qui garde la connexion après fermeture du navigateur, contrairement à une session",
-      "alt": [
-        "Option de Spring Security qui recrée l'authentification à partir d'un cookie durable"
-      ],
-      "fact": "Le cookie de cette option est souvent signé ou lié à un jeton stocké côté serveur."
-    },
-    {
-      "answer": "LIFECYCLE",
-      "clue": "Étapes d'un bean, de sa création à sa destruction, au-delà de la seule instanciation",
-      "alt": [
-        "Séquence de callbacks d'initialisation puis de destruction gérée par le conteneur"
-      ],
-      "fact": "Un bean prototype n'est pas détruit automatiquement par le conteneur Spring."
-    },
-    {
-      "answer": "JUNIT",
-      "clue": "Cadre de tests Java : `@Test` marque une méthode à exécuter et à vérifier.",
-      "alt": [
-        "`org.___.jupiter.api.Test` : le paquet de l'annotation de test."
-      ],
-      "fact": "Spring Boot l'inclut dans `spring-boot-starter-test`, avec Mockito et AssertJ."
-    },
-    {
-      "answer": "CYCLE",
-      "clue": "Étapes de la naissance à la fin d'un bean : création, init, usage, destruction.",
-      "alt": [
-        "`___ de vie` : `@PostConstruct` et `@PreDestroy` se branchent dessus."
-      ],
-      "fact": "L'initialisation vient toujours après l'injection des dépendances."
-    },
-    {
-      "answer": "CASCADE",
-      "clue": "Propagation d'une opération d'une entité à ses entités liées : `persist`, `remove`.",
-      "alt": [
-        "`@OneToMany(___ = ALL)` : sauver le parent sauve aussi ses enfants."
-      ],
-      "fact": "`ALL` mal placé peut supprimer bien plus que prévu."
-    }
+    {"answer": "DISABLED", "clue": "Annotation JUnit 5 qui saute un test sans le retirer, l'équivalent de `@Ignore` en JUnit 4", "alt": ["Test ou classe marqué pour être ignoré à l'exécution, mais toujours présent dans le code"], "fact": "En JUnit 4, la même idée s'exprimait avec l'annotation @Ignore."},
+    {"answer": "NOTNULL", "clue": "Contrainte qui refuse null mais accepte une chaîne vide, à la différence de @NotBlank", "alt": ["Annotation de validation qui interdit l'absence de valeur, sans contrôler le contenu"], "fact": "Une chaîne vide passe cette contrainte, mais échoue avec `@NotBlank`."},
+    {"answer": "MERGE", "clue": "Opération JPA qui rattache un objet détaché et renvoie sa copie, au lieu de persist", "alt": ["Fusion d'un état externe dans l'entité gérée, avec un SELECT préalable si besoin"], "fact": "Avec cette opération, l'objet passé reste détaché ; l'appel renvoie la copie gérée."},
+    {"answer": "SPEL", "clue": "Langage d'expressions de Spring, plus riche que les placeholders ${...}", "alt": ["Syntaxe #{...} qui permet d'appeler des méthodes et de calculer dans une annotation"], "fact": "Une expression peut référencer un bean par son nom et appeler ses méthodes."},
+    {"answer": "JPQL", "clue": "Langage de requête de JPA qui interroge les entités, pas les tables.", "alt": ["`SELECT c FROM Chat c WHERE c.age > 3` : requête sur des classes."], "fact": "Il s'écrit avec des noms de classes et d'attributs Java, pas de colonnes."},
+    {"answer": "OBJECTFACTORY", "clue": "Interface qui fournit une instance à chaque appel, contrairement à une injection unique", "alt": ["Fabrique générique de Spring, souvent utilisée pour des beans de portée prototype"], "fact": "Un champ de ce type peut être injecté dans un singleton pour obtenir un prototype à la demande."},
+    {"answer": "BOOT", "clue": "Extension de Spring qui configure seule l'application, sans le XML de Spring classique", "alt": ["Projet qui lance une application autonome avec un serveur embarqué et des starters"], "fact": "Un jar exécutable de l'application embarque son serveur Tomcat par défaut."},
+    {"answer": "ACCEPT", "clue": "`HttpHeaders.set___(...)` : demande un format de réponse, pas le format envoyé", "alt": ["`restClient...___(MediaType.APPLICATION_JSON)` : format attendu en retour"], "fact": "Le serveur choisit le format de réponse qui correspond le mieux à cet en-tête."},
+    {"answer": "NESTED", "clue": "Propagation de transaction qui crée un point de sauvegarde, pas une transaction à part", "alt": ["Sous-transaction annulée seule grâce à un savepoint, sans annuler la transaction parente"], "fact": "Le support des points de sauvegarde dépend du pilote JDBC et de la base."},
+    {"answer": "EMAIL", "clue": "`@___ private String contact;` : Spring vérifie la forme, pas l'existence", "alt": ["Ce que `JavaMailSender` expédie pour ton application Spring"], "fact": "La validation de format ne garantit pas que la boîte mail existe."},
+    {"answer": "SAML", "clue": "`.___2Login(...)` : connexion unique par assertions XML, contrairement à OIDC", "alt": ["`spring.security.___2.relyingparty` : règle un SSO fondé sur du XML signé"], "fact": "Les assertions signées sont souvent utilisées dans les intranets d'entreprise."},
+    {"answer": "CGLIB", "clue": "Proxy par sous-classe, sans interface requise, contrairement aux proxies JDK", "alt": ["Bibliothèque de bytecode que Spring utilise pour créer des proxies de classes concrètes"], "fact": "Spring Boot utilise par défaut les proxies de sous-classe pour l'AOP."},
+    {"answer": "PARAM", "clue": "`@Request___` : lit `?page=2`, à la différence de `@PathVariable`", "alt": ["`@___(\"nom\")` : lie un argument au `:nom` d'un `@Query` Spring Data"], "fact": "Spring lit ces valeurs via une annotation distincte de celle des segments de chemin."},
+    {"answer": "FILTER", "clue": "Composant Servlet qui traite la requête avant le contrôleur, pas un intercepteur Spring", "alt": ["Maillon de la chaîne qui s'exécute avant DispatcherServlet, au niveau du conteneur"], "fact": "Spring Security s'insère dans cette chaîne par un proxy de filtre."},
+    {"answer": "ORPHAN", "clue": "Option JPA qui supprime un enfant retiré de sa collection, pas un simple détachement", "alt": ["Réglage de relation qui fait disparaître en base un enfant détaché de son parent"], "fact": "Retirer un enfant d'une collection peut le supprimer en base, selon ce réglage."},
+    {"answer": "LOGOUT", "clue": "Partie de `HttpSecurity` qui met fin à la session, à l'opposé de `formLogin`", "alt": ["`POST /___` : Spring Security y invalide la session par défaut"], "fact": "Spring Security expose un filtre de déconnexion qui invalide la session par défaut."},
+    {"answer": "LOB", "clue": "Annotation JPA pour un gros contenu binaire ou texte, au lieu d'une colonne VARCHAR", "alt": ["Colonne de grande taille, stockant une image, un PDF ou un texte très long"], "fact": "Certaines bases stockent ces gros contenus dans un espace séparé de la table."},
+    {"answer": "COLUMN", "clue": "Annotation JPA qui règle le nom ou la taille d'un champ, à l'inverse de @Transient", "alt": ["Réglage d'un champ stocké : nom de colonne, nullabilité, longueur maximale"], "fact": "Sans annotation, JPA prend en général le nom du champ pour la colonne."},
+    {"answer": "LAZY", "clue": "Se dit d'un bean créé à son premier usage plutôt qu'au démarrage.", "alt": ["`@___ @Component class Rapport { }` : instancié seulement quand on en a besoin."], "fact": "Il accélère le lancement, mais une erreur de config n'apparaît qu'à l'usage."},
+    {"answer": "SINGLETON", "clue": "Scope par défaut : une seule instance, partagée par tous ceux qui l'injectent.", "alt": ["Deux classes qui injectent ce bean reçoivent exactement le même objet."], "fact": "Il est unique par conteneur, pas par JVM : ce n'est pas le patron de même nom."},
+    {"answer": "JWT", "clue": "`___Decoder` : bean Spring Security qui vérifie un jeton autonome et signé", "alt": ["`resourceserver.___.issuer-uri` : jeton vérifié par Spring sans session"], "fact": "Le contenu d'un jeton signé est lisible par tous, seule sa signature est protégée."},
+    {"answer": "CONFLICT", "clue": "`HttpStatus.___` : le 409 d'une API Spring pour un doublon, pas le 400", "alt": ["`@ResponseStatus(HttpStatus.___)` : la version envoyée est déjà dépassée"], "fact": "Un 400 signale une requête mal formée, alors qu'un 409 signale un état incompatible."},
+    {"answer": "UPLOAD", "clue": "Envoi de fichier qu'un contrôleur Spring reçoit en `MultipartFile`", "alt": ["`spring.servlet.multipart.max-file-size` en borne la taille, côté envoi du client"], "fact": "Spring limite la taille des fichiers envoyés par défaut, via une propriété de configuration."},
+    {"answer": "SUITE", "clue": "`@___` : classe JUnit qui lance ensemble plusieurs classes de test Spring", "alt": ["Tous tes tests Spring que `mvn test` enchaîne, pris comme un ensemble"], "fact": "Avec JUnit 5, on déclare un groupe de tests avec des annotations de la plateforme."},
+    {"answer": "THEN", "clue": "`___(repo).should().save(user)` : vérification BDDMockito, après l'action", "alt": ["`// given  // when  // ___` : dernière partie d'un test de service Spring"], "fact": "Le style en trois temps se popularise avec le BDD, pour lire les tests comme des scénarios."},
+    {"answer": "ASPECT", "clue": "Module transversal appliqué à plusieurs méthodes sans les modifier, pas par héritage", "alt": ["Classe annotée qui regroupe des advices, par exemple de journalisation"], "fact": "L'AOP ajoute des comportements sans toucher au code métier."},
+    {"answer": "TOMCAT", "clue": "Serveur web Java choisi par défaut par Boot pour exécuter l'application.", "alt": ["Projet de la fondation Apache, tournant dans le même processus que ton code."], "fact": "Boot peut le remplacer par Jetty en changeant de dépendance."},
+    {"answer": "REMEMBERME", "clue": "`http.___(withDefaults())` : la connexion survit à la fermeture du navigateur", "alt": ["`___AuthenticationToken` : identité que Spring recrée d'un cookie durable"], "fact": "Le cookie de cette option est souvent signé ou lié à un jeton stocké côté serveur."},
+    {"answer": "LIFECYCLE", "clue": "Étapes d'un bean, de sa création à sa destruction, au-delà de la seule instanciation", "alt": ["Séquence de callbacks d'initialisation puis de destruction gérée par le conteneur"], "fact": "Un bean prototype n'est pas détruit automatiquement par le conteneur Spring."},
+    {"answer": "JUNIT", "clue": "Cadre de tests Java : `@Test` marque une méthode à exécuter et à vérifier.", "alt": ["`org.___.jupiter.api.Test` : le paquet de l'annotation de test."], "fact": "Spring Boot l'inclut dans `spring-boot-starter-test`, avec Mockito et AssertJ."},
+    {"answer": "CYCLE", "clue": "Étapes de la naissance à la fin d'un bean : création, init, usage, destruction.", "alt": ["`___ de vie` : `@PostConstruct` et `@PreDestroy` se branchent dessus."], "fact": "L'initialisation vient toujours après l'injection des dépendances."},
+    {"answer": "CASCADE", "clue": "Propagation d'une opération d'une entité à ses entités liées : `persist`, `remove`.", "alt": ["`@OneToMany(___ = ALL)` : sauver le parent sauve aussi ses enfants."], "fact": "`ALL` mal placé peut supprimer bien plus que prévu."}
   ],
   "layout": [
     "5 1 across DISABLED",

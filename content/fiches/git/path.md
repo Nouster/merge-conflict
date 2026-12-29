@@ -2,7 +2,7 @@
 mot: "PATH"
 titre: "Chemin et PATH"
 niveau: 3
-voir_aussi: [EOF, CACHE]
+voir_aussi: [CACHE]
 docs:
   - titre: "Documentation GitHub – Chemin et PATH"
     url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands

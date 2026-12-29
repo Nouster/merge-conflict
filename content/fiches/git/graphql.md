@@ -2,7 +2,7 @@
 mot: "GRAPHQL"
 titre: "API GraphQL"
 niveau: 2
-voir_aussi: [REST, PAYLOAD]
+voir_aussi: []
 docs:
   - titre: "Documentation GitHub – API GraphQL"
     url: https://docs.github.com/en/graphql/overview/about-the-graphql-api

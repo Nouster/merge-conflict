@@ -2,7 +2,7 @@
 mot: SELECTOR
 titre: "Selector (NIO)"
 niveau: 3
-voir_aussi: ["ALERT", "NETTY"]
+voir_aussi: ["NETTY"]
 docs:
   - titre: "Spring Boot – Actuator"
     url: https://docs.spring.io/spring-boot/reference/actuator/index.html

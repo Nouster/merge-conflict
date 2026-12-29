@@ -25,32 +25,32 @@
         0
       ],
       [
-        0,
-        11
+        16,
+        9
       ],
       [
-        15,
-        11
+        2,
+        10
       ],
       [
-        3,
-        2
+        10,
+        12
       ],
       [
         14,
         3
       ],
       [
-        10,
-        4
+        2,
+        0
       ],
       [
-        18,
-        8
+        14,
+        11
       ],
       [
-        13,
-        9
+        11,
+        6
       ],
       [
         11,
@@ -108,19 +108,7 @@
       "fact": "Sur un String, cette méthode renvoie false pour \"  \" : `isBlank()`, depuis Java 11, ignore les espaces."
     },
     {
-      "number": 9,
-      "dir": "across",
-      "row": 4,
-      "col": 8,
-      "answer": "LEAF",
-      "clue": "`node.left == null && node.right == null` : comment nomme-t-on ce nœud ?",
-      "alt": [
-        "`assertTrue(noeud.is___());` : ce nœud n'a aucun enfant"
-      ],
-      "fact": "En informatique, les arbres poussent à l'envers : la racine est en haut."
-    },
-    {
-      "number": 11,
+      "number": 10,
       "dir": "across",
       "row": 7,
       "col": 4,
@@ -132,7 +120,7 @@
       "fact": "Un `@ParameterizedTest` lancé sans aucun cas échoue par défaut : la liste vide est souvent un oubli."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "across",
       "row": 9,
       "col": 2,
@@ -144,7 +132,7 @@
       "fact": "La sévérité mesure l'impact, la priorité dit dans quel ordre corriger : les deux ne coïncident pas toujours."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "across",
       "row": 11,
       "col": 0,
@@ -156,7 +144,7 @@
       "fact": "Depuis Java 21, charger dynamiquement cet outil dans une JVM déjà lancée déclenche un avertissement."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "across",
       "row": 11,
       "col": 6,
@@ -168,7 +156,7 @@
       "fact": "Sonar appelle cette approche « Clean as You Code » : on soigne ce qu'on touche, sans tout réécrire."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "across",
       "row": 13,
       "col": 2,
@@ -180,19 +168,19 @@
       "fact": "Kent Beck dit avoir redécouvert cette pratique plutôt que de l'avoir inventée."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 14,
       "col": 7,
       "answer": "MATRIX",
-      "clue": "`strategy: { ___: { java: [17, 21] } }`",
+      "clue": "`strategy: { ___: { java: [17, 21] } }` : rejouer les tests sur deux JDK.",
       "alt": [
-        "3 OS × 2 JDK = 6 jobs GitHub Actions avec une seule définition : quelle clé ?"
+        "Tests sur 3 OS × 2 JDK en un seul job GitHub Actions : quelle clé ?"
       ],
       "fact": "Par défaut, `fail-fast` annule les autres combinaisons dès que l'une échoue."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 1,
@@ -204,7 +192,7 @@
       "fact": "Ses méthodes equals, hashCode et toString sont générées à partir de ses composants."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 16,
       "col": 7,
@@ -216,7 +204,7 @@
       "fact": "Par défaut, Playwright lance les navigateurs sans interface : un test peut donc changer de comportement quand on l'affiche."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 17,
       "col": 0,
@@ -228,7 +216,7 @@
       "fact": "Une fois son opération terminale lancée, un flux Java ne se relit pas : il faut en recréer un."
     },
     {
-      "number": 29,
+      "number": 28,
       "dir": "across",
       "row": 18,
       "col": 5,
@@ -300,7 +288,7 @@
       "fact": "Sur un runner hébergé, la machine disparaît après le job : un rapport non sauvegardé est perdu."
     },
     {
-      "number": 10,
+      "number": 9,
       "dir": "down",
       "row": 6,
       "col": 7,
@@ -312,7 +300,7 @@
       "fact": "Sur GitHub, plusieurs de ces ensembles peuvent viser la même branche : leurs règles s'additionnent."
     },
     {
-      "number": 11,
+      "number": 10,
       "dir": "down",
       "row": 7,
       "col": 4,
@@ -324,7 +312,7 @@
       "fact": "Une hypothèse non remplie ne fait pas échouer le build : un test peut ainsi ne jamais vérifier quoi que ce soit."
     },
     {
-      "number": 12,
+      "number": 11,
       "dir": "down",
       "row": 7,
       "col": 10,
@@ -336,7 +324,7 @@
       "fact": "Avec Playwright, l'assertion inversée réessaie aussi : elle attend que la condition cesse d'être vraie."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "down",
       "row": 7,
       "col": 12,
@@ -348,7 +336,7 @@
       "fact": "Le fichier de session contient cookies et jetons : il ne doit pas être commité."
     },
     {
-      "number": 14,
+      "number": 13,
       "dir": "down",
       "row": 8,
       "col": 2,
@@ -360,7 +348,7 @@
       "fact": "Le résultat de typeof pour null est un bug historique de JavaScript, conservé pour ne pas casser le Web."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "down",
       "row": 9,
       "col": 0,
@@ -372,7 +360,7 @@
       "fact": "Attendre une durée fixe est l'une des causes les plus courantes de ces échecs au hasard."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "down",
       "row": 11,
       "col": 9,
@@ -384,7 +372,7 @@
       "fact": "Il repère une rupture d'API sans déployer tous les services ensemble."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "down",
       "row": 11,
       "col": 11,
@@ -396,7 +384,7 @@
       "fact": "L'émulation reproduit écran, tactile et user agent, mais pas les performances d'un vrai téléphone."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "down",
       "row": 13,
       "col": 3,
@@ -408,7 +396,7 @@
       "fact": "Testcontainers démarre un petit conteneur nommé Ryuk, chargé de supprimer les autres après les tests."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "down",
       "row": 14,
       "col": 1,
@@ -420,7 +408,7 @@
       "fact": "`Files.writeString` existe depuis Java 11 et encode en UTF-8 par défaut."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 14,
       "col": 5,
@@ -430,18 +418,6 @@
         "`StackOverflowError` : chaque appel récursif empile une « stack ___ »"
       ],
       "fact": "Les formulaires de paiement sont souvent isolés ainsi, sur le domaine du prestataire."
-    },
-    {
-      "number": 27,
-      "dir": "down",
-      "row": 16,
-      "col": 7,
-      "answer": "HOT",
-      "clue": "`[vite] ___ updated: App.vue` : module remplacé sans recharger la page",
-      "alt": [
-        "`___Spot` : la JVM qui compile les méthodes les plus appelées"
-      ],
-      "fact": "Cette compilation à chaud explique qu'un benchmark Java doive d'abord se chauffer."
     }
   ]
 }

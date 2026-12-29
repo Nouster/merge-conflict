@@ -2,7 +2,7 @@
 mot: STAGE
 titre: STAGE
 niveau: 2
-voir_aussi: [STAGING, COPY]
+voir_aussi: [STAGING]
 docs:
   - titre: Documentation PostgreSQL – remplir une base de données
     url: https://www.postgresql.org/docs/current/populate.html

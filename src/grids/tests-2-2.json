@@ -26,7 +26,7 @@
         11
       ],
       [
-        18,
+        16,
         9
       ],
       [
@@ -35,7 +35,7 @@
       ],
       [
         8,
-        6
+        10
       ],
       [
         14,
@@ -50,9 +50,9 @@
       "row": 0,
       "col": 3,
       "answer": "COPY",
-      "clue": "Duplication défensive d'une liste, pour qu'un test ne modifie pas l'original.",
+      "clue": "`List.___Of(items)` : instantané non modifiable, à comparer après le test.",
       "alt": [
-        "`List.___Of(items)` renvoie un double non modifiable."
+        "Doublon d'une donnée partagée, pris par chaque test pour ne pas abîmer l'original."
       ],
       "fact": "Ce double est superficiel : les objets contenus restent partagés."
     },
@@ -74,9 +74,9 @@
       "row": 2,
       "col": 3,
       "answer": "RANGE",
-      "clue": "Fonction Python donnant des entiers d'un début à une fin exclue.",
+      "clue": "`@pytest.mark.parametrize(\"n\", ___(3))` : trois cas de test générés.",
       "alt": [
-        "`@pytest.mark.parametrize(\"n\", ___(3))` : trois cas, 0, 1 et 2."
+        "`IntStream.___(0, 3)` : source d'un `@MethodSource`, borne haute exclue."
       ],
       "fact": "L'oubli que la fin est exclue est une source classique d'erreurs d'un cran."
     },
@@ -122,9 +122,9 @@
       "row": 6,
       "col": 8,
       "answer": "OFFER",
-      "clue": "Ajout à une file qui renvoie `false` si elle est pleine, sans lever d'exception.",
+      "clue": "Ajout à une file pleine qui rend `false` : un cas limite à couvrir par un test.",
       "alt": [
-        "`boolean ok = queue.___(job);`"
+        "`assertFalse(filePleine.___(job));`"
       ],
       "fact": "Sur une file bornée pleine, `add` lève `IllegalStateException`, contrairement à cette méthode."
     },
@@ -146,9 +146,9 @@
       "row": 9,
       "col": 2,
       "answer": "CANCEL",
-      "clue": "Méthode de `Future` qui demande l'abandon d'une tâche encore en cours.",
+      "clue": "`future.___(true)` : abandonner dans un test une tâche qui dépasse le délai.",
       "alt": [
-        "`future.___(true);` : interrompt le thread d'un traitement trop long."
+        "`assertThrows(___lationException.class, future::join);`"
       ],
       "fact": "Demander l'interruption ne garantit rien : la tâche doit y réagir elle-même."
     },
@@ -189,7 +189,7 @@
       "fact": "Dan North, père du BDD, préférait dire « comportement » plutôt que « test »."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 15,
       "col": 1,
@@ -201,40 +201,28 @@
       "fact": "Une préparation jamais consommée ment au lecteur sur ce dont le code a vraiment besoin."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
       "row": 16,
       "col": 8,
       "answer": "SKEW",
-      "clue": "Écart entre les horloges de deux machines, qui fait rejeter un jeton encore valide.",
+      "clue": "Décalage d'horloge entre machines qui rend instable un test d'expiration de jeton.",
       "alt": [
-        "`clock ___` : marge tolérée lors de la vérification d'expiration d'un JWT."
+        "Spring tolère 60 s de « clock ___ » sur un JWT : un test doit aller au-delà."
       ],
       "fact": "La norme JWT autorise une petite tolérance, de quelques minutes au plus, sur l'expiration."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 17,
       "col": 1,
       "answer": "DAEMON",
-      "clue": "Thread d'arrière-plan qui n'empêche pas la JVM de s'arrêter.",
+      "clue": "Processus Gradle qui reste actif entre deux builds pour relancer vite les tests.",
       "alt": [
-        "Gradle en garde un actif entre deux builds pour relancer les tests plus vite."
+        "`./gradlew test --no-___` : tester sans processus persistant en arrière-plan."
       ],
       "fact": "La JVM se termine dès qu'il ne reste que ce genre de threads, même en plein travail."
-    },
-    {
-      "number": 28,
-      "dir": "across",
-      "row": 18,
-      "col": 6,
-      "answer": "TICK",
-      "clue": "`jest.advanceTimersToNextTimer()` ou `clock.___(1000)`.",
-      "alt": [
-        "`cy.___(500)` avance l'horloge simulée."
-      ],
-      "fact": "Avec une horloge simulée, une heure d'attente se teste en quelques millisecondes."
     },
     {
       "number": 1,
@@ -242,11 +230,11 @@
       "row": 0,
       "col": 3,
       "answer": "CORE",
-      "clue": "Domaine métier central, testé sans interface, réseau ni base.",
+      "clue": "`mockito-___` : artefact principal de la bibliothèque de doublures Java.",
       "alt": [
-        "Module Gradle `:___` qui réunit les règles métier, sans dépendance externe."
+        "`assertj-___` : dépendance de test qui apporte les assertions fluides."
       ],
-      "fact": "Le style « functional core, imperative shell » garde la logique pure, facile à tester."
+      "fact": "Depuis Mockito 5, `mockito-core` sait simuler les classes finales par défaut."
     },
     {
       "number": 2,
@@ -254,9 +242,9 @@
       "row": 0,
       "col": 5,
       "answer": "PINNED",
-      "clue": "Se dit d'une dépendance à la version exacte, sans `^` ni `~`.",
+      "clue": "Version figée, sans `^` ni `~` : les tests tournent partout avec la même.",
       "alt": [
-        "`\"jest\": \"29.7.0\"` plutôt que `\"^29.7.0\"` : installation reproductible."
+        "`\"jest\": \"29.7.0\"` au lieu de `\"^29.7.0\"` : la version est dite « ___ »."
       ],
       "fact": "Un fichier de verrouillage fige aussi les dépendances indirectes, pas seulement les vôtres."
     },
@@ -302,9 +290,9 @@
       "row": 4,
       "col": 8,
       "answer": "POOL",
-      "clue": "Réserve de threads ou de connexions réutilisés au lieu d'être recréés.",
+      "clue": "`___: 'forks'` : réglage Vitest qui exécute les tests dans des processus séparés.",
       "alt": [
-        "Vitest : l'option `___: 'forks'` choisit où s'exécutent les fichiers de test."
+        "Réserve de connexions : trop petite, les tests d'intégration attendent leur tour."
       ],
       "fact": "Un test qui oublie de rendre une connexion peut bloquer tous les suivants."
     },
@@ -349,12 +337,12 @@
       "dir": "down",
       "row": 8,
       "col": 10,
-      "answer": "PICK",
-      "clue": "Bouton « ___ locator » de Playwright : cliquer un élément pour obtenir son sélecteur.",
+      "answer": "TICK",
+      "clue": "`jest.advanceTimersToNextTimer()` ou `clock.___(1000)`.",
       "alt": [
-        "Dans l'inspecteur, action de désigner à la souris la cible à localiser."
+        "`cy.___(500)` avance l'horloge simulée."
       ],
-      "fact": "L'outil propose en priorité un localisateur par rôle, texte ou identifiant de test."
+      "fact": "Avec une horloge simulée, une heure d'attente se teste en quelques millisecondes."
     },
     {
       "number": 18,
@@ -386,9 +374,9 @@
       "row": 13,
       "col": 1,
       "answer": "BOUND",
-      "clue": "Paramètre de `Random.nextInt` : la limite haute, jamais tirée.",
+      "clue": "Limite passée à `nextInt` pour des données de test, jamais tirée elle-même.",
       "alt": [
-        "`int nextInt(int ___)` renvoie de 0 à cette valeur exclue."
+        "`int nextInt(int ___)` : plafond exclu des valeurs d'essai aléatoires."
       ],
       "fact": "Depuis Java 17, `RandomGenerator` propose aussi une variante avec limite basse et haute."
     },
@@ -406,18 +394,6 @@
     },
     {
       "number": 23,
-      "dir": "down",
-      "row": 13,
-      "col": 6,
-      "answer": "INDENT",
-      "clue": "Décalage en début de ligne : en YAML ou en Python, il définit l'imbrication.",
-      "alt": [
-        "`JSON.stringify(data, null, 2)` : le 2 règle ce retrait dans un instantané lisible."
-      ],
-      "fact": "YAML interdit les tabulations pour ce décalage : une cause classique de pipeline CI cassé."
-    },
-    {
-      "number": 24,
       "dir": "down",
       "row": 13,
       "col": 10,

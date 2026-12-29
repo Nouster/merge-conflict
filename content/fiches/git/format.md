@@ -2,7 +2,7 @@
 mot: "FORMAT"
 titre: "Mise en forme"
 niveau: 2
-voir_aussi: [STAT, PAGER]
+voir_aussi: [STAT]
 docs:
   - titre: "Documentation Git – Mise en forme"
     url: https://git-scm.com/docs/git-log

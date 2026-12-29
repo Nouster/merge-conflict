@@ -2,7 +2,7 @@
 mot: SILO
 titre: Silo
 niveau: 1
-voir_aussi: [CULTURE, DEVOPS]
+voir_aussi: [CULTURE]
 docs:
   - titre: Atlassian – What is DevOps?
     url: https://www.atlassian.com/devops

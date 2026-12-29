@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "CONTENTION",
-    "clue": "Concurrence pour une ressource partagée : verrou, connexion, ligne.",
+    "clue": "Pool HikariCP saturé ou verrou dans un bean Spring : les threads se disputent.",
     "fact": "Elle limite le débit bien avant le processeur : c'est souvent la vraie cause de lenteur.",
     "cells": [
       [
@@ -34,12 +34,12 @@
         6
       ],
       [
-        4,
-        3
+        14,
+        5
       ],
       [
-        15,
-        8
+        2,
+        4
       ],
       [
         12,
@@ -51,7 +51,7 @@
       ],
       [
         7,
-        10
+        3
       ]
     ]
   },
@@ -110,9 +110,9 @@
       "row": 4,
       "col": 0,
       "answer": "SIGNATURE",
-      "clue": "Troisième partie d'un JWT, qui prouve l'intégrité : `header.payload.___`",
+      "clue": "`___Algorithm.RS256` : comment Spring Security vérifie l'intégrité d'un JWT",
       "alt": [
-        "Empreinte cryptographique calculée avec une clé secrète ou privée"
+        "`JwtDecoder` rejette le jeton retouché : sa 3e partie ne correspond plus"
       ],
       "fact": "Un JWT se lit sans clé, mais sa vérification garantit qu'il n'a pas été modifié."
     },
@@ -122,9 +122,9 @@
       "row": 6,
       "col": 0,
       "answer": "ORDER",
-      "clue": "Clause SQL qui trie le résultat : `SELECT * FROM users ___ BY nom`",
+      "clue": "`@___(1)` : fixe le rang d'une `SecurityFilterChain` Spring",
       "alt": [
-        "Clause qui trie les lignes renvoyées, par exemple par date croissante"
+        "`findByUser___ByDateDesc` : Spring Data trie d'après le nom de la méthode"
       ],
       "fact": "Sans cette clause, la base ne garantit aucun ordre dans les lignes renvoyées."
     },
@@ -158,9 +158,9 @@
       "row": 10,
       "col": 8,
       "answer": "STALE",
-      "clue": "En-tête HTTP `Cache-Control: max-age=60, ___-while-revalidate=30`",
+      "clue": "`CacheControl...___WhileRevalidate(...)` : Spring autorise du périmé",
       "alt": [
-        "Donnée périmée encore servie depuis le cache, en attendant son rafraîchissement"
+        "`___ObjectStateException` : Hibernate, sous Spring, voit une entité dépassée"
       ],
       "fact": "Servir une donnée périmée rapidement vaut souvent mieux qu'attendre la base."
     },
@@ -170,9 +170,9 @@
       "row": 11,
       "col": 1,
       "answer": "SHARED",
-      "clue": "Adjectif anglais du verrou de lecture : plusieurs le détiennent, aucun n'écrit la ligne",
+      "clue": "`PESSIMISTIC_READ` : Spring Data pose un verrou « ___ » entre lecteurs",
       "alt": [
-        "Verrou posé sur une ligne : d'autres peuvent la lire, personne ne peut la modifier"
+        "Verrou JPA compatible avec d'autres lecteurs, au contraire de `PESSIMISTIC_WRITE`"
       ],
       "fact": "Le verrou exclusif s'obtient avec FOR UPDATE et bloque aussi les lectures verrouillantes."
     },
@@ -194,26 +194,26 @@
       "row": 14,
       "col": 0,
       "answer": "READINESS",
-      "clue": "Sonde Kubernetes : si elle échoue, le pod reste en vie mais ne reçoit plus de trafic.",
+      "clue": "`/actuator/health/___` : l'appli Spring peut-elle recevoir du trafic ?",
       "alt": [
-        "`/actuator/health/___` : « l'application peut-elle servir des requêtes ? »."
+        "`___State.REFUSING_TRAFFIC` : état publié par Spring Boot, pod toujours en vie"
       ],
       "fact": "À l'arrêt en douceur, elle passe à `OUT_OF_SERVICE` avant la fermeture."
     },
     {
-      "number": 29,
+      "number": 28,
       "dir": "across",
       "row": 15,
       "col": 8,
       "answer": "TTL",
-      "clue": "Ta clé Redis disparaît toute seule au bout de 60 secondes, sans rien supprimer",
+      "clue": "Sigle de la durée réglée par `spring.cache.redis.time-to-live`",
       "alt": [
-        "Durée de vie d'une entrée de cache, au terme de laquelle elle expire"
+        "`RedisCacheConfiguration.entry___(...)` : Spring fait expirer les entrées"
       ],
       "fact": "Une clé Redis peut recevoir une durée d'expiration avec la commande EXPIRE."
     },
     {
-      "number": 30,
+      "number": 29,
       "dir": "across",
       "row": 16,
       "col": 1,
@@ -242,9 +242,9 @@
       "row": 18,
       "col": 0,
       "answer": "LATENCY",
-      "clue": "Chaque appel HTTP prend 1,2 s alors que la base répond en 2 ms : le délai s'accumule",
+      "clue": "Ce que `http.server.requests` révèle : le délai de réponse de ton API Spring",
       "alt": [
-        "Temps d'attente entre l'envoi d'une demande et la réception de sa réponse"
+        "Dix appels `RestClient` de 1,2 s à la suite : c'est ce délai réseau qui s'additionne"
       ],
       "fact": "La latence réseau entre deux services d'un même datacenter est souvent de l'ordre de la milliseconde."
     },
@@ -254,9 +254,9 @@
       "row": 0,
       "col": 4,
       "answer": "HIT",
-      "clue": "Log `DEBUG ... cache ___ for key user:42` : la valeur vient du cache",
+      "clue": "`cache.gets{result=\"___\"}` : métrique Spring d'une valeur trouvée",
       "alt": [
-        "Requête servie depuis le cache, sans toucher à la base de données"
+        "Un `@Cacheable` répond sans exécuter la méthode : c'est un cache ___"
       ],
       "fact": "Un bon taux de réussite du cache réduit fortement la charge sur la base."
     },
@@ -314,9 +314,9 @@
       "row": 2,
       "col": 3,
       "answer": "CONSENT",
-      "clue": "Une appli tierce veut lire ton profil : un écran te demande de valider l'accès",
+      "clue": "Écran de Spring Authorization Server où l'utilisateur approuve les accès",
       "alt": [
-        "Accord explicite de l'utilisateur, donné avant qu'une application n'accède à ses données"
+        "`requireAuthorization___(true)` : Spring demande l'accord de l'utilisateur"
       ],
       "fact": "OAuth2 demande cet accord sur un écran dédié, à chaque nouveau périmètre d'accès."
     },
@@ -326,9 +326,9 @@
       "row": 3,
       "col": 6,
       "answer": "BULK",
-      "clue": "Insérer 10 000 lignes une par une est lent : il vaut mieux les regrouper en lots",
+      "clue": "`@Modifying @Query` : mise à jour « ___ », sans charger les entités",
       "alt": [
-        "Opération unique qui écrit un grand volume de lignes d'un coup, par lots"
+        "`___Operations` : interface Spring Data MongoDB pour écrire en masse"
       ],
       "fact": "Hibernate regroupe les insertions avec hibernate.jdbc.batch_size pour réduire les allers-retours."
     },
@@ -374,9 +374,9 @@
       "row": 8,
       "col": 1,
       "answer": "MAXSIZE",
-      "clue": "Borne du nombre d'entrées d'un cache, en deux mots anglais collés : plafond et taille",
+      "clue": "Plafond d'entrées d'un cache Caffeine, réglable via `spring.cache.caffeine.spec`",
       "alt": [
-        "Plafond d'entrées qu'un cache peut contenir avant d'en retirer"
+        "Quand un cache Spring géré par Caffeine dépasse ce nombre d'entrées, il en évince"
       ],
       "fact": "Caffeine retire les entrées les moins utiles quand la limite est atteinte."
     },
@@ -410,26 +410,14 @@
       "row": 13,
       "col": 6,
       "answer": "MEMORY",
-      "clue": "Directive Redis qui plafonne la RAM du cache : `max___ 256mb` dans redis.conf",
+      "clue": "Redis derrière `@Cacheable` : `max___ 256mb` plafonne sa RAM",
       "alt": [
-        "Quantité de mémoire vive qu'un serveur peut utiliser pour garder des données"
+        "`jvm.___.used` : métrique Actuator de la RAM prise par ton appli Spring"
       ],
       "fact": "Quand la limite est atteinte, Redis applique la politique d'éviction configurée."
     },
     {
       "number": 27,
-      "dir": "down",
-      "row": 14,
-      "col": 2,
-      "answer": "AWAIT",
-      "clue": "Mot-clé JavaScript ou C# qui suspend une fonction jusqu'au résultat, sans bloquer",
-      "alt": [
-        "Suspendre le code courant jusqu'au résultat d'une opération asynchrone"
-      ],
-      "fact": "Un thread bloqué en attente consomme une ressource, même sans rien calculer."
-    },
-    {
-      "number": 28,
       "dir": "down",
       "row": 14,
       "col": 10,
@@ -439,6 +427,18 @@
         "Champ d'un jeton qui transporte une information, comme le nom ou l'expiration"
       ],
       "fact": "Le champ exp d'un JWT indique son heure d'expiration, en secondes depuis 1970."
+    },
+    {
+      "number": 30,
+      "dir": "down",
+      "row": 16,
+      "col": 2,
+      "answer": "AOT",
+      "clue": "`mvn spring-boot:process-___` : générer au build le code des beans",
+      "alt": [
+        "`-Dspring.___.enabled=true` : la JVM utilise les classes générées au build"
+      ],
+      "fact": "Les images natives GraalVM d'une application Spring s'appuient sur cette étape."
     }
   ]
 }

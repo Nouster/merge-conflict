@@ -2,7 +2,7 @@
 mot: PATTERN
 titre: PATTERN
 niveau: 1
-voir_aussi: [LIKE, WILDCARD, MATCH]
+voir_aussi: [LIKE, MATCH]
 docs:
   - titre: Documentation SQLite – Expressions
     url: https://www.sqlite.org/lang_expr.html

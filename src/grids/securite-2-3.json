@@ -230,9 +230,9 @@
       "row": 18,
       "col": 8,
       "answer": "PROXY",
-      "clue": "Intermédiaire qui relaie les requêtes au nom d'un client ou d'un serveur.",
+      "clue": "Intermédiaire d'entreprise qui filtre les sites dangereux avant qu'ils t'atteignent.",
       "alt": [
-        "Reverse ___ : placé devant tes serveurs, il reçoit le trafic pour eux."
+        "Burp Suite se place ainsi entre navigateur et serveur pour intercepter les requêtes."
       ],
       "fact": "Burp Suite s'intercale ainsi pour montrer et modifier chaque requête du navigateur."
     },

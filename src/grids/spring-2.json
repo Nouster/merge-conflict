@@ -57,9 +57,9 @@
       "row": 0,
       "col": 0,
       "answer": "SUITE",
-      "clue": "Groupe de tests lancés ensemble, à la différence d'un test isolé",
+      "clue": "`@___` : classe JUnit qui lance ensemble plusieurs classes de test Spring",
       "alt": [
-        "Classe qui regroupe plusieurs classes de test avec @SelectClasses en JUnit 5"
+        "Tous tes tests Spring que `mvn test` enchaîne, pris comme un ensemble"
       ],
       "fact": "Avec JUnit 5, on déclare un groupe de tests avec des annotations de la plateforme."
     },
@@ -81,9 +81,9 @@
       "row": 2,
       "col": 8,
       "answer": "SAML",
-      "clue": "Protocole XML de connexion unique, plus lourd que OAuth et OIDC",
+      "clue": "`.___2Login(...)` : connexion unique par assertions XML, contrairement à OIDC",
       "alt": [
-        "Standard d'échange d'assertions signées entre un fournisseur d'identité et un service"
+        "`spring.security.___2.relyingparty` : règle un SSO fondé sur du XML signé"
       ],
       "fact": "Les assertions signées sont souvent utilisées dans les intranets d'entreprise."
     },
@@ -105,9 +105,9 @@
       "row": 4,
       "col": 8,
       "answer": "EMAIL",
-      "clue": "Contrainte qui vérifie la forme d'une adresse, sans prouver qu'elle est joignable",
+      "clue": "`@___ private String contact;` : Spring vérifie la forme, pas l'existence",
       "alt": [
-        "Annotation de validation qui contrôle un texte au format adresse@domaine"
+        "Ce que `JavaMailSender` expédie pour ton application Spring"
       ],
       "fact": "La validation de format ne garantit pas que la boîte mail existe."
     },
@@ -141,9 +141,9 @@
       "row": 9,
       "col": 0,
       "answer": "CONFLICT",
-      "clue": "Réponse 409 renvoyée quand une modification contredit l'état actuel, contrairement à 400",
+      "clue": "`HttpStatus.___` : le 409 d'une API Spring pour un doublon, pas le 400",
       "alt": [
-        "Statut HTTP qui signale une requête contraire à la ressource, par exemple un doublon"
+        "`@ResponseStatus(HttpStatus.___)` : la version envoyée est déjà dépassée"
       ],
       "fact": "Un 400 signale une requête mal formée, alors qu'un 409 signale un état incompatible."
     },
@@ -177,9 +177,9 @@
       "row": 14,
       "col": 7,
       "answer": "ACCEPT",
-      "clue": "En-tête HTTP qui liste les formats de réponse souhaités, contrairement à Content-Type",
+      "clue": "`HttpHeaders.set___(...)` : demande un format de réponse, pas le format envoyé",
       "alt": [
-        "En-tête de requête négocié avec le serveur, comme application/json ou text/html"
+        "`restClient...___(MediaType.APPLICATION_JSON)` : format attendu en retour"
       ],
       "fact": "Le serveur choisit le format de réponse qui correspond le mieux à cet en-tête."
     },
@@ -213,9 +213,9 @@
       "row": 18,
       "col": 3,
       "answer": "REMEMBERME",
-      "clue": "Cookie qui garde la connexion après fermeture du navigateur, contrairement à une session",
+      "clue": "`http.___(withDefaults())` : la connexion survit à la fermeture du navigateur",
       "alt": [
-        "Option de Spring Security qui recrée l'authentification à partir d'un cookie durable"
+        "`___AuthenticationToken` : identité que Spring recrée d'un cookie durable"
       ],
       "fact": "Le cookie de cette option est souvent signé ou lié à un jeton stocké côté serveur."
     },
@@ -225,9 +225,9 @@
       "row": 0,
       "col": 1,
       "answer": "UPLOAD",
-      "clue": "Transfert d'un fichier du client vers le serveur, à l'inverse du téléchargement",
+      "clue": "Envoi de fichier qu'un contrôleur Spring reçoit en `MultipartFile`",
       "alt": [
-        "Requête multipart/form-data qui envoie un fichier avec ses champs de formulaire"
+        "`spring.servlet.multipart.max-file-size` en borne la taille, côté envoi du client"
       ],
       "fact": "Spring limite la taille des fichiers envoyés par défaut, via une propriété de configuration."
     },
@@ -237,9 +237,9 @@
       "row": 0,
       "col": 3,
       "answer": "THEN",
-      "clue": "Étape finale d'un test en trois temps, qui vérifie le résultat, après l'action",
+      "clue": "`___(repo).should().save(user)` : vérification BDDMockito, après l'action",
       "alt": [
-        "Vérification du résultat attendu, à la différence de l'étape qui agit sur le système"
+        "`// given  // when  // ___` : dernière partie d'un test de service Spring"
       ],
       "fact": "Le style en trois temps se popularise avec le BDD, pour lire les tests comme des scénarios."
     },
@@ -357,9 +357,9 @@
       "row": 9,
       "col": 12,
       "answer": "LOGOUT",
-      "clue": "Action qui met fin à la session de l'utilisateur, contrairement à une expiration",
+      "clue": "Partie de `HttpSecurity` qui met fin à la session, à l'opposé de `formLogin`",
       "alt": [
-        "Déconnexion explicite, qui invalide la session ou le jeton côté serveur"
+        "`POST /___` : Spring Security y invalide la session par défaut"
       ],
       "fact": "Spring Security expose un filtre de déconnexion qui invalide la session par défaut."
     },
@@ -369,9 +369,9 @@
       "row": 10,
       "col": 8,
       "answer": "JWT",
-      "clue": "Jeton signé et autonome, qui porte ses infos, contrairement à un identifiant de session",
+      "clue": "`___Decoder` : bean Spring Security qui vérifie un jeton autonome et signé",
       "alt": [
-        "Jeton au format en trois parties séparées par des points, vérifiable sans base"
+        "`resourceserver.___.issuer-uri` : jeton vérifié par Spring sans session"
       ],
       "fact": "Le contenu d'un jeton signé est lisible par tous, seule sa signature est protégée."
     },
@@ -429,9 +429,9 @@
       "row": 14,
       "col": 11,
       "answer": "PARAM",
-      "clue": "Valeur d'URL après le point d'interrogation, à la différence du segment de chemin",
+      "clue": "`@Request___` : lit `?page=2`, à la différence de `@PathVariable`",
       "alt": [
-        "Clé=valeur ajoutée à une requête GET, par exemple ?page=2"
+        "`@___(\"nom\")` : lie un argument au `:nom` d'un `@Query` Spring Data"
       ],
       "fact": "Spring lit ces valeurs via une annotation distincte de celle des segments de chemin."
     }

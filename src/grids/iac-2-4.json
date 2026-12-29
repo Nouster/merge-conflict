@@ -198,9 +198,9 @@
       "row": 13,
       "col": 7,
       "answer": "GITHUB",
-      "clue": "Forge rachetée par Microsoft en 2018, connue pour ses pull requests et son octocat.",
+      "clue": "`provider \"___\"` : Terraform y déclare dépôts, équipes et protections de branche.",
       "alt": [
-        "Sa CI intégrée s'appelle Actions, là où son rival a `.gitlab-ci.yml`."
+        "Forge dont les Actions lancent `hashicorp/setup-terraform` sur une pull request."
       ],
       "fact": "Git fonctionne sans lui : la forge ajoute la collaboration autour du dépôt."
     },
@@ -258,9 +258,9 @@
       "row": 18,
       "col": 0,
       "answer": "BRANCH",
-      "clue": "Ligne de développement Git, mobile à la différence d'un tag.",
+      "clue": "`github_____protection` : Terraform impose des règles avant de fusionner.",
       "alt": [
-        "`git switch -c essai` en crée une nouvelle."
+        "`git switch -c essai` en crée une avant de modifier le code Terraform."
       ],
       "fact": "Un outil GitOps qui en suit une déploie chaque nouveau commit, s'il synchronise tout seul."
     },

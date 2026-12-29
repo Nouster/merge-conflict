@@ -14,28 +14,28 @@
     "fact": "Dépendre d'elle plutôt que d'une classe concrète rend le code plus facile à tester et à faire évoluer.",
     "cells": [
       [
-        5,
-        8
-      ],
-      [
-        17,
+        11,
         3
       ],
       [
-        9,
-        2
+        1,
+        4
       ],
       [
-        15,
+        6,
+        9
+      ],
+      [
+        17,
         11
       ],
       [
-        2,
-        1
+        17,
+        5
       ],
       [
-        12,
-        5
+        2,
+        9
       ],
       [
         15,
@@ -43,11 +43,11 @@
       ],
       [
         7,
-        10
+        0
       ],
       [
-        2,
-        6
+        9,
+        12
       ]
     ]
   },
@@ -130,11 +130,11 @@
       "row": 8,
       "col": 9,
       "answer": "CODE",
-      "clue": "`unreachable statement // ___ mort`",
+      "clue": "`@Override\npublic int hash___() {\n  return Objects.hash(id);\n}`",
       "alt": [
-        "`// Source → bytecode : byte___`"
+        "`\"Aa\".hash___() == \"BB\".hash___()`"
       ],
-      "fact": "Un code dupliqué se corrige en deux endroits."
+      "fact": "Deux objets égaux selon `equals` doivent avoir le même `hashCode`, sinon `HashMap` les perd."
     },
     {
       "number": 18,
@@ -209,7 +209,7 @@
       "fact": "Il facilite l'annulation."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
       "row": 15,
       "col": 0,
@@ -224,25 +224,25 @@
       "number": 28,
       "dir": "across",
       "row": 17,
-      "col": 1,
-      "answer": "GENERICS",
-      "clue": "`List<int> x; // interdit :\n// les ___ exigent des objets`",
+      "col": 5,
+      "answer": "RECEIVER",
+      "clue": "`class Allumer implements Command {\n  Lampe ___;\n  void execute() { ___.on(); }\n}`",
       "alt": [
-        "`class Boite<T> {} // les ___`"
+        "`Lampe ___ = new Lampe();\nCommand c = new Allumer(___);\nc.execute();`"
       ],
-      "fact": "Ils ont été introduits avec Java 5."
+      "fact": "Dans le patron Command, l'objet commande délègue le vrai travail à un autre objet."
     },
     {
       "number": 29,
       "dir": "across",
       "row": 18,
-      "col": 9,
-      "answer": "BUG",
-      "clue": "`for (i = 0; i <= n; i++)\n// un cran de trop : un ___`",
+      "col": 0,
+      "answer": "ENTITY",
+      "clue": "`@___\nclass Client {\n  @Id private UUID id;\n}`",
       "alt": [
-        "`// Jira : type « ___ »`"
+        "`class Client extends Base___ {\n  String nom;\n}\nassert a.id.equals(b.id);`"
       ],
-      "fact": "Le reproduire par un test précède la correction."
+      "fact": "Fonder son égalité sur des champs modifiables casse sa recherche dans un `HashSet`."
     },
     {
       "number": 2,
@@ -413,28 +413,28 @@
       "fact": "Elle peut renvoyer un sous-type ou un objet mis en cache."
     },
     {
-      "number": 25,
+      "number": 26,
       "dir": "down",
-      "row": 14,
-      "col": 11,
-      "answer": "DEBUG",
-      "clue": "`-agentlib:jdwp // port de ___`",
+      "row": 15,
+      "col": 2,
+      "answer": "SOFT",
+      "clue": "`___Reference<Image> ref =\n    new ___Reference<>(img);`",
       "alt": [
-        "`log.___(\"x={}\", x);\n// niveau entre TRACE et INFO`"
+        "`import java.lang.ref.___Reference;`"
       ],
-      "fact": "On peut le faire à distance."
+      "fact": "Contrairement à une référence faible, celle-ci survit en général tant que la mémoire suffit."
     },
     {
       "number": 27,
       "dir": "down",
-      "row": 15,
-      "col": 2,
-      "answer": "STEP",
-      "clue": "`jdb> ___ up // sort de la méthode`",
+      "row": 16,
+      "col": 11,
+      "answer": "KEY",
+      "clue": "`for (String k : map.___Set()) {}`",
       "alt": [
-        "`___i // une instruction bytecode`"
+        "`Map.Entry<String, Integer> e;\nString k = e.get___();`"
       ],
-      "fact": "Un « step filter » évite d'entrer dans le JDK."
+      "fact": "Modifier un objet utilisé ainsi dans une `HashMap` peut le rendre introuvable."
     }
   ]
 }

@@ -54,9 +54,9 @@
       "row": 0,
       "col": 0,
       "answer": "PULL",
-      "clue": "`docker ___ postgres:16` : précharger l'image avant les tests",
+      "clue": "`docker ___ postgres:16` : précharger l'image avant les tests Testcontainers.",
       "alt": [
-        "`toomanyrequests` au `docker ___` : quota de téléchargement atteint"
+        "`toomanyrequests` au `docker ___` : les tests n'obtiennent pas leur image."
       ],
       "fact": "Un tag comme `latest` peut désigner une autre image d'un téléchargement à l'autre."
     },
@@ -162,9 +162,9 @@
       "row": 11,
       "col": 0,
       "answer": "THROW",
-      "clue": "`if (n < 0) ___ new IllegalArgumentException();`",
+      "clue": "`test('x', () => { ___ new Error('boom'); });` : Jest passe au rouge.",
       "alt": [
-        "`test('x', () => { ___ new Error('boom'); });` : Jest passe au rouge"
+        "`assert___s(IllegalArgumentException.class, () -> payer(-1));`"
       ],
       "fact": "En JavaScript, on peut lancer n'importe quelle valeur, même une chaîne, mais on y perd la pile d'appels."
     },
@@ -174,9 +174,9 @@
       "row": 13,
       "col": 0,
       "answer": "COLD",
-      "clue": "`Init Duration: 1800 ms` au premier appel Lambda : un « ___ start »",
+      "clue": "Premier tir de charge lent (`Init Duration`), puis rapide : un « ___ start ».",
       "alt": [
-        "`p95 = 3 s` juste après le déploiement, puis `80 ms` : démarrage à froid"
+        "JMeter : sans montée en charge, on mesure un « ___ cache » encore vide."
       ],
       "fact": "En Java, les premiers appels sont lents : classes à charger et code pas encore compilé."
     },
@@ -210,9 +210,9 @@
       "row": 16,
       "col": 0,
       "answer": "RELEASE",
-      "clue": "`mvn ___:prepare` : relance les tests puis pose le tag de version",
+      "clue": "`mvn ___:prepare` : relance les tests avant de poser le tag de version.",
       "alt": [
-        "`javac --___ 17 App.java` : compiler contre l'API de Java 17"
+        "`javac --___ 17 AppTest.java` : compiler un test contre l'API de Java 17."
       ],
       "fact": "Avec `--release`, javac refuse une méthode absente de la version visée, contrairement à `-source` et `-target` seuls."
     },
@@ -246,9 +246,9 @@
       "row": 0,
       "col": 0,
       "answer": "PEEK",
-      "clue": "`stream.___(System.out::println)` : espionner un flux sans le modifier",
+      "clue": "`.___(vus::add)` : observer en test les éléments qui traversent un stream.",
       "alt": [
-        "`new ArrayDeque<>().___()` renvoie `null` et ne retire rien"
+        "`assertNull(new ArrayDeque<>().___());` : file vide, rien n'est retiré."
       ],
       "fact": "Un flux peut sauter cet appel s'il connaît déjà le résultat, par exemple avant `count()`."
     },
@@ -270,9 +270,9 @@
       "row": 0,
       "col": 9,
       "answer": "PIPELINE",
-      "clue": "`___ { agent any; stages { … } }` : racine d'un Jenkinsfile déclaratif",
+      "clue": "`___ { agent any; stages { stage('Test') {} } }` : racine d'un Jenkinsfile.",
       "alt": [
-        "`echo $CI_____ID` : numéro GitLab de l'exécution complète"
+        "GitLab : `$CI_____ID` numérote la chaîne complète de jobs, tests compris."
       ],
       "fact": "Placer les vérifications rapides en premier donne un retour plus tôt quand une étape échoue."
     },
@@ -282,9 +282,9 @@
       "row": 1,
       "col": 5,
       "answer": "METRICS",
-      "clue": "`curl localhost:8080/actuator/___` liste `jvm.memory.used` et ses voisines",
+      "clue": "`GET /api/___/search` : SonarQube liste couverture, doublons et autres mesures.",
       "alt": [
-        "`GET /api/___/search` : SonarQube liste tout ce qu'il sait mesurer"
+        "`import { Trend } from 'k6/___';` : mesures personnalisées d'un test de charge."
       ],
       "fact": "Spring Boot n'expose pas cet endpoint sur le web par défaut : il faut l'ajouter à la liste d'exposition."
     },
@@ -294,7 +294,7 @@
       "row": 1,
       "col": 7,
       "answer": "PUSH",
-      "clue": "`on: { ___: { branches: [main] } }` : CI à chaque envoi de commits",
+      "clue": "`on: { ___: { branches: [main] } }` : relancer les tests à chaque envoi.",
       "alt": [
         "`const a = []; a.___(1); expect(a).toHaveLength(1);`"
       ],

@@ -2,7 +2,7 @@
 mot: IMAGE
 titre: "Image (conteneur)"
 niveau: 3
-voir_aussi: ["PINNING", "WEB"]
+voir_aussi: ["PINNING"]
 docs:
   - titre: "Spring Boot – Auto-configuration"
     url: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html

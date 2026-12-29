@@ -13,48 +13,48 @@
     "fact": "« Préférer la composition à l'héritage » est un conseil célèbre du livre du Gang of Four (1994).",
     "cells": [
       [
+        10,
+        10
+      ],
+      [
+        18,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
         12,
-        7
+        5
       ],
       [
         0,
         9
       ],
       [
-        16,
-        2
-      ],
-      [
-        2,
-        0
-      ],
-      [
-        16,
-        11
-      ],
-      [
         13,
         0
       ],
       [
-        4,
-        6
-      ],
-      [
-        11,
-        12
-      ],
-      [
-        17,
-        6
-      ],
-      [
-        6,
+        16,
         1
       ],
       [
-        8,
-        9
+        4,
+        12
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        14,
+        8
+      ],
+      [
+        5,
+        5
       ]
     ]
   },
@@ -89,11 +89,11 @@
       "row": 2,
       "col": 0,
       "answer": "PARAM",
-      "clue": "`/** @___ <T> type des éléments */`",
+      "clue": "`if (type instanceof\n      ___eterizedType p)\n  p.getActualTypeArguments();`",
       "alt": [
-        "`/** @___ montant en centimes */`"
+        "`$ javac -___eters Compte.java`"
       ],
-      "fact": "Elle décrit aussi les paramètres de type, écrits entre chevrons."
+      "fact": "Sans l'option `-parameters` de `javac`, la réflexion nomme souvent les arguments `arg0`, `arg1`."
     },
     {
       "number": 9,
@@ -132,7 +132,7 @@
       "fact": "C'est le O de SOLID."
     },
     {
-      "number": 16,
+      "number": 14,
       "dir": "across",
       "row": 8,
       "col": 0,
@@ -146,7 +146,7 @@
     {
       "number": 17,
       "dir": "across",
-      "row": 8,
+      "row": 10,
       "col": 6,
       "answer": "ASYNC",
       "clue": "`CompletableFuture.run___(t);`",
@@ -156,19 +156,7 @@
       "fact": "Appeler `join` à la fin permet d'attendre et de récupérer le résultat."
     },
     {
-      "number": 20,
-      "dir": "across",
-      "row": 10,
-      "col": 5,
-      "answer": "PIPELINE",
-      "clue": "`src.stream().filter(p)\n  .map(f).toList(); // ___`",
-      "alt": [
-        "`// source → étapes → fin\n// l'ensemble : un ___`"
-      ],
-      "fact": "Rien ne s'exécute avant l'opération finale."
-    },
-    {
-      "number": 21,
+      "number": 19,
       "dir": "across",
       "row": 11,
       "col": 0,
@@ -180,19 +168,19 @@
       "fact": "Il faut l'appeler dans une boucle, à cause des réveils intempestifs."
     },
     {
-      "number": 22,
+      "number": 20,
       "dir": "across",
       "row": 12,
       "col": 5,
-      "answer": "RECORD",
-      "clue": "`___ Point(int x, int y) {}`",
+      "answer": "PIPELINE",
+      "clue": "`src.stream().filter(p)\n  .map(f).toList(); // ___`",
       "alt": [
-        "`java.lang.___ // parent implicite\n// de tous les ___s`"
+        "`// source → étapes → fin\n// l'ensemble : un ___`"
       ],
-      "fact": "Il génère `equals`, `hashCode` et `toString`."
+      "fact": "Rien ne s'exécute avant l'opération finale."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "across",
       "row": 13,
       "col": 0,
@@ -204,19 +192,19 @@
       "fact": "Un fil terminé ne peut pas être relancé."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "across",
       "row": 14,
-      "col": 6,
-      "answer": "TREEMAP",
-      "clue": "`new ___<>() // clés triées`",
+      "col": 5,
+      "answer": "RECORD",
+      "clue": "`___ Point(int x, int y) {}`",
       "alt": [
-        "`SortedMap<K, V> m = new ___<>();\nm.firstKey() // plus petite clé`"
+        "`java.lang.___ // parent implicite\n// de tous les ___s`"
       ],
-      "fact": "Ses clés sont rangées dans un arbre équilibré."
+      "fact": "Il génère `equals`, `hashCode` et `toString`."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "across",
       "row": 16,
       "col": 0,
@@ -228,19 +216,19 @@
       "fact": "Placé avant `filter`, il change le résultat."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 16,
-      "col": 6,
-      "answer": "JAVADOC",
-      "clue": "`$ ___ -d docs Compte.java`",
+      "col": 7,
+      "answer": "DEQUE",
+      "clue": "`___<Integer> d = new LinkedList<>();\nd.addFirst(1);\nd.addLast(2);`",
       "alt": [
-        "`/** @return le solde */\n// lu par l'outil ___`"
+        "`Array___<String> pile =\n    new Array___<>();\npile.push(\"a\");`"
       ],
-      "fact": "Cet outil signale aussi les étiquettes `@param` manquantes avec l'option de vérification."
+      "fact": "`ArrayDeque` refuse les éléments `null`, contrairement à `LinkedList`."
     },
     {
-      "number": 29,
+      "number": 27,
       "dir": "across",
       "row": 18,
       "col": 0,
@@ -348,33 +336,33 @@
       "fact": "Il sépare la tâche à faire de la façon de l'exécuter."
     },
     {
-      "number": 14,
-      "dir": "down",
-      "row": 7,
-      "col": 6,
-      "answer": "MANIFEST",
-      "clue": "`META-INF/___.MF`",
-      "alt": [
-        "`$ jar xf app.jar\n$ grep Main META-INF/___.MF`"
-      ],
-      "fact": "Sa dernière ligne doit se terminer par un retour à la ligne."
-    },
-    {
       "number": 15,
       "dir": "down",
-      "row": 7,
+      "row": 9,
       "col": 8,
       "answer": "BYTECODE",
-      "clue": "`$ javap -c Main.class\n// affiche le ___`",
+      "clue": "`byte[] ___ = lireClasse(\"Chat\");\ndefineClass(\"Chat\", ___,\n    0, ___.length);`",
       "alt": [
-        "`0: aload_0\n1: invokevirtual #7 // ___`"
+        "`var ___ = Files.readAllBytes(\n    Path.of(\"Chat.class\"));`"
       ],
       "fact": "La vérification de ce code protège la machine virtuelle au chargement."
     },
     {
+      "number": 16,
+      "dir": "down",
+      "row": 9,
+      "col": 12,
+      "answer": "TREEMAP",
+      "clue": "`new ___<>() // clés triées`",
+      "alt": [
+        "`SortedMap<K, V> m = new ___<>();\nm.firstKey() // plus petite clé`"
+      ],
+      "fact": "Ses clés sont rangées dans un arbre équilibré."
+    },
+    {
       "number": 18,
       "dir": "down",
-      "row": 8,
+      "row": 10,
       "col": 10,
       "answer": "CHILD",
       "clue": "`class Derived extends Base\n// Base : parent, Derived : ___`",
@@ -384,19 +372,19 @@
       "fact": "La délégation au parent protège les classes du JDK."
     },
     {
-      "number": 19,
+      "number": 21,
       "dir": "down",
-      "row": 9,
-      "col": 12,
-      "answer": "METASPACE",
-      "clue": "`OutOfMemoryError: ___\n// trop de classes chargées`",
+      "row": 12,
+      "col": 6,
+      "answer": "ITEM",
+      "clue": "`for (String ___ : panier) {\n  System.out.println(___);\n}`",
       "alt": [
-        "`-XX:Max___Size=128m`"
+        "`list.forEach(\n    ___ -> total.add(___));`"
       ],
-      "fact": "Elle a remplacé la « PermGen »."
+      "fact": "Le nom d'une variable de boucle est libre : un nom métier renseigne souvent mieux."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "down",
       "row": 13,
       "col": 0,
@@ -408,7 +396,7 @@
       "fact": "Le compilateur connaît alors toutes les formes possibles d'un `switch`."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "down",
       "row": 13,
       "col": 2,
@@ -420,28 +408,16 @@
       "fact": "La logique finit dispersée dans des « services »."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "down",
       "row": 16,
-      "col": 6,
-      "answer": "JIT",
-      "clue": "`-Xint // désactive le ___`",
+      "col": 7,
+      "answer": "DTO",
+      "clue": "`record Client___(\n    String nom,\n    String ville) {}`",
       "alt": [
-        "`// HotSpot compile le code chaud\n// à la volée : le ___`"
+        "`User___ d = mapper.convertir(user);\nreturn ResponseEntity.ok(d);`"
       ],
-      "fact": "C'est pourquoi un programme Java « chauffe »."
-    },
-    {
-      "number": 28,
-      "dir": "down",
-      "row": 16,
-      "col": 8,
-      "answer": "VAR",
-      "clue": "`___ noms =\n  new ArrayList<String>();`",
-      "alt": [
-        "`for (___ x : liste) {}`"
-      ],
-      "fact": "Il est interdit pour un champ : uniquement pour les locales."
+      "fact": "Il ne porte que des données : les règles métier restent ailleurs."
     }
   ]
 }

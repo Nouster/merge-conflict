@@ -2,7 +2,7 @@
 mot: OLAP
 titre: OLAP
 niveau: 3
-voir_aussi: [OLTP, CUBE, STARSCHEMA]
+voir_aussi: [CUBE, STARSCHEMA]
 docs:
   - titre: ClickHouse – Documentation
     url: https://clickhouse.com/docs

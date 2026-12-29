@@ -2,7 +2,7 @@
 mot: DEPENDENCY
 titre: "Dependency (Maven)"
 niveau: 3
-voir_aussi: ["HELM"]
+voir_aussi: []
 docs:
   - titre: "Spring Boot – Packaging"
     url: https://docs.spring.io/spring-boot/reference/packaging/index.html

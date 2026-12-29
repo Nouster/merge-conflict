@@ -102,9 +102,9 @@
       "row": 4,
       "col": 9,
       "answer": "MIME",
-      "clue": "Type ___ : annonce la nature d'un contenu, comme `image/png`.",
+      "clue": "`X-Content-Type-Options: nosniff` interdit de deviner un autre type ___ que l'annoncé.",
       "alt": [
-        "Le type que `nosniff` interdit au navigateur de deviner."
+        "« ___ sniffing » : un faux `.jpg` interprété comme une page piégée."
       ],
       "fact": "Le sigle signifie Multipurpose Internet Mail Extensions : il vient du courrier électronique."
     },
@@ -294,9 +294,9 @@
       "row": 1,
       "col": 2,
       "answer": "DNS",
-      "clue": "Il traduit un nom de domaine en adresse IP : l'annuaire d'Internet.",
+      "clue": "Son empoisonnement mène à un faux serveur, même avec la bonne adresse tapée.",
       "alt": [
-        "Sigle du service visé quand on empoisonne un cache de résolution."
+        "`___SEC` signe les réponses pour empêcher qu'on les falsifie."
       ],
       "fact": "Par défaut, ses requêtes circulent en clair : DoH et DoT servent à les chiffrer."
     },

@@ -2,7 +2,7 @@
 mot: MODULE
 titre: "Module"
 niveau: 1
-voir_aussi: [GZIP, MVN, PIP]
+voir_aussi: [MVN, PIP]
 docs:
   - titre: "Apache Maven – Module"
     url: https://maven.apache.org/guides/mini/guide-multiple-modules.html

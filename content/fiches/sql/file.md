@@ -2,7 +2,7 @@
 mot: FILE
 titre: FILE
 niveau: 1
-voir_aussi: [DISK, DUMP, EXPORT]
+voir_aussi: [DUMP]
 docs:
   - titre: Documentation SQLite – À propos de SQLite
     url: https://www.sqlite.org/lang.html

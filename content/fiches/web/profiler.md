@@ -2,7 +2,7 @@
 mot: PROFILER
 titre: "Outil de profilage"
 niveau: 3
-voir_aussi: [MEMORY, LAZY]
+voir_aussi: []
 docs:
   - titre: "Chrome DevTools – onglet Performance"
     url: https://developer.chrome.com/docs/devtools/performance

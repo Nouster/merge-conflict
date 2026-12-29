@@ -18,7 +18,7 @@
         8
       ],
       [
-        10,
+        8,
         1
       ],
       [
@@ -46,15 +46,15 @@
         2
       ],
       [
-        0,
-        3
+        15,
+        9
       ],
       [
-        3,
-        10
+        2,
+        4
       ],
       [
-        13,
+        5,
         11
       ]
     ]
@@ -136,18 +136,6 @@
       "number": 14,
       "dir": "across",
       "row": 7,
-      "col": 0,
-      "answer": "IDE",
-      "clue": "Contrairement à un simple éditeur, il compile, débogue et refactorise.",
-      "alt": [
-        "Eclipse et IntelliJ en sont des exemples."
-      ],
-      "fact": "Il signale des erreurs avant même la compilation."
-    },
-    {
-      "number": 16,
-      "dir": "across",
-      "row": 7,
       "col": 4,
       "answer": "BASE",
       "clue": "Dans le vocabulaire C++, la superclasse : la classe de ___.",
@@ -157,7 +145,7 @@
       "fact": "Une classe de base fragile casse ses filles quand on la modifie."
     },
     {
-      "number": 17,
+      "number": 16,
       "dir": "across",
       "row": 9,
       "col": 1,
@@ -169,7 +157,7 @@
       "fact": "Il est toujours sûr : aucune vérification à l'exécution."
     },
     {
-      "number": 19,
+      "number": 18,
       "dir": "across",
       "row": 10,
       "col": 8,
@@ -181,7 +169,7 @@
       "fact": "Sur une classe, il protège un invariant contre les filles."
     },
     {
-      "number": 22,
+      "number": 21,
       "dir": "across",
       "row": 11,
       "col": 1,
@@ -193,19 +181,19 @@
       "fact": "`Math.addExact` lève une exception au lieu de déborder."
     },
     {
-      "number": 24,
+      "number": 23,
       "dir": "across",
       "row": 12,
       "col": 4,
       "answer": "SOURCE",
-      "clue": "La version lisible, avant que `javac` ne passe (mot anglais).",
+      "clue": "Contrairement au bytecode, le code que lit `javac`, avec ses commentaires.",
       "alt": [
-        "Le dossier `src/main/java` contient le code ___."
+        "`@Retention(RetentionPolicy.___)` : l'annotation disparaît à la compilation."
       ],
       "fact": "Une annotation peut n'exister qu'à ce stade, puis disparaître."
     },
     {
-      "number": 27,
+      "number": 26,
       "dir": "across",
       "row": 14,
       "col": 7,
@@ -217,7 +205,7 @@
       "fact": "La parcourir évite de rechercher chaque clé une seconde fois."
     },
     {
-      "number": 28,
+      "number": 27,
       "dir": "across",
       "row": 15,
       "col": 3,
@@ -229,7 +217,7 @@
       "fact": "Passer une liste en paramètre crée justement cette situation."
     },
     {
-      "number": 29,
+      "number": 28,
       "dir": "across",
       "row": 17,
       "col": 0,
@@ -241,7 +229,7 @@
       "fact": "Fixée dès la compilation, sa valeur est recopiée dans les classes qui l'utilisent."
     },
     {
-      "number": 30,
+      "number": 29,
       "dir": "across",
       "row": 18,
       "col": 8,
@@ -270,9 +258,9 @@
       "row": 0,
       "col": 3,
       "answer": "INPUT",
-      "clue": "Données qui entrent dans une méthode ou un programme (mot anglais).",
+      "clue": "Valeur reçue par un setter, à valider avant de changer l'objet (mot anglais).",
       "alt": [
-        "On valide l'___ avant de s'y fier."
+        "`___MismatchException` : la saisie lue par `Scanner` n'a pas le type attendu."
       ],
       "fact": "Une entrée non vérifiée est la porte des injections."
     },
@@ -363,17 +351,17 @@
     {
       "number": 15,
       "dir": "down",
-      "row": 7,
+      "row": 8,
       "col": 1,
-      "answer": "DOUBLE",
-      "clue": "Sa précision dépasse celle de `float` : environ 15 chiffres.",
+      "answer": "BUILDER",
+      "clue": "Patron qui assemble un objet par appels chaînés avant de le livrer complet.",
       "alt": [
-        "`___ moyenne = 7 / 2.0;`"
+        "Évite un constructeur à dix paramètres, contrairement à un simple `new`."
       ],
-      "fact": "Une division par zéro y donne l'infini, sans exception."
+      "fact": "`StringBuilder` en reprend l'idée : on accumule, puis `toString()` livre le résultat."
     },
     {
-      "number": 18,
+      "number": 17,
       "dir": "down",
       "row": 9,
       "col": 4,
@@ -385,7 +373,7 @@
       "fact": "Il est vide, et non `null`, quand on ne passe rien."
     },
     {
-      "number": 20,
+      "number": 19,
       "dir": "down",
       "row": 10,
       "col": 9,
@@ -397,7 +385,7 @@
       "fact": "Deux objets égaux selon `equals` ne le sont pas forcément."
     },
     {
-      "number": 21,
+      "number": 20,
       "dir": "down",
       "row": 10,
       "col": 11,
@@ -409,7 +397,7 @@
       "fact": "Pour une seule méthode, une lambda est plus courte."
     },
     {
-      "number": 23,
+      "number": 22,
       "dir": "down",
       "row": 11,
       "col": 7,
@@ -421,7 +409,7 @@
       "fact": "Ses opérations coûtent un logarithme, pas un temps constant."
     },
     {
-      "number": 25,
+      "number": 24,
       "dir": "down",
       "row": 12,
       "col": 5,
@@ -433,7 +421,7 @@
       "fact": "Ne la stocke pas : ajouter une constante la décale."
     },
     {
-      "number": 26,
+      "number": 25,
       "dir": "down",
       "row": 14,
       "col": 3,

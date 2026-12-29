@@ -2,7 +2,7 @@
 mot: "CAT"
 titre: "Commande cat"
 niveau: 2
-voir_aussi: [SHOW, INSPECT]
+voir_aussi: [SHOW]
 docs:
   - titre: "Documentation Git – Commande cat"
     url: https://git-scm.com/docs/git-cat-file

@@ -78,7 +78,7 @@
       "row": 5,
       "col": 1,
       "answer": "IMPORT",
-      "clue": "Instruction qui rend une classe d'un autre paquet utilisable par son nom court.",
+      "clue": "Ligne en tête d'un test Java qui rend `assertEquals` utilisable sans préfixe.",
       "alt": [
         "`___ static org.junit.jupiter.api.Assertions.assertEquals;`"
       ],
@@ -126,9 +126,9 @@
       "row": 10,
       "col": 0,
       "answer": "FILE",
-      "clue": "Élément du disque avec un nom et une extension, comme `LoginTest.java`.",
+      "clue": "`java.io.___` : type que JUnit 5 peut injecter avec `@TempDir`.",
       "alt": [
-        "`java.io.___` : classe Java qui désigne un chemin sur le disque."
+        "`___.createTempFile(\"essai\", \".csv\")` : préparer des données de test jetables."
       ],
       "fact": "En Java, une classe `public` doit se trouver dans un `.java` qui porte exactement son nom."
     },
@@ -138,9 +138,9 @@
       "row": 11,
       "col": 10,
       "answer": "KEY",
-      "clue": "Identifiant qui permet de retrouver une valeur dans une `Map`.",
+      "clue": "Nom de propriété que `toHaveProperty` cherche dans un objet testé.",
       "alt": [
-        "`expect(user).toHaveProperty('id');` : `id` en est une, liée à une valeur."
+        "`assertThat(map).containsOnly___s(\"id\");` : assertion AssertJ sur une `Map`."
       ],
       "fact": "Dans une `HashMap` Java, `get` renvoie `null` quand l'identifiant est absent, sans erreur."
     },
@@ -150,9 +150,9 @@
       "row": 12,
       "col": 0,
       "answer": "RANDOM",
-      "clue": "`Math.___()` : tirer un nombre au hasard entre 0 et 1.",
+      "clue": "Source de hasard à fixer par une graine, sinon le test devient instable.",
       "alt": [
-        "Valeur imprévisible : sans graine fixée, elle rend un test instable."
+        "`jest.spyOn(Math, '___').mockReturnValue(0.5);`"
       ],
       "fact": "Avec la même graine, `java.util.Random` redonne la même série de nombres."
     },
@@ -162,9 +162,9 @@
       "row": 13,
       "col": 9,
       "answer": "HTTP",
-      "clue": "Protocole des requêtes `GET` et `POST` entre un navigateur et un serveur.",
+      "clue": "Protocole des appels qu'un test d'API envoie et que WireMock simule.",
       "alt": [
-        "`___/1.1 404 Not Found` : le protocole écrit en tête de la réponse."
+        "`___/1.1 404 Not Found` : ligne lue dans la réponse reçue par un test d'API."
       ],
       "fact": "Ce protocole est sans état : les cookies servent à reconnaître un visiteur d'une requête à l'autre."
     },
@@ -174,9 +174,9 @@
       "row": 14,
       "col": 4,
       "answer": "CREATE",
-      "clue": "Le « C » de CRUD : ajouter une nouvelle ressource.",
+      "clue": "`Files.___TempDirectory(\"essai\")` : dossier jetable pour un test.",
       "alt": [
-        "`Files.___Directory(path)` : fabriquer un nouveau dossier en Java."
+        "`jest.___MockFromModule('fs')` : fabriquer la doublure d'un module."
       ],
       "fact": "En REST, une ressource ajoutée avec succès renvoie généralement le statut `201`."
     },
@@ -258,9 +258,9 @@
       "row": 1,
       "col": 12,
       "answer": "PACKAGE",
-      "clue": "Groupe logique de classes Java, qui correspond à un dossier.",
+      "clue": "Espace de noms Java qu'une classe de test partage avec la classe testée.",
       "alt": [
-        "`___ com.shop.cart;` : déclaration en tête d'une classe Java."
+        "`___ com.shop.cart;` : même ligne en tête d'une classe et de son test."
       ],
       "fact": "Par convention, les tests Java reprennent le même nom de groupe que la classe testée."
     },
@@ -282,9 +282,9 @@
       "row": 2,
       "col": 10,
       "answer": "LENGTH",
-      "clue": "Propriété JavaScript qui donne le nombre d'éléments d'un tableau.",
+      "clue": "`expect(panier.___).toBe(3);` : vérifier combien d'articles contient le tableau.",
       "alt": [
-        "`assertEquals(3, names.___);` : compter les cases d'un tableau Java."
+        "`assertEquals(3, noms.___);` : test sur la taille d'un tableau Java."
       ],
       "fact": "En Java, un tableau a `length`, une `String` a `length()` et une `List` a `size()`."
     },
@@ -318,9 +318,9 @@
       "row": 7,
       "col": 5,
       "answer": "ENV",
-      "clue": "`process.___.BASE_URL` : là où Node.js expose les variables du système.",
+      "clue": "`process.___.CI` : ce que lit la config Playwright pour activer les reprises.",
       "alt": [
-        "Fichier `.___` : on y range l'adresse de test, hors du dépôt."
+        "Fichier `.___.test` : réglages propres aux tests, comme l'adresse visée."
       ],
       "fact": "Dans Node.js, ces variables sont toujours des chaînes : `'false'` est donc considéré comme vrai."
     },
@@ -342,9 +342,9 @@
       "row": 9,
       "col": 3,
       "answer": "READ",
-      "clue": "Le « R » de CRUD : consulter une donnée sans la modifier.",
+      "clue": "`Files.___String(path)` : charger le résultat attendu d'un test en Java.",
       "alt": [
-        "`Files.___String(path)` : charger le texte d'un document en Java."
+        "Le « R » d'un test CRUD : vérifier qu'on retrouve la donnée créée."
       ],
       "fact": "`Files.readString` existe depuis Java 11 et lit en UTF-8 par défaut."
     },
@@ -414,9 +414,9 @@
       "row": 15,
       "col": 3,
       "answer": "NULL",
-      "clue": "Valeur Java d'une référence qui ne désigne aucun objet.",
+      "clue": "Réponse par défaut d'un mock Mockito pour un type objet comme `User`, sans réglage.",
       "alt": [
-        "`User u = ___;` : appeler `u.getId()` fait alors planter le test."
+        "`User u = ___;` puis `u.getId()` : le test échoue avec une NPE."
       ],
       "fact": "Tony Hoare a qualifié son invention de la référence nulle d'« erreur à un milliard de dollars »."
     }

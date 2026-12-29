@@ -2,7 +2,7 @@
 mot: "SEAM"
 titre: "Couture"
 niveau: 3
-voir_aussi: ["DATACLASS", "KATA", "HARDCODE"]
+voir_aussi: ["KATA", "HARDCODE"]
 docs:
   - titre: "Refactoring.Guru – Les patrons de conception"
     url: https://refactoring.guru/fr/design-patterns

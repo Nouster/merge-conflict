@@ -2,7 +2,7 @@
 mot: "THROTTLE"
 titre: "Limitation de débit"
 niveau: 3
-voir_aussi: ["SNAPSHOT", "TOKEN", "GRAMMAR"]
+voir_aussi: ["SNAPSHOT", "TOKEN"]
 docs:
   - titre: "Refactoring.Guru – Patrons comportementaux"
     url: https://refactoring.guru/fr/design-patterns/behavioral-patterns

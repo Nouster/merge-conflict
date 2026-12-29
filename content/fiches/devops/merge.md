@@ -1,7 +1,7 @@
 ---
 mot: MERGE
 titre: "Merge"
-niveau: 1
+niveau: 2
 voir_aussi: [VERSION, BUILD, ERROR]
 docs:
   - titre: "Documentation Git – Merge"

@@ -4,238 +4,71 @@
   "title": "Choisir sa stratégie de branches",
   "branch": "docs/methode",
   "seed": 22,
-  "mystery": {
-    "answer": "GITFLOW",
-    "clue": "Modèle de branches avec `develop`, `release/*` et `hotfix/*` autour de `main`.",
-    "fact": "Proposé en 2010 par Vincent Driessen, il convient surtout aux versions planifiées."
-  },
+  "mystery": {"answer": "GITFLOW", "clue": "Modèle de branches avec `develop`, `release/*` et `hotfix/*` autour de `main`.", "fact": "Proposé en 2010 par Vincent Driessen, il convient surtout aux versions planifiées."},
   "words": [
-    {
-      "answer": "FORMAT",
-      "clue": "`git log --___=\"%h %an %s\"`",
-      "alt": ["Mise en forme d'une sortie (mot anglais ou français)."],
-      "fact": "`git format-patch` transforme des commits en fichiers à envoyer."
-    },
-    {
-      "answer": "FASTFORWARD",
-      "clue": "Fusion qui avance simplement le pointeur, sans créer de commit (en un mot).",
-      "alt": ["`git merge --ff-only` n'accepte qu'elle."],
-      "fact": "Elle n'est possible que si la branche cible n'a pas bougé."
-    },
-    {
-      "answer": "READ",
-      "clue": "Rôle GitHub le plus bas sur un dépôt : consulter sans écrire (mot anglais).",
-      "alt": ["`permissions: contents: ___`"],
-      "fact": "Il permet aussi d'ouvrir des tickets et de commenter."
-    },
-    {
-      "answer": "MAJOR",
-      "clue": "Numéro de version qui monte quand la compatibilité est cassée (mot anglais).",
-      "alt": ["Dans `2.4.1`, ce que désigne le 2."],
-      "fact": "Une action se fixe souvent sur ce numéro : `@v4`."
-    },
-    {
-      "answer": "SEMVER",
-      "clue": "Convention de version MAJEUR.MINEUR.CORRECTIF, en abrégé anglais.",
-      "alt": ["Ce qui explique le passage de 1.4.2 à 2.0.0."],
-      "fact": "Avant 1.0.0, tout peut encore changer."
-    },
-    {
-      "answer": "PAGER",
-      "clue": "Programme qui affiche une sortie écran par écran, comme `less`.",
-      "alt": ["`git --no-___ log`"],
-      "fact": "La touche `q` le quitte."
-    },
-    {
-      "answer": "AUTOMERGE",
-      "clue": "Option qui fusionne la demande dès que les conditions sont remplies (en un mot).",
-      "alt": ["`gh pr merge --auto` active cette fonction (nom en anglais)."],
-      "fact": "Un nouveau commit non autorisé peut la désactiver."
-    },
-    {
-      "answer": "SBOM",
-      "clue": "Inventaire de tous les composants d'un logiciel (sigle anglais).",
-      "alt": ["Fichier « software bill of materials », en quatre lettres."],
-      "fact": "GitHub l'exporte depuis le graphe des dépendances."
-    },
-    {
-      "answer": "FORCEPUSH",
-      "clue": "Envoi qui écrase la branche du serveur avec la sienne (en un mot).",
-      "alt": ["Ce que fait `git push -f`."],
-      "fact": "Les protections de branche l'interdisent souvent sur `main`."
-    },
-    {
-      "answer": "MAKE",
-      "clue": "`___ test` : lancer une cible définie dans un fichier à part.",
-      "alt": ["Vieil outil de build piloté par des règles et des tabulations."],
-      "fact": "Il ne reconstruit que ce qui a changé."
-    },
-    {
-      "answer": "NPM",
-      "clue": "`___ ci` : installer exactement les versions verrouillées.",
-      "alt": ["Gestionnaire de paquets de Node.js, filiale de GitHub."],
-      "fact": "Son fichier `package-lock.json` se valide dans le dépôt."
-    },
-    {
-      "answer": "LGTM",
-      "clue": "Sigle anglais d'un accord en relecture : « ça me va ».",
-      "alt": ["Quatre lettres pour dire « looks good to me »."],
-      "fact": "Une approbation formelle reste nécessaire pour les règles de branche."
-    },
-    {
-      "answer": "REST",
-      "clue": "Style d'API basé sur des adresses et les méthodes HTTP (sigle anglais).",
-      "alt": ["L'API « ___ » de GitHub, à côté de celle en GraphQL."],
-      "fact": "`gh api` l'utilise par défaut."
-    },
-    {
-      "answer": "PERM",
-      "clue": "Diminutif anglais d'un droit d'accès.",
-      "alt": ["Abrégé anglais des droits de lecture, d'écriture et d'exécution réglés par `chmod`."],
-      "fact": "Git ne suit que le droit d'exécution d'un fichier."
-    },
-    {
-      "answer": "DELETE",
-      "clue": "`git push origin --___ vieille-branche`",
-      "alt": ["Verbe anglais : supprimer."],
-      "fact": "GitHub peut effacer la branche dès la fusion."
-    },
-    {
-      "answer": "ROLE",
-      "clue": "Ensemble de droits donné à un membre d'un projet (mot anglais ou français).",
-      "alt": ["Guest, Developer, Maintainer : des exemples chez GitLab."],
-      "fact": "GitHub permet d'en créer sur mesure dans les grandes offres."
-    },
-    {
-      "answer": "REPORT",
-      "clue": "« ___ abuse » : le lien de GitHub qui permet de dénoncer un contenu.",
-      "alt": ["Mot anglais : « Block or ___ user », sur un profil GitHub."],
-      "fact": "Un bon signalement donne les étapes pour reproduire."
-    },
-    {
-      "answer": "UNDO",
-      "clue": "Verbe anglais : défaire une action.",
-      "alt": ["Ce que cherche celui qui tape `git reset --soft HEAD~1`."],
-      "fact": "Le reflog permet de revenir sur presque tout."
-    },
-    {
-      "answer": "RAW",
-      "clue": "Bouton qui affiche un fichier sans aucune mise en forme (mot anglais).",
-      "alt": ["`___.githubusercontent.com`"],
-      "fact": "L'adresse obtenue se télécharge avec `curl`."
-    },
-    {
-      "answer": "DIVERGENCE",
-      "clue": "Deux branches qui ont chacune des commits que l'autre n'a pas.",
-      "alt": ["Nom de la situation où deux historiques se séparent après un ancêtre commun."],
-      "fact": "`git pull --rebase` la résorbe sans commit de fusion."
-    },
-    {
-      "answer": "MIRROR",
-      "clue": "`git clone --___` : copier toutes les références, à l'identique.",
-      "alt": ["Dépôt tenu à jour comme reflet d'un autre (mot anglais)."],
-      "fact": "GitLab peut pousser ou tirer automatiquement vers un tel reflet."
-    },
-    {
-      "answer": "PROTECTED",
-      "clue": "Se dit d'une branche que des règles défendent (en anglais).",
-      "alt": ["GitLab affiche ce badge à côté de `main`."],
-      "fact": "On n'y pousse pas sans respecter les règles."
-    },
-    {
-      "answer": "APIKEY",
-      "clue": "Secret qu'un programme présente pour appeler un service (en un mot).",
-      "alt": ["`sk-…` en est une : à ne jamais valider dans Git."],
-      "fact": "La détection de secrets de GitHub en reconnaît beaucoup."
-    },
-    {
-      "answer": "RANGE",
-      "clue": "Intervalle de commits, comme `main..feature` (mot anglais).",
-      "alt": ["`git ___-diff` compare deux versions d'une série."],
-      "fact": "Trois points donnent ce que chaque côté a en propre."
-    },
-    {
-      "answer": "MERGE",
-      "confusion": {"with": "REBASE", "hint": "Ici, un commit de fusion réunit les deux branches."},
-      "clue": "`gh pr ___ --squash`",
-      "alt": ["Réunir deux historiques en un (verbe anglais)."],
-      "fact": "`--no-commit` laisse vérifier le résultat avant de valider."
-    },
-    {
-      "answer": "RUNS",
-      "clue": "Clé d'une action qui dit comment l'exécuter.",
-      "alt": ["`___-on: ubuntu-latest`"],
-      "fact": "Une action peut tourner en Node, en Docker ou en étapes composées."
-    },
-    {
-      "answer": "COMMITLINT",
-      "clue": "Outil qui vérifie que les messages de commit suivent la convention (en un mot).",
-      "alt": ["`npx ___ --from HEAD~3`"],
-      "fact": "On le branche souvent sur le hook `commit-msg`."
-    },
-    {
-      "answer": "TEAM",
-      "clue": "Groupe de personnes d'une organisation, que l'on mentionne d'un coup.",
-      "alt": ["`@org/___` notifie ses membres."],
-      "fact": "`CODEOWNERS` accepte des équipes comme propriétaires."
-    },
-    {
-      "answer": "REPORTER",
-      "clue": "Rôle GitLab qui lit le code et gère les tickets, sans pousser.",
-      "alt": ["Entre Guest et Developer, sur GitLab."],
-      "fact": "Ce rôle n'existe pas sur GitHub, où « Triage » s'en rapproche."
-    },
-    {
-      "answer": "REVOKE",
-      "clue": "Retirer sa validité à un jeton ou à un accès (verbe anglais).",
-      "alt": ["`git credential reject` oublie ; ce verbe, lui, annule côté serveur."],
-      "fact": "GitHub annule de lui-même les jetons publiés par erreur."
-    },
-    {
-      "answer": "DOC",
-      "clue": "Diminutif anglais des textes qui expliquent un projet.",
-      "alt": ["Préfixe courant d'une branche qui ne touche que les textes : `___s/`."],
-      "fact": "`docs:` est le type de commit pour la documentation."
-    },
-    {
-      "answer": "ENV",
-      "clue": "Clé d'un workflow qui définit des variables.",
-      "alt": ["`cat .___` : le fichier à ne pas valider."],
-      "fact": "`$GITHUB_ENV` transmet une variable aux étapes suivantes."
-    }
+    {"answer": "FORMAT", "clue": "`git log --___=\"%h %an %s\"`", "alt": ["Mise en forme d'une sortie (mot anglais ou français)."], "fact": "`git format-patch` transforme des commits en fichiers à envoyer."},
+    {"answer": "FASTFORWARD", "clue": "Fusion qui avance simplement le pointeur, sans créer de commit (en un mot).", "alt": ["`git merge --ff-only` n'accepte qu'elle."], "fact": "Elle n'est possible que si la branche cible n'a pas bougé."},
+    {"answer": "READ", "clue": "Rôle GitHub le plus bas sur un dépôt : consulter sans écrire (mot anglais).", "alt": ["`permissions: contents: ___`"], "fact": "Il permet aussi d'ouvrir des tickets et de commenter."},
+    {"answer": "MAJOR", "clue": "Numéro de version qui monte quand la compatibilité est cassée (mot anglais).", "alt": ["Dans `2.4.1`, ce que désigne le 2."], "fact": "Une action se fixe souvent sur ce numéro : `@v4`."},
+    {"answer": "SEMVER", "clue": "Convention de version MAJEUR.MINEUR.CORRECTIF, en abrégé anglais.", "alt": ["Ce qui explique le passage de 1.4.2 à 2.0.0."], "fact": "Avant 1.0.0, tout peut encore changer."},
+    {"answer": "AUTOMERGE", "clue": "Option qui fusionne la demande dès que les conditions sont remplies (en un mot).", "alt": ["`gh pr merge --auto` active cette fonction (nom en anglais)."], "fact": "Un nouveau commit non autorisé peut la désactiver."},
+    {"answer": "LGTM", "clue": "Sigle anglais d'un accord en relecture : « ça me va ».", "alt": ["Quatre lettres pour dire « looks good to me »."], "fact": "Une approbation formelle reste nécessaire pour les règles de branche."},
+    {"answer": "PERM", "clue": "`git init --shared[=<___>]` : la doc note ainsi des droits comme `0660`.", "alt": ["`core.fileMode` fait suivre à Git le bit exécutable, un ___ Unix (abrégé)."], "fact": "Git ne suit que le droit d'exécution d'un fichier."},
+    {"answer": "DELETE", "clue": "`git push origin --___ vieille-branche`", "alt": ["Verbe anglais : supprimer."], "fact": "GitHub peut effacer la branche dès la fusion."},
+    {"answer": "ROLE", "clue": "Ensemble de droits donné à un membre d'un projet (mot anglais ou français).", "alt": ["Guest, Developer, Maintainer : des exemples chez GitLab."], "fact": "GitHub permet d'en créer sur mesure dans les grandes offres."},
+    {"answer": "REPORT", "clue": "« ___ abuse » : le lien de GitHub qui permet de dénoncer un contenu.", "alt": ["Mot anglais : « Block or ___ user », sur un profil GitHub."], "fact": "Un bon signalement donne les étapes pour reproduire."},
+    {"answer": "UNDO", "clue": "Ce que fait `git reset --soft HEAD~1` au dernier commit (verbe anglais).", "alt": ["VS Code : « Git: ___ Last Commit » retire le commit et garde les changements."], "fact": "Le reflog permet de revenir sur presque tout."},
+    {"answer": "RAW", "clue": "Bouton qui affiche un fichier sans aucune mise en forme (mot anglais).", "alt": ["`___.githubusercontent.com`"], "fact": "L'adresse obtenue se télécharge avec `curl`."},
+    {"answer": "DIVERGENCE", "clue": "Deux branches qui ont chacune des commits que l'autre n'a pas.", "alt": ["Nom de la situation où deux historiques se séparent après un ancêtre commun."], "fact": "`git pull --rebase` la résorbe sans commit de fusion."},
+    {"answer": "MIRROR", "clue": "`git clone --___` : copier toutes les références, à l'identique.", "alt": ["Dépôt tenu à jour comme reflet d'un autre (mot anglais)."], "fact": "GitLab peut pousser ou tirer automatiquement vers un tel reflet."},
+    {"answer": "PROTECTED", "clue": "Se dit d'une branche que des règles défendent (en anglais).", "alt": ["GitLab affiche ce badge à côté de `main`."], "fact": "On n'y pousse pas sans respecter les règles."},
+    {"answer": "APIKEY", "clue": "Secret `sk-…` que le secret scanning de GitHub bloque au push (en un mot).", "alt": ["Poussé par erreur dans un `.env`, ce secret de service doit être changé (un mot)."], "fact": "La détection de secrets de GitHub en reconnaît beaucoup."},
+    {"answer": "MERGE", "confusion": {"with": "REBASE", "hint": "Ici, un commit de fusion réunit les deux branches."}, "clue": "`gh pr ___ --squash`", "alt": ["Réunir deux historiques en un (verbe anglais)."], "fact": "`--no-commit` laisse vérifier le résultat avant de valider."},
+    {"answer": "RUNS", "clue": "Clé d'une action qui dit comment l'exécuter.", "alt": ["`___-on: ubuntu-latest`"], "fact": "Une action peut tourner en Node, en Docker ou en étapes composées."},
+    {"answer": "TEAM", "clue": "Groupe de personnes d'une organisation, que l'on mentionne d'un coup.", "alt": ["`@org/___` notifie ses membres."], "fact": "`CODEOWNERS` accepte des équipes comme propriétaires."},
+    {"answer": "REPORTER", "clue": "Rôle GitLab qui lit le code et gère les tickets, sans pousser.", "alt": ["Entre Guest et Developer, sur GitLab."], "fact": "Ce rôle n'existe pas sur GitHub, où « Triage » s'en rapproche."},
+    {"answer": "ENV", "clue": "Clé d'un workflow qui définit des variables.", "alt": ["`cat .___` : le fichier à ne pas valider."], "fact": "`$GITHUB_ENV` transmet une variable aux étapes suivantes."},
+    {"answer": "SMARTHTTP", "clue": "Protocole web de Git où le serveur calcule et n'envoie que les objets manquants.", "alt": ["Ce que sert `git http-backend`, plus efficace que de télécharger des fichiers bruts."], "fact": "L'ancien mode « dumb » se contentait d'un serveur de fichiers, sans programme Git côté serveur."},
+    {"answer": "STALE", "clue": "Onglet GitHub des branches restées sans commit depuis plus de trois mois.", "alt": ["`actions/___` : action qui étiquette puis ferme les issues oubliées."], "fact": "Le « stale info » d'un `push --force-with-lease` refusé signale un suivi distant dépassé."},
+    {"answer": "STAR", "clue": "Favori GitHub dont le compteur sert souvent à juger la popularité d'un dépôt.", "alt": ["Geste d'un clic pour retrouver un dépôt, sans recevoir ses notifications."], "fact": "Contrairement à « Watch », ce favori ne t'abonne à aucune notification du projet."},
+    {"answer": "TREELESS", "clue": "Clone partiel `--filter=tree:0` : tous les commits, les dossiers à la demande.", "alt": ["Clone encore plus léger que « blobless », car même les arbres manquent."], "fact": "Il convient à un build jetable, mais un `git log` sur un chemin y déclenche des téléchargements."},
+    {"answer": "REPARENT", "clue": "Donner un autre parent à un commit en gardant exactement ses fichiers.", "alt": ["Ce que fait `git replace --graft` : changer l'ascendance, pas le contenu."], "fact": "Un rebase rejoue des différences, alors que changer de parent conserve l'instantané tel quel."},
+    {"answer": "TEST", "clue": "Job de CI qu'une règle de branche exige vert avant d'autoriser le merge.", "alt": ["`git bisect run npm ___` : chercher le commit fautif avec la suite du projet."], "fact": "Un check obligatoire qui ne se lance jamais laisse la pull request bloquée en attente."},
+    {"answer": "TITLE", "clue": "Champ d'une pull request que reprend souvent le message du squash merge.", "alt": ["`gh pr create --___ \"Ajoute le panier\"`"], "fact": "Git recommande un sujet de commit d'environ 50 caractères, suivi d'une ligne vide."},
+    {"answer": "RERUN", "clue": "Rejouer sur GitHub Actions un workflow échoué, sans nouveau commit.", "alt": ["Ce que fait `gh run` pour relancer les seuls jobs en échec avec `--failed`."], "fact": "Une relance utilise le même commit : corriger le code exige un nouveau push."},
+    {"answer": "EMOJI", "clue": "Ce que désigne un code `:rocket:` dans un commentaire ou un commit sur GitHub.", "alt": ["Pictogramme que la convention gitmoji place en tête d'un message de commit."], "fact": "Git enregistre le code tel quel : c'est le site qui le transforme en image."}
   ],
   "layout": [
-    "2 3 down FORMAT",
-    "7 0 across FASTFORWARD",
-    "10 9 across READ",
-    "14 9 down MAJOR",
-    "7 2 down SEMVER",
-    "15 8 across PAGER",
+    "12 4 across SMARTHTTP",
+    "11 8 down STALE",
+    "15 7 across MERGE",
     "10 11 down AUTOMERGE",
-    "15 4 down SBOM",
-    "7 0 down FORCEPUSH",
-    "12 3 down MAKE",
-    "0 8 down NPM",
-    "2 5 across LGTM",
-    "15 2 across REST",
-    "12 0 across PERM",
-    "0 1 down DELETE",
-    "0 5 down ROLE",
-    "5 7 across REPORT",
-    "17 1 across UNDO",
-    "5 7 down RAW",
-    "0 1 across DIVERGENCE",
-    "18 4 across MIRROR",
+    "10 9 across READ",
     "2 12 down PROTECTED",
-    "13 3 across APIKEY",
-    "9 7 down RANGE",
-    "9 5 across MERGE",
-    "15 2 down RUNS",
-    "6 5 down COMMITLINT",
-    "5 0 across TEAM",
+    "3 7 across MIRROR",
+    "0 10 down STAR",
+    "0 3 across TREELESS",
+    "0 3 down TEAM",
+    "2 0 across REPARENT",
+    "0 0 down FORMAT",
+    "5 0 across TEST",
+    "5 3 down TITLE",
+    "7 0 across FASTFORWARD",
+    "7 1 down APIKEY",
+    "11 0 across RERUN",
+    "4 5 down UNDO",
+    "5 7 down RAW",
+    "9 0 across DIVERGENCE",
+    "0 7 down LGTM",
+    "5 7 across REPORT",
     "3 9 down REPORTER",
-    "3 0 across REVOKE",
-    "13 10 across DOC",
-    "0 10 down ENV"
+    "9 4 down RUNS",
+    "15 9 down ROLE",
+    "18 6 across DELETE",
+    "12 5 down MAJOR",
+    "16 0 across SEMVER",
+    "16 1 down ENV",
+    "13 2 down PERM",
+    "14 2 across EMOJI"
   ]
 }

@@ -286,9 +286,9 @@
       "row": 2,
       "col": 3,
       "answer": "CAST",
-      "clue": "Convertir explicitement une valeur d'un type vers un autre, comme un texte en entier.",
+      "clue": "Changer le type d'une colonne du jeu de données, ex. texte en nombre (anglais).",
       "alt": [
-        "En Java on écrit `(int) prix` ; pandas le fait avec `astype`. Comment dit-on ce geste ?"
+        "PySpark : `col(\"prix\").___(\"double\")` change le type d'une colonne."
       ],
       "fact": "Piège : convertir en booléen une colonne contenant le texte \"False\" donne `True`, car ce texte n'est pas vide."
     },

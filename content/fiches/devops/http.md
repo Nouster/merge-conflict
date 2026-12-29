@@ -1,7 +1,7 @@
 ---
 mot: HTTP
 titre: "HTTP"
-niveau: 1
+niveau: 2
 voir_aussi: [OUTAGE, REVERT, TLS]
 docs:
   - titre: "MDN – HTTP"

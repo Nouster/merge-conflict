@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "PERSISTENCE",
-    "clue": "Conserver les données au-delà de la vie du programme, dans une base.",
+    "clue": "`@___Context` : injecte l'`EntityManager` qui enregistre les objets en base.",
     "fact": "JPA signifie « Java Persistence API » : le mot est dans son nom.",
     "cells": [
       [
@@ -66,9 +66,9 @@
       "row": 0,
       "col": 0,
       "answer": "FAKE",
-      "clue": "Double de test qui implémente une version simplifiée mais fonctionnelle d'une dépendance",
+      "clue": "Doublure de test qui fonctionne vraiment : un repository Spring en mémoire",
       "alt": [
-        "Doublure avec une vraie logique, comme un dépôt en mémoire, hors production"
+        "Doublure codée à la main avec une `HashMap`, à la place d'un repository JPA"
       ],
       "fact": "Un dépôt qui stocke dans une Map permet de tester sans base de données."
     },
@@ -78,9 +78,9 @@
       "row": 0,
       "col": 8,
       "answer": "BODY",
-      "clue": "Partie d'une requête HTTP qui porte les données, après les en-têtes",
+      "clue": "`@Request___` : Spring convertit le JSON reçu en objet Java",
       "alt": [
-        "Contenu d'une requête ou réponse HTTP, lu côté contrôleur par une annotation dédiée"
+        "`.retrieve().___(Chat.class)` : lit le contenu reçu avec `RestClient`"
       ],
       "fact": "Une requête GET n'a normalement pas de corps, à la différence d'un POST."
     },
@@ -90,9 +90,9 @@
       "row": 1,
       "col": 4,
       "answer": "OIDC",
-      "clue": "Couche d'identité ajoutée à OAuth2 pour savoir qui est l'utilisateur connecté",
+      "clue": "`___User` : utilisateur Spring Security connecté grâce à un `id_token`",
       "alt": [
-        "Protocole qui délivre un id_token signé, en plus du jeton d'accès"
+        "`___IdToken` : classe Spring des informations d'identité ajoutées à OAuth2"
       ],
       "fact": "Spring Security la gère via le starter oauth2-client, avec le scope openid."
     },
@@ -102,9 +102,9 @@
       "row": 3,
       "col": 3,
       "answer": "OPTIMISTIC",
-      "clue": "Stratégie qui détecte un conflit à l'écriture, grâce à un numéro de version",
+      "clue": "`Object___LockingFailureException` : `@Version` a détecté un conflit",
       "alt": [
-        "Sans bloquer la ligne à la lecture, la mise à jour échoue si la version a changé"
+        "`LockModeType.___` : JPA vérifie la version sans bloquer la ligne"
       ],
       "fact": "En JPA, un conflit de version lève une exception qu'il faut gérer, souvent par une relecture."
     },
@@ -126,9 +126,9 @@
       "row": 5,
       "col": 9,
       "answer": "FORM",
-      "clue": "Élément HTML qui regroupe des champs et les envoie au serveur en POST",
+      "clue": "`.___Login()` : connexion Spring Security par une page avec des champs",
       "alt": [
-        "Balise HTML qui transmet les saisies de l'utilisateur à un contrôleur"
+        "`<___ th:action=\"@{/chats}\" method=\"post\">` : saisie envoyée à Spring"
       ],
       "fact": "Spring lie automatiquement les champs envoyés à un objet Java du contrôleur."
     },
@@ -138,9 +138,9 @@
       "row": 6,
       "col": 1,
       "answer": "JSONPATH",
-      "clue": "Langage d'expression pour extraire une valeur d'un document JSON, avec $ pour la racine",
+      "clue": "`.andExpect(___(\"$.nom\").value(\"Felix\"))` : lit la réponse dans MockMvc",
       "alt": [
-        "Syntaxe de chemin, comme $.commandes[*].id, pour cibler des champs précis"
+        "`___(\"$[0].id\").exists()` : cible un champ de la réponse dans un test Spring"
       ],
       "fact": "Les tests MockMvc utilisent cette syntaxe pour vérifier le contenu d'une réponse JSON."
     },
@@ -222,9 +222,9 @@
       "row": 16,
       "col": 6,
       "answer": "ZIP",
-      "clue": "Archive courante qui regroupe plusieurs fichiers, souvent compressés",
+      "clue": "Format d'archive sur lequel repose le jar exécutable de Spring Boot",
       "alt": [
-        "Format d'archive qui peut contenir des dossiers entiers, reconnu partout"
+        "start.spring.io te livre le projet généré dans une archive de ce format"
       ],
       "fact": "La bibliothèque standard Java sait lire et écrire ces archives sans outil externe."
     },
@@ -234,9 +234,9 @@
       "row": 17,
       "col": 0,
       "answer": "SORT",
-      "clue": "Classement des résultats par un ou plusieurs champs, ascendant ou descendant",
+      "clue": "`___.by(\"nom\")` : critère d'ordre passé à un repository Spring Data",
       "alt": [
-        "Critère d'ordre passé à Spring Data, par exemple nom ascendant"
+        "`?___=nom,desc` : paramètre que `Pageable` lit pour ordonner"
       ],
       "fact": "Dans une requête, ce critère s'ajoute à Pageable pour trier les pages."
     },
@@ -294,9 +294,9 @@
       "row": 1,
       "col": 7,
       "answer": "COMMIT",
-      "clue": "Validation définitive d'une transaction : ses modifications deviennent visibles",
+      "clue": "Ce que `@Transactional` fait quand la méthode se termine sans exception",
       "alt": [
-        "Action qui rend durables les écritures en attente, à l'opposé de ROLLBACK"
+        "`@___` : dans un test Spring, garde les écritures au lieu de les annuler"
       ],
       "fact": "Dans Spring, une méthode @Transactional valide automatiquement à sa sortie normale."
     },
@@ -306,9 +306,9 @@
       "row": 2,
       "col": 3,
       "answer": "CONSOLE",
-      "clue": "Interface web d'une base embarquée pour explorer ses tables pendant le développement",
+      "clue": "`spring.h2.___.enabled=true` : page web pour explorer la base de dev",
       "alt": [
-        "Page web d'administration de H2, à activer uniquement en développement"
+        "Là où Spring Boot affiche sa bannière et ses messages au lancement"
       ],
       "fact": "Elle est désactivée par défaut dans Spring Boot, pour éviter une exposition."
     },
@@ -318,11 +318,11 @@
       "row": 3,
       "col": 12,
       "answer": "COMMAND",
-      "clue": "Patron de conception qui encapsule une action dans un objet, pour l'exécuter plus tard",
+      "clue": "`___LineRunner` : bean Spring Boot exécuté juste après le démarrage",
       "alt": [
-        "Objet qui décrit une action à exécuter plus tard, avec une méthode execute()"
+        "`@___` : avec Spring Shell, rend une méthode exécutable au clavier"
       ],
-      "fact": "Ce patron sert notamment à annuler des actions, en gardant l'objet qui les décrit."
+      "fact": "Le patron de conception du même nom encapsule une action dans un objet."
     },
     {
       "number": 14,
@@ -342,9 +342,9 @@
       "row": 8,
       "col": 2,
       "answer": "BASIC",
-      "clue": "Mécanisme d'authentification HTTP où les identifiants sont seulement encodés en Base64",
+      "clue": "`.http___(withDefaults())` : identifiants en Base64 avec Spring Security",
       "alt": [
-        "Méthode d'authentification la plus simple, envoyée à chaque requête via Authorization"
+        "`___AuthenticationFilter` : filtre Spring qui décode un `Authorization` en Base64"
       ],
       "fact": "Les identifiants ne sont qu'encodés en Base64 : il faut toujours utiliser HTTPS."
     },
@@ -366,9 +366,9 @@
       "row": 8,
       "col": 10,
       "answer": "UUID",
-      "clue": "Identifiant de 128 bits généré au hasard, presque certainement unique au monde",
+      "clue": "`GenerationType.___` : clé JPA de 128 bits, générée sans séquence",
       "alt": [
-        "Format texte de 36 caractères, souvent utilisé comme clé primaire"
+        "`${random.___}` : Spring Boot tire un identifiant de 36 caractères"
       ],
       "fact": "Générés côté application, ces identifiants n'exigent pas de séquence en base."
     },
@@ -402,9 +402,9 @@
       "row": 11,
       "col": 11,
       "answer": "BASELINE",
-      "clue": "Version de référence d'une base existante, marquée comme déjà migrée",
+      "clue": "`spring.flyway.___-on-migrate` : adopte une base existante sans tout rejouer",
       "alt": [
-        "Point de départ de l'historique des migrations pour une base qui existe déjà"
+        "`spring.flyway.___-version` : numéro de départ d'une base déjà remplie"
       ],
       "fact": "Flyway ignore les scripts dont le numéro est inférieur ou égal à cette version."
     },
@@ -426,9 +426,9 @@
       "row": 15,
       "col": 3,
       "answer": "DATE",
-      "clue": "Type de colonne SQL pour un jour du calendrier, sans composante horaire",
+      "clue": "`spring.mvc.format.___` : motif des jours sans heure reçus par Spring",
       "alt": [
-        "Valeur de calendrier sans heure ni fuseau, par exemple le 27 décembre"
+        "`@___TimeFormat` : dit à Spring comment lire un jour reçu en paramètre"
       ],
       "fact": "Pour l'horodatage complet, on préfère TIMESTAMP ou Instant."
     },
@@ -438,9 +438,9 @@
       "row": 15,
       "col": 6,
       "answer": "GZIP",
-      "clue": "Format de compression courant pour les réponses HTTP, annoncé par Content-Encoding",
+      "clue": "`Content-Encoding` obtenu avec `server.compression.enabled=true` sur Tomcat",
       "alt": [
-        "Algorithme de compression dont l'extension est .gz"
+        "Spring et `chain.compressed=true` : fichiers prêts en Brotli (`br`) ou en ___"
       ],
       "fact": "Spring Boot peut compresser les réponses avec server.compression.enabled=true."
     }

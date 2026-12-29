@@ -2,7 +2,7 @@
 mot: AVAILABILITY
 titre: "Disponibilité"
 niveau: 3
-voir_aussi: [SLO, ROLLBACK]
+voir_aussi: [SLO]
 docs:
   - titre: "Google SRE – Service Level Objectives"
     url: https://sre.google/sre-book/service-level-objectives/

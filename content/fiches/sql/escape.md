@@ -2,7 +2,7 @@
 mot: ESCAPE
 titre: ESCAPE
 niveau: 2
-voir_aussi: [LIKE, WILDCARD]
+voir_aussi: [LIKE]
 docs:
   - titre: Documentation PostgreSQL – correspondance de motifs LIKE
     url: https://www.postgresql.org/docs/current/functions-matching.html

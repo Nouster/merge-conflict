@@ -2,7 +2,7 @@
 mot: "CHANNEL"
 titre: "Canal de diffusion"
 niveau: 2
-voir_aussi: [CANARY, PRERELEASE]
+voir_aussi: [PRERELEASE]
 docs:
   - titre: "Documentation référence – Canal de diffusion"
     url: https://semver.org/

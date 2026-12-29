@@ -1,7 +1,7 @@
 ---
 mot: QUEUE
 titre: "File d'attente"
-niveau: 1
+niveau: 2
 voir_aussi: [LINT, PUSH, STATUS]
 docs:
   - titre: "GitHub Docs – File d'attente"

@@ -2,7 +2,7 @@
 mot: PROFILER
 titre: "Profiler"
 niveau: 3
-voir_aussi: ["LEAK", "WARMUP"]
+voir_aussi: ["LEAK"]
 docs:
   - titre: "Spring Boot – Auto-configuration"
     url: https://docs.spring.io/spring-boot/reference/using/auto-configuration.html

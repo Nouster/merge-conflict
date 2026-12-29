@@ -2,7 +2,7 @@
 mot: PROMOTE
 titre: "Promotion"
 niveau: 2
-voir_aussi: [DAEMON, HEALTH, NGINX]
+voir_aussi: [NGINX]
 docs:
   - titre: "12factor.net – Promotion"
     url: https://12factor.net/build-release-run

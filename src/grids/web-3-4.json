@@ -10,7 +10,7 @@
   "height": 19,
   "mystery": {
     "answer": "DIAGNOSTIC",
-    "clue": "Démarche méthodique pour trouver la cause d'une panne, pas à pas",
+    "clue": "Enquête avec DevTools ou `curl -v` pour trouver pourquoi un appel d'API échoue.",
     "fact": "Le mot vient du grec « diagnôstikos », relatif au discernement.",
     "cells": [
       [
@@ -42,16 +42,16 @@
         6
       ],
       [
-        0,
-        10
+        8,
+        7
       ],
       [
         9,
         4
       ],
       [
-        13,
-        3
+        0,
+        11
       ]
     ]
   },
@@ -74,9 +74,9 @@
       "row": 0,
       "col": 5,
       "answer": "MISMATCH",
-      "clue": "Deux valeurs qui devraient concorder ne concordent pas : `12` annoncé, 9 reçus",
+      "clue": "Erreur `redirect_uri____` : l'URL de retour OAuth diffère de celle déclarée.",
       "alt": [
-        "Types qui ne concordent pas, comme dans `\"12\" === 12`, qui vaut `false`"
+        "React, « hydration ___ » : le HTML du serveur diffère du rendu du navigateur."
       ],
       "fact": "Un `Content-Length` faux crée ce désaccord : le client peut tronquer la réponse ou attendre."
     },
@@ -110,9 +110,9 @@
       "row": 3,
       "col": 0,
       "answer": "LEAK",
-      "clue": "Mémoire jamais libérée : le `RSS` grimpe sans jamais redescendre",
+      "clue": "Onglet de plus en plus lent, tas JavaScript qui grimpe : un « memory ___ ».",
       "alt": [
-        "Fuite de mémoire, souvent une référence oubliée dans un tableau"
+        "`Possible EventEmitter memory ___ detected` : trop d'écouteurs en Node."
       ],
       "fact": "Un ramasse-miettes ne peut pas deviner qu'un objet est inutile : il ne libère que ce qui n'est plus référencé."
     },
@@ -129,7 +129,7 @@
       "fact": "Sous Linux, `ECONNREFUSED` correspond au code d'erreur numéro 111 du noyau."
     },
     {
-      "number": 13,
+      "number": 12,
       "dir": "across",
       "row": 5,
       "col": 1,
@@ -143,18 +143,6 @@
     {
       "number": 17,
       "dir": "across",
-      "row": 6,
-      "col": 9,
-      "answer": "PONG",
-      "clue": "Réponse attendue à `PING` côté Redis ou WebSocket",
-      "alt": [
-        "Réponse à un test de disponibilité, qui prouve qu'un pair répond"
-      ],
-      "fact": "Le protocole WebSocket définit les trames ping et pong dans la RFC 6455."
-    },
-    {
-      "number": 18,
-      "dir": "across",
       "row": 7,
       "col": 5,
       "answer": "AVIF",
@@ -165,14 +153,26 @@
       "fact": "AVIF est standardisé par l'AOMedia, le consortium qui développe aussi le codec AV1."
     },
     {
+      "number": 18,
+      "dir": "across",
+      "row": 8,
+      "col": 10,
+      "answer": "CSP",
+      "clue": "Console : « Refused to load the script » à cause d'un `script-src` : quel sigle ?",
+      "alt": [
+        "`default-src 'self'` limite d'où viennent scripts et images : quelle politique ?"
+      ],
+      "fact": "La variante d'en-tête `Report-Only` signale les violations sans rien bloquer."
+    },
+    {
       "number": 20,
       "dir": "across",
       "row": 9,
       "col": 2,
       "answer": "FAILFAST",
-      "clue": "Stratégie : `throw` dès le premier échec, sans poursuivre le traitement",
+      "clue": "Une API répond `400` dès la première donnée fausse, avant tout traitement (anglais).",
       "alt": [
-        "Vérifier les arguments dès l'entrée d'une fonction et lever une erreur"
+        "`AbortSignal.timeout(2000)` : abandonner tôt un appel au lieu d'attendre (anglais)."
       ],
       "fact": "Node.js arrête le processus sur une exception non rattrapée : c'est du fail fast par défaut."
     },
@@ -230,14 +230,14 @@
       "row": 15,
       "col": 4,
       "answer": "TUNNEL",
-      "clue": "`ssh -L` crée ce canal chiffré entre deux machines, sur un port local",
+      "clue": "`ngrok http 3000` ouvre un ___ : l'API locale reçoit alors les webhooks.",
       "alt": [
-        "Encapsulation d'un trafic dans un autre protocole, comme un VPN"
+        "Méthode `CONNECT` : un proxy HTTP ouvre ce passage pour le trafic HTTPS."
       ],
       "fact": "`ssh -D` ouvre un proxy SOCKS à travers une connexion SSH, une autre forme de tunnel."
     },
     {
-      "number": 30,
+      "number": 31,
       "dir": "across",
       "row": 17,
       "col": 0,
@@ -249,7 +249,7 @@
       "fact": "L'attribut `SameSite` existe pour limiter l'envoi de ces données lors de requêtes entre sites."
     },
     {
-      "number": 31,
+      "number": 32,
       "dir": "across",
       "row": 18,
       "col": 6,
@@ -266,9 +266,9 @@
       "row": 0,
       "col": 1,
       "answer": "TIMESTAMP",
-      "clue": "Nombre d'unités depuis le 1er janvier 1970 : `1735171200` ou `1735171200000`",
+      "clue": "`X-RateLimit-Reset: 1735171200` : cette valeur est un ___ Unix.",
       "alt": [
-        "Instant encodé en nombre, par exemple la valeur renvoyée par `Date.now()`"
+        "`event.___` : indique quand l'événement du navigateur a été créé."
       ],
       "fact": "L'epoch Unix, le 1er janvier 1970 à 00:00:00 UTC, sert de point zéro ; les dates antérieures ont des valeurs négatives."
     },
@@ -283,18 +283,6 @@
         "Accusé de réception négatif : il signale une perte au lieu de confirmer"
       ],
       "fact": "Le NACK est défini pour RTP dans la RFC 4585 ; TCP, lui, n'utilise pas de NACK."
-    },
-    {
-      "number": 4,
-      "dir": "down",
-      "row": 0,
-      "col": 5,
-      "answer": "MTR",
-      "clue": "Outil réseau mêlant `traceroute` et `ping`, avec perte et latence par saut",
-      "alt": [
-        "En-têtes `Loss%`, `Snt`, `Last`, `Avg`, `Best`, `Wrst` d'une sortie en direct"
-      ],
-      "fact": "Un routeur peut ignorer les sondes MTR tout en acheminant parfaitement le trafic."
     },
     {
       "number": 5,
@@ -314,9 +302,9 @@
       "row": 0,
       "col": 11,
       "answer": "CLOSE",
-      "clue": "Méthode Node qui libère un serveur ou un flux de fichier : `server.___()`",
+      "clue": "`ws.___(1000)` : terminer proprement une connexion WebSocket.",
       "alt": [
-        "Clore une connexion WebSocket avec un code `1000`"
+        "`events.___();` : couper un flux `EventSource` côté navigateur."
       ],
       "fact": "Après `close()`, un WebSocket ne se rouvre pas : il faut créer une nouvelle instance."
     },
@@ -333,19 +321,7 @@
       "fact": "Le SSR livre un HTML complet, que le navigateur peut afficher avant d'exécuter le moindre JavaScript."
     },
     {
-      "number": 12,
-      "dir": "down",
-      "row": 4,
-      "col": 12,
-      "answer": "DIG",
-      "clue": "`exemple.fr A +short` : outil en ligne de commande qui interroge le DNS",
-      "alt": [
-        "Outil DNS de la suite BIND, à préférer à `nslookup` pour déboguer"
-      ],
-      "fact": "Le nom `dig` signifie « Domain Information Groper »."
-    },
-    {
-      "number": 14,
+      "number": 13,
       "dir": "down",
       "row": 5,
       "col": 3,
@@ -357,7 +333,7 @@
       "fact": "Pulsar a été développé initialement chez Yahoo avant de rejoindre la fondation Apache."
     },
     {
-      "number": 15,
+      "number": 14,
       "dir": "down",
       "row": 5,
       "col": 5,
@@ -369,7 +345,7 @@
       "fact": "Charles fonctionne aussi pour un appareil mobile : il suffit de pointer son proxy vers l'adresse IP de la machine."
     },
     {
-      "number": 16,
+      "number": 15,
       "dir": "down",
       "row": 6,
       "col": 7,
@@ -379,6 +355,18 @@
         "Trois mesures de chargement, réactivité et stabilité d'une page, relevées sur le terrain"
       ],
       "fact": "Les Core Web Vitals sont mesurés sur de vrais utilisateurs, pas seulement en laboratoire."
+    },
+    {
+      "number": 16,
+      "dir": "down",
+      "row": 6,
+      "col": 12,
+      "answer": "FTP",
+      "clue": "`___://files.exemple.com` : vieux transfert de fichiers, mot de passe en clair",
+      "alt": [
+        "Port 21 : quel protocole de fichiers Chrome ne sait plus ouvrir ?"
+      ],
+      "fact": "SFTP n'est pas une version chiffrée de ce protocole : c'en est un autre, qui passe par SSH."
     },
     {
       "number": 19,
@@ -439,6 +427,18 @@
         "Alternative plus lisible à `curl` pour envoyer des requêtes `POST` en JSON"
       ],
       "fact": "La commande `http` de HTTPie accepte une syntaxe simple, comme `key=value` pour les données JSON."
+    },
+    {
+      "number": 30,
+      "dir": "down",
+      "row": 16,
+      "col": 12,
+      "answer": "DIG",
+      "clue": "`exemple.fr A +short` : outil en ligne de commande qui interroge le DNS",
+      "alt": [
+        "Outil DNS de la suite BIND, à préférer à `nslookup` pour déboguer"
+      ],
+      "fact": "Le nom `dig` signifie « Domain Information Groper »."
     }
   ]
 }

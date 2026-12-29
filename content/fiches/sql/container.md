@@ -2,7 +2,7 @@
 mot: CONTAINER
 titre: CONTAINER
 niveau: 2
-voir_aussi: [DATABASE, SERVER, SCRIPT]
+voir_aussi: [DATABASE, SCRIPT]
 docs:
   - titre: Documentation Docker – Premiers pas
     url: https://docs.docker.com/get-started/

@@ -2,7 +2,7 @@
 mot: "CADENCE"
 titre: "Rythme de livraison"
 niveau: 2
-voir_aussi: [TRAIN, ITERATION]
+voir_aussi: [ITERATION]
 docs:
   - titre: "Documentation GitLab – Rythme de livraison"
     url: https://docs.gitlab.com/user/group/iterations/
