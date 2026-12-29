@@ -942,7 +942,7 @@ test("#184 un mot n'est partagé entre branches que s'il a été décidé", () =
     XSS: ["securite-2-3", "spring-2-4"],
     YML: ["git-2-3", "spring-3-2"],
     ZIP: ["git-1-5", "spring-2-3"],
-    // #732 Mots ajoutés en remplaçant les mots hors périmètre : autre angle dans chaque branche
+    // #734 Mots ajoutés en remplaçant les mots hors périmètre : autre angle dans chaque branche
     DOCS: ["devops-1-2", "iac-1-2"],
     EDA: ["data-2-5", "patterns-3-4"],
     HELM: ["iac-2-3", "spring-3-5"],
