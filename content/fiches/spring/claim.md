@@ -35,7 +35,7 @@ void demo(Jwt jwt) {
 
 ## Pièges courants
 
-- Croire que le client peut le modifier : la signature ne correspond plus.
+- Croire qu'une modification passe inaperçue : la signature ne correspond plus.
 - Y mettre un secret : un claim se lit sans clé.
 
 ## À retenir
